@@ -1,0 +1,12 @@
+# ambientes e builds locais
+/.venv-oraculo/
+/target/
+**/target/
+
+# dados de teste: nunca versionar cópias da coleção do autor
+/dados/
+*.anki2
+*.anki2-wal
+*.anki2-shm
+*.colpkg
+*.media.db2
