@@ -8,7 +8,7 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 | 0.3 Servidor local, backup e restauração | **Passou**, com a mídia inteira (16.396 arquivos) |
 | 0.4 rslib fora do Qt | **Passou**: o programa Rust e o Anki deram revlog e cartões iguais, com SM-2 e com FSRS. As chaves próprias sobrevivem, mas há um achado sobre conflito |
 | 0.5 WASM (rslib + nossa camada) | **No PC, passou** em todos os critérios. Falta o teste no iPhone (fechar o PWA, Safari com a coleção) |
-| 0.6 Tauri no Windows | **Passou no que dá para ver daqui:** a interface, dentro do app, lê baralhos, resumo, histórico e plano pelo rslib, pela ponte única. A sessão de estudo dentro da janela ainda não foi feita (a janela estava com o autor) |
+| 0.6 Tauri no Windows | **Passou:** dentro do app, a fila do dia vem do rslib pela ponte única, e as respostas ficam gravadas na coleção |
 | 0.7 Uma tela do Anki embutida | Não começou: precisa compilar a interface web do Anki (Node e dependências), o que não cabe no disco agora |
 
 ## Ambiente
@@ -251,7 +251,9 @@ A primeira compilação levou 7 min 20 s, com o executável de depuração de 51
 
 O registro também revelou um defeito, já corrigido: a tela gravava o plano na coleção toda vez que abria. Isso marcava a coleção como modificada sem motivo (e a tabela `config` vai inteira na sincronização). Agora só grava quando o plano muda, e o registro confirmou que, depois da correção, a tela abre sem gravar.
 
-**Falta na 0.6:** uma sessão de estudo dentro da janela (a fila e as respostas pela ponte, no app), que o autor pode fazer à mão; e a compilação de produção, que embute `ui/dist` em vez de usar o Vite.
+**Sessão de estudo na janela (feita pelo autor, 14/12):** o registro mostra `escolher_baralho`, 3 pedidos de `fila` e 2 de `responder`, todos sem erro. A cópia ficou com as 2 revisões no `revlog` (as duas com nota 3, Bom).
+
+**Falta:** a compilação de produção, que embute `ui/dist` em vez de usar o Vite.
 
 ### Marca
 
