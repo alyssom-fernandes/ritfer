@@ -27,7 +27,7 @@
       <button class:ativo={tela.nome === "inicio"} onclick={voltar}>Hoje</button>
       <button class:ativo={tela.nome === "estudo"} disabled={tela.nome !== "estudo"}>Estudo</button>
     </nav>
-    <span class="local" title="A coleção está neste aparelho. A sincronização ainda não foi configurada.">
+    <span class="local" title="A coleção fica neste aparelho. A sincronização ainda não está configurada.">
       <span class="ponto"></span>Neste aparelho
     </span>
   </header>

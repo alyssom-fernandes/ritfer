@@ -47,7 +47,7 @@
 
   const titulo = $derived.by(() => {
     const d = resumo?.dias_sem_estudar;
-    if (d === null || d === undefined) return "Seu primeiro estudo começa aqui.";
+    if (d === null || d === undefined) return "Nenhuma revisão registrada ainda.";
     if (d <= 0) return "Você já estudou hoje.";
     if (d === 1) return "Sua última sessão foi ontem.";
     return `Você parou há ${numero.format(d)} dias.`;
@@ -74,7 +74,7 @@
 
 {#if erro}
   <div class="erro" role="alert">
-    <h1>Não consegui abrir a coleção.</h1>
+    <h1>A coleção não abriu.</h1>
     <p>{erro}</p>
   </div>
 {:else if resumo}

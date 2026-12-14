@@ -17,6 +17,7 @@
     {@const n = batidas[i + deslocamento]}
     <span
       class="vaga"
+      class:ultima={i + deslocamento === batidas.length - 1}
       class:cheia={n !== undefined}
       class:proxima={i + deslocamento === batidas.length}
       class:grupo={i % 4 === 0 && i > 0}
@@ -51,15 +52,18 @@
   .vaga.cheia {
     background: var(--cor);
     height: 18px;
-    animation: batida var(--d-media) var(--mola);
+    /* acende quando a batida que voa do botão pousa (Estudo.svelte, voarBatida) */
+    animation: batida var(--d-media) var(--mola) 400ms backwards;
   }
+  .vaga.cheia:not(:last-child):not(.ultima) { animation-delay: 0ms; }
   .vaga.proxima {
     background: var(--ritmo);
     opacity: 0.55;
     animation: espera 1.6s ease-in-out infinite;
   }
   @keyframes batida {
-    0% { transform: scaleY(0.2); filter: brightness(1.4); }
+    0% { transform: scaleY(0); background: var(--linha-forte); }
+    1% { transform: scaleY(0.2); filter: brightness(1.4); }
     60% { transform: scaleY(1.12); }
     100% { transform: scaleY(1); filter: none; }
   }

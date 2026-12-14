@@ -101,8 +101,11 @@
   {/if}
   <div class="dica" class:visivel={foco !== null} aria-hidden="true">
     {#if foco !== null}
-      <strong>{porDia[foco] || "Nenhuma"}</strong>
-      {porDia[foco] === 1 ? "revisão" : "revisões"} em {dataDoFoco}
+      {#if porDia[foco]}
+        <strong>{porDia[foco]}</strong> {porDia[foco] === 1 ? "revisão" : "revisões"} em {dataDoFoco}
+      {:else}
+        Nenhuma revisão em {dataDoFoco}
+      {/if}
     {/if}
   </div>
 </figure>

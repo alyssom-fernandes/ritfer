@@ -24,6 +24,40 @@
   let inicioCartao = 0;
   let inicioSessao = performance.now();
   let tocando: HTMLAudioElement | null = null;
+  let pressionado = $state<number | null>(null);
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /**
+   * O momento da sessão: a batida sai do botão da nota e voa em arco até a vaga
+   * dela no compasso. Só depois a vaga acende. Sem movimento, só acende.
+   */
+  async function voarBatida(nota: number) {
+    if (semMovimento) return;
+    const origem = document.querySelector<HTMLElement>(`.nota[data-nota="${nota}"]`);
+    const alvo = document.querySelector<HTMLElement>(".compasso .vaga.proxima");
+    if (!origem || !alvo) return;
+    const a = origem.getBoundingClientRect();
+    const b = alvo.getBoundingClientRect();
+    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
+    const x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    const ponto = document.createElement("span");
+    ponto.className = "batida-voando";
+    ponto.style.background = `var(--nota-${nota})`;
+    document.body.append(ponto);
+    const meio = { x: (x0 + x1) / 2 + (x1 < x0 ? -40 : 40), y: Math.min(y0, y1) - 60 };
+    const anim = ponto.animate(
+      [
+        { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 0.95 },
+        { transform: `translate(${meio.x}px, ${meio.y}px) scale(0.8)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${x1}px, ${y1}px) scale(0.45)`, opacity: 1 },
+      ],
+      { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" },
+    );
+    // some no fim da animação, ou por tempo (abas fora da tela congelam animações)
+    const remover = () => ponto.remove();
+    anim.finished.then(remover, remover);
+    setTimeout(remover, 700);
+  }
 
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
   const cartao = $derived(fila?.cartao ?? null);
@@ -64,9 +98,16 @@
     if (!cartao || !revelado || ocupado) return;
     ocupado = true;
     try {
+      pressionado = nota;
+      setTimeout(() => (pressionado = null), 180);
       await nucleo.responder(cartao.id, nota, Math.round(performance.now() - inicioCartao));
+      // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
+      voarBatida(nota);
       batidas = [...batidas, nota];
-      await carregar();
+      fila = await nucleo.fila();
+      revelado = false;
+      inicioCartao = performance.now();
+      if (fila.cartao) tocar(sons(fila.cartao.frente));
     } catch (e) {
       aviso = `A resposta não foi gravada: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -177,6 +218,8 @@
           {#each NOMES as nome, i (nome)}
             <button
               class="nota"
+              class:pressionado={pressionado === i + 1}
+              data-nota={i + 1}
               style:--cor="var(--nota-{i + 1})"
               style:--i={i}
               disabled={ocupado}
@@ -296,7 +339,19 @@
   }
   .nota:hover { border-color: var(--cor); }
   .nota:hover::before { opacity: 0.07; }
-  .nota:active { transform: scale(0.97); }
+  .nota:active, .nota.pressionado { transform: scale(0.97); border-color: var(--cor); }
+  .nota.pressionado::before { opacity: 0.14; }
+  :global(.batida-voando) {
+    position: fixed;
+    left: -5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 50;
+    box-shadow: 0 0 12px 2px color-mix(in srgb, currentColor 0%, transparent);
+  }
   .nota:disabled { cursor: progress; }
   .nome { grid-area: nome; font-weight: 620; position: relative; }
   .intervalo { grid-area: intervalo; color: var(--cor); font-weight: 600; font-stretch: 108%; font-size: var(--t-1); position: relative; }

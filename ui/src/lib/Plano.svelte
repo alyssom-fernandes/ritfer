@@ -81,7 +81,7 @@
     {:else}
       Em {calculo.dias} {calculo.dias === 1 ? "dia" : "dias"}, no seu ritmo de {segPorResposta.toFixed(1).replace(".", ",")} s por resposta.
     {/if}
-    Termina por volta de {termino}, se a cota de cada dia for feita.
+    Termina por volta de {termino}, se você fizer a cota de cada dia.
   </p>
 
   {#if feitasHoje > 0}
