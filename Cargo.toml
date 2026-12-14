@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/ritfer-core", "crates/ritfer-oraculo"]
+members = ["crates/ritfer-core", "crates/ritfer-oraculo", "casca/tauri"]
 # o Anki tem o próprio workspace; os crates dele entram só como dependências
 exclude = ["anki-upstream", "experimentos"]
 

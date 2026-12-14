@@ -14,6 +14,7 @@
   let plano = $state<TPlano>({ modo: "prazo", dias: 14, minutos: 15 });
   let erro = $state("");
   let planoCarregado = false;
+  let planoGravado = "";
 
   const numero = new Intl.NumberFormat("pt-BR");
 
@@ -27,19 +28,25 @@
       baralhos = b.baralhos;
       atual = b.atual;
       if (p) plano = { ...plano, ...p };
+      planoGravado = JSON.stringify({ modo: plano.modo, dias: plano.dias, minutos: plano.minutos });
       planoCarregado = true;
     } catch (e) {
       erro = String(e instanceof Error ? e.message : e);
     }
   });
 
-  // grava o plano na coleção quando muda (a primeira leitura não conta)
+  // grava o plano na coleção só quando ele muda de fato: cada gravação marca a
+  // coleção como modificada, e na sincronização a tabela config vai inteira (docs/SYNC.md)
   let temporizador: ReturnType<typeof setTimeout> | undefined;
   $effect(() => {
     const p = { modo: plano.modo, dias: plano.dias, minutos: plano.minutos };
-    if (!planoCarregado) return;
+    const texto = JSON.stringify(p);
+    if (!planoCarregado || texto === planoGravado) return;
     clearTimeout(temporizador);
-    temporizador = setTimeout(() => nucleo.gravarPlano(p).catch(() => {}), 400);
+    temporizador = setTimeout(() => {
+      planoGravado = texto;
+      nucleo.gravarPlano(p).catch(() => {});
+    }, 400);
   });
 
   const baralhoAtual = $derived(baralhos.find((b) => b.id === atual) ?? baralhos[0]);
@@ -83,7 +90,7 @@
       <h1 id="titulo-ritmo">{titulo}</h1>
       <p class="sub">
         {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}
-        em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7} Dá para voltar sem atropelo.{/if}
+        em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
       <LinhaDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
     </section>

@@ -8,6 +8,8 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 | 0.3 Servidor local, backup e restauração | **Passou**, com a mídia inteira (16.396 arquivos) |
 | 0.4 rslib fora do Qt | **Passou**: o programa Rust e o Anki deram revlog e cartões iguais, com SM-2 e com FSRS. As chaves próprias sobrevivem, mas há um achado sobre conflito |
 | 0.5 WASM (rslib + nossa camada) | **No PC, passou** em todos os critérios. Falta o teste no iPhone (fechar o PWA, Safari com a coleção) |
+| 0.6 Tauri no Windows | **Passou no que dá para ver daqui:** a interface, dentro do app, lê baralhos, resumo, histórico e plano pelo rslib, pela ponte única. A sessão de estudo dentro da janela ainda não foi feita (a janela estava com o autor) |
+| 0.7 Uma tela do Anki embutida | Não começou: precisa compilar a interface web do Anki (Node e dependências), o que não cabe no disco agora |
 
 ## Ambiente
 
@@ -199,7 +201,16 @@ Detalhe: o navegador não concedeu o "armazenamento persistente" (`navigator.sto
 
 ### O que falta: o teste no iPhone
 
-O iPhone só ativa o isolamento de origem (e com ele as threads) em HTTPS. Pela rede local em HTTP, não funciona. O caminho privado é o Tailscale, que já está instalado no PC, mas **não está conectado** (estado `NoState` em 14/12). Com o PC e o iPhone na mesma rede Tailscale, `tailscale serve` publica `http://127.0.0.1:8443` em HTTPS só para os aparelhos do autor. No iPhone, o teste:
+O iPhone só ativa o isolamento de origem (e com ele as threads) em HTTPS. Pela rede local em HTTP, não funciona. O caminho privado é o Tailscale, que já está instalado no PC, mas **não está conectado** (estado `NoState` em 14/12). Com o PC e o iPhone na mesma rede Tailscale, `tailscale serve` publica `http://127.0.0.1:8443` em HTTPS só para os aparelhos do autor.
+
+Já está pronto para o teste:
+
+- `experimentos/wasm/iniciar.sh` sobe o servidor de sincronização, a cópia preparada, o retransmissor e o Caddy, e encerra tudo no Ctrl+C (testado);
+- o Caddy aceita qualquer nome de host, então aceita o endereço `*.ts.net`;
+- há um service worker (`web/sw.js`) que guarda a página e o núcleo, para o PWA abrir sem internet. **Não deu para testá-lo no navegador embutido do app:** o registro falha com "erro desconhecido" mesmo com o arquivo acessível. Fica para o iPhone;
+- há ícones PNG e um manifesto para "Adicionar à Tela de Início".
+
+No iPhone, o teste:
 
 1. abrir a página no Safari, importar, abrir e responder 20 cartões;
 2. adicionar à Tela de Início;
@@ -207,10 +218,49 @@ O iPhone só ativa o isolamento de origem (e com ele as threads) em HTTPS. Pela 
 4. sincronizar;
 5. medir a primeira abertura pela rede.
 
+## Depois do 0.5: núcleo comum, interface e casca Windows
+
+### O contrato num crate comum
+
+`crates/ritfer-core` reúne a `Ponte` (a ponte única) e o `Nucleo` (o contrato JSON, ver [ARQUITETURA.md](ARQUITETURA.md)), e as cascas só transportam o JSON:
+
+- o wasm, o oráculo e a casca Tauri usam o mesmo crate;
+- depois da mudança, o oráculo continuou IGUAL ao Anki (SM-2, 300 respostas);
+- o núcleo ganhou `baralhos`, `escolher_baralho`, `desfazer`, `historico`, `resumo`, `config_ler`/`config_gravar` (só chaves `ritfer:*`) e `estado_sync`;
+- os rótulos dos botões saem do Anki em pt-BR e são reescritos na forma natural ("1,8 mês", "1,9 ano"), com teste.
+
+### A interface (Svelte 5)
+
+`ui/`: o plano de design está no início de `ui/src/tokens.css`, e o detalhe em [ARQUITETURA.md](ARQUITETURA.md).
+
+- **Hoje:** a linha do ritmo (365 dias de revisões, com a pausa de 161 dias nomeada), o plano de retomada (por prazo ou por tempo, com a cota do dia, os minutos pelo tempo médio medido de 6,8 s por resposta e a data estimada) e os baralhos.
+- **Estudo:** o cartão no iframe isolado, o compasso da sessão (uma batida por resposta, na cor da nota), os 4 botões com intervalo e tecla, desfazer, áudio e a batida que voa do botão até o compasso.
+- Conferido no navegador: tema claro e escuro, e celular de 375 px **sem rolagem e sem transbordamento** (escopo 17.6). `svelte-check` sem erros nem avisos.
+
+### 0.6: a casca Tauri
+
+`casca/tauri/`:
+
+- o comando `ritfer(pedido)` roda fora da thread da janela;
+- o protocolo `midia` só entrega nomes de arquivo da pasta de mídia;
+- a CSP da janela é restrita, e a permissão vai só para o núcleo.
+
+A primeira compilação levou 7 min 20 s, com o executável de depuração de 51 MB.
+
+**Rodada de 14/12:** o app abriu a cópia da coleção (em 52 ms). Com `RITFER_LOG=1`, o registro mostra a interface, dentro do WebView2 do Tauri, pedindo ao núcleo `historico`, `resumo`, `config_ler` e `baralhos`, com os dados reais da cópia. A tela Hoje apareceu igual à do navegador.
+
+O registro também revelou um defeito, já corrigido: a tela gravava o plano na coleção toda vez que abria. Isso marcava a coleção como modificada sem motivo (e a tabela `config` vai inteira na sincronização). Agora só grava quando o plano muda, e o registro confirmou que, depois da correção, a tela abre sem gravar.
+
+**Falta na 0.6:** uma sessão de estudo dentro da janela (a fila e as respostas pela ponte, no app), que o autor pode fazer à mão; e a compilação de produção, que embute `ui/dist` em vez de usar o Vite.
+
+### Marca
+
+Busca preliminar em [marca.md](marca.md): nenhum resultado para "Ritfer" no USPTO. No INPI, só dois processos arquivados de outra marca ("SPIRIT FERRETTI", classes 35 e 12).
+
 ## O que fica para depois
 
 - **0.5 no iPhone:** ver acima.
-- **Oráculo no CI** (escopo 17.13): os scripts já servem. Falta uma coleção de teste sem dado pessoal, porque a cópia do autor não sobe para o GitHub.
+- **Oráculo no CI** (escopo 17.13): **pronto, falta o repositório.** `oraculo/colecao_sintetica.py` gera uma coleção sem dado pessoal: 400 notas, 800 cartões, 134 revisões vencidas. O oráculo deu IGUAIS nela com SM-2 e com FSRS (230 respostas cada), e o teste das chaves passou nas 7 conferências. O workflow está em `.github/workflows/oraculo.yml`; roda quando houver um repositório no GitHub.
 - **Juntar as chaves `ritfer:*` em volta de toda sincronização** (achado do 0.4): vira requisito da camada própria na fase 1.
 - **Abrir uma cópia na interface gráfica do Anki 26.11** e sincronizar o Anki do PC com o servidor local: entra quando o servidor for usado de verdade (seção 7 do escopo).
 
