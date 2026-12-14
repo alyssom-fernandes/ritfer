@@ -19,3 +19,4 @@
 /experimentos/wasm/web/ritfer_wasm.wasm
 /ui/node_modules/
 /ui/dist/
+/casca/tauri/gen/

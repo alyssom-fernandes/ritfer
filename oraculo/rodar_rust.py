@@ -18,7 +18,7 @@ from pathlib import Path
 from comum import extrair_estado, ler_json, nova_copia, salvar_json
 
 RAIZ = Path(__file__).resolve().parent.parent
-EXE_PADRAO = RAIZ / "target" / "debug" / "ritfer-oraculo.exe"
+EXE_PADRAO = RAIZ / "target" / "debug" / ("ritfer-oraculo.exe" if sys.platform == "win32" else "ritfer-oraculo")
 
 
 def main() -> None:

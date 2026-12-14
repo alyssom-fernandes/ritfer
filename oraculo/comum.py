@@ -11,6 +11,7 @@ da coleção, nunca no perfil do Anki.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sqlite3
 import sys
@@ -18,7 +19,9 @@ from pathlib import Path
 
 import anki.collection  # noqa: F401  (importar antes de anki.scheduler evita import circular)
 
-ORIGINAL = Path(__file__).resolve().parent.parent / "dados" / "original" / "collection.anki2"
+# a cópia de partida; no CI, a coleção sintética (RITFER_ORIGINAL), sem dado pessoal
+ORIGINAL = Path(os.environ.get("RITFER_ORIGINAL") or
+                Path(__file__).resolve().parent.parent / "dados" / "original" / "collection.anki2")
 PERFIL_REAL = Path.home() / "AppData" / "Roaming" / "Anki2"
 
 
