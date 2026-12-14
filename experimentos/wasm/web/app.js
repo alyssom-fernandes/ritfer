@@ -81,9 +81,20 @@ const pronto = RitferNucleo({
   setInterval(buscarRespostas, 5);
   medidas.pagina_ms = Math.round(performance.now() - t0);
   const tem = M.FS.analyzePath(COLECAO).exists;
-  log(`módulo carregado; coleção no IndexedDB: ${tem ? "sim" : "não"}`);
+  log(`módulo carregado em ${medidas.pagina_ms} ms; coleção no IndexedDB: ${tem ? "sim" : "não"}`);
   return M;
 });
+
+// service worker: o PWA abre sem internet depois de fechado
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(
+    () => log("service worker registrado"),
+    (e) => log("service worker falhou:", e));
+}
+
+// modo do app: na Tela de Início do iPhone, "standalone"
+log("modo:", matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "PWA instalado" : "aba do navegador",
+    "· isolamento de origem:", self.crossOriginIsolated ? "sim" : "NÃO");
 
 // pede armazenamento persistente (o navegador pode recusar)
 if (navigator.storage && navigator.storage.persist) {
@@ -154,7 +165,7 @@ async function sincronizar() {
 
 function memoria() {
   return {
-    heap_wasm_mb: M ? +(M.HEAPU8.length / 2 ** 20).toFixed(1) : null,
+    heap_wasm_mb: M && M.HEAPU8 ? +(M.HEAPU8.length / 2 ** 20).toFixed(1) : null,
     js_heap_mb: performance.memory ? +(performance.memory.usedJSHeapSize / 2 ** 20).toFixed(1) : null,
   };
 }
