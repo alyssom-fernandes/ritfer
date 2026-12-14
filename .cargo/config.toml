@@ -1,0 +1,9 @@
+[build]
+# 5,9 GB de RAM: no máximo 2 rustc ao mesmo tempo
+jobs = 2
+
+[env]
+# o build do anki_proto grava aqui os descritores do protobuf; o oráculo os embute
+DESCRIPTORS_BIN = { value = "target/anki_descriptors.bin", relative = true }
+# protoc 31.1, a versão que o Anki fixa (build/ninja_gen/src/protobuf.rs)
+PROTOC = { value = ".ferramentas/protoc/bin/protoc.exe", relative = true }

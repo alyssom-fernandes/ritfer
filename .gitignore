@@ -10,3 +10,6 @@
 *.anki2-shm
 *.colpkg
 *.media.db2
+
+# ferramentas baixadas para o build (protoc)
+/.ferramentas/

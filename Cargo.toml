@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/ritfer-oraculo"]
+# o Anki tem o próprio workspace; os crates dele entram só como dependências
+exclude = ["anki-upstream"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+authors = ["Alyssom Fernandes"]
+
+# A máquina de desenvolvimento tem 5,9 GB de RAM e pouco disco: compilação sem
+# dados de depuração e sem otimização (os experimentos não precisam de velocidade).
+[profile.dev]
+debug = 0
+incremental = false

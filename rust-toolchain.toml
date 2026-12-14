@@ -1,0 +1,4 @@
+[toolchain]
+# a mesma versão que o Anki 26.11 fixa em anki-upstream/rust-toolchain.toml
+channel = "1.99.0"
+profile = "minimal"
