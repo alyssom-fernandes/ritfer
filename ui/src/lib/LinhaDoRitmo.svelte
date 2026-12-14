@@ -1,0 +1,195 @@
+<!--
+  A linha do ritmo: um ano de revisões, uma batida por dia. Os dias sem estudo
+  ficam como uma linha reta, e a pausa atual ganha nome. É o único movimento que
+  acontece sem o usuário pedir: as batidas sobem uma vez, da esquerda para a
+  direita, quando a tela abre.
+-->
+<script lang="ts">
+  import type { DiaHistorico } from "./nucleo";
+
+  let { dias, diasSemEstudar }: { dias: DiaHistorico[]; diasSemEstudar: number | null } = $props();
+
+  const N = 365;
+  const ALTURA = 72;
+  const formatoDia = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" });
+  const formatoMes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
+
+  const porDia = $derived.by(() => {
+    const v = new Array<number>(N).fill(0);
+    for (const d of dias) if (d.dias_atras >= 0 && d.dias_atras < N) v[N - 1 - d.dias_atras] = d.revisoes;
+    return v;
+  });
+  const maximo = $derived(Math.max(1, ...porDia));
+  const altura = (n: number) => (n === 0 ? 0 : 6 + (ALTURA - 10) * Math.sqrt(n / maximo));
+
+  // a pausa atual: do último dia com estudo até hoje
+  const pausa = $derived(
+    diasSemEstudar !== null && diasSemEstudar >= 7 ? Math.min(diasSemEstudar, N - 1) : 0,
+  );
+
+  // marcas de mês no eixo
+  const meses = $derived.by(() => {
+    const hoje = new Date();
+    const marcas: { x: number; rotulo: string }[] = [];
+    for (let i = 0; i < N; i++) {
+      const d = new Date(hoje);
+      d.setDate(hoje.getDate() - (N - 1 - i));
+      if (d.getDate() === 1) marcas.push({ x: i, rotulo: formatoMes.format(d).replace(".", "") });
+    }
+    return marcas;
+  });
+
+  let foco = $state<number | null>(null);
+  let svg: SVGSVGElement;
+  function mover(e: PointerEvent) {
+    const r = svg.getBoundingClientRect();
+    foco = Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - r.left) / r.width) * N)));
+  }
+  const dataDoFoco = $derived.by(() => {
+    if (foco === null) return "";
+    const d = new Date();
+    d.setDate(d.getDate() - (N - 1 - foco));
+    return formatoDia.format(d);
+  });
+</script>
+
+<figure class="linha">
+  <svg
+    bind:this={svg}
+    viewBox="0 0 {N} {ALTURA + 18}"
+    preserveAspectRatio="none"
+    role="img"
+    aria-label="Revisões por dia nos últimos 365 dias{pausa ? `; ${pausa} dias sem estudar até hoje` : ''}"
+    onpointermove={mover}
+    onpointerleave={() => (foco = null)}
+  >
+    <line class="base" x1="0" x2={N} y1={ALTURA} y2={ALTURA} />
+    {#if pausa}
+      <line class="silencio" x1={N - 1 - pausa + 1} x2={N - 1} y1={ALTURA} y2={ALTURA} />
+    {/if}
+    {#each porDia as n, i (i)}
+      {#if n > 0}
+        <rect
+          class="batida"
+          class:focada={foco === i}
+          x={i + 0.18}
+          y={ALTURA - altura(n)}
+          width="0.64"
+          height={altura(n)}
+          rx="0.32"
+          style:--atraso="{Math.round((i / N) * 700)}ms"
+        />
+      {/if}
+    {/each}
+    {#each meses as m (m.x)}
+      <line class="mes" x1={m.x} x2={m.x} y1={ALTURA + 3} y2={ALTURA + 6} />
+    {/each}
+    {#if foco !== null}
+      <line class="cursor" x1={foco + 0.5} x2={foco + 0.5} y1="0" y2={ALTURA} />
+    {/if}
+  </svg>
+  <div class="meses" aria-hidden="true">
+    {#each meses as m (m.x)}
+      <span style:left="{(m.x / N) * 100}%">{m.rotulo}</span>
+    {/each}
+  </div>
+  <span class="hoje" aria-hidden="true"><span class="pulso"></span></span>
+  {#if pausa}
+    <figcaption class="nome-pausa" style:left="{((N - 1 - pausa / 2) / N) * 100}%">
+      {pausa} dias de pausa
+    </figcaption>
+  {/if}
+  <div class="dica" class:visivel={foco !== null} aria-hidden="true">
+    {#if foco !== null}
+      <strong>{porDia[foco] || "Nenhuma"}</strong>
+      {porDia[foco] === 1 ? "revisão" : "revisões"} em {dataDoFoco}
+    {/if}
+  </div>
+</figure>
+
+<style>
+  .linha {
+    position: relative;
+    margin: 0;
+    padding-bottom: 22px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 110px;
+    overflow: visible;
+    cursor: crosshair;
+  }
+  .base { stroke: var(--linha-forte); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .silencio {
+    stroke: var(--ritmo);
+    stroke-width: 2;
+    stroke-dasharray: 2 5;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.7;
+  }
+  .batida {
+    fill: var(--tinta);
+    opacity: 0.78;
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: sobe var(--d-lenta) var(--mola) both;
+    animation-delay: var(--atraso);
+  }
+  .batida.focada { fill: var(--ritmo); opacity: 1; }
+  @keyframes sobe { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .mes { stroke: var(--linha-forte); vector-effect: non-scaling-stroke; }
+  .cursor { stroke: var(--ritmo); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; }
+  .meses {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 16px;
+    font-size: var(--t-1);
+    color: var(--nevoa);
+  }
+  .meses span { position: absolute; transform: translateX(-2px); }
+  .hoje {
+    position: absolute;
+    right: -4px;
+    top: calc(110px * 72 / 90 - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ritmo);
+  }
+  .pulso {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ritmo);
+    animation: pulso 2.4s var(--mola) infinite;
+  }
+  @keyframes pulso { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pulso { animation: none; opacity: 0; } }
+  .nome-pausa {
+    position: absolute;
+    top: calc(110px * 72 / 90 - 30px);
+    transform: translateX(-50%);
+    font-size: var(--t-1);
+    font-weight: 560;
+    color: var(--ritmo);
+    white-space: nowrap;
+    background: var(--papel);
+    padding: 2px 8px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--ritmo-suave);
+  }
+  .dica {
+    position: absolute;
+    right: 0;
+    top: -26px;
+    font-size: var(--t-1);
+    color: var(--grafite);
+    opacity: 0;
+    transition: opacity var(--d-rapida);
+  }
+  .dica.visivel { opacity: 1; }
+  .dica strong { color: var(--tinta); font-weight: 650; }
+</style>

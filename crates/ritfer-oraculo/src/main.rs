@@ -5,20 +5,13 @@
 // Reproduz um `roteiro.json` (gerado por `oraculo/gerar_roteiro.py`) numa cópia
 // da coleção, usando o rslib do Anki 26.11 sem Qt e sem Python. Toda chamada ao
 // núcleo passa pela ponte única: `Backend::run_service_method(serviço, método,
-// bytes protobuf)`. Os números de serviço e de método são lidos dos descritores
-// do protobuf gerados no build do `anki_proto` (padrão do Cardly, server/src/rpc.rs),
-// não ficam fixos no código.
+// bytes protobuf)`, a `Ponte` do ritfer-core.
 //
 // Uso: ritfer-oraculo COLECAO.anki2 ROTEIRO.json
 
-use std::collections::HashMap;
 use std::path::Path;
 use std::path::PathBuf;
 
-use anki::backend::init_backend;
-use anki::backend::Backend;
-use anki_proto::backend::BackendError;
-use anki_proto::backend::BackendInit;
 use anki_proto::cards::CardId;
 use anki_proto::collection::CloseCollectionRequest;
 use anki_proto::collection::OpenCollectionRequest;
@@ -29,63 +22,14 @@ use anki_proto::scheduler::GetQueuedCardsRequest;
 use anki_proto::scheduler::QueuedCards;
 use anki_proto::scheduler::SchedTimingTodayResponse;
 use anki_proto::scheduler::SchedulingStates;
-use anyhow::anyhow;
 use anyhow::bail;
 use anyhow::Context;
 use anyhow::Result;
-use prost::Message;
+use ritfer_core::Ponte;
 use serde::Deserialize;
 
 /// Descritores do protobuf da versão do Anki fixada (gravados pelo build do anki_proto).
 const DESCRIPTORS: &[u8] = include_bytes!(env!("DESCRIPTORS_BIN"));
-
-/// A ponte única: um backend do rslib e a tabela nome -> (serviço, método).
-struct Ponte {
-    backend: Backend,
-    metodos: HashMap<(String, String), (u32, u32)>,
-}
-
-impl Ponte {
-    fn nova() -> Result<Self> {
-        let pool = prost_reflect::DescriptorPool::decode(DESCRIPTORS)?;
-        let (_, servicos) = anki_proto_gen::get_services(&pool);
-        let mut metodos = HashMap::new();
-        for servico in &servicos {
-            for metodo in servico.all_methods() {
-                metodos.insert(
-                    (servico.name.clone(), metodo.name.clone()),
-                    (servico.index as u32, metodo.index as u32),
-                );
-            }
-        }
-        let backend = init_backend(&BackendInit::default().encode_to_vec())
-            .map_err(|e| anyhow!("init_backend: {e}"))?;
-        Ok(Self { backend, metodos })
-    }
-
-    /// Chama `servico.metodo` (nomes do .proto: "BackendSchedulerService", "answer_card").
-    fn chamar<O: Message + Default>(
-        &self,
-        servico: &str,
-        metodo: &str,
-        entrada: &impl Message,
-    ) -> Result<O> {
-        let &(s, m) = self
-            .metodos
-            .get(&(servico.to_string(), metodo.to_string()))
-            .ok_or_else(|| anyhow!("método desconhecido: {servico}.{metodo}"))?;
-        match self
-            .backend
-            .run_service_method(s, m, &entrada.encode_to_vec())
-        {
-            Ok(saida) => Ok(O::decode(saida.as_slice())?),
-            Err(erro) => {
-                let erro = BackendError::decode(erro.as_slice())?;
-                bail!("{servico}.{metodo}: {}", erro.message)
-            }
-        }
-    }
-}
 
 #[derive(Deserialize)]
 struct Roteiro {
@@ -126,7 +70,7 @@ fn main() -> Result<()> {
         &std::fs::read_to_string(&args[2]).with_context(|| format!("lendo {}", args[2]))?,
     )?;
 
-    let ponte = Ponte::nova()?;
+    let ponte = Ponte::nova(DESCRIPTORS)?;
     let (midia, midia_db) = caminhos_de_midia(&colecao);
     let _: Empty = ponte.chamar(
         COL,

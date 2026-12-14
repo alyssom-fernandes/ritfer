@@ -1,0 +1,17 @@
+[package]
+name = "ritfer-core"
+description = "Camada de aplicação do Ritfer: a ponte única para o rslib e o contrato JSON usado pelas cascas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+anki = { path = "../../anki-upstream/rslib", features = ["rustls"] }
+anki_proto = { path = "../../anki-upstream/rslib/proto" }
+anki_proto_gen = { path = "../../anki-upstream/rslib/proto_gen" }
+anyhow = "1.0.98"
+prost = "0.14"
+prost-reflect = "0.16.5"
+serde_json = "1.0.140"

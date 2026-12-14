@@ -1,0 +1,133 @@
+/* Ritfer: tokens de design.
+   Conceito: ritmo. Cada resposta é uma batida; a sessão, um compasso.
+   Uma família (Mona Sans variável): largura expandida para números que contam
+   a história (acúmulo, cota), largura normal para o resto. */
+
+:root {
+  /* cor: funções, não enfeite */
+  --papel: #f3f4f8;
+  --superficie: #ffffff;
+  --superficie-2: #eceef4;
+  --tinta: #171a2c;
+  --grafite: #5c6279;
+  --nevoa: #9aa0b6;
+  --linha: rgb(23 26 44 / 0.09);
+  --linha-forte: rgb(23 26 44 / 0.16);
+  --ritmo: #5847ff;
+  --ritmo-suave: rgb(88 71 255 / 0.1);
+
+  /* as quatro notas, na semântica que o usuário de Anki já conhece */
+  --nota-1: #e5484d;
+  --nota-2: #c9772b;
+  --nota-3: #1a9e75;
+  --nota-4: #3b6fe0;
+
+  /* contagens: novos, aprendizado, revisão */
+  --c-novo: #3b6fe0;
+  --c-aprendizado: #e5484d;
+  --c-revisao: #1a9e75;
+
+  /* tipo: escala de terça maior (1,25) sobre 15 px */
+  --fonte: "Mona Sans Variable", "Segoe UI Variable", system-ui, sans-serif;
+  --t-1: 0.75rem;   /* 12 */
+  --t0: 0.9375rem;  /* 15 */
+  --t1: 1.172rem;   /* 18,75 */
+  --t2: 1.465rem;   /* 23,4 */
+  --t3: 1.831rem;   /* 29,3 */
+  --t4: 2.289rem;   /* 36,6 */
+  --t5: 2.861rem;   /* 45,8 */
+  --t6: 3.576rem;   /* 57,2 */
+
+  /* espaço: múltiplos de 4 */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px; --e8: 64px;
+
+  /* raio por hierarquia: o palco do cartão é o único elemento grande e macio */
+  --r-palco: 20px;
+  --r-controle: 10px;
+  --r-mini: 6px;
+
+  /* movimento: entra rápido, assenta devagar */
+  --mola: cubic-bezier(0.22, 1, 0.36, 1);
+  --saida: cubic-bezier(0.55, 0, 0.75, 0.15);
+  --d-rapida: 140ms;
+  --d-media: 280ms;
+  --d-lenta: 520ms;
+
+  --sombra-palco: 0 1px 0 rgb(23 26 44 / 0.04), 0 12px 32px -12px rgb(23 26 44 / 0.18);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #0f1220;
+    --superficie: #171b2c;
+    --superficie-2: #1f2438;
+    --tinta: #e9ebf5;
+    --grafite: #9096ae;
+    --nevoa: #646a83;
+    --linha: rgb(233 235 245 / 0.08);
+    --linha-forte: rgb(233 235 245 / 0.16);
+    --ritmo: #8274ff;
+    --ritmo-suave: rgb(130 116 255 / 0.14);
+    --nota-1: #ff6b6f;
+    --nota-2: #e3954f;
+    --nota-3: #3cc48f;
+    --nota-4: #6b93ff;
+    --c-novo: #6b93ff;
+    --c-aprendizado: #ff6b6f;
+    --c-revisao: #3cc48f;
+    --sombra-palco: 0 1px 0 rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-rapida: 0ms; --d-media: 0ms; --d-lenta: 0ms; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: var(--t0);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--ritmo);
+  outline-offset: 2px;
+  border-radius: var(--r-mini);
+}
+
+::selection { background: var(--ritmo-suave); }
+
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+kbd {
+  font: inherit;
+  font-size: var(--t-1);
+  font-weight: 550;
+  color: var(--grafite);
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border-radius: 5px;
+  border: 1px solid var(--linha-forte);
+  border-bottom-width: 2px;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1.5;
+}
+
+/* algarismos de largura fixa só onde números se alinham ou mudam no lugar */
+table, .tabular { font-variant-numeric: tabular-nums; }

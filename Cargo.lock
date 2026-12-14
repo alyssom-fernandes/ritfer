@@ -2380,7 +2380,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ritfer-oraculo"
+name = "ritfer-core"
 version = "0.0.0"
 dependencies = [
  "anki",
@@ -2389,6 +2389,17 @@ dependencies = [
  "anyhow",
  "prost",
  "prost-reflect",
+ "serde_json",
+]
+
+[[package]]
+name = "ritfer-oraculo"
+version = "0.0.0"
+dependencies = [
+ "anki_proto",
+ "anyhow",
+ "prost",
+ "ritfer-core",
  "serde",
  "serde_json",
 ]
