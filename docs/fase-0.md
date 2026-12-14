@@ -7,7 +7,7 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 | 0.1 Leitura e inventário | **Passou** |
 | 0.3 Servidor local, backup e restauração | **Passou**, com a mídia inteira (16.396 arquivos) |
 | 0.4 rslib fora do Qt | **Passou**: o programa Rust e o Anki deram revlog e cartões iguais, com SM-2 e com FSRS. As chaves próprias sobrevivem, mas há um achado sobre conflito |
-| 0.5 WASM | Não começou: decisão do autor |
+| 0.5 WASM (rslib + nossa camada) | **No PC, passou** em todos os critérios. Falta o teste no iPhone (fechar o PWA, Safari com a coleção) |
 
 ## Ambiente
 
@@ -26,6 +26,15 @@ Instalado nesta fase (tamanhos medidos):
 | SDK do Windows 11 (10.0.26100) | `Program Files (x86)\Windows Kits` | 1,7 GB |
 | Bibliotecas Rust baixadas | `%USERPROFILE%\.cargo\registry` | 440 MB |
 | Compilação do oráculo | `C:\dev\ritfer\target` (fora do git) | 1,3 GB |
+
+Para o 0.5:
+
+| O quê | Onde | Tamanho |
+|---|---|---|
+| Rust nightly-2026-12-13 com `rust-src` (para o `-Zbuild-std`) | `%USERPROFILE%\.rustup` | 669 MB |
+| emsdk 4.0.7 (a versão do Kioku), com o Python e o Node próprios | `C:\dev\ritfer\.ferramentas\emsdk` (fora do git) | 1,6 GB |
+| Caddy 2.11.9 (checksum conferido com o do release) | `C:\dev\ritfer\.ferramentas\caddy` (fora do git) | 50 MB |
+| Compilação wasm | `experimentos\wasm\target` (fora do git) | 1,1 GB |
 
 As Build Tools só instalaram pelo PowerShell de administrador do autor: pelo `winget` desta sessão, o pedido de administrador não aparecia e a instalação terminava com o código 1602.
 
@@ -143,9 +152,64 @@ Script: `oraculo/chaves_config.py`, com o servidor local. **Rodada de 14/12: 7 d
 
 **"Abrir no Anki original":** feito com o pacote `anki` 26.11, o mesmo núcleo (build `3bd44804`) do Anki do PC, incluindo o "Verificar banco de dados". Abrir a cópia na interface gráfica do Anki ainda não foi feito.
 
+## 0.5 Núcleo em WebAssembly (plano A do navegador)
+
+Código em `experimentos/wasm/`:
+
+- `src/main.rs`: rslib + a nossa camada, compilados para `wasm32-unknown-emscripten`. A página manda pedidos em JSON (`abrir`, `fila`, `responder`, `entrar`, `sincronizar`), e o código Rust os converte em chamadas protobuf pela ponte única `run_service_method`. A interface nunca vê protobuf (decisão 4 do escopo).
+- O núcleo roda numa thread do emscripten (`-sPROXY_TO_PTHREAD`), e a thread principal do navegador fica livre para o sistema de arquivos e os sockets. A página põe o pedido numa fila e busca a resposta.
+- `web/`: a página de teste, o Caddyfile com COOP/COEP e compressão, e o retransmissor WebSocket → TCP. O retransmissor só deixa passar para o servidor de sincronização local; não é um proxy aberto.
+- `patches/`: os patches de dependências do Kioku. Três foram adaptados às versões da 26.11; ver `patches/README.md`.
+
+### Como foi feito sem mexer no rslib
+
+A receita do Kioku não serviu como estava. Os patches dele são para versões mais antigas do tokio, do mio e do socket2, e a 26.11 exige tokio `^1.51.6`. Os três foram adaptados às versões do `Cargo.lock` da 26.11. O tokio 1.54 ainda passou a proibir `net` e `signal` no emscripten, e o rslib usa os dois (o hyper da sincronização usa `net`; o servidor de sincronização embutido usa `tokio::signal`). O patch libera os dois, como na versão que o Kioku usava. Outros dois detalhes:
+
+- o código C (SQLite, zstd, ring) precisa de `CFLAGS_wasm32_unknown_emscripten=-pthread`;
+- o workspace do wasm é separado, com lock próprio, para que os patches não afetem o build nativo do 0.4.
+
+**O rslib não foi modificado em nenhuma linha.**
+
+### Rodada de 14/12 no PC (navegador embutido do app Claude, Chromium 156)
+
+A cópia da coleção foi enviada antes ao servidor local, por uma sincronização completa (`oraculo/wasm_teste.py preparar`). Assim, a sincronização do navegador é a normal (delta).
+
+| Critério (escopo 17.1) | Resultado |
+|---|---|
+| Compila sem modificar o rslib | **OK**. Compilação limpa em 7 min 15 s, com 2 tarefas em paralelo |
+| Roda com COOP/COEP no nosso Caddy | **OK**: `crossOriginIsolated = true`, `SharedArrayBuffer` disponível, 6 threads |
+| Abre a cópia no navegador | **OK**: a cópia da coleção do autor (1,2 MB), guardada no IndexedDB |
+| Responde 20 cartões | **OK**: 20 respostas, de 1 a 14 ms cada; a fila foi de 1.000 para 980 revisões |
+| Delta sync com o servidor local | **OK**: sincronização normal em 58 ms no núcleo (185 ms com a página). `oraculo/wasm_teste.py conferir` achou no servidor as 20 revisões, com os mesmos cartões e as mesmas notas |
+| Sobrevive a recarregar a página | **OK**: depois de recarregar, a coleção volta do IndexedDB com as 20 respostas (980 revisões, 3 em aprendizado) |
+| Sobrevive a fechar o PWA no iPhone; o Safari não encerra a aba | **Falta**: precisa de HTTPS até o iPhone (ver abaixo) |
+
+**Medidas** (servidor local, sem rede real no caminho; no iPhone vão ser maiores):
+
+| Medida | Valor |
+|---|---|
+| `ritfer_wasm.wasm` | 24,5 MB; **8,0 MB transferidos** com zstd (7,8 MB com gzip -9). O Kioku, com o Anki inteiro, registra 97 MB (31 MB comprimidos) |
+| `ritfer_wasm.js` | 119 KB; 34 KB transferidos |
+| Do início da página ao núcleo pronto | 0,75 s na primeira vez; 0,42–0,50 s depois de recarregar |
+| Abrir a coleção | 77 ms na primeira vez; 21–78 ms depois |
+| Memória do wasm | **64 MB** do início ao fim (a memória inicial), com a coleção aberta, 20 respostas e uma sincronização |
+| Heap JavaScript | 17–24 MB |
+
+Detalhe: o navegador não concedeu o "armazenamento persistente" (`navigator.storage.persist()`). Isso é comum fora de um PWA instalado e tem de ser medido de novo no iPhone, com o PWA instalado.
+
+### O que falta: o teste no iPhone
+
+O iPhone só ativa o isolamento de origem (e com ele as threads) em HTTPS. Pela rede local em HTTP, não funciona. O caminho privado é o Tailscale, que já está instalado no PC, mas **não está conectado** (estado `NoState` em 14/12). Com o PC e o iPhone na mesma rede Tailscale, `tailscale serve` publica `http://127.0.0.1:8443` em HTTPS só para os aparelhos do autor. No iPhone, o teste:
+
+1. abrir a página no Safari, importar, abrir e responder 20 cartões;
+2. adicionar à Tela de Início;
+3. fechar o PWA, abrir de novo e conferir as contagens;
+4. sincronizar;
+5. medir a primeira abertura pela rede.
+
 ## O que fica para depois
 
-- **0.5 (WASM):** espera a decisão do autor.
+- **0.5 no iPhone:** ver acima.
 - **Oráculo no CI** (escopo 17.13): os scripts já servem. Falta uma coleção de teste sem dado pessoal, porque a cópia do autor não sobe para o GitHub.
 - **Juntar as chaves `ritfer:*` em volta de toda sincronização** (achado do 0.4): vira requisito da camada própria na fase 1.
 - **Abrir uma cópia na interface gráfica do Anki 26.11** e sincronizar o Anki do PC com o servidor local: entra quando o servidor for usado de verdade (seção 7 do escopo).
@@ -169,6 +233,22 @@ cargo build -p ritfer-oraculo
 cd oraculo
 ..\.venv-oraculo\Scripts\python.exe rodar_rust.py ..\dados\e04\sm2\oraculo ..\dados\e04\sm2\rust
 ..\.venv-oraculo\Scripts\python.exe comparar.py ..\dados\e04\sm2\oraculo\estado.json ..\dados\e04\sm2\rust\estado.json
+```
+
+O 0.5 (no Git Bash):
+
+```bash
+cd /c/dev/ritfer/experimentos/wasm
+bash tools/preparar_dependencias.sh
+source ./ambiente.sh && cargo build --release
+cp target/wasm32-unknown-emscripten/release/ritfer-wasm.js web/ritfer_wasm.js
+cp target/wasm32-unknown-emscripten/release/ritfer_wasm.wasm web/
+# em terminais separados:
+cd ../../oraculo && ../.venv-oraculo/Scripts/python.exe servidor.py ../dados/e05/servidor
+../.venv-oraculo/Scripts/python.exe wasm_teste.py preparar ../dados/e05
+cd ../experimentos/wasm/web && ../../../.venv-oraculo/Scripts/python.exe retransmissor.py
+RITFER_TESTE='C:\dev\ritfer\dados\e05\navegador' ../../../.ferramentas/caddy/caddy.exe run --config Caddyfile
+# abrir http://localhost:8443/, depois: python wasm_teste.py conferir ../dados/e05
 ```
 
 A cópia de partida é `dados\original\collection.anki2`, somente leitura. É uma cópia do arquivo do perfil feita em 14/12, com o mesmo SHA-256 do original.
