@@ -1,0 +1,8 @@
+{
+  "name": "Ritfer (experimento 0.5)",
+  "short_name": "Ritfer 0.5",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}

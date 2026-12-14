@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritfer · experimento 0.5</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 640px; padding: 12px; }
+  h1 { font-size: 1.1rem; margin: 0 0 8px; }
+  .linha { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  button { font: inherit; padding: 8px 12px; }
+  #cartao { width: 100%; height: 220px; border: 1px solid #8884; border-radius: 6px; }
+  #contagens { font-variant-numeric: tabular-nums; }
+  #log { font: 12px ui-monospace, monospace; white-space: pre-wrap; max-height: 40vh; overflow: auto;
+         background: #8881; padding: 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>Ritfer · experimento 0.5 (núcleo em WebAssembly)</h1>
+<div class="linha">
+  <button id="importar">Importar coleção de teste</button>
+  <button id="abrir">Abrir</button>
+  <button id="sincronizar">Sincronizar</button>
+</div>
+<div id="contagens">—</div>
+<!-- cartão: HTML de terceiros, isolado (escopo 8 e 17.10) -->
+<iframe id="cartao" sandbox title="cartão"></iframe>
+<div class="linha">
+  <button id="verso">Mostrar resposta (espaço)</button>
+  <button data-nota="1">1 De novo</button>
+  <button data-nota="2">2 Difícil</button>
+  <button data-nota="3">3 Bom</button>
+  <button data-nota="4">4 Fácil</button>
+</div>
+<div id="log"></div>
+<script src="ritfer_wasm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

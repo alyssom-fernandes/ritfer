@@ -1,0 +1,10 @@
+--- src/sys/unix.rs
++++ src/sys/unix.rs
+@@ -434,6 +434,7 @@
+     target_os = "espidf",
+     target_os = "vita",
+     target_os = "cygwin",
++    target_os = "emscripten",
+ ))]
+ type IovLen = c_int;
+ #[cfg(target_os = "nuttx")]

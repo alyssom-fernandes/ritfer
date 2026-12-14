@@ -1,0 +1,36 @@
+[build]
+target = "wasm32-unknown-emscripten"
+jobs = 2
+
+[env]
+DESCRIPTORS_BIN = { value = "target/anki_descriptors.bin", relative = true }
+# o código C (SQLite, zstd, ring) também precisa de threads (Kioku, build_rust.sh)
+CFLAGS_wasm32_unknown_emscripten = "-pthread"
+CXXFLAGS_wasm32_unknown_emscripten = "-pthread"
+
+[target.wasm32-unknown-emscripten]
+linker = "emcc.bat"
+rustflags = [
+  "-C", "panic=abort",
+  "-C", "target-feature=+atomics,+bulk-memory,+mutable-globals",
+  "--cfg", "tokio_unstable",
+  "--cfg", "mio_unsupported_force_poll_poll",
+  "--cfg", "mio_unsupported_force_waker_pipe",
+  # emscripten: threads, núcleo numa pthread, sistema de arquivos com IndexedDB
+  "-C", "link-arg=-pthread",
+  "-C", "link-arg=-sPROXY_TO_PTHREAD",
+  "-C", "link-arg=-sPTHREAD_POOL_SIZE=6",
+  "-C", "link-arg=-sALLOW_MEMORY_GROWTH",
+  "-C", "link-arg=-sINITIAL_MEMORY=64MB",
+  "-C", "link-arg=-sSTACK_SIZE=5MB",
+  "-C", "link-arg=-sFORCE_FILESYSTEM",
+  "-C", "link-arg=-lidbfs.js",
+  "-C", "link-arg=-sMODULARIZE",
+  "-C", "link-arg=-sEXPORT_NAME=RitferNucleo",
+  "-C", "link-arg=-sEXPORTED_FUNCTIONS=_main,_ritfer_enviar,_ritfer_receber,_ritfer_liberar,_malloc,_free",
+  "-C", "link-arg=-sEXPORTED_RUNTIME_METHODS=FS,IDBFS,UTF8ToString,stringToNewUTF8,HEAPU8",
+]
+
+[unstable]
+# std recompilada com atomics (threads do emscripten), como o Kioku
+build-std = ["std", "panic_abort"]

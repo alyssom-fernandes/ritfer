@@ -1,0 +1,38 @@
+# Experimento 0.5: rslib + camada do Ritfer compilados para wasm32-unknown-emscripten.
+# Workspace separado, porque os patches de dependências abaixo valem só para o wasm.
+[package]
+name = "ritfer-wasm"
+version = "0.0.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+authors = ["Alyssom Fernandes"]
+publish = false
+
+[workspace]
+
+[dependencies]
+anki = { path = "../../anki-upstream/rslib", features = ["rustls"] }
+anki_proto = { path = "../../anki-upstream/rslib/proto" }
+anki_proto_gen = { path = "../../anki-upstream/rslib/proto_gen" }
+anyhow = "1.0.98"
+prost = "0.14"
+prost-reflect = "0.16.5"
+serde_json = "1.0.140"
+
+# Patches de emscripten do Kioku (krmanik/kioku, web/patches, AGPL-3.0-or-later),
+# aplicados em cópias das versões exatas por tools/preparar_dependencias.sh.
+# O rslib não é modificado.
+[patch.crates-io]
+mio = { path = "dependencias/mio-1.2.4" }
+tokio = { path = "dependencias/tokio-1.54.1" }
+socket2 = { path = "dependencias/socket2-0.6.5" }
+reqwest = { path = "dependencias/reqwest-0.12.23" }
+ring = { path = "dependencias/ring-0.17.14" }
+
+# Kioku, web/tools/build_rust.sh: em opt-level 3 o despacho do backend virou uma
+# função wasm enorme e o Safari do iPhone encerrava a aba; em "s" não.
+[profile.release]
+opt-level = "s"
+panic = "abort"
+debug = 0
+incremental = false

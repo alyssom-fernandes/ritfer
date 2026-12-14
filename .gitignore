@@ -13,3 +13,7 @@
 
 # ferramentas baixadas para o build (protoc)
 /.ferramentas/
+/experimentos/wasm/dependencias/
+/experimentos/wasm/target/
+/experimentos/wasm/web/ritfer_wasm.js
+/experimentos/wasm/web/ritfer_wasm.wasm

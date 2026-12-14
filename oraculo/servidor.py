@@ -91,3 +91,11 @@ def sincronizar(col, auth, midia: bool = False, preferir_envio: bool | None = No
 def esperar_midia(col) -> None:
     while col.media_sync_status().active:
         time.sleep(0.2)
+
+
+if __name__ == "__main__":
+    # Uso: python servidor.py PASTA  -> roda o servidor até ser encerrado
+    pasta = Path(sys.argv[1])
+    with Servidor(pasta, log=pasta.parent / "servidor.log") as s:
+        print(f"servidor de sincronização em {ENDPOINT} (pid {s.proc.pid}), dados em {pasta}", flush=True)
+        s.proc.wait()

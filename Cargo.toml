@@ -2,7 +2,7 @@
 resolver = "2"
 members = ["crates/ritfer-oraculo"]
 # o Anki tem o próprio workspace; os crates dele entram só como dependências
-exclude = ["anki-upstream"]
+exclude = ["anki-upstream", "experimentos"]
 
 [workspace.package]
 version = "0.0.0"
