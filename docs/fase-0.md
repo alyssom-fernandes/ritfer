@@ -5,17 +5,29 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 | Etapa | Situação |
 |---|---|
 | 0.1 Leitura e inventário | **Passou** |
-| 0.3 Servidor local, backup e restauração | **Mecanismo passou com 300 arquivos de mídia.** Falta rodar com a mídia inteira, o que depende de espaço em disco |
-| 0.4 rslib fora do Qt | **O lado Anki está pronto e validado. As chaves próprias foram testadas: sobrevivem, mas há um achado importante.** Falta o programa Rust, que depende de espaço em disco |
+| 0.3 Servidor local, backup e restauração | **Passou**, com a mídia inteira (16.396 arquivos) |
+| 0.4 rslib fora do Qt | **Passou**: o programa Rust e o Anki deram revlog e cartões iguais, com SM-2 e com FSRS. As chaves próprias sobrevivem, mas há um achado sobre conflito |
 | 0.5 WASM | Não começou: decisão do autor |
 
 ## Ambiente
 
 - Windows 11, 12 CPUs lógicas, 5,9 GB de RAM.
-- **Disco C: com 1,5 GB livres de 238 GB** (medido em 14/12, ~16h). É a única unidade. Ver "Bloqueio" no fim.
-- Instalado nesta fase: só o ambiente virtual `.venv-oraculo` (51 MB, fora do git), com o Python 3.14 que já existia e o pacote `anki==26.11`. O build hash do pacote é `3bd44804`, o mesmo commit do submódulo.
+- Disco C: começou a sessão com 1,5 GB livres. O autor liberou espaço e pausou as atualizações do Windows até 18/01/2027. Ao fim da fase, eram 6,9 GB livres.
 - O Anki instalado no PC também é 26.11. O executável não traz `python.exe`, e os `.pyc` são para o Python 3.13; por isso o oráculo usa o pacote do PyPI.
-- **Não instalados:** Rust, `protoc`, Visual Studio Build Tools.
+
+Instalado nesta fase (tamanhos medidos):
+
+| O quê | Onde | Tamanho |
+|---|---|---|
+| Ambiente virtual com `anki==26.11` (build hash `3bd44804`, o mesmo commit do submódulo) | `C:\dev\ritfer\.venv-oraculo` (fora do git) | 51 MB |
+| Rust 1.99.0, perfil mínimo (a versão que o Anki fixa) | `%USERPROFILE%\.rustup`, `.cargo` | 591 MB + 13 MB |
+| protoc 31.1 (hash conferido com o que o Anki fixa em `build/ninja_gen/src/protobuf.rs`) | `C:\dev\ritfer\.ferramentas\protoc` (fora do git) | 3 MB |
+| Visual Studio Build Tools 2022 (só o compilador C++ x64) | `Program Files (x86)\Microsoft Visual Studio\2022\BuildTools` | 1,7 GB |
+| SDK do Windows 11 (10.0.26100) | `Program Files (x86)\Windows Kits` | 1,7 GB |
+| Bibliotecas Rust baixadas | `%USERPROFILE%\.cargo\registry` | 440 MB |
+| Compilação do oráculo | `C:\dev\ritfer\target` (fora do git) | 1,3 GB |
+
+As Build Tools só instalaram pelo PowerShell de administrador do autor: pelo `winget` desta sessão, o pedido de administrador não aparecia e a instalação terminava com o código 1602.
 
 ## 0.1 Leitura e inventário: passou
 
@@ -31,22 +43,24 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 
 Script: `oraculo/backup_restauracao.py`. Servidor: o oficial do Anki 26.11 (`python -m anki.syncserver`), ouvindo só em `127.0.0.1:27701`, com usuário e senha de teste (`oraculo/servidor.py`).
 
-**Rodada de 14/12, com 300 arquivos de mídia (9,1 MB): 7 de 7 conferências passaram.**
+**Rodada de 14/12, com a mídia inteira (16.396 arquivos, 260,6 MB): 7 de 7 conferências passaram**, em 11 min 33 s. A rodada anterior, com 300 arquivos (9,1 MB), também passou.
 
 | # | Conferência | Resultado |
 |---|---|---|
 | 1 | Cliente 1 (cópia da coleção + mídia) faz a sincronização completa (envio) e a de mídia | OK |
 | 2 | Cliente 2 (vazio) recebe a coleção inteira | OK |
 | 2 | Cliente 2 igual ao 1: cartões, notas, revlog e baralhos | OK |
-| 2 | Mídia do cliente 2 igual: SHA-256 de cada arquivo | OK (300 de 300) |
-| 3 | Backup `.colpkg` com mídia | OK (9,0 MB) |
+| 2 | Mídia do cliente 2 igual: SHA-256 de cada arquivo | OK (16.396 de 16.396) |
+| 3 | Backup `.colpkg` com mídia | OK (246,5 MB) |
 | 4 | Restaurado numa pasta vazia igual ao cliente 1 | OK |
-| 4 | Mídia restaurada igual (SHA-256) | OK (300 de 300) |
+| 4 | Mídia restaurada igual (SHA-256) | OK (16.396 de 16.396) |
 | 5 | Depois da restauração, o servidor pede | **sincronização completa** (informativo) |
 
 O item 5 confirma a seção 7 do escopo: restaurar um backup leva a uma sincronização completa, e o app precisa mostrar a tela que explica os dois lados antes dela.
 
-**Falta:** rodar `python backup_restauracao.py ..\dados\e3 --midia 0`, com a mídia inteira (16.396 arquivos; o perfil tem 308 MB). O cliente 1, o servidor, o cliente 2, o backup e a restauração guardam cada um uma cópia da mídia. Isso não cabe com folga em 1,5 GB livres.
+O teste ocupou 1,4 GB ao mesmo tempo (cliente 1, servidor, cliente 2 e restaurado com ~305 MB cada, mais o backup de 247 MB). As cópias foram apagadas no fim.
+
+A "cópia do perfil" sincronizou pelo pacote `anki` 26.11, o mesmo núcleo do Anki do PC. Ligar a interface gráfica do Anki a este servidor ainda não foi feito: isso entra quando o servidor próprio for usado de verdade (seção 7 do escopo).
 
 ## 0.4 rslib fora do Qt
 
@@ -83,7 +97,27 @@ O preparo roda uma vez só, e os dois lados partem da mesma base, porque o "esqu
 
 A fila do lado que reproduz teve a mesma ordem do oráculo em todos os passos.
 
-**Falta: o programa Rust.** Ele lê o mesmo `roteiro.json`, abre uma cópia da mesma base, faz `GetSchedulingStates` e `AnswerCard` para cada passo pelo `run_service_method` do rslib, fecha a coleção e roda `comparar.py`. Depende do Rust e de um compilador C (ver "Bloqueio").
+### O programa Rust: passou
+
+`crates/ritfer-oraculo` usa o rslib do submódulo, sem Qt, sem Python e sem modificação. Toda chamada ao núcleo passa pela ponte única, `Backend::run_service_method(serviço, método, bytes)`. Os números de serviço e de método saem dos descritores do protobuf, gravados pelo build do `anki_proto` (variável `DESCRIPTORS_BIN`), e não ficam fixos no código. Para cada passo, ele:
+
+1. confere o topo da fila (`get_queued_cards`);
+2. pega os estados (`get_scheduling_states`);
+3. responde (`answer_card`) com o horário fixo do roteiro.
+
+`oraculo/rodar_rust.py` copia a base, roda o programa e extrai o estado com a mesma função do lado Python.
+
+- Compilação: 6 min 01 s, sem nenhum aviso, com 2 tarefas em paralelo, sem otimização e sem dados de depuração. A pasta `target/` ficou com 1,3 GB.
+- Detalhe de configuração: o `anki-upstream/` precisa ficar em `exclude` no `Cargo.toml` da raiz, senão o cargo trata os crates do Anki como parte do nosso workspace.
+
+**Rodadas de 14/12, Rust contra o oráculo do Anki:**
+
+| Cenário | Respostas | Revlog | Cartões | Fila na mesma ordem | Resultado |
+|---|---|---|---|---|---|
+| SM-2, semente 42 | 300 (7 novos, 4 aprendizado, 238 revisão, 51 reaprendizado) | 8.689 × 8.689 | 1.170 × 1.170 | 300 de 300 | **IGUAIS** |
+| FSRS, semente 42 | 300 (mesma distribuição) | 8.689 × 8.689 | 1.170 × 1.170 | 300 de 300 | **IGUAIS** |
+| SM-2, semente 7, 60 novos | 600 (28 novos, 23 aprendizado, 465 revisão, 84 reaprendizado) | 9.019 × 9.019 | 1.170 × 1.170 | 600 de 600 | **IGUAIS** |
+| FSRS, semente 7, 60 novos | 600 (mesma distribuição) | 9.019 × 9.019 | 1.170 × 1.170 | 600 de 600 | **IGUAIS** |
 
 ### Chaves próprias na tabela `config` (escopo 17.9 e 17.13)
 
@@ -109,36 +143,12 @@ Script: `oraculo/chaves_config.py`, com o servidor local. **Rodada de 14/12: 7 d
 
 **"Abrir no Anki original":** feito com o pacote `anki` 26.11, o mesmo núcleo (build `3bd44804`) do Anki do PC, incluindo o "Verificar banco de dados". Abrir a cópia na interface gráfica do Anki ainda não foi feito.
 
-## Bloqueio: espaço em disco
+## O que fica para depois
 
-O disco C: tem **1,5 GB livres** (medido; caiu de 2,1 GB para 1,5 GB durante a sessão, e esta sessão ocupou ~100 MB). Faltam duas coisas:
-
-1. **0.3 com a mídia inteira:** cerca de 1,2 GB de cópias ao mesmo tempo (estimativa: 4 cópias de ~300 MB).
-2. **0.4, programa Rust:**
-   - Rust 1.99.0 (fixado pelo Anki em `rust-toolchain.toml`);
-   - um compilador C para as dependências do rslib que têm código C (SQLite, zstd, ring);
-   - o `protoc`;
-   - o `target/` da compilação.
-
-   Não medi; a estimativa é de 6 a 10 GB livres.
-
-Pastas grandes, medidas em 14/12 (nada foi apagado):
-
-| Pasta | Tamanho |
-|---|---|
-| `C:\Games` | 110.032 MB |
-| `Downloads` | 12.636 MB |
-| `C:\Windows\SoftwareDistribution\Download` (cache do Windows Update) | 7.433 MB |
-| Lixeira (inclui a pasta `Flash`) | 2.158 MB |
-| `C:\$WinREAgent` | 1.458 MB |
-| `AppData\Local\npm-cache` | 1.159 MB |
-| `AppData\Local\Temp` | 899 MB |
-| `AppData\Local\ms-playwright` | 718 MB |
-
-Caminhos possíveis:
-
-- **(a) liberar espaço e compilar aqui.** Só o cache do Windows Update, a Lixeira e o cache do npm somam 10.750 MB, sem dado pessoal; a "Limpeza de Disco" do Windows limpa os dois primeiros;
-- **(b) compilar no GitHub Actions**, como o escopo prevê para "não compilou na máquina". Exige um repositório privado no GitHub e push, que dependem do OK do autor. O executável volta como artefato e roda aqui contra a cópia. Cada ajuste no código Rust vira uma volta no CI.
+- **0.5 (WASM):** espera a decisão do autor.
+- **Oráculo no CI** (escopo 17.13): os scripts já servem. Falta uma coleção de teste sem dado pessoal, porque a cópia do autor não sobe para o GitHub.
+- **Juntar as chaves `ritfer:*` em volta de toda sincronização** (achado do 0.4): vira requisito da camada própria na fase 1.
+- **Abrir uma cópia na interface gráfica do Anki 26.11** e sincronizar o Anki do PC com o servidor local: entra quando o servidor for usado de verdade (seção 7 do escopo).
 
 ## Como repetir
 
@@ -149,7 +159,16 @@ $env:PYTHONIOENCODING = "utf-8"
 ..\.venv-oraculo\Scripts\python.exe reproduzir.py ..\dados\e04\sm2\oraculo ..\dados\e04\sm2\python
 ..\.venv-oraculo\Scripts\python.exe comparar.py ..\dados\e04\sm2\oraculo\estado.json ..\dados\e04\sm2\python\estado.json
 ..\.venv-oraculo\Scripts\python.exe chaves_config.py ..\dados\e1
-..\.venv-oraculo\Scripts\python.exe backup_restauracao.py ..\dados\e3 --midia 300
+..\.venv-oraculo\Scripts\python.exe backup_restauracao.py ..\dados\e3 --midia 0
+```
+
+Lado Rust (na raiz do repositório, com o Rust no PATH):
+
+```powershell
+cargo build -p ritfer-oraculo
+cd oraculo
+..\.venv-oraculo\Scripts\python.exe rodar_rust.py ..\dados\e04\sm2\oraculo ..\dados\e04\sm2\rust
+..\.venv-oraculo\Scripts\python.exe comparar.py ..\dados\e04\sm2\oraculo\estado.json ..\dados\e04\sm2\rust\estado.json
 ```
 
 A cópia de partida é `dados\original\collection.anki2`, somente leitura. É uma cópia do arquivo do perfil feita em 14/12, com o mesmo SHA-256 do original.
