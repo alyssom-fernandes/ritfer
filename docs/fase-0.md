@@ -9,7 +9,7 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 | 0.4 rslib fora do Qt | **Passou**: o programa Rust e o Anki deram revlog e cartões iguais, com SM-2 e com FSRS. As chaves próprias sobrevivem, mas há um achado sobre conflito |
 | 0.5 WASM (rslib + nossa camada) | **No PC, passou** em todos os critérios. Falta o teste no iPhone (fechar o PWA, Safari com a coleção) |
 | 0.6 Tauri no Windows | **Passou:** dentro do app, a fila do dia vem do rslib pela ponte única, e as respostas ficam gravadas na coleção |
-| 0.7 Uma tela do Anki embutida | Não começou: precisa compilar a interface web do Anki (Node e dependências), o que não cabe no disco agora |
+| 0.7 Uma tela do Anki embutida | **Parado antes de compilar** (15/12): o build da interface web do Anki exige instalar ferramentas e pacotes novos; veja a seção 0.7 |
 
 ## Ambiente
 
@@ -258,6 +258,48 @@ O registro também revelou um defeito, já corrigido: a tela gravava o plano na 
 ### Marca
 
 Busca preliminar em [marca.md](marca.md): nenhum resultado para "Ritfer" no USPTO. No INPI, só dois processos arquivados de outra marca ("SPIRIT FERRETTI", classes 35 e 12).
+
+## 0.7 Telas do Anki embutidas: parado antes de compilar (15/12/2026)
+
+A ideia é usar as telas web do próprio Anki (`anki-upstream/ts/routes`: `graphs` para as
+estatísticas, `deck-options` para as opções do baralho, `card-info`, `congrats`) dentro de um
+iframe, falando com o núcleo pela mesma ponte `run_service_method`.
+
+### O que foi conferido
+
+- As telas falam com o backend por `fetch` POST em `/_anki/<método>`, com o corpo em protobuf
+  binário e o cabeçalho `Anki-Op-Changes` (`ts/lib/generated/post.ts`, `postProtoInner`). No Anki
+  do computador, quem atende é o servidor de mídia do Qt (`qt/aqt/mediasrv.py`).
+- O build não sai do código fonte sozinho: `package.json` pede as dependências JavaScript
+  (SvelteKit, Vite, d3, protobuf-es, fluent e outras), e o TypeScript gerado a partir do
+  protobuf e das traduções (`out/ts/lib/generated`) sai do executor de build do Anki. Hoje só
+  existe ali o `backend.ts`, que o build do rslib grava; faltam as traduções e o resto.
+- Nesta máquina não há `yarn` nem `ninja`/`n2` no PATH, e `anki-upstream/node_modules` não existe.
+  O `anki-upstream/yarn.bat` chama `out\extracted\node\yarn`, que só existe depois que o
+  executor de build baixa o Node.
+
+### O que seria preciso instalar (nada disso foi instalado)
+
+1. O executor de build do Anki: `anki-upstream/ninja` compila o crate `runner` com o cargo e roda
+   `runner build`, que usa o `n2` (`tools/install-n2`, por `cargo install`) ou o `ninja`.
+2. O Node 22.17.0, que o executor baixa de nodejs.org para `out/extracted/node`
+   (`build/ninja_gen/src/node.rs`), e o yarn que vem com ele.
+3. As dependências do `package.json`, pelo `yarn install` que o executor roda (baixa do registro
+   do npm para `anki-upstream/node_modules`).
+4. Depois disso, o alvo de build das telas (`ts:routes` / SvelteKit) gera as páginas estáticas.
+
+O submódulo fica sem modificação: tudo isso cria só `out/` e `node_modules/` dentro dele, que o
+git do submódulo ignora. A memória (5,9 GB) e o `jobs = 2` não foram testados com esse build,
+porque ele não começou.
+
+### Como seria a ponte, quando o build existir
+
+- No app (Tauri): o protocolo próprio atende `/_anki/<método>` e chama `run_service_method`. O
+  nome do método vem em camelCase e sem o serviço; a `Ponte` precisaria de uma tabela
+  método -> (serviço, índice), montada dos mesmos descritores do protobuf.
+- No PWA: o service worker intercepta `/_anki/` e repassa ao núcleo em WebAssembly.
+- As telas rodam no iframe com scripts (são código do Anki, não do usuário), em origem própria,
+  separadas do iframe do cartão, que continua sem scripts.
 
 ## O que fica para depois
 
