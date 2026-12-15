@@ -65,7 +65,7 @@
     <button class="local" onclick={() => irPara("dados")}
       title={estado?.servidor ? `Sincroniza com ${estado.servidor.endpoint ?? "o servidor"}` : "A coleção fica neste aparelho. A sincronização ainda não está configurada."}>
       <span class="ponto" class:ligado={!!estado?.servidor}></span>
-      {estado?.servidor ? "Com servidor" : "Neste aparelho"}
+      {estado?.servidor ? "Sincroniza" : "Só neste aparelho"}
     </button>
   </header>
   {/if}

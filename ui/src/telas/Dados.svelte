@@ -259,6 +259,12 @@
             {:else}
               <button class="discreto" onclick={() => (confirmar = b.nome)} disabled={!!ocupado}>Restaurar</button>
             {/if}
+            {#if confirmar === b.nome}
+              <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
+                A coleção deste aparelho{#if resumo}{" "}({numero.format(resumo.cartoes)} cartões){/if} será trocada pela deste backup,
+                de {quando.format(new Date(b.quando_ms))}. Antes, o Ritfer guarda um backup da atual.
+              </p>
+            {/if}
           </li>
         {/each}
       </ul>
@@ -383,6 +389,14 @@
     min-height: 44px;
     border-bottom: 1px solid var(--linha);
     font-size: var(--t-1);
+  }
+  .o-que-muda {
+    grid-column: 1 / -1;
+    margin: 0 0 var(--e3);
+    padding: var(--e2) var(--e3);
+    border-radius: var(--r-mini);
+    background: color-mix(in srgb, var(--nota-1) 10%, transparent);
+    color: var(--tinta);
   }
   .quando { color: var(--grafite); }
   .tipo { font-weight: 600; }

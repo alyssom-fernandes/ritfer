@@ -71,8 +71,9 @@
   }
   .vaga.cheia:not(:last-child):not(.ultima) { animation-delay: 0ms; }
   .vaga.proxima {
-    background: var(--ritmo);
-    opacity: 0.55;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--ritmo);
+    height: 12px;
     animation: espera 1.6s ease-in-out infinite;
   }
   @keyframes batida {
@@ -81,7 +82,7 @@
     60% { transform: scaleY(1.12); }
     100% { transform: scaleY(1); filter: none; }
   }
-  @keyframes espera { 50% { opacity: 0.2; } }
+  @keyframes espera { 50% { opacity: 0.35; } }
   /* fim da sessão: a barra dupla da partitura fecha o compasso, e as batidas tocam de novo, uma vez */
   .fechado .vaga:not(.cheia) { display: none; }
   .fechado .vaga.cheia { animation: reprise 420ms var(--mola) calc(var(--k) * 28ms) both; }
@@ -91,6 +92,8 @@
     align-self: stretch;
     width: 7px;
     margin-left: 6px;
+    margin-top: -5px;
+    margin-bottom: -5px;
     border-left: 1.5px solid var(--tinta);
     border-right: 4px solid var(--tinta);
     opacity: 0.8;

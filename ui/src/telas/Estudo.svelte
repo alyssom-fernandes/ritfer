@@ -78,13 +78,22 @@
   // resumo da sessão, para a tela de fim
   const porNota = $derived([1, 2, 3, 4].map((n) => batidas.filter((b) => b === n).length));
   const duracao = $derived.by(() => {
-    const s = Math.round(((fimSessao || performance.now()) - inicioSessao) / 1000);
+    const total = tempos.reduce((a, b) => a + b, 0) / 1000;
+    if (total < 10) return `${total.toFixed(1).replace(".", ",")} s`;
+    const s = Math.round(total);
     if (s < 60) return `${s} s`;
     const m = Math.round(s / 60);
     return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
   });
   // o que o leitor de tela ouve depois de cada resposta
   let anuncio = $state("");
+  // "Desfazer Bom" logo depois de responder; depois de 5 s volta a "Desfazer"
+  let ultimaNota = $state<number | null>(null);
+  $effect(() => {
+    if (ultimaNota === null) return;
+    const t = setTimeout(() => (ultimaNota = null), 5000);
+    return () => clearTimeout(t);
+  });
   const segMedio = $derived(tempos.length ? tempos.reduce((a, b) => a + b, 0) / tempos.length / 1000 : 0);
   $effect(() => {
     if ((metaFeita || acabou) && !fimSessao) fimSessao = performance.now();
@@ -128,6 +137,7 @@
       // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
       voarBatida(nota);
       anuncio = `${NOMES[nota - 1]}. Volta em ${cartao.rotulos[nota - 1] ?? ""}.`;
+      ultimaNota = nota;
       batidas = [...batidas, nota];
       tempos = [...tempos, Math.min(ms, 60_000)];
       fila = await nucleo.fila();
@@ -149,6 +159,7 @@
       if (r.ok) {
         batidas = batidas.slice(0, -1);
         tempos = tempos.slice(0, -1);
+        ultimaNota = null;
         fimSessao = 0;
         await carregar();
         revelado = true;
@@ -285,7 +296,9 @@
             </div>
           {/if}
           <div class="secundarios">
-            <button onclick={desfazer} disabled={!batidas.length || ocupado}>Desfazer <kbd>Ctrl Z</kbd></button>
+            <button onclick={desfazer} disabled={!batidas.length || ocupado}>
+              {ultimaNota ? `Desfazer ${NOMES[ultimaNota - 1]}` : "Desfazer"} <kbd>Ctrl Z</kbd>
+            </button>
             {#if sons(cartao.frente).length || sons(cartao.verso).length}
               <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
             {/if}
@@ -336,7 +349,13 @@
   .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
   .onde strong { font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tipo { font-size: var(--t-1); font-weight: 560; }
+  .tipo {
+    font-size: var(--t-1);
+    font-weight: 560;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
   .tipo.novo { color: var(--c-novo); }
   .tipo.aprendizado { color: var(--c-aprendizado); }
   .tipo.revisao { color: var(--c-revisao); }
@@ -437,7 +456,9 @@
     gap: var(--e2);
     align-items: center;
     cursor: pointer;
-    padding: 4px;
+    min-height: 44px;
+    padding: 0 var(--e3);
+    border-radius: var(--r-controle);
   }
   .secundarios button:hover:not(:disabled) { color: var(--tinta); }
   .secundarios button:disabled { opacity: 0.55; cursor: default; }
@@ -500,7 +521,10 @@
     /* no celular o cartão fica no meio do espaço livre e os botões embaixo, ao alcance do polegar */
     .miolo { grid-template-rows: 1fr auto; align-content: stretch; padding: 0; gap: var(--e4); }
     .cena { align-content: center; padding-bottom: var(--e6); }
-    .fim { align-self: start; padding-top: var(--e7); }
+    .fim { align-self: stretch; padding: var(--e6) 0 0; display: flex; flex-direction: column; }
+    /* a ação do fim fica embaixo, ao alcance do polegar */
+    .fim .acoes { margin-top: auto; }
+    .fim .acoes button { flex: 1; justify-content: center; min-height: 52px; }
     .notas { gap: 6px; }
     .nota { min-height: 56px; padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
     .nota kbd { display: none; }

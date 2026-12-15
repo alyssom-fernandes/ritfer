@@ -33,7 +33,7 @@ function marcarResposta(html: string): string {
   return `${html.slice(0, fim)}<div class="ritfer-resposta">${html.slice(fim)}</div>`;
 }
 
-export interface Visual { escuro: boolean; animar: boolean }
+export interface Visual { escuro: boolean; animar: boolean; imagemMax: number }
 
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
   const origem = origemMidia();
@@ -64,7 +64,7 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
 <style>:root{color-scheme:${v.escuro ? "dark" : "light"}}
 html,body{margin:0;padding:0;background:transparent}
 body{padding:28px 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center}
-img{max-width:100%;height:auto}
+img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
 @media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}}
 hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(233,235,245,.14)" : "rgba(23,26,44,.12)"};margin:22px 0}
 ${animacao}</style>

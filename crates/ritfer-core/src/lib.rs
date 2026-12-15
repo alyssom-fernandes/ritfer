@@ -212,6 +212,11 @@ impl Nucleo {
 
     /// Fecha a coleção, se estiver aberta. O caminho fica guardado para reabrir.
     pub fn fechar(&mut self) -> Result<()> {
+        // sem coleção aberta não há o que fechar (primeira abertura, importação inicial);
+        // a mensagem de erro do Anki muda com o idioma, então não dá para depender dela
+        if !self.aberta() {
+            return Ok(());
+        }
         let r: Result<Empty> = self.ponte.chamar(
             COL,
             "close_collection",
@@ -221,7 +226,7 @@ impl Nucleo {
         );
         match r {
             Ok(_) => Ok(()),
-            Err(e) if e.to_string().to_lowercase().contains("not open") => Ok(()),
+            Err(e) if e.to_string().to_lowercase().replace(' ', "").contains("notopen") => Ok(()),
             Err(e) => Err(e),
         }
     }

@@ -77,12 +77,13 @@
     <span class="unidade">revisões por dia</span>
   </p>
   <p class="detalhe">
-    {#if plano.modo === "prazo"}
-      {calculo.v} revisões{#if feitasHoje}, contando as {feitasHoje} de hoje,{/if} em {calculo.dias} dias: cerca de {calculo.minutos} min por dia, no seu ritmo de {ritmo} s por resposta.
-    {:else}
-      {calculo.v} revisões{#if feitasHoje}, contando as {feitasHoje} de hoje,{/if} em {calculo.dias} {calculo.dias === 1 ? "dia" : "dias"}, no seu ritmo de {ritmo} s por resposta.
-    {/if}
-    Fazendo a cota de cada dia, termina por volta de {termino}.
+    <span class="resultado">
+      {#if plano.modo === "prazo"}Cerca de {calculo.minutos} min por dia.{:else}Em {calculo.dias} {calculo.dias === 1 ? "dia" : "dias"}.{/if}
+      Termina por volta de {termino}.
+    </span>
+    <span class="premissa">
+      {calculo.v} revisões{#if feitasHoje} (com as {feitasHoje} de hoje){/if} a {ritmo} s por resposta, fazendo a cota de cada dia.
+    </span>
   </p>
 
   {#if feitasHoje > 0}
@@ -178,7 +179,8 @@
   .opcoes button small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
   @media (hover: hover) { .opcoes button:hover { border-color: var(--linha-forte); } }
   .opcoes button:active { transform: scale(0.97); }
-  .opcoes button.ativo { border-color: var(--ritmo); background: var(--ritmo-suave); }
+  .opcoes button.ativo { border-color: var(--ritmo); background: var(--ritmo-suave); box-shadow: inset 0 0 0 1px var(--ritmo); }
+  .opcoes button.ativo small { color: var(--tinta); }
   .cota { margin: var(--e2) 0 0; display: flex; align-items: baseline; gap: var(--e3); flex-wrap: wrap; }
   .numero {
     font-size: var(--t6);
@@ -188,7 +190,9 @@
     line-height: 0.95;
   }
   .unidade { color: var(--grafite); font-weight: 520; }
-  .detalhe { margin: 0; color: var(--grafite); font-size: var(--t0); max-width: 42ch; }
+  .detalhe { margin: 0; display: grid; gap: var(--e1); max-width: 42ch; }
+  .resultado { color: var(--tinta); font-weight: 540; }
+  .premissa { color: var(--grafite); font-size: var(--t-1); }
   .comecar {
     margin-top: var(--e2);
     display: flex;

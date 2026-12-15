@@ -43,6 +43,14 @@ const pranchas = [
     ],
   },
 ];
+if (process.argv[4] === "estresse") {
+  const n = ["1a-frente", "1b-verso", "2a-frente", "2b-verso", "3a-frente", "3b-verso"];
+  pranchas.length = 0;
+  pranchas.push(
+    { nome: "estresse-computador.png", colunas: 3, largura: 2600, itens: n.map((x) => [`pc-${x}.png`, x]) },
+    { nome: "estresse-iphone.png", colunas: 6, largura: 2600, itens: n.map((x) => [`iphone-${x}.png`, x]) },
+  );
+}
 
 const nav = await chromium.launch({ executablePath: exe });
 for (const p of pranchas) {

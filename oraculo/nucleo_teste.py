@@ -177,6 +177,24 @@ def teste_saude(saida: Path) -> None:
              f"aviso: {s['aviso']}")
 
 
+def teste_primeira_abertura(saida: Path) -> None:
+    """Sem coleção aberta (primeira abertura), importar um backup cria a coleção."""
+    col = nova_copia(saida / "origem-import")
+    n = Repl(saida / "origem-import-dados")
+    n(m="abrir", caminho=str(col))
+    b = n(m="backup_criar")
+    n.fechar()
+    pacote = saida / "origem-import-dados" / "backups" / b["nome"]
+    destino = saida / "primeira" / "collection.anki2"
+    n = Repl(saida / "primeira-dados")
+    r = n(m="importar", origem=str(pacote), destino=str(destino))
+    conferir("E. primeira abertura: importa sem coleção aberta", r.get("ok") is True and r.get("aberta") is True,
+             json.dumps(r, ensure_ascii=False)[:160])
+    e = n(m="resumo")
+    conferir("E. e a coleção importada responde", e.get("cartoes", 0) > 0, f"{e.get('cartoes')} cartões")
+    n.fechar()
+
+
 def main() -> None:
     saida = Path(sys.argv[1])
     recusar_perfil_real(saida)
@@ -187,6 +205,7 @@ def main() -> None:
     teste_backup(saida)
     teste_sync(saida)
     teste_saude(saida)
+    teste_primeira_abertura(saida)
     print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
     if not all(resultados):
         sys.exit(1)
