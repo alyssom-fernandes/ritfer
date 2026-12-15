@@ -16,7 +16,7 @@
     | { nome: "carregando" }
     | { nome: "boas-vindas" }
     | { nome: "inicio" }
-    | { nome: "estudo"; meta: number; baralho: string }
+    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho" }
     | { nome: "dados" };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar o Hoje ao voltar
@@ -29,11 +29,13 @@
 
   onMount(async () => {
     const e = await atualizarEstado();
-    tela = e && !e.aberta ? { nome: "boas-vindas" } : { nome: "inicio" };
+    // só no desenvolvimento: ver a primeira abertura com uma coleção aberta (capturas de tela)
+    const forcar = import.meta.env.DEV && location.hash === "#boas-vindas";
+    tela = forcar || (e && !e.aberta) ? { nome: "boas-vindas" } : { nome: "inicio" };
   });
 
-  function estudar(meta: number, baralho: string) {
-    tela = { nome: "estudo", meta, baralho };
+  function estudar(meta: number, baralho: string, origem: "plano" | "baralho") {
+    tela = { nome: "estudo", meta, baralho, origem };
   }
   function irPara(nome: "inicio" | "dados") {
     tela = { nome };
@@ -46,7 +48,9 @@
   }
 </script>
 
-<div class="app">
+<div class="app" class:foco={tela.nome === "estudo"}>
+  <!-- no estudo a barra some (modo de foco); a tela de estudo tem o próprio topo -->
+  {#if tela.nome !== "estudo"}
   <header class="barra">
     <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
       <Marca />
@@ -55,7 +59,6 @@
     {#if tela.nome !== "boas-vindas" && tela.nome !== "carregando"}
       <nav aria-label="Telas">
         <button class:ativo={tela.nome === "inicio"} onclick={() => irPara("inicio")}>Hoje</button>
-        <button class:ativo={tela.nome === "estudo"} disabled={tela.nome !== "estudo"}>Estudo</button>
         <button class:ativo={tela.nome === "dados"} onclick={() => irPara("dados")}>Dados</button>
       </nav>
     {/if}
@@ -65,6 +68,7 @@
       {estado?.servidor ? "Com servidor" : "Neste aparelho"}
     </button>
   </header>
+  {/if}
 
   <main>
     {#if tela.nome === "boas-vindas"}
@@ -74,7 +78,7 @@
         <Inicio onestudar={estudar} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} onsair={() => irPara("inicio")} />
+      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "dados"}
       {#key versao}
         <Dados {estado} onmudou={colecaoMudou} onestado={atualizarEstado} />
@@ -89,6 +93,7 @@
     display: grid;
     grid-template-rows: auto 1fr;
   }
+  .app.foco { grid-template-rows: 1fr; }
   .barra {
     display: flex;
     align-items: center;

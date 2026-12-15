@@ -81,18 +81,18 @@
   const completa = (sentido: "enviar" | "receber") => tarefa("completa", async () => {
     const r = await nucleo.sincronizarCompleta(sentido);
     decisao = null;
-    aviso = `Sincronização completa feita. O backup de antes ficou como ${r.snapshot}.`;
+    aviso = "Sincronização completa feita. O backup de antes está na lista de backups.";
   });
 
   const criarBackup = () => tarefa("backup", async () => {
     const r = await nucleo.backupCriar();
-    aviso = `Backup criado: ${r.nome} (${mb(r.bytes)}).`;
+    aviso = `Backup criado (${mb(r.bytes)}).`;
   });
 
   const restaurar = (nome: string) => tarefa("restaurar", async () => {
     const r = await nucleo.backupRestaurar(nome);
     confirmar = null;
-    aviso = `Coleção restaurada. A versão de antes ficou como ${r.backup_anterior}.`;
+    aviso = "Coleção restaurada. A versão de antes ficou guardada como backup.";
     onmudou();
   });
 
@@ -103,11 +103,18 @@
     if (!r.cancelado) onmudou();
   });
 
+  /** O nome do arquivo diz o motivo do backup (ritfer-AAAAMMDD-HHMMSS-motivo.colpkg). */
+  function motivo(nome: string): string {
+    const m = nome.match(/-(manual|antes-da-completa|antes-de-restaurar)\.colpkg$/)?.[1];
+    return { manual: "Criado por você", "antes-da-completa": "Antes da sincronização completa",
+             "antes-de-restaurar": "Antes de restaurar" }[m ?? ""] ?? "Backup";
+  }
+
   const nomeDoTipo = { normal: "Normal", "completa-enviar": "Completa, enviou", "completa-receber": "Completa, recebeu" } as const;
   function descrever(i: ItemSync): string {
     if (i.resultado === "erro") return `Falhou: ${i.erro ?? "erro desconhecido"}`;
     if (i.resultado === "pede_completa" || i.resultado.startsWith("pede_")) return "Parou: o servidor pediu sincronização completa";
-    if (i.tipo !== "normal") return i.snapshot ? `Backup antes: ${i.snapshot}` : "";
+    if (i.tipo !== "normal") return i.snapshot ? "Com backup antes" : "";
     const p = [];
     if (i.subiram) p.push(`${i.subiram} subiram`);
     if (i.desceram) p.push(`${i.desceram} desceram`);
@@ -210,7 +217,7 @@
           <li>
             <span class="quando">{quando.format(new Date(b.quando_ms))}</span>
             <span class="tipo">{mb(b.bytes)}</span>
-            <span class="detalhe nome">{b.nome}</span>
+            <span class="detalhe nome" title={b.nome}>{motivo(b.nome)}</span>
             {#if confirmar === b.nome}
               <span class="confirmar">
                 <button class="perigo" onclick={() => restaurar(b.nome)} disabled={!!ocupado}>Restaurar mesmo</button>
@@ -330,7 +337,7 @@
     border-bottom: 1px solid var(--linha);
     font-size: var(--t-1);
   }
-  .quando { color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .quando { color: var(--grafite); }
   .tipo { font-weight: 600; }
   .tipo.ruim { color: var(--nota-1); }
   .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

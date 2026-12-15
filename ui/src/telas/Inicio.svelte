@@ -6,7 +6,7 @@
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
 
-  let { onestudar }: { onestudar: (meta: number, baralho: string) => void } = $props();
+  let { onestudar }: { onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void } = $props();
 
   let resumo = $state<Resumo | null>(null);
   let dias = $state<DiaHistorico[]>([]);
@@ -68,7 +68,7 @@
 
   async function estudarBaralho(b: Baralho, meta?: number) {
     await nucleo.escolherBaralho(b.id);
-    onestudar(meta ?? b.novos + b.aprendizado + b.revisao, b.nome);
+    onestudar(meta ?? b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
   }
 
   // o plano monta o baralho filtrado "Recuperação" com a cota que falta hoje (escopo 17.2)
@@ -83,7 +83,7 @@
       if (r.em_outros_filtrados) {
         avisoPlano = `${r.em_outros_filtrados} cartões vencidos estão noutros baralhos filtrados e ficaram fora do plano.`;
       }
-      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação");
+      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano");
     } catch (e) {
       avisoPlano = `O plano não foi montado: ${e instanceof Error ? e.message : e}`;
     }
@@ -115,10 +115,10 @@
       <LinhaDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
       <div class="sequencia" aria-label="Sequência de dias">
         {#if seq.dias > 0}
-          <span><strong class="tabular">{seq.dias}</strong> {seq.dias === 1 ? "dia" : "dias"} seguidos</span>
+          <span><strong>{seq.dias}</strong> {seq.dias === 1 ? "dia seguido" : "dias seguidos"}</span>
           <span class="folgas" title="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua.">
             {#each { length: MAX_FOLGAS } as _, i (i)}<span class="folga" class:guardada={i < seq.folgas}></span>{/each}
-            {seq.folgas === 1 ? "1 folga guardada" : `${seq.folgas} folgas guardadas`}
+            {seq.folgas === 0 ? "nenhuma folga guardada ainda" : seq.folgas === 1 ? "1 folga guardada" : `${seq.folgas} folgas guardadas`}
           </span>
         {:else}
           <span>A sequência começa com a primeira revisão de hoje.</span>

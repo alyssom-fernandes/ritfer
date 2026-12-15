@@ -1,6 +1,6 @@
 <!--
-  Estudo: denso, rápido e previsível (escopo 1 e 17.6). Atalhos escritos nos
-  botões, desfazer sempre à mão, nada que role numa tela pequena.
+  Estudo: denso, rápido e previsível (escopo 1 e 17.6). É um modo de foco: a barra
+  do app some, e o topo tem só o caminho de volta, o baralho e o que falta.
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
   Ctrl+Z desfaz; R toca o áudio de novo; Esc volta para Hoje.
 -->
@@ -13,16 +13,23 @@
   import { sons } from "../lib/cartao";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
 
-  let { meta, baralho, onsair }: { meta: number; baralho: string; onsair: () => void } = $props();
+  let { meta, baralho, origem, onsair }: {
+    meta: number;
+    baralho: string;
+    origem: "plano" | "baralho";
+    onsair: () => void;
+  } = $props();
 
   let fila = $state<Fila | null>(null);
   let revelado = $state(false);
   let batidas = $state<number[]>([]);
+  let tempos: number[] = [];
   let ocupado = $state(false);
   let aviso = $state("");
   let continuar = $state(false);
   let inicioCartao = 0;
-  let inicioSessao = performance.now();
+  const inicioSessao = performance.now();
+  let fimSessao = $state(0);
   let tocando: HTMLAudioElement | null = null;
   let pressionado = $state<number | null>(null);
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,12 +38,12 @@
    * O momento da sessão: a batida sai do botão da nota e voa em arco até a vaga
    * dela no compasso. Só depois a vaga acende. Sem movimento, só acende.
    */
-  async function voarBatida(nota: number) {
+  function voarBatida(nota: number) {
     if (semMovimento) return;
-    const origem = document.querySelector<HTMLElement>(`.nota[data-nota="${nota}"]`);
+    const origemEl = document.querySelector<HTMLElement>(`.nota[data-nota="${nota}"]`);
     const alvo = document.querySelector<HTMLElement>(".compasso .vaga.proxima");
-    if (!origem || !alvo) return;
-    const a = origem.getBoundingClientRect();
+    if (!origemEl || !alvo) return;
+    const a = origemEl.getBoundingClientRect();
     const b = alvo.getBoundingClientRect();
     const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
     const x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
@@ -62,10 +69,19 @@
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
   const cartao = $derived(fila?.cartao ?? null);
   const contagens = $derived<Contagens>(fila?.contagens ?? { novos: 0, aprendizado: 0, revisao: 0 });
-  const cotaFeita = $derived(meta > 0 && batidas.length >= meta && !continuar);
+  const metaFeita = $derived(meta > 0 && batidas.length >= meta && !continuar);
+  const acabou = $derived(!!fila && !cartao);
   const tipo = $derived(
     cartao ? { novo: "Novo", aprendizado: "Aprendendo", revisao: "Revisão" }[cartao.fila] : "",
   );
+
+  // resumo da sessão, para a tela de fim
+  const porNota = $derived([1, 2, 3, 4].map((n) => batidas.filter((b) => b === n).length));
+  const minutos = $derived(Math.max(1, Math.round(((fimSessao || performance.now()) - inicioSessao) / 60000)));
+  const segMedio = $derived(tempos.length ? tempos.reduce((a, b) => a + b, 0) / tempos.length / 1000 : 0);
+  $effect(() => {
+    if ((metaFeita || acabou) && !fimSessao) fimSessao = performance.now();
+  });
 
   async function carregar() {
     fila = await nucleo.fila();
@@ -100,10 +116,12 @@
     try {
       pressionado = nota;
       setTimeout(() => (pressionado = null), 180);
-      await nucleo.responder(cartao.id, nota, Math.round(performance.now() - inicioCartao));
+      const ms = Math.round(performance.now() - inicioCartao);
+      await nucleo.responder(cartao.id, nota, ms);
       // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
       voarBatida(nota);
       batidas = [...batidas, nota];
+      tempos = [...tempos, Math.min(ms, 60_000)];
       fila = await nucleo.fila();
       revelado = false;
       inicioCartao = performance.now();
@@ -122,6 +140,8 @@
       const r = await nucleo.desfazer();
       if (r.ok) {
         batidas = batidas.slice(0, -1);
+        tempos = tempos.slice(0, -1);
+        fimSessao = 0;
         await carregar();
         revelado = true;
         aviso = "Resposta desfeita. Responda de novo.";
@@ -138,7 +158,10 @@
       return;
     }
     if (e.key === "Escape") { onsair(); return; }
-    if (cotaFeita) return;
+    if (metaFeita || acabou) {
+      if (e.key === "Enter") { e.preventDefault(); onsair(); }
+      return;
+    }
     if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente)); return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
     if (revelado) {
@@ -157,87 +180,110 @@
     carregar();
     return () => tocando?.pause();
   });
-
-  const minutos = $derived(Math.max(1, Math.round((performance.now() - inicioSessao) / 60000)));
 </script>
 
 <svelte:window onkeydown={tecla} />
 
 <div class="estudo">
   <header class="topo">
-    <button class="voltar" onclick={onsair}><kbd>Esc</kbd> Hoje</button>
+    <button class="voltar" onclick={onsair} aria-label="Voltar para Hoje (Esc)">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Hoje</span>
+    </button>
     <div class="onde">
       <strong>{baralho}</strong>
-      {#if tipo}<span class="tipo {cartao?.fila}">{tipo}</span>{/if}
+      {#if tipo && !metaFeita && !acabou}<span class="tipo {cartao?.fila}">{tipo}</span>{/if}
     </div>
-    <div class="contagens tabular" aria-label="Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo, {contagens.revisao} para revisar">
-      <span class="c-novo">{contagens.novos}</span>
-      <span class="c-aprendizado">{contagens.aprendizado}</span>
-      <span class="c-revisao">{contagens.revisao}</span>
+    <div class="contagens" aria-label="Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo, {contagens.revisao} para revisar">
+      <span class="c-novo" title="Novos">{contagens.novos}</span>
+      <span class="c-aprendizado" title="Aprendendo">{contagens.aprendizado}</span>
+      <span class="c-revisao" title="Para revisar">{contagens.revisao}</span>
     </div>
   </header>
 
   <div class="progresso">
     <Compasso {meta} {batidas} />
-    <span class="placar tabular"><strong>{batidas.length}</strong> de {meta}</span>
+    <span class="placar"><strong>{batidas.length}</strong> de {meta}</span>
   </div>
 
-  <div class="cena">
-    {#if cotaFeita}
-      <section class="fim" in:fly={{ y: 16, duration: 420, easing: quintOut }}>
-        <h1>A cota de hoje está feita.</h1>
-        <p>{batidas.length} respostas em cerca de {minutos} min. O plano recalcula amanhã com o que sobrou.</p>
-        <div class="acoes">
-          <button class="primario" onclick={onsair}>Voltar para Hoje</button>
-          <button onclick={() => (continuar = true)}>Continuar estudando</button>
-        </div>
-      </section>
-    {:else if fila && !cartao}
-      <section class="fim" in:fade>
-        <h1>Nada mais para hoje neste baralho.</h1>
-        <p>{batidas.length} respostas nesta sessão.</p>
-        <div class="acoes"><button class="primario" onclick={onsair}>Voltar para Hoje</button></div>
-      </section>
-    {:else if cartao}
-      {#key cartao.id}
-        <div class="cartao" in:fly={{ y: 28, duration: 460, easing: quintOut, opacity: 0 }} out:fly={{ y: -18, duration: 160, easing: cubicOut, opacity: 0 }}>
-          <PalcoCartao {cartao} {revelado} />
-        </div>
-      {/key}
-    {/if}
-  </div>
-
-  {#if cartao && !cotaFeita}
-    <div class="controles">
-      {#if !revelado}
-        <button class="mostrar" onclick={revelar} in:fade={{ duration: 120 }}>
-          Mostrar resposta <kbd>Espaço</kbd>
-        </button>
-      {:else}
-        <div class="notas" role="group" aria-label="Quão bem você lembrou">
+  {#if metaFeita || acabou}
+    <section class="fim" in:fly={{ y: 16, duration: 420, easing: quintOut }}>
+      <h1>
+        {#if metaFeita && origem === "plano"}A cota de hoje está feita.
+        {:else if metaFeita}Sessão concluída.
+        {:else}Nada mais para hoje neste baralho.{/if}
+      </h1>
+      <dl class="resumo">
+        <div><dt>Respostas</dt><dd>{batidas.length}</dd></div>
+        <div><dt>Tempo</dt><dd>{minutos} min</dd></div>
+        {#if segMedio}<div><dt>Por cartão</dt><dd>{segMedio.toFixed(1).replace(".", ",")} s</dd></div>{/if}
+      </dl>
+      {#if batidas.length}
+        <ul class="por-nota" aria-label="Respostas por nota">
           {#each NOMES as nome, i (nome)}
-            <button
-              class="nota"
-              class:pressionado={pressionado === i + 1}
-              data-nota={i + 1}
-              style:--cor="var(--nota-{i + 1})"
-              style:--i={i}
-              disabled={ocupado}
-              onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
-            >
-              <span class="nome">{nome}</span>
-              <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
-              <kbd>{i + 1}</kbd>
-            </button>
+            <li style:--cor="var(--nota-{i + 1})" style:--parte={porNota[i] / batidas.length}>
+              <span class="barra"></span>
+              <span class="rotulo">{nome}</span>
+              <span class="valor">{porNota[i]}</span>
+            </li>
           {/each}
-        </div>
+        </ul>
       {/if}
-      <div class="secundarios">
-        <button onclick={desfazer} disabled={!batidas.length || ocupado}>Desfazer <kbd>Ctrl Z</kbd></button>
-        {#if sons(cartao.frente).length || sons(cartao.verso).length}
-          <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
+      {#if metaFeita && origem === "plano"}
+        <p class="nota-fim">O plano recalcula amanhã com o que sobrou.</p>
+      {/if}
+      <div class="acoes">
+        <button class="primario" onclick={onsair}>Voltar para Hoje <kbd>Enter</kbd></button>
+        {#if metaFeita && !acabou}
+          <button onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
         {/if}
       </div>
+    </section>
+  {:else}
+    <div class="miolo">
+      <div class="cena">
+        {#if cartao}
+          {#key cartao.id}
+            <div class="cartao" in:fly={{ y: 28, duration: 460, easing: quintOut, opacity: 0 }} out:fly={{ y: -18, duration: 160, easing: cubicOut, opacity: 0 }}>
+              <PalcoCartao {cartao} {revelado} />
+            </div>
+          {/key}
+        {/if}
+      </div>
+
+      {#if cartao}
+        <div class="controles">
+          {#if !revelado}
+            <button class="mostrar" onclick={revelar} in:fade={{ duration: 120 }}>
+              Mostrar resposta <kbd>Espaço</kbd>
+            </button>
+          {:else}
+            <div class="notas" role="group" aria-label="Quão bem você lembrou">
+              {#each NOMES as nome, i (nome)}
+                <button
+                  class="nota"
+                  class:pressionado={pressionado === i + 1}
+                  data-nota={i + 1}
+                  style:--cor="var(--nota-{i + 1})"
+                  style:--i={i}
+                  disabled={ocupado}
+                  onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
+                >
+                  <span class="nome">{nome}</span>
+                  <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
+                  <kbd>{i + 1}</kbd>
+                </button>
+              {/each}
+            </div>
+          {/if}
+          <div class="secundarios">
+            <button onclick={desfazer} disabled={!batidas.length || ocupado}>Desfazer <kbd>Ctrl Z</kbd></button>
+            {#if sons(cartao.frente).length || sons(cartao.verso).length}
+              <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
+            {/if}
+          </div>
+        </div>
+      {/if}
     </div>
   {/if}
 
@@ -250,47 +296,59 @@
   .estudo {
     max-width: 760px;
     margin: 0 auto;
-    padding: var(--e5) var(--e5) var(--e6);
-    min-height: calc(100dvh - 57px);
+    padding: var(--e4) var(--e5) var(--e5);
+    min-height: 100dvh;
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto 1fr;
     gap: var(--e4);
   }
+  .estudo > * { min-width: 0; }
   .topo {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: var(--e4);
+    min-height: 40px;
   }
   .voltar {
     border: 0;
     background: none;
-    padding: 4px 0;
+    padding: 6px 10px 6px 4px;
+    margin-left: -4px;
+    border-radius: 999px;
     color: var(--grafite);
     cursor: pointer;
     display: inline-flex;
-    gap: var(--e2);
+    gap: 2px;
     align-items: center;
+    font-weight: 520;
+    transition: color var(--d-rapida), background var(--d-rapida);
   }
-  .voltar:hover { color: var(--tinta); }
+  .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
-  .onde strong { font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .onde strong { font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tipo { font-size: var(--t-1); font-weight: 560; }
   .tipo.novo { color: var(--c-novo); }
   .tipo.aprendizado { color: var(--c-aprendizado); }
   .tipo.revisao { color: var(--c-revisao); }
-  .contagens { display: flex; gap: var(--e3); font-weight: 640; font-stretch: 110%; }
+  .contagens { display: flex; gap: var(--e3); font-weight: 660; font-stretch: 112%; }
   .c-novo { color: var(--c-novo); }
   .c-aprendizado { color: var(--c-aprendizado); }
   .c-revisao { color: var(--c-revisao); }
 
   .progresso { display: flex; align-items: center; gap: var(--e4); }
   .progresso :global(.compasso) { flex: 1; }
-  .estudo > * { min-width: 0; }
-  .placar { color: var(--grafite); font-size: var(--t-1); white-space: nowrap; }
+  .placar { color: var(--grafite); font-size: var(--t-1); white-space: nowrap; line-height: 1; }
   .placar strong { color: var(--tinta); font-weight: 680; font-size: var(--t0); }
 
-  .cena { display: grid; align-content: center; min-height: 0; position: relative; }
+  /* o cartão e os controles andam juntos, no meio da tela */
+  .miolo {
+    display: grid;
+    align-content: center;
+    gap: var(--e5);
+    padding-bottom: var(--e6);
+  }
+  .cena { display: grid; min-height: 200px; }
   .cartao { grid-area: 1 / 1; }
 
   .controles { display: grid; gap: var(--e3); }
@@ -310,7 +368,7 @@
     transition: transform var(--d-rapida) var(--mola);
   }
   .mostrar:active { transform: scale(0.99); }
-  .mostrar kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
+  .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
   .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e2); }
   .nota {
     position: relative;
@@ -341,6 +399,11 @@
   .nota:hover::before { opacity: 0.07; }
   .nota:active, .nota.pressionado { transform: scale(0.97); border-color: var(--cor); }
   .nota.pressionado::before { opacity: 0.14; }
+  .nota:disabled { cursor: progress; }
+  .nome { grid-area: nome; font-weight: 620; position: relative; }
+  .intervalo { grid-area: intervalo; color: var(--cor); font-weight: 600; font-stretch: 108%; font-size: var(--t-1); position: relative; }
+  .nota kbd { grid-area: tecla; align-self: center; position: relative; }
+  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   :global(.batida-voando) {
     position: fixed;
     left: -5px;
@@ -350,13 +413,7 @@
     border-radius: 50%;
     pointer-events: none;
     z-index: 50;
-    box-shadow: 0 0 12px 2px color-mix(in srgb, currentColor 0%, transparent);
   }
-  .nota:disabled { cursor: progress; }
-  .nome { grid-area: nome; font-weight: 620; position: relative; }
-  .intervalo { grid-area: intervalo; color: var(--cor); font-weight: 600; font-stretch: 108%; font-size: var(--t-1); position: relative; }
-  .nota kbd { grid-area: tecla; align-self: center; position: relative; }
-  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   .secundarios { display: flex; gap: var(--e4); justify-content: center; }
   .secundarios button {
@@ -373,9 +430,27 @@
   .secundarios button:hover:not(:disabled) { color: var(--tinta); }
   .secundarios button:disabled { opacity: 0.4; cursor: default; }
 
-  .fim { text-align: left; max-width: 46ch; }
-  .fim h1 { margin: 0 0 var(--e3); font-size: var(--t4); font-weight: 660; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; }
-  .fim p { color: var(--grafite); margin: 0 0 var(--e5); }
+  .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
+  .fim h1 { margin: 0; font-size: var(--t4); font-weight: 660; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+  .resumo { margin: 0; display: flex; gap: var(--e6); }
+  .resumo div { display: grid; gap: 2px; }
+  .resumo dt { font-size: var(--t-1); color: var(--grafite); }
+  .resumo dd { margin: 0; font-size: var(--t2); font-weight: 660; font-stretch: 115%; }
+  .por-nota { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+  .por-nota li { display: grid; grid-template-columns: 6.5em 1fr 2.5em; align-items: center; gap: var(--e3); font-size: var(--t-1); }
+  .por-nota .barra {
+    grid-column: 2;
+    grid-row: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cor) calc(var(--parte) * 100%), var(--superficie-2) 0);
+    transform-origin: left;
+    animation: enche var(--d-lenta) var(--mola) both;
+  }
+  .por-nota .rotulo { grid-column: 1; grid-row: 1; color: var(--grafite); }
+  .por-nota .valor { grid-column: 3; grid-row: 1; text-align: right; font-weight: 620; }
+  @keyframes enche { from { transform: scaleX(0); } to { transform: none; } }
+  .nota-fim { margin: 0; color: var(--grafite); }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
   .acoes button {
     border: 1px solid var(--linha-forte);
@@ -384,6 +459,9 @@
     padding: 11px 16px;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    gap: var(--e3);
+    align-items: center;
   }
   .acoes .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
 
@@ -401,11 +479,20 @@
   }
 
   @media (max-width: 560px) {
-    .estudo { padding: var(--e3) var(--e3) calc(var(--e3) + env(safe-area-inset-bottom)); gap: var(--e3); }
+    .estudo {
+      padding: var(--e2) var(--e3) calc(var(--e3) + env(safe-area-inset-bottom));
+      gap: var(--e3);
+      grid-template-rows: auto auto 1fr;
+    }
+    /* no celular o cartão fica no alto e os botões embaixo, ao alcance do polegar */
+    .miolo { align-content: space-between; padding-bottom: 0; gap: var(--e4); }
+    .cena { align-content: start; padding-top: var(--e3); }
     .notas { gap: 6px; }
-    .nota { padding: 10px 8px 8px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
+    .nota { padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
     .nota kbd { display: none; }
     .nome { font-size: var(--t-1); }
-    .secundarios kbd, .mostrar kbd, .voltar kbd { display: none; }
+    .secundarios kbd, .mostrar kbd, .primario kbd { display: none; }
+    .mostrar { padding: 18px; }
+    .resumo { gap: var(--e5); }
   }
 </style>

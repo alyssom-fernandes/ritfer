@@ -129,5 +129,5 @@ kbd {
   line-height: 1.5;
 }
 
-/* algarismos de largura fixa só onde números se alinham ou mudam no lugar */
-table, .tabular { font-variant-numeric: tabular-nums; }
+/* Os algarismos tabulares da Mona Sans trocam o desenho do 1 e do 0 (parecem de
+   outra fonte). Os números ficam proporcionais; colunas alinham pela direita. */

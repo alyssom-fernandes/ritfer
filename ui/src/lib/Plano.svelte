@@ -72,7 +72,7 @@
   </div>
 
   <p class="cota">
-    <span class="numero tabular">{Math.round(cotaAnimada.current)}</span>
+    <span class="numero">{Math.round(cotaAnimada.current)}</span>
     <span class="unidade">revisões por dia</span>
   </p>
   <p class="detalhe">
@@ -87,7 +87,9 @@
   {#if feitasHoje > 0}
     <div class="feito" aria-label="Hoje: {feitasHoje} de {calculo.cota}">
       <span class="trilho"><span class="cheio" style:width="{Math.min(100, (feitasHoje / Math.max(1, calculo.cota)) * 100)}%"></span></span>
-      <span class="tabular"><strong>{feitasHoje}</strong> de {calculo.cota} hoje</span>
+      <span>
+        {#if feitasHoje >= calculo.cota}<strong>{feitasHoje}</strong> hoje, cota feita{:else}<strong>{feitasHoje}</strong> de {calculo.cota} hoje{/if}
+      </span>
     </div>
   {/if}
 
@@ -99,8 +101,7 @@
   </button>
   {#if aviso}<p class="aviso-plano" role="status">{aviso}</p>{/if}
   <p class="nota-baralho">
-    A sessão usa o baralho filtrado Recuperação, com os cartões de menor chance de lembrar primeiro. O Anki
-    do computador também o vê. Revisões que vencerem no caminho entram na conta de cada dia.
+    Monta o baralho filtrado Recuperação, com o que você tem mais chance de esquecer primeiro.
   </p>
 </section>
 

@@ -35,13 +35,14 @@
     gap: clamp(1px, 0.35vw, 3px);
     height: 22px;
     min-width: 0;
+    align-self: center;
     overflow: hidden;
   }
   .vaga {
     flex: 1 1 0;
-    max-width: 10px;
+    max-width: 14px;
     min-width: 1px;
-    height: 10px;
+    height: 8px;
     border-radius: 2px;
     background: var(--linha-forte);
     transform-origin: bottom;
@@ -51,7 +52,7 @@
   .vaga.barra { margin-left: clamp(4px, 1.2vw, 10px); }
   .vaga.cheia {
     background: var(--cor);
-    height: 18px;
+    height: 20px;
     /* acende quando a batida que voa do botão pousa (Estudo.svelte, voarBatida) */
     animation: batida var(--d-media) var(--mola) 400ms backwards;
   }
