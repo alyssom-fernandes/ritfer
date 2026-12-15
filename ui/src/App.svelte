@@ -1,7 +1,8 @@
 <!--
-  Ritfer: casca da interface. Três telas: Hoje (o ritmo, o plano e os baralhos),
-  Estudo e Dados (sincronização, backups, coleção). Sem coleção aberta, a primeira
-  abertura oferece importar um backup do Anki.
+  Ritfer: casca da interface. Telas: Hoje (o ritmo, o plano e o que estudar hoje),
+  Baralhos (a árvore e a busca), Estudo e Dados (sincronização, backups, coleção).
+  Sem coleção aberta, a primeira abertura oferece importar um backup do Anki.
+  Ctrl+K (ou "/" fora de um campo de texto) leva à busca de cartões.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -9,6 +10,7 @@
   import Inicio from "./telas/Inicio.svelte";
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
+  import Baralhos from "./telas/Baralhos.svelte";
   import BoasVindas from "./telas/BoasVindas.svelte";
   import { nucleo, type Estado } from "./lib/nucleo";
 
@@ -17,7 +19,8 @@
     | { nome: "boas-vindas" }
     | { nome: "inicio" }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho" }
-    | { nome: "dados" };
+    | { nome: "dados" }
+    | { nome: "baralhos"; buscar?: boolean };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar o Hoje ao voltar
   let estado = $state<Estado | null>(null);
@@ -37,16 +40,29 @@
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho") {
     tela = { nome: "estudo", meta, baralho, origem };
   }
-  function irPara(nome: "inicio" | "dados") {
-    tela = { nome };
+  function irPara(nome: "inicio" | "dados" | "baralhos", buscar = false) {
+    tela = nome === "baralhos" ? { nome, buscar } : { nome };
     versao++;
     atualizarEstado();
   }
+  /** Ctrl+K ou "/" (fora de um campo de texto) abrem a busca, de qualquer tela com a barra. */
+  function tecla(e: KeyboardEvent) {
+    if (tela.nome === "baralhos" || tela.nome === "estudo" || tela.nome === "boas-vindas" || tela.nome === "carregando") return;
+    if (e.altKey || e.metaKey || document.querySelector("dialog[open]")) return;
+    const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
+    if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.ctrlKey && e.key.toLowerCase() === "k")) {
+      e.preventDefault();
+      irPara("baralhos", true);
+    }
+  }
+
   async function colecaoMudou() {
     await atualizarEstado();
     irPara("inicio");
   }
 </script>
+
+<svelte:window onkeydown={tecla} />
 
 <div class="app" class:foco={tela.nome === "estudo"}>
   <!-- no estudo a barra some (modo de foco); a tela de estudo tem o próprio topo -->
@@ -58,8 +74,9 @@
     </button>
     {#if tela.nome !== "boas-vindas" && tela.nome !== "carregando"}
       <nav aria-label="Telas">
-        <button class:ativo={tela.nome === "inicio"} onclick={() => irPara("inicio")}>Hoje</button>
-        <button class:ativo={tela.nome === "dados"} onclick={() => irPara("dados")}>Dados</button>
+        <button class:ativo={tela.nome === "inicio"} aria-current={tela.nome === "inicio" ? "page" : undefined} onclick={() => irPara("inicio")}>Hoje</button>
+        <button class:ativo={tela.nome === "baralhos"} aria-current={tela.nome === "baralhos" ? "page" : undefined} onclick={() => irPara("baralhos")}>Baralhos</button>
+        <button class:ativo={tela.nome === "dados"} aria-current={tela.nome === "dados" ? "page" : undefined} onclick={() => irPara("dados")}>Dados</button>
       </nav>
     {/if}
     <button class="local" onclick={() => irPara("dados")}
@@ -75,10 +92,14 @@
       <BoasVindas onimportou={colecaoMudou} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} />
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} />
       {/key}
     {:else if tela.nome === "estudo"}
       <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} onsair={() => irPara("inicio")} />
+    {:else if tela.nome === "baralhos"}
+      {#key versao}
+        <Baralhos onestudar={estudar} focarBusca={tela.buscar} />
+      {/key}
     {:else if tela.nome === "dados"}
       {#key versao}
         <Dados {estado} onmudou={colecaoMudou} onestado={atualizarEstado} />

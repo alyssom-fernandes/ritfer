@@ -90,11 +90,23 @@ for (const f of formatos) {
     await pg.click(".lista button:has-text('Restaurar')");
     await foto("12-dados-confirmar-restaurar");
 
+    // Baralhos: a árvore, a busca com a sintaxe do Anki e a edição a partir de um resultado
+    await pg.click("nav button:has-text('Baralhos')");
+    await pg.waitForSelector("tbody .estudar");
+    await foto("14-baralhos");
+    await pg.fill("#campo-busca", "compass");
+    await pg.waitForSelector(".resultados li button");
+    await foto("15-baralhos-busca");
+    await pg.click(".resultados li button");
+    await pg.waitForSelector("dialog textarea");
+    await foto("16-editar-nota");
+    await pg.keyboard.press("Escape");
+    await pg.fill("#campo-busca", "");
+
     // um baralho pequeno, para ver o fim da sessão
-    await pg.click("nav button:has-text('Hoje')");
-    await pg.waitForSelector("tbody th button");
-    const botoes = await pg.$$("tbody th button");
-    await botoes[botoes.length - 1].click();
+    await pg.waitForSelector("tbody .estudar");
+    const botoes = await pg.$$("tbody .estudar");
+    await botoes[0].click();
     await pg.mouse.move(1, 1);
     await pg.waitForSelector(".palco iframe, .fim", { timeout: 15000 });
     for (let i = 0; i < 120; i++) {

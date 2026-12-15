@@ -31,6 +31,13 @@ export interface Nota {
   cartoes: number;
 }
 
+export interface Busca {
+  total: number;
+  /** "nota" quando a coleção está no modo de notas do navegador do Anki: aí o id é de nota */
+  por: "cartao" | "nota";
+  itens: { id: number; pergunta: string; resposta: string; baralho: string; vence: string; estado: string }[];
+}
+
 export interface Fila { cartao: Cartao | null; contagens: Contagens }
 
 export interface Baralho {
@@ -104,7 +111,8 @@ export class ErroNucleo extends Error {}
 export async function pedir<T>(pedido: Pedido): Promise<T> {
   const resposta = JSON.parse(await transportar(pedido));
   if (resposta && typeof resposta === "object" && "erro" in resposta) {
-    throw new ErroNucleo(resposta.erro as string);
+    // as mensagens do Anki em pt-BR vêm com marcas de isolamento (U+2068/U+2069) em volta dos valores
+    throw new ErroNucleo(String(resposta.erro).replace(/[\u2068\u2069]/g, ""));
   }
   return resposta as T;
 }
@@ -154,6 +162,14 @@ export const nucleo = {
   notaLer: (alvo: { card_id?: number; note_id?: number }) => pedir<Nota>({ m: "nota_ler", ...alvo }),
   notaGravar: (note_id: number, campos: string[], etiquetas: string[]) =>
     pedir<{ ok: boolean; mudou: boolean }>({ m: "nota_gravar", note_id, campos, etiquetas }),
+  buscar: async (busca: string, limite = 100) => {
+    const r = await pedir<Busca>({ m: "buscar", busca, limite });
+    // as células do Anki vêm com marcas de isolamento (U+2068/U+2069) em volta dos números
+    const limpar = (t: string) => t.replace(/[\u2068\u2069]/g, "");
+    r.itens = r.itens.map((i) => ({ ...i, pergunta: limpar(i.pergunta), resposta: limpar(i.resposta),
+                                     baralho: limpar(i.baralho), vence: limpar(i.vence) }));
+    return r;
+  },
   adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
   suspender: (card_id: number) => pedir<{ ok: boolean }>({ m: "suspender", card_id }),
   desfazer: () => pedir<{ ok: boolean; desfeito?: string; motivo?: string }>({ m: "desfazer" }),

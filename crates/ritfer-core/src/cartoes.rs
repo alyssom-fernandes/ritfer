@@ -1,9 +1,13 @@
-// Ritfer: o cartão fora da fila: resposta digitada e edição da nota.
+// Ritfer: o cartão fora da fila: resposta digitada, edição da nota e busca.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
 // Edição: `nota_ler` e `nota_gravar` usam o `get_note` e o `update_notes` do Anki;
 // a gravação entra no desfazer dele, como no editor do Anki do computador.
+//
+// Busca: a sintaxe do Anki (`search_cards`), com as linhas da tabela do navegador
+// do Anki (`browser_row_for_id`). Se a coleção estiver no modo de notas do navegador,
+// a busca é por notas, porque é assim que o rslib lê o id da linha.
 //
 // Resposta digitada, como o Anki do computador (qt/aqt/reviewer.py,
 // typeAnsQuestionFilter e typeAnsAnswerFilter): o rslib entrega `{{type:Campo}}`
@@ -271,6 +275,62 @@ impl Nucleo {
             },
         )?;
         Ok(json!({ "ok": true, "mudou": true }))
+    }
+}
+
+impl Nucleo {
+    /// `{"m": "buscar", "busca", "limite"?}`: quantos achou e as primeiras linhas
+    /// (pergunta, resposta, baralho, quando vence), das mais novas para as mais antigas.
+    pub(crate) fn buscar(&self, p: &Value) -> Result<Value> {
+        use anki_proto::search::sort_order::Builtin;
+        use anki_proto::search::sort_order::Value as Ordem;
+        use anki_proto::search::BrowserRow;
+        let pt = &self.ponte;
+        let busca = p["busca"].as_str().unwrap_or("").trim();
+        let limite = p["limite"].as_u64().unwrap_or(100).clamp(1, 500) as usize;
+        let por_notas = self.ler_config("browserTableShowNotesMode")?.as_bool().unwrap_or(false);
+        let colunas = ["question", "answer", "deck", "cardDue"];
+        let _: Empty = pt.chamar(
+            SEARCH,
+            "set_active_browser_columns",
+            &StringList { vals: colunas.iter().map(|c| c.to_string()).collect() },
+        )?;
+        let r: anki_proto::search::SearchResponse = pt.chamar(
+            SEARCH,
+            if por_notas { "search_notes" } else { "search_cards" },
+            &anki_proto::search::SearchRequest {
+                search: busca.into(),
+                order: Some(anki_proto::search::SortOrder {
+                    value: Some(Ordem::Builtin(Builtin { column: "noteCrt".into(), reverse: true })),
+                }),
+            },
+        )?;
+        let mut itens = Vec::new();
+        for &id in r.ids.iter().take(limite) {
+            let linha: BrowserRow =
+                pt.chamar(SEARCH, "browser_row_for_id", &anki_proto::generic::Int64 { val: id })?;
+            let celula = |i: usize| linha.cells.get(i).map(|c| c.text.clone()).unwrap_or_default();
+            let estado = match linha.color {
+                2 => "suspenso",
+                10 => "adiado",
+                1 => "marcado",
+                3..=9 => "bandeira",
+                _ => "",
+            };
+            itens.push(json!({
+                "id": id,
+                "pergunta": celula(0),
+                "resposta": celula(1),
+                "baralho": celula(2),
+                "vence": celula(3),
+                "estado": estado,
+            }));
+        }
+        Ok(json!({
+            "total": r.ids.len(),
+            "por": if por_notas { "nota" } else { "cartao" },
+            "itens": itens,
+        }))
     }
 }
 

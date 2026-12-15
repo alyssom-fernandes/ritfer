@@ -1,4 +1,5 @@
-<!-- Hoje: onde o usuário está no ritmo, o plano para retomar e os baralhos. -->
+<!-- Hoje: onde o usuário está no ritmo, o plano para retomar e os baralhos com algo para hoje.
+     A árvore inteira, com as contagens e a busca, fica na tela Baralhos. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import LinhaDoRitmo from "../lib/LinhaDoRitmo.svelte";
@@ -6,7 +7,10 @@
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
 
-  let { onestudar }: { onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void } = $props();
+  let { onestudar, onbaralhos }: {
+    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
+    onbaralhos: () => void;
+  } = $props();
 
   let resumo = $state<Resumo | null>(null);
   let dias = $state<DiaHistorico[]>([]);
@@ -53,7 +57,14 @@
     }, 400);
   });
 
-  const baralhoAtual = $derived(baralhos.find((b) => b.id === atual) ?? baralhos[0]);
+  // só os baralhos com algo para hoje, os maiores primeiro; o resto fica na tela Baralhos
+  const paraHoje = $derived(
+    baralhos
+      .map((b) => ({ b, n: b.novos + b.aprendizado + b.revisao }))
+      .filter((x) => x.n > 0 && !(x.b.filtrado && x.b.nome === "Recuperação"))
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 5),
+  );
   const feitasHoje = $derived(dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
   const seq = $derived(calcularSequencia(dias));
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
@@ -140,32 +151,26 @@
     <Plano {resumo} bind:plano {feitasHoje} aviso={avisoPlano} oncomecar={comecar} />
 
     <section class="baralhos" aria-labelledby="titulo-baralhos">
-      <h2 id="titulo-baralhos">Baralhos</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Nome</th>
-            <th scope="col" class="n">Novos</th>
-            <th scope="col" class="n">Aprendendo</th>
-            <th scope="col" class="n">Revisar</th>
-            <th scope="col" class="n total">Cartões</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each baralhos as b (b.id)}
-            <tr class:atual={b.id === atual}>
-              <th scope="row">
-                <button onclick={() => estudarBaralho(b)}>{b.nome}</button>
-                {#if b.filtrado}<span class="filtrado">filtrado</span>{/if}
-              </th>
-              <td class="n novo" class:zero={!b.novos}>{numero.format(b.novos)}</td>
-              <td class="n aprendizado" class:zero={!b.aprendizado}>{numero.format(b.aprendizado)}</td>
-              <td class="n revisao" class:zero={!b.revisao}>{numero.format(b.revisao)}</td>
-              <td class="n total">{numero.format(b.total)}</td>
-            </tr>
+      <h2 id="titulo-baralhos">Para hoje nos baralhos</h2>
+      {#if paraHoje.length}
+        <ul>
+          {#each paraHoje as { b, n } (b.id)}
+            <li class:atual={b.id === atual}>
+              <button onclick={() => estudarBaralho(b)}>
+                <span class="nome">{b.nome}</span>
+                <span class="quanto" aria-label="{n} para hoje: {b.novos} novos, {b.aprendizado} aprendendo, {b.revisao} para revisar">
+                  {#if b.novos}<span class="novo">{numero.format(b.novos)}</span>{/if}
+                  {#if b.aprendizado}<span class="aprendizado">{numero.format(b.aprendizado)}</span>{/if}
+                  {#if b.revisao}<span class="revisao">{numero.format(b.revisao)}</span>{/if}
+                </span>
+              </button>
+            </li>
           {/each}
-        </tbody>
-      </table>
+        </ul>
+      {:else}
+        <p class="nada">Nenhum baralho tem cartões para hoje. As revisões novas aparecem amanhã.</p>
+      {/if}
+      <button class="todos" onclick={onbaralhos}>Todos os baralhos e a busca <span aria-hidden="true">→</span></button>
     </section>
   </div>
 {:else}
@@ -213,33 +218,24 @@
     font-weight: 640;
     font-stretch: 108%;
   }
-  table { width: 100%; border-collapse: collapse; }
-  thead th {
-    text-align: left;
-    font-size: var(--t-1);
-    font-weight: 540;
-    color: var(--grafite);
-    padding: 0 var(--e3) var(--e2);
-    border-bottom: 1px solid var(--linha);
-  }
-  tbody th, tbody td {
-    padding: 0 var(--e3);
-    height: 46px;
-    border-bottom: 1px solid var(--linha);
-  }
-  tbody th { text-align: left; font-weight: 520; }
-  tbody th button {
+  .baralhos ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+  .baralhos li { border-bottom: 1px solid var(--linha); }
+  .baralhos li button {
+    width: 100%;
+    min-height: 46px;
     border: 0;
     background: none;
-    padding: 0;
-    font-weight: 560;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--e3);
+    padding: 0 var(--e3);
     text-align: left;
-    color: var(--tinta);
+    cursor: pointer;
+    transition: background var(--d-rapida);
   }
-  tbody tr { transition: background var(--d-rapida); }
-  tbody tr:hover { background: color-mix(in srgb, var(--superficie) 70%, transparent); }
-  tbody tr.atual th button::after {
+  .baralhos li button:hover { background: color-mix(in srgb, var(--superficie) 70%, transparent); }
+  .nome { font-weight: 560; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .baralhos li.atual .nome::after {
     content: "";
     display: inline-block;
     width: 6px;
@@ -249,13 +245,21 @@
     background: var(--ritmo);
     vertical-align: middle;
   }
-  .n { text-align: right; width: 1%; white-space: nowrap; font-weight: 600; font-stretch: 108%; }
-  thead .n { font-weight: 540; font-stretch: 100%; }
+  .quanto { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 108%; }
   .novo { color: var(--c-novo); }
   .aprendizado { color: var(--c-aprendizado); }
   .revisao { color: var(--c-revisao); }
-  .zero { color: var(--nevoa); font-weight: 450; }
-  .total { color: var(--grafite); font-weight: 450; }
+  .nada { margin: 0 0 var(--e2); color: var(--grafite); }
+  .todos {
+    margin-top: var(--e3);
+    border: 0;
+    background: none;
+    padding: 8px 0;
+    color: var(--ritmo);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .todos:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .sequencia {
     display: flex;
@@ -281,7 +285,6 @@
     max-width: 62ch;
   }
   .saude strong { display: block; color: var(--tinta); font-size: var(--t0); margin-bottom: 4px; }
-  .filtrado { margin-left: var(--e2); font-size: var(--t-1); color: var(--ritmo); font-weight: 560; }
   .erro { max-width: 640px; margin: var(--e8) auto; padding: 0 var(--e5); }
   .erro h1 { font-size: var(--t3); }
   .erro p { color: var(--grafite); }
@@ -300,6 +303,5 @@
     :global(.plano) { position: static; }
     h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }
     .sub { font-size: var(--t0); margin-top: var(--e3); }
-    .total { display: none; }
   }
 </style>

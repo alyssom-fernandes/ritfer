@@ -14,6 +14,7 @@
  F. Adiar e suspender, com o desfazer do Anki.
  G. Resposta digitada ({{type:Campo}} e {{type:cloze:Campo}}), comparada pelo Anki.
  H. Editar a nota de um cartão, com o desfazer do Anki.
+ I. Busca com a sintaxe do Anki e as linhas do navegador do Anki.
 
 Uso: python nucleo_teste.py DIR_SAIDA
 """
@@ -306,6 +307,25 @@ def teste_edicao(saida: Path) -> None:
     n.fechar()
 
 
+def teste_busca(saida: Path) -> None:
+    """buscar: o total bate com a contagem do resumo; erro de sintaxe vira mensagem."""
+    col = nova_copia(saida / "busca")
+    n = Repl(saida / "busca-dados")
+    n(m="abrir", caminho=str(col))
+    resumo = n(m="resumo")
+    b = n(m="buscar", busca="is:due -is:suspended -is:buried", limite=5)
+    itens = b.get("itens", [])
+    conferir("I. busca do Anki: total e linhas com pergunta, baralho e vencimento",
+             (b.get("por") == "nota" or b.get("total") == resumo["vencidos"])
+             and len(itens) == min(5, b.get("total", 0)) and all(i["pergunta"] and i["baralho"] for i in itens),
+             f"{b.get('total')} achados (por {b.get('por')}), {len(itens)} linhas")
+    e = n(m="buscar", busca="(")
+    conferir("I. sintaxe inválida vira mensagem de erro", "erro" in e, str(e.get("erro"))[:120])
+    alvo = n(m="nota_ler", **({"note_id": itens[0]["id"]} if b.get("por") == "nota" else {"card_id": itens[0]["id"]}))
+    conferir("I. o resultado abre a nota para editar", "note_id" in alvo)
+    n.fechar()
+
+
 def main() -> None:
     saida = Path(sys.argv[1])
     recusar_perfil_real(saida)
@@ -320,6 +340,7 @@ def main() -> None:
     teste_emergencia(saida)
     teste_digitar(saida)
     teste_edicao(saida)
+    teste_busca(saida)
     print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
     if not all(resultados):
         sys.exit(1)
