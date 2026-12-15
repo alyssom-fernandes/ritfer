@@ -304,6 +304,9 @@ impl Nucleo {
             "fila" => self.fila(),
             // resposta digitada (cartoes.rs)
             "comparar" => self.comparar(p),
+            // edição da nota (cartoes.rs); entra no desfazer do Anki
+            "nota_ler" => self.nota_ler(p),
+            "nota_gravar" => self.nota_gravar(p),
             "responder" => {
                 let card_id = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id"))?;
                 let estados: SchedulingStates =

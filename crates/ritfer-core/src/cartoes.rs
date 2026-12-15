@@ -1,6 +1,9 @@
-// Ritfer: o cartão fora da fila: resposta digitada.
+// Ritfer: o cartão fora da fila: resposta digitada e edição da nota.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+//
+// Edição: `nota_ler` e `nota_gravar` usam o `get_note` e o `update_notes` do Anki;
+// a gravação entra no desfazer dele, como no editor do Anki do computador.
 //
 // Resposta digitada, como o Anki do computador (qt/aqt/reviewer.py,
 // typeAnsQuestionFilter e typeAnsAnswerFilter): o rslib entrega `{{type:Campo}}`
@@ -13,6 +16,7 @@ use anki_proto::card_rendering::ExtractClozeForTypingRequest;
 use anki_proto::cards::Card;
 use anki_proto::notes::Note;
 use anki_proto::notes::NoteId;
+use anki_proto::notes::UpdateNotesRequest;
 use anki_proto::notetypes::Notetype;
 use anki_proto::notetypes::NotetypeId;
 
@@ -197,6 +201,76 @@ impl Nucleo {
             if tinha_linha { "<hr id=answer>" } else { "" }
         );
         Ok(json!({ "verso": trocar_marcas(&sem_linha, &bloco), "certo": certo }))
+    }
+}
+
+impl Nucleo {
+    fn id_da_nota(&self, p: &Value) -> Result<i64> {
+        if let Some(nid) = p["note_id"].as_i64() {
+            return Ok(nid);
+        }
+        let cid = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id ou note_id"))?;
+        let card: Card = self.ponte.chamar(CARDS, "get_card", &CardId { cid })?;
+        Ok(card.note_id)
+    }
+
+    /// `{"m": "nota_ler", "card_id" | "note_id"}`: campos (nome e HTML), etiquetas,
+    /// o tipo da nota e quantos cartões ela tem.
+    pub(crate) fn nota_ler(&self, p: &Value) -> Result<Value> {
+        let pt = &self.ponte;
+        let nid = self.id_da_nota(p)?;
+        let nota: Note = pt.chamar(NOTES, "get_note", &NoteId { nid })?;
+        let tipo: Notetype =
+            pt.chamar(NOTETYPES, "get_notetype", &NotetypeId { ntid: nota.notetype_id })?;
+        let cartoes = pt.consultar("select count() from cards where nid = ?", json!([nid]))?;
+        let campos: Vec<Value> = tipo
+            .fields
+            .iter()
+            .zip(nota.fields.iter())
+            .map(|(f, v)| json!({ "nome": f.name, "valor": v }))
+            .collect();
+        Ok(json!({
+            "note_id": nid,
+            "tipo": tipo.name,
+            "campos": campos,
+            "etiquetas": nota.tags,
+            "cartoes": cartoes.first().and_then(|l| l.first()).cloned().unwrap_or(json!(1)),
+        }))
+    }
+
+    /// `{"m": "nota_gravar", "note_id", "campos": [...], "etiquetas"?: [...]}`. Sem mudança
+    /// não grava nada (e não cria passo no desfazer).
+    pub(crate) fn nota_gravar(&self, p: &Value) -> Result<Value> {
+        let pt = &self.ponte;
+        let nid = p["note_id"].as_i64().ok_or_else(|| anyhow!("falta note_id"))?;
+        let mut nota: Note = pt.chamar(NOTES, "get_note", &NoteId { nid })?;
+        let campos: Vec<String> = p["campos"]
+            .as_array()
+            .ok_or_else(|| anyhow!("falta campos"))?
+            .iter()
+            .map(|v| v.as_str().unwrap_or("").to_string())
+            .collect();
+        if campos.len() != nota.fields.len() {
+            bail!("a nota tem {} campos e vieram {}", nota.fields.len(), campos.len());
+        }
+        let etiquetas: Vec<String> = match p["etiquetas"].as_array() {
+            Some(l) => l.iter().filter_map(|v| v.as_str()).map(str::to_string).collect(),
+            None => nota.tags.clone(),
+        };
+        if campos == nota.fields && etiquetas == nota.tags {
+            return Ok(json!({ "ok": true, "mudou": false }));
+        }
+        nota.fields = campos;
+        nota.tags = etiquetas;
+        let _: OpChanges = pt.chamar(
+            NOTES,
+            "update_notes",
+            &UpdateNotesRequest {
+                notes: vec![nota],
+                skip_undo_entry: false,
+            },
+        )?;
+        Ok(json!({ "ok": true, "mudou": true }))
     }
 }
 

@@ -13,6 +13,7 @@
  E. Primeira abertura: importar sem coleção aberta.
  F. Adiar e suspender, com o desfazer do Anki.
  G. Resposta digitada ({{type:Campo}} e {{type:cloze:Campo}}), comparada pelo Anki.
+ H. Editar a nota de um cartão, com o desfazer do Anki.
 
 Uso: python nucleo_teste.py DIR_SAIDA
 """
@@ -277,6 +278,34 @@ def teste_digitar(saida: Path) -> None:
     r.fechar()
 
 
+def teste_edicao(saida: Path) -> None:
+    """nota_ler e nota_gravar: o cartão sai renderizado de novo, e o desfazer do Anki volta a nota."""
+    col = nova_copia(saida / "edicao")
+    n = Repl(saida / "edicao-dados")
+    n(m="abrir", caminho=str(col))
+    c = n(m="fila")["cartao"]
+    nota = n(m="nota_ler", card_id=c["id"])
+    conferir("H. nota_ler traz campos, etiquetas e tipo",
+             len(nota.get("campos", [])) >= 2 and "tipo" in nota and isinstance(nota.get("etiquetas"), list),
+             f"{nota.get('tipo')}: {[x['nome'] for x in nota.get('campos', [])]}, {nota.get('cartoes')} cartão(ões)")
+    igual = n(m="nota_gravar", note_id=nota["note_id"], campos=[x["valor"] for x in nota["campos"]],
+              etiquetas=nota["etiquetas"])
+    conferir("H. sem mudança, nada é gravado", igual.get("mudou") is False)
+    campos = [x["valor"] for x in nota["campos"]]
+    campos[0] = "RITFER-EDITADO " + campos[0]
+    g = n(m="nota_gravar", note_id=nota["note_id"], campos=campos, etiquetas=nota["etiquetas"] + ["ritfer-teste"])
+    depois = n(m="fila")["cartao"]
+    conferir("H. gravou, e o mesmo cartão volta com o texto novo",
+             g.get("mudou") is True and depois["id"] == c["id"] and "RITFER-EDITADO" in depois["frente"] + depois["verso"])
+    d = n(m="desfazer")
+    volta = n(m="fila")["cartao"]
+    lida = n(m="nota_ler", note_id=nota["note_id"])
+    conferir("H. o desfazer do Anki volta a nota como era",
+             d.get("ok") is True and "RITFER-EDITADO" not in volta["frente"] + volta["verso"]
+             and lida["etiquetas"] == nota["etiquetas"], f"desfeito: {d.get('desfeito')}")
+    n.fechar()
+
+
 def main() -> None:
     saida = Path(sys.argv[1])
     recusar_perfil_real(saida)
@@ -290,6 +319,7 @@ def main() -> None:
     teste_primeira_abertura(saida)
     teste_emergencia(saida)
     teste_digitar(saida)
+    teste_edicao(saida)
     print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
     if not all(resultados):
         sys.exit(1)

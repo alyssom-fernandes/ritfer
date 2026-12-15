@@ -3,7 +3,7 @@
   do app some, e o topo tem só o caminho de volta, o baralho e o que falta.
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
   Ctrl+Z desfaz; R toca o áudio de novo; "-" adia o cartão para amanhã; S suspende;
-  Esc volta para Hoje. Cartão com resposta digitada ({{type:Campo}}): o campo de texto
+  E edita a nota (a edição entra no desfazer); Esc volta para Hoje. Cartão com resposta digitada ({{type:Campo}}): o campo de texto
   fica abaixo do cartão, fora do iframe, e o Enter confere e mostra a resposta.
 -->
 <script lang="ts">
@@ -12,6 +12,7 @@
   import { cubicOut, quintOut } from "svelte/easing";
   import Compasso from "../lib/Compasso.svelte";
   import PalcoCartao from "../lib/PalcoCartao.svelte";
+  import EditarNota from "../lib/EditarNota.svelte";
   import { sons } from "../lib/cartao";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
 
@@ -101,7 +102,11 @@
   // "Desfazer Bom" logo depois de responder; depois de 5 s volta a "Desfazer"
   let ultimaNota = $state<number | null>(null);
   // o que o Ctrl+Z desfaz, na ordem: respostas e as ações de emergência
-  let feitos: ("resposta" | "adiar" | "suspender")[] = [];
+  // (reativa: o botão Desfazer acende também depois de adiar, suspender ou editar)
+  let feitos = $state<("resposta" | "adiar" | "suspender" | "edicao")[]>([]);
+  // edição da nota do cartão atual (tecla E); o tempo com a caixa aberta não conta na resposta
+  let editando = $state(false);
+  let abertoEm = 0;
   $effect(() => {
     if (ultimaNota === null) return;
     const t = setTimeout(() => (ultimaNota = null), 5000);
@@ -168,6 +173,31 @@
     tocar(sons(c.verso).filter((s) => !daFrente.has(s)));
   }
 
+  /** Depois de editar ou desfazer uma edição: o mesmo cartão, no mesmo lado, sem tocar o áudio de novo. */
+  async function redesenhar() {
+    const lado = revelado;
+    const antes = cartao?.id;
+    const f = await nucleo.fila();
+    if (f.cartao?.id !== antes) { novoCartao(f); return; }
+    fila = f;
+    versoComparado = null;
+    if (lado && f.cartao) await mostrarVerso(f.cartao);
+  }
+
+  function editar() {
+    if (!cartao || ocupado || editando) return;
+    editando = true;
+    abertoEm = performance.now();
+  }
+
+  async function editou(mudou: boolean) {
+    if (!mudou) return;
+    feitos.push("edicao");
+    ultimaNota = null;
+    await redesenhar();
+    aviso = "Nota salva. Ctrl+Z desfaz a edição.";
+  }
+
   /** Foca o campo da resposta digitada quando o cartão aparece. */
   function focar(el: HTMLInputElement) {
     requestAnimationFrame(() => el.focus({ preventScroll: true }));
@@ -221,12 +251,15 @@
         const ultimo = feitos.pop();
         ultimaNota = null;
         fimSessao = 0;
-        await carregar();
+        if (ultimo !== "edicao") await carregar();
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
           tempos = tempos.slice(0, -1);
           if (cartao) await mostrarVerso(cartao);
           aviso = "Resposta desfeita. Responda de novo.";
+        } else if (ultimo === "edicao") {
+          await redesenhar();
+          aviso = "A edição foi desfeita.";
         } else {
           aviso = ultimo === "adiar" ? "O cartão voltou para hoje." : "O cartão foi reativado.";
         }
@@ -237,7 +270,7 @@
   }
 
   function tecla(e: KeyboardEvent) {
-    if (e.repeat || e.altKey || e.metaKey) return;
+    if (e.repeat || e.altKey || e.metaKey || editando) return;
     // num campo de texto as teclas são do texto (o campo trata o próprio Enter e Esc)
     if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.ctrlKey) {
@@ -252,6 +285,7 @@
     if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente)); return; }
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S") { tirar("suspender"); return; }
+    if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
     if (revelado) {
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); responder(3); return; }
@@ -390,7 +424,7 @@
             </div>
           {/if}
           <div class="secundarios">
-            <button onclick={desfazer} disabled={!batidas.length && !feitos.length || ocupado}
+            <button onclick={desfazer} disabled={!feitos.length || ocupado}
               title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação"}
               aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}>
               Desfazer <kbd>Ctrl Z</kbd>
@@ -398,12 +432,21 @@
             {#if sons(cartao.frente).length || sons(cartao.verso).length}
               <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
             {/if}
+            <button onclick={editar} disabled={ocupado} title="Corrigir a nota deste cartão">Editar <kbd>E</kbd></button>
             <button onclick={() => tirar("adiar")} disabled={ocupado} title="O cartão sai da fila de hoje e volta amanhã">Adiar <kbd>-</kbd></button>
             <button onclick={() => tirar("suspender")} disabled={ocupado} title="O cartão sai das revisões até você reativar">Suspender <kbd>S</kbd></button>
           </div>
         </div>
       {/if}
     </div>
+  {/if}
+
+  {#if editando && cartao}
+    <EditarNota
+      alvo={{ card_id: cartao.id }}
+      onfechar={() => { editando = false; inicioCartao += performance.now() - abertoEm; }}
+      onsalvou={editou}
+    />
   {/if}
 
   <p class="so-leitor" aria-live="polite">{anuncio}</p>

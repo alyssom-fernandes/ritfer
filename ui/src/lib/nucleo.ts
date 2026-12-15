@@ -23,6 +23,14 @@ export interface Cartao {
   digitar: { campo: string; fonte: string; tamanho: number } | null;
 }
 
+export interface Nota {
+  note_id: number;
+  tipo: string;
+  campos: { nome: string; valor: string }[];
+  etiquetas: string[];
+  cartoes: number;
+}
+
 export interface Fila { cartao: Cartao | null; contagens: Contagens }
 
 export interface Baralho {
@@ -143,6 +151,9 @@ export const nucleo = {
     pedir({ m: "responder", card_id, nota, tempo_ms }),
   comparar: (card_id: number, digitado: string) =>
     pedir<{ verso: string; certo: boolean | null }>({ m: "comparar", card_id, digitado }),
+  notaLer: (alvo: { card_id?: number; note_id?: number }) => pedir<Nota>({ m: "nota_ler", ...alvo }),
+  notaGravar: (note_id: number, campos: string[], etiquetas: string[]) =>
+    pedir<{ ok: boolean; mudou: boolean }>({ m: "nota_gravar", note_id, campos, etiquetas }),
   adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
   suspender: (card_id: number) => pedir<{ ok: boolean }>({ m: "suspender", card_id }),
   desfazer: () => pedir<{ ok: boolean; desfeito?: string; motivo?: string }>({ m: "desfazer" }),
