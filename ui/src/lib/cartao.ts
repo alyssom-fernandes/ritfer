@@ -47,15 +47,16 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
     `font-src ${origem} data:`,
   ].join("; ");
   // O cartão mantém a fonte e o tamanho do próprio modelo do Anki. O app só
-  // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno.
+  // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno, e
+  // amplia o cartão inteiro em 20% nas telas largas, como o zoom do Anki.
   const tema = v.escuro
     ? `.card{background:transparent!important;color:#e9ebf5!important}a{color:#8fa8ff}`
     : `.card{background:transparent!important}`;
   const animacao = v.animar
-    ? `hr#answer{transform-origin:left;animation:risco .42s cubic-bezier(.22,1,.36,1) both}
-       .ritfer-resposta{animation:surge .5s cubic-bezier(.22,1,.36,1) .06s both}
+    ? `hr#answer{transform-origin:left;animation:risco .24s cubic-bezier(.22,1,.36,1) both}
+       .ritfer-resposta{animation:surge .26s cubic-bezier(.22,1,.36,1) .04s both}
        @keyframes risco{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
-       @keyframes surge{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}`
+       @keyframes surge{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}`
     : "";
   return `<!DOCTYPE html><html class="${v.escuro ? "nightMode night_mode" : ""}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
@@ -64,6 +65,7 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
 html,body{margin:0;padding:0;background:transparent}
 body{padding:28px 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center}
 img{max-width:100%;height:auto}
+@media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}}
 hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(233,235,245,.14)" : "rgba(23,26,44,.12)"};margin:22px 0}
 ${animacao}</style>
 <style>${css}</style><style>${tema}</style>

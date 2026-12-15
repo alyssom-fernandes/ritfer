@@ -14,6 +14,11 @@ const navegador = await chromium.launch({ executablePath: exe });
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const so = process.argv[4]; // opcional: "pc" ou "iphone"
 
+// cada formato e tema começa da mesma coleção: um backup feito agora e restaurado antes de cada um
+const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", body: JSON.stringify(corpo) }).then((r) => r.json());
+const inicial = (await pedir({ m: "backup_criar" })).nome;
+if (!inicial) throw new Error("o servidor_dev não criou o backup inicial");
+
 const formatos = [
   { nome: "pc", viewport: { width: 1280, height: 820 }, escala: 1 },
   { nome: "iphone", viewport: { width: 390, height: 844 }, escala: 2, toque: true },
@@ -21,6 +26,7 @@ const formatos = [
 
 for (const f of formatos) {
   for (const tema of ["dark", "light"]) {
+    await pedir({ m: "backup_restaurar", nome: inicial });
     const ctx = await navegador.newContext({
       viewport: f.viewport, deviceScaleFactor: f.escala, colorScheme: tema, hasTouch: !!f.toque, isMobile: !!f.toque,
     });
@@ -50,6 +56,7 @@ for (const f of formatos) {
     await pg.evaluate(() => window.scrollTo(0, 0));
 
     await pg.click(".comecar");
+    await pg.mouse.move(1, 1);
     await pg.waitForSelector(".palco iframe");
     await foto("05-estudo-frente");
     await pg.keyboard.press("Space");
@@ -84,6 +91,7 @@ for (const f of formatos) {
     await pg.waitForSelector("tbody th button");
     const botoes = await pg.$$("tbody th button");
     await botoes[botoes.length - 1].click();
+    await pg.mouse.move(1, 1);
     await pg.waitForSelector(".palco iframe, .fim", { timeout: 15000 });
     for (let i = 0; i < 120; i++) {
       if (await pg.$(".fim")) break;

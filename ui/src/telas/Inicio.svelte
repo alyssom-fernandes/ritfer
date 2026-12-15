@@ -106,12 +106,15 @@
   </div>
 {:else if resumo}
   <div class="hoje">
-    <section class="ritmo" aria-labelledby="titulo-ritmo">
-      <h1 id="titulo-ritmo">{titulo}</h1>
+    <header class="estado">
+      <h1>{titulo}</h1>
       <p class="sub">
         {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}
         em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
+    </header>
+
+    <section class="ritmo" aria-label="Seu ritmo no último ano">
       <LinhaDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
       <div class="sequencia" aria-label="Sequência de dias">
         {#if seq.dias > 0}
@@ -176,11 +179,14 @@
     padding: var(--e7) var(--e6) var(--e8);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
-    grid-template-areas: "ritmo plano" "baralhos plano";
+    grid-template-areas: "estado plano" "ritmo plano" "baralhos plano";
+    grid-template-rows: auto auto 1fr;
     gap: var(--e7) var(--e7);
     align-items: start;
   }
-  .ritmo { grid-area: ritmo; min-width: 0; }
+  .estado { grid-area: estado; min-width: 0; }
+  .estado .sub { margin-bottom: 0; }
+  .ritmo { grid-area: ritmo; min-width: 0; margin-top: calc(var(--e7) * -1 + var(--e6)); }
   :global(.plano) { grid-area: plano; position: sticky; top: 84px; }
   .baralhos { grid-area: baralhos; min-width: 0; }
 
@@ -212,7 +218,7 @@
     text-align: left;
     font-size: var(--t-1);
     font-weight: 540;
-    color: var(--nevoa);
+    color: var(--grafite);
     padding: 0 var(--e3) var(--e2);
     border-bottom: 1px solid var(--linha);
   }
@@ -284,13 +290,16 @@
   @media (max-width: 900px) {
     .hoje {
       grid-template-columns: 1fr;
-      grid-template-areas: "ritmo" "plano" "baralhos";
-      padding: var(--e6) var(--e4) var(--e7);
-      gap: var(--e6);
+      /* no celular a ação vem logo depois do estado; o histórico é contexto */
+      grid-template-areas: "estado" "plano" "ritmo" "baralhos";
+      grid-template-rows: none;
+      padding: var(--e5) var(--e4) var(--e7);
+      gap: var(--e5);
     }
+    .ritmo { margin-top: var(--e3); }
     :global(.plano) { position: static; }
-    h1 { font-size: var(--t4); }
-    .sub { margin-bottom: var(--e5); }
+    h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }
+    .sub { font-size: var(--t0); margin-top: var(--e3); }
     .total { display: none; }
   }
 </style>

@@ -59,7 +59,7 @@
     viewBox="0 0 {N} {ALTURA + 18}"
     preserveAspectRatio="none"
     role="img"
-    aria-label="Revisões por dia nos últimos 365 dias{pausa ? `; ${pausa} dias sem estudar até hoje` : ''}"
+    aria-label="Revisões por dia nos últimos 365 dias, no máximo {maximo} num dia{pausa ? `; ${pausa} dias sem estudar até hoje` : ''}"
     onpointermove={mover}
     onpointerleave={() => (foco = null)}
   >
@@ -99,8 +99,10 @@
       {pausa} dias de pausa
     </figcaption>
   {/if}
-  <div class="dica" class:visivel={foco !== null} aria-hidden="true">
-    {#if foco !== null}
+  <div class="dica" aria-hidden="true">
+    {#if foco === null}
+      {#if maximo > 1}<span class="escala">até <strong>{maximo}</strong> revisões por dia</span>{/if}
+    {:else}
       {#if porDia[foco]}
         <strong>{porDia[foco]}</strong> {porDia[foco] === 1 ? "revisão" : "revisões"} em {dataDoFoco}
       {:else}
@@ -150,7 +152,7 @@
     bottom: 0;
     height: 16px;
     font-size: var(--t-1);
-    color: var(--nevoa);
+    color: var(--grafite);
   }
   .meses span { position: absolute; transform: translateX(-2px); }
   .hoje {
@@ -190,9 +192,7 @@
     top: -26px;
     font-size: var(--t-1);
     color: var(--grafite);
-    opacity: 0;
-    transition: opacity var(--d-rapida);
   }
-  .dica.visivel { opacity: 1; }
+  .dica .escala { color: var(--grafite); opacity: 0.8; }
   .dica strong { color: var(--tinta); font-weight: 650; }
 </style>

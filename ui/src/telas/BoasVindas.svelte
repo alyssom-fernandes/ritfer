@@ -89,6 +89,6 @@
   }
   .importar:active { transform: scale(0.985); }
   .importar:disabled { opacity: 0.5; cursor: default; }
-  .nota { margin: 0; font-size: var(--t-1); color: var(--nevoa); }
+  .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .erro { margin: 0; color: var(--nota-1); }
 </style>

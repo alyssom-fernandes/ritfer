@@ -53,6 +53,50 @@ def main() -> None:
         print(f"histórico inventado: {len(linhas)} revisões; pausa de {args.pausa} dias até hoje")
     finally:
         con.close()
+    frases_naturais(args.saida)
+
+
+# A coleção sintética usa "o(a)" e numera as frases (serve ao oráculo). Na
+# demonstração, as frases ficam em português correto e sem número.
+GENERO = dict(zip(
+    ("rio pedra lanterna porto prado cobre fio sinal pomar janela tela escada bússola sussurro jardim "
+     "âncora pena mármore bolso vela ponte madeira prata manhã quebra-cabeça sela veludo chaleira "
+     "sombra espelho cesta fita").split(),
+    "o a a o o o o o o a a a a o o a a o o a a a a a o a o a a o a a".split()))
+FRASES = {
+    "Where is the {p}?": "Onde está {a} {t}?",
+    "I left the {p} near the door.": "Deixei {a} {t} perto da porta.",
+    "The {p} was older than me.": "{A} {t} era mais {velho} que eu.",
+    "Bring the {p} tomorrow.": "Traga {a} {t} amanhã.",
+    "Nobody saw the {p} that night.": "Ninguém viu {a} {t} naquela noite.",
+}
+
+
+def frases_naturais(caminho: Path) -> None:
+    import re
+
+    import anki.collection  # noqa: F401
+    from anki.collection import Collection
+
+    col = Collection(str(caminho))
+    try:
+        notas = []
+        for nid in col.find_notes(""):
+            nota = col.get_note(nid)
+            frente = re.sub(r"\s*\(\d+\)$", "", nota["Front"])
+            verso = re.sub(r"\s*\(\d+\)$", "", nota["Back"])
+            palavra = re.search(r"<b>(.*?)</b>", frente).group(1)
+            traducao = re.search(r"<b>(.*?)</b>", verso).group(1)
+            molde = re.sub(r"<b>.*?</b>", "{p}", frente)
+            g = GENERO[traducao]
+            nota["Front"] = frente
+            nota["Back"] = FRASES[molde].format(
+                a=g, A=g.upper(), t=f"<b>{traducao}</b>", velho="velho" if g == "o" else "velha")
+            notas.append(nota)
+            assert palavra
+        col.update_notes(notas)
+    finally:
+        col.close()
 
 
 if __name__ == "__main__":

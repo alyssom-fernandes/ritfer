@@ -58,12 +58,12 @@
         { transform: `translate(${meio.x}px, ${meio.y}px) scale(0.8)`, opacity: 1, offset: 0.45 },
         { transform: `translate(${x1}px, ${y1}px) scale(0.45)`, opacity: 1 },
       ],
-      { duration: 460, easing: "cubic-bezier(.22,1,.36,1)" },
+      { duration: 260, easing: "cubic-bezier(.3,.7,.4,1)" },
     );
     // some no fim da animação, ou por tempo (abas fora da tela congelam animações)
     const remover = () => ponto.remove();
     anim.finished.then(remover, remover);
-    setTimeout(remover, 700);
+    setTimeout(remover, 500);
   }
 
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
@@ -77,7 +77,14 @@
 
   // resumo da sessão, para a tela de fim
   const porNota = $derived([1, 2, 3, 4].map((n) => batidas.filter((b) => b === n).length));
-  const minutos = $derived(Math.max(1, Math.round(((fimSessao || performance.now()) - inicioSessao) / 60000)));
+  const duracao = $derived.by(() => {
+    const s = Math.round(((fimSessao || performance.now()) - inicioSessao) / 1000);
+    if (s < 60) return `${s} s`;
+    const m = Math.round(s / 60);
+    return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+  });
+  // o que o leitor de tela ouve depois de cada resposta
+  let anuncio = $state("");
   const segMedio = $derived(tempos.length ? tempos.reduce((a, b) => a + b, 0) / tempos.length / 1000 : 0);
   $effect(() => {
     if ((metaFeita || acabou) && !fimSessao) fimSessao = performance.now();
@@ -120,6 +127,7 @@
       await nucleo.responder(cartao.id, nota, ms);
       // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
       voarBatida(nota);
+      anuncio = `${NOMES[nota - 1]}. Volta em ${cartao.rotulos[nota - 1] ?? ""}.`;
       batidas = [...batidas, nota];
       tempos = [...tempos, Math.min(ms, 60_000)];
       fila = await nucleo.fila();
@@ -202,7 +210,7 @@
   </header>
 
   <div class="progresso">
-    <Compasso {meta} {batidas} />
+    <Compasso {meta} {batidas} fechado={metaFeita || acabou} />
     <span class="placar"><strong>{batidas.length}</strong> de {meta}</span>
   </div>
 
@@ -215,7 +223,7 @@
       </h1>
       <dl class="resumo">
         <div><dt>Respostas</dt><dd>{batidas.length}</dd></div>
-        <div><dt>Tempo</dt><dd>{minutos} min</dd></div>
+        <div><dt>Tempo</dt><dd>{duracao}</dd></div>
         {#if segMedio}<div><dt>Por cartão</dt><dd>{segMedio.toFixed(1).replace(".", ",")} s</dd></div>{/if}
       </dl>
       {#if batidas.length}
@@ -244,7 +252,7 @@
       <div class="cena">
         {#if cartao}
           {#key cartao.id}
-            <div class="cartao" in:fly={{ y: 28, duration: 460, easing: quintOut, opacity: 0 }} out:fly={{ y: -18, duration: 160, easing: cubicOut, opacity: 0 }}>
+            <div class="cartao" in:fly={{ y: 20, duration: 240, easing: quintOut, opacity: 0 }} out:fly={{ y: -14, duration: 110, easing: cubicOut, opacity: 0 }}>
               <PalcoCartao {cartao} {revelado} />
             </div>
           {/key}
@@ -287,6 +295,7 @@
     </div>
   {/if}
 
+  <p class="so-leitor" aria-live="polite">{anuncio}</p>
   {#if aviso}
     <div class="aviso" role="status" transition:fly={{ y: 8, duration: 200 }}>{aviso}</div>
   {/if}
@@ -308,7 +317,7 @@
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: var(--e4);
-    min-height: 40px;
+    min-height: 44px;
   }
   .voltar {
     border: 0;
@@ -338,17 +347,18 @@
 
   .progresso { display: flex; align-items: center; gap: var(--e4); }
   .progresso :global(.compasso) { flex: 1; }
-  .placar { color: var(--grafite); font-size: var(--t-1); white-space: nowrap; line-height: 1; }
+  .placar { margin-left: auto; color: var(--grafite); font-size: var(--t-1); white-space: nowrap; line-height: 1; }
   .placar strong { color: var(--tinta); font-weight: 680; font-size: var(--t0); }
 
   /* o cartão e os controles andam juntos, no meio da tela */
   .miolo {
     display: grid;
-    align-content: center;
+    align-content: start;
     gap: var(--e5);
+    padding-top: clamp(var(--e4), 9vh, 104px);
     padding-bottom: var(--e6);
   }
-  .cena { display: grid; min-height: 200px; }
+  .cena { display: grid; }
   .cartao { grid-area: 1 / 1; }
 
   .controles { display: grid; gap: var(--e3); }
@@ -383,8 +393,8 @@
     gap: 2px var(--e2);
     cursor: pointer;
     overflow: hidden;
-    animation: entra var(--d-media) var(--mola) both;
-    animation-delay: calc(var(--i) * 35ms);
+    animation: entra 180ms var(--mola) both;
+    animation-delay: calc(var(--i) * 25ms);
     transition: border-color var(--d-rapida), transform var(--d-rapida) var(--mola);
   }
   .nota::before {
@@ -395,8 +405,10 @@
     opacity: 0;
     transition: opacity var(--d-rapida);
   }
-  .nota:hover { border-color: var(--cor); }
-  .nota:hover::before { opacity: 0.07; }
+  @media (hover: hover) {
+    .nota:hover { border-color: var(--cor); }
+    .nota:hover::before { opacity: 0.07; }
+  }
   .nota:active, .nota.pressionado { transform: scale(0.97); border-color: var(--cor); }
   .nota.pressionado::before { opacity: 0.14; }
   .nota:disabled { cursor: progress; }
@@ -428,7 +440,7 @@
     padding: 4px;
   }
   .secundarios button:hover:not(:disabled) { color: var(--tinta); }
-  .secundarios button:disabled { opacity: 0.4; cursor: default; }
+  .secundarios button:disabled { opacity: 0.55; cursor: default; }
 
   .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
   .fim h1 { margin: 0; font-size: var(--t4); font-weight: 660; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
@@ -485,10 +497,12 @@
       grid-template-rows: auto auto 1fr;
     }
     /* no celular o cartão fica no alto e os botões embaixo, ao alcance do polegar */
-    .miolo { align-content: space-between; padding-bottom: 0; gap: var(--e4); }
-    .cena { align-content: start; padding-top: var(--e3); }
+    /* no celular o cartão fica no meio do espaço livre e os botões embaixo, ao alcance do polegar */
+    .miolo { grid-template-rows: 1fr auto; align-content: stretch; padding: 0; gap: var(--e4); }
+    .cena { align-content: center; padding-bottom: var(--e6); }
+    .fim { align-self: start; padding-top: var(--e7); }
     .notas { gap: 6px; }
-    .nota { padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
+    .nota { min-height: 56px; padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
     .nota kbd { display: none; }
     .nome { font-size: var(--t-1); }
     .secundarios kbd, .mostrar kbd, .primario kbd { display: none; }

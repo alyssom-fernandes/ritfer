@@ -103,6 +103,24 @@
     if (!r.cancelado) onmudou();
   });
 
+  // o estado em uma linha, antes de qualquer formulário
+  const relativo = new Intl.RelativeTimeFormat("pt-BR", { numeric: "auto" });
+  function haQuanto(ms: number): string {
+    const s = (ms - Date.now()) / 1000;
+    if (s > -60) return "agora há pouco";
+    if (s > -3600) return relativo.format(Math.round(s / 60), "minute");
+    if (s > -86400) return relativo.format(Math.round(s / 3600), "hour");
+    return relativo.format(Math.round(s / 86400), "day");
+  }
+  const estadoSync = $derived.by(() => {
+    if (!estado?.servidor) return { texto: "Desligada", ruim: false };
+    const ultima = historico[0];
+    if (!ultima) return { texto: "Ainda não sincronizou", ruim: false };
+    if (ultima.resultado === "erro") return { texto: `Falhou ${haQuanto(ultima.quando_ms)}`, ruim: true };
+    if (ultima.resultado !== "feita") return { texto: "Esperando a sua decisão", ruim: true };
+    return { texto: `Feita ${haQuanto(ultima.quando_ms)}`, ruim: false };
+  });
+
   /** O nome do arquivo diz o motivo do backup (ritfer-AAAAMMDD-HHMMSS-motivo.colpkg). */
   function motivo(nome: string): string {
     const m = nome.match(/-(manual|antes-da-completa|antes-de-restaurar)\.colpkg$/)?.[1];
@@ -128,6 +146,21 @@
     <h1>Dados</h1>
     <p class="sub">Onde a sua coleção está, como ela sincroniza e como voltar atrás.</p>
   </header>
+
+  <dl class="painel">
+    <div>
+      <dt>Coleção</dt>
+      <dd>{resumo ? `${numero.format(resumo.cartoes)} cartões` : "…"}</dd>
+    </div>
+    <div>
+      <dt>Sincronização</dt>
+      <dd class:ruim={estadoSync.ruim}>{estadoSync.texto}</dd>
+    </div>
+    <div>
+      <dt>Último backup</dt>
+      <dd>{backups[0] ? haQuanto(backups[0].quando_ms) : "Nenhum ainda"}</dd>
+    </div>
+  </dl>
 
   {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
   {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
@@ -271,6 +304,20 @@
   h2 { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: 640; font-stretch: 108%; letter-spacing: -0.015em; }
   .titulo-lista { margin: var(--e5) 0 var(--e2); font-size: var(--t0); font-weight: 600; color: var(--grafite); }
   section { display: grid; gap: var(--e3); align-content: start; }
+  .painel {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: var(--r-controle);
+    background: var(--superficie);
+    box-shadow: inset 0 0 0 1px var(--linha);
+  }
+  .painel div { padding: var(--e4) var(--e5); display: grid; gap: 2px; }
+  .painel div + div { box-shadow: inset 1px 0 0 var(--linha); }
+  .painel dt { font-size: var(--t-1); color: var(--grafite); }
+  .painel dd { margin: 0; font-weight: 620; }
+  .painel dd::first-letter { text-transform: uppercase; }
+  .painel dd.ruim { color: var(--nota-1); }
   .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
   .linha-estado strong { color: var(--tinta); font-weight: 600; }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
@@ -283,11 +330,11 @@
     cursor: pointer;
     transition: transform var(--d-rapida) var(--mola), background var(--d-rapida);
   }
-  button:hover:not(:disabled) { background: var(--superficie-2); }
+  @media (hover: hover) { button:hover:not(:disabled) { background: var(--superficie-2); } }
   button:active:not(:disabled) { transform: scale(0.985); }
   button:disabled { opacity: 0.5; cursor: default; }
   .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
-  .primario:hover:not(:disabled) { background: var(--tinta); box-shadow: 0 8px 24px -12px var(--ritmo); }
+  @media (hover: hover) { .primario:hover:not(:disabled) { background: var(--tinta); box-shadow: 0 8px 24px -12px var(--ritmo); } }
   .perigo { border-color: var(--nota-1); color: var(--nota-1); }
   .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
   .login { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); align-items: end; }
@@ -303,7 +350,7 @@
   }
   .login input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
   .login .primario, .login .nota { grid-column: 1 / -1; justify-self: start; }
-  .nota { margin: 0; font-size: var(--t-1); color: var(--nevoa); }
+  .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .aviso, .erro {
     margin: 0;
     padding: 10px 14px;
@@ -344,7 +391,20 @@
   .confirmar { display: flex; gap: var(--e2); }
   @media (max-width: 640px) {
     .login, .escolhas { grid-template-columns: 1fr; }
-    .lista li { grid-template-columns: 1fr auto; }
-    .lista .detalhe { grid-column: 1 / -1; }
+    .painel { grid-template-columns: 1fr; }
+    .painel div { grid-template-columns: 1fr auto; padding: var(--e3) var(--e4); }
+    .painel div + div { box-shadow: inset 0 1px 0 var(--linha); }
+    /* no celular: quando e o quê à esquerda, uma embaixo da outra; ação à direita */
+    .lista li {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "quando acao" "detalhe acao";
+      padding: var(--e2) 0;
+      row-gap: 2px;
+    }
+    .lista .quando { grid-area: quando; }
+    .lista .detalhe { grid-area: detalhe; white-space: normal; }
+    .lista .tipo { display: none; }
+    .lista li > button, .lista .confirmar { grid-area: acao; }
+    .lista .confirmar { flex-direction: column; align-items: flex-end; }
   }
 </style>

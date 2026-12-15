@@ -26,16 +26,17 @@
   const PRAZOS = [7, 14, 21, 30];
   const TEMPOS = [10, 15, 20, 30];
   const segPorResposta = $derived((resumo.media_ms_resposta ?? 8000) / 1000);
+  const ritmo = $derived(segPorResposta.toFixed(1).replace(".", ","));
 
   const calculo = $derived.by(() => {
     // o que já foi feito hoje conta: a cota do dia não encolhe enquanto se estuda
     const v = Math.max(resumo.vencidos, 0) + feitasHoje;
     if (plano.modo === "prazo") {
       const cota = Math.ceil(v / plano.dias);
-      return { cota, dias: plano.dias, minutos: Math.round((cota * segPorResposta) / 60) };
+      return { v, cota, dias: plano.dias, minutos: Math.max(1, Math.ceil((cota * segPorResposta) / 60)) };
     }
     const cota = Math.max(1, Math.floor((plano.minutos * 60) / segPorResposta));
-    return { cota, dias: Math.ceil(v / cota), minutos: plano.minutos };
+    return { v, cota, dias: Math.max(1, Math.ceil(v / cota)), minutos: plano.minutos };
   });
 
   const termino = $derived.by(() => {
@@ -77,25 +78,25 @@
   </p>
   <p class="detalhe">
     {#if plano.modo === "prazo"}
-      Cerca de {calculo.minutos} min por dia, no seu ritmo de {segPorResposta.toFixed(1).replace(".", ",")} s por resposta.
+      {calculo.v} revisões{#if feitasHoje}, contando as {feitasHoje} de hoje,{/if} em {calculo.dias} dias: cerca de {calculo.minutos} min por dia, no seu ritmo de {ritmo} s por resposta.
     {:else}
-      Em {calculo.dias} {calculo.dias === 1 ? "dia" : "dias"}, no seu ritmo de {segPorResposta.toFixed(1).replace(".", ",")} s por resposta.
+      {calculo.v} revisões{#if feitasHoje}, contando as {feitasHoje} de hoje,{/if} em {calculo.dias} {calculo.dias === 1 ? "dia" : "dias"}, no seu ritmo de {ritmo} s por resposta.
     {/if}
-    Termina por volta de {termino}, se você fizer a cota de cada dia.
+    Fazendo a cota de cada dia, termina por volta de {termino}.
   </p>
 
   {#if feitasHoje > 0}
     <div class="feito" aria-label="Hoje: {feitasHoje} de {calculo.cota}">
       <span class="trilho"><span class="cheio" style:width="{Math.min(100, (feitasHoje / Math.max(1, calculo.cota)) * 100)}%"></span></span>
       <span>
-        {#if feitasHoje >= calculo.cota}<strong>{feitasHoje}</strong> hoje, cota feita{:else}<strong>{feitasHoje}</strong> de {calculo.cota} hoje{/if}
+        {#if feitasHoje >= calculo.cota}<strong>{feitasHoje}</strong> de {calculo.cota} hoje, cota feita{:else}<strong>{feitasHoje}</strong> de {calculo.cota} hoje{/if}
       </span>
     </div>
   {/if}
 
   <button class="comecar" onclick={() => oncomecar(falta > 0 ? falta : calculo.cota)}>
     <span>
-      {#if feitasHoje === 0}Começar a sessão de hoje{:else if falta > 0}Continuar: faltam {falta}{:else}Cota feita. Estudar mais{/if}
+      {#if feitasHoje === 0}Começar a sessão de hoje{:else if falta > 0}Continuar: faltam {falta}{:else}Estudar mais um pouco{/if}
     </span>
     <kbd>Enter</kbd>
   </button>
@@ -175,7 +176,7 @@
     transition: border-color var(--d-rapida), background var(--d-rapida), transform var(--d-rapida) var(--mola);
   }
   .opcoes button small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
-  .opcoes button:hover { border-color: var(--linha-forte); }
+  @media (hover: hover) { .opcoes button:hover { border-color: var(--linha-forte); } }
   .opcoes button:active { transform: scale(0.97); }
   .opcoes button.ativo { border-color: var(--ritmo); background: var(--ritmo-suave); }
   .cota { margin: var(--e2) 0 0; display: flex; align-items: baseline; gap: var(--e3); flex-wrap: wrap; }
@@ -203,10 +204,10 @@
     cursor: pointer;
     transition: transform var(--d-rapida) var(--mola), box-shadow var(--d-media);
   }
-  .comecar:hover { box-shadow: 0 8px 24px -10px var(--ritmo); }
+  @media (hover: hover) { .comecar:hover { box-shadow: 0 8px 24px -10px var(--ritmo); } }
   .comecar:active { transform: scale(0.985); }
   .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
-  .nota-baralho { margin: 0; font-size: var(--t-1); color: var(--nevoa); }
+  .nota-baralho { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .aviso-plano { margin: 0; font-size: var(--t-1); color: var(--tinta); }
   .feito { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); }
   .feito strong { color: var(--tinta); font-weight: 680; }
