@@ -21,3 +21,9 @@ Nenhuma marca "Ritfer" apareceu. Os dois processos do INPI estão arquivados e s
 
 1. Busca fonética e por semelhança, nas classes 9, 41 e 42, no INPI.
 2. Decidir se o registro vale a pena para um projeto sem fim comercial. A marca protege o nome, mas o código continua AGPL de qualquer jeito.
+
+## Ícone (15/12/2026)
+
+O ícone é a linha do ritmo em miniatura: três batidas, a pausa (um ponto pequeno) e o ponto de hoje, num ladrilho escuro (`#171a2c`). A fonte única é `casca/tauri/icone.svg`, desenhada numa grade de 4 unidades, que vira 1 px no ícone de 16 px; por isso as batidas não borram nos tamanhos pequenos. O anel em volta do ponto de hoje foi tirado depois do teste em 16 px, em que ele virava uma mancha.
+
+`node ui/tools/icones.mjs PASTA` gera o PNG de 1024 px para o `npx tauri icon` (`casca/tauri/icons`), os ícones do PWA (`ui/public`, `experimentos/wasm/web`), o favicon SVG e a prancha de prova em 16, 32 e 180 px, sobre fundo claro e escuro. O `ui/src/lib/Marca.svelte` usa a mesma forma, sem o ladrilho.

@@ -1,11 +1,13 @@
-<!-- A marca: um compasso de quatro batidas, a última mais alta (o acento). -->
+<!-- A marca: a linha do ritmo em miniatura (três batidas, a pausa e o ponto de hoje), a mesma
+     forma do ícone do app (casca/tauri/icone.svg), sem o ladrilho. -->
 <script lang="ts">
   let { tamanho = 22 }: { tamanho?: number } = $props();
 </script>
 
-<svg width={tamanho} height={tamanho} viewBox="0 0 24 24" aria-hidden="true">
-  <rect x="3" y="11" width="3" height="8" rx="1.5" fill="currentColor" opacity="0.35" />
-  <rect x="8.5" y="8" width="3" height="11" rx="1.5" fill="currentColor" opacity="0.55" />
-  <rect x="14" y="13" width="3" height="6" rx="1.5" fill="currentColor" opacity="0.75" />
-  <rect x="19.5" y="4" width="3" height="15" rx="1.5" fill="var(--ritmo)" />
+<svg width={Math.round(tamanho * 1.4)} height={tamanho} viewBox="6 14 56 40" aria-hidden="true">
+  <rect x="8" y="28" width="8" height="20" rx="4" fill="currentColor" />
+  <rect x="20" y="16" width="8" height="32" rx="4" fill="currentColor" />
+  <rect x="32" y="32" width="8" height="16" rx="4" fill="currentColor" />
+  <rect x="44" y="44" width="4" height="4" rx="2" fill="var(--ritmo)" opacity="0.7" />
+  <circle cx="54" cy="46" r="6" fill="var(--ritmo)" />
 </svg>
