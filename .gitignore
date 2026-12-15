@@ -20,3 +20,4 @@
 /ui/node_modules/
 /ui/dist/
 /casca/tauri/gen/
+/ui/dist-pwa/

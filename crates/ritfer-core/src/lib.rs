@@ -268,6 +268,18 @@ impl Nucleo {
                 self.fechar()?;
                 Ok(json!({ "ok": true }))
             }
+            "importar" => {
+                // só no PWA (wasm), onde os caminhos são do sistema de arquivos virtual da página
+                if !self.permitir_caminhos {
+                    bail!("a interface não importa por caminho");
+                }
+                let origem = PathBuf::from(texto(p, "origem")?);
+                let destino = match p["destino"].as_str() {
+                    Some(d) => PathBuf::from(d),
+                    None => self.colecao.clone().ok_or_else(|| anyhow!("falta o destino"))?,
+                };
+                self.importar_colpkg_em(&origem, &destino)
+            }
             "baralhos" => {
                 let arvore: DeckTreeNode =
                     pt.chamar(DECKS, "deck_tree", &DeckTreeRequest { now: agora_s() })?;

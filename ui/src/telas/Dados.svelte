@@ -7,7 +7,7 @@
   import { fly } from "svelte/transition";
   import { quintOut } from "svelte/easing";
   import {
-    emApp, importarColecao, nucleo,
+    emPwa, importarColecao, nucleo, podeImportar,
     type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
 
@@ -96,9 +96,10 @@
     onmudou();
   });
 
-  const importar = () => tarefa("importar", async () => {
+  let seletor: HTMLInputElement;
+  const importar = (arquivo?: File) => tarefa("importar", async () => {
     if (estado?.aberta) await nucleo.backupCriar();
-    const r = await importarColecao();
+    const r = await importarColecao(arquivo);
     if (!r.cancelado) onmudou();
   });
 
@@ -233,11 +234,13 @@
       da atual.
     </p>
     <div class="acoes">
-      <button onclick={importar} disabled={!!ocupado || !emApp}>
+      <button onclick={() => (emPwa ? seletor.click() : importar())} disabled={!!ocupado || !podeImportar}>
         {ocupado === "importar" ? "Importando…" : "Importar backup do Anki"}
       </button>
+      <input bind:this={seletor} type="file" accept=".colpkg" hidden
+        onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) importar(f); e.currentTarget.value = ""; }} />
     </div>
-    {#if !emApp}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
+    {#if !podeImportar}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
   </section>
 </div>
 

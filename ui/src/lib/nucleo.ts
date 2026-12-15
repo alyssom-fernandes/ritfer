@@ -4,8 +4,10 @@
 //
 // Três transportes, a mesma API:
 //   - Tauri: comando `ritfer` (Windows, depois Android);
-//   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev;
-//   - WebAssembly (PWA): fila do experimento 0.5, quando a interface for para lá.
+//   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
+//   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
+
+import { importarArquivo, pedirWasm, urlMidiaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
 
@@ -73,8 +75,10 @@ export interface Saude {
 type Pedido = Record<string, unknown> & { m: string };
 
 const emTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+export const emPwa = import.meta.env.VITE_RITFER_MODO === "pwa";
 
 async function transportar(pedido: Pedido): Promise<string> {
+  if (emPwa) return pedirWasm(JSON.stringify(pedido));
   if (emTauri) {
     const { invoke } = await import("@tauri-apps/api/core");
     return invoke<string>("ritfer", { pedido: JSON.stringify(pedido) });
@@ -96,19 +100,30 @@ export async function pedir<T>(pedido: Pedido): Promise<T> {
 
 /** Endereço de um arquivo de mídia da coleção (áudio, imagem). */
 export function urlMidia(nome: string): string {
+  if (emPwa) return urlMidiaWasm(nome);
   const n = encodeURIComponent(nome);
   // no Windows, o protocolo próprio do Tauri aparece como http://<esquema>.localhost/
   return emTauri ? `http://midia.localhost/${n}` : `/midia/${n}`;
 }
 
 export function origemMidia(): string {
-  return emTauri ? "http://midia.localhost" : location.origin;
+  // no PWA a mídia vem de endereços blob: criados a partir do IndexedDB
+  return emPwa ? `${location.origin} blob:` : emTauri ? "http://midia.localhost" : location.origin;
 }
 
 export const emApp = emTauri;
+/** No app e no PWA dá para importar um backup; no servidor de desenvolvimento, não. */
+export const podeImportar = emTauri || emPwa;
 
-/** Importar um backup do Anki: a janela de arquivo é aberta pela casca (só no app). */
-export async function importarColecao(): Promise<{ cancelado?: boolean; ok?: boolean }> {
+/** Importar um backup do Anki. No app, a casca abre a janela de arquivo (lado Rust);
+ *  no PWA, o arquivo vem de um seletor de arquivo da página. */
+export async function importarColecao(arquivo?: File): Promise<{ cancelado?: boolean; ok?: boolean }> {
+  if (emPwa) {
+    if (!arquivo) return { cancelado: true };
+    const r = JSON.parse(await importarArquivo(arquivo));
+    if (r.erro) throw new ErroNucleo(r.erro);
+    return r;
+  }
   if (!emTauri) throw new ErroNucleo("Importar um backup só funciona no app instalado.");
   const { invoke } = await import("@tauri-apps/api/core");
   const r = JSON.parse(await invoke<string>("importar_colecao"));

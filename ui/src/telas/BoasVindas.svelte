@@ -1,17 +1,24 @@
 <!-- Primeira abertura: ainda não há coleção neste aparelho. -->
 <script lang="ts">
   import Marca from "../lib/Marca.svelte";
-  import { emApp, importarColecao } from "../lib/nucleo";
+  import { emPwa, importarColecao, podeImportar } from "../lib/nucleo";
 
   let { onimportou }: { onimportou: () => void } = $props();
   let ocupado = $state(false);
   let erro = $state("");
 
-  async function importar() {
+  let seletor: HTMLInputElement;
+
+  function escolher() {
+    if (emPwa) seletor.click();
+    else importar();
+  }
+
+  async function importar(arquivo?: File) {
     erro = "";
     ocupado = true;
     try {
-      const r = await importarColecao();
+      const r = await importarColecao(arquivo);
       if (!r.cancelado) onimportou();
     } catch (e) {
       erro = e instanceof Error ? e.message : String(e);
@@ -33,11 +40,15 @@
     <li>Escolha <strong>Pacote de coleção do Anki (.colpkg)</strong> e marque <strong>Incluir mídia</strong>.</li>
     <li>Importe o arquivo aqui.</li>
   </ol>
-  <button class="importar" onclick={importar} disabled={ocupado || !emApp}>
+  <button class="importar" onclick={escolher} disabled={ocupado || !podeImportar}>
     {ocupado ? "Importando…" : "Importar backup do Anki"}
   </button>
-  {#if !emApp}
+  <input bind:this={seletor} type="file" accept=".colpkg" hidden
+    onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) importar(f); e.currentTarget.value = ""; }} />
+  {#if !podeImportar}
     <p class="nota">Importar um backup só funciona no app instalado.</p>
+  {:else if emPwa}
+    <p class="nota">No navegador, a coleção fica guardada neste aparelho. Um backup sem mídia é bem mais leve para o celular.</p>
   {/if}
   {#if erro}
     <p class="erro" role="alert">{erro}</p>

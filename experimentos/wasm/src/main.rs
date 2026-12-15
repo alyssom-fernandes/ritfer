@@ -55,7 +55,8 @@ pub unsafe extern "C" fn ritfer_liberar(texto: *mut c_char) {
 fn main() {
     // a página de teste do 0.5 abre a coleção por caminho (no sistema de arquivos do emscripten)
     let mut nucleo = match Nucleo::novo(DESCRIPTORS) {
-        Ok(n) => n.permitir_caminhos(true),
+        // /dados é o IndexedDB da página (IDBFS); os backups e o login ficam em /dados/app
+        Ok(n) => n.permitir_caminhos(true).com_pasta_dados("/dados/app"),
         Err(e) => {
             eprintln!("ritfer: falha ao iniciar o rslib: {e:#}");
             return;
