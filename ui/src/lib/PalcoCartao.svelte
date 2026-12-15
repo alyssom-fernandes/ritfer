@@ -59,7 +59,15 @@
     const doc = quadro.contentDocument;
     const el = doc?.scrollingElement;
     const pergunta = doc?.querySelector<HTMLElement>(".ritfer-pergunta");
-    if (revelado && doc && el && pergunta && el.scrollHeight > el.clientHeight + 4) {
+    // pergunta com imagem ou vídeo não é recolhida (cortaria a mídia); só rola até a resposta
+    const comMidia = !!pergunta?.querySelector("img, video");
+    if (revelado && doc && el && pergunta && comMidia && el.scrollHeight > el.clientHeight + 4) {
+      requestAnimationFrame(() => {
+        const hr = doc.getElementById("answer");
+        if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - 120) });
+        conferirRolagem();
+      });
+    } else if (revelado && doc && el && pergunta && el.scrollHeight > el.clientHeight + 4) {
       doc.documentElement.classList.add("longo");
       pergunta.title = "Ver a pergunta inteira";
       pergunta.addEventListener("click", () => doc.documentElement.classList.toggle("pergunta-aberta"));

@@ -121,7 +121,7 @@
   svg {
     display: block;
     width: 100%;
-    height: 110px;
+    height: 96px;
     overflow: visible;
     cursor: crosshair;
   }
@@ -159,7 +159,7 @@
   .hoje {
     position: absolute;
     right: -4px;
-    top: calc(110px * 72 / 90 - 4px);
+    top: calc(96px * 72 / 90 - 4px);
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -176,7 +176,7 @@
   @media (prefers-reduced-motion: reduce) { .pulso { animation: none; opacity: 0; } }
   .nome-pausa {
     position: absolute;
-    top: calc(110px * 72 / 90 - 30px);
+    top: calc(96px * 72 / 90 - 30px);
     transform: translateX(-50%);
     font-size: var(--t-1);
     font-weight: 560;

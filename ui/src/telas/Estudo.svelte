@@ -329,8 +329,10 @@
             </div>
           {/if}
           <div class="secundarios">
-            <button onclick={desfazer} disabled={!batidas.length && !feitos.length || ocupado}>
-              {ultimaNota ? `Desfazer o ${NOMES[ultimaNota - 1]}` : "Desfazer"} <kbd>Ctrl Z</kbd>
+            <button onclick={desfazer} disabled={!batidas.length && !feitos.length || ocupado}
+              title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação"}
+              aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}>
+              Desfazer <kbd>Ctrl Z</kbd>
             </button>
             {#if sons(cartao.frente).length || sons(cartao.verso).length}
               <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
@@ -563,6 +565,8 @@
     .notas { gap: 6px; }
     .nota { min-height: 56px; padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
     .nota kbd { display: none; }
+    /* o compasso e o "x de y" já dizem o que falta: as contagens saem no celular */
+    .contagens { display: none; }
     .nome { font-size: var(--t-1); }
     .secundarios kbd, .mostrar kbd, .primario kbd { display: none; }
     .mostrar { padding: 18px; }
