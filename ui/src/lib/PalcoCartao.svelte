@@ -102,28 +102,26 @@
     height: min(var(--altura), max(260px, calc(100dvh - 330px)));
     transition: height var(--d-media) var(--mola);
   }
-  .palco::after {
-    content: "";
+  /* "há mais": uma etiqueta no canto, sem apagar o texto que está à vista */
+  .palco::after, .palco::before {
     position: absolute;
-    inset: auto 0 0 0;
-    height: 32px;
+    right: 12px;
+    z-index: 2;
     pointer-events: none;
-    background: linear-gradient(transparent, var(--superficie));
+    font-size: 11px;
+    font-weight: 560;
+    line-height: 1;
+    padding: 5px 9px;
+    border-radius: 999px;
+    color: var(--grafite);
+    background: var(--superficie-2);
+    box-shadow: 0 0 0 1px var(--linha);
     opacity: 0;
     transition: opacity var(--d-rapida);
   }
+  .palco::after { content: "mais abaixo ↓"; bottom: 10px; }
   .palco.tem-mais::after { opacity: 1; }
-  .palco::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 40px;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(var(--superficie), transparent);
-    opacity: 0;
-    transition: opacity var(--d-rapida);
-  }
+  .palco::before { content: "↑"; top: 10px; }
   .palco.tem-antes::before { opacity: 1; }
   @media (max-width: 560px) {
     .palco { height: min(var(--altura), max(220px, calc(100dvh - 300px))); }

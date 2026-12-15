@@ -238,7 +238,7 @@
     </button>
     <div class="onde">
       <strong>{baralho}</strong>
-      {#if tipo && !metaFeita && !acabou}<span class="tipo {cartao?.fila}">{tipo}</span>{/if}
+      {#if tipo && !metaFeita && !acabou}<span class="so-leitor">{tipo}</span>{/if}
     </div>
     <div class="contagens" aria-label="Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo, {contagens.revisao} para revisar">
       <span class="c-novo" title="Novos">{contagens.novos}</span>
@@ -275,9 +275,8 @@
           {/each}
         </ul>
       {/if}
-      {#if segMedio && batidas.length > 1}
+      {#if batidas.length > 1}
         <p class="ritmo-fim">
-          {batidas.length} batidas, {segMedio.toFixed(1).replace(".", ",")} s cada, em média.
           {#if porNota[0] === 0}Nenhum "De novo" nesta sessão.{:else if porNota[0] === 1}Um cartão voltou com "De novo".{:else}{porNota[0]} cartões voltaram com "De novo".{/if}
         </p>
       {/if}
@@ -386,14 +385,6 @@
   .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
   .onde strong { font-weight: 580; color: var(--grafite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tipo {
-    font-size: var(--t-1);
-    font-weight: 520;
-    padding: 1px 8px;
-    border-radius: 999px;
-    color: var(--grafite);
-    box-shadow: inset 0 0 0 1px var(--linha-forte);
-  }
   .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 112%; font-size: var(--t-1); opacity: 0.85; }
   .c-novo { color: var(--c-novo); }
   .c-aprendizado { color: var(--c-aprendizado); }
