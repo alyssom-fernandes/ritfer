@@ -17,4 +17,9 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 ritfer-core = { path = "../../crates/ritfer-core" }
 tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
 serde_json = "1.0.140"
+
+[features]
+# a compilação de produção embute ui/dist; sem ela, o app usa o Vite (devUrl)
+custom-protocol = ["tauri/custom-protocol"]

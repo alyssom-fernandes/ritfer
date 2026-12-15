@@ -1,0 +1,83 @@
+<!-- Primeira abertura: ainda não há coleção neste aparelho. -->
+<script lang="ts">
+  import Marca from "../lib/Marca.svelte";
+  import { emApp, importarColecao } from "../lib/nucleo";
+
+  let { onimportou }: { onimportou: () => void } = $props();
+  let ocupado = $state(false);
+  let erro = $state("");
+
+  async function importar() {
+    erro = "";
+    ocupado = true;
+    try {
+      const r = await importarColecao();
+      if (!r.cancelado) onimportou();
+    } catch (e) {
+      erro = e instanceof Error ? e.message : String(e);
+    } finally {
+      ocupado = false;
+    }
+  }
+</script>
+
+<section class="boas-vindas">
+  <div class="marca"><Marca tamanho={44} /></div>
+  <h1>Traga a sua coleção do Anki.</h1>
+  <p class="sub">
+    O Ritfer usa o mesmo núcleo do Anki. Seus cartões, o histórico de revisões e a mídia entram como
+    estão, e o agendamento continua igual.
+  </p>
+  <ol class="passos">
+    <li>No Anki do computador, abra <strong>Arquivo → Exportar</strong>.</li>
+    <li>Escolha <strong>Pacote de coleção do Anki (.colpkg)</strong> e marque <strong>Incluir mídia</strong>.</li>
+    <li>Importe o arquivo aqui.</li>
+  </ol>
+  <button class="importar" onclick={importar} disabled={ocupado || !emApp}>
+    {ocupado ? "Importando…" : "Importar backup do Anki"}
+  </button>
+  {#if !emApp}
+    <p class="nota">Importar um backup só funciona no app instalado.</p>
+  {/if}
+  {#if erro}
+    <p class="erro" role="alert">{erro}</p>
+  {/if}
+</section>
+
+<style>
+  .boas-vindas {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: var(--e8) var(--e5);
+    display: grid;
+    gap: var(--e4);
+    justify-items: start;
+  }
+  .marca { color: var(--tinta); margin-bottom: var(--e2); }
+  h1 {
+    margin: 0;
+    font-size: var(--t5);
+    font-weight: 660;
+    font-stretch: 112%;
+    letter-spacing: -0.028em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .sub { margin: 0; color: var(--grafite); font-size: var(--t1); text-wrap: pretty; }
+  .passos { margin: var(--e2) 0; padding-left: 1.3em; display: grid; gap: var(--e2); color: var(--grafite); }
+  .passos strong { color: var(--tinta); font-weight: 600; }
+  .importar {
+    border: 0;
+    border-radius: var(--r-controle);
+    padding: 13px 20px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-weight: 620;
+    cursor: pointer;
+    transition: transform var(--d-rapida) var(--mola);
+  }
+  .importar:active { transform: scale(0.985); }
+  .importar:disabled { opacity: 0.5; cursor: default; }
+  .nota { margin: 0; font-size: var(--t-1); color: var(--nevoa); }
+  .erro { margin: 0; color: var(--nota-1); }
+</style>

@@ -1,0 +1,340 @@
+<!--
+  Dados: sincronização (com a tela de decisão antes de qualquer sincronização
+  completa), backups com mídia e a coleção. Regras em docs/SYNC.md.
+-->
+<script lang="ts">
+  import { onMount } from "svelte";
+  import { fly } from "svelte/transition";
+  import { quintOut } from "svelte/easing";
+  import {
+    emApp, importarColecao, nucleo,
+    type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
+  } from "../lib/nucleo";
+
+  let { estado, onmudou, onestado }: {
+    estado: Estado | null;
+    onmudou: () => void;
+    onestado: () => Promise<Estado | null>;
+  } = $props();
+
+  let backups = $state<Backup[]>([]);
+  let historico = $state<ItemSync[]>([]);
+  let resumo = $state<Resumo | null>(null);
+  let ocupado = $state<string | null>(null);
+  let aviso = $state("");
+  let erro = $state("");
+  let decisao = $state<ResultadoSync | null>(null);
+  let confirmar = $state<string | null>(null);
+  let form = $state({ endpoint: "", usuario: "", senha: "" });
+
+  const quando = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const mb = (b: number) => `${(b / 2 ** 20).toFixed(1).replace(".", ",")} MB`;
+  const numero = new Intl.NumberFormat("pt-BR");
+
+  async function recarregar() {
+    [backups, historico, resumo] = await Promise.all([
+      nucleo.backups().catch(() => []),
+      nucleo.historicoSync().catch(() => []),
+      nucleo.resumo().catch(() => null),
+    ]);
+  }
+  onMount(recarregar);
+
+  async function tarefa(nome: string, f: () => Promise<void>) {
+    erro = "";
+    aviso = "";
+    ocupado = nome;
+    try {
+      await f();
+    } catch (e) {
+      erro = e instanceof Error ? e.message : String(e);
+    } finally {
+      ocupado = null;
+      await recarregar();
+    }
+  }
+
+  const entrar = () => tarefa("entrar", async () => {
+    await nucleo.entrar(form.endpoint.trim(), form.usuario.trim(), form.senha);
+    form.senha = "";
+    await onestado();
+    aviso = "Servidor configurado neste aparelho.";
+  });
+
+  const sair = () => tarefa("sair", async () => {
+    await nucleo.sair();
+    await onestado();
+  });
+
+  const sincronizar = () => tarefa("sincronizar", async () => {
+    const r = await nucleo.sincronizar();
+    if (r.resultado === "feita") {
+      const partes = [];
+      if (r.subiram) partes.push(`${r.subiram} ${r.subiram === 1 ? "revisão subiu" : "revisões subiram"}`);
+      if (r.desceram) partes.push(`${r.desceram} ${r.desceram === 1 ? "revisão desceu" : "revisões desceram"}`);
+      aviso = partes.length ? `Sincronizado: ${partes.join(", ")}.` : "Sincronizado. Nada mudou.";
+    } else {
+      decisao = r.resultado;
+    }
+  });
+
+  const completa = (sentido: "enviar" | "receber") => tarefa("completa", async () => {
+    const r = await nucleo.sincronizarCompleta(sentido);
+    decisao = null;
+    aviso = `Sincronização completa feita. O backup de antes ficou como ${r.snapshot}.`;
+  });
+
+  const criarBackup = () => tarefa("backup", async () => {
+    const r = await nucleo.backupCriar();
+    aviso = `Backup criado: ${r.nome} (${mb(r.bytes)}).`;
+  });
+
+  const restaurar = (nome: string) => tarefa("restaurar", async () => {
+    const r = await nucleo.backupRestaurar(nome);
+    confirmar = null;
+    aviso = `Coleção restaurada. A versão de antes ficou como ${r.backup_anterior}.`;
+    onmudou();
+  });
+
+  const importar = () => tarefa("importar", async () => {
+    if (estado?.aberta) await nucleo.backupCriar();
+    const r = await importarColecao();
+    if (!r.cancelado) onmudou();
+  });
+
+  const nomeDoTipo = { normal: "Normal", "completa-enviar": "Completa, enviou", "completa-receber": "Completa, recebeu" } as const;
+  function descrever(i: ItemSync): string {
+    if (i.resultado === "erro") return `Falhou: ${i.erro ?? "erro desconhecido"}`;
+    if (i.resultado === "pede_completa" || i.resultado.startsWith("pede_")) return "Parou: o servidor pediu sincronização completa";
+    if (i.tipo !== "normal") return i.snapshot ? `Backup antes: ${i.snapshot}` : "";
+    const p = [];
+    if (i.subiram) p.push(`${i.subiram} subiram`);
+    if (i.desceram) p.push(`${i.desceram} desceram`);
+    if (i.juncao?.length) p.push(`${i.juncao.length} ajuste do app reaplicado`);
+    return p.length ? p.join(", ") : "Nada mudou";
+  }
+</script>
+
+<div class="dados">
+  <header>
+    <h1>Dados</h1>
+    <p class="sub">Onde a sua coleção está, como ela sincroniza e como voltar atrás.</p>
+  </header>
+
+  {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
+  {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
+
+  <section aria-labelledby="t-sync">
+    <h2 id="t-sync">Sincronização</h2>
+    {#if estado?.servidor}
+      <p class="linha-estado">
+        Sincroniza com <strong>{estado.servidor.endpoint ?? "o servidor padrão"}</strong>
+        como <strong>{estado.servidor.usuario}</strong>.
+      </p>
+      <div class="acoes">
+        <button class="primario" onclick={sincronizar} disabled={!!ocupado}>
+          {ocupado === "sincronizar" ? "Sincronizando…" : "Sincronizar agora"}
+        </button>
+        <button onclick={sair} disabled={!!ocupado}>Esquecer este servidor</button>
+      </div>
+    {:else}
+      <p class="linha-estado">Este aparelho ainda não sincroniza. Use o seu servidor de sincronização do Anki.</p>
+      <form class="login" onsubmit={(e) => { e.preventDefault(); entrar(); }}>
+        <label>Endereço do servidor<input bind:value={form.endpoint} placeholder="https://…/" autocomplete="url" /></label>
+        <label>Usuário<input bind:value={form.usuario} autocomplete="username" required /></label>
+        <label>Senha<input bind:value={form.senha} type="password" autocomplete="current-password" required /></label>
+        <button class="primario" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
+        <p class="nota">A senha não fica gravada: o aparelho guarda só a chave de sessão do servidor.</p>
+      </form>
+    {/if}
+
+    {#if decisao}
+      <div class="decisao" role="alertdialog" aria-labelledby="t-decisao" in:fly={{ y: 10, duration: 360, easing: quintOut }}>
+        <h3 id="t-decisao">O servidor pede uma sincronização completa.</h3>
+        <p>
+          {#if decisao === "pede_enviar_tudo"}
+            O servidor ainda não tem a coleção, então este aparelho a envia inteira.
+          {:else if decisao === "pede_receber_tudo"}
+            Este aparelho está vazio, então recebe a coleção inteira do servidor.
+          {:else}
+            Os dois lados mudaram de um jeito que o Anki não sabe juntar. Um lado vai substituir o outro inteiro.
+          {/if}
+          Antes, o Ritfer guarda um backup com mídia deste aparelho.
+        </p>
+        {#if resumo}
+          <p class="lado">
+            Este aparelho: <strong>{numero.format(resumo.cartoes)}</strong> cartões,
+            {#if resumo.dias_sem_estudar === 0}última revisão hoje.{:else if resumo.dias_sem_estudar === 1}última revisão ontem.{:else if resumo.dias_sem_estudar}última revisão há {resumo.dias_sem_estudar} dias.{:else}nenhuma revisão.{/if}
+          </p>
+        {/if}
+        <div class="escolhas">
+          <button onclick={() => completa("enviar")} disabled={decisao === "pede_receber_tudo" || !!ocupado}>
+            <strong>Enviar este aparelho</strong>
+            <span>O servidor fica igual a este aparelho.</span>
+          </button>
+          <button onclick={() => completa("receber")} disabled={decisao === "pede_enviar_tudo" || !!ocupado}>
+            <strong>Receber do servidor</strong>
+            <span>Este aparelho fica igual ao servidor.</span>
+          </button>
+        </div>
+        <button class="discreto" onclick={() => (decisao = null)}>Decidir depois</button>
+      </div>
+    {/if}
+
+    {#if historico.length}
+      <h3 class="titulo-lista">Neste aparelho</h3>
+      <ul class="lista">
+        {#each historico.slice(0, 8) as i (i.quando_ms)}
+          <li>
+            <span class="quando">{quando.format(new Date(i.quando_ms))}</span>
+            <span class="tipo" class:ruim={i.resultado === "erro"}>{nomeDoTipo[i.tipo] ?? i.tipo}</span>
+            <span class="detalhe">{descrever(i)}</span>
+          </li>
+        {/each}
+      </ul>
+    {/if}
+  </section>
+
+  <section aria-labelledby="t-backups">
+    <h2 id="t-backups">Backups</h2>
+    <p class="linha-estado">Cópias completas, com mídia, no formato do Anki (.colpkg). O Ritfer guarda as 30 mais recentes.</p>
+    <div class="acoes">
+      <button class="primario" onclick={criarBackup} disabled={!!ocupado || !estado?.aberta}>
+        {ocupado === "backup" ? "Criando backup…" : "Criar backup agora"}
+      </button>
+    </div>
+    {#if backups.length}
+      <ul class="lista">
+        {#each backups as b (b.nome)}
+          <li>
+            <span class="quando">{quando.format(new Date(b.quando_ms))}</span>
+            <span class="tipo">{mb(b.bytes)}</span>
+            <span class="detalhe nome">{b.nome}</span>
+            {#if confirmar === b.nome}
+              <span class="confirmar">
+                <button class="perigo" onclick={() => restaurar(b.nome)} disabled={!!ocupado}>Restaurar mesmo</button>
+                <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
+              </span>
+            {:else}
+              <button class="discreto" onclick={() => (confirmar = b.nome)} disabled={!!ocupado}>Restaurar</button>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="nota">Nenhum backup ainda.</p>
+    {/if}
+  </section>
+
+  <section aria-labelledby="t-colecao">
+    <h2 id="t-colecao">Coleção</h2>
+    <p class="linha-estado">
+      Importar outro backup do Anki substitui a coleção deste aparelho. Antes, o Ritfer guarda um backup
+      da atual.
+    </p>
+    <div class="acoes">
+      <button onclick={importar} disabled={!!ocupado || !emApp}>
+        {ocupado === "importar" ? "Importando…" : "Importar backup do Anki"}
+      </button>
+    </div>
+    {#if !emApp}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
+  </section>
+</div>
+
+<style>
+  .dados {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--e7) var(--e5) var(--e8);
+    display: grid;
+    gap: var(--e7);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--t5);
+    font-weight: 660;
+    font-stretch: 112%;
+    letter-spacing: -0.028em;
+    line-height: 1.04;
+  }
+  .sub { margin: var(--e3) 0 0; color: var(--grafite); font-size: var(--t1); }
+  h2 { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: 640; font-stretch: 108%; letter-spacing: -0.015em; }
+  .titulo-lista { margin: var(--e5) 0 var(--e2); font-size: var(--t0); font-weight: 600; color: var(--grafite); }
+  section { display: grid; gap: var(--e3); align-content: start; }
+  .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
+  .linha-estado strong { color: var(--tinta); font-weight: 600; }
+  .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
+  button {
+    border: 1px solid var(--linha-forte);
+    background: none;
+    border-radius: var(--r-controle);
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--d-rapida) var(--mola), background var(--d-rapida);
+  }
+  button:hover:not(:disabled) { background: var(--superficie-2); }
+  button:active:not(:disabled) { transform: scale(0.985); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
+  .primario:hover:not(:disabled) { background: var(--tinta); box-shadow: 0 8px 24px -12px var(--ritmo); }
+  .perigo { border-color: var(--nota-1); color: var(--nota-1); }
+  .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
+  .login { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); align-items: end; }
+  .login label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 540; }
+  .login input {
+    font: inherit;
+    font-size: var(--t0);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--r-controle);
+    padding: 9px 11px;
+  }
+  .login input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
+  .login .primario, .login .nota { grid-column: 1 / -1; justify-self: start; }
+  .nota { margin: 0; font-size: var(--t-1); color: var(--nevoa); }
+  .aviso, .erro {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--r-controle);
+    background: var(--superficie);
+    box-shadow: inset 3px 0 0 var(--nota-3), inset 0 0 0 1px var(--linha);
+  }
+  .erro { box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
+  .decisao {
+    background: var(--superficie);
+    border-radius: var(--r-palco);
+    padding: var(--e5);
+    box-shadow: var(--sombra-palco), inset 0 0 0 1px var(--ritmo-suave);
+    display: grid;
+    gap: var(--e3);
+  }
+  .decisao h3 { margin: 0; font-size: var(--t1); font-weight: 650; }
+  .decisao p { margin: 0; color: var(--grafite); max-width: 62ch; }
+  .lado strong { color: var(--tinta); }
+  .escolhas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
+  .escolhas button { display: grid; gap: 4px; text-align: left; padding: 14px 16px; background: var(--papel); }
+  .escolhas button span { font-weight: 450; color: var(--grafite); font-size: var(--t-1); }
+  .decisao .discreto { justify-self: start; }
+  .lista { list-style: none; margin: 0; padding: 0; }
+  .lista li {
+    display: grid;
+    grid-template-columns: 9.5em 9em 1fr auto;
+    align-items: center;
+    gap: var(--e3);
+    min-height: 44px;
+    border-bottom: 1px solid var(--linha);
+    font-size: var(--t-1);
+  }
+  .quando { color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .tipo { font-weight: 600; }
+  .tipo.ruim { color: var(--nota-1); }
+  .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .confirmar { display: flex; gap: var(--e2); }
+  @media (max-width: 640px) {
+    .login, .escolhas { grid-template-columns: 1fr; }
+    .lista li { grid-template-columns: 1fr auto; }
+    .lista .detalhe { grid-column: 1 / -1; }
+  }
+</style>

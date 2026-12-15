@@ -12,13 +12,13 @@
   let {
     resumo,
     plano = $bindable(),
-    baralho,
+    aviso,
     feitasHoje,
     oncomecar,
   }: {
     resumo: Resumo;
     plano: Plano;
-    baralho: string;
+    aviso: string;
     feitasHoje: number;
     oncomecar: (meta: number) => void;
   } = $props();
@@ -97,7 +97,11 @@
     </span>
     <kbd>Enter</kbd>
   </button>
-  <p class="nota-baralho">No baralho {baralho}. Revisões que vencerem no caminho entram na conta de cada dia.</p>
+  {#if aviso}<p class="aviso-plano" role="status">{aviso}</p>{/if}
+  <p class="nota-baralho">
+    A sessão usa o baralho filtrado Recuperação, com os cartões de menor chance de lembrar primeiro. O Anki
+    do computador também o vê. Revisões que vencerem no caminho entram na conta de cada dia.
+  </p>
 </section>
 
 <style>
@@ -202,6 +206,7 @@
   .comecar:active { transform: scale(0.985); }
   .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
   .nota-baralho { margin: 0; font-size: var(--t-1); color: var(--nevoa); }
+  .aviso-plano { margin: 0; font-size: var(--t-1); color: var(--tinta); }
   .feito { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); }
   .feito strong { color: var(--tinta); font-weight: 680; }
   .trilho { height: 6px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }

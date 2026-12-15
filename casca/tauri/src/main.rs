@@ -8,6 +8,9 @@
 // que só entrega arquivos da pasta de mídia, por nome, nunca por caminho (17.5c).
 //
 // A coleção: a variável RITFER_COLECAO, ou <dados do app>/colecao/collection.anki2.
+// Na primeira abertura não há coleção: a interface oferece importar um backup do
+// Anki (.colpkg), escolhido numa janela de arquivo aberta aqui, no lado Rust; a
+// interface nunca passa caminho de arquivo ao núcleo.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -23,6 +26,7 @@ const DESCRIPTORS: &[u8] = include_bytes!(env!("DESCRIPTORS_BIN"));
 
 struct Estado {
     nucleo: Arc<Mutex<Nucleo>>,
+    colecao: PathBuf,
 }
 
 /// O único comando da interface: um pedido JSON, uma resposta JSON.
@@ -43,6 +47,33 @@ async fn ritfer(estado: tauri::State<'_, Estado>, pedido: String) -> Result<Stri
             eprintln!("ritfer: {metodo} -> {inicio}");
         }
         Ok(resposta)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+/// Abre a janela de arquivo, importa o .colpkg escolhido e abre a coleção.
+#[tauri::command]
+async fn importar_colecao(app: tauri::AppHandle, estado: tauri::State<'_, Estado>) -> Result<String, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let nucleo = estado.nucleo.clone();
+    let destino = estado.colecao.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let escolhido = app
+            .dialog()
+            .file()
+            .set_title("Importar backup do Anki")
+            .add_filter("Backup do Anki (.colpkg)", &["colpkg"])
+            .blocking_pick_file();
+        let Some(arquivo) = escolhido else {
+            return Ok(serde_json::json!({ "cancelado": true }).to_string());
+        };
+        let origem = arquivo.into_path().map_err(|e| e.to_string())?;
+        let mut n = nucleo.lock().map_err(|_| "o núcleo parou numa falha anterior".to_string())?;
+        Ok(match n.importar_colpkg_em(&origem, &destino) {
+            Ok(v) => v.to_string(),
+            Err(e) => serde_json::json!({ "erro": format!("{e:#}") }).to_string(),
+        })
     })
     .await
     .map_err(|e| e.to_string())?
@@ -98,18 +129,24 @@ fn decodificar(s: &str) -> String {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             let colecao = caminho_da_colecao(app);
-            let mut nucleo = Nucleo::novo(DESCRIPTORS)?;
+            let dados = app
+                .path()
+                .app_data_dir()
+                .unwrap_or_else(|_| PathBuf::from("ritfer-dados"));
+            let mut nucleo = Nucleo::novo(DESCRIPTORS)?.com_pasta_dados(dados);
             if colecao.exists() {
-                let abrir = serde_json::json!({ "m": "abrir", "caminho": colecao.to_string_lossy() });
-                let r = nucleo.atender_texto(&abrir.to_string());
-                eprintln!("ritfer: {} -> {r}", colecao.display());
+                match nucleo.abrir(&colecao) {
+                    Ok(r) => eprintln!("ritfer: {} -> {r}", colecao.display()),
+                    Err(e) => eprintln!("ritfer: não abriu {}: {e:#}", colecao.display()),
+                }
             } else {
                 eprintln!("ritfer: coleção não encontrada em {}", colecao.display());
             }
             let midia = pasta_de_midia(&colecao);
-            app.manage(Estado { nucleo: Arc::new(Mutex::new(nucleo)) });
+            app.manage(Estado { nucleo: Arc::new(Mutex::new(nucleo)), colecao });
             app.manage(midia);
             Ok(())
         })
@@ -133,7 +170,7 @@ fn main() {
                 _ => negar(404),
             }
         })
-        .invoke_handler(tauri::generate_handler![ritfer])
+        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao])
         .run(tauri::generate_context!())
         .expect("falha ao iniciar o Ritfer");
 }

@@ -3,7 +3,8 @@
   import { onMount } from "svelte";
   import LinhaDoRitmo from "../lib/LinhaDoRitmo.svelte";
   import Plano from "../lib/Plano.svelte";
-  import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo } from "../lib/nucleo";
+  import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
+  import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
 
   let { onestudar }: { onestudar: (meta: number, baralho: string) => void } = $props();
 
@@ -13,6 +14,8 @@
   let atual = $state<number | null>(null);
   let plano = $state<TPlano>({ modo: "prazo", dias: 14, minutos: 15 });
   let erro = $state("");
+  let saude = $state<Saude | null>(null);
+  let avisoPlano = $state("");
   let planoCarregado = false;
   let planoGravado = "";
 
@@ -30,6 +33,7 @@
       if (p) plano = { ...plano, ...p };
       planoGravado = JSON.stringify({ modo: plano.modo, dias: plano.dias, minutos: plano.minutos });
       planoCarregado = true;
+      nucleo.saude().then((x) => (saude = x)).catch(() => {});
     } catch (e) {
       erro = String(e instanceof Error ? e.message : e);
     }
@@ -51,6 +55,8 @@
 
   const baralhoAtual = $derived(baralhos.find((b) => b.id === atual) ?? baralhos[0]);
   const feitasHoje = $derived(dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
+  const seq = $derived(calcularSequencia(dias));
+  const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
 
   const titulo = $derived.by(() => {
     const d = resumo?.dias_sem_estudar;
@@ -65,8 +71,22 @@
     onestudar(meta ?? b.novos + b.aprendizado + b.revisao, b.nome);
   }
 
-  function comecar(meta: number) {
-    if (baralhoAtual) estudarBaralho(baralhoAtual, meta);
+  // o plano monta o baralho filtrado "Recuperação" com a cota que falta hoje (escopo 17.2)
+  async function comecar(meta: number) {
+    avisoPlano = "";
+    try {
+      const r = await nucleo.planoAplicar(meta);
+      if (r.encerrado) {
+        avisoPlano = "Não há mais revisões atrasadas. O baralho Recuperação foi removido.";
+        return;
+      }
+      if (r.em_outros_filtrados) {
+        avisoPlano = `${r.em_outros_filtrados} cartões vencidos estão noutros baralhos filtrados e ficaram fora do plano.`;
+      }
+      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação");
+    } catch (e) {
+      avisoPlano = `O plano não foi montado: ${e instanceof Error ? e.message : e}`;
+    }
   }
 
   function tecla(e: KeyboardEvent) {
@@ -93,9 +113,28 @@
         em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
       <LinhaDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
+      <div class="sequencia" aria-label="Sequência de dias">
+        {#if seq.dias > 0}
+          <span><strong class="tabular">{seq.dias}</strong> {seq.dias === 1 ? "dia" : "dias"} seguidos</span>
+          <span class="folgas" title="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua.">
+            {#each { length: MAX_FOLGAS } as _, i (i)}<span class="folga" class:guardada={i < seq.folgas}></span>{/each}
+            {seq.folgas === 1 ? "1 folga guardada" : `${seq.folgas} folgas guardadas`}
+          </span>
+        {:else}
+          <span>A sequência começa com a primeira revisão de hoje.</span>
+        {/if}
+      </div>
+      {#if saude?.aviso}
+        <aside class="saude">
+          <strong>O "Difícil" parece estar fazendo o papel do "De novo".</strong>
+          Depois de um "Difícil", a revisão seguinte passou em {pct(saude.passou_depois_dificil)} das vezes;
+          depois de um "Bom", em {pct(saude.passou_depois_bom)}. "Difícil" quer dizer "lembrei, com esforço".
+          Quando você não lembrou, "De novo" agenda melhor.
+        </aside>
+      {/if}
     </section>
 
-    <Plano {resumo} bind:plano {feitasHoje} baralho={baralhoAtual?.nome ?? ""} oncomecar={comecar} />
+    <Plano {resumo} bind:plano {feitasHoje} aviso={avisoPlano} oncomecar={comecar} />
 
     <section class="baralhos" aria-labelledby="titulo-baralhos">
       <h2 id="titulo-baralhos">Baralhos</h2>
@@ -114,6 +153,7 @@
             <tr class:atual={b.id === atual}>
               <th scope="row">
                 <button onclick={() => estudarBaralho(b)}>{b.nome}</button>
+                {#if b.filtrado}<span class="filtrado">filtrado</span>{/if}
               </th>
               <td class="n novo" class:zero={!b.novos}>{numero.format(b.novos)}</td>
               <td class="n aprendizado" class:zero={!b.aprendizado}>{numero.format(b.aprendizado)}</td>
@@ -211,6 +251,31 @@
   .zero { color: var(--nevoa); font-weight: 450; }
   .total { color: var(--grafite); font-weight: 450; }
 
+  .sequencia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--e2) var(--e5);
+    align-items: center;
+    margin-top: var(--e4);
+    font-size: var(--t-1);
+    color: var(--grafite);
+  }
+  .sequencia strong { color: var(--tinta); font-size: var(--t0); font-weight: 680; }
+  .folgas { display: inline-flex; align-items: center; gap: 6px; }
+  .folga { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--nevoa); }
+  .folga.guardada { background: var(--ritmo); box-shadow: none; }
+  .saude {
+    margin-top: var(--e5);
+    padding: var(--e4);
+    border-radius: var(--r-controle);
+    background: var(--superficie);
+    box-shadow: inset 3px 0 0 var(--nota-2), inset 0 0 0 1px var(--linha);
+    color: var(--grafite);
+    font-size: var(--t-1);
+    max-width: 62ch;
+  }
+  .saude strong { display: block; color: var(--tinta); font-size: var(--t0); margin-bottom: 4px; }
+  .filtrado { margin-left: var(--e2); font-size: var(--t-1); color: var(--ritmo); font-weight: 560; }
   .erro { max-width: 640px; margin: var(--e8) auto; padding: 0 var(--e5); }
   .erro h1 { font-size: var(--t3); }
   .erro p { color: var(--grafite); }

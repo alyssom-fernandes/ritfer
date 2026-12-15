@@ -1,44 +1,84 @@
-<!-- Ritfer: casca da interface. Duas telas: Hoje (o ritmo, o plano e os baralhos) e Estudo. -->
+<!--
+  Ritfer: casca da interface. Três telas: Hoje (o ritmo, o plano e os baralhos),
+  Estudo e Dados (sincronização, backups, coleção). Sem coleção aberta, a primeira
+  abertura oferece importar um backup do Anki.
+-->
 <script lang="ts">
+  import { onMount } from "svelte";
   import Marca from "./lib/Marca.svelte";
   import Inicio from "./telas/Inicio.svelte";
   import Estudo from "./telas/Estudo.svelte";
+  import Dados from "./telas/Dados.svelte";
+  import BoasVindas from "./telas/BoasVindas.svelte";
+  import { nucleo, type Estado } from "./lib/nucleo";
 
-  type Tela = { nome: "inicio" } | { nome: "estudo"; meta: number; baralho: string };
-  let tela = $state<Tela>({ nome: "inicio" });
-  let versao = $state(0); // força recarregar o Hoje ao voltar do estudo
+  type Tela =
+    | { nome: "carregando" }
+    | { nome: "boas-vindas" }
+    | { nome: "inicio" }
+    | { nome: "estudo"; meta: number; baralho: string }
+    | { nome: "dados" };
+  let tela = $state<Tela>({ nome: "carregando" });
+  let versao = $state(0); // força recarregar o Hoje ao voltar
+  let estado = $state<Estado | null>(null);
+
+  async function atualizarEstado() {
+    estado = await nucleo.estado().catch(() => null);
+    return estado;
+  }
+
+  onMount(async () => {
+    const e = await atualizarEstado();
+    tela = e && !e.aberta ? { nome: "boas-vindas" } : { nome: "inicio" };
+  });
 
   function estudar(meta: number, baralho: string) {
     tela = { nome: "estudo", meta, baralho };
   }
-  function voltar() {
-    tela = { nome: "inicio" };
+  function irPara(nome: "inicio" | "dados") {
+    tela = { nome };
     versao++;
+    atualizarEstado();
+  }
+  async function colecaoMudou() {
+    await atualizarEstado();
+    irPara("inicio");
   }
 </script>
 
 <div class="app">
   <header class="barra">
-    <button class="marca" onclick={voltar} aria-label="Ritfer, ir para Hoje">
+    <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
       <Marca />
       <span>Ritfer</span>
     </button>
-    <nav aria-label="Telas">
-      <button class:ativo={tela.nome === "inicio"} onclick={voltar}>Hoje</button>
-      <button class:ativo={tela.nome === "estudo"} disabled={tela.nome !== "estudo"}>Estudo</button>
-    </nav>
-    <span class="local" title="A coleção fica neste aparelho. A sincronização ainda não está configurada.">
-      <span class="ponto"></span>Neste aparelho
-    </span>
+    {#if tela.nome !== "boas-vindas" && tela.nome !== "carregando"}
+      <nav aria-label="Telas">
+        <button class:ativo={tela.nome === "inicio"} onclick={() => irPara("inicio")}>Hoje</button>
+        <button class:ativo={tela.nome === "estudo"} disabled={tela.nome !== "estudo"}>Estudo</button>
+        <button class:ativo={tela.nome === "dados"} onclick={() => irPara("dados")}>Dados</button>
+      </nav>
+    {/if}
+    <button class="local" onclick={() => irPara("dados")}
+      title={estado?.servidor ? `Sincroniza com ${estado.servidor.endpoint ?? "o servidor"}` : "A coleção fica neste aparelho. A sincronização ainda não está configurada."}>
+      <span class="ponto" class:ligado={!!estado?.servidor}></span>
+      {estado?.servidor ? "Com servidor" : "Neste aparelho"}
+    </button>
   </header>
 
   <main>
-    {#if tela.nome === "inicio"}
+    {#if tela.nome === "boas-vindas"}
+      <BoasVindas onimportou={colecaoMudou} />
+    {:else if tela.nome === "inicio"}
       {#key versao}
         <Inicio onestudar={estudar} />
       {/key}
-    {:else}
-      <Estudo meta={tela.meta} baralho={tela.baralho} onsair={voltar} />
+    {:else if tela.nome === "estudo"}
+      <Estudo meta={tela.meta} baralho={tela.baralho} onsair={() => irPara("inicio")} />
+    {:else if tela.nome === "dados"}
+      {#key versao}
+        <Dados {estado} onmudou={colecaoMudou} onestado={atualizarEstado} />
+      {/key}
     {/if}
   </main>
 </div>
@@ -74,10 +114,7 @@
     font-size: var(--t1);
     cursor: pointer;
   }
-  nav {
-    display: flex;
-    gap: var(--e1);
-  }
+  nav { display: flex; gap: var(--e1); }
   nav button {
     border: 0;
     background: none;
@@ -98,16 +135,16 @@
     gap: var(--e2);
     color: var(--grafite);
     font-size: var(--t-1);
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 999px;
   }
-  .ponto {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--nevoa);
-  }
-  main {
-    min-width: 0;
-  }
+  .local:hover { background: var(--superficie-2); color: var(--tinta); }
+  .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--nevoa); }
+  .ponto.ligado { background: var(--nota-3); }
+  main { min-width: 0; }
   @media (max-width: 560px) {
     .barra { padding: var(--e2) var(--e4); gap: var(--e3); }
     .local { display: none; }
