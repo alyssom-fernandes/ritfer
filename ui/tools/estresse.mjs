@@ -26,8 +26,9 @@ for (const tema of ["dark", "light"]) for (const f of [
   const ctx = await nav.newContext({ viewport: f.viewport, deviceScaleFactor: f.escala, colorScheme: tema, hasTouch: !!f.toque, isMobile: !!f.toque });
   const pg = await ctx.newPage();
   await pg.goto(url);
-  await pg.waitForSelector("tbody th button");
-  await pg.click("tbody th button:has-text('Estresse')");
+  await pg.waitForSelector(".comecar");
+  await pg.click("nav button:has-text('Baralhos')");
+  await pg.click("tbody .estudar:has-text('Estresse')");
   await pg.mouse.move(1, 1);
   for (let i = 1; i <= 5; i++) {
     await pg.waitForSelector(".palco iframe, .fim");
@@ -45,5 +46,7 @@ for (const tema of ["dark", "light"]) for (const f of [
   }
   await ctx.close();
 }
+// a coleção volta ao estado de antes, para o próximo roteiro começar do mesmo lugar
+await pedir({ m: "backup_restaurar", nome: inicial });
 await nav.close();
 console.log("capturas em", saida);

@@ -1,7 +1,9 @@
 // Ritfer: monta pranchas com várias capturas, para mostrar o app a outras pessoas.
-// Uso: node tools/montagem.mjs PASTA_CAPTURAS PASTA_SAIDA
+// Uso: node tools/montagem.mjs PASTA_CAPTURAS PASTA_SAIDA [estresse]
+// A prancha das novidades também lê PASTA_CAPTURAS/../estresse e PASTA_CAPTURAS/../estados
+// (saídas de tools/estresse.mjs e tools/estados.mjs), quando existirem.
 import { chromium } from "playwright-core";
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 
@@ -42,14 +44,49 @@ const pranchas = [
       ["pc-light-13-estudo-fim.png", "Fim da sessão"],
     ],
   },
-];
+  {
+    nome: "ritfer-baralhos-e-edicao.png", colunas: 3, largura: 2600,
+    itens: [
+      ["pc-dark-14-baralhos.png", "Baralhos: a árvore com as contagens de hoje"],
+      ["pc-dark-15-baralhos-busca.png", "Busca de cartões com a sintaxe do Anki (/ ou Ctrl+K)"],
+      ["pc-dark-16-editar-nota.png", "Editar a nota (também no estudo, tecla E)"],
+      ["../estresse/pc-dark-5a-frente.png", "Resposta digitada: o campo fica abaixo do cartão"],
+      ["../estresse/pc-dark-5b-verso.png", "Resposta digitada: a comparação do Anki no verso"],
+      ["iphone-light-15-baralhos-busca.png", "Busca no iPhone"],
+    ],
+  },
+  {
+    nome: "ritfer-estados.png", colunas: 4, largura: 2600,
+    itens: [
+      ["../estados/pc-light-e01-sincronizando.png", "Sincronizando"],
+      ["../estados/pc-light-e03-servidor-fora.png", "Servidor fora"],
+      ["../estados/pc-light-e04-sem-internet.png", "Sem internet"],
+      ["../estados/pc-light-e05-backup-falhou.png", "Backup que falhou"],
+      ["../estados/pc-light-e06-restaurando.png", "Restaurando um backup"],
+      ["../estados/pc-light-e07-baralho-sem-nada.png", "Baralho sem nada para hoje"],
+      ["../estados/pc-light-e08-colecao-vazia.png", "Coleção vazia"],
+      ["../estados/iphone-dark-e03-servidor-fora.png", "Servidor fora, no iPhone"],
+    ],
+  },
+  {
+    nome: "ritfer-acessibilidade.png", colunas: 4, largura: 2600,
+    itens: [
+      ["a11y-light-01-zoom200-hoje.png", "Zoom de 200% (640x410): Hoje"],
+      ["a11y-light-07-zoom200-estudo-verso.png", "Zoom de 200%: estudo"],
+      ["a11y-dark-09-fonte-grande-estudo-verso.png", "Fonte grande (150%): estudo"],
+      ["a11y-light-02-linha-teclado.png", "Linha do ritmo pelo teclado"],
+    ],
+  },
+].filter((p) => p.itens.every(([n]) => existsSync(join(pasta, n))));
 if (process.argv[4] === "estresse") {
-  const n = ["1a-frente", "1b-verso", "2a-frente", "2b-verso", "3a-frente", "3b-verso"];
+  const n = ["1a-frente", "1b-verso", "2a-frente", "2b-verso", "3a-frente", "3b-verso", "4a-frente", "4b-verso", "5a-frente", "5b-verso"];
   pranchas.length = 0;
-  pranchas.push(
-    { nome: "estresse-computador.png", colunas: 3, largura: 2600, itens: n.map((x) => [`pc-${x}.png`, x]) },
-    { nome: "estresse-iphone.png", colunas: 6, largura: 2600, itens: n.map((x) => [`iphone-${x}.png`, x]) },
-  );
+  for (const tema of ["dark", "light"]) {
+    pranchas.push(
+      { nome: `estresse-computador-${tema}.png`, colunas: 4, largura: 2600, itens: n.map((x) => [`pc-${tema}-${x}.png`, x]) },
+      { nome: `estresse-iphone-${tema}.png`, colunas: 5, largura: 2600, itens: n.map((x) => [`iphone-${tema}-${x}.png`, x]) },
+    );
+  }
 }
 
 const nav = await chromium.launch({ executablePath: exe });

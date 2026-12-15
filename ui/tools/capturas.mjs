@@ -165,7 +165,9 @@ for (const f of formatos) {
     await pg.waitForSelector(".palco iframe, .fim", { timeout: 15000 });
     for (let i = 0; i < 120; i++) {
       if (await pg.$(".fim")) break;
-      await pg.keyboard.press("Space");
+      // cartão de resposta digitada: escreve a resposta e confere com Enter
+      if (await pg.$(".digitar input")) { await pg.keyboard.type("bridge"); await pg.keyboard.press("Enter"); }
+      else await pg.keyboard.press("Space");
       await espera(120);
       await pg.keyboard.press("3");
       await espera(280);
