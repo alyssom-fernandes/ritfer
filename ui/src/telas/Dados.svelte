@@ -1,6 +1,7 @@
 <!--
   Dados: sincronização (com a tela de decisão antes de qualquer sincronização
-  completa), backups com mídia e a coleção. Regras em docs/SYNC.md.
+  completa), backups com mídia, a coleção e as preferências deste aparelho.
+  Regras em docs/SYNC.md.
   Estados ruins, cada um com o fato, a consequência e a saída: sem internet,
   sincronizando, servidor fora ou erro, backup que falhou e restauração em andamento.
 -->
@@ -12,6 +13,7 @@
     emPwa, importarColecao, nucleo, podeImportar,
     type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
+  import { gravarSom, somLigado, tique } from "../lib/som";
 
   let { estado, onmudou, onestado }: {
     estado: Estado | null;
@@ -28,6 +30,16 @@
   let decisao = $state<ResultadoSync | null>(null);
   let confirmar = $state<string | null>(null);
   let form = $state({ endpoint: "", usuario: "", senha: "" });
+  // preferências deste aparelho (localStorage; não vão para a coleção)
+  let som = $state(somLigado());
+  function mudarSom(ligado: boolean) {
+    som = ligado;
+    gravarSom(ligado);
+    if (ligado) ouvirSom();
+  }
+  function ouvirSom() {
+    ([1, 2, 3, 4] as const).forEach((n, i) => tique(n, i * 0.16, true));
+  }
   // estados ruins
   let online = $state(navigator.onLine);
   let erroSync = $state<{ rede: boolean; texto: string } | null>(null);
@@ -368,6 +380,22 @@
     </div>
     {#if !podeImportar}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
   </section>
+
+  <section aria-labelledby="t-preferencias">
+    <h2 id="t-preferencias">Preferências</h2>
+    <p class="linha-estado">Valem só para este aparelho: não vão para a coleção nem sincronizam.</p>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" checked={som} onchange={(e) => mudarSom(e.currentTarget.checked)} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto">
+          <strong>Som na batida</strong>
+          <span>Um tique curto a cada resposta, mais grave no "De novo" e mais agudo no "Fácil".</span>
+        </span>
+      </label>
+      <button class="discreto" onclick={ouvirSom}>Ouvir</button>
+    </div>
+  </section>
 </div>
 
 {#if restaurando}
@@ -490,6 +518,37 @@
     color: var(--tinta);
   }
   .quando { color: var(--grafite); }
+  .preferencia { display: flex; align-items: center; gap: var(--e3); justify-content: space-between; flex-wrap: wrap; }
+  .chave { display: flex; gap: var(--e3); align-items: flex-start; cursor: pointer; flex: 1; min-width: 240px; }
+  .chave input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .trilho {
+    flex: none;
+    width: 40px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 999px;
+    background: var(--superficie-2);
+    box-shadow: inset 0 0 0 1px var(--linha-forte);
+    position: relative;
+    transition: background var(--d-rapida);
+  }
+  .trilho span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--superficie);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: transform var(--d-rapida) var(--mola);
+  }
+  .chave input:checked + .trilho { background: var(--ritmo); box-shadow: none; }
+  .chave input:checked + .trilho span { transform: translateX(16px); background: #fff; }
+  .chave input:focus-visible + .trilho { outline: 2px solid var(--ritmo); outline-offset: 2px; }
+  .texto { display: grid; gap: 2px; }
+  .texto strong { font-weight: 620; }
+  .texto span { color: var(--grafite); font-size: var(--t-1); }
   .quadro {
     display: grid;
     gap: 6px;

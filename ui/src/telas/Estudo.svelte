@@ -14,6 +14,7 @@
   import PalcoCartao from "../lib/PalcoCartao.svelte";
   import EditarNota from "../lib/EditarNota.svelte";
   import { sons } from "../lib/cartao";
+  import { tique } from "../lib/som";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
 
   let { meta, baralho, origem, onsair, onbaralhos }: {
@@ -223,6 +224,8 @@
       await nucleo.responder(cartao.id, nota, ms);
       // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
       voarBatida(nota);
+      // o som (se ligado em Dados > Preferências) soa quando a batida pousa no compasso
+      tique(nota, semMovimento ? 0 : 0.24);
       anuncio = `${NOMES[nota - 1]}. Volta em ${cartao.rotulos[nota - 1] ?? ""}.`;
       ultimaNota = nota;
       feitos.push("resposta");
