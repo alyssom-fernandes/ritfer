@@ -1,18 +1,27 @@
 <!-- Hoje: onde o usuário está no ritmo, o plano para retomar e os baralhos com algo para hoje.
      A árvore inteira, com as contagens e a busca, fica na tela Baralhos. -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import LinhaDoRitmo from "../lib/LinhaDoRitmo.svelte";
   import CalendarioDoRitmo from "../lib/CalendarioDoRitmo.svelte";
   import Plano from "../lib/Plano.svelte";
+  import Icone from "../lib/Icone.svelte";
+  import Dica from "../lib/Dica.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
 
-  let { onestudar, onbaralhos, ondados, onouvir }: {
-    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
+  let { onestudar, onbaralhos, ondados, onouvir, onler, onnovo, comecarJa = false, sincroniza = false, online = true }: {
+    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
     onbaralhos: () => void;
     ondados: () => void;
     onouvir?: () => void;
+    onler?: () => void;
+    onnovo?: () => void;
+    /** veio do "Estudar agora" de outra área: começa a sessão assim que o Hoje carrega */
+    comecarJa?: boolean;
+    /** a sincronização está ligada: o Hoje diz, numa linha, quando foi a última */
+    sincroniza?: boolean;
+    online?: boolean;
   } = $props();
 
   let resumo = $state<Resumo | null>(null);
@@ -23,6 +32,41 @@
   let erro = $state("");
   let saude = $state<Saude | null>(null);
   let avisoPlano = $state("");
+  /** Os cartões de exemplo, a pedido, na coleção vazia: o app explicado em cartões (etiqueta ritfer-ajuda). */
+  const PRIMEIROS: [string, string][] = [
+    ["Como funciona um cartão?", "Você lê a pergunta, tenta lembrar, mostra a resposta e diz como foi."],
+    ["O que fazer quando não lembro a resposta?", "Aperte De novo: o cartão volta daqui a pouco, até ficar firme."],
+    ["Quando um cartão volta?", "Perto do dia em que você o esqueceria. Quanto mais você acerta, mais longe fica a próxima revisão."],
+    ["Como crio um cartão?", "No + do topo (Novo cartão): a pergunta na frente e a resposta no verso."],
+    ["Como transformo palavras em inglês em cartões?", "Em Ler em inglês, toque na palavra e escolha Adicionar aos cartões."],
+    ["Como estudo também no celular?", "Em Ajustes, entre com uma conta do AnkiWeb. A mesma conta serve para o Anki e o AnkiDroid."],
+  ];
+
+  let criandoExemplos = $state(false);
+  async function criarExemplos() {
+    criandoExemplos = true;
+    try {
+      for (const [frente, verso] of PRIMEIROS) await nucleo.notaCriar("Comece por aqui", frente, verso, ["ritfer-ajuda"]);
+      // o botão promete estudar: abre a sessão do baralho novo
+      const r = await nucleo.baralhos();
+      const b = r.baralhos.find((x) => x.nome === "Comece por aqui");
+      if (b) await estudarBaralho(b, PRIMEIROS.length);
+    } catch (e) {
+      erro = String(e instanceof Error ? e.message : e);
+    }
+  }
+  let ultimaSync = $state<number | null | undefined>(undefined);
+  let falhou = $state(false);
+  /** "há 5 min", "há 2 h", "há 3 dias" */
+  function haQuanto(ms: number) {
+    const min = Math.round((Date.now() - ms) / 60000);
+    if (min < 1) return "agora há pouco";
+    if (min < 60) return `há ${min} min`;
+    const h = Math.round(min / 60);
+    if (h < 24) return `há ${h} h`;
+    const d = Math.round(h / 24);
+    return d === 1 ? "ontem" : `há ${d} dias`;
+  }
   let planoCarregado = false;
   let planoGravado = "";
 
@@ -51,6 +95,11 @@
       planoGravado = JSON.stringify({ modo: plano.modo, dias: plano.dias, minutos: plano.minutos });
       planoCarregado = true;
       nucleo.saude().then((x) => (saude = x)).catch(() => {});
+      if (sincroniza) nucleo.historicoSync().then((h) => {
+        ultimaSync = h.find((i) => i.resultado === "feita")?.quando_ms ?? null;
+        falhou = h[0]?.resultado === "erro";
+      }).catch(() => {});
+      if (comecarJa && r.cartoes > 0) { await tick(); document.querySelector<HTMLButtonElement>(".comecar")?.click(); }
     } catch (e) {
       erro = String(e instanceof Error ? e.message : e);
     }
@@ -76,7 +125,7 @@
       .map((b) => ({ b, n: b.novos + b.aprendizado + b.revisao }))
       .filter((x) => x.n > 0 && !(x.b.filtrado && x.b.nome === "Recuperação"))
       .sort((a, b) => b.n - a.n)
-      .slice(0, 5),
+      .slice(0, 4),
   );
   const feitasHoje = $derived(dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
   const seq = $derived(calcularSequencia(dias));
@@ -107,7 +156,7 @@
       if (r.em_outros_filtrados) {
         avisoPlano = `${r.em_outros_filtrados} cartões vencidos estão noutros baralhos filtrados e ficaram fora do plano.`;
       }
-      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano");
+      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano", feitasHoje);
     } catch (e) {
       avisoPlano = `O plano não foi montado: ${e instanceof Error ? e.message : e}`;
     }
@@ -125,30 +174,48 @@
 
 {#if erro}
   <div class="erro" role="alert">
-    <h1>A coleção não abriu.</h1>
+    <h1 tabindex="-1">A coleção não abriu.</h1>
     <p>{erro}</p>
   </div>
 {:else if resumo && resumo.cartoes === 0}
   <div class="vazia">
-    <h1>A coleção está vazia.</h1>
-    <p class="sub">Sem cartões, não há o que revisar nem plano para montar. Os seus cartões do Anki
-      chegam por um backup (.colpkg) ou pelo servidor de sincronização.</p>
-    <button class="primario" onclick={ondados}>Importar ou sincronizar em Dados</button>
+    <h1 tabindex="-1">A coleção está vazia.</h1>
+    <p class="sub">Ainda não há cartões para estudar. Crie o primeiro agora ou traga os seus do Anki.</p>
+    <div class="acoes-vazia">
+      {#if onnovo}<button class="primario" onclick={onnovo}>Criar o primeiro cartão</button>{/if}
+      <button onclick={criarExemplos} disabled={criandoExemplos}>{criandoExemplos ? "Criando…" : "Estudar 6 cartões que mostram como o app funciona"}</button>
+      {#if onler}<button onclick={onler}>Ler um texto em inglês e tirar cartões dele</button>{/if}
+      <button onclick={ondados}>Importar ou sincronizar em Ajustes</button>
+    </div>
   </div>
 {:else if resumo}
   <div class="hoje">
     <header class="estado">
-      <h1>{titulo}</h1>
+      <h1 tabindex="-1">{titulo}</h1>
       <p class="sub">
         {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}
         em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
+      {#if !sincroniza}
+        <p class="sync">Só neste aparelho. <button class="todos" onclick={ondados}>Ligar a sincronização</button></p>
+      {/if}
+      {#if sincroniza}
+        <p class="sync" class:falhou={falhou && online}>
+          {#if !online}Sem internet: você estuda normalmente e as revisões sobem quando a conexão voltar.
+          {:else if falhou}A última sincronização não terminou. <button class="todos" onclick={ondados}>Ver em Ajustes</button>
+          {:else if ultimaSync}Sincronizado {haQuanto(ultimaSync)}.
+          {:else if ultimaSync === null}Ainda não sincronizou neste aparelho. <button class="todos" onclick={ondados}>Sincronizar em Ajustes</button>{/if}
+        </p>
+      {/if}
     </header>
 
-    <section class="ritmo" aria-label="Seu ritmo no último ano">
-      <div class="vistas" role="radiogroup" aria-label="Mostrar o ano como">
-        <button role="radio" aria-checked={vista === "calendario"} class:ativa={vista === "calendario"} onclick={() => mudarVista("calendario")}>Calendário</button>
-        <button role="radio" aria-checked={vista === "linha"} class:ativa={vista === "linha"} onclick={() => mudarVista("linha")}>Linha</button>
+    <section class="ritmo" aria-labelledby="t-ritmo">
+      <div class="cabeca">
+        <h2 id="t-ritmo">Seu ano de estudo</h2>
+        <div class="vistas" role="radiogroup" aria-label="Mostrar o ano como">
+          <button role="radio" aria-checked={vista === "calendario"} class:ativa={vista === "calendario"} onclick={() => mudarVista("calendario")}>Calendário</button>
+          <button role="radio" aria-checked={vista === "linha"} class:ativa={vista === "linha"} onclick={() => mudarVista("linha")}>Linha</button>
+        </div>
       </div>
       {#if vista === "calendario"}
         <CalendarioDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
@@ -158,50 +225,61 @@
       <div class="sequencia" aria-label="Sequência de dias">
         {#if seq.dias > 0}
           <span><strong>{seq.dias}</strong> {seq.dias === 1 ? "dia seguido" : "dias seguidos"}</span>
-          <span class="folgas" title="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua.">
+          <span class="folgas">
             {#if seq.folgas > 0}{#each { length: MAX_FOLGAS } as _, i (i)}<span class="folga" class:guardada={i < seq.folgas}></span>{/each}{/if}
-            {seq.folgas === 0 ? "nenhuma folga guardada ainda" : seq.folgas === 1 ? "1 folga guardada" : `${seq.folgas} folgas guardadas`}
+            {seq.folgas === 0 ? "Folgas: nenhuma ainda" : `Folgas: ${seq.folgas} de ${MAX_FOLGAS}`}
+            <Dica rotulo="O que é uma folga" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga, e a sequência continua." />
           </span>
         {:else}
-          <span>A sequência começa com a primeira revisão de hoje.</span>
+          <span>A sequência de dias começa com a primeira revisão de hoje.</span>
         {/if}
       </div>
+    </section>
+
+    <div class="lado">
+      <Plano {resumo} bind:plano {feitasHoje} aviso={avisoPlano} oncomecar={comecar} />
+      <section class="baralhos" aria-labelledby="titulo-baralhos">
+        <h2 id="titulo-baralhos">Ou escolha um baralho</h2>
+        {#if paraHoje.length}
+          <ul>
+            {#each paraHoje as { b, n } (b.id)}
+              <li class:atual={b.id === atual}>
+                <button onclick={() => estudarBaralho(b)}>
+                  <span class="nome">{b.nome}</span>
+                  <span class="quanto" aria-label="{n} para hoje: {b.novos} novos, {b.aprendizado} aprendendo, {b.revisao} para revisar">
+                    {#if b.novos}<span class="novo">{numero.format(b.novos)} <small>{b.novos === 1 ? "novo" : "novos"}</small></span>{/if}
+                    {#if b.aprendizado}<span class="aprendizado">{numero.format(b.aprendizado)} <small>aprendendo</small></span>{/if}
+                    {#if b.revisao}<span class="revisao">{numero.format(b.revisao)} <small>revisar</small></span>{/if}
+                  </span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {:else}
+          <p class="nada">Nenhum baralho tem cartões para hoje. As próximas revisões aparecem amanhã.</p>
+        {/if}
+        <button class="todos" onclick={onbaralhos}>Todos os baralhos</button>
+      </section>
       {#if saude?.aviso}
         <aside class="saude">
           <strong>O "Difícil" parece estar fazendo o papel do "De novo".</strong>
           Depois de um "Difícil", a revisão seguinte passou em {pct(saude.passou_depois_dificil)} das vezes;
-          depois de um "Bom", em {pct(saude.passou_depois_bom)}. "Difícil" quer dizer "lembrei, com esforço".
-          Quando você não lembrou, "De novo" agenda melhor.
+          depois de um "Bom", em {pct(saude.passou_depois_bom)}. Quando você não lembrou, "De novo" agenda melhor.
         </aside>
       {/if}
-    </section>
+    </div>
 
-    <Plano {resumo} bind:plano {feitasHoje} aviso={avisoPlano} oncomecar={comecar} />
 
-    <section class="baralhos" aria-labelledby="titulo-baralhos">
-      <h2 id="titulo-baralhos">Para hoje nos baralhos</h2>
-      {#if paraHoje.length}
-        <ul>
-          {#each paraHoje as { b, n } (b.id)}
-            <li class:atual={b.id === atual}>
-              <button onclick={() => estudarBaralho(b)}>
-                <span class="nome">{b.nome}</span>
-                <span class="quanto" aria-label="{n} para hoje: {b.novos} novos, {b.aprendizado} aprendendo, {b.revisao} para revisar">
-                  {#if b.novos}<span class="novo">{numero.format(b.novos)} <small>{b.novos === 1 ? "novo" : "novos"}</small></span>{/if}
-                  {#if b.aprendizado}<span class="aprendizado">{numero.format(b.aprendizado)} <small>aprendendo</small></span>{/if}
-                  {#if b.revisao}<span class="revisao">{numero.format(b.revisao)} <small>revisar</small></span>{/if}
-                </span>
-              </button>
-            </li>
-          {/each}
-        </ul>
-      {:else}
-        <p class="nada">Nenhum baralho tem cartões para hoje. As revisões novas aparecem amanhã.</p>
-      {/if}
-      <button class="todos" onclick={onbaralhos}>Todos os baralhos e a busca <span aria-hidden="true">→</span></button>
-      {#if onouvir}
-        <button class="todos" onclick={onouvir}>Ouvir as revisões, mãos-livres <span aria-hidden="true">→</span></button>
-      {/if}
+    <section class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras formas de estudar</h2>
+      <ul>
+        {#if onouvir}
+          <li><button onclick={onouvir}><span class="i"><Icone nome="ouvir" /></span><strong>Ouvir as revisões em voz alta</strong></button></li>
+        {/if}
+        {#if onler}
+          <li><button onclick={onler}><span class="i"><Icone nome="ler" /></span><strong>Ler um texto em inglês</strong></button></li>
+        {/if}
+      </ul>
     </section>
   </div>
 {:else}
@@ -209,63 +287,73 @@
 {/if}
 
 <style>
+  /* Três colunas no computador: o estado e o ano à esquerda, a sessão de hoje à direita (o que
+     se faz agora), e embaixo os baralhos e as outras formas de estudar. Cabe em 1366×768. */
   .hoje {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: var(--e7) var(--e6) var(--e8);
+    padding: var(--e5) clamp(var(--e5), 3vw, var(--e7)) var(--e5);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
-    grid-template-areas: "estado plano" "ritmo plano" "baralhos plano";
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+    grid-template-areas:
+      "estado lado"
+      "ritmo lado"
+      "outras lado";
     grid-template-rows: auto auto 1fr;
-    gap: var(--e7) var(--e7);
+    gap: var(--e5) var(--e6);
     align-items: start;
+    max-width: 1600px;
   }
   .estado { grid-area: estado; min-width: 0; }
-  .estado .sub { margin-bottom: 0; }
-  .ritmo { grid-area: ritmo; min-width: 0; margin-top: calc(var(--e7) * -1 + var(--e6)); }
-  :global(.plano) { grid-area: plano; position: sticky; top: 84px; }
-  .baralhos { grid-area: baralhos; min-width: 0; }
+  .sync { margin: var(--e1) 0 0; font-size: var(--t-1); color: var(--grafite); }
+  .sync .todos { margin: 0 0 0 4px; padding: 0; font-size: inherit; }
+  /* sem internet é uso normal (neutro); falha é outra coisa: filete de aviso */
+  .sync.falhou { color: var(--tinta); padding-left: var(--e2); box-shadow: inset 3px 0 0 var(--nota-2); }
+  .ritmo { grid-area: ritmo; min-width: 0; }
+  .lado { grid-area: lado; display: grid; gap: var(--e4); position: sticky; top: calc(64px + var(--e4)); }
+  .baralhos { min-width: 0; padding: 0 var(--e1); }
+  .outras { grid-area: outras; min-width: 0; }
 
   h1 {
     margin: 0;
-    font-size: var(--t6);
+    font-size: var(--t5);
     font-weight: var(--peso-titulo);
     font-stretch: var(--largura-titulo);
     letter-spacing: -0.012em;
-    line-height: 0.98;
-    max-width: 14ch;
+    line-height: 1;
     text-wrap: balance;
   }
   .sub {
-    margin: var(--e4) 0 var(--e7);
+    margin: var(--e2) 0 0;
     color: var(--grafite);
     font-size: var(--t1);
-    max-width: 46ch;
+    max-width: 60ch;
     text-wrap: pretty;
   }
   h2 {
-    margin: 0 0 var(--e3);
+    margin: 0 0 var(--e2);
     font-size: var(--t1);
-    font-weight: 640;
+    font-weight: 680;
     font-stretch: var(--largura-titulo);
   }
+  .cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); margin-bottom: var(--e3); }
+  .cabeca h2 { margin: 0; }
   .baralhos ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
   .baralhos li { border-bottom: 1px solid var(--linha); }
+  .outras ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e1) var(--e5); }
   .baralhos li button {
     width: 100%;
-    min-height: 46px;
+    min-height: 44px;
     border: 0;
     background: none;
     display: flex;
     align-items: center;
     gap: var(--e3);
-    padding: 0 var(--e3);
+    padding: 0 var(--e2);
     text-align: left;
     cursor: pointer;
     transition: background var(--d-rapida);
   }
-  .baralhos li button:hover { background: color-mix(in srgb, var(--superficie) 70%, transparent); }
-  .nome { font-weight: 560; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .baralhos li button:hover, .outras li button:hover { background: var(--ritmo-suave); }
+  .nome { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .baralhos li.atual .nome::after {
     content: "";
     display: inline-block;
@@ -277,17 +365,17 @@
     box-shadow: 0 0 0 1.5px var(--tinta);
     vertical-align: middle;
   }
-  .quanto { display: flex; gap: var(--e4); font-weight: 600; font-stretch: var(--largura-titulo); }
+  .quanto { display: flex; gap: var(--e3); font-weight: 650; font-stretch: var(--largura-titulo); }
   .quanto small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
   .novo { color: var(--c-novo); }
   .aprendizado { color: var(--c-aprendizado); }
   .revisao { color: var(--c-revisao); }
   .nada { margin: 0 0 var(--e2); color: var(--grafite); }
   .todos {
-    margin-top: var(--e3);
+    margin-top: var(--e2);
     border: 0;
     background: none;
-    padding: 8px 0;
+    padding: 6px 0;
     color: var(--tinta);
     font-weight: 620;
     cursor: pointer;
@@ -295,15 +383,37 @@
     text-decoration-color: var(--linha-forte);
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
-    transition: text-decoration-color var(--d-rapida);
   }
   .todos:hover { text-decoration-color: var(--tinta); }
+  .outras li button {
+    border-radius: var(--r-controle);
+    min-height: 48px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: var(--e3);
+    align-items: center;
+    border: 0;
+    background: none;
+    padding: 7px var(--e2);
+    text-align: left;
+    cursor: pointer;
+  }
+  .outras .i {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-controle);
+    background: var(--superficie-2);
+    color: var(--ritmo);
+  }
+  .outras strong { display: block; font-weight: 640; }
 
   .vistas {
     display: inline-flex;
     gap: 2px;
     padding: 2px;
-    margin-bottom: var(--e4);
     border-radius: var(--r-controle);
     box-shadow: inset 0 0 0 1px var(--linha-forte);
   }
@@ -325,7 +435,7 @@
     flex-wrap: wrap;
     gap: var(--e2) var(--e5);
     align-items: center;
-    margin-top: var(--e4);
+    margin-top: var(--e2);
     font-size: var(--t-1);
     color: var(--grafite);
   }
@@ -334,45 +444,52 @@
   .folga { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--nevoa); }
   .folga.guardada { background: var(--marca); box-shadow: inset 0 0 0 1.5px var(--tinta); }
   .saude {
-    margin-top: var(--e5);
     padding: var(--e4);
     border-radius: var(--r-controle);
     background: var(--superficie);
     box-shadow: inset 3px 0 0 var(--nota-2), inset 0 0 0 1px var(--linha);
     color: var(--grafite);
     font-size: var(--t-1);
-    max-width: 62ch;
   }
   .saude strong { display: block; color: var(--tinta); font-size: var(--t0); margin-bottom: 4px; }
-  .vazia { max-width: 640px; margin: 0 auto; padding: var(--e8) var(--e5); display: grid; gap: var(--e4); justify-items: start; }
+  .vazia { max-width: 720px; padding: var(--e8) clamp(var(--e5), 4vw, var(--e8)); display: grid; gap: var(--e4); justify-items: start; }
   .vazia .sub { margin: 0; }
-  .vazia .primario {
+  .acoes-vazia { display: flex; flex-wrap: wrap; gap: var(--e2); }
+  .acoes-vazia button {
     border: 0;
     border-radius: var(--r-controle);
-    padding: 14px 20px;
-    background: var(--marca);
-    color: var(--marca-tinta);
-    box-shadow: 0 3px 0 var(--marca-sombra);
-    font-weight: 700;
+    padding: 12px 18px;
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--linha-forte);
+    font-weight: 650;
     cursor: pointer;
   }
-  .erro { max-width: 640px; margin: var(--e8) auto; padding: 0 var(--e5); }
+  .acoes-vazia .primario { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); }
+  .erro { max-width: 640px; padding: var(--e8) var(--e6); }
   .erro h1 { font-size: var(--t3); }
   .erro p { color: var(--grafite); }
   .carregando { height: 60vh; }
 
-  @media (max-width: 900px) {
+  /* janela média: a sessão de hoje fica à direita, e baralhos e outras formas vão para baixo do ano */
+  @media (max-height: 600px) and (min-width: 900px) {
+    .hoje { padding-top: var(--e4); row-gap: var(--e4); }
+    h1 { font-size: var(--t4); }
+    .lado { gap: var(--e3); }
+  }
+  @media (max-width: 1279px) {
+    .hoje { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
+  }
+  @media (max-width: 899px) {
     .hoje {
       grid-template-columns: 1fr;
       /* no celular a ação vem logo depois do estado; o histórico é contexto */
-      grid-template-areas: "estado" "plano" "ritmo" "baralhos";
+      grid-template-areas: "estado" "lado" "outras" "ritmo";
       grid-template-rows: none;
-      padding: var(--e5) var(--e4) var(--e7);
+      padding: var(--e5) var(--e4) var(--e6);
       gap: var(--e5);
     }
-    .ritmo { margin-top: var(--e3); }
-    :global(.plano) { position: static; }
+    .lado { position: static; }
     h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }
-    .sub { font-size: var(--t0); margin-top: var(--e3); }
+    .sub { font-size: var(--t0); }
   }
 </style>

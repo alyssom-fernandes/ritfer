@@ -148,6 +148,32 @@ async fn ia_groq(chave: String, corpo: String) -> Result<String, String> {
     }
 }
 
+/// Cria uma coleção vazia no lugar de sempre e a abre ("Começar do zero", na primeira
+/// abertura). O Anki cria o arquivo ao abrir um caminho que ainda não existe.
+#[tauri::command]
+async fn criar_colecao(estado: tauri::State<'_, Estado>) -> Result<String, String> {
+    let nucleo = estado.nucleo.clone();
+    let destino = estado.colecao.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut n = nucleo.lock().map_err(|_| "o núcleo parou numa falha anterior".to_string())?;
+        if n.aberta() {
+            return Ok(serde_json::json!({ "erro": "já há uma coleção aberta" }).to_string());
+        }
+        if destino.exists() {
+            return Ok(serde_json::json!({ "erro": "já existe uma coleção neste aparelho" }).to_string());
+        }
+        if let Some(pasta) = destino.parent() {
+            std::fs::create_dir_all(pasta).map_err(|e| e.to_string())?;
+        }
+        Ok(match n.abrir(&destino) {
+            Ok(v) => v.to_string(),
+            Err(e) => serde_json::json!({ "erro": format!("{e:#}") }).to_string(),
+        })
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 /// Abre a janela de arquivo, importa o .colpkg escolhido e abre a coleção.
 #[tauri::command]
 async fn importar_colecao(app: tauri::AppHandle, estado: tauri::State<'_, Estado>) -> Result<String, String> {
@@ -266,7 +292,7 @@ fn main() {
                 _ => negar(404),
             }
         })
-        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, tts_google, ia_groq])
+        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq])
         .run(tauri::generate_context!())
         .expect("falha ao iniciar o Ritfer");
 }

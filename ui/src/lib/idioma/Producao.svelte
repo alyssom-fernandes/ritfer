@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Dica from "../Dica.svelte";
   import { nucleo } from "../nucleo";
   import { lema, type Conhecimento } from "./conhecidas";
   import { candidatas, type Candidata } from "./fabrica";
@@ -95,9 +96,9 @@
 </script>
 
 <div class="producao">
-  <button class="voltar" onclick={onvoltar}>‹ Voltar</button>
-  <h1>Produção de verbos</h1>
-  <p class="sub">Cartões do português para o inglês com uma lacuna no verbo e o infinitivo como dica. No estudo, você digita a forma certa ou só revela (escolha em Dados &gt; Preferências). Erros comuns ganham explicação: "builded", o auxiliar que faltou, a forma trocada.</p>
+  <button class="voltar-pagina" onclick={onvoltar}>‹ Voltar</button>
+  <h1 tabindex="-1" class="com-dica">Treinar verbos <Dica rotulo="Como funciona" texto="Cartões do português para o inglês com uma lacuna no verbo e o infinitivo como dica. No estudo, você digita a forma certa ou só revela (escolha em Ajustes). Erros comuns ganham explicação: builded, o auxiliar que faltou, a forma trocada." /></h1>
+  <p class="sub">Você lê a frase em português e escreve o verbo em inglês.</p>
 
   <div class="modo" role="radiogroup" aria-label="Origem da frase">
     <button role="radio" aria-checked={origem === "acervo"} class:marcado={origem === "acervo"} onclick={() => (origem = "acervo")}>Frases do acervo</button>
@@ -147,7 +148,7 @@
 </div>
 
 <style>
-  .producao { max-width: 760px; }
+  .producao { max-width: 1100px; }
   h1 { font-size: var(--t5); margin: var(--e3) 0 var(--e2); }
   .sub, .nota { color: var(--grafite); }
   .nota { font-size: var(--t-1); margin: 0; }

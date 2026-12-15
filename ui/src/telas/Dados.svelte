@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
+  import Dica from "../lib/Dica.svelte";
   import { fly } from "svelte/transition";
   import { quintOut } from "svelte/easing";
   import {
@@ -33,6 +34,7 @@
   let erro = $state("");
   let decisao = $state<ResultadoSync | null>(null);
   let confirmar = $state<string | null>(null);
+  let todosBackups = $state(false);
   let form = $state({ endpoint: "", usuario: "", senha: "" });
   // botões da nota: vai para a configuração da coleção e sincroniza
   let botoes = $state<PrefBotoes>(prefLocal());
@@ -239,13 +241,12 @@
   }
 </script>
 
-<div class="dados">
-  <header>
-    <h1>Dados</h1>
-    <p class="sub">Onde a sua coleção está, como ela sincroniza e como voltar atrás.</p>
+<div class="pagina dados">
+  <header class="pagina-cabeca">
+    <h1 tabindex="-1">Ajustes</h1>
   </header>
 
-  <dl class="painel">
+  <dl class="situacao">
     <div>
       <dt>Coleção</dt>
       <dd>{resumo ? `${numero.format(resumo.cartoes)} cartões` : "…"}</dd>
@@ -263,8 +264,10 @@
   {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
   {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
 
-  <section aria-labelledby="t-sync">
-    <h2 id="t-sync">Sincronização</h2>
+  <div class="colunas">
+  <div class="coluna">
+  <section class="bloco" aria-labelledby="t-sync">
+    <h2 id="t-sync">Conta e sincronização</h2>
     {#if estado?.servidor}
       <p class="linha-estado">
         Sincroniza com <strong>{estado.servidor.endpoint ?? "o AnkiWeb"}</strong>
@@ -304,12 +307,10 @@
         <button onclick={sair} disabled={!!ocupado}>Esquecer este servidor</button>
       </div>
     {:else}
-      <p class="linha-estado">
-        Este aparelho ainda não sincroniza. Com o endereço em branco, o Ritfer usa o <strong>AnkiWeb</strong>, com a mesma
-        conta do Anki do computador e do AnkiDroid. Para um servidor próprio, escreva o endereço dele.
-      </p>
+      <p class="linha-estado">Entre com a sua conta do <strong>AnkiWeb</strong> (a mesma do Anki e do AnkiDroid) para estudar
+        também em outros aparelhos.</p>
       <form class="login" onsubmit={(e) => { e.preventDefault(); entrar(); }}>
-        <label>Servidor (vazio = AnkiWeb)<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" /></label>
+        <label>Servidor<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" title="Deixe em branco para usar o AnkiWeb. Para um servidor próprio, escreva o endereço dele." /></label>
         <label>E-mail da conta<input bind:value={form.usuario} autocomplete="username" required /></label>
         <label>Senha<input bind:value={form.senha} type="password" autocomplete="current-password" required /></label>
         <button class="primario" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
@@ -364,9 +365,9 @@
     {/if}
   </section>
 
-  <section aria-labelledby="t-backups">
-    <h2 id="t-backups">Backups</h2>
-    <p class="linha-estado">Cópias completas, com mídia, no formato do Anki (.colpkg). O Ritfer guarda as 30 mais recentes.</p>
+  <section class="bloco" aria-labelledby="t-backups">
+    <h2 id="t-backups" class="com-dica">Seus dados e backups <Dica rotulo="Sobre os backups" texto="Cópias completas, com mídia, no formato do Anki (.colpkg), guardadas na pasta do app neste aparelho. O Ritfer guarda as 30 mais recentes e faz uma antes de cada troca de coleção." /></h2>
+    <p class="linha-estado">Cópias completas guardadas neste aparelho; não sobem para o AnkiWeb.</p>
     {#if erroBackup}
       <div class="quadro ruim" role="alert">
         <strong>O backup não foi criado.</strong>
@@ -382,7 +383,7 @@
     </div>
     {#if backups.length}
       <ul class="lista">
-        {#each backups as b (b.nome)}
+        {#each todosBackups ? backups : backups.slice(0, 5) as b (b.nome)}
           <li>
             <span class="quando">{quando.format(new Date(b.quando_ms))}</span>
             <span class="tipo">{mb(b.bytes)}</span>
@@ -404,17 +405,19 @@
           </li>
         {/each}
       </ul>
+      {#if backups.length > 5}
+        <button class="discreto mais-backups" onclick={() => (todosBackups = !todosBackups)} aria-expanded={todosBackups}>
+          {todosBackups ? "Mostrar só os 5 mais recentes" : `Mostrar todos (${backups.length})`}
+        </button>
+      {/if}
     {:else}
       <p class="nota">Nenhum backup ainda.</p>
     {/if}
   </section>
 
-  <section aria-labelledby="t-colecao">
+  <section class="bloco" aria-labelledby="t-colecao">
     <h2 id="t-colecao">Coleção</h2>
-    <p class="linha-estado">
-      Importar outro backup do Anki substitui a coleção deste aparelho. Antes, o Ritfer guarda um backup
-      da atual.
-    </p>
+    <p class="linha-estado">Importar um backup do Anki troca a coleção deste aparelho; antes, o Ritfer guarda uma cópia da atual.</p>
     <div class="acoes">
       <button onclick={() => (emPwa ? seletor.click() : importar())} disabled={!!ocupado || !podeImportar}>
         {ocupado === "importar" ? "Importando…" : "Importar backup do Anki"}
@@ -425,11 +428,12 @@
     {#if !podeImportar}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
   </section>
 
-  <section aria-labelledby="t-preferencias">
-    <h2 id="t-preferencias">Preferências</h2>
+  </div>
+  <div class="coluna">
+  <section class="bloco" aria-labelledby="t-preferencias">
+    <h2 id="t-preferencias">Como você estuda</h2>
 
-    <h3 class="titulo-lista" id="t-botoes">Botões da nota</h3>
-    <p class="linha-estado">Esta vai com a coleção e sincroniza com os outros aparelhos.</p>
+    <h3 class="titulo-lista com-dica" id="t-botoes">Botões de resposta <Dica rotulo="Onde vale" texto="Esta escolha vai com a coleção e sincroniza com os outros aparelhos." /></h3>
     <div class="botoes-nota" role="radiogroup" aria-labelledby="t-botoes">
       <label class="opcao" class:marcada={botoes.modo === "quatro"}>
         <input type="radio" name="modo-botoes" checked={botoes.modo === "quatro"} onchange={() => mudarBotoes({ modo: "quatro" })} />
@@ -463,23 +467,19 @@
           ganha um intervalo maior em vez de voltar logo. Para "não lembrei", o certo é De novo.
         </p>
       {/if}
-      <p class="nota">
-        O manual do Anki responde que o FSRS funciona bem só com De novo e Bom e, em alguns casos, fica até mais preciso.
-        Os botões escondidos continuam nas teclas 1 a 4, e Espaço responde "{botoes.positivo === 4 ? "Fácil" : "Bom"}".
-      </p>
+      <p class="nota com-dica">Os outros botões continuam nas teclas 1 a 4. <Dica rotulo="Por que dois botões" texto="O manual do Anki diz que o FSRS funciona bem só com De novo e Bom e, em alguns casos, fica até mais preciso. Espaço responde {botoes.positivo === 4 ? 'Fácil' : 'Bom'}." /></p>
     {/if}
     {#if botoesErro}<p class="nota aviso-nota" role="status">{botoesErro}</p>{/if}
 
-    <h3 class="titulo-lista">Neste aparelho</h3>
-    <p class="linha-estado">As preferências abaixo valem só para este aparelho: não vão para a coleção nem sincronizam.</p>
+    <h3 class="titulo-lista com-dica">Neste aparelho <Dica rotulo="Onde vale" texto="Estas valem só para este aparelho: não vão para a coleção nem sincronizam." /></h3>
     <div class="preferencia">
       <label class="chave">
         <input type="checkbox" role="switch" checked={producaoRevelar}
           onchange={(e) => { producaoRevelar = e.currentTarget.checked; localStorage.setItem("ritfer:producao-modo", producaoRevelar ? "revelar" : "digitar"); }} />
         <span class="trilho" aria-hidden="true"><span></span></span>
         <span class="texto">
-          <strong>Cartões de digitar: só revelar</strong>
-          <span>Nos cartões com resposta digitada (como os de produção de verbos), o campo some e você só revela a resposta, para estudar de cabeça.</span>
+          <strong>Só revelar, sem digitar</strong>
+          <span>O campo de digitar some; você responde de cabeça e revela.</span>
         </span>
       </label>
     </div>
@@ -489,28 +489,23 @@
         <span class="trilho" aria-hidden="true"><span></span></span>
         <span class="texto">
           <strong>Som na batida</strong>
-          <span>Um tique curto a cada resposta, mais grave no "De novo" e mais agudo no "Fácil".</span>
+          <span>Um tique curto a cada resposta.</span>
         </span>
       </label>
       <button class="discreto" onclick={ouvirSom}>Ouvir</button>
     </div>
 
-    <h3 class="titulo-lista" id="t-voz">Voz dos cartões</h3>
+    <h3 class="titulo-lista com-dica" id="t-voz">Voz dos cartões <Dica rotulo="Sobre a voz" texto="Cartões com {'{{tts}}'} do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura dos outros, com uma voz para a pergunta e outra para a resposta. As vozes são as do sistema; as marcadas como naturais soam melhor." /></h3>
     {#if !temVoz() || !vozes.length}
       <p class="nota">Este aparelho não oferece vozes de leitura ao app.</p>
     {:else}
-      <p class="linha-estado">
-        Cartões com <code>{"{{tts}}"}</code> do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura
-        dos outros cartões, com uma voz para a pergunta e outra para a resposta (inglês na frente e português no verso, por
-        exemplo). As vozes são as do sistema; as marcadas como naturais soam melhor.
-      </p>
       <div class="preferencia">
         <label class="chave">
           <input type="checkbox" role="switch" bind:checked={voz.automatica} />
           <span class="trilho" aria-hidden="true"><span></span></span>
           <span class="texto">
             <strong>Ler os cartões em voz alta</strong>
-            <span>A pergunta quando ela aparece, a resposta quando você a revela. R repete.</span>
+            <span>Lê a pergunta quando ela aparece e a resposta quando você a revela. R repete.</span>
           </span>
         </label>
       </div>
@@ -533,10 +528,7 @@
           <input type="range" min="0.6" max="1.4" step="0.05" bind:value={voz.velocidade} disabled={!voz.automatica} />
         </label>
       </div>
-      <p class="nota">
-        Este aparelho tem voz para: <strong>{idiomas.join(", ")}</strong>. Cartões num idioma sem voz não são lidos (o app avisa).
-        No Windows, outros idiomas entram em Configurações &gt; Hora e idioma &gt; Fala.
-      </p>
+      <p class="nota com-dica">Vozes neste aparelho: {idiomas.join(", ")}. <Dica rotulo="Outros idiomas" texto="Cartões num idioma sem voz não são lidos (o app avisa). No Windows, outros idiomas entram em Configurações, Hora e idioma, Fala." /></p>
     {/if}
 
     {#if temGravador()}
@@ -546,7 +538,7 @@
           <span class="trilho" aria-hidden="true"><span></span></span>
           <span class="texto">
             <strong>Gravador para treinar a fala</strong>
-            <span>No estudo, G grava a sua pronúncia; ao parar, você ouve a sua voz e logo depois o modelo do cartão. Nada é guardado.</span>
+            <span>No estudo, G grava; ao parar, você ouve a sua voz e depois o modelo. Nada é guardado.</span>
           </span>
         </label>
       </div>
@@ -555,6 +547,8 @@
 
   <VozGoogle />
   <ChaveIa />
+  </div>
+  </div>
 </div>
 
 {#if restaurando}
@@ -583,26 +577,14 @@
   .aviso-nota { border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
   @media (max-width: 560px) { .botoes-nota { grid-template-columns: 1fr; } }
 
-  .dados {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: var(--e7) var(--e5) var(--e8);
-    display: grid;
-    gap: var(--e7);
-  }
-  h1 {
-    margin: 0;
-    font-size: var(--t5);
-    font-weight: var(--peso-titulo);
-    font-stretch: var(--largura-titulo);
-    letter-spacing: -0.012em;
-    line-height: 1.04;
-  }
-  .sub { margin: var(--e3) 0 0; color: var(--grafite); font-size: var(--t1); }
-  h2 { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
-  .titulo-lista { margin: var(--e5) 0 var(--e2); font-size: var(--t0); font-weight: 600; color: var(--grafite); }
+  .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); align-items: start; }
+  .coluna { display: grid; gap: var(--e4); align-content: start; min-width: 0; }
+  @media (max-width: 1099px) { .colunas { grid-template-columns: 1fr; } }
+  h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
+  .titulo-lista { margin: var(--e4) 0 0; font-size: var(--t0); font-weight: 600; color: var(--grafite); }
   section { display: grid; gap: var(--e3); align-content: start; }
-  .painel {
+  .situacao {
+    margin-bottom: var(--e4) !important;
     margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -610,12 +592,12 @@
     background: var(--superficie);
     box-shadow: inset 0 0 0 1px var(--linha);
   }
-  .painel div { padding: var(--e4) var(--e5); display: grid; gap: 2px; }
-  .painel div + div { box-shadow: inset 1px 0 0 var(--linha); }
-  .painel dt { font-size: var(--t-1); color: var(--grafite); }
-  .painel dd { margin: 0; font-weight: 620; }
-  .painel dd::first-letter { text-transform: uppercase; }
-  .painel dd.ruim { color: var(--nota-1-texto); }
+  .situacao div { padding: var(--e4) var(--e5); display: grid; gap: 2px; }
+  .situacao div + div { box-shadow: inset 1px 0 0 var(--linha); }
+  .situacao dt { font-size: var(--t-1); color: var(--grafite); }
+  .situacao dd { margin: 0; font-weight: 620; }
+  .situacao dd::first-letter { text-transform: uppercase; }
+  .situacao dd.ruim { color: var(--nota-1-texto); }
   .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
   .linha-estado strong { color: var(--tinta); font-weight: 600; }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
@@ -635,7 +617,10 @@
   @media (hover: hover) { .primario:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
   .perigo { border-color: var(--nota-1); color: var(--nota-1-texto); }
   .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
-  .login { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); align-items: end; }
+  .login { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--e3); align-items: end; }
+  .login label { min-width: 0; }
+  .login input { width: 100%; min-width: 0; }
+  .login > button, .login > .nota { grid-column: 1 / -1; justify-self: start; }
   .login label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 540; }
   .login input {
     font: inherit;
@@ -738,7 +723,6 @@
     max-width: 440px;
   }
   .vozes input[type="range"] { max-width: 440px; accent-color: var(--tinta); }
-  code { font-size: 0.92em; padding: 1px 4px; border-radius: 4px; background: var(--superficie-2); color: var(--tinta); }
   @media (max-width: 640px) { .vozes { padding-left: 0; } }
   .texto strong { font-weight: 620; }
   .texto span { color: var(--grafite); font-size: var(--t-1); }
@@ -790,11 +774,12 @@
   .tipo.ruim { color: var(--nota-1-texto); }
   .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .confirmar { display: flex; gap: var(--e2); }
+  .mais-backups { justify-self: start; }
   @media (max-width: 640px) {
     .login, .escolhas { grid-template-columns: 1fr; }
-    .painel { grid-template-columns: 1fr; }
-    .painel div { grid-template-columns: 1fr auto; padding: var(--e3) var(--e4); }
-    .painel div + div { box-shadow: inset 0 1px 0 var(--linha); }
+    .situacao { grid-template-columns: 1fr; }
+    .situacao div { grid-template-columns: 1fr auto; padding: var(--e3) var(--e4); }
+    .situacao div + div { box-shadow: inset 0 1px 0 var(--linha); }
     /* no celular: quando e o quê à esquerda, uma embaixo da outra; ação à direita */
     .lista li {
       grid-template-columns: 1fr auto;

@@ -1,12 +1,16 @@
 <!--
-  Ritfer: casca da interface. Telas: Hoje (o ritmo, o plano e o que estudar hoje),
-  Baralhos (a árvore e a busca), Estudo e Dados (sincronização, backups, coleção).
-  Sem coleção aberta, a primeira abertura oferece importar um backup do Anki.
+  Ritfer: casca da interface. No computador, uma barra lateral fixa com as cinco áreas (cada uma
+  só com o nome), o atalho para estudar e o de criar um cartão; a área da
+  direita usa a largura inteira. Rótulos curtos, sem texto miúdo explicando; o que precisa de
+  explicação tem um "?" (lib/Dica.svelte). Entre 720 e 1099 px a barra vira um trilho de ícones com rótulo;
+  no celular, uma barra embaixo, ao alcance do polegar. O estudo é modo de foco, sem a barra.
+  Sem coleção aberta, a primeira abertura oferece importar um backup do Anki ou começar do zero.
   Ctrl+K (ou "/" fora de um campo de texto) leva à busca de cartões.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
   import Marca from "./lib/Marca.svelte";
+  import Icone, { type NomeIcone } from "./lib/Icone.svelte";
   import Inicio from "./telas/Inicio.svelte";
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
@@ -15,14 +19,17 @@
   import Escuta from "./telas/Escuta.svelte";
   import Relatorios from "./telas/Relatorios.svelte";
   import Oclusao from "./lib/Oclusao.svelte";
+  import NovoCartao from "./lib/NovoCartao.svelte";
+  import Guia from "./lib/Guia.svelte";
   import BoasVindas from "./telas/BoasVindas.svelte";
   import { nucleo, type Estado } from "./lib/nucleo";
 
+  type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
   type Tela =
     | { nome: "carregando" }
     | { nome: "boas-vindas" }
-    | { nome: "inicio" }
-    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho" }
+    | { nome: "inicio"; comecar?: boolean }
+    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number }
     | { nome: "dados" }
     | { nome: "ler" }
     | { nome: "escuta" }
@@ -30,15 +37,49 @@
     | { nome: "oclusao" }
     | { nome: "baralhos"; buscar?: boolean };
   let tela = $state<Tela>({ nome: "carregando" });
-  let versao = $state(0); // força recarregar o Hoje ao voltar
+  let versao = $state(0); // força recarregar a tela ao voltar a ela
   let estado = $state<Estado | null>(null);
   let online = $state(navigator.onLine);
+  let novoAberto = $state(false);
+  let guiaAberto = $state(false);
   $effect(() => {
     const ligar = () => (online = true);
     const desligar = () => (online = false);
     addEventListener("online", ligar);
     addEventListener("offline", desligar);
     return () => { removeEventListener("online", ligar); removeEventListener("offline", desligar); };
+  });
+
+  const AREAS: { id: Area; rotulo: string; curto: string; icone: NomeIcone }[] = [
+    { id: "inicio", rotulo: "Hoje", curto: "Hoje", icone: "hoje" },
+    { id: "ler", rotulo: "Ler em inglês", curto: "Ler", icone: "ler" },
+    { id: "baralhos", rotulo: "Baralhos", curto: "Baralhos", icone: "baralhos" },
+    { id: "relatorios", rotulo: "Relatórios", curto: "Relatórios", icone: "relatorios" },
+    { id: "dados", rotulo: "Ajustes", curto: "Ajustes", icone: "ajustes" },
+  ];
+  /** a área da navegação acesa em cada tela (a escuta é do Hoje; a oclusão, dos Baralhos) */
+  const area = $derived<Area | null>(
+    tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" ? "baralhos"
+      : (["inicio", "ler", "baralhos", "relatorios", "dados"] as string[]).includes(tela.nome) ? (tela.nome as Area) : null,
+  );
+  const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando");
+
+  // o realce da cápsula: a posição e a largura da área ativa, medidas no DOM
+  let capsula = $state<HTMLElement>();
+  let realce = $state({ x: 0, w: 0 });
+  function medirRealce() {
+    const b = capsula?.querySelector<HTMLElement>("button.ativo");
+    realce = b ? { x: b.offsetLeft, w: b.offsetWidth } : { x: 0, w: 0 };
+  }
+  $effect(() => {
+    void area; void capsula;
+    requestAnimationFrame(medirRealce);
+  });
+  $effect(() => {
+    const ajustar = () => medirRealce();
+    addEventListener("resize", ajustar);
+    document.fonts?.ready.then(ajustar);
+    return () => removeEventListener("resize", ajustar);
   });
 
   async function atualizarEstado() {
@@ -51,19 +92,33 @@
     // só no desenvolvimento: ver a primeira abertura com uma coleção aberta (capturas de tela)
     const forcar = import.meta.env.DEV && location.hash === "#boas-vindas";
     tela = forcar || (e && !e.aberta) ? { nome: "boas-vindas" } : { nome: "inicio" };
+    // a visita guiada abre sozinha só na primeira vez neste aparelho (e nunca nas capturas)
+    let visto = true;
+    try { visto = !!localStorage.getItem("ritfer:guia-visto"); } catch { /* sem localStorage */ }
+    if (!visto && tela.nome === "inicio" && !(import.meta.env.DEV && location.hash === "#sem-guia")) {
+      setTimeout(() => (guiaAberto = true), 900);
+    }
   });
 
-  function estudar(meta: number, baralho: string, origem: "plano" | "baralho") {
-    tela = { nome: "estudo", meta, baralho, origem };
+  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0) {
+    tela = { nome: "estudo", meta, baralho, origem, antes };
   }
-  function irPara(nome: "inicio" | "dados" | "baralhos" | "ler" | "escuta" | "relatorios" | "oclusao", buscar = false) {
+  function irPara(nome: Area | "escuta" | "oclusao", buscar = false) {
     tela = nome === "baralhos" ? { nome, buscar } : { nome };
     versao++;
     atualizarEstado();
+    // a área nova começa do alto, e o foco vai para o título dela (leitor de tela e teclado)
+    scrollTo(0, 0);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
+  }
+  /** "Estudar agora", de qualquer área: abre o Hoje e começa a sessão do plano */
+  function estudarAgora() {
+    tela = { nome: "inicio", comecar: true };
+    versao++;
   }
   /** Ctrl+K ou "/" (fora de um campo de texto) abrem a busca, de qualquer tela com a barra. */
   function tecla(e: KeyboardEvent) {
-    if (tela.nome === "baralhos" || tela.nome === "estudo" || tela.nome === "boas-vindas" || tela.nome === "carregando") return;
+    if (!comNavegacao || tela.nome === "baralhos") return;
     if (e.altKey || e.metaKey || document.querySelector("dialog[open]")) return;
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
     if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.ctrlKey && e.key.toLowerCase() === "k")) {
@@ -76,49 +131,76 @@
     await atualizarEstado();
     irPara("inicio");
   }
+  function fecharGuia() {
+    guiaAberto = false;
+    try { localStorage.setItem("ritfer:guia-visto", "1"); } catch { /* vale só agora */ }
+  }
+
 </script>
 
 <svelte:window onkeydown={tecla} />
 
-<div class="app" class:foco={tela.nome === "estudo"}>
-  <!-- no estudo a barra some (modo de foco); a tela de estudo tem o próprio topo -->
-  {#if tela.nome !== "estudo"}
-  <header class="barra">
-    <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
-      <Marca altura={26} />
-    </button>
-    {#if tela.nome !== "boas-vindas" && tela.nome !== "carregando"}
-      <nav aria-label="Telas">
-        <button class:ativo={tela.nome === "inicio"} aria-current={tela.nome === "inicio" ? "page" : undefined} onclick={() => irPara("inicio")}>Hoje</button>
-        <button class:ativo={tela.nome === "ler"} aria-current={tela.nome === "ler" ? "page" : undefined} onclick={() => irPara("ler")}>Ler</button>
-        <button class:ativo={tela.nome === "baralhos"} aria-current={tela.nome === "baralhos" ? "page" : undefined} onclick={() => irPara("baralhos")}>Baralhos</button>
-        <button class:ativo={tela.nome === "relatorios"} aria-current={tela.nome === "relatorios" ? "page" : undefined} onclick={() => irPara("relatorios")}>Relatórios</button>
-        <button class:ativo={tela.nome === "dados"} aria-current={tela.nome === "dados" ? "page" : undefined} onclick={() => irPara("dados")}>Dados</button>
+<div class="app" class:com-navegacao={comNavegacao} class:foco={tela.nome === "estudo"}>
+  {#if comNavegacao}
+    <!-- a barra do topo: a marca, as cinco áreas numa cápsula (o realce desliza até a escolhida)
+         e, à direita, buscar, criar, ajuda e estudar. A sincronização aparece no Hoje e em Ajustes.
+         No celular as áreas descem para a barra de baixo. -->
+    <header class="topo">
+      <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
+        <Marca altura={26} />
+      </button>
+
+      <nav class="capsula" aria-label="Áreas" bind:this={capsula} style:--x="{realce.x}px" style:--w="{realce.w}px">
+        <span class="realce" class:visivel={realce.w > 0} aria-hidden="true"></span>
+        {#each AREAS as a (a.id)}
+          <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
+            onclick={() => irPara(a.id)}>
+            <Icone nome={a.icone} tamanho={18} />
+            <span class="longo">{a.rotulo}</span><span class="curto">{a.curto}</span>
+          </button>
+        {/each}
       </nav>
-    {/if}
-    <button class="local" onclick={() => irPara("dados")}
-      title={!online && estado?.servidor ? "Sem internet: estudar funciona, e a sincronização espera a conexão voltar."
-        : estado?.servidor ? `Sincroniza com ${estado.servidor.endpoint ?? "o servidor"}`
-        : "A coleção fica neste aparelho. A sincronização ainda não está configurada."}>
-      <span class="ponto" class:ligado={!!estado?.servidor && online} class:fora={!!estado?.servidor && !online}></span>
-      {estado?.servidor ? (online ? "Sincroniza" : "Sem internet") : "Só neste aparelho"}
-    </button>
-  </header>
+
+      <div class="acoes-topo">
+        {#if tela.nome !== "baralhos"}
+        <button class="buscar" onclick={() => irPara("baralhos", true)} aria-label="Buscar cartões (Ctrl+K)" title="Buscar cartões (Ctrl+K)">
+          <Icone nome="buscar" tamanho={18} /><span class="rotulo-buscar">Buscar</span><kbd>Ctrl K</kbd>
+        </button>
+        {/if}
+        <button class="acao-topo" onclick={() => (novoAberto = true)} data-acao="novo" title="Novo cartão">
+          <Icone nome="mais" tamanho={18} /><span class="rotulo-acao">Novo cartão</span><span class="so-leitor rotulo-curto">Novo cartão</span>
+        </button>
+        <button class="acao-topo" onclick={() => (guiaAberto = true)} title="Como funciona">
+          <Icone nome="ajuda" tamanho={18} /><span class="rotulo-acao">Ajuda</span><span class="so-leitor rotulo-curto">Ajuda</span>
+        </button>
+        {#if tela.nome !== "inicio"}
+          <button class="estudar-agora" onclick={estudarAgora} data-guia="estudar-agora">
+            <Icone nome="estudar" tamanho={14} /><span>Estudar agora</span>
+          </button>
+        {/if}
+      </div>
+    </header>
+  {:else if tela.nome === "boas-vindas"}
+    <header class="topo-simples"><Marca altura={26} /></header>
   {/if}
 
   <main>
     {#if tela.nome === "boas-vindas"}
-      <BoasVindas onimportou={colecaoMudou} />
+      <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")} onouvir={() => irPara("escuta")} />
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")}
+          onouvir={() => irPara("escuta")} onler={() => irPara("ler")} onnovo={() => (novoAberto = true)}
+          sincroniza={!!estado?.servidor} {online}
+          comecarJa={tela.comecar} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} onsair={() => irPara("inicio")}
+      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => irPara("inicio")}
         onbaralhos={() => irPara("baralhos")} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} focarBusca={tela.buscar} onoclusao={() => irPara("oclusao")} />
+        <Baralhos onestudar={estudar} focarBusca={tela.buscar} onoclusao={() => irPara("oclusao")}
+          onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
       <Oclusao onvoltar={() => irPara("baralhos")} />
@@ -138,82 +220,217 @@
       {/key}
     {/if}
   </main>
+
+  {#if comNavegacao}
+    <nav class="abas-celular" aria-label="Áreas">
+      {#each AREAS as a (a.id)}
+        <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
+          onclick={() => irPara(a.id)}>
+          <Icone nome={a.icone} tamanho={22} />
+          <span>{a.curto}</span>
+        </button>
+      {/each}
+    </nav>
+  {/if}
 </div>
 
+{#if novoAberto}
+  <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou && (tela.nome === "inicio" || tela.nome === "baralhos")) { versao++; } }} />
+{/if}
+{#if guiaAberto}
+  <Guia onfechar={fecharGuia} />
+{/if}
+
 <style>
-  .app {
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: auto 1fr;
-  }
-  .app.foco { grid-template-rows: 1fr; }
-  .barra {
-    display: flex;
-    align-items: center;
-    gap: var(--e5);
-    padding: var(--e3) var(--e5);
-    border-bottom: 1px solid var(--linha);
+  .app { min-height: 100dvh; }
+  main { min-width: 0; }
+  main :global(h1:focus) { outline: none; }
+
+  /* ---------------------------------------------------------------- a barra do topo */
+  .topo {
     position: sticky;
     top: 0;
-    z-index: 5;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: var(--e4);
+    height: 64px;
+    padding: 0 clamp(var(--e4), 2.4vw, var(--e6));
     background: var(--papel);
+    box-shadow: 0 1px 0 var(--linha);
   }
   .marca {
+    justify-self: start;
     display: inline-flex;
-    align-items: center;
-    gap: var(--e2);
     border: 0;
     background: none;
-    padding: var(--e2) var(--e2) var(--e2) 0;
-    margin-right: var(--e3);
+    padding: var(--e1) var(--e2) var(--e1) 0;
+    color: var(--tinta);
     cursor: pointer;
+    border-radius: var(--r-controle);
   }
-  /* a aba ativa ganha o acento: o fundo corre da esquerda quando a aba muda */
-  nav { display: flex; gap: var(--e2); align-items: center; }
-  nav button {
-    border: 0;
-    padding: 6px 12px;
-    border-radius: 8px;
-    color: var(--grafite);
-    font-weight: 600;
-    cursor: pointer;
-    background: none;
-  }
-  nav button:hover:not(:disabled):not(.ativo) { color: var(--tinta); background-color: var(--ritmo-suave); }
-  nav button.ativo { color: var(--marca-tinta); background-color: var(--marca); }
-  /* a faixa corre da esquerda (uma sombra interna que cresce); a cor de fundo sólida entra no
-     fim, e é ela que o leitor de contraste e o tema de alto contraste enxergam */
-  @media (prefers-reduced-motion: no-preference) {
-    nav button.ativo { animation: passar-aba var(--d-media) var(--mola); }
-    @keyframes passar-aba {
-      0% { background-color: transparent; color: var(--tinta); box-shadow: inset 0 0 0 0 var(--marca); }
-      99.9% { background-color: transparent; color: var(--tinta); box-shadow: inset 160px 0 0 0 var(--marca); }
-      100% { background-color: var(--marca); color: var(--marca-tinta); box-shadow: none; }
-    }
-  }
-  nav button:disabled:not(.ativo) { opacity: 0.45; cursor: default; }
-  .local {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--e2);
-    color: var(--grafite);
-    font-size: var(--t-1);
-    border: 0;
-    background: none;
-    cursor: pointer;
-    padding: 4px 8px;
+  /* as áreas numa cápsula; o realce (no acento) corre até a área escolhida */
+  .capsula {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
     border-radius: 999px;
+    background: var(--superficie);
+    box-shadow: inset 0 0 0 1px var(--linha), 0 1px 2px rgb(20 18 50 / 0.06);
   }
-  .local { white-space: nowrap; }
-  .local:hover { background: var(--superficie-2); color: var(--tinta); }
-  .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--nevoa); }
-  .ponto.ligado { background: var(--nota-3); }
-  .barra { padding-top: 0; padding-bottom: 0; min-height: 56px; }
-  .ponto.fora { background: var(--nota-2); }
-  main { min-width: 0; }
-  @media (max-width: 560px) {
-    .barra { padding: var(--e2) var(--e4); gap: var(--e3); }
-    .local { display: none; }
+  .realce {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--w);
+    transform: translateX(var(--x));
+    border-radius: 999px;
+    background: var(--marca);
+    box-shadow: 0 2px 0 var(--marca-sombra);
+    opacity: 0;
+    transition: transform var(--d-media) var(--mola), width var(--d-media) var(--mola);
+  }
+  .realce.visivel { opacity: 1; }
+  .capsula button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 16px 0 13px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--grafite);
+    font-weight: 620;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--d-media), background var(--d-rapida);
+  }
+  .capsula button:hover:not(.ativo) { color: var(--tinta); background: var(--ritmo-suave); }
+  .capsula button.ativo { color: var(--marca-tinta); }
+  .capsula button:focus-visible { outline-offset: -2px; border-radius: 999px; }
+  .curto { display: none; }
+
+  .acoes-topo { justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .buscar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 8px 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--grafite);
+    box-shadow: inset 0 0 0 1px var(--linha-forte);
+    font-weight: 560;
+    cursor: pointer;
+  }
+  .buscar:hover { color: var(--tinta); background: var(--ritmo-suave); }
+  .buscar kbd { margin-left: 6px; white-space: nowrap; }
+  .acao-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 12px 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--grafite);
+    font-weight: 620;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .acao-topo:hover { color: var(--tinta); background: var(--ritmo-suave); }
+  .rotulo-curto { display: none; }
+  .estudar-agora {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    margin-left: 4px;
+    padding: 0 16px 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ritmo-suave);
+    color: var(--tinta);
+    box-shadow: inset 0 0 0 1.5px var(--marca);
+    font-weight: 680;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .estudar-agora :global(.icone) { color: var(--ritmo); }
+  .estudar-agora:hover { background: var(--marca-suave); }
+  .topo-simples { padding: var(--e5) var(--e6) 0; color: var(--tinta); }
+  @media (min-width: 900px) { .topo-simples { display: none; } }
+  .abas-celular { display: none; }
+
+  /* janela média: rótulos curtos, a busca só com a lupa */
+  @media (max-width: 1365px) {
+    .longo { display: none; }
+    .curto { display: inline; }
+    .rotulo-buscar, .buscar kbd { display: none; }
+    .buscar { width: 38px; padding: 0; justify-content: center; }
+  }
+  @media (max-width: 1150px) {
+    .estudar-agora span { display: none; }
+    .estudar-agora { width: 38px; padding: 0; justify-content: center; }
+  }
+  @media (max-width: 1023px) {
+    .topo { grid-template-columns: auto auto 1fr; }
+
+    .capsula button { padding: 0 12px; }
+    .capsula button :global(.icone) { display: none; }
+    .rotulo-acao { display: none; }
+    .rotulo-curto { display: inline; }
+    .acao-topo { width: 38px; padding: 0; justify-content: center; }
+  }
+
+  /* ---------------------------------------------------------------- celular: áreas embaixo, no polegar */
+  @media (max-width: 719px) {
+    .app.com-navegacao { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .topo { grid-template-columns: 1fr auto; height: 56px; }
+    .capsula { display: none; }
+    .buscar, .estudar-agora { display: none; }
+    .abas-celular {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: fixed;
+      inset: auto 0 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      background: color-mix(in srgb, var(--papel) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--linha);
+      z-index: 6;
+    }
+    .abas-celular button {
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      min-height: 64px;
+      padding: 9px 2px 8px;
+      border: 0;
+      background: none;
+      color: var(--grafite);
+      font-size: var(--t-1);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .abas-celular button.ativo { color: var(--tinta); }
+    .abas-celular button.ativo :global(.icone) {
+      color: var(--marca-tinta);
+      background: var(--marca);
+      border-radius: 999px;
+      width: 52px;
+      padding: 3px 0;
+      height: 28px;
+    }
   }
 </style>

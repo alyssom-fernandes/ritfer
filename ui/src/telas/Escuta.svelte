@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Dica from "../lib/Dica.svelte";
   import { onMount } from "svelte";
   import { sons } from "../lib/cartao";
   import { nucleo, urlMidia } from "../lib/nucleo";
@@ -151,23 +152,28 @@
   const atual = $derived(itens[i]);
 </script>
 
-<div class="escuta">
-  <button class="voltar" onclick={sair}>‹ Hoje</button>
-  <h1>Ouvir as revisões</h1>
-  <p class="sub">A frase, uma pausa para você lembrar e repetir em voz baixa, e a resposta. Ouvir <strong>não conta como revisão</strong> e não muda quando os cartões voltam.</p>
+<div class="pagina escuta">
+  <button class="voltar-pagina" onclick={sair}>‹ Hoje</button>
+  <header class="pagina-cabeca">
+    <div>
+      <h1 tabindex="-1" class="com-dica">Ouvir as revisões <Dica rotulo="Como funciona a escuta" texto="O app lê a frase, faz uma pausa para você lembrar e repetir em voz baixa, e lê a resposta. Ouvir não conta como revisão e não muda quando os cartões voltam." /></h1>
+      <p class="sub">Não conta como revisão.</p>
+    </div>
 
   <div class="modo" role="radiogroup" aria-label="O que ouvir">
     <button role="radio" aria-checked={modo === "vencidos"} class:marcado={modo === "vencidos"} onclick={() => { parar(); modo = "vencidos"; carregar(); }}>Revisões de hoje</button>
     <button role="radio" aria-checked={modo === "revisados"} class:marcado={modo === "revisados"} onclick={() => { parar(); modo = "revisados"; carregar(); }}>Cartões já estudados</button>
   </div>
+  </header>
 
   {#if carregando}
     <p class="nota">Preparando a fila…</p>
   {:else if !itens.length}
     <p class="nota">{modo === "vencidos" ? "Nenhuma revisão vence hoje. Experimente ouvir cartões já estudados." : "Ainda não há cartões estudados para ouvir."}</p>
   {:else}
+    <div class="com-painel">
     <section class="palco" aria-live="polite">
-      <p class="contador">{Math.min(i + 1, itens.length)} de {itens.length}{esquecidos.length ? ` · ${esquecidos.length} marcado${esquecidos.length > 1 ? "s" : ""} como esquecido` : ""}</p>
+      <p class="contador">{Math.min(i + 1, itens.length)} de {itens.length} na fila{esquecidos.length ? `; ${esquecidos.length} ${esquecidos.length > 1 ? "marcados" : "marcado"} para revisar depois` : ""}</p>
       {#if terminou}
         <p class="frase">Fim da fila.</p>
         {#if esquecidos.length}<p class="nota">Os {esquecidos.length} cartões que você esqueceu ganharam a bandeira vermelha. Eles aparecem no estudo normal.</p>{/if}
@@ -184,14 +190,18 @@
         {/if}
         <button onclick={() => pular(1)} aria-label="Próximo cartão" disabled={i >= itens.length - 1}>›</button>
       </div>
-      <button class="esqueci" onclick={esqueci} disabled={!atual || esquecidos.includes(atual.id)}>
-        {atual && esquecidos.includes(atual.id) ? "Marcado como esquecido" : "Esqueci este"}
-      </button>
-      <p class="nota">No fone: avançar pula, voltar repete, voltar duas vezes seguidas marca "esqueci".</p>
+      <span class="com-dica">
+        <button class="esqueci" onclick={esqueci} disabled={!atual || esquecidos.includes(atual.id)}>
+          {atual && esquecidos.includes(atual.id) ? "Marcado para revisar depois" : "Marcar para revisar depois"}
+        </button>
+        <Dica rotulo="O que a marca faz" texto="Põe a bandeira vermelha no cartão (troca a bandeira que ele tiver), para você achá-lo depois: em Baralhos, Marcados para revisar. Não conta como resposta e não muda a data da próxima revisão." />
+      </span>
+      <p class="nota com-dica">Dá para usar pelo fone. <Dica rotulo="Botões do fone" texto="No fone: avançar pula, voltar repete, voltar duas vezes seguidas marca para rever." /></p>
     </section>
 
-    <details class="ajustes">
-      <summary>Ajustes</summary>
+    <aside class="painel">
+    <section class="bloco ajustes" aria-labelledby="t-aj-escuta">
+      <h2 id="t-aj-escuta">Como tocar</h2>
       <label>Velocidade <strong>{pref.velocidade.toFixed(2).replace(".", ",")}×</strong>
         <input type="range" min="0.7" max="1.4" step="0.05" bind:value={pref.velocidade} /></label>
       <label>Pausa para lembrar <strong>{pref.pausaBase.toFixed(1).replace(".", ",")} s</strong> + um pouco por palavra
@@ -200,33 +210,32 @@
         <select bind:value={pref.repetir}><option value={1}>1 vez</option><option value={2}>2 vezes</option><option value={3}>3 vezes</option></select></label>
       <label>Resposta
         <select bind:value={pref.resposta}><option value="ler">Ler depois da pausa</option><option value="nao">Não ler (só a frase)</option></select></label>
-      <p class="nota">Cartões sem áudio gravado usam a voz do sistema. No iPhone, a voz do sistema para quando a tela bloqueia; o áudio gravado (Dados &gt; Voz do Google) continua tocando.</p>
-    </details>
+      <p class="nota com-dica">Sem áudio gravado, usa a voz do sistema. <Dica rotulo="Tela bloqueada" texto="No iPhone, a voz do sistema para quando a tela bloqueia; o áudio gravado (Ajustes, Voz do Google) continua tocando." /></p>
+    </section>
+    </aside>
+    </div>
   {/if}
 </div>
 
 <style>
-  .escuta { max-width: 680px; margin: 0 auto; padding: var(--e5) var(--e4) var(--e6); }
-  h1 { font-size: var(--t5); margin: var(--e3) 0 var(--e2); }
-  .sub, .nota { color: var(--grafite); }
+  .nota { color: var(--grafite); margin: 0; }
   .nota { font-size: var(--t-1); }
   button { font: inherit; cursor: pointer; }
-  .voltar, .modo button, .controles button, .esqueci {
+  .modo button, .controles button, .esqueci {
     border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); padding: 8px 14px; border-radius: var(--r-controle);
   }
   button:disabled { opacity: 0.45; cursor: default; }
-  .modo { display: flex; gap: 4px; flex-wrap: wrap; margin: var(--e4) 0; }
+  .modo { display: flex; gap: 4px; flex-wrap: wrap; }
   .modo button.marcado { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  .palco { border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-cartao, 18px); padding: var(--e5) var(--e4); text-align: center; display: grid; gap: var(--e3); justify-items: center; }
+  .palco { border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-palco); padding: var(--e7) var(--e5); min-height: 360px; align-content: center; text-align: center; display: grid; gap: var(--e3); justify-items: center; }
   .contador { color: var(--grafite); font-size: var(--t-1); margin: 0; font-variant-numeric: tabular-nums; }
-  .frase { font-size: var(--t3); margin: 0; line-height: 1.25; }
+  .frase { font-size: var(--t4); max-width: 30ch; margin: 0; line-height: 1.25; }
   .fase { color: var(--grafite); min-height: 1.5em; margin: 0; }
   .controles { display: flex; gap: var(--e2); align-items: center; }
   .controles button { min-width: 48px; min-height: 48px; font-size: 1.2rem; }
   .controles .principal { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); font-weight: 650; padding: 0 28px; font-size: 1rem; box-shadow: 0 3px 0 var(--marca-sombra); }
   .esqueci { border-color: var(--nota-1); }
-  .ajustes { margin-top: var(--e4); }
-  .ajustes summary { cursor: pointer; color: var(--grafite); }
-  .ajustes label { display: grid; gap: 4px; margin-top: var(--e3); color: var(--grafite); font-size: var(--t-1); }
+  .ajustes { gap: var(--e3); }
+  .ajustes label { display: grid; gap: 2px; color: var(--grafite); font-size: var(--t-1); }
   .ajustes select { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 6px 8px; justify-self: start; }
 </style>

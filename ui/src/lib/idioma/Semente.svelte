@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Dica from "../Dica.svelte";
   import { onMount } from "svelte";
   import { marcar, type Conhecimento } from "./conhecidas";
   import { frequencia, dicionario } from "./pacote";
@@ -59,10 +60,10 @@
 </script>
 
 <div class="semente">
-  <button class="voltar" onclick={() => onfim(null)}>‹ Voltar</button>
-  <h1>Teste rápido de vocabulário</h1>
+  <button class="voltar-pagina" onclick={() => onfim(null)}>‹ Voltar</button>
+  <h1 tabindex="-1" class="com-dica">Teste de vocabulário <Dica rotulo="Por que há palavras que não existem" texto="Algumas palavras da lista não existem: elas servem para calibrar o resultado. Seja honesto; leva um minuto." /></h1>
   {#if resultado === null}
-    <p class="sub">Toque nas palavras que você <strong>sabe o que significam</strong>. Algumas não existem: seja honesto, elas servem para calibrar o resultado. Leva um minuto.</p>
+    <p class="sub">Toque nas palavras que você <strong>sabe o que significam</strong>.</p>
     <div class="palavras" lang="en">
       {#each itens as it (it.w)}
         <button class:sei={sei.has(it.w)} aria-pressed={sei.has(it.w)} onclick={() => alternar(it.w)}>{it.w}</button>
@@ -90,7 +91,7 @@
   h1 { font-size: var(--t5); margin: var(--e3) 0 var(--e2); }
   .sub, .nota { color: var(--grafite); }
   .nota { font-size: var(--t-1); }
-  .voltar, .linha button, .palavras button {
+  .linha button, .palavras button {
     font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta);
     padding: 8px 14px; border-radius: var(--r-controle); cursor: pointer;
   }

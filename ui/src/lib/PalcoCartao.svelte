@@ -4,7 +4,7 @@
   altura, e o cartão continua sem rodar nada (escopo 8 e 17.10).
 -->
 <script lang="ts">
-  import { documento } from "./cartao";
+  import { documento, imagensAMedir, medirImagens } from "./cartao";
   import type { Cartao } from "./nucleo";
 
   let { cartao, revelado }: { cartao: Cartao; revelado: boolean } = $props();
@@ -18,14 +18,22 @@
     return () => escuro.removeEventListener("change", mudar);
   });
 
-  const html = $derived(
-    documento(revelado ? cartao.verso : cartao.frente, cartao.css, revelado ? "verso" : "frente", {
+  // oclusão com máscaras antigas, em pixels: mede a imagem antes e desenha de novo
+  let medidas = $state(0);
+  $effect(() => {
+    const faltam = imagensAMedir(revelado ? cartao.verso : cartao.frente);
+    if (faltam.length) medirImagens(faltam).then(() => medidas++);
+  });
+
+  const html = $derived.by(() => {
+    void medidas;
+    return documento(revelado ? cartao.verso : cartao.frente, cartao.css, revelado ? "verso" : "frente", {
       escuro: ehEscuro,
       animar,
       // uma imagem nunca passa de 40% da tela: a pergunta e os botões continuam à vista
       imagemMax: Math.round(innerHeight * 0.4),
-    }),
-  );
+    });
+  });
 
   let quadro: HTMLIFrameElement;
   let altura = $state(200);

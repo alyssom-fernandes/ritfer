@@ -235,7 +235,7 @@ impl Nucleo {
         }
     }
 
-    fn aberta(&self) -> bool {
+    pub fn aberta(&self) -> bool {
         let r: Result<SchedTimingTodayResponse> =
             self.ponte.chamar(SCHED, "sched_timing_today", &Empty {});
         r.is_ok()

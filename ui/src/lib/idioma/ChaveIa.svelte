@@ -20,7 +20,7 @@
   }
 </script>
 
-<section aria-labelledby="t-ia">
+<section class="bloco" aria-labelledby="t-ia">
   <h2 id="t-ia">Frases por IA (opcional)</h2>
   <p class="linha-estado">
     Quando o acervo não tem frase com a palavra, a fábrica de cartões pode pedir frases simples a uma IA. O Ritfer usa a
@@ -45,5 +45,5 @@
   button { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 8px 14px; cursor: pointer; }
   button:disabled { opacity: 0.5; }
   .nota { color: var(--grafite); font-size: var(--t-1); }
-  .linha-estado { color: var(--grafite); max-width: 70ch; }
+  .linha-estado { color: var(--grafite); max-width: 62ch; }
 </style>

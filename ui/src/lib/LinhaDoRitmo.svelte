@@ -158,9 +158,11 @@
 </figure>
 
 <style>
+  /* a leitura do dia (em cima, à direita) tem a sua faixa: não cobre o que vem antes da linha */
   .linha {
     position: relative;
     margin: 0;
+    padding-top: 22px;
     padding-bottom: 22px;
   }
   .teclado { border-radius: var(--r-mini); }
@@ -207,7 +209,7 @@
   .hoje {
     position: absolute;
     right: -4px;
-    top: calc(110px * 72 / 90 - 4px);
+    top: calc(22px + 110px * 72 / 90 - 4px);
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -223,10 +225,10 @@
   }
   @keyframes pulso { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .pulso { animation: none; opacity: 0; } }
-  @media (max-width: 900px) { svg { height: 88px; } .hoje { top: calc(88px * 72 / 90 - 4px); } .nome-pausa { top: calc(88px * 72 / 90 - 30px); } }
+  @media (max-width: 900px) { svg { height: 88px; } .hoje { top: calc(22px + 88px * 72 / 90 - 4px); } .nome-pausa { top: calc(22px + 88px * 72 / 90 - 30px); } }
   .nome-pausa {
     position: absolute;
-    top: calc(110px * 72 / 90 - 30px);
+    top: calc(22px + 110px * 72 / 90 - 30px);
     transform: translateX(-50%);
     font-size: var(--t-1);
     font-weight: 560;
@@ -239,7 +241,7 @@
   .dica {
     position: absolute;
     right: 0;
-    top: -26px;
+    top: 0;
     font-size: var(--t-1);
     color: var(--grafite);
   }

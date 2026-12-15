@@ -1,10 +1,13 @@
-<!-- Primeira abertura: ainda não há coleção neste aparelho. -->
+<!-- Primeira abertura: ainda não há coleção neste aparelho. Dois caminhos lado a lado: quem já
+     usa o Anki traz a coleção (backup .colpkg ou AnkiWeb); quem é novo começa do zero. -->
 <script lang="ts">
   import Marca from "../lib/Marca.svelte";
-  import { emPwa, importarColecao, podeImportar } from "../lib/nucleo";
+  import Icone from "../lib/Icone.svelte";
+  import Dica from "../lib/Dica.svelte";
+  import { criarColecao, emPwa, importarColecao, podeImportar } from "../lib/nucleo";
 
-  let { onimportou }: { onimportou: () => void } = $props();
-  let ocupado = $state(false);
+  let { onimportou }: { onimportou: (destino?: "dados") => void } = $props();
+  let ocupado = $state<"" | "importar" | "criar" | "sincronizar">("");
   let erro = $state("");
 
   let seletor: HTMLInputElement;
@@ -16,80 +19,121 @@
 
   async function importar(arquivo?: File) {
     erro = "";
-    ocupado = true;
+    ocupado = "importar";
     try {
       const r = await importarColecao(arquivo);
       if (!r.cancelado) onimportou();
     } catch (e) {
       erro = e instanceof Error ? e.message : String(e);
     } finally {
-      ocupado = false;
+      ocupado = "";
+    }
+  }
+  /** do zero, ou para receber a coleção do AnkiWeb (a sincronização pede uma coleção aberta) */
+  async function criar(depois?: "dados") {
+    erro = "";
+    ocupado = depois ? "sincronizar" : "criar";
+    try {
+      await criarColecao();
+      onimportou(depois);
+    } catch (e) {
+      erro = e instanceof Error ? e.message : String(e);
+    } finally {
+      ocupado = "";
     }
   }
 </script>
 
-<section class="boas-vindas">
-  <div class="marca"><Marca altura={64} /></div>
-  <h1>Traga a sua coleção do Anki.</h1>
-  <p class="sub">
-    O Ritfer usa o mesmo núcleo do Anki. Seus cartões, o histórico de revisões e a mídia entram como
-    estão, e o agendamento continua igual.
-  </p>
-  <ol class="passos">
-    <li>No Anki do computador, abra <strong>Arquivo → Exportar</strong>.</li>
-    <li>Escolha <strong>Pacote de coleção do Anki (.colpkg)</strong> e marque <strong>Incluir mídia</strong>.</li>
-    <li>Importe o arquivo aqui.</li>
-  </ol>
-  <button class="importar" onclick={escolher} disabled={ocupado || !podeImportar}>
-    {ocupado ? "Importando…" : "Importar backup do Anki"}
-  </button>
-  <input bind:this={seletor} type="file" accept=".colpkg" hidden
-    onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) importar(f); e.currentTarget.value = ""; }} />
-  {#if !podeImportar}
-    <p class="nota">Importar um backup só funciona no app instalado.</p>
-  {:else if emPwa}
-    <p class="nota">No navegador, a coleção fica guardada neste aparelho. Um backup sem mídia é bem mais leve para o celular.</p>
-  {/if}
-  {#if erro}
-    <p class="erro" role="alert">{erro}</p>
-  {/if}
-</section>
+<div class="boas-vindas">
+  <section class="apresenta">
+    <div class="marca"><Marca altura={72} /></div>
+    <h1 tabindex="-1">Lembre do que estuda.</h1>
+    <p class="sub">Cartões de pergunta e resposta que voltam no dia em que você está para esquecer.
+      Com o mesmo núcleo do Anki.</p>
+  </section>
+
+  <section class="caminhos" aria-label="Como começar">
+    <div class="caminho">
+      <h2>Sou novo aqui</h2>
+      <p>Crie os seus cartões, tire cartões de textos em inglês ou comece por seis cartões de exemplo que ensinam o app.</p>
+      <button class="botao principal" onclick={() => criar()} disabled={!!ocupado || !podeImportar}>
+        <Icone nome="estudar" tamanho={14} /> {ocupado === "criar" ? "Preparando…" : "Começar do zero"}
+      </button>
+    </div>
+
+    <div class="caminho">
+      <h2>Já uso o Anki</h2>
+      <p>Seus cartões, o histórico e a mídia entram como estão, e o agendamento continua igual.</p>
+      <div class="acoes">
+        <button class="botao" onclick={escolher} disabled={!!ocupado || !podeImportar}>
+          {ocupado === "importar" ? "Importando…" : "Trazer do Anki do computador"}
+        </button>
+        <Dica rotulo="Como gerar o backup" texto="No Anki do computador: Arquivo, Exportar. Escolha Pacote de coleção do Anki (.colpkg), marque Incluir mídia e salve. Depois escolha o arquivo aqui." />
+      </div>
+      <div class="acoes">
+        <button class="botao" onclick={() => criar("dados")} disabled={!!ocupado || !podeImportar}>
+          {ocupado === "sincronizar" ? "Preparando…" : "Entrar com o AnkiWeb"}
+        </button>
+        <Dica rotulo="Sobre o AnkiWeb" texto="Use a mesma conta do Anki e do AnkiDroid. Você entra em Ajustes e o app baixa a coleção inteira na primeira sincronização." />
+      </div>
+    </div>
+
+    <input bind:this={seletor} type="file" accept=".colpkg" hidden
+      onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) importar(f); e.currentTarget.value = ""; }} />
+    {#if !podeImportar}
+      <p class="nota">Funciona no app instalado ou no navegador (PWA).</p>
+    {:else if emPwa}
+      <p class="nota">No navegador, a coleção fica guardada neste aparelho. Um backup sem mídia é bem mais leve para o celular.</p>
+    {/if}
+    {#if erro}
+      <p class="erro" role="alert">{erro}</p>
+    {/if}
+  </section>
+</div>
 
 <style>
   .boas-vindas {
-    max-width: 560px;
-    margin: 0 auto;
-    padding: var(--e8) var(--e5);
+    min-height: calc(100dvh - 100px);
     display: grid;
-    gap: var(--e4);
-    justify-items: start;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr);
+    gap: var(--e7);
+    align-items: center;
+    padding: var(--e5) clamp(var(--e5), 6vw, var(--e8)) var(--e7);
+    max-width: 1440px;
+    margin: 0 auto;
   }
-  .marca { color: var(--tinta); margin-bottom: var(--e2); }
+  .marca { color: var(--tinta); margin-bottom: var(--e5); }
   h1 {
     margin: 0;
-    font-size: var(--t5);
-    font-weight: var(--peso-titulo);
-    font-stretch: var(--largura-titulo);
-    letter-spacing: -0.012em;
-    line-height: 1.04;
+    font-size: clamp(2.6rem, 6vw, var(--t7));
+    letter-spacing: -0.02em;
+    line-height: 0.95;
     text-wrap: balance;
   }
-  .sub { margin: 0; color: var(--grafite); font-size: var(--t1); text-wrap: pretty; }
-  .passos { margin: var(--e2) 0; padding-left: 1.3em; display: grid; gap: var(--e2); color: var(--grafite); }
-  .passos strong { color: var(--tinta); font-weight: 600; }
-  .importar {
-    border: 0;
-    border-radius: var(--r-controle);
-    padding: 13px 20px;
-    background: var(--marca);
-    color: var(--marca-tinta);
-    box-shadow: 0 3px 0 var(--marca-sombra);
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform var(--d-rapida) var(--mola);
+  .sub { margin: var(--e4) 0 0; color: var(--grafite); font-size: var(--t1); max-width: 40ch; text-wrap: pretty; }
+  .caminhos { display: grid; gap: var(--e4); }
+  .caminho {
+    background: var(--superficie);
+    border-radius: var(--r-palco);
+    box-shadow: var(--sombra-palco);
+    padding: var(--e5);
+    display: grid;
+    gap: var(--e3);
+    justify-items: start;
   }
-  .importar:active { transform: translateY(3px); box-shadow: none; }
-  .importar:disabled { opacity: 0.5; cursor: default; }
+  .caminho h2 { margin: 0; font-size: var(--t2); letter-spacing: -0.01em; }
+  .caminho p { margin: 0; color: var(--grafite); max-width: 48ch; }
+  .acoes { display: flex; align-items: center; gap: 4px; }
   .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
-  .erro { margin: 0; color: var(--nota-1-texto); }
+  .erro {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--r-controle);
+    background: var(--superficie);
+    box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha);
+  }
+  @media (max-width: 899px) {
+    .boas-vindas { grid-template-columns: 1fr; gap: var(--e5); align-items: start; padding-top: var(--e4); }
+    .marca { display: none; }
+  }
 </style>

@@ -47,10 +47,10 @@
   --c-revisao: #11765a;
 
   /* o calendário: cinco tons de tinta sobre o papel (0 = nenhum estudo) */
-  --cal-0: rgb(42 37 96 / 0.07);
-  --cal-1: rgb(91 63 255 / 0.22);
-  --cal-2: rgb(91 63 255 / 0.45);
-  --cal-3: rgb(91 63 255 / 0.72);
+  --cal-0: rgb(42 37 96 / 0.08);
+  --cal-1: rgb(91 63 255 / 0.3);
+  --cal-2: rgb(91 63 255 / 0.55);
+  --cal-3: rgb(91 63 255 / 0.8);
   --cal-4: #3a22c9;
 
   /* tipo: escala de terça maior (1,25) sobre 15 px; o miúdo não desce de 13 px */
@@ -198,3 +198,110 @@ kbd {
 
 /* Os algarismos tabulares da Mona Sans trocam o desenho do 1 e do 0 (parecem de
    outra fonte). Os números ficam proporcionais; colunas alinham pela direita. */
+
+/* ------------------------------------------------------------------ páginas
+   O mesmo esqueleto em todas as áreas: o cabeçalho (título, uma frase que diz para que a área
+   serve e as ações à direita) e o corpo, que no computador usa a largura inteira, com um painel
+   à direita para o que ajuda (criar, explicar, filtrar). Abaixo de 1100 px o painel desce. */
+.pagina {
+  padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)) var(--e7);
+  max-width: 1600px;
+}
+.pagina-cabeca {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e3) var(--e5);
+  flex-wrap: wrap;
+  margin-bottom: var(--e5);
+}
+.pagina-cabeca h1 {
+  margin: 0;
+  font-size: var(--t5);
+  letter-spacing: -0.012em;
+  line-height: 1;
+}
+.pagina-cabeca .sub {
+  margin: var(--e2) 0 0;
+  color: var(--grafite);
+  font-size: var(--t1);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.pagina-acoes { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.com-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+  gap: var(--e6);
+  align-items: start;
+}
+.painel { position: sticky; top: calc(64px + var(--e4)); display: grid; gap: var(--e4); min-width: 0; }
+.bloco {
+  background: var(--superficie);
+  border-radius: var(--r-palco);
+  padding: var(--e4) var(--e5) var(--e5);
+  box-shadow: var(--sombra-palco);
+  display: grid;
+  gap: var(--e2);
+  align-content: start;
+}
+.bloco > h2 {
+  margin: 0;
+  font-size: var(--t1);
+  font-weight: 680;
+  letter-spacing: -0.01em;
+}
+.bloco > p { margin: 0; color: var(--grafite); font-size: var(--t-1); }
+/* botões das páginas: o principal (no acento) e o comum (filete) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  border: 0;
+  border-radius: var(--r-controle);
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 650;
+  color: var(--tinta);
+  background: var(--superficie);
+  box-shadow: inset 0 0 0 1px var(--linha-forte);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--d-rapida);
+}
+.botao:hover:not(:disabled) { background: var(--superficie-2); }
+.botao:disabled { opacity: 0.5; cursor: default; }
+.botao.principal { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); }
+.botao.principal:hover:not(:disabled) { background: color-mix(in srgb, var(--marca) 90%, #fff); }
+.botao.principal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--marca-sombra); }
+.voltar-pagina {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: none;
+  padding: 6px 8px 6px 2px;
+  margin-bottom: var(--e3);
+  color: var(--grafite);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--r-controle);
+}
+.voltar-pagina:hover { color: var(--tinta); background: var(--ritmo-suave); }
+@media (max-width: 1099px) {
+  .com-painel { grid-template-columns: minmax(0, 1fr); }
+  .painel { position: static; }
+}
+@media (max-width: 719px) {
+  .pagina { padding: var(--e5) var(--e4) var(--e6); }
+  .pagina-cabeca { margin-bottom: var(--e4); }
+  .pagina-cabeca h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }
+  .pagina-cabeca .sub { font-size: var(--t0); }
+}
+
+/* nenhuma linha de texto corrido passa de ~75 caracteres (64ch, medido com a largura do zero) */
+main p { max-width: 64ch; }
+/* um título ou rótulo com o "?" da dica ao lado */
+.com-dica { display: flex; align-items: center; gap: 6px; }

@@ -37,13 +37,48 @@ function marcarResposta(html: string): string {
 
 export interface Visual { escuro: boolean; animar: boolean; imagemMax: number }
 
+/** Tamanho natural das imagens de oclusão com coordenadas antigas, em pixels (por nome). */
+const tamanhos = new Map<string, { w: number; h: number }>();
+
+/** As imagens de oclusão deste HTML cujas máscaras estão em pixels e cujo tamanho ainda
+ *  não se conhece: o palco mede essas antes de desenhar (precisa da imagem carregada). */
+export function imagensAMedir(html: string): string[] {
+  if (!html.includes("image-occlusion-container")) return [];
+  const doc = new DOMParser().parseFromString(`<!DOCTYPE html><body>${html}</body>`, "text/html");
+  const cont = doc.getElementById("image-occlusion-container");
+  const nome = cont?.querySelector("img")?.getAttribute("src");
+  if (!cont || !nome || tamanhos.has(decodeURIComponent(nome))) return [];
+  const emPixels = [...cont.ownerDocument.querySelectorAll<HTMLElement>("[data-shape]")].some(emPixel);
+  return emPixels ? [decodeURIComponent(nome)] : [];
+}
+export async function medirImagens(nomes: string[]): Promise<void> {
+  await Promise.all(nomes.map((nome) => new Promise<void>((pronto) => {
+    const img = new Image();
+    img.onload = () => { tamanhos.set(nome, { w: img.naturalWidth, h: img.naturalHeight }); pronto(); };
+    img.onerror = () => pronto();
+    img.src = urlMidia(nome);
+  })));
+}
+
+/** Máscara gravada em pixels (Anki 23.10; desde a 23.12 o Anki grava frações da imagem). */
+function emPixel(d: HTMLElement): boolean {
+  const vals = ["left", "top", "width", "height", "rx", "ry"].map((k) => Number(d.getAttribute(`data-${k}`) ?? "0"));
+  const pts = (d.getAttribute("data-points") ?? "").trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  return [...vals, ...pts].some((v) => v > 1.0001);
+}
+
 /**
  * Oclusão de imagem do Anki sem script: o Anki desenha as máscaras num <canvas> com um
  * script (anki.imageOcclusion.setup), que não roda no iframe isolado. Aqui as máscaras
- * (divs .cloze/.cloze-inactive/.cloze-highlight com data-left, data-top, data-width e
- * data-height em frações da imagem) viram blocos posicionados por CSS sobre a imagem, com
- * as cores padrão do Anki. Retângulo, elipse e polígono; coordenadas antigas em pixels
- * (antes do Anki 23.10) não são desenhadas.
+ * (divs .cloze/.cloze-inactive/.cloze-highlight com os atributos data-* da forma) viram
+ * blocos posicionados por CSS sobre a imagem, com as cores padrão do Anki:
+ * - retângulo: left, top, width, height;
+ * - elipse: left, top e os raios rx, ry (as notas da 23.10 trazem também width e height);
+ * - polígono: os pontos, por clip-path;
+ * - o ângulo (em passos de 1/10000 de volta) gira a forma em torno do canto de cima à
+ *   esquerda, como no fabric.js do Anki (origem left/top);
+ * - coordenadas antigas em pixels viram frações pelo tamanho natural da imagem, medido
+ *   antes por medirImagens(); sem a medida, a máscara não é desenhada.
  */
 export function oclusaoEmCss(html: string): string {
   if (!html.includes("image-occlusion-container")) return html;
@@ -56,22 +91,33 @@ export function oclusaoEmCss(html: string): string {
   // o botão "Toggle Masks" do modelo depende de script; sem script ele não faz nada
   doc.querySelectorAll("button").forEach((e) => e.remove());
   cont.classList.add("ritfer-io");
+  const nomeImg = cont.querySelector("img")?.getAttribute("src");
+  const tam = nomeImg ? tamanhos.get(decodeURIComponent(nomeImg)) : undefined;
   for (const d of doc.querySelectorAll<HTMLElement>("[data-shape]")) {
     const tipo = d.classList.contains("cloze") ? "ativa" : d.classList.contains("cloze-highlight") ? "destaque" : "inativa";
     if (tipo === "inativa" && d.getAttribute("data-occludeinactive") !== "1") continue;
+    const pixel = emPixel(d);
+    if (pixel && !tam) continue;
+    const fx = pixel && tam ? 1 / tam.w : 1;
+    const fy = pixel && tam ? 1 / tam.h : 1;
     const n = (k: string) => Number(d.getAttribute(`data-${k}`) ?? "0");
     const m = doc.createElement("div");
     m.className = `ritfer-m ${tipo}`;
     const forma = d.getAttribute("data-shape");
+    const passos = n("angle") % 10000;
+    const giro = passos ? `;transform:rotate(${(passos / 10000) * 360}deg);transform-origin:0 0` : "";
+    const pct = (v: number) => `${+(v * 100).toFixed(4)}%`;
     if (forma === "polygon") {
       const pts = (d.getAttribute("data-points") ?? "").trim().split(/\s+/).map((p) => p.split(",").map(Number));
-      if (!pts.length || pts.some(([x, y]) => !(x <= 1 && y <= 1))) continue;
-      m.setAttribute("style", `inset:0;clip-path:polygon(${pts.map(([x, y]) => `${x * 100}% ${y * 100}%`).join(",")})`);
-    } else {
-      const [l, t, w, h] = ["left", "top", "width", "height"].map(n);
-      if ([l, t, w, h].some((v) => v > 1)) continue;
-      m.setAttribute("style", `left:${l * 100}%;top:${t * 100}%;width:${w * 100}%;height:${h * 100}%${forma === "ellipse" ? ";border-radius:50%" : ""}`);
-    }
+      if (!pts.length || pts.some((p) => p.length < 2 || p.some((v) => Number.isNaN(v)))) continue;
+      m.setAttribute("style", `inset:0;clip-path:polygon(${pts.map(([x, y]) => `${pct(x * fx)} ${pct(y * fy)}`).join(",")})`);
+    } else if (forma === "rect" || forma === "ellipse") {
+      const l = n("left") * fx, t = n("top") * fy;
+      const w = (forma === "ellipse" && !n("width") ? 2 * n("rx") : n("width")) * fx;
+      const h = (forma === "ellipse" && !n("height") ? 2 * n("ry") : n("height")) * fy;
+      if (!(w > 0 && h > 0)) continue;
+      m.setAttribute("style", `left:${pct(l)};top:${pct(t)};width:${pct(w)};height:${pct(h)}${forma === "ellipse" ? ";border-radius:50%" : ""}${giro}`);
+    } else continue; // texto: o Anki o desenha por cima, sem máscara
     cont.append(m);
   }
   const estilo = doc.createElement("style");

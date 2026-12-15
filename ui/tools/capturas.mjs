@@ -91,11 +91,11 @@ for (const f of formatos) {
       await espera(700);
       await pg.screenshot({ path: join(saida, `${f.nome}-${tema}-${nome}.png`) });
     };
-    await pg.goto(url + "#boas-vindas");
+    await pg.goto(url + "?bv#boas-vindas");
     await espera(900);
     await foto("01-boas-vindas");
 
-    await pg.goto(url);
+    await pg.goto(url + "#sem-guia");
     await pg.waitForSelector(".comecar");
     await espera(1200);
     await foto("02-hoje");
@@ -143,8 +143,8 @@ for (const f of formatos) {
     await espera(800);
     await foto("09-hoje-depois");
 
-    await pg.click("nav button:has-text('Dados')");
-    await pg.waitForSelector("h1:has-text('Dados')");
+    await pg.click("[data-tela=dados]:visible");
+    await pg.waitForSelector("h1:has-text('Ajustes')");
     await foto("10-dados");
     await pg.click("button:has-text('Criar backup agora')");
     await pg.waitForSelector(".aviso", { timeout: 20000 });
@@ -153,7 +153,7 @@ for (const f of formatos) {
     await foto("12-dados-confirmar-restaurar");
 
     // Baralhos: a árvore, a busca com a sintaxe do Anki e a edição a partir de um resultado
-    await pg.click("nav button:has-text('Baralhos')");
+    await pg.click("[data-tela=baralhos]:visible");
     await pg.waitForSelector("tbody .estudar");
     // abre os subbaralhos recolhidos, para a árvore aparecer inteira
     for (const b of await pg.$$("tbody .abrir[aria-expanded='false']")) await b.click();
@@ -203,7 +203,7 @@ if (!so || so === "a11y") {
     const medir = async (tela) => {
       for (const m of await pg.evaluate(medirContraste)) medidas.push({ tela, ...m });
     };
-    await pg.goto(url);
+    await pg.goto(url + "#sem-guia");
     await pg.waitForSelector(".comecar");
     await espera(1000);
     await foto("01-zoom200-hoje", true);
@@ -221,7 +221,7 @@ if (!so || so === "a11y") {
     const linhaMes = await pg.textContent(".calendario [aria-live]");
     await pg.evaluate(() => document.activeElement?.blur());
 
-    await pg.click("nav button:has-text('Baralhos')");
+    await pg.click("[data-tela=baralhos]:visible");
     await pg.waitForSelector("tbody .estudar");
     await medir("baralhos");
     await pg.fill("#campo-busca", "compass");
@@ -234,13 +234,54 @@ if (!so || so === "a11y") {
     await medir("editar");
     await pg.keyboard.press("Escape");
 
-    await pg.click("nav button:has-text('Dados')");
-    await pg.waitForSelector("h1:has-text('Dados')");
+    await pg.click("[data-tela=dados]:visible");
+    await pg.waitForSelector("h1:has-text('Ajustes')");
     await foto("05-zoom200-dados", true);
     await medir("dados");
 
+    // as outras áreas e janelas: Ler (biblioteca e leitor com uma palavra aberta), Relatórios,
+    // Escuta, o cartão com imagem, o Novo cartão, uma dica aberta e a visita guiada
+    await pg.click("[data-tela=ler]:visible");
+    await pg.waitForSelector("button.texto", { timeout: 20000 });
+    await medir("ler");
+    await pg.click("button.texto");
+    await pg.waitForSelector(".corpo button");
+    await pg.click(".corpo button.nova");
+    await espera(500);
+    await foto("05b-zoom200-leitor", true);
+    await medir("leitor");
+    await pg.click("[data-tela=relatorios]:visible");
+    await espera(2000);
+    await medir("relatorios");
+    await pg.click("[data-tela=baralhos]:visible");
+    await pg.waitForSelector("tbody .estudar");
+    await pg.click("button:has-text('Cartão com imagem')");
+    await espera(600);
+    await medir("oclusao");
+    await pg.click("[data-acao=novo]:visible");
+    await pg.waitForSelector("dialog.novo[open]");
+    await medir("novo-cartao");
+    await foto("05c-zoom200-novo-cartao");
+    await pg.keyboard.press("Escape");
+    await pg.click("[data-tela=inicio]:visible");
+    await pg.waitForSelector(".comecar");
+    await pg.focus(".plano .interroga");
+    await espera(400);
+    await medir("dica");
+    await foto("05d-zoom200-dica");
+    await pg.evaluate(() => document.activeElement?.blur());
+    await pg.click("button[title='Como funciona']:visible");
+    await pg.waitForSelector(".balao [role=dialog], div.balao");
+    await espera(500);
+    await medir("guia");
+    await foto("05e-zoom200-guia");
+    await pg.keyboard.press("Escape");
+    await pg.click("button:has-text('Ouvir as revisões')");
+    await espera(800);
+    await medir("escuta");
+
     // estudo: frente, verso e o que o leitor de tela ouve depois de revelar e de responder
-    await pg.click("nav button:has-text('Hoje')");
+    await pg.click("[data-tela=inicio]:visible");
     await pg.waitForSelector(".comecar");
     await pg.click(".comecar");
     await pg.waitForSelector(".palco iframe");

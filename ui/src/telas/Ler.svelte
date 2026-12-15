@@ -11,6 +11,8 @@
   import Semente from "../lib/idioma/Semente.svelte";
   import Producao from "../lib/idioma/Producao.svelte";
   import Ordenar from "../lib/idioma/Ordenar.svelte";
+  import Icone from "../lib/Icone.svelte";
+  import Dica from "../lib/Dica.svelte";
   import { CONHECIDOS, cobertura, conhecimento, lema, marcar, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
   import { dicionario, textos, tokens, type Texto, type Verbete } from "../lib/idioma/pacote";
 
@@ -51,6 +53,16 @@
   $effect(() => { void nivel; void fonte; void busca; pagina = 1; });
   const coberturaDe = (t: Texto) => coberturas.get(t.id) ?? null;
   const contagem = $derived(k?.contagem());
+  /** nenhum texto passa de 85% de cobertura: a tela começa pelo teste, que marca as palavras comuns já sabidas */
+  let avisoDispensado = $state((() => { try { return !!localStorage.getItem("ritfer:aviso-nivel"); } catch { return false; } })());
+  const nadaAlcancavel = $derived(!avisoDispensado && !!k && !k.semente && coberturas.size > 0 && Math.max(...coberturas.values()) < 90);
+  function dispensarAviso() {
+    avisoDispensado = true;
+    try { localStorage.setItem("ritfer:aviso-nivel", "1"); } catch { /* vale só agora */ }
+  }
+  /** as palavras mais comuns do inglês continuam tocáveis, mas sem o sublinhado de "nova":
+   *  sublinhar tudo é o mesmo que não sublinhar nada */
+  const COMUNS = new Set("a an the i you he she it we they me him her us them my your his its our their this that these those is are was were be been am do does did have has had will would can could shall should may might must to of in on at by for with from up down out over into about as and or but so if not no yes there here then than when where what who which how why all some any one two very too also just only even lot lots much many more most get got go went come came see saw say said make made take took know think want like look".split(" "));
 
   // ---------------------------------------------------------------- leitor
   let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null } | null>(null);
@@ -96,174 +108,240 @@
   function abrir(t: Texto) { vista = { nome: "leitor", texto: t }; escolhida = null; mostrarTraducao = false; scrollTo(0, 0); }
 </script>
 
-<div class="ler">
+<div class="pagina ler">
   {#if erro}
     <p class="erro" role="alert">{erro}</p>
   {:else if vista.nome === "biblioteca"}
-    <header class="topo">
+    <header class="pagina-cabeca">
       <div>
-        <h1>Ler</h1>
-        <p class="sub">Textos simples para ler, tocar nas palavras que você não conhece e transformá-las em cartões.</p>
-      </div>
-      <div class="acoes-topo">
-        <button onclick={() => (vista = { nome: "colar" })}>Colar um texto</button>
-        <button onclick={() => (vista = { nome: "producao" })}>Produção de verbos</button>
-        <button onclick={() => (vista = { nome: "ordenar" })}>Ordenar os novos</button>
-        <button class="discreto" onclick={() => (vista = { nome: "semente" })}>Teste de vocabulário</button>
+        <h1 tabindex="-1" class="com-dica">Ler em inglês <Dica rotulo="Como funciona a leitura" texto="Os textos vêm do mais fácil para o mais difícil para você. Toque numa palavra que não conhece para ver o significado; separe as que quer aprender e o app cria um cartão para cada uma." /></h1>
       </div>
     </header>
 
-    {#if contagem}
-      <p class="saber" aria-live="polite">
-        <strong>{(contagem.aprendida + contagem.sei).toLocaleString("pt-BR")}</strong> palavras aprendidas ou marcadas,
-        <strong>{contagem.estudando.toLocaleString("pt-BR")}</strong> em estudo e
-        <strong>{(contagem.vista + contagem.suposta).toLocaleString("pt-BR")}</strong> vistas nos seus cartões ou indicadas pelo teste.
-        {#if !k?.semente && contagem.aprendida + contagem.sei < 300}
-          <button class="link" onclick={() => (vista = { nome: "semente" })}>Faça o teste rápido</button> para o app saber de onde você parte.
+    <div class="com-painel">
+      <div class="coluna">
+        <div class="atalhos" role="group" aria-label="Outras ferramentas">
+          <button class="botao" onclick={() => (vista = { nome: "colar" })}>Colar texto</button>
+          <button class="botao" onclick={() => (vista = { nome: "producao" })}>Verbos</button>
+          <button class="botao" onclick={() => (vista = { nome: "ordenar" })}>Ordenar novos</button>
+          <button class="botao" onclick={() => (vista = { nome: "semente" })}>Teste</button>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtros">
+          <div class="chips" role="radiogroup" aria-label="Nível">
+            {#each ["todos", "A1", "A2", "B1", "B2+"] as n (n)}
+              <button role="radio" aria-checked={nivel === n} class:marcado={nivel === n} onclick={() => (nivel = n)}
+                title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2+" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}</button>
+            {/each}
+          </div>
+          <select bind:value={fonte} aria-label="Tipo de texto">
+            <option value="todas">Todos os tipos</option>
+            <option value="ritfer">Dia a dia</option>
+            <option value="historias">Histórias</option>
+            <option value="voa">Notícias simples</option>
+          </select>
+          <select bind:value={ordem} aria-label="Ordem">
+            <option value="facil">Mais fáceis</option>
+            <option value="nivel">Por nível</option>
+          </select>
+          <input type="search" bind:value={busca} placeholder="Buscar tema ou título" aria-label="Buscar por tema ou título" />
+        </div>
+        {#if nadaAlcancavel}
+          <div class="aviso-nivel" role="status">
+            <p><strong>Os textos ainda parecem difíceis porque o app conhece só parte do seu vocabulário.</strong>
+              O teste de 2 minutos marca as palavras comuns que você já sabe, e a lista se reorganiza.</p>
+            <button class="botao principal" onclick={() => (vista = { nome: "semente" })}>Fazer o teste</button>
+            <button class="botao" onclick={dispensarAviso}>Agora não</button>
+          </div>
         {/if}
-      </p>
-    {/if}
+        <p class="linha-estado com-dica">{filtrados.length.toLocaleString("pt-BR")} textos <Dica rotulo="O que a porcentagem mede" texto="A parte das palavras de cada texto (contando as repetições) que o app estima que você já sabe, pelos seus cartões, pelo teste de vocabulário e pelas palavras marcadas como já sei. É uma estimativa. Costuma-se citar 95% para ler com compreensão e 98% para ler com conforto; entre 90% e 95%, a leitura pede consultas." /></p>
 
-    <div class="filtros" role="group" aria-label="Filtros">
-      <div class="chips" role="radiogroup" aria-label="Nível">
-        {#each ["todos", "A1", "A2", "B1", "B2+"] as n (n)}
-          <button role="radio" aria-checked={nivel === n} class:marcado={nivel === n} onclick={() => (nivel = n)}>{n === "todos" ? "Todos" : n}</button>
-        {/each}
+        <ul class="grade">
+          {#each visiveis as t (t.id)}
+            {@const pct = coberturaDe(t)}
+            <li>
+              <button class="texto" onclick={() => abrir(t)}>
+                <span class="titulo">{t.titulo}</span>
+                <span class="meta">{t.nivel}, {t.num_palavras} palavras, {t.fonte === "Ritfer" ? t.tema : t.fonte.replace(/ \(.*\)$/, "")}</span>
+                {#if pct !== null}
+                  <span class="cob" title="Você conhece {pct.toLocaleString('pt-BR')}% das palavras deste texto">
+                    <span class="barra" style:--p="{pct}%"></span>{pct >= 98 ? "confortável, " : pct >= 95 ? "dá para ler, " : pct >= 90 ? "com consultas, " : ""}{pct.toLocaleString("pt-BR")}%
+                  </span>
+                {/if}
+              </button>
+            </li>
+          {/each}
+        </ul>
+        {#if visiveis.length < filtrados.length}
+          <button class="botao mais" onclick={() => pagina++}>Mostrar mais 24</button>
+        {/if}
       </div>
-      <select bind:value={fonte} aria-label="Fonte">
-        <option value="todas">Todas as fontes</option>
-        <option value="ritfer">Dia a dia (Ritfer)</option>
-        <option value="historias">Histórias</option>
-        <option value="voa">Notícias simples (VOA)</option>
-      </select>
-      <select bind:value={ordem} aria-label="Ordem">
-        <option value="facil">Mais fáceis para você</option>
-        <option value="nivel">Por nível</option>
-      </select>
-      <input type="search" bind:value={busca} placeholder="Tema ou título" aria-label="Buscar por tema ou título" />
-    </div>
-    <p class="linha-estado">{filtrados.length.toLocaleString("pt-BR")} textos</p>
 
-    <ul class="grade">
-      {#each visiveis as t (t.id)}
-        {@const pct = coberturaDe(t)}
-        <li>
-          <button class="texto" onclick={() => abrir(t)}>
-            <span class="titulo">{t.titulo}</span>
-            <span class="meta">{t.nivel} · {t.num_palavras} palavras · {t.fonte === "Ritfer" ? t.tema : t.fonte}</span>
-            {#if pct !== null}
-              <span class="cob" title="Quanto deste texto você já conhece">
-                <span class="barra" style:--p="{pct}%"></span>{pct.toLocaleString("pt-BR")}%
-              </span>
+      <aside class="painel" aria-label="Seu vocabulário e outras ferramentas">
+        {#if contagem}
+          <section class="bloco" aria-labelledby="t-voc">
+            <h2 id="t-voc">Seu vocabulário</h2>
+            <dl class="numeros">
+              <div><dt>{(contagem.aprendida + contagem.sei).toLocaleString("pt-BR")}</dt><dd>palavras que você já sabe (dos cartões firmes e das marcadas)</dd></div>
+              <div><dt>{contagem.estudando.toLocaleString("pt-BR")}</dt><dd>em estudo nos cartões</dd></div>
+              <div><dt>{(contagem.vista + contagem.suposta).toLocaleString("pt-BR")}</dt><dd>já vistas ou indicadas pelo teste</dd></div>
+            </dl>
+            {#if !k?.semente && contagem.aprendida + contagem.sei < 300 && !nadaAlcancavel}
+              <p>Um teste rápido estima o resto do seu vocabulário.</p>
+              <button class="botao" onclick={() => (vista = { nome: "semente" })}>Fazer o teste de 2 minutos</button>
             {/if}
-          </button>
-        </li>
-      {/each}
-    </ul>
-    {#if visiveis.length < filtrados.length}
-      <button class="mais" onclick={() => pagina++}>Mostrar mais</button>
-    {/if}
+          </section>
+        {/if}
+        <section class="bloco ferramentas-bloco" aria-labelledby="t-ferr">
+          <h2 id="t-ferr">Outras ferramentas</h2>
+          <ul class="ferramentas">
+            <li><button onclick={() => (vista = { nome: "colar" })}>Colar um texto seu</button></li>
+            <li><button onclick={() => (vista = { nome: "producao" })}>Treinar verbos (português → inglês)</button></li>
+            <li><button onclick={() => (vista = { nome: "ordenar" })}>Ordenar os cartões novos</button></li>
+            {#if k?.semente || (contagem && contagem.aprendida + contagem.sei >= 300)}
+              <li><button onclick={() => (vista = { nome: "semente" })}>Refazer o teste de vocabulário</button></li>
+            {/if}
+          </ul>
+        </section>
+      </aside>
+    </div>
 
   {:else if vista.nome === "colar"}
-    <button class="voltar" onclick={() => (vista = { nome: "biblioteca" })}>‹ Biblioteca</button>
-    <h1>Colar um texto</h1>
-    <p class="sub">Cole um texto em inglês (uma notícia, um e-mail, uma letra de música que você está ouvindo). O Ritfer mostra quanto dele você já conhece e quais palavras são novas. O texto não é guardado.</p>
-    <textarea bind:value={colado} rows="12" aria-label="Texto em inglês"></textarea>
-    {#if k && colado.trim()}
-      {@const c = cobertura(colado, k)}
-      <p class="saber">Você conhece cerca de <strong>{c.pct.toLocaleString("pt-BR")}%</strong> das {c.total} palavras deste texto. Palavras novas: {c.novasLista.slice(0, 12).join(", ")}{c.novasLista.length > 12 ? "…" : ""}</p>
-      <p class="nota">É a cobertura de palavras, não de compreensão: para ler com conforto, costuma-se citar 95% ou mais.</p>
-    {/if}
-    <button class="primario" onclick={lerColado} disabled={!colado.trim()}>Ler este texto</button>
+    <button class="voltar-pagina" onclick={() => (vista = { nome: "biblioteca" })}><Icone nome="voltar" tamanho={18} /> Biblioteca</button>
+    <header class="pagina-cabeca">
+      <div>
+        <h1 tabindex="-1">Colar um texto</h1>
+        <p class="sub">Em inglês. O texto não é guardado.</p>
+      </div>
+    </header>
+    <div class="com-painel">
+      <div class="coluna">
+        <textarea bind:value={colado} rows="14" aria-label="Texto em inglês" placeholder="Cole aqui (Ctrl+V)"></textarea>
+        <div><button class="botao principal" onclick={lerColado} disabled={!colado.trim()}>Ler este texto</button></div>
+      </div>
+      <aside class="painel">
+        <section class="bloco" aria-live="polite">
+          <h2 class="com-dica">Quanto você conhece <Dica rotulo="O que a porcentagem mede" texto="É a cobertura de palavras, não de compreensão. Para ler com conforto, costuma-se citar 95% ou mais." /></h2>
+          {#if k && colado.trim()}
+            {@const c = cobertura(colado, k)}
+            <p class="grande"><strong>{c.pct.toLocaleString("pt-BR")}%</strong> das {c.total} palavras</p>
+            {#if c.novasLista.length}<p>Novas: {c.novasLista.slice(0, 12).join(", ")}{c.novasLista.length > 12 ? "…" : ""}</p>{/if}
+          {:else}
+            <p>Aparece aqui assim que você colar.</p>
+          {/if}
+        </section>
+      </aside>
+    </div>
 
   {:else if vista.nome === "leitor"}
     {@const t = vista.texto}
     {@const c = k ? cobertura(t.texto_en, k) : null}
-    <button class="voltar" onclick={() => (vista = { nome: "biblioteca" })}>‹ Biblioteca</button>
-    <article class="leitor">
-      <header>
-        <h1>{t.titulo}</h1>
-        <p class="meta">
-          {#if t.nivel !== "?"}{t.nivel} · {/if}{t.num_palavras} palavras
-          {#if c} · você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}
-        </p>
-        <p class="legenda" aria-hidden="true"><span class="nova">nova</span> <span class="estudando">em estudo</span> <span>conhecida</span></p>
-      </header>
-      {#if t.audio_mp3}
-        <audio controls preload="none" src={t.audio_mp3}><track kind="captions" /></audio>
-      {/if}
-      <div class="corpo" lang="en">
-        {#each paragrafos(t.texto_en) as p, i (i)}
-          <p>
-            {#each tokens(p) as tk, j (j)}
-              {#if tk.palavra && k}
-                {@const e = k.estado(tk.t)}
-                {@const l = lema(tk.t)}
-                <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando"} class:separada={separadas.includes(l)}
-                  class:atual={escolhida?.lema === l} onclick={() => tocarPalavra(tk.t)} aria-label="{tk.t}: {ROTULO[e]}">{tk.t}</button>
-              {:else}{tk.t}{/if}
-            {/each}
+    <button class="voltar-pagina" onclick={() => (vista = { nome: "biblioteca" })}><Icone nome="voltar" tamanho={18} /> Biblioteca</button>
+    <div class="com-painel leitor-grade">
+      <article class="leitor">
+        <header>
+          <h1 tabindex="-1">{t.titulo}</h1>
+          <p class="meta">
+            {t.nivel !== "?" ? `${t.nivel}, ` : ""}{t.num_palavras} palavras{#if c}; você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}
           </p>
-        {/each}
-      </div>
-      {#if t.texto_pt}
-        <button class="discreto" onclick={() => (mostrarTraducao = !mostrarTraducao)} aria-expanded={mostrarTraducao}>
-          {mostrarTraducao ? "Esconder a tradução" : "Ver a tradução"}
-        </button>
-        {#if mostrarTraducao}
-          <div class="traducao" lang="pt-BR">{#each paragrafos(t.texto_pt) as p, i (i)}<p>{p}</p>{/each}</div>
+        </header>
+        {#if t.audio_mp3}
+          <audio controls preload="none" src={t.audio_mp3}><track kind="captions" /></audio>
         {/if}
-      {/if}
-      {#if t.creditos.length || t.licenca}
-        <p class="creditos">
-          {t.fonte}{t.creditos.length && t.fonte !== "Ritfer" ? ` — ${t.creditos.join("; ")}` : ""}. {t.licenca}.
-          {#if t.url}<a href={t.url} target="_blank" rel="noopener noreferrer">Original</a>{/if}
-        </p>
-      {/if}
-    </article>
-
-    {#if escolhida}
-      {@const e = k?.estado(escolhida.w) ?? "nova"}
-      <aside class="painel" aria-label="Palavra {escolhida.lema}">
-        <div class="cab">
-          <strong lang="en">{escolhida.lema}</strong>
-          {#if escolhida.verbete?.ipa}<span class="ipa">{escolhida.verbete.ipa}</span>{/if}
-          <button class="discreto" onclick={() => ouvir(escolhida!.lema)}>Ouvir</button>
-          <button class="fechar" onclick={() => (escolhida = null)} aria-label="Fechar">×</button>
+        <div class="corpo" lang="en">
+          {#each paragrafos(t.texto_en) as p, i (i)}
+            <p>
+              {#each tokens(p) as tk, j (j)}
+                {#if tk.palavra && k}
+                  {@const e = k.estado(tk.t)}
+                  {@const l = lema(tk.t)}
+                  <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando" && !COMUNS.has(tk.t.toLowerCase())} class:separada={separadas.includes(l)}
+                    class:atual={escolhida?.lema === l} onclick={() => tocarPalavra(tk.t)} aria-label="{tk.t}: {ROTULO[e]}">{tk.t}</button>
+                {:else}{tk.t}{/if}
+              {/each}
+            </p>
+          {/each}
         </div>
-        <p class="estado-palavra">{ROTULO[e]}{k?.alvos.get(escolhida.lema) ? ` (${k.alvos.get(escolhida.lema)} cartão${k.alvos.get(escolhida.lema)! > 1 ? "ões" : ""})` : ""}.</p>
-        {#if escolhida.verbete}
-          <ul class="sentidos">
-            {#each escolhida.verbete.sentidos.slice(0, 3) as s, i (i)}
-              <li>
-                <span class="classe">{s.classe}</span>
-                {#if s.pt.length}<strong>{s.pt.slice(0, 4).join(" / ")}</strong>{/if}
-                <span class="def" lang="en">{s.defs[0]}</span>
-              </li>
-            {/each}
-          </ul>
-        {:else}
-          <p class="nota">Esta palavra não está no dicionário do app.</p>
-        {/if}
-        <div class="acoes-painel">
-          <button class="primario" class:marcado={separadas.includes(escolhida.lema)} onclick={() => separar(escolhida!.lema)}>
-            {separadas.includes(escolhida.lema) ? "Separada para cartão ✓" : "Criar cartão"}
+        {#if t.texto_pt}
+          <button class="botao" onclick={() => (mostrarTraducao = !mostrarTraducao)} aria-expanded={mostrarTraducao}>
+            {mostrarTraducao ? "Esconder a tradução" : "Ver a tradução"}
           </button>
-          {#if e === "sei"}
-            <button onclick={() => jaSei(escolhida!.lema, false)}>Desfazer o "já sei"</button>
-          {:else if !CONHECIDOS.includes(e)}
-            <button onclick={() => jaSei(escolhida!.lema, true)}>Já sei</button>
+          {#if mostrarTraducao}
+            <div class="traducao" lang="pt-BR">{#each paragrafos(t.texto_pt) as p, i (i)}<p>{p}</p>{/each}</div>
           {/if}
-        </div>
-      </aside>
-    {/if}
+        {/if}
+        {#if t.creditos.length || t.licenca}
+          <p class="creditos">
+            {t.fonte}{t.creditos.length && t.fonte !== "Ritfer" ? `: ${t.creditos.join("; ")}` : ""}. {t.licenca}.
+            {#if t.url}<a href={t.url} target="_blank" rel="noopener noreferrer">Original</a>{/if}
+          </p>
+        {/if}
+      </article>
 
-    {#if separadas.length}
-      <div class="barra-fabrica" role="region" aria-label="Palavras separadas">
-        <span><strong>{separadas.length}</strong> palavra{separadas.length > 1 ? "s" : ""}: {separadas.join(", ")}</span>
-        <button class="primario" onclick={() => (vista = { nome: "fabrica", alvos: [...separadas] })}>Criar os cartões</button>
-      </div>
-    {/if}
+      <aside class="painel" aria-label="Palavras">
+        {#if escolhida}
+          {@const e = k?.estado(escolhida.w) ?? "nova"}
+          <section class="bloco palavra-painel" aria-label="Palavra {escolhida.lema}">
+            <div class="cab">
+              <strong lang="en">{escolhida.lema}</strong>
+              {#if escolhida.verbete?.ipa}<span class="ipa">{escolhida.verbete.ipa}</span>{/if}
+              <button class="botao pequeno" onclick={() => ouvir(escolhida!.lema)}><Icone nome="ouvir" tamanho={16} /> Ouvir</button>
+              <button class="fechar" onclick={() => (escolhida = null)} aria-label="Fechar"><Icone nome="fechar" tamanho={18} /></button>
+            </div>
+            <p class="estado-palavra">{ROTULO[e]}{k?.alvos.get(escolhida.lema) ? ` (${k.alvos.get(escolhida.lema)} cartão${k.alvos.get(escolhida.lema)! > 1 ? "ões" : ""})` : ""}.</p>
+            {#if escolhida.verbete}
+              {@const sentidos = escolhida.verbete.sentidos}
+              <div class="sentido">
+                {#if sentidos[0].pt.length}<strong>{sentidos[0].pt.slice(0, 4).join(" / ")}</strong>{/if}
+                <span class="def" lang="en">{sentidos[0].defs[0]}</span>
+              </div>
+              {#if sentidos.length > 1}
+                <details class="outros-sentidos">
+                  <summary>Outros sentidos ({sentidos.length - 1})</summary>
+                  <ul class="sentidos">
+                    {#each sentidos.slice(1, 4) as s, i (i)}
+                      <li>
+                        <span class="classe">{s.classe}</span>
+                        {#if s.pt.length}<strong>{s.pt.slice(0, 4).join(" / ")}</strong>{/if}
+                        <span class="def" lang="en">{s.defs[0]}</span>
+                      </li>
+                    {/each}
+                  </ul>
+                </details>
+              {/if}
+            {:else}
+              <p>Esta palavra não está no dicionário do app.</p>
+            {/if}
+            <div class="acoes-painel">
+              <button class="botao principal" class:marcada={separadas.includes(escolhida.lema)} onclick={() => separar(escolhida!.lema)}>
+                {separadas.includes(escolhida.lema) ? "Na lista de cartões ✓" : "Adicionar aos cartões"}
+              </button>
+              {#if e === "sei"}
+                <button class="botao" onclick={() => jaSei(escolhida!.lema, false)}>Desfazer o "já sei"</button>
+              {:else if !CONHECIDOS.includes(e)}
+                <button class="botao" onclick={() => jaSei(escolhida!.lema, true)} title="Some do destaque de palavras novas">Já sei</button>
+              {/if}
+            </div>
+          </section>
+        {:else}
+          <section class="bloco como-ler">
+            <h2>Como ler</h2>
+            <p>Toque numa palavra para ver o que ela quer dizer.</p>
+            <p class="legenda" aria-hidden="true"><span class="nova">sublinhada: nova</span> <span class="estudando">fundo: em estudo</span> <span>sem marca: conhecida</span></p>
+          </section>
+        {/if}
+        <section class="bloco separadas" class:com-itens={separadas.length > 0} class:sob-palavra={!!escolhida} aria-label="Palavras separadas">
+          <h2>Para virar cartão</h2>
+          {#if separadas.length}
+            <p class="lista-separadas" lang="en">{separadas.join(", ")}</p>
+            <button class="botao principal" onclick={() => (vista = { nome: "fabrica", alvos: [...separadas] })}>
+              Criar {separadas.length === 1 ? "o cartão" : `os ${separadas.length} cartões`}
+            </button>
+          {:else}
+            <p>Toque numa palavra e escolha "Adicionar aos cartões".</p>
+          {/if}
+        </section>
+      </aside>
+    </div>
 
   {:else if vista.nome === "fabrica" && k}
     <Fabrica alvos={vista.alvos} conhecimento={k}
@@ -282,91 +360,120 @@
 </div>
 
 <style>
-  .ler { max-width: 920px; margin: 0 auto; padding: var(--e5) var(--e4) 120px; }
-  h1 { font-size: var(--t5); margin: 0 0 var(--e1); line-height: 1.05; }
-  .sub { color: var(--grafite); margin: 0; max-width: 60ch; }
-  .topo { display: flex; justify-content: space-between; gap: var(--e4); align-items: flex-end; flex-wrap: wrap; margin-bottom: var(--e4); }
-  .acoes-topo { display: flex; gap: var(--e2); flex-wrap: wrap; }
   button { font: inherit; }
-  .acoes-topo button, .voltar, .discreto, .acoes-painel button, .mais {
-    border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta);
-    padding: 8px 14px; border-radius: var(--r-controle); cursor: pointer;
-  }
-  .discreto { background: transparent; }
-  .voltar { margin-bottom: var(--e3); }
-  .primario { background: var(--marca) !important; color: var(--marca-tinta) !important; border-color: var(--marca) !important; font-weight: 600; padding: 10px 16px; border-radius: var(--r-controle); border: 1px solid; cursor: pointer; }
-  .primario:disabled { opacity: 0.5; cursor: default; }
-  .link { background: none; border: 0; color: var(--marca); text-decoration: underline; cursor: pointer; padding: 0; }
-  .saber { color: var(--grafite); margin: 0 0 var(--e4); }
-  .saber strong { color: var(--tinta); }
+  .coluna { display: grid; gap: var(--e3); align-content: start; min-width: 0; }
+  .erro { color: var(--nota-1-texto, var(--tinta)); }
   .filtros { display: flex; gap: var(--e2); flex-wrap: wrap; align-items: center; }
   .chips { display: flex; gap: 4px; }
-  .chips button { border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .chips button { border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 600; }
   .chips button.marcado { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
   select, input[type="search"], textarea {
-    font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha);
+    font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha-forte);
     border-radius: var(--r-controle); padding: 8px 10px;
   }
   input[type="search"] { flex: 1; min-width: 160px; }
-  textarea { width: 100%; box-sizing: border-box; margin: var(--e3) 0; line-height: 1.5; }
-  .linha-estado { color: var(--grafite); font-size: var(--t-1); margin: var(--e2) 0; }
-  .grade { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--e2); }
+  input::placeholder, textarea::placeholder { color: var(--grafite); }
+  textarea { width: 100%; line-height: 1.55; font-size: max(1rem, var(--t0)); resize: vertical; }
+  .linha-estado { color: var(--grafite); font-size: var(--t-1); margin: 0; }
+  .grade { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--e2); }
   .texto {
-    width: 100%; height: 100%; text-align: left; display: grid; gap: 6px; padding: var(--e3);
+    width: 100%; height: 100%; text-align: left; display: grid; gap: 4px; padding: 10px var(--e3) var(--e3); align-content: start;
     border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); cursor: pointer;
   }
   .texto:hover { border-color: var(--marca); }
   .titulo { font-weight: 650; }
   .meta { color: var(--grafite); font-size: var(--t-1); }
-  .cob { display: flex; align-items: center; gap: 8px; font-size: var(--t-1); color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .cob { display: flex; align-items: center; gap: 8px; font-size: var(--t-1); color: var(--grafite); margin-top: 2px; }
   .cob .barra { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--marca) var(--p), var(--superficie-2) var(--p)); }
-  .mais { display: block; margin: var(--e4) auto 0; }
-  .nota { color: var(--grafite); font-size: var(--t-1); }
-  .erro { color: var(--nota-1-texto, var(--tinta)); }
+  .mais { justify-self: center; }
+  .aviso-nivel { display: flex; align-items: center; gap: var(--e4); padding: var(--e3) var(--e4); border-radius: var(--r-controle); background: var(--superficie); box-shadow: inset 3px 0 0 var(--marca), inset 0 0 0 1px var(--linha); }
+  .aviso-nivel p { margin: 0; color: var(--grafite); flex: 1; }
+  .aviso-nivel strong { color: var(--tinta); display: block; }
+  /* no celular, os quatro atalhos quebram em duas linhas: nenhum fica cortado na borda */
+  .atalhos { display: none; flex-wrap: wrap; gap: var(--e2); }
+  .atalhos .botao { white-space: nowrap; padding: 8px 12px; }
+  @media (max-width: 1099px) {
+    .atalhos { display: flex; }
+    .ferramentas-bloco { display: none; }
+  }
 
-  .leitor header { margin-bottom: var(--e3); }
-  .legenda { display: flex; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); margin: var(--e2) 0 0; }
-  .legenda .nova { text-decoration: underline 2px dotted var(--marca); text-underline-offset: 4px; }
-  .legenda .estudando { background: var(--marca-suave); padding: 0 4px; border-radius: 3px; }
-  audio { width: 100%; margin-bottom: var(--e3); }
-  .corpo { font-size: 1.18rem; line-height: 1.85; max-width: 68ch; }
+  .numeros { margin: 0 0 var(--e2); display: grid; gap: 6px; }
+  .numeros div { display: grid; grid-template-columns: 4.2em 1fr; align-items: baseline; gap: var(--e2); }
+  .numeros dt { font-size: var(--t2); font-weight: 720; font-stretch: var(--largura-titulo); text-align: right; line-height: 1; }
+  .numeros dd { margin: 0; color: var(--grafite); font-size: var(--t-1); }
+  .ferramentas { list-style: none; margin: 0 calc(var(--e3) * -1); padding: 0; display: grid; }
+  .ferramentas li { display: flex; align-items: center; gap: 2px; padding-right: var(--e2); }
+  .ferramentas button {
+    flex: 1; display: block; text-align: left; border: 0; background: none; color: var(--tinta); font-weight: 620;
+    padding: var(--e2) var(--e3); border-radius: var(--r-controle); cursor: pointer;
+  }
+  .ferramentas button:hover { background: var(--ritmo-suave); }
+  .ferramentas li + li { border-top: 1px solid var(--linha); }
+  .grande { color: var(--tinta) !important; font-size: var(--t0) !important; }
+  .grande strong { font-size: var(--t3); font-stretch: var(--largura-titulo); }
+
+  /* leitor: o texto numa coluna de leitura; ao lado, a palavra tocada e as separadas */
+  .leitor { min-width: 0; }
+  .leitor header { margin-bottom: var(--e4); }
+  .leitor h1 { margin: 0; font-size: var(--t4); line-height: 1.05; letter-spacing: -0.01em; }
+  .leitor .meta { margin: var(--e2) 0 0; font-size: var(--t0); }
+  .leitor .meta strong { color: var(--tinta); }
+  audio { width: 100%; max-width: 68ch; margin-bottom: var(--e3); }
+  .corpo { font-size: 1.22rem; line-height: 1.85; max-width: 64ch; }
   .corpo p { margin: 0 0 1em; }
   .palavra {
     font: inherit; color: inherit; background: none; border: 0; padding: 0 1px; margin: 0; cursor: pointer; border-radius: 3px;
   }
-  .palavra.nova { text-decoration: underline 2px dotted var(--marca); text-underline-offset: 5px; }
+  .palavra.nova { text-decoration: underline 2px dotted var(--ritmo); text-underline-offset: 5px; }
   .palavra.estudando { background: var(--marca-suave); }
   .palavra.separada { background: var(--marca); color: var(--marca-tinta); text-decoration: none; }
   .palavra.atual { outline: 2px solid var(--foco); outline-offset: 1px; }
   .palavra:hover { background: var(--superficie-2); }
-  .traducao { color: var(--grafite); max-width: 68ch; margin-top: var(--e3); border-left: 3px solid var(--linha); padding-left: var(--e3); }
-  .creditos { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e5); }
-  .creditos a { color: var(--marca); }
+  .traducao { color: var(--grafite); max-width: 64ch; margin-top: var(--e3); border-left: 3px solid var(--linha); padding-left: var(--e3); }
+  .creditos { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e5); max-width: 60ch; }
+  .creditos a { color: var(--ritmo); }
+  .legenda { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e3); }
+  .legenda .nova { text-decoration: underline 2px dotted var(--ritmo); text-underline-offset: 4px; }
+  .legenda .estudando { background: var(--marca-suave); padding: 0 4px; border-radius: 3px; color: var(--tinta); }
 
-  .painel {
-    position: fixed; right: var(--e4); bottom: var(--e4); width: min(380px, calc(100vw - 2 * var(--e4)));
-    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-cartao, 14px); padding: var(--e4);
-    box-shadow: 0 12px 40px rgb(0 0 0 / 0.25); z-index: 20; max-height: 70vh; overflow: auto;
-  }
-  .painel .cab { display: flex; align-items: baseline; gap: var(--e2); }
-  .painel .cab strong { font-size: var(--t2); }
-  .painel .ipa { color: var(--grafite); }
-  .painel .fechar { margin-left: auto; background: none; border: 0; color: var(--grafite); font-size: 1.4rem; cursor: pointer; }
-  .estado-palavra { color: var(--grafite); font-size: var(--t-1); margin: var(--e1) 0 var(--e2); }
-  .sentidos { list-style: none; padding: 0; margin: 0 0 var(--e3); display: grid; gap: var(--e2); }
+  .palavra-painel .cab { display: flex; align-items: center; gap: var(--e2); flex-wrap: wrap; }
+  .palavra-painel .cab strong { font-size: var(--t3); font-stretch: var(--largura-titulo); line-height: 1; }
+  .ipa { color: var(--grafite); }
+  .pequeno { padding: 5px 10px; font-size: var(--t-1); }
+  .fechar { margin-left: auto; background: none; border: 0; color: var(--grafite); cursor: pointer; padding: 6px; border-radius: var(--r-controle); display: grid; }
+  .fechar:hover { color: var(--tinta); background: var(--superficie-2); }
+  .estado-palavra { color: var(--grafite); font-size: var(--t-1); margin: 0; }
+  .sentidos { list-style: none; padding: 0; margin: var(--e2) 0 0; display: grid; gap: var(--e2); }
+  .sentido { display: grid; gap: 2px; }
+  .sentido strong { font-size: var(--t1); }
+  .outros-sentidos summary { cursor: pointer; font-size: var(--t-1); color: var(--grafite); font-weight: 600; }
   .sentidos li { display: grid; gap: 2px; }
   .classe { font-size: var(--t-1); color: var(--grafite); }
   .def { color: var(--grafite); font-size: var(--t-1); }
   .acoes-painel { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .acoes-painel .marcado { filter: saturate(0.6); }
-  .barra-fabrica {
-    position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--e4); z-index: 15;
-    display: flex; gap: var(--e3); align-items: center; background: var(--tinta); color: var(--papel);
-    padding: 10px 10px 10px 18px; border-radius: 999px; max-width: calc(100vw - 2 * var(--e4));
+  .acoes-painel .marcada { filter: saturate(0.6); }
+  .lista-separadas { color: var(--tinta) !important; font-size: var(--t0) !important; }
+
+  /* abaixo de 1100 px o painel desce; a palavra tocada vira uma folha presa embaixo da tela */
+  @media (max-width: 1099px) {
+    .palavra-painel {
+      position: fixed; right: var(--e4); bottom: var(--e4); width: min(400px, calc(100vw - 2 * var(--e4)));
+      z-index: 20; max-height: 70vh; overflow: auto; box-shadow: 0 12px 40px rgb(0 0 0 / 0.3), 0 0 0 1px var(--linha);
+    }
+    .como-ler { display: none; }
+    /* com palavras separadas, o botão de criar fica preso embaixo, à vista */
+    .separadas { display: none; }
+    .separadas.com-itens { display: flex; align-items: center; gap: var(--e3); position: fixed; left: var(--e4); right: var(--e4); bottom: var(--e4); z-index: 15; box-shadow: 0 10px 30px rgb(0 0 0 / 0.3), 0 0 0 1px var(--linha-forte); padding: var(--e3) var(--e3) var(--e3) var(--e4); }
+    .separadas.com-itens h2 { display: none; }
+    .separadas.com-itens .lista-separadas { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .separadas.sob-palavra { display: none; }
   }
-  .barra-fabrica span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  @media (max-width: 700px) {
-    .painel { right: 0; left: 0; bottom: 0; width: auto; border-radius: 14px 14px 0 0; }
-    .barra-fabrica { bottom: 76px; }
+  @media (max-width: 719px) {
+    .filtros select { flex: 1 1 40%; min-width: 0; min-height: 44px; }
+    .filtros input[type="search"], .chips button { min-height: 44px; }
+    .filtros input[type="search"] { flex-basis: 100%; }
+    .palavra-painel { right: 0; left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; border-radius: 14px 14px 0 0; }
+    .separadas.com-itens { left: var(--e2); right: var(--e2); bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .grade { grid-template-columns: 1fr; }
   }
 </style>

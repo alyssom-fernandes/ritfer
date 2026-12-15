@@ -8,6 +8,7 @@
   import { Tween } from "svelte/motion";
   import { cubicOut } from "svelte/easing";
   import type { Plano, Resumo } from "./nucleo";
+  import Dica from "./Dica.svelte";
 
   let {
     resumo,
@@ -46,6 +47,8 @@
   });
 
   const falta = $derived(Math.max(0, calculo.cota - feitasHoje));
+  let ajustando = $state(false);
+  const numero = (n: number) => new Intl.NumberFormat("pt-BR").format(n);
   const cotaAnimada = new Tween(0, { duration: 420, easing: cubicOut });
   $effect(() => { cotaAnimada.target = calculo.cota; });
 
@@ -55,56 +58,57 @@
 </script>
 
 <section class="plano" aria-labelledby="titulo-plano">
-  <h2 id="titulo-plano">Retomar o ritmo</h2>
-
-  <div class="modos" role="tablist" aria-label="Como planejar">
-    <button role="tab" aria-selected={plano.modo === "prazo"} onclick={() => escolher("prazo", plano.dias)}>Por prazo</button>
-    <button role="tab" aria-selected={plano.modo === "tempo"} onclick={() => escolher("tempo", plano.minutos)}>Por tempo diário</button>
-    <span class="indicador" class:direita={plano.modo === "tempo"}></span>
-  </div>
-
-  <div class="opcoes" role="radiogroup" aria-label={plano.modo === "prazo" ? "Terminar em" : "Minutos por dia"}>
-    {#each plano.modo === "prazo" ? PRAZOS : TEMPOS as valor (valor)}
-      {@const ativo = plano.modo === "prazo" ? plano.dias === valor : plano.minutos === valor}
-      <button role="radio" aria-checked={ativo} class:ativo onclick={() => escolher(plano.modo, valor)}>
-        {valor}<small>{plano.modo === "prazo" ? "dias" : "min"}</small>
-      </button>
-    {/each}
-  </div>
+  <h2 id="titulo-plano">Sessão de hoje <Dica rotulo="Como a sessão é montada" texto="Os cartões que você tem mais chance de esquecer vêm primeiro. Para isso o app monta o baralho Recuperação, que se desfaz sozinho quando o atraso acaba. A contagem é do dia: as revisões que você já fez hoje entram nela." /></h2>
 
   <p class="cota">
     <span class="numero">{Math.round(cotaAnimada.current)}</span>
-    <span class="unidade">revisões por dia</span>
-  </p>
-  <p class="detalhe">
-    <span class="resultado">
-      {#if plano.modo === "prazo"}Cerca de {calculo.minutos} min por dia.{:else}Em {calculo.dias} {calculo.dias === 1 ? "dia" : "dias"}.{/if}
-      Termina por volta de {termino}.
-    </span>
-    <span class="premissa">
-      {calculo.v} revisões{#if feitasHoje}{" "}(com as {feitasHoje} de hoje){/if} a {ritmo} s por resposta, fazendo a cota de cada dia.
-    </span>
+    <span class="unidade">{calculo.cota === 1 ? "revisão" : "revisões"}<br />cerca de {calculo.minutos} min</span>
   </p>
 
   {#if feitasHoje > 0}
     <div class="feito" aria-label="Hoje: {feitasHoje} de {calculo.cota}">
       <span class="trilho"><span class="cheio" style:width="{Math.min(100, (feitasHoje / Math.max(1, calculo.cota)) * 100)}%"></span></span>
       <span>
-        {#if feitasHoje >= calculo.cota}<strong>{feitasHoje}</strong> de {calculo.cota} hoje, cota feita{:else}<strong>{feitasHoje}</strong> de {calculo.cota} hoje{/if}
+        {#if feitasHoje >= calculo.cota}<strong>{feitasHoje}</strong> de {calculo.cota} feitas, cota cumprida{:else}<strong>{feitasHoje}</strong> de {calculo.cota} feitas{/if}
       </span>
     </div>
   {/if}
 
   <button class="comecar" onclick={() => oncomecar(falta > 0 ? falta : calculo.cota)}>
     <span>
-      {#if feitasHoje === 0}Começar a sessão de hoje{:else if falta > 0}Continuar: faltam {falta}{:else}Estudar mais um pouco{/if}
+      {#if feitasHoje === 0}Estudar agora{:else if falta > 0}Continuar: faltam {falta}{:else}Estudar mais um pouco{/if}
     </span>
     <kbd>Enter</kbd>
   </button>
   {#if aviso}<p class="aviso-plano" role="status">{aviso}</p>{/if}
-  <p class="nota-baralho">
-    Monta o baralho filtrado Recuperação, com o que você tem mais chance de esquecer primeiro.
-  </p>
+
+
+  <!-- o ritmo para pôr o atraso em dia: uma linha com o prazo e "Ajustar"; as escolhas só abrem a pedido,
+       para não disputar com o botão de estudar. Sem atraso maior que a sessão do dia, nem aparece. -->
+  {#if resumo.vencidos > calculo.cota}
+    <div class="ajuste">
+      <p class="resumo-ritmo">
+        <span>{numero(resumo.vencidos)} revisões atrasadas: em dia por volta de <strong>{termino}</strong>.</span>
+        <button class="ajustar" onclick={() => (ajustando = !ajustando)} aria-expanded={ajustando}>{ajustando ? "Fechar" : "Ajustar"}</button>
+      </p>
+      {#if ajustando}
+        <div class="modos" role="tablist" aria-label="Como dividir">
+          <button role="tab" aria-selected={plano.modo === "prazo"} onclick={() => escolher("prazo", plano.dias)}>Terminar em</button>
+          <button role="tab" aria-selected={plano.modo === "tempo"} onclick={() => escolher("tempo", plano.minutos)}>Estudar por dia</button>
+          <span class="indicador" class:direita={plano.modo === "tempo"}></span>
+        </div>
+        <div class="opcoes" role="radiogroup" aria-label={plano.modo === "prazo" ? "Terminar em" : "Minutos por dia"}>
+          {#each plano.modo === "prazo" ? PRAZOS : TEMPOS as valor (valor)}
+            {@const ativo = plano.modo === "prazo" ? plano.dias === valor : plano.minutos === valor}
+            <button role="radio" aria-checked={ativo} class:ativo onclick={() => escolher(plano.modo, valor)}>
+              {valor}<small>{plano.modo === "prazo" ? "dias" : "min"}</small>
+            </button>
+          {/each}
+        </div>
+        <p class="premissa">Conta feita com o seu tempo médio por resposta: {ritmo} s.</p>
+      {/if}
+    </div>
+  {/if}
 </section>
 
 <style>
@@ -114,15 +118,27 @@
     padding: var(--e5);
     box-shadow: var(--sombra-palco);
     display: grid;
-    gap: var(--e4);
+    gap: var(--e3);
     align-content: start;
   }
   h2 {
     margin: 0;
     font-size: var(--t1);
-    font-weight: 640;
+    font-weight: 680;
     font-stretch: var(--largura-titulo);
     letter-spacing: -0.01em;
+  }
+  .resumo-ritmo { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); }
+  .resumo-ritmo strong { color: var(--tinta); font-weight: 650; }
+  .ajustar { flex: none; border: 0; background: none; padding: 4px 2px; font: inherit; font-weight: 650; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--linha-forte); text-underline-offset: 3px; cursor: pointer; }
+  .ajustar:hover { text-decoration-color: var(--tinta); }
+  .premissa { margin: 0; color: var(--grafite); font-size: var(--t-1); }
+  .ajuste {
+    display: grid;
+    gap: var(--e3);
+    margin-top: var(--e2);
+    padding-top: var(--e4);
+    border-top: 1px solid var(--linha);
   }
   .modos {
     position: relative;
@@ -135,7 +151,7 @@
     z-index: 1;
     border: 0;
     background: none;
-    padding: 8px 4px 10px;
+    padding: 6px 4px 8px;
     border-radius: 0;
     font-weight: 560;
     color: var(--grafite);
@@ -163,7 +179,7 @@
     border: 1px solid var(--linha);
     background: none;
     border-radius: var(--r-controle);
-    padding: 10px 0 8px;
+    padding: 6px 0 5px;
     font-size: var(--t1);
     font-weight: 600;
     font-stretch: var(--largura-titulo);
@@ -178,7 +194,7 @@
   .opcoes button:active { transform: scale(0.97); }
   .opcoes button.ativo { border-color: var(--tinta); background: var(--superficie-2); box-shadow: inset 0 0 0 1px var(--tinta); }
   .opcoes button.ativo small { color: var(--tinta); }
-  .cota { margin: var(--e2) 0 0; display: flex; align-items: baseline; gap: var(--e3); flex-wrap: wrap; }
+  .cota { margin: 0; display: flex; align-items: center; gap: var(--e3); }
   .numero {
     font-size: var(--t6);
     font-weight: 720;
@@ -186,12 +202,9 @@
     letter-spacing: -0.03em;
     line-height: 0.95;
   }
-  .unidade { color: var(--grafite); font-weight: 520; }
-  .detalhe { margin: 0; display: grid; gap: var(--e1); max-width: 42ch; }
-  .resultado { color: var(--tinta); font-weight: 540; }
-  .premissa { color: var(--grafite); font-size: var(--t-1); }
+  .unidade { color: var(--grafite); font-weight: 520; line-height: 1.3; }
   .comecar {
-    margin-top: var(--e2);
+    margin-top: var(--e1);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -212,7 +225,6 @@
   /* ao apertar, o botão desce até a sombra, como uma tecla */
   .comecar:active { transform: translateY(3px); box-shadow: 0 0 0 var(--marca-sombra); }
   .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); font-stretch: 100%; }
-  .nota-baralho { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .aviso-plano { margin: 0; font-size: var(--t-1); color: var(--tinta); }
   .feito { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); }
   .feito strong { color: var(--tinta); font-weight: 680; }

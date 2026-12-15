@@ -25,8 +25,10 @@
   import { aceitasDe, explicar } from "../lib/idioma/producao";
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
 
-  let { meta, baralho, origem, onsair, onbaralhos }: {
+  let { meta, baralho, origem, onsair, onbaralhos, antes = 0 }: {
     meta: number;
+    /** revisões da mesma sessão do plano já feitas hoje (o placar continua de onde parou) */
+    antes?: number;
     baralho: string;
     origem: "plano" | "baralho";
     onsair: () => void;
@@ -88,6 +90,7 @@
   }
 
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
+  const SIGNIFICA = ["Não lembrei", "Lembrei, com esforço", "Lembrei", "Lembrei sem pensar"] as const;
   // botões à mostra (Dados > Preferências): os quatro, ou um "não lembrei" e um "lembrei";
   // as teclas 1 a 4 continuam valendo todas
   let botoes = $state(prefLocal());
@@ -457,17 +460,17 @@
       <strong>{baralho}</strong>
       {#if tipo && !metaFeita && !acabou}<span class="so-leitor">{tipo}</span>{/if}
     </div>
-    <div class="contagens" aria-label="Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo, {contagens.revisao} para revisar">
-      <span class="c-novo" title="Novos">{contagens.novos}</span>
-      <span class="c-aprendizado" title="Aprendendo">{contagens.aprendizado}</span>
-      <span class="c-revisao" title="Para revisar">{contagens.revisao}</span>
+    <div class="contagens" role="group" aria-label="Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo, {contagens.revisao} para revisar">
+      <span class="c-novo">{contagens.novos} <small>{contagens.novos === 1 ? "novo" : "novos"}</small></span>
+      <span class="c-aprendizado">{contagens.aprendizado} <small>aprendendo</small></span>
+      <span class="c-revisao">{contagens.revisao} <small>revisar</small></span>
     </div>
   </header>
 
   {#if !vazioDesdeOInicio}
     <div class="progresso">
-      <Compasso {meta} {batidas} fechado={metaFeita || acabou} />
-      <span class="placar"><strong>{batidas.length}</strong> de {meta}</span>
+      <Compasso {meta} {batidas} {antes} fechado={metaFeita || acabou} />
+      <span class="placar"><strong>{antes + batidas.length}</strong> de {antes + meta}</span>
     </div>
   {:else}
     <div></div>
@@ -590,6 +593,7 @@
                   style:--i={j}
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
+                  title="{SIGNIFICA[i]}. Volta em {cartao.rotulos[i] ?? ''}."
                 >
                   <span class="nome">{nome}</span>
                   <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
@@ -638,7 +642,7 @@
 
 <style>
   .estudo {
-    max-width: 760px;
+    max-width: 860px;
     margin: 0 auto;
     padding: var(--e4) var(--e5) var(--e5);
     min-height: 100dvh;
@@ -671,7 +675,8 @@
   .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
   .onde strong { font-weight: 580; color: var(--grafite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: var(--largura-titulo); font-size: var(--t-1); }
+  .contagens { display: flex; gap: var(--e3); font-weight: 650; font-stretch: var(--largura-titulo); font-size: var(--t0); }
+  .contagens small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
   .c-novo { color: var(--c-novo); }
   .c-aprendizado { color: var(--c-aprendizado); }
   .c-revisao { color: var(--c-revisao); }

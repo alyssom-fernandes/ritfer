@@ -7,7 +7,7 @@
 //   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
-import { importarArquivo, pedirWasm, urlMidiaWasm } from "./wasm";
+import { COLECAO, importarArquivo, pedirWasm, urlMidiaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
 
@@ -170,6 +170,19 @@ export async function importarColecao(arquivo?: File): Promise<{ cancelado?: boo
   return r;
 }
 
+
+/** "Começar do zero": cria uma coleção vazia neste aparelho e a abre. No PWA, o Anki cria o
+ *  arquivo ao abrir o caminho de sempre; no app, a casca faz o mesmo no lugar de sempre. */
+export async function criarColecao(): Promise<void> {
+  let r: { erro?: string };
+  if (emPwa) r = JSON.parse(await pedirWasm(JSON.stringify({ m: "abrir", caminho: COLECAO })));
+  else if (emTauri) {
+    const { invoke } = await import("@tauri-apps/api/core");
+    r = JSON.parse(await invoke<string>("criar_colecao"));
+  } else throw new ErroNucleo("Criar uma coleção só funciona no app instalado ou no navegador (PWA).");
+  if (r.erro) throw new ErroNucleo(r.erro);
+}
+
 /** Um tipo de nota, com os campos, para escolher o que a voz lê. */
 export interface TipoNota { id: number; nome: string; campos: string[]; notas: number }
 /** Uma nota candidata a ganhar áudio: o valor bruto do campo escolhido. */
@@ -221,7 +234,7 @@ export const nucleo = {
   adiarBloco: (dia: number, quantos: number, para: number) =>
     pedir<{ ok: boolean; movidos: number; para_dia?: number }>({ m: "adiar_bloco", dia, quantos, para }),
   calibracao: (busca = "") => pedir<{ log_loss: number; rmse: number; otimizados: boolean; baralho: string }>({ m: "calibracao", busca }),
-  oclusaoCriar: (p: { nome: string; dados: string; mascaras: { left: number; top: number; width: number; height: number }[];
+  oclusaoCriar: (p: { nome: string; dados: string; mascaras: { forma?: "rect" | "ellipse" | "polygon"; left: number; top: number; width: number; height: number; pontos?: [number, number][] }[];
                     cabecalho: string; extra: string; baralho: string; etiquetas: string[] }) =>
     pedir<{ ok: boolean; cartoes: number; deck_id: number }>({ m: "oclusao_criar", ...p }),
   ordenarNovos: (card_ids: number[]) => pedir<{ ok: boolean; mudou: number }>({ m: "ordenar_novos", card_ids }),

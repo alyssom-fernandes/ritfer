@@ -3,11 +3,15 @@
   em 4 como num compasso, com uma barra a cada 16. A próxima batida pulsa de leve.
 -->
 <script lang="ts">
-  let { meta, batidas, fechado = false }: { meta: number; batidas: number[]; fechado?: boolean } = $props();
+  // antes: respostas que já entraram hoje na mesma sessão do plano (aparecem cheias, em cinza),
+  // para o compasso de quem continua mostrar "3 de 10" e não recomeçar em "0 de 7"
+  let { meta, batidas, fechado = false, antes = 0 }: { meta: number; batidas: number[]; fechado?: boolean; antes?: number } = $props();
+  const lista = $derived([...Array.from({ length: antes }, () => 0), ...batidas]);
+  const total = $derived(meta + antes);
 
   const MAX = 96;
-  const vagas = $derived(Math.max(1, Math.min(MAX, Math.max(meta, batidas.length))));
-  const deslocamento = $derived(Math.max(0, batidas.length - MAX + 8));
+  const vagas = $derived(Math.max(1, Math.min(MAX, Math.max(total, lista.length))));
+  const deslocamento = $derived(Math.max(0, lista.length - MAX + 8));
   const nomes = ["", "De novo", "Difícil", "Bom", "Fácil"];
   // a cor não é o único código: a altura da batida cresce com a nota
   const ALTURAS = [0, 9, 14, 18, 22];
@@ -16,24 +20,24 @@
       .map((n) => [n, batidas.filter((b) => b === n).length] as const)
       .filter(([, q]) => q > 0)
       .map(([n, q]) => `${q} ${nomes[n]}`);
-    return `${batidas.length} de ${meta} respostas${partes.length ? ": " + partes.join(", ") : ""}`;
+    return `${lista.length} de ${total} respostas${partes.length ? ": " + partes.join(", ") : ""}`;
   });
 </script>
 
-<div class="compasso" class:fechado role="progressbar" aria-valuemin="0" aria-valuemax={meta} aria-valuenow={batidas.length}
+<div class="compasso" class:fechado role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow={lista.length}
   aria-label="Compasso da sessão" aria-valuetext={resumo}>
   {#each { length: vagas } as _, i (i)}
-    {@const n = batidas[i + deslocamento]}
+    {@const n = lista[i + deslocamento]}
     <span
       class="vaga"
-      class:ultima={i + deslocamento === batidas.length - 1}
+      class:ultima={i + deslocamento === lista.length - 1 && batidas.length > 0}
       class:cheia={n !== undefined}
-      class:proxima={i + deslocamento === batidas.length}
+      class:proxima={i + deslocamento === lista.length}
       class:grupo={i % 4 === 0 && i > 0}
       class:barra={i % 16 === 0 && i > 0}
-      style:--cor={n ? `var(--nota-${n})` : undefined}
-      style:--alto={n ? `${ALTURAS[n]}px` : undefined}
-      title={n ? nomes[n] : undefined}
+      style:--cor={n ? `var(--nota-${n})` : n === 0 ? "var(--nevoa)" : undefined}
+      style:--alto={n ? `${ALTURAS[n]}px` : n === 0 ? "12px" : undefined}
+      title={n ? nomes[n] : n === 0 ? "Feita antes, hoje" : undefined}
       style:--k={i}
     ></span>
   {/each}

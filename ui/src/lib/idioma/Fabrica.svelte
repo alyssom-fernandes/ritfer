@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Dica from "../Dica.svelte";
   import { onMount } from "svelte";
   import { nucleo, type Baralho } from "../nucleo";
   import { lerChave, lerPref, nomeDoArquivo, sintetizar } from "../vozGoogle";
@@ -139,11 +140,11 @@
 </script>
 
 <div class="fabrica">
-  <button class="voltar" onclick={onvoltar}>‹ Voltar</button>
-  <p class="passo">Palavra {i + 1} de {alvos.length}{criados ? ` · ${criados} cartão${criados > 1 ? "ões" : ""} criado${criados > 1 ? "s" : ""}` : ""}</p>
+  <button class="voltar-pagina" onclick={onvoltar}>‹ Voltar</button>
+  <p class="passo">Palavra {i + 1} de {alvos.length}{criados ? `; ${criados} ${criados > 1 ? "cartões criados" : "cartão criado"}` : ""}</p>
   <h1 lang="en">{lema(alvo)} {#if v?.ipa}<span class="ipa">{v.ipa}</span>{/if}</h1>
   {#if v}
-    <p class="sentido-curto">{v.sentidos.slice(0, 2).map((s) => s.pt.slice(0, 3).join(" / ") || s.defs[0]).join(" · ")}</p>
+    <p class="sentido-curto">{[...new Set(v.sentidos.slice(0, 2).flatMap((s) => s.pt.length ? s.pt.slice(0, 3) : [s.defs[0]]))].join(", ")}</p>
   {/if}
   {#if aviso}<p class="aviso" role="status">{aviso}</p>{/if}
 
@@ -190,14 +191,14 @@
         <p class="en" lang="en">{@html comNegrito(r.frase.en, r.forma)}</p>
       </div>
       <div class="lado">
-        <span class="rotulo">Verso</span>
+        <span class="rotulo">Verso {#if r.nivel === 1}<Dica rotulo="Negrito no verso" texto="Toque nas palavras da tradução para pôr ou tirar o negrito do significado." />{/if}</span>
         {#if r.nivel === 1}
           <p class="pt">
             {#each tokensPt(r.frase.pt) as t, idx (idx)}
               {#if t.palavra}<button class="tok" class:negrito={r.destaquePt.includes(idx)} onclick={() => alternarDestaque(idx)}>{t.t}</button>{:else}{t.t}{/if}
             {/each}
           </p>
-          <p class="nota">Toque nas palavras da tradução para pôr ou tirar o negrito do significado.</p>
+
         {:else}
           <p class="v2"><b lang="en">{r.alvo}</b> {r.ipa}<br>{r.definicao ? `(${r.definicao}) ` : ""}{r.significados}</p>
           {#if v && v.sentidos.length > 1}
@@ -243,8 +244,12 @@
 </div>
 
 <style>
-  .fabrica { max-width: 760px; }
-  .voltar, .linha button, .discreto, .nivel button {
+  .fabrica { max-width: 1200px; }
+  @media (min-width: 1100px) {
+    .frases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .previa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .linha button, .discreto, .nivel button {
     font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta);
     padding: 8px 14px; border-radius: var(--r-controle); cursor: pointer;
   }

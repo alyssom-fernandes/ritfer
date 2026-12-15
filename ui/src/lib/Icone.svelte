@@ -1,0 +1,60 @@
+<!-- Ícones da navegação e das ações: traço de 1,75 px na cor do texto, desenhados numa grade de 24.
+     Sempre acompanham um rótulo escrito; sozinhos não explicam nada (aria-hidden). -->
+<script lang="ts">
+  export type NomeIcone =
+    | "hoje" | "ler" | "baralhos" | "relatorios" | "ajustes" | "mais" | "ajuda" | "estudar"
+    | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar";
+  let { nome, tamanho = 20 }: { nome: NomeIcone; tamanho?: number } = $props();
+</script>
+
+<svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icone">
+  {#if nome === "hoje"}
+    <!-- o dia de hoje: uma folha de calendário com o dia marcado -->
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+    <path d="M3.5 10h17M8 3v4M16 3v4" />
+    <rect x="7.5" y="13" width="4" height="4" rx="1" fill="currentColor" stroke="none" />
+  {:else if nome === "ler"}
+    <!-- um livro aberto -->
+    <path d="M12 6.5C10 5 7.5 4.5 3.5 4.75v13.5c4-.25 6.5.25 8.5 1.75 2-1.5 4.5-2 8.5-1.75V4.75C16.5 4.5 14 5 12 6.5Z" />
+    <path d="M12 6.5V20" />
+  {:else if nome === "baralhos"}
+    <!-- cartões empilhados -->
+    <rect x="3.5" y="8" width="13" height="12" rx="2" />
+    <path d="M7.5 5h10a3 3 0 0 1 3 3v8" />
+  {:else if nome === "relatorios"}
+    <path d="M4 20h16" />
+    <path d="M7 16v-4M12 16V7M17 16v-6" />
+  {:else if nome === "ajustes"}
+    <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+    <circle cx="15" cy="7" r="2" />
+    <circle cx="9" cy="17" r="2" />
+  {:else if nome === "mais"}
+    <path d="M12 5v14M5 12h14" />
+  {:else if nome === "ajuda"}
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6" />
+    <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+  {:else if nome === "estudar"}
+    <path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" />
+  {:else if nome === "ouvir"}
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+    <rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5" />
+    <rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5" />
+  {:else if nome === "buscar"}
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4 4" />
+  {:else if nome === "imagem"}
+    <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+    <rect x="12" y="8" width="5.5" height="4" rx="0.8" fill="currentColor" stroke="none" />
+    <path d="m3.5 17 5-5 4 4" />
+  {:else if nome === "fechar"}
+    <path d="M6 6l12 12M18 6 6 18" />
+  {:else if nome === "voltar"}
+    <path d="M14.5 6 8.5 12l6 6" />
+  {/if}
+</svg>
+
+<style>
+  .icone { flex: none; display: block; }
+</style>

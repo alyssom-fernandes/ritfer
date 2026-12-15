@@ -154,7 +154,7 @@
   }
 </script>
 
-<section aria-labelledby="t-google">
+<section class="bloco" aria-labelledby="t-google">
   <h2 id="t-google">Voz do Google</h2>
   <p class="linha-estado">
     Gera o áudio dos cartões com as vozes neurais do Google Cloud e o guarda no próprio cartão, como o AwesomeTTS: toca
@@ -274,7 +274,7 @@
 
 <style>
   section { display: grid; gap: var(--e3); align-content: start; }
-  h2 { margin: 0 0 var(--e3); font-size: var(--t2); }
+  h2 { margin: 0; font-size: var(--t2); }
   .titulo-lista { margin: var(--e5) 0 var(--e1); font-size: var(--t0); font-weight: 600; color: var(--grafite); font-stretch: 100%; }
   .linha-estado { margin: 0; color: var(--grafite); max-width: 62ch; }
   .linha-estado strong { color: var(--tinta); font-weight: 650; }

@@ -56,9 +56,9 @@
 </script>
 
 <div class="ordenar">
-  <button class="voltar" onclick={onvoltar}>‹ Voltar</button>
-  <h1>Ordenar os novos</h1>
-  <p class="sub">Muda a ordem em que os cartões novos de um baralho aparecem. Não mexe nas revisões.</p>
+  <button class="voltar-pagina" onclick={onvoltar}>‹ Voltar</button>
+  <h1 tabindex="-1">Ordenar os cartões novos</h1>
+  <p class="sub">Muda só a ordem dos novos de um baralho; as revisões não mudam.</p>
   <div class="linha">
     <label>Baralho
       <select bind:value={baralho} onchange={carregar}>{#each baralhos as b (b)}<option value={b}>{b}</option>{/each}</select>

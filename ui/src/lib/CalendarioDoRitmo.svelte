@@ -165,7 +165,7 @@
     <span class="legenda" aria-hidden="true">
       menos
       {#each [0, 1, 2, 3, 4] as n (n)}<span class="amostra n{n}"></span>{/each}
-      mais, até {maximo} por dia
+      mais (o dia mais cheio teve {maximo})
     </span>
   </figcaption>
 </figure>

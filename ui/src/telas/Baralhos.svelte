@@ -7,12 +7,15 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import EditarNota from "../lib/EditarNota.svelte";
+  import Icone from "../lib/Icone.svelte";
+  import Dica from "../lib/Dica.svelte";
   import { nucleo, type Baralho, type Busca } from "../lib/nucleo";
 
-  let { onestudar, focarBusca = false, onoclusao }: {
+  let { onestudar, focarBusca = false, onoclusao, onnovo }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
     focarBusca?: boolean;
     onoclusao?: () => void;
+    onnovo?: () => void;
   } = $props();
 
   let baralhos = $state<Baralho[]>([]);
@@ -147,17 +150,45 @@
   }
   // colunas extras da busca (preferência deste aparelho)
   let maisColunas = $state((() => { try { return localStorage.getItem("ritfer:busca-colunas") === "sim"; } catch { return false; } })());
+  /** "Atalhos da coleção": atalhos de busca com a contagem de cada um, para a tela servir de trabalho */
+  const ATENCAO: { q: string; nome: string }[] = [
+    { q: "is:due", nome: "Vencem hoje" },
+    { q: "prop:lapses>=4 -is:suspended", nome: "Errados 4 vezes ou mais" },
+    { q: "flag:1", nome: "Marcados para revisar" },
+    { q: "is:suspended", nome: "Suspensos" },
+  ];
+  let atencao = $state<Record<string, number>>({});
+  onMount(() => {
+    for (const a of ATENCAO) nucleo.buscar(a.q, 1).then((r) => (atencao = { ...atencao, [a.q]: r.total })).catch(() => {});
+  });
+  function abrirBusca(q: string) {
+    consulta = q;
+    campo?.focus();
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
   $effect(() => { try { localStorage.setItem("ritfer:busca-colunas", maisColunas ? "sim" : "nao"); } catch { /* sem armazenamento */ } });
 </script>
 
 <svelte:window onkeydown={tecla} />
 
-<div class="tela">
-  <header>
-    <h1>Baralhos</h1>
-    <p class="sub">Escolha um baralho para estudar, ou procure um cartão para corrigir.</p>
-    {#if onoclusao}<button class="criar-oclusao" onclick={onoclusao}>Criar oclusão de imagem</button>{/if}
+<div class="pagina tela">
+  <header class="pagina-cabeca">
+    <div>
+      <h1 tabindex="-1">Baralhos</h1>
+    </div>
+    <div class="pagina-acoes">
+      {#if onnovo}<button class="botao principal" onclick={onnovo}><Icone nome="mais" tamanho={18} /> Novo cartão</button>{/if}
+      {#if onoclusao}
+        <span class="com-dica">
+          <button class="botao" onclick={onoclusao}><Icone nome="imagem" tamanho={18} /> Cartão com imagem</button>
+          <Dica rotulo="O que é um cartão com imagem" texto="Esconda partes de um mapa, de um esquema ou de uma foto. Cada parte escondida vira um cartão: você vê a imagem e tenta lembrar o que está embaixo." />
+        </span>
+      {/if}
+    </div>
   </header>
+
+  <div class="coluna">
 
   <form class="busca" role="search" onsubmit={(e) => { e.preventDefault(); buscar(); }}>
     <label for="campo-busca" class="so-leitor">Buscar cartões, com a sintaxe de busca do Anki</label>
@@ -170,19 +201,16 @@
       bind:this={campo}
       bind:value={consulta}
       type="search"
-      placeholder="Buscar cartões"
+      placeholder="Buscar nos seus cartões"
       autocomplete="off"
       spellcheck="false"
       enterkeyhint="search"
       onkeydown={teclaBusca}
-      aria-describedby="dica-busca"
+      
     />
     <kbd aria-hidden="true">/</kbd>
+    <span class="ajuda-busca"><Dica rotulo="Como buscar" texto="Escreva uma palavra para achar os cartões que a têm. Também vale a busca do Anki: &quot;frase exata&quot;, deck:Frases (um baralho), tag:verbo (uma etiqueta), is:due (vence hoje), is:suspended (suspensos)." /></span>
   </form>
-  <p id="dica-busca" class="dica">
-    A mesma sintaxe do Anki: <code>"frase exata"</code>, <code>deck:Nome</code>, <code>tag:etiqueta</code>,
-    <code>is:due</code> (vence hoje), <code>is:suspended</code> (suspensos).
-  </p>
 
   {#if consulta.trim()}
     <section class="resultados" aria-labelledby="t-resultados" aria-busy={buscando}>
@@ -231,7 +259,7 @@
     <p class="erro" role="alert"><strong>Os baralhos não abriram.</strong> {erroBaralhos}</p>
   {:else if carregado}
     <section aria-labelledby="t-baralhos">
-      <h2 id="t-baralhos" class="so-leitor">Todos os baralhos</h2>
+      <h2 id="t-baralhos" class="titulo-tabela">Seus baralhos <Dica rotulo="O que os números dizem" texto="Novos: cartões que você ainda não viu; entram alguns por dia. Aprendendo: vistos há pouco, voltam em minutos. Revisar: já aprendidos, com a revisão marcada para hoje. Clique no nome de um baralho para estudar só ele." /></h2>
       <table>
         <thead>
           <tr>
@@ -255,7 +283,7 @@
                     </button>
                   {:else}<span class="vao"></span>{/if}
                   <button class="estudar" onclick={() => estudar(b)}>{b.nome}</button>
-                  {#if b.filtrado}<span class="filtrado">filtrado</span>{/if}
+                  {#if b.filtrado}<span class="filtrado" title="Um baralho montado para uma sessão (o plano do Hoje monta o Recuperação). Ao estudar, cada cartão volta ao baralho de origem.">{b.total ? "sessão de hoje" : "vazio agora"}</span>{/if}
                 </span>
               </th>
               <td class="n novo" class:zero={!b.novos}>{numero.format(b.novos)}</td>
@@ -267,9 +295,22 @@
         </tbody>
       </table>
     </section>
+    <section class="atencao" aria-labelledby="t-atencao">
+      <h2 id="t-atencao" class="titulo-tabela">Atalhos da coleção <Dica rotulo="O que cada grupo quer dizer" texto="Vencem hoje: a revisão está marcada para hoje. Errados 4 vezes ou mais: costuma ser o cartão, não você; vale reescrever. Marcados para revisar: os que você marcou na escuta. Suspensos: fora das revisões até você reativar. Cada um abre a busca com esses cartões." /></h2>
+      <ul>
+        {#each ATENCAO.filter((a) => atencao[a.q] !== 0) as a (a.q)}
+          <li><button onclick={() => abrirBusca(a.q)} disabled={atencao[a.q] === 0}>
+            <span class="n-atencao">{atencao[a.q] === undefined ? "…" : numero.format(atencao[a.q])}</span>
+            <span>{a.nome}</span>
+          </button></li>
+        {/each}
+      </ul>
+      {#if ATENCAO.every((x) => atencao[x.q] === 0)}<p class="dica-vazia">Nada vence hoje e nenhum cartão está marcado, suspenso ou com muitos erros.</p>{/if}
+    </section>
   {:else}
     <div class="carregando" aria-busy="true"><span class="so-leitor">Abrindo os baralhos</span></div>
   {/if}
+  </div>
 </div>
 
 {#if editar}
@@ -277,28 +318,25 @@
 {/if}
 
 <style>
-  .criar-oclusao { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 8px 14px; cursor: pointer; margin-top: var(--e2); }
 
   .mais-colunas { display: inline-flex; gap: 6px; align-items: center; margin-left: var(--e3); color: var(--grafite); font-size: var(--t-1); }
   .mais-colunas input { accent-color: var(--marca); }
 
-  .tela {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: var(--e7) var(--e5) var(--e8);
-    display: grid;
-    gap: var(--e4);
-    align-content: start;
+  .tela { display: block; }
+  .coluna { display: grid; gap: var(--e3); align-content: start; min-width: 0; }
+  .atencao ul { list-style: none; margin: var(--e2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--e2); }
+  .atencao button {
+    width: 100%; display: grid; gap: 2px; text-align: left; padding: var(--e3) var(--e4); border: 0; border-radius: var(--r-controle);
+    background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); color: var(--grafite); font: inherit; cursor: pointer;
   }
-  h1 {
-    margin: 0;
-    font-size: var(--t5);
-    font-weight: var(--peso-titulo);
-    font-stretch: var(--largura-titulo);
-    letter-spacing: -0.012em;
-    line-height: 1.04;
-  }
-  .sub { margin: var(--e3) 0 var(--e4); color: var(--grafite); font-size: var(--t1); }
+  .atencao button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--marca); color: var(--tinta); }
+  .atencao button:disabled { cursor: default; }
+  .dica-vazia { margin: var(--e2) 0 0; color: var(--grafite); }
+  .n-atencao { font-size: var(--t2); font-weight: 720; font-stretch: var(--largura-titulo); color: var(--tinta); line-height: 1.1; }
+  .titulo-tabela { margin: var(--e3) 0 0; font-size: var(--t1); font-weight: 680; display: flex; align-items: center; gap: 4px; }
+  .com-dica { display: inline-flex; align-items: center; gap: 2px; }
+  .ajuda-busca { position: absolute; right: 44px; }
+  .busca:focus-within .ajuda-busca { right: 12px; }
 
   .busca { position: relative; display: flex; align-items: center; }
   .busca input {
@@ -307,7 +345,7 @@
     color: var(--tinta);
     width: 100%;
     min-height: 52px;
-    padding: 12px 48px 12px 44px;
+    padding: 12px 80px 12px 44px;
     background: var(--superficie);
     border: 1px solid var(--linha-forte);
     border-radius: var(--r-controle);
@@ -319,8 +357,6 @@
   .lupa { position: absolute; left: 15px; color: var(--grafite); pointer-events: none; }
   .busca kbd { position: absolute; right: 14px; }
   .busca:focus-within kbd { display: none; }
-  .dica { margin: 0; font-size: var(--t-1); color: var(--grafite); }
-  code { font-size: 0.95em; padding: 1px 4px; border-radius: 4px; background: var(--superficie-2); color: var(--tinta); }
 
   .contagem { margin: var(--e3) 0 var(--e2); color: var(--grafite); }
   .resultados ul { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -355,7 +391,7 @@
   }
   .erro strong { display: block; }
 
-  table { width: 100%; border-collapse: collapse; margin-top: var(--e3); }
+  table { width: 100%; border-collapse: collapse; margin-top: var(--e2); }
   thead th {
     text-align: left;
     font-size: var(--t-1);
@@ -416,11 +452,17 @@
   .carregando { height: 40vh; }
 
   @media (max-width: 640px) {
-    .tela { padding: var(--e5) var(--e4) var(--e7); }
-    h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); }
-    .sub { font-size: var(--t0); }
     .busca kbd { display: none; }
     .total { display: none; }
-    thead th.n { font-size: 11px; }
+    thead th.n { font-size: var(--t-1); }
+    .filtrado { display: none; }
+    tbody th, tbody td, thead th { padding-inline: 6px; }
+    .ajuda-busca, .busca:focus-within .ajuda-busca { right: 10px; }
+    .busca input { padding-right: 44px; }
+    .pagina-acoes { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .pagina-acoes .botao { padding: 9px 10px; justify-content: center; }
+    .atencao ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .atencao button { padding: 10px 12px; }
+    .pagina-acoes :global(.dica) { display: none; }
   }
 </style>

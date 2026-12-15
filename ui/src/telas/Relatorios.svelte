@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
+  import Dica from "../lib/Dica.svelte";
   import { nucleo, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
@@ -75,16 +76,28 @@
   // calibração do FSRS: o erro entre a chance prevista e o que aconteceu (RMSE por faixas)
   let calib = $state<{ log_loss: number; rmse: number; otimizados: boolean; baralho: string } | null>(null);
   let calculando = $state(false);
+  let todosProblemas = $state(false);
   let calibErro = $state("");
+  /** com pouca amostra, um período só (o maior); os outros aparecem quando tiverem o que dizer */
+  const retencaoMostrada = $derived.by(() => {
+    if (!r) return [];
+    const bons = r.retencao.filter((p) => p.revisoes >= AMOSTRA);
+    return bons.length ? bons : r.retencao.slice(-1);
+  });
   async function calibrar() {
     calculando = true;
     calibErro = "";
-    try { calib = await nucleo.calibracao(); } catch (e) { calibErro = (e as Error).message; }
+    try { calib = await nucleo.calibracao(); } catch (e) {
+      const m = (e as Error).message;
+      calibErro = /insuficiente|not enough|too few/i.test(m) ? "Ainda não dá para calibrar: o FSRS pede mais revisões de cartões já aprendidos." : `A calibração não saiu: ${m}`;
+    }
     calculando = false;
   }
 
   // reconhece x produz: palavras aprendidas na leitura (motor) x verbos maduros nos cartões de produção
   let producao = $state<{ verbos: number; maduros: number } | null>(null);
+  // a calibração sai sozinha: relatório entrega o resultado, não pede trabalho
+  onMount(() => { setTimeout(() => { if (!calib && !calculando) calibrar(); }, 600); });
   onMount(async () => {
     const ne = await nucleo.notasEstudo("tag:ritfer-producao").catch(() => null);
     if (!ne) return;
@@ -104,24 +117,25 @@
   }
 </script>
 
-<div class="relatorios">
-  <h1>Relatórios</h1>
-  <p class="sub">Do seu histórico de revisões. Cada número diz em quantas revisões se baseia; com menos de {AMOSTRA}, ele aparece apagado, porque ainda é cedo para concluir.</p>
+<div class="pagina relatorios">
+  <header class="pagina-cabeca">
+    <h1 tabindex="-1" class="com-dica">Relatórios <Dica rotulo="De onde vêm os números" texto="Do seu histórico de revisões. Cada número diz em quantas revisões se baseia; com menos de {AMOSTRA}, ele aparece em cinza, com borda tracejada, porque ainda é cedo para concluir." /></h1>
+  </header>
+  <div class="grade">
 
   {#if erro}
     <p class="erro">{erro}</p>
   {:else if !r}
     <p class="nota" aria-busy="true">Calculando…</p>
   {:else}
-    <section aria-labelledby="t-ret">
-      <h2 id="t-ret">Retenção real</h2>
-      <p class="explica">Das revisões de cartões já aprendidos, quantas você acertou (Difícil, Bom ou Fácil).</p>
+    <section class="bloco" aria-labelledby="t-ret">
+      <h2 id="t-ret" class="com-dica">Retenção real <Dica rotulo="Sobre Retenção real" texto="Das revisões de cartões já aprendidos, quantas você acertou (Difícil, Bom ou Fácil)." /></h2>
       <div class="tiles">
-        {#each r.retencao as p (p.dias)}
+        {#each retencaoMostrada as p (p.dias)}
           <div class="tile" class:pouco={p.revisoes < AMOSTRA}>
-            <span class="grande">{p.revisoes ? fmtPct(pct(p.acertos, p.revisoes)) : "—"}</span>
+            <span class="grande">{!p.revisoes ? "—" : p.revisoes < AMOSTRA ? "poucas revisões" : fmtPct(pct(p.acertos, p.revisoes))}</span>
             <span class="rot">{p.dias === 365 ? "no último ano" : `nos últimos ${p.dias} dias`}</span>
-            <span class="n">{num.format(p.revisoes)} revisões</span>
+            <span class="n">{num.format(p.revisoes)} {p.revisoes === 1 ? "revisão" : "revisões"}</span>
           </div>
         {/each}
       </div>
@@ -138,7 +152,7 @@
       {/if}
     </section>
 
-    <section aria-labelledby="t-voc">
+    <section class="bloco" aria-labelledby="t-voc">
       <h2 id="t-voc">Vocabulário</h2>
       {#if contagem}
         <div class="tiles">
@@ -156,10 +170,9 @@
           <figcaption>Cartões que chegaram a 21 dias de intervalo: <strong>{num.format(r.maduros.at(-1)!.total)}</strong>, desde {diaCurto.format(new Date(r.maduros[0].dia_ms))}.</figcaption>
         </figure>
       {/if}
-      <p class="acao">Para crescer o vocabulário sem pesar: leia na aba Ler os textos com cobertura de 95% ou mais e transforme as poucas palavras novas em cartões.</p>
     </section>
 
-    <section aria-labelledby="t-carga">
+    <section class="bloco" aria-labelledby="t-carga">
       <h2 id="t-carga">Revisões dos próximos 30 dias</h2>
       <div class="barras" role="img" aria-label="Revisões por dia nos próximos 30 dias; o maior dia tem {pico?.cartoes ?? 0}">
         {#each Array.from({ length: 30 }, (_, d) => r!.carga.find((c) => c.dia === d)?.cartoes ?? 0) as n, d (d)}
@@ -193,9 +206,8 @@
       </p>
     </section>
 
-    <section aria-labelledby="t-calib">
-      <h2 id="t-calib">Calibração do FSRS</h2>
-      <p class="explica">O quanto a chance de lembrar que o FSRS previu bate com o que aconteceu nas suas revisões (erro médio por faixas de previsão). É o número que o Anki mostra ao otimizar os parâmetros.</p>
+    <section class="bloco" aria-labelledby="t-calib">
+      <h2 id="t-calib" class="com-dica">Calibração do FSRS <Dica rotulo="Sobre Calibração do FSRS" texto="O quanto a chance de lembrar que o FSRS previu bate com o que aconteceu nas suas revisões (erro médio por faixas de previsão). É o número que o Anki mostra ao otimizar os parâmetros." /></h2>
       {#if calib}
         <div class="tiles">
           <div class="tile"><span class="grande">{(calib.rmse * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</span><span class="rot">erro de calibração</span><span class="n">baralho {calib.baralho}</span></div>
@@ -206,25 +218,24 @@
           {calib.otimizados ? "" : " Este baralho usa os parâmetros padrão: nunca foi otimizado."}
         </p>
       {:else}
-        <button class="aplicar" onclick={calibrar} disabled={calculando}>{calculando ? "Calculando…" : "Calcular a calibração"}</button>
+        {#if calculando}<p class="nota" aria-busy="true">Calculando…</p>{/if}
         {#if calibErro}<p class="nota">{calibErro}</p>{/if}
       {/if}
     </section>
 
     {#if producao && producao.verbos}
-      <section aria-labelledby="t-prod">
+      <section class="bloco" aria-labelledby="t-prod">
         <h2 id="t-prod">Reconhece × produz</h2>
         <p><span class="grande inline">{num.format(contagem?.aprendida ?? 0)}</span> palavras que você reconhece (cartões maduros) e <span class="grande inline">{num.format(producao.maduros)}</span> de {num.format(producao.verbos)} verbos que você já produz (cartões de produção maduros).</p>
-        <p class="acao">A distância entre reconhecer e produzir é onde a fala trava. Cada verbo que você já reconhece pode virar um cartão de produção (Ler &gt; Produção de verbos).</p>
+        <p class="acao">Cada verbo que você reconhece pode virar um cartão de produção (Ler em inglês, Treinar verbos).</p>
       </section>
     {/if}
 
-    <section aria-labelledby="t-prob">
-      <h2 id="t-prob">Cartões-problema</h2>
-      <p class="explica">Cartões com 4 ou mais lapsos, ou que você errou 2 vezes ou mais nas 4 primeiras revisões depois de aprendidos. Costuma ser o cartão, não você: frase longa, duas palavras novas, sentido ambíguo.</p>
+    <section class="bloco" aria-labelledby="t-prob">
+      <h2 id="t-prob" class="com-dica">Cartões-problema <Dica rotulo="Sobre Cartões-problema" texto="Cartões com 4 ou mais lapsos, ou que você errou 2 vezes ou mais nas 4 primeiras revisões depois de aprendidos. Costuma ser o cartão, não você: frase longa, duas palavras novas, sentido ambíguo." /></h2>
       {#if r.problemas.length}
         <ul class="problemas">
-          {#each r.problemas as p (p.card_id)}
+          {#each todosProblemas ? r.problemas : r.problemas.slice(0, 5) as p (p.card_id)}
             <li class:suspenso={p.suspenso}>
               <span class="frente">{p.frente || "(sem texto)"}</span>
               <span class="motivo">{p.motivo === "lapsos" ? `${p.lapsos} lapsos em ${p.revisoes} revisões` : `${p.erros_iniciais} erros nas primeiras revisões`}</span>
@@ -232,15 +243,17 @@
             </li>
           {/each}
         </ul>
+        {#if r.problemas.length > 5}
+          <button class="mais" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar só 5" : `Mostrar todos (${r.problemas.length})`}</button>
+        {/if}
         <p class="acao">Reescreva os que dá para simplificar (no estudo, E edita) e suspenda os que não valem o custo.</p>
       {:else}
         <p class="nota">Nenhum cartão-problema por enquanto.</p>
       {/if}
     </section>
 
-    <section aria-labelledby="t-hora">
-      <h2 id="t-hora">Acerto por hora do dia</h2>
-      <p class="explica">Últimos 180 dias. Horas com menos de 30 revisões ficam apagadas. Cuidado: a hora se mistura com o cansaço e com o tipo de cartão de cada sessão.</p>
+    <section class="bloco" aria-labelledby="t-hora">
+      <h2 id="t-hora" class="com-dica">Acerto por hora do dia <Dica rotulo="Sobre Acerto por hora do dia" texto="Últimos 180 dias. Horas com menos de 30 revisões ficam apagadas. Cuidado: a hora se mistura com o cansaço e com o tipo de cartão de cada sessão." /></h2>
       <div class="barras horas">
         {#each r.por_hora as h (h.hora)}
           <span class="barra" class:pouco={h.revisoes < 30} style:height="{h.revisoes ? Math.max(4, pct(h.acertos, h.revisoes) - 50) * 2 : 0}%"
@@ -255,9 +268,8 @@
       {/if}
     </section>
 
-    <section aria-labelledby="t-botoes">
-      <h2 id="t-botoes">Botões usados</h2>
-      <p class="explica">Últimos 90 dias, {num.format(totalNotas)} respostas.</p>
+    <section class="bloco" aria-labelledby="t-botoes">
+      <h2 id="t-botoes" class="com-dica">Botões usados <Dica rotulo="Sobre Botões usados" texto="Últimos 90 dias, {num.format(totalNotas)} respostas." /></h2>
       <div class="pilha" role="img" aria-label="De novo {pct(r.por_nota.de_novo, totalNotas)}%, Difícil {pct(r.por_nota.dificil, totalNotas)}%, Bom {pct(r.por_nota.bom, totalNotas)}%, Fácil {pct(r.por_nota.facil, totalNotas)}%">
         {#each [["de_novo", "De novo", 1], ["dificil", "Difícil", 2], ["bom", "Bom", 3], ["facil", "Fácil", 4]] as [chave, nome, n] (chave)}
           {@const v = r.por_nota[chave as keyof Relatorios["por_nota"]]}
@@ -271,11 +283,11 @@
       </p>
       {#if totalNotas >= 300 && extremos < 2 && prefLocal().modo === "quatro"}
         <p class="acao">Difícil e Fácil somam {fmtPct(extremos)} das suas respostas. O modo de dois botões deixaria o estudo mais rápido sem perder nada.
-          {#if ondados}<button class="link" onclick={ondados}>Ligar em Dados</button>{/if}</p>
+          {#if ondados}<button class="link" onclick={ondados}>Ligar em Ajustes</button>{/if}</p>
       {/if}
     </section>
 
-    <section aria-labelledby="t-tempo">
+    <section class="bloco" aria-labelledby="t-tempo">
       <h2 id="t-tempo">Tempo de estudo</h2>
       <div class="barras">
         {#each tempoDias as ms, i (i)}<span class="barra" class:hoje={i === 29} style:height="{(ms / tempoMax) * 100}%" title="{minutos(ms)} min"></span>{/each}
@@ -284,7 +296,7 @@
       <p class="acao">Média de {minutos(tempoMedia)} min por dia nos últimos 30 dias.</p>
     </section>
 
-    <section aria-labelledby="t-novos">
+    <section class="bloco" aria-labelledby="t-novos">
       <h2 id="t-novos">Novos na primeira semana</h2>
       {#if r.novos_primeira_semana.novos}
         {@const v = pct(r.novos_primeira_semana.sem_erro, r.novos_primeira_semana.novos)}
@@ -295,34 +307,45 @@
       {/if}
     </section>
   {/if}
+  </div>
 </div>
 
 <style>
-  .relatorios { max-width: 900px; margin: 0 auto; padding: var(--e5) var(--e4) var(--e6); }
-  h1 { font-size: var(--t5); margin: 0 0 var(--e1); }
-  h2 { font-size: var(--t3); margin: 0 0 var(--e1); }
-  .sub, .explica, .nota { color: var(--grafite); max-width: 70ch; }
-  .explica, .nota { font-size: var(--t-1); margin: 0 0 var(--e3); }
-  section { border-top: 1px solid var(--linha); padding: var(--e5) 0 var(--e4); }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--e2); }
-  .tile { border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: var(--e3); display: grid; gap: 2px; }
-  .tile.pouco { opacity: 0.55; }
-  .grande { font-size: var(--t4); font-weight: 780; font-stretch: var(--largura-titulo); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: var(--e4);
+    align-items: start;
+    grid-auto-flow: dense;
+  }
+  .grade > :global(.larga) { grid-column: 1 / -1; }
+  .mais { justify-self: start; font: inherit; font-size: var(--t-1); border: 0; background: none; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
+  .nota { color: var(--grafite); font-size: var(--t-1); margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--e2); }
+  .grade > :global(.bloco) { container-type: inline-size; }
+  @container (max-width: 600px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { border: 1px solid var(--linha); background: var(--papel); border-radius: var(--r-controle); padding: var(--e3); display: grid; gap: 2px; }
+  /* com poucas revisões o número é provisório: borda tracejada e cor de grafite (sem opacidade, que derrubaria o contraste) */
+  .tile.pouco { border-style: dashed; }
+  .tile.pouco .grande, .tile.pouco .rot { color: var(--grafite); }
+  .tile.pouco .grande { font-size: var(--t1); padding-block: 6px 2px; }
+  .grande { font-size: var(--t3); font-weight: 780; font-stretch: var(--largura-titulo); line-height: 1.05; }
   .grande.inline { font-size: var(--t3); }
   .rot { font-weight: 600; }
   .n { color: var(--grafite); font-size: var(--t-1); }
-  .acao { margin: var(--e3) 0 0; padding-left: var(--e2); border-left: 3px solid var(--marca); max-width: 70ch; }
-  .barras { display: flex; align-items: flex-end; gap: 3px; height: 110px; border-bottom: 1px solid var(--linha); }
+  .acao { margin: var(--e2) 0 0; padding-left: var(--e2); border-left: 3px solid var(--marca); max-width: 62ch; font-size: var(--t-1); color: var(--tinta); }
+  .barras { display: flex; align-items: flex-end; gap: 3px; height: 90px; border-bottom: 1px solid var(--linha); }
   .barras .barra { flex: 1; background: var(--marca); border-radius: 2px 2px 0 0; min-height: 1px; }
   .barras .barra.hoje { background: var(--tinta); }
   .barras .barra.pouco { opacity: 0.3; }
   .eixo { display: flex; justify-content: space-between; color: var(--grafite); font-size: var(--t-1); margin: 4px 0 0; }
   .linha-grafico { margin: var(--e4) 0 0; }
-  .linha-grafico svg { width: 100%; height: 120px; display: block; border-bottom: 1px solid var(--linha); }
+  .linha-grafico svg { width: 100%; height: 90px; display: block; border-bottom: 1px solid var(--linha); }
   .linha-grafico figcaption { color: var(--grafite); font-size: var(--t-1); margin-top: 4px; }
   .problemas { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
   .problemas li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--e3); align-items: center; border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: 8px 12px; }
-  .problemas li.suspenso { opacity: 0.55; }
+  .problemas li.suspenso { border-style: dashed; }
+  .problemas li.suspenso .frente { color: var(--grafite); }
   .problemas .frente { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .problemas .motivo { color: var(--grafite); font-size: var(--t-1); white-space: nowrap; }
   .problemas button { font: inherit; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); border-radius: var(--r-controle); padding: 4px 10px; cursor: pointer; }

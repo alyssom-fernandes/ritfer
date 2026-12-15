@@ -241,17 +241,43 @@ impl Nucleo {
         if mascaras.is_empty() {
             bail!("desenhe ao menos uma máscara");
         }
+        // as três formas do editor do Anki, no formato que ele grava (frações da imagem):
+        // rect: left, top, width, height; ellipse: left, top (o canto da caixa) e os raios
+        // rx, ry; polygon: left, top (o canto da caixa) e os pontos "x,y x,y ..."
         let num = |m: &Value, k: &str| m[k].as_f64().unwrap_or(0.0).clamp(0.0, 1.0);
         let oclusoes: Vec<String> = mascaras
             .iter()
             .enumerate()
             .map(|(i, m)| {
-                format!(
-                    "{{{{c{}::image-occlusion:rect:left={:.4}:top={:.4}:width={:.4}:height={:.4}:oi=1}}}}",
-                    i + 1, num(m, "left"), num(m, "top"), num(m, "width"), num(m, "height")
-                )
+                let forma = match m["forma"].as_str().unwrap_or("rect") {
+                    "ellipse" => format!(
+                        "ellipse:left={:.4}:top={:.4}:rx={:.4}:ry={:.4}",
+                        num(m, "left"), num(m, "top"), num(m, "width") / 2.0, num(m, "height") / 2.0
+                    ),
+                    "polygon" => {
+                        let pontos: Vec<String> = m["pontos"]
+                            .as_array()
+                            .map(|v| v.as_slice())
+                            .unwrap_or(&[])
+                            .iter()
+                            .map(|p| {
+                                let c = |j: usize| p[j].as_f64().unwrap_or(0.0).clamp(0.0, 1.0);
+                                format!("{:.4},{:.4}", c(0), c(1))
+                            })
+                            .collect();
+                        format!("polygon:left={:.4}:top={:.4}:points={}", num(m, "left"), num(m, "top"), pontos.join(" "))
+                    }
+                    _ => format!(
+                        "rect:left={:.4}:top={:.4}:width={:.4}:height={:.4}",
+                        num(m, "left"), num(m, "top"), num(m, "width"), num(m, "height")
+                    ),
+                };
+                format!("{{{{c{}::image-occlusion:{forma}:oi=1}}}}", i + 1)
             })
             .collect();
+        if mascaras.iter().any(|m| m["forma"].as_str() == Some("polygon") && m["pontos"].as_array().is_none_or(|v| v.len() < 3)) {
+            bail!("um polígono precisa de ao menos três pontos");
+        }
         let baralho = texto(p, "baralho")?;
         let deck_id = self.baralho_por_nome(baralho.trim())?;
         let _: OpChanges = pt.chamar(DECKS, "set_current_deck", &DeckId { did: deck_id })?;
