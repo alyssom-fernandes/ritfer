@@ -177,6 +177,23 @@ def teste_saude(saida: Path) -> None:
              f"aviso: {s['aviso']}")
 
 
+def teste_emergencia(saida: Path) -> None:
+    """Adiar e suspender tiram o cartão da fila, e o desfazer do Anki devolve."""
+    col = nova_copia(saida / "emergencia")
+    n = Repl(saida / "emergencia-dados")
+    n(m="abrir", caminho=str(col))
+    for acao in ("adiar", "suspender"):
+        antes = n(m="fila")["cartao"]["id"]
+        r = n(m=acao, card_id=antes)
+        depois = n(m="fila")["cartao"]["id"]
+        d = n(m="desfazer")
+        volta = n(m="fila")["cartao"]["id"]
+        conferir(f"F. {acao}: sai da fila e o desfazer devolve",
+                 r.get("ok") is True and depois != antes and d.get("ok") is True and volta == antes,
+                 f"{antes} -> {depois} -> {volta}")
+    n.fechar()
+
+
 def teste_primeira_abertura(saida: Path) -> None:
     """Sem coleção aberta (primeira abertura), importar um backup cria a coleção."""
     col = nova_copia(saida / "origem-import")
@@ -206,6 +223,7 @@ def main() -> None:
     teste_sync(saida)
     teste_saude(saida)
     teste_primeira_abertura(saida)
+    teste_emergencia(saida)
     print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
     if not all(resultados):
         sys.exit(1)

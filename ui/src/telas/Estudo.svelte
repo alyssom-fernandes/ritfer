@@ -2,7 +2,8 @@
   Estudo: denso, rápido e previsível (escopo 1 e 17.6). É um modo de foco: a barra
   do app some, e o topo tem só o caminho de volta, o baralho e o que falta.
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
-  Ctrl+Z desfaz; R toca o áudio de novo; Esc volta para Hoje.
+  Ctrl+Z desfaz; R toca o áudio de novo; "-" adia o cartão para amanhã; S suspende;
+  Esc volta para Hoje.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -89,6 +90,8 @@
   let anuncio = $state("");
   // "Desfazer Bom" logo depois de responder; depois de 5 s volta a "Desfazer"
   let ultimaNota = $state<number | null>(null);
+  // o que o Ctrl+Z desfaz, na ordem: respostas e as ações de emergência
+  let feitos: ("resposta" | "adiar" | "suspender")[] = [];
   $effect(() => {
     if (ultimaNota === null) return;
     const t = setTimeout(() => (ultimaNota = null), 5000);
@@ -138,6 +141,7 @@
       voarBatida(nota);
       anuncio = `${NOMES[nota - 1]}. Volta em ${cartao.rotulos[nota - 1] ?? ""}.`;
       ultimaNota = nota;
+      feitos.push("resposta");
       batidas = [...batidas, nota];
       tempos = [...tempos, Math.min(ms, 60_000)];
       fila = await nucleo.fila();
@@ -151,19 +155,40 @@
     }
   }
 
+  async function tirar(acao: "adiar" | "suspender") {
+    if (!cartao || ocupado) return;
+    ocupado = true;
+    try {
+      await (acao === "adiar" ? nucleo.adiar(cartao.id) : nucleo.suspender(cartao.id));
+      feitos.push(acao);
+      ultimaNota = null;
+      await carregar();
+      aviso = acao === "adiar" ? "Cartão adiado para amanhã." : "Cartão suspenso: não volta até você reativar.";
+    } catch (e) {
+      aviso = `Não deu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      ocupado = false;
+    }
+  }
+
   async function desfazer() {
-    if (ocupado || !batidas.length) return;
+    if (ocupado || !feitos.length) return;
     ocupado = true;
     try {
       const r = await nucleo.desfazer();
       if (r.ok) {
-        batidas = batidas.slice(0, -1);
-        tempos = tempos.slice(0, -1);
+        const ultimo = feitos.pop();
         ultimaNota = null;
         fimSessao = 0;
         await carregar();
-        revelado = true;
-        aviso = "Resposta desfeita. Responda de novo.";
+        if (ultimo === "resposta") {
+          batidas = batidas.slice(0, -1);
+          tempos = tempos.slice(0, -1);
+          revelado = true;
+          aviso = "Resposta desfeita. Responda de novo.";
+        } else {
+          aviso = ultimo === "adiar" ? "O cartão voltou para hoje." : "O cartão foi reativado.";
+        }
       }
     } finally {
       ocupado = false;
@@ -182,6 +207,8 @@
       return;
     }
     if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente)); return; }
+    if (e.key === "-") { tirar("adiar"); return; }
+    if (e.key === "s" || e.key === "S") { tirar("suspender"); return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
     if (revelado) {
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); responder(3); return; }
@@ -296,12 +323,14 @@
             </div>
           {/if}
           <div class="secundarios">
-            <button onclick={desfazer} disabled={!batidas.length || ocupado}>
+            <button onclick={desfazer} disabled={!batidas.length && !feitos.length || ocupado}>
               {ultimaNota ? `Desfazer ${NOMES[ultimaNota - 1]}` : "Desfazer"} <kbd>Ctrl Z</kbd>
             </button>
             {#if sons(cartao.frente).length || sons(cartao.verso).length}
               <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
             {/if}
+            <button onclick={() => tirar("adiar")} disabled={ocupado} title="O cartão sai da fila de hoje e volta amanhã">Adiar <kbd>-</kbd></button>
+            <button onclick={() => tirar("suspender")} disabled={ocupado} title="O cartão sai das revisões até você reativar">Suspender <kbd>S</kbd></button>
           </div>
         </div>
       {/if}

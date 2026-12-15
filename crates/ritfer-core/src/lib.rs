@@ -327,6 +327,22 @@ impl Nucleo {
                 )?;
                 Ok(json!({ "ok": true }))
             }
+            // ações de emergência no estudo: as duas entram no desfazer do Anki
+            "adiar" | "suspender" => {
+                use anki_proto::scheduler::bury_or_suspend_cards_request::Mode;
+                let id = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id"))?;
+                let modo = if p["m"] == "adiar" { Mode::BuryUser } else { Mode::Suspend };
+                let r: anki_proto::collection::OpChangesWithCount = pt.chamar(
+                    SCHED,
+                    "bury_or_suspend_cards",
+                    &anki_proto::scheduler::BuryOrSuspendCardsRequest {
+                        card_ids: vec![id],
+                        note_ids: vec![],
+                        mode: modo as i32,
+                    },
+                )?;
+                Ok(json!({ "ok": true, "cartoes": r.count }))
+            }
             "desfazer" => {
                 let status: UndoStatus = pt.chamar(COL, "get_undo_status", &Empty {})?;
                 if status.undo.is_empty() {

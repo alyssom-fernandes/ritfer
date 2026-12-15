@@ -138,6 +138,8 @@ export const nucleo = {
   fila: () => pedir<Fila>({ m: "fila" }),
   responder: (card_id: number, nota: 1 | 2 | 3 | 4, tempo_ms: number) =>
     pedir({ m: "responder", card_id, nota, tempo_ms }),
+  adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
+  suspender: (card_id: number) => pedir<{ ok: boolean }>({ m: "suspender", card_id }),
   desfazer: () => pedir<{ ok: boolean; desfeito?: string; motivo?: string }>({ m: "desfazer" }),
   historico: (dias: number) => pedir<{ dia_do_anki: number; dias: DiaHistorico[] }>({ m: "historico", dias }),
   resumo: () => pedir<Resumo>({ m: "resumo" }),
