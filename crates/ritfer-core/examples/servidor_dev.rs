@@ -7,7 +7,7 @@
 //   POST /ritfer        corpo = pedido JSON  ->  resposta do Nucleo
 //   GET  /midia/<nome>  arquivo da pasta de mídia, só leitura e só nessa pasta
 //
-// Uso: servidor_dev COLECAO.anki2 PASTA_DE_MIDIA
+// Uso: servidor_dev COLECAO.anki2 PASTA_DE_MIDIA [PASTA_DE_DADOS]
 
 use std::io::BufRead;
 use std::io::BufReader;
@@ -24,8 +24,10 @@ fn main() -> ritfer_core::Result<()> {
     let colecao = args.get(1).expect("uso: servidor_dev COLECAO.anki2 PASTA_DE_MIDIA");
     let midia = PathBuf::from(args.get(2).expect("falta a pasta de mídia")).canonicalize()?;
     let mut nucleo = ritfer_core::Nucleo::novo(DESCRIPTORS)?;
-    let abrir = serde_json::json!({ "m": "abrir", "caminho": colecao }).to_string();
-    println!("{}", nucleo.atender_texto(&abrir));
+    if let Some(pasta) = args.get(3) {
+        nucleo = nucleo.com_pasta_dados(pasta);
+    }
+    println!("{}", nucleo.abrir(std::path::Path::new(colecao))?);
 
     let ouvinte = TcpListener::bind("127.0.0.1:27800")?;
     println!("servidor de desenvolvimento em http://127.0.0.1:27800");

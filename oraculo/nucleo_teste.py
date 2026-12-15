@@ -1,0 +1,196 @@
+# Ritfer: testes de integração do ritfer-core (planejador, backups, sincronização).
+# Copyright (C) 2026 Alyssom Fernandes
+# Licença: GNU AGPL-3.0-or-later
+"""Conversa com o núcleo em Rust (exemplo `repl`) por um pipe, numa cópia da coleção.
+
+ A. Planejador limpo (escopo 17.13): depois de aplicar o plano, a única diferença
+    que o Anki do PC enxerga é o baralho "Recuperação", os cartões que entraram nele,
+    o baralho atual e as chaves ritfer:*. Ao encerrar, os cartões voltam como estavam.
+ B. Backup com mídia e restauração pelo núcleo.
+ C. Sincronização pelo núcleo com a junção das chaves ritfer:* (o cliente A é o Anki
+    oficial em Python; o B é o Ritfer).
+ D. Saúde do "Difícil" na coleção.
+
+Uso: python nucleo_teste.py DIR_SAIDA
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sqlite3
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from comum import abrir, nova_copia, recusar_perfil_real
+from servidor import ENDPOINT, SENHA, USUARIO, Servidor, entrar, sincronizar
+
+RAIZ = Path(__file__).resolve().parent.parent
+REPL = RAIZ / "target" / "debug" / "examples" / ("repl.exe" if sys.platform == "win32" else "repl")
+resultados: list[bool] = []
+
+
+def conferir(nome: str, ok: bool, detalhe: str = "") -> None:
+    resultados.append(ok)
+    print(("OK   " if ok else "FALHA"), nome, detalhe)
+
+
+class Repl:
+    def __init__(self, pasta_dados: Path):
+        self.p = subprocess.Popen([str(REPL), str(pasta_dados)], stdin=subprocess.PIPE,
+                                  stdout=subprocess.PIPE, text=True, encoding="utf-8")
+
+    def __call__(self, **pedido) -> dict:
+        self.p.stdin.write(json.dumps(pedido) + "\n")
+        self.p.stdin.flush()
+        return json.loads(self.p.stdout.readline())
+
+    def fechar(self) -> None:
+        self(m="fechar")
+        self.p.stdin.close()
+        self.p.wait(timeout=30)
+
+
+def tabela(caminho: Path, sql: str) -> list:
+    con = sqlite3.connect(f"file:{caminho.as_posix()}?mode=ro", uri=True)
+    try:
+        return con.execute(sql).fetchall()
+    finally:
+        con.close()
+
+
+def teste_plano(saida: Path) -> None:
+    col = nova_copia(saida / "plano")
+    cfg_antes = dict(tabela(col, "select key, val from config"))
+    cartoes_antes = {r[0]: r for r in tabela(col, "select id, did, odid, due, odue, queue, type, ivl from cards")}
+    decks_antes = {r[0] for r in tabela(col, "select name from decks")}
+    n = Repl(saida / "plano-dados")
+    n(m="abrir", caminho=str(col))
+    n(m="config_gravar", chave="ritfer:plano", valor={"modo": "prazo", "dias": 14})
+    r = n(m="plano_aplicar", cota=84)
+    conferir("A. plano aplicado", "deck_id" in r, json.dumps(r, ensure_ascii=False)[:160])
+    fila = n(m="fila")
+    conferir("A. a fila do dia vem do filtrado", fila.get("cartao") is not None,
+             f"contagens {fila.get('contagens')}")
+    n.fechar()
+
+    decks_depois = {r[0] for r in tabela(col, "select name from decks")}
+    conferir("A. só o baralho Recuperação a mais", decks_depois - decks_antes == {"Recuperação"},
+             str(decks_depois - decks_antes))
+    cfg_depois = dict(tabela(col, "select key, val from config"))
+    mudaram = {k for k in cfg_depois if cfg_antes.get(k) != cfg_depois[k]} | (cfg_antes.keys() - cfg_depois.keys())
+    fora = {k for k in mudaram if not k.startswith("ritfer:")} - {"curDeck", "activeDecks"}
+    conferir("A. config: só ritfer:*, curDeck e activeDecks mudaram", not fora, f"mudaram: {sorted(mudaram)}")
+    cartoes_depois = {r[0]: r for r in tabela(col, "select id, did, odid, due, odue, queue, type, ivl from cards")}
+    movidos = [c for c in cartoes_antes if cartoes_antes[c] != cartoes_depois[c]]
+    no_filtrado = [c for c in movidos if cartoes_depois[c][2] != 0]
+    conferir("A. só os cartões da cota mudaram, e todos foram para o filtrado",
+             len(movidos) == 84 and len(no_filtrado) == 84, f"{len(movidos)} mudaram, {len(no_filtrado)} no filtrado")
+
+    n = Repl(saida / "plano-dados")
+    n(m="abrir", caminho=str(col))
+    n(m="plano_encerrar")
+    n.fechar()
+    cartoes_fim = {r[0]: r for r in tabela(col, "select id, did, odid, due, odue, queue, type, ivl from cards")}
+    voltaram = all(cartoes_fim[c] == cartoes_antes[c] for c in cartoes_antes)
+    conferir("A. ao encerrar, os cartões voltam exatamente como estavam", voltaram)
+    conferir("A. e o baralho Recuperação some",
+             "Recuperação" not in {r[0] for r in tabela(col, "select name from decks")})
+
+
+def teste_backup(saida: Path) -> None:
+    col = nova_copia(saida / "backup")
+    n = Repl(saida / "backup-dados")
+    n(m="abrir", caminho=str(col))
+    b = n(m="backup_criar")
+    conferir("B. backup criado", "nome" in b, f"{b.get('nome')} ({b.get('bytes', 0) / 2**20:.1f} MB)")
+    fila = n(m="fila")
+    n(m="responder", card_id=fila["cartao"]["id"], nota=3, tempo_ms=4000)
+    revlog_depois = n(m="resumo")
+    lista = n(m="backups")
+    conferir("B. backup aparece na lista", any(i["nome"] == b.get("nome") for i in lista["itens"]))
+    r = n(m="backup_restaurar", nome=b["nome"])
+    conferir("B. restaurado, com backup da coleção anterior", r.get("ok") is True, str(r.get("backup_anterior")))
+    n.fechar()
+    revlog = tabela(col, "select count() from revlog")[0][0]
+    original = tabela(nova_copia(saida / "backup-ref"), "select count() from revlog")[0][0]
+    conferir("B. a resposta dada depois do backup sumiu (coleção voltou ao backup)", revlog == original,
+             f"revlog {revlog}, original {original}")
+    del revlog_depois
+
+
+def teste_sync(saida: Path) -> None:
+    with Servidor(saida / "servidor"):
+        a_col = nova_copia(saida / "a")
+        a = abrir(a_col)
+        auth_a = entrar(a)
+        conferir("C. A (Anki oficial) envia a coleção inteira", sincronizar(a, auth_a) == "completa-envio")
+
+        (saida / "b").mkdir(parents=True, exist_ok=True)
+        b_col = saida / "b" / "collection.anki2"
+        shutil.copyfile(nova_copia(saida / "vazia-ref"), b_col)  # B começa com a mesma base local
+        b = Repl(saida / "b-dados")
+        b(m="abrir", caminho=str(b_col))
+        b(m="entrar", usuario=USUARIO, senha=SENHA, endpoint=ENDPOINT)
+        r = b(m="sincronizar")
+        conferir("C. B (Ritfer) não faz completa sozinho", r.get("resultado") == "pede_completa", str(r))
+        r = b(m="sincronizar_completa", sentido="receber")
+        conferir("C. B recebe tudo, com snapshot antes", r.get("resultado") == "feita" and bool(r.get("snapshot")),
+                 str(r.get("snapshot")))
+
+        # B muda a chave offline; depois A responde e sincroniza primeiro
+        b(m="config_gravar", chave="ritfer:plano", valor={"modo": "prazo", "dias": 21})
+        time.sleep(1.1)
+        from anki.scheduler.v3 import CardAnswer
+        qc = a.sched.get_queued_cards(fetch_limit=1).cards[0]
+        card = a.get_card(qc.card.id)
+        card.start_timer()
+        a.sched.answer_card(a.sched.build_answer(card=card, states=qc.states, rating=CardAnswer.GOOD))
+        sincronizar(a, auth_a)
+        r = b(m="sincronizar")
+        conferir("C. B sincroniza com junção da chave", r.get("juncao") == ["ritfer:plano"], str(r))
+        conferir("C. a resposta de A desceu para B", r.get("desceram") == 1, f"desceram {r.get('desceram')}")
+        v = b(m="config_ler", chave="ritfer:plano")["valor"]
+        sincronizar(a, auth_a)
+        va = a.get_config("ritfer:plano", None)
+        conferir("C. a mudança de B sobreviveu e chegou em A", v.get("dias") == 21 and va and va.get("dias") == 21,
+                 f"B {v.get('dias')}, A {va and va.get('dias')}")
+        h = b(m="historico_sync")
+        conferir("C. histórico do aparelho com 3 sincronizações", len(h["itens"]) == 3,
+                 ", ".join(i["tipo"] + ":" + i["resultado"] for i in h["itens"]))
+        b.fechar()
+        a.close()
+
+
+def teste_saude(saida: Path) -> None:
+    col = nova_copia(saida / "saude")
+    n = Repl(saida / "saude-dados")
+    n(m="abrir", caminho=str(col))
+    s = n(m="saude")
+    n.fechar()
+    pct = lambda x: "—" if x is None else f"{100 * x:.0f}%"
+    conferir("D. saúde calculada", "aviso" in s,
+             f"{s['revisoes']} revisões, Difícil em {pct(s['fatia_dificil'])}; passou na seguinte: "
+             f"depois do Difícil {pct(s['passou_depois_dificil'])}, depois do Bom {pct(s['passou_depois_bom'])}; "
+             f"aviso: {s['aviso']}")
+
+
+def main() -> None:
+    saida = Path(sys.argv[1])
+    recusar_perfil_real(saida)
+    if saida.exists():
+        shutil.rmtree(saida)
+    saida.mkdir(parents=True)
+    teste_plano(saida)
+    teste_backup(saida)
+    teste_sync(saida)
+    teste_saude(saida)
+    print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
+    if not all(resultados):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

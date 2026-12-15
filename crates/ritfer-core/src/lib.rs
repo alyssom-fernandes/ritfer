@@ -14,6 +14,8 @@
 // O rslib não é modificado: tudo aqui usa a superfície pública dele.
 
 use std::collections::HashMap;
+use std::path::Path;
+use std::path::PathBuf;
 use std::time::Instant;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -43,13 +45,7 @@ use anki_proto::scheduler::GetQueuedCardsRequest;
 use anki_proto::scheduler::QueuedCards;
 use anki_proto::scheduler::SchedTimingTodayResponse;
 use anki_proto::scheduler::SchedulingStates;
-use anki_proto::sync::sync_collection_response::ChangesRequired;
-use anki_proto::sync::sync_status_response::Required;
 use anki_proto::sync::SyncAuth;
-use anki_proto::sync::SyncCollectionRequest;
-use anki_proto::sync::SyncCollectionResponse;
-use anki_proto::sync::SyncLoginRequest;
-use anki_proto::sync::SyncStatusResponse;
 pub use anyhow::Result;
 use anyhow::anyhow;
 use anyhow::bail;
@@ -131,13 +127,30 @@ const SYNC: &str = "BackendSyncService";
 const RENDER: &str = "BackendCardRenderingService";
 const SEARCH: &str = "BackendSearchService";
 const CONFIG: &str = "BackendConfigService";
+const IMPEXP: &str = "BackendImportExportService";
 
 // ---------------------------------------------------------------- contrato
 
+mod dados;
+mod plano;
+mod saude;
+mod sync;
+
 /// O contrato de aplicação: recebe um pedido JSON, devolve uma resposta JSON.
+///
+/// A casca (Tauri, wasm, servidor de desenvolvimento) cria o `Nucleo`, diz onde
+/// ficam os dados do app (`com_pasta_dados`) e abre a coleção pelos métodos Rust
+/// (`abrir`, `importar_colpkg`). A interface só manda JSON e nunca passa caminho
+/// de arquivo, a não ser que a casca permita (`permitir_caminhos`, só para os
+/// testes e o experimento wasm).
 pub struct Nucleo {
     ponte: Ponte,
     auth: Option<SyncAuth>,
+    servidor: Option<Value>,
+    server_media_usn: Option<i32>,
+    colecao: Option<PathBuf>,
+    pasta_dados: Option<PathBuf>,
+    permitir_caminhos: bool,
 }
 
 impl Nucleo {
@@ -145,11 +158,78 @@ impl Nucleo {
         Ok(Self {
             ponte: Ponte::nova(descritores)?,
             auth: None,
+            servidor: None,
+            server_media_usn: None,
+            colecao: None,
+            pasta_dados: None,
+            permitir_caminhos: false,
         })
+    }
+
+    /// Pasta dos dados do app neste aparelho: backups, histórico de sincronização e
+    /// o login do servidor. Lê o login gravado, se houver.
+    pub fn com_pasta_dados(mut self, pasta: impl Into<PathBuf>) -> Self {
+        let pasta = pasta.into();
+        let _ = std::fs::create_dir_all(&pasta);
+        self.pasta_dados = Some(pasta);
+        self.carregar_login();
+        self
+    }
+
+    /// Deixa a interface mandar `abrir` com caminho (testes e experimento wasm).
+    pub fn permitir_caminhos(mut self, sim: bool) -> Self {
+        self.permitir_caminhos = sim;
+        self
     }
 
     pub fn ponte(&self) -> &Ponte {
         &self.ponte
+    }
+
+    pub fn colecao(&self) -> Option<&Path> {
+        self.colecao.as_deref()
+    }
+
+    /// Abre a coleção (o arquivo collection.anki2; a mídia fica ao lado).
+    pub fn abrir(&mut self, caminho: &Path) -> Result<Value> {
+        let (midia, midia_db) = caminhos_de_midia(caminho);
+        // como o Anki do computador: a pasta de mídia existe sempre (o backup exige)
+        std::fs::create_dir_all(&midia)?;
+        let _: Empty = self.ponte.chamar(
+            COL,
+            "open_collection",
+            &OpenCollectionRequest {
+                collection_path: caminho.to_string_lossy().into(),
+                media_folder_path: midia.to_string_lossy().into(),
+                media_db_path: midia_db.to_string_lossy().into(),
+            },
+        )?;
+        self.colecao = Some(caminho.to_path_buf());
+        let hoje: SchedTimingTodayResponse =
+            self.ponte.chamar(SCHED, "sched_timing_today", &Empty {})?;
+        Ok(json!({ "ok": true, "dia_do_anki": hoje.days_elapsed }))
+    }
+
+    /// Fecha a coleção, se estiver aberta. O caminho fica guardado para reabrir.
+    pub fn fechar(&mut self) -> Result<()> {
+        let r: Result<Empty> = self.ponte.chamar(
+            COL,
+            "close_collection",
+            &CloseCollectionRequest {
+                downgrade_to_schema11: false,
+            },
+        );
+        match r {
+            Ok(_) => Ok(()),
+            Err(e) if e.to_string().to_lowercase().contains("not open") => Ok(()),
+            Err(e) => Err(e),
+        }
+    }
+
+    fn aberta(&self) -> bool {
+        let r: Result<SchedTimingTodayResponse> =
+            self.ponte.chamar(SCHED, "sched_timing_today", &Empty {});
+        r.is_ok()
     }
 
     /// Atende um pedido em texto JSON. Erros viram `{"erro": "..."}`; nunca entra em pânico.
@@ -172,30 +252,20 @@ impl Nucleo {
     pub fn atender(&mut self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
         match p["m"].as_str().unwrap_or("") {
+            "estado" => Ok(json!({
+                "aberta": self.aberta(),
+                "servidor": self.servidor.clone(),
+                "pode_importar": self.colecao.is_some() || self.pasta_dados.is_some(),
+            })),
             "abrir" => {
-                let caminho = texto(p, "caminho")?;
-                let base = caminho.trim_end_matches(".anki2");
-                let _: Empty = pt.chamar(
-                    COL,
-                    "open_collection",
-                    &OpenCollectionRequest {
-                        collection_path: caminho.clone(),
-                        media_folder_path: format!("{base}.media"),
-                        media_db_path: format!("{base}.media.db2"),
-                    },
-                )?;
-                let hoje: SchedTimingTodayResponse =
-                    pt.chamar(SCHED, "sched_timing_today", &Empty {})?;
-                Ok(json!({ "ok": true, "dia_do_anki": hoje.days_elapsed }))
+                if !self.permitir_caminhos {
+                    bail!("a interface não abre coleções por caminho");
+                }
+                let caminho = PathBuf::from(texto(p, "caminho")?);
+                self.abrir(&caminho)
             }
             "fechar" => {
-                let _: Empty = pt.chamar(
-                    COL,
-                    "close_collection",
-                    &CloseCollectionRequest {
-                        downgrade_to_schema11: false,
-                    },
-                )?;
+                self.fechar()?;
                 Ok(json!({ "ok": true }))
             }
             "baralhos" => {
@@ -265,51 +335,10 @@ impl Nucleo {
                     .collect();
                 Ok(json!({ "dia_do_anki": hoje.days_elapsed, "dias": por_dia }))
             }
-            "resumo" => {
-                // o que o planejador de atraso precisa (escopo 17.2): acúmulo real,
-                // dias sem estudar e o tempo médio por resposta, medido no revlog
-                let vencidos: anki_proto::search::SearchResponse = pt.chamar(
-                    SEARCH,
-                    "search_cards",
-                    &anki_proto::search::SearchRequest {
-                        search: "is:due -is:suspended -is:buried".into(),
-                        order: None,
-                    },
-                )?;
-                let hoje: SchedTimingTodayResponse =
-                    pt.chamar(SCHED, "sched_timing_today", &Empty {})?;
-                let fim_ms = hoje.next_day_at * 1000;
-                let ultimo = pt.consultar(
-                    "select (?1 - max(id)) / 86400000 from revlog where ease > 0",
-                    json!([fim_ms]),
-                )?;
-                let media = pt.consultar(
-                    "select avg(time), count() from (select time from revlog \
-                     where ease > 0 order by id desc limit 1000)",
-                    json!([]),
-                )?;
-                let total = pt.consultar("select count() from cards", json!([]))?;
-                Ok(json!({
-                    "vencidos": vencidos.ids.len(),
-                    "dias_sem_estudar": ultimo.first().and_then(|l| l.first()).cloned().unwrap_or(Value::Null),
-                    "media_ms_resposta": media.first().and_then(|l| l.first()).cloned().unwrap_or(Value::Null),
-                    "respostas_na_media": media.first().and_then(|l| l.get(1)).cloned().unwrap_or(Value::Null),
-                    "cartoes": total.first().and_then(|l| l.first()).cloned().unwrap_or(Value::Null),
-                    "dia_do_anki": hoje.days_elapsed,
-                    "proximo_dia_ms": fim_ms,
-                }))
-            }
+            "resumo" => self.resumo(),
             "config_ler" => {
                 let chave = chave_ritfer(p)?;
-                let r: Result<anki_proto::generic::Json> = pt.chamar(
-                    CONFIG,
-                    "get_config_json",
-                    &anki_proto::generic::String { val: chave },
-                );
-                Ok(match r {
-                    Ok(j) => json!({ "valor": serde_json::from_slice::<Value>(&j.json)? }),
-                    Err(_) => json!({ "valor": null }),
-                })
+                Ok(json!({ "valor": self.ler_config(&chave)? }))
             }
             "config_gravar" => {
                 // estado próprio do app na tabela config da coleção (escopo 17.9);
@@ -319,62 +348,98 @@ impl Nucleo {
                 if let Some(obj) = valor.as_object_mut() {
                     obj.insert("mtime".into(), json!(agora_ms()));
                 }
-                let _: Empty = pt.chamar(
-                    CONFIG,
-                    "set_config_json_no_undo",
-                    &anki_proto::config::SetConfigJsonRequest {
-                        key: chave,
-                        value_json: serde_json::to_vec(&valor)?,
-                        undoable: false,
-                    },
-                )?;
+                self.gravar_config(&chave, &valor)?;
                 Ok(json!({ "ok": true, "valor": valor }))
             }
-            "entrar" => {
-                let auth: SyncAuth = pt.chamar(
-                    SYNC,
-                    "sync_login",
-                    &SyncLoginRequest {
-                        username: texto(p, "usuario")?,
-                        password: texto(p, "senha")?,
-                        endpoint: p["endpoint"].as_str().map(str::to_string),
-                    },
-                )?;
-                self.auth = Some(auth);
-                Ok(json!({ "ok": true }))
-            }
-            "estado_sync" => {
-                let auth = self.auth.clone().ok_or_else(|| anyhow!("faça \"entrar\" antes"))?;
-                let r: SyncStatusResponse = pt.chamar(SYNC, "sync_status", &auth)?;
-                let estado = match r.required() {
-                    Required::NoChanges => "em_dia",
-                    Required::NormalSync => "normal",
-                    Required::FullSync => "completa",
-                };
-                Ok(json!({ "estado": estado }))
-            }
-            "sincronizar" => {
-                let auth = self.auth.clone().ok_or_else(|| anyhow!("faça \"entrar\" antes"))?;
-                let r: SyncCollectionResponse = pt.chamar(
-                    SYNC,
-                    "sync_collection",
-                    &SyncCollectionRequest {
-                        auth: Some(auth),
-                        sync_media: false,
-                    },
-                )?;
-                // Sincronização completa nunca acontece sozinha (escopo, seção 7): a
-                // interface mostra os dois lados e só depois pede o sentido.
-                let resultado = match r.required() {
-                    ChangesRequired::NoChanges | ChangesRequired::NormalSync => "feita",
-                    ChangesRequired::FullSync => "pede_completa",
-                    ChangesRequired::FullDownload => "pede_receber_tudo",
-                    ChangesRequired::FullUpload => "pede_enviar_tudo",
-                };
-                Ok(json!({ "resultado": resultado, "mensagem": r.server_message }))
-            }
+            // sincronização (sync.rs)
+            "entrar" => self.entrar(p),
+            "sair" => self.sair(),
+            "estado_sync" => self.estado_sync(),
+            "sincronizar" => self.sincronizar(),
+            "sincronizar_completa" => self.sincronizar_completa(p),
+            "estado_midia" => self.estado_midia(),
+            "historico_sync" => self.ler_historico_sync(),
+            // backups (dados.rs)
+            "backup_criar" => self.criar_backup("manual"),
+            "backups" => self.listar_backups(),
+            "backup_restaurar" => self.restaurar_backup(&texto(p, "nome")?),
+            // planejador (plano.rs) e saúde (saude.rs)
+            "plano_aplicar" => self.plano_aplicar(p),
+            "plano_encerrar" => self.plano_encerrar(),
+            "saude" => self.saude(),
             outro => bail!("pedido desconhecido: {outro:?}"),
         }
+    }
+
+    fn resumo(&self) -> Result<Value> {
+        // o que o planejador de atraso precisa (escopo 17.2): acúmulo real,
+        // dias sem estudar e o tempo médio por resposta, medido no revlog
+        let pt = &self.ponte;
+        let vencidos = self.contar("is:due -is:suspended -is:buried")?;
+        let em_filtrados = self.contar("is:due -is:suspended -is:buried deck:filtered")?;
+        let hoje: SchedTimingTodayResponse = pt.chamar(SCHED, "sched_timing_today", &Empty {})?;
+        let fim_ms = hoje.next_day_at * 1000;
+        let ultimo = pt.consultar(
+            "select (?1 - max(id)) / 86400000 from revlog where ease > 0",
+            json!([fim_ms]),
+        )?;
+        let media = pt.consultar(
+            "select avg(time), count() from (select time from revlog \
+             where ease > 0 order by id desc limit 1000)",
+            json!([]),
+        )?;
+        let total = pt.consultar("select count() from cards", json!([]))?;
+        let primeira = |l: &Vec<Vec<Value>>, i: usize| {
+            l.first().and_then(|x| x.get(i)).cloned().unwrap_or(Value::Null)
+        };
+        Ok(json!({
+            "vencidos": vencidos,
+            "vencidos_em_filtrados": em_filtrados,
+            "dias_sem_estudar": primeira(&ultimo, 0),
+            "media_ms_resposta": primeira(&media, 0),
+            "respostas_na_media": primeira(&media, 1),
+            "cartoes": primeira(&total, 0),
+            "dia_do_anki": hoje.days_elapsed,
+            "proximo_dia_ms": fim_ms,
+        }))
+    }
+
+    /// Quantos cartões uma busca do Anki encontra.
+    fn contar(&self, busca: &str) -> Result<usize> {
+        let r: anki_proto::search::SearchResponse = self.ponte.chamar(
+            SEARCH,
+            "search_cards",
+            &anki_proto::search::SearchRequest {
+                search: busca.into(),
+                order: None,
+            },
+        )?;
+        Ok(r.ids.len())
+    }
+
+    fn ler_config(&self, chave: &str) -> Result<Value> {
+        let r: Result<anki_proto::generic::Json> = self.ponte.chamar(
+            CONFIG,
+            "get_config_json",
+            &anki_proto::generic::String { val: chave.into() },
+        );
+        Ok(match r {
+            Ok(j) => serde_json::from_slice::<Value>(&j.json)?,
+            Err(_) => Value::Null,
+        })
+    }
+
+    fn gravar_config(&self, chave: &str, valor: &Value) -> Result<()> {
+        let _: Empty = self.ponte.chamar(
+            CONFIG,
+            "set_config_json_no_undo",
+            &anki_proto::config::SetConfigJsonRequest {
+                key: chave.into(),
+                value_json: serde_json::to_vec(valor)?,
+                undoable: false,
+            },
+        )?;
+        Ok(())
     }
 
     fn fila(&self) -> Result<Value> {
@@ -522,6 +587,16 @@ fn agora_ms() -> i64 {
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_millis() as i64)
         .unwrap_or(0)
+}
+
+/// A mídia fica ao lado da coleção, como no Anki: collection.media e collection.media.db2.
+pub fn caminhos_de_midia(colecao: &Path) -> (PathBuf, PathBuf) {
+    let base = colecao.with_extension("");
+    let base = base.to_string_lossy();
+    (
+        PathBuf::from(format!("{base}.media")),
+        PathBuf::from(format!("{base}.media.db2")),
+    )
 }
 
 fn agora_s() -> i64 {
