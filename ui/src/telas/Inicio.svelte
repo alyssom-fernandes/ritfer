@@ -167,9 +167,9 @@
               <button onclick={() => estudarBaralho(b)}>
                 <span class="nome">{b.nome}</span>
                 <span class="quanto" aria-label="{n} para hoje: {b.novos} novos, {b.aprendizado} aprendendo, {b.revisao} para revisar">
-                  {#if b.novos}<span class="novo">{numero.format(b.novos)}</span>{/if}
-                  {#if b.aprendizado}<span class="aprendizado">{numero.format(b.aprendizado)}</span>{/if}
-                  {#if b.revisao}<span class="revisao">{numero.format(b.revisao)}</span>{/if}
+                  {#if b.novos}<span class="novo">{numero.format(b.novos)} <small>{b.novos === 1 ? "novo" : "novos"}</small></span>{/if}
+                  {#if b.aprendizado}<span class="aprendizado">{numero.format(b.aprendizado)} <small>aprendendo</small></span>{/if}
+                  {#if b.revisao}<span class="revisao">{numero.format(b.revisao)} <small>revisar</small></span>{/if}
                 </span>
               </button>
             </li>
@@ -253,7 +253,8 @@
     background: var(--ritmo);
     vertical-align: middle;
   }
-  .quanto { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 108%; }
+  .quanto { display: flex; gap: var(--e4); font-weight: 600; font-stretch: 108%; }
+  .quanto small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
   .novo { color: var(--c-novo); }
   .aprendizado { color: var(--c-aprendizado); }
   .revisao { color: var(--c-revisao); }

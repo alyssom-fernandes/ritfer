@@ -17,11 +17,11 @@ const pranchas = [
     nome: "ritfer-computador.png", colunas: 2, largura: 2600,
     itens: [
       ["pc-dark-02-hoje.png", "Hoje: o estado, a linha do ritmo e o plano de retomada"],
-      ["pc-dark-05-estudo-frente.png", "Estudo: a pergunta"],
-      ["pc-dark-06-estudo-verso.png", "Estudo: a resposta e as quatro notas"],
-      ["pc-dark-07-estudo-compasso.png", "Estudo: o compasso da sessão (uma batida por resposta)"],
-      ["pc-dark-13-estudo-fim.png", "Fim da sessão"],
-      ["pc-dark-09-hoje-depois.png", "Hoje, depois de estudar"],
+      ["pc-dark-05-estudo-frente.png", "Sessão do plano (baralho Recuperação, cota 10): a pergunta"],
+      ["pc-dark-06-estudo-verso.png", "Sessão do plano: a resposta e as quatro notas"],
+      ["pc-dark-07-estudo-compasso.png", "Sessão do plano: 6 de 10 batidas no compasso"],
+      ["pc-dark-13-estudo-fim.png", "Outra sessão, no baralho Estresse (5 cartões): o fim"],
+      ["pc-dark-09-hoje-depois.png", "Hoje, depois da sessão do plano (uma resposta desfeita)"],
       ["pc-dark-10-dados.png", "Dados: sincronização, backups e coleção"],
       ["pc-dark-12-dados-confirmar-restaurar.png", "Dados: confirmar antes de restaurar"],
     ],
@@ -33,7 +33,7 @@ const pranchas = [
       ["iphone-dark-05-estudo-frente.png", "Pergunta"],
       ["iphone-dark-06-estudo-verso.png", "Resposta"],
       ["iphone-dark-07-estudo-compasso.png", "Compasso"],
-      ["iphone-dark-13-estudo-fim.png", "Fim da sessão"],
+      ["iphone-dark-13-estudo-fim.png", "Fim (baralho Estresse)"],
     ],
   },
   {
@@ -41,7 +41,7 @@ const pranchas = [
     itens: [
       ["pc-light-02-hoje.png", "Hoje"],
       ["pc-light-06-estudo-verso.png", "Estudo"],
-      ["pc-light-13-estudo-fim.png", "Fim da sessão"],
+      ["pc-light-13-estudo-fim.png", "Fim (baralho Estresse)"],
     ],
   },
   {

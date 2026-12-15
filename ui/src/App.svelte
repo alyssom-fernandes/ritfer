@@ -77,7 +77,7 @@
   {#if tela.nome !== "estudo"}
   <header class="barra">
     <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
-      <Marca />
+      <Marca tamanho={24} />
       <span>Ritfer</span>
     </button>
     {#if tela.nome !== "boas-vindas" && tela.nome !== "carregando"}

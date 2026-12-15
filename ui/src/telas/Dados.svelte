@@ -187,7 +187,8 @@
 
   const nomeDoTipo = { normal: "Normal", "completa-enviar": "Completa, enviou", "completa-receber": "Completa, recebeu" } as const;
   function descrever(i: ItemSync): string {
-    if (i.resultado === "erro") return `Falhou: ${i.erro ?? "erro desconhecido"}`;
+    // a mensagem do Anki pode trazer o erro da biblioteca de rede, em inglês: na lista fica só o resumo
+    if (i.resultado === "erro") return ehRede(i.erro ?? "") ? "Falhou: o servidor não respondeu" : "Falhou: veja o detalhe ao sincronizar de novo";
     if (i.resultado === "pede_completa" || i.resultado.startsWith("pede_")) return "Parou: o servidor pediu sincronização completa";
     if (i.tipo !== "normal") return i.snapshot ? "Com backup antes" : "";
     const p = [];
@@ -250,7 +251,7 @@
               ? "Pode ser a internet ou o servidor fora do ar. Nada se perdeu: as revisões deste aparelho continuam aqui e sobem quando der certo."
               : "Nada se perdeu: as revisões deste aparelho continuam aqui. Se o erro voltar, crie um backup antes de tentar de novo."}
           </p>
-          <p class="motivo">{erroSync.texto}</p>
+          <details class="tecnico"><summary>Detalhe técnico</summary><p>{erroSync.texto}</p></details>
           <p class="motivo">
             {ultimaBoa ? `A última sincronização que deu certo foi em ${quando.format(new Date(ultimaBoa.quando_ms))}.` : "Este aparelho ainda não sincronizou nenhuma vez."}
           </p>
@@ -328,7 +329,7 @@
         <strong>O backup não foi criado.</strong>
         <p>A coleção não mudou, e os backups anteriores continuam guardados. Se o disco estiver cheio,
           libere espaço e tente de novo.</p>
-        <p class="motivo">{erroBackup}</p>
+        <details class="tecnico"><summary>Detalhe técnico</summary><p>{erroBackup}</p></details>
       </div>
     {/if}
     <div class="acoes">
@@ -349,7 +350,7 @@
                 <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
               </span>
             {:else}
-              <button class="discreto" onclick={() => (confirmar = b.nome)} disabled={!!ocupado}>Restaurar</button>
+              <button class="discreto" onclick={() => { confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
             {/if}
             {#if confirmar === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
@@ -561,6 +562,9 @@
   .quadro strong { font-weight: 650; }
   .quadro p { margin: 0; color: var(--grafite); max-width: 62ch; }
   .quadro .motivo { font-size: var(--t-1); }
+  .tecnico { font-size: var(--t-1); color: var(--grafite); }
+  .tecnico summary { cursor: pointer; width: fit-content; padding: 4px 0; }
+  .tecnico p { margin: 4px 0 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
   .tempo { margin-left: var(--e2); color: var(--tinta); font-weight: 600; font-stretch: 108%; }
   /* barra sem porcentagem: o trecho anda de um lado ao outro; sem movimento, fica parada no meio */
   .indeterminada { height: 4px; border-radius: 999px; background: var(--ritmo-suave); overflow: hidden; margin: 4px 0; }

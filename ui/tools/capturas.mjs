@@ -147,6 +147,8 @@ for (const f of formatos) {
     // Baralhos: a árvore, a busca com a sintaxe do Anki e a edição a partir de um resultado
     await pg.click("nav button:has-text('Baralhos')");
     await pg.waitForSelector("tbody .estudar");
+    // abre os subbaralhos recolhidos, para a árvore aparecer inteira
+    for (const b of await pg.$$("tbody .abrir[aria-expanded='false']")) await b.click();
     await foto("14-baralhos");
     await pg.fill("#campo-busca", "compass");
     await pg.waitForSelector(".resultados li button");

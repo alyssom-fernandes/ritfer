@@ -393,7 +393,7 @@
       <dl class="resumo">
         <div><dt>Respostas</dt><dd>{batidas.length}</dd></div>
         <div><dt>Tempo</dt><dd>{duracao}</dd></div>
-        {#if segMedio}<div><dt>Por cartão</dt><dd>{segMedio.toFixed(1).replace(".", ",")} s</dd></div>{/if}
+        {#if segMedio}<div><dt>Por cartão</dt><dd>{segMedio.toFixed(segMedio < 1 ? 2 : 1).replace(".", ",")} s</dd></div>{/if}
       </dl>
       {#if batidas.length}
         <ul class="por-nota" aria-label="Respostas por nota">
@@ -634,8 +634,9 @@
   .nota:active, .nota.pressionado { transform: scale(0.97); border-color: var(--cor); }
   .nota.pressionado::before { opacity: 0.14; }
   .nota:disabled { cursor: progress; }
-  .nome { grid-area: nome; font-weight: 620; position: relative; }
-  .intervalo { grid-area: intervalo; color: var(--cor-texto); font-weight: 600; font-stretch: 108%; font-size: var(--t-1); position: relative; }
+  /* o intervalo é a informação de ritmo: ele lidera, o nome da nota acompanha */
+  .nome { grid-area: nome; font-weight: 560; font-size: var(--t-1); color: var(--grafite); position: relative; }
+  .intervalo { grid-area: intervalo; color: var(--cor-texto); font-weight: 680; font-stretch: 110%; font-size: var(--t1); letter-spacing: 0.005em; line-height: 1.2; position: relative; }
   .nota kbd { grid-area: tecla; align-self: center; position: relative; }
   /* botão estreito (fonte grande, zoom): a tecla sai e o nome não quebra no meio */
   .nota { container-type: inline-size; }
@@ -739,6 +740,7 @@
     /* o compasso e o "x de y" já dizem o que falta: as contagens saem no celular */
     .contagens { display: none; }
     .nome { font-size: var(--t-1); }
+    .intervalo { font-size: var(--t0); }
     .secundarios kbd, .mostrar kbd, .primario kbd { display: none; }
     .mostrar { padding: 18px; }
     .resumo { gap: var(--e5); }
