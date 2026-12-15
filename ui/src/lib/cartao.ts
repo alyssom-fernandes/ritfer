@@ -74,6 +74,15 @@ html.longo .ritfer-pergunta{position:sticky;top:-40px;z-index:1;margin:-40px -36
   opacity:.72;cursor:pointer}
 html.longo.pergunta-aberta .ritfer-pergunta{max-height:none;opacity:1;-webkit-mask-image:none;mask-image:none}
 @media (max-width:559px){html.longo .ritfer-pergunta{top:-28px;margin:-28px -24px 0;padding:28px 24px 10px}}
+/* resposta digitada: a comparação do Anki (compare_answer), legível nos dois temas */
+#typeans{width:100%;box-sizing:border-box;line-height:1.75}
+code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
+.ritfer-digitado{margin:4px 0 18px;text-align:center}
+.typeGood{background:#c6efd2;color:#0b2a17;border-radius:3px}
+.typeBad{background:#ffd3cd;color:#3d0b05;border-radius:3px}
+.typeMissed{background:#dfe0e8;color:#171a2c;border-radius:3px}
+#typearrow{opacity:.6}
+.ritfer-aviso{font-size:15px;opacity:.75}
 hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(233,235,245,.14)" : "rgba(23,26,44,.12)"};margin:22px 0}
 ${animacao}</style>
 <style>${css}</style><style>${tema}</style>

@@ -131,6 +131,7 @@ const IMPEXP: &str = "BackendImportExportService";
 
 // ---------------------------------------------------------------- contrato
 
+mod cartoes;
 mod dados;
 mod plano;
 mod saude;
@@ -301,6 +302,8 @@ impl Nucleo {
                 Ok(json!({ "ok": true }))
             }
             "fila" => self.fila(),
+            // resposta digitada (cartoes.rs)
+            "comparar" => self.comparar(p),
             "responder" => {
                 let card_id = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id"))?;
                 let estados: SchedulingStates =
@@ -509,6 +512,8 @@ impl Nucleo {
             Some(estados) => pt.chamar(SCHED, "describe_next_states", estados)?,
             None => StringList::default(),
         };
+        let (frente, verso, digitar) =
+            self.lados_com_digitar(card, juntar(&r.question_nodes), juntar(&r.answer_nodes))?;
         let fila_nome = match qc.queue {
             0 => "novo",
             1 => "aprendizado",
@@ -518,8 +523,9 @@ impl Nucleo {
             "cartao": {
                 "id": card.id,
                 "fila": fila_nome,
-                "frente": juntar(&r.question_nodes),
-                "verso": juntar(&r.answer_nodes),
+                "frente": frente,
+                "verso": verso,
+                "digitar": digitar,
                 "css": r.css,
                 "rotulos": rotulos.vals.iter().map(|r| rotulo_curto(r)).collect::<Vec<_>>(),
             },

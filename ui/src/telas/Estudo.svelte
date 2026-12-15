@@ -3,7 +3,8 @@
   do app some, e o topo tem só o caminho de volta, o baralho e o que falta.
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
   Ctrl+Z desfaz; R toca o áudio de novo; "-" adia o cartão para amanhã; S suspende;
-  Esc volta para Hoje.
+  Esc volta para Hoje. Cartão com resposta digitada ({{type:Campo}}): o campo de texto
+  fica abaixo do cartão, fora do iframe, e o Enter confere e mostra a resposta.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -69,6 +70,15 @@
 
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
   const cartao = $derived(fila?.cartao ?? null);
+  // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
+  let digitado = $state("");
+  let versoComparado = $state<string | null>(null);
+  const MARCA = /\[\[type:[^\]]*\]\]/g;
+  const cartaoVisto = $derived(
+    cartao && cartao.digitar
+      ? { ...cartao, verso: versoComparado ?? cartao.verso.replace(MARCA, "") }
+      : cartao,
+  );
   const contagens = $derived<Contagens>(fila?.contagens ?? { novos: 0, aprendizado: 0, revisao: 0 });
   const metaFeita = $derived(meta > 0 && batidas.length >= meta && !continuar);
   const acabou = $derived(!!fila && !cartao);
@@ -102,11 +112,17 @@
     if ((metaFeita || acabou) && !fimSessao) fimSessao = performance.now();
   });
 
-  async function carregar() {
-    fila = await nucleo.fila();
+  function novoCartao(f: Fila) {
+    fila = f;
     revelado = false;
+    digitado = "";
+    versoComparado = null;
     inicioCartao = performance.now();
-    if (fila.cartao) tocar(sons(fila.cartao.frente));
+    if (f.cartao) tocar(sons(f.cartao.frente));
+  }
+
+  async function carregar() {
+    novoCartao(await nucleo.fila());
   }
 
   function tocar(lista: string[]) {
@@ -122,11 +138,39 @@
     proximo();
   }
 
-  function revelar() {
-    if (!cartao || revelado) return;
+  async function mostrarVerso(c: NonNullable<typeof cartao>) {
+    if (c.digitar) {
+      try {
+        const r = await nucleo.comparar(c.id, digitado);
+        versoComparado = r.verso;
+        if (digitado) {
+          anuncio = r.certo
+            ? "Você digitou a resposta certa."
+            : "A resposta digitada tem diferenças. A comparação está no cartão.";
+        }
+      } catch (e) {
+        aviso = `A comparação não saiu: ${e instanceof Error ? e.message : e}`;
+      }
+    }
     revelado = true;
-    const daFrente = new Set(sons(cartao.frente));
-    tocar(sons(cartao.verso).filter((s) => !daFrente.has(s)));
+  }
+
+  async function revelar() {
+    if (!cartao || revelado || ocupado) return;
+    const c = cartao;
+    ocupado = true;
+    try {
+      await mostrarVerso(c);
+    } finally {
+      ocupado = false;
+    }
+    const daFrente = new Set(sons(c.frente));
+    tocar(sons(c.verso).filter((s) => !daFrente.has(s)));
+  }
+
+  /** Foca o campo da resposta digitada quando o cartão aparece. */
+  function focar(el: HTMLInputElement) {
+    requestAnimationFrame(() => el.focus({ preventScroll: true }));
   }
 
   async function responder(nota: 1 | 2 | 3 | 4) {
@@ -144,10 +188,7 @@
       feitos.push("resposta");
       batidas = [...batidas, nota];
       tempos = [...tempos, Math.min(ms, 60_000)];
-      fila = await nucleo.fila();
-      revelado = false;
-      inicioCartao = performance.now();
-      if (fila.cartao) tocar(sons(fila.cartao.frente));
+      novoCartao(await nucleo.fila());
     } catch (e) {
       aviso = `A resposta não foi gravada: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -184,7 +225,7 @@
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
           tempos = tempos.slice(0, -1);
-          revelado = true;
+          if (cartao) await mostrarVerso(cartao);
           aviso = "Resposta desfeita. Responda de novo.";
         } else {
           aviso = ultimo === "adiar" ? "O cartão voltou para hoje." : "O cartão foi reativado.";
@@ -197,6 +238,8 @@
 
   function tecla(e: KeyboardEvent) {
     if (e.repeat || e.altKey || e.metaKey) return;
+    // num campo de texto as teclas são do texto (o campo trata o próprio Enter e Esc)
+    if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.ctrlKey) {
       if (e.key.toLowerCase() === "z") { e.preventDefault(); desfazer(); }
       return;
@@ -296,7 +339,7 @@
         {#if cartao}
           {#key cartao.id}
             <div class="cartao" in:fly={{ y: 20, duration: 240, easing: quintOut, opacity: 0 }} out:fly={{ y: -14, duration: 110, easing: cubicOut, opacity: 0 }}>
-              <PalcoCartao {cartao} {revelado} />
+              <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} />
             </div>
           {/key}
         {/if}
@@ -304,9 +347,28 @@
 
       {#if cartao}
         <div class="controles">
+          {#if cartao.digitar && !revelado}
+            <label class="digitar" in:fade={{ duration: 120 }}>
+              <span class="so-leitor">Digite a resposta e aperte Enter para conferir</span>
+              <input
+                bind:value={digitado}
+                use:focar
+                placeholder="Digite a resposta"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="done"
+                disabled={ocupado}
+                onkeydown={(e) => {
+                  if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); revelar(); }
+                  else if (e.key === "Escape") { e.preventDefault(); e.currentTarget.blur(); }
+                }}
+              />
+            </label>
+          {/if}
           {#if !revelado}
             <button class="mostrar" onclick={revelar} in:fade={{ duration: 120 }}>
-              Mostrar resposta <kbd>Espaço</kbd>
+              {cartao.digitar ? "Conferir resposta" : "Mostrar resposta"} <kbd>{cartao.digitar ? "Enter" : "Espaço"}</kbd>
             </button>
           {:else}
             <div class="notas" role="group" aria-label="Quão bem você lembrou">
@@ -407,6 +469,22 @@
   .cartao { grid-area: 1 / 1; }
 
   .controles { display: grid; gap: var(--e3); }
+  .digitar { display: grid; }
+  .digitar input {
+    font: inherit;
+    /* 16 px no mínimo: o iPhone não amplia a tela ao focar */
+    font-size: max(1rem, var(--t1));
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--r-controle);
+    padding: 14px 16px;
+    min-height: 52px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .digitar input::placeholder { color: var(--grafite); }
+  .digitar input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
   .mostrar {
     width: 100%;
     border: 0;

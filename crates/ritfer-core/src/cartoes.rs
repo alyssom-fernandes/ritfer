@@ -1,0 +1,217 @@
+// Ritfer: o cartão fora da fila: resposta digitada.
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+//
+// Resposta digitada, como o Anki do computador (qt/aqt/reviewer.py,
+// typeAnsQuestionFilter e typeAnsAnswerFilter): o rslib entrega `{{type:Campo}}`
+// como a marca `[[type:Campo]]` no HTML. A interface mostra o campo de texto fora
+// do iframe do cartão (o cartão não roda script); no verso, a marca vira o HTML de
+// `compare_answer`.
+
+use anki_proto::card_rendering::CompareAnswerRequest;
+use anki_proto::card_rendering::ExtractClozeForTypingRequest;
+use anki_proto::cards::Card;
+use anki_proto::notes::Note;
+use anki_proto::notes::NoteId;
+use anki_proto::notetypes::Notetype;
+use anki_proto::notetypes::NotetypeId;
+
+use super::*;
+
+pub(crate) const CARDS: &str = "BackendCardsService";
+pub(crate) const NOTES: &str = "BackendNotesService";
+pub(crate) const NOTETYPES: &str = "BackendNotetypesService";
+
+const MARCA: &str = "[[type:";
+
+/// O que a marca `[[type:...]]` da pergunta pede.
+pub(crate) enum Digitar {
+    /// O cartão não pede resposta digitada.
+    Nenhum,
+    /// A marca aponta para um campo que não existe: o aviso fica no lugar dela.
+    Aviso(String),
+    /// O campo existe e está vazio: o Anki tira a marca e não pede nada.
+    Vazio,
+    Campo {
+        campo: String,
+        esperado: String,
+        combinar: bool,
+        ignorar_caixa: bool,
+        fonte: String,
+        tamanho: u32,
+    },
+}
+
+/// A primeira marca: (início, fim, o que vem depois de "type:").
+fn achar_marca(html: &str) -> Option<(usize, usize, &str)> {
+    let i = html.find(MARCA)?;
+    let resto = &html[i + MARCA.len()..];
+    let f = resto.find("]]")?;
+    Some((i, i + MARCA.len() + f + 2, &resto[..f]))
+}
+
+/// Troca todas as marcas `[[type:...]]` por `por` (o `re.sub` do Anki).
+pub(crate) fn trocar_marcas(html: &str, por: &str) -> String {
+    let mut saida = String::with_capacity(html.len());
+    let mut resto = html;
+    while let Some((i, f, _)) = achar_marca(resto) {
+        saida.push_str(&resto[..i]);
+        saida.push_str(por);
+        resto = &resto[f..];
+    }
+    saida.push_str(resto);
+    saida
+}
+
+impl Nucleo {
+    /// Lê a marca da pergunta e acha o campo, com os modificadores do Anki
+    /// (`cloze:` estreita para a lacuna do cartão, `nc:` não junta acentos, `ci:` ignora maiúsculas).
+    pub(crate) fn digitar(&self, card: &Card, pergunta: &str) -> Result<Digitar> {
+        let Some((_, _, padrao)) = achar_marca(pergunta) else {
+            return Ok(Digitar::Nenhum);
+        };
+        let (modificadores, campo) = match padrao.rfind(':') {
+            Some(i) => (&padrao[..i], &padrao[i + 1..]),
+            None => ("", padrao),
+        };
+        let (mut cloze, mut combinar, mut ignorar_caixa) = (false, true, false);
+        for m in modificadores.split(':') {
+            match m {
+                "cloze" => cloze = true,
+                "nc" => combinar = false,
+                "ci" => ignorar_caixa = true,
+                _ => {}
+            }
+        }
+        let pt = &self.ponte;
+        let nota: Note = pt.chamar(NOTES, "get_note", &NoteId { nid: card.note_id })?;
+        let tipo: Notetype =
+            pt.chamar(NOTETYPES, "get_notetype", &NotetypeId { ntid: nota.notetype_id })?;
+        let Some((i, f)) = tipo.fields.iter().enumerate().find(|(_, f)| f.name == campo) else {
+            return Ok(Digitar::Aviso(if cloze {
+                "Esta lacuna está vazia. No Anki do computador, use Ferramentas > Cartões vazios.".into()
+            } else {
+                format!("A resposta digitada pede o campo \u{201c}{campo}\u{201d}, que não existe nesta nota.")
+            }));
+        };
+        let mut esperado = nota.fields.get(i).cloned().unwrap_or_default();
+        if cloze {
+            let r: anki_proto::generic::String = pt.chamar(
+                RENDER,
+                "extract_cloze_for_typing",
+                &ExtractClozeForTypingRequest {
+                    text: esperado,
+                    ordinal: card.template_idx + 1,
+                },
+            )?;
+            esperado = r.val;
+        }
+        if esperado.is_empty() {
+            return Ok(Digitar::Vazio);
+        }
+        let config = f.config.clone().unwrap_or_default();
+        Ok(Digitar::Campo {
+            campo: campo.to_string(),
+            esperado,
+            combinar,
+            ignorar_caixa,
+            fonte: config.font_name,
+            tamanho: config.font_size,
+        })
+    }
+
+    /// Frente e verso para a fila: na frente a marca sai (o campo fica fora do
+    /// cartão); no verso ela fica até a interface pedir `comparar`.
+    pub(crate) fn lados_com_digitar(
+        &self,
+        card: &Card,
+        frente: String,
+        verso: String,
+    ) -> Result<(String, String, Value)> {
+        Ok(match self.digitar(card, &frente)? {
+            Digitar::Nenhum => (frente, trocar_marcas(&verso, ""), Value::Null),
+            Digitar::Vazio => (trocar_marcas(&frente, ""), trocar_marcas(&verso, ""), Value::Null),
+            Digitar::Aviso(a) => {
+                let aviso = format!("<p class=\"ritfer-aviso\">{}</p>", escapar(&a));
+                (trocar_marcas(&frente, &aviso), trocar_marcas(&verso, &aviso), Value::Null)
+            }
+            Digitar::Campo { campo, fonte, tamanho, .. } => (
+                trocar_marcas(&frente, ""),
+                verso,
+                json!({ "campo": campo, "fonte": fonte, "tamanho": tamanho }),
+            ),
+        })
+    }
+
+    /// `{"m": "comparar", "card_id", "digitado"}`: o verso com a comparação do Anki
+    /// no lugar da marca, e se a resposta digitada bateu.
+    pub(crate) fn comparar(&self, p: &Value) -> Result<Value> {
+        let cid = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id"))?;
+        let digitado = p["digitado"].as_str().unwrap_or("");
+        let pt = &self.ponte;
+        let card: Card = pt.chamar(CARDS, "get_card", &CardId { cid })?;
+        let r: RenderCardResponse = pt.chamar(
+            RENDER,
+            "render_existing_card",
+            &RenderExistingCardRequest {
+                card_id: cid,
+                browser: false,
+                partial_render: false,
+            },
+        )?;
+        let frente = juntar(&r.question_nodes);
+        let verso = juntar(&r.answer_nodes);
+        let Digitar::Campo { esperado, combinar, ignorar_caixa, fonte, tamanho, .. } =
+            self.digitar(&card, &frente)?
+        else {
+            let (_, verso, _) = self.lados_com_digitar(&card, frente, verso)?;
+            return Ok(json!({ "verso": verso, "certo": Value::Null }));
+        };
+        let comparacao: anki_proto::generic::String = pt.chamar(
+            RENDER,
+            "compare_answer",
+            &CompareAnswerRequest {
+                expected: esperado,
+                provided: digitado.into(),
+                combining: combinar,
+                ignore_case: ignorar_caixa,
+            },
+        )?;
+        let html = comparacao.val;
+        let certo = !digitado.is_empty()
+            && html.contains("typeGood")
+            && !html.contains("typeBad")
+            && !html.contains("typeMissed");
+        // como o Anki: com {{FrontSide}}, a linha da resposta vem antes da comparação
+        // (só quando o verso tem a marca; sem ela, a linha fica onde está)
+        let sem_linha = if achar_marca(&verso).is_some() {
+            verso.replace("<hr id=answer>", "")
+        } else {
+            verso.clone()
+        };
+        let tinha_linha = sem_linha.len() != verso.len();
+        let fonte: String = fonte.chars().filter(|c| !matches!(c, '\'' | '"' | '<' | '>' | ';')).collect();
+        let tamanho = if tamanho > 0 { format!("font-size:{tamanho}px;") } else { String::new() };
+        let bloco = format!(
+            "{}<div class=\"ritfer-digitado\" style=\"font-family:'{fonte}';{tamanho}\">{html}</div>",
+            if tinha_linha { "<hr id=answer>" } else { "" }
+        );
+        Ok(json!({ "verso": trocar_marcas(&sem_linha, &bloco), "certo": certo }))
+    }
+}
+
+fn escapar(t: &str) -> String {
+    t.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
+#[cfg(test)]
+mod testes {
+    use super::trocar_marcas;
+
+    #[test]
+    fn troca_todas_as_marcas() {
+        assert_eq!(trocar_marcas("a [[type:Back]] b [[type:nc:Back]]", "X"), "a X b X");
+        assert_eq!(trocar_marcas("sem marca", "X"), "sem marca");
+        assert_eq!(trocar_marcas("[[type:aberta", "X"), "[[type:aberta");
+    }
+}

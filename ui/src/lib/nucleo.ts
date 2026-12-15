@@ -18,6 +18,9 @@ export interface Cartao {
   verso: string;
   css: string;
   rotulos: string[];
+  /** `{{type:Campo}}`: o app mostra um campo de texto fora do cartão. No verso, a marca
+   *  `[[type:...]]` fica até o app pedir `comparar`. */
+  digitar: { campo: string; fonte: string; tamanho: number } | null;
 }
 
 export interface Fila { cartao: Cartao | null; contagens: Contagens }
@@ -138,6 +141,8 @@ export const nucleo = {
   fila: () => pedir<Fila>({ m: "fila" }),
   responder: (card_id: number, nota: 1 | 2 | 3 | 4, tempo_ms: number) =>
     pedir({ m: "responder", card_id, nota, tempo_ms }),
+  comparar: (card_id: number, digitado: string) =>
+    pedir<{ verso: string; certo: boolean | null }>({ m: "comparar", card_id, digitado }),
   adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
   suspender: (card_id: number) => pedir<{ ok: boolean }>({ m: "suspender", card_id }),
   desfazer: () => pedir<{ ok: boolean; desfeito?: string; motivo?: string }>({ m: "desfazer" }),

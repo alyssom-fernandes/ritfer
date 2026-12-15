@@ -10,6 +10,9 @@
  C. Sincronização pelo núcleo com a junção das chaves ritfer:* (o cliente A é o Anki
     oficial em Python; o B é o Ritfer).
  D. Saúde do "Difícil" na coleção.
+ E. Primeira abertura: importar sem coleção aberta.
+ F. Adiar e suspender, com o desfazer do Anki.
+ G. Resposta digitada ({{type:Campo}} e {{type:cloze:Campo}}), comparada pelo Anki.
 
 Uso: python nucleo_teste.py DIR_SAIDA
 """
@@ -81,8 +84,11 @@ def teste_plano(saida: Path) -> None:
              str(decks_depois - decks_antes))
     cfg_depois = dict(tabela(col, "select key, val from config"))
     mudaram = {k for k in cfg_depois if cfg_antes.get(k) != cfg_depois[k]} | (cfg_antes.keys() - cfg_depois.keys())
-    fora = {k for k in mudaram if not k.startswith("ritfer:")} - {"curDeck", "activeDecks"}
-    conferir("A. config: só ritfer:*, curDeck e activeDecks mudaram", not fora, f"mudaram: {sorted(mudaram)}")
+    # lastUnburied: o agendador do Anki grava ao abrir a fila num dia novo (o Anki do PC também);
+    # muda sempre que a cópia original é de outro dia
+    fora = {k for k in mudaram if not k.startswith("ritfer:")} - {"curDeck", "activeDecks", "lastUnburied"}
+    conferir("A. config: só ritfer:*, curDeck, activeDecks e lastUnburied mudaram", not fora,
+             f"mudaram: {sorted(mudaram)}")
     cartoes_depois = {r[0]: r for r in tabela(col, "select id, did, odid, due, odue, queue, type, ivl from cards")}
     movidos = [c for c in cartoes_antes if cartoes_antes[c] != cartoes_depois[c]]
     no_filtrado = [c for c in movidos if cartoes_depois[c][2] != 0]
@@ -212,6 +218,65 @@ def teste_primeira_abertura(saida: Path) -> None:
     n.fechar()
 
 
+def modelo_digitar(a, nome: str, cloze: bool):
+    """Um tipo de nota com resposta digitada, criado na cópia (não depende do idioma da coleção)."""
+    mm = a.models
+    m = mm.new(nome)
+    campos = ("Text",) if cloze else ("Front", "Back")
+    for c in campos:
+        mm.add_field(m, mm.new_field(c))
+    t = mm.new_template("Card 1")
+    if cloze:
+        m["type"] = 1
+        t["qfmt"] = t["afmt"] = "{{cloze:Text}}<br>{{type:cloze:Text}}"
+    else:
+        t["qfmt"] = "{{Front}}\n\n{{type:Back}}"
+        t["afmt"] = "{{Front}}\n\n<hr id=answer>\n\n{{type:Back}}"
+    mm.add_template(m, t)
+    mm.add(m)
+    return mm.by_name(nome)
+
+
+def teste_digitar(saida: Path) -> None:
+    """A marca [[type:...]] sai da frente; comparar põe a comparação do Anki no verso."""
+    col = nova_copia(saida / "digitar")
+    a = abrir(col)
+    d_basico = a.decks.id("Ritfer digitar")
+    n = a.new_note(modelo_digitar(a, "Ritfer digitar", cloze=False))
+    n["Front"], n["Back"] = "casa", "house"
+    a.add_note(n, d_basico)
+    d_cloze = a.decks.id("Ritfer digitar lacuna")
+    n = a.new_note(modelo_digitar(a, "Ritfer digitar lacuna", cloze=True))
+    n["Text"] = "O {{c1::rio}} corre para o mar."
+    a.add_note(n, d_cloze)
+    a.close()
+
+    r = Repl(saida / "digitar-dados")
+    r(m="abrir", caminho=str(col))
+    r(m="escolher_baralho", deck_id=d_basico)
+    c = r(m="fila")["cartao"]
+    conferir("G. a fila diz qual campo digitar e tira a marca da frente",
+             (c.get("digitar") or {}).get("campo") == "Back" and "[[type:" not in c["frente"]
+             and "[[type:" in c["verso"], json.dumps(c.get("digitar"), ensure_ascii=False))
+    certo = r(m="comparar", card_id=c["id"], digitado="house")
+    errado = r(m="comparar", card_id=c["id"], digitado="hause")
+    vazio = r(m="comparar", card_id=c["id"], digitado="")
+    conferir("G. comparar: certo, errado e sem digitar",
+             certo.get("certo") is True and "typeGood" in certo["verso"] and "[[type:" not in certo["verso"]
+             and errado.get("certo") is False and "typeBad" in errado["verso"]
+             and vazio.get("certo") is False and "house" in vazio["verso"],
+             f"certo={certo.get('certo')}, errado={errado.get('certo')}, vazio={vazio.get('certo')}")
+    conferir("G. a linha da resposta fica antes da comparação",
+             certo["verso"].find("<hr id=answer>") < certo["verso"].find("ritfer-digitado"))
+    r(m="escolher_baralho", deck_id=d_cloze)
+    c = r(m="fila")["cartao"]
+    certo = r(m="comparar", card_id=c["id"], digitado="rio")
+    conferir("G. lacuna: o esperado é só a lacuna do cartão",
+             c.get("digitar") is not None and certo.get("certo") is True,
+             f"certo={certo.get('certo')}")
+    r.fechar()
+
+
 def main() -> None:
     saida = Path(sys.argv[1])
     recusar_perfil_real(saida)
@@ -224,6 +289,7 @@ def main() -> None:
     teste_saude(saida)
     teste_primeira_abertura(saida)
     teste_emergencia(saida)
+    teste_digitar(saida)
     print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
     if not all(resultados):
         sys.exit(1)
