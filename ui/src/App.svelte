@@ -24,6 +24,14 @@
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar o Hoje ao voltar
   let estado = $state<Estado | null>(null);
+  let online = $state(navigator.onLine);
+  $effect(() => {
+    const ligar = () => (online = true);
+    const desligar = () => (online = false);
+    addEventListener("online", ligar);
+    addEventListener("offline", desligar);
+    return () => { removeEventListener("online", ligar); removeEventListener("offline", desligar); };
+  });
 
   async function atualizarEstado() {
     estado = await nucleo.estado().catch(() => null);
@@ -80,9 +88,11 @@
       </nav>
     {/if}
     <button class="local" onclick={() => irPara("dados")}
-      title={estado?.servidor ? `Sincroniza com ${estado.servidor.endpoint ?? "o servidor"}` : "A coleção fica neste aparelho. A sincronização ainda não está configurada."}>
-      <span class="ponto" class:ligado={!!estado?.servidor}></span>
-      {estado?.servidor ? "Sincroniza" : "Só neste aparelho"}
+      title={!online && estado?.servidor ? "Sem internet: estudar funciona, e a sincronização espera a conexão voltar."
+        : estado?.servidor ? `Sincroniza com ${estado.servidor.endpoint ?? "o servidor"}`
+        : "A coleção fica neste aparelho. A sincronização ainda não está configurada."}>
+      <span class="ponto" class:ligado={!!estado?.servidor && online} class:fora={!!estado?.servidor && !online}></span>
+      {estado?.servidor ? (online ? "Sincroniza" : "Sem internet") : "Só neste aparelho"}
     </button>
   </header>
   {/if}
@@ -92,10 +102,11 @@
       <BoasVindas onimportou={colecaoMudou} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} />
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} onsair={() => irPara("inicio")} />
+      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} onsair={() => irPara("inicio")}
+        onbaralhos={() => irPara("baralhos")} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
         <Baralhos onestudar={estudar} focarBusca={tela.buscar} />
@@ -170,6 +181,7 @@
   .local:hover { background: var(--superficie-2); color: var(--tinta); }
   .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--nevoa); }
   .ponto.ligado { background: var(--nota-3); }
+  .ponto.fora { background: var(--nota-2); }
   main { min-width: 0; }
   @media (max-width: 560px) {
     .barra { padding: var(--e2) var(--e4); gap: var(--e3); }

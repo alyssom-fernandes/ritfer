@@ -1,6 +1,8 @@
 <!--
   Dados: sincronização (com a tela de decisão antes de qualquer sincronização
   completa), backups com mídia e a coleção. Regras em docs/SYNC.md.
+  Estados ruins, cada um com o fato, a consequência e a saída: sem internet,
+  sincronizando, servidor fora ou erro, backup que falhou e restauração em andamento.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -26,6 +28,29 @@
   let decisao = $state<ResultadoSync | null>(null);
   let confirmar = $state<string | null>(null);
   let form = $state({ endpoint: "", usuario: "", senha: "" });
+  // estados ruins
+  let online = $state(navigator.onLine);
+  let erroSync = $state<{ rede: boolean; texto: string } | null>(null);
+  let erroBackup = $state("");
+  let restaurando = $state<Backup | null>(null);
+  let segundos = $state(0);
+  $effect(() => {
+    const ligar = () => (online = true);
+    const desligar = () => (online = false);
+    addEventListener("online", ligar);
+    addEventListener("offline", desligar);
+    return () => { removeEventListener("online", ligar); removeEventListener("offline", desligar); };
+  });
+  // o núcleo atende um pedido por vez, então não há porcentagem para mostrar: só o tempo corrido
+  $effect(() => {
+    if (ocupado !== "sincronizar" && ocupado !== "completa") return;
+    segundos = 0;
+    const t = setInterval(() => segundos++, 1000);
+    return () => clearInterval(t);
+  });
+  /** Erros de conexão do rslib (reqwest) e do sistema, em inglês ou português. */
+  const ehRede = (t: string) =>
+    /network|connect|timed? ?out|dns|resolve|sending request|unreachable|refused|offline|rede|conex|tempo esgotado/i.test(t);
 
   const quando = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   const mb = (b: number) => `${(b / 2 ** 20).toFixed(1).replace(".", ",")} MB`;
@@ -67,7 +92,15 @@
   });
 
   const sincronizar = () => tarefa("sincronizar", async () => {
-    const r = await nucleo.sincronizar();
+    erroSync = null;
+    let r;
+    try {
+      r = await nucleo.sincronizar();
+    } catch (e) {
+      const t = e instanceof Error ? e.message : String(e);
+      erroSync = { rede: ehRede(t), texto: t };
+      return;
+    }
     if (r.resultado === "feita") {
       const partes = [];
       if (r.subiram) partes.push(`${r.subiram} ${r.subiram === 1 ? "revisão subiu" : "revisões subiram"}`);
@@ -85,12 +118,22 @@
   });
 
   const criarBackup = () => tarefa("backup", async () => {
-    const r = await nucleo.backupCriar();
-    aviso = `Backup criado (${mb(r.bytes)}).`;
+    erroBackup = "";
+    try {
+      const r = await nucleo.backupCriar();
+      aviso = `Backup criado (${mb(r.bytes)}).`;
+    } catch (e) {
+      erroBackup = e instanceof Error ? e.message : String(e);
+    }
   });
 
-  const restaurar = (nome: string) => tarefa("restaurar", async () => {
-    const r = await nucleo.backupRestaurar(nome);
+  const restaurar = (b: Backup) => tarefa("restaurar", async () => {
+    restaurando = b;
+    try {
+      await nucleo.backupRestaurar(b.nome);
+    } finally {
+      restaurando = null;
+    }
     confirmar = null;
     aviso = "Coleção restaurada. A versão de antes ficou guardada como backup.";
     onmudou();
@@ -112,8 +155,10 @@
     if (s > -86400) return relativo.format(Math.round(s / 3600), "hour");
     return relativo.format(Math.round(s / 86400), "day");
   }
+  const ultimaBoa = $derived(historico.find((i) => i.resultado === "feita") ?? null);
   const estadoSync = $derived.by(() => {
     if (!estado?.servidor) return { texto: "Desligada", ruim: false };
+    if (!online) return { texto: "Sem internet", ruim: true };
     const ultima = historico[0];
     if (!ultima) return { texto: "Ainda não sincronizou", ruim: false };
     if (ultima.resultado === "erro") return { texto: `Falhou ${haQuanto(ultima.quando_ms)}`, ruim: true };
@@ -172,9 +217,36 @@
         Sincroniza com <strong>{estado.servidor.endpoint ?? "o servidor padrão"}</strong>
         como <strong>{estado.servidor.usuario}</strong>.
       </p>
+      {#if !online}
+        <div class="quadro ruim" role="status">
+          <strong>Este aparelho está sem internet.</strong>
+          <p>Estudar continua normal: as respostas ficam guardadas aqui e sobem na próxima sincronização.
+            O botão volta quando a conexão voltar.</p>
+        </div>
+      {:else if ocupado === "sincronizar" || ocupado === "completa"}
+        <div class="quadro" role="status" aria-live="polite">
+          <strong>Sincronizando com o servidor…</strong>
+          <div class="indeterminada" aria-hidden="true"><span></span></div>
+          <p>Trocando revisões, notas e mídia. Não feche o app até terminar.
+            <span class="tempo">{segundos} s</span></p>
+        </div>
+      {:else if erroSync}
+        <div class="quadro ruim" role="alert">
+          <strong>{erroSync.rede ? "O servidor não respondeu." : "A sincronização não terminou."}</strong>
+          <p>
+            {erroSync.rede
+              ? "Pode ser a internet ou o servidor fora do ar. Nada se perdeu: as revisões deste aparelho continuam aqui e sobem quando der certo."
+              : "Nada se perdeu: as revisões deste aparelho continuam aqui. Se o erro voltar, crie um backup antes de tentar de novo."}
+          </p>
+          <p class="motivo">{erroSync.texto}</p>
+          <p class="motivo">
+            {ultimaBoa ? `A última sincronização que deu certo foi em ${quando.format(new Date(ultimaBoa.quando_ms))}.` : "Este aparelho ainda não sincronizou nenhuma vez."}
+          </p>
+        </div>
+      {/if}
       <div class="acoes">
-        <button class="primario" onclick={sincronizar} disabled={!!ocupado}>
-          {ocupado === "sincronizar" ? "Sincronizando…" : "Sincronizar agora"}
+        <button class="primario" onclick={sincronizar} disabled={!!ocupado || !online}>
+          {ocupado === "sincronizar" ? "Sincronizando…" : erroSync ? "Tentar de novo" : "Sincronizar agora"}
         </button>
         <button onclick={sair} disabled={!!ocupado}>Esquecer este servidor</button>
       </div>
@@ -239,9 +311,17 @@
   <section aria-labelledby="t-backups">
     <h2 id="t-backups">Backups</h2>
     <p class="linha-estado">Cópias completas, com mídia, no formato do Anki (.colpkg). O Ritfer guarda as 30 mais recentes.</p>
+    {#if erroBackup}
+      <div class="quadro ruim" role="alert">
+        <strong>O backup não foi criado.</strong>
+        <p>A coleção não mudou, e os backups anteriores continuam guardados. Se o disco estiver cheio,
+          libere espaço e tente de novo.</p>
+        <p class="motivo">{erroBackup}</p>
+      </div>
+    {/if}
     <div class="acoes">
       <button class="primario" onclick={criarBackup} disabled={!!ocupado || !estado?.aberta}>
-        {ocupado === "backup" ? "Criando backup…" : "Criar backup agora"}
+        {ocupado === "backup" ? "Criando backup…" : erroBackup ? "Tentar de novo" : "Criar backup agora"}
       </button>
     </div>
     {#if backups.length}
@@ -253,7 +333,7 @@
             <span class="detalhe nome" title={b.nome}>{motivo(b.nome)}</span>
             {#if confirmar === b.nome}
               <span class="confirmar">
-                <button class="perigo" onclick={() => restaurar(b.nome)} disabled={!!ocupado}>Restaurar mesmo</button>
+                <button class="perigo" onclick={() => restaurar(b)} disabled={!!ocupado}>Restaurar mesmo</button>
                 <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
               </span>
             {:else}
@@ -289,6 +369,17 @@
     {#if !podeImportar}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
   </section>
 </div>
+
+{#if restaurando}
+  <!-- restauração em andamento: a tela inteira espera, para nada mexer na coleção no meio -->
+  <div class="cortina" role="alertdialog" aria-modal="true" aria-labelledby="t-restaurando" aria-busy="true">
+    <div class="cartaz">
+      <strong id="t-restaurando">Restaurando o backup de {quando.format(new Date(restaurando.quando_ms))}…</strong>
+      <div class="indeterminada" aria-hidden="true"><span></span></div>
+      <p>Antes de trocar, o Ritfer guarda a coleção atual como backup. Não feche o app até terminar.</p>
+    </div>
+  </div>
+{/if}
 
 <style>
   .dados {
@@ -399,6 +490,47 @@
     color: var(--tinta);
   }
   .quando { color: var(--grafite); }
+  .quadro {
+    display: grid;
+    gap: 6px;
+    padding: var(--e4);
+    border-radius: var(--r-controle);
+    background: var(--superficie);
+    box-shadow: inset 3px 0 0 var(--ritmo), inset 0 0 0 1px var(--linha);
+  }
+  .quadro.ruim { box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
+  .quadro strong { font-weight: 650; }
+  .quadro p { margin: 0; color: var(--grafite); max-width: 62ch; }
+  .quadro .motivo { font-size: var(--t-1); }
+  .tempo { margin-left: var(--e2); color: var(--tinta); font-weight: 600; font-stretch: 108%; }
+  /* barra sem porcentagem: o trecho anda de um lado ao outro; sem movimento, fica parada no meio */
+  .indeterminada { height: 4px; border-radius: 999px; background: var(--ritmo-suave); overflow: hidden; margin: 4px 0; }
+  .indeterminada span { display: block; width: 35%; height: 100%; border-radius: inherit; background: var(--ritmo); margin-left: 32%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .indeterminada span { margin-left: 0; animation: corre 1.3s var(--mola) infinite; }
+    @keyframes corre { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  }
+  .cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: var(--e4);
+    background: color-mix(in srgb, var(--papel) 78%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .cartaz {
+    width: min(460px, 100%);
+    display: grid;
+    gap: var(--e3);
+    padding: var(--e5);
+    border-radius: var(--r-palco);
+    background: var(--superficie);
+    box-shadow: var(--sombra-palco);
+  }
+  .cartaz strong { font-size: var(--t1); font-weight: 650; }
+  .cartaz p { margin: 0; color: var(--grafite); }
   .tipo { font-weight: 600; }
   .tipo.ruim { color: var(--nota-1); }
   .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

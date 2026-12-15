@@ -7,9 +7,10 @@
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
 
-  let { onestudar, onbaralhos }: {
+  let { onestudar, onbaralhos, ondados }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
     onbaralhos: () => void;
+    ondados: () => void;
   } = $props();
 
   let resumo = $state<Resumo | null>(null);
@@ -114,6 +115,13 @@
   <div class="erro" role="alert">
     <h1>A coleção não abriu.</h1>
     <p>{erro}</p>
+  </div>
+{:else if resumo && resumo.cartoes === 0}
+  <div class="vazia">
+    <h1>A coleção está vazia.</h1>
+    <p class="sub">Sem cartões, não há o que revisar nem plano para montar. Os seus cartões do Anki
+      chegam por um backup (.colpkg) ou pelo servidor de sincronização.</p>
+    <button class="primario" onclick={ondados}>Importar ou sincronizar em Dados</button>
   </div>
 {:else if resumo}
   <div class="hoje">
@@ -285,6 +293,17 @@
     max-width: 62ch;
   }
   .saude strong { display: block; color: var(--tinta); font-size: var(--t0); margin-bottom: 4px; }
+  .vazia { max-width: 640px; margin: 0 auto; padding: var(--e8) var(--e5); display: grid; gap: var(--e4); justify-items: start; }
+  .vazia .sub { margin: 0; }
+  .vazia .primario {
+    border: 0;
+    border-radius: var(--r-controle);
+    padding: 14px 20px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-weight: 620;
+    cursor: pointer;
+  }
   .erro { max-width: 640px; margin: var(--e8) auto; padding: 0 var(--e5); }
   .erro h1 { font-size: var(--t3); }
   .erro p { color: var(--grafite); }

@@ -16,11 +16,12 @@
   import { sons } from "../lib/cartao";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
 
-  let { meta, baralho, origem, onsair }: {
+  let { meta, baralho, origem, onsair, onbaralhos }: {
     meta: number;
     baralho: string;
     origem: "plano" | "baralho";
     onsair: () => void;
+    onbaralhos?: () => void;
   } = $props();
 
   let fila = $state<Fila | null>(null);
@@ -107,6 +108,15 @@
   // edição da nota do cartão atual (tecla E); o tempo com a caixa aberta não conta na resposta
   let editando = $state(false);
   let abertoEm = 0;
+  // o baralho já abriu sem nada para hoje (nenhuma resposta nesta sessão)
+  const vazioDesdeOInicio = $derived(acabou && batidas.length === 0 && feitos.length === 0);
+  let amanha = $state<number | null>(null);
+  $effect(() => {
+    if (!vazioDesdeOInicio || amanha !== null) return;
+    nucleo.buscar("deck:current prop:due=1", 1)
+      .then((r) => (amanha = r.por === "cartao" ? r.total : null))
+      .catch(() => {});
+  });
   $effect(() => {
     if (ultimaNota === null) return;
     const t = setTimeout(() => (ultimaNota = null), 5000);
@@ -324,12 +334,30 @@
     </div>
   </header>
 
-  <div class="progresso">
-    <Compasso {meta} {batidas} fechado={metaFeita || acabou} />
-    <span class="placar"><strong>{batidas.length}</strong> de {meta}</span>
-  </div>
+  {#if !vazioDesdeOInicio}
+    <div class="progresso">
+      <Compasso {meta} {batidas} fechado={metaFeita || acabou} />
+      <span class="placar"><strong>{batidas.length}</strong> de {meta}</span>
+    </div>
+  {:else}
+    <div></div>
+  {/if}
 
   {#if metaFeita || acabou}
+    {#if vazioDesdeOInicio}
+    <section class="fim" in:fly={{ y: 16, duration: 420, easing: quintOut }}>
+      <h1>Este baralho não tem nada para hoje.</h1>
+      <p class="ritmo-fim">
+        Os cartões dele já foram revistos, ou ainda não venceram.
+        {#if amanha}Amanhã {amanha === 1 ? "vence 1 cartão" : `vencem ${amanha} cartões`} deste baralho.{:else if amanha === 0}Amanhã também não vence nenhum.{/if}
+      </p>
+      <p class="nota-fim">Estudar outro baralho não mexe neste.</p>
+      <div class="acoes">
+        <button class="primario" onclick={onsair}>Voltar para Hoje <kbd>Enter</kbd></button>
+        {#if onbaralhos}<button onclick={onbaralhos}>Escolher outro baralho</button>{/if}
+      </div>
+    </section>
+    {:else}
     <section class="fim" in:fly={{ y: 16, duration: 420, easing: quintOut }}>
       <h1>
         {#if metaFeita && origem === "plano"}A cota de hoje está feita.
@@ -367,6 +395,7 @@
         {/if}
       </div>
     </section>
+    {/if}
   {:else}
     <div class="miolo">
       <div class="cena">
