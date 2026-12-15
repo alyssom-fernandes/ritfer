@@ -120,7 +120,7 @@
         {#if seq.dias > 0}
           <span><strong>{seq.dias}</strong> {seq.dias === 1 ? "dia seguido" : "dias seguidos"}</span>
           <span class="folgas" title="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua.">
-            {#each { length: MAX_FOLGAS } as _, i (i)}<span class="folga" class:guardada={i < seq.folgas}></span>{/each}
+            {#if seq.folgas > 0}{#each { length: MAX_FOLGAS } as _, i (i)}<span class="folga" class:guardada={i < seq.folgas}></span>{/each}{/if}
             {seq.folgas === 0 ? "nenhuma folga guardada ainda" : seq.folgas === 1 ? "1 folga guardada" : `${seq.folgas} folgas guardadas`}
           </span>
         {:else}

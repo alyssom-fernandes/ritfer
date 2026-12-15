@@ -71,7 +71,7 @@
   }
   .vaga.cheia:not(:last-child):not(.ultima) { animation-delay: 0ms; }
   .vaga.proxima {
-    background: transparent;
+    background: var(--ritmo-suave);
     box-shadow: inset 0 0 0 1.5px var(--ritmo);
     height: 12px;
     animation: espera 1.6s ease-in-out infinite;

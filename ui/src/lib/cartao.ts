@@ -25,12 +25,13 @@ function midiaAbsoluta(html: string): string {
     (_t, a: string, q: string, nome: string) => `${a}${q}${urlMidia(decodeURIComponent(nome))}${q}`);
 }
 
-/** No verso, o que vem depois de <hr id=answer> ganha um invólucro, para entrar animado. */
+/** No verso, a pergunta (antes de <hr id=answer>) e a resposta ganham invólucros: a
+ *  resposta entra animada, e a pergunta pode ficar recolhida no topo num cartão longo. */
 function marcarResposta(html: string): string {
   const m = html.match(/<hr id=["']?answer["']?\s*\/?>/i);
   if (!m || m.index === undefined) return html;
   const fim = m.index + m[0].length;
-  return `${html.slice(0, fim)}<div class="ritfer-resposta">${html.slice(fim)}</div>`;
+  return `<div class="ritfer-pergunta">${html.slice(0, m.index)}</div>${m[0]}<div class="ritfer-resposta">${html.slice(fim)}</div>`;
 }
 
 export interface Visual { escuro: boolean; animar: boolean; imagemMax: number }
@@ -65,7 +66,14 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
 html,body{margin:0;padding:0;background:transparent}
 body{padding:28px 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center}
 img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
-@media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}}
+@media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}}
+/* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
+html.longo .ritfer-pergunta{position:sticky;top:-40px;z-index:1;margin:-40px -36px 0;padding:40px 36px 10px;
+  background:${v.escuro ? "#171b2c" : "#ffffff"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
+  opacity:.72;cursor:pointer}
+html.longo.pergunta-aberta .ritfer-pergunta{max-height:none;opacity:1;-webkit-mask-image:none;mask-image:none}
+@media (max-width:559px){html.longo .ritfer-pergunta{top:-28px;margin:-28px -24px 0;padding:28px 24px 10px}}
 hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(233,235,245,.14)" : "rgba(23,26,44,.12)"};margin:22px 0}
 ${animacao}</style>
 <style>${css}</style><style>${tema}</style>

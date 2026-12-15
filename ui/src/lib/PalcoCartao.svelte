@@ -31,9 +31,11 @@
   let altura = $state(200);
   // quando o cartão é maior que o palco, ele rola por dentro; o degradê embaixo avisa
   let temMais = $state(false);
+  let temAntes = $state(false);
   function conferirRolagem() {
     const el = quadro?.contentDocument?.scrollingElement;
     temMais = !!el && el.scrollTop + el.clientHeight < el.scrollHeight - 8;
+    temAntes = !!el && el.scrollTop > 4;
   }
   let observador: ResizeObserver | undefined;
 
@@ -52,17 +54,26 @@
       observador.observe(corpo);
     }
     quadro.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
-    // no verso, como no Anki, a resposta vem para a vista quando o cartão é comprido
-    const hr = quadro.contentDocument?.getElementById("answer");
-    const el = quadro.contentDocument?.scrollingElement;
-    if (revelado && hr && el && el.scrollHeight > el.clientHeight + 4) {
-      setTimeout(() => el.scrollTo({ top: Math.max(0, hr.offsetTop - 24), behavior: animar ? "smooth" : "auto" }), 60);
+    // verso comprido: a pergunta fica recolhida no topo (toque abre) e a resposta começa
+    // logo abaixo dela; nada some, e ninguém precisa rolar para achar a resposta
+    const doc = quadro.contentDocument;
+    const el = doc?.scrollingElement;
+    const pergunta = doc?.querySelector<HTMLElement>(".ritfer-pergunta");
+    if (revelado && doc && el && pergunta && el.scrollHeight > el.clientHeight + 4) {
+      doc.documentElement.classList.add("longo");
+      pergunta.title = "Ver a pergunta inteira";
+      pergunta.addEventListener("click", () => doc.documentElement.classList.toggle("pergunta-aberta"));
+      requestAnimationFrame(() => {
+        const hr = doc.getElementById("answer");
+        if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - pergunta.offsetHeight - 8) });
+        conferirRolagem();
+      });
     }
   }
   $effect(() => () => observador?.disconnect());
 </script>
 
-<div class="palco" class:tem-mais={temMais} style:--altura="{altura}px">
+<div class="palco" class:tem-mais={temMais} class:tem-antes={temAntes} style:--altura="{altura}px">
   <iframe
     bind:this={quadro}
     title={revelado ? "Resposta do cartão" : "Pergunta do cartão"}
@@ -87,13 +98,25 @@
     content: "";
     position: absolute;
     inset: auto 0 0 0;
-    height: 56px;
+    height: 32px;
     pointer-events: none;
     background: linear-gradient(transparent, var(--superficie));
     opacity: 0;
     transition: opacity var(--d-rapida);
   }
   .palco.tem-mais::after { opacity: 1; }
+  .palco::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 40px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(var(--superficie), transparent);
+    opacity: 0;
+    transition: opacity var(--d-rapida);
+  }
+  .palco.tem-antes::before { opacity: 1; }
   @media (max-width: 560px) {
     .palco { height: min(var(--altura), max(220px, calc(100dvh - 300px))); }
   }

@@ -128,10 +128,11 @@
   .base { stroke: var(--linha-forte); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .silencio {
     stroke: var(--ritmo);
-    stroke-width: 2;
-    stroke-dasharray: 2 5;
+    stroke-width: 1.5;
+    stroke-dasharray: 1 6;
+    stroke-linecap: round;
     vector-effect: non-scaling-stroke;
-    opacity: 0.7;
+    opacity: 0.55;
   }
   .batida {
     fill: var(--tinta);

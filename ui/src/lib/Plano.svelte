@@ -82,7 +82,7 @@
       Termina por volta de {termino}.
     </span>
     <span class="premissa">
-      {calculo.v} revisões{#if feitasHoje} (com as {feitasHoje} de hoje){/if} a {ritmo} s por resposta, fazendo a cota de cada dia.
+      {calculo.v} revisões{#if feitasHoje}{" "}(com as {feitasHoje} de hoje){/if} a {ritmo} s por resposta, fazendo a cota de cada dia.
     </span>
   </p>
 

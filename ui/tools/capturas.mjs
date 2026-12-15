@@ -50,6 +50,10 @@ for (const f of formatos) {
       await pg.mouse.move(b.x + b.width * 0.35, b.y + b.height * 0.5);
       await foto("03-hoje-dica");
       await pg.mouse.move(0, 0);
+      // prova do foco de teclado: Tab até o prazo escolhido do plano
+      for (let i = 0; i < 5; i++) await pg.keyboard.press("Tab");
+      await foto("03b-hoje-foco");
+      await pg.evaluate(() => document.activeElement?.blur());
     }
     await pg.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await foto("04-hoje-fim");

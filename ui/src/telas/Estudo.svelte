@@ -275,6 +275,12 @@
           {/each}
         </ul>
       {/if}
+      {#if segMedio && batidas.length > 1}
+        <p class="ritmo-fim">
+          {batidas.length} batidas, {segMedio.toFixed(1).replace(".", ",")} s cada, em média.
+          {#if porNota[0] === 0}Nenhum "De novo" nesta sessão.{:else if porNota[0] === 1}Um cartão voltou com "De novo".{:else}{porNota[0]} cartões voltaram com "De novo".{/if}
+        </p>
+      {/if}
       {#if metaFeita && origem === "plano"}
         <p class="nota-fim">O plano recalcula amanhã com o que sobrou.</p>
       {/if}
@@ -324,7 +330,7 @@
           {/if}
           <div class="secundarios">
             <button onclick={desfazer} disabled={!batidas.length && !feitos.length || ocupado}>
-              {ultimaNota ? `Desfazer ${NOMES[ultimaNota - 1]}` : "Desfazer"} <kbd>Ctrl Z</kbd>
+              {ultimaNota ? `Desfazer o ${NOMES[ultimaNota - 1]}` : "Desfazer"} <kbd>Ctrl Z</kbd>
             </button>
             {#if sons(cartao.frente).length || sons(cartao.verso).length}
               <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
@@ -377,18 +383,16 @@
   }
   .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
-  .onde strong { font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .onde strong { font-weight: 580; color: var(--grafite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tipo {
     font-size: var(--t-1);
-    font-weight: 560;
+    font-weight: 520;
     padding: 1px 8px;
     border-radius: 999px;
-    background: color-mix(in srgb, currentColor 12%, transparent);
+    color: var(--grafite);
+    box-shadow: inset 0 0 0 1px var(--linha-forte);
   }
-  .tipo.novo { color: var(--c-novo); }
-  .tipo.aprendizado { color: var(--c-aprendizado); }
-  .tipo.revisao { color: var(--c-revisao); }
-  .contagens { display: flex; gap: var(--e3); font-weight: 660; font-stretch: 112%; }
+  .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 112%; font-size: var(--t-1); opacity: 0.85; }
   .c-novo { color: var(--c-novo); }
   .c-aprendizado { color: var(--c-aprendizado); }
   .c-revisao { color: var(--c-revisao); }
@@ -475,12 +479,13 @@
     z-index: 50;
   }
 
-  .secundarios { display: flex; gap: var(--e4); justify-content: center; }
+  .secundarios { display: flex; flex-wrap: wrap; gap: var(--e1); justify-content: center; }
   .secundarios button {
     border: 0;
     background: none;
     color: var(--grafite);
-    font-size: var(--t-1);
+    font-size: 0.8125rem;
+    font-weight: 520;
     display: inline-flex;
     gap: var(--e2);
     align-items: center;
@@ -489,7 +494,7 @@
     padding: 0 var(--e3);
     border-radius: var(--r-controle);
   }
-  .secundarios button:hover:not(:disabled) { color: var(--tinta); }
+  .secundarios button:hover:not(:disabled) { color: var(--tinta); background: var(--superficie-2); }
   .secundarios button:disabled { opacity: 0.55; cursor: default; }
 
   .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
@@ -503,7 +508,7 @@
   .por-nota .barra {
     grid-column: 2;
     grid-row: 1;
-    height: 8px;
+    height: 5px;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--cor) calc(var(--parte) * 100%), var(--superficie-2) 0);
     transform-origin: left;
@@ -513,6 +518,7 @@
   .por-nota .valor { grid-column: 3; grid-row: 1; text-align: right; font-weight: 620; }
   @keyframes enche { from { transform: scaleX(0); } to { transform: none; } }
   .nota-fim { margin: 0; color: var(--grafite); }
+  .ritmo-fim { margin: 0; color: var(--tinta); max-width: 46ch; }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
   .acoes button {
     border: 1px solid var(--linha-forte);
