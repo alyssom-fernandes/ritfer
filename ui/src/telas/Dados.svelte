@@ -442,7 +442,7 @@
   .painel dt { font-size: var(--t-1); color: var(--grafite); }
   .painel dd { margin: 0; font-weight: 620; }
   .painel dd::first-letter { text-transform: uppercase; }
-  .painel dd.ruim { color: var(--nota-1); }
+  .painel dd.ruim { color: var(--nota-1-texto); }
   .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
   .linha-estado strong { color: var(--tinta); font-weight: 600; }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
@@ -460,7 +460,7 @@
   button:disabled { opacity: 0.5; cursor: default; }
   .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
   @media (hover: hover) { .primario:hover:not(:disabled) { background: var(--tinta); box-shadow: 0 8px 24px -12px var(--ritmo); } }
-  .perigo { border-color: var(--nota-1); color: var(--nota-1); }
+  .perigo { border-color: var(--nota-1); color: var(--nota-1-texto); }
   .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
   .login { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); align-items: end; }
   .login label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 540; }
@@ -591,7 +591,7 @@
   .cartaz strong { font-size: var(--t1); font-weight: 650; }
   .cartaz p { margin: 0; color: var(--grafite); }
   .tipo { font-weight: 600; }
-  .tipo.ruim { color: var(--nota-1); }
+  .tipo.ruim { color: var(--nota-1-texto); }
   .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .confirmar { display: flex; gap: var(--e2); }
   @media (max-width: 640px) {

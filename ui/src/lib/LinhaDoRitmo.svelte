@@ -3,6 +3,8 @@
   ficam como uma linha reta, e a pausa atual ganha nome. É o único movimento que
   acontece sem o usuário pedir: as batidas sobem uma vez, da esquerda para a
   direita, quando a tela abre.
+  Teclado: a linha recebe foco (Tab); as setas andam um dia, Page Up e Page Down um
+  mês, Home vai ao primeiro dia e End a hoje. O dia escolhido é anunciado (aria-live).
 -->
 <script lang="ts">
   import type { DiaHistorico } from "./nucleo";
@@ -45,6 +47,23 @@
     const r = svg.getBoundingClientRect();
     foco = Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - r.left) / r.width) * N)));
   }
+  function tecla(e: KeyboardEvent) {
+    const passo: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageUp: -30, PageDown: 30 };
+    let novo: number | null = null;
+    if (e.key in passo) novo = (foco ?? N - 1) + passo[e.key];
+    else if (e.key === "Home") novo = 0;
+    else if (e.key === "End") novo = N - 1;
+    if (novo === null) return;
+    e.preventDefault();
+    foco = Math.max(0, Math.min(N - 1, novo));
+  }
+  const falado = $derived.by(() => {
+    if (foco === null) return "";
+    const n = porDia[foco];
+    const quando = foco === N - 1 ? `hoje, ${dataDoFoco}` : dataDoFoco;
+    return n ? `${n} ${n === 1 ? "revisão" : "revisões"} em ${quando}` : `Nenhuma revisão em ${quando}`;
+  });
+
   const dataDoFoco = $derived.by(() => {
     if (foco === null) return "";
     const d = new Date();
@@ -54,6 +73,18 @@
 </script>
 
 <figure class="linha">
+  <!-- foco e setas num grupo, com o dia anunciado pela região aria-live logo abaixo -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+  <div
+    class="teclado"
+    tabindex="0"
+    role="group"
+    aria-roledescription="linha do tempo"
+    aria-label="Revisões por dia no último ano. Use as setas para andar pelos dias."
+    onkeydown={tecla}
+    onfocus={() => { if (foco === null) foco = N - 1; }}
+    onblur={() => (foco = null)}
+  >
   <svg
     bind:this={svg}
     viewBox="0 0 {N} {ALTURA + 18}"
@@ -88,6 +119,8 @@
       <line class="cursor" x1={foco + 0.5} x2={foco + 0.5} y1="0" y2={ALTURA} />
     {/if}
   </svg>
+  </div>
+  <p class="so-leitor" aria-live="polite">{falado}</p>
   <div class="meses" aria-hidden="true">
     {#each meses as m (m.x)}
       <span style:left="{(m.x / N) * 100}%">{m.rotulo}</span>
@@ -118,6 +151,8 @@
     margin: 0;
     padding-bottom: 22px;
   }
+  .teclado { border-radius: var(--r-mini); }
+  .teclado:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 6px; }
   svg {
     display: block;
     width: 100%;
@@ -195,6 +230,6 @@
     font-size: var(--t-1);
     color: var(--grafite);
   }
-  .dica .escala { color: var(--grafite); opacity: 0.8; }
+  .dica .escala { color: var(--grafite); }
   .dica strong { color: var(--tinta); font-weight: 650; }
 </style>

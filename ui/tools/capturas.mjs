@@ -1,8 +1,10 @@
-// Ritfer: capturas de todas as telas e estados, para revisão de design.
-// Uso: node tools/capturas.mjs PASTA_DE_SAIDA [URL]
+// Ritfer: capturas de todas as telas e estados, para revisão de design, e a prova de
+// acessibilidade (zoom de 200%, fonte grande, teclado na linha do ritmo, o que o leitor
+// de tela ouve e o contraste medido de cada texto, gravado em contraste-*.json).
+// Uso: node tools/capturas.mjs PASTA_DE_SAIDA [URL] [pc|iphone|a11y]
 // Precisa do Vite (npm run dev) e do servidor_dev com a coleção de demonstração.
 import { chromium } from "playwright-core";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 
@@ -12,7 +14,7 @@ mkdirSync(saida, { recursive: true });
 const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
 const navegador = await chromium.launch({ executablePath: exe });
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-const so = process.argv[4]; // opcional: "pc" ou "iphone"
+const so = process.argv[4]; // opcional: "pc", "iphone" ou "a11y" (só a prova de acessibilidade)
 
 // cada formato e tema começa da mesma coleção: um backup feito agora e restaurado antes de cada um
 const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", body: JSON.stringify(corpo) }).then((r) => r.json());
@@ -23,6 +25,58 @@ const formatos = [
   { nome: "pc", viewport: { width: 1280, height: 820 }, escala: 1 },
   { nome: "iphone", viewport: { width: 390, height: 844 }, escala: 2, toque: true },
 ].filter((f) => !so || f.nome === so);
+
+/**
+ * Contraste de cada texto visível (WCAG 2.x): a cor do texto, com a opacidade dos
+ * ancestrais, sobre o fundo composto de todas as camadas abaixo dele. Fica de fora o que
+ * a WCAG exclui (controles desabilitados) e o conteúdo do cartão (HTML do usuário, no iframe).
+ */
+function medirContraste() {
+  const canal = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const lum = ([r, g, b]) => 0.2126 * canal(r) + 0.7152 * canal(g) + 0.0722 * canal(b);
+  const cor = (t) => {
+    let m = t.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+    m = t.match(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)/);
+    if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] === undefined ? 1 : +m[4]];
+    return null;
+  };
+  const sobre = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const resultados = [];
+  const todos = document.querySelectorAll("body *");
+  for (const el of todos) {
+    if (el.closest("iframe, .so-leitor, svg, [disabled], :disabled")) continue;
+    const texto = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
+    if (!texto) continue;
+    const ret = el.getBoundingClientRect();
+    const est = getComputedStyle(el);
+    if (!ret.width || !ret.height || est.visibility === "hidden" || est.display === "none") continue;
+    // as camadas, de baixo para cima: o fundo da página e o fundo de cada ancestral
+    const cadeia = [];
+    let opacidade = 1;
+    for (let a = el; a; a = a.parentElement) {
+      const e = getComputedStyle(a);
+      opacidade *= +e.opacity;
+      cadeia.unshift(a);
+    }
+    if (opacidade < 0.05) continue;
+    let fundo = [255, 255, 255, 1];
+    for (const a of cadeia) {
+      const f = cor(getComputedStyle(a).backgroundColor);
+      if (f && f[3] > 0) fundo = sobre(f, fundo);
+    }
+    const c = cor(est.color);
+    if (!c) continue;
+    const frente = sobre([c[0], c[1], c[2], c[3] * opacidade], fundo);
+    const [l1, l2] = [lum(frente), lum(fundo)].sort((x, y) => y - x);
+    const razao = (l1 + 0.05) / (l2 + 0.05);
+    const nome = el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "");
+    resultados.push({ texto: texto.slice(0, 50), razao: Math.round(razao * 100) / 100, elemento: nome,
+      cor: est.color, fundo: `rgb(${fundo.slice(0, 3).map(Math.round).join(", ")})`,
+      tamanho: est.fontSize, peso: est.fontWeight });
+  }
+  return resultados;
+}
 
 for (const f of formatos) {
   for (const tema of ["dark", "light"]) {
@@ -121,5 +175,94 @@ for (const f of formatos) {
     await ctx.close();
   }
 }
+// ---------------------------------------------------------------- prova de acessibilidade
+if (!so || so === "a11y") {
+  const relatorio = {};
+  for (const tema of ["light", "dark"]) {
+    await pedir({ m: "backup_restaurar", nome: inicial });
+    // zoom de 200% numa tela de 1280x820 é uma janela de 640x410 em pixels CSS
+    const ctx = await navegador.newContext({ viewport: { width: 640, height: 410 }, deviceScaleFactor: 2, colorScheme: tema });
+    const pg = await ctx.newPage();
+    const foto = async (nome, cheia = false) => {
+      await espera(600);
+      await pg.screenshot({ path: join(saida, `a11y-${tema}-${nome}.png`), fullPage: cheia });
+    };
+    const medidas = [];
+    const medir = async (tela) => {
+      for (const m of await pg.evaluate(medirContraste)) medidas.push({ tela, ...m });
+    };
+    await pg.goto(url);
+    await pg.waitForSelector(".comecar");
+    await espera(1000);
+    await foto("01-zoom200-hoje", true);
+    await medir("hoje");
+
+    // teclado na linha do ritmo: Tab até ela, duas setas para a esquerda; o que o leitor ouve
+    await pg.focus(".linha .teclado");
+    await pg.keyboard.press("ArrowLeft");
+    await pg.keyboard.press("ArrowLeft");
+    await pg.locator(".linha").scrollIntoViewIfNeeded();
+    await foto("02-linha-teclado");
+    const linha = await pg.textContent(".linha [aria-live]");
+    await pg.keyboard.press("PageUp");
+    const linhaMes = await pg.textContent(".linha [aria-live]");
+    await pg.evaluate(() => document.activeElement?.blur());
+
+    await pg.click("nav button:has-text('Baralhos')");
+    await pg.waitForSelector("tbody .estudar");
+    await medir("baralhos");
+    await pg.fill("#campo-busca", "compass");
+    await pg.waitForSelector(".resultados li button");
+    await foto("03-zoom200-busca");
+    await medir("busca");
+    await pg.click(".resultados li button");
+    await pg.waitForSelector("dialog textarea");
+    await foto("04-zoom200-editar");
+    await medir("editar");
+    await pg.keyboard.press("Escape");
+
+    await pg.click("nav button:has-text('Dados')");
+    await pg.waitForSelector("h1:has-text('Dados')");
+    await foto("05-zoom200-dados", true);
+    await medir("dados");
+
+    // estudo: frente, verso e o que o leitor de tela ouve depois de revelar e de responder
+    await pg.click("nav button:has-text('Hoje')");
+    await pg.waitForSelector(".comecar");
+    await pg.click(".comecar");
+    await pg.waitForSelector(".palco iframe");
+    await foto("06-zoom200-estudo-frente", true);
+    await medir("estudo-frente");
+    await pg.keyboard.press("Space");
+    await espera(500);
+    const ouveResposta = await pg.textContent(".estudo > p[aria-live]");
+    await foto("07-zoom200-estudo-verso", true);
+    await medir("estudo-verso");
+    await pg.keyboard.press("3");
+    await espera(800);
+    const ouveNota = await pg.textContent(".estudo > p[aria-live]");
+    await pg.keyboard.press("Escape");
+
+    // fonte grande: o tamanho de letra padrão do navegador em 24 px (150%), na mesma janela
+    await pg.addStyleTag({ content: "html { font-size: 24px !important; }" });
+    await pg.waitForSelector(".comecar");
+    await espera(800);
+    await foto("08-fonte-grande-hoje", true);
+    await pg.click(".comecar");
+    await pg.waitForSelector(".palco iframe");
+    await pg.keyboard.press("Space");
+    await foto("09-fonte-grande-estudo-verso", true);
+    await pg.keyboard.press("Escape");
+    await ctx.close();
+
+    const falhas = medidas.filter((m) => m.razao < 4.5);
+    writeFileSync(join(saida, `contraste-${tema}.json`), JSON.stringify({ medidas, falhas }, null, 1));
+    relatorio[tema] = { textos: medidas.length, menor: Math.min(...medidas.map((m) => m.razao)), falhas: falhas.length,
+      linha, linhaMes, ouveResposta, ouveNota };
+    for (const f of falhas) console.log(`contraste ${tema} ${f.razao}:1  ${f.tela}  ${f.elemento}  "${f.texto}"  ${f.cor} sobre ${f.fundo}`);
+  }
+  console.log(JSON.stringify(relatorio, null, 1));
+}
+
 await navegador.close();
 console.log("capturas em", saida);

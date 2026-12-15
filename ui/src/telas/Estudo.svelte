@@ -72,6 +72,25 @@
   }
 
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
+
+  // leitor de tela: a data em que o cartão volta, por extenso ("quinta-feira, 19 de dezembro")
+  const diaLongo = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  const diaComAno = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  function quandoVolta(rotulo: string, voltaMs: number | null): string {
+    const falado = rotulo.replace(/^</, "menos de ").replace(/\u00a0/g, " ");
+    if (voltaMs === null || voltaMs - Date.now() < 20 * 3600_000) return `em ${falado}`;
+    const d = new Date(voltaMs);
+    const data = d.getFullYear() === new Date().getFullYear() ? diaLongo.format(d) : diaComAno.format(d);
+    return `em ${falado}, ${data}`;
+  }
+  /** O texto da resposta (depois da linha), sem HTML, para o leitor de tela. */
+  function textoDaResposta(html: string): string {
+    const i = html.search(/<hr id=["']?answer["']?\s*\/?>/i);
+    const doc = new DOMParser().parseFromString(i >= 0 ? html.slice(i) : html, "text/html");
+    doc.querySelectorAll("style, script").forEach((e) => e.remove());
+    const t = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
+    return t.length > 400 ? `${t.slice(0, 400)}…` : t;
+  }
   const cartao = $derived(fila?.cartao ?? null);
   // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
   let digitado = $state("");
@@ -155,20 +174,24 @@
   }
 
   async function mostrarVerso(c: NonNullable<typeof cartao>) {
+    let conferencia = "";
+    let verso = c.verso;
     if (c.digitar) {
       try {
         const r = await nucleo.comparar(c.id, digitado);
         versoComparado = r.verso;
+        verso = r.verso;
         if (digitado) {
-          anuncio = r.certo
+          conferencia = r.certo
             ? "Você digitou a resposta certa."
-            : "A resposta digitada tem diferenças. A comparação está no cartão.";
+            : "A resposta digitada tem diferenças; a comparação está no cartão.";
         }
       } catch (e) {
         aviso = `A comparação não saiu: ${e instanceof Error ? e.message : e}`;
       }
     }
     revelado = true;
+    anuncio = `${conferencia} Resposta: ${textoDaResposta(verso)}`.trim();
   }
 
   async function revelar() {
@@ -221,12 +244,12 @@
       pressionado = nota;
       setTimeout(() => (pressionado = null), 180);
       const ms = Math.round(performance.now() - inicioCartao);
-      await nucleo.responder(cartao.id, nota, ms);
+      const resposta = await nucleo.responder(cartao.id, nota, ms);
       // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
       voarBatida(nota);
       // o som (se ligado em Dados > Preferências) soa quando a batida pousa no compasso
       tique(nota, semMovimento ? 0 : 0.24);
-      anuncio = `${NOMES[nota - 1]}. Volta em ${cartao.rotulos[nota - 1] ?? ""}.`;
+      anuncio = `${NOMES[nota - 1]}. Volta ${quandoVolta(cartao.rotulos[nota - 1] ?? "", resposta.volta_ms)}.`;
       ultimaNota = nota;
       feitos.push("resposta");
       batidas = [...batidas, nota];
@@ -444,6 +467,7 @@
                   class:pressionado={pressionado === i + 1}
                   data-nota={i + 1}
                   style:--cor="var(--nota-{i + 1})"
+                  style:--cor-texto="var(--nota-{i + 1}-texto)"
                   style:--i={i}
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
@@ -522,7 +546,7 @@
   .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
   .onde strong { font-weight: 580; color: var(--grafite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 112%; font-size: var(--t-1); opacity: 0.85; }
+  .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 112%; font-size: var(--t-1); }
   .c-novo { color: var(--c-novo); }
   .c-aprendizado { color: var(--c-aprendizado); }
   .c-revisao { color: var(--c-revisao); }
@@ -611,8 +635,11 @@
   .nota.pressionado::before { opacity: 0.14; }
   .nota:disabled { cursor: progress; }
   .nome { grid-area: nome; font-weight: 620; position: relative; }
-  .intervalo { grid-area: intervalo; color: var(--cor); font-weight: 600; font-stretch: 108%; font-size: var(--t-1); position: relative; }
+  .intervalo { grid-area: intervalo; color: var(--cor-texto); font-weight: 600; font-stretch: 108%; font-size: var(--t-1); position: relative; }
   .nota kbd { grid-area: tecla; align-self: center; position: relative; }
+  /* botão estreito (fonte grande, zoom): a tecla sai e o nome não quebra no meio */
+  .nota { container-type: inline-size; }
+  @container (max-width: 7.5rem) { .nota kbd { display: none; } }
   @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   :global(.batida-voando) {
     position: fixed;

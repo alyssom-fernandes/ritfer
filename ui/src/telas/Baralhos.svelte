@@ -328,7 +328,7 @@
   .pergunta { font-weight: 580; }
   .resposta { color: var(--grafite); }
   .meta { display: flex; flex-wrap: wrap; gap: 2px var(--e3); font-size: var(--t-1); color: var(--grafite); margin-top: 2px; }
-  .estado { color: var(--nota-2); font-weight: 600; }
+  .estado { color: var(--nota-2-texto); font-weight: 600; }
   .erro {
     margin: var(--e3) 0 0;
     padding: 10px 14px;

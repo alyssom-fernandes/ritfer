@@ -190,6 +190,13 @@ def teste_emergencia(saida: Path) -> None:
     col = nova_copia(saida / "emergencia")
     n = Repl(saida / "emergencia-dados")
     n(m="abrir", caminho=str(col))
+    c = n(m="fila")["cartao"]
+    antes_ms = int(time.time() * 1000)
+    resp = n(m="responder", card_id=c["id"], nota=3, tempo_ms=3000)
+    volta = resp.get("volta_ms")
+    conferir("F. responder diz quando o cartão volta (depois de agora)", isinstance(volta, int) and volta > antes_ms,
+             f"volta em {(volta - antes_ms) / 86_400_000:.1f} dias" if isinstance(volta, int) else str(resp))
+    n(m="desfazer")
     for acao in ("adiar", "suspender"):
         antes = n(m="fila")["cartao"]["id"]
         r = n(m=acao, card_id=antes)

@@ -178,6 +178,7 @@
     padding: 4px 8px;
     border-radius: 999px;
   }
+  .local { white-space: nowrap; }
   .local:hover { background: var(--superficie-2); color: var(--tinta); }
   .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--nevoa); }
   .ponto.ligado { background: var(--nota-3); }

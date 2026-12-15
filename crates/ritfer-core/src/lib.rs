@@ -333,7 +333,8 @@ impl Nucleo {
                             as u32,
                     },
                 )?;
-                Ok(json!({ "ok": true }))
+                // quando o cartão volta, lido do próprio cartão (para o leitor de tela dizer a data)
+                Ok(json!({ "ok": true, "volta_ms": self.quando_volta(card_id)? }))
             }
             // ações de emergência no estudo: as duas entram no desfazer do Anki
             "adiar" | "suspender" => {
@@ -443,6 +444,22 @@ impl Nucleo {
             "dia_do_anki": hoje.days_elapsed,
             "proximo_dia_ms": fim_ms,
         }))
+    }
+
+    /// Quando o cartão volta, em ms desde 1970: o começo do dia do Anki para revisões
+    /// (fila 2 e 3, `due` em dias) e a hora exata no aprendizado (fila 1, `due` em segundos).
+    fn quando_volta(&self, card_id: i64) -> Result<Value> {
+        let pt = &self.ponte;
+        let card: anki_proto::cards::Card = pt.chamar(cartoes::CARDS, "get_card", &CardId { cid: card_id })?;
+        Ok(match card.queue {
+            1 => json!(card.due as i64 * 1000),
+            2 | 3 => {
+                let hoje: SchedTimingTodayResponse = pt.chamar(SCHED, "sched_timing_today", &Empty {})?;
+                let dias = card.due as i64 - hoje.days_elapsed as i64;
+                json!((hoje.next_day_at + (dias - 1) * 86_400) * 1000)
+            }
+            _ => Value::Null,
+        })
     }
 
     /// Quantos cartões uma busca do Anki encontra.

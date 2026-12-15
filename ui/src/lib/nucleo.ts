@@ -156,7 +156,7 @@ export const nucleo = {
   escolherBaralho: (deck_id: number) => pedir({ m: "escolher_baralho", deck_id }),
   fila: () => pedir<Fila>({ m: "fila" }),
   responder: (card_id: number, nota: 1 | 2 | 3 | 4, tempo_ms: number) =>
-    pedir({ m: "responder", card_id, nota, tempo_ms }),
+    pedir<{ ok: boolean; volta_ms: number | null }>({ m: "responder", card_id, nota, tempo_ms }),
   comparar: (card_id: number, digitado: string) =>
     pedir<{ verso: string; certo: boolean | null }>({ m: "comparar", card_id, digitado }),
   notaLer: (alvo: { card_id?: number; note_id?: number }) => pedir<Nota>({ m: "nota_ler", ...alvo }),

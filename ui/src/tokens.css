@@ -22,10 +22,17 @@
   --nota-3: #1a9e75;
   --nota-4: #3b6fe0;
 
-  /* contagens: novos, aprendizado, revisão */
-  --c-novo: #3b6fe0;
-  --c-aprendizado: #e5484d;
-  --c-revisao: #1a9e75;
+  /* as notas como texto: no tema claro, o mesmo matiz mais escuro, para passar de 4,5:1
+     sobre o papel e a superfície (medido em ui/tools/capturas.mjs, contraste-*.json) */
+  --nota-1-texto: #c9282f;
+  --nota-2-texto: #9e5410;
+  --nota-3-texto: #12795a;
+  --nota-4-texto: #2f5fcc;
+
+  /* contagens (só texto): novos, aprendizado, revisão */
+  --c-novo: #2f5fcc;
+  --c-aprendizado: #c9282f;
+  --c-revisao: #12795a;
 
   /* tipo: escala de terça maior (1,25) sobre 15 px */
   --fonte: "Mona Sans Variable", "Segoe UI Variable", system-ui, sans-serif;
@@ -73,6 +80,10 @@
     --nota-2: #e3954f;
     --nota-3: #3cc48f;
     --nota-4: #6b93ff;
+    --nota-1-texto: #ff6b6f;
+    --nota-2-texto: #e3954f;
+    --nota-3-texto: #3cc48f;
+    --nota-4-texto: #6b93ff;
     --c-novo: #6b93ff;
     --c-aprendizado: #ff6b6f;
     --c-revisao: #3cc48f;
