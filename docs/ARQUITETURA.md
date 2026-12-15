@@ -40,7 +40,8 @@ Todo pedido tem `m` (o método). Toda resposta é um objeto com `ms` (o tempo ga
 
 | `m` | Campos | Resposta | No rslib |
 |---|---|---|---|
-| `abrir` | `caminho` | `dia_do_anki` | `open_collection`, `sched_timing_today` |
+| `estado` | — | `aberta`, `servidor` (endereço e usuário, se houver) | `sched_timing_today` |
+| `abrir` | `caminho` (só se a casca permitir; o app usa o método Rust `Nucleo::abrir`) | `dia_do_anki` | `open_collection`, `sched_timing_today` |
 | `fechar` | — | `ok` | `close_collection` |
 | `baralhos` | — | `atual`, `baralhos[]` (árvore com contagens) | `deck_tree`, `get_current_deck` |
 | `escolher_baralho` | `deck_id` | `ok` | `set_current_deck` |
@@ -51,9 +52,22 @@ Todo pedido tem `m` (o método). Toda resposta é um objeto com `ms` (o tempo ga
 | `resumo` | — | `vencidos`, `dias_sem_estudar`, `media_ms_resposta`, `cartoes` | `search_cards("is:due …")` e consultas ao `revlog` |
 | `config_ler` | `chave` (só `ritfer:*`) | `valor` | `get_config_json` |
 | `config_gravar` | `chave` (só `ritfer:*`), `valor` | `valor` com `mtime` | `set_config_json_no_undo` |
-| `entrar` | `usuario`, `senha`, `endpoint` | `ok` | `sync_login` |
+| `entrar` | `usuario`, `senha`, `endpoint` | `ok`; grava endereço, usuário e a chave de sessão (nunca a senha) | `sync_login` |
+| `sair` | — | esquece o servidor neste aparelho | — |
 | `estado_sync` | — | `em_dia`, `normal` ou `completa` | `sync_status` |
-| `sincronizar` | — | `feita` ou o pedido de sincronização completa | `sync_collection` |
+| `sincronizar` | — | `feita` (com `subiram`, `desceram` e as chaves reaplicadas pela junção) ou o pedido de sincronização completa | `sync_collection` |
+| `sincronizar_completa` | `sentido` (`enviar` ou `receber`) | backup com mídia antes, depois a completa | `export_collection_package`, `full_upload_or_download` |
+| `historico_sync` | — | as últimas 50 sincronizações deste aparelho | arquivo local |
+| `backup_criar` | — | `nome`, `bytes` (.colpkg com mídia; guarda os 30 mais recentes) | `export_collection_package` |
+| `backups` | — | lista de backups | pasta local |
+| `backup_restaurar` | `nome` (só nome, nunca caminho) | faz backup da atual e restaura | `import_collection_package` |
+| `plano_aplicar` | `cota` | monta ou reconstrói o baralho filtrado "Recuperação" e o torna atual | `get_or_create_filtered_deck`, `add_or_update_filtered_deck`, `set_current_deck` |
+| `plano_encerrar` | — | remove o "Recuperação" (os cartões voltam) | `remove_decks` |
+| `saude` | — | uso do "Difícil" e se a revisão seguinte passa, com `aviso` | consulta ao `revlog` |
+
+A importação de um `.colpkg` na primeira abertura não está no contrato JSON: a casca Tauri abre a janela de arquivo no lado Rust (`importar_colecao`) e chama `Nucleo::importar_colpkg_em`. Assim a interface nunca passa caminho de arquivo.
+
+O núcleo tem uma pasta de dados por aparelho (`Nucleo::com_pasta_dados`): `backups/`, `historico-sync.jsonl` e `sincronizacao.json` (login sem senha).
 
 Os rótulos dos botões ("<10 min", "1,8 mês", "1,9 ano") vêm do `describe_next_states` do Anki em pt-BR e são reescritos na forma natural por `rotulo_curto` (há teste).
 

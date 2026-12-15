@@ -15,7 +15,7 @@ Estado em 14/12/2026, fim da fase 0. **"Conferido"** quer dizer testado nos expe
 | Intervalos nos botões | Mostra | Rótulos do Anki em pt-BR, reescritos na forma natural |
 | Desfazer | Mostra | Pelo `undo` do rslib (Ctrl+Z) |
 | Corrigir a última resposta | Mostra | Desfazer e responder de novo |
-| Baralhos filtrados | Preserva | O rslib estuda; a interface ainda não cria nem edita |
+| Baralhos filtrados | Mostra, em parte | O planejador cria e reconstrói o "Recuperação"; os outros filtrados o rslib estuda, e a interface ainda não cria nem edita |
 | Subbaralhos | Preserva | A árvore vem do rslib; a lista mostra o nível de cima |
 | Limites "Today only", easy days, load balancer | Preserva | O rslib aplica; não há tela para mudar |
 | Opções do baralho | Preserva | Fase 0.7/4: tela do Anki embutida ou redesenhada |
@@ -41,12 +41,13 @@ Estado em 14/12/2026, fim da fase 0. **"Conferido"** quer dizer testado nos expe
 |---|---|---|
 | Abrir a coleção do Anki | Mostra | A mesma `collection.anki2`, sem conversão |
 | Chaves próprias na `config` | — | Conferido: sobrevivem à sincronização e ao "Verificar banco de dados" (com a regra de junção; ver [SYNC.md](SYNC.md)) |
-| Sincronizar com o servidor | Núcleo pronto | Conferido no núcleo nativo e no wasm; falta a tela |
-| Backup `.colpkg` com mídia e restauração | Núcleo pronto | Conferido com 16.396 arquivos; falta a tela |
+| Sincronizar com o servidor | Mostra | Tela Dados: entrar, sincronizar, decisão antes da completa, histórico |
+| Backup `.colpkg` com mídia e restauração | Mostra | Tela Dados; conferido com 16.396 arquivos |
 | Adicionar e editar notas | Não suporta ainda | Fase 4 (editor do Anki embutido ou redesenhado) |
 | Navegador de cartões | Não suporta ainda | Fase 4 |
 | Estatísticas do Anki | Parcial | O mapa do ritmo usa o revlog; os gráficos do Anki entram na fase 4 |
-| Importar `.apkg`, `.colpkg` e CSV | Núcleo pronto | O rslib faz; falta a tela |
+| Importar `.colpkg` (backup inteiro do Anki) | Mostra | Primeira abertura e tela Dados, no app |
+| Importar `.apkg` e CSV | Não suporta ainda | O rslib faz; falta a tela |
 | Add-ons Python | Não suporta | Fora do escopo; os essenciais viram recursos (escopo, seção 6) |
 
 ## Plataformas

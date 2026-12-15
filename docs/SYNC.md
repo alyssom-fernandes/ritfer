@@ -10,9 +10,9 @@ O que o Ritfer faz na sincronização, o que vem do Anki e o que ainda falta. Os
 
 ## Regras do Ritfer
 
-1. **Sincronização completa nunca acontece sozinha.** O contrato devolve `pede_completa`, `pede_enviar_tudo` ou `pede_receber_tudo`, e a interface mostra os dois lados antes de pedir o sentido (escopo, seção 7). *Ainda falta a tela.*
-2. **Snapshot antes de qualquer sincronização completa.** O backup do rslib (`create_backup`) não leva mídia, então o snapshot do Ritfer é um `.colpkg` com mídia, como no teste 0.3. *Ainda falta.*
-3. **O histórico das sincronizações é por aparelho** (hora, o que subiu, o que desceu, resultado, snapshot ligado). Fica num arquivo local, com um resumo na `config`. *Ainda falta.*
+1. **Sincronização completa nunca acontece sozinha.** O contrato devolve `pede_completa`, `pede_enviar_tudo` ou `pede_receber_tudo`. A tela Dados explica o caso e oferece os dois sentidos, e desliga o que não faz sentido (receber de um servidor vazio). A completa tem pedido próprio (`sincronizar_completa`).
+2. **Snapshot antes de qualquer sincronização completa.** O backup do rslib (`create_backup`) não leva mídia, então o snapshot do Ritfer é um `.colpkg` com mídia, na pasta de backups do aparelho.
+3. **O histórico das sincronizações é por aparelho**: hora, tipo, resultado, revisões que subiram e desceram, chaves reaplicadas pela junção e o backup ligado. Fica em `historico-sync.jsonl`; a tela Dados mostra as 8 últimas.
 4. **Versões desencontradas:** se o servidor ou outro aparelho estiver noutra versão de esquema ou em outro `SYNC_VERSION_MAX`, o app avisa e não sincroniza, em vez de forçar uma completa (escopo 17.12).
 
 ## Estado próprio na tabela `config`: a junção por chave
@@ -28,7 +28,7 @@ O que o Ritfer faz na sincronização, o que vem do Anki e o que ainda falta. Os
 3. para cada chave guardada, se o valor local tiver `mtime` maior que o que veio do servidor (ou se a chave sumiu), gravar o local de novo;
 4. se algo foi regravado, sincronizar outra vez.
 
-Com isso, a mudança feita offline sobreviveu. **Limite:** uma mudança feita num aparelho que nunca mais roda o Ritfer se perde. *A junção ainda não está no `ritfer-core`: hoje ela existe no teste em Python. Entra na fase 1, junto com a tela de sincronização.*
+Com isso, a mudança feita offline sobreviveu. **Limite:** uma mudança feita num aparelho que nunca mais roda o Ritfer se perde. A junção está no `ritfer-core` (`sync.rs`) e tem teste com o núcleo em Rust (`oraculo/nucleo_teste.py`, parte C).
 
 ## Mídia no navegador
 
@@ -53,5 +53,7 @@ Os sockets do emscripten viram WebSocket. Um retransmissor na mesma origem (`exp
 | `oraculo/backup_restauracao.py` | sincronização completa com mídia (16.396 arquivos, SHA-256), backup `.colpkg`, restauração idêntica |
 | `oraculo/chaves_config.py` | chaves `ritfer:*` na sincronização completa e na normal, "Verificar banco de dados", conflito sem e com a junção |
 | `oraculo/wasm_teste.py` | respostas do navegador chegando ao servidor por sincronização normal |
+| `oraculo/nucleo_teste.py` | o núcleo em Rust: completa só com decisão, snapshot antes, junção das chaves, histórico |
+| `oraculo/destrutivos.py` | cliente morto no meio da sincronização (a seguinte termina, revlog igual dos dois lados) |
 
-Faltam os testes destrutivos do escopo (seção 9): cortar a rede no meio da sincronização, fechar o app no meio da resposta, abrir a coleção em dois lugares e mudar o fuso.
+Falta mudar o fuso: o rslib lê o fuso do sistema operacional, e no Windows não dá para mudar só para um processo. Fica para o CI em Linux (variável `TZ`).
