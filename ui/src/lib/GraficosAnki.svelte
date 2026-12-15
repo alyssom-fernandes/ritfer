@@ -12,6 +12,9 @@
   import { onMount } from "svelte";
   import { emPwa, urlTelaAnki } from "./nucleo";
 
+  /** clicar numa barra: no Anki do computador abre o navegador de cartões; aqui, a busca */
+  let { onbuscar }: { onbuscar?: (consulta: string) => void } = $props();
+
   let iframe = $state<HTMLIFrameElement>();
   let altura = $state(0);
   let estado = $state<"carregando" | "pronto" | "falhou">("carregando");
@@ -49,7 +52,13 @@
     };
     const ouvir = (e: MessageEvent) => {
       if (!iframe || e.source !== iframe.contentWindow) return;
-      const d = e.data as { ritferTela?: string; altura?: number } | null;
+      const d = e.data as { ritferTela?: string; altura?: number; comando?: string } | null;
+      // "browserSearch: deck:current prop:ivl>=21": a busca do gráfico já vem na sintaxe do Anki
+      if (d?.ritferTela === "comando" && typeof d.comando === "string" && d.comando.startsWith("browserSearch:")) {
+        const consulta = d.comando.slice("browserSearch:".length).trim();
+        if (consulta && onbuscar) onbuscar(consulta);
+        return;
+      }
       if (d?.ritferTela === "altura" && typeof d.altura === "number" && d.altura > 0) {
         altura = Math.ceil(d.altura);
         estado = "pronto";

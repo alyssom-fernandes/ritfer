@@ -368,8 +368,21 @@ configure, 2 min 51 s (tempos do cargo); o resto não foi cronometrado.
 - Capturas em 1366×768 e 390×844: sem rolagem lateral; no celular, os cartões cabem e a tabela
   da Retenção Verdadeira rola na horizontal.
 - Clicar numa barra, no Anki do computador, abre o navegador de cartões (`bridgeCommand`). No
-  Ritfer, `ritfer-anki.js` manda o pedido à interface por mensagem, e a interface ainda o
-  ignora: levar à busca de cartões fica para depois.
+  Ritfer, `ritfer-anki.js` manda o pedido à interface por mensagem, e a interface abre a busca de
+  cartões (Baralhos) com a mesma consulta, por exemplo `deck:current "prop:due=0"`.
+- `ui/tools/varrer-erros.mjs` percorre as telas (Hoje, estudo, Ler, Baralhos, oclusão, Novo
+  cartão, Relatórios com os gráficos e o clique, Ajustes, escuta) e junta erros de console, erros
+  da página e pedidos que falharam. Passou sem erro nos três modos: no servidor de
+  desenvolvimento (quatro vezes seguidas), no app de produção (pelo WebView2) e no PWA (com uma
+  cópia da demonstração importada).
+- A varredura achou e corrigiu três problemas que já existiam:
+  - a CSP do app bloqueava o `fetch` do pacote de inglês (`connect-src` sem `'self'`: Ler em
+    inglês e o vocabulário de Relatórios não carregavam no app), o áudio de `blob:` e `data:`
+    (o gravador de fala e a prévia da voz do Google) e a imagem de `blob:` (a prévia do editor
+    de oclusão);
+  - o servidor de desenvolvimento atende uma conexão por vez e lia sem prazo: uma conexão aberta
+    adiantado pelo navegador e nunca usada prendia o servidor, e o Hoje ficava em "Abrindo a
+    coleção". Agora a leitura tem prazo de 3 s.
 
 ## O que fica para depois
 

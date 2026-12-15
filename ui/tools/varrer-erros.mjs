@@ -1,0 +1,158 @@
+// Ritfer: percorre as telas e junta os erros de console, os erros da página e os pedidos que
+// falharam. Serve para o navegador (o Vite com o servidor_dev, ou o PWA) e para o app Windows, pelo
+// WebView2 aberto com WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333.
+// Também confere o clique numa barra dos gráficos do Anki, que deve abrir a busca de cartões.
+// Uso: node tools/varrer-erros.mjs URL            (ex.: http://127.0.0.1:5173/)
+//      node tools/varrer-erros.mjs cdp:9333        (o app, já aberto com uma CÓPIA da coleção)
+//      RITFER_IMPORTAR=copia.colpkg node tools/varrer-erros.mjs http://localhost:8443/   (o PWA, perfil limpo)
+// Sai com código 1 se achar algum erro.
+import { chromium } from "playwright-core";
+import { join } from "node:path";
+import { homedir } from "node:os";
+
+const alvo = process.argv[2] ?? "http://127.0.0.1:5173/";
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+let navegador, pg;
+if (alvo.startsWith("cdp:")) {
+  navegador = await chromium.connectOverCDP(`http://127.0.0.1:${alvo.slice(4)}`);
+  pg = navegador.contexts()[0].pages()[0];
+} else {
+  const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
+  navegador = await chromium.launch({ executablePath: exe });
+  pg = await (await navegador.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
+  await pg.goto(alvo + "#sem-guia");
+}
+
+const erros = [];
+let onde = "início";
+// o aviso do sandbox do iframe e o foco sem gesto do usuário (o título da área, ao trocar de área)
+// são avisos do navegador, não erros do app
+const ignorar = [/focus-without-user-activation/, /can escape its sandboxing/];
+pg.on("console", (m) => {
+  if (m.type() !== "error") return;
+  if (ignorar.some((r) => r.test(m.text()))) return;
+  erros.push(`[${onde}] console: ${m.text().slice(0, 300)}`);
+});
+pg.on("pageerror", (e) => erros.push(`[${onde}] página: ${String(e).slice(0, 300)}`));
+pg.on("response", (r) => {
+  if (r.status() >= 400) erros.push(`[${onde}] ${r.status()} ${r.request().method()} ${r.url().slice(0, 200)}`);
+});
+pg.on("requestfailed", (r) => {
+  const motivo = r.failure()?.errorText ?? "";
+  if (/ERR_ABORTED/.test(motivo)) return; // navegação trocada no meio, áudio interrompido
+  erros.push(`[${onde}] falhou: ${r.url().slice(0, 200)} ${motivo}`);
+});
+
+// os pedidos ao núcleo ainda sem resposta (para explicar uma tela presa em "carregando")
+const pendentes = new Map();
+pg.on("request", (r) => { if (r.url().endsWith("/ritfer")) pendentes.set(r, `${onde}: ${r.postData()?.slice(0, 80)}`); });
+pg.on("requestfinished", (r) => pendentes.delete(r));
+pg.on("requestfailed", (r) => pendentes.delete(r));
+
+const passo = async (nome, fn) => {
+  onde = nome;
+  try {
+    await fn();
+  } catch (e) {
+    erros.push(`[${nome}] o roteiro não conseguiu: ${String(e).split("\n")[0].slice(0, 200)}`);
+    if (pendentes.size) erros.push(`[${nome}] pedidos sem resposta: ${[...pendentes.values()].join(" | ")}`);
+    if (process.env.RITFER_FOTO_FALHA) console.log(`[${nome}] main:`, await pg.evaluate(() => document.querySelector("main")?.outerHTML.slice(0, 600)).catch(() => "?"));
+    if (process.env.RITFER_FOTO_FALHA) await pg.screenshot({ path: join(process.env.RITFER_FOTO_FALHA, `falha-${nome}.png`) }).catch(() => {});
+  }
+  await espera(700);
+};
+const area = (id) => pg.click(`[data-tela=${id}]:visible`);
+
+await passo("abrir", async () => {
+  await pg.evaluate(() => localStorage.setItem("ritfer:guia-visto", "1"));
+  await pg.reload();
+  await espera(4000);
+  // PWA sem coleção: importa a CÓPIA indicada em RITFER_IMPORTAR (um .colpkg)
+  const seletor = pg.locator("input[type=file][accept='.colpkg']");
+  if (process.env.RITFER_IMPORTAR && (await seletor.count())) {
+    await seletor.setInputFiles(process.env.RITFER_IMPORTAR);
+    await pg.waitForSelector("[data-tela=inicio]:visible", { timeout: 60000 });
+    await espera(2000);
+  }
+  await pg.keyboard.press("Escape");
+});
+await passo("hoje", async () => { await area("inicio"); await pg.waitForSelector(".comecar", { timeout: 15000 }); });
+await passo("estudo", async () => {
+  await pg.click(".comecar");
+  await pg.waitForSelector(".palco iframe", { timeout: 15000 });
+  await pg.keyboard.press("Space");
+  await espera(500);
+  await pg.keyboard.press("3");
+  await espera(800);
+  await pg.keyboard.press("Escape");
+});
+await passo("ler", async () => {
+  await area("ler");
+  await pg.waitForSelector("button.texto", { timeout: 20000 });
+  await pg.click("button.texto");
+  await pg.waitForSelector(".corpo button", { timeout: 15000 });
+  await pg.click(".corpo button");
+  await espera(800);
+});
+await passo("baralhos", async () => {
+  await area("baralhos");
+  await pg.waitForSelector("#campo-busca", { timeout: 15000 });
+  await pg.fill("#campo-busca", "deck:*");
+  await espera(800);
+});
+await passo("oclusao", async () => {
+  await pg.click("button:has-text('Cartão com imagem')");
+  await espera(800);
+});
+await passo("novo-cartao", async () => {
+  await pg.click("[data-acao=novo]:visible");
+  await pg.waitForSelector("dialog.novo[open]", { timeout: 5000 });
+  await pg.keyboard.press("Escape");
+});
+await passo("relatorios", async () => {
+  await area("relatorios");
+  await espera(2500);
+});
+let busca = "";
+await passo("graficos-anki", async () => {
+  await pg.click("#aba-anki");
+  await pg.waitForSelector(".graficos iframe.pronto", { timeout: 40000 });
+  await espera(2000);
+  const quadro = pg.frames().find((q) => q.url().includes("/graphs"));
+  // uma barra clicável (as colunas de passar o mouse); o clique pede a busca dos cartões dela
+  const barra = quadro.locator(".graph-element-clickable").first();
+  if (await barra.count()) {
+    await barra.scrollIntoViewIfNeeded();
+    await barra.click({ force: true });
+    await pg.waitForSelector("#campo-busca", { timeout: 10000 });
+    await espera(800);
+    busca = await pg.inputValue("#campo-busca");
+    if (!busca) erros.push("[graficos-anki] o clique na barra não levou a consulta à busca");
+  } else {
+    erros.push("[graficos-anki] nenhuma barra clicável achada");
+  }
+});
+await passo("relatorios-de-volta", async () => {
+  await area("relatorios");
+  await pg.click("#aba-resumo");
+});
+await passo("ajustes", async () => {
+  await area("dados");
+  await pg.waitForSelector("h1:has-text('Ajustes')", { timeout: 15000 });
+  await espera(1000);
+});
+await passo("escuta", async () => {
+  await area("inicio");
+  await pg.click("button:has-text('Ouvir as revisões')");
+  await espera(1200);
+  await area("inicio");
+});
+
+await navegador.close();
+console.log(`clique no gráfico levou à busca: ${busca ? `"${busca}"` : "não"}`);
+if (erros.length) {
+  console.log(`${erros.length} erro(s):`);
+  for (const e of erros) console.log("  " + e);
+  process.exit(1);
+}
+console.log("nenhum erro");

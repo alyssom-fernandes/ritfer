@@ -14,7 +14,7 @@
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
 
-  let { ondados }: { ondados?: () => void } = $props();
+  let { ondados, onbuscar }: { ondados?: () => void; onbuscar?: (consulta: string) => void } = $props();
   // a aba escolhida fica guardada neste aparelho
   const CHAVE_ABA = "ritfer-relatorios-aba";
   let aba = $state<"resumo" | "anki">(localStorage.getItem(CHAVE_ABA) === "anki" ? "anki" : "resumo");
@@ -143,8 +143,8 @@
   <div id="painel-relatorios" role="tabpanel" aria-labelledby="aba-{aba}">
   {#if aba === "anki"}
     <section class="bloco graficos" aria-labelledby="t-anki">
-      <h2 id="t-anki" class="com-dica">Gráficos do Anki <Dica rotulo="Sobre os Gráficos do Anki" texto="As estatísticas do Anki do computador: previsão, calendário, revisões, intervalos, estabilidade, dificuldade, retenção real, horas e botões. No topo, escolha o baralho atual, a coleção inteira ou uma busca. Passe o mouse (ou toque) numa barra para ver o número." /></h2>
-      <GraficosAnki />
+      <h2 id="t-anki" class="com-dica">Gráficos do Anki <Dica rotulo="Sobre os Gráficos do Anki" texto="As estatísticas do Anki do computador: previsão, calendário, revisões, intervalos, estabilidade, dificuldade, retenção real, horas e botões. No topo, escolha o baralho atual, a coleção inteira ou uma busca. Passe o mouse (ou toque) numa barra para ver o número; clique nela para ver os cartões dela na busca." /></h2>
+      <GraficosAnki {onbuscar} />
     </section>
   {:else}
   <div class="grade">

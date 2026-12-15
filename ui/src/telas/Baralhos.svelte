@@ -11,9 +11,11 @@
   import Dica from "../lib/Dica.svelte";
   import { nucleo, type Baralho, type Busca } from "../lib/nucleo";
 
-  let { onestudar, focarBusca = false, onoclusao, onnovo }: {
+  let { onestudar, focarBusca = false, consultaInicial = "", onoclusao, onnovo }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
     focarBusca?: boolean;
+    /** uma busca pronta (um clique nos gráficos de Relatórios) */
+    consultaInicial?: string;
     onoclusao?: () => void;
     onnovo?: () => void;
   } = $props();
@@ -48,7 +50,8 @@
     } finally {
       carregado = true;
     }
-    if (focarBusca) campo?.focus();
+    if (consultaInicial) consulta = consultaInicial;
+    if (focarBusca || consultaInicial) campo?.focus();
   });
 
   /** A árvore em linhas, com a profundidade; os filhos de um baralho recolhido não aparecem. */

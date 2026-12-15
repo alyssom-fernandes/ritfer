@@ -35,7 +35,7 @@
     | { nome: "escuta" }
     | { nome: "relatorios" }
     | { nome: "oclusao" }
-    | { nome: "baralhos"; buscar?: boolean };
+    | { nome: "baralhos"; buscar?: boolean; consulta?: string };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar a tela ao voltar a ela
   let estado = $state<Estado | null>(null);
@@ -110,6 +110,11 @@
     // a área nova começa do alto, e o foco vai para o título dela (leitor de tela e teclado)
     scrollTo(0, 0);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
+  }
+  /** a busca de cartões já com uma consulta (um clique numa barra dos gráficos do Anki) */
+  function buscarCartoes(consulta: string) {
+    irPara("baralhos", true);
+    tela = { nome: "baralhos", buscar: true, consulta };
   }
   /** "Estudar agora", de qualquer área: abre o Hoje e começa a sessão do plano */
   function estudarAgora() {
@@ -199,14 +204,14 @@
         onbaralhos={() => irPara("baralhos")} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} focarBusca={tela.buscar} onoclusao={() => irPara("oclusao")}
+        <Baralhos onestudar={estudar} focarBusca={tela.buscar} consultaInicial={tela.consulta} onoclusao={() => irPara("oclusao")}
           onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => irPara("dados")} />
+        <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta onsair={() => irPara("inicio")} />

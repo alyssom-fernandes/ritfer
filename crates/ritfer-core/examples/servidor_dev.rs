@@ -38,6 +38,9 @@ fn main() -> ritfer_core::Result<()> {
     println!("servidor de desenvolvimento em http://127.0.0.1:27800");
     for conexao in ouvinte.incoming() {
         let Ok(mut conexao) = conexao else { continue };
+        // o servidor atende uma conexão por vez: uma conexão que o navegador abre adiantado e
+        // não usa (pré-conexão) prendia tudo atrás dela; sem nada em 3 s, ela é largada
+        let _ = conexao.set_read_timeout(Some(std::time::Duration::from_secs(3)));
         let mut leitor = BufReader::new(conexao.try_clone()?);
         let mut linha = String::new();
         if leitor.read_line(&mut linha).is_err() {
