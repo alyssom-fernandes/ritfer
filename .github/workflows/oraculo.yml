@@ -36,8 +36,8 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      - name: Compilar o oráculo (ritfer-core + rslib)
-        run: cargo build -p ritfer-oraculo
+      - name: Compilar o oráculo e o núcleo de teste (ritfer-core + rslib)
+        run: cargo build -p ritfer-oraculo -p ritfer-core --example repl
 
       - uses: actions/setup-python@v5
         with:
@@ -71,6 +71,18 @@ jobs:
         env:
           RITFER_ORIGINAL: ${{ github.workspace }}/dados/sintetica/collection.anki2
         run: ../.venv-oraculo/bin/python chaves_config.py ../dados/e1
+
+      - name: Núcleo (planejador limpo, backups, sincronização com junção, saúde)
+        working-directory: oraculo
+        env:
+          RITFER_ORIGINAL: ${{ github.workspace }}/dados/sintetica/collection.anki2
+        run: ../.venv-oraculo/bin/python nucleo_teste.py ../dados/nucleo
+
+      - name: Testes destrutivos
+        working-directory: oraculo
+        env:
+          RITFER_ORIGINAL: ${{ github.workspace }}/dados/sintetica/collection.anki2
+        run: ../.venv-oraculo/bin/python destrutivos.py ../dados/destrutivos
 
       - name: Testes do ritfer-core
         run: cargo test -p ritfer-core --lib
