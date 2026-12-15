@@ -30,7 +30,7 @@ for (const tema of ["dark", "light"]) for (const f of [
   await pg.click("nav button:has-text('Baralhos')");
   await pg.click("tbody .estudar:has-text('Estresse')");
   await pg.mouse.move(1, 1);
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 6; i++) {
     await pg.waitForSelector(".palco iframe, .fim");
     if (await pg.$(".fim")) break;
     await espera(700);

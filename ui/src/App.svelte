@@ -135,8 +135,7 @@
     position: sticky;
     top: 0;
     z-index: 5;
-    background: color-mix(in srgb, var(--papel) 82%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px);
+    background: var(--papel);
   }
   .marca {
     display: inline-flex;
@@ -151,19 +150,21 @@
     font-size: var(--t1);
     cursor: pointer;
   }
-  nav { display: flex; gap: var(--e1); }
+  /* abas como num índice impresso: a ativa ganha o traço de tinta embaixo */
+  nav { display: flex; gap: var(--e5); align-self: stretch; }
   nav button {
     border: 0;
     background: none;
-    padding: 6px 12px;
-    border-radius: 999px;
+    padding: 0 1px;
+    border-radius: 0;
     color: var(--grafite);
-    font-weight: 520;
+    font-weight: 540;
     cursor: pointer;
-    transition: background var(--d-rapida), color var(--d-rapida);
+    box-shadow: inset 0 0 0 0 var(--tinta);
+    transition: color var(--d-rapida), box-shadow var(--d-media) var(--mola);
   }
-  nav button:hover:not(:disabled) { color: var(--tinta); background: var(--superficie-2); }
-  nav button.ativo { color: var(--tinta); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha); }
+  nav button:hover:not(:disabled) { color: var(--tinta); }
+  nav button.ativo { color: var(--tinta); box-shadow: inset 0 -2px 0 0 var(--tinta); }
   nav button:disabled:not(.ativo) { opacity: 0.45; cursor: default; }
   .local {
     margin-left: auto;
@@ -182,6 +183,7 @@
   .local:hover { background: var(--superficie-2); color: var(--tinta); }
   .ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--nevoa); }
   .ponto.ligado { background: var(--nota-3); }
+  .barra { padding-top: 0; padding-bottom: 0; min-height: 56px; }
   .ponto.fora { background: var(--nota-2); }
   main { min-width: 0; }
   @media (max-width: 560px) {

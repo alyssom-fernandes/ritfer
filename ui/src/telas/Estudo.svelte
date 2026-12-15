@@ -2,7 +2,8 @@
   Estudo: denso, rápido e previsível (escopo 1 e 17.6). É um modo de foco: a barra
   do app some, e o topo tem só o caminho de volta, o baralho e o que falta.
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
-  Ctrl+Z desfaz; R toca o áudio de novo; "-" adia o cartão para amanhã; S suspende;
+  Ctrl+Z desfaz; R toca o áudio e a voz de novo; G grava a sua voz e toca o modelo em seguida
+  (se o gravador estiver ligado em Dados > Preferências); "-" adia o cartão para amanhã; S suspende;
   E edita a nota (a edição entra no desfazer); Esc volta para Hoje. Cartão com resposta digitada ({{type:Campo}}): o campo de texto
   fica abaixo do cartão, fora do iframe, e o Enter confere e mostra a resposta.
 -->
@@ -15,6 +16,10 @@
   import EditarNota from "../lib/EditarNota.svelte";
   import { sons } from "../lib/cartao";
   import { tique } from "../lib/som";
+  import {
+    calar, falar, falasDoCartao, gravar, lerPrefVoz, parteDaResposta, temGravador, textoFalado, tocarGravacao,
+    type Fala, type Gravacao,
+  } from "../lib/voz";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
 
   let { meta, baralho, origem, onsair, onbaralhos }: {
@@ -36,7 +41,15 @@
   const inicioSessao = performance.now();
   let fimSessao = $state(0);
   let tocando: HTMLAudioElement | null = null;
+  // voz (texto-para-fala) e gravador, pelas preferências deste aparelho
+  const prefVoz = lerPrefVoz();
+  let gravacao = $state<Gravacao | null>(null);
+  const gravadorVisivel = prefVoz.gravador && temGravador();
+  const avisados = new Set<string>();
   let pressionado = $state<number | null>(null);
+  // a saída do cartão diz o que a nota fez: "De novo" cai (volta logo), "Fácil" sobe longe
+  const SAIDA: Record<number, number> = { 1: 22, 2: 8, 3: -16, 4: -34 };
+  let saidaY = $state(-14);
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /**
@@ -153,19 +166,43 @@
     digitado = "";
     versoComparado = null;
     inicioCartao = performance.now();
-    if (f.cartao) tocar(sons(f.cartao.frente));
+    if (f.cartao) tocar(sons(f.cartao.frente), falasDoLado(f.cartao, "frente"));
   }
 
   async function carregar() {
     novoCartao(await nucleo.fila());
   }
 
-  function tocar(lista: string[]) {
+  /**
+   * O que se ouve num lado do cartão: as marcas {{tts}} do Anki, ou, com a leitura
+   * automática ligada e sem áudio próprio, o texto daquele lado na voz escolhida.
+   */
+  function falasDoLado(c: NonNullable<typeof cartao>, lado: "frente" | "verso", verso = c.verso): Fala[] {
+    const html = lado === "frente" ? c.frente : parteDaResposta(verso);
+    const doCartao = falasDoCartao(html);
+    if (doCartao.length) return doCartao;
+    const voz = lado === "frente" ? prefVoz.pergunta : prefVoz.resposta;
+    if (!prefVoz.automatica || !voz || sons(html).length) return [];
+    const texto = textoFalado(html);
+    return texto ? [{ texto, voz } as Fala] : [];
+  }
+  const ladoAtual = () => cartao ? falasDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso) : [];
+
+  function tocar(lista: string[], falas: Fala[] = []) {
     tocando?.pause();
-    if (!lista.length) return;
+    calar();
     let i = 0;
     const proximo = () => {
-      if (i >= lista.length) return;
+      if (i >= lista.length) {
+        if (falas.length) falar(falas, prefVoz.velocidade).then((faltam) => {
+          // avisa uma vez por sessão e por idioma, em vez de ler com a voz errada
+          const novos = faltam.filter((l) => !avisados.has(l));
+          if (!novos.length) return;
+          novos.forEach((l) => avisados.add(l));
+          aviso = `Este aparelho não tem voz para ${novos.join(", ")}. No Windows: Configurações > Hora e idioma > Fala.`;
+        });
+        return;
+      }
       tocando = new Audio(urlMidia(lista[i++]));
       tocando.onended = proximo;
       tocando.play().catch(() => {});
@@ -204,7 +241,29 @@
       ocupado = false;
     }
     const daFrente = new Set(sons(c.frente));
-    tocar(sons(c.verso).filter((s) => !daFrente.has(s)));
+    tocar(sons(c.verso).filter((s) => !daFrente.has(s)), falasDoLado(c, "verso", versoComparado ?? c.verso));
+  }
+
+  /** Treino de fala: grava (G), e ao parar toca a sua voz e logo depois o modelo do cartão. */
+  async function alternarGravacao() {
+    if (!gravadorVisivel || !cartao) return;
+    if (!gravacao) {
+      tocando?.pause();
+      calar();
+      try {
+        gravacao = await gravar();
+        aviso = "Gravando. Fale e aperte G (ou o botão) para ouvir.";
+      } catch {
+        aviso = "O microfone não abriu. Confira a permissão do microfone para o Ritfer.";
+      }
+      return;
+    }
+    const g = gravacao;
+    gravacao = null;
+    const audio = await g.parar();
+    aviso = "A sua voz, e depois o modelo.";
+    await tocarGravacao(audio);
+    tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual());
   }
 
   /** Depois de editar ou desfazer uma edição: o mesmo cartão, no mesmo lado, sem tocar o áudio de novo. */
@@ -242,6 +301,7 @@
     ocupado = true;
     try {
       pressionado = nota;
+      saidaY = SAIDA[nota];
       setTimeout(() => (pressionado = null), 180);
       const ms = Math.round(performance.now() - inicioCartao);
       const resposta = await nucleo.responder(cartao.id, nota, ms);
@@ -266,6 +326,7 @@
     if (!cartao || ocupado) return;
     ocupado = true;
     try {
+      saidaY = 18;
       await (acao === "adiar" ? nucleo.adiar(cartao.id) : nucleo.suspender(cartao.id));
       feitos.push(acao);
       ultimaNota = null;
@@ -318,7 +379,8 @@
       if (e.key === "Enter") { e.preventDefault(); onsair(); }
       return;
     }
-    if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente)); return; }
+    if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual()); return; }
+    if ((e.key === "g" || e.key === "G") && gravadorVisivel) { e.preventDefault(); alternarGravacao(); return; }
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S") { tirar("suspender"); return; }
     if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
@@ -337,7 +399,7 @@
 
   onMount(() => {
     carregar();
-    return () => tocando?.pause();
+    return () => { tocando?.pause(); calar(); gravacao?.parar(); };
   });
 </script>
 
@@ -427,7 +489,7 @@
       <div class="cena">
         {#if cartao}
           {#key cartao.id}
-            <div class="cartao" in:fly={{ y: 20, duration: 240, easing: quintOut, opacity: 0 }} out:fly={{ y: -14, duration: 110, easing: cubicOut, opacity: 0 }}>
+            <div class="cartao" in:fly={{ y: 20, duration: 240, easing: quintOut, opacity: 0 }} out:fly={{ y: saidaY, duration: 130, easing: cubicOut, opacity: 0 }}>
               <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} />
             </div>
           {/key}
@@ -485,8 +547,14 @@
               aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}>
               Desfazer <kbd>Ctrl Z</kbd>
             </button>
-            {#if sons(cartao.frente).length || sons(cartao.verso).length}
-              <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente))}>Ouvir de novo <kbd>R</kbd></button>
+            {#if sons(cartao.frente).length || sons(cartao.verso).length || ladoAtual().length}
+              <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual())}>Ouvir de novo <kbd>R</kbd></button>
+            {/if}
+            {#if gravadorVisivel}
+              <button class:gravando={!!gravacao} onclick={alternarGravacao} aria-pressed={!!gravacao}
+                title="Grave a sua pronúncia; ao parar, você ouve a sua voz e depois o modelo">
+                {#if gravacao}<span class="rec" aria-hidden="true"></span>Parar e comparar{:else}Gravar minha voz{/if} <kbd>G</kbd>
+              </button>
             {/if}
             <button onclick={editar} disabled={ocupado} title="Corrigir a nota deste cartão">Editar <kbd>E</kbd></button>
             <button onclick={() => tirar("adiar")} disabled={ocupado} title="O cartão sai da fila de hoje e volta amanhã">Adiar <kbd>-</kbd></button>
@@ -583,7 +651,7 @@
     width: 100%;
   }
   .digitar input::placeholder { color: var(--grafite); }
-  .digitar input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
+  .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
   .mostrar {
     width: 100%;
     border: 0;
@@ -670,6 +738,10 @@
   }
   .secundarios button:hover:not(:disabled) { color: var(--tinta); background: var(--superficie-2); }
   .secundarios button:disabled { opacity: 0.55; cursor: default; }
+  .secundarios button.gravando { color: var(--nota-1-texto); background: color-mix(in srgb, var(--nota-1) 10%, transparent); }
+  .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--nota-1); }
+  @media (prefers-reduced-motion: no-preference) { .rec { animation: rec 1s ease-in-out infinite alternate; } }
+  @keyframes rec { to { opacity: 0.35; } }
 
   .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
   .fim h1 { margin: 0; font-size: var(--t4); font-weight: 660; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }

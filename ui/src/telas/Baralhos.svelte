@@ -297,7 +297,7 @@
     box-shadow: 0 1px 2px rgb(23 26 44 / 0.04);
   }
   .busca input::placeholder { color: var(--grafite); }
-  .busca input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
+  .busca input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
   .busca input::-webkit-search-cancel-button { display: none; }
   .lupa { position: absolute; left: 15px; color: var(--grafite); pointer-events: none; }
   .busca kbd { position: absolute; right: 14px; }

@@ -131,7 +131,7 @@
     color: var(--tinta);
     box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
   }
-  .editar::backdrop { background: rgb(10 12 24 / 0.45); backdrop-filter: blur(2px); }
+  .editar::backdrop { background: rgb(12 11 9 / 0.5); }
   @media (prefers-reduced-motion: no-preference) {
     .editar[open] { animation: abre var(--d-media) var(--mola); }
     @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
@@ -155,7 +155,7 @@
     resize: vertical;
     line-height: 1.45;
   }
-  textarea:focus-visible, input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
+  textarea:focus-visible, input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
   .nota, .carregando { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   code { font-size: 0.95em; }
   .erro { margin: 0; padding: 10px 14px; border-radius: var(--r-controle); box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }

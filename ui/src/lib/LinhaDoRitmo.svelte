@@ -11,6 +11,18 @@
 
   let { dias, diasSemEstudar }: { dias: DiaHistorico[]; diasSemEstudar: number | null } = $props();
 
+  // as batidas sobem só na primeira abertura do dia: é um ritual de entrada, não um efeito repetido
+  const hoje = new Date().toDateString();
+  const desenhar = (() => {
+    try {
+      const primeira = localStorage.getItem("ritfer:linha-desenhada") !== hoje;
+      localStorage.setItem("ritfer:linha-desenhada", hoje);
+      return primeira;
+    } catch {
+      return true; // sem localStorage: desenha sempre
+    }
+  })();
+
   const N = 365;
   const ALTURA = 72;
   const formatoDia = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" });
@@ -72,7 +84,7 @@
   });
 </script>
 
-<figure class="linha">
+<figure class="linha" class:quieta={!desenhar}>
   <!-- foco e setas num grupo, com o dia anunciado pela região aria-live logo abaixo -->
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
   <div
@@ -152,7 +164,7 @@
     padding-bottom: 22px;
   }
   .teclado { border-radius: var(--r-mini); }
-  .teclado:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 6px; }
+  .teclado:focus-visible { outline: 2px solid var(--foco); outline-offset: 6px; }
   svg {
     display: block;
     width: 100%;
@@ -178,6 +190,7 @@
     animation-delay: var(--atraso);
   }
   .batida.focada { fill: var(--ritmo); opacity: 1; }
+  .quieta .batida { animation: none; }
   @keyframes sobe { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   .mes { stroke: var(--linha-forte); vector-effect: non-scaling-stroke; }
   .cursor { stroke: var(--ritmo); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; }

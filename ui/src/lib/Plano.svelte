@@ -128,32 +128,29 @@
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: var(--superficie-2);
-    border-radius: var(--r-controle);
-    padding: 3px;
+    box-shadow: inset 0 -1px 0 var(--linha);
   }
   .modos button {
     position: relative;
     z-index: 1;
     border: 0;
     background: none;
-    padding: 7px 10px;
-    border-radius: 8px;
-    font-weight: 540;
+    padding: 8px 4px 10px;
+    border-radius: 0;
+    font-weight: 560;
     color: var(--grafite);
     cursor: pointer;
     transition: color var(--d-media);
   }
   .modos button[aria-selected="true"] { color: var(--tinta); }
+  /* o traço de tinta desliza para a aba escolhida */
   .indicador {
     position: absolute;
-    top: 3px;
-    bottom: 3px;
-    left: 3px;
-    width: calc(50% - 3px);
-    background: var(--superficie);
-    border-radius: 8px;
-    box-shadow: 0 1px 2px rgb(23 26 44 / 0.1), inset 0 0 0 1px var(--linha);
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: 2px;
+    background: var(--tinta);
     transition: transform var(--d-media) var(--mola);
   }
   .indicador.direita { transform: translateX(100%); }
@@ -179,7 +176,7 @@
   .opcoes button small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
   @media (hover: hover) { .opcoes button:hover { border-color: var(--linha-forte); } }
   .opcoes button:active { transform: scale(0.97); }
-  .opcoes button.ativo { border-color: var(--ritmo); background: var(--ritmo-suave); box-shadow: inset 0 0 0 1px var(--ritmo); }
+  .opcoes button.ativo { border-color: var(--tinta); background: var(--superficie-2); box-shadow: inset 0 0 0 1px var(--tinta); }
   .opcoes button.ativo small { color: var(--tinta); }
   .cota { margin: var(--e2) 0 0; display: flex; align-items: baseline; gap: var(--e3); flex-wrap: wrap; }
   .numero {
@@ -208,7 +205,7 @@
     cursor: pointer;
     transition: transform var(--d-rapida) var(--mola), box-shadow var(--d-media);
   }
-  @media (hover: hover) { .comecar:hover { box-shadow: 0 8px 24px -10px var(--ritmo); } }
+  @media (hover: hover) { .comecar:hover { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
   .comecar:active { transform: scale(0.985); }
   .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
   .nota-baralho { margin: 0; font-size: var(--t-1); color: var(--grafite); }

@@ -22,8 +22,14 @@ Nenhuma marca "Ritfer" apareceu. Os dois processos do INPI estão arquivados e s
 1. Busca fonética e por semelhança, nas classes 9, 41 e 42, no INPI.
 2. Decidir se o registro vale a pena para um projeto sem fim comercial. A marca protege o nome, mas o código continua AGPL de qualquer jeito.
 
-## Ícone (15/12/2026)
+## Ícone (15/12/2026, segunda versão): o metrônomo
 
-O ícone é a linha do ritmo em miniatura: três batidas, a pausa (um ponto pequeno) e o ponto de hoje, num ladrilho escuro (`#171a2c`). A fonte única é `casca/tauri/icone.svg`, desenhada numa grade de 4 unidades, que vira 1 px no ícone de 16 px; por isso as batidas não borram nos tamanhos pequenos. O anel em volta do ponto de hoje foi tirado depois do teste em 16 px, em que ele virava uma mancha.
+A primeira versão (três batidas, uma pausa e o ponto de hoje) foi lida pelas seis IAs da pesquisa de produto como ícone genérico de gráfico ou equalizador (`docs/pesquisa-de-produto.md`). A segunda é um metrônomo: o corpo trapezoidal é o compasso, o pêndulo marca a batida e o peso é o ponto de hoje; o intervalo regular é a própria ideia da repetição espaçada. O Gemini listou o metrônomo geométrico entre as direções; a silhueta trapezoidal com a diagonal do pêndulo é o que se lê em 16 px.
 
-`node ui/tools/icones.mjs PASTA` gera o PNG de 1024 px para o `npx tauri icon` (`casca/tauri/icons`), os ícones do PWA (`ui/public`, `experimentos/wasm/web`), o favicon SVG e a prancha de prova em 16, 32 e 180 px, sobre fundo claro e escuro. O `ui/src/lib/Marca.svelte` usa a mesma forma, sem o ladrilho.
+Cores: ladrilho no vermelhão da marca (`#e4572e`), corpo em nanquim (`#1c1a16`), pêndulo no tom do papel (`#f3efe7`). No app (`ui/src/lib/Marca.svelte`), sem o ladrilho: corpo na cor do texto, pêndulo e peso no vermelhão; o pêndulo dá uma batida ao abrir, e fica parado para quem prefere menos movimento.
+
+A fonte única continua em `casca/tauri/icone.svg`, e `node ui/tools/icones.mjs PASTA` gera os ícones do Tauri (pelo `npx tauri icon`), do PWA, o favicon e a prancha de prova em 16, 32 e 180 px.
+
+## Paleta (15/12/2026)
+
+Saiu o violeta sobre azul-marinho, apontado pelas IAs como o sinal mais reconhecível de interface gerada por modelo. Entrou papel e nanquim, como uma partitura impressa: papel quente (`#f3efe7`) e tinta (`#1c1a16`) no claro; nanquim quente (`#131210`) e papel (`#ede9e0`) no escuro. Um só acento, o vermelhão, usado no ponto de hoje, na pausa nomeada e nos links; foco e seleção são em tinta, para não brigar com as cores das notas. O contraste foi medido de novo em todos os textos de seis telas, nos dois temas (`node ui/tools/capturas.mjs PASTA URL a11y`).

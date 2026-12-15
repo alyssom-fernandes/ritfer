@@ -8,6 +8,7 @@
 // [sound:arquivo] viram uma lista que o app toca, fora do iframe.
 
 import { origemMidia, urlMidia } from "./nucleo";
+import { semFalas } from "./voz";
 
 const SOM = /\[sound:([^\]]+)\]/g;
 
@@ -38,7 +39,7 @@ export interface Visual { escuro: boolean; animar: boolean; imagemMax: number }
 
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
   const origem = origemMidia();
-  let corpo = midiaAbsoluta(semSons(html));
+  let corpo = midiaAbsoluta(semSons(semFalas(html)));
   if (lado === "verso") corpo = marcarResposta(corpo);
   const csp = [
     "default-src 'none'",
@@ -51,7 +52,7 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno, e
   // amplia o cartão inteiro em 20% nas telas largas, como o zoom do Anki.
   const tema = v.escuro
-    ? `.card{background:transparent!important;color:#e9ebf5!important}a{color:#8fa8ff}`
+    ? `.card{background:transparent!important;color:#ede9e0!important}a{color:#ffa27f}`
     : `.card{background:transparent!important}`;
   const animacao = v.animar
     ? `hr#answer{transform-origin:left;animation:risco .24s cubic-bezier(.22,1,.36,1) both}
@@ -69,7 +70,7 @@ img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
 @media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}}
 /* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
 html.longo .ritfer-pergunta{position:sticky;top:-40px;z-index:1;margin:-40px -36px 0;padding:40px 36px 10px;
-  background:${v.escuro ? "#171b2c" : "#ffffff"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
+  background:${v.escuro ? "#1c1b18" : "#fbf9f4"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
   opacity:.72;cursor:pointer}
 html.longo.pergunta-aberta .ritfer-pergunta{max-height:none;opacity:1;-webkit-mask-image:none;mask-image:none}
@@ -83,7 +84,7 @@ code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
 .typeMissed{background:#dfe0e8;color:#171a2c;border-radius:3px}
 #typearrow{opacity:.6}
 .ritfer-aviso{font-size:15px;opacity:.75}
-hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(233,235,245,.14)" : "rgba(23,26,44,.12)"};margin:22px 0}
+hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(237,233,224,.16)" : "rgba(28,26,22,.14)"};margin:22px 0}
 ${animacao}</style>
 <style>${css}</style><style>${tema}</style>
 </head><body><div class="card">${corpo}</div></body></html>`;

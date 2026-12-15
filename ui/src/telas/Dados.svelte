@@ -14,6 +14,7 @@
     type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { gravarSom, somLigado, tique } from "../lib/som";
+  import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
   let { estado, onmudou, onestado }: {
     estado: Estado | null;
@@ -37,6 +38,27 @@
     gravarSom(ligado);
     if (ligado) ouvirSom();
   }
+  // voz dos cartões (texto-para-fala): vozes do sistema, preferência deste aparelho
+  let voz = $state<PrefVoz>(lerPrefVoz());
+  let vozes = $state<SpeechSynthesisVoice[]>([]);
+  let idiomas = $state<string[]>([]);
+  onMount(() => { idiomasComVoz().then((l) => (idiomas = l)); });
+  onMount(() => { listarVozes().then((v) => {
+    // os idiomas mais prováveis primeiro (português e inglês), e dentro deles as vozes neurais
+    const peso = (x: SpeechSynthesisVoice) =>
+      (x.lang.startsWith("pt") ? 0 : x.lang.startsWith("en") ? 1 : 2) * 10 + (/natural|neural|online|google/i.test(x.name) ? 0 : 1);
+    vozes = [...v].sort((a, b) => peso(a) - peso(b) || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
+  }); });
+  $effect(() => gravarPrefVoz($state.snapshot(voz)));
+  const amostra = (lang: string) =>
+    lang.startsWith("pt") ? "É assim que o cartão vai soar." : lang.startsWith("es") ? "Así va a sonar la tarjeta."
+    : lang.startsWith("fr") ? "Voici comment la carte va sonner." : lang.startsWith("de") ? "So wird die Karte klingen."
+    : "This is how the card will sound.";
+  function ouvirVoz(uri: string) {
+    const v = vozes.find((x) => x.voiceURI === uri);
+    if (v) void falar([{ texto: amostra(v.lang), voz: uri }], voz.velocidade);
+  }
+
   function ouvirSom() {
     ([1, 2, 3, 4] as const).forEach((n, i) => tique(n, i * 0.16, true));
   }
@@ -227,7 +249,7 @@
     <h2 id="t-sync">Sincronização</h2>
     {#if estado?.servidor}
       <p class="linha-estado">
-        Sincroniza com <strong>{estado.servidor.endpoint ?? "o servidor padrão"}</strong>
+        Sincroniza com <strong>{estado.servidor.endpoint ?? "o AnkiWeb"}</strong>
         como <strong>{estado.servidor.usuario}</strong>.
       </p>
       {#if !online}
@@ -264,10 +286,13 @@
         <button onclick={sair} disabled={!!ocupado}>Esquecer este servidor</button>
       </div>
     {:else}
-      <p class="linha-estado">Este aparelho ainda não sincroniza. Use o seu servidor de sincronização do Anki.</p>
+      <p class="linha-estado">
+        Este aparelho ainda não sincroniza. Com o endereço em branco, o Ritfer usa o <strong>AnkiWeb</strong>, com a mesma
+        conta do Anki do computador e do AnkiDroid. Para um servidor próprio, escreva o endereço dele.
+      </p>
       <form class="login" onsubmit={(e) => { e.preventDefault(); entrar(); }}>
-        <label>Endereço do servidor<input bind:value={form.endpoint} placeholder="https://…/" autocomplete="url" /></label>
-        <label>Usuário<input bind:value={form.usuario} autocomplete="username" required /></label>
+        <label>Servidor (vazio = AnkiWeb)<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" /></label>
+        <label>E-mail da conta<input bind:value={form.usuario} autocomplete="username" required /></label>
         <label>Senha<input bind:value={form.senha} type="password" autocomplete="current-password" required /></label>
         <button class="primario" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
         <p class="nota">A senha não fica gravada: o aparelho guarda só a chave de sessão do servidor.</p>
@@ -396,6 +421,63 @@
       </label>
       <button class="discreto" onclick={ouvirSom}>Ouvir</button>
     </div>
+
+    <h3 class="titulo-lista" id="t-voz">Voz dos cartões</h3>
+    {#if !temVoz() || !vozes.length}
+      <p class="nota">Este aparelho não oferece vozes de leitura ao app.</p>
+    {:else}
+      <p class="linha-estado">
+        Cartões com <code>{"{{tts}}"}</code> do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura
+        dos outros cartões, com uma voz para a pergunta e outra para a resposta (inglês na frente e português no verso, por
+        exemplo). As vozes são as do sistema; as marcadas como naturais soam melhor.
+      </p>
+      <div class="preferencia">
+        <label class="chave">
+          <input type="checkbox" role="switch" bind:checked={voz.automatica} />
+          <span class="trilho" aria-hidden="true"><span></span></span>
+          <span class="texto">
+            <strong>Ler os cartões em voz alta</strong>
+            <span>A pergunta quando ela aparece, a resposta quando você a revela. R repete.</span>
+          </span>
+        </label>
+      </div>
+      <div class="vozes" class:apagado={!voz.automatica}>
+        {#each [["pergunta", "Voz da pergunta"], ["resposta", "Voz da resposta"]] as [lado, rotulo] (lado)}
+          <label>
+            <span>{rotulo}</span>
+            <span class="escolha">
+              <select bind:value={voz[lado as "pergunta" | "resposta"]} disabled={!voz.automatica}>
+                <option value="">Não ler este lado</option>
+                {#each vozes as v (v.voiceURI)}<option value={v.voiceURI}>{nomeDaVoz(v)}</option>{/each}
+              </select>
+              <button class="discreto" disabled={!voz.automatica || !voz[lado as "pergunta" | "resposta"]}
+                onclick={() => ouvirVoz(voz[lado as "pergunta" | "resposta"])}>Ouvir</button>
+            </span>
+          </label>
+        {/each}
+        <label>
+          <span>Velocidade <strong>{voz.velocidade.toFixed(2).replace(".", ",")}×</strong></span>
+          <input type="range" min="0.6" max="1.4" step="0.05" bind:value={voz.velocidade} disabled={!voz.automatica} />
+        </label>
+      </div>
+      <p class="nota">
+        Este aparelho tem voz para: <strong>{idiomas.join(", ")}</strong>. Cartões num idioma sem voz não são lidos (o app avisa).
+        No Windows, outros idiomas entram em Configurações &gt; Hora e idioma &gt; Fala.
+      </p>
+    {/if}
+
+    {#if temGravador()}
+      <div class="preferencia">
+        <label class="chave">
+          <input type="checkbox" role="switch" bind:checked={voz.gravador} />
+          <span class="trilho" aria-hidden="true"><span></span></span>
+          <span class="texto">
+            <strong>Gravador para treinar a fala</strong>
+            <span>No estudo, G grava a sua pronúncia; ao parar, você ouve a sua voz e logo depois o modelo do cartão. Nada é guardado.</span>
+          </span>
+        </label>
+      </div>
+    {/if}
   </section>
 </div>
 
@@ -460,7 +542,7 @@
   button:active:not(:disabled) { transform: scale(0.985); }
   button:disabled { opacity: 0.5; cursor: default; }
   .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
-  @media (hover: hover) { .primario:hover:not(:disabled) { background: var(--tinta); box-shadow: 0 8px 24px -12px var(--ritmo); } }
+  @media (hover: hover) { .primario:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
   .perigo { border-color: var(--nota-1); color: var(--nota-1-texto); }
   .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
   .login { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); align-items: end; }
@@ -474,7 +556,7 @@
     border-radius: var(--r-controle);
     padding: 9px 11px;
   }
-  .login input:focus-visible { outline: 2px solid var(--ritmo); outline-offset: 0; border-color: transparent; }
+  .login input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
   .login .primario, .login .nota { grid-column: 1 / -1; justify-self: start; }
   .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .aviso, .erro {
@@ -546,8 +628,28 @@
   }
   .chave input:checked + .trilho { background: var(--ritmo); box-shadow: none; }
   .chave input:checked + .trilho span { transform: translateX(16px); background: #fff; }
-  .chave input:focus-visible + .trilho { outline: 2px solid var(--ritmo); outline-offset: 2px; }
+  .chave input:focus-visible + .trilho { outline: 2px solid var(--foco); outline-offset: 2px; }
   .texto { display: grid; gap: 2px; }
+  .vozes { display: grid; gap: var(--e3); padding-left: 52px; transition: opacity var(--d-rapida); }
+  .vozes.apagado select, .vozes.apagado input { opacity: 0.6; }
+  .vozes label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 540; }
+  .vozes label strong { color: var(--tinta); }
+  .escolha { display: flex; gap: var(--e2); align-items: center; }
+  .vozes select {
+    font: inherit;
+    font-size: var(--t0);
+    color: var(--tinta);
+    background: var(--superficie);
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--r-controle);
+    padding: 9px 11px;
+    min-width: 0;
+    flex: 1;
+    max-width: 440px;
+  }
+  .vozes input[type="range"] { max-width: 440px; accent-color: var(--ritmo); }
+  code { font-size: 0.92em; padding: 1px 4px; border-radius: 4px; background: var(--superficie-2); color: var(--tinta); }
+  @media (max-width: 640px) { .vozes { padding-left: 0; } }
   .texto strong { font-weight: 620; }
   .texto span { color: var(--grafite); font-size: var(--t-1); }
   .quadro {

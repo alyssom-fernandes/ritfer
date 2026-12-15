@@ -2,8 +2,8 @@
 # Copyright (C) 2026 Alyssom Fernandes
 # Licença: GNU AGPL-3.0-or-later
 """Acrescenta à coleção de demonstração o baralho "Estresse": um Basic com texto
-longo, uma imagem PNG alta (gerada aqui, sem arquivo externo), uma lacuna (Cloze)
-e uma resposta digitada ({{type:Back}}). Nenhum dado do autor.
+longo, uma imagem PNG alta (gerada aqui, sem arquivo externo), uma lacuna (Cloze),
+uma frente lida pela marca {{tts}} do Anki e uma resposta digitada ({{type:Back}}). Nenhum dado do autor.
 
 Uso: python colecao_estresse.py COLECAO.anki2   (normalmente dados/demo/collection.anki2)
 """
@@ -47,6 +47,22 @@ def modelo_digitar(col: Collection, nome: str):
     return mm.by_name(nome)
 
 
+def modelo_tts(col: Collection, nome: str):
+    """Frente lida pela marca {{tts}} do Anki (o texto da marca não aparece no cartão)."""
+    mm = col.models
+    if m := mm.by_name(nome):
+        return m
+    m = mm.new(nome)
+    for c in ("Front", "Back"):
+        mm.add_field(m, mm.new_field(c))
+    t = mm.new_template("Card 1")
+    t["qfmt"] = "{{Front}}{{tts en_US:Front}}"
+    t["afmt"] = "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+    mm.add_template(m, t)
+    mm.add(m)
+    return mm.by_name(nome)
+
+
 def main() -> None:
     saida = Path(sys.argv[1])
     recusar_perfil_real(saida)
@@ -76,6 +92,10 @@ def main() -> None:
         n = col.new_note(cloze)
         n["Text"] = "She {{c1::looked forward to}} the trip for {{c2::months}}."
         n["Back Extra"] = "look forward to = aguardar com expectativa"
+        col.add_note(n, d)
+        n = col.new_note(modelo_tts(col, "Basic (tts) Ritfer"))
+        n["Front"] = "I'm looking forward to the weekend."
+        n["Back"] = "Estou ansioso pelo fim de semana."
         col.add_note(n, d)
         n = col.new_note(modelo_digitar(col, "Basic (type in the answer) Ritfer"))
         n["Front"] = "Como se diz <b>ponte</b> em inglês?"
