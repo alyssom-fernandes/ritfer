@@ -30,8 +30,11 @@ const formatos = [
  * Contraste de cada texto visível (WCAG 2.x): a cor do texto, com a opacidade dos
  * ancestrais, sobre o fundo composto de todas as camadas abaixo dele. Fica de fora o que
  * a WCAG exclui (controles desabilitados) e o conteúdo do cartão (HTML do usuário, no iframe).
+ * Nas telas do Anki (os gráficos, num iframe de fundo transparente), `base` é a cor do bloco em
+ * volta do iframe e `svg` liga a medida do texto dos gráficos (a cor dele é o `fill`).
  */
-function medirContraste() {
+function medirContraste(opcoes = {}) {
+  const { base = [255, 255, 255, 1], svg = false } = opcoes ?? {};
   const canal = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
   const lum = ([r, g, b]) => 0.2126 * canal(r) + 0.7152 * canal(g) + 0.0722 * canal(b);
   const cor = (t) => {
@@ -45,9 +48,12 @@ function medirContraste() {
   const resultados = [];
   const todos = document.querySelectorAll("body *");
   for (const el of todos) {
-    if (el.closest("iframe, .so-leitor, svg, [disabled], :disabled")) continue;
+    const deSvg = svg && el.closest("svg") && el.tagName.toLowerCase() === "text";
+    if (!deSvg && el.closest("iframe, .so-leitor, svg, [disabled], :disabled")) continue;
     const texto = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim();
     if (!texto) continue;
+    // "■" sozinho é a amostra de cor de uma legenda dos gráficos do Anki: um gráfico, não texto
+    if (svg && /^[■\s]+$/.test(texto)) continue;
     const ret = el.getBoundingClientRect();
     const est = getComputedStyle(el);
     if (!ret.width || !ret.height || est.visibility === "hidden" || est.display === "none") continue;
@@ -60,12 +66,12 @@ function medirContraste() {
       cadeia.unshift(a);
     }
     if (opacidade < 0.05) continue;
-    let fundo = [255, 255, 255, 1];
+    let fundo = [...base];
     for (const a of cadeia) {
       const f = cor(getComputedStyle(a).backgroundColor);
       if (f && f[3] > 0) fundo = sobre(f, fundo);
     }
-    const c = cor(est.color);
+    const c = cor(deSvg ? est.fill : est.color);
     if (!c) continue;
     const frente = sobre([c[0], c[1], c[2], c[3] * opacidade], fundo);
     const [l1, l2] = [lum(frente), lum(fundo)].sort((x, y) => y - x);
@@ -253,6 +259,18 @@ if (!so || so === "a11y") {
     await pg.click("[data-tela=relatorios]:visible");
     await espera(2000);
     await medir("relatorios");
+    // a aba dos gráficos do Anki: o texto de dentro do iframe, sobre a cor do bloco em volta
+    await pg.click("#aba-anki");
+    await pg.waitForSelector(".graficos iframe.pronto", { timeout: 30000 });
+    await espera(2500);
+    const quadro = pg.frames().find((q) => q.url().includes("/graphs"));
+    const base = await pg.evaluate(() => {
+      const m = getComputedStyle(document.querySelector(".graficos")).backgroundColor.match(/[\d.]+/g).map(Number);
+      return [m[0], m[1], m[2], 1];
+    });
+    for (const m of await quadro.evaluate(medirContraste, { base, svg: true })) medidas.push({ tela: "graficos-anki", ...m });
+    await foto("05f-zoom200-graficos-anki", true);
+    await pg.click("#aba-resumo");
     await pg.click("[data-tela=baralhos]:visible");
     await pg.waitForSelector("tbody .estudar");
     await pg.click("button:has-text('Cartão com imagem')");

@@ -7,6 +7,11 @@
 // coleção é servida pelo protocolo `midia` (no Windows, http://midia.localhost/),
 // que só entrega arquivos da pasta de mídia, por nome, nunca por caminho (17.5c).
 //
+// As telas do próprio Anki (os gráficos de Relatórios) rodam num iframe com origem própria,
+// o protocolo `anki` (http://anki.localhost/graphs): os arquivos vêm de ui/dist/anki-web,
+// embutidos no executável com o resto da interface, e `POST /_anki/<método>` vai ao núcleo
+// (Nucleo::tela_anki, que só aceita os métodos liberados para as telas).
+//
 // A coleção: a variável RITFER_COLECAO, ou <dados do app>/colecao/collection.anki2.
 // Na primeira abertura não há coleção: a interface oferece importar um backup do
 // Anki (.colpkg), escolhido numa janela de arquivo aberta aqui, no lado Rust; a
@@ -249,6 +254,31 @@ fn decodificar(s: &str) -> String {
     String::from_utf8_lossy(&saida).into_owned()
 }
 
+/// Um arquivo das telas do Anki. O resolvedor de arquivos do Tauri devolve o index.html do
+/// app quando não acha o caminho; aqui isso vira 404, para a tela nunca receber outra página.
+fn arquivo_tela_anki(app: &tauri::AppHandle, caminho: &str) -> Response<Vec<u8>> {
+    let negar = |codigo: u16| Response::builder().status(codigo).body(Vec::new()).unwrap();
+    let Some(nome) = ritfer_core::arquivo_da_tela(caminho) else { return negar(404) };
+    let tipo = ritfer_core::tipo_da_tela(&nome);
+    let dados = match app.asset_resolver().get(format!("anki-web/{nome}")) {
+        Some(a) if (nome.ends_with(".html")) == a.mime_type.starts_with("text/html") => Some(a.bytes),
+        // compilação de desenvolvimento (sem custom-protocol): os arquivos ficam no Vite; lê do disco
+        _ if cfg!(debug_assertions) => std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../ui/public/anki-web").join(&nome),
+        )
+        .ok(),
+        _ => None,
+    };
+    match dados {
+        Some(d) => Response::builder()
+            .header("Content-Type", tipo)
+            .header("X-Content-Type-Options", "nosniff")
+            .body(d)
+            .unwrap(),
+        None => negar(404),
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -291,6 +321,34 @@ fn main() {
                 },
                 _ => negar(404),
             }
+        })
+        .register_asynchronous_uri_scheme_protocol("anki", |ctx, pedido, responder| {
+            let app = ctx.app_handle().clone();
+            let caminho = pedido.uri().path().to_string();
+            if pedido.method() != "POST" {
+                responder.respond(arquivo_tela_anki(&app, &caminho));
+                return;
+            }
+            let Some(metodo) = caminho.strip_prefix("/_anki/").map(str::to_string) else {
+                responder.respond(Response::builder().status(404).body(Vec::new()).unwrap());
+                return;
+            };
+            let nucleo = app.state::<Estado>().nucleo.clone();
+            let corpo = pedido.into_body();
+            tauri::async_runtime::spawn_blocking(move || {
+                let r = match nucleo.lock() {
+                    Ok(mut n) => n.tela_anki(&metodo, &corpo).map_err(|e| format!("{e:#}")),
+                    Err(_) => Err("o núcleo parou numa falha anterior".to_string()),
+                };
+                responder.respond(match r {
+                    Ok(saida) => Response::builder().header("Content-Type", "application/binary").body(saida).unwrap(),
+                    Err(msg) => Response::builder()
+                        .status(500)
+                        .header("Content-Type", "text/plain; charset=utf-8")
+                        .body(msg.into_bytes())
+                        .unwrap(),
+                });
+            });
         })
         .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq])
         .run(tauri::generate_context!())

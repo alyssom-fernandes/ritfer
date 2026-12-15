@@ -32,6 +32,23 @@ function carregarScript(src: string): Promise<void> {
   });
 }
 
+// As telas do próprio Anki (os gráficos) chamam POST /_anki/<método>. No PWA não há servidor:
+// o service worker (public/sw.js) manda o pedido para esta página, que tem o núcleo, e
+// devolve a resposta pela porta da mensagem. Os bytes protobuf vão em base64.
+if (import.meta.env.VITE_RITFER_MODO === "pwa" && typeof navigator !== "undefined") {
+  navigator.serviceWorker?.addEventListener("message", async (e: MessageEvent) => {
+    const d = e.data as { tipo?: string; metodo?: string; dados?: string } | null;
+    const porta = e.ports[0];
+    if (!d || d.tipo !== "tela_anki" || !porta) return;
+    try {
+      const r = JSON.parse(await pedirWasm(JSON.stringify({ m: "tela_anki", metodo: d.metodo, dados: d.dados })));
+      porta.postMessage(r.erro ? { erro: String(r.erro) } : { dados: r.dados });
+    } catch (erro) {
+      porta.postMessage({ erro: String(erro) });
+    }
+  });
+}
+
 export function iniciarWasm(): Promise<void> {
   pronto ??= (async () => {
     await carregarScript("/ritfer_wasm.js");
@@ -89,8 +106,10 @@ function enviar(json: string): Promise<string> {
 export async function pedirWasm(json: string): Promise<string> {
   await iniciarWasm();
   const texto = await enviar(json);
-  const m = (JSON.parse(json) as { m: string }).m;
-  if (!SO_LEITURA.has(m)) await persistir();
+  const p = JSON.parse(json) as { m: string; metodo?: string };
+  // das telas do Anki, só as preferências dos gráficos gravam na coleção
+  const leitura = SO_LEITURA.has(p.m) || (p.m === "tela_anki" && p.metodo !== "setGraphPreferences");
+  if (!leitura) await persistir();
   return texto;
 }
 

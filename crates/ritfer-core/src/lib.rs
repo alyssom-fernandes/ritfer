@@ -59,6 +59,8 @@ use serde_json::Value;
 pub struct Ponte {
     backend: Backend,
     metodos: HashMap<(String, String), (u32, u32)>,
+    /// só os serviços `Backend*`, pelo nome do método: para as telas do Anki (telas_anki.rs)
+    por_nome: HashMap<String, (u32, u32)>,
 }
 
 impl Ponte {
@@ -67,12 +69,16 @@ impl Ponte {
         let pool = prost_reflect::DescriptorPool::decode(descritores)?;
         let (_, servicos) = anki_proto_gen::get_services(&pool);
         let mut metodos = HashMap::new();
+        let mut por_nome = HashMap::new();
         for servico in &servicos {
             for metodo in servico.all_methods() {
                 metodos.insert(
                     (servico.name.clone(), metodo.name.clone()),
                     (servico.index as u32, metodo.index as u32),
                 );
+                if servico.name.starts_with("Backend") {
+                    por_nome.insert(metodo.name.clone(), (servico.index as u32, metodo.index as u32));
+                }
             }
         }
         // rótulos ("10 min", "4 dias") e mensagens do rslib em português, pelas traduções do Anki
@@ -81,7 +87,7 @@ impl Ponte {
             ..Default::default()
         };
         let backend = init_backend(&init.encode_to_vec()).map_err(|e| anyhow!("init_backend: {e}"))?;
-        Ok(Self { backend, metodos })
+        Ok(Self { backend, metodos, por_nome })
     }
 
     /// Chama `servico.metodo` (nomes do .proto: "BackendSchedulerService", "answer_card").
@@ -139,6 +145,10 @@ mod sync;
 mod tts;
 mod idioma;
 mod relatorios;
+mod telas_anki;
+pub use telas_anki::arquivo_da_tela;
+pub use telas_anki::tipo_da_tela;
+pub use telas_anki::METODOS_TELAS;
 
 /// O contrato de aplicação: recebe um pedido JSON, devolve uma resposta JSON.
 ///
@@ -428,6 +438,7 @@ impl Nucleo {
             "adiar_bloco" => self.adiar_bloco(p),
             "calibracao" => self.calibracao(p),
             "oclusao_criar" => self.oclusao_criar(p),
+            "tela_anki" => self.tela_anki_json(p),
             outro => bail!("pedido desconhecido: {outro:?}"),
         }
     }

@@ -26,6 +26,20 @@ http://:8443 {
 		reverse_proxy 127.0.0.1:27702
 	}
 
+	# as telas do próprio Anki (os gráficos de Relatórios), copiadas para dist-pwa/anki-web:
+	# /graphs é a página única do SvelteKit; /_app/ são os arquivos dela. POST /_anki/ não chega
+	# aqui: o service worker (sw.js) leva o pedido ao núcleo em WebAssembly, na página.
+	handle /_app/* {
+		root * {$RITFER_PWA}
+		rewrite * /anki-web{path}
+		file_server
+	}
+	handle /graphs {
+		root * {$RITFER_PWA}
+		rewrite * /anki-web/index.html
+		file_server
+	}
+
 	handle {
 		root * {$RITFER_PWA}
 		try_files {path} /index.html

@@ -121,7 +121,6 @@ A fila do estudo passou a trazer `note_id` e `lapsos` de cada cartão.
 
 - **A chamada à Groq de verdade**: depende da chave do usuário, que só ele digita.
 - **A escuta com a tela bloqueada no iPhone**: depende de um iPhone.
-- **Os gráficos do Anki** (`ts/routes/graphs`): o build das telas web do Anki exige instalar n2/ninja, um Node próprio e as dependências do yarn (fase 0.7, `docs/fase-0.md`). Fica à espera de autorização para instalar. Os relatórios do Ritfer cobrem o essencial sem eles.
 - **Máscaras antigas, em pixels**: a conversão foi testada com coordenadas montadas à mão. Nenhuma coleção real com notas do Anki 23.10 foi aberta.
 
 ### Como verificar o que depende de chave ou de iPhone
@@ -129,7 +128,7 @@ A fila do estudo passou a trazer `note_id` e `lapsos` de cada cartão.
 **Frases por IA (Groq).** Passos:
 1. Crie uma chave grátis em console.groq.com (API Keys, Create API key).
 2. No Ritfer, abra Ajustes, role até "Frases por IA (opcional)", cole a chave e aperte "Guardar a chave". A chave fica só neste aparelho.
-3. Em Ler em inglês, abra um texto, adicione aos cartões uma palavra que o acervo não tenha em frases (uma palavra rara) e aperte "Criar os cartões".
+3. Em Ler em inglês, abra um texto e toque numa palavra que o acervo não tenha em frases (uma palavra rara). Aperte "Adicionar aos cartões" e, no quadro "Para virar cartão", "Criar o cartão".
 4. Na fábrica, aperte "Gerar frases com IA".
 
 Deve aparecer uma lista de frases marcadas "gerada por IA". O cartão criado com uma delas leva a etiqueta `fonte::ia`.
@@ -143,7 +142,7 @@ O contador do mês sobe, e a trava impede passar da franquia grátis.
 
 **Escuta com a tela bloqueada (iPhone).** O iPhone só roda o PWA com threads em HTTPS (`docs/fase-0.md`, "O que falta: o teste no iPhone"). Passos:
 1. Conecte o PC e o iPhone ao Tailscale.
-2. No PC, sirva `experimentos/wasm/web` (o Caddy do 0.5) e rode `tailscale serve` para o endereço local.
+2. No PC, no Git Bash, rode `bash casca/pwa/iniciar.sh`: ele compila o que faltar e serve o PWA em `http://localhost:8443/`. Em outro terminal, rode `tailscale serve --bg 8443`.
 3. No iPhone, abra o endereço `https://<nome-do-pc>.<rede>.ts.net` no Safari e adicione à Tela de Início.
 4. Importe um backup sem mídia, abra "Ouvir as revisões" e aperte "Começar".
 5. Bloqueie a tela.

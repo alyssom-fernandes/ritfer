@@ -7,6 +7,11 @@
 //   POST /ritfer        corpo = pedido JSON  ->  resposta do Nucleo
 //   GET  /midia/<nome>  arquivo da pasta de mídia, só leitura e só nessa pasta
 //
+// E as telas do próprio Anki (os gráficos), abertas pela interface num iframe com origem
+// própria, http://127.0.0.1:27800/graphs:
+//   GET  /graphs, /_app/..., /anki-web/...  arquivos de ui/public/anki-web
+//   POST /_anki/<método>                      corpo protobuf -> Nucleo::tela_anki
+//
 // Uso: servidor_dev COLECAO.anki2 PASTA_DE_MIDIA [PASTA_DE_DADOS]
 
 use std::io::BufRead;
@@ -50,7 +55,16 @@ fn main() -> ritfer_core::Result<()> {
         }
         let partes: Vec<&str> = linha.split_whitespace().collect();
         let (metodo, caminho) = (partes.first().copied().unwrap_or(""), partes.get(1).copied().unwrap_or(""));
-        let (status, tipo, corpo) = if metodo == "POST" && caminho == "/ritfer" {
+        let (status, tipo, corpo) = if metodo == "POST" && caminho.starts_with("/_anki/") {
+            let mut corpo = vec![0u8; tamanho];
+            let _ = leitor.read_exact(&mut corpo);
+            match nucleo.tela_anki(&caminho["/_anki/".len()..], &corpo) {
+                Ok(saida) => ("200 OK", "application/binary", saida),
+                Err(e) => ("500 Internal Server Error", "text/plain; charset=utf-8", format!("{e:#}").into_bytes()),
+            }
+        } else if metodo == "GET" && !caminho.starts_with("/midia/") && ritfer_core::arquivo_da_tela(caminho).is_some() {
+            servir_tela(caminho)
+        } else if metodo == "POST" && caminho == "/ritfer" {
             let mut corpo = vec![0u8; tamanho];
             let _ = leitor.read_exact(&mut corpo);
             let resposta = nucleo.atender_texto(&String::from_utf8_lossy(&corpo));
@@ -68,6 +82,22 @@ fn main() -> ritfer_core::Result<()> {
         let _ = conexao.write_all(&corpo);
     }
     Ok(())
+}
+
+/// Os arquivos das telas do Anki, de ui/public/anki-web (gerada por ui/tools/telas-anki.mjs).
+fn servir_tela(caminho: &str) -> (&'static str, &'static str, Vec<u8>) {
+    let raiz = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../ui/public/anki-web");
+    let Some(nome) = ritfer_core::arquivo_da_tela(caminho) else {
+        return ("404 Not Found", "text/plain", Vec::new());
+    };
+    match std::fs::read(raiz.join(&nome)) {
+        Ok(dados) => ("200 OK", ritfer_core::tipo_da_tela(&nome), dados),
+        Err(_) => (
+            "404 Not Found",
+            "text/plain; charset=utf-8",
+            "as telas do Anki não foram copiadas: rode node ui/tools/telas-anki.mjs".as_bytes().to_vec(),
+        ),
+    }
 }
 
 fn servir_midia(pasta: &Path, nome: &str) -> (&'static str, &'static str, Vec<u8>) {

@@ -149,6 +149,15 @@ export function origemMidia(): string {
   return emPwa ? `${location.origin} blob:` : emTauri ? "http://midia.localhost" : location.origin;
 }
 
+/** Endereço de uma tela do próprio Anki (`graphs`, os gráficos). No app e no servidor de
+ *  desenvolvimento ela tem origem própria (o protocolo `anki` do Tauri; a porta do servidor),
+ *  separada da interface; no PWA é a mesma origem, e o service worker leva /_anki/ ao núcleo. */
+export function urlTelaAnki(rota: string): string {
+  if (emPwa) return `/${rota}`;
+  if (emTauri) return `http://anki.localhost/${rota}`;
+  return `http://127.0.0.1:27800/${rota}`;
+}
+
 export const emApp = emTauri;
 export { emTauri };
 /** No app e no PWA dá para importar um backup; no servidor de desenvolvimento, não. */

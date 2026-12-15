@@ -9,7 +9,7 @@ Fase 0 do escopo v4.2 (seção 17.1). Começou em 14/12/2026. Tudo foi feito em 
 | 0.4 rslib fora do Qt | **Passou**: o programa Rust e o Anki deram revlog e cartões iguais, com SM-2 e com FSRS. As chaves próprias sobrevivem, mas há um achado sobre conflito |
 | 0.5 WASM (rslib + nossa camada) | **No PC, passou** em todos os critérios. Falta o teste no iPhone (fechar o PWA, Safari com a coleção) |
 | 0.6 Tauri no Windows | **Passou:** dentro do app, a fila do dia vem do rslib pela ponte única, e as respostas ficam gravadas na coleção |
-| 0.7 Uma tela do Anki embutida | **Parado antes de compilar** (15/12): o build da interface web do Anki exige instalar ferramentas e pacotes novos; veja a seção 0.7 |
+| 0.7 Uma tela do Anki embutida | **Passou** (15/12): os gráficos do Anki (`ts/routes/graphs`) rodam na área Relatórios, no app, no servidor de desenvolvimento e no PWA; veja a seção 0.7 |
 
 ## Ambiente
 
@@ -259,47 +259,117 @@ O registro também revelou um defeito, já corrigido: a tela gravava o plano na 
 
 Busca preliminar em [marca.md](marca.md): nenhum resultado para "Ritfer" no USPTO. No INPI, só dois processos arquivados de outra marca ("SPIRIT FERRETTI", classes 35 e 12).
 
-## 0.7 Telas do Anki embutidas: parado antes de compilar (15/12/2026)
+## 0.7 Telas do Anki embutidas: passou com os gráficos (15/12/2026)
 
-A ideia é usar as telas web do próprio Anki (`anki-upstream/ts/routes`: `graphs` para as
-estatísticas, `deck-options` para as opções do baralho, `card-info`, `congrats`) dentro de um
-iframe, falando com o núcleo pela mesma ponte `run_service_method`.
+As telas web do próprio Anki (`anki-upstream/ts/routes`) rodam dentro do Ritfer num iframe e
+falam com o núcleo pela mesma ponte `run_service_method`. A primeira é a de estatísticas
+(`graphs`): ela virou a aba "Gráficos do Anki" da área Relatórios, no app, no servidor de
+desenvolvimento e no PWA.
+
+### Como as telas falam com o núcleo
+
+- As telas chamam o backend por `POST /_anki/<método>`, com o corpo em protobuf binário
+  (`ts/lib/generated/post.ts`). No Anki do computador, quem atende é o servidor de mídia do Qt
+  (`qt/aqt/mediasrv.py`), que só aceita uma lista de métodos (`exposed_backend_list`).
+- No Ritfer, quem atende é `Nucleo::tela_anki` (`crates/ritfer-core/src/telas_anki.rs`). O nome
+  chega em camelCase (`getGraphPreferences`), vira o nome do .proto (`get_graph_preferences`) e
+  passa pela ponte com os bytes como vieram. A `Ponte` ganhou uma tabela por nome de método, só
+  dos serviços `Backend*`.
+- Como no Anki, há uma lista: `METODOS_TELAS` libera só o que a tela de gráficos usa
+  (`i18n_resources`, `graphs`, `get_graph_preferences`, `set_graph_preferences`). Qualquer outro
+  método volta com erro 500 ("método não liberado para as telas do Anki").
+- O contrato JSON ganhou `{"m": "tela_anki", "metodo", "dados"}`, com os bytes em base64, para o
+  PWA (que não tem servidor).
+
+### Onde a tela roda em cada modo
+
+| Modo | Endereço da tela | Quem atende `/_anki/` |
+|---|---|---|
+| App (Tauri) | `http://anki.localhost/graphs`: protocolo próprio `anki`, origem separada da interface | o protocolo, numa thread à parte, chama `tela_anki` |
+| Servidor de desenvolvimento | `http://127.0.0.1:27800/graphs`: a porta do `servidor_dev`, origem separada do Vite | o `servidor_dev` |
+| PWA | `/graphs`, na mesma origem (o Caddy reescreve `/graphs` e `/_app/` para `anki-web/`) | o service worker (`ui/public/sw.js`) manda o pedido à janela do Ritfer, que tem o núcleo em WebAssembly, e devolve a resposta |
+
+- Os arquivos da tela saem do build do Anki (`anki-upstream/out/sveltekit`, 4,4 MB em 130
+  arquivos) e são copiados para `ui/public/anki-web` (fora do git) por
+  `node ui/tools/telas-anki.mjs`. O Vite os leva para `ui/dist` e `ui/dist-pwa`; no app, eles
+  vão embutidos no executável com o resto da interface.
+- A cópia põe no `index.html` do Anki dois arquivos do Ritfer (`ui/telas-anki`):
+  - `ritfer-anki.css`: as cores e a fonte do Ritfer na moldura (fundo, texto, bordas, botões,
+    foco). As cores dos gráficos (as escalas do d3) continuam as do Anki. Também corrige o que
+    não passava na prova de contraste no tema claro (números dos eixos com opacidade 0,5, verdes
+    de "Recentes" e "Maduros") e o que estourava a largura no celular;
+  - `ritfer-anki.js`: manda à interface a altura do conteúdo, para o iframe crescer com ele e a
+    página rolar inteira, sem segunda barra de rolagem.
+- O tema escuro vai pelo `#night` no endereço, como no Anki (`ts/lib/tslib/nightmode.ts`).
+- No app e no servidor de desenvolvimento, o iframe tem `sandbox="allow-scripts allow-same-origin
+  allow-modals"`: a tela não navega a janela nem abre outras. No PWA ela é da mesma origem (o
+  service worker só atende a própria origem) e fica sem sandbox, que ali não isolaria nada. Os
+  roteiros são código do Anki, não do usuário; o iframe do cartão continua sem scripts.
+- O service worker do PWA passou a ser registrado depois de o núcleo em WebAssembly carregar
+  (`ui/src/main.ts`). Registrado junto, a instalação (`cache.addAll`) disputava a rede com o
+  download do wasm (25 MB), falhava com erro de rede e o service worker era descartado: sem ele,
+  os gráficos não teriam quem atendesse `/_anki/`. Visto no Chromium de testes; num navegador
+  comum não foi conferido.
+
+### O que foi instalado (tamanhos medidos em 15/12)
+
+| O quê | Onde | Tamanho |
+|---|---|---|
+| n2 (o executor de build que o Anki usa; o commit fixado em `tools/install-n2`), compilado com o cargo | `C:\dev\ritfer\.ferramentas\n2` (fora do git) | 0,4 MB |
+| Executor de build do Anki (`runner`, `configure`) e os crates `anki_proto` e `anki_i18n`, compilados pelo próprio build | `anki-upstream\out\rust` | 1,1 GB |
+| Node 22.17.0 (baixado de nodejs.org, checksum conferido pelo executor) e protoc 31.1 do Anki | `anki-upstream\out\extracted` (100 MB e 13 MB) e os arquivos baixados em `out\download` (38 MB) | 151 MB |
+| Dependências JavaScript do Anki (`yarn install`, pelo `yarn.lock` do submódulo) | `anki-upstream\node_modules` | 469 MB |
+| Yarn (pelo corepack do Node) | `%LOCALAPPDATA%\node\corepack` | 2,9 MB |
+| Telas geradas (`yarn build` do SvelteKit) e a pasta de trabalho do SvelteKit | `anki-upstream\out\sveltekit` (4,7 MB) e `anki-upstream\ts\.svelte-kit` (7,2 MB) | 12 MB |
+
+Tudo dentro do submódulo fica em pastas que o git dele ignora: `git status` no submódulo
+continua limpo. O cache de pacotes do Yarn (474 MB em `%LOCALAPPDATA%\Yarn`), criado pela
+instalação, foi apagado no fim: os pacotes já estão em `node_modules`.
+
+### O tropeço do n2 no Windows
+
+O primeiro build parou com o n2 em pânico ao formatar uma mensagem de erro do Windows em
+português (`process_win.rs`, `from_utf8(...).unwrap()`). Com uma cópia do n2 que mostra a
+mensagem, o erro real era "O sistema não pode encontrar o arquivo especificado": o
+`build.ninja` gerado chama o executor como `out/rust/release/runner.exe`, e o `CreateProcessA`
+do n2 não acha o programa com barra normal (com barra invertida, acha). A saída foi trocar só
+essa linha no `build.ninja` gerado (em `out/`, que o configure reescreve) e rodar o n2 direto.
+O código do submódulo não mudou.
+
+### Como repetir (Git Bash)
+
+```bash
+cd /c/dev/ritfer/anki-upstream
+export CARGO_BUILD_JOBS=2
+cmd //c "tools\\ninja.bat sveltekit"     # compila o executor e gera out/build.ninja (o n2 falha no fim)
+sed -i 's|^runner = \$builddir/rust/release/runner.exe|runner = out\\rust\\release\\runner.exe|' out/build.ninja
+export PATH="$PWD/out/bin:$PWD/out/extracted/node:$PWD/node_modules/.bin:/c/dev/ritfer/.ferramentas/n2/bin:$PATH"
+/c/dev/ritfer/.ferramentas/n2/bin/n2.exe -j 3 -f out/build.ninja sveltekit < /dev/null
+cd .. && node ui/tools/telas-anki.mjs
+```
+
+Na segunda vez, o `tools\ninja.bat` não precisa rodar de novo: basta o n2. Com 5,9 GB de RAM,
+o build rodou com `-j 3` e 2 tarefas do cargo. A compilação do executor levou 2 min 43 s e a do
+configure, 2 min 51 s (tempos do cargo); o resto não foi cronometrado.
 
 ### O que foi conferido
 
-- As telas falam com o backend por `fetch` POST em `/_anki/<método>`, com o corpo em protobuf
-  binário e o cabeçalho `Anki-Op-Changes` (`ts/lib/generated/post.ts`, `postProtoInner`). No Anki
-  do computador, quem atende é o servidor de mídia do Qt (`qt/aqt/mediasrv.py`).
-- O build não sai do código fonte sozinho: `package.json` pede as dependências JavaScript
-  (SvelteKit, Vite, d3, protobuf-es, fluent e outras), e o TypeScript gerado a partir do
-  protobuf e das traduções (`out/ts/lib/generated`) sai do executor de build do Anki. Hoje só
-  existe ali o `backend.ts`, que o build do rslib grava; faltam as traduções e o resto.
-- Nesta máquina não há `yarn` nem `ninja`/`n2` no PATH, e `anki-upstream/node_modules` não existe.
-  O `anki-upstream/yarn.bat` chama `out\extracted\node\yarn`, que só existe depois que o
-  executor de build baixa o Node.
-
-### O que seria preciso instalar (nada disso foi instalado)
-
-1. O executor de build do Anki: `anki-upstream/ninja` compila o crate `runner` com o cargo e roda
-   `runner build`, que usa o `n2` (`tools/install-n2`, por `cargo install`) ou o `ninja`.
-2. O Node 22.17.0, que o executor baixa de nodejs.org para `out/extracted/node`
-   (`build/ninja_gen/src/node.rs`), e o yarn que vem com ele.
-3. As dependências do `package.json`, pelo `yarn install` que o executor roda (baixa do registro
-   do npm para `anki-upstream/node_modules`).
-4. Depois disso, o alvo de build das telas (`ts:routes` / SvelteKit) gera as páginas estáticas.
-
-O submódulo fica sem modificação: tudo isso cria só `out/` e `node_modules/` dentro dele, que o
-git do submódulo ignora. A memória (5,9 GB) e o `jobs = 2` não foram testados com esse build,
-porque ele não começou.
-
-### Como seria a ponte, quando o build existir
-
-- No app (Tauri): o protocolo próprio atende `/_anki/<método>` e chama `run_service_method`. O
-  nome do método vem em camelCase e sem o serviço; a `Ponte` precisaria de uma tabela
-  método -> (serviço, índice), montada dos mesmos descritores do protobuf.
-- No PWA: o service worker intercepta `/_anki/` e repassa ao núcleo em WebAssembly.
-- As telas rodam no iframe com scripts (são código do Anki, não do usuário), em origem própria,
-  separadas do iframe do cartão, que continua sem scripts.
+- App (`target\release\ritfer.exe`, com uma cópia de `dados/demo` e o WebView2 dirigido pelo
+  Playwright): a aba abre `http://anki.localhost/graphs` e mostra os 12 gráficos.
+- PWA (Caddy na porta 8443, Chromium de testes com perfil limpo, coleção nova): o service worker
+  assume a página, e a tela em `/graphs` mostra os 12 gráficos, com as chamadas atendidas pelo
+  núcleo em WebAssembly. No iPhone não foi testado.
+- Servidor de desenvolvimento com uma cópia de `dados/demo`: as três chamadas da tela
+  (`i18nResources`, `getGraphPreferences`, `graphs`) voltam 200, e `getCard` volta 500 (fora
+  da lista). Os gráficos aparecem em português, nos dois temas.
+- Prova de contraste (`ui/tools/capturas.mjs ... a11y`): agora entra também o texto de dentro
+  dos gráficos (250 textos por tema, incluindo os números dos eixos dos SVGs). 0 falhas nos dois
+  temas; a menor razão da prova inteira ficou em 4,81:1 no claro e 5,68:1 no escuro.
+- Capturas em 1366×768 e 390×844: sem rolagem lateral; no celular, os cartões cabem e a tabela
+  da Retenção Verdadeira rola na horizontal.
+- Clicar numa barra, no Anki do computador, abre o navegador de cartões (`bridgeCommand`). No
+  Ritfer, `ritfer-anki.js` manda o pedido à interface por mensagem, e a interface ainda o
+  ignora: levar à busca de cartões fica para depois.
 
 ## O que fica para depois
 

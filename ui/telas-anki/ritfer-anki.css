@@ -1,0 +1,156 @@
+/* Ritfer: as cores e a fonte do Ritfer nas telas do próprio Anki (os gráficos).
+   Copyright (C) 2026 Alyssom Fernandes
+   Licença: GNU AGPL-3.0-or-later
+
+   ui/tools/telas-anki.mjs põe este arquivo no index.html copiado de anki-upstream/out/sveltekit.
+   Só troca os valores das variáveis do Anki (sass/_vars, compiladas em :root e .night-mode)
+   pelos de ui/src/tokens.css: a moldura (fundo, texto, bordas, botões, foco) fica com a cara do
+   Ritfer. As cores dos gráficos (as escalas do d3) continuam as do Anki. O fundo é transparente:
+   quem dá o fundo é o bloco da página de Relatórios, em volta do iframe. */
+
+:root {
+  --fg: #2a2560;
+  --fg-subtle: #585380;
+  --fg-disabled: #6f6a96;
+  --fg-faint: #6f6a96;
+  --fg-link: #4a2ff0;
+  --canvas: #ffffff;
+  --canvas-elevated: #f3f1fb;
+  --canvas-inset: #ffffff;
+  --canvas-overlay: #ffffff;
+  --canvas-code: #f3f1fb;
+  --border: rgb(42 37 96 / 0.22);
+  --border-subtle: rgb(42 37 96 / 0.1);
+  --border-strong: #585380;
+  --border-focus: #5b3fff;
+  --button-bg: #ffffff;
+  --button-gradient-start: #ffffff;
+  --button-gradient-end: #ffffff;
+  --button-hover-border: #585380;
+  --button-primary-bg: #5b3fff;
+  --button-primary-gradient-start: #5b3fff;
+  --button-primary-gradient-end: #5b3fff;
+  --shadow: rgb(42 37 96 / 0.12);
+  --shadow-subtle: rgb(42 37 96 / 0.22);
+  --shadow-focus: #5b3fff;
+  --selected-bg: rgb(91 63 255 / 0.14);
+  --selected-fg: #2a2560;
+  --highlight-bg: rgb(91 63 255 / 0.3);
+  --highlight-fg: #2a2560;
+  --border-radius: 10px;
+  --border-radius-medium: 14px;
+  --border-radius-large: 18px;
+}
+
+:root.night-mode {
+  --fg: #efedff;
+  --fg-subtle: #aba6d1;
+  --fg-disabled: #8f8ab8;
+  --fg-faint: #8f8ab8;
+  --fg-link: #b8a8ff;
+  --canvas: #1d1a36;
+  --canvas-elevated: #141226;
+  --canvas-inset: #1d1a36;
+  --canvas-overlay: #1d1a36;
+  --canvas-code: #141226;
+  --border: rgb(239 237 255 / 0.2);
+  --border-subtle: rgb(239 237 255 / 0.09);
+  --border-strong: #aba6d1;
+  --border-focus: #a28dff;
+  --button-bg: #28244a;
+  --button-gradient-start: #28244a;
+  --button-gradient-end: #28244a;
+  --button-hover-border: #aba6d1;
+  --button-primary-bg: #5b3fff;
+  --button-primary-gradient-start: #5b3fff;
+  --button-primary-gradient-end: #5b3fff;
+  --shadow: rgb(0 0 0 / 0.35);
+  --shadow-subtle: rgb(239 237 255 / 0.12);
+  --shadow-focus: #a28dff;
+  --selected-bg: rgb(162 141 255 / 0.22);
+  --selected-fg: #efedff;
+  --highlight-bg: rgb(162 141 255 / 0.4);
+  --highlight-fg: #efedff;
+}
+
+html,
+body {
+  background: transparent !important;
+}
+
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--fg);
+}
+
+/* foco visível, como no resto do Ritfer */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* o Anki trava a rolagem no próprio documento (overscroll-behavior: none); aqui o iframe tem a
+   altura do conteúdo e quem rola é a página de Relatórios: a roda do mouse e o toque passam */
+html,
+html body {
+  overscroll-behavior: auto !important;
+}
+
+/* "sem dados" vem em cinza fixo (gray), fraco sobre o fundo claro: vai para o texto secundário */
+.no-data text {
+  fill: var(--fg-subtle) !important;
+}
+
+/* o calendário pinta os dias sem estudo com cinza fixo (calendar.ts: #ddd no claro, #333 no
+   escuro); ficam com a cor de dia vazio do calendário do Ritfer (--cal-0) */
+svg rect[fill="#ddd"] {
+  fill: rgb(42 37 96 / 0.08);
+}
+svg rect[fill="#333"] {
+  fill: rgb(239 237 255 / 0.07);
+}
+
+/* os números dos eixos vêm com opacity: 0.5 (Graph.svelte), abaixo de 4,5:1 no tema claro:
+   ficam opacos, na cor do texto secundário */
+.graph .tick text {
+  opacity: 1 !important;
+  fill: var(--fg-subtle) !important;
+}
+
+/* Retenção Verdadeira: os verdes fixos de "Recentes" e "Maduros" (#64c476, #31a354) são claros
+   demais sobre o fundo claro; no tema claro viram dois verdes escuros (no escuro, ficam os do Anki) */
+:root:not(.night-mode) .young {
+  color: #1f7a3a !important;
+}
+:root:not(.night-mode) .mature {
+  color: #11593a !important;
+}
+
+/* as colunas dos gráficos. O Anki passa a uma coluna abaixo de 1200 px, mas aqui a tela fica
+   dentro da página de Relatórios: na janela padrão do app (1200 px) o iframe tem uns 1100 px, e
+   uma coluna deixava cada gráfico com a largura inteira e altura enorme. Duas colunas a partir de
+   900 px. E `minmax(0, 1fr)` no lugar do `1fr` do Anki: com `1fr` a coluna alargava até o
+   conteúdo mínimo dos cartões, e no celular os cartões passavam da borda do iframe */
+@media only screen and (max-width: 899px) {
+  .graphs-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media only screen and (min-width: 900px) and (max-width: 1400px) {
+  .graphs-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+.graphs-container > * {
+  min-width: 0;
+}
+
+/* no celular, uma tabela mais larga que o cartão (Retenção Verdadeira) rola na horizontal em vez
+   de cortar a última coluna */
+@media only screen and (max-width: 600px) {
+  .graphs-container table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

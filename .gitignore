@@ -21,3 +21,5 @@
 /ui/dist/
 /casca/tauri/gen/
 /ui/dist-pwa/
+# telas do Anki copiadas de anki-upstream/out/sveltekit (ui/tools/telas-anki.mjs)
+/ui/public/anki-web/

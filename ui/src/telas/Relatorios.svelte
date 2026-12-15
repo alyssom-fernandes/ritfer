@@ -1,18 +1,33 @@
 <!--
   Ritfer: Relatórios. Cada bloco mostra o número, em quantas revisões ele se baseia
   (amostra pequena é avisada) e o que fazer com ele. Tudo vem do histórico de revisões
-  da coleção e do motor de palavras conhecidas; nada sai do aparelho.
+  da coleção e do motor de palavras conhecidas; nada sai do aparelho. A segunda aba traz os
+  gráficos do próprio Anki (lib/GraficosAnki.svelte), calculados pelo mesmo núcleo.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
+  import GraficosAnki from "../lib/GraficosAnki.svelte";
   import { nucleo, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
 
   let { ondados }: { ondados?: () => void } = $props();
+  // a aba escolhida fica guardada neste aparelho
+  const CHAVE_ABA = "ritfer-relatorios-aba";
+  let aba = $state<"resumo" | "anki">(localStorage.getItem(CHAVE_ABA) === "anki" ? "anki" : "resumo");
+  function escolherAba(a: "resumo" | "anki") {
+    aba = a;
+    localStorage.setItem(CHAVE_ABA, a);
+  }
+  function teclaAba(e: KeyboardEvent) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    escolherAba(aba === "resumo" ? "anki" : "resumo");
+    document.getElementById(`aba-${aba}`)?.focus();
+  }
   let r = $state<Relatorios | null>(null);
   let k = $state<Conhecimento | null>(null);
   let erro = $state("");
@@ -119,8 +134,19 @@
 
 <div class="pagina relatorios">
   <header class="pagina-cabeca">
-    <h1 tabindex="-1" class="com-dica">Relatórios <Dica rotulo="De onde vêm os números" texto="Do seu histórico de revisões. Cada número diz em quantas revisões se baseia; com menos de {AMOSTRA}, ele aparece em cinza, com borda tracejada, porque ainda é cedo para concluir." /></h1>
+    <h1 tabindex="-1" class="com-dica">Relatórios <Dica rotulo="De onde vêm os números" texto="Do seu histórico de revisões. No Resumo, cada número diz em quantas revisões se baseia; com menos de {AMOSTRA}, ele aparece em cinza, com borda tracejada, porque ainda é cedo para concluir. Os Gráficos do Anki são as estatísticas do próprio Anki, com o mesmo núcleo e os mesmos números do Anki do computador." /></h1>
+    <div class="abas" role="tablist" aria-label="O que mostrar">
+      <button id="aba-resumo" role="tab" aria-selected={aba === "resumo"} aria-controls="painel-relatorios" tabindex={aba === "resumo" ? 0 : -1} onclick={() => escolherAba("resumo")} onkeydown={teclaAba}>Resumo</button>
+      <button id="aba-anki" role="tab" aria-selected={aba === "anki"} aria-controls="painel-relatorios" tabindex={aba === "anki" ? 0 : -1} onclick={() => escolherAba("anki")} onkeydown={teclaAba}>Gráficos do Anki</button>
+    </div>
   </header>
+  <div id="painel-relatorios" role="tabpanel" aria-labelledby="aba-{aba}">
+  {#if aba === "anki"}
+    <section class="bloco graficos" aria-labelledby="t-anki">
+      <h2 id="t-anki" class="com-dica">Gráficos do Anki <Dica rotulo="Sobre os Gráficos do Anki" texto="As estatísticas do Anki do computador: previsão, calendário, revisões, intervalos, estabilidade, dificuldade, retenção real, horas e botões. No topo, escolha o baralho atual, a coleção inteira ou uma busca. Passe o mouse (ou toque) numa barra para ver o número." /></h2>
+      <GraficosAnki />
+    </section>
+  {:else}
   <div class="grade">
 
   {#if erro}
@@ -308,9 +334,18 @@
     </section>
   {/if}
   </div>
+  {/if}
+  </div>
 </div>
 
 <style>
+  /* as abas: o mesmo desenho da cápsula das áreas, em pequeno */
+  .abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+  .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 7px 16px; background: none; color: var(--grafite); cursor: pointer; }
+  .abas button:hover { color: var(--tinta); }
+  .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
+  .graficos { padding: var(--e4) var(--e4) var(--e3); }
+  @media (max-width: 719px) { .graficos { padding: var(--e3) var(--e2) var(--e2); border-radius: var(--r-controle); } }
   .grade {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
