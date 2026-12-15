@@ -136,6 +136,9 @@ mod dados;
 mod plano;
 mod saude;
 mod sync;
+mod tts;
+mod idioma;
+mod relatorios;
 
 /// O contrato de aplicação: recebe um pedido JSON, devolve uma resposta JSON.
 ///
@@ -409,6 +412,22 @@ impl Nucleo {
             "plano_aplicar" => self.plano_aplicar(p),
             "plano_encerrar" => self.plano_encerrar(),
             "saude" => self.saude(),
+            "tts_tipos" => self.tts_tipos(),
+            "tts_candidatos" => self.tts_candidatos(p),
+            "midia_adicionar" => self.midia_adicionar(p),
+            "tts_anexar" => self.tts_anexar(p),
+            // estudo de idioma (idioma.rs)
+            "notas_estudo" => self.notas_estudo(p),
+            "nota_criar" => self.nota_criar(p),
+            "marcas_ler" => self.marcas_ler(),
+            "marcas_gravar" => self.marcas_gravar(p),
+            "fila_escuta" => self.fila_escuta(p),
+            "bandeira" => self.bandeira(p),
+            "relatorios" => self.relatorios(),
+            "ordenar_novos" => self.ordenar_novos(p),
+            "adiar_bloco" => self.adiar_bloco(p),
+            "calibracao" => self.calibracao(p),
+            "oclusao_criar" => self.oclusao_criar(p),
             outro => bail!("pedido desconhecido: {outro:?}"),
         }
     }
@@ -544,6 +563,8 @@ impl Nucleo {
         Ok(json!({
             "cartao": {
                 "id": card.id,
+                "note_id": card.note_id,
+                "lapsos": card.lapses,
                 "fila": fila_nome,
                 "frente": frente,
                 "verso": verso,

@@ -1,0 +1,1726 @@
+[
+ {
+  "id": "compras-a1-01",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "supermercado",
+  "titulo": "At the Supermarket",
+  "texto_en": "Maria is at the supermarket. She has a small basket and a short list. She needs milk, eggs, rice, and apples. The milk is cold, so she gets it last. The apples are red and cheap today. Two pounds cost three dollars. Maria also sees some bread, but she does not need it.\n\nAt the register, the cashier says, \"That is eleven dollars.\" Maria pays with cash. She puts everything in her bag and goes home.",
+  "texto_pt": "Maria está no supermercado. Ela tem uma cesta pequena e uma lista curta. Ela precisa de leite, ovos, arroz e maçãs. O leite é gelado, então ela pega por último. As maçãs estão vermelhas e baratas hoje. Duas libras (quase um quilo) custam três dólares. Maria também vê um pouco de pão, mas não precisa dele.\n\nNo caixa, o atendente diz: \"São onze dólares.\" Maria paga em dinheiro. Ela coloca tudo na sacola e vai para casa.",
+  "palavras_chave": [
+   {
+    "en": "basket",
+    "pt": "cesta"
+   },
+   {
+    "en": "list",
+    "pt": "lista (de compras)"
+   },
+   {
+    "en": "cheap",
+    "pt": "barato"
+   },
+   {
+    "en": "cashier",
+    "pt": "atendente de caixa"
+   },
+   {
+    "en": "register",
+    "pt": "caixa (onde se paga)"
+   },
+   {
+    "en": "cash",
+    "pt": "dinheiro em espécie"
+   }
+  ],
+  "num_palavras": 76
+ },
+ {
+  "id": "compras-a1-02",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "feira",
+  "titulo": "Saturday Market",
+  "texto_en": "I go to the street market every Saturday morning. It is outside, and there are many small tables. A man sells tomatoes and onions. A woman sells flowers.\n\nI like the tomatoes because they are fresh. \"How much are they?\" I ask.\n\n\"Two dollars a pound,\" he says.\n\nI buy three pounds. He puts them in a paper bag and says, \"Have a nice day!\" I smile and walk to the next table. I want some peppers, too.",
+  "texto_pt": "Eu vou à feira todo sábado de manhã. Ela é ao ar livre e tem muitas barracas pequenas. Um homem vende tomates e cebolas. Uma mulher vende flores.\n\nEu gosto dos tomates porque são frescos. \"Quanto custam?\", pergunto.\n\n\"Dois dólares a libra (cerca de meio quilo)\", ele diz.\n\nEu compro três libras. Ele coloca tudo num saco de papel e diz: \"Tenha um bom dia!\" Eu sorrio e vou até a próxima barraca. Quero comprar alguns pimentões também.",
+  "palavras_chave": [
+   {
+    "en": "street market",
+    "pt": "feira livre"
+   },
+   {
+    "en": "fresh",
+    "pt": "fresco"
+   },
+   {
+    "en": "How much are they?",
+    "pt": "Quanto custam?"
+   },
+   {
+    "en": "paper bag",
+    "pt": "saco de papel"
+   },
+   {
+    "en": "Have a nice day!",
+    "pt": "Tenha um bom dia!"
+   }
+  ],
+  "num_palavras": 78
+ },
+ {
+  "id": "compras-a1-03",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "padaria",
+  "titulo": "At the Bakery",
+  "texto_en": "Clerk: Good morning! Can I help you?\n\nFelix: Yes, please. Can I have two rolls and one loaf of bread?\n\nClerk: Sure. Do you want white bread or wheat bread?\n\nFelix: Wheat, please.\n\nClerk: Anything else?\n\nFelix: How much is the chocolate cake?\n\nClerk: It is four dollars a piece.\n\nFelix: Okay, one piece, please.\n\nClerk: That is nine dollars in total.\n\nFelix: Here you go. Thank you!\n\nClerk: Thank you. Enjoy your cake!",
+  "texto_pt": "Atendente: Bom dia! Posso ajudar?\n\nFelix: Sim, por favor. Pode me dar dois pãezinhos e um pão de forma?\n\nAtendente: Claro. Você quer o pão branco ou o integral?\n\nFelix: O integral, por favor.\n\nAtendente: Mais alguma coisa?\n\nFelix: Quanto custa o bolo de chocolate?\n\nAtendente: Quatro dólares a fatia.\n\nFelix: Tudo bem, uma fatia, por favor.\n\nAtendente: Dá nove dólares no total.\n\nFelix: Aqui está. Obrigado!\n\nAtendente: Obrigada. Aproveite o seu bolo!",
+  "palavras_chave": [
+   {
+    "en": "roll",
+    "pt": "pãozinho"
+   },
+   {
+    "en": "loaf of bread",
+    "pt": "pão (inteiro, de forma)"
+   },
+   {
+    "en": "a piece",
+    "pt": "uma fatia / um pedaço"
+   },
+   {
+    "en": "in total",
+    "pt": "no total"
+   },
+   {
+    "en": "Here you go.",
+    "pt": "Aqui está."
+   }
+  ],
+  "num_palavras": 74
+ },
+ {
+  "id": "compras-a1-04",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "farmácia",
+  "titulo": "A Bad Cough",
+  "texto_en": "My head hurts today. I also have a bad cough. After work, I go to the drugstore near my house. A woman in a white coat asks, \"Can I help you?\"\n\n\"I have a cough,\" I say. \"Do you have something for it?\"\n\nShe shows me a small bottle. \"Take one spoonful in the morning and one at night,\" she says.\n\nIt costs seven dollars. I pay and thank her. At home, I drink some tea and go to bed early.",
+  "texto_pt": "Minha cabeça está doendo hoje. Eu também estou com uma tosse forte. Depois do trabalho, vou à farmácia perto de casa. Uma mulher de jaleco branco pergunta: \"Posso ajudar?\"\n\n\"Estou com tosse\", eu digo. \"A senhora tem algo para isso?\"\n\nEla me mostra um frasco pequeno. \"Tome uma colher de manhã e outra à noite\", ela diz.\n\nCusta sete dólares. Eu pago e agradeço. Em casa, tomo um chá e vou dormir cedo.",
+  "palavras_chave": [
+   {
+    "en": "cough",
+    "pt": "tosse"
+   },
+   {
+    "en": "drugstore",
+    "pt": "farmácia"
+   },
+   {
+    "en": "bottle",
+    "pt": "frasco"
+   },
+   {
+    "en": "spoonful",
+    "pt": "colherada, uma colher (medida)"
+   },
+   {
+    "en": "It costs seven dollars.",
+    "pt": "Custa sete dólares."
+   }
+  ],
+  "num_palavras": 81
+ },
+ {
+  "id": "compras-a1-05",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "loja de roupas",
+  "titulo": "A New Jacket",
+  "texto_en": "Tom needs a new jacket. It is cold outside, and his old jacket is small. He goes to a clothing store downtown. There are many jackets on the wall. He likes a green one. He looks at the price tag. It says sixty dollars. That is too much for Tom.\n\nThen he sees a gray jacket. It is only forty dollars. The gray jacket is warm and soft. Tom takes it to the counter and pays. He wears it home.",
+  "texto_pt": "Tom precisa de uma jaqueta nova. Está frio lá fora, e a jaqueta velha dele ficou pequena. Ele vai a uma loja de roupas no centro. Há muitas jaquetas na parede. Ele gosta de uma verde. Olha a etiqueta de preço. Diz sessenta dólares. É demais para o Tom.\n\nEntão ele vê uma jaqueta cinza. Custa só quarenta dólares. A jaqueta cinza é quentinha e macia. Tom leva até o balcão e paga. Ele vai para casa vestindo a jaqueta.",
+  "palavras_chave": [
+   {
+    "en": "jacket",
+    "pt": "jaqueta"
+   },
+   {
+    "en": "price tag",
+    "pt": "etiqueta de preço"
+   },
+   {
+    "en": "too much",
+    "pt": "caro demais / demais"
+   },
+   {
+    "en": "warm",
+    "pt": "quentinho"
+   },
+   {
+    "en": "counter",
+    "pt": "balcão"
+   }
+  ],
+  "num_palavras": 80
+ },
+ {
+  "id": "compras-a1-06",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "provador",
+  "titulo": "The Fitting Room",
+  "texto_en": "Nadia: Excuse me. Where is the fitting room?\n\nCarl: It is at the back, next to the shoes. How many things do you have?\n\nNadia: I have three. Two shirts and one pair of pants.\n\nCarl: Okay. Here is your number. Three.\n\n(A few minutes later.)\n\nNadia: Hello again. The pants are too long. Do you have a smaller size?\n\nCarl: Let me check. Yes, here is a small.\n\nNadia: Thank you. And I like this blue shirt. I want to buy it.\n\nCarl: Great. You can pay at the front.",
+  "texto_pt": "Nadia: Com licença. Onde fica o provador?\n\nCarl: Fica lá nos fundos, ao lado dos sapatos. Quantas peças você tem?\n\nNadia: Tenho três. Duas camisas e uma calça.\n\nCarl: Certo. Aqui está o seu número. Três.\n\n(Alguns minutos depois.)\n\nNadia: Oi de novo. A calça está comprida demais. Vocês têm um tamanho menor?\n\nCarl: Deixe-me ver. Tenho, sim. Aqui está um P.\n\nNadia: Obrigada. E eu gostei desta camisa azul. Quero comprá-la.\n\nCarl: Ótimo. Você pode pagar na frente.",
+  "palavras_chave": [
+   {
+    "en": "fitting room",
+    "pt": "provador"
+   },
+   {
+    "en": "pair of pants",
+    "pt": "calça"
+   },
+   {
+    "en": "too long",
+    "pt": "comprida demais"
+   },
+   {
+    "en": "size",
+    "pt": "tamanho"
+   },
+   {
+    "en": "at the front",
+    "pt": "na frente (da loja)"
+   }
+  ],
+  "num_palavras": 91
+ },
+ {
+  "id": "compras-a1-07",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "troca de calçado",
+  "titulo": "Too Small",
+  "texto_en": "I have a pair of new shoes. They look nice, but today my feet hurt. The shoes are too small.\n\nI go back to the store with the shoes and my receipt. A young man at the desk asks, \"What is the problem?\"\n\n\"They are too small,\" I say. \"Can I exchange them?\"\n\n\"Of course,\" he says. \"Do you want a bigger size?\"\n\n\"Yes, please.\"\n\nHe brings a new box. The new shoes are perfect. I say thank you and walk home in my new shoes.",
+  "texto_pt": "Eu tenho um par de sapatos novos. Eles são bonitos, mas hoje meus pés doem. Os sapatos estão pequenos demais.\n\nVolto à loja com os sapatos e o recibo. Um rapaz no balcão pergunta: \"Qual é o problema?\"\n\n\"Estão pequenos demais\", eu digo. \"Posso trocar?\"\n\n\"Claro\", ele diz. \"Você quer um número maior?\"\n\n\"Quero, sim.\"\n\nEle traz uma caixa nova. Os sapatos novos ficam perfeitos. Eu agradeço e volto para casa com os sapatos novos.",
+  "palavras_chave": [
+   {
+    "en": "receipt",
+    "pt": "recibo / nota"
+   },
+   {
+    "en": "exchange",
+    "pt": "trocar (na loja)"
+   },
+   {
+    "en": "bigger size",
+    "pt": "tamanho maior"
+   },
+   {
+    "en": "my feet hurt",
+    "pt": "meus pés doem"
+   },
+   {
+    "en": "go back",
+    "pt": "voltar"
+   }
+  ],
+  "num_palavras": 86
+ },
+ {
+  "id": "compras-a1-08",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "pedir comida por aplicativo",
+  "titulo": "Dinner on Friday",
+  "texto_en": "It is Friday night, and Ravi is very tired. He does not want to cook. He opens a food app on his phone. There are many restaurants near his home. He picks a small place with noodles.\n\nHe chooses a bowl of chicken noodles and a cold tea. The total is fourteen dollars. There is a small delivery fee, too. Ravi pays with his card.\n\nThe app says, \"Your food is on the way.\" Twenty minutes later, someone knocks on the door. Dinner is here!",
+  "texto_pt": "É sexta-feira à noite, e o Ravi está muito cansado. Ele não quer cozinhar. Abre um aplicativo de comida no celular. Há muitos restaurantes perto da casa dele. Ele escolhe um lugar pequeno que vende macarrão.\n\nEle pede uma tigela de macarrão com frango e um chá gelado. O total é de catorze dólares. Também há uma pequena taxa de entrega. Ravi paga com o cartão.\n\nO aplicativo avisa: \"Seu pedido está a caminho.\" Vinte minutos depois, alguém bate na porta. O jantar chegou!",
+  "palavras_chave": [
+   {
+    "en": "app",
+    "pt": "aplicativo"
+   },
+   {
+    "en": "delivery fee",
+    "pt": "taxa de entrega"
+   },
+   {
+    "en": "on the way",
+    "pt": "a caminho"
+   },
+   {
+    "en": "knock on the door",
+    "pt": "bater na porta"
+   },
+   {
+    "en": "noodles",
+    "pt": "macarrão (tipo oriental)"
+   }
+  ],
+  "num_palavras": 85
+ },
+ {
+  "id": "compras-a1-09",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "entrega atrasada",
+  "titulo": "Where Is My Pizza?",
+  "texto_en": "Lena: Hi. My order is late.\n\nSupport: Sorry about that, Lena. What is your order number?\n\nLena: It is 4521. I ordered a pizza at seven. It is eight now.\n\nSupport: I see it. The driver is lost. He is five minutes away.\n\nLena: Five minutes? Okay. Can I get some money back?\n\nSupport: Yes. I can give you a three-dollar credit.\n\nLena: Thank you. That is nice.\n\nSupport: Thank you for waiting. Enjoy your pizza!",
+  "texto_pt": "Lena: Oi. Meu pedido está atrasado.\n\nAtendimento: Sinto muito, Lena. Qual é o número do seu pedido?\n\nLena: É 4521. Pedi uma pizza às sete. Agora são oito.\n\nAtendimento: Estou vendo aqui. O entregador se perdeu. Ele está a cinco minutos daí.\n\nLena: Cinco minutos? Tudo bem. Posso receber um pouco do dinheiro de volta?\n\nAtendimento: Pode. Posso te dar um crédito de três dólares.\n\nLena: Obrigada. Que bom.\n\nAtendimento: Obrigado por esperar. Aproveite a sua pizza!",
+  "palavras_chave": [
+   {
+    "en": "late",
+    "pt": "atrasado"
+   },
+   {
+    "en": "order number",
+    "pt": "número do pedido"
+   },
+   {
+    "en": "driver",
+    "pt": "entregador / motorista"
+   },
+   {
+    "en": "lost",
+    "pt": "perdido"
+   },
+   {
+    "en": "credit",
+    "pt": "crédito"
+   },
+   {
+    "en": "money back",
+    "pt": "dinheiro de volta"
+   }
+  ],
+  "num_palavras": 76
+ },
+ {
+  "id": "compras-a1-10",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "caixa eletrônico",
+  "titulo": "At the ATM",
+  "texto_en": "Kofi needs some cash. He goes to the bank on Main Street. There is an ATM outside. Three people are in line, so he waits.\n\nNow it is his turn. He puts his card in the machine. The screen says, \"Enter your PIN.\" Kofi types four numbers. Then he picks \"Withdraw cash.\" He wants one hundred dollars.\n\nThe machine counts the money. Kofi takes the cash and his card. He also takes the receipt. He puts the money in his wallet and walks away.",
+  "texto_pt": "Kofi precisa de dinheiro. Ele vai ao banco da Main Street. Tem um caixa eletrônico do lado de fora. Três pessoas estão na fila, então ele espera.\n\nAgora é a vez dele. Ele coloca o cartão na máquina. A tela diz: \"Digite sua senha.\" Kofi digita quatro números. Depois escolhe \"Sacar dinheiro\". Ele quer cem dólares.\n\nA máquina conta o dinheiro. Kofi pega as notas e o cartão. Também pega o comprovante. Guarda o dinheiro na carteira e vai embora.",
+  "palavras_chave": [
+   {
+    "en": "ATM",
+    "pt": "caixa eletrônico"
+   },
+   {
+    "en": "in line",
+    "pt": "na fila"
+   },
+   {
+    "en": "PIN",
+    "pt": "senha do cartão"
+   },
+   {
+    "en": "withdraw cash",
+    "pt": "sacar dinheiro"
+   },
+   {
+    "en": "wallet",
+    "pt": "carteira"
+   }
+  ],
+  "num_palavras": 84
+ },
+ {
+  "id": "compras-a1-11",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "cartão recusado",
+  "titulo": "Declined",
+  "texto_en": "Cashier: That is thirty-two dollars.\n\nLourdes: Okay. Here is my card.\n\nCashier: Hmm. The machine says \"declined.\"\n\nLourdes: Declined? That is strange. Can you try again?\n\nCashier: Sure. No, it says \"declined\" again.\n\nLourdes: Oh no. I have some cash. Let me look. I have twenty dollars.\n\nCashier: You can take one thing out of the bag.\n\nLourdes: Okay. I do not need the cookies. Please take them out.\n\nCashier: Now it is twenty dollars.\n\nLourdes: Perfect. Here you go. I will call my bank later.",
+  "texto_pt": "Caixa: Dá trinta e dois dólares.\n\nLourdes: Certo. Aqui está o meu cartão.\n\nCaixa: Hum. A máquina diz \"recusado\".\n\nLourdes: Recusado? Que estranho. Você pode tentar de novo?\n\nCaixa: Claro. Não, diz \"recusado\" de novo.\n\nLourdes: Ai, não. Eu tenho um pouco de dinheiro. Deixe-me ver. Tenho vinte dólares.\n\nCaixa: A senhora pode tirar uma coisa da sacola.\n\nLourdes: Tudo bem. Não preciso dos biscoitos. Pode tirar, por favor.\n\nCaixa: Agora ficou em vinte dólares.\n\nLourdes: Perfeito. Aqui está. Vou ligar para o meu banco mais tarde.",
+  "palavras_chave": [
+   {
+    "en": "declined",
+    "pt": "recusado"
+   },
+   {
+    "en": "try again",
+    "pt": "tentar de novo"
+   },
+   {
+    "en": "strange",
+    "pt": "estranho"
+   },
+   {
+    "en": "take out",
+    "pt": "tirar"
+   },
+   {
+    "en": "Here you go.",
+    "pt": "Aqui está."
+   }
+  ],
+  "num_palavras": 86
+ },
+ {
+  "id": "compras-a1-12",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "orçamento do mês",
+  "titulo": "My Monthly Budget",
+  "texto_en": "Every month, I make a budget. First, I write how much money I get. I get two thousand dollars from my job.\n\nThen I write the big costs. Rent is eight hundred dollars. Food is four hundred. The bus card is fifty. My phone is thirty. That is twelve hundred and eighty dollars.\n\nI have seven hundred and twenty dollars left. I put two hundred in the bank. I use the rest for fun things, like movies and coffee with friends. A budget is easy, and it helps me.",
+  "texto_pt": "Todo mês eu faço um orçamento. Primeiro, anoto quanto dinheiro eu recebo. Eu recebo dois mil dólares do meu trabalho.\n\nDepois, anoto os gastos grandes. O aluguel é oitocentos dólares. A comida é quatrocentos. O cartão do ônibus é cinquenta. O celular é trinta. Dá mil duzentos e oitenta dólares.\n\nSobram setecentos e vinte dólares. Eu guardo duzentos no banco. Uso o resto para coisas divertidas, como cinema e café com amigos. Fazer um orçamento é fácil, e me ajuda.",
+  "palavras_chave": [
+   {
+    "en": "budget",
+    "pt": "orçamento"
+   },
+   {
+    "en": "rent",
+    "pt": "aluguel"
+   },
+   {
+    "en": "costs",
+    "pt": "gastos / custos"
+   },
+   {
+    "en": "left",
+    "pt": "que sobrou"
+   },
+   {
+    "en": "the rest",
+    "pt": "o resto"
+   }
+  ],
+  "num_palavras": 89
+ },
+ {
+  "id": "compras-a1-13",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "economizar",
+  "titulo": "A Note on the Fridge",
+  "texto_en": "Hi Ana,\n\nI want to save some money this month, so I have a few ideas for us.\n\nPlease turn off the lights when you leave a room. Also, close the window when the heater is on. I can cook dinner at home three nights a week. It is cheaper than a restaurant. You can bring lunch to work, too.\n\nIf we do these things, we can save about one hundred dollars. Then we can take a small trip together!\n\nThanks,\nJun",
+  "texto_pt": "Oi, Ana,\n\nQuero economizar um pouco este mês, então tenho algumas ideias para nós.\n\nPor favor, apague as luzes quando sair de um cômodo. Além disso, feche a janela quando o aquecedor estiver ligado. Eu posso fazer o jantar em casa três noites por semana. Sai mais barato que o restaurante. Você também pode levar o almoço para o trabalho.\n\nSe fizermos isso, podemos economizar uns cem dólares. Aí podemos fazer uma viagem pequena juntos!\n\nObrigado,\nJun",
+  "palavras_chave": [
+   {
+    "en": "save money",
+    "pt": "economizar dinheiro"
+   },
+   {
+    "en": "turn off",
+    "pt": "desligar / apagar"
+   },
+   {
+    "en": "heater",
+    "pt": "aquecedor"
+   },
+   {
+    "en": "cheaper",
+    "pt": "mais barato"
+   },
+   {
+    "en": "bring lunch",
+    "pt": "levar o almoço"
+   }
+  ],
+  "num_palavras": 82
+ },
+ {
+  "id": "compras-a1-14",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "pagar contas",
+  "titulo": "Bill Day",
+  "texto_en": "On the first day of the month, Mr. Patel pays his bills. He sits at the kitchen table with his laptop and a cup of tea.\n\nFirst, he pays the electric bill. It is sixty dollars. Next, he pays the water bill. It is thirty dollars. Then he pays for the internet. It is forty dollars. He clicks \"Pay\" three times.\n\nAfter that, he writes a note on the calendar: \"All bills paid.\" Mr. Patel smiles. Now he can relax and finish his tea.",
+  "texto_pt": "No primeiro dia do mês, o Sr. Patel paga as contas. Ele senta à mesa da cozinha com o notebook e uma xícara de chá.\n\nPrimeiro, ele paga a conta de luz. São sessenta dólares. Depois, paga a conta de água. São trinta dólares. Em seguida, paga a internet. São quarenta dólares. Ele clica em \"Pagar\" três vezes.\n\nDepois disso, escreve uma anotação no calendário: \"Todas as contas pagas.\" O Sr. Patel sorri. Agora ele pode relaxar e terminar o chá.",
+  "palavras_chave": [
+   {
+    "en": "bill",
+    "pt": "conta (a pagar)"
+   },
+   {
+    "en": "electric bill",
+    "pt": "conta de luz"
+   },
+   {
+    "en": "pay",
+    "pt": "pagar"
+   },
+   {
+    "en": "laptop",
+    "pt": "notebook"
+   },
+   {
+    "en": "relax",
+    "pt": "relaxar"
+   }
+  ],
+  "num_palavras": 84
+ },
+ {
+  "id": "compras-a1-15",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "aluguel",
+  "titulo": "Rent Day",
+  "texto_en": "Mrs. Costa: Hello, Dev. Is everything okay in the apartment?\n\nDev: Hello, Mrs. Costa. Yes, I like it. But there is a small problem. The kitchen sink is broken.\n\nMrs. Costa: I can send someone tomorrow.\n\nDev: Thank you. Also, I want to pay the rent today. It is nine hundred dollars, right?\n\nMrs. Costa: Yes. You can give me a check, or you can send it from your bank.\n\nDev: I have a check here.\n\nMrs. Costa: Thank you. I will write you a receipt.",
+  "texto_pt": "Sra. Costa: Olá, Dev. Está tudo bem no apartamento?\n\nDev: Olá, Sra. Costa. Está, sim, eu gosto dele. Mas tem um probleminha. A pia da cozinha está quebrada.\n\nSra. Costa: Posso mandar alguém amanhã.\n\nDev: Obrigado. Além disso, quero pagar o aluguel hoje. São novecentos dólares, certo?\n\nSra. Costa: Isso. Você pode me dar um cheque ou transferir pelo seu banco.\n\nDev: Tenho um cheque aqui.\n\nSra. Costa: Obrigada. Vou fazer um recibo para você.",
+  "palavras_chave": [
+   {
+    "en": "rent",
+    "pt": "aluguel"
+   },
+   {
+    "en": "kitchen sink",
+    "pt": "pia da cozinha"
+   },
+   {
+    "en": "broken",
+    "pt": "quebrado"
+   },
+   {
+    "en": "check",
+    "pt": "cheque"
+   },
+   {
+    "en": "send someone",
+    "pt": "mandar alguém"
+   }
+  ],
+  "num_palavras": 86
+ },
+ {
+  "id": "compras-a1-16",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "comprar celular",
+  "titulo": "A New Phone",
+  "texto_en": "My phone is old, and the screen is broken. I go to a phone store with my sister. There are many phones on the tables. A woman helps us.\n\nI want a phone with a good camera and a big screen. She shows me two phones. One is three hundred dollars. The other is five hundred.\n\nMy sister says, \"Take the cheaper one.\" I look at both phones again. The cheap phone is nice, and the camera is good. I buy it. Now I can take photos again.",
+  "texto_pt": "Meu celular é velho e a tela está quebrada. Eu vou a uma loja de celulares com a minha irmã. Há muitos aparelhos nas mesas. Uma mulher nos atende.\n\nEu quero um celular com uma boa câmera e uma tela grande. Ela me mostra dois aparelhos. Um custa trezentos dólares. O outro, quinhentos.\n\nMinha irmã diz: \"Leve o mais barato.\" Eu olho os dois de novo. O barato é bonito, e a câmera é boa. Eu compro. Agora posso tirar fotos de novo.",
+  "palavras_chave": [
+   {
+    "en": "screen",
+    "pt": "tela"
+   },
+   {
+    "en": "camera",
+    "pt": "câmera"
+   },
+   {
+    "en": "the cheaper one",
+    "pt": "o mais barato"
+   },
+   {
+    "en": "store",
+    "pt": "loja"
+   },
+   {
+    "en": "take photos",
+    "pt": "tirar fotos"
+   }
+  ],
+  "num_palavras": 88
+ },
+ {
+  "id": "compras-a1-17",
+  "nivel": "A1",
+  "tema": "compras e dinheiro",
+  "situacao": "mercado de pulgas",
+  "titulo": "The Flea Market",
+  "texto_en": "Yuki walks around the flea market on Sunday. There are old books, lamps, toys, and chairs. A man sells records. A girl sells small plates.\n\nYuki sees a yellow lamp. It is beautiful, but it is ten dollars. \"Can you do eight?\" she asks.\n\nThe man thinks for a moment. \"Okay, eight dollars,\" he says.\n\nYuki is happy. She puts the lamp in her bag. Next, she looks at the old books. There is one about birds. It is only two dollars.",
+  "texto_pt": "A Yuki passeia pelo mercado de pulgas no domingo. Há livros velhos, luminárias, brinquedos e cadeiras. Um homem vende discos. Uma menina vende pratinhos.\n\nYuki vê uma luminária amarela. É linda, mas custa dez dólares. \"Faz por oito?\", ela pergunta.\n\nO homem pensa por um momento. \"Está bem, oito dólares\", ele diz.\n\nYuki fica feliz. Ela coloca a luminária na bolsa. Depois, olha os livros velhos. Tem um sobre pássaros. Custa só dois dólares.",
+  "palavras_chave": [
+   {
+    "en": "flea market",
+    "pt": "mercado de pulgas / brechó ao ar livre"
+   },
+   {
+    "en": "lamp",
+    "pt": "luminária / abajur"
+   },
+   {
+    "en": "Can you do eight?",
+    "pt": "Faz por oito?"
+   },
+   {
+    "en": "records",
+    "pt": "discos de vinil"
+   },
+   {
+    "en": "plates",
+    "pt": "pratos"
+   }
+  ],
+  "num_palavras": 82
+ },
+ {
+  "id": "compras-a2-01",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "presente para alguém",
+  "titulo": "A Gift for My Brother",
+  "texto_en": "Last week, my brother Daniel turned thirty, and I wanted to buy him something special. I did not know what to get. He likes cooking, so first I looked at kitchen tools. They were nice, but he already has most of them.\n\nThen I remembered that he always talks about learning to play the guitar. I went to a music shop and talked to the owner. He showed me a small guitar for beginners. It was two hundred dollars, which was more than I planned to spend. However, he also gave me a free book of songs, so I decided to buy it.\n\nWhen Daniel opened the box, he was very surprised. He said he is going to practice every day, and I believe him.",
+  "texto_pt": "Semana passada, meu irmão Daniel fez trinta anos, e eu queria comprar algo especial para ele. Eu não sabia o que escolher. Ele gosta de cozinhar, então primeiro olhei utensílios de cozinha. Eram bonitos, mas ele já tem a maioria.\n\nAí me lembrei de que ele sempre fala em aprender a tocar violão. Fui a uma loja de música e conversei com o dono. Ele me mostrou um violão pequeno para iniciantes. Custava duzentos dólares, mais do que eu pretendia gastar. Mesmo assim, ele me deu um livro de músicas de graça, e decidi comprar.\n\nQuando o Daniel abriu a caixa, ficou muito surpreso. Disse que vai praticar todo dia, e eu acredito.",
+  "palavras_chave": [
+   {
+    "en": "turn thirty",
+    "pt": "fazer trinta anos"
+   },
+   {
+    "en": "special",
+    "pt": "especial"
+   },
+   {
+    "en": "beginner",
+    "pt": "iniciante"
+   },
+   {
+    "en": "spend",
+    "pt": "gastar"
+   },
+   {
+    "en": "surprised",
+    "pt": "surpreso"
+   },
+   {
+    "en": "free",
+    "pt": "de graça"
+   }
+  ],
+  "num_palavras": 125
+ },
+ {
+  "id": "compras-a2-02",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "promoção",
+  "titulo": "Buy One, Get One Half Off",
+  "texto_en": "The big sale at the shoe store started on Friday. Sofia read the sign in the window: \"Buy one pair, get the second pair half price.\" She was going to buy only one pair of running shoes, but then she saw the boots. They were more expensive than the sneakers, but they looked great.\n\nShe tried on both pairs, and they fit well. The running shoes cost eighty dollars, and the boots cost one hundred and twenty. With the sale, she paid one hundred and forty dollars for both.\n\nAt first, she felt happy. Then she checked her bank account and thought, \"I did not really need two pairs.\" Next time, she is going to make a list before she goes shopping.",
+  "texto_pt": "A grande promoção da loja de sapatos começou na sexta-feira. A Sofia leu o cartaz na vitrine: \"Compre um par e leve o segundo com meio preço.\" Ela ia comprar só um par de tênis de corrida, mas aí viu as botas. Elas eram mais caras que os tênis, mas estavam lindas.\n\nEla experimentou os dois pares, e ambos serviram bem. O tênis de corrida custava oitenta dólares, e as botas, cento e vinte. Com a promoção, ela pagou cento e quarenta dólares pelos dois.\n\nNo começo, ficou feliz. Depois conferiu a conta no banco e pensou: \"Eu não precisava mesmo de dois pares.\" Da próxima vez, ela vai fazer uma lista antes de sair para comprar.",
+  "palavras_chave": [
+   {
+    "en": "sale",
+    "pt": "promoção / liquidação"
+   },
+   {
+    "en": "half price",
+    "pt": "metade do preço"
+   },
+   {
+    "en": "try on",
+    "pt": "experimentar (roupa, sapato)"
+   },
+   {
+    "en": "fit",
+    "pt": "servir, ter o tamanho certo"
+   },
+   {
+    "en": "bank account",
+    "pt": "conta bancária"
+   }
+  ],
+  "num_palavras": 122
+ },
+ {
+  "id": "compras-a2-03",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "reclamar de produto com defeito",
+  "titulo": "A Broken Blender",
+  "texto_en": "Gabriel: Hi, I bought this blender last week, and it stopped working.\n\nClerk: I am sorry to hear that. What happened?\n\nGabriel: I turned it on yesterday, and it made a loud noise. Then it stopped. Now it does not turn on at all.\n\nClerk: Do you have your receipt?\n\nGabriel: Yes, here it is. I paid sixty dollars.\n\nClerk: Thank you. We have a thirty-day return policy, so you can get a refund or a new blender.\n\nGabriel: I think I want a new one. But I want a better model this time. Is there something stronger?\n\nClerk: There is one for ninety dollars. It is bigger and has a longer warranty. You can pay the difference.\n\nGabriel: That sounds fair. I will take it.",
+  "texto_pt": "Gabriel: Oi, comprei este liquidificador semana passada e ele parou de funcionar.\n\nAtendente: Sinto muito. O que aconteceu?\n\nGabriel: Liguei ontem, e ele fez um barulho alto. Depois parou. Agora não liga de jeito nenhum.\n\nAtendente: O senhor está com o recibo?\n\nGabriel: Estou, aqui está. Paguei sessenta dólares.\n\nAtendente: Obrigado. Nossa política de troca é de trinta dias, então o senhor pode receber o dinheiro de volta ou levar um liquidificador novo.\n\nGabriel: Acho que quero um novo. Mas desta vez quero um modelo melhor. Tem algum mais potente?\n\nAtendente: Tem um de noventa dólares. É maior e tem garantia mais longa. O senhor paga a diferença.\n\nGabriel: Parece justo. Eu levo.",
+  "palavras_chave": [
+   {
+    "en": "stopped working",
+    "pt": "parou de funcionar"
+   },
+   {
+    "en": "receipt",
+    "pt": "recibo / nota fiscal"
+   },
+   {
+    "en": "refund",
+    "pt": "reembolso"
+   },
+   {
+    "en": "warranty",
+    "pt": "garantia"
+   },
+   {
+    "en": "pay the difference",
+    "pt": "pagar a diferença"
+   },
+   {
+    "en": "That sounds fair.",
+    "pt": "Parece justo."
+   }
+  ],
+  "num_palavras": 126
+ },
+ {
+  "id": "compras-a2-04",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "gorjeta",
+  "titulo": "How Much Should I Tip?",
+  "texto_en": "Last month, I went to a restaurant with my cousin. It was my first time eating out in the United States, and I was nervous about the tip. The waiter was very kind. He brought our food quickly and smiled a lot.\n\nThe bill was forty dollars. My cousin told me, \"Most people leave about fifteen to twenty percent.\" So I did the math. Twenty percent of forty is eight dollars. I left the money on the table with a short thank-you note.\n\nWhen we were leaving, the waiter said, \"Thank you so much. Have a great night!\" I felt good. Now I understand that the tip is a big part of the waiter's pay, and I will always plan for it.",
+  "texto_pt": "No mês passado, fui a um restaurante com meu primo. Era a primeira vez que eu comia fora nos Estados Unidos, e eu estava nervoso com a gorjeta. O garçom foi muito gentil. Trouxe a comida rápido e sorriu bastante.\n\nA conta deu quarenta dólares. Meu primo me disse: \"A maioria das pessoas deixa uns quinze a vinte por cento.\" Então fiz a conta. Vinte por cento de quarenta são oito dólares. Deixei o dinheiro na mesa com um bilhetinho de agradecimento.\n\nQuando estávamos saindo, o garçom disse: \"Muito obrigado. Tenha uma ótima noite!\" Eu me senti bem. Agora entendo que a gorjeta é uma parte grande do salário do garçom, e sempre vou me planejar para ela.",
+  "palavras_chave": [
+   {
+    "en": "tip",
+    "pt": "gorjeta"
+   },
+   {
+    "en": "waiter",
+    "pt": "garçom"
+   },
+   {
+    "en": "bill",
+    "pt": "conta (do restaurante)"
+   },
+   {
+    "en": "percent",
+    "pt": "por cento"
+   },
+   {
+    "en": "do the math",
+    "pt": "fazer a conta"
+   },
+   {
+    "en": "nervous",
+    "pt": "nervoso"
+   }
+  ],
+  "num_palavras": 122
+ },
+ {
+  "id": "compras-a2-05",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "dividir a conta",
+  "titulo": "Splitting the Check",
+  "texto_en": "Mei: The food was great! Can we get the check, please?\n\nPete: The total is one hundred and twenty dollars. That is thirty each.\n\nPablo: Wait. I only had a salad and water. My meal was cheaper than yours.\n\nAisha: I think we should split it equally. Last time, we spent an hour on the math.\n\nMei: I agree with Aisha. Pablo, you also had a big dessert.\n\nPablo: That was a small piece of cake, but fine. Thirty is okay.\n\nPete: Good. I will pay with my card, and you can send me the money later.\n\nAisha: Great idea. I am going to send my part tonight.\n\nMei: Next time, I am going to choose the place. I know a cheaper one.",
+  "texto_pt": "Mei: A comida estava ótima! Podemos pedir a conta, por favor?\n\nPete: O total é cento e vinte dólares. Dá trinta para cada um.\n\nPablo: Peraí. Eu só comi uma salada e bebi água. A minha refeição saiu mais barata que a de vocês.\n\nAisha: Acho que a gente devia dividir igualmente. Da última vez, passamos uma hora fazendo a conta.\n\nMei: Concordo com a Aisha. Pablo, você também comeu uma sobremesa grande.\n\nPablo: Era um pedaço pequeno de bolo, mas tudo bem. Trinta está bom.\n\nPete: Beleza. Eu pago com o meu cartão, e vocês me mandam o dinheiro depois.\n\nAisha: Boa ideia. Vou mandar a minha parte hoje à noite.\n\nMei: Da próxima vez, eu escolho o lugar. Conheço um mais barato.",
+  "palavras_chave": [
+   {
+    "en": "check",
+    "pt": "conta (no restaurante)"
+   },
+   {
+    "en": "each",
+    "pt": "cada um"
+   },
+   {
+    "en": "split",
+    "pt": "dividir"
+   },
+   {
+    "en": "equally",
+    "pt": "igualmente"
+   },
+   {
+    "en": "dessert",
+    "pt": "sobremesa"
+   },
+   {
+    "en": "send money",
+    "pt": "mandar dinheiro"
+   }
+  ],
+  "num_palavras": 123
+ },
+ {
+  "id": "compras-a2-06",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "caixa de autoatendimento",
+  "titulo": "The Self-Checkout",
+  "texto_en": "On Tuesday, Tariq went to the supermarket after work. The lines at the regular registers were long, so he chose the self-checkout. He scanned his bread, his cheese, and a bag of oranges.\n\nEverything was going well until the oranges. The machine said, \"Please wait for help.\" Tariq waited for two minutes, but nobody came. Finally, a worker walked over and typed a code. She said, \"Sorry, the scale is broken today.\"\n\nTariq paid with his card and put everything in his bags. He decided that the regular line was slower, but at least there was a person to help him.",
+  "texto_pt": "Na terça-feira, o Tariq foi ao supermercado depois do trabalho. As filas dos caixas comuns estavam grandes, então ele escolheu o autoatendimento. Passou o pão, o queijo e um saco de laranjas.\n\nTudo ia bem até as laranjas. A máquina disse: \"Aguarde ajuda.\" O Tariq esperou dois minutos, mas ninguém veio. Por fim, uma funcionária chegou e digitou um código. Ela disse: \"Desculpe, a balança está com defeito hoje.\"\n\nO Tariq pagou com o cartão e colocou tudo nas sacolas. Ele concluiu que a fila comum era mais lenta, mas pelo menos tinha uma pessoa para ajudar.",
+  "palavras_chave": [
+   {
+    "en": "self-checkout",
+    "pt": "caixa de autoatendimento"
+   },
+   {
+    "en": "scan",
+    "pt": "passar no leitor, escanear"
+   },
+   {
+    "en": "line",
+    "pt": "fila"
+   },
+   {
+    "en": "scale",
+    "pt": "balança"
+   },
+   {
+    "en": "regular",
+    "pt": "comum, normal"
+   }
+  ],
+  "num_palavras": 101
+ },
+ {
+  "id": "compras-a2-07",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "abrir conta no banco",
+  "titulo": "Opening an Account",
+  "texto_en": "Banker: Welcome. How can I help you today?\n\nZainab: I want to open a checking account. I started a new job last week.\n\nBanker: Great. Do you have an ID and proof of address?\n\nZainab: I have my passport and a letter from my landlord.\n\nBanker: That works. Do you want a debit card, too?\n\nZainab: Yes, please. How much does it cost each month?\n\nBanker: There is a five-dollar fee, but it is free if you deposit at least five hundred dollars a month.\n\nZainab: My paycheck is bigger than that, so I will not pay the fee.\n\nBanker: Perfect. Your card is going to arrive in the mail in about a week.",
+  "texto_pt": "Gerente: Bem-vinda. Como posso ajudar hoje?\n\nZainab: Quero abrir uma conta corrente. Comecei num emprego novo na semana passada.\n\nGerente: Ótimo. A senhora tem um documento de identidade e um comprovante de endereço?\n\nZainab: Tenho meu passaporte e uma carta do meu locador.\n\nGerente: Serve. A senhora quer um cartão de débito também?\n\nZainab: Quero, sim. Quanto custa por mês?\n\nGerente: Há uma tarifa de cinco dólares, mas ela é isenta se a senhora depositar pelo menos quinhentos dólares por mês.\n\nZainab: Meu salário é maior que isso, então não vou pagar a tarifa.\n\nGerente: Perfeito. Seu cartão vai chegar pelo correio em cerca de uma semana.",
+  "palavras_chave": [
+   {
+    "en": "checking account",
+    "pt": "conta corrente"
+   },
+   {
+    "en": "proof of address",
+    "pt": "comprovante de endereço"
+   },
+   {
+    "en": "debit card",
+    "pt": "cartão de débito"
+   },
+   {
+    "en": "fee",
+    "pt": "tarifa / taxa"
+   },
+   {
+    "en": "deposit",
+    "pt": "depositar"
+   },
+   {
+    "en": "paycheck",
+    "pt": "salário, contracheque"
+   }
+  ],
+  "num_palavras": 114
+ },
+ {
+  "id": "compras-a2-08",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "comparar preços de geladeira",
+  "titulo": "Two Refrigerators",
+  "texto_en": "Hugo's old refrigerator stopped working on Monday, so he needed a new one fast. He visited two stores on the same day. The first store had a big silver refrigerator for six hundred dollars. It was very nice, but it was larger than the space in his kitchen.\n\nThe second store had a smaller one for five hundred dollars. It was cheaper, and it used less electricity, too. However, delivery was not free. It cost fifty dollars.\n\nHugo did the math: five hundred plus fifty was still less than six hundred. He also asked about the warranty, and it was one year. He decided to buy the smaller one. The delivery was going to come on Thursday, so he put his food in a cooler until then.",
+  "texto_pt": "A geladeira velha do Hugo parou de funcionar na segunda-feira, então ele precisava de uma nova rápido. Ele visitou duas lojas no mesmo dia. A primeira tinha uma geladeira grande, prateada, por seiscentos dólares. Era muito bonita, mas maior que o espaço da cozinha dele.\n\nA segunda loja tinha uma menor por quinhentos dólares. Era mais barata e gastava menos energia também. Porém, a entrega não era grátis. Custava cinquenta dólares.\n\nO Hugo fez as contas: quinhentos mais cinquenta ainda era menos que seiscentos. Ele também perguntou da garantia, que era de um ano. Decidiu comprar a menor. A entrega ia chegar na quinta-feira, então ele guardou a comida numa caixa térmica até lá.",
+  "palavras_chave": [
+   {
+    "en": "refrigerator",
+    "pt": "geladeira"
+   },
+   {
+    "en": "electricity",
+    "pt": "eletricidade, energia elétrica"
+   },
+   {
+    "en": "delivery",
+    "pt": "entrega"
+   },
+   {
+    "en": "warranty",
+    "pt": "garantia"
+   },
+   {
+    "en": "cooler",
+    "pt": "caixa térmica"
+   },
+   {
+    "en": "larger than",
+    "pt": "maior que"
+   }
+  ],
+  "num_palavras": 127
+ },
+ {
+  "id": "compras-a2-09",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "livraria de usados",
+  "titulo": "The Used Bookstore",
+  "texto_en": "I love the used bookstore near my school. It is small and smells like old paper. Yesterday, I went there with only fifteen dollars.\n\nFirst, I looked for a book for my English class. I found a thick novel for four dollars. Then I found a cookbook with beautiful pictures, but it was twelve dollars, so I put it back.\n\nThe owner saw me and said, \"I can take two dollars off, because the cover is a little torn.\" I thought about it and said yes. In the end, I bought both books and spent exactly fourteen dollars. I left the store happy, with one dollar in my pocket.",
+  "texto_pt": "Eu adoro o sebo perto da minha escola. É pequeno e tem cheiro de papel velho. Ontem fui lá com apenas quinze dólares.\n\nPrimeiro, procurei um livro para a minha aula de inglês. Achei um romance grosso por quatro dólares. Depois encontrei um livro de receitas com fotos lindas, mas custava doze dólares, então coloquei de volta.\n\nO dono me viu e disse: \"Posso abater dois dólares, porque a capa está um pouco rasgada.\" Pensei um pouco e aceitei. No fim, comprei os dois livros e gastei exatamente catorze dólares. Saí da loja feliz, com um dólar no bolso.",
+  "palavras_chave": [
+   {
+    "en": "used",
+    "pt": "usado"
+   },
+   {
+    "en": "cookbook",
+    "pt": "livro de receitas"
+   },
+   {
+    "en": "take two dollars off",
+    "pt": "dar um desconto de dois dólares"
+   },
+   {
+    "en": "torn",
+    "pt": "rasgado"
+   },
+   {
+    "en": "cover",
+    "pt": "capa"
+   },
+   {
+    "en": "in the end",
+    "pt": "no fim"
+   }
+  ],
+  "num_palavras": 109
+ },
+ {
+  "id": "compras-a2-10",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "cancelar mensalidade da academia",
+  "titulo": "Cancel My Membership",
+  "texto_en": "Subject: Cancel my membership\n\nHello,\n\nMy name is Lucas Ferreira, and my member number is 20418. I joined your gym in March. I paid thirty-five dollars a month. I still have my gym card, and I can send it back by mail if you need it.\n\nLast month, I moved to a new city, so I cannot come to the gym anymore. I called your office twice, but nobody answered. I also checked your website, but I could not find a cancel button.\n\nPlease cancel my membership today. I do not want to pay next month, because I saw a new charge on my bank statement last week. Can you send me a message to confirm?\n\nThank you for your help.\n\nBest,\nLucas",
+  "texto_pt": "Assunto: Cancelar meu plano\n\nOlá,\n\nMeu nome é Lucas Ferreira, e meu número de associado é 20418. Eu entrei na sua academia em março. Pagava trinta e cinco dólares por mês. Ainda estou com o meu cartão da academia e posso devolvê-lo pelo correio, se vocês precisarem.\n\nNo mês passado, me mudei para outra cidade, então não posso mais frequentar a academia. Liguei para o escritório duas vezes, mas ninguém atendeu. Também li o site de vocês, mas não encontrei o botão de cancelar.\n\nPor favor, cancelem o meu plano hoje. Não quero pagar o mês que vem, porque vi uma nova cobrança no extrato do meu banco semana passada. Vocês podem me enviar uma mensagem para confirmar?\n\nObrigado pela ajuda.\n\nAtenciosamente,\nLucas",
+  "palavras_chave": [
+   {
+    "en": "membership",
+    "pt": "plano (de academia), matrícula"
+   },
+   {
+    "en": "gym",
+    "pt": "academia"
+   },
+   {
+    "en": "moved to a new city",
+    "pt": "mudei para outra cidade"
+   },
+   {
+    "en": "anymore",
+    "pt": "não mais"
+   },
+   {
+    "en": "cancel",
+    "pt": "cancelar"
+   },
+   {
+    "en": "confirm",
+    "pt": "confirmar"
+   }
+  ],
+  "num_palavras": 123
+ },
+ {
+  "id": "compras-a2-11",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "conserto de bicicleta",
+  "titulo": "Fixing My Bike",
+  "texto_en": "Mechanic: Hi there. What is wrong with your bike?\n\nNia: The back tire is flat, and the brakes make a loud noise.\n\nMechanic: Let me take a look. Okay. The tire has a small hole. I can fix it for ten dollars. But the brakes are old. You need new ones.\n\nNia: How much are new brakes?\n\nMechanic: Thirty dollars, with labor.\n\nNia: That is more than I planned. How long will it take?\n\nMechanic: About an hour. You can come back at four.\n\nNia: Okay. I think safe brakes are worth it. Please do both.\n\nMechanic: Sure. That is forty dollars in total. I will call you when it is ready.",
+  "texto_pt": "Mecânico: Olá. O que há de errado com a sua bicicleta?\n\nNia: O pneu de trás está vazio, e os freios fazem um barulho alto.\n\nMecânico: Deixe-me dar uma olhada. Certo. O pneu tem um furinho. Posso consertar por dez dólares. Mas os freios estão velhos. Você precisa de novos.\n\nNia: Quanto custam freios novos?\n\nMecânico: Trinta dólares, com a mão de obra.\n\nNia: É mais do que eu tinha planejado. Quanto tempo vai levar?\n\nMecânico: Cerca de uma hora. Você pode voltar às quatro.\n\nNia: Está bem. Acho que freios seguros valem a pena. Pode fazer os dois.\n\nMecânico: Claro. Dá quarenta dólares no total. Eu ligo quando estiver pronta.",
+  "palavras_chave": [
+   {
+    "en": "flat",
+    "pt": "murcho, vazio (pneu)"
+   },
+   {
+    "en": "brakes",
+    "pt": "freios"
+   },
+   {
+    "en": "fix",
+    "pt": "consertar"
+   },
+   {
+    "en": "worth it",
+    "pt": "vale a pena"
+   },
+   {
+    "en": "ready",
+    "pt": "pronto"
+   }
+  ],
+  "num_palavras": 112
+ },
+ {
+  "id": "compras-a2-12",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "venda de garagem",
+  "titulo": "The Yard Sale",
+  "texto_en": "Last weekend, Mrs. Okafor and her kids had a yard sale. They woke up early and put tables in front of the house. They sold old toys, clothes, books, and a bike.\n\nHer son Kwame made signs and put them on the street. By ten o'clock, many people were walking around. A woman bought three books for five dollars. A boy bought a toy truck with his own money.\n\nIn the afternoon, almost everything was gone. Mrs. Okafor counted the money and found one hundred and eighty dollars. She gave twenty dollars to each of her kids. With the rest, she was going to buy new shelves.",
+  "texto_pt": "No fim de semana passado, a Sra. Okafor e os filhos fizeram uma venda de garagem. Eles acordaram cedo e puseram mesas na frente da casa. Venderam brinquedos velhos, roupas, livros e uma bicicleta.\n\nO filho dela, Kwame, fez cartazes e colocou na rua. Às dez horas, muita gente já passeava por ali. Uma mulher comprou três livros por cinco dólares. Um menino comprou um caminhãozinho de brinquedo com o próprio dinheiro.\n\nÀ tarde, já não sobrava quase nada. A Sra. Okafor contou o dinheiro e achou cento e oitenta dólares. Deu vinte dólares a cada um dos filhos. Com o resto, ia comprar prateleiras novas.",
+  "palavras_chave": [
+   {
+    "en": "yard sale",
+    "pt": "venda de garagem"
+   },
+   {
+    "en": "sign",
+    "pt": "cartaz, placa"
+   },
+   {
+    "en": "sold",
+    "pt": "vendeu / vendidos"
+   },
+   {
+    "en": "almost everything",
+    "pt": "quase tudo"
+   },
+   {
+    "en": "shelves",
+    "pt": "prateleiras"
+   }
+  ],
+  "num_palavras": 107
+ },
+ {
+  "id": "compras-a2-13",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "compra online",
+  "titulo": "Ordering Online",
+  "texto_en": "Ivy: Did you buy the lamp online?\n\nCelia: Yes! It came yesterday. It was cheaper online than in the store.\n\nIvy: How much was it?\n\nCelia: Forty dollars. In the store, it was fifty-five. And the shipping was free.\n\nIvy: Free? Nice. Was it easy to order?\n\nCelia: Very easy. But I waited for five days. If you need it fast, the store is better.\n\nIvy: I am not in a hurry. I am going to order mine tonight.\n\nCelia: Read the reviews first. Some lamps were broken when they arrived.\n\nIvy: Good tip. Did you like it when you opened the box?\n\nCelia: Yes. The lamp works well, and the light is warm. I put it next to my bed.\n\nIvy: Great. I will send you a picture of mine. Thanks!",
+  "texto_pt": "Ivy: Você comprou o abajur pela internet?\n\nCelia: Comprei! Chegou ontem. Foi mais barato online do que na loja.\n\nIvy: Quanto custou?\n\nCelia: Quarenta dólares. Na loja era cinquenta e cinco. E o frete foi grátis.\n\nIvy: Grátis? Legal. Foi fácil fazer o pedido?\n\nCelia: Muito fácil. Mas esperei cinco dias. Se você precisa rápido, a loja é melhor.\n\nIvy: Não estou com pressa. Vou fazer o meu pedido hoje à noite.\n\nCelia: Leia as avaliações antes. Alguns abajures chegaram quebrados.\n\nIvy: Boa dica. Você gostou quando abriu a caixa?\n\nCelia: Gostei. O abajur funciona bem, e a luz é quentinha. Coloquei do lado da cama.\n\nIvy: Ótimo. Vou te mandar uma foto do meu. Valeu!",
+  "palavras_chave": [
+   {
+    "en": "online",
+    "pt": "pela internet"
+   },
+   {
+    "en": "shipping",
+    "pt": "frete, envio"
+   },
+   {
+    "en": "in a hurry",
+    "pt": "com pressa"
+   },
+   {
+    "en": "reviews",
+    "pt": "avaliações"
+   },
+   {
+    "en": "arrive",
+    "pt": "chegar"
+   },
+   {
+    "en": "order",
+    "pt": "pedir, fazer um pedido"
+   }
+  ],
+  "num_palavras": 132
+ },
+ {
+  "id": "compras-a2-14",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "barbearia",
+  "titulo": "A Cheap Haircut",
+  "texto_en": "I needed a haircut, but I did not want to spend a lot. My friend told me about a small barber shop on Cedar Avenue. It was cheaper than the fancy salon at the mall, where a haircut costs forty dollars.\n\nI went on Saturday morning. The haircut cost fifteen dollars, and it only took twenty minutes. The barber was friendly, and we talked about soccer. At the end, I gave him a three-dollar tip.\n\nI looked in the mirror, and I was happy. I am going to go back next month, and I am going to tell my brother about it.",
+  "texto_pt": "Eu precisava cortar o cabelo, mas não queria gastar muito. Um amigo me falou de uma barbearia pequena na Cedar Avenue. Era mais barata que o salão chique do shopping, onde um corte custa quarenta dólares.\n\nFui no sábado de manhã. O corte custou quinze dólares e levou só vinte minutos. O barbeiro foi simpático, e conversamos sobre futebol. No fim, dei a ele três dólares de gorjeta.\n\nOlhei no espelho e fiquei contente. Vou voltar mês que vem e vou contar ao meu irmão sobre o lugar.",
+  "palavras_chave": [
+   {
+    "en": "haircut",
+    "pt": "corte de cabelo"
+   },
+   {
+    "en": "barber shop",
+    "pt": "barbearia"
+   },
+   {
+    "en": "fancy",
+    "pt": "chique, sofisticado"
+   },
+   {
+    "en": "mall",
+    "pt": "shopping center"
+   },
+   {
+    "en": "friendly",
+    "pt": "simpático"
+   },
+   {
+    "en": "mirror",
+    "pt": "espelho"
+   }
+  ],
+  "num_palavras": 102
+ },
+ {
+  "id": "compras-a2-15",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "troco errado",
+  "titulo": "Wrong Change",
+  "texto_en": "Wen: Excuse me, I think there is a mistake with my change.\n\nCashier: Oh? Let me see. How much did you give me?\n\nWen: I gave you a twenty-dollar bill. The coffee was four dollars, so I should get sixteen back.\n\nCashier: Hmm. I gave you ten. You are right. I am sorry. I thought it was a ten-dollar bill.\n\nWen: It is okay. Everybody makes mistakes.\n\nCashier: Here are six more dollars. Thank you for telling me. Many people do not check.\n\nWen: No problem. I always count my change. Can I also get a napkin?\n\nCashier: Of course, here you go. Have a good day!",
+  "texto_pt": "Wen: Com licença, acho que o meu troco está errado.\n\nCaixa: Ah, é? Vamos ver. Quanto você me deu?\n\nWen: Dei uma nota de vinte dólares. O café custou quatro dólares, então eu devia receber dezesseis de volta.\n\nCaixa: Hum. Eu te dei dez. Você tem razão. Desculpe. Achei que era uma nota de dez.\n\nWen: Tudo bem. Todo mundo erra.\n\nCaixa: Aqui estão mais seis dólares. Obrigado por avisar. Muita gente não confere.\n\nWen: Sem problema. Eu sempre conto o troco. Pode me dar um guardanapo também?\n\nCaixa: Claro, aqui está. Tenha um bom dia!",
+  "palavras_chave": [
+   {
+    "en": "change",
+    "pt": "troco"
+   },
+   {
+    "en": "mistake",
+    "pt": "erro"
+   },
+   {
+    "en": "twenty-dollar bill",
+    "pt": "nota de vinte dólares"
+   },
+   {
+    "en": "get back",
+    "pt": "receber de volta"
+   },
+   {
+    "en": "count",
+    "pt": "contar"
+   },
+   {
+    "en": "napkin",
+    "pt": "guardanapo"
+   }
+  ],
+  "num_palavras": 107
+ },
+ {
+  "id": "compras-a2-16",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "conta de luz",
+  "titulo": "A High Electric Bill",
+  "texto_en": "Last month, my electric bill was ninety dollars. That was almost twice as much as usual. I was shocked, so I looked at the numbers carefully. The bill showed that I used more energy in the evening.\n\nThen I remembered that it was very hot, and I used the air conditioner all night. I also left the TV on while I slept.\n\nThis month, I am going to try something different. I will use a fan instead of the air conditioner, and I will turn off the TV before bed. I also bought two cheap light bulbs that use less energy. I hope my next bill is smaller.",
+  "texto_pt": "No mês passado, minha conta de luz foi de noventa dólares. Foi quase o dobro do normal. Fiquei chocado e olhei os números com atenção. A conta mostrava que eu usava mais energia à noite.\n\nEntão me lembrei de que estava muito quente e de que usei o ar-condicionado a noite toda. Também deixei a TV ligada enquanto dormia.\n\nEste mês, vou tentar algo diferente. Vou usar um ventilador no lugar do ar-condicionado e desligar a TV antes de dormir. Também comprei duas lâmpadas baratas que gastam menos energia. Espero que a próxima conta seja menor.",
+  "palavras_chave": [
+   {
+    "en": "electric bill",
+    "pt": "conta de luz"
+   },
+   {
+    "en": "twice as much",
+    "pt": "o dobro"
+   },
+   {
+    "en": "shocked",
+    "pt": "chocado"
+   },
+   {
+    "en": "air conditioner",
+    "pt": "ar-condicionado"
+   },
+   {
+    "en": "light bulb",
+    "pt": "lâmpada"
+   },
+   {
+    "en": "instead of",
+    "pt": "em vez de"
+   }
+  ],
+  "num_palavras": 108
+ },
+ {
+  "id": "compras-a2-17",
+  "nivel": "A2",
+  "tema": "compras e dinheiro",
+  "situacao": "passe de ônibus",
+  "titulo": "A Monthly Bus Pass",
+  "texto_en": "Gina takes the bus to work every day. A single ticket costs two dollars, so she spends four dollars a day. In a month, that is about eighty-eight dollars.\n\nOne morning, the driver told her about a monthly pass. It costs seventy dollars, and you can ride as many times as you want. Gina did the math and saw that the pass was cheaper.\n\nShe went to the transit office after work and bought one. The woman at the desk gave her a plastic card. Now Gina just taps the card on the reader when she gets on. She saves eighteen dollars a month, and she can ride on weekends for free.",
+  "texto_pt": "A Gina pega o ônibus para o trabalho todos os dias. Uma passagem custa dois dólares, então ela gasta quatro dólares por dia. Em um mês, dá uns oitenta e oito dólares.\n\nUma manhã, o motorista falou do passe mensal. Custa setenta dólares, e dá para andar quantas vezes quiser. A Gina fez as contas e viu que o passe era mais barato.\n\nDepois do trabalho, ela foi ao posto de atendimento do transporte e comprou um. A mulher do balcão entregou um cartão de plástico. Agora a Gina só encosta o cartão no leitor quando entra. Ela economiza dezoito dólares por mês e ainda anda de graça nos fins de semana.",
+  "palavras_chave": [
+   {
+    "en": "single ticket",
+    "pt": "passagem avulsa"
+   },
+   {
+    "en": "monthly pass",
+    "pt": "passe mensal"
+   },
+   {
+    "en": "ride",
+    "pt": "andar (de ônibus), viajar"
+   },
+   {
+    "en": "cheaper",
+    "pt": "mais barato"
+   },
+   {
+    "en": "reader",
+    "pt": "leitor (de cartão)"
+   },
+   {
+    "en": "for free",
+    "pt": "de graça"
+   }
+  ],
+  "num_palavras": 112
+ },
+ {
+  "id": "compras-b1-01",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "revisão de gastos e novo orçamento",
+  "titulo": "Where Did My Money Go?",
+  "texto_en": "I have always thought I was good with money, but last month proved me wrong. My paycheck was twenty-eight hundred dollars, and by the twentieth, my account was almost empty. I decided to look at my spending line by line, and I was surprised. Rent and bills were normal. However, I had spent three hundred and sixty dollars on takeout and coffee. I had also paid for two streaming services that I almost never use.\n\nSo I made a new budget. I split my money into three parts: needs, savings, and fun. If I keep my needs under sixty percent, I can save at least five hundred dollars each month. I also set a limit for eating out. Although I enjoy it, I can cook at home most nights.\n\nI have already canceled one of the streaming services, and I am going to review the budget every Sunday. It is not a perfect system, but it is working so far.",
+  "texto_pt": "Eu sempre achei que era bom com dinheiro, mas o mês passado me provou o contrário. Meu salário foi de dois mil e oitocentos dólares, e no dia vinte minha conta já estava quase vazia. Resolvi olhar meus gastos linha por linha e me surpreendi. O aluguel e as contas estavam normais. Porém, eu tinha gastado trezentos e sessenta dólares com comida para viagem e café. Também estava pagando dois serviços de streaming que quase nunca uso.\n\nEntão fiz um orçamento novo. Dividi meu dinheiro em três partes: necessidades, economias e diversão. Se eu mantiver as necessidades abaixo de sessenta por cento, consigo guardar pelo menos quinhentos dólares por mês. Também coloquei um limite para comer fora. Embora eu goste, posso cozinhar em casa na maioria das noites.\n\nJá cancelei um dos serviços de streaming e vou revisar o orçamento todo domingo. Não é um sistema perfeito, mas até agora está funcionando.",
+  "palavras_chave": [
+   {
+    "en": "paycheck",
+    "pt": "salário, contracheque"
+   },
+   {
+    "en": "spending",
+    "pt": "gastos"
+   },
+   {
+    "en": "takeout",
+    "pt": "comida para viagem"
+   },
+   {
+    "en": "savings",
+    "pt": "economias, poupança"
+   },
+   {
+    "en": "limit",
+    "pt": "limite"
+   },
+   {
+    "en": "review",
+    "pt": "revisar"
+   }
+  ],
+  "num_palavras": 160
+ },
+ {
+  "id": "compras-b1-02",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "pagar em parcelas",
+  "titulo": "Paying in Installments",
+  "texto_en": "Mateo's laptop broke in the middle of his online course. He needed a new one right away, but he had only two hundred dollars saved. At the store, the salesperson showed him a good laptop for one thousand dollars. She explained that he could pay in installments, one hundred dollars a month for ten months, with no interest if he paid on time. Mateo was tempted, but he asked, \"What happens if I miss a payment?\" She said the store would add a fee and charge interest on the rest.\n\nHe thought about it for a while. If he bought a cheaper laptop, he would pay less, but it might not work well for his classes. In the end, he chose a model for seven hundred dollars. He paid two hundred right away and the rest in five monthly payments.\n\nHe also set a reminder on his phone for the day of each payment. \"It is not free money,\" he told his sister, \"but it is a plan I can handle.\"",
+  "texto_pt": "O notebook do Mateo quebrou no meio do curso online. Ele precisava de um novo imediatamente, mas só tinha duzentos dólares guardados. Na loja, a vendedora mostrou um notebook bom por mil dólares. Ela explicou que ele podia pagar em parcelas, cem dólares por mês durante dez meses, sem juros se pagasse em dia. O Mateo ficou tentado, mas perguntou: \"O que acontece se eu atrasar um pagamento?\" Ela disse que a loja acrescentaria uma multa e cobraria juros sobre o restante.\n\nEle pensou por um tempo. Se comprasse um notebook mais barato, pagaria menos, mas talvez ele não funcionasse bem nas aulas. No fim, escolheu um modelo de setecentos dólares. Pagou duzentos na hora e o resto em cinco parcelas mensais.\n\nEle também programou um lembrete no celular para o dia de cada pagamento. \"Não é dinheiro de graça\", disse à irmã, \"mas é um plano que eu consigo cumprir.\"",
+  "palavras_chave": [
+   {
+    "en": "installments",
+    "pt": "parcelas"
+   },
+   {
+    "en": "interest",
+    "pt": "juros"
+   },
+   {
+    "en": "on time",
+    "pt": "em dia, no prazo"
+   },
+   {
+    "en": "miss a payment",
+    "pt": "atrasar / deixar de fazer um pagamento"
+   },
+   {
+    "en": "tempted",
+    "pt": "tentado"
+   },
+   {
+    "en": "reminder",
+    "pt": "lembrete"
+   }
+  ],
+  "num_palavras": 171
+ },
+ {
+  "id": "compras-b1-03",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "garantia estendida",
+  "titulo": "Extended Warranty",
+  "texto_en": "Alex: Here is your receipt. Would you like to add an extended warranty for one hundred dollars?\n\nFatima: What does it cover?\n\nAlex: If the TV breaks in the next three years, we fix it or replace it for free. The normal warranty only covers the first year.\n\nFatima: Hmm. The TV costs five hundred dollars. A hundred more is a lot. How often do these TVs break?\n\nAlex: To be honest, not very often. Most problems happen in the first year, and those are already covered.\n\nFatima: I appreciate your honesty. I have never had a TV break in less than five years.\n\nAlex: Then you probably do not need it. If you change your mind, you can add it within thirty days.\n\nFatima: Good to know. I will skip it, but I will keep the receipt, just in case.\n\nAlex: Smart. Just remember: if you drop the TV, no warranty will help you.\n\nFatima: Ha! I will be careful. Thanks for being straight with me.",
+  "texto_pt": "Alex: Aqui está o seu recibo. A senhora gostaria de incluir uma garantia estendida por cem dólares?\n\nFatima: O que ela cobre?\n\nAlex: Se a TV quebrar nos próximos três anos, nós consertamos ou trocamos de graça. A garantia normal cobre só o primeiro ano.\n\nFatima: Hum. A TV custa quinhentos dólares. Mais cem é bastante. Com que frequência essas TVs quebram?\n\nAlex: Para ser sincero, não com muita frequência. A maioria dos problemas aparece no primeiro ano, e esses já estão cobertos.\n\nFatima: Agradeço a sua honestidade. Nunca tive uma TV que quebrasse em menos de cinco anos.\n\nAlex: Então provavelmente a senhora não precisa. Se mudar de ideia, pode incluir em até trinta dias.\n\nFatima: Bom saber. Vou dispensar, mas vou guardar o recibo, só por precaução.\n\nAlex: Boa ideia. Só lembre: se a senhora derrubar a TV, nenhuma garantia vai ajudar.\n\nFatima: Ha! Vou tomar cuidado. Obrigada por ser direto comigo.",
+  "palavras_chave": [
+   {
+    "en": "extended warranty",
+    "pt": "garantia estendida"
+   },
+   {
+    "en": "cover",
+    "pt": "cobrir"
+   },
+   {
+    "en": "replace",
+    "pt": "substituir, trocar"
+   },
+   {
+    "en": "to be honest",
+    "pt": "para ser sincero"
+   },
+   {
+    "en": "change your mind",
+    "pt": "mudar de ideia"
+   },
+   {
+    "en": "just in case",
+    "pt": "por precaução"
+   }
+  ],
+  "num_palavras": 167
+ },
+ {
+  "id": "compras-b1-04",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "reembolso de compra online",
+  "titulo": "A Lost Package",
+  "texto_en": "Two weeks ago, I ordered a pair of headphones from a website. The page said they would arrive in three days. Ten days later, nothing had come. I sent a message to the store, and I got an automatic answer: \"We will reply within five business days.\" I was annoyed, but I decided to wait.\n\nFinally, a person answered. She said the package had been lost, and she asked if I wanted a new pair or a refund. I chose the refund because I had already bought another pair at a local shop. She promised that the money would return to my card within a week.\n\nAlthough I was upset, the problem was solved quickly once I talked to a real person. Since then, I have taken a screenshot of every order, just in case. If this happens again, I will have proof, and I will ask for help sooner.",
+  "texto_pt": "Duas semanas atrás, pedi um par de fones de ouvido em um site. A página dizia que chegariam em três dias. Dez dias depois, nada tinha chegado. Mandei uma mensagem para a loja e recebi uma resposta automática: \"Responderemos em até cinco dias úteis.\" Fiquei irritado, mas resolvi esperar.\n\nPor fim, uma pessoa respondeu. Ela disse que o pacote tinha sido extraviado e perguntou se eu queria um par novo ou o reembolso. Escolhi o reembolso porque eu já tinha comprado outro par numa loja da região. Ela prometeu que o dinheiro voltaria para o meu cartão em até uma semana.\n\nEmbora eu estivesse chateado, o problema foi resolvido rápido assim que falei com uma pessoa de verdade. Desde então, tiro um print de todo pedido, só por precaução. Se isso acontecer de novo, terei uma prova e pedirei ajuda mais cedo.",
+  "palavras_chave": [
+   {
+    "en": "headphones",
+    "pt": "fones de ouvido"
+   },
+   {
+    "en": "business days",
+    "pt": "dias úteis"
+   },
+   {
+    "en": "annoyed",
+    "pt": "irritado"
+   },
+   {
+    "en": "refund",
+    "pt": "reembolso"
+   },
+   {
+    "en": "screenshot",
+    "pt": "captura de tela, print"
+   },
+   {
+    "en": "proof",
+    "pt": "prova, comprovante"
+   }
+  ],
+  "num_palavras": 150
+ },
+ {
+  "id": "compras-b1-05",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "aumento do aluguel",
+  "titulo": "Rent Increase",
+  "texto_en": "Subject: Rent increase\n\nDear Mr. Haddad,\n\nThank you for your letter about the rent. I understand that prices have gone up, but I was surprised by the size of the increase. It is a jump from nine hundred to eleven hundred dollars. I have lived in this apartment for three years. I have always paid on time and kept the apartment in very good condition.\n\nI would like to ask if we can find a middle ground. If you could raise the rent to one thousand dollars, I would be willing to sign a two-year lease. That way, you would not need to look for a new tenant, and I would have a stable price.\n\nBecause of my budget, I cannot afford the full increase. However, I really like the building, and I would prefer to stay, because moving would cost me both time and money. Could we talk about this next week? I am free on Tuesday after five.\n\nSincerely,\nIsabel Moreno",
+  "texto_pt": "Assunto: Aumento do aluguel\n\nPrezado Sr. Haddad,\n\nAgradeço a sua carta sobre o aluguel. Entendo que os preços subiram, mas fiquei surpresa com o tamanho do aumento. É um salto de novecentos para mil e cem dólares. Moro neste apartamento há três anos. Sempre paguei em dia e mantive o apartamento em ótimo estado.\n\nGostaria de perguntar se podemos chegar a um meio-termo. Se o senhor aceitasse reajustar o aluguel para mil dólares, eu toparia assinar um contrato de dois anos. Assim, o senhor não precisaria procurar um novo inquilino, e eu teria um preço estável.\n\nPor causa do meu orçamento, não consigo pagar o aumento inteiro. No entanto, gosto muito do prédio e preferiria continuar aqui, porque me mudar custaria tempo e dinheiro. Poderíamos conversar sobre isso na semana que vem? Estou livre na terça-feira depois das cinco.\n\nAtenciosamente,\nIsabel Moreno",
+  "palavras_chave": [
+   {
+    "en": "rent increase",
+    "pt": "aumento do aluguel"
+   },
+   {
+    "en": "middle ground",
+    "pt": "meio-termo"
+   },
+   {
+    "en": "lease",
+    "pt": "contrato de locação"
+   },
+   {
+    "en": "tenant",
+    "pt": "inquilino"
+   },
+   {
+    "en": "afford",
+    "pt": "ter condições de pagar"
+   },
+   {
+    "en": "sign",
+    "pt": "assinar"
+   }
+  ],
+  "num_palavras": 163
+ },
+ {
+  "id": "compras-b1-06",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "plano de celular",
+  "titulo": "Too Much for My Phone Plan",
+  "texto_en": "Agent: Thanks for calling. How can I help?\n\nChen: Hi. My phone bill has gone up twice this year, and I am paying sixty dollars a month. I think that is too much.\n\nAgent: I see. Let me check your plan. You have unlimited data, but your usage shows you only use three gigabytes a month.\n\nChen: Really? I mostly use Wi-Fi at home and at work.\n\nAgent: Then you are paying for something you do not need. We have a plan with ten gigabytes for thirty dollars a month.\n\nChen: That sounds much better. Is there a contract?\n\nAgent: No. You can cancel at any time. However, the change will start at the beginning of the next billing period.\n\nChen: That is fine, although I am a little annoyed that nobody told me before.\n\nAgent: I understand, and I am sorry. If you would like, I can add a one-time credit of ten dollars for the trouble.\n\nChen: Yes, please. Thank you so much.",
+  "texto_pt": "Atendente: Obrigado por ligar. Como posso ajudar?\n\nChen: Oi. Minha conta de celular subiu duas vezes este ano, e estou pagando sessenta dólares por mês. Acho que é demais.\n\nAtendente: Entendi. Deixe-me verificar o seu plano. O senhor tem dados ilimitados, mas o seu uso mostra que gasta só três gigabytes por mês.\n\nChen: Sério? Eu uso mais o Wi-Fi em casa e no trabalho.\n\nAtendente: Então o senhor está pagando por algo de que não precisa. Temos um plano com dez gigabytes por trinta dólares ao mês.\n\nChen: Parece bem melhor. Tem fidelidade?\n\nAtendente: Não. O senhor pode cancelar quando quiser. Porém, a mudança só começa no início do próximo ciclo de cobrança.\n\nChen: Tudo bem, embora eu esteja um pouco irritado por ninguém ter me avisado antes.\n\nAtendente: Entendo e sinto muito. Se o senhor quiser, posso incluir um crédito único de dez dólares pelo transtorno.\n\nChen: Quero, sim. Muito obrigado.",
+  "palavras_chave": [
+   {
+    "en": "phone bill",
+    "pt": "conta de celular"
+   },
+   {
+    "en": "unlimited",
+    "pt": "ilimitado"
+   },
+   {
+    "en": "contract",
+    "pt": "contrato, fidelidade"
+   },
+   {
+    "en": "billing period",
+    "pt": "ciclo de cobrança"
+   },
+   {
+    "en": "credit",
+    "pt": "crédito"
+   },
+   {
+    "en": "annoyed",
+    "pt": "irritado"
+   }
+  ],
+  "num_palavras": 165
+ },
+ {
+  "id": "compras-b1-07",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "presente de casamento",
+  "titulo": "A Wedding Gift",
+  "texto_en": "Aaliyah's coworker Jordan was getting married in June, and the whole office was invited. Aaliyah wanted to give a nice present, but she did not know what the couple needed. She checked their gift list online and saw many things, from towels to a coffee machine. Most of the items were too expensive for her.\n\nShe asked three other coworkers to join her. Together, the four of them split the cost of the coffee machine, which was two hundred dollars, so each person paid fifty. Aaliyah also wrote a card by hand. Although a card is a small thing, she believed it made the gift more personal. Jordan loves coffee, so the group felt sure it was a good choice, and everyone in the office signed the card.\n\nIf she had bought the gift alone, she would have chosen something much cheaper. At the wedding, the couple thanked the group and said they had always wanted that machine. Aaliyah was glad she had asked for help.",
+  "texto_pt": "O colega de trabalho da Aaliyah, Jordan, ia se casar em junho, e o escritório inteiro foi convidado. A Aaliyah queria dar um presente bonito, mas não sabia do que o casal precisava. Ela consultou a lista de presentes na internet e viu muita coisa, de toalhas a uma cafeteira. A maioria dos itens era cara demais para ela.\n\nEla chamou três outros colegas para se juntar a ela. Juntos, os quatro dividiram o custo da cafeteira, que saía por duzentos dólares, então cada um pagou cinquenta. A Aaliyah também escreveu um cartão à mão. Embora um cartão seja uma coisa pequena, ela achava que deixava o presente mais pessoal. O Jordan adora café, então o grupo tinha certeza de que era uma boa escolha, e todo mundo no escritório assinou o cartão.\n\nSe tivesse comprado o presente sozinha, teria escolhido algo bem mais barato. No casamento, o casal agradeceu ao grupo e disse que sempre quis aquela cafeteira. A Aaliyah ficou contente por ter pedido ajuda.",
+  "palavras_chave": [
+   {
+    "en": "coworker",
+    "pt": "colega de trabalho"
+   },
+   {
+    "en": "gift list",
+    "pt": "lista de presentes"
+   },
+   {
+    "en": "split the cost",
+    "pt": "dividir o custo"
+   },
+   {
+    "en": "by hand",
+    "pt": "à mão"
+   },
+   {
+    "en": "personal",
+    "pt": "pessoal"
+   },
+   {
+    "en": "alone",
+    "pt": "sozinho"
+   }
+  ],
+  "num_palavras": 166
+ },
+ {
+  "id": "compras-b1-08",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "promoção enganosa",
+  "titulo": "A Sale That Was Not a Sale",
+  "texto_en": "Last weekend, I saw a big sign: \"Everything 50% off.\" I had been looking for a winter coat, so I walked into the store right away. The coat I liked had a tag that said, \"Was two hundred dollars, now one hundred.\" It seemed like a great deal.\n\nThen I remembered that I had seen the same coat in the window for one hundred and twenty dollars only a month earlier. I asked a worker about it. She admitted that the price had been raised a few days before the sale started. She also said that this happens often during big sales, and she seemed a little embarrassed.\n\nI did not buy the coat. Instead, I went to another store, and it had a similar coat for one hundred and ten dollars, with a free scarf. Now I never trust a sale before I compare prices. A big discount is only a good deal if the original price was real.",
+  "texto_pt": "No fim de semana passado, vi um cartaz enorme: \"Tudo com 50% de desconto.\" Eu estava procurando um casaco de inverno, então entrei na loja na hora. O casaco de que gostei tinha uma etiqueta dizendo: \"De duzentos dólares por cem.\" Parecia uma ótima oferta.\n\nAí me lembrei de que tinha visto o mesmo casaco na vitrine por cento e vinte dólares apenas um mês antes. Perguntei a uma funcionária sobre isso. Ela admitiu que o preço tinha sido aumentado alguns dias antes de a promoção começar. Disse também que isso acontece com frequência em liquidações grandes, e parecia um pouco constrangida.\n\nNão comprei o casaco. Em vez disso, fui a outra loja, e lá havia um casaco parecido por cento e dez dólares, com um cachecol de brinde. Agora eu nunca confio em promoção antes de comparar os preços. Um desconto grande só é bom negócio se o preço original era verdadeiro.",
+  "palavras_chave": [
+   {
+    "en": "deal",
+    "pt": "negócio, oferta"
+   },
+   {
+    "en": "tag",
+    "pt": "etiqueta"
+   },
+   {
+    "en": "admit",
+    "pt": "admitir"
+   },
+   {
+    "en": "raise the price",
+    "pt": "aumentar o preço"
+   },
+   {
+    "en": "discount",
+    "pt": "desconto"
+   },
+   {
+    "en": "compare",
+    "pt": "comparar"
+   }
+  ],
+  "num_palavras": 160
+ },
+ {
+  "id": "compras-b1-09",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "devolução sem recibo",
+  "titulo": "Returning a Gift",
+  "texto_en": "Tunde: Hi. I would like to return this sweater, please. It was a gift, and it does not fit.\n\nClerk: Do you have the receipt?\n\nTunde: No. My aunt bought it, and she did not give me the receipt.\n\nClerk: I am sorry, but without a receipt, I cannot give you a refund. If you had a gift receipt, it would be easy.\n\nTunde: I understand. Is there anything else I can do?\n\nClerk: I can look up the purchase if she paid by card. Do you know her name?\n\nTunde: Yes. Her name is Grace Bello. She lives nearby.\n\nClerk: Let me check. Found it. The sweater was bought on the twelfth for forty-five dollars. I cannot give you cash, but I can give you store credit for the same amount.\n\nTunde: That works. I have been wanting a new jacket anyway.\n\nClerk: Great. Let me print the credit slip for you.",
+  "texto_pt": "Tunde: Oi. Eu gostaria de devolver este suéter, por favor. Foi um presente, e não serviu.\n\nAtendente: O senhor está com o recibo?\n\nTunde: Não. Minha tia comprou, e ela não me deu o recibo.\n\nAtendente: Sinto muito, mas sem recibo não posso fazer o reembolso. Se o senhor tivesse um recibo de presente, seria fácil.\n\nTunde: Entendo. Tem mais alguma coisa que eu possa fazer?\n\nAtendente: Posso procurar a compra, se ela pagou com cartão. O senhor sabe o nome dela?\n\nTunde: Sei. Ela se chama Grace Bello. Mora aqui perto.\n\nAtendente: Deixe-me ver. Achei. O suéter foi comprado no dia doze por quarenta e cinco dólares. Não posso devolver em dinheiro, mas posso dar um crédito na loja no mesmo valor.\n\nTunde: Serve. Eu estava querendo uma jaqueta nova mesmo.\n\nAtendente: Ótimo. Vou imprimir o comprovante do crédito para o senhor.",
+  "palavras_chave": [
+   {
+    "en": "return",
+    "pt": "devolver"
+   },
+   {
+    "en": "refund",
+    "pt": "reembolso"
+   },
+   {
+    "en": "gift receipt",
+    "pt": "recibo de presente (sem o preço)"
+   },
+   {
+    "en": "look up",
+    "pt": "procurar, consultar"
+   },
+   {
+    "en": "store credit",
+    "pt": "crédito na loja"
+   },
+   {
+    "en": "anyway",
+    "pt": "de qualquer forma"
+   }
+  ],
+  "num_palavras": 153
+ },
+ {
+  "id": "compras-b1-10",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "dividir despesas com colegas de apartamento",
+  "titulo": "A Better System",
+  "texto_en": "Hi everyone,\n\nI have been looking at our bills, and I think we need a better system. Right now, whoever has time pays the bills, and then we forget to pay each other back. Last month, Sam paid the electric bill and the internet, and nobody gave him the money for two weeks.\n\nHere is my idea. The rent is easy: we each pay four hundred dollars. For the bills, we can use a shared app that tracks who paid what. At the end of the month, it tells us who owes money. Because the internet and electricity are about the same every month, we can also set a fixed amount of fifty dollars each.\n\nIf we do this, nobody will pay more than their share, and we will not argue about it. Although it takes a few minutes to set up, it will save us trouble later. Can we talk about it on Sunday night?\n\nThanks,\nAmira",
+  "texto_pt": "Oi, pessoal,\n\nEstive olhando as nossas contas e acho que precisamos de um sistema melhor. Do jeito que está, quem tem tempo paga as contas, e depois a gente esquece de reembolsar um ao outro. No mês passado, o Sam pagou a conta de luz e a internet, e ninguém devolveu o dinheiro a ele por duas semanas.\n\nEsta é a minha ideia. O aluguel é fácil: cada um paga quatrocentos dólares. Para as contas, podemos usar um aplicativo compartilhado que registra quem pagou o quê. No fim do mês, ele mostra quem deve dinheiro. Como a internet e a luz ficam mais ou menos iguais todo mês, também podemos definir um valor fixo de cinquenta dólares para cada um.\n\nSe fizermos isso, ninguém vai pagar mais do que a sua parte, e não vamos brigar por isso. Embora leve alguns minutos para configurar, vai nos poupar problemas depois. Podemos conversar sobre isso no domingo à noite?\n\nObrigada,\nAmira",
+  "palavras_chave": [
+   {
+    "en": "pay back",
+    "pt": "devolver (dinheiro), reembolsar"
+   },
+   {
+    "en": "shared",
+    "pt": "compartilhado"
+   },
+   {
+    "en": "owe",
+    "pt": "dever (dinheiro)"
+   },
+   {
+    "en": "fixed amount",
+    "pt": "valor fixo"
+   },
+   {
+    "en": "share",
+    "pt": "parte, cota"
+   },
+   {
+    "en": "argue",
+    "pt": "discutir, brigar"
+   }
+  ],
+  "num_palavras": 158
+ },
+ {
+  "id": "compras-b1-11",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "cobrança duplicada no cartão",
+  "titulo": "Charged Twice",
+  "texto_en": "Daichi: Hello. I think I have been charged twice for the same purchase.\n\nBanker: I can help with that. Can you tell me the date and the amount?\n\nDaichi: Last Thursday, at a hardware store. The amount was sixty-four dollars, and it appears two times on my statement.\n\nBanker: Let me check. I see both charges. One of them is still pending, and the other has already been posted.\n\nDaichi: What does that mean? Do I lose my money?\n\nBanker: Not necessarily. Sometimes a pending charge disappears after a few days. If it does not, we can open a dispute.\n\nDaichi: Should I wait, or should I dispute it now?\n\nBanker: I would wait three more days. If it is still there, call me, and I will open the dispute right away. You would get a temporary credit while we investigate.\n\nDaichi: That is a relief. Thank you for explaining.",
+  "texto_pt": "Daichi: Olá. Acho que fui cobrado duas vezes pela mesma compra.\n\nAtendente: Posso ajudar com isso. O senhor pode me dizer a data e o valor?\n\nDaichi: Quinta-feira passada, numa loja de ferragens. O valor foi sessenta e quatro dólares, e aparece duas vezes na minha fatura.\n\nAtendente: Vou conferir. Estou vendo as duas cobranças. Uma delas ainda está pendente, e a outra já foi lançada.\n\nDaichi: O que isso quer dizer? Eu perco o meu dinheiro?\n\nAtendente: Não necessariamente. Às vezes uma cobrança pendente some depois de alguns dias. Se não sumir, podemos abrir uma contestação.\n\nDaichi: Devo esperar ou contestar agora?\n\nAtendente: Eu esperaria mais três dias. Se ela ainda estiver lá, ligue para mim, e abrirei a contestação na hora. O senhor receberia um crédito provisório enquanto investigamos.\n\nDaichi: Que alívio. Obrigado pela explicação.",
+  "palavras_chave": [
+   {
+    "en": "charged twice",
+    "pt": "cobrado duas vezes"
+   },
+   {
+    "en": "statement",
+    "pt": "extrato, fatura"
+   },
+   {
+    "en": "pending",
+    "pt": "pendente"
+   },
+   {
+    "en": "dispute",
+    "pt": "contestação"
+   },
+   {
+    "en": "hardware store",
+    "pt": "loja de ferragens"
+   },
+   {
+    "en": "relief",
+    "pt": "alívio"
+   }
+  ],
+  "num_palavras": 150
+ },
+ {
+  "id": "compras-b1-12",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "fundo de emergência",
+  "titulo": "My First Emergency Fund",
+  "texto_en": "Two years ago, my car broke down on the highway. The repair cost eight hundred dollars, and I did not have it. I had to put it on a credit card, and it took me almost a year to pay it off. I promised myself that it would never happen again.\n\nSince then, I have been building an emergency fund. I started small, with just twenty-five dollars from every paycheck. It did not feel like much, but I moved it into a separate account so that I would not spend it. After six months, I had more than three hundred dollars. Now I have saved fifteen hundred.\n\nIf something goes wrong tomorrow, I will not panic. Of course, an emergency fund does not make problems disappear. However, it gives me time to think instead of just reacting. My goal is to have three months of expenses saved, and I think I will get there by next year.",
+  "texto_pt": "Dois anos atrás, meu carro quebrou na estrada. O conserto custou oitocentos dólares, e eu não tinha esse dinheiro. Precisei pôr no cartão de crédito e levei quase um ano para quitar. Prometi a mim mesmo que isso nunca mais aconteceria.\n\nDesde então, venho montando uma reserva de emergência. Comecei pequeno, com apenas vinte e cinco dólares de cada salário. Não parecia muita coisa, mas coloquei numa conta separada para não gastar. Depois de seis meses, eu tinha mais de trezentos dólares. Hoje tenho mil e quinhentos guardados.\n\nSe algo der errado amanhã, não vou entrar em pânico. Claro, uma reserva de emergência não faz os problemas sumirem. Porém, ela me dá tempo para pensar em vez de apenas reagir. Minha meta é ter três meses de despesas guardados, e acho que chego lá no ano que vem.",
+  "palavras_chave": [
+   {
+    "en": "break down",
+    "pt": "quebrar (veículo), pifar"
+   },
+   {
+    "en": "pay off",
+    "pt": "quitar"
+   },
+   {
+    "en": "emergency fund",
+    "pt": "reserva de emergência"
+   },
+   {
+    "en": "paycheck",
+    "pt": "salário, contracheque"
+   },
+   {
+    "en": "panic",
+    "pt": "entrar em pânico"
+   },
+   {
+    "en": "expenses",
+    "pt": "despesas"
+   }
+  ],
+  "num_palavras": 157
+ },
+ {
+  "id": "compras-b1-13",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "comprar móvel usado",
+  "titulo": "A Used Desk",
+  "texto_en": "Rafael saw an ad for a used desk on a neighborhood board. The price was one hundred and fifty dollars, which seemed fair, but he was on a tight budget. He sent a message to the seller, and they agreed to meet on Saturday.\n\nWhen he arrived, he noticed a scratch on one side and a loose drawer. \"The desk is in good shape,\" he said politely, \"although there are some problems. Would you take one hundred and ten?\" The seller, an older man named Mr. Novak, seemed unsure. \"I have had other offers,\" he said.\n\nRafael replied, \"I understand. If I paid today and picked it up myself, would one hundred and twenty work?\" Mr. Novak thought for a moment and said yes.\n\nThe two of them carried the desk to the truck Rafael had borrowed from a friend. On the way home, Rafael was proud of the deal. That evening, he fixed the drawer himself, and the scratch hardly showed under a lamp.",
+  "texto_pt": "O Rafael viu um anúncio de uma escrivaninha usada num mural do bairro. O preço era cento e cinquenta dólares, o que parecia justo, mas ele estava com o orçamento apertado. Mandou uma mensagem ao vendedor, e combinaram de se encontrar no sábado.\n\nQuando chegou, ele notou um arranhão num dos lados e uma gaveta solta. \"A escrivaninha está em bom estado\", disse educadamente, \"embora tenha alguns problemas. O senhor aceitaria cento e dez?\" O vendedor, um senhor chamado Sr. Novak, pareceu em dúvida. \"Já tive outras ofertas\", disse.\n\nO Rafael respondeu: \"Entendo. Se eu pagasse hoje e viesse buscar sozinho, cento e vinte serviria?\" O Sr. Novak pensou um instante e disse que sim.\n\nOs dois carregaram a escrivaninha até a caminhonete que o Rafael tinha pegado emprestada de um amigo. No caminho de casa, o Rafael estava orgulhoso do negócio. Naquela noite, ele mesmo consertou a gaveta, e o arranhão mal aparecia sob uma luminária.",
+  "palavras_chave": [
+   {
+    "en": "tight budget",
+    "pt": "orçamento apertado"
+   },
+   {
+    "en": "scratch",
+    "pt": "arranhão"
+   },
+   {
+    "en": "loose",
+    "pt": "solto"
+   },
+   {
+    "en": "offer",
+    "pt": "oferta, proposta"
+   },
+   {
+    "en": "borrow",
+    "pt": "pegar emprestado"
+   },
+   {
+    "en": "deal",
+    "pt": "negócio, acordo"
+   }
+  ],
+  "num_palavras": 165
+ },
+ {
+  "id": "compras-b1-14",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "assinatura que renova sozinha",
+  "titulo": "The Free Trial I Forgot",
+  "texto_en": "Last week, I looked at my bank statement and noticed a charge of twelve dollars for a language app. I had signed up for a free trial eight months earlier and had completely forgotten about it. That means I had paid almost a hundred dollars for something I never used.\n\nI opened the app and looked for a way to cancel. It took me five minutes just to find the right menu, and then the app asked me, \"Are you sure you want to leave? You will lose your progress.\" I clicked yes, but it asked again, and again.\n\nAlthough I was annoyed, I managed to cancel. Then I wrote to customer service to ask for a refund for at least a few months. They said they could return the last two payments, twenty-four dollars. It was better than nothing.\n\nNow I use a simple rule. Whenever I start a free trial, I set a reminder on my phone for the day before it ends. If I forget the reminder, I can at least check my statement every month.",
+  "texto_pt": "Semana passada, olhei o extrato do meu banco e notei uma cobrança de doze dólares de um aplicativo de idiomas. Eu tinha me inscrito num teste grátis oito meses antes e me esqueci completamente dele. Isso significa que paguei quase cem dólares por algo que nunca usei.\n\nAbri o aplicativo e procurei um jeito de cancelar. Levei cinco minutos só para achar o menu certo, e aí o aplicativo perguntou: \"Tem certeza de que quer sair? Você vai perder o seu progresso.\" Cliquei em sim, mas ele perguntou de novo, e de novo.\n\nEmbora estivesse irritado, consegui cancelar. Depois escrevi para o atendimento ao cliente para pedir o reembolso de pelo menos alguns meses. Disseram que podiam devolver os dois últimos pagamentos, vinte e quatro dólares. Era melhor que nada.\n\nAgora uso uma regra simples. Sempre que começo um teste grátis, programo um lembrete no celular para o dia anterior ao fim. Se eu esquecer o lembrete, pelo menos posso conferir o extrato todo mês.",
+  "palavras_chave": [
+   {
+    "en": "free trial",
+    "pt": "teste grátis"
+   },
+   {
+    "en": "sign up",
+    "pt": "se inscrever"
+   },
+   {
+    "en": "cancel",
+    "pt": "cancelar"
+   },
+   {
+    "en": "customer service",
+    "pt": "atendimento ao cliente"
+   },
+   {
+    "en": "better than nothing",
+    "pt": "melhor que nada"
+   },
+   {
+    "en": "reminder",
+    "pt": "lembrete"
+   }
+  ],
+  "num_palavras": 179
+ },
+ {
+  "id": "compras-b1-15",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "compra por impulso",
+  "titulo": "The Impulse Buy",
+  "texto_en": "Yesterday, I went to the mall to buy socks. That was the only thing on my list. I walked past a store with a sign that said, \"Last Day: Everything Must Go.\" Inside, there was a beautiful leather bag for eighty dollars. I did not need a new bag, but I loved the color, and I thought, \"It will probably be gone tomorrow.\"\n\nI carried it around for twenty minutes. Then I started thinking. I already own two bags that are in good condition. If I bought this one, I would be eighty dollars poorer and would still feel the same next month. So I put the bag back and left the store. I felt proud, and I finally bought my socks.\n\nA friend of mine uses a thirty-day rule: if she wants something that is not a basic need, she waits a month. If she still wants it then, she buys it. I have decided to try that. It sounds simple, but it is surprisingly hard.",
+  "texto_pt": "Ontem fui ao shopping comprar meias. Era a única coisa na minha lista. Passei por uma loja com um cartaz que dizia: \"Último dia: queima total.\" Lá dentro havia uma linda bolsa de couro por oitenta dólares. Eu não precisava de uma bolsa nova, mas adorei a cor e pensei: \"Amanhã ela provavelmente já terá sumido.\"\n\nAndei com ela na mão por vinte minutos. Aí comecei a pensar. Eu já tenho duas bolsas em bom estado. Se comprasse esta, ficaria oitenta dólares mais pobre e continuaria me sentindo igual no mês seguinte. Então coloquei a bolsa de volta e saí da loja. Senti orgulho e, enfim, comprei minhas meias.\n\nUma amiga minha usa a regra dos trinta dias: se ela quer algo que não é uma necessidade básica, espera um mês. Se ainda quiser depois disso, compra. Resolvi tentar. Parece simples, mas é surpreendentemente difícil.",
+  "palavras_chave": [
+   {
+    "en": "socks",
+    "pt": "meias"
+   },
+   {
+    "en": "leather",
+    "pt": "couro"
+   },
+   {
+    "en": "in good condition",
+    "pt": "em bom estado"
+   },
+   {
+    "en": "poorer",
+    "pt": "mais pobre"
+   },
+   {
+    "en": "basic need",
+    "pt": "necessidade básica"
+   },
+   {
+    "en": "surprisingly",
+    "pt": "surpreendentemente"
+   }
+  ],
+  "num_palavras": 167
+ },
+ {
+  "id": "compras-b1-16",
+  "nivel": "B1",
+  "tema": "compras e dinheiro",
+  "situacao": "vaquinha do escritório",
+  "titulo": "A Gift for Mr. Dawson",
+  "texto_en": "Hello team,\n\nAs you know, Mr. Dawson is retiring at the end of the month after twenty-six years in our department. A few of us would like to get him a farewell gift, and I volunteered to collect the money.\n\nHere is the plan. We are thinking of buying a good fishing set, because he talks about fishing all the time. It costs about two hundred dollars. If each of the twenty people in our office gives ten dollars, we will have enough, and anything extra will go toward a cake for his party. Of course, nobody has to give exactly ten. If you can give less, that is completely fine, and if you can give more, thank you!\n\nThere is an envelope on my desk. Please put your contribution there by Friday. I will also pass around a card so everybody can sign it. Although it is a small gesture, I think it will mean a lot to him. Let me know if you have any questions.\n\nAlice",
+  "texto_pt": "Olá, equipe,\n\nComo vocês sabem, o Sr. Dawson vai se aposentar no fim do mês, depois de vinte e seis anos no nosso departamento. Alguns de nós gostariam de dar a ele um presente de despedida, e eu me ofereci para recolher o dinheiro.\n\nEste é o plano. Estamos pensando em comprar um bom kit de pesca, porque ele fala de pescaria o tempo todo. Custa cerca de duzentos dólares. Se cada uma das vinte pessoas do nosso escritório contribuir com dez dólares, teremos o suficiente, e o que sobrar vai para um bolo da festa dele. Claro, ninguém precisa dar exatamente dez. Se você puder dar menos, tudo bem, e se puder dar mais, obrigada!\n\nHá um envelope na minha mesa. Por favor, deixem a contribuição lá até sexta-feira. Também vou passar um cartão para todos assinarem. Embora seja um gesto pequeno, acho que vai significar muito para ele. Me avisem se tiverem alguma dúvida.\n\nAlice",
+  "palavras_chave": [
+   {
+    "en": "retire",
+    "pt": "se aposentar"
+   },
+   {
+    "en": "farewell gift",
+    "pt": "presente de despedida"
+   },
+   {
+    "en": "volunteer",
+    "pt": "se oferecer, ser voluntário"
+   },
+   {
+    "en": "collect money",
+    "pt": "recolher dinheiro"
+   },
+   {
+    "en": "contribution",
+    "pt": "contribuição"
+   },
+   {
+    "en": "gesture",
+    "pt": "gesto"
+   }
+  ],
+  "num_palavras": 169
+ }
+]

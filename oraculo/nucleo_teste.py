@@ -15,6 +15,7 @@
  G. Resposta digitada ({{type:Campo}} e {{type:cloze:Campo}}), comparada pelo Anki.
  H. Editar a nota de um cartão, com o desfazer do Anki.
  I. Busca com a sintaxe do Anki e as linhas do navegador do Anki.
+ J. Áudio da voz no cartão: mídia gravada, [sound:] no campo, troca e desfazer.
 
 Uso: python nucleo_teste.py DIR_SAIDA
 """
@@ -333,6 +334,80 @@ def teste_busca(saida: Path) -> None:
     n.fechar()
 
 
+def teste_audio(saida: Path) -> None:
+    """tts_tipos, tts_candidatos, midia_adicionar e tts_anexar (a voz do Google, sem o Google)."""
+    import base64
+    col = nova_copia(saida / "audio")
+    n = Repl(saida / "audio-dados")
+    n(m="abrir", caminho=str(col))
+    tipos = n(m="tts_tipos")["tipos"]
+    t = tipos[0]
+    conferir("J. tipos de nota com campos e contagem", t["notas"] > 0 and len(t["campos"]) >= 2,
+             f"{t['nome']}: {t['campos']}, {t['notas']} notas")
+    antes = n(m="tts_candidatos", tipo=t["id"], campo=0, busca="")["notas"]
+    alvo = antes[0]
+    dados = base64.b64encode(b"\xff\xfb\x90\xc0" + bytes(413)).decode()
+    nome = n(m="midia_adicionar", nome="ritfer-tts-teste.mp3", dados=dados)["nome"]
+    arquivo = Path(str(col).replace(".anki2", ".media")) / nome
+    conferir("J. o arquivo entra na pasta de mídia", arquivo.exists() and arquivo.stat().st_size == 417, str(arquivo.name))
+    ruim = n(m="midia_adicionar", nome="../fora.mp3", dados=dados)
+    conferir("J. nome com caminho é recusado", "erro" in ruim, str(ruim.get("erro")))
+    a = n(m="tts_anexar", note_id=alvo["note_id"], campo=0, som=nome)
+    lida = n(m="tts_candidatos", tipo=t["id"], campo=0, busca=f"nid:{alvo['note_id']}")["notas"][0]
+    conferir("J. o campo ganha [sound:] no fim e o resto fica igual",
+             a.get("mudou") is True and lida["valor"] == alvo["valor"].rstrip() + f" [sound:{nome}]", lida["valor"][-60:])
+    de_novo = n(m="tts_anexar", note_id=alvo["note_id"], campo=0, som=nome)
+    conferir("J. anexar o mesmo som de novo não muda nada", de_novo.get("mudou") is False)
+    n(m="tts_anexar", note_id=alvo["note_id"], campo=0, som="outro.mp3", trocar=True)
+    trocado = n(m="tts_candidatos", tipo=t["id"], campo=0, busca=f"nid:{alvo['note_id']}")["notas"][0]["valor"]
+    conferir("J. trocar tira o som antigo e põe o novo",
+             trocado.endswith("[sound:outro.mp3]") and f"[sound:{nome}]" not in trocado, trocado[-60:])
+    n(m="desfazer")
+    n(m="desfazer")
+    volta = n(m="tts_candidatos", tipo=t["id"], campo=0, busca=f"nid:{alvo['note_id']}")["notas"][0]["valor"]
+    conferir("J. o desfazer do Anki volta o campo como era", volta == alvo["valor"], volta[-60:])
+    n.fechar()
+
+
+def teste_idioma(saida: Path) -> None:
+    """notas_estudo, nota_criar (básico e digitar), marcas, fila_escuta, bandeira e relatorios."""
+    col = nova_copia(saida / "idioma")
+    n = Repl(saida / "idioma-dados")
+    n(m="abrir", caminho=str(col))
+    ne = n(m="notas_estudo")
+    com_cartoes = [x for x in ne["notas"] if x["cartoes"]]
+    conferir("K. notas_estudo traz campos e cartões", len(com_cartoes) > 0 and "ivl" in com_cartoes[0]["cartoes"][0],
+             f"{len(ne['notas'])} notas")
+    criada = n(m="nota_criar", baralho="Ritfer teste::Fábrica", frente="I missed the <b>train</b>.", verso="Perdi o <b>trem</b>.",
+               etiquetas=["ritfer-fabrica", "tatoeba::72340"])
+    achada = n(m="buscar", busca="tag:ritfer-fabrica")
+    conferir("K. nota_criar cria a nota no baralho novo, com etiquetas", "note_id" in criada and achada.get("total") == 1,
+             str(achada.get("itens", [{}])[0].get("baralho")))
+    dig = n(m="nota_criar", baralho="Ritfer teste::Produção", frente="Eu construí. I ___. <i>(build)</i><!--aceitas: built-->",
+            verso="built", tipo="digitar")
+    fila_dig = n(m="buscar", busca=f"nid:{dig.get('note_id')}")
+    conferir("K. nota_criar com tipo digitar usa um tipo com {{type:}}", "note_id" in dig and fila_dig.get("total") == 1)
+    n(m="marcas_gravar", aparelho="teste-01", linhas=[{"t": "ja_sei", "lema": "candle", "em": 1}])
+    n(m="marcas_gravar", aparelho="teste-02", linhas=[{"t": "semente", "faixa": 1000, "em": 2}])
+    marcas = n(m="marcas_ler")["linhas"]
+    arq = Path(str(col).replace(".anki2", ".media")) / "_ritfer-teste-01.jsonl"
+    conferir("K. marcas de dois aparelhos são lidas juntas, com o aparelho", len(marcas) == 2 and arq.exists()
+             and {m["aparelho"] for m in marcas} == {"teste-01", "teste-02"}, str([m["aparelho"] for m in marcas]))
+    ruim = n(m="marcas_gravar", aparelho="../x", linhas=[])
+    conferir("K. aparelho com caminho é recusado", "erro" in ruim, str(ruim.get("erro")))
+    esc = n(m="fila_escuta", modo="revisados", limite=5)["cartoes"]
+    conferir("K. fila_escuta traz cartões renderizados", all("frente" in c and "verso" in c for c in esc), f"{len(esc)} cartões")
+    if esc:
+        n(m="bandeira", card_ids=[esc[0]["id"]], bandeira=1)
+        flag = n(m="buscar", busca=f"cid:{esc[0]['id']} flag:1")
+        conferir("K. bandeira põe a bandeira vermelha", flag.get("total") == 1)
+    rel = n(m="relatorios")
+    conferir("K. relatorios traz retenção, carga e cartões-problema",
+             all(k in rel for k in ("retencao", "carga", "problemas", "por_hora", "maduros")) and len(rel["retencao"]) == 4,
+             f"{rel.get('total_revisoes')} revisões")
+    n.fechar()
+
+
 def main() -> None:
     saida = Path(sys.argv[1])
     recusar_perfil_real(saida)
@@ -348,6 +423,8 @@ def main() -> None:
     teste_digitar(saida)
     teste_edicao(saida)
     teste_busca(saida)
+    teste_audio(saida)
+    teste_idioma(saida)
     print(f"\n{sum(resultados)} de {len(resultados)} conferências passaram")
     if not all(resultados):
         sys.exit(1)

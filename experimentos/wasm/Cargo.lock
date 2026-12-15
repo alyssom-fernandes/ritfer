@@ -2381,6 +2381,7 @@ dependencies = [
  "anki_proto",
  "anki_proto_gen",
  "anyhow",
+ "base64",
  "prost",
  "prost-reflect",
  "serde_json",

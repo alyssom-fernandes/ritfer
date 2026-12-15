@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "casa-a1-01",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "rotina da manhã",
+    "titulo": "A Quiet Morning",
+    "texto_en": "Lena wakes up at six. She washes her face and brushes her teeth. Then she goes to the kitchen and makes coffee. Her son, Omar, is still in bed.\n\n\"Omar, get up!\" she says. \"It's time for school.\"\n\nOmar comes to the table with sleepy eyes. He eats bread and drinks milk. Lena puts a sandwich in his bag. At seven thirty, they put on their coats and leave the house. The bus stop is near, so they walk.",
+    "texto_pt": "Lena acorda às seis. Ela lava o rosto e escova os dentes. Depois vai para a cozinha e faz café. O filho dela, Omar, ainda está na cama.\n\n— Omar, levanta! — diz ela. — Está na hora da escola.\n\nOmar chega à mesa com cara de sono. Ele come pão e bebe leite. Lena coloca um sanduíche na mochila dele. Às sete e meia, eles vestem os casacos e saem de casa. O ponto de ônibus é perto, então eles vão a pé.",
+    "palavras_chave": [
+      {
+        "en": "wake up",
+        "pt": "acordar"
+      },
+      {
+        "en": "get up",
+        "pt": "levantar da cama"
+      },
+      {
+        "en": "sleepy",
+        "pt": "com sono"
+      },
+      {
+        "en": "bus stop",
+        "pt": "ponto de ônibus"
+      },
+      {
+        "en": "put on",
+        "pt": "vestir"
+      }
+    ],
+    "num_palavras": 79
+  },
+  {
+    "id": "casa-a1-02",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "rotina da noite",
+    "titulo": "Night Time",
+    "texto_en": "I come home at six. I cook dinner for my two sisters and me. After dinner, we wash the dishes. Then my sisters do their homework at the table.\n\nAt eight, I take a shower. I put on my pajamas and read a book in bed. My room is small, but it is warm. At nine thirty, I turn off the light. I close my eyes and say, \"Good night, house.\"",
+    "texto_pt": "Eu chego em casa às seis. Faço o jantar para mim e minhas duas irmãs. Depois do jantar, lavamos a louça. Aí minhas irmãs fazem a lição de casa na mesa.\n\nÀs oito, eu tomo banho. Visto o pijama e leio um livro na cama. Meu quarto é pequeno, mas é aconchegante. Às nove e meia, apago a luz. Fecho os olhos e digo: \"Boa noite, casa.\"",
+    "palavras_chave": [
+      {
+        "en": "wash the dishes",
+        "pt": "lavar a louça"
+      },
+      {
+        "en": "homework",
+        "pt": "lição de casa"
+      },
+      {
+        "en": "take a shower",
+        "pt": "tomar banho"
+      },
+      {
+        "en": "pajamas",
+        "pt": "pijama"
+      },
+      {
+        "en": "turn off the light",
+        "pt": "apagar a luz"
+      }
+    ],
+    "num_palavras": 71
+  },
+  {
+    "id": "casa-a1-03",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "cozinhar",
+    "titulo": "Eggs for Lunch",
+    "texto_en": "Diego is hungry. It is noon, and he wants eggs for lunch. He takes three eggs from the fridge. He puts a pan on the stove and adds a little oil.\n\nNow the pan is hot. Diego breaks the eggs and puts them in the pan. He adds salt. The eggs smell good!\n\nHis sister comes into the kitchen. \"Can I have one?\" she asks.\n\n\"Yes, you can,\" says Diego. \"There is bread on the table.\"",
+    "texto_pt": "Diego está com fome. É meio-dia, e ele quer ovos no almoço. Ele pega três ovos na geladeira. Coloca uma frigideira no fogão e põe um pouco de óleo.\n\nAgora a frigideira está quente. Diego quebra os ovos e coloca na frigideira. Ele põe sal. Os ovos estão com um cheiro bom!\n\nA irmã dele entra na cozinha.\n— Posso pegar um? — pergunta ela.\n— Pode — diz Diego. — Tem pão na mesa.",
+    "palavras_chave": [
+      {
+        "en": "fridge",
+        "pt": "geladeira"
+      },
+      {
+        "en": "pan",
+        "pt": "frigideira"
+      },
+      {
+        "en": "stove",
+        "pt": "fogão"
+      },
+      {
+        "en": "add",
+        "pt": "acrescentar, pôr"
+      },
+      {
+        "en": "smell good",
+        "pt": "ter um cheiro bom"
+      }
+    ],
+    "num_palavras": 76
+  },
+  {
+    "id": "casa-a1-04",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "fazer compras para a casa",
+    "titulo": "At the Store",
+    "texto_en": "Mina and her father are at the store. They need things for the house. Mina has a list.\n\n\"We need milk, rice, and soap,\" she says.\n\nHer father pushes the cart. They find the milk first. Then they find the rice. The soap is on a high shelf, so her father gets it.\n\n\"What about fruit?\" he asks.\n\n\"Let's buy apples,\" says Mina. \"They are cheap today.\"\n\nThey pay and walk to the car with four bags.",
+    "texto_pt": "Mina e o pai dela estão na loja. Eles precisam de coisas para a casa. Mina tem uma lista.\n\n— Precisamos de leite, arroz e sabonete — diz ela.\n\nO pai empurra o carrinho. Eles encontram o leite primeiro. Depois encontram o arroz. O sabonete está numa prateleira alta, então o pai pega.\n\n— E frutas? — pergunta ele.\n— Vamos comprar maçãs — diz Mina. — Estão baratas hoje.\n\nEles pagam e vão até o carro com quatro sacolas.",
+    "palavras_chave": [
+      {
+        "en": "list",
+        "pt": "lista"
+      },
+      {
+        "en": "cart",
+        "pt": "carrinho"
+      },
+      {
+        "en": "shelf",
+        "pt": "prateleira"
+      },
+      {
+        "en": "cheap",
+        "pt": "barato"
+      },
+      {
+        "en": "pay",
+        "pt": "pagar"
+      }
+    ],
+    "num_palavras": 77
+  },
+  {
+    "id": "casa-a1-05",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "limpeza",
+    "titulo": "Saturday Cleaning",
+    "texto_en": "On Saturday, we clean the house. My mother cleans the kitchen. My father cleans the bathroom. I clean my room.\n\nFirst, I pick up my clothes from the floor. Then I make my bed. After that, I clean the window. It is very dirty! My little brother helps me. He has a small cloth, and he cleans the table.\n\nAt noon, the house is clean and smells good. We are tired, so we sit on the sofa and watch a movie.",
+    "texto_pt": "No sábado, nós limpamos a casa. Minha mãe limpa a cozinha. Meu pai limpa o banheiro. Eu limpo meu quarto.\n\nPrimeiro, pego minhas roupas do chão. Depois arrumo a cama. Depois disso, limpo a janela. Ela está muito suja! Meu irmãozinho me ajuda. Ele tem um paninho e limpa a mesa.\n\nAo meio-dia, a casa está limpa e cheirosa. Estamos cansados, então sentamos no sofá e assistimos a um filme.",
+    "palavras_chave": [
+      {
+        "en": "pick up",
+        "pt": "pegar, recolher"
+      },
+      {
+        "en": "make the bed",
+        "pt": "arrumar a cama"
+      },
+      {
+        "en": "dirty",
+        "pt": "sujo"
+      },
+      {
+        "en": "cloth",
+        "pt": "pano"
+      },
+      {
+        "en": "tired",
+        "pt": "cansado"
+      }
+    ],
+    "num_palavras": 81
+  },
+  {
+    "id": "casa-a1-06",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "tarefas",
+    "titulo": "Whose Turn Is It?",
+    "texto_en": "Ben: Is the trash full?\nNora: Yes, it is. It's your turn today.\nBen: Oh, no. Is it really my turn?\nNora: Yes. I take it out on Mondays, and you take it out on Tuesdays. Look at the list on the door.\nBen: You're right. Sorry!\nNora: It's okay. Please put a new bag in the can.\nBen: Sure. Where are the bags?\nNora: They're under the sink.\nBen: Found them. I'm going now. Can you open the door?\nNora: Of course.",
+    "texto_pt": "Ben: O lixo está cheio?\nNora: Está, sim. Hoje é a sua vez.\nBen: Ah, não. É mesmo a minha vez?\nNora: É. Eu levo às segundas, e você leva às terças. Olha a lista na porta.\nBen: Você tem razão. Desculpa!\nNora: Tudo bem. Põe um saco novo na lixeira, por favor.\nBen: Claro. Onde estão os sacos?\nNora: Estão embaixo da pia.\nBen: Achei. Já vou. Você abre a porta?\nNora: Claro.",
+    "palavras_chave": [
+      {
+        "en": "trash",
+        "pt": "lixo"
+      },
+      {
+        "en": "It's your turn",
+        "pt": "É a sua vez"
+      },
+      {
+        "en": "take out",
+        "pt": "levar para fora"
+      },
+      {
+        "en": "sink",
+        "pt": "pia"
+      },
+      {
+        "en": "can",
+        "pt": "lixeira"
+      }
+    ],
+    "num_palavras": 83
+  },
+  {
+    "id": "casa-a1-07",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "conserto em casa",
+    "titulo": "The Broken Light",
+    "texto_en": "The light in the hall is not working. Mr. Costa looks at it. It is dark, and he cannot see the stairs.\n\n\"I need a new bulb,\" he says to his daughter, Clara.\n\nClara goes to the box in the closet. She finds one and gives it to him. Mr. Costa stands on a chair. Clara holds the chair with both hands.\n\n\"Be careful, Dad,\" she says.\n\nHe puts in the new bulb. The light comes on! \"Thank you, Clara,\" he says. \"Good job.\"",
+    "texto_pt": "A luz do corredor não está funcionando. O Sr. Costa olha para ela. Está escuro, e ele não consegue ver a escada.\n\n— Preciso de uma lâmpada nova — diz ele para a filha, Clara.\n\nClara vai até a caixa no armário. Ela acha uma e entrega para ele. O Sr. Costa sobe numa cadeira. Clara segura a cadeira com as duas mãos.\n\n— Cuidado, pai — diz ela.\n\nEle coloca a lâmpada nova. A luz acende! — Obrigado, Clara — diz ele. — Bom trabalho.",
+    "palavras_chave": [
+      {
+        "en": "hall",
+        "pt": "corredor, hall"
+      },
+      {
+        "en": "bulb",
+        "pt": "lâmpada"
+      },
+      {
+        "en": "stairs",
+        "pt": "escada (da casa)"
+      },
+      {
+        "en": "closet",
+        "pt": "armário embutido"
+      },
+      {
+        "en": "be careful",
+        "pt": "ter cuidado"
+      }
+    ],
+    "num_palavras": 84
+  },
+  {
+    "id": "casa-a1-08",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "mudança",
+    "titulo": "Moving Day",
+    "texto_en": "Today is moving day. Our new apartment is on Pine Street. It has two bedrooms and a big window.\n\nUncle Raj has a truck. He helps us carry the boxes. I carry the small ones. My mother writes words on the boxes: \"kitchen,\" \"books,\" \"clothes.\"\n\nThe couch is heavy, so three people carry it. We put it near the window. At night, we sit on the floor and eat pizza. The apartment is empty, but it feels like home.",
+    "texto_pt": "Hoje é o dia da mudança. Nosso apartamento novo fica na Rua Pine. Ele tem dois quartos e uma janela grande.\n\nO tio Raj tem uma caminhonete. Ele nos ajuda a carregar as caixas. Eu levo as pequenas. Minha mãe escreve palavras nas caixas: \"cozinha\", \"livros\", \"roupas\".\n\nO sofá é pesado, então três pessoas o carregam. Colocamos perto da janela. À noite, sentamos no chão e comemos pizza. O apartamento está vazio, mas parece um lar.",
+    "palavras_chave": [
+      {
+        "en": "moving day",
+        "pt": "dia da mudança"
+      },
+      {
+        "en": "truck",
+        "pt": "caminhonete, caminhão"
+      },
+      {
+        "en": "carry",
+        "pt": "carregar"
+      },
+      {
+        "en": "heavy",
+        "pt": "pesado"
+      },
+      {
+        "en": "empty",
+        "pt": "vazio"
+      }
+    ],
+    "num_palavras": 79
+  },
+  {
+    "id": "casa-a1-09",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "vizinhos",
+    "titulo": "Our New Neighbor",
+    "texto_en": "Our new neighbor is Mrs. Kim. She lives next door. She is friendly, and she has a small white dog.\n\nEvery morning, I see her in the yard. She says, \"Hello! How are you?\" I say, \"I'm fine, thank you.\"\n\nSometimes she gives us cookies. They are very good. Today, my mother is making soup for her. I carry it to her door. Mrs. Kim smiles and says, \"You are very kind.\"",
+    "texto_pt": "Nossa vizinha nova é a Sra. Kim. Ela mora ao lado. Ela é simpática e tem um cachorrinho branco.\n\nToda manhã, eu a vejo no quintal. Ela diz: \"Olá! Como vai?\" Eu digo: \"Estou bem, obrigado.\"\n\nÀs vezes ela nos dá biscoitos. Eles são muito bons. Hoje, minha mãe está fazendo sopa para ela. Eu levo até a porta dela. A Sra. Kim sorri e diz: \"Você é muito gentil.\"",
+    "palavras_chave": [
+      {
+        "en": "neighbor",
+        "pt": "vizinho(a)"
+      },
+      {
+        "en": "next door",
+        "pt": "ao lado"
+      },
+      {
+        "en": "friendly",
+        "pt": "simpático"
+      },
+      {
+        "en": "yard",
+        "pt": "quintal"
+      },
+      {
+        "en": "kind",
+        "pt": "gentil"
+      }
+    ],
+    "num_palavras": 72
+  },
+  {
+    "id": "casa-a1-10",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "crianças e escola dos filhos",
+    "titulo": "Homework Time",
+    "texto_en": "Sam is eight years old. He comes home from school at three. His mother, Ines, is at the table with him.\n\n\"Do you have homework?\" she asks.\n\n\"Yes. I have math and one page to read,\" says Sam.\n\nInes sits next to him. Sam writes numbers in his notebook. One answer is wrong. Ines says, \"Try again.\" He thinks for a minute and fixes it.\n\n\"Good!\" she says. \"Now you can play outside for one hour.\"",
+    "texto_pt": "Sam tem oito anos. Ele volta da escola às três. A mãe dele, Ines, está à mesa com ele.\n\n— Você tem lição de casa? — pergunta ela.\n— Tenho. Tenho matemática e uma página para ler — diz Sam.\n\nInes senta ao lado dele. Sam escreve números no caderno. Uma resposta está errada. Ines diz: — Tente de novo. Ele pensa por um minuto e corrige.\n\n— Muito bem! — diz ela. — Agora você pode brincar lá fora por uma hora.",
+    "palavras_chave": [
+      {
+        "en": "come home",
+        "pt": "voltar para casa"
+      },
+      {
+        "en": "notebook",
+        "pt": "caderno"
+      },
+      {
+        "en": "wrong",
+        "pt": "errado"
+      },
+      {
+        "en": "try again",
+        "pt": "tentar de novo"
+      },
+      {
+        "en": "fix",
+        "pt": "corrigir, consertar"
+      }
+    ],
+    "num_palavras": 76
+  },
+  {
+    "id": "casa-a1-11",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "avós",
+    "titulo": "Grandma's House",
+    "texto_en": "I visit my grandmother every Sunday. She lives in a small house with a big garden. Her name is Rosa.\n\nWhen I arrive, she opens the door and hugs me. \"Come in, come in!\" she says. The house smells like bread.\n\nWe sit in the kitchen. Grandma tells me stories about her childhood. I listen and drink tea. She has many old photos on the wall.\n\nAt five o'clock, my father comes to get me. I say goodbye. \"See you next Sunday,\" says Grandma.",
+    "texto_pt": "Eu visito minha avó todo domingo. Ela mora numa casa pequena com um jardim grande. O nome dela é Rosa.\n\nQuando eu chego, ela abre a porta e me abraça. — Entra, entra! — diz ela. A casa tem cheiro de pão.\n\nSentamos na cozinha. A vovó me conta histórias da infância dela. Eu escuto e tomo chá. Ela tem muitas fotos antigas na parede.\n\nÀs cinco horas, meu pai vem me buscar. Eu me despeço. — Até domingo que vem — diz a vovó.",
+    "palavras_chave": [
+      {
+        "en": "hug",
+        "pt": "abraçar"
+      },
+      {
+        "en": "come in",
+        "pt": "entrar"
+      },
+      {
+        "en": "childhood",
+        "pt": "infância"
+      },
+      {
+        "en": "old",
+        "pt": "antigo, velho"
+      },
+      {
+        "en": "say goodbye",
+        "pt": "despedir-se"
+      }
+    ],
+    "num_palavras": 84
+  },
+  {
+    "id": "casa-a1-12",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "animais de estimação",
+    "titulo": "Max Wants to Go Out",
+    "texto_en": "We have a dog. His name is Max. He is brown, and he is very big. Max loves to run.\n\nEvery day at seven, he comes to my bed. He puts his nose on my hand. That means, \"I want to go out.\"\n\nI put on his collar and take his leash. We walk in the park for twenty minutes. Max smells the trees and the grass. He sees another dog and wants to play.\n\nAt home, I give him water and food. Then he sleeps all day.",
+    "texto_pt": "Nós temos um cachorro. O nome dele é Max. Ele é marrom e muito grande. O Max adora correr.\n\nTodo dia às sete, ele vem até a minha cama. Ele coloca o nariz na minha mão. Isso quer dizer: \"Quero sair.\"\n\nEu coloco a coleira nele e pego a guia. Caminhamos no parque por vinte minutos. O Max cheira as árvores e a grama. Ele vê outro cachorro e quer brincar.\n\nEm casa, eu dou água e comida para ele. Depois ele dorme o dia todo.",
+    "palavras_chave": [
+      {
+        "en": "go out",
+        "pt": "sair"
+      },
+      {
+        "en": "collar",
+        "pt": "coleira"
+      },
+      {
+        "en": "leash",
+        "pt": "guia (de cachorro)"
+      },
+      {
+        "en": "grass",
+        "pt": "grama"
+      },
+      {
+        "en": "run",
+        "pt": "correr"
+      }
+    ],
+    "num_palavras": 88
+  },
+  {
+    "id": "casa-a1-13",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "aniversário em família",
+    "titulo": "Happy Birthday, Dad",
+    "texto_en": "Today is my father's birthday. He is forty-five. My mother and I make a cake in the morning. It is chocolate, his favorite.\n\nIn the afternoon, my aunt and my cousins come. They bring a present. It is a blue shirt.\n\nAt six, we turn off the lights. My mother carries the cake with candles. We sing \"Happy Birthday.\" My father closes his eyes and makes a wish. Then he blows out the candles.\n\n\"Thank you, everyone,\" he says. \"This is a great day.\"",
+    "texto_pt": "Hoje é aniversário do meu pai. Ele faz quarenta e cinco anos. Minha mãe e eu fazemos um bolo de manhã. É de chocolate, o favorito dele.\n\nÀ tarde, minha tia e meus primos chegam. Eles trazem um presente. É uma camisa azul.\n\nÀs seis, apagamos as luzes. Minha mãe traz o bolo com velas. Cantamos \"Parabéns pra você\". Meu pai fecha os olhos e faz um pedido. Depois sopra as velas.\n\n— Obrigado, pessoal — diz ele. — Hoje é um dia ótimo.",
+    "palavras_chave": [
+      {
+        "en": "birthday",
+        "pt": "aniversário"
+      },
+      {
+        "en": "cake",
+        "pt": "bolo"
+      },
+      {
+        "en": "candle",
+        "pt": "vela"
+      },
+      {
+        "en": "make a wish",
+        "pt": "fazer um pedido"
+      },
+      {
+        "en": "blow out",
+        "pt": "soprar (apagar)"
+      }
+    ],
+    "num_palavras": 84
+  },
+  {
+    "id": "casa-a1-14",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "refeição juntos",
+    "titulo": "Dinner Together",
+    "texto_en": "We eat dinner together every night at seven. It is the best time of the day.\n\nTonight, my father makes chicken and potatoes. My sister puts the plates and forks on the table. I bring the water.\n\n\"How was your day?\" my mother asks.\n\nMy sister talks about her friend. I talk about my test. My father laughs at a funny story from work. There are no phones at the table.\n\nAfter dinner, we all say, \"Thank you for the food.\" Then we clean up.",
+    "texto_pt": "Nós jantamos juntos toda noite às sete. É a melhor hora do dia.\n\nHoje à noite, meu pai faz frango com batatas. Minha irmã coloca os pratos e os garfos na mesa. Eu trago a água.\n\n— Como foi o seu dia? — pergunta minha mãe.\n\nMinha irmã fala da amiga dela. Eu falo da minha prova. Meu pai ri de uma história engraçada do trabalho. Não tem celular na mesa.\n\nDepois do jantar, todos dizemos: \"Obrigado pela comida.\" Aí arrumamos tudo.",
+    "palavras_chave": [
+      {
+        "en": "dinner",
+        "pt": "jantar"
+      },
+      {
+        "en": "plate",
+        "pt": "prato"
+      },
+      {
+        "en": "fork",
+        "pt": "garfo"
+      },
+      {
+        "en": "funny",
+        "pt": "engraçado"
+      },
+      {
+        "en": "clean up",
+        "pt": "arrumar, limpar tudo"
+      }
+    ],
+    "num_palavras": 85
+  },
+  {
+    "id": "casa-a1-15",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "contas da casa",
+    "titulo": "Note on the Table",
+    "texto_en": "Hi Tom,\n\nThe water bill is on the table. It is forty dollars. Please pay it this week. I can pay the electric bill on Friday.\n\nAlso, the rent is due on the first of the month. I have my part. Do you have yours?\n\nI am at work until six. There is soup in the fridge for dinner. You can eat it, but don't eat all of it. I want some too!\n\nThanks,\nMia",
+    "texto_pt": "Oi, Tom,\n\nA conta de água está na mesa. São quarenta dólares. Por favor, pague essa semana. Eu posso pagar a conta de luz na sexta.\n\nAlém disso, o aluguel vence no dia primeiro do mês. Eu tenho a minha parte. Você tem a sua?\n\nEstou no trabalho até as seis. Tem sopa na geladeira para o jantar. Você pode comer, mas não coma tudo. Eu também quero um pouco!\n\nObrigada,\nMia",
+    "palavras_chave": [
+      {
+        "en": "bill",
+        "pt": "conta (a pagar)"
+      },
+      {
+        "en": "rent",
+        "pt": "aluguel"
+      },
+      {
+        "en": "due",
+        "pt": "com vencimento"
+      },
+      {
+        "en": "pay",
+        "pt": "pagar"
+      },
+      {
+        "en": "my part",
+        "pt": "a minha parte"
+      }
+    ],
+    "num_palavras": 75
+  },
+  {
+    "id": "casa-a1-16",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "plantas e jardim",
+    "titulo": "My Little Garden",
+    "texto_en": "I have a small garden behind my house. It has flowers and two tomato plants. I water them every morning.\n\nThe tomatoes need sun. The flowers need water, but not too much. Today, I see a small red tomato. I am so happy!\n\nMy neighbor, Mr. Lee, looks at my garden. \"Nice plants,\" he says.\n\n\"Thank you,\" I say. \"Do you want a tomato?\"\n\n\"Yes, please!\" he says. I give him the red one. Next week, there will be more.",
+    "texto_pt": "Eu tenho um jardim pequeno atrás da minha casa. Tem flores e dois pés de tomate. Eu rego todas as manhãs.\n\nOs tomates precisam de sol. As flores precisam de água, mas não demais. Hoje, vejo um tomatinho vermelho. Estou tão feliz!\n\nMeu vizinho, o Sr. Lee, olha o meu jardim. — Plantas bonitas — diz ele.\n\n— Obrigado — digo eu. — Quer um tomate?\n\n— Quero, sim! — diz ele. Eu dou o vermelho. Semana que vem, vai ter mais.",
+    "palavras_chave": [
+      {
+        "en": "garden",
+        "pt": "jardim"
+      },
+      {
+        "en": "water",
+        "pt": "regar; água"
+      },
+      {
+        "en": "plant",
+        "pt": "planta"
+      },
+      {
+        "en": "sun",
+        "pt": "sol"
+      },
+      {
+        "en": "flower",
+        "pt": "flor"
+      }
+    ],
+    "num_palavras": 80
+  },
+  {
+    "id": "casa-a1-17",
+    "nivel": "A1",
+    "tema": "casa e família",
+    "situacao": "morar sozinho",
+    "titulo": "My Own Place",
+    "texto_en": "I live alone now. My apartment is small, but I like it. There is one room, a kitchen, and a bathroom.\n\nI have a bed, a table, and two chairs. There is a plant by the window. The kitchen has a small fridge.\n\nIn the morning, I make my own breakfast. At night, I cook simple food, like rice and eggs. Sometimes I feel lonely, so I call my mother.\n\n\"Are you okay?\" she asks.\n\n\"Yes, Mom,\" I say. \"I'm fine. I love my new home.\"",
+    "texto_pt": "Agora eu moro sozinho. Meu apartamento é pequeno, mas eu gosto dele. Tem um cômodo, uma cozinha e um banheiro.\n\nTenho uma cama, uma mesa e duas cadeiras. Tem uma planta perto da janela. A cozinha tem uma geladeira pequena.\n\nDe manhã, eu faço meu próprio café da manhã. À noite, cozinho comida simples, como arroz e ovos. Às vezes me sinto sozinho, então ligo para minha mãe.\n\n— Você está bem? — pergunta ela.\n\n— Estou, mãe — digo. — Estou bem. Eu adoro minha casa nova.",
+    "palavras_chave": [
+      {
+        "en": "alone",
+        "pt": "sozinho"
+      },
+      {
+        "en": "own",
+        "pt": "próprio"
+      },
+      {
+        "en": "simple",
+        "pt": "simples"
+      },
+      {
+        "en": "lonely",
+        "pt": "solitário"
+      },
+      {
+        "en": "call",
+        "pt": "ligar para"
+      }
+    ],
+    "num_palavras": 86
+  },
+  {
+    "id": "casa-a2-01",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "dividir apartamento",
+    "titulo": "House Rules",
+    "texto_en": "Dani: Hey, can we talk about the apartment for a minute?\nPriya: Sure. Is something wrong?\nDani: Not really. But last week the sink was full of dishes for three days.\nPriya: Sorry about that. I had two exams, and I forgot.\nDani: I understand. I'm also not perfect. I left my shoes in the hall, and you almost fell.\nPriya: Yes, that was scary! So what should we do?\nDani: Maybe we can make a chart. Every week, one of us cleans the kitchen, and the other cleans the bathroom.\nPriya: That sounds fair. And we can change days if we are busy.\nDani: Perfect. I'll write it tonight and put it on the fridge.\nPriya: Thanks for being so nice about it.",
+    "texto_pt": "Dani: Oi, podemos conversar um minutinho sobre o apartamento?\nPriya: Claro. Aconteceu alguma coisa?\nDani: Não exatamente. Mas semana passada a pia ficou cheia de louça por três dias.\nPriya: Desculpa por isso. Eu tive duas provas e esqueci.\nDani: Entendo. Eu também não sou perfeita. Deixei meus sapatos no corredor e você quase caiu.\nPriya: Foi, foi assustador! Então o que a gente faz?\nDani: Talvez a gente possa fazer uma tabela. Toda semana, uma de nós limpa a cozinha e a outra limpa o banheiro.\nPriya: Parece justo. E a gente pode trocar os dias se estiver ocupada.\nDani: Perfeito. Eu escrevo hoje à noite e prendo na geladeira.\nPriya: Obrigada por falar disso com tanta gentileza.",
+    "palavras_chave": [
+      {
+        "en": "chart",
+        "pt": "tabela, quadro"
+      },
+      {
+        "en": "fair",
+        "pt": "justo"
+      },
+      {
+        "en": "almost fell",
+        "pt": "quase caiu"
+      },
+      {
+        "en": "scary",
+        "pt": "assustador"
+      },
+      {
+        "en": "busy",
+        "pt": "ocupado"
+      }
+    ],
+    "num_palavras": 124
+  },
+  {
+    "id": "casa-a2-02",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "rotina da manhã",
+    "titulo": "Rush Hour at Home",
+    "texto_en": "Mornings in our house are crazy. There are five of us and only one bathroom. My dad always gets up first, at five thirty, because he starts work early. I get up at six fifteen.\n\nLast Tuesday, I woke up late. My alarm did not ring, and I had ten minutes to get ready. My little sister was in the bathroom, singing, and she did not want to come out. I knocked on the door three times.\n\nIn the end, I brushed my teeth in the kitchen sink. My mother laughed and gave me a banana for the road. I ran to the bus stop, and I got there just in time.\n\nNow I set two alarms, one on my phone and one on an old clock.",
+    "texto_pt": "As manhãs na nossa casa são uma loucura. Somos em cinco e só temos um banheiro. Meu pai sempre acorda primeiro, às cinco e meia, porque começa a trabalhar cedo. Eu acordo às seis e quinze.\n\nNa terça passada, acordei tarde. Meu despertador não tocou, e eu tinha dez minutos para me arrumar. Minha irmãzinha estava no banheiro, cantando, e não queria sair. Bati na porta três vezes.\n\nNo fim, escovei os dentes na pia da cozinha. Minha mãe riu e me deu uma banana para o caminho. Corri até o ponto de ônibus e cheguei bem na hora.\n\nAgora eu programo dois despertadores: um no celular e outro num relógio antigo.",
+    "palavras_chave": [
+      {
+        "en": "alarm",
+        "pt": "despertador"
+      },
+      {
+        "en": "get ready",
+        "pt": "se arrumar"
+      },
+      {
+        "en": "knock",
+        "pt": "bater (na porta)"
+      },
+      {
+        "en": "in the end",
+        "pt": "no fim"
+      },
+      {
+        "en": "just in time",
+        "pt": "bem na hora"
+      }
+    ],
+    "num_palavras": 127
+  },
+  {
+    "id": "casa-a2-03",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "cozinhar",
+    "titulo": "Grandpa's Soup",
+    "texto_en": "Yesterday I cooked soup for the first time. I wanted to make my grandfather's recipe. I called him on the phone, and he told me the steps.\n\nFirst, I cut two onions, three carrots, and some potatoes. The onions made me cry! Then I put them in a big pot with a little butter. After ten minutes, I added water and a spoonful of salt.\n\n\"Wait for thirty minutes,\" my grandfather said. \"And don't open the lid too much.\"\n\nThe soup was ready at seven. It was not exactly like his, but it was delicious. My roommate had two bowls. I'm going to cook it again next weekend, and this time I'll add more pepper.",
+    "texto_pt": "Ontem cozinhei sopa pela primeira vez. Eu queria fazer a receita do meu avô. Liguei para ele, e ele me explicou os passos.\n\nPrimeiro, cortei duas cebolas, três cenouras e algumas batatas. As cebolas me fizeram chorar! Depois coloquei tudo numa panela grande com um pouco de manteiga. Depois de dez minutos, acrescentei água e uma colher de sal.\n\n— Espere trinta minutos — disse meu avô. — E não abra a tampa demais.\n\nA sopa ficou pronta às sete. Não ficou exatamente como a dele, mas estava deliciosa. Meu colega de apartamento comeu dois pratos. Vou fazer de novo no fim de semana, e dessa vez vou colocar mais pimenta.",
+    "palavras_chave": [
+      {
+        "en": "recipe",
+        "pt": "receita"
+      },
+      {
+        "en": "step",
+        "pt": "passo, etapa"
+      },
+      {
+        "en": "pot",
+        "pt": "panela"
+      },
+      {
+        "en": "lid",
+        "pt": "tampa"
+      },
+      {
+        "en": "roommate",
+        "pt": "colega de apartamento"
+      }
+    ],
+    "num_palavras": 115
+  },
+  {
+    "id": "casa-a2-04",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "fazer compras para a casa",
+    "titulo": "Buying a Bookshelf",
+    "texto_en": "Last Saturday, Amara and her husband went to a furniture store. They needed a bookshelf for their living room. The store was very big, and there were many choices.\n\nThe first bookshelf was beautiful, but it was too expensive. The second one was cheaper, but it was smaller than they wanted. Finally, they found a tall one with five shelves. The price fit their budget.\n\n\"It comes in a flat box,\" the salesperson said. \"You have to put it together at home.\"\n\nAmara laughed. \"That's my husband's job,\" she said. He did not laugh. Later, it took him three hours, and there was one extra screw at the end.",
+    "texto_pt": "No sábado passado, Amara e o marido foram a uma loja de móveis. Eles precisavam de uma estante para a sala. A loja era enorme, e havia muitas opções.\n\nA primeira estante era linda, mas cara demais. A segunda era mais barata, mas menor do que eles queriam. Por fim, acharam uma alta, com cinco prateleiras. Ela cabia no orçamento.\n\n— Ela vem numa caixa plana — disse o vendedor. — Vocês têm que montar em casa.\n\nAmara riu. — Isso é trabalho do meu marido — disse ela. Ele não riu. Depois, ele levou três horas, e sobrou um parafuso no final.",
+    "palavras_chave": [
+      {
+        "en": "bookshelf",
+        "pt": "estante"
+      },
+      {
+        "en": "expensive",
+        "pt": "caro"
+      },
+      {
+        "en": "budget",
+        "pt": "orçamento"
+      },
+      {
+        "en": "put together",
+        "pt": "montar"
+      },
+      {
+        "en": "screw",
+        "pt": "parafuso"
+      }
+    ],
+    "num_palavras": 109
+  },
+  {
+    "id": "casa-a2-05",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "limpeza",
+    "titulo": "Spring Cleaning",
+    "texto_en": "Every spring, my family cleans the whole house. This year, I decided to start with my closet. It was a disaster. I found old shoes, broken toys, and a sweater I did not remember.\n\nI made three piles: keep, give away, and throw away. The \"keep\" pile was the smallest. My mom helped me carry two big bags of clothes to the donation box near our street.\n\nAfter that, I vacuumed my room and washed the windows. It was hard work, but the room felt bigger and brighter. My brother looked inside and said, \"Is this really your room?\"\n\nI was proud. Now I clean a little every week, so it doesn't get that bad again.",
+    "texto_pt": "Toda primavera, minha família limpa a casa inteira. Este ano, decidi começar pelo meu armário. Estava um desastre. Achei sapatos velhos, brinquedos quebrados e um suéter de que eu nem lembrava.\n\nFiz três pilhas: ficar, doar e jogar fora. A pilha de \"ficar\" era a menor. Minha mãe me ajudou a levar dois sacos grandes de roupas até a caixa de doação perto da nossa rua.\n\nDepois disso, passei o aspirador no quarto e lavei as janelas. Foi trabalho pesado, mas o quarto parecia maior e mais claro. Meu irmão olhou lá dentro e disse: — Esse é mesmo o seu quarto?\n\nFiquei orgulhosa. Agora limpo um pouquinho toda semana, para não ficar tão ruim de novo.",
+    "palavras_chave": [
+      {
+        "en": "closet",
+        "pt": "armário (de roupas)"
+      },
+      {
+        "en": "pile",
+        "pt": "pilha"
+      },
+      {
+        "en": "give away",
+        "pt": "doar"
+      },
+      {
+        "en": "throw away",
+        "pt": "jogar fora"
+      },
+      {
+        "en": "vacuum",
+        "pt": "passar o aspirador"
+      }
+    ],
+    "num_palavras": 116
+  },
+  {
+    "id": "casa-a2-06",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "conserto em casa",
+    "titulo": "The Dripping Faucet",
+    "texto_en": "For two weeks, the kitchen faucet was dripping all night. Drip, drip, drip. My husband, Carlos, said, \"I'll fix it this weekend,\" but he was always busy.\n\nOn Sunday, I watched a short video and decided to try it myself. I turned off the water under the sink. Then I used a wrench to take the faucet apart. Inside, there was a small rubber ring, old and cracked.\n\n\"That's the problem!\" I said.\n\nI went to the hardware store and bought a new one for two dollars. Back home, I put everything together and turned on the water. No more drips!\n\nCarlos came in and said, \"Wow, that was fast.\" I smiled. \"Next time,\" I said, \"you can do it.\"",
+    "texto_pt": "Por duas semanas, a torneira da cozinha ficou pingando a noite toda. Pinga, pinga, pinga. Meu marido, Carlos, dizia: — Eu conserto no fim de semana — mas estava sempre ocupado.\n\nNo domingo, assisti a um vídeo curto e resolvi tentar eu mesma. Fechei a água embaixo da pia. Depois usei uma chave inglesa para desmontar a torneira. Lá dentro, tinha um anel de borracha pequeno, velho e rachado.\n\n— Esse é o problema! — falei.\n\nFui à loja de ferragens e comprei um novo por dois dólares. De volta em casa, montei tudo e abri a água. Chega de goteira!\n\nCarlos entrou e disse: — Nossa, foi rápido. Eu sorri. — Da próxima vez — falei —, você faz.",
+    "palavras_chave": [
+      {
+        "en": "faucet",
+        "pt": "torneira"
+      },
+      {
+        "en": "drip",
+        "pt": "pingar"
+      },
+      {
+        "en": "wrench",
+        "pt": "chave inglesa"
+      },
+      {
+        "en": "take apart",
+        "pt": "desmontar"
+      },
+      {
+        "en": "hardware store",
+        "pt": "loja de ferragens"
+      }
+    ],
+    "num_palavras": 120
+  },
+  {
+    "id": "casa-a2-07",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "mudança",
+    "titulo": "First Night in the New House",
+    "texto_en": "We moved into our new house on Friday. It was exhausting. The movers arrived two hours late, and then it started to rain. We carried the boxes inside under umbrellas.\n\nBy evening, the living room was full of boxes. I could not find the kettle, the sheets, or even the toothbrushes. My daughter was crying because she wanted her old room.\n\nWe ordered pizza and ate on the floor. Then my husband found a flashlight, and we made a small tent with blankets in the living room. We all slept there.\n\nIn the morning, the sun came through the big windows. My daughter looked around and said, \"I think I like it here.\"",
+    "texto_pt": "Nós nos mudamos para a casa nova na sexta-feira. Foi exaustivo. Os carregadores chegaram duas horas atrasados, e aí começou a chover. Levamos as caixas para dentro debaixo de guarda-chuvas.\n\nÀ noite, a sala estava cheia de caixas. Eu não achava a chaleira, os lençóis, nem as escovas de dente. Minha filha chorava porque queria o quarto antigo.\n\nPedimos pizza e comemos no chão. Depois meu marido achou uma lanterna, e nós montamos uma barraquinha com cobertores na sala. Dormimos todos ali.\n\nDe manhã, o sol entrou pelas janelas grandes. Minha filha olhou em volta e disse: — Acho que eu gostei daqui.",
+    "palavras_chave": [
+      {
+        "en": "move into",
+        "pt": "mudar-se para"
+      },
+      {
+        "en": "exhausting",
+        "pt": "exaustivo"
+      },
+      {
+        "en": "movers",
+        "pt": "carregadores de mudança"
+      },
+      {
+        "en": "sheets",
+        "pt": "lençóis"
+      },
+      {
+        "en": "flashlight",
+        "pt": "lanterna"
+      }
+    ],
+    "num_palavras": 113
+  },
+  {
+    "id": "casa-a2-08",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "vizinhos",
+    "titulo": "A Note for the Upstairs Neighbor",
+    "texto_en": "Dear neighbor,\n\nMy name is Hana, and I live in apartment 2B, right under you. I wanted to write this note instead of knocking on your door, because I know you work at night.\n\nLast week, I heard loud music late at night. It was after midnight on Tuesday and again on Thursday. I have a baby, and he wakes up easily.\n\nI am not angry. Maybe you didn't know that the floor is thin. Could you please turn the music down after ten o'clock?\n\nIf you want, come by for coffee on Saturday. I'm going to bake a cake. I'd love to get to know you.\n\nThank you,\nHana",
+    "texto_pt": "Prezado vizinho,\n\nMeu nome é Hana, e moro no apartamento 2B, bem embaixo de você. Quis escrever este bilhete em vez de bater na sua porta, porque sei que você trabalha à noite.\n\nNa semana passada, ouvi música alta tarde da noite. Foi depois da meia-noite na terça e de novo na quinta. Eu tenho um bebê, e ele acorda fácil.\n\nNão estou brava. Talvez você não soubesse que o piso é fino. Você poderia baixar a música depois das dez da noite, por favor?\n\nSe quiser, passe aqui para tomar um café no sábado. Vou assar um bolo. Eu adoraria conhecer você.\n\nObrigada,\nHana",
+    "palavras_chave": [
+      {
+        "en": "midnight",
+        "pt": "meia-noite"
+      },
+      {
+        "en": "knock on the door",
+        "pt": "bater na porta"
+      },
+      {
+        "en": "wake up",
+        "pt": "acordar"
+      },
+      {
+        "en": "thin",
+        "pt": "fino"
+      },
+      {
+        "en": "turn down",
+        "pt": "abaixar (o volume)"
+      }
+    ],
+    "num_palavras": 110
+  },
+  {
+    "id": "casa-a2-09",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "crianças e escola dos filhos",
+    "titulo": "Parent-Teacher Meeting",
+    "texto_en": "Last Thursday, I went to my son's school for a meeting with his teacher, Ms. Alvarez. I was a little nervous. Tomás is nine, and he is very shy.\n\n\"He is a good student,\" Ms. Alvarez said. \"He is better at math than at reading, but he is improving.\"\n\nI was happy to hear that. She also told me that Tomás does not like to speak in class. \"Maybe you can practice at home,\" she said. \"Ask him to tell you about his day.\"\n\nThat night at dinner, I asked, \"What was the funniest thing at school today?\" Tomás thought for a moment. Then he told a long story about a lost lizard on the playground. I laughed a lot, and he did too.",
+    "texto_pt": "Na quinta passada, fui à escola do meu filho para uma reunião com a professora dele, a Sra. Alvarez. Eu estava um pouco nervosa. O Tomás tem nove anos e é muito tímido.\n\n— Ele é um bom aluno — disse a Sra. Alvarez. — Ele vai melhor em matemática do que em leitura, mas está melhorando.\n\nFiquei feliz de ouvir isso. Ela também me contou que o Tomás não gosta de falar em aula. — Talvez vocês possam praticar em casa — disse ela. — Peça para ele contar como foi o dia.\n\nNaquela noite, no jantar, perguntei: — Qual foi a coisa mais engraçada que aconteceu hoje na escola? O Tomás pensou um pouco. Depois contou uma história comprida sobre uma lagartixa perdida no pátio. Eu ri muito, e ele também.",
+    "palavras_chave": [
+      {
+        "en": "shy",
+        "pt": "tímido"
+      },
+      {
+        "en": "improve",
+        "pt": "melhorar"
+      },
+      {
+        "en": "nervous",
+        "pt": "nervoso"
+      },
+      {
+        "en": "lizard",
+        "pt": "lagartixa"
+      },
+      {
+        "en": "playground",
+        "pt": "pátio, parquinho"
+      }
+    ],
+    "num_palavras": 124
+  },
+  {
+    "id": "casa-a2-10",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "avós",
+    "titulo": "Grandma Comes to Stay",
+    "texto_en": "My grandmother is coming to stay with us for two weeks. She lives far away, so we don't see her often. I am very excited.\n\nYesterday, my sister and I cleaned the guest room. We put fresh sheets on the bed and a vase of flowers on the table. Grandma loves flowers.\n\nI'm going to show her my school drawings. She is going to teach me how to knit, because I asked her last summer. My mom says she is also going to cook her famous bean stew.\n\nHer train arrives at four. We are going to wait at the station with a sign that says, \"Welcome, Grandma!\"",
+    "texto_pt": "Minha avó vem ficar conosco por duas semanas. Ela mora longe, então não a vemos com frequência. Estou muito animada.\n\nOntem, minha irmã e eu arrumamos o quarto de hóspedes. Colocamos lençóis limpos na cama e um vaso de flores na mesa. A vovó adora flores.\n\nVou mostrar para ela meus desenhos da escola. Ela vai me ensinar a tricotar, porque pedi no verão passado. Minha mãe diz que ela também vai fazer o famoso ensopado de feijão dela.\n\nO trem dela chega às quatro. Vamos esperá-la na estação com uma placa que diz: \"Bem-vinda, vovó!\"",
+    "palavras_chave": [
+      {
+        "en": "stay with",
+        "pt": "ficar hospedado com"
+      },
+      {
+        "en": "guest room",
+        "pt": "quarto de hóspedes"
+      },
+      {
+        "en": "knit",
+        "pt": "tricotar"
+      },
+      {
+        "en": "stew",
+        "pt": "ensopado"
+      },
+      {
+        "en": "sign",
+        "pt": "placa, cartaz"
+      }
+    ],
+    "num_palavras": 108
+  },
+  {
+    "id": "casa-a2-11",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "animais de estimação",
+    "titulo": "Our Shy Cat",
+    "texto_en": "Two months ago, we adopted a cat from an animal shelter. Her name is Pepper, and she is gray with white feet. When she came home, she was very scared. She hid under the couch for three days.\n\nMy daughter, Lily, was sad. \"Doesn't she like us?\" she asked.\n\n\"She just needs time,\" I said. \"Let's be quiet and patient.\"\n\nSo every evening, we sat on the floor and left some food near the couch. On the fourth day, Pepper came out and smelled Lily's hand. Now she follows Lily everywhere, and she sleeps on her bed every night.\n\nPepper is still afraid of the vacuum cleaner, but she is much braver than before.",
+    "texto_pt": "Há dois meses, adotamos uma gata de um abrigo de animais. O nome dela é Pepper, e ela é cinza com as patas brancas. Quando chegou em casa, estava muito assustada. Ficou escondida embaixo do sofá por três dias.\n\nMinha filha, Lily, ficou triste. — Será que ela não gosta da gente? — perguntou.\n\n— Ela só precisa de tempo — falei. — Vamos ficar quietas e ter paciência.\n\nEntão, toda tarde, sentávamos no chão e deixávamos comida perto do sofá. No quarto dia, a Pepper saiu e cheirou a mão da Lily. Agora ela segue a Lily para todo lado e dorme na cama dela toda noite.\n\nA Pepper ainda tem medo do aspirador de pó, mas está muito mais corajosa do que antes.",
+    "palavras_chave": [
+      {
+        "en": "shelter",
+        "pt": "abrigo (de animais)"
+      },
+      {
+        "en": "scared",
+        "pt": "assustado"
+      },
+      {
+        "en": "hide",
+        "pt": "esconder-se"
+      },
+      {
+        "en": "patient",
+        "pt": "paciente"
+      },
+      {
+        "en": "follow",
+        "pt": "seguir"
+      }
+    ],
+    "num_palavras": 114
+  },
+  {
+    "id": "casa-a2-12",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "aniversário em família",
+    "titulo": "The Surprise Party",
+    "texto_en": "My sister Beatriz turned thirty last Saturday, and we planned a surprise party. It was not easy, because she is very smart and always asks questions.\n\nMy brother took her out for lunch. Meanwhile, the rest of us decorated the house with balloons and paper flags. My aunt brought a huge cake with strawberries. Everyone hid in the kitchen and the living room.\n\nAt three o'clock, the door opened. \"Surprise!\" we all shouted.\n\nBeatriz stood there with her hand over her mouth. Then she started to laugh and cry at the same time. \"I knew something was strange!\" she said. \"But I never thought of this.\"\n\nWe danced, ate, and played games until midnight. It was a perfect day.",
+    "texto_pt": "Minha irmã Beatriz fez trinta anos no sábado passado, e nós planejamos uma festa surpresa. Não foi fácil, porque ela é muito esperta e sempre faz perguntas.\n\nMeu irmão a levou para almoçar. Enquanto isso, o resto de nós enfeitou a casa com balões e bandeirinhas de papel. Minha tia trouxe um bolo enorme com morangos. Todo mundo se escondeu na cozinha e na sala.\n\nÀs três horas, a porta abriu. — Surpresa! — gritamos todos.\n\nA Beatriz ficou parada com a mão na boca. Depois começou a rir e chorar ao mesmo tempo. — Eu sabia que tinha alguma coisa estranha! — disse ela. — Mas nunca pensei nisso.\n\nDançamos, comemos e jogamos até a meia-noite. Foi um dia perfeito.",
+    "palavras_chave": [
+      {
+        "en": "surprise party",
+        "pt": "festa surpresa"
+      },
+      {
+        "en": "balloon",
+        "pt": "balão"
+      },
+      {
+        "en": "decorate",
+        "pt": "decorar, enfeitar"
+      },
+      {
+        "en": "shout",
+        "pt": "gritar"
+      },
+      {
+        "en": "strange",
+        "pt": "estranho"
+      }
+    ],
+    "num_palavras": 119
+  },
+  {
+    "id": "casa-a2-13",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "refeição juntos",
+    "titulo": "Sunday Lunch at Aunt Dolores's",
+    "texto_en": "Every other Sunday, our whole family has lunch at Aunt Dolores's house. There are about fifteen people, so the table is very long, and it gets very loud.\n\nLast Sunday, I arrived early to help in the kitchen. My aunt was making rice, beans, and roasted chicken. My cousins brought salad and dessert. The kids ran around the yard, and the adults talked about work, soccer, and the weather.\n\nDuring lunch, my grandfather stood up and said, \"I'm happy to see everyone here.\" Everybody clapped.\n\nAfter the meal, we washed the dishes together. Then we had coffee and cake. I went home at six, full and sleepy, already looking forward to the next one.",
+    "texto_pt": "Domingo sim, domingo não, a família inteira almoça na casa da tia Dolores. Somos cerca de quinze pessoas, então a mesa é bem comprida, e o barulho é grande.\n\nNo último domingo, cheguei cedo para ajudar na cozinha. Minha tia estava fazendo arroz, feijão e frango assado. Meus primos trouxeram salada e sobremesa. As crianças corriam pelo quintal, e os adultos falavam de trabalho, futebol e do tempo.\n\nDurante o almoço, meu avô levantou e disse: — Estou feliz de ver todo mundo aqui. Todos aplaudiram.\n\nDepois da refeição, lavamos a louça juntos. Depois tomamos café com bolo. Voltei para casa às seis, cheio e com sono, já ansioso pelo próximo.",
+    "palavras_chave": [
+      {
+        "en": "whole",
+        "pt": "inteiro"
+      },
+      {
+        "en": "roasted",
+        "pt": "assado"
+      },
+      {
+        "en": "clap",
+        "pt": "aplaudir"
+      },
+      {
+        "en": "dessert",
+        "pt": "sobremesa"
+      },
+      {
+        "en": "full",
+        "pt": "satisfeito, cheio"
+      }
+    ],
+    "num_palavras": 114
+  },
+  {
+    "id": "casa-a2-14",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "contas da casa",
+    "titulo": "The Electric Bill Surprise",
+    "texto_en": "When I opened the electric bill last month, I could not believe it. It was almost double the usual amount. I showed it to my roommate, Jonas.\n\n\"Maybe the heater is the problem,\" he said. \"We used it every night.\"\n\nWe decided to make a plan. First, we are going to turn off the lights when we leave a room. Second, we will unplug the chargers and the TV when we don't use them. Third, we will wear warm socks and use a blanket instead of the heater.\n\nTwo months later, the new bill was thirty percent lower. We were so proud that we spent part of the money on pizza. Small habits really do make a difference.",
+    "texto_pt": "Quando abri a conta de luz do mês passado, não acreditei. Estava quase o dobro do valor normal. Mostrei para o meu colega de apartamento, o Jonas.\n\n— Talvez o problema seja o aquecedor — disse ele. — A gente usou todas as noites.\n\nDecidimos fazer um plano. Primeiro, vamos apagar as luzes quando sairmos de um cômodo. Segundo, vamos tirar da tomada os carregadores e a TV quando não estivermos usando. Terceiro, vamos usar meias quentes e um cobertor em vez do aquecedor.\n\nDois meses depois, a conta nova veio trinta por cento mais baixa. Ficamos tão orgulhosos que gastamos parte do dinheiro em pizza. Hábitos pequenos realmente fazem diferença.",
+    "palavras_chave": [
+      {
+        "en": "electric bill",
+        "pt": "conta de luz"
+      },
+      {
+        "en": "double",
+        "pt": "o dobro"
+      },
+      {
+        "en": "heater",
+        "pt": "aquecedor"
+      },
+      {
+        "en": "unplug",
+        "pt": "desligar da tomada"
+      },
+      {
+        "en": "habit",
+        "pt": "hábito"
+      }
+    ],
+    "num_palavras": 118
+  },
+  {
+    "id": "casa-a2-15",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "plantas e jardim",
+    "titulo": "My First Vegetable Garden",
+    "texto_en": "Last April, I built a small vegetable garden in my backyard. It was my first garden, so I was nervous. A neighbor, Mr. Okafor, gave me advice. \"Start with easy plants,\" he said. \"Lettuce, beans, and herbs.\"\n\nI bought seeds, dug the soil, and planted everything in straight lines. Every evening, I watered the garden. At first, nothing happened. After ten days, tiny green leaves came out. I took a photo of each one!\n\nIn June, I picked my first lettuce and made a salad for my family. It tasted much better than the salad from the supermarket, or maybe I was just proud.\n\nNext year, I'm going to plant tomatoes. Mr. Okafor says they are harder, but I'm ready.",
+    "texto_pt": "Em abril passado, construí uma pequena horta no meu quintal. Era a minha primeira horta, então eu estava nervoso. Um vizinho, o Sr. Okafor, me deu conselhos. — Comece com plantas fáceis — disse ele. — Alface, feijão e ervas.\n\nComprei sementes, cavei a terra e plantei tudo em linhas retas. Toda tarde eu regava a horta. No começo, nada aconteceu. Depois de dez dias, saíram folhinhas verdes. Tirei uma foto de cada uma!\n\nEm junho, colhi minha primeira alface e fiz uma salada para minha família. Estava muito mais gostosa do que a salada do supermercado, ou talvez eu só estivesse orgulhoso.\n\nNo ano que vem, vou plantar tomates. O Sr. Okafor diz que são mais difíceis, mas eu estou pronto.",
+    "palavras_chave": [
+      {
+        "en": "backyard",
+        "pt": "quintal dos fundos"
+      },
+      {
+        "en": "seed",
+        "pt": "semente"
+      },
+      {
+        "en": "soil",
+        "pt": "terra, solo"
+      },
+      {
+        "en": "pick",
+        "pt": "colher"
+      },
+      {
+        "en": "advice",
+        "pt": "conselho"
+      }
+    ],
+    "num_palavras": 120
+  },
+  {
+    "id": "casa-a2-16",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "morar sozinho",
+    "titulo": "One Week on My Own",
+    "texto_en": "I moved out of my parents' house a week ago. It's my first time living alone, and everything is new. Last night, I made a list of things I learned.\n\nFirst, groceries are expensive. I spent sixty dollars and I only bought basic food. Second, dirty dishes don't wash themselves. On Wednesday, I left a plate in the sink, and on Friday it was a problem.\n\nThird, the apartment is very quiet at night. At first, I didn't like it. Now I play soft music and it feels better.\n\nThe best part is that I decide everything. I can eat cereal for dinner, if I want. But, to be honest, I miss my mom's cooking a lot.",
+    "texto_pt": "Saí da casa dos meus pais há uma semana. É a primeira vez que moro sozinho, e tudo é novidade. Ontem à noite, fiz uma lista das coisas que aprendi.\n\nPrimeiro, mercado é caro. Gastei sessenta dólares e só comprei comida básica. Segundo, louça suja não se lava sozinha. Na quarta-feira, deixei um prato na pia, e na sexta já era um problema.\n\nTerceiro, o apartamento é muito quieto à noite. No começo, não gostei. Agora coloco uma música suave, e fica melhor.\n\nA melhor parte é que eu decido tudo. Posso comer cereal no jantar, se quiser. Mas, para ser sincero, sinto muita falta da comida da minha mãe.",
+    "palavras_chave": [
+      {
+        "en": "move out",
+        "pt": "sair de casa, mudar-se"
+      },
+      {
+        "en": "groceries",
+        "pt": "compras de mercado"
+      },
+      {
+        "en": "basic",
+        "pt": "básico"
+      },
+      {
+        "en": "quiet",
+        "pt": "quieto, silencioso"
+      },
+      {
+        "en": "to be honest",
+        "pt": "para ser sincero"
+      }
+    ],
+    "num_palavras": 117
+  },
+  {
+    "id": "casa-a2-17",
+    "nivel": "A2",
+    "tema": "casa e família",
+    "situacao": "crianças e escola dos filhos",
+    "titulo": "Sharing a Room",
+    "texto_en": "Nico: Mom said we have to clean our room before dinner.\nEli: But it's your side that is messy. Look at all those clothes!\nNico: Your side isn't better. There are crayons everywhere.\nEli: Those are not crayons. They're my art supplies.\nNico: Okay, okay. Let's make a deal. I'll pick up my clothes, and you put away your crayons.\nEli: Fine. But can I put my bed next to the window?\nNico: No way! I need the window for my plant.\nEli: Then let's ask Mom to buy a second plant, and we can share the window.\nNico: Hmm. That's actually a good idea.",
+    "texto_pt": "Nico: A mamãe disse que a gente tem que arrumar o quarto antes do jantar.\nEli: Mas o seu lado é que está bagunçado. Olha quanta roupa!\nNico: O seu lado não é melhor. Tem giz de cera por todo lado.\nEli: Isso não é giz de cera. São os meus materiais de arte.\nNico: Tá bom, tá bom. Vamos fazer um acordo. Eu recolho minhas roupas, e você guarda seus gizes.\nEli: Beleza. Mas posso colocar minha cama perto da janela?\nNico: De jeito nenhum! Eu preciso da janela para a minha planta.\nEli: Então vamos pedir para a mamãe comprar uma segunda planta, e a gente divide a janela.\nNico: Hum. Essa é uma boa ideia, na verdade.",
+    "palavras_chave": [
+      {
+        "en": "messy",
+        "pt": "bagunçado"
+      },
+      {
+        "en": "make a deal",
+        "pt": "fazer um acordo"
+      },
+      {
+        "en": "put away",
+        "pt": "guardar"
+      },
+      {
+        "en": "No way!",
+        "pt": "De jeito nenhum!"
+      },
+      {
+        "en": "share",
+        "pt": "dividir, compartilhar"
+      }
+    ],
+    "num_palavras": 105
+  },
+  {
+    "id": "casa-b1-01",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "dividir apartamento",
+    "titulo": "The Roommate Interview",
+    "texto_en": "When my roommate moved out in August, I had to find someone new quickly. I could not afford the rent alone. I put a notice on the board at the library and received six messages.\n\nI decided to meet each person for coffee, almost like a job interview. Some of them were friendly, but a few had habits that worried me. One man said he practiced the drums at midnight. Another wanted to bring his three snakes.\n\nThen I met Yuki. She works as a nurse, so she is rarely home, and she is calm and organized. Although she was a stranger, I felt comfortable right away.\n\nWe have lived together for four months now. We have had small disagreements, for example about the thermostat, but we always talk about it. If I had chosen the first person who replied, I would probably be unhappy today. Yuki also brought a small lamp for the living room, and now the apartment feels more like a real home than a place to sleep.",
+    "texto_pt": "Quando minha colega de apartamento se mudou em agosto, eu precisei achar alguém novo rápido. Não tinha como pagar o aluguel sozinho. Coloquei um aviso no quadro da biblioteca e recebi seis mensagens.\n\nDecidi encontrar cada pessoa para um café, quase como uma entrevista de emprego. Algumas eram simpáticas, mas algumas tinham hábitos que me preocuparam. Um homem disse que treinava bateria à meia-noite. Outro queria trazer as três cobras dele.\n\nAí conheci a Yuki. Ela é enfermeira, então quase nunca está em casa, e é calma e organizada. Embora fosse uma estranha, me senti à vontade na hora.\n\nJá moramos juntos há quatro meses. Tivemos pequenos desentendimentos, por exemplo sobre o termostato, mas sempre conversamos. Se eu tivesse escolhido a primeira pessoa que respondeu, provavelmente estaria infeliz hoje. A Yuki também trouxe um abajur para a sala, e agora o apartamento parece mais um lar de verdade do que um lugar para dormir.",
+    "palavras_chave": [
+      {
+        "en": "afford",
+        "pt": "ter dinheiro para pagar"
+      },
+      {
+        "en": "notice",
+        "pt": "aviso, anúncio"
+      },
+      {
+        "en": "rarely",
+        "pt": "raramente"
+      },
+      {
+        "en": "disagreement",
+        "pt": "desentendimento"
+      },
+      {
+        "en": "right away",
+        "pt": "na hora, imediatamente"
+      }
+    ],
+    "num_palavras": 171
+  },
+  {
+    "id": "casa-b1-02",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "rotina da manhã",
+    "titulo": "The Calm Hour",
+    "texto_en": "I used to wake up at the last possible minute and rush through the morning. Then, about a year ago, my doctor told me that my stress was too high. She suggested that I change my routine.\n\nAt first, I thought it was ridiculous. Why would I get up earlier on purpose? However, I tried it. Now my alarm rings at five forty-five, and I have one quiet hour before my family wakes up.\n\nI make tea, sit by the window, and write in a notebook. Sometimes I just watch the street change from dark to light. Nobody asks me for anything during that hour.\n\nBecause of this small habit, my mornings are less chaotic. When the children finally come downstairs, I am relaxed, and I can actually enjoy breakfast with them instead of shouting about shoes. My husband has even started copying me. On weekends, we sit together and share the silence, which is a gift I never expected.",
+    "texto_pt": "Eu costumava acordar no último minuto possível e passar a manhã correndo. Aí, há cerca de um ano, minha médica me disse que meu estresse estava alto demais. Ela sugeriu que eu mudasse minha rotina.\n\nNo começo, achei ridículo. Por que eu acordaria mais cedo de propósito? Mesmo assim, tentei. Agora meu despertador toca às cinco e quarenta e cinco, e eu tenho uma hora tranquila antes de a família acordar.\n\nPreparo um chá, sento perto da janela e escrevo num caderno. Às vezes só fico vendo a rua passar do escuro para o claro. Ninguém me pede nada nessa hora.\n\nPor causa desse pequeno hábito, minhas manhãs são menos caóticas. Quando as crianças finalmente descem, estou relaxada, e consigo de fato aproveitar o café da manhã com elas, em vez de gritar por causa de sapatos. Meu marido até começou a me imitar. Nos fins de semana, sentamos juntos e dividimos o silêncio, um presente que eu nunca esperava.",
+    "palavras_chave": [
+      {
+        "en": "rush",
+        "pt": "correr, fazer às pressas"
+      },
+      {
+        "en": "on purpose",
+        "pt": "de propósito"
+      },
+      {
+        "en": "routine",
+        "pt": "rotina"
+      },
+      {
+        "en": "because of",
+        "pt": "por causa de"
+      },
+      {
+        "en": "relaxed",
+        "pt": "relaxado"
+      }
+    ],
+    "num_palavras": 160
+  },
+  {
+    "id": "casa-b1-03",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "cozinhar",
+    "titulo": "The Recipe That Never Works",
+    "texto_en": "Every year at the holidays, my mother-in-law makes a rice pudding that everybody loves. For ten years, I have asked her for the recipe, and she has always said the same thing: \"A little of this, a little of that.\"\n\nLast month, I finally asked if I could stand next to her while she cooked. She agreed, although she seemed a bit nervous. I took notes and measured everything secretly with a spoon.\n\nIt turned out that her \"little bit\" of cinnamon was nearly three spoons. And she stirred the pot for almost an hour without stopping.\n\nI made the pudding at home last weekend. It was good, but it wasn't the same. My husband said, \"It's perfect.\" I think he was being kind. Maybe the secret ingredient is her patience, and that's something I can't measure. Next winter, I will ask her to teach me again, and this time I will not bring a spoon. I will just watch.",
+    "texto_pt": "Todo ano nas festas de fim de ano, minha sogra faz um arroz-doce que todo mundo adora. Há dez anos eu peço a receita, e ela sempre diz a mesma coisa: \"Um pouco disto, um pouco daquilo.\"\n\nMês passado, finalmente perguntei se podia ficar ao lado dela enquanto cozinhava. Ela concordou, embora parecesse um pouco nervosa. Fiz anotações e medi tudo em segredo com uma colher.\n\nDescobri que o \"pouquinho\" de canela dela era quase três colheres. E ela mexeu a panela por quase uma hora sem parar.\n\nFiz o doce em casa no fim de semana passado. Ficou bom, mas não igual. Meu marido disse: — Está perfeito. Acho que ele estava sendo gentil. Talvez o ingrediente secreto seja a paciência dela, e isso eu não consigo medir. No próximo inverno, vou pedir que ela me ensine de novo, e dessa vez não vou levar colher nenhuma. Vou só observar.",
+    "palavras_chave": [
+      {
+        "en": "mother-in-law",
+        "pt": "sogra"
+      },
+      {
+        "en": "measure",
+        "pt": "medir"
+      },
+      {
+        "en": "it turned out that",
+        "pt": "acabou que, descobri que"
+      },
+      {
+        "en": "stir",
+        "pt": "mexer"
+      },
+      {
+        "en": "ingredient",
+        "pt": "ingrediente"
+      }
+    ],
+    "num_palavras": 160
+  },
+  {
+    "id": "casa-b1-04",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "fazer compras para a casa",
+    "titulo": "Comparing Prices",
+    "texto_en": "Since we bought our house, my wife and I have been trying to save money on groceries. Last month, we spent far more than we planned, so we sat down and made a budget.\n\nFirst, we started comparing prices. A big supermarket was cheaper for rice and cleaning products, but the small market near our house had better vegetables. We also noticed that bigger packages are not always a better deal. Sometimes the small bottle costs less per ounce.\n\nNow we write a list before we go, and we never shop when we are hungry. That rule alone has saved us a lot of money. Unfortunately, we still buy candy when our daughter looks at us with sad eyes.\n\nIf we keep this up, we will save enough for a new refrigerator by spring. It is not very exciting, but seeing the number in our account grow every month makes us feel more secure about the future.",
+    "texto_pt": "Desde que compramos nossa casa, minha esposa e eu estamos tentando economizar no supermercado. No mês passado, gastamos bem mais do que o planejado, então sentamos e fizemos um orçamento.\n\nPrimeiro, começamos a comparar preços. O supermercado grande era mais barato para arroz e produtos de limpeza, mas a mercearia perto de casa tinha verduras melhores. Também percebemos que embalagens maiores nem sempre são melhor negócio. Às vezes a garrafa pequena sai mais barata, proporcionalmente.\n\nAgora fazemos uma lista antes de ir e nunca vamos às compras com fome. Só essa regra já nos poupou muito dinheiro. Infelizmente, ainda compramos doce quando nossa filha olha para nós com olhos tristes.\n\nSe continuarmos assim, vamos juntar o suficiente para uma geladeira nova até a primavera. Não é muito empolgante, mas ver o número da nossa conta crescer todo mês nos deixa mais seguros em relação ao futuro.",
+    "palavras_chave": [
+      {
+        "en": "save money",
+        "pt": "economizar"
+      },
+      {
+        "en": "budget",
+        "pt": "orçamento"
+      },
+      {
+        "en": "compare",
+        "pt": "comparar"
+      },
+      {
+        "en": "a better deal",
+        "pt": "um negócio melhor"
+      },
+      {
+        "en": "keep up",
+        "pt": "manter, continuar"
+      }
+    ],
+    "num_palavras": 157
+  },
+  {
+    "id": "casa-b1-05",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "limpeza",
+    "titulo": "A Fair Chore Chart",
+    "texto_en": "In our family, the question of chores used to cause a lot of arguments. My teenage son thought he did everything, and my daughter thought the same. Honestly, they were both exaggerating.\n\nLast month, I proposed a new system. We wrote every task on a piece of paper: washing dishes, taking out the trash, vacuuming, folding laundry, and so on. Then each person picked tasks from a bowl, and we changed them every week.\n\nThere were some complaints at first. My son got the bathroom twice in a row and was not happy. However, after a few weeks, everyone accepted the system, because it felt fair.\n\nI have noticed that the house is cleaner than it has ever been. And, even better, nobody has complained about \"doing everything\" since we started. Yesterday my daughter even offered to trade tasks with her brother, just to be nice. I almost fell off my chair.",
+    "texto_pt": "Na nossa família, a questão das tarefas de casa causava muita discussão. Meu filho adolescente achava que fazia tudo, e minha filha achava o mesmo. Para ser honesta, os dois estavam exagerando.\n\nNo mês passado, propus um sistema novo. Escrevemos cada tarefa num pedaço de papel: lavar a louça, levar o lixo para fora, passar o aspirador, dobrar a roupa e assim por diante. Depois cada pessoa sorteou tarefas de uma tigela, e trocávamos toda semana.\n\nNo começo, houve algumas reclamações. Meu filho pegou o banheiro duas vezes seguidas e não gostou. Porém, depois de algumas semanas, todos aceitaram o sistema, porque parecia justo.\n\nPercebi que a casa está mais limpa do que nunca. E, melhor ainda, ninguém reclamou de \"fazer tudo\" desde que começamos. Ontem minha filha até se ofereceu para trocar de tarefa com o irmão, só por gentileza. Quase caí da cadeira.",
+    "palavras_chave": [
+      {
+        "en": "chore",
+        "pt": "tarefa doméstica"
+      },
+      {
+        "en": "exaggerate",
+        "pt": "exagerar"
+      },
+      {
+        "en": "fold",
+        "pt": "dobrar"
+      },
+      {
+        "en": "complaint",
+        "pt": "reclamação"
+      },
+      {
+        "en": "in a row",
+        "pt": "seguidos"
+      }
+    ],
+    "num_palavras": 152
+  },
+  {
+    "id": "casa-b1-06",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "conserto em casa",
+    "titulo": "A Message to the Landlord",
+    "texto_en": "Hi Mr. Bennett,\n\nI'm writing about the heating in apartment 4C. Since last Monday, the radiator in the living room has not been working. The other rooms are fine, but the living room is very cold at night. Because of the weather, it's hard to stay there.\n\nI tried to fix it myself. I opened the valve and let some air out, as the instructions on the website said, but nothing changed.\n\nCould someone come and look at it this week? I'm home after five o'clock on weekdays, and all day on Saturday. If you need to enter while I'm out, you can leave a message and I'll arrange it.\n\nAlso, if the repair costs more than the usual amount, please let me know before you start.\n\nI am sorry to bother you with this, but I really don't want my plants to freeze, and I would hate to get sick before the holidays.\n\nThank you for your help,\nMarisol Ortega",
+    "texto_pt": "Olá, Sr. Bennett,\n\nEstou escrevendo sobre o aquecimento do apartamento 4C. Desde segunda-feira passada, o radiador da sala não está funcionando. Os outros cômodos estão bem, mas a sala fica muito fria à noite. Por causa do tempo, é difícil ficar lá.\n\nTentei consertar sozinha. Abri a válvula e deixei sair um pouco de ar, como diziam as instruções do site, mas nada mudou.\n\nAlguém poderia vir dar uma olhada esta semana? Estou em casa depois das cinco nos dias de semana e o dia todo no sábado. Se precisarem entrar enquanto eu estiver fora, deixem uma mensagem e eu organizo.\n\nAlém disso, se o conserto custar mais do que o valor de costume, por favor me avise antes de começar.\n\nSinto muito incomodar com isso, mas eu realmente não quero que minhas plantas congelem, e odiaria ficar doente antes das festas.\n\nObrigada pela ajuda,\nMarisol Ortega",
+    "palavras_chave": [
+      {
+        "en": "heating",
+        "pt": "aquecimento"
+      },
+      {
+        "en": "radiator",
+        "pt": "radiador"
+      },
+      {
+        "en": "valve",
+        "pt": "válvula"
+      },
+      {
+        "en": "arrange",
+        "pt": "organizar, combinar"
+      },
+      {
+        "en": "repair",
+        "pt": "conserto"
+      }
+    ],
+    "num_palavras": 161
+  },
+  {
+    "id": "casa-b1-07",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "mudança",
+    "titulo": "Packing Up Twenty Years",
+    "texto_en": "We are moving next month, and I never expected packing to be so emotional. We have lived in this house for twenty years, and every drawer holds a memory.\n\nYesterday, I found a box of my children's drawings in the attic. My daughter had written \"Best Mom Ever\" on one of them, in crooked letters. I sat on the floor for half an hour, just looking at them.\n\nMy husband says we should throw away anything we haven't used in five years. He is right, of course, but it is easier said than done. I have already filled three bags for donation, and I am still not finished.\n\nAlthough I am excited about the new apartment, I know I will miss this place. If I could, I would pack the garden into a box and take it with me. My husband just laughed and handed me a tissue. Tomorrow we will start on the garage, and I think that will be even harder.",
+    "texto_pt": "Vamos nos mudar no mês que vem, e eu nunca imaginei que fazer as malas seria tão emocionante. Moramos nesta casa há vinte anos, e cada gaveta guarda uma lembrança.\n\nOntem, achei no sótão uma caixa com desenhos dos meus filhos. Minha filha tinha escrito \"A Melhor Mãe do Mundo\" num deles, com letras tortas. Fiquei meia hora sentada no chão, só olhando.\n\nMeu marido diz que devemos jogar fora tudo o que não usamos há cinco anos. Ele tem razão, claro, mas é mais fácil falar do que fazer. Já enchi três sacos para doação, e ainda não terminei.\n\nEmbora eu esteja animada com o apartamento novo, sei que vou sentir falta deste lugar. Se pudesse, eu colocaria o jardim numa caixa e levaria comigo. Meu marido só riu e me passou um lenço de papel. Amanhã começamos pela garagem, e acho que vai ser ainda mais difícil.",
+    "palavras_chave": [
+      {
+        "en": "pack",
+        "pt": "empacotar, fazer as malas"
+      },
+      {
+        "en": "drawer",
+        "pt": "gaveta"
+      },
+      {
+        "en": "attic",
+        "pt": "sótão"
+      },
+      {
+        "en": "crooked",
+        "pt": "torto"
+      },
+      {
+        "en": "easier said than done",
+        "pt": "mais fácil falar do que fazer"
+      }
+    ],
+    "num_palavras": 163
+  },
+  {
+    "id": "casa-b1-08",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "vizinhos",
+    "titulo": "The Block Party",
+    "texto_en": "When we moved to Maple Court, we didn't know any of our neighbors. People waved from their cars, but nobody stopped to talk. It felt a little lonely, especially for my kids.\n\nIn June, a woman named Rosalind put a flyer on every door. It said: \"Street party on Saturday. Bring a dish or a chair!\" My husband was unsure, but I convinced him to go.\n\nIt turned out to be a great afternoon. Someone had closed the street with cones, and children were riding bikes in the middle of it. We tried food from at least six countries. An older man named Mr. Petrov played the accordion, and even the shy teenagers danced.\n\nSince then, we have borrowed ladders, shared tools, and watched each other's cats. We still don't see everyone every day, but now we know who to call if we need help. Last week, Rosalind started planning another party for the fall, and this time I offered to help organize it.",
+    "texto_pt": "Quando nos mudamos para o Maple Court, não conhecíamos nenhum vizinho. As pessoas acenavam de dentro dos carros, mas ninguém parava para conversar. Dava uma certa solidão, principalmente para os meus filhos.\n\nEm junho, uma mulher chamada Rosalind colocou um panfleto em cada porta. Dizia: \"Festa na rua no sábado. Traga um prato ou uma cadeira!\" Meu marido ficou em dúvida, mas eu o convenci a ir.\n\nAcabou sendo uma tarde ótima. Alguém tinha fechado a rua com cones, e as crianças andavam de bicicleta no meio dela. Provamos comida de pelo menos seis países. Um senhor chamado Sr. Petrov tocou acordeão, e até os adolescentes tímidos dançaram.\n\nDesde então, já pegamos escada emprestada, dividimos ferramentas e cuidamos dos gatos uns dos outros. Ainda não vemos todo mundo todo dia, mas agora sabemos a quem ligar se precisarmos de ajuda. Semana passada, a Rosalind começou a planejar outra festa para o outono, e dessa vez eu me ofereci para ajudar a organizar.",
+    "palavras_chave": [
+      {
+        "en": "wave",
+        "pt": "acenar"
+      },
+      {
+        "en": "flyer",
+        "pt": "panfleto"
+      },
+      {
+        "en": "convince",
+        "pt": "convencer"
+      },
+      {
+        "en": "borrow",
+        "pt": "pegar emprestado"
+      },
+      {
+        "en": "ladder",
+        "pt": "escada (de mão)"
+      }
+    ],
+    "num_palavras": 164
+  },
+  {
+    "id": "casa-b1-09",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "crianças e escola dos filhos",
+    "titulo": "The Science Fair",
+    "texto_en": "My daughter Camila has been working on a science project for two weeks. She wanted to find out whether plants grow better with music. I thought it was a strange idea, but I kept quiet and helped her set up the experiment.\n\nWe put three small bean plants in the kitchen. One heard classical music, one heard loud rock, and one heard nothing at all. Every day, Camila measured the plants and wrote the numbers in a chart.\n\nOn the day of the fair, she was very nervous. When her turn came, she forgot half of her speech, but she explained her results clearly. Although the differences were small, the plant with the classical music was the tallest.\n\nShe didn't win a prize. However, on the way home, she said, \"I don't care. I want to try it again with flowers.\" That made me prouder than any trophy could. Next year, she says she wants to build a small greenhouse in our yard, so I should probably start saving money now.",
+    "texto_pt": "Minha filha Camila está trabalhando num projeto de ciências há duas semanas. Ela queria descobrir se as plantas crescem melhor com música. Achei a ideia estranha, mas fiquei quieta e ajudei a montar o experimento.\n\nColocamos três pezinhos de feijão na cozinha. Um ouvia música clássica, outro ouvia rock alto e o terceiro não ouvia nada. Todo dia, a Camila media as plantas e anotava os números numa tabela.\n\nNo dia da feira, ela estava muito nervosa. Quando chegou a vez dela, esqueceu metade do discurso, mas explicou os resultados com clareza. Embora as diferenças fossem pequenas, a planta da música clássica foi a mais alta.\n\nEla não ganhou prêmio. Porém, no caminho de casa, disse: — Não me importo. Quero tentar de novo com flores. Isso me deixou mais orgulhosa do que qualquer troféu. Ano que vem, ela diz que quer construir uma pequena estufa no nosso quintal, então eu provavelmente devo começar a guardar dinheiro agora.",
+    "palavras_chave": [
+      {
+        "en": "science fair",
+        "pt": "feira de ciências"
+      },
+      {
+        "en": "set up",
+        "pt": "montar, preparar"
+      },
+      {
+        "en": "experiment",
+        "pt": "experimento"
+      },
+      {
+        "en": "result",
+        "pt": "resultado"
+      },
+      {
+        "en": "prize",
+        "pt": "prêmio"
+      }
+    ],
+    "num_palavras": 171
+  },
+  {
+    "id": "casa-b1-10",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "avós",
+    "titulo": "Learning from Grandpa",
+    "texto_en": "My grandfather is eighty-two, and he still lives in the same house where he was born. Last summer, I stayed with him for a month, and I learned more than I expected.\n\nEach morning, he woke me up at six to feed the chickens. I complained at first, but I soon began to enjoy it. He taught me how to fix a fence, how to tell when rain was coming, and how to make bread without a recipe.\n\nWhat surprised me most were his stories. He told me about his first job, about the winter when the river froze, and about how he met my grandmother. I had heard parts of them before, but never the whole thing.\n\nI have been calling him every Sunday since I came back. If I hadn't spent that month with him, I think we would still be strangers in some ways. Next summer, I plan to go back, and this time I want to record him telling his stories, so that I never forget them.",
+    "texto_pt": "Meu avô tem oitenta e dois anos e ainda mora na mesma casa onde nasceu. No verão passado, fiquei um mês com ele e aprendi mais do que esperava.\n\nToda manhã, ele me acordava às seis para dar comida às galinhas. No começo reclamei, mas logo comecei a gostar. Ele me ensinou a consertar uma cerca, a perceber quando a chuva está chegando e a fazer pão sem receita.\n\nO que mais me surpreendeu foram as histórias dele. Ele me contou do primeiro emprego, do inverno em que o rio congelou e de como conheceu minha avó. Eu já tinha ouvido partes delas, mas nunca a história inteira.\n\nDesde que voltei, ligo para ele todo domingo. Se eu não tivesse passado aquele mês com ele, acho que ainda seríamos estranhos em alguns aspectos. No próximo verão, pretendo voltar, e dessa vez quero gravar ele contando as histórias, para nunca esquecê-las.",
+    "palavras_chave": [
+      {
+        "en": "feed",
+        "pt": "alimentar, dar comida"
+      },
+      {
+        "en": "fence",
+        "pt": "cerca"
+      },
+      {
+        "en": "complain",
+        "pt": "reclamar"
+      },
+      {
+        "en": "surprise",
+        "pt": "surpreender"
+      },
+      {
+        "en": "stranger",
+        "pt": "estranho, desconhecido"
+      }
+    ],
+    "num_palavras": 171
+  },
+  {
+    "id": "casa-b1-11",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "animais de estimação",
+    "titulo": "A Dog Changes the House",
+    "texto_en": "We never planned to get a dog. My son had asked for one for years, and we always said no. Then, last winter, a friend's dog had puppies, and my son came home with a photo that I could not resist.\n\nNaturally, the first weeks were difficult. The puppy chewed my shoes, cried at night, and made a mess on the carpet. I wondered if we had made a terrible mistake.\n\nHowever, little by little, things changed. We started taking walks together every evening, something we had never done as a family. My husband, who used to stay on the couch after work, now throws a ball in the yard.\n\nIf someone had told me a year ago that a small dog would bring us closer, I wouldn't have believed it. Now I can't imagine the house without him. Even our neighbors say hello now, because they all know the puppy's name. Strangely, they still don't remember ours.",
+    "texto_pt": "Nunca planejamos ter um cachorro. Meu filho pedia um havia anos, e sempre dizíamos não. Aí, no inverno passado, a cachorra de um amigo teve filhotes, e meu filho voltou para casa com uma foto a que eu não consegui resistir.\n\nNaturalmente, as primeiras semanas foram difíceis. O filhote mastigou meus sapatos, chorou à noite e fez sujeira no carpete. Eu me perguntei se tínhamos cometido um erro terrível.\n\nPorém, aos poucos, as coisas mudaram. Começamos a passear juntos toda tarde, algo que nunca tínhamos feito como família. Meu marido, que antes ficava no sofá depois do trabalho, agora joga bola no quintal.\n\nSe alguém tivesse me dito, um ano atrás, que um cachorrinho nos aproximaria, eu não teria acreditado. Agora não consigo imaginar a casa sem ele. Até os vizinhos nos cumprimentam agora, porque todos sabem o nome do filhote. Curiosamente, ainda não lembram o nosso.",
+    "palavras_chave": [
+      {
+        "en": "puppy",
+        "pt": "filhote"
+      },
+      {
+        "en": "resist",
+        "pt": "resistir"
+      },
+      {
+        "en": "chew",
+        "pt": "mastigar"
+      },
+      {
+        "en": "little by little",
+        "pt": "aos poucos"
+      },
+      {
+        "en": "bring closer",
+        "pt": "aproximar"
+      }
+    ],
+    "num_palavras": 158
+  },
+  {
+    "id": "casa-b1-12",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "aniversário em família",
+    "titulo": "Fifty Candles",
+    "texto_en": "My mother turned fifty last week, and my brother and I wanted to do something special. She never asks for anything, and she usually spends her birthday cooking for other people.\n\nWe decided to reverse the roles. Early in the morning, we sent her to a spa with my aunt, and we took over the kitchen. My brother, who can barely boil an egg, made a lasagna by following a video. It took him four hours, and the kitchen looked like a battlefield.\n\nWhen my mother came back, the table was set, and the whole family was waiting. She looked around and said, \"I'm not sure whether to laugh or cry.\" Then she tasted the lasagna and said it was the best she had ever eaten, which we both knew was a lie.\n\nAlthough the evening was far from perfect, nobody cared. It was the first time she had really relaxed on her birthday. Next year, we are already planning to rent a small restaurant for her, with a real cook, so that nobody has to wash the dishes.",
+    "texto_pt": "Minha mãe fez cinquenta anos na semana passada, e meu irmão e eu queríamos fazer algo especial. Ela nunca pede nada e costuma passar o aniversário cozinhando para os outros.\n\nDecidimos inverter os papéis. De manhã cedo, mandamos ela para um spa com minha tia, e assumimos a cozinha. Meu irmão, que mal sabe ferver um ovo, fez uma lasanha seguindo um vídeo. Levou quatro horas, e a cozinha parecia um campo de batalha.\n\nQuando minha mãe voltou, a mesa estava posta, e a família toda esperava. Ela olhou em volta e disse: — Não sei se rio ou se choro. Depois provou a lasanha e disse que era a melhor que já tinha comido, o que nós dois sabíamos que era mentira.\n\nEmbora a noite estivesse longe de ser perfeita, ninguém ligou. Foi a primeira vez que ela realmente relaxou no próprio aniversário. No ano que vem, já estamos planejando alugar um restaurantezinho para ela, com um cozinheiro de verdade, para que ninguém precise lavar a louça.",
+    "palavras_chave": [
+      {
+        "en": "reverse",
+        "pt": "inverter"
+      },
+      {
+        "en": "take over",
+        "pt": "assumir"
+      },
+      {
+        "en": "barely",
+        "pt": "mal, por pouco"
+      },
+      {
+        "en": "the table was set",
+        "pt": "a mesa estava posta"
+      },
+      {
+        "en": "relax",
+        "pt": "relaxar"
+      }
+    ],
+    "num_palavras": 179
+  },
+  {
+    "id": "casa-b1-13",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "refeição juntos",
+    "titulo": "The Phone Basket",
+    "texto_en": "A few months ago, I noticed that my family ate dinner together but never really talked. Everyone looked at a screen. My husband checked the news, my teenage daughter texted her friends, and I answered work emails.\n\nI proposed an experiment: a basket by the door where we put our phones during dinner. Nobody liked the idea at first. My daughter said she would feel \"disconnected,\" and my husband worried that he might miss something important.\n\nNevertheless, we tried it for one week. The first dinner was awkward, with long silences. By the third night, however, we were laughing about a story my husband told about his first car.\n\nWe have kept the basket for two months now. Dinner takes longer, but I have learned more about my family in these two months than in the whole year before. Last Friday, my daughter was the one who reminded us to put the phones in the basket, and she even added a rule: no phones until dessert is finished.",
+    "texto_pt": "Alguns meses atrás, notei que minha família jantava junta, mas nunca conversava de verdade. Todo mundo olhava para uma tela. Meu marido via as notícias, minha filha adolescente mandava mensagens para as amigas e eu respondia e-mails do trabalho.\n\nPropus um experimento: uma cesta perto da porta onde colocaríamos os celulares durante o jantar. Ninguém gostou da ideia no começo. Minha filha disse que se sentiria \"desconectada\", e meu marido temia perder algo importante.\n\nMesmo assim, tentamos por uma semana. O primeiro jantar foi constrangedor, com longos silêncios. Na terceira noite, porém, já estávamos rindo de uma história que meu marido contou sobre o primeiro carro dele.\n\nMantemos a cesta há dois meses. O jantar demora mais, mas aprendi mais sobre minha família nesses dois meses do que em todo o ano anterior. Na sexta passada, foi minha filha quem nos lembrou de colocar os celulares na cesta, e ela ainda acrescentou uma regra: nada de celular até acabar a sobremesa.",
+    "palavras_chave": [
+      {
+        "en": "screen",
+        "pt": "tela"
+      },
+      {
+        "en": "text",
+        "pt": "mandar mensagem de texto"
+      },
+      {
+        "en": "nevertheless",
+        "pt": "mesmo assim, no entanto"
+      },
+      {
+        "en": "awkward",
+        "pt": "constrangedor"
+      },
+      {
+        "en": "silence",
+        "pt": "silêncio"
+      }
+    ],
+    "num_palavras": 168
+  },
+  {
+    "id": "casa-b1-14",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "contas da casa",
+    "titulo": "Splitting the Costs",
+    "texto_en": "Dear Lucas and Hannah,\n\nI've gone through the bills for the last three months, and I think we should talk about how we divide them. Right now, we split everything in three, but Hannah works from home and uses much more electricity and internet than the rest of us.\n\nI'm not trying to start an argument. I just want the system to feel fair to everybody. If we change it, I suggest that we keep the rent equal and divide the utilities by use.\n\nI also made a shared spreadsheet where we can all enter the bills as soon as they arrive. That way, nobody has to remember who paid what. I have already put in the numbers for October.\n\nCould we meet on Sunday evening to discuss it? I'll make dinner, and I promise to be flexible.\n\nIf either of you prefers a different system, I am open to hearing it, because the most important thing is that we all feel comfortable at home.\n\nBest,\nGabriel",
+    "texto_pt": "Queridos Lucas e Hannah,\n\nRevisei as contas dos últimos três meses e acho que a gente deveria conversar sobre como dividi-las. Hoje dividimos tudo por três, mas a Hannah trabalha de casa e usa muito mais energia e internet do que o resto de nós.\n\nNão estou querendo começar uma briga. Só quero que o sistema pareça justo para todo mundo. Se mudarmos, sugiro que o aluguel continue igual e que as contas de consumo sejam divididas conforme o uso.\n\nTambém criei uma planilha compartilhada onde todos podemos lançar as contas assim que chegarem. Assim ninguém precisa lembrar quem pagou o quê. Já coloquei os valores de outubro.\n\nPodemos nos reunir no domingo à noite para discutir? Eu faço o jantar e prometo ser flexível.\n\nSe algum de vocês preferir outro sistema, estou aberto a ouvir, porque o mais importante é que todos nos sintamos à vontade em casa.\n\nAbraços,\nGabriel",
+    "palavras_chave": [
+      {
+        "en": "split",
+        "pt": "dividir"
+      },
+      {
+        "en": "utilities",
+        "pt": "contas de consumo (luz, água, gás)"
+      },
+      {
+        "en": "spreadsheet",
+        "pt": "planilha"
+      },
+      {
+        "en": "shared",
+        "pt": "compartilhado"
+      },
+      {
+        "en": "flexible",
+        "pt": "flexível"
+      }
+    ],
+    "num_palavras": 167
+  },
+  {
+    "id": "casa-b1-15",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "plantas e jardim",
+    "titulo": "The Tree We Planted",
+    "texto_en": "When my daughter was born, my husband and I planted a small apple tree in our backyard. We promised ourselves that we would take care of it as carefully as we took care of her.\n\nIn the beginning, the tree seemed so fragile that a strong wind might break it. We tied it to a stick and watered it every day. Some years, we got only three apples, and my daughter, who was little, insisted on cutting each one into tiny pieces to share with the whole family.\n\nNow she is twelve, and the tree is taller than the house. Last autumn, it gave us more apples than we could eat. We made pies, gave bags to the neighbors, and still had some left.\n\nSometimes I stand at the kitchen window and compare the two of them. They have both grown so quickly that I hardly noticed it happening. I hope that one day my granddaughter will sit under the same tree, and eat an apple, and ask me how it all began.",
+    "texto_pt": "Quando minha filha nasceu, meu marido e eu plantamos uma pequena macieira no quintal. Prometemos que cuidaríamos dela com o mesmo carinho com que cuidávamos da menina.\n\nNo começo, a árvore parecia tão frágil que um vento forte poderia quebrá-la. Amarramos num pedaço de pau e regávamos todo dia. Em alguns anos, tivemos só três maçãs, e minha filha, ainda pequena, insistia em cortar cada uma em pedacinhos para dividir com a família toda.\n\nAgora ela tem doze anos, e a árvore é mais alta que a casa. No outono passado, deu mais maçãs do que conseguimos comer. Fizemos tortas, demos sacolas aos vizinhos e ainda sobrou.\n\nÀs vezes fico na janela da cozinha e comparo as duas. As duas cresceram tão depressa que mal percebi acontecer. Espero que um dia minha neta se sente sob a mesma árvore, coma uma maçã e me pergunte como tudo começou.",
+    "palavras_chave": [
+      {
+        "en": "take care of",
+        "pt": "cuidar de"
+      },
+      {
+        "en": "fragile",
+        "pt": "frágil"
+      },
+      {
+        "en": "insist",
+        "pt": "insistir"
+      },
+      {
+        "en": "pie",
+        "pt": "torta"
+      },
+      {
+        "en": "hardly",
+        "pt": "mal, quase não"
+      }
+    ],
+    "num_palavras": 173
+  },
+  {
+    "id": "casa-b1-16",
+    "nivel": "B1",
+    "tema": "casa e família",
+    "situacao": "morar sozinho",
+    "titulo": "Six Months Alone",
+    "texto_en": "Last winter, after my divorce, I moved into a small one-bedroom apartment. I was afraid of the silence, and for the first few weeks I kept the television on all day, even when I wasn't watching it.\n\nLittle by little, I began to build a routine. I bought a plant, then a second one. I started cooking real meals instead of eating toast over the sink. I even learned to enjoy the evenings, when I could read without anyone asking me what was for dinner.\n\nOf course, there have been difficult moments. When the heater broke in January, I had to call the landlord, and I felt very alone. But my sister drove two hours to help me wait for the repairman.\n\nI have been here six months now. If someone asked me whether I'm happy, I would say not always, but I am proud that I did this by myself. Next month, I am planning to invite my neighbors for dinner, which would have been unthinkable last winter.",
+    "texto_pt": "No inverno passado, depois do meu divórcio, me mudei para um pequeno apartamento de um quarto. Eu tinha medo do silêncio, e nas primeiras semanas deixava a televisão ligada o dia inteiro, mesmo sem assistir.\n\nAos poucos, comecei a construir uma rotina. Comprei uma planta, depois uma segunda. Comecei a fazer refeições de verdade em vez de comer torrada em pé na pia. Até aprendi a gostar das noites, quando posso ler sem ninguém me perguntar o que tem para o jantar.\n\nClaro, houve momentos difíceis. Quando o aquecedor quebrou em janeiro, tive que ligar para o proprietário e me senti muito sozinho. Mas minha irmã dirigiu duas horas para me ajudar a esperar o técnico.\n\nEstou aqui há seis meses. Se alguém me perguntasse se estou feliz, eu diria que nem sempre, mas tenho orgulho de ter feito isso por conta própria. No mês que vem, pretendo convidar meus vizinhos para jantar, algo que seria impensável no inverno passado.",
+    "palavras_chave": [
+      {
+        "en": "divorce",
+        "pt": "divórcio"
+      },
+      {
+        "en": "silence",
+        "pt": "silêncio"
+      },
+      {
+        "en": "routine",
+        "pt": "rotina"
+      },
+      {
+        "en": "repairman",
+        "pt": "técnico, consertador"
+      },
+      {
+        "en": "by myself",
+        "pt": "sozinho, por conta própria"
+      }
+    ],
+    "num_palavras": 169
+  }
+]

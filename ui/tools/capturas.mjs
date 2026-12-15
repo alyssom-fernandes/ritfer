@@ -100,10 +100,18 @@ for (const f of formatos) {
     await espera(1200);
     await foto("02-hoje");
     if (f.nome === "pc") {
-      const b = await (await pg.$(".linha svg")).boundingBox();
+      const b = await (await pg.$(".calendario svg")).boundingBox();
       await pg.mouse.move(b.x + b.width * 0.35, b.y + b.height * 0.5);
       await foto("03-hoje-dica");
       await pg.mouse.move(0, 0);
+      // a outra vista do ano: a linha do ritmo (a escolha fica no aparelho; volta ao calendário)
+      await pg.click(".vistas button:has-text('Linha')");
+      await espera(700);
+      const l = await (await pg.$(".linha svg")).boundingBox();
+      await pg.mouse.move(l.x + l.width * 0.35, l.y + l.height * 0.5);
+      await foto("03c-hoje-linha");
+      await pg.mouse.move(0, 0);
+      await pg.click(".vistas button:has-text('Calendário')");
       // prova do foco de teclado: Tab até o prazo escolhido do plano
       for (let i = 0; i < 5; i++) await pg.keyboard.press("Tab");
       await foto("03b-hoje-foco");
@@ -201,15 +209,16 @@ if (!so || so === "a11y") {
     await foto("01-zoom200-hoje", true);
     await medir("hoje");
 
-    // teclado na linha do ritmo: Tab até ela, duas setas para a esquerda; o que o leitor ouve
-    await pg.focus(".linha .teclado");
+    // teclado no calendário do ritmo: foco nele, uma semana para trás e um dia para cima;
+    // o que o leitor ouve
+    await pg.focus(".calendario .teclado");
     await pg.keyboard.press("ArrowLeft");
-    await pg.keyboard.press("ArrowLeft");
-    await pg.locator(".linha").scrollIntoViewIfNeeded();
+    await pg.keyboard.press("ArrowUp");
+    await pg.locator(".calendario").scrollIntoViewIfNeeded();
     await foto("02-linha-teclado");
-    const linha = await pg.textContent(".linha [aria-live]");
-    await pg.keyboard.press("PageUp");
-    const linhaMes = await pg.textContent(".linha [aria-live]");
+    const linha = await pg.textContent(".calendario [aria-live]");
+    await pg.keyboard.press("Home");
+    const linhaMes = await pg.textContent(".calendario [aria-live]");
     await pg.evaluate(() => document.activeElement?.blur());
 
     await pg.click("nav button:has-text('Baralhos')");

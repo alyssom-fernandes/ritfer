@@ -1,28 +1,32 @@
 /* Ritfer: tokens de design.
-   Conceito: ritmo. Cada resposta é uma batida; a sessão, um compasso.
-   Papel e nanquim, como uma partitura impressa: papel quente, tinta escura e um só
-   acento de marca (vermelhão), usado com parcimônia: o ponto de hoje, a pausa
-   nomeada, os links. Foco e seleção são em tinta, para não brigar com as cores das
-   notas. Superfícies em degrau com filete de 1 px, em vez de sombra difusa.
-   Uma família (Mona Sans variável): largura expandida para números que contam
-   a história (acúmulo, cota), largura normal para o resto. */
+   Paleta índigo e lavanda (escolhida pelo autor em 15/12/2026): papel lavanda-claro,
+   tinta índigo e um só acento, o violeta (--marca), usado no que se faz ou se escolhe agora:
+   a aba ativa, os botões que começam ou fecham uma sessão, o dia de hoje no calendário,
+   os links. Sobre o acento o texto é sempre --marca-tinta (branco no claro, índigo no escuro).
+   O calendário usa o mesmo violeta em cinco intensidades.
+   Uma família (Mona Sans variável) em duas larguras: condensada e pesada nos títulos e nos
+   números que contam a história; normal no texto corrido. */
 
 :root {
   /* cor: funções, não enfeite */
-  --papel: #f3efe7;
-  --superficie: #fbf9f4;
-  --superficie-2: #ebe6dc;
-  --tinta: #1c1a16;
-  --grafite: #5d574c;
-  --nevoa: #a0998b;
-  --linha: rgb(28 26 22 / 0.1);
-  --linha-forte: rgb(28 26 22 / 0.2);
-  /* o acento: vermelhão escuro o bastante para texto (≥ 4,5:1 no papel) */
-  --ritmo: #b83a16;
-  --ritmo-suave: rgb(184 58 22 / 0.1);
-  /* a cor da marca (logo, ponto de hoje): mais viva, nunca usada em texto pequeno */
-  --marca: #e4572e;
-  --foco: #1c1a16;
+  --papel: #f3f1fb;
+  --superficie: #ffffff;
+  --superficie-2: #e8e5f6;
+  --tinta: #2a2560;
+  --grafite: #585380;
+  --nevoa: #9a96b8;
+  --linha: rgb(42 37 96 / 0.1);
+  --linha-forte: rgb(42 37 96 / 0.22);
+  /* o acento como texto (links, rótulos ativos): passa de 4,5:1 no papel e na superfície */
+  --ritmo: #5b3fff;
+  --ritmo-suave: rgb(91 63 255 / 0.08);
+  /* o acento como preenchimento; por cima dele, sempre --marca-tinta */
+  --marca: #5b3fff;
+  --marca-suave: rgb(91 63 255 / 0.22);
+  --marca-tinta: #ffffff;
+  --marca-sombra: #2f1aa8;
+  --marca-cartao: #8873ff; /* a dobra do cartão, no pingo do logotipo */
+  --foco: #5b3fff;
 
   /* as quatro notas, na semântica que o usuário de Anki já conhece */
   --nota-1: #e5484d;
@@ -32,18 +36,27 @@
 
   /* as notas como texto: no tema claro, o mesmo matiz mais escuro, para passar de 4,5:1
      sobre o papel e a superfície (medido em ui/tools/capturas.mjs, contraste-*.json) */
-  --nota-1-texto: #c9282f;
-  --nota-2-texto: #9e5410;
-  --nota-3-texto: #12795a;
-  --nota-4-texto: #2f5fcc;
+  --nota-1-texto: #c4252c;
+  --nota-2-texto: #9a520f;
+  --nota-3-texto: #11765a;
+  --nota-4-texto: #2c5bc6;
 
   /* contagens (só texto): novos, aprendizado, revisão */
-  --c-novo: #2f5fcc;
-  --c-aprendizado: #c9282f;
-  --c-revisao: #12795a;
+  --c-novo: #2c5bc6;
+  --c-aprendizado: #c4252c;
+  --c-revisao: #11765a;
+
+  /* o calendário: cinco tons de tinta sobre o papel (0 = nenhum estudo) */
+  --cal-0: rgb(42 37 96 / 0.07);
+  --cal-1: rgb(91 63 255 / 0.22);
+  --cal-2: rgb(91 63 255 / 0.45);
+  --cal-3: rgb(91 63 255 / 0.72);
+  --cal-4: #3a22c9;
 
   /* tipo: escala de terça maior (1,25) sobre 15 px; o miúdo não desce de 13 px */
   --fonte: "Mona Sans Variable", "Segoe UI Variable", system-ui, sans-serif;
+  --largura-titulo: 78%; /* títulos e números: condensada */
+  --peso-titulo: 780;
   --t-1: 0.8125rem; /* 13 */
   --t0: 0.9375rem;  /* 15 */
   --t1: 1.172rem;   /* 18,75 */
@@ -52,13 +65,14 @@
   --t4: 2.289rem;   /* 36,6 */
   --t5: 2.861rem;   /* 45,8 */
   --t6: 3.576rem;   /* 57,2 */
+  --t7: 4.47rem;    /* 71,5 */
 
   /* espaço: múltiplos de 4 */
   --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px; --e8: 64px;
 
-  /* raio por hierarquia, contido: o palco do cartão é o maior; controles quase retos */
-  --r-palco: 14px;
-  --r-controle: 6px;
+  /* raio por hierarquia: o palco do cartão é o maior; controles médios; marcas quase retas */
+  --r-palco: 18px;
+  --r-controle: 10px;
   --r-mini: 4px;
 
   /* movimento: entra rápido, assenta devagar */
@@ -68,25 +82,29 @@
   --d-media: 280ms;
   --d-lenta: 520ms;
 
-  /* degrau de superfície: filete de 1 px e uma sombra rente, sem halo */
-  --sombra-palco: 0 0 0 1px rgb(28 26 22 / 0.09), 0 1px 2px rgb(28 26 22 / 0.06), 0 8px 18px -12px rgb(28 26 22 / 0.18);
+  /* degrau de superfície: filete de 1 px e uma sombra rente e longa, sem halo */
+  --sombra-palco: 0 0 0 1px rgb(42 37 96 / 0.08), 0 1px 2px rgb(42 37 96 / 0.05), 0 14px 30px -18px rgb(42 37 96 / 0.3);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --papel: #131210;
-    --superficie: #1c1b18;
-    --superficie-2: #272521;
-    --tinta: #ede9e0;
-    --grafite: #a39c8f;
-    --nevoa: #6e685d;
-    --linha: rgb(237 233 224 / 0.09);
-    --linha-forte: rgb(237 233 224 / 0.18);
-    --ritmo: #ff8159;
-    --ritmo-suave: rgb(255 129 89 / 0.14);
-    --marca: #ff6a3d;
-    --foco: #ede9e0;
+    --papel: #141226;
+    --superficie: #1d1a36;
+    --superficie-2: #28244a;
+    --tinta: #efedff;
+    --grafite: #aba6d1;
+    --nevoa: #6c6794;
+    --linha: rgb(239 237 255 / 0.09);
+    --linha-forte: rgb(239 237 255 / 0.2);
+    --ritmo: #a28dff;
+    --ritmo-suave: rgb(162 141 255 / 0.12);
+    --marca: #a28dff;
+    --marca-suave: rgb(162 141 255 / 0.3);
+    --foco: #a28dff;
+    --marca-tinta: #141226;
+    --marca-sombra: #6a52d9;
+    --marca-cartao: #c9bdff;
     --nota-1: #ff6b6f;
     --nota-2: #e3954f;
     --nota-3: #3cc48f;
@@ -98,7 +116,12 @@
     --c-novo: #6b93ff;
     --c-aprendizado: #ff6b6f;
     --c-revisao: #3cc48f;
-    --sombra-palco: 0 0 0 1px rgb(237 233 224 / 0.08), 0 1px 0 rgb(0 0 0 / 0.3);
+    --cal-0: rgb(239 237 255 / 0.06);
+    --cal-1: rgb(162 141 255 / 0.25);
+    --cal-2: rgb(162 141 255 / 0.48);
+    --cal-3: rgb(162 141 255 / 0.75);
+    --cal-4: #c9bcff;
+    --sombra-palco: 0 0 0 1px rgb(236 238 243 / 0.08), 0 1px 0 rgb(0 0 0 / 0.3), 0 18px 36px -22px rgb(0 0 0 / 0.7);
     color-scheme: dark;
   }
 }
@@ -123,13 +146,30 @@ body {
 
 button { font: inherit; color: inherit; }
 
+/* títulos: condensados e pesados, com o espaço entre letras apertado na medida do corpo */
+h1, h2, h3 {
+  font-stretch: var(--largura-titulo);
+  font-weight: var(--peso-titulo);
+}
+
 :focus-visible {
   outline: 2px solid var(--foco);
   outline-offset: 2px;
   border-radius: var(--r-mini);
 }
 
-::selection { background: var(--ritmo-suave); }
+::selection { background: var(--marca-suave); color: inherit; }
+
+/* um rótulo no acento (a pausa, por exemplo); por cima dele o texto é sempre --marca-tinta */
+.marcado {
+  background: var(--marca);
+  color: var(--marca-tinta);
+  padding: 0 0.22em;
+  margin: 0 -0.22em;
+  border-radius: var(--r-mini);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 /* em tela de toque, teclas não têm função: as dicas somem */
 @media (hover: none) and (pointer: coarse) {

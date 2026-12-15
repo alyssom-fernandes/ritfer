@@ -11,6 +11,13 @@
 // Na primeira abertura não há coleção: a interface oferece importar um backup do
 // Anki (.colpkg), escolhido numa janela de arquivo aberta aqui, no lado Rust; a
 // interface nunca passa caminho de arquivo ao núcleo.
+//
+// Voz do Google (texto para fala): `tts_google` chama a API do Google Cloud Text-to-Speech
+// com a chave que o usuário digitou nas Preferências. A chamada sai daqui, e não da
+// interface, porque a política de conteúdo da janela só deixa a interface falar com o
+// núcleo. A chave vai no cabeçalho X-Goog-Api-Key, nunca na URL; só duas rotas passam
+// (a lista de vozes e a síntese). A trava de caracteres do mês fica na interface
+// (ui/src/lib/vozGoogle.ts), que conta antes de pedir.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -50,6 +57,95 @@ async fn ritfer(estado: tauri::State<'_, Estado>, pedido: String) -> Result<Stri
     })
     .await
     .map_err(|e| e.to_string())?
+}
+
+const GOOGLE_TTS: &str = "https://texttospeech.googleapis.com/v1/";
+
+/// Uma chamada à API de voz do Google: `voices?languageCode=..` (GET) ou
+/// `text:synthesize` (POST, com o corpo JSON). Devolve o JSON da resposta.
+#[tauri::command]
+async fn tts_google(rota: String, chave: String, corpo: Option<String>) -> Result<String, String> {
+    let chave = chave.trim();
+    if chave.is_empty() || chave.len() > 200 || !chave.chars().all(|c| c.is_ascii_graphic()) {
+        return Err("A chave da API está vazia ou tem caracteres inválidos.".into());
+    }
+    let sintese = rota == "text:synthesize";
+    let vozes = rota.starts_with("voices?languageCode=")
+        && rota["voices?languageCode=".len()..].chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
+    if !sintese && !vozes {
+        return Err("rota da API de voz não permitida".into());
+    }
+    // só nas compilações de desenvolvimento: um servidor falso local, para testar sem chave
+    let base = match std::env::var("RITFER_TTS_URL") {
+        Ok(u) if cfg!(debug_assertions) && u.starts_with("http://127.0.0.1:") => u,
+        _ => GOOGLE_TTS.to_string(),
+    };
+    let cliente = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(30))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let pedido = if sintese {
+        cliente
+            .post(format!("{base}{rota}"))
+            .header("Content-Type", "application/json; charset=utf-8")
+            .body(corpo.unwrap_or_default())
+    } else {
+        cliente.get(format!("{base}{rota}"))
+    };
+    let resposta = pedido
+        .header("X-Goog-Api-Key", chave)
+        .send()
+        .await
+        .map_err(|e| format!("Sem resposta do Google: {e}"))?;
+    let status = resposta.status();
+    let texto = resposta.text().await.map_err(|e| e.to_string())?;
+    if status.is_success() {
+        Ok(texto)
+    } else {
+        // a mensagem de erro do Google (sem a chave, que nunca volta na resposta)
+        let msg = serde_json::from_str::<serde_json::Value>(&texto)
+            .ok()
+            .and_then(|v| v["error"]["message"].as_str().map(str::to_string))
+            .unwrap_or_else(|| texto.chars().take(300).collect());
+        Err(format!("O Google recusou ({}): {msg}", status.as_u16()))
+    }
+}
+
+/// Gera frases com a IA da Groq (API compatível com a da OpenAI), com a chave do próprio
+/// usuário: só para a fábrica de cartões, quando o acervo não tem frase com a palavra.
+/// O corpo vem pronto da interface (ui/src/lib/idioma/ia.ts); aqui só a rota fixa e a chave.
+#[tauri::command]
+async fn ia_groq(chave: String, corpo: String) -> Result<String, String> {
+    let chave = chave.trim();
+    if chave.is_empty() || chave.len() > 200 || !chave.chars().all(|c| c.is_ascii_graphic()) {
+        return Err("A chave da Groq está vazia ou tem caracteres inválidos.".into());
+    }
+    if corpo.len() > 20_000 {
+        return Err("pedido grande demais".into());
+    }
+    let cliente = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(45))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let resposta = cliente
+        .post("https://api.groq.com/openai/v1/chat/completions")
+        .header("Content-Type", "application/json; charset=utf-8")
+        .bearer_auth(chave)
+        .body(corpo)
+        .send()
+        .await
+        .map_err(|e| format!("Sem resposta da Groq: {e}"))?;
+    let status = resposta.status();
+    let texto = resposta.text().await.map_err(|e| e.to_string())?;
+    if status.is_success() {
+        Ok(texto)
+    } else {
+        let msg = serde_json::from_str::<serde_json::Value>(&texto)
+            .ok()
+            .and_then(|v| v["error"]["message"].as_str().map(str::to_string))
+            .unwrap_or_else(|| texto.chars().take(300).collect());
+        Err(format!("A Groq recusou ({}): {msg}", status.as_u16()))
+    }
 }
 
 /// Abre a janela de arquivo, importa o .colpkg escolhido e abre a coleção.
@@ -170,7 +266,7 @@ fn main() {
                 _ => negar(404),
             }
         })
-        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao])
+        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, tts_google, ia_groq])
         .run(tauri::generate_context!())
         .expect("falha ao iniciar o Ritfer");
 }

@@ -21,6 +21,9 @@
     type Fala, type Gravacao,
   } from "../lib/voz";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
+  import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
+  import { aceitasDe, explicar } from "../lib/idioma/producao";
+  import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
 
   let { meta, baralho, origem, onsair, onbaralhos }: {
     meta: number;
@@ -85,6 +88,10 @@
   }
 
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
+  // botões à mostra (Dados > Preferências): os quatro, ou um "não lembrei" e um "lembrei";
+  // as teclas 1 a 4 continuam valendo todas
+  let botoes = $state(prefLocal());
+  const notasVisiveis = $derived(visiveis(botoes));
 
   // leitor de tela: a data em que o cartão volta, por extenso ("quinta-feira, 19 de dezembro")
   const diaLongo = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
@@ -108,6 +115,26 @@
   // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
   let digitado = $state("");
   let versoComparado = $state<string | null>(null);
+  // cartões de digitar: "digitar" (campo) ou "revelar" (estudo mental; Dados > Preferências)
+  const digitarAtivo = (() => { try { return localStorage.getItem("ritfer:producao-modo") !== "revelar"; } catch { return true; } })();
+  const comCampo = $derived(!!cartao?.digitar && digitarAtivo);
+  // produção guiada: a explicação do quase-acerto ("builded", o auxiliar que faltou)
+  let explicacao = $state("");
+  // mnemônico: a dica pessoal aparece só quando o cartão já foi errado de novo (2+ lapsos,
+  // ou um "De novo" nesta sessão); fica no arquivo de marcas do aparelho e sincroniza
+  let dicas = $state(new Map<number, string>());
+  const erradas = new Set<number>();
+  let escrevendoDica = $state(false);
+  let novaDica = $state("");
+  const precisaDica = $derived(!!cartao && revelado && ((cartao.lapsos ?? 0) >= 2 || erradas.has(cartao.id)));
+  const dicaAtual = $derived(cartao?.note_id ? dicas.get(cartao.note_id) ?? "" : "");
+  async function guardarDica() {
+    if (!cartao?.note_id || !novaDica.trim()) return;
+    await nucleo.marcasGravar(aparelho(), [{ t: "dica", nid: cartao.note_id, texto: novaDica.trim(), em: Date.now() }]);
+    dicas = new Map(dicas).set(cartao.note_id, novaDica.trim());
+    novaDica = "";
+    escrevendoDica = false;
+  }
   const MARCA = /\[\[type:[^\]]*\]\]/g;
   const cartaoVisto = $derived(
     cartao && cartao.digitar
@@ -165,6 +192,8 @@
     revelado = false;
     digitado = "";
     versoComparado = null;
+    explicacao = "";
+    escrevendoDica = false;
     inicioCartao = performance.now();
     if (f.cartao) tocar(sons(f.cartao.frente), falasDoLado(f.cartao, "frente"));
   }
@@ -219,8 +248,13 @@
         versoComparado = r.verso;
         verso = r.verso;
         if (digitado) {
-          conferencia = r.certo
-            ? "Você digitou a resposta certa."
+          const aceitas = aceitasDe(c.frente);
+          const ex = aceitas.length
+            ? explicar(digitado, aceitas, (c.frente.match(/<i>\(([^)<]+)\)<\/i>/) ?? [, ""])[1])
+            : null;
+          explicacao = ex?.mensagem ?? "";
+          conferencia = r.certo || ex?.certo
+            ? (ex?.variante ? "Também está certo." : "Você digitou a resposta certa.")
             : "A resposta digitada tem diferenças; a comparação está no cartão.";
         }
       } catch (e) {
@@ -298,6 +332,7 @@
 
   async function responder(nota: 1 | 2 | 3 | 4) {
     if (!cartao || !revelado || ocupado) return;
+    if (nota === 1) erradas.add(cartao.id);
     ocupado = true;
     try {
       pressionado = nota;
@@ -386,7 +421,7 @@
     if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
     if (revelado) {
-      if (e.key === " " || e.key === "Enter") { e.preventDefault(); responder(3); return; }
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); responder(notaDoEspaco(botoes)); return; }
       if (["1", "2", "3", "4"].includes(e.key)) responder(Number(e.key) as 1 | 2 | 3 | 4);
     }
   }
@@ -399,6 +434,13 @@
 
   onMount(() => {
     carregar();
+    lerBotoes().then((p) => (botoes = p));
+    prepararLemas();
+    nucleo.marcasLer().then((ms) => {
+      const m = new Map<number, string>();
+      for (const x of [...ms].sort((a, b) => a.em - b.em)) if (x.t === "dica" && x.nid) { if (x.texto) m.set(x.nid, x.texto); else m.delete(x.nid); }
+      dicas = m;
+    }).catch(() => {});
     return () => { tocando?.pause(); calar(); gravacao?.parar(); };
   });
 </script>
@@ -498,7 +540,7 @@
 
       {#if cartao}
         <div class="controles">
-          {#if cartao.digitar && !revelado}
+          {#if comCampo && !revelado}
             <label class="digitar" in:fade={{ duration: 120 }}>
               <span class="so-leitor">Digite a resposta e aperte Enter para conferir</span>
               <input
@@ -519,18 +561,33 @@
           {/if}
           {#if !revelado}
             <button class="mostrar" onclick={revelar} in:fade={{ duration: 120 }}>
-              {cartao.digitar ? "Conferir resposta" : "Mostrar resposta"} <kbd>{cartao.digitar ? "Enter" : "Espaço"}</kbd>
+              {comCampo ? "Conferir resposta" : "Mostrar resposta"} <kbd>{comCampo ? "Enter" : "Espaço"}</kbd>
             </button>
           {:else}
-            <div class="notas" role="group" aria-label="Quão bem você lembrou">
-              {#each NOMES as nome, i (nome)}
+            {#if explicacao}<p class="explicacao" role="status">{explicacao}</p>{/if}
+            {#if precisaDica && dicaAtual}
+              <p class="explicacao dica" role="note"><strong>Sua dica:</strong> {dicaAtual}</p>
+            {:else if precisaDica && cartao.note_id}
+              {#if escrevendoDica}
+                <form class="nova-dica" onsubmit={(e) => { e.preventDefault(); guardarDica(); }}>
+                  <input bind:value={novaDica} use:focar placeholder="Uma associação, um som parecido, uma imagem mental" aria-label="Dica para lembrar este cartão" />
+                  <button type="submit" disabled={!novaDica.trim()}>Guardar</button>
+                </form>
+              {:else}
+                <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Este cartão está difícil: criar uma dica para lembrar</button>
+              {/if}
+            {/if}
+            <div class="notas" class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
+              {#each notasVisiveis as n, j (n)}
+                {@const i = n - 1}
+                {@const nome = NOMES[i]}
                 <button
                   class="nota"
                   class:pressionado={pressionado === i + 1}
                   data-nota={i + 1}
                   style:--cor="var(--nota-{i + 1})"
                   style:--cor-texto="var(--nota-{i + 1}-texto)"
-                  style:--i={i}
+                  style:--i={j}
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
                 >
@@ -614,7 +671,7 @@
   .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
   .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
   .onde strong { font-weight: 580; color: var(--grafite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: 112%; font-size: var(--t-1); }
+  .contagens { display: flex; gap: var(--e3); font-weight: 600; font-stretch: var(--largura-titulo); font-size: var(--t-1); }
   .c-novo { color: var(--c-novo); }
   .c-aprendizado { color: var(--c-aprendizado); }
   .c-revisao { color: var(--c-revisao); }
@@ -636,6 +693,11 @@
   .cartao { grid-area: 1 / 1; }
 
   .controles { display: grid; gap: var(--e3); }
+  .nova-dica { display: flex; gap: var(--e2); margin: 0 0 var(--e2); }
+  .nova-dica input { flex: 1; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 8px 10px; }
+  .nova-dica button, .pedir-dica { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 6px 12px; cursor: pointer; }
+  .pedir-dica { display: block; margin: 0 auto var(--e2); color: var(--grafite); font-size: var(--t-1); }
+  .explicacao { margin: 0 0 var(--e2); padding: 8px 12px; border-left: 3px solid var(--marca); background: var(--superficie); border-radius: 0 var(--r-controle) var(--r-controle) 0; }
   .digitar { display: grid; }
   .digitar input {
     font: inherit;
@@ -670,6 +732,9 @@
   .mostrar:active { transform: scale(0.99); }
   .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
   .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e2); }
+  /* dois botões: mais largos e mais altos, centrados sob o cartão */
+  .notas.duas { grid-template-columns: repeat(2, 1fr); max-width: 520px; margin-inline: auto; width: 100%; }
+  .notas.duas .nota { min-height: 64px; }
   .nota {
     position: relative;
     border: 1px solid var(--linha);
@@ -704,7 +769,7 @@
   .nota:disabled { cursor: progress; }
   /* o intervalo é a informação de ritmo: ele lidera, o nome da nota acompanha */
   .nome { grid-area: nome; font-weight: 560; font-size: var(--t-1); color: var(--grafite); position: relative; }
-  .intervalo { grid-area: intervalo; color: var(--cor-texto); font-weight: 680; font-stretch: 110%; font-size: var(--t1); letter-spacing: 0.005em; line-height: 1.2; position: relative; }
+  .intervalo { grid-area: intervalo; color: var(--cor-texto); font-weight: 680; font-stretch: var(--largura-titulo); font-size: var(--t1); letter-spacing: 0.005em; line-height: 1.2; position: relative; }
   .nota kbd { grid-area: tecla; align-self: center; position: relative; }
   /* botão estreito (fonte grande, zoom): a tecla sai e o nome não quebra no meio */
   .nota { container-type: inline-size; }
@@ -744,11 +809,11 @@
   @keyframes rec { to { opacity: 0.35; } }
 
   .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
-  .fim h1 { margin: 0; font-size: var(--t4); font-weight: 660; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+  .fim h1 { margin: 0; font-size: var(--t4); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.012em; line-height: 1.08; text-wrap: balance; }
   .resumo { margin: 0; display: flex; gap: var(--e6); }
   .resumo div { display: grid; gap: 2px; }
   .resumo dt { font-size: var(--t-1); color: var(--grafite); }
-  .resumo dd { margin: 0; font-size: var(--t2); font-weight: 660; font-stretch: 115%; }
+  .resumo dd { margin: 0; font-size: var(--t2); font-weight: 660; font-stretch: var(--largura-titulo); }
   .por-nota { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
   .por-nota li { display: grid; grid-template-columns: 6.5em 1fr 2.5em; align-items: center; gap: var(--e3); font-size: var(--t-1); }
   .por-nota .barra {
@@ -777,7 +842,10 @@
     gap: var(--e3);
     align-items: center;
   }
-  .acoes .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
+  /* a ação que fecha a sessão vai no acento, como o Começar do Hoje */
+  .acoes .primario { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); border-color: transparent; font-weight: 700; }
+  .acoes .primario:active { transform: translateY(3px); box-shadow: none; }
+  .acoes .primario kbd { border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); }
 
   .aviso {
     position: fixed;

@@ -289,7 +289,8 @@ impl Nucleo {
         let busca = p["busca"].as_str().unwrap_or("").trim();
         let limite = p["limite"].as_u64().unwrap_or(100).clamp(1, 500) as usize;
         let por_notas = self.ler_config("browserTableShowNotesMode")?.as_bool().unwrap_or(false);
-        let colunas = ["question", "answer", "deck", "cardDue"];
+        // as 4 primeiras aparecem sempre; as outras, quando a busca pede "Mais colunas"
+        let colunas = ["question", "answer", "deck", "cardDue", "cardLapses", "cardReps", "cardIvl", "retrievability"];
         let _: Empty = pt.chamar(
             SEARCH,
             "set_active_browser_columns",
@@ -323,6 +324,10 @@ impl Nucleo {
                 "resposta": celula(1),
                 "baralho": celula(2),
                 "vence": celula(3),
+                "lapsos": celula(4),
+                "revisoes": celula(5),
+                "intervalo": celula(6),
+                "recuperabilidade": celula(7),
                 "estado": estado,
             }));
         }

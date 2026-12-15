@@ -121,7 +121,7 @@
     margin: 0;
     font-size: var(--t1);
     font-weight: 640;
-    font-stretch: 108%;
+    font-stretch: var(--largura-titulo);
     letter-spacing: -0.01em;
   }
   .modos {
@@ -166,7 +166,7 @@
     padding: 10px 0 8px;
     font-size: var(--t1);
     font-weight: 600;
-    font-stretch: 110%;
+    font-stretch: var(--largura-titulo);
     cursor: pointer;
     display: grid;
     justify-items: center;
@@ -182,7 +182,7 @@
   .numero {
     font-size: var(--t6);
     font-weight: 720;
-    font-stretch: 125%;
+    font-stretch: var(--largura-titulo);
     letter-spacing: -0.03em;
     line-height: 0.95;
   }
@@ -198,16 +198,20 @@
     gap: var(--e3);
     border: 0;
     border-radius: var(--r-controle);
-    padding: 13px 14px 13px 18px;
-    background: var(--tinta);
-    color: var(--papel);
-    font-weight: 620;
+    padding: 14px 14px 14px 18px;
+    background: var(--marca);
+    color: var(--marca-tinta);
+    box-shadow: 0 3px 0 var(--marca-sombra);
+    font-weight: 700;
+    font-size: var(--t1);
+    font-stretch: var(--largura-titulo);
     cursor: pointer;
     transition: transform var(--d-rapida) var(--mola), box-shadow var(--d-media);
   }
-  @media (hover: hover) { .comecar:hover { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
-  .comecar:active { transform: scale(0.985); }
-  .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
+  @media (hover: hover) { .comecar:hover { background: color-mix(in srgb, var(--marca) 90%, #fff); } }
+  /* ao apertar, o botão desce até a sombra, como uma tecla */
+  .comecar:active { transform: translateY(3px); box-shadow: 0 0 0 var(--marca-sombra); }
+  .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); font-stretch: 100%; }
   .nota-baralho { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .aviso-plano { margin: 0; font-size: var(--t-1); color: var(--tinta); }
   .feito { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); }

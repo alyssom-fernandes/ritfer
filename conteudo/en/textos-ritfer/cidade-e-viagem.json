@@ -1,0 +1,1666 @@
+[
+ {
+  "id": "viagem-a1-01",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "pegar ônibus",
+  "titulo": "The Morning Bus",
+  "texto_en": "Lina waits at the bus stop. It is eight in the morning. She has a small bag and a cup of tea. The bus is late today.\n\nFinally, bus number 12 comes. Lina gets on and shows her card to the driver. \"Good morning,\" he says. She sits near the window. The bus is full. A boy is standing next to her. He is eating an apple.\n\nLina looks outside. She sees a park and a big blue bridge. Her stop is the next one. She pushes the red button and gets off.",
+  "texto_pt": "Lina espera no ponto de ônibus. São oito da manhã. Ela tem uma bolsa pequena e uma xícara de chá. O ônibus está atrasado hoje.\n\nFinalmente, o ônibus número 12 chega. Lina entra e mostra o cartão ao motorista. \"Bom dia\", ele diz. Ela se senta perto da janela. O ônibus está cheio. Um menino está em pé ao lado dela. Ele está comendo uma maçã.\n\nLina olha para fora. Ela vê um parque e uma grande ponte azul. O ponto dela é o próximo. Ela aperta o botão vermelho e desce.",
+  "palavras_chave": [
+   {
+    "en": "bus stop",
+    "pt": "ponto de ônibus"
+   },
+   {
+    "en": "gets on",
+    "pt": "entra (no ônibus)"
+   },
+   {
+    "en": "gets off",
+    "pt": "desce (do ônibus)"
+   },
+   {
+    "en": "late",
+    "pt": "atrasado"
+   },
+   {
+    "en": "the next one",
+    "pt": "o próximo"
+   }
+  ],
+  "num_palavras": 93
+ },
+ {
+  "id": "viagem-a1-02",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "metrô",
+  "titulo": "Which Train?",
+  "texto_en": "Malik: Excuse me. Is this the right train for the airport?\nWoman: No, this is the green line. You need the red line.\nMalik: Where is the red line?\nWoman: Go down the stairs. Then turn left.\nMalik: Thank you. How many stops is it?\nWoman: Six stops. About fifteen minutes.\nMalik: Great. Do I need a new ticket?\nWoman: No. Your ticket is fine. Just do not lose it.\nMalik: I won't. Thanks for your help!\nWoman: You are welcome. Have a good trip!",
+  "texto_pt": "Malik: Com licença. Este é o trem certo para o aeroporto?\nMulher: Não, esta é a linha verde. Você precisa da linha vermelha.\nMalik: Onde fica a linha vermelha?\nMulher: Desça as escadas. Depois vire à esquerda.\nMalik: Obrigado. Quantas paradas são?\nMulher: Seis paradas. Uns quinze minutos.\nMalik: Ótimo. Preciso de outro bilhete?\nMulher: Não. O seu bilhete está bom. Só não o perca.\nMalik: Não vou perder. Obrigado pela ajuda!\nMulher: De nada. Boa viagem!",
+  "palavras_chave": [
+   {
+    "en": "Excuse me",
+    "pt": "Com licença"
+   },
+   {
+    "en": "the right train",
+    "pt": "o trem certo"
+   },
+   {
+    "en": "stops",
+    "pt": "paradas"
+   },
+   {
+    "en": "ticket",
+    "pt": "bilhete"
+   },
+   {
+    "en": "Have a good trip",
+    "pt": "Boa viagem"
+   }
+  ],
+  "num_palavras": 85
+ },
+ {
+  "id": "viagem-a1-03",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "táxi",
+  "titulo": "A Taxi to the Hotel",
+  "texto_en": "The taxi is yellow and clean. Ken puts his bag in the back. \"Where to?\" asks the driver. Ken shows him the name of the hotel on his phone. \"Oh, I know it,\" says the driver. \"It is near the river.\"\n\nThe streets are busy. There are many cars and people. The driver is friendly. He asks, \"Is this your first time here?\" Ken says yes. The driver tells him about a good restaurant near the hotel.\n\nAfter twenty minutes, they arrive. The price is eighteen dollars. Ken gives the driver twenty and says, \"Keep the change.\" The driver smiles. \"Thank you! Enjoy the city.\"",
+  "texto_pt": "O táxi é amarelo e está limpo. Ken coloca a mala no banco de trás. \"Para onde?\", pergunta o motorista. Ken mostra a ele o nome do hotel no celular. \"Ah, eu conheço\", diz o motorista. \"Fica perto do rio.\"\n\nAs ruas estão movimentadas. Há muitos carros e pessoas. O motorista é simpático. Ele pergunta: \"É a sua primeira vez aqui?\" Ken diz que sim. O motorista fala de um bom restaurante perto do hotel.\n\nDepois de vinte minutos, eles chegam. O preço é dezoito dólares. Ken dá vinte ao motorista e diz: \"Pode ficar com o troco.\" O motorista sorri. \"Obrigado! Aproveite a cidade.\"",
+  "palavras_chave": [
+   {
+    "en": "Where to?",
+    "pt": "Para onde?"
+   },
+   {
+    "en": "near the river",
+    "pt": "perto do rio"
+   },
+   {
+    "en": "first time",
+    "pt": "primeira vez"
+   },
+   {
+    "en": "Keep the change",
+    "pt": "Pode ficar com o troco"
+   },
+   {
+    "en": "arrive",
+    "pt": "chegar"
+   }
+  ],
+  "num_palavras": 105
+ },
+ {
+  "id": "viagem-a1-04",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "pedir direções",
+  "titulo": "Where Is the Library?",
+  "texto_en": "Sofia is lost. She looks at a man on the street. \"Excuse me, where is the library?\" she asks.\n\n\"The library? It is close,\" he says. \"Go straight for two blocks. Then turn right at the bakery. You can see a big white building. That is the library.\"\n\n\"Is it far?\" asks Sofia.\n\n\"No, it is only five minutes on foot.\"\n\n\"Thank you very much!\"\n\n\"No problem. The library closes at six, so you have time.\"\n\nSofia smiles and walks straight. She can smell fresh bread at the bakery. She turns right and sees the big white building.",
+  "texto_pt": "Sofia está perdida. Ela olha para um homem na rua. \"Com licença, onde fica a biblioteca?\", ela pergunta.\n\n\"A biblioteca? Fica perto\", ele diz. \"Siga em frente por dois quarteirões. Depois vire à direita na padaria. Você vai ver um prédio grande e branco. Essa é a biblioteca.\"\n\n\"É longe?\", pergunta Sofia.\n\n\"Não, são só cinco minutos a pé.\"\n\n\"Muito obrigada!\"\n\n\"De nada. A biblioteca fecha às seis, então você tem tempo.\"\n\nSofia sorri e segue em frente. Ela sente o cheiro de pão fresco na padaria. Ela vira à direita e vê o prédio grande e branco.",
+  "palavras_chave": [
+   {
+    "en": "go straight",
+    "pt": "siga em frente"
+   },
+   {
+    "en": "turn right",
+    "pt": "vire à direita"
+   },
+   {
+    "en": "block",
+    "pt": "quarteirão"
+   },
+   {
+    "en": "on foot",
+    "pt": "a pé"
+   },
+   {
+    "en": "bakery",
+    "pt": "padaria"
+   }
+  ],
+  "num_palavras": 98
+ },
+ {
+  "id": "viagem-a1-05",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "se perder",
+  "titulo": "I Am Lost",
+  "texto_en": "I am in a new city, and I am lost. My phone has no battery. I do not have a map.\n\nI am standing on a big street. There are many shops, but I do not know their names. I am looking for my hostel. It is near a green park.\n\nI see a young woman. She has a dog. I say, \"Excuse me, can you help me?\" She smiles. \"Of course!\" I tell her the name of my street. She knows it. \"It is not far,\" she says. \"Come with me. I am going that way.\"\n\nIn ten minutes, I am at my hostel.",
+  "texto_pt": "Estou numa cidade nova e estou perdido. Meu celular está sem bateria. Não tenho mapa.\n\nEstou em uma rua grande. Há muitas lojas, mas não sei os nomes delas. Estou procurando meu hostel. Ele fica perto de um parque verde.\n\nVejo uma jovem. Ela tem um cachorro. Eu digo: \"Com licença, você pode me ajudar?\" Ela sorri. \"Claro!\" Digo a ela o nome da minha rua. Ela conhece. \"Não é longe\", ela diz. \"Venha comigo. Eu vou para lá.\"\n\nEm dez minutos, estou no meu hostel.",
+  "palavras_chave": [
+   {
+    "en": "lost",
+    "pt": "perdido"
+   },
+   {
+    "en": "battery",
+    "pt": "bateria"
+   },
+   {
+    "en": "hostel",
+    "pt": "hostel (albergue)"
+   },
+   {
+    "en": "Can you help me?",
+    "pt": "Você pode me ajudar?"
+   },
+   {
+    "en": "kind",
+    "pt": "gentil"
+   }
+  ],
+  "num_palavras": 105
+ },
+ {
+  "id": "viagem-a1-06",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "check-in no aeroporto",
+  "titulo": "At the Check-in Desk",
+  "texto_en": "Nina is at the airport. She is in line at the check-in desk. She has one big bag and one small bag.\n\n\"Good afternoon,\" says the woman at the desk. \"Passport, please.\" Nina gives her the passport. \"Where are you going?\" \"To Lisbon,\" says Nina.\n\n\"Do you want a window seat or an aisle seat?\"\n\n\"A window seat, please.\"\n\n\"OK. Your big bag is twenty-two kilos. That is fine. Here is your boarding pass. Your gate is B7. Boarding starts at four o'clock.\"\n\n\"Thank you,\" says Nina. She looks at the clock. She has one hour. She goes to buy a coffee.",
+  "texto_pt": "Nina está no aeroporto. Ela está na fila do balcão de check-in. Ela tem uma mala grande e uma pequena.\n\n\"Boa tarde\", diz a mulher do balcão. \"Passaporte, por favor.\" Nina entrega o passaporte. \"Para onde você vai?\" \"Para Lisboa\", diz Nina.\n\n\"Você quer assento na janela ou no corredor?\"\n\n\"Na janela, por favor.\"\n\n\"Certo. Sua mala grande tem vinte e dois quilos. Está tudo bem. Aqui está o seu cartão de embarque. Seu portão é o B7. O embarque começa às quatro horas.\"\n\n\"Obrigada\", diz Nina. Ela olha o relógio. Ela tem uma hora. Vai comprar um café.",
+  "palavras_chave": [
+   {
+    "en": "check-in desk",
+    "pt": "balcão de check-in"
+   },
+   {
+    "en": "window seat",
+    "pt": "assento na janela"
+   },
+   {
+    "en": "aisle seat",
+    "pt": "assento no corredor"
+   },
+   {
+    "en": "boarding pass",
+    "pt": "cartão de embarque"
+   },
+   {
+    "en": "gate",
+    "pt": "portão (de embarque)"
+   }
+  ],
+  "num_palavras": 102
+ },
+ {
+  "id": "viagem-a1-07",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "hotel",
+  "titulo": "My Room at the Hotel",
+  "texto_en": "Hi Mom,\n\nWe are at the hotel now. The room is nice! It is on the fifth floor. There are two beds, a small table, and a big window. We can see the sea from our room.\n\nThe bathroom is clean. There is hot water and a lot of towels. Breakfast is free. It is from seven to ten in the morning. Today we are going to eat eggs and fruit.\n\nThe woman at the front desk is very kind. She gives us a map of the town. Tomorrow we want to go to the beach.\n\nI miss you. I will call you tonight.\n\nLove,\nDani",
+  "texto_pt": "Oi, mãe,\n\nJá estamos no hotel. O quarto é bom! Fica no quinto andar. Tem duas camas, uma mesinha e uma janela grande. Dá para ver o mar do nosso quarto.\n\nO banheiro está limpo. Tem água quente e muitas toalhas. O café da manhã é grátis. É das sete às dez da manhã. Hoje vamos comer ovos e frutas.\n\nA mulher da recepção é muito gentil. Ela nos dá um mapa da cidade. Amanhã queremos ir à praia.\n\nEstou com saudade. Vou ligar para você hoje à noite.\n\nBeijos,\nDani",
+  "palavras_chave": [
+   {
+    "en": "front desk",
+    "pt": "recepção"
+   },
+   {
+    "en": "floor",
+    "pt": "andar"
+   },
+   {
+    "en": "towels",
+    "pt": "toalhas"
+   },
+   {
+    "en": "breakfast",
+    "pt": "café da manhã"
+   },
+   {
+    "en": "I miss you",
+    "pt": "Estou com saudade"
+   }
+  ],
+  "num_palavras": 106
+ },
+ {
+  "id": "viagem-a1-08",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "restaurante",
+  "titulo": "Lunch for Two",
+  "texto_en": "Waiter: Hello! A table for two?\nJamal: Yes, please. Near the window, if you can.\nWaiter: Sure. Here is the menu.\nJamal: Thank you. What is good today?\nWaiter: The chicken soup is very good. And the fish is fresh.\nRosie: I would like the soup, please. And water.\nJamal: I will have the fish and a salad. Can I have a glass of juice?\nWaiter: Of course. Orange or apple?\nJamal: Orange, please.\nWaiter: Great. It will be ten minutes.\nRosie: Thank you. This place is lovely.",
+  "texto_pt": "Garçom: Olá! Uma mesa para dois?\nJamal: Sim, por favor. Perto da janela, se for possível.\nGarçom: Claro. Aqui está o cardápio.\nJamal: Obrigado. O que está bom hoje?\nGarçom: A sopa de frango está muito boa. E o peixe é fresco.\nRosie: Eu quero a sopa, por favor. E água.\nJamal: Vou querer o peixe e uma salada. Pode trazer um copo de suco?\nGarçom: Claro. De laranja ou de maçã?\nJamal: De laranja, por favor.\nGarçom: Ótimo. Vai demorar dez minutos.\nRosie: Obrigada. Este lugar é lindo.",
+  "palavras_chave": [
+   {
+    "en": "A table for two",
+    "pt": "Uma mesa para dois"
+   },
+   {
+    "en": "menu",
+    "pt": "cardápio"
+   },
+   {
+    "en": "I would like",
+    "pt": "Eu gostaria / Eu quero"
+   },
+   {
+    "en": "fresh",
+    "pt": "fresco"
+   },
+   {
+    "en": "salad",
+    "pt": "salada"
+   }
+  ],
+  "num_palavras": 88
+ },
+ {
+  "id": "viagem-a1-09",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "café",
+  "titulo": "Coffee on a Rainy Morning",
+  "texto_en": "Theo likes small cafés. This morning, he goes to a café near his hotel. It is warm inside, and it smells like coffee and sweet bread.\n\n\"Good morning,\" says the girl behind the counter. \"What can I get for you?\"\n\n\"A large coffee with milk, please. And one of those,\" says Theo. He points to a small cake.\n\n\"That is five dollars and fifty cents.\"\n\nTheo pays and finds a table next to the window. Outside, it is raining. People are running with their umbrellas. Theo drinks his coffee slowly and writes a few words in his notebook. It is a perfect morning.",
+  "texto_pt": "Theo gosta de cafés pequenos. Nesta manhã, ele vai a um café perto do hotel. Lá dentro está quente, e há cheiro de café e pão doce.\n\n\"Bom dia\", diz a moça atrás do balcão. \"O que vai ser?\"\n\n\"Um café grande com leite, por favor. E um daqueles\", diz Theo. Ele aponta para um bolinho.\n\n\"São cinco dólares e cinquenta centavos.\"\n\nTheo paga e encontra uma mesa junto à janela. Lá fora, está chovendo. As pessoas correm com seus guarda-chuvas. Theo bebe o café devagar e escreve algumas palavras no caderno. É uma manhã perfeita.",
+  "palavras_chave": [
+   {
+    "en": "counter",
+    "pt": "balcão"
+   },
+   {
+    "en": "What can I get for you?",
+    "pt": "O que vai ser? / Em que posso ajudar?"
+   },
+   {
+    "en": "umbrella",
+    "pt": "guarda-chuva"
+   },
+   {
+    "en": "warm",
+    "pt": "quente / aconchegante"
+   },
+   {
+    "en": "slowly",
+    "pt": "devagar"
+   }
+  ],
+  "num_palavras": 103
+ },
+ {
+  "id": "viagem-a1-10",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "praia",
+  "titulo": "A Day at the Beach",
+  "texto_en": "It is a hot, sunny day. Ana and her brother are at the beach. The sand is warm, and the water is blue. There are many people here. Some are swimming. Some are reading books.\n\nAna puts on sunscreen. \"Put some on your back too,\" she tells her brother. He laughs. Then he runs to the water. \"Come on, Ana! It is not cold!\"\n\nAna comes into the water. It is cool and nice. They swim for a long time.\n\nLater, they eat sandwiches under a big umbrella. A small crab walks past. Ana's brother says, \"Look! He wants a sandwich too!\"",
+  "texto_pt": "É um dia quente e ensolarado. Ana e o irmão estão na praia. A areia está quente e a água é azul. Há muita gente aqui. Alguns estão nadando. Outros estão lendo livros.\n\nAna passa protetor solar. \"Passe nas costas também\", ela diz ao irmão. Ele ri. Depois corre para a água. \"Venha, Ana! Não está fria!\"\n\nAna entra na água. Está fresca e gostosa. Eles nadam por muito tempo.\n\nMais tarde, comem sanduíches embaixo de um guarda-sol grande. Um caranguejo pequeno passa. O irmão de Ana diz: \"Olha! Ele também quer um sanduíche!\"",
+  "palavras_chave": [
+   {
+    "en": "sunscreen",
+    "pt": "protetor solar"
+   },
+   {
+    "en": "sand",
+    "pt": "areia"
+   },
+   {
+    "en": "swim",
+    "pt": "nadar"
+   },
+   {
+    "en": "sunny",
+    "pt": "ensolarado"
+   },
+   {
+    "en": "crab",
+    "pt": "caranguejo"
+   }
+  ],
+  "num_palavras": 102
+ },
+ {
+  "id": "viagem-a1-11",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "clima",
+  "titulo": "What Is the Weather Like?",
+  "texto_en": "Today the weather is cold and windy. There are gray clouds in the sky. The weather report says it is going to rain in the afternoon. The temperature is only forty-five degrees.\n\nSun-hee puts on her warm coat and a hat. She also takes an umbrella. At the door, she looks at her phone again. Tomorrow will be better. The report says it will be sunny, and the temperature will be sixty degrees.\n\n\"Good,\" she says. \"Tomorrow I can go to the park.\"\n\nToday she is staying near home. She goes to the market and buys vegetables for soup. Hot soup is perfect for a cold day.",
+  "texto_pt": "Hoje o tempo está frio e ventoso. Há nuvens cinzentas no céu. A previsão do tempo diz que vai chover à tarde. A temperatura é de apenas 45 graus Fahrenheit (uns 7 °C).\n\nSun-hee veste o casaco quente e um gorro. Ela também leva um guarda-chuva. Na porta, olha o celular de novo. Amanhã vai ser melhor. A previsão diz que vai fazer sol e que a temperatura será de 60 graus Fahrenheit (uns 15 °C).\n\n\"Ótimo\", ela diz. \"Amanhã posso ir ao parque.\"\n\nHoje ela fica perto de casa. Vai ao mercado e compra legumes para fazer sopa. Sopa quente é perfeita para um dia frio.",
+  "palavras_chave": [
+   {
+    "en": "weather report",
+    "pt": "previsão do tempo"
+   },
+   {
+    "en": "windy",
+    "pt": "ventoso"
+   },
+   {
+    "en": "clouds",
+    "pt": "nuvens"
+   },
+   {
+    "en": "degrees",
+    "pt": "graus"
+   },
+   {
+    "en": "coat",
+    "pt": "casaco"
+   }
+  ],
+  "num_palavras": 107
+ },
+ {
+  "id": "viagem-a1-12",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "cartão-postal",
+  "titulo": "A Postcard from the Mountains",
+  "texto_en": "Dear Grandpa,\n\nHello from the mountains! The weather is great. It is sunny during the day and cold at night. Every morning I see snow on the top of the mountains. It is beautiful.\n\nThe little town is very quiet. There is one small shop, one café, and a lot of trees. I eat soup and fresh bread every day. I also walk a lot, so my legs are tired!\n\nEvery day I see deer near the lake. I want to take a picture, but they always run away.\n\nI will be home on Sunday. I have a small gift for you.\n\nWith love,\nPedro",
+  "texto_pt": "Querido vovô,\n\nOlá das montanhas! O tempo está ótimo. Faz sol durante o dia e frio à noite. Toda manhã eu vejo neve no alto das montanhas. É lindo.\n\nA cidadezinha é muito calma. Tem uma lojinha, um café e muitas árvores. Como sopa e pão fresco todos os dias. Também ando bastante, então minhas pernas estão cansadas!\n\nTodo dia eu vejo cervos perto do lago. Quero tirar uma foto, mas eles sempre fogem.\n\nVolto para casa no domingo. Tenho um presentinho para você.\n\nCom carinho,\nPedro",
+  "palavras_chave": [
+   {
+    "en": "Dear",
+    "pt": "Querido(a)"
+   },
+   {
+    "en": "snow",
+    "pt": "neve"
+   },
+   {
+    "en": "quiet",
+    "pt": "calmo / silencioso"
+   },
+   {
+    "en": "deer",
+    "pt": "cervo"
+   },
+   {
+    "en": "With love",
+    "pt": "Com carinho"
+   }
+  ],
+  "num_palavras": 105
+ },
+ {
+  "id": "viagem-a1-13",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "mapa",
+  "titulo": "Reading the Map",
+  "texto_en": "Clara and Joe are in a big city. They have a paper map. It is hard to read.\n\n\"Where are we?\" asks Joe.\n\n\"I think we are here,\" says Clara. She puts her finger on the map. \"This is the main street. The museum is here. It is not far.\"\n\n\"But which way is north?\"\n\nClara looks at the sun. \"The sun is on our left. So north is that way.\"\n\nThey walk for ten minutes. They find a small square with a fountain. The museum is on the other side. Joe smiles. \"You are good with maps!\"\n\n\"Thanks. A little luck helps too,\" says Clara.",
+  "texto_pt": "Clara e Joe estão em uma cidade grande. Eles têm um mapa de papel. É difícil de ler.\n\n\"Onde estamos?\", pergunta Joe.\n\n\"Acho que estamos aqui\", diz Clara. Ela põe o dedo no mapa. \"Esta é a rua principal. O museu fica aqui. Não é longe.\"\n\n\"Mas para que lado fica o norte?\"\n\nClara olha para o sol. \"O sol está à nossa esquerda. Então o norte é para lá.\"\n\nEles caminham por dez minutos. Encontram uma pracinha com uma fonte. O museu fica do outro lado. Joe sorri. \"Você é boa com mapas!\"\n\n\"Obrigada. Um pouco de sorte também ajuda\", diz Clara.",
+  "palavras_chave": [
+   {
+    "en": "map",
+    "pt": "mapa"
+   },
+   {
+    "en": "main street",
+    "pt": "rua principal"
+   },
+   {
+    "en": "north",
+    "pt": "norte"
+   },
+   {
+    "en": "fountain",
+    "pt": "fonte (chafariz)"
+   },
+   {
+    "en": "on our left",
+    "pt": "à nossa esquerda"
+   }
+  ],
+  "num_palavras": 106
+ },
+ {
+  "id": "viagem-a1-14",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "viajar de trem",
+  "titulo": "On the Train to the Coast",
+  "texto_en": "The train to the coast leaves at nine o'clock. Marta has a seat by the window. She has a book, but she does not read. She looks outside.\n\nFirst, there are tall buildings and gray streets. Then there are green fields and small farms. Some cows are eating grass. A man is riding a bike on a small road.\n\nA woman with a cart comes down the aisle. \"Coffee? Tea? Sandwiches?\" Marta buys a tea and a cheese sandwich.\n\nAfter two hours, the train slows down. Marta sees the sea. It is big and blue. A voice says, \"Next stop, the coast.\" Marta takes her bag and smiles.",
+  "texto_pt": "O trem para o litoral sai às nove horas. Marta tem um assento perto da janela. Ela tem um livro, mas não lê. Ela olha para fora.\n\nPrimeiro, há prédios altos e ruas cinzentas. Depois há campos verdes e pequenos sítios. Algumas vacas estão comendo capim. Um homem anda de bicicleta numa estradinha.\n\nUma mulher com um carrinho vem pelo corredor. \"Café? Chá? Sanduíches?\" Marta compra um chá e um sanduíche de queijo.\n\nDepois de duas horas, o trem diminui a velocidade. Marta vê o mar. Ele é grande e azul. Uma voz diz: \"Próxima parada, o litoral.\" Marta pega a bolsa e sorri.",
+  "palavras_chave": [
+   {
+    "en": "leaves at nine",
+    "pt": "sai às nove"
+   },
+   {
+    "en": "seat",
+    "pt": "assento"
+   },
+   {
+    "en": "fields",
+    "pt": "campos"
+   },
+   {
+    "en": "aisle",
+    "pt": "corredor"
+   },
+   {
+    "en": "next stop",
+    "pt": "próxima parada"
+   }
+  ],
+  "num_palavras": 108
+ },
+ {
+  "id": "viagem-a1-15",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "bairro novo",
+  "titulo": "My New Neighborhood",
+  "texto_en": "I live in a new neighborhood now. It is quiet and green. My apartment is small, but it has a big window.\n\nThere are many things near my building. There is a grocery store on the corner. There is a bus stop in front of it. There is also a small park with a playground. In the morning, I hear children and birds.\n\nI do not know many people yet. But my neighbor is very nice. Her name is Ruth. She has a cat named Mango. Sometimes she gives me a piece of cake.\n\nI like this place. Maybe I can make friends here.",
+  "texto_pt": "Agora moro em um bairro novo. É tranquilo e arborizado. Meu apartamento é pequeno, mas tem uma janela grande.\n\nHá muitas coisas perto do meu prédio. Tem um mercadinho na esquina. Tem um ponto de ônibus na frente dele. Também tem uma pracinha com playground. De manhã, ouço crianças e pássaros.\n\nAinda não conheço muita gente. Mas minha vizinha é muito simpática. O nome dela é Ruth. Ela tem uma gata chamada Mango. Às vezes ela me dá um pedaço de bolo.\n\nGosto deste lugar. Talvez eu possa fazer amigos aqui.",
+  "palavras_chave": [
+   {
+    "en": "neighborhood",
+    "pt": "bairro"
+   },
+   {
+    "en": "grocery store",
+    "pt": "mercadinho"
+   },
+   {
+    "en": "on the corner",
+    "pt": "na esquina"
+   },
+   {
+    "en": "neighbor",
+    "pt": "vizinho(a)"
+   },
+   {
+    "en": "make friends",
+    "pt": "fazer amigos"
+   }
+  ],
+  "num_palavras": 104
+ },
+ {
+  "id": "viagem-a1-16",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "correio",
+  "titulo": "At the Post Office",
+  "texto_en": "Hana is at the post office. She wants to send a box to her sister. The line is short, so she waits only two minutes.\n\n\"Hello,\" says the man at the window. \"How can I help you?\"\n\n\"I want to send this box to Canada, please.\"\n\n\"OK. Put it on the scale.\" He looks at the number. \"It is two kilos. Do you want regular mail or express mail?\"\n\n\"How long is regular mail?\"\n\n\"About two weeks.\"\n\n\"And express mail?\"\n\n\"Four days. But it costs more.\"\n\n\"Regular is fine,\" says Hana. \"My sister's birthday is next month.\"\n\nShe pays, takes the receipt, and leaves.",
+  "texto_pt": "Hana está no correio. Ela quer enviar uma caixa para a irmã. A fila é curta, então ela espera só dois minutos.\n\n\"Olá\", diz o homem do guichê. \"Em que posso ajudar?\"\n\n\"Quero enviar esta caixa para o Canadá, por favor.\"\n\n\"Certo. Coloque na balança.\" Ele olha o número. \"São dois quilos. Você quer correio comum ou expresso?\"\n\n\"Quanto tempo leva o comum?\"\n\n\"Cerca de duas semanas.\"\n\n\"E o expresso?\"\n\n\"Quatro dias. Mas custa mais.\"\n\n\"O comum está bom\", diz Hana. \"O aniversário da minha irmã é no mês que vem.\"\n\nEla paga, pega o comprovante e vai embora.",
+  "palavras_chave": [
+   {
+    "en": "post office",
+    "pt": "correio"
+   },
+   {
+    "en": "send a box",
+    "pt": "enviar uma caixa"
+   },
+   {
+    "en": "scale",
+    "pt": "balança"
+   },
+   {
+    "en": "regular mail",
+    "pt": "correio comum"
+   },
+   {
+    "en": "costs more",
+    "pt": "custa mais"
+   }
+  ],
+  "num_palavras": 104
+ },
+ {
+  "id": "viagem-a1-17",
+  "nivel": "A1",
+  "tema": "cidade e viagem",
+  "situacao": "museu",
+  "titulo": "A Visit to the Museum",
+  "texto_en": "The city museum is open from ten to five. Martin and his daughter Ella arrive at ten thirty. They buy two tickets. Children's tickets are free on Sundays, so Martin pays only for himself.\n\nInside, the rooms are big and quiet. Ella loves the old clocks. \"Dad, this clock is a hundred years old!\" she says. Martin looks at it and laughs. \"It still works.\"\n\nIn the next room, there are paintings of boats and the sea. Ella chooses her favorite one. \"This one,\" she says. \"It looks like our beach.\"\n\nAt noon, they go to the museum shop. Martin buys her a small postcard. It is for Grandma.",
+  "texto_pt": "O museu da cidade abre das dez às cinco. Martin e a filha, Ella, chegam às dez e meia. Eles compram dois ingressos. Aos domingos, o ingresso de criança é grátis, então Martin paga só o dele.\n\nLá dentro, as salas são grandes e silenciosas. Ella adora os relógios antigos. \"Pai, este relógio tem cem anos!\", ela diz. Martin olha e ri. \"Ele ainda funciona.\"\n\nNa sala seguinte, há quadros de barcos e do mar. Ella escolhe o seu favorito. \"Este\", ela diz. \"Parece a nossa praia.\"\n\nAo meio-dia, eles vão à loja do museu. Martin compra um cartão-postal para ela. É para a vovó.",
+  "palavras_chave": [
+   {
+    "en": "ticket",
+    "pt": "ingresso"
+   },
+   {
+    "en": "free",
+    "pt": "grátis"
+   },
+   {
+    "en": "paintings",
+    "pt": "quadros / pinturas"
+   },
+   {
+    "en": "still works",
+    "pt": "ainda funciona"
+   },
+   {
+    "en": "favorite",
+    "pt": "favorito"
+   }
+  ],
+  "num_palavras": 109
+ },
+ {
+  "id": "viagem-a2-01",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "carro por aplicativo",
+  "titulo": "Finding My Ride",
+  "texto_en": "Last night, I used a ride app for the first time. I was at a concert, and the street outside was full of people. I opened the app and typed my address. The price was twelve dollars, which was cheaper than a taxi.\n\nThe app said the driver was three minutes away. Her name was Dina, and her car was a small gray one. But I could not find it. There were so many gray cars! I called her, and she said, \"I can see you. I'm waving at you from the corner.\"\n\nShe was very nice. We talked about music during the whole ride. At the end, I gave her a good rating and a small tip. I am going to use the app again next week.",
+  "texto_pt": "Ontem à noite, usei um aplicativo de carro pela primeira vez. Eu estava em um show, e a rua lá fora estava cheia de gente. Abri o aplicativo e digitei meu endereço. O preço foi doze dólares, mais barato do que um táxi.\n\nO aplicativo disse que a motorista estava a três minutos. O nome dela era Dina, e o carro era um pequeno cinza. Mas eu não conseguia achá-lo. Havia tantos carros cinza! Liguei para ela, e ela disse: \"Estou vendo você. Estou acenando para você da esquina.\"\n\nEla foi muito simpática. Conversamos sobre música durante a corrida inteira. No final, dei a ela uma boa avaliação e uma pequena gorjeta. Vou usar o aplicativo de novo na semana que vem.",
+  "palavras_chave": [
+   {
+    "en": "ride app",
+    "pt": "aplicativo de carro"
+   },
+   {
+    "en": "cheaper than",
+    "pt": "mais barato do que"
+   },
+   {
+    "en": "waving",
+    "pt": "acenando"
+   },
+   {
+    "en": "rating",
+    "pt": "avaliação"
+   },
+   {
+    "en": "tip",
+    "pt": "gorjeta"
+   }
+  ],
+  "num_palavras": 128
+ },
+ {
+  "id": "viagem-a2-02",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "bagagem extraviada",
+  "titulo": "The Missing Suitcase",
+  "texto_en": "Rafael arrived in Madrid at noon, but his suitcase did not arrive with him. He waited at the baggage belt for forty minutes. Finally, he went to the lost luggage office.\n\n\"I am sorry, sir,\" said the woman. \"Your bag is still at the last airport. It will come on the next flight.\"\n\n\"When?\" asked Rafael.\n\n\"Probably tomorrow morning. Please fill out this form. We will deliver the bag to your hotel.\"\n\nRafael was tired and a little angry. All his clothes were in that bag. But the woman gave him a small kit with a toothbrush and a clean T-shirt.\n\nThat evening, he bought a few things at a store. The next morning, a man called the hotel. His suitcase was there.",
+  "texto_pt": "Rafael chegou a Madri ao meio-dia, mas a mala dele não chegou com ele. Ele esperou na esteira de bagagens por quarenta minutos. Por fim, foi ao balcão de bagagens perdidas.\n\n\"Sinto muito, senhor\", disse a mulher. \"A sua mala ainda está no último aeroporto. Ela virá no próximo voo.\"\n\n\"Quando?\", perguntou Rafael.\n\n\"Provavelmente amanhã de manhã. Preencha este formulário, por favor. Vamos entregar a mala no seu hotel.\"\n\nRafael estava cansado e um pouco zangado. Todas as roupas dele estavam naquela mala. Mas a mulher lhe deu um kit pequeno com escova de dente e uma camiseta limpa.\n\nNaquela noite, ele comprou algumas coisas em uma loja. Na manhã seguinte, um homem ligou para o hotel. A mala dele estava lá.",
+  "palavras_chave": [
+   {
+    "en": "baggage belt",
+    "pt": "esteira de bagagens"
+   },
+   {
+    "en": "lost luggage",
+    "pt": "bagagem perdida"
+   },
+   {
+    "en": "fill out",
+    "pt": "preencher"
+   },
+   {
+    "en": "deliver",
+    "pt": "entregar"
+   },
+   {
+    "en": "angry",
+    "pt": "zangado / com raiva"
+   }
+  ],
+  "num_palavras": 123
+ },
+ {
+  "id": "viagem-a2-03",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "voo atrasado",
+  "titulo": "Delayed Again",
+  "texto_en": "Hi Rob,\n\nI'm still at the airport. My flight was supposed to leave at six, but it is now delayed until nine. The agent said there was a problem with the plane. Nobody knows more than that.\n\nAt first, I was very annoyed. But then I decided to make the best of it. I found a quiet corner with a power outlet and charged my phone. I also bought a big sandwich, and it was actually good!\n\nThe airline gave us a ten-dollar food voucher. That was nice of them. I talked to a man next to me. He is going to the same city, so we may share a taxi when we land.\n\nI'll text you when I'm on the plane. Don't wait up for me. I might get home after midnight.\n\nTalk soon,\nKarin",
+  "texto_pt": "Oi, Rob,\n\nAinda estou no aeroporto. Meu voo deveria sair às seis, mas agora está atrasado para as nove. O atendente disse que houve um problema com o avião. Ninguém sabe mais do que isso.\n\nNo começo, fiquei bem irritada. Mas depois decidi tirar o melhor da situação. Achei um canto silencioso com uma tomada e carreguei o celular. Também comprei um sanduíche grande, e ele era bom mesmo!\n\nA companhia nos deu um vale-lanche de dez dólares. Foi gentil da parte deles. Conversei com um homem ao meu lado. Ele vai para a mesma cidade, então talvez a gente divida um táxi quando pousar.\n\nMando uma mensagem quando eu estiver no avião. Não fique acordado esperando. Posso chegar em casa depois da meia-noite.\n\nAté logo,\nKarin",
+  "palavras_chave": [
+   {
+    "en": "delayed",
+    "pt": "atrasado"
+   },
+   {
+    "en": "annoyed",
+    "pt": "irritado"
+   },
+   {
+    "en": "make the best of it",
+    "pt": "tirar o melhor da situação"
+   },
+   {
+    "en": "voucher",
+    "pt": "vale"
+   },
+   {
+    "en": "land",
+    "pt": "pousar"
+   }
+  ],
+  "num_palavras": 136
+ },
+ {
+  "id": "viagem-a2-04",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "imigração",
+  "titulo": "Passport Control",
+  "texto_en": "Officer: Next, please. Passport?\nLeo: Here you are.\nOfficer: What is the reason for your visit?\nLeo: I'm here on vacation.\nOfficer: How long are you going to stay?\nLeo: Ten days.\nOfficer: Where will you stay?\nLeo: At a hotel near the city center. I have the booking on my phone.\nOfficer: Do you have a return ticket?\nLeo: Yes. I leave on the twenty-fifth.\nOfficer: Are you traveling alone?\nLeo: No, my wife is with me. She is in the other line.\nOfficer: OK. Look at the camera, please. Thank you. Enjoy your stay.\nLeo: Thank you very much.",
+  "texto_pt": "Oficial: Próximo, por favor. Passaporte?\nLeo: Aqui está.\nOficial: Qual é o motivo da sua visita?\nLeo: Estou aqui de férias.\nOficial: Quanto tempo o senhor vai ficar?\nLeo: Dez dias.\nOficial: Onde vai se hospedar?\nLeo: Em um hotel perto do centro da cidade. Tenho a reserva no celular.\nOficial: O senhor tem passagem de volta?\nLeo: Tenho. Eu parto no dia vinte e cinco.\nOficial: Está viajando sozinho?\nLeo: Não, minha esposa está comigo. Ela está na outra fila.\nOficial: Certo. Olhe para a câmera, por favor. Obrigado. Aproveite a estadia.\nLeo: Muito obrigado.",
+  "palavras_chave": [
+   {
+    "en": "reason for your visit",
+    "pt": "motivo da sua visita"
+   },
+   {
+    "en": "on vacation",
+    "pt": "de férias"
+   },
+   {
+    "en": "booking",
+    "pt": "reserva"
+   },
+   {
+    "en": "return ticket",
+    "pt": "passagem de volta"
+   },
+   {
+    "en": "stay",
+    "pt": "ficar / estadia"
+   }
+  ],
+  "num_palavras": 101
+ },
+ {
+  "id": "viagem-a2-05",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "reclamação no quarto",
+  "titulo": "A Problem in Room 214",
+  "texto_en": "June called the front desk at ten o'clock at night. \"Hello, this is Room 214. I have a problem. The air conditioner is making a loud noise, and the room is very hot.\"\n\n\"I'm sorry about that,\" said the clerk. \"Let me send someone to check it.\"\n\nTwenty minutes later, a man came with a small toolbox. He looked at the machine for a while. \"It is broken,\" he said. \"I can't fix it tonight.\"\n\nJune was tired. She asked, \"Can I move to another room?\"\n\n\"Yes, of course. We have a nice room on the third floor. It's quieter, too.\"\n\nJune packed her things and followed him. The new room was cool and clean. \"Thank you so much,\" she said. \"Now I can finally sleep.\"",
+  "texto_pt": "June ligou para a recepção às dez da noite. \"Olá, aqui é do quarto 214. Estou com um problema. O ar-condicionado está fazendo um barulho alto, e o quarto está muito quente.\"\n\n\"Sinto muito por isso\", disse o atendente. \"Vou mandar alguém verificar.\"\n\nVinte minutos depois, um homem chegou com uma caixa de ferramentas pequena. Ele olhou o aparelho por um tempo. \"Está quebrado\", disse. \"Não consigo consertar hoje à noite.\"\n\nJune estava cansada. Ela perguntou: \"Posso mudar para outro quarto?\"\n\n\"Pode, claro. Temos um quarto bom no terceiro andar. Também é mais silencioso.\"\n\nJune arrumou suas coisas e o seguiu. O quarto novo estava fresco e limpo. \"Muito obrigada\", ela disse. \"Agora finalmente posso dormir.\"",
+  "palavras_chave": [
+   {
+    "en": "air conditioner",
+    "pt": "ar-condicionado"
+   },
+   {
+    "en": "making a loud noise",
+    "pt": "fazendo um barulho alto"
+   },
+   {
+    "en": "broken",
+    "pt": "quebrado"
+   },
+   {
+    "en": "fix",
+    "pt": "consertar"
+   },
+   {
+    "en": "move to another room",
+    "pt": "mudar para outro quarto"
+   }
+  ],
+  "num_palavras": 126
+ },
+ {
+  "id": "viagem-a2-06",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "hostel",
+  "titulo": "My First Night in a Hostel",
+  "texto_en": "I stayed in a hostel for the first time last week. I was nervous because I did not know anyone. My bed was in a room with five other people. It was a bottom bunk, which I liked.\n\nAt first, everything was strange. There was a locker for my bag, and I had to bring my own lock. The bathroom was down the hall. But the people were friendly. A girl from Chile showed me where the kitchen was. We cooked pasta together and talked until midnight.\n\nThe next morning, three of us went to a market. It was cheap and fun. I think hostels are better than hotels for meeting people. Next time, I am going to stay for a whole week.",
+  "texto_pt": "Fiquei em um hostel pela primeira vez na semana passada. Eu estava nervoso porque não conhecia ninguém. Minha cama ficava em um quarto com outras cinco pessoas. Era uma cama de baixo do beliche, o que eu gostei.\n\nNo começo, tudo era estranho. Havia um armário com chave para a minha mala, e eu tinha que levar meu próprio cadeado. O banheiro ficava no fim do corredor. Mas as pessoas eram simpáticas. Uma garota do Chile me mostrou onde era a cozinha. Cozinhamos macarrão juntos e conversamos até meia-noite.\n\nNa manhã seguinte, três de nós fomos a uma feira. Era barata e divertida. Acho que hostels são melhores que hotéis para conhecer gente. Da próxima vez, vou ficar uma semana inteira.",
+  "palavras_chave": [
+   {
+    "en": "hostel",
+    "pt": "hostel (albergue)"
+   },
+   {
+    "en": "bunk",
+    "pt": "beliche"
+   },
+   {
+    "en": "locker",
+    "pt": "armário com chave"
+   },
+   {
+    "en": "lock",
+    "pt": "cadeado"
+   },
+   {
+    "en": "down the hall",
+    "pt": "no fim do corredor"
+   }
+  ],
+  "num_palavras": 123
+ },
+ {
+  "id": "viagem-a2-07",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "alugar carro",
+  "titulo": "Renting a Car",
+  "texto_en": "Agent: Good morning. Do you have a reservation?\nPaulo: Yes, under the name Paulo Costa. I reserved a small car for four days.\nAgent: Great. I need your driver's license and a credit card, please.\nPaulo: Here you go.\nAgent: Thank you. Do you want extra insurance? It is twelve dollars a day.\nPaulo: What does it cover?\nAgent: Any damage to the car, even small ones.\nPaulo: OK, I will take it. Is the tank full?\nAgent: Yes. Please return the car with a full tank, too.\nPaulo: No problem. Can I return it at the airport?\nAgent: Yes. Just leave the keys in the box. Here is your car. It's the white one over there.",
+  "texto_pt": "Atendente: Bom dia. O senhor tem reserva?\nPaulo: Tenho, no nome de Paulo Costa. Reservei um carro pequeno por quatro dias.\nAtendente: Ótimo. Preciso da sua carteira de motorista e de um cartão de crédito, por favor.\nPaulo: Aqui está.\nAtendente: Obrigado. Quer um seguro extra? Custa doze dólares por dia.\nPaulo: O que ele cobre?\nAtendente: Qualquer dano ao carro, mesmo os pequenos.\nPaulo: Certo, vou levar. O tanque está cheio?\nAtendente: Está. Por favor, devolva o carro com o tanque cheio também.\nPaulo: Sem problema. Posso devolver no aeroporto?\nAtendente: Pode. É só deixar as chaves na caixa. Aqui está o seu carro. É o branco ali.",
+  "palavras_chave": [
+   {
+    "en": "driver's license",
+    "pt": "carteira de motorista"
+   },
+   {
+    "en": "insurance",
+    "pt": "seguro"
+   },
+   {
+    "en": "cover",
+    "pt": "cobrir"
+   },
+   {
+    "en": "damage",
+    "pt": "dano"
+   },
+   {
+    "en": "full tank",
+    "pt": "tanque cheio"
+   }
+  ],
+  "num_palavras": 117
+ },
+ {
+  "id": "viagem-a2-08",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "trilha na montanha",
+  "titulo": "The Trail to the Lake",
+  "texto_en": "On Saturday, my cousin and I hiked up a mountain trail. We started early, at seven o'clock, because the guidebook said it was a long walk. We took water, apples, and a light jacket.\n\nThe first hour was easy. The trail went through tall trees, and the air smelled fresh. Then it became steeper. My legs were tired, and I had to stop three times. My cousin is faster than I am, but he waited for me.\n\nAfter four hours, we reached the top. There was a small blue lake, and the view was amazing. We ate lunch on a big rock and took many photos.\n\nGoing down was easier, but my knees hurt. I am going to buy better shoes before the next hike.",
+  "texto_pt": "No sábado, meu primo e eu subimos uma trilha na montanha. Começamos cedo, às sete horas, porque o guia dizia que era uma caminhada longa. Levamos água, maçãs e um casaco leve.\n\nA primeira hora foi fácil. A trilha passava por árvores altas, e o ar tinha cheiro fresco. Depois ficou mais íngreme. Minhas pernas ficaram cansadas, e tive que parar três vezes. Meu primo é mais rápido que eu, mas ele me esperou.\n\nDepois de quatro horas, chegamos ao topo. Havia um pequeno lago azul, e a vista era incrível. Almoçamos numa pedra grande e tiramos muitas fotos.\n\nDescer foi mais fácil, mas meus joelhos doeram. Vou comprar sapatos melhores antes da próxima caminhada.",
+  "palavras_chave": [
+   {
+    "en": "trail",
+    "pt": "trilha"
+   },
+   {
+    "en": "steeper",
+    "pt": "mais íngreme"
+   },
+   {
+    "en": "reached the top",
+    "pt": "chegamos ao topo"
+   },
+   {
+    "en": "view",
+    "pt": "vista"
+   },
+   {
+    "en": "hike",
+    "pt": "caminhada (trilha)"
+   }
+  ],
+  "num_palavras": 125
+ },
+ {
+  "id": "viagem-a2-09",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "chuva estragou o passeio",
+  "titulo": "The Rain Ruined Our Plans",
+  "texto_en": "We planned a perfect day at the zoo. The weather report said it would be cloudy, but not rainy. We woke up early, packed lunch, and drove for an hour. When we arrived, the sky turned dark.\n\nIt started to rain just after we bought the tickets. First, it was only a few drops. Then it became a storm. We did not have umbrellas, and we got completely wet. The kids were cold and hungry. Most of the animals were hiding, so we saw almost nothing.\n\nWe gave up after an hour and went to a small restaurant near the entrance. The soup was hot, and the owner gave the kids free cookies. Honestly, that was the best part of the day. Next time, we are going to check the sky ourselves.",
+  "texto_pt": "Planejamos um dia perfeito no zoológico. A previsão do tempo dizia que estaria nublado, mas sem chuva. Acordamos cedo, preparamos o almoço e dirigimos por uma hora. Quando chegamos, o céu escureceu.\n\nComeçou a chover logo depois que compramos os ingressos. No começo, eram só algumas gotas. Depois virou tempestade. Não tínhamos guarda-chuvas e ficamos completamente molhados. As crianças estavam com frio e fome. A maioria dos animais estava escondida, então não vimos quase nada.\n\nDesistimos depois de uma hora e fomos a um restaurante pequeno perto da entrada. A sopa estava quente, e o dono deu biscoitos de graça para as crianças. Sinceramente, essa foi a melhor parte do dia. Da próxima vez, vamos olhar o céu por conta própria.",
+  "palavras_chave": [
+   {
+    "en": "cloudy",
+    "pt": "nublado"
+   },
+   {
+    "en": "storm",
+    "pt": "tempestade"
+   },
+   {
+    "en": "wet",
+    "pt": "molhado"
+   },
+   {
+    "en": "gave up",
+    "pt": "desistiu"
+   },
+   {
+    "en": "free",
+    "pt": "de graça, grátis"
+   }
+  ],
+  "num_palavras": 132
+ },
+ {
+  "id": "viagem-a2-10",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "trânsito",
+  "titulo": "Stuck in Traffic",
+  "texto_en": "Hello Dad,\n\nI'm writing from the car, but don't worry, I'm not driving! Jess is driving, and I'm in the passenger seat. We are stuck in traffic on the highway. It is Friday afternoon, and everyone is leaving the city at the same time.\n\nWe moved only two miles in forty minutes. A truck had an accident ahead of us, so one lane is closed. The radio says it will take another hour to clear.\n\nWe are going to be late for dinner. Please tell Mom to start without us. We will bring dessert, and I'm sure it will still be warm!\n\nJess is playing music to keep us calm. I think we will arrive around nine.\n\nSee you soon,\nTina",
+  "texto_pt": "Oi, pai,\n\nEstou escrevendo do carro, mas não se preocupe, não estou dirigindo! A Jess está dirigindo, e eu estou no banco do passageiro. Estamos presos no trânsito na rodovia. É sexta à tarde, e todo mundo está saindo da cidade ao mesmo tempo.\n\nAndamos só três quilômetros em quarenta minutos. Um caminhão sofreu um acidente à nossa frente, então uma faixa está fechada. O rádio diz que vai levar mais uma hora para liberar.\n\nVamos nos atrasar para o jantar. Por favor, diga à mamãe para começar sem nós. Vamos levar a sobremesa e tenho certeza de que ainda estará quente!\n\nA Jess está tocando música para nos manter calmas. Acho que chegaremos por volta das nove.\n\nAté logo,\nTina",
+  "palavras_chave": [
+   {
+    "en": "stuck in traffic",
+    "pt": "preso no trânsito"
+   },
+   {
+    "en": "highway",
+    "pt": "rodovia"
+   },
+   {
+    "en": "accident",
+    "pt": "acidente"
+   },
+   {
+    "en": "lane",
+    "pt": "faixa"
+   },
+   {
+    "en": "late for dinner",
+    "pt": "atrasado para o jantar"
+   }
+  ],
+  "num_palavras": 121
+ },
+ {
+  "id": "viagem-a2-11",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "morar em outra cidade",
+  "titulo": "One Year in a New City",
+  "texto_en": "A year ago, I moved from a small town to a big city for a new job. At first, it was hard. I missed my family, and I got lost almost every day. The streets were loud, and nobody said hello to me.\n\nNow, things are different. I know my neighborhood well, and I have a favorite café where the waiter knows my order. I also joined a running club, and I made three good friends there.\n\nOf course, life here is more expensive. My apartment is smaller than my old house, and I pay much more. But I have more chances to learn new things. Last month, I took a pottery class, and I loved it.\n\nI am going to visit my hometown next month. I think I will miss the city when I am there.",
+  "texto_pt": "Há um ano, mudei de uma cidade pequena para uma cidade grande por causa de um novo emprego. No começo, foi difícil. Eu sentia falta da minha família e me perdia quase todos os dias. As ruas eram barulhentas e ninguém me dava bom-dia.\n\nAgora, as coisas são diferentes. Conheço bem o meu bairro e tenho um café favorito onde o garçom sabe o meu pedido. Também entrei em um clube de corrida e fiz três bons amigos lá.\n\nClaro, a vida aqui é mais cara. Meu apartamento é menor do que a minha antiga casa, e pago muito mais. Mas tenho mais chances de aprender coisas novas. No mês passado, fiz uma aula de cerâmica e adorei.\n\nVou visitar minha cidade natal no mês que vem. Acho que vou sentir falta da cidade grande quando estiver lá.",
+  "palavras_chave": [
+   {
+    "en": "moved",
+    "pt": "mudou-se"
+   },
+   {
+    "en": "missed",
+    "pt": "sentia falta de"
+   },
+   {
+    "en": "joined",
+    "pt": "entrou para"
+   },
+   {
+    "en": "expensive",
+    "pt": "caro"
+   },
+   {
+    "en": "hometown",
+    "pt": "cidade natal"
+   }
+  ],
+  "num_palavras": 137
+ },
+ {
+  "id": "viagem-a2-12",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "dar direções",
+  "titulo": "Can You Tell Me the Way?",
+  "texto_en": "A tourist stopped Helen on the street. \"Excuse me, how do I get to the train station?\"\n\n\"Oh, it's easy,\" said Helen. \"You're on Elm Street. Go down this street until you see a big church. Turn left there, and you'll be on Station Road. The station is at the end, on your right.\"\n\n\"How far is it?\"\n\n\"About ten minutes if you walk fast. But the bus is quicker. Number 5 goes right to the station. The bus stop is across the street.\"\n\n\"Thanks! One more thing. Is there a cheap place to eat near the station?\"\n\n\"Yes, there's a small bakery next to it. They make great sandwiches. Tell them Helen sent you!\"\n\nThe tourist laughed. \"I will. Thank you so much.\"",
+  "texto_pt": "Um turista parou Helen na rua. \"Com licença, como chego à estação de trem?\"\n\n\"Ah, é fácil\", disse Helen. \"Você está na Elm Street. Siga por esta rua até ver uma igreja grande. Vire à esquerda ali e você estará na Station Road. A estação fica no final, do lado direito.\"\n\n\"Fica a que distância?\"\n\n\"Uns dez minutos se andar rápido. Mas o ônibus é mais rápido. O número 5 vai direto para a estação. O ponto fica do outro lado da rua.\"\n\n\"Obrigado! Mais uma coisa. Tem algum lugar barato para comer perto da estação?\"\n\n\"Tem, há uma padariazinha ao lado. Eles fazem sanduíches ótimos. Diga que a Helen mandou você!\"\n\nO turista riu. \"Vou dizer. Muito obrigado.\"",
+  "palavras_chave": [
+   {
+    "en": "how do I get to",
+    "pt": "como eu chego a"
+   },
+   {
+    "en": "on your right",
+    "pt": "à sua direita"
+   },
+   {
+    "en": "quicker",
+    "pt": "mais rápido"
+   },
+   {
+    "en": "across the street",
+    "pt": "do outro lado da rua"
+   },
+   {
+    "en": "next to",
+    "pt": "ao lado de"
+   }
+  ],
+  "num_palavras": 124
+ },
+ {
+  "id": "viagem-a2-13",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "restaurante, pedir a conta",
+  "titulo": "Asking for the Check",
+  "texto_en": "Dinner at the seaside restaurant was wonderful. Ravi and his friends sat on the terrace and watched the sun go down. They ordered grilled fish, rice, and a big salad to share. Then they had ice cream for dessert.\n\nWhen they were ready to leave, Ravi waved at the waiter. \"Could we have the check, please?\"\n\n\"Of course. Together or separate?\"\n\n\"Separate, please. Three checks.\"\n\nA few minutes later, the waiter came back. Ravi looked at his check and frowned. \"Excuse me, I did not order this soda.\"\n\n\"Oh, I'm sorry! I made a mistake.\" The waiter fixed it right away and even took ten percent off.\n\nRavi left a good tip. \"He was honest,\" he told his friends. \"That is worth a lot.\"",
+  "texto_pt": "O jantar no restaurante à beira-mar foi maravilhoso. Ravi e os amigos se sentaram no terraço e viram o sol se pôr. Pediram peixe grelhado, arroz e uma salada grande para dividir. Depois tomaram sorvete de sobremesa.\n\nQuando estavam prontos para ir embora, Ravi acenou para o garçom. \"Pode trazer a conta, por favor?\"\n\n\"Claro. Juntas ou separadas?\"\n\n\"Separadas, por favor. Três contas.\"\n\nAlguns minutos depois, o garçom voltou. Ravi olhou a conta e franziu a testa. \"Com licença, eu não pedi este refrigerante.\"\n\n\"Ah, desculpe! Eu cometi um erro.\" O garçom corrigiu na hora e ainda deu dez por cento de desconto.\n\nRavi deixou uma boa gorjeta. \"Ele foi honesto\", disse aos amigos. \"Isso vale muito.\"",
+  "palavras_chave": [
+   {
+    "en": "the check",
+    "pt": "a conta"
+   },
+   {
+    "en": "separate",
+    "pt": "separado"
+   },
+   {
+    "en": "frowned",
+    "pt": "franziu a testa"
+   },
+   {
+    "en": "made a mistake",
+    "pt": "cometeu um erro"
+   },
+   {
+    "en": "took ten percent off",
+    "pt": "deu dez por cento de desconto"
+   }
+  ],
+  "num_palavras": 124
+ },
+ {
+  "id": "viagem-a2-14",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "mensagem ao chegar",
+  "titulo": "Safe and Sound",
+  "texto_en": "Hey Carla,\n\nI made it! The flight was long, but everything went well. I slept for almost five hours, which was a surprise.\n\nIt was easy to find my way around the airport. I took the airport bus, and it dropped me one block from my hostel. The man at the desk was very friendly. He gave me a key and told me about a good place for dinner.\n\nI walked around the neighborhood for an hour. There are small shops on every corner, and everyone seems to be outside. It is warmer here than I expected, so I'm glad I packed my shorts.\n\nTomorrow I'm going to visit the old town. Do you want me to bring you a souvenir? Tell me what you like.\n\nMiss you already!\nDev",
+  "texto_pt": "Oi, Carla,\n\nCheguei! O voo foi longo, mas tudo correu bem. Dormi quase cinco horas, o que foi uma surpresa.\n\nFoi fácil me orientar no aeroporto. Peguei o ônibus do aeroporto, e ele me deixou a um quarteirão do meu hostel. O homem da recepção foi muito simpático. Ele me deu a chave e me falou de um bom lugar para jantar.\n\nCaminhei pelo bairro por uma hora. Há lojinhas em todas as esquinas, e todo mundo parece estar na rua. Aqui é mais quente do que eu esperava, então ainda bem que coloquei meus shorts na mala.\n\nAmanhã vou visitar o centro histórico. Quer que eu traga uma lembrança? Diga o que você gosta.\n\nJá estou com saudade!\nDev",
+  "palavras_chave": [
+   {
+    "en": "I made it",
+    "pt": "Eu consegui / Cheguei"
+   },
+   {
+    "en": "went well",
+    "pt": "correu bem"
+   },
+   {
+    "en": "dropped me",
+    "pt": "me deixou"
+   },
+   {
+    "en": "souvenir",
+    "pt": "lembrança"
+   },
+   {
+    "en": "expected",
+    "pt": "esperava"
+   }
+  ],
+  "num_palavras": 130
+ },
+ {
+  "id": "viagem-a2-15",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "rodoviária",
+  "titulo": "Buying a Bus Ticket",
+  "texto_en": "Selma went to the bus station to buy a ticket to the mountains. The station was loud and crowded. She found the ticket window and waited in line for twenty minutes.\n\n\"One ticket to Silver Lake, please,\" she said.\n\n\"One way or round trip?\" the clerk asked.\n\n\"Round trip. I'm coming back on Sunday.\"\n\n\"The next bus leaves at two, and it is almost full. I have a seat in the back. Is that OK?\"\n\n\"That's fine.\"\n\n\"That will be thirty-four dollars. The bus leaves from platform six. Please be there ten minutes early.\"\n\nSelma paid and looked at her ticket. She had only forty minutes before departure. She bought a bottle of water and went to find platform six.",
+  "texto_pt": "Selma foi à rodoviária comprar uma passagem para as montanhas. A estação estava barulhenta e lotada. Ela encontrou o guichê e esperou na fila por vinte minutos.\n\n\"Uma passagem para Silver Lake, por favor\", ela disse.\n\n\"Só ida ou ida e volta?\", perguntou o atendente.\n\n\"Ida e volta. Volto no domingo.\"\n\n\"O próximo ônibus sai às duas e está quase lotado. Tenho um lugar no fundo. Pode ser?\"\n\n\"Pode.\"\n\n\"Serão trinta e quatro dólares. O ônibus sai da plataforma seis. Esteja lá dez minutos antes, por favor.\"\n\nSelma pagou e olhou a passagem. Ela tinha só quarenta minutos antes da partida. Comprou uma garrafa de água e foi procurar a plataforma seis.",
+  "palavras_chave": [
+   {
+    "en": "round trip",
+    "pt": "ida e volta"
+   },
+   {
+    "en": "one way",
+    "pt": "só ida"
+   },
+   {
+    "en": "platform",
+    "pt": "plataforma"
+   },
+   {
+    "en": "crowded",
+    "pt": "lotado"
+   },
+   {
+    "en": "departure",
+    "pt": "partida"
+   }
+  ],
+  "num_palavras": 120
+ },
+ {
+  "id": "viagem-a2-16",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "feira de rua",
+  "titulo": "The Street Market",
+  "texto_en": "Every Saturday, there is a big street market near my uncle's house. This weekend, I visited him, and we walked there together.\n\nThe market was colorful and loud. Sellers were calling to us: \"Fresh fruit! Cheap shirts! Try this cheese!\" My uncle knows many of them. He stopped to talk with a woman who sells honey. She gave me a small piece of bread with honey, and it was delicious.\n\nI wanted to buy a gift for my sister. I found a little wooden bird. The man wanted twelve dollars, but I asked, \"Can you do ten?\" He smiled and said yes.\n\nOn the way home, my uncle laughed. \"You are a good shopper,\" he said. \"Next week, you can bargain for the vegetables!\"",
+  "texto_pt": "Todo sábado, há uma grande feira de rua perto da casa do meu tio. Neste fim de semana, fui visitá-lo, e fomos juntos até lá.\n\nA feira era colorida e barulhenta. Os vendedores chamavam a gente: \"Fruta fresca! Camisas baratas! Experimentem este queijo!\" Meu tio conhece muitos deles. Ele parou para conversar com uma mulher que vende mel. Ela me deu um pedacinho de pão com mel, e estava delicioso.\n\nEu queria comprar um presente para a minha irmã. Encontrei um passarinho de madeira. O homem queria doze dólares, mas perguntei: \"Faz por dez?\" Ele sorriu e disse que sim.\n\nNo caminho para casa, meu tio riu. \"Você é bom de compras\", ele disse. \"Na semana que vem, você pode pechinchar nos legumes!\"",
+  "palavras_chave": [
+   {
+    "en": "street market",
+    "pt": "feira de rua"
+   },
+   {
+    "en": "sellers",
+    "pt": "vendedores"
+   },
+   {
+    "en": "delicious",
+    "pt": "delicioso"
+   },
+   {
+    "en": "Can you do ten?",
+    "pt": "Faz por dez?"
+   },
+   {
+    "en": "bargain",
+    "pt": "pechinchar"
+   }
+  ],
+  "num_palavras": 124
+ },
+ {
+  "id": "viagem-a2-17",
+  "nivel": "A2",
+  "tema": "cidade e viagem",
+  "situacao": "passeio guiado",
+  "titulo": "A Walking Tour",
+  "texto_en": "Last Thursday, we joined a free walking tour of the old city. Our guide was a young man named Matías. He was funny and told great stories.\n\nWe started at a small square with an old fountain. \"People say that if you drink from this fountain, you will come back,\" Matías said. We all laughed, and a few people tried it. Then we walked through narrow streets with colorful houses. Matías showed us the oldest bakery in town, and he told us about a famous fire that happened long ago.\n\nThe tour lasted almost three hours. At the end, we gave Matías some money. It is a tip, not a fee, and you pay as much as you want.\n\nI learned more about the city in one morning than I did in a week of reading.",
+  "texto_pt": "Na quinta-feira passada, participamos de um passeio a pé gratuito pela cidade antiga. Nosso guia era um jovem chamado Matías. Ele era engraçado e contava histórias ótimas.\n\nComeçamos em uma pequena praça com uma fonte antiga. \"Dizem que quem bebe água desta fonte volta aqui\", disse Matías. Todos rimos, e algumas pessoas experimentaram. Depois caminhamos por ruas estreitas com casas coloridas. Matías nos mostrou a padaria mais antiga da cidade e contou sobre um famoso incêndio que aconteceu há muito tempo.\n\nO passeio durou quase três horas. No final, demos algum dinheiro ao Matías. É uma gorjeta, não uma taxa, e você paga o quanto quiser.\n\nAprendi mais sobre a cidade em uma manhã do que em uma semana de leitura.",
+  "palavras_chave": [
+   {
+    "en": "walking tour",
+    "pt": "passeio a pé guiado"
+   },
+   {
+    "en": "guide",
+    "pt": "guia"
+   },
+   {
+    "en": "narrow",
+    "pt": "estreito"
+   },
+   {
+    "en": "lasted",
+    "pt": "durou"
+   },
+   {
+    "en": "fee",
+    "pt": "taxa"
+   }
+  ],
+  "num_palavras": 136
+ },
+ {
+  "id": "viagem-b1-01",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "conexão perdida",
+  "titulo": "Missing the Connection",
+  "texto_en": "I have never run so fast in an airport. My first flight landed forty minutes late because of a storm, and my connection was leaving from the other end of the terminal. I had exactly twenty minutes to get there.\n\nWhen I reached the gate, the door was already closed. The agent looked at me and shook her head. \"I'm sorry, but we can't open it again,\" she said. \"The plane is about to leave.\"\n\nI wanted to argue, but I knew it would not help. Instead, I asked what my options were. She was kind and explained that the next flight to my city was in six hours. Although there was a seat available, I would have to pay a small fee unless I had a note from the first airline.\n\nI went back to the desk of the first airline. They printed a letter for me, and the fee disappeared. If I had known that earlier, I would have saved an hour of worry. I spent the evening reading and eating overpriced noodles, but I finally got home safely.",
+  "texto_pt": "Eu nunca corri tanto em um aeroporto. Meu primeiro voo pousou quarenta minutos atrasado por causa de uma tempestade, e minha conexão saía do outro lado do terminal. Eu tinha exatamente vinte minutos para chegar lá.\n\nQuando cheguei ao portão, a porta já estava fechada. A atendente olhou para mim e balançou a cabeça. \"Sinto muito, mas não podemos abri-la de novo\", ela disse. \"O avião está prestes a sair.\"\n\nEu quis discutir, mas sabia que não ajudaria. Em vez disso, perguntei quais eram as minhas opções. Ela foi gentil e explicou que o próximo voo para a minha cidade era dali a seis horas. Embora houvesse um assento disponível, eu teria que pagar uma pequena taxa, a menos que tivesse uma declaração da primeira companhia.\n\nVoltei ao balcão da primeira companhia. Eles imprimiram uma carta para mim, e a taxa desapareceu. Se eu soubesse disso antes, teria poupado uma hora de preocupação. Passei a noite lendo e comendo macarrão caríssimo, mas finalmente cheguei em casa em segurança.",
+  "palavras_chave": [
+   {
+    "en": "connection",
+    "pt": "conexão (voo)"
+   },
+   {
+    "en": "because of",
+    "pt": "por causa de"
+   },
+   {
+    "en": "about to leave",
+    "pt": "prestes a sair"
+   },
+   {
+    "en": "although",
+    "pt": "embora"
+   },
+   {
+    "en": "fee",
+    "pt": "taxa"
+   },
+   {
+    "en": "overpriced",
+    "pt": "caro demais"
+   }
+  ],
+  "num_palavras": 181
+ },
+ {
+  "id": "viagem-b1-02",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "imigração, entrevista longa",
+  "titulo": "Questions at the Border",
+  "texto_en": "When I arrived in the country for my study program, I thought the border check would take five minutes. It took almost an hour.\n\nThe officer asked the usual questions at first: where I was going, how long I would stay, and who was paying. However, he kept asking more. He wanted to see my school letter, my bank statement, and my return ticket. I had everything, but it was in my suitcase, so I had to open it in front of everyone.\n\nI was nervous, and my English was not as smooth as usual. Still, I tried to stay calm and speak slowly. At one point, the officer smiled and said, \"Relax. We ask everyone these questions.\" That helped a lot.\n\nIn the end, he stamped my passport and wished me luck. I have learned something from that day: if you keep your documents in one folder in your bag, everything goes faster. Next time, I will not pack them at the bottom of a suitcase.",
+  "texto_pt": "Quando cheguei ao país para o meu programa de estudos, achei que a checagem na fronteira levaria cinco minutos. Levou quase uma hora.\n\nNo começo, o oficial fez as perguntas de sempre: para onde eu ia, quanto tempo ficaria e quem estava pagando. No entanto, ele continuou perguntando. Queria ver a carta da escola, o meu extrato bancário e a passagem de volta. Eu tinha tudo, mas estava na mala, então tive que abri-la na frente de todo mundo.\n\nEu estava nervoso, e meu inglês não estava tão fluente quanto de costume. Mesmo assim, tentei manter a calma e falar devagar. Em certo momento, o oficial sorriu e disse: \"Relaxe. Fazemos essas perguntas a todos.\" Isso ajudou muito.\n\nNo fim, ele carimbou meu passaporte e me desejou sorte. Aprendi uma coisa naquele dia: se você guarda os documentos em uma pasta na bolsa de mão, tudo vai mais rápido. Da próxima vez, não vou colocá-los no fundo da mala.",
+  "palavras_chave": [
+   {
+    "en": "border",
+    "pt": "fronteira"
+   },
+   {
+    "en": "bank statement",
+    "pt": "extrato bancário"
+   },
+   {
+    "en": "however",
+    "pt": "no entanto"
+   },
+   {
+    "en": "smooth",
+    "pt": "fluente / tranquilo"
+   },
+   {
+    "en": "stamped",
+    "pt": "carimbou"
+   },
+   {
+    "en": "stay calm",
+    "pt": "manter a calma"
+   }
+  ],
+  "num_palavras": 167
+ },
+ {
+  "id": "viagem-b1-03",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "hotel sem vaga (overbooking)",
+  "titulo": "No Room at the Hotel",
+  "texto_en": "We arrived at the hotel at eleven at night, exhausted after a long drive. At the front desk, a young man looked at his screen for a long time and then said, \"I'm really sorry, but we have a problem. The hotel is overbooked, and we don't have your room.\"\n\nI showed him my confirmation email. \"Yes, I can see your reservation,\" he said. \"Unfortunately, a pipe broke on the second floor this afternoon, and we had to move those guests into the rooms we had left.\"\n\nI was upset, but I tried to stay polite. If I shouted at him, it would not fix anything. I asked what he could do for us. After a few phone calls, he found us a room in another hotel two blocks away. He also promised to pay for the taxi, breakfast, and the first night.\n\nAlthough it was not the evening we planned, the new place was actually nicer. The next day, the manager sent us flowers and an apology. I still think hotels should check their rooms before they accept more guests, but I appreciated how they handled it.",
+  "texto_pt": "Chegamos ao hotel às onze da noite, exaustos depois de uma longa viagem de carro. Na recepção, um rapaz olhou a tela por muito tempo e depois disse: \"Sinto muito, mas temos um problema. O hotel está com overbooking e não temos o seu quarto.\"\n\nMostrei a ele meu e-mail de confirmação. \"Sim, estou vendo a sua reserva\", ele disse. \"Infelizmente, um cano estourou no segundo andar esta tarde, e tivemos que colocar aqueles hóspedes nos quartos que restavam.\"\n\nFiquei chateado, mas tentei ser educado. Se eu gritasse com ele, isso não resolveria nada. Perguntei o que ele podia fazer por nós. Depois de alguns telefonemas, ele nos arrumou um quarto em outro hotel a dois quarteirões. Também prometeu pagar o táxi, o café da manhã e a primeira diária.\n\nEmbora não fosse a noite que planejamos, o lugar novo era até melhor. No dia seguinte, o gerente nos mandou flores e um pedido de desculpas. Ainda acho que os hotéis deveriam conferir seus quartos antes de aceitar mais hóspedes, mas gostei da forma como lidaram com a situação.",
+  "palavras_chave": [
+   {
+    "en": "overbooked",
+    "pt": "com overbooking (reservas demais)"
+   },
+   {
+    "en": "confirmation",
+    "pt": "confirmação"
+   },
+   {
+    "en": "unfortunately",
+    "pt": "infelizmente"
+   },
+   {
+    "en": "upset",
+    "pt": "chateado"
+   },
+   {
+    "en": "handled",
+    "pt": "lidaram com / resolveram"
+   },
+   {
+    "en": "apology",
+    "pt": "pedido de desculpas"
+   }
+  ],
+  "num_palavras": 188
+ },
+ {
+  "id": "viagem-b1-04",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "carro alugado, pneu furado",
+  "titulo": "A Flat Tire on the Coast Road",
+  "texto_en": "Last summer, my sister and I rented a car to explore the coast. For the first two days, everything was perfect. We stopped at small beaches, ate fresh seafood, and played music loudly. Then, on the third day, we heard a strange noise on a quiet road, and the car started to shake.\n\n\"I think we have a flat tire,\" my sister said. We pulled over and checked. She was right. We opened the trunk, but there was no spare tire, only a repair kit that neither of us knew how to use.\n\nThere was no signal on our phones, so we waited. After about half an hour, an older man in a pickup truck stopped. He changed the tire in ten minutes, even though we had nothing to give him except a few snacks.\n\nWhen we returned the car, the agent told us we should have called the company. However, he did not charge us anything. If we ever rent a car again, I will make sure that I check the spare tire first.",
+  "texto_pt": "No verão passado, minha irmã e eu alugamos um carro para explorar o litoral. Nos primeiros dois dias, tudo foi perfeito. Paramos em pequenas praias, comemos frutos do mar frescos e ouvimos música alto. Então, no terceiro dia, ouvimos um barulho estranho em uma estrada tranquila, e o carro começou a tremer.\n\n\"Acho que estamos com um pneu furado\", disse minha irmã. Encostamos e conferimos. Ela tinha razão. Abrimos o porta-malas, mas não havia estepe, só um kit de reparo que nenhuma de nós sabia usar.\n\nNão havia sinal nos celulares, então esperamos. Depois de uns trinta minutos, um senhor em uma caminhonete parou. Ele trocou o pneu em dez minutos, mesmo que não tivéssemos nada para dar a ele além de alguns lanches.\n\nQuando devolvemos o carro, o atendente disse que deveríamos ter ligado para a empresa. No entanto, não nos cobrou nada. Se eu alugar um carro de novo, vou conferir o estepe primeiro.",
+  "palavras_chave": [
+   {
+    "en": "flat tire",
+    "pt": "pneu furado"
+   },
+   {
+    "en": "pulled over",
+    "pt": "encostamos (o carro)"
+   },
+   {
+    "en": "spare tire",
+    "pt": "estepe"
+   },
+   {
+    "en": "trunk",
+    "pt": "porta-malas"
+   },
+   {
+    "en": "signal",
+    "pt": "sinal (de celular)"
+   },
+   {
+    "en": "even though",
+    "pt": "mesmo que / embora"
+   }
+  ],
+  "num_palavras": 175
+ },
+ {
+  "id": "viagem-b1-05",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "acampamento e neblina",
+  "titulo": "Fog on the Mountain",
+  "texto_en": "We had planned a simple overnight camping trip. The forecast said clear skies, and our tent and sleeping bags were ready. By the time we reached the campsite, however, a thick fog had covered the whole valley.\n\nAt first, it was almost beautiful. The trees looked like shadows, and everything was silent. But when we tried to cook dinner, we realized the fog was making things damp and cold. Our matches would not light, and my brother had forgotten the lighter.\n\nWe decided to stay calm and think. I remembered that I had packed a small camping stove for emergencies. It took several attempts, but we finally made hot soup.\n\nBecause of the fog, we could not see the stars that night. In the morning, though, the fog had cleared, and the sun lit up the whole mountain. We saw a deer drinking from the stream.\n\nIf I had to choose again, I would still go. Not every plan works perfectly, but sometimes the unexpected parts become the best memories.",
+  "texto_pt": "Tínhamos planejado uma simples viagem de camping de uma noite. A previsão dizia céu limpo, e a barraca e os sacos de dormir estavam prontos. Quando chegamos ao acampamento, porém, uma névoa espessa tinha coberto o vale inteiro.\n\nNo começo, era quase bonito. As árvores pareciam sombras, e tudo estava em silêncio. Mas, quando tentamos cozinhar o jantar, percebemos que a névoa deixava tudo úmido e frio. Os fósforos não acendiam, e meu irmão tinha esquecido o isqueiro.\n\nDecidimos manter a calma e pensar. Lembrei que eu tinha levado um pequeno fogareiro para emergências. Foram várias tentativas, mas finalmente fizemos uma sopa quente.\n\nPor causa da névoa, não pudemos ver as estrelas naquela noite. De manhã, porém, a névoa tinha ido embora, e o sol iluminou a montanha toda. Vimos um cervo bebendo água no riacho.\n\nSe eu tivesse que escolher de novo, ainda iria. Nem todo plano funciona perfeitamente, mas às vezes as partes inesperadas viram as melhores lembranças.",
+  "palavras_chave": [
+   {
+    "en": "forecast",
+    "pt": "previsão (do tempo)"
+   },
+   {
+    "en": "campsite",
+    "pt": "área de camping"
+   },
+   {
+    "en": "fog",
+    "pt": "névoa / neblina"
+   },
+   {
+    "en": "damp",
+    "pt": "úmido"
+   },
+   {
+    "en": "stove",
+    "pt": "fogareiro"
+   },
+   {
+    "en": "unexpected",
+    "pt": "inesperado"
+   }
+  ],
+  "num_palavras": 170
+ },
+ {
+  "id": "viagem-b1-06",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "balsa cancelada",
+  "titulo": "The Ferry That Never Came",
+  "texto_en": "The island we wanted to visit was only a forty-minute ferry ride away, so we did not worry about the schedule. We reached the dock at nine in the morning with our swimsuits and a picnic. But there was a sign on the ticket booth: \"All trips canceled because of strong winds.\"\n\nMany tourists were standing around, looking disappointed. A man with a small boat offered to take us across for double the price. We almost agreed, but a local woman nearby said quietly, \"Don't. The sea is rougher than it looks.\"\n\nWe listened to her. Instead of going to the island, we spent the day in the port town. We had never really explored it before, because we had always been in a hurry. We found a tiny museum about old fishing boats, watched men repair nets, and ate the best grilled sardines of our lives.\n\nIf the ferry had run, we would have missed all of that. Now, whenever my plans change, I try to remember that day. A canceled trip can still be a good day.",
+  "texto_pt": "A ilha que queríamos visitar ficava a apenas quarenta minutos de balsa, então não nos preocupamos com o horário. Chegamos ao cais às nove da manhã com os trajes de banho e um piquenique. Mas havia um aviso na bilheteria: \"Todas as viagens canceladas por causa de ventos fortes.\"\n\nMuitos turistas estavam parados por ali, com cara de decepção. Um homem com um barco pequeno se ofereceu para nos levar por o dobro do preço. Quase aceitamos, mas uma moradora que estava perto disse baixinho: \"Não vão. O mar está mais agitado do que parece.\"\n\nNós a ouvimos. Em vez de ir à ilha, passamos o dia na cidade do porto. Nunca a tínhamos explorado de verdade, porque estávamos sempre com pressa. Encontramos um museu minúsculo sobre antigos barcos de pesca, vimos homens consertarem redes e comemos as melhores sardinhas grelhadas da nossa vida.\n\nSe a balsa tivesse funcionado, teríamos perdido tudo isso. Agora, sempre que meus planos mudam, tento lembrar daquele dia. Uma viagem cancelada ainda pode ser um bom dia.",
+  "palavras_chave": [
+   {
+    "en": "ferry",
+    "pt": "balsa"
+   },
+   {
+    "en": "dock",
+    "pt": "cais"
+   },
+   {
+    "en": "canceled",
+    "pt": "cancelado"
+   },
+   {
+    "en": "rougher",
+    "pt": "mais agitado (o mar)"
+   },
+   {
+    "en": "in a hurry",
+    "pt": "com pressa"
+   },
+   {
+    "en": "repair",
+    "pt": "consertar"
+   }
+  ],
+  "num_palavras": 179
+ },
+ {
+  "id": "viagem-b1-07",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "trem noturno",
+  "titulo": "Sleeping on the Night Train",
+  "texto_en": "I have taken many trains, but I had never taken a night train until last month. A friend had told me it was the best way to travel, so I decided to try it for a trip across the country.\n\nThe train left at nine in the evening. My compartment had four bunk beds, and I shared it with three strangers: a retired teacher, a young nurse, and a quiet man who read the whole time. At first, I felt awkward. However, after sharing some cookies, we started talking, and soon we were laughing like old friends.\n\nSleeping was harder than I expected. The train shook a little, and every time it stopped, I woke up. Even so, there was something peaceful about lying in the dark and listening to the wheels.\n\nAt six in the morning, the nurse opened the curtain. The sun was rising over a huge, flat field covered in mist. I had never seen anything so calm. If I could, I would take that train every month, although I would bring earplugs next time.",
+  "texto_pt": "Já peguei muitos trens, mas nunca tinha pegado um trem noturno até o mês passado. Uma amiga me disse que era a melhor forma de viajar, então decidi tentar numa viagem pelo país.\n\nO trem saiu às nove da noite. Meu compartimento tinha quatro beliches, e eu o dividia com três desconhecidos: uma professora aposentada, uma jovem enfermeira e um homem calado que leu o tempo todo. No começo, me senti sem jeito. No entanto, depois de dividirmos uns biscoitos, começamos a conversar e logo estávamos rindo como velhos amigos.\n\nDormir foi mais difícil do que eu esperava. O trem balançava um pouco, e toda vez que parava eu acordava. Mesmo assim, havia algo tranquilo em ficar deitado no escuro ouvindo as rodas.\n\nÀs seis da manhã, a enfermeira abriu a cortina. O sol estava nascendo sobre um campo enorme e plano coberto de neblina. Eu nunca tinha visto nada tão calmo. Se pudesse, pegaria esse trem todo mês, embora levasse tampões de ouvido da próxima vez.",
+  "palavras_chave": [
+   {
+    "en": "compartment",
+    "pt": "compartimento (de trem)"
+   },
+   {
+    "en": "strangers",
+    "pt": "desconhecidos"
+   },
+   {
+    "en": "awkward",
+    "pt": "sem jeito"
+   },
+   {
+    "en": "mist",
+    "pt": "neblina"
+   },
+   {
+    "en": "earplugs",
+    "pt": "tampões de ouvido"
+   },
+   {
+    "en": "peaceful",
+    "pt": "tranquilo"
+   }
+  ],
+  "num_palavras": 178
+ },
+ {
+  "id": "viagem-b1-08",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "voltar para casa depois de morar fora",
+  "titulo": "Coming Home After Two Years Abroad",
+  "texto_en": "When I came back to my city after two years abroad, I expected to feel happy. I did feel happy, but I also felt strange. Everything looked smaller, and some of my favorite places had changed. The café where I used to study had become a phone shop.\n\nLiving in another country has changed me, too. I have learned to cook for myself, to ask for help, and to enjoy being alone. I also notice things I used to ignore. For example, I now appreciate how my neighbors say hello in the morning, because people were more distant where I lived.\n\nHowever, I still miss my old life abroad. Sometimes I catch myself thinking in English, or I look for a bus that does not exist here. I have also kept in touch with some friends there. We talk online every Sunday.\n\nIf someone asked me whether it was worth it, I would say yes. Although it was hard at first, the experience showed me that home is not only a place. It is also the people who remind you who you are.",
+  "texto_pt": "Quando voltei à minha cidade depois de dois anos no exterior, esperava me sentir feliz. Fiquei feliz, mas também me senti estranho. Tudo parecia menor, e alguns dos meus lugares favoritos tinham mudado. O café onde eu costumava estudar tinha virado uma loja de celulares.\n\nMorar em outro país também me mudou. Aprendi a cozinhar para mim mesmo, a pedir ajuda e a gostar de ficar sozinho. Também reparo em coisas que eu ignorava. Por exemplo, agora valorizo o modo como meus vizinhos dizem bom-dia de manhã, porque as pessoas eram mais distantes onde eu morava.\n\nNo entanto, ainda sinto falta da minha antiga vida lá fora. Às vezes me pego pensando em inglês, ou procurando um ônibus que não existe aqui. Também mantive contato com alguns amigos de lá. Conversamos on-line todo domingo.\n\nSe alguém me perguntasse se valeu a pena, eu diria que sim. Embora tenha sido difícil no começo, a experiência me mostrou que o lar não é só um lugar. É também as pessoas que nos lembram quem somos.",
+  "palavras_chave": [
+   {
+    "en": "abroad",
+    "pt": "no exterior"
+   },
+   {
+    "en": "appreciate",
+    "pt": "valorizar"
+   },
+   {
+    "en": "distant",
+    "pt": "distante"
+   },
+   {
+    "en": "kept in touch",
+    "pt": "manteve contato"
+   },
+   {
+    "en": "worth it",
+    "pt": "valer a pena"
+   },
+   {
+    "en": "catch myself",
+    "pt": "me pego (fazendo algo)"
+   }
+  ],
+  "num_palavras": 183
+ },
+ {
+  "id": "viagem-b1-09",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "aula de culinária",
+  "titulo": "A Cooking Class in the Old Town",
+  "texto_en": "I do not usually take classes on vacation, but my host family suggested a cooking class in the old town, and I am glad I listened. It was only twenty-five dollars, and it included a trip to the market.\n\nOur teacher, a cheerful woman named Amara, met us at eight in the morning. She taught us how to choose good tomatoes, how to tell if fish is fresh, and which spices she never cooks without. Then we went back to her small kitchen and started cooking. I had never made fresh pasta before, so my first try looked more like a flat rock than a noodle. Amara laughed and said, \"Everyone starts that way. Try again.\"\n\nBy noon, we had made a three-course meal. We ate together at a long table, and each of us explained what we had cooked. Although my pasta was not perfect, it tasted wonderful.\n\nSince I got home, I have made the same recipe four times. My friends say it is delicious, but I think the secret is the memory of that morning.",
+  "texto_pt": "Em geral, não faço aulas nas férias, mas minha família anfitriã sugeriu uma aula de culinária na cidade antiga, e ainda bem que dei ouvidos. Custava só vinte e cinco dólares e incluía uma ida à feira.\n\nNossa professora, uma mulher alegre chamada Amara, nos encontrou às oito da manhã. Ela nos ensinou a escolher bons tomates, a saber se um peixe é fresco e quais temperos ela nunca deixa de usar. Depois voltamos à cozinha pequena dela e começamos a cozinhar. Eu nunca tinha feito massa fresca, então minha primeira tentativa parecia mais uma pedra achatada do que um macarrão. Amara riu e disse: \"Todo mundo começa assim. Tente de novo.\"\n\nAo meio-dia, tínhamos feito uma refeição de três pratos. Comemos juntos em uma mesa comprida, e cada um explicou o que tinha cozinhado. Embora a minha massa não estivesse perfeita, estava deliciosa.\n\nDesde que voltei para casa, fiz a mesma receita quatro vezes. Meus amigos dizem que é gostosa, mas acho que o segredo é a lembrança daquela manhã.",
+  "palavras_chave": [
+   {
+    "en": "host family",
+    "pt": "família anfitriã"
+   },
+   {
+    "en": "spices",
+    "pt": "temperos / especiarias"
+   },
+   {
+    "en": "fresh",
+    "pt": "fresco"
+   },
+   {
+    "en": "three-course meal",
+    "pt": "refeição de três pratos"
+   },
+   {
+    "en": "recipe",
+    "pt": "receita"
+   },
+   {
+    "en": "cheerful",
+    "pt": "alegre"
+   }
+  ],
+  "num_palavras": 178
+ },
+ {
+  "id": "viagem-b1-10",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "festival de rua",
+  "titulo": "The Night the Street Became a Party",
+  "texto_en": "We did not know about the festival when we booked our trip. We only discovered it when we left the hotel on our first evening and saw colorful lights hanging between the buildings. Music was coming from every corner, and the streets were full of families.\n\nA local couple saw that we looked confused and invited us to join them. They explained that the town celebrates the end of the harvest every year, and everyone is welcome. We tried sweet fried bread, danced in a big circle, and watched children carry paper lanterns.\n\nAt first, I felt shy because I could not follow the steps of the dance. However, the people around me were so patient that I soon forgot my fear. At midnight, someone lit a huge bonfire in the main square, and everyone cheered.\n\nIf we had arrived a week later, we would have missed it completely. I have been to many famous places, but that unplanned night is still my favorite travel memory. It taught me that the best experiences usually come when you leave some space in your schedule.",
+  "texto_pt": "Não sabíamos do festival quando reservamos a viagem. Só o descobrimos quando saímos do hotel na primeira noite e vimos luzes coloridas penduradas entre os prédios. Havia música saindo de todas as esquinas, e as ruas estavam cheias de famílias.\n\nUm casal local viu que parecíamos confusos e nos convidou para ir com eles. Explicaram que a cidade celebra o fim da colheita todo ano e que todos são bem-vindos. Provamos um pão frito doce, dançamos em uma grande roda e vimos crianças carregando lanternas de papel.\n\nNo começo, fiquei tímido porque não conseguia acompanhar os passos da dança. No entanto, as pessoas ao meu redor eram tão pacientes que logo esqueci o medo. À meia-noite, alguém acendeu uma enorme fogueira na praça principal, e todos comemoraram.\n\nSe tivéssemos chegado uma semana depois, teríamos perdido tudo. Já estive em muitos lugares famosos, mas aquela noite imprevista ainda é a minha lembrança de viagem favorita. Ela me ensinou que as melhores experiências geralmente aparecem quando deixamos um espaço na agenda.",
+  "palavras_chave": [
+   {
+    "en": "harvest",
+    "pt": "colheita"
+   },
+   {
+    "en": "lanterns",
+    "pt": "lanternas"
+   },
+   {
+    "en": "bonfire",
+    "pt": "fogueira"
+   },
+   {
+    "en": "patient",
+    "pt": "paciente"
+   },
+   {
+    "en": "unplanned",
+    "pt": "imprevisto / não planejado"
+   },
+   {
+    "en": "schedule",
+    "pt": "agenda / programação"
+   }
+  ],
+  "num_palavras": 183
+ },
+ {
+  "id": "viagem-b1-11",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "trabalhar viajando",
+  "titulo": "Working from a Different Table Every Week",
+  "texto_en": "Two years ago, my company let me work from anywhere, and I decided to travel while I worked. People often say it sounds like a permanent vacation. It is not.\n\nThe first thing I learned is that the internet is more important than the view. I once booked a beautiful apartment by the sea, but the connection was so slow that I had to work from a café down the street. Now I always ask about the internet speed before I book anything.\n\nThe second lesson is about time zones. Because my team lives six hours behind me, I often join meetings late in the evening. Although this can be tiring, I have more free time in the morning, so I explore the city before work.\n\nThe hardest part is loneliness. It is easy to meet people at first, but it is also easy to say goodbye. To fix this, I now stay at least a month in each city. That way, I can build a small routine, find a favorite bakery, and make friends who stay in my life even after I leave.",
+  "texto_pt": "Há dois anos, minha empresa me deixou trabalhar de qualquer lugar, e decidi viajar enquanto trabalhava. As pessoas costumam dizer que isso parece uma férias permanente. Não é.\n\nA primeira coisa que aprendi é que a internet é mais importante do que a vista. Uma vez reservei um apartamento lindo à beira-mar, mas a conexão era tão lenta que tive que trabalhar em um café mais adiante na rua. Agora sempre pergunto sobre a velocidade da internet antes de reservar qualquer coisa.\n\nA segunda lição é sobre fusos horários. Como minha equipe mora seis horas atrás de mim, muitas vezes participo de reuniões no fim da noite. Embora isso possa cansar, tenho mais tempo livre de manhã, então exploro a cidade antes do trabalho.\n\nA parte mais difícil é a solidão. É fácil conhecer gente no começo, mas também é fácil dizer adeus. Para resolver isso, agora fico pelo menos um mês em cada cidade. Assim, posso criar uma pequena rotina, achar uma padaria favorita e fazer amigos que continuam na minha vida mesmo depois que eu vou embora.",
+  "palavras_chave": [
+   {
+    "en": "permanent",
+    "pt": "permanente"
+   },
+   {
+    "en": "connection",
+    "pt": "conexão"
+   },
+   {
+    "en": "time zones",
+    "pt": "fusos horários"
+   },
+   {
+    "en": "tiring",
+    "pt": "cansativo"
+   },
+   {
+    "en": "loneliness",
+    "pt": "solidão"
+   },
+   {
+    "en": "routine",
+    "pt": "rotina"
+   }
+  ],
+  "num_palavras": 184
+ },
+ {
+  "id": "viagem-b1-12",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "carteira perdida",
+  "titulo": "Losing My Wallet in a Foreign City",
+  "texto_en": "The worst moment of my trip happened on a crowded tram. When I reached into my bag to pay for a snack, my wallet was gone. I had my cards, some cash, and my student ID in it. My heart started racing.\n\nI tried to think clearly. First, I called my bank from a café and asked them to block my cards. The woman on the phone was patient and explained every step slowly. Then I went to the nearest police station to report the loss. The officer did not speak much English, but he drew a map to show me where to file the report, and a young woman at the next desk translated for us.\n\nTwo days later, something surprising happened. A man called my hotel. He had found my wallet on a bench and had seen my hotel card inside. Although my cash was gone, everything else was still there.\n\nI have been more careful ever since. I never keep all my cards in one place now. However, I also try to remember how kind strangers can be when you really need help.",
+  "texto_pt": "O pior momento da minha viagem aconteceu em um bonde lotado. Quando enfiei a mão na bolsa para pagar um lanche, a carteira tinha sumido. Nela estavam meus cartões, algum dinheiro e minha carteirinha de estudante. Meu coração disparou.\n\nTentei pensar com clareza. Primeiro, liguei para o meu banco de um café e pedi que bloqueassem meus cartões. A mulher ao telefone foi paciente e explicou cada passo devagar. Depois fui à delegacia mais próxima registrar a perda. O policial não falava muito inglês, mas desenhou um mapa para me mostrar onde registrar o boletim, e uma moça da mesa ao lado traduziu para nós.\n\nDois dias depois, algo surpreendente aconteceu. Um homem ligou para o meu hotel. Ele tinha encontrado a minha carteira em um banco de praça e visto o cartão do hotel dentro dela. Embora o dinheiro tivesse sumido, todo o resto ainda estava lá.\n\nDesde então, tenho sido mais cuidadoso. Agora nunca guardo todos os cartões em um só lugar. No entanto, também tento lembrar como estranhos podem ser gentis quando realmente precisamos de ajuda.",
+  "palavras_chave": [
+   {
+    "en": "wallet",
+    "pt": "carteira (de dinheiro)"
+   },
+   {
+    "en": "block",
+    "pt": "bloquear"
+   },
+   {
+    "en": "police station",
+    "pt": "delegacia"
+   },
+   {
+    "en": "report",
+    "pt": "registrar / boletim"
+   },
+   {
+    "en": "translated",
+    "pt": "traduziu"
+   },
+   {
+    "en": "careful",
+    "pt": "cuidadoso"
+   }
+  ],
+  "num_palavras": 186
+ },
+ {
+  "id": "viagem-b1-13",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "road trip, GPS errado",
+  "titulo": "When the GPS Took Us the Wrong Way",
+  "texto_en": "My friends and I were driving to a lake house for the weekend. We trusted the GPS completely, so we did not look at a paper map. About an hour into the trip, the voice told us to turn onto a small dirt road. We looked at each other, but we followed the instructions anyway.\n\nThe road got narrower and narrower. Soon there were tall trees on both sides, and no other cars. Then the GPS said, \"You have arrived,\" and we stopped in front of a closed gate and an empty field.\n\nAt first, we were annoyed, but after a while we started laughing. We had no signal, so we could not ask for a new route. We finally turned around, and we drove back until we found a gas station. The man inside drew us a map on a napkin. It took us two extra hours to arrive.\n\nI have learned that technology is useful but not perfect. If I travel to an unfamiliar place again, I will check the route in advance, and I will always carry a backup. By the way, that napkin map is now on my fridge.",
+  "texto_pt": "Meus amigos e eu íamos de carro para uma casa de lago no fim de semana. Confiamos totalmente no GPS, então nem olhamos um mapa de papel. Mais ou menos uma hora depois do início da viagem, a voz mandou virarmos em uma estradinha de terra. Nós nos olhamos, mas seguimos as instruções mesmo assim.\n\nA estrada ficou cada vez mais estreita. Logo havia árvores altas dos dois lados e nenhum outro carro. Então o GPS disse: \"Você chegou\", e paramos diante de um portão fechado e de um campo vazio.\n\nNo começo, ficamos irritados, mas depois de um tempo começamos a rir. Estávamos sem sinal, então não podíamos pedir uma nova rota. Por fim, demos meia-volta e dirigimos de volta até achar um posto de gasolina. O homem lá dentro desenhou um mapa para nós num guardanapo. Levamos duas horas a mais para chegar.\n\nAprendi que a tecnologia é útil, mas não perfeita. Se eu viajar de novo para um lugar desconhecido, vou conferir a rota com antecedência e sempre levar um plano reserva. Aliás, aquele mapa de guardanapo agora está na minha geladeira.",
+  "palavras_chave": [
+   {
+    "en": "GPS",
+    "pt": "GPS"
+   },
+   {
+    "en": "dirt road",
+    "pt": "estrada de terra"
+   },
+   {
+    "en": "narrower",
+    "pt": "mais estreito"
+   },
+   {
+    "en": "gas station",
+    "pt": "posto de gasolina"
+   },
+   {
+    "en": "in advance",
+    "pt": "com antecedência"
+   },
+   {
+    "en": "backup",
+    "pt": "plano reserva"
+   }
+  ],
+  "num_palavras": 193
+ },
+ {
+  "id": "viagem-b1-14",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "e-mail de um intercambista",
+  "titulo": "A Letter from My Exchange Semester",
+  "texto_en": "Dear Professor Almeida,\n\nI hope you are well. It has been three months since I arrived in this northern city, and I wanted to tell you how things are going.\n\nAt the beginning, I was homesick. The winter was dark, the food was different, and I had trouble understanding the accent. However, my classmates have been very welcoming. They invited me to their dinners and taught me how to use the tram system. I also joined a small choir, which has helped me practice my English in a relaxed way.\n\nBecause of my courses, I am reading much more than I expected. Even so, I have found time to explore. Last weekend, I took a short train ride to a village by a frozen lake. People skate on it, and the whole place looked like a postcard.\n\nIf you ever have a student who wants to study abroad, please tell them to try it. Although the first weeks are difficult, I am sure it is worth it.\n\nWith best wishes,\nHelena",
+  "texto_pt": "Prezado professor Almeida,\n\nEspero que o senhor esteja bem. Faz três meses que cheguei a esta cidade do norte e quis contar como as coisas estão indo.\n\nNo início, eu sentia saudade de casa. O inverno era escuro, a comida era diferente e eu tinha dificuldade para entender o sotaque. No entanto, meus colegas de classe têm sido muito acolhedores. Eles me convidaram para os jantares deles e me ensinaram a usar o sistema de bondes. Também entrei em um pequeno coral, o que tem me ajudado a praticar meu inglês de um jeito descontraído.\n\nPor causa das disciplinas, estou lendo muito mais do que esperava. Mesmo assim, encontrei tempo para explorar. No fim de semana passado, fiz uma curta viagem de trem até uma vila ao lado de um lago congelado. As pessoas patinam nele, e o lugar todo parecia um cartão-postal.\n\nSe o senhor tiver algum aluno que queira estudar fora, por favor diga a ele para tentar. Embora as primeiras semanas sejam difíceis, tenho certeza de que vale a pena.\n\nCom os melhores cumprimentos,\nHelena",
+  "palavras_chave": [
+   {
+    "en": "homesick",
+    "pt": "com saudade de casa"
+   },
+   {
+    "en": "welcoming",
+    "pt": "acolhedor"
+   },
+   {
+    "en": "choir",
+    "pt": "coral"
+   },
+   {
+    "en": "frozen",
+    "pt": "congelado"
+   },
+   {
+    "en": "study abroad",
+    "pt": "estudar no exterior"
+   },
+   {
+    "en": "with best wishes",
+    "pt": "com os melhores cumprimentos"
+   }
+  ],
+  "num_palavras": 171
+ },
+ {
+  "id": "viagem-b1-15",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "recomendar a cidade a um amigo",
+  "titulo": "What You Should Do in My City",
+  "texto_en": "Hi Jonas,\n\nI'm so happy you're finally visiting! You asked me for suggestions, so here is my list. I've lived here for six years, and I have tried almost everything.\n\nFirst, if you like walking, start in the old market on Saturday morning. It is crowded, but the food is excellent. Try the small meat pies near the fountain. However, go early, because they sell out before noon.\n\nIf the weather is nice, you should take the bike path along the river. It takes about two hours, and there are many places to stop for coffee. Although some people rent bikes, I would suggest buying a day pass for the bus instead, because the hills are steep!\n\nFor the evening, I'd recommend the rooftop terrace near my building. The view of the city lights is the best one I have seen. I can show you if you have time.\n\nPlease don't rent a car. Traffic is terrible, and parking costs a lot. I'll pick you up at the station.\n\nSee you soon!\nNoor",
+  "texto_pt": "Oi, Jonas,\n\nEstou tão feliz por você finalmente vir me visitar! Você me pediu sugestões, então aqui está a minha lista. Moro aqui há seis anos e já experimentei quase tudo.\n\nPrimeiro, se você gosta de caminhar, comece pela feira antiga no sábado de manhã. Fica lotada, mas a comida é excelente. Experimente os pastéis de carne perto da fonte. No entanto, vá cedo, porque eles acabam antes do meio-dia.\n\nSe o tempo estiver bom, você deveria pegar a ciclovia ao longo do rio. Leva umas duas horas, e há muitos lugares para parar e tomar um café. Embora algumas pessoas aluguem bicicletas, eu sugeriria comprar um passe de um dia para o ônibus, porque as ladeiras são íngremes!\n\nPara a noite, recomendo o terraço na cobertura perto do meu prédio. A vista das luzes da cidade é a melhor que já vi. Posso te mostrar, se você tiver tempo.\n\nPor favor, não alugue carro. O trânsito é terrível e estacionar custa caro. Vou buscar você na estação.\n\nAté breve!\nNoor",
+  "palavras_chave": [
+   {
+    "en": "suggestions",
+    "pt": "sugestões"
+   },
+   {
+    "en": "sell out",
+    "pt": "esgotar / acabar"
+   },
+   {
+    "en": "bike path",
+    "pt": "ciclovia"
+   },
+   {
+    "en": "day pass",
+    "pt": "passe de um dia"
+   },
+   {
+    "en": "steep",
+    "pt": "íngreme"
+   },
+   {
+    "en": "rooftop terrace",
+    "pt": "terraço na cobertura"
+   }
+  ],
+  "num_palavras": 173
+ },
+ {
+  "id": "viagem-b1-16",
+  "nivel": "B1",
+  "tema": "cidade e viagem",
+  "situacao": "passeio de bicicleta",
+  "titulo": "Exploring the City by Bike",
+  "texto_en": "I used to be afraid of cycling in cities. There are so many cars, and drivers do not always look. Last spring, however, I took a guided bike tour in a coastal city, and it completely changed my mind.\n\nThe guide, a woman named Luz, gave us helmets and a short lesson about traffic signs. Then we rode along a wide path next to the sea. Because we were moving slowly, we noticed many small details that you can miss from a bus: a mural on a wall, a man selling flowers, and a group of older people practicing tai chi at sunrise.\n\nWe stopped every thirty minutes to rest and drink water. At one point, I asked Luz if cycling there was always so peaceful. \"Not always,\" she laughed. \"But the city has built many bike lanes in the last few years, and it has made a big difference.\"\n\nIf I had gone by taxi, I would have seen the same streets but felt nothing. Now I rent a bike in every new city I visit. It is cheaper, healthier, and a lot more fun than I thought.",
+  "texto_pt": "Eu tinha medo de pedalar nas cidades. Há tantos carros, e os motoristas nem sempre olham. Na primavera passada, porém, fiz um passeio guiado de bicicleta em uma cidade litorânea, e isso mudou completamente a minha opinião.\n\nA guia, uma mulher chamada Luz, nos deu capacetes e uma curta aula sobre sinais de trânsito. Depois pedalamos por uma pista larga ao lado do mar. Como estávamos devagar, notamos muitos detalhes que se perdem de ônibus: um mural em uma parede, um homem vendendo flores e um grupo de idosos praticando tai chi ao nascer do sol.\n\nParamos a cada meia hora para descansar e beber água. Em certo momento, perguntei a Luz se pedalar ali era sempre tão tranquilo. \"Nem sempre\", ela riu. \"Mas a cidade construiu muitas ciclovias nos últimos anos, e isso fez uma grande diferença.\"\n\nSe eu tivesse ido de táxi, teria visto as mesmas ruas, mas não teria sentido nada. Agora alugo uma bicicleta em cada cidade nova que visito. É mais barato, mais saudável e muito mais divertido do que eu pensava.",
+  "palavras_chave": [
+   {
+    "en": "cycling",
+    "pt": "andar de bicicleta"
+   },
+   {
+    "en": "helmet",
+    "pt": "capacete"
+   },
+   {
+    "en": "mural",
+    "pt": "mural"
+   },
+   {
+    "en": "bike lanes",
+    "pt": "ciclovias"
+   },
+   {
+    "en": "difference",
+    "pt": "diferença"
+   },
+   {
+    "en": "changed my mind",
+    "pt": "mudou minha opinião"
+   }
+  ],
+  "num_palavras": 189
+ }
+]

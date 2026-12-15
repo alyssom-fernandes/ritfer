@@ -29,7 +29,7 @@
 </script>
 
 <section class="boas-vindas">
-  <div class="marca"><Marca tamanho={44} /></div>
+  <div class="marca"><Marca altura={64} /></div>
   <h1>Traga a sua coleção do Anki.</h1>
   <p class="sub">
     O Ritfer usa o mesmo núcleo do Anki. Seus cartões, o histórico de revisões e a mídia entram como
@@ -68,9 +68,9 @@
   h1 {
     margin: 0;
     font-size: var(--t5);
-    font-weight: 660;
-    font-stretch: 112%;
-    letter-spacing: -0.028em;
+    font-weight: var(--peso-titulo);
+    font-stretch: var(--largura-titulo);
+    letter-spacing: -0.012em;
     line-height: 1.04;
     text-wrap: balance;
   }
@@ -81,13 +81,14 @@
     border: 0;
     border-radius: var(--r-controle);
     padding: 13px 20px;
-    background: var(--tinta);
-    color: var(--papel);
-    font-weight: 620;
+    background: var(--marca);
+    color: var(--marca-tinta);
+    box-shadow: 0 3px 0 var(--marca-sombra);
+    font-weight: 700;
     cursor: pointer;
     transition: transform var(--d-rapida) var(--mola);
   }
-  .importar:active { transform: scale(0.985); }
+  .importar:active { transform: translateY(3px); box-shadow: none; }
   .importar:disabled { opacity: 0.5; cursor: default; }
   .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .erro { margin: 0; color: var(--nota-1-texto); }

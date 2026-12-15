@@ -1,4 +1,4 @@
-// Ritfer: gera os ícones a partir de casca/tauri/icone.svg (a linha do ritmo em miniatura).
+// Ritfer: gera os ícones a partir de casca/tauri/icone.svg (o "i" do logotipo, com o pingo em forma de cartão).
 // Uso: node tools/icones.mjs [PASTA_DA_PROVA]
 // - casca/tauri/icone-fonte.png (1024 px), de onde `npx tauri icon` gera casca/tauri/icons;
 // - ui/public: icone-256.png, icone-512.png, icone-180.png (iPhone) e favicon.svg;

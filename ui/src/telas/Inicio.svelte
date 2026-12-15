@@ -3,14 +3,16 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import LinhaDoRitmo from "../lib/LinhaDoRitmo.svelte";
+  import CalendarioDoRitmo from "../lib/CalendarioDoRitmo.svelte";
   import Plano from "../lib/Plano.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
 
-  let { onestudar, onbaralhos, ondados }: {
+  let { onestudar, onbaralhos, ondados, onouvir }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
     onbaralhos: () => void;
     ondados: () => void;
+    onouvir?: () => void;
   } = $props();
 
   let resumo = $state<Resumo | null>(null);
@@ -25,6 +27,16 @@
   let planoGravado = "";
 
   const numero = new Intl.NumberFormat("pt-BR");
+
+  // o ano aparece como calendário (grade de dias) ou como linha; a escolha fica neste aparelho
+  type Vista = "calendario" | "linha";
+  let vista = $state<Vista>((() => {
+    try { return localStorage.getItem("ritfer:vista-ritmo") === "linha" ? "linha" : "calendario"; } catch { return "calendario"; }
+  })());
+  function mudarVista(v: Vista) {
+    vista = v;
+    try { localStorage.setItem("ritfer:vista-ritmo", v); } catch { /* sem localStorage: vale só agora */ }
+  }
 
   onMount(async () => {
     try {
@@ -134,7 +146,15 @@
     </header>
 
     <section class="ritmo" aria-label="Seu ritmo no último ano">
-      <LinhaDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
+      <div class="vistas" role="radiogroup" aria-label="Mostrar o ano como">
+        <button role="radio" aria-checked={vista === "calendario"} class:ativa={vista === "calendario"} onclick={() => mudarVista("calendario")}>Calendário</button>
+        <button role="radio" aria-checked={vista === "linha"} class:ativa={vista === "linha"} onclick={() => mudarVista("linha")}>Linha</button>
+      </div>
+      {#if vista === "calendario"}
+        <CalendarioDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
+      {:else}
+        <LinhaDoRitmo {dias} diasSemEstudar={resumo.dias_sem_estudar} />
+      {/if}
       <div class="sequencia" aria-label="Sequência de dias">
         {#if seq.dias > 0}
           <span><strong>{seq.dias}</strong> {seq.dias === 1 ? "dia seguido" : "dias seguidos"}</span>
@@ -179,6 +199,9 @@
         <p class="nada">Nenhum baralho tem cartões para hoje. As revisões novas aparecem amanhã.</p>
       {/if}
       <button class="todos" onclick={onbaralhos}>Todos os baralhos e a busca <span aria-hidden="true">→</span></button>
+      {#if onouvir}
+        <button class="todos" onclick={onouvir}>Ouvir as revisões, mãos-livres <span aria-hidden="true">→</span></button>
+      {/if}
     </section>
   </div>
 {:else}
@@ -205,12 +228,12 @@
 
   h1 {
     margin: 0;
-    font-size: var(--t5);
-    font-weight: 660;
-    font-stretch: 112%;
-    letter-spacing: -0.028em;
-    line-height: 1.04;
-    max-width: 16ch;
+    font-size: var(--t6);
+    font-weight: var(--peso-titulo);
+    font-stretch: var(--largura-titulo);
+    letter-spacing: -0.012em;
+    line-height: 0.98;
+    max-width: 14ch;
     text-wrap: balance;
   }
   .sub {
@@ -224,7 +247,7 @@
     margin: 0 0 var(--e3);
     font-size: var(--t1);
     font-weight: 640;
-    font-stretch: 108%;
+    font-stretch: var(--largura-titulo);
   }
   .baralhos ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
   .baralhos li { border-bottom: 1px solid var(--linha); }
@@ -250,10 +273,11 @@
     height: 6px;
     margin-left: 8px;
     border-radius: 50%;
-    background: var(--ritmo);
+    background: var(--marca);
+    box-shadow: 0 0 0 1.5px var(--tinta);
     vertical-align: middle;
   }
-  .quanto { display: flex; gap: var(--e4); font-weight: 600; font-stretch: 108%; }
+  .quanto { display: flex; gap: var(--e4); font-weight: 600; font-stretch: var(--largura-titulo); }
   .quanto small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
   .novo { color: var(--c-novo); }
   .aprendizado { color: var(--c-aprendizado); }
@@ -264,12 +288,38 @@
     border: 0;
     background: none;
     padding: 8px 0;
-    color: var(--ritmo);
-    font-weight: 600;
+    color: var(--tinta);
+    font-weight: 620;
     cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--linha-forte);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--d-rapida);
   }
-  .todos:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .todos:hover { text-decoration-color: var(--tinta); }
 
+  .vistas {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    margin-bottom: var(--e4);
+    border-radius: var(--r-controle);
+    box-shadow: inset 0 0 0 1px var(--linha-forte);
+  }
+  .vistas button {
+    border: 0;
+    background: none;
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-size: var(--t-1);
+    font-weight: 600;
+    color: var(--grafite);
+    cursor: pointer;
+    transition: background var(--d-rapida), color var(--d-rapida);
+  }
+  .vistas button:hover:not(.ativa) { color: var(--tinta); }
+  .vistas button.ativa { background: var(--tinta); color: var(--papel); }
   .sequencia {
     display: flex;
     flex-wrap: wrap;
@@ -282,7 +332,7 @@
   .sequencia strong { color: var(--tinta); font-size: var(--t0); font-weight: 680; }
   .folgas { display: inline-flex; align-items: center; gap: 6px; }
   .folga { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--nevoa); }
-  .folga.guardada { background: var(--ritmo); box-shadow: none; }
+  .folga.guardada { background: var(--marca); box-shadow: inset 0 0 0 1.5px var(--tinta); }
   .saude {
     margin-top: var(--e5);
     padding: var(--e4);
@@ -300,9 +350,10 @@
     border: 0;
     border-radius: var(--r-controle);
     padding: 14px 20px;
-    background: var(--tinta);
-    color: var(--papel);
-    font-weight: 620;
+    background: var(--marca);
+    color: var(--marca-tinta);
+    box-shadow: 0 3px 0 var(--marca-sombra);
+    font-weight: 700;
     cursor: pointer;
   }
   .erro { max-width: 640px; margin: var(--e8) auto; padding: 0 var(--e5); }

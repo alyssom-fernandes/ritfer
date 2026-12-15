@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "trabalho-a1-01",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "primeiro dia no emprego",
+    "titulo": "Day One",
+    "texto_en": "Today is Amara's first day at work. She gets to the office at 8:45. The building is big, and she is a little nervous. A woman at the front desk smiles.\n\n\"Hi! You must be Amara,\" she says. \"I'm Denise. Welcome!\"\n\nDenise shows her a desk near the window. There is a new computer on it. Amara puts her bag on the chair. Then Denise gives her a cup of coffee.\n\n\"Don't worry,\" Denise says. \"Everyone here is nice.\"\n\nAmara smiles. She feels better now.",
+    "texto_pt": "Hoje é o primeiro dia de Amara no trabalho. Ela chega ao escritório às 8h45. O prédio é grande, e ela está um pouco nervosa. Uma mulher na recepção sorri.\n\n— Oi! Você deve ser a Amara — diz ela. — Eu sou a Denise. Bem-vinda!\n\nDenise mostra a ela uma mesa perto da janela. Tem um computador novo em cima. Amara coloca a bolsa na cadeira. Então Denise lhe dá uma xícara de café.\n\n— Não se preocupe — diz Denise. — Todo mundo aqui é legal.\n\nAmara sorri. Agora ela se sente melhor.",
+    "palavras_chave": [
+      {
+        "en": "first day",
+        "pt": "primeiro dia"
+      },
+      {
+        "en": "nervous",
+        "pt": "nervoso(a)"
+      },
+      {
+        "en": "front desk",
+        "pt": "recepção"
+      },
+      {
+        "en": "Welcome!",
+        "pt": "Bem-vinda! / Bem-vindo!"
+      },
+      {
+        "en": "Don't worry",
+        "pt": "Não se preocupe"
+      }
+    ],
+    "num_palavras": 85
+  },
+  {
+    "id": "trabalho-a1-02",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "apresentar-se à equipe",
+    "titulo": "Meet the New Person",
+    "texto_en": "Hello, everyone. My name is Kenji. I'm the new designer on the team. I'm from Osaka, but now I live here with my wife. We have a small apartment near the park.\n\nI like drawing, cooking, and long walks. At work, I make pictures for our website. I'm happy to be here. I'm also a little shy, so please be patient with me.\n\nCan I ask you a question? Where is the best place for lunch around here? Thank you!",
+    "texto_pt": "Olá, pessoal. Meu nome é Kenji. Sou o novo designer da equipe. Sou de Osaka, mas agora moro aqui com minha esposa. Temos um apartamento pequeno perto do parque.\n\nEu gosto de desenhar, cozinhar e fazer longas caminhadas. No trabalho, faço imagens para o nosso site. Estou feliz de estar aqui. Também sou um pouco tímido, então tenham paciência comigo.\n\nPosso fazer uma pergunta? Qual é o melhor lugar para almoçar por aqui? Obrigado!",
+    "palavras_chave": [
+      {
+        "en": "team",
+        "pt": "equipe"
+      },
+      {
+        "en": "designer",
+        "pt": "designer"
+      },
+      {
+        "en": "shy",
+        "pt": "tímido(a)"
+      },
+      {
+        "en": "be patient",
+        "pt": "ter paciência"
+      },
+      {
+        "en": "around here",
+        "pt": "por aqui"
+      }
+    ],
+    "num_palavras": 80
+  },
+  {
+    "id": "trabalho-a1-03",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "almoço com colegas",
+    "titulo": "Lunch Plans",
+    "texto_en": "Lucia: Are you ready for lunch?\nWes: Yes! I'm very hungry. Where are we going?\nLucia: There is a small café on the corner. The soup is good.\nWes: I like soup. Is it expensive?\nLucia: No, it's cheap. Lunch is about eight dollars.\nWes: Great. Can Olivia come with us?\nLucia: Yes, she's coming. She's getting her coat now.\nOlivia: Sorry, I'm late! I'm ready.\nWes: No problem. Let's go!",
+    "texto_pt": "Lucia: Você está pronto para o almoço?\nWes: Estou! Estou com muita fome. Aonde a gente vai?\nLucia: Tem um café pequeno na esquina. A sopa é boa.\nWes: Eu gosto de sopa. É caro?\nLucia: Não, é barato. O almoço custa uns oito dólares.\nWes: Ótimo. A Olivia pode ir com a gente?\nLucia: Pode, ela está vindo. Está pegando o casaco agora.\nOlivia: Desculpem, estou atrasada! Estou pronta.\nWes: Sem problema. Vamos!",
+    "palavras_chave": [
+      {
+        "en": "hungry",
+        "pt": "com fome"
+      },
+      {
+        "en": "on the corner",
+        "pt": "na esquina"
+      },
+      {
+        "en": "cheap",
+        "pt": "barato(a)"
+      },
+      {
+        "en": "expensive",
+        "pt": "caro(a)"
+      },
+      {
+        "en": "Let's go!",
+        "pt": "Vamos!"
+      }
+    ],
+    "num_palavras": 71
+  },
+  {
+    "id": "trabalho-a1-04",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "e-mail para o chefe",
+    "titulo": "Running Late",
+    "texto_en": "Subject: I am late today\n\nHi Mr. Evans,\n\nI am sorry, but I am late today. My bus is not coming. There is a lot of snow, and the road is closed. I am waiting at the bus stop now.\n\nI think I can be at the office at 10:00. I can work late tonight, if you want. Please tell the team about the meeting. I can join it by phone.\n\nThank you for understanding.\n\nBest,\nHassan",
+    "texto_pt": "Assunto: Estou atrasado hoje\n\nOlá, Sr. Evans,\n\nSinto muito, mas estou atrasado hoje. Meu ônibus não está vindo. Tem muita neve, e a rua está fechada. Estou esperando no ponto de ônibus agora.\n\nAcho que posso chegar ao escritório às 10h. Posso trabalhar até mais tarde hoje à noite, se o senhor quiser. Por favor, avise a equipe sobre a reunião. Posso participar por telefone.\n\nObrigado pela compreensão.\n\nAtenciosamente,\nHassan",
+    "palavras_chave": [
+      {
+        "en": "late",
+        "pt": "atrasado(a)"
+      },
+      {
+        "en": "bus stop",
+        "pt": "ponto de ônibus"
+      },
+      {
+        "en": "work late",
+        "pt": "trabalhar até tarde"
+      },
+      {
+        "en": "join",
+        "pt": "participar, entrar em"
+      },
+      {
+        "en": "Thank you for understanding",
+        "pt": "Obrigado pela compreensão"
+      }
+    ],
+    "num_palavras": 77
+  },
+  {
+    "id": "trabalho-a1-05",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "computador que travou",
+    "titulo": "The Black Screen",
+    "texto_en": "Tina: Oh no! My computer is not working.\nJamal: What is the problem?\nTina: The screen is black. I can't see my files.\nJamal: Is it on?\nTina: Yes, the green light is on.\nJamal: Let me try. Hmm. Did you save your work?\nTina: I think so. I save it every hour.\nJamal: Good. Turn it off and turn it on again.\nTina: OK... Look! It's working now!\nJamal: See? It's easy. Always try that first.",
+    "texto_pt": "Tina: Ai, não! Meu computador não está funcionando.\nJamal: Qual é o problema?\nTina: A tela está preta. Não consigo ver meus arquivos.\nJamal: Ele está ligado?\nTina: Está, a luz verde está acesa.\nJamal: Deixa eu tentar. Hmm. Você salvou o seu trabalho?\nTina: Acho que sim. Eu salvo a cada hora.\nJamal: Bom. Desligue e ligue de novo.\nTina: Tá... Olha! Está funcionando agora!\nJamal: Viu? É fácil. Tente isso sempre primeiro.",
+    "palavras_chave": [
+      {
+        "en": "screen",
+        "pt": "tela"
+      },
+      {
+        "en": "files",
+        "pt": "arquivos"
+      },
+      {
+        "en": "save",
+        "pt": "salvar"
+      },
+      {
+        "en": "turn it off",
+        "pt": "desligar"
+      },
+      {
+        "en": "turn it on",
+        "pt": "ligar"
+      }
+    ],
+    "num_palavras": 77
+  },
+  {
+    "id": "trabalho-a1-06",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "primeiro dia de aula na escola",
+    "titulo": "A New Class",
+    "texto_en": "It is Monday morning, and Mateo is at his new school. He is nine years old. His teacher is Ms. Park. She is tall and kind. There are twenty children in the class.\n\nMateo sits next to a girl named Zoe.\n\n\"Do you like math?\" she asks.\n\n\"Yes, I do,\" says Mateo. \"I like drawing too.\"\n\nZoe laughs. \"Me too! We can draw after class.\"\n\nThe bell rings. It is time to open the books. Mateo is not afraid now. He has a new friend.",
+    "texto_pt": "É segunda-feira de manhã, e Mateo está na escola nova. Ele tem nove anos. A professora dele é a Sra. Park. Ela é alta e gentil. Há vinte crianças na turma.\n\nMateo senta ao lado de uma menina chamada Zoe.\n\n— Você gosta de matemática? — pergunta ela.\n\n— Gosto — diz Mateo. — Eu também gosto de desenhar.\n\nZoe ri. — Eu também! A gente pode desenhar depois da aula.\n\nO sinal toca. É hora de abrir os livros. Agora Mateo não está com medo. Ele tem uma amiga nova.",
+    "palavras_chave": [
+      {
+        "en": "teacher",
+        "pt": "professor(a)"
+      },
+      {
+        "en": "class",
+        "pt": "turma, aula"
+      },
+      {
+        "en": "next to",
+        "pt": "ao lado de"
+      },
+      {
+        "en": "bell",
+        "pt": "sinal (da escola)"
+      },
+      {
+        "en": "afraid",
+        "pt": "com medo"
+      }
+    ],
+    "num_palavras": 85
+  },
+  {
+    "id": "trabalho-a1-07",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "biblioteca",
+    "titulo": "At the Library",
+    "texto_en": "I go to the library every Saturday. It is quiet there, and I can study. I take a book, a pen, and my notebook. There are many tables, but I like the one near the window.\n\nThe library has free internet too. Today I am looking for a book about the sea. A woman helps me find it.\n\n\"It's on the second floor,\" she says.\n\nI read for two hours. Then I take the book home. I can keep it for three weeks. I love this place.",
+    "texto_pt": "Eu vou à biblioteca todo sábado. Lá é silencioso, e eu consigo estudar. Levo um livro, uma caneta e meu caderno. Há muitas mesas, mas eu gosto da que fica perto da janela.\n\nA biblioteca também tem internet grátis. Hoje estou procurando um livro sobre o mar. Uma mulher me ajuda a encontrá-lo.\n\n— Ele está no segundo andar — diz ela.\n\nLeio por duas horas. Depois levo o livro para casa. Posso ficar com ele por três semanas. Eu adoro este lugar.",
+    "palavras_chave": [
+      {
+        "en": "library",
+        "pt": "biblioteca"
+      },
+      {
+        "en": "quiet",
+        "pt": "silencioso(a)"
+      },
+      {
+        "en": "looking for",
+        "pt": "procurando"
+      },
+      {
+        "en": "second floor",
+        "pt": "segundo andar"
+      },
+      {
+        "en": "keep",
+        "pt": "ficar com, guardar"
+      }
+    ],
+    "num_palavras": 87
+  },
+  {
+    "id": "trabalho-a1-08",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "grupo de estudo",
+    "titulo": "Study Group",
+    "texto_en": "Ngozi: Hi, Leo. Are you ready to study?\nLeo: Yes. I'm a little worried about the test on Friday.\nNgozi: Me too. I have my notes here. Do you have the book?\nLeo: I have it. Where are Sara and Ali?\nNgozi: Sara is on the bus. Ali is at work, but he can come at six.\nLeo: OK. Let's start with chapter three.\nNgozi: Good idea. It's the hardest one.\nLeo: Can you ask me some questions?\nNgozi: Sure. Question one: what is the capital of Peru?\nLeo: Easy! It's Lima.",
+    "texto_pt": "Ngozi: Oi, Leo. Você está pronto para estudar?\nLeo: Estou. Estou um pouco preocupado com a prova de sexta.\nNgozi: Eu também. Estou com minhas anotações aqui. Você trouxe o livro?\nLeo: Trouxe. Onde estão a Sara e o Ali?\nNgozi: A Sara está no ônibus. O Ali está no trabalho, mas pode vir às seis.\nLeo: Certo. Vamos começar pelo capítulo três.\nNgozi: Boa ideia. É o mais difícil.\nLeo: Você pode me fazer algumas perguntas?\nNgozi: Claro. Pergunta um: qual é a capital do Peru?\nLeo: Fácil! É Lima.",
+    "palavras_chave": [
+      {
+        "en": "study",
+        "pt": "estudar"
+      },
+      {
+        "en": "test",
+        "pt": "prova, teste"
+      },
+      {
+        "en": "notes",
+        "pt": "anotações"
+      },
+      {
+        "en": "chapter",
+        "pt": "capítulo"
+      },
+      {
+        "en": "hardest",
+        "pt": "mais difícil"
+      }
+    ],
+    "num_palavras": 92
+  },
+  {
+    "id": "trabalho-a1-09",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "dia de prova",
+    "titulo": "Test Day",
+    "texto_en": "Today I have an important test. I wake up at six. I eat breakfast, but I am not hungry. I have a pen, a pencil, and my student card.\n\nThe test is in room 204. I arrive early and sit near the door. My hands are cold. The teacher gives us the papers.\n\n\"You have one hour,\" she says.\n\nI read the first question. It is not hard! I know the answer. I write slowly and check my work. After one hour, I give her my paper. I am tired, but I think my test is good.",
+    "texto_pt": "Hoje eu tenho uma prova importante. Acordo às seis. Tomo café da manhã, mas não estou com fome. Tenho uma caneta, um lápis e minha carteirinha de estudante.\n\nA prova é na sala 204. Chego cedo e sento perto da porta. Minhas mãos estão frias. A professora entrega as provas.\n\n— Vocês têm uma hora — diz ela.\n\nLeio a primeira pergunta. Não é difícil! Eu sei a resposta. Escrevo devagar e confiro o que fiz. Depois de uma hora, entrego a minha prova. Estou cansado, mas acho que a minha prova está boa.",
+    "palavras_chave": [
+      {
+        "en": "wake up",
+        "pt": "acordar"
+      },
+      {
+        "en": "student card",
+        "pt": "carteirinha de estudante"
+      },
+      {
+        "en": "arrive early",
+        "pt": "chegar cedo"
+      },
+      {
+        "en": "check",
+        "pt": "conferir, verificar"
+      },
+      {
+        "en": "answer",
+        "pt": "resposta"
+      }
+    ],
+    "num_palavras": 97
+  },
+  {
+    "id": "trabalho-a1-10",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalhar de casa",
+    "titulo": "My Home Office",
+    "texto_en": "I work from home on Tuesdays and Thursdays. My office is a small table in the living room. I have a laptop, a lamp, and a plant.\n\nIn the morning, I make tea and answer emails. At noon, I eat lunch with my cat. He sits on my chair, so sometimes I have no seat!\n\nIn the afternoon, I have a video meeting. I like working at home. I don't take the bus, and I can wear comfortable clothes. But I miss my coworkers a little.",
+    "texto_pt": "Eu trabalho de casa às terças e quintas. Meu escritório é uma mesinha na sala de estar. Tenho um notebook, uma luminária e uma planta.\n\nDe manhã, faço chá e respondo e-mails. Ao meio-dia, almoço com meu gato. Ele senta na minha cadeira, então às vezes fico sem lugar!\n\nÀ tarde, tenho uma reunião por vídeo. Eu gosto de trabalhar em casa. Não pego ônibus e posso usar roupas confortáveis. Mas sinto um pouco de saudade dos meus colegas de trabalho.",
+    "palavras_chave": [
+      {
+        "en": "work from home",
+        "pt": "trabalhar de casa"
+      },
+      {
+        "en": "living room",
+        "pt": "sala de estar"
+      },
+      {
+        "en": "answer emails",
+        "pt": "responder e-mails"
+      },
+      {
+        "en": "coworkers",
+        "pt": "colegas de trabalho"
+      },
+      {
+        "en": "miss",
+        "pt": "sentir falta de"
+      }
+    ],
+    "num_palavras": 86
+  },
+  {
+    "id": "trabalho-a1-11",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho em restaurante",
+    "titulo": "The Busy Night",
+    "texto_en": "Omar works in a small restaurant. He is a waiter. On Friday nights, it is very busy. Every table is full. Omar carries plates, brings water, and writes orders.\n\nA man at table six wants the chicken. A woman at table four wants soup.\n\n\"Excuse me, can we have more bread?\" a boy asks.\n\n\"Of course,\" Omar says with a smile.\n\nHis feet hurt, and he is tired. But the customers are happy, and the tips are good. At eleven o'clock, the restaurant closes. Omar finally sits down and drinks a big glass of water.",
+    "texto_pt": "Omar trabalha em um restaurante pequeno. Ele é garçom. Nas noites de sexta, o lugar fica muito movimentado. Todas as mesas estão cheias. Omar carrega pratos, traz água e anota os pedidos.\n\nUm homem na mesa seis quer o frango. Uma mulher na mesa quatro quer sopa.\n\n— Com licença, podemos pedir mais pão? — pergunta um menino.\n\n— Claro — diz Omar, sorrindo.\n\nOs pés dele doem, e ele está cansado. Mas os clientes estão felizes, e as gorjetas são boas. Às onze horas, o restaurante fecha. Por fim, Omar se senta e bebe um copo grande de água.",
+    "palavras_chave": [
+      {
+        "en": "waiter",
+        "pt": "garçom"
+      },
+      {
+        "en": "busy",
+        "pt": "movimentado, ocupado"
+      },
+      {
+        "en": "orders",
+        "pt": "pedidos"
+      },
+      {
+        "en": "customers",
+        "pt": "clientes"
+      },
+      {
+        "en": "tips",
+        "pt": "gorjetas"
+      }
+    ],
+    "num_palavras": 95
+  },
+  {
+    "id": "trabalho-a1-12",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho em loja de roupas",
+    "titulo": "Can I Help You?",
+    "texto_en": "Lin: Hello! Can I help you?\nCustomer: Yes, please. I'm looking for a blue jacket.\nLin: We have blue jackets over here. What size are you?\nCustomer: Medium, I think.\nLin: Try this one. The fitting room is there, next to the door.\nCustomer: Thanks. ... It's a little big. Do you have a small?\nLin: Let me check. Yes, here it is.\nCustomer: Perfect! How much is it?\nLin: It's forty dollars today. It's on sale.\nCustomer: I'll take it.",
+    "texto_pt": "Lin: Olá! Posso ajudar?\nCliente: Pode, sim. Estou procurando uma jaqueta azul.\nLin: As jaquetas azuis estão aqui. Qual é o seu tamanho?\nCliente: Médio, acho.\nLin: Experimente esta. O provador fica ali, ao lado da porta.\nCliente: Obrigado. ... Ficou um pouco grande. Vocês têm P?\nLin: Deixe-me ver. Tem, sim, aqui está.\nCliente: Perfeito! Quanto custa?\nLin: Quarenta dólares hoje. Está em promoção.\nCliente: Vou levar.",
+    "palavras_chave": [
+      {
+        "en": "size",
+        "pt": "tamanho"
+      },
+      {
+        "en": "fitting room",
+        "pt": "provador"
+      },
+      {
+        "en": "on sale",
+        "pt": "em promoção"
+      },
+      {
+        "en": "Can I help you?",
+        "pt": "Posso ajudar?"
+      },
+      {
+        "en": "I'll take it",
+        "pt": "Vou levar"
+      }
+    ],
+    "num_palavras": 81
+  },
+  {
+    "id": "trabalho-a1-13",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "pedir ajuda a um colega",
+    "titulo": "A Small Favor",
+    "texto_en": "Arjun: Excuse me, Nina. Do you have a minute?\nNina: Sure. What's up?\nArjun: I can't find the printer. Where is it?\nNina: It's in the small room next to the kitchen.\nArjun: Thank you. And how do I print on both sides?\nNina: Click \"Print,\" and then choose \"Two-sided.\"\nArjun: Oh, I see. That's easy.\nNina: Yes. And you can ask me anytime.\nArjun: Thanks, Nina. You're very kind.\nNina: No problem. We all need help sometimes.",
+    "texto_pt": "Arjun: Com licença, Nina. Você tem um minuto?\nNina: Claro. O que foi?\nArjun: Não encontro a impressora. Onde ela fica?\nNina: Fica na sala pequena ao lado da cozinha.\nArjun: Obrigado. E como eu imprimo dos dois lados?\nNina: Clique em \"Imprimir\" e depois escolha \"Frente e verso\".\nArjun: Ah, entendi. É fácil.\nNina: É. E você pode me perguntar a qualquer hora.\nArjun: Obrigado, Nina. Você é muito gentil.\nNina: De nada. Todos nós precisamos de ajuda às vezes.",
+    "palavras_chave": [
+      {
+        "en": "Do you have a minute?",
+        "pt": "Você tem um minuto?"
+      },
+      {
+        "en": "What's up?",
+        "pt": "O que foi? / E aí?"
+      },
+      {
+        "en": "printer",
+        "pt": "impressora"
+      },
+      {
+        "en": "both sides",
+        "pt": "os dois lados"
+      },
+      {
+        "en": "No problem",
+        "pt": "De nada, sem problema"
+      }
+    ],
+    "num_palavras": 78
+  },
+  {
+    "id": "trabalho-a1-14",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "curso online",
+    "titulo": "Message to My Teacher",
+    "texto_en": "Hello Ms. Rivera,\n\nI am in your online English class. I have a problem. The video for lesson three does not play. I see only a white screen. I try again and again, but nothing happens.\n\nMy internet is OK. Can you send me the lesson in another way? I want to do my homework this weekend.\n\nAlso, can I ask a question? Is there a test next week?\n\nThank you very much.\n\nMariko",
+    "texto_pt": "Olá, professora Rivera,\n\nEu faço parte da sua turma de inglês on-line. Estou com um problema. O vídeo da aula três não abre. Só vejo uma tela branca. Tento de novo e de novo, mas nada acontece.\n\nMinha internet está boa. A senhora pode me mandar a aula de outro jeito? Quero fazer minha lição de casa neste fim de semana.\n\nAlém disso, posso fazer uma pergunta? Tem prova na semana que vem?\n\nMuito obrigada.\n\nMariko",
+    "palavras_chave": [
+      {
+        "en": "online",
+        "pt": "on-line"
+      },
+      {
+        "en": "lesson",
+        "pt": "aula, lição"
+      },
+      {
+        "en": "homework",
+        "pt": "lição de casa"
+      },
+      {
+        "en": "again and again",
+        "pt": "de novo e de novo"
+      },
+      {
+        "en": "weekend",
+        "pt": "fim de semana"
+      }
+    ],
+    "num_palavras": 74
+  },
+  {
+    "id": "trabalho-a1-15",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "aprender uma língua",
+    "titulo": "Ten Words a Day",
+    "texto_en": "I want to learn English, so I study every day. I learn ten new words in the morning. I write them in a small notebook.\n\nOn the bus, I listen to songs and try to understand the words. At night, I watch a short video in English. I don't understand everything, but that is OK.\n\nMy friend says, \"Don't be afraid to make mistakes.\" She is right. Sometimes I talk to tourists near the station. We talk for five minutes, and I feel proud.",
+    "texto_pt": "Eu quero aprender inglês, então estudo todos os dias. De manhã, aprendo dez palavras novas. Eu as escrevo em um caderninho.\n\nNo ônibus, ouço músicas e tento entender as palavras. À noite, assisto a um vídeo curto em inglês. Não entendo tudo, mas tudo bem.\n\nMinha amiga diz: \"Não tenha medo de errar.\" Ela tem razão. Às vezes converso com turistas perto da estação. Conversamos por cinco minutos, e eu me sinto orgulhoso.",
+    "palavras_chave": [
+      {
+        "en": "learn",
+        "pt": "aprender"
+      },
+      {
+        "en": "new words",
+        "pt": "palavras novas"
+      },
+      {
+        "en": "make mistakes",
+        "pt": "errar, cometer erros"
+      },
+      {
+        "en": "understand",
+        "pt": "entender"
+      },
+      {
+        "en": "proud",
+        "pt": "orgulhoso(a)"
+      }
+    ],
+    "num_palavras": 84
+  },
+  {
+    "id": "trabalho-a1-16",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho voluntário",
+    "titulo": "Saturday at the Food Bank",
+    "texto_en": "Every Saturday, Ines helps at the food bank. She wears a green shirt and a name tag. First, she puts cans and boxes on the shelves. Then she makes bags of food for families. There are ten other volunteers, and they work together.\n\nAn older man named Mr. Brown comes every week. He always says, \"Thank you, young lady.\"\n\nInes smiles. She is not paid, but she loves the work. It makes her feel useful. After four hours, her back hurts, but her heart is full.",
+    "texto_pt": "Todo sábado, Ines ajuda no banco de alimentos. Ela veste uma camiseta verde e usa um crachá. Primeiro, ela coloca latas e caixas nas prateleiras. Depois, monta sacolas de comida para as famílias. Há outros dez voluntários, e eles trabalham juntos.\n\nUm senhor chamado Sr. Brown vem toda semana. Ele sempre diz: \"Obrigado, mocinha.\"\n\nInes sorri. Ela não é paga, mas adora o trabalho. Isso a faz se sentir útil. Depois de quatro horas, as costas dela doem, mas o coração está cheio.",
+    "palavras_chave": [
+      {
+        "en": "volunteer",
+        "pt": "voluntário(a)"
+      },
+      {
+        "en": "food bank",
+        "pt": "banco de alimentos"
+      },
+      {
+        "en": "shelves",
+        "pt": "prateleiras"
+      },
+      {
+        "en": "name tag",
+        "pt": "crachá"
+      },
+      {
+        "en": "useful",
+        "pt": "útil"
+      }
+    ],
+    "num_palavras": 86
+  },
+  {
+    "id": "trabalho-a1-17",
+    "nivel": "A1",
+    "tema": "trabalho e estudo",
+    "situacao": "chamada de vídeo",
+    "titulo": "Can You Hear Me?",
+    "texto_en": "Aisha has a video call at ten o'clock. She sits at her desk and opens her laptop. She clicks the link. Her face is on the screen, but there is no sound.\n\n\"Can you hear me?\" she asks.\n\nNobody answers. She looks at the bottom of the screen. The microphone is off! She clicks the button.\n\n\"Can you hear me now?\"\n\n\"Yes!\" says her boss. \"Good morning, Aisha.\"\n\nEveryone laughs. Aisha laughs too. Now she can start the meeting.",
+    "texto_pt": "Aisha tem uma chamada de vídeo às dez horas. Ela se senta à mesa e abre o notebook. Clica no link. O rosto dela aparece na tela, mas não há som.\n\n— Vocês me ouvem? — pergunta ela.\n\nNinguém responde. Ela olha para a parte de baixo da tela. O microfone está desligado! Ela clica no botão.\n\n— E agora, vocês me ouvem?\n\n— Ouvimos! — diz o chefe dela. — Bom dia, Aisha.\n\nTodos riem. Aisha também ri. Agora ela pode começar a reunião.",
+    "palavras_chave": [
+      {
+        "en": "video call",
+        "pt": "chamada de vídeo"
+      },
+      {
+        "en": "link",
+        "pt": "link"
+      },
+      {
+        "en": "sound",
+        "pt": "som"
+      },
+      {
+        "en": "microphone",
+        "pt": "microfone"
+      },
+      {
+        "en": "boss",
+        "pt": "chefe"
+      }
+    ],
+    "num_palavras": 79
+  },
+  {
+    "id": "trabalho-a2-01",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "entrevista de emprego",
+    "titulo": "The Interview",
+    "texto_en": "Ms. Lopez: Thanks for coming in, Daniel. Please sit down.\nDaniel: Thank you for seeing me.\nMs. Lopez: So, tell me about your last job.\nDaniel: I worked at a bike shop for three years. I fixed bikes, helped customers, and ordered parts.\nMs. Lopez: Why did you leave?\nDaniel: I wanted to learn something new. The shop was small, and there was nothing more to learn.\nMs. Lopez: I see. What are you good at?\nDaniel: I'm patient, and I'm good with people. I'm also very organized.\nMs. Lopez: Do you have any questions for me?\nDaniel: Yes. What does a normal day look like here?\nMs. Lopez: It's busy, but the team is friendly. We're going to call you by Friday.\nDaniel: Great. Thank you again for your time.",
+    "texto_pt": "Sra. Lopez: Obrigada por ter vindo, Daniel. Por favor, sente-se.\nDaniel: Obrigado por me receber.\nSra. Lopez: Então, fale-me sobre o seu último emprego.\nDaniel: Trabalhei em uma loja de bicicletas por três anos. Consertava bicicletas, atendia os clientes e pedia peças.\nSra. Lopez: Por que você saiu?\nDaniel: Eu queria aprender algo novo. A loja era pequena, e não havia mais nada para aprender.\nSra. Lopez: Entendo. No que você é bom?\nDaniel: Sou paciente e me dou bem com as pessoas. Também sou muito organizado.\nSra. Lopez: Você tem alguma pergunta para mim?\nDaniel: Tenho. Como é um dia normal aqui?\nSra. Lopez: É corrido, mas a equipe é simpática. Vamos ligar para você até sexta.\nDaniel: Ótimo. Obrigado de novo pelo seu tempo.",
+    "palavras_chave": [
+      {
+        "en": "fix",
+        "pt": "consertar"
+      },
+      {
+        "en": "leave",
+        "pt": "sair (de um emprego)"
+      },
+      {
+        "en": "good with people",
+        "pt": "se dá bem com as pessoas"
+      },
+      {
+        "en": "organized",
+        "pt": "organizado(a)"
+      },
+      {
+        "en": "by Friday",
+        "pt": "até sexta"
+      }
+    ],
+    "num_palavras": 131
+  },
+  {
+    "id": "trabalho-a2-02",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "currículo",
+    "titulo": "Fixing My Resume",
+    "texto_en": "Last night I tried to write my first resume. It was harder than I thought. I did not know what to put on it. I never had a real job before, so the page looked almost empty.\n\nThen my cousin Elena helped me. \"You do have experience,\" she said. \"You helped at your uncle's store every summer, and you translated for your grandmother at the doctor.\"\n\nShe was right! I added both things. Elena also told me to keep the resume to one page and to use simple words. Now it looks much better. Tomorrow I'm going to send it to three companies. I'm nervous, but I feel more confident than before.",
+    "texto_pt": "Ontem à noite tentei escrever meu primeiro currículo. Foi mais difícil do que eu pensava. Eu não sabia o que colocar nele. Nunca tive um emprego de verdade, então a página parecia quase vazia.\n\nAí minha prima Elena me ajudou. \"Você tem experiência, sim\", disse ela. \"Você ajudava na loja do seu tio todo verão e traduzia para sua avó no médico.\"\n\nEla tinha razão! Acrescentei as duas coisas. A Elena também disse para eu manter o currículo em uma página e usar palavras simples. Agora ele está muito melhor. Amanhã vou enviá-lo para três empresas. Estou nervoso, mas me sinto mais confiante do que antes.",
+    "palavras_chave": [
+      {
+        "en": "resume",
+        "pt": "currículo"
+      },
+      {
+        "en": "experience",
+        "pt": "experiência"
+      },
+      {
+        "en": "translate",
+        "pt": "traduzir"
+      },
+      {
+        "en": "add",
+        "pt": "acrescentar"
+      },
+      {
+        "en": "confident",
+        "pt": "confiante"
+      }
+    ],
+    "num_palavras": 112
+  },
+  {
+    "id": "trabalho-a2-03",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "reunião",
+    "titulo": "The Long Meeting",
+    "texto_en": "The Monday meeting was supposed to last thirty minutes, but it lasted almost two hours. Raj arrived early and took a seat near the door. His manager, Linda, talked about the new schedule for the next month. Then two coworkers argued about the budget, and nobody wanted to stop.\n\nRaj wanted to say something, but he waited for a good moment. Finally, he raised his hand. \"Maybe we can send everyone a short summary,\" he said. \"Then we can decide on Wednesday.\"\n\nLinda nodded. \"That's a good idea, Raj.\"\n\nAfter the meeting, three people thanked him. He was surprised. It was easier to speak than he expected.",
+    "texto_pt": "A reunião de segunda-feira devia durar trinta minutos, mas durou quase duas horas. Raj chegou cedo e sentou-se perto da porta. A gerente dele, Linda, falou sobre o novo cronograma do mês seguinte. Depois, dois colegas discutiram por causa do orçamento, e ninguém queria parar.\n\nRaj queria dizer alguma coisa, mas esperou um bom momento. Por fim, levantou a mão. — Talvez a gente possa mandar um resumo curto para todo mundo — disse ele. — Aí decidimos na quarta.\n\nLinda concordou com a cabeça. — Boa ideia, Raj.\n\nDepois da reunião, três pessoas o agradeceram. Ele ficou surpreso. Foi mais fácil falar do que ele esperava.",
+    "palavras_chave": [
+      {
+        "en": "be supposed to",
+        "pt": "era para, deveria"
+      },
+      {
+        "en": "schedule",
+        "pt": "cronograma, agenda"
+      },
+      {
+        "en": "argue",
+        "pt": "discutir, brigar"
+      },
+      {
+        "en": "budget",
+        "pt": "orçamento"
+      },
+      {
+        "en": "summary",
+        "pt": "resumo"
+      }
+    ],
+    "num_palavras": 107
+  },
+  {
+    "id": "trabalho-a2-04",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "prazo apertado",
+    "titulo": "Can We Finish by Friday?",
+    "texto_en": "Hi Sophie,\n\nI know the report is due on Friday, and I'm worried. The numbers from the sales team arrived late, so I only started yesterday afternoon. I finished the first half, but the second half is going to take more time. I'm working faster than usual, but I'm still not sure about the charts.\n\nCan you look at the first part today? If you find any mistakes, I can fix them tonight. I'm also going to skip lunch tomorrow, so please don't call me then!\n\nIf we are not ready by Thursday evening, should we tell Mr. Obi? I don't want to surprise him on the last day.\n\nThanks for your help,\nMartín",
+    "texto_pt": "Oi, Sophie,\n\nSei que o relatório vence na sexta, e estou preocupado. Os números da equipe de vendas chegaram atrasados, então só comecei ontem à tarde. Terminei a primeira metade, mas a segunda vai levar mais tempo. Estou trabalhando mais rápido que o normal, mas ainda não tenho certeza sobre os gráficos.\n\nVocê pode olhar a primeira parte hoje? Se achar algum erro, eu corrijo hoje à noite. Também vou pular o almoço amanhã, então não me ligue nessa hora!\n\nSe não estivermos prontos até quinta à noite, devemos avisar o Sr. Obi? Não quero pegá-lo de surpresa no último dia.\n\nObrigado pela ajuda,\nMartín",
+    "palavras_chave": [
+      {
+        "en": "due",
+        "pt": "com prazo para"
+      },
+      {
+        "en": "report",
+        "pt": "relatório"
+      },
+      {
+        "en": "charts",
+        "pt": "gráficos"
+      },
+      {
+        "en": "skip lunch",
+        "pt": "pular o almoço"
+      },
+      {
+        "en": "mistakes",
+        "pt": "erros"
+      }
+    ],
+    "num_palavras": 114
+  },
+  {
+    "id": "trabalho-a2-05",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "pedir folga",
+    "titulo": "A Day Off",
+    "texto_en": "Rachel: Do you have a minute, Mr. Hill?\nMr. Hill: Sure, come in. What's up?\nRachel: I'd like to ask for a day off next Friday. My sister is getting married, and the wedding is out of town.\nMr. Hill: Congratulations! Let me check the schedule. Hmm, next Friday we're going to have a big delivery.\nRachel: I know. I can work on Saturday to make up for it. Or I can come in early on Thursday.\nMr. Hill: That would help. Can Pedro cover your desk?\nRachel: He said yes. I asked him this morning.\nMr. Hill: Then it's fine. Enjoy the wedding.\nRachel: Thank you so much! I really appreciate it.",
+    "texto_pt": "Rachel: O senhor tem um minuto, Sr. Hill?\nSr. Hill: Claro, entre. O que houve?\nRachel: Eu gostaria de pedir uma folga na próxima sexta. Minha irmã vai se casar, e o casamento é em outra cidade.\nSr. Hill: Parabéns! Deixe-me ver a escala. Hmm, na próxima sexta vamos receber uma entrega grande.\nRachel: Eu sei. Posso trabalhar no sábado para compensar. Ou posso chegar cedo na quinta.\nSr. Hill: Isso ajudaria. O Pedro pode cobrir a sua mesa?\nRachel: Ele disse que sim. Perguntei a ele hoje de manhã.\nSr. Hill: Então está tudo bem. Aproveite o casamento.\nRachel: Muito obrigada! Agradeço de verdade.",
+    "palavras_chave": [
+      {
+        "en": "day off",
+        "pt": "folga"
+      },
+      {
+        "en": "out of town",
+        "pt": "em outra cidade, fora da cidade"
+      },
+      {
+        "en": "make up for",
+        "pt": "compensar"
+      },
+      {
+        "en": "cover",
+        "pt": "cobrir (o lugar de alguém)"
+      },
+      {
+        "en": "I really appreciate it",
+        "pt": "agradeço muito"
+      }
+    ],
+    "num_palavras": 113
+  },
+  {
+    "id": "trabalho-a2-06",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "feedback do supervisor",
+    "titulo": "Honest Words",
+    "texto_en": "Kwame was nervous when his supervisor asked to talk with him. He thought he was in trouble. They sat in a small room with two cups of tea.\n\n\"I want to give you some feedback,\" she said. \"First, your work is careful, and customers like you. But sometimes you wait too long to ask questions. Last week you worked on a problem for three hours alone. A quick question to me can save you a lot of time.\"\n\nKwame felt his face get warm, but he nodded. \"You're right,\" he said. \"I don't like to bother people.\"\n\nShe smiled. \"You're not bothering anyone. It's part of the job.\"\n\nAfter the talk, he felt lighter. The advice was not easy to hear, but it was useful.",
+    "texto_pt": "Kwame ficou nervoso quando a supervisora pediu para conversar com ele. Ele achou que estava com problemas. Eles se sentaram em uma sala pequena com duas xícaras de chá.\n\n— Quero lhe dar um feedback — disse ela. — Primeiro, o seu trabalho é cuidadoso, e os clientes gostam de você. Mas às vezes você demora demais para fazer perguntas. Na semana passada, você ficou três horas sozinho em um problema. Uma pergunta rápida para mim pode economizar muito tempo.\n\nKwame sentiu o rosto esquentar, mas concordou com a cabeça. — Você tem razão — disse ele. — Não gosto de incomodar as pessoas.\n\nEla sorriu. — Você não está incomodando ninguém. Faz parte do trabalho.\n\nDepois da conversa, ele se sentiu mais leve. O conselho não foi fácil de ouvir, mas foi útil.",
+    "palavras_chave": [
+      {
+        "en": "supervisor",
+        "pt": "supervisor(a)"
+      },
+      {
+        "en": "feedback",
+        "pt": "retorno, opinião sobre o trabalho"
+      },
+      {
+        "en": "in trouble",
+        "pt": "em apuros, encrencado"
+      },
+      {
+        "en": "careful",
+        "pt": "cuidadoso(a)"
+      },
+      {
+        "en": "bother",
+        "pt": "incomodar"
+      }
+    ],
+    "num_palavras": 125
+  },
+  {
+    "id": "trabalho-a2-07",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "primeira semana na faculdade",
+    "titulo": "My First Week at College",
+    "texto_en": "My first week at college was crazy. On Monday I got lost three times looking for my classroom. The campus is much bigger than my old high school.\n\nOn Tuesday, I met my roommate, Dmitri. He is quiet and studies all night, but he makes great pasta. In my history class, the professor gave us a long list of books. I almost cried! But a girl next to me laughed and said, \"Nobody reads them all.\" That helped.\n\nOn Friday, I joined the hiking club because I wanted to meet people. We're going to climb a small mountain next weekend. I'm still a little homesick, but I think I'm going to like it here.",
+    "texto_pt": "Minha primeira semana na faculdade foi uma loucura. Na segunda, me perdi três vezes procurando minha sala de aula. O campus é muito maior que o meu antigo colégio.\n\nNa terça, conheci meu colega de quarto, Dmitri. Ele é quieto e estuda a noite toda, mas faz um macarrão ótimo. Na aula de história, o professor nos deu uma lista longa de livros. Quase chorei! Mas uma garota ao meu lado riu e disse: \"Ninguém lê todos\". Isso ajudou.\n\nNa sexta, entrei no clube de trilhas porque queria conhecer gente. Vamos subir uma montanha pequena no próximo fim de semana. Ainda sinto um pouco de saudade de casa, mas acho que vou gostar daqui.",
+    "palavras_chave": [
+      {
+        "en": "get lost",
+        "pt": "se perder"
+      },
+      {
+        "en": "campus",
+        "pt": "campus"
+      },
+      {
+        "en": "roommate",
+        "pt": "colega de quarto"
+      },
+      {
+        "en": "join",
+        "pt": "entrar em, participar de"
+      },
+      {
+        "en": "homesick",
+        "pt": "com saudade de casa"
+      }
+    ],
+    "num_palavras": 114
+  },
+  {
+    "id": "trabalho-a2-08",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "apresentação em público",
+    "titulo": "My First Presentation",
+    "texto_en": "Yesterday I gave my first presentation in English. My topic was the history of coffee. I practiced for a week in front of the mirror, and I even recorded myself. Still, my hands shook when I stood up.\n\nThe first minute was the worst. I forgot a word and stopped. Then I took a deep breath and looked at my friend Fatima in the second row. She smiled, and I felt better. I spoke slowly and used my notes only twice.\n\nAt the end, the teacher asked a question, and I answered it without any problem. She said my slides were clear and my voice was strong. Next time I'm going to speak even more slowly, but I'm proud of myself today.",
+    "texto_pt": "Ontem fiz minha primeira apresentação em inglês. Meu tema foi a história do café. Pratiquei por uma semana na frente do espelho e até me gravei. Mesmo assim, minhas mãos tremeram quando me levantei.\n\nO primeiro minuto foi o pior. Esqueci uma palavra e parei. Aí respirei fundo e olhei para minha amiga Fatima, na segunda fileira. Ela sorriu, e eu me senti melhor. Falei devagar e usei minhas anotações só duas vezes.\n\nNo final, a professora fez uma pergunta, e eu a respondi sem nenhum problema. Ela disse que meus slides estavam claros e que minha voz estava firme. Da próxima vez vou falar ainda mais devagar, mas hoje estou orgulhoso de mim.",
+    "palavras_chave": [
+      {
+        "en": "presentation",
+        "pt": "apresentação"
+      },
+      {
+        "en": "practice",
+        "pt": "praticar, ensaiar"
+      },
+      {
+        "en": "take a deep breath",
+        "pt": "respirar fundo"
+      },
+      {
+        "en": "slides",
+        "pt": "slides"
+      },
+      {
+        "en": "proud of myself",
+        "pt": "orgulhoso(a) de mim"
+      }
+    ],
+    "num_palavras": 122
+  },
+  {
+    "id": "trabalho-a2-09",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho com dados",
+    "titulo": "The Missing Numbers",
+    "texto_en": "Priya works with data at a small company that sells furniture. One morning, she opened the weekly report and saw a problem. The sales for Tuesday were zero. That was strange, because the store was open that day.\n\nShe checked the file again and then called her coworker Sam. \"Did anything change in the system?\" she asked.\n\n\"Yes,\" he said. \"We updated the software on Monday night.\"\n\nTogether they looked at the numbers and found the mistake. The new system saved the dates in a different way, so the Tuesday sales went to the wrong column. It took them an hour to fix it. Priya added a note to the file so nobody would make the same mistake. Then she went to get a cup of coffee. It was already noon.",
+    "texto_pt": "Priya trabalha com dados em uma pequena empresa que vende móveis. Uma manhã, ela abriu o relatório semanal e viu um problema. As vendas de terça-feira estavam zeradas. Isso era estranho, porque a loja estava aberta naquele dia.\n\nEla conferiu o arquivo de novo e depois ligou para o colega Sam. — Mudou alguma coisa no sistema? — perguntou.\n\n— Mudou — disse ele. — Atualizamos o software na noite de segunda.\n\nJuntos, eles olharam os números e encontraram o erro. O sistema novo salvava as datas de outro jeito, então as vendas de terça foram parar na coluna errada. Levaram uma hora para consertar. Priya acrescentou uma observação no arquivo para que ninguém cometesse o mesmo erro. Depois foi tomar uma xícara de café. Já era meio-dia.",
+    "palavras_chave": [
+      {
+        "en": "data",
+        "pt": "dados"
+      },
+      {
+        "en": "weekly report",
+        "pt": "relatório semanal"
+      },
+      {
+        "en": "update",
+        "pt": "atualizar"
+      },
+      {
+        "en": "column",
+        "pt": "coluna"
+      },
+      {
+        "en": "fix",
+        "pt": "consertar, corrigir"
+      }
+    ],
+    "num_palavras": 131
+  },
+  {
+    "id": "trabalho-a2-10",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "computador travou antes de uma chamada",
+    "titulo": "The Frozen Laptop",
+    "texto_en": "Last Thursday my laptop froze ten minutes before an important call. I clicked everywhere, but nothing moved. My heart was beating fast. I held the power button, and the screen went black. Then I waited. It felt like an hour, but it was only two minutes.\n\nWhen the laptop started again, it said some of my files were lost. Luckily, I found the document in a backup folder. I saved it the night before, and I was very thankful.\n\nI joined the call on my phone and said I had a small technical problem. My boss laughed and said it happens to everyone. Since then, I save my work every few minutes, and I'm going to buy a new laptop soon.",
+    "texto_pt": "Na quinta-feira passada, meu notebook travou dez minutos antes de uma chamada importante. Cliquei em tudo, mas nada se mexia. Meu coração batia depressa. Segurei o botão de ligar, e a tela ficou preta. Aí esperei. Pareceu uma hora, mas foram só dois minutos.\n\nQuando o notebook ligou de novo, disse que alguns arquivos tinham sido perdidos. Por sorte, achei o documento em uma pasta de backup. Eu o tinha salvo na noite anterior e fiquei muito agradecido.\n\nEntrei na chamada pelo celular e disse que tive um pequeno problema técnico. Meu chefe riu e disse que acontece com todo mundo. Desde então, salvo meu trabalho a cada poucos minutos, e vou comprar um notebook novo em breve.",
+    "palavras_chave": [
+      {
+        "en": "freeze",
+        "pt": "travar"
+      },
+      {
+        "en": "power button",
+        "pt": "botão de ligar"
+      },
+      {
+        "en": "backup",
+        "pt": "cópia de segurança, backup"
+      },
+      {
+        "en": "luckily",
+        "pt": "por sorte"
+      },
+      {
+        "en": "technical problem",
+        "pt": "problema técnico"
+      }
+    ],
+    "num_palavras": 121
+  },
+  {
+    "id": "trabalho-a2-11",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "promoção",
+    "titulo": "Good News",
+    "texto_en": "Subject: Your new role\n\nDear Layla,\n\nI'm happy to tell you that you are going to be our new team leader, starting on the first of next month. You worked very hard this year. You trained two new employees, you stayed calm during the busy season, and our customers wrote many nice things about you.\n\nYour salary is going to go up, and you'll have your own office. Of course, your job will also be harder than before. You'll lead meetings and help the team solve problems.\n\nPlease come to my office tomorrow at three o'clock. We can talk about the details and answer any questions you have.\n\nCongratulations!\n\nRobert Allen\nStore Manager",
+    "texto_pt": "Assunto: Seu novo cargo\n\nCara Layla,\n\nFico feliz em lhe dizer que você será a nossa nova líder de equipe, a partir do dia primeiro do mês que vem. Você trabalhou muito este ano. Treinou dois funcionários novos, manteve a calma na época de movimento e nossos clientes escreveram muitas coisas boas sobre você.\n\nSeu salário vai aumentar, e você terá a sua própria sala. É claro que o seu trabalho também ficará mais difícil. Você vai conduzir reuniões e ajudar a equipe a resolver problemas.\n\nPor favor, venha à minha sala amanhã às três horas. Podemos conversar sobre os detalhes e responder às suas dúvidas.\n\nParabéns!\n\nRobert Allen\nGerente da loja",
+    "palavras_chave": [
+      {
+        "en": "team leader",
+        "pt": "líder de equipe"
+      },
+      {
+        "en": "train",
+        "pt": "treinar"
+      },
+      {
+        "en": "employees",
+        "pt": "funcionários"
+      },
+      {
+        "en": "salary",
+        "pt": "salário"
+      },
+      {
+        "en": "go up",
+        "pt": "aumentar, subir"
+      }
+    ],
+    "num_palavras": 113
+  },
+  {
+    "id": "trabalho-a2-12",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "mudar de carreira",
+    "titulo": "A New Road",
+    "texto_en": "For eight years I worked as an accountant. The pay was good, but I was not happy. Every day looked the same. One evening, I took a free cooking class with a friend, and I loved it. I went home and could not stop thinking about it.\n\nSix months later, I told my wife, \"I want to leave my job and become a cook.\" She was surprised, but she supported me. I started school at night and worked in a small kitchen on weekends. It was tiring, and I made a lot less money. Some people said I was crazy.\n\nBut now, after one year, I wake up excited for work. I'm older than the other students, but I'm not worried. It is never too late to change.",
+    "texto_pt": "Durante oito anos trabalhei como contador. O salário era bom, mas eu não era feliz. Todos os dias pareciam iguais. Uma noite, fiz uma aula de culinária gratuita com um amigo e adorei. Voltei para casa e não conseguia parar de pensar nisso.\n\nSeis meses depois, disse à minha esposa: \"Quero largar meu emprego e ser cozinheiro.\" Ela se surpreendeu, mas me apoiou. Comecei a estudar à noite e trabalhava em uma cozinha pequena nos fins de semana. Era cansativo, e eu ganhava bem menos. Algumas pessoas disseram que eu era louco.\n\nMas agora, depois de um ano, acordo animado para trabalhar. Sou mais velho que os outros alunos, mas não me preocupo. Nunca é tarde demais para mudar.",
+    "palavras_chave": [
+      {
+        "en": "accountant",
+        "pt": "contador(a)"
+      },
+      {
+        "en": "pay",
+        "pt": "salário, pagamento"
+      },
+      {
+        "en": "leave my job",
+        "pt": "largar o emprego"
+      },
+      {
+        "en": "supported",
+        "pt": "apoiou"
+      },
+      {
+        "en": "tiring",
+        "pt": "cansativo(a)"
+      }
+    ],
+    "num_palavras": 128
+  },
+  {
+    "id": "trabalho-a2-13",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho em grupo na escola",
+    "titulo": "Group Chat: History Project",
+    "texto_en": "Maya: Hi everyone! Our project is due in two weeks. Should we make a plan?\nBen: Yes. I can do the research about the Roman roads.\nChloe: I'll take the part about food. I'm better at writing than at searching.\nMaya: Great. I'll make the slides. Ben, can you send me your notes by next Wednesday?\nBen: No problem. Should we meet in person?\nChloe: The library is closed on Sunday. How about Saturday at two?\nMaya: Perfect. I'm going to bring snacks.\nBen: Please don't bring those spicy chips again. Last time my mouth burned for an hour!\nChloe: Ha ha! I agree.\nMaya: OK, no spicy chips. See you Saturday!",
+    "texto_pt": "Maya: Oi, pessoal! Nosso trabalho vence em duas semanas. Vamos fazer um plano?\nBen: Vamos. Eu posso fazer a pesquisa sobre as estradas romanas.\nChloe: Eu fico com a parte da comida. Escrevo melhor do que pesquiso.\nMaya: Ótimo. Eu faço os slides. Ben, você pode me mandar suas anotações até quarta que vem?\nBen: Sem problema. A gente deveria se encontrar pessoalmente?\nChloe: A biblioteca fecha no domingo. Que tal sábado às duas?\nMaya: Perfeito. Vou levar lanchinhos.\nBen: Por favor, não traga aquele salgadinho apimentado de novo. Da última vez, minha boca queimou por uma hora!\nChloe: Ha ha! Concordo.\nMaya: Tá bom, nada de salgadinho apimentado. Até sábado!",
+    "palavras_chave": [
+      {
+        "en": "project",
+        "pt": "trabalho, projeto"
+      },
+      {
+        "en": "research",
+        "pt": "pesquisa"
+      },
+      {
+        "en": "in person",
+        "pt": "pessoalmente"
+      },
+      {
+        "en": "snacks",
+        "pt": "lanchinhos"
+      },
+      {
+        "en": "spicy",
+        "pt": "apimentado(a)"
+      }
+    ],
+    "num_palavras": 112
+  },
+  {
+    "id": "trabalho-a2-14",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "cliente difícil na livraria",
+    "titulo": "A Difficult Customer",
+    "texto_en": "Last Saturday, Hannah was working at the bookstore when an angry man came to the counter. \"I bought this book last week, and the last pages are missing!\" he said loudly.\n\nHannah looked at the book. He was right. Some pages were not there. She took a deep breath and kept her voice calm. \"I'm very sorry about that,\" she said. \"Let me find you a new copy.\"\n\nShe looked on the shelf, but there were none left. So she offered to order one, and it was going to arrive on Tuesday. The man was still unhappy, but he stopped shouting. \"Can you call me when it comes?\" he asked. Hannah wrote down his number.\n\nBefore he left, he even said thank you. Hannah smiled. Being polite worked.",
+    "texto_pt": "No sábado passado, Hannah estava trabalhando na livraria quando um homem irritado chegou ao balcão. — Comprei este livro semana passada, e faltam as últimas páginas! — disse ele em voz alta.\n\nHannah olhou o livro. Ele tinha razão. Algumas páginas não estavam lá. Ela respirou fundo e manteve a voz calma. — Sinto muito por isso — disse. — Deixe-me achar um exemplar novo para o senhor.\n\nEla olhou na prateleira, mas não havia mais nenhum. Então se ofereceu para encomendar um, e ele chegaria na terça. O homem continuava descontente, mas parou de gritar. — Você pode me ligar quando chegar? — pediu. Hannah anotou o número dele.\n\nAntes de sair, ele até disse obrigado. A Hannah sorriu. Ser educada tinha funcionado.",
+    "palavras_chave": [
+      {
+        "en": "counter",
+        "pt": "balcão"
+      },
+      {
+        "en": "missing",
+        "pt": "faltando"
+      },
+      {
+        "en": "copy",
+        "pt": "exemplar"
+      },
+      {
+        "en": "order",
+        "pt": "encomendar, pedir"
+      },
+      {
+        "en": "polite",
+        "pt": "educado(a), gentil"
+      }
+    ],
+    "num_palavras": 128
+  },
+  {
+    "id": "trabalho-a2-15",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "curso online à noite",
+    "titulo": "Learning at Midnight",
+    "texto_en": "I started an online course in photography two months ago. I can only study at night, after my kids go to bed. At first, it was hard to stay awake. The videos were long, and sometimes I fell asleep on the couch.\n\nThen I changed my plan. Now I watch one short lesson every night and take a photo the next day. It is much easier than watching everything at once.\n\nThe teacher is very clear, and I can post my photos for other students to see. Last week, a woman from another country wrote a comment about my picture of a bridge. She said it was beautiful. That small message made my whole week. I'm going to finish the course in a month.",
+    "texto_pt": "Comecei um curso on-line de fotografia há dois meses. Só consigo estudar à noite, depois que meus filhos vão dormir. No começo, era difícil ficar acordado. Os vídeos eram longos, e às vezes eu adormecia no sofá.\n\nAí mudei meu plano. Agora assisto a uma aula curta toda noite e tiro uma foto no dia seguinte. É muito mais fácil do que ver tudo de uma vez.\n\nO professor é muito claro, e posso postar minhas fotos para os outros alunos verem. Semana passada, uma mulher de outro país escreveu um comentário sobre minha foto de uma ponte. Disse que estava linda. Essa mensagem pequena alegrou a minha semana inteira. Vou terminar o curso em um mês.",
+    "palavras_chave": [
+      {
+        "en": "stay awake",
+        "pt": "ficar acordado(a)"
+      },
+      {
+        "en": "fall asleep",
+        "pt": "adormecer, pegar no sono"
+      },
+      {
+        "en": "at once",
+        "pt": "de uma vez"
+      },
+      {
+        "en": "post",
+        "pt": "postar, publicar"
+      },
+      {
+        "en": "comment",
+        "pt": "comentário"
+      }
+    ],
+    "num_palavras": 124
+  },
+  {
+    "id": "trabalho-a2-16",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "treinar um colega novo",
+    "titulo": "Teaching Someone Else",
+    "texto_en": "This week I trained a new coworker named Sven. It was my first time teaching someone at work, and I was more nervous than he was! I showed him how to use the cash register, how to fold the boxes, and where we keep the extra bags.\n\nHe asked many questions, and some of them were hard. I did not know the answer to one of them, so I said, \"I'm not sure. Let's ask Maria.\" That was fine. By Thursday, he could work alone for an hour.\n\nI noticed that explaining things made me understand my own job better. On Friday, Sven brought me a small cake and said thank you. I'm going to remember that for a long time.",
+    "texto_pt": "Esta semana treinei um colega novo chamado Sven. Era a primeira vez que eu ensinava alguém no trabalho, e eu estava mais nervoso do que ele! Mostrei a ele como usar o caixa, como dobrar as caixas e onde guardamos as sacolas extras.\n\nEle fez muitas perguntas, e algumas eram difíceis. Não sabia a resposta de uma delas, então disse: \"Não tenho certeza. Vamos perguntar para a Maria.\" Tudo bem. Na quinta, ele já conseguia trabalhar sozinho por uma hora.\n\nPercebi que explicar as coisas me fez entender melhor o meu próprio trabalho. Na sexta, Sven trouxe um bolinho para mim e agradeceu. Vou me lembrar disso por muito tempo.",
+    "palavras_chave": [
+      {
+        "en": "train",
+        "pt": "treinar"
+      },
+      {
+        "en": "cash register",
+        "pt": "caixa registradora"
+      },
+      {
+        "en": "fold",
+        "pt": "dobrar"
+      },
+      {
+        "en": "I'm not sure",
+        "pt": "não tenho certeza"
+      },
+      {
+        "en": "by Thursday",
+        "pt": "até quinta"
+      }
+    ],
+    "num_palavras": 121
+  },
+  {
+    "id": "trabalho-a2-17",
+    "nivel": "A2",
+    "tema": "trabalho e estudo",
+    "situacao": "conversa com o professor depois da aula",
+    "titulo": "After Class",
+    "texto_en": "Jin: Mr. Carter, can I talk to you for a minute?\nMr. Carter: Of course, Jin. What's on your mind?\nJin: I got a low grade on the science test. I studied for hours, but I think I studied the wrong things.\nMr. Carter: Hmm. Which part was the hardest?\nJin: The questions about energy. I didn't understand them at all.\nMr. Carter: That's a tricky chapter. Many students find it difficult. Did you do the homework?\nJin: Only half of it. Honestly, it was too long.\nMr. Carter: Try doing a little each day. Also, I'm going to have extra help on Wednesday after school. You should come.\nJin: I will. Thank you, Mr. Carter.\nMr. Carter: And Jin, thanks for asking. That takes courage.",
+    "texto_pt": "Jin: Professor Carter, posso falar com o senhor por um minuto?\nProf. Carter: Claro, Jin. O que você tem em mente?\nJin: Tirei uma nota baixa na prova de ciências. Estudei por horas, mas acho que estudei as coisas erradas.\nProf. Carter: Hmm. Qual parte foi a mais difícil?\nJin: As perguntas sobre energia. Eu não entendi nada.\nProf. Carter: É um capítulo complicado. Muitos alunos acham difícil. Você fez a lição de casa?\nJin: Só metade. Sinceramente, estava longa demais.\nProf. Carter: Tente fazer um pouco por dia. Além disso, vou dar um reforço na quarta, depois da aula. Você deveria vir.\nJin: Eu vou. Obrigado, professor.\nProf. Carter: E, Jin, obrigado por perguntar. Isso exige coragem.",
+    "palavras_chave": [
+      {
+        "en": "What's on your mind?",
+        "pt": "O que você tem em mente? / O que o preocupa?"
+      },
+      {
+        "en": "grade",
+        "pt": "nota"
+      },
+      {
+        "en": "tricky",
+        "pt": "complicado, difícil"
+      },
+      {
+        "en": "extra help",
+        "pt": "reforço, ajuda extra"
+      },
+      {
+        "en": "courage",
+        "pt": "coragem"
+      }
+    ],
+    "num_palavras": 126
+  },
+  {
+    "id": "trabalho-b1-01",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho com dados e planilhas",
+    "titulo": "The Bottleneck",
+    "texto_en": "Every Monday morning, the sales team at Naomi's company sent her a huge spreadsheet with thousands of rows. Her job was to clean the data and turn it into a report for management. For months, this had taken her most of the day. She had always assumed that was normal.\n\nHowever, after a new coworker asked why the report arrived so late, Naomi began to look at the process more carefully. She discovered that she spent nearly three hours fixing the same mistakes: extra spaces, wrong dates, and names written in different ways. The real bottleneck was not her speed. It was the form the sales team used to enter the information.\n\nNaomi talked to them, and they agreed to change a few settings. If the form checked the dates automatically, she would not need to fix them later. Two weeks later, the report was ready by lunchtime.\n\nNaomi has learned that working harder is not always the answer. Sometimes, if you ask why a problem keeps happening, you can remove it completely.",
+    "texto_pt": "Toda segunda de manhã, a equipe de vendas da empresa de Naomi enviava a ela uma planilha enorme, com milhares de linhas. O trabalho dela era limpar os dados e transformá-los em um relatório para a diretoria. Havia meses que isso consumia a maior parte do dia dela. Ela sempre achou que era normal.\n\nNo entanto, depois que um colega novo perguntou por que o relatório chegava tão tarde, Naomi passou a olhar o processo com mais cuidado. Descobriu que gastava quase três horas corrigindo os mesmos erros: espaços a mais, datas erradas e nomes escritos de maneiras diferentes. O verdadeiro gargalo não era a velocidade dela. Era o formulário que a equipe de vendas usava para digitar as informações.\n\nNaomi conversou com eles, e eles concordaram em mudar algumas configurações. Se o formulário conferisse as datas automaticamente, ela não precisaria corrigi-las depois. Duas semanas depois, o relatório ficava pronto na hora do almoço.\n\nNaomi aprendeu que trabalhar mais duro nem sempre é a resposta. Às vezes, se você perguntar por que um problema continua acontecendo, é possível eliminá-lo por completo.",
+    "palavras_chave": [
+      {
+        "en": "spreadsheet",
+        "pt": "planilha"
+      },
+      {
+        "en": "management",
+        "pt": "diretoria, gerência"
+      },
+      {
+        "en": "assume",
+        "pt": "supor, achar que"
+      },
+      {
+        "en": "bottleneck",
+        "pt": "gargalo"
+      },
+      {
+        "en": "settings",
+        "pt": "configurações"
+      },
+      {
+        "en": "remove",
+        "pt": "eliminar, remover"
+      }
+    ],
+    "num_palavras": 173
+  },
+  {
+    "id": "trabalho-b1-02",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "um ano de home office",
+    "titulo": "A Year at Home",
+    "texto_en": "I have worked from home for exactly one year now, and my opinion has changed more than once. At first, I loved it. I saved two hours of travel every day, and I could eat real food instead of a sandwich at my desk.\n\nHowever, after a few months, I began to feel strange. Some days I did not speak to anyone except the delivery driver. Because of that, I started to plan small things: a morning walk, a call with a friend at lunch, and one day each week at a café. I also learned to stop working at six. Before, I kept answering messages until bedtime, because my laptop was always there. Now I close it and put it in a drawer.\n\nAlthough my job is still the same, my days feel more balanced. If I had to choose today, I would not go back to an office full time. But I would visit once or twice a week, just to see my coworkers' faces and hear the usual jokes.",
+    "texto_pt": "Faz exatamente um ano que trabalho de casa, e minha opinião mudou mais de uma vez. No começo, adorei. Eu economizava duas horas de deslocamento por dia e podia comer comida de verdade em vez de um sanduíche na mesa de trabalho.\n\nPorém, depois de alguns meses, comecei a me sentir estranho. Em alguns dias, eu não falava com ninguém além do entregador. Por causa disso, passei a planejar pequenas coisas: uma caminhada de manhã, uma ligação com um amigo na hora do almoço e um dia por semana em um café. Também aprendi a parar de trabalhar às seis. Antes, eu continuava respondendo mensagens até a hora de dormir, porque o notebook estava sempre ali. Agora eu o fecho e o guardo em uma gaveta.\n\nEmbora meu trabalho continue o mesmo, meus dias parecem mais equilibrados. Se eu tivesse que escolher hoje, não voltaria a trabalhar em um escritório em tempo integral. Mas iria uma ou duas vezes por semana, só para ver o rosto dos meus colegas e ouvir as piadas de sempre.",
+    "palavras_chave": [
+      {
+        "en": "at first",
+        "pt": "no começo"
+      },
+      {
+        "en": "because of that",
+        "pt": "por causa disso"
+      },
+      {
+        "en": "bedtime",
+        "pt": "hora de dormir"
+      },
+      {
+        "en": "balanced",
+        "pt": "equilibrado(a)"
+      },
+      {
+        "en": "full time",
+        "pt": "em tempo integral"
+      },
+      {
+        "en": "go back",
+        "pt": "voltar"
+      }
+    ],
+    "num_palavras": 172
+  },
+  {
+    "id": "trabalho-b1-03",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "decidir se aceita o cargo de gerente",
+    "titulo": "The Offer",
+    "texto_en": "When Gabriela's boss offered her the job of department manager, she did not say yes right away. It was a big step, and the salary was much higher. Still, she asked for a weekend to think.\n\nShe had worked in the same department for six years, and she loved the work she did every day: solving problems with customers and helping new employees learn. As a manager, she would spend most of her time in meetings and reading reports. Her husband told her that she was afraid of failing. \"That's partly true,\" she admitted, \"but it's not the only reason.\"\n\nOn Sunday evening, she wrote down the good and bad sides. If she accepted, she would earn more money and have more influence. If she refused, she might not get another chance for years. In the end, she called her boss and said yes, but with one condition: she wanted to keep helping customers two afternoons a week. To her surprise, he agreed immediately.\n\nGabriela has been a manager for three months now, and although it is hard, she does not regret it.",
+    "texto_pt": "Quando o chefe de Gabriela lhe ofereceu o cargo de gerente do departamento, ela não disse sim na hora. Era um grande passo, e o salário era bem mais alto. Mesmo assim, ela pediu um fim de semana para pensar.\n\nEla trabalhava no mesmo departamento havia seis anos e adorava o que fazia todo dia: resolver problemas com clientes e ajudar funcionários novos a aprender. Como gerente, passaria a maior parte do tempo em reuniões e lendo relatórios. O marido disse que ela estava com medo de fracassar. — Em parte é verdade — admitiu ela —, mas não é o único motivo.\n\nNo domingo à noite, ela anotou os lados bons e os ruins. Se aceitasse, ganharia mais dinheiro e teria mais influência. Se recusasse, talvez não tivesse outra chance por anos. No fim, ligou para o chefe e disse sim, mas com uma condição: queria continuar atendendo clientes duas tardes por semana. Para a surpresa dela, ele concordou na hora.\n\nGabriela é gerente há três meses e, embora seja difícil, não se arrepende.",
+    "palavras_chave": [
+      {
+        "en": "department",
+        "pt": "departamento, setor"
+      },
+      {
+        "en": "right away",
+        "pt": "na hora, imediatamente"
+      },
+      {
+        "en": "admit",
+        "pt": "admitir"
+      },
+      {
+        "en": "condition",
+        "pt": "condição"
+      },
+      {
+        "en": "to her surprise",
+        "pt": "para a surpresa dela"
+      },
+      {
+        "en": "regret",
+        "pt": "arrepender-se"
+      }
+    ],
+    "num_palavras": 183
+  },
+  {
+    "id": "trabalho-b1-04",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "conflito com um colega",
+    "titulo": "A Tough Talk",
+    "texto_en": "Marcus: Do you have a few minutes, Tanya? I'd like to talk about the project.\nTanya: Sure. Is something wrong?\nMarcus: Well, I've been feeling frustrated lately. Twice this month, you changed the design without telling me, and I had already finished my part.\nTanya: Oh. I didn't realize that was a problem. I thought it was faster to just fix it myself.\nMarcus: I understand that, but because of it, I lose a lot of time. If you had told me, I could have changed my work earlier.\nTanya: You're right. I've been very busy, and I forgot to send messages. I'm sorry.\nMarcus: Thanks. It would also help if we had a short call every morning.\nTanya: That's a good idea. Even ten minutes would be enough.\nMarcus: Great. Honestly, I was afraid you would be angry.\nTanya: Not at all. I'd rather hear it from you than keep making the same mistake. Let's start tomorrow at nine.",
+    "texto_pt": "Marcus: Você tem alguns minutos, Tanya? Eu queria conversar sobre o projeto.\nTanya: Claro. Aconteceu alguma coisa?\nMarcus: Bem, eu tenho andado frustrado ultimamente. Duas vezes neste mês, você mudou o design sem me avisar, e eu já tinha terminado a minha parte.\nTanya: Ah. Eu não percebi que isso era um problema. Achei que era mais rápido eu mesma corrigir.\nMarcus: Entendo, mas por causa disso eu perco muito tempo. Se você tivesse me avisado, eu poderia ter mudado meu trabalho antes.\nTanya: Você tem razão. Tenho andado muito ocupada e esqueci de mandar mensagens. Desculpe.\nMarcus: Obrigado. Também ajudaria se a gente fizesse uma ligação rápida toda manhã.\nTanya: Boa ideia. Até dez minutos já bastariam.\nMarcus: Ótimo. Sinceramente, eu tinha medo de que você ficasse brava.\nTanya: De jeito nenhum. Prefiro ouvir isso de você a continuar cometendo o mesmo erro. Vamos começar amanhã às nove.",
+    "palavras_chave": [
+      {
+        "en": "frustrated",
+        "pt": "frustrado(a)"
+      },
+      {
+        "en": "lately",
+        "pt": "ultimamente"
+      },
+      {
+        "en": "realize",
+        "pt": "perceber, se dar conta"
+      },
+      {
+        "en": "because of",
+        "pt": "por causa de"
+      },
+      {
+        "en": "I'd rather",
+        "pt": "eu preferiria"
+      },
+      {
+        "en": "Not at all",
+        "pt": "de jeito nenhum"
+      }
+    ],
+    "num_palavras": 160
+  },
+  {
+    "id": "trabalho-b1-05",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho voluntário com jovens",
+    "titulo": "Tuesday Afternoons",
+    "texto_en": "For the past two years, I have volunteered at a youth center near my apartment. Every Tuesday afternoon, I help teenagers with their homework. I'm not a teacher, and at the beginning I was afraid I would not know the answers. However, I quickly learned that the job is less about answers and more about patience.\n\nThere is one boy, Andre, who always says that math is stupid. Last month he failed a test, and he refused to talk to anyone. I did not tell him it was not a big deal. Instead, I asked him to show me how he had solved one problem. While he was explaining it, he found his own mistake. His face changed completely. Since then, he has asked for my help every week, and last Tuesday he passed a quiz.\n\nOf course, not every afternoon goes well. Some days the kids are tired, and some days I am too. Even so, I walk home feeling that my time was well spent. If you have a few free hours a week, I recommend trying it.",
+    "texto_pt": "Nos últimos dois anos, tenho sido voluntário em um centro de juventude perto do meu apartamento. Toda terça à tarde, ajudo adolescentes com a lição de casa. Não sou professor e, no começo, tinha medo de não saber as respostas. No entanto, logo aprendi que o trabalho tem menos a ver com respostas e mais com paciência.\n\nHá um garoto, o Andre, que sempre diz que matemática é idiota. No mês passado ele foi mal em uma prova e se recusou a falar com qualquer pessoa. Eu não disse que não era nada demais. Em vez disso, pedi que me mostrasse como tinha resolvido um dos problemas. Enquanto explicava, ele encontrou o próprio erro. O rosto dele mudou por completo. Desde então, ele pede minha ajuda toda semana e, na terça passada, passou em um teste.\n\nClaro que nem toda tarde é boa. Em alguns dias os jovens estão cansados, e em alguns dias eu também estou. Mesmo assim, volto para casa sentindo que meu tempo foi bem aproveitado. Se você tem algumas horas livres por semana, recomendo experimentar.",
+    "palavras_chave": [
+      {
+        "en": "volunteer",
+        "pt": "ser voluntário(a)"
+      },
+      {
+        "en": "youth center",
+        "pt": "centro de juventude"
+      },
+      {
+        "en": "patience",
+        "pt": "paciência"
+      },
+      {
+        "en": "fail a test",
+        "pt": "ser reprovado(a) em uma prova"
+      },
+      {
+        "en": "not a big deal",
+        "pt": "nada demais"
+      },
+      {
+        "en": "well spent",
+        "pt": "bem aproveitado"
+      }
+    ],
+    "num_palavras": 180
+  },
+  {
+    "id": "trabalho-b1-06",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "prazo de um trabalho na faculdade",
+    "titulo": "Three Pages to Go",
+    "texto_en": "At eleven o'clock on Thursday night, Hye-jin was still sitting in the university library with a cup of cold tea. Her essay on city planning was due at nine the next morning, and she had written only seven of the ten pages. She had known about the deadline for a month, but she kept telling herself that she worked better under pressure. Now she was not so sure.\n\nHer eyes hurt, and every sentence she wrote seemed worse than the one before. At midnight, the librarian told her the building was closing. Hye-jin packed her bag, went home, and kept writing at her kitchen table. Around three, she finally typed the last line.\n\nShe slept for only three hours, yet she handed in the essay on time. A week later, she got a decent grade, though her professor wrote: \"Good ideas, but the ending feels rushed.\" Hye-jin laughed when she read it. She had promised herself never to wait again, and this time she wanted to keep the promise.",
+    "texto_pt": "Às onze da noite de quinta-feira, Hye-jin ainda estava sentada na biblioteca da universidade com uma xícara de chá frio. O trabalho dela sobre planejamento urbano vencia às nove da manhã seguinte, e ela tinha escrito só sete das dez páginas. Ela sabia do prazo havia um mês, mas ficava dizendo a si mesma que rendia mais sob pressão. Agora, já não tinha tanta certeza.\n\nOs olhos dela doíam, e cada frase que escrevia parecia pior que a anterior. À meia-noite, a bibliotecária avisou que o prédio ia fechar. Hye-jin arrumou a bolsa, foi para casa e continuou escrevendo na mesa da cozinha. Por volta das três, finalmente digitou a última linha.\n\nDormiu apenas três horas, mas entregou o trabalho no prazo. Uma semana depois, tirou uma nota razoável, embora o professor tenha escrito: \"Boas ideias, mas o final parece apressado.\" Hye-jin riu ao ler. Ela tinha prometido a si mesma nunca mais deixar para a última hora, e dessa vez queria cumprir a promessa.",
+    "palavras_chave": [
+      {
+        "en": "essay",
+        "pt": "trabalho escrito, redação"
+      },
+      {
+        "en": "deadline",
+        "pt": "prazo final"
+      },
+      {
+        "en": "under pressure",
+        "pt": "sob pressão"
+      },
+      {
+        "en": "hand in",
+        "pt": "entregar"
+      },
+      {
+        "en": "decent",
+        "pt": "razoável, decente"
+      },
+      {
+        "en": "rushed",
+        "pt": "apressado(a)"
+      }
+    ],
+    "num_palavras": 169
+  },
+  {
+    "id": "trabalho-b1-07",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "curso de idiomas no exterior",
+    "titulo": "Learning Spanish Away from Home",
+    "texto_en": "Last year I spent three months in a small town in Spain to improve my Spanish. I had studied the language for years at home, so I thought it would be easy. It was not. People spoke so fast that I could not catch half of the words, and the first week I was too embarrassed to say anything in the market.\n\nMy host mother, Pilar, noticed this and gave me a challenge: every evening at dinner, I had to tell her one story about my day, using only Spanish. Some stories were terrible. Once I said I was \"embarazada\" when I wanted to say I was embarrassed. Pilar laughed so hard that she cried, but she corrected me kindly. If she had been strict, I would probably have stopped talking.\n\nAfter two months, I started to understand TV shows and even dream in Spanish. Although I still make mistakes, I no longer worry about them. I have learned that people like it when you try.",
+    "texto_pt": "No ano passado passei três meses em uma cidade pequena na Espanha para melhorar meu espanhol. Eu tinha estudado o idioma por anos em casa, então achei que seria fácil. Não foi. As pessoas falavam tão rápido que eu não pegava nem metade das palavras e, na primeira semana, tive vergonha demais para dizer qualquer coisa no mercado.\n\nMinha anfitriã, Pilar, percebeu isso e me deu um desafio: toda noite, no jantar, eu tinha que contar uma história sobre o meu dia usando só o espanhol. Algumas histórias foram terríveis. Uma vez eu disse que estava \"embarazada\" quando queria dizer que estava envergonhado. Pilar riu tanto que chorou, mas me corrigiu com carinho. Se ela tivesse sido rígida, eu provavelmente teria parado de falar.\n\nDepois de dois meses, comecei a entender programas de TV e até a sonhar em espanhol. Embora eu ainda cometa erros, não me preocupo mais com eles. Aprendi que as pessoas gostam quando a gente tenta.",
+    "palavras_chave": [
+      {
+        "en": "improve",
+        "pt": "melhorar"
+      },
+      {
+        "en": "catch",
+        "pt": "entender, pegar (palavras)"
+      },
+      {
+        "en": "embarrassed",
+        "pt": "envergonhado(a)"
+      },
+      {
+        "en": "host mother",
+        "pt": "anfitriã (família que hospeda)"
+      },
+      {
+        "en": "challenge",
+        "pt": "desafio"
+      },
+      {
+        "en": "strict",
+        "pt": "rígido(a)"
+      }
+    ],
+    "num_palavras": 166
+  },
+  {
+    "id": "trabalho-b1-08",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "convite para falar em público",
+    "titulo": "An Invitation to Speak",
+    "texto_en": "Subject: Re: Speaking at our spring meeting\n\nDear Ms. Lindqvist,\n\nThank you for your kind invitation. I am honored that you thought of me. I have never spoken in front of more than thirty people, so I have to admit that the idea of a room with two hundred is a little scary. However, I believe that it would be a great chance to share what I have learned about teaching adults to read.\n\nI would be glad to give a twenty-minute talk, if that is enough time. Could you tell me whether there will be a projector and a microphone? Also, would it be possible to have a short rehearsal in the room the day before? I think I will feel more relaxed if I have already stood on the stage once.\n\nSince I have to arrange my trip, I would like to know the exact dates as soon as possible. If you send me the schedule this week, I can book my train tickets before the prices go up.\n\nThank you again, and I look forward to hearing from you.\n\nBest regards,\nSamuel Adeyemi",
+    "texto_pt": "Assunto: Re: Palestra em nosso encontro de primavera\n\nCara Sra. Lindqvist,\n\nAgradeço o gentil convite. Sinto-me honrado por ter pensado em mim. Nunca falei para mais de trinta pessoas, então preciso admitir que a ideia de uma sala com duzentas é um pouco assustadora. No entanto, acredito que seria uma ótima oportunidade de compartilhar o que aprendi sobre ensinar adultos a ler.\n\nTerei prazer em dar uma palestra de vinte minutos, se for tempo suficiente. A senhora poderia me dizer se haverá projetor e microfone? Além disso, seria possível fazer um ensaio rápido na sala no dia anterior? Acho que ficarei mais tranquilo se já tiver estado no palco uma vez.\n\nComo preciso organizar a viagem, gostaria de saber as datas exatas o quanto antes. Se a senhora me enviar a programação esta semana, posso comprar as passagens de trem antes de os preços subirem.\n\nAgradeço novamente e aguardo o seu retorno.\n\nAtenciosamente,\nSamuel Adeyemi",
+    "palavras_chave": [
+      {
+        "en": "honored",
+        "pt": "honrado(a)"
+      },
+      {
+        "en": "talk",
+        "pt": "palestra, apresentação"
+      },
+      {
+        "en": "rehearsal",
+        "pt": "ensaio"
+      },
+      {
+        "en": "stage",
+        "pt": "palco"
+      },
+      {
+        "en": "arrange",
+        "pt": "organizar, providenciar"
+      },
+      {
+        "en": "look forward to",
+        "pt": "aguardar com expectativa"
+      }
+    ],
+    "num_palavras": 186
+  },
+  {
+    "id": "trabalho-b1-09",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "trabalho em cozinha de restaurante",
+    "titulo": "The Rush",
+    "texto_en": "By seven o'clock, the kitchen was a storm of noise. Oscar stood at the grill, and tickets kept coming in faster than he could read them. It was his third week as a line cook, and he was still learning to keep calm.\n\n\"Two steaks, medium, one fish, no butter!\" the chef shouted.\n\nOscar nodded, but his mind went blank for a second. He had forgotten how many minutes the fish needed. Instead of guessing, he asked the cook next to him, even though he felt embarrassed.\n\n\"Six minutes,\" she said without looking up. \"And turn it only once.\"\n\nHe followed her advice, and the fish came out perfect. Later, when the rush finally ended, the chef called him over. Oscar expected a complaint. Instead, the chef said, \"You asked a question when you weren't sure. That's what I want. A wrong guess ruins a dish, but a question costs nothing.\"\n\nOscar's shoulders relaxed for the first time that night. His feet hurt, but he felt that he belonged there.",
+    "texto_pt": "Às sete horas, a cozinha era uma tempestade de barulho. Oscar estava na grelha, e as comandas chegavam mais rápido do que ele conseguia ler. Era a terceira semana dele como cozinheiro de linha, e ele ainda estava aprendendo a manter a calma.\n\n— Dois bifes ao ponto, um peixe, sem manteiga! — gritou o chef.\n\nOscar assentiu, mas sua mente deu um branco por um segundo. Ele tinha esquecido quantos minutos o peixe precisava. Em vez de chutar, perguntou à cozinheira ao lado, mesmo se sentindo envergonhado.\n\n— Seis minutos — disse ela, sem levantar os olhos. — E vire só uma vez.\n\nEle seguiu o conselho, e o peixe saiu perfeito. Mais tarde, quando o corre-corre finalmente acabou, o chef o chamou. Oscar esperava uma bronca. Em vez disso, o chef disse: — Você perguntou quando não tinha certeza. É isso que eu quero. Um palpite errado estraga um prato, mas uma pergunta não custa nada.\n\nOs ombros de Oscar relaxaram pela primeira vez naquela noite. Os pés doíam, mas ele sentiu que fazia parte dali.",
+    "palavras_chave": [
+      {
+        "en": "grill",
+        "pt": "grelha, chapa"
+      },
+      {
+        "en": "line cook",
+        "pt": "cozinheiro(a) de linha"
+      },
+      {
+        "en": "rush",
+        "pt": "corre-corre, horário de pico"
+      },
+      {
+        "en": "mind went blank",
+        "pt": "deu um branco"
+      },
+      {
+        "en": "complaint",
+        "pt": "reclamação, bronca"
+      },
+      {
+        "en": "belong",
+        "pt": "fazer parte, pertencer"
+      }
+    ],
+    "num_palavras": 170
+  },
+  {
+    "id": "trabalho-b1-10",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "pedido de carta de recomendação",
+    "titulo": "A Request for a Letter",
+    "texto_en": "Subject: Request for a recommendation letter\n\nDear Professor Hartmann,\n\nI hope you are well. I am writing to ask a favor. I am applying for an exchange program in Canada, and the application requires a letter from a teacher who knows my work. Because I took two of your classes and wrote my final project under your guidance, I thought you would be the best person to ask.\n\nI understand that you are very busy at the end of the semester, so I do not want to cause any trouble. If you agree, I can send you my resume, my essay for the program, and a short list of the projects we worked on together. That way, you would not have to look for the details yourself. The deadline is at the end of March, but I would be happy to receive the letter earlier, if possible.\n\nIf you cannot write it, I will completely understand. In that case, I would be grateful if you could suggest another teacher.\n\nThank you for your time and for everything I have learned in your classes.\n\nSincerely,\nBeatriz Moreira",
+    "texto_pt": "Assunto: Pedido de carta de recomendação\n\nPrezado Professor Hartmann,\n\nEspero que o senhor esteja bem. Escrevo para pedir um favor. Estou me candidatando a um programa de intercâmbio no Canadá, e a inscrição exige uma carta de um professor que conheça o meu trabalho. Como fiz duas disciplinas com o senhor e escrevi meu projeto final sob a sua orientação, pensei que o senhor seria a melhor pessoa a quem pedir.\n\nEntendo que o senhor está muito ocupado no fim do semestre, então não quero causar nenhum transtorno. Se o senhor aceitar, posso enviar meu currículo, minha redação para o programa e uma pequena lista dos projetos que fizemos juntos. Assim, o senhor não precisaria procurar os detalhes sozinho. O prazo é no fim de março, mas ficaria feliz em receber a carta antes, se possível.\n\nSe o senhor não puder escrevê-la, entenderei perfeitamente. Nesse caso, ficaria grata se pudesse indicar outro professor.\n\nObrigada pelo seu tempo e por tudo o que aprendi em suas aulas.\n\nAtenciosamente,\nBeatriz Moreira",
+    "palavras_chave": [
+      {
+        "en": "recommendation letter",
+        "pt": "carta de recomendação"
+      },
+      {
+        "en": "exchange program",
+        "pt": "programa de intercâmbio"
+      },
+      {
+        "en": "application",
+        "pt": "inscrição, candidatura"
+      },
+      {
+        "en": "guidance",
+        "pt": "orientação"
+      },
+      {
+        "en": "semester",
+        "pt": "semestre"
+      },
+      {
+        "en": "grateful",
+        "pt": "agradecido(a)"
+      }
+    ],
+    "num_palavras": 186
+  },
+  {
+    "id": "trabalho-b1-11",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "despedida de um colega que se aposenta",
+    "titulo": "Thank You, Walter",
+    "texto_en": "Hi everyone,\n\nAs most of you know, this Friday is Walter's last day at the office. After thirty-one years, he is finally retiring, and we want to give him a proper goodbye. There will be a small lunch in the conference room at noon. Please bring a dish or a drink if you can, and sign the card on the table near the kitchen.\n\nI have worked with Walter for nine years, and I can honestly say that I would not be where I am without him. When I joined the team, I made a huge mistake in my first week and deleted an important file. Instead of getting angry, he stayed with me until late that evening, and together we recovered most of it. He never told anyone, and he never mentioned it again. That is the kind of person he is.\n\nAlthough we will miss him, I think he deserves a rest. He has told me that he wants to build a boat in his garage, so if you see him in a few years sailing on the lake, don't be surprised.\n\nPlease come if you can. It will be a nice afternoon.\n\nDolores",
+    "texto_pt": "Olá, pessoal,\n\nComo a maioria de vocês sabe, esta sexta-feira é o último dia do Walter no escritório. Depois de trinta e um anos, ele finalmente vai se aposentar, e queremos fazer uma despedida à altura. Haverá um almoço simples na sala de reuniões ao meio-dia. Por favor, tragam um prato ou uma bebida, se puderem, e assinem o cartão que está na mesa perto da cozinha.\n\nTrabalho com o Walter há nove anos e posso dizer com sinceridade que eu não estaria onde estou sem ele. Quando entrei na equipe, cometi um erro enorme na primeira semana e apaguei um arquivo importante. Em vez de ficar bravo, ele ficou comigo até tarde naquela noite, e juntos recuperamos quase tudo. Ele nunca contou a ninguém e nunca mais tocou no assunto. Ele é esse tipo de pessoa.\n\nEmbora vá fazer falta, acho que ele merece descansar. Ele me contou que quer construir um barco na garagem, então, se vocês o virem daqui a alguns anos navegando no lago, não se surpreendam.\n\nVenham, se puderem. Vai ser uma tarde agradável.\n\nDolores",
+    "palavras_chave": [
+      {
+        "en": "retire",
+        "pt": "aposentar-se"
+      },
+      {
+        "en": "proper goodbye",
+        "pt": "despedida à altura"
+      },
+      {
+        "en": "conference room",
+        "pt": "sala de reuniões"
+      },
+      {
+        "en": "delete",
+        "pt": "apagar, excluir"
+      },
+      {
+        "en": "recover",
+        "pt": "recuperar"
+      },
+      {
+        "en": "deserve",
+        "pt": "merecer"
+      }
+    ],
+    "num_palavras": 196
+  },
+  {
+    "id": "trabalho-b1-12",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "refazer um exame de certificação",
+    "titulo": "Second Try",
+    "texto_en": "Lena had failed the nursing license exam by only three points, and for a week she did not want to talk about it. Everyone kept telling her that it was not the end of the world, but that did not help. Eventually, her older brother, who is an electrician, shared something that changed her view.\n\n\"When I failed my first test, I thought I was stupid,\" he said. \"Then I looked at my answers. I had not missed a lot of different things. I had missed the same type of question again and again.\"\n\nLena decided to try the same approach. She asked for her score report and discovered that most of her mistakes were in the section about medicine doses. She spent the next two months practicing only that part, using flashcards on her phone during her lunch breaks. She also joined a study group, because explaining a topic to someone else helped her remember it.\n\nWhen she took the exam again in the spring, she felt calmer. Two weeks later, the result arrived by email. She read it three times before she believed it. She had passed.",
+    "texto_pt": "Lena tinha sido reprovada no exame de licença de enfermagem por apenas três pontos e, durante uma semana, não quis falar sobre isso. Todo mundo dizia que não era o fim do mundo, mas isso não ajudava. Por fim, o irmão mais velho dela, que é eletricista, contou uma coisa que mudou o jeito como ela via a situação.\n\n— Quando fui reprovado na minha primeira prova, achei que eu era burro — disse ele. — Aí olhei as minhas respostas. Eu não tinha errado um monte de coisas diferentes. Tinha errado o mesmo tipo de pergunta várias vezes.\n\nLena decidiu tentar a mesma abordagem. Pediu o relatório da nota e descobriu que a maior parte dos erros dela estava na seção sobre doses de medicamentos. Passou os dois meses seguintes praticando só essa parte, com cartões de estudo no celular durante o intervalo do almoço. Também entrou em um grupo de estudo, porque explicar um assunto a outra pessoa a ajudava a lembrar.\n\nQuando refez o exame, na primavera, ela se sentiu mais calma. Duas semanas depois, o resultado chegou por e-mail. Ela leu três vezes antes de acreditar. Tinha passado.",
+    "palavras_chave": [
+      {
+        "en": "fail",
+        "pt": "ser reprovado(a)"
+      },
+      {
+        "en": "not the end of the world",
+        "pt": "não é o fim do mundo"
+      },
+      {
+        "en": "approach",
+        "pt": "abordagem, método"
+      },
+      {
+        "en": "score report",
+        "pt": "relatório da nota"
+      },
+      {
+        "en": "flashcards",
+        "pt": "cartões de estudo"
+      },
+      {
+        "en": "pass",
+        "pt": "passar (em um exame)"
+      }
+    ],
+    "num_palavras": 189
+  },
+  {
+    "id": "trabalho-b1-13",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "voltar a estudar depois dos quarenta",
+    "titulo": "The Oldest Student",
+    "texto_en": "At forty-two, I went back to school to study graphic design. Until then I had worked in a warehouse for almost twenty years. I was good at it, but my back was getting worse, and I knew I could not do it forever.\n\nOn my first day, I realized that I was older than some of my teachers. I felt completely out of place, and I almost went home. However, a young woman named Ayesha sat next to me and asked if I knew how to use the software. I did not, and neither did she, so we learned together. That moment helped me a lot.\n\nOf course, there have been difficult times. I forget things faster than the others, and I often study until midnight. On the other hand, I am more serious than I was at twenty, and I do not waste my time.\n\nIf you are thinking about studying again, my advice is simple: do not compare yourself with anyone. You are not late. You are just starting from a different place.",
+    "texto_pt": "Aos quarenta e dois anos, voltei a estudar para fazer design gráfico. Até então, eu tinha trabalhado em um depósito por quase vinte anos. Eu era bom no que fazia, mas minhas costas estavam piorando, e eu sabia que não poderia continuar para sempre.\n\nNo primeiro dia, percebi que eu era mais velho do que alguns dos meus professores. Senti-me completamente deslocado e quase fui para casa. Porém, uma jovem chamada Ayesha sentou ao meu lado e perguntou se eu sabia usar o programa. Eu não sabia, e ela também não, então aprendemos juntos. Esse momento me ajudou muito.\n\nÉ claro que houve momentos difíceis. Esqueço as coisas mais rápido que os outros e muitas vezes estudo até a meia-noite. Por outro lado, sou mais sério do que era aos vinte e não perco tempo.\n\nSe você está pensando em voltar a estudar, meu conselho é simples: não se compare com ninguém. Você não está atrasado. Está apenas começando de um lugar diferente.",
+    "palavras_chave": [
+      {
+        "en": "warehouse",
+        "pt": "depósito, armazém"
+      },
+      {
+        "en": "out of place",
+        "pt": "deslocado(a)"
+      },
+      {
+        "en": "neither did she",
+        "pt": "ela também não"
+      },
+      {
+        "en": "on the other hand",
+        "pt": "por outro lado"
+      },
+      {
+        "en": "waste",
+        "pt": "desperdiçar"
+      },
+      {
+        "en": "compare",
+        "pt": "comparar"
+      }
+    ],
+    "num_palavras": 175
+  },
+  {
+    "id": "trabalho-b1-14",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "chamada de vídeo entre fusos horários",
+    "titulo": "Across the Ocean",
+    "texto_en": "Greta: Good morning, Kofi. Or should I say good evening?\nKofi: Both, I think! It's nine at night here, so I'm a little tired. Thanks for staying on the call.\nGreta: No problem. It's only eight in the morning for me, and I haven't had my coffee yet. Can you share your screen?\nKofi: Sure. Can you see the schedule now?\nGreta: Yes, but the text is small. Could you make it bigger?\nKofi: Of course. Is this better?\nGreta: Much better. So, the main problem is that the testing team won't be finished before Friday.\nKofi: Right. If they finish on Friday, we will have only one day to fix the bugs.\nGreta: That's not enough. Maybe we could move the launch to the following Wednesday.\nKofi: I think that's safer, although the client may not like it. I can send them an explanation tonight, before I go to sleep.\nGreta: Please do. And try to rest. You've been working very long hours.\nKofi: I will. Thanks, Greta. Talk to you tomorrow.",
+    "texto_pt": "Greta: Bom dia, Kofi. Ou devo dizer boa noite?\nKofi: Os dois, acho! Aqui são nove da noite, então estou um pouco cansado. Obrigado por ficar na chamada.\nGreta: Sem problema. Para mim são só oito da manhã, e ainda não tomei meu café. Você pode compartilhar a tela?\nKofi: Claro. Você está vendo o cronograma agora?\nGreta: Estou, mas o texto está pequeno. Você poderia aumentar?\nKofi: Claro. Assim está melhor?\nGreta: Bem melhor. Então, o principal problema é que a equipe de testes não vai terminar antes de sexta.\nKofi: Isso. Se eles terminarem na sexta, teremos só um dia para corrigir os bugs.\nGreta: Não é suficiente. Talvez a gente possa adiar o lançamento para a quarta-feira seguinte.\nKofi: Acho mais seguro, embora o cliente possa não gostar. Posso enviar uma explicação para ele hoje à noite, antes de dormir.\nGreta: Por favor, faça isso. E tente descansar. Você tem trabalhado muitas horas.\nKofi: Vou descansar. Obrigado, Greta. Falamos amanhã.",
+    "palavras_chave": [
+      {
+        "en": "share your screen",
+        "pt": "compartilhar a tela"
+      },
+      {
+        "en": "testing team",
+        "pt": "equipe de testes"
+      },
+      {
+        "en": "bugs",
+        "pt": "bugs, erros de programa"
+      },
+      {
+        "en": "launch",
+        "pt": "lançamento"
+      },
+      {
+        "en": "client",
+        "pt": "cliente"
+      },
+      {
+        "en": "long hours",
+        "pt": "muitas horas de trabalho"
+      }
+    ],
+    "num_palavras": 173
+  },
+  {
+    "id": "trabalho-b1-15",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "pedir horário flexível",
+    "titulo": "A Request to Change My Hours",
+    "texto_en": "Subject: Request to change my working hours\n\nHi Mr. Davis,\n\nI would like to ask about the possibility of changing my schedule. Since my daughter started school in September, I have had trouble arriving at the office at eight. Her school opens at 8:15, and the bus ride to work takes forty minutes. As a result, I have been late several times this month, and I feel bad about it.\n\nMy suggestion is to start at nine and finish at six instead. I would still work the same number of hours, and I could stay later on days with important meetings. I have also noticed that most of our client calls happen in the afternoon, so my new schedule would not affect them. If you agree, I would be happy to try it for one month and then talk about how it is going.\n\nI understand that it might not be possible for everyone, and I appreciate that you listen to your team. Whatever you decide, I will continue to do my best.\n\nThank you for considering it.\n\nBest,\nManuel Ortiz",
+    "texto_pt": "Assunto: Pedido de mudança no meu horário de trabalho\n\nOlá, Sr. Davis,\n\nGostaria de perguntar sobre a possibilidade de mudar meu horário. Desde que minha filha começou a escola, em setembro, tenho tido dificuldade para chegar ao escritório às oito. A escola dela abre às 8h15, e o trajeto de ônibus até o trabalho leva quarenta minutos. Por isso, cheguei atrasado várias vezes neste mês e me sinto mal com isso.\n\nMinha sugestão é começar às nove e sair às seis. Eu continuaria trabalhando o mesmo número de horas e poderia ficar até mais tarde nos dias de reuniões importantes. Também reparei que a maioria das nossas ligações com clientes acontece à tarde, então o novo horário não as afetaria. Se o senhor concordar, teria prazer em testar por um mês e depois conversarmos sobre como está indo.\n\nEntendo que talvez não seja possível para todos, e agradeço por o senhor ouvir a equipe. Seja qual for a sua decisão, continuarei fazendo o meu melhor.\n\nObrigado por considerar.\n\nAtenciosamente,\nManuel Ortiz",
+    "palavras_chave": [
+      {
+        "en": "schedule",
+        "pt": "horário, cronograma"
+      },
+      {
+        "en": "as a result",
+        "pt": "por isso, como resultado"
+      },
+      {
+        "en": "suggestion",
+        "pt": "sugestão"
+      },
+      {
+        "en": "affect",
+        "pt": "afetar"
+      },
+      {
+        "en": "appreciate",
+        "pt": "agradecer, valorizar"
+      },
+      {
+        "en": "whatever you decide",
+        "pt": "seja qual for a sua decisão"
+      }
+    ],
+    "num_palavras": 181
+  },
+  {
+    "id": "trabalho-b1-16",
+    "nivel": "B1",
+    "tema": "trabalho e estudo",
+    "situacao": "primeiro estágio",
+    "titulo": "My Internship",
+    "texto_en": "Last summer I did my first internship at a small architecture office. Honestly, I expected to make coffee and copy papers all day. Although I did some of that, I was surprised by how much I learned.\n\nDuring the first week, my supervisor, Yolanda, gave me a simple job: measuring a building and drawing it on the computer. I made so many mistakes that she asked me to start again twice. I was embarrassed, but she said, \"Nobody gets it right the first time. If you don't make mistakes now, when will you?\" After that, I stopped being afraid of her comments.\n\nBy August, I was working on a small part of a real project, a bench for a public park. When I walked past the finished bench in September, I felt proud.\n\nThe internship was not paid very well, and sometimes the days were long. Nevertheless, I think it was worth it. It showed me what the job really looks like, and it made me sure that I chose the right career.",
+    "texto_pt": "No verão passado fiz meu primeiro estágio em um pequeno escritório de arquitetura. Sinceramente, eu esperava fazer café e tirar cópias o dia todo. Embora tenha feito um pouco disso, fiquei surpreso com o quanto aprendi.\n\nNa primeira semana, minha supervisora, Yolanda, me deu uma tarefa simples: medir um prédio e desenhá-lo no computador. Cometi tantos erros que ela me pediu para recomeçar duas vezes. Fiquei envergonhado, mas ela disse: \"Ninguém acerta de primeira. Se você não errar agora, quando vai errar?\" Depois disso, parei de ter medo dos comentários dela.\n\nEm agosto, eu já trabalhava em uma pequena parte de um projeto de verdade, um banco para uma praça pública. Quando passei pelo banco pronto, em setembro, me senti orgulhoso.\n\nO estágio não pagava muito bem, e às vezes os dias eram longos. Mesmo assim, acho que valeu a pena. Ele me mostrou como o trabalho realmente é e me deu certeza de que escolhi a carreira certa.",
+    "palavras_chave": [
+      {
+        "en": "internship",
+        "pt": "estágio"
+      },
+      {
+        "en": "supervisor",
+        "pt": "supervisora, supervisor"
+      },
+      {
+        "en": "measure",
+        "pt": "medir"
+      },
+      {
+        "en": "embarrassed",
+        "pt": "envergonhado(a)"
+      },
+      {
+        "en": "worth it",
+        "pt": "valeu a pena"
+      },
+      {
+        "en": "career",
+        "pt": "carreira"
+      }
+    ],
+    "num_palavras": 173
+  }
+]

@@ -11,6 +11,10 @@
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
   import Baralhos from "./telas/Baralhos.svelte";
+  import Ler from "./telas/Ler.svelte";
+  import Escuta from "./telas/Escuta.svelte";
+  import Relatorios from "./telas/Relatorios.svelte";
+  import Oclusao from "./lib/Oclusao.svelte";
   import BoasVindas from "./telas/BoasVindas.svelte";
   import { nucleo, type Estado } from "./lib/nucleo";
 
@@ -20,6 +24,10 @@
     | { nome: "inicio" }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho" }
     | { nome: "dados" }
+    | { nome: "ler" }
+    | { nome: "escuta" }
+    | { nome: "relatorios" }
+    | { nome: "oclusao" }
     | { nome: "baralhos"; buscar?: boolean };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar o Hoje ao voltar
@@ -48,7 +56,7 @@
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho") {
     tela = { nome: "estudo", meta, baralho, origem };
   }
-  function irPara(nome: "inicio" | "dados" | "baralhos", buscar = false) {
+  function irPara(nome: "inicio" | "dados" | "baralhos" | "ler" | "escuta" | "relatorios" | "oclusao", buscar = false) {
     tela = nome === "baralhos" ? { nome, buscar } : { nome };
     versao++;
     atualizarEstado();
@@ -77,13 +85,14 @@
   {#if tela.nome !== "estudo"}
   <header class="barra">
     <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
-      <Marca tamanho={24} />
-      <span>Ritfer</span>
+      <Marca altura={26} />
     </button>
     {#if tela.nome !== "boas-vindas" && tela.nome !== "carregando"}
       <nav aria-label="Telas">
         <button class:ativo={tela.nome === "inicio"} aria-current={tela.nome === "inicio" ? "page" : undefined} onclick={() => irPara("inicio")}>Hoje</button>
+        <button class:ativo={tela.nome === "ler"} aria-current={tela.nome === "ler" ? "page" : undefined} onclick={() => irPara("ler")}>Ler</button>
         <button class:ativo={tela.nome === "baralhos"} aria-current={tela.nome === "baralhos" ? "page" : undefined} onclick={() => irPara("baralhos")}>Baralhos</button>
+        <button class:ativo={tela.nome === "relatorios"} aria-current={tela.nome === "relatorios" ? "page" : undefined} onclick={() => irPara("relatorios")}>Relatórios</button>
         <button class:ativo={tela.nome === "dados"} aria-current={tela.nome === "dados" ? "page" : undefined} onclick={() => irPara("dados")}>Dados</button>
       </nav>
     {/if}
@@ -102,14 +111,26 @@
       <BoasVindas onimportou={colecaoMudou} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")} />
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")} onouvir={() => irPara("escuta")} />
       {/key}
     {:else if tela.nome === "estudo"}
       <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} onsair={() => irPara("inicio")}
         onbaralhos={() => irPara("baralhos")} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} focarBusca={tela.buscar} />
+        <Baralhos onestudar={estudar} focarBusca={tela.buscar} onoclusao={() => irPara("oclusao")} />
+      {/key}
+    {:else if tela.nome === "oclusao"}
+      <Oclusao onvoltar={() => irPara("baralhos")} />
+    {:else if tela.nome === "relatorios"}
+      {#key versao}
+        <Relatorios ondados={() => irPara("dados")} />
+      {/key}
+    {:else if tela.nome === "escuta"}
+      <Escuta onsair={() => irPara("inicio")} />
+    {:else if tela.nome === "ler"}
+      {#key versao}
+        <Ler />
       {/key}
     {:else if tela.nome === "dados"}
       {#key versao}
@@ -143,28 +164,33 @@
     gap: var(--e2);
     border: 0;
     background: none;
-    padding: var(--e1) var(--e2) var(--e1) 0;
-    font-weight: 680;
-    font-stretch: 112%;
-    letter-spacing: -0.01em;
-    font-size: var(--t1);
+    padding: var(--e2) var(--e2) var(--e2) 0;
+    margin-right: var(--e3);
     cursor: pointer;
   }
-  /* abas como num índice impresso: a ativa ganha o traço de tinta embaixo */
-  nav { display: flex; gap: var(--e5); align-self: stretch; }
+  /* a aba ativa ganha o acento: o fundo corre da esquerda quando a aba muda */
+  nav { display: flex; gap: var(--e2); align-items: center; }
   nav button {
     border: 0;
-    background: none;
-    padding: 0 1px;
-    border-radius: 0;
+    padding: 6px 12px;
+    border-radius: 8px;
     color: var(--grafite);
-    font-weight: 540;
+    font-weight: 600;
     cursor: pointer;
-    box-shadow: inset 0 0 0 0 var(--tinta);
-    transition: color var(--d-rapida), box-shadow var(--d-media) var(--mola);
+    background: none;
   }
-  nav button:hover:not(:disabled) { color: var(--tinta); }
-  nav button.ativo { color: var(--tinta); box-shadow: inset 0 -2px 0 0 var(--tinta); }
+  nav button:hover:not(:disabled):not(.ativo) { color: var(--tinta); background-color: var(--ritmo-suave); }
+  nav button.ativo { color: var(--marca-tinta); background-color: var(--marca); }
+  /* a faixa corre da esquerda (uma sombra interna que cresce); a cor de fundo sólida entra no
+     fim, e é ela que o leitor de contraste e o tema de alto contraste enxergam */
+  @media (prefers-reduced-motion: no-preference) {
+    nav button.ativo { animation: passar-aba var(--d-media) var(--mola); }
+    @keyframes passar-aba {
+      0% { background-color: transparent; color: var(--tinta); box-shadow: inset 0 0 0 0 var(--marca); }
+      99.9% { background-color: transparent; color: var(--tinta); box-shadow: inset 160px 0 0 0 var(--marca); }
+      100% { background-color: var(--marca); color: var(--marca-tinta); box-shadow: none; }
+    }
+  }
   nav button:disabled:not(.ativo) { opacity: 0.45; cursor: default; }
   .local {
     margin-left: auto;

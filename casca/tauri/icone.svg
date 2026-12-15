@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Ritfer: um metrônomo. O corpo é o compasso, o pêndulo marca a batida e o peso é o
-       ponto de hoje; o intervalo regular é a ideia da repetição espaçada.
-       Vermelhão de marca, corpo em nanquim, pêndulo no tom do papel. Desenhado para ser
-       lido em 16 px (a silhueta trapezoidal e a diagonal do pêndulo).
-       Fonte única dos ícones do app (Tauri), do PWA e do favicon: ui/tools/icones.mjs gera os PNG. -->
-  <rect width="64" height="64" rx="15" fill="#e4572e"/>
-  <path d="M25 11h14l11 42H14z" fill="#1c1a16"/>
-  <path d="M32 47 42 18" stroke="#f3efe7" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="38.6" cy="28" r="5.5" fill="#f3efe7"/>
+  <!-- Ritfer: o "i" do logotipo, com o pingo em forma de cartão de estudo virando. Mesmos traçados
+       do logotipo (vetor gerado na IA do Figma, nó 1:68), ampliados sobre um ladrilho índigo
+       (#2a2560): o i em lavanda-clara (#efedff), o cartão no violeta (#7b63ff) com a dobra em
+       lavanda (#b3a4ff). Fonte única dos ícones do app (Tauri), do PWA e do favicon:
+       ui/tools/icones.mjs gera os PNG. -->
+  <rect width="64" height="64" rx="15" fill="#2a2560"/>
+  <g transform="translate(32 32.5) scale(0.47) translate(-218 -96.5)">
+    <path d="M208 89C208 83 211 80 217 80H220C226 80 229 83 229 89V142C229 148 226 151 220 151H217C211 151 208 148 208 142V89Z" fill="#efedff"/>
+    <path d="M205 48L226 42C228.667 41.3333 230.333 42.3333 231 45L234 59C234.667 61.6667 233.667 63.3333 231 64L211 70C208.333 70.6667 206.667 69.6667 206 67L202 53C201.333 50.3333 202.333 48.6667 205 48Z" fill="#7b63ff"/>
+    <path d="M226 42C228.667 41.3333 230.333 42.3333 231 45L234 59C234.667 61.6667 233.667 63.3333 231 64L227 65L226 42Z" fill="#b3a4ff"/>
+  </g>
 </svg>

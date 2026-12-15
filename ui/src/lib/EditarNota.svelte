@@ -137,7 +137,7 @@
     @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
   }
   form { display: grid; gap: var(--e4); padding: var(--e5); }
-  h2 { margin: 0; font-size: var(--t2); font-weight: 650; font-stretch: 108%; letter-spacing: -0.015em; }
+  h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
   .sub { margin: 2px 0 0; color: var(--grafite); }
   .campos { display: grid; gap: var(--e4); }
   label { display: grid; gap: 6px; }

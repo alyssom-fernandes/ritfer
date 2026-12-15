@@ -14,7 +14,7 @@ export const COLECAO = "/dados/colecao/collection.anki2";
 const MIDIA = "/dados/colecao/collection.media";
 const SO_LEITURA = new Set([
   "estado", "baralhos", "fila", "historico", "resumo", "config_ler", "saude",
-  "backups", "historico_sync", "estado_sync", "estado_midia",
+  "backups", "historico_sync", "estado_sync", "estado_midia", "notas_estudo", "marcas_ler", "fila_escuta", "relatorios",
 ]);
 
 let M: any = null;

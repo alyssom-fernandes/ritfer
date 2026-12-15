@@ -1,0 +1,1466 @@
+[
+ {
+  "id": "lazer-a1-01",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "fim de semana",
+  "titulo": "A Quiet Saturday",
+  "texto_en": "On Saturday, I sleep late. Then I eat breakfast with my brother. We have eggs and toast. After breakfast, I clean my room. In the afternoon, I go to the park with my friend Lucas. We walk and talk. It is a sunny day, and many people are there. In the evening, I watch TV at home. On Sunday, I visit my grandmother. She makes soup for lunch. I love my weekends.",
+  "texto_pt": "No sábado, eu durmo até tarde. Depois tomo café da manhã com meu irmão. Comemos ovos e torrada. Depois do café, eu arrumo meu quarto. À tarde, vou ao parque com meu amigo Lucas. A gente caminha e conversa. O dia está ensolarado e tem muita gente lá. À noite, eu assisto TV em casa. No domingo, visito minha avó. Ela faz sopa para o almoço. Eu adoro meus fins de semana.",
+  "palavras_chave": [
+   {
+    "en": "sleep late",
+    "pt": "dormir até tarde"
+   },
+   {
+    "en": "breakfast",
+    "pt": "café da manhã"
+   },
+   {
+    "en": "sunny",
+    "pt": "ensolarado"
+   },
+   {
+    "en": "visit",
+    "pt": "visitar"
+   }
+  ],
+  "num_palavras": 72
+ },
+ {
+  "id": "lazer-a1-02",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "convidar um amigo",
+  "titulo": "Come Over Tonight",
+  "texto_en": "Hi Kate! Are you busy tonight? I am at home with my sister. We want to make pizza. Do you want to come? You can come at six. There is a lot of cheese, and we have two kinds of tomatoes. My sister can make a salad. After dinner, we can play a game or watch a movie. Bring your favorite game if you want. Please tell me soon. I hope you can come!",
+  "texto_pt": "Oi, Kate! Você está ocupada hoje à noite? Estou em casa com minha irmã. Queremos fazer pizza. Quer vir? Pode chegar às seis. Tem muito queijo, e temos dois tipos de tomate. Minha irmã pode fazer uma salada. Depois do jantar, a gente pode jogar ou ver um filme. Traga o seu jogo favorito, se quiser. Me avise logo, por favor. Espero que você possa vir!",
+  "palavras_chave": [
+   {
+    "en": "busy",
+    "pt": "ocupado"
+   },
+   {
+    "en": "cheese",
+    "pt": "queijo"
+   },
+   {
+    "en": "bring",
+    "pt": "trazer"
+   },
+   {
+    "en": "Do you want to come?",
+    "pt": "Quer vir?"
+   }
+  ],
+  "num_palavras": 74
+ },
+ {
+  "id": "lazer-a1-03",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "aceitar convite",
+  "titulo": "Yes, I Can Come",
+  "texto_en": "Ken: Hey, Sara. Do you want to come to my house on Friday?\nSara: Yes, I do! What time?\nKen: At seven. We are going to eat dinner.\nSara: Great. Can I bring something?\nKen: Yes. Can you bring some juice?\nSara: Sure. I can bring orange juice.\nKen: Perfect. My mother is making rice and chicken.\nSara: That sounds good. Where is your house again?\nKen: It is next to the library. The door is blue.\nSara: Okay, I know it. See you on Friday!\nKen: See you!",
+  "texto_pt": "Ken: Oi, Sara. Quer ir à minha casa na sexta?\nSara: Quero, sim! A que horas?\nKen: Às sete. Vamos jantar.\nSara: Ótimo. Posso levar alguma coisa?\nKen: Pode. Você pode trazer um suco?\nSara: Claro. Posso levar suco de laranja.\nKen: Perfeito. Minha mãe está fazendo arroz com frango.\nSara: Que delícia. Onde é sua casa mesmo?\nKen: Fica ao lado da biblioteca. A porta é azul.\nSara: Beleza, eu conheço. Até sexta!\nKen: Até!",
+  "palavras_chave": [
+   {
+    "en": "What time?",
+    "pt": "A que horas?"
+   },
+   {
+    "en": "bring",
+    "pt": "levar/trazer"
+   },
+   {
+    "en": "That sounds good",
+    "pt": "Parece bom"
+   },
+   {
+    "en": "next to",
+    "pt": "ao lado de"
+   }
+  ],
+  "num_palavras": 89
+ },
+ {
+  "id": "lazer-a1-04",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "recusar convite",
+  "titulo": "Sorry, I Cannot",
+  "texto_en": "Hi Yusuf,\n\nThank you for the invitation. I want to come to your party, but I cannot. On Saturday, I have to work until nine at night. I am really sorry. I hope you have a great time.\n\nCan we meet on Sunday? I am free in the morning. We can have coffee and talk. I want to hear about the party. Also, I have a small gift for you. Happy birthday, my friend!\n\nYour friend,\nDana",
+  "texto_pt": "Oi, Yusuf,\n\nObrigada pelo convite. Quero ir à sua festa, mas não posso. No sábado, preciso trabalhar até as nove da noite. Sinto muito mesmo. Espero que você se divirta muito.\n\nA gente pode se encontrar no domingo? Estou livre de manhã. Podemos tomar um café e conversar. Quero saber como foi a festa. Além disso, tenho um presentinho para você. Feliz aniversário, meu amigo!\n\nSua amiga,\nDana",
+  "palavras_chave": [
+   {
+    "en": "invitation",
+    "pt": "convite"
+   },
+   {
+    "en": "I cannot",
+    "pt": "eu não posso"
+   },
+   {
+    "en": "free",
+    "pt": "livre (sem compromisso)"
+   },
+   {
+    "en": "gift",
+    "pt": "presente"
+   }
+  ],
+  "num_palavras": 77
+ },
+ {
+  "id": "lazer-a1-05",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "festa",
+  "titulo": "The Birthday Party",
+  "texto_en": "It is Gus's birthday today. His friends are at his house. There is music in the living room, and some people are dancing. Gus's mother is bringing a big chocolate cake. There are ten candles on it. Everyone sings a song. Gus closes his eyes and makes a wish. Then he blows out the candles. All the children clap. After that, they eat cake and drink juice. Gus says it is his best birthday.",
+  "texto_pt": "Hoje é aniversário do Gus. Os amigos dele estão na casa dele. Tem música na sala, e algumas pessoas estão dançando. A mãe do Gus está trazendo um bolo grande de chocolate. Há dez velas nele. Todo mundo canta uma música. Gus fecha os olhos e faz um pedido. Depois ele assopra as velas. Todas as crianças batem palmas. Em seguida, eles comem bolo e tomam suco. Gus diz que é o melhor aniversário da vida dele.",
+  "palavras_chave": [
+   {
+    "en": "candle",
+    "pt": "vela"
+   },
+   {
+    "en": "make a wish",
+    "pt": "fazer um pedido"
+   },
+   {
+    "en": "blow out",
+    "pt": "apagar soprando"
+   },
+   {
+    "en": "clap",
+    "pt": "bater palmas"
+   }
+  ],
+  "num_palavras": 74
+ },
+ {
+  "id": "lazer-a1-06",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "churrasco",
+  "titulo": "Barbecue at Grandpa's",
+  "texto_en": "Today we have a barbecue at my grandfather's house. He is in the yard with a big grill. He cooks chicken, corn, and sausages. The smell is great! My uncle brings cold drinks. My cousins play with a ball under the trees. My mother puts plates and forks on the table. I help my grandfather with the salad. We eat outside, and the food is very good. After lunch, we sit in the shade and laugh. My grandfather says, \"Same time next month!\"",
+  "texto_pt": "Hoje temos um churrasco na casa do meu avô. Ele está no quintal com uma grelha grande. Ele faz frango, milho e linguiça. O cheiro está ótimo! Meu tio traz bebidas geladas. Meus primos brincam de bola debaixo das árvores. Minha mãe põe pratos e garfos na mesa. Eu ajudo meu avô com a salada. Comemos do lado de fora, e a comida está muito boa. Depois do almoço, a gente senta na sombra e dá risada. Meu avô diz: \"Mês que vem tem mais!\"",
+  "palavras_chave": [
+   {
+    "en": "grill",
+    "pt": "grelha"
+   },
+   {
+    "en": "yard",
+    "pt": "quintal"
+   },
+   {
+    "en": "sausage",
+    "pt": "linguiça"
+   },
+   {
+    "en": "shade",
+    "pt": "sombra"
+   }
+  ],
+  "num_palavras": 83
+ },
+ {
+  "id": "lazer-a1-07",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "cinema",
+  "titulo": "Two Tickets, Please",
+  "texto_en": "Rita: Two tickets for the seven o'clock movie, please.\nClerk: Sure. That is twelve dollars.\nRita: Thank you. Is it a long movie?\nClerk: It is about two hours. Enjoy!\nJin: Do you want popcorn?\nRita: Yes, a small one. And a water, please.\nJin: Okay. Where are our seats?\nRita: Row F, in the middle. Look, the lights are going down.\nJin: Shh. The movie is starting.\nRita: I love this part, before the story begins.",
+  "texto_pt": "Rita: Dois ingressos para o filme das sete, por favor.\nAtendente: Claro. São doze dólares.\nRita: Obrigada. O filme é longo?\nAtendente: Tem cerca de duas horas. Aproveitem!\nJin: Você quer pipoca?\nRita: Quero, uma pequena. E uma água, por favor.\nJin: Certo. Onde ficam nossos lugares?\nRita: Fileira F, no meio. Olha, as luzes estão apagando.\nJin: Psiu. O filme vai começar.\nRita: Eu adoro essa parte, antes de a história começar.",
+  "palavras_chave": [
+   {
+    "en": "ticket",
+    "pt": "ingresso"
+   },
+   {
+    "en": "popcorn",
+    "pt": "pipoca"
+   },
+   {
+    "en": "seat",
+    "pt": "assento"
+   },
+   {
+    "en": "row",
+    "pt": "fileira"
+   }
+  ],
+  "num_palavras": 77
+ },
+ {
+  "id": "lazer-a1-08",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "série em casa",
+  "titulo": "Rainy Night, New Show",
+  "texto_en": "It is raining, so Ana and I stay home tonight. We make tea and sit on the sofa. There is a new show about a family on a farm. It is funny, and the actors are very good. We watch two episodes. Ana laughs a lot. I cannot stop eating cookies! At ten o'clock, we are tired, but we want to see one more episode. The story is getting interesting. Tomorrow is Sunday, so we can sleep late.",
+  "texto_pt": "Está chovendo, então a Ana e eu ficamos em casa hoje à noite. Fazemos chá e sentamos no sofá. Tem uma série nova sobre uma família numa fazenda. É engraçada, e os atores são muito bons. Assistimos a dois episódios. A Ana dá muita risada. Eu não consigo parar de comer biscoitos! Às dez horas, estamos cansadas, mas queremos ver mais um episódio. A história está ficando interessante. Amanhã é domingo, então podemos dormir até tarde.",
+  "palavras_chave": [
+   {
+    "en": "episode",
+    "pt": "episódio"
+   },
+   {
+    "en": "sofa",
+    "pt": "sofá"
+   },
+   {
+    "en": "funny",
+    "pt": "engraçado"
+   },
+   {
+    "en": "cookie",
+    "pt": "biscoito"
+   }
+  ],
+  "num_palavras": 78
+ },
+ {
+  "id": "lazer-a1-09",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "música",
+  "titulo": "My Favorite Song",
+  "texto_en": "I listen to music every day. In the morning, I listen on the bus. I use my small headphones. My favorite songs are slow and happy. At home, my father plays old records on Sundays. He likes songs with a piano. I like them too. This week, my friend Carmen sends me a new song. The singer has a nice voice and a good beat. I listen to it ten times! Music makes me feel good.",
+  "texto_pt": "Eu escuto música todos os dias. De manhã, escuto no ônibus. Uso meus fones pequenos. Minhas músicas favoritas são lentas e alegres. Em casa, meu pai toca discos antigos aos domingos. Ele gosta de músicas com piano. Eu também gosto. Esta semana, minha amiga Carmen me manda uma música nova. A cantora tem uma voz bonita e uma batida boa. Eu escuto dez vezes! A música me faz sentir bem.",
+  "palavras_chave": [
+   {
+    "en": "headphones",
+    "pt": "fones de ouvido"
+   },
+   {
+    "en": "record",
+    "pt": "disco de vinil"
+   },
+   {
+    "en": "beat",
+    "pt": "batida"
+   },
+   {
+    "en": "feel good",
+    "pt": "sentir-se bem"
+   }
+  ],
+  "num_palavras": 76
+ },
+ {
+  "id": "lazer-a1-10",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "futebol",
+  "titulo": "Soccer After School",
+  "texto_en": "Every Thursday, we play soccer after school. There are ten players on the field. I am on the red team with Diego and Ruby. Diego is fast, and Ruby is a good goalkeeper. I am not very good, but I try. Today, the other team has the ball. Diego runs and takes it. He kicks it to me. I kick it hard, and it goes in! Goal! My team shouts and jumps. We are tired, but nobody wants to go home.",
+  "texto_pt": "Toda quinta-feira, jogamos futebol depois da aula. Há dez jogadores no campo. Estou no time vermelho com o Diego e a Ruby. O Diego é rápido, e a Ruby é uma boa goleira. Eu não sou muito bom, mas me esforço. Hoje, o outro time está com a bola. O Diego corre e toma a bola. Ele chuta para mim. Eu chuto forte, e entra! Gol! Meu time grita e pula. Estamos cansados, mas ninguém quer ir para casa.",
+  "palavras_chave": [
+   {
+    "en": "field",
+    "pt": "campo"
+   },
+   {
+    "en": "goalkeeper",
+    "pt": "goleiro"
+   },
+   {
+    "en": "kick",
+    "pt": "chutar"
+   },
+   {
+    "en": "goal",
+    "pt": "gol"
+   }
+  ],
+  "num_palavras": 81
+ },
+ {
+  "id": "lazer-a1-11",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "jogo de tabuleiro",
+  "titulo": "Game Night",
+  "texto_en": "Friday is game night at our house. Today we play a board game with cards and little houses. My dad is the banker. My sister Nia has the blue piece, and I have the green one. I roll the dice and move five spaces. Oh no! I land on Nia's street, and I must pay her. She smiles. Nia is very lucky today. My mom brings popcorn, and we keep playing. Nia wins, but I am not sad. It is fun.",
+  "texto_pt": "Sexta-feira é noite de jogos na nossa casa. Hoje jogamos um jogo de tabuleiro com cartas e casinhas. Meu pai é o banqueiro. Minha irmã Nia fica com a peça azul, e eu com a verde. Eu jogo os dados e ando cinco casas. Ah, não! Caio na rua da Nia e tenho que pagar a ela. Ela sorri. A Nia está com muita sorte hoje. Minha mãe traz pipoca, e continuamos jogando. A Nia ganha, mas eu não fico triste. É divertido.",
+  "palavras_chave": [
+   {
+    "en": "board game",
+    "pt": "jogo de tabuleiro"
+   },
+   {
+    "en": "dice",
+    "pt": "dados"
+   },
+   {
+    "en": "lucky",
+    "pt": "sortudo"
+   },
+   {
+    "en": "win",
+    "pt": "ganhar"
+   }
+  ],
+  "num_palavras": 81
+ },
+ {
+  "id": "lazer-a1-12",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "videogame",
+  "titulo": "Level Five",
+  "texto_en": "Pedro is in his room with his video game. He is trying to finish level five. The level is hard, and he has only one life left. His friend Noah is on the phone. Noah says, \"Go left!\" Pedro goes left, but a big monster is there. He loses. Pedro laughs and starts again. This time, he jumps over the monster and gets a gold key. He opens the door. Level five is finished! Pedro and Noah shout together.",
+  "texto_pt": "Pedro está no quarto dele com o videogame. Ele está tentando passar da fase cinco. A fase é difícil, e só resta uma vida. O amigo dele, o Noah, está no telefone. Noah diz: \"Vai para a esquerda!\" Pedro vai para a esquerda, mas tem um monstro enorme lá. Ele perde. Pedro ri e começa de novo. Dessa vez, ele pula sobre o monstro e pega uma chave dourada. Abre a porta. A fase cinco está completa! Pedro e Noah gritam juntos.",
+  "palavras_chave": [
+   {
+    "en": "level",
+    "pt": "fase"
+   },
+   {
+    "en": "life",
+    "pt": "vida"
+   },
+   {
+    "en": "monster",
+    "pt": "monstro"
+   },
+   {
+    "en": "key",
+    "pt": "chave"
+   }
+  ],
+  "num_palavras": 79
+ },
+ {
+  "id": "lazer-a1-13",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "conhecer alguém novo",
+  "titulo": "A New Neighbor",
+  "texto_en": "Hello! My name is Chioma. I live in the apartment next to yours. I am from Nigeria, but now I live here with my husband. I work at a hospital. What is your name? Nice to meet you, Peter. Do you have a dog? I hear a dog in the morning. I love dogs! Maybe we can walk together one day. I am new here, so I do not know the streets. Do you know a good store for bread?",
+  "texto_pt": "Olá! Meu nome é Chioma. Moro no apartamento ao lado do seu. Sou da Nigéria, mas agora moro aqui com meu marido. Trabalho num hospital. Qual é o seu nome? Prazer em conhecer você, Peter. Você tem um cachorro? Ouço um cachorro de manhã. Eu adoro cachorros! Talvez a gente possa passear juntos um dia. Sou nova aqui, então não conheço as ruas. Você conhece uma boa padaria?",
+  "palavras_chave": [
+   {
+    "en": "next to",
+    "pt": "ao lado de"
+   },
+   {
+    "en": "Nice to meet you",
+    "pt": "Prazer em conhecer você"
+   },
+   {
+    "en": "walk together",
+    "pt": "passear juntos"
+   },
+   {
+    "en": "I am new here",
+    "pt": "sou nova aqui"
+   }
+  ],
+  "num_palavras": 80
+ },
+ {
+  "id": "lazer-a1-14",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "piquenique",
+  "titulo": "Picnic by the Lake",
+  "texto_en": "On Sunday, we go to the lake for a picnic. I carry the basket, and my friend Hiro carries a blanket. We find a place under a big tree. The grass is soft. We put the blanket down and open the basket. There are sandwiches, apples, and cold tea. Some ducks come near us. Hiro gives them a little bread. The water is calm and blue. We eat, talk, and read for hours. I do not want to go home.",
+  "texto_pt": "No domingo, vamos ao lago fazer um piquenique. Eu carrego a cesta, e meu amigo Hiro leva uma manta. Achamos um lugar debaixo de uma árvore grande. A grama é macia. Estendemos a manta e abrimos a cesta. Tem sanduíches, maçãs e chá gelado. Alguns patos chegam perto. O Hiro dá um pouquinho de pão para eles. A água está calma e azul. Comemos, conversamos e lemos por horas. Não quero ir para casa.",
+  "palavras_chave": [
+   {
+    "en": "basket",
+    "pt": "cesta"
+   },
+   {
+    "en": "blanket",
+    "pt": "manta"
+   },
+   {
+    "en": "grass",
+    "pt": "grama"
+   },
+   {
+    "en": "duck",
+    "pt": "pato"
+   }
+  ],
+  "num_palavras": 80
+ },
+ {
+  "id": "lazer-a1-15",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "praia",
+  "titulo": "Sand Castles",
+  "texto_en": "The beach is hot today. Marco and his cousins run to the water. The sea is cold, but they do not care. Marco's aunt puts sunscreen on the little ones. Then she sits under an umbrella with a book. The boys build a big sand castle. A wave comes and washes it away. They laugh and start a new one. At noon, they eat ice cream. Marco's skin is a little red. Tomorrow, he wants a hat.",
+  "texto_pt": "A praia está quente hoje. O Marco e os primos correm para a água. O mar está frio, mas eles nem ligam. A tia do Marco passa protetor solar nos pequenos. Depois ela senta debaixo de um guarda-sol com um livro. Os meninos constroem um castelo de areia enorme. Uma onda chega e leva tudo embora. Eles riem e começam outro. Ao meio-dia, tomam sorvete. A pele do Marco está um pouco vermelha. Amanhã, ele quer usar um chapéu.",
+  "palavras_chave": [
+   {
+    "en": "sunscreen",
+    "pt": "protetor solar"
+   },
+   {
+    "en": "sand castle",
+    "pt": "castelo de areia"
+   },
+   {
+    "en": "wave",
+    "pt": "onda"
+   },
+   {
+    "en": "umbrella",
+    "pt": "guarda-sol"
+   }
+  ],
+  "num_palavras": 77
+ },
+ {
+  "id": "lazer-a1-16",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "parque com cachorro",
+  "titulo": "Rocky at the Park",
+  "texto_en": "Every afternoon, I take my dog Rocky to the park. He is a small brown dog, and he loves to run. Today, Rocky sees a big white dog near the lake. They smell each other and then they play. The owner of the white dog is a woman named Helen. She is nice. We sit on a bench and talk about our dogs. Her dog is called Cloud. Rocky is tired now. He lies down at my feet. Helen says, \"See you tomorrow!\"",
+  "texto_pt": "Toda tarde, levo meu cachorro Rocky ao parque. Ele é um cachorro pequeno e marrom, e adora correr. Hoje, o Rocky vê um cachorro grande e branco perto do lago. Eles se cheiram e depois brincam. A dona do cachorro branco é uma mulher chamada Helen. Ela é simpática. Sentamos num banco e conversamos sobre nossos cachorros. O dela se chama Cloud. Agora o Rocky está cansado. Ele deita aos meus pés. A Helen diz: \"Até amanhã!\"",
+  "palavras_chave": [
+   {
+    "en": "take",
+    "pt": "levar"
+   },
+   {
+    "en": "owner",
+    "pt": "dono"
+   },
+   {
+    "en": "bench",
+    "pt": "banco"
+   },
+   {
+    "en": "lie down",
+    "pt": "deitar"
+   }
+  ],
+  "num_palavras": 83
+ },
+ {
+  "id": "lazer-a1-17",
+  "nivel": "A1",
+  "tema": "lazer e relações",
+  "situacao": "café com amigo",
+  "titulo": "Coffee with Paulo",
+  "texto_en": "Today, I meet my friend Paulo at a small coffee shop. It is near my office. I order a coffee with milk, and he orders tea. We also share a piece of cake. Paulo has a new job, and he tells me about it. His boss is kind, and the work is interesting. I am happy for him. Then I tell him about my trip. The time goes fast. After one hour, he has to go. We say goodbye and promise to meet again next month.",
+  "texto_pt": "Hoje encontro meu amigo Paulo numa cafeteria pequena. Fica perto do meu escritório. Peço um café com leite, e ele pede chá. Também dividimos uma fatia de bolo. O Paulo tem um emprego novo e me conta sobre ele. O chefe é gentil, e o trabalho é interessante. Fico feliz por ele. Depois conto a ele sobre minha viagem. O tempo passa rápido. Depois de uma hora, ele precisa ir. Nos despedimos e prometemos nos ver de novo no mês que vem.",
+  "palavras_chave": [
+   {
+    "en": "coffee shop",
+    "pt": "cafeteria"
+   },
+   {
+    "en": "share",
+    "pt": "dividir"
+   },
+   {
+    "en": "boss",
+    "pt": "chefe"
+   },
+   {
+    "en": "promise",
+    "pt": "prometer"
+   }
+  ],
+  "num_palavras": 86
+ },
+ {
+  "id": "lazer-a2-01",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "show",
+  "titulo": "The Concert",
+  "texto_en": "Last night, I went to a concert with my cousin Ravi. The band was small, but the music was loud and full of energy. We arrived early, so we got a place near the stage. The singer talked to the crowd between songs, and she was really funny. Everyone sang the last song together. It was better than I expected. After the show, we were hungry, so we bought tacos from a truck outside. My ears hurt a little on the way home, but I did not care. I am going to buy tickets for their next show. My cousin wants to bring his girlfriend, and I think she will like the band too. I already sent a message to my friends, and three of them said yes.",
+  "texto_pt": "Ontem à noite, fui a um show com meu primo Ravi. A banda era pequena, mas a música estava alta e cheia de energia. Chegamos cedo, então conseguimos um lugar perto do palco. A cantora conversava com o público entre as músicas, e era muito engraçada. Todo mundo cantou a última música junto. Foi melhor do que eu esperava. Depois do show, estávamos com fome, então compramos tacos de um food truck na saída. Meus ouvidos doeram um pouco na volta para casa, mas nem liguei. Vou comprar ingressos para o próximo show deles. Meu primo quer levar a namorada, e acho que ela também vai gostar da banda. Já mandei mensagem para meus amigos, e três deles disseram que sim.",
+  "palavras_chave": [
+   {
+    "en": "stage",
+    "pt": "palco"
+   },
+   {
+    "en": "crowd",
+    "pt": "público/multidão"
+   },
+   {
+    "en": "band",
+    "pt": "banda"
+   },
+   {
+    "en": "on the way home",
+    "pt": "a caminho de casa"
+   }
+  ],
+  "num_palavras": 128
+ },
+ {
+  "id": "lazer-a2-02",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "aprender um instrumento",
+  "titulo": "My First Guitar Lesson",
+  "texto_en": "Last month, I started learning the guitar. My neighbor, Mr. Reyes, is my teacher. On the first day, he showed me three easy chords. My fingers hurt a lot, and the sound was terrible! He laughed and said, \"Everyone starts like this.\" Now I practice every evening for twenty minutes. The songs are still slow and simple, but they sound better every week. Yesterday, I played a whole song without stopping. Mr. Reyes clapped, and I felt very proud. Next month, I am going to try a faster song. I am also going to ask Mr. Reyes to play with me, because it is more fun with two people. My sister says she wants to listen to me, but I am still a little shy.",
+  "texto_pt": "No mês passado, comecei a aprender violão. Meu vizinho, o Sr. Reyes, é meu professor. No primeiro dia, ele me mostrou três acordes fáceis. Meus dedos doeram muito, e o som estava horrível! Ele riu e disse: \"Todo mundo começa assim.\" Agora eu pratico toda noite por vinte minutos. As músicas ainda são lentas e simples, mas soam melhor a cada semana. Ontem, toquei uma música inteira sem parar. O Sr. Reyes bateu palmas, e eu me senti muito orgulhoso. No mês que vem, vou tentar uma música mais rápida. Também vou pedir ao Sr. Reyes para tocar comigo, porque com duas pessoas é mais divertido. Minha irmã diz que quer me ouvir, mas ainda estou um pouco tímido.",
+  "palavras_chave": [
+   {
+    "en": "chord",
+    "pt": "acorde"
+   },
+   {
+    "en": "practice",
+    "pt": "praticar"
+   },
+   {
+    "en": "neighbor",
+    "pt": "vizinho"
+   },
+   {
+    "en": "proud",
+    "pt": "orgulhoso"
+   }
+  ],
+  "num_palavras": 125
+ },
+ {
+  "id": "lazer-a2-03",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "basquete",
+  "titulo": "Pickup Basketball",
+  "texto_en": "On Wednesdays, a group of us plays basketball at the court near the school. Nobody is a professional, but we take the game seriously. Last week, my team was losing by six points. Then my friend Carlos made two shots in a row, and the game became exciting. I tried to block a tall player, but he was faster than me. In the end, we lost by one point. We were not angry, though. We sat on the grass, drank water, and made jokes about the game. Next week, we are going to win. I am sure of it. Carlos says we need more practice, so we are going to meet on Saturday morning and work on passing the ball. It is a lot more fun than going to the gym alone.",
+  "texto_pt": "Às quartas-feiras, um grupo de nós joga basquete na quadra perto da escola. Ninguém é profissional, mas levamos o jogo a sério. Semana passada, meu time estava perdendo por seis pontos. Aí meu amigo Carlos acertou duas cestas seguidas, e o jogo ficou emocionante. Tentei bloquear um jogador alto, mas ele era mais rápido que eu. No final, perdemos por um ponto. Mesmo assim, ninguém ficou bravo. Sentamos na grama, tomamos água e fizemos piada sobre o jogo. Semana que vem, vamos ganhar. Tenho certeza. O Carlos diz que precisamos treinar mais, então vamos nos encontrar no sábado de manhã para treinar passes. É muito mais divertido do que ir sozinho à academia.",
+  "palavras_chave": [
+   {
+    "en": "court",
+    "pt": "quadra"
+   },
+   {
+    "en": "shot",
+    "pt": "arremesso"
+   },
+   {
+    "en": "in a row",
+    "pt": "seguidas"
+   },
+   {
+    "en": "lose by one point",
+    "pt": "perder por um ponto"
+   }
+  ],
+  "num_palavras": 132
+ },
+ {
+  "id": "lazer-a2-04",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "ler um livro",
+  "titulo": "The Book I Could Not Put Down",
+  "texto_en": "I do not read very often, but last week I found an old book at my aunt's house. It was a mystery about a girl who finds a key in a garden. I started reading after dinner, and I could not stop. I stayed up until one in the morning! The story was slower in the middle, but the ending was a big surprise. The next day, I was very tired at work, but I did not regret it. Now I want to read more. My aunt gave me three other books, and I am going to start the next one tonight.",
+  "texto_pt": "Eu não leio com muita frequência, mas semana passada encontrei um livro antigo na casa da minha tia. Era um mistério sobre uma menina que encontra uma chave num jardim. Comecei a ler depois do jantar e não consegui parar. Fiquei acordado até uma da manhã! A história ficava mais lenta no meio, mas o final foi uma grande surpresa. No dia seguinte, eu estava muito cansado no trabalho, mas não me arrependi. Agora quero ler mais. Minha tia me deu outros três livros, e vou começar o próximo hoje à noite.",
+  "palavras_chave": [
+   {
+    "en": "mystery",
+    "pt": "mistério"
+   },
+   {
+    "en": "stay up",
+    "pt": "ficar acordado"
+   },
+   {
+    "en": "ending",
+    "pt": "final"
+   },
+   {
+    "en": "regret",
+    "pt": "arrepender-se"
+   }
+  ],
+  "num_palavras": 102
+ },
+ {
+  "id": "lazer-a2-05",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "cozinhar com amigos",
+  "titulo": "Dinner for Six",
+  "texto_en": "Yesterday, my roommates and I decided to cook dinner for our friends. We wanted to make pasta, but we did not have enough tomatoes, so Jade ran to the store. Meanwhile, I chopped onions and cried like a baby! Nate was in charge of the sauce. He added too much salt, so we had to add more water. In the end, the sauce was not perfect, but it tasted fine. Our guests ate everything and asked for more. We washed the dishes together, and the kitchen was a mess. Next time, we are going to plan better. Jade wants to make a list before going to the store, and Nate says he is never going to touch the salt again. We are also going to ask our friends to bring dessert.",
+  "texto_pt": "Ontem, meus colegas de apartamento e eu decidimos fazer o jantar para nossos amigos. Queríamos fazer macarrão, mas não tínhamos tomates suficientes, então a Jade correu até o mercado. Enquanto isso, eu piquei cebolas e chorei feito criança! O Nate ficou responsável pelo molho. Ele colocou sal demais, então tivemos que acrescentar mais água. No fim, o molho não ficou perfeito, mas estava gostoso. Nossos convidados comeram tudo e pediram mais. Lavamos a louça juntos, e a cozinha ficou uma bagunça. Da próxima vez, vamos planejar melhor. A Jade quer fazer uma lista antes de ir ao mercado, e o Nate diz que nunca mais vai encostar no sal. Também vamos pedir aos amigos que tragam a sobremesa.",
+  "palavras_chave": [
+   {
+    "en": "roommate",
+    "pt": "colega de apartamento"
+   },
+   {
+    "en": "chop",
+    "pt": "picar"
+   },
+   {
+    "en": "in charge of",
+    "pt": "responsável por"
+   },
+   {
+    "en": "a mess",
+    "pt": "uma bagunça"
+   }
+  ],
+  "num_palavras": 131
+ },
+ {
+  "id": "lazer-a2-06",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "primeiro encontro",
+  "titulo": "Before the Date",
+  "texto_en": "Nadia was nervous. She had a date at seven, and it was already six-thirty. She changed her shirt twice and then put the first one back on. Her sister said, \"You look great. Just be yourself.\" They were going to meet at a small Italian restaurant. When Nadia arrived, Daniel was already there. He smiled and stood up. At first, they did not know what to say. Then they started talking about their favorite foods, and the time went by fast. Nadia laughed more than she expected. At the end of the night, Daniel asked, \"Can we do this again?\" Nadia said yes before he finished the question. On the way home, she called her sister and told her everything. Her sister said, \"I knew it!\"",
+  "texto_pt": "A Nadia estava nervosa. Ela tinha um encontro às sete, e já eram seis e meia. Ela trocou de camisa duas vezes e depois voltou para a primeira. A irmã dela disse: \"Você está ótima. Só seja você mesma.\" Eles iam se encontrar num pequeno restaurante italiano. Quando a Nadia chegou, o Daniel já estava lá. Ele sorriu e se levantou. No começo, não sabiam o que dizer. Aí começaram a falar das comidas favoritas, e o tempo passou rápido. A Nadia riu mais do que esperava. No fim da noite, o Daniel perguntou: \"A gente pode fazer isso de novo?\" A Nadia disse sim antes de ele terminar a pergunta. Na volta para casa, ligou para a irmã e contou tudo. A irmã disse: \"Eu sabia!\"",
+  "palavras_chave": [
+   {
+    "en": "nervous",
+    "pt": "nervoso"
+   },
+   {
+    "en": "date",
+    "pt": "encontro (romântico)"
+   },
+   {
+    "en": "be yourself",
+    "pt": "seja você mesma"
+   },
+   {
+    "en": "go by fast",
+    "pt": "passar rápido"
+   }
+  ],
+  "num_palavras": 126
+ },
+ {
+  "id": "lazer-a2-07",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "saudade",
+  "titulo": "I Miss Home",
+  "texto_en": "Lucia moved to a new city three months ago. She likes her job, and her apartment is bigger than the old one. But sometimes, she misses home. On Sundays, she remembers her grandmother's kitchen and the smell of fresh bread. Last night, she called her mother, and they talked for an hour. Her mother told her about the neighbors and the new puppy in the street. After the call, Lucia felt better, but also a little sad. She looked at an old photo on her wall. Then she decided to cook her grandmother's soup. The smell made the apartment feel like home.",
+  "texto_pt": "A Lucia se mudou para uma cidade nova há três meses. Ela gosta do trabalho, e o apartamento é maior que o antigo. Mas às vezes ela sente saudade de casa. Aos domingos, ela lembra da cozinha da avó e do cheiro de pão fresquinho. Ontem à noite, ela ligou para a mãe, e elas conversaram por uma hora. A mãe contou sobre os vizinhos e o cachorrinho novo da rua. Depois da ligação, a Lucia se sentiu melhor, mas também um pouco triste. Ela olhou uma foto antiga na parede. Então decidiu fazer a sopa da avó. O cheiro fez o apartamento parecer um lar.",
+  "palavras_chave": [
+   {
+    "en": "miss home",
+    "pt": "sentir saudade de casa"
+   },
+   {
+    "en": "move",
+    "pt": "mudar-se"
+   },
+   {
+    "en": "fresh",
+    "pt": "fresco"
+   },
+   {
+    "en": "feel like home",
+    "pt": "parecer um lar"
+   }
+  ],
+  "num_palavras": 102
+ },
+ {
+  "id": "lazer-a2-08",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "celular",
+  "titulo": "Too Much Phone",
+  "texto_en": "Last Saturday, I noticed something about myself. I was with my friends at a café, but I was looking at my phone most of the time. Nobody said anything, but I felt bad. So I made a small rule: no phone during meals. The next day, I left it in my bag at lunch. It was strange at first, and I kept wanting to check it. But I enjoyed the food more, and I heard everything my friend Beth said. She told me a long, funny story about her trip. I am not going to stop using my phone, of course. I just want to use it less.",
+  "texto_pt": "No sábado passado, percebi uma coisa sobre mim mesmo. Eu estava com meus amigos numa cafeteria, mas ficava olhando o celular a maior parte do tempo. Ninguém disse nada, mas me senti mal. Então criei uma regrinha: nada de celular durante as refeições. No dia seguinte, deixei o celular na bolsa na hora do almoço. No começo foi estranho, e eu ficava com vontade de olhar. Mas aproveitei mais a comida e ouvi tudo o que minha amiga Beth disse. Ela me contou uma história longa e engraçada sobre a viagem dela. Claro que não vou parar de usar o celular. Só quero usar menos.",
+  "palavras_chave": [
+   {
+    "en": "notice",
+    "pt": "perceber"
+   },
+   {
+    "en": "rule",
+    "pt": "regra"
+   },
+   {
+    "en": "check",
+    "pt": "olhar/conferir"
+   },
+   {
+    "en": "meals",
+    "pt": "refeições"
+   }
+  ],
+  "num_palavras": 108
+ },
+ {
+  "id": "lazer-a2-09",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "feriado",
+  "titulo": "A Long Weekend",
+  "texto_en": "Last month, we had a long weekend, and my family decided to visit my uncle's farm. The trip took four hours by car, and my little brother asked, \"Are we there yet?\" about twenty times. The farm was quiet and beautiful. My cousin showed me the horses, and I fed them apples. In the evening, we made a fire and cooked sausages. The sky was full of stars, much brighter than in the city. On the last day, nobody wanted to leave. In the car, my brother fell asleep in five minutes. I looked out of the window and thought, \"I want to come back soon.\"",
+  "texto_pt": "No mês passado, tivemos um feriado prolongado, e minha família decidiu visitar o sítio do meu tio. A viagem levou quatro horas de carro, e meu irmãozinho perguntou \"Já chegamos?\" umas vinte vezes. O sítio era silencioso e lindo. Meu primo me mostrou os cavalos, e eu dei maçãs a eles. À noite, fizemos uma fogueira e assamos linguiças. O céu estava cheio de estrelas, muito mais brilhantes do que na cidade. No último dia, ninguém queria ir embora. No carro, meu irmão dormiu em cinco minutos. Olhei pela janela e pensei: \"Quero voltar logo.\"",
+  "palavras_chave": [
+   {
+    "en": "long weekend",
+    "pt": "feriado prolongado"
+   },
+   {
+    "en": "farm",
+    "pt": "sítio/fazenda"
+   },
+   {
+    "en": "fire",
+    "pt": "fogueira"
+   },
+   {
+    "en": "leave",
+    "pt": "ir embora"
+   }
+  ],
+  "num_palavras": 106
+ },
+ {
+  "id": "lazer-a2-10",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "hobby novo",
+  "titulo": "Trying Pottery",
+  "texto_en": "My friend Lucy invited me to a pottery class last month. I was not sure about it. I thought my hands were not good for art. The teacher gave us each a lump of clay and said, \"Don't worry, just start.\" My first bowl looked more like a hat! Lucy laughed, and so did I. But by the third class, I was making better shapes. The clay is cold and wet, and I like the feeling. After work, it helps me relax. Yesterday, I finished a small cup. It is not perfect, but it is mine, and I am going to use it every morning.",
+  "texto_pt": "Minha amiga Lucy me convidou para uma aula de cerâmica no mês passado. Eu não tinha certeza. Achava que minhas mãos não serviam para arte. A professora deu um pedaço de argila para cada um e disse: \"Sem medo, é só começar.\" Minha primeira tigela parecia mais um chapéu! A Lucy riu, e eu também. Mas na terceira aula, eu já fazia formas melhores. A argila é fria e molhada, e eu gosto da sensação. Depois do trabalho, isso me ajuda a relaxar. Ontem, terminei uma xícara pequena. Não é perfeita, mas é minha, e vou usá-la todas as manhãs.",
+  "palavras_chave": [
+   {
+    "en": "pottery",
+    "pt": "cerâmica"
+   },
+   {
+    "en": "clay",
+    "pt": "argila"
+   },
+   {
+    "en": "bowl",
+    "pt": "tigela"
+   },
+   {
+    "en": "relax",
+    "pt": "relaxar"
+   }
+  ],
+  "num_palavras": 105
+ },
+ {
+  "id": "lazer-a2-11",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "fotografia",
+  "titulo": "Learning to See",
+  "texto_en": "Two weeks ago, my uncle gave me his old camera. It is heavy, and the pictures do not look like the ones on a phone. At first, I took photos of everything: my lunch, my shoes, the street. Most of them were bad. Then my uncle told me, \"Wait for good light.\" So now I go out early in the morning, when the sun is low and soft. Yesterday, I took a picture of an older man feeding birds. His face looked so calm. It is my best photo so far. I am going to print it and put it on my wall.",
+  "texto_pt": "Duas semanas atrás, meu tio me deu a câmera antiga dele. Ela é pesada, e as fotos não se parecem com as de um celular. No começo, eu fotografava tudo: meu almoço, meus sapatos, a rua. A maioria ficou ruim. Aí meu tio me disse: \"Espere pela boa luz.\" Então agora saio cedo de manhã, quando o sol está baixo e suave. Ontem, tirei uma foto de um senhor dando comida aos pássaros. O rosto dele parecia tão calmo. É minha melhor foto até agora. Vou imprimir e colocar na minha parede.",
+  "palavras_chave": [
+   {
+    "en": "camera",
+    "pt": "câmera"
+   },
+   {
+    "en": "light",
+    "pt": "luz"
+   },
+   {
+    "en": "so far",
+    "pt": "até agora"
+   },
+   {
+    "en": "print",
+    "pt": "imprimir"
+   }
+  ],
+  "num_palavras": 103
+ },
+ {
+  "id": "lazer-a2-12",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "aniversário surpresa",
+  "titulo": "Surprise!",
+  "texto_en": "Last Friday, we planned a surprise party for our friend Teresa. Her husband kept her busy all afternoon, and the rest of us decorated the living room. We hung balloons and put a big sign on the wall. At eight o'clock, we heard the car. Everyone turned off the lights and stayed quiet. When Teresa walked in, we shouted, \"Surprise!\" She put her hands on her face and started to cry. Then she laughed. She said she had no idea about the party. We ate cake, played her favorite songs, and danced until midnight. It was one of the best nights of the year.",
+  "texto_pt": "Na sexta passada, planejamos uma festa surpresa para nossa amiga Teresa. O marido dela a manteve ocupada a tarde toda, e o resto de nós decorou a sala. Penduramos balões e colocamos uma faixa grande na parede. Às oito, ouvimos o carro. Todo mundo apagou as luzes e ficou em silêncio. Quando a Teresa entrou, gritamos: \"Surpresa!\" Ela pôs as mãos no rosto e começou a chorar. Depois riu. Disse que não fazia ideia da festa. Comemos bolo, tocamos as músicas favoritas dela e dançamos até meia-noite. Foi uma das melhores noites do ano.",
+  "palavras_chave": [
+   {
+    "en": "surprise party",
+    "pt": "festa surpresa"
+   },
+   {
+    "en": "balloon",
+    "pt": "balão"
+   },
+   {
+    "en": "sign",
+    "pt": "faixa/cartaz"
+   },
+   {
+    "en": "have no idea",
+    "pt": "não fazer ideia"
+   }
+  ],
+  "num_palavras": 104
+ },
+ {
+  "id": "lazer-a2-13",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "trilha",
+  "titulo": "The Hike",
+  "texto_en": "Last Sunday, three friends and I went hiking in the hills. We woke up at five and drove for an hour. The trail was steeper than we thought, and soon we were all out of breath. My friend Kofi carried the heaviest bag, and he never complained. After two hours, we reached the top. The view was amazing: green hills, a small river, and a few white clouds. We sat on some rocks and ate our sandwiches. On the way down, it started to rain, so we ran. We were wet and muddy, but we were smiling. Next time, we are going to check the weather first.",
+  "texto_pt": "No domingo passado, três amigos e eu fomos fazer uma trilha nas colinas. Acordamos às cinco e dirigimos por uma hora. A trilha era mais íngreme do que pensávamos, e logo estávamos todos sem fôlego. Meu amigo Kofi carregava a mochila mais pesada e nunca reclamou. Depois de duas horas, chegamos ao topo. A vista era incrível: colinas verdes, um riozinho e algumas nuvens brancas. Sentamos em umas pedras e comemos nossos sanduíches. Na descida, começou a chover, então corremos. Estávamos molhados e cobertos de lama, mas sorrindo. Da próxima vez, vamos olhar a previsão do tempo antes.",
+  "palavras_chave": [
+   {
+    "en": "hike",
+    "pt": "trilha/caminhada"
+   },
+   {
+    "en": "steep",
+    "pt": "íngreme"
+   },
+   {
+    "en": "out of breath",
+    "pt": "sem fôlego"
+   },
+   {
+    "en": "view",
+    "pt": "vista"
+   }
+  ],
+  "num_palavras": 107
+ },
+ {
+  "id": "lazer-a2-14",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "bicicleta",
+  "titulo": "Two Wheels",
+  "texto_en": "My friend Joana wanted to learn to ride a bike, and I promised to help her. We went to an empty parking lot on Sunday morning. I held the back of the seat while she tried to pedal. She was scared and said, \"Don't let go!\" I said, \"Okay, okay.\" But I let go after ten seconds, and she kept going by herself. She rode about twenty feet before she fell, and we both laughed. After an hour, she could ride in a straight line. She was so proud that she called her mother right away. Next weekend, we are going to ride along the river together.",
+  "texto_pt": "Minha amiga Joana queria aprender a andar de bicicleta, e eu prometi ajudar. No domingo de manhã, fomos a um estacionamento vazio. Eu segurava a parte de trás do banco enquanto ela tentava pedalar. Ela estava com medo e dizia: \"Não solta!\" Eu respondia: \"Tá bom, tá bom.\" Mas soltei depois de dez segundos, e ela continuou sozinha. Pedalou uns seis metros antes de cair, e nós duas rimos. Depois de uma hora, ela já conseguia andar em linha reta. Ela ficou tão orgulhosa que ligou para a mãe na hora. No próximo fim de semana, vamos pedalar juntas ao longo do rio.",
+  "palavras_chave": [
+   {
+    "en": "ride a bike",
+    "pt": "andar de bicicleta"
+   },
+   {
+    "en": "let go",
+    "pt": "soltar"
+   },
+   {
+    "en": "parking lot",
+    "pt": "estacionamento"
+   },
+   {
+    "en": "straight line",
+    "pt": "linha reta"
+   }
+  ],
+  "num_palavras": 107
+ },
+ {
+  "id": "lazer-a2-15",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "jardinagem",
+  "titulo": "Planting Tomatoes",
+  "texto_en": "Last spring, my neighbor Mrs. Kowalski and I started a small garden behind our building. Neither of us knew much about plants. We read a few articles and asked an old man at the market for advice. He said, \"Tomatoes need sun and patience.\" We planted six small plants in April. In May, two of them died, and I was almost ready to quit. But Mrs. Kowalski brought coffee and cookies, and we tried again. By July, we had more tomatoes than we could eat. We gave bags of them to the neighbors. The garden also gave us something else: a real friendship, and a reason to talk every day.",
+  "texto_pt": "Na primavera passada, minha vizinha, a Sra. Kowalski, e eu começamos uma pequena horta atrás do nosso prédio. Nenhuma das duas entendia muito de plantas. Lemos alguns artigos e pedimos conselho a um senhor da feira. Ele disse: \"Tomate precisa de sol e paciência.\" Plantamos seis mudas em abril. Em maio, duas morreram, e eu quase desisti. Mas a Sra. Kowalski trouxe café e biscoitos, e tentamos de novo. Em julho, tínhamos mais tomates do que conseguíamos comer. Demos sacolas deles aos vizinhos. A horta também nos deu outra coisa: uma amizade de verdade e um motivo para conversar todo dia.",
+  "palavras_chave": [
+   {
+    "en": "garden",
+    "pt": "horta/jardim"
+   },
+   {
+    "en": "advice",
+    "pt": "conselho"
+   },
+   {
+    "en": "quit",
+    "pt": "desistir"
+   },
+   {
+    "en": "patience",
+    "pt": "paciência"
+   }
+  ],
+  "num_palavras": 110
+ },
+ {
+  "id": "lazer-a2-16",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "amigo secreto",
+  "titulo": "Secret Gift",
+  "texto_en": "At work, we have a gift exchange every December. Each person picks a name from a hat and buys something small for that person. This year, I got the name of Mr. Brooks, the quiet man from accounting. I did not know him well, so I asked his coworker what he liked. She said he loved tea and old maps. I found a little tin of tea and a map of the city from long ago. On the day of the party, he opened the gift slowly. Then he smiled for the first time in months. He said, \"How did you know?\" I just said, \"It was a lucky guess.\"",
+  "texto_pt": "No trabalho, fazemos uma troca de presentes todo dezembro. Cada pessoa tira um nome de um chapéu e compra algo pequeno para essa pessoa. Este ano, tirei o nome do Sr. Brooks, o homem calado da contabilidade. Eu não o conhecia bem, então perguntei à colega dele do que ele gostava. Ela disse que ele adorava chá e mapas antigos. Encontrei uma latinha de chá e um mapa antigo da cidade. No dia da festa, ele abriu o presente devagar. Depois sorriu pela primeira vez em meses. Ele disse: \"Como você sabia?\" Eu só falei: \"Foi um palpite de sorte.\"",
+  "palavras_chave": [
+   {
+    "en": "gift exchange",
+    "pt": "amigo secreto/troca de presentes"
+   },
+   {
+    "en": "pick",
+    "pt": "tirar/escolher"
+   },
+   {
+    "en": "coworker",
+    "pt": "colega de trabalho"
+   },
+   {
+    "en": "guess",
+    "pt": "palpite"
+   }
+  ],
+  "num_palavras": 110
+ },
+ {
+  "id": "lazer-a2-17",
+  "nivel": "A2",
+  "tema": "lazer e relações",
+  "situacao": "museu",
+  "titulo": "Saturday at the Museum",
+  "texto_en": "Kenji and his little sister Aiko went to the science museum last Saturday. Aiko loved the dinosaur room the most. She stood in front of the biggest skeleton for ten minutes and asked fifteen questions. Kenji did not know the answers, so they read the signs together. Later, they tried a machine that makes lightning. Aiko was scared at first, but then she wanted to try it again. At lunch, they sat in the museum café, and Aiko drew a dinosaur on a napkin. On the bus home, she fell asleep with the drawing in her hand. Kenji was tired too, but he was glad he took her.",
+  "texto_pt": "O Kenji e a irmãzinha dele, a Aiko, foram ao museu de ciências no sábado passado. O que a Aiko mais amou foi a sala dos dinossauros. Ela ficou dez minutos em frente ao maior esqueleto e fez quinze perguntas. O Kenji não sabia as respostas, então leram as placas juntos. Depois, experimentaram uma máquina que faz raios. A Aiko ficou com medo no começo, mas depois quis tentar de novo. No almoço, sentaram na cafeteria do museu, e a Aiko desenhou um dinossauro num guardanapo. No ônibus de volta, ela dormiu com o desenho na mão. O Kenji também estava cansado, mas ficou feliz por tê-la levado.",
+  "palavras_chave": [
+   {
+    "en": "skeleton",
+    "pt": "esqueleto"
+   },
+   {
+    "en": "sign",
+    "pt": "placa"
+   },
+   {
+    "en": "lightning",
+    "pt": "raio"
+   },
+   {
+    "en": "napkin",
+    "pt": "guardanapo"
+   }
+  ],
+  "num_palavras": 108
+ },
+ {
+  "id": "lazer-b1-01",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "desculpas depois de uma briga",
+  "titulo": "I Owe You an Apology",
+  "texto_en": "Hi Marcus,\n\nI have been thinking about our argument for three days, and I want to say sorry. I was stressed about work, and I took it out on you. When you said I never listen, I got defensive instead of hearing you out. Although I still think we can disagree about the trip, I should not have raised my voice.\n\nYou have been a great friend for years, and I do not want one bad evening to change that. If you are willing, let me buy you lunch on Saturday. We can talk it over calmly, and I promise to listen this time.\n\nIf you need more time, I understand. Just know that I miss hanging out with you, and I hope we can make up soon. When we were younger, we once stopped talking for a whole month over something silly, and I do not want to waste that much time again. Honestly, my week has been much quieter without your jokes.\n\nYour friend,\nDev",
+  "texto_pt": "Oi, Marcus,\n\nFaz três dias que estou pensando na nossa discussão e quero pedir desculpas. Eu estava estressado com o trabalho e descontei em você. Quando você disse que eu nunca escuto, fiquei na defensiva em vez de ouvir o que você tinha a dizer. Embora eu ainda ache que a gente pode discordar sobre a viagem, eu não devia ter levantado a voz.\n\nVocê é um grande amigo há anos, e não quero que uma noite ruim mude isso. Se você topar, deixa eu te pagar um almoço no sábado. A gente conversa com calma, e prometo que dessa vez vou escutar.\n\nSe você precisar de mais tempo, eu entendo. Só quero que saiba que sinto falta de sair com você e espero que a gente faça as pazes logo. Quando éramos mais novos, ficamos um mês inteiro sem nos falar por causa de uma bobagem, e não quero desperdiçar tanto tempo de novo. Sinceramente, minha semana ficou bem mais quieta sem as suas piadas.\n\nSeu amigo,\nDev",
+  "palavras_chave": [
+   {
+    "en": "take it out on",
+    "pt": "descontar em"
+   },
+   {
+    "en": "hear out",
+    "pt": "ouvir até o fim"
+   },
+   {
+    "en": "make up",
+    "pt": "fazer as pazes"
+   },
+   {
+    "en": "hang out",
+    "pt": "sair/passar tempo juntos"
+   },
+   {
+    "en": "talk it over",
+    "pt": "conversar sobre o assunto"
+   }
+  ],
+  "num_palavras": 167
+ },
+ {
+  "id": "lazer-b1-02",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "orgulho",
+  "titulo": "Watching Her Cross the Stage",
+  "texto_en": "Today my younger sister Iris graduated from nursing school, and I have never felt prouder. She studied at night for four years while working at a bakery during the day. There were times when she wanted to give up. I remember one winter when she cried over a hard exam, and I told her, \"If you keep going, it will be worth it.\" She did keep going.\n\nAt the ceremony, I sat next to our parents. When they called her name, my mother grabbed my hand so tightly that it hurt. Iris walked across the stage, smiling, and my father wiped his eyes with his sleeve. Although he is not a man who shows his feelings, he whispered, \"That's my daughter.\"\n\nAfterward, we took pictures and went to a restaurant. Iris said she could not have done it without us, but the truth is, she did it herself. I told her so. If I could say one thing to her, it would be this: you earned every minute of this day.",
+  "texto_pt": "Hoje minha irmã mais nova, a Iris, se formou em enfermagem, e eu nunca me senti tão orgulhoso. Ela estudou à noite durante quatro anos enquanto trabalhava numa padaria de dia. Teve momentos em que ela quis desistir. Lembro de um inverno em que ela chorou por causa de uma prova difícil, e eu disse: \"Se você continuar, vai valer a pena.\" E ela continuou.\n\nNa cerimônia, sentei ao lado dos nossos pais. Quando chamaram o nome dela, minha mãe agarrou minha mão tão forte que doeu. A Iris atravessou o palco sorrindo, e meu pai secou os olhos com a manga. Embora ele não seja um homem que demonstra sentimentos, sussurrou: \"Aquela é a minha filha.\"\n\nDepois, tiramos fotos e fomos a um restaurante. A Iris disse que não teria conseguido sem nós, mas a verdade é que ela fez tudo sozinha. Eu disse isso a ela. Se eu pudesse dizer uma só coisa a ela, seria esta: você mereceu cada minuto deste dia.",
+  "palavras_chave": [
+   {
+    "en": "graduate",
+    "pt": "formar-se"
+   },
+   {
+    "en": "give up",
+    "pt": "desistir"
+   },
+   {
+    "en": "worth it",
+    "pt": "valer a pena"
+   },
+   {
+    "en": "earn",
+    "pt": "merecer/conquistar"
+   },
+   {
+    "en": "wipe",
+    "pt": "secar"
+   }
+  ],
+  "num_palavras": 171
+ },
+ {
+  "id": "lazer-b1-03",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "nervosismo",
+  "titulo": "Butterflies Before the Speech",
+  "texto_en": "Meera had agreed to give a short speech at her best friend's wedding, and now she regretted it. For two weeks, she had written and rewritten the same page. Every version sounded either too serious or too silly. The night before, she called her cousin Neil and said, \"I think I'm going to freeze.\"\n\nNeil told her to read it aloud to him. She did, and her voice shook the whole time. When she finished, he said, \"You know what? It's good because it sounds like you. Don't try to sound like a poet.\"\n\nThe next evening, her hands were cold, and her heart was beating fast. When she stood up, she saw her friend smiling at her from the front table. Meera took a breath and began. She forgot one sentence, but nobody noticed. When she told the story about their first apartment, the whole room laughed. Afterward, people kept hugging her. She realized that being nervous had not stopped her. It only meant that she cared.",
+  "texto_pt": "A Meera tinha aceitado fazer um pequeno discurso no casamento da melhor amiga, e agora se arrependia. Por duas semanas, ela escreveu e reescreveu a mesma página. Cada versão parecia séria demais ou boba demais. Na véspera, ela ligou para o primo Neil e disse: \"Acho que vou travar.\"\n\nO Neil pediu que ela lesse em voz alta para ele. Ela leu, e a voz tremeu o tempo todo. Quando terminou, ele disse: \"Sabe de uma coisa? Está bom porque soa como você. Não tente soar como uma poeta.\"\n\nNa noite seguinte, as mãos dela estavam frias e o coração batia depressa. Quando ela se levantou, viu a amiga sorrindo para ela da mesa da frente. A Meera respirou fundo e começou. Esqueceu uma frase, mas ninguém notou. Quando contou a história do primeiro apartamento delas, o salão inteiro riu. Depois, as pessoas não paravam de abraçá-la. Ela percebeu que o nervosismo não a tinha impedido. Só significava que ela se importava.",
+  "palavras_chave": [
+   {
+    "en": "regret",
+    "pt": "arrepender-se"
+   },
+   {
+    "en": "freeze",
+    "pt": "travar/congelar"
+   },
+   {
+    "en": "aloud",
+    "pt": "em voz alta"
+   },
+   {
+    "en": "speech",
+    "pt": "discurso"
+   },
+   {
+    "en": "care",
+    "pt": "importar-se"
+   }
+  ],
+  "num_palavras": 168
+ },
+ {
+  "id": "lazer-b1-04",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "redes sociais",
+  "titulo": "Scrolling and Comparing",
+  "texto_en": "For a long time, I thought I was just keeping up with my friends online. Every night, I scrolled through photos of vacations, new jobs, and perfect dinners. I always closed the app feeling a little worse than before. Although I knew that people only post their best moments, I still compared my ordinary week to their highlights.\n\nA month ago, my friend Camila mentioned that she had deleted the app from her phone. She said she felt lighter, and she had more time to read. I was not ready to do the same, but I decided to try something smaller. I turned off the notifications and limited myself to twenty minutes a day.\n\nThe first week was hard. I kept picking up my phone out of habit. However, by the third week, I noticed that I was calling friends more often. Last Thursday, Camila and I went for a long walk, and we talked for two hours. If I had stayed on the couch with my phone, I would have missed it. I still use social media, but now it is a tool, not a habit.",
+  "texto_pt": "Por muito tempo, achei que estava só acompanhando meus amigos online. Toda noite, eu rolava a tela vendo fotos de viagens, empregos novos e jantares perfeitos. Eu sempre fechava o app me sentindo um pouco pior do que antes. Embora eu soubesse que as pessoas só postam seus melhores momentos, eu ainda comparava minha semana comum com os destaques delas.\n\nUm mês atrás, minha amiga Camila comentou que tinha apagado o app do celular. Disse que se sentia mais leve e tinha mais tempo para ler. Eu não estava pronto para fazer o mesmo, mas decidi tentar algo menor. Desliguei as notificações e me limitei a vinte minutos por dia.\n\nA primeira semana foi difícil. Eu ficava pegando o celular por hábito. Porém, na terceira semana, percebi que estava ligando para os amigos com mais frequência. Na quinta passada, a Camila e eu fizemos uma longa caminhada e conversamos por duas horas. Se eu tivesse ficado no sofá com o celular, teria perdido isso. Ainda uso as redes sociais, mas agora é uma ferramenta, não um hábito.",
+  "palavras_chave": [
+   {
+    "en": "keep up with",
+    "pt": "acompanhar"
+   },
+   {
+    "en": "scroll",
+    "pt": "rolar a tela"
+   },
+   {
+    "en": "turn off",
+    "pt": "desligar"
+   },
+   {
+    "en": "out of habit",
+    "pt": "por hábito"
+   },
+   {
+    "en": "notifications",
+    "pt": "notificações"
+   }
+  ],
+  "num_palavras": 187
+ },
+ {
+  "id": "lazer-b1-05",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "amizade à distância",
+  "titulo": "Letter from Far Away",
+  "texto_en": "Hi Sofia,\n\nIt has been almost a year since I moved to Canada, and I still miss our Friday evenings. Although we talk on video almost every week, it is not the same as sitting next to you with a cup of tea. The time difference makes things harder, too. When I wake up, you are already asleep, and when you call me at lunch, I am usually in a meeting.\n\nStill, I am grateful that we have kept in touch. Your voice messages always make my day, especially the ones where you laugh at your own jokes! Last week, I played one on the train, and a stranger smiled at me.\n\nI have some news. My boss said I can take two weeks off in July, so I am going to visit you. I have not bought the ticket yet, but I will do it tonight. Please do not make any big plans before I come. I just want to catch up, cook together, and walk by the old river like we used to.\n\nWrite back soon!\n\nLove,\nAndrés",
+  "texto_pt": "Oi, Sofia,\n\nJá faz quase um ano que me mudei para o Canadá, e ainda sinto falta das nossas noites de sexta. Embora a gente converse por vídeo quase toda semana, não é a mesma coisa que sentar do seu lado com uma xícara de chá. A diferença de fuso horário também complica. Quando eu acordo, você já está dormindo, e quando você me liga na hora do almoço, eu geralmente estou numa reunião.\n\nMesmo assim, sou grato por termos mantido contato. Suas mensagens de voz sempre alegram meu dia, principalmente as em que você ri das próprias piadas! Semana passada, ouvi uma no trem, e um desconhecido sorriu para mim.\n\nTenho uma novidade. Meu chefe disse que posso tirar duas semanas de folga em julho, então vou te visitar. Ainda não comprei a passagem, mas vou comprar hoje à noite. Por favor, não faça grandes planos antes de eu chegar. Só quero colocar o papo em dia, cozinhar juntos e caminhar pelo rio antigo como a gente fazia.\n\nEscreva logo!\n\nCom carinho,\nAndrés",
+  "palavras_chave": [
+   {
+    "en": "keep in touch",
+    "pt": "manter contato"
+   },
+   {
+    "en": "time difference",
+    "pt": "fuso horário"
+   },
+   {
+    "en": "make my day",
+    "pt": "alegrar meu dia"
+   },
+   {
+    "en": "catch up",
+    "pt": "colocar o papo em dia"
+   },
+   {
+    "en": "take two weeks off",
+    "pt": "tirar duas semanas de folga"
+   }
+  ],
+  "num_palavras": 180
+ },
+ {
+  "id": "lazer-b1-06",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "ajudar um amigo",
+  "titulo": "Can You Help Me Out?",
+  "texto_en": "Nora: Hey, do you have a minute? I really need to talk to someone.\nCaleb: Of course. What's going on?\nNora: I lost my job on Monday, and I haven't told my parents yet. I don't know how to say it.\nCaleb: Oh, Nora. I'm so sorry. That must be hard.\nNora: It is. I have been pretending that everything is fine, but I can't do it anymore.\nCaleb: Well, if you want, I can go with you when you tell them. Or we can practice first.\nNora: You would do that?\nCaleb: Sure. That's what friends are for. And my cousin works at a design company. I can ask if they are hiring.\nNora: Thank you. I have been so afraid of asking for help.\nCaleb: You don't have to do this alone. Let's start with dinner at my place tonight. I will cook, and we can make a plan.\nNora: Okay. I think I can breathe again.",
+  "texto_pt": "Nora: Oi, você tem um minuto? Preciso muito conversar com alguém.\nCaleb: Claro. O que está acontecendo?\nNora: Perdi meu emprego na segunda e ainda não contei para os meus pais. Não sei como dizer.\nCaleb: Ah, Nora. Sinto muito. Deve ser difícil.\nNora: É. Venho fingindo que está tudo bem, mas não aguento mais.\nCaleb: Bom, se quiser, posso ir com você quando for contar a eles. Ou a gente ensaia antes.\nNora: Você faria isso?\nCaleb: Claro. Pra isso servem os amigos. E meu primo trabalha numa empresa de design. Posso perguntar se estão contratando.\nNora: Obrigada. Eu estava com tanto medo de pedir ajuda.\nCaleb: Você não precisa passar por isso sozinha. Vamos começar com um jantar lá em casa hoje à noite. Eu cozinho, e a gente faz um plano.\nNora: Tá bom. Acho que consigo respirar de novo.",
+  "palavras_chave": [
+   {
+    "en": "lost my job",
+    "pt": "perdi o emprego"
+   },
+   {
+    "en": "pretend",
+    "pt": "fingir"
+   },
+   {
+    "en": "that's what friends are for",
+    "pt": "é para isso que servem os amigos"
+   },
+   {
+    "en": "hire",
+    "pt": "contratar"
+   },
+   {
+    "en": "ask for help",
+    "pt": "pedir ajuda"
+   }
+  ],
+  "num_palavras": 159
+ },
+ {
+  "id": "lazer-b1-07",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "acampamento",
+  "titulo": "Camping in the Rain",
+  "texto_en": "We planned the camping trip for months, and of course it rained the whole weekend. Four of us had driven two hours to a lake in the mountains. When we arrived on Friday, the sky was gray, but we put up the tents anyway. By nine o'clock, the rain was falling so hard that we could not light a fire.\n\nAt first, everyone was in a bad mood. Then my friend Femi pulled out a deck of cards and a small gas stove from his bag. We sat together in the biggest tent, made hot chocolate, and played cards by flashlight. We talked more that night than we had in the last six months. Because of the weather, we had nothing else to do, and nobody looked at a phone, since there was no signal anyway.\n\nOn Saturday, the rain finally stopped. The lake was covered in fog, and the forest smelled wonderful. Although our shoes were still wet, we went for a short walk. If the weather had been perfect, I do not think the trip would have been so memorable. Sometimes the plan that fails gives you the best story.",
+  "texto_pt": "Planejamos a viagem de acampamento por meses, e claro que choveu o fim de semana inteiro. Quatro de nós dirigimos duas horas até um lago nas montanhas. Quando chegamos na sexta, o céu estava cinza, mas montamos as barracas mesmo assim. Às nove da noite, a chuva caía tão forte que não conseguimos acender uma fogueira.\n\nNo começo, todo mundo ficou de mau humor. Aí o meu amigo Femi tirou da mochila um baralho e um fogareiro a gás pequeno. Sentamos juntos na barraca maior, fizemos chocolate quente e jogamos cartas à luz de lanterna. Conversamos mais naquela noite do que nos últimos seis meses. Por causa do tempo, não tínhamos mais nada para fazer, e ninguém olhou o celular, já que não havia sinal de qualquer jeito.\n\nNo sábado, a chuva finalmente parou. O lago estava coberto de neblina, e a floresta tinha um cheiro maravilhoso. Embora nossos sapatos ainda estivessem molhados, fomos dar uma caminhada curta. Se o tempo tivesse estado perfeito, acho que a viagem não teria sido tão memorável. Às vezes o plano que dá errado rende a melhor história.",
+  "palavras_chave": [
+   {
+    "en": "put up",
+    "pt": "montar (barraca)"
+   },
+   {
+    "en": "in a bad mood",
+    "pt": "de mau humor"
+   },
+   {
+    "en": "flashlight",
+    "pt": "lanterna"
+   },
+   {
+    "en": "signal",
+    "pt": "sinal"
+   },
+   {
+    "en": "fog",
+    "pt": "neblina"
+   }
+  ],
+  "num_palavras": 192
+ },
+ {
+  "id": "lazer-b1-08",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "pintura",
+  "titulo": "The Painting Class",
+  "texto_en": "When my neighbor Gloria turned seventy, she signed up for a painting class at the community center. She had never held a brush since school. Her daughter laughed and said, \"Mom, are you sure?\" But Gloria had always wanted to paint, and she thought, \"If not now, when?\"\n\nThe first weeks were frustrating. Her colors looked muddy, and her trees looked like green clouds. The teacher, a patient young man named Idris, kept saying that mistakes are part of learning. Slowly, Gloria improved. She started painting the view from her kitchen window: the old oak tree, the red roof across the street, and the sky changing every hour.\n\nLast month, the class held a small exhibit, and Gloria's painting of the oak tree hung on the wall between two much younger artists. She invited the whole building. Although she was nervous, she stood next to her painting and answered questions with a big smile. A man asked if it was for sale. She laughed and said, \"No, but I can paint you one. I have time now, and I've never felt more alive.\"",
+  "texto_pt": "Quando minha vizinha Gloria fez setenta anos, ela se inscreveu numa aula de pintura no centro comunitário. Ela não segurava um pincel desde a escola. A filha riu e disse: \"Mãe, tem certeza?\" Mas a Gloria sempre quis pintar e pensou: \"Se não for agora, quando?\"\n\nAs primeiras semanas foram frustrantes. As cores ficavam turvas, e as árvores pareciam nuvens verdes. O professor, um jovem paciente chamado Idris, repetia que erros fazem parte do aprendizado. Aos poucos, a Gloria melhorou. Ela começou a pintar a vista da janela da cozinha: o velho carvalho, o telhado vermelho do outro lado da rua e o céu mudando a cada hora.\n\nNo mês passado, a turma fez uma pequena exposição, e o quadro do carvalho da Gloria ficou pendurado na parede entre dois artistas bem mais jovens. Ela convidou o prédio inteiro. Embora estivesse nervosa, ficou ao lado do quadro respondendo perguntas com um sorrisão. Um homem perguntou se estava à venda. Ela riu e disse: \"Não, mas posso pintar um para você. Agora tenho tempo, e nunca me senti tão viva.\"",
+  "palavras_chave": [
+   {
+    "en": "sign up for",
+    "pt": "inscrever-se em"
+   },
+   {
+    "en": "brush",
+    "pt": "pincel"
+   },
+   {
+    "en": "exhibit",
+    "pt": "exposição"
+   },
+   {
+    "en": "for sale",
+    "pt": "à venda"
+   },
+   {
+    "en": "patient",
+    "pt": "paciente"
+   }
+  ],
+  "num_palavras": 183
+ },
+ {
+  "id": "lazer-b1-09",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "karaokê",
+  "titulo": "Karaoke Night",
+  "texto_en": "I have never been a good singer, so when my coworkers suggested going to karaoke after work, I almost said no. But my friend Jasmine, who had invited me, said, \"Nobody there is judging. We just want to have fun.\" I was not convinced, but I went anyway.\n\nThe place was small and loud. A man in a suit sang a sad song with so much feeling that the whole room clapped. A group of women performed a pop song with dance moves. I decided that I would just watch. However, halfway through the evening, Jasmine put my name on the list without telling me. When the host called it, my legs felt like jelly.\n\nI picked an old, easy song that everybody knows. My voice cracked on the first line, but then something strange happened: the whole crowd started singing along with me. By the end, I was laughing so hard that I could barely finish. If I had stayed home, I would have missed one of the funniest nights of my year. Next time, I am going to choose the song myself.",
+  "texto_pt": "Eu nunca fui um bom cantor, então quando meus colegas sugeriram ir ao karaokê depois do trabalho, quase disse não. Mas a minha amiga Jasmine, que tinha me convidado, disse: \"Ninguém lá está julgando. A gente só quer se divertir.\" Eu não estava convencido, mas fui mesmo assim.\n\nO lugar era pequeno e barulhento. Um homem de terno cantou uma música triste com tanto sentimento que a sala inteira aplaudiu. Um grupo de mulheres apresentou uma música pop com coreografia. Decidi que só ia assistir. Porém, no meio da noite, a Jasmine colocou meu nome na lista sem me avisar. Quando o apresentador chamou, minhas pernas viraram gelatina.\n\nEscolhi uma música antiga e fácil que todo mundo conhece. Minha voz falhou no primeiro verso, mas aí algo estranho aconteceu: a plateia inteira começou a cantar junto comigo. No fim, eu ria tanto que mal consegui terminar. Se eu tivesse ficado em casa, teria perdido uma das noites mais engraçadas do meu ano. Da próxima vez, vou escolher a música eu mesmo.",
+  "palavras_chave": [
+   {
+    "en": "coworker",
+    "pt": "colega de trabalho"
+   },
+   {
+    "en": "judge",
+    "pt": "julgar"
+   },
+   {
+    "en": "convinced",
+    "pt": "convencido"
+   },
+   {
+    "en": "sing along",
+    "pt": "cantar junto"
+   },
+   {
+    "en": "crack",
+    "pt": "falhar (a voz)"
+   }
+  ],
+  "num_palavras": 184
+ },
+ {
+  "id": "lazer-b1-10",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "visita à família",
+  "titulo": "Sunday at My Aunt's",
+  "texto_en": "Every few months, my whole family gathers at my aunt Marisa's house for Sunday lunch. It is noisy, crowded, and a little chaotic, but I would not trade it for anything. My aunt starts cooking at dawn, and by the time we arrive, the house smells like roasted chicken and fresh bread.\n\nThis time, my cousins and I sat on the porch while the older relatives argued about politics and soccer in the kitchen. My cousin Tariq told us he had just been accepted to a university in another state. Everybody was happy for him, although I could see that his mother was already sad about him leaving.\n\nAfter lunch, my grandfather asked me to help him find old photos in a box. We spent an hour looking at pictures of people I had never met. He told me stories about each one: a brother who played the trumpet, a neighbor who once saved the family dog. I realized that I knew very little about where I came from. If I do not ask now, I may lose those stories forever. So I borrowed his camera and promised to come back next week with a notebook.",
+  "texto_pt": "A cada poucos meses, minha família toda se reúne na casa da minha tia Marisa para o almoço de domingo. É barulhento, lotado e um pouco caótico, mas eu não trocaria por nada. Minha tia começa a cozinhar de madrugada, e quando chegamos a casa já está cheirando a frango assado e pão fresco.\n\nDesta vez, meus primos e eu sentamos na varanda enquanto os parentes mais velhos discutiam política e futebol na cozinha. Meu primo Tariq nos contou que tinha acabado de ser aceito numa universidade de outro estado. Todo mundo ficou feliz por ele, embora eu percebesse que a mãe dele já estava triste com a ideia de ele ir embora.\n\nDepois do almoço, meu avô me pediu para ajudá-lo a achar fotos antigas numa caixa. Passamos uma hora olhando retratos de pessoas que eu nunca conheci. Ele contou histórias sobre cada uma: um irmão que tocava trompete, um vizinho que uma vez salvou o cachorro da família. Percebi que eu sabia muito pouco sobre de onde eu vim. Se eu não perguntar agora, posso perder essas histórias para sempre. Então peguei a câmera emprestada dele e prometi voltar na semana que vem com um caderno.",
+  "palavras_chave": [
+   {
+    "en": "gather",
+    "pt": "reunir-se"
+   },
+   {
+    "en": "crowded",
+    "pt": "lotado"
+   },
+   {
+    "en": "porch",
+    "pt": "varanda"
+   },
+   {
+    "en": "accepted",
+    "pt": "aceito"
+   },
+   {
+    "en": "trade",
+    "pt": "trocar"
+   }
+  ],
+  "num_palavras": 196
+ },
+ {
+  "id": "lazer-b1-11",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "festival",
+  "titulo": "The Street Festival",
+  "texto_en": "Last weekend, my neighborhood held its annual street festival, and for once the weather was perfect. The main road was closed to cars, and hundreds of people walked between the food stands and the small stages. I went with my roommate Leila, who had never been to one before.\n\nWe started with food. Leila tried a dish from a Peruvian family, and I ate grilled corn with cheese. Then we listened to a group of teenagers playing jazz. They were not perfect, but they were having so much fun that it did not matter. Further down the street, an old woman was selling handmade scarves. Leila bought one, and the woman told her it had taken three days to make.\n\nAs the sun went down, people started dancing in the middle of the road. A stranger took Leila's hand and pulled her into the circle, and soon I was in there too, dancing badly and not caring. We got home late, with sore feet and full stomachs. Although I had lived in that neighborhood for five years, I felt, for the first time, that I really belonged to it.",
+  "texto_pt": "No fim de semana passado, meu bairro fez o festival de rua anual e, pela primeira vez, o tempo estava perfeito. A rua principal foi fechada para carros, e centenas de pessoas caminhavam entre as barracas de comida e os palquinhos. Fui com minha colega de apartamento, a Leila, que nunca tinha ido a um desses.\n\nComeçamos pela comida. A Leila provou um prato de uma família peruana, e eu comi milho grelhado com queijo. Depois ouvimos um grupo de adolescentes tocando jazz. Não eram perfeitos, mas se divertiam tanto que não importava. Mais adiante na rua, uma senhora vendia cachecóis feitos à mão. A Leila comprou um, e a senhora disse que levou três dias para fazer.\n\nQuando o sol se pôs, as pessoas começaram a dançar no meio da rua. Um desconhecido pegou a mão da Leila e a puxou para a roda, e logo eu estava lá também, dançando mal e sem ligar. Chegamos em casa tarde, com os pés doloridos e a barriga cheia. Embora eu morasse naquele bairro havia cinco anos, senti, pela primeira vez, que realmente pertencia a ele.",
+  "palavras_chave": [
+   {
+    "en": "annual",
+    "pt": "anual"
+   },
+   {
+    "en": "stand",
+    "pt": "barraca"
+   },
+   {
+    "en": "handmade",
+    "pt": "feito à mão"
+   },
+   {
+    "en": "sore",
+    "pt": "dolorido"
+   },
+   {
+    "en": "belong",
+    "pt": "pertencer"
+   }
+  ],
+  "num_palavras": 189
+ },
+ {
+  "id": "lazer-b1-12",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "dança",
+  "titulo": "Two Left Feet",
+  "texto_en": "I have always said that I have two left feet, so nobody was more surprised than me when I signed up for a salsa class. My girlfriend, Elena, had been asking for months. She grew up dancing at family parties, and she wanted to share that with me. Finally, I said yes, mostly to make her happy.\n\nThe first lesson was a disaster. I stepped on her feet at least ten times, and I kept counting the beats out loud, which made the teacher laugh. However, Elena was patient. She told me, \"Stop thinking so much. Just feel the music.\" I did not believe it would work, but around the fourth class, something clicked. My feet started to move without my brain getting in the way.\n\nLast Saturday, we went to a small dance night at a local club. We were not the best couple there, not even close, but we were not the worst, either. An older man gave me a thumbs-up when I did a turn correctly. If you had told me a year ago that I would enjoy dancing, I would have laughed. Now I check the schedule of classes every week.",
+  "texto_pt": "Eu sempre disse que tenho dois pés esquerdos, então ninguém ficou mais surpreso do que eu quando me inscrevi numa aula de salsa. Minha namorada, a Elena, me pedia isso havia meses. Ela cresceu dançando em festas de família e queria dividir isso comigo. Por fim, eu disse sim, principalmente para deixá-la feliz.\n\nA primeira aula foi um desastre. Pisei nos pés dela pelo menos dez vezes e ficava contando os tempos em voz alta, o que fez o professor rir. Porém, a Elena foi paciente. Ela me disse: \"Pare de pensar tanto. Só sinta a música.\" Eu não acreditava que fosse funcionar, mas por volta da quarta aula, algo encaixou. Meus pés começaram a se mover sem meu cérebro atrapalhar.\n\nNo sábado passado, fomos a uma noite de dança num clube local. Não éramos o melhor casal de lá, nem de longe, mas também não éramos os piores. Um senhor fez joinha para mim quando fiz um giro direito. Se você me dissesse um ano atrás que eu ia gostar de dançar, eu teria rido. Agora confiro a programação das aulas toda semana.",
+  "palavras_chave": [
+   {
+    "en": "two left feet",
+    "pt": "dois pés esquerdos"
+   },
+   {
+    "en": "step on",
+    "pt": "pisar em"
+   },
+   {
+    "en": "something clicked",
+    "pt": "algo se encaixou"
+   },
+   {
+    "en": "thumbs-up",
+    "pt": "joinha"
+   },
+   {
+    "en": "beat",
+    "pt": "tempo/batida"
+   }
+  ],
+  "num_palavras": 195
+ },
+ {
+  "id": "lazer-b1-13",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "pescaria",
+  "titulo": "Not a Single Fish",
+  "texto_en": "My grandfather has been taking me fishing since I was seven, and last Saturday we went again at dawn. The lake was completely still, and a light fog sat on the water. We sat in the small boat with a thermos of coffee and a bag of sandwiches and waited.\n\nHours passed. I caught nothing, and neither did he. Normally, that would have annoyed me, but my grandfather seemed perfectly happy. When I asked why, he said, \"If I only wanted fish, I would go to the store. I come here to be quiet and to be with you.\"\n\nThat sentence stayed with me. I realized that these mornings were never really about fishing. They were a way for us to talk without looking at each other, which is sometimes easier. He told me about his first job at fifteen, and I told him that I was thinking of changing careers. He did not give advice. He just listened and nodded.\n\nWe went home with empty hands, but I felt full. Although I may not be a great fisherman, I am planning to bring my little cousin next time. Somebody has to keep the tradition going.",
+  "texto_pt": "Meu avô me leva para pescar desde que eu tinha sete anos, e no sábado passado fomos de novo ao amanhecer. O lago estava completamente parado, e uma neblina leve pairava sobre a água. Sentamos no barquinho com uma garrafa térmica de café e um saco de sanduíches e esperamos.\n\nAs horas passaram. Eu não peguei nada, e ele também não. Normalmente isso me irritaria, mas meu avô parecia perfeitamente feliz. Quando perguntei por quê, ele disse: \"Se eu só quisesse peixe, iria ao mercado. Venho aqui para ficar em silêncio e para estar com você.\"\n\nAquela frase ficou comigo. Percebi que essas manhãs nunca foram realmente sobre pescar. Eram um jeito de a gente conversar sem se olhar, o que às vezes é mais fácil. Ele me contou sobre o primeiro emprego aos quinze anos, e eu disse que estava pensando em mudar de carreira. Ele não deu conselhos. Só ouviu e balançou a cabeça.\n\nVoltamos para casa de mãos vazias, mas eu me senti cheio. Embora eu talvez não seja um grande pescador, estou planejando levar meu priminho na próxima vez. Alguém precisa manter a tradição.",
+  "palavras_chave": [
+   {
+    "en": "fishing",
+    "pt": "pescar, pescaria"
+   },
+   {
+    "en": "dawn",
+    "pt": "amanhecer"
+   },
+   {
+    "en": "still",
+    "pt": "parado/calmo"
+   },
+   {
+    "en": "annoy",
+    "pt": "irritar"
+   },
+   {
+    "en": "advice",
+    "pt": "conselho"
+   }
+  ],
+  "num_palavras": 196
+ },
+ {
+  "id": "lazer-b1-14",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "clube do livro",
+  "titulo": "The Book Club Argument",
+  "texto_en": "Our book club meets on the first Thursday of every month at Wendy's apartment. There are six of us, and we almost never agree. This month, we read a novel about two sisters who inherit a lighthouse. Wendy loved it. She said it was the most moving book she had read all year. Frank, on the other hand, thought it was slow and predictable.\n\nAt first, the discussion was friendly, but it got heated when Mei said that the ending was unrealistic. Wendy defended the author, and Frank rolled his eyes. For a minute, I thought somebody was going to leave. Then Mei said something that changed everything: \"I don't think the book is bad. I just wanted the sisters to forgive each other sooner.\"\n\nSuddenly, we were all talking about our own families and about the people we had not forgiven yet. The conversation went on for two hours, long after we had finished the snacks. Nobody changed their opinion about the book, but I think we understood each other better. That is why I love this club. It is not really about books. Books are just an excuse to tell the truth to people we trust.",
+  "texto_pt": "Nosso clube do livro se reúne na primeira quinta-feira de cada mês no apartamento da Wendy. Somos seis, e quase nunca concordamos. Neste mês, lemos um romance sobre duas irmãs que herdam um farol. A Wendy adorou. Disse que foi o livro mais comovente que ela leu no ano todo. O Frank, por outro lado, achou lento e previsível.\n\nNo começo, a discussão foi amigável, mas esquentou quando a Mei disse que o final era irreal. A Wendy defendeu a autora, e o Frank revirou os olhos. Por um minuto, achei que alguém ia embora. Então a Mei disse algo que mudou tudo: \"Eu não acho o livro ruim. Só queria que as irmãs se perdoassem mais cedo.\"\n\nDe repente, estávamos todos falando das nossas próprias famílias e das pessoas que ainda não perdoamos. A conversa durou duas horas, bem depois de acabarem os petiscos. Ninguém mudou de opinião sobre o livro, mas acho que nos entendemos melhor. É por isso que amo esse clube. Não é realmente sobre livros. Os livros são só uma desculpa para dizer a verdade a pessoas em quem confiamos.",
+  "palavras_chave": [
+   {
+    "en": "inherit",
+    "pt": "herdar"
+   },
+   {
+    "en": "heated",
+    "pt": "acalorado"
+   },
+   {
+    "en": "roll one's eyes",
+    "pt": "revirar os olhos"
+   },
+   {
+    "en": "forgive",
+    "pt": "perdoar"
+   },
+   {
+    "en": "excuse",
+    "pt": "desculpa/pretexto"
+   }
+  ],
+  "num_palavras": 198
+ },
+ {
+  "id": "lazer-b1-15",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "mudança de apartamento",
+  "titulo": "A Hand with the Boxes",
+  "texto_en": "Valeria: Thanks for coming. I honestly didn't think anyone would show up this early.\nKwame: Are you kidding? You helped me move twice. I owe you at least three boxes.\nValeria: Be careful with that one. It has all my plates.\nKwame: Got it. Where do you want the couch?\nValeria: Near the window, if it fits. But I'm not sure the door is wide enough.\nKwame: We could take off the legs. Do you have a screwdriver?\nValeria: Somewhere in that blue box. Hold on, I'll look.\nKwame: Take your time. Honestly, I'm glad you're staying in the neighborhood. If you had moved across the country, I would have been really sad.\nValeria: Same here. Besides, who else is going to feed my cat when I travel?\nKwame: Ha! I knew there was a reason. Come on, let's finish this before the pizza gets here.\nValeria: Deal. And the first slice is yours.",
+  "texto_pt": "Valeria: Obrigada por vir. Sinceramente, não achei que alguém fosse aparecer tão cedo.\nKwame: Está brincando? Você me ajudou a me mudar duas vezes. Eu te devo pelo menos três caixas.\nValeria: Cuidado com essa. Tem todos os meus pratos.\nKwame: Entendi. Onde você quer o sofá?\nValeria: Perto da janela, se couber. Mas não sei se a porta é larga o bastante.\nKwame: A gente pode tirar os pés. Você tem uma chave de fenda?\nValeria: Em algum lugar naquela caixa azul. Espera, vou procurar.\nKwame: Sem pressa. Sinceramente, fico feliz que você vai continuar no bairro. Se você tivesse se mudado para o outro lado do país, eu ficaria muito triste.\nValeria: Eu também. Além do mais, quem mais vai dar comida ao meu gato quando eu viajar?\nKwame: Ha! Sabia que tinha um motivo. Vamos, vamos terminar isso antes de a pizza chegar.\nValeria: Fechado. E a primeira fatia é sua.",
+  "palavras_chave": [
+   {
+    "en": "show up",
+    "pt": "aparecer"
+   },
+   {
+    "en": "owe",
+    "pt": "dever"
+   },
+   {
+    "en": "take your time",
+    "pt": "sem pressa"
+   },
+   {
+    "en": "hold on",
+    "pt": "espere"
+   },
+   {
+    "en": "deal",
+    "pt": "fechado/combinado"
+   }
+  ],
+  "num_palavras": 154
+ },
+ {
+  "id": "lazer-b1-16",
+  "nivel": "B1",
+  "tema": "lazer e relações",
+  "situacao": "natação",
+  "titulo": "Learning to Swim at Thirty",
+  "texto_en": "Until last year, I could not swim. I grew up far from the sea, and as a child, I was afraid of deep water. I always found excuses to stay on the shore while my friends jumped in. Eventually, I got tired of feeling left out.\n\nIn March, I signed up for an adult beginners' class at the community pool. On the first day, I stood at the edge, looking at the water, and nearly walked out. Then I noticed that the other six students looked just as nervous. One of them, a retired mechanic called Walter, whispered, \"If I can do it at sixty-eight, so can you.\" That made me smile, and I got in.\n\nProgress was slow. For weeks, I could only float with my face in the water for a few seconds. However, my instructor kept saying that confidence matters more than strength. Last week, I swam a full length of the pool without touching the bottom. Walter cheered louder than anybody.\n\nNext month, my friends are going to a lake house, and for the first time, I plan to jump in with them. I may not be a graceful swimmer, but I will be in the water.",
+  "texto_pt": "Até o ano passado, eu não sabia nadar. Cresci longe do mar e, quando criança, tinha medo de água funda. Eu sempre arrumava desculpas para ficar na beira enquanto meus amigos pulavam. Por fim, cansei de me sentir excluído.\n\nEm março, me inscrevi numa turma de iniciantes adultos na piscina comunitária. No primeiro dia, fiquei parado na borda olhando a água e quase fui embora. Então percebi que os outros seis alunos pareciam tão nervosos quanto eu. Um deles, um mecânico aposentado chamado Walter, sussurrou: \"Se eu consigo aos sessenta e oito, você também consegue.\" Isso me fez sorrir, e eu entrei.\n\nO progresso foi lento. Por semanas, eu só conseguia boiar com o rosto na água por alguns segundos. Porém, a instrutora repetia que confiança importa mais que força. Na semana passada, nadei a piscina inteira de ponta a ponta sem tocar o fundo. O Walter torceu mais alto que todo mundo.\n\nNo mês que vem, meus amigos vão a uma casa de lago e, pela primeira vez, pretendo pular com eles. Talvez eu não seja um nadador elegante, mas vou estar na água.",
+  "palavras_chave": [
+   {
+    "en": "shore",
+    "pt": "margem/beira"
+   },
+   {
+    "en": "left out",
+    "pt": "excluído"
+   },
+   {
+    "en": "float",
+    "pt": "boiar"
+   },
+   {
+    "en": "beginner",
+    "pt": "iniciante"
+   },
+   {
+    "en": "confidence",
+    "pt": "confiança"
+   }
+  ],
+  "num_palavras": 201
+ }
+]

@@ -9,9 +9,10 @@
   import EditarNota from "../lib/EditarNota.svelte";
   import { nucleo, type Baralho, type Busca } from "../lib/nucleo";
 
-  let { onestudar, focarBusca = false }: {
+  let { onestudar, focarBusca = false, onoclusao }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
     focarBusca?: boolean;
+    onoclusao?: () => void;
   } = $props();
 
   let baralhos = $state<Baralho[]>([]);
@@ -144,6 +145,9 @@
   async function editou(mudou: boolean) {
     if (mudou) await buscar();
   }
+  // colunas extras da busca (preferência deste aparelho)
+  let maisColunas = $state((() => { try { return localStorage.getItem("ritfer:busca-colunas") === "sim"; } catch { return false; } })());
+  $effect(() => { try { localStorage.setItem("ritfer:busca-colunas", maisColunas ? "sim" : "nao"); } catch { /* sem armazenamento */ } });
 </script>
 
 <svelte:window onkeydown={tecla} />
@@ -152,6 +156,7 @@
   <header>
     <h1>Baralhos</h1>
     <p class="sub">Escolha um baralho para estudar, ou procure um cartão para corrigir.</p>
+    {#if onoclusao}<button class="criar-oclusao" onclick={onoclusao}>Criar oclusão de imagem</button>{/if}
   </header>
 
   <form class="busca" role="search" onsubmit={(e) => { e.preventDefault(); buscar(); }}>
@@ -192,6 +197,7 @@
             Nenhum {busca.por === "nota" ? "nota" : "cartão"} com essa busca.
           {:else}
             {numero.format(busca.total)} {busca.por === "nota" ? (busca.total === 1 ? "nota" : "notas") : (busca.total === 1 ? "cartão" : "cartões")}{#if busca.total > busca.itens.length}; aqui, os {busca.itens.length} mais novos{/if}.
+            <label class="mais-colunas"><input type="checkbox" bind:checked={maisColunas} /> Lapsos, revisões, intervalo e recuperabilidade</label>
           {/if}
         </p>
         {#if busca.itens.length}
@@ -205,6 +211,12 @@
                     <span>{i.baralho}</span>
                     {#if i.vence}<span>{vence(i.vence)}</span>{/if}
                     {#if i.estado}<span class="estado">{nomeEstado[i.estado] ?? i.estado}</span>{/if}
+                    {#if maisColunas && busca?.por === "cartao"}
+                      {#if i.lapsos}<span>{i.lapsos} lapso{i.lapsos === "1" ? "" : "s"}</span>{/if}
+                      {#if i.revisoes}<span>{i.revisoes} revis{i.revisoes === "1" ? "ão" : "ões"}</span>{/if}
+                      {#if i.intervalo}<span>intervalo {i.intervalo}</span>{/if}
+                      {#if i.recuperabilidade}<span title="Chance estimada pelo FSRS de você lembrar hoje">lembra hoje: {i.recuperabilidade}</span>{/if}
+                    {/if}
                   </span>
                 </button>
               </li>
@@ -265,6 +277,11 @@
 {/if}
 
 <style>
+  .criar-oclusao { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 8px 14px; cursor: pointer; margin-top: var(--e2); }
+
+  .mais-colunas { display: inline-flex; gap: 6px; align-items: center; margin-left: var(--e3); color: var(--grafite); font-size: var(--t-1); }
+  .mais-colunas input { accent-color: var(--marca); }
+
   .tela {
     max-width: 860px;
     margin: 0 auto;
@@ -276,9 +293,9 @@
   h1 {
     margin: 0;
     font-size: var(--t5);
-    font-weight: 660;
-    font-stretch: 112%;
-    letter-spacing: -0.028em;
+    font-weight: var(--peso-titulo);
+    font-stretch: var(--largura-titulo);
+    letter-spacing: -0.012em;
     line-height: 1.04;
   }
   .sub { margin: var(--e3) 0 var(--e4); color: var(--grafite); font-size: var(--t1); }
@@ -374,7 +391,7 @@
     text-align: left;
     color: var(--tinta);
   }
-  .estudar:hover { color: var(--ritmo); }
+  .estudar:hover { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 3px; text-underline-offset: 3px; }
   tbody tr { transition: background var(--d-rapida); }
   tbody tr:hover { background: color-mix(in srgb, var(--superficie) 70%, transparent); }
   tbody tr.atual .estudar::after {
@@ -384,17 +401,18 @@
     height: 6px;
     margin-left: 8px;
     border-radius: 50%;
-    background: var(--ritmo);
+    background: var(--marca);
+    box-shadow: 0 0 0 1.5px var(--tinta);
     vertical-align: middle;
   }
-  .n { text-align: right; width: 1%; white-space: nowrap; font-weight: 600; font-stretch: 108%; }
+  .n { text-align: right; width: 1%; white-space: nowrap; font-weight: 600; font-stretch: var(--largura-titulo); }
   thead .n { font-weight: 540; font-stretch: 100%; }
   .novo { color: var(--c-novo); }
   .aprendizado { color: var(--c-aprendizado); }
   .revisao { color: var(--c-revisao); }
   .zero { color: var(--grafite); font-weight: 450; }
   .total { color: var(--grafite); font-weight: 450; }
-  .filtrado { margin-left: var(--e2); font-size: var(--t-1); color: var(--ritmo); font-weight: 560; }
+  .filtrado { margin-left: var(--e2); font-size: var(--t-1); color: var(--grafite); font-weight: 560; }
   .carregando { height: 40vh; }
 
   @media (max-width: 640px) {

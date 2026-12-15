@@ -1,0 +1,1566 @@
+[
+  {
+    "id": "saude-a1-01",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "marcar consulta",
+    "titulo": "Making an Appointment",
+    "texto_en": "Receptionist: Good morning. Dr. Lee's office.\nMaria: Hi. I need an appointment, please.\nReceptionist: Okay. What is the problem?\nMaria: My ear hurts. It hurts a lot.\nReceptionist: Can you come on Tuesday at ten?\nMaria: Tuesday is good. I work in the afternoon.\nReceptionist: Great. What is your last name?\nMaria: Santos. S-A-N-T-O-S.\nReceptionist: Thank you, Ms. Santos. See you on Tuesday.",
+    "texto_pt": "Recepcionista: Bom dia. Consultório do Dr. Lee.\nMaria: Oi. Eu preciso marcar uma consulta, por favor.\nRecepcionista: Certo. Qual é o problema?\nMaria: Meu ouvido está doendo. Dói muito.\nRecepcionista: A senhora pode vir na terça às dez?\nMaria: Terça é bom. Eu trabalho à tarde.\nRecepcionista: Ótimo. Qual é o seu sobrenome?\nMaria: Santos. S-A-N-T-O-S.\nRecepcionista: Obrigada, Sra. Santos. Até terça.",
+    "palavras_chave": [
+      {
+        "en": "appointment",
+        "pt": "consulta (horário marcado)"
+      },
+      {
+        "en": "hurts",
+        "pt": "dói"
+      },
+      {
+        "en": "last name",
+        "pt": "sobrenome"
+      },
+      {
+        "en": "See you on Tuesday",
+        "pt": "Até terça"
+      }
+    ],
+    "num_palavras": 63
+  },
+  {
+    "id": "saude-a1-02",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "sala de espera",
+    "titulo": "The Waiting Room",
+    "texto_en": "Karim is in the waiting room. There are ten chairs and eight people. A boy is reading a book. An old woman is looking at her phone. A baby is sleeping.\n\nKarim is nervous. He looks at the clock. It is two thirty. His appointment is at two forty-five.\n\nA nurse opens the door. She says, \"Karim Haddad?\"\n\nKarim stands up. \"Yes, that's me,\" he says.",
+    "texto_pt": "Karim está na sala de espera. Há dez cadeiras e oito pessoas. Um menino está lendo um livro. Uma senhora está olhando para o celular. Um bebê está dormindo.\n\nKarim está nervoso. Ele olha para o relógio. São duas e meia. A consulta dele é às duas e quarenta e cinco.\n\nUma enfermeira abre a porta. Ela diz: \"Karim Haddad?\"\n\nKarim se levanta. \"Sim, sou eu\", ele diz.",
+    "palavras_chave": [
+      {
+        "en": "waiting room",
+        "pt": "sala de espera"
+      },
+      {
+        "en": "nervous",
+        "pt": "nervoso"
+      },
+      {
+        "en": "nurse",
+        "pt": "enfermeiro(a)"
+      },
+      {
+        "en": "stands up",
+        "pt": "se levanta"
+      }
+    ],
+    "num_palavras": 66
+  },
+  {
+    "id": "saude-a1-03",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "dentista",
+    "titulo": "At the Dentist",
+    "texto_en": "Today I am at the dentist. I do not like it here. The chair is big and the light is bright.\n\nThe dentist is a kind woman. She says, \"Open your mouth, please.\" I open it. She looks at my teeth.\n\n\"No problems,\" she says. \"Your teeth are very good.\"\n\nI am happy. I brush my teeth two times a day. Now I can go home. The dentist gives me a new toothbrush. It is blue.",
+    "texto_pt": "Hoje eu estou no dentista. Eu não gosto daqui. A cadeira é grande e a luz é forte.\n\nA dentista é uma mulher simpática. Ela diz: \"Abra a boca, por favor.\" Eu abro. Ela olha os meus dentes.\n\n\"Nenhum problema\", ela diz. \"Seus dentes estão muito bons.\"\n\nEstou feliz. Eu escovo os dentes duas vezes por dia. Agora posso ir para casa. A dentista me dá uma escova de dente nova. Ela é azul.",
+    "palavras_chave": [
+      {
+        "en": "dentist",
+        "pt": "dentista"
+      },
+      {
+        "en": "teeth",
+        "pt": "dentes"
+      },
+      {
+        "en": "brush my teeth",
+        "pt": "escovar os dentes"
+      },
+      {
+        "en": "bright",
+        "pt": "forte, claro"
+      }
+    ],
+    "num_palavras": 76
+  },
+  {
+    "id": "saude-a1-04",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "farmácia",
+    "titulo": "At the Pharmacy",
+    "texto_en": "Victor: Hello. I have a cold.\nPharmacist: Do you have a cough?\nVictor: Yes, and my nose is red.\nPharmacist: This medicine is good for a cough. Please read the instructions inside the box.\nVictor: Okay. How much is it?\nPharmacist: Eight dollars.\nVictor: Can I pay by card?\nPharmacist: Yes, of course. Here is your bag.\nVictor: Thank you. Have a good day!",
+    "texto_pt": "Victor: Olá. Eu estou resfriado.\nFarmacêutica: Você está com tosse?\nVictor: Estou, e meu nariz está vermelho.\nFarmacêutica: Este remédio é bom para tosse. Por favor, leia as instruções que vêm dentro da caixa.\nVictor: Certo. Quanto custa?\nFarmacêutica: Oito dólares.\nVictor: Posso pagar com cartão?\nFarmacêutica: Pode, claro. Aqui está a sua sacola.\nVictor: Obrigado. Tenha um bom dia!",
+    "palavras_chave": [
+      {
+        "en": "cold",
+        "pt": "resfriado"
+      },
+      {
+        "en": "cough",
+        "pt": "tosse"
+      },
+      {
+        "en": "medicine",
+        "pt": "remédio"
+      },
+      {
+        "en": "pay by card",
+        "pt": "pagar com cartão"
+      }
+    ],
+    "num_palavras": 64
+  },
+  {
+    "id": "saude-a1-05",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "resfriado em casa",
+    "titulo": "Home with a Cold",
+    "texto_en": "I have a cold. My nose is red and I cannot smell my coffee. I have a small cough, too. I stay home today.\n\nI wear warm socks and a big sweater. I drink hot tea with honey. My sister calls me.\n\n\"How are you?\" she asks.\n\n\"I'm tired,\" I say, \"but I'm okay.\"\n\nI watch TV on the sofa. I want to go to work tomorrow.",
+    "texto_pt": "Estou resfriado. Meu nariz está vermelho e eu não consigo sentir o cheiro do meu café. Também estou com uma tosse leve. Hoje eu fico em casa.\n\nEu uso meias quentes e um blusão grande. Tomo chá quente com mel. Minha irmã me liga.\n\n\"Como você está?\", ela pergunta.\n\n\"Estou cansado\", eu digo, \"mas estou bem.\"\n\nEu assisto TV no sofá. Quero ir trabalhar amanhã.",
+    "palavras_chave": [
+      {
+        "en": "smell",
+        "pt": "sentir cheiro"
+      },
+      {
+        "en": "stay home",
+        "pt": "ficar em casa"
+      },
+      {
+        "en": "sweater",
+        "pt": "blusão, suéter"
+      },
+      {
+        "en": "honey",
+        "pt": "mel"
+      }
+    ],
+    "num_palavras": 67
+  },
+  {
+    "id": "saude-a1-06",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "dor nas costas",
+    "titulo": "A Sore Back",
+    "texto_en": "Tomás has back pain. It hurts when he sits at his desk. He sits for eight hours every day.\n\nToday he stands up and walks around the office. He goes to the kitchen and gets some water. His back feels a little better.\n\nHis friend Paula says, \"Let's take a short walk at lunch.\"\n\nTomás smiles. \"Good idea,\" he says. \"I need to move more.\"",
+    "texto_pt": "Tomás está com dor nas costas. Dói quando ele se senta na mesa de trabalho. Ele fica sentado oito horas por dia.\n\nHoje ele se levanta e anda pelo escritório. Vai até a cozinha e pega um pouco de água. As costas dele ficam um pouco melhores.\n\nA amiga dele, a Paula, diz: \"Vamos dar uma caminhada rápida na hora do almoço.\"\n\nTomás sorri. \"Boa ideia\", diz ele. \"Eu preciso me mexer mais.\"",
+    "palavras_chave": [
+      {
+        "en": "back",
+        "pt": "costas"
+      },
+      {
+        "en": "pain",
+        "pt": "dor"
+      },
+      {
+        "en": "desk",
+        "pt": "mesa de trabalho"
+      },
+      {
+        "en": "walk",
+        "pt": "caminhada"
+      }
+    ],
+    "num_palavras": 65
+  },
+  {
+    "id": "saude-a1-07",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "academia",
+    "titulo": "Evening at the Gym",
+    "texto_en": "Lina goes to the gym on Monday, Wednesday, and Friday. She gets there at six in the evening.\n\nFirst, she walks on a machine for ten minutes. Then she lifts small weights. A man at the gym says hello. He is her neighbor. They talk for a minute.\n\nLina is tired, but she feels good. She drinks some water and puts her bag on her shoulder.\n\n\"See you on Wednesday,\" she says.",
+    "texto_pt": "A Lina vai à academia na segunda, na quarta e na sexta. Ela chega às seis da tarde.\n\nPrimeiro, ela caminha numa esteira por dez minutos. Depois, levanta pesos pequenos. Um homem da academia diz oi. Ele é vizinho dela. Eles conversam por um minuto.\n\nA Lina está cansada, mas se sente bem. Ela bebe um pouco de água e põe a bolsa no ombro.\n\n\"Até quarta\", ela diz.",
+    "palavras_chave": [
+      {
+        "en": "gym",
+        "pt": "academia"
+      },
+      {
+        "en": "machine",
+        "pt": "aparelho, esteira"
+      },
+      {
+        "en": "weights",
+        "pt": "pesos"
+      },
+      {
+        "en": "neighbor",
+        "pt": "vizinho(a)"
+      }
+    ],
+    "num_palavras": 72
+  },
+  {
+    "id": "saude-a1-08",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "corrida no parque",
+    "titulo": "Saturday Run",
+    "texto_en": "Every Saturday morning, I run in the park. The park is near my house. There are many trees and a small lake.\n\nI see people with dogs. I see children on bikes. I run slowly. I cannot run very far yet.\n\nAfter twenty minutes, I stop and walk. The air is fresh and the sun is warm. I like this time. It is quiet and I feel strong.",
+    "texto_pt": "Todo sábado de manhã, eu corro no parque. O parque fica perto da minha casa. Há muitas árvores e um lago pequeno.\n\nVejo pessoas com cachorros. Vejo crianças de bicicleta. Eu corro devagar. Ainda não consigo correr muito longe.\n\nDepois de vinte minutos, eu paro e caminho. O ar está fresco e o sol está quente. Eu gosto desse horário. É tranquilo e eu me sinto forte.",
+    "palavras_chave": [
+      {
+        "en": "run",
+        "pt": "correr"
+      },
+      {
+        "en": "slowly",
+        "pt": "devagar"
+      },
+      {
+        "en": "fresh",
+        "pt": "fresco"
+      },
+      {
+        "en": "strong",
+        "pt": "forte"
+      }
+    ],
+    "num_palavras": 68
+  },
+  {
+    "id": "saude-a1-09",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "aula de ioga",
+    "titulo": "Yoga Class",
+    "texto_en": "Kavya has a yoga class at seven. The room is quiet and warm. There are twelve mats on the floor. The teacher has a soft voice.\n\n\"Sit down and close your eyes,\" she says. \"Breathe in. Breathe out.\"\n\nKavya breathes slowly. Her shoulders are not tight now. One pose is hard for her. Her leg shakes, but she does not stop.\n\nAfter the class, she feels calm. \"See you next week,\" the teacher says.",
+    "texto_pt": "A Kavya tem aula de ioga às sete. A sala é silenciosa e aconchegante. Há doze tapetes no chão. A professora tem uma voz suave.\n\n\"Sentem-se e fechem os olhos\", ela diz. \"Inspirem. Expirem.\"\n\nA Kavya respira devagar. Os ombros dela não estão mais tensos. Uma posição é difícil para ela. A perna dela treme, mas ela não para.\n\nDepois da aula, ela se sente calma. \"Até a semana que vem\", diz a professora.",
+    "palavras_chave": [
+      {
+        "en": "breathe",
+        "pt": "respirar"
+      },
+      {
+        "en": "mat",
+        "pt": "tapete (de ioga)"
+      },
+      {
+        "en": "tight",
+        "pt": "tenso, duro"
+      },
+      {
+        "en": "calm",
+        "pt": "calmo(a)"
+      }
+    ],
+    "num_palavras": 74
+  },
+  {
+    "id": "saude-a1-10",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "dormir mal",
+    "titulo": "A Bad Week for Sleep",
+    "texto_en": "I am not sleeping well this week. I go to bed at eleven, but I cannot fall asleep. I look at my phone. Then I think about work.\n\nAt three in the morning, I am still awake. In the morning, I am very tired. My eyes are red.\n\nTonight I want to try something new. I put my phone in the kitchen. I read a book in bed. Maybe I can sleep.",
+    "texto_pt": "Eu não estou dormindo bem esta semana. Vou para a cama às onze, mas não pego no sono. Fico olhando o celular. Depois penso no trabalho.\n\nÀs três da manhã, eu ainda estou acordado. De manhã, fico muito cansado. Meus olhos ficam vermelhos.\n\nHoje à noite quero tentar algo novo. Vou deixar o celular na cozinha. Vou ler um livro na cama. Talvez eu consiga dormir.",
+    "palavras_chave": [
+      {
+        "en": "fall asleep",
+        "pt": "pegar no sono"
+      },
+      {
+        "en": "awake",
+        "pt": "acordado"
+      },
+      {
+        "en": "tired",
+        "pt": "cansado"
+      },
+      {
+        "en": "try",
+        "pt": "tentar"
+      }
+    ],
+    "num_palavras": 72
+  },
+  {
+    "id": "saude-a1-11",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "beber água",
+    "titulo": "A Big Bottle",
+    "texto_en": "Jonah: You have a headache again?\nNina: Yes. My head hurts.\nJonah: How much water do you drink?\nNina: Not much. One cup, maybe.\nJonah: That is not much. Look, I have a big bottle. I drink from it all day.\nNina: Is it heavy?\nJonah: A little. But it helps me.\nNina: Okay. I can try. Can I have some now?\nJonah: Sure. Here you go.",
+    "texto_pt": "Jonah: Você está com dor de cabeça de novo?\nNina: Estou. Minha cabeça está doendo.\nJonah: Quanta água você bebe?\nNina: Não muita. Um copo, talvez.\nJonah: Isso é pouco. Olha, eu tenho uma garrafa grande. Bebo dela o dia todo.\nNina: Ela é pesada?\nJonah: Um pouco. Mas me ajuda.\nNina: Tá bom. Posso tentar. Posso tomar um pouco agora?\nJonah: Claro. Toma aqui.",
+    "palavras_chave": [
+      {
+        "en": "headache",
+        "pt": "dor de cabeça"
+      },
+      {
+        "en": "bottle",
+        "pt": "garrafa"
+      },
+      {
+        "en": "heavy",
+        "pt": "pesado"
+      },
+      {
+        "en": "Here you go",
+        "pt": "Aqui está, toma"
+      }
+    ],
+    "num_palavras": 67
+  },
+  {
+    "id": "saude-a1-12",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "café da manhã",
+    "titulo": "Breakfast with Diego",
+    "texto_en": "Diego eats breakfast at home every day. Today he has eggs, toast, and an orange. His mother puts a glass of milk on the table.\n\n\"Eat slowly,\" she says.\n\n\"I cannot,\" Diego says. \"The bus comes at seven.\"\n\nHe eats his eggs fast. Then he takes the orange and his bag. At the door, he says, \"I can eat the orange on the bus!\"\n\nHis mother laughs. \"Okay. Have a good day.\"",
+    "texto_pt": "O Diego toma café da manhã em casa todos os dias. Hoje ele come ovos, torrada e uma laranja. A mãe dele põe um copo de leite na mesa.\n\n\"Coma devagar\", ela diz.\n\n\"Não dá\", diz o Diego. \"O ônibus passa às sete.\"\n\nEle come os ovos rápido. Depois pega a laranja e a mochila. Na porta, diz: \"Posso comer a laranja no ônibus!\"\n\nA mãe ri. \"Tá bom. Tenha um bom dia.\"",
+    "palavras_chave": [
+      {
+        "en": "breakfast",
+        "pt": "café da manhã"
+      },
+      {
+        "en": "toast",
+        "pt": "torrada"
+      },
+      {
+        "en": "slowly",
+        "pt": "devagar"
+      },
+      {
+        "en": "fast",
+        "pt": "rápido"
+      }
+    ],
+    "num_palavras": 72
+  },
+  {
+    "id": "saude-a1-13",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "corte no dedo",
+    "titulo": "A Small Cut",
+    "texto_en": "Emma cuts her finger in the kitchen. There is a little blood. She is not scared.\n\nShe goes to the bathroom and washes her hand with water. Her brother Jack comes in.\n\n\"Are you okay?\" he asks.\n\n\"Yes, it is small,\" she says.\n\nJack gets a bandage from the box. He puts it on her finger.\n\n\"Thank you,\" she says. \"Now I can finish dinner.\"",
+    "texto_pt": "A Emma corta o dedo na cozinha. Há um pouco de sangue. Ela não se assusta.\n\nEla vai ao banheiro e lava a mão com água. O irmão dela, o Jack, entra.\n\n\"Você está bem?\", ele pergunta.\n\n\"Estou, é um corte pequeno\", ela diz.\n\nO Jack pega um curativo na caixa. Ele coloca no dedo dela.\n\n\"Obrigada\", ela diz. \"Agora posso terminar o jantar.\"",
+    "palavras_chave": [
+      {
+        "en": "cut",
+        "pt": "cortar"
+      },
+      {
+        "en": "blood",
+        "pt": "sangue"
+      },
+      {
+        "en": "bandage",
+        "pt": "curativo"
+      },
+      {
+        "en": "scared",
+        "pt": "assustado(a)"
+      }
+    ],
+    "num_palavras": 65
+  },
+  {
+    "id": "saude-a1-14",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "bilhete para quem está doente",
+    "titulo": "A Note for Ahmed",
+    "texto_en": "Dear Ahmed,\n\nI am at work now. I come home at six. You are sick today, so please stay in bed.\n\nThere is soup in the kitchen. It is in the blue pot. There is juice in the refrigerator. Your medicine is on the table.\n\nPlease drink water and rest. Do not go to school today.\n\nPlease call me if you need help. I can come home early.\n\nLove,\nMom",
+    "texto_pt": "Querido Ahmed,\n\nEstou no trabalho agora. Volto para casa às seis. Você está doente hoje, então fique na cama, por favor.\n\nTem sopa na cozinha. Está na panela azul. Tem suco na geladeira. O seu remédio está em cima da mesa.\n\nBeba água e descanse. Não vá à escola hoje.\n\nMe ligue se precisar de ajuda. Posso voltar mais cedo.\n\nCom carinho,\nMamãe",
+    "palavras_chave": [
+      {
+        "en": "sick",
+        "pt": "doente"
+      },
+      {
+        "en": "stay in bed",
+        "pt": "ficar na cama"
+      },
+      {
+        "en": "soup",
+        "pt": "sopa"
+      },
+      {
+        "en": "refrigerator",
+        "pt": "geladeira"
+      }
+    ],
+    "num_palavras": 70
+  },
+  {
+    "id": "saude-a1-15",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "exame de vista",
+    "titulo": "New Glasses",
+    "texto_en": "Mr. Park cannot read the small words in the newspaper. His daughter takes him to the eye doctor.\n\nThe doctor says, \"Look at the wall. Can you read the letters?\"\n\nMr. Park reads the big letters. He cannot read the small ones.\n\n\"You need glasses,\" says the doctor.\n\nMr. Park chooses a pair of black glasses. He puts them on and looks at the newspaper.\n\n\"Now I can see!\" he says.",
+    "texto_pt": "O Sr. Park não consegue ler as palavras pequenas do jornal. A filha dele o leva ao oftalmologista.\n\nO médico diz: \"Olhe para a parede. O senhor consegue ler as letras?\"\n\nO Sr. Park lê as letras grandes. Ele não consegue ler as pequenas.\n\n\"O senhor precisa de óculos\", diz o médico.\n\nO Sr. Park escolhe um par de óculos pretos. Ele os põe e olha para o jornal.\n\n\"Agora eu consigo enxergar!\", diz ele.",
+    "palavras_chave": [
+      {
+        "en": "eye doctor",
+        "pt": "oftalmologista"
+      },
+      {
+        "en": "glasses",
+        "pt": "óculos"
+      },
+      {
+        "en": "letters",
+        "pt": "letras"
+      },
+      {
+        "en": "newspaper",
+        "pt": "jornal"
+      }
+    ],
+    "num_palavras": 71
+  },
+  {
+    "id": "saude-a1-16",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "vacina",
+    "titulo": "The Flu Shot",
+    "texto_en": "Today I am getting a flu shot. I do not like needles. The nurse is very nice.\n\nShe says, \"Sit here, please. Look at the window.\"\n\nI look at the window. There is a bird in a tree.\n\n\"Done,\" says the nurse.\n\nI feel only a small pinch. She puts a little bandage on my arm. My arm is a bit sore, but I am fine. I can do this again next year.",
+    "texto_pt": "Hoje eu tomo a vacina da gripe. Eu não gosto de agulhas. A enfermeira é muito simpática.\n\nEla diz: \"Sente aqui, por favor. Olhe para a janela.\"\n\nEu olho para a janela. Tem um passarinho numa árvore.\n\n\"Pronto\", diz a enfermeira.\n\nSinto só uma picadinha. Ela coloca um curativo pequeno no meu braço. Meu braço fica um pouco dolorido, mas estou bem. No ano que vem, posso tomar de novo.",
+    "palavras_chave": [
+      {
+        "en": "flu shot",
+        "pt": "vacina da gripe"
+      },
+      {
+        "en": "needle",
+        "pt": "agulha"
+      },
+      {
+        "en": "sore",
+        "pt": "dolorido"
+      },
+      {
+        "en": "proud",
+        "pt": "orgulhoso(a)"
+      }
+    ],
+    "num_palavras": 73
+  },
+  {
+    "id": "saude-a1-17",
+    "nivel": "A1",
+    "tema": "saúde e corpo",
+    "situacao": "dor de barriga",
+    "titulo": "A Stomachache",
+    "texto_en": "Rosa has a stomachache after lunch. She feels hot and she does not want to eat.\n\nHer husband, Ali, touches her head. \"You are warm,\" he says. He brings her a glass of water.\n\nRosa sits on the sofa. \"I think I ate too fast,\" she says.\n\n\"Maybe,\" says Ali. \"Stay here. I can call the doctor if you want.\"\n\n\"Not now,\" says Rosa. \"Let's wait one hour.\"",
+    "texto_pt": "A Rosa está com dor de barriga depois do almoço. Ela sente calor e não quer comer.\n\nO marido dela, o Ali, toca a testa dela. \"Você está quente\", ele diz. Ele traz um copo de água.\n\nA Rosa se senta no sofá. \"Acho que comi rápido demais\", ela diz.\n\n\"Talvez\", diz o Ali. \"Fique aqui. Eu posso ligar para o médico, se você quiser.\"\n\n\"Agora não\", diz a Rosa. \"Vamos esperar uma hora.\"",
+    "palavras_chave": [
+      {
+        "en": "stomachache",
+        "pt": "dor de barriga"
+      },
+      {
+        "en": "husband",
+        "pt": "marido"
+      },
+      {
+        "en": "sofa",
+        "pt": "sofá"
+      },
+      {
+        "en": "wait",
+        "pt": "esperar"
+      }
+    ],
+    "num_palavras": 68
+  },
+  {
+    "id": "saude-a2-01",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "explicar sintomas ao médico",
+    "titulo": "What Seems to Be the Problem?",
+    "texto_en": "Dr. Mensah: Good afternoon, Mr. Silva. What seems to be the problem?\nMr. Silva: I have a sore throat. It started three days ago. It hurts when I swallow.\nDr. Mensah: Do you have a fever?\nMr. Silva: Yes, a little. Last night my temperature was 100 degrees.\nDr. Mensah: Is there anything else? A cough, or a headache?\nMr. Silva: I coughed a lot yesterday, and I felt very tired. I stayed in bed all day.\nDr. Mensah: Okay. Let me look at your throat. Open your mouth wide, please.\nMr. Silva: Ahhh. Is it bad?\nDr. Mensah: It is red, but I don't see anything strange. Let me check a few more things.",
+    "texto_pt": "Dr. Mensah: Boa tarde, Sr. Silva. Qual parece ser o problema?\nSr. Silva: Estou com dor de garganta. Começou há três dias. Dói quando eu engulo.\nDr. Mensah: O senhor tem febre?\nSr. Silva: Tenho, um pouco. Ontem à noite minha temperatura era de 37,8 graus.\nDr. Mensah: Mais alguma coisa? Tosse ou dor de cabeça?\nSr. Silva: Tossi muito ontem e me senti muito cansado. Fiquei de cama o dia todo.\nDr. Mensah: Certo. Deixe-me olhar a sua garganta. Abra bem a boca, por favor.\nSr. Silva: Aaah. Está feia?\nDr. Mensah: Está vermelha, mas não vejo nada estranho. Deixe-me conferir mais algumas coisas.",
+    "palavras_chave": [
+      {
+        "en": "sore throat",
+        "pt": "dor de garganta"
+      },
+      {
+        "en": "swallow",
+        "pt": "engolir"
+      },
+      {
+        "en": "fever",
+        "pt": "febre"
+      },
+      {
+        "en": "temperature",
+        "pt": "temperatura"
+      },
+      {
+        "en": "Let me check",
+        "pt": "deixe-me conferir"
+      }
+    ],
+    "num_palavras": 115
+  },
+  {
+    "id": "saude-a2-02",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "gripe",
+    "titulo": "My Worst Flu",
+    "texto_en": "Last winter I got the flu, and it was the worst week of my year. On Monday I woke up with a high fever and my whole body hurt. I could not even get out of bed to make a sandwich.\n\nMy roommate, Dan, was very kind. He made soup, brought me tea, and called my boss for me. I slept almost all day, and at night I had strange dreams.\n\nBy Thursday, I felt a little better. I was still weak, but I was hungry again. That was a good sign.\n\nI went back to work the next Monday. Now I always tell people to rest when they are sick. It is easier than being sick for two weeks.",
+    "texto_pt": "No inverno passado eu peguei gripe, e foi a pior semana do meu ano. Na segunda-feira acordei com febre alta e o corpo todo doía. Eu não conseguia nem sair da cama para fazer um sanduíche.\n\nMeu colega de apartamento, o Dan, foi muito gentil. Ele fez sopa, trouxe chá e ligou para o meu chefe por mim. Eu dormi quase o dia todo e, à noite, tive sonhos estranhos.\n\nNa quinta, eu me senti um pouco melhor. Ainda estava fraco, mas já tinha fome de novo. Era um bom sinal.\n\nVoltei ao trabalho na segunda seguinte. Hoje eu sempre digo às pessoas para descansarem quando estão doentes. É mais fácil do que ficar doente por duas semanas.",
+    "palavras_chave": [
+      {
+        "en": "flu",
+        "pt": "gripe"
+      },
+      {
+        "en": "fever",
+        "pt": "febre"
+      },
+      {
+        "en": "roommate",
+        "pt": "colega de apartamento"
+      },
+      {
+        "en": "weak",
+        "pt": "fraco(a)"
+      },
+      {
+        "en": "rest",
+        "pt": "descansar"
+      }
+    ],
+    "num_palavras": 120
+  },
+  {
+    "id": "saude-a2-03",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "ligar para a emergência",
+    "titulo": "Calling 911",
+    "texto_en": "Operator: 911. What is your emergency?\nJade: My neighbor fell down the stairs. He is on the floor, and he can't stand up.\nOperator: Is he awake?\nJade: Yes, he is awake, but he is in a lot of pain. His leg looks strange.\nOperator: What is your address?\nJade: 24 Maple Street, apartment 3.\nOperator: Okay. Help is on the way. Please don't move him. Can you stay with him?\nJade: Yes, I am sitting next to him now. He is cold, so I brought a blanket.\nOperator: Good. Stay on the phone with me until the ambulance gets there.",
+    "texto_pt": "Atendente: 911. Qual é a emergência?\nJade: Meu vizinho caiu da escada. Ele está no chão e não consegue se levantar.\nAtendente: Ele está consciente?\nJade: Está, mas sente muita dor. A perna dele parece estranha.\nAtendente: Qual é o endereço?\nJade: Rua Maple, 24, apartamento 3.\nAtendente: Certo. A ajuda já está a caminho. Por favor, não o mova. A senhora pode ficar com ele?\nJade: Posso, estou sentada ao lado dele agora. Ele está com frio, então trouxe um cobertor.\nAtendente: Ótimo. Fique no telefone comigo até a ambulância chegar.",
+    "palavras_chave": [
+      {
+        "en": "emergency",
+        "pt": "emergência"
+      },
+      {
+        "en": "fell down",
+        "pt": "caiu"
+      },
+      {
+        "en": "Help is on the way",
+        "pt": "a ajuda está a caminho"
+      },
+      {
+        "en": "ambulance",
+        "pt": "ambulância"
+      },
+      {
+        "en": "stay on the phone",
+        "pt": "fique na linha"
+      }
+    ],
+    "num_palavras": 101
+  },
+  {
+    "id": "saude-a2-04",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "plano de saúde",
+    "titulo": "Questions About Insurance",
+    "texto_en": "Clara: Hi, I have a question about my health insurance. I went to see a doctor last week, and I got a bill for 150 dollars.\nAgent: Let me look at your account. Did you see a doctor in our network?\nClara: I don't know. How can I check?\nAgent: There is a list on our website. Which clinic did you visit?\nClara: Green Valley Clinic.\nAgent: Oh, I see the problem. That clinic is not in our network, so we only pay half.\nClara: That's a surprise. Nobody told me.\nAgent: I'm sorry about that. Next time, call us before you make an appointment. It's cheaper.\nClara: Thanks. I will do that.",
+    "texto_pt": "Clara: Olá, tenho uma dúvida sobre o meu plano de saúde. Fui ao médico na semana passada e recebi uma conta de 150 dólares.\nAtendente: Vou olhar a sua conta. A senhora consultou com um médico da nossa rede?\nClara: Não sei. Como posso conferir?\nAtendente: Há uma lista no nosso site. Qual clínica a senhora visitou?\nClara: A Clínica Green Valley.\nAtendente: Ah, já vi o problema. Essa clínica não faz parte da nossa rede, então pagamos só metade.\nClara: Que surpresa. Ninguém me avisou.\nAtendente: Sinto muito por isso. Da próxima vez, ligue para nós antes de marcar a consulta. Sai mais barato.\nClara: Obrigada. Vou fazer isso.",
+    "palavras_chave": [
+      {
+        "en": "health insurance",
+        "pt": "plano de saúde"
+      },
+      {
+        "en": "bill",
+        "pt": "conta, fatura"
+      },
+      {
+        "en": "network",
+        "pt": "rede credenciada"
+      },
+      {
+        "en": "clinic",
+        "pt": "clínica"
+      },
+      {
+        "en": "cheaper",
+        "pt": "mais barato"
+      }
+    ],
+    "num_palavras": 113
+  },
+  {
+    "id": "saude-a2-05",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "mudar a alimentação",
+    "titulo": "Cooking at Home",
+    "texto_en": "I used to eat out almost every day. I ordered pizza on Mondays, burgers on Wednesdays, and noodles on the weekend. It was easy, but I often felt tired and heavy after meals.\n\nLast month I decided to cook more at home. At first, it was hard. I burned the rice twice, and my first soup tasted like water. But my grandmother gave me some simple recipes, and I started to improve.\n\nNow I cook four or five times a week. I add vegetables to almost everything. I also take my lunch to work, so I spend less money.\n\nI am not perfect. Sometimes I still order pizza. But I feel lighter, and I enjoy cooking more than I expected.",
+    "texto_pt": "Eu costumava comer fora quase todos os dias. Pedia pizza na segunda, hambúrguer na quarta e macarrão no fim de semana. Era fácil, mas eu muitas vezes me sentia cansado e pesado depois das refeições.\n\nNo mês passado, decidi cozinhar mais em casa. No começo foi difícil. Queimei o arroz duas vezes, e a minha primeira sopa tinha gosto de água. Mas a minha avó me deu algumas receitas simples e eu comecei a melhorar.\n\nAgora eu cozinho quatro ou cinco vezes por semana. Coloco legumes em quase tudo. Também levo almoço para o trabalho, então gasto menos dinheiro.\n\nNão sou perfeito. Às vezes ainda peço pizza. Mas me sinto mais leve e gosto de cozinhar mais do que eu esperava.",
+    "palavras_chave": [
+      {
+        "en": "eat out",
+        "pt": "comer fora"
+      },
+      {
+        "en": "used to",
+        "pt": "costumava"
+      },
+      {
+        "en": "recipe",
+        "pt": "receita"
+      },
+      {
+        "en": "vegetables",
+        "pt": "legumes, verduras"
+      },
+      {
+        "en": "improve",
+        "pt": "melhorar"
+      }
+    ],
+    "num_palavras": 120
+  },
+  {
+    "id": "saude-a2-06",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "estresse e ansiedade",
+    "titulo": "A Head Full of Thoughts",
+    "texto_en": "Before my big exam, I could not stop thinking. My heart beat fast, my hands felt cold, and I could not eat. I was worried that I would forget everything.\n\nMy older brother noticed that I was upset. He said, \"Let's go for a walk.\" We walked around the neighborhood for an hour. I told him about my fears, and he listened. He did not give me advice. He just listened.\n\nThat night I wrote down my worries on a piece of paper. Some of them looked silly when I saw them in writing.\n\nI still felt nervous the next morning, but it was easier to breathe. Talking to someone helped me a lot.",
+    "texto_pt": "Antes da minha prova importante, eu não conseguia parar de pensar. Meu coração batia rápido, minhas mãos ficavam frias e eu não conseguia comer. Eu tinha medo de esquecer tudo.\n\nMeu irmão mais velho percebeu que eu estava chateado. Ele disse: \"Vamos dar uma volta.\" Andamos pelo bairro durante uma hora. Contei a ele os meus medos, e ele ouviu. Não me deu conselhos. Só ouviu.\n\nNaquela noite, escrevi as minhas preocupações num papel. Algumas pareciam bobas quando eu as via escritas.\n\nNa manhã seguinte eu ainda estava nervoso, mas ficou mais fácil respirar. Conversar com alguém me ajudou muito.",
+    "palavras_chave": [
+      {
+        "en": "worried",
+        "pt": "preocupado(a)"
+      },
+      {
+        "en": "upset",
+        "pt": "chateado(a), abalado(a)"
+      },
+      {
+        "en": "neighborhood",
+        "pt": "bairro"
+      },
+      {
+        "en": "worries",
+        "pt": "preocupações"
+      },
+      {
+        "en": "nervous",
+        "pt": "nervoso(a)"
+      }
+    ],
+    "num_palavras": 114
+  },
+  {
+    "id": "saude-a2-07",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "voltar a se exercitar",
+    "titulo": "Starting Again",
+    "texto_en": "Nora stopped exercising two years ago. Last Saturday she decided to start again. She is not going to run or lift weights yet. Her plan is much smaller. She is going to walk for fifteen minutes after dinner, three days a week.\n\nOn the first evening, she put on her old sneakers and walked around the block. It was colder than she expected, and her legs felt slow. But when she got home, she felt proud.\n\n\"It's only fifteen minutes,\" she told her sister on the phone. \"But it's better than nothing.\"\n\nHer sister laughed. \"That's how everybody starts. Next month, maybe you'll walk for thirty minutes.\"\n\nNora smiled. \"Maybe. First, let me get through this week.\"",
+    "texto_pt": "A Nora parou de fazer exercício há dois anos. No último sábado, ela decidiu recomeçar. Ela ainda não vai correr nem levantar peso. O plano dela é bem menor. Ela vai caminhar quinze minutos depois do jantar, três dias por semana.\n\nNa primeira noite, ela calçou os tênis velhos e deu uma volta no quarteirão. Estava mais frio do que ela esperava, e as pernas dela estavam lentas. Mas, quando chegou em casa, ela se sentiu orgulhosa.\n\n\"São só quinze minutos\", ela disse à irmã ao telefone. \"Mas é melhor do que nada.\"\n\nA irmã riu. \"É assim que todo mundo começa. No mês que vem, talvez você ande por trinta minutos.\"\n\nA Nora sorriu. \"Talvez. Primeiro, deixe eu passar por esta semana.\"",
+    "palavras_chave": [
+      {
+        "en": "exercise",
+        "pt": "fazer exercício"
+      },
+      {
+        "en": "going to",
+        "pt": "vai (planos)"
+      },
+      {
+        "en": "sneakers",
+        "pt": "tênis"
+      },
+      {
+        "en": "around the block",
+        "pt": "no quarteirão"
+      },
+      {
+        "en": "better than nothing",
+        "pt": "melhor do que nada"
+      }
+    ],
+    "num_palavras": 117
+  },
+  {
+    "id": "saude-a2-08",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "dente quebrado",
+    "titulo": "A Broken Tooth",
+    "texto_en": "Last Friday I bit into a hard piece of candy, and I heard a small crack. One of my back teeth had a broken corner. It did not hurt much, but my tongue kept touching the sharp edge.\n\nI called the dentist on Monday morning, and they had an opening that same day. The dentist looked at the tooth and took a quick picture of it. \"It's a small break,\" she said. \"I can fix it today.\"\n\nI was afraid of the drill, but she explained everything before she started. She also gave me something so I could not feel the pain. The whole visit took about forty minutes.\n\nNow my tooth looks normal again. I'm not going to eat hard candy anymore.",
+    "texto_pt": "Na sexta passada eu mordi uma bala dura e ouvi um pequeno estalo. Um dos meus dentes de trás ficou com um pedaço quebrado. Não doeu muito, mas minha língua não parava de tocar na ponta afiada.\n\nLiguei para o dentista na segunda de manhã, e eles tinham um horário vago no mesmo dia. A dentista olhou o dente e tirou uma foto rápida. \"É uma quebra pequena\", ela disse. \"Posso consertar hoje.\"\n\nEu tinha medo da broca, mas ela explicou tudo antes de começar. Também me deu uma coisa para eu não sentir dor. A consulta toda durou uns quarenta minutos.\n\nAgora meu dente parece normal de novo. Não vou mais comer bala dura.",
+    "palavras_chave": [
+      {
+        "en": "bit",
+        "pt": "mordi"
+      },
+      {
+        "en": "crack",
+        "pt": "estalo, rachadura"
+      },
+      {
+        "en": "tongue",
+        "pt": "língua"
+      },
+      {
+        "en": "drill",
+        "pt": "broca"
+      },
+      {
+        "en": "opening",
+        "pt": "horário vago"
+      }
+    ],
+    "num_palavras": 123
+  },
+  {
+    "id": "saude-a2-09",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "remédio com receita",
+    "titulo": "A Prescription",
+    "texto_en": "Pharmacist: Hello. How can I help you?\nTariq: I have a prescription from my doctor. Is it ready?\nPharmacist: Let me check. What is your name?\nTariq: Tariq Rahman.\nPharmacist: Yes, here it is. Do you have any questions?\nTariq: I forgot what the doctor said. Should I take it with food?\nPharmacist: The label says to take it with a meal. And take it for the number of days on the label.\nTariq: Okay. Can I drink coffee with it?\nPharmacist: I'm not sure. Please ask your doctor or read the paper inside the box. That is the safest way.",
+    "texto_pt": "Farmacêutica: Olá. Como posso ajudar?\nTariq: Tenho uma receita do meu médico. Já está pronta?\nFarmacêutica: Vou conferir. Qual é o seu nome?\nTariq: Tariq Rahman.\nFarmacêutica: Sim, aqui está. O senhor tem alguma dúvida?\nTariq: Esqueci o que o médico disse. Devo tomar com comida?\nFarmacêutica: O rótulo diz para tomar durante uma refeição. E tome pelo número de dias indicado no rótulo.\nTariq: Certo. Posso tomar café junto?\nFarmacêutica: Não tenho certeza. Pergunte ao seu médico ou leia o papel que vem dentro da caixa. Essa é a forma mais segura.",
+    "palavras_chave": [
+      {
+        "en": "prescription",
+        "pt": "receita médica"
+      },
+      {
+        "en": "ready",
+        "pt": "pronto(a)"
+      },
+      {
+        "en": "label",
+        "pt": "rótulo"
+      },
+      {
+        "en": "take",
+        "pt": "tomar (remédio)"
+      },
+      {
+        "en": "safest",
+        "pt": "mais seguro"
+      }
+    ],
+    "num_palavras": 101
+  },
+  {
+    "id": "saude-a2-10",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "mensagens sobre dormir mal",
+    "titulo": "Late-Night Messages",
+    "texto_en": "Eva: Are you awake?\nJoel: Yes. It's 2 a.m. and I can't sleep again.\nEva: Same here. I tried reading, but I just kept looking at the clock.\nJoel: I drank coffee at five yesterday. That was a mistake.\nEva: Ha, probably. I think my problem is stress. My mind keeps going.\nJoel: Last week I turned off my phone at ten, and I slept better.\nEva: Maybe I'll try that tomorrow. My phone is the first thing I check every night, and then I can't stop.\nJoel: Good luck. I'm going to make some warm milk.\nEva: Sounds nice. Goodnight, even if it's a little late!",
+    "texto_pt": "Eva: Você está acordado?\nJoel: Estou. São duas da manhã e eu não consigo dormir de novo.\nEva: Eu também não. Tentei ler, mas só fiquei olhando o relógio.\nJoel: Eu tomei café às cinco ontem. Foi um erro.\nEva: Haha, provavelmente. Acho que o meu problema é estresse. Minha cabeça não para.\nJoel: Semana passada eu desliguei o celular às dez e dormi melhor.\nEva: Talvez eu tente isso amanhã. O celular é a primeira coisa que eu olho toda noite, e depois não consigo parar.\nJoel: Boa sorte. Eu vou fazer um leite quente.\nEva: Parece bom. Boa noite, mesmo que seja um pouco tarde!",
+    "palavras_chave": [
+      {
+        "en": "can't sleep",
+        "pt": "não conseguir dormir"
+      },
+      {
+        "en": "mistake",
+        "pt": "erro"
+      },
+      {
+        "en": "stress",
+        "pt": "estresse"
+      },
+      {
+        "en": "turn off",
+        "pt": "desligar"
+      },
+      {
+        "en": "Good luck",
+        "pt": "boa sorte"
+      }
+    ],
+    "num_palavras": 107
+  },
+  {
+    "id": "saude-a2-11",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "natação",
+    "titulo": "The Swimming Pool",
+    "texto_en": "Marcus started swimming last month because his doctor said it was good for his knees. He was not a strong swimmer, so he took a beginner class on Tuesday evenings.\n\nThe first class was a disaster. He swallowed water, he got tired after one lap, and a little girl in the next lane swam faster than he did. He almost quit.\n\nBut his teacher, Ms. Bell, was patient. \"Everyone feels like this at the beginning,\" she said. \"Try to relax your shoulders.\"\n\nNow Marcus can swim four laps without stopping. He still moves slowly, but he enjoys the water, and his knees feel much better. Last week he even brought his daughter to the pool.",
+    "texto_pt": "O Marcus começou a nadar no mês passado porque o médico disse que fazia bem para os joelhos dele. Ele não nadava bem, então fez uma aula para iniciantes nas noites de terça.\n\nA primeira aula foi um desastre. Ele engoliu água, ficou cansado depois de uma volta, e uma menininha na raia ao lado nadou mais rápido que ele. Ele quase desistiu.\n\nMas a professora, a Sra. Bell, foi paciente. \"Todo mundo se sente assim no começo\", ela disse. \"Tente relaxar os ombros.\"\n\nAgora o Marcus consegue nadar quatro voltas sem parar. Ele ainda se move devagar, mas gosta da água, e os joelhos dele estão muito melhores. Semana passada ele até levou a filha à piscina.",
+    "palavras_chave": [
+      {
+        "en": "knees",
+        "pt": "joelhos"
+      },
+      {
+        "en": "beginner",
+        "pt": "iniciante"
+      },
+      {
+        "en": "lap",
+        "pt": "volta (na piscina)"
+      },
+      {
+        "en": "quit",
+        "pt": "desistir"
+      },
+      {
+        "en": "patient",
+        "pt": "paciente"
+      }
+    ],
+    "num_palavras": 115
+  },
+  {
+    "id": "saude-a2-12",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "cuidar do pai doente",
+    "titulo": "Looking After Dad",
+    "texto_en": "My dad got sick on Sunday, so I'm staying at his house this week. He has a bad cold, and he gets tired very easily.\n\nIn the morning, I make him breakfast and bring it to his room. At lunch, we watch old movies together. He falls asleep in the middle of every one, and I turn down the volume.\n\nIt is strange to take care of him. When I was a kid, he did all of this for me. Yesterday he looked at me and said, \"You make better soup than I do.\" That made my day.\n\nThe doctor says he will feel better in a few days. Until then, I'm happy to be here.",
+    "texto_pt": "Meu pai ficou doente no domingo, então vou ficar na casa dele esta semana. Ele está com um resfriado forte e se cansa com muita facilidade.\n\nDe manhã, faço o café da manhã e levo para o quarto dele. No almoço, assistimos a filmes antigos juntos. Ele dorme no meio de todos, e eu abaixo o volume.\n\nÉ estranho cuidar dele. Quando eu era criança, ele fazia tudo isso por mim. Ontem ele olhou para mim e disse: \"Você faz uma sopa melhor que a minha.\" Ganhei o dia.\n\nO médico diz que ele vai melhorar em alguns dias. Até lá, fico feliz de estar aqui.",
+    "palavras_chave": [
+      {
+        "en": "take care of",
+        "pt": "cuidar de"
+      },
+      {
+        "en": "gets tired",
+        "pt": "se cansa"
+      },
+      {
+        "en": "falls asleep",
+        "pt": "pega no sono, adormece"
+      },
+      {
+        "en": "turn down",
+        "pt": "abaixar (volume)"
+      },
+      {
+        "en": "feel better",
+        "pt": "melhorar, sentir-se melhor"
+      }
+    ],
+    "num_palavras": 116
+  },
+  {
+    "id": "saude-a2-13",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "vacina da criança",
+    "titulo": "Toby Gets a Shot",
+    "texto_en": "Today Toby is going to get a shot at the clinic. He is six years old, and he does not want to go. In the car, he asks his mother a lot of questions.\n\n\"Will it hurt?\"\n\n\"A little,\" she says. \"But only for a second.\"\n\nAt the clinic, the nurse shows Toby a sticker with a rocket on it. \"You can have this after the shot,\" she says. \"But first, I need you to be very brave.\"\n\nToby looks at the ceiling and counts to five. Then the nurse says, \"All done!\" Toby is surprised. It was fast.\n\nOn the way home, he tells his mother, \"Next time, I'm not going to be scared.\"",
+    "texto_pt": "Hoje o Toby vai tomar uma vacina na clínica. Ele tem seis anos e não quer ir. No carro, ele faz muitas perguntas à mãe.\n\n\"Vai doer?\"\n\n\"Um pouquinho\", ela diz. \"Mas só por um segundo.\"\n\nNa clínica, a enfermeira mostra ao Toby um adesivo com um foguete. \"Você pode ficar com este depois da vacina\", ela diz. \"Mas primeiro eu preciso que você seja bem corajoso.\"\n\nO Toby olha para o teto e conta até cinco. Aí a enfermeira diz: \"Prontinho!\" O Toby fica surpreso. Foi rápido.\n\nNo caminho de casa, ele diz à mãe: \"Da próxima vez, eu não vou ter medo.\"",
+    "palavras_chave": [
+      {
+        "en": "shot",
+        "pt": "injeção, vacina"
+      },
+      {
+        "en": "brave",
+        "pt": "corajoso(a)"
+      },
+      {
+        "en": "sticker",
+        "pt": "adesivo"
+      },
+      {
+        "en": "ceiling",
+        "pt": "teto"
+      },
+      {
+        "en": "scared",
+        "pt": "com medo"
+      }
+    ],
+    "num_palavras": 115
+  },
+  {
+    "id": "saude-a2-14",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "óculos novos",
+    "titulo": "My First Glasses",
+    "texto_en": "For a few months, I had headaches almost every afternoon. I also sat closer and closer to the TV. My mother said, \"You should get your eyes checked,\" but I did not listen.\n\nFinally, last week, I went to the eye doctor. She asked me to read some letters on the wall and look into a big machine. It was easier than I thought.\n\n\"You are a little nearsighted,\" she said. \"Glasses will help.\"\n\nI chose round frames, and they were ready in two days. When I put them on, I could see every leaf on the tree outside. I was shocked. I did not know that the world was so sharp.",
+    "texto_pt": "Durante alguns meses, eu tive dor de cabeça quase toda tarde. Eu também sentava cada vez mais perto da TV. Minha mãe dizia: \"Você devia examinar a vista\", mas eu não dava ouvidos.\n\nFinalmente, semana passada, fui ao oftalmologista. Ela me pediu para ler algumas letras na parede e olhar dentro de uma máquina grande. Foi mais fácil do que eu pensava.\n\n\"Você tem um pouco de miopia\", ela disse. \"Óculos vão ajudar.\"\n\nEscolhi uma armação redonda, e os óculos ficaram prontos em dois dias. Quando coloquei, consegui ver cada folha da árvore lá fora. Fiquei chocado. Eu não sabia que o mundo era tão nítido.",
+    "palavras_chave": [
+      {
+        "en": "get your eyes checked",
+        "pt": "examinar a vista"
+      },
+      {
+        "en": "nearsighted",
+        "pt": "míope"
+      },
+      {
+        "en": "frames",
+        "pt": "armação"
+      },
+      {
+        "en": "leaf",
+        "pt": "folha"
+      },
+      {
+        "en": "sharp",
+        "pt": "nítido"
+      }
+    ],
+    "num_palavras": 112
+  },
+  {
+    "id": "saude-a2-15",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "reagendar consulta",
+    "titulo": "Can We Change My Appointment?",
+    "texto_en": "Hello,\n\nMy name is Anjali Nair, and I have an appointment on Thursday, March 4th, at 9:30 a.m. Unfortunately, I cannot come because my car is in the shop. Could I move my appointment to the following week?\n\nI can come any morning after nine o'clock. I work in the afternoons, so mornings are better for me. If you have nothing available next week, please put me on your waiting list.\n\nI am sorry for the trouble, and I understand if there is a fee for the change. Please let me know.\n\nThank you very much for your help,\nAnjali Nair",
+    "texto_pt": "Olá,\n\nMeu nome é Anjali Nair e eu tenho uma consulta na quinta-feira, 4 de março, às 9h30. Infelizmente, não posso ir porque o meu carro está na oficina. Eu poderia passar a consulta para a semana seguinte?\n\nPosso ir em qualquer manhã depois das nove. Trabalho à tarde, então as manhãs são melhores para mim. Se não houver horário na semana que vem, por favor me coloquem na lista de espera.\n\nPeço desculpas pelo incômodo e entendo se houver uma taxa pela mudança. Por favor, me avisem.\n\nMuito obrigada pela ajuda,\nAnjali Nair",
+    "palavras_chave": [
+      {
+        "en": "appointment",
+        "pt": "consulta (horário marcado)"
+      },
+      {
+        "en": "unfortunately",
+        "pt": "infelizmente"
+      },
+      {
+        "en": "move",
+        "pt": "remarcar, mudar"
+      },
+      {
+        "en": "waiting list",
+        "pt": "lista de espera"
+      },
+      {
+        "en": "fee",
+        "pt": "taxa"
+      }
+    ],
+    "num_palavras": 101
+  },
+  {
+    "id": "saude-a2-16",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "caminhada com o cachorro",
+    "titulo": "Walking Biscuit",
+    "texto_en": "Ruben got a dog last spring, and the dog changed his life. Before Biscuit, Ruben spent most evenings on the couch. Now he walks two times a day, rain or shine.\n\nIn the morning, they walk around the lake. In the evening, they go to the dog park. Ruben met many people there, and some of them are now good friends.\n\nThe best part is that Ruben does not feel like he is exercising. He is just taking care of his dog. His jeans are looser, and he sleeps better.\n\n\"Biscuit is my personal trainer,\" he jokes. \"He never lets me stay home.\"",
+    "texto_pt": "O Ruben ganhou um cachorro na primavera passada, e o cachorro mudou a vida dele. Antes do Biscuit, o Ruben passava a maioria das noites no sofá. Agora ele caminha duas vezes por dia, faça chuva ou faça sol.\n\nDe manhã, eles andam em volta do lago. À noite, vão ao parque de cachorros. O Ruben conheceu muita gente lá, e algumas dessas pessoas hoje são boas amigas dele.\n\nA melhor parte é que o Ruben não sente que está se exercitando. Ele só está cuidando do cachorro. A calça jeans dele está mais larga, e ele dorme melhor.\n\n\"O Biscuit é o meu personal trainer\", ele brinca. \"Ele nunca me deixa ficar em casa.\"",
+    "palavras_chave": [
+      {
+        "en": "rain or shine",
+        "pt": "faça chuva ou faça sol"
+      },
+      {
+        "en": "couch",
+        "pt": "sofá"
+      },
+      {
+        "en": "looser",
+        "pt": "mais larga, folgada"
+      },
+      {
+        "en": "personal trainer",
+        "pt": "treinador pessoal"
+      },
+      {
+        "en": "exercising",
+        "pt": "se exercitando"
+      }
+    ],
+    "num_palavras": 103
+  },
+  {
+    "id": "saude-a2-17",
+    "nivel": "A2",
+    "tema": "saúde e corpo",
+    "situacao": "queda de bicicleta",
+    "titulo": "A Fall from My Bike",
+    "texto_en": "On Sunday I fell off my bike in front of the library. I was riding too fast on wet leaves. I landed on my elbow, and my knee had a long scratch.\n\nA woman who was walking by stopped and asked, \"Are you hurt?\" I said that I was okay, but my elbow felt strange. She sat with me on a bench until I stopped shaking.\n\nAt home, my roommate cleaned the scratch and told me to see a doctor if my elbow was still sore the next day. It was, so I went to urgent care. The doctor took a picture of my arm. Nothing was broken, thank goodness.\n\nI wore a bandage for a week. Now I wear a helmet and ride more slowly.",
+    "texto_pt": "No domingo eu caí da bicicleta na frente da biblioteca. Eu estava andando rápido demais sobre folhas molhadas. Caí em cima do cotovelo, e o meu joelho ficou com um arranhão comprido.\n\nUma mulher que passava a pé parou e perguntou: \"Você se machucou?\" Eu disse que estava bem, mas o cotovelo estava esquisito. Ela se sentou comigo num banco até eu parar de tremer.\n\nEm casa, minha colega de apartamento limpou o arranhão e disse para eu ir ao médico se o cotovelo ainda estivesse dolorido no dia seguinte. Estava, então fui a um pronto atendimento. O médico fez um raio X do meu braço. Nada estava quebrado, graças a Deus.\n\nUsei curativo por uma semana. Agora uso capacete e ando mais devagar.",
+    "palavras_chave": [
+      {
+        "en": "fell off",
+        "pt": "caiu de"
+      },
+      {
+        "en": "elbow",
+        "pt": "cotovelo"
+      },
+      {
+        "en": "scratch",
+        "pt": "arranhão"
+      },
+      {
+        "en": "urgent care",
+        "pt": "pronto atendimento"
+      },
+      {
+        "en": "broken",
+        "pt": "quebrado"
+      }
+    ],
+    "num_palavras": 126
+  },
+  {
+    "id": "saude-b1-01",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "consulta por vídeo",
+    "titulo": "A Video Visit",
+    "texto_en": "Dr. Hassan: Good morning, Elena. Can you hear me okay?\nElena: Yes, but the picture is a little blurry. Let me move closer to the window.\nDr. Hassan: That's better. So, tell me what has been going on.\nElena: For about two weeks, I have had a strange pain in my wrist. It is worse in the morning, and it gets better during the day.\nDr. Hassan: Has anything changed recently? A new job, a new hobby?\nElena: Well, I started working from home in March. I type a lot more than before, and I think my desk is too low.\nDr. Hassan: That could be part of it. Have you noticed any numbness in your fingers?\nElena: Sometimes, if I sleep on my arm.\nDr. Hassan: Okay. Since I can't examine you in person, I would like to see you at the clinic next week. In the meantime, try to take short breaks from typing. If the pain gets much worse, call us right away.\nElena: That sounds reasonable. Thank you for listening.",
+    "texto_pt": "Dr. Hassan: Bom dia, Elena. A senhora está me ouvindo bem?\nElena: Estou, mas a imagem está um pouco borrada. Deixe-me chegar mais perto da janela.\nDr. Hassan: Melhorou. Então, conte-me o que tem acontecido.\nElena: Faz umas duas semanas que sinto uma dor estranha no pulso. Ela é pior de manhã e melhora durante o dia.\nDr. Hassan: Mudou alguma coisa recentemente? Um emprego novo, um hobby novo?\nElena: Bom, comecei a trabalhar de casa em março. Digito muito mais do que antes e acho que a minha mesa é baixa demais.\nDr. Hassan: Isso pode explicar parte. A senhora notou alguma dormência nos dedos?\nElena: Às vezes, se eu durmo em cima do braço.\nDr. Hassan: Certo. Como não posso examiná-la pessoalmente, gostaria de vê-la na clínica na semana que vem. Enquanto isso, tente fazer pequenas pausas na digitação. Se a dor piorar muito, ligue para nós imediatamente.\nElena: Parece razoável. Obrigada por me ouvir.",
+    "palavras_chave": [
+      {
+        "en": "blurry",
+        "pt": "borrado(a)"
+      },
+      {
+        "en": "wrist",
+        "pt": "pulso"
+      },
+      {
+        "en": "numbness",
+        "pt": "dormência"
+      },
+      {
+        "en": "in the meantime",
+        "pt": "enquanto isso"
+      },
+      {
+        "en": "right away",
+        "pt": "imediatamente"
+      }
+    ],
+    "num_palavras": 174
+  },
+  {
+    "id": "saude-b1-02",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "ansiedade antes de uma apresentação",
+    "titulo": "Before the Presentation",
+    "texto_en": "I have always been a nervous person, but this year it got harder. Before an important presentation at work, my stomach hurt, my hands shook, and I could not sleep. Although I knew my topic well, I was sure that I would forget every word.\n\nA coworker named Kenji noticed that I looked pale. Instead of telling me to relax, he asked, \"What is the worst thing that could happen?\" I said, \"I would make a mistake.\" He shrugged. \"People make mistakes all the time. If you do, you just keep going.\"\n\nIt sounds simple, but it helped. I also started to practice in front of a mirror, and I wrote a few notes on cards. On the day of the presentation, I was still nervous, but I was not afraid anymore. Kenji gave me a thumbs up from the back of the room.\n\nIf the nervous feeling ever becomes too strong, I know I can talk to a professional. For now, small steps are working for me.",
+    "texto_pt": "Sempre fui uma pessoa nervosa, mas este ano ficou mais difícil. Antes de uma apresentação importante no trabalho, meu estômago doía, minhas mãos tremiam e eu não conseguia dormir. Embora eu conhecesse bem o assunto, tinha certeza de que ia esquecer cada palavra.\n\nUm colega chamado Kenji percebeu que eu estava pálida. Em vez de me dizer para relaxar, ele perguntou: \"Qual é a pior coisa que poderia acontecer?\" Eu disse: \"Eu cometeria um erro.\" Ele deu de ombros. \"As pessoas erram o tempo todo. Se você errar, é só continuar.\"\n\nParece simples, mas ajudou. Também comecei a ensaiar na frente do espelho e escrevi algumas anotações em cartões. No dia da apresentação, eu ainda estava nervosa, mas já não tinha medo. O Kenji fez um joinha do fundo da sala.\n\nSe a sensação de nervosismo um dia ficar forte demais, sei que posso conversar com um profissional. Por enquanto, os pequenos passos estão funcionando para mim.",
+    "palavras_chave": [
+      {
+        "en": "although",
+        "pt": "embora"
+      },
+      {
+        "en": "pale",
+        "pt": "pálido(a)"
+      },
+      {
+        "en": "shrugged",
+        "pt": "deu de ombros"
+      },
+      {
+        "en": "practice",
+        "pt": "ensaiar, praticar"
+      },
+      {
+        "en": "thumbs up",
+        "pt": "joinha"
+      }
+    ],
+    "num_palavras": 168
+  },
+  {
+    "id": "saude-b1-03",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "voltar a correr",
+    "titulo": "Running Again",
+    "texto_en": "I used to run every morning, but then I hurt my ankle last fall and had to stop. For three months I did nothing, and it was harder to start again than I expected. My lungs felt small, and my legs felt like they belonged to someone else.\n\nThis time I decided to be patient. If I tried to run five miles on the first day, I would probably get hurt again. So I made a rule: walk for two minutes, jog for one minute, and repeat that ten times. Some days I felt silly because people passed me with their strollers.\n\nHowever, after a few weeks I noticed a change. I could jog for two minutes, then three. Because of this slow start, my ankle has not hurt at all.\n\nYesterday I ran for fifteen minutes without stopping. It is not much compared with before, but I felt happier than I have felt in months. I have learned that going slowly is not the same as giving up.",
+    "texto_pt": "Eu costumava correr toda manhã, mas aí machuquei o tornozelo no outono passado e precisei parar. Durante três meses eu não fiz nada, e foi mais difícil recomeçar do que eu esperava. Meus pulmões pareciam pequenos, e minhas pernas pareciam de outra pessoa.\n\nDessa vez, decidi ter paciência. Se eu tentasse correr oito quilômetros no primeiro dia, provavelmente me machucaria de novo. Então criei uma regra: caminhar por dois minutos, trotar por um minuto e repetir isso dez vezes. Alguns dias eu me sentia boba porque pessoas me ultrapassavam empurrando carrinhos de bebê.\n\nPorém, depois de algumas semanas, notei uma mudança. Eu conseguia trotar por dois minutos, depois três. Graças a esse começo lento, meu tornozelo não doeu nenhuma vez.\n\nOntem corri por quinze minutos sem parar. Não é muito comparado com antes, mas me senti mais feliz do que em meses. Aprendi que ir devagar não é o mesmo que desistir.",
+    "palavras_chave": [
+      {
+        "en": "ankle",
+        "pt": "tornozelo"
+      },
+      {
+        "en": "jog",
+        "pt": "trotar, correr devagar"
+      },
+      {
+        "en": "stroller",
+        "pt": "carrinho de bebê"
+      },
+      {
+        "en": "because of",
+        "pt": "por causa de, graças a"
+      },
+      {
+        "en": "giving up",
+        "pt": "desistir"
+      }
+    ],
+    "num_palavras": 169
+  },
+  {
+    "id": "saude-b1-04",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "conta do plano de saúde",
+    "titulo": "A Surprise on the Bill",
+    "texto_en": "When Tomasz opened the envelope from his insurance company, he almost dropped it. The paper said he owed 640 dollars for a visit to the emergency room, and he had thought the insurance would pay for everything.\n\nHe called the number on the letter and waited on hold for twenty minutes. A tired-sounding woman answered. She explained that his plan has a deductible, which is the amount that he has to pay first before the insurance starts to help. \"You have not reached your deductible yet this year,\" she said.\n\nTomasz had never heard that word before. He asked her to explain it two more times. Finally he understood. Although he was still unhappy about the bill, he asked if he could pay in small monthly parts, and she said yes.\n\nAfter the call, Tomasz made a note in his phone: read the insurance papers carefully. If he had done that earlier, the bill would not have been a surprise.",
+    "texto_pt": "Quando o Tomasz abriu o envelope da seguradora, quase o deixou cair. O papel dizia que ele devia 640 dólares por uma visita ao pronto-socorro, e ele tinha achado que o plano pagaria tudo.\n\nEle ligou para o número da carta e esperou na linha por vinte minutos. Uma mulher com voz cansada atendeu. Ela explicou que o plano dele tem uma franquia, que é o valor que ele precisa pagar primeiro antes de o plano começar a ajudar. \"O senhor ainda não atingiu a franquia este ano\", ela disse.\n\nO Tomasz nunca tinha ouvido aquela palavra. Pediu que ela explicasse mais duas vezes. Por fim, entendeu. Embora ainda estivesse chateado com a conta, perguntou se podia pagar em pequenas parcelas mensais, e ela disse que sim.\n\nDepois da ligação, o Tomasz anotou no celular: ler os papéis do plano com atenção. Se ele tivesse feito isso antes, a conta não teria sido uma surpresa.",
+    "palavras_chave": [
+      {
+        "en": "insurance company",
+        "pt": "seguradora"
+      },
+      {
+        "en": "owed",
+        "pt": "devia (dinheiro)"
+      },
+      {
+        "en": "on hold",
+        "pt": "em espera (ao telefone)"
+      },
+      {
+        "en": "deductible",
+        "pt": "franquia (do seguro)"
+      },
+      {
+        "en": "monthly",
+        "pt": "mensal"
+      }
+    ],
+    "num_palavras": 160
+  },
+  {
+    "id": "saude-b1-05",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "cuidar de alguém depois de uma cirurgia",
+    "titulo": "After the Surgery",
+    "texto_en": "My mother had knee surgery two weeks ago, and I have been staying with her since then. The doctors said the operation went well, but she cannot walk much, and she needs help with almost everything.\n\nAt first I thought it would be easy. I was wrong. I cook, clean, drive her to appointments, and remind her about her exercises. Although I love her, I sometimes get frustrated when she tries to do too much. Yesterday she carried a basket of laundry up the stairs, and I almost shouted.\n\nThen I realized something. She is not trying to bother me. She hates feeling helpless. So we made a deal: she tells me what she can do on her own, and I help with the rest.\n\nIt is working better now. If she gets tired, she says so, and I do not take it personally. Last night she thanked me for being patient. I told her that she was the one who was being patient. We both laughed.",
+    "texto_pt": "Minha mãe fez uma cirurgia no joelho há duas semanas, e eu estou ficando com ela desde então. Os médicos disseram que a operação correu bem, mas ela não pode andar muito e precisa de ajuda com quase tudo.\n\nNo começo, achei que seria fácil. Eu estava errada. Eu cozinho, limpo, levo-a às consultas e lembro-a dos exercícios. Embora eu a ame, às vezes fico frustrada quando ela tenta fazer coisas demais. Ontem ela carregou um cesto de roupa suja escada acima, e eu quase gritei.\n\nEntão percebi uma coisa. Ela não está tentando me incomodar. Ela odeia se sentir inútil. Então fizemos um acordo: ela me diz o que consegue fazer sozinha, e eu ajudo com o resto.\n\nAgora está funcionando melhor. Se ela se cansa, ela diz, e eu não levo para o lado pessoal. Ontem à noite ela agradeceu pela minha paciência. Eu disse que a paciente era ela. Nós duas rimos.",
+    "palavras_chave": [
+      {
+        "en": "surgery",
+        "pt": "cirurgia"
+      },
+      {
+        "en": "frustrated",
+        "pt": "frustrado(a)"
+      },
+      {
+        "en": "laundry",
+        "pt": "roupa suja, roupa para lavar"
+      },
+      {
+        "en": "helpless",
+        "pt": "indefeso(a), sem poder fazer nada"
+      },
+      {
+        "en": "deal",
+        "pt": "acordo"
+      }
+    ],
+    "num_palavras": 167
+  },
+  {
+    "id": "saude-b1-06",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "fisioterapia para dor nas costas",
+    "titulo": "The Physical Therapist",
+    "texto_en": "Anita: My lower back has been bothering me for about a month. It started after I moved some boxes.\nMr. Brooks: Does the pain stay in one place, or does it travel down your leg?\nAnita: It stays in my back. But it gets worse if I sit for a long time.\nMr. Brooks: That is very common. Let me watch how you stand and walk. Could you bend forward for me, slowly?\nAnita: Okay. Ow, it pulls a little right there.\nMr. Brooks: Thank you. From what I can see, your hips are quite stiff, and that makes your back work harder. If we make them more flexible, your back might feel better.\nAnita: Will I need many sessions?\nMr. Brooks: Probably six or eight. I will also give you a few gentle exercises for home. However, if you ever feel numbness or a sharp pain, stop and tell me right away.\nAnita: That makes sense. When can we begin?",
+    "texto_pt": "Anita: Minha lombar está me incomodando faz cerca de um mês. Começou depois que eu carreguei umas caixas.\nSr. Brooks: A dor fica num lugar só ou desce pela perna?\nAnita: Fica nas costas. Mas piora se eu fico sentada por muito tempo.\nSr. Brooks: Isso é bem comum. Deixe-me ver como a senhora fica em pé e anda. Poderia se inclinar para a frente, devagar?\nAnita: Certo. Ai, repuxa um pouco bem aí.\nSr. Brooks: Obrigado. Pelo que vejo, seus quadris estão bem rígidos, e isso faz as costas trabalharem mais. Se os deixarmos mais flexíveis, suas costas podem melhorar.\nAnita: Vou precisar de muitas sessões?\nSr. Brooks: Provavelmente seis ou oito. Também vou lhe passar alguns exercícios leves para fazer em casa. Porém, se a senhora sentir dormência ou uma dor aguda, pare e me avise na hora.\nAnita: Faz sentido. Quando podemos começar?",
+    "palavras_chave": [
+      {
+        "en": "lower back",
+        "pt": "lombar"
+      },
+      {
+        "en": "bother",
+        "pt": "incomodar"
+      },
+      {
+        "en": "stiff",
+        "pt": "rígido(a), duro(a)"
+      },
+      {
+        "en": "flexible",
+        "pt": "flexível"
+      },
+      {
+        "en": "session",
+        "pt": "sessão"
+      },
+      {
+        "en": "gentle",
+        "pt": "leve, suave"
+      }
+    ],
+    "num_palavras": 161
+  },
+  {
+    "id": "saude-b1-07",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "vacinas para viajar",
+    "titulo": "Shots Before the Trip",
+    "texto_en": "Two months before her trip to a country she had never visited, Dalia booked an appointment at a travel clinic. She had assumed that she would only need a passport, so she was surprised when the nurse handed her a long list.\n\n\"Some of these vaccines need more than one dose,\" the nurse explained. \"If you had come a week before the trip, we could not have finished the series.\"\n\nDalia felt relieved that she had planned early. The nurse also told her which shots were recommended and which were optional, and she wrote everything in a small booklet. She suggested that Dalia bring it on the airplane.\n\nThe first shot made her arm sore for a day, but nothing more. At home she put the booklet in her suitcase, next to her passport. Although the trip was still far away, she already felt more prepared. As her grandmother always said, it is better to be safe than sorry.",
+    "texto_pt": "Dois meses antes da viagem a um país que nunca tinha visitado, a Dalia marcou uma consulta numa clínica de saúde do viajante. Ela tinha achado que só precisaria de passaporte, então se surpreendeu quando a enfermeira lhe entregou uma lista longa.\n\n\"Algumas dessas vacinas precisam de mais de uma dose\", explicou a enfermeira. \"Se você tivesse vindo uma semana antes da viagem, não teríamos conseguido completar a série.\"\n\nA Dalia ficou aliviada por ter se planejado cedo. A enfermeira também disse quais vacinas eram recomendadas e quais eram opcionais, e anotou tudo numa caderneta pequena. Ela sugeriu que a Dalia levasse a caderneta no avião.\n\nA primeira dose deixou o braço dela dolorido por um dia, mas nada além disso. Em casa, ela guardou a caderneta na mala, ao lado do passaporte. Embora a viagem ainda estivesse longe, ela já se sentia mais preparada. Como a avó dela sempre dizia, é melhor prevenir do que remediar.",
+    "palavras_chave": [
+      {
+        "en": "vaccine",
+        "pt": "vacina"
+      },
+      {
+        "en": "dose",
+        "pt": "dose"
+      },
+      {
+        "en": "relieved",
+        "pt": "aliviado(a)"
+      },
+      {
+        "en": "optional",
+        "pt": "opcional"
+      },
+      {
+        "en": "booklet",
+        "pt": "caderneta, livreto"
+      },
+      {
+        "en": "prepared",
+        "pt": "preparado(a)"
+      }
+    ],
+    "num_palavras": 159
+  },
+  {
+    "id": "saude-b1-08",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "ligar para a emergência por uma amiga",
+    "titulo": "A Calm Voice",
+    "texto_en": "Last summer my friend Bea suddenly had trouble breathing at a picnic. Her face turned red, her lips started to swell, and she said she felt dizzy. She had eaten a cookie that, as we later learned, contained nuts.\n\nI was scared, but I remembered something my father once told me: when there is an emergency, slow down and speak clearly. I called 911 and said, \"My friend is having an allergic reaction and it is hard for her to breathe.\" The operator asked for our location. I looked around and found a sign near the playground that gave the name of the park.\n\nWhile we waited, the operator stayed on the line. She told me to keep Bea sitting up and to watch her breathing. Bea carried a special pen for allergies in her bag, and a stranger helped us find it.\n\nThe ambulance arrived in about eight minutes, which felt like an hour. Bea is fine now. I have learned that if something similar happens again, I will know what to do.",
+    "texto_pt": "No verão passado, minha amiga Bea de repente teve dificuldade para respirar num piquenique. O rosto dela ficou vermelho, os lábios começaram a inchar e ela disse que estava tonta. Ela tinha comido um biscoito que, como descobrimos depois, tinha nozes.\n\nEu estava com medo, mas lembrei de uma coisa que o meu pai me disse uma vez: numa emergência, vá com calma e fale com clareza. Liguei para o 911 e disse: \"Minha amiga está tendo uma reação alérgica e está difícil para ela respirar.\" A atendente perguntou onde estávamos. Olhei em volta e encontrei uma placa perto do parquinho com o nome do parque.\n\nEnquanto esperávamos, a atendente ficou na linha. Ela me disse para manter a Bea sentada e observar a respiração dela. A Bea levava na bolsa uma caneta especial para alergias, e um desconhecido nos ajudou a encontrá-la.\n\nA ambulância chegou em cerca de oito minutos, que pareceram uma hora. A Bea está bem agora. Aprendi que, se algo parecido acontecer de novo, vou saber o que fazer.",
+    "palavras_chave": [
+      {
+        "en": "trouble breathing",
+        "pt": "dificuldade para respirar"
+      },
+      {
+        "en": "swell",
+        "pt": "inchar"
+      },
+      {
+        "en": "dizzy",
+        "pt": "tonto(a)"
+      },
+      {
+        "en": "allergic reaction",
+        "pt": "reação alérgica"
+      },
+      {
+        "en": "operator",
+        "pt": "atendente"
+      },
+      {
+        "en": "location",
+        "pt": "local, localização"
+      }
+    ],
+    "num_palavras": 174
+  },
+  {
+    "id": "saude-b1-09",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "dormir mal por causa do turno",
+    "titulo": "Working Nights",
+    "texto_en": "For almost a year, I worked the night shift at a warehouse. At the beginning, I thought it would be fine because I have always been a night owl. I was wrong. My body never got used to sleeping during the day.\n\nSunlight came through the curtains, the neighbors made noise, and my family called at normal hours. I slept four or five hours at a time, and I felt tired even on my days off. I also forgot small things, and I got irritated much more easily than before.\n\nEventually, I talked to a nurse at my yearly check-up. She did not give me a magic answer. She only suggested that I try thick curtains and keep the same sleep schedule, even on weekends. I also told my family when I was sleeping.\n\nIt did not solve everything, but I slept better. Last month I changed to a day job. Although I miss the quiet nights, I do not miss that tiredness.",
+    "texto_pt": "Por quase um ano, trabalhei no turno da noite num depósito. No começo, achei que seria tranquilo porque sempre fui noturno. Eu estava enganado. O meu corpo nunca se acostumou a dormir de dia.\n\nA luz do sol entrava pelas cortinas, os vizinhos faziam barulho e a minha família ligava em horário normal. Eu dormia quatro ou cinco horas por vez e me sentia cansado até nos dias de folga. Também esquecia coisas pequenas e me irritava com muito mais facilidade do que antes.\n\nPor fim, conversei com uma enfermeira no meu exame anual. Ela não me deu uma resposta mágica. Só sugeriu que eu experimentasse cortinas grossas e mantivesse o mesmo horário de sono, até nos fins de semana. Também avisei minha família quando eu estava dormindo.\n\nNão resolveu tudo, mas eu dormi melhor. No mês passado mudei para um emprego diurno. Embora sinta saudade das noites tranquilas, não sinto falta daquele cansaço.",
+    "palavras_chave": [
+      {
+        "en": "night shift",
+        "pt": "turno da noite"
+      },
+      {
+        "en": "night owl",
+        "pt": "pessoa noturna"
+      },
+      {
+        "en": "got used to",
+        "pt": "se acostumou a"
+      },
+      {
+        "en": "irritated",
+        "pt": "irritado(a)"
+      },
+      {
+        "en": "check-up",
+        "pt": "exame de rotina, check-up"
+      },
+      {
+        "en": "schedule",
+        "pt": "horário, rotina"
+      }
+    ],
+    "num_palavras": 163
+  },
+  {
+    "id": "saude-b1-10",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "aprender a cozinhar de forma mais saudável",
+    "titulo": "The Sunday Pot",
+    "texto_en": "When Rafael's doctor told him that his blood pressure was a little high, he did not panic, but he did feel worried. He ate fast food at least five times a week, and he rarely cooked. The doctor did not give him a strict diet. She just said, \"If you make a few changes, you might see a difference in a few months.\"\n\nRafael decided to start with Sundays. Every Sunday afternoon, he cooks a big pot of something, such as chicken soup, bean stew, or vegetable curry. He eats it for lunch during the week instead of buying a burger near the office.\n\nAt first the food was bland, because he was afraid of using too much salt. A neighbor taught him how to use garlic, lemon, and herbs, and the results got a lot better.\n\nHe has not given up fast food completely, and he does not plan to. However, he is cooking more, spending less, and learning something new. At his next check-up, he hopes to hear some good news.",
+    "texto_pt": "Quando a médica do Rafael disse que a pressão arterial dele estava um pouco alta, ele não entrou em pânico, mas ficou preocupado. Ele comia fast food pelo menos cinco vezes por semana e quase nunca cozinhava. A médica não passou uma dieta rígida. Ela só disse: \"Se o senhor fizer algumas mudanças, talvez veja diferença em alguns meses.\"\n\nO Rafael decidiu começar pelos domingos. Todo domingo à tarde, ele cozinha uma panela grande de alguma coisa, como sopa de frango, ensopado de feijão ou curry de legumes. Ele come isso no almoço durante a semana, em vez de comprar um hambúrguer perto do escritório.\n\nNo começo, a comida ficava sem graça, porque ele tinha medo de usar sal demais. Uma vizinha ensinou a ele como usar alho, limão e ervas, e o resultado melhorou muito.\n\nEle não largou o fast food completamente e não pretende largar. Porém, está cozinhando mais, gastando menos e aprendendo algo novo. No próximo check-up, ele espera ouvir boas notícias.",
+    "palavras_chave": [
+      {
+        "en": "blood pressure",
+        "pt": "pressão arterial"
+      },
+      {
+        "en": "strict",
+        "pt": "rígido(a), estrito(a)"
+      },
+      {
+        "en": "stew",
+        "pt": "ensopado"
+      },
+      {
+        "en": "bland",
+        "pt": "sem graça, sem tempero"
+      },
+      {
+        "en": "herbs",
+        "pt": "ervas"
+      },
+      {
+        "en": "check-up",
+        "pt": "consulta de rotina"
+      }
+    ],
+    "num_palavras": 173
+  },
+  {
+    "id": "saude-b1-11",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "mensagem ao chefe por causa da gripe",
+    "titulo": "Out Sick",
+    "texto_en": "Subject: Out sick today\n\nHi Gloria,\n\nI am writing to let you know that I will not be able to come to work today. I woke up this morning with a fever, a bad cough, and a terrible headache. I took my temperature twice, and it was almost 102 degrees both times.\n\nI know that we have the client meeting at two o'clock, and I feel awful about missing it. I have already sent my slides to Marcos, and he has agreed to present them. If anyone has questions about the numbers, he can call me, although I might not answer right away because I plan to sleep most of the day.\n\nMy doctor's office told me to stay home until I have been without a fever for a full day. Because of that, I might be out tomorrow as well. I will write to you again this evening to let you know how I feel.\n\nThank you for understanding.\n\nBest,\nWei",
+    "texto_pt": "Assunto: Faltando hoje por doença\n\nOi, Gloria,\n\nEstou escrevendo para avisar que não vou conseguir ir trabalhar hoje. Acordei esta manhã com febre, uma tosse forte e uma dor de cabeça terrível. Medi a temperatura duas vezes, e as duas deram quase 39 graus.\n\nSei que temos a reunião com o cliente às duas da tarde e me sinto péssimo por perdê-la. Já mandei os meus slides para o Marcos, e ele concordou em apresentá-los. Se alguém tiver dúvidas sobre os números, ele pode me ligar, embora eu talvez não atenda na hora, porque pretendo dormir quase o dia todo.\n\nO consultório do meu médico disse para eu ficar em casa até passar um dia inteiro sem febre. Por isso, talvez eu falte amanhã também. Escrevo de novo esta noite para avisar como estou.\n\nObrigado pela compreensão.\n\nUm abraço,\nWei",
+    "palavras_chave": [
+      {
+        "en": "out sick",
+        "pt": "ausente por doença"
+      },
+      {
+        "en": "fever",
+        "pt": "febre"
+      },
+      {
+        "en": "awful",
+        "pt": "péssimo(a)"
+      },
+      {
+        "en": "agreed to",
+        "pt": "concordou em"
+      },
+      {
+        "en": "Because of that",
+        "pt": "por causa disso"
+      }
+    ],
+    "num_palavras": 162
+  },
+  {
+    "id": "saude-b1-12",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "primeira aula com personal trainer",
+    "titulo": "A Trial Session",
+    "texto_en": "Coach Rivera: Welcome, Hannah. Before we start, tell me a little about your goals.\nHannah: Honestly, I want to feel stronger. I get out of breath when I climb the stairs at work, and that embarrasses me.\nCoach Rivera: Nothing to be embarrassed about. Have you exercised regularly in the past?\nHannah: In college I played volleyball. Since then, almost nothing.\nCoach Rivera: Okay, so your body remembers some things. Do you have any injuries I should know about?\nHannah: My left shoulder is a bit sensitive. It has been that way since I fell two years ago.\nCoach Rivera: Good to know. If something hurts, tell me, and we'll change the exercise. Let's begin with a simple warm-up and see how you feel.\nHannah: Is it going to be very hard?\nCoach Rivera: It will be challenging, but not impossible. And if you come back next week, you'll already notice some progress.",
+    "texto_pt": "Treinador Rivera: Bem-vinda, Hannah. Antes de começarmos, conte-me um pouco sobre os seus objetivos.\nHannah: Sinceramente, quero me sentir mais forte. Fico sem fôlego quando subo as escadas no trabalho, e isso me deixa envergonhada.\nTreinador Rivera: Não há nada de que se envergonhar. Você já se exercitou com regularidade no passado?\nHannah: Na faculdade, joguei vôlei. Desde então, quase nada.\nTreinador Rivera: Certo, então o seu corpo se lembra de algumas coisas. Você tem alguma lesão que eu deva saber?\nHannah: Meu ombro esquerdo é um pouco sensível. Está assim desde que eu caí, há dois anos.\nTreinador Rivera: Bom saber. Se alguma coisa doer, me diga, e trocamos o exercício. Vamos começar com um aquecimento simples e ver como você se sente.\nHannah: Vai ser muito difícil?\nTreinador Rivera: Vai ser desafiador, mas não impossível. E, se você voltar semana que vem, já vai notar algum progresso.",
+    "palavras_chave": [
+      {
+        "en": "goals",
+        "pt": "objetivos"
+      },
+      {
+        "en": "out of breath",
+        "pt": "sem fôlego"
+      },
+      {
+        "en": "embarrassed",
+        "pt": "envergonhado(a)"
+      },
+      {
+        "en": "injury",
+        "pt": "lesão"
+      },
+      {
+        "en": "warm-up",
+        "pt": "aquecimento"
+      },
+      {
+        "en": "challenging",
+        "pt": "desafiador"
+      }
+    ],
+    "num_palavras": 153
+  },
+  {
+    "id": "saude-b1-13",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "primeiros óculos de uma criança",
+    "titulo": "Mia's New Glasses",
+    "texto_en": "For months, Mia's teacher noticed that the seven-year-old moved to the front of the classroom and squinted at the board. Her parents had not seen anything unusual at home, but when Mia complained about headaches, they decided to book an eye exam.\n\nThe eye doctor used pictures instead of letters, and she turned the test into a game. \"Can you tell me what you see on the screen?\" she asked. Mia named a cat, a boat, and a house, but she missed the smaller ones. The doctor explained that Mia was farsighted and that she would see a lot better with glasses.\n\nMia was not sure about the idea. She worried that the other kids would laugh. Her father let her choose the frame herself, and she picked a purple pair with tiny stars.\n\nOn Monday she walked into class with her new glasses. A boy said, \"Cool!\" and soon three other children asked where she had bought them. Mia could finally read the board from her own desk, and for the first time in months, she was not squinting.",
+    "texto_pt": "Havia meses que a professora da Mia notava que a menina de sete anos ia para a frente da sala e apertava os olhos para ver o quadro. Os pais dela não tinham visto nada de incomum em casa, mas, quando a Mia reclamou de dor de cabeça, decidiram marcar um exame de vista.\n\nA oftalmologista usou figuras em vez de letras e transformou o teste num jogo. \"Você pode me dizer o que está vendo na tela?\", ela perguntou. A Mia nomeou um gato, um barco e uma casa, mas errou as figuras menores. A médica explicou que a Mia tinha hipermetropia e que enxergaria muito melhor com óculos.\n\nA Mia não gostou muito da ideia. Ela temia que as outras crianças rissem. O pai deixou que ela mesma escolhesse a armação, e ela escolheu uma roxa com estrelinhas.\n\nNa segunda-feira, ela entrou na sala com os óculos novos. Um menino disse: \"Que legal!\", e logo outras três crianças perguntaram onde ela tinha comprado. A Mia finalmente conseguia ler o quadro da própria carteira e, pela primeira vez em meses, não estava apertando os olhos.",
+    "palavras_chave": [
+      {
+        "en": "squint",
+        "pt": "apertar os olhos"
+      },
+      {
+        "en": "eye exam",
+        "pt": "exame de vista"
+      },
+      {
+        "en": "farsighted",
+        "pt": "hipermétrope"
+      },
+      {
+        "en": "frame",
+        "pt": "armação"
+      },
+      {
+        "en": "complain",
+        "pt": "reclamar"
+      }
+    ],
+    "num_palavras": 180
+  },
+  {
+    "id": "saude-b1-14",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "medo do dentista",
+    "titulo": "The Wisdom Tooth",
+    "texto_en": "I have been afraid of dentists since I was a child. When I was eight, one of them told me to stop crying, and I never forgot that. As an adult, I postponed check-ups for years, even though I knew it was not a good idea.\n\nLast month, a pain in the back of my mouth became impossible to ignore. I called a clinic that said \"gentle dentistry\" on its website, mostly because the word \"gentle\" made me feel safe. The dentist, Dr. Moss, took an X-ray and told me that my wisdom tooth was growing in a bad direction. It needed to come out.\n\nI told her honestly that I was terrified. She did not laugh. She explained each step before doing it, and she said I could raise my hand whenever I needed a break. I raised my hand twice, and she stopped both times without any complaint.\n\nThe whole thing was easier than I had imagined. If I had known that, I would have gone years ago. Now I have a calendar reminder for my next cleaning.",
+    "texto_pt": "Eu tenho medo de dentistas desde criança. Quando eu tinha oito anos, um deles me mandou parar de chorar, e eu nunca esqueci isso. Já adulto, adiei consultas de rotina por anos, mesmo sabendo que não era uma boa ideia.\n\nNo mês passado, uma dor no fundo da boca ficou impossível de ignorar. Liguei para uma clínica que dizia \"odontologia gentil\" no site, principalmente porque a palavra \"gentil\" me deu segurança. A dentista, a Dra. Moss, fez um raio X e me disse que o meu dente do siso estava nascendo numa direção ruim. Ele precisava sair.\n\nContei a ela, com sinceridade, que eu estava apavorado. Ela não riu. Explicou cada passo antes de fazê-lo e disse que eu podia levantar a mão sempre que precisasse de uma pausa. Levantei a mão duas vezes, e ela parou nas duas, sem reclamar.\n\nFoi tudo mais fácil do que eu tinha imaginado. Se eu soubesse disso, teria ido anos atrás. Agora tenho um lembrete no calendário para a próxima limpeza.",
+    "palavras_chave": [
+      {
+        "en": "afraid",
+        "pt": "com medo"
+      },
+      {
+        "en": "postpone",
+        "pt": "adiar"
+      },
+      {
+        "en": "wisdom tooth",
+        "pt": "dente do siso"
+      },
+      {
+        "en": "terrified",
+        "pt": "apavorado(a)"
+      },
+      {
+        "en": "raise",
+        "pt": "levantar"
+      },
+      {
+        "en": "reminder",
+        "pt": "lembrete"
+      }
+    ],
+    "num_palavras": 180
+  },
+  {
+    "id": "saude-b1-15",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "espera longa no pronto atendimento",
+    "titulo": "Three Hours in Urgent Care",
+    "texto_en": "When Ingrid arrived at the urgent care center on Saturday afternoon, the waiting room was almost full. She had cut her hand while fixing a shelf, and although the cut was not deep, it needed stitches. The woman at the desk told her that the wait could be two or three hours.\n\nIngrid sat down next to an older man who was holding an ice pack on his ankle. They started to talk. He had twisted it while playing with his grandchildren, and he joked that he was too old for soccer. A mother with a feverish little boy also joined the conversation, and soon the three adults were sharing stories to pass the time.\n\nEventually the nurse called Ingrid's name. The doctor cleaned her hand, closed the cut with four small stitches, and gave her instructions to keep it dry for a few days.\n\nOn her way out, Ingrid waved at the man with the ankle. She had come in annoyed about the wait, but she left with a surprisingly good mood. If she ever has to wait again, she will bring a book and some patience.",
+    "texto_pt": "Quando a Ingrid chegou ao pronto atendimento no sábado à tarde, a sala de espera estava quase cheia. Ela tinha se cortado na mão ao consertar uma prateleira e, embora o corte não fosse fundo, precisava de pontos. A mulher da recepção disse que a espera podia ser de duas ou três horas.\n\nA Ingrid se sentou ao lado de um senhor que segurava uma bolsa de gelo no tornozelo. Eles começaram a conversar. Ele tinha torcido o tornozelo brincando com os netos e brincou que estava velho demais para jogar futebol. Uma mãe com um menininho com febre também entrou na conversa, e logo os três adultos estavam contando histórias para passar o tempo.\n\nPor fim, a enfermeira chamou o nome da Ingrid. O médico limpou a mão dela, fechou o corte com quatro pontinhos e lhe deu instruções para mantê-lo seco por alguns dias.\n\nAo sair, a Ingrid acenou para o senhor do tornozelo. Ela tinha chegado irritada com a espera, mas foi embora de muito bom humor. Se um dia tiver que esperar de novo, ela vai levar um livro e um pouco de paciência.",
+    "palavras_chave": [
+      {
+        "en": "urgent care",
+        "pt": "pronto atendimento"
+      },
+      {
+        "en": "stitches",
+        "pt": "pontos (de sutura)"
+      },
+      {
+        "en": "ice pack",
+        "pt": "bolsa de gelo"
+      },
+      {
+        "en": "twisted",
+        "pt": "torceu"
+      },
+      {
+        "en": "feverish",
+        "pt": "com febre"
+      },
+      {
+        "en": "annoyed",
+        "pt": "irritado(a)"
+      }
+    ],
+    "num_palavras": 188
+  },
+  {
+    "id": "saude-b1-16",
+    "nivel": "B1",
+    "tema": "saúde e corpo",
+    "situacao": "primeira corrida de 5 km",
+    "titulo": "The Park Run",
+    "texto_en": "Four months ago, my neighbor Joanne asked me to join a beginner running group at the community park. I said no three times, because I was sure that I was too slow and too out of shape. On the fourth try, she simply said, \"Nobody there cares how fast you are,\" and I gave in.\n\nThe group met every Saturday morning. There were about fifteen people of different ages, and nobody seemed to be in a hurry. We ran, then walked, then ran again, and the leader encouraged everyone by name. I was the last one to finish the first week, but two people waited for me at the end and clapped.\n\nSince then, I have not missed a Saturday. My legs are stronger, I sleep better, and I have made friends that I would never have met otherwise.\n\nLast weekend we ran a 5K together. I did not win, obviously, but I crossed the finish line without stopping. If you had told me a year ago that I would be proud of something like this, I would not have believed you.",
+    "texto_pt": "Há quatro meses, a minha vizinha Joanne me convidou para entrar num grupo de corrida para iniciantes no parque da comunidade. Eu disse não três vezes, porque tinha certeza de que era lenta demais e estava fora de forma. Na quarta tentativa, ela simplesmente disse: \"Ninguém lá se importa com a sua velocidade\", e eu cedi.\n\nO grupo se reunia todo sábado de manhã. Havia umas quinze pessoas de idades diferentes, e ninguém parecia ter pressa. A gente corria, depois caminhava, depois corria de novo, e o líder incentivava todo mundo pelo nome. Fui a última a terminar na primeira semana, mas duas pessoas me esperaram no fim e bateram palmas.\n\nDesde então, não faltei a nenhum sábado. Minhas pernas estão mais fortes, durmo melhor e fiz amizades que eu jamais teria feito de outro jeito.\n\nNo fim de semana passado, corremos juntos uma prova de 5 km. Eu não ganhei, óbvio, mas cruzei a linha de chegada sem parar. Se alguém tivesse me dito, um ano atrás, que eu ficaria orgulhosa de algo assim, eu não teria acreditado.",
+    "palavras_chave": [
+      {
+        "en": "out of shape",
+        "pt": "fora de forma"
+      },
+      {
+        "en": "gave in",
+        "pt": "cedi, me rendi"
+      },
+      {
+        "en": "encouraged",
+        "pt": "incentivou"
+      },
+      {
+        "en": "finish line",
+        "pt": "linha de chegada"
+      },
+      {
+        "en": "clapped",
+        "pt": "bateram palmas"
+      }
+    ],
+    "num_palavras": 182
+  }
+]

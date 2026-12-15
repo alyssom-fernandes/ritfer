@@ -174,7 +174,7 @@
   }
   .base { stroke: var(--linha-forte); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .silencio {
-    stroke: var(--ritmo);
+    stroke: var(--grafite);
     stroke-width: 1.5;
     stroke-dasharray: 1 6;
     stroke-linecap: round;
@@ -189,11 +189,11 @@
     animation: sobe var(--d-lenta) var(--mola) both;
     animation-delay: var(--atraso);
   }
-  .batida.focada { fill: var(--ritmo); opacity: 1; }
+  .batida.focada { fill: var(--tinta); opacity: 1; }
   .quieta .batida { animation: none; }
   @keyframes sobe { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   .mes { stroke: var(--linha-forte); vector-effect: non-scaling-stroke; }
-  .cursor { stroke: var(--ritmo); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; }
+  .cursor { stroke: var(--tinta); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; }
   .meses {
     position: absolute;
     left: 0;
@@ -211,13 +211,14 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--ritmo);
+    background: var(--marca);
+    box-shadow: 0 0 0 1.5px var(--tinta);
   }
   .pulso {
     position: absolute;
     inset: -5px;
     border-radius: 50%;
-    border: 1.5px solid var(--ritmo);
+    border: 1.5px solid var(--tinta);
     animation: pulso 2.4s var(--mola) infinite;
   }
   @keyframes pulso { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
@@ -229,12 +230,11 @@
     transform: translateX(-50%);
     font-size: var(--t-1);
     font-weight: 560;
-    color: var(--ritmo);
+    color: var(--marca-tinta);
     white-space: nowrap;
-    background: var(--papel);
-    padding: 2px 8px;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 1px var(--ritmo-suave);
+    background: var(--marca);
+    padding: 1px 8px;
+    border-radius: var(--r-mini);
   }
   .dica {
     position: absolute;

@@ -74,7 +74,7 @@ const pranchas = [
       ["a11y-light-01-zoom200-hoje.png", "Zoom de 200% (640x410): Hoje"],
       ["a11y-light-07-zoom200-estudo-verso.png", "Zoom de 200%: estudo"],
       ["a11y-dark-09-fonte-grande-estudo-verso.png", "Fonte grande (150%): estudo"],
-      ["a11y-light-02-linha-teclado.png", "Linha do ritmo pelo teclado"],
+      ["a11y-light-02-linha-teclado.png", "Calendário do ritmo pelo teclado"],
     ],
   },
 ].filter((p) => p.itens.every(([n]) => existsSync(join(pasta, n))));

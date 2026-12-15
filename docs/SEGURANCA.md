@@ -47,6 +47,16 @@ A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. 
 
 Nos experimentos, o servidor ouve só em 127.0.0.1, com usuário e senha de teste.
 
+## Chave da API de voz do Google (15/12/2026)
+
+A geração de áudio com a voz do Google (docs/voz-google.md) usa uma chave da API do Google Cloud que o próprio usuário digita em Dados. O que o app faz com ela:
+
+- Guarda só neste aparelho (localStorage da janela do app), fora da coleção: não vai para o AnkiWeb nem para backups do Anki.
+- No app Windows, a chamada ao Google sai do lado Rust (`tts_google`, em `casca/tauri/src/main.rs`), porque a política de conteúdo da janela só deixa a interface falar com o núcleo. A chave vai no cabeçalho `X-Goog-Api-Key`, nunca na URL; só duas rotas passam (lista de vozes e síntese). O endereço falso de teste (`RITFER_TTS_URL`) só vale em compilação de desenvolvimento e só para 127.0.0.1.
+- A mensagem de erro mostrada é a do Google, que não repete a chave.
+
+O que fica com o usuário: restringir a chave, no console do Google Cloud, só à API Text-to-Speech, e não usá-la em outros programas (o contador do app só vê o que o app gera).
+
 ## O que falta
 
 | Item | Quando |

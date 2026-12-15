@@ -1,0 +1,155 @@
+// Ritfer: a fábrica de cartões (método i+1).
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+//
+// Para uma palavra-alvo, acha frases do Tatoeba que a contêm (em qualquer forma: build,
+// built, building) e as ordena para a primeira ser a mais compreensível: menos palavras
+// novas além do alvo, depois o tamanho mais próximo de 6 a 12 palavras. O cartão sai no
+// formato da coleção do Alyssom:
+//   frente: a frase com a palavra em negrito (+ [sound:] quando há voz)
+//   verso nível 1: a tradução com o significado em negrito
+//   verso nível 2: <b>palavra</b> /IPA/<br>(definição em inglês) significado / significado
+// Cada nota leva a etiqueta da fonte (tatoeba::<id da frase>), que a licença CC BY pede.
+
+import { CONHECIDOS, lema, type Conhecimento } from "./conhecidas";
+import { dicionario, frases, palavras, tokens, type Frase, type Verbete } from "./pacote";
+
+let indice: Map<string, number[]> | null = null;
+async function indicePorLema(): Promise<{ lista: Frase[]; idx: Map<string, number[]> }> {
+  const lista = await frases();
+  if (!indice) {
+    indice = new Map();
+    lista.forEach((f, i) => {
+      for (const l of new Set(palavras(f.en).map(lema))) {
+        let v = indice!.get(l);
+        if (!v) indice!.set(l, (v = []));
+        v.push(i);
+      }
+    });
+  }
+  return { lista, idx: indice };
+}
+
+export interface Candidata { frase: Frase; forma: string; novas: string[]; tamanho: number }
+
+/** As frases com o lema, das mais fáceis para as mais difíceis (todas; a tela pagina de 5 em 5). */
+export async function candidatas(alvo: string, k: Conhecimento): Promise<Candidata[]> {
+  const { lista, idx } = await indicePorLema();
+  const l = lema(alvo);
+  const out: Candidata[] = [];
+  for (const i of idx.get(l) ?? []) {
+    const f = lista[i];
+    const ws = palavras(f.en);
+    const forma = tokens(f.en).find((t) => t.palavra && lema(t.t) === l)?.t;
+    if (!forma) continue;
+    const novas = [...new Set(ws.filter((w) => lema(w) !== l && w.length > 1 && !CONHECIDOS.includes(k.estado(w))).map(lema))];
+    out.push({ frase: f, forma, novas, tamanho: ws.length });
+  }
+  const distancia = (n: number) => (n < 6 ? 6 - n : n > 12 ? n - 12 : 0);
+  return out.sort((a, b) => a.novas.length - b.novas.length || distancia(a.tamanho) - distancia(b.tamanho) || a.tamanho - b.tamanho);
+}
+
+/** A definição escrita com as palavras mais comuns (o Wiktionary lista os sentidos por
+ *  história, não por uso: "train" começa pela cauda do vestido). */
+export function definicaoMaisSimples(defs: string[], freq: Map<string, number>): string {
+  if (!defs.length) return "";
+  const custo = (d: string) => {
+    const ws = palavras(d.replace(/\([^)]*\)/g, ""));
+    if (!ws.length) return Infinity;
+    const postos = ws.map((w) => Math.min(freq.get(w) ?? 30000, 30000));
+    return postos.reduce((a, b) => a + b, 0) / ws.length + (ws.length > 18 ? 2000 : 0);
+  };
+  return [...defs].sort((a, b) => custo(a) - custo(b))[0];
+}
+
+export async function verbete(alvo: string): Promise<Verbete | null> {
+  const d = await dicionario();
+  return d[lema(alvo)] ?? d[alvo.toLowerCase()] ?? null;
+}
+
+const escapar = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** A frase em HTML com a forma do alvo em negrito (só a primeira ocorrência). */
+export function comNegrito(frase: string, forma: string): string {
+  let feito = false;
+  return tokens(frase).map((t) => {
+    if (!feito && t.palavra && t.t === forma) { feito = true; return `<b>${escapar(t.t)}</b>`; }
+    return escapar(t.t);
+  }).join("");
+}
+
+/** O índice do token da tradução que parece ser o significado (pela glosa do dicionário). */
+export function adivinharSignificado(pt: string, v: Verbete | null): number {
+  if (!v) return -1;
+  const glosas = v.sentidos.flatMap((s) => s.pt).flatMap((g) => g.toLowerCase().split(/[\s,;/()]+/)).filter((g) => g.length >= 3);
+  const raiz = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().slice(0, Math.max(3, Math.min(5, w.length - 1)));
+  const ts = tokensPt(pt);
+  for (const g of glosas) {
+    const r = raiz(g);
+    const i = ts.findIndex((t) => t.palavra && raiz(t.t) === r);
+    if (i >= 0) return i;
+  }
+  return -1;
+}
+
+const semAcento = (w: string) => w.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** O sentido que a palavra da tradução indica: "trem" -> o sentido "line of connected
+ *  cars", pela tabela de traduções do Wiktionary. Devolve o índice do sentido e a definição. */
+export function sentidoPelaTraducao(v: Verbete | null, palavraPt: string): { sentido: number; definicao: string } | null {
+  if (!v || !palavraPt) return null;
+  const alvo = semAcento(palavraPt);
+  const raiz = alvo.slice(0, Math.max(3, alvo.length - 2));
+  for (let i = 0; i < v.sentidos.length; i++) {
+    for (const [pt, sentido] of v.sentidos[i].trad ?? []) {
+      const p = semAcento(pt);
+      if (p === alvo || (p.length >= 4 && p.startsWith(raiz))) return { sentido: i, definicao: sentido };
+    }
+  }
+  return null;
+}
+
+/** Tokens de uma frase em português (letras com acento contam como letras). */
+export function tokensPt(texto: string): { t: string; palavra: boolean }[] {
+  const out: { t: string; palavra: boolean }[] = [];
+  let fim = 0;
+  for (const m of texto.matchAll(/[\p{L}]+(?:[-'][\p{L}]+)*/gu)) {
+    if (m.index! > fim) out.push({ t: texto.slice(fim, m.index), palavra: false });
+    out.push({ t: m[0], palavra: true });
+    fim = m.index! + m[0].length;
+  }
+  if (fim < texto.length) out.push({ t: texto.slice(fim), palavra: false });
+  return out;
+}
+
+export interface Rascunho {
+  alvo: string;
+  frase: Frase;
+  forma: string;
+  /** índices (em tokensPt) das palavras da tradução em negrito */
+  destaquePt: number[];
+  nivel: 1 | 2;
+  /** sentido escolhido no nível 2 (índice em verbete.sentidos) */
+  sentido: number;
+  /** definição e significados do nível 2 (editáveis) */
+  definicao: string;
+  significados: string;
+  ipa: string;
+}
+
+export function versoHtml(r: Rascunho): string {
+  if (r.nivel === 2) {
+    const ipa = r.ipa ? ` ${escapar(r.ipa)}` : "";
+    const def = r.definicao.trim() ? `(${escapar(r.definicao.trim())}) ` : "";
+    return `<b>${escapar(lema(r.forma) === r.alvo ? r.alvo : r.forma.toLowerCase())}</b>${ipa}<br>${def}${escapar(r.significados.trim())}`;
+  }
+  return tokensPt(r.frase.pt).map((t, i) => (r.destaquePt.includes(i) ? `<b>${escapar(t.t)}</b>` : escapar(t.t))).join("");
+}
+
+export function frenteHtml(r: Rascunho, som?: string): string {
+  return comNegrito(r.frase.en, r.forma) + (som ? ` [sound:${som}]` : "");
+}
+
+export function etiquetasDe(r: Rascunho): string[] {
+  return ["ritfer-fabrica", r.frase.enId.startsWith("ia-") ? "fonte::ia" : `tatoeba::${r.frase.enId}`, `nivel-${r.nivel}`];
+}

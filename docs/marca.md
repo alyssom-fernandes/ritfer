@@ -22,14 +22,30 @@ Nenhuma marca "Ritfer" apareceu. Os dois processos do INPI estão arquivados e s
 1. Busca fonética e por semelhança, nas classes 9, 41 e 42, no INPI.
 2. Decidir se o registro vale a pena para um projeto sem fim comercial. A marca protege o nome, mas o código continua AGPL de qualquer jeito.
 
-## Ícone (15/12/2026, segunda versão): o metrônomo
+## Logotipo (15/12/2026, quarta versão): o pingo que é um cartão
 
-A primeira versão (três batidas, uma pausa e o ponto de hoje) foi lida pelas seis IAs da pesquisa de produto como ícone genérico de gráfico ou equalizador (`docs/pesquisa-de-produto.md`). A segunda é um metrônomo: o corpo trapezoidal é o compasso, o pêndulo marca a batida e o peso é o ponto de hoje; o intervalo regular é a própria ideia da repetição espaçada. O Gemini listou o metrônomo geométrico entre as direções; a silhueta trapezoidal com a diagonal do pêndulo é o que se lê em 16 px.
+O autor não quis símbolo separado: queria uma marca tipográfica em que alguma letra do nome fosse estilizada. Depois de rodadas de opções desenhadas aqui e de cinco gerações na IA de vetores do Figma (arquivo "Ritfer — logotipo", nos rascunhos dele; imagens em `dados/capturas/logo-figma`), ele escolheu a do pingo do i como cartão e pediu o desenho idêntico ao gerado. Por isso `ui/src/lib/Marca.svelte` usa os traçados exatos do vetor do Figma (nó 1:68, exportado em SVG), sem redesenho; só as cores fixas viraram as do tema:
 
-Cores: ladrilho no vermelhão da marca (`#e4572e`), corpo em nanquim (`#1c1a16`), pêndulo no tom do papel (`#f3efe7`). No app (`ui/src/lib/Marca.svelte`), sem o ladrilho: corpo na cor do texto, pêndulo e peso no vermelhão; o pêndulo dá uma batida ao abrir, e fica parado para quem prefere menos movimento.
+- **Letras:** "ritfer" em minúsculas, pesadas e de cantos redondos, na cor do texto.
+- **O pingo do i é um cartão de estudo inclinado,** no acento (`--marca`), com a dobra num tom mais claro (`--marca-cartao`), como um cartão sendo virado. Ao abrir o app, o cartão vira uma vez; quem prefere menos movimento já o vê no lugar.
+- **Ícone:** o "i" dessa arte, com o mesmo cartão, ampliado num ladrilho índigo (`casca/tauri/icone.svg`, fonte única). Prancha de prova em 16, 32 e 180 px, sobre claro e escuro, gerada por `node ui/tools/icones.mjs PASTA`. Os ícones do Tauri saem de `npx tauri icon casca/tauri/icone-fonte.png` numa pasta temporária, copiando só os arquivos que já existem em `casca/tauri/icons`.
 
-A fonte única continua em `casca/tauri/icone.svg`, e `node ui/tools/icones.mjs PASTA` gera os ícones do Tauri (pelo `npx tauri icon`), do PWA, o favicon e a prancha de prova em 16, 32 e 180 px.
+Versões anteriores, descartadas pelo autor: três batidas e uma pausa (lida como gráfico genérico), o metrônomo e "ritfer" com uma faixa de marca-texto.
 
-## Paleta (15/12/2026)
+## Paleta e tipo (15/12/2026): índigo e lavanda
 
-Saiu o violeta sobre azul-marinho, apontado pelas IAs como o sinal mais reconhecível de interface gerada por modelo. Entrou papel e nanquim, como uma partitura impressa: papel quente (`#f3efe7`) e tinta (`#1c1a16`) no claro; nanquim quente (`#131210`) e papel (`#ede9e0`) no escuro. Um só acento, o vermelhão, usado no ponto de hoje, na pausa nomeada e nos links; foco e seleção são em tinta, para não brigar com as cores das notas. O contraste foi medido de novo em todos os textos de seis telas, nos dois temas (`node ui/tools/capturas.mjs PASTA URL a11y`).
+Escolhida pelo autor entre cinco alternativas (marca-texto, lousa e giz, petróleo e coral, índigo e lavanda, caderno azul):
+
+| Função | Claro | Escuro |
+|---|---|---|
+| Papel (fundo) | `#f3f1fb` | `#141226` |
+| Superfície (cartão, painéis) | `#ffffff` | `#1d1a36` |
+| Tinta (texto) | `#2a2560` | `#efedff` |
+| Grafite (texto secundário) | `#585380` | `#aba6d1` |
+| Acento (violeta) | `#5b3fff` | `#a28dff` |
+
+O acento marca o que se faz ou se escolhe agora: a aba ativa, os botões que começam ou fecham uma sessão, os links, o calendário (em cinco intensidades) e o pingo do logotipo. Sobre ele o texto é branco no claro e índigo no escuro. As cores das quatro notas continuam as do Anki.
+
+Uma família só, a Mona Sans variável, em duas larguras: condensada (78%) e pesada (780) nos títulos e nos números que contam a história; largura normal no texto corrido.
+
+O contraste é medido em todos os textos de seis telas, nos dois temas (`node ui/tools/capturas.mjs PASTA URL a11y`); nenhum texto pode ficar abaixo de 4,5:1.

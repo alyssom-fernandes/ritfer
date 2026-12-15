@@ -14,6 +14,9 @@
     type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { gravarSom, somLigado, tique } from "../lib/som";
+  import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
+  import ChaveIa from "../lib/idioma/ChaveIa.svelte";
+  import VozGoogle from "../lib/VozGoogle.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
   let { estado, onmudou, onestado }: {
@@ -31,7 +34,22 @@
   let decisao = $state<ResultadoSync | null>(null);
   let confirmar = $state<string | null>(null);
   let form = $state({ endpoint: "", usuario: "", senha: "" });
+  // botões da nota: vai para a configuração da coleção e sincroniza
+  let botoes = $state<PrefBotoes>(prefLocal());
+  let botoesErro = $state("");
+  onMount(() => { lerBotoes().then((p) => (botoes = p)); });
+  async function mudarBotoes(mudanca: Partial<PrefBotoes>) {
+    botoes = { ...botoes, ...mudanca };
+    botoesErro = "";
+    try {
+      botoes = await gravarBotoes(botoes);
+    } catch (e) {
+      botoesErro = "Ficou valendo só neste aparelho: a coleção não aceitou a gravação agora.";
+      console.error(e);
+    }
+  }
   // preferências deste aparelho (localStorage; não vão para a coleção)
+  let producaoRevelar = $state((() => { try { return localStorage.getItem("ritfer:producao-modo") === "revelar"; } catch { return false; } })());
   let som = $state(somLigado());
   function mudarSom(ligado: boolean) {
     som = ligado;
@@ -409,7 +427,62 @@
 
   <section aria-labelledby="t-preferencias">
     <h2 id="t-preferencias">Preferências</h2>
-    <p class="linha-estado">Valem só para este aparelho: não vão para a coleção nem sincronizam.</p>
+
+    <h3 class="titulo-lista" id="t-botoes">Botões da nota</h3>
+    <p class="linha-estado">Esta vai com a coleção e sincroniza com os outros aparelhos.</p>
+    <div class="botoes-nota" role="radiogroup" aria-labelledby="t-botoes">
+      <label class="opcao" class:marcada={botoes.modo === "quatro"}>
+        <input type="radio" name="modo-botoes" checked={botoes.modo === "quatro"} onchange={() => mudarBotoes({ modo: "quatro" })} />
+        <span><strong>Quatro botões</strong><span>De novo, Difícil, Bom e Fácil, como no Anki.</span></span>
+      </label>
+      <label class="opcao" class:marcada={botoes.modo === "dois"}>
+        <input type="radio" name="modo-botoes" checked={botoes.modo === "dois"} onchange={() => mudarBotoes({ modo: "dois" })} />
+        <span><strong>Dois botões</strong><span>Um para "não lembrei" e um para "lembrei". Menos decisão a cada cartão.</span></span>
+      </label>
+    </div>
+    {#if botoes.modo === "dois"}
+      <div class="pares">
+        <label>
+          <span>Não lembrei</span>
+          <select value={String(botoes.negativo)} onchange={(e) => mudarBotoes({ negativo: Number(e.currentTarget.value) as 1 | 2 })}>
+            <option value="1">De novo</option>
+            <option value="2">Difícil</option>
+          </select>
+        </label>
+        <label>
+          <span>Lembrei</span>
+          <select value={String(botoes.positivo)} onchange={(e) => mudarBotoes({ positivo: Number(e.currentTarget.value) as 3 | 4 })}>
+            <option value="3">Bom</option>
+            <option value="4">Fácil</option>
+          </select>
+        </label>
+      </div>
+      {#if botoes.negativo === 2}
+        <p class="nota aviso-nota">
+          Atenção: para o algoritmo, Difícil conta como <strong>acerto</strong>. Um cartão esquecido marcado como Difícil
+          ganha um intervalo maior em vez de voltar logo. Para "não lembrei", o certo é De novo.
+        </p>
+      {/if}
+      <p class="nota">
+        O manual do Anki responde que o FSRS funciona bem só com De novo e Bom e, em alguns casos, fica até mais preciso.
+        Os botões escondidos continuam nas teclas 1 a 4, e Espaço responde "{botoes.positivo === 4 ? "Fácil" : "Bom"}".
+      </p>
+    {/if}
+    {#if botoesErro}<p class="nota aviso-nota" role="status">{botoesErro}</p>{/if}
+
+    <h3 class="titulo-lista">Neste aparelho</h3>
+    <p class="linha-estado">As preferências abaixo valem só para este aparelho: não vão para a coleção nem sincronizam.</p>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" checked={producaoRevelar}
+          onchange={(e) => { producaoRevelar = e.currentTarget.checked; localStorage.setItem("ritfer:producao-modo", producaoRevelar ? "revelar" : "digitar"); }} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto">
+          <strong>Cartões de digitar: só revelar</strong>
+          <span>Nos cartões com resposta digitada (como os de produção de verbos), o campo some e você só revela a resposta, para estudar de cabeça.</span>
+        </span>
+      </label>
+    </div>
     <div class="preferencia">
       <label class="chave">
         <input type="checkbox" role="switch" checked={som} onchange={(e) => mudarSom(e.currentTarget.checked)} />
@@ -479,6 +552,9 @@
       </div>
     {/if}
   </section>
+
+  <VozGoogle />
+  <ChaveIa />
 </div>
 
 {#if restaurando}
@@ -493,6 +569,20 @@
 {/if}
 
 <style>
+  .botoes-nota { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); margin-block: var(--e2); }
+  .botoes-nota .opcao {
+    display: flex; gap: var(--e2); align-items: flex-start; padding: var(--e3);
+    border: 1px solid var(--linha); border-radius: var(--r-controle); background: var(--superficie); cursor: pointer;
+  }
+  .botoes-nota .opcao.marcada { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
+  .botoes-nota .opcao > span { display: grid; gap: 2px; }
+  .botoes-nota .opcao > span > span { color: var(--grafite); font-size: var(--t-1); }
+  .botoes-nota input { margin-top: 3px; accent-color: var(--marca); }
+  .pares { display: flex; flex-wrap: wrap; gap: var(--e3); margin-block: var(--e2); }
+  .pares label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); }
+  .aviso-nota { border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
+  @media (max-width: 560px) { .botoes-nota { grid-template-columns: 1fr; } }
+
   .dados {
     max-width: 760px;
     margin: 0 auto;
@@ -503,13 +593,13 @@
   h1 {
     margin: 0;
     font-size: var(--t5);
-    font-weight: 660;
-    font-stretch: 112%;
-    letter-spacing: -0.028em;
+    font-weight: var(--peso-titulo);
+    font-stretch: var(--largura-titulo);
+    letter-spacing: -0.012em;
     line-height: 1.04;
   }
   .sub { margin: var(--e3) 0 0; color: var(--grafite); font-size: var(--t1); }
-  h2 { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: 640; font-stretch: 108%; letter-spacing: -0.015em; }
+  h2 { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
   .titulo-lista { margin: var(--e5) 0 var(--e2); font-size: var(--t0); font-weight: 600; color: var(--grafite); }
   section { display: grid; gap: var(--e3); align-content: start; }
   .painel {
@@ -626,8 +716,8 @@
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
     transition: transform var(--d-rapida) var(--mola);
   }
-  .chave input:checked + .trilho { background: var(--ritmo); box-shadow: none; }
-  .chave input:checked + .trilho span { transform: translateX(16px); background: #fff; }
+  .chave input:checked + .trilho { background: var(--marca); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+  .chave input:checked + .trilho span { transform: translateX(16px); background: var(--marca-tinta); }
   .chave input:focus-visible + .trilho { outline: 2px solid var(--foco); outline-offset: 2px; }
   .texto { display: grid; gap: 2px; }
   .vozes { display: grid; gap: var(--e3); padding-left: 52px; transition: opacity var(--d-rapida); }
@@ -647,7 +737,7 @@
     flex: 1;
     max-width: 440px;
   }
-  .vozes input[type="range"] { max-width: 440px; accent-color: var(--ritmo); }
+  .vozes input[type="range"] { max-width: 440px; accent-color: var(--tinta); }
   code { font-size: 0.92em; padding: 1px 4px; border-radius: 4px; background: var(--superficie-2); color: var(--tinta); }
   @media (max-width: 640px) { .vozes { padding-left: 0; } }
   .texto strong { font-weight: 620; }
@@ -667,7 +757,7 @@
   .tecnico { font-size: var(--t-1); color: var(--grafite); }
   .tecnico summary { cursor: pointer; width: fit-content; padding: 4px 0; }
   .tecnico p { margin: 4px 0 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
-  .tempo { margin-left: var(--e2); color: var(--tinta); font-weight: 600; font-stretch: 108%; }
+  .tempo { margin-left: var(--e2); color: var(--tinta); font-weight: 600; font-stretch: var(--largura-titulo); }
   /* barra sem porcentagem: o trecho anda de um lado ao outro; sem movimento, fica parada no meio */
   .indeterminada { height: 4px; border-radius: 999px; background: var(--ritmo-suave); overflow: hidden; margin: 4px 0; }
   .indeterminada span { display: block; width: 35%; height: 100%; border-radius: inherit; background: var(--ritmo); margin-left: 32%; }

@@ -37,9 +37,54 @@ function marcarResposta(html: string): string {
 
 export interface Visual { escuro: boolean; animar: boolean; imagemMax: number }
 
+/**
+ * Oclusão de imagem do Anki sem script: o Anki desenha as máscaras num <canvas> com um
+ * script (anki.imageOcclusion.setup), que não roda no iframe isolado. Aqui as máscaras
+ * (divs .cloze/.cloze-inactive/.cloze-highlight com data-left, data-top, data-width e
+ * data-height em frações da imagem) viram blocos posicionados por CSS sobre a imagem, com
+ * as cores padrão do Anki. Retângulo, elipse e polígono; coordenadas antigas em pixels
+ * (antes do Anki 23.10) não são desenhadas.
+ */
+export function oclusaoEmCss(html: string): string {
+  if (!html.includes("image-occlusion-container")) return html;
+  const doc = new DOMParser().parseFromString(`<!DOCTYPE html><body>${html}</body>`, "text/html");
+  const cont = doc.getElementById("image-occlusion-container");
+  if (!cont) return html;
+  cont.querySelectorAll("canvas").forEach((e) => e.remove());
+  doc.querySelectorAll("script").forEach((e) => e.remove());
+  doc.getElementById("err")?.remove();
+  // o botão "Toggle Masks" do modelo depende de script; sem script ele não faz nada
+  doc.querySelectorAll("button").forEach((e) => e.remove());
+  cont.classList.add("ritfer-io");
+  for (const d of doc.querySelectorAll<HTMLElement>("[data-shape]")) {
+    const tipo = d.classList.contains("cloze") ? "ativa" : d.classList.contains("cloze-highlight") ? "destaque" : "inativa";
+    if (tipo === "inativa" && d.getAttribute("data-occludeinactive") !== "1") continue;
+    const n = (k: string) => Number(d.getAttribute(`data-${k}`) ?? "0");
+    const m = doc.createElement("div");
+    m.className = `ritfer-m ${tipo}`;
+    const forma = d.getAttribute("data-shape");
+    if (forma === "polygon") {
+      const pts = (d.getAttribute("data-points") ?? "").trim().split(/\s+/).map((p) => p.split(",").map(Number));
+      if (!pts.length || pts.some(([x, y]) => !(x <= 1 && y <= 1))) continue;
+      m.setAttribute("style", `inset:0;clip-path:polygon(${pts.map(([x, y]) => `${x * 100}% ${y * 100}%`).join(",")})`);
+    } else {
+      const [l, t, w, h] = ["left", "top", "width", "height"].map(n);
+      if ([l, t, w, h].some((v) => v > 1)) continue;
+      m.setAttribute("style", `left:${l * 100}%;top:${t * 100}%;width:${w * 100}%;height:${h * 100}%${forma === "ellipse" ? ";border-radius:50%" : ""}`);
+    }
+    cont.append(m);
+  }
+  const estilo = doc.createElement("style");
+  estilo.textContent = `.ritfer-io{position:relative;display:inline-block;max-width:100%}.ritfer-io img{display:block}
+.ritfer-m{position:absolute;box-sizing:border-box}.ritfer-m.ativa{background:#ff8e8e;border:1px solid #212121}
+.ritfer-m.inativa{background:#ffeba2;border:1px solid #212121}.ritfer-m.destaque{border:3px solid #ff3d3d;background:transparent}`;
+  doc.body.prepend(estilo);
+  return doc.body.innerHTML;
+}
+
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
   const origem = origemMidia();
-  let corpo = midiaAbsoluta(semSons(semFalas(html)));
+  let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html))));
   if (lado === "verso") corpo = marcarResposta(corpo);
   const csp = [
     "default-src 'none'",
@@ -52,7 +97,7 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno, e
   // amplia o cartão inteiro em 20% nas telas largas, como o zoom do Anki.
   const tema = v.escuro
-    ? `.card{background:transparent!important;color:#ede9e0!important}a{color:#ffa27f}`
+    ? `.card{background:transparent!important;color:#efedff!important}a{color:#b7a8ff}`
     : `.card{background:transparent!important}`;
   const animacao = v.animar
     ? `hr#answer{transform-origin:left;animation:risco .24s cubic-bezier(.22,1,.36,1) both}
@@ -70,7 +115,7 @@ img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
 @media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}}
 /* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
 html.longo .ritfer-pergunta{position:sticky;top:-40px;z-index:1;margin:-40px -36px 0;padding:40px 36px 10px;
-  background:${v.escuro ? "#1c1b18" : "#fbf9f4"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
+  background:${v.escuro ? "#1d1a36" : "#ffffff"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
   opacity:.72;cursor:pointer}
 html.longo.pergunta-aberta .ritfer-pergunta{max-height:none;opacity:1;-webkit-mask-image:none;mask-image:none}
@@ -84,7 +129,7 @@ code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
 .typeMissed{background:#dfe0e8;color:#171a2c;border-radius:3px}
 #typearrow{opacity:.6}
 .ritfer-aviso{font-size:15px;opacity:.75}
-hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(237,233,224,.16)" : "rgba(28,26,22,.14)"};margin:22px 0}
+hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(239,237,255,.16)" : "rgba(42,37,96,.14)"};margin:22px 0}
 ${animacao}</style>
 <style>${css}</style><style>${tema}</style>
 </head><body><div class="card">${corpo}</div></body></html>`;

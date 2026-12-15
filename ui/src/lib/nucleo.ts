@@ -13,6 +13,8 @@ export interface Contagens { novos: number; aprendizado: number; revisao: number
 
 export interface Cartao {
   id: number;
+  note_id?: number;
+  lapsos?: number;
   fila: "novo" | "aprendizado" | "revisao";
   frente: string;
   verso: string;
@@ -35,7 +37,8 @@ export interface Busca {
   total: number;
   /** "nota" quando a coleção está no modo de notas do navegador do Anki: aí o id é de nota */
   por: "cartao" | "nota";
-  itens: { id: number; pergunta: string; resposta: string; baralho: string; vence: string; estado: string }[];
+  itens: { id: number; pergunta: string; resposta: string; baralho: string; vence: string; estado: string;
+           lapsos?: string; revisoes?: string; intervalo?: string; recuperabilidade?: string }[];
 }
 
 export interface Fila { cartao: Cartao | null; contagens: Contagens }
@@ -57,6 +60,22 @@ export interface Resumo {
 
 export interface DiaHistorico { dias_atras: number; revisoes: number; ms: number }
 
+export interface Relatorios {
+  retencao: { dias: number; revisoes: number; acertos: number }[];
+  por_hora: { hora: number; revisoes: number; acertos: number }[];
+  por_nota: { de_novo: number; dificil: number; bom: number; facil: number };
+  tempo_por_dia: { dias_atras: number; ms: number }[];
+  novos_primeira_semana: { novos: number; sem_erro: number };
+  problemas: { card_id: number; lapsos: number; revisoes: number; frente: string; suspenso: boolean; motivo: "lapsos" | "precoce"; erros_iniciais?: number }[];
+  carga: { dia: number; cartoes: number }[];
+  maduros: { dia_ms: number; total: number }[];
+  total_revisoes: number;
+}
+export interface CartaoEstudo { ivl: number; reps: number; lapsos: number; fila: number; tipo: number; id?: number; due?: number }
+export interface NotaEstudo { note_id: number; mid: number; campos: string[]; cartoes: CartaoEstudo[] }
+export interface NotasEstudo { tipos: { id: number; nome: string; campos: string[] }[]; notas: NotaEstudo[] }
+/** Uma linha do arquivo de marcas do aparelho (_ritfer-<aparelho>.jsonl). */
+export interface Marca { t: string; lema?: string; lemas?: string[]; faixa?: number; nid?: number; texto?: string; em: number; aparelho?: string }
 export interface Plano { modo: "prazo" | "tempo"; dias: number; minutos: number; inicio_dia?: number; mtime?: number }
 
 export interface Estado {
@@ -131,6 +150,7 @@ export function origemMidia(): string {
 }
 
 export const emApp = emTauri;
+export { emTauri };
 /** No app e no PWA dá para importar um backup; no servidor de desenvolvimento, não. */
 export const podeImportar = emTauri || emPwa;
 
@@ -150,7 +170,19 @@ export async function importarColecao(arquivo?: File): Promise<{ cancelado?: boo
   return r;
 }
 
+/** Um tipo de nota, com os campos, para escolher o que a voz lê. */
+export interface TipoNota { id: number; nome: string; campos: string[]; notas: number }
+/** Uma nota candidata a ganhar áudio: o valor bruto do campo escolhido. */
+export interface Candidata { note_id: number; valor: string; tem_som: boolean }
+
 export const nucleo = {
+  ttsTipos: async () => (await pedir<{ tipos: TipoNota[] }>({ m: "tts_tipos" })).tipos,
+  ttsCandidatos: async (tipo: number, campo: number, busca: string) =>
+    (await pedir<{ notas: Candidata[] }>({ m: "tts_candidatos", tipo, campo, busca })).notas,
+  midiaAdicionar: async (nome: string, dados: string) =>
+    (await pedir<{ nome: string }>({ m: "midia_adicionar", nome, dados })).nome,
+  ttsAnexar: (note_id: number, campo: number, som: string, trocar: boolean) =>
+    pedir<{ ok: boolean; mudou: boolean }>({ m: "tts_anexar", note_id, campo, som, trocar }),
   estado: () => pedir<Estado>({ m: "estado" }),
   baralhos: () => pedir<{ atual: number; baralhos: Baralho[] }>({ m: "baralhos" }),
   escolherBaralho: (deck_id: number) => pedir({ m: "escolher_baralho", deck_id }),
@@ -167,7 +199,8 @@ export const nucleo = {
     // as células do Anki vêm com marcas de isolamento (U+2068/U+2069) em volta dos números
     const limpar = (t: string) => t.replace(/[\u2068\u2069]/g, "");
     r.itens = r.itens.map((i) => ({ ...i, pergunta: limpar(i.pergunta), resposta: limpar(i.resposta),
-                                     baralho: limpar(i.baralho), vence: limpar(i.vence) }));
+                                     baralho: limpar(i.baralho), vence: limpar(i.vence),
+                                     intervalo: i.intervalo && limpar(i.intervalo), recuperabilidade: i.recuperabilidade && limpar(i.recuperabilidade) }));
     return r;
   },
   adiar: (card_id: number) => pedir<{ ok: boolean }>({ m: "adiar", card_id }),
@@ -175,8 +208,29 @@ export const nucleo = {
   desfazer: () => pedir<{ ok: boolean; desfeito?: string; motivo?: string }>({ m: "desfazer" }),
   historico: (dias: number) => pedir<{ dia_do_anki: number; dias: DiaHistorico[] }>({ m: "historico", dias }),
   resumo: () => pedir<Resumo>({ m: "resumo" }),
+  relatorios: () => pedir<Relatorios>({ m: "relatorios" }),
   lerPlano: async () => (await pedir<{ valor: Plano | null }>({ m: "config_ler", chave: "ritfer:plano" })).valor,
   gravarPlano: (valor: Plano) => pedir({ m: "config_gravar", chave: "ritfer:plano", valor }),
+  // estudo de idioma (crates/ritfer-core/src/idioma.rs)
+  notasEstudo: (busca = "") => pedir<NotasEstudo>({ m: "notas_estudo", busca }),
+  notaCriar: (baralho: string, frente: string, verso: string, etiquetas: string[] = [], tipo: "basico" | "digitar" = "basico") =>
+    pedir<{ note_id: number; deck_id: number }>({ m: "nota_criar", baralho, frente, verso, etiquetas, tipo }),
+  filaEscuta: (modo: "vencidos" | "revisados", limite = 60) =>
+    pedir<{ cartoes: { id: number; frente: string; verso: string }[] }>({ m: "fila_escuta", modo, limite }),
+  bandeira: (card_ids: number[], bandeira: number) => pedir({ m: "bandeira", card_ids, bandeira }),
+  adiarBloco: (dia: number, quantos: number, para: number) =>
+    pedir<{ ok: boolean; movidos: number; para_dia?: number }>({ m: "adiar_bloco", dia, quantos, para }),
+  calibracao: (busca = "") => pedir<{ log_loss: number; rmse: number; otimizados: boolean; baralho: string }>({ m: "calibracao", busca }),
+  oclusaoCriar: (p: { nome: string; dados: string; mascaras: { left: number; top: number; width: number; height: number }[];
+                    cabecalho: string; extra: string; baralho: string; etiquetas: string[] }) =>
+    pedir<{ ok: boolean; cartoes: number; deck_id: number }>({ m: "oclusao_criar", ...p }),
+  ordenarNovos: (card_ids: number[]) => pedir<{ ok: boolean; mudou: number }>({ m: "ordenar_novos", card_ids }),
+  marcasLer: async () => (await pedir<{ linhas: Marca[] }>({ m: "marcas_ler" })).linhas,
+  marcasGravar: (aparelho: string, linhas: Marca[]) => pedir({ m: "marcas_gravar", aparelho, linhas }),
+  /** Estado próprio do app na configuração da coleção (só chaves "ritfer:*"); sincroniza. */
+  lerConfig: async (chave: string) => (await pedir<{ valor: unknown }>({ m: "config_ler", chave })).valor,
+  gravarConfig: (chave: string, valor: object) =>
+    pedir<{ ok: boolean; valor: unknown }>({ m: "config_gravar", chave, valor }),
   planoAplicar: (cota: number) =>
     pedir<{ deck_id?: number; nome?: string; cartoes?: number; em_outros_filtrados?: number; encerrado?: boolean }>(
       { m: "plano_aplicar", cota }),
