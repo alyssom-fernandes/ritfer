@@ -53,7 +53,8 @@ export function iniciarWasm(): Promise<void> {
     setInterval(buscar, 4);
     if (!M.FS.analyzePath("/dados/colecao").exists) M.FS.mkdir("/dados/colecao");
     if (M.FS.analyzePath(COLECAO).exists) {
-      await pedirWasm(JSON.stringify({ m: "abrir", caminho: COLECAO }));
+      // direto na fila: pedirWasm esperaria por esta mesma inicialização (deadlock)
+      await enviar(JSON.stringify({ m: "abrir", caminho: COLECAO }));
     }
     navigator.storage?.persist?.();
     document.addEventListener("visibilitychange", () => {
@@ -75,15 +76,19 @@ function buscar() {
   }
 }
 
-export async function pedirWasm(json: string): Promise<string> {
-  await iniciarWasm();
-  const texto = await new Promise<string>((ok) => {
+function enviar(json: string): Promise<string> {
+  return new Promise<string>((ok) => {
     const id = proximoId++;
     pendentes.set(id, ok);
     const ptr = M.stringToNewUTF8(json);
     M._ritfer_enviar(id, ptr);
     M._free(ptr);
   });
+}
+
+export async function pedirWasm(json: string): Promise<string> {
+  await iniciarWasm();
+  const texto = await enviar(json);
   const m = (JSON.parse(json) as { m: string }).m;
   if (!SO_LEITURA.has(m)) await persistir();
   return texto;

@@ -18,7 +18,15 @@ cp "$W/target/wasm32-unknown-emscripten/release/ritfer-wasm.js" "$RAIZ/ui/dist-p
 cp "$W/target/wasm32-unknown-emscripten/release/ritfer_wasm.wasm" "$RAIZ/ui/dist-pwa/ritfer_wasm.wasm"
 
 pids=()
-encerrar() { echo; echo "encerrando..."; for p in "${pids[@]}"; do kill "$p" 2>/dev/null || true; done; wait 2>/dev/null; }
+# taskkill /T leva junto os processos filhos (o servidor.py abre o anki.syncserver)
+encerrar() {
+    echo; echo "encerrando..."
+    for p in "${pids[@]}"; do
+        w=$(cat "/proc/$p/winpid" 2>/dev/null || true)
+        [ -n "$w" ] && taskkill //F //T //PID "$w" >/dev/null 2>&1 || kill "$p" 2>/dev/null || true
+    done
+    wait 2>/dev/null
+}
 trap encerrar EXIT INT TERM
 
 mkdir -p "$RAIZ/dados/pwa"
