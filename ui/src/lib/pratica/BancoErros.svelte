@@ -8,7 +8,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { erros, type ErroPadrao } from "./armazem";
+  import { erros, eventos, type ErroPadrao } from "./armazem";
   import { contrastes, sistema } from "./conteudo";
   import { explicacaoDoPadrao } from "./regras";
 
@@ -17,15 +17,20 @@
   let comContraste = $state(new Set<string>());
   let comSistema = $state(new Set<string>());
   let regras = $state(new Map<string, string>());
+  /** pontos em que a pessoa marcou "Tenho certeza" e errou (nos Contrastes): o erro que mais vale rever */
+  let comCerteza = $state(new Map<string, number>());
 
   onMount(async () => {
-    const [es, cs, si] = await Promise.all([erros(), contrastes(), sistema()]);
-    lista = es.sort((a, b) => Number(b.acertosDepois < 3) - Number(a.acertosDepois < 3) || b.vezes - a.vezes);
+    const [es, cs, si, evs] = await Promise.all([erros(), contrastes(), sistema(), eventos({ tipo: "contraste" })]);
+    const certos = new Map<string, number>();
+    for (const ev of evs) if (!ev.ok && ev.detalhe?.certeza) { const p = ev.item.split(":")[0]; certos.set(p, (certos.get(p) ?? 0) + 1); }
+    comCerteza = certos;
+    lista = es.sort((a, b) => Number(b.acertosDepois < 3) - Number(a.acertosDepois < 3) || (certos.get(b.padrao) ?? 0) - (certos.get(a.padrao) ?? 0) || b.vezes - a.vezes);
     comContraste = new Set(cs.map((c) => c.id));
     regras = new Map(cs.map((c) => [c.id, c.regra]));
     comSistema = new Set([...si.transformar, ...si.corrigir].map((x) => x.padrao));
   });
-  const data = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
+  const data = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }).replace(/\.$/, "");
   function reparar(p: string) {
     if (comContraste.has(p)) onreparar("contrastes", p);
     else if (comSistema.has(p)) onreparar("sistema", p);
@@ -44,7 +49,7 @@
             <h2>{e.rotulo}</h2>
             <span class="estado">{e.acertosDepois >= 3 ? "Reparado" : `${e.acertosDepois} de 3 acertos seguidos`}</span>
           </div>
-          <p>{e.vezes} {e.vezes === 1 ? "erro" : "erros"}, o último em {data(e.ultimo)}.</p>
+          <p>{e.vezes} {e.vezes === 1 ? "erro" : "erros"}, o último em {data(e.ultimo)}.{#if comCerteza.get(e.padrao)}{" "}<strong class="certeza">{comCerteza.get(e.padrao) === 1 ? "Uma vez" : `${comCerteza.get(e.padrao)} vezes`} com certeza: vale rever primeiro.</strong>{/if}</p>
           {#if regras.get(e.padrao) ?? explicacaoDoPadrao(e.padrao)}<p class="regra">{regras.get(e.padrao) ?? explicacaoDoPadrao(e.padrao)}</p>{/if}
           {#if e.exemplos.length}
             <ul class="exemplos">
@@ -70,4 +75,5 @@
   .exemplos { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; font-size: var(--t-1); }
   .exemplos s { color: var(--nota-1-texto); }
   .bloco > .botao { justify-self: start; margin-top: var(--e2); }
+  .certeza { color: var(--erro-texto); }
 </style>

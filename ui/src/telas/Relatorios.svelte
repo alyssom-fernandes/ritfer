@@ -247,7 +247,7 @@
           <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Cartões que chegaram a 21 dias de intervalo ao longo do tempo: {r.maduros.at(-1)?.total}">
             <path d={caminho(r.maduros, 600, 110)} fill="none" stroke="var(--marca)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
           </svg>
-          <figcaption>Cartões que chegaram a 21 dias de intervalo: <strong>{num.format(r.maduros.at(-1)!.total)}</strong>, desde {diaCurto.format(new Date(r.maduros[0].dia_ms))}.</figcaption>
+          <figcaption>Cartões que chegaram a 21 dias de intervalo: <strong>{num.format(r.maduros.at(-1)!.total)}</strong>, desde {diaCurto.format(new Date(r.maduros[0].dia_ms)).replace(/\.$/, "")}.</figcaption>
         </figure>
       {/if}
     </section>
