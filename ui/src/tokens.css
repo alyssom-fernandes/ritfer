@@ -205,7 +205,6 @@ kbd {
    à direita para o que ajuda (criar, explicar, filtrar). Abaixo de 1100 px o painel desce. */
 .pagina {
   padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)) var(--e7);
-  max-width: 1600px;
 }
 .pagina-cabeca {
   display: flex;

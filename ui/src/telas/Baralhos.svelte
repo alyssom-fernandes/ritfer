@@ -207,7 +207,6 @@
       <h1 tabindex="-1">Baralhos</h1>
     </div>
     <div class="pagina-acoes">
-      {#if onnovo}<button class="botao principal" onclick={onnovo}><Icone nome="mais" tamanho={18} /> Novo cartão</button>{/if}
       {#if onoclusao}
         <span class="com-dica">
           <button class="botao" onclick={onoclusao}><Icone nome="imagem" tamanho={18} /> Cartão com imagem</button>

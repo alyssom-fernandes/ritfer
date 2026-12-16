@@ -231,7 +231,7 @@
 <div class="app" class:com-navegacao={comNavegacao} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comNavegacao}
     <!-- a barra do topo: a marca, as quatro áreas numa cápsula (o realce desliza até a escolhida)
-         e, à direita, buscar, criar, ajuda e estudar. A sincronização aparece no Hoje e em Ajustes.
+         e, à direita, criar, ajustes e ajuda. A sincronização aparece no Hoje e em Ajustes.
          No celular as áreas descem para a barra de baixo. -->
     <header class="topo">
       <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
@@ -250,11 +250,6 @@
       </nav>
 
       <div class="acoes-topo">
-        {#if tela.nome !== "baralhos"}
-        <button class="buscar" onclick={() => irPara("baralhos", true)} aria-label="Buscar cartões (Ctrl+K)" title="Buscar cartões (Ctrl+K)">
-          <Icone nome="buscar" tamanho={18} /><span class="rotulo-buscar">Buscar</span><kbd>Ctrl K</kbd>
-        </button>
-        {/if}
         <button class="acao-topo" onclick={() => (novoAberto = true)} data-acao="novo" title="Novo cartão">
           <Icone nome="mais" tamanho={18} /><span class="rotulo-acao">Novo cartão</span><span class="so-leitor rotulo-curto">Novo cartão</span>
         </button>
@@ -264,11 +259,6 @@
         <button class="acao-topo" onclick={() => (guiaAberto = true)} title="Como funciona">
           <Icone nome="ajuda" tamanho={18} /><span class="rotulo-acao">Ajuda</span><span class="so-leitor rotulo-curto">Ajuda</span>
         </button>
-        {#if tela.nome !== "inicio"}
-          <button class="estudar-agora" onclick={estudarAgora} data-guia="estudar-agora">
-            <Icone nome="estudar" tamanho={14} /><span>Estudar agora</span>
-          </button>
-        {/if}
       </div>
     </header>
   {:else if tela.nome === "boas-vindas"}
@@ -364,9 +354,7 @@
     gap: var(--e4);
     height: 60px;
     padding: 0 clamp(var(--e4), 2.4vw, var(--e6));
-    background: color-mix(in srgb, var(--papel) 90%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--papel);
     box-shadow: 0 1px 0 var(--linha);
   }
   .marca {
@@ -424,22 +412,7 @@
   .curto { display: none; }
 
   .acoes-topo { justify-self: end; display: flex; align-items: center; gap: 6px; }
-  .buscar {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 38px;
-    padding: 0 8px 0 12px;
-    border: 0;
-    border-radius: 999px;
-    background: none;
-    color: var(--grafite);
-    box-shadow: inset 0 0 0 1px var(--linha-forte);
-    font-weight: 560;
-    cursor: pointer;
-  }
-  .buscar:hover { color: var(--tinta); background: var(--ritmo-suave); }
-  .buscar kbd { margin-left: 6px; white-space: nowrap; }
+
   .acao-topo {
     display: inline-flex;
     align-items: center;
@@ -459,23 +432,7 @@
   @media (max-width: 44.9375em) { .aviso-sync { bottom: calc(84px + env(safe-area-inset-bottom)); } }
   .acao-topo.ativo { color: var(--tinta); background: var(--ritmo-suave); }
   .rotulo-curto { display: none; }
-  .estudar-agora {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 38px;
-    margin-left: 4px;
-    padding: 0 16px 0 14px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--tinta);
-    color: var(--papel);
-    font-weight: 560;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .estudar-agora :global(.icone) { color: var(--ritmo); }
-  .estudar-agora:hover { background: var(--marca); color: var(--marca-tinta); }
+
   .topo-simples { padding: var(--e5) var(--e6) 0; color: var(--tinta); }
   @media (min-width: 56.25em) { .topo-simples { display: none; } }
   .abas-celular { display: none; }
@@ -484,13 +441,9 @@
   @media (max-width: 85.3125em) {
     .longo { display: none; }
     .curto { display: inline; }
-    .rotulo-buscar, .buscar kbd { display: none; }
-    .buscar { width: 38px; padding: 0; justify-content: center; }
   }
   @media (max-width: 71.875em) {
     .capsula button { padding: 0 12px 0 10px; gap: 6px; }
-    .estudar-agora span { display: none; }
-    .estudar-agora { width: 38px; padding: 0; justify-content: center; }
   }
   @media (max-width: 63.9375em) {
     .topo { grid-template-columns: auto auto 1fr; }
@@ -514,16 +467,13 @@
     .app.com-navegacao { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
     .topo { grid-template-columns: 1fr auto; height: 56px; }
     .capsula { display: none; }
-    .buscar, .estudar-agora { display: none; }
     .abas-celular {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       position: fixed;
       inset: auto 0 0 0;
       padding-bottom: env(safe-area-inset-bottom);
-      background: color-mix(in srgb, var(--papel) 92%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--papel);
       border-top: 1px solid var(--linha);
       z-index: 6;
     }

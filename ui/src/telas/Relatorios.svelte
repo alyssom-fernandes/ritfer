@@ -382,7 +382,7 @@
       </section>
     {/if}
 
-    <details class="bloco mais">
+    <details class="bloco mais-horas">
       <summary>Mais: acerto por hora do dia</summary>
       <section class="bloco" aria-labelledby="t-hora">
       <h2 id="t-hora" class="com-dica">Acerto por hora do dia <Dica rotulo="Sobre Acerto por hora do dia" texto="Últimos 180 dias. Horas com menos de 30 revisões ficam apagadas. Cuidado: a hora se mistura com o cansaço e com o tipo de cartão de cada sessão." /></h2>
@@ -454,14 +454,10 @@
   .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
   .graficos { padding: var(--e4) var(--e4) var(--e3); }
   @media (max-width: 44.9375em) { .graficos { padding: var(--e3) var(--e2) var(--e2); border-radius: var(--r-controle); } }
-  .grade {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-    gap: var(--e4);
-    align-items: start;
-    grid-auto-flow: dense;
-  }
-  .grade > :global(.larga) { grid-column: 1 / -1; }
+  /* colunas que se encaixam (alvenaria): um bloco curto não deixa um buraco embaixo dele */
+  .grade { columns: 3 420px; column-gap: var(--e4); }
+  .grade > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
+  .grade > :global(.larga) { column-span: all; }
   .mais { justify-self: start; font: inherit; font-size: var(--t-1); border: 0; background: none; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
   .nota { color: var(--grafite); font-size: var(--t-1); margin: 0; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--e2); }
@@ -509,8 +505,8 @@
   @container (max-width: 34em) { .problemas li { display: flex; flex-wrap: wrap; gap: var(--e2); } .problemas li > .frente, .problemas li > .motivo { flex-basis: 100%; min-width: 0; } }
   .edai { margin: 0 0 var(--e3); color: var(--grafite); font-size: var(--t-1); max-width: 70ch; }
   .edai strong { color: var(--tinta); }
-  .mais > summary { cursor: pointer; color: var(--grafite); font-weight: 600; }
-  .mais > section { box-shadow: none; padding: var(--e3) 0 0; background: none; }
+  .mais-horas > summary { cursor: pointer; color: var(--grafite); font-weight: 600; }
+  .mais-horas > section { box-shadow: none; padding: var(--e3) 0 0; background: none; }
   .funil { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
   .funil li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--e2); position: relative; padding: 6px 10px; }
   .barra-funil { position: absolute; inset: 0 auto 0 0; background: var(--ritmo-suave); border-radius: var(--r-controle); z-index: 0; }

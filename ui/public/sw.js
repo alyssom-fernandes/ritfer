@@ -6,7 +6,8 @@
 // As telas do próprio Anki (os gráficos, em /graphs) chamam POST /_anki/<método> com o corpo
 // em protobuf. Não há servidor: o pedido vai à janela do Ritfer, que tem o núcleo em
 // WebAssembly (ui/src/lib/wasm.ts), e a resposta volta pela porta da mensagem.
-const VERSAO = "ritfer-pwa-v5";
+// tools/publicar-pwa.mjs troca este nome por um com o resumo dos arquivos publicados
+const VERSAO = "ritfer-pwa-v6";
 // o áudio baixado para usar sem internet fica num cache à parte, que a troca de versão não apaga
 // (Ajustes > Áudio sem internet). A coleção nunca está aqui: ela fica no IndexedDB.
 const AUDIO = "ritfer-audio-v1";
@@ -55,7 +56,7 @@ function deBase64(texto) {
 async function telaAnki(pedido, metodo) {
   // a janela de cima (a interface), nunca a própria tela do Anki, que está num iframe
   const janelas = await self.clients.matchAll({ type: "window" });
-  const app = janelas.find((c) => c.frameType === "top-level" && !new URL(c.url).pathname.startsWith("/graphs"));
+  const app = janelas.find((c) => c.frameType === "top-level" && !/^\/(graphs|deck-options\/)/.test(new URL(c.url).pathname));
   if (!app) return new Response("o Ritfer não está aberto", { status: 503 });
   const dados = paraBase64(new Uint8Array(await pedido.arrayBuffer()));
   const r = await new Promise((ok) => {
@@ -85,14 +86,46 @@ self.addEventListener("activate", (e) => {
     .then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== AUDIO).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+/** A página das telas do Anki (/graphs, /deck-options/<id>). No Cloudflare, a regra de reescrita
+ *  do _redirects vira um redirecionamento para /anki-web/, e o roteador do Anki, vendo esse
+ *  caminho, mostra "404"; /deck-options/<id> nem tem regra e cairia no index.html do Ritfer.
+ *  Aqui a página do Anki é servida no próprio endereço pedido, e o roteador acha a tela. */
+async function paginaAnki() {
+  let r;
+  try { r = await fetch("/anki-web/", { cache: "no-cache" }); if (!r.ok) r = undefined; } catch { /* sem internet */ }
+  if (!r) r = (await caches.match("/anki-web/")) || (await caches.match("/anki-web/index.html"));
+  if (!r) return new Response("tela do Anki indisponível sem internet", { status: 504 });
+  if (r.status === 200 && !r.redirected) caches.open(VERSAO).then((k) => k.put("/anki-web/", r.clone())).catch(() => {});
+  // uma resposta nova: a de um redirecionamento não serve para uma navegação
+  return new Response(await r.blob(), { status: 200, headers: r.headers });
+}
+
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method === "POST" && url.origin === location.origin && url.pathname.startsWith("/_anki/")) {
     e.respondWith(telaAnki(e.request, url.pathname.slice("/_anki/".length)));
     return;
   }
+  if (e.request.method === "GET" && e.request.mode === "navigate" && url.origin === location.origin
+      && (url.pathname === "/graphs" || url.pathname.startsWith("/deck-options/"))) {
+    e.respondWith(paginaAnki());
+    return;
+  }
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/__relay/")) return;
   if (url.pathname.startsWith("/pacotes/") && url.pathname.endsWith(".mp3")) { e.respondWith(audio(e.request)); return; }
+  // o núcleo (26 MB) vem do cache: com "rede primeiro" ele baixava de novo a cada abertura, e era isso
+  // que deixava o app lento ao recarregar. Uma versão nova do núcleo vem com uma VERSAO nova
+  // (tools/publicar-pwa.mjs põe nela o resumo dos arquivos), e a troca de versão refaz o cache.
+  if (url.pathname === "/ritfer_wasm.wasm" || url.pathname === "/ritfer_wasm.js") {
+    e.respondWith(caches.open(VERSAO).then(async (c) => {
+      const guardado = await c.match(url.pathname);
+      if (guardado) return guardado;
+      const r = await fetch(e.request);
+      if (r.status === 200) await c.put(url.pathname, r.clone()).catch(() => {});
+      return r;
+    }));
+    return;
+  }
   e.respondWith(fetch(e.request).then((r) => {
     // só respostas inteiras: o áudio chega em partes (206), e o cache não guarda resposta parcial
     if (r.status === 200) { const c = r.clone(); caches.open(VERSAO).then((k) => k.put(e.request, c)).catch(() => {}); }
