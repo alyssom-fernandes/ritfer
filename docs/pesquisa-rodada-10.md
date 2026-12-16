@@ -178,35 +178,41 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 
 ## O plano do que falta
 
-### Sem depender do dono (próximas rodadas de trabalho)
+### Sem depender do dono (todos entraram em 16/12)
 
-1. Nota de idioma com vários cartões liberados aos poucos (reconhecer → lacuna → ouvir → produzir), irmãos em dias
-   diferentes; começar pelas notas novas da fábrica, sem mexer nas antigas.
-2. ~~Criar o cartão com um toque a partir do leitor~~ (entrou; falta a nota de idioma do item 1).
-3. Funil de palavras (vista → em estudo → reconhecida → produzida → estável) e cobertura por tipo de texto, com
-   "faltam N palavras para 98 %" (o "faltam N" já está no texto aberto).
-4. "E daí?" e uma ação em cada gráfico dos Relatórios (já na retenção real e na carga; a hora do dia já está recolhida).
-5. ~~Carga futura em minutos com um botão "Aliviar"~~ (entrou).
-6. Vocabulário e nível por habilidade com faixa de incerteza e "não medido"; previsão só como cenário com premissas.
-7. Confiança antes da resposta nos exercícios (já nos Contrastes, e o banco de erros põe primeiro o que foi errado com certeza; falta levar aos outros exercícios de escolha).
-8. Perfil de pronúncia do brasileiro (TH, vogal intrusa, schwa, /ɪ/ e /æ/, ritmo, acento de cognatos, -ed e -s,
-   "h" inicial), cada um com perceber → produzir.
-9. Treinador de fala conectada (forma escrita, áudio lento e natural, reduções destacadas) e recall em áudio no estilo
-   Pimsleur (pausa para responder antes do modelo).
-10. Reconto com palavras-chave depois das histórias (depois da leitura já entrou); diário corrigido com reescrita e histórico.
-11. ~~Séries temáticas de leitura~~ (entrou: lidos, "N de M" e o próximo não lido).
-12. Marcos reais na linha do tempo (horas, primeiro texto a 95 %, capacidades dominadas), sem confete.
-13. Quebras de tela em rem com container queries, testadas na matriz fixa (360×740, 390×844, 911×512, 1093×614,
-    1280×640, 1366×768, 1920×1080, zoom 200 %, fonte 24 px).
-14. Áudio do PWA sob demanda com "baixar para offline" por pacote e resposta 206 do service worker (avançar no áudio
-    offline).
+1. ~~Nota de idioma com vários cartões liberados aos poucos~~: tipo "Ritfer Idioma" com reconhecer, lacuna, ouvir e
+   produzir; só o primeiro nasce ativo e cada irmão entra quando o anterior chega a 7 dias de intervalo
+   (`nota_idioma.rs`, com teste). É o padrão das notas novas da fábrica e do cartão com um toque; as antigas não mudam.
+2. ~~Criar o cartão com um toque a partir do leitor~~ (já cria a nota de idioma).
+3. ~~Funil de palavras~~ (vista → em estudo → reconhecida → produzida, com "E daí?") e "faltam N palavras para 95% e
+   98%" no texto aberto. Fica de fora a etapa "estável" (o app não tem uma medida própria dela).
+4. ~~"E daí?" nos Relatórios~~: retenção, carga, vocabulário e tempo; os outros blocos já tinham a ação. Os Gráficos do
+   Anki são a tela do próprio Anki e ficam como estão.
+5. ~~Carga futura em minutos com um botão "Aliviar"~~.
+6. ~~Acerto por habilidade com faixa de incerteza (Wilson, 95%) e "não medido" abaixo de 20 tentativas~~. Previsão de
+   nível não entrou: sem dados de calibração, seria número inventado.
+7. ~~Confiança antes da resposta~~ nos Contrastes e nos Sons parecidos (`Certeza.svelte`); o banco de erros põe
+   primeiro o que foi errado com certeza.
+8. ~~Perfil de pronúncia do brasileiro~~: oito pontos com o acerto medido e perceber → produzir, e o exercício novo
+   Acento dos cognatos.
+9. ~~Fala conectada~~ com a forma escrita ao lado da falada, a redução destacada e "Ouvir devagar". O recall em áudio
+   com pausa já existia na Escuta (português → inglês graduado).
+10. ~~Reconto~~ depois das Histórias e da leitura; ~~diário~~ com versões, "Reescrever sem olhar" e a evolução das
+    marcas no histórico.
+11. ~~Séries temáticas de leitura~~.
+12. ~~Marcos reais~~ com data nos Relatórios (cartões com 21 dias, primeiro texto a 95%, séries completas, capacidades
+    concluídas).
+13. ~~Quebras de tela em em, container queries e a matriz fixa~~ (`ui/tools/matriz.mjs`); a matriz achou e as
+    correções resolveram: Baralhos e Relatórios no celular e o Hoje em tela muito baixa.
+14. ~~Áudio do PWA sem internet~~ por pacote (Ajustes), num cache à parte da coleção, com resposta 206 do service worker.
 
-### Decisões que são do dono
+### Decisões do dono (respondidas em 16/12: seguir as recomendações)
 
-- Reorganizar a navegação em quatro áreas (Hoje, Idiomas, Baralhos, Progresso) com Ajustes num menu.
-- Primeira abertura por objetivo e perfis locais (várias pessoas no mesmo aparelho).
-- Interface em inglês e espanhol.
-- Converter notas antigas para o tipo de nota de idioma (mexe na coleção dele e no histórico das revisões).
-- Biblioteca pública de baralhos e pacotes (arquivos estáticos num repositório) ou só troca por arquivo.
-- Doações e página de apoio ao projeto.
-- (Decidido em 16/12: as categorias que faltaram no Grok, 6 a 10, e no DeepSeek, 2 a 10, ficam sem fazer, por causa dos limites dos planos grátis.)
+- Navegação: só Ajustes foi para a engrenagem do topo; as outras quatro áreas ficaram com os nomes de antes. **Feito.**
+- Primeira abertura por objetivo (foco, minutos por dia, nível), uma vez só, e em Ajustes; sem perfis locais. **Feito.**
+- Interface em inglês e espanhol: não fazer agora.
+- Notas antigas: não converter agora; depois, só um grupo escolhido, com sincronização e backup antes (a mudança de
+  tipo obriga a próxima sincronização a ser completa).
+- Biblioteca pública: não agora; só troca por arquivo.
+- Doações: não agora.
+- As categorias que faltaram no Grok (6 a 10) e no DeepSeek (2 a 10) ficam sem fazer.
