@@ -188,7 +188,7 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 4. "E daí?" e uma ação em cada gráfico dos Relatórios (já na retenção real e na carga; a hora do dia já está recolhida).
 5. ~~Carga futura em minutos com um botão "Aliviar"~~ (entrou).
 6. Vocabulário e nível por habilidade com faixa de incerteza e "não medido"; previsão só como cenário com premissas.
-7. Confiança antes da resposta nos exercícios (já nos Contrastes; falta levar aos outros de escolha e ao banco de erros).
+7. Confiança antes da resposta nos exercícios (já nos Contrastes, e o banco de erros põe primeiro o que foi errado com certeza; falta levar aos outros exercícios de escolha).
 8. Perfil de pronúncia do brasileiro (TH, vogal intrusa, schwa, /ɪ/ e /æ/, ritmo, acento de cognatos, -ed e -s,
    "h" inicial), cada um com perceber → produzir.
 9. Treinador de fala conectada (forma escrita, áudio lento e natural, reduções destacadas) e recall em áudio no estilo
