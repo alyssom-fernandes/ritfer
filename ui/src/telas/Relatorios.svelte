@@ -14,6 +14,7 @@
   import { nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
+  import { listarMarcos } from "../lib/marcos";
 
   let { ondados, onbuscar, onpraticar, onopcoes }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void } = $props();
   // a aba escolhida fica guardada neste aparelho
@@ -161,6 +162,32 @@
 
   // reconhece x produz: palavras aprendidas na leitura (motor) x verbos maduros nos cartões de produção
   let producao = $state<{ verbos: number; maduros: number } | null>(null);
+  /** palavras produzidas: o cartão de produzir das notas de idioma com 21 dias ou mais */
+  let produzidasIdioma = $state(0);
+  onMount(async () => {
+    const ne = await nucleo.notasEstudo('note:"Ritfer Idioma"').catch(() => null);
+    if (ne) produzidasIdioma = ne.notas.filter((n) => n.cartoes.length >= 4 && [...n.cartoes].sort((a, b) => (a.id ?? 0) - (b.id ?? 0))[3].ivl >= 21).length;
+  });
+  /** o funil das palavras: vista nos cartões → em estudo → reconhecida → produzida */
+  const funil = $derived.by(() => {
+    if (!contagem) return [];
+    const reconhecidas = contagem.aprendida + contagem.sei;
+    const produzidas = (producao?.maduros ?? 0) + produzidasIdioma;
+    return [
+      { rotulo: "vistas nos cartões", n: contagem.vista + contagem.estudando + reconhecidas, nota: "aparecem nas frases que você revisa" },
+      { rotulo: "em estudo", n: contagem.estudando + reconhecidas, nota: "são alvo de um cartão" },
+      { rotulo: "reconhecidas", n: reconhecidas, nota: "cartão maduro (21 dias ou mais) ou marcadas já sei" },
+      { rotulo: "produzidas", n: produzidas, nota: "cartão de produção maduro" },
+    ];
+  });
+  const marcosCartoes = $derived.by(() => {
+    if (!r) return [];
+    return [1, 100, 500, 1000, 2500, 5000].flatMap((alvo) => {
+      const p = r!.maduros.find((x) => x.total >= alvo);
+      return p ? [{ id: `maduros:${alvo}`, texto: alvo === 1 ? "Primeiro cartão com 21 dias de intervalo" : `${num.format(alvo)} cartões com 21 dias de intervalo`, em: p.dia_ms }] : [];
+    });
+  });
+  const marcos = $derived([...marcosCartoes, ...listarMarcos()].sort((a, b) => b.em - a.em));
   // a calibração sai sozinha: relatório entrega o resultado, não pede trabalho
   onMount(() => { setTimeout(() => { if (!calib && !calculando) calibrar(); }, 600); });
   onMount(async () => {
@@ -234,13 +261,14 @@
 
     <section class="bloco" aria-labelledby="t-voc">
       <h2 id="t-voc">Vocabulário</h2>
-      {#if contagem}
-        <div class="tiles">
-          <div class="tile"><span class="grande">{num.format(contagem.aprendida)}</span><span class="rot">palavras aprendidas</span><span class="n">alvo de um cartão maduro (21 dias ou mais)</span></div>
-          <div class="tile"><span class="grande">{num.format(contagem.estudando)}</span><span class="rot">em estudo</span><span class="n">alvo de um cartão ainda novo</span></div>
-          <div class="tile"><span class="grande">{num.format(contagem.sei)}</span><span class="rot">marcadas "já sei"</span><span class="n">na leitura</span></div>
-          <div class="tile"><span class="grande">{num.format(contagem.vista)}</span><span class="rot">vistas nos cartões</span><span class="n">nas frases que você revisa</span></div>
-        </div>
+      {#if funil.length}
+        {@const topo = Math.max(1, funil[0].n)}
+        <ol class="funil" aria-label="Funil das palavras">
+          {#each funil as f (f.rotulo)}
+            <li><span class="barra-funil" style:width="{Math.max(2, (f.n / topo) * 100)}%"></span><span class="num">{num.format(f.n)}</span> <span class="rot">{f.rotulo}</span> <span class="n">{f.nota}</span></li>
+          {/each}
+        </ol>
+        <p class="edai"><strong>E daí?</strong> {funil[3].n < funil[2].n / 4 ? "Você reconhece bem mais do que produz: as notas de idioma da fábrica soltam o cartão de produzir quando os outros firmam, e Do português de volta treina a mesma coisa." : funil[2].n < funil[1].n / 3 ? "Muitas palavras ainda em estudo: segure os novos por uns dias e deixe as revisões firmarem." : "O funil está equilibrado: siga lendo e minerando palavras novas dos textos."}</p>
       {/if}
       {#if r.maduros.length > 1}
         <figure class="linha-grafico">
@@ -345,6 +373,15 @@
       {/if}
     </section>
 
+    {#if marcos.length}
+      <section class="bloco" aria-labelledby="t-marcos">
+        <h2 id="t-marcos" class="com-dica">Marcos <Dica rotulo="De onde vêm" texto="Só o que aconteceu, com a data da primeira vez: cartões que chegaram a 21 dias (do histórico), o primeiro texto lido com 95% das palavras conhecidas, séries de leitura completas e capacidades da Trilha concluídas." /></h2>
+        <ol class="marcos">
+          {#each marcos.slice(0, 12) as m (m.id)}<li><time datetime={new Date(m.em).toISOString().slice(0, 10)}>{new Date(m.em).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }).replace(/\.(?= )/, "")}</time> {m.texto}</li>{/each}
+        </ol>
+      </section>
+    {/if}
+
     <details class="bloco mais">
       <summary>Mais: acerto por hora do dia</summary>
       <section class="bloco" aria-labelledby="t-hora">
@@ -390,6 +427,7 @@
       </div>
       <p class="eixo"><span>30 dias atrás</span><span>hoje</span></p>
       <p class="acao">Média de {minutos(tempoMedia)} min por dia nos últimos 30 dias.</p>
+      <p class="edai"><strong>E daí?</strong> {tempoDias.filter((ms) => ms > 0).length < 15 ? "Menos de 15 dos últimos 30 dias com estudo: um bloco curto todo dia rende mais do que um longo de vez em quando. A meta mínima, em Ajustes, serve para os dias ruins." : "Constância boa: mais da metade dos dias com estudo."}</p>
     </section>
 
     <section class="bloco" aria-labelledby="t-novos">
@@ -472,6 +510,15 @@
   .edai strong { color: var(--tinta); }
   .mais > summary { cursor: pointer; color: var(--grafite); font-weight: 600; }
   .mais > section { box-shadow: none; padding: var(--e3) 0 0; background: none; }
+  .funil { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+  .funil li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--e2); position: relative; padding: 6px 10px; }
+  .barra-funil { position: absolute; inset: 0 auto 0 0; background: var(--ritmo-suave); border-radius: var(--r-controle); z-index: 0; }
+  .funil li > :not(.barra-funil) { position: relative; z-index: 1; }
+  .funil .num { font-weight: 700; font-size: var(--t1); }
+  .funil .rot { font-weight: 600; }
+  .funil .n { color: var(--grafite); font-size: var(--t-1); }
+  .marcos { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .marcos time { color: var(--grafite); font-variant-numeric: tabular-nums; margin-right: 6px; }
   .aliviar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2, .5rem); margin-top: var(--e2, .5rem); }
   .rot-aliviar { font-weight: 600; }
   .aliviar button { font: inherit; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); border-radius: var(--r-controle); padding: 6px 12px; min-height: 36px; cursor: pointer; }

@@ -19,6 +19,13 @@
   let { onpraticar }: { onpraticar?: (ex: string) => void } = $props();
   let tempo7 = $state<Record<TipoTempo, number> | null>(null);
   let tempoTudo = $state<Record<TipoTempo, number> | null>(null);
+  /** a faixa de 95% do acerto (intervalo de Wilson): com poucas tentativas ela é larga, e é isso que ela diz */
+  function faixa(ok: number, n: number): string {
+    if (n < 20) return n ? `não medido (${n} de 20)` : "não medido";
+    const z = 1.96, p = ok / n, d = 1 + (z * z) / n;
+    const centro = (p + (z * z) / (2 * n)) / d, meia = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+    return `${Math.round(p * 100)}% (de ${Math.max(0, Math.round((centro - meia) * 100))} a ${Math.min(100, Math.round((centro + meia) * 100))}%)`;
+  }
   let dominio = $state<Awaited<ReturnType<typeof dominioPorHabilidade>>>([]);
   let erros = $state<ErroPadrao[]>([]);
   let transf = $state<{ ok: number; total: number }>({ ok: 0, total: 0 });
@@ -140,11 +147,11 @@
       <thead><tr><th scope="col">Habilidade</th><th scope="col" class="n">Acerto</th><th scope="col" class="n">Em itens novos</th></tr></thead>
       <tbody>
         {#each dominio as d (d.id)}
-          <tr><th scope="row">{d.nome}</th><td class="n">{pct(d.acertos, d.total)} <small>({d.total})</small></td><td class="n">{pct(d.novoAcertos, d.novoTotal)} <small>({d.novoTotal})</small></td></tr>
+          <tr><th scope="row">{d.nome}</th><td class="n">{faixa(d.acertos, d.total)}</td><td class="n">{faixa(d.novoAcertos, d.novoTotal)}</td></tr>
         {/each}
       </tbody>
     </table>
-    <p>Entre parênteses, quantas tentativas. Com menos de 20, ainda é cedo para concluir.</p>
+    <p>Entre parênteses, a faixa provável do acerto de verdade (95%): quanto mais tentativas, mais estreita. Com menos de 20, o app não arrisca um número. Não é um nível do Quadro Europeu: para isso, o Nivelamento.</p>
   </section>
 
   <section class="bloco" aria-labelledby="t-transf">

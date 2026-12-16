@@ -10,6 +10,7 @@
   import { onMount } from "svelte";
   import Dica from "../Dica.svelte";
   import { trilha, contrastes, dialogos, roleplays, perguntas, pares, type Capacidade, type PassoTrilha } from "./conteudo";
+  import { registrarMarco } from "../marcos";
   import { estadosDosPassos, feito, PONTOS, type EstadoPasso } from "./dominio";
 
   let { onabrir }: { onabrir: (ex: string, arg?: string) => void } = $props();
@@ -32,6 +33,8 @@
       ]);
       const ests = await Promise.all(cs.map((c) => estadosDosPassos(c.passos)));
       estados = new Map(cs.map((c, n) => [c.id, ests[n]]));
+      // marco real: a primeira vez que cada capacidade aparece com todos os passos feitos
+      cs.forEach((c, n) => { if (ests[n].length && ests[n].every(feito)) registrarMarco(`capacidade:${c.id}`, `Capacidade concluída: ${c.titulo}`); });
       aberta = cs.find((c) => !(ests[cs.indexOf(c)].every(feito)))?.id ?? null;
     } catch (e) { erro = (e as Error).message; }
   });

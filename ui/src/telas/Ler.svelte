@@ -24,6 +24,7 @@
   import { camposIdioma, frenteHtml, usarNotaIdioma, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
   import { nucleo } from "../lib/nucleo";
   import { lerObjetivo } from "../lib/objetivo";
+  import { registrarMarco } from "../lib/marcos";
 
   let { onpraticar, abrirTexto = null }: { onpraticar?: (ex: string, arg?: string, texto?: string) => void; abrirTexto?: string | null } = $props();
   type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[] } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" };
@@ -190,7 +191,15 @@
     if (vista.nome !== "leitor") return;
     const parar = cronometro("leitura");
     const id = vista.texto.id;
-    const marca = setTimeout(() => marcarLido(id), 20000);
+    const texto = vista.texto;
+    const marca = setTimeout(() => {
+      marcarLido(id);
+      // marcos reais: o primeiro texto lido com 95% ou mais das palavras conhecidas; uma série completa
+      const c = k ? cobertura(texto.texto_en, k) : null;
+      if (c && c.pct >= 95) registrarMarco("texto-95", `Primeiro texto lido com 95% das palavras conhecidas: ${texto.titulo}`);
+      const sr = serie(texto);
+      if (sr && sr.lidos >= sr.total) registrarMarco(`serie:${texto.tema}`, `Série completa: ${texto.tema}`);
+    }, 20000);
     return () => { clearTimeout(marca); parar(); pararAudio(); };
   });
   /** a série do tema: quantos textos do mesmo tema (e fonte) há e quantos já foram lidos */
