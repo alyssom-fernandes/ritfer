@@ -13,9 +13,11 @@
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
   import { eventos as eventosPratica } from "../lib/pratica/armazem";
+  import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
 
-  let { onestudar, onbaralhos, ondados, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
+  let { onestudar, onbaralhos, ondados, onouvir, onler, onpraticar, onnovo, onpaleta, comecarJa = false, sincroniza = false, online = true }: {
+    onpaleta?: () => void;
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
     onbaralhos: () => void;
     ondados: () => void;
@@ -178,6 +180,8 @@
   const nomeMes = new Date().toLocaleDateString("pt-BR", { month: "long" });
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
 
+  const saudacao = (() => { const h = new Date().getHours(); return h < 5 ? "Boa noite" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; })();
+  const nome = lerObjetivo()?.nome ?? "";
   const titulo = $derived.by(() => {
     const d = resumo?.dias_sem_estudar;
     if (d === null || d === undefined) return "Nenhuma revisão registrada ainda.";
@@ -239,7 +243,8 @@
   <div class="hoje">
     <header class="estado">
       {#if habito.porque}<p class="porque" title="Ajustes, Hábito e metas">{habito.porque}</p>{/if}
-      <h1 tabindex="-1">{titulo}</h1>
+      <h1 tabindex="-1">{saudacao}{#if nome}, <span class="grad-texto">{nome}</span>{/if}</h1>
+      <p class="ultima">{titulo}</p>
       <p class="sub">
         {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}{#if resumo.vencidos && resumo.media_ms_resposta && resumo.respostas_na_media >= 20}{" "}<span title="Pelo seu tempo médio por resposta">(cerca de {Math.max(1, Math.round((resumo.vencidos * resumo.media_ms_resposta) / 60000))} min)</span>{/if}
         em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
@@ -260,6 +265,14 @@
           {:else if ultimaSync}Sincronizado {haQuanto(ultimaSync)}.
           {:else if ultimaSync === null}Ainda não sincronizou neste aparelho. <button class="todos" onclick={ondados}>Sincronizar em Ajustes</button>{/if}
         </p>
+      {/if}
+      {#if onpaleta}
+        <!-- a barra de comando (a paleta do Ctrl+K): buscar, criar ou abrir um exercício -->
+        <button class="comando" onclick={onpaleta}>
+          <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.3" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="m11.6 11.6 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          <span class="dica-comando">Busque nos seus cartões, crie um cartão ou abra um exercício</span>
+          <kbd>Ctrl K</kbd>
+        </button>
       {/if}
     </header>
 
@@ -583,7 +596,15 @@
   @media (max-height: 41.25em) and (min-width: 56.25em) { .gatilho { display: none; } }
   /* tela muito baixa (celular deitado, zoom de 200%): o essencial primeiro */
   @media (max-height: 28em) {
-    .estado .sync, .estado .porque, .estado .gatilho { display: none; }
+    .estado .sync, .estado .porque, .estado .gatilho, .estado .ultima, .comando { display: none !important; }
+    .estado h1 { font-size: var(--t2) !important; }
     .hoje { padding-top: 8px !important; row-gap: 10px !important; }
   }
+  .ultima { margin: 4px 0 0; color: var(--grafite); }
+  .comando { margin-top: var(--e4); width: 100%; max-width: 46rem; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px 0 20px; border: 1px solid var(--linha-forte); border-radius: 999px; background: var(--superficie); color: var(--grafite); font: inherit; font-size: var(--t0); text-align: left; cursor: text; box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 8px 24px -12px rgb(0 0 0 / 0.12); transition: border-color var(--d-rapida); }
+  .comando:hover { border-color: var(--marca); }
+  .dica-comando { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .comando kbd { font-size: var(--t-1); border: 1px solid var(--linha-forte); border-radius: 6px; padding: 2px 6px; }
+  @media (max-width: 44.9375em) { .comando kbd { display: none; } }
+  @media (max-height: 41.25em) and (min-width: 56.25em) { .comando { display: none; } }
 </style>

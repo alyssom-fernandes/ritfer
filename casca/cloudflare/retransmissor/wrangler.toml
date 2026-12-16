@@ -1,0 +1,7 @@
+name = "ritfer-retransmissor"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# a origem do app publicado (Cloudflare Pages); localhost para testar
+ORIGENS = "https://ritfer.retransmissor.workers.dev,http://localhost:8443"

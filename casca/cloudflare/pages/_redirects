@@ -1,0 +1,2 @@
+/graphs /anki-web/index.html 200
+/_app/* /anki-web/_app/:splat 200

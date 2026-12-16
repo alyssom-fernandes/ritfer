@@ -12,9 +12,10 @@
   let foco = $state<Foco>(atual?.foco ?? "tudo");
   let minutos = $state(atual?.minutos ?? 10);
   let nivel = $state<NivelObjetivo>(atual?.nivel ?? "A2");
+  let nome = $state(atual?.nome ?? "");
   let salvo = $state(false);
   function salvar() {
-    const o = gravarObjetivo({ foco, minutos, nivel });
+    const o = gravarObjetivo({ foco, minutos, nivel, nome: nome.trim().slice(0, 40) });
     salvo = true;
     setTimeout(() => (salvo = false), 3000);
     onsalvo?.(o);
@@ -34,6 +35,8 @@
     </div>
   </fieldset>
   <div class="linha">
+    <label>Como quer ser chamado
+      <input bind:value={nome} autocomplete="given-name" placeholder="Opcional" maxlength="40" /></label>
     <label>Minutos por dia
       <select bind:value={minutos}>{#each MINUTOS as m (m)}<option value={m}>{m} min</option>{/each}</select></label>
     <label>Seu nível hoje
@@ -58,7 +61,8 @@
   .opcao span { color: var(--grafite); font-size: var(--t-1); }
   .linha { display: flex; flex-wrap: wrap; gap: var(--e4); }
   .linha label { display: grid; gap: 4px; font-weight: 600; }
-  .linha select { font: inherit; font-weight: 400; min-height: 40px; }
+  .linha select, .linha input { font: inherit; font-weight: 400; min-height: 40px; box-sizing: border-box; }
+  .linha input { padding: 0 10px; border: 1px solid var(--linha-forte); border-radius: var(--r-controle); background: var(--superficie); color: var(--tinta); }
   .nota { margin: 0; color: var(--grafite); font-size: var(--t-1); }
   .acoes { display: flex; align-items: center; gap: var(--e3); }
   .ok { color: var(--certo-texto); font-weight: 600; }

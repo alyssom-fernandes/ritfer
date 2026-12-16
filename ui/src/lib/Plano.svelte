@@ -113,10 +113,12 @@
 
 <style>
   .plano {
-    background: var(--superficie);
+    /* o cartão principal do dia: o único com o contorno em degradê */
+    background: linear-gradient(var(--superficie), var(--superficie)) padding-box, linear-gradient(120deg, #4b6bfb, #9b6bf0 50%, #f08a6b) border-box;
+    border: 1.5px solid transparent;
     border-radius: var(--r-palco);
     padding: var(--e5);
-    box-shadow: var(--sombra-palco);
+    box-shadow: 0 12px 32px -20px rgb(75 107 251 / 0.35);
     display: grid;
     gap: var(--e3);
     align-content: start;

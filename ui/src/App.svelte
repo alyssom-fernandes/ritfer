@@ -63,8 +63,31 @@
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
     { id: "guia", rotulo: "Visita guiada", grupo: "Ajuda", fazer: () => (guiaAberto = true) },
   ];
+  // sincronização sozinha: ao abrir, quando a rede volta, ao sair do estudo e ao esconder o app
+  // (no iPhone, ao trocar de app). Só a normal: a completa sempre espera a decisão em Ajustes.
+  let sincronizando = false;
+  let avisoSync = $state("");
+  async function sincronizarSozinho() {
+    if (!estado?.servidor || !navigator.onLine || sincronizando || tela.nome === "estudo") return;
+    sincronizando = true;
+    try {
+      const r = await nucleo.sincronizar();
+      avisoSync = r.resultado === "feita" ? "" : "A sincronização precisa da sua decisão em Ajustes (o servidor pede uma sincronização completa).";
+      if (r.resultado === "feita" && (r.subiram || r.desceram) && tela.nome === "inicio") versao++;
+    } catch { /* sem rede de verdade ou servidor fora: tenta de novo na próxima ocasião */ }
+    finally { sincronizando = false; }
+  }
+  let sincronizouAoAbrir = false;
   $effect(() => {
-    const ligar = () => (online = true);
+    if (estado?.servidor && !sincronizouAoAbrir) { sincronizouAoAbrir = true; void sincronizarSozinho(); }
+  });
+  $effect(() => {
+    const esconder = () => { if (document.visibilityState === "hidden") void sincronizarSozinho(); };
+    document.addEventListener("visibilitychange", esconder);
+    return () => document.removeEventListener("visibilitychange", esconder);
+  });
+  $effect(() => {
+    const ligar = () => { online = true; void sincronizarSozinho(); };
     const desligar = () => (online = false);
     addEventListener("online", ligar);
     addEventListener("offline", desligar);
@@ -257,14 +280,14 @@
       <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")}
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")} onpaleta={() => (paletaAberta = true)}
           onouvir={() => irPara("escuta")} onler={() => irPara("ler")} onnovo={() => (novoAberto = true)}
           onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }}
           sincroniza={!!estado?.servidor} {online}
           comecarJa={tela.comecar} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => irPara("inicio")}
+      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => { irPara("inicio"); void sincronizarSozinho(); }}
         onbaralhos={() => irPara("baralhos")} onouvir={() => { irPara("escuta"); tela = { nome: "escuta", modo: "hoje" }; }} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
@@ -304,6 +327,9 @@
 </div>
 
 <p class="so-leitor vivo" aria-live="polite" aria-atomic="true">{anuncio.texto}</p>
+{#if avisoSync && tela.nome !== "dados"}
+  <button class="aviso-sync" onclick={() => { avisoSync = ""; irPara("dados"); }}>{avisoSync}</button>
+{/if}
 
 {#if paletaAberta}
   <Paleta acoes={ACOES_PALETA} onfechar={() => (paletaAberta = false)}
@@ -336,9 +362,11 @@
     grid-template-columns: auto auto 1fr;
     align-items: center;
     gap: var(--e4);
-    height: 64px;
+    height: 60px;
     padding: 0 clamp(var(--e4), 2.4vw, var(--e6));
-    background: var(--papel);
+    background: color-mix(in srgb, var(--papel) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 1px 0 var(--linha);
   }
   .marca {
@@ -357,9 +385,8 @@
     display: flex;
     gap: 2px;
     padding: 4px;
-    border-radius: 999px;
-    background: var(--superficie);
-    box-shadow: inset 0 0 0 1px var(--linha), 0 1px 2px rgb(20 18 50 / 0.06);
+    border-radius: 12px;
+    background: transparent;
   }
   .realce {
     position: absolute;
@@ -368,9 +395,8 @@
     left: 0;
     width: var(--w);
     transform: translateX(var(--x));
-    border-radius: 999px;
-    background: var(--marca);
-    box-shadow: 0 2px 0 var(--marca-sombra);
+    border-radius: 9px;
+    background: var(--superficie-2);
     opacity: 0;
     transition: transform var(--d-media) var(--mola), width var(--d-media) var(--mola);
   }
@@ -381,19 +407,19 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    height: 38px;
-    padding: 0 16px 0 13px;
+    height: 36px;
+    padding: 0 14px 0 11px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 9px;
     background: none;
     color: var(--grafite);
-    font-weight: 620;
+    font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
     transition: color var(--d-media), background var(--d-rapida);
   }
   .capsula button:hover:not(.ativo) { color: var(--tinta); background: var(--ritmo-suave); }
-  .capsula button.ativo { color: var(--marca-tinta); }
+  .capsula button.ativo { color: var(--tinta); }
   .capsula button:focus-visible { outline-offset: -2px; border-radius: 999px; }
   .curto { display: none; }
 
@@ -424,11 +450,13 @@
     border-radius: 999px;
     background: none;
     color: var(--grafite);
-    font-weight: 620;
+    font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
   }
   .acao-topo:hover { color: var(--tinta); background: var(--ritmo-suave); }
+  .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; max-width: min(92vw, 34rem); padding: 10px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: var(--t-1); box-shadow: var(--sombra-palco); cursor: pointer; }
+  @media (max-width: 44.9375em) { .aviso-sync { bottom: calc(84px + env(safe-area-inset-bottom)); } }
   .acao-topo.ativo { color: var(--tinta); background: var(--ritmo-suave); }
   .rotulo-curto { display: none; }
   .estudar-agora {
@@ -439,16 +467,15 @@
     margin-left: 4px;
     padding: 0 16px 0 14px;
     border: 0;
-    border-radius: 999px;
-    background: var(--ritmo-suave);
-    color: var(--tinta);
-    box-shadow: inset 0 0 0 1.5px var(--marca);
-    font-weight: 680;
+    border-radius: 10px;
+    background: var(--tinta);
+    color: var(--papel);
+    font-weight: 560;
     white-space: nowrap;
     cursor: pointer;
   }
   .estudar-agora :global(.icone) { color: var(--ritmo); }
-  .estudar-agora:hover { background: var(--marca-suave); }
+  .estudar-agora:hover { background: var(--marca); color: var(--marca-tinta); }
   .topo-simples { padding: var(--e5) var(--e6) 0; color: var(--tinta); }
   @media (min-width: 56.25em) { .topo-simples { display: none; } }
   .abas-celular { display: none; }

@@ -55,7 +55,8 @@ export function iniciarWasm(): Promise<void> {
     const ws = location.protocol === "https:" ? "wss:" : "ws:";
     M = await RitferNucleo({
       // todo socket do emscripten (a sincronização) vai ao retransmissor da mesma origem
-      websocket: { url: `${ws}//${location.host}/__relay/`, subprotocol: "binary" },
+      // publicado: o retransmissor no Cloudflare Worker (só para o AnkiWeb); no PC, o da mesma origem
+      websocket: { url: import.meta.env.VITE_RITFER_RELAY || `${ws}//${location.host}/__relay/`, subprotocol: "binary" },
       print: (t: string) => console.log("ritfer:", t),
       printErr: (t: string) => console.warn("ritfer:", t),
       preRun: [

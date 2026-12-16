@@ -6,7 +6,7 @@
 
 export type Foco = "ler" | "ouvir" | "falar" | "tudo";
 export type NivelObjetivo = "A1" | "A2" | "B1" | "B2+";
-export interface Objetivo { foco: Foco; minutos: number; nivel: NivelObjetivo; em: number }
+export interface Objetivo { foco: Foco; minutos: number; nivel: NivelObjetivo; em: number; nome?: string }
 
 const CHAVE = "ritfer:objetivo";
 const CHAVE_DISPENSADO = "ritfer:objetivo-dispensado";

@@ -6,7 +6,7 @@
 // As telas do próprio Anki (os gráficos, em /graphs) chamam POST /_anki/<método> com o corpo
 // em protobuf. Não há servidor: o pedido vai à janela do Ritfer, que tem o núcleo em
 // WebAssembly (ui/src/lib/wasm.ts), e a resposta volta pela porta da mensagem.
-const VERSAO = "ritfer-pwa-v4";
+const VERSAO = "ritfer-pwa-v5";
 // o áudio baixado para usar sem internet fica num cache à parte, que a troca de versão não apaga
 // (Ajustes > Áudio sem internet). A coleção nunca está aqui: ela fica no IndexedDB.
 const AUDIO = "ritfer-audio-v1";
@@ -70,7 +70,15 @@ async function telaAnki(pedido, metodo) {
 const BASE = ["/", "/index.html", "/ritfer_wasm.js", "/ritfer_wasm.wasm", "/manifest.webmanifest", "/icone-256.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
+  // tudo o que o app usa (telas, pacotes de texto, telas do Anki), para abrir sem internet desde
+  // a primeira vez; a lista sai do build (precache.json). O áudio fica para Ajustes.
+  e.waitUntil(caches.open(VERSAO).then(async (c) => {
+    await c.addAll(BASE);
+    try {
+      const lista = await (await fetch("/precache.json", { cache: "no-store" })).json();
+      for (let i = 0; i < lista.length; i += 8) await Promise.all(lista.slice(i, i + 8).map((u) => c.add(u).catch(() => {})));
+    } catch { /* sem a lista, o cache se forma pelo uso */ }
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()

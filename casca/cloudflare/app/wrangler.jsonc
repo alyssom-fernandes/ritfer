@@ -1,0 +1,10 @@
+// Ritfer: o app (PWA) publicado como arquivos estáticos no Cloudflare (plano grátis).
+// A pasta é a ui/dist-pwa montada por ui/tools/publicar-pwa.mjs; os cabeçalhos COOP/COEP vêm do _headers.
+{
+  "name": "ritfer",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "../../../ui/dist-pwa",
+    "not_found_handling": "single-page-application"
+  }
+}
