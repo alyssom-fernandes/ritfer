@@ -145,6 +145,7 @@ mod sync;
 mod tts;
 mod idioma;
 mod relatorios;
+mod nota_idioma;
 mod telas_anki;
 pub use telas_anki::arquivo_da_tela;
 pub use telas_anki::tipo_da_tela;
@@ -437,6 +438,8 @@ impl Nucleo {
             "ordenar_novos" => self.ordenar_novos(p),
             "adiar_bloco" => self.adiar_bloco(p),
             "novos_hoje" => self.novos_hoje(p),
+            "nota_idioma_criar" => self.nota_idioma_criar(p),
+            "liberar_irmaos" => self.liberar_irmaos(),
             "calibracao" => self.calibracao(p),
             "oclusao_criar" => self.oclusao_criar(p),
             "tela_anki" => self.tela_anki_json(p),

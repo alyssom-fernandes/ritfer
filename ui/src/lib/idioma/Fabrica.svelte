@@ -13,7 +13,7 @@
   import { lerChave, lerPref, nomeDoArquivo, sintetizar } from "../vozGoogle";
   import { recalcular, lema, type Conhecimento } from "./conhecidas";
   import {
-    adivinharSignificado, candidatas, comNegrito, definicaoMaisSimples, sentidoPelaTraducao, etiquetasDe, frenteAudioHtml, frenteHtml, tokensPt, verbete, versoAudioHtml, versoHtml,
+    adivinharSignificado, camposIdioma, CHAVE_NOTA_IDIOMA, usarNotaIdioma, candidatas, comNegrito, definicaoMaisSimples, sentidoPelaTraducao, etiquetasDe, frenteAudioHtml, frenteHtml, tokensPt, verbete, versoAudioHtml, versoHtml,
     type Candidata, type Rascunho,
   } from "./fabrica";
   import { frequencia, type Verbete } from "./pacote";
@@ -37,6 +37,9 @@
   type ModoOuvir = "nao" | "sim" | "sorteio";
   let audioPrimeiro = $state<ModoOuvir>((() => { const v = localStorage.getItem("ritfer:fabrica-audio-primeiro"); return v === "1" || v === "sim" ? "sim" : v === "sorteio" ? "sorteio" : "nao"; })());
   $effect(() => localStorage.setItem("ritfer:fabrica-audio-primeiro", audioPrimeiro));
+  // a nota de idioma (4 cartões liberados aos poucos) é o padrão das notas novas; dá para voltar ao Básico
+  let notaIdioma = $state(usarNotaIdioma());
+  $effect(() => localStorage.setItem(CHAVE_NOTA_IDIOMA, notaIdioma ? "1" : "0"));
   let nivelPadrao = $state<1 | 2>(localStorage.getItem("ritfer:fabrica-nivel") === "2" ? 2 : 1);
   const temChave = !!lerChave();
   let comAudio = $state(temChave);
@@ -126,10 +129,11 @@
       const sorteado = audioPrimeiro === "sorteio" ? (Math.random() < 0.5 ? "sim" : "nao") : null;
       const comOuvir = audioPrimeiro === "sim" || sorteado === "sim";
       const etiquetas = [...etiquetasDe(rascunho), ...etiquetasExtras, ...(sorteado ? [`exp::ouvir-${sorteado}`] : [])];
-      await nucleo.notaCriar(baralho.trim(), frenteHtml(rascunho, som), versoHtml(rascunho), etiquetas);
+      if (notaIdioma) await nucleo.notaIdiomaCriar(baralho.trim(), camposIdioma(rascunho, som), etiquetasDe(rascunho).concat(etiquetasExtras));
+      else await nucleo.notaCriar(baralho.trim(), frenteHtml(rascunho, som), versoHtml(rascunho), etiquetas);
       // o cartão de ouvir: a frente é só o áudio (o arquivo gravado ou a voz do sistema), o verso
-      // mostra a frase e o significado; treina reconhecer a palavra pelo som
-      if (comOuvir) {
+      // mostra a frase e o significado; treina reconhecer a palavra pelo som (a nota de idioma já tem o dela)
+      if (comOuvir && !notaIdioma) {
         await nucleo.notaCriar(baralho.trim(), frenteAudioHtml(rascunho, som), versoAudioHtml(rascunho), [...etiquetas, "ouvir-primeiro"]);
         criados++;
       }
@@ -245,6 +249,11 @@
         <input type="checkbox" bind:checked={comAudio} disabled={!temChave} />
         Gravar o áudio da frase com a voz do Google{temChave ? "" : " (sem chave configurada)"}
       </label>
+      <label class="check" title="Uma nota com quatro cartões: reconhecer, completar a lacuna, ouvir e produzir. Só o primeiro começa; cada um dos outros entra quando o anterior chega a 7 dias de intervalo.">
+        <input type="checkbox" bind:checked={notaIdioma} />
+        Nota de idioma: 4 cartões liberados aos poucos (reconhecer → lacuna → ouvir → produzir)
+      </label>
+      {#if !notaIdioma}
       <label title="Um segundo cartão, que começa só com o áudio da frase: você ouve e tenta entender antes de ver o texto">Cartão de ouvir (a frente é só o áudio)
         <select bind:value={audioPrimeiro}>
           <option value="nao">Não criar</option>
@@ -253,6 +262,7 @@
         </select>
       </label>
       {#if audioPrimeiro === "sorteio"}<p class="nota">Metade das palavras, ao acaso, ganha o cartão de ouvir. Em Relatórios, aba Prática, você compara os dois grupos.</p>{/if}
+      {/if}
     </div>
     {#if r.frase.enId.startsWith("ia-")}
       <p class="creditos">Frase gerada por {r.frase.enAutor}. Confira se está natural antes de criar; a nota leva a etiqueta fonte::ia.</p>

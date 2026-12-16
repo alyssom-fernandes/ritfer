@@ -64,7 +64,7 @@ const passo = async (nome, fn) => {
 const area = (id) => pg.click(`[data-tela=${id}]:visible`);
 
 await passo("abrir", async () => {
-  await pg.evaluate(() => localStorage.setItem("ritfer:guia-visto", "1"));
+  await pg.evaluate(() => { localStorage.setItem("ritfer:guia-visto", "1"); localStorage.setItem("ritfer:objetivo-dispensado", "1"); });
   await pg.reload();
   await espera(4000);
   // PWA sem coleção: importa a CÓPIA indicada em RITFER_IMPORTAR (um .colpkg)

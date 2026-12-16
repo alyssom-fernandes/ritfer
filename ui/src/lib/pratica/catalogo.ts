@@ -4,6 +4,7 @@
 // Licença: GNU AGPL-3.0-or-later
 
 import { resumoPorTipo, type TipoPratica } from "./armazem";
+import { GRUPOS_DO_FOCO, lerObjetivo } from "../objetivo";
 
 /** min: duração típica de uma rodada; som: precisa ouvir; mic: usa o microfone (com alternativa) */
 export interface Cartao { ex: string; titulo: string; texto: string; tipos: TipoPratica[]; arg?: string; ia?: boolean; min: number; som?: boolean; mic?: boolean }
@@ -29,6 +30,7 @@ export const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
     { ex: "roleplay", titulo: "Situações", texto: "Café, hotel, atraso, entrevista: você escolhe o que dizer.", tipos: ["roleplay"], min: 8, mic: true },
     { ex: "432", titulo: "4/3/2", texto: "O mesmo tema três vezes, com cada vez menos tempo. Treino de fluência.", tipos: ["fala"], min: 5, mic: true },
     { ex: "fala", titulo: "Falar sem modelo", texto: "Responda a uma pergunta, descreva uma foto sua, reconte uma história.", tipos: ["fala"], min: 5, mic: true },
+    { ex: "acento", titulo: "Acento dos cognatos", texto: "COMfortable, deVELop: palavras parecidas com o português que levam o acento em outra sílaba.", tipos: ["acento"], min: 4, som: true },
   ] },
   { titulo: "Ler", dica: "Textos com áudio frase a frase e perguntas geradas do próprio texto.", itens: [
     { ex: "destaques", titulo: "Destaques que voltam", texto: "As frases que você destacou no leitor voltam espaçadas, com uma palavra escondida.", tipos: [], min: 3 },
@@ -39,6 +41,7 @@ export const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
   { titulo: "Seu progresso", dica: "Ferramentas para decidir o que praticar.", itens: [
     { ex: "candidatos", titulo: "Palavras guardadas", texto: "As palavras que você guardou lendo ou ouvindo, com a frase de onde vieram.", tipos: [], min: 3 },
     { ex: "tema-rev", titulo: "Revisão por tema", texto: "Os seus cartões de uma situação (casa, trabalho, viagem), sem contar como revisão.", tipos: [], min: 5 },
+    { ex: "pronuncia", titulo: "Perfil de pronúncia", texto: "Os oito pontos em que o português mais puxa a pronúncia, com o seu acerto em cada um e o caminho perceber → produzir.", tipos: [], min: 3 },
     { ex: "erros", titulo: "Banco de erros", texto: "Os erros que se repetem, com exemplos. Reparar traz frases novas do mesmo ponto.", tipos: [], min: 5 },
     { ex: "nivelamento", titulo: "Nivelamento", texto: "Um teste curto por habilidade: ouvir, ler, gramática.", tipos: ["nivel"], min: 10 },
     { ex: "ia", titulo: "Conversar com a IA", texto: "Diálogo livre, perguntas sobre uma frase, reescrever um texto seu.", tipos: [], min: 10, ia: true },
@@ -59,6 +62,10 @@ export function lerFiltros(): Set<Filtro> {
  *  itens); sem nenhum assim, um que não foi feito nas duas semanas (muda a cada dia); senão, o
  *  menos feito. Sempre com o motivo, e respeitando os filtros. */
 export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] }>, filtros: Set<Filtro>, semIa: boolean): { c: Cartao; motivo: string } | null {
+  // o foco do objetivo (Ajustes): entre os que nunca ou menos foram feitos, os do foco vêm primeiro
+  const foco = new Set(GRUPOS_DO_FOCO[lerObjetivo()?.foco ?? "tudo"]);
+  const doFoco = new Set(GRUPOS.filter((g) => foco.has(g.titulo)).flatMap((g) => g.itens.map((c) => c.ex)));
+  const preferir = <T extends { c: Cartao }>(l: T[]) => (doFoco.size && l.some((m) => doFoco.has(m.c.ex)) ? l.filter((m) => doFoco.has(m.c.ex)) : l);
   const todos = GRUPOS.flatMap((g) => g.itens).filter((c) => c.tipos.length && passa(c, filtros) && !(c.ia && semIa));
   if (!todos.length) return null;
   const medidas = todos.map((c) => {
@@ -68,12 +75,12 @@ export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] 
   });
   const fracos = medidas.filter((m) => m.feitos >= 3 && m.taxa < 0.7).sort((a, b) => a.taxa - b.taxa);
   if (fracos.length) return { c: fracos[0].c, motivo: `Acerto de ${Math.round(fracos[0].taxa * 100)} % nas últimas duas semanas: é onde a prática rende mais.` };
-  const nunca = medidas.filter((m) => !m.feitos);
+  const nunca = preferir(medidas.filter((m) => !m.feitos));
   if (nunca.length) {
     const dia = Math.floor(Date.now() / 86_400_000);
     return { c: nunca[dia % nunca.length].c, motivo: "Você não fez este nas últimas duas semanas: variar a habilidade ajuda a fixar." };
   }
-  const menos = [...medidas].sort((a, b) => a.feitos - b.feitos)[0];
+  const menos = [...preferir(medidas)].sort((a, b) => a.feitos - b.feitos)[0];
   return { c: menos.c, motivo: `O que você menos praticou nas duas semanas (${menos.feitos} ${menos.feitos === 1 ? "item" : "itens"}).` };
 }
 

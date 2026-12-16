@@ -235,6 +235,11 @@ export const nucleo = {
   gravarPlano: (valor: Plano) => pedir({ m: "config_gravar", chave: "ritfer:plano", valor }),
   // estudo de idioma (crates/ritfer-core/src/idioma.rs)
   notasEstudo: (busca = "") => pedir<NotasEstudo>({ m: "notas_estudo", busca }),
+  /** a nota de idioma: 4 cartões (reconhecer, lacuna, ouvir, produzir); só o primeiro nasce ativo */
+  notaIdiomaCriar: (baralho: string, campos: { frase: string; lacuna: string; palavra: string; significado: string; portugues: string; audio: string }, etiquetas: string[] = []) =>
+    pedir<{ note_id: number; deck_id: number; cartoes: number; esperando: number }>({ m: "nota_idioma_criar", baralho, ...campos, etiquetas }),
+  /** solta o próximo cartão das notas de idioma cujo anterior já tem 7 dias de intervalo */
+  liberarIrmaos: () => pedir<{ liberados: number; notas: number; completas: number }>({ m: "liberar_irmaos" }),
   notaCriar: (baralho: string, frente: string, verso: string, etiquetas: string[] = [], tipo: "basico" | "digitar" = "basico") =>
     pedir<{ note_id: number; deck_id: number }>({ m: "nota_criar", baralho, frente, verso, etiquetas, tipo }),
   filaEscuta: (modo: "vencidos" | "revisados" | "hoje" | "busca", limite = 60, busca = "") =>

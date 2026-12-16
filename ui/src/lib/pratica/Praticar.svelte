@@ -19,6 +19,8 @@
   import Contrastes from "./Contrastes.svelte";
   import OrdemOuvida from "./OrdemOuvida.svelte";
   import Pares from "./Pares.svelte";
+  import Acento from "./Acento.svelte";
+  import PerfilPronuncia from "./PerfilPronuncia.svelte";
   import Sistema from "./Sistema.svelte";
   import Escada from "./Escada.svelte";
   import Dialogos from "./Dialogos.svelte";
@@ -60,7 +62,12 @@
   }
   onMount(atualizar);
   function abrir(ex: string, arg?: string) { aberto = { ex, arg }; scrollTo(0, 0); }
+  // aberto de dentro de outra tela da prática (perfil de pronúncia, banco de erros): volta para ela
+  let pilha: { ex: string; arg?: string }[] = [];
+  function abrirDe(ex: string, arg?: string) { if (aberto) pilha.push(aberto); abrir(ex, arg); }
   function voltar() {
+    const antes = pilha.pop();
+    if (antes) { aberto = antes; scrollTo(0, 0); return; }
     if (vindoDaTrilha && ontrilha) { ontrilha(); return; }
     if (vindoDoLer && onler) { onler(); return; }
     aberto = null; vindoDaTrilha = false; vindoDoLer = false; void atualizar(); scrollTo(0, 0);
@@ -114,7 +121,9 @@
     {:else if aberto.ex === "licao"}<Licao onvoltar={voltar} />
     {:else if aberto.ex === "legendas"}<Legendas onvoltar={voltar} />
     {:else if aberto.ex === "candidatos"}<Candidatos onvoltar={voltar} />
-    {:else if aberto.ex === "erros"}<BancoErros onvoltar={voltar} onreparar={(ex, arg) => abrir(ex, arg)} />
+    {:else if aberto.ex === "acento"}<Acento onvoltar={voltar} />
+    {:else if aberto.ex === "pronuncia"}<PerfilPronuncia onvoltar={voltar} onabrir={(ex, arg) => abrirDe(ex, arg)} />
+    {:else if aberto.ex === "erros"}<BancoErros onvoltar={voltar} onreparar={(ex, arg) => abrirDe(ex, arg)} />
     {:else if aberto.ex === "nivelamento"}<Nivelamento onvoltar={voltar} onabrir={abrir} />
     {:else if aberto.ex === "ia"}<ConversaIa onvoltar={voltar} />
     {:else if aberto.ex === "tema-rev"}<RevisaoTema onvoltar={voltar} />

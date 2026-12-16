@@ -10,7 +10,7 @@
 
 export type TipoPratica =
   | "ditado" | "conectada" | "contraste" | "ordem-ouvida" | "escada" | "pares" | "historia" | "radio"
-  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema" | "reconstruir";
+  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema" | "reconstruir" | "acento";
 
 export interface Evento {
   id?: number;

@@ -21,8 +21,9 @@
   import { guardarCandidato, cronometro } from "../lib/pratica/armazem";
   import { destacar } from "../lib/pratica/destaques";
   import { ouvir as ouvirPratica, parar as pararAudio } from "../lib/pratica/audio";
-  import { frenteHtml, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
+  import { camposIdioma, frenteHtml, usarNotaIdioma, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
   import { nucleo } from "../lib/nucleo";
+  import { lerObjetivo } from "../lib/objetivo";
 
   let { onpraticar, abrirTexto = null }: { onpraticar?: (ex: string, arg?: string, texto?: string) => void; abrirTexto?: string | null } = $props();
   type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[] } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" };
@@ -42,7 +43,8 @@
   });
 
   // ---------------------------------------------------------------- biblioteca
-  let nivel = $state("todos");
+  // a biblioteca abre no nível do objetivo (Ajustes), quando houver
+  let nivel = $state(lerObjetivo()?.nivel ?? "todos");
   let fonte = $state("todas");
   let busca = $state("");
   let pagina = $state(1);
@@ -143,9 +145,14 @@
       }
       const baralho = localStorage.getItem("ritfer:fabrica-baralho") || "Ritfer::Fábrica";
       const tema = vista.texto.tema;
-      await nucleo.notaCriar(baralho, frenteHtml(r, som), versoHtml(r), ["ritfer-fabrica", "fonte::leitor", "nivel-2", ...(tema ? [etiquetaDoTema(tema)] : [])]);
+      const etq = ["ritfer-fabrica", "fonte::leitor", "nivel-2", ...(tema ? [etiquetaDoTema(tema)] : [])];
+      const idioma = usarNotaIdioma();
+      if (idioma) await nucleo.notaIdiomaCriar(baralho, camposIdioma(r, som), etq);
+      else await nucleo.notaCriar(baralho, frenteHtml(r, som), versoHtml(r), etq);
       criadasJa = new Set(criadasJa).add(escolhida.lema);
-      avisoCartao = `Cartão criado em ${baralho}${som ? ", com o áudio da frase" : ""}. Ele entra nos novos do baralho.`;
+      avisoCartao = idioma
+        ? `Nota criada em ${baralho}${som ? ", com o áudio da frase" : ""}. O cartão de reconhecer entra agora; lacuna, ouvir e produzir entram um de cada vez, quando o anterior chegar a 7 dias.`
+        : `Cartão criado em ${baralho}${som ? ", com o áudio da frase" : ""}. Ele entra nos novos do baralho.`;
       k = await recalcular();
     } catch (e) {
       avisoCartao = `O cartão não foi criado: ${(e as Error).message}`;

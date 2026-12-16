@@ -1,5 +1,5 @@
 <!--
-  Ritfer: casca da interface. No computador, uma barra lateral fixa com as cinco áreas (cada uma
+  Ritfer: casca da interface. No computador, uma barra lateral fixa com as quatro áreas (e Ajustes na engrenagem) (cada uma
   só com o nome), o atalho para estudar e o de criar um cartão; a área da
   direita usa a largura inteira. Rótulos curtos, sem texto miúdo explicando; o que precisa de
   explicação tem um "?" (lib/Dica.svelte). Entre 720 e 1099 px a barra vira um trilho de ícones com rótulo;
@@ -22,6 +22,8 @@
   import NovoCartao from "./lib/NovoCartao.svelte";
   import Paleta, { type Acao } from "./lib/Paleta.svelte";
   import Guia from "./lib/Guia.svelte";
+  import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
+  import { perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
   import { emTauri, nucleo, type Estado } from "./lib/nucleo";
   import { vigiarLembrete } from "./lib/habito";
@@ -46,6 +48,8 @@
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
   let guiaAberto = $state(false);
+  /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
+  let objetivoAberto = $state(perguntarObjetivo() && !(import.meta.env.DEV && location.hash === "#sem-guia"));
   let paletaAberta = $state(false);
   const ACOES_PALETA: Acao[] = [
     { id: "estudar", rotulo: "Estudar agora", grupo: "Hoje", fazer: () => estudarAgora() },
@@ -74,6 +78,8 @@
     { id: "relatorios", rotulo: "Relatórios", curto: "Relatórios", icone: "relatorios" },
     { id: "dados", rotulo: "Ajustes", curto: "Ajustes", icone: "ajustes" },
   ];
+  // Ajustes saiu da cápsula e da barra de baixo: fica na engrenagem do topo (Alt+5 continua)
+  const NAVEGACAO = AREAS.filter((a) => a.id !== "dados");
   /** a área da navegação acesa em cada tela (a escuta é do Hoje; a oclusão, dos Baralhos) */
   const area = $derived<Area | null>(
     tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" ? "baralhos"
@@ -201,7 +207,7 @@
 
 <div class="app" class:com-navegacao={comNavegacao} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comNavegacao}
-    <!-- a barra do topo: a marca, as cinco áreas numa cápsula (o realce desliza até a escolhida)
+    <!-- a barra do topo: a marca, as quatro áreas numa cápsula (o realce desliza até a escolhida)
          e, à direita, buscar, criar, ajuda e estudar. A sincronização aparece no Hoje e em Ajustes.
          No celular as áreas descem para a barra de baixo. -->
     <header class="topo">
@@ -211,7 +217,7 @@
 
       <nav class="capsula" aria-label="Áreas" bind:this={capsula} style:--x="{realce.x}px" style:--w="{realce.w}px">
         <span class="realce" class:visivel={realce.w > 0} aria-hidden="true"></span>
-        {#each AREAS as a (a.id)}
+        {#each NAVEGACAO as a (a.id)}
           <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
             onclick={() => irPara(a.id)}>
             <Icone nome={a.icone} tamanho={18} />
@@ -228,6 +234,9 @@
         {/if}
         <button class="acao-topo" onclick={() => (novoAberto = true)} data-acao="novo" title="Novo cartão">
           <Icone nome="mais" tamanho={18} /><span class="rotulo-acao">Novo cartão</span><span class="so-leitor rotulo-curto">Novo cartão</span>
+        </button>
+        <button class="acao-topo" class:ativo={area === "dados"} data-tela="dados" onclick={() => irPara("dados")} aria-current={area === "dados" ? "page" : undefined} title="Ajustes: sincronizar, backups, hábito, sons, privacidade">
+          <Icone nome="ajustes" tamanho={18} /><span class="rotulo-acao">Ajustes</span><span class="so-leitor rotulo-curto">Ajustes</span>
         </button>
         <button class="acao-topo" onclick={() => (guiaAberto = true)} title="Como funciona">
           <Icone nome="ajuda" tamanho={18} /><span class="rotulo-acao">Ajuda</span><span class="so-leitor rotulo-curto">Ajuda</span>
@@ -283,7 +292,7 @@
 
   {#if comNavegacao}
     <nav class="abas-celular" aria-label="Áreas">
-      {#each AREAS as a (a.id)}
+      {#each NAVEGACAO as a (a.id)}
         <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
           onclick={() => irPara(a.id)}>
           <Icone nome={a.icone} tamanho={22} />
@@ -303,6 +312,9 @@
 {/if}
 {#if novoAberto}
   <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou && (tela.nome === "inicio" || tela.nome === "baralhos")) { versao++; } }} />
+{/if}
+{#if objetivoAberto && comNavegacao && !guiaAberto}
+  <PrimeiraAbertura onfechar={() => { objetivoAberto = false; versao++; }} />
 {/if}
 {#if guiaAberto}
   <Guia onfechar={fecharGuia} />
@@ -417,6 +429,7 @@
     cursor: pointer;
   }
   .acao-topo:hover { color: var(--tinta); background: var(--ritmo-suave); }
+  .acao-topo.ativo { color: var(--tinta); background: var(--ritmo-suave); }
   .rotulo-curto { display: none; }
   .estudar-agora {
     display: inline-flex;
@@ -470,7 +483,7 @@
     .buscar, .estudar-agora { display: none; }
     .abas-celular {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       position: fixed;
       inset: auto 0 0 0;
       padding-bottom: env(safe-area-inset-bottom);

@@ -163,3 +163,23 @@ export function versoAudioHtml(r: Rascunho): string {
 export function etiquetasDe(r: Rascunho): string[] {
   return ["ritfer-fabrica", r.frase.enId.startsWith("ia-") ? "fonte::ia" : `tatoeba::${r.frase.enId}`, `nivel-${r.nivel}`];
 }
+
+/** a preferência da fábrica: criar a nota de idioma (4 cartões liberados aos poucos) em vez do Básico */
+export const CHAVE_NOTA_IDIOMA = "ritfer:nota-idioma";
+export function usarNotaIdioma(): boolean {
+  try { return localStorage.getItem(CHAVE_NOTA_IDIOMA) !== "0"; } catch { return true; }
+}
+/** Os campos da nota "Ritfer Idioma": a frase com a palavra em negrito, a frase com lacuna, a
+ *  palavra, o significado (o verso de sempre), o sentido em português (a tradução da frase com a
+ *  palavra em negrito, ou os significados) e o áudio. */
+export function camposIdioma(r: Rascunho, som?: string) {
+  const re = new RegExp(`\\b${r.forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+  const lacuna = escapar(r.frase.en).replace(re, "<b>_____</b>");
+  const portugues = r.frase.pt
+    ? tokensPt(r.frase.pt).map((t, i) => (r.destaquePt.includes(i) ? `<b>${escapar(t.t)}</b>` : escapar(t.t))).join("")
+    : escapar(r.significados.trim() || r.definicao.trim());
+  return {
+    frase: comNegrito(r.frase.en, r.forma), lacuna, palavra: escapar(lema(r.forma) === r.alvo ? r.alvo : r.forma.toLowerCase()),
+    significado: versoHtml({ ...r, nivel: 2 }), portugues, audio: som ? `[sound:${som}]` : "",
+  };
+}

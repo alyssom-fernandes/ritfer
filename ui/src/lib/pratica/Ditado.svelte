@@ -128,9 +128,18 @@
             <p class="legenda"><span class="l-escuta">sublinhado ondulado</span>: não ouviu ou ouviu outra palavra · <span class="l-grafia">laranja</span>: soa igual, só a grafia · <s>riscado</s>: o que você escreveu</p>
           {/if}
           {#if atual.pt}<p class="pt">{atual.pt}</p>{/if}
-          {#if atual.nota}<p class="pt">Redução: {atual.nota}</p>{/if}
+          {#if atual.nota}
+            <!-- a fala conectada: a forma escrita ao lado da falada, com a redução em destaque -->
+            {@const [cheia, reduzida] = atual.nota.split("→").map((x: string) => x.trim())}
+            <dl class="formas-fala">
+              <dt>Escrita</dt><dd lang="en">{(atual.aceitas?.[0] ?? atual.fala)}</dd>
+              <dt>Falada</dt><dd lang="en">{#if reduzida && atual.fala.toLowerCase().includes(reduzida.toLowerCase())}{@const k = atual.fala.toLowerCase().indexOf(reduzida.toLowerCase())}{atual.fala.slice(0, k)}<mark>{atual.fala.slice(k, k + reduzida.length)}</mark>{atual.fala.slice(k + reduzida.length)}{:else}{atual.fala}{/if}</dd>
+            </dl>
+            <p class="pt">Redução: {cheia} → {reduzida}</p>
+          {/if}
           {#snippet extra()}
             <button class="botao" onclick={() => tocarAtual()}>Ouvir de novo</button>
+            {#if atual.nota}<button class="botao" onclick={() => tocarAtual(0.7)}>Ouvir devagar</button>{/if}
             <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}>Repetir em voz alta</button>
           {/snippet}
         </Retorno>
@@ -178,4 +187,8 @@
   .pt { color: var(--grafite); margin: 0; }
   .credito { color: var(--grafite); font-size: var(--t-1); margin: 0; }
   .botao kbd { font-size: var(--t-1); }
+  .formas-fala { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--e3); margin: 0; }
+  .formas-fala dt { color: var(--grafite); font-weight: 600; }
+  .formas-fala dd { margin: 0; }
+  .formas-fala mark { background: var(--quase-fundo); color: var(--tinta); font-weight: 700; border-radius: 3px; padding: 0 2px; }
 </style>

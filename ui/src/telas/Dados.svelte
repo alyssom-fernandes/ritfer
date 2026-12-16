@@ -21,6 +21,7 @@
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
   import Habito from "../lib/Habito.svelte";
   import VozGoogle from "../lib/VozGoogle.svelte";
+  import ObjetivoForm from "../lib/ObjetivoForm.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
   let { estado, onmudou, onestado }: {
@@ -453,6 +454,11 @@
 
   </div>
   <div class="coluna">
+  <section class="bloco" aria-labelledby="t-objetivo">
+    <h2 id="t-objetivo">Objetivo</h2>
+    <ObjetivoForm />
+  </section>
+
   <section class="bloco" aria-labelledby="t-preferencias">
     <h2 id="t-preferencias">Como você estuda</h2>
 

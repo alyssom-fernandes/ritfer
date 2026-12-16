@@ -121,6 +121,8 @@
     } catch { /* sem a prática neste aparelho: a seção fica como era */ }
   });
   onMount(async () => {
+    // as notas de idioma soltam o próximo cartão quando o anterior chega a 7 dias (antes de contar o dia)
+    await nucleo.liberarIrmaos().catch(() => null);
     try {
       const [r, h, b, p] = await Promise.all([
         nucleo.resumo(), nucleo.historico(365), nucleo.baralhos(), nucleo.lerPlano(),

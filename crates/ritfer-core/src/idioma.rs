@@ -125,7 +125,7 @@ impl Nucleo {
     }
 
     /// O id do baralho com esse nome; cria um baralho normal se não existir.
-    fn baralho_por_nome(&self, nome: &str) -> Result<i64> {
+    pub(crate) fn baralho_por_nome(&self, nome: &str) -> Result<i64> {
         let pt = &self.ponte;
         if let Ok(d) = pt.chamar::<DeckId>(DECKS, "get_deck_id_by_name", &anki_proto::generic::String { val: nome.into() }) {
             if d.did != 0 {
