@@ -209,4 +209,4 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 - Converter notas antigas para o tipo de nota de idioma (mexe na coleção dele e no histórico das revisões).
 - Biblioteca pública de baralhos e pacotes (arquivos estáticos num repositório) ou só troca por arquivo.
 - Doações e página de apoio ao projeto.
-- Rodar as categorias que faltaram com o Grok (6 a 10) e o DeepSeek (2 a 10) quando os limites voltarem.
+- (Decidido em 16/12: as categorias que faltaram no Grok, 6 a 10, e no DeepSeek, 2 a 10, ficam sem fazer, por causa dos limites dos planos grátis.)
