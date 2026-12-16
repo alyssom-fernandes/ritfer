@@ -118,7 +118,7 @@
   .estado.dominado { color: var(--nota-3-texto); }
   .estado.proficiente { color: var(--nota-4-texto); }
   .estado.familiar, .estado.tentou { color: var(--nota-2-texto); }
-  @media (max-width: 719px) {
+  @media (max-width: 44.9375em) {
     .passos { padding-left: var(--e3); }
     .passo { grid-template-columns: 1fr auto; }
     .tipo { grid-column: 1 / 3; }

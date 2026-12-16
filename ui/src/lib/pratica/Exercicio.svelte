@@ -63,7 +63,7 @@
   .som { font: inherit; font-size: var(--t-1); display: inline-flex; align-items: center; gap: 6px; border: 0; background: none;
     color: var(--grafite); padding: 6px 8px; border-radius: var(--r-controle); cursor: pointer; min-height: 36px; }
   .som:hover { background: var(--superficie-2); color: var(--tinta); }
-  @media (max-width: 520px) { .som span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+  @media (max-width: 32.5em) { .som span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   .progresso { margin: 0; color: var(--grafite); font-weight: 600; font-variant-numeric: tabular-nums; }
   .barra { height: 4px; border-radius: 2px; background: var(--linha); overflow: hidden; max-width: 820px; margin-top: calc(-1 * var(--e2)); }
   .barra span { display: block; height: 100%; background: var(--marca); transform-origin: left; transition: transform 240ms var(--curva); }

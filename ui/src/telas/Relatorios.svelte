@@ -453,7 +453,7 @@
   .abas button:hover { color: var(--tinta); }
   .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
   .graficos { padding: var(--e4) var(--e4) var(--e3); }
-  @media (max-width: 719px) { .graficos { padding: var(--e3) var(--e2) var(--e2); border-radius: var(--r-controle); } }
+  @media (max-width: 44.9375em) { .graficos { padding: var(--e3) var(--e2) var(--e2); border-radius: var(--r-controle); } }
   .grade {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
@@ -485,7 +485,7 @@
   .linha-grafico { margin: var(--e4) 0 0; }
   .linha-grafico svg { width: 100%; height: 90px; display: block; border-bottom: 1px solid var(--linha); }
   .linha-grafico figcaption { color: var(--grafite); font-size: var(--t-1); margin-top: 4px; }
-  .problemas { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .problemas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .problemas li { display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--e3); align-items: center; border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: 8px 12px; }
   .problemas li.suspenso { border-style: dashed; }
   .problemas li.suspenso .frente { color: var(--grafite); }
@@ -505,7 +505,8 @@
   .legenda-notas { display: flex; gap: var(--e3); flex-wrap: wrap; color: var(--grafite); font-size: var(--t-1); }
   .link { font: inherit; background: none; border: 0; color: var(--marca); text-decoration: underline; cursor: pointer; padding: 0; }
   .erro { color: var(--tinta); border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
-  @media (max-width: 600px) { .problemas li { grid-template-columns: 1fr auto auto; } .problemas li > .frente { grid-column: 1 / -1; } }
+  .problemas { container-type: inline-size; }
+  @container (max-width: 34em) { .problemas li { display: flex; flex-wrap: wrap; gap: var(--e2); } .problemas li > .frente, .problemas li > .motivo { flex-basis: 100%; min-width: 0; } }
   .edai { margin: 0 0 var(--e3); color: var(--grafite); font-size: var(--t-1); max-width: 70ch; }
   .edai strong { color: var(--tinta); }
   .mais > summary { cursor: pointer; color: var(--grafite); font-weight: 600; }

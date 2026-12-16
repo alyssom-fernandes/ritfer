@@ -181,7 +181,7 @@
   .discreto { background: none; box-shadow: inset 0 0 0 1px var(--linha-forte); }
   .primario { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); }
   .primario kbd { color: inherit; border-color: currentColor; opacity: 0.85; }
-  @media (max-width: 560px) {
+  @media (max-width: 35em) {
     .linha { grid-template-columns: 1fr; }
     form { padding: var(--e4); }
   }

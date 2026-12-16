@@ -225,7 +225,7 @@
   }
   @keyframes pulso { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .pulso { animation: none; opacity: 0; } }
-  @media (max-width: 900px) { svg { height: 88px; } .hoje { top: calc(22px + 88px * 72 / 90 - 4px); } .nome-pausa { top: calc(22px + 88px * 72 / 90 - 30px); } }
+  @media (max-width: 56.25em) { svg { height: 88px; } .hoje { top: calc(22px + 88px * 72 / 90 - 4px); } .nome-pausa { top: calc(22px + 88px * 72 / 90 - 30px); } }
   .nome-pausa {
     position: absolute;
     top: calc(22px + 110px * 72 / 90 - 30px);

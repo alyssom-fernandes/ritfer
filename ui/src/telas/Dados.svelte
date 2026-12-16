@@ -22,6 +22,7 @@
   import Habito from "../lib/Habito.svelte";
   import VozGoogle from "../lib/VozGoogle.svelte";
   import ObjetivoForm from "../lib/ObjetivoForm.svelte";
+  import AudioOffline from "../lib/AudioOffline.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
   let { estado, onmudou, onestado }: {
@@ -426,6 +427,8 @@
     {/if}
   </section>
 
+  <AudioOffline />
+
   <section class="bloco" aria-labelledby="t-privacidade">
     <h2 id="t-privacidade">Privacidade: o que sai deste aparelho</h2>
     <p class="nota">O Ritfer não tem servidor, conta, anúncio nem rastreador. Seus cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
@@ -633,11 +636,11 @@
   .pares { display: flex; flex-wrap: wrap; gap: var(--e3); margin-block: var(--e2); }
   .pares label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); }
   .aviso-nota { border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
-  @media (max-width: 560px) { .botoes-nota { grid-template-columns: 1fr; } }
+  @media (max-width: 35em) { .botoes-nota { grid-template-columns: 1fr; } }
 
   .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); align-items: start; }
   .coluna { display: grid; gap: var(--e4); align-content: start; min-width: 0; }
-  @media (max-width: 1099px) { .colunas { grid-template-columns: 1fr; } }
+  @media (max-width: 68.6875em) { .colunas { grid-template-columns: 1fr; } }
   h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
   .titulo-lista { margin: var(--e4) 0 0; font-size: var(--t0); font-weight: 600; color: var(--grafite); }
   section { display: grid; gap: var(--e3); align-content: start; }
@@ -785,7 +788,7 @@
     max-width: 440px;
   }
   .vozes input[type="range"] { max-width: 440px; accent-color: var(--tinta); }
-  @media (max-width: 640px) { .vozes { padding-left: 0; } }
+  @media (max-width: 40em) { .vozes { padding-left: 0; } }
   .texto strong { font-weight: 620; }
   .texto span { color: var(--grafite); font-size: var(--t-1); }
   .quadro {
@@ -837,7 +840,7 @@
   .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .confirmar { display: flex; gap: var(--e2); }
   .mais-backups { justify-self: start; }
-  @media (max-width: 640px) {
+  @media (max-width: 40em) {
     .login, .escolhas { grid-template-columns: 1fr; }
     .situacao { grid-template-columns: 1fr; }
     .situacao div { grid-template-columns: 1fr auto; padding: var(--e3) var(--e4); }

@@ -91,5 +91,5 @@
   .nota, .credito { color: var(--grafite); margin: 0; }
   .credito { font-size: var(--t-1); }
   .botao { justify-self: start; }
-  @media (max-width: 520px) { .linhas { grid-template-columns: 1fr; } }
+  @media (max-width: 32.5em) { .linhas { grid-template-columns: 1fr; } }
 </style>

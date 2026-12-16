@@ -278,7 +278,7 @@
 
 <style>
   .fabrica { max-width: 1200px; }
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     .frases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .previa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

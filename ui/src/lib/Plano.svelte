@@ -230,4 +230,5 @@
   .feito strong { color: var(--tinta); font-weight: 680; }
   .trilho { height: 6px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
   .cheio { display: block; height: 100%; border-radius: inherit; background: var(--nota-3); transition: width var(--d-lenta) var(--mola); }
+  @media (max-height: 28em) { .plano { gap: 6px; padding-block: 10px !important; } .plano h2 { font-size: var(--t0); } }
 </style>

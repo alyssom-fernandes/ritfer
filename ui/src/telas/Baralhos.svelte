@@ -317,9 +317,9 @@
                   {#if b.filtrado}<span class="filtrado" title="Um baralho montado para uma sessão (o plano do Hoje monta o Recuperação). Ao estudar, cada cartão volta ao baralho de origem.">{b.total ? "sessão de hoje" : "vazio agora"}</span>{/if}
                 </span>
               </th>
-              <td class="n novo" class:zero={!b.novos}>{numero.format(b.novos)}</td>
-              <td class="n aprendizado" class:zero={!b.aprendizado}>{numero.format(b.aprendizado)}</td>
-              <td class="n revisao" class:zero={!b.revisao}>{numero.format(b.revisao)}</td>
+              <td class="n novo" data-rotulo="novos" class:zero={!b.novos}>{numero.format(b.novos)}</td>
+              <td class="n aprendizado" data-rotulo="aprendendo" class:zero={!b.aprendizado}>{numero.format(b.aprendizado)}</td>
+              <td class="n revisao" data-rotulo="revisar" class:zero={!b.revisao}>{numero.format(b.revisao)}</td>
               <td class="n total">{numero.format(b.total)}</td>
             </tr>
           {/each}
@@ -355,7 +355,7 @@
   .mais-colunas input { accent-color: var(--marca); }
 
   .tela { display: block; }
-  .coluna { display: grid; gap: var(--e3); align-content: start; min-width: 0; }
+  .coluna { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e3); align-content: start; min-width: 0; }
   .atencao ul { list-style: none; margin: var(--e2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--e2); }
   .atencao button {
     width: 100%; display: grid; gap: 2px; text-align: left; padding: var(--e3) var(--e4); border: 0; border-radius: var(--r-controle);
@@ -370,12 +370,13 @@
   .ajuda-busca { position: absolute; right: 44px; }
   .busca:focus-within .ajuda-busca { right: 12px; }
 
-  .busca { position: relative; display: flex; align-items: center; }
+  .busca { position: relative; display: flex; align-items: center; min-width: 0; }
   .busca input {
     font: inherit;
     font-size: max(1rem, var(--t0));
     color: var(--tinta);
     width: 100%;
+    min-width: 0;
     min-height: 52px;
     padding: 12px 80px 12px 44px;
     background: var(--superficie);
@@ -434,7 +435,7 @@
   }
   tbody th, tbody td { padding: 0 var(--e3); height: 46px; border-bottom: 1px solid var(--linha); }
   tbody th { text-align: left; font-weight: 520; }
-  .nome { display: flex; align-items: center; gap: 2px; padding-left: calc(var(--nivel) * 20px); }
+  .nome { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-left: calc(var(--nivel) * 20px); }
   .abrir, .vao { width: 28px; height: 28px; flex: none; }
   .abrir {
     border: 0;
@@ -489,11 +490,18 @@
   .filtrado { margin-left: var(--e2); font-size: var(--t-1); color: var(--grafite); font-weight: 560; }
   .carregando { height: 40vh; }
 
-  @media (max-width: 640px) {
+  @media (max-width: 40em) {
     .busca kbd { display: none; }
     .total { display: none; }
     thead th.n { font-size: var(--t-1); }
     .filtrado { display: none; }
+    /* no celular, cada baralho em duas linhas: o nome com os botões, e as contagens com rótulo */
+    thead { display: none; }
+    tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    tbody th { grid-column: 1 / -1; }
+    tbody td.n { text-align: left; padding-top: 0; }
+    tbody td.n::after { content: " " attr(data-rotulo); font-size: var(--t-1); font-weight: 400; color: var(--grafite); }
+    .estudar { flex: 1 1 auto; }
     tbody th, tbody td, thead th { padding-inline: 6px; }
     .ajuda-busca, .busca:focus-within .ajuda-busca { right: 10px; }
     .busca input { padding-right: 44px; }

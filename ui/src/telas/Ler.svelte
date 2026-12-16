@@ -600,7 +600,7 @@
   /* no celular, os quatro atalhos quebram em duas linhas: nenhum fica cortado na borda */
   .atalhos { display: none; flex-wrap: wrap; gap: var(--e2); }
   .atalhos .botao { white-space: nowrap; padding: 8px 12px; }
-  @media (max-width: 1099px) {
+  @media (max-width: 68.6875em) {
     .atalhos { display: flex; }
     .ferramentas-bloco { display: none; }
   }
@@ -678,7 +678,7 @@
   .lista-separadas { color: var(--tinta) !important; font-size: var(--t0) !important; }
 
   /* abaixo de 1100 px o painel desce; a palavra tocada vira uma folha presa embaixo da tela */
-  @media (max-width: 1099px) {
+  @media (max-width: 68.6875em) {
     .palavra-painel {
       position: fixed; right: var(--e4); bottom: var(--e4); width: min(400px, calc(100vw - 2 * var(--e4)));
       z-index: 20; max-height: 70vh; overflow: auto; box-shadow: 0 12px 40px rgb(0 0 0 / 0.3), 0 0 0 1px var(--linha);
@@ -691,7 +691,7 @@
     .separadas.com-itens .lista-separadas { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .separadas.sob-palavra { display: none; }
   }
-  @media (max-width: 719px) {
+  @media (max-width: 44.9375em) {
     .filtros select { flex: 1 1 40%; min-width: 0; min-height: 44px; }
     .filtros input[type="search"], .chips button { min-height: 44px; }
     .filtros input[type="search"] { flex-basis: 100%; }

@@ -290,11 +290,11 @@ kbd {
   border-radius: var(--r-controle);
 }
 .voltar-pagina:hover { color: var(--tinta); background: var(--ritmo-suave); }
-@media (max-width: 1099px) {
+@media (max-width: 68.6875em) {
   .com-painel { grid-template-columns: minmax(0, 1fr); }
   .painel { position: static; }
 }
-@media (max-width: 719px) {
+@media (max-width: 44.9375em) {
   .pagina { padding: var(--e5) var(--e4) var(--e6); }
   .pagina-cabeca { margin-bottom: var(--e4); }
   .pagina-cabeca h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }

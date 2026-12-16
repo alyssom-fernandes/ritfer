@@ -77,5 +77,5 @@
   .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 7px 18px; background: none; color: var(--grafite); cursor: pointer; }
   .abas button:hover { color: var(--tinta); }
   .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
-  @media (max-width: 719px) { .faixa { padding: var(--e4) var(--e4) 0; } }
+  @media (max-width: 44.9375em) { .faixa { padding: var(--e4) var(--e4) 0; } }
 </style>

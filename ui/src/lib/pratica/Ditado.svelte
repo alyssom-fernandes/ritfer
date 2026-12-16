@@ -182,7 +182,7 @@
   .legenda { color: var(--grafite); font-size: var(--t-1); margin: 0; }
   .l-escuta { text-decoration: underline wavy var(--erro-texto); }
   .l-grafia { color: var(--nota-2-texto); font-weight: 650; }
-  @media (max-width: 520px) { .linhas { grid-template-columns: 1fr; } .linhas dd { margin-bottom: var(--e1); } }
+  @media (max-width: 32.5em) { .linhas { grid-template-columns: 1fr; } .linhas dd { margin-bottom: var(--e1); } }
   .resposta { font-size: var(--t1); margin: 0; }
   .pt { color: var(--grafite); margin: 0; }
   .credito { color: var(--grafite); font-size: var(--t-1); margin: 0; }

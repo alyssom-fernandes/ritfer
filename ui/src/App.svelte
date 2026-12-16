@@ -450,22 +450,22 @@
   .estudar-agora :global(.icone) { color: var(--ritmo); }
   .estudar-agora:hover { background: var(--marca-suave); }
   .topo-simples { padding: var(--e5) var(--e6) 0; color: var(--tinta); }
-  @media (min-width: 900px) { .topo-simples { display: none; } }
+  @media (min-width: 56.25em) { .topo-simples { display: none; } }
   .abas-celular { display: none; }
 
   /* janela média: rótulos curtos, a busca só com a lupa */
-  @media (max-width: 1365px) {
+  @media (max-width: 85.3125em) {
     .longo { display: none; }
     .curto { display: inline; }
     .rotulo-buscar, .buscar kbd { display: none; }
     .buscar { width: 38px; padding: 0; justify-content: center; }
   }
-  @media (max-width: 1150px) {
+  @media (max-width: 71.875em) {
     .capsula button { padding: 0 12px 0 10px; gap: 6px; }
     .estudar-agora span { display: none; }
     .estudar-agora { width: 38px; padding: 0; justify-content: center; }
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 63.9375em) {
     .topo { grid-template-columns: auto auto 1fr; }
 
     .capsula button { padding: 0 10px; }
@@ -475,8 +475,15 @@
     .acao-topo { width: 38px; padding: 0; justify-content: center; }
   }
 
+  /* celular deitado ou zoom de 200%: a barra de baixo encolhe (só os ícones), sobra tela para o conteúdo */
+  @media (max-width: 44.9375em) and (max-height: 28em) {
+    .app.com-navegacao { padding-bottom: calc(52px + env(safe-area-inset-bottom)) !important; }
+    .abas-celular button { min-height: 48px !important; gap: 0 !important; }
+    .abas-celular button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .topo { height: 48px !important; }
+  }
   /* ---------------------------------------------------------------- celular: áreas embaixo, no polegar */
-  @media (max-width: 719px) {
+  @media (max-width: 44.9375em) {
     .app.com-navegacao { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
     .topo { grid-template-columns: 1fr auto; height: 56px; }
     .capsula { display: none; }

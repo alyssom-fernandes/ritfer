@@ -132,7 +132,7 @@
     background: var(--superficie);
     box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha);
   }
-  @media (max-width: 899px) {
+  @media (max-width: 56.1875em) {
     .boas-vindas { grid-template-columns: 1fr; gap: var(--e5); align-items: start; padding-top: var(--e4); }
     .marca { display: none; }
   }

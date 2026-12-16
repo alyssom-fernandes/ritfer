@@ -549,18 +549,18 @@
   /* janela média: a sessão de hoje fica à direita, e baralhos e outras formas vão para baixo do ano */
   /* janela baixa (1366×768 com o Windows a 125 % dá ~1093×614): o mesmo conteúdo, com menos ar,
      para a sessão e o botão continuarem na primeira dobra; abaixo disso, a página rola */
-  @media (max-height: 660px) and (min-width: 900px) {
+  @media (max-height: 41.25em) and (min-width: 56.25em) {
     .hoje { padding-top: var(--e4); padding-bottom: var(--e4); row-gap: var(--e4); }
   }
-  @media (max-height: 600px) and (min-width: 900px) {
+  @media (max-height: 37.5em) and (min-width: 56.25em) {
     .hoje { padding-top: var(--e4); row-gap: var(--e4); }
     h1 { font-size: var(--t4); }
     .lado { gap: var(--e3); }
   }
-  @media (max-width: 1279px) {
+  @media (max-width: 79.9375em) {
     .hoje { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
   }
-  @media (max-width: 899px) {
+  @media (max-width: 56.1875em) {
     .hoje {
       grid-template-columns: 1fr;
       /* no celular a ação vem logo depois do estado; o histórico é contexto */
@@ -576,9 +576,14 @@
   .recomendada .txt { display: grid; gap: 2px; text-align: left; }
   .recomendada .min { color: var(--grafite); font-size: var(--t-1); font-weight: 500; }
   .recomendada .motivo { color: var(--ritmo); font-size: var(--t-1); font-weight: 500; }
-  @media (max-height: 660px) and (min-width: 900px) { .recomendada .motivo { display: none; } }
+  @media (max-height: 41.25em) and (min-width: 56.25em) { .recomendada .motivo { display: none; } }
   .porque { margin: 0 0 4px; color: var(--ritmo); font-weight: 650; font-size: var(--t0); }
   .volta, .gatilho { margin: 4px 0 0; color: var(--grafite); font-size: var(--t0); max-width: 52ch; }
   .volta { color: var(--tinta); }
-  @media (max-height: 660px) and (min-width: 900px) { .gatilho { display: none; } }
+  @media (max-height: 41.25em) and (min-width: 56.25em) { .gatilho { display: none; } }
+  /* tela muito baixa (celular deitado, zoom de 200%): o essencial primeiro */
+  @media (max-height: 28em) {
+    .estado .sync, .estado .porque, .estado .gatilho { display: none; }
+    .hoje { padding-top: 8px !important; row-gap: 10px !important; }
+  }
 </style>

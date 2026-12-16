@@ -926,7 +926,7 @@
     box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.4);
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 35em) {
     .estudo {
       padding: var(--e2) var(--e3) calc(var(--e3) + env(safe-area-inset-bottom));
       gap: var(--e3);

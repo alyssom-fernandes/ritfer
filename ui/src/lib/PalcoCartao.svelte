@@ -131,7 +131,7 @@
   .palco.tem-mais::after { opacity: 1; }
   .palco::before { content: "↑"; top: 10px; }
   .palco.tem-antes::before { opacity: 1; }
-  @media (max-width: 560px) {
+  @media (max-width: 35em) {
     .palco { height: min(var(--altura), max(220px, calc(100dvh - 300px))); }
   }
   iframe {

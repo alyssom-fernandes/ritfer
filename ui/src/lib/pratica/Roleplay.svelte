@@ -145,5 +145,5 @@
   .campo { flex: 1; min-width: 0; font: inherit; font-size: var(--t1); padding: 10px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
   .aviso { color: var(--tinta); margin: 0; }
   .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  @media (max-width: 719px) { .conversa li { max-width: 92%; } }
+  @media (max-width: 44.9375em) { .conversa li { max-width: 92%; } }
 </style>

@@ -79,7 +79,7 @@
   .acoes { order: -1; }
   /* no celular, o botão principal fica preso embaixo, no polegar, enquanto o retorno está na tela
      (preso ao bloco do retorno, não à página); os secundários ficam no fluxo, acima dele */
-  @media (max-width: 719px) {
+  @media (max-width: 44.9375em) {
     .rodape { display: contents; }
     .extra { display: flex; flex-wrap: wrap; gap: var(--e2); }
     .acoes { order: 0; position: sticky; bottom: env(safe-area-inset-bottom); z-index: 2; margin: 0 calc(-1 * var(--e4)) calc(-1 * var(--e4));

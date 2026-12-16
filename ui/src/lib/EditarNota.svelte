@@ -176,7 +176,7 @@
   footer .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
   footer .primario kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
   footer button:disabled { opacity: 0.5; cursor: default; }
-  @media (max-width: 560px) {
+  @media (max-width: 35em) {
     form { padding: var(--e4); }
     footer button { flex: 1; justify-content: center; }
   }
