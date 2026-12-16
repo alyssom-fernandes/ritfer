@@ -231,3 +231,9 @@ Pesquisa com as IAs sobre o que outras ferramentas de idioma têm: `docs/pesquis
 - **Fase 4:** escrita curta com banco de erros, "pergunte sobre a frase" e fala conectada.
 
 Decisão nova: no iPhone não se gera voz neural; o áudio vem pronto do Windows.
+
+Rodada 9 (apps de curso de massa: Duolingo, Babbel, Busuu, Pimsleur, Falou, Speak e outros; `docs/pesquisa-rodada-9.md`). Entram, junto das fases acima:
+- **Fase 1:** "Por que errei?" com regras locais, reparar o erro com exercício novo, hub de prática e hábito sem culpa (meta pequena, constância que não zera, dias de descanso, resumo da sessão).
+- **Fase 2:** tocar as palavras que ouviu, produção em escada (blocos → digitar → falar), recall graduado em áudio, histórias e "rádio" com perguntas, toque no verbo.
+- **Fase 3:** dublagem de clipe, diálogo desmontado e falado linha a linha, nivelamento por habilidade e progresso compreensível (horas, vocabulário, cobertura).
+- **Fase 4:** trilha aberta por capacidades e módulos por objetivo, roleplay roteirizado offline, exercícios de sistema (transformar, corrigir, escolher a forma natural), produção oral sem modelo, lição a partir do material da pessoa, plano por data e retrospectiva do ano.
