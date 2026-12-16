@@ -221,3 +221,13 @@ Ainda pendentes: a ordem do item 9 e se a semente de palavras conhecidas usa o t
   - as frases por IA com a chave da Groq.
 
   Detalhes, verificação e o que falta: `docs/idioma.md`.
+
+## 12. Próximos recursos (rodada 8, 15/12/2026)
+
+Pesquisa com as IAs sobre o que outras ferramentas de idioma têm: `docs/pesquisa-rodada-8.md`. A ordem que saiu dela:
+- **Fase 1:** caixa de candidatos, ditado por frase e 8 a 10 contrastes gramaticais para brasileiros. Junto, os itens baratos: "Consultar" sem nota, aviso de novos rápidos demais, ouvir os cartões de hoje, teclado completo, leitura ajustável e exportar as palavras conhecidas.
+- **Fase 2:** cartão que começa pelo áudio, importador de legendas mínimo, frase-âncora com transferência e o registro local de experimentos.
+- **Fase 3:** áudio gerado no Windows, pares mínimos com várias vozes, leitor com áudio por frase, shadowing simples e captura de trechos de legenda.
+- **Fase 4:** escrita curta com banco de erros, "pergunte sobre a frase" e fala conectada.
+
+Decisão nova: no iPhone não se gera voz neural; o áudio vem pronto do Windows.
