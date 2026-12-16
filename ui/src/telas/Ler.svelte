@@ -157,6 +157,13 @@
       num_palavras: colado.trim().split(/\s+/).length,
     });
   }
+  /** leitura estreita: o próximo texto do mesmo tema, o mais fácil ainda não aberto agora */
+  function proximoDoTema(t: Texto): Texto | null {
+    if (!t.tema) return null;
+    const mesmos = lista.filter((x) => x.id !== t.id && x.tema === t.tema && x.fonte === t.fonte);
+    if (!mesmos.length) return null;
+    return [...mesmos].sort((a, b) => (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) || a.num_palavras - b.num_palavras)[0];
+  }
   function abrir(t: Texto) {
     vista = { nome: "leitor", texto: t }; escolhida = null; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
     frasesLeitor = dividir(t.texto_en).map((f) => ({ ...f, url: null }));
@@ -350,6 +357,13 @@
           {#if mostrarTraducao}
             <div class="traducao" lang="pt-BR">{#each paragrafos(t.texto_pt) as p, i (i)}<p>{p}</p>{/each}</div>
           {/if}
+        {/if}
+        {#if proximoDoTema(t)}
+          {@const prox = proximoDoTema(t)!}
+          <p class="proximo">
+            <button class="botao" onclick={() => abrir(prox)} title="Ler vários textos do mesmo tema repete as palavras em contexto (leitura estreita)">
+              Próximo do mesmo tema: {prox.titulo}{#if coberturas.get(prox.id) !== undefined}{` · ${Math.round(coberturas.get(prox.id) ?? 0)}% conhecido`}{/if}</button>
+          </p>
         {/if}
         {#if t.creditos.length || t.licenca}
           <p class="creditos">
@@ -586,4 +600,5 @@
     .separadas.com-itens { left: var(--e2); right: var(--e2); bottom: calc(72px + env(safe-area-inset-bottom)); }
     .grade { grid-template-columns: 1fr; }
   }
+  .proximo { margin: var(--e4) 0 0; }
 </style>

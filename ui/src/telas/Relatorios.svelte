@@ -162,6 +162,7 @@
   {:else}
     <section class="bloco" aria-labelledby="t-ret">
       <h2 id="t-ret" class="com-dica">Retenção real <Dica rotulo="Sobre Retenção real" texto="Das revisões de cartões já aprendidos, quantas você acertou (Difícil, Bom ou Fácil)." /></h2>
+      <p class="edai"><strong>E daí?</strong> Bem abaixo da retenção desejada (90% é o padrão), otimize o FSRS nas Opções do baralho, em Baralhos; bem acima, dá para baixar a retenção e revisar menos.</p>
       <div class="tiles">
         {#each retencaoMostrada as p (p.dias)}
           <div class="tile" class:pouco={p.revisoes < AMOSTRA}>
@@ -206,6 +207,7 @@
 
     <section class="bloco" aria-labelledby="t-carga">
       <h2 id="t-carga">Revisões dos próximos 30 dias</h2>
+      <p class="edai"><strong>E daí?</strong> Se algum dia passar do tempo que você tem, segure os cartões novos por uns dias; as Opções do baralho, em Baralhos, têm o simulador e os dias leves.</p>
       <div class="barras" role="img" aria-label="Revisões por dia nos próximos 30 dias; o maior dia tem {pico?.cartoes ?? 0}">
         {#each Array.from({ length: 30 }, (_, d) => r!.carga.find((c) => c.dia === d)?.cartoes ?? 0) as n, d (d)}
           <span class="barra" class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title="{d === 0 ? 'Hoje (com o atraso)' : `Daqui a ${d} dia${d > 1 ? 's' : ''}`}: {n}"></span>
@@ -284,7 +286,9 @@
       {/if}
     </section>
 
-    <section class="bloco" aria-labelledby="t-hora">
+    <details class="bloco mais">
+      <summary>Mais: acerto por hora do dia</summary>
+      <section class="bloco" aria-labelledby="t-hora">
       <h2 id="t-hora" class="com-dica">Acerto por hora do dia <Dica rotulo="Sobre Acerto por hora do dia" texto="Últimos 180 dias. Horas com menos de 30 revisões ficam apagadas. Cuidado: a hora se mistura com o cansaço e com o tipo de cartão de cada sessão." /></h2>
       <div class="barras horas">
         {#each r.por_hora as h (h.hora)}
@@ -299,6 +303,7 @@
         <p class="acao">Sem diferença relevante entre os horários: estude quando for melhor para você.</p>
       {/if}
     </section>
+    </details>
 
     <section class="bloco" aria-labelledby="t-botoes">
       <h2 id="t-botoes" class="com-dica">Botões usados <Dica rotulo="Sobre Botões usados" texto="Últimos 90 dias, {num.format(totalNotas)} respostas." /></h2>
@@ -404,4 +409,8 @@
   .link { font: inherit; background: none; border: 0; color: var(--marca); text-decoration: underline; cursor: pointer; padding: 0; }
   .erro { color: var(--tinta); border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
   @media (max-width: 600px) { .problemas li { grid-template-columns: 1fr auto; } .problemas li > :nth-child(2) { grid-column: 1; } }
+  .edai { margin: 0 0 var(--e3); color: var(--grafite); font-size: var(--t-1); max-width: 70ch; }
+  .edai strong { color: var(--tinta); }
+  .mais > summary { cursor: pointer; color: var(--grafite); font-weight: 600; }
+  .mais > section { box-shadow: none; padding: var(--e3) 0 0; background: none; }
 </style>

@@ -162,6 +162,8 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 | Importar a prática de outro aparelho: junta o JSON exportado sem apagar nada (eventos que faltam entram; erros e palavras guardadas ficam com a versão mais recente; destaques se juntam); o mesmo arquivo importado duas vezes não duplica | `armazem.ts`, `RelatorioPratica.svelte` | categoria 10 |
 | Paleta de ações no Ctrl+K (ou "/"): a busca de cartões com o texto digitado continua a primeira opção; depois estudar, novo cartão, as áreas e cada exercício da prática, com filtro sem acento | `lib/Paleta.svelte`, `App.svelte` | categoria 1 |
 | Relatórios › Prática: "Treinar esses erros" abre o banco de erros com o reparo de cada ponto | `RelatorioPratica.svelte`, `Relatorios.svelte`, `App.svelte` | categoria 10 |
+| Leitura estreita: no fim de um texto, "Próximo do mesmo tema" com o mais fácil para você (a cobertura de cada um) | `Ler.svelte` | categoria 6 |
+| Relatórios: um "E daí?" de uma linha na retenção real e na carga dos próximos 30 dias; o acerto por hora do dia (sem decisão ligada) recolhido em "Mais" | `Relatorios.svelte` | categoria 10 |
 
 ## O plano do que falta
 
@@ -172,7 +174,7 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 2. Criar o cartão com um toque a partir do leitor (frase, áudio e definição já no tipo certo).
 3. Funil de palavras (vista → em estudo → reconhecida → produzida → estável) e cobertura por tipo de texto, com
    "faltam N palavras para 98 %".
-4. "E daí?" de uma linha e uma ação em cada gráfico dos Relatórios; esconder a hora do dia e as pizzas atrás de "mais".
+4. "E daí?" e uma ação em cada gráfico dos Relatórios (já na retenção real e na carga; a hora do dia já está recolhida).
 5. Carga futura em minutos com um botão "Aliviar" (abre as opções do baralho ou pausa novos).
 6. Vocabulário e nível por habilidade com faixa de incerteza e "não medido"; previsão só como cenário com premissas.
 7. Confiança antes da resposta nos exercícios (calibração: "certeza e errou" vira o item mais valioso).
@@ -181,7 +183,7 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 9. Treinador de fala conectada (forma escrita, áudio lento e natural, reduções destacadas) e recall em áudio no estilo
    Pimsleur (pausa para responder antes do modelo).
 10. Reconto com palavras-chave depois das histórias e da leitura; diário corrigido com reescrita e histórico.
-11. Séries temáticas de leitura (narrow reading) e "Próximo do mesmo tema".
+11. Séries temáticas de leitura (narrow reading); o "Próximo do mesmo tema" já entrou, falta a série com ordem e progresso.
 12. Marcos reais na linha do tempo (horas, primeiro texto a 95 %, capacidades dominadas), sem confete.
 13. Quebras de tela em rem com container queries, testadas na matriz fixa (360×740, 390×844, 911×512, 1093×614,
     1280×640, 1366×768, 1920×1080, zoom 200 %, fonte 24 px).
