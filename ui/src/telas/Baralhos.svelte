@@ -5,6 +5,7 @@
   resultados; Esc limpa a busca.
 -->
 <script lang="ts">
+  import Consultar from "../lib/Consultar.svelte";
   import { onMount } from "svelte";
   import EditarNota from "../lib/EditarNota.svelte";
   import Icone from "../lib/Icone.svelte";
@@ -30,7 +31,7 @@
   let busca = $state<Busca | null>(null);
   let buscando = $state(false);
   let erroBusca = $state("");
-  let campo: HTMLInputElement;
+  let campo = $state<HTMLInputElement>();
   let editar = $state<{ card_id?: number; note_id?: number } | null>(null);
 
   const numero = new Intl.NumberFormat("pt-BR");
@@ -134,17 +135,17 @@
     e.preventDefault();
     const todos = [...document.querySelectorAll<HTMLButtonElement>(".resultados button")];
     const i = todos.indexOf(document.activeElement as HTMLButtonElement);
-    if (e.key === "ArrowUp" && i <= 0) { campo.focus(); return; }
+    if (e.key === "ArrowUp" && i <= 0) { campo?.focus(); return; }
     todos[Math.min(todos.length - 1, i + (e.key === "ArrowDown" ? 1 : -1))]?.focus();
   }
 
   function tecla(e: KeyboardEvent) {
-    if (editar || e.altKey || e.metaKey) return;
+    if (editar || consultando || e.altKey || e.metaKey) return;
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
     if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.key.toLowerCase() === "k" && e.ctrlKey)) {
       e.preventDefault();
-      campo.focus();
-      campo.select();
+      campo?.focus();
+      campo?.select();
     }
   }
 
@@ -171,10 +172,15 @@
   }
 
   $effect(() => { try { localStorage.setItem("ritfer:busca-colunas", maisColunas ? "sim" : "nao"); } catch { /* sem armazenamento */ } });
+  /** o baralho aberto em Consultar (rever sem contar) */
+  let consultando = $state<string | null>(null);
 </script>
 
 <svelte:window onkeydown={tecla} />
 
+{#if consultando}
+  <Consultar baralho={consultando} onsair={() => (consultando = null)} />
+{:else}
 <div class="pagina tela">
   <header class="pagina-cabeca">
     <div>
@@ -286,6 +292,7 @@
                     </button>
                   {:else}<span class="vao"></span>{/if}
                   <button class="estudar" onclick={() => estudar(b)}>{b.nome}</button>
+                  {#if b.total && !b.filtrado}<button class="consultar" onclick={() => (consultando = b.nome)} aria-label="Consultar {b.nome} sem contar como revisão" title="Rever sem contar">Consultar</button>{/if}
                   {#if b.filtrado}<span class="filtrado" title="Um baralho montado para uma sessão (o plano do Hoje monta o Recuperação). Ao estudar, cada cartão volta ao baralho de origem.">{b.total ? "sessão de hoje" : "vazio agora"}</span>{/if}
                 </span>
               </th>
@@ -315,6 +322,7 @@
   {/if}
   </div>
 </div>
+{/if}
 
 {#if editar}
   <EditarNota alvo={editar} onfechar={() => (editar = null)} onsalvou={editou} />
@@ -421,6 +429,10 @@
   .abrir svg { transition: transform var(--d-rapida) var(--mola); }
   .abrir[aria-expanded="true"] svg { transform: rotate(90deg); }
   .abrir:hover { background: var(--superficie-2); color: var(--tinta); }
+  .consultar { margin-left: var(--e2); border: 0; background: none; color: var(--grafite); font: inherit; font-size: var(--t-1); cursor: pointer; padding: 4px 8px; border-radius: var(--r-controle); opacity: 0; }
+  tr:hover .consultar, .consultar:focus-visible { opacity: 1; }
+  .consultar:hover { color: var(--tinta); background: var(--ritmo-suave); }
+  @media (hover: none) { .consultar { opacity: 1; } }
   .estudar {
     border: 0;
     background: none;

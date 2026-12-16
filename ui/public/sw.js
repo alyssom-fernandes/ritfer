@@ -6,7 +6,7 @@
 // As telas do próprio Anki (os gráficos, em /graphs) chamam POST /_anki/<método> com o corpo
 // em protobuf. Não há servidor: o pedido vai à janela do Ritfer, que tem o núcleo em
 // WebAssembly (ui/src/lib/wasm.ts), e a resposta volta pela porta da mensagem.
-const VERSAO = "ritfer-pwa-v2";
+const VERSAO = "ritfer-pwa-v3";
 
 function paraBase64(bytes) {
   let s = "";
@@ -52,7 +52,8 @@ self.addEventListener("fetch", (e) => {
   }
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/__relay/")) return;
   e.respondWith(fetch(e.request).then((r) => {
-    if (r.ok) { const c = r.clone(); caches.open(VERSAO).then((k) => k.put(e.request, c)); }
+    // só respostas inteiras: o áudio chega em partes (206), e o cache não guarda resposta parcial
+    if (r.status === 200) { const c = r.clone(); caches.open(VERSAO).then((k) => k.put(e.request, c)).catch(() => {}); }
     return r;
   }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match("/index.html"))));
 });

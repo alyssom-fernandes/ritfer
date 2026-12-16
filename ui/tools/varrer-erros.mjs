@@ -82,16 +82,62 @@ await passo("estudo", async () => {
   await pg.waitForSelector(".palco iframe", { timeout: 15000 });
   await pg.keyboard.press("Space");
   await espera(500);
+  // a frase nova com a palavra do cartão (fora do FSRS) e a lista de atalhos
+  await pg.keyboard.press("f");
+  await espera(800);
+  await pg.keyboard.press("?");
+  await pg.waitForSelector(".atalhos-caixa", { timeout: 3000 });
+  await pg.keyboard.press("Escape");
   await pg.keyboard.press("3");
   await espera(800);
   await pg.keyboard.press("Escape");
 });
 await passo("ler", async () => {
   await area("ler");
+  await pg.click("#aba-ingles-ler");
   await pg.waitForSelector("button.texto", { timeout: 20000 });
   await pg.click("button.texto");
   await pg.waitForSelector(".corpo button", { timeout: 15000 });
   await pg.click(".corpo button");
+  await espera(800);
+  if (await pg.locator("button:has-text('Guardar para depois')").count()) await pg.click("button:has-text('Guardar para depois')");
+  await pg.click(".ajuste-leitura summary");
+  await pg.click("button[aria-label='Letra maior']");
+});
+// a prática: cada exercício abre, faz a primeira escolha e volta ao painel
+const EXERCICIOS = ["Ditado", "Tocar o que ouviu", "Fala conectada", "Sons parecidos", "Rádio", "Contrastes para brasileiros",
+  "Transformar e corrigir", "Escada de produção", "Escrever", "Diálogos", "Situações", "Falar sem modelo", "Histórias com perguntas",
+  "Lição do seu material", "Vídeo com legenda", "Palavras guardadas", "Revisão por tema", "Banco de erros", "Nivelamento", "Conversar com a IA"];
+await passo("praticar", async () => {
+  await pg.click("#aba-ingles-praticar");
+  await pg.waitForSelector(".pagina.praticar", { timeout: 10000 });
+});
+for (const ex of EXERCICIOS) {
+  await passo(`praticar: ${ex}`, async () => {
+    await pg.click(`button.ex:has-text("${ex}")`);
+    await espera(1500);
+    const primeiro = pg.locator(".coluna-ex button:not(.voltar-pagina):not([disabled])").first();
+    if (await primeiro.count()) { await primeiro.click(); await espera(1500); }
+    if (ex === "Escrever") {
+      await pg.fill("#escrita-texto", "I have 30 years and I live here since 5 years. She don't like it.");
+      await espera(500);
+      const marcas = await pg.locator(".marcas li").count();
+      if (marcas < 3) erros.push(`[praticar: Escrever] esperava ao menos 3 marcas, vieram ${marcas}`);
+    }
+    for (let i = 0; i < 4 && !(await pg.locator(".pagina.praticar").count()); i++) {
+      await pg.click(".voltar-pagina");
+      await espera(700);
+    }
+    if (!(await pg.locator(".pagina.praticar").count())) throw new Error("não voltou ao painel da prática");
+  });
+}
+await passo("trilha", async () => {
+  await pg.click("#aba-ingles-trilha");
+  await pg.waitForSelector(".caps .cabeca", { timeout: 10000 });
+  if (!(await pg.locator(".passo").count())) await pg.click(".caps .cabeca");
+  await pg.click(".passo >> nth=0");
+  await espera(1500);
+  await pg.click("#aba-ingles-trilha");
   await espera(800);
 });
 await passo("baralhos", async () => {
@@ -99,6 +145,19 @@ await passo("baralhos", async () => {
   await pg.waitForSelector("#campo-busca", { timeout: 15000 });
   await pg.fill("#campo-busca", "deck:*");
   await espera(800);
+});
+await passo("consultar", async () => {
+  await pg.fill("#campo-busca", "");
+  await pg.keyboard.press("Enter");
+  await espera(800);
+  await pg.locator("button.consultar").first().evaluate((b) => b.click());
+  await pg.waitForSelector(".consultar iframe", { timeout: 15000 });
+  await pg.keyboard.press("Space");
+  await espera(500);
+  await pg.keyboard.press("ArrowRight");
+  await espera(500);
+  await pg.keyboard.press("Escape");
+  await pg.waitForSelector("#campo-busca", { timeout: 5000 });
 });
 await passo("oclusao", async () => {
   await pg.click("button:has-text('Cartão com imagem')");
@@ -134,16 +193,22 @@ await passo("graficos-anki", async () => {
 });
 await passo("relatorios-de-volta", async () => {
   await area("relatorios");
+  await pg.click("#aba-pratica");
+  await pg.waitForSelector("#t-retro", { timeout: 10000 });
+  await espera(1500);
   await pg.click("#aba-resumo");
 });
 await passo("ajustes", async () => {
   await area("dados");
   await pg.waitForSelector("h1:has-text('Ajustes')", { timeout: 15000 });
+  await pg.waitForSelector("#t-habito", { timeout: 5000 });
   await espera(1000);
 });
 await passo("escuta", async () => {
   await area("inicio");
   await pg.click("button:has-text('Ouvir as revisões')");
+  await espera(1200);
+  await pg.click("button[role=radio]:has-text('Revisados hoje')");
   await espera(1200);
   await area("inicio");
 });

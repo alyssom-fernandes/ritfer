@@ -9,6 +9,7 @@
   import Dica from "../lib/Dica.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
+  import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
 
   let { onestudar, onbaralhos, ondados, onouvir, onler, onnovo, comecarJa = false, sincroniza = false, online = true }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
@@ -32,13 +33,17 @@
   let erro = $state("");
   let saude = $state<Saude | null>(null);
   let avisoPlano = $state("");
+  // o hábito sem culpa: a meta mínima, o plano por data e o aviso de novos demais
+  let habito = $state<Habito>({ ...HABITO_PADRAO });
+  let contaData = $state<{ dias: number; novos: number; porDia: number } | null>(null);
+  let novosRapido = $state<{ novos: number; antigos: number } | null>(null);
   /** Os cartões de exemplo, a pedido, na coleção vazia: o app explicado em cartões (etiqueta ritfer-ajuda). */
   const PRIMEIROS: [string, string][] = [
     ["Como funciona um cartão?", "Você lê a pergunta, tenta lembrar, mostra a resposta e diz como foi."],
     ["O que fazer quando não lembro a resposta?", "Aperte De novo: o cartão volta daqui a pouco, até ficar firme."],
     ["Quando um cartão volta?", "Perto do dia em que você o esqueceria. Quanto mais você acerta, mais longe fica a próxima revisão."],
     ["Como crio um cartão?", "No + do topo (Novo cartão): a pergunta na frente e a resposta no verso."],
-    ["Como transformo palavras em inglês em cartões?", "Em Ler em inglês, toque na palavra e escolha Adicionar aos cartões."],
+    ["Como transformo palavras em inglês em cartões?", "Em Inglês, na aba Ler, toque na palavra e escolha Adicionar aos cartões."],
     ["Como estudo também no celular?", "Em Ajustes, entre com uma conta do AnkiWeb. A mesma conta serve para o Anki e o AnkiDroid."],
   ];
 
@@ -95,6 +100,11 @@
       planoGravado = JSON.stringify({ modo: plano.modo, dias: plano.dias, minutos: plano.minutos });
       planoCarregado = true;
       nucleo.saude().then((x) => (saude = x)).catch(() => {});
+      lerHabito().then(async (x) => { habito = x; contaData = await contaDoPlano(x).catch(() => null); }).catch(() => {});
+      // novos rápido demais: na última semana, mais cartões começados do que cartões antigos revistos
+      Promise.all([nucleo.buscar("introduced:7", 1), nucleo.buscar("rated:7 -introduced:7", 1)]).then(([a, b]) => {
+        if (a.total >= 30 && a.total > b.total) novosRapido = { novos: a.total, antigos: b.total };
+      }).catch(() => {});
       if (sincroniza) nucleo.historicoSync().then((h) => {
         ultimaSync = h.find((i) => i.resultado === "feita")?.quando_ms ?? null;
         falhou = h[0]?.resultado === "erro";
@@ -129,6 +139,9 @@
   );
   const feitasHoje = $derived(dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
   const seq = $derived(calcularSequencia(dias));
+  const naSemana = $derived(dias.filter((d) => d.dias_atras < 7 && d.revisoes > 0).length);
+  const noMes = $derived(dias.filter((d) => d.dias_atras < new Date().getDate() && d.revisoes > 0).length);
+  const nomeMes = new Date().toLocaleDateString("pt-BR", { month: "long" });
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
 
   const titulo = $derived.by(() => {
@@ -233,6 +246,9 @@
         {:else}
           <span>A sequência de dias começa com a primeira revisão de hoje.</span>
         {/if}
+        <span><strong>{naSemana}</strong> de 7 dias nesta semana · {noMes} {noMes === 1 ? "dia" : "dias"} em {nomeMes}</span>
+        <span class="com-dica">{feitasHoje >= habito.meta ? "Meta mínima de hoje feita" : `Meta mínima: ${feitasHoje} de ${habito.meta}`}
+          <Dica rotulo="Meta mínima" texto="Um número pequeno de cartões que já faz o dia contar, para os dias corridos. Muda em Ajustes, Hábito e metas." /></span>
       </div>
     </section>
 
@@ -260,6 +276,16 @@
         {/if}
         <button class="todos" onclick={onbaralhos}>Todos os baralhos</button>
       </section>
+      {#if contaData && habito.data}
+        <p class="plano-data">{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia${habito.data.baralho ? ` em ${habito.data.baralho}` : ""}.` : "."}</p>
+      {/if}
+      {#if novosRapido}
+        <aside class="saude">
+          <strong>Muitos cartões novos nesta semana.</strong>
+          Você começou {numero.format(novosRapido.novos)} cartões novos em 7 dias e reviu {numero.format(novosRapido.antigos)} antigos. As revisões
+          desses novos chegam nos próximos dias; se o tempo for curto, diminua os novos por dia.
+        </aside>
+      {/if}
       {#if saude?.aviso}
         <aside class="saude">
           <strong>O "Difícil" parece estar fazendo o papel do "De novo".</strong>
@@ -443,6 +469,7 @@
   .folgas { display: inline-flex; align-items: center; gap: 6px; }
   .folga { width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--nevoa); }
   .folga.guardada { background: var(--marca); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+  .plano-data { margin: 0; color: var(--grafite); font-size: var(--t-1); }
   .saude {
     padding: var(--e4);
     border-radius: var(--r-controle);

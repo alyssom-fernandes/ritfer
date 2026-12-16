@@ -1,0 +1,76 @@
+<!--
+  Ritfer: a área Inglês, com três abas: Ler (a biblioteca e o leitor), Praticar (os exercícios
+  de ouvir, gramática, escrita e fala) e Trilha (capacidades em ordem, com domínio medido).
+  A aba escolhida fica guardada neste aparelho.
+  Copyright (C) 2026 Alyssom Fernandes
+  Licença: GNU AGPL-3.0-or-later
+-->
+<script lang="ts">
+  import { untrack } from "svelte";
+  import Ler from "./Ler.svelte";
+  // a prática e a trilha vêm sob demanda: o pacote da abertura do app fica menor
+  const carregarPraticar = () => import("../lib/pratica/Praticar.svelte");
+  const carregarTrilha = () => import("../lib/pratica/Trilha.svelte");
+  import { parar } from "../lib/pratica/audio";
+
+  type Aba = "ler" | "praticar" | "trilha";
+  const ABAS: { id: Aba; rotulo: string }[] = [
+    { id: "ler", rotulo: "Ler" }, { id: "praticar", rotulo: "Praticar" }, { id: "trilha", rotulo: "Trilha" },
+  ];
+  const CHAVE = "ritfer-ingles-aba";
+  let { abaInicial = null }: { abaInicial?: Aba | null } = $props();
+  const guardada = (() => { try { return localStorage.getItem(CHAVE) as Aba | null; } catch { return null; } })();
+  let aba = $state<Aba>(untrack(() => abaInicial) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
+  /** pedido de abrir um exercício (da trilha ou de outra tela) */
+  let pedido = $state<{ ex: string; arg?: string; n: number } | null>(null);
+
+  function escolher(a: Aba) {
+    parar();
+    aba = a;
+    try { localStorage.setItem(CHAVE, a); } catch { /* vale só agora */ }
+  }
+  function tecla(e: KeyboardEvent) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const i = ABAS.findIndex((x) => x.id === aba);
+    const prox = ABAS[(i + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length].id;
+    escolher(prox);
+    document.getElementById(`aba-ingles-${prox}`)?.focus();
+  }
+  function abrirExercicio(ex: string, arg?: string) {
+    pedido = { ex, arg, n: (pedido?.n ?? 0) + 1 };
+    escolher("praticar");
+  }
+</script>
+
+<div class="ingles">
+  <div class="faixa">
+    <div class="abas" role="tablist" aria-label="Inglês">
+      {#each ABAS as a (a.id)}
+        <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
+          onclick={() => escolher(a.id)} onkeydown={tecla}>{a.rotulo}</button>
+      {/each}
+    </div>
+  </div>
+  <div id="painel-ingles" role="tabpanel" aria-labelledby="aba-ingles-{aba}">
+    {#if aba === "ler"}
+      <Ler />
+    {:else if aba === "praticar"}
+      {#key pedido?.n}
+        {#await carregarPraticar() then m}<m.default {pedido} />{/await}
+      {/key}
+    {:else}
+      {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{/await}
+    {/if}
+  </div>
+</div>
+
+<style>
+  .faixa { padding: var(--e5) clamp(var(--e5), 3vw, var(--e7)) 0; max-width: 1600px; }
+  .ingles :global(#painel-ingles > .pagina) { padding-top: var(--e4); }
+  .abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+  .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 7px 18px; background: none; color: var(--grafite); cursor: pointer; }
+  .abas button:hover { color: var(--tinta); }
+  .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
+  @media (max-width: 719px) { .faixa { padding: var(--e4) var(--e4) 0; } }
+</style>

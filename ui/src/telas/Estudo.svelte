@@ -13,6 +13,8 @@
   import { cubicOut, quintOut } from "svelte/easing";
   import Compasso from "../lib/Compasso.svelte";
   import PalcoCartao from "../lib/PalcoCartao.svelte";
+  import FraseAncora from "../lib/pratica/FraseAncora.svelte";
+  import Atalhos from "../lib/Atalhos.svelte";
   import EditarNota from "../lib/EditarNota.svelte";
   import { sons } from "../lib/cartao";
   import { tique } from "../lib/som";
@@ -25,7 +27,7 @@
   import { aceitasDe, explicar } from "../lib/idioma/producao";
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
 
-  let { meta, baralho, origem, onsair, onbaralhos, antes = 0 }: {
+  let { meta, baralho, origem, onsair, onbaralhos, onouvir, antes = 0 }: {
     meta: number;
     /** revisões da mesma sessão do plano já feitas hoje (o placar continua de onde parou) */
     antes?: number;
@@ -33,6 +35,8 @@
     origem: "plano" | "baralho";
     onsair: () => void;
     onbaralhos?: () => void;
+    /** ouvir os cartões respondidos hoje (a escuta, que não conta como revisão) */
+    onouvir?: () => void;
   } = $props();
 
   let fila = $state<Fila | null>(null);
@@ -151,6 +155,15 @@
     cartao ? { novo: "Novo", aprendizado: "Aprendendo", revisao: "Revisão" }[cartao.fila] : "",
   );
 
+  // frase nova com a palavra do cartão (tecla F), a lista de atalhos (tecla ?)
+  let fraseAberta = $state(false);
+  let atalhosAbertos = $state(false);
+  // quantos dos últimos 7 dias tiveram estudo (para o resumo, sem cobrar sequência)
+  let diasNaSemana = $state<number | null>(null);
+  $effect(() => {
+    if (!(metaFeita || acabou) || diasNaSemana !== null) return;
+    nucleo.historico(7).then((h) => (diasNaSemana = h.dias.filter((d) => d.revisoes > 0).length)).catch(() => {});
+  });
   // resumo da sessão, para a tela de fim
   const porNota = $derived([1, 2, 3, 4].map((n) => batidas.filter((b) => b === n).length));
   const duracao = $derived.by(() => {
@@ -197,6 +210,7 @@
     versoComparado = null;
     explicacao = "";
     escrevendoDica = false;
+    fraseAberta = false;
     inicioCartao = performance.now();
     if (f.cartao) tocar(sons(f.cartao.frente), falasDoLado(f.cartao, "frente"));
   }
@@ -412,7 +426,8 @@
       if (e.key.toLowerCase() === "z") { e.preventDefault(); desfazer(); }
       return;
     }
-    if (e.key === "Escape") { onsair(); return; }
+    if (e.key === "?") { e.preventDefault(); atalhosAbertos = !atalhosAbertos; return; }
+    if (e.key === "Escape") { if (atalhosAbertos) { atalhosAbertos = false; return; } onsair(); return; }
     if (metaFeita || acabou) {
       if (e.key === "Enter") { e.preventDefault(); onsair(); }
       return;
@@ -422,6 +437,7 @@
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S") { tirar("suspender"); return; }
     if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
+    if ((e.key === "f" || e.key === "F") && revelado) { e.preventDefault(); fraseAberta = true; return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
     if (revelado) {
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); responder(notaDoEspaco(botoes)); return; }
@@ -521,8 +537,12 @@
       {#if metaFeita && origem === "plano"}
         <p class="nota-fim">O plano recalcula amanhã com o que sobrou.</p>
       {/if}
+      {#if diasNaSemana !== null}
+        <p class="nota-fim">Você estudou em {diasNaSemana} dos últimos 7 dias.</p>
+      {/if}
       <div class="acoes">
         <button class="primario" onclick={onsair}>Voltar para Hoje <kbd>Enter</kbd></button>
+        {#if onouvir && batidas.length}<button onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
         {#if metaFeita && !acabou}
           <button onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
         {/if}
@@ -568,6 +588,7 @@
             </button>
           {:else}
             {#if explicacao}<p class="explicacao" role="status">{explicacao}</p>{/if}
+            {#key cartao.id}<FraseAncora frente={cartao.frente} verso={cartao.verso} bind:abrir={fraseAberta} />{/key}
             {#if precisaDica && dicaAtual}
               <p class="explicacao dica" role="note"><strong>Sua dica:</strong> {dicaAtual}</p>
             {:else if precisaDica && cartao.note_id}
@@ -623,6 +644,13 @@
           </div>
         </div>
       {/if}
+    </div>
+  {/if}
+
+  {#if atalhosAbertos}
+    <div class="atalhos-caixa" role="dialog" aria-label="Atalhos de teclado">
+      <div class="atalhos-cab"><strong>Atalhos</strong><button onclick={() => (atalhosAbertos = false)}>Fechar <kbd>Esc</kbd></button></div>
+      <Atalhos so="Estudo" />
     </div>
   {/if}
 
@@ -813,6 +841,9 @@
   @media (prefers-reduced-motion: no-preference) { .rec { animation: rec 1s ease-in-out infinite alternate; } }
   @keyframes rec { to { opacity: 0.35; } }
 
+  .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--superficie); border-radius: var(--r-palco); padding: var(--e4) var(--e5); box-shadow: 0 16px 48px rgb(0 0 0 / 0.35), 0 0 0 1px var(--linha-forte); }
+  .atalhos-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--e3); }
+  .atalhos-cab button { font: inherit; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
   .fim h1 { margin: 0; font-size: var(--t4); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.012em; line-height: 1.08; text-wrap: balance; }
   .resumo { margin: 0; display: flex; gap: var(--e6); }

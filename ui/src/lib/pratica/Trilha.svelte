@@ -1,0 +1,120 @@
+<!--
+  Ritfer: a Trilha, uma sequência de capacidades ("consigo me apresentar", "consigo pedir no
+  café"...). Cada capacidade tem passos (um diálogo, um contraste, uma fala, uma história) e só
+  conta como dominada com evidência: 80% de acerto nas últimas tentativas de cada passo. A
+  trilha é aberta: dá para pular para qualquer capacidade.
+  Copyright (C) 2026 Alyssom Fernandes
+  Licença: GNU AGPL-3.0-or-later
+-->
+<script lang="ts">
+  import { onMount } from "svelte";
+  import Dica from "../Dica.svelte";
+  import { trilha, contrastes, dialogos, roleplays, perguntas, pares, type Capacidade, type PassoTrilha } from "./conteudo";
+  import { estadosDosPassos, type EstadoPasso } from "./dominio";
+
+  let { onabrir }: { onabrir: (ex: string, arg?: string) => void } = $props();
+  let caps = $state<Capacidade[]>([]);
+  let estados = $state<Map<string, EstadoPasso[]>>(new Map());
+  let nomes = $state<Map<string, string>>(new Map());
+  let aberta = $state<string | null>(null);
+  let erro = $state("");
+
+  onMount(async () => {
+    try {
+      const [cs, ct, dl, rp, pg, pr] = await Promise.all([trilha(), contrastes(), dialogos(), roleplays(), perguntas(), pares()]);
+      caps = cs;
+      nomes = new Map([
+        ...ct.map((x) => [`contraste:${x.id}`, x.titulo] as [string, string]),
+        ...dl.map((x) => [`dialogo:${x.id}`, x.titulo] as [string, string]),
+        ...rp.map((x) => [`roleplay:${x.id}`, x.titulo] as [string, string]),
+        ...pg.map((x) => [`fala:${x.id}`, x.en] as [string, string]),
+        ...pr.contrastes.map((x) => [`pares:${x.id}`, x.titulo] as [string, string]),
+      ]);
+      const ests = await Promise.all(cs.map((c) => estadosDosPassos(c.passos)));
+      estados = new Map(cs.map((c, n) => [c.id, ests[n]]));
+      aberta = cs.find((c) => !(ests[cs.indexOf(c)].every((e) => e === "dominado")))?.id ?? null;
+    } catch (e) { erro = (e as Error).message; }
+  });
+
+  const TIPO: Record<PassoTrilha["tipo"], string> = { dialogo: "Diálogo", roleplay: "Situação", contraste: "Gramática", fala: "Falar", historia: "História", pares: "Sons", conectada: "Fala conectada" };
+  function rotulo(p: PassoTrilha): string {
+    if (p.tipo === "historia") return `Uma história de ${p.tema} (${p.nivel})`;
+    if (p.tipo === "conectada") return "Frases da fala rápida";
+    return nomes.get(`${p.tipo}:${p.id}`) ?? p.id;
+  }
+  function abrirPasso(p: PassoTrilha) {
+    switch (p.tipo) {
+      case "dialogo": return onabrir("dialogos", p.id);
+      case "roleplay": return onabrir("roleplay", p.id);
+      case "contraste": return onabrir("contrastes", p.id);
+      case "fala": return onabrir("fala", p.id);
+      case "pares": return onabrir("pares", p.id);
+      case "conectada": return onabrir("conectada");
+      case "historia": return onabrir("historias", `${p.tema}|${p.nivel}`);
+    }
+  }
+  const ROT_ESTADO: Record<EstadoPasso, string> = { "nao-iniciado": "Não começado", praticando: "Praticando", dominado: "Dominado" };
+  const dominadas = $derived(caps.filter((c) => estados.get(c.id)?.every((e) => e === "dominado")).length);
+</script>
+
+<div class="pagina trilha">
+  <header class="pagina-cabeca">
+    <div>
+      <h1 tabindex="-1" class="com-dica">Trilha <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. Um passo fica dominado quando as últimas tentativas dele têm 80% de acerto ou mais; clicar em concluir não conta. Dá para começar por qualquer capacidade." /></h1>
+      <p class="sub">{caps.length ? `${dominadas} de ${caps.length} capacidades dominadas.` : ""} O que você consegue fazer em inglês, passo a passo.</p>
+    </div>
+  </header>
+  {#if erro}<p role="alert">{erro}</p>{/if}
+  <ol class="caps">
+    {#each caps as c, n (c.id)}
+      {@const es = estados.get(c.id) ?? []}
+      {@const feitos = es.filter((e) => e === "dominado").length}
+      <li class="cap" class:dominada={feitos === c.passos.length && c.passos.length > 0}>
+        <button class="cabeca" onclick={() => (aberta = aberta === c.id ? null : c.id)} aria-expanded={aberta === c.id}>
+          <span class="num" aria-hidden="true">{feitos === c.passos.length && c.passos.length ? "✓" : n + 1}</span>
+          <span class="titulo">{c.titulo}</span>
+          <span class="meta">{c.nivel} · {feitos} de {c.passos.length} passos</span>
+          <span class="barra" aria-hidden="true"><span style="width:{c.passos.length ? (feitos / c.passos.length) * 100 : 0}%"></span></span>
+        </button>
+        {#if aberta === c.id}
+          <ul class="passos">
+            {#each c.passos as p, k (k)}
+              <li>
+                <button class="passo" onclick={() => abrirPasso(p)}>
+                  <span class="tipo">{TIPO[p.tipo]}</span>
+                  <span class="nome" lang={p.tipo === "fala" ? "en" : undefined}>{rotulo(p)}</span>
+                  <span class="estado {es[k]}">{ROT_ESTADO[es[k] ?? "nao-iniciado"]}</span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+      </li>
+    {/each}
+  </ol>
+</div>
+
+<style>
+  .caps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); max-width: 900px; }
+  .cap { background: var(--superficie); border-radius: var(--r-palco); box-shadow: var(--sombra-palco); overflow: hidden; }
+  .cabeca { width: 100%; font: inherit; color: var(--tinta); background: none; border: 0; cursor: pointer; text-align: left; display: grid; grid-template-columns: 36px 1fr auto; grid-template-rows: auto auto; gap: 4px var(--e3); padding: var(--e3) var(--e4); align-items: center; }
+  .cabeca:hover { background: var(--superficie-2); }
+  .num { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--papel); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+  .dominada .num { background: var(--nota-3); color: #fff; box-shadow: none; }
+  .titulo { font-weight: 680; font-size: var(--t1); }
+  .meta { color: var(--grafite); font-size: var(--t-1); }
+  .barra { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--ritmo-suave); overflow: hidden; }
+  .barra span { display: block; height: 100%; background: var(--nota-3); }
+  .passos { list-style: none; margin: 0; padding: 0 var(--e4) var(--e3) calc(36px + var(--e3) + var(--e4)); display: grid; gap: 4px; }
+  .passo { width: 100%; font: inherit; color: var(--tinta); background: var(--papel); border: 0; border-radius: var(--r-controle); padding: var(--e2) var(--e3); display: grid; grid-template-columns: 110px 1fr auto; gap: var(--e3); align-items: center; cursor: pointer; text-align: left; }
+  .passo:hover { background: var(--ritmo-suave); }
+  .tipo { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
+  .estado { font-size: var(--t-1); font-weight: 600; color: var(--grafite); }
+  .estado.dominado { color: var(--nota-3-texto); }
+  .estado.praticando { color: var(--nota-2-texto); }
+  @media (max-width: 719px) {
+    .passos { padding-left: var(--e3); }
+    .passo { grid-template-columns: 1fr auto; }
+    .tipo { grid-column: 1 / 3; }
+  }
+</style>

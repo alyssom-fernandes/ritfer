@@ -13,14 +13,16 @@
   import { lerChave, lerPref, nomeDoArquivo, sintetizar } from "../vozGoogle";
   import { recalcular, lema, type Conhecimento } from "./conhecidas";
   import {
-    adivinharSignificado, candidatas, comNegrito, definicaoMaisSimples, sentidoPelaTraducao, etiquetasDe, frenteHtml, tokensPt, verbete, versoHtml,
+    adivinharSignificado, candidatas, comNegrito, definicaoMaisSimples, sentidoPelaTraducao, etiquetasDe, frenteAudioHtml, frenteHtml, tokensPt, verbete, versoAudioHtml, versoHtml,
     type Candidata, type Rascunho,
   } from "./fabrica";
   import { frequencia, type Verbete } from "./pacote";
   import { frasesIa, lerChaveIa } from "./ia";
 
-  let { alvos, conhecimento, onfim, onvoltar }: {
+  let { alvos, conhecimento, onfim, onvoltar, etiquetasExtras = [] }: {
     alvos: string[]; conhecimento: Conhecimento; onfim: (k: Conhecimento) => void; onvoltar: () => void;
+    /** etiquetas a mais em cada cartão (por exemplo o tema do texto de onde as palavras vieram) */
+    etiquetasExtras?: string[];
   } = $props();
 
   let i = $state(0);
@@ -31,6 +33,10 @@
   let rascunho = $state<Rascunho | null>(null);
   let baralhos = $state<string[]>([]);
   let baralho = $state(localStorage.getItem("ritfer:fabrica-baralho") ?? "");
+  // o cartão de ouvir: nunca, sempre, ou sorteado por palavra (o experimento dos Relatórios, aba Prática)
+  type ModoOuvir = "nao" | "sim" | "sorteio";
+  let audioPrimeiro = $state<ModoOuvir>((() => { const v = localStorage.getItem("ritfer:fabrica-audio-primeiro"); return v === "1" || v === "sim" ? "sim" : v === "sorteio" ? "sorteio" : "nao"; })());
+  $effect(() => localStorage.setItem("ritfer:fabrica-audio-primeiro", audioPrimeiro));
   let nivelPadrao = $state<1 | 2>(localStorage.getItem("ritfer:fabrica-nivel") === "2" ? 2 : 1);
   const temChave = !!lerChave();
   let comAudio = $state(temChave);
@@ -117,7 +123,16 @@
           aviso = `O cartão foi criado sem áudio: ${(e as Error).message}`;
         }
       }
-      await nucleo.notaCriar(baralho.trim(), frenteHtml(rascunho, som), versoHtml(rascunho), etiquetasDe(rascunho));
+      const sorteado = audioPrimeiro === "sorteio" ? (Math.random() < 0.5 ? "sim" : "nao") : null;
+      const comOuvir = audioPrimeiro === "sim" || sorteado === "sim";
+      const etiquetas = [...etiquetasDe(rascunho), ...etiquetasExtras, ...(sorteado ? [`exp::ouvir-${sorteado}`] : [])];
+      await nucleo.notaCriar(baralho.trim(), frenteHtml(rascunho, som), versoHtml(rascunho), etiquetas);
+      // o cartão de ouvir: a frente é só o áudio (o arquivo gravado ou a voz do sistema), o verso
+      // mostra a frase e o significado; treina reconhecer a palavra pelo som
+      if (comOuvir) {
+        await nucleo.notaCriar(baralho.trim(), frenteAudioHtml(rascunho, som), versoAudioHtml(rascunho), [...etiquetas, "ouvir-primeiro"]);
+        criados++;
+      }
       localStorage.setItem("ritfer:fabrica-baralho", baralho.trim());
       localStorage.setItem("ritfer:fabrica-nivel", String(rascunho.nivel));
       nivelPadrao = rascunho.nivel;
@@ -230,6 +245,14 @@
         <input type="checkbox" bind:checked={comAudio} disabled={!temChave} />
         Gravar o áudio da frase com a voz do Google{temChave ? "" : " (sem chave configurada)"}
       </label>
+      <label title="Um segundo cartão, que começa só com o áudio da frase: você ouve e tenta entender antes de ver o texto">Cartão de ouvir (a frente é só o áudio)
+        <select bind:value={audioPrimeiro}>
+          <option value="nao">Não criar</option>
+          <option value="sim">Criar também</option>
+          <option value="sorteio">Sortear por palavra (experimento)</option>
+        </select>
+      </label>
+      {#if audioPrimeiro === "sorteio"}<p class="nota">Metade das palavras, ao acaso, ganha o cartão de ouvir. Em Relatórios, aba Prática, você compara os dois grupos.</p>{/if}
     </div>
     {#if r.frase.enId.startsWith("ia-")}
       <p class="creditos">Frase gerada por {r.frase.enAutor}. Confira se está natural antes de criar; a nota leva a etiqueta fonte::ia.</p>

@@ -61,3 +61,18 @@ export async function frasesIa(alvo: string, k: Conhecimento, quantas = 8): Prom
   });
   return out.sort((a, b) => a.novas.length - b.novas.length || a.tamanho - b.tamanho);
 }
+
+/** Uma resposta curta da IA (chave do usuário), para explicar, reformular ou montar diálogos.
+ *  Quem chama decide o que vai: só a frase e o pedido, nunca dados da coleção. */
+export async function respostaIa(sistema: string, usuario: string, emJson = false, temperatura = 0.4): Promise<string> {
+  const corpo: Record<string, unknown> = {
+    model: MODELO,
+    temperature: temperatura,
+    messages: [{ role: "system", content: sistema }, { role: "user", content: usuario }],
+  };
+  if (emJson) corpo.response_format = { type: "json_object" };
+  const resposta = JSON.parse(await chamar(corpo));
+  return String(resposta.choices?.[0]?.message?.content ?? "").trim();
+}
+
+export const temChaveIa = () => !!lerChaveIa();

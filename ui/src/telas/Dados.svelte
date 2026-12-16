@@ -17,6 +17,7 @@
   import { gravarSom, somLigado, tique } from "../lib/som";
   import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
+  import Habito from "../lib/Habito.svelte";
   import VozGoogle from "../lib/VozGoogle.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
@@ -547,6 +548,7 @@
 
   <VozGoogle />
   <ChaveIa />
+  <Habito />
   </div>
   </div>
 </div>

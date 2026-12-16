@@ -18,6 +18,8 @@ tauri-build = { version = "2", features = [] }
 ritfer-core = { path = "../../crates/ritfer-core" }
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
+# o lembrete do estudo: a notificação do Windows (Ajustes, Hábito e metas)
+tauri-plugin-notification = "2"
 serde_json = "1.0.140"
 # a voz do Google: a mesma versão e o mesmo TLS (rustls) que o rslib já usa na sincronização
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots"] }

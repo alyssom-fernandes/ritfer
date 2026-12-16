@@ -1,0 +1,302 @@
+// Ritfer: o armazém da prática, neste aparelho (IndexedDB "ritfer-pratica").
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+//
+// Guarda o que os exercícios fora do FSRS produzem: os eventos de prática (tipo, item, acerto),
+// o banco de erros por padrão, a caixa de candidatos, as gravações da pessoa e o tempo de
+// leitura e de escuta por dia. Nada disso mexe no agendamento: só vira cartão quando a
+// pessoa escolhe. Fica no aparelho (não sincroniza pelo AnkiWeb). Sem IndexedDB (navegação
+// privada, por exemplo), tudo funciona em memória e some ao fechar.
+
+export type TipoPratica =
+  | "ditado" | "conectada" | "contraste" | "ordem-ouvida" | "escada" | "pares" | "historia" | "radio"
+  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema";
+
+export interface Evento {
+  id?: number;
+  em: number;
+  tipo: TipoPratica;
+  /** o que foi praticado: uma frase, um par, um padrão */
+  item: string;
+  ok: boolean;
+  /** item que a pessoa nunca tinha visto naquele exercício (mede a transferência) */
+  novo?: boolean;
+  detalhe?: Record<string, unknown>;
+}
+
+export interface Candidato {
+  lema: string;
+  forma: string;
+  frase: string;
+  fonte: string;
+  em: number;
+  arquivado?: boolean;
+  /** quantas vezes a pessoa guardou (ou encontrou de novo) esta palavra */
+  vezes?: number;
+}
+
+export interface ErroPadrao {
+  padrao: string;
+  rotulo: string;
+  vezes: number;
+  ultimo: number;
+  /** acertos seguidos depois do último erro: com 3, o padrão sai da fila de reparo */
+  acertosDepois: number;
+  exemplos: { errado: string; certo: string; em: number }[];
+}
+
+export interface Gravacao {
+  id?: number;
+  chave: string;
+  em: number;
+  tipo: string;
+  blob: Blob;
+  nota?: string;
+}
+
+const NOME = "ritfer-pratica";
+const VERSAO = 1;
+let banco: Promise<IDBDatabase | null> | null = null;
+
+function abrir(): Promise<IDBDatabase | null> {
+  banco ??= new Promise((ok) => {
+    try {
+      const r = indexedDB.open(NOME, VERSAO);
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        const ev = db.createObjectStore("eventos", { keyPath: "id", autoIncrement: true });
+        ev.createIndex("em", "em");
+        ev.createIndex("tipo", "tipo");
+        db.createObjectStore("candidatos", { keyPath: "lema" });
+        db.createObjectStore("erros", { keyPath: "padrao" });
+        const g = db.createObjectStore("gravacoes", { keyPath: "id", autoIncrement: true });
+        g.createIndex("chave", "chave");
+        db.createObjectStore("kv");
+      };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ok(null);
+      r.onblocked = () => ok(null);
+    } catch {
+      ok(null);
+    }
+  });
+  return banco;
+}
+
+// em memória, quando o IndexedDB não está disponível
+const memoria = {
+  eventos: [] as Evento[], candidatos: new Map<string, Candidato>(), erros: new Map<string, ErroPadrao>(),
+  gravacoes: [] as Gravacao[], kv: new Map<string, unknown>(),
+};
+
+function pedido<T>(r: IDBRequest<T>): Promise<T> {
+  return new Promise((ok, falha) => { r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error); });
+}
+async function loja(nome: string, modo: IDBTransactionMode = "readonly"): Promise<IDBObjectStore | null> {
+  const db = await abrir();
+  return db ? db.transaction(nome, modo).objectStore(nome) : null;
+}
+
+// ---------------------------------------------------------------- eventos
+
+export async function registrar(ev: Omit<Evento, "em" | "id"> & { em?: number }): Promise<void> {
+  const e: Evento = { ...ev, em: ev.em ?? Date.now() };
+  const l = await loja("eventos", "readwrite");
+  if (!l) { memoria.eventos.push(e); return; }
+  await pedido(l.add(e));
+}
+
+export async function eventos(filtro: { desde?: number; tipo?: TipoPratica } = {}): Promise<Evento[]> {
+  const l = await loja("eventos");
+  let lista: Evento[];
+  if (!l) lista = memoria.eventos;
+  else if (filtro.tipo) lista = await pedido(l.index("tipo").getAll(filtro.tipo)) as Evento[];
+  else lista = await pedido(l.getAll()) as Evento[];
+  return lista.filter((e) => (filtro.desde === undefined || e.em >= filtro.desde) && (!filtro.tipo || e.tipo === filtro.tipo));
+}
+
+/** Acertos por tipo de prática, em duas janelas: as últimas duas semanas e as duas anteriores. */
+export async function resumoPorTipo(): Promise<Map<TipoPratica, { recente: [number, number]; antes: [number, number]; novoRecente: [number, number] }>> {
+  const agora = Date.now(), quinzena = 14 * 86400000;
+  const lista = await eventos({ desde: agora - 2 * quinzena });
+  const m = new Map<TipoPratica, { recente: [number, number]; antes: [number, number]; novoRecente: [number, number] }>();
+  for (const e of lista) {
+    const r = m.get(e.tipo) ?? { recente: [0, 0], antes: [0, 0], novoRecente: [0, 0] };
+    const janela = e.em >= agora - quinzena ? r.recente : r.antes;
+    janela[1]++;
+    if (e.ok) janela[0]++;
+    if (e.novo && e.em >= agora - quinzena) { r.novoRecente[1]++; if (e.ok) r.novoRecente[0]++; }
+    m.set(e.tipo, r);
+  }
+  return m;
+}
+
+// ---------------------------------------------------------------- candidatos
+
+/** A caixa de candidatos guarda no máximo este tanto de itens ativos; o mais antigo vai para o arquivo. */
+export const LIMITE_CANDIDATOS = 200;
+
+export async function guardarCandidato(c: Omit<Candidato, "em"> & { em?: number }): Promise<void> {
+  const todos = await candidatos(true);
+  const antes = todos.find((x) => x.lema === c.lema);
+  const novo: Candidato = { ...c, em: c.em ?? Date.now(), arquivado: false, vezes: (antes?.vezes ?? 0) + 1 };
+  const ativos = todos.filter((x) => !x.arquivado && x.lema !== c.lema).sort((a, b) => a.em - b.em);
+  const l = await loja("candidatos", "readwrite");
+  if (!l) {
+    memoria.candidatos.set(novo.lema, novo);
+  } else {
+    await pedido(l.put(novo));
+  }
+  if (ativos.length + 1 > LIMITE_CANDIDATOS) {
+    for (const v of ativos.slice(0, ativos.length + 1 - LIMITE_CANDIDATOS)) await arquivarCandidato(v.lema, true);
+  }
+}
+
+export async function candidatos(comArquivados = false): Promise<Candidato[]> {
+  const l = await loja("candidatos");
+  const lista = l ? (await pedido(l.getAll()) as Candidato[]) : [...memoria.candidatos.values()];
+  return lista.filter((c) => comArquivados || !c.arquivado).sort((a, b) => b.em - a.em);
+}
+
+export async function arquivarCandidato(lema: string, sim = true): Promise<void> {
+  const l = await loja("candidatos", "readwrite");
+  if (!l) { const c = memoria.candidatos.get(lema); if (c) c.arquivado = sim; return; }
+  const c = await pedido(l.get(lema)) as Candidato | undefined;
+  if (c) await pedido(l.put({ ...c, arquivado: sim }));
+}
+
+export async function removerCandidatos(lemas: string[]): Promise<void> {
+  const l = await loja("candidatos", "readwrite");
+  for (const lema of lemas) {
+    if (!l) memoria.candidatos.delete(lema);
+    else await pedido(l.delete(lema));
+  }
+}
+
+// ---------------------------------------------------------------- banco de erros
+
+export async function registrarErro(padrao: string, rotulo: string, exemplo?: { errado: string; certo: string }): Promise<void> {
+  const l = await loja("erros", "readwrite");
+  const atual = l ? (await pedido(l.get(padrao)) as ErroPadrao | undefined) : memoria.erros.get(padrao);
+  const e: ErroPadrao = atual ?? { padrao, rotulo, vezes: 0, ultimo: 0, acertosDepois: 0, exemplos: [] };
+  e.vezes++;
+  e.ultimo = Date.now();
+  e.acertosDepois = 0;
+  e.rotulo = rotulo;
+  if (exemplo && !e.exemplos.some((x) => x.errado === exemplo.errado)) e.exemplos = [{ ...exemplo, em: Date.now() }, ...e.exemplos].slice(0, 12);
+  if (!l) memoria.erros.set(padrao, e);
+  else await pedido(l.put(e));
+}
+
+/** Um acerto no padrão: três seguidos tiram o padrão da fila de reparo. */
+export async function acertoNoPadrao(padrao: string): Promise<void> {
+  const l = await loja("erros", "readwrite");
+  const e = l ? (await pedido(l.get(padrao)) as ErroPadrao | undefined) : memoria.erros.get(padrao);
+  if (!e) return;
+  e.acertosDepois++;
+  if (!l) memoria.erros.set(padrao, e);
+  else await pedido(l.put(e));
+}
+
+export async function erros(): Promise<ErroPadrao[]> {
+  const l = await loja("erros");
+  const lista = l ? (await pedido(l.getAll()) as ErroPadrao[]) : [...memoria.erros.values()];
+  return lista.sort((a, b) => (b.acertosDepois < 3 ? 1 : 0) - (a.acertosDepois < 3 ? 1 : 0) || b.ultimo - a.ultimo);
+}
+
+/** Os padrões que ainda pedem reparo (menos de 3 acertos seguidos depois do último erro). */
+export async function errosPendentes(): Promise<ErroPadrao[]> {
+  return (await erros()).filter((e) => e.acertosDepois < 3);
+}
+
+// ---------------------------------------------------------------- gravações
+
+/** Guarda no máximo este tanto de gravações por item: a primeira e as mais recentes. */
+const POR_ITEM = 3;
+
+export async function guardarGravacao(g: Omit<Gravacao, "id" | "em">): Promise<void> {
+  const nova: Gravacao = { ...g, em: Date.now() };
+  const l = await loja("gravacoes", "readwrite");
+  const ja = await gravacoes(g.chave);
+  if (!l) memoria.gravacoes.push(nova);
+  else await pedido(l.add(nova));
+  // fica a primeira (para comparar a evolução) e as mais recentes
+  if (ja.length + 1 > POR_ITEM) {
+    const apagar = ja.slice(1, ja.length + 1 - POR_ITEM + 1);
+    for (const x of apagar) await apagarGravacao(x.id!);
+  }
+}
+
+export async function gravacoes(chave?: string): Promise<Gravacao[]> {
+  const l = await loja("gravacoes");
+  let lista: Gravacao[];
+  if (!l) lista = memoria.gravacoes.filter((g) => !chave || g.chave === chave);
+  else lista = chave ? (await pedido(l.index("chave").getAll(chave)) as Gravacao[]) : (await pedido(l.getAll()) as Gravacao[]);
+  return lista.sort((a, b) => a.em - b.em);
+}
+
+export async function apagarGravacao(id: number): Promise<void> {
+  const l = await loja("gravacoes", "readwrite");
+  if (!l) { memoria.gravacoes = memoria.gravacoes.filter((g) => g.id !== id); return; }
+  await pedido(l.delete(id));
+}
+
+// ---------------------------------------------------------------- chave e valor (tempo, preferências)
+
+export async function lerKv<T>(chave: string, padrao: T): Promise<T> {
+  const l = await loja("kv");
+  if (!l) return (memoria.kv.get(chave) as T) ?? padrao;
+  const v = await pedido(l.get(chave));
+  return (v as T) ?? padrao;
+}
+
+export async function gravarKv(chave: string, valor: unknown): Promise<void> {
+  const l = await loja("kv", "readwrite");
+  if (!l) { memoria.kv.set(chave, valor); return; }
+  await pedido(l.put(valor, chave));
+}
+
+const dia = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
+export type TipoTempo = "leitura" | "escuta" | "video" | "fala";
+
+/** Soma tempo de contato com o idioma (leitura, escuta, vídeo, fala) no dia de hoje. */
+export async function somarTempo(tipo: TipoTempo, ms: number): Promise<void> {
+  if (ms < 1000) return;
+  const chave = `tempo:${dia()}`;
+  const atual = await lerKv<Record<TipoTempo, number>>(chave, { leitura: 0, escuta: 0, video: 0, fala: 0 });
+  // uma sessão esquecida aberta não conta mais que 30 minutos de uma vez
+  atual[tipo] = (atual[tipo] ?? 0) + Math.min(ms, 30 * 60000);
+  await gravarKv(chave, atual);
+}
+
+/** O tempo de contato somado por tipo, desde uma data (ou desde sempre). */
+export async function tempoTotal(desdeMs = 0): Promise<Record<TipoTempo, number>> {
+  const l = await loja("kv");
+  const total: Record<TipoTempo, number> = { leitura: 0, escuta: 0, video: 0, fala: 0 };
+  const desde = dia(desdeMs || 0);
+  const somar = (chave: string, v: Record<TipoTempo, number>) => {
+    if (!chave.startsWith("tempo:") || chave.slice(6) < desde) return;
+    for (const k of Object.keys(total) as TipoTempo[]) total[k] += v[k] ?? 0;
+  };
+  if (!l) { for (const [k, v] of memoria.kv) somar(k, v as Record<TipoTempo, number>); return total; }
+  const chaves = await pedido(l.getAllKeys()) as string[];
+  const valores = await pedido(l.getAll()) as Record<TipoTempo, number>[];
+  chaves.forEach((k, i) => somar(k, valores[i]));
+  return total;
+}
+
+/** Mede o tempo enquanto a tela está visível; chame o retorno para parar e somar. */
+export function cronometro(tipo: TipoTempo): () => void {
+  let inicio = document.visibilityState === "visible" ? Date.now() : 0;
+  let acumulado = 0;
+  const mudou = () => {
+    if (document.visibilityState === "visible") inicio = Date.now();
+    else if (inicio) { acumulado += Date.now() - inicio; inicio = 0; }
+  };
+  document.addEventListener("visibilitychange", mudou);
+  return () => {
+    document.removeEventListener("visibilitychange", mudou);
+    if (inicio) acumulado += Date.now() - inicio;
+    void somarTempo(tipo, acumulado);
+  };
+}

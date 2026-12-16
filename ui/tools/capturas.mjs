@@ -84,6 +84,83 @@ function medirContraste(opcoes = {}) {
   return resultados;
 }
 
+
+// as telas da área Inglês: o painel da prática, exercícios com resposta, a escrita com marcas,
+// a trilha, o leitor com áudio por frase e a aba Prática dos Relatórios
+async function telasIngles(pg, registrar) {
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const voltarAoPainel = async () => {
+    for (let i = 0; i < 4 && !(await pg.locator(".pagina.praticar").count()); i++) { await pg.click(".voltar-pagina"); await espera(500); }
+  };
+  await pg.click("[data-tela=ler]:visible");
+  await pg.click("#aba-ingles-praticar");
+  await pg.waitForSelector(".pagina.praticar");
+  await registrar("20-praticar");
+  await pg.click('button.ex:has-text("Contrastes para brasileiros")');
+  await pg.click(".lista-padroes button >> nth=0");
+  await espera(500);
+  await pg.click(".opcoes button >> nth=1");
+  await espera(400);
+  await registrar("21-contraste-resposta");
+  await voltarAoPainel();
+  await pg.click('button.ex:has-text("Ditado")');
+  await pg.click('button:has-text("Nível 1")');
+  await pg.waitForSelector("#ditado-campo");
+  await pg.fill("#ditado-campo", "I am very tird");
+  await pg.keyboard.press("Enter");
+  await pg.waitForSelector(".diff");
+  await registrar("22-ditado-resultado");
+  await voltarAoPainel();
+  await pg.click('button.ex:has-text("Escrever")');
+  await pg.fill("#escrita-texto", "I have 30 years and I live here since 5 years. She don't like it, actually.");
+  await espera(400);
+  await registrar("23-escrita");
+  await voltarAoPainel();
+  await pg.click('button.ex:has-text("Sons parecidos")');
+  await pg.click(".lista button >> nth=0");
+  await espera(600);
+  await pg.click(".duas button >> nth=0");
+  await registrar("24-sons-parecidos");
+  await voltarAoPainel();
+  await pg.click('button.ex:has-text("Situações")');
+  await pg.click(".lista button >> nth=0");
+  await espera(800);
+  await pg.click(".opcoes button >> nth=0");
+  await espera(800);
+  await registrar("25-situacao");
+  await voltarAoPainel();
+  await pg.click('button.ex:has-text("Banco de erros")');
+  await espera(500);
+  await registrar("26-banco-erros");
+  await voltarAoPainel();
+  await pg.click("#aba-ingles-trilha");
+  await pg.waitForSelector(".caps .cabeca");
+  await espera(500);
+  await registrar("27-trilha");
+  await pg.click("#aba-ingles-ler");
+  await pg.waitForSelector("button.texto");
+  await pg.click("button.texto");
+  await pg.waitForSelector(".corpo button");
+  await pg.click(".ajuste-leitura summary");
+  await pg.click(".corpo button.nova >> nth=0");
+  await espera(500);
+  await registrar("28-leitor-audio");
+  await pg.click("[data-tela=relatorios]:visible");
+  await pg.click("#aba-pratica");
+  await pg.waitForSelector("#t-retro");
+  await espera(1500);
+  await registrar("29-relatorios-pratica");
+  await pg.click("#aba-resumo");
+  await pg.click("[data-tela=baralhos]:visible");
+  await pg.waitForSelector("tbody .estudar");
+  await pg.locator("button.consultar").first().evaluate((b) => b.click());
+  await pg.waitForSelector(".consultar iframe, .consultar .nota", { timeout: 15000 });
+  console.log("consultar:", await pg.textContent(".consultar h1"), await pg.textContent(".consultar .sub"));
+  await pg.keyboard.press("Space");
+  await registrar("30-consultar");
+  await pg.keyboard.press("Escape");
+}
+
 for (const f of formatos) {
   for (const tema of ["dark", "light"]) {
     await pedir({ m: "backup_restaurar", nome: inicial });
@@ -189,6 +266,8 @@ for (const f of formatos) {
       await espera(280);
     }
     await foto("13-estudo-fim");
+    await pg.keyboard.press("Escape");
+    await telasIngles(pg, (nome) => foto(nome)).catch((e) => erros.push("telas do inglês: " + String(e).split("\n")[0]));
     if (erros.length) console.log(f.nome, tema, "erros na página:", erros);
     await ctx.close();
   }
@@ -297,6 +376,7 @@ if (!so || so === "a11y") {
     await pg.click("button:has-text('Ouvir as revisões')");
     await espera(800);
     await medir("escuta");
+    await telasIngles(pg, async (nome) => { await foto(nome, true); await medir(nome); });
 
     // estudo: frente, verso e o que o leitor de tela ouve depois de revelar e de responder
     await pg.click("[data-tela=inicio]:visible");

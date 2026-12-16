@@ -150,6 +150,16 @@ export function frenteHtml(r: Rascunho, som?: string): string {
   return comNegrito(r.frase.en, r.forma) + (som ? ` [sound:${som}]` : "");
 }
 
+/** A frente do cartão de ouvir: só o áudio. Sem arquivo gravado, a marca de voz do Anki
+ *  ([anki:tts]) faz o app e o Anki lerem a frase com a voz do sistema. */
+export function frenteAudioHtml(r: Rascunho, som?: string): string {
+  const fala = som ? `[sound:${som}]` : `[anki:tts lang=en_US]${escapar(r.frase.en)}[/anki:tts]`;
+  return `${fala}<div style="opacity:.7;font-size:.8em">Ouça. O que a frase diz?</div>`;
+}
+export function versoAudioHtml(r: Rascunho): string {
+  return `${comNegrito(r.frase.en, r.forma)}<br><br>${versoHtml(r)}`;
+}
+
 export function etiquetasDe(r: Rascunho): string[] {
   return ["ritfer-fabrica", r.frase.enId.startsWith("ia-") ? "fonte::ia" : `tatoeba::${r.frase.enId}`, `nivel-${r.nivel}`];
 }

@@ -15,7 +15,7 @@
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
   import Baralhos from "./telas/Baralhos.svelte";
-  import Ler from "./telas/Ler.svelte";
+  import Ingles from "./telas/Ingles.svelte";
   import Escuta from "./telas/Escuta.svelte";
   import Relatorios from "./telas/Relatorios.svelte";
   import Oclusao from "./lib/Oclusao.svelte";
@@ -23,6 +23,7 @@
   import Guia from "./lib/Guia.svelte";
   import BoasVindas from "./telas/BoasVindas.svelte";
   import { nucleo, type Estado } from "./lib/nucleo";
+  import { vigiarLembrete } from "./lib/habito";
 
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
   type Tela =
@@ -32,7 +33,7 @@
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number }
     | { nome: "dados" }
     | { nome: "ler" }
-    | { nome: "escuta" }
+    | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
     | { nome: "oclusao" }
     | { nome: "baralhos"; buscar?: boolean; consulta?: string };
@@ -52,7 +53,7 @@
 
   const AREAS: { id: Area; rotulo: string; curto: string; icone: NomeIcone }[] = [
     { id: "inicio", rotulo: "Hoje", curto: "Hoje", icone: "hoje" },
-    { id: "ler", rotulo: "Ler em inglês", curto: "Ler", icone: "ler" },
+    { id: "ler", rotulo: "Inglês", curto: "Inglês", icone: "ler" },
     { id: "baralhos", rotulo: "Baralhos", curto: "Baralhos", icone: "baralhos" },
     { id: "relatorios", rotulo: "Relatórios", curto: "Relatórios", icone: "relatorios" },
     { id: "dados", rotulo: "Ajustes", curto: "Ajustes", icone: "ajustes" },
@@ -98,6 +99,8 @@
     if (!visto && tela.nome === "inicio" && !(import.meta.env.DEV && location.hash === "#sem-guia")) {
       setTimeout(() => (guiaAberto = true), 900);
     }
+    // o lembrete do app no Windows (Ajustes, Hábito e metas): confere a cada minuto
+    if (e?.aberta) vigiarLembrete();
   });
 
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0) {
@@ -123,8 +126,15 @@
   }
   /** Ctrl+K ou "/" (fora de um campo de texto) abrem a busca, de qualquer tela com a barra. */
   function tecla(e: KeyboardEvent) {
-    if (!comNavegacao || tela.nome === "baralhos") return;
-    if (e.altKey || e.metaKey || document.querySelector("dialog[open]")) return;
+    if (!comNavegacao || document.querySelector("dialog[open]")) return;
+    // Alt+1..5 trocam de área; Alt+N abre o Novo cartão (de qualquer tela com a barra)
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      const n = Number(e.key);
+      if (n >= 1 && n <= AREAS.length) { e.preventDefault(); irPara(AREAS[n - 1].id); return; }
+      if (e.key.toLowerCase() === "n") { e.preventDefault(); novoAberto = true; return; }
+    }
+    if (tela.nome === "baralhos") return;
+    if (e.altKey || e.metaKey) return;
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
     if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.ctrlKey && e.key.toLowerCase() === "k")) {
       e.preventDefault();
@@ -201,7 +211,7 @@
       {/key}
     {:else if tela.nome === "estudo"}
       <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => irPara("inicio")}
-        onbaralhos={() => irPara("baralhos")} />
+        onbaralhos={() => irPara("baralhos")} onouvir={() => { irPara("escuta"); tela = { nome: "escuta", modo: "hoje" }; }} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
         <Baralhos onestudar={estudar} focarBusca={tela.buscar} consultaInicial={tela.consulta} onoclusao={() => irPara("oclusao")}
@@ -214,10 +224,10 @@
         <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} />
       {/key}
     {:else if tela.nome === "escuta"}
-      <Escuta onsair={() => irPara("inicio")} />
+      <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ler />
+        <Ingles />
       {/key}
     {:else if tela.nome === "dados"}
       {#key versao}
@@ -384,13 +394,14 @@
     .buscar { width: 38px; padding: 0; justify-content: center; }
   }
   @media (max-width: 1150px) {
+    .capsula button { padding: 0 12px 0 10px; gap: 6px; }
     .estudar-agora span { display: none; }
     .estudar-agora { width: 38px; padding: 0; justify-content: center; }
   }
   @media (max-width: 1023px) {
     .topo { grid-template-columns: auto auto 1fr; }
 
-    .capsula button { padding: 0 12px; }
+    .capsula button { padding: 0 10px; }
     .capsula button :global(.icone) { display: none; }
     .rotulo-acao { display: none; }
     .rotulo-curto { display: inline; }

@@ -179,6 +179,14 @@ async fn criar_colecao(estado: tauri::State<'_, Estado>) -> Result<String, Strin
     .map_err(|e| e.to_string())?
 }
 
+/// O lembrete do estudo: uma notificação do Windows com o título e o texto dados. A janela
+/// decide quando avisar (Ajustes, Hábito e metas); aqui só se mostra.
+#[tauri::command]
+fn avisar(app: tauri::AppHandle, titulo: String, corpo: String) -> Result<(), String> {
+    use tauri_plugin_notification::NotificationExt;
+    app.notification().builder().title(titulo).body(corpo).show().map_err(|e| e.to_string())
+}
+
 /// Abre a janela de arquivo, importa o .colpkg escolhido e abre a coleção.
 #[tauri::command]
 async fn importar_colecao(app: tauri::AppHandle, estado: tauri::State<'_, Estado>) -> Result<String, String> {
@@ -282,6 +290,7 @@ fn arquivo_tela_anki(app: &tauri::AppHandle, caminho: &str) -> Response<Vec<u8>>
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_notification::init())
         .setup(|app| {
             let colecao = caminho_da_colecao(app);
             let dados = app
@@ -350,7 +359,7 @@ fn main() {
                 });
             });
         })
-        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq])
+        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq, avisar])
         .run(tauri::generate_context!())
         .expect("falha ao iniciar o Ritfer");
 }

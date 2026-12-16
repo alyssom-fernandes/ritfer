@@ -163,10 +163,11 @@ impl Nucleo {
         Ok(json!({ "note_id": r.note_id, "deck_id": deck_id }))
     }
 
-    /// `{"m": "fila_escuta", "modo"?: "vencidos"|"revisados", "limite"?}`: cartões para a
+    /// `{"m": "fila_escuta", "modo"?: "vencidos"|"revisados"|"hoje"|"busca", "busca"?, "limite"?}`: cartões para a
     /// escuta mãos-livres, já renderizados (`{cartoes: [{id, frente, verso}]}`). "vencidos" são
     /// as revisões e o aprendizado de hoje; "revisados", cartões já estudados ao acaso (para
-    /// ouvir quando não há nada vencido). Nada aqui responde cartão: a escuta não é revisão.
+    /// ouvir quando não há nada vencido); "hoje", os respondidos hoje; "busca", os de uma busca
+    /// do Anki (o Consultar). Nada aqui responde cartão: a escuta não é revisão.
     pub(crate) fn fila_escuta(&self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
         let limite = p["limite"].as_u64().unwrap_or(60).min(300) as i64;
@@ -174,6 +175,23 @@ impl Nucleo {
         let hoje: SchedTimingTodayResponse = pt.chamar(SCHED, "sched_timing_today", &Empty {})?;
         let linhas = if modo == "revisados" {
             pt.consultar("select id from cards where queue = 2 order by random() limit ?", json!([limite]))?
+        } else if modo == "hoje" {
+            // os cartões respondidos hoje (do corte do dia do Anki até agora), na ordem da sessão
+            let inicio_ms = (hoje.next_day_at - 86_400) * 1000;
+            pt.consultar(
+                "select cid from revlog where id >= ?1 group by cid order by min(id) limit ?2",
+                json!([inicio_ms, limite]),
+            )?
+        } else if modo == "busca" {
+            // "Consultar": os cartões de uma busca do Anki (por exemplo um baralho), para rever
+            // sem responder; a ordem é a da busca
+            let busca = p["busca"].as_str().unwrap_or("").trim();
+            let r: anki_proto::search::SearchResponse = pt.chamar(
+                SEARCH,
+                "search_cards",
+                &anki_proto::search::SearchRequest { search: busca.into(), order: None },
+            )?;
+            r.ids.into_iter().take(limite as usize).map(|id| vec![json!(id)]).collect()
         } else {
             pt.consultar(
                 "select id from cards where (queue in (2, 3) and due <= ?1) or (queue = 1 and due <= ?2)
@@ -189,7 +207,7 @@ impl Nucleo {
                 "render_existing_card",
                 &RenderExistingCardRequest { card_id: id, browser: false, partial_render: false },
             )?;
-            cartoes.push(json!({ "id": id, "frente": juntar(&r.question_nodes), "verso": juntar(&r.answer_nodes) }));
+            cartoes.push(json!({ "id": id, "frente": juntar(&r.question_nodes), "verso": juntar(&r.answer_nodes), "css": r.css }));
         }
         Ok(json!({ "cartoes": cartoes }))
     }

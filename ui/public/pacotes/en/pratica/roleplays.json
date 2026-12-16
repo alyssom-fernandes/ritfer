@@ -1,0 +1,101 @@
+{
+  "licenca": "CC0 1.0 (roteiros próprios do Ritfer)",
+  "roleplays": [
+    {
+      "id": "rp-cafe", "titulo": "Pedir um café e corrigir o pedido", "objetivo": "viagem", "nivel": "A1", "voz": "am_adam",
+      "papel": "Você está num café em Nova York e quer um café com leite e algo para comer.",
+      "inicio": "a",
+      "nos": {
+        "a": { "en": "Hi there! What can I get you?", "pt": "Oi! O que vai ser?",
+          "opcoes": [
+            { "en": "Can I have a coffee with milk, please?", "vai": "b" },
+            { "en": "I want a coffee with milk.", "vai": "b", "quase": "Can I have a coffee with milk, please?", "motivo": "\"I want\" sem \"please\" soa seco num pedido. Can I have... please? é o jeito comum." },
+            { "en": "Give me a coffee with milk.", "vai": "b", "quase": "Could I get a coffee with milk?", "motivo": "\"Give me\" soa como ordem." }
+          ] },
+        "b": { "en": "Sure. What size?", "pt": "Claro. Que tamanho?",
+          "opcoes": [
+            { "en": "Medium, please.", "vai": "c" },
+            { "en": "A medium one, please.", "vai": "c" },
+            { "en": "Middle, please.", "vai": "c", "quase": "Medium, please.", "motivo": "Tamanho é small, medium, large. Middle é \"meio\", posição." }
+          ] },
+        "c": { "en": "Anything to eat?", "pt": "Algo para comer?",
+          "livre": { "pede": "Peça um croissant (escreva a frase).", "aceita": ["croissant"], "modelo": "Yes, can I also have a croissant?", "vai": "d" } },
+        "d": { "en": "Here you go: one medium latte and a croissant.", "pt": "Aqui está: um café com leite médio e um croissant.",
+          "opcoes": [
+            { "en": "Sorry, I asked for regular milk, not oat milk.", "vai": "e" },
+            { "en": "Sorry, I asked regular milk, not oat milk.", "vai": "e", "quase": "Sorry, I asked for regular milk, not oat milk.", "motivo": "Pedir algo é ask for (asked for)." }
+          ] },
+        "e": { "en": "Oh, my mistake! I'll make you a new one right away.", "pt": "Ah, erro meu! Já faço outro para você.", "fim": true }
+      }
+    },
+    {
+      "id": "rp-hotel", "titulo": "Reclamar do quarto do hotel", "objetivo": "viagem", "nivel": "A2", "voz": "af_sarah",
+      "papel": "Você acabou de entrar no quarto do hotel e o ar-condicionado não funciona. Você liga para a recepção.",
+      "inicio": "a",
+      "nos": {
+        "a": { "en": "Front desk, how can I help you?", "pt": "Recepção, como posso ajudar?",
+          "opcoes": [
+            { "en": "Hi, this is room 512. The air conditioning isn't working.", "vai": "b" },
+            { "en": "Hi, here is the room 512. The air conditioning doesn't work.", "vai": "b", "quase": "Hi, this is room 512. The air conditioning isn't working.", "motivo": "Ao telefone, para se identificar: this is... (não here is). E para algo quebrado agora: isn't working." }
+          ] },
+        "b": { "en": "I'm sorry about that. Have you checked the remote control?", "pt": "Sinto muito. Você já olhou o controle remoto?",
+          "opcoes": [
+            { "en": "Yes, I've tried it, but nothing happens.", "vai": "c" },
+            { "en": "Yes, I tried, but nothing happens.", "vai": "c" },
+            { "en": "Yes, I have tried yesterday.", "vai": "c", "quase": "Yes, I tried it a few minutes ago.", "motivo": "Com um momento passado (yesterday, ago), use o passado simples, não o present perfect." }
+          ] },
+        "c": { "en": "I can send someone up in about twenty minutes, or I can move you to another room.", "pt": "Posso mandar alguém em uns vinte minutos, ou posso trocar você de quarto.",
+          "livre": { "pede": "Diga que prefere trocar de quarto.", "aceita": ["another room", "change room", "move", "different room", "switch"], "modelo": "I'd prefer to move to another room, please.", "vai": "d" } },
+        "d": { "en": "No problem. Room 604 is ready. I'll send someone with a new key.", "pt": "Sem problema. O quarto 604 está pronto. Vou mandar alguém com a chave nova.",
+          "opcoes": [
+            { "en": "Thank you, I really appreciate it.", "vai": "e" },
+            { "en": "Thank you, I appreciate very much.", "vai": "e", "quase": "Thank you, I really appreciate it.", "motivo": "Appreciate pede objeto: appreciate it." }
+          ] },
+        "e": { "en": "You're welcome. Enjoy your stay.", "pt": "De nada. Boa estadia.", "fim": true }
+      }
+    },
+    {
+      "id": "rp-atraso", "titulo": "Avisar que uma entrega vai atrasar", "objetivo": "trabalho", "nivel": "B1", "voz": "bm_george",
+      "papel": "Você é responsável por um relatório que vence amanhã, mas vai precisar de mais dois dias. Você fala com o seu gerente.",
+      "inicio": "a",
+      "nos": {
+        "a": { "en": "Hey, how's the report going? We still need it tomorrow.", "pt": "E aí, como está o relatório? Ainda precisamos dele amanhã.",
+          "opcoes": [
+            { "en": "Actually, I wanted to talk to you about that. I'm going to need two more days.", "vai": "b" },
+            { "en": "Actually, I need to talk with you about it. I will need more two days.", "vai": "b", "quase": "I'm going to need two more days.", "motivo": "Em inglês o número vem antes de more: two more days (não more two days)." },
+            { "en": "Currently, I need two more days.", "vai": "b", "quase": "Actually, I need two more days.", "motivo": "Currently = atualmente. Para \"na verdade\", actually." }
+          ] },
+        "b": { "en": "Two more days? What happened?", "pt": "Mais dois dias? O que aconteceu?",
+          "livre": { "pede": "Explique que os dados de vendas chegaram atrasados.", "aceita": ["data", "late", "sales", "numbers", "arrived", "delay"], "modelo": "The sales data arrived late, so I couldn't finish the analysis.", "vai": "c" } },
+        "c": { "en": "I see. Can you send me a first version tomorrow anyway?", "pt": "Entendi. Você consegue me mandar uma primeira versão amanhã mesmo assim?",
+          "opcoes": [
+            { "en": "Yes, I can send you a draft with the main points by noon.", "vai": "d" },
+            { "en": "Yes, I can send to you a draft until noon.", "vai": "d", "quase": "Yes, I can send you a draft by noon.", "motivo": "Send someone something, sem to antes da pessoa. E prazo é by noon (até o meio-dia, no máximo); until é \"até\" de duração." }
+          ] },
+        "d": { "en": "Okay, that works. Just keep me posted.", "pt": "Certo, assim funciona. Só me mantenha informado.", "fim": true }
+      }
+    },
+    {
+      "id": "rp-entrevista", "titulo": "Responder numa entrevista", "objetivo": "entrevista", "nivel": "B1", "voz": "af_heart",
+      "papel": "Você está numa entrevista de emprego em inglês para uma vaga na sua área.",
+      "inicio": "a",
+      "nos": {
+        "a": { "en": "So, tell me about your current job.", "pt": "Então, me fale do seu emprego atual.",
+          "opcoes": [
+            { "en": "I've been working as an analyst for three years. I'm responsible for the monthly reports.", "vai": "b" },
+            { "en": "I work as analyst since three years. I'm responsible about the monthly reports.", "vai": "b", "quase": "I've been working as an analyst for three years. I'm responsible for the monthly reports.", "motivo": "Do passado até agora com duração: I've been working ... for three years. Profissão leva artigo (an analyst). E é responsible for." }
+          ] },
+        "b": { "en": "What do you like most about it?", "pt": "Do que você mais gosta nele?",
+          "livre": { "pede": "Diga que gosta de resolver problemas com a equipe.", "aceita": ["solve", "solving", "problem", "team"], "modelo": "I like solving problems with my team.", "vai": "c" } },
+        "c": { "en": "And why are you looking for a new position?", "pt": "E por que você está procurando outra vaga?",
+          "opcoes": [
+            { "en": "I'm looking for new challenges and a chance to grow.", "vai": "d" },
+            { "en": "I'm looking for new challenges and to grow up.", "vai": "d", "quase": "I'm looking for new challenges and a chance to grow.", "motivo": "Grow up é \"crescer\" de idade, virar adulto. Crescer na carreira é grow." }
+          ] },
+        "d": { "en": "Great. Do you have any questions for us?", "pt": "Ótimo. Você tem alguma pergunta para nós?",
+          "livre": { "pede": "Pergunte como é o time.", "aceita": ["team", "like", "how", "people"], "modelo": "What is the team like?", "vai": "e" } },
+        "e": { "en": "Good question. It's a small team of six people. Thanks for your time today.", "pt": "Boa pergunta. É um time pequeno, de seis pessoas. Obrigada pelo seu tempo hoje.", "fim": true }
+      }
+    }
+  ]
+}

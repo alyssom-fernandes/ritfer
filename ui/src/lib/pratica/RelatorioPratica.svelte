@@ -1,0 +1,150 @@
+<!--
+  Relatórios, aba Prática: o progresso que se entende. Horas de leitura, escuta, vídeo e fala;
+  palavras conhecidas (com a exportação em CSV); domínio por habilidade nas últimas 4 semanas,
+  com o acerto em itens nunca vistos (a transferência); os erros que mais voltam; o
+  experimento do cartão de ouvir; e a retrospectiva do ano. Tudo calculado neste aparelho.
+  Copyright (C) 2026 Alyssom Fernandes
+  Licença: GNU AGPL-3.0-or-later
+-->
+<script lang="ts">
+  import { onMount } from "svelte";
+  import Dica from "../Dica.svelte";
+  import Retrospectiva from "./Retrospectiva.svelte";
+  import { errosPendentes, eventos, tempoTotal, type ErroPadrao, type TipoTempo } from "./armazem";
+  import { dominioPorHabilidade } from "./dominio";
+  import { conhecimento, type Conhecimento } from "../idioma/conhecidas";
+  import { nucleo } from "../nucleo";
+
+  let tempo7 = $state<Record<TipoTempo, number> | null>(null);
+  let tempoTudo = $state<Record<TipoTempo, number> | null>(null);
+  let dominio = $state<Awaited<ReturnType<typeof dominioPorHabilidade>>>([]);
+  let erros = $state<ErroPadrao[]>([]);
+  let transf = $state<{ ok: number; total: number }>({ ok: 0, total: 0 });
+  let k = $state<Conhecimento | null>(null);
+  let exp = $state<{ grupo: string; cartoes: number; vistos: number; errados: number }[] | null>(null);
+
+  onMount(async () => {
+    const semana = Date.now() - 7 * 86400000;
+    [tempo7, tempoTudo, dominio, erros] = await Promise.all([tempoTotal(semana), tempoTotal(0), dominioPorHabilidade(), errosPendentes()]);
+    const t = await eventos({ tipo: "transferencia" });
+    transf = { ok: t.filter((e) => e.ok).length, total: t.length };
+    k = await conhecimento().catch(() => null);
+    // o experimento do cartão de ouvir: os cartões de texto de cada grupo, sorteados na fábrica
+    try {
+      const grupos = [["exp::ouvir-sim", "Com cartão de ouvir"], ["exp::ouvir-nao", "Sem cartão de ouvir"]];
+      const linhas = [];
+      for (const [tag, nome] of grupos) {
+        const base = `tag:${tag} -tag:ouvir-primeiro`;
+        const [c, v, e] = await Promise.all([nucleo.buscar(base, 1), nucleo.buscar(`${base} rated:30`, 1), nucleo.buscar(`${base} rated:30:1`, 1)]);
+        linhas.push({ grupo: nome, cartoes: c.total, vistos: v.total, errados: e.total });
+      }
+      exp = linhas.some((l) => l.cartoes) ? linhas : null;
+    } catch { exp = null; }
+  });
+
+  const NOMES: Record<TipoTempo, string> = { leitura: "Leitura", escuta: "Escuta", video: "Vídeo", fala: "Fala" };
+  function horas(ms: number): string {
+    const min = Math.round(ms / 60000);
+    if (min < 60) return `${min} min`;
+    return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`;
+  }
+  const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
+  const conhecidas = $derived.by(() => {
+    if (!k) return null;
+    const c = k.contagem();
+    return { total: c.aprendida + c.sei + c.vista + c.suposta, aprendida: c.aprendida, sei: c.sei, suposta: c.suposta, estudando: c.estudando };
+  });
+  function exportar() {
+    if (!k) return;
+    const NOME_ESTADO: Record<string, string> = { aprendida: "aprendida num cartão", estudando: "em estudo", sei: "marcada como sabida", vista: "aparece nos cartões", suposta: "indicada pelo teste" };
+    const linhas = [["palavra", "estado", "cartoes"]];
+    for (const [l, e] of [...k.estados.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+      if (e === "nova") continue;
+      linhas.push([l, NOME_ESTADO[e] ?? e, String(k.alvos.get(l) ?? 0)]);
+    }
+    const csv = "﻿" + linhas.map((r) => r.map((x) => (/[",;\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x)).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `ritfer-palavras-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+</script>
+
+<div class="grade">
+  <section class="bloco" aria-labelledby="t-horas">
+    <h2 id="t-horas" class="com-dica">Tempo com o inglês <Dica rotulo="Como o tempo é contado" texto="Leitura conta com um texto aberto no leitor; escuta, com áudio tocando na prática; vídeo, com o vídeo tocando; fala, com o gravador ligado. Só neste aparelho, e só com a janela à vista." /></h2>
+    {#if tempoTudo}
+      <table class="tabela">
+        <thead><tr><th scope="col">Tipo</th><th scope="col" class="n">7 dias</th><th scope="col" class="n">Desde o começo</th></tr></thead>
+        <tbody>
+          {#each Object.keys(NOMES) as t (t)}
+            <tr><th scope="row">{NOMES[t as TipoTempo]}</th><td class="n">{horas(tempo7?.[t as TipoTempo] ?? 0)}</td><td class="n">{horas(tempoTudo[t as TipoTempo])}</td></tr>
+          {/each}
+        </tbody>
+      </table>
+    {/if}
+  </section>
+
+  <section class="bloco" aria-labelledby="t-vocab">
+    <h2 id="t-vocab" class="com-dica">Palavras conhecidas <Dica rotulo="Como se conta" texto="Lemas (go, went e gone contam como go) aprendidos em cartões, marcados como sabidos no leitor, que aparecem nos seus cartões ou que o teste de vocabulário indicou. As do teste são uma estimativa; as outras, marcas suas." /></h2>
+    {#if conhecidas}
+      <p class="grande"><strong>{conhecidas.total.toLocaleString("pt-BR")}</strong></p>
+      <p>{conhecidas.aprendida.toLocaleString("pt-BR")} aprendidas em cartões, {conhecidas.sei.toLocaleString("pt-BR")} marcadas como sabidas, {conhecidas.suposta.toLocaleString("pt-BR")} indicadas pelo teste; {conhecidas.estudando.toLocaleString("pt-BR")} em estudo.</p>
+      <button class="botao" onclick={exportar}>Exportar a lista (CSV)</button>
+    {/if}
+  </section>
+
+  <section class="bloco" aria-labelledby="t-dom">
+    <h2 id="t-dom" class="com-dica">Acerto por habilidade <Dica rotulo="O que é a coluna de itens novos" texto="Nas últimas 4 semanas. Itens novos são frases, sons ou textos que você ainda não tinha visto naquele exercício: o acerto neles mostra se o que você treinou passou para o novo, e não só a memória dos itens." /></h2>
+    <table class="tabela">
+      <thead><tr><th scope="col">Habilidade</th><th scope="col" class="n">Acerto</th><th scope="col" class="n">Em itens novos</th></tr></thead>
+      <tbody>
+        {#each dominio as d (d.id)}
+          <tr><th scope="row">{d.nome}</th><td class="n">{pct(d.acertos, d.total)} <small>({d.total})</small></td><td class="n">{pct(d.novoAcertos, d.novoTotal)} <small>({d.novoTotal})</small></td></tr>
+        {/each}
+      </tbody>
+    </table>
+    <p>Entre parênteses, quantas tentativas. Com menos de 20, ainda é cedo para concluir.</p>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-transf">
+    <h2 id="t-transf" class="com-dica">Palavras em frases novas <Dica rotulo="De onde vem" texto="No estudo, depois da resposta, F mostra a palavra do cartão numa frase que você nunca viu. Aqui, quantas vezes você disse que entendeu." /></h2>
+    <p class="grande"><strong>{pct(transf.ok, transf.total)}</strong></p>
+    <p>{transf.total ? `${transf.ok} de ${transf.total} frases novas entendidas.` : "Ainda nenhuma. No estudo, depois de mostrar a resposta, aperte F."}</p>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-erros">
+    <h2 id="t-erros">Erros que mais voltam</h2>
+    {#if erros.length}
+      <ol class="erros">{#each erros.slice(0, 5) as e (e.padrao)}<li>{e.rotulo} <small>({e.vezes} {e.vezes === 1 ? "vez" : "vezes"})</small></li>{/each}</ol>
+      <p>Em Inglês, Praticar, Banco de erros, cada um tem um exercício de reparo.</p>
+    {:else}<p>Nenhum erro esperando reparo.</p>{/if}
+  </section>
+
+  {#if exp}
+    <section class="bloco" aria-labelledby="t-exp">
+      <h2 id="t-exp" class="com-dica">Experimento: cartão de ouvir <Dica rotulo="Como funciona o experimento" texto="Na fábrica, com o sorteio ligado, metade das palavras ganha também o cartão de ouvir. Aqui se comparam os cartões de texto dos dois grupos: dos vistos nos últimos 30 dias, quantos levaram um De novo. Poucos cartões não dão conclusão." /></h2>
+      <table class="tabela">
+        <thead><tr><th scope="col">Grupo</th><th scope="col" class="n">Cartões</th><th scope="col" class="n">De novo (30 dias)</th></tr></thead>
+        <tbody>{#each exp as l (l.grupo)}<tr><th scope="row">{l.grupo}</th><td class="n">{l.cartoes}</td><td class="n">{pct(l.errados, l.vistos)} <small>({l.vistos} vistos)</small></td></tr>{/each}</tbody>
+      </table>
+    </section>
+  {/if}
+
+  <Retrospectiva />
+</div>
+
+<style>
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--e4); align-items: start; }
+  .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tabela th, .tabela td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--linha); }
+  .tabela thead th { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
+  .tabela .n { text-align: right; }
+  .tabela small { color: var(--grafite); }
+  .grande { color: var(--tinta) !important; font-size: var(--t0) !important; margin: 0; }
+  .grande strong { font-size: var(--t4); font-stretch: var(--largura-titulo); }
+  .bloco > .botao { justify-self: start; }
+  .erros { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+  .erros small { color: var(--grafite); }
+</style>

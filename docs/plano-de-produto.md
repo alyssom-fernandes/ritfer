@@ -237,3 +237,5 @@ Rodada 9 (apps de curso de massa: Duolingo, Babbel, Busuu, Pimsleur, Falou, Spea
 - **Fase 2:** tocar as palavras que ouviu, produção em escada (blocos → digitar → falar), recall graduado em áudio, histórias e "rádio" com perguntas, toque no verbo.
 - **Fase 3:** dublagem de clipe, diálogo desmontado e falado linha a linha, nivelamento por habilidade e progresso compreensível (horas, vocabulário, cobertura).
 - **Fase 4:** trilha aberta por capacidades e módulos por objetivo, roleplay roteirizado offline, exercícios de sistema (transformar, corrigir, escolher a forma natural), produção oral sem modelo, lição a partir do material da pessoa, plano por data e retrospectiva do ano.
+
+**Feito em 15/12/2026:** as quatro fases das duas rodadas, na área Inglês (abas Ler, Praticar e Trilha), no estudo, na escuta, na fábrica, no Hoje, nos Relatórios (aba Prática) e em Ajustes. O que ficou onde está em `docs/implementacao-rodadas-8-9.md`; o funcionamento e o que falta verificar, em `docs/idioma.md`.

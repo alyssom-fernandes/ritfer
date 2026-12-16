@@ -10,6 +10,7 @@
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import GraficosAnki from "../lib/GraficosAnki.svelte";
+  import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
   import { nucleo, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
@@ -17,15 +18,17 @@
   let { ondados, onbuscar }: { ondados?: () => void; onbuscar?: (consulta: string) => void } = $props();
   // a aba escolhida fica guardada neste aparelho
   const CHAVE_ABA = "ritfer-relatorios-aba";
-  let aba = $state<"resumo" | "anki">(localStorage.getItem(CHAVE_ABA) === "anki" ? "anki" : "resumo");
-  function escolherAba(a: "resumo" | "anki") {
+  type Aba = "resumo" | "pratica" | "anki";
+  const ABAS: Aba[] = ["resumo", "pratica", "anki"];
+  let aba = $state<Aba>(ABAS.includes(localStorage.getItem(CHAVE_ABA) as Aba) ? (localStorage.getItem(CHAVE_ABA) as Aba) : "resumo");
+  function escolherAba(a: Aba) {
     aba = a;
     localStorage.setItem(CHAVE_ABA, a);
   }
   function teclaAba(e: KeyboardEvent) {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
-    escolherAba(aba === "resumo" ? "anki" : "resumo");
+    escolherAba(ABAS[(ABAS.indexOf(aba) + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length]);
     document.getElementById(`aba-${aba}`)?.focus();
   }
   let r = $state<Relatorios | null>(null);
@@ -137,11 +140,14 @@
     <h1 tabindex="-1" class="com-dica">Relatórios <Dica rotulo="De onde vêm os números" texto="Do seu histórico de revisões. No Resumo, cada número diz em quantas revisões se baseia; com menos de {AMOSTRA}, ele aparece em cinza, com borda tracejada, porque ainda é cedo para concluir. Os Gráficos do Anki são as estatísticas do próprio Anki, com o mesmo núcleo e os mesmos números do Anki do computador." /></h1>
     <div class="abas" role="tablist" aria-label="O que mostrar">
       <button id="aba-resumo" role="tab" aria-selected={aba === "resumo"} aria-controls="painel-relatorios" tabindex={aba === "resumo" ? 0 : -1} onclick={() => escolherAba("resumo")} onkeydown={teclaAba}>Resumo</button>
+      <button id="aba-pratica" role="tab" aria-selected={aba === "pratica"} aria-controls="painel-relatorios" tabindex={aba === "pratica" ? 0 : -1} onclick={() => escolherAba("pratica")} onkeydown={teclaAba}>Prática</button>
       <button id="aba-anki" role="tab" aria-selected={aba === "anki"} aria-controls="painel-relatorios" tabindex={aba === "anki" ? 0 : -1} onclick={() => escolherAba("anki")} onkeydown={teclaAba}>Gráficos do Anki</button>
     </div>
   </header>
   <div id="painel-relatorios" role="tabpanel" aria-labelledby="aba-{aba}">
-  {#if aba === "anki"}
+  {#if aba === "pratica"}
+    <RelatorioPratica />
+  {:else if aba === "anki"}
     <section class="bloco graficos" aria-labelledby="t-anki">
       <h2 id="t-anki" class="com-dica">Gráficos do Anki <Dica rotulo="Sobre os Gráficos do Anki" texto="As estatísticas do Anki do computador: previsão, calendário, revisões, intervalos, estabilidade, dificuldade, retenção real, horas e botões. No topo, escolha o baralho atual, a coleção inteira ou uma busca. Passe o mouse (ou toque) numa barra para ver o número; clique nela para ver os cartões dela na busca." /></h2>
       <GraficosAnki {onbuscar} />
@@ -253,7 +259,7 @@
       <section class="bloco" aria-labelledby="t-prod">
         <h2 id="t-prod">Reconhece × produz</h2>
         <p><span class="grande inline">{num.format(contagem?.aprendida ?? 0)}</span> palavras que você reconhece (cartões maduros) e <span class="grande inline">{num.format(producao.maduros)}</span> de {num.format(producao.verbos)} verbos que você já produz (cartões de produção maduros).</p>
-        <p class="acao">Cada verbo que você reconhece pode virar um cartão de produção (Ler em inglês, Treinar verbos).</p>
+        <p class="acao">Cada verbo que você reconhece pode virar um cartão de produção (Inglês, aba Ler, Verbos).</p>
       </section>
     {/if}
 

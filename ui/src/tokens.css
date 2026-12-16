@@ -305,3 +305,6 @@ kbd {
 main p { max-width: 64ch; }
 /* um título ou rótulo com o "?" da dica ao lado */
 .com-dica { display: flex; align-items: center; gap: 6px; }
+
+/* a tecla dentro de um botão principal fica na cor do texto do botão (o cinza some no acento) */
+.botao.principal kbd { color: inherit; border-color: currentColor; }

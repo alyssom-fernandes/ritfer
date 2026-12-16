@@ -1,5 +1,5 @@
 <!--
-  Ritfer: a chave da Groq para gerar frases na fábrica (opcional). Fica neste aparelho.
+  Ritfer: a chave da Groq para a fábrica e as ferramentas de IA da prática (opcional). Fica neste aparelho.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
@@ -21,11 +21,12 @@
 </script>
 
 <section class="bloco" aria-labelledby="t-ia">
-  <h2 id="t-ia">Frases por IA (opcional)</h2>
+  <h2 id="t-ia">IA (opcional)</h2>
   <p class="linha-estado">
-    Quando o acervo não tem frase com a palavra, a fábrica de cartões pode pedir frases simples a uma IA. O Ritfer usa a
-    Groq ({MODELO}), que tem uso grátis com limite diário; crie a sua chave em console.groq.com. Vai para a Groq só a palavra
-    pedida, nunca a sua coleção, e as frases passam por conferência antes de aparecer.
+    Com uma chave, a fábrica de cartões pede frases simples quando o acervo não tem a palavra, e a prática de inglês ganha
+    as ferramentas de IA: explicar um erro ou uma frase, corrigir um texto seu, conversar e montar diálogos. O Ritfer usa a
+    Groq ({MODELO}), que tem uso grátis com limite diário; crie a sua chave em console.groq.com. Vai para a Groq só o que
+    você pede em cada ferramenta (a palavra, a frase ou o texto que você escreveu), nunca a sua coleção.
   </p>
   {#if tem}
     <p class="nota">Chave guardada neste aparelho.</p>

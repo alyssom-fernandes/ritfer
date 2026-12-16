@@ -1,0 +1,181 @@
+{
+  "licenca": "CC0 1.0 (conteúdo próprio do Ritfer)",
+  "padroes": [
+    {
+      "id": "pp-past",
+      "titulo": "Present perfect × passado simples",
+      "regra": "Com um momento terminado no passado (yesterday, last year, in 2019, two days ago, when I was a kid), o inglês usa o passado simples. Sem momento definido, quando o que importa é a experiência ou o resultado até agora (ever, never, already, yet, so far, this week), usa o present perfect (have/has + particípio).",
+      "contraste": ["I lived in Recife for two years. (não moro mais lá)", "I have lived in Recife for two years. (ainda moro)"],
+      "itens": [
+        { "f": "I ___ to London last year.", "o": ["went", "have gone"], "c": 0, "e": "\"Last year\" é um momento terminado: passado simples." },
+        { "f": "Have you ever ___ sushi?", "o": ["eaten", "ate"], "c": 0, "e": "\"Ever\" pergunta pela experiência de vida: present perfect, com o particípio (eaten)." },
+        { "f": "She ___ her keys. She can't open the door.", "o": ["has lost", "lost"], "c": 0, "e": "O resultado vale agora (ela não consegue abrir a porta): present perfect." },
+        { "f": "We ___ that movie two weeks ago.", "o": ["saw", "have seen"], "c": 0, "e": "\"Ago\" marca um momento terminado: passado simples." },
+        { "f": "I ___ my homework yet.", "o": ["haven't finished", "didn't finish"], "c": 0, "e": "\"Yet\" (ainda não, até agora) pede present perfect." },
+        { "f": "When ___ you arrive?", "o": ["did", "have"], "c": 0, "e": "\"When\" pergunta por um momento: passado simples (did you arrive)." },
+        { "f": "He ___ three cups of coffee today, and it's only ten o'clock.", "o": ["has had", "had"], "c": 0, "e": "\"Today\" ainda não acabou: present perfect." },
+        { "f": "My grandfather ___ in a factory when he was young.", "o": ["worked", "has worked"], "c": 0, "e": "\"When he was young\" é um tempo terminado: passado simples." },
+        { "f": "They ___ here since 2015.", "o": ["have lived", "live"], "c": 0, "e": "Do passado até agora, com since: present perfect, não presente simples (\"moram aqui desde\" não vira \"live here since\")." }
+      ]
+    },
+    {
+      "id": "for-since",
+      "titulo": "for, since e ago",
+      "regra": "For + duração (for two years, for a week). Since + ponto de partida (since 2020, since Monday, since I was ten). Ago fica depois da duração e marca quando algo aconteceu, com passado simples (two years ago). \"Desde\" quase sempre é since; \"há dois anos\" pode ser for (duração até agora) ou ago (quando aconteceu).",
+      "contraste": ["I have worked here for five years.", "I started working here five years ago."],
+      "itens": [
+        { "f": "I have known her ___ 2010.", "o": ["since", "for"], "c": 0, "e": "2010 é um ponto de partida: since." },
+        { "f": "We have been friends ___ ten years.", "o": ["for", "since"], "c": 0, "e": "Ten years é uma duração: for." },
+        { "f": "She moved to Brazil three years ___.", "o": ["ago", "for"], "c": 0, "e": "Quando aconteceu, contando para trás a partir de hoje: ago, depois da duração." },
+        { "f": "He has been sick ___ Monday.", "o": ["since", "for"], "c": 0, "e": "Monday é o ponto de partida: since." },
+        { "f": "I waited ___ two hours, but nobody came.", "o": ["for", "since"], "c": 0, "e": "Duração: for." },
+        { "f": "They haven't called ___ last Christmas.", "o": ["since", "for"], "c": 0, "e": "Last Christmas é um ponto de partida: since." },
+        { "f": "I met my wife twenty years ___.", "o": ["ago", "since"], "c": 0, "e": "Quando aconteceu: ago, com passado simples." },
+        { "f": "I have studied English ___ I was a teenager.", "o": ["since", "for"], "c": 0, "e": "\"I was a teenager\" marca o início: since." }
+      ]
+    },
+    {
+      "id": "regencia",
+      "titulo": "Verbo + preposição",
+      "regra": "Muitos verbos e adjetivos pedem uma preposição que não bate com a do português: depend on (não of), married to (não with), good at (não in), interested in, listen to, wait for, ask for, arrive at/in (e arrive home, sem preposição), think about, explain something to someone.",
+      "contraste": ["It depends on the weather.", "She is married to a doctor."],
+      "itens": [
+        { "f": "It depends ___ the price.", "o": ["on", "of"], "c": 0, "e": "Depend on, nunca depend of." },
+        { "f": "My sister is married ___ an engineer.", "o": ["to", "with"], "c": 0, "e": "Married to (casada com)." },
+        { "f": "He is very good ___ math.", "o": ["at", "in"], "c": 0, "e": "Good at (bom em uma atividade ou matéria)." },
+        { "f": "I'm interested ___ photography.", "o": ["in", "on"], "c": 0, "e": "Interested in." },
+        { "f": "I like to listen ___ music when I cook.", "o": ["to", "—"], "c": 0, "e": "Listen pede to quando tem objeto: listen to music." },
+        { "f": "We arrived ___ the airport at six.", "o": ["at", "in"], "c": 0, "e": "Arrive at para um lugar específico (aeroporto, estação); arrive in para cidade ou país." },
+        { "f": "I arrived ___ home very late.", "o": ["—", "at"], "c": 0, "e": "Arrive home, sem preposição (home funciona como advérbio)." },
+        { "f": "Can you explain this ___ me?", "o": ["to", "—"], "c": 0, "e": "Explain something to someone; \"explain me\" está errado." },
+        { "f": "I'm waiting ___ the bus.", "o": ["for", "—"], "c": 0, "e": "Wait for (esperar alguém ou algo)." },
+        { "f": "She asked ___ a glass of water.", "o": ["for", "—"], "c": 0, "e": "Ask for (pedir algo)." }
+      ]
+    },
+    {
+      "id": "artigos",
+      "titulo": "Artigos: the, a/an e nenhum",
+      "regra": "Para falar de algo em geral, o inglês não usa the: Life is short, People are friendly, I like coffee. The fica para o que é específico (the coffee you made). Profissões levam a/an: She is a teacher.",
+      "contraste": ["Coffee is expensive. (café em geral)", "The coffee in this café is expensive. (este café)"],
+      "itens": [
+        { "f": "___ life is too short to worry about small things.", "o": ["—", "The"], "c": 0, "e": "A vida em geral: sem artigo." },
+        { "f": "My brother is ___ nurse.", "o": ["a", "—"], "c": 0, "e": "Profissão depois de be leva a/an." },
+        { "f": "I don't like ___ horror movies.", "o": ["—", "the"], "c": 0, "e": "Filmes de terror em geral: sem artigo." },
+        { "f": "Can you close ___ window, please?", "o": ["the", "—"], "c": 0, "e": "Uma janela específica, que os dois sabem qual é: the." },
+        { "f": "___ people in my city are very friendly.", "o": ["The", "—"], "c": 0, "e": "As pessoas de uma cidade específica: the people in my city. Em geral seria só \"People are...\"." },
+        { "f": "She wants to be ___ engineer.", "o": ["an", "a"], "c": 0, "e": "An antes de som de vogal: an engineer." },
+        { "f": "___ water is important for your health.", "o": ["—", "The"], "c": 0, "e": "Água em geral: sem artigo." },
+        { "f": "We had ___ great time at the party.", "o": ["a", "—"], "c": 0, "e": "Expressão fixa: have a great time." }
+      ]
+    },
+    {
+      "id": "incontaveis",
+      "titulo": "Incontáveis: advice, information, news",
+      "regra": "Algumas palavras são incontáveis em inglês, mesmo sendo contáveis em português: advice, information, news, furniture, luggage, homework, equipment, feedback. Não têm plural nem a/an; com elas, use much, a lot of, some, ou a piece of.",
+      "contraste": ["She gave me some good advice.", "She gave me a good piece of advice."],
+      "itens": [
+        { "f": "Can you give me some ___?", "o": ["advice", "advices"], "c": 0, "e": "Advice é incontável: sem plural." },
+        { "f": "I need more ___ about the course.", "o": ["information", "informations"], "c": 0, "e": "Information é incontável." },
+        { "f": "The news ___ very good today.", "o": ["is", "are"], "c": 0, "e": "News é incontável e singular: the news is." },
+        { "f": "We bought new ___ for the living room.", "o": ["furniture", "furnitures"], "c": 0, "e": "Furniture é incontável." },
+        { "f": "How ___ luggage do you have?", "o": ["much", "many"], "c": 0, "e": "Incontável pede much." },
+        { "f": "I have a lot of ___ tonight.", "o": ["homework", "homeworks"], "c": 0, "e": "Homework é incontável." },
+        { "f": "Thanks for the ___. It really helped.", "o": ["feedback", "feedbacks"], "c": 0, "e": "Feedback é incontável." },
+        { "f": "He gave me ___ useful tip.", "o": ["a", "—"], "c": 0, "e": "Tip é contável: a useful tip. Se fosse advice, seria \"some useful advice\"." }
+      ]
+    },
+    {
+      "id": "auxiliares",
+      "titulo": "do, does e did em perguntas e negativas",
+      "regra": "No presente e no passado simples, perguntas e negativas pedem um auxiliar: do/does no presente, did no passado. O verbo principal volta à forma básica: Does she work? (não Does she works?), I didn't see (não I didn't saw).",
+      "contraste": ["Where do you work?", "Where did you work before?"],
+      "itens": [
+        { "f": "Where ___ you live?", "o": ["do", "—"], "c": 0, "e": "Pergunta no presente simples: do you live." },
+        { "f": "___ she speak Spanish?", "o": ["Does", "Is"], "c": 0, "e": "Speak é verbo de ação: Does she speak." },
+        { "f": "I ___ know the answer.", "o": ["don't", "not"], "c": 0, "e": "Negativa no presente simples: don't know." },
+        { "f": "Did you ___ the email?", "o": ["see", "saw"], "c": 0, "e": "Depois de did, o verbo fica na forma básica: see." },
+        { "f": "He ___ like coffee.", "o": ["doesn't", "don't"], "c": 0, "e": "He, she, it: doesn't." },
+        { "f": "What time ___ the store open?", "o": ["does", "is"], "c": 0, "e": "Open é verbo de ação: does the store open." },
+        { "f": "We ___ go out last night.", "o": ["didn't", "don't"], "c": 0, "e": "Passado: didn't go." },
+        { "f": "Why ___ you call me yesterday?", "o": ["didn't", "not"], "c": 0, "e": "Pergunta negativa no passado: Why didn't you call?" }
+      ]
+    },
+    {
+      "id": "terceira",
+      "titulo": "Terceira pessoa: he works",
+      "regra": "No presente simples, he, she e it levam -s no verbo: she works, he goes, it costs. Na negativa e na pergunta, o -s passa para o auxiliar: she doesn't work, does he go?",
+      "contraste": ["My father works from home.", "My father doesn't work on Sundays."],
+      "itens": [
+        { "f": "My mother ___ in a hospital.", "o": ["works", "work"], "c": 0, "e": "My mother = she: works." },
+        { "f": "It ___ a lot of money.", "o": ["costs", "cost"], "c": 0, "e": "It: costs." },
+        { "f": "He ___ to the gym three times a week.", "o": ["goes", "go"], "c": 0, "e": "He: goes (go + es)." },
+        { "f": "The bus ___ at 7:15.", "o": ["leaves", "leave"], "c": 0, "e": "The bus = it: leaves." },
+        { "f": "She ___ have a car.", "o": ["doesn't", "don't"], "c": 0, "e": "Negativa com she: doesn't have." },
+        { "f": "Everybody ___ him.", "o": ["likes", "like"], "c": 0, "e": "Everybody é singular em inglês: likes." },
+        { "f": "My brother ___ TV every night.", "o": ["watches", "watch"], "c": 0, "e": "He: watches (watch + es)." },
+        { "f": "___ your sister live near here?", "o": ["Does", "Do"], "c": 0, "e": "Pergunta com she: does." }
+      ]
+    },
+    {
+      "id": "there-is",
+      "titulo": "\"Tem\" = there is / there are",
+      "regra": "Para dizer que algo existe em um lugar (\"tem um mercado aqui perto\"), o inglês usa there is (singular) ou there are (plural), e não have. Have é posse: I have a car.",
+      "contraste": ["There is a pharmacy near my house.", "I have a pharmacy near my house. (errado: parece que você é dono)"],
+      "itens": [
+        { "f": "___ a good restaurant on this street.", "o": ["There is", "Have"], "c": 0, "e": "Existência num lugar: there is." },
+        { "f": "___ many people at the beach today.", "o": ["There are", "Have"], "c": 0, "e": "Plural: there are." },
+        { "f": "___ any milk in the fridge?", "o": ["Is there", "Has"], "c": 0, "e": "Pergunta de existência: is there." },
+        { "f": "___ no buses after midnight.", "o": ["There are", "Have"], "c": 0, "e": "Existência (ou não) de algo: there are no buses." },
+        { "f": "I ___ two brothers.", "o": ["have", "there are"], "c": 0, "e": "Aqui é posse/relação: I have two brothers." },
+        { "f": "___ a problem with my computer.", "o": ["There is", "Have"], "c": 0, "e": "Existência: there is a problem." },
+        { "f": "___ a lot of traffic this morning.", "o": ["There was", "Had"], "c": 0, "e": "No passado: there was." }
+      ]
+    },
+    {
+      "id": "sujeito",
+      "titulo": "O sujeito it",
+      "regra": "Em inglês a frase precisa de sujeito, mesmo quando o português não usa: It's raining (\"está chovendo\"), It's late, It's important to rest, It takes an hour. Não dá para começar por \"Is raining\".",
+      "contraste": ["It's cold today.", "Is cold today. (errado)"],
+      "itens": [
+        { "f": "___ raining again.", "o": ["It's", "Is"], "c": 0, "e": "Clima precisa do sujeito it: It's raining." },
+        { "f": "___ important to drink water.", "o": ["It's", "Is"], "c": 0, "e": "It's important to..." },
+        { "f": "___ takes about an hour to get there.", "o": ["It", "—"], "c": 0, "e": "It takes (leva, demora) com sujeito it." },
+        { "f": "What time is ___?", "o": ["it", "—"], "c": 0, "e": "What time is it?" },
+        { "f": "___ was a beautiful day.", "o": ["It", "—"], "c": 0, "e": "It was a beautiful day." },
+        { "f": "___ difficult to find a parking space here.", "o": ["It's", "Is"], "c": 0, "e": "It's difficult to..." },
+        { "f": "Don't worry, ___ not your fault.", "o": ["it's", "is"], "c": 0, "e": "It's not your fault." }
+      ]
+    },
+    {
+      "id": "be-have",
+      "titulo": "Idade e sensações com be",
+      "regra": "Idade e várias sensações usam be, não have: I am 30 (years old), I'm hungry, I'm thirsty, I'm cold, I'm afraid, You're right. \"Eu tenho 30 anos\" não é \"I have 30 years\".",
+      "contraste": ["I'm 30 years old.", "I have 30 years. (errado)"],
+      "itens": [
+        { "f": "My son ___ five years old.", "o": ["is", "has"], "c": 0, "e": "Idade: be (is five years old)." },
+        { "f": "I'm going to eat something. I ___ hungry.", "o": ["am", "have"], "c": 0, "e": "Fome: be hungry." },
+        { "f": "Can you close the door? I ___ cold.", "o": ["am", "have"], "c": 0, "e": "Frio: be cold." },
+        { "f": "She ___ afraid of dogs.", "o": ["is", "has"], "c": 0, "e": "Medo: be afraid of." },
+        { "f": "You ___ right. I was wrong.", "o": ["are", "have"], "c": 0, "e": "Ter razão: be right." },
+        { "f": "How old ___ you?", "o": ["are", "do you have"], "c": 0, "e": "How old are you? (quantos anos você tem?)" },
+        { "f": "We ___ thirsty after the run.", "o": ["were", "had"], "c": 0, "e": "Sede: be thirsty (no passado, were)." }
+      ]
+    },
+    {
+      "id": "falsos-cognatos",
+      "titulo": "Falsos cognatos",
+      "regra": "Palavras parecidas com o português, com outro sentido: actually (na verdade, não \"atualmente\" = currently), pretend (fingir, não \"pretender\" = intend), push (empurrar), college (faculdade), parents (pais, não parentes = relatives), eventually (no fim, não \"eventualmente\" = occasionally), assist (ajudar), attend (frequentar, comparecer).",
+      "contraste": ["Actually, I don't like it. (Na verdade...)", "Currently, I work from home. (Atualmente...)"],
+      "itens": [
+        { "f": "___, I work from home. (Atualmente)", "o": ["Currently", "Actually"], "c": 0, "e": "Atualmente = currently. Actually = na verdade." },
+        { "f": "I ___ to travel next year. (pretendo)", "o": ["intend", "pretend"], "c": 0, "e": "Pretender = intend / plan. Pretend = fingir." },
+        { "f": "My ___ live in Bahia. (meus pais)", "o": ["parents", "relatives"], "c": 0, "e": "Parents = pai e mãe. Relatives = parentes." },
+        { "f": "___ the door to open it. (Empurre)", "o": ["Push", "Pull"], "c": 0, "e": "Push = empurrar; pull = puxar." },
+        { "f": "She studied economics in ___. (na faculdade)", "o": ["college", "high school"], "c": 0, "e": "College = faculdade (nos EUA). Colégio é high school/school." },
+        { "f": "I go to the gym ___. (eventualmente, de vez em quando)", "o": ["occasionally", "eventually"], "c": 0, "e": "Eventualmente (às vezes) = occasionally. Eventually = no fim, por fim." },
+        { "f": "I couldn't ___ the meeting. (comparecer)", "o": ["attend", "assist"], "c": 0, "e": "Attend = comparecer, frequentar. Assist = ajudar." },
+        { "f": "That's a very ___ decision. (sensata)", "o": ["sensible", "sensitive"], "c": 0, "e": "Sensato = sensible. Sensível = sensitive." }
+      ]
+    }
+  ]
+}

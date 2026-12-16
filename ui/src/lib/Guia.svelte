@@ -19,8 +19,8 @@
   const PASSOS: { alvo: string; titulo: string; texto: string }[] = [
     { alvo: ".comecar, [data-guia='estudar-agora']", titulo: "Comece por aqui",
       texto: `O Ritfer separa o que vale revisar hoje. Você vê a pergunta, tenta lembrar, mostra a resposta e diz como foi: ${comoResponder}. É isso que marca a próxima revisão.` },
-    { alvo: "[data-tela='ler']", titulo: "Ler em inglês",
-      texto: "Textos curtos, do mais fácil para você. Toque numa palavra que não conhece: ela vira cartão com uma frase de exemplo." },
+    { alvo: "[data-tela='ler']", titulo: "Inglês",
+      texto: "Ler textos do mais fácil para você (toque numa palavra e ela vira cartão), praticar ouvir, gramática e fala fora do baralho, e uma trilha de capacidades." },
     { alvo: "[data-acao='novo']", titulo: "Novo cartão",
       texto: "Uma pergunta na frente, a resposta no verso. Dá para criar de qualquer tela; em Baralhos ficam todos os seus cartões e a busca." },
     { alvo: "[data-tela='dados']", titulo: "Ajustes",

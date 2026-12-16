@@ -14,7 +14,12 @@
   import Icone from "../lib/Icone.svelte";
   import Dica from "../lib/Dica.svelte";
   import { CONHECIDOS, cobertura, conhecimento, lema, marcar, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
-  import { dicionario, textos, tokens, type Texto, type Verbete } from "../lib/idioma/pacote";
+  import { dicionario, formas, frequencia, textos, tokens, type Texto, type Verbete } from "../lib/idioma/pacote";
+  import TocadorFrases from "../lib/pratica/TocadorFrases.svelte";
+  import ExplicarIa from "../lib/pratica/ExplicarIa.svelte";
+  import { dividir, etiquetaDoTema, frasesDoTexto, type FraseTexto } from "../lib/pratica/leitura";
+  import { guardarCandidato, cronometro } from "../lib/pratica/armazem";
+  import { ouvir as ouvirPratica, parar as pararAudio } from "../lib/pratica/audio";
 
   type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[] } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" };
   let vista = $state<Vista>({ nome: "biblioteca" });
@@ -65,27 +70,72 @@
   const COMUNS = new Set("a an the i you he she it we they me him her us them my your his its our their this that these those is are was were be been am do does did have has had will would can could shall should may might must to of in on at by for with from up down out over into about as and or but so if not no yes there here then than when where what who which how why all some any one two very too also just only even lot lots much many more most get got go went come came see saw say said make made take took know think want like look".split(" "));
 
   // ---------------------------------------------------------------- leitor
-  let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null } | null>(null);
+  let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; formas: string[]; frase: number | null } | null>(null);
   let separadas = $state<string[]>([]);
+  let guardadas = $state(new Set<string>());
   let mostrarTraducao = $state(false);
-  async function tocarPalavra(w: string) {
+  /** as frases do texto aberto, com o áudio gravado de cada uma quando existe */
+  let frasesLeitor = $state<FraseTexto[]>([]);
+  let fraseAtual = $state(-1);
+  const paragrafosLeitor = $derived.by(() => {
+    const ps: { f: FraseTexto; n: number }[][] = [];
+    frasesLeitor.forEach((f, n) => (ps[f.p] ??= []).push({ f, n }));
+    return ps.filter(Boolean);
+  });
+  // lema -> formas (o formas.json vai de forma para lema; aqui ao contrário, para mostrar a conjugação)
+  let formasDoLema: Map<string, string[]> | null = null;
+  async function formasDe(l: string): Promise<string[]> {
+    if (!formasDoLema) {
+      formasDoLema = new Map();
+      for (const [forma, base] of Object.entries(await formas())) {
+        const lista = formasDoLema.get(base) ?? [];
+        lista.push(forma);
+        formasDoLema.set(base, lista);
+      }
+    }
+    // só as formas que aparecem na lista de frequência: tira as raras ou erradas do dicionário (goed)
+    const freq = await frequencia();
+    const lista = (formasDoLema.get(l) ?? []).filter((x) => x !== l && freq.has(x));
+    return [l, ...lista.sort((a, b) => a.length - b.length)].slice(0, 6);
+  }
+  async function tocarPalavra(w: string, frase: number | null = null) {
     const l = lema(w);
     const d = await dicionario();
-    escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null };
+    escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase };
   }
-  function ouvir(texto: string) {
-    if (!("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(texto);
-    u.lang = "en-US";
-    speechSynthesis.speak(u);
+  function ouvir(texto: string) { void ouvirPratica(null, texto); }
+  async function guardarEscolhida() {
+    if (!escolhida || vista.nome !== "leitor") return;
+    const fr = escolhida.frase !== null ? frasesLeitor[escolhida.frase]?.t ?? "" : "";
+    await guardarCandidato({ lema: escolhida.lema, forma: escolhida.w, frase: fr, fonte: `Texto: ${vista.texto.titulo}` });
+    guardadas = new Set([...guardadas, escolhida.lema]);
   }
+  // preferências de leitura deste aparelho
+  interface PrefLeitura { tamanho: number; entrelinha: number; marcar: boolean; serifa: boolean; largura: number }
+  const CHAVE_LEITURA = "ritfer:leitura";
+  let prefLeitura = $state<PrefLeitura>((() => {
+    const padrao: PrefLeitura = { tamanho: 1, entrelinha: 1.85, marcar: true, serifa: false, largura: 64 };
+    try { return { ...padrao, ...JSON.parse(localStorage.getItem(CHAVE_LEITURA) ?? "{}") }; } catch { return padrao; }
+  })());
+  function mudarLeitura(m: Partial<PrefLeitura>) {
+    prefLeitura = { ...prefLeitura, ...m };
+    try { localStorage.setItem(CHAVE_LEITURA, JSON.stringify(prefLeitura)); } catch { /* vale só agora */ }
+  }
+  // o tempo de leitura conta enquanto o leitor está aberto e a janela está à vista
+  $effect(() => {
+    if (vista.nome !== "leitor") return;
+    const parar = cronometro("leitura");
+    return () => { parar(); pararAudio(); };
+  });
   async function jaSei(l: string, sim: boolean) {
     k = await marcar([{ t: sim ? "ja_sei" : "nao_sei", lema: l }]);
     separadas = separadas.filter((x) => x !== l);
     escolhida = null;
   }
+  /** o tema do texto de onde vieram as palavras separadas: os cartões ganham a etiqueta tema:: */
+  let temaDasSeparadas = $state<string | null>(null);
   function separar(l: string) {
+    if (vista.nome === "leitor" && vista.texto.tema) temaDasSeparadas = vista.texto.tema;
     separadas = separadas.includes(l) ? separadas.filter((x) => x !== l) : [...separadas, l];
   }
   const ROTULO: Record<EstadoPalavra, string> = {
@@ -99,13 +149,17 @@
   let colado = $state("");
   function lerColado() {
     if (!colado.trim()) return;
-    vista = { nome: "leitor", texto: {
+    abrir({
       id: "colado", fonte: "Texto colado", licenca: "", creditos: [], url: null, titulo: "Texto colado", nivel: "?",
       nivel_estimado: "?", tema: null, situacao: null, texto_en: colado.trim(), texto_pt: null, palavras_chave: [], audio_mp3: null,
       num_palavras: colado.trim().split(/\s+/).length,
-    } };
+    });
   }
-  function abrir(t: Texto) { vista = { nome: "leitor", texto: t }; escolhida = null; mostrarTraducao = false; scrollTo(0, 0); }
+  function abrir(t: Texto) {
+    vista = { nome: "leitor", texto: t }; escolhida = null; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
+    frasesLeitor = dividir(t.texto_en).map((f) => ({ ...f, url: null }));
+    if (t.fonte === "Ritfer") void frasesDoTexto(t).then((fs) => { if (vista.nome === "leitor" && vista.texto.id === t.id) frasesLeitor = fs; });
+  }
 </script>
 
 <div class="pagina ler">
@@ -247,16 +301,42 @@
         {#if t.audio_mp3}
           <audio controls preload="none" src={t.audio_mp3}><track kind="captions" /></audio>
         {/if}
-        <div class="corpo" lang="en">
-          {#each paragrafos(t.texto_en) as p, i (i)}
+        {#if frasesLeitor.length}
+          <div class="tocador-leitor"><TocadorFrases frases={frasesLeitor} bind:atual={fraseAtual} mostrarTexto={false} /></div>
+        {/if}
+        <details class="ajuste-leitura">
+          <summary>Ajustar a leitura</summary>
+          <div class="ajustes-linha">
+            <span>Letra</span>
+            <button class="botao pequeno" onclick={() => mudarLeitura({ tamanho: Math.max(0.85, +(prefLeitura.tamanho - 0.1).toFixed(2)) })} aria-label="Letra menor">A−</button>
+            <button class="botao pequeno" onclick={() => mudarLeitura({ tamanho: Math.min(1.6, +(prefLeitura.tamanho + 0.1).toFixed(2)) })} aria-label="Letra maior">A+</button>
+            <span>Linhas</span>
+            <select value={prefLeitura.entrelinha} onchange={(e) => mudarLeitura({ entrelinha: Number((e.target as HTMLSelectElement).value) })} aria-label="Espaço entre as linhas">
+              <option value={1.6}>juntas</option><option value={1.85}>normais</option><option value={2.2}>espaçadas</option>
+            </select>
+            <span>Largura</span>
+            <select value={prefLeitura.largura} onchange={(e) => mudarLeitura({ largura: Number((e.target as HTMLSelectElement).value) })} aria-label="Largura da coluna de texto">
+              <option value={52}>estreita</option><option value={64}>normal</option><option value={80}>larga</option>
+            </select>
+            <label><input type="checkbox" checked={prefLeitura.marcar} onchange={(e) => mudarLeitura({ marcar: (e.target as HTMLInputElement).checked })} /> Sublinhar as novas</label>
+            <label><input type="checkbox" checked={prefLeitura.serifa} onchange={(e) => mudarLeitura({ serifa: (e.target as HTMLInputElement).checked })} /> Letra com serifa</label>
+          </div>
+        </details>
+        <div class="corpo" class:sem-marcas={!prefLeitura.marcar} class:serifa={prefLeitura.serifa} lang="en"
+          style="font-size: {1.22 * prefLeitura.tamanho}rem; line-height: {prefLeitura.entrelinha}; max-width: {prefLeitura.largura}ch">
+          {#each paragrafosLeitor as par, i (i)}
             <p>
-              {#each tokens(p) as tk, j (j)}
-                {#if tk.palavra && k}
-                  {@const e = k.estado(tk.t)}
-                  {@const l = lema(tk.t)}
-                  <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando" && !COMUNS.has(tk.t.toLowerCase())} class:separada={separadas.includes(l)}
-                    class:atual={escolhida?.lema === l} onclick={() => tocarPalavra(tk.t)} aria-label="{tk.t}: {ROTULO[e]}">{tk.t}</button>
-                {:else}{tk.t}{/if}
+              {#each par as { f, n } (n)}
+                <span class="frase-l" class:agora={fraseAtual === n}>
+                  {#each tokens(f.t) as tk, j (j)}
+                    {#if tk.palavra && k}
+                      {@const e = k.estado(tk.t)}
+                      {@const l = lema(tk.t)}
+                      <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando" && !COMUNS.has(tk.t.toLowerCase())} class:separada={separadas.includes(l)}
+                        class:atual={escolhida?.lema === l} onclick={() => tocarPalavra(tk.t, n)} aria-label="{tk.t}: {ROTULO[e]}">{tk.t}</button>
+                    {:else}{tk.t}{/if}
+                  {/each}
+                </span>{" "}
               {/each}
             </p>
           {/each}
@@ -311,6 +391,17 @@
             {:else}
               <p>Esta palavra não está no dicionário do app.</p>
             {/if}
+            {#if escolhida.formas.length > 1}
+              <p class="formas"><span>Formas:</span> <span lang="en">{escolhida.formas.join(", ")}</span></p>
+            {/if}
+            {#if escolhida.frase !== null && frasesLeitor[escolhida.frase]}
+              {@const fr = frasesLeitor[escolhida.frase]}
+              <div class="acoes-painel">
+                <button class="botao pequeno" onclick={() => { fraseAtual = escolhida!.frase!; void ouvirPratica(fr.url, fr.t); }}>Ouvir a frase</button>
+                <button class="botao pequeno" onclick={guardarEscolhida} disabled={guardadas.has(escolhida.lema)}>{guardadas.has(escolhida.lema) ? "Guardada ✓" : "Guardar para depois"}</button>
+              </div>
+              {#key fr.t + escolhida.w}<ExplicarIa frase={fr.t} certa="" tentativa="" pedido={`Explique em português o sentido desta frase e o papel da palavra "${escolhida.w}" nela.`} />{/key}
+            {/if}
             <div class="acoes-painel">
               <button class="botao principal" class:marcada={separadas.includes(escolhida.lema)} onclick={() => separar(escolhida!.lema)}>
                 {separadas.includes(escolhida.lema) ? "Na lista de cartões ✓" : "Adicionar aos cartões"}
@@ -344,7 +435,7 @@
     </div>
 
   {:else if vista.nome === "fabrica" && k}
-    <Fabrica alvos={vista.alvos} conhecimento={k}
+    <Fabrica alvos={vista.alvos} conhecimento={k} etiquetasExtras={temaDasSeparadas ? [etiquetaDoTema(temaDasSeparadas)] : []}
       onfim={async (k2) => { k = k2; separadas = []; vista = { nome: "biblioteca" }; }}
       onvoltar={() => (vista = { nome: "biblioteca" })} />
 
@@ -429,6 +520,17 @@
   .palavra.separada { background: var(--marca); color: var(--marca-tinta); text-decoration: none; }
   .palavra.atual { outline: 2px solid var(--foco); outline-offset: 1px; }
   .palavra:hover { background: var(--superficie-2); }
+  .tocador-leitor { max-width: 64ch; margin-bottom: var(--e3); }
+  .ajuste-leitura { margin-bottom: var(--e3); max-width: 64ch; }
+  .ajuste-leitura summary { cursor: pointer; color: var(--grafite); font-weight: 600; font-size: var(--t-1); }
+  .ajustes-linha { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e3); align-items: center; margin-top: var(--e2); color: var(--grafite); }
+  .ajustes-linha label { display: inline-flex; gap: 6px; align-items: center; }
+  .corpo.sem-marcas .palavra.nova { text-decoration: none; }
+  .corpo.serifa { font-family: Georgia, "Times New Roman", serif; }
+  .frase-l { border-radius: 4px; transition: background var(--d-rapida); }
+  .frase-l.agora { background: var(--marca-suave); box-shadow: 0 0 0 3px var(--marca-suave); }
+  .formas { margin: 0; font-size: var(--t-1); }
+  .formas span:first-child { color: var(--grafite); }
   .traducao { color: var(--grafite); max-width: 64ch; margin-top: var(--e3); border-left: 3px solid var(--linha); padding-left: var(--e3); }
   .creditos { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e5); max-width: 60ch; }
   .creditos a { color: var(--ritmo); }

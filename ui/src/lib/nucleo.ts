@@ -237,8 +237,8 @@ export const nucleo = {
   notasEstudo: (busca = "") => pedir<NotasEstudo>({ m: "notas_estudo", busca }),
   notaCriar: (baralho: string, frente: string, verso: string, etiquetas: string[] = [], tipo: "basico" | "digitar" = "basico") =>
     pedir<{ note_id: number; deck_id: number }>({ m: "nota_criar", baralho, frente, verso, etiquetas, tipo }),
-  filaEscuta: (modo: "vencidos" | "revisados", limite = 60) =>
-    pedir<{ cartoes: { id: number; frente: string; verso: string }[] }>({ m: "fila_escuta", modo, limite }),
+  filaEscuta: (modo: "vencidos" | "revisados" | "hoje" | "busca", limite = 60, busca = "") =>
+    pedir<{ cartoes: { id: number; frente: string; verso: string; css?: string }[] }>({ m: "fila_escuta", modo, limite, busca }),
   bandeira: (card_ids: number[], bandeira: number) => pedir({ m: "bandeira", card_ids, bandeira }),
   adiarBloco: (dia: number, quantos: number, para: number) =>
     pedir<{ ok: boolean; movidos: number; para_dia?: number }>({ m: "adiar_bloco", dia, quantos, para }),

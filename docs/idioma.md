@@ -117,9 +117,83 @@ A fila do estudo passou a trazer `note_id` e `lapsos` de cada cartão.
   - as máscaras antigas, em pixels (Anki 23.10), são convertidas pelo tamanho natural da imagem, medido antes de desenhar (`imagensAMedir` e `medirImagens` em `ui/src/lib/cartao.ts`).
 - **Testado** (`ui/tools/testar-oclusao.mjs`): uma nota com retângulo, elipse e polígono virou 3 cartões. Cada máscara aparece na frente do seu cartão, e as outras aparecem amarelas.
 
+## Prática, trilha e hábito (rodadas 8 e 9, 15/12/2026)
+
+O que a pesquisa das rodadas 8 e 9 pediu (`docs/pesquisa-rodada-8.md`, `docs/pesquisa-rodada-9.md`), item a item em `docs/implementacao-rodadas-8-9.md`.
+
+- **Área Inglês** (era "Ler em inglês"), com três abas: Ler, Praticar e Trilha (`ui/src/telas/Ingles.svelte`). A aba escolhida fica no aparelho. A prática e a trilha carregam sob demanda.
+- **Dados da prática** (`ui/src/lib/pratica/armazem.ts`): um IndexedDB por aparelho (`ritfer-pratica`). Guarda:
+  - os eventos de cada exercício (tipo, item, acerto, se o item era novo);
+  - o banco de erros por ponto de gramática;
+  - as palavras guardadas, com a frase de onde vieram;
+  - as gravações (a primeira e as duas últimas por frase);
+  - o tempo de leitura, escuta, vídeo e fala.
+
+  Nada disso entra no FSRS nem na coleção.
+- **Exercícios** (`ui/src/lib/pratica/`):
+  - Ouvir: ditado em 4 níveis, com a diferença palavra a palavra e o erro classificado como de escuta ou de grafia (`comparar.ts`); tocar as palavras na ordem; fala conectada; sons parecidos (pares mínimos em 6 vozes, com 4 tentativas de teste num par nunca treinado); rádio.
+  - Gramática e escrita: contrastes para brasileiros, com a regra e o "Explicar com IA" depois da tentativa; transformar, corrigir e escolher a forma natural; escada de produção (escolher, montar, digitar); escrita livre com 32 regras dos erros típicos de brasileiros (`regras.ts`), aplicar ou ignorar.
+  - Falar: diálogos desmontados (ouvir, montar, fazer um papel); situações com caminhos; responder, descrever uma foto e recontar. Shadowing em 0,7×, 0,85× e 1×, com gravação.
+  - Ler: histórias com perguntas geradas do texto (lacuna, ordem das frases, qual frase está no texto); lição do material da pessoa (texto, .txt, .srt, .vtt, EPUB, lido no aparelho por `material.ts`); vídeo com legenda (`Legendas.svelte`).
+  - Progresso: palavras guardadas, banco de erros com reparo (3 acertos seguidos tiram o ponto da fila), nivelamento por habilidade, revisão por tema e conversa com a IA.
+- **Trilha** (`Trilha.svelte`): 15 capacidades. Um passo só conta como dominado com 80% de acerto nas últimas tentativas (`dominio.ts`).
+- **No leitor:**
+  - áudio frase a frase nos textos próprios, com a frase destacada e a velocidade sem mudar o tom;
+  - leitura ajustável (letra, linhas, largura, sublinhado, serifa);
+  - as formas da palavra (go, went, gone);
+  - "Guardar para depois";
+  - "Explicar a frase com IA";
+  - o tempo de leitura.
+
+  Os cartões criados de um texto levam a etiqueta `tema::`.
+- **No estudo:**
+  - F mostra a palavra do cartão numa frase nova do Tatoeba, com "Entendi" e "Não entendi"; é a transferência, fora do FSRS;
+  - ? mostra os atalhos;
+  - o fim da sessão diz em quantos dos últimos 7 dias houve estudo e leva à escuta dos cartões de hoje.
+- **Consultar** (`ui/src/lib/Consultar.svelte`): rever os cartões de um baralho sem responder, em Baralhos. Usa o modo `busca` da fila de escuta no núcleo, que não responde cartão.
+- **Escuta:**
+  - modo "Revisados hoje" (modo `hoje` no núcleo);
+  - ordem português → pausa → inglês;
+  - recall graduado: cada cartão volta depois de 2 e de 6 outros.
+- **Fábrica:** cartão de ouvir (a frente é só o áudio: o arquivo gravado ou `[anki:tts]`). Pode ser "não criar", "criar também" ou "sortear por palavra". O sorteio é o experimento local, com as etiquetas `exp::ouvir-sim` e `exp::ouvir-nao`, comparado na aba Prática dos Relatórios.
+- **Hoje e Ajustes** (`ui/src/lib/habito.ts`):
+  - meta mínima do dia, dias na semana e no mês;
+  - aviso quando a semana teve mais cartões novos começados do que antigos revistos (30 novos ou mais);
+  - plano por data (novos por dia até a data, terminando antes para revisar);
+  - lembrete do app no Windows (notificação pelo `tauri-plugin-notification`, com o app aberto);
+  - atalhos Alt+1 a Alt+5 (áreas) e Alt+N (novo cartão).
+- **Relatórios, aba Prática** (`RelatorioPratica.svelte`):
+  - tempo com o inglês;
+  - palavras conhecidas, com exportação em CSV;
+  - acerto por habilidade e em itens novos;
+  - frases novas entendidas;
+  - erros que mais voltam;
+  - o experimento;
+  - a retrospectiva do ano.
+- **Áudio** gerado no Windows com o Kokoro-82M (`conteudo/ferramentas/vozes.py`; licenças em `ui/public/pacotes/en/pratica/LEIA-ME.md`). Instalado em `.ferramentas/kokoro`: Python 3.14 com kokoro-onnx, onnxruntime 1.32.0 e soundfile. O modelo `kokoro-v1.0.onnx` tem 325.532.387 bytes e as vozes `voices-v1.0.bin`, 28.214.398. A geração levou cerca de 1 s de processamento por segundo de áudio. Contagem dos arquivos, medida no fim:
+  - 1.414 arquivos curtos (pares, diálogos, situações, fala conectada, perguntas, ditado), em 1.153 s;
+  - 4.320 arquivos, um por frase dos 300 textos próprios (A1, A2 e B1), em duas execuções: a primeira parou no texto 150 por falta de memória do Windows (o arquivo de paginação, com o cargo compilando ao mesmo tempo); a segunda retomou e gerou 2.240 arquivos em 4.387 s;
+  - no total, 5.734 arquivos e 53 MB (medido com `du`).
+
+- **Verificado em 15 e 16/12/2026:**
+  - svelte-check: 0 erros e 0 avisos em 168 arquivos;
+  - `cargo test -p ritfer-core`: 6 de 6;
+  - oráculo `oraculo/nucleo_teste.py`: 50 de 50;
+  - contraste medido nas telas novas (`ui/tools/capturas.mjs`, a11y): 0 falhas, menor razão 4,81:1 no claro e 5,68:1 no escuro;
+  - varredura de erros (`ui/tools/varrer-erros.mjs`), que abre cada um dos 20 exercícios, a trilha, o Consultar, a aba Prática, o hábito em Ajustes e a escuta de hoje: nenhum erro no navegador, no app Windows (pelo WebView2) e no PWA com uma cópia importada da demo;
+  - no app: o mp3 da prática toca, os 300 textos têm áudio, e o comando `avisar` retorna sem erro;
+  - vídeo com legenda: um mp3 e um .srt montados à mão; tocar a fala, abrir a palavra, guardá-la com a frase e marcar "Entendi" funcionaram;
+  - lição: um EPUB montado à mão, com 2 capítulos, foi lido na ordem;
+  - o Hoje continua sem rolagem em 1366×768, 1366×688, 1366×638 e 1280×640 (`ui/tools/medir-hoje.mjs`);
+  - o pacote JS de abertura tem 363 KB; a prática vem à parte, num arquivo de 141 KB.
+
 ## Não verificado
 
-- **A chamada à Groq de verdade**: depende da chave do usuário, que só ele digita.
+- **A chamada à Groq de verdade**: depende da chave do usuário, que só ele digita. Isso vale para as frases da fábrica e para as ferramentas de IA da prática (explicar, corrigir, conversar, montar diálogo).
+- **O microfone na prática**: a gravação (shadowing, diálogos, falar sem modelo) usa o mesmo gravador do estudo. Não foi testada com um microfone de verdade nesta rodada.
+- **A notificação do lembrete na tela**: no app, a chamada `avisar` retornou sem erro, mas a aparência do aviso do Windows não foi conferida.
+- **Vídeo e EPUB reais**: o vídeo com legenda foi testado com um mp3 e um .srt montados à mão; a lição, com um EPUB montado à mão. Nenhum vídeo ou livro real foi aberto.
+- **A prática no iPhone**: depende de um iPhone (IndexedDB do PWA, gravação, áudio).
 - **A escuta com a tela bloqueada no iPhone**: depende de um iPhone.
 - **Máscaras antigas, em pixels**: a conversão foi testada com coordenadas montadas à mão. Nenhuma coleção real com notas do Anki 23.10 foi aberta.
 
@@ -127,11 +201,13 @@ A fila do estudo passou a trazer `note_id` e `lapsos` de cada cartão.
 
 **Frases por IA (Groq).** Passos:
 1. Crie uma chave grátis em console.groq.com (API Keys, Create API key).
-2. No Ritfer, abra Ajustes, role até "Frases por IA (opcional)", cole a chave e aperte "Guardar a chave". A chave fica só neste aparelho.
-3. Em Ler em inglês, abra um texto e toque numa palavra que o acervo não tenha em frases (uma palavra rara). Aperte "Adicionar aos cartões" e, no quadro "Para virar cartão", "Criar o cartão".
+2. No Ritfer, abra Ajustes, role até "IA (opcional)", cole a chave e aperte "Guardar a chave". A chave fica só neste aparelho.
+3. Em Inglês, aba Ler, abra um texto e toque numa palavra que o acervo não tenha em frases (uma palavra rara). Aperte "Adicionar aos cartões" e, no quadro "Para virar cartão", "Criar o cartão".
 4. Na fábrica, aperte "Gerar frases com IA".
 
 Deve aparecer uma lista de frases marcadas "gerada por IA". O cartão criado com uma delas leva a etiqueta `fonte::ia`.
+
+Na prática, com a mesma chave: em Inglês, Praticar, "Conversar com a IA" deve responder no nível escolhido; num contraste errado, "Explicar com IA" deve trazer uma explicação marcada "Sugestão da IA (pode errar)".
 
 **Voz do Google.** Passos:
 1. No Google Cloud, ative a "Cloud Text-to-Speech API" e crie uma chave de API restrita a ela.
