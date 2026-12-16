@@ -436,6 +436,7 @@ impl Nucleo {
             "relatorios" => self.relatorios(),
             "ordenar_novos" => self.ordenar_novos(p),
             "adiar_bloco" => self.adiar_bloco(p),
+            "novos_hoje" => self.novos_hoje(p),
             "calibracao" => self.calibracao(p),
             "oclusao_criar" => self.oclusao_criar(p),
             "tela_anki" => self.tela_anki_json(p),

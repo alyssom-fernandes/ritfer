@@ -145,7 +145,7 @@ export async function marcar(linhas: Omit<Marca, "em" | "aparelho">[]): Promise<
   return recalcular();
 }
 
-export interface Cobertura { total: number; conhecidas: number; estudando: number; novas: number; pct: number; novasLista: string[] }
+export interface Cobertura { total: number; conhecidas: number; estudando: number; novas: number; pct: number; novasLista: string[]; novasVezes: number[] }
 /** Quanto de um texto a pessoa conhece (palavras repetidas contam cada vez). */
 export function cobertura(texto: string, k: Conhecimento): Cobertura {
   const ws = palavras(texto);
@@ -162,5 +162,18 @@ export function cobertura(texto: string, k: Conhecimento): Cobertura {
     total: ws.length, conhecidas, estudando, novas: ws.length - conhecidas - estudando,
     pct: Math.round(((conhecidas + estudando) / total) * 1000) / 10,
     novasLista: [...novas.entries()].sort((a, b) => b[1] - a[1]).map(([l]) => l),
+    novasVezes: [...novas.values()].sort((a, b) => b - a),
   };
+}
+/** Quantas palavras novas (as mais repetidas no texto primeiro) faltam para a cobertura chegar a `alvo`%. */
+export function faltamPara(c: Cobertura, alvo: number): number {
+  let cobertas = c.total - c.novas;
+  const precisa = Math.ceil((alvo / 100) * c.total);
+  let n = 0;
+  for (const v of c.novasVezes) {
+    if (cobertas >= precisa) break;
+    cobertas += v;
+    n++;
+  }
+  return cobertas >= precisa ? n : c.novasVezes.length;
 }

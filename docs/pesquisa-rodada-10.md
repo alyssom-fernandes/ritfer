@@ -13,7 +13,8 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 - Seis pranchas de capturas (`ui/tools/pranchas-r10.mjs`) foram anexadas onde a IA aceita imagem.
 - IAs: ChatGPT (modo Pensar), Gemini, Perplexity, Grok, Muse e DeepSeek.
 - Limites encontrados: o DeepSeek bateu no limite de uso depois da categoria 1 (a resposta terminou em chinês) e o
-  Grok bateu no limite do plano gratuito ao receber a categoria 5. Os dois ficam para quando os limites voltarem.
+  Grok bateu no limite do plano gratuito ao receber a categoria 5. Na manhã de 16/12 o Grok respondeu à categoria 5 e
+  bateu no limite de novo ao receber a 6.
 - Números de estudos citados abaixo são os que as IAs informaram, com a fonte que deram; não foram conferidos um a
   um. Onde a própria IA disse que não pesquisou, está dito.
 
@@ -59,8 +60,11 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 - PWA: o Safari apaga em 7 dias sem uso o armazenamento de sites não instalados (não dos instalados na tela
   inicial); pedir `navigator.storage.persist()`; áudio sob demanda.
 
-### 5. Núcleo de estudo (quatro; o Grok no limite)
+### 5. Núcleo de estudo (cinco; o Grok respondeu na manhã de 16/12)
 
+- O Grok concorda que "o maior ganho agora não é no algoritmo": tipos de cartão de idioma, carga visível e leeches.
+  Acrescenta o limite de novos sugerido pela carga de amanhã, a prévia do cartão antes de salvar e um relatório dos
+  cartões que mais travam (longos, sem áudio, muito "De novo").
 - O algoritmo está resolvido; falta o que fica em volta: retenção em linguagem simples ("quanto você quer
   lembrar"), "ajustar à minha memória" (otimizar, uma vez por mês basta), simulador de carga em minutos.
 - Uma nota de idioma com vários cartões, liberados aos poucos (reconhecer primeiro); irmãos em dias diferentes.
@@ -164,6 +168,13 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 | Relatórios › Prática: "Treinar esses erros" abre o banco de erros com o reparo de cada ponto | `RelatorioPratica.svelte`, `Relatorios.svelte`, `App.svelte` | categoria 10 |
 | Leitura estreita: no fim de um texto, "Próximo do mesmo tema" com o mais fácil para você (a cobertura de cada um) | `Ler.svelte` | categoria 6 |
 | Relatórios: um "E daí?" de uma linha na retenção real e na carga dos próximos 30 dias; o acerto por hora do dia (sem decisão ligada) recolhido em "Mais" | `Relatorios.svelte` | categoria 10 |
+| Carga em minutos pelo tempo médio por resposta medido (hoje, a média e o pico; também no Hoje) e "Aliviar": "Sem novos hoje" segura o limite de novos só do dia nos baralhos principais, pelo mesmo mecanismo do Estudo personalizado do Anki (`extend_limits`), e devolve com um toque; atalho para as Opções do baralho | `Relatorios.svelte`, `Inicio.svelte`, `Baralhos.svelte`; núcleo: `novos_hoje` em `relatorios.rs` | categorias 5 e 10 |
+| Cartão com um toque no leitor: a frase do próprio texto com a palavra em negrito, o significado do dicionário e o áudio da frase, no baralho da fábrica; "Escolher a frase na fábrica" continua para quem quer outra frase | `Ler.svelte` | categorias 5 e 7 |
+| "Faltam N palavras para 95% e M para 98%" no texto aberto (as mais repetidas primeiro) | `conhecidas.ts` (`faltamPara`), `Ler.svelte` | categoria 6 |
+| Séries de leitura: textos lidos (20 s ou mais abertos) marcados na biblioteca, "Série: N de M lidos" e o próximo do tema prefere os não lidos | `Ler.svelte` | categoria 6 |
+| "Recontar este texto" no fim do leitor: abre o reconto com as palavras-chave do texto lido e volta ao mesmo texto | `Ler.svelte`, `FalaLivre.svelte`, `Praticar.svelte`, `Ingles.svelte` | categorias 6 e 8 |
+| Confiança antes da resposta nos Contrastes (opcional, tecla C): errar com certeza ganha um aviso e a rodada termina com "com certeza: X de Y certas" | `Contrastes.svelte` | categoria 8 |
+| Cartões-problema com "Ver e editar" (abre o cartão na busca) | `Relatorios.svelte` | categoria 5 |
 
 ## O plano do que falta
 
@@ -171,19 +182,19 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 
 1. Nota de idioma com vários cartões liberados aos poucos (reconhecer → lacuna → ouvir → produzir), irmãos em dias
    diferentes; começar pelas notas novas da fábrica, sem mexer nas antigas.
-2. Criar o cartão com um toque a partir do leitor (frase, áudio e definição já no tipo certo).
+2. ~~Criar o cartão com um toque a partir do leitor~~ (entrou; falta a nota de idioma do item 1).
 3. Funil de palavras (vista → em estudo → reconhecida → produzida → estável) e cobertura por tipo de texto, com
-   "faltam N palavras para 98 %".
+   "faltam N palavras para 98 %" (o "faltam N" já está no texto aberto).
 4. "E daí?" e uma ação em cada gráfico dos Relatórios (já na retenção real e na carga; a hora do dia já está recolhida).
-5. Carga futura em minutos com um botão "Aliviar" (abre as opções do baralho ou pausa novos).
+5. ~~Carga futura em minutos com um botão "Aliviar"~~ (entrou).
 6. Vocabulário e nível por habilidade com faixa de incerteza e "não medido"; previsão só como cenário com premissas.
-7. Confiança antes da resposta nos exercícios (calibração: "certeza e errou" vira o item mais valioso).
+7. Confiança antes da resposta nos exercícios (já nos Contrastes; falta levar aos outros de escolha e ao banco de erros).
 8. Perfil de pronúncia do brasileiro (TH, vogal intrusa, schwa, /ɪ/ e /æ/, ritmo, acento de cognatos, -ed e -s,
    "h" inicial), cada um com perceber → produzir.
 9. Treinador de fala conectada (forma escrita, áudio lento e natural, reduções destacadas) e recall em áudio no estilo
    Pimsleur (pausa para responder antes do modelo).
-10. Reconto com palavras-chave depois das histórias e da leitura; diário corrigido com reescrita e histórico.
-11. Séries temáticas de leitura (narrow reading); o "Próximo do mesmo tema" já entrou, falta a série com ordem e progresso.
+10. Reconto com palavras-chave depois das histórias (depois da leitura já entrou); diário corrigido com reescrita e histórico.
+11. ~~Séries temáticas de leitura~~ (entrou: lidos, "N de M" e o próximo não lido).
 12. Marcos reais na linha do tempo (horas, primeiro texto a 95 %, capacidades dominadas), sem confete.
 13. Quebras de tela em rem com container queries, testadas na matriz fixa (360×740, 390×844, 911×512, 1093×614,
     1280×640, 1366×768, 1920×1080, zoom 200 %, fonte 24 px).
@@ -198,4 +209,4 @@ resposta, em `Flashcards/validacao/rodada-10-notas.md` (fora do repositório), e
 - Converter notas antigas para o tipo de nota de idioma (mexe na coleção dele e no histórico das revisões).
 - Biblioteca pública de baralhos e pacotes (arquivos estáticos num repositório) ou só troca por arquivo.
 - Doações e página de apoio ao projeto.
-- Rodar as categorias que faltaram com o Grok (5 a 10) e o DeepSeek (2 a 10) quando os limites voltarem.
+- Rodar as categorias que faltaram com o Grok (6 a 10) e o DeepSeek (2 a 10) quando os limites voltarem.

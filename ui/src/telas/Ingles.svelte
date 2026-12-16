@@ -24,8 +24,10 @@
   /** pedido de abrir um exercício (da trilha ou de outra tela) */
   // um exercício pedido de fora (a sessão do dia, no Hoje) abre direto na aba Praticar
   const pedidoFora = untrack(() => exercicio);
-  let pedido = $state<{ ex: string; arg?: string; n: number; de?: "trilha" | "hoje" } | null>(pedidoFora ? { ex: pedidoFora, n: 1, de: "hoje" } : null);
+  let pedido = $state<{ ex: string; arg?: string; n: number; de?: "trilha" | "hoje" | "ler" } | null>(pedidoFora ? { ex: pedidoFora, n: 1, de: "hoje" } : null);
 
+  /** o texto aberto no leitor quando um exercício saiu dele (para voltar ao mesmo texto) */
+  let textoDoLer = $state<string | null>(null);
   function escolher(a: Aba) {
     parar();
     aba = a;
@@ -36,6 +38,7 @@
     e.preventDefault();
     const i = ABAS.findIndex((x) => x.id === aba);
     const prox = ABAS[(i + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length].id;
+    textoDoLer = null;
     escolher(prox);
     document.getElementById(`aba-ingles-${prox}`)?.focus();
   }
@@ -50,16 +53,16 @@
     <div class="abas" role="tablist" aria-label="Inglês">
       {#each ABAS as a (a.id)}
         <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
-          onclick={() => escolher(a.id)} onkeydown={tecla}>{a.rotulo}</button>
+          onclick={() => { textoDoLer = null; escolher(a.id); }} onkeydown={tecla}>{a.rotulo}</button>
       {/each}
     </div>
   </div>
   <div id="painel-ingles" role="tabpanel" aria-labelledby="aba-ingles-{aba}">
     {#if aba === "ler"}
-      <Ler />
+      <Ler abrirTexto={textoDoLer} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
     {:else if aba === "praticar"}
       {#key pedido?.n}
-        {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} />{/await}
+        {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} onler={() => { pedido = null; escolher("ler"); }} />{/await}
       {/key}
     {:else}
       {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{/await}

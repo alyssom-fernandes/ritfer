@@ -37,13 +37,15 @@
   import { CHAVE_FILTROS, GRUPOS, lerFiltros, passa as passaFiltro, recomendar, type Cartao, type Filtro } from "./catalogo";
   import { temChaveIa } from "../idioma/ia";
 
-  let { pedido = null, ontrilha }: { pedido?: { ex: string; arg?: string; de?: "trilha" | "hoje" } | null; ontrilha?: () => void } = $props();
+  let { pedido = null, ontrilha, onler }: { pedido?: { ex: string; arg?: string; de?: "trilha" | "hoje" | "ler" } | null; ontrilha?: () => void; onler?: () => void } = $props();
   const inicial = untrack(() => pedido);
   let aberto = $state<{ ex: string; arg?: string } | null>(inicial ? { ...inicial } : null);
-  let vindoDaTrilha = $state(!!inicial && inicial.de !== "hoje");
+  let vindoDaTrilha = $state(!!inicial && inicial.de !== "hoje" && inicial.de !== "ler");
+  // o exercício aberto pelo leitor (Recontar este texto) volta para o texto
+  let vindoDoLer = $state(!!inicial && inicial.de === "ler");
   // o exercício aberto pela Trilha volta para a Trilha (e o botão diz isso)
   const origem = $state({ rotulo: "Praticar" });
-  $effect(() => { origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : "Praticar"; });
+  $effect(() => { origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : vindoDoLer && onler ? "Texto" : "Praticar"; });
   setContext("ritfer:origem-exercicio", origem);
 
   let pendentes = $state(0);
@@ -60,7 +62,8 @@
   function abrir(ex: string, arg?: string) { aberto = { ex, arg }; scrollTo(0, 0); }
   function voltar() {
     if (vindoDaTrilha && ontrilha) { ontrilha(); return; }
-    aberto = null; vindoDaTrilha = false; void atualizar(); scrollTo(0, 0);
+    if (vindoDoLer && onler) { onler(); return; }
+    aberto = null; vindoDaTrilha = false; vindoDoLer = false; void atualizar(); scrollTo(0, 0);
   }
 
   function numeros(tipos: TipoPratica[]): string {

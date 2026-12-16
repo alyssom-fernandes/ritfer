@@ -242,6 +242,8 @@ export const nucleo = {
   bandeira: (card_ids: number[], bandeira: number) => pedir({ m: "bandeira", card_ids, bandeira }),
   adiarBloco: (dia: number, quantos: number, para: number) =>
     pedir<{ ok: boolean; movidos: number; para_dia?: number }>({ m: "adiar_bloco", dia, quantos, para }),
+  /** muda só o limite de novos de hoje (negativo segura; o mesmo valor positivo devolve) */
+  novosHoje: (delta: number, deck_id?: number) => pedir<{ ok: boolean; deck_id: number; delta: number }>({ m: "novos_hoje", delta, ...(deck_id ? { deck_id } : {}) }),
   calibracao: (busca = "") => pedir<{ log_loss: number; rmse: number; otimizados: boolean; baralho: string }>({ m: "calibracao", busca }),
   oclusaoCriar: (p: { nome: string; dados: string; mascaras: { forma?: "rect" | "ellipse" | "polygon"; left: number; top: number; width: number; height: number; pontos?: [number, number][] }[];
                     cabecalho: string; extra: string; baralho: string; etiquetas: string[] }) =>

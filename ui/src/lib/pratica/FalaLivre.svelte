@@ -21,7 +21,9 @@
   let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
 
   type Modo = "pergunta" | "foto" | "recontar";
-  let modo = $state<Modo | null>(untrack(() => id) ? "pergunta" : null);
+  // o id pode ser uma pergunta ou "recontar:<texto>" (o botão Recontar este texto, no leitor)
+  const recontarId = untrack(() => id?.startsWith("recontar:") ? id.slice(9) : null);
+  let modo = $state<Modo | null>(untrack(() => id) ? (recontarId ? "recontar" : "pergunta") : null);
   let lista = $state<Pergunta[]>([]);
   let feitas = new Set<string>();
   let p = $state<Pergunta | null>(null);
@@ -42,7 +44,8 @@
   onMount(async () => {
     lista = await perguntas();
     feitas = new Set((await eventos({ tipo: "fala" })).map((e) => e.item));
-    if (id) { const x = lista.find((y) => y.id === id); if (x) abrirPergunta(x); }
+    if (recontarId) void abrirRecontar(recontarId);
+    else if (id) { const x = lista.find((y) => y.id === id); if (x) abrirPergunta(x); }
   });
   onDestroy(() => { if (foto) URL.revokeObjectURL(foto); });
 
@@ -52,9 +55,12 @@
     p = x ?? [...embaralhar(lista.filter((y) => !feitas.has(y.id))), ...embaralhar(lista)][0];
     if (p) void ouvir(audio.fala(p.id), p.en);
   }
-  async function abrirRecontar() {
+  async function abrirRecontar(idTexto?: string) {
     modo = "recontar"; limpar(); fase = "ler"; usadas = new Set();
-    const ts = (await textos()).filter((t) => t.fonte === "Ritfer" && (t.nivel === "A1" || t.nivel === "A2") && t.num_palavras <= 120);
+    const todos = await textos();
+    const pedido = idTexto ? todos.find((t) => t.id === idTexto) : undefined;
+    if (pedido) { texto = pedido; return; }
+    const ts = todos.filter((t) => t.fonte === "Ritfer" && (t.nivel === "A1" || t.nivel === "A2") && t.num_palavras <= 120);
     texto = embaralhar(ts)[0] ?? null;
   }
   function escolherFoto(e: Event) {
@@ -99,7 +105,7 @@
     <div class="modos">
       <button class="modo" onclick={() => abrirPergunta()}><strong>Responder a uma pergunta</strong><span>Ouça a pergunta e responda com duas ou três frases.</span></button>
       <button class="modo" onclick={() => { modo = "foto"; limpar(); }}><strong>Descrever uma foto sua</strong><span>Escolha uma foto do aparelho e descreva o que tem nela.</span></button>
-      <button class="modo" onclick={abrirRecontar}><strong>Recontar uma história</strong><span>Leia um texto curto e conte de novo com as suas palavras.</span></button>
+      <button class="modo" onclick={() => abrirRecontar()}><strong>Recontar uma história</strong><span>Leia um texto curto e conte de novo com as suas palavras.</span></button>
     </div>
   {:else}
     <section class="bloco cartao-ex">

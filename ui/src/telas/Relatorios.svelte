@@ -11,11 +11,11 @@
   import Dica from "../lib/Dica.svelte";
   import TelaAnki from "../lib/TelaAnki.svelte";
   import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
-  import { nucleo, type Relatorios } from "../lib/nucleo";
+  import { nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
 
-  let { ondados, onbuscar, onpraticar }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void } = $props();
+  let { ondados, onbuscar, onpraticar, onopcoes }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void } = $props();
   // a aba escolhida fica guardada neste aparelho
   const CHAVE_ABA = "ritfer-relatorios-aba";
   type Aba = "resumo" | "pratica" | "anki";
@@ -33,11 +33,29 @@
   }
   let r = $state<Relatorios | null>(null);
   let k = $state<Conhecimento | null>(null);
+  // a carga em minutos: o tempo médio por resposta medido no revlog (as últimas 1.000)
+  let msResposta = $state<number | null>(null);
+  let diaAnki = $state(0);
+  /** o baralho das Opções: o atual ou, se ele for filtrado, o primeiro baralho normal */
+  let baralhoAtual = $state<Baralho | null>(null);
+  /** os baralhos principais com novos hoje (o "Sem novos hoje" vale para todos eles) */
+  let comNovos = $state<Baralho[]>([]);
+  const CHAVE_SEGURADOS = "ritfer:novos-segurados";
+  // segura o limite inteiro do dia (o limite pode ser maior que os novos à vista); "mostrados" é o que o botão contou
+  const TUDO = 9999;
+  let segurados = $state<{ dia: number; itens: { deck: number; mostrados: number }[] } | null>(null);
+  const totalSegurados = $derived(segurados ? segurados.itens.reduce((a, x) => a + x.mostrados, 0) : 0);
+  const totalNovos = $derived(comNovos.reduce((a, b) => a + b.novos, 0));
+  let avisoNovos = $state("");
   let erro = $state("");
   onMount(async () => {
     try {
       r = await nucleo.relatorios();
       k = await conhecimento().catch(() => null);
+      const res = await nucleo.resumo().catch(() => null);
+      if (res && res.respostas_na_media >= 20) msResposta = res.media_ms_resposta;
+      diaAnki = res?.dia_do_anki ?? 0;
+      await lerAtual();
     } catch (e) {
       erro = `Os relatórios não saíram: ${(e as Error).message}`;
     }
@@ -84,6 +102,35 @@
     const destino = Math.max(0, picoDia + picoPara);
     return cargaDia(d) - (d === picoDia ? mover : 0) + (d === destino && destino !== picoDia ? mover : 0);
   }));
+  /** minutos de N revisões pelo tempo médio medido; null sem medida */
+  const minCarga = (n: number) => (msResposta ? Math.max(n ? 1 : 0, Math.round((n * msResposta) / 60000)) : null);
+  const textoCarga = (n: number) => { const m = minCarga(n); return m === null ? `${num.format(n)} revisões` : `${num.format(n)} revisões, cerca de ${m} min`; };
+  async function lerAtual() {
+    const b = await nucleo.baralhos().catch(() => null);
+    if (!b) return;
+    const achar = (l: Baralho[]): Baralho | null => { for (const x of l) { if (x.id === b.atual) return x; const y = achar(x.filhos); if (y) return y; } return null; };
+    const atual = achar(b.baralhos);
+    baralhoAtual = atual && !atual.filtrado ? atual : b.baralhos.find((x) => !x.filtrado) ?? null;
+    comNovos = b.baralhos.filter((x) => !x.filtrado && x.novos > 0);
+    try {
+      const g = JSON.parse(localStorage.getItem(CHAVE_SEGURADOS) ?? "null");
+      segurados = g && g.dia === diaAnki && Array.isArray(g.itens) ? g : null;
+    } catch { segurados = null; }
+  }
+  /** segura os novos de hoje dos baralhos principais (só hoje; as opções não mudam) ou devolve */
+  async function novosDeHoje() {
+    if (segurados) {
+      for (const x of segurados.itens) await nucleo.novosHoje(TUDO, x.deck);
+      avisoNovos = `Os ${totalSegurados} novos de hoje voltaram.`;
+      localStorage.removeItem(CHAVE_SEGURADOS);
+    } else {
+      const itens = comNovos.map((b) => ({ deck: b.id, mostrados: b.novos }));
+      for (const x of itens) await nucleo.novosHoje(-TUDO, x.deck);
+      localStorage.setItem(CHAVE_SEGURADOS, JSON.stringify({ dia: diaAnki, itens }));
+      avisoNovos = `${totalNovos} novos ficaram para amanhã. Amanhã o limite volta ao normal sozinho.`;
+    }
+    await lerAtual();
+  }
   async function espalhar() {
     const res = await nucleo.adiarBloco(picoDia, picoQuantos, picoPara);
     picoAviso = `${res.movidos} revisões foram para ${res.para_dia === 0 ? "hoje" : `daqui a ${res.para_dia} dias`}. Foram os cartões de intervalo maior, que aguentam melhor a mudança.`;
@@ -210,7 +257,7 @@
       <p class="edai"><strong>E daí?</strong> Se algum dia passar do tempo que você tem, segure os cartões novos por uns dias; as Opções do baralho, em Baralhos, têm o simulador e os dias leves.</p>
       <div class="barras" role="img" aria-label="Revisões por dia nos próximos 30 dias; o maior dia tem {pico?.cartoes ?? 0}">
         {#each Array.from({ length: 30 }, (_, d) => r!.carga.find((c) => c.dia === d)?.cartoes ?? 0) as n, d (d)}
-          <span class="barra" class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title="{d === 0 ? 'Hoje (com o atraso)' : `Daqui a ${d} dia${d > 1 ? 's' : ''}`}: {n}"></span>
+          <span class="barra" class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title="{d === 0 ? 'Hoje (com o atraso)' : `Daqui a ${d} dia${d > 1 ? 's' : ''}`}: {textoCarga(n)}"></span>
         {/each}
       </div>
       <p class="eixo"><span>hoje</span><span>+30 dias</span></p>
@@ -233,11 +280,22 @@
         </details>
       {/if}
       <p class="acao">
-        Média de {num.format(Math.round(cargaMedia))} por dia, sem contar os novos.
+        Hoje: {textoCarga(cargaDia(0))}. Média de {textoCarga(Math.round(cargaMedia)).replace(" revisões", " por dia")}, sem contar os novos.
         {#if pico && pico.dia > 0 && pico.cartoes > cargaMedia * 2 && pico.cartoes > 20}
-          Há um pico daqui a {pico.dia} dia{pico.dia > 1 ? "s" : ""} ({pico.cartoes} cartões): segurar os novos nos dias anteriores alivia.
+          Há um pico daqui a {pico.dia} dia{pico.dia > 1 ? "s" : ""} ({textoCarga(pico.cartoes)}): segurar os novos nos dias anteriores alivia.
         {/if}
       </p>
+      {#if msResposta}<p class="nota">Os minutos usam o seu tempo médio por resposta: {(msResposta / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s, nas últimas respostas.</p>{/if}
+      <div class="aliviar" role="group" aria-label="Aliviar a carga">
+        <span class="rot-aliviar">Aliviar:</span>
+        {#if segurados || totalNovos > 0}
+          <button onclick={novosDeHoje} title="Muda só o limite de hoje, como o Estudo personalizado do Anki; as opções do baralho não mudam">{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Sem novos hoje (${totalNovos})`}</button>
+        {/if}
+        {#if baralhoAtual && onopcoes}
+          <button onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>
+        {/if}
+      </div>
+      {#if avisoNovos}<p class="acao" role="status">{avisoNovos}</p>{/if}
     </section>
 
     <section class="bloco" aria-labelledby="t-calib">
@@ -273,6 +331,7 @@
             <li class:suspenso={p.suspenso}>
               <span class="frente">{p.frente || "(sem texto)"}</span>
               <span class="motivo">{p.motivo === "lapsos" ? `${p.lapsos} lapsos em ${p.revisoes} revisões` : `${p.erros_iniciais} erros nas primeiras revisões`}</span>
+              {#if onbuscar}<button onclick={() => onbuscar(`cid:${p.card_id}`)} title="Abre o cartão na busca, onde dá para editar">Ver e editar</button>{/if}
               {#if p.suspenso}<span class="motivo">suspenso</span>{:else}<button onclick={() => suspender(p.card_id)}>Suspender</button>{/if}
             </li>
           {/each}
@@ -280,7 +339,7 @@
         {#if r.problemas.length > 5}
           <button class="mais" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar só 5" : `Mostrar todos (${r.problemas.length})`}</button>
         {/if}
-        <p class="acao">Reescreva os que dá para simplificar (no estudo, E edita) e suspenda os que não valem o custo.</p>
+        <p class="acao">Reescreva os que dá para simplificar (Ver e editar, ou E no estudo): uma palavra nova por frase, sentido único. Suspenda os que não valem o custo.</p>
       {:else}
         <p class="nota">Nenhum cartão-problema por enquanto.</p>
       {/if}
@@ -389,7 +448,7 @@
   .linha-grafico svg { width: 100%; height: 90px; display: block; border-bottom: 1px solid var(--linha); }
   .linha-grafico figcaption { color: var(--grafite); font-size: var(--t-1); margin-top: 4px; }
   .problemas { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-  .problemas li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--e3); align-items: center; border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: 8px 12px; }
+  .problemas li { display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--e3); align-items: center; border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: 8px 12px; }
   .problemas li.suspenso { border-style: dashed; }
   .problemas li.suspenso .frente { color: var(--grafite); }
   .problemas .frente { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -408,9 +467,13 @@
   .legenda-notas { display: flex; gap: var(--e3); flex-wrap: wrap; color: var(--grafite); font-size: var(--t-1); }
   .link { font: inherit; background: none; border: 0; color: var(--marca); text-decoration: underline; cursor: pointer; padding: 0; }
   .erro { color: var(--tinta); border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
-  @media (max-width: 600px) { .problemas li { grid-template-columns: 1fr auto; } .problemas li > :nth-child(2) { grid-column: 1; } }
+  @media (max-width: 600px) { .problemas li { grid-template-columns: 1fr auto auto; } .problemas li > .frente { grid-column: 1 / -1; } }
   .edai { margin: 0 0 var(--e3); color: var(--grafite); font-size: var(--t-1); max-width: 70ch; }
   .edai strong { color: var(--tinta); }
   .mais > summary { cursor: pointer; color: var(--grafite); font-weight: 600; }
   .mais > section { box-shadow: none; padding: var(--e3) 0 0; background: none; }
+  .aliviar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2, .5rem); margin-top: var(--e2, .5rem); }
+  .rot-aliviar { font-weight: 600; }
+  .aliviar button { font: inherit; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); border-radius: var(--r-controle); padding: 6px 12px; min-height: 36px; cursor: pointer; }
+  .aliviar button:hover { border-color: var(--marca); }
 </style>

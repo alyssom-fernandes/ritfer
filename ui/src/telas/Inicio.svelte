@@ -239,7 +239,7 @@
       {#if habito.porque}<p class="porque" title="Ajustes, Hábito e metas">{habito.porque}</p>{/if}
       <h1 tabindex="-1">{titulo}</h1>
       <p class="sub">
-        {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}
+        {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}{#if resumo.vencidos && resumo.media_ms_resposta && resumo.respostas_na_media >= 20}{" "}<span title="Pelo seu tempo médio por resposta">(cerca de {Math.max(1, Math.round((resumo.vencidos * resumo.media_ms_resposta) / 60000))} min)</span>{/if}
         em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
       {#if (resumo.dias_sem_estudar ?? 0) >= 3}

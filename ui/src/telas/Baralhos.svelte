@@ -13,11 +13,13 @@
   import Dica from "../lib/Dica.svelte";
   import { nucleo, type Baralho, type Busca } from "../lib/nucleo";
 
-  let { onestudar, focarBusca = false, consultaInicial = "", onoclusao, onnovo }: {
+  let { onestudar, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
     focarBusca?: boolean;
     /** uma busca pronta (um clique nos gráficos de Relatórios) */
     consultaInicial?: string;
+    /** abre direto as opções deste baralho (o "Aliviar" dos Relatórios) */
+    opcoesDe?: number;
     onoclusao?: () => void;
     onnovo?: () => void;
   } = $props();
@@ -47,6 +49,10 @@
       const marcar = (l: Baralho[]) => l.forEach((x) => { if (x.recolhido) r.add(x.id); marcar(x.filhos); });
       marcar(baralhos);
       recolhidos = r;
+      if (opcoesDe) {
+        const achar = (l: Baralho[]): Baralho | undefined => { for (const x of l) { if (x.id === opcoesDe) return x; const y = achar(x.filhos); if (y) return y; } };
+        opcoes = achar(baralhos) ?? null;
+      }
     } catch (e) {
       erroBaralhos = e instanceof Error ? e.message : String(e);
     } finally {

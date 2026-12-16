@@ -185,6 +185,27 @@ impl Nucleo {
         Ok(json!({ "ok": true, "movidos": ids.len(), "para_dia": destino }))
     }
 
+    /// `{"m": "novos_hoje", "delta", "deck_id"?}`: muda só o limite de novos de hoje do baralho
+    /// (o atual, se não vier), como o "Aumentar o limite de hoje" do Estudo personalizado do
+    /// Anki. Negativo segura os novos; o mesmo valor positivo devolve. As opções do baralho não
+    /// mudam e, no dia seguinte, o limite volta ao normal sozinho.
+    pub(crate) fn novos_hoje(&self, p: &Value) -> Result<Value> {
+        let pt = &self.ponte;
+        let delta = p["delta"].as_i64().unwrap_or(0).clamp(-9999, 9999) as i32;
+        let did = match p["deck_id"].as_i64() {
+            Some(d) => d,
+            None => pt.chamar::<anki_proto::decks::Deck>(DECKS, "get_current_deck", &Empty {})?.id,
+        };
+        if delta != 0 {
+            let _: Empty = pt.chamar(
+                SCHED,
+                "extend_limits",
+                &anki_proto::scheduler::ExtendLimitsRequest { deck_id: did, new_delta: delta, review_delta: 0 },
+            )?;
+        }
+        Ok(json!({ "ok": true, "deck_id": did, "delta": delta }))
+    }
+
     /// `{"m": "calibracao", "busca"?}`: o quanto as previsões do FSRS batem com o que
     /// aconteceu, com os parâmetros do baralho atual: log loss e RMSE por faixas (o erro de
     /// calibração que o Anki mostra ao otimizar; menor é melhor).

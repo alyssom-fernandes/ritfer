@@ -13,7 +13,7 @@
   import Ordenar from "../lib/idioma/Ordenar.svelte";
   import Icone from "../lib/Icone.svelte";
   import Dica from "../lib/Dica.svelte";
-  import { CONHECIDOS, cobertura, conhecimento, lema, marcar, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
+  import { CONHECIDOS, cobertura, conhecimento, faltamPara, lema, marcar, recalcular, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
   import { dicionario, formas, frequencia, textos, tokens, type Texto, type Verbete } from "../lib/idioma/pacote";
   import TocadorFrases from "../lib/pratica/TocadorFrases.svelte";
   import ExplicarIa from "../lib/pratica/ExplicarIa.svelte";
@@ -21,7 +21,10 @@
   import { guardarCandidato, cronometro } from "../lib/pratica/armazem";
   import { destacar } from "../lib/pratica/destaques";
   import { ouvir as ouvirPratica, parar as pararAudio } from "../lib/pratica/audio";
+  import { frenteHtml, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
+  import { nucleo } from "../lib/nucleo";
 
+  let { onpraticar, abrirTexto = null }: { onpraticar?: (ex: string, arg?: string, texto?: string) => void; abrirTexto?: string | null } = $props();
   type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[] } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" };
   let vista = $state<Vista>({ nome: "biblioteca" });
   let k = $state<Conhecimento | null>(null);
@@ -30,6 +33,9 @@
   onMount(async () => {
     try {
       [k, lista] = await Promise.all([conhecimento(), textos()]);
+      // a volta de um exercício que saiu do leitor: o mesmo texto aberto de novo
+      const t = abrirTexto ? lista.find((x) => x.id === abrirTexto) : undefined;
+      if (t) abrir(t);
     } catch (e) {
       erro = `Não consegui carregar o pacote de inglês: ${(e as Error).message}`;
     }
@@ -106,6 +112,47 @@
     escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase };
   }
   function ouvir(texto: string) { void ouvirPratica(null, texto); }
+  // o cartão com um toque: a frase do próprio texto, a palavra em negrito, o significado do
+  // dicionário (nível 2) e o áudio da frase, quando o texto tem; vai para o baralho da fábrica
+  let criadasJa = $state(new Set<string>());
+  let avisoCartao = $state("");
+  let criandoJa = $state(false);
+  async function cartaoJa() {
+    if (!escolhida || escolhida.frase === null || vista.nome !== "leitor") return;
+    const fr = frasesLeitor[escolhida.frase];
+    const sentido = escolhida.verbete?.sentidos[0];
+    if (!fr || !sentido) return;
+    criandoJa = true;
+    avisoCartao = "";
+    try {
+      const r: Rascunho = {
+        alvo: escolhida.lema, forma: escolhida.w, destaquePt: [], nivel: 2, sentido: 0,
+        frase: { en: fr.t, pt: "", enId: "leitor", enAutor: "", ptId: "", ptAutor: "" },
+        definicao: sentido.defs[0] ?? "", significados: sentido.pt.slice(0, 3).join(" / "), ipa: escolhida.verbete?.ipa ?? "",
+      };
+      let som: string | undefined;
+      if (fr.url) {
+        try {
+          const bytes = new Uint8Array(await (await fetch(fr.url)).arrayBuffer());
+          let bin = "";
+          for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(fr.t));
+          const hex = [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join("");
+          som = await nucleo.midiaAdicionar(`ritfer-leitor-${hex.slice(0, 16)}.mp3`, btoa(bin));
+        } catch { som = undefined; }
+      }
+      const baralho = localStorage.getItem("ritfer:fabrica-baralho") || "Ritfer::Fábrica";
+      const tema = vista.texto.tema;
+      await nucleo.notaCriar(baralho, frenteHtml(r, som), versoHtml(r), ["ritfer-fabrica", "fonte::leitor", "nivel-2", ...(tema ? [etiquetaDoTema(tema)] : [])]);
+      criadasJa = new Set(criadasJa).add(escolhida.lema);
+      avisoCartao = `Cartão criado em ${baralho}${som ? ", com o áudio da frase" : ""}. Ele entra nos novos do baralho.`;
+      k = await recalcular();
+    } catch (e) {
+      avisoCartao = `O cartão não foi criado: ${(e as Error).message}`;
+    } finally {
+      criandoJa = false;
+    }
+  }
   async function guardarEscolhida() {
     if (!escolhida || vista.nome !== "leitor") return;
     const fr = escolhida.frase !== null ? frasesLeitor[escolhida.frase]?.t ?? "" : "";
@@ -123,12 +170,28 @@
     prefLeitura = { ...prefLeitura, ...m };
     try { localStorage.setItem(CHAVE_LEITURA, JSON.stringify(prefLeitura)); } catch { /* vale só agora */ }
   }
+  // textos lidos (abertos por 20 s ou mais), para as séries do mesmo tema; ficam neste aparelho
+  const CHAVE_LIDOS = "ritfer:textos-lidos";
+  let lidos = $state(new Set<string>((() => { try { return JSON.parse(localStorage.getItem(CHAVE_LIDOS) ?? "[]") as string[]; } catch { return []; } })()));
+  function marcarLido(id: string) {
+    if (lidos.has(id)) return;
+    lidos = new Set(lidos).add(id);
+    try { localStorage.setItem(CHAVE_LIDOS, JSON.stringify([...lidos])); } catch { /* vale só agora */ }
+  }
   // o tempo de leitura conta enquanto o leitor está aberto e a janela está à vista
   $effect(() => {
     if (vista.nome !== "leitor") return;
     const parar = cronometro("leitura");
-    return () => { parar(); pararAudio(); };
+    const id = vista.texto.id;
+    const marca = setTimeout(() => marcarLido(id), 20000);
+    return () => { clearTimeout(marca); parar(); pararAudio(); };
   });
+  /** a série do tema: quantos textos do mesmo tema (e fonte) há e quantos já foram lidos */
+  function serie(t: Texto): { total: number; lidos: number } | null {
+    if (!t.tema) return null;
+    const mesmos = lista.filter((x) => x.tema === t.tema && x.fonte === t.fonte);
+    return mesmos.length > 1 ? { total: mesmos.length, lidos: mesmos.filter((x) => lidos.has(x.id)).length } : null;
+  }
   async function jaSei(l: string, sim: boolean) {
     k = await marcar([{ t: sim ? "ja_sei" : "nao_sei", lema: l }]);
     separadas = separadas.filter((x) => x !== l);
@@ -162,7 +225,8 @@
     if (!t.tema) return null;
     const mesmos = lista.filter((x) => x.id !== t.id && x.tema === t.tema && x.fonte === t.fonte);
     if (!mesmos.length) return null;
-    return [...mesmos].sort((a, b) => (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) || a.num_palavras - b.num_palavras)[0];
+    // os ainda não lidos primeiro; entre eles, o mais fácil
+    return [...mesmos].sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) || a.num_palavras - b.num_palavras)[0];
   }
   function abrir(t: Texto) {
     vista = { nome: "leitor", texto: t }; escolhida = null; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
@@ -224,7 +288,7 @@
             <li>
               <button class="texto" onclick={() => abrir(t)}>
                 <span class="titulo">{t.titulo}</span>
-                <span class="meta">{t.nivel}, {t.num_palavras} palavras, {t.fonte === "Ritfer" ? t.tema : t.fonte.replace(/ \(.*\)$/, "")}</span>
+                <span class="meta">{t.nivel}, {t.num_palavras} palavras, {t.fonte === "Ritfer" ? t.tema : t.fonte.replace(/ \(.*\)$/, "")}{#if lidos.has(t.id)}<span class="lido"> · lido ✓</span>{/if}</span>
                 {#if pct !== null}
                   <span class="cob" title="Você conhece {pct.toLocaleString('pt-BR')}% das palavras deste texto">
                     <span class="barra" style:--p="{pct}%"></span>{pct >= 98 ? "confortável, " : pct >= 95 ? "dá para ler, " : pct >= 90 ? "com consultas, " : ""}{pct.toLocaleString("pt-BR")}%
@@ -304,7 +368,7 @@
         <header>
           <h1 tabindex="-1">{t.titulo}</h1>
           <p class="meta">
-            {t.nivel !== "?" ? `${t.nivel}, ` : ""}{t.num_palavras} palavras{#if c}; você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}
+            {t.nivel !== "?" ? `${t.nivel}, ` : ""}{t.num_palavras} palavras{#if c}; você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}{#if c && c.pct < 98 && c.novasVezes.length}{@const f98 = faltamPara(c, 98)}{@const f95 = c.pct < 95 ? faltamPara(c, 95) : 0}<span class="faltam">{f95 ? `; faltam ${f95} palavra${f95 > 1 ? "s" : ""} para 95% e ${f98} para 98%` : `; faltam ${f98} palavra${f98 > 1 ? "s" : ""} para 98%`}</span>{/if}
           </p>
         </header>
         {#if t.audio_mp3}
@@ -358,8 +422,16 @@
             <div class="traducao" lang="pt-BR">{#each paragrafos(t.texto_pt) as p, i (i)}<p>{p}</p>{/each}</div>
           {/if}
         {/if}
+        {#if onpraticar && t.palavras_chave.length >= 3}
+          <!-- recontar o que leu, com as palavras-chave do texto: transforma a leitura em fala -->
+          <p class="proximo">
+            <button class="botao" onclick={() => onpraticar("fala", `recontar:${t.id}`, t.id)} title="Conte o texto de novo com as suas palavras, usando as palavras-chave; grave e, se quiser, escreva para corrigir">Recontar este texto</button>
+          </p>
+        {/if}
         {#if proximoDoTema(t)}
           {@const prox = proximoDoTema(t)!}
+          {@const sr = serie(t)}
+          {#if sr}<p class="serie">Série "{t.tema}": {sr.lidos} de {sr.total} lidos{sr.lidos >= sr.total ? ". Série completa ✓" : ""}</p>{/if}
           <p class="proximo">
             <button class="botao" onclick={() => abrir(prox)} title="Ler vários textos do mesmo tema repete as palavras em contexto (leitura estreita)">
               Próximo do mesmo tema: {prox.titulo}{#if coberturas.get(prox.id) !== undefined}{` · ${Math.round(coberturas.get(prox.id) ?? 0)}% conhecido`}{/if}</button>
@@ -425,15 +497,22 @@
               {#key fr.t + escolhida.w}<ExplicarIa frase={fr.t} certa="" tentativa="" pedido={`Explique em português o sentido desta frase e o papel da palavra "${escolhida.w}" nela.`} />{/key}
             {/if}
             <div class="acoes-painel">
-              <button class="botao principal" class:marcada={separadas.includes(escolhida.lema)} onclick={() => separar(escolhida!.lema)}>
-                {separadas.includes(escolhida.lema) ? "Na lista de cartões ✓" : "Adicionar aos cartões"}
+              {#if escolhida.frase !== null && escolhida.verbete?.sentidos[0] && !criadasJa.has(escolhida.lema)}
+                <button class="botao principal" onclick={cartaoJa} disabled={criandoJa}
+                  title="Cria já o cartão com esta frase do texto, o significado do dicionário e o áudio da frase">Criar o cartão agora</button>
+              {/if}
+              <button class="botao" class:principal={escolhida.frase === null || !escolhida.verbete?.sentidos[0]} class:marcada={separadas.includes(escolhida.lema)} onclick={() => separar(escolhida!.lema)}
+                title="Separa a palavra para escolher outra frase na fábrica de cartões">
+                {separadas.includes(escolhida.lema) ? "Na lista da fábrica ✓" : criadasJa.has(escolhida.lema) ? "Outro cartão na fábrica" : "Escolher a frase na fábrica"}
               </button>
+              {#if criadasJa.has(escolhida.lema)}<span class="feito" role="status">Cartão criado ✓</span>{/if}
               {#if e === "sei"}
                 <button class="botao" onclick={() => jaSei(escolhida!.lema, false)}>Desfazer o "já sei"</button>
               {:else if !CONHECIDOS.includes(e)}
                 <button class="botao" onclick={() => jaSei(escolhida!.lema, true)} title="Some do destaque de palavras novas">Já sei</button>
               {/if}
             </div>
+            {#if avisoCartao}<p class="aviso-cartao" role="status">{avisoCartao}</p>{/if}
           </section>
         {:else}
           <section class="bloco como-ler">
@@ -576,6 +655,10 @@
   .def { color: var(--grafite); font-size: var(--t-1); }
   .acoes-painel { display: flex; gap: var(--e2); flex-wrap: wrap; }
   .acoes-painel .marcada { filter: saturate(0.6); }
+  .acoes-painel .feito { align-self: center; color: var(--certo-texto); font-weight: 600; }
+  .lido { color: var(--certo-texto); font-weight: 600; }
+  .serie { margin: var(--e4) 0 0; color: var(--grafite); font-size: var(--t-1); }
+  .aviso-cartao { margin: var(--e2) 0 0; font-size: var(--t-1); color: var(--grafite); }
   .lista-separadas { color: var(--tinta) !important; font-size: var(--t0) !important; }
 
   /* abaixo de 1100 px o painel desce; a palavra tocada vira uma folha presa embaixo da tela */

@@ -39,7 +39,7 @@
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
     | { nome: "oclusao" }
-    | { nome: "baralhos"; buscar?: boolean; consulta?: string };
+    | { nome: "baralhos"; buscar?: boolean; consulta?: string; opcoes?: number };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar a tela ao voltar a ela
   let estado = $state<Estado | null>(null);
@@ -259,14 +259,14 @@
         onbaralhos={() => irPara("baralhos")} onouvir={() => { irPara("escuta"); tela = { nome: "escuta", modo: "hoje" }; }} />
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} focarBusca={tela.buscar} consultaInicial={tela.consulta} onoclusao={() => irPara("oclusao")}
+        <Baralhos onestudar={estudar} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
           onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
+        <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} onopcoes={(id) => { irPara("baralhos"); tela = { nome: "baralhos", opcoes: id }; }} onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
