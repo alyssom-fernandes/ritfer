@@ -66,10 +66,10 @@
   </p>
 
   {#if feitasHoje > 0}
-    <div class="feito" aria-label="Hoje: {feitasHoje} de {calculo.cota}">
+    <div class="feito" aria-label={feitasHoje >= calculo.cota ? `Hoje: cota cumprida, ${feitasHoje} feitas` : `Hoje: ${feitasHoje} de ${calculo.cota}`}>
       <span class="trilho"><span class="cheio" style:width="{Math.min(100, (feitasHoje / Math.max(1, calculo.cota)) * 100)}%"></span></span>
       <span>
-        {#if feitasHoje >= calculo.cota}<strong>{feitasHoje}</strong> de {calculo.cota} feitas, cota cumprida{:else}<strong>{feitasHoje}</strong> de {calculo.cota} feitas{/if}
+        {#if feitasHoje >= calculo.cota}Cota de hoje cumprida: <strong>{feitasHoje}</strong> {feitasHoje === 1 ? "feita" : "feitas"}{:else}<strong>{feitasHoje}</strong> de {calculo.cota} feitas{/if}
       </span>
     </div>
   {/if}

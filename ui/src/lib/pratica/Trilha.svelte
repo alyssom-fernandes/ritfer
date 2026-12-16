@@ -10,7 +10,7 @@
   import { onMount } from "svelte";
   import Dica from "../Dica.svelte";
   import { trilha, contrastes, dialogos, roleplays, perguntas, pares, type Capacidade, type PassoTrilha } from "./conteudo";
-  import { estadosDosPassos, type EstadoPasso } from "./dominio";
+  import { estadosDosPassos, feito, PONTOS, type EstadoPasso } from "./dominio";
 
   let { onabrir }: { onabrir: (ex: string, arg?: string) => void } = $props();
   let caps = $state<Capacidade[]>([]);
@@ -32,7 +32,7 @@
       ]);
       const ests = await Promise.all(cs.map((c) => estadosDosPassos(c.passos)));
       estados = new Map(cs.map((c, n) => [c.id, ests[n]]));
-      aberta = cs.find((c) => !(ests[cs.indexOf(c)].every((e) => e === "dominado")))?.id ?? null;
+      aberta = cs.find((c) => !(ests[cs.indexOf(c)].every(feito)))?.id ?? null;
     } catch (e) { erro = (e as Error).message; }
   });
 
@@ -53,14 +53,16 @@
       case "historia": return onabrir("historias", `${p.tema}|${p.nivel}`);
     }
   }
-  const ROT_ESTADO: Record<EstadoPasso, string> = { "nao-iniciado": "Não começado", praticando: "Praticando", dominado: "Dominado" };
-  const dominadas = $derived(caps.filter((c) => estados.get(c.id)?.every((e) => e === "dominado")).length);
+  const ROT_ESTADO: Record<EstadoPasso, string> = { "nao-iniciado": "Não começado", tentou: "Tentou", familiar: "Familiar", proficiente: "Proficiente", dominado: "Dominado" };
+  const dominadas = $derived(caps.filter((c) => estados.get(c.id)?.every(feito)).length);
+  /** a capacidade em pontos (50 familiar, 80 proficiente, 100 dominado), de 0 a 100 */
+  const pontos = (es: EstadoPasso[]) => (es.length ? Math.round(es.reduce((s, e) => s + PONTOS[e], 0) / es.length) : 0);
 </script>
 
 <div class="pagina trilha">
   <header class="pagina-cabeca">
     <div>
-      <h1 tabindex="-1" class="com-dica">Trilha <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. Um passo fica dominado quando as últimas tentativas dele têm 80% de acerto ou mais; clicar em concluir não conta. Dá para começar por qualquer capacidade." /></h1>
+      <h1 tabindex="-1" class="com-dica">Trilha <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. Cada passo tem um nível, calculado das últimas tentativas: Tentou, Familiar (60 a 79% de acerto), Proficiente (80% ou mais: o passo conta como feito) e Dominado (proficiente de novo pelo menos 2 dias depois). O nível também desce se você errar. A porcentagem da capacidade soma 50, 80 e 100 pontos por passo; clicar em concluir não conta. Dá para começar por qualquer capacidade." /></h1>
       <p class="sub">{caps.length ? `${dominadas} de ${caps.length} capacidades dominadas.` : ""} O que você consegue fazer em inglês, passo a passo.</p>
     </div>
   </header>
@@ -68,13 +70,13 @@
   <ol class="caps">
     {#each caps as c, n (c.id)}
       {@const es = estados.get(c.id) ?? []}
-      {@const feitos = es.filter((e) => e === "dominado").length}
+      {@const feitos = es.filter(feito).length}
       <li class="cap" class:dominada={feitos === c.passos.length && c.passos.length > 0}>
         <button class="cabeca" onclick={() => (aberta = aberta === c.id ? null : c.id)} aria-expanded={aberta === c.id}>
           <span class="num" aria-hidden="true">{feitos === c.passos.length && c.passos.length ? "✓" : n + 1}</span>
           <span class="titulo">{c.titulo}</span>
-          <span class="meta">{c.nivel} · {feitos} de {c.passos.length} passos</span>
-          <span class="barra" aria-hidden="true"><span style="width:{c.passos.length ? (feitos / c.passos.length) * 100 : 0}%"></span></span>
+          <span class="meta">{c.nivel} · {feitos} de {c.passos.length} passos · {pontos(es)}%</span>
+          <span class="barra" aria-hidden="true"><span style="width:{pontos(es)}%"></span></span>
         </button>
         {#if aberta === c.id}
           <ul class="passos">
@@ -111,7 +113,8 @@
   .tipo { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
   .estado { font-size: var(--t-1); font-weight: 600; color: var(--grafite); }
   .estado.dominado { color: var(--nota-3-texto); }
-  .estado.praticando { color: var(--nota-2-texto); }
+  .estado.proficiente { color: var(--nota-4-texto); }
+  .estado.familiar, .estado.tentou { color: var(--nota-2-texto); }
   @media (max-width: 719px) {
     .passos { padding-left: var(--e3); }
     .passo { grid-template-columns: 1fr auto; }

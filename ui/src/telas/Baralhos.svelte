@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import Consultar from "../lib/Consultar.svelte";
+  import TelaAnki from "../lib/TelaAnki.svelte";
   import { onMount } from "svelte";
   import EditarNota from "../lib/EditarNota.svelte";
   import Icone from "../lib/Icone.svelte";
@@ -140,7 +141,7 @@
   }
 
   function tecla(e: KeyboardEvent) {
-    if (editar || consultando || e.altKey || e.metaKey) return;
+    if (editar || consultando || opcoes || e.altKey || e.metaKey) return;
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
     if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.key.toLowerCase() === "k" && e.ctrlKey)) {
       e.preventDefault();
@@ -174,12 +175,25 @@
   $effect(() => { try { localStorage.setItem("ritfer:busca-colunas", maisColunas ? "sim" : "nao"); } catch { /* sem armazenamento */ } });
   /** o baralho aberto em Consultar (rever sem contar) */
   let consultando = $state<string | null>(null);
+  /** as opções do baralho, na tela do próprio Anki (retenção, FSRS, limites, dias leves) */
+  let opcoes = $state<Baralho | null>(null);
+  let opcoesSalvas = $state("");
 </script>
 
 <svelte:window onkeydown={tecla} />
 
 {#if consultando}
   <Consultar baralho={consultando} onsair={() => (consultando = null)} />
+{:else if opcoes}
+  <div class="pagina tela">
+    <button class="voltar-pagina" onclick={() => (opcoes = null)}><Icone nome="voltar" tamanho={18} /> Baralhos</button>
+    <header class="pagina-cabeca">
+      <h1 tabindex="-1" class="com-dica">Opções de {opcoes.nome}<Dica rotulo="Sobre as opções" texto="É a tela de opções do próprio Anki, com o mesmo núcleo: o que você muda aqui vale no Anki do computador e no celular depois de sincronizar. As opções ficam numa predefinição, que pode servir a vários baralhos. Em FSRS: a retenção desejada (quanto você quer lembrar quando o cartão volta; mais alta, mais revisões), Otimizar (ajusta o ritmo ao seu histórico; uma vez por mês basta) e o simulador (quantas revisões por dia nas próximas semanas). Salve no botão do alto da tela." /></h1>
+    </header>
+    {#if opcoesSalvas}<p class="salvo" role="status">{opcoesSalvas}</p>{/if}
+    <TelaAnki rota="deck-options/{opcoes.id}" titulo="Opções do baralho" carregando="Abrindo as opções do baralho…"
+      onsalvo={() => { opcoesSalvas = "Opções salvas. Valem a partir do próximo cartão."; setTimeout(() => (opcoesSalvas = ""), 6000); }} />
+  </div>
 {:else}
 <div class="pagina tela">
   <header class="pagina-cabeca">
@@ -293,6 +307,7 @@
                   {:else}<span class="vao"></span>{/if}
                   <button class="estudar" onclick={() => estudar(b)}>{b.nome}</button>
                   {#if b.total && !b.filtrado}<button class="consultar" onclick={() => (consultando = b.nome)} aria-label="Consultar {b.nome} sem contar como revisão" title="Rever sem contar">Consultar</button>{/if}
+                  {#if !b.filtrado}<button class="consultar" onclick={() => { opcoes = b; opcoesSalvas = ""; scrollTo(0, 0); }} aria-label="Opções de {b.nome}: retenção, FSRS, limites" title="Retenção, FSRS e limites (a tela de opções do Anki)">Opções</button>{/if}
                   {#if b.filtrado}<span class="filtrado" title="Um baralho montado para uma sessão (o plano do Hoje monta o Recuperação). Ao estudar, cada cartão volta ao baralho de origem.">{b.total ? "sessão de hoje" : "vazio agora"}</span>{/if}
                 </span>
               </th>
@@ -432,6 +447,8 @@
   .consultar { margin-left: var(--e2); border: 0; background: none; color: var(--grafite); font: inherit; font-size: var(--t-1); cursor: pointer; padding: 4px 8px; border-radius: var(--r-controle); opacity: 0; }
   tr:hover .consultar, .consultar:focus-visible { opacity: 1; }
   .consultar:hover { color: var(--tinta); background: var(--ritmo-suave); }
+  .consultar + .consultar { margin-left: 0; }
+  .salvo { margin: 0 0 var(--e3); padding: var(--e2) var(--e3); border-radius: var(--r-controle); background: var(--certo-fundo); color: var(--certo-texto); font-weight: 600; }
   @media (hover: none) { .consultar { opacity: 1; } }
   .estudar {
     border: 0;

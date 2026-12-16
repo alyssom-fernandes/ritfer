@@ -18,11 +18,13 @@
     { id: "ler", rotulo: "Ler" }, { id: "praticar", rotulo: "Praticar" }, { id: "trilha", rotulo: "Trilha" },
   ];
   const CHAVE = "ritfer-ingles-aba";
-  let { abaInicial = null }: { abaInicial?: Aba | null } = $props();
+  let { abaInicial = null, exercicio = null }: { abaInicial?: Aba | null; exercicio?: string | null } = $props();
   const guardada = (() => { try { return localStorage.getItem(CHAVE) as Aba | null; } catch { return null; } })();
-  let aba = $state<Aba>(untrack(() => abaInicial) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
+  let aba = $state<Aba>(untrack(() => (exercicio ? "praticar" : abaInicial)) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
   /** pedido de abrir um exercício (da trilha ou de outra tela) */
-  let pedido = $state<{ ex: string; arg?: string; n: number } | null>(null);
+  // um exercício pedido de fora (a sessão do dia, no Hoje) abre direto na aba Praticar
+  const pedidoFora = untrack(() => exercicio);
+  let pedido = $state<{ ex: string; arg?: string; n: number; de?: "trilha" | "hoje" } | null>(pedidoFora ? { ex: pedidoFora, n: 1, de: "hoje" } : null);
 
   function escolher(a: Aba) {
     parar();
@@ -38,7 +40,7 @@
     document.getElementById(`aba-ingles-${prox}`)?.focus();
   }
   function abrirExercicio(ex: string, arg?: string) {
-    pedido = { ex, arg, n: (pedido?.n ?? 0) + 1 };
+    pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "trilha" };
     escolher("praticar");
   }
 </script>
@@ -57,7 +59,7 @@
       <Ler />
     {:else if aba === "praticar"}
       {#key pedido?.n}
-        {#await carregarPraticar() then m}<m.default {pedido} />{/await}
+        {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} />{/await}
       {/key}
     {:else}
       {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{/await}

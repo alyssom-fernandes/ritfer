@@ -10,13 +10,19 @@
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { calcularSequencia, MAX_FOLGAS } from "../lib/sequencia";
   import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
+  import { recomendacaoAgora } from "../lib/pratica/catalogo";
+  import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
+  import { eventos as eventosPratica } from "../lib/pratica/armazem";
+  import { temChaveIa } from "../lib/idioma/ia";
 
-  let { onestudar, onbaralhos, ondados, onouvir, onler, onnovo, comecarJa = false, sincroniza = false, online = true }: {
+  let { onestudar, onbaralhos, ondados, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
     onbaralhos: () => void;
     ondados: () => void;
     onouvir?: () => void;
     onler?: () => void;
+    /** abre um exercício da prática (a continuação da sessão do dia) */
+    onpraticar?: (ex: string) => void;
     onnovo?: () => void;
     /** veio do "Estudar agora" de outra área: começa a sessão assim que o Hoje carrega */
     comecarJa?: boolean;
@@ -87,6 +93,33 @@
     try { localStorage.setItem("ritfer:vista-ritmo", v); } catch { /* sem localStorage: vale só agora */ }
   }
 
+  // a sessão do dia continua depois das revisões: uma prática recomendada e os destaques que voltam
+  let recomendada = $state<{ ex: string; titulo: string; min: number; motivo: string } | null>(null);
+  let destaquesHoje = $state(0);
+  // a semana do calendário (de segunda a hoje): dias com cartões ou com prática
+  const segunda = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
+  const chaveDia = (ms: number) => { const d = new Date(ms); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+  let diasPratica = $state(new Set<string>());
+  onMount(async () => {
+    try { diasPratica = new Set((await eventosPratica({ desde: segunda.getTime() })).map((e) => chaveDia(e.em))); } catch { /* sem prática neste aparelho */ }
+  });
+  const diasSemana = $derived.by(() => {
+    const s = new Set(diasPratica);
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    for (const d of dias) {
+      if (d.revisoes <= 0) continue;
+      const t = hoje.getTime() - d.dias_atras * 86_400_000;
+      if (t >= segunda.getTime()) s.add(chaveDia(t));
+    }
+    return s.size;
+  });
+  onMount(async () => {
+    try {
+      const [r, d] = await Promise.all([recomendacaoAgora(!temChaveIa()), destaquesVencidos()]);
+      recomendada = r ? { ex: r.c.ex, titulo: r.c.titulo, min: r.c.min, motivo: r.motivo } : null;
+      destaquesHoje = d.length;
+    } catch { /* sem a prática neste aparelho: a seção fica como era */ }
+  });
   onMount(async () => {
     try {
       const [r, h, b, p] = await Promise.all([
@@ -139,7 +172,6 @@
   );
   const feitasHoje = $derived(dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
   const seq = $derived(calcularSequencia(dias));
-  const naSemana = $derived(dias.filter((d) => d.dias_atras < 7 && d.revisoes > 0).length);
   const noMes = $derived(dias.filter((d) => d.dias_atras < new Date().getDate() && d.revisoes > 0).length);
   const nomeMes = new Date().toLocaleDateString("pt-BR", { month: "long" });
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
@@ -204,11 +236,18 @@
 {:else if resumo}
   <div class="hoje">
     <header class="estado">
+      {#if habito.porque}<p class="porque" title="Ajustes, Hábito e metas">{habito.porque}</p>{/if}
       <h1 tabindex="-1">{titulo}</h1>
       <p class="sub">
         {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}
         em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
+      {#if (resumo.dias_sem_estudar ?? 0) >= 3}
+        <!-- a volta depois de uma pausa: sem sermão e sem a pilha como castigo; começar pequeno -->
+        <p class="volta">Bom te ver de volta. Hoje vale começar pela meta mínima ({habito.meta} {habito.meta === 1 ? "cartão" : "cartões"}); o resto o plano espalha pelos próximos dias.</p>
+      {:else if habito.gatilho}
+        <p class="gatilho">{habito.gatilho}</p>
+      {/if}
       {#if !sincroniza}
         <p class="sync">Só neste aparelho. <button class="todos" onclick={ondados}>Ligar a sincronização</button></p>
       {/if}
@@ -246,7 +285,8 @@
         {:else}
           <span>A sequência de dias começa com a primeira revisão de hoje.</span>
         {/if}
-        <span><strong>{naSemana}</strong> de 7 dias nesta semana · {noMes} {noMes === 1 ? "dia" : "dias"} em {nomeMes}</span>
+        <span class="com-dica"><strong>{diasSemana}</strong> de {habito.semana ?? 4} dias na semana{diasSemana >= (habito.semana ?? 4) ? " ✓" : ""} · {noMes} {noMes === 1 ? "dia" : "dias"} em {nomeMes}
+          <Dica rotulo="Meta da semana" texto="Dias com estudo nesta semana (de segunda a hoje), em qualquer ordem: cartões e prática de inglês contam. Meta não cumprida não vira dívida para a próxima. Muda em Ajustes, Hábito e metas." /></span>
         <span class="com-dica">{feitasHoje >= habito.meta ? "Meta mínima de hoje feita" : `Meta mínima: ${feitasHoje} de ${habito.meta}`}
           <Dica rotulo="Meta mínima" texto="Um número pequeno de cartões que já faz o dia contar, para os dias corridos. Muda em Ajustes, Hábito e metas." /></span>
       </div>
@@ -297,8 +337,15 @@
 
 
     <section class="outras" aria-labelledby="t-outras">
-      <h2 id="t-outras">Outras formas de estudar</h2>
+      <h2 id="t-outras" class="com-dica">Depois das revisões <Dica rotulo="A sessão do dia" texto="Cartões primeiro; depois, uma prática curta escolhida pelo que você menos fez ou mais errou nas últimas duas semanas, e os destaques do leitor que voltam hoje. Nada disso mexe nas revisões." /></h2>
       <ul>
+        {#if recomendada && onpraticar}
+          <li><button class="recomendada" title={recomendada.motivo} onclick={() => onpraticar(recomendada!.ex)}><span class="i"><Icone nome="estudar" /></span>
+            <span class="txt"><strong>{recomendada.titulo}</strong> <span class="min">cerca de {recomendada.min} min</span><span class="motivo">{recomendada.motivo}</span></span></button></li>
+        {/if}
+        {#if destaquesHoje && onpraticar}
+          <li><button onclick={() => onpraticar("destaques")}><span class="i"><Icone nome="historico" /></span><strong>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</strong></button></li>
+        {/if}
         {#if onouvir}
           <li><button onclick={onouvir}><span class="i"><Icone nome="ouvir" /></span><strong>Ouvir as revisões em voz alta</strong></button></li>
         {/if}
@@ -498,6 +545,11 @@
   .carregando { height: 60vh; }
 
   /* janela média: a sessão de hoje fica à direita, e baralhos e outras formas vão para baixo do ano */
+  /* janela baixa (1366×768 com o Windows a 125 % dá ~1093×614): o mesmo conteúdo, com menos ar,
+     para a sessão e o botão continuarem na primeira dobra; abaixo disso, a página rola */
+  @media (max-height: 660px) and (min-width: 900px) {
+    .hoje { padding-top: var(--e4); padding-bottom: var(--e4); row-gap: var(--e4); }
+  }
   @media (max-height: 600px) and (min-width: 900px) {
     .hoje { padding-top: var(--e4); row-gap: var(--e4); }
     h1 { font-size: var(--t4); }
@@ -519,4 +571,12 @@
     h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }
     .sub { font-size: var(--t0); }
   }
+  .recomendada .txt { display: grid; gap: 2px; text-align: left; }
+  .recomendada .min { color: var(--grafite); font-size: var(--t-1); font-weight: 500; }
+  .recomendada .motivo { color: var(--ritmo); font-size: var(--t-1); font-weight: 500; }
+  @media (max-height: 660px) and (min-width: 900px) { .recomendada .motivo { display: none; } }
+  .porque { margin: 0 0 4px; color: var(--ritmo); font-weight: 650; font-size: var(--t0); }
+  .volta, .gatilho { margin: 4px 0 0; color: var(--grafite); font-size: var(--t0); max-width: 52ch; }
+  .volta { color: var(--tinta); }
+  @media (max-height: 660px) and (min-width: 900px) { .gatilho { display: none; } }
 </style>

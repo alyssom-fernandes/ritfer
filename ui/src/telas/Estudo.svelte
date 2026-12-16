@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import { fly, fade } from "svelte/transition";
+  import { fly, fade } from "../lib/movimento.svelte";
   import { cubicOut, quintOut } from "svelte/easing";
   import Compasso from "../lib/Compasso.svelte";
   import PalcoCartao from "../lib/PalcoCartao.svelte";
@@ -213,7 +213,17 @@
     fraseAberta = false;
     inicioCartao = performance.now();
     if (f.cartao) tocar(sons(f.cartao.frente), falasDoLado(f.cartao, "frente"));
+    // um minuto parado no mesmo cartão (a ideia do Speed Focus do Anki): um lembrete, sem decidir nada
+    clearTimeout(lento);
+    if (f.cartao) lento = setTimeout(() => {
+      if (editando || document.hidden) return;
+      aviso = revelado
+        ? "Mais de um minuto neste cartão. Na dúvida entre duas notas, a mais baixa é a mais honesta."
+        : "Mais de um minuto neste cartão. Se não vem, revele e marque De novo: ele volta logo, com a resposta fresca.";
+    }, 60_000);
   }
+  let lento: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => () => clearTimeout(lento));
 
   async function carregar() {
     novoCartao(await nucleo.fila());
@@ -234,16 +244,20 @@
   }
   const ladoAtual = () => cartao ? falasDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso) : [];
 
-  function tocar(lista: string[], falas: Fala[] = []) {
+  /** idiomas sem voz neste aparelho: na leitura automática, só uma nota ao lado do "Ouvir de novo" */
+  let semVoz = $state<string[]>([]);
+  function tocar(lista: string[], falas: Fala[] = [], pedido = false) {
     tocando?.pause();
     calar();
     let i = 0;
     const proximo = () => {
       if (i >= lista.length) {
         if (falas.length) falar(falas, prefVoz.velocidade).then((faltam) => {
-          // avisa uma vez por sessão e por idioma, em vez de ler com a voz errada
+          // não lê com a voz errada; na leitura automática não interrompe: fica uma nota junto do
+          // "Ouvir de novo". O aviso aparece quando a pessoa pede para ouvir (R ou o botão).
+          if (faltam.length) semVoz = [...new Set([...semVoz, ...faltam])];
           const novos = faltam.filter((l) => !avisados.has(l));
-          if (!novos.length) return;
+          if (!pedido || !novos.length || metaFeita || acabou) return;
           novos.forEach((l) => avisados.add(l));
           aviso = `Este aparelho não tem voz para ${novos.join(", ")}. No Windows: Configurações > Hora e idioma > Fala.`;
         });
@@ -432,7 +446,7 @@
       if (e.key === "Enter") { e.preventDefault(); onsair(); }
       return;
     }
-    if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual()); return; }
+    if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual(), true); return; }
     if ((e.key === "g" || e.key === "G") && gravadorVisivel) { e.preventDefault(); alternarGravacao(); return; }
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S") { tirar("suspender"); return; }
@@ -554,7 +568,7 @@
       <div class="cena">
         {#if cartao}
           {#key cartao.id}
-            <div class="cartao" in:fly={{ y: 20, duration: 240, easing: quintOut, opacity: 0 }} out:fly={{ y: saidaY, duration: 130, easing: cubicOut, opacity: 0 }}>
+            <div class="cartao" in:fly={{ y: 20, duration: 200, easing: quintOut, opacity: 0 }} out:fly={{ y: saidaY, duration: 120, easing: cubicOut, opacity: 0 }}>
               <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} />
             </div>
           {/key}
@@ -597,6 +611,16 @@
                   <input bind:value={novaDica} use:focar placeholder="Uma associação, um som parecido, uma imagem mental" aria-label="Dica para lembrar este cartão" />
                   <button type="submit" disabled={!novaDica.trim()}>Guardar</button>
                 </form>
+              {:else if (cartao.lapsos ?? 0) >= 4}
+                <!-- a clínica do cartão difícil: esquecido 4 vezes ou mais costuma ser o cartão, não a pessoa -->
+                <div class="clinica" role="note">
+                  <p>Esquecido {cartao.lapsos} vezes. Costuma ser o cartão, não você.</p>
+                  <div class="clinica-acoes">
+                    <button class="pedir-dica" onclick={editar} title="Uma pergunta só, mais contexto, ou dividir em dois cartões">Reescrever <kbd>E</kbd></button>
+                    <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Criar uma dica</button>
+                    <button class="pedir-dica" onclick={() => tirar("suspender")} title="Sai das revisões até você reativar (Baralhos, Suspensos)">Deixar de lado</button>
+                  </div>
+                </div>
               {:else}
                 <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Este cartão está difícil: criar uma dica para lembrar</button>
               {/if}
@@ -630,7 +654,8 @@
               Desfazer <kbd>Ctrl Z</kbd>
             </button>
             {#if sons(cartao.frente).length || sons(cartao.verso).length || ladoAtual().length}
-              <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual())}>Ouvir de novo <kbd>R</kbd></button>
+              <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual(), true)}
+                title={semVoz.length ? `Este aparelho não tem voz para ${semVoz.join(", ")}` : undefined}>Ouvir de novo{#if semVoz.length}<span class="sem-voz"> (sem voz {semVoz.join(", ")})</span>{/if} <kbd>R</kbd></button>
             {/if}
             {#if gravadorVisivel}
               <button class:gravando={!!gravacao} onclick={alternarGravacao} aria-pressed={!!gravacao}
@@ -664,7 +689,7 @@
 
   <p class="so-leitor" aria-live="polite">{anuncio}</p>
   {#if aviso}
-    <div class="aviso" role="status" transition:fly={{ y: 8, duration: 200 }}>{aviso}</div>
+    <div class="aviso" role="status" transition:fly={{ y: -8, duration: 200 }}>{aviso}</div>
   {/if}
 </div>
 
@@ -730,6 +755,10 @@
   .nova-dica input { flex: 1; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 8px 10px; }
   .nova-dica button, .pedir-dica { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 6px 12px; cursor: pointer; }
   .pedir-dica { display: block; margin: 0 auto var(--e2); color: var(--grafite); font-size: var(--t-1); }
+  .clinica { display: grid; justify-items: center; gap: var(--e1); margin: 0 auto var(--e2); text-align: center; }
+  .clinica p { margin: 0; color: var(--quase-texto); font-size: var(--t-1); font-weight: 600; }
+  .clinica-acoes { display: flex; flex-wrap: wrap; gap: var(--e2); justify-content: center; }
+  .clinica-acoes .pedir-dica { margin: 0; }
   .explicacao { margin: 0 0 var(--e2); padding: 8px 12px; border-left: 3px solid var(--marca); background: var(--superficie); border-radius: 0 var(--r-controle) var(--r-controle) 0; }
   .digitar { display: grid; }
   .digitar input {
@@ -883,10 +912,11 @@
   .acoes .primario:active { transform: translateY(3px); box-shadow: none; }
   .acoes .primario kbd { border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); }
 
+  .sem-voz { color: var(--grafite); font-weight: 400; }
   .aviso {
     position: fixed;
     left: 50%;
-    bottom: var(--e5);
+    top: calc(var(--e5) + env(safe-area-inset-top));
     transform: translateX(-50%);
     background: var(--tinta);
     color: var(--papel);

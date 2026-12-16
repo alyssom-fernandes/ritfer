@@ -10,11 +10,13 @@
   import { onMount } from "svelte";
   import Dica from "../Dica.svelte";
   import Retrospectiva from "./Retrospectiva.svelte";
-  import { errosPendentes, eventos, tempoTotal, type ErroPadrao, type TipoTempo } from "./armazem";
+  import SuaSemana from "./SuaSemana.svelte";
+  import { errosPendentes, eventos, exportarPratica, importarPratica, tempoTotal, type ErroPadrao, type TipoTempo } from "./armazem";
   import { dominioPorHabilidade } from "./dominio";
   import { conhecimento, type Conhecimento } from "../idioma/conhecidas";
   import { nucleo } from "../nucleo";
 
+  let { onpraticar }: { onpraticar?: (ex: string) => void } = $props();
   let tempo7 = $state<Record<TipoTempo, number> | null>(null);
   let tempoTudo = $state<Record<TipoTempo, number> | null>(null);
   let dominio = $state<Awaited<ReturnType<typeof dominioPorHabilidade>>>([]);
@@ -48,12 +50,38 @@
     if (min < 60) return `${min} min`;
     return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")}`;
   }
+  // horas de input (ler, ouvir, ver) com marcos de volume: pontos de referência, não um nível
+  const MARCOS = [10, 25, 50, 100, 150, 300, 600, 1000, 1500];
+  const input = $derived.by(() => {
+    if (!tempoTudo) return null;
+    const h = (tempoTudo.leitura + tempoTudo.escuta + tempoTudo.video) / 3_600_000;
+    const proximo = MARCOS.find((m) => m > h) ?? null;
+    const anterior = [...MARCOS].reverse().find((m) => m <= h) ?? 0;
+    return { h, proximo, fracao: proximo ? (h - anterior) / (proximo - anterior) : 1 };
+  });
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
   const conhecidas = $derived.by(() => {
     if (!k) return null;
     const c = k.contagem();
     return { total: c.aprendida + c.sei + c.vista + c.suposta, aprendida: c.aprendida, sei: c.sei, suposta: c.suposta, estudando: c.estudando };
   });
+  let importado = $state("");
+  async function importarTudo(e: Event) {
+    const f = (e.currentTarget as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try {
+      const n = await importarPratica(await f.text());
+      importado = `Juntado: ${n.eventos} itens de prática, ${n.erros} erros, ${n.candidatos} palavras guardadas, ${n.valores} outros valores. Nada daqui foi apagado.`;
+    } catch (err) { importado = err instanceof Error ? err.message : String(err); }
+    (e.currentTarget as HTMLInputElement).value = "";
+  }
+  async function exportarTudo() {
+    const url = URL.createObjectURL(new Blob([await exportarPratica()], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `ritfer-pratica-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
   function exportar() {
     if (!k) return;
     const NOME_ESTADO: Record<string, string> = { aprendida: "aprendida num cartão", estudando: "em estudo", sei: "marcada como sabida", vista: "aparece nos cartões", suposta: "indicada pelo teste" };
@@ -71,9 +99,16 @@
   }
 </script>
 
+<SuaSemana />
+
 <div class="grade">
   <section class="bloco" aria-labelledby="t-horas">
     <h2 id="t-horas" class="com-dica">Tempo com o inglês <Dica rotulo="Como o tempo é contado" texto="Leitura conta com um texto aberto no leitor; escuta, com áudio tocando na prática; vídeo, com o vídeo tocando; fala, com o gravador ligado. Só neste aparelho, e só com a janela à vista." /></h2>
+    {#if input}
+      <p class="marco"><strong>{input.h < 10 ? input.h.toFixed(1).replace(".", ",") : Math.floor(input.h)} h</strong> de leitura, escuta e vídeo{#if input.proximo}; a próxima marca é {input.proximo} h{/if}.
+        <Dica rotulo="Sobre as marcas" texto="Só contam ler, ouvir e ver (a fala fica à parte). As marcas são pontos de referência de volume, como os que alguns métodos de input publicam; não garantem um nível." /></p>
+      <div class="barra-marco" aria-hidden="true"><span style="transform: scaleX({input.fracao})"></span></div>
+    {/if}
     {#if tempoTudo}
       <table class="tabela">
         <thead><tr><th scope="col">Tipo</th><th scope="col" class="n">7 dias</th><th scope="col" class="n">Desde o começo</th></tr></thead>
@@ -92,6 +127,10 @@
       <p class="grande"><strong>{conhecidas.total.toLocaleString("pt-BR")}</strong></p>
       <p>{conhecidas.aprendida.toLocaleString("pt-BR")} aprendidas em cartões, {conhecidas.sei.toLocaleString("pt-BR")} marcadas como sabidas, {conhecidas.suposta.toLocaleString("pt-BR")} indicadas pelo teste; {conhecidas.estudando.toLocaleString("pt-BR")} em estudo.</p>
       <button class="botao" onclick={exportar}>Exportar a lista (CSV)</button>
+      <button class="botao" onclick={exportarTudo} title="Eventos, erros, palavras guardadas e tempo deste aparelho, em JSON (sem as gravações de voz)">Exportar toda a prática (JSON)</button>
+      <label class="botao importar" title="Junta aqui a prática exportada de outro aparelho; nada daqui é apagado">Importar prática de outro aparelho
+        <input type="file" accept=".json,application/json" onchange={importarTudo} class="so-leitor" /></label>
+      {#if importado}<p class="nota" role="status">{importado}</p>{/if}
     {/if}
   </section>
 
@@ -118,7 +157,8 @@
     <h2 id="t-erros">Erros que mais voltam</h2>
     {#if erros.length}
       <ol class="erros">{#each erros.slice(0, 5) as e (e.padrao)}<li>{e.rotulo} <small>({e.vezes} {e.vezes === 1 ? "vez" : "vezes"})</small></li>{/each}</ol>
-      <p>Em Inglês, Praticar, Banco de erros, cada um tem um exercício de reparo.</p>
+      {#if onpraticar}<button class="botao" onclick={() => onpraticar("erros")}>Treinar esses erros</button>
+      {:else}<p>Em Inglês, Praticar, Banco de erros, cada um tem um exercício de reparo.</p>{/if}
     {:else}<p>Nenhum erro esperando reparo.</p>{/if}
   </section>
 
@@ -147,4 +187,9 @@
   .bloco > .botao { justify-self: start; }
   .erros { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
   .erros small { color: var(--grafite); }
+  .marco { margin: 0 0 var(--e2); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .marco strong { font-size: var(--t2); }
+  .barra-marco { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; margin-bottom: var(--e3); }
+  .barra-marco span { display: block; height: 100%; background: var(--marca); transform-origin: left; }
+  .importar { cursor: pointer; }
 </style>

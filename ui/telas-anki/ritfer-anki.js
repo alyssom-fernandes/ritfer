@@ -3,10 +3,11 @@
 // Licença: GNU AGPL-3.0-or-later
 //
 // ui/tools/telas-anki.mjs põe este arquivo (e ritfer-anki.css) no index.html copiado de
-// anki-upstream/out/sveltekit. Só duas coisas:
+// anki-upstream/out/sveltekit. Três coisas:
 // - manda à interface do Ritfer a altura do conteúdo, para o iframe crescer com ele;
 // - `bridgeCommand`: no Anki do computador, clicar numa barra abre o navegador de cartões
-//   (pycmd do Qt). Aqui não há Qt: o pedido vai à interface, que decide o que fazer.
+//   (pycmd do Qt). Aqui não há Qt: o pedido vai à interface, que decide o que fazer;
+// - nas opções do baralho, avisa a interface quando as opções foram salvas.
 (() => {
   if (window.parent === window) return;
   let ultima = 0;
@@ -49,6 +50,21 @@
       pendente = false;
       medir();
     });
+  };
+  // a tela de opções do baralho: no Anki do computador, salvar fecha a janela (Qt). Aqui a
+  // interface do Ritfer é avisada de que as opções foram gravadas e decide o que mostrar.
+  const buscar = window.fetch.bind(window);
+  window.fetch = async (...args) => {
+    const resposta = await buscar(...args);
+    try {
+      const url = String(args[0] && args[0].url ? args[0].url : args[0]);
+      if (url.includes("/_anki/updateDeckConfigs") && resposta.ok) {
+        window.parent.postMessage({ ritferTela: "salvo" }, "*");
+      }
+    } catch {
+      // só um aviso: a resposta segue para a tela do Anki do mesmo jeito
+    }
+    return resposta;
   };
   window.bridgeCommand = (comando) => {
     window.parent.postMessage({ ritferTela: "comando", comando: String(comando) }, "*");

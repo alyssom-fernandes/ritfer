@@ -67,7 +67,7 @@
       <button class="botao" onclick={() => ir(-1)} disabled={i === 0} aria-label="Cartão anterior">‹ Anterior</button>
       {#if !revelado}<button class="botao principal" onclick={() => (revelado = true)}>Mostrar a resposta <kbd>Espaço</kbd></button>
       {:else}<button class="botao principal" onclick={() => ir(1)} disabled={i >= cartoes.length - 1}>Próximo <kbd>Espaço</kbd></button>{/if}
-      <button class="botao" onclick={() => ir(1)} disabled={i >= cartoes.length - 1} aria-label="Próximo cartão">Próximo ›</button>
+      {#if !revelado}<button class="botao" onclick={() => ir(1)} disabled={i >= cartoes.length - 1} aria-label="Pular para o próximo cartão sem ver a resposta">Pular ›</button>{/if}
     </div>
   {/if}
 </div>

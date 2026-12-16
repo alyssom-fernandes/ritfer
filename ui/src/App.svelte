@@ -5,7 +5,7 @@
   explicação tem um "?" (lib/Dica.svelte). Entre 720 e 1099 px a barra vira um trilho de ícones com rótulo;
   no celular, uma barra embaixo, ao alcance do polegar. O estudo é modo de foco, sem a barra.
   Sem coleção aberta, a primeira abertura oferece importar um backup do Anki ou começar do zero.
-  Ctrl+K (ou "/" fora de um campo de texto) leva à busca de cartões.
+  Ctrl+K (ou "/" fora de um campo de texto) abre a paleta de ações (lib/Paleta.svelte), que começa pela busca de cartões.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -20,10 +20,13 @@
   import Relatorios from "./telas/Relatorios.svelte";
   import Oclusao from "./lib/Oclusao.svelte";
   import NovoCartao from "./lib/NovoCartao.svelte";
+  import Paleta, { type Acao } from "./lib/Paleta.svelte";
   import Guia from "./lib/Guia.svelte";
   import BoasVindas from "./telas/BoasVindas.svelte";
-  import { nucleo, type Estado } from "./lib/nucleo";
+  import { emTauri, nucleo, type Estado } from "./lib/nucleo";
   import { vigiarLembrete } from "./lib/habito";
+  import { imersao } from "./lib/imersao.svelte";
+  import { anuncio } from "./lib/anuncio.svelte";
 
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
   type Tela =
@@ -32,7 +35,7 @@
     | { nome: "inicio"; comecar?: boolean }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number }
     | { nome: "dados" }
-    | { nome: "ler" }
+    | { nome: "ler"; ex?: string }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
     | { nome: "oclusao" }
@@ -43,6 +46,19 @@
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
   let guiaAberto = $state(false);
+  let paletaAberta = $state(false);
+  const ACOES_PALETA: Acao[] = [
+    { id: "estudar", rotulo: "Estudar agora", grupo: "Hoje", fazer: () => estudarAgora() },
+    { id: "novo", rotulo: "Novo cartão", grupo: "Cartões", fazer: () => (novoAberto = true) },
+    { id: "escuta", rotulo: "Ouvir as revisões em voz alta", grupo: "Hoje", fazer: () => irPara("escuta") },
+    { id: "hoje", rotulo: "Hoje", grupo: "Ir para", fazer: () => irPara("inicio") },
+    { id: "ingles", rotulo: "Inglês: ler, praticar e trilha", grupo: "Ir para", fazer: () => irPara("ler") },
+    { id: "baralhos", rotulo: "Baralhos e opções de cada baralho", grupo: "Ir para", fazer: () => irPara("baralhos") },
+    { id: "oclusao", rotulo: "Cartão de imagem (oclusão)", grupo: "Cartões", fazer: () => irPara("oclusao") },
+    { id: "relatorios", rotulo: "Relatórios e sua semana", grupo: "Ir para", fazer: () => irPara("relatorios") },
+    { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
+    { id: "guia", rotulo: "Visita guiada", grupo: "Ajuda", fazer: () => (guiaAberto = true) },
+  ];
   $effect(() => {
     const ligar = () => (online = true);
     const desligar = () => (online = false);
@@ -101,6 +117,34 @@
     }
     // o lembrete do app no Windows (Ajustes, Hábito e metas): confere a cada minuto
     if (e?.aberta) vigiarLembrete();
+    // no celular, o campo em que se vai digitar sobe para o meio da área visível quando o
+    // teclado abre (o visualViewport encolhe), para o teclado não cobrir o campo nem o botão
+    if (matchMedia("(pointer: coarse)").matches) {
+      addEventListener("focusin", (ev) => {
+        const alvo = ev.target as HTMLElement | null;
+        if (!alvo?.matches?.("input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, [contenteditable]")) return;
+        const centralizar = () => alvo.scrollIntoView({ block: "center", behavior: "smooth" });
+        const vv = window.visualViewport;
+        if (vv) {
+          const uma = () => { vv.removeEventListener("resize", uma); centralizar(); };
+          vv.addEventListener("resize", uma);
+          setTimeout(() => { vv.removeEventListener("resize", uma); }, 900);
+        }
+        setTimeout(centralizar, 350);
+      });
+    }
+    // no app de computador, um link para fora (target=_blank) abre no navegador do sistema
+    if (emTauri) {
+      addEventListener("click", (ev) => {
+        const a = (ev.target as HTMLElement | null)?.closest?.("a[target=_blank]") as HTMLAnchorElement | null;
+        if (!a || !a.href.startsWith("https://")) return;
+        ev.preventDefault();
+        void import("@tauri-apps/api/core").then(({ invoke }) => invoke("abrir_link", { url: a.href })).catch(() => {});
+      });
+    }
+    // PWA: pede ao navegador que não apague os dados deste aparelho por falta de espaço
+    // (o Safari do iPhone apaga o armazenamento de sites não instalados após 7 dias sem uso)
+    if (e?.aberta) void navigator.storage?.persist?.().catch(() => false);
   });
 
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0) {
@@ -124,7 +168,7 @@
     tela = { nome: "inicio", comecar: true };
     versao++;
   }
-  /** Ctrl+K ou "/" (fora de um campo de texto) abrem a busca, de qualquer tela com a barra. */
+  /** Ctrl+K ou "/" (fora de um campo de texto) abrem a paleta de ações, de qualquer tela com a barra. */
   function tecla(e: KeyboardEvent) {
     if (!comNavegacao || document.querySelector("dialog[open]")) return;
     // Alt+1..5 trocam de área; Alt+N abre o Novo cartão (de qualquer tela com a barra)
@@ -138,7 +182,7 @@
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
     if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.ctrlKey && e.key.toLowerCase() === "k")) {
       e.preventDefault();
-      irPara("baralhos", true);
+      paletaAberta = true;
     }
   }
 
@@ -155,7 +199,7 @@
 
 <svelte:window onkeydown={tecla} />
 
-<div class="app" class:com-navegacao={comNavegacao} class:foco={tela.nome === "estudo"}>
+<div class="app" class:com-navegacao={comNavegacao} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comNavegacao}
     <!-- a barra do topo: a marca, as cinco áreas numa cápsula (o realce desliza até a escolhida)
          e, à direita, buscar, criar, ajuda e estudar. A sincronização aparece no Hoje e em Ajustes.
@@ -206,6 +250,7 @@
       {#key versao}
         <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")}
           onouvir={() => irPara("escuta")} onler={() => irPara("ler")} onnovo={() => (novoAberto = true)}
+          onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }}
           sincroniza={!!estado?.servidor} {online}
           comecarJa={tela.comecar} />
       {/key}
@@ -221,13 +266,13 @@
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} />
+        <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles />
+        <Ingles exercicio={tela.ex ?? null} />
       {/key}
     {:else if tela.nome === "dados"}
       {#key versao}
@@ -249,6 +294,13 @@
   {/if}
 </div>
 
+<p class="so-leitor vivo" aria-live="polite" aria-atomic="true">{anuncio.texto}</p>
+
+{#if paletaAberta}
+  <Paleta acoes={ACOES_PALETA} onfechar={() => (paletaAberta = false)}
+    onbuscar={(t) => (t ? buscarCartoes(t) : irPara("baralhos", true))}
+    onexercicio={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
+{/if}
 {#if novoAberto}
   <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou && (tela.nome === "inicio" || tela.nome === "baralhos")) { versao++; } }} />
 {/if}
@@ -258,6 +310,8 @@
 
 <style>
   .app { min-height: 100dvh; }
+  /* a região viva única: fixa, para não somar altura à página */
+  .vivo { position: fixed; top: 0; left: 0; }
   main { min-width: 0; }
   main :global(h1:focus) { outline: none; }
 
@@ -440,6 +494,9 @@
       cursor: pointer;
     }
     .abas-celular button.ativo { color: var(--tinta); }
+    /* exercício aberto: a barra sai e o espaço dela volta para o exercício */
+    .app.imersivo .abas-celular { display: none; }
+    .app.com-navegacao.imersivo { padding-bottom: env(safe-area-inset-bottom); }
     .abas-celular button.ativo :global(.icone) {
       color: var(--marca-tinta);
       background: var(--marca);

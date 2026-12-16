@@ -8,6 +8,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Retorno from "./Retorno.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { eventos, registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
@@ -102,10 +103,11 @@
       {#if conferido === null}
         <button class="botao" onclick={conferir} disabled={!montada.length}>Conferir</button>
       {:else}
-        <p class="veredito" class:certo={conferido}>{conferido ? "Certo." : "Era assim:"}</p>
-        <p class="frase" lang="en">{atual.en}</p>
-        <p class="pt">{atual.pt}</p>
-        <button class="botao principal" onclick={proximo}>Próxima</button>
+        <Retorno estado={conferido ? "certo" : "erro"} titulo={conferido ? "Certo" : "Era assim"} acao={proximo} rotuloAcao="Próxima"
+          anuncio={conferido ? "" : `A frase é: ${atual.en}`}>
+          <p class="frase" lang="en">{atual.en}</p>
+          <p class="pt">{atual.pt}</p>
+        </Retorno>
       {/if}
     </section>
   {:else}
@@ -126,8 +128,6 @@
   .bloco-palavra { font: inherit; font-size: var(--t1); padding: 6px 12px; border-radius: var(--r-controle); border: 0; background: var(--superficie); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha-forte); cursor: pointer; }
   .bloco-palavra:disabled { opacity: 0.35; cursor: default; }
   .bloco-palavra.usado { background: var(--ritmo-suave); }
-  .veredito { font-weight: 650; margin: 0; color: var(--nota-1-texto); }
-  .veredito.certo { color: var(--nota-3-texto); }
   .frase { font-size: var(--t1); margin: 0; }
   .pt { color: var(--grafite); margin: 0; }
 </style>

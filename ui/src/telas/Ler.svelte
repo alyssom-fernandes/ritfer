@@ -19,6 +19,7 @@
   import ExplicarIa from "../lib/pratica/ExplicarIa.svelte";
   import { dividir, etiquetaDoTema, frasesDoTexto, type FraseTexto } from "../lib/pratica/leitura";
   import { guardarCandidato, cronometro } from "../lib/pratica/armazem";
+  import { destacar } from "../lib/pratica/destaques";
   import { ouvir as ouvirPratica, parar as pararAudio } from "../lib/pratica/audio";
 
   type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[] } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" };
@@ -70,6 +71,7 @@
   const COMUNS = new Set("a an the i you he she it we they me him her us them my your his its our their this that these those is are was were be been am do does did have has had will would can could shall should may might must to of in on at by for with from up down out over into about as and or but so if not no yes there here then than when where what who which how why all some any one two very too also just only even lot lots much many more most get got go went come came see saw say said make made take took know think want like look".split(" "));
 
   // ---------------------------------------------------------------- leitor
+  let destacadas = $state(new Set<string>());
   let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; formas: string[]; frase: number | null } | null>(null);
   let separadas = $state<string[]>([]);
   let guardadas = $state(new Set<string>());
@@ -394,11 +396,17 @@
             {#if escolhida.formas.length > 1}
               <p class="formas"><span>Formas:</span> <span lang="en">{escolhida.formas.join(", ")}</span></p>
             {/if}
+            <!-- a palavra dita por pessoas reais, em vídeos (YouGlish) e gravações (Forvo): só um link de busca -->
+            <p class="formas"><span>Ouvir em uso real:</span>
+              <a href="https://youglish.com/pronounce/{encodeURIComponent(escolhida.w)}/english" target="_blank" rel="noopener noreferrer">YouGlish</a> ·
+              <a href="https://forvo.com/word/{encodeURIComponent(escolhida.lema)}/#en" target="_blank" rel="noopener noreferrer">Forvo</a></p>
             {#if escolhida.frase !== null && frasesLeitor[escolhida.frase]}
               {@const fr = frasesLeitor[escolhida.frase]}
               <div class="acoes-painel">
                 <button class="botao pequeno" onclick={() => { fraseAtual = escolhida!.frase!; void ouvirPratica(fr.url, fr.t); }}>Ouvir a frase</button>
                 <button class="botao pequeno" onclick={guardarEscolhida} disabled={guardadas.has(escolhida.lema)}>{guardadas.has(escolhida.lema) ? "Guardada ✓" : "Guardar para depois"}</button>
+                <button class="botao pequeno" disabled={destacadas.has(fr.t)} title="A frase volta em 1, 3, 7, 14… dias no Praticar, com uma palavra escondida (não vira cartão)"
+                  onclick={async () => { await destacar(fr.t, vista && "texto" in vista && vista.texto ? vista.texto.titulo : "Leitor", fr.url); destacadas = new Set(destacadas).add(fr.t); }}>{destacadas.has(fr.t) ? "Destacada ✓" : "Destacar a frase"}</button>
               </div>
               {#key fr.t + escolhida.w}<ExplicarIa frase={fr.t} certa="" tentativa="" pedido={`Explique em português o sentido desta frase e o papel da palavra "${escolhida.w}" nela.`} />{/key}
             {/if}

@@ -8,6 +8,7 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Retorno from "./Retorno.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
   import { embaralhar, sistema, type Corrigir, type Natural, type Transformar } from "./conteudo";
   import { compararVarias, type Resultado } from "./comparar";
@@ -48,7 +49,10 @@
     fila = [...embaralhar(itens.filter((it) => !vistos.has(chave(it)))), ...embaralhar(itens.filter((it) => vistos.has(chave(it))))].slice(0, 8);
     i = 0; acertos = 0; limpar();
   }
-  function limpar() { escrito = ""; resultado = null; escolha = null; void tick().then(() => campo?.focus()); }
+  function limpar() { escrito = ""; resultado = null; escolha = null; dica = 0; void tick().then(() => campo?.focus()); }
+  // pista em degraus, só se a pessoa pedir: primeiro o ponto, depois as iniciais da resposta
+  let dica = $state(0);
+  const iniciais = (frase: string) => frase.split(/\s+/).map((w) => w.replace(/^([A-Za-z'])[A-Za-z']*/, (_, a: string) => a + "…")).join(" ");
   const atual = $derived(fila[i]);
 
   async function anotar(ok: boolean, pad: string | undefined, errado: string, certo: string) {
@@ -112,8 +116,9 @@
           {/each}
         </div>
         {#if escolha}
-          <p class="veredito" class:ok={escolha === atual.x.c}>{escolha === atual.x.c ? "Certo." : "A outra é mais natural."} {atual.x.e}</p>
-          <button class="botao principal" onclick={proximo}>Próxima <kbd>Enter</kbd></button>
+          <Retorno estado={escolha === atual.x.c ? "certo" : "erro"} titulo={escolha === atual.x.c ? "Certo" : "A outra é mais natural"} acao={proximo} rotuloAcao="Próxima" anuncio={atual.x.e}>
+            <p>{atual.x.e}</p>
+          </Retorno>
         {/if}
       {:else}
         <p class="pede">{atual.modo === "transformar" ? atual.x.pede : "Corrija a frase"}</p>
@@ -122,7 +127,11 @@
         <input id="sistema-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" spellcheck="false" readonly={!!resultado}
           placeholder={atual.modo === "corrigir" ? "Reescreva a frase certa" : "Escreva a frase transformada"} />
         {#if !resultado}
-          <button class="botao" onclick={conferir} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
+          <div class="linha-dica">
+            <button class="botao" onclick={conferir} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
+            {#if dica < 2}<button class="botao discreto" onclick={() => dica++}>{dica ? "Mais uma pista" : "Pista"}</button>{/if}
+          </div>
+          {#if dica >= 1}<p class="pista" role="status">{#if atual.x.padrao && ROTULOS_PADRAO[atual.x.padrao]}Ponto: {ROTULOS_PADRAO[atual.x.padrao]}.{:else}Pense no tempo verbal e na ordem das palavras.{/if}{#if dica >= 2} <span lang="en">{iniciais(atual.x.r[0])}</span>{/if}</p>{/if}
         {:else}
           <p class="diff" lang="en">
             {#each resultado.ops as op, k (k)}
@@ -132,10 +141,12 @@
               {:else}<span class="sobra"><s>{op.digitado}</s></span>{/if}{" "}
             {/each}
           </p>
-          <p class="veredito" class:ok={resultado.certo}>{resultado.certo ? "Certo." : "Uma resposta certa:"} {#if !resultado.certo}<span lang="en">{atual.x.r[0]}</span>{/if}</p>
-          {#if atual.modo === "corrigir"}<p class="explica">{atual.x.e}</p>{/if}
-          {#if !resultado.certo}<ExplicarIa frase={atual.x.f} certa={atual.x.r[0]} tentativa={escrito} />{/if}
-          <button class="botao principal" onclick={proximo}>Próxima <kbd>Enter</kbd></button>
+          <Retorno estado={resultado.certo ? "certo" : "erro"} titulo={resultado.certo ? "Certo" : "Ainda não"} acao={proximo} rotuloAcao="Próxima"
+            anuncio={resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`}>
+            {#if !resultado.certo}<p class="certa-r"><span class="rot">Uma resposta certa</span> <strong lang="en">{atual.x.r[0]}</strong></p>{/if}
+            {#if atual.modo === "corrigir"}<p class="explica">{atual.x.e}</p>{/if}
+            {#if !resultado.certo}<ExplicarIa frase={atual.x.f} certa={atual.x.r[0]} tentativa={escrito} />{/if}
+          </Retorno>
         {/if}
       {/if}
     </section>
@@ -160,15 +171,17 @@
   .ok { color: var(--nota-3-texto); }
   .erro { color: var(--nota-1-texto); font-weight: 700; }
   .erro s, .sobra s { color: var(--grafite); font-weight: 400; }
-  .veredito { font-weight: 650; margin: 0; color: var(--nota-1-texto); }
-  .veredito.ok { color: var(--nota-3-texto); }
-  .veredito span { color: var(--tinta); }
+  .certa-r { margin: 0; display: grid; gap: 2px; }
+  .certa-r .rot { color: var(--grafite); font-size: var(--t-1); }
+  .certa-r strong { font-size: var(--t1); }
   .explica { margin: 0; }
   .naturais { display: grid; gap: var(--e2); }
   .frase-op { justify-content: flex-start; text-align: left; font-size: var(--t1); }
   .frase-op:disabled { opacity: 1; }
   .frase-op.certa { box-shadow: inset 0 0 0 2px var(--nota-3); }
   .frase-op.errada { box-shadow: inset 0 0 0 2px var(--nota-1); }
-  .cartao-ex > .botao { justify-self: start; }
   .acoes { display: flex; gap: var(--e2); }
+  .linha-dica { display: flex; gap: var(--e2); flex-wrap: wrap; }
+  .discreto { color: var(--grafite); }
+  .pista { margin: 0; color: var(--info-texto); font-weight: 600; }
 </style>

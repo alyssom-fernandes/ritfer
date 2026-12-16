@@ -2,20 +2,32 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
-// "Dominado" é evidência, não clique em "concluir": as últimas tentativas daquele passo com 80%
-// ou mais de acerto (com um mínimo de tentativas). O progresso na trilha e o domínio por
-// habilidade aparecem separados nos Relatórios.
+// Níveis no estilo da Khan Academy (Tentou, Familiar, Proficiente, Dominado), sempre a partir de
+// evidência, nunca de um clique em "concluir", e calculados das últimas 10 tentativas: o nível
+// sobe e também desce. Familiar: 60 a 79 % de acerto. Proficiente: 80 % ou mais, com um mínimo
+// de tentativas (o passo conta como feito). Dominado: proficiente e confirmado em outro dia, ao
+// menos 2 dias depois da primeira vez (a lembrança que resistiu ao tempo). Pontos por passo:
+// 50, 80 e 100, como os da Khan.
 
 import { eventos, type Evento, type TipoPratica } from "./armazem";
 import type { PassoTrilha } from "./conteudo";
 
-export type EstadoPasso = "nao-iniciado" | "praticando" | "dominado";
+export type EstadoPasso = "nao-iniciado" | "tentou" | "familiar" | "proficiente" | "dominado";
 
+/** O passo conta como feito na trilha (proficiente ou dominado). */
+export const feito = (e: EstadoPasso | undefined) => e === "proficiente" || e === "dominado";
+export const PONTOS: Record<EstadoPasso, number> = { "nao-iniciado": 0, tentou: 0, familiar: 50, proficiente: 80, dominado: 100 };
+
+const DIA = 86_400_000;
 function avaliar(lista: Evento[], minimo: number, corte = 0.8): EstadoPasso {
   if (!lista.length) return "nao-iniciado";
   const ultimas = lista.slice(-10);
   const pct = ultimas.filter((e) => e.ok).length / ultimas.length;
-  return ultimas.length >= minimo && pct >= corte ? "dominado" : "praticando";
+  if (ultimas.length < minimo || pct < corte - 0.2) return "tentou";
+  if (pct < corte) return "familiar";
+  const certos = ultimas.filter((e) => e.ok);
+  const confirmado = certos.length > 1 && certos[certos.length - 1].em - certos[0].em >= 2 * DIA;
+  return confirmado ? "dominado" : "proficiente";
 }
 
 /** O estado de cada passo, calculado com todos os eventos de uma vez. */
@@ -35,7 +47,7 @@ export async function estadosDosPassos(passos: PassoTrilha[]): Promise<EstadoPas
 }
 
 export const HABILIDADES: { id: string; nome: string; tipos: TipoPratica[] }[] = [
-  { id: "ouvir", nome: "Ouvir", tipos: ["ditado", "conectada", "ordem-ouvida", "pares", "radio", "transferencia"] },
+  { id: "ouvir", nome: "Ouvir", tipos: ["ditado", "conectada", "ordem-ouvida", "pares", "radio", "transferencia", "reconstruir"] },
   { id: "ler", nome: "Ler", tipos: ["historia", "tema"] },
   { id: "escrever", nome: "Escrever e gramática", tipos: ["contraste", "sistema", "escada", "escrita"] },
   { id: "falar", nome: "Falar", tipos: ["fala", "dialogo", "roleplay", "shadowing"] },

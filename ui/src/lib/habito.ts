@@ -11,8 +11,14 @@ export interface Habito {
   meta: number;
   /** prova, entrevista ou viagem: data (AAAA-MM-DD), o que é e o baralho a terminar */
   data: { quando: string; oque: string; baralho: string } | null;
+  /** "por que estou estudando", nas palavras da pessoa (aparece no Hoje) */
+  porque?: string;
+  /** o plano se-então: quando e onde o estudo acontece ("depois do café, na mesa da cozinha") */
+  gatilho?: string;
+  /** a meta da semana: em quantos dias estudar (cartões ou prática contam), em qualquer ordem */
+  semana?: number;
 }
-export const HABITO_PADRAO: Habito = { meta: 10, data: null };
+export const HABITO_PADRAO: Habito = { meta: 10, data: null, porque: "", gatilho: "", semana: 4 };
 const CHAVE = "ritfer:habito";
 
 export async function lerHabito(): Promise<Habito> {

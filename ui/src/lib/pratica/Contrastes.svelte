@@ -8,6 +8,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Retorno from "./Retorno.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
   import { contrastes, embaralhar, type ItemContraste, type Padrao } from "./conteudo";
   import { acertoNoPadrao, errosPendentes, eventos, registrar, registrarErro } from "./armazem";
@@ -84,7 +85,7 @@
     </ul>
     <button class="botao principal" onclick={() => comecar(todos.map((p) => p.id))} disabled={!todos.length}>Misturar todos</button>
   {:else if atual}
-    <section class="bloco cartao-ex" aria-live="polite">
+    <section class="bloco cartao-ex">
       <p class="tipo">{atual.p.titulo}</p>
       <p class="frase" lang="en">{#each atual.item.f.split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna" class:ok={escolha !== null}>{escolha !== null ? (certa === "—" ? "∅" : certa) : "___"}</span>{/if}{/each}</p>
       <div class="opcoes" role="group" aria-label="Opções">
@@ -94,15 +95,15 @@
         {/each}
       </div>
       {#if escolha !== null}
-        <div class="porque" class:acertou={escolha === certa}>
-          <p class="veredito">{escolha === certa ? "Certo." : "Ainda não."} {atual.item.e}</p>
+        <Retorno estado={escolha === certa ? "certo" : "erro"} titulo={escolha === certa ? "Certo" : "Ainda não"} acao={proximo} rotuloAcao="Próxima"
+          anuncio={escolha === certa ? atual.item.e : `A forma certa é ${certa === "—" ? "nenhuma palavra" : certa}. ${atual.item.e}`}>
+          <p>{atual.item.e}</p>
           {#if escolha !== certa}
             <p class="regra">{atual.p.regra}</p>
             <ul class="contraste" lang="en">{#each atual.p.contraste as c (c)}<li>{c}</li>{/each}</ul>
             <ExplicarIa frase={atual.item.f} certa={preenchida(atual.item.f, certa)} tentativa={preenchida(atual.item.f, escolha)} />
           {/if}
-          <button class="botao principal" onclick={proximo}>Próxima <kbd>Enter</kbd></button>
-        </div>
+        </Retorno>
       {/if}
     </section>
   {:else}
@@ -134,12 +135,8 @@
   .opcao.certa { box-shadow: inset 0 0 0 2px var(--nota-3); }
   .opcao.errada { box-shadow: inset 0 0 0 2px var(--nota-1); }
   .opcao:disabled { opacity: 1; cursor: default; }
-  .porque { display: grid; gap: var(--e2); border-left: 3px solid var(--nota-1); padding-left: var(--e3); }
-  .porque.acertou { border-color: var(--nota-3); }
-  .porque p, .porque ul { margin: 0; }
-  .veredito { font-weight: 600; }
+  .regra, .contraste { margin: 0; }
   .regra { color: var(--tinta); }
   .contraste { padding-left: 1.2em; color: var(--grafite); }
-  .porque .botao { justify-self: start; }
   .fim .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
 </style>

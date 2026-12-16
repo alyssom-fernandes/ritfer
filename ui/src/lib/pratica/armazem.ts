@@ -10,7 +10,7 @@
 
 export type TipoPratica =
   | "ditado" | "conectada" | "contraste" | "ordem-ouvida" | "escada" | "pares" | "historia" | "radio"
-  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema";
+  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema" | "reconstruir";
 
 export interface Evento {
   id?: number;
@@ -299,4 +299,68 @@ export function cronometro(tipo: TipoTempo): () => void {
     if (inicio) acumulado += Date.now() - inicio;
     void somarTempo(tipo, acumulado);
   };
+}
+
+// ---------------------------------------------------------------- exportar
+
+/** Tudo o que a prática guardou neste aparelho, em JSON aberto (sem as gravações de voz, que
+ *  são áudio): eventos, erros, palavras guardadas e os valores avulsos (tempo, preferências). */
+export async function exportarPratica(): Promise<string> {
+  const todos = async (nome: string) => {
+    const l = await loja(nome);
+    return l ? await pedido(l.getAll()) : [];
+  };
+  const kv: Record<string, unknown> = {};
+  const l = await loja("kv");
+  if (l) {
+    const chaves = await pedido(l.getAllKeys()) as IDBValidKey[];
+    const valores = await pedido(l.getAll()) as unknown[];
+    chaves.forEach((k, i) => { kv[String(k)] = valores[i]; });
+  }
+  return JSON.stringify({
+    formato: "ritfer-pratica", versao: 1, exportado: new Date().toISOString(),
+    eventos: await todos("eventos"), erros: await todos("erros"), candidatos: await todos("candidatos"), valores: kv,
+  }, null, 1);
+}
+
+/** Junta neste aparelho a prática exportada de outro (o JSON de exportarPratica). Nada é apagado:
+ *  eventos que faltam entram; erros e palavras guardadas ficam com a versão mais recente; os
+ *  destaques se juntam pelo texto; outros valores só entram se aqui não existirem. */
+export async function importarPratica(texto: string): Promise<{ eventos: number; erros: number; candidatos: number; valores: number }> {
+  const d = JSON.parse(texto) as { formato?: string; eventos?: Evento[]; erros?: ErroPadrao[]; candidatos?: Candidato[]; valores?: Record<string, unknown> };
+  if (d.formato !== "ritfer-pratica") throw new Error("Este arquivo não é uma exportação da prática do Ritfer.");
+  const n = { eventos: 0, erros: 0, candidatos: 0, valores: 0 };
+  const chaveEv = (e: Evento) => `${e.tipo}|${e.item}|${e.em}`;
+  const temEv = new Set((await eventos()).map(chaveEv));
+  for (const e of d.eventos ?? []) {
+    if (temEv.has(chaveEv(e))) continue;
+    const { id: _id, ...sem } = e as Evento & { id?: number };
+    await registrar(sem); temEv.add(chaveEv(e)); n.eventos++;
+  }
+  const le = await loja("erros", "readwrite");
+  for (const x of d.erros ?? []) {
+    if (!le) break;
+    const aqui = await pedido(le.get(x.padrao)) as ErroPadrao | undefined;
+    if (!aqui || x.ultimo > aqui.ultimo) { await pedido(le.put(x)); n.erros++; }
+  }
+  const lc = await loja("candidatos", "readwrite");
+  for (const c of d.candidatos ?? []) {
+    if (!lc) break;
+    const aqui = await pedido(lc.get(c.lema)) as Candidato | undefined;
+    if (!aqui || c.em > aqui.em) { await pedido(lc.put(c)); n.candidatos++; }
+  }
+  for (const [k, v] of Object.entries(d.valores ?? {})) {
+    if (k === "destaques" && Array.isArray(v)) {
+      const aqui = await lerKv<{ id: string; vezes: number }[]>("destaques", []);
+      const mapa = new Map(aqui.map((x) => [x.id, x]));
+      for (const x of v as { id: string; vezes: number }[]) {
+        const y = mapa.get(x.id);
+        if (!y || x.vezes > y.vezes) { mapa.set(x.id, x); n.valores++; }
+      }
+      await gravarKv("destaques", [...mapa.values()]);
+    } else if ((await lerKv<unknown>(k, undefined)) === undefined) {
+      await gravarKv(k, v); n.valores++;
+    }
+  }
+  return n;
 }

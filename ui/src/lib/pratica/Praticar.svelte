@@ -7,9 +7,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount, untrack } from "svelte";
+  import { onMount, setContext, untrack } from "svelte";
   import Dica from "../Dica.svelte";
   import Ditado from "./Ditado.svelte";
+  import Reconstruir from "./Reconstruir.svelte";
+  import Destaques from "./Destaques.svelte";
+  import QuatroTresDois from "./QuatroTresDois.svelte";
+  import Fracas from "./Fracas.svelte";
+  import Reversa from "./Reversa.svelte";
+  import { vencidos as destaquesVencidos } from "./destaques";
   import Contrastes from "./Contrastes.svelte";
   import OrdemOuvida from "./OrdemOuvida.svelte";
   import Pares from "./Pares.svelte";
@@ -28,59 +34,34 @@
   import ConversaIa from "./ConversaIa.svelte";
   import RevisaoTema from "./RevisaoTema.svelte";
   import { candidatos, errosPendentes, resumoPorTipo, type TipoPratica } from "./armazem";
+  import { CHAVE_FILTROS, GRUPOS, lerFiltros, passa as passaFiltro, recomendar, type Cartao, type Filtro } from "./catalogo";
   import { temChaveIa } from "../idioma/ia";
 
-  let { pedido = null }: { pedido?: { ex: string; arg?: string } | null } = $props();
+  let { pedido = null, ontrilha }: { pedido?: { ex: string; arg?: string; de?: "trilha" | "hoje" } | null; ontrilha?: () => void } = $props();
   const inicial = untrack(() => pedido);
   let aberto = $state<{ ex: string; arg?: string } | null>(inicial ? { ...inicial } : null);
-  let vindoDaTrilha = $state(!!inicial);
+  let vindoDaTrilha = $state(!!inicial && inicial.de !== "hoje");
+  // o exercício aberto pela Trilha volta para a Trilha (e o botão diz isso)
+  const origem = $state({ rotulo: "Praticar" });
+  $effect(() => { origem.rotulo = vindoDaTrilha && ontrilha ? "Trilha" : "Praticar"; });
+  setContext("ritfer:origem-exercicio", origem);
 
   let pendentes = $state(0);
   let guardadas = $state(0);
+  let destaquesHoje = $state(0);
   let resumo = $state<Map<TipoPratica, { recente: [number, number]; antes: [number, number] }>>(new Map());
 
   async function atualizar() {
-    [pendentes, guardadas, resumo] = await Promise.all([
-      errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorTipo(),
+    [pendentes, guardadas, resumo, destaquesHoje] = await Promise.all([
+      errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorTipo(), destaquesVencidos().then((l) => l.length),
     ]);
   }
   onMount(atualizar);
   function abrir(ex: string, arg?: string) { aberto = { ex, arg }; scrollTo(0, 0); }
-  function voltar() { aberto = null; vindoDaTrilha = false; void atualizar(); scrollTo(0, 0); }
-
-  interface Cartao { ex: string; titulo: string; texto: string; tipos: TipoPratica[]; arg?: string; ia?: boolean }
-  const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
-    { titulo: "Ouvir", dica: "Entender a fala ligada do inglês: escrever o que ouviu, separar as palavras e distinguir sons parecidos, com várias vozes.", itens: [
-      { ex: "ditado", titulo: "Ditado", texto: "Ouça e escreva. Mostra o que foi erro de escuta e o que foi de grafia.", tipos: ["ditado"] },
-      { ex: "ordem", titulo: "Tocar o que ouviu", texto: "Monte a frase na ordem em que ouviu. O degrau antes do ditado.", tipos: ["ordem-ouvida"] },
-      { ex: "conectada", titulo: "Fala conectada", texto: "gonna, wanna, would've: a fala rápida de verdade.", tipos: ["conectada"] },
-      { ex: "pares", titulo: "Sons parecidos", texto: "ship × sheep, think × sink, com seis vozes diferentes.", tipos: ["pares"] },
-      { ex: "radio", titulo: "Rádio", texto: "Histórias ouvidas uma atrás da outra, com perguntas no fim.", tipos: ["radio"] },
-    ] },
-    { titulo: "Gramática e escrita", dica: "Os pontos em que o português puxa para o erro, com a regra depois da tentativa, e a escrita livre revisada.", itens: [
-      { ex: "contrastes", titulo: "Contrastes para brasileiros", texto: "since × for, did × have done, depend on. Com o porquê de cada erro.", tipos: ["contraste"] },
-      { ex: "sistema", titulo: "Transformar e corrigir", texto: "Passe para o negativo, ache o erro, escolha a frase mais natural.", tipos: ["sistema"] },
-      { ex: "escada", titulo: "Escada de produção", texto: "Do português ao inglês em três degraus: escolher, montar, digitar.", tipos: ["escada"] },
-      { ex: "escrita", titulo: "Escrever", texto: "Escreva livremente; as marcas mostram os erros típicos de brasileiros.", tipos: ["escrita"] },
-    ] },
-    { titulo: "Falar", dica: "Falar em voz alta, gravar e comparar. Sem nota automática da pronúncia: você ouve a sua voz ao lado do modelo.", itens: [
-      { ex: "dialogos", titulo: "Diálogos", texto: "Ouça, monte a conversa na ordem e depois faça um dos papéis.", tipos: ["dialogo"] },
-      { ex: "roleplay", titulo: "Situações", texto: "Café, hotel, atraso, entrevista: você escolhe o que dizer.", tipos: ["roleplay"] },
-      { ex: "fala", titulo: "Falar sem modelo", texto: "Responda a uma pergunta, descreva uma foto sua, reconte uma história.", tipos: ["fala"] },
-    ] },
-    { titulo: "Ler", dica: "Textos com áudio frase a frase e perguntas geradas do próprio texto.", itens: [
-      { ex: "historias", titulo: "Histórias com perguntas", texto: "Leia (ou ouça) e responda: lacunas, ordem das frases, o que está no texto.", tipos: ["historia"] },
-      { ex: "licao", titulo: "Lição do seu material", texto: "Cole um texto ou abra .txt, .srt ou EPUB: palavras novas e perguntas.", tipos: ["tema"] },
-      { ex: "legendas", titulo: "Vídeo com legenda", texto: "Abra um vídeo seu e a legenda: frase a frase, repetir e guardar palavras.", tipos: ["legenda"] },
-    ] },
-    { titulo: "Seu progresso", dica: "Ferramentas para decidir o que praticar.", itens: [
-      { ex: "candidatos", titulo: "Palavras guardadas", texto: "As palavras que você guardou lendo ou ouvindo, com a frase de onde vieram.", tipos: [] },
-      { ex: "tema-rev", titulo: "Revisão por tema", texto: "Os seus cartões de uma situação (casa, trabalho, viagem), sem contar como revisão.", tipos: [] },
-      { ex: "erros", titulo: "Banco de erros", texto: "Os erros que se repetem, com exemplos. Reparar traz frases novas do mesmo ponto.", tipos: [] },
-      { ex: "nivelamento", titulo: "Nivelamento", texto: "Um teste curto por habilidade: ouvir, ler, gramática.", tipos: ["nivel"] },
-      { ex: "ia", titulo: "Conversar com a IA", texto: "Diálogo livre, perguntas sobre uma frase, reescrever um texto seu.", tipos: [], ia: true },
-    ] },
-  ];
+  function voltar() {
+    if (vindoDaTrilha && ontrilha) { ontrilha(); return; }
+    aberto = null; vindoDaTrilha = false; void atualizar(); scrollTo(0, 0);
+  }
 
   function numeros(tipos: TipoPratica[]): string {
     let feitos = 0, certos = 0;
@@ -88,11 +69,33 @@
     return feitos ? `${certos} de ${feitos} certos em 14 dias` : "";
   }
   const semIa = !temChaveIa();
+
+  // filtros deste aparelho: sem som agora (ônibus, biblioteca), sem microfone, só rodadas curtas
+  let filtros = $state(lerFiltros());
+  function alternar(f: Filtro) {
+    const n = new Set(filtros);
+    if (n.has(f)) n.delete(f); else n.add(f);
+    filtros = n;
+    try { localStorage.setItem(CHAVE_FILTROS, JSON.stringify([...n])); } catch { /* vale só agora */ }
+  }
+  const FILTROS: { id: Filtro; rotulo: string; dica: string }[] = [
+    { id: "semSom", rotulo: "Sem som agora", dica: "Esconde os exercícios que só funcionam ouvindo (ditado, sons parecidos, rádio, vídeo)." },
+    { id: "semMic", rotulo: "Sem microfone", dica: "Esconde os exercícios de falar em voz alta." },
+    { id: "curto", rotulo: "Até 5 min", dica: "Só as rodadas curtas." },
+  ];
+  const passa = (c: Cartao) => passaFiltro(c, filtros);
+  const escondidos = $derived(GRUPOS.flatMap((g) => g.itens).filter((c) => !passa(c)).length);
+  const recomendado = $derived(recomendar(resumo, filtros, semIa));
 </script>
 
 {#if aberto}
   <div class="pagina">
     {#if aberto.ex === "ditado"}<Ditado onvoltar={voltar} />
+    {:else if aberto.ex === "reconstruir"}<Reconstruir onvoltar={voltar} />
+    {:else if aberto.ex === "destaques"}<Destaques onvoltar={voltar} />
+    {:else if aberto.ex === "432"}<QuatroTresDois onvoltar={voltar} />
+    {:else if aberto.ex === "fracas"}<Fracas onvoltar={voltar} />
+    {:else if aberto.ex === "reversa"}<Reversa onvoltar={voltar} />
     {:else if aberto.ex === "conectada"}<Ditado modo={"conectada"} onvoltar={voltar} />
     {:else if aberto.ex === "ordem"}<OrdemOuvida onvoltar={voltar} />
     {:else if aberto.ex === "pares"}<Pares contraste={aberto.arg} onvoltar={voltar} />
@@ -124,14 +127,34 @@
       </div>
     </header>
 
-    {#if pendentes || guardadas}
+    {#if pendentes || guardadas || destaquesHoje}
       <div class="hoje" role="group" aria-label="Para hoje">
         {#if pendentes}<button class="botao principal" onclick={() => abrir("erros")}>Reparar {pendentes} {pendentes === 1 ? "erro" : "erros"}</button>{/if}
+        {#if destaquesHoje}<button class="botao" onclick={() => abrir("destaques")}>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</button>{/if}
         {#if guardadas}<button class="botao" onclick={() => abrir("candidatos")}>{guardadas} {guardadas === 1 ? "palavra guardada" : "palavras guardadas"}</button>{/if}
       </div>
     {/if}
 
-    {#each GRUPOS as g (g.titulo)}
+    <div class="filtros" role="group" aria-label="Filtros">
+      {#each FILTROS as f (f.id)}
+        <button class="filtro" aria-pressed={filtros.has(f.id)} title={f.dica} onclick={() => alternar(f.id)}>{f.rotulo}</button>
+      {/each}
+      {#if escondidos}<span class="escondidos">{escondidos} escondidos pelos filtros</span>{/if}
+    </div>
+
+    {#if recomendado}
+      <section class="recomendado" aria-labelledby="t-recomendado">
+        <h2 id="t-recomendado">Recomendado agora</h2>
+        <button class="ex destaque" onclick={() => abrir(recomendado.c.ex, recomendado.c.arg)}>
+          <span class="titulo">{recomendado.c.titulo}</span>
+          <span class="texto">{recomendado.c.texto}</span>
+          <span class="motivo">{recomendado.motivo}</span>
+          <span class="meta">cerca de {recomendado.c.min} min</span>
+        </button>
+      </section>
+    {/if}
+
+    {#each GRUPOS.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length) as g (g.titulo)}
       <section class="grupo" aria-labelledby="grupo-{g.titulo}">
         <h2 id="grupo-{g.titulo}" class="com-dica">{g.titulo} <Dica rotulo="Sobre {g.titulo}" texto={g.dica} /></h2>
         <ul class="grade">
@@ -141,7 +164,7 @@
                 <span class="titulo">{c.titulo}</span>
                 <span class="texto">{c.texto}</span>
                 {#if c.ia && semIa}<span class="meta">Precisa da chave da IA (Ajustes, seção IA)</span>
-                {:else if numeros(c.tipos)}<span class="meta">{numeros(c.tipos)}</span>{/if}
+                {:else}<span class="meta">cerca de {c.min} min{#if numeros(c.tipos)} · {numeros(c.tipos)}{/if}</span>{/if}
               </button>
             </li>
           {/each}
@@ -161,5 +184,14 @@
   .titulo { font-weight: 680; font-size: var(--t1); }
   .texto { color: var(--grafite); font-size: var(--t-1); line-height: 1.4; }
   .meta { color: var(--grafite); font-size: var(--t-1); font-weight: 600; margin-top: 4px; }
+  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); margin-bottom: var(--e5); }
+  .filtro { font: inherit; font-size: var(--t-1); font-weight: 600; border: 1px solid var(--linha-forte); background: none; color: var(--grafite); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+  .filtro:hover { color: var(--tinta); }
+  .filtro[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
+  .escondidos { color: var(--grafite); font-size: var(--t-1); }
+  .recomendado { margin-bottom: var(--e6); max-width: 560px; }
+  .recomendado h2 { font-size: var(--t2); margin: 0 0 var(--e3); }
+  .destaque { box-shadow: var(--sombra-palco), inset 0 0 0 2px var(--marca); }
+  .motivo { color: var(--ritmo); font-size: var(--t-1); font-weight: 600; margin-top: 4px; }
   .trilha-nota { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e5); }
 </style>

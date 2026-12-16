@@ -10,6 +10,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Retorno from "./Retorno.svelte";
+  import ShadowingFrase from "./ShadowingFrase.svelte";
   import { audio, embaralhar, pares, type ContrastePar } from "./conteudo";
   import { registrar } from "./armazem";
   import { tocar, esperar } from "./audio";
@@ -95,11 +97,11 @@
         {/each}
       </div>
       {#if resposta}
-        <p class="veredito" class:ok={resposta === atual.certa}>{resposta === atual.certa ? "Certo." : `Foi "${atual.certa}".`} <span class="voz">Voz {nomeVoz(atual.voz)}.</span></p>
-        <div class="acoes">
-          <button class="botao" onclick={ouvirOsDois}>Ouvir as duas</button>
-          <button class="botao principal" onclick={proximo}>Próxima <kbd>Enter</kbd></button>
-        </div>
+        <Retorno estado={resposta === atual.certa ? "certo" : "erro"} titulo={resposta === atual.certa ? "Certo" : `Foi "${atual.certa}"`} acao={proximo} rotuloAcao="Próxima"
+          anuncio={resposta === atual.certa ? "" : `A palavra dita foi ${atual.certa}`}>
+          <p class="voz">Voz {nomeVoz(atual.voz)}.</p>
+          {#snippet extra()}<button class="botao" onclick={ouvirOsDois}>Ouvir as duas</button>{/snippet}
+        </Retorno>
       {/if}
     </section>
   {:else}
@@ -107,6 +109,17 @@
       <h2>Treino: {acertos.treino} de {acertos.treinoN}</h2>
       {#if acertos.testeN}<p class="teste">Teste com palavras não treinadas: {acertos.teste} de {acertos.testeN}.</p>{/if}
       <p>Poucas sessões curtas em dias diferentes funcionam melhor que uma longa.</p>
+      {#if fila.length}
+        {@const par = fila.find((f) => !f.teste) ?? fila[0]}
+        <!-- perceber e depois produzir: ouvir bem não garante dizer bem; gravar as duas lado a lado -->
+        <div class="dizer">
+          <h3>Agora diga as duas</h3>
+          <p class="voz">Grave cada palavra e compare com o modelo. Exagere a diferença no começo.</p>
+          {#each par.par as w (w)}
+            <ShadowingFrase texto={w} url={audio.par(par.voz, w)} chave={`pares:${c!.id}:${w}`} />
+          {/each}
+        </div>
+      {/if}
       <div class="acoes"><button class="botao principal" onclick={() => comecar(c!)}>Outra rodada</button><button class="botao" onclick={() => (c = null)}>Outro som</button></div>
     </section>
   {/if}
@@ -125,10 +138,10 @@
   .palavra:disabled { opacity: 1; }
   .palavra.certa { box-shadow: inset 0 0 0 3px var(--nota-3); }
   .palavra.errada { box-shadow: inset 0 0 0 3px var(--nota-1); }
-  .veredito { font-weight: 650; color: var(--nota-1-texto); margin: 0; }
-  .veredito.ok { color: var(--nota-3-texto); }
   .voz { color: var(--grafite); font-weight: 400; }
   .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
   .aviso { color: var(--nota-1-texto); margin: 0; }
   .teste { color: var(--tinta) !important; font-size: var(--t0) !important; font-weight: 600; }
+  .dizer { display: grid; gap: var(--e2); margin: var(--e3) 0; padding-top: var(--e3); border-top: 1px solid var(--linha); }
+  .dizer h3 { margin: 0; font-size: var(--t1); }
 </style>

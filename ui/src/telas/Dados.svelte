@@ -8,13 +8,15 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
-  import { fly } from "svelte/transition";
+  import { fly } from "../lib/movimento.svelte";
   import { quintOut } from "svelte/easing";
   import {
     emPwa, importarColecao, nucleo, podeImportar,
     type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { gravarSom, somLigado, tique } from "../lib/som";
+  import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
+  import { movimento, type PrefMovimento } from "../lib/movimento.svelte";
   import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
   import Habito from "../lib/Habito.svelte";
@@ -54,6 +56,13 @@
   // preferências deste aparelho (localStorage; não vão para a coleção)
   let producaoRevelar = $state((() => { try { return localStorage.getItem("ritfer:producao-modo") === "revelar"; } catch { return false; } })());
   let som = $state(somLigado());
+  // os sons de retorno da prática (acerto, erro, fim de rodada) e o movimento da interface
+  let sonsPratica = $state<NivelSom>(nivelSom());
+  function mudarSonsPratica(n: NivelSom) {
+    sonsPratica = n;
+    gravarNivelSom(n);
+    if (n !== "desligado") somRetorno("certo");
+  }
   function mudarSom(ligado: boolean) {
     som = ligado;
     gravarSom(ligado);
@@ -416,6 +425,19 @@
     {/if}
   </section>
 
+  <section class="bloco" aria-labelledby="t-privacidade">
+    <h2 id="t-privacidade">Privacidade: o que sai deste aparelho</h2>
+    <p class="nota">O Ritfer não tem servidor, conta, anúncio nem rastreador. Seus cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
+    <ul class="privacidade">
+      <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o servidor que você configurou), como no Anki.</li>
+      <li><strong>IA</strong>: a frase ou o texto daquela pergunta vai para o Groq, com a sua chave, só quando você aperta o botão.</li>
+      <li><strong>Voz do Google</strong> (se você ligou): o texto do cartão vai para o serviço de voz para virar áudio.</li>
+      <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): abrem no navegador, que leva a palavra pesquisada.</li>
+      <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho; para onde vão depois é escolha sua.</li>
+    </ul>
+    <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Relatórios, aba Prática.</p>
+  </section>
+
   <section class="bloco" aria-labelledby="t-colecao">
     <h2 id="t-colecao">Coleção</h2>
     <p class="linha-estado">Importar um backup do Anki troca a coleção deste aparelho; antes, o Ritfer guarda uma cópia da atual.</p>
@@ -495,6 +517,34 @@
       </label>
       <button class="discreto" onclick={ouvirSom}>Ouvir</button>
     </div>
+
+    <div class="preferencia">
+      <label class="escolha">
+        <span class="texto">
+          <strong>Sons da prática</strong>
+          <span>Acerto, erro e fim de rodada nos exercícios de inglês. O áudio das frases não muda, e o som nunca toca por cima de uma frase.</span>
+        </span>
+        <select value={sonsPratica} onchange={(e) => mudarSonsPratica(e.currentTarget.value as NivelSom)}>
+          <option value="desligado">Desligados</option>
+          <option value="discreto">Discretos</option>
+          <option value="claro">Claros</option>
+        </select>
+      </label>
+    </div>
+    <div class="preferencia">
+      <label class="escolha">
+        <span class="texto">
+          <strong>Movimento</strong>
+          <span>Reduzido troca deslizes e tremidas por cortes, sem perder nenhuma informação. Sistema segue a opção de acessibilidade do aparelho.</span>
+        </span>
+        <select value={movimento.pref} onchange={(e) => (movimento.pref = e.currentTarget.value as PrefMovimento)}>
+          <option value="sistema">Como o sistema</option>
+          <option value="reduzido">Reduzido</option>
+          <option value="completo">Completo</option>
+        </select>
+      </label>
+    </div>
+    <p class="nota">A retenção desejada, o FSRS (otimizar e simular a carga) e os limites de cada baralho ficam em Baralhos, no botão Opções ao lado de cada baralho.</p>
 
     <h3 class="titulo-lista com-dica" id="t-voz">Voz dos cartões <Dica rotulo="Sobre a voz" texto="Cartões com {'{{tts}}'} do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura dos outros, com uma voz para a pergunta e outra para a resposta. As vozes são as do sistema; as marcadas como naturais soam melhor." /></h3>
     {#if !temVoz() || !vozes.length}
@@ -679,6 +729,10 @@
   }
   .quando { color: var(--grafite); }
   .preferencia { display: flex; align-items: center; gap: var(--e3); justify-content: space-between; flex-wrap: wrap; }
+  .escolha { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; width: 100%; }
+  .escolha .texto { display: grid; gap: 2px; flex: 1 1 260px; }
+  .escolha .texto span { color: var(--grafite); font-size: var(--t-1); }
+  .escolha select { font: inherit; padding: 8px 10px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta); min-height: 40px; }
   .chave { display: flex; gap: var(--e3); align-items: flex-start; cursor: pointer; flex: 1; min-width: 240px; }
   .chave input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .trilho {
@@ -795,4 +849,5 @@
     .lista li > button, .lista .confirmar { grid-area: acao; }
     .lista .confirmar { flex-direction: column; align-items: flex-end; }
   }
+  .privacidade { margin: 0 0 var(--e2); padding-left: 1.2em; display: grid; gap: 4px; max-width: 70ch; }
 </style>

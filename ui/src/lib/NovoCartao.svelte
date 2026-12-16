@@ -14,6 +14,18 @@
   let caixa: HTMLDialogElement;
   let frente = $state("");
   let verso = $state("");
+  // informação mínima (as 20 regras de formular conhecimento, do SuperMemo): avisos, nunca bloqueio
+  const limpo = (t: string) => t.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").trim();
+  const avisos = $derived.by(() => {
+    const f = limpo(frente), v = limpo(verso);
+    const l: string[] = [];
+    const nv = v ? v.split(/\s+/).length : 0;
+    if ((f.match(/\?/g) ?? []).length > 1) l.push("A frente tem mais de uma pergunta: um cartão, uma pergunta.");
+    if (nv > 15) l.push(`A resposta tem ${nv} palavras. Respostas curtas lembram-se melhor; dá para dividir em dois cartões ou usar uma lacuna?`);
+    else if ((v.match(/[,;]/g) ?? []).length >= 3) l.push("A resposta parece uma lista. Listas viram cartões difíceis: um item por cartão, ou uma lacuna por item.");
+    if (f && v && f.toLowerCase() === v.toLowerCase()) l.push("Frente e verso estão iguais.");
+    return l;
+  });
   let digitar = $state(false);
   let baralho = $state((() => { try { return localStorage.getItem("ritfer:ultimo-baralho") ?? ""; } catch { return ""; } })());
   let nomes = $state<string[]>([]);
@@ -86,6 +98,7 @@
       <span class="nome">Verso (resposta)</span>
       <textarea bind:value={verso} rows="2" placeholder="Ex.: basket"></textarea>
     </label>
+    {#if avisos.length}<ul class="avisos-cartao" aria-live="polite">{#each avisos as a (a)}<li>{a}</li>{/each}</ul>{/if}
 
     <div class="linha">
       <div class="baralho campo">
@@ -172,4 +185,5 @@
     .linha { grid-template-columns: 1fr; }
     form { padding: var(--e4); }
   }
+  .avisos-cartao { margin: 0; padding-left: 1.1em; color: var(--quase-texto); font-size: var(--t-1); display: grid; gap: 2px; }
 </style>

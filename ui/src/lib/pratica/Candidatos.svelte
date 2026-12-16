@@ -52,7 +52,7 @@
     {#snippet lado()}
       <section class="bloco">
         <h2>{escolhidas.size} {escolhidas.size === 1 ? "escolhida" : "escolhidas"}</h2>
-        <button class="botao principal" disabled={!escolhidas.size || !k} onclick={() => (fabrica = [...escolhidas])}>Criar {escolhidas.size === 1 ? "o cartão" : "os cartões"}</button>
+        <button class="botao principal" disabled={!escolhidas.size || !k} onclick={() => (fabrica = [...escolhidas].filter((l) => !l.startsWith("pt:")))}>Criar {escolhidas.size === 1 ? "o cartão" : "os cartões"}</button>
         <button class="botao" disabled={!escolhidas.size} onclick={jaSei}>Já sei</button>
         <button class="botao" disabled={!escolhidas.size} onclick={() => arquivar(!verArquivo)}>{verArquivo ? "Tirar do arquivo" : "Arquivar"}</button>
         <button class="botao" disabled={!escolhidas.size} onclick={apagar}>Apagar da caixa</button>
@@ -74,8 +74,13 @@
             <label class="cand" class:marcada={escolhidas.has(c.lema)}>
               <input type="checkbox" checked={escolhidas.has(c.lema)} onchange={() => alternar(c.lema)} />
               <span class="corpo">
+                {#if c.lema.startsWith("pt:")}
+                  <span class="lema" lang="pt-BR">Você quis dizer: “{c.forma}”</span>
+                  <span class="frase">Descubra como se diz (Conversar com a IA ou um dicionário), guarde a palavra em inglês e apague esta nota.</span>
+                {:else}
                 <span class="lema" lang="en">{c.lema}{#if (c.vezes ?? 1) > 1}<span class="vezes"> · guardada {c.vezes} vezes</span>{/if}</span>
                 {#if c.frase}<span class="frase" lang="en">{#each destacar(c.frase, c.forma) as p, n (n)}{#if p.d}<strong>{p.t}</strong>{:else}{p.t}{/if}{/each}</span>{/if}
+                {/if}
                 <span class="fonte">{c.fonte} · {data(c.em)}</span>
               </span>
             </label>

@@ -11,6 +11,7 @@
   import Exercicio from "./Exercicio.svelte";
   import { audio, embaralhar, perguntas, type Pergunta } from "./conteudo";
   import { eventos, guardarGravacao, registrar, somarTempo } from "./armazem";
+  import QuisDizer from "./QuisDizer.svelte";
   import { ouvir, falarPortugues } from "./audio";
   import { revisar, type Achado } from "./regras";
   import { gravar, temGravador, tocarGravacao, type Gravacao } from "../voz";
@@ -136,6 +137,7 @@
           {#if temGravador()}<button class="botao" class:gravando={!!rec} onclick={alternarGravacao}>{rec ? "Parar a gravação" : "Gravar a resposta"}</button>{/if}
           {#if minha}<button class="botao" onclick={() => tocarGravacao(minha!)}>Ouvir a minha gravação</button>{/if}
         </div>
+        <QuisDizer fonte="fala" />
         <details class="escrever">
           <summary>Escrever o que eu disse (opcional)</summary>
           <textarea bind:value={escrito} lang="en" rows="4" spellcheck="false" aria-label="O que você disse"></textarea>

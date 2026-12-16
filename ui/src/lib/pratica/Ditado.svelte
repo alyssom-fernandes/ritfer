@@ -10,6 +10,8 @@
   import { onMount, tick, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
+  import Retorno from "./Retorno.svelte";
+  import { tremer } from "../movimento.svelte";
   import { audio, conectada, ditado, embaralhar, type FraseConectada, type FraseDitado } from "./conteudo";
   import { compararVarias, type Resultado } from "./comparar";
   import { eventos, registrar } from "./armazem";
@@ -65,6 +67,7 @@
     if (!atual || resultado) return;
     resultado = await compararVarias(atual.aceitas, escrito);
     if (resultado.certo) acertos++;
+    else if (resultado.escuta) tremer(campo);
     await registrar({ tipo: modo === "ditado" ? "ditado" : "conectada", item: atual.id, ok: resultado.certo, novo: !vistos.has(atual.id),
       detalhe: { escuta: resultado.escuta, grafia: resultado.grafia, nivel } });
     vistos.add(atual.id);
@@ -104,22 +107,33 @@
       {#if !resultado}
         <button class="botao" onclick={conferir}>Conferir <kbd>Enter</kbd></button>
       {:else}
-        <p class="diff" lang="en" aria-label="Correção palavra a palavra">
-          {#each resultado.ops as op, k (k)}
-            {#if op.tipo === "ok"}<span class="ok">{op.esperado}</span>
-            {:else if op.tipo === "troca"}<span class="troca {op.causa}" title="Você escreveu {op.digitado}"><s>{op.digitado}</s> <span class="certo">{op.esperado}</span></span>
-            {:else if op.tipo === "falta"}<span class="falta" title="Faltou">{op.esperado}</span>
-            {:else}<span class="sobra" title="Sobrou"><s>{op.digitado}</s></span>{/if}{" "}
-          {/each}
-        </p>
-        <p class="veredito">{resultado.certo ? "Tudo certo." : [resultado.escuta ? `${resultado.escuta} ${resultado.escuta === 1 ? "erro" : "erros"} de escuta` : "", resultado.grafia ? `${resultado.grafia} de grafia` : ""].filter(Boolean).join(" e ") + "."}</p>
-        <p class="resposta" lang="en">{resultado.resposta}</p>
-        {#if atual.pt}<p class="pt">{atual.pt}</p>{/if}
-        {#if atual.nota}<p class="pt">Redução: {atual.nota}</p>{/if}
-        <div class="acoes">
-          <button class="botao principal" onclick={proximo}>Próxima <kbd>Enter</kbd></button>
-          <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}>Repetir em voz alta</button>
-        </div>
+        <Retorno estado={resultado.certo ? "certo" : resultado.escuta ? "erro" : "quase"} acao={proximo} rotuloAcao="Próxima"
+          anuncio={resultado.certo ? "" : `A frase certa é: ${resultado.resposta}`}
+          titulo={resultado.certo ? "Tudo certo" : [resultado.escuta ? `${resultado.escuta} ${resultado.escuta === 1 ? "erro" : "erros"} de escuta` : "", resultado.grafia ? `${resultado.grafia} de grafia` : ""].filter(Boolean).join(" e ")}>
+          {#if resultado.certo}
+            <p class="resposta" lang="en">{resultado.resposta}</p>
+          {:else}
+            <dl class="linhas">
+              <dt>Você escreveu</dt><dd class="escrito" lang="en">{escrito.trim() || "(nada)"}</dd>
+              <dt>O certo é</dt><dd class="resposta" lang="en">{resultado.resposta}</dd>
+            </dl>
+            <p class="diff" lang="en" aria-label="Correção palavra a palavra">
+              {#each resultado.ops as op, k (k)}
+                {#if op.tipo === "ok"}<span class="ok">{op.esperado}</span>
+                {:else if op.tipo === "troca"}<span class="troca {op.causa}" title="Você escreveu {op.digitado}"><s>{op.digitado}</s> <span class="certo">{op.esperado}</span></span>
+                {:else if op.tipo === "falta"}<span class="falta" title="Faltou">{op.esperado}</span>
+                {:else}<span class="sobra" title="Sobrou"><s>{op.digitado}</s></span>{/if}{" "}
+              {/each}
+            </p>
+            <p class="legenda"><span class="l-escuta">sublinhado ondulado</span>: não ouviu ou ouviu outra palavra · <span class="l-grafia">laranja</span>: soa igual, só a grafia · <s>riscado</s>: o que você escreveu</p>
+          {/if}
+          {#if atual.pt}<p class="pt">{atual.pt}</p>{/if}
+          {#if atual.nota}<p class="pt">Redução: {atual.nota}</p>{/if}
+          {#snippet extra()}
+            <button class="botao" onclick={() => tocarAtual()}>Ouvir de novo</button>
+            <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}>Repetir em voz alta</button>
+          {/snippet}
+        </Retorno>
         {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
         {#if atual.credito}<p class="credito">{atual.credito}</p>{/if}
       {/if}
@@ -151,7 +165,15 @@
   .troca.escuta .certo, .falta { color: var(--nota-1-texto); font-weight: 700; text-decoration: underline wavy; }
   .troca.grafia .certo { color: var(--nota-2-texto); font-weight: 700; }
   .troca s, .sobra s { color: var(--grafite); font-weight: 400; }
-  .veredito { font-weight: 650; margin: 0; }
+  .linhas { display: grid; grid-template-columns: max-content 1fr; gap: var(--e1) var(--e3); margin: 0; align-items: baseline; }
+  .linhas dt { color: var(--grafite); font-size: var(--t-1); }
+  .linhas dd { margin: 0; }
+  .escrito { color: var(--grafite); }
+  .linhas .resposta { font-size: var(--t2); font-weight: 650; line-height: 1.3; }
+  .legenda { color: var(--grafite); font-size: var(--t-1); margin: 0; }
+  .l-escuta { text-decoration: underline wavy var(--erro-texto); }
+  .l-grafia { color: var(--nota-2-texto); font-weight: 650; }
+  @media (max-width: 520px) { .linhas { grid-template-columns: 1fr; } .linhas dd { margin-bottom: var(--e1); } }
   .resposta { font-size: var(--t1); margin: 0; }
   .pt { color: var(--grafite); margin: 0; }
   .credito { color: var(--grafite); font-size: var(--t-1); margin: 0; }

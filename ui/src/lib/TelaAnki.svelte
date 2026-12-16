@@ -1,5 +1,6 @@
 <!--
-  Os gráficos do próprio Anki (anki-upstream/ts/routes/graphs), calculados pelo mesmo núcleo.
+  Uma tela do próprio Anki (anki-upstream/ts/routes): os gráficos (graphs) ou as opções de um
+  baralho (deck-options/<id>), calculados e gravados pelo mesmo núcleo.
   A tela roda num iframe: no app e no servidor de desenvolvimento, com origem própria
   (urlTelaAnki); no PWA, na mesma origem, com o service worker levando /_anki/ ao núcleo.
   O roteiro ui/telas-anki/ritfer-anki.js, posto na página do Anki pela cópia
@@ -12,8 +13,15 @@
   import { onMount } from "svelte";
   import { emPwa, urlTelaAnki } from "./nucleo";
 
-  /** clicar numa barra: no Anki do computador abre o navegador de cartões; aqui, a busca */
-  let { onbuscar }: { onbuscar?: (consulta: string) => void } = $props();
+  let { rota = "graphs", titulo = "Gráficos do Anki", carregando = "Carregando os gráficos…", onbuscar, onsalvo }: {
+    rota?: string;
+    titulo?: string;
+    carregando?: string;
+    /** clicar numa barra: no Anki do computador abre o navegador de cartões; aqui, a busca */
+    onbuscar?: (consulta: string) => void;
+    /** as opções do baralho foram salvas */
+    onsalvo?: () => void;
+  } = $props();
 
   let iframe = $state<HTMLIFrameElement>();
   let altura = $state(0);
@@ -21,7 +29,7 @@
   const temaEscuro = matchMedia("(prefers-color-scheme: dark)");
   let escuro = $state(temaEscuro.matches);
   // o Anki liga o tema escuro pelo #night no endereço (ts/lib/tslib/nightmode.ts)
-  const src = $derived(urlTelaAnki("graphs") + (escuro ? "#night" : ""));
+  const src = $derived(urlTelaAnki(rota) + (escuro ? "#night" : ""));
   // no app e no servidor de desenvolvimento a tela tem origem própria, e o sandbox impede que ela
   // navegue a janela ou abra outras. No PWA ela é da mesma origem (precisa do service worker), e
   // allow-scripts com allow-same-origin não isolaria nada: lá fica sem sandbox
@@ -40,7 +48,7 @@
       if (estado !== "carregando") return;
       estado = "falhou";
       // para quem desenvolve: a página do Anki não respondeu (cópia ausente ou núcleo sem a tela)
-      console.warn("ritfer: a tela de gráficos do Anki não mandou sinal; rode node ui/tools/telas-anki.mjs e recompile");
+      console.warn(`ritfer: a tela ${rota} do Anki não mandou sinal; rode node ui/tools/telas-anki.mjs e recompile`);
     }, 20000);
   }
 
@@ -59,6 +67,7 @@
         if (consulta && onbuscar) onbuscar(consulta);
         return;
       }
+      if (d?.ritferTela === "salvo") { onsalvo?.(); return; }
       if (d?.ritferTela === "altura" && typeof d.altura === "number" && d.altura > 0) {
         altura = Math.ceil(d.altura);
         estado = "pronto";
@@ -76,10 +85,10 @@
 </script>
 
 {#if estado === "carregando"}
-  <p class="aviso" aria-busy="true">Carregando os gráficos…</p>
+  <p class="aviso" aria-busy="true">{carregando}</p>
 {:else if estado === "falhou"}
   <div class="falha" role="alert">
-    <p>Os gráficos do Anki não abriram.</p>
+    <p>{titulo}: a tela não abriu.</p>
     <button class="botao" onclick={tentarDeNovo}>Tentar de novo</button>
   </div>
 {/if}
@@ -87,7 +96,7 @@
   <iframe
     bind:this={iframe}
     {src}
-    title="Gráficos do Anki"
+    title={titulo}
     class:pronto={estado === "pronto"}
     style:height={altura ? `${altura}px` : undefined}
     {sandbox}

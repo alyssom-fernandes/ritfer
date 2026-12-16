@@ -187,6 +187,35 @@ fn avisar(app: tauri::AppHandle, titulo: String, corpo: String) -> Result<(), St
     app.notification().builder().title(titulo).body(corpo).show().map_err(|e| e.to_string())
 }
 
+/// Abre um endereço https no navegador do sistema (links de fonte, YouGlish, Forvo). Só https,
+/// sem espaços, aspas nem caracteres de controle; vai como um argumento só ao rundll32 (sem
+/// interpretador de comandos no meio).
+#[tauri::command]
+fn abrir_link(url: String) -> Result<(), String> {
+    let valida = url.starts_with("https://")
+        && url.len() < 2048
+        && !url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '"');
+    if !valida {
+        return Err("endereço recusado".into());
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // rundll32 url.dll abre a URL no navegador padrão sem passar pelo interpretador do cmd
+        std::process::Command::new("rundll32")
+            .args(["url.dll,FileProtocolHandler", &url])
+            .creation_flags(0x0800_0000)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = url;
+        return Err("abrir links só no Windows por enquanto".into());
+    }
+    Ok(())
+}
+
 /// Abre a janela de arquivo, importa o .colpkg escolhido e abre a coleção.
 #[tauri::command]
 async fn importar_colecao(app: tauri::AppHandle, estado: tauri::State<'_, Estado>) -> Result<String, String> {
@@ -359,7 +388,7 @@ fn main() {
                 });
             });
         })
-        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq, avisar])
+        .invoke_handler(tauri::generate_handler![ritfer, importar_colecao, criar_colecao, tts_google, ia_groq, avisar, abrir_link])
         .run(tauri::generate_context!())
         .expect("falha ao iniciar o Ritfer");
 }

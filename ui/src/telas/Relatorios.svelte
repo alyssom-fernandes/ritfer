@@ -2,20 +2,20 @@
   Ritfer: Relatórios. Cada bloco mostra o número, em quantas revisões ele se baseia
   (amostra pequena é avisada) e o que fazer com ele. Tudo vem do histórico de revisões
   da coleção e do motor de palavras conhecidas; nada sai do aparelho. A segunda aba traz os
-  gráficos do próprio Anki (lib/GraficosAnki.svelte), calculados pelo mesmo núcleo.
+  gráficos do próprio Anki (lib/TelaAnki.svelte), calculados pelo mesmo núcleo.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
-  import GraficosAnki from "../lib/GraficosAnki.svelte";
+  import TelaAnki from "../lib/TelaAnki.svelte";
   import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
   import { nucleo, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
 
-  let { ondados, onbuscar }: { ondados?: () => void; onbuscar?: (consulta: string) => void } = $props();
+  let { ondados, onbuscar, onpraticar }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void } = $props();
   // a aba escolhida fica guardada neste aparelho
   const CHAVE_ABA = "ritfer-relatorios-aba";
   type Aba = "resumo" | "pratica" | "anki";
@@ -146,11 +146,11 @@
   </header>
   <div id="painel-relatorios" role="tabpanel" aria-labelledby="aba-{aba}">
   {#if aba === "pratica"}
-    <RelatorioPratica />
+    <RelatorioPratica {onpraticar} />
   {:else if aba === "anki"}
     <section class="bloco graficos" aria-labelledby="t-anki">
       <h2 id="t-anki" class="com-dica">Gráficos do Anki <Dica rotulo="Sobre os Gráficos do Anki" texto="As estatísticas do Anki do computador: previsão, calendário, revisões, intervalos, estabilidade, dificuldade, retenção real, horas e botões. No topo, escolha o baralho atual, a coleção inteira ou uma busca. Passe o mouse (ou toque) numa barra para ver o número; clique nela para ver os cartões dela na busca." /></h2>
-      <GraficosAnki {onbuscar} />
+      <TelaAnki {onbuscar} />
     </section>
   {:else}
   <div class="grade">

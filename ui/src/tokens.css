@@ -308,3 +308,60 @@ main p { max-width: 64ch; }
 
 /* a tecla dentro de um botão principal fica na cor do texto do botão (o cinza some no acento) */
 .botao.principal kbd { color: inherit; border-color: currentColor; }
+
+/* ------------------------------------------------------------------ estados e movimento
+   As cores de estado (acerto, erro, quase, informação) com fundo, borda e texto, nos dois temas
+   (derivam das cores das notas, que já têm contraste medido). O ajuste "Movimento: Reduzido"
+   do app põe a classe sem-movimento na raiz; as transições do Svelte passam por
+   lib/movimento.svelte.ts. */
+:root {
+  --certo: var(--nota-3);
+  --certo-texto: var(--nota-3-texto);
+  --certo-fundo: color-mix(in srgb, var(--nota-3) 11%, var(--superficie));
+  --erro: var(--nota-1);
+  --erro-texto: var(--nota-1-texto);
+  --erro-fundo: color-mix(in srgb, var(--nota-1) 10%, var(--superficie));
+  --quase: var(--nota-2);
+  --quase-texto: var(--nota-2-texto);
+  --quase-fundo: color-mix(in srgb, var(--nota-2) 12%, var(--superficie));
+  --info: var(--nota-4);
+  --info-texto: var(--nota-4-texto);
+  --info-fundo: color-mix(in srgb, var(--nota-4) 10%, var(--superficie));
+  /* movimento: curvas e durações comuns */
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --curva-entrada: cubic-bezier(0, 0, 0, 1);
+  --curva-saida: cubic-bezier(0.3, 0, 1, 1);
+  --d-toque: 100ms;
+  --d-retorno: 200ms;
+}
+:root.sem-movimento { --d-rapida: 0ms; --d-media: 0ms; --d-lenta: 0ms; --d-toque: 0ms; --d-retorno: 0ms; }
+:root.sem-movimento *, :root.sem-movimento *::before, :root.sem-movimento *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-toque: 0ms; --d-retorno: 0ms; }
+}
+
+/* opções já respondidas nos exercícios: a certa e a escolhida errada levam marca e fundo além
+   da cor da borda (cor nunca é o único sinal, WCAG 1.4.1), e não ficam apagadas como as demais */
+button.certa, button.errada { opacity: 1 !important; }
+button.certa { background: var(--certo-fundo) !important; color: var(--tinta) !important; }
+button.errada { background: var(--erro-fundo) !important; color: var(--tinta) !important; }
+button.certa::after, button.errada::after { margin-left: auto; padding-left: 10px; font-weight: 800; }
+button.certa::after { content: "✓"; color: var(--certo-texto); }
+button.errada::after { content: "✕"; color: var(--erro-texto); }
+@keyframes ritfer-tremida { 25% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 100% { transform: none; } }
+@keyframes ritfer-marca { from { transform: scale(0.8); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.sem-movimento) button.errada { animation: ritfer-tremida 180ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+  :root:not(.sem-movimento) button.certa::after, :root:not(.sem-movimento) button.errada::after { animation: ritfer-marca 160ms var(--curva-entrada); display: inline-block; }
+}
+
+/* toque: campos com menos de 16 px fazem o Safari do iPhone dar zoom ao focar; os campos
+   pequenos sobem para 16 px só em telas de toque (os .campo dos exercícios já são maiores) */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.campo), textarea:not(.campo), select { font-size: max(1rem, 16px); }
+}

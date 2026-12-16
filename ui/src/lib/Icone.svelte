@@ -3,7 +3,8 @@
 <script lang="ts">
   export type NomeIcone =
     | "hoje" | "ler" | "baralhos" | "relatorios" | "ajustes" | "mais" | "ajuda" | "estudar"
-    | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar";
+    | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar"
+    | "certo" | "erro" | "quase" | "info" | "som" | "sem-som" | "microfone" | "tocar" | "pausar" | "fixar" | "historico";
   let { nome, tamanho = 20 }: { nome: NomeIcone; tamanho?: number } = $props();
 </script>
 
@@ -52,6 +53,28 @@
     <path d="M6 6l12 12M18 6 6 18" />
   {:else if nome === "voltar"}
     <path d="M14.5 6 8.5 12l6 6" />
+  {:else if nome === "certo"}
+    <circle cx="12" cy="12" r="9" /><path d="m8 12.2 2.7 2.7L16.2 9.4" />
+  {:else if nome === "erro"}
+    <circle cx="12" cy="12" r="9" /><path d="m9 9 6 6M15 9l-6 6" />
+  {:else if nome === "quase"}
+    <path d="M12 3.5 21.5 20h-19z" /><path d="M12 10v4.2M12 17.2v.1" />
+  {:else if nome === "info"}
+    <circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.8v.1" />
+  {:else if nome === "som"}
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+  {:else if nome === "sem-som"}
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="m16 9.5 5 5M21 9.5l-5 5" />
+  {:else if nome === "microfone"}
+    <rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" />
+  {:else if nome === "tocar"}
+    <path d="M7.5 5.5v13l11-6.5z" />
+  {:else if nome === "pausar"}
+    <path d="M8.5 5.5v13M15.5 5.5v13" />
+  {:else if nome === "fixar"}
+    <path d="M9 3.5h6l-1 5.5 3.5 3.5v1.5h-11v-1.5L10 9z" /><path d="M12 14v6.5" />
+  {:else if nome === "historico"}
+    <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" /><path d="M4.5 4.5V9H9M12 8v4.5l3 2" />
   {/if}
 </svg>
 

@@ -16,14 +16,39 @@ use base64::Engine;
 
 use super::*;
 
-/// Os métodos que as telas embutidas podem chamar. Hoje só a de estatísticas (graphs):
-/// as traduções, os gráficos e as preferências deles (as preferências gravam na coleção).
+/// Os métodos que as telas embutidas podem chamar: a de estatísticas (graphs: as traduções,
+/// os gráficos e as preferências deles, que gravam na coleção) e a de opções do baralho
+/// (deck-options: ler e gravar as predefinições, e o FSRS dela: otimizar os parâmetros,
+/// avaliar, simular a carga e calcular a retenção). São os mesmos que o Anki do computador
+/// expõe a essas duas telas (qt/aqt/mediasrv.py).
 pub const METODOS_TELAS: &[&str] = &[
     "i18n_resources",
     "graphs",
     "get_graph_preferences",
     "set_graph_preferences",
+    // opções do baralho
+    "get_deck_configs_for_update",
+    "update_deck_configs",
+    "get_deck",
+    "get_deck_names",
+    "get_notetype",
+    "get_notetype_names",
+    "get_ignored_before_count",
+    "compute_fsrs_params",
+    "compute_optimal_retention",
+    "evaluate_params_legacy",
+    "get_optimal_retention_parameters",
+    "get_retention_workload",
+    "simulate_fsrs_review",
+    "simulate_fsrs_workload",
+    "set_wants_abort",
+    "latest_progress",
 ];
+
+/// Avisos que a tela de opções manda à janela do Anki do computador (pronta; pedir para
+/// fechar com mudanças pendentes). Não são do backend: aqui não há janela Qt, e a resposta
+/// é vazia (quem fecha é a interface do Ritfer).
+pub const AVISOS_TELAS: &[&str] = &["deck_options_ready", "deck_options_require_close"];
 
 /// "getGraphPreferences" -> "get_graph_preferences"; "i18nResources" -> "i18n_resources".
 pub fn camel_para_snake(nome: &str) -> String {
@@ -99,6 +124,9 @@ impl Nucleo {
     /// na URL, e o corpo protobuf. Devolve o corpo protobuf da resposta.
     pub fn tela_anki(&mut self, metodo: &str, corpo: &[u8]) -> Result<Vec<u8>> {
         let nome = camel_para_snake(metodo);
+        if AVISOS_TELAS.contains(&nome.as_str()) {
+            return Ok(Vec::new());
+        }
         if !METODOS_TELAS.contains(&nome.as_str()) {
             bail!("método não liberado para as telas do Anki: {metodo}");
         }
@@ -124,6 +152,17 @@ mod testes {
         assert_eq!(camel_para_snake("getGraphPreferences"), "get_graph_preferences");
         assert_eq!(camel_para_snake("i18nResources"), "i18n_resources");
         assert_eq!(camel_para_snake("graphs"), "graphs");
+        assert_eq!(camel_para_snake("getDeckConfigsForUpdate"), "get_deck_configs_for_update");
+    }
+
+    #[test]
+    fn metodos_liberados_existem() {
+        // todo método liberado às telas tem de existir na ponte (um nome errado só daria
+        // erro quando a tela o chamasse)
+        let ponte = Ponte::nova(include_bytes!(env!("DESCRIPTORS_BIN"))).expect("ponte");
+        for m in METODOS_TELAS {
+            assert!(ponte.por_nome.contains_key(*m), "método inexistente: {m}");
+        }
     }
 
     #[test]

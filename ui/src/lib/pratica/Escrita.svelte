@@ -11,6 +11,7 @@
   import Exercicio from "./Exercicio.svelte";
   import { revisar, ROTULOS_PADRAO, type Achado } from "./regras";
   import { gravarKv, lerKv, registrar, registrarErro, acertoNoPadrao } from "./armazem";
+  import QuisDizer from "./QuisDizer.svelte";
   import { comparar, type Resultado } from "./comparar";
   import { respostaIa, temChaveIa } from "../idioma/ia";
   import { embaralhar } from "./conteudo";
@@ -137,6 +138,7 @@
       {#if temChaveIa()}<button class="botao" onclick={corrigirIa} disabled={palavrasN < 3 || pensando} aria-busy={pensando}>{pensando ? "Corrigindo…" : "Corrigir com IA"}</button>{/if}
       <button class="botao" onclick={novo}>Começar outro</button>
     </div>
+    <QuisDizer fonte="escrita" />
     {#if concluido}<p class="feito" role="status">{concluido.erros ? `${concluido.erros} ${concluido.erros === 1 ? "erro foi" : "erros foram"} para o banco de erros.` : "Concluído sem marcas."}</p>{/if}
     {#if erroIa}<p role="alert">{erroIa}</p>{/if}
     {#if diff}

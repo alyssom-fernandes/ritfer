@@ -41,12 +41,41 @@
     try { await avisar("Ritfer", "Assim aparece o lembrete."); testeOk = true; } catch (e) { testeErro = String(e); }
   }
   const hoje = new Date().toISOString().slice(0, 10);
+  // lembrete pelo calendário (.ics): um evento diário que repete, para o celular e para quem não
+  // usa o app de computador (o PWA do iPhone não notifica sem servidor). O arquivo não sai daqui.
+  let horaIcs = $state(lembrete.hora || "20:00");
+  function baixarIcs() {
+    const [hh, mm] = horaIcs.split(":");
+    const d = new Date(); const dia = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    const quando = h.gatilho?.trim() ? ` (${h.gatilho.trim().replace(/[,;\\]/g, " ")})` : "";
+    const linhas = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ritfer//Lembrete//PT", "BEGIN:VEVENT",
+      `UID:ritfer-lembrete-${dia}@ritfer`, `DTSTAMP:${dia}T000000`, `DTSTART:${dia}T${hh}${mm}00`, "DURATION:PT10M",
+      "RRULE:FREQ=DAILY", `SUMMARY:Ritfer: ${h.meta} cartões${quando}`,
+      `DESCRIPTION:${(h.porque?.trim() || "A meta mínima de hoje").replace(/[,;\\]/g, " ")}`,
+      "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", "DESCRIPTION:Ritfer", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR",
+    ];
+    const url = URL.createObjectURL(new Blob([linhas.join("\r\n")], { type: "text/calendar" }));
+    const a = document.createElement("a"); a.href = url; a.download = "ritfer-lembrete.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
 </script>
 
 <section class="bloco" aria-labelledby="t-habito">
   <h2 id="t-habito" class="com-dica">Hábito e metas <Dica rotulo="Sobre as metas" texto="A meta mínima é pequena de propósito: num dia corrido, ela já faz o dia contar na semana. A meta e o plano por data vão com a coleção e sincronizam." /></h2>
   <label class="campo">Meta mínima do dia
     <span class="linha"><input type="number" min="1" max="500" bind:value={h.meta} /> cartões</span>
+  </label>
+  <label class="campo">Meta da semana <span class="nota">dias com estudo, em qualquer ordem; cartões e prática de inglês contam; meta não cumprida não vira dívida</span>
+    <span class="linha"><input type="number" min="1" max="7" bind:value={h.semana} /> dias por semana</span>
+  </label>
+  <label class="campo">Por que você está estudando <span class="nota">aparece no alto do Hoje, nas suas palavras</span>
+    <input bind:value={h.porque} maxlength="120" placeholder="Ex.: passar na entrevista sem travar" />
+  </label>
+  <label class="campo">Quando e onde <span class="nota">um plano se-então: "depois de X, eu estudo"; planos assim saem do papel mais que "vou estudar mais"</span>
+    <input bind:value={h.gatilho} maxlength="120" placeholder="Ex.: depois do café, 10 minutos na mesa da cozinha" />
   </label>
 
   <h3 class="titulo-lista">Plano por data</h3>
@@ -77,6 +106,12 @@
     {#if testeOk}<p class="nota" role="status">Notificação enviada.</p>{/if}
     {#if testeErro}<p class="nota" role="alert">A notificação não saiu: {testeErro}</p>{/if}
   {/if}
+
+  <h3 class="titulo-lista com-dica">Lembrete no calendário <Dica rotulo="Para que serve" texto="Um evento que se repete todo dia na hora escolhida, no calendário do celular ou do computador (iPhone, Android, Outlook, Google). Serve onde o app não manda notificação, como o PWA do iPhone. Abra o arquivo baixado para adicionar ao calendário." /></h3>
+  <div class="linha">
+    <input type="time" bind:value={horaIcs} aria-label="Hora do lembrete no calendário" />
+    <button class="botao" onclick={baixarIcs}>Baixar o lembrete (.ics)</button>
+  </div>
 
   <details class="atalhos">
     <summary>Atalhos de teclado</summary>
