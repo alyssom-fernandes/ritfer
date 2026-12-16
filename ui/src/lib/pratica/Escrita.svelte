@@ -38,7 +38,14 @@
   let diff = $state<Resultado | null>(null);
   let pensando = $state(false);
   let erroIa = $state("");
-  let historico = $state<{ em: number; tema: string; texto: string; erros: number }[]>([]);
+  // o diário com versões: cada texto concluído guarda as reescritas (a primeira e as seguintes)
+  interface Versao { em: number; texto: string; erros: number }
+  interface Entrada { id?: number; em: number; tema: string; texto: string; erros: number; versoes?: Versao[] }
+  let historico = $state<Entrada[]>([]);
+  /** o texto do histórico que está sendo reescrito (concluir de novo vira uma versão nova dele) */
+  let atualId = $state<number | null>(null);
+  let semOlhar = $state<string | null>(null);
+  const DIARIO = "Diário: conte o seu dia em 3 a 5 frases (o que fez, com quem, o que achou).";
 
   onMount(async () => {
     ignoradas = await lerKv<string[]>("escrita-ignoradas", []);
@@ -72,9 +79,20 @@
     const erros = achados.filter((a) => a.grau === "erro");
     for (const a of erros) await registrarErro(a.padrao, ROTULOS_PADRAO[a.padrao] ?? a.rotulo, { errado: a.trecho, certo: a.sugestao });
     await registrar({ tipo: "escrita", item: tema, ok: erros.length === 0, detalhe: { palavras: palavrasN, erros: erros.length } });
-    historico = [{ em: Date.now(), tema, texto, erros: erros.length }, ...historico].slice(0, 30);
+    const v: Versao = { em: Date.now(), texto, erros: erros.length };
+    const i = atualId === null ? -1 : historico.findIndex((h) => (h.id ?? h.em) === atualId);
+    if (i >= 0) {
+      const h = historico[i];
+      const versoes = [...(h.versoes ?? [{ em: h.em, texto: h.texto, erros: h.erros }]), v];
+      historico[i] = { ...h, texto, erros: erros.length, versoes };
+    } else {
+      const id = Date.now();
+      historico = [{ id, em: id, tema, texto, erros: erros.length, versoes: [v] }, ...historico].slice(0, 30);
+      atualId = id;
+    }
     await gravarKv("escrita-historico", $state.snapshot(historico));
     concluido = { erros: erros.length };
+    semOlhar = null;
   }
   async function corrigirIa() {
     pensando = true; erroIa = "";
@@ -88,10 +106,14 @@
     pensando = false;
   }
   async function novo() {
-    texto = ""; concluido = null; corrigido = ""; diff = null; tema = embaralhar(TEMAS.filter((t) => t !== tema))[0];
+    texto = ""; concluido = null; corrigido = ""; diff = null; atualId = null; semOlhar = null; tema = embaralhar(TEMAS.filter((t) => t !== tema))[0];
     await gravarKv("escrita-rascunho", "");
   }
-  const data = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
+  const data = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }).replace(/\.$/, "");
+  /** reescrever do zero, sem olhar o texto anterior nem a correção: é a reescrita que fixa */
+  function reescreverSemOlhar() { semOlhar = texto; texto = ""; diff = null; corrigido = ""; concluido = null; }
+  function abrirDoHistorico(h: Entrada) { texto = h.texto; tema = h.tema; concluido = null; diff = null; atualId = h.id ?? h.em; semOlhar = null; }
+  async function diarioDeHoje() { await novo(); tema = DIARIO; }
 </script>
 
 <Exercicio titulo="Escrever" {onvoltar}
@@ -116,14 +138,20 @@
     {#if historico.length}
       <section class="bloco">
         <h2>Textos anteriores</h2>
-        <ul class="hist">{#each historico.slice(0, 6) as h (h.em)}<li><button class="link" onclick={() => { texto = h.texto; tema = h.tema; concluido = null; }}>{data(h.em)}: {h.erros} {h.erros === 1 ? "marca" : "marcas"}</button></li>{/each}</ul>
+        <ul class="hist">{#each historico.slice(0, 8) as h (h.id ?? h.em)}
+          {@const vs = h.versoes ?? [{ em: h.em, texto: h.texto, erros: h.erros }]}
+          <li><button class="link" class:aberto={(h.id ?? h.em) === atualId} onclick={() => abrirDoHistorico(h)}>{data(h.em)}: {vs.length > 1 ? `${vs[0].erros} → ${vs.at(-1)!.erros} marcas, ${vs.length} versões` : `${h.erros} ${h.erros === 1 ? "marca" : "marcas"}`}</button></li>
+        {/each}</ul>
       </section>
     {/if}
   {/snippet}
   <section class="bloco">
     <div class="tema">
       <p><strong>Tema:</strong> {tema}</p>
-      <button class="botao pequeno" onclick={() => (tema = embaralhar(TEMAS.filter((t) => t !== tema))[0])}>Outro tema</button>
+      <span class="acoes-tema">
+        <button class="botao pequeno" onclick={diarioDeHoje}>Diário de hoje</button>
+        <button class="botao pequeno" onclick={() => (tema = embaralhar(TEMAS.filter((t) => t !== tema))[0])}>Outro tema</button>
+      </span>
     </div>
     <label class="so-leitor" for="escrita-texto">Seu texto em inglês</label>
     <textarea id="escrita-texto" bind:value={texto} lang="en" rows="9" spellcheck="false" placeholder="Escreva aqui, em inglês"></textarea>
@@ -139,7 +167,9 @@
       <button class="botao" onclick={novo}>Começar outro</button>
     </div>
     <QuisDizer fonte="escrita" />
-    {#if concluido}<p class="feito" role="status">{concluido.erros ? `${concluido.erros} ${concluido.erros === 1 ? "erro foi" : "erros foram"} para o banco de erros.` : "Concluído sem marcas."}</p>{/if}
+    {#if semOlhar !== null}<p class="nota-reescrita">Reescreva o mesmo texto de memória, sem olhar. Ao concluir, ele vira a versão seguinte, e o histórico mostra se as marcas caíram. <button class="link" onclick={() => { texto = semOlhar ?? ""; semOlhar = null; }}>Desistir e ver o anterior</button></p>{/if}
+    {#if concluido}<p class="feito" role="status">{concluido.erros ? `${concluido.erros} ${concluido.erros === 1 ? "erro foi" : "erros foram"} para o banco de erros.` : "Concluído sem marcas."}
+      {#if concluido.erros || corrigido}<button class="botao pequeno" onclick={reescreverSemOlhar}>Reescrever sem olhar</button>{/if}</p>{/if}
     {#if erroIa}<p role="alert">{erroIa}</p>{/if}
     {#if diff}
       <div class="ia">
@@ -156,6 +186,9 @@
 </Exercicio>
 
 <style>
+  .acoes-tema { display: flex; gap: var(--e2); flex-wrap: wrap; }
+  .nota-reescrita { color: var(--grafite); }
+  .hist .aberto { font-weight: 700; }
   .tema { display: flex; gap: var(--e3); align-items: center; flex-wrap: wrap; justify-content: space-between; }
   .tema p { margin: 0; color: var(--tinta) !important; font-size: var(--t0) !important; }
   textarea { font: inherit; font-size: var(--t1); line-height: 1.6; padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); width: 100%; box-sizing: border-box; resize: vertical; }

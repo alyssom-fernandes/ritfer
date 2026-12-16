@@ -14,6 +14,7 @@
   import ShadowingFrase from "./ShadowingFrase.svelte";
   import { audio, embaralhar, pares, type ContrastePar } from "./conteudo";
   import { registrar } from "./armazem";
+  import Certeza from "./Certeza.svelte";
   import { tocar, esperar } from "./audio";
 
   let { contraste: idInicial, onvoltar }: { contraste?: string; onvoltar: () => void } = $props();
@@ -26,6 +27,8 @@
   let i = $state(0);
   let resposta = $state<string | null>(null);
   let acertos = $state({ treino: 0, treinoN: 0, teste: 0, testeN: 0 });
+  let certeza = $state(false);
+  let certezas = $state({ n: 0, ok: 0 });
   let semAudio = $state(false);
 
   onMount(async () => {
@@ -45,7 +48,7 @@
     while (t1.length < 16) t1.push(...embaralhar(treino).map((p) => tentativa(p, false)));
     const t2 = Array.from({ length: teste.length ? 4 : 0 }, () => tentativa(teste[Math.floor(Math.random() * teste.length)], true));
     fila = [...t1.slice(0, 16), ...t2];
-    i = 0; resposta = null; acertos = { treino: 0, treinoN: 0, teste: 0, testeN: 0 };
+    i = 0; resposta = null; acertos = { treino: 0, treinoN: 0, teste: 0, testeN: 0 }; certeza = false; certezas = { n: 0, ok: 0 };
     void tocarAtual();
   }
   const atual = $derived(fila[i]);
@@ -58,13 +61,14 @@
     resposta = w;
     const ok = w === atual.certa;
     if (atual.teste) { acertos.testeN++; if (ok) acertos.teste++; } else { acertos.treinoN++; if (ok) acertos.treino++; }
-    await registrar({ tipo: "pares", item: `${c.id}:${atual.certa}`, ok, novo: atual.teste, detalhe: { voz: atual.voz, teste: atual.teste } });
+    await registrar({ tipo: "pares", item: `${c.id}:${atual.certa}`, ok, novo: atual.teste, detalhe: { voz: atual.voz, teste: atual.teste, ...(certeza ? { certeza: true } : {}) } });
+    if (certeza) certezas = { n: certezas.n + 1, ok: certezas.ok + (ok ? 1 : 0) };
   }
   async function ouvirOsDois() {
     if (!atual) return;
     for (const w of atual.par) { await tocar(audio.par(atual.voz, w)); await esperar(350); }
   }
-  function proximo() { resposta = null; i++; void tocarAtual(); }
+  function proximo() { resposta = null; certeza = false; i++; void tocarAtual(); }
   function tecla(e: KeyboardEvent) {
     if (!atual) return;
     if (!resposta && (e.key === "1" || e.key === "2")) { e.preventDefault(); escolher(atual.par[Number(e.key) - 1]); }
@@ -90,6 +94,7 @@
       <p class="dica-c">{c.dica}</p>
       <button class="botao" onclick={tocarAtual}>Ouvir de novo <kbd>Espaço</kbd></button>
       {#if semAudio}<p class="aviso" role="alert">O áudio desta palavra não foi encontrado.</p>{/if}
+      <Certeza bind:certeza travado={!!resposta} />
       <div class="duas" role="group" aria-label="Qual palavra você ouviu?">
         {#each atual.par as w, n (w)}
           <button class="botao palavra" lang="en" class:certa={resposta && w === atual.certa} class:errada={resposta === w && w !== atual.certa}
@@ -97,7 +102,7 @@
         {/each}
       </div>
       {#if resposta}
-        <Retorno estado={resposta === atual.certa ? "certo" : "erro"} titulo={resposta === atual.certa ? "Certo" : `Foi "${atual.certa}"`} acao={proximo} rotuloAcao="Próxima"
+        <Retorno estado={resposta === atual.certa ? "certo" : "erro"} titulo={resposta === atual.certa ? "Certo" : certeza ? `Foi "${atual.certa}", e você tinha certeza: este som vale treinar` : `Foi "${atual.certa}"`} acao={proximo} rotuloAcao="Próxima"
           anuncio={resposta === atual.certa ? "" : `A palavra dita foi ${atual.certa}`}>
           <p class="voz">Voz {nomeVoz(atual.voz)}.</p>
           {#snippet extra()}<button class="botao" onclick={ouvirOsDois}>Ouvir as duas</button>{/snippet}
@@ -108,6 +113,7 @@
     <section class="bloco">
       <h2>Treino: {acertos.treino} de {acertos.treinoN}</h2>
       {#if acertos.testeN}<p class="teste">Teste com palavras não treinadas: {acertos.teste} de {acertos.testeN}.</p>{/if}
+      {#if certezas.n}<p>Com certeza: {certezas.ok} de {certezas.n} certas.{certezas.ok < certezas.n ? " O ouvido ainda confunde mesmo quando parece fácil: este contraste merece mais rodadas." : ""}</p>{/if}
       <p>Poucas sessões curtas em dias diferentes funcionam melhor que uma longa.</p>
       {#if fila.length}
         {@const par = fila.find((f) => !f.teste) ?? fila[0]}

@@ -16,7 +16,7 @@
   import { parar } from "./audio";
   import { textos, type Texto } from "../idioma/pacote";
 
-  let { filtro, radio = false, onvoltar }: { filtro?: string; radio?: boolean; onvoltar: () => void } = $props();
+  let { filtro, radio = false, onvoltar, onrecontar }: { filtro?: string; radio?: boolean; onvoltar: () => void; onrecontar?: (textoId: string) => void } = $props();
 
   let todos = $state<Texto[]>([]);
   let comAudio = $state(new Set<string>());
@@ -136,6 +136,7 @@
         <h2>{resultado.acertos} de {resultado.total} certas</h2>
         <div class="acoes">
           {#if lista.find((x) => !lidos.has(x.id))}<button class="botao principal" onclick={() => abrir(lista.find((x) => !lidos.has(x.id))!)}>Próximo texto</button>{/if}
+          {#if onrecontar && t && t.palavras_chave.length >= 3}<button class="botao" onclick={() => onrecontar(t!.id)} title="Conte a história de novo com as suas palavras, usando as palavras-chave">Recontar esta história</button>{/if}
           <button class="botao" onclick={() => { t = null; }}>Escolher outro</button>
         </div>
       </section>

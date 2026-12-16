@@ -116,7 +116,7 @@
     {:else if aberto.ex === "dialogos"}<Dialogos id={aberto.arg} onvoltar={voltar} />
     {:else if aberto.ex === "roleplay"}<Roleplay id={aberto.arg} onvoltar={voltar} />
     {:else if aberto.ex === "fala"}<FalaLivre id={aberto.arg} onvoltar={voltar} />
-    {:else if aberto.ex === "historias"}<Historias filtro={aberto.arg} onvoltar={voltar} />
+    {:else if aberto.ex === "historias"}<Historias filtro={aberto.arg} onvoltar={voltar} onrecontar={(id) => abrirDe("fala", `recontar:${id}`)} />
     {:else if aberto.ex === "radio"}<Historias radio filtro={aberto.arg} onvoltar={voltar} />
     {:else if aberto.ex === "licao"}<Licao onvoltar={voltar} />
     {:else if aberto.ex === "legendas"}<Legendas onvoltar={voltar} />
