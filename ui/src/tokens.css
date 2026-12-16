@@ -89,14 +89,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --papel: #191919;
-    --superficie: #202020;
-    --superficie-2: #2a2a29;
-    --tinta: #ededeb;
-    --grafite: #aeada8;
-    --nevoa: #6e6d69;
-    --linha: rgb(237 237 235 / 0.08);
-    --linha-forte: rgb(237 237 235 / 0.17);
+    /* o escuro "espacial": quase preto com um fio de azul-violeta, superfícies que sobem um degrau */
+    --papel: #0b0b12;
+    --superficie: #13131d;
+    --superficie-2: #1c1c29;
+    --tinta: #ecebf5;
+    --grafite: #a9a8bd;
+    --nevoa: #6c6b82;
+    --linha: rgb(236 235 245 / 0.07);
+    --linha-forte: rgb(236 235 245 / 0.15);
     --ritmo: #8da0fb;
     --ritmo-suave: rgb(141 160 251 / 0.1);
     --marca: #8da0fb;
@@ -121,7 +122,11 @@
     --cal-2: rgb(141 160 251 / 0.48);
     --cal-3: rgb(141 160 251 / 0.75);
     --cal-4: #c3cefe;
-    --sombra-palco: 0 0 0 1px rgb(236 238 243 / 0.08), 0 1px 0 rgb(0 0 0 / 0.3), 0 18px 36px -22px rgb(0 0 0 / 0.7);
+    --sombra-palco: 0 0 0 1px rgb(236 235 245 / 0.07), 0 1px 0 rgb(0 0 0 / 0.4), 0 18px 36px -22px rgb(0 0 0 / 0.8);
+    /* a nebulosa: dois brilhos fracos atrás de tudo, presos à janela */
+    --nebulosa: radial-gradient(1100px 620px at 88% -12%, rgb(124 92 246 / 0.16), transparent 62%),
+      radial-gradient(900px 560px at -8% 4%, rgb(75 107 251 / 0.11), transparent 60%),
+      radial-gradient(700px 500px at 60% 110%, rgb(240 138 107 / 0.05), transparent 60%);
     color-scheme: dark;
   }
 }
@@ -135,7 +140,7 @@
 html, body { margin: 0; height: 100%; }
 
 body {
-  background: var(--papel);
+  background: var(--nebulosa, none) fixed, var(--papel);
   color: var(--tinta);
   font-family: var(--fonte);
   font-size: var(--t0);
@@ -365,6 +370,8 @@ button.errada::after { content: "✕"; color: var(--erro-texto); }
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.campo), textarea:not(.campo), select { font-size: max(1rem, 16px); }
 }
 
-/* a assinatura do novo visual: o degradê, só no nome da saudação e no contorno do cartão principal */
-.grad-texto { background: linear-gradient(90deg, #4b6bfb 0%, #9b6bf0 45%, #f08a6b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* a assinatura do visual: o degradê (azul, violeta, coral), só nos pontos de destaque: o nome
+   na saudação (vazado, lib/NomeVazado.svelte), o contorno do cartão principal e os títulos-herói */
+:root { --degrade: linear-gradient(90deg, #4b6bfb 0%, #9b6bf0 45%, #f08a6b 100%); }
+.grad-texto { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .grad-borda { background: linear-gradient(var(--superficie), var(--superficie)) padding-box, linear-gradient(120deg, #4b6bfb, #9b6bf0 50%, #f08a6b) border-box; border: 1.5px solid transparent; }
