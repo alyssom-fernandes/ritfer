@@ -43,34 +43,34 @@
 }
 
 :root.night-mode {
-  --fg: #efedff;
-  --fg-subtle: #aba6d1;
-  --fg-disabled: #8f8ab8;
-  --fg-faint: #8f8ab8;
-  --fg-link: #b8a8ff;
-  --canvas: #1d1a36;
-  --canvas-elevated: #141226;
-  --canvas-inset: #1d1a36;
-  --canvas-overlay: #1d1a36;
-  --canvas-code: #141226;
-  --border: rgb(239 237 255 / 0.2);
-  --border-subtle: rgb(239 237 255 / 0.09);
-  --border-strong: #aba6d1;
-  --border-focus: #a28dff;
-  --button-bg: #28244a;
-  --button-gradient-start: #28244a;
-  --button-gradient-end: #28244a;
-  --button-hover-border: #aba6d1;
-  --button-primary-bg: #5b3fff;
-  --button-primary-gradient-start: #5b3fff;
-  --button-primary-gradient-end: #5b3fff;
+  --fg: #ecebf5;
+  --fg-subtle: #a9a8bd;
+  --fg-disabled: #6c6b82;
+  --fg-faint: #6c6b82;
+  --fg-link: #8da0fb;
+  --canvas: #13131d;
+  --canvas-elevated: #0b0b12;
+  --canvas-inset: #13131d;
+  --canvas-overlay: #13131d;
+  --canvas-code: #0b0b12;
+  --border: rgb(236 235 245 / 0.15);
+  --border-subtle: rgb(236 235 245 / 0.07);
+  --border-strong: #a9a8bd;
+  --border-focus: #8da0fb;
+  --button-bg: #1c1c29;
+  --button-gradient-start: #1c1c29;
+  --button-gradient-end: #1c1c29;
+  --button-hover-border: #a9a8bd;
+  --button-primary-bg: #4b6bfb;
+  --button-primary-gradient-start: #4b6bfb;
+  --button-primary-gradient-end: #4b6bfb;
   --shadow: rgb(0 0 0 / 0.35);
   --shadow-subtle: rgb(239 237 255 / 0.12);
-  --shadow-focus: #a28dff;
-  --selected-bg: rgb(162 141 255 / 0.22);
-  --selected-fg: #efedff;
-  --highlight-bg: rgb(162 141 255 / 0.4);
-  --highlight-fg: #efedff;
+  --shadow-focus: #8da0fb;
+  --selected-bg: rgb(141 160 251 / 0.22);
+  --selected-fg: #ecebf5;
+  --highlight-bg: rgb(141 160 251 / 0.4);
+  --highlight-fg: #ecebf5;
 }
 
 html,
