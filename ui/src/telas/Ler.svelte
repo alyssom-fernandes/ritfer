@@ -302,7 +302,7 @@
                 <span class="meta">{t.nivel}, {t.num_palavras} palavras, {t.fonte === "Ritfer" ? t.tema : t.fonte.replace(/ \(.*\)$/, "")}{#if lidos.has(t.id)}<span class="lido"> · lido ✓</span>{/if}</span>
                 {#if pct !== null}
                   <span class="cob" title="Você conhece {pct.toLocaleString('pt-BR')}% das palavras deste texto">
-                    <span class="barra" style:--p="{pct}%"></span>{pct >= 98 ? "confortável, " : pct >= 95 ? "dá para ler, " : pct >= 90 ? "com consultas, " : ""}{pct.toLocaleString("pt-BR")}%
+                    <span class="barra" style:--p="{pct}%"></span><span class="rotulo-cob">{pct >= 98 ? "confortável, " : pct >= 95 ? "dá para ler, " : pct >= 90 ? "com consultas, " : ""}</span>{pct.toLocaleString("pt-BR")}%
                   </span>
                 {/if}
               </button>
@@ -698,7 +698,14 @@
     .aviso-nivel p { flex-basis: 100%; }
     .palavra-painel { right: 0; left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; border-radius: 14px 14px 0 0; }
     .separadas.com-itens { left: var(--e2); right: var(--e2); bottom: calc(72px + env(safe-area-inset-bottom)); }
-    .grade { grid-template-columns: 1fr; }
+    /* no celular, os textos numa lista de linhas, como nos apps nativos: título e dados à esquerda, a cobertura à direita */
+    .grade { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--linha); border-radius: var(--r-controle); background: var(--superficie); overflow: hidden; }
+    .grade li + li .texto { border-top: 1px solid var(--linha); }
+    .texto { border: 0; border-radius: 0; background: none; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--e3); padding: 10px var(--e3); min-height: 56px; align-content: center; }
+    .titulo { grid-column: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta { grid-column: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cob { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; font-weight: 650; color: var(--tinta); font-variant-numeric: tabular-nums; }
+    .cob .barra, .rotulo-cob { display: none; }
   }
   .proximo { margin: var(--e4) 0 0; }
 </style>

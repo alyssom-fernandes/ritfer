@@ -21,7 +21,7 @@
   let tempoTudo = $state<Record<TipoTempo, number> | null>(null);
   /** a faixa de 95% do acerto (intervalo de Wilson): com poucas tentativas ela é larga, e é isso que ela diz */
   function faixa(ok: number, n: number): string {
-    if (n < 20) return n ? `não medido (${n} de 20)` : "não medido";
+    if (n < 20) return n ? `${n} de 20` : "—";
     const z = 1.96, p = ok / n, d = 1 + (z * z) / n;
     const centro = (p + (z * z) / (2 * n)) / d, meia = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
     return `${Math.round(p * 100)}% (de ${Math.max(0, Math.round((centro - meia) * 100))} a ${Math.min(100, Math.round((centro + meia) * 100))}%)`;
@@ -132,17 +132,27 @@
     <h2 id="t-vocab" class="com-dica">Palavras conhecidas <Dica rotulo="Como se conta" texto="Lemas (go, went e gone contam como go) aprendidos em cartões, marcados como sabidos no leitor, que aparecem nos seus cartões ou que o teste de vocabulário indicou. As do teste são uma estimativa; as outras, marcas suas." /></h2>
     {#if conhecidas}
       <p class="grande"><strong>{conhecidas.total.toLocaleString("pt-BR")}</strong></p>
-      <p>{conhecidas.aprendida.toLocaleString("pt-BR")} aprendidas em cartões, {conhecidas.sei.toLocaleString("pt-BR")} marcadas como sabidas, {conhecidas.suposta.toLocaleString("pt-BR")} indicadas pelo teste; {conhecidas.estudando.toLocaleString("pt-BR")} em estudo.</p>
-      <button class="botao" onclick={exportar}>Exportar a lista (CSV)</button>
-      <button class="botao" onclick={exportarTudo} title="Eventos, erros, palavras guardadas e tempo deste aparelho, em JSON (sem as gravações de voz)">Exportar toda a prática (JSON)</button>
-      <label class="botao importar" title="Junta aqui a prática exportada de outro aparelho; nada daqui é apagado">Importar prática de outro aparelho
-        <input type="file" accept=".json,application/json" onchange={importarTudo} class="so-leitor" /></label>
+      <ul class="partes">
+        <li><strong>{conhecidas.aprendida.toLocaleString("pt-BR")}</strong> em cartões</li>
+        <li><strong>{conhecidas.sei.toLocaleString("pt-BR")}</strong> sabidas</li>
+        <li><strong>{conhecidas.suposta.toLocaleString("pt-BR")}</strong> do teste</li>
+        <li><strong>{conhecidas.estudando.toLocaleString("pt-BR")}</strong> em estudo</li>
+      </ul>
+      <details class="arquivos">
+        <summary>Exportar ou importar</summary>
+        <div class="acoes">
+          <button class="botao" onclick={exportar}>Lista de palavras (CSV)</button>
+          <button class="botao" onclick={exportarTudo} title="Eventos, erros, palavras guardadas e tempo deste aparelho, em JSON (sem as gravações de voz)">Toda a prática (JSON)</button>
+          <label class="botao importar" title="Junta aqui a prática exportada de outro aparelho; nada daqui é apagado">Importar de outro aparelho
+            <input type="file" accept=".json,application/json" onchange={importarTudo} class="so-leitor" /></label>
+        </div>
+      </details>
       {#if importado}<p class="nota" role="status">{importado}</p>{/if}
     {/if}
   </section>
 
   <section class="bloco" aria-labelledby="t-dom">
-    <h2 id="t-dom" class="com-dica">Acerto por habilidade <Dica rotulo="O que é a coluna de itens novos" texto="Nas últimas 4 semanas. Itens novos são frases, sons ou textos que você ainda não tinha visto naquele exercício: o acerto neles mostra se o que você treinou passou para o novo, e não só a memória dos itens." /></h2>
+    <h2 id="t-dom" class="com-dica">Acerto por habilidade <Dica rotulo="O que é a coluna de itens novos" texto="Nas últimas 4 semanas. Itens novos são frases, sons ou textos que você ainda não tinha visto naquele exercício: o acerto neles mostra se o treino passou para o novo. Entre parênteses, a faixa provável do acerto de verdade (95%); com menos de 20 tentativas, o app não arrisca um número e mostra quantas já foram (um traço quando nenhuma). Não é um nível do Quadro Europeu: para isso, o Nivelamento." /></h2>
     <table class="tabela">
       <thead><tr><th scope="col">Habilidade</th><th scope="col" class="n">Acerto</th><th scope="col" class="n">Em itens novos</th></tr></thead>
       <tbody>
@@ -151,13 +161,12 @@
         {/each}
       </tbody>
     </table>
-    <p>Entre parênteses, a faixa provável do acerto de verdade (95%): quanto mais tentativas, mais estreita. Com menos de 20, o app não arrisca um número. Não é um nível do Quadro Europeu: para isso, o Nivelamento.</p>
   </section>
 
   <section class="bloco" aria-labelledby="t-transf">
     <h2 id="t-transf" class="com-dica">Palavras em frases novas <Dica rotulo="De onde vem" texto="No estudo, depois da resposta, F mostra a palavra do cartão numa frase que você nunca viu. Aqui, quantas vezes você disse que entendeu." /></h2>
     <p class="grande"><strong>{pct(transf.ok, transf.total)}</strong></p>
-    <p>{transf.total ? `${transf.ok} de ${transf.total} frases novas entendidas.` : "Ainda nenhuma. No estudo, depois de mostrar a resposta, aperte F."}</p>
+    <p>{transf.total ? `${transf.ok} de ${transf.total} entendidas.` : "Ainda nenhuma: no estudo, depois da resposta, aperte F."}</p>
   </section>
 
   <section class="bloco" aria-labelledby="t-erros">
@@ -165,7 +174,7 @@
     {#if erros.length}
       <ol class="erros">{#each erros.slice(0, 5) as e (e.padrao)}<li>{e.rotulo} <small>({e.vezes} {e.vezes === 1 ? "vez" : "vezes"})</small></li>{/each}</ol>
       {#if onpraticar}<button class="botao" onclick={() => onpraticar("erros")}>Treinar esses erros</button>
-      {:else}<p>Em Inglês, Praticar, Banco de erros, cada um tem um exercício de reparo.</p>{/if}
+      {/if}
     {:else}<p>Nenhum erro esperando reparo.</p>{/if}
   </section>
 
@@ -183,11 +192,12 @@
 </div>
 
 <style>
-  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--e4); align-items: start; }
+  .grade { columns: 4 340px; column-gap: var(--e4); }
+  .grade > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
   .tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .tabela th, .tabela td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--linha); }
   .tabela thead th { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
-  .tabela .n { text-align: right; }
+  .tabela .n { text-align: right; white-space: nowrap; }
   .tabela small { color: var(--grafite); }
   .grande { color: var(--tinta) !important; font-size: var(--t0) !important; margin: 0; }
   .grande strong { font-size: var(--t4); font-stretch: var(--largura-titulo); }
@@ -199,4 +209,9 @@
   .barra-marco { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; margin-bottom: var(--e3); }
   .barra-marco span { display: block; height: 100%; background: var(--marca); transform-origin: left; }
   .importar { cursor: pointer; }
+  .partes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--grafite); font-size: var(--t-1); }
+  .partes strong { color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .arquivos summary { cursor: pointer; color: var(--grafite); font-size: var(--t-1); width: max-content; }
+  .arquivos summary:hover { color: var(--tinta); }
+  .acoes { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e2); }
 </style>
