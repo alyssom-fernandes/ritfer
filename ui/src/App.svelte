@@ -72,7 +72,15 @@
     sincronizando = true;
     try {
       const r = await nucleo.sincronizar();
-      avisoSync = r.resultado === "feita" ? "" : "A sincronização precisa da sua decisão em Ajustes (o servidor pede uma sincronização completa).";
+      // um lado vazio não tem o que perder: servidor vazio recebe este aparelho; aparelho vazio
+      // recebe o servidor. O núcleo guarda um backup antes. Só os dois lados com dados pedem decisão.
+      if (r.resultado === "pede_enviar_tudo" || r.resultado === "pede_receber_tudo") {
+        await nucleo.sincronizarCompleta(r.resultado === "pede_enviar_tudo" ? "enviar" : "receber");
+        avisoSync = "";
+        if (tela.nome === "inicio") versao++;
+        return;
+      }
+      avisoSync = r.resultado === "feita" ? "" : "Os dois lados mudaram e um precisa substituir o outro. Toque para escolher qual fica.";
       if (r.resultado === "feita" && (r.subiram || r.desceram) && tela.nome === "inicio") versao++;
     } catch { /* sem rede de verdade ou servidor fora: tenta de novo na próxima ocasião */ }
     finally { sincronizando = false; }

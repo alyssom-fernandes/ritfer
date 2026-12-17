@@ -10,7 +10,7 @@ O que o Ritfer faz na sincronização, o que vem do Anki e o que ainda falta. Os
 
 ## Regras do Ritfer
 
-1. **Sincronização completa nunca acontece sozinha.** O contrato devolve `pede_completa`, `pede_enviar_tudo` ou `pede_receber_tudo`. A tela Dados explica o caso e oferece os dois sentidos, e desliga o que não faz sentido (receber de um servidor vazio). A completa tem pedido próprio (`sincronizar_completa`).
+1. **Sincronização completa sem perda.** O contrato devolve `pede_completa`, `pede_enviar_tudo` ou `pede_receber_tudo`, e a completa tem pedido próprio (`sincronizar_completa`). Quando um lado está vazio (`pede_enviar_tudo`: servidor vazio; `pede_receber_tudo`: aparelho vazio), a interface faz a completa no único sentido possível, sem perguntar. Com os dois lados com dados (`pede_completa`), ela nunca acontece sozinha: Ajustes, Conta mostra os dois lados e pede a escolha.
 2. **Snapshot antes de qualquer sincronização completa.** O backup do rslib (`create_backup`) não leva mídia, então o snapshot do Ritfer é um `.colpkg` com mídia, na pasta de backups do aparelho.
 3. **O histórico das sincronizações é por aparelho**: hora, tipo, resultado, revisões que subiram e desceram, chaves reaplicadas pela junção e o backup ligado. Fica em `historico-sync.jsonl`; a tela Dados mostra as 8 últimas.
 4. **Versões desencontradas:** se o servidor ou outro aparelho estiver noutra versão de esquema ou em outro `SYNC_VERSION_MAX`, o app avisa e não sincroniza, em vez de forçar uma completa (escopo 17.12).

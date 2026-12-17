@@ -174,6 +174,10 @@
       if (r.subiram) partes.push(`${r.subiram} ${r.subiram === 1 ? "revisão subiu" : "revisões subiram"}`);
       if (r.desceram) partes.push(`${r.desceram} ${r.desceram === 1 ? "revisão desceu" : "revisões desceram"}`);
       aviso = partes.length ? `Sincronizado: ${partes.join(", ")}.` : "Sincronizado. Nada mudou.";
+    } else if (r.resultado === "pede_enviar_tudo" || r.resultado === "pede_receber_tudo") {
+      // um lado vazio: não há o que escolher (o núcleo guarda um backup antes)
+      await nucleo.sincronizarCompleta(r.resultado === "pede_enviar_tudo" ? "enviar" : "receber");
+      aviso = r.resultado === "pede_enviar_tudo" ? "O servidor estava vazio: a coleção deste aparelho foi enviada." : "Este aparelho estava vazio: a coleção do servidor foi recebida.";
     } else {
       decisao = r.resultado;
     }
@@ -367,16 +371,16 @@
 
     {#if decisao}
       <div class="decisao" role="alertdialog" aria-labelledby="t-decisao" in:fly={{ y: 10, duration: 360, easing: quintOut }}>
-        <h3 id="t-decisao">O servidor pede uma sincronização completa.</h3>
+        <h3 id="t-decisao">Qual versão da coleção fica?</h3>
         <p>
           {#if decisao === "pede_enviar_tudo"}
             O servidor ainda não tem a coleção, então este aparelho a envia inteira.
           {:else if decisao === "pede_receber_tudo"}
             Este aparelho está vazio, então recebe a coleção inteira do servidor.
           {:else}
-            Os dois lados mudaram de um jeito que o Anki não sabe juntar. Um lado vai substituir o outro inteiro.
+            Este aparelho e o servidor mudaram de um jeito que o Anki não sabe juntar: um vai substituir o outro inteiro.
           {/if}
-          Antes, o Ritfer guarda um backup com mídia deste aparelho.
+          Antes, o Ritfer guarda um backup deste aparelho; dá para voltar atrás em Dados e backups.
         </p>
         {#if resumo}
           <p class="lado">
@@ -386,12 +390,12 @@
         {/if}
         <div class="escolhas">
           <button onclick={() => completa("enviar")} disabled={decisao === "pede_receber_tudo" || !!ocupado}>
-            <strong>Enviar este aparelho</strong>
-            <span>O servidor fica igual a este aparelho.</span>
+            <strong>Manter este aparelho</strong>
+            <span>O servidor e os outros aparelhos ficam iguais a este. Escolha se você estudou aqui por último.</span>
           </button>
           <button onclick={() => completa("receber")} disabled={decisao === "pede_enviar_tudo" || !!ocupado}>
-            <strong>Receber do servidor</strong>
-            <span>Este aparelho fica igual ao servidor.</span>
+            <strong>Manter o servidor</strong>
+            <span>Este aparelho fica igual ao servidor. Escolha se você estudou em outro aparelho por último.</span>
           </button>
         </div>
         <button class="discreto" onclick={() => (decisao = null)}>Decidir depois</button>
