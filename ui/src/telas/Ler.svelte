@@ -592,8 +592,9 @@
   .aviso-nivel { display: flex; align-items: center; gap: var(--e4); padding: var(--e3) var(--e4); border-radius: var(--r-controle); background: var(--superficie); box-shadow: inset 3px 0 0 var(--marca), inset 0 0 0 1px var(--linha); }
   .aviso-nivel p { margin: 0; color: var(--grafite); flex: 1; }
   .aviso-nivel strong { color: var(--tinta); display: block; }
-  /* no celular, os quatro atalhos quebram em duas linhas: nenhum fica cortado na borda */
-  .atalhos { display: none; flex-wrap: wrap; gap: var(--e2); }
+  /* em tela estreita, os atalhos numa faixa só, que rola de lado */
+  .atalhos { display: none; gap: var(--e2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--e4)); padding-inline: var(--e4); }
+  .atalhos::-webkit-scrollbar { display: none; }
   .atalhos .botao { white-space: nowrap; padding: 8px 12px; }
   @media (max-width: 68.6875em) {
     .atalhos { display: flex; }
@@ -687,9 +688,14 @@
     .separadas.sob-palavra { display: none; }
   }
   @media (max-width: 44.9375em) {
-    .filtros select { flex: 1 1 40%; min-width: 0; min-height: 44px; }
-    .filtros input[type="search"], .chips button { min-height: 44px; }
-    .filtros input[type="search"] { flex-basis: 100%; }
+    /* no celular: a busca numa linha; níveis, tipo e ordem numa faixa que rola de lado */
+    .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--e4)); padding-inline: var(--e4); }
+    .filtros::-webkit-scrollbar { display: none; }
+    .filtros select { flex: 0 0 auto; min-height: 40px; }
+    .filtros input[type="search"] { order: -1; flex: 0 0 60vw; min-height: 40px; }
+    .chips button { min-height: 40px; }
+    .aviso-nivel { flex-wrap: wrap; gap: var(--e3); }
+    .aviso-nivel p { flex-basis: 100%; }
     .palavra-painel { right: 0; left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; border-radius: 14px 14px 0 0; }
     .separadas.com-itens { left: var(--e2); right: var(--e2); bottom: calc(72px + env(safe-area-inset-bottom)); }
     .grade { grid-template-columns: 1fr; }

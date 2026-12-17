@@ -20,6 +20,9 @@
   let { ondados, onbuscar, onpraticar, onopcoes }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void } = $props();
   /** os gráficos do Anki carregam só quando a seção é aberta (é uma página inteira num iframe) */
   let ankiAberto = $state(false);
+  /** no celular, a prática de inglês começa fechada e a lista de cartões-problema mais curta */
+  const movel = matchMedia("(max-width: 44.9375em)").matches;
+  const nProblemas = movel ? 3 : 5;
   let r = $state<Relatorios | null>(null);
   let k = $state<Conhecimento | null>(null);
   // a carga em minutos: o tempo médio por resposta medido no revlog (as últimas 1.000)
@@ -287,6 +290,7 @@
       {#if avisoNovos}<p class="acao" role="status">{avisoNovos}</p>{/if}
     </section>
 
+    {#if calib || calculando || (calibErro && !calibErro.startsWith("Ainda não dá"))}
     <section class="bloco" aria-labelledby="t-calib">
       <h2 id="t-calib" class="com-dica">Calibração do FSRS <Dica rotulo="Sobre Calibração do FSRS" texto="O quanto a chance de lembrar que o FSRS previu bate com o que aconteceu nas suas revisões (erro médio por faixas de previsão). É o número que o Anki mostra ao otimizar os parâmetros." /></h2>
       {#if calib}
@@ -303,6 +307,7 @@
         {#if calibErro}<p class="nota">{calibErro}</p>{/if}
       {/if}
     </section>
+    {/if}
 
     {#if producao && producao.verbos}
       <section class="bloco" aria-labelledby="t-prod">
@@ -316,7 +321,7 @@
       <h2 id="t-prob" class="com-dica">Cartões-problema <Dica rotulo="Sobre Cartões-problema" texto="Cartões com 4 ou mais lapsos, ou que você errou 2 vezes ou mais nas 4 primeiras revisões depois de aprendidos. Costuma ser o cartão, não você: frase longa, duas palavras novas, sentido ambíguo." /></h2>
       {#if r.problemas.length}
         <ul class="problemas">
-          {#each todosProblemas ? r.problemas : r.problemas.slice(0, 5) as p (p.card_id)}
+          {#each todosProblemas ? r.problemas : r.problemas.slice(0, nProblemas) as p (p.card_id)}
             <li class:suspenso={p.suspenso}>
               <span class="frente">{p.frente || "(sem texto)"}</span>
               <span class="motivo">{p.motivo === "lapsos" ? `${p.lapsos} lapsos em ${p.revisoes} revisões` : `${p.erros_iniciais} erros nas primeiras revisões`}</span>
@@ -325,8 +330,8 @@
             </li>
           {/each}
         </ul>
-        {#if r.problemas.length > 5}
-          <button class="mais" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar só 5" : `Mostrar todos (${r.problemas.length})`}</button>
+        {#if r.problemas.length > nProblemas}
+          <button class="mais" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? `Mostrar só ${nProblemas}` : `Mostrar todos (${r.problemas.length})`}</button>
         {/if}
       {:else}
         <p class="nota">Nenhum cartão-problema por enquanto.</p>
@@ -385,6 +390,7 @@
       <p class="eixo"><span>30 dias atrás</span><span>hoje</span></p>
     </section>
 
+    {#if r.novos_primeira_semana.novos}
     <section class="bloco" aria-labelledby="t-novos">
       <h2 id="t-novos">Novos na primeira semana</h2>
       {#if r.novos_primeira_semana.novos}
@@ -395,13 +401,14 @@
         <p class="nota">Ainda não há cartões novos suficientes para medir.</p>
       {/if}
     </section>
+    {/if}
   {/if}
   </div>
 
-  <section class="secao" aria-labelledby="t-pratica">
-    <h2 id="t-pratica" class="titulo-secao">Prática de inglês</h2>
+  <details class="secao" open={!movel}>
+    <summary><h2 id="t-pratica" class="titulo-secao">Prática de inglês</h2></summary>
     <RelatorioPratica {onpraticar} />
-  </section>
+  </details>
 
   <details class="bloco anki" ontoggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) ankiAberto = true; }}>
     <summary><span class="titulo-secao">Gráficos completos do Anki</span> <span class="nota">previsão, intervalos, estabilidade, dificuldade, horas e botões</span></summary>
@@ -420,6 +427,10 @@
   .kpis > div.pouco { box-shadow: none; border: 1px dashed var(--linha-forte); background: none; }
   .kpis > div.pouco dd { color: var(--grafite); background: none; -webkit-background-clip: initial; background-clip: initial; font-size: var(--t2); }
   .secao { margin-top: var(--e4); }
+  .secao > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--e2); }
+  .secao > summary::-webkit-details-marker { display: none; }
+  .secao > summary::after { content: "›"; color: var(--grafite); font-size: var(--t2); transform: rotate(90deg); transition: transform var(--d-rapida); margin-bottom: var(--e3); }
+  .secao:not([open]) > summary::after { transform: none; }
   .titulo-secao { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); }
   .anki { margin-top: var(--e5); padding: var(--e4) var(--e5); }
   .anki > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e1) var(--e3); }
