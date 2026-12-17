@@ -63,9 +63,18 @@
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
     { id: "ajuda", rotulo: "Ajuda: dúvidas comuns e atalhos", grupo: "Ajuda", fazer: () => irPara("ajuda") },
   ];
-  // sincronização sozinha: ao abrir, quando a rede volta, ao sair do estudo e ao esconder o app
-  // (no iPhone, ao trocar de app). Só a normal: a completa sempre espera a decisão em Ajustes.
+  // sincronização sozinha: ao abrir, quando a rede volta, ao sair do estudo e ao voltar ao app
+  // depois de um tempo fora. Só a normal: a completa sempre espera a decisão em Ajustes.
+  // Enquanto sincroniza, o núcleo não atende mais nada (o Anki prende a coleção durante a
+  // conversa com o servidor); por isso ela sai alguns segundos depois, quando a tela já
+  // carregou, e nunca ao esconder o app: no iPhone a página congela no meio, a conexão
+  // morre, e na volta tudo esperava por ela.
   let sincronizando = false;
+  let agendada: ReturnType<typeof setTimeout> | undefined;
+  function sincronizarDepois(ms = 4000) {
+    clearTimeout(agendada);
+    agendada = setTimeout(() => void sincronizarSozinho(), ms);
+  }
   let avisoSync = $state("");
   async function sincronizarSozinho() {
     if (!estado?.servidor || !navigator.onLine || sincronizando || tela.nome === "estudo") return;
@@ -87,15 +96,19 @@
   }
   let sincronizouAoAbrir = false;
   $effect(() => {
-    if (estado?.servidor && !sincronizouAoAbrir) { sincronizouAoAbrir = true; void sincronizarSozinho(); }
+    if (estado?.servidor && !sincronizouAoAbrir) { sincronizouAoAbrir = true; sincronizarDepois(); }
   });
   $effect(() => {
-    const esconder = () => { if (document.visibilityState === "hidden") void sincronizarSozinho(); };
-    document.addEventListener("visibilitychange", esconder);
-    return () => document.removeEventListener("visibilitychange", esconder);
+    let escondidoEm = 0;
+    const mudou = () => {
+      if (document.visibilityState === "hidden") { escondidoEm = Date.now(); clearTimeout(agendada); }
+      else if (escondidoEm && Date.now() - escondidoEm > 5 * 60_000) sincronizarDepois();
+    };
+    document.addEventListener("visibilitychange", mudou);
+    return () => document.removeEventListener("visibilitychange", mudou);
   });
   $effect(() => {
-    const ligar = () => { online = true; void sincronizarSozinho(); };
+    const ligar = () => { online = true; sincronizarDepois(); };
     const desligar = () => (online = false);
     addEventListener("online", ligar);
     addEventListener("offline", desligar);
@@ -280,7 +293,7 @@
           comecarJa={tela.comecar} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => { irPara("inicio"); void sincronizarSozinho(); }}
+      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
         onbaralhos={() => irPara("baralhos")} onouvir={() => { irPara("escuta"); tela = { nome: "escuta", modo: "hoje" }; }} />
     {:else if tela.nome === "baralhos"}
       {#key versao}

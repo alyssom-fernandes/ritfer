@@ -5,7 +5,8 @@
 // Carrega ritfer_wasm.js (o rslib + ritfer-core compilados para emscripten, ver
 // experimentos/wasm), monta o IndexedDB em /dados e conversa pela fila do núcleo
 // (ritfer_enviar / ritfer_receber). Depois de cada pedido que muda dados, grava
-// o IndexedDB. A coleção fica em /dados/colecao/collection.anki2.
+// o IndexedDB, sem a resposta esperar por isso (no iPhone o IndexedDB às vezes leva
+// segundos); ao esconder o app, grava de novo. A coleção fica em /dados/colecao/collection.anki2.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const RitferNucleo: (opcoes: object) => Promise<any>;
@@ -110,14 +111,24 @@ export async function pedirWasm(json: string): Promise<string> {
   const p = JSON.parse(json) as { m: string; metodo?: string };
   // das telas do Anki, só as preferências dos gráficos gravam na coleção
   const leitura = SO_LEITURA.has(p.m) || (p.m === "tela_anki" && p.metodo !== "setGraphPreferences");
-  if (!leitura) await persistir();
+  if (!leitura) void persistir();
   return texto;
 }
 
-/** Grava o sistema de arquivos da página no IndexedDB. */
+// Uma gravação por vez: o emscripten não aceita duas syncfs ao mesmo tempo. Quem pede
+// durante uma gravação ganha outra logo depois, que leva o que mudou nesse meio-tempo.
+let gravando: Promise<void> | null = null;
+let deNovo: Promise<void> | null = null;
+
+/** Grava o sistema de arquivos da página no IndexedDB. Resolve quando o que mudou até agora está gravado. */
 export function persistir(): Promise<void> {
   if (!M) return Promise.resolve();
-  return new Promise((ok) => M.FS.syncfs(false, () => ok()));
+  if (!gravando) {
+    gravando = new Promise<void>((ok) => M.FS.syncfs(false, () => ok())).finally(() => { gravando = null; });
+    return gravando;
+  }
+  deNovo ??= gravando.then(() => { deNovo = null; return persistir(); });
+  return deNovo;
 }
 
 /** Importa um .colpkg escolhido pelo usuário (um File do navegador). */
