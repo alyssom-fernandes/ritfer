@@ -255,11 +255,7 @@
   {#if erro}
     <p class="erro" role="alert">{erro}</p>
   {:else if vista.nome === "biblioteca"}
-    <header class="pagina-cabeca">
-      <div>
-        <h1 tabindex="-1" class="com-dica">Ler em inglês <Dica rotulo="Como funciona a leitura" texto="Os textos vêm do mais fácil para o mais difícil para você. Toque numa palavra que não conhece para ver o significado; separe as que quer aprender e o app cria um cartão para cada uma." /></h1>
-      </div>
-    </header>
+    <h2 class="so-leitor">Ler em inglês</h2>
 
     <div class="com-painel">
       <div class="coluna">
@@ -290,8 +286,7 @@
         </div>
         {#if nadaAlcancavel}
           <div class="aviso-nivel" role="status">
-            <p><strong>Os textos ainda parecem difíceis porque o app conhece só parte do seu vocabulário.</strong>
-              O teste de 2 minutos marca as palavras comuns que você já sabe, e a lista se reorganiza.</p>
+            <p><strong>Faça o teste de 2 minutos</strong> para o app saber quais palavras você já conhece e ordenar os textos.</p>
             <button class="botao principal" onclick={() => (vista = { nome: "semente" })}>Fazer o teste</button>
             <button class="botao" onclick={dispensarAviso}>Agora não</button>
           </div>

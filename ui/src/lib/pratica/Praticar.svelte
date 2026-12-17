@@ -132,12 +132,8 @@
   </div>
 {:else}
   <div class="pagina praticar">
-    <header class="pagina-cabeca">
-      <div>
-        <h1 tabindex="-1" class="com-dica">Praticar <Dica rotulo="Sobre a prática" texto="Exercícios de ouvir, gramática, escrita e fala. Eles não mexem nos seus cartões nem nas revisões: o progresso fica guardado neste aparelho." /></h1>
-        <p class="sub">Exercícios curtos fora do baralho. Os erros voltam até você acertar três vezes seguidas.</p>
-      </div>
-    </header>
+    <!-- o título visível é o da área (Inglês), na linha das abas -->
+    <h2 class="so-leitor">Praticar</h2>
 
     {#if pendentes || guardadas || destaquesHoje}
       <div class="hoje" role="group" aria-label="Para hoje">

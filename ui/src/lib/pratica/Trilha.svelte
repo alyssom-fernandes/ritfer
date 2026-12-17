@@ -65,8 +65,8 @@
 <div class="pagina trilha">
   <header class="pagina-cabeca">
     <div>
-      <h1 tabindex="-1" class="com-dica">Trilha <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. Cada passo tem um nível, calculado das últimas tentativas: Tentou, Familiar (60 a 79% de acerto), Proficiente (80% ou mais: o passo conta como feito) e Dominado (proficiente de novo pelo menos 2 dias depois). O nível também desce se você errar. A porcentagem da capacidade soma 50, 80 e 100 pontos por passo; clicar em concluir não conta. Dá para começar por qualquer capacidade." /></h1>
-      <p class="sub">{caps.length ? `${dominadas} de ${caps.length} capacidades dominadas.` : ""} O que você consegue fazer em inglês, passo a passo.</p>
+      <h2 class="so-leitor">Trilha</h2>
+      <p class="sub com-dica">{caps.length ? `${dominadas} de ${caps.length} capacidades dominadas` : ""} <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. Cada passo tem um nível, calculado das últimas tentativas: Tentou, Familiar (60 a 79% de acerto), Proficiente (80% ou mais: o passo conta como feito) e Dominado (proficiente de novo pelo menos 2 dias depois). O nível também desce se você errar. A porcentagem da capacidade soma 50, 80 e 100 pontos por passo; clicar em concluir não conta. Dá para começar por qualquer capacidade." /></p>
     </div>
   </header>
   {#if erro}<p role="alert">{erro}</p>{/if}

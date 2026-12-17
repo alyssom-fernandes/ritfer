@@ -49,14 +49,15 @@
 </script>
 
 <div class="ingles">
-  <div class="faixa">
+  <header class="faixa">
+    <h1 tabindex="-1">Inglês</h1>
     <div class="abas" role="tablist" aria-label="Inglês">
       {#each ABAS as a (a.id)}
         <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
           onclick={() => { textoDoLer = null; escolher(a.id); }} onkeydown={tecla}>{a.rotulo}</button>
       {/each}
     </div>
-  </div>
+  </header>
   <div id="painel-ingles" role="tabpanel" aria-labelledby="aba-ingles-{aba}">
     {#if aba === "ler"}
       <Ler abrirTexto={textoDoLer} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
@@ -71,11 +72,13 @@
 </div>
 
 <style>
-  .faixa { padding: var(--e5) clamp(var(--e5), 3vw, var(--e7)) 0; max-width: 1600px; }
+  /* o título da área e as abas numa linha só; o conteúdo começa logo abaixo */
+  .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e5); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)) 0; }
+  .faixa h1 { margin: 0; font-size: var(--t5); letter-spacing: -0.012em; line-height: 1; }
   .ingles :global(#painel-ingles > .pagina) { padding-top: var(--e4); }
   .abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha-forte); }
   .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 7px 18px; background: none; color: var(--grafite); cursor: pointer; }
   .abas button:hover { color: var(--tinta); }
   .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
-  @media (max-width: 44.9375em) { .faixa { padding: var(--e4) var(--e4) 0; } }
+  @media (max-width: 44.9375em) { .faixa { padding: var(--e4) var(--e4) 0; } .faixa h1 { font-size: var(--t3); } }
 </style>
