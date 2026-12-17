@@ -11,7 +11,7 @@
   import { fly } from "../lib/movimento.svelte";
   import { quintOut } from "svelte/easing";
   import {
-    emPwa, importarColecao, nucleo, podeImportar,
+    baixarBackup, emPwa, importarColecao, nucleo, podeBaixarBackup, podeImportar,
     type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { gravarSom, somLigado, tique } from "../lib/som";
@@ -189,6 +189,20 @@
     aviso = "Sincronização completa feita. O backup de antes está na lista de backups.";
   });
 
+  // Levar para o Anki: um backup novo (a coleção inteira, com o histórico) e o botão de salvar.
+  // São dois toques porque o iPhone só abre a folha de compartilhar logo depois de um toque.
+  let paraAnki = $state<{ nome: string; bytes: number } | null>(null);
+  const prepararParaAnki = () => tarefa("anki", async () => {
+    paraAnki = await nucleo.backupCriar();
+  });
+  async function salvar(nome: string) {
+    try {
+      if ((await baixarBackup(nome)) === "salvo" && paraAnki?.nome === nome) aviso = "Arquivo entregue. No Anki do computador: Arquivo, Importar.";
+    } catch (e) {
+      erro = e instanceof Error ? e.message : String(e);
+    }
+  }
+
   const criarBackup = () => tarefa("backup", async () => {
     erroBackup = "";
     try {
@@ -267,7 +281,7 @@
     { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
     { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga" },
     { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
-    { id: "dados", rotulo: "Dados e backups", palavras: "backup restaurar importar colpkg coleção cópia trocar" },
+    { id: "dados", rotulo: "Dados e backups", palavras: "backup restaurar importar exportar baixar levar anki colpkg coleção cópia trocar histórico" },
     { id: "privacidade", rotulo: "Privacidade", palavras: "privacidade dados sai aparelho rastreador exportar" },
   ];
   const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -418,6 +432,22 @@
   {/if}
 
   {#if secao === "dados"}
+  {#if podeBaixarBackup}
+  <section class="bloco" aria-labelledby="t-levar">
+    <h2 id="t-levar" class="com-dica">Levar para o Anki <Dica rotulo="O que vai no arquivo" texto="A coleção inteira no formato do próprio Anki (.colpkg): cartões, todo o histórico de revisões, o agendamento de cada cartão, as opções dos baralhos e a mídia. Abre no Anki 2.1.50 ou mais novo, no computador ou no AnkiDroid." /></h2>
+    <p class="linha-estado">Seus cartões com todo o histórico de revisões, num arquivo que o Anki importa. Ao importar, a coleção do Anki é trocada por esta; ele guarda um backup da anterior.</p>
+    <div class="acoes">
+      {#if paraAnki}
+        <button class="primario" onclick={() => salvar(paraAnki!.nome)}>Salvar o arquivo ({mb(paraAnki.bytes)})</button>
+        <button class="discreto" onclick={() => (paraAnki = null)}>Cancelar</button>
+      {:else}
+        <button class="primario" onclick={prepararParaAnki} disabled={!!ocupado || !estado?.aberta}>
+          {ocupado === "anki" ? "Preparando o arquivo…" : "Preparar o arquivo"}
+        </button>
+      {/if}
+    </div>
+  </section>
+  {/if}
   <section class="bloco" aria-labelledby="t-backups">
     <h2 id="t-backups" class="com-dica">Seus dados e backups <Dica rotulo="Sobre os backups" texto="Cópias completas, com mídia, no formato do Anki (.colpkg), guardadas na pasta do app neste aparelho. O Ritfer guarda as 30 mais recentes e faz uma antes de cada troca de coleção." /></h2>
     <p class="linha-estado">Cópias completas guardadas neste aparelho; não sobem para o AnkiWeb.</p>
@@ -447,7 +477,10 @@
                 <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
               </span>
             {:else}
-              <button class="discreto" onclick={() => { confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
+              <span class="linha-acoes">
+                {#if podeBaixarBackup}<button class="discreto" onclick={() => salvar(b.nome)} disabled={!!ocupado}>Baixar</button>{/if}
+                <button class="discreto" onclick={() => { confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
+              </span>
             {/if}
             {#if confirmar === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
@@ -781,6 +814,7 @@
   .escolhas button span { font-weight: 450; color: var(--grafite); font-size: var(--t-1); }
   .decisao .discreto { justify-self: start; }
   .lista { list-style: none; margin: 0; padding: 0; }
+  .linha-acoes { display: flex; gap: var(--e2); justify-content: flex-end; }
   .lista li {
     display: grid;
     grid-template-columns: 9.5em 9em 1fr auto;
@@ -914,7 +948,7 @@
     .lista .quando { grid-area: quando; }
     .lista .detalhe { grid-area: detalhe; white-space: normal; }
     .lista .tipo { display: none; }
-    .lista li > button, .lista .confirmar { grid-area: acao; }
+    .lista .linha-acoes, .lista .confirmar { grid-area: acao; }
     .lista .confirmar { flex-direction: column; align-items: flex-end; }
   }
   .privacidade { margin: 0 0 var(--e2); padding-left: 1.2em; display: grid; gap: 4px; max-width: 70ch; }

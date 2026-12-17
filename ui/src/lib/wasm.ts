@@ -144,6 +144,12 @@ export async function importarArquivo(arquivo: File): Promise<string> {
   }
 }
 
+/** Os bytes de um backup da pasta de dados do PWA (o núcleo grava em /dados/app/backups). */
+export function lerBackupWasm(nome: string): Uint8Array {
+  if (!M || !/^[\w.-]+\.colpkg$/.test(nome)) throw new Error("backup inválido");
+  return M.FS.readFile(`/dados/app/backups/${nome}`);
+}
+
 const urls = new Map<string, string>();
 
 /** Endereço blob: de um arquivo de mídia guardado no sistema de arquivos da página. */

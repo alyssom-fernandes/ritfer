@@ -7,7 +7,7 @@
 //   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
-import { COLECAO, importarArquivo, pedirWasm, urlMidiaWasm } from "./wasm";
+import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, urlMidiaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
 
@@ -179,6 +179,30 @@ export async function importarColecao(arquivo?: File): Promise<{ cancelado?: boo
   return r;
 }
 
+
+/** No PWA, um backup pode sair do aparelho como arquivo (para o Anki do computador). */
+export const podeBaixarBackup = emPwa;
+
+/** Entrega um backup como arquivo. Tudo antes do share é síncrono: o iPhone só abre a folha de
+ *  compartilhar (Salvar em Arquivos, AirDrop) dentro do toque. No computador, baixa direto. */
+export async function baixarBackup(nome: string): Promise<"salvo" | "cancelado"> {
+  const arquivo = new File([lerBackupWasm(nome).slice()], nome, { type: "application/octet-stream" });
+  const toque = matchMedia("(pointer: coarse)").matches;
+  if (toque && navigator.canShare?.({ files: [arquivo] })) {
+    try {
+      await navigator.share({ files: [arquivo] });
+      return "salvo";
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return "cancelado";
+    }
+  }
+  const url = URL.createObjectURL(arquivo);
+  const a = document.createElement("a");
+  a.href = url; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return "salvo";
+}
 
 /** "Começar do zero": cria uma coleção vazia neste aparelho e a abre. No PWA, o Anki cria o
  *  arquivo ao abrir o caminho de sempre; no app, a casca faz o mesmo no lugar de sempre. */
