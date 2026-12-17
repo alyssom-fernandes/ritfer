@@ -36,7 +36,7 @@
     | { nome: "boas-vindas" }
     | { nome: "inicio"; comecar?: boolean }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number }
-    | { nome: "dados" }
+    | { nome: "dados"; secao?: string }
     | { nome: "ler"; ex?: string }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
@@ -187,6 +187,11 @@
     scrollTo(0, 0);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true }));
   }
+  /** Ajustes já numa seção (a sincronização abre a Conta) */
+  function abrirAjustes(secao?: string) {
+    irPara("dados");
+    if (secao) tela = { nome: "dados", secao };
+  }
   /** a busca de cartões já com uma consulta (um clique numa barra dos gráficos do Anki) */
   function buscarCartoes(consulta: string) {
     irPara("baralhos", true);
@@ -270,7 +275,7 @@
       <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => irPara("dados")}
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => abrirAjustes("conta")}
           onouvir={() => irPara("escuta")} onler={() => irPara("ler")} onnovo={() => (novoAberto = true)}
           onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }}
           sincroniza={!!estado?.servidor} {online}
@@ -288,7 +293,7 @@
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => irPara("dados")} onbuscar={buscarCartoes} onopcoes={(id) => { irPara("baralhos"); tela = { nome: "baralhos", opcoes: id }; }} onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
+        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => { irPara("baralhos"); tela = { nome: "baralhos", opcoes: id }; }} onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
@@ -298,7 +303,7 @@
       {/key}
     {:else if tela.nome === "dados"}
       {#key versao}
-        <Dados {estado} onmudou={colecaoMudou} onestado={atualizarEstado} />
+        <Dados {estado} secaoInicial={tela.secao} onmudou={colecaoMudou} onestado={atualizarEstado} />
       {/key}
     {/if}
   </main>
@@ -318,7 +323,7 @@
 
 <p class="so-leitor vivo" aria-live="polite" aria-atomic="true">{anuncio.texto}</p>
 {#if avisoSync && tela.nome !== "dados"}
-  <button class="aviso-sync" onclick={() => { avisoSync = ""; irPara("dados"); }}>{avisoSync}</button>
+  <button class="aviso-sync" onclick={() => { avisoSync = ""; abrirAjustes("conta"); }}>{avisoSync}</button>
 {/if}
 
 {#if paletaAberta}

@@ -6,7 +6,7 @@
   sincronizando, servidor fora ou erro, backup que falhou e restauração em andamento.
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import { fly } from "../lib/movimento.svelte";
   import { quintOut } from "svelte/easing";
@@ -25,8 +25,10 @@
   import AudioOffline from "../lib/AudioOffline.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
-  let { estado, onmudou, onestado }: {
+  let { estado, onmudou, onestado, secaoInicial }: {
     estado: Estado | null;
+    /** abrir direto numa seção (o aviso de sincronização abre a Conta) */
+    secaoInicial?: string;
     onmudou: () => void;
     onestado: () => Promise<Estado | null>;
   } = $props();
@@ -205,7 +207,7 @@
     onmudou();
   });
 
-  let seletor: HTMLInputElement;
+  let seletor = $state<HTMLInputElement>();
   const importar = (arquivo?: File) => tarefa("importar", async () => {
     if (estado?.aberta) await nucleo.backupCriar();
     const r = await importarColecao(arquivo);
@@ -251,6 +253,39 @@
     if (i.juncao?.length) p.push(`${i.juncao.length} ajuste do app reaplicado`);
     return p.length ? p.join(", ") : "Nada mudou";
   }
+
+  // as seções: um menu à esquerda (no celular, uma lista que abre cada seção) e uma seção por vez.
+  // A busca procura no nome e nas palavras de cada uma.
+  type Secao = "conta" | "estudo" | "voz" | "metas" | "ia" | "dados" | "privacidade";
+  const SECOES: { id: Secao; rotulo: string; palavras: string }[] = [
+    { id: "conta", rotulo: "Conta e sincronização", palavras: "ankiweb sincronizar sincronização login entrar senha servidor conta e-mail nuvem completa" },
+    { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática movimento animação retenção fsrs" },
+    { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
+    { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga" },
+    { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
+    { id: "dados", rotulo: "Dados e backups", palavras: "backup restaurar importar colpkg coleção cópia trocar" },
+    { id: "privacidade", rotulo: "Privacidade", palavras: "privacidade dados sai aparelho rastreador exportar" },
+  ];
+  const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let busca = $state("");
+  const inicial = untrack(() => secaoInicial);
+  let secao = $state<Secao>(SECOES.some((x) => x.id === inicial) ? (inicial as Secao) : "conta");
+  /** no celular: a lista de seções ou uma seção aberta */
+  let secaoAberta = $state(!!inicial);
+  const resumoSecao = $derived<Record<string, { texto: string; ruim?: boolean }>>({
+    conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
+    dados: { texto: backups[0] ? `Último backup ${haQuanto(backups[0].quando_ms)}` : "Nenhum backup ainda" },
+  });
+  const secoesVisiveis = $derived.by(() => {
+    const q = semAcento(busca.trim());
+    return SECOES.filter((x) => !q || semAcento(`${x.rotulo} ${x.palavras}`).includes(q))
+      .map((x) => ({ ...x, resumo: resumoSecao[x.id]?.texto ?? "", ruim: resumoSecao[x.id]?.ruim ?? false }));
+  });
+  function abrir(id: Secao) {
+    secao = id;
+    secaoAberta = true;
+    scrollTo(0, 0);
+  }
 </script>
 
 <div class="pagina dados">
@@ -258,26 +293,26 @@
     <h1 tabindex="-1">Ajustes</h1>
   </header>
 
-  <dl class="situacao">
-    <div>
-      <dt>Coleção</dt>
-      <dd>{resumo ? `${numero.format(resumo.cartoes)} cartões` : "…"}</dd>
-    </div>
-    <div>
-      <dt>Sincronização</dt>
-      <dd class:ruim={estadoSync.ruim}>{estadoSync.texto}</dd>
-    </div>
-    <div>
-      <dt>Último backup</dt>
-      <dd>{backups[0] ? haQuanto(backups[0].quando_ms) : "Nenhum ainda"}</dd>
-    </div>
-  </dl>
 
   {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
   {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
 
-  <div class="colunas">
-  <div class="coluna">
+  <div class="ajustes" class:aberto={secaoAberta}>
+  <nav class="menu" aria-label="Seções dos ajustes">
+    <input class="busca" type="search" placeholder="Buscar um ajuste" aria-label="Buscar um ajuste" bind:value={busca} />
+    <ul>
+      {#each secoesVisiveis as x (x.id)}
+        <li><button class:ativa={secao === x.id} aria-current={secao === x.id ? "page" : undefined} onclick={() => abrir(x.id)}>
+          <span class="rotulo">{x.rotulo}</span>{#if x.resumo}<span class="resumo" class:ruim={x.ruim}>{x.resumo}</span>{/if}
+        </button></li>
+      {/each}
+    </ul>
+    {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com "{busca}".</p>{/if}
+  </nav>
+  <div class="conteudo">
+  <button class="voltar discreto" onclick={() => (secaoAberta = false)}>‹ Ajustes</button>
+  <div class="secoes">
+  {#if secao === "conta"}
   <section class="bloco" aria-labelledby="t-sync">
     <h2 id="t-sync">Conta e sincronização</h2>
     {#if estado?.servidor}
@@ -376,7 +411,9 @@
       </ul>
     {/if}
   </section>
+  {/if}
 
+  {#if secao === "dados"}
   <section class="bloco" aria-labelledby="t-backups">
     <h2 id="t-backups" class="com-dica">Seus dados e backups <Dica rotulo="Sobre os backups" texto="Cópias completas, com mídia, no formato do Anki (.colpkg), guardadas na pasta do app neste aparelho. O Ritfer guarda as 30 mais recentes e faz uma antes de cada troca de coleção." /></h2>
     <p class="linha-estado">Cópias completas guardadas neste aparelho; não sobem para o AnkiWeb.</p>
@@ -426,9 +463,11 @@
       <p class="nota">Nenhum backup ainda.</p>
     {/if}
   </section>
+  {/if}
 
-  <AudioOffline />
 
+
+  {#if secao === "privacidade"}
   <section class="bloco" aria-labelledby="t-privacidade">
     <h2 id="t-privacidade">Privacidade: o que sai deste aparelho</h2>
     <p class="nota">O Ritfer não tem servidor, conta, anúncio nem rastreador. Seus cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
@@ -441,12 +480,14 @@
     </ul>
     <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Relatórios, aba Prática.</p>
   </section>
+  {/if}
 
+  {#if secao === "dados"}
   <section class="bloco" aria-labelledby="t-colecao">
     <h2 id="t-colecao">Coleção</h2>
     <p class="linha-estado">Importar um backup do Anki troca a coleção deste aparelho; antes, o Ritfer guarda uma cópia da atual.</p>
     <div class="acoes">
-      <button onclick={() => (emPwa ? seletor.click() : importar())} disabled={!!ocupado || !podeImportar}>
+      <button onclick={() => (emPwa ? seletor?.click() : importar())} disabled={!!ocupado || !podeImportar}>
         {ocupado === "importar" ? "Importando…" : "Importar backup do Anki"}
       </button>
       <input bind:this={seletor} type="file" accept=".colpkg" hidden
@@ -454,14 +495,17 @@
     </div>
     {#if !podeImportar}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
   </section>
+  {/if}
 
-  </div>
-  <div class="coluna">
+
+  {#if secao === "metas"}
   <section class="bloco" aria-labelledby="t-objetivo">
     <h2 id="t-objetivo">Objetivo</h2>
     <ObjetivoForm />
   </section>
+  {/if}
 
+  {#if secao === "estudo"}
   <section class="bloco" aria-labelledby="t-preferencias">
     <h2 id="t-preferencias">Como você estuda</h2>
 
@@ -555,7 +599,11 @@
     </div>
     <p class="nota">A retenção desejada, o FSRS (otimizar e simular a carga) e os limites de cada baralho ficam em Baralhos, no botão Opções ao lado de cada baralho.</p>
 
-    <h3 class="titulo-lista com-dica" id="t-voz">Voz dos cartões <Dica rotulo="Sobre a voz" texto="Cartões com {'{{tts}}'} do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura dos outros, com uma voz para a pergunta e outra para a resposta. As vozes são as do sistema; as marcadas como naturais soam melhor." /></h3>
+  </section>
+  {/if}
+  {#if secao === "voz"}
+  <section class="bloco" aria-labelledby="t-voz">
+    <h2 id="t-voz" class="com-dica">Voz dos cartões <Dica rotulo="Sobre a voz" texto="Cartões com {'{{tts}}'} do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura dos outros, com uma voz para a pergunta e outra para a resposta. As vozes são as do sistema; as marcadas como naturais soam melhor." /></h2>
     {#if !temVoz() || !vozes.length}
       <p class="nota">Este aparelho não oferece vozes de leitura ao app.</p>
     {:else}
@@ -604,12 +652,14 @@
       </div>
     {/if}
   </section>
-
   <VozGoogle />
-  <ChaveIa />
-  <Habito />
+  <AudioOffline />
+  {/if}
+  {#if secao === "ia"}<ChaveIa />{/if}
+  {#if secao === "metas"}<Habito />{/if}
   </div>
   </div>
+</div>
 </div>
 
 {#if restaurando}
@@ -638,27 +688,35 @@
   .aviso-nota { border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
   @media (max-width: 35em) { .botoes-nota { grid-template-columns: 1fr; } }
 
-  .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); align-items: start; }
-  .coluna { display: grid; gap: var(--e4); align-content: start; min-width: 0; }
-  @media (max-width: 68.6875em) { .colunas { grid-template-columns: 1fr; } }
+  /* o menu das seções e o conteúdo da escolhida */
+  .ajustes { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--e6); align-items: start; }
+  .menu { position: sticky; top: calc(60px + var(--e4)); display: grid; gap: var(--e3); }
+  .busca { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: var(--r-controle); padding: 9px 12px; width: 100%; }
+  .busca:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .menu li button { width: 100%; display: grid; gap: 1px; text-align: left; border: 0; border-radius: 10px; padding: 9px 12px; background: none; color: var(--grafite); font-weight: 560; }
+  .menu li button:hover { color: var(--tinta); }
+  .menu li button.ativa { background: var(--superficie-2); color: var(--tinta); }
+  .menu .resumo { font-size: var(--t-1); font-weight: 450; color: var(--grafite); }
+  .menu .resumo::first-letter { text-transform: uppercase; }
+  .menu .resumo.ruim { color: var(--nota-1-texto); }
+  .conteudo { min-width: 0; }
+  /* as seções da escolha em colunas que se encaixam, quando há largura */
+  .secoes { columns: 2 460px; column-gap: var(--e4); }
+  .secoes > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
+  .voltar { display: none; }
+  @media (max-width: 44.9375em) {
+    .ajustes { grid-template-columns: 1fr; gap: var(--e3); }
+    .menu { position: static; }
+    .menu li button { padding: 14px 12px; border-bottom: 1px solid var(--linha); border-radius: 0; }
+    .menu li button.ativa { background: none; }
+    .ajustes.aberto .menu { display: none; }
+    .ajustes:not(.aberto) .conteudo { display: none; }
+    .voltar { display: inline-block; margin: 0 0 var(--e2) calc(-1 * var(--e2)); }
+  }
   h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
   .titulo-lista { margin: var(--e4) 0 0; font-size: var(--t0); font-weight: 600; color: var(--grafite); }
   section { display: grid; gap: var(--e3); align-content: start; }
-  .situacao {
-    margin-bottom: var(--e4) !important;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-radius: var(--r-controle);
-    background: var(--superficie);
-    box-shadow: inset 0 0 0 1px var(--linha);
-  }
-  .situacao div { padding: var(--e4) var(--e5); display: grid; gap: 2px; }
-  .situacao div + div { box-shadow: inset 1px 0 0 var(--linha); }
-  .situacao dt { font-size: var(--t-1); color: var(--grafite); }
-  .situacao dd { margin: 0; font-weight: 620; }
-  .situacao dd::first-letter { text-transform: uppercase; }
-  .situacao dd.ruim { color: var(--nota-1-texto); }
   .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
   .linha-estado strong { color: var(--tinta); font-weight: 600; }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
@@ -842,9 +900,6 @@
   .mais-backups { justify-self: start; }
   @media (max-width: 40em) {
     .login, .escolhas { grid-template-columns: 1fr; }
-    .situacao { grid-template-columns: 1fr; }
-    .situacao div { grid-template-columns: 1fr auto; padding: var(--e3) var(--e4); }
-    .situacao div + div { box-shadow: inset 0 1px 0 var(--linha); }
     /* no celular: quando e o quê à esquerda, uma embaixo da outra; ação à direita */
     .lista li {
       grid-template-columns: 1fr auto;
