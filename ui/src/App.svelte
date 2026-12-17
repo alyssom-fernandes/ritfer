@@ -21,7 +21,7 @@
   import Oclusao from "./lib/Oclusao.svelte";
   import NovoCartao from "./lib/NovoCartao.svelte";
   import Paleta, { type Acao } from "./lib/Paleta.svelte";
-  import Guia from "./lib/Guia.svelte";
+  import Ajuda from "./telas/Ajuda.svelte";
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
   import { perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
@@ -40,6 +40,7 @@
     | { nome: "ler"; ex?: string }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
+    | { nome: "ajuda" }
     | { nome: "oclusao" }
     | { nome: "baralhos"; buscar?: boolean; consulta?: string; opcoes?: number };
   let tela = $state<Tela>({ nome: "carregando" });
@@ -47,7 +48,6 @@
   let estado = $state<Estado | null>(null);
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
-  let guiaAberto = $state(false);
   /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
   let objetivoAberto = $state(perguntarObjetivo() && !(import.meta.env.DEV && location.hash === "#sem-guia"));
   let paletaAberta = $state(false);
@@ -61,7 +61,7 @@
     { id: "oclusao", rotulo: "Cartão de imagem (oclusão)", grupo: "Cartões", fazer: () => irPara("oclusao") },
     { id: "relatorios", rotulo: "Relatórios e sua semana", grupo: "Ir para", fazer: () => irPara("relatorios") },
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
-    { id: "guia", rotulo: "Visita guiada", grupo: "Ajuda", fazer: () => (guiaAberto = true) },
+    { id: "ajuda", rotulo: "Ajuda: dúvidas comuns e atalhos", grupo: "Ajuda", fazer: () => irPara("ajuda") },
   ];
   // sincronização sozinha: ao abrir, quando a rede volta, ao sair do estudo e ao esconder o app
   // (no iPhone, ao trocar de app). Só a normal: a completa sempre espera a decisão em Ajustes.
@@ -138,12 +138,6 @@
     // só no desenvolvimento: ver a primeira abertura com uma coleção aberta (capturas de tela)
     const forcar = import.meta.env.DEV && location.hash === "#boas-vindas";
     tela = forcar || (e && !e.aberta) ? { nome: "boas-vindas" } : { nome: "inicio" };
-    // a visita guiada abre sozinha só na primeira vez neste aparelho (e nunca nas capturas)
-    let visto = true;
-    try { visto = !!localStorage.getItem("ritfer:guia-visto"); } catch { /* sem localStorage */ }
-    if (!visto && tela.nome === "inicio" && !(import.meta.env.DEV && location.hash === "#sem-guia")) {
-      setTimeout(() => (guiaAberto = true), 900);
-    }
     // o lembrete do app no Windows (Ajustes, Hábito e metas): confere a cada minuto
     if (e?.aberta) vigiarLembrete();
     // no celular, o campo em que se vai digitar sobe para o meio da área visível quando o
@@ -179,7 +173,7 @@
   function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0) {
     tela = { nome: "estudo", meta, baralho, origem, antes };
   }
-  function irPara(nome: Area | "escuta" | "oclusao", buscar = false) {
+  function irPara(nome: Area | "escuta" | "oclusao" | "ajuda", buscar = false) {
     tela = nome === "baralhos" ? { nome, buscar } : { nome };
     versao++;
     atualizarEstado();
@@ -224,10 +218,6 @@
     await atualizarEstado();
     irPara("inicio");
   }
-  function fecharGuia() {
-    guiaAberto = false;
-    try { localStorage.setItem("ritfer:guia-visto", "1"); } catch { /* vale só agora */ }
-  }
 
 </script>
 
@@ -261,7 +251,7 @@
         <button class="acao-topo" class:ativo={area === "dados"} data-tela="dados" onclick={() => irPara("dados")} aria-current={area === "dados" ? "page" : undefined} title="Ajustes: sincronizar, backups, hábito, sons, privacidade">
           <Icone nome="ajustes" tamanho={18} /><span class="rotulo-acao">Ajustes</span><span class="so-leitor rotulo-curto">Ajustes</span>
         </button>
-        <button class="acao-topo" onclick={() => (guiaAberto = true)} title="Como funciona">
+        <button class="acao-topo" class:ativo={tela.nome === "ajuda"} data-tela="ajuda" onclick={() => irPara("ajuda")} aria-current={tela.nome === "ajuda" ? "page" : undefined} title="Dúvidas comuns e atalhos">
           <Icone nome="ajuda" tamanho={18} /><span class="rotulo-acao">Ajuda</span><span class="so-leitor rotulo-curto">Ajuda</span>
         </button>
       </div>
@@ -301,6 +291,8 @@
       {#key versao}
         <Ingles exercicio={tela.ex ?? null} />
       {/key}
+    {:else if tela.nome === "ajuda"}
+      <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
     {:else if tela.nome === "dados"}
       {#key versao}
         <Dados {estado} secaoInicial={tela.secao} onmudou={colecaoMudou} onestado={atualizarEstado} />
@@ -334,11 +326,8 @@
 {#if novoAberto}
   <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou && (tela.nome === "inicio" || tela.nome === "baralhos")) { versao++; } }} />
 {/if}
-{#if objetivoAberto && comNavegacao && !guiaAberto}
+{#if objetivoAberto && comNavegacao}
   <PrimeiraAbertura onfechar={() => { objetivoAberto = false; versao++; }} />
-{/if}
-{#if guiaAberto}
-  <Guia onfechar={fecharGuia} />
 {/if}
 
 <style>

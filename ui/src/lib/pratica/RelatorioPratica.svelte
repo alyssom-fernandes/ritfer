@@ -1,5 +1,5 @@
 <!--
-  Relatórios, aba Prática: o progresso que se entende. Horas de leitura, escuta, vídeo e fala;
+  Relatórios, seção Prática de inglês: o progresso que se entende. Horas de leitura, escuta, vídeo e fala;
   palavras conhecidas (com a exportação em CSV); domínio por habilidade nas últimas 4 semanas,
   com o acerto em itens nunca vistos (a transferência); os erros que mais voltam; o
   experimento do cartão de ouvir; e a retrospectiva do ano. Tudo calculado neste aparelho.
