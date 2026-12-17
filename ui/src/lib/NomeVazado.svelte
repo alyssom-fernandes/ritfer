@@ -32,7 +32,7 @@
         <stop offset="1" stop-color="#f08a6b" />
       </linearGradient>
     </defs>
-    <text bind:this={el} x="2" y="0.92em" fill="none" stroke="url(#{id})" stroke-width="1.6" stroke-linejoin="round">{texto}</text>
+    <text bind:this={el} x="2" y="0.92em" fill="none" stroke="url(#{id})" stroke-width="1" stroke-linejoin="round">{texto}</text>
   </svg></span>
 
 <style>
