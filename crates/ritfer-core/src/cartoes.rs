@@ -279,8 +279,10 @@ impl Nucleo {
 }
 
 impl Nucleo {
-    /// `{"m": "buscar", "busca", "limite"?}`: quantos achou e as primeiras linhas
-    /// (pergunta, resposta, baralho, quando vence), das mais novas para as mais antigas.
+    /// `{"m": "buscar", "busca", "limite"?, "inicio"?, "so_ids"?}`: quantos achou e as
+    /// linhas (pergunta, resposta, baralho, quando vence) a partir de `inicio` (a paginação do
+    /// navegador), das mais novas para as mais antigas. Com `so_ids`, só os ids de todos os
+    /// resultados, sem montar linhas (o "Selecionar todos").
     pub(crate) fn buscar(&self, p: &Value) -> Result<Value> {
         use anki_proto::search::sort_order::Builtin;
         use anki_proto::search::sort_order::Value as Ordem;
@@ -306,8 +308,13 @@ impl Nucleo {
                 }),
             },
         )?;
+        let por = if por_notas { "nota" } else { "cartao" };
+        if p["so_ids"].as_bool() == Some(true) {
+            return Ok(json!({ "total": r.ids.len(), "por": por, "ids": r.ids }));
+        }
+        let inicio = p["inicio"].as_u64().unwrap_or(0) as usize;
         let mut itens = Vec::new();
-        for &id in r.ids.iter().take(limite) {
+        for &id in r.ids.iter().skip(inicio).take(limite) {
             let linha: BrowserRow =
                 pt.chamar(SEARCH, "browser_row_for_id", &anki_proto::generic::Int64 { val: id })?;
             let celula = |i: usize| linha.cells.get(i).map(|c| c.text.clone()).unwrap_or_default();
@@ -333,7 +340,8 @@ impl Nucleo {
         }
         Ok(json!({
             "total": r.ids.len(),
-            "por": if por_notas { "nota" } else { "cartao" },
+            "por": por,
+            "inicio": inicio,
             "itens": itens,
         }))
     }

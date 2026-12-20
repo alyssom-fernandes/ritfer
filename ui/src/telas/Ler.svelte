@@ -6,11 +6,14 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount, tick } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import Fabrica from "../lib/idioma/Fabrica.svelte";
   import Semente from "../lib/idioma/Semente.svelte";
   import Producao from "../lib/idioma/Producao.svelte";
   import Ordenar from "../lib/idioma/Ordenar.svelte";
+  import PalavrasDoDia from "../lib/idioma/PalavrasDoDia.svelte";
+  import { listaGuardada } from "../lib/idioma/palavrasDoDia";
+  import { prepararTexto, type TextoDeFora } from "../lib/idioma/textoDeFora";
   import Icone from "../lib/Icone.svelte";
   import Dica from "../lib/Dica.svelte";
   import { CONHECIDOS, cobertura, conhecimento, faltamPara, lema, marcar, recalcular, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
@@ -26,13 +29,24 @@
   import { lerObjetivo } from "../lib/objetivo";
   import { registrarMarco } from "../lib/marcos";
 
-  let { onpraticar, abrirTexto = null }: { onpraticar?: (ex: string, arg?: string, texto?: string) => void; abrirTexto?: string | null } = $props();
-  type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[] } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" };
+  let { onpraticar, abrirTexto = null, deFora = null, onrecebido }: {
+    onpraticar?: (ex: string, arg?: string, texto?: string) => void; abrirTexto?: string | null;
+    /** o texto que chegou de fora (#ler=, de um Atalho do iOS ou de um link), lido uma vez ao abrir */
+    deFora?: TextoDeFora | null; onrecebido?: () => void;
+  } = $props();
+  type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[]; de?: "palavras" } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" } | { nome: "palavras" };
   let vista = $state<Vista>({ nome: "biblioteca" });
   let k = $state<Conhecimento | null>(null);
   let lista = $state<Texto[]>([]);
   let erro = $state("");
   onMount(async () => {
+    // o texto de fora abre já, antes do pacote: as palavras ganham as cores quando o conhecimento chega
+    const fora = untrack(() => deFora);
+    if (fora) {
+      if (fora.texto) abrirColado(fora.texto, "Texto recebido", fora.aviso);
+      else { avisoEntrada = fora.aviso; vista = { nome: "colar" }; }
+      onrecebido?.();
+    }
     try {
       [k, lista] = await Promise.all([conhecimento(), textos()]);
       // a volta de um exercício que saiu do leitor: o mesmo texto aberto de novo
@@ -255,13 +269,37 @@
 
   // ---------------------------------------------------------------- colar
   let colado = $state("");
+  /** o aviso do texto colado ou recebido (vazio, cortado no limite, estragado no caminho) */
+  let avisoEntrada = $state("");
   function lerColado() {
     if (!colado.trim()) return;
+    const r = prepararTexto(colado);
+    abrirColado(r.texto, "Texto colado", r.aviso);
+  }
+  function abrirColado(texto: string, titulo: string, aviso = "") {
     abrir({
-      id: "colado", fonte: "Texto colado", licenca: "", creditos: [], url: null, titulo: "Texto colado", nivel: "?",
-      nivel_estimado: "?", tema: null, situacao: null, texto_en: colado.trim(), texto_pt: null, palavras_chave: [], audio_mp3: null,
-      num_palavras: colado.trim().split(/\s+/).length,
+      id: "colado", fonte: titulo, licenca: "", creditos: [], url: null, titulo, nivel: "?",
+      nivel_estimado: "?", tema: null, situacao: null, texto_en: texto, texto_pt: null, palavras_chave: [], audio_mp3: null,
+      num_palavras: texto.split(/\s+/).length,
     });
+    avisoEntrada = aviso;
+  }
+  /** "Colar e ler": a área de transferência direto no leitor, num toque. O Safari mostra o balão
+   *  "Colar" para confirmar; sem permissão ou sem texto, abre o campo para colar à mão. */
+  let colando = $state(false);
+  async function colarELer() {
+    colando = true;
+    try {
+      const bruto = await navigator.clipboard.readText();
+      const r = prepararTexto(bruto);
+      if (r.texto) abrirColado(r.texto, "Texto colado", r.aviso);
+      else { colado = ""; avisoEntrada = "A área de transferência está sem texto. Copie um texto em inglês e cole abaixo."; vista = { nome: "colar" }; }
+    } catch {
+      avisoEntrada = "";
+      vista = { nome: "colar" };
+    } finally {
+      colando = false;
+    }
   }
   /** leitura estreita: o próximo texto do mesmo tema, o mais fácil ainda não aberto agora */
   function proximoDoTema(t: Texto): Texto | null {
@@ -272,7 +310,7 @@
     return [...mesmos].sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) || a.num_palavras - b.num_palavras)[0];
   }
   function abrir(t: Texto) {
-    vista = { nome: "leitor", texto: t }; escolhida = null; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
+    vista = { nome: "leitor", texto: t }; escolhida = null; avisoEntrada = ""; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
     frasesLeitor = dividir(t.texto_en).map((f) => ({ ...f, url: null }));
     if (t.fonte === "Ritfer") void frasesDoTexto(t).then((fs) => { if (vista.nome === "leitor" && vista.texto.id === t.id) frasesLeitor = fs; });
   }
@@ -287,7 +325,8 @@
     <div class="com-painel">
       <div class="coluna">
         <div class="atalhos" role="group" aria-label="Outras ferramentas">
-          <button class="botao" onclick={() => (vista = { nome: "colar" })}>Colar texto</button>
+          <button class="botao" onclick={() => (vista = { nome: "palavras" })}>Palavras do dia</button>
+          <button class="botao" onclick={colarELer} disabled={colando}>Colar e ler</button>
           <button class="botao" onclick={() => (vista = { nome: "producao" })}>Verbos</button>
           <button class="botao" onclick={() => (vista = { nome: "ordenar" })}>Ordenar novos</button>
           <button class="botao" onclick={() => (vista = { nome: "semente" })}>Teste</button>
@@ -356,10 +395,18 @@
             {/if}
           </section>
         {/if}
+        {#if k}
+          {@const doDia = listaGuardada()}
+          <section class="bloco ferramentas-bloco" aria-labelledby="t-dia">
+            <h2 id="t-dia">Palavras do dia</h2>
+            <p>{doDia?.length ? doDia.map((p) => p.lema).join(", ") : "As mais frequentes que você ainda não sabe, com o cartão num toque."}</p>
+            <button class="botao" onclick={() => (vista = { nome: "palavras" })}>{doDia?.length ? "Ver e criar os cartões" : "Ver as palavras"}</button>
+          </section>
+        {/if}
         <section class="bloco ferramentas-bloco" aria-labelledby="t-ferr">
           <h2 id="t-ferr">Outras ferramentas</h2>
           <ul class="ferramentas">
-            <li><button onclick={() => (vista = { nome: "colar" })}>Colar um texto seu</button></li>
+            <li><button onclick={colarELer} disabled={colando}>Colar e ler um texto seu</button></li>
             <li><button onclick={() => (vista = { nome: "producao" })}>Treinar verbos (português → inglês)</button></li>
             <li><button onclick={() => (vista = { nome: "ordenar" })}>Ordenar os cartões novos</button></li>
             {#if k?.semente || (contagem && contagem.aprendida + contagem.sei >= 300)}
@@ -378,6 +425,7 @@
         <p class="sub">Em inglês. O texto não é guardado.</p>
       </div>
     </header>
+    {#if avisoEntrada}<p class="aviso-entrada" role="status">{avisoEntrada}</p>{/if}
     <div class="com-painel">
       <div class="coluna">
         <textarea bind:value={colado} rows="14" aria-label="Texto em inglês" placeholder="Cole aqui (Ctrl+V)"></textarea>
@@ -405,6 +453,7 @@
       <article class="leitor" class:com-folha={!!escolhida}>
         <header>
           <h1 tabindex="-1">{t.titulo}</h1>
+          {#if avisoEntrada && t.id === "colado"}<p class="aviso-entrada" role="status">{avisoEntrada}</p>{/if}
           <p class="meta">
             {t.nivel !== "?" ? `${t.nivel} · ` : ""}{t.num_palavras} palavras{#if c}{" · "}você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}{#if c && c.pct < 98 && c.novasVezes.length}{@const f98 = faltamPara(c, 98)}{@const f95 = c.pct < 95 ? faltamPara(c, 95) : 0}<span class="faltam">{f95 ? ` · faltam ${f95} para 95%` : ` · faltam ${f98} para 98%`}</span>{/if}
           </p>
@@ -580,9 +629,15 @@
     </div>
 
   {:else if vista.nome === "fabrica" && k}
-    <Fabrica alvos={vista.alvos} conhecimento={k} etiquetasExtras={temaDasSeparadas ? [etiquetaDoTema(temaDasSeparadas)] : []}
-      onfim={async (k2) => { k = k2; separadas = []; vista = { nome: "biblioteca" }; }}
-      onvoltar={() => (vista = { nome: "biblioteca" })} />
+    {@const dePalavras = vista.de === "palavras"}
+    <Fabrica alvos={vista.alvos} conhecimento={k} etiquetasExtras={!dePalavras && temaDasSeparadas ? [etiquetaDoTema(temaDasSeparadas)] : []}
+      onfim={async (k2) => { k = k2; if (!dePalavras) separadas = []; vista = { nome: dePalavras ? "palavras" : "biblioteca" }; }}
+      onvoltar={() => (vista = { nome: dePalavras ? "palavras" : "biblioteca" })} />
+
+  {:else if vista.nome === "palavras" && k}
+    <PalavrasDoDia conhecimento={k} onvoltar={() => (vista = { nome: "biblioteca" })}
+      onfabrica={(l) => (vista = { nome: "fabrica", alvos: [l], de: "palavras" })} onmudou={(k2) => (k = k2)}
+      onteste={() => (vista = { nome: "semente" })} />
 
   {:else if vista.nome === "ordenar" && k}
     <Ordenar conhecimento={k} onvoltar={() => (vista = { nome: "biblioteca" })} />
@@ -709,6 +764,7 @@
   .acoes-painel .feito { align-self: center; color: var(--certo-texto); font-weight: 600; }
   .lido { color: var(--certo-texto); font-weight: 600; }
   .serie { margin: var(--e4) 0 0; color: var(--grafite); font-size: var(--t-1); }
+  .aviso-entrada { margin: var(--e2) 0 0; padding: var(--e2) var(--e3); border-radius: var(--r-controle); background: var(--superficie); box-shadow: inset 3px 0 0 var(--ritmo), inset 0 0 0 1px var(--linha); color: var(--tinta); font-size: var(--t-1); max-width: 64ch; }
   .aviso-cartao { margin: var(--e2) 0 0; font-size: var(--t-1); color: var(--grafite); }
   .lista-separadas { color: var(--tinta) !important; font-size: var(--t0) !important; }
 

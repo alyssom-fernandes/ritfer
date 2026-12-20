@@ -12,18 +12,20 @@
   import { fly } from "../lib/movimento.svelte";
   import { quintOut } from "svelte/easing";
   import {
-    baixarBackup, emPwa, entregarArquivo, exportarParaAnki, importarColecao, nucleo, podeBaixarBackup, podeImportar,
-    type Backup, type Backups, type Estado, type EstadoMidia, type ItemSync, type Resumo, type ResultadoSync,
+    emPwa, entregarArquivo, exportarParaAnki, guardadas, importarColecao, lerBackup, motivoDoBackup, nucleo, podeBaixarBackup, podeImportar,
+    type Backup, type Backups, type Guardada, type Estado, type EstadoMidia, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { gravarSom, somLigado, tique } from "../lib/som";
   import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
   import { movimento, type PrefMovimento } from "../lib/movimento.svelte";
   import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
+  import EnvioFala from "../lib/pratica/EnvioFala.svelte";
   import Habito from "../lib/Habito.svelte";
   import VozGoogle from "../lib/VozGoogle.svelte";
   import ObjetivoForm from "../lib/ObjetivoForm.svelte";
   import AudioOffline from "../lib/AudioOffline.svelte";
+  import Importar from "../lib/Importar.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
   let { estado, onmudou, onestado, secaoInicial }: {
@@ -125,15 +127,16 @@
     /network|connect|timed? ?out|dns|resolve|sending request|unreachable|refused|offline|rede|conex|tempo esgotado/i.test(t);
 
   const quando = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-  const mb = (b: number) => `${(b / 2 ** 20).toFixed(1).replace(".", ",")} MB`;
+  const mb = (b: number) => (b > 0 && b < 0.05 * 2 ** 20 ? "menos de 0,1 MB" : `${(b / 2 ** 20).toFixed(1).replace(".", ",")} MB`);
   const numero = new Intl.NumberFormat("pt-BR");
 
   async function recarregar() {
-    [infoBackups, historico, resumo, midia] = await Promise.all([
+    [infoBackups, historico, resumo, midia, listaGuardadas] = await Promise.all([
       nucleo.backupsTudo().catch(() => null),
       nucleo.historicoSync().catch(() => []),
       nucleo.resumo().catch(() => null),
       estado?.servidor ? nucleo.estadoMidia().catch(() => null) : Promise.resolve(null),
+      guardadas.listar().then((r) => r.itens).catch(() => []),
     ]);
     backups = infoBackups?.itens ?? [];
   }
@@ -227,12 +230,47 @@
       erro = e instanceof Error ? e.message : String(e);
     }
   }
-  async function salvar(nome: string) {
+  // Baixar um backup: no PWA ele está num banco próprio do IndexedDB e a leitura é assíncrona;
+  // como no Levar para o Anki, um toque lê e outro entrega (a folha de compartilhar do iPhone).
+  let baixando = $state<{ nome: string; bytes: number } | null>(null);
+  let bytesBaixando: Uint8Array | null = null;
+  let lendo = $state<string | null>(null);
+  const prepararBaixar = (b: Backup) => tarefa("baixar", async () => {
+    lendo = b.nome;
     try {
-      await baixarBackup(nome);
+      bytesBaixando = await lerBackup(b.nome);
+      baixando = { nome: b.nome, bytes: bytesBaixando.byteLength };
+    } finally {
+      lendo = null;
+    }
+  });
+  function largarBaixar() {
+    baixando = null;
+    bytesBaixando = null;
+  }
+  async function salvarBackup() {
+    if (!baixando || !bytesBaixando) return;
+    try {
+      if ((await entregarArquivo(bytesBaixando, baixando.nome)) === "salvo") largarBaixar();
     } catch (e) {
       erro = e instanceof Error ? e.message : String(e);
     }
+  }
+
+  // a coleção que não abriu e ficou guardada de lado quando a tela de falha restaurou um backup:
+  // ocupa espaço (e, no PWA, memória a cada abertura) até ser apagada aqui
+  let listaGuardadas = $state<Guardada[]>([]);
+  let apagandoGuardada = $state<string | null>(null);
+  const quandoSeg = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const apagarGuardada = (g: Guardada) => tarefa("guardada", async () => {
+    const r = await guardadas.apagar(g.carimbo);
+    apagandoGuardada = null;
+    aviso = `Coleção guardada apagada (${mb(r.bytes)} liberados).`;
+  });
+  function baixarGuardada(g: Guardada) {
+    erro = "";
+    // sem await antes: o .zip é montado na hora, dentro do toque
+    guardadas.baixar(g).catch((e) => (erro = e instanceof Error ? e.message : String(e)));
   }
 
   const dicaBackups = $derived(
@@ -296,12 +334,6 @@
     return { texto: `Feita ${haQuanto(ultima.quando_ms)}`, ruim: false };
   });
 
-  /** O nome do arquivo diz o motivo do backup (ritfer-AAAAMMDD-HHMMSS-motivo.colpkg). */
-  function motivo(nome: string): string {
-    const m = nome.match(/-(manual|antes-da-completa|antes-de-restaurar)\.colpkg$/)?.[1];
-    return { manual: "Criado por você", "antes-da-completa": "Antes da sincronização completa",
-             "antes-de-restaurar": "Antes de restaurar" }[m ?? ""] ?? "Backup";
-  }
 
   const nomeDoTipo = { normal: "Normal", "completa-enviar": "Completa, enviou", "completa-receber": "Completa, recebeu" } as const;
   function descrever(i: ItemSync): string {
@@ -543,8 +575,13 @@
           <li>
             <span class="quando">{quando.format(new Date(b.quando_ms))}</span>
             <span class="tipo">{mb(b.bytes)}</span>
-            <span class="detalhe nome" title={b.nome}>{motivo(b.nome)}</span>
-            {#if confirmar === b.nome}
+            <span class="detalhe nome" title={b.nome}>{motivoDoBackup(b.nome)}</span>
+            {#if baixando?.nome === b.nome}
+              <span class="confirmar">
+                <button class="primario" onclick={salvarBackup}>Salvar o arquivo</button>
+                <button class="discreto" onclick={largarBaixar}>Cancelar</button>
+              </span>
+            {:else if confirmar === b.nome}
               <span class="confirmar">
                 <button class="perigo" onclick={() => restaurar(b)} disabled={!!ocupado}>Restaurar mesmo</button>
                 <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
@@ -556,7 +593,7 @@
               </span>
             {:else}
               <span class="linha-acoes">
-                {#if podeBaixarBackup}<button class="discreto" onclick={() => salvar(b.nome)} disabled={!!ocupado}>Baixar</button>{/if}
+                {#if podeBaixarBackup}<button class="discreto" onclick={() => { largarBaixar(); prepararBaixar(b); }} disabled={!!ocupado}>{lendo === b.nome ? "Lendo…" : "Baixar"}</button>{/if}
                 <button class="discreto" onclick={() => { apagando = null; confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
                 <button class="discreto" onclick={() => { confirmar = null; apagando = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Apagar</button>
               </span>
@@ -582,6 +619,32 @@
     {:else}
       <p class="nota">Nenhum backup ainda.</p>
     {/if}
+    {#if listaGuardadas.length}
+      <h3 class="titulo-lista com-dica">Coleção que não abriu <Dica rotulo="O que é" texto="Quando a coleção deste aparelho não abriu e você restaurou um backup, a que não abria ficou guardada aqui, com outro nome, para nada se perder. Se o app está funcionando bem, pode apagar." /></h3>
+      <ul class="lista">
+        {#each listaGuardadas as g (g.carimbo)}
+          <li>
+            <span class="quando">{quandoSeg.format(new Date(g.quando_ms))}</span>
+            <span class="tipo">{mb(g.bytes)}</span>
+            <span class="detalhe">Guardada de lado</span>
+            {#if apagandoGuardada === g.carimbo}
+              <span class="confirmar">
+                <button class="perigo" onclick={() => apagarGuardada(g)} disabled={!!ocupado}>Apagar mesmo</button>
+                <button class="discreto" onclick={() => (apagandoGuardada = null)}>Cancelar</button>
+              </span>
+              <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
+                A coleção guardada de {quandoSeg.format(new Date(g.quando_ms))} sai deste aparelho e libera {mb(g.bytes)}. Não dá para desfazer.
+              </p>
+            {:else}
+              <span class="linha-acoes">
+                {#if podeBaixarBackup}<button class="discreto" onclick={() => baixarGuardada(g)} disabled={!!ocupado}>Baixar</button>{/if}
+                <button class="discreto" onclick={() => (apagandoGuardada = g.carimbo)} disabled={!!ocupado}>Apagar</button>
+              </span>
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    {/if}
   </section>
   {/if}
 
@@ -594,6 +657,7 @@
     <ul class="privacidade">
       <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o servidor que você configurou), como no Anki.</li>
       <li><strong>IA</strong>: a frase ou o texto daquela pergunta vai para o Groq, com a sua chave, só quando você aperta o botão.</li>
+      <EnvioFala />
       <li><strong>Voz do Google</strong> (se você ligou): o texto do cartão vai para o serviço de voz para virar áudio.</li>
       <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): abrem no navegador, que leva a palavra pesquisada.</li>
       <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho; para onde vão depois é escolha sua.</li>
@@ -605,8 +669,9 @@
   {#if secao === "dados"}
   <section class="bloco" aria-labelledby="t-colecao">
     <h2 id="t-colecao">Coleção</h2>
-    <p class="linha-estado">Importar um backup do Anki troca a coleção deste aparelho; antes, o Ritfer guarda uma cópia da atual.</p>
+    <p class="linha-estado">Um baralho (.apkg) ou uma planilha (CSV) entra junto com os seus cartões. Um backup do Anki (.colpkg) troca a coleção; antes, o Ritfer guarda uma cópia da atual.</p>
     <div class="acoes">
+      <Importar onmudou={() => { void onestado(); void recarregar(); }} desligado={!!ocupado || !estado?.aberta} />
       <button onclick={() => (emPwa ? seletor?.click() : importar())} disabled={!!ocupado || !podeImportar}>
         {ocupado === "importar" ? "Importando…" : "Importar backup do Anki"}
       </button>
@@ -883,8 +948,10 @@
   @media (hover: hover) { button:not(.botao):hover:not(:disabled) { background: var(--superficie-2); } }
   button:not(.botao):active:not(:disabled) { transform: scale(0.985); }
   button:not(.botao):disabled { opacity: 0.5; cursor: default; }
-  .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
-  @media (hover: hover) { .primario:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
+  /* button.primario: com .primario só, o button:not(.botao) acima (mais específico) apagava o fundo e
+     o texto claro sumia no fundo claro */
+  button.primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
+  @media (hover: hover) { button.primario:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
   .perigo { border-color: var(--nota-1); color: var(--nota-1-texto); }
   .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
   .login { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--e3); align-items: end; }

@@ -15,7 +15,11 @@
 // - a poda nunca apaga o backup que está sendo restaurado;
 // - dois backups no mesmo segundo ganham nomes diferentes;
 // - restaurar funciona sem coleção aberta (a coleção que não abre): os arquivos dela
-//   são guardados de lado com outro nome, nada se apaga.
+//   são guardados de lado com outro nome, nada se apaga; Ajustes lista essas cópias e deixa
+//   apagá-las (`guardadas`, `guardada_apagar`).
+// - no PWA, a casca dá uma pasta de backups fora do IndexedDB (`com_pasta_backups`, rodada 3):
+//   o núcleo grava ali, e wasm.ts leva cada backup para um banco próprio, lido só ao baixar,
+//   restaurar ou apagar.
 
 use std::path::Path;
 use std::path::PathBuf;
@@ -43,12 +47,23 @@ pub(crate) const MANTER_PADRAO: usize = 30;
 const PARES_DO_SQLITE: [&str; 4] = ["", "-wal", "-shm", "-journal"];
 
 impl Nucleo {
+    /// Pasta dos backups fora da pasta de dados. No PWA, /dados (a pasta de dados) inteira vai
+    /// para a memória a cada abertura; a casca passa uma pasta comum, que só vive na memória
+    /// enquanto o backup não é levado para o banco próprio (wasm.ts).
+    pub fn com_pasta_backups(mut self, pasta: impl Into<PathBuf>) -> Self {
+        self.pasta_backups = Some(pasta.into());
+        self
+    }
+
     fn pasta_backups(&self) -> Result<PathBuf> {
-        let pasta = self
-            .pasta_dados
-            .as_ref()
-            .ok_or_else(|| anyhow!("este aparelho não tem pasta de dados configurada"))?
-            .join("backups");
+        let pasta = match &self.pasta_backups {
+            Some(p) => p.clone(),
+            None => self
+                .pasta_dados
+                .as_ref()
+                .ok_or_else(|| anyhow!("este aparelho não tem pasta de dados configurada"))?
+                .join("backups"),
+        };
         std::fs::create_dir_all(&pasta)?;
         Ok(pasta)
     }
@@ -265,6 +280,70 @@ impl Nucleo {
         let destino = self.colecao_atual()?;
         self.importar_colpkg_em(origem, &destino)
     }
+
+    /// A pasta da coleção (aberta, ou a que não abriu).
+    fn pasta_da_colecao(&self) -> Option<(PathBuf, String)> {
+        let c = self.colecao.as_ref().or(self.colecao_esperada.as_ref())?;
+        Some((c.parent()?.to_path_buf(), c.file_name()?.to_string_lossy().to_string()))
+    }
+
+    /// `{"m": "guardadas"}`: as coleções que não abriram e ficaram guardadas de lado
+    /// (`collection.anki2.nao-abriu-<carimbo>`, com o `-wal` e os outros do SQLite), da mais
+    /// nova para a mais antiga. Cada uma: `{ carimbo, quando_ms, bytes, arquivos }`.
+    pub(crate) fn listar_guardadas(&self) -> Result<Value> {
+        let Some((pasta, base)) = self.pasta_da_colecao() else {
+            return Ok(json!({ "itens": [], "total_bytes": 0 }));
+        };
+        let mut grupos: std::collections::BTreeMap<String, (u64, Vec<String>)> = Default::default();
+        for e in std::fs::read_dir(&pasta).into_iter().flatten().flatten() {
+            let nome = e.file_name().to_string_lossy().to_string();
+            let Some(marca) = marca_de_guardada(&nome, &base) else { continue };
+            let bytes = e.metadata().map(|m| m.len()).unwrap_or(0);
+            let g = grupos.entry(marca.to_string()).or_default();
+            g.0 += bytes;
+            g.1.push(nome);
+        }
+        let total: u64 = grupos.values().map(|g| g.0).sum();
+        let itens: Vec<Value> = grupos
+            .into_iter()
+            .rev()
+            .map(|(carimbo, (bytes, mut arquivos))| {
+                arquivos.sort();
+                json!({
+                    "carimbo": carimbo,
+                    "quando_ms": ms_do_carimbo(&carimbo),
+                    "bytes": bytes,
+                    "arquivos": arquivos,
+                })
+            })
+            .collect();
+        Ok(json!({ "itens": itens, "total_bytes": total }))
+    }
+
+    /// `{"m": "guardada_apagar", "carimbo"}`: apaga uma coleção guardada de lado (o banco e os
+    /// arquivos do SQLite dela). Nunca toca na coleção em uso: só nomes com `.nao-abriu-`.
+    pub(crate) fn apagar_guardada(&mut self, carimbo: &str) -> Result<Value> {
+        if !carimbo_valido(carimbo) {
+            bail!("coleção guardada inválida");
+        }
+        let (pasta, base) = self
+            .pasta_da_colecao()
+            .ok_or_else(|| anyhow!("este aparelho ainda não tem coleção"))?;
+        let mut bytes = 0u64;
+        let mut apagados = 0usize;
+        for s in PARES_DO_SQLITE {
+            let caminho = pasta.join(format!("{base}{s}.nao-abriu-{carimbo}"));
+            if let Ok(m) = std::fs::metadata(&caminho) {
+                std::fs::remove_file(&caminho)?;
+                bytes += m.len();
+                apagados += 1;
+            }
+        }
+        if apagados == 0 {
+            bail!("coleção guardada não encontrada: {carimbo}");
+        }
+        Ok(json!({ "ok": true, "apagados": apagados, "bytes": bytes }))
+    }
 }
 
 /// `collection.anki2`, `collection.anki2-wal`, `-shm` e `-journal`.
@@ -279,7 +358,17 @@ fn pares_do_sqlite(colecao: &Path) -> Vec<PathBuf> {
 /// `<nome>.nao-abriu-<carimbo>`, na mesma pasta. Devolve os caminhos novos, na ordem de
 /// `pares_do_sqlite`; o banco vem primeiro.
 fn guardar_de_lado(colecao: &Path) -> Result<Vec<PathBuf>> {
-    let marca = format!("nao-abriu-{}", carimbo());
+    // duas falhas no mesmo segundo: a segunda não pode renomear por cima da primeira
+    let base = carimbo();
+    let mut marca = format!("nao-abriu-{base}");
+    let mut n = 2;
+    while pares_do_sqlite(colecao)
+        .iter()
+        .any(|o| PathBuf::from(format!("{}.{marca}", o.to_string_lossy())).exists())
+    {
+        marca = format!("nao-abriu-{base}-{n}");
+        n += 1;
+    }
     let mut feitos: Vec<(PathBuf, PathBuf)> = Vec::new();
     for original in pares_do_sqlite(colecao) {
         let novo = PathBuf::from(format!("{}.{marca}", original.to_string_lossy()));
@@ -295,6 +384,44 @@ fn guardar_de_lado(colecao: &Path) -> Result<Vec<PathBuf>> {
         feitos.push((original, novo));
     }
     Ok(feitos.into_iter().map(|(_, n)| n).collect())
+}
+
+/// O carimbo de um arquivo guardado de lado da coleção `base` (`collection.anki2`), ou nada se
+/// o nome não for de um deles.
+fn marca_de_guardada<'a>(nome: &'a str, base: &str) -> Option<&'a str> {
+    let resto = nome.strip_prefix(base)?;
+    let (sufixo, carimbo) = resto.split_once(".nao-abriu-")?;
+    (PARES_DO_SQLITE.contains(&sufixo) && carimbo_valido(carimbo)).then_some(carimbo)
+}
+
+/// AAAAMMDD-HHMMSS, com um contador opcional (`-2`) de duas falhas no mesmo segundo.
+fn carimbo_valido(c: &str) -> bool {
+    let p: Vec<&str> = c.split('-').collect();
+    let digitos = |s: &str, n: usize| s.len() == n && s.bytes().all(|b| b.is_ascii_digit());
+    matches!(p.len(), 2 | 3)
+        && digitos(p[0], 8)
+        && digitos(p[1], 6)
+        && p.get(2).is_none_or(|x| !x.is_empty() && x.len() < 6 && x.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// O instante (ms, UTC) de um carimbo AAAAMMDD-HHMMSS; 0 se não for um.
+fn ms_do_carimbo(c: &str) -> u64 {
+    if !carimbo_valido(c) {
+        return 0;
+    }
+    let n = |a: usize, b: usize| c[a..b].parse::<i64>().unwrap_or(0);
+    let (a, m, d) = (n(0, 4), n(4, 6), n(6, 8));
+    let (h, mi, s) = (n(9, 11), n(11, 13), n(13, 15));
+    // days_from_civil (Howard Hinnant), o inverso do que `carimbo` usa
+    let a2 = if m <= 2 { a - 1 } else { a };
+    let era = a2.div_euclid(400);
+    let yoe = a2 - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    let dias = era * 146_097 + doe - 719_468;
+    let seg = dias * 86_400 + h * 3600 + mi * 60 + s;
+    u64::try_from(seg).unwrap_or(0) * 1000
 }
 
 /// `ritfer-<carimbo>-<motivo>.colpkg`, ou com `-2`, `-3`… antes do motivo quando o nome já
@@ -342,4 +469,32 @@ pub(crate) fn carimbo() -> String {
         (resto % 3600) / 60,
         resto % 60
     )
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn carimbo_volta_ao_instante() {
+        let agora = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+        let c = carimbo();
+        let ms = ms_do_carimbo(&c);
+        assert!(ms / 1000 <= agora + 1 && ms / 1000 + 2 >= agora, "{c} -> {ms}");
+        assert_eq!(ms_do_carimbo("20000301-000000"), 951_868_800_000);
+        assert_eq!(ms_do_carimbo("20261220-123456-2"), ms_do_carimbo("20261220-123456"));
+        assert_eq!(ms_do_carimbo("lixo"), 0);
+    }
+
+    #[test]
+    fn nomes_guardados_de_lado() {
+        let b = "collection.anki2";
+        assert_eq!(marca_de_guardada("collection.anki2.nao-abriu-20261220-010203", b), Some("20261220-010203"));
+        assert_eq!(marca_de_guardada("collection.anki2-wal.nao-abriu-20261220-010203-2", b), Some("20261220-010203-2"));
+        assert_eq!(marca_de_guardada("collection.anki2", b), None);
+        assert_eq!(marca_de_guardada("collection.anki2-wal", b), None);
+        assert_eq!(marca_de_guardada("collection.anki2.nao-abriu-../x", b), None);
+        assert_eq!(marca_de_guardada("collection.media.nao-abriu-20261220-010203", b), None);
+        assert!(!carimbo_valido("20261220-010203/../x"));
+    }
 }

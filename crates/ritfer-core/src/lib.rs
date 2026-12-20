@@ -147,6 +147,10 @@ mod idioma;
 mod relatorios;
 mod nota_idioma;
 mod telas_anki;
+// pacote P da rodada 3: criar cartão de qualquer tipo e ações do navegador
+mod paridade;
+// pacote I da rodada 3: importar .apkg e CSV
+mod importar;
 pub use telas_anki::arquivo_da_tela;
 pub use telas_anki::tipo_da_tela;
 pub use telas_anki::METODOS_TELAS;
@@ -172,6 +176,9 @@ pub struct Nucleo {
     /// quantos backups guardar e o teto de bytes somados (dados.rs); cada casca escolhe
     manter_backups: usize,
     teto_backups: Option<u64>,
+    /// pasta própria dos backups, fora da pasta de dados (pacote N da rodada 3: no PWA, fora do
+    /// IndexedDB que vai para a memória na abertura); sem ela, `<pasta de dados>/backups`
+    pasta_backups: Option<PathBuf>,
     /// a sincronização de mídia roda em segundo plano no rslib, e o erro dela só aparece uma
     /// vez em `media_sync_status`: o núcleo guarda o último para a tela (sync.rs)
     midia_iniciada: bool,
@@ -191,6 +198,7 @@ impl Nucleo {
             permitir_caminhos: false,
             manter_backups: dados::MANTER_PADRAO,
             teto_backups: None,
+            pasta_backups: None,
             midia_iniciada: false,
             midia_erro: None,
         })
@@ -446,6 +454,9 @@ impl Nucleo {
             "backup_apagar" => self.apagar_backup(&texto(p, "nome")?),
             // "Levar para o Anki": um .colpkg fora da pasta de backups, que a casca entrega e apaga
             "exportar_anki" => self.exportar_anki(),
+            // a coleção que não abriu e ficou guardada de lado (dados.rs; rodada 3, pacote N)
+            "guardadas" => self.listar_guardadas(),
+            "guardada_apagar" => self.apagar_guardada(&texto(p, "carimbo")?),
             // cartões suspensos ou adiados de volta à fila; entram no desfazer do Anki
             "reativar" => {
                 let ids: Vec<i64> = p["card_ids"]
@@ -512,6 +523,22 @@ impl Nucleo {
             "calibracao" => self.calibracao(p),
             "oclusao_criar" => self.oclusao_criar(p),
             "tela_anki" => self.tela_anki_json(p),
+            // pacote P da rodada 3 (paridade.rs): criar cartão de qualquer tipo de nota e ações
+            // do navegador em vários cartões; todas entram no desfazer do Anki
+            "novo_cartao_opcoes" => self.novo_cartao_opcoes(),
+            "nota_adicionar" => self.nota_adicionar(p),
+            "notas_excluir" => self.notas_excluir(p),
+            "cartoes_baralho" => self.cartoes_baralho(p),
+            "cartoes_suspender" => self.cartoes_suspender(p, true),
+            "cartoes_reativar" => self.cartoes_suspender(p, false),
+            "notas_etiquetas" => self.notas_etiquetas(p),
+            // fim do bloco do pacote P
+            // importar .apkg e CSV para dentro da coleção (importar.rs; rodada 3, pacote I)
+            "importar_parte" => self.importar_parte(p),
+            "importar_descartar" => self.importar_descartar(p),
+            "importar_apkg" => self.importar_apkg(p),
+            "csv_metadados" => self.csv_metadados(p),
+            "importar_csv" => self.importar_csv(p),
             outro => bail!("pedido desconhecido: {outro:?}"),
         }
     }

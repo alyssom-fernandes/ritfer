@@ -12,6 +12,7 @@
   import { audio, embaralhar, perguntas, type Pergunta } from "./conteudo";
   import { eventos, guardarGravacao, registrar, somarTempo } from "./armazem";
   import QuisDizer from "./QuisDizer.svelte";
+  import Entendeu from "./Entendeu.svelte";
   import { ouvir, falarPortugues } from "./audio";
   import { revisar, type Achado } from "./regras";
   import { gravar, temGravador, tocarGravacao, type Gravacao } from "../voz";
@@ -40,6 +41,7 @@
   let mostrarAjuda = $state(false);
   let usadas = $state(new Set<string>());
   let fase = $state<"ler" | "falar">("ler");
+  let escrever = $state(false);
 
   onMount(async () => {
     lista = await perguntas();
@@ -143,8 +145,9 @@
           {#if temGravador()}<button class="botao" class:gravando={!!rec} onclick={alternarGravacao}>{rec ? "Parar a gravação" : "Gravar a resposta"}</button>{/if}
           {#if minha}<button class="botao" onclick={() => tocarGravacao(minha!)}>Ouvir a minha gravação</button>{/if}
         </div>
+        <Entendeu audio={minha} onusar={(t) => { escrito = t; marcas = null; corrigido = ""; escrever = true; }} />
         <QuisDizer fonte="fala" />
-        <details class="escrever">
+        <details class="escrever" bind:open={escrever}>
           <summary>Escrever o que eu disse (opcional)</summary>
           <textarea bind:value={escrito} lang="en" rows="4" spellcheck="false" aria-label="O que você disse"></textarea>
           <div class="acoes">

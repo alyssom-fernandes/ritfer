@@ -23,6 +23,14 @@ socket2 = { path = "dependencias/socket2-0.6.5" }
 reqwest = { path = "dependencias/reqwest-0.12.23" }
 ring = { path = "dependencias/ring-0.17.14" }
 
+# Traduções do Anki só em pt-BR e inglês (auditoria r11, 02-M1; rodada 3): o crate anki_i18n
+# copiado por tools/preparar_i18n.sh, ao lado de uma pasta ftl podada. O código é o do Anki,
+# sem mudança; só o Cargo.toml perde a herança do workspace (patches/anki_i18n.Cargo.toml).
+# A chave é o endereço da pasta original do crate: o Cargo só troca uma dependência por
+# caminho com o caminho absoluto dela (o mesmo C:\dev\ritfer do ambiente.sh).
+[patch."file:///C:/dev/ritfer/anki-upstream/rslib/i18n"]
+anki_i18n = { path = "dependencias/anki/rslib/i18n" }
+
 # Kioku, web/tools/build_rust.sh: em opt-level 3 o despacho do backend virou uma
 # função wasm enorme e o Safari do iPhone encerrava a aba; em "s" não.
 [profile.release]

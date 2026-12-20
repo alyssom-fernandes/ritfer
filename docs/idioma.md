@@ -187,6 +187,70 @@ O que a pesquisa das rodadas 8 e 9 pediu (`docs/pesquisa-rodada-8.md`, `docs/pes
   - o Hoje continua sem rolagem em 1366×768, 1366×688, 1366×638 e 1280×640 (`ui/tools/medir-hoje.mjs`);
   - o pacote JS de abertura tem 363 KB; a prática vem à parte, num arquivo de 141 KB.
 
+## Mandar um texto de outro app para o Ler (rodada 3, 20/12/2026)
+
+O Safari não deixa um PWA aparecer no menu Compartilhar (não há Web Share Target no iOS). O caminho é um Atalho do iOS, que aparece nesse menu e entrega o texto ao Ritfer.
+
+### Como o app recebe
+
+- **Pelo endereço:** `https://ritfer.retransmissor.workers.dev/#ler=<texto codificado>` abre o texto direto no leitor, com a cobertura e as palavras pintadas.
+  - O texto vai depois do `#` (o fragmento). O navegador nunca manda o fragmento ao servidor.
+  - O app lê o texto e o tira da barra de endereço na hora: ele não fica no histórico nem num favorito.
+  - Com o app já aberto, um link novo troca o texto. Durante o estudo, o texto espera a sessão acabar.
+  - Texto vazio: o app abre o campo de colar, com o aviso "Nenhum texto chegou".
+  - Acima de 20 mil caracteres (umas 3.500 palavras), o app abre o começo, cortado no fim de uma frase, e avisa.
+  - Link cortado no meio de um acento: o app aproveita o que der e avisa que parte chegou estragada.
+  - Código: `ui/src/lib/idioma/textoDeFora.ts`, um bloco em `ui/src/App.svelte` e `ui/src/telas/Ler.svelte`.
+- **Pela área de transferência:** no Ler, o botão **Colar e ler** abre o texto copiado num toque. O iPhone mostra o balão "Colar" para confirmar. Sem texto copiado, abre o campo de colar.
+
+### Criar o Atalho "Ler no Ritfer" no iPhone
+
+**Atenção, não testado no iPhone:** o atalho que abre o endereço pode abrir o Ritfer no **Safari**, e não no app da Tela de Início. Os dois guardam os dados em lugares separados. No Safari não há a sua coleção, então o Ritfer mostraria as boas-vindas e o texto ficaria esperando. Faça primeiro o atalho A. Se ele cair no Safari, troque pelo B, que funciona com o app instalado.
+
+**Atalho A: abre direto no leitor**
+
+1. Abra o app **Atalhos** e toque em **+** (canto de cima).
+2. Toque no nome no alto, escolha **Renomear** e escreva `Ler no Ritfer`.
+3. Toque no **ⓘ** (embaixo) e ligue **Mostrar na Folha de Compartilhamento**. Volte.
+4. O atalho ganha no topo a linha "Receber **Qualquer** entrada de **Compartilhar**". Toque em **Qualquer**, desmarque tudo e marque só **Texto**.
+5. Toque em **Buscar Ações**, procure `URL` e adicione **Codificar URL**. Na ação, o campo deve mostrar **Entrada do Atalho**. Se aparecer "Decodificar", toque e troque para "Codificar".
+6. Procure `Texto` e adicione a ação **Texto**. Escreva `https://ritfer.retransmissor.workers.dev/#ler=` e, logo depois do `=`, sem espaço, toque em **Texto Codificado em URL** na barra acima do teclado.
+7. Procure `Abrir URLs` e adicione. Ela deve usar o **Texto** do passo anterior.
+8. Toque em **OK**.
+
+**Atalho B: pela área de transferência (se o A abrir no Safari)**
+
+1. a 4. Igual ao atalho A.
+5. Adicione **Copiar para Área de Transferência**, com a **Entrada do Atalho**.
+6. Adicione **Mostrar Notificação**, com o texto `Copiado. Abra o Ritfer e toque em Colar e ler.`
+7. Toque em **OK**.
+
+**Usar:** no Safari (ou em outro app), selecione o texto em inglês, toque em **Compartilhar** no balão da seleção e escolha **Ler no Ritfer**. Na primeira vez, o iPhone pergunta se o atalho pode abrir o site: toque em **Permitir**.
+
+- Sem seleção, o Safari compartilha a página (o endereço), e não o texto. Por isso o passo 4 aceita só **Texto**.
+- O Atalho vai para a lista de cima do menu Compartilhar quando você o arrasta em **Editar Ações**, no fim da lista.
+
+**No computador:** um favorito com este endereço faz o mesmo com o texto selecionado na página:
+
+```
+javascript:void(open('https://ritfer.retransmissor.workers.dev/#ler='+encodeURIComponent(String(getSelection()))))
+```
+
+## Palavras do dia (rodada 3, 20/12/2026)
+
+No Ler: o botão **Palavras do dia** no celular, ou o bloco ao lado da biblioteca no computador.
+
+- **Quais palavras:** as 5 mais frequentes da lista do pacote (`frequencia.json`) que o motor de palavras conhecidas ainda dá como "nova".
+  - Ficam de fora as palavras que já estão num cartão, as marcadas como "já sei", as vistas nos cartões e as indicadas pelo teste.
+  - Ficam de fora também nomes do Tatoeba (Tom, Mary, Boston…), palavras gramaticais e palavras sem tradução no dicionário.
+- **A lista vale o dia inteiro:** fica guardada neste aparelho e troca à meia-noite. Criar um cartão não puxa outra palavra no lugar. No fim, **Mais 5** pede outras.
+- **Cada palavra mostra:** o significado e a frase mais fácil do acervo (a primeira da fábrica), com a tradução. Os botões:
+  - **Criar o cartão:** cria num toque, com a mesma nota, o mesmo baralho e o mesmo nível de verso da fábrica, e com a etiqueta `fonte::palavras-do-dia`;
+  - **Outra frase:** abre a fábrica só com essa palavra;
+  - **Já sei:** marca a palavra, com o desfazer no leitor.
+- Sem o teste de vocabulário, as primeiras da lista costumam ser palavras sabidas. A tela sugere o teste de 2 minutos.
+- Código: `ui/src/lib/idioma/palavrasDoDia.ts` e `ui/src/lib/idioma/PalavrasDoDia.svelte`.
+
 ## Não verificado
 
 - **A chamada à Groq de verdade**: depende da chave do usuário, que só ele digita. Isso vale para as frases da fábrica e para as ferramentas de IA da prática (explicar, corrigir, conversar, montar diálogo).

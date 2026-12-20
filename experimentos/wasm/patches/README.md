@@ -13,3 +13,12 @@ Os patches partem do Kioku ([krmanik/kioku](https://github.com/krmanik/kioku), c
 **Por que adaptar:** o Anki 26.11 exige tokio `^1.51.6`. Por isso as versões do Kioku (tokio 1.47.1, mio 1.0.4, socket2 0.6.0) não entram, e os patches foram levados às versões que o `Cargo.lock` da 26.11 trava. O reqwest fica na 0.12.23 do Kioku, que o Anki aceita.
 
 `tools/preparar_dependencias.sh` baixa as versões do crates.io, confere o hash com o índice oficial e aplica os patches. **O rslib do Anki não é modificado.**
+
+## Traduções do Anki só em pt-BR e inglês (rodada 3 da auditoria r11, 02-M1)
+
+O `gather.rs` do `anki_i18n` junta as traduções de todas as ~70 línguas de `../../ftl` (um caminho fixo a partir do crate) e as põe no binário. No wasm, isso eram 18 MB de dados, e o app só usa o pt-BR, com o inglês por trás.
+
+- `tools/preparar_i18n.sh` copia o crate `anki-upstream/rslib/i18n` para `dependencias/anki/rslib/i18n` e, ao lado, uma pasta `dependencias/anki/ftl` podada: os modelos em inglês (`core` e `qt`) e só `pt-BR` em `core-repo` e `qt-repo`. O código do Anki vai sem mudança: o mesmo `gather.rs` só acha o que está na pasta.
+- `anki_i18n.Cargo.toml` substitui o `Cargo.toml` da cópia, que herdava versões do workspace do Anki. As versões e as features são as de `anki-upstream/Cargo.toml`, e o `Cargo.lock` não muda.
+- O `[patch."file:///C:/dev/ritfer/anki-upstream/rslib/i18n"]` do `Cargo.toml` põe a cópia no lugar do original, só no build do wasm. O app do computador continua com todas as línguas.
+- Ao atualizar o `anki-upstream`, rode `bash tools/preparar_i18n.sh` de novo (e confira as versões em `anki_i18n.Cargo.toml`).

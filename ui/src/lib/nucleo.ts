@@ -7,7 +7,7 @@
 //   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
-import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, persistir, tirarTemporarioWasm, urlMidiaWasm } from "./wasm";
+import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, persistir, tirarTemporarioWasm, urlMidiaWasm, zipDaGuardadaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
 
@@ -203,11 +203,14 @@ export async function importarColecao(arquivo?: File): Promise<{ cancelado?: boo
 /** No PWA, um backup pode sair do aparelho como arquivo (para o Anki do computador). */
 export const podeBaixarBackup = emPwa;
 
-/** Entrega um backup como arquivo. Tudo antes do share é síncrono: o iPhone só abre a folha de
- *  compartilhar (Salvar em Arquivos, AirDrop) dentro do toque. No computador, baixa direto. */
+/** Entrega um backup como arquivo. No PWA o backup está num banco próprio do IndexedDB (rodada 3,
+ *  01-C4), e a leitura é assíncrona: no iPhone, a folha de compartilhar só abre dentro de um
+ *  toque, então a tela lê antes (`lerBackup`) e entrega noutro toque (`entregarArquivo`). */
 export async function baixarBackup(nome: string): Promise<"salvo" | "cancelado"> {
-  return entregarArquivo(lerBackupWasm(nome).slice(), nome);
+  return entregarArquivo(await lerBackupWasm(nome), nome);
 }
+/** Os bytes de um backup do PWA, para entregar depois num toque. */
+export const lerBackup = (nome: string) => lerBackupWasm(nome);
 
 /** "Levar para o Anki" no PWA: o núcleo grava o .colpkg em /tmp, fora do IndexedDB e da lista
  *  de backups, e os bytes saem de lá na hora (o arquivo é apagado). Quem chama guarda os bytes
@@ -355,3 +358,186 @@ export const nucleo = {
   },
 };
 let midiaAtiva = false;
+
+// ---------------------------------------------------------------- importar .apkg e CSV
+// Rodada 3, pacote I (crates/ritfer-core/src/importar.rs). O arquivo vai ao núcleo em partes, em
+// base64, pelo contrato JSON: o mesmo caminho no PWA, no app do Windows e no desenvolvimento, e a
+// interface nunca passa caminho. O núcleo guarda na pasta temporária do sistema (no PWA, /tmp,
+// fora do IndexedDB) e apaga depois de importar.
+
+/** Notas que entraram, que foram atualizadas e que ficaram de fora, com o backup feito antes. */
+export interface ResumoImportacao {
+  novas: number;
+  atualizadas: number;
+  ignoradas: number;
+  motivos: { iguais: number; conflito: number; mesmo_primeiro_campo: number; sem_tipo: number; sem_baralho: number; primeiro_campo_vazio: number };
+  encontradas: number;
+  exemplos: { novas: string[]; atualizadas: string[] };
+  backup: string;
+}
+
+export type Delimitador = "tab" | "barra" | "ponto-e-virgula" | "dois-pontos" | "virgula" | "espaco";
+export type Duplicadas = "atualizar" | "manter" | "duplicar";
+
+/** O que o Anki leu da planilha (as colunas começam em 1; 0 é "nenhuma"). */
+export interface MetadadosCsv {
+  delimitador: Delimitador;
+  html: boolean;
+  /** os nomes das colunas, quando o arquivo traz; senão, textos vazios (um por coluna) */
+  colunas: string[];
+  /** as primeiras linhas (o Anki lê até 5) */
+  previa: string[][];
+  tipo: { id: number; campos: number[] } | { coluna: number } | null;
+  baralho: { id: number } | { coluna: number } | { nome: string } | null;
+  coluna_etiquetas: number;
+  coluna_guid: number;
+  etiquetas: string[];
+  duplicadas: Duplicadas;
+  alcance: "tipo" | "tipo_e_baralho";
+  tipos: { id: number; nome: string; campos: string[] }[];
+  baralhos: { id: number; nome: string }[];
+}
+
+/** As escolhas da tela para importar a planilha. */
+export interface EscolhasCsv {
+  delimitador: Delimitador;
+  html: boolean;
+  tipo_id?: number;
+  coluna_tipo?: number;
+  campos?: number[];
+  baralho_id?: number;
+  baralho_nome?: string;
+  coluna_baralho?: number;
+  coluna_etiquetas: number;
+  etiquetas: string[];
+  duplicadas: Duplicadas;
+}
+
+/** 2 MB por parte (2,7 MB em base64): pequeno para a memória do iPhone, grande para não fazer
+ *  centenas de pedidos num baralho com áudio. */
+const PARTE_IMPORTAR = 2 * 1024 * 1024;
+
+function emBase64(bytes: Uint8Array): string {
+  const nativo = (bytes as Uint8Array & { toBase64?: () => string }).toBase64;
+  if (nativo) return nativo.call(bytes);
+  let texto = "";
+  // String.fromCharCode com muitos argumentos estoura a pilha: de 32 KB em 32 KB
+  for (let i = 0; i < bytes.length; i += 0x8000) texto += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(texto);
+}
+
+export const importacao = {
+  /** Manda o arquivo escolhido ao núcleo, em partes. Devolve o nome que os outros pedidos usam. */
+  enviar: async (arquivo: File, progresso?: (feito: number, total: number) => void): Promise<string> => {
+    const nome = arquivo.name;
+    let inicio = 0;
+    progresso?.(0, arquivo.size);
+    do {
+      const pedaco = new Uint8Array(await arquivo.slice(inicio, inicio + PARTE_IMPORTAR).arrayBuffer());
+      await pedir({ m: "importar_parte", nome, inicio, dados: emBase64(pedaco) });
+      inicio += pedaco.length;
+      progresso?.(inicio, arquivo.size);
+    } while (inicio < arquivo.size);
+    return nome;
+  },
+  /** Junta um .apkg à coleção; `agendamento` traz o histórico de estudo do baralho. */
+  apkg: (nome: string, agendamento: boolean) => pedir<ResumoImportacao>({ m: "importar_apkg", nome, agendamento }),
+  /** Lê a planilha de novo com outro separador, tipo de nota ou baralho (o Anki refaz o mapeamento). */
+  csvMetadados: (nome: string, opcoes: { delimitador?: Delimitador; tipo_id?: number; baralho_id?: number; html?: boolean } = {}) =>
+    pedir<MetadadosCsv>({ m: "csv_metadados", nome, ...opcoes }),
+  csv: (nome: string, escolhas: EscolhasCsv) => pedir<ResumoImportacao>({ m: "importar_csv", nome, ...escolhas }),
+  /** A pessoa desistiu: o temporário sai do aparelho. */
+  descartar: (nome: string) => pedir<{ ok: boolean }>({ m: "importar_descartar", nome }),
+};
+
+// ---------------------------------------------------------------- pacote P da rodada 3
+// Paridade com o Anki (crates/ritfer-core/src/paridade.rs): criar cartão de qualquer tipo
+// de nota e as ações do navegador em vários cartões. Tudo entra no desfazer do Anki.
+
+/** Um tipo de nota da coleção, para o "Novo cartão". `estoque`: qual tipo padrão do Anki ele
+ *  é (0 Básico, 1 e invertido, 2 invertido opcional, 3 digitar, 4 Cloze), se for. */
+export interface TipoCriar {
+  id: number; nome: string; campos: string[]; cloze: boolean; oclusao: boolean;
+  estoque: number | null; notas: number; baralho_id: number | null;
+}
+/** Um tipo padrão que a coleção não tem: nasce no primeiro cartão criado com ele. */
+export interface TipoFaltando { estoque: number; nome: string; campos: string[]; cloze: boolean }
+export interface OpcoesNovoCartao {
+  tipos: TipoCriar[];
+  faltam: TipoFaltando[];
+  baralhos: { id: number; nome: string }[];
+  padrao: { tipo_id: number; deck_id: number };
+  /** a preferência do Anki "Ao adicionar, usar o baralho atual" desligada: trocar de tipo
+   *  troca o baralho pelo último usado com ele */
+  baralho_segue_tipo: boolean;
+}
+/** Os cartões ou as notas de uma ação do navegador (no modo de notas, os ids são de notas). */
+export type Alvo = { card_ids: number[] } | { note_ids: number[] };
+
+/** Um núcleo antigo (o de desenvolvimento antes de recompilar, ou um app desatualizado) não
+ *  conhece os pedidos novos: a mensagem diz isso, em vez de "pedido desconhecido". */
+async function pedirNovo<T>(pedido: Pedido): Promise<T> {
+  try {
+    return await pedir<T>(pedido);
+  } catch (e) {
+    if (e instanceof ErroNucleo && e.message.startsWith("pedido desconhecido")) {
+      throw new ErroNucleo(`o núcleo em uso é anterior a este recurso (${pedido.m}). Reinicie o núcleo ou atualize o app.`);
+    }
+    throw e;
+  }
+}
+
+export const navegador = {
+  opcoesNovoCartao: () => pedirNovo<OpcoesNovoCartao>({ m: "novo_cartao_opcoes" }),
+  /** `tipo`: o id de um tipo da coleção ou `{ estoque }` de um tipo padrão que falta;
+   *  `baralho`: o id ou um nome (criado se não existir) */
+  notaAdicionar: (tipo: number | { estoque: number }, baralho: number | string, campos: string[], etiquetas: string[] = []) =>
+    pedirNovo<{ note_id: number; tipo_id: number; deck_id: number; cartoes: number; aviso: "duplicada" | "lacuna_sem_cloze" | "lacuna_fora" | null }>({
+      m: "nota_adicionar",
+      ...(typeof tipo === "number" ? { tipo_id: tipo } : { estoque: tipo.estoque }),
+      ...(typeof baralho === "number" ? { deck_id: baralho } : { baralho }),
+      campos, etiquetas,
+    }),
+  /** uma página da busca: `limite` linhas a partir de `inicio` */
+  buscarPagina: async (busca: string, inicio: number, limite: number) => {
+    const r = await pedir<Busca & { inicio?: number }>({ m: "buscar", busca, limite, inicio });
+    const limpar = (t: string) => t.replace(/[\u2068\u2069]/g, "");
+    r.itens = r.itens.map((i) => ({ ...i, pergunta: limpar(i.pergunta), resposta: limpar(i.resposta),
+                                     baralho: limpar(i.baralho), vence: limpar(i.vence),
+                                     intervalo: i.intervalo && limpar(i.intervalo), recuperabilidade: i.recuperabilidade && limpar(i.recuperabilidade) }));
+    return r;
+  },
+  /** os ids de todos os resultados, sem as linhas ("Selecionar todos") */
+  buscarIds: (busca: string) => pedir<{ total: number; por: "cartao" | "nota"; ids: number[] }>({ m: "buscar", busca, so_ids: true }),
+  /** só conta: quantas notas e quantos cartões (os irmãos também saem) */
+  excluirPrevia: (alvo: Alvo) => pedirNovo<{ notas: number; cartoes: number }>({ m: "notas_excluir", ...alvo, previa: true }),
+  excluir: (alvo: Alvo) => pedirNovo<{ ok: boolean; notas: number; cartoes: number }>({ m: "notas_excluir", ...alvo }),
+  mudarBaralho: (alvo: Alvo, baralho: number | string) =>
+    pedirNovo<{ ok: boolean; cartoes: number; deck_id: number }>({ m: "cartoes_baralho", ...alvo, ...(typeof baralho === "number" ? { deck_id: baralho } : { baralho }) }),
+  suspender: (alvo: Alvo) => pedirNovo<{ ok: boolean; cartoes: number }>({ m: "cartoes_suspender", ...alvo }),
+  reativar: (alvo: Alvo) => pedirNovo<{ ok: boolean; cartoes: number }>({ m: "cartoes_reativar", ...alvo }),
+  etiquetas: (alvo: Alvo, por: string[], tirar: string[] = []) =>
+    pedirNovo<{ ok: boolean; notas: number; mudaram?: number }>({ m: "notas_etiquetas", ...alvo, por, tirar }),
+};
+// fim do bloco do pacote P
+
+// ---------------------------------------------------------------- backups e coleção guardada de lado
+// Rodada 3, pacote N (crates/ritfer-core/src/dados.rs e ui/src/lib/wasm.ts).
+
+/** O motivo de um backup, que vem no fim do nome (ritfer-AAAAMMDD-HHMMSS[-N]-motivo.colpkg). */
+export function motivoDoBackup(nome: string): string {
+  const m = nome.match(/-(manual|antes-da-completa|antes-de-restaurar|antes-de-importar)\.colpkg$/)?.[1];
+  return { manual: "Criado por você", "antes-da-completa": "Antes da sincronização completa",
+           "antes-de-restaurar": "Antes de restaurar", "antes-de-importar": "Antes de importar" }[m ?? ""] ?? "Backup";
+}
+
+/** Uma coleção que não abriu e ficou guardada de lado quando um backup foi restaurado. */
+export interface Guardada { carimbo: string; quando_ms: number; bytes: number; arquivos: string[] }
+
+export const guardadas = {
+  listar: () => pedir<{ itens: Guardada[]; total_bytes: number }>({ m: "guardadas" }),
+  apagar: (carimbo: string) => pedir<{ ok: boolean; apagados: number; bytes: number }>({ m: "guardada_apagar", carimbo }),
+  /** No PWA, os arquivos dela num .zip, entregues no mesmo toque. */
+  baixar: (g: Guardada) => entregarArquivo(zipDaGuardadaWasm(g.arquivos), `ritfer-nao-abriu-${g.carimbo}.zip`),
+};
+// fim do bloco do pacote N

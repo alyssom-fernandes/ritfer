@@ -52,11 +52,18 @@ A mídia sincroniza pelo protocolo de mídia do Anki, também no PWA: a sincroni
 
 ## Backups
 
-- Ficam na pasta de dados do aparelho (`backups/`); no PWA, dentro do IndexedDB, e tudo ali vai para a memória a cada abertura. Por isso cada casca diz quantos guardar: **5 no PWA, até 256 MB somados** (`experimentos/wasm/src/main.rs`), e **30 no app do computador**. O mais novo fica sempre, mesmo acima do teto.
+- No app do computador, ficam na pasta de dados do aparelho (`backups/`), até **30**.
+- **No PWA, fora da memória (rodada 3, 01-C4).** Tudo o que fica em `/dados` (o IDBFS) vai inteiro para a memória a cada abertura, então os backups não ficam lá. O núcleo grava o `.colpkg` em `/backups`, uma pasta só da memória (`com_pasta_backups`, em `experimentos/wasm/src/main.rs`). Logo depois do pedido que criou o backup (backup manual, antes da completa, antes de restaurar, antes de importar), `wasm.ts` o grava num banco próprio do IndexedDB, `ritfer-backups`, e o apaga da memória. O banco tem dois stores: `lista` (nome, data e tamanho) e `arquivos` (o `.colpkg` como Blob, na mesma transação). A abertura não lê esse banco. A lista lê só `lista`, e o arquivo é lido só para baixar ou restaurar; para restaurar, ele volta a `/backups` só durante a restauração. Os pedidos `backups` e `backup_apagar` são atendidos por `wasm.ts`, sem passar pelo núcleo.
+- **Limite no PWA:** os 5 mais novos, até 256 MB somados, aplicados por `wasm.ts` no banco próprio. O mais novo fica sempre, mesmo acima do teto. Continua valendo por causa da cota do navegador, não mais da memória.
+- **Migração dos backups antigos:** as versões anteriores guardavam os backups em `/dados/app/backups`, dentro do IDBFS. Antes de carregar o núcleo, `wasm.ts` lê esses arquivos direto do IndexedDB `/dados`, um por vez, grava cada um no banco novo e só depois o apaga do lugar antigo. Assim eles não passam pela memória do núcleo. Se um não couber (cota), ele fica onde estava, aparece na lista, pode ser baixado e restaurado e muda numa próxima abertura: nenhum se perde.
+- **Backup que não coube:** se a gravação no banco próprio falhar, o backup continua na memória até fechar o app, aparece na lista e pode ser baixado. "Criar backup agora" avisa.
 - A poda nunca apaga o backup que está sendo restaurado (01-A1). Dois backups no mesmo segundo ganham `-2`, `-3` antes do motivo (01-B1).
 - Ajustes, Dados e backups mostra o total ocupado e tem "Apagar" em cada backup (pedido `backup_apagar`).
 - "Levar para o Anki" não cria backup: o pedido `exportar_anki` grava o `.colpkg` com mídia na pasta temporária (`/tmp` no PWA, fora do IndexedDB), e a casca entrega e apaga o arquivo.
-- Restaurar funciona sem coleção aberta (a tela de falha, 09-N1): a coleção que não abre e os `-wal`/`-shm` dela ganham o sufixo `.nao-abriu-<data>` na mesma pasta, nada se apaga, e a restaurada abre. Se a importação falhar, os arquivos voltam ao nome de antes.
+- Restaurar funciona sem coleção aberta (a tela de falha, 09-N1): a coleção que não abre e os `-wal`/`-shm` dela ganham o sufixo `.nao-abriu-<data>` na mesma pasta (`-2`, `-3` se houver outra no mesmo segundo), nada se apaga, e a restaurada abre. Se a importação falhar, os arquivos voltam ao nome de antes.
+- **A coleção guardada de lado não fica para sempre:** Ajustes, Dados e backups lista cada uma ("Coleção que não abriu", com data, hora e tamanho). Cada uma tem "Baixar" (no PWA, um `.zip` com o banco e os arquivos do SQLite dela) e "Apagar", que pede confirmação. Os pedidos do núcleo são `guardadas` e `guardada_apagar` (`dados.rs`), e só apagam nomes com `.nao-abriu-`.
+- **Na tela de falha**, a lista dos backups vem do mais novo para o mais antigo, com a hora até os segundos, o motivo ("Criado por você", "Antes da sincronização completa", "Antes de restaurar", "Antes de importar") e a marca "mais recente" no primeiro.
+- O "Baixar os dados deste aparelho" da tela de falha leva os arquivos do IDBFS (coleção, mídia, ajustes). Os backups ficam fora dele: cada um pode ser restaurado pela própria lista.
 
 ## No navegador (plano A)
 
@@ -71,6 +78,7 @@ Os sockets do emscripten viram WebSocket. Um retransmissor na mesma origem (`exp
 | `oraculo/wasm_teste.py` | respostas do navegador chegando ao servidor por sincronização normal |
 | `oraculo/nucleo_teste.py` | o núcleo em Rust: completa só com decisão, snapshot antes, junção das chaves, histórico |
 | `oraculo/destrutivos.py` | cliente morto no meio da sincronização (a seguinte termina, revlog igual dos dois lados) |
-| `cargo test -p ritfer-core` (`tests/rodada2.rs` e `src/sync.rs`) | backups (30 e restaurar o mais antigo, mesmo segundo, poda com a origem protegida, teto de bytes, apagar, exportar sem criar backup, restaurar sem coleção aberta), marcas que mudam o mtime da pasta, junção depois da completa "receber", endereço novo gravado, filtrado do plano pelo id, `fila` com `ord` e áudio, `reativar` e `desenterrar_baralho` |
+| `cargo test -p ritfer-core` (`tests/rodada2.rs`, `src/sync.rs` e `src/dados.rs`) | backups (30 e restaurar o mais antigo, mesmo segundo, poda com a origem protegida, teto de bytes, apagar, exportar sem criar backup, restaurar sem coleção aberta), marcas que mudam o mtime da pasta, junção depois da completa "receber", endereço novo gravado, filtrado do plano pelo id, `fila` com `ord` e áudio, `reativar` e `desenterrar_baralho`; os nomes e as datas da coleção guardada de lado (`dados::testes`) |
+| `ui/tools/regressao.mjs` e os testes do pacote N da rodada 3 (`docs/auditoria-r11/R3-N-nucleo.md`) | no PWA: os backups no banco próprio, a migração dos antigos, restaurar, baixar e apagar, a tela de falha e a coleção guardada de lado |
 
 Falta mudar o fuso: o rslib lê o fuso do sistema operacional, e no Windows não dá para mudar só para um processo. Fica para o CI em Linux (variável `TZ`).

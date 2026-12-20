@@ -25,11 +25,12 @@
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
   import { perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
-  import { emPwa, emTauri, nucleo, type Backup, type Estado } from "./lib/nucleo";
+  import { emPwa, emTauri, motivoDoBackup, nucleo, type Backup, type Estado } from "./lib/nucleo";
   import { acompanharArmazenamento, acompanharVersaoNova, aplicarVersaoNova, persistir, prepararDadosBrutos, type FalhaArmazenamento } from "./lib/wasm";
   import { vigiarLembrete } from "./lib/habito";
   import { imersao } from "./lib/imersao.svelte";
   import { anuncio } from "./lib/anuncio.svelte";
+  import { lerFragmento, limparFragmento, type TextoDeFora } from "./lib/idioma/textoDeFora";
 
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
   type Tela =
@@ -65,13 +66,15 @@
   let confirmarBackup = $state<string | null>(null);
   let restaurando = $state(false);
   let erroFalha = $state("");
-  const quando = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  // com segundos: vários backups do mesmo minuto (antes de restaurar, antes da completa) se distinguem
+  const quando = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const mb = (b: number) => `${(b / 2 ** 20).toFixed(1).replace(".", ",")} MB`;
   const mensagem = (e: unknown) => (e instanceof Error ? e.message : String(e));
   async function verBackups() {
     erroFalha = "";
     try {
-      backupsFalha = (await nucleo.backups()).sort((a, b) => b.quando_ms - a.quando_ms);
+      // a lista já vem do mais novo para o mais antigo, com o desempate do mesmo segundo
+      backupsFalha = await nucleo.backups();
     } catch (e) {
       erroFalha = `Não deu para ler os backups: ${mensagem(e)}`;
     }
@@ -320,6 +323,35 @@
     }
   }
 
+  // ---- pacote L: texto que chega de fora (Atalho do iOS ou link) com #ler=<texto>
+  // O fragmento é lido aqui, antes de tudo, e sai da barra de endereço na hora. O texto espera a
+  // tela Hoje (o app abriu, a coleção carregou, ou o estudo terminou) e então abre no leitor: não
+  // interrompe o estudo nem a tela de falha. Com o app já aberto, o hashchange traz o texto novo.
+  let lerDeFora = $state<(TextoDeFora & { n: number }) | null>(null);
+  let lerPendente: TextoDeFora | null = null;
+  function receberFragmento() {
+    const r = lerFragmento(location.hash);
+    if (!r) return;
+    limparFragmento();
+    lerPendente = r;
+    if (tela.nome === "inicio" || tela.nome === "ler" || tela.nome === "baralhos" || tela.nome === "relatorios" || tela.nome === "dados" || tela.nome === "ajuda") entregarLer();
+  }
+  function entregarLer() {
+    if (!lerPendente) return;
+    lerDeFora = { ...lerPendente, n: (lerDeFora?.n ?? 0) + 1 };
+    lerPendente = null;
+    irPara("ler");
+  }
+  receberFragmento();
+  $effect(() => {
+    if (tela.nome === "inicio" && lerPendente) entregarLer();
+  });
+  $effect(() => {
+    addEventListener("hashchange", receberFragmento);
+    return () => removeEventListener("hashchange", receberFragmento);
+  });
+  // ---- fim do bloco do pacote L
+
   async function colecaoMudou() {
     await atualizarEstado();
     irPara("inicio");
@@ -400,10 +432,14 @@
         {#if backupsFalha}
           {#if backupsFalha.length}
             <h2 class="titulo-backups">Backups deste aparelho</h2>
+            <p class="nota">Do mais novo para o mais antigo.</p>
             <ul class="backups-falha">
-              {#each backupsFalha as b (b.nome)}
+              {#each backupsFalha as b, i (b.nome)}
                 <li>
-                  <span>{quando.format(new Date(b.quando_ms))}</span>
+                  <span class="quando-falha">
+                    <span>{quando.format(new Date(b.quando_ms))}{#if i === 0}<span class="mais-recente">mais recente</span>{/if}</span>
+                    <span class="motivo-falha">{motivoDoBackup(b.nome)}</span>
+                  </span>
                   <span class="tamanho">{mb(b.bytes)}</span>
                   <span class="botoes">
                     {#if confirmarBackup === b.nome}
@@ -455,7 +491,7 @@
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles exercicio={tela.ex ?? null} />
+        <Ingles exercicio={tela.ex ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} />
       {/key}
     {:else if tela.nome === "ajuda"}
       <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
@@ -517,7 +553,9 @@
   .acoes-falha { display: flex; flex-wrap: wrap; gap: var(--e2); }
   .backups-falha { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); width: 100%; }
   .backups-falha li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e3); }
-  .backups-falha li span:first-child { flex: 1 1 8rem; color: var(--tinta); }
+  .backups-falha .quando-falha { flex: 1 1 10rem; display: grid; color: var(--tinta); }
+  .backups-falha .motivo-falha { color: var(--grafite); font-size: var(--t-1); }
+  .backups-falha .mais-recente { margin-left: var(--e2); padding: 1px 6px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--linha-forte); color: var(--grafite); font-size: var(--t-1); }
   .backups-falha .botoes { display: flex; gap: var(--e2); }
   .titulo-backups { margin: var(--e2) 0 0; font-size: var(--t1); }
   .backups-falha .tamanho, .falha-dados .nota { color: var(--grafite); font-size: var(--t-1); }

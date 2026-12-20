@@ -1,17 +1,21 @@
 <!--
   Baralhos: a árvore de baralhos com as contagens de hoje e a busca de cartões
   com a sintaxe do Anki. Clicar num baralho estuda; clicar num resultado abre a
-  nota para editar. Teclas: "/" ou Ctrl+K vão para a busca; ↓ e ↑ andam nos
-  resultados; Esc limpa a busca.
+  nota para editar. Como no navegador do Anki, "Selecionar" marca vários resultados para
+  mudar de baralho, pôr ou tirar etiqueta, suspender, reativar ou excluir (com confirmação);
+  cada ação tem "Desfazer" logo depois. Os resultados vêm em páginas de 50 ("Mostrar mais").
+  Teclas: "/" ou Ctrl+K vão para a busca; ↓ e ↑ andam nos resultados; Esc limpa a busca ou
+  sai da seleção; Ctrl+Delete exclui os selecionados.
 -->
 <script lang="ts">
   import Consultar from "../lib/Consultar.svelte";
   import TelaAnki from "../lib/TelaAnki.svelte";
   import { onMount } from "svelte";
   import EditarNota from "../lib/EditarNota.svelte";
+  import EscolherBaralho from "../lib/EscolherBaralho.svelte";
   import Icone from "../lib/Icone.svelte";
   import Dica from "../lib/Dica.svelte";
-  import { nucleo, type Baralho, type Busca } from "../lib/nucleo";
+  import { navegador, nucleo, type Alvo, type Baralho, type Busca } from "../lib/nucleo";
 
   let { onestudar, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
@@ -112,20 +116,33 @@
   $effect(() => {
     const q = consulta.trim();
     clearTimeout(espera);
+    // outra busca, outra seleção
+    selecionando = false;
+    selecionados = new Set();
     if (!q) { busca = null; erroBusca = ""; return; }
     espera = setTimeout(() => buscar(q), 280);
   });
 
-  async function buscar(q = consulta.trim()) {
+  /** quantas linhas cada página traz */
+  const PAGINA = 50;
+  /** Roda a busca do começo. Depois de uma ação, `manter` recarrega as linhas que já estavam na
+   *  tela (até 500), para a lista não encolher para a primeira página. */
+  async function buscar(q = consulta.trim(), manter = false) {
     if (!q) return;
     clearTimeout(espera);
     const meu = ++pedido;
     buscando = true;
     try {
-      const r = await nucleo.buscar(q, 100);
+      const quantas = manter && busca ? Math.min(500, Math.max(PAGINA, busca.itens.length)) : PAGINA;
+      const r = await navegador.buscarPagina(q, 0, quantas);
       if (meu !== pedido) return;
       busca = r;
       erroBusca = "";
+      // o que saiu da busca (excluído, movido para fora) sai da seleção
+      if (selecionados.size && !todosMarcados) {
+        const ainda = new Set(r.itens.map((i) => i.id));
+        selecionados = new Set([...selecionados].filter((id) => ainda.has(id)));
+      }
     } catch (e) {
       if (meu !== pedido) return;
       busca = null;
@@ -133,6 +150,160 @@
     } finally {
       if (meu === pedido) buscando = false;
     }
+  }
+
+  // paginação: "Mostrar mais" traz a próxima página e junta à lista
+  let carregandoMais = $state(false);
+  let erroMais = $state("");
+  async function mostrarMais() {
+    if (!busca || carregandoMais) return;
+    const q = consulta.trim(), meu = pedido;
+    carregandoMais = true;
+    erroMais = "";
+    try {
+      const r = await navegador.buscarPagina(q, busca.itens.length, PAGINA);
+      // um núcleo sem paginação devolveria a primeira página de novo
+      if ((r as { inicio?: number }).inicio === undefined) throw new Error("o núcleo em uso é anterior à paginação. Reinicie o núcleo ou atualize o app.");
+      if (meu !== pedido || !busca) return;
+      const ja = new Set(busca.itens.map((i) => i.id));
+      busca = { ...r, itens: [...busca.itens, ...r.itens.filter((i) => !ja.has(i.id))] };
+    } catch (e) {
+      erroMais = `Não deu para mostrar mais: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      carregandoMais = false;
+    }
+  }
+
+  // ---- seleção e ações em lote (o navegador do Anki: 06-9)
+  let selecionando = $state(false);
+  let selecionados = $state(new Set<number>());
+  /** "Todos" marca também os que ainda não apareceram na lista */
+  let todosMarcados = $state(false);
+  let agindo = $state(false);
+  let erroAcao = $state("");
+  /** a última ação, com "Desfazer" (o desfazer do Anki) */
+  let feito = $state<{ texto: string; quando: number } | null>(null);
+  let esconderFeito: ReturnType<typeof setTimeout> | undefined;
+  /** a pergunta antes de excluir, com as contagens que o núcleo calculou */
+  let confirmarExcluir = $state<{ alvo: Alvo; notas: number; cartoes: number } | null>(null);
+  let escolhendoBaralho = $state(false);
+  let etiquetando = $state(false);
+  let etiquetaTexto = $state("");
+  let caixaExcluir = $state<HTMLDialogElement>();
+  let caixaEtiqueta = $state<HTMLDialogElement>();
+  $effect(() => { if (confirmarExcluir) caixaExcluir?.showModal(); });
+  $effect(() => { if (etiquetando) caixaEtiqueta?.showModal(); });
+
+  const plural = (n: number, um: string, varios: string) => `${numero.format(n)} ${n === 1 ? um : varios}`;
+  const alvoDe = (ids: number[]): Alvo => (busca?.por === "nota" ? { note_ids: ids } : { card_ids: ids });
+
+  function entrarSelecao() {
+    selecionando = true;
+    selecionados = new Set();
+    todosMarcados = false;
+    erroAcao = "";
+  }
+  function sairSelecao() {
+    selecionando = false;
+    selecionados = new Set();
+    todosMarcados = false;
+  }
+  function alternarItem(id: number) {
+    const s = new Set(selecionados);
+    if (s.has(id)) s.delete(id); else s.add(id);
+    selecionados = s;
+    todosMarcados = false;
+  }
+  async function marcarTodos() {
+    if (!busca) return;
+    if (todosMarcados || selecionados.size === busca.total) { selecionados = new Set(); todosMarcados = false; return; }
+    if (busca.total <= busca.itens.length) { selecionados = new Set(busca.itens.map((i) => i.id)); return; }
+    try {
+      const r = await navegador.buscarIds(consulta.trim());
+      if (!Array.isArray(r.ids)) throw new Error("o núcleo em uso é anterior a \"Todos\". Reinicie o núcleo ou atualize o app.");
+      selecionados = new Set(r.ids);
+      todosMarcados = true;
+    } catch (e) {
+      erroAcao = `Não deu para marcar todos: ${e instanceof Error ? e.message : e}`;
+    }
+  }
+
+  /** Roda uma ação nos selecionados, recarrega a busca e oferece "Desfazer". */
+  async function agir(acao: (alvo: Alvo) => Promise<string>, ids = [...selecionados]) {
+    if (agindo || !ids.length) return;
+    agindo = true;
+    erroAcao = "";
+    try {
+      const texto = await acao(alvoDe(ids));
+      avisar(texto);
+      await buscar(consulta.trim(), true);
+      contarAtalhos();
+    } catch (e) {
+      erroAcao = `Não deu certo: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      agindo = false;
+    }
+  }
+  function avisar(texto: string) {
+    clearTimeout(esconderFeito);
+    feito = { texto, quando: Date.now() };
+    esconderFeito = setTimeout(() => (feito = null), 8000);
+  }
+  async function desfazer() {
+    clearTimeout(esconderFeito);
+    feito = null;
+    try {
+      const r = await nucleo.desfazer();
+      if (!r.ok) throw new Error(r.motivo ?? "nada para desfazer");
+      await buscar(consulta.trim(), true);
+      contarAtalhos();
+    } catch (e) {
+      erroAcao = `Não deu para desfazer: ${e instanceof Error ? e.message : e}`;
+    }
+  }
+
+  const suspender = () => agir(async (a) => `${plural((await navegador.suspender(a)).cartoes, "cartão suspenso", "cartões suspensos")}.`);
+  const reativarLote = () => agir(async (a) => `${plural((await navegador.reativar(a)).cartoes, "cartão reativado", "cartões reativados")}.`);
+  function mudarBaralho(b: number | string) {
+    escolhendoBaralho = false;
+    void agir(async (a) => {
+      const r = await navegador.mudarBaralho(a, b);
+      const nome = typeof b === "string" ? b : (achar(baralhos, b)?.nome ?? "outro baralho");
+      // um baralho novo aparece na árvore
+      if (typeof b === "string") nucleo.baralhos().then((x) => (baralhos = x.baralhos)).catch(() => {});
+      return `${plural(r.cartoes, "cartão foi", "cartões foram")} para ${nome}.`;
+    });
+  }
+  const achar = (l: Baralho[], id: number): Baralho | undefined => { for (const x of l) { if (x.id === id) return x; const y = achar(x.filhos, id); if (y) return y; } };
+  function etiquetar(tirar: boolean) {
+    const lista = etiquetaTexto.split(/\s+/).filter(Boolean);
+    caixaEtiqueta?.close();
+    if (!lista.length) return;
+    void agir(async (a) => {
+      const r = await navegador.etiquetas(a, tirar ? [] : lista, tirar ? lista : []);
+      return `${tirar ? "Tirada de" : "Posta em"} ${plural(r.notas, "nota", "notas")}: ${lista.join(" ")}.`;
+    });
+  }
+  /** Excluir: primeiro a conta (as notas levam todos os cartões delas), depois a pergunta. */
+  async function pedirExclusao(alvo: Alvo = alvoDe([...selecionados])) {
+    if (agindo || !("card_ids" in alvo ? alvo.card_ids : alvo.note_ids).length) return;
+    erroAcao = "";
+    try {
+      const p = await navegador.excluirPrevia(alvo);
+      confirmarExcluir = { alvo, ...p };
+    } catch (e) {
+      erroAcao = `Não deu para excluir: ${e instanceof Error ? e.message : e}`;
+    }
+  }
+  async function excluir() {
+    const c = confirmarExcluir;
+    caixaExcluir?.close();
+    if (!c) return;
+    await agir(async () => {
+      const r = await navegador.excluir(c.alvo);
+      return `${plural(r.notas, "nota excluída", "notas excluídas")} (${plural(r.cartoes, "cartão", "cartões")}).`;
+    }, "card_ids" in c.alvo ? c.alvo.card_ids : c.alvo.note_ids);
+    if (!erroAcao) sairSelecao();
   }
 
   /** O vencimento como o Anki escreve ("2026-07-13", "Novo #396", "(2026-07-13)" se suspenso)
@@ -167,7 +338,10 @@
   }
 
   function tecla(e: KeyboardEvent) {
-    if (editar || consultando || opcoes || e.altKey || e.metaKey) return;
+    if (editar || consultando || opcoes || confirmarExcluir || escolhendoBaralho || etiquetando || e.altKey || e.metaKey) return;
+    if (selecionando && e.key === "Escape") { e.preventDefault(); sairSelecao(); return; }
+    // Ctrl+Delete exclui, como no navegador do Anki
+    if (selecionando && selecionados.size && e.key === "Delete" && e.ctrlKey) { e.preventDefault(); void pedirExclusao(); return; }
     const digitando = (e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]");
     if ((e.key === "/" && !digitando && !e.ctrlKey) || (e.key.toLowerCase() === "k" && e.ctrlKey)) {
       e.preventDefault();
@@ -185,11 +359,16 @@
     if (reativando) return;
     reativando = true;
     try {
-      // todos: os ids de todos os resultados, não só os 100 que a lista mostra
-      const alvo = ids ?? (await nucleo.buscar(consulta.trim(), busca?.total ?? 100)).itens.map((i) => i.id);
+      // todos: os ids de todos os resultados, não só os que a lista mostra (um núcleo anterior
+      // ao so_ids devolve linhas: aí valem as 500 primeiras, como antes)
+      let alvo = ids;
+      if (!alvo) {
+        const r = await navegador.buscarIds(consulta.trim());
+        alvo = Array.isArray(r.ids) ? r.ids : (await nucleo.buscar(consulta.trim(), 500)).itens.map((i) => i.id);
+      }
       await nucleo.reativar(alvo);
-      await buscar();
-      nucleo.buscar("is:suspended", 1).then((r) => (atencao = { ...atencao, "is:suspended": r.total })).catch(() => {});
+      await buscar(consulta.trim(), true);
+      contarAtalhos();
     } catch (e) {
       erroBusca = `Não deu para reativar: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -198,7 +377,7 @@
   }
 
   async function editou(mudou: boolean) {
-    if (mudou) await buscar();
+    if (mudou) await buscar(consulta.trim(), true);
   }
   // colunas extras da busca (preferência deste aparelho)
   let maisColunas = $state((() => { try { return localStorage.getItem("ritfer:busca-colunas") === "sim"; } catch { return false; } })());
@@ -210,9 +389,10 @@
     { q: "is:suspended", nome: "Suspensos" },
   ];
   let atencao = $state<Record<string, number>>({});
-  onMount(() => {
+  function contarAtalhos() {
     for (const a of ATENCAO) nucleo.buscar(a.q, 1).then((r) => (atencao = { ...atencao, [a.q]: r.total })).catch(() => {});
-  });
+  }
+  onMount(contarAtalhos);
   function abrirBusca(q: string) {
     consulta = q;
     campo?.focus();
@@ -293,18 +473,35 @@
           {#if busca.total === 0}
             Nenhum {busca.por === "nota" ? "nota" : "cartão"} com essa busca.
           {:else}
-            {numero.format(busca.total)} {busca.por === "nota" ? (busca.total === 1 ? "nota" : "notas") : (busca.total === 1 ? "cartão" : "cartões")}{#if busca.total > busca.itens.length}; aqui, os {busca.itens.length} mais novos{/if}.
-            <label class="mais-colunas"><input type="checkbox" bind:checked={maisColunas} /> Lapsos, revisões, intervalo e recuperabilidade</label>
-            {#if buscaDeTirados && busca.por === "cartao"}
-              <button class="botao reativar-todos" onclick={() => reativar()} disabled={reativando}>Reativar todos</button>
+            {plural(busca.total, busca.por === "nota" ? "nota" : "cartão", busca.por === "nota" ? "notas" : "cartões")}{#if busca.total > busca.itens.length}; aqui, {numero.format(busca.itens.length)}{/if}.
+            {#if !selecionando}
+              <label class="mais-colunas"><input type="checkbox" bind:checked={maisColunas} /> Lapsos, revisões, intervalo e recuperabilidade</label>
+              {#if buscaDeTirados && busca.por === "cartao"}
+                <button class="botao reativar-todos" onclick={() => reativar()} disabled={reativando}>Reativar todos</button>
+              {/if}
             {/if}
           {/if}
         </p>
+        {#if busca.total > 0}
+          <div class="barra-selecao" class:ativa={selecionando}>
+            {#if selecionando}
+              <button class="botao" onclick={marcarTodos}>{todosMarcados || selecionados.size === busca.total ? "Nenhum" : `Todos (${numero.format(busca.total)})`}</button>
+              <span class="quantos" aria-live="polite">{selecionados.size ? `${numero.format(selecionados.size)} ${selecionados.size === 1 ? "selecionado" : "selecionados"}` : "Toque para selecionar"}</span>
+              <button class="botao principal" onclick={sairSelecao}>OK</button>
+            {:else}
+              <button class="botao" onclick={entrarSelecao}>Selecionar</button>
+            {/if}
+          </div>
+        {/if}
+        {#if erroAcao}<p class="erro" role="alert">{erroAcao}</p>{/if}
         {#if busca.itens.length}
-          <ul>
+          <ul class:selecionando>
             {#each busca.itens as i (i.id)}
-              <li>
-                <button class="item" onkeydown={teclaResultados} onclick={() => (editar = busca?.por === "nota" ? { note_id: i.id } : { card_id: i.id })}>
+              {@const escolhido = selecionados.has(i.id)}
+              <li class:escolhido>
+                <button class="item" onkeydown={teclaResultados} aria-pressed={selecionando ? escolhido : undefined}
+                  onclick={() => (selecionando ? alternarItem(i.id) : (editar = busca?.por === "nota" ? { note_id: i.id } : { card_id: i.id }))}>
+                  {#if selecionando}<span class="circulo" aria-hidden="true">{#if escolhido}<svg width="14" height="14" viewBox="0 0 14 14"><path d="m3 7.2 2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>{/if}</span>{/if}
                   <span class="pergunta">{i.pergunta || "(vazio)"}</span>
                   <span class="resposta">{i.resposta}</span>
                   <span class="meta">
@@ -319,13 +516,22 @@
                     {/if}
                   </span>
                 </button>
-                {#if busca?.por === "cartao" && reativavel(i.estado)}
+                {#if !selecionando && busca?.por === "cartao" && reativavel(i.estado)}
                   <button class="botao reativar" onclick={() => reativar([i.id])} disabled={reativando}
                     aria-label="Reativar: {i.pergunta || "cartão"}">Reativar</button>
                 {/if}
               </li>
             {/each}
           </ul>
+          {#if busca.itens.length < busca.total}
+            <div class="mais">
+              <button class="botao" onclick={mostrarMais} disabled={carregandoMais} aria-busy={carregandoMais}>
+                {carregandoMais ? "Carregando…" : "Mostrar mais"}
+              </button>
+              <span>faltam {numero.format(busca.total - busca.itens.length)}</span>
+            </div>
+          {/if}
+          {#if erroMais}<p class="erro" role="alert">{erroMais}</p>{/if}
         {/if}
       {:else}
         <p class="contagem">Buscando…</p>
@@ -409,10 +615,115 @@
 {/if}
 
 {#if editar}
-  <EditarNota alvo={editar} onfechar={() => (editar = null)} onsalvou={editou} />
+  <EditarNota alvo={editar} onfechar={() => (editar = null)} onsalvou={editou}
+    onexcluir={(note_id) => pedirExclusao({ note_ids: [note_id] })} />
+{/if}
+
+{#if selecionando && !consultando && !opcoes}
+  <div class="acoes-lote" role="toolbar" aria-label="Ações nos selecionados">
+    <button class="botao" onclick={() => (escolhendoBaralho = true)} disabled={!selecionados.size || agindo}>Baralho</button>
+    <button class="botao" onclick={() => { etiquetaTexto = ""; etiquetando = true; }} disabled={!selecionados.size || agindo}>Etiqueta</button>
+    <button class="botao" onclick={suspender} disabled={!selecionados.size || agindo}>Suspender</button>
+    <button class="botao" onclick={reativarLote} disabled={!selecionados.size || agindo}>Reativar</button>
+    <button class="botao perigo" onclick={() => pedirExclusao()} disabled={!selecionados.size || agindo}>Excluir</button>
+  </div>
+{/if}
+
+{#if feito}
+  <div class="feito" class:sobre-acoes={selecionando} role="status">
+    <span>{feito.texto}</span>
+    <button class="botao" onclick={desfazer}>Desfazer</button>
+  </div>
+{/if}
+
+{#if confirmarExcluir}
+  <dialog bind:this={caixaExcluir} class="pergunta-caixa" aria-labelledby="t-excluir" onclose={() => (confirmarExcluir = null)}>
+    <h2 id="t-excluir">Excluir {plural(confirmarExcluir.notas, "nota", "notas")}?</h2>
+    <p>{confirmarExcluir.cartoes === confirmarExcluir.notas && confirmarExcluir.notas === 1 ? "O cartão sai" : `Saem ${plural(confirmarExcluir.cartoes, "cartão", "cartões")}`}, com o histórico de revisões. Dá para desfazer logo depois.</p>
+    <div class="botoes">
+      <button class="botao" onclick={() => caixaExcluir?.close()}>Cancelar</button>
+      <button class="botao perigo-cheio" onclick={excluir}>Excluir</button>
+    </div>
+  </dialog>
+{/if}
+
+{#if etiquetando}
+  <dialog bind:this={caixaEtiqueta} class="pergunta-caixa" aria-labelledby="t-etiqueta" onclose={() => (etiquetando = false)}>
+    <form onsubmit={(e) => { e.preventDefault(); etiquetar(false); }}>
+      <h2 id="t-etiqueta">Etiqueta em {plural(selecionados.size, busca?.por === "nota" ? "nota" : "cartão", busca?.por === "nota" ? "notas" : "cartões")}</h2>
+      <label for="etiqueta-lote" class="so-leitor">Etiquetas, separadas por espaço</label>
+      <input id="etiqueta-lote" bind:value={etiquetaTexto} placeholder="Ex.: verbos revisar" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <div class="botoes">
+        <button type="button" class="botao" onclick={() => caixaEtiqueta?.close()}>Cancelar</button>
+        <button type="button" class="botao" onclick={() => etiquetar(true)} disabled={!etiquetaTexto.trim()}>Tirar</button>
+        <button type="submit" class="botao principal" disabled={!etiquetaTexto.trim()}>Pôr</button>
+      </div>
+    </form>
+  </dialog>
+{/if}
+
+{#if escolhendoBaralho}
+  <EscolherBaralho titulo="Mudar {plural(selecionados.size, busca?.por === 'nota' ? 'nota' : 'cartão', busca?.por === 'nota' ? 'notas' : 'cartões')} para"
+    onescolher={mudarBaralho} onfechar={() => (escolhendoBaralho = false)} />
 {/if}
 
 <style>
+  /* ---- seleção, ações em lote e paginação (06-9) */
+  .barra-selecao { display: flex; align-items: center; gap: var(--e2); margin: 0 0 var(--e2); }
+  .barra-selecao:not(.ativa) { justify-content: flex-end; margin-top: calc(var(--e2) * -1); }
+  .barra-selecao.ativa { position: sticky; top: 60px; z-index: 3; background: var(--papel); padding: var(--e2) 0; }
+  .barra-selecao .quantos { flex: 1; text-align: center; color: var(--grafite); font-size: var(--t-1); }
+  .barra-selecao .botao { min-height: 40px; padding: 6px 14px; }
+  @media (pointer: coarse) { .barra-selecao .botao { min-height: 44px; } }
+  .resultados ul.selecionando .item { padding-left: calc(var(--e3) + 34px); position: relative; }
+  .circulo {
+    position: absolute; left: var(--e3); top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1.5px var(--linha-forte); color: var(--marca-tinta);
+  }
+  li.escolhido .circulo { background: var(--marca); box-shadow: none; }
+  li.escolhido .item { background: color-mix(in srgb, var(--marca) 10%, transparent); }
+  .mais { display: flex; align-items: center; gap: var(--e3); margin: var(--e3) 0 var(--e5); color: var(--grafite); font-size: var(--t-1); }
+  .resultados:has(ul.selecionando) { padding-bottom: 88px; }
+  .acoes-lote {
+    position: fixed; left: 50%; width: max-content; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 7;
+    display: flex; gap: 4px; padding: 6px; max-width: calc(100vw - 16px);
+    background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: 16px; box-shadow: var(--sombra-palco);
+  }
+  .acoes-lote .botao { min-height: 44px; padding: 8px 14px; font-size: var(--t-1); flex: 1 1 auto; white-space: nowrap; }
+  .perigo { color: var(--nota-1-texto); }
+  .perigo-cheio { background: var(--nota-1); color: #fff; }
+  .perigo-cheio:hover:not(:disabled) { background: color-mix(in srgb, var(--nota-1) 88%, #000); }
+  .feito {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 8;
+    display: flex; align-items: center; gap: var(--e3); padding: 6px 6px 6px 16px; width: max-content; max-width: min(92vw, 34rem);
+    background: var(--tinta); color: var(--papel); border-radius: 14px; box-shadow: var(--sombra-palco); font-size: var(--t-1);
+  }
+  .feito.sobre-acoes { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .feito .botao { min-height: 40px; background: var(--marca); color: var(--marca-tinta); font-weight: 700; flex: none; }
+  @media (pointer: coarse) { .feito .botao { min-height: 44px; } }
+  .pergunta-caixa {
+    width: min(420px, calc(100vw - 24px)); padding: var(--e5); border: 0; border-radius: var(--r-palco);
+    background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
+  }
+  .pergunta-caixa::backdrop { background: rgb(12 11 30 / 0.5); backdrop-filter: blur(3px); }
+  .pergunta-caixa h2 { margin: 0 0 var(--e2); font-size: var(--t1); }
+  .pergunta-caixa p { margin: 0; color: var(--grafite); }
+  .pergunta-caixa form { display: grid; gap: var(--e3); }
+  .pergunta-caixa input {
+    min-height: 44px; font: inherit; font-size: max(1rem, var(--t0)); color: var(--tinta); background: var(--papel);
+    border: 1px solid var(--linha-forte); border-radius: var(--r-controle); padding: 8px 12px; width: 100%;
+  }
+  .botoes { display: flex; justify-content: flex-end; gap: var(--e2); margin-top: var(--e4); }
+  .botoes .botao { min-height: 44px; padding: 8px 18px; }
+  @media (max-width: 44.9375em) {
+    .barra-selecao.ativa { top: 56px; }
+    .acoes-lote { bottom: calc(80px + env(safe-area-inset-bottom)); left: 8px; right: 8px; transform: none; max-width: none; width: auto; }
+    .acoes-lote .botao { padding: 8px 6px; flex: 1 1 0; min-width: 0; }
+    .feito { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .feito.sobre-acoes { bottom: calc(146px + env(safe-area-inset-bottom)); }
+    .botoes .botao { flex: 1; }
+  }
 
   .mais-colunas { display: inline-flex; gap: 6px; align-items: center; margin-left: var(--e3); color: var(--grafite); font-size: var(--t-1); }
   .mais-colunas input { accent-color: var(--marca); }

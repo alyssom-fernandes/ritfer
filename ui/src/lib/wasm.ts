@@ -22,6 +22,9 @@
 //   boas-vindas poderiam criar uma coleção vazia por cima) e nunca grava por cima do que há.
 //   Com a coleção sem abrir, o núcleo continua atendendo: a tela de falha lista os backups e
 //   restaura um; só depois de uma restauração que dá certo o app volta a gravar.
+//
+// Os backups não ficam em /dados (que vai inteiro para a memória a cada abertura): ver o bloco
+// "backups fora da memória", mais abaixo.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const RitferNucleo: (opcoes: object) => Promise<any>;
@@ -35,7 +38,9 @@ const LEITURA_ANKI = /^(get|graphs|cardStats|i18n|compute|simulate|evaluate)/;
 const SO_LEITURA = new Set([
   "estado", "baralhos", "fila", "historico", "resumo", "config_ler", "saude",
   "backups", "historico_sync", "estado_sync", "estado_midia", "notas_estudo", "marcas_ler", "fila_escuta", "relatorios",
-  "buscar", "comparar", "nota_ler", "calibracao", "tts_tipos", "tts_candidatos",
+  "buscar", "comparar", "nota_ler", "calibracao", "tts_tipos", "tts_candidatos", "guardadas",
+  // partes de importação vão para /tmp, fora do IndexedDB; metadados e opções só leem
+  "importar_parte", "importar_descartar", "csv_metadados", "novo_cartao_opcoes",
 ]);
 
 let M: any = null;
@@ -162,6 +167,9 @@ function baseDoNucleo(): string {
 export function iniciarWasm(): Promise<void> {
   pronto ??= (async () => {
     let erroLeitura: unknown = null;
+    // os backups das versões antigas saem do IDBFS antes de ele ir para a memória
+    const migrados = await migrarBackupsAntigos().catch(() => 0);
+    if (migrados) console.info(`ritfer: ${migrados} backup(s) mudaram para o banco próprio`);
     const base = baseDoNucleo();
     const script = new URL(`${base}.js`, location.href).href;
     await carregarScript(script);
@@ -211,6 +219,8 @@ export function iniciarWasm(): Promise<void> {
       }
     }
     if (limparTemporarios() > 0) void persistir();
+    // um backup antigo que não mudou antes (cota) tenta de novo agora
+    if (haParaRecolher()) void recolherBackups();
     navigator.storage?.persist?.();
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") void persistir();
@@ -263,8 +273,17 @@ function enviar(json: string): Promise<string> {
 
 export async function pedirWasm(json: string): Promise<string> {
   await iniciarWasm();
-  const texto = await enviar(json);
-  const p = JSON.parse(json) as { m: string; metodo?: string };
+  const p = JSON.parse(json) as { m: string; metodo?: string; nome?: unknown };
+  // os backups ficam no banco próprio (bloco "backups fora da memória"): a lista e o apagar não
+  // passam pelo núcleo; para restaurar, o backup volta antes para /backups, onde o núcleo lê
+  try {
+    if (p.m === "backups") return JSON.stringify(await infoBackups());
+    if (p.m === "backup_apagar") return JSON.stringify(await apagarBackupWasm(String(p.nome ?? "")));
+    if (p.m === "backup_restaurar") await prepararRestauracao(String(p.nome ?? ""));
+  } catch (e) {
+    return JSON.stringify({ erro: e instanceof Error ? e.message : String(e) });
+  }
+  let texto = await enviar(json);
   // das telas do Anki, só as consultas não gravam; o resto (opções do baralho, preferências
   // dos gráficos e o que vier) grava, e o que não for conhecido grava por garantia
   let leitura = SO_LEITURA.has(p.m) || (p.m === "tela_anki" && LEITURA_ANKI.test(p.metodo ?? ""));
@@ -283,6 +302,23 @@ export async function pedirWasm(json: string): Promise<string> {
     escritas++;
     avisarGravacao();
     void persistir();
+  }
+  // um backup novo (manual, antes da completa, de restaurar ou de importar) sai da memória já
+  if (haParaRecolher()) {
+    // o banco dos backups não abrir não desfaz o que o núcleo já fez: o backup fica na memória
+    const falhas = await recolherBackups().catch((erro) => [{ nome: "*", erro }]);
+    await podarBackups(p.m === "backup_restaurar" ? [String(p.nome)] : []).catch((e) => console.warn("ritfer: a poda dos backups falhou", e));
+    if (p.m === "backup_criar") {
+      const r = JSON.parse(texto) as { nome?: string };
+      const f = falhas.find((x) => x.nome === r.nome || x.nome === "*");
+      if (f) {
+        texto = JSON.stringify({
+          erro: ehCota(f.erro)
+            ? "O backup foi feito, mas não coube no espaço do aparelho. Ele fica disponível até fechar o app; baixe-o ou libere espaço."
+            : `O backup foi feito, mas não foi guardado no aparelho (${textoDoErro(f.erro)}). Ele fica disponível até fechar o app.`,
+        });
+      }
+    }
   }
   return texto;
 }
@@ -372,12 +408,6 @@ export async function importarArquivo(arquivo: File): Promise<string> {
     try { M.FS.unlink(temp); } catch { /* o núcleo já apagou */ }
     await persistir();
   }
-}
-
-/** Os bytes de um backup da pasta de dados do PWA (o núcleo grava em /dados/app/backups). */
-export function lerBackupWasm(nome: string): Uint8Array {
-  if (!M || !/^[\w.-]+\.colpkg$/.test(nome)) throw new Error("backup inválido");
-  return M.FS.readFile(`/dados/app/backups/${nome}`);
 }
 
 /** Lê e apaga um arquivo que o núcleo deixou em /tmp (as exportações para o Anki), para
@@ -516,12 +546,12 @@ function crc32(b: Uint8Array): number {
 
 /** Um .zip sem compressão (o SQLite e a mídia já são densos), que abre no iPhone, no Windows e
  *  em qualquer lugar. Sem zip64: até 65.535 arquivos e 4 GB, muito acima de uma coleção. */
-function montarZip(arquivos: ArquivoBruto[]): Blob {
+function partesDoZip(arquivos: ArquivoBruto[]): Uint8Array[] {
   const cod = new TextEncoder();
   const d = new Date();
   const hora = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
   const dia = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
-  const partes: BlobPart[] = [];
+  const partes: Uint8Array[] = [];
   const central: Uint8Array[] = [];
   let pos = 0;
   for (const a of arquivos) {
@@ -538,7 +568,7 @@ function montarZip(arquivos: ArquivoBruto[]): Blob {
     local.setUint32(18, a.dados.length, true);
     local.setUint32(22, a.dados.length, true);
     local.setUint16(26, nome.length, true);
-    partes.push(local.buffer, nome as BlobPart, a.dados as BlobPart);
+    partes.push(new Uint8Array(local.buffer), nome, a.dados);
     const c = new DataView(new ArrayBuffer(46));
     c.setUint32(0, 0x02014b50, true);
     c.setUint16(4, 20, true);
@@ -564,10 +594,30 @@ function montarZip(arquivos: ArquivoBruto[]): Blob {
   fim.setUint16(10, central.length, true);
   fim.setUint32(12, tamCentral, true);
   fim.setUint32(16, pos, true);
-  return new Blob([...partes, ...(central as BlobPart[]), fim.buffer], { type: "application/zip" });
+  return [...partes, ...central, new Uint8Array(fim.buffer)];
+}
+function montarZip(arquivos: ArquivoBruto[]): Blob {
+  return new Blob(partesDoZip(arquivos) as BlobPart[], { type: "application/zip" });
 }
 
-/** Todos os arquivos deste aparelho (coleção, WAL, mídia, backups, ajustes) num .zip, para a tela
+/** A coleção guardada de lado (`nucleo.guardadas()`) num .zip, montado na hora e sem esperar
+ *  nada: o iPhone só abre a folha de compartilhar dentro do toque. */
+export function zipDaGuardadaWasm(arquivos: string[]): Uint8Array {
+  if (!M) throw new Error("o núcleo não carregou");
+  const lista: ArquivoBruto[] = [];
+  for (const nome of arquivos) {
+    if (!/^collection\.anki2(-wal|-shm|-journal)?\.nao-abriu-[\d-]+$/.test(nome)) throw new Error("arquivo inválido");
+    lista.push({ caminho: nome, dados: M.FS.readFile(`/dados/colecao/${nome}`) });
+  }
+  const partes = partesDoZip(lista);
+  const tudo = new Uint8Array(partes.reduce((s, p) => s + p.length, 0));
+  let pos = 0;
+  for (const p of partes) { tudo.set(p, pos); pos += p.length; }
+  return tudo;
+}
+
+/** Todos os arquivos deste aparelho no IDBFS (coleção, WAL, mídia, ajustes; os backups ficam no
+ *  banco próprio e não entram) num .zip, para a tela
  *  de falha: lê direto do IndexedDB, mesmo quando a leitura do app falhou; se nem isso der, usa o
  *  que estiver na memória da página. */
 export async function prepararDadosBrutos(): Promise<File> {
@@ -609,6 +659,7 @@ export async function registrarServiceWorker(): Promise<void> {
   const sw = navigator.serviceWorker;
   if (!sw) return;
   try { registro = await sw.register("/sw.js"); } catch { return; }
+  if (!registro) return;
   const reg = registro;
   // uma versão instalada enquanto outra controla a página é uma atualização (na primeira
   // instalação não há controlador, e nada a avisar)
@@ -656,4 +707,287 @@ export function recarregarParaAtualizar(): boolean {
   if (registro?.waiting) void aplicarVersaoNova();
   else void persistir().finally(() => location.reload());
   return true;
+}
+
+// ---------------------------------------------------------------- backups fora da memória (01-C4)
+//
+// Tudo o que fica em /dados (o IDBFS) vai inteiro para a memória da página a cada abertura. Por
+// isso os backups com mídia não ficam lá: o núcleo grava em /backups (só na memória, fora do
+// IDBFS), e daqui cada backup vai, logo depois do pedido que o criou, para um banco próprio do
+// IndexedDB ("ritfer-backups"), como Blob. Esse banco só é lido ao baixar, restaurar ou apagar um
+// backup; a lista vem de um store separado, só com nome, data e tamanho.
+//
+// Os backups das versões antigas (em /dados/app/backups, dentro do IDBFS) mudam para o banco
+// próprio antes de o núcleo carregar, um por vez: grava no banco novo, e só depois de gravado
+// apaga do antigo. Se algum não couber (cota), ele continua onde estava, aparece na lista e
+// muda numa próxima vez: nenhum se perde.
+
+const PASTA_BACKUPS = "/backups";
+const PASTA_ANTIGA = "/dados/app/backups";
+const BANCO_BACKUPS = "ritfer-backups";
+/** No PWA, os 5 mais novos e no máximo 256 MB somados (o mais novo fica sempre). */
+const LIMITE_BACKUPS = 5;
+const TETO_BACKUPS = 256 * 1024 * 1024;
+const nomeDeBackupValido = (nome: string) => /^[\w.-]+\.colpkg$/.test(nome) && !nome.includes("..");
+
+interface MetaBackup { nome: string; quando_ms: number; bytes: number }
+
+function pedidoIdb<T>(q: IDBRequest<T>): Promise<T> {
+  return new Promise((ok, erro) => { q.onsuccess = () => ok(q.result); q.onerror = () => erro(q.error); });
+}
+function fimDaTransacao(t: IDBTransaction): Promise<void> {
+  return new Promise((ok, erro) => {
+    t.oncomplete = () => ok();
+    t.onerror = () => erro(t.error ?? new Error("a transação do IndexedDB falhou"));
+    t.onabort = () => erro(t.error ?? new Error("a transação do IndexedDB foi abortada"));
+  });
+}
+
+/** Uma conexão por operação: o Safari às vezes derruba a conexão quando o app volta do segundo
+ *  plano, e uma conexão guardada ficaria morta. */
+function abrirBancoBackups(): Promise<IDBDatabase> {
+  return new Promise((ok, erro) => {
+    const q = indexedDB.open(BANCO_BACKUPS, 1);
+    q.onupgradeneeded = () => {
+      const db = q.result;
+      if (!db.objectStoreNames.contains("lista")) db.createObjectStore("lista", { keyPath: "nome" });
+      if (!db.objectStoreNames.contains("arquivos")) db.createObjectStore("arquivos");
+    };
+    q.onsuccess = () => ok(q.result);
+    q.onerror = () => erro(q.error ?? new Error("o banco dos backups não abriu"));
+  });
+}
+async function comBanco<T>(f: (db: IDBDatabase) => Promise<T>): Promise<T> {
+  const db = await abrirBancoBackups();
+  try { return await f(db); } finally { db.close(); }
+}
+
+/** As operações no banco dos backups, uma por vez (recolher, podar, apagar, migrar). */
+let filaBackups: Promise<unknown> = Promise.resolve();
+function naFila<T>(f: () => Promise<T>): Promise<T> {
+  const r = filaBackups.then(f, f);
+  filaBackups = r.catch(() => {});
+  return r;
+}
+
+const listaGuardada = () =>
+  comBanco((db) => pedidoIdb(db.transaction("lista").objectStore("lista").getAll() as IDBRequest<MetaBackup[]>));
+
+/** Grava um backup no banco próprio (a lista e o arquivo na mesma transação). */
+function guardarNoBanco(meta: MetaBackup, dados: Uint8Array): Promise<void> {
+  return comBanco(async (db) => {
+    const t = db.transaction(["lista", "arquivos"], "readwrite");
+    t.objectStore("arquivos").put(new Blob([dados as BlobPart]), meta.nome);
+    t.objectStore("lista").put(meta);
+    await fimDaTransacao(t);
+  });
+}
+
+function apagarDoBanco(nome: string): Promise<void> {
+  return comBanco(async (db) => {
+    const t = db.transaction(["lista", "arquivos"], "readwrite");
+    t.objectStore("arquivos").delete(nome);
+    t.objectStore("lista").delete(nome);
+    await fimDaTransacao(t);
+  });
+}
+
+/** Os arquivos .colpkg de uma pasta do sistema de arquivos da página (os que ainda não foram
+ *  para o banco). */
+function backupsNaPasta(pasta: string): MetaBackup[] {
+  if (!M) return [];
+  let nomes: string[];
+  try { nomes = M.FS.readdir(pasta); } catch { return []; }
+  const lista: MetaBackup[] = [];
+  for (const nome of nomes) {
+    if (!nomeDeBackupValido(nome)) continue;
+    try {
+      const st = M.FS.stat(`${pasta}/${nome}`);
+      if (!M.FS.isDir(st.mode)) lista.push({ nome, quando_ms: Number(st.mtime), bytes: st.size });
+    } catch { /* sumiu no meio */ }
+  }
+  return lista;
+}
+
+/** Os bytes de um arquivo da memória sem mais uma cópia (o Blob já copia): um backup com mídia
+ *  pode ter centenas de MB, e no iPhone cada cópia conta. */
+function bytesDaMemoria(caminho: string): Uint8Array {
+  try {
+    const no = M.FS.lookupPath(caminho).node;
+    if (no.contents instanceof Uint8Array) return no.contents.subarray(0, no.usedBytes);
+  } catch { /* lê do jeito comum */ }
+  return M.FS.readFile(caminho);
+}
+
+/** Chave de ordem pelo nome, como no núcleo (dados.rs): o carimbo e o contador do mesmo segundo. */
+function ordemDoNome(nome: string): [string, number] {
+  const p = nome.split("-");
+  return [p.slice(1, 3).join("-"), Number(p[3]) || 1];
+}
+function doMaisNovo(a: MetaBackup, b: MetaBackup): number {
+  if (a.quando_ms !== b.quando_ms) return b.quando_ms - a.quando_ms;
+  const [ca, na] = ordemDoNome(a.nome), [cb, nb] = ordemDoNome(b.nome);
+  return ca !== cb ? (cb > ca ? 1 : -1) : nb - na;
+}
+
+/** Os que não couberam no banco nesta sessão: não tentam de novo a cada pedido (cada tentativa
+ *  copia o arquivo inteiro); ficam na memória, na lista, e tentam de novo na próxima abertura. */
+const naoCouberam = new Set<string>();
+const haParaRecolher = () =>
+  [PASTA_BACKUPS, PASTA_ANTIGA].some((pasta) => backupsNaPasta(pasta).some((b) => !naoCouberam.has(`${pasta}/${b.nome}`)));
+
+/** Leva para o banco os backups que o núcleo acabou de gravar em /backups (e os antigos que
+ *  ainda estiverem em /dados/app/backups) e os tira da memória. Devolve os que não deu para
+ *  guardar, com o erro: esses ficam onde estão e aparecem na lista. */
+function recolherBackups(): Promise<{ nome: string; erro: unknown }[]> {
+  return naFila(async () => {
+    const falhas: { nome: string; erro: unknown }[] = [];
+    let tirouDoIdbfs = false;
+    let guardados: Map<string, MetaBackup>;
+    try {
+      guardados = new Map((await listaGuardada()).map((b) => [b.nome, b]));
+    } catch (erro) {
+      // o banco não abriu: nada sai da memória agora
+      const todos = [PASTA_BACKUPS, PASTA_ANTIGA].flatMap((pasta) => backupsNaPasta(pasta).map((b) => ({ pasta, b })));
+      for (const { pasta, b } of todos) naoCouberam.add(`${pasta}/${b.nome}`);
+      return todos.map(({ b }) => ({ nome: b.nome, erro }));
+    }
+    for (const pasta of [PASTA_BACKUPS, PASTA_ANTIGA]) {
+      for (const b of backupsNaPasta(pasta)) {
+        const caminho = `${pasta}/${b.nome}`;
+        if (naoCouberam.has(caminho)) continue;
+        try {
+          const ja = guardados.get(b.nome);
+          // o arquivo posto em /backups para uma restauração já está no banco: só sai da memória
+          if (!ja || ja.bytes !== b.bytes) {
+            await guardarNoBanco(b, bytesDaMemoria(caminho));
+            guardados.set(b.nome, b);
+          }
+          M.FS.unlink(caminho);
+          if (pasta === PASTA_ANTIGA) tirouDoIdbfs = true;
+        } catch (erro) {
+          console.warn("ritfer: o backup não foi para o banco próprio", b.nome, erro);
+          naoCouberam.add(caminho);
+          falhas.push({ nome: b.nome, erro });
+        }
+      }
+    }
+    if (tirouDoIdbfs) void persistir();
+    return falhas;
+  });
+}
+
+/** Apaga os backups do banco além do limite, do mais antigo para o mais novo. O mais novo e os
+ *  protegidos (a origem de uma restauração) ficam sempre. */
+function podarBackups(protegidos: string[] = []): Promise<void> {
+  return naFila(async () => {
+    const lista = (await listaGuardada()).sort(doMaisNovo);
+    let guardados = 0, soma = 0;
+    for (const [i, b] of lista.entries()) {
+      const cabe = guardados < LIMITE_BACKUPS && soma + b.bytes <= TETO_BACKUPS;
+      if (i === 0 || protegidos.includes(b.nome) || cabe) { guardados++; soma += b.bytes; }
+      else await apagarDoBanco(b.nome).catch((e) => console.warn("ritfer: a poda de um backup falhou", b.nome, e));
+    }
+  });
+}
+
+/** A lista que a interface vê (`nucleo.backupsTudo()`): os do banco e os que ainda estão na memória. */
+async function infoBackups(): Promise<{ itens: MetaBackup[]; total_bytes: number; limite: number; teto_bytes: number }> {
+  // sem o banco, ao menos os que estão na memória aparecem (e podem ser baixados e restaurados)
+  const doBanco = await naFila(listaGuardada).catch((e) => { console.warn("ritfer: o banco dos backups não abriu", e); return [] as MetaBackup[]; });
+  const porNome = new Map(doBanco.map((b) => [b.nome, b]));
+  for (const pasta of [PASTA_ANTIGA, PASTA_BACKUPS]) for (const b of backupsNaPasta(pasta)) if (!porNome.has(b.nome)) porNome.set(b.nome, b);
+  const itens = [...porNome.values()].sort(doMaisNovo);
+  return { itens, total_bytes: itens.reduce((s, b) => s + b.bytes, 0), limite: LIMITE_BACKUPS, teto_bytes: TETO_BACKUPS };
+}
+
+/** Os bytes de um backup: da memória, se ainda estiver lá, ou do banco próprio. */
+export async function lerBackupWasm(nome: string): Promise<Uint8Array> {
+  if (!M || !nomeDeBackupValido(nome)) throw new Error("backup inválido");
+  for (const pasta of [PASTA_BACKUPS, PASTA_ANTIGA]) {
+    if (M.FS.analyzePath(`${pasta}/${nome}`).exists) return M.FS.readFile(`${pasta}/${nome}`);
+  }
+  const blob = await naFila(() => comBanco((db) => pedidoIdb(db.transaction("arquivos").objectStore("arquivos").get(nome) as IDBRequest<Blob | undefined>)));
+  if (!blob) throw new Error("Este backup não está mais no aparelho.");
+  return new Uint8Array(await blob.arrayBuffer());
+}
+
+/** Apaga um backup do banco e da memória. */
+async function apagarBackupWasm(nome: string): Promise<{ ok: boolean; apagado: string }> {
+  if (!nomeDeBackupValido(nome)) throw new Error("nome de backup inválido");
+  let doIdbfs = false;
+  for (const pasta of [PASTA_BACKUPS, PASTA_ANTIGA]) {
+    const c = `${pasta}/${nome}`;
+    if (M.FS.analyzePath(c).exists) { M.FS.unlink(c); doIdbfs ||= pasta === PASTA_ANTIGA; }
+  }
+  await naFila(() => apagarDoBanco(nome));
+  if (doIdbfs) void persistir();
+  return { ok: true, apagado: nome };
+}
+
+/** Restaurar: o núcleo lê o backup de /backups, então ele volta para lá (só durante a
+ *  restauração; depois, `recolherBackups` o tira da memória de novo). */
+async function prepararRestauracao(nome: string): Promise<void> {
+  if (!nomeDeBackupValido(nome)) return; // o núcleo responde com o erro
+  const destino = `${PASTA_BACKUPS}/${nome}`;
+  if (M.FS.analyzePath(destino).exists) return;
+  const dados = await lerBackupWasm(nome);
+  if (!M.FS.analyzePath(PASTA_BACKUPS).exists) M.FS.mkdir(PASTA_BACKUPS);
+  M.FS.writeFile(destino, dados);
+}
+
+/** Antes de o núcleo carregar: os backups das versões antigas saem do IDBFS ("/dados") para o
+ *  banco próprio, sem passar pela memória do núcleo. Um por vez; cada um só sai do lugar antigo
+ *  depois de gravado no novo. Devolve quantos mudaram. */
+async function migrarBackupsAntigos(): Promise<number> {
+  // depois de uma migração completa, as aberturas seguintes não abrem o IndexedDB "/dados" à toa
+  // (se um backup voltar a aparecer lá, recolherBackups o leva depois da leitura)
+  const MARCA = "ritfer:backups-fora-do-idbfs";
+  const marcar = () => { try { localStorage.setItem(MARCA, "1"); } catch { /* sem localStorage: migra de novo */ } };
+  try { if (localStorage.getItem(MARCA) === "1") return 0; } catch { /* segue */ }
+  const prefixo = `${PASTA_ANTIGA}/`;
+  let db: IDBDatabase;
+  try {
+    db = await new Promise<IDBDatabase>((ok, erro) => {
+      const q = indexedDB.open("/dados");
+      // não havia banco: nada a migrar (e não fica um banco vazio criado por esta leitura)
+      q.onupgradeneeded = () => q.transaction?.abort();
+      q.onsuccess = () => ok(q.result);
+      q.onerror = () => erro(q.error);
+    });
+  } catch (e) {
+    // sem o banco "/dados" (primeiro uso), não há o que migrar
+    if (e instanceof DOMException && e.name === "AbortError") marcar();
+    return 0;
+  }
+  let movidos = 0;
+  let ficaram = 0;
+  try {
+    if (!db.objectStoreNames.contains("FILE_DATA")) { marcar(); return 0; }
+    const faixa = IDBKeyRange.bound(prefixo, `${prefixo}\uffff`);
+    const chaves = await pedidoIdb(db.transaction("FILE_DATA").objectStore("FILE_DATA").getAllKeys(faixa));
+    for (const chave of chaves) {
+      const nome = String(chave).slice(prefixo.length);
+      if (!nomeDeBackupValido(nome)) continue;
+      try {
+        const v = await pedidoIdb(db.transaction("FILE_DATA").objectStore("FILE_DATA").get(chave)) as
+          { timestamp?: Date | number; contents?: ArrayLike<number> } | undefined;
+        if (!v?.contents) continue;
+        const dados = v.contents instanceof Uint8Array ? v.contents : new Uint8Array(v.contents);
+        await naFila(() => guardarNoBanco({ nome, quando_ms: Number(v.timestamp ?? Date.now()), bytes: dados.length }, dados));
+        const t = db.transaction("FILE_DATA", "readwrite");
+        t.objectStore("FILE_DATA").delete(chave);
+        await fimDaTransacao(t);
+        movidos++;
+      } catch (e) {
+        // fica no lugar antigo: o IDBFS o carrega, e recolherBackups tenta de novo
+        console.warn("ritfer: um backup antigo não mudou de lugar agora", nome, e);
+        ficaram++;
+      }
+    }
+    if (!ficaram) marcar();
+  } finally {
+    db.close();
+  }
+  return movidos;
 }

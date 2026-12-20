@@ -10,6 +10,7 @@
   import Ler from "./Ler.svelte";
   import { parar } from "../lib/pratica/audio";
   import { aplicarVersaoNova, recarregarParaAtualizar } from "../lib/wasm";
+  import type { TextoDeFora } from "../lib/idioma/textoDeFora";
   // a prática e a trilha vêm sob demanda: o pacote da abertura do app fica menor. Se o pedaço não
   // vier (o app ficou aberto durante uma publicação e o nome antigo saiu do ar), o app recarrega
   // na versão nova; se já recarregou há pouco, a aba mostra o erro com "Tentar de novo".
@@ -26,9 +27,13 @@
     { id: "ler", rotulo: "Ler" }, { id: "praticar", rotulo: "Praticar" }, { id: "trilha", rotulo: "Trilha" },
   ];
   const CHAVE = "ritfer-ingles-aba";
-  let { abaInicial = null, exercicio = null }: { abaInicial?: Aba | null; exercicio?: string | null } = $props();
+  let { abaInicial = null, exercicio = null, deFora = null, onrecebido }: {
+    abaInicial?: Aba | null; exercicio?: string | null;
+    /** um texto que chegou de fora (#ler=): abre direto no leitor */
+    deFora?: TextoDeFora | null; onrecebido?: () => void;
+  } = $props();
   const guardada = (() => { try { return localStorage.getItem(CHAVE) as Aba | null; } catch { return null; } })();
-  let aba = $state<Aba>(untrack(() => (exercicio ? "praticar" : abaInicial)) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
+  let aba = $state<Aba>(untrack(() => (deFora ? "ler" : exercicio ? "praticar" : abaInicial)) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
   /** pedido de abrir um exercício (da trilha ou de outra tela) */
   // um exercício pedido de fora (a sessão do dia, no Hoje) abre direto na aba Praticar
   const pedidoFora = untrack(() => exercicio);
@@ -75,7 +80,7 @@
   </header>
   <div id="painel-ingles" role="tabpanel" aria-labelledby="aba-ingles-{aba}">
     {#if aba === "ler"}
-      <Ler abrirTexto={textoDoLer} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
+      <Ler abrirTexto={textoDoLer} {deFora} {onrecebido} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
     {:else if aba === "praticar"}
       {#key pedido?.n}
         {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} onler={() => { pedido = null; escolher("ler"); }} />{:catch}{@render semAba()}{/await}

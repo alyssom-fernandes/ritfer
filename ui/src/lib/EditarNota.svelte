@@ -1,17 +1,20 @@
 <!--
   Editar a nota de um cartão: os campos em texto (o HTML do Anki, sem editor rico)
   e as etiquetas. Abre no estudo (tecla E) e nos resultados da busca (Baralhos).
-  Salvar passa pelo `update_notes` do Anki e entra no desfazer dele.
+  Salvar passa pelo `update_notes` do Anki e entra no desfazer dele. Com `onexcluir` (Baralhos),
+  aparece "Excluir": quem abriu pergunta antes e exclui.
   Teclas: Ctrl+Enter salva; Esc fecha sem salvar.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
   import { nucleo, type Nota } from "./nucleo";
 
-  let { alvo, onfechar, onsalvou }: {
+  let { alvo, onfechar, onsalvou, onexcluir }: {
     alvo: { card_id?: number; note_id?: number };
     onfechar: () => void;
     onsalvou: (mudou: boolean) => void;
+    /** excluir a nota inteira (todos os cartões dela) */
+    onexcluir?: (note_id: number) => void;
   } = $props();
 
   let caixa: HTMLDialogElement;
@@ -112,6 +115,9 @@
     {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
 
     <footer>
+      {#if onexcluir && nota}
+        <button type="button" class="botao excluir" onclick={() => { const id = nota!.note_id; caixa.close(); onexcluir(id); }}>Excluir</button>
+      {/if}
       <button type="button" class="botao" onclick={() => caixa.close()}>Cancelar <kbd>Esc</kbd></button>
       <button type="submit" class="botao principal" disabled={!nota || salvando}>
         {salvando ? "Salvando…" : "Salvar"} <kbd>Ctrl Enter</kbd>
@@ -162,8 +168,10 @@
   footer { display: flex; justify-content: flex-end; gap: var(--e2); flex-wrap: wrap; }
   /* os botões comuns das páginas (.botao e .botao.principal, em tokens.css), como no resto do app (07-15) */
   footer .botao { min-height: 44px; }
+  .excluir { margin-right: auto; color: var(--nota-1-texto); }
   @media (max-width: 35em) {
     form { padding: var(--e4); }
     footer .botao { flex: 1; }
+    footer kbd { display: none; }
   }
 </style>

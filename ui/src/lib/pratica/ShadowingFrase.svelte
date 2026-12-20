@@ -11,6 +11,7 @@
   import { gravar, temGravador, tocarGravacao, type Gravacao as Rec } from "../voz";
   import { gravacoes, guardarGravacao, registrar, type Gravacao } from "./armazem";
   import { esperar, ouvir, parar } from "./audio";
+  import Entendeu from "./Entendeu.svelte";
 
   let { texto, url = null, chave, tocarModelo }: {
     texto: string; url?: string | null; chave: string;
@@ -23,6 +24,8 @@
   let tentativas = $state<Gravacao[]>([]);
   let ciclo = $state(false);
   let semAudio = $state(false);
+  /** a gravação que acabou de sair, para "O que a máquina entendeu" */
+  let ultima = $state<Blob | null>(null);
 
   onMount(async () => { tentativas = await gravacoes(chave); });
 
@@ -47,6 +50,7 @@
     if (gravando) {
       const blob = await gravando.parar();
       gravando = null;
+      ultima = blob;
       // a prática conta mesmo se guardar a gravação falhar (armazenamento cheio, por exemplo)
       await guardarGravacao({ chave, tipo: "shadowing", blob }).catch(() => {});
       await registrar({ tipo: "shadowing", item: chave, ok: true });
@@ -83,6 +87,7 @@
       <button class="botao" class:gravando={!!gravando} onclick={alternarGravacao} aria-pressed={!!gravando}>{gravando ? "Parar e guardar" : "Gravar a minha voz"}</button>
     {/if}
   </div>
+  <Entendeu audio={ultima} esperado={texto} />
   {#if semAudio}<p class="nota">Este aparelho não tem voz em inglês para esta frase.</p>{/if}
   {#if tentativas.length}
     <div class="linha tentativas">
