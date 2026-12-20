@@ -301,7 +301,6 @@ export async function pedirWasm(json: string): Promise<string> {
   if (!leitura) {
     escritas++;
     avisarGravacao();
-    void persistir();
   }
   // um backup novo (manual, antes da completa, de restaurar ou de importar) sai da memória já
   if (haParaRecolher()) {
@@ -320,6 +319,9 @@ export async function pedirWasm(json: string): Promise<string> {
       }
     }
   }
+  // a coleção só é gravada depois que o backup novo foi para o banco dos backups: assim o
+  // backup "antes da completa" nunca fica só na memória com a coleção nova já gravada
+  if (!leitura) void persistir();
   return texto;
 }
 

@@ -52,5 +52,12 @@ const sw = join(dist, "sw.js");
 const versao = "ritfer-pwa-" + resumo.digest("hex").slice(0, 12);
 writeFileSync(sw, readFileSync(sw, "utf8").replace(/const VERSAO = "[^"]*";/, `const VERSAO = "${versao}";`));
 console.log("versão do cache: " + versao);
+// o núcleo podado (só pt-BR e inglês) tem ~10 MB; acima de 15 MB o [patch] das traduções não
+// entrou (por exemplo, o repositório mudou de pasta) e o app voltaria a pesar 26 MB sem aviso
+const nucleoWasm = todos(dist).find((p) => /ritfer_wasm\.[0-9a-f]+\.wasm$/.test(p));
+if (nucleoWasm && statSync(nucleoWasm).size > 15 * 1024 * 1024) {
+  console.error("PARE: o núcleo tem " + (statSync(nucleoWasm).size / 1048576).toFixed(1) + " MB; o patch das traduções não entrou (veja experimentos/wasm/patches/README.md).");
+  process.exit(1);
+}
 const grande = todos(dist).filter((p) => statSync(p).size > 25 * 1024 * 1024);
 console.log(`${Object.keys(lista).length} arquivos no precache; ${todos(dist).length} no total` + (grande.length ? `; ACIMA DE 25 MiB: ${grande.join(", ")}` : ""));
