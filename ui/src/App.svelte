@@ -25,7 +25,8 @@
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
   import { perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
-  import { emTauri, nucleo, type Estado } from "./lib/nucleo";
+  import { emPwa, emTauri, nucleo, type Estado } from "./lib/nucleo";
+  import { acompanharArmazenamento, persistir, type FalhaArmazenamento } from "./lib/wasm";
   import { vigiarLembrete } from "./lib/habito";
   import { imersao } from "./lib/imersao.svelte";
   import { anuncio } from "./lib/anuncio.svelte";
@@ -33,6 +34,7 @@
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
   type Tela =
     | { nome: "carregando" }
+    | { nome: "falha" }
     | { nome: "boas-vindas" }
     | { nome: "inicio"; comecar?: boolean }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number }
@@ -46,6 +48,15 @@
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar a tela ao voltar a ela
   let estado = $state<Estado | null>(null);
+  // no PWA: leitura inicial que falhou, coleção que não abriu ou gravação que não deu certo
+  let falhaDados = $state<FalhaArmazenamento | null>(null);
+  if (emPwa) acompanharArmazenamento((f) => (falhaDados = f));
+  let tentandoSalvar = $state(false);
+  async function tentarSalvar() {
+    tentandoSalvar = true;
+    await persistir();
+    tentandoSalvar = false;
+  }
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
   /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
@@ -129,7 +140,7 @@
     tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" ? "baralhos"
       : (["inicio", "ler", "baralhos", "relatorios", "dados"] as string[]).includes(tela.nome) ? (tela.nome as Area) : null,
   );
-  const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando");
+  const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando" && tela.nome !== "falha");
 
   // o realce da cápsula: a posição e a largura da área ativa, medidas no DOM
   let capsula = $state<HTMLElement>();
@@ -156,6 +167,9 @@
 
   onMount(async () => {
     const e = await atualizarEstado();
+    // os dados do aparelho não vieram (ou a coleção não abriu): nada de boas-vindas, que
+    // criariam uma coleção vazia por cima do que está guardado
+    if (falhaDados && falhaDados.tipo !== "gravacao") { tela = { nome: "falha" }; return; }
     // só no desenvolvimento: ver a primeira abertura com uma coleção aberta (capturas de tela)
     const forcar = import.meta.env.DEV && location.hash === "#boas-vindas";
     tela = forcar || (e && !e.aberta) ? { nome: "boas-vindas" } : { nome: "inicio" };
@@ -277,12 +291,28 @@
         </button>
       </div>
     </header>
-  {:else if tela.nome === "boas-vindas"}
+  {:else if tela.nome === "boas-vindas" || tela.nome === "falha"}
     <header class="topo-simples"><Marca altura={26} /></header>
   {/if}
 
   <main>
-    {#if tela.nome === "boas-vindas"}
+    {#if falhaDados?.tipo === "gravacao"}
+      <div class="faixa-falha" role="alert">
+        <p><strong>{falhaDados.cota ? "O aparelho está sem espaço para salvar." : "As respostas não estão sendo salvas neste aparelho."}</strong>
+          Não feche o app ainda. Toque em Tentar salvar; se não resolver, leve uma cópia em Ajustes, Dados e backups, Levar para o Anki.</p>
+        <button class="botao" onclick={tentarSalvar} disabled={tentandoSalvar}>{tentandoSalvar ? "Salvando…" : "Tentar salvar"}</button>
+      </div>
+    {/if}
+    {#if tela.nome === "falha"}
+      <section class="falha-dados" role="alert">
+        <h1>{falhaDados?.tipo === "abrir" ? "A coleção deste aparelho não abriu." : "Não deu para ler os dados deste aparelho."}</h1>
+        <p>Nada foi apagado: o app não gravou nada por cima. Feche o app e abra de novo. Se continuar, não apague o app nem os dados do site.</p>
+        <button class="botao principal" onclick={() => location.reload()}>Tentar de novo</button>
+        {#if falhaDados}<details><summary>Detalhe técnico</summary><p>{falhaDados.detalhe}</p></details>{/if}
+      </section>
+    {:else if tela.nome === "carregando"}
+      <div class="abrindo" aria-live="polite"><Marca altura={34} /><p>Abrindo a coleção…</p></div>
+    {:else if tela.nome === "boas-vindas"}
       <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
@@ -356,6 +386,16 @@
   /* a região viva única: fixa, para não somar altura à página */
   .vivo { position: fixed; top: 0; left: 0; }
   main { min-width: 0; }
+  .faixa-falha { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; margin: var(--e3) var(--e4) 0; padding: var(--e3) var(--e4); border-radius: var(--r-controle); background: var(--superficie); box-shadow: inset 3px 0 0 var(--nota-1, #e5484d), inset 0 0 0 1px var(--linha); }
+  .faixa-falha p { margin: 0; flex: 1 1 18rem; color: var(--grafite); }
+  .faixa-falha strong { display: block; color: var(--tinta); }
+  .abrindo { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: var(--e3); color: var(--tinta); animation: aparecer 0.3s ease 0.4s both; }
+  .abrindo p { margin: 0; color: var(--grafite); }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+  .falha-dados { max-width: 36rem; margin: 12vh auto 0; padding: 0 var(--e4); display: grid; gap: var(--e3); justify-items: start; }
+  .falha-dados h1 { margin: 0; font-size: var(--t3); }
+  .falha-dados p { margin: 0; color: var(--grafite); }
+  .falha-dados details { color: var(--grafite); font-size: var(--t-1); }
   main :global(h1:focus) { outline: none; }
 
   /* ---------------------------------------------------------------- a barra do topo */

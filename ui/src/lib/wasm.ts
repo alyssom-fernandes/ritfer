@@ -7,12 +7,22 @@
 // (ritfer_enviar / ritfer_receber). Depois de cada pedido que muda dados, grava
 // o IndexedDB, sem a resposta esperar por isso (no iPhone o IndexedDB às vezes leva
 // segundos); ao esconder o app, grava de novo. A coleção fica em /dados/colecao/collection.anki2.
+//
+// Três cuidados com os dados (auditoria r11, docs/auditoria-r11/01-nucleo-e-dados.md):
+// - a foto gravada é de um momento só: a lista dos arquivos e a leitura deles acontecem na
+//   mesma tarefa, depois da lista do IndexedDB (senão o banco SQLite e o WAL podiam sair de
+//   momentos diferentes, e revisões sumiam);
+// - gravação que falha não passa calada: tenta de novo com uma conexão nova e, se falhar outra
+//   vez, avisa a interface (faixa "não está salvando");
+// - se a leitura inicial falhar ou a coleção não abrir, o app não vira "app novo" (as
+//   boas-vindas poderiam criar uma coleção vazia por cima) e nunca grava por cima do que há.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const RitferNucleo: (opcoes: object) => Promise<any>;
 
 export const COLECAO = "/dados/colecao/collection.anki2";
 const MIDIA = "/dados/colecao/collection.media";
+const LEITURA_ANKI = /^(get|graphs|cardStats|i18n|compute|simulate|evaluate)/;
 const SO_LEITURA = new Set([
   "estado", "baralhos", "fila", "historico", "resumo", "config_ler", "saude",
   "backups", "historico_sync", "estado_sync", "estado_midia", "notas_estudo", "marcas_ler", "fila_escuta", "relatorios",
@@ -20,6 +30,46 @@ const SO_LEITURA = new Set([
 
 let M: any = null;
 let proximoId = 1;
+/** Com a leitura inicial falhando ou a coleção sem abrir, nada é gravado por cima do IndexedDB. */
+let somenteLeitura = false;
+
+export interface FalhaArmazenamento {
+  tipo: "leitura" | "abrir" | "gravacao";
+  /** sem espaço no aparelho (QuotaExceededError) */
+  cota: boolean;
+  detalhe: string;
+}
+let falha: FalhaArmazenamento | null = null;
+const ouvintes = new Set<(f: FalhaArmazenamento | null) => void>();
+function mudarFalha(f: FalhaArmazenamento | null) {
+  falha = f;
+  for (const o of ouvintes) o(f);
+}
+/** A interface acompanha aqui as falhas de leitura e de gravação do aparelho. */
+export function acompanharArmazenamento(o: (f: FalhaArmazenamento | null) => void): () => void {
+  ouvintes.add(o);
+  o(falha);
+  return () => { ouvintes.delete(o); };
+}
+const textoDoErro = (e: unknown) => (e instanceof Error || e instanceof DOMException ? `${e.name}: ${e.message}` : String(e));
+const ehCota = (e: unknown) => /quota/i.test(textoDoErro(e));
+
+/** O syncfs do IDBFS com a ordem trocada: primeiro a lista do IndexedDB (assíncrona), depois a
+ *  lista dos arquivos e a cópia deles na mesma tarefa. Enquanto essa tarefa roda, o núcleo não
+ *  mexe em arquivo nenhum (as chamadas de arquivo da pthread passam por esta thread), então a
+ *  foto é de um instante só, como depois de uma queda de energia, que o SQLite aguenta. */
+function syncfsDeUmMomento(mod: any) {
+  const I = mod.IDBFS;
+  I.syncfs = (mount: any, populate: boolean, cb: (e: unknown) => void) => {
+    I.getRemoteSet(mount, (e: unknown, remoto: any) => {
+      if (e) return cb(e);
+      I.getLocalSet(mount, (e2: unknown, local: any) => {
+        if (e2) return cb(e2);
+        I.reconcile(populate ? remoto : local, populate ? local : remoto, cb);
+      });
+    });
+  };
+}
 const pendentes = new Map<number, (texto: string) => void>();
 let pronto: Promise<void> | null = null;
 
@@ -52,6 +102,7 @@ if (import.meta.env.VITE_RITFER_MODO === "pwa" && typeof navigator !== "undefine
 
 export function iniciarWasm(): Promise<void> {
   pronto ??= (async () => {
+    let erroLeitura: unknown = null;
     await carregarScript("/ritfer_wasm.js");
     const ws = location.protocol === "https:" ? "wss:" : "ws:";
     M = await RitferNucleo({
@@ -62,18 +113,34 @@ export function iniciarWasm(): Promise<void> {
       printErr: (t: string) => console.warn("ritfer:", t),
       preRun: [
         (mod: any) => {
+          syncfsDeUmMomento(mod);
           mod.FS.mkdir("/dados");
           mod.FS.mount(mod.IDBFS, {}, "/dados");
           mod.addRunDependency("ritfer-idb");
-          mod.FS.syncfs(true, () => mod.removeRunDependency("ritfer-idb"));
+          mod.FS.syncfs(true, (e: unknown) => {
+            if (e) erroLeitura = e;
+            mod.removeRunDependency("ritfer-idb");
+          });
         },
       ],
     });
     setInterval(buscar, 4);
+    if (erroLeitura) {
+      // o sistema de arquivos pode ter subido vazio ou pela metade: gravar agora apagaria o que
+      // está no IndexedDB, e as boas-vindas criariam uma coleção vazia por cima
+      somenteLeitura = true;
+      mudarFalha({ tipo: "leitura", cota: false, detalhe: textoDoErro(erroLeitura) });
+      throw new Error(`Não deu para ler os dados deste aparelho (${textoDoErro(erroLeitura)}).`);
+    }
     if (!M.FS.analyzePath("/dados/colecao").exists) M.FS.mkdir("/dados/colecao");
     if (M.FS.analyzePath(COLECAO).exists) {
       // direto na fila: pedirWasm esperaria por esta mesma inicialização (deadlock)
-      await enviar(JSON.stringify({ m: "abrir", caminho: COLECAO }));
+      const r = JSON.parse(await enviar(JSON.stringify({ m: "abrir", caminho: COLECAO }))) as { erro?: string };
+      if (r.erro) {
+        somenteLeitura = true;
+        mudarFalha({ tipo: "abrir", cota: false, detalhe: r.erro });
+        throw new Error(`A coleção deste aparelho não abriu (${r.erro}).`);
+      }
     }
     navigator.storage?.persist?.();
     document.addEventListener("visibilitychange", () => {
@@ -109,22 +176,52 @@ export async function pedirWasm(json: string): Promise<string> {
   await iniciarWasm();
   const texto = await enviar(json);
   const p = JSON.parse(json) as { m: string; metodo?: string };
-  // das telas do Anki, só as preferências dos gráficos gravam na coleção
-  const leitura = SO_LEITURA.has(p.m) || (p.m === "tela_anki" && p.metodo !== "setGraphPreferences");
+  // das telas do Anki, só as consultas não gravam; o resto (opções do baralho, preferências
+  // dos gráficos e o que vier) grava, e o que não for conhecido grava por garantia
+  const leitura = SO_LEITURA.has(p.m) || (p.m === "tela_anki" && LEITURA_ANKI.test(p.metodo ?? ""));
   if (!leitura) void persistir();
   return texto;
 }
 
 // Uma gravação por vez: o emscripten não aceita duas syncfs ao mesmo tempo. Quem pede
 // durante uma gravação ganha outra logo depois, que leva o que mudou nesse meio-tempo.
-let gravando: Promise<void> | null = null;
-let deNovo: Promise<void> | null = null;
+let gravando: Promise<boolean> | null = null;
+let deNovo: Promise<boolean> | null = null;
 
-/** Grava o sistema de arquivos da página no IndexedDB. Resolve quando o que mudou até agora está gravado. */
-export function persistir(): Promise<void> {
-  if (!M) return Promise.resolve();
+function syncfsUmaVez(): Promise<void> {
+  return new Promise<void>((ok, erro) => {
+    // uma transação que nunca termina não pode prender as gravações seguintes para sempre
+    const t = setTimeout(() => erro(new Error("a gravação passou de 20 s")), 20_000);
+    M.FS.syncfs(false, (e: unknown) => { clearTimeout(t); if (e) erro(e); else ok(); });
+  });
+}
+
+async function gravarDeVerdade(): Promise<void> {
+  try {
+    await syncfsUmaVez();
+  } catch (e) {
+    if (ehCota(e)) throw e;
+    // o Safari às vezes derruba a conexão do IndexedDB quando o app volta do segundo plano, e o
+    // IDBFS guarda a conexão morta para sempre: fecha, esquece e tenta uma vez com uma nova
+    try { M.IDBFS.dbs["/dados"]?.close(); } catch { /* já estava fechada */ }
+    delete M.IDBFS.dbs["/dados"];
+    await syncfsUmaVez();
+  }
+}
+
+/** Grava o sistema de arquivos da página no IndexedDB. Resolve com true quando o que mudou até
+ *  agora está gravado, e com false quando não deu (a falha fica em acompanharArmazenamento). */
+export function persistir(): Promise<boolean> {
+  if (!M || somenteLeitura) return Promise.resolve(false);
   if (!gravando) {
-    gravando = new Promise<void>((ok) => M.FS.syncfs(false, () => ok())).finally(() => { gravando = null; });
+    gravando = gravarDeVerdade()
+      .then(() => { if (falha?.tipo === "gravacao") mudarFalha(null); return true; })
+      .catch((e) => {
+        console.warn("ritfer: a gravação no aparelho falhou", e);
+        mudarFalha({ tipo: "gravacao", cota: ehCota(e), detalhe: textoDoErro(e) });
+        return false;
+      })
+      .finally(() => { gravando = null; });
     return gravando;
   }
   deNovo ??= gravando.then(() => { deNovo = null; return persistir(); });
