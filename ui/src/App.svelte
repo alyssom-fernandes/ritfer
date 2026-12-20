@@ -120,7 +120,7 @@
   if (emPwa) acompanharVersaoNova((n) => (versaoNova = n));
   $effect(() => {
     const aoEsconder = () => {
-      if (document.visibilityState === "hidden" && versaoNova && tela.nome === "inicio") void aplicarVersaoNova();
+      if (document.visibilityState === "hidden" && versaoNova && tela.nome === "inicio" && !sincronizando) void aplicarVersaoNova();
     };
     document.addEventListener("visibilitychange", aoEsconder);
     return () => document.removeEventListener("visibilitychange", aoEsconder);
@@ -148,7 +148,7 @@
   // conversa com o servidor); por isso ela sai alguns segundos depois, quando a tela já
   // carregou, e nunca ao esconder o app: no iPhone a página congela no meio, a conexão
   // morre, e na volta tudo esperava por ela.
-  let sincronizando = false;
+  let sincronizando = $state(false);
   let agendada: ReturnType<typeof setTimeout> | undefined;
   function sincronizarDepois(ms = 4000) {
     clearTimeout(agendada);
@@ -481,7 +481,7 @@
 
 <p class="so-leitor vivo" aria-live="polite" aria-atomic="true">{anuncio.texto}</p>
 {#if versaoNova && !(avisoSync && tela.nome !== "dados") && tela.nome !== "estudo" && tela.nome !== "falha"}
-  <button class="aviso-versao" onclick={() => void aplicarVersaoNova()}>Versão nova pronta. <strong>Atualizar</strong></button>
+  <button class="aviso-versao" disabled={sincronizando} onclick={() => void aplicarVersaoNova()}>Versão nova pronta. <strong>Atualizar</strong></button>
 {/if}
 {#if avisoSync && tela.nome !== "dados"}
   <button class="aviso-sync" onclick={() => { avisoSync = ""; abrirAjustes("conta"); }}>{avisoSync}</button>
