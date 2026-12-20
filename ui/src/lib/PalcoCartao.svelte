@@ -67,6 +67,12 @@
   }
 
   const escuro = matchMedia("(prefers-color-scheme: dark)");
+  // o aparelho de toque, para as classes do body (o CSS de modelos para celular usa .mobile)
+  const movel = matchMedia("(pointer: coarse)").matches
+    ? /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+      ? "iphone" as const
+      : /Android/.test(navigator.userAgent) ? "android" as const : "outro" as const
+    : undefined;
   const animar = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let ehEscuro = $state(escuro.matches);
   $effect(() => {
@@ -89,6 +95,8 @@
       animar,
       // uma imagem nunca passa de 40% da tela: a pergunta e os botões continuam à vista
       imagemMax: Math.round(innerHeight * 0.4),
+      ord: cartao.ord,
+      movel,
     });
   });
 
@@ -132,7 +140,8 @@
       const daFrente = revelado ? new Set(sons(cartao.frente).filter(ehVideo)) : new Set<string>();
       const video = [...docAtual.querySelectorAll<HTMLVideoElement>("video.ritfer-video")]
         .find((v) => !daFrente.has(v.dataset.nome ?? ""));
-      video?.play().catch(() => {});
+      // "Não tocar o áudio sozinho" do baralho vale também para o vídeo
+      if (cartao.audio?.tocar_sozinho ?? true) video?.play().catch(() => {});
     }
     observador?.disconnect();
     const corpo = quadro.contentDocument?.body;

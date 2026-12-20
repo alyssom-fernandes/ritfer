@@ -17,7 +17,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const so = process.argv[4]; // opcional: "pc", "iphone" ou "a11y" (só a prova de acessibilidade)
 
 // cada formato e tema começa da mesma coleção: um backup feito agora e restaurado antes de cada um
-const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", body: JSON.stringify(corpo) }).then((r) => r.json());
+const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then((r) => r.json());
 const inicial = (await pedir({ m: "backup_criar" })).nome;
 if (!inicial) throw new Error("o servidor_dev não criou o backup inicial");
 

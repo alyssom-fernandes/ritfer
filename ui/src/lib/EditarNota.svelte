@@ -112,8 +112,8 @@
     {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
 
     <footer>
-      <button type="button" class="discreto" onclick={() => caixa.close()}>Cancelar <kbd>Esc</kbd></button>
-      <button type="submit" class="primario" disabled={!nota || salvando}>
+      <button type="button" class="botao" onclick={() => caixa.close()}>Cancelar <kbd>Esc</kbd></button>
+      <button type="submit" class="botao principal" disabled={!nota || salvando}>
         {salvando ? "Salvando…" : "Salvar"} <kbd>Ctrl Enter</kbd>
       </button>
     </footer>
@@ -160,24 +160,10 @@
   code { font-size: 0.95em; }
   .erro { margin: 0; padding: 10px 14px; border-radius: var(--r-controle); box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
   footer { display: flex; justify-content: flex-end; gap: var(--e2); flex-wrap: wrap; }
-  footer button {
-    border: 1px solid var(--linha-forte);
-    background: none;
-    border-radius: var(--r-controle);
-    padding: 10px 16px;
-    min-height: 44px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    gap: var(--e2);
-    align-items: center;
-  }
-  footer .discreto { border-color: transparent; color: var(--grafite); }
-  footer .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
-  footer .primario kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
-  footer button:disabled { opacity: 0.5; cursor: default; }
+  /* os botões comuns das páginas (.botao e .botao.principal, em tokens.css), como no resto do app (07-15) */
+  footer .botao { min-height: 44px; }
   @media (max-width: 35em) {
     form { padding: var(--e4); }
-    footer button { flex: 1; justify-content: center; }
+    footer .botao { flex: 1; }
   }
 </style>

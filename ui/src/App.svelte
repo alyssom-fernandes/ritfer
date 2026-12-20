@@ -431,7 +431,7 @@
       <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
-        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => abrirAjustes("conta")}
+        <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => abrirAjustes("conta")} onbackups={() => abrirAjustes("dados")}
           onouvir={() => irPara("escuta")} onler={() => irPara("ler")} onnovo={() => (novoAberto = true)}
           onpraticar={(ex) => { irPara("ler"); tela = { nome: "ler", ex }; }}
           sincroniza={!!estado?.servidor} {online}

@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { createGunzip } from "node:zlib";
 import { createInterface } from "node:readline";
 import { Readable } from "node:stream";
+import { corrigirFormas } from "./formas.mjs";
 
 const acervo = process.argv[2];
 const etapas = new Set(process.argv.slice(3).length ? process.argv.slice(3) : ["frequencia", "frases", "textos"]);
@@ -127,8 +128,10 @@ if (etapas.has("dicionario")) {
     }
   }
   writeFileSync(join(saida, "dicionario.json"), JSON.stringify(dic));
-  writeFileSync(join(saida, "formas.json"), JSON.stringify(formas));
-  console.log("dicionário:", Object.keys(dic).length, "palavras;", Object.keys(formas).length, "formas");
+  // o primeiro "form of" do Kaikki nem sempre é o certo ("is" -> a letra "i"): ver formas.mjs
+  const corrigidas = corrigirFormas(formas, dic, freq).formas;
+  writeFileSync(join(saida, "formas.json"), JSON.stringify(corrigidas));
+  console.log("dicionário:", Object.keys(dic).length, "palavras;", Object.keys(corrigidas).length, "formas");
 }
 
 // ---------------------------------------------------------------- complemento

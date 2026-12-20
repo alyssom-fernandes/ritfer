@@ -24,7 +24,8 @@
     calar, falar, gravar, lerPrefVoz, ondeInstalarVoz, parteDaResposta, temGravador, textoFalado, tocarGravacao,
     type Gravacao,
   } from "../lib/voz";
-  import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
+  import { emPwa, nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
+  import { acompanharGravacao, persistir } from "../lib/wasm";
   import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
   import { aceitasDe, explicar } from "../lib/idioma/producao";
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
@@ -213,6 +214,29 @@
       .then((r) => (amanha = r.por === "cartao" ? r.total : null))
       .catch(() => {});
   });
+  // cartões adiados (à mão ou irmãos) deste baralho: no fim, como na tela de parabéns do Anki,
+  // dá para trazê-los de volta para hoje
+  let adiados = $state<number | null>(null);
+  $effect(() => {
+    if (!acabou || adiados !== null) return;
+    nucleo.buscar("deck:current is:buried", 1).then((r) => (adiados = r.total)).catch(() => {});
+  });
+  async function trazerAdiados() {
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      await nucleo.desenterrarBaralho(undefined, "todos");
+      fimSessao = 0;
+      amanha = null;
+      await carregar();
+      adiados = null;
+      aviso = "Os adiados voltaram para hoje.";
+    } catch (e) {
+      aviso = `Não deu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      ocupado = false;
+    }
+  }
   $effect(() => {
     if (ultimaNota === null) return;
     const t = setTimeout(() => (ultimaNota = null), 5000);
@@ -232,7 +256,7 @@
     escrevendoDica = false;
     fraseAberta = false;
     inicioCartao = performance.now();
-    if (f.cartao) tocar(audioDoLado(f.cartao, "frente"));
+    if (f.cartao && tocaSozinho(f.cartao)) tocar(audioDoLado(f.cartao, "frente"));
     // um minuto parado no mesmo cartão (a ideia do Speed Focus do Anki): um lembrete, sem decidir nada
     clearTimeout(lento);
     if (f.cartao) lento = setTimeout(() => {
@@ -243,6 +267,23 @@
     }, 60_000);
   }
   let lento: ReturnType<typeof setTimeout> | undefined;
+
+  // No PWA a resposta vai primeiro para a memória e depois para o IndexedDB: o fim da sessão diz
+  // quando tudo já está no aparelho, e o Voltar espera a gravação (até 3 s; ela segue sozinha depois).
+  let gravando = $state(false);
+  let saindo = $state(false);
+  $effect(() => (emPwa ? acompanharGravacao((p) => (gravando = p)) : undefined));
+  $effect(() => {
+    if (emPwa && (metaFeita || acabou)) void persistir();
+  });
+  async function sair() {
+    if (saindo) return;
+    if (emPwa && gravando) {
+      saindo = true;
+      await Promise.race([persistir(), new Promise((ok) => setTimeout(ok, 3000))]);
+    }
+    onsair();
+  }
   $effect(() => () => clearTimeout(lento));
 
   async function carregar() {
@@ -254,15 +295,17 @@
    * marcas {{tts}} misturados. Sem {{tts}} e com a leitura automática ligada, o texto daquele
    * lado na voz escolhida (só se o lado não tiver áudio próprio).
    * No verso, ao revelar: os sons que não vieram da pergunta e as falas da parte da resposta.
-   * Com `tudo` (Ouvir de novo, R, gravador): todos os sons do verso.
+   * Ao repetir (Ouvir de novo, R, gravador): `repetir` "tudo" (o baralho repete a pergunta) toca todo o
+   * áudio do verso; "resposta", só o que vem depois da linha da resposta, como o `answer_av_tags` do Anki.
    */
-  function audioDoLado(c: NonNullable<typeof cartao>, lado: "frente" | "verso", verso = c.verso, tudo = false): ItemAudio[] {
+  function audioDoLado(c: NonNullable<typeof cartao>, lado: "frente" | "verso", verso = c.verso, repetir?: "tudo" | "resposta"): ItemAudio[] {
     const html = lado === "frente" ? c.frente : verso;
     let itens = sequenciaDeAudio(html);
     if (lado === "verso") {
       const i = html.search(/<hr id=["']?answer["']?\s*\/?>/i);
       const daFrente = new Set(sons(c.frente));
-      itens = itens.filter((it) => "som" in it ? tudo || !daFrente.has(it.som) : i < 0 || it.pos >= i);
+      itens = itens.filter((it) => repetir === "tudo" || (repetir === "resposta" && i >= 0 ? it.pos >= i
+        : "som" in it ? !daFrente.has(it.som) : i < 0 || it.pos >= i));
     }
     if (itens.some((it) => "fala" in it)) return itens;
     const parte = lado === "frente" ? html : parteDaResposta(verso);
@@ -271,7 +314,12 @@
     const texto = textoFalado(parte);
     return texto ? [...itens, { fala: { texto, voz }, pos: html.length }] : itens;
   }
-  const ladoAtual = () => cartao ? audioDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso, true) : [];
+  // As opções de áudio do baralho (Opções > Áudio, as do Anki). Sem elas (núcleo antigo), o padrão
+  // do Anki: toca sozinho e, ao repetir no verso, repete também a pergunta.
+  // "Não tocar sozinho" vale também para a leitura automática do app: no Anki, o {{tts}} segue a mesma opção.
+  const tocaSozinho = (c: NonNullable<typeof cartao>) => c.audio?.tocar_sozinho ?? true;
+  const repeticao = (c: NonNullable<typeof cartao>) => (c.audio?.repetir_pergunta ?? true ? "tudo" : "resposta") as "tudo" | "resposta";
+  const ladoAtual = () => cartao ? audioDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso, repeticao(cartao)) : [];
 
   /** idiomas sem voz neste aparelho: na leitura automática, só uma nota ao lado do "Ouvir de novo" */
   let semVoz = $state<string[]>([]);
@@ -353,7 +401,7 @@
     } finally {
       ocupado = false;
     }
-    tocar(audioDoLado(c, "verso", versoComparado ?? c.verso));
+    if (tocaSozinho(c)) tocar(audioDoLado(c, "verso", versoComparado ?? c.verso));
   }
 
   /** Treino de fala: grava (G), e ao parar toca a sua voz e logo depois o modelo do cartão. */
@@ -389,7 +437,7 @@
     aviso = "A sua voz, e depois o modelo.";
     await tocarGravacao(audio);
     if (!vivo) return;
-    tocar(audioDoLado(c, ladoVerso ? "verso" : "frente", ladoVerso ? versoComparado ?? c.verso : c.verso, true));
+    tocar(audioDoLado(c, ladoVerso ? "verso" : "frente", ladoVerso ? versoComparado ?? c.verso : c.verso, repeticao(c)));
   }
 
   /** Depois de editar ou desfazer uma edição: o mesmo cartão, no mesmo lado, sem tocar o áudio de novo. */
@@ -555,9 +603,9 @@
       return;
     }
     if (e.key === "?") { e.preventDefault(); atalhosAbertos = !atalhosAbertos; return; }
-    if (e.key === "Escape") { if (atalhosAbertos) { atalhosAbertos = false; return; } onsair(); return; }
+    if (e.key === "Escape") { if (atalhosAbertos) { atalhosAbertos = false; return; } sair(); return; }
     if (metaFeita || acabou) {
-      if (e.key === "Enter") { e.preventDefault(); onsair(); }
+      if (e.key === "Enter") { e.preventDefault(); sair(); }
       return;
     }
     if (e.key === "r" || e.key === "R") { if (cartao) tocar(ladoAtual(), true); return; }
@@ -597,7 +645,7 @@
 
 <div class="estudo">
   <header class="topo">
-    <button class="voltar" onclick={onsair} aria-label="Voltar para Hoje (Esc)">
+    <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
       <span>Hoje</span>
     </button>
@@ -631,7 +679,8 @@
       </p>
       <p class="nota-fim">Estudar outro baralho não mexe neste.</p>
       <div class="acoes">
-        <button class="primario" onclick={onsair}>Voltar para Hoje <kbd>Enter</kbd></button>
+        <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+        {#if adiados}<button onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
         {#if onbaralhos}<button onclick={onbaralhos}>Escolher outro baralho</button>{/if}
       </div>
     </section>
@@ -669,11 +718,15 @@
       {#if diasNaSemana !== null}
         <p class="nota-fim">Você estudou em {diasNaSemana} dos últimos 7 dias.</p>
       {/if}
+      {#if emPwa && feitos.length}
+        <p class="nota-fim gravacao" role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
+      {/if}
       <div class="acoes" bind:clientHeight={altBase}>
-        <button class="primario" onclick={onsair}>Voltar para Hoje <kbd>Enter</kbd></button>
+        <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
         {#if metaFeita && !acabou}
           <button onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
         {/if}
+        {#if acabou && adiados}<button onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
         {#if onouvir && batidas.length}<button onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
         <!-- no celular não há Ctrl+Z: um toque errado no último cartão ainda tem volta aqui -->
         {#if feitos.length}

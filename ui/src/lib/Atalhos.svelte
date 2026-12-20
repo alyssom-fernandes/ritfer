@@ -10,7 +10,9 @@
     { tela: "Estudo", itens: [
       ["Espaço ou Enter", "Mostrar a resposta; depois, responder com o botão padrão"], ["1 2 3 4", "De novo, Difícil, Bom, Fácil"],
       ["Ctrl Z", "Desfazer"], ["R", "Ouvir de novo"], ["G", "Gravar a sua voz e comparar"], ["F", "Frase nova com a palavra do cartão"],
-      ["E", "Editar a nota"], ["-", "Adiar para amanhã"], ["S", "Suspender"], ["?", "Mostrar esta lista"], ["Esc", "Sair do estudo"],
+      ["E", "Editar a nota"], ["-", "Adiar para amanhã"], ["S ou @", "Suspender"], ["*", "Marcar a nota"],
+      ["Ctrl 1 a Ctrl 7", "Bandeira (a mesma de novo tira)"], ["Toque no cartão", "Mostrar a resposta"],
+      ["?", "Mostrar esta lista"], ["Esc", "Sair do estudo"],
     ] },
     { tela: "Consultar (rever sem contar)", itens: [["Espaço ou Enter", "Mostrar a resposta; depois, o próximo"], ["← →", "Cartão anterior e próximo"], ["Esc", "Voltar"]] },
     { tela: "Prática", itens: [

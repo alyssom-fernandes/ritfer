@@ -54,12 +54,17 @@ const CORRETAS = [
   "I'm a developer-friendly designer.",
   "We have two years.",
   "I have 2 years left to finish.",
+  "I have 30 years to pay the house.",
+  "We have two years and a lot of work.",
   "When do you work?",
 ];
 
 /** com erro: a marca esperada (padrão) e, se dado, um pedaço da sugestão */
 const ERRADAS = [
   ["I have 30 years.", "be-have", "I am 30 years old"],
+  // a frase do varrer-erros: a idade seguida de "and" também é erro
+  ["I have 30 years and I live here.", "be-have", "I am 30 years old"],
+  ["He has 40 years and two kids.", "be-have", "He is 40 years old"],
   ["She has 25 years old.", "be-have", "is 25 years old"],
   ["They have 40 years old.", "be-have", "are 40 years old"],
   ["I am looking forward to see you.", "ing", "seeing"],

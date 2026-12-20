@@ -149,6 +149,10 @@
       planoGravado = JSON.stringify({ modo: plano.modo, dias: plano.dias, minutos: plano.minutos });
       planoCarregado = true;
       nucleo.saude().then((x) => (saude = x)).catch(() => {});
+      nucleo.lerConfig("ritfer:recuperacao").then((v) => {
+        const did = (v as { did?: unknown } | null)?.did;
+        idPlano = typeof did === "number" && did > 0 ? did : null;
+      }).catch(() => {});
       lerHabito().then(async (x) => { habito = x; contaData = await contaDoPlano(x).catch(() => null); }).catch(() => {});
       // novos rápido demais: na última semana, mais cartões começados do que cartões antigos revistos
       Promise.all([nucleo.buscar("introduced:7", 1), nucleo.buscar("rated:7 -introduced:7", 1)]).then(([a, b]) => {
@@ -191,11 +195,16 @@
     }, 400);
   });
 
+  // O filtrado do plano, pelo id que o núcleo guarda em "ritfer:recuperacao": se o nome estiver
+  // ocupado por um baralho comum, o Anki o chama "Recuperação+". Sem a chave (coleção de antes
+  // dela), pelo nome, como o núcleo faz.
+  let idPlano = $state<number | null>(null);
+  const ehDoPlano = (b: Baralho) => (idPlano ? b.id === idPlano : b.nome === "Recuperação");
   // só os baralhos com algo para hoje, os maiores primeiro; o resto fica na tela Baralhos
   const paraHoje = $derived(
     baralhos
       .map((b) => ({ b, n: b.novos + b.aprendizado + b.revisao }))
-      .filter((x) => x.n > 0 && !(x.b.filtrado && x.b.nome === "Recuperação"))
+      .filter((x) => x.n > 0 && !(x.b.filtrado && ehDoPlano(x.b)))
       .sort((a, b) => b.n - a.n)
       .slice(0, 4),
   );
@@ -248,6 +257,7 @@
     avisoPlano = "";
     try {
       const r = await nucleo.planoAplicar(meta);
+      if (r.deck_id) idPlano = r.deck_id;
       if (r.encerrado) {
         comecando = false;
         if (alvoNovos) return await estudarBaralho(alvoNovos.b);

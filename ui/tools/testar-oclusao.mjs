@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 const [saida, imagem, url = "http://127.0.0.1:5173/"] = process.argv.slice(2);
 const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", body: JSON.stringify(corpo) }).then((r) => r.json());
+const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then((r) => r.json());
 const inicial = (await pedir({ m: "backup_criar" })).nome;
 const b = await chromium.launch({ executablePath: exe });
 const pg = await (await b.newContext({ viewport: { width: 1366, height: 768 }, colorScheme: "dark" })).newPage();

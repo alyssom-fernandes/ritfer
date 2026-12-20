@@ -450,7 +450,7 @@
         {#if !emPwa}<label>Servidor<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" title="Deixe em branco para usar o AnkiWeb. Para um servidor próprio, escreva o endereço dele." /></label>{/if}
         <label>E-mail da conta<input bind:value={form.usuario} autocomplete="username" required /></label>
         <label>Senha<input bind:value={form.senha} type="password" autocomplete="current-password" required /></label>
-        <button class="primario" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
+        <button class="botao principal" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
         <p class="nota">A senha não fica gravada: o aparelho guarda só a chave de sessão do servidor.</p>
       </form>
     {/if}
@@ -870,7 +870,8 @@
   .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
   .linha-estado strong { color: var(--tinta); font-weight: 600; }
   .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
-  button {
+  /* .botao (o Entrar) segue o padrão das páginas, de tokens.css */
+  button:not(.botao) {
     border: 1px solid var(--linha-forte);
     background: none;
     border-radius: var(--r-controle);
@@ -879,9 +880,9 @@
     cursor: pointer;
     transition: transform var(--d-rapida) var(--mola), background var(--d-rapida);
   }
-  @media (hover: hover) { button:hover:not(:disabled) { background: var(--superficie-2); } }
-  button:active:not(:disabled) { transform: scale(0.985); }
-  button:disabled { opacity: 0.5; cursor: default; }
+  @media (hover: hover) { button:not(.botao):hover:not(:disabled) { background: var(--superficie-2); } }
+  button:not(.botao):active:not(:disabled) { transform: scale(0.985); }
+  button:not(.botao):disabled { opacity: 0.5; cursor: default; }
   .primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
   @media (hover: hover) { .primario:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
   .perigo { border-color: var(--nota-1); color: var(--nota-1-texto); }
@@ -901,7 +902,7 @@
     padding: 9px 11px;
   }
   .login input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .login .primario, .login .nota { grid-column: 1 / -1; justify-self: start; }
+  .login .principal, .login .nota { grid-column: 1 / -1; justify-self: start; }
   .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
   .aviso, .erro {
     margin: 0;

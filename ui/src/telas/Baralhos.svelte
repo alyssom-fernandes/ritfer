@@ -154,13 +154,13 @@
     else if (e.key === "Escape" && consulta) { e.preventDefault(); consulta = ""; }
     else if (e.key === "ArrowDown") {
       e.preventDefault();
-      document.querySelector<HTMLButtonElement>(".resultados button")?.focus();
+      document.querySelector<HTMLButtonElement>(".resultados .item")?.focus();
     }
   }
   function teclaResultados(e: KeyboardEvent) {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
     e.preventDefault();
-    const todos = [...document.querySelectorAll<HTMLButtonElement>(".resultados button")];
+    const todos = [...document.querySelectorAll<HTMLButtonElement>(".resultados .item")];
     const i = todos.indexOf(document.activeElement as HTMLButtonElement);
     if (e.key === "ArrowUp" && i <= 0) { campo?.focus(); return; }
     todos[Math.min(todos.length - 1, i + (e.key === "ArrowDown" ? 1 : -1))]?.focus();
@@ -173,6 +173,27 @@
       e.preventDefault();
       campo?.focus();
       campo?.select();
+    }
+  }
+
+  // Reativar (03-2): tira a suspensão e o adiamento, como o "Toggle Suspend"/"Unbury" do navegador do Anki
+  let reativando = $state(false);
+  const reativavel = (estado: string) => estado === "suspenso" || estado === "adiado";
+  /** o atalho Suspensos (ou a busca dos adiados): aí vale "Reativar todos" */
+  const buscaDeTirados = $derived(/^is:(suspended|buried)$/i.test(consulta.trim()));
+  async function reativar(ids?: number[]) {
+    if (reativando) return;
+    reativando = true;
+    try {
+      // todos: os ids de todos os resultados, não só os 100 que a lista mostra
+      const alvo = ids ?? (await nucleo.buscar(consulta.trim(), busca?.total ?? 100)).itens.map((i) => i.id);
+      await nucleo.reativar(alvo);
+      await buscar();
+      nucleo.buscar("is:suspended", 1).then((r) => (atencao = { ...atencao, "is:suspended": r.total })).catch(() => {});
+    } catch (e) {
+      erroBusca = `Não deu para reativar: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      reativando = false;
     }
   }
 
@@ -274,13 +295,16 @@
           {:else}
             {numero.format(busca.total)} {busca.por === "nota" ? (busca.total === 1 ? "nota" : "notas") : (busca.total === 1 ? "cartão" : "cartões")}{#if busca.total > busca.itens.length}; aqui, os {busca.itens.length} mais novos{/if}.
             <label class="mais-colunas"><input type="checkbox" bind:checked={maisColunas} /> Lapsos, revisões, intervalo e recuperabilidade</label>
+            {#if buscaDeTirados && busca.por === "cartao"}
+              <button class="botao reativar-todos" onclick={() => reativar()} disabled={reativando}>Reativar todos</button>
+            {/if}
           {/if}
         </p>
         {#if busca.itens.length}
           <ul>
             {#each busca.itens as i (i.id)}
               <li>
-                <button onkeydown={teclaResultados} onclick={() => (editar = busca?.por === "nota" ? { note_id: i.id } : { card_id: i.id })}>
+                <button class="item" onkeydown={teclaResultados} onclick={() => (editar = busca?.por === "nota" ? { note_id: i.id } : { card_id: i.id })}>
                   <span class="pergunta">{i.pergunta || "(vazio)"}</span>
                   <span class="resposta">{i.resposta}</span>
                   <span class="meta">
@@ -295,6 +319,10 @@
                     {/if}
                   </span>
                 </button>
+                {#if busca?.por === "cartao" && reativavel(i.estado)}
+                  <button class="botao reativar" onclick={() => reativar([i.id])} disabled={reativando}
+                    aria-label="Reativar: {i.pergunta || "cartão"}">Reativar</button>
+                {/if}
               </li>
             {/each}
           </ul>
@@ -429,7 +457,11 @@
   .contagem { margin: var(--e3) 0 var(--e2); color: var(--grafite); }
   .resultados ul { list-style: none; margin: 0; padding: 0; display: grid; }
   .resultados li + li { border-top: 1px solid var(--linha); }
-  .resultados button {
+  .resultados li { display: flex; align-items: center; gap: var(--e2); }
+  .resultados li .item { flex: 1; min-width: 0; }
+  .resultados .reativar { flex: none; }
+  .reativar-todos { margin-left: var(--e3); }
+  .resultados .item {
     width: 100%;
     border: 0;
     background: none;
@@ -443,8 +475,8 @@
     gap: 2px;
     transition: background var(--d-rapida);
   }
-  @media (hover: hover) { .resultados button:hover { background: var(--superficie); } }
-  .resultados button:focus-visible { outline-offset: -2px; }
+  @media (hover: hover) { .resultados .item:hover { background: var(--superficie); } }
+  .resultados .item:focus-visible { outline-offset: -2px; }
   .pergunta, .resposta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pergunta { font-weight: 580; }
   .resposta { color: var(--grafite); }

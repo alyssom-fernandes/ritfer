@@ -42,6 +42,16 @@ fn main() -> ritfer_core::Result<()> {
         nucleo = nucleo.com_pasta_dados(pasta);
     }
     println!("{}", nucleo.abrir(std::path::Path::new(colecao))?);
+    // A mídia de verdade fica na pasta do rslib, ao lado da coleção (COLECAO.media): é nela que
+    // midia_adicionar grava, e uma pasta passada diferente dava 404 para toda mídia nova. A pasta
+    // do argumento continua valendo, depois dela, para os arquivos que só existem lá.
+    let mut pastas_midia: Vec<PathBuf> = Vec::new();
+    if let Ok(p) = Path::new(colecao).with_extension("media").canonicalize() {
+        pastas_midia.push(p);
+    }
+    if !pastas_midia.contains(&midia) {
+        pastas_midia.push(midia);
+    }
 
     let porta: u16 = std::env::var("RITFER_PORTA").ok().and_then(|p| p.parse().ok()).unwrap_or(27800);
     let ouvinte = TcpListener::bind(("127.0.0.1", porta))?;
@@ -94,7 +104,7 @@ fn main() -> ritfer_core::Result<()> {
             let resposta = nucleo.atender_texto(&String::from_utf8_lossy(&corpo));
             ("200 OK", "application/json; charset=utf-8", resposta.into_bytes())
         } else if let Some(nome) = caminho.strip_prefix("/midia/") {
-            servir_midia(&midia, nome)
+            servir_midia(&pastas_midia, nome)
         } else {
             ("404 Not Found", "text/plain", b"nao encontrado".to_vec())
         };
@@ -164,20 +174,22 @@ fn servir_tela(caminho: &str) -> (&'static str, &'static str, Vec<u8>) {
     }
 }
 
-fn servir_midia(pasta: &Path, nome: &str) -> (&'static str, &'static str, Vec<u8>) {
+fn servir_midia(pastas: &[PathBuf], nome: &str) -> (&'static str, &'static str, Vec<u8>) {
     let nome = decodificar(nome);
     // só um nome de arquivo, nunca um caminho (escopo 17.5c)
     if nome.is_empty() || nome.contains(['/', '\\']) || nome.contains("..") {
         return ("400 Bad Request", "text/plain", b"nome invalido".to_vec());
     }
-    let alvo = pasta.join(&nome);
-    match alvo.canonicalize() {
-        Ok(c) if c.starts_with(pasta) => match std::fs::read(&c) {
-            Ok(dados) => ("200 OK", tipo_midia(&nome), dados),
-            Err(_) => ("404 Not Found", "text/plain", Vec::new()),
-        },
-        _ => ("404 Not Found", "text/plain", Vec::new()),
+    for pasta in pastas {
+        if let Ok(c) = pasta.join(&nome).canonicalize() {
+            if c.starts_with(pasta) {
+                if let Ok(dados) = std::fs::read(&c) {
+                    return ("200 OK", tipo_midia(&nome), dados);
+                }
+            }
+        }
     }
+    ("404 Not Found", "text/plain", Vec::new())
 }
 
 fn tipo_midia(nome: &str) -> &'static str {

@@ -24,7 +24,7 @@ mkdirSync(saida, { recursive: true });
 const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
 const nav = await chromium.launch({ executablePath: exe });
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", body: JSON.stringify(corpo) }).then((r) => r.json());
+const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then((r) => r.json());
 
 // repasse local para o servidor de sincronização de teste
 let conexoes = new Set();

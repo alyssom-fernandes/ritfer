@@ -90,7 +90,22 @@ function marcarResposta(html: string): string {
   return `<div class="ritfer-pergunta">${html.slice(0, m.index)}</div>${m[0]}<div class="ritfer-resposta">${html.slice(fim)}</div>`;
 }
 
-export interface Visual { escuro: boolean; animar: boolean; imagemMax: number }
+export interface Visual {
+  escuro: boolean; animar: boolean; imagemMax: number;
+  /** o modelo do cartão (0 = o primeiro): o Anki põe `card{ord+1}` no body */
+  ord?: number;
+  /** aparelho de toque: o AnkiMobile e o AnkiDroid põem `mobile` (e `iphone`/`android`) no body */
+  movel?: "iphone" | "android" | "outro";
+}
+
+/** As classes que o Anki põe no <body> do cartão (qt/aqt/theme.py e os apps de celular): o CSS
+ *  de modelos usa `.card2 .x`, `.card.nightMode` e `.mobile .x`. */
+export function classesDoCorpo(v: Visual): string {
+  const c = ["card", `card${(v.ord ?? 0) + 1}`];
+  if (v.escuro) c.push("nightMode", "night_mode");
+  if (v.movel) c.push("mobile", ...(v.movel === "outro" ? [] : [v.movel]));
+  return c.join(" ");
+}
 
 /** Tamanho natural das imagens de oclusão com coordenadas antigas, em pixels (por nome). */
 const tamanhos = new Map<string, { w: number; h: number }>();
@@ -198,6 +213,9 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
     "base-uri 'none'",
     "form-action 'none'",
   ].join("; ");
+  // O body é o .card, como no Anki (o CSS do modelo vale nele); o espaço em volta é do app
+  // (body.card vence o .card do modelo), e o zoom fica num div de dentro, porque no body ele
+  // somaria ao min-height de 100vh e o quadro cresceria a cada medida.
   // O cartão mantém a fonte e o tamanho do próprio modelo do Anki. O app só
   // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno, e
   // amplia o cartão inteiro em 20% nas telas largas, como o zoom do Anki.
@@ -215,9 +233,9 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
 <meta name="color-scheme" content="${v.escuro ? "dark" : "light"}">
 <style>:root{color-scheme:${v.escuro ? "dark" : "light"}}
 html,body{margin:0;padding:0;background:transparent}
-body{padding:28px 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center}
+body.card{padding:28px 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
 img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
-@media (min-width:560px){body{padding:40px 36px}.card{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}}
+@media (min-width:560px){body.card{padding:40px 36px}.ritfer-zoom{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}}
 /* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
 html.longo .ritfer-pergunta{position:sticky;top:-40px;z-index:1;margin:-40px -36px 0;padding:40px 36px 10px;
   background:${v.escuro ? "#1d1a36" : "#ffffff"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
@@ -241,5 +259,5 @@ html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-
 hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(239,237,255,.16)" : "rgba(42,37,96,.14)"};margin:22px 0}
 ${animacao}</style>
 <style>${cssComMidia(css)}</style><style>${tema}</style>
-</head><body><div class="card">${corpo}</div></body></html>`;
+</head><body class="${classesDoCorpo(v)}"><div class="ritfer-zoom">${corpo}</div></body></html>`;
 }

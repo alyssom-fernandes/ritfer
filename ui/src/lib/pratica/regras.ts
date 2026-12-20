@@ -71,8 +71,9 @@ const REGRAS: Regra[] = [
   { padrao: "regencia", rotulo: "arrive home", re: /\barriv(e|es|ed|ing) (in|at) home\b/gi, sugestao: (m) => `arriv${m[1]} home`, explica: "Arrive home, sem preposição." },
   { padrao: "regencia", rotulo: "discuss", re: /\bdiscuss(es|ed|ing)? about\b/gi, sugestao: (m) => `discuss${m[1] ?? ""}`, explica: "Discuss não leva about." },
   { padrao: "regencia", rotulo: "good at", re: /\b(good|bad|great|better) in (math|english|sports?|cooking|drawing|(?!(?:morning|evening|spring|nothing|something|anything|everything|thing|king|ring|building|ceiling|wedding|meeting|clothing|string|wing|beijing|sibling|darling)\b)\w{3,}ing)\b/gi, sugestao: (m) => `${m[1]} at ${m[2]}`, explica: "Bom em alguma atividade = good at." },
-  { padrao: "be-have", rotulo: "idade com be", re: /\b(i|you|we|they|he|she) (have|has) (\d{1,3}) years( old)?(?=\s*([.!?,;]|$))/gi, sugestao: (m) => `${m[1]} ${/^(he|she)$/i.test(m[1]) ? "is" : /^i$/i.test(m[1]) ? "am" : "are"} ${m[3]} years old`, explica: "Idade usa be: I'm 30 (years old).",
-    // "We have two years." pode ser prazo; sem o "old", só I, he e she
+  { padrao: "be-have", rotulo: "idade com be", re: /\b(i|you|we|they|he|she) (have|has) (\d{1,3}) years( old)?(?=\s*([.!?,;]|$|(and|but)\b))/gi, sugestao: (m) => `${m[1]} ${/^(he|she)$/i.test(m[1]) ? "is" : /^i$/i.test(m[1]) ? "am" : "are"} ${m[3]} years old`, explica: "Idade usa be: I'm 30 (years old).",
+    // "We have two years." pode ser prazo; sem o "old", só I, he e she. Depois de "years", só o fim
+    // da oração ou "and"/"but" ("I have 30 years and two kids"); "years of experience" e "years to pay" ficam
     vale: (_t, m) => !!m[4] || /^(i|he|she)$/i.test(m[1]) },
   { padrao: "be-have", rotulo: "agree é verbo", re: /\b(i am|i'm|we are|we're|they are|they're|he is|she is|you are|you're) agree\b/gi, sugestao: (m) => `${m[1].split(/ |'/)[0]} agree${/^(he|she)/i.test(m[1]) ? "s" : ""}`, explica: "Agree é verbo: I agree (sem am)." },
   { padrao: "for-since", rotulo: "since + duração", re: /\bsince (\d+|one|two|three|four|five|six|seven|eight|nine|ten|many|a few) (years?|months?|weeks?|days?|hours?)\b(?!\s+ago)/gi, sugestao: (m) => `for ${m[1]} ${m[2]}`, explica: "Duração leva for; since é para o ponto de partida (since 2020)." },
