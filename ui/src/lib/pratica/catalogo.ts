@@ -6,8 +6,9 @@
 import { resumoPorTipo, type TipoPratica } from "./armazem";
 import { GRUPOS_DO_FOCO, lerObjetivo } from "../objetivo";
 
-/** min: duração típica de uma rodada; som: precisa ouvir; mic: usa o microfone (com alternativa) */
-export interface Cartao { ex: string; titulo: string; texto: string; tipos: TipoPratica[]; arg?: string; ia?: boolean; min: number; som?: boolean; mic?: boolean }
+/** min: duração típica de uma rodada; som: precisa ouvir; mic: usa o microfone (com alternativa);
+ *  material: pede um arquivo da pessoa (vídeo, legenda, texto), e por isso nunca é recomendado */
+export interface Cartao { ex: string; titulo: string; texto: string; tipos: TipoPratica[]; arg?: string; ia?: boolean; min: number; som?: boolean; mic?: boolean; material?: boolean }
 export const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
   { titulo: "Ouvir", dica: "Entender a fala ligada do inglês: escrever o que ouviu, separar as palavras e distinguir sons parecidos, com várias vozes.", itens: [
     { ex: "ditado", titulo: "Ditado", texto: "Ouça e escreva. Mostra o que foi erro de escuta e o que foi de grafia.", tipos: ["ditado"], min: 5, som: true },
@@ -35,8 +36,8 @@ export const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
   { titulo: "Ler", dica: "Textos com áudio frase a frase e perguntas geradas do próprio texto.", itens: [
     { ex: "destaques", titulo: "Destaques que voltam", texto: "As frases que você destacou no leitor voltam espaçadas, com uma palavra escondida.", tipos: [], min: 3 },
     { ex: "historias", titulo: "Histórias com perguntas", texto: "Leia (ou ouça) e responda: lacunas, ordem das frases, o que está no texto.", tipos: ["historia"], min: 8 },
-    { ex: "licao", titulo: "Lição do seu material", texto: "Cole um texto ou abra .txt, .srt ou EPUB: palavras novas e perguntas.", tipos: ["tema"], min: 15 },
-    { ex: "legendas", titulo: "Vídeo com legenda", texto: "Abra um vídeo seu e a legenda: frase a frase, repetir e guardar palavras.", tipos: ["legenda"], min: 15, som: true },
+    { ex: "licao", titulo: "Lição do seu material", texto: "Cole um texto ou abra .txt, .srt ou EPUB: palavras novas e perguntas.", tipos: ["tema"], min: 15, material: true },
+    { ex: "legendas", titulo: "Vídeo com legenda", texto: "Abra um vídeo seu e a legenda: frase a frase, repetir e guardar palavras.", tipos: ["legenda"], min: 15, som: true, material: true },
   ] },
   { titulo: "Seu progresso", dica: "Ferramentas para decidir o que praticar.", itens: [
     { ex: "candidatos", titulo: "Palavras guardadas", texto: "As palavras que você guardou lendo ou ouvindo, com a frase de onde vieram.", tipos: [], min: 3 },
@@ -66,7 +67,8 @@ export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] 
   const foco = new Set(GRUPOS_DO_FOCO[lerObjetivo()?.foco ?? "tudo"]);
   const doFoco = new Set(GRUPOS.filter((g) => foco.has(g.titulo)).flatMap((g) => g.itens.map((c) => c.ex)));
   const preferir = <T extends { c: Cartao }>(l: T[]) => (doFoco.size && l.some((m) => doFoco.has(m.c.ex)) ? l.filter((m) => doFoco.has(m.c.ex)) : l);
-  const todos = GRUPOS.flatMap((g) => g.itens).filter((c) => c.tipos.length && passa(c, filtros) && !(c.ia && semIa));
+  // fora: os que pedem material próprio (no iPhone quase nunca há um vídeo com legenda à mão)
+  const todos = GRUPOS.flatMap((g) => g.itens).filter((c) => c.tipos.length && !c.material && passa(c, filtros) && !(c.ia && semIa));
   if (!todos.length) return null;
   const medidas = todos.map((c) => {
     let feitos = 0, certos = 0;
@@ -75,7 +77,10 @@ export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] 
   });
   const fracos = medidas.filter((m) => m.feitos >= 3 && m.taxa < 0.7).sort((a, b) => a.taxa - b.taxa);
   if (fracos.length) return { c: fracos[0].c, motivo: `Acerto de ${Math.round(fracos[0].taxa * 100)} % nas últimas duas semanas: é onde a prática rende mais.` };
-  const nunca = preferir(medidas.filter((m) => !m.feitos));
+  // e, entre os nunca feitos, os que cabem nos minutos do objetivo
+  const minutos = lerObjetivo()?.minutos ?? 0;
+  const cabem = <T extends { c: Cartao }>(l: T[]) => (minutos && l.some((m) => m.c.min <= minutos) ? l.filter((m) => m.c.min <= minutos) : l);
+  const nunca = preferir(cabem(medidas.filter((m) => !m.feitos)));
   if (nunca.length) {
     const dia = Math.floor(Date.now() / 86_400_000);
     return { c: nunca[dia % nunca.length].c, motivo: "Você não fez este nas últimas duas semanas: variar a habilidade ajuda a fixar." };

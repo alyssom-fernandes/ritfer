@@ -9,6 +9,10 @@
 // filtrado, o baralho atual (curDeck) e as chaves "ritfer:*" (ver o teste
 // oraculo/plano_limpo.py). Cartões que já estão noutro filtrado ficam de fora
 // (17.13), e a tela avisa quantos são. Quando o acúmulo zera, o filtrado some.
+//
+// O filtrado é achado pelo id guardado em "ritfer:recuperacao", e só vale se ainda for um
+// filtrado: "Recuperação" é palavra comum, e um baralho comum com esse nome nunca é
+// reconstruído nem apagado (01-B2). Se o nome estiver ocupado, o Anki cria "Recuperação+".
 
 use anki_proto::collection::OpChanges;
 use anki_proto::collection::OpChangesWithCount;
@@ -22,32 +26,59 @@ use anki_proto::generic;
 use serde_json::json;
 use serde_json::Value;
 
+use crate::agora_ms;
 use crate::Nucleo;
 use crate::Result;
 use crate::DECKS;
 
 pub const NOME_RECUPERACAO: &str = "Recuperação";
+const CHAVE: &str = "ritfer:recuperacao";
 const BUSCA: &str = "is:due -is:suspended -is:buried -deck:filtered";
 
 impl Nucleo {
+    /// O id do baralho, se ele existir e for filtrado; senão 0.
+    fn se_filtrado(&self, did: i64) -> i64 {
+        if did == 0 {
+            return 0;
+        }
+        let r: Result<anki_proto::decks::Deck> = self.ponte.chamar(DECKS, "get_deck", &DeckId { did });
+        match r {
+            Ok(d) if matches!(d.kind, Some(anki_proto::decks::deck::Kind::Filtered(_))) => d.id,
+            _ => 0,
+        }
+    }
+
+    /// O filtrado do plano: pelo id guardado; nas coleções de antes da chave, pelo nome.
     fn id_recuperacao(&self) -> i64 {
+        let guardado = self.ler_config(CHAVE).ok().and_then(|v| v["did"].as_i64()).unwrap_or(0);
+        let did = self.se_filtrado(guardado);
+        if did != 0 {
+            return did;
+        }
         let r: Result<DeckId> = self.ponte.chamar(
             DECKS,
             "get_deck_id_by_name",
             &generic::String { val: NOME_RECUPERACAO.into() },
         );
-        r.map(|d| d.did).unwrap_or(0)
+        self.se_filtrado(r.map(|d| d.did).unwrap_or(0))
+    }
+
+    fn contar_no(&self, did: i64) -> Result<usize> {
+        if did == 0 {
+            return Ok(0);
+        }
+        self.contar(&format!("did:{did}"))
     }
 
     /// Monta o filtrado com até `cota` cartões e o torna o baralho atual.
     pub(crate) fn plano_aplicar(&mut self, p: &Value) -> Result<Value> {
         let cota = p["cota"].as_u64().unwrap_or(0).min(9999) as u32;
         let fora = self.contar(BUSCA)?;
-        if fora == 0 && self.contar(&format!("\"deck:{NOME_RECUPERACAO}\""))? == 0 {
+        let existente = self.id_recuperacao();
+        if fora == 0 && self.contar_no(existente)? == 0 {
             self.plano_encerrar()?;
             return Ok(json!({ "encerrado": true, "motivo": "acúmulo zerado" }));
         }
-        let existente = self.id_recuperacao();
         let mut f: FilteredDeckForUpdate = self.ponte.chamar(
             DECKS,
             "get_or_create_filtered_deck",
@@ -64,18 +95,27 @@ impl Nucleo {
         }];
         f.config = Some(cfg);
         let r: OpChangesWithId = self.ponte.chamar(DECKS, "add_or_update_filtered_deck", &f)?;
+        if r.id != existente {
+            self.gravar_config(CHAVE, &json!({ "did": r.id, "mtime": agora_ms() }))?;
+        }
         let _: OpChanges = self.ponte.chamar(DECKS, "set_current_deck", &DeckId { did: r.id })?;
-        let no_filtrado = self.contar(&format!("\"deck:{NOME_RECUPERACAO}\""))?;
-        let em_outros = self.contar("is:due -is:suspended -is:buried deck:filtered")? - no_filtrado;
+        let nome = self
+            .ponte
+            .chamar::<anki_proto::decks::Deck>(DECKS, "get_deck", &DeckId { did: r.id })
+            .map(|d| d.name)
+            .unwrap_or_else(|_| NOME_RECUPERACAO.into());
+        let no_filtrado = self.contar_no(r.id)?;
+        let em_outros = self.contar("is:due -is:suspended -is:buried deck:filtered")?.saturating_sub(no_filtrado);
         Ok(json!({
             "deck_id": r.id,
-            "nome": NOME_RECUPERACAO,
+            "nome": nome,
             "cartoes": no_filtrado,
             "em_outros_filtrados": em_outros,
         }))
     }
 
-    /// Apaga o filtrado (os cartões voltam aos baralhos de origem, como no Anki).
+    /// Apaga o filtrado (os cartões voltam aos baralhos de origem, como no Anki). Um
+    /// baralho comum com o mesmo nome nunca é apagado.
     pub(crate) fn plano_encerrar(&mut self) -> Result<Value> {
         let did = self.id_recuperacao();
         if did == 0 {

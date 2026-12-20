@@ -4,10 +4,37 @@
   tempo médio medido no revlog. A data é estimativa, nunca promessa. O plano fica
   na coleção (chave ritfer:plano), para valer em todos os aparelhos (17.9).
 -->
+<script lang="ts" module>
+  import type { Plano, Resumo } from "./nucleo";
+
+  /** A conta do plano, também usada no Hoje (o estado do topo e o número no ícone do app). */
+  export function calcularPlano(resumo: Resumo, plano: Plano, feitasHoje: number) {
+    const segPorResposta = (resumo.media_ms_resposta ?? 8000) / 1000;
+    // o que já foi feito hoje conta: a cota do dia não encolhe enquanto se estuda
+    const v = Math.max(resumo.vencidos, 0) + feitasHoje;
+    let cota: number, dias: number, minutos: number;
+    if (plano.modo === "prazo") {
+      cota = Math.ceil(v / plano.dias);
+      dias = plano.dias;
+      minutos = Math.max(1, Math.ceil((cota * segPorResposta) / 60));
+    } else {
+      // a cota por tempo é o que cabe nos minutos, mas nunca mais do que há para revisar:
+      // com 5 vencidos, a sessão é de 5, não de 112
+      const cabe = Math.max(1, Math.floor((plano.minutos * 60) / segPorResposta));
+      cota = Math.min(cabe, v);
+      dias = Math.max(1, Math.ceil(v / cabe));
+      minutos = cota < cabe ? Math.max(1, Math.ceil((cota * segPorResposta) / 60)) : plano.minutos;
+    }
+    const d = new Date();
+    d.setDate(d.getDate() + dias - 1);
+    const termino = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d);
+    return { v, cota, dias, minutos, termino, segPorResposta, falta: Math.max(0, cota - feitasHoje) };
+  }
+</script>
+
 <script lang="ts">
   import { Tween } from "svelte/motion";
   import { cubicOut } from "svelte/easing";
-  import type { Plano, Resumo } from "./nucleo";
   import Dica from "./Dica.svelte";
 
   let {
@@ -15,42 +42,34 @@
     plano = $bindable(),
     aviso,
     feitasHoje,
+    novos = 0,
+    ocupado = false,
     oncomecar,
   }: {
     resumo: Resumo;
     plano: Plano;
     aviso: string;
     feitasHoje: number;
+    /** sem revisões vencidas: os cartões novos (e em aprendizado) que o "Estudar agora" abre */
+    novos?: number;
+    /** a sessão está abrindo (o núcleo pode estar preso numa sincronização) */
+    ocupado?: boolean;
     oncomecar: (meta: number) => void;
   } = $props();
 
   const PRAZOS = [7, 14, 21, 30];
   const TEMPOS = [10, 15, 20, 30];
-  const segPorResposta = $derived((resumo.media_ms_resposta ?? 8000) / 1000);
-  const ritmo = $derived(segPorResposta.toFixed(1).replace(".", ","));
-
-  const calculo = $derived.by(() => {
-    // o que já foi feito hoje conta: a cota do dia não encolhe enquanto se estuda
-    const v = Math.max(resumo.vencidos, 0) + feitasHoje;
-    if (plano.modo === "prazo") {
-      const cota = Math.ceil(v / plano.dias);
-      return { v, cota, dias: plano.dias, minutos: Math.max(1, Math.ceil((cota * segPorResposta) / 60)) };
-    }
-    const cota = Math.max(1, Math.floor((plano.minutos * 60) / segPorResposta));
-    return { v, cota, dias: Math.max(1, Math.ceil(v / cota)), minutos: plano.minutos };
-  });
-
-  const termino = $derived.by(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + calculo.dias - 1);
-    return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(d);
-  });
-
-  const falta = $derived(Math.max(0, calculo.cota - feitasHoje));
+  const calculo = $derived(calcularPlano(resumo, plano, feitasHoje));
+  const ritmo = $derived(calculo.segPorResposta.toFixed(1).replace(".", ","));
+  const termino = $derived(calculo.termino);
+  const falta = $derived(calculo.falta);
+  // sem nada vencido, a sessão de hoje são os novos: o número em destaque e o botão passam a eles
+  const soNovos = $derived(resumo.vencidos === 0 && falta === 0);
+  const destaque = $derived(soNovos && feitasHoje === 0 ? novos : calculo.cota);
   let ajustando = $state(false);
   const numero = (n: number) => new Intl.NumberFormat("pt-BR").format(n);
   const cotaAnimada = new Tween(0, { duration: 420, easing: cubicOut });
-  $effect(() => { cotaAnimada.target = calculo.cota; });
+  $effect(() => { cotaAnimada.target = destaque; });
 
   function escolher(modo: Plano["modo"], valor: number) {
     plano = modo === "prazo" ? { ...plano, modo, dias: valor } : { ...plano, modo, minutos: valor };
@@ -60,12 +79,24 @@
 <section class="plano" aria-labelledby="titulo-plano">
   <h2 id="titulo-plano">Sessão de hoje <Dica rotulo="Como a sessão é montada" texto="Os cartões que você tem mais chance de esquecer vêm primeiro. Para isso o app monta o baralho Recuperação, que se desfaz sozinho quando o atraso acaba. A contagem é do dia: as revisões que você já fez hoje entram nela." /></h2>
 
-  <p class="cota">
-    <span class="numero">{Math.round(cotaAnimada.current)}</span>
-    <span class="unidade">{calculo.cota === 1 ? "revisão" : "revisões"}<br />cerca de {calculo.minutos} min</span>
-  </p>
+  {#if soNovos && feitasHoje > 0}
+    <!-- as revisões do dia acabaram: o número é o que foi feito -->
+    <p class="cota">
+      <span class="numero">{feitasHoje}</span>
+      <span class="unidade">{feitasHoje === 1 ? "revisão feita" : "revisões feitas"}<br />hoje</span>
+    </p>
+  {:else}
+    <p class="cota">
+      <span class="numero">{Math.round(cotaAnimada.current)}</span>
+      {#if soNovos}
+        <span class="unidade">{destaque === 1 ? "cartão novo" : "cartões novos"}<br />{destaque ? "nada vencido hoje" : "tudo em dia"}</span>
+      {:else}
+        <span class="unidade">{calculo.cota === 1 ? "revisão" : "revisões"}<br />cerca de {calculo.minutos} min</span>
+      {/if}
+    </p>
+  {/if}
 
-  {#if feitasHoje > 0}
+  {#if feitasHoje > 0 && !soNovos}
     <div class="feito" aria-label={feitasHoje >= calculo.cota ? `Hoje: cota cumprida, ${feitasHoje} feitas` : `Hoje: ${feitasHoje} de ${calculo.cota}`}>
       <span class="trilho"><span class="cheio" style:width="{Math.min(100, (feitasHoje / Math.max(1, calculo.cota)) * 100)}%"></span></span>
       <span>
@@ -74,12 +105,16 @@
     </div>
   {/if}
 
-  <button class="comecar" onclick={() => oncomecar(falta > 0 ? falta : calculo.cota)}>
-    <span>
-      {#if feitasHoje === 0}Estudar agora{:else if falta > 0}Continuar: faltam {falta}{:else}Estudar mais um pouco{/if}
-    </span>
-    <kbd>Enter</kbd>
-  </button>
+  {#if !soNovos || novos > 0}
+    <button class="comecar" disabled={ocupado} aria-busy={ocupado} onclick={() => oncomecar(falta > 0 ? falta : calculo.cota)}>
+      <span>
+        {#if ocupado}Abrindo…{:else if soNovos}{feitasHoje === 0 ? "Estudar agora" : `Estudar ${novos} ${novos === 1 ? "novo" : "novos"}`}{:else if feitasHoje === 0}Estudar agora{:else if falta > 0}Continuar: faltam {falta}{:else}Estudar mais um pouco{/if}
+      </span>
+      <kbd>Enter</kbd>
+    </button>
+  {:else}
+    <p class="em-dia">As próximas revisões aparecem amanhã.</p>
+  {/if}
   {#if aviso}<p class="aviso-plano" role="status">{aviso}</p>{/if}
 
 
@@ -227,7 +262,14 @@
   /* ao apertar, o botão desce até a sombra, como uma tecla */
   .comecar:active { transform: translateY(3px); box-shadow: 0 0 0 var(--marca-sombra); }
   .comecar kbd { color: inherit; border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); font-stretch: 100%; }
+  .comecar:disabled { cursor: progress; opacity: 0.75; transform: none; }
+  .em-dia { margin: 0; color: var(--grafite); font-size: var(--t-1); }
   .aviso-plano { margin: 0; font-size: var(--t-1); color: var(--tinta); }
+  /* toque: 44 px de alvo sem mudar o desenho (a área cresce para fora com margem negativa) */
+  @media (pointer: coarse) {
+    .ajustar { min-height: 44px; padding-inline: 10px; margin: -10px -10px -10px 0; }
+    .modos button, .opcoes button { min-height: 44px; }
+  }
   .feito { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--e3); font-size: var(--t-1); color: var(--grafite); }
   .feito strong { color: var(--tinta); font-weight: 680; }
   .trilho { height: 6px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }

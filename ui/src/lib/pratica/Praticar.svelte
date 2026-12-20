@@ -96,6 +96,16 @@
   const passa = (c: Cartao) => passaFiltro(c, filtros);
   const escondidos = $derived(GRUPOS.flatMap((g) => g.itens).filter((c) => !passa(c)).length);
   const recomendado = $derived(recomendar(resumo, filtros, semIa));
+  const grupos = $derived(GRUPOS.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length));
+  // no celular, cada grupo é uma linha que abre (como a lista de Ajustes do iOS): os 27 cartões
+  // com descrição davam 5,6 telas; a descrição fica para o computador
+  const movel = matchMedia("(max-width: 44.9375em)").matches;
+  let abertos = $state<Set<string>>(new Set());
+  function alternarGrupo(t: string) {
+    const n = new Set(abertos);
+    if (n.has(t)) n.delete(t); else n.add(t);
+    abertos = n;
+  }
 </script>
 
 {#if aberto}
@@ -162,10 +172,21 @@
       </section>
     {/if}
 
-    {#each GRUPOS.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length) as g (g.titulo)}
-      <section class="grupo" aria-labelledby="grupo-{g.titulo}">
-        <h2 id="grupo-{g.titulo}" class="com-dica">{g.titulo} <Dica rotulo="Sobre {g.titulo}" texto={g.dica} /></h2>
-        <ul class="grade">
+    {#each grupos as g, n (g.titulo)}
+      {@const aberto = !movel || abertos.has(g.titulo)}
+      <section class="grupo" class:linha={movel} aria-labelledby="grupo-{n}">
+        {#if movel}
+          <h2 id="grupo-{n}" class="cabeca-grupo">
+            <button class="abre" aria-expanded={aberto} aria-controls="itens-{n}" onclick={() => alternarGrupo(g.titulo)}>
+              <span class="nome">{g.titulo}</span><span class="qtd">{g.itens.length}</span><span class="seta" aria-hidden="true">›</span>
+            </button>
+          </h2>
+        {:else}
+          <h2 id="grupo-{n}" class="com-dica">{g.titulo} <Dica rotulo="Sobre {g.titulo}" texto={g.dica} /></h2>
+        {/if}
+        {#if aberto}
+        {#if movel}<p class="dica-grupo">{g.dica}</p>{/if}
+        <ul class="grade" id="itens-{n}">
           {#each g.itens as c (c.ex)}
             <li>
               <button class="ex" onclick={() => abrir(c.ex, c.arg)}>
@@ -177,6 +198,7 @@
             </li>
           {/each}
         </ul>
+        {/if}
       </section>
     {/each}
   </div>
@@ -201,5 +223,24 @@
   .recomendado h2 { font-size: var(--t2); margin: 0 0 var(--e3); }
   .destaque { box-shadow: var(--sombra-palco), inset 0 0 0 2px var(--marca); }
   .motivo { color: var(--ritmo); font-size: var(--t-1); font-weight: 600; margin-top: 4px; }
+  /* celular: grupos em linhas que abrem; cartões sem descrição, mais baixos */
+  .grupo.linha { margin-bottom: var(--e2); }
+  .cabeca-grupo { margin: 0 !important; }
+  .abre { width: 100%; min-height: 52px; display: flex; align-items: center; gap: var(--e2); font: inherit; font-size: var(--t1); font-weight: 680; color: var(--tinta); text-align: left;
+    background: var(--superficie); border: 0; border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: 0 var(--e4); cursor: pointer; }
+  .abre .nome { flex: 1; }
+  .abre .qtd { color: var(--grafite); font-size: var(--t-1); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .abre .seta { color: var(--grafite); font-size: var(--t2); line-height: 1; transition: transform var(--d-rapida); }
+  .abre[aria-expanded="true"] .seta { transform: rotate(90deg); }
+  .dica-grupo { color: var(--grafite); font-size: var(--t-1); margin: var(--e2) var(--e1); }
+  .linha .grade { gap: var(--e2); }
+  .linha .ex { padding: var(--e3) var(--e4); min-height: 52px; }
+  .linha .ex .texto { display: none; }
+  .linha .ex .meta { margin-top: 0; }
+  @media (max-width: 44.9375em) {
+    .hoje, .filtros { margin-bottom: var(--e3); }
+    .recomendado { margin-bottom: var(--e4); }
+    .recomendado h2 { font-size: var(--t1); margin-bottom: var(--e2); }
+  }
   .trilha-nota { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e5); }
 </style>

@@ -8,11 +8,12 @@
 <script lang="ts">
   import { onMount, untrack } from "svelte";
   import Dica from "../lib/Dica.svelte";
+  import Icone from "../lib/Icone.svelte";
   import { fly } from "../lib/movimento.svelte";
   import { quintOut } from "svelte/easing";
   import {
-    baixarBackup, emPwa, importarColecao, nucleo, podeBaixarBackup, podeImportar,
-    type Backup, type Estado, type ItemSync, type Resumo, type ResultadoSync,
+    baixarBackup, emPwa, entregarArquivo, exportarParaAnki, importarColecao, nucleo, podeBaixarBackup, podeImportar,
+    type Backup, type Backups, type Estado, type EstadoMidia, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { gravarSom, somLigado, tique } from "../lib/som";
   import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
@@ -34,6 +35,9 @@
   } = $props();
 
   let backups = $state<Backup[]>([]);
+  /** o total ocupado e o limite deste aparelho (5 no PWA, 30 no app) */
+  let infoBackups = $state<Backups | null>(null);
+  let midia = $state<EstadoMidia | null>(null);
   let historico = $state<ItemSync[]>([]);
   let resumo = $state<Resumo | null>(null);
   let ocupado = $state<string | null>(null);
@@ -125,13 +129,21 @@
   const numero = new Intl.NumberFormat("pt-BR");
 
   async function recarregar() {
-    [backups, historico, resumo] = await Promise.all([
-      nucleo.backups().catch(() => []),
+    [infoBackups, historico, resumo, midia] = await Promise.all([
+      nucleo.backupsTudo().catch(() => null),
       nucleo.historicoSync().catch(() => []),
       nucleo.resumo().catch(() => null),
+      estado?.servidor ? nucleo.estadoMidia().catch(() => null) : Promise.resolve(null),
     ]);
+    backups = infoBackups?.itens ?? [];
   }
   onMount(recarregar);
+  // a mídia sincroniza em segundo plano depois da normal: com a Conta aberta, a linha acompanha
+  $effect(() => {
+    if (!midia?.ativa || secao !== "conta") return;
+    const t = setInterval(async () => { midia = await nucleo.estadoMidia().catch(() => null); }, 2000);
+    return () => clearInterval(t);
+  });
 
   async function tarefa(nome: string, f: () => Promise<void>) {
     erro = "";
@@ -174,6 +186,7 @@
       if (r.subiram) partes.push(`${r.subiram} ${r.subiram === 1 ? "revisão subiu" : "revisões subiram"}`);
       if (r.desceram) partes.push(`${r.desceram} ${r.desceram === 1 ? "revisão desceu" : "revisões desceram"}`);
       aviso = partes.length ? `Sincronizado: ${partes.join(", ")}.` : "Sincronizado. Nada mudou.";
+      if (r.erro_juncao || r.segunda) aviso += " Os ajustes do app sobem na próxima sincronização.";
     } else if (r.resultado === "pede_enviar_tudo" || r.resultado === "pede_receber_tudo") {
       // um lado vazio: não há o que escolher (o núcleo guarda um backup antes)
       await nucleo.sincronizarCompleta(r.resultado === "pede_enviar_tudo" ? "enviar" : "receber");
@@ -189,19 +202,50 @@
     aviso = "Sincronização completa feita. O backup de antes está na lista de backups.";
   });
 
-  // Levar para o Anki: um backup novo (a coleção inteira, com o histórico) e o botão de salvar.
-  // São dois toques porque o iPhone só abre a folha de compartilhar logo depois de um toque.
+  // Levar para o Anki: a coleção inteira, com o histórico, num arquivo fora da lista de backups
+  // (não ocupa espaço depois de entregue). São dois toques porque o iPhone só abre a folha de
+  // compartilhar logo depois de um toque; os bytes esperam aqui, fora do $state (não viram proxy).
   let paraAnki = $state<{ nome: string; bytes: number } | null>(null);
+  let bytesParaAnki: Uint8Array | null = null;
   const prepararParaAnki = () => tarefa("anki", async () => {
-    paraAnki = await nucleo.backupCriar();
+    const r = await exportarParaAnki();
+    bytesParaAnki = r.dados;
+    paraAnki = { nome: r.nome, bytes: r.dados.byteLength };
   });
-  async function salvar(nome: string) {
+  function largarParaAnki() {
+    paraAnki = null;
+    bytesParaAnki = null;
+  }
+  async function salvarParaAnki() {
+    if (!paraAnki || !bytesParaAnki) return;
     try {
-      if ((await baixarBackup(nome)) === "salvo" && paraAnki?.nome === nome) aviso = "Arquivo entregue. No Anki do computador: Arquivo, Importar.";
+      if ((await entregarArquivo(bytesParaAnki, paraAnki.nome)) === "salvo") {
+        largarParaAnki();
+        aviso = "Arquivo entregue. No Anki do computador: Arquivo, Importar.";
+      }
     } catch (e) {
       erro = e instanceof Error ? e.message : String(e);
     }
   }
+  async function salvar(nome: string) {
+    try {
+      await baixarBackup(nome);
+    } catch (e) {
+      erro = e instanceof Error ? e.message : String(e);
+    }
+  }
+
+  const dicaBackups = $derived(
+    "Cópias completas, com mídia, no formato do Anki (.colpkg), guardadas na pasta do app neste aparelho. " +
+    `O Ritfer guarda as ${infoBackups?.limite ?? 30} mais recentes` +
+    (infoBackups?.teto_bytes ? `, até ${mb(infoBackups.teto_bytes)} somadas` : "") +
+    ", e faz uma antes de cada troca de coleção.");
+  let apagando = $state<string | null>(null);
+  const apagar = (b: Backup) => tarefa("apagar", async () => {
+    await nucleo.backupApagar(b.nome);
+    apagando = null;
+    aviso = `Backup apagado (${mb(b.bytes)} liberados).`;
+  });
 
   const criarBackup = () => tarefa("backup", async () => {
     erroBackup = "";
@@ -299,16 +343,36 @@
     return SECOES.filter((x) => !q || semAcento(`${x.rotulo} ${x.palavras}`).includes(q))
       .map((x) => ({ ...x, resumo: resumoSecao[x.id]?.texto ?? "", ruim: resumoSecao[x.id]?.ruim ?? false }));
   });
+  /** Voz e áudio: a Voz do Google e o áudio sem internet abrem numa página própria (07-13) */
+  let subVoz = $state<"google" | "offline" | null>(null);
+  const SUBVOZ = { google: "Voz do Google", offline: "Áudio sem internet" } as const;
   function abrir(id: Secao) {
+    // o aviso de uma seção não segue para a outra
+    if (id !== secao) { aviso = ""; erro = ""; }
     secao = id;
     secaoAberta = true;
+    subVoz = null;
+    scrollTo(0, 0);
+  }
+  function abrirSubVoz(id: "google" | "offline") {
+    subVoz = id;
+    scrollTo(0, 0);
+  }
+  // no celular, com uma seção aberta, o título é o da seção, e o voltar leva um nível acima (07-16)
+  const tituloAberto = $derived(subVoz ? SUBVOZ[subVoz] : SECOES.find((x) => x.id === secao)?.rotulo ?? "Ajustes");
+  function voltarUmNivel() {
+    if (subVoz) subVoz = null;
+    else secaoAberta = false;
     scrollTo(0, 0);
   }
 </script>
 
-<div class="pagina dados">
+<div class="pagina dados" class:secao-aberta={secaoAberta}>
+  {#if secaoAberta}
+    <button class="voltar-pagina so-celular" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={18} /> {subVoz ? "Voz e áudio" : "Ajustes"}</button>
+  {/if}
   <header class="pagina-cabeca">
-    <h1 tabindex="-1">Ajustes</h1>
+    <h1 tabindex="-1"><span class="titulo-geral">Ajustes</span><span class="titulo-aberto">{tituloAberto}</span></h1>
   </header>
 
 
@@ -328,16 +392,23 @@
     {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com "{busca}".</p>{/if}
   </nav>
   <div class="conteudo">
-  <button class="voltar discreto" onclick={() => (secaoAberta = false)}>‹ Ajustes</button>
   <div class="secoes">
   {#if secao === "conta"}
   <section class="bloco" aria-labelledby="t-sync">
-    <h2 id="t-sync">Conta e sincronização</h2>
+    <h2 id="t-sync" class="repete">Conta e sincronização</h2>
     {#if estado?.servidor}
       <p class="linha-estado">
         Sincroniza com <strong>{estado.servidor.endpoint ?? "o AnkiWeb"}</strong>
         como <strong>{estado.servidor.usuario}</strong>.
       </p>
+      {#if midia && midia.estado !== "parada"}
+        <p class="nota midia" class:ruim={midia.estado === "erro"} role="status">
+          Mídia: {midia.estado === "sincronizando" ? "sincronizando…" : midia.estado === "em_dia" ? "em dia" : "a última sincronização falhou"}
+        </p>
+        {#if midia.estado === "erro" && midia.erro}
+          <details class="tecnico"><summary>Detalhe técnico</summary><p>{midia.erro}</p></details>
+        {/if}
+      {/if}
       {#if !online}
         <div class="quadro ruim" role="status">
           <strong>Este aparelho está sem internet.</strong>
@@ -375,7 +446,8 @@
       <p class="linha-estado">Entre com a sua conta do <strong>AnkiWeb</strong> (a mesma do Anki e do AnkiDroid) para estudar
         também em outros aparelhos.</p>
       <form class="login" onsubmit={(e) => { e.preventDefault(); entrar(); }}>
-        <label>Servidor<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" title="Deixe em branco para usar o AnkiWeb. Para um servidor próprio, escreva o endereço dele." /></label>
+        <!-- no PWA a conexão passa pelo retransmissor, que só fala com o AnkiWeb (06-18) -->
+        {#if !emPwa}<label>Servidor<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" title="Deixe em branco para usar o AnkiWeb. Para um servidor próprio, escreva o endereço dele." /></label>{/if}
         <label>E-mail da conta<input bind:value={form.usuario} autocomplete="username" required /></label>
         <label>Senha<input bind:value={form.senha} type="password" autocomplete="current-password" required /></label>
         <button class="primario" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
@@ -438,8 +510,8 @@
     <p class="linha-estado">Seus cartões com todo o histórico de revisões, num arquivo que o Anki importa. Ao importar, a coleção do Anki é trocada por esta; ele guarda um backup da anterior.</p>
     <div class="acoes">
       {#if paraAnki}
-        <button class="primario" onclick={() => salvar(paraAnki!.nome)}>Salvar o arquivo ({mb(paraAnki.bytes)})</button>
-        <button class="discreto" onclick={() => (paraAnki = null)}>Cancelar</button>
+        <button class="primario" onclick={salvarParaAnki}>Salvar o arquivo ({mb(paraAnki.bytes)})</button>
+        <button class="discreto" onclick={largarParaAnki}>Cancelar</button>
       {:else}
         <button class="primario" onclick={prepararParaAnki} disabled={!!ocupado || !estado?.aberta}>
           {ocupado === "anki" ? "Preparando o arquivo…" : "Preparar o arquivo"}
@@ -449,7 +521,7 @@
   </section>
   {/if}
   <section class="bloco" aria-labelledby="t-backups">
-    <h2 id="t-backups" class="com-dica">Seus dados e backups <Dica rotulo="Sobre os backups" texto="Cópias completas, com mídia, no formato do Anki (.colpkg), guardadas na pasta do app neste aparelho. O Ritfer guarda as 30 mais recentes e faz uma antes de cada troca de coleção." /></h2>
+    <h2 id="t-backups" class="com-dica">Seus dados e backups <Dica rotulo="Sobre os backups" texto={dicaBackups} /></h2>
     <p class="linha-estado">Cópias completas guardadas neste aparelho; não sobem para o AnkiWeb.</p>
     {#if erroBackup}
       <div class="quadro ruim" role="alert">
@@ -465,6 +537,7 @@
       </button>
     </div>
     {#if backups.length}
+      {#if infoBackups?.total_bytes != null}<p class="nota">{backups.length} {backups.length === 1 ? "backup ocupa" : "backups ocupam"} {mb(infoBackups.total_bytes)} neste aparelho.</p>{/if}
       <ul class="lista">
         {#each todosBackups ? backups : backups.slice(0, 5) as b (b.nome)}
           <li>
@@ -476,16 +549,26 @@
                 <button class="perigo" onclick={() => restaurar(b)} disabled={!!ocupado}>Restaurar mesmo</button>
                 <button class="discreto" onclick={() => (confirmar = null)}>Cancelar</button>
               </span>
+            {:else if apagando === b.nome}
+              <span class="confirmar">
+                <button class="perigo" onclick={() => apagar(b)} disabled={!!ocupado}>Apagar mesmo</button>
+                <button class="discreto" onclick={() => (apagando = null)}>Cancelar</button>
+              </span>
             {:else}
               <span class="linha-acoes">
                 {#if podeBaixarBackup}<button class="discreto" onclick={() => salvar(b.nome)} disabled={!!ocupado}>Baixar</button>{/if}
-                <button class="discreto" onclick={() => { confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
+                <button class="discreto" onclick={() => { apagando = null; confirmar = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Restaurar</button>
+                <button class="discreto" onclick={() => { confirmar = null; apagando = b.nome; requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".confirmar .discreto")?.focus()); }} disabled={!!ocupado}>Apagar</button>
               </span>
             {/if}
             {#if confirmar === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
                 A coleção deste aparelho{#if resumo}{" "}({numero.format(resumo.cartoes)} cartões){/if} será trocada pela deste backup,
                 de {quando.format(new Date(b.quando_ms))}. Antes, o Ritfer guarda um backup da atual.
+              </p>
+            {:else if apagando === b.nome}
+              <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
+                O backup de {quando.format(new Date(b.quando_ms))} sai deste aparelho e libera {mb(b.bytes)}. Não dá para desfazer.
               </p>
             {/if}
           </li>
@@ -638,7 +721,12 @@
 
   </section>
   {/if}
-  {#if secao === "voz"}
+  {#if secao === "voz" && subVoz}
+    <div class="bloco-sub">
+      <button class="voltar-pagina so-largo" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={18} /> Voz e áudio</button>
+      {#if subVoz === "google"}<VozGoogle />{:else}<AudioOffline />{/if}
+    </div>
+  {:else if secao === "voz"}
   <section class="bloco" aria-labelledby="t-voz">
     <h2 id="t-voz" class="com-dica">Voz dos cartões <Dica rotulo="Sobre a voz" texto="Cartões com {'{{tts}}'} do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura dos outros, com uma voz para a pergunta e outra para a resposta. As vozes são as do sistema; as marcadas como naturais soam melhor." /></h2>
     {#if !temVoz() || !vozes.length}
@@ -689,8 +777,18 @@
       </div>
     {/if}
   </section>
-  <VozGoogle />
-  <AudioOffline />
+  <nav class="bloco subpaginas" aria-label="Mais de voz e áudio">
+    <button onclick={() => abrirSubVoz("google")}>
+      <span class="texto"><strong>Voz do Google</strong><span>Vozes neurais gravadas no próprio cartão</span></span>
+      <span class="seta" aria-hidden="true">›</span>
+    </button>
+    {#if emPwa}
+      <button onclick={() => abrirSubVoz("offline")}>
+        <span class="texto"><strong>Áudio sem internet</strong><span>Os pacotes da prática, para usar offline</span></span>
+        <span class="seta" aria-hidden="true">›</span>
+      </button>
+    {/if}
+  </nav>
   {/if}
   {#if secao === "ia"}<ChaveIa />{/if}
   {#if secao === "metas"}<Habito />{/if}
@@ -741,15 +839,30 @@
   /* as seções da escolha em colunas que se encaixam, quando há largura */
   .secoes { columns: 2 460px; column-gap: var(--e4); }
   .secoes > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
-  .voltar { display: none; }
+  /* os voltar seguem o das outras telas (Icone "voltar"); o botão daqui não tem borda */
+  .voltar-pagina { border: 0; padding: 6px 8px 6px 2px; }
+  .so-celular, .titulo-aberto { display: none; }
+  .subpaginas { display: grid; gap: 0; }
+  .subpaginas button {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--e3);
+    text-align: left; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0;
+    padding: 12px 2px; min-height: 52px; font-weight: 450;
+  }
+  .subpaginas button:last-child { border-bottom: 0; }
+  .subpaginas .seta { font-size: 1.4em; line-height: 1; color: var(--grafite); }
+  .midia.ruim { color: var(--nota-1-texto); }
   @media (max-width: 44.9375em) {
+    .secao-aberta .so-celular { display: inline-flex; }
+    .so-largo { display: none; }
+    .secao-aberta .titulo-geral { display: none; }
+    .secao-aberta .titulo-aberto { display: inline; }
+    .ajustes.aberto .repete { display: none; }
     .ajustes { grid-template-columns: 1fr; gap: var(--e3); }
     .menu { position: static; }
     .menu li button { padding: 14px 12px; border-bottom: 1px solid var(--linha); border-radius: 0; }
     .menu li button.ativa { background: none; }
     .ajustes.aberto .menu { display: none; }
     .ajustes:not(.aberto) .conteudo { display: none; }
-    .voltar { display: inline-block; margin: 0 0 var(--e2) calc(-1 * var(--e2)); }
   }
   h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
   .titulo-lista { margin: var(--e4) 0 0; font-size: var(--t0); font-weight: 600; color: var(--grafite); }

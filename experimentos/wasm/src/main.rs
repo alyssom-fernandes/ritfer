@@ -55,8 +55,13 @@ pub unsafe extern "C" fn ritfer_liberar(texto: *mut c_char) {
 fn main() {
     // a página de teste do 0.5 abre a coleção por caminho (no sistema de arquivos do emscripten)
     let mut nucleo = match Nucleo::novo(DESCRIPTORS) {
-        // /dados é o IndexedDB da página (IDBFS); os backups e o login ficam em /dados/app
-        Ok(n) => n.permitir_caminhos(true).com_pasta_dados("/dados/app"),
+        // /dados é o IndexedDB da página (IDBFS); os backups e o login ficam em /dados/app.
+        // Tudo em /dados vai para a memória a cada abertura, então o PWA guarda poucos
+        // backups: 5, e no máximo 256 MB somados (o mais novo fica sempre)
+        Ok(n) => n
+            .permitir_caminhos(true)
+            .com_pasta_dados("/dados/app")
+            .com_limite_backups(5, Some(256 * 1024 * 1024)),
         Err(e) => {
             eprintln!("ritfer: falha ao iniciar o rslib: {e:#}");
             return;

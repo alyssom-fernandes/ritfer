@@ -8,7 +8,7 @@
 // [sound:arquivo] viram uma lista que o app toca, fora do iframe.
 
 import { origemMidia, urlMidia } from "./nucleo";
-import { semFalas } from "./voz";
+import { falasDoCartao, semFalas, TTS, type Fala } from "./voz";
 
 const SOM = /\[sound:([^\]]+)\]/g;
 
@@ -16,14 +16,69 @@ export function sons(html: string): string[] {
   return [...html.matchAll(SOM)].map((m) => m[1]);
 }
 
-function semSons(html: string): string {
-  return html.replace(SOM, "");
+/** `[sound:x.mp4]` é vídeo: o Anki o mostra no cartão, em vez de tocar só o som. */
+export function ehVideo(nome: string): boolean {
+  return /\.(mp4|webm|mov|m4v|ogv)$/i.test(nome.trim());
 }
 
-/** Troca `src="arquivo.jpg"` relativo pelo endereço da mídia da coleção. */
+/** O que se ouve num lado, na ordem em que aparece no HTML: sons e falas {{tts}} misturados,
+ *  como no Anki. `pos` é a posição no HTML (o verso separa a pergunta da resposta por ela). */
+export type ItemAudio = ({ som: string } | { fala: Fala & { voz?: string } }) & { pos: number };
+export function sequenciaDeAudio(html: string): ItemAudio[] {
+  const itens: ItemAudio[] = [];
+  for (const m of html.matchAll(SOM)) if (!ehVideo(m[1])) itens.push({ som: m[1], pos: m.index ?? 0 });
+  for (const m of html.matchAll(TTS)) {
+    const [fala] = falasDoCartao(m[0]);
+    if (fala) itens.push({ fala, pos: m.index ?? 0 });
+  }
+  return itens.sort((a, b) => a.pos - b.pos);
+}
+
+function semSons(html: string): string {
+  return html.replace(SOM, (_t, nome: string) => ehVideo(nome)
+    ? `<video class="ritfer-video" controls playsinline preload="metadata" data-nome="${escAttr(nome)}" src="${escAttr(urlMidia(nome))}"></video>`
+    : "");
+}
+
+function escAttr(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+/** Nome cru de deck antigo ("50% off.jpg") não é URI válida: fica como está, sem travar o cartão. */
+function decod(s: string): string {
+  try { return decodeURIComponent(s); } catch { return s; }
+}
+
+/** Endereço de mídia que cabe em `url(...)` com ou sem aspas e dentro de `style="..."`. */
+function urlParaCss(nome: string): string {
+  return urlMidia(decod(nome)).replace(/[()'"\s\\]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")}`);
+}
+
+/** CSS do modelo: `url(_fonte.ttf)`, `url(_fundo.png)` e `@import "_estilo.css"` relativos
+ *  apontam para a mídia da coleção, como no Anki (sem isso seriam lidos contra a página do app). */
+function cssComMidia(css: string): string {
+  return css
+    .replace(/@import\s+(["'])(?!https?:|data:|blob:|\/)([^"']+)\1/gi, (_t, _q, nome: string) => `@import url("${urlParaCss(nome)}")`)
+    .replace(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^"')]+?))\s*\)/gi, (t, duplas?: string, simples?: string, cru?: string) => {
+      const nome = (duplas ?? simples ?? cru ?? "").trim();
+      if (!nome || /^(https?:|data:|blob:|\/|#)/i.test(nome)) return t;
+      const q = duplas !== undefined ? '"' : simples !== undefined ? "'" : "";
+      return `url(${q}${urlParaCss(nome)}${q})`;
+    });
+}
+
+/** Troca `src="arquivo.jpg"` relativo pelo endereço da mídia da coleção; e os `url()`
+ *  relativos do CSS que vem no próprio campo (`<style>` e `style="..."`). */
 function midiaAbsoluta(html: string): string {
-  return html.replace(/(\ssrc\s*=\s*)(["'])(?!https?:|data:|\/)([^"']+)\2/gi,
-    (_t, a: string, q: string, nome: string) => `${a}${q}${urlMidia(decodeURIComponent(nome))}${q}`);
+  return html
+    .replace(/(\ssrc\s*=\s*)(["'])(?!https?:|data:|blob:|\/)([^"']+)\2/gi,
+      (_t, a: string, q: string, nome: string) => `${a}${q}${urlMidia(decod(nome))}${q}`)
+    .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_t, a: string, css: string, b: string) => a + cssComMidia(css) + b)
+    .replace(/(\sstyle\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi, (t, a: string, duplas?: string, simples?: string) => {
+      const css = duplas ?? simples ?? "";
+      if (!/url\(/i.test(css)) return t;
+      return duplas !== undefined ? `${a}"${cssComMidia(css)}"` : `${a}'${cssComMidia(css)}'`;
+    });
 }
 
 /** No verso, a pergunta (antes de <hr id=answer>) e a resposta ganham invólucros: a
@@ -47,9 +102,9 @@ export function imagensAMedir(html: string): string[] {
   const doc = new DOMParser().parseFromString(`<!DOCTYPE html><body>${html}</body>`, "text/html");
   const cont = doc.getElementById("image-occlusion-container");
   const nome = cont?.querySelector("img")?.getAttribute("src");
-  if (!cont || !nome || tamanhos.has(decodeURIComponent(nome))) return [];
+  if (!cont || !nome || tamanhos.has(decod(nome))) return [];
   const emPixels = [...cont.ownerDocument.querySelectorAll<HTMLElement>("[data-shape]")].some(emPixel);
-  return emPixels ? [decodeURIComponent(nome)] : [];
+  return emPixels ? [decod(nome)] : [];
 }
 export async function medirImagens(nomes: string[]): Promise<void> {
   await Promise.all(nomes.map((nome) => new Promise<void>((pronto) => {
@@ -92,7 +147,7 @@ export function oclusaoEmCss(html: string): string {
   doc.querySelectorAll("button").forEach((e) => e.remove());
   cont.classList.add("ritfer-io");
   const nomeImg = cont.querySelector("img")?.getAttribute("src");
-  const tam = nomeImg ? tamanhos.get(decodeURIComponent(nomeImg)) : undefined;
+  const tam = nomeImg ? tamanhos.get(decod(nomeImg)) : undefined;
   for (const d of doc.querySelectorAll<HTMLElement>("[data-shape]")) {
     const tipo = d.classList.contains("cloze") ? "ativa" : d.classList.contains("cloze-highlight") ? "destaque" : "inativa";
     if (tipo === "inativa" && d.getAttribute("data-occludeinactive") !== "1") continue;
@@ -132,12 +187,16 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   const origem = origemMidia();
   let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html))));
   if (lado === "verso") corpo = marcarResposta(corpo);
+  // base-uri e form-action: o cartão não troca a base dos links nem envia formulário
+  // (o sandbox já barra o envio; a CSP fecha também o caminho do <base>)
   const csp = [
     "default-src 'none'",
-    "style-src 'unsafe-inline'",
+    `style-src 'unsafe-inline' ${origem}`,
     `img-src ${origem} data:`,
     `media-src ${origem}`,
     `font-src ${origem} data:`,
+    "base-uri 'none'",
+    "form-action 'none'",
   ].join("; ");
   // O cartão mantém a fonte e o tamanho do próprio modelo do Anki. O app só
   // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno, e
@@ -174,9 +233,13 @@ code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
 .typeBad{background:#ffd3cd;color:#3d0b05;border-radius:3px}
 .typeMissed{background:#dfe0e8;color:#171a2c;border-radius:3px}
 #typearrow{opacity:.6}
+video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;margin:8px auto}
+/* frente que revela com um toque (o app marca html.revelar-toque): o iPhone só entrega o
+   toque a um elemento "clicável", e o cursor de mão diz isso a ele */
+html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ritfer-aviso{font-size:15px;opacity:.75}
 hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(239,237,255,.16)" : "rgba(42,37,96,.14)"};margin:22px 0}
 ${animacao}</style>
-<style>${css}</style><style>${tema}</style>
+<style>${cssComMidia(css)}</style><style>${tema}</style>
 </head><body><div class="card">${corpo}</div></body></html>`;
 }

@@ -13,7 +13,7 @@
 
 export interface Fala { texto: string; lang?: string; vozes?: string[]; velocidade?: number }
 
-const TTS = /\[anki:tts([^\]]*)\]([\s\S]*?)\[\/anki:tts\]/g;
+export const TTS = /\[anki:tts([^\]]*)\]([\s\S]*?)\[\/anki:tts\]/g;
 
 /** As marcas {{tts}} do HTML, na ordem. */
 export function falasDoCartao(html: string): Fala[] {
@@ -135,6 +135,17 @@ function escolherVoz(vozes: SpeechSynthesisVoice[], f: Fala, preferida?: string)
   return undefined;
 }
 
+/** Onde instalar uma voz, pelo sistema deste aparelho (o caminho do Windows não serve no iPhone). */
+export function ondeInstalarVoz(): string {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) return "No iPhone: Ajustes > Acessibilidade > Conteúdo Falado > Vozes.";
+  if (/Android/.test(ua)) return "No Android: Configurações > Acessibilidade > Saída de texto para fala.";
+  if (/Macintosh/.test(ua)) return "No Mac: Ajustes do Sistema > Acessibilidade > Conteúdo Falado.";
+  if (/Windows/.test(ua)) return "No Windows: Configurações > Hora e idioma > Fala.";
+  return "Instale uma voz desse idioma nos ajustes do sistema.";
+}
+
 let fila = 0;
 
 /** Os idiomas que têm voz neste aparelho ("pt-BR", "en-US"...), sem repetir. */
@@ -186,7 +197,14 @@ export interface Gravacao { parar: () => Promise<Blob> }
 export async function gravar(): Promise<Gravacao> {
   const fluxo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
   const pedacos: Blob[] = [];
-  const rec = new MediaRecorder(fluxo);
+  let rec: MediaRecorder;
+  try {
+    rec = new MediaRecorder(fluxo);
+  } catch (e) {
+    // o gravador não nasceu: o microfone não pode ficar aberto
+    fluxo.getTracks().forEach((t) => t.stop());
+    throw e;
+  }
   rec.ondataavailable = (e) => e.data.size && pedacos.push(e.data);
   rec.start();
   return {

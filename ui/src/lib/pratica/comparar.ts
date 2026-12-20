@@ -14,20 +14,40 @@ import { dicionario } from "../idioma/pacote";
 const CONTRACOES: [RegExp, string][] = [
   [/\bcan't\b/g, "can not"], [/\bcannot\b/g, "can not"], [/\bwon't\b/g, "will not"], [/\bshan't\b/g, "shall not"],
   [/\bain't\b/g, "is not"], [/n't\b/g, " not"], [/'re\b/g, " are"], [/'ve\b/g, " have"], [/'ll\b/g, " will"],
-  [/\bi'm\b/g, "i am"], [/'d\b/g, " would"], [/\blet's\b/g, "let us"],
-  [/\b(it|that|what|there|here|he|she|who|where|how)'s\b/g, "$1 is"],
+  // 'd pode ser would ou had, e 's pode ser is ou has: ficam como "'d" e "'s", que casam com os dois
+  [/\bi'm\b/g, "i am"], [/'d\b/g, " 'd"], [/\blet's\b/g, "let us"],
+  [/\b(it|that|what|there|here|he|she|who|where|how)'s\b/g, "$1 's"],
   [/\bgonna\b/g, "going to"], [/\bwanna\b/g, "want to"], [/\bgotta\b/g, "got to"], [/\bkinda\b/g, "kind of"],
   [/\blotta\b/g, "lot of"], [/\bgimme\b/g, "give me"], [/\blemme\b/g, "let me"], [/\bdunno\b/g, "do not know"],
   [/'em\b/g, "them"], [/\bok\b/g, "okay"], [/\bcoulda\b/g, "could have"], [/\bshoulda\b/g, "should have"], [/\bwoulda\b/g, "would have"],
 ];
-const NUMEROS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const UNIDADES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+  "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const DEZENAS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+/** 0 a 100 por extenso (21 = twenty one, como o hífen vira espaço) */
+function porExtenso(n: number): string {
+  if (n < 20) return UNIDADES[n];
+  if (n === 100) return "one hundred";
+  return DEZENAS[Math.floor(n / 10)] + (n % 10 ? " " + UNIDADES[n % 10] : "");
+}
+const ORDINAL_IRREGULAR: Record<string, string> = { one: "first", two: "second", three: "third", five: "fifth", eight: "eighth", nine: "ninth", twelve: "twelfth" };
+/** 4th = fourth, 21st = twenty first, 40th = fortieth */
+function ordinal(n: number): string {
+  const ws = porExtenso(n).split(" ");
+  const u = ws.pop()!;
+  const o = ORDINAL_IRREGULAR[u] ?? (u.endsWith("y") ? u.slice(0, -1) + "ieth" : u + "th");
+  return [...ws, o].join(" ");
+}
+/** o que vale o mesmo dos dois lados: a contração ambígua e as duas formas por extenso */
+const AMBIGUAS: Record<string, string[]> = { "'d": ["would", "had"], "'s": ["is", "has"] };
+const iguais = (a: string, b: string) => a === b || !!AMBIGUAS[a]?.includes(b) || !!AMBIGUAS[b]?.includes(a);
 
 /** Minúsculas, apóstrofos retos, contrações por extenso, números pequenos por extenso, sem pontuação. */
 export function normalizar(t: string): string[] {
   let s = t.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
   for (const [re, por] of CONTRACOES) s = s.replace(re, por);
-  s = s.replace(/\b(\d{1,2})\b/g, (m, n) => NUMEROS[Number(n)] ?? m);
-  return s.replace(/[^a-z0-9' -]/g, " ").replace(/-/g, " ").split(/\s+/).map((w) => w.replace(/^'+|'+$/g, "")).filter(Boolean);
+  s = s.replace(/\b(\d{1,3})(st|nd|rd|th)?\b/g, (m, n, o) => (Number(n) <= 100 ? (o ? ordinal(Number(n)) : porExtenso(Number(n))) : m));
+  return s.replace(/[^a-z0-9' -]/g, " ").replace(/-/g, " ").split(/\s+/).map((w) => (AMBIGUAS[w] ? w : w.replace(/^'+|'+$/g, ""))).filter(Boolean);
 }
 
 export type Op =
@@ -61,12 +81,12 @@ export async function comparar(esperado: string, digitado: string): Promise<Resu
   for (let j = 0; j <= m; j++) custo[0][j] = j;
   for (let i = 1; i <= n; i++)
     for (let j = 1; j <= m; j++)
-      custo[i][j] = Math.min(custo[i - 1][j] + 1, custo[i][j - 1] + 1, custo[i - 1][j - 1] + (e[i - 1] === d[j - 1] ? 0 : 1));
+      custo[i][j] = Math.min(custo[i - 1][j] + 1, custo[i][j - 1] + 1, custo[i - 1][j - 1] + (iguais(e[i - 1], d[j - 1]) ? 0 : 1));
   const ops: Op[] = [];
   let i = n, j = m;
   while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && custo[i][j] === custo[i - 1][j - 1] + (e[i - 1] === d[j - 1] ? 0 : 1)) {
-      ops.unshift(e[i - 1] === d[j - 1] ? { tipo: "ok", esperado: e[i - 1], digitado: d[j - 1] }
+    if (i > 0 && j > 0 && custo[i][j] === custo[i - 1][j - 1] + (iguais(e[i - 1], d[j - 1]) ? 0 : 1)) {
+      ops.unshift(iguais(e[i - 1], d[j - 1]) ? { tipo: "ok", esperado: e[i - 1], digitado: d[j - 1] }
         : { tipo: "troca", esperado: e[i - 1], digitado: d[j - 1], causa: "escuta" });
       i--; j--;
     } else if (i > 0 && custo[i][j] === custo[i - 1][j] + 1) {

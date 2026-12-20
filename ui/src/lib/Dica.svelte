@@ -90,6 +90,12 @@
     font: inherit;
   }
   .interroga:hover, .interroga[aria-expanded="true"] { color: var(--tinta); background: var(--ritmo-suave); }
+  /* toque: o "?" continua com 24 px, mas a área de toque cresce para 44 (um ::after invisível
+     em volta), sem empurrar o rótulo ao lado */
+  @media (pointer: coarse) {
+    .interroga { position: relative; }
+    .interroga::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+  }
   /* fora da tela até abrir; com display:none o leitor de tela não leria o aria-describedby */
   .balao {
     position: fixed;

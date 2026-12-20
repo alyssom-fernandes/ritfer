@@ -7,7 +7,12 @@
 <script lang="ts">
   import { FOCOS, MINUTOS, NIVEIS_OBJETIVO, gravarObjetivo, lerObjetivo, type Foco, type NivelObjetivo, type Objetivo } from "./objetivo";
 
-  let { onsalvo, rotulo = "Salvar" }: { onsalvo?: (o: Objetivo) => void; rotulo?: string } = $props();
+  let { onsalvo, ondispensar, rotulo = "Salvar" }: {
+    onsalvo?: (o: Objetivo) => void;
+    /** na primeira abertura: o "Agora não", ao lado do botão principal */
+    ondispensar?: () => void;
+    rotulo?: string;
+  } = $props();
   const atual = lerObjetivo();
   let foco = $state<Foco>(atual?.foco ?? "tudo");
   let minutos = $state(atual?.minutos ?? 10);
@@ -45,6 +50,7 @@
   <p class="nota">Isso muda a prática recomendada (o seu foco vem primeiro) e o nível em que a biblioteca de textos abre. Não muda os cartões.</p>
   <div class="acoes">
     <button class="botao principal" onclick={salvar}>{rotulo}</button>
+    {#if ondispensar}<button class="botao" onclick={ondispensar}>Agora não</button>{/if}
     {#if salvo}<span class="ok" role="status">Salvo ✓</span>{/if}
   </div>
 </div>
@@ -57,12 +63,20 @@
   .opcao { display: grid; gap: 2px; padding: var(--e3); border-radius: var(--r-controle); border: 1px solid var(--linha-forte); cursor: pointer; background: var(--papel); }
   .opcao.marcada { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
   .opcao input { position: absolute; opacity: 0; pointer-events: none; }
-  .opcao:has(input:focus-visible) { outline: 2px solid var(--marca); outline-offset: 2px; }
+  /* o foco tem outra forma que a seleção (tracejado e afastado): com a mesma borda, a opção
+     focada e a escolhida pareciam duas respostas marcadas */
+  .opcao:has(input:focus-visible) { outline: 2px dashed var(--foco); outline-offset: 4px; }
+  .opcao.marcada { background: color-mix(in srgb, var(--marca) 10%, var(--papel)); }
+  .opcao.marcada strong::after { content: " ✓"; color: var(--ritmo); }
   .opcao span { color: var(--grafite); font-size: var(--t-1); }
   .linha { display: flex; flex-wrap: wrap; gap: var(--e4); }
   .linha label { display: grid; gap: 4px; font-weight: 600; }
   .linha select, .linha input { font: inherit; font-weight: 400; min-height: 40px; box-sizing: border-box; }
-  .linha input { padding: 0 10px; border: 1px solid var(--linha-forte); border-radius: var(--r-controle); background: var(--superficie); color: var(--tinta); }
+  /* os selects com a mesma cara do campo de texto (sem o cinza e os cantos retos do sistema) */
+  .linha input, .linha select { padding: 0 10px; border: 1px solid var(--linha-forte); border-radius: var(--r-controle); background: var(--superficie); color: var(--tinta); }
+  .linha select { padding-right: 32px; appearance: none; -webkit-appearance: none; cursor: pointer;
+    background: var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  @media (pointer: coarse) { .linha select, .linha input { min-height: 44px; } }
   .nota { margin: 0; color: var(--grafite); font-size: var(--t-1); }
   .acoes { display: flex; align-items: center; gap: var(--e3); }
   .ok { color: var(--certo-texto); font-weight: 600; }

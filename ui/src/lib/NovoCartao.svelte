@@ -34,6 +34,8 @@
   let ultimo = $state("");
   let ocupado = $state(false);
   let campoFrente: HTMLTextAreaElement;
+  // o aviso de frente vazia some assim que a frente é escrita (não espera o próximo Criar)
+  $effect(() => { if (frente.trim() && erro.startsWith("Escreva a frente")) erro = ""; });
 
   onMount(() => {
     caixa.showModal();
@@ -120,8 +122,8 @@
     {/if}
 
     <footer>
-      <button type="button" class="discreto" onclick={fechar}>{criados ? "Fechar" : "Cancelar"}</button>
-      <button type="submit" class="primario" disabled={ocupado}>{ocupado ? "Criando…" : "Criar cartão"} <kbd>Ctrl Enter</kbd></button>
+      <button type="button" class="botao" onclick={fechar}>{criados ? "Fechar" : "Cancelar"}</button>
+      <button type="submit" class="botao principal" disabled={ocupado}>{ocupado ? "Criando…" : "Criar cartão"} <kbd>Ctrl Enter</kbd></button>
     </footer>
   </form>
 </dialog>
@@ -168,19 +170,10 @@
   .erro { box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
   .feito { box-shadow: inset 3px 0 0 var(--nota-3), inset 0 0 0 1px var(--linha); }
   footer { display: flex; justify-content: flex-end; gap: var(--e2); flex-wrap: wrap; }
-  footer button {
-    border: 0;
-    border-radius: var(--r-controle);
-    padding: 11px 18px;
-    font-weight: 650;
-    cursor: pointer;
-    display: inline-flex;
-    gap: var(--e2);
-    align-items: center;
-  }
-  .discreto { background: none; box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .primario { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); }
-  .primario kbd { color: inherit; border-color: currentColor; opacity: 0.85; }
+  /* os botões são os das páginas (.botao e .botao.principal, em tokens.css): o mesmo par em
+     todos os diálogos */
+  footer .botao { padding: 11px 18px; }
+  @media (pointer: coarse) { .marcar { min-height: 44px; align-items: center; padding-bottom: 0; } .marcar input { margin: 0; } }
   @media (max-width: 35em) {
     .linha { grid-template-columns: 1fr; }
     form { padding: var(--e4); }

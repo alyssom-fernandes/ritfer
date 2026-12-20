@@ -11,7 +11,7 @@
   import Dica from "../Dica.svelte";
   import Retrospectiva from "./Retrospectiva.svelte";
   import SuaSemana from "./SuaSemana.svelte";
-  import { errosPendentes, eventos, exportarPratica, importarPratica, tempoTotal, type ErroPadrao, type TipoTempo } from "./armazem";
+  import { errosPendentes, eventos, exportarPratica, importarPratica, tempoDosUltimosDias, tempoTotal, type ErroPadrao, type TipoTempo } from "./armazem";
   import { dominioPorHabilidade } from "./dominio";
   import { conhecimento, type Conhecimento } from "../idioma/conhecidas";
   import { nucleo } from "../nucleo";
@@ -32,11 +32,15 @@
   let k = $state<Conhecimento | null>(null);
   let exp = $state<{ grupo: string; cartoes: number; vistos: number; errados: number }[] | null>(null);
 
-  onMount(async () => {
-    const semana = Date.now() - 7 * 86400000;
-    [tempo7, tempoTudo, dominio, erros] = await Promise.all([tempoTotal(semana), tempoTotal(0), dominioPorHabilidade(), errosPendentes()]);
+  /** os números que vêm do armazém da prática (relidos depois de importar) */
+  async function carregarPratica() {
+    // "7 dias" são hoje e os 6 anteriores: 7 chaves de dia
+    [tempo7, tempoTudo, dominio, erros] = await Promise.all([tempoDosUltimosDias(7), tempoTotal(0), dominioPorHabilidade(), errosPendentes()]);
     const t = await eventos({ tipo: "transferencia" });
     transf = { ok: t.filter((e) => e.ok).length, total: t.length };
+  }
+  onMount(async () => {
+    await carregarPratica();
     k = await conhecimento().catch(() => null);
     // o experimento do cartão de ouvir: os cartões de texto de cada grupo, sorteados na fábrica
     try {
@@ -70,17 +74,22 @@
   const conhecidas = $derived.by(() => {
     if (!k) return null;
     const c = k.contagem();
-    return { total: c.aprendida + c.sei + c.vista + c.suposta, aprendida: c.aprendida, sei: c.sei, suposta: c.suposta, estudando: c.estudando };
+    // as partes mostradas são exatamente as que somam o total
+    return { total: c.aprendida + c.sei + c.vista + c.suposta, aprendida: c.aprendida, sei: c.sei, suposta: c.suposta, vista: c.vista };
   });
   let importado = $state("");
   async function importarTudo(e: Event) {
-    const f = (e.currentTarget as HTMLInputElement).files?.[0];
+    // o currentTarget vira null depois do primeiro await: guardado antes
+    const campo = e.currentTarget as HTMLInputElement;
+    const f = campo.files?.[0];
     if (!f) return;
     try {
       const n = await importarPratica(await f.text());
       importado = `Juntado: ${n.eventos} itens de prática, ${n.erros} erros, ${n.candidatos} palavras guardadas, ${n.valores} outros valores. Nada daqui foi apagado.`;
+      await carregarPratica();
     } catch (err) { importado = err instanceof Error ? err.message : String(err); }
-    (e.currentTarget as HTMLInputElement).value = "";
+    // limpo, escolher o mesmo arquivo de novo dispara o change
+    campo.value = "";
   }
   async function exportarTudo() {
     const url = URL.createObjectURL(new Blob([await exportarPratica()], { type: "application/json" }));
@@ -136,7 +145,7 @@
         <li><strong>{conhecidas.aprendida.toLocaleString("pt-BR")}</strong> em cartões</li>
         <li><strong>{conhecidas.sei.toLocaleString("pt-BR")}</strong> sabidas</li>
         <li><strong>{conhecidas.suposta.toLocaleString("pt-BR")}</strong> do teste</li>
-        <li><strong>{conhecidas.estudando.toLocaleString("pt-BR")}</strong> em estudo</li>
+        <li><strong>{conhecidas.vista.toLocaleString("pt-BR")}</strong> nos seus cartões</li>
       </ul>
       <details class="arquivos">
         <summary>Exportar ou importar</summary>

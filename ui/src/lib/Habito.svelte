@@ -8,39 +8,69 @@
   import { onMount } from "svelte";
   import Dica from "./Dica.svelte";
   import Atalhos from "./Atalhos.svelte";
-  import { avisar, contaDoPlano, ehApp, gravarHabito, gravarLembrete, HABITO_PADRAO, lerHabito, lerLembrete, type Habito } from "./habito";
+  import { avisar, contaDoPlano, dataLocal, ehApp, gravarHabito, gravarLembrete, HABITO_PADRAO, lerHabito, lerLembrete, type Habito } from "./habito";
+  import { emblemaLigado, ligarEmblema, temEmblema } from "./emblema";
   import { nucleo } from "./nucleo";
 
   let h = $state<Habito>({ ...HABITO_PADRAO });
   let carregado = false;
+  // o texto do que está na coleção: só grava quando ele muda. Abrir a seção não regrava (cada
+  // gravação carimba um mtime novo, e na sincronização o mais novo vence: o valor velho deste
+  // aparelho apagaria a meta mudada no outro)
+  let gravado = "";
   let baralhos = $state<string[]>([]);
   let conta = $state<{ dias: number; novos: number; porDia: number } | null>(null);
   let lembrete = $state(lerLembrete());
   let testeErro = $state("");
   let testeOk = $state(false);
+  let erroGravar = $state("");
+  // o número no ícone: só onde o aparelho sabe fazer
+  const podeEmblema = temEmblema();
+  let emblema = $state(podeEmblema && emblemaLigado());
+  let avisoEmblema = $state("");
+  async function mudarEmblema(e: Event) {
+    const quer = (e.currentTarget as HTMLInputElement).checked;
+    avisoEmblema = "";
+    const r = await ligarEmblema(quer);
+    emblema = r.ligado;
+    if (r.motivo) avisoEmblema = r.motivo;
+  }
 
   onMount(async () => {
     h = await lerHabito();
+    gravado = JSON.stringify(h);
     carregado = true;
     const b = await nucleo.baralhos().catch(() => null);
     const nomes: string[] = [];
-    const andar = (xs: { nome: string; filtrado: boolean; filhos: typeof xs }[]) => xs.forEach((x) => { if (!x.filtrado) nomes.push(x.nome); andar(x.filhos); });
-    if (b) andar(b.baralhos);
+    // o caminho inteiro ("Frases::Casa"): a busca deck:"Casa" só acharia um baralho de primeiro nível
+    const andar = (xs: { nome: string; filtrado: boolean; filhos: typeof xs }[], pai: string) => xs.forEach((x) => {
+      const nome = pai ? `${pai}::${x.nome}` : x.nome;
+      if (!x.filtrado) nomes.push(nome);
+      andar(x.filhos, nome);
+    });
+    if (b) andar(b.baralhos, "");
     baralhos = nomes;
   });
   let tempo: ReturnType<typeof setTimeout> | undefined;
   $effect(() => {
     const v = $state.snapshot(h);
     if (!carregado) return;
+    const texto = JSON.stringify(v);
     clearTimeout(tempo);
-    tempo = setTimeout(async () => { await gravarHabito(v); conta = await contaDoPlano(v).catch(() => null); }, 400);
+    if (texto === gravado) { void contaDoPlano(v).then((c) => (conta = c)).catch(() => {}); return; }
+    tempo = setTimeout(async () => {
+      try { await gravarHabito(v); gravado = texto; erroGravar = ""; }
+      catch (e) { erroGravar = `A meta não foi salva: ${e instanceof Error ? e.message : e}`; }
+      conta = await contaDoPlano(v).catch(() => null);
+    }, 400);
   });
   $effect(() => gravarLembrete($state.snapshot(lembrete)));
   async function testar() {
     testeErro = ""; testeOk = false;
     try { await avisar("Ritfer", "Assim aparece o lembrete."); testeOk = true; } catch (e) { testeErro = String(e); }
   }
-  const hoje = new Date().toISOString().slice(0, 10);
+  // o dia daqui (o toISOString daria o dia em UTC: depois das 21h em Brasília, já é amanhã)
+  const hoje = dataLocal(new Date());
   // lembrete pelo calendário (.ics): um evento diário que repete, para o celular e para quem não
   // usa o app de computador (o PWA do iPhone não notifica sem servidor). O arquivo não sai daqui.
   let horaIcs = $state(lembrete.hora || "20:00");
@@ -107,11 +137,19 @@
     {#if testeErro}<p class="nota" role="alert">A notificação não saiu: {testeErro}</p>{/if}
   {/if}
 
+  {#if podeEmblema}
+    <h3 class="titulo-lista">No ícone do app</h3>
+    <label class="linha marcar"><input type="checkbox" checked={emblema} onchange={mudarEmblema} /> Mostrar no ícone quantos cartões faltam</label>
+    {#if avisoEmblema}<p class="nota" role="alert">{avisoEmblema}</p>{/if}
+  {/if}
+
   <h3 class="titulo-lista com-dica">Lembrete no calendário <Dica rotulo="Para que serve" texto="Um evento que se repete todo dia na hora escolhida, no calendário do celular ou do computador (iPhone, Android, Outlook, Google). Serve onde o app não manda notificação, como o PWA do iPhone. Abra o arquivo baixado para adicionar ao calendário." /></h3>
   <div class="linha">
     <input type="time" bind:value={horaIcs} aria-label="Hora do lembrete no calendário" />
     <button class="botao" onclick={baixarIcs}>Baixar o lembrete (.ics)</button>
   </div>
+
+  {#if erroGravar}<p class="nota" role="alert">{erroGravar}</p>{/if}
 
   <details class="atalhos">
     <summary>Atalhos de teclado</summary>
@@ -131,4 +169,8 @@
   .bloco > .botao { justify-self: start; }
   .atalhos { margin-top: var(--e3); }
   .atalhos summary { cursor: pointer; font-weight: 650; margin-bottom: var(--e3); }
+  .marcar { cursor: pointer; flex-wrap: nowrap; }
+  .marcar input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--marca); }
+  /* no toque não há teclado: a lista de atalhos só alonga a página */
+  @media (hover: none) and (pointer: coarse) { .atalhos { display: none; } }
 </style>

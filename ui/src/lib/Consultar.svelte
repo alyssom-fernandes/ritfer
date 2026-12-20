@@ -12,8 +12,12 @@
   import PalcoCartao from "./PalcoCartao.svelte";
   import { nucleo, type Cartao } from "./nucleo";
 
-  let { baralho = "", busca = "", titulo = "", voltar = "Baralhos", embutido = false, onsair }: {
-    baralho?: string; busca?: string; titulo?: string; voltar?: string; embutido?: boolean; onsair: () => void;
+  let { baralho = "", dids = [], busca = "", titulo = "", voltar = "Baralhos", embutido = false, onsair }: {
+    baralho?: string;
+    /** os ids do baralho e dos que estão dentro dele: um subbaralho ("Frases::Casa") não se acha
+     *  pelo nome curto, e o nome pode ter * ou _, que a busca do Anki lê como curinga */
+    dids?: number[];
+    busca?: string; titulo?: string; voltar?: string; embutido?: boolean; onsair: () => void;
   } = $props();
   let cartoes = $state<Cartao[]>([]);
   let i = $state(0);
@@ -23,7 +27,8 @@
 
   onMount(async () => {
     try {
-      const consulta = busca || `deck:"${baralho.replace(/"/g, '\\"')}" -is:suspended`;
+      const consulta = busca
+        || (dids.length ? `did:${dids.join(",")} -is:suspended` : `deck:"${baralho.replace(/"/g, '\\"')}" -is:suspended`);
       const r = await nucleo.filaEscuta("busca", 300, consulta);
       cartoes = r.cartoes.map((c) => ({ id: c.id, fila: "revisao", frente: c.frente, verso: c.verso, css: c.css ?? "", rotulos: [], digitar: null }));
     } catch (e) { erro = (e as Error).message; }
@@ -76,5 +81,6 @@
   .nota { color: var(--grafite); }
   .palco { max-width: 760px; }
   .controles { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e4); max-width: 760px; justify-content: center; }
+  @media (pointer: coarse) { .controles .botao { min-height: 48px; } }
   .botao kbd { font-size: var(--t-1); }
 </style>

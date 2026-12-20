@@ -9,6 +9,7 @@
 import { chromium } from "playwright-core";
 import { join } from "node:path";
 import { homedir } from "node:os";
+import { readdirSync } from "node:fs";
 
 const alvo = process.argv[2] ?? "http://127.0.0.1:5173/";
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -17,7 +18,9 @@ if (alvo.startsWith("cdp:")) {
   navegador = await chromium.connectOverCDP(`http://127.0.0.1:${alvo.slice(4)}`);
   pg = navegador.contexts()[0].pages()[0];
 } else {
-  const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
+  const base = join(process.env.LOCALAPPDATA ?? join(homedir(), "AppData/Local"), "ms-playwright");
+  const dir = readdirSync(base).find((x) => x.startsWith("chromium_headless_shell"));
+  const exe = join(base, dir, "chrome-headless-shell-win64", "chrome-headless-shell.exe");
   navegador = await chromium.launch({ executablePath: exe });
   pg = await (await navegador.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
   await pg.goto(alvo + "#sem-guia");
@@ -174,8 +177,9 @@ await passo("relatorios", async () => {
 });
 let busca = "";
 await passo("graficos-anki", async () => {
-  await pg.click("#aba-anki");
-  await pg.waitForSelector(".graficos iframe.pronto", { timeout: 40000 });
+  // desde o redesenho, os gráficos do Anki são um <details> (sem abas)
+  await pg.click("summary:has-text('Gráficos completos do Anki')");
+  await pg.waitForSelector("iframe.pronto", { timeout: 40000 });
   await espera(2000);
   const quadro = pg.frames().find((q) => q.url().includes("/graphs"));
   // uma barra clicável (as colunas de passar o mouse); o clique pede a busca dos cartões dela
@@ -193,14 +197,26 @@ await passo("graficos-anki", async () => {
 });
 await passo("relatorios-de-volta", async () => {
   await area("relatorios");
-  await pg.click("#aba-pratica");
-  await pg.waitForSelector("#t-retro", { timeout: 10000 });
+  await pg.waitForSelector("h1:has-text('Relatórios')", { timeout: 10000 });
+  // a Prática de inglês é uma seção aberta no computador e fechada no celular
+  await pg.waitForSelector("#t-pratica", { timeout: 10000 });
   await espera(1500);
-  await pg.click("#aba-resumo");
 });
 await passo("ajustes", async () => {
   await area("dados");
   await pg.waitForSelector("h1:has-text('Ajustes')", { timeout: 15000 });
+  // uma seção por vez, escolhida no menu; o #t-habito só aparece em "Objetivo e metas"
+  const menu = pg.locator("nav[aria-label='Seções dos ajustes'] ul button");
+  const n = await menu.count();
+  if (n < 5) erros.push(`[ajustes] o menu devia ter as seções dos ajustes, tem ${n}`);
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < 3 && !(await menu.nth(i).isVisible()); k++) await pg.locator(".voltar:visible, .voltar-pagina:visible").first().click();
+    await menu.nth(i).click();
+    await espera(400);
+    if (!(await pg.evaluate(() => (document.querySelector(".conteudo")?.innerText ?? "").trim().length > 40))) erros.push(`[ajustes] a seção ${i + 1} abriu vazia`);
+  }
+  for (let k = 0; k < 3 && !(await menu.first().isVisible()); k++) await pg.locator(".voltar:visible, .voltar-pagina:visible").first().click();
+  await pg.click("nav[aria-label='Seções dos ajustes'] button:has-text('Objetivo e metas')");
   await pg.waitForSelector("#t-habito", { timeout: 5000 });
   await espera(1000);
 });

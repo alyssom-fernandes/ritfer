@@ -31,16 +31,23 @@ export type Pergunta =
   | { tipo: "esta"; certa: string; opcoes: string[] };
 
 const PALAVRA_DE_CONTEUDO = /^[A-Za-z][a-z]{3,}$/;
+/** A palavra de um pedaço do texto, sem a pontuação das pontas ("museum," → museum). Pedaço com
+ *  hífen, travessão ou apóstrofo no meio (well-known, twenty-five, don't) não vira lacuna: limpar
+ *  dava "wellknown", que não existe e quebrava a frase em volta. */
+function palavraDe(pedaco: string): string | null {
+  // uma só sequência de letras: o que separa duas (hífen, apóstrofo, travessão) recusa o pedaço
+  return /^[^A-Za-z]*([A-Za-z]+)[^A-Za-z]*$/.exec(pedaco)?.[1] ?? null;
+}
 const VAZIAS = new Set("that this with have from they their there were what when which would could should about into your just like them then than been some very much many more because after before other".split(" "));
 
 /** Até `quantas` perguntas sobre o texto. `outros` são textos parecidos (para as frases falsas). */
 export function perguntasDoTexto(frases: string[], outros: string[][], quantas = 4): Pergunta[] {
   const ps: Pergunta[] = [];
-  const todasPalavras = [...new Set(frases.flatMap((f) => f.split(/\s+/).map((w) => w.replace(/[^A-Za-z']/g, ""))).filter((w) => PALAVRA_DE_CONTEUDO.test(w) && !VAZIAS.has(w.toLowerCase())))];
+  const todasPalavras = [...new Set(frases.flatMap((f) => f.split(/\s+/).map(palavraDe)).filter((w): w is string => !!w && PALAVRA_DE_CONTEUDO.test(w) && !VAZIAS.has(w.toLowerCase())))];
   // duas lacunas, em frases diferentes
   for (const f of embaralhar(frases.filter((x) => x.split(/\s+/).length >= 5)).slice(0, 2)) {
     const ws = f.split(/\s+/);
-    const cands = ws.map((w, k) => ({ w: w.replace(/[^A-Za-z']/g, ""), k })).filter((x) => PALAVRA_DE_CONTEUDO.test(x.w) && !VAZIAS.has(x.w.toLowerCase()) && x.k > 0);
+    const cands = ws.map((w, k) => ({ w: palavraDe(w) ?? "", k })).filter((x) => PALAVRA_DE_CONTEUDO.test(x.w) && !VAZIAS.has(x.w.toLowerCase()) && x.k > 0);
     if (!cands.length) continue;
     const { w, k } = cands.sort((a, b) => b.w.length - a.w.length)[Math.floor(Math.random() * Math.min(3, cands.length))];
     const dist = embaralhar(todasPalavras.filter((x) => x.toLowerCase() !== w.toLowerCase() && Math.abs(x.length - w.length) <= 3)).slice(0, 3);

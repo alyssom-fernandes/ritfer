@@ -7,13 +7,17 @@
 //   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
-import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, urlMidiaWasm } from "./wasm";
+import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, persistir, tirarTemporarioWasm, urlMidiaWasm } from "./wasm";
 
 export interface Contagens { novos: number; aprendizado: number; revisao: number }
 
 export interface Cartao {
   id: number;
   note_id?: number;
+  /** qual modelo do tipo de nota (0 = o primeiro); o Anki põe `card{ord+1}` no body */
+  ord?: number;
+  /** as opções de áudio da predefinição do baralho (Opções, Áudio) */
+  audio?: { tocar_sozinho: boolean; repetir_pergunta: boolean };
   lapsos?: number;
   fila: "novo" | "aprendizado" | "revisao";
   frente: string;
@@ -85,6 +89,16 @@ export interface Estado {
 }
 
 export interface Backup { nome: string; quando_ms: number; bytes: number }
+/** A lista de backups com o total ocupado e o limite deste aparelho (5 no PWA, 30 no app). */
+export interface Backups { itens: Backup[]; total_bytes: number; limite: number; teto_bytes: number | null }
+
+/** A sincronização de mídia, que o Anki faz em segundo plano depois da normal. */
+export interface EstadoMidia {
+  ativa: boolean;
+  estado: "sincronizando" | "em_dia" | "erro" | "parada";
+  erro?: string;
+  erro_ms?: number;
+}
 
 export interface ItemSync {
   tipo: "normal" | "completa-enviar" | "completa-receber";
@@ -95,6 +109,10 @@ export interface ItemSync {
   juncao?: string[];
   snapshot?: string;
   erro?: string;
+  /** a sincronização deu certo, mas regravar os ajustes do app falhou (sobem na próxima) */
+  erro_juncao?: string;
+  /** a segunda sincronização, a que leva os ajustes regravados, pediu outra coisa */
+  segunda?: string;
 }
 
 export type ResultadoSync = "feita" | "pede_completa" | "pede_receber_tudo" | "pede_enviar_tudo";
@@ -120,7 +138,9 @@ async function transportar(pedido: Pedido): Promise<string> {
     const { invoke } = await import("@tauri-apps/api/core");
     return invoke<string>("ritfer", { pedido: JSON.stringify(pedido) });
   }
-  const r = await fetch("/ritfer", { method: "POST", body: JSON.stringify(pedido) });
+  // o servidor de desenvolvimento só aceita application/json: um POST text/plain de outra
+  // página chegaria sem preflight
+  const r = await fetch("/ritfer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pedido) });
   if (!r.ok) throw new Error(`núcleo respondeu ${r.status}`);
   return r.text();
 }
@@ -186,7 +206,20 @@ export const podeBaixarBackup = emPwa;
 /** Entrega um backup como arquivo. Tudo antes do share é síncrono: o iPhone só abre a folha de
  *  compartilhar (Salvar em Arquivos, AirDrop) dentro do toque. No computador, baixa direto. */
 export async function baixarBackup(nome: string): Promise<"salvo" | "cancelado"> {
-  const arquivo = new File([lerBackupWasm(nome).slice()], nome, { type: "application/octet-stream" });
+  return entregarArquivo(lerBackupWasm(nome).slice(), nome);
+}
+
+/** "Levar para o Anki" no PWA: o núcleo grava o .colpkg em /tmp, fora do IndexedDB e da lista
+ *  de backups, e os bytes saem de lá na hora (o arquivo é apagado). Quem chama guarda os bytes
+ *  até o toque em Salvar: o iPhone só abre a folha de compartilhar dentro de um toque. */
+export async function exportarParaAnki(): Promise<{ nome: string; dados: Uint8Array }> {
+  const r = await pedir<{ caminho: string; nome: string; bytes: number }>({ m: "exportar_anki" });
+  return { nome: r.nome, dados: tirarTemporarioWasm(r.caminho) };
+}
+
+/** Entrega bytes como arquivo: a folha de compartilhar no toque, o download no computador. */
+export async function entregarArquivo(dados: Uint8Array, nome: string): Promise<"salvo" | "cancelado"> {
+  const arquivo = new File([dados as BlobPart], nome, { type: "application/octet-stream" });
   const toque = matchMedia("(pointer: coarse)").matches;
   if (toque && navigator.canShare?.({ files: [arquivo] })) {
     try {
@@ -290,9 +323,20 @@ export const nucleo = {
   planoEncerrar: () => pedir({ m: "plano_encerrar" }),
   saude: () => pedir<Saude>({ m: "saude" }),
   // backups
-  backups: async () => (await pedir<{ itens: Backup[] }>({ m: "backups" })).itens,
+  backups: async () => (await pedir<Backups>({ m: "backups" })).itens,
+  /** a lista com o total ocupado e o limite deste aparelho */
+  backupsTudo: () => pedir<Backups>({ m: "backups" }),
   backupCriar: () => pedir<{ nome: string; bytes: number }>({ m: "backup_criar" }),
-  backupRestaurar: (nome: string) => pedir<{ backup_anterior: string }>({ m: "backup_restaurar", nome }),
+  /** Funciona também sem coleção aberta (a tela de falha): aí a coleção que não abre fica
+   *  guardada de lado, com outro nome (`guardada`), e `backup_anterior` vem nulo. */
+  backupRestaurar: (nome: string) =>
+    pedir<{ backup_anterior: string | null; guardada?: string | null; aberta?: boolean }>({ m: "backup_restaurar", nome }),
+  backupApagar: (nome: string) => pedir<{ ok: boolean }>({ m: "backup_apagar", nome }),
+  /** cartões suspensos ou adiados de volta à fila (entra no desfazer) */
+  reativar: (card_ids: number[]) => pedir<{ ok: boolean; cartoes: number }>({ m: "reativar", card_ids }),
+  /** os adiados de um baralho (o atual, sem deck_id) voltam hoje; "usuario" só os adiados à mão */
+  desenterrarBaralho: (deck_id?: number, modo: "todos" | "usuario" | "agendador" = "todos") =>
+    pedir<{ ok: boolean; deck_id: number }>({ m: "desenterrar_baralho", ...(deck_id ? { deck_id } : {}), modo }),
   // sincronização
   entrar: (endpoint: string, usuario: string, senha: string) =>
     pedir({ m: "entrar", endpoint: endpoint || null, usuario, senha }),
@@ -301,4 +345,13 @@ export const nucleo = {
   sincronizarCompleta: (sentido: "enviar" | "receber") =>
     pedir<ItemSync>({ m: "sincronizar_completa", sentido }),
   historicoSync: async () => (await pedir<{ itens: ItemSync[] }>({ m: "historico_sync" })).itens,
+  estadoMidia: async () => {
+    const r = await pedir<EstadoMidia>({ m: "estado_midia" });
+    // no PWA a mídia baixada em segundo plano fica só na memória até a próxima gravação, e
+    // estado_midia é leitura: quando ela termina, grava
+    if (emPwa && midiaAtiva && !r.ativa) void persistir();
+    midiaAtiva = r.ativa;
+    return r;
+  },
 };
+let midiaAtiva = false;

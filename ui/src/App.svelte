@@ -25,8 +25,8 @@
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
   import { perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
-  import { emPwa, emTauri, nucleo, type Estado } from "./lib/nucleo";
-  import { acompanharArmazenamento, persistir, type FalhaArmazenamento } from "./lib/wasm";
+  import { emPwa, emTauri, nucleo, type Backup, type Estado } from "./lib/nucleo";
+  import { acompanharArmazenamento, acompanharVersaoNova, aplicarVersaoNova, persistir, prepararDadosBrutos, type FalhaArmazenamento } from "./lib/wasm";
   import { vigiarLembrete } from "./lib/habito";
   import { imersao } from "./lib/imersao.svelte";
   import { anuncio } from "./lib/anuncio.svelte";
@@ -57,6 +57,74 @@
     await persistir();
     tentandoSalvar = false;
   }
+
+  // a tela de falha não é beco sem saída: com a coleção sem abrir, restaurar um backup (a que não
+  // abre fica guardada de lado pelo núcleo); em qualquer falha, levar os arquivos do aparelho
+  // num .zip, lidos direto do IndexedDB
+  let backupsFalha = $state<Backup[] | null>(null);
+  let confirmarBackup = $state<string | null>(null);
+  let restaurando = $state(false);
+  let erroFalha = $state("");
+  const quando = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const mb = (b: number) => `${(b / 2 ** 20).toFixed(1).replace(".", ",")} MB`;
+  const mensagem = (e: unknown) => (e instanceof Error ? e.message : String(e));
+  async function verBackups() {
+    erroFalha = "";
+    try {
+      backupsFalha = (await nucleo.backups()).sort((a, b) => b.quando_ms - a.quando_ms);
+    } catch (e) {
+      erroFalha = `Não deu para ler os backups: ${mensagem(e)}`;
+    }
+  }
+  async function restaurarDaFalha(b: Backup) {
+    restaurando = true;
+    erroFalha = "";
+    try {
+      await nucleo.backupRestaurar(b.nome);
+      // wasm.ts libera a gravação quando a restauração dá certo: grava antes de recarregar
+      await persistir();
+      location.reload();
+    } catch (e) {
+      erroFalha = `Não deu para restaurar: ${mensagem(e)}`;
+      restaurando = false;
+      confirmarBackup = null;
+    }
+  }
+  let brutos = $state<File | null>(null);
+  let preparandoBrutos = $state(false);
+  async function prepararBrutos() {
+    preparandoBrutos = true;
+    erroFalha = "";
+    try { brutos = await prepararDadosBrutos(); }
+    catch (e) { erroFalha = `Não deu para ler os dados: ${mensagem(e)}`; }
+    finally { preparandoBrutos = false; }
+  }
+  /** O iPhone só abre a folha de compartilhar (Salvar em Arquivos, AirDrop) dentro do toque: por
+   *  isso o arquivo é preparado antes, num toque, e entregue aqui, noutro. No computador, baixa. */
+  function entregarBrutos(arquivo: File) {
+    const baixar = () => {
+      const url = URL.createObjectURL(arquivo);
+      const a = document.createElement("a");
+      a.href = url; a.download = arquivo.name;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    };
+    if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [arquivo] })) {
+      navigator.share({ files: [arquivo] }).catch((e) => { if (!(e instanceof DOMException && e.name === "AbortError")) baixar(); });
+    } else baixar();
+  }
+
+  // versão nova do app baixada: "Atualizar" troca na hora; no Hoje, sair do app também troca
+  // (ao voltar, já é a nova). Nunca no meio do estudo.
+  let versaoNova = $state(false);
+  if (emPwa) acompanharVersaoNova((n) => (versaoNova = n));
+  $effect(() => {
+    const aoEsconder = () => {
+      if (document.visibilityState === "hidden" && versaoNova && tela.nome === "inicio") void aplicarVersaoNova();
+    };
+    document.addEventListener("visibilitychange", aoEsconder);
+    return () => document.removeEventListener("visibilitychange", aoEsconder);
+  });
   let online = $state(navigator.onLine);
   let novoAberto = $state(false);
   /** a pergunta do objetivo, uma vez só (respondida ou dispensada) */
@@ -88,7 +156,7 @@
   }
   let avisoSync = $state("");
   async function sincronizarSozinho() {
-    if (!estado?.servidor || !navigator.onLine || sincronizando || tela.nome === "estudo") return;
+    if (!estado?.servidor || !navigator.onLine || sincronizando || tela.nome === "estudo" || tela.nome === "falha" || falhaDados?.tipo === "parado") return;
     sincronizando = true;
     try {
       const r = await nucleo.sincronizar();
@@ -141,23 +209,26 @@
       : (["inicio", "ler", "baralhos", "relatorios", "dados"] as string[]).includes(tela.nome) ? (tela.nome as Area) : null,
   );
   const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando" && tela.nome !== "falha");
+  // enquanto o núcleo abre, as barras já aparecem (sem responder ao toque): a tela não fica vazia
+  // e nada pula de lugar quando o Hoje chega
+  const comBarras = $derived(comNavegacao || tela.nome === "carregando");
 
-  // o realce da cápsula: a posição e a largura da área ativa, medidas no DOM
+  // o realce da cápsula: a posição e a largura da área ativa. As medidas saem de um
+  // ResizeObserver, que roda com o layout já pronto (ler offsetLeft na montagem forçava um
+  // layout inteiro da página antes da hora); trocar de área só lê o que já foi medido.
   let capsula = $state<HTMLElement>();
-  let realce = $state({ x: 0, w: 0 });
-  function medirRealce() {
-    const b = capsula?.querySelector<HTMLElement>("button.ativo");
-    realce = b ? { x: b.offsetLeft, w: b.offsetWidth } : { x: 0, w: 0 };
-  }
+  let medidas = $state<Record<string, { x: number; w: number }>>({});
+  const realce = $derived((area && medidas[area]) || { x: 0, w: 0 });
   $effect(() => {
-    void area; void capsula;
-    requestAnimationFrame(medirRealce);
-  });
-  $effect(() => {
-    const ajustar = () => medirRealce();
-    addEventListener("resize", ajustar);
-    document.fonts?.ready.then(ajustar);
-    return () => removeEventListener("resize", ajustar);
+    const c = capsula;
+    if (!c) return;
+    const ro = new ResizeObserver(() => {
+      const m: Record<string, { x: number; w: number }> = {};
+      for (const b of c.querySelectorAll<HTMLElement>("button[data-tela]")) m[b.dataset.tela!] = { x: b.offsetLeft, w: b.offsetWidth };
+      medidas = m;
+    });
+    for (const b of c.querySelectorAll("button[data-tela]")) ro.observe(b);
+    return () => ro.disconnect();
   });
 
   async function atualizarEstado() {
@@ -258,12 +329,12 @@
 
 <svelte:window onkeydown={tecla} />
 
-<div class="app" class:com-navegacao={comNavegacao} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
-  {#if comNavegacao}
+<div class="app" class:com-navegacao={comBarras} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
+  {#if comBarras}
     <!-- a barra do topo: a marca, as quatro áreas numa cápsula (o realce desliza até a escolhida)
          e, à direita, criar, ajustes e ajuda. A sincronização aparece no Hoje e em Ajustes.
          No celular as áreas descem para a barra de baixo. -->
-    <header class="topo">
+    <header class="topo" inert={!comNavegacao}>
       <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
         <Marca altura={26} />
       </button>
@@ -303,15 +374,59 @@
         <button class="botao" onclick={tentarSalvar} disabled={tentandoSalvar}>{tentandoSalvar ? "Salvando…" : "Tentar salvar"}</button>
       </div>
     {/if}
+    {#if falhaDados?.tipo === "parado" && tela.nome !== "falha"}
+      <div class="faixa-falha" role="alert">
+        <p><strong>O app parou de responder.</strong> Recarregue para continuar. O que já estava salvo continua no aparelho.</p>
+        <button class="botao" onclick={() => location.reload()}>Recarregar</button>
+      </div>
+    {/if}
     {#if tela.nome === "falha"}
       <section class="falha-dados" role="alert">
-        <h1>{falhaDados?.tipo === "abrir" ? "A coleção deste aparelho não abriu." : "Não deu para ler os dados deste aparelho."}</h1>
+        <h1>{falhaDados?.tipo === "abrir" ? "A coleção deste aparelho não abriu." : falhaDados?.tipo === "parado" ? "O app parou ao abrir." : "Não deu para ler os dados deste aparelho."}</h1>
         <p>Nada foi apagado: o app não gravou nada por cima. Feche o app e abra de novo. Se continuar, não apague o app nem os dados do site.</p>
-        <button class="botao principal" onclick={() => location.reload()}>Tentar de novo</button>
+        <div class="acoes-falha">
+          <button class="botao principal" onclick={() => location.reload()}>Tentar de novo</button>
+          {#if emPwa && falhaDados?.tipo === "abrir" && !backupsFalha}
+            <button class="botao" onclick={verBackups}>Restaurar um backup</button>
+          {/if}
+          {#if emPwa}
+            {#if brutos}
+              <button class="botao" onclick={() => entregarBrutos(brutos!)}>Salvar o arquivo ({mb(brutos.size)})</button>
+            {:else}
+              <button class="botao" onclick={prepararBrutos} disabled={preparandoBrutos}>{preparandoBrutos ? "Preparando…" : "Baixar os dados deste aparelho"}</button>
+            {/if}
+          {/if}
+        </div>
+        {#if backupsFalha}
+          {#if backupsFalha.length}
+            <h2 class="titulo-backups">Backups deste aparelho</h2>
+            <ul class="backups-falha">
+              {#each backupsFalha as b (b.nome)}
+                <li>
+                  <span>{quando.format(new Date(b.quando_ms))}</span>
+                  <span class="tamanho">{mb(b.bytes)}</span>
+                  <span class="botoes">
+                    {#if confirmarBackup === b.nome}
+                      <button class="botao principal" onclick={() => restaurarDaFalha(b)} disabled={restaurando}>{restaurando ? "Restaurando…" : "Restaurar mesmo"}</button>
+                      <button class="botao" onclick={() => (confirmarBackup = null)} disabled={restaurando}>Cancelar</button>
+                    {:else}
+                      <button class="botao" onclick={() => (confirmarBackup = b.nome)} disabled={restaurando}>Restaurar</button>
+                    {/if}
+                  </span>
+                </li>
+              {/each}
+            </ul>
+            <p class="nota">A coleção que não abre fica guardada de lado.</p>
+          {:else}
+            <p class="nota">Não há backups neste aparelho.</p>
+          {/if}
+        {/if}
+        {#if erroFalha}<p class="erro-falha">{erroFalha}</p>{/if}
         {#if falhaDados}<details><summary>Detalhe técnico</summary><p>{falhaDados.detalhe}</p></details>{/if}
       </section>
     {:else if tela.nome === "carregando"}
-      <div class="abrindo" aria-live="polite"><Marca altura={34} /><p>Abrindo a coleção…</p></div>
+      <!-- a marca já está na barra do topo, que aparece desde o primeiro quadro -->
+      <div class="abrindo" aria-live="polite"><p>Abrindo a coleção…</p></div>
     {:else if tela.nome === "boas-vindas"}
       <BoasVindas onimportou={async (d) => { await colecaoMudou(); if (d) irPara(d); }} />
     {:else if tela.nome === "inicio"}
@@ -351,8 +466,8 @@
     {/if}
   </main>
 
-  {#if comNavegacao}
-    <nav class="abas-celular" aria-label="Áreas">
+  {#if comBarras}
+    <nav class="abas-celular" aria-label="Áreas" inert={!comNavegacao}>
       {#each NAVEGACAO as a (a.id)}
         <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
           onclick={() => irPara(a.id)}>
@@ -365,6 +480,9 @@
 </div>
 
 <p class="so-leitor vivo" aria-live="polite" aria-atomic="true">{anuncio.texto}</p>
+{#if versaoNova && !(avisoSync && tela.nome !== "dados") && tela.nome !== "estudo" && tela.nome !== "falha"}
+  <button class="aviso-versao" onclick={() => void aplicarVersaoNova()}>Versão nova pronta. <strong>Atualizar</strong></button>
+{/if}
 {#if avisoSync && tela.nome !== "dados"}
   <button class="aviso-sync" onclick={() => { avisoSync = ""; abrirAjustes("conta"); }}>{avisoSync}</button>
 {/if}
@@ -396,6 +514,16 @@
   .falha-dados h1 { margin: 0; font-size: var(--t3); }
   .falha-dados p { margin: 0; color: var(--grafite); }
   .falha-dados details { color: var(--grafite); font-size: var(--t-1); }
+  .acoes-falha { display: flex; flex-wrap: wrap; gap: var(--e2); }
+  .backups-falha { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); width: 100%; }
+  .backups-falha li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e3); }
+  .backups-falha li span:first-child { flex: 1 1 8rem; color: var(--tinta); }
+  .backups-falha .botoes { display: flex; gap: var(--e2); }
+  .titulo-backups { margin: var(--e2) 0 0; font-size: var(--t1); }
+  .backups-falha .tamanho, .falha-dados .nota { color: var(--grafite); font-size: var(--t-1); }
+  .erro-falha { color: var(--tinta) !important; }
+  .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 999px; background: var(--superficie); color: var(--grafite); font: inherit; font-size: var(--t-1); box-shadow: var(--sombra-palco); cursor: pointer; white-space: nowrap; }
+  .aviso-versao strong { color: var(--tinta); margin-left: 4px; }
   main :global(h1:focus) { outline: none; }
 
   /* ---------------------------------------------------------------- a barra do topo */
@@ -484,7 +612,7 @@
   }
   .acao-topo:hover { color: var(--tinta); background: var(--ritmo-suave); }
   .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; max-width: min(92vw, 34rem); padding: 10px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: var(--t-1); box-shadow: var(--sombra-palco); cursor: pointer; }
-  @media (max-width: 44.9375em) { .aviso-sync { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+  @media (max-width: 44.9375em) { .aviso-sync, .aviso-versao { bottom: calc(84px + env(safe-area-inset-bottom)); } }
   .acao-topo.ativo { color: var(--tinta); background: var(--ritmo-suave); }
   .rotulo-curto { display: none; }
 
@@ -508,6 +636,16 @@
     .rotulo-acao { display: none; }
     .rotulo-curto { display: inline; }
     .acao-topo { width: 38px; padding: 0; justify-content: center; }
+  }
+
+  /* toque (celular e tablet): os controles da barra do topo com pelo menos 44 px (guia da Apple) */
+  @media (pointer: coarse) {
+    .acao-topo { min-width: 44px; min-height: 44px; }
+    .marca { min-height: 44px; align-items: center; }
+    .capsula button { height: 44px; }
+  }
+  @media (pointer: coarse) and (max-width: 63.9375em) {
+    .acao-topo { width: 44px; }
   }
 
   /* celular deitado ou zoom de 200%: a barra de baixo encolhe (só os ícones), sobra tela para o conteúdo */

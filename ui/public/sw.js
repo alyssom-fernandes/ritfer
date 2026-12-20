@@ -1,13 +1,20 @@
-// Ritfer: service worker do PWA. Rede primeiro (pega versões novas); sem internet,
-// o que já veio fica em cache, então o app abre offline. As respostas guardadas
-// mantêm os cabeçalhos COOP/COEP, e a página continua com threads.
+// Ritfer: service worker do PWA. O app é um pacote de versão: a casca (index.html), os assets, o
+// núcleo e os pacotes de texto saem do cache da versão instalada, sem esperar a rede (com sinal
+// fraco, "rede primeiro" segurava a abertura por segundos mesmo com tudo guardado). Assim a
+// interface e o núcleo são sempre da mesma publicação, e o app abre offline.
+// A versão nova chega pelo próprio service worker: o navegador confere o sw.js a cada abertura, e
+// a página confere de novo ao voltar ao app (lib/wasm.ts). Um sw.js novo baixa a versão inteira em
+// segundo plano (o que não mudou é copiado da versão guardada) e espera: entra quando a interface
+// pede ("Atualizar") ou quando o app é fechado.
+// As respostas guardadas mantêm os cabeçalhos COOP/COEP, e a página continua com threads.
 // A coleção não passa por aqui: ela fica no IndexedDB.
 //
 // As telas do próprio Anki (os gráficos, em /graphs) chamam POST /_anki/<método> com o corpo
 // em protobuf. Não há servidor: o pedido vai à janela do Ritfer, que tem o núcleo em
 // WebAssembly (ui/src/lib/wasm.ts), e a resposta volta pela porta da mensagem.
 // tools/publicar-pwa.mjs troca este nome por um com o resumo dos arquivos publicados
-const VERSAO = "ritfer-pwa-v6";
+const VERSAO = "ritfer-pwa-v7";
+const PREFIXO = "ritfer-pwa-";
 // o áudio baixado para usar sem internet fica num cache à parte, que a troca de versão não apaga
 // (Ajustes > Áudio sem internet). A coleção nunca está aqui: ela fica no IndexedDB.
 const AUDIO = "ritfer-audio-v1";
@@ -68,36 +75,139 @@ async function telaAnki(pedido, metodo) {
   if (r.erro) return new Response(r.erro, { status: 500, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   return new Response(deBase64(r.dados), { headers: { "Content-Type": "application/binary" } });
 }
-const BASE = ["/", "/index.html", "/ritfer_wasm.js", "/ritfer_wasm.wasm", "/manifest.webmanifest", "/icone-256.png"];
+/** Arquivos com o resumo do conteúdo no nome: nunca mudam, e servem de qualquer versão guardada. */
+const imutavel = (p) => p.startsWith("/assets/") || p.startsWith("/anki-web/_app/immutable/") || /^\/ritfer_wasm\.[\w-]+\.(js|wasm)$/.test(p);
+
+/** Nunca guardar HTML no lugar de outro arquivo: no Cloudflare, um arquivo que não existe mais
+ *  (o Praticar-<resumo>.js de uma publicação anterior) volta como o index.html, com 200. */
+function guardavel(caminho, r) {
+  if (!r || r.status !== 200) return false;
+  const html = (r.headers.get("Content-Type") || "").includes("text/html");
+  const ext = /\.[a-z0-9]+$/i.exec(caminho)?.[0].toLowerCase();
+  return !html || !ext || ext === ".html";
+}
+
+/** As versões guardadas e a lista (arquivo → resumo) de cada uma, para copiar o que não mudou. */
+async function versoesGuardadas() {
+  const r = [];
+  for (const nome of (await caches.keys()).filter((k) => k.startsWith(PREFIXO) && k !== VERSAO)) {
+    const c = await caches.open(nome);
+    let lista = {};
+    try { const j = await (await c.match("/precache.json"))?.json(); if (j && !Array.isArray(j)) lista = j; } catch { /* versão sem resumos */ }
+    r.push({ c, lista });
+  }
+  return r;
+}
+
+/** Guarda cada endereço no cache novo: copia da versão guardada quando é o mesmo arquivo (nome
+ *  imutável ou o mesmo resumo), senão baixa. Uma publicação que só muda a interface deixa de
+ *  baixar de novo os 26 MB do núcleo e os 25 MB dos pacotes de texto. */
+async function guardarTodos(c, urls, lista, guardadas, obrigatorio) {
+  for (let i = 0; i < urls.length; i += 8) {
+    await Promise.all(urls.slice(i, i + 8).map(async (u) => {
+      try {
+        for (const g of guardadas) {
+          if (!imutavel(u) && !(lista[u] && g.lista[u] === lista[u])) continue;
+          const r = await g.c.match(u);
+          if (r) { await c.put(u, r); return; }
+        }
+        const r = await fetch(u, { cache: imutavel(u) ? "default" : "no-cache" });
+        if (!guardavel(u, r)) throw new Error(`${u}: ${r.status}`);
+        await c.put(u, r);
+      } catch (e) {
+        if (obrigatorio) throw e;
+      }
+    }));
+  }
+}
 
 self.addEventListener("install", (e) => {
   // tudo o que o app usa (telas, pacotes de texto, telas do Anki), para abrir sem internet desde
   // a primeira vez; a lista sai do build (precache.json). O áudio fica para Ajustes.
-  e.waitUntil(caches.open(VERSAO).then(async (c) => {
-    await c.addAll(BASE);
+  e.waitUntil((async () => {
+    const c = await caches.open(VERSAO);
+    // a casca desta versão e o que ela carrega: o núcleo (o nome vem no index.html) e os assets.
+    // Sem eles a instalação falha, e a versão anterior continua.
+    const casca = await fetch("/", { cache: "no-cache" });
+    if (!guardavel("/", casca) || casca.redirected) throw new Error(`casca: ${casca.status}`);
+    const html = await casca.clone().text();
+    const nucleo = /<meta name="ritfer-nucleo" content="([^"]+)"/.exec(html)?.[1];
+    const essenciais = nucleo ? [`${nucleo}.js`, `${nucleo}.wasm`] : ["/ritfer_wasm.js", "/ritfer_wasm.wasm"];
+    for (const m of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) essenciais.push(m[1]);
+    let lista = {};
     try {
-      const lista = await (await fetch("/precache.json", { cache: "no-store" })).json();
-      for (let i = 0; i < lista.length; i += 8) await Promise.all(lista.slice(i, i + 8).map((u) => c.add(u).catch(() => {})));
+      const j = await (await fetch("/precache.json", { cache: "no-store" })).json();
+      lista = Array.isArray(j) ? Object.fromEntries(j.map((u) => [u, ""])) : j;
     } catch { /* sem a lista, o cache se forma pelo uso */ }
-  }).then(() => self.skipWaiting()));
+    // todos os pedaços da interface (Praticar, Trilha…), não só os da abertura: um pedaço que
+    // faltasse no cache viria da rede, de outra publicação, e a aba ficaria em branco
+    for (const u of Object.keys(lista)) if (u.startsWith("/assets/") && !essenciais.includes(u)) essenciais.push(u);
+    const guardadas = await versoesGuardadas();
+    await guardarTodos(c, essenciais, lista, guardadas, true);
+    await c.put("/", casca);
+    await guardarTodos(c, Object.keys(lista).filter((u) => u !== "/" && !essenciais.includes(u)), lista, guardadas, false);
+    await c.put("/precache.json", new Response(JSON.stringify(lista), { headers: { "Content-Type": "application/json" } }));
+    // a primeira instalação assume já (a página ainda não tem service worker); uma atualização
+    // espera a interface pedir, para nunca trocar a versão debaixo de uma página aberta
+    if (!self.registration.active) await self.skipWaiting();
+  })());
+});
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.tipo === "ativar") self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
     .then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== AUDIO).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+
 /** A página das telas do Anki (/graphs, /deck-options/<id>). No Cloudflare, a regra de reescrita
  *  do _redirects vira um redirecionamento para /anki-web/, e o roteador do Anki, vendo esse
  *  caminho, mostra "404"; /deck-options/<id> nem tem regra e cairia no index.html do Ritfer.
  *  Aqui a página do Anki é servida no próprio endereço pedido, e o roteador acha a tela. */
 async function paginaAnki() {
-  let r;
-  try { r = await fetch("/anki-web/", { cache: "no-cache" }); if (!r.ok) r = undefined; } catch { /* sem internet */ }
-  if (!r) r = (await caches.match("/anki-web/")) || (await caches.match("/anki-web/index.html"));
+  const c = await caches.open(VERSAO);
+  let r = (await c.match("/anki-web/")) || (await c.match("/anki-web/index.html"));
+  if (!r) {
+    try {
+      r = await fetch("/anki-web/", { cache: "no-cache" });
+      if (guardavel("/anki-web/", r)) await c.put("/anki-web/", r.clone()).catch(() => {});
+      else r = undefined;
+    } catch { /* sem internet */ }
+  }
   if (!r) return new Response("tela do Anki indisponível sem internet", { status: 504 });
-  if (r.status === 200 && !r.redirected) caches.open(VERSAO).then((k) => k.put("/anki-web/", r.clone())).catch(() => {});
   // uma resposta nova: a de um redirecionamento não serve para uma navegação
   return new Response(await r.blob(), { status: 200, headers: r.headers });
+}
+
+/** A casca (index.html) da versão instalada, para qualquer caminho do app: interface e núcleo
+ *  saem sempre da mesma publicação, e a abertura não espera a rede. */
+async function casca(pedido) {
+  const guardada = await caches.open(VERSAO).then((c) => c.match("/"));
+  if (guardada) return guardada;
+  try { return await fetch(pedido); }
+  catch { return (await caches.match("/")) || new Response("sem internet", { status: 504 }); }
+}
+
+/** Cache primeiro: o que está guardado é desta versão (ou tem nome imutável). O que falta vem da
+ *  rede e fica guardado, se for mesmo o arquivo pedido. */
+async function doCache(pedido, url) {
+  // as telas do Anki pedem /_app/…, que o _redirects leva a /anki-web/_app/…: no precache, o nome é esse
+  const outro = url.pathname.startsWith("/_app/") ? "/anki-web" + url.pathname : null;
+  const c = await caches.open(VERSAO);
+  const guardado = (await c.match(pedido, { ignoreSearch: true })) || (outro && (await c.match(outro)))
+    || (await caches.match(pedido, { ignoreSearch: true }));
+  if (guardado) return guardado;
+  const r = await fetch(pedido);
+  if (!guardavel(url.pathname, r)) {
+    // HTML no lugar de um .js: o arquivo saiu do ar numa publicação. A importação falha logo, e a
+    // página recarrega na versão nova (main.ts, vite:preloadError)
+    return r.status === 200 ? new Response("arquivo de outra versão", { status: 404 }) : r;
+  }
+  // só respostas inteiras: o cache não guarda resposta parcial (206)
+  const copia = r.clone();
+  c.put(pedido, copia).catch(() => {});
+  return r;
 }
 
 self.addEventListener("fetch", (e) => {
@@ -113,22 +223,9 @@ self.addEventListener("fetch", (e) => {
   }
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/__relay/")) return;
   if (url.pathname.startsWith("/pacotes/") && url.pathname.endsWith(".mp3")) { e.respondWith(audio(e.request)); return; }
-  // o núcleo (26 MB) vem do cache: com "rede primeiro" ele baixava de novo a cada abertura, e era isso
-  // que deixava o app lento ao recarregar. Uma versão nova do núcleo vem com uma VERSAO nova
-  // (tools/publicar-pwa.mjs põe nela o resumo dos arquivos), e a troca de versão refaz o cache.
-  if (url.pathname === "/ritfer_wasm.wasm" || url.pathname === "/ritfer_wasm.js") {
-    e.respondWith(caches.open(VERSAO).then(async (c) => {
-      const guardado = await c.match(url.pathname);
-      if (guardado) return guardado;
-      const r = await fetch(e.request);
-      if (r.status === 200) await c.put(url.pathname, r.clone()).catch(() => {});
-      return r;
-    }));
+  if (e.request.mode === "navigate" && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.startsWith("/anki-web/")) {
+    e.respondWith(casca(e.request));
     return;
   }
-  e.respondWith(fetch(e.request).then((r) => {
-    // só respostas inteiras: o áudio chega em partes (206), e o cache não guarda resposta parcial
-    if (r.status === 200) { const c = r.clone(); caches.open(VERSAO).then((k) => k.put(e.request, c)).catch(() => {}); }
-    return r;
-  }).catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match("/index.html"))));
+  e.respondWith(doCache(e.request, url));
 });

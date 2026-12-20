@@ -33,6 +33,12 @@ export async function gravarHabito(h: Habito): Promise<void> {
   await nucleo.gravarConfig(CHAVE, h);
 }
 
+/** AAAA-MM-DD pelo relógio deste aparelho (o toISOString dá o dia em UTC: em Brasília, depois
+ *  das 21h, já seria amanhã). */
+export function dataLocal(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 /** Quantos dias faltam até a data (0 = hoje), pelo relógio deste aparelho. */
 export function diasAte(quando: string): number {
   const [a, m, d] = quando.split("-").map(Number);
@@ -80,7 +86,7 @@ export function vigiarLembrete(): () => void {
     const agora = new Date();
     const [h, m] = l.hora.split(":").map(Number);
     if (agora.getHours() * 60 + agora.getMinutes() < h * 60 + m) return;
-    const dia = agora.toISOString().slice(0, 10);
+    const dia = dataLocal(agora);
     if (localStorage.getItem("ritfer:lembrete-dia") === dia) return;
     try {
       const r = await nucleo.resumo();

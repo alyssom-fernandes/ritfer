@@ -8,10 +8,18 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import Ler from "./Ler.svelte";
-  // a prática e a trilha vêm sob demanda: o pacote da abertura do app fica menor
-  const carregarPraticar = () => import("../lib/pratica/Praticar.svelte");
-  const carregarTrilha = () => import("../lib/pratica/Trilha.svelte");
   import { parar } from "../lib/pratica/audio";
+  import { aplicarVersaoNova, recarregarParaAtualizar } from "../lib/wasm";
+  // a prática e a trilha vêm sob demanda: o pacote da abertura do app fica menor. Se o pedaço não
+  // vier (o app ficou aberto durante uma publicação e o nome antigo saiu do ar), o app recarrega
+  // na versão nova; se já recarregou há pouco, a aba mostra o erro com "Tentar de novo".
+  let atualizando = $state(false);
+  const sobDemanda = <T,>(carregar: () => Promise<T>) => () => carregar().catch((e) => {
+    atualizando = recarregarParaAtualizar();
+    throw e;
+  });
+  const carregarPraticar = sobDemanda(() => import("../lib/pratica/Praticar.svelte"));
+  const carregarTrilha = sobDemanda(() => import("../lib/pratica/Trilha.svelte"));
 
   type Aba = "ler" | "praticar" | "trilha";
   const ABAS: { id: Aba; rotulo: string }[] = [
@@ -48,6 +56,13 @@
   }
 </script>
 
+{#snippet semAba()}
+  <div class="sem-aba" role="status">
+    {#if atualizando}<p>Atualizando o app…</p>
+    {:else}<p>Não deu para abrir esta aba.</p><button class="botao" onclick={() => void aplicarVersaoNova()}>Tentar de novo</button>{/if}
+  </div>
+{/snippet}
+
 <div class="ingles">
   <header class="faixa">
     <h1 tabindex="-1">Inglês</h1>
@@ -63,10 +78,10 @@
       <Ler abrirTexto={textoDoLer} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
     {:else if aba === "praticar"}
       {#key pedido?.n}
-        {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} onler={() => { pedido = null; escolher("ler"); }} />{/await}
+        {#await carregarPraticar() then m}<m.default {pedido} ontrilha={() => { pedido = null; escolher("trilha"); }} onler={() => { pedido = null; escolher("ler"); }} />{:catch}{@render semAba()}{/await}
       {/key}
     {:else}
-      {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{/await}
+      {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{:catch}{@render semAba()}{/await}
     {/if}
   </div>
 </div>
@@ -80,5 +95,7 @@
   .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 7px 18px; background: none; color: var(--grafite); cursor: pointer; }
   .abas button:hover { color: var(--tinta); }
   .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
+  .sem-aba { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)); color: var(--grafite); }
+  .sem-aba p { margin: 0; }
   @media (max-width: 44.9375em) { .faixa { padding: var(--e4) var(--e4) 0; } .faixa h1 { font-size: var(--t3); } }
 </style>

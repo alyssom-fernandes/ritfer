@@ -9,6 +9,7 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Retorno from "./Retorno.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { compararVarias, normalizar, type Resultado } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
@@ -145,10 +146,12 @@
         {#if !resultado}<button class="botao" onclick={conferirDigitado} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>{/if}
       {/if}
       {#if resultado}
-        <p class="veredito" class:ok={resultado.ok}>{resultado.ok ? (atual.degrau === 2 ? "Certo: a frase chegou ao topo." : "Certo: sobe um degrau.") : "Ainda não: desce um degrau."}</p>
-        <p class="en" lang="en">{atual.f.en}</p>
-        <button class="botao principal" onclick={proximo}>Próxima <kbd>Enter</kbd></button>
-        <p class="credito">Tatoeba #{atual.f.enId} ({atual.f.enAutor}) e #{atual.f.ptId} ({atual.f.ptAutor}), CC BY 2.0 FR</p>
+        <!-- o mesmo retorno dos outros exercícios; no primeiro degrau não há para onde descer -->
+        <Retorno estado={resultado.ok ? "certo" : "erro"} acao={proximo} rotuloAcao="Próxima" anuncio={resultado.ok ? "" : `A frase é: ${atual.f.en}`}
+          titulo={resultado.ok ? (atual.degrau === 2 ? "Certo: a frase chegou ao topo" : "Certo: sobe um degrau") : atual.degrau === 0 ? "Ainda não: a frase volta depois" : "Ainda não: desce um degrau"}>
+          <p class="en" lang="en">{atual.f.en}</p>
+          <p class="credito">Tatoeba #{atual.f.enId} ({atual.f.enAutor}) e #{atual.f.ptId} ({atual.f.ptAutor}), CC BY 2.0 FR</p>
+        </Retorno>
       {/if}
     </section>
   {:else}
@@ -165,10 +168,11 @@
   .nivel span { color: var(--grafite); font-size: var(--t-1); }
   .nivel:hover { background: var(--superficie-2); }
   .cartao-ex { gap: var(--e3); }
-  .degrau { display: flex; gap: 6px; margin: 0; }
-  .degrau span { font-size: var(--t-1); padding: 2px 10px; border-radius: 999px; color: var(--grafite); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .degrau .feito { color: var(--nota-3-texto); box-shadow: inset 0 0 0 1px var(--nota-3); }
-  .degrau .agora { background: var(--marca); color: var(--marca-tinta); box-shadow: none; }
+  /* os degraus são só indicação (não se tocam): texto com setas, sem cara de aba */
+  .degrau { display: flex; gap: 6px; margin: 0; font-size: var(--t-1); color: var(--grafite); }
+  .degrau span + span::before { content: "›"; margin-right: 6px; color: var(--grafite); font-weight: 400; }
+  .degrau .feito { color: var(--nota-3-texto); }
+  .degrau .agora { color: var(--tinta); font-weight: 700; }
   .pt { font-size: var(--t2) !important; color: var(--tinta) !important; }
   .opcoes { display: grid; gap: var(--e2); }
   .op { justify-content: flex-start; text-align: left; font-size: var(--t1); }
@@ -182,8 +186,6 @@
   .bp:disabled { opacity: 0.35; cursor: default; }
   .bp.usado { background: var(--ritmo-suave); }
   .campo { font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .veredito { font-weight: 650; margin: 0; color: var(--nota-1-texto); }
-  .veredito.ok { color: var(--nota-3-texto); }
   .en { font-size: var(--t1); margin: 0; }
   .credito { color: var(--grafite) !important; font-size: var(--t-1); }
   .cartao-ex > .botao { justify-self: start; }

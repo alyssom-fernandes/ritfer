@@ -4,8 +4,10 @@
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
   Ctrl+Z desfaz; R toca o áudio e a voz de novo; G grava a sua voz e toca o modelo em seguida
   (se o gravador estiver ligado em Dados > Preferências); "-" adia o cartão para amanhã; S suspende;
-  E edita a nota (a edição entra no desfazer); Esc volta para Hoje. Cartão com resposta digitada ({{type:Campo}}): o campo de texto
+  E edita a nota (a edição entra no desfazer); Esc volta para Hoje. Como no Anki, também valem @ (suspender),
+  Ctrl+1 a Ctrl+7 (bandeira) e * (marcar a nota). Cartão com resposta digitada ({{type:Campo}}): o campo de texto
   fica abaixo do cartão, fora do iframe, e o Enter confere e mostra a resposta.
+  No toque, um toque no cartão (fora de links e controles) mostra a resposta.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -16,11 +18,11 @@
   import FraseAncora from "../lib/pratica/FraseAncora.svelte";
   import Atalhos from "../lib/Atalhos.svelte";
   import EditarNota from "../lib/EditarNota.svelte";
-  import { sons } from "../lib/cartao";
+  import { sequenciaDeAudio, sons, type ItemAudio } from "../lib/cartao";
   import { tique } from "../lib/som";
   import {
-    calar, falar, falasDoCartao, gravar, lerPrefVoz, parteDaResposta, temGravador, textoFalado, tocarGravacao,
-    type Fala, type Gravacao,
+    calar, falar, gravar, lerPrefVoz, ondeInstalarVoz, parteDaResposta, temGravador, textoFalado, tocarGravacao,
+    type Gravacao,
   } from "../lib/voz";
   import { nucleo, urlMidia, type Contagens, type Fila } from "../lib/nucleo";
   import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
@@ -42,9 +44,15 @@
   let fila = $state<Fila | null>(null);
   let revelado = $state(false);
   let batidas = $state<number[]>([]);
-  let tempos: number[] = [];
+  // reativo: o tempo do resumo acompanha o "Continuar estudando" e o desfazer
+  let tempos = $state<number[]>([]);
   let ocupado = $state(false);
   let aviso = $state("");
+  // no celular o aviso fica logo acima dos botões (perto do polegar, sem cobrir o baralho)
+  let altBase = $state(0);
+  const celular = matchMedia("(max-width: 35em)").matches;
+  // o palco que falhou ao montar; depois de editar a nota, tenta de novo
+  let refazerPalco: (() => void) | null = null;
   let continuar = $state(false);
   let inicioCartao = 0;
   const inicioSessao = performance.now();
@@ -53,6 +61,10 @@
   // voz (texto-para-fala) e gravador, pelas preferências deste aparelho
   const prefVoz = lerPrefVoz();
   let gravacao = $state<Gravacao | null>(null);
+  let abrindoMic = false;
+  let gravandoCartao: NonNullable<Fila["cartao"]> | null = null;
+  // a tela ainda está aberta (uma espera pelo microfone pode terminar depois de sair)
+  let vivo = true;
   const gravadorVisivel = prefVoz.gravador && temGravador();
   const avisados = new Set<string>();
   let pressionado = $state<number | null>(null);
@@ -149,8 +161,16 @@
       : cartao,
   );
   const contagens = $derived<Contagens>(fila?.contagens ?? { novos: 0, aprendizado: 0, revisao: 0 });
-  const metaFeita = $derived(meta > 0 && batidas.length >= meta && !continuar);
+  // A cota é do plano. No baralho, como no Anki, a sessão vai até a fila esvaziar: um "De novo"
+  // devolve o cartão, e parar na contagem do começo deixaria cartões em aprendizado.
+  const metaFeita = $derived(origem === "plano" && meta > 0 && batidas.length >= meta && !continuar);
   const acabou = $derived(!!fila && !cartao);
+  // o "de quantos" do baralho cresce com o que volta: respondidas + o que a fila ainda tem
+  const alvo = $derived(
+    origem === "baralho" && fila
+      ? Math.max(1, batidas.length + (cartao ? contagens.novos + contagens.aprendizado + contagens.revisao : 0))
+      : meta,
+  );
   const tipo = $derived(
     cartao ? { novo: "Novo", aprendizado: "Aprendendo", revisao: "Revisão" }[cartao.fila] : "",
   );
@@ -180,7 +200,7 @@
   let ultimaNota = $state<number | null>(null);
   // o que o Ctrl+Z desfaz, na ordem: respostas e as ações de emergência
   // (reativa: o botão Desfazer acende também depois de adiar, suspender ou editar)
-  let feitos = $state<("resposta" | "adiar" | "suspender" | "edicao")[]>([]);
+  let feitos = $state<("resposta" | "adiar" | "suspender" | "edicao" | "bandeira" | "marca")[]>([]);
   // edição da nota do cartão atual (tecla E); o tempo com a caixa aberta não conta na resposta
   let editando = $state(false);
   let abertoEm = 0;
@@ -212,7 +232,7 @@
     escrevendoDica = false;
     fraseAberta = false;
     inicioCartao = performance.now();
-    if (f.cartao) tocar(sons(f.cartao.frente), falasDoLado(f.cartao, "frente"));
+    if (f.cartao) tocar(audioDoLado(f.cartao, "frente"));
     // um minuto parado no mesmo cartão (a ideia do Speed Focus do Anki): um lembrete, sem decidir nada
     clearTimeout(lento);
     if (f.cartao) lento = setTimeout(() => {
@@ -230,44 +250,72 @@
   }
 
   /**
-   * O que se ouve num lado do cartão: as marcas {{tts}} do Anki, ou, com a leitura
-   * automática ligada e sem áudio próprio, o texto daquele lado na voz escolhida.
+   * O que se ouve num lado do cartão, na ordem do HTML, como no Anki: os [sound:] e as
+   * marcas {{tts}} misturados. Sem {{tts}} e com a leitura automática ligada, o texto daquele
+   * lado na voz escolhida (só se o lado não tiver áudio próprio).
+   * No verso, ao revelar: os sons que não vieram da pergunta e as falas da parte da resposta.
+   * Com `tudo` (Ouvir de novo, R, gravador): todos os sons do verso.
    */
-  function falasDoLado(c: NonNullable<typeof cartao>, lado: "frente" | "verso", verso = c.verso): Fala[] {
-    const html = lado === "frente" ? c.frente : parteDaResposta(verso);
-    const doCartao = falasDoCartao(html);
-    if (doCartao.length) return doCartao;
+  function audioDoLado(c: NonNullable<typeof cartao>, lado: "frente" | "verso", verso = c.verso, tudo = false): ItemAudio[] {
+    const html = lado === "frente" ? c.frente : verso;
+    let itens = sequenciaDeAudio(html);
+    if (lado === "verso") {
+      const i = html.search(/<hr id=["']?answer["']?\s*\/?>/i);
+      const daFrente = new Set(sons(c.frente));
+      itens = itens.filter((it) => "som" in it ? tudo || !daFrente.has(it.som) : i < 0 || it.pos >= i);
+    }
+    if (itens.some((it) => "fala" in it)) return itens;
+    const parte = lado === "frente" ? html : parteDaResposta(verso);
     const voz = lado === "frente" ? prefVoz.pergunta : prefVoz.resposta;
-    if (!prefVoz.automatica || !voz || sons(html).length) return [];
-    const texto = textoFalado(html);
-    return texto ? [{ texto, voz } as Fala] : [];
+    if (!prefVoz.automatica || !voz || sons(parte).length) return itens;
+    const texto = textoFalado(parte);
+    return texto ? [...itens, { fala: { texto, voz }, pos: html.length }] : itens;
   }
-  const ladoAtual = () => cartao ? falasDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso) : [];
+  const ladoAtual = () => cartao ? audioDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso, true) : [];
 
   /** idiomas sem voz neste aparelho: na leitura automática, só uma nota ao lado do "Ouvir de novo" */
   let semVoz = $state<string[]>([]);
-  function tocar(lista: string[], falas: Fala[] = [], pedido = false) {
+  // cada chamada de tocar() ganha um número; uma nova interrompe a anterior
+  let vez = 0;
+  let pararSom: (() => void) | null = null;
+
+  /** Toca um arquivo e resolve no fim. Arquivo que falta ou não toca é pulado, como no Anki;
+   *  sem permissão para tocar (o iPhone sem toque recente) a sequência para. */
+  function tocarSom(nome: string): Promise<"seguir" | "parar"> {
+    return new Promise((pronto) => {
+      let feito = false;
+      const fim = (r: "seguir" | "parar") => { if (!feito) { feito = true; pararSom = null; pronto(r); } };
+      const a = new Audio(urlMidia(nome));
+      tocando = a;
+      pararSom = () => { a.pause(); fim("parar"); };
+      a.onended = () => fim("seguir");
+      a.onerror = () => fim("seguir");
+      a.play().catch((e) => fim(e instanceof DOMException && e.name === "NotAllowedError" ? "parar" : "seguir"));
+    });
+  }
+
+  async function tocar(itens: ItemAudio[], pedido = false) {
+    const minha = ++vez;
+    pararSom?.();
     tocando?.pause();
     calar();
-    let i = 0;
-    const proximo = () => {
-      if (i >= lista.length) {
-        if (falas.length) falar(falas, prefVoz.velocidade).then((faltam) => {
-          // não lê com a voz errada; na leitura automática não interrompe: fica uma nota junto do
-          // "Ouvir de novo". O aviso aparece quando a pessoa pede para ouvir (R ou o botão).
-          if (faltam.length) semVoz = [...new Set([...semVoz, ...faltam])];
-          const novos = faltam.filter((l) => !avisados.has(l));
-          if (!pedido || !novos.length || metaFeita || acabou) return;
-          novos.forEach((l) => avisados.add(l));
-          aviso = `Este aparelho não tem voz para ${novos.join(", ")}. No Windows: Configurações > Hora e idioma > Fala.`;
-        });
-        return;
+    const faltam: string[] = [];
+    for (const it of itens) {
+      if (minha !== vez) return;
+      if ("som" in it) {
+        if ((await tocarSom(it.som)) === "parar") return;
+      } else {
+        faltam.push(...(await falar([it.fala], prefVoz.velocidade)));
       }
-      tocando = new Audio(urlMidia(lista[i++]));
-      tocando.onended = proximo;
-      tocando.play().catch(() => {});
-    };
-    proximo();
+    }
+    if (minha !== vez) return;
+    // não lê com a voz errada; na leitura automática não interrompe: fica uma nota junto do
+    // "Ouvir de novo". O aviso aparece quando a pessoa pede para ouvir (R ou o botão).
+    if (faltam.length) semVoz = [...new Set([...semVoz, ...faltam])];
+    const novos = faltam.filter((l) => !avisados.has(l));
+    if (!pedido || !novos.length || metaFeita || acabou) return;
+    novos.forEach((l) => avisados.add(l));
+    aviso = `Este aparelho não tem voz para ${novos.join(", ")}. ${ondeInstalarVoz()}`;
   }
 
   async function mostrarVerso(c: NonNullable<typeof cartao>) {
@@ -305,30 +353,43 @@
     } finally {
       ocupado = false;
     }
-    const daFrente = new Set(sons(c.frente));
-    tocar(sons(c.verso).filter((s) => !daFrente.has(s)), falasDoLado(c, "verso", versoComparado ?? c.verso));
+    tocar(audioDoLado(c, "verso", versoComparado ?? c.verso));
   }
 
   /** Treino de fala: grava (G), e ao parar toca a sua voz e logo depois o modelo do cartão. */
   async function alternarGravacao() {
-    if (!gravadorVisivel || !cartao) return;
+    if (!gravadorVisivel || !cartao || abrindoMic) return;
     if (!gravacao) {
+      pararSom?.();
       tocando?.pause();
       calar();
+      // enquanto o navegador pede o microfone, um segundo toque não abre outro
+      abrindoMic = true;
       try {
-        gravacao = await gravar();
+        const g = await gravar();
+        // a tela fechou durante a espera: solta o microfone na hora
+        if (!vivo) { void g.parar(); return; }
+        gravacao = g;
+        gravandoCartao = cartao;
         aviso = "Gravando. Fale e aperte G (ou o botão) para ouvir.";
       } catch {
         aviso = "O microfone não abriu. Confira a permissão do microfone para o Ritfer.";
+      } finally {
+        abrindoMic = false;
       }
       return;
     }
     const g = gravacao;
+    // o modelo é o do cartão em que a gravação começou, mesmo que a tela já tenha passado dele
+    const c = gravandoCartao ?? cartao;
+    const ladoVerso = revelado && c.id === cartao.id;
     gravacao = null;
+    gravandoCartao = null;
     const audio = await g.parar();
     aviso = "A sua voz, e depois o modelo.";
     await tocarGravacao(audio);
-    tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual());
+    if (!vivo) return;
+    tocar(audioDoLado(c, ladoVerso ? "verso" : "frente", ladoVerso ? versoComparado ?? c.verso : c.verso, true));
   }
 
   /** Depois de editar ou desfazer uma edição: o mesmo cartão, no mesmo lado, sem tocar o áudio de novo. */
@@ -339,7 +400,50 @@
     if (f.cartao?.id !== antes) { novoCartao(f); return; }
     fila = f;
     versoComparado = null;
+    // o cartão que tinha falhado ao abrir pode ter sido corrigido na edição: tenta de novo
+    refazerPalco?.();
+    refazerPalco = null;
     if (lado && f.cartao) await mostrarVerso(f.cartao);
+  }
+
+  /** Bandeira do Anki (Ctrl+1 a Ctrl+7); a mesma de novo tira (o app só sabe a que pôs nesta sessão). */
+  const bandeiras = new Map<number, number>();
+  const CORES = ["", "vermelha", "laranja", "verde", "azul", "rosa", "turquesa", "roxa"];
+  async function porBandeira(n: number) {
+    if (!cartao || ocupado) return;
+    const id = cartao.id;
+    const nova = bandeiras.get(id) === n ? 0 : n;
+    ocupado = true;
+    try {
+      await nucleo.bandeira([id], nova);
+      bandeiras.set(id, nova);
+      feitos.push("bandeira");
+      ultimaNota = null;
+      aviso = nova ? `Bandeira ${CORES[nova]}.` : "Bandeira tirada.";
+    } catch (e) {
+      aviso = `Não deu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      ocupado = false;
+    }
+  }
+
+  /** Marca a nota (a etiqueta "marked" do Anki, tecla *); de novo desmarca. Entra no desfazer. */
+  async function marcar() {
+    if (!cartao || ocupado) return;
+    ocupado = true;
+    try {
+      const n = await nucleo.notaLer({ card_id: cartao.id });
+      const tem = n.etiquetas.some((t) => t.toLowerCase() === "marked");
+      const etiquetas = tem ? n.etiquetas.filter((t) => t.toLowerCase() !== "marked") : [...n.etiquetas, "marked"];
+      await nucleo.notaGravar(n.note_id, n.campos.map((c) => c.valor), etiquetas);
+      feitos.push("marca");
+      ultimaNota = null;
+      aviso = tem ? "Nota desmarcada." : "Nota marcada.";
+    } catch (e) {
+      aviso = `Não deu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      ocupado = false;
+    }
   }
 
   function editar() {
@@ -414,19 +518,28 @@
         const ultimo = feitos.pop();
         ultimaNota = null;
         fimSessao = 0;
-        if (ultimo !== "edicao") await carregar();
+        if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender") await carregar();
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
           tempos = tempos.slice(0, -1);
           if (cartao) await mostrarVerso(cartao);
           aviso = "Resposta desfeita. Responda de novo.";
-        } else if (ultimo === "edicao") {
+        } else if (ultimo === "edicao" || ultimo === "marca") {
           await redesenhar();
-          aviso = "A edição foi desfeita.";
+          aviso = ultimo === "marca" ? "A marca foi desfeita." : "A edição foi desfeita.";
+        } else if (ultimo === "bandeira") {
+          aviso = "A bandeira foi desfeita.";
         } else {
           aviso = ultimo === "adiar" ? "O cartão voltou para hoje." : "O cartão foi reativado.";
         }
+      } else {
+        // a pilha do Anki foi limpa (uma sincronização, a virada do dia): não há como voltar
+        feitos = [];
+        ultimaNota = null;
+        aviso = "Não há mais o que desfazer.";
       }
+    } catch (e) {
+      aviso = `O desfazer não deu: ${e instanceof Error ? e.message : e}`;
     } finally {
       ocupado = false;
     }
@@ -438,6 +551,7 @@
     if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.ctrlKey) {
       if (e.key.toLowerCase() === "z") { e.preventDefault(); desfazer(); }
+      else if (/^[1-7]$/.test(e.key) && !(metaFeita || acabou)) { e.preventDefault(); porBandeira(Number(e.key)); }
       return;
     }
     if (e.key === "?") { e.preventDefault(); atalhosAbertos = !atalhosAbertos; return; }
@@ -446,10 +560,11 @@
       if (e.key === "Enter") { e.preventDefault(); onsair(); }
       return;
     }
-    if (e.key === "r" || e.key === "R") { if (cartao) tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual(), true); return; }
+    if (e.key === "r" || e.key === "R") { if (cartao) tocar(ladoAtual(), true); return; }
     if ((e.key === "g" || e.key === "G") && gravadorVisivel) { e.preventDefault(); alternarGravacao(); return; }
     if (e.key === "-") { tirar("adiar"); return; }
-    if (e.key === "s" || e.key === "S") { tirar("suspender"); return; }
+    if (e.key === "s" || e.key === "S" || e.key === "@") { tirar("suspender"); return; }
+    if (e.key === "*") { e.preventDefault(); marcar(); return; }
     if (e.key === "e" || e.key === "E") { e.preventDefault(); editar(); return; }
     if ((e.key === "f" || e.key === "F") && revelado) { e.preventDefault(); fraseAberta = true; return; }
     if (!revelado && (e.key === " " || e.key === "Enter")) { e.preventDefault(); revelar(); return; }
@@ -474,7 +589,7 @@
       for (const x of [...ms].sort((a, b) => a.em - b.em)) if (x.t === "dica" && x.nid) { if (x.texto) m.set(x.nid, x.texto); else m.delete(x.nid); }
       dicas = m;
     }).catch(() => {});
-    return () => { tocando?.pause(); calar(); gravacao?.parar(); };
+    return () => { vivo = false; vez++; pararSom?.(); tocando?.pause(); calar(); gravacao?.parar(); };
   });
 </script>
 
@@ -499,8 +614,8 @@
 
   {#if !vazioDesdeOInicio}
     <div class="progresso">
-      <Compasso {meta} {batidas} {antes} fechado={metaFeita || acabou} />
-      <span class="placar"><strong>{antes + batidas.length}</strong> de {antes + meta}</span>
+      <Compasso meta={alvo} {batidas} {antes} fechado={metaFeita || acabou} />
+      <span class="placar"><strong>{antes + batidas.length}</strong> de {antes + alvo}</span>
     </div>
   {:else}
     <div></div>
@@ -554,11 +669,17 @@
       {#if diasNaSemana !== null}
         <p class="nota-fim">Você estudou em {diasNaSemana} dos últimos 7 dias.</p>
       {/if}
-      <div class="acoes">
+      <div class="acoes" bind:clientHeight={altBase}>
         <button class="primario" onclick={onsair}>Voltar para Hoje <kbd>Enter</kbd></button>
-        {#if onouvir && batidas.length}<button onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
         {#if metaFeita && !acabou}
           <button onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
+        {/if}
+        {#if onouvir && batidas.length}<button onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
+        <!-- no celular não há Ctrl+Z: um toque errado no último cartão ainda tem volta aqui -->
+        {#if feitos.length}
+          <button class="leve" onclick={desfazer} disabled={ocupado}>
+            {feitos[feitos.length - 1] === "resposta" ? "Desfazer a última resposta" : "Desfazer"} <kbd>Ctrl Z</kbd>
+          </button>
         {/if}
       </div>
     </section>
@@ -569,14 +690,28 @@
         {#if cartao}
           {#key cartao.id}
             <div class="cartao" in:fly={{ y: 20, duration: 200, easing: quintOut, opacity: 0 }} out:fly={{ y: saidaY, duration: 120, easing: cubicOut, opacity: 0 }}>
-              <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} />
+              <!-- um cartão que quebra ao montar (HTML estranho de um deck antigo) não trava a
+                   sessão: aparece um aviso no lugar dele, e os botões continuam valendo -->
+              <svelte:boundary onerror={(e, refazer) => { console.error("cartão não abriu", e); refazerPalco = refazer; }}>
+                <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado}
+                  ontocar={comCampo ? undefined : () => { if (!revelado) revelar(); }} />
+                {#snippet failed()}
+                  <div class="cartao-falhou" role="alert">
+                    <p><strong>Este cartão não abriu.</strong> O HTML dele tem algo que o app não leu.</p>
+                    <div class="clinica-acoes">
+                      <button class="pedir-dica" onclick={editar} disabled={ocupado}>Editar</button>
+                      <button class="pedir-dica" onclick={() => tirar("adiar")} disabled={ocupado}>Adiar para amanhã</button>
+                    </div>
+                  </div>
+                {/snippet}
+              </svelte:boundary>
             </div>
           {/key}
         {/if}
       </div>
 
       {#if cartao}
-        <div class="controles">
+        <div class="controles" bind:clientHeight={altBase}>
           {#if comCampo && !revelado}
             <label class="digitar" in:fade={{ duration: 120 }}>
               <span class="so-leitor">Digite a resposta e aperte Enter para conferir</span>
@@ -591,6 +726,8 @@
                 disabled={ocupado}
                 onkeydown={(e) => {
                   if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); revelar(); }
+                  // o campo vazio não tem o que desfazer: o Ctrl+Z volta a resposta anterior, como no Anki
+                  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !digitado) { e.preventDefault(); desfazer(); }
                   else if (e.key === "Escape") { e.preventDefault(); e.currentTarget.blur(); }
                 }}
               />
@@ -653,8 +790,8 @@
               aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}>
               Desfazer <kbd>Ctrl Z</kbd>
             </button>
-            {#if sons(cartao.frente).length || sons(cartao.verso).length || ladoAtual().length}
-              <button onclick={() => tocar(sons(revelado ? cartao.verso : cartao.frente), ladoAtual(), true)}
+            {#if sequenciaDeAudio(cartao.frente).length || sequenciaDeAudio(cartao.verso).length || ladoAtual().length}
+              <button onclick={() => tocar(ladoAtual(), true)}
                 title={semVoz.length ? `Este aparelho não tem voz para ${semVoz.join(", ")}` : undefined}>Ouvir de novo{#if semVoz.length}<span class="sem-voz"> (sem voz {semVoz.join(", ")})</span>{/if} <kbd>R</kbd></button>
             {/if}
             {#if gravadorVisivel}
@@ -689,7 +826,7 @@
 
   <p class="so-leitor" aria-live="polite">{anuncio}</p>
   {#if aviso}
-    <div class="aviso" role="status" transition:fly={{ y: -8, duration: 200 }}>{aviso}</div>
+    <div class="aviso" role="status" style:--acima="{altBase}px" transition:fly={{ y: celular ? 8 : -8, duration: 200 }}>{aviso}</div>
   {/if}
 </div>
 
@@ -912,6 +1049,12 @@
   .acoes .primario:active { transform: translateY(3px); box-shadow: none; }
   .acoes .primario kbd { border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); }
 
+  .acoes .leve { border-color: transparent; color: var(--grafite); font-weight: 560; }
+  .acoes .leve:hover:not(:disabled) { color: var(--tinta); background: var(--superficie-2); }
+  .cartao-falhou { background: var(--superficie); border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: var(--e5); display: grid; gap: var(--e3); justify-items: center; text-align: center; }
+  .cartao-falhou p { margin: 0; color: var(--grafite); max-width: 40ch; }
+  .cartao-falhou strong { color: var(--tinta); }
+
   .sem-voz { color: var(--grafite); font-weight: 400; }
   .aviso {
     position: fixed;
@@ -938,8 +1081,18 @@
     .cena { align-content: center; padding-bottom: var(--e6); }
     .fim { align-self: stretch; padding: var(--e6) 0 0; display: flex; flex-direction: column; }
     /* a ação do fim fica embaixo, ao alcance do polegar */
-    .fim .acoes { margin-top: auto; }
-    .fim .acoes button { flex: 1; justify-content: center; min-height: 52px; }
+    /* um botão por linha, o principal em cima e na largura toda: nada quebra em 3 linhas */
+    .fim .acoes { margin-top: auto; flex-direction: column; gap: var(--e2); }
+    .fim .acoes button { justify-content: center; min-height: 52px; width: 100%; }
+    .fim .acoes .leve { min-height: 44px; }
+    .aviso {
+      top: auto;
+      bottom: calc(var(--acima, 0px) + var(--e3) + env(safe-area-inset-bottom));
+      max-width: calc(100vw - 2 * var(--e4));
+      width: max-content;
+      text-align: center;
+      border-radius: 18px;
+    }
     .notas { gap: 6px; }
     .nota { min-height: 56px; padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
     .nota kbd { display: none; }

@@ -6,7 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import Fabrica from "../lib/idioma/Fabrica.svelte";
   import Semente from "../lib/idioma/Semente.svelte";
   import Producao from "../lib/idioma/Producao.svelte";
@@ -109,10 +109,37 @@
     const lista = (formasDoLema.get(l) ?? []).filter((x) => x !== l && freq.has(x));
     return [l, ...lista.sort((a, b) => a.length - b.length)].slice(0, 6);
   }
-  async function tocarPalavra(w: string, frase: number | null = null) {
+  async function tocarPalavra(w: string, frase: number | null = null, el: HTMLElement | null = null) {
     const l = lema(w);
     const d = await dicionario();
     escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase };
+    if (el) void mostrarAcimaDoPainel(el);
+  }
+  /** no celular o painel da palavra sobe de baixo: a linha tocada sobe para ficar à vista acima dele */
+  async function mostrarAcimaDoPainel(el: HTMLElement) {
+    await tick();
+    const painel = document.querySelector<HTMLElement>(".palavra-painel");
+    if (!painel || getComputedStyle(painel).position !== "fixed") return;
+    const topoPainel = painel.getBoundingClientRect().top;
+    const r = el.getBoundingClientRect();
+    if (r.bottom > topoPainel - 12) scrollBy({ top: r.bottom - topoPainel + 48, behavior: "smooth" });
+  }
+  /** toque entre duas palavras (no espaço ou na margem da linha): vale a palavra mais próxima,
+   *  se estiver a até 20 px; palavras curtas como "I" e "is" têm poucos px de largura no celular */
+  function tocarPerto(no: HTMLElement) {
+    const aoTocar = (ev: MouseEvent) => {
+      if ((ev.target as HTMLElement).closest(".palavra")) return;
+      let melhor: HTMLElement | null = null, menor = 21;
+      for (const b of no.querySelectorAll<HTMLElement>(".palavra")) {
+        const r = b.getBoundingClientRect();
+        if (ev.clientY < r.top - 4 || ev.clientY > r.bottom + 4) continue;
+        const dx = ev.clientX < r.left ? r.left - ev.clientX : ev.clientX > r.right ? ev.clientX - r.right : 0;
+        if (dx < menor) { menor = dx; melhor = b; }
+      }
+      melhor?.click();
+    };
+    no.addEventListener("click", aoTocar);
+    return { destroy: () => no.removeEventListener("click", aoTocar) };
   }
   function ouvir(texto: string) { void ouvirPratica(null, texto); }
   // o cartão com um toque: a frase do próprio texto, a palavra em negrito, o significado do
@@ -375,11 +402,11 @@
     {@const c = k ? cobertura(t.texto_en, k) : null}
     <button class="voltar-pagina" onclick={() => (vista = { nome: "biblioteca" })}><Icone nome="voltar" tamanho={18} /> Biblioteca</button>
     <div class="com-painel leitor-grade">
-      <article class="leitor">
+      <article class="leitor" class:com-folha={!!escolhida}>
         <header>
           <h1 tabindex="-1">{t.titulo}</h1>
           <p class="meta">
-            {t.nivel !== "?" ? `${t.nivel}, ` : ""}{t.num_palavras} palavras{#if c}; você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}{#if c && c.pct < 98 && c.novasVezes.length}{@const f98 = faltamPara(c, 98)}{@const f95 = c.pct < 95 ? faltamPara(c, 95) : 0}<span class="faltam">{f95 ? `; faltam ${f95} palavra${f95 > 1 ? "s" : ""} para 95% e ${f98} para 98%` : `; faltam ${f98} palavra${f98 > 1 ? "s" : ""} para 98%`}</span>{/if}
+            {t.nivel !== "?" ? `${t.nivel} · ` : ""}{t.num_palavras} palavras{#if c}{" · "}você conhece <strong>{c.pct.toLocaleString("pt-BR")}%</strong>{/if}{#if c && c.pct < 98 && c.novasVezes.length}{@const f98 = faltamPara(c, 98)}{@const f95 = c.pct < 95 ? faltamPara(c, 95) : 0}<span class="faltam">{f95 ? ` · faltam ${f95} para 95%` : ` · faltam ${f98} para 98%`}</span>{/if}
           </p>
         </header>
         {#if t.audio_mp3}
@@ -406,7 +433,10 @@
             <label><input type="checkbox" checked={prefLeitura.serifa} onchange={(e) => mudarLeitura({ serifa: (e.target as HTMLInputElement).checked })} /> Letra com serifa</label>
           </div>
         </details>
-        <div class="corpo" class:sem-marcas={!prefLeitura.marcar} class:serifa={prefLeitura.serifa} lang="en"
+        <!-- o estado de cada palavra, lido pelo leitor de tela só na palavra com foco (aria-describedby);
+             no rótulo, ele interrompia a leitura corrida em cada palavra -->
+        <div hidden>{#each Object.entries(ROTULO) as [id, txt] (id)}<span id="estado-palavra-{id}">{txt}</span>{/each}</div>
+        <div class="corpo" use:tocarPerto class:sem-marcas={!prefLeitura.marcar} class:serifa={prefLeitura.serifa} lang="en"
           style="font-size: {1.22 * prefLeitura.tamanho}rem; line-height: {prefLeitura.entrelinha}; max-width: {prefLeitura.largura}ch">
           {#each paragrafosLeitor as par, i (i)}
             <p>
@@ -417,7 +447,7 @@
                       {@const e = k.estado(tk.t)}
                       {@const l = lema(tk.t)}
                       <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando" && !COMUNS.has(tk.t.toLowerCase())} class:separada={separadas.includes(l)}
-                        class:atual={escolhida?.lema === l} onclick={() => tocarPalavra(tk.t, n)} aria-label="{tk.t}: {ROTULO[e]}">{tk.t}</button>
+                        class:atual={escolhida?.lema === l} onclick={(ev) => tocarPalavra(tk.t, n, ev.currentTarget)} aria-describedby="estado-palavra-{e}">{tk.t}</button>
                     {:else}{tk.t}{/if}
                   {/each}
                 </span>{" "}
@@ -469,14 +499,17 @@
             <p class="estado-palavra">{ROTULO[e]}{k?.alvos.get(escolhida.lema) ? ` (${k.alvos.get(escolhida.lema)} cartão${k.alvos.get(escolhida.lema)! > 1 ? "ões" : ""})` : ""}.</p>
             {#if escolhida.verbete}
               {@const sentidos = escolhida.verbete.sentidos}
+              <!-- na linha curta, só a primeira tradução: a ordem do dicionário põe gíria em segundo
+                   ("ball": bola / testículo); as outras ficam em "Outros sentidos" -->
               <div class="sentido">
-                {#if sentidos[0].pt.length}<strong>{sentidos[0].pt.slice(0, 4).join(" / ")}</strong>{/if}
+                {#if sentidos[0].pt.length}<strong>{sentidos[0].pt[0]}</strong>{/if}
                 <span class="def" lang="en">{sentidos[0].defs[0]}</span>
               </div>
-              {#if sentidos.length > 1}
+              {#if sentidos.length > 1 || sentidos[0].pt.length > 1}
                 <details class="outros-sentidos">
-                  <summary>Outros sentidos ({sentidos.length - 1})</summary>
+                  <summary>Outros sentidos</summary>
                   <ul class="sentidos">
+                    {#if sentidos[0].pt.length > 1}<li><span class="classe">também</span><strong>{sentidos[0].pt.slice(1, 4).join(" / ")}</strong></li>{/if}
                     {#each sentidos.slice(1, 4) as s, i (i)}
                       <li>
                         <span class="classe">{s.classe}</span>
@@ -633,6 +666,12 @@
   .palavra.separada { background: var(--marca); color: var(--marca-tinta); text-decoration: none; }
   .palavra.atual { outline: 2px solid var(--foco); outline-offset: 1px; }
   .palavra:hover { background: var(--superficie-2); }
+  /* no toque, a área da palavra cresce sem mudar o texto ("I" tinha 7 px de largura) */
+  @media (pointer: coarse) {
+    .palavra { position: relative; }
+    /* na horizontal só 2 px: mais que isso cobre a palavra do lado; o espaço entre as duas fica com o tocarPerto */
+    .palavra::after { content: ""; position: absolute; inset: -6px -2px; }
+  }
   .tocador-leitor { max-width: 64ch; margin-bottom: var(--e3); }
   .ajuste-leitura { margin-bottom: var(--e3); max-width: 64ch; }
   .ajuste-leitura summary { cursor: pointer; color: var(--grafite); font-weight: 600; font-size: var(--t-1); }
@@ -696,7 +735,11 @@
     .chips button { min-height: 40px; }
     .aviso-nivel { flex-wrap: wrap; gap: var(--e3); }
     .aviso-nivel p { flex-basis: 100%; }
-    .palavra-painel { right: 0; left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; border-radius: 14px 14px 0 0; }
+    .palavra-painel { right: 0; left: 0; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; border-radius: 14px 14px 0 0; max-height: 55vh; }
+    /* o subtítulo do texto aberto quebra a linha (a regra de .meta da lista cortava o "faltam") */
+    .leitor .meta { white-space: normal; overflow: visible; }
+    /* com a folha da palavra aberta, sobra rolagem para a última linha subir acima dela */
+    .leitor.com-folha { padding-bottom: 60vh; }
     .separadas.com-itens { left: var(--e2); right: var(--e2); bottom: calc(72px + env(safe-area-inset-bottom)); }
     /* no celular, os textos numa lista de linhas, como nos apps nativos: título e dados à esquerda, a cobertura à direita */
     .grade { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--linha); border-radius: var(--r-controle); background: var(--superficie); overflow: hidden; }

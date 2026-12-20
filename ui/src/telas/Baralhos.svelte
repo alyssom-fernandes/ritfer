@@ -81,10 +81,30 @@
     recolhidos = r;
   }
 
+  // um toque abre o estudo; enquanto o núcleo responde (pode estar numa sincronização), outro
+  // toque não enfileira uma segunda sessão
+  let abrindo = $state<number | null>(null);
+  let erroEstudo = $state("");
   async function estudar(b: Baralho) {
-    await nucleo.escolherBaralho(b.id);
-    onestudar(b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
+    if (abrindo !== null) return;
+    abrindo = b.id;
+    erroEstudo = "";
+    try {
+      await nucleo.escolherBaralho(b.id);
+      onestudar(b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
+    } catch (e) {
+      erroEstudo = `${b.nome} não abriu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      abrindo = null;
+    }
   }
+  /** o baralho e todos os que estão dentro dele (o Consultar busca por did:) */
+  const idsDe = (b: Baralho): number[] => [b.id, ...b.filhos.flatMap(idsDe)];
+  /** no celular, as ações de um baralho (Consultar e Opções) ficam atrás do "…" */
+  let menuDe = $state<number | null>(null);
+
+  /** As mensagens de erro da busca vêm do Anki em Markdown: os trechos entre crases viram código. */
+  const partesErro = (t: string) => t.split("`").map((texto, i) => ({ texto, codigo: i % 2 === 1 }));
 
   // a busca roda sozinha um instante depois de parar de digitar; Enter roda na hora
   let espera: ReturnType<typeof setTimeout> | undefined;
@@ -180,7 +200,7 @@
 
   $effect(() => { try { localStorage.setItem("ritfer:busca-colunas", maisColunas ? "sim" : "nao"); } catch { /* sem armazenamento */ } });
   /** o baralho aberto em Consultar (rever sem contar) */
-  let consultando = $state<string | null>(null);
+  let consultando = $state<{ nome: string; dids: number[] } | null>(null);
   /** as opções do baralho, na tela do próprio Anki (retenção, FSRS, limites, dias leves) */
   let opcoes = $state<Baralho | null>(null);
   let opcoesSalvas = $state("");
@@ -189,7 +209,7 @@
 <svelte:window onkeydown={tecla} />
 
 {#if consultando}
-  <Consultar baralho={consultando} onsair={() => (consultando = null)} />
+  <Consultar baralho={consultando.nome} dids={consultando.dids} onsair={() => (consultando = null)} />
 {:else if opcoes}
   <div class="pagina tela">
     <button class="voltar-pagina" onclick={() => (opcoes = null)}><Icone nome="voltar" tamanho={18} /> Baralhos</button>
@@ -245,7 +265,7 @@
       <h2 id="t-resultados" class="so-leitor">Resultados da busca</h2>
       {#if erroBusca}
         <p class="erro" role="alert">
-          <strong>A busca não foi entendida.</strong> {erroBusca}
+          <strong>A busca não foi entendida.</strong> {#each partesErro(erroBusca) as p, i (i)}{#if p.codigo}<code>{p.texto}</code>{:else}{p.texto}{/if}{/each}
         </p>
       {:else if busca}
         <p class="contagem" role="status">
@@ -286,6 +306,7 @@
   {:else if erroBaralhos}
     <p class="erro" role="alert"><strong>Os baralhos não abriram.</strong> {erroBaralhos}</p>
   {:else if carregado}
+    {#if erroEstudo}<p class="erro" role="alert"><strong>O estudo não abriu.</strong> {erroEstudo}</p>{/if}
     <section aria-labelledby="t-baralhos">
       <h2 id="t-baralhos" class="titulo-tabela">Seus baralhos <Dica rotulo="O que os números dizem" texto="Novos: cartões que você ainda não viu; entram alguns por dia. Aprendendo: vistos há pouco, voltam em minutos. Revisar: já aprendidos, com a revisão marcada para hoje. Clique no nome de um baralho para estudar só ele." /></h2>
       <table>
@@ -310,17 +331,32 @@
                       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2.5 3.5 3.5L4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     </button>
                   {:else}<span class="vao"></span>{/if}
-                  <button class="estudar" onclick={() => estudar(b)}>{b.nome}</button>
-                  {#if b.total && !b.filtrado}<button class="consultar" onclick={() => (consultando = b.nome)} aria-label="Consultar {b.nome} sem contar como revisão" title="Rever sem contar">Consultar</button>{/if}
+                  <button class="estudar" onclick={() => estudar(b)} disabled={abrindo !== null} aria-busy={abrindo === b.id}>{b.nome}</button>
+                  {#if b.total && !b.filtrado}<button class="consultar" onclick={() => (consultando = { nome: b.nome, dids: idsDe(b) })} aria-label="Consultar {b.nome} sem contar como revisão" title="Rever sem contar">Consultar</button>{/if}
                   {#if !b.filtrado}<button class="consultar" onclick={() => { opcoes = b; opcoesSalvas = ""; scrollTo(0, 0); }} aria-label="Opções de {b.nome}: retenção, FSRS, limites" title="Retenção, FSRS e limites (a tela de opções do Anki)">Opções</button>{/if}
                   {#if b.filtrado}<span class="filtrado" title="Um baralho montado para uma sessão (o plano do Hoje monta o Recuperação). Ao estudar, cada cartão volta ao baralho de origem.">{b.total ? "sessão de hoje" : "vazio agora"}</span>{/if}
                 </span>
               </th>
-              <td class="n novo" data-rotulo="novos" class:zero={!b.novos}>{numero.format(b.novos)}</td>
+              <td class="n novo" data-rotulo={b.novos === 1 ? "novo" : "novos"} class:zero={!b.novos}>{numero.format(b.novos)}</td>
               <td class="n aprendizado" data-rotulo="aprendendo" class:zero={!b.aprendizado}>{numero.format(b.aprendizado)}</td>
               <td class="n revisao" data-rotulo="revisar" class:zero={!b.revisao}>{numero.format(b.revisao)}</td>
               <td class="n total">{numero.format(b.total)}</td>
+              <td class="mais">
+                {#if !b.filtrado}
+                  <button onclick={() => (menuDe = menuDe === b.id ? null : b.id)} aria-expanded={menuDe === b.id} aria-label="Mais ações de {b.nome}">
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.5" fill="currentColor" /><circle cx="9" cy="9" r="1.5" fill="currentColor" /><circle cx="14" cy="9" r="1.5" fill="currentColor" /></svg>
+                  </button>
+                {/if}
+              </td>
             </tr>
+            {#if menuDe === b.id}
+              <tr class="menu-linha">
+                <td colspan="6">
+                  {#if b.total}<button class="botao" onclick={() => { menuDe = null; consultando = { nome: b.nome, dids: idsDe(b) }; }} title="Rever sem contar como revisão">Consultar</button>{/if}
+                  <button class="botao" onclick={() => { menuDe = null; opcoes = b; opcoesSalvas = ""; scrollTo(0, 0); }}>Opções</button>
+                </td>
+              </tr>
+            {/if}
           {/each}
         </tbody>
       </table>
@@ -488,24 +524,45 @@
   .total { color: var(--grafite); font-weight: 450; }
   .filtrado { margin-left: var(--e2); font-size: var(--t-1); color: var(--grafite); font-weight: 560; }
   .carregando { height: 40vh; }
+  .erro code { font-size: 0.92em; padding: 0 4px; border-radius: var(--r-mini); background: var(--superficie-2); }
+  .estudar:disabled { cursor: progress; color: var(--tinta); }
+  td.mais, tr.menu-linha { display: none; }
+  /* toque: 44 px nos controles da lista */
+  @media (pointer: coarse) {
+    .estudar { min-height: 44px; }
+    .abrir, .vao { width: 44px; height: 44px; margin-left: -12px; }
+    .consultar { min-height: 44px; }
+    .mais-colunas { min-height: 44px; }
+  }
 
   @media (max-width: 40em) {
     .busca kbd { display: none; }
     .total { display: none; }
     thead th.n { font-size: var(--t-1); }
     .filtrado { display: none; }
-    /* no celular, cada baralho em duas linhas: o nome com os botões, e as contagens com rótulo */
+    /* no celular, uma linha por baralho, como nos apps do iPhone: o nome à esquerda, só os
+       números diferentes de zero à direita e um "…" com Consultar e Opções */
     thead { display: none; }
-    tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    tbody th { grid-column: 1 / -1; }
-    tbody td.n { text-align: left; padding-top: 0; }
+    table, tbody { display: block; }
+    tbody tr { display: flex; align-items: center; border-bottom: 1px solid var(--linha); }
+    tbody th, tbody td { border-bottom: 0; height: auto; }
+    tbody th { flex: 1; min-width: 0; }
+    .nome { flex-wrap: nowrap; }
+    .estudar { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .consultar { display: none; }
+    tbody td.n { padding: 0 4px; width: auto; flex: none; }
+    tbody td.zero { display: none; }
     tbody td.n::after { content: " " attr(data-rotulo); font-size: var(--t-1); font-weight: 400; color: var(--grafite); }
-    .estudar { flex: 1 1 auto; }
+    td.mais { display: block; padding: 0; width: 44px; flex: none; }
+    td.mais button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); border-radius: var(--r-controle); cursor: pointer; }
+    td.mais button[aria-expanded="true"] { background: var(--superficie-2); color: var(--tinta); }
+    tr.menu-linha { display: block; background: none; }
+    tr.menu-linha td { display: flex; gap: var(--e2); padding: 0 6px var(--e3); height: auto; border: 0; }
+    tr.menu-linha .botao { flex: 1; min-height: 44px; }
     tbody th, tbody td, thead th { padding-inline: 6px; }
     .ajuda-busca, .busca:focus-within .ajuda-busca { right: 10px; }
     .busca input { padding-right: 44px; }
-    .pagina-acoes { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-    .pagina-acoes .botao { padding: 9px 10px; justify-content: center; }
+    .pagina-acoes .botao { padding: 9px 12px; min-height: 44px; }
     .atencao ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .atencao button { padding: 10px 12px; }
     .pagina-acoes :global(.dica) { display: none; }

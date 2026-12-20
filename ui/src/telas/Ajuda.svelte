@@ -37,7 +37,7 @@
     ] },
     { tema: "Dados e aparelhos", itens: [
       { p: "Onde ficam os meus dados?", r: "Neste aparelho. O Ritfer não tem servidor próprio, conta, anúncio nem rastreador. Só sai alguma coisa quando você sincroniza, usa a IA com a sua chave, liga a voz do Google ou abre um link." , ir: { rotulo: "Ver Privacidade", area: "dados", secao: "privacidade" } },
-      { p: "Como faço backup?", r: "Em Ajustes, Dados e backups, Criar backup agora. O Ritfer também guarda um sozinho antes de trocar a coleção, e mantém os 30 mais recentes.", ir: { rotulo: "Abrir Dados e backups", area: "dados", secao: "dados" } },
+      { p: "Como faço backup?", r: "Em Ajustes, Dados e backups, Criar backup agora. O Ritfer também guarda um sozinho antes de trocar a coleção, e mantém os mais recentes.", ir: { rotulo: "Abrir Dados e backups", area: "dados", secao: "dados" } },
       { p: "Se eu voltar para o Anki, perco o meu histórico?", r: "Não. Em Ajustes, Dados e backups, Levar para o Anki gera um arquivo .colpkg com os cartões, todas as revisões, o agendamento e a mídia. No Anki do computador, Arquivo, Importar: a coleção de lá é trocada por esta (o Anki guarda um backup da anterior). Quem usa os dois ao mesmo tempo liga a sincronização com o AnkiWeb, que junta os dois lados.", ir: { rotulo: "Abrir Dados e backups", area: "dados", secao: "dados" } },
       { p: "Funciona sem internet?", r: "Funciona: os cartões, a leitura e a prática ficam no aparelho, e as revisões sobem quando a conexão volta. O áudio dos exercícios precisa ser baixado antes, em Ajustes, Voz e áudio.", ir: { rotulo: "Abrir Voz e áudio", area: "dados", secao: "voz" } },
       { p: "Como instalo no iPhone?", r: "No Safari, abra o Ritfer, toque em Compartilhar e em Adicionar à Tela de Início. Instalado, o app abre em tela cheia e o Safari não apaga os dados dele por falta de uso (o que faz com sites não instalados depois de 7 dias)." },
@@ -99,6 +99,9 @@
   .nada { color: var(--grafite); }
   .atalhos { padding: var(--e4) var(--e5); }
   .atalhos :global(.atalhos) { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--e5); }
+  /* no toque não há teclado: a lista de atalhos só alongaria a página no celular */
+  @media (hover: none) and (pointer: coarse) { .atalhos { display: none; } }
+  @media (pointer: coarse) { .link { min-height: 44px; padding-right: 8px; } summary { min-height: 44px; align-items: center; } }
   @media (max-width: 44.9375em) {
     .grupos > section, .atalhos { padding: var(--e3) var(--e4); }
   }

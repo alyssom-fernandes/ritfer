@@ -1,6 +1,6 @@
 # Segurança
 
-A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. Estado em 14/12/2026.
+A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. Estado em 20/12/2026 (revisto na rodada 2 da auditoria r11; ver `docs/auditoria-r11/05-seguranca-e-privacidade.md`).
 
 ## Ameaças que importam
 
@@ -26,6 +26,7 @@ A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. 
 
 - **Tauri** (`casca/tauri/src/main.rs`): o protocolo `midia` só entrega **um nome de arquivo**. Ele recusa `/`, `\` e `..`, e confere, depois de resolver o caminho, que o arquivo está dentro da pasta de mídia (17.5c).
 - **Servidor de desenvolvimento**: a mesma regra. Ele ouve só em 127.0.0.1.
+- **PWA** (`ui/src/lib/wasm.ts`, `urlMidiaWasm`): a mídia sai do sistema de arquivos da página como URL `blob:`. O nome também tem de ser um nome só: com `/`, `\`, `.` ou `..`, nada é lido (antes, `..%2F..%2Fapp%2Fsincronizacao.json` num cartão lia a chave da sincronização para a memória). As URLs ficam num cache com limite e são liberadas; um arquivo trocado com o mesmo nome ganha URL nova. A origem da mídia no PWA é a do app mais `blob:`.
 
 ### O contrato
 
@@ -36,12 +37,19 @@ A seção 8 e o item 17.5 do escopo, detalhados com o que já está no código. 
 ### A janela do Tauri
 
 - A CSP da janela (`casca/tauri/tauri.conf.json`): scripts só do próprio app; imagem e áudio só da própria origem e do protocolo de mídia; nada de rede externa.
-- As permissões (`capabilities/padrao.json`): só o núcleo do Tauri e o comando `ritfer`.
+- Os comandos expostos à janela são 7: `ritfer` (o núcleo), `importar_colecao`, `criar_colecao`, `tts_google`, `ia_groq`, `avisar` e `abrir_link` (`main.rs`, `generate_handler!`). Os plugins dialog e notification são usados só pelo lado Rust. A capacidade (`capabilities/padrao.json`) continua só `core:default`: nenhum plugin fica exposto ao JavaScript.
 
-### O navegador (plano A)
+### O PWA publicado (Cloudflare)
 
-- O Caddy manda `Cross-Origin-Opener-Policy: same-origin` e `Cross-Origin-Embedder-Policy: require-corp` (exigidos pelas threads), mais `X-Content-Type-Options: nosniff`.
-- O retransmissor WebSocket → TCP só conecta ao servidor de sincronização local; não é um proxy aberto.
+- Os cabeçalhos vêm do `casca/cloudflare/pages/_headers` (copiado por `ui/tools/publicar-pwa.mjs`): `Cross-Origin-Opener-Policy: same-origin` e `Cross-Origin-Embedder-Policy: require-corp` (exigidos pelas threads do núcleo), `Cross-Origin-Resource-Policy: same-origin`, `X-Content-Type-Options: nosniff` e `Referrer-Policy: no-referrer`. Os arquivos com resumo no nome (`/assets/*`, `/anki-web/_app/immutable/*`, o núcleo) são imutáveis no cache; `/`, `/index.html` e `/sw.js` sempre revalidam.
+- O service worker (`ui/public/sw.js`) só guarda respostas da própria origem, e nunca guarda HTML no lugar de outro tipo de arquivo (o Cloudflare devolve o `index.html` para um arquivo que não existe). A versão instalada serve a casca e o núcleo do cache, sempre da mesma publicação; uma versão nova só entra quando a interface pede ou quando o app é fechado.
+- As telas do Anki (gráficos, opções do baralho) chamam `/_anki/<método>`; o service worker leva o pedido à janela do app, e o núcleo só atende a lista de métodos permitidos (`METODOS_TELAS`, `crates/ritfer-core/src/telas_anki.rs`).
+- O retransmissor WebSocket → TCP (`casca/cloudflare/retransmissor/worker.js`) não é um proxy aberto: confere a origem (`Origin` na lista `ORIGENS`) e só conecta a `(sync\d*.)?ankiweb.net:443`, conferindo o destino no começo da conexão TLS (SNI). A conexão é cifrada de ponta a ponta entre o núcleo e o AnkiWeb: o retransmissor não vê a senha nem a coleção.
+- **Falta:** CSP, `frame-ancestors` e `Permissions-Policy` no site (05-3). Ficam para quando der para testar no iPhone: uma regra errada deixa o app em branco.
+
+### O servidor de desenvolvimento
+
+`crates/ritfer-core/examples/servidor_dev.rs` ouve só em 127.0.0.1 e só atende quem é desta máquina: o `Host` tem de ser 127.0.0.1 ou localhost, um `Origin`, se vier, tem de ser um desses, e os POST têm de vir como `application/json` (sem isso, uma página qualquer aberta no navegador mandaria pedidos, ou leria as respostas por DNS rebinding). Ele não faz parte do app publicado.
 
 ### Servidor de sincronização (testes)
 
@@ -57,6 +65,12 @@ A geração de áudio com a voz do Google (docs/voz-google.md) usa uma chave da 
 
 O que fica com o usuário: restringir a chave, no console do Google Cloud, só à API Text-to-Speech, e não usá-la em outros programas (o contador do app só vê o que o app gera).
 
+## Chave da Groq (IA) e voz do Google no PWA
+
+- A chave da Groq (`ui/src/lib/idioma/ia.ts`) segue a mesma regra da chave do Google: o usuário digita, ela fica só neste aparelho (localStorage), fora da coleção e dos backups. No app Windows, a chamada sai do lado Rust (`ia_groq`); no PWA, sai direto do navegador para `api.groq.com`, com a chave no cabeçalho.
+- No PWA, a voz do Google também sai direto do navegador (`ui/src/lib/vozGoogle.ts`) para `texttospeech.googleapis.com`, com a chave no cabeçalho `X-Goog-Api-Key`.
+- O que vai para fora, nos dois casos: o texto enviado (a frase, a pergunta) e a chave. Nada da coleção além disso.
+
 ## O que falta
 
 | Item | Quando |
@@ -64,9 +78,10 @@ O que fica com o usuário: restringir a chave, no console do Google Cloud, só �
 | Caddy com HTTPS, sync ouvindo só em `localhost`, `PASSWORDS_HASHED`, SSH só por chave | Ao montar a VPS (escopo 3.3) |
 | Backup cifrado fora do servidor, com a chave no gerenciador de senhas e uma cópia offline | Fase 1 |
 | Origem de mídia separada da origem do app, no PWA | Fase 1 |
-| Telas do Anki em iframe: lista de métodos permitidos e bloqueio dos que aceitam caminho (a lista do Cardly está no inventário, C3) | Fase 0.7 |
 | Baralhos hostis no CI (HTML, JS, LaTeX e caminhos maliciosos; os pacotes quebrados do Loci) | Quando houver CI |
 | MathJax dentro do iframe isolado | Fase 1 |
+| CSP, `frame-ancestors` e `Permissions-Policy` no site publicado (05-3) | Com o iPhone na mão para testar |
+| Retransmissor com limite de duração e de volume por conexão (05-7) | Quando houver uso por outras pessoas |
 | Política de dados (LGPD), se o servidor abrir para outras pessoas | Só se abrir |
 
 O que o HTTPS não cobre: ele protege o trânsito, não o disco do servidor. O app não promete criptografia de ponta a ponta.

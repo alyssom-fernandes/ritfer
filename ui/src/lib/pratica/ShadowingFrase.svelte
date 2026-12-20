@@ -47,7 +47,8 @@
     if (gravando) {
       const blob = await gravando.parar();
       gravando = null;
-      await guardarGravacao({ chave, tipo: "shadowing", blob });
+      // a prática conta mesmo se guardar a gravação falhar (armazenamento cheio, por exemplo)
+      await guardarGravacao({ chave, tipo: "shadowing", blob }).catch(() => {});
       await registrar({ tipo: "shadowing", item: chave, ok: true });
       tentativas = await gravacoes(chave);
     } else {

@@ -30,9 +30,14 @@ function avaliar(lista: Evento[], minimo: number, corte = 0.8): EstadoPasso {
   return confirmado ? "dominado" : "proficiente";
 }
 
-/** O estado de cada passo, calculado com todos os eventos de uma vez. */
-export async function estadosDosPassos(passos: PassoTrilha[]): Promise<EstadoPasso[]> {
-  const todos = (await eventos()).sort((a, b) => a.em - b.em);
+/** Todos os eventos em ordem de data, para passar a estadosDosPassos (a Trilha lê uma vez só). */
+export async function eventosEmOrdem(): Promise<Evento[]> {
+  return (await eventos()).sort((a, b) => a.em - b.em);
+}
+
+/** O estado de cada passo, calculado com todos os eventos de uma vez (lidos aqui, se não vierem). */
+export async function estadosDosPassos(passos: PassoTrilha[], lidos?: Evento[]): Promise<EstadoPasso[]> {
+  const todos = lidos ?? await eventosEmOrdem();
   return passos.map((p) => {
     switch (p.tipo) {
       case "contraste": return avaliar(todos.filter((e) => e.tipo === "contraste" && e.item.startsWith(`${p.id}:`)), 5);
@@ -47,7 +52,8 @@ export async function estadosDosPassos(passos: PassoTrilha[]): Promise<EstadoPas
 }
 
 export const HABILIDADES: { id: string; nome: string; tipos: TipoPratica[] }[] = [
-  { id: "ouvir", nome: "Ouvir", tipos: ["ditado", "conectada", "ordem-ouvida", "pares", "radio", "transferencia", "reconstruir"] },
+  // legenda (o vídeo frase a frase) e acento (ouvir a sílaba tônica) também são escuta
+  { id: "ouvir", nome: "Ouvir", tipos: ["ditado", "conectada", "ordem-ouvida", "pares", "radio", "transferencia", "reconstruir", "legenda", "acento"] },
   { id: "ler", nome: "Ler", tipos: ["historia", "tema"] },
   { id: "escrever", nome: "Escrever e gramática", tipos: ["contraste", "sistema", "escada", "escrita"] },
   { id: "falar", nome: "Falar", tipos: ["fala", "dialogo", "roleplay", "shadowing"] },
@@ -57,8 +63,10 @@ export const HABILIDADES: { id: string; nome: string; tipos: TipoPratica[] }[] =
 export async function dominioPorHabilidade(): Promise<{ id: string; nome: string; acertos: number; total: number; novoAcertos: number; novoTotal: number }[]> {
   const desde = Date.now() - 28 * 86400000;
   const lista = await eventos({ desde });
+  // a conversa com a IA é digitada: registra "fala" com modo "ia", mas conta como escrita
+  const tipo = (e: Evento): TipoPratica => (e.tipo === "fala" && e.detalhe?.modo === "ia" ? "escrita" : e.tipo);
   return HABILIDADES.map((h) => {
-    const daqui = lista.filter((e) => h.tipos.includes(e.tipo));
+    const daqui = lista.filter((e) => h.tipos.includes(tipo(e)));
     const novos = daqui.filter((e) => e.novo);
     return { id: h.id, nome: h.nome, acertos: daqui.filter((e) => e.ok).length, total: daqui.length,
       novoAcertos: novos.filter((e) => e.ok).length, novoTotal: novos.length };

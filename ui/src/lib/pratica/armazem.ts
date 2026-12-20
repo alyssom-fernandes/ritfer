@@ -111,6 +111,8 @@ export async function eventos(filtro: { desde?: number; tipo?: TipoPratica } = {
   let lista: Evento[];
   if (!l) lista = memoria.eventos;
   else if (filtro.tipo) lista = await pedido(l.index("tipo").getAll(filtro.tipo)) as Evento[];
+  // com data, só o trecho do índice: os eventos crescem com os anos e o iPhone lê tudo a cada aba
+  else if (filtro.desde !== undefined) lista = await pedido(l.index("em").getAll(IDBKeyRange.lowerBound(filtro.desde))) as Evento[];
   else lista = await pedido(l.getAll()) as Evento[];
   return lista.filter((e) => (filtro.desde === undefined || e.em >= filtro.desde) && (!filtro.tipo || e.tipo === filtro.tipo));
 }
@@ -214,11 +216,15 @@ export async function errosPendentes(): Promise<ErroPadrao[]> {
 /** Guarda no máximo este tanto de gravações por item: a primeira e as mais recentes. */
 const POR_ITEM = 3;
 
+let idMemoria = 0;
+
 export async function guardarGravacao(g: Omit<Gravacao, "id" | "em">): Promise<void> {
   const nova: Gravacao = { ...g, em: Date.now() };
-  const l = await loja("gravacoes", "readwrite");
+  // a leitura vem antes de abrir a transação de escrita: um await no meio fecha a transação
+  // (sem pedido pendente, o IndexedDB a encerra) e o add seguinte falha
   const ja = await gravacoes(g.chave);
-  if (!l) memoria.gravacoes.push(nova);
+  const l = await loja("gravacoes", "readwrite");
+  if (!l) memoria.gravacoes.push({ ...nova, id: ++idMemoria });
   else await pedido(l.add(nova));
   // fica a primeira (para comparar a evolução) e as mais recentes
   if (ja.length + 1 > POR_ITEM) {
@@ -256,7 +262,8 @@ export async function gravarKv(chave: string, valor: unknown): Promise<void> {
   await pedido(l.put(valor, chave));
 }
 
-const dia = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
+// o dia local (sv dá AAAA-MM-DD): pelo UTC, o que se lê depois das 21h no Brasil caía no dia seguinte
+export const dia = (ms = Date.now()) => new Date(ms).toLocaleDateString("sv");
 export type TipoTempo = "leitura" | "escuta" | "video" | "fala";
 
 /** Soma tempo de contato com o idioma (leitura, escuta, vídeo, fala) no dia de hoje. */
@@ -268,6 +275,9 @@ export async function somarTempo(tipo: TipoTempo, ms: number): Promise<void> {
   atual[tipo] = (atual[tipo] ?? 0) + Math.min(ms, 30 * 60000);
   await gravarKv(chave, atual);
 }
+
+/** O tempo dos últimos `n` dias, contando hoje (n chaves de dia). */
+export const tempoDosUltimosDias = (n: number) => tempoTotal(Date.now() - (n - 1) * 86400000);
 
 /** O tempo de contato somado por tipo, desde uma data (ou desde sempre). */
 export async function tempoTotal(desdeMs = 0): Promise<Record<TipoTempo, number>> {
@@ -288,16 +298,23 @@ export async function tempoTotal(desdeMs = 0): Promise<Record<TipoTempo, number>
 /** Mede o tempo enquanto a tela está visível; chame o retorno para parar e somar. */
 export function cronometro(tipo: TipoTempo): () => void {
   let inicio = document.visibilityState === "visible" ? Date.now() : 0;
-  let acumulado = 0;
+  // grava a cada vez que a tela some: o iOS encerra o PWA em segundo plano sem rodar a limpeza
+  const gravar = () => {
+    if (!inicio) return;
+    const ms = Date.now() - inicio;
+    inicio = 0;
+    void somarTempo(tipo, ms);
+  };
   const mudou = () => {
-    if (document.visibilityState === "visible") inicio = Date.now();
-    else if (inicio) { acumulado += Date.now() - inicio; inicio = 0; }
+    if (document.visibilityState === "visible") { if (!inicio) inicio = Date.now(); }
+    else gravar();
   };
   document.addEventListener("visibilitychange", mudou);
+  window.addEventListener("pagehide", gravar);
   return () => {
     document.removeEventListener("visibilitychange", mudou);
-    if (inicio) acumulado += Date.now() - inicio;
-    void somarTempo(tipo, acumulado);
+    window.removeEventListener("pagehide", gravar);
+    gravar();
   };
 }
 
@@ -325,7 +342,9 @@ export async function exportarPratica(): Promise<string> {
 
 /** Junta neste aparelho a prática exportada de outro (o JSON de exportarPratica). Nada é apagado:
  *  eventos que faltam entram; erros e palavras guardadas ficam com a versão mais recente; os
- *  destaques se juntam pelo texto; outros valores só entram se aqui não existirem. */
+ *  destaques se juntam pelo texto; o tempo de cada dia fica com o maior valor de cada tipo
+ *  (somar contaria duas vezes ao importar o mesmo arquivo de novo, ou um arquivo que já trouxe o
+ *  tempo daqui); outros valores só entram se aqui não existirem. */
 export async function importarPratica(texto: string): Promise<{ eventos: number; erros: number; candidatos: number; valores: number }> {
   const d = JSON.parse(texto) as { formato?: string; eventos?: Evento[]; erros?: ErroPadrao[]; candidatos?: Candidato[]; valores?: Record<string, unknown> };
   if (d.formato !== "ritfer-pratica") throw new Error("Este arquivo não é uma exportação da prática do Ritfer.");
@@ -349,6 +368,9 @@ export async function importarPratica(texto: string): Promise<{ eventos: number;
     const aqui = await pedido(lc.get(c.lema)) as Candidato | undefined;
     if (!aqui || c.em > aqui.em) { await pedido(lc.put(c)); n.candidatos++; }
   }
+  // as importadas respeitam o limite da caixa: as ativas mais antigas vão para o arquivo
+  const ativos = (await candidatos()).sort((a, b) => a.em - b.em);
+  for (const v of ativos.slice(0, Math.max(0, ativos.length - LIMITE_CANDIDATOS))) await arquivarCandidato(v.lema, true);
   for (const [k, v] of Object.entries(d.valores ?? {})) {
     if (k === "destaques" && Array.isArray(v)) {
       const aqui = await lerKv<{ id: string; vezes: number }[]>("destaques", []);
@@ -358,6 +380,14 @@ export async function importarPratica(texto: string): Promise<{ eventos: number;
         if (!y || x.vezes > y.vezes) { mapa.set(x.id, x); n.valores++; }
       }
       await gravarKv("destaques", [...mapa.values()]);
+    } else if (k.startsWith("tempo:") && v && typeof v === "object") {
+      const aqui = await lerKv<Record<string, number> | undefined>(k, undefined);
+      if (!aqui) { await gravarKv(k, v); n.valores++; continue; }
+      let mudou = false;
+      for (const [tipo, ms] of Object.entries(v as Record<string, number>)) {
+        if (typeof ms === "number" && ms > (aqui[tipo] ?? 0)) { aqui[tipo] = ms; mudou = true; }
+      }
+      if (mudou) { await gravarKv(k, aqui); n.valores++; }
     } else if ((await lerKv<unknown>(k, undefined)) === undefined) {
       await gravarKv(k, v); n.valores++;
     }

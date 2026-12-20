@@ -29,13 +29,22 @@
   let proporcao = $state(1); // altura / largura da imagem, para o polígono não deformar
   let larguraNatural = $state(0);
   // a caixa: a imagem no tamanho natural, ampliada até 880 px se for pequena, sem passar da
-  // largura da área nem da altura da janela; a imagem ocupa a caixa inteira (máscaras alinhadas)
-  const larguraCaixa = $derived(larguraNatural ? `min(100%, ${Math.max(larguraNatural, 880)}px, calc((100dvh - 240px) / ${proporcao}))` : "100%");
+  // largura da área nem da altura disponível (--alto-imagem: a janela menos o cabeçalho; no
+  // celular, 60 % da tela, para as ferramentas e o botão caberem junto); a imagem ocupa a caixa
+  // inteira (máscaras alinhadas)
+  const larguraCaixa = $derived(larguraNatural ? `min(100%, ${Math.max(larguraNatural, 880)}px, calc(var(--alto-imagem) / ${proporcao}))` : "100%");
   let cabecalho = $state("");
   let extra = $state("");
   let baralho = $state((() => { try { return localStorage.getItem("ritfer:oclusao-baralho") ?? "Oclusão de imagem"; } catch { return "Oclusão de imagem"; } })());
   let aviso = $state("");
   let ocupado = $state(false);
+  // no toque, a imagem desenha ou rola: com "Rolar", o dedo rola a página por cima dela
+  let mover = $state(false);
+  // a foto fica na memória enquanto a URL existir: ao sair da tela, ela é liberada
+  $effect(() => {
+    const u = url;
+    return () => { if (u) URL.revokeObjectURL(u); };
+  });
 
   const FERRAMENTAS: { id: Forma; nome: string; tecla: string }[] = [
     { id: "rect", nome: "Retângulo", tecla: "R" },
@@ -46,8 +55,7 @@
   function escolher(e: Event) {
     const f = (e.currentTarget as HTMLInputElement).files?.[0];
     if (!f) return;
-    if (url) URL.revokeObjectURL(url);
-    arquivo = f;
+    arquivo = f; // a URL anterior é liberada pelo $effect acima, ao trocar
     url = URL.createObjectURL(f);
     mascaras = [];
     poligono = [];
@@ -67,7 +75,7 @@
     poligono = [];
   }
   function baixo(e: PointerEvent) {
-    if (!caixa || e.button !== 0) return;
+    if (!caixa || e.button !== 0 || mover) return;
     const p = pos(e);
     if (ferramenta === "polygon") {
       // perto do primeiro ponto (12 px) fecha a forma
@@ -134,8 +142,8 @@
   <div class="com-painel">
     <div class="area">
       {#if url}
-        <div class="caixa" class:poligono={ferramenta === "polygon"} bind:this={caixa} style:width={larguraCaixa}
-          onpointerdown={baixo} onpointermove={move} onpointerup={cima} ondblclick={() => ferramenta === "polygon" && fecharPoligono()}
+        <div class="caixa" class:poligono={ferramenta === "polygon"} class:mover bind:this={caixa} style:width={larguraCaixa}
+          onpointerdown={baixo} onpointermove={move} onpointerup={cima} onpointercancel={() => (desenhando = null)} ondblclick={() => ferramenta === "polygon" && fecharPoligono()}
           role="application" aria-label="Imagem: desenhe uma máscara com a ferramenta {FERRAMENTAS.find((f) => f.id === ferramenta)?.nome}">
           <img src={url} alt="" draggable="false" onload={(e) => { const i = e.currentTarget as HTMLImageElement; proporcao = i.naturalHeight / i.naturalWidth; larguraNatural = i.naturalWidth; }} />
           <svg class="camada" viewBox="0 0 100 {100 * proporcao}" preserveAspectRatio="none" aria-hidden="true">
@@ -191,8 +199,14 @@
               </button>
             {/each}
           </div>
+          <div class="modo-toque" role="radiogroup" aria-label="O dedo sobre a imagem">
+            <button role="radio" aria-checked={!mover} class:ativa={!mover} onclick={() => (mover = false)}>Desenhar</button>
+            <button role="radio" aria-checked={mover} class:ativa={mover} onclick={() => { mover = true; poligono = []; }}>Rolar</button>
+          </div>
           <p class="estado" aria-live="polite">
-            {#if ferramenta === "polygon"}
+            {#if mover}
+              O dedo rola a página. Toque em Desenhar para voltar.
+            {:else if ferramenta === "polygon"}
               {poligono.length ? `${poligono.length} pontos. Clique no primeiro ponto ou aperte Enter para fechar.` : "Clique para pôr cada ponto."}
             {:else}
               Arraste sobre a imagem.
@@ -246,6 +260,9 @@
   .vazio strong { font-size: var(--t1); color: var(--tinta); }
   .vazio input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .vazio:has(input:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .oclusao { --alto-imagem: calc(100dvh - 240px); }
+  .caixa.mover { touch-action: auto; cursor: default; }
+  .modo-toque { display: none; }
   .caixa { position: relative; display: block; max-width: 100%; touch-action: none; cursor: crosshair; user-select: none; border-radius: var(--r-mini); overflow: hidden; }
   .caixa img { display: block; width: 100%; height: auto; }
   .camada { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -275,4 +292,20 @@
   .mais-opcoes summary { cursor: pointer; font-size: var(--t-1); color: var(--grafite); font-weight: 600; }
   .mais-opcoes[open] { display: grid; gap: var(--e2); }
   .aviso { margin: 0; border-left: 3px solid var(--marca); padding-left: var(--e2); color: var(--tinta) !important; }
+  @media (pointer: coarse) {
+    .ferramentas button { min-height: 52px; }
+    .lista button { min-width: 44px; min-height: 44px; place-items: center; margin: -6px 0; }
+    .lista li { padding-block: 0; }
+    .modo-toque { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: var(--r-controle); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+    .modo-toque button { min-height: 44px; border: 0; background: none; border-radius: 10px; font: inherit; font-weight: 620; color: var(--grafite); cursor: pointer; }
+    .modo-toque button.ativa { background: var(--tinta); color: var(--papel); }
+  }
+  /* celular: as ferramentas vêm antes da imagem (é preciso escolher antes de desenhar); a imagem não
+     passa de 60 % da tela, para a página ainda rolar pela margem e o botão Criar aparecer */
+  @media (max-width: 68.6875em) {
+    .oclusao { --alto-imagem: 60dvh; }
+    .com-painel { gap: var(--e4); }
+    .painel { display: contents; }
+    .painel > .bloco:first-child:not(:last-child) { order: -1; }
+  }
 </style>

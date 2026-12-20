@@ -164,8 +164,18 @@ pub struct Nucleo {
     servidor: Option<Value>,
     server_media_usn: Option<i32>,
     colecao: Option<PathBuf>,
+    /// o caminho do último `abrir`, mesmo que tenha falhado: a restauração de um backup
+    /// sem coleção aberta (a tela de falha) precisa saber onde a coleção fica
+    colecao_esperada: Option<PathBuf>,
     pasta_dados: Option<PathBuf>,
     permitir_caminhos: bool,
+    /// quantos backups guardar e o teto de bytes somados (dados.rs); cada casca escolhe
+    manter_backups: usize,
+    teto_backups: Option<u64>,
+    /// a sincronização de mídia roda em segundo plano no rslib, e o erro dela só aparece uma
+    /// vez em `media_sync_status`: o núcleo guarda o último para a tela (sync.rs)
+    midia_iniciada: bool,
+    midia_erro: Option<Value>,
 }
 
 impl Nucleo {
@@ -176,9 +186,22 @@ impl Nucleo {
             servidor: None,
             server_media_usn: None,
             colecao: None,
+            colecao_esperada: None,
             pasta_dados: None,
             permitir_caminhos: false,
+            manter_backups: dados::MANTER_PADRAO,
+            teto_backups: None,
+            midia_iniciada: false,
+            midia_erro: None,
         })
+    }
+
+    /// Quantos backups guardar e, se houver, o teto de bytes de todos somados. O mais novo
+    /// fica sempre, mesmo maior que o teto. Padrão: 30, sem teto (o app do computador).
+    pub fn com_limite_backups(mut self, quantos: usize, teto_bytes: Option<u64>) -> Self {
+        self.manter_backups = quantos.max(1);
+        self.teto_backups = teto_bytes;
+        self
     }
 
     /// Pasta dos dados do app neste aparelho: backups, histórico de sincronização e
@@ -207,6 +230,7 @@ impl Nucleo {
 
     /// Abre a coleção (o arquivo collection.anki2; a mídia fica ao lado).
     pub fn abrir(&mut self, caminho: &Path) -> Result<Value> {
+        self.colecao_esperada = Some(caminho.to_path_buf());
         let (midia, midia_db) = caminhos_de_midia(caminho);
         // como o Anki do computador: a pasta de mídia existe sempre (o backup exige)
         std::fs::create_dir_all(&midia)?;
@@ -419,6 +443,51 @@ impl Nucleo {
             "backup_criar" => self.criar_backup("manual"),
             "backups" => self.listar_backups(),
             "backup_restaurar" => self.restaurar_backup(&texto(p, "nome")?),
+            "backup_apagar" => self.apagar_backup(&texto(p, "nome")?),
+            // "Levar para o Anki": um .colpkg fora da pasta de backups, que a casca entrega e apaga
+            "exportar_anki" => self.exportar_anki(),
+            // cartões suspensos ou adiados de volta à fila; entram no desfazer do Anki
+            "reativar" => {
+                let ids: Vec<i64> = p["card_ids"]
+                    .as_array()
+                    .ok_or_else(|| anyhow!("falta card_ids"))?
+                    .iter()
+                    .filter_map(Value::as_i64)
+                    .collect();
+                if ids.is_empty() {
+                    return Ok(json!({ "ok": true, "cartoes": 0 }));
+                }
+                let n = ids.len();
+                let _: OpChanges = pt.chamar(
+                    SCHED,
+                    "restore_buried_and_suspended_cards",
+                    &anki_proto::cards::CardIds { cids: ids },
+                )?;
+                Ok(json!({ "ok": true, "cartoes": n }))
+            }
+            "desenterrar_baralho" => {
+                use anki_proto::scheduler::unbury_deck_request::Mode;
+                let deck_id = match p["deck_id"].as_i64() {
+                    Some(d) => d,
+                    None => {
+                        let atual: anki_proto::decks::Deck =
+                            pt.chamar(DECKS, "get_current_deck", &Empty {})?;
+                        atual.id
+                    }
+                };
+                // "usuario": só os adiados à mão; "agendador": só os irmãos; padrão: todos
+                let modo = match p["modo"].as_str() {
+                    Some("usuario") => Mode::UserOnly,
+                    Some("agendador") => Mode::SchedOnly,
+                    _ => Mode::All,
+                };
+                let _: OpChanges = pt.chamar(
+                    SCHED,
+                    "unbury_deck",
+                    &anki_proto::scheduler::UnburyDeckRequest { deck_id, mode: modo as i32 },
+                )?;
+                Ok(json!({ "ok": true, "deck_id": deck_id }))
+            }
             // planejador (plano.rs) e saúde (saude.rs)
             "plano_aplicar" => self.plano_aplicar(p),
             "plano_encerrar" => self.plano_encerrar(),
@@ -575,10 +644,15 @@ impl Nucleo {
             1 => "aprendizado",
             _ => "revisao",
         };
+        let (tocar_sozinho, repetir_pergunta) = self.audio_do_baralho(card);
         Ok(json!({
             "cartao": {
                 "id": card.id,
                 "note_id": card.note_id,
+                // qual modelo do tipo de nota (0 = o primeiro): o Anki põe `card{ord+1}` no body
+                "ord": card.template_idx,
+                // as opções de áudio da predefinição do baralho, como o Anki lê (cards.py, autoplay e replay_question_audio_on_answer_side)
+                "audio": { "tocar_sozinho": tocar_sozinho, "repetir_pergunta": repetir_pergunta },
                 "lapsos": card.lapses,
                 "fila": fila_nome,
                 "frente": frente,
@@ -589,6 +663,28 @@ impl Nucleo {
             },
             "contagens": contagens,
         }))
+    }
+
+    /// (tocar o áudio sozinho, repetir a pergunta ao repetir o verso) da predefinição do
+    /// baralho do cartão; num filtrado, a do baralho de origem, como no Anki. Se a leitura
+    /// falhar, vale o padrão do Anki (os dois ligados): o estudo não pode parar por isso.
+    fn audio_do_baralho(&self, card: &anki_proto::cards::Card) -> (bool, bool) {
+        let did = if card.original_deck_id != 0 { card.original_deck_id } else { card.deck_id };
+        let ler = || -> Result<(bool, bool)> {
+            let deck: anki_proto::decks::Deck = self.ponte.chamar(DECKS, "get_deck", &DeckId { did })?;
+            let dcid = match deck.kind {
+                Some(anki_proto::decks::deck::Kind::Normal(n)) => n.config_id,
+                _ => 1,
+            };
+            let conf: anki_proto::deck_config::DeckConfig = self.ponte.chamar(
+                "BackendDeckConfigService",
+                "get_deck_config",
+                &anki_proto::deck_config::DeckConfigId { dcid },
+            )?;
+            let c = conf.config.unwrap_or_default();
+            Ok((!c.disable_autoplay, !c.skip_question_when_replaying_answer))
+        };
+        ler().unwrap_or((true, true))
     }
 }
 

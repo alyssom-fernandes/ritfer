@@ -370,6 +370,17 @@ button.errada::after { content: "✕"; color: var(--erro-texto); }
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not(.campo), textarea:not(.campo), select { font-size: max(1rem, 16px); }
 }
 
+/* toque: nenhum controle de uso diário abaixo de 44 px (o mínimo do guia da Apple). Só a altura
+   mínima: o desenho no computador não muda, e um componente que precise de outra medida põe
+   a sua. Os controles dentro de uma frase crescem para fora, no próprio componente. */
+@media (pointer: coarse) {
+  .botao, .voltar-pagina { min-height: 44px; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select { min-height: 44px; }
+  label:has(> input[type=checkbox]), label:has(> input[type=radio]) { min-height: 44px; }
+  /* :where: sem peso, para o resumo que já tem o seu espaçamento ficar como está */
+  :where(summary) { min-height: 44px; padding-block: 10px; }
+}
+
 /* a assinatura do visual: o degradê (azul, violeta, coral), só nos pontos de destaque: o nome
    na saudação (vazado, lib/NomeVazado.svelte), o contorno do cartão principal e os títulos-herói */
 :root { --degrade: linear-gradient(90deg, #4b6bfb 0%, #9b6bf0 45%, #f08a6b 100%); }

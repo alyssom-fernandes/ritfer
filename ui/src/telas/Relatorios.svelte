@@ -23,6 +23,8 @@
   /** no celular, a prática de inglês começa fechada e a lista de cartões-problema mais curta */
   const movel = matchMedia("(max-width: 44.9375em)").matches;
   const nProblemas = movel ? 3 : 5;
+  /** no celular, só os números e a carga à vista; o resto atrás de "Mais relatórios" (eram 3,9 telas) */
+  let mais = $state(!movel);
   let r = $state<Relatorios | null>(null);
   let k = $state<Conhecimento | null>(null);
   // a carga em minutos: o tempo médio por resposta medido no revlog (as últimas 1.000)
@@ -110,24 +112,56 @@
     } catch { segurados = null; }
   }
   /** segura os novos de hoje dos baralhos principais (só hoje; as opções não mudam) ou devolve */
+  // a lista guardada é regravada a cada baralho que deu certo: se o núcleo falhar no meio (no PWA
+  // ele fica preso durante a sincronização), o "Devolver" sabe exatamente o que devolver
+  const gravarSegurados = (itens: { deck: number; mostrados: number }[]) => {
+    if (itens.length) localStorage.setItem(CHAVE_SEGURADOS, JSON.stringify({ dia: diaAnki, itens }));
+    else localStorage.removeItem(CHAVE_SEGURADOS);
+  };
+  let ocupado = $state(false);
   async function novosDeHoje() {
-    if (segurados) {
-      for (const x of segurados.itens) await nucleo.novosHoje(TUDO, x.deck);
-      avisoNovos = `Os ${totalSegurados} novos de hoje voltaram.`;
-      localStorage.removeItem(CHAVE_SEGURADOS);
-    } else {
-      const itens = comNovos.map((b) => ({ deck: b.id, mostrados: b.novos }));
-      for (const x of itens) await nucleo.novosHoje(-TUDO, x.deck);
-      localStorage.setItem(CHAVE_SEGURADOS, JSON.stringify({ dia: diaAnki, itens }));
-      avisoNovos = `${totalNovos} novos ficaram para amanhã. Amanhã o limite volta ao normal sozinho.`;
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      if (segurados) {
+        const faltam = [...segurados.itens];
+        const total = totalSegurados;
+        while (faltam.length) {
+          await nucleo.novosHoje(TUDO, faltam[0].deck);
+          faltam.shift();
+          gravarSegurados(faltam);
+        }
+        avisoNovos = `Os ${total} novos de hoje voltaram.`;
+      } else {
+        const total = totalNovos;
+        const feitos: { deck: number; mostrados: number }[] = [];
+        for (const b of comNovos) {
+          await nucleo.novosHoje(-TUDO, b.id);
+          feitos.push({ deck: b.id, mostrados: b.novos });
+          gravarSegurados(feitos);
+        }
+        avisoNovos = `${total} novos ficaram para amanhã. Amanhã o limite volta ao normal sozinho.`;
+      }
+    } catch (e) {
+      avisoNovos = `Não deu para mudar todos os baralhos: ${(e as Error).message}. Tente de novo.`;
+    } finally {
+      ocupado = false;
+      await lerAtual();
     }
-    await lerAtual();
   }
   async function espalhar() {
-    const res = await nucleo.adiarBloco(picoDia, picoQuantos, picoPara);
-    picoAviso = `${res.movidos} revisões foram para ${res.para_dia === 0 ? "hoje" : `daqui a ${res.para_dia} dias`}. Foram os cartões de intervalo maior, que aguentam melhor a mudança.`;
-    r = await nucleo.relatorios();
-    picoQuantos = 0;
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      const res = await nucleo.adiarBloco(picoDia, picoQuantos, picoPara);
+      picoAviso = `${res.movidos} revisões foram para ${res.para_dia === 0 ? "hoje" : `daqui a ${res.para_dia} dias`}. Foram os cartões de intervalo maior, que aguentam melhor a mudança.`;
+      r = await nucleo.relatorios();
+      picoQuantos = 0;
+    } catch (e) {
+      picoAviso = `O pico não foi espalhado: ${(e as Error).message}`;
+    } finally {
+      ocupado = false;
+    }
   }
 
   // calibração do FSRS: o erro entre a chance prevista e o que aconteceu (RMSE por faixas)
@@ -180,7 +214,13 @@
   });
   const marcos = $derived([...marcosCartoes, ...listarMarcos()].sort((a, b) => b.em - a.em));
   // a calibração sai sozinha: relatório entrega o resultado, não pede trabalho
-  onMount(() => { setTimeout(() => { if (!calib && !calculando) calibrar(); }, 600); });
+  // (no celular, só quando "Mais relatórios" abre: o núcleo atende um pedido por vez)
+  let calibPedida = false;
+  $effect(() => {
+    if (!mais || calibPedida) return;
+    calibPedida = true;
+    setTimeout(() => { if (!calib && !calculando) calibrar(); }, 600);
+  });
   onMount(async () => {
     const ne = await nucleo.notasEstudo("tag:ritfer-producao").catch(() => null);
     if (!ne) return;
@@ -229,6 +269,7 @@
   {:else if !r}
     <p class="nota" aria-busy="true">Calculando…</p>
   {:else}
+    {#if mais}
     <section class="bloco" aria-labelledby="t-voc">
       <h2 id="t-voc">Vocabulário</h2>
       {#if funil.length}
@@ -248,6 +289,7 @@
         </figure>
       {/if}
     </section>
+    {/if}
 
     <section class="bloco" aria-labelledby="t-carga">
       <h2 id="t-carga">Revisões dos próximos 30 dias</h2>
@@ -258,7 +300,7 @@
       </div>
       <p class="eixo"><span>hoje</span><span>+30 dias</span></p>
       {#if pico && pico.cartoes > 0}
-        <details class="espalhar" open={pico.cartoes > cargaMedia * 2 && pico.cartoes > 20}>
+        <details class="espalhar" open={!movel && pico.cartoes > cargaMedia * 2 && pico.cartoes > 20}>
           <summary>Espalhar um pico</summary>
           <div class="campos">
             <label>Do dia
@@ -271,7 +313,7 @@
             {#each previa as n, d (d)}<span class="barra" class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title={String(n)}></span>{/each}
           </div>
           <p class="nota">Prévia. Vão os cartões de intervalo maior, que aguentam melhor.</p>
-          <button class="aplicar" onclick={espalhar} disabled={!picoQuantos}>Aplicar</button>
+          <button class="aplicar" onclick={espalhar} disabled={!picoQuantos || ocupado}>Aplicar</button>
           {#if picoAviso}<p class="acao">{picoAviso}</p>{/if}
         </details>
       {/if}
@@ -281,7 +323,7 @@
       <div class="aliviar" role="group" aria-label="Aliviar a carga">
         <span class="rot-aliviar">Aliviar:</span>
         {#if segurados || totalNovos > 0}
-          <button onclick={novosDeHoje} title="Muda só o limite de hoje, como o Estudo personalizado do Anki; as opções do baralho não mudam">{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Sem novos hoje (${totalNovos})`}</button>
+          <button onclick={novosDeHoje} disabled={ocupado} title="Muda só o limite de hoje, como o Estudo personalizado do Anki; as opções do baralho não mudam">{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Sem novos hoje (${totalNovos})`}</button>
         {/if}
         {#if baralhoAtual && onopcoes}
           <button onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>
@@ -289,6 +331,8 @@
       </div>
       {#if avisoNovos}<p class="acao" role="status">{avisoNovos}</p>{/if}
     </section>
+
+    {#if mais}
 
     {#if calib || calculando || (calibErro && !calibErro.startsWith("Ainda não dá"))}
     <section class="bloco" aria-labelledby="t-calib">
@@ -402,8 +446,14 @@
       {/if}
     </section>
     {/if}
+    {/if}
   {/if}
   </div>
+
+  {#if r && !mais}
+    <button class="ver-mais" onclick={() => (mais = true)}>Mais relatórios <span aria-hidden="true">›</span>
+      <span class="nota">vocabulário, cartões-problema, marcos, horários, botões e tempo</span></button>
+  {/if}
 
   <details class="secao" open={!movel}>
     <summary><h2 id="t-pratica" class="titulo-secao">Prática de inglês</h2></summary>
@@ -427,6 +477,9 @@
   .kpis > div.pouco { box-shadow: none; border: 1px dashed var(--linha-forte); background: none; }
   .kpis > div.pouco dd { color: var(--grafite); background: none; -webkit-background-clip: initial; background-clip: initial; font-size: var(--t2); }
   .secao { margin-top: var(--e4); }
+  .ver-mais { width: 100%; min-height: 52px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--e2); font: inherit; font-weight: 680; color: var(--tinta); text-align: left;
+    background: var(--superficie); border: 0; border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; }
+  .ver-mais .nota { flex-basis: 100%; font-weight: 400; }
   .secao > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--e2); }
   .secao > summary::-webkit-details-marker { display: none; }
   .secao > summary::after { content: "›"; color: var(--grafite); font-size: var(--t2); transform: rotate(90deg); transition: transform var(--d-rapida); margin-bottom: var(--e3); }

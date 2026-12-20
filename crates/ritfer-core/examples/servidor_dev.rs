@@ -13,6 +13,13 @@
 //   POST /_anki/<método>                      corpo protobuf -> Nucleo::tela_anki
 //
 // Uso: servidor_dev COLECAO.anki2 PASTA_DE_MIDIA [PASTA_DE_DADOS]
+// A porta é 27800; RITFER_PORTA troca (para testar sem parar o que já está no ar).
+//
+// Só atende quem é desta máquina (05-1): o Host tem de ser 127.0.0.1 ou localhost (na porta
+// do servidor ou na do Vite, que encaminha sem trocar o Host), um Origin, se vier, tem de ser
+// um desses endereços, e os POST têm de vir com o Content-Type do contrato. Sem isso, uma
+// página qualquer aberta no navegador mandaria pedidos (um POST text/plain não passa por
+// preflight) ou, por DNS rebinding, leria as respostas.
 
 use std::io::BufRead;
 use std::io::BufReader;
@@ -23,6 +30,8 @@ use std::path::Path;
 use std::path::PathBuf;
 
 const DESCRIPTORS: &[u8] = include_bytes!(env!("DESCRIPTORS_BIN"));
+/// a porta do Vite de desenvolvimento (ui/vite.config.ts), que encaminha /ritfer e /midia
+const PORTA_VITE: u16 = 5173;
 
 fn main() -> ritfer_core::Result<()> {
     let args: Vec<String> = std::env::args().collect();
@@ -34,8 +43,10 @@ fn main() -> ritfer_core::Result<()> {
     }
     println!("{}", nucleo.abrir(std::path::Path::new(colecao))?);
 
-    let ouvinte = TcpListener::bind("127.0.0.1:27800")?;
-    println!("servidor de desenvolvimento em http://127.0.0.1:27800");
+    let porta: u16 = std::env::var("RITFER_PORTA").ok().and_then(|p| p.parse().ok()).unwrap_or(27800);
+    let ouvinte = TcpListener::bind(("127.0.0.1", porta))?;
+    println!("servidor de desenvolvimento em http://127.0.0.1:{porta}");
+    let locais = enderecos_locais(&[porta, PORTA_VITE]);
     for conexao in ouvinte.incoming() {
         let Ok(mut conexao) = conexao else { continue };
         // o servidor atende uma conexão por vez: uma conexão que o navegador abre adiantado e
@@ -47,18 +58,28 @@ fn main() -> ritfer_core::Result<()> {
             continue;
         }
         let mut tamanho = 0usize;
+        let (mut host, mut origem, mut tipo_corpo) = (None::<String>, None::<String>, String::new());
         loop {
             let mut cab = String::new();
             if leitor.read_line(&mut cab).is_err() || cab == "\r\n" || cab.is_empty() {
                 break;
             }
-            if let Some(v) = cab.to_ascii_lowercase().strip_prefix("content-length:") {
-                tamanho = v.trim().parse().unwrap_or(0);
+            let Some((nome, valor)) = cab.split_once(':') else { continue };
+            let valor = valor.trim();
+            match nome.trim().to_ascii_lowercase().as_str() {
+                "content-length" => tamanho = valor.parse().unwrap_or(0),
+                "host" => host = Some(valor.to_ascii_lowercase()),
+                "origin" => origem = Some(valor.to_ascii_lowercase()),
+                "content-type" => tipo_corpo = valor.to_ascii_lowercase(),
+                _ => {}
             }
         }
         let partes: Vec<&str> = linha.split_whitespace().collect();
         let (metodo, caminho) = (partes.first().copied().unwrap_or(""), partes.get(1).copied().unwrap_or(""));
-        let (status, tipo, corpo) = if metodo == "POST" && caminho.starts_with("/_anki/") {
+        let recusa = motivo_da_recusa(&locais, metodo, caminho, host.as_deref(), origem.as_deref(), &tipo_corpo);
+        let (status, tipo, corpo) = if let Some(motivo) = recusa {
+            ("403 Forbidden", "text/plain; charset=utf-8", motivo.as_bytes().to_vec())
+        } else if metodo == "POST" && caminho.starts_with("/_anki/") {
             let mut corpo = vec![0u8; tamanho];
             let _ = leitor.read_exact(&mut corpo);
             match nucleo.tela_anki(&caminho["/_anki/".len()..], &corpo) {
@@ -85,6 +106,46 @@ fn main() -> ritfer_core::Result<()> {
         let _ = conexao.write_all(&corpo);
     }
     Ok(())
+}
+
+/// "127.0.0.1:P" e "localhost:P" de cada porta.
+fn enderecos_locais(portas: &[u16]) -> Vec<String> {
+    portas.iter().flat_map(|p| [format!("127.0.0.1:{p}"), format!("localhost:{p}")]).collect()
+}
+
+/// Por que um pedido é recusado, ou nada se ele pode passar.
+fn motivo_da_recusa(
+    locais: &[String],
+    metodo: &str,
+    caminho: &str,
+    host: Option<&str>,
+    origem: Option<&str>,
+    tipo_corpo: &str,
+) -> Option<&'static str> {
+    if !host.is_some_and(|h| locais.iter().any(|l| l == h)) {
+        return Some("host recusado");
+    }
+    if let Some(o) = origem {
+        let local = o.strip_prefix("http://").is_some_and(|resto| locais.iter().any(|l| l == resto));
+        if !local {
+            return Some("origem recusada");
+        }
+    }
+    if metodo == "POST" {
+        // o tipo sem os parâmetros ("; charset=utf-8")
+        let tipo = tipo_corpo.split(';').next().unwrap_or("").trim();
+        let esperado = if caminho == "/ritfer" {
+            "application/json"
+        } else if caminho.starts_with("/_anki/") {
+            "application/binary"
+        } else {
+            return None;
+        };
+        if tipo != esperado {
+            return Some("tipo de conteúdo recusado");
+        }
+    }
+    None
 }
 
 /// Os arquivos das telas do Anki, de ui/public/anki-web (gerada por ui/tools/telas-anki.mjs).

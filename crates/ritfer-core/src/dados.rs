@@ -5,6 +5,17 @@
 // O backup é um .colpkg com mídia, o mesmo formato do Anki (o backup automático do
 // rslib não leva mídia). Fica em <pasta de dados>/backups. A interface só vê nomes
 // de arquivo; o caminho é sempre montado aqui, dentro da pasta de backups.
+//
+// Cuidados (auditoria r11, docs/auditoria-r11/01-nucleo-e-dados.md):
+// - no PWA a pasta de dados fica no IndexedDB, e cada backup com mídia vai inteiro para a
+//   memória a cada abertura: cada casca diz quantos guardar e o teto de bytes
+//   (`com_limite_backups`), e a interface pode apagar um backup;
+// - "Levar para o Anki" não guarda backup: exporta para a pasta temporária do sistema
+//   (`/tmp` no WebAssembly, fora do IndexedDB) e a casca entrega e apaga o arquivo;
+// - a poda nunca apaga o backup que está sendo restaurado;
+// - dois backups no mesmo segundo ganham nomes diferentes;
+// - restaurar funciona sem coleção aberta (a coleção que não abre): os arquivos dela
+//   são guardados de lado com outro nome, nada se apaga.
 
 use std::path::Path;
 use std::path::PathBuf;
@@ -24,7 +35,12 @@ use crate::Nucleo;
 use crate::Result;
 use crate::IMPEXP;
 
-const MANTER: usize = 30;
+/// Backups guardados quando a casca não diz outro número (o app do computador).
+pub(crate) const MANTER_PADRAO: usize = 30;
+
+/// Os arquivos do SQLite que andam com a coleção. Guardar de lado só o banco e deixar um
+/// `-wal` de outro momento faria o SQLite juntar os dois.
+const PARES_DO_SQLITE: [&str; 4] = ["", "-wal", "-shm", "-journal"];
 
 impl Nucleo {
     fn pasta_backups(&self) -> Result<PathBuf> {
@@ -41,12 +57,10 @@ impl Nucleo {
         self.colecao.clone().ok_or_else(|| anyhow!("nenhuma coleção aberta"))
     }
 
-    /// Exporta a coleção com mídia para a pasta de backups e reabre a coleção
-    /// (a exportação do rslib fecha a coleção e não reabre).
-    pub(crate) fn criar_backup(&mut self, motivo: &str) -> Result<Value> {
+    /// Exporta a coleção com mídia para `destino` e reabre a coleção (a exportação do
+    /// rslib fecha a coleção e não reabre). Devolve o tamanho do arquivo.
+    fn exportar_para(&mut self, destino: &Path) -> Result<u64> {
         let colecao = self.colecao_atual()?;
-        let nome = format!("ritfer-{}-{}.colpkg", carimbo(), motivo);
-        let destino = self.pasta_backups()?.join(&nome);
         let r: Result<Empty> = self.ponte.chamar(
             IMPEXP,
             "export_collection_package",
@@ -59,16 +73,53 @@ impl Nucleo {
         let reaberta = self.abrir(&colecao);
         r?;
         reaberta?;
-        self.podar_backups()?;
-        let bytes = std::fs::metadata(&destino).map(|m| m.len()).unwrap_or(0);
+        Ok(std::fs::metadata(destino).map(|m| m.len()).unwrap_or(0))
+    }
+
+    pub(crate) fn criar_backup(&mut self, motivo: &str) -> Result<Value> {
+        self.criar_backup_protegendo(motivo, &[])
+    }
+
+    /// Cria um backup e poda os antigos, sem tocar nos `protegidos` (a origem de uma
+    /// restauração em andamento).
+    fn criar_backup_protegendo(&mut self, motivo: &str, protegidos: &[&Path]) -> Result<Value> {
+        let pasta = self.pasta_backups()?;
+        let nome = nome_livre(&pasta, &carimbo(), motivo);
+        let destino = pasta.join(&nome);
+        let bytes = self.exportar_para(&destino)?;
+        let mut protegidos = protegidos.to_vec();
+        protegidos.push(&destino);
+        self.podar_backups(&protegidos)?;
         Ok(json!({ "nome": nome, "bytes": bytes }))
     }
 
-    fn podar_backups(&self) -> Result<()> {
-        let mut lista = self.arquivos_de_backup()?;
-        lista.sort_by(|a, b| b.1.cmp(&a.1));
-        for (caminho, _, _) in lista.into_iter().skip(MANTER) {
-            let _ = std::fs::remove_file(caminho);
+    /// "Levar para o Anki": a coleção inteira com mídia na pasta temporária do sistema, fora
+    /// da lista de backups. A casca lê e apaga o arquivo (no PWA, `tirarTemporarioWasm`).
+    pub(crate) fn exportar_anki(&mut self) -> Result<Value> {
+        let pasta = std::env::temp_dir();
+        std::fs::create_dir_all(&pasta)?;
+        let nome = nome_livre(&pasta, &carimbo(), "anki");
+        let destino = pasta.join(&nome);
+        let bytes = self.exportar_para(&destino)?;
+        Ok(json!({ "caminho": destino.to_string_lossy(), "nome": nome, "bytes": bytes }))
+    }
+
+    /// Apaga os backups além do limite da casca (em número e, se houver, em bytes somados),
+    /// do mais antigo para o mais novo. O mais novo e os protegidos ficam sempre.
+    fn podar_backups(&self, protegidos: &[&Path]) -> Result<()> {
+        let lista = self.backups_do_mais_novo()?;
+        let (mut guardados, mut soma) = (0usize, 0u64);
+        for (i, (caminho, _, bytes)) in lista.into_iter().enumerate() {
+            let protegido = protegidos.iter().any(|p| *p == caminho.as_path());
+            let cabe = guardados < self.manter_backups
+                && self.teto_backups.is_none_or(|teto| soma + bytes <= teto);
+            if i == 0 || protegido || cabe {
+                guardados += 1;
+                soma += bytes;
+            } else {
+                // um arquivo que não sai agora sai na próxima poda
+                let _ = std::fs::remove_file(&caminho);
+            }
         }
         Ok(())
     }
@@ -92,9 +143,17 @@ impl Nucleo {
         Ok(lista)
     }
 
-    pub(crate) fn listar_backups(&self) -> Result<Value> {
+    /// Os backups do mais novo para o mais antigo. Empate na hora (o sistema de arquivos
+    /// pode guardar só segundos) desempata pelo nome, que leva o carimbo e o contador.
+    fn backups_do_mais_novo(&self) -> Result<Vec<(PathBuf, u64, u64)>> {
         let mut lista = self.arquivos_de_backup()?;
-        lista.sort_by(|a, b| b.1.cmp(&a.1));
+        lista.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| ordem_do_nome(&b.0).cmp(&ordem_do_nome(&a.0))));
+        Ok(lista)
+    }
+
+    pub(crate) fn listar_backups(&self) -> Result<Value> {
+        let lista = self.backups_do_mais_novo()?;
+        let total: u64 = lista.iter().map(|x| x.2).sum();
         let itens: Vec<Value> = lista
             .into_iter()
             .map(|(c, quando, bytes)| {
@@ -105,22 +164,73 @@ impl Nucleo {
                 })
             })
             .collect();
-        Ok(json!({ "itens": itens }))
+        Ok(json!({
+            "itens": itens,
+            "total_bytes": total,
+            "limite": self.manter_backups,
+            "teto_bytes": self.teto_backups,
+        }))
     }
 
-    /// Restaura um backup da pasta de backups. Antes, guarda a coleção atual num
-    /// backup próprio, para a restauração também poder ser desfeita.
-    pub(crate) fn restaurar_backup(&mut self, nome: &str) -> Result<Value> {
-        if nome.contains(['/', '\\']) || nome.contains("..") || !nome.ends_with(".colpkg") {
+    /// O caminho de um backup da pasta, a partir do nome que a interface mandou.
+    fn caminho_do_backup(&self, nome: &str) -> Result<PathBuf> {
+        if nome.contains(['/', '\\', ':']) || nome.contains("..") || !nome.ends_with(".colpkg") {
             bail!("nome de backup inválido");
         }
-        let origem = self.pasta_backups()?.join(nome);
-        if !origem.is_file() {
+        let caminho = self.pasta_backups()?.join(nome);
+        if !caminho.is_file() {
             bail!("backup não encontrado: {nome}");
         }
-        let antes = self.criar_backup("antes-de-restaurar")?;
-        self.importar_colpkg(&origem)?;
-        Ok(json!({ "ok": true, "restaurado": nome, "backup_anterior": antes["nome"] }))
+        Ok(caminho)
+    }
+
+    /// `{"m": "backup_apagar", "nome"}`: apaga um backup da pasta de backups.
+    pub(crate) fn apagar_backup(&mut self, nome: &str) -> Result<Value> {
+        let caminho = self.caminho_do_backup(nome)?;
+        std::fs::remove_file(&caminho)?;
+        Ok(json!({ "ok": true, "apagado": nome }))
+    }
+
+    /// Restaura um backup da pasta de backups. Com a coleção aberta, guarda antes a coleção
+    /// atual num backup próprio, para a restauração também poder ser desfeita. Sem coleção
+    /// aberta (ela não abriu), não há como exportar: os arquivos dela ficam de lado, com
+    /// outro nome, na mesma pasta.
+    pub(crate) fn restaurar_backup(&mut self, nome: &str) -> Result<Value> {
+        let origem = self.caminho_do_backup(nome)?;
+        if self.aberta() {
+            let antes = self.criar_backup_protegendo("antes-de-restaurar", &[&origem])?;
+            self.importar_colpkg(&origem)?;
+            return Ok(json!({ "ok": true, "restaurado": nome, "backup_anterior": antes["nome"] }));
+        }
+        let destino = self
+            .colecao
+            .clone()
+            .or_else(|| self.colecao_esperada.clone())
+            .ok_or_else(|| anyhow!("este aparelho ainda não tem coleção: use Importar"))?;
+        let guardados = guardar_de_lado(&destino)?;
+        let guardada = guardados
+            .first()
+            .filter(|c| c.exists())
+            .and_then(|c| c.file_name())
+            .map(|n| n.to_string_lossy().to_string());
+        match self.importar_colpkg_em(&origem, &destino) {
+            Ok(r) => Ok(json!({
+                "ok": true,
+                "restaurado": nome,
+                "backup_anterior": null,
+                "aberta": r["aberta"],
+                "guardada": guardada,
+            })),
+            Err(e) => {
+                // a importação não trocou nada: os arquivos voltam ao lugar, como estavam
+                if !destino.exists() {
+                    for (guardado, original) in guardados.iter().zip(pares_do_sqlite(&destino)) {
+                        let _ = std::fs::rename(guardado, original);
+                    }
+                }
+                Err(e)
+            }
+        }
     }
 
     /// Substitui a coleção pelo conteúdo de um .colpkg (backup do Anki ou do Ritfer).
@@ -157,8 +267,60 @@ impl Nucleo {
     }
 }
 
+/// `collection.anki2`, `collection.anki2-wal`, `-shm` e `-journal`.
+fn pares_do_sqlite(colecao: &Path) -> Vec<PathBuf> {
+    PARES_DO_SQLITE
+        .iter()
+        .map(|s| PathBuf::from(format!("{}{s}", colecao.to_string_lossy())))
+        .collect()
+}
+
+/// Renomeia a coleção que não abre (e os arquivos do SQLite que andam com ela) para
+/// `<nome>.nao-abriu-<carimbo>`, na mesma pasta. Devolve os caminhos novos, na ordem de
+/// `pares_do_sqlite`; o banco vem primeiro.
+fn guardar_de_lado(colecao: &Path) -> Result<Vec<PathBuf>> {
+    let marca = format!("nao-abriu-{}", carimbo());
+    let mut feitos: Vec<(PathBuf, PathBuf)> = Vec::new();
+    for original in pares_do_sqlite(colecao) {
+        let novo = PathBuf::from(format!("{}.{marca}", original.to_string_lossy()));
+        if original.exists() {
+            if let Err(e) = std::fs::rename(&original, &novo) {
+                // nada pela metade: o que já foi renomeado volta
+                for (o, n) in feitos {
+                    let _ = std::fs::rename(n, o);
+                }
+                bail!("não deu para guardar de lado a coleção que não abre: {e}");
+            }
+        }
+        feitos.push((original, novo));
+    }
+    Ok(feitos.into_iter().map(|(_, n)| n).collect())
+}
+
+/// `ritfer-<carimbo>-<motivo>.colpkg`, ou com `-2`, `-3`… antes do motivo quando o nome já
+/// existe (dois backups no mesmo segundo). O motivo fica sempre no fim: a interface o lê dali.
+fn nome_livre(pasta: &Path, carimbo: &str, motivo: &str) -> String {
+    let mut nome = format!("ritfer-{carimbo}-{motivo}.colpkg");
+    let mut n = 2;
+    while pasta.join(&nome).exists() {
+        nome = format!("ritfer-{carimbo}-{n}-{motivo}.colpkg");
+        n += 1;
+    }
+    nome
+}
+
+/// Chave de ordem pelo nome: o carimbo e o contador (`-2`, `-3`…) do mesmo segundo.
+fn ordem_do_nome(caminho: &Path) -> (String, u32) {
+    let nome = caminho.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    // ritfer-AAAAMMDD-HHMMSS[-N]-motivo.colpkg
+    let partes: Vec<&str> = nome.split('-').collect();
+    let carimbo = partes.get(1..3).map(|p| p.join("-")).unwrap_or_default();
+    let contador = partes.get(3).and_then(|p| p.parse().ok()).unwrap_or(1);
+    (carimbo, contador)
+}
+
 /// AAAAMMDD-HHMMSS em UTC, sem depender de fuso nem de biblioteca de datas.
-fn carimbo() -> String {
+pub(crate) fn carimbo() -> String {
     let s = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs() as i64)

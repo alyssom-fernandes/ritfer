@@ -11,7 +11,7 @@
   import Dica from "../Dica.svelte";
   import { trilha, contrastes, dialogos, roleplays, perguntas, pares, type Capacidade, type PassoTrilha } from "./conteudo";
   import { registrarMarco } from "../marcos";
-  import { estadosDosPassos, feito, PONTOS, type EstadoPasso } from "./dominio";
+  import { estadosDosPassos, eventosEmOrdem, feito, PONTOS, type EstadoPasso } from "./dominio";
 
   let { onabrir }: { onabrir: (ex: string, arg?: string) => void } = $props();
   let caps = $state<Capacidade[]>([]);
@@ -31,7 +31,9 @@
         ...pg.map((x) => [`fala:${x.id}`, x.en] as [string, string]),
         ...pr.contrastes.map((x) => [`pares:${x.id}`, x.titulo] as [string, string]),
       ]);
-      const ests = await Promise.all(cs.map((c) => estadosDosPassos(c.passos)));
+      // os eventos lidos uma vez para as 15 capacidades (antes, cada uma lia o depósito inteiro)
+      const todos = await eventosEmOrdem();
+      const ests = await Promise.all(cs.map((c) => estadosDosPassos(c.passos, todos)));
       estados = new Map(cs.map((c, n) => [c.id, ests[n]]));
       // marco real: a primeira vez que cada capacidade aparece com todos os passos feitos
       cs.forEach((c, n) => { if (ests[n].length && ests[n].every(feito)) registrarMarco(`capacidade:${c.id}`, `Capacidade concluída: ${c.titulo}`); });
@@ -102,13 +104,14 @@
 <style>
   .caps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); max-width: 900px; }
   .cap { background: var(--superficie); border-radius: var(--r-palco); box-shadow: var(--sombra-palco); overflow: hidden; }
-  .cabeca { width: 100%; font: inherit; color: var(--tinta); background: none; border: 0; cursor: pointer; text-align: left; display: grid; grid-template-columns: 36px 1fr auto; grid-template-rows: auto auto; gap: 4px var(--e3); padding: var(--e3) var(--e4); align-items: center; }
+  .cabeca { width: 100%; font: inherit; color: var(--tinta); background: none; border: 0; cursor: pointer; text-align: left; display: grid; grid-template-columns: 36px 1fr; gap: 2px var(--e3); padding: var(--e3) var(--e4); align-items: center; }
   .cabeca:hover { background: var(--superficie-2); }
-  .num { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--papel); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+  /* título, a linha de progresso embaixo dele (ao lado, ela espremia o título em 3 linhas) e a barra */
+  .num { grid-row: span 3; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--papel); box-shadow: inset 0 0 0 1px var(--linha-forte); }
   .dominada .num { background: var(--nota-3); color: #fff; box-shadow: none; }
   .titulo { font-weight: 680; font-size: var(--t1); }
   .meta { color: var(--grafite); font-size: var(--t-1); }
-  .barra { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--ritmo-suave); overflow: hidden; }
+  .barra { grid-column: 2; margin-top: 4px; height: 6px; border-radius: 3px; background: var(--ritmo-suave); overflow: hidden; }
   .barra span { display: block; height: 100%; background: var(--nota-3); }
   .passos { list-style: none; margin: 0; padding: 0 var(--e4) var(--e3) calc(36px + var(--e3) + var(--e4)); display: grid; gap: 4px; }
   .passo { width: 100%; font: inherit; color: var(--tinta); background: var(--papel); border: 0; border-radius: var(--r-controle); padding: var(--e2) var(--e3); display: grid; grid-template-columns: 110px 1fr auto; gap: var(--e3); align-items: center; cursor: pointer; text-align: left; }

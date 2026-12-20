@@ -69,4 +69,7 @@
   .barra span { display: block; height: 100%; background: var(--marca); transform-origin: left; transition: transform 240ms var(--curva); }
   .coluna-ex { display: grid; gap: var(--e4); align-content: start; min-width: 0; }
   .coluna-ex.unica { max-width: 820px; }
+  /* no celular, com um exercício aberto, o título "Inglês" e as abas saem: o "voltar" basta, e a
+     pergunta sobe ~100 px (a classe imersivo é da casca, ligada pelo imersao.entrar() acima) */
+  @media (max-width: 44.9375em) { :global(.app.imersivo .ingles > .faixa) { display: none; } }
 </style>

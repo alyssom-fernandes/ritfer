@@ -93,7 +93,7 @@
     if (vez >= d.falas.length) await terminar();
   }
   async function alternarGravacao() {
-    if (rec) { minha = await rec.parar(); rec = null; await guardarGravacao({ chave: `dialogo:${d!.id}:${vez}`, tipo: "dialogo", blob: minha }); }
+    if (rec) { minha = await rec.parar(); rec = null; await guardarGravacao({ chave: `dialogo:${d!.id}:${vez}`, tipo: "dialogo", blob: minha }).catch(() => {}); }
     else { parar(); rec = await gravar(); }
   }
   async function ouvirModelo() { await tocar(audio.dialogo(d!.id, vez)); }

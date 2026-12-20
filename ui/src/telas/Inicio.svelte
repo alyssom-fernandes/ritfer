@@ -5,7 +5,8 @@
   import { onMount, tick } from "svelte";
   import LinhaDoRitmo from "../lib/LinhaDoRitmo.svelte";
   import CalendarioDoRitmo from "../lib/CalendarioDoRitmo.svelte";
-  import Plano from "../lib/Plano.svelte";
+  import Plano, { calcularPlano } from "../lib/Plano.svelte";
+  import { atualizarEmblema } from "../lib/emblema";
   import Icone from "../lib/Icone.svelte";
   import Dica from "../lib/Dica.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
@@ -17,10 +18,12 @@
   import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
 
-  let { onestudar, onbaralhos, ondados, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
+  let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
     onbaralhos: () => void;
     ondados: () => void;
+    /** abre Ajustes, Dados e backups (a saída quando a coleção não abre) */
+    onbackups?: () => void;
     onouvir?: () => void;
     onler?: () => void;
     /** abre um exercício da prática (a continuação da sessão do dia) */
@@ -122,13 +125,22 @@
       destaquesHoje = d.length;
     } catch { /* sem a prática neste aparelho: a seção fica como era */ }
   });
-  onMount(async () => {
-    // as notas de idioma soltam o próximo cartão quando o anterior chega a 7 dias (antes de contar o dia)
-    await nucleo.liberarIrmaos().catch(() => null);
+  onMount(carregar);
+  async function carregar() {
+    erro = "";
+    // as notas de idioma soltam o próximo cartão quando o anterior chega a 7 dias. O pedido sai
+    // junto com as leituras (não antes delas): na fila do núcleo ele é atendido primeiro, e no
+    // servidor de desenvolvimento, se algo foi solto, o resumo e os baralhos são relidos
+    const liberar = nucleo.liberarIrmaos().catch(() => null);
     try {
       const [r, h, b, p] = await Promise.all([
         nucleo.resumo(), nucleo.historico(365), nucleo.baralhos(), nucleo.lerPlano(),
       ]);
+      void liberar.then(async (x) => {
+        if (!x?.liberados) return;
+        const [r2, b2] = await Promise.all([nucleo.resumo(), nucleo.baralhos()]);
+        resumo = r2; baralhos = b2.baralhos; atual = b2.atual;
+      }).catch(() => {});
       resumo = r;
       dias = h.dias;
       baralhos = b.baralhos;
@@ -150,7 +162,13 @@
     } catch (e) {
       erro = String(e instanceof Error ? e.message : e);
     }
-  });
+  }
+  let tentando = $state(false);
+  async function tentarDeNovo() {
+    tentando = true;
+    await carregar();
+    tentando = false;
+  }
 
   // grava o plano na coleção só quando ele muda de fato: cada gravação marca a
   // coleção como modificada, e na sincronização a tabela config vai inteira (docs/SYNC.md)
@@ -161,8 +179,15 @@
     if (!planoCarregado || texto === planoGravado) return;
     clearTimeout(temporizador);
     temporizador = setTimeout(() => {
+      const anterior = planoGravado;
       planoGravado = texto;
-      nucleo.gravarPlano(p).catch(() => {});
+      // a falha não fica calada: o ritmo escolhido valeria só até fechar o app
+      nucleo.gravarPlano(p).then(() => {
+        if (avisoPlano.startsWith("O ritmo não foi salvo")) avisoPlano = "";
+      }).catch((e) => {
+        planoGravado = anterior;
+        avisoPlano = `O ritmo não foi salvo: ${e instanceof Error ? e.message : e}. Tente escolher de novo.`;
+      });
     }, 400);
   });
 
@@ -182,18 +207,51 @@
 
   const saudacao = (() => { const h = new Date().getHours(); return h < 5 ? "Boa noite" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; })();
   const nome = lerObjetivo()?.nome ?? "";
+
+  // a mesma conta do cartão da Sessão de hoje: o topo diz só o estado, e o número fica lá
+  const calculo = $derived(resumo ? calcularPlano(resumo, plano, feitasHoje) : null);
+  // sem revisões vencidas, o "Estudar agora" abre os novos: o baralho atual, se tiver algo
+  // para hoje, ou o que tem mais
+  const alvoNovos = $derived.by(() => {
+    const doAtual = paraHoje.find((x) => x.b.id === atual);
+    return doAtual ?? paraHoje[0] ?? null;
+  });
+  // o número no ícone do app: o que falta da sessão; sem vencidos, os novos que o botão abre
+  const faltamHoje = $derived(!resumo || !calculo ? null : resumo.vencidos > 0 ? calculo.falta : (alvoNovos?.n ?? 0));
+  $effect(() => { if (faltamHoje !== null) atualizarEmblema(faltamHoje); });
+
+  let comecando = $state(false);
   async function estudarBaralho(b: Baralho, meta?: number) {
-    await nucleo.escolherBaralho(b.id);
-    onestudar(meta ?? b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
+    if (comecando) return;
+    comecando = true;
+    avisoPlano = "";
+    try {
+      await nucleo.escolherBaralho(b.id);
+      onestudar(meta ?? b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
+    } catch (e) {
+      avisoPlano = `O baralho não abriu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      comecando = false;
+    }
   }
 
   // o plano monta o baralho filtrado "Recuperação" com a cota que falta hoje (escopo 17.2)
   async function comecar(meta: number) {
+    if (comecando) return;
+    // nada vencido: o plano não tem o que montar; a sessão são os novos (uma coleção recém-criada)
+    if (resumo && resumo.vencidos === 0) {
+      if (alvoNovos) await estudarBaralho(alvoNovos.b);
+      else avisoPlano = "Nada para estudar agora. As próximas revisões aparecem amanhã.";
+      return;
+    }
+    comecando = true;
     avisoPlano = "";
     try {
       const r = await nucleo.planoAplicar(meta);
       if (r.encerrado) {
-        avisoPlano = "Não há mais revisões atrasadas. O baralho Recuperação foi removido.";
+        comecando = false;
+        if (alvoNovos) return await estudarBaralho(alvoNovos.b);
+        avisoPlano = "Nada vencido agora. As próximas revisões aparecem amanhã.";
         return;
       }
       if (r.em_outros_filtrados) {
@@ -201,7 +259,9 @@
       }
       onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano", feitasHoje);
     } catch (e) {
-      avisoPlano = `O plano não foi montado: ${e instanceof Error ? e.message : e}`;
+      avisoPlano = `A sessão não abriu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      comecando = false;
     }
   }
 
@@ -217,8 +277,16 @@
 
 {#if erro}
   <div class="erro" role="alert">
-    <h1 tabindex="-1">A coleção não abriu.</h1>
-    <p>{erro}</p>
+    <h1 tabindex="-1">Não deu para abrir os seus cartões.</h1>
+    <p>Pode ser algo passageiro. Tente de novo; se continuar, dá para voltar a um backup.</p>
+    <div class="acoes-vazia">
+      <button class="primario" onclick={tentarDeNovo} disabled={tentando}>{tentando ? "Tentando…" : "Tentar de novo"}</button>
+      {#if onbackups}<button onclick={onbackups}>Restaurar um backup</button>{:else}<button onclick={ondados}>Abrir Ajustes</button>{/if}
+    </div>
+    <details class="detalhe">
+      <summary>Detalhe técnico</summary>
+      <p>{erro}</p>
+    </details>
   </div>
 {:else if resumo && resumo.cartoes === 0}
   <div class="vazia">
@@ -236,13 +304,17 @@
     <header class="estado">
       {#if habito.porque}<p class="porque" title="Ajustes, Hábito e metas">{habito.porque}</p>{/if}
       <h1 tabindex="-1">{saudacao}{#if nome}, <NomeVazado texto={nome} />{/if}</h1>
+      <!-- só o estado, sem número: o número do dia é um só, o da Sessão de hoje (o total
+           atrasado fica na linha do atraso, dentro dela) -->
       <p class="sub">
-        {numero.format(resumo.vencidos)} {resumo.vencidos === 1 ? "revisão espera" : "revisões esperam"}{#if resumo.vencidos && resumo.media_ms_resposta && resumo.respostas_na_media >= 20}{" "}<span title="Pelo seu tempo médio por resposta">(cerca de {Math.max(1, Math.round((resumo.vencidos * resumo.media_ms_resposta) / 60000))} min)</span>{/if}
-        em {numero.format(resumo.cartoes)} cartões.{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
+        {#if resumo.vencidos === 0}{feitasHoje > 0 ? "As revisões de hoje estão feitas." : "Nada vence hoje."}
+        {:else if calculo && resumo.vencidos > calculo.falta}Há atraso: o plano reparte até {calculo.termino}.
+        {:else}Você está em dia.{/if}{#if (resumo.dias_sem_estudar ?? 0) >= 7}{" "}Dá para voltar sem atropelo.{/if}
       </p>
       {#if (resumo.dias_sem_estudar ?? 0) >= 3}
-        <!-- a volta depois de uma pausa: sem sermão e sem a pilha como castigo; começar pequeno -->
-        <p class="volta">Bom te ver de volta. Hoje vale começar pela meta mínima ({habito.meta} {habito.meta === 1 ? "cartão" : "cartões"}); o resto o plano espalha pelos próximos dias.</p>
+        <!-- a volta depois de uma pausa: sem sermão e sem a pilha como castigo; começar pequeno.
+             A meta mínima só aparece quando a sessão é maior que ela -->
+        <p class="volta">Bom te ver de volta.{#if calculo && calculo.falta > habito.meta}{" "}Hoje vale começar pela meta mínima ({habito.meta} {habito.meta === 1 ? "cartão" : "cartões"}); o resto o plano espalha pelos próximos dias.{/if}</p>
       {:else if habito.gatilho}
         <p class="gatilho">{habito.gatilho}</p>
       {/if}
@@ -291,14 +363,14 @@
     </section>
 
     <div class="lado">
-      <Plano {resumo} bind:plano {feitasHoje} aviso={avisoPlano} oncomecar={comecar} />
+      <Plano {resumo} bind:plano {feitasHoje} novos={alvoNovos?.n ?? 0} ocupado={comecando} aviso={avisoPlano} oncomecar={comecar} />
       <section class="baralhos" aria-labelledby="titulo-baralhos">
         <h2 id="titulo-baralhos">Ou escolha um baralho</h2>
         {#if paraHoje.length}
           <ul>
             {#each paraHoje as { b, n } (b.id)}
               <li class:atual={b.id === atual}>
-                <button onclick={() => estudarBaralho(b)}>
+                <button onclick={() => estudarBaralho(b)} disabled={comecando}>
                   <span class="nome">{b.nome}</span>
                   <span class="quanto" aria-label="{n} para hoje: {b.novos} novos, {b.aprendizado} aprendendo, {b.revisao} para revisar">
                     {#if b.novos}<span class="novo">{numero.format(b.novos)} <small>{b.novos === 1 ? "novo" : "novos"}</small></span>{/if}
@@ -536,9 +608,20 @@
     cursor: pointer;
   }
   .acoes-vazia .primario { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); }
-  .erro { max-width: 640px; padding: var(--e8) var(--e6); }
-  .erro h1 { font-size: var(--t3); }
-  .erro p { color: var(--grafite); }
+  .erro { max-width: 640px; padding: var(--e8) var(--e6); display: grid; gap: var(--e4); justify-items: start; }
+  .erro h1 { font-size: var(--t3); line-height: 1.1; }
+  .erro p { margin: 0; color: var(--grafite); }
+  .detalhe summary { cursor: pointer; color: var(--grafite); font-size: var(--t-1); }
+  .detalhe p { margin-top: var(--e2); font-size: var(--t-1); overflow-wrap: anywhere; }
+  .baralhos li button:disabled { cursor: progress; }
+  /* toque: 44 px nos controles pequenos; nos que ficam dentro de uma frase, a área cresce
+     para fora (margem negativa), sem mudar a linha */
+  @media (pointer: coarse) {
+    .sync .todos { padding: 12px 6px; margin: -12px -6px -12px -2px; }
+    .todos { min-height: 44px; }
+    .vistas button { min-height: 44px; padding-inline: 14px; }
+  }
+  @media (max-width: 56.1875em) { .erro { padding: var(--e6) var(--e4); } }
   .carregando { height: 60vh; }
 
   /* janela média: a sessão de hoje fica à direita, e baralhos e outras formas vão para baixo do ano */

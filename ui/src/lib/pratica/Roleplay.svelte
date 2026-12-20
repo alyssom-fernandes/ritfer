@@ -59,11 +59,18 @@
     conversa = [...conversa, { quem: "voce", en: o.en, nota: o.quase ? { quase: o.quase, motivo: o.motivo ?? "" } : undefined }];
     void ir(o.vai);
   }
+  // palavras que aparecem em quase qualquer resposta: sozinhas não mostram que a pessoa respondeu
+  const GENERICAS = new Set(["like", "how", "what", "people", "good", "work", "know", "want", "think"]);
+  /** a palavra-chave no começo de uma palavra ("how" não casa com "show"; "problem" casa com
+   *  "problems"); a de várias palavras, em sequência */
+  const soPalavras = (x: string) => ` ${x.toLowerCase().replace(/[^a-z']+/g, " ").trim()} `;
+  const tem = (t: string, a: string) => t.includes(soPalavras(a).trimEnd());
   function enviarLivre() {
     const l = r?.nos[no]?.livre;
     if (!l || !escrito.trim()) return;
-    const t = escrito.toLowerCase();
-    const ok = escrito.trim().split(/\s+/).length >= 2 && l.aceita.some((a) => t.includes(a.toLowerCase()));
+    const t = soPalavras(escrito);
+    const achadas = l.aceita.filter((a) => tem(t, a));
+    const ok = escrito.trim().split(/\s+/).length >= 2 && (achadas.some((a) => !GENERICAS.has(a.toLowerCase())) || achadas.length >= 2);
     if (!ok) { semPalavras = true; return; }
     vezes++;
     const marcas = revisar(escrito).filter((a) => a.grau === "erro");

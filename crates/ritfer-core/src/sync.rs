@@ -43,9 +43,12 @@ impl Nucleo {
         let Ok(texto) = std::fs::read_to_string(pasta.join(ARQ_LOGIN)) else { return };
         let Ok(v) = serde_json::from_str::<Value>(&texto) else { return };
         if let Some(hkey) = v["hkey"].as_str() {
+            // o endereço que o AnkiWeb mandou usar (06-18) vale sobre o que o usuário escreveu;
+            // a tela continua mostrando o escrito ("o AnkiWeb", quando vazio)
+            let endpoint = v["endpoint_atual"].as_str().or(v["endpoint"].as_str()).map(str::to_string);
             self.auth = Some(SyncAuth {
                 hkey: hkey.into(),
-                endpoint: v["endpoint"].as_str().map(str::to_string),
+                endpoint,
                 io_timeout_secs: None,
             });
             self.servidor = Some(json!({ "endpoint": v["endpoint"], "usuario": v["usuario"] }));
@@ -136,8 +139,16 @@ impl Nucleo {
         self.server_media_usn = Some(r.server_media_usn);
         if let Some(novo) = r.new_endpoint.clone().filter(|e| !e.is_empty()) {
             if let Some(a) = self.auth.as_mut() {
-                a.endpoint = Some(novo);
+                a.endpoint = Some(novo.clone());
             }
+            // como o Anki (set_current_sync_url): o endereço novo fica gravado, senão cada
+            // abertura começaria pelo antigo
+            self.gravar_endpoint_atual(&novo);
+        }
+        // fora a completa, o rslib começa a mídia em segundo plano depois da normal
+        if matches!(r.required(), ChangesRequired::NoChanges | ChangesRequired::NormalSync) {
+            self.midia_iniciada = true;
+            self.midia_erro = None;
         }
         Ok(match r.required() {
             ChangesRequired::NoChanges | ChangesRequired::NormalSync => "feita",
@@ -159,29 +170,71 @@ impl Nucleo {
             }
         };
         let mut regravadas = Vec::new();
+        let mut erro_juncao = None;
+        let mut segunda = None;
         if resultado == "feita" {
-            for (chave, local) in antes {
-                let remoto = self.ler_config(&chave)?;
-                let mtime = |v: &Value| v["mtime"].as_i64().unwrap_or(0);
-                if remoto.is_null() || mtime(&local) > mtime(&remoto) {
-                    self.gravar_config(&chave, &local)?;
-                    regravadas.push(chave);
-                }
+            // a sincronização já deu certo: um erro daqui em diante vai para o histórico, e as
+            // chaves regravadas sobem na próxima vez
+            match self.juntar_chaves(antes) {
+                Ok(r) => regravadas = r,
+                Err(e) => erro_juncao = Some(format!("{e:#}")),
             }
-            if !regravadas.is_empty() {
-                self.sync_normal()?;
+            if erro_juncao.is_none() && !regravadas.is_empty() {
+                match self.sync_normal() {
+                    Ok("feita") => {}
+                    Ok(outro) => segunda = Some(outro.to_string()),
+                    Err(e) => erro_juncao = Some(format!("{e:#}")),
+                }
             }
         }
         let (total_depois, _) = self.contagem_revlog()?;
-        let linha = json!({
+        let mut linha = json!({
             "tipo": "normal",
             "resultado": resultado,
             "subiram": if resultado == "feita" { pendentes } else { 0 },
             "desceram": (total_depois - total_antes).max(0),
             "juncao": regravadas,
         });
+        if let Some(e) = erro_juncao {
+            linha["erro_juncao"] = json!(e);
+        }
+        if let Some(s) = segunda {
+            // a segunda sincronização (a que leva as chaves regravadas) pediu outra coisa
+            linha["segunda"] = json!(s);
+        }
         self.anotar(linha.clone());
         Ok(linha)
+    }
+
+    /// A junção das chaves "ritfer:*" depois de a coleção mudar pelo servidor: cada chave
+    /// guardada antes que sumiu ou que tinha `mtime` maior é gravada de novo. Devolve as
+    /// regravadas; quem chamou sincroniza outra vez se houver alguma.
+    fn juntar_chaves(&mut self, antes: Vec<(String, Value)>) -> Result<Vec<String>> {
+        let mut regravadas = Vec::new();
+        for (chave, local) in antes {
+            let remoto = self.ler_config(&chave)?;
+            let mtime = |v: &Value| v["mtime"].as_i64().unwrap_or(0);
+            if remoto.is_null() || mtime(&local) > mtime(&remoto) {
+                self.gravar_config(&chave, &local)?;
+                regravadas.push(chave);
+            }
+        }
+        Ok(regravadas)
+    }
+
+    /// Guarda no `sincronizacao.json` o endereço que o servidor mandou usar.
+    fn gravar_endpoint_atual(&self, novo: &str) {
+        let Some(pasta) = &self.pasta_dados else { return };
+        let caminho = pasta.join(ARQ_LOGIN);
+        let Ok(texto) = std::fs::read_to_string(&caminho) else { return };
+        let Ok(mut v) = serde_json::from_str::<Value>(&texto) else { return };
+        if v["endpoint_atual"].as_str() == Some(novo) {
+            return;
+        }
+        v["endpoint_atual"] = json!(novo);
+        if let Ok(bytes) = serde_json::to_vec_pretty(&v) {
+            let _ = std::fs::write(&caminho, bytes);
+        }
     }
 
     /// Sincronização completa, num sentido escolhido pelo usuário, com backup antes.
@@ -193,6 +246,9 @@ impl Nucleo {
         };
         let auth = self.auth()?;
         let backup = self.criar_backup("antes-da-completa")?;
+        // ao receber, a coleção inteira vem do servidor, com a tabela config dele: as chaves
+        // "ritfer:*" deste aparelho mais novas que as de lá se perderiam (01-M2)
+        let antes = if enviar { Vec::new() } else { self.chaves_ritfer()? };
         let _: Empty = self.ponte.chamar(
             SYNC,
             "full_upload_or_download",
@@ -202,18 +258,62 @@ impl Nucleo {
                 server_usn: self.server_media_usn,
             },
         )?;
-        let linha = json!({
+        if self.server_media_usn.is_some() {
+            self.midia_iniciada = true;
+            self.midia_erro = None;
+        }
+        let mut linha = json!({
             "tipo": if enviar { "completa-enviar" } else { "completa-receber" },
             "resultado": "feita",
             "snapshot": backup["nome"],
         });
+        if !enviar {
+            match self.juntar_chaves(antes) {
+                Ok(regravadas) => {
+                    if !regravadas.is_empty() {
+                        match self.sync_normal() {
+                            Ok("feita") => {}
+                            Ok(outro) => linha["segunda"] = json!(outro),
+                            Err(e) => linha["erro_juncao"] = json!(format!("{e:#}")),
+                        }
+                    }
+                    linha["juncao"] = json!(regravadas);
+                }
+                Err(e) => linha["erro_juncao"] = json!(format!("{e:#}")),
+            }
+        }
         self.anotar(linha.clone());
         Ok(linha)
     }
 
-    pub(crate) fn estado_midia(&self) -> Result<Value> {
-        let r: MediaSyncStatusResponse = self.ponte.chamar(SYNC, "media_sync_status", &Empty {})?;
-        Ok(json!({ "ativa": r.active }))
+    /// `{"m": "estado_midia"}`: como está a sincronização de mídia, que o rslib faz em
+    /// segundo plano depois da normal. `estado`: "sincronizando", "em_dia", "erro" ou
+    /// "parada" (nenhuma desde que o app abriu). O erro do rslib só aparece uma vez, então
+    /// fica guardado até a próxima sincronização.
+    pub(crate) fn estado_midia(&mut self) -> Result<Value> {
+        let r: Result<MediaSyncStatusResponse> = self.ponte.chamar(SYNC, "media_sync_status", &Empty {});
+        let ativa = match r {
+            Ok(r) => r.active,
+            Err(e) => {
+                self.midia_erro = Some(json!({ "erro": format!("{e:#}"), "quando_ms": agora_ms() }));
+                false
+            }
+        };
+        let estado = if ativa {
+            "sincronizando"
+        } else if self.midia_erro.is_some() {
+            "erro"
+        } else if self.midia_iniciada {
+            "em_dia"
+        } else {
+            "parada"
+        };
+        let mut v = json!({ "ativa": ativa, "estado": estado });
+        if let Some(e) = &self.midia_erro {
+            v["erro"] = e["erro"].clone();
+            v["erro_ms"] = e["quando_ms"].clone();
+        }
+        Ok(v)
     }
 
     fn anotar(&self, mut linha: Value) {
@@ -238,5 +338,71 @@ impl Nucleo {
         itens.reverse();
         itens.truncate(50);
         Ok(json!({ "itens": itens }))
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use serde_json::json;
+
+    use crate::Nucleo;
+
+    const DESCRIPTORS: &[u8] = include_bytes!(env!("DESCRIPTORS_BIN"));
+
+    /// A completa "receber" troca a tabela config pela do servidor. A junção que roda depois
+    /// dela tem de trazer de volta a chave local mais nova e a que sumiu, e deixar a do
+    /// servidor quando a do servidor é a mais nova (01-M2). Sem servidor, a troca é imitada
+    /// gravando por cima o que o servidor teria mandado.
+    #[test]
+    fn juncao_depois_de_receber_mantem_a_chave_local_mais_nova() {
+        let pasta = std::env::temp_dir().join(format!("ritfer-teste-juncao-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&pasta);
+        std::fs::create_dir_all(&pasta).unwrap();
+        let mut n = Nucleo::novo(DESCRIPTORS).unwrap();
+        n.abrir(&pasta.join("collection.anki2")).unwrap();
+
+        n.gravar_config("ritfer:local-nova", &json!({ "v": "local", "mtime": 2_000 })).unwrap();
+        n.gravar_config("ritfer:servidor-nova", &json!({ "v": "local", "mtime": 1_000 })).unwrap();
+        n.gravar_config("ritfer:sumiu", &json!({ "v": "local", "mtime": 1_000 })).unwrap();
+        let antes = n.chaves_ritfer().unwrap();
+
+        // o que viria do servidor
+        n.gravar_config("ritfer:local-nova", &json!({ "v": "servidor", "mtime": 1_000 })).unwrap();
+        n.gravar_config("ritfer:servidor-nova", &json!({ "v": "servidor", "mtime": 3_000 })).unwrap();
+        let _: anki_proto::collection::OpChanges = n
+            .ponte
+            .chamar(crate::CONFIG, "remove_config", &anki_proto::generic::String { val: "ritfer:sumiu".into() })
+            .unwrap();
+
+        let mut regravadas = n.juntar_chaves(antes).unwrap();
+        regravadas.sort();
+        assert_eq!(regravadas, vec!["ritfer:local-nova", "ritfer:sumiu"]);
+        assert_eq!(n.ler_config("ritfer:local-nova").unwrap()["v"], "local");
+        assert_eq!(n.ler_config("ritfer:sumiu").unwrap()["v"], "local");
+        assert_eq!(n.ler_config("ritfer:servidor-nova").unwrap()["v"], "servidor");
+
+        n.fechar().unwrap();
+        drop(n);
+        let _ = std::fs::remove_dir_all(&pasta);
+    }
+
+    /// O endereço novo que o AnkiWeb manda fica gravado e vale na próxima abertura (06-18).
+    #[test]
+    fn endereco_novo_do_servidor_fica_gravado() {
+        let pasta = std::env::temp_dir().join(format!("ritfer-teste-endereco-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&pasta);
+        std::fs::create_dir_all(&pasta).unwrap();
+        std::fs::write(
+            pasta.join(super::ARQ_LOGIN),
+            json!({ "endpoint": null, "usuario": "u", "hkey": "k" }).to_string(),
+        )
+        .unwrap();
+        let n = Nucleo::novo(DESCRIPTORS).unwrap().com_pasta_dados(&pasta);
+        n.gravar_endpoint_atual("https://sync9.ankiweb.net/");
+        let n = Nucleo::novo(DESCRIPTORS).unwrap().com_pasta_dados(&pasta);
+        assert_eq!(n.auth.as_ref().unwrap().endpoint.as_deref(), Some("https://sync9.ankiweb.net/"));
+        // a tela continua mostrando o que o usuário escreveu (vazio = o AnkiWeb)
+        assert!(n.servidor.as_ref().unwrap()["endpoint"].is_null());
+        let _ = std::fs::remove_dir_all(&pasta);
     }
 }

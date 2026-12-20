@@ -248,7 +248,8 @@ impl Nucleo {
     pub(crate) fn oclusao_criar(&self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
         let nome = texto(p, "nome")?;
-        if nome.contains(['/', '\\']) || nome.starts_with('.') || nome.len() > 120 {
+        // ":" também: no Windows, "C:x.png" faria o join trocar o caminho inteiro (05-8)
+        if nome.contains(['/', '\\', ':']) || nome.starts_with('.') || nome.len() > 120 {
             bail!("nome de imagem inválido");
         }
         let dados = {
@@ -348,17 +349,40 @@ impl Nucleo {
     }
 
     /// `{"m": "marcas_gravar", "aparelho", "linhas": [{...}]}`: acrescenta as linhas ao
-    /// arquivo deste aparelho (só acréscimo; nunca apaga o que já estava).
+    /// arquivo deste aparelho (nunca apaga o que já estava).
+    ///
+    /// O arquivo novo é montado fora da pasta de mídia e entra nela por renomeação: o Anki só
+    /// procura mudanças na mídia quando o mtime **da pasta** muda, e acrescentar a um arquivo
+    /// que já existe não muda (01-M4). Montar fora evita que a sincronização de mídia, que
+    /// roda em segundo plano, veja um temporário pela metade.
     pub(crate) fn marcas_gravar(&self, p: &Value) -> Result<Value> {
-        use std::io::Write;
         let aparelho = aparelho_valido(&texto(p, "aparelho")?)?;
         let linhas = p["linhas"].as_array().ok_or_else(|| anyhow!("falta linhas"))?;
-        let caminho = self.pasta_midia()?.join(format!("_ritfer-{aparelho}.jsonl"));
-        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&caminho)?;
+        let pasta = self.pasta_midia()?;
+        let nome = format!("_ritfer-{aparelho}.jsonl");
+        let caminho = pasta.join(&nome);
+        let mut conteudo = match std::fs::read(&caminho) {
+            Ok(c) => c,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Vec::new(),
+            Err(e) => return Err(e.into()),
+        };
+        if !conteudo.is_empty() && !conteudo.ends_with(b"\n") {
+            conteudo.push(b'\n');
+        }
         for l in linhas {
             if l.is_object() {
-                writeln!(f, "{}", serde_json::to_string(l)?)?;
+                conteudo.extend_from_slice(serde_json::to_string(l)?.as_bytes());
+                conteudo.push(b'\n');
             }
+        }
+        let col = self.colecao.as_ref().ok_or_else(|| anyhow!("nenhuma coleção aberta"))?;
+        let pasta_tmp = col.parent().unwrap_or(Path::new(".")).join("ritfer-tmp");
+        std::fs::create_dir_all(&pasta_tmp)?;
+        let tmp = pasta_tmp.join(&nome);
+        std::fs::write(&tmp, &conteudo)?;
+        if let Err(e) = std::fs::rename(&tmp, &caminho) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(e.into());
         }
         Ok(json!({ "ok": true, "gravadas": linhas.len() }))
     }

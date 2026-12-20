@@ -19,19 +19,41 @@ export const lerChaveIa = () => { try { return localStorage.getItem(CHAVE) ?? ""
 export const gravarChaveIa = (c: string) => localStorage.setItem(CHAVE, c.trim());
 export const apagarChaveIa = () => localStorage.removeItem(CHAVE);
 
+/** O erro da Groq em português e curto: o JSON cru da resposta não diz nada a quem usa o app. */
+function erroGroq(status: number): Error {
+  if (status === 401 || status === 403) return new Error("A chave da Groq foi recusada. Confira em Ajustes, seção IA.");
+  if (status === 429) return new Error("Passou do limite da Groq por minuto. Tente de novo em instantes.");
+  if (status >= 500) return new Error("A Groq está fora do ar agora. Tente mais tarde.");
+  return new Error(`A Groq não respondeu (erro ${status}).`);
+}
+const FORA_DO_FORMATO = "A IA respondeu fora do formato. Tente de novo.";
+
 async function chamar(corpo: object): Promise<string> {
   const chave = lerChaveIa();
-  if (!chave) throw new Error("Configure a chave da Groq em Dados > Frases por IA.");
+  if (!chave) throw new Error("Configure a chave da Groq em Ajustes, seção IA.");
   if (emTauri) {
     const { invoke } = await import("@tauri-apps/api/core");
-    return invoke<string>("ia_groq", { chave, corpo: JSON.stringify(corpo) });
+    try { return await invoke<string>("ia_groq", { chave, corpo: JSON.stringify(corpo) }); } catch (e) {
+      const st = /\b(4\d\d|5\d\d)\b/.exec(String(e));
+      throw st ? erroGroq(Number(st[1])) : new Error("Sem conexão com a Groq. Confira a internet.");
+    }
   }
-  const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${chave}` }, body: JSON.stringify(corpo),
-  });
+  let r: Response;
+  try {
+    r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${chave}` }, body: JSON.stringify(corpo),
+    });
+  } catch {
+    // "Failed to fetch": sem rede (ou bloqueado no caminho)
+    throw new Error("Sem conexão com a Groq. Confira a internet.");
+  }
   const t = await r.text();
-  if (!r.ok) throw new Error(`A Groq recusou (${r.status}): ${t.slice(0, 200)}`);
+  if (!r.ok) throw erroGroq(r.status);
   return t;
+}
+/** JSON.parse que troca "Unexpected token…" por uma frase que se entende */
+function lerJson<T>(t: string): T {
+  try { return JSON.parse(t) as T; } catch { throw new Error(FORA_DO_FORMATO); }
 }
 
 /** Pede frases simples com a palavra e devolve só as que passam na validação. */
@@ -46,12 +68,14 @@ export async function frasesIa(alvo: string, k: Conhecimento, quantas = 8): Prom
       { role: "user", content: `Write ${quantas} different everyday sentences (A2 level, 5 to 12 words) that use the English word "${l}" in its most common meaning (any inflected form is fine). Use only very common words besides it. Avoid names of real people, brands and dates. Return {"frases":[{"en":"...","pt":"..."}]} with a natural Brazilian Portuguese translation (você, ônibus, celular).` },
     ],
   };
-  const resposta = JSON.parse(await chamar(corpo));
+  const resposta = lerJson<{ choices?: { message?: { content?: string } }[] }>(await chamar(corpo));
   const conteudo = resposta.choices?.[0]?.message?.content ?? "{}";
-  const lista: { en?: string; pt?: string }[] = JSON.parse(conteudo).frases ?? [];
+  const frases = lerJson<{ frases?: unknown }>(conteudo).frases ?? [];
+  if (!Array.isArray(frases)) throw new Error(FORA_DO_FORMATO);
+  const lista = frases as { en?: string; pt?: string }[];
   const out: Candidata[] = [];
   lista.forEach((f, i) => {
-    if (!f.en || !f.pt) return;
+    if (!f || typeof f.en !== "string" || typeof f.pt !== "string" || !f.en || !f.pt) return;
     const ws = palavras(f.en);
     const forma = tokens(f.en).find((t) => t.palavra && lema(t.t) === l)?.t;
     if (!forma || ws.length < 4 || ws.length > 16) return;
@@ -71,7 +95,7 @@ export async function respostaIa(sistema: string, usuario: string, emJson = fals
     messages: [{ role: "system", content: sistema }, { role: "user", content: usuario }],
   };
   if (emJson) corpo.response_format = { type: "json_object" };
-  const resposta = JSON.parse(await chamar(corpo));
+  const resposta = lerJson<{ choices?: { message?: { content?: string } }[] }>(await chamar(corpo));
   return String(resposta.choices?.[0]?.message?.content ?? "").trim();
 }
 

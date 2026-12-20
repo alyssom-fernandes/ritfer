@@ -75,7 +75,7 @@
       minha = await rec.parar(); rec = null;
       await somarTempo("fala", Date.now() - inicio);
       const chave = modo === "pergunta" ? `fala:${p?.id}` : modo === "recontar" ? `recontar:${texto?.id}` : "foto";
-      await guardarGravacao({ chave, tipo: "fala", blob: minha });
+      await guardarGravacao({ chave, tipo: "fala", blob: minha }).catch(() => {});
     } else { rec = await gravar(); inicio = Date.now(); }
   }
   async function concluir(ok: boolean) {

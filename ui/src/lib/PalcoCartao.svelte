@@ -2,12 +2,69 @@
   O palco do cartão: um iframe isolado (sem scripts do cartão) que cresce até a
   altura do conteúdo. `allow-same-origin` sem `allow-scripts` deixa o app medir a
   altura, e o cartão continua sem rodar nada (escopo 8 e 17.10).
+  Como o cartão não roda script, o app trata por ele os cliques que o Anki trata com script:
+  a dica ({{hint:}}) abre no lugar, um link https abre fora do app (no próprio quadro, ele
+  trocaria o cartão pela página) e um toque fora dos controles revela a resposta (`ontocar`).
 -->
 <script lang="ts">
-  import { documento, imagensAMedir, medirImagens } from "./cartao";
+  import { documento, ehVideo, imagensAMedir, medirImagens, sons } from "./cartao";
   import type { Cartao } from "./nucleo";
 
-  let { cartao, revelado }: { cartao: Cartao; revelado: boolean } = $props();
+  let { cartao, revelado, ontocar }: {
+    cartao: Cartao;
+    revelado: boolean;
+    /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
+    ontocar?: () => void;
+  } = $props();
+
+  const emTauri = "__TAURI_INTERNALS__" in window;
+  /** Link do cartão: só https (e http) sai, para o navegador do sistema; o resto não faz nada. */
+  function abrirFora(url: string) {
+    if (!/^https?:\/\//i.test(url)) return;
+    if (emTauri) {
+      void import("@tauri-apps/api/core").then(({ invoke }) => invoke("abrir_link", { url })).catch(() => {});
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  }
+  const INTERATIVO = "a, button, input, textarea, select, label, summary, details, audio, video, [contenteditable], [tabindex]";
+
+  function clique(ev: MouseEvent, doc: Document) {
+    const alvo = ev.target as Element | null;
+    const el = alvo?.nodeType === 1 ? alvo : (alvo as Node | null)?.parentElement ?? null;
+    // {{hint:Campo}}: o Anki gera <a class=hint href="#" onclick=...> e a <div id="hint…"> escondida
+    const dica = el?.closest<HTMLAnchorElement>("a.hint");
+    if (dica) {
+      ev.preventDefault();
+      const id = dica.getAttribute("onclick")?.match(/getElementById\(\s*['"]([^'"]+)['"]/)?.[1];
+      const texto = (id && doc.getElementById(id)) || dica.nextElementSibling;
+      // o elemento é do documento do quadro: `instanceof HTMLElement` (do app) daria falso
+      if (texto && "style" in texto) {
+        dica.style.display = "none";
+        (texto as HTMLElement).style.display = "block";
+      }
+      return;
+    }
+    const link = el?.closest<HTMLAnchorElement>("a[href]");
+    if (link) {
+      ev.preventDefault();
+      const href = link.getAttribute("href") ?? "";
+      if (href.startsWith("#")) {
+        if (href.length > 1) doc.getElementById(decodeURIComponentSeguro(href.slice(1)))?.scrollIntoView({ block: "start" });
+        return;
+      }
+      abrirFora(link.href);
+      return;
+    }
+    if (revelado || !ontocar || el?.closest(INTERATIVO)) return;
+    // quem arrasta para selecionar um trecho não quer revelar
+    const sel = doc.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    ontocar();
+  }
+  function decodeURIComponentSeguro(s: string): string {
+    try { return decodeURIComponent(s); } catch { return s; }
+  }
 
   const escuro = matchMedia("(prefers-color-scheme: dark)");
   const animar = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,6 +112,28 @@
   }
   function carregou() {
     medir();
+    const docAtual = quadro.contentDocument;
+    if (docAtual) {
+      docAtual.addEventListener("click", (ev) => clique(ev, docAtual));
+      // um clique no cartão leva o foco para dentro do quadro; as teclas do estudo (Espaço, 1 a 4)
+      // continuam valendo: o app recebe uma cópia de cada tecla apertada ali
+      docAtual.addEventListener("keydown", (ev) => {
+        if ((ev.target as Element | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
+        const copia = new KeyboardEvent("keydown", {
+          key: ev.key, code: ev.code, ctrlKey: ev.ctrlKey, shiftKey: ev.shiftKey, altKey: ev.altKey,
+          metaKey: ev.metaKey, repeat: ev.repeat, isComposing: ev.isComposing, cancelable: true,
+        });
+        window.dispatchEvent(copia);
+        if (copia.defaultPrevented) ev.preventDefault();
+      });
+      if (!revelado && ontocar) docAtual.documentElement.classList.add("revelar-toque");
+      // [sound:video.mp4] virou <video> no cartão: toca sozinho, como o Anki (no verso, só os
+      // que não vieram da pergunta)
+      const daFrente = revelado ? new Set(sons(cartao.frente).filter(ehVideo)) : new Set<string>();
+      const video = [...docAtual.querySelectorAll<HTMLVideoElement>("video.ritfer-video")]
+        .find((v) => !daFrente.has(v.dataset.nome ?? ""));
+      video?.play().catch(() => {});
+    }
     observador?.disconnect();
     const corpo = quadro.contentDocument?.body;
     if (corpo) {
