@@ -77,10 +77,6 @@
   // botões à mostra (Dados > Preferências): os quatro, ou um "não lembrei" e um "lembrei";
   // as teclas 1 a 4 continuam valendo todas
   let botoes = $state(prefLocal());
-  // só no endereço de teste: os modelos dos botões, para o autor escolher no iPhone
-  const emTeste = !!import.meta.env.VITE_TESTE;
-  let modelo = $state((() => { try { return (emTeste && localStorage.getItem("ritfer:modelo-notas")) || "A"; } catch { return "A"; } })());
-  function trocarModelo(m: string) { modelo = m; try { localStorage.setItem("ritfer:modelo-notas", m); } catch { /* vale só agora */ } }
   const notasVisiveis = $derived(visiveis(botoes));
 
   // leitor de tela: a data em que o cartão volta, por extenso ("quinta-feira, 19 de dezembro")
@@ -803,12 +799,7 @@
                 <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Criar uma dica para este cartão</button>
               {/if}
             {/if}
-            {#if emTeste}
-              <div class="modelos" role="group" aria-label="Modelo dos botões">
-                <span>Modelo</span>{#each ["A", "B", "C", "D"] as m (m)}<button aria-pressed={modelo === m} onclick={() => trocarModelo(m)}>{m}</button>{/each}
-              </div>
-            {/if}
-            <div class="notas" data-modelo={modelo} class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
+            <div class="notas" class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
               {#each notasVisiveis as n (n)}
                 {@const i = n - 1}
                 {@const nome = NOMES[i]}
@@ -816,7 +807,7 @@
                   class="nota"
                   class:pressionado={pressionado === i + 1}
                   data-nota={i + 1}
-                  style:--cor="var(--nota-{i + 1})"
+                  style:--cor="var(--nota-{notasVisiveis.length === 2 ? (i > 1 ? 3 : 1) : i + 1})"
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
                   title="{SIGNIFICA[i]}. Volta em {cartao.rotulos[i] ?? ''}."
@@ -922,37 +913,24 @@
   .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
 
   .mostrar, .primario { width: 100%; min-height: 68px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; transition: transform 90ms; }
-  .mostrar:active, .primario:active, .nota:active, .nota.pressionado { transform: scale(0.98); }
+  .mostrar:active, .primario:active { transform: scale(0.98); }
   .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
 
   .controles.dificil { min-height: 190px; }
   .controles.clinico { min-height: 212px; }
-  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  /* uma barra só; a cor da nota no fundo, bem baixa, separa as partes. Com dois botões, vermelho
+     é "Não lembrei" e verde é "Lembrei", qualquer que seja a nota escolhida em Ajustes */
+  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-radius: 15px; overflow: hidden; }
   .notas.duas { grid-template-columns: 1fr 1fr; }
-  .nota { position: relative; min-width: 0; height: 68px; padding: 0 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; border-radius: 15px; background: none; color: var(--tinta); cursor: pointer; transition: transform 90ms; }
+  .nota { position: relative; min-width: 0; height: 68px; padding: 0 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; background: color-mix(in srgb, var(--cor) 15%, var(--papel)); color: var(--tinta); cursor: pointer; transition: background-color 120ms; }
+  .nota:active, .nota.pressionado { background: color-mix(in srgb, var(--cor) 32%, var(--papel)); }
   .nota:disabled { cursor: progress; }
-  .nome { font-size: 16px; font-weight: 720; line-height: 1.1; white-space: nowrap; }
-  .intervalo { font-size: 13.5px; font-weight: 560; line-height: 1.1; white-space: nowrap; color: var(--grafite); }
+  /* o contorno do foco cabe dentro: a barra corta o que passa dela */
+  .nota:focus-visible { outline-offset: -4px; border-radius: 15px; }
+  .nome { font-size: 16px; font-weight: 720; line-height: 1.1; white-space: nowrap; color: color-mix(in srgb, var(--cor) 74%, var(--tinta)); }
+  .duas .nome { font-size: 17px; }
+  .intervalo { font-size: 13.5px; font-weight: 560; line-height: 1.1; white-space: nowrap; }
   .nota kbd { display: none; }
-  /* A: superfície lisa, nome e prazo */
-  [data-modelo="A"] .nota { background: var(--superficie); }
-  [data-modelo="A"] .nota.pressionado { background: var(--superficie-2); }
-  /* B: a cor da nota no fundo, bem baixa, e no nome */
-  [data-modelo="B"] .nota { background: color-mix(in srgb, var(--cor) 15%, var(--papel)); }
-  [data-modelo="B"] .nome { color: var(--cor); }
-  [data-modelo="B"] .intervalo { color: var(--tinta); }
-  /* C: uma barra só, em quatro partes */
-  .notas[data-modelo="C"] { gap: 0; border-radius: 15px; background: var(--superficie); overflow: hidden; }
-  [data-modelo="C"] .nota { border-radius: 0; }
-  [data-modelo="C"] .nota + .nota::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--linha-forte); }
-  [data-modelo="C"] .nota.pressionado { background: var(--superficie-2); }
-  /* D: o Bom é o botão; os outros, texto */
-  .notas[data-modelo="D"]:not(.duas) { grid-template-columns: 1fr 0.95fr 1.5fr 0.85fr; gap: 4px; }
-  [data-modelo="D"] .nota[data-nota="3"] { background: var(--marca); color: var(--marca-tinta); }
-  [data-modelo="D"] .nota[data-nota="3"] .intervalo { color: inherit; }
-  .modelos { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; color: var(--grafite); }
-  .modelos button { width: 44px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--tinta); font-weight: 700; cursor: pointer; }
-  .modelos button[aria-pressed="true"] { background: var(--superficie-2); }
 
   .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; padding: var(--e4) var(--e5); }
   .atalhos-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--e3); }
@@ -989,12 +967,11 @@
   /* no computador, o número da tecla no canto, sem moldura */
   @media (min-width: 45em) and (hover: hover) {
     .nota kbd { position: absolute; top: 8px; right: 10px; display: block; min-width: 0; padding: 0; border: 0; line-height: 1; font-size: 13px; color: inherit; opacity: 0.85; }
-    .nota:hover { filter: brightness(1.12); }
+    .nota:hover:not(:active) { background: color-mix(in srgb, var(--cor) 23%, var(--papel)); }
   }
   @media (pointer: coarse), (max-width: 45em) { .mostrar kbd, .primario kbd, .acoes kbd { display: none; } }
   /* tela muito estreita (ou letra do sistema ampliada): as notas em duas linhas */
   @media (max-width: 21.9em) {
-    .notas { gap: 5px; }
     .nome { font-size: 15px; }
   }
   /* celular deitado, zoom de 200%: a página rola em vez de espremer o cartão */
@@ -1011,7 +988,6 @@
     .estudo > :global(.trilho) { margin-top: auto; }
     .cena { flex: none; height: min(500px, calc(100dvh - 290px)); }
     .controles { min-height: 140px; align-content: start; }
-    .notas { gap: 12px; }
     .nota { height: 76px; }
     .nome { font-size: 17px; }
     .fim { width: 100%; max-width: 640px; margin: 0 auto; }
