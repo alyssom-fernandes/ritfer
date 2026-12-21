@@ -50,10 +50,11 @@ export function normalizar(t: string): string[] {
   return s.replace(/[^a-z0-9' -]/g, " ").replace(/-/g, " ").split(/\s+/).map((w) => (AMBIGUAS[w] ? w : w.replace(/^'+|'+$/g, ""))).filter(Boolean);
 }
 
+/** `mostra` é a palavra esperada como está na frase original (I, Maria) e `fim`, a pontuação depois dela: só para a tela */
 export type Op =
-  | { tipo: "ok"; esperado: string; digitado: string }
-  | { tipo: "troca"; esperado: string; digitado: string; causa: "grafia" | "escuta" }
-  | { tipo: "falta"; esperado: string }
+  | { tipo: "ok"; esperado: string; digitado: string; mostra?: string; fim?: string }
+  | { tipo: "troca"; esperado: string; digitado: string; causa: "grafia" | "escuta"; mostra?: string; fim?: string }
+  | { tipo: "falta"; esperado: string; mostra?: string; fim?: string }
   | { tipo: "sobra"; digitado: string };
 
 export interface Resultado { certo: boolean; ops: Op[]; acertos: number; total: number; escuta: number; grafia: number }
@@ -71,6 +72,20 @@ function distancia(a: string, b: string): number {
 const HOMOFONOS = ["their there they're", "your you're", "its it's", "to too two", "hear here", "know no", "write right", "by buy bye", "for four", "one won", "weak week", "meet meat", "see sea", "whose who's", "wear where", "weather whether", "knew new", "peace piece", "sun son", "red read", "then than", "buy by"].map((g) => g.split(" "));
 const homofonas = (a: string, b: string) => HOMOFONOS.some((g) => g.includes(a) && g.includes(b));
 const semAcento = (ipa: string) => ipa.replace(/[/\[\]ˈˌ.ː]/g, "");
+
+/** Põe em cada palavra esperada a caixa da frase original; a contração aberta (I'm = i am) não tem par e fica como está. */
+function comCaixa(ops: Op[], original: string) {
+  const brutas = original.replace(/[’‘`´]/g, "'").split(/[\s-]+/).filter((w) => /[A-Za-z0-9]/.test(w));
+  const ws = brutas.map((w) => w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ""));
+  let p = 0, primeira = true;
+  for (const op of ops) {
+    if (op.tipo === "sobra") continue;
+    const k = ws.findIndex((w, j) => j >= p && j < p + 4 && w.toLowerCase() === op.esperado);
+    if (k >= 0) { op.mostra = ws[k]; op.fim = /[.,!?;:]+$/.exec(brutas[k])?.[0]; p = k + 1; }
+    else op.mostra = op.esperado === "i" || (primeira && /^[A-Z]/.test(ws[0] ?? "")) ? op.esperado[0].toUpperCase() + op.esperado.slice(1) : op.esperado;
+    primeira = false;
+  }
+}
 
 /** Alinha as palavras (distância de edição) e classifica cada troca. */
 export async function comparar(esperado: string, digitado: string): Promise<Resultado> {
@@ -103,6 +118,7 @@ export async function comparar(esperado: string, digitado: string): Promise<Resu
     const digitacao = !dic[op.digitado] && distancia(op.esperado, op.digitado) <= Math.max(1, Math.floor(op.esperado.length / 4));
     op.causa = homofona || digitacao ? "grafia" : "escuta";
   }
+  comCaixa(ops, esperado);
   const acertos = ops.filter((o) => o.tipo === "ok").length;
   return {
     certo: ops.every((o) => o.tipo === "ok"),

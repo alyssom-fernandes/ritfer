@@ -338,8 +338,8 @@
       <div class="convite" role="status">
         <strong>Quais palavras você já conhece?</strong>
         <p>Um teste de 2 minutos põe os textos na ordem certa para você.</p>
-        <button class="v-grande" onclick={() => (vista = { nome: "semente" })}>Fazer o teste</button>
-        <button class="v-quieto" onclick={dispensarAviso}>Agora não</button>
+        <div class="acoes"><button class="v-grande" onclick={() => (vista = { nome: "semente" })}>Fazer o teste</button>
+          <button class="v-quieto" onclick={dispensarAviso}>Agora não</button></div>
       </div>
     {:else if sugerido}
       <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><q lang="en">{comeco(sugerido.texto_en)}</q><span>{Math.round(coberturaDe(sugerido) ?? 0)}% conhecido, {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>
@@ -546,9 +546,13 @@
 </div>
 
 <style>
-  .convite { position: relative; overflow: hidden; margin: 0 0 28px; padding: 24px 52px 16px 24px; border-radius: 22px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); --marca: var(--ir); --marca-tinta: var(--ir-texto); --tinta: var(--frente-texto); }
+  .convite { position: relative; overflow: hidden; margin: 0 0 28px; padding: 22px 52px 22px 24px; border-radius: 22px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); --marca: var(--ir); --marca-tinta: var(--ir-texto); --tinta: var(--frente-texto); }
   .convite::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
-  @media (min-width: 45em) { .convite { padding: 30px 80px 26px 32px; } .convite .v-quieto { width: auto; padding: 0 6px; display: inline-flex; } .convite .v-grande { display: inline-flex; width: 260px; margin-right: 18px; } }
+  .convite .acoes { display: flex; align-items: center; gap: 8px 18px; }
+  .convite .acoes > * { width: auto; min-height: 46px; padding: 0 4px; font-size: 16px; white-space: nowrap; }
+  .convite .acoes .v-grande { padding: 0 20px; border-radius: 13px; font-weight: 720; }
+  @media (max-width: 21.9em) { .convite { padding-inline: 20px 40px; } .convite .acoes { flex-wrap: wrap; } }
+  @media (min-width: 45em) { .convite { padding: 28px 80px 28px 32px; } }
   .convite strong { display: block; font-size: 29px; line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
   .convite p { margin: 10px 0 18px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .ler .v-busca { min-height: 48px; }

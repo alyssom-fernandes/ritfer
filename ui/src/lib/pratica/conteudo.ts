@@ -30,6 +30,9 @@ export const audio = {
 };
 
 export interface ItemContraste { f: string; o: string[]; c: number; e: string }
+/** "I ___ to travel next year. (pretendo)": entre parênteses vem a pista em português, que não é parte da frase */
+export const pista = (f: string) => /\(([^)]+)\)\s*$/.exec(f)?.[1] ?? "";
+export const semPista = (f: string) => f.replace(/\s*\([^)]+\)\s*$/, "");
 export interface Padrao { id: string; titulo: string; regra: string; contraste: string[]; itens: ItemContraste[] }
 export const contrastes = () => json<{ padroes: Padrao[] }>("contrastes.json").then((d) => d.padroes);
 

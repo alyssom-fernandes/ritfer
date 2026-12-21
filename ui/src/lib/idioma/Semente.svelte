@@ -72,8 +72,11 @@
     </div>
     <div class="pe"><button class="v-grande" onclick={calcular} disabled={!itens.length}>{sei.size ? `Pronto, conheço ${sei.size}` : "Não conheço nenhuma"}</button></div>
   {:else}
-    <h1 tabindex="-1" class:n={!!resultado}>{resultado ? resultado.toLocaleString("pt-BR") : "Você está começando"}</h1>
-    <p class="diz">{resultado ? "Você deve conhecer boa parte das palavras mais comuns do inglês até aqui." : "O app vai contar só o que estiver nos seus cartões."}</p>
+    <!-- a resposta do teste é um verso, como em todo o app -->
+    <section class="verso">
+      <h1 tabindex="-1" class:n={!!resultado}>{resultado ? resultado.toLocaleString("pt-BR") : "Você está começando"}</h1>
+      <p class="diz">{resultado ? "Você deve conhecer boa parte das palavras mais comuns do inglês até aqui." : "O app vai contar só o que estiver nos seus cartões."}</p>
+    </section>
     <p class="v-apoio">É uma estimativa, usada para ordenar frases e textos. Nada conta como aprendido por causa dela, e o “Já sei” ajusta palavra por palavra.</p>
     <div class="acoes">
       <button class="v-grande" onclick={guardar}>Usar este resultado</button>
@@ -85,7 +88,10 @@
 <style>
   .v-fichas button { min-height: 48px; font-size: 17px; }
   .pe { position: sticky; bottom: 0; margin: 0 -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
+  .verso { position: relative; overflow: hidden; min-height: min(340px, 44dvh); margin: 6px 0 18px; padding: 28px 28px 28px 50px; display: flex; flex-direction: column; justify-content: center; border-radius: 22px; background: var(--verso); color: var(--verso-texto); box-shadow: var(--sombra-cartao); }
+  .verso::after { content: ""; position: absolute; inset: 0; background: var(--lombada); clip-path: polygon(0 0, 8px 0, 17px 100%, 0 100%); }
+  .verso h1 { margin: 0 0 12px; font-size: 33px; line-height: 1.06; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
   .semente .n { margin-bottom: 8px; font-size: clamp(64px, 20vw, 96px); line-height: 0.95; letter-spacing: -0.04em; }
-  .diz { margin: 0 0 14px; font-size: 20px; line-height: 1.35; font-weight: 640; text-wrap: balance; }
-  .acoes { display: grid; gap: 4px; margin-top: 30px; }
+  .diz { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 640; text-wrap: balance; }
+  .acoes { display: grid; gap: 4px; margin-top: 22px; }
 </style>

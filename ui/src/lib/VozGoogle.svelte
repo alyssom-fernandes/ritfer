@@ -155,7 +155,7 @@
 </script>
 
 <section class="bloco" aria-labelledby="t-google">
-  <h2 id="t-google">Voz do Google</h2>
+  <h2 id="t-google" class="repete">Voz do Google</h2>
   <p class="linha-estado">
     Gera o áudio dos cartões com as vozes neurais do Google Cloud e o guarda no próprio cartão, como o AwesomeTTS: toca
     offline, no Ritfer e no Anki. Precisa de uma chave da API do Google Cloud (Text-to-Speech) sua.

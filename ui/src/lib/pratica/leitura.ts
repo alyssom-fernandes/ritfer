@@ -54,7 +54,7 @@ export function perguntasDoTexto(frases: string[], outros: string[][], quantas =
     if (dist.length < 2) continue;
     const original = ws[k];
     const pre = original.slice(0, original.indexOf(w)), pos = original.slice(original.indexOf(w) + w.length);
-    ps.push({ tipo: "lacuna", frase: f, antes: [...ws.slice(0, k), pre].join(" ").trimEnd(), depois: [pos, ...ws.slice(k + 1)].join(" ").trimStart(), certa: w, opcoes: embaralhar([w, ...dist]) });
+    ps.push({ tipo: "lacuna", frase: f, antes: [...ws.slice(0, k), pre].join(" "), depois: [pos, ...ws.slice(k + 1)].join(" ").trimEnd(), certa: w, opcoes: embaralhar([w, ...dist]) });
   }
   // três frases seguidas, fora de ordem
   if (frases.length >= 4) {

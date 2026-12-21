@@ -20,6 +20,7 @@
 <script lang="ts">
   import { tick, type Snippet } from "svelte";
   import Icone from "../Icone.svelte";
+  import Sinal from "./Sinal.svelte";
   import { somRetorno } from "../sons";
   import { anunciar } from "../anuncio.svelte";
 
@@ -60,7 +61,7 @@
     <div class="folha" aria-hidden={!retorno && !outro}>
       <div class="lado verso">
         {#if retorno}
-          <p class="titulo {retorno.estado}"><Icone nome={retorno.estado === "certo" ? "certo" : retorno.estado === "quase" ? "quase" : "info"} tamanho={24} /><span>{retorno.titulo}</span></p>
+          <p class="titulo {retorno.estado}">{#if retorno.estado === "info"}<Icone nome="info" tamanho={24} />{:else}<Sinal certo={retorno.estado === "certo"} />{/if}<span>{retorno.titulo}</span></p>
         {/if}
         {#if (retorno || outro) && verso}{@render verso()}{/if}
       </div>

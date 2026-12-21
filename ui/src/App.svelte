@@ -485,6 +485,10 @@
       {/each}
     </nav>
   {/if}
+  <!-- dentro do .app: as peças dela são as mesmas dos Ajustes (ajustes.css) -->
+  {#if objetivoAberto && comNavegacao}
+    <PrimeiraAbertura onfechar={() => { objetivoAberto = false; versao++; }} />
+  {/if}
 </div>
 
 <p class="so-leitor vivo" aria-live="polite" aria-atomic="true">{anuncio.texto}</p>
@@ -502,9 +506,6 @@
 {/if}
 {#if novoAberto}
   <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou && (tela.nome === "inicio" || tela.nome === "baralhos")) { versao++; } }} />
-{/if}
-{#if objetivoAberto && comNavegacao}
-  <PrimeiraAbertura onfechar={() => { objetivoAberto = false; versao++; }} />
 {/if}
 
 <style>

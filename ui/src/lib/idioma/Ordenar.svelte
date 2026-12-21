@@ -66,8 +66,8 @@
     <select bind:value={baralho} onchange={carregar}>{#each baralhos as b (b)}<option value={b}>{b}</option>{/each}</select></label>
   <p class="v-rotulo">Primeiro</p>
   <div class="v-seg" role="radiogroup" aria-label="Ordem">
-    <button role="radio" aria-checked={modo === "i1"} onclick={() => (modo = "i1")}>As frases mais fáceis</button>
-    <button role="radio" aria-checked={modo === "freq"} onclick={() => (modo = "freq")}>As palavras mais comuns</button>
+    <button role="radio" aria-checked={modo === "i1"} onclick={() => (modo = "i1")}>Frases fáceis</button>
+    <button role="radio" aria-checked={modo === "freq"} onclick={() => (modo = "freq")}>Palavras comuns</button>
   </div>
   {#if carregando}
     <p class="v-apoio" aria-busy="true">Lendo os cartões novos…</p>

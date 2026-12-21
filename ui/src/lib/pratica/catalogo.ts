@@ -10,42 +10,42 @@ import { GRUPOS_DO_FOCO, lerObjetivo } from "../objetivo";
  *  material: pede um arquivo da pessoa (vídeo, legenda, texto), e por isso nunca é recomendado */
 export interface Cartao { ex: string; titulo: string; texto: string; tipos: TipoPratica[]; arg?: string; ia?: boolean; min: number; som?: boolean; mic?: boolean; material?: boolean }
 export const GRUPOS: { titulo: string; dica: string; itens: Cartao[] }[] = [
-  { titulo: "Ouvir", dica: "Entender a fala ligada do inglês: escrever o que ouviu, separar as palavras e distinguir sons parecidos, com várias vozes.", itens: [
-    { ex: "ditado", titulo: "Ditado", texto: "Ouça e escreva. Mostra o que foi erro de escuta e o que foi de grafia.", tipos: ["ditado"], min: 5, som: true },
-    { ex: "ordem", titulo: "Tocar o que ouviu", texto: "Monte a frase na ordem em que ouviu. O degrau antes do ditado.", tipos: ["ordem-ouvida"], min: 4, som: true },
-    { ex: "fracas", titulo: "Palavras fracas", texto: "A frase escrita, faltando só as palavrinhas que a fala engole (a, to, have). Ouça e preencha.", tipos: ["ditado"], min: 4, som: true },
-    { ex: "conectada", titulo: "Fala conectada", texto: "gonna, wanna, would've: a fala rápida de verdade.", tipos: ["conectada"], min: 5, som: true },
-    { ex: "pares", titulo: "Sons parecidos", texto: "ship × sheep, think × sink, com seis vozes diferentes.", tipos: ["pares"], min: 4, som: true },
-    { ex: "reconstruir", titulo: "Reconstruir", texto: "Ouça um trecho duas vezes, anote e reescreva. Mostra o que a fala rápida engoliu.", tipos: ["reconstruir"], min: 6, som: true },
-    { ex: "radio", titulo: "Rádio", texto: "Histórias ouvidas uma atrás da outra, com perguntas no fim.", tipos: ["radio"], min: 10, som: true },
+  { titulo: "Ouvir", dica: "Entender a fala rápida", itens: [
+    { ex: "ditado", titulo: "Ditado", texto: "Ouça a frase e escreva", tipos: ["ditado"], min: 5, som: true },
+    { ex: "ordem", titulo: "Tocar o que ouviu", texto: "Monte a frase que você ouviu", tipos: ["ordem-ouvida"], min: 4, som: true },
+    { ex: "fracas", titulo: "Palavras fracas", texto: "As palavrinhas que a fala engole", tipos: ["ditado"], min: 4, som: true },
+    { ex: "conectada", titulo: "Fala conectada", texto: "gonna, wanna, would've", tipos: ["conectada"], min: 5, som: true },
+    { ex: "pares", titulo: "Sons parecidos", texto: "ship × sheep, think × sink", tipos: ["pares"], min: 4, som: true },
+    { ex: "reconstruir", titulo: "Reconstruir", texto: "Ouça, anote e reescreva o trecho", tipos: ["reconstruir"], min: 6, som: true },
+    { ex: "radio", titulo: "Rádio", texto: "Uma história atrás da outra", tipos: ["radio"], min: 10, som: true },
   ] },
-  { titulo: "Gramática e escrita", dica: "Os pontos em que o português puxa para o erro, com a regra depois da tentativa, e a escrita livre revisada.", itens: [
-    { ex: "contrastes", titulo: "Contrastes para brasileiros", texto: "since × for, did × have done, depend on. Com o porquê de cada erro.", tipos: ["contraste"], min: 5 },
-    { ex: "sistema", titulo: "Transformar e corrigir", texto: "Passe para o negativo, ache o erro, escolha a frase mais natural.", tipos: ["sistema"], min: 5 },
-    { ex: "escada", titulo: "Escada de produção", texto: "Do português ao inglês em três degraus: escolher, montar, digitar.", tipos: ["escada"], min: 5 },
-    { ex: "reversa", titulo: "Do português de volta", texto: "A frase em português; escreva em inglês e compare com a original.", tipos: ["escada"], min: 5 },
-    { ex: "escrita", titulo: "Escrever", texto: "Escreva livremente; as marcas mostram os erros típicos de brasileiros.", tipos: ["escrita"], min: 10 },
+  { titulo: "Gramática e escrita", dica: "Onde o português puxa para o erro", itens: [
+    { ex: "contrastes", titulo: "Contrastes para brasileiros", texto: "since × for, did × have done", tipos: ["contraste"], min: 5 },
+    { ex: "sistema", titulo: "Transformar e corrigir", texto: "Ache o erro, escolha a mais natural", tipos: ["sistema"], min: 5 },
+    { ex: "escada", titulo: "Escada de produção", texto: "Escolher, montar, digitar", tipos: ["escada"], min: 5 },
+    { ex: "reversa", titulo: "Do português de volta", texto: "Escreva em inglês e compare", tipos: ["escada"], min: 5 },
+    { ex: "escrita", titulo: "Escrever", texto: "Texto livre, com os erros marcados", tipos: ["escrita"], min: 10 },
   ] },
-  { titulo: "Falar", dica: "Falar em voz alta, gravar e comparar. Sem nota automática da pronúncia: você ouve a sua voz ao lado do modelo.", itens: [
-    { ex: "dialogos", titulo: "Diálogos", texto: "Ouça, monte a conversa na ordem e depois faça um dos papéis.", tipos: ["dialogo"], min: 8, som: true, mic: true },
-    { ex: "roleplay", titulo: "Situações", texto: "Café, hotel, atraso, entrevista: você escolhe o que dizer.", tipos: ["roleplay"], min: 8, mic: true },
-    { ex: "432", titulo: "4/3/2", texto: "O mesmo tema três vezes, com cada vez menos tempo. Treino de fluência.", tipos: ["fala"], min: 5, mic: true },
-    { ex: "fala", titulo: "Falar sem modelo", texto: "Responda a uma pergunta, descreva uma foto sua, reconte uma história.", tipos: ["fala"], min: 5, mic: true },
-    { ex: "acento", titulo: "Acento dos cognatos", texto: "COMfortable, deVELop: palavras parecidas com o português que levam o acento em outra sílaba.", tipos: ["acento"], min: 4, som: true },
+  { titulo: "Falar", dica: "Em voz alta, com o modelo ao lado", itens: [
+    { ex: "dialogos", titulo: "Diálogos", texto: "Ouça, monte e faça um dos papéis", tipos: ["dialogo"], min: 8, som: true, mic: true },
+    { ex: "roleplay", titulo: "Situações", texto: "Café, hotel, atraso, entrevista", tipos: ["roleplay"], min: 8, mic: true },
+    { ex: "432", titulo: "4/3/2", texto: "O mesmo tema, cada vez mais rápido", tipos: ["fala"], min: 5, mic: true },
+    { ex: "fala", titulo: "Falar sem modelo", texto: "Responda, descreva, reconte", tipos: ["fala"], min: 5, mic: true },
+    { ex: "acento", titulo: "Acento dos cognatos", texto: "COMfortable, deVELop", tipos: ["acento"], min: 4, som: true },
   ] },
-  { titulo: "Ler", dica: "Textos com áudio frase a frase e perguntas geradas do próprio texto.", itens: [
-    { ex: "destaques", titulo: "Destaques que voltam", texto: "As frases que você destacou no leitor voltam espaçadas, com uma palavra escondida.", tipos: [], min: 3 },
-    { ex: "historias", titulo: "Histórias com perguntas", texto: "Leia (ou ouça) e responda: lacunas, ordem das frases, o que está no texto.", tipos: ["historia"], min: 8 },
-    { ex: "licao", titulo: "Lição do seu material", texto: "Cole um texto ou abra .txt, .srt ou EPUB: palavras novas e perguntas.", tipos: ["tema"], min: 15, material: true },
-    { ex: "legendas", titulo: "Vídeo com legenda", texto: "Abra um vídeo seu e a legenda: frase a frase, repetir e guardar palavras.", tipos: ["legenda"], min: 15, som: true, material: true },
+  { titulo: "Ler", dica: "Textos com áudio e perguntas", itens: [
+    { ex: "destaques", titulo: "Destaques que voltam", texto: "As que você destacou no leitor", tipos: [], min: 3 },
+    { ex: "historias", titulo: "Histórias com perguntas", texto: "Leia ou ouça, e responda", tipos: ["historia"], min: 8 },
+    { ex: "licao", titulo: "Lição do seu material", texto: "Cole um texto ou abra um arquivo", tipos: ["tema"], min: 15, material: true },
+    { ex: "legendas", titulo: "Vídeo com legenda", texto: "Um vídeo seu, frase a frase", tipos: ["legenda"], min: 15, som: true, material: true },
   ] },
-  { titulo: "Seu progresso", dica: "Ferramentas para decidir o que praticar.", itens: [
-    { ex: "candidatos", titulo: "Palavras guardadas", texto: "As palavras que você guardou lendo ou ouvindo, com a frase de onde vieram.", tipos: [], min: 3 },
-    { ex: "tema-rev", titulo: "Revisão por tema", texto: "Os seus cartões de uma situação (casa, trabalho, viagem), sem contar como revisão.", tipos: [], min: 5 },
-    { ex: "pronuncia", titulo: "Perfil de pronúncia", texto: "Os oito pontos em que o português mais puxa a pronúncia, com o seu acerto em cada um e o caminho perceber → produzir.", tipos: [], min: 3 },
-    { ex: "erros", titulo: "Banco de erros", texto: "Os erros que se repetem, com exemplos. Reparar traz frases novas do mesmo ponto.", tipos: [], min: 5 },
-    { ex: "nivelamento", titulo: "Nivelamento", texto: "Um teste curto por habilidade: ouvir, ler, gramática.", tipos: ["nivel"], min: 10 },
-    { ex: "ia", titulo: "Conversar com a IA", texto: "Diálogo livre, perguntas sobre uma frase, reescrever um texto seu.", tipos: [], min: 10, ia: true },
+  { titulo: "Seu progresso", dica: "O que praticar agora", itens: [
+    { ex: "candidatos", titulo: "Palavras guardadas", texto: "As que você guardou lendo ou ouvindo", tipos: [], min: 3 },
+    { ex: "tema-rev", titulo: "Revisão por tema", texto: "Os seus cartões de uma situação", tipos: [], min: 5 },
+    { ex: "pronuncia", titulo: "Perfil de pronúncia", texto: "Onde o português puxa a sua fala", tipos: [], min: 3 },
+    { ex: "erros", titulo: "Banco de erros", texto: "Os que mais se repetem", tipos: [], min: 5 },
+    { ex: "nivelamento", titulo: "Nivelamento", texto: "Ouvir e gramática", tipos: ["nivel"], min: 10 },
+    { ex: "ia", titulo: "Conversar com a IA", texto: "Conversa livre e perguntas", tipos: [], min: 10, ia: true },
   ] },
 ];
 

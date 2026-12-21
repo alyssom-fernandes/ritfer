@@ -21,7 +21,7 @@
 </script>
 
 <section class="bloco" aria-labelledby="t-ia">
-  <h2 id="t-ia">IA (opcional)</h2>
+  <h2 id="t-ia" class="repete">IA (opcional)</h2>
   <p class="linha-estado">
     Com uma chave, a fábrica de cartões pede frases simples quando o acervo não tem a palavra, e a prática de inglês ganha
     as ferramentas de IA: explicar um erro ou uma frase, corrigir um texto seu, conversar e montar diálogos. O Ritfer usa a

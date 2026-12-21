@@ -49,6 +49,8 @@
   let erro = $state("");
   let decisao = $state<ResultadoSync | null>(null);
   let confirmar = $state<string | null>(null);
+  /** o backup com as ações à vista */
+  let backupAberto = $state<string | null>(null);
   let todosBackups = $state(false);
   let form = $state({ endpoint: "", usuario: "", senha: "" });
   // botões da nota: vai para a configuração da coleção e sincroniza
@@ -475,12 +477,15 @@
           </p>
         </div>
       {/if}
+      <!-- com a decisão aberta, ela é o assunto da tela -->
+      {#if !decisao}
       <div class="acoes">
         <button class="primario" onclick={sincronizar} disabled={!!ocupado || !online}>
           {ocupado === "sincronizar" ? "Sincronizando…" : erroSync ? "Tentar de novo" : "Sincronizar agora"}
         </button>
         <button onclick={sair} disabled={!!ocupado}>Esquecer este servidor</button>
       </div>
+      {/if}
     {:else}
       <p class="linha-estado">Entre com a sua conta do <strong>AnkiWeb</strong> (a mesma do Anki e do AnkiDroid) para estudar
         também em outros aparelhos.</p>
@@ -560,8 +565,8 @@
   </section>
   {/if}
   <section class="bloco" aria-labelledby="t-backups">
-    <h2 id="t-backups" class="com-dica">Seus dados e backups <Dica rotulo="Sobre os backups" texto={dicaBackups} /></h2>
-    <p class="linha-estado">Cópias completas guardadas neste aparelho; não sobem para o AnkiWeb.</p>
+    <h2 id="t-backups" class="com-dica">Backups neste aparelho <Dica rotulo="Sobre os backups" texto={dicaBackups} /></h2>
+    <p class="linha-estado">Cópias completas da coleção. Não sobem para o AnkiWeb.</p>
     {#if erroBackup}
       <div class="quadro ruim" role="alert">
         <strong>O backup não foi criado.</strong>
@@ -579,11 +584,13 @@
       {#if infoBackups?.total_bytes != null}<p class="nota">{backups.length} {backups.length === 1 ? "backup ocupa" : "backups ocupam"} {mb(infoBackups.total_bytes)} neste aparelho.</p>{/if}
       <ul class="lista">
         {#each todosBackups ? backups : backups.slice(0, 5) as b (b.nome)}
-          <li>
-            <span class="quando">{quando.format(new Date(b.quando_ms))}</span>
-            <span class="tipo">{mb(b.bytes)}</span>
-            <span class="detalhe nome" title={b.nome}>{motivoDoBackup(b.nome)}</span>
-            {#if baixando?.nome === b.nome}
+          <li class="backup">
+            <button class="abre-backup" title={b.nome} aria-expanded={backupAberto === b.nome} onclick={() => { backupAberto = backupAberto === b.nome ? null : b.nome; confirmar = apagando = null; }}>
+              <span class="quando">{quando.format(new Date(b.quando_ms))}<em>{motivoDoBackup(b.nome)}</em></span>
+              <span class="tipo">{mb(b.bytes)}</span><Icone nome="seta" tamanho={18} /></button>
+            {#if backupAberto !== b.nome}
+              <!-- fechada -->
+            {:else if baixando?.nome === b.nome}
               <span class="confirmar">
                 <button class="primario" onclick={salvarBackup}>Salvar o arquivo</button>
                 <button class="discreto" onclick={largarBaixar}>Cancelar</button>
@@ -659,7 +666,7 @@
 
   {#if secao === "privacidade"}
   <section class="bloco" aria-labelledby="t-privacidade">
-    <h2 id="t-privacidade">Privacidade: o que sai deste aparelho</h2>
+    <h2 id="t-privacidade" class="repete">O que sai deste aparelho</h2>
     <p class="nota">O Ritfer não tem servidor, conta, anúncio nem rastreador. Seus cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
     <ul class="privacidade">
       <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o servidor que você configurou), como no Anki.</li>
@@ -692,7 +699,7 @@
 
   {#if secao === "metas"}
   <section class="bloco" aria-labelledby="t-objetivo">
-    <h2 id="t-objetivo">Objetivo</h2>
+    <h2 id="t-objetivo" class="repete">Objetivo</h2>
     <ObjetivoForm />
   </section>
   {/if}
@@ -711,7 +718,7 @@
 
   {#if secao === "estudo"}
   <section class="bloco" aria-labelledby="t-preferencias">
-    <h2 id="t-preferencias">Como você estuda</h2>
+    <h2 id="t-preferencias" class="repete">Estudo</h2>
 
     <h3 class="titulo-lista com-dica" id="t-botoes">Botões de resposta <Dica rotulo="Onde vale" texto="Esta escolha vai com a coleção e sincroniza com os outros aparelhos." /></h3>
     <div class="botoes-nota" role="radiogroup" aria-labelledby="t-botoes">
@@ -788,7 +795,7 @@
         </select>
       </label>
     </div>
-    <p class="nota">A retenção desejada, o FSRS (otimizar e simular a carga) e os limites de cada baralho ficam em Baralhos, no botão Opções ao lado de cada baralho.</p>
+    <p class="nota">Quanto você quer lembrar, o FSRS e os limites por dia são de cada baralho: em Baralhos, toque nele e em Opções.</p>
 
   </section>
   {/if}
@@ -809,7 +816,7 @@
           <span class="trilho" aria-hidden="true"><span></span></span>
           <span class="texto">
             <strong>Ler os cartões em voz alta</strong>
-            <span>Lê a pergunta quando ela aparece e a resposta quando você a revela. R repete.</span>
+            <span>Lê a pergunta quando ela aparece e a resposta quando você a revela.<span class="so-largo"> R repete.</span></span>
           </span>
         </label>
       </div>
@@ -842,7 +849,7 @@
           <span class="trilho" aria-hidden="true"><span></span></span>
           <span class="texto">
             <strong>Gravador para treinar a fala</strong>
-            <span>No estudo, G grava; ao parar, você ouve a sua voz e depois o modelo. Nada é guardado.</span>
+            <span>No estudo, você grava a resposta e ouve a sua voz antes do modelo. Nada é guardado.<span class="so-largo"> G grava.</span></span>
           </span>
         </label>
       </div>
@@ -917,6 +924,11 @@
   .lista .quando { grid-column: 1; }
   .lista .tipo { grid-column: 2; grid-row: 1; justify-self: end; color: var(--grafite); }
   .lista .detalhe { grid-column: 1 / -1; font-size: 14px; color: var(--grafite); overflow-wrap: anywhere; }
+  .abre-backup { grid-column: 1 / -1; min-height: 48px; padding: 0; display: flex; align-items: center; gap: 14px; border: 0; background: none; color: var(--grafite); font: inherit; text-align: left; cursor: pointer; }
+  .abre-backup .quando { flex: 1; min-width: 0; }
+  .abre-backup em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+  .abre-backup :global(.icone) { flex: none; transform: rotate(90deg); transition: transform var(--d-rapida) var(--mola); }
+  .abre-backup[aria-expanded="true"] :global(.icone) { transform: rotate(-90deg); }
   .linha-acoes, .confirmar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
   .confirmar { gap: 10px 18px; margin-top: 8px; }
   .o-que-muda { grid-column: 1 / -1; }
@@ -936,8 +948,9 @@
     .so-largo { display: none; }
     .secao-aberta .titulo-geral { display: none; }
     .secao-aberta .titulo-aberto { display: inline; }
-    .ajustes.aberto .repete, .ajustes.aberto .menu, .ajustes:not(.aberto) .conteudo { display: none; }
-    .secao-aberta .secoes { margin: 0 -12px; }
+    .ajustes.aberto .menu, .ajustes:not(.aberto) .conteudo { display: none; }
+    .secoes { gap: 30px; }
+    .decisao { padding: 0; border: 0; }
   }
   @media (min-width: 45em) {
     .dados { max-width: 1060px; }

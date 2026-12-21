@@ -98,14 +98,14 @@
   <label class="campo">Meta mínima do dia
     <span class="linha"><input type="number" min="1" max="500" bind:value={h.meta} /> cartões</span>
   </label>
-  <label class="campo">Meta da semana <span class="nota">dias com estudo, em qualquer ordem; cartões e prática de inglês contam; meta não cumprida não vira dívida</span>
+  <label class="campo">Meta da semana <span class="nota">Dias com estudo, em qualquer ordem. Cartões e prática de inglês contam, e o que faltar não vira dívida.</span>
     <span class="linha"><input type="number" min="1" max="7" bind:value={h.semana} /> dias por semana</span>
   </label>
-  <label class="campo">Por que você está estudando <span class="nota">aparece no alto do Hoje, nas suas palavras</span>
+  <label class="campo">Por que você está estudando <span class="nota">Aparece no alto do Hoje, nas suas palavras.</span>
     <input bind:value={h.porque} maxlength="120" placeholder="Ex.: passar na entrevista sem travar" />
   </label>
-  <label class="campo">Quando e onde <span class="nota">um plano se-então: "depois de X, eu estudo"; planos assim saem do papel mais que "vou estudar mais"</span>
-    <input bind:value={h.gatilho} maxlength="120" placeholder="Ex.: depois do café, 10 minutos na mesa da cozinha" />
+  <label class="campo">Quando e onde <span class="nota">“Depois do café, eu estudo” sai do papel mais que “vou estudar mais”.</span>
+    <input bind:value={h.gatilho} maxlength="120" placeholder="Ex.: depois do café, na cozinha" />
   </label>
 
   <h3 class="titulo-lista">Plano por data</h3>

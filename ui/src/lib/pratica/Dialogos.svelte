@@ -153,10 +153,10 @@
         {#if suaVez}
           {#if !mostrarEn}
             {#if temGravador()}
-              <button class="v-grava" onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
+              <button class="v-grava" class:feita={!!minha && !rec} onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
               <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado" : "Gravar é opcional"}</p>
             {/if}
-            <button class="v-grande" disabled={!!rec} onclick={() => { mostrarEn = true; void (minha ? compararComModelo() : ouvirModelo()); }}>{minha ? "Comparar com o modelo" : "Já disse. Ouvir o modelo"}</button>
+            <button class={minha || !temGravador() ? "v-grande" : "v-contorno"} disabled={!!rec} onclick={() => { mostrarEn = true; void (minha ? compararComModelo() : ouvirModelo()); }}>{minha ? "Comparar com o modelo" : "Já disse. Ouvir o modelo"}</button>
           {:else}
             <button class="v-quieto" onclick={() => void (minha ? compararComModelo() : ouvirModelo())}>{minha ? "Ouvir a minha e o modelo" : "Ouvir o modelo de novo"}</button>
             <div class="v-par"><button class="v-contorno" onclick={() => avaliar(false)}>Não saiu</button><button class="v-grande" onclick={() => avaliar(true)}>Saiu</button></div>

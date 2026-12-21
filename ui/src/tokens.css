@@ -32,7 +32,6 @@
   --verso-sec: #5c4d57;
   --lombada: #94457f;
   --grifo: #94457f;
-  --marcas: #3d1533;
   --peca: #6a2d5c;
   --pingo: #94457f;
   --ir: #ffffff;
@@ -52,6 +51,7 @@
   --veu: rgb(6 7 9 / 0.42);
   --sombra-palco: 0 0 0 1px var(--linha);
   --sombra-cartao: 0 18px 30px -18px rgb(30 20 28 / 0.45);
+  --fio-verso: #d8cbd6;
 
   /* as notas e os estados já passam de 4,5:1 como texto: um valor só para peça e texto */
   --nota-1-texto: var(--nota-1); --nota-2-texto: var(--nota-2); --nota-3-texto: var(--nota-3); --nota-4-texto: var(--nota-4);
@@ -114,7 +114,6 @@
   --verso-sec: #cdb6c5;
   --lombada: #9c4a87;
   --grifo: #e2a9cf;
-  --marcas: #3d1533;
   --peca: #743865;
   --pingo: #b85a9f;
   --ir: #f3ebf0;
@@ -134,6 +133,7 @@
   --veu: rgb(6 7 9 / 0.68);
   --sombra-palco: 0 0 0 1px var(--linha);
   --sombra-cartao: 0 18px 30px -16px rgb(0 0 0 / 0.75);
+  --fio-verso: transparent;
   color-scheme: dark;
 }
 

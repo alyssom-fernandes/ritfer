@@ -179,14 +179,15 @@
       <h2>Nenhuma frase com esta palavra</h2>
       <p class="v-apoio">{temIa ? "A IA pode escrever frases simples com ela." : "Com uma chave grátis da Groq (Ajustes, IA), o app escreve frases simples com ela."}</p>
     {:else}
-      <h2>Em qual frase só esta palavra é nova?</h2>
+      <h2>Escolha a frase</h2>
+      {#if mostradas.some((c) => !c.novas.length)}<p class="v-apoio melhor"><i class="peca feita" aria-hidden="true"></i>As melhores: só esta palavra é nova</p>{/if}
       <ol class="v-linhas frases">
         {#each mostradas as c (c.frase.enId)}
           <li><button onclick={() => escolher(c)}><span>
             <span class="en" lang="en">{@html comNegrito(c.frase.en, c.forma)}</span>
             <em>{c.frase.pt}</em>
-            <em class:so={!c.novas.length}>{c.novas.length ? `Também ${c.novas.length > 1 ? "novas" : "nova"}: ${c.novas.join(", ")}` : "Só esta palavra é nova"}{c.frase.enId.startsWith("ia-") ? ". Escrita por IA" : ""}</em>
-          </span></button></li>
+            {#if c.novas.length || c.frase.enId.startsWith("ia-")}<em>{c.novas.length ? `Também ${c.novas.length > 1 ? "novas" : "nova"}: ${c.novas.join(", ")}` : ""}{c.frase.enId.startsWith("ia-") ? `${c.novas.length ? ". " : ""}Escrita por IA` : ""}</em>{/if}
+          </span>{#if !c.novas.length}<i class="peca feita" aria-hidden="true"></i><span class="so-leitor">Só esta palavra é nova</span>{/if}</button></li>
         {/each}
       </ol>
       {#if lista.length > 5}<button class="v-contorno" onclick={() => { pagina = (pagina + 1) * 5 < lista.length ? pagina + 1 : 0; scrollTo(0, 0); }}>{(pagina + 1) * 5 < lista.length ? "Ver outras frases" : "Voltar às primeiras"}</button>{/if}
@@ -272,7 +273,7 @@
   h1 small { font-size: 18px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
   .en { font-size: 18px; line-height: 1.4; }
   .en :global(b), .fixo :global(b) { font-weight: 800; }
-  .so { color: var(--tinta); font-weight: 620; }
+  .melhor { display: flex; align-items: center; gap: 9px; margin: 2px 0 6px; }
   .fixo { max-width: none; margin: 0; }
   .fixo.pt { line-height: 1.5; }
   .tok { min-height: 44px; margin: -8px 0; padding: 0 1px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }

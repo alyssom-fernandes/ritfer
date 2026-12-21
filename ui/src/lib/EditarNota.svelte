@@ -1,6 +1,6 @@
 <!--
-  Editar a nota de um cartão: os campos em texto (o HTML do Anki, sem editor rico)
-  e as etiquetas. Abre no estudo (tecla E) e nos resultados da busca (Baralhos).
+  Editar a nota de um cartão: os campos como aparecem no cartão (CampoRico), ou em texto com as marcas
+  à vista quando o HTML tem mais que negrito e quebra de linha, e as etiquetas. Abre no estudo (tecla E) e nos resultados da busca (Baralhos).
   Salvar passa pelo `update_notes` do Anki e entra no desfazer dele. Com `onexcluir` (Baralhos),
   aparece "Excluir": quem abriu pergunta antes e exclui.
   Teclas: Ctrl+Enter salva; Esc fecha sem salvar.
@@ -9,6 +9,7 @@
   import { onMount } from "svelte";
   import Folha from "./Folha.svelte";
   import Dialogo from "./Dialogo.svelte";
+  import CampoRico, { simples } from "./CampoRico.svelte";
   import { nucleo, type Nota } from "./nucleo";
 
   let { alvo, onfechar, onsalvou, onexcluir }: {
@@ -22,6 +23,9 @@
   let corpo = $state<HTMLFormElement>();
   let nota = $state<Nota | null>(null);
   let campos = $state<string[]>([]);
+  /** quais campos se escrevem como aparecem; decidido ao abrir, para não trocar no meio */
+  let ricos = $state<boolean[]>([]);
+  let caixas = $state<(ReturnType<typeof CampoRico> | undefined)[]>([]);
   let etiquetas = $state("");
   let erro = $state("");
   let salvando = $state(false);
@@ -31,9 +35,10 @@
       (n) => {
         nota = n;
         campos = n.campos.map((c) => c.valor);
+        ricos = campos.map(simples);
         etiquetas = n.etiquetas.join(" ");
         // o foco vai para o primeiro campo, com o cursor no fim
-        requestAnimationFrame(() => {
+        if (!ricos[0]) requestAnimationFrame(() => {
           const t = corpo?.querySelector<HTMLTextAreaElement>("textarea");
           t?.focus();
           t?.setSelectionRange(t.value.length, t.value.length);
@@ -67,7 +72,7 @@
   const NOMES: Record<string, string> = { Front: "Frente", Back: "Verso", Text: "Texto", "Back Extra": "Verso extra", Extra: "Extra" };
   /** frente e verso ficam no cartão; um tipo de um campo só, ou de lacunas, usa uma face */
   const nasFaces = $derived(!nota ? 0 : /\{\{c\d+::/.test(campos[0] ?? "") ? 1 : Math.min(2, nota.campos.length));
-  const comHtml = $derived(campos.some((c) => /<\w|&\w+;/.test(c)));
+  const comHtml = $derived(campos.some((c, i) => !ricos[i] && /<\w|&\w+;/.test(c)));
   let descartar = $state(false);
   const mudou = $derived(!!nota && (nota.campos.some((c, i) => c.valor !== campos[i]) || nota.etiquetas.join(" ") !== etiquetas.trim()));
   function podeFechar(): boolean {
@@ -98,13 +103,24 @@
     {#if nota}
       <div class="v-escreve">
         {#each nota.campos.slice(0, nasFaces) as c, i (c.nome)}
-          <label class="face"><span class="rotulo">{NOMES[c.nome] ?? c.nome}</span>
-            <textarea bind:value={campos[i]} use:crescer={campos[i]} rows="2" spellcheck="true"></textarea></label>
+          {#if ricos[i]}
+            <div class="face"><span class="rotulo">{NOMES[c.nome] ?? c.nome}
+                <button type="button" class="negrito" onpointerdown={(e) => e.preventDefault()} onclick={() => caixas[i]?.negrito()} title="Negrito na palavra do cursor (Ctrl+B)">Negrito</button></span>
+              <CampoRico bind:this={caixas[i]} bind:valor={campos[i]} rotulo={NOMES[c.nome] ?? c.nome} focar={i === 0} /></div>
+          {:else}
+            <label class="face"><span class="rotulo">{NOMES[c.nome] ?? c.nome}</span>
+              <textarea bind:value={campos[i]} use:crescer={campos[i]} rows="2" spellcheck="true"></textarea></label>
+          {/if}
         {/each}
       </div>
       {#each nota.campos.slice(nasFaces) as c, k (c.nome)}
-        <label class="v-campo"><span>{NOMES[c.nome] ?? c.nome}</span>
-          <textarea bind:value={campos[k + nasFaces]} use:crescer={campos[k + nasFaces]} rows="1" spellcheck="true"></textarea></label>
+        {#if ricos[k + nasFaces]}
+          <div class="v-campo"><span>{NOMES[c.nome] ?? c.nome}</span>
+            <CampoRico bind:valor={campos[k + nasFaces]} rotulo={NOMES[c.nome] ?? c.nome} /></div>
+        {:else}
+          <label class="v-campo"><span>{NOMES[c.nome] ?? c.nome}</span>
+            <textarea bind:value={campos[k + nasFaces]} use:crescer={campos[k + nasFaces]} rows="1" spellcheck="true"></textarea></label>
+        {/if}
       {/each}
       <label class="v-campo"><span>Etiquetas</span>
         <input bind:value={etiquetas} placeholder="Separadas por espaço" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
@@ -126,4 +142,5 @@
 
 <style>
   .excluir { margin-top: 14px; }
+  .negrito { min-height: 44px; margin: -13px 0 -9px; padding: 0 2px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 760; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
 </style>

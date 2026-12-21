@@ -58,7 +58,7 @@
   .ano { margin-bottom: var(--e6); }
   .cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e3); margin-bottom: var(--e3); }
   h2 { margin: 0; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
-  .vistas { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--campo); border-radius: 15px; }
+  .vistas { display: inline-flex; gap: 4px; padding: 4px; border-radius: 15px; background: var(--superficie-2); }
   .vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 11px; background: none; font-size: 14px; font-weight: 620; color: var(--grafite); cursor: pointer; }
   .vistas [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   @media (pointer: coarse) { .vistas button { min-height: 44px; } }

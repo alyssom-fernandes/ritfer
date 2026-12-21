@@ -88,7 +88,7 @@
     try { localStorage.setItem(CHAVE_FILTROS, JSON.stringify([...n])); } catch { /* vale só agora */ }
   }
   const FILTROS: { id: Filtro; rotulo: string; dica: string }[] = [
-    { id: "semSom", rotulo: "Sem som agora", dica: "Esconde os exercícios que só funcionam ouvindo (ditado, sons parecidos, rádio, vídeo)." },
+    { id: "semSom", rotulo: "Sem som", dica: "Esconde os exercícios que só funcionam ouvindo (ditado, sons parecidos, rádio, vídeo)." },
     { id: "semMic", rotulo: "Sem microfone", dica: "Esconde os exercícios de falar em voz alta." },
     { id: "curto", rotulo: "Até 5 min", dica: "Só as rodadas curtas." },
   ];
@@ -139,7 +139,7 @@
 
     {#if recomendado}
       <button class="v-destaque" onclick={() => abrir(recomendado.c.ex, recomendado.c.arg)}>
-        <strong>{recomendado.c.titulo}</strong><span>{recomendado.c.texto} {recomendado.c.min} min</span><b class="ir">Começar</b></button>
+        <strong>{recomendado.c.titulo}</strong><span>{recomendado.c.texto}. {recomendado.c.min} min</span><b class="ir">Começar</b></button>
     {/if}
 
     {#if pendentes || guardadas || destaquesHoje}
@@ -159,10 +159,10 @@
     <div class="v-secoes">
       {#each grupos as g, n (g.titulo)}
         <details open={largo || n === 0}>
-          <summary class="abre"><span>{g.titulo}<em>{g.dica}</em></span></summary>
+          <summary class="abre"><span>{g.titulo}<em>{g.dica}. {g.itens.length} {g.itens.length === 1 ? "exercício" : "exercícios"}</em></span></summary>
           <ul class="v-linhas">
             {#each g.itens as c (c.ex)}
-              <li><button class="ex" onclick={() => abrir(c.ex, c.arg)}><span>{c.titulo}<em>{c.ia && semIa ? "Precisa da chave da IA, em Ajustes" : c.texto}{#if numeros(c.tipos)}{" "}{numeros(c.tipos)}.{/if}</em></span><small>{c.min} min</small></button></li>
+              <li><button class="ex" onclick={() => abrir(c.ex, c.arg)}><span>{c.titulo}<em>{c.ia && semIa ? "Precisa da chave da IA, em Ajustes" : c.texto}{#if numeros(c.tipos)}<br />{numeros(c.tipos)}{/if}</em></span><small>{c.min} min</small></button></li>
             {/each}
           </ul>
         </details>

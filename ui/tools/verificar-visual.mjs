@@ -35,6 +35,8 @@ function examina(toque) {
     const a = getComputedStyle(e, "::after"), extra = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0;
     if (q.width + extra < 43.5 || q.height + extra < 43.5) o.push(`alvo "${nome(e)}" ${Math.round(q.width)}x${Math.round(q.height)}`);
   }
+  // tela que ainda carrega passaria por boa: só as abas e o título não bastam
+  if (!modal && (document.querySelector("main") ?? M).innerText.trim().length < 40) o.push("tela quase vazia: ainda carregando?");
   if (document.documentElement.scrollWidth > innerWidth + 1) o.push(`página larga: ${document.documentElement.scrollWidth}`);
   for (const e of M.querySelectorAll("*")) {
     if (!vis(e)) continue;
@@ -108,7 +110,7 @@ const TELAS = [
   ["mover para", async (p) => { await p.click(".lote button:has-text('Mover')"); await p.waitForSelector("dialog .v-linhas button"); }],
   ["etiquetar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Etiquetar')"); }],
   ["excluir", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Mais')"); await p.click("dialog button:has-text('Excluir')"); await p.waitForSelector("dialog .v-perigo"); }],
-  ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".v-elo:has-text('Pronto')"); await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve textarea"); }],
+  ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".v-elo:has-text('Pronto')"); await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve .rico"); }],
   ["busca sem resultado", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.fill(".v-busca", "xyzabc"); await p.waitForSelector(".vazio"); }],
   ["consultar", async (p) => { await p.click(".volta"); await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
   ["ler", async (p) => { await p.locator(".v-voltar:visible").first().click({ timeout: 600 }).catch(() => {}); await aba("Ler")(p); }],
@@ -125,8 +127,8 @@ const TELAS = [
   ["ordenar os novos", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Ordenar os cart')"); await p.waitForSelector(".ordenar .previa li"); }],
   ["teste de vocabulário", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Teste de voc')"); await p.waitForSelector(".semente .v-fichas button"); await p.locator(".semente .v-fichas button").nth(2).click(); }],
   ["teste de vocabulário, resultado", async (p) => { await p.click(".semente .v-grande"); }],
-  ["praticar", aba("Praticar")],
-  ["trilha", aba("Trilha")],
+  ["praticar", async (p) => { await aba("Praticar")(p); await p.waitForSelector(".praticar .ex", { state: "attached" }); }],
+  ["trilha", async (p) => { await aba("Trilha")(p); await p.waitForSelector(".trilha .caps"); }],
   ["ajustes", area("dados")],
   ["ajustes, aparência", async (p) => { await p.click(".menu button:has-text('Aparência')"); }],
   ["ajustes, estudo", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Estudo')"); }],
@@ -154,7 +156,7 @@ async function grupo([w, h], telas) {
   p.setDefaultTimeout(8000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
-  await p.goto(`${URL0}/#sem-guia`);
+  await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
   for (const [nome, ir] of telas) {
     onde = `${w} ${nome}`;
@@ -181,7 +183,7 @@ async function exercicios([w, h]) {
   p.setDefaultTimeout(12000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
-  await p.goto(`${URL0}/#sem-guia`);
+  await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
   await aba("Praticar")(p);
   await p.waitForSelector(".praticar .ex", { state: "attached" });

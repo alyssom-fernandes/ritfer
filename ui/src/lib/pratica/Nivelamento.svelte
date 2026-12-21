@@ -11,7 +11,7 @@
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { audio, contrastes, ditado, embaralhar, type FraseDitado, type ItemContraste, type Padrao } from "./conteudo";
+  import { audio, contrastes, ditado, embaralhar, pista, semPista, type FraseDitado, type ItemContraste, type Padrao } from "./conteudo";
   import { comparar } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
   import { ouvir } from "./audio";
@@ -90,6 +90,12 @@
     teste = null;
   }
   const data = (ms: number) => new Date(ms).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" });
+  const curto = (n: string) => (n.startsWith("abaixo") ? "Pré-A1" : n);
+  /** os três primeiros pontos; a lista inteira cansa e o Praticar leva a todos */
+  function paraPraticar(d: string) {
+    const l = d.replace(/^Para praticar: /, "").split("; ");
+    return l.length > 3 ? `Para praticar: ${l.slice(0, 3).join("; ")} e mais ${l.length - 3}.` : /[.]$/.test(d) ? d : `${d}.`;
+  }
   const NOMES_H: Record<Hab, string> = { ouvir: "Ouvir", gramatica: "Gramática" };
 </script>
 
@@ -105,12 +111,11 @@
       {@const ult = resultados[h]?.at(-1)}
       {@const ant = resultados[h]?.at(-2)}
       <section class="v-secao">
-        <h2>{NOMES_H[h]}</h2>
+        <h2 class="linha-nivel">{NOMES_H[h]}{#if ult}<strong>{curto(ult.nivel)}</strong>{/if}</h2>
         {#if ult}
-          <p class="nivel">{ult.nivel[0].toUpperCase() + ult.nivel.slice(1)}</p>
-          <p class="v-traducao">{ult.pct}% em {data(ult.em)}{ant ? `. Antes, ${ant.nivel} com ${ant.pct}%` : ""}. {ult.detalhe[0].toUpperCase() + ult.detalhe.slice(1)}</p>
-          <button class="v-contorno" onclick={() => onabrir(h === "ouvir" ? "ditado" : "contrastes")}>Praticar</button>
-          <button class="v-quieto" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Refazer o teste</button>
+          <p class="v-traducao">{ult.pct}% certo em {data(ult.em)}{ant ? `; antes, ${curto(ant.nivel)}` : ""}.{h === "gramatica" ? ` ${paraPraticar(ult.detalhe)}` : ""}</p>
+          <div class="v-par"><button class="v-contorno" onclick={() => onabrir(h === "ouvir" ? "ditado" : "contrastes")}>Praticar</button>
+            <button class="v-quieto" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Refazer o teste</button></div>
         {:else}
           <p class="v-traducao">{h === "ouvir" ? "Doze frases para ouvir e escrever." : "Doze frases para completar."}</p>
           <button class="v-contorno" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Fazer o teste</button>
@@ -134,13 +139,15 @@
     </Mesa>
   {:else if teste === "gramatica" && itensG[i]}
     <Mesa>
-      {#snippet frente()}<p class="v-frase" lang="en">{#each itensG[i].item.f.split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>{/snippet}
+      {#snippet frente()}<p class="v-frase" lang="en">{#each semPista(itensG[i].item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
+        {#if pista(itensG[i].item.f)}<p class="v-traducao">{pista(itensG[i].item.f)}</p>{/if}{/snippet}
       {#snippet pe()}<div class="v-ops curtas" class:tres={itensG[i].opcoes.length > 2 || itensG[i].opcoes.some((o) => o.length > 11)}>{#each itensG[i].opcoes as o (o)}<button lang={o === "—" ? "pt-BR" : "en"} onclick={() => responderG(o)}>{o === "—" ? "nada" : o}</button>{/each}</div>{/snippet}
     </Mesa>
   {/if}
 </Exercicio>
 
 <style>
-  .nivel { margin: 0; font-size: 44px; line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.03em; }
+  .linha-nivel { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+  .linha-nivel strong { font-size: 38px; line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.03em; }
   .lacuna { display: inline-block; min-width: 3.2em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
 </style>

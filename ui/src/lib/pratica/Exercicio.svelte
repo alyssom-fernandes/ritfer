@@ -93,7 +93,8 @@
   .coluna-ex { display: grid; gap: 22px; align-content: start; min-width: 0; }
   /* a mesa e o fim da rodada ocupam a tela inteira */
   .coluna-ex:has(> :global(:is(.mesa, .fim):only-child)) { align-content: stretch; grid-template-rows: 1fr; }
-  .corpo-ex:has(> :global(.mesa)) { padding: 14px 14px 0; }
+  .corpo-ex:has(> :global(.mesa)) { padding: 14px 22px 0; }
+  @media (max-width: 22.5em) { .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-inline: 14px; } }
   @media (min-width: 68.75em) {
     .v-ex { max-width: 760px; min-height: 0; padding-bottom: 60px; }
     .v-ex:has(> .com-painel) { max-width: 1080px; }

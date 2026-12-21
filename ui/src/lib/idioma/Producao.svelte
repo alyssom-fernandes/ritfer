@@ -88,6 +88,8 @@
       lista = lista.filter((x) => x !== c);
     }
   }
+  /** por que o botão está apagado, só quando a pessoa já começou */
+  const falta = $derived(!minhaEn.trim() ? "" : !minhaPt.trim() ? "Falta a frase em português." : !marcadas.length ? "Falta tocar no verbo." : "");
   async function criarMinha() {
     if (!marcadas.length || !minhaPt.trim()) return;
     const ini = marcadas[0], fim = marcadas.at(-1)!;
@@ -144,6 +146,7 @@
       </div>
       <label class="v-campo"><span>Infinitivo, a dica do cartão</span><input bind:value={infinitivo} lang="en" autocapitalize="off" /></label>
     {/if}
+    {#if falta}<p class="v-apoio falta">{falta}</p>{/if}
     <button class="v-grande" onclick={criarMinha} disabled={ocupado || !marcadas.length || !minhaPt.trim() || !baralho.trim()}>Criar o cartão</button>
   {/if}
   <label class="v-campo baralho"><span>Baralho dos cartões</span><input bind:value={baralho} /></label>
@@ -158,7 +161,8 @@
   .en { margin: 4px 0; font-size: 19px; line-height: 1.4; font-weight: 560; }
   .en b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
   .nada { margin-top: 18px; }
+  .falta { margin: -4px 0 10px; }
   .v-palavras { margin-bottom: 20px; }
-  .v-palavra[aria-pressed="true"] { border-color: var(--frente); background: var(--frente); color: var(--frente-texto); }
+  .v-palavra[aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
   .baralho { margin: 34px 0 0; }
 </style>

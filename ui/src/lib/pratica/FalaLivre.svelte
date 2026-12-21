@@ -148,11 +148,11 @@
           <p class="v-grava-rotulo">A foto não sai do aparelho</p>
         {:else}
           {#if temGravador()}
-            <button class="v-grava" onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : minha ? "Gravar de novo" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
+            <button class="v-grava" class:feita={!!minha && !rec} onclick={alternarGravacao} aria-label={rec ? "Parar a gravação" : minha ? "Gravar de novo" : "Gravar a resposta"}>{#if rec}<i class="v-parar"></i>{:else}<Icone nome="microfone" tamanho={36} />{/if}</button>
             <p class="v-grava-rotulo">{rec ? "Gravando. Toque para parar" : minha ? "Gravado. Toque para gravar de novo" : "Gravar é opcional"}</p>
           {/if}
           {#if minha && !rec}<button class="v-contorno" onclick={() => tocarGravacao(minha!)}><Icone nome="tocar" tamanho={18} />Ouvir a minha gravação</button>{/if}
-          <div class="v-par"><button class="v-contorno" onclick={() => concluir(false)}>Travei</button><button class="v-grande" onclick={() => concluir(modo === "recontar" ? usadas.size >= Math.ceil(chavesTexto.length / 2) : true)}>{modo === "recontar" ? "Contei tudo" : "Consegui"}</button></div>
+          <div class="v-par"><button class="v-contorno" onclick={() => concluir(false)}>Travei</button><button class={(minha && !rec) || !temGravador() ? "v-grande" : "v-contorno"} onclick={() => concluir(modo === "recontar" ? usadas.size >= Math.ceil(chavesTexto.length / 2) : true)}>{modo === "recontar" ? "Contei tudo" : "Consegui"}</button></div>
         {/if}
       {/snippet}
       {#snippet depois()}

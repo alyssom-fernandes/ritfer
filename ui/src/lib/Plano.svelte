@@ -64,12 +64,12 @@
   </div>
   <p class="conta" aria-live="polite"><b>{numero(calculo.cota)} {calculo.cota === 1 ? "cartão" : "cartões"} por dia</b>, cerca de {calculo.minutos} min. Sem atrasados por volta de {calculo.termino}.</p>
   <p class="apoio">Conta feita com o seu tempo médio por resposta: {calculo.segPorResposta.toFixed(1).replace(".", ",")} s.</p>
-  {#snippet rodape()}<button class="grande" onclick={onfechar}>Usar este ritmo</button>{/snippet}
+  {#snippet rodape()}<button class="grande" onclick={onfechar}>{plano.modo === "prazo" ? `Espalhar em ${plano.dias} dias` : `Estudar ${plano.minutos} min por dia`}</button>{/snippet}
 </Folha>
 
 <style>
   .intro { margin: 0 0 14px; color: var(--grafite); }
-  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin: 10px 0; border: 1px solid var(--campo); border-radius: 15px; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin: 10px 0; border-radius: 15px; background: var(--superficie-2); }
   .seg button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font-weight: 620; line-height: 1.2; cursor: pointer; }
   .seg [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   .conta { margin: 18px 0 4px; font-size: 16px; }

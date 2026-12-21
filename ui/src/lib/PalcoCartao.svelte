@@ -49,14 +49,7 @@
   const virado = $derived(revelado && versoPronto);
   const altura = $derived(virado ? alturaVerso : alturaFrente);
 
-  // a lateral guarda as voltas do cartão: cada marca mais longe da anterior, como os intervalos
   const voltas = $derived(historia ? cartao.voltas ?? [] : []);
-  const marcas = $derived.by(() => {
-    const soma: number[] = [];
-    for (const d of voltas) soma.push((soma.at(-1) ?? 0) + d);
-    const fim = Math.max(200, soma.at(-1) ?? 0);
-    return soma.slice(-14).map((s) => Math.min(97, Math.sqrt(s / fim) * 100));
-  });
   const texto = $derived.by(() => {
     if (!historia || !cartao.voltas) return "";
     const n = voltas.length, ultimo = voltas.at(-1) ?? 0;
@@ -79,7 +72,6 @@
     <i class="lombada" aria-hidden="true"></i>
     <i class="dobra" aria-hidden="true"></i>
   </div>
-  {#if marcas.length}<span class="voltas" aria-hidden="true">{#each marcas as y, i (i)}<i style:top="{y}%"></i>{/each}</span>{/if}
 </div>
 
 <style>
@@ -97,6 +89,8 @@
     transition: height var(--d-media) var(--mola);
   }
   .palco.cheio { height: 100%; }
+  /* no tema claro o verso é quase da cor do fundo */
+  .palco.virado:not(.proprio)::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--fio-verso); pointer-events: none; }
   .palco.proprio { --cor-frente: var(--superficie); --cor-verso: var(--superficie); }
   .palco.proprio::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linha); pointer-events: none; }
 
@@ -114,10 +108,6 @@
   /* só o pedaço que aparece na pergunta: a folha inteira rosa seria um clarão à noite */
   .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); will-change: opacity; }
   .virado .dobra { opacity: 0; transition: opacity 200ms linear 40ms; }
-
-  .voltas { position: absolute; z-index: 3; inset: 26px 0 26px auto; width: 15px; pointer-events: none; }
-  .voltas i { position: absolute; right: 3px; width: 10px; height: 3px; border-radius: 2px; background: var(--marcas); }
-  .virado .voltas { opacity: 0; }
 
   @media (min-width: 35.0625em) { .historia { padding-left: 50px; padding-bottom: 28px; } }
   @media (prefers-reduced-motion: reduce) { .palco { --vira: 0ms; } .palco, .virado .dobra { transition: none; } }

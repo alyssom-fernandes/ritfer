@@ -66,7 +66,7 @@
 
 {#if disponivel && pacotes.length}
   <section class="bloco" aria-labelledby="t-audio-off">
-    <h2 id="t-audio-off">Áudio sem internet</h2>
+    <h2 id="t-audio-off" class="repete">Áudio sem internet</h2>
     <p>Baixe os pacotes que quer usar sem conexão. O áudio fica guardado à parte: apagar um pacote nunca apaga os seus cartões nem o seu progresso.</p>
     <ul class="pacotes">
       {#each pacotes as p (p.id)}

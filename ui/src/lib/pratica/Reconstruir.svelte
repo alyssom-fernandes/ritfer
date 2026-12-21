@@ -124,9 +124,9 @@
       {#snippet verso()}
         <p class="diff" lang="en">
           {#each resultado!.ops as op, k (k)}
-            {#if op.tipo === "ok"}{op.esperado}
-            {:else if op.tipo === "troca"}<b class="troca" title="Você escreveu {op.digitado}">{op.esperado}</b>
-            {:else if op.tipo === "falta"}<b class="falta">{op.esperado}</b>
+            {#if op.tipo === "ok"}{op.mostra ?? op.esperado}{op.fim ?? ""}
+            {:else if op.tipo === "troca"}<b class="troca" title="Você escreveu {op.digitado}">{op.mostra ?? op.esperado}</b>{op.fim ?? ""}
+            {:else if op.tipo === "falta"}<b class="falta">{op.mostra ?? op.esperado}</b>{op.fim ?? ""}
             {/if}{" "}
           {/each}
         </p>
@@ -159,9 +159,9 @@
   .escutas span { margin-left: 6px; }
   .folha { flex: 1; display: flex; flex-direction: column; gap: 10px; }
   .folha span { font-size: 15px; font-weight: 640; color: var(--grafite); }
-  .folha textarea { flex: 1; width: 100%; min-height: 170px; padding: 0; border: 0; background: none; color: var(--tinta); font: 620 23px/1.35 var(--fonte); letter-spacing: -0.01em; resize: none; caret-color: currentColor; }
+  .folha textarea { flex: 1; width: 100%; min-height: 170px; padding: 16px 16px 14px; border: 1.5px solid var(--campo); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: 620 23px/1.35 var(--fonte); letter-spacing: -0.01em; resize: none; caret-color: currentColor; }
   .folha textarea::placeholder { color: var(--grafite); opacity: 1; font-weight: 500; }
-  .folha textarea:focus-visible { outline: 0; }
+  .folha textarea:focus-visible { outline: 0; border-color: var(--ir); }
   .diff { max-width: none; margin: 0; font-size: 20px; line-height: 1.75; font-weight: 500; }
   b { color: var(--tinta); font-weight: 680; }
   .troca { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }

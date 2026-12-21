@@ -38,16 +38,16 @@
 .v-linhas small { font-size: 14px; color: var(--grafite); text-align: right; }
 .v-linhas .icone { color: var(--grafite); }
 .v-linhas .v-marca .icone { color: inherit; }
-@media (hover: hover) { .v-linhas > li > button:hover:not(:disabled) { background: var(--ritmo-suave); } }
+@media (hover: hover) { .v-linhas > li > button:hover:not(:disabled) { background: var(--ritmo-suave); box-shadow: -8px 0 0 var(--ritmo-suave), 8px 0 0 var(--ritmo-suave); } }
 
 /* campos */
 .v-campo { display: block; margin: 0 0 18px; }
 .v-campo > span:first-child, .v-rotulo { display: flex; align-items: center; gap: 4px; margin-bottom: 7px; font-size: 15px; font-weight: 640; }
-.v-campo input, .v-campo textarea, .v-campo select, .v-busca { width: 100%; min-height: 54px; padding: 13px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 16px; }
+.v-campo input, .v-campo textarea, .v-campo .rico, .v-campo select, .v-busca { width: 100%; min-height: 54px; padding: 13px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 16px; }
 .v-campo textarea { resize: none; line-height: 1.4; }
-.v-campo select { appearance: none; padding-right: 42px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--grafite) 50%), linear-gradient(-45deg, transparent 50%, var(--grafite) 50%); background-size: 6px 6px; background-position: right 22px center, right 16px center; background-repeat: no-repeat; }
+.v-campo select { appearance: none; padding-right: 42px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 5 4.5 4.5L11.5 5' fill='none' stroke='%238a8a92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position: right 16px center; background-repeat: no-repeat; }
 .v-campo ::placeholder, .v-busca::placeholder { color: var(--grafite); opacity: 1; }
-.v-campo :is(input, textarea, select):focus-visible, .v-busca:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: var(--foco); border-radius: 13px; }
+.v-campo :is(input, textarea, .rico, select):focus-visible, .v-busca:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: var(--foco); border-radius: 13px; }
 .v-campo .v-apoio { display: block; margin-top: 7px; }
 .v-erro { margin: 0 0 16px; max-width: none; padding: 12px 15px; border: 1.5px solid var(--erro); border-radius: 13px; font-size: 15px; line-height: 1.45; }
 .v-erro strong { display: block; }
@@ -89,9 +89,11 @@
 .v-escreve > .face::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 24px) 0, 100% 0, 100% 100%, calc(100% - 15px) 100%); pointer-events: none; }
 .v-escreve > .face + .face::after { background: var(--lombada); clip-path: polygon(0 0, 9px 0, 18px 100%, 0 100%); }
 .v-escreve .rotulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; font-weight: 620; }
-.v-escreve textarea { display: block; width: 100%; min-height: 64px; max-height: 40dvh; padding: 0 0 6px; border: 0; border-bottom: 1.5px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 0; background: none; color: inherit; font: 620 22px/1.24 var(--fonte); font-stretch: 107%; letter-spacing: -0.012em; resize: none; caret-color: currentColor; }
+.v-escreve :is(textarea, .rico) { display: block; width: 100%; min-height: 64px; max-height: 40dvh; padding: 0 0 6px; border: 0; border-bottom: 1.5px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 0; background: none; color: inherit; font: 620 22px/1.24 var(--fonte); font-stretch: 107%; letter-spacing: -0.012em; resize: none; caret-color: currentColor; }
 .v-escreve textarea::placeholder { color: inherit; opacity: 0.8; font-weight: 520; }
-.v-escreve textarea:focus-visible { outline: 0; }
+.v-escreve :is(textarea, .rico):focus-visible { outline: 0; }
+.rico { white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; cursor: text; }
+.rico b, .rico strong { font-weight: 800; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 .v-escreve > .face:focus-within { box-shadow: inset 0 0 0 3px var(--ir); }
 .v-escreve > .face + .face:focus-within { box-shadow: inset 0 0 0 3px var(--marca); }
 .v-escreve > .face:first-child { border-radius: 20px 20px 0 0; }
@@ -114,7 +116,6 @@
   .v-pagina > * { max-width: 760px; }
   .v-pagina > h1, .v-titulo { margin-bottom: 22px; font-size: 38px; }
   .v-pagina .v-grande, .v-pagina .v-contorno { max-width: 360px; }
-  .v-linhas > li > button { padding-inline: 4px; }
   .v-aviso { left: calc(50% + 122px); bottom: 34px; }
 }
 
@@ -140,7 +141,7 @@
 .v-niveis button { min-width: 44px; min-height: 44px; padding: 0 11px; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
 .v-niveis [aria-checked="true"] { color: var(--tinta); font-weight: 760; text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .v-fichas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
-.v-fichas button { min-height: 44px; padding: 0 15px; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
+.v-fichas button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
 .v-fichas [aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
 
 /* ---------------------------------------------------------------- dentro de um exercício
@@ -233,11 +234,16 @@ button.v-fala { cursor: pointer; }
 .v-grava { justify-self: center; width: 84px; height: 84px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--marca); color: var(--marca-tinta); cursor: pointer; }
 .v-grava .v-parar { width: 26px; height: 26px; border-radius: 6px; }
 .v-grava-rotulo { margin: -2px 0 0; text-align: center; font-size: 15px; font-weight: 640; color: var(--grafite); }
+/* já gravou: o próximo passo é outro, e o microfone deixa de ser o botão cheio */
+.v-grava.feita { background: var(--superficie-2); color: var(--tinta); }
 /* vazio: uma peça grande, vazada como tudo que falta fazer, uma frase e uma ação */
 .v-vazio { display: grid; justify-items: start; gap: 0; padding-top: 8vh; }
 .v-vazio > i { width: 74px; height: 104px; margin-bottom: 28px; border: 3px solid var(--campo); border-radius: 14px; }
 .v-vazio > .v-pergunta { font-size: 31px; }
 .v-vazio > :is(.v-contorno, .v-grande) { margin-top: 26px; }
+.praticar .v-secoes > details > summary { min-height: 76px; font-size: 20px; font-weight: 720; font-stretch: 105%; letter-spacing: -0.01em; }
+.praticar .v-secoes > details > summary em { font-stretch: 100%; letter-spacing: 0; }
+.praticar .v-secoes .v-linhas > li > button { min-height: 58px; }
 /* o "?" segue a última palavra do título, mesmo quando ele quebra a linha */
 .v-pagina > h1.com-dica { display: block; }
 .v-pagina > h1.com-dica .dica { margin-left: 4px; }

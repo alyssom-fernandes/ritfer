@@ -11,7 +11,7 @@
 
 /* campos */
 .app .v-ajustes :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) { width: 100%; min-width: 0; max-width: 460px; min-height: 52px; padding: 12px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background-color: var(--superficie); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 500; }
-.app .v-ajustes select { appearance: none; padding-right: 42px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--grafite) 50%), linear-gradient(-45deg, transparent 50%, var(--grafite) 50%); background-size: 6px 6px; background-position: right 22px center, right 16px center; background-repeat: no-repeat; }
+.app .v-ajustes select { appearance: none; padding-right: 42px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m2.5 5 4.5 4.5L11.5 5' fill='none' stroke='%238a8a92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position: right 16px center; background-repeat: no-repeat; }
 .app .v-ajustes :is(input, select, textarea):not([type="range"]):focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: var(--foco); border-radius: 13px; }
 .app .v-ajustes input[type="number"], .app .v-ajustes input[type="time"] { width: 116px; }
 .app .v-ajustes ::placeholder { color: var(--grafite); opacity: 1; }
@@ -22,6 +22,14 @@
 .app .v-ajustes .campo .nota { font-size: 14px; font-weight: 500; }
 .app .v-ajustes .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 16px; font-weight: 560; color: var(--tinta); }
 .app .v-ajustes .objetivo .linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; gap: 16px 12px; }
+
+/* no celular a seção é a própria página: sem o painel por baixo e sem repetir o título */
+@media (max-width: 44.9375em) {
+  .app .ajustes.aberto .repete { display: none; }
+  .app .ajustes .bloco { padding: 0; border-radius: 0; background: none; }
+  .app .ajustes .bloco + .bloco { padding-top: 28px; border-top: 1px solid var(--linha); }
+  .app .ajustes .bloco.subpaginas { padding: 0; }
+}
 
 /* botões */
 .app .v-ajustes :is(.botao, .primario, .perigo, .acoes > button, form > button, .linha-campos > button) { min-height: 52px; padding: 10px 20px; border: 0; border-radius: 14px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 690; line-height: 1.2; cursor: pointer; }

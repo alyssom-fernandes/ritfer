@@ -120,9 +120,11 @@
   .lacunas { line-height: 1.95 !important; }
   .lacuna { width: auto; min-width: 58px; min-height: 46px; margin: 0 2px; padding: 0 6px; border: 0; border-bottom: 2.5px solid var(--dobra); border-radius: 9px 9px 0 0; background: var(--superficie); color: var(--tinta); font: inherit; font-size: inherit; line-height: 1.2; text-align: center; }
   .lacuna:focus-visible { outline: 0; border-color: var(--ir); background: var(--superficie-2); }
-  .solta { line-height: 2.05 !important; }
+  .solta { margin-bottom: 8px; line-height: 2.25 !important; }
   .resp { position: relative; white-space: nowrap; }
   .resp b { font-weight: 780; text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+  /* dois "faltou" seguidos, embaixo de palavras curtas, não se encostam */
+  .faltou { display: inline-block; min-width: 48px; }
   .faltou b { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; }
-  .resp small { position: absolute; left: 0; top: 126%; font-size: 14px; line-height: 1; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .resp small { position: absolute; left: 0; top: 114%; font-size: 14px; line-height: 1; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
 </style>

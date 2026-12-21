@@ -889,6 +889,8 @@
   /* o monte atrás: só enquanto ainda há cartão na fila */
   .monte { grid-area: 1 / 1; border-radius: 20px; border: 1px solid var(--linha); background: var(--superficie); transform: translateY(7px) rotate(2deg); }
   .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-1.6deg); }
+  /* cartão largo: o mesmo ângulo desceria até as notas */
+  @media (min-width: 45em) { .monte { transform: translateY(5px) rotate(0.9deg); } .monte.perto { transform: translateY(4px) rotate(-0.7deg); } }
   @media (prefers-reduced-motion: no-preference) {
     .cartao { animation: sobe 380ms 40ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
     .cartao.volta { z-index: 3; animation: volta 380ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
@@ -986,7 +988,7 @@
     .cab { padding: 16px 12px 0; }
     .miolo { flex: none; margin-bottom: auto; }
     .estudo > :global(.trilho) { margin-top: auto; }
-    .cena { flex: none; height: min(500px, calc(100dvh - 290px)); }
+    .cena { flex: none; height: min(clamp(430px, 54dvh, 560px), calc(100dvh - 290px)); }
     .controles { min-height: 140px; align-content: start; }
     .nota { height: 76px; }
     .nome { font-size: 17px; }

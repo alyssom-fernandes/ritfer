@@ -569,8 +569,9 @@
                   {#if selecionando}<span class="v-marca" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 6.300 2.700 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{/if}
                   <span class="dentro">
                     <b>{#each partes(i.pergunta || "(sem texto)") as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</b>
-                    <em>{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
-                    <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}{#if maisColunas && busca?.por === "cartao"}. {extras(i)}{/if}</small>
+                    <span class="baixo"><em>{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
+                      <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}</small></span>
+                    {#if maisColunas && busca?.por === "cartao"}<small>{extras(i)}</small>{/if}
                   </span>
                 </button>
                 {#if !selecionando && busca?.por === "cartao" && reativavel(i.estado)}
@@ -729,8 +730,9 @@
   .vazio-hoje i { border-color: var(--campo); background: var(--papel); }
   .vazio-hoje i:first-child { display: none; }
   .abrir { width: 44px; height: 52px; flex: none; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
-  .abrir :global(.icone) { transition: transform var(--d-rapida) var(--mola); }
-  .abrir[aria-expanded="true"] :global(.icone) { transform: rotate(90deg); }
+  /* para baixo: abre a lista aqui mesmo (para o lado é ir a outra tela) */
+  .abrir :global(.icone) { transform: rotate(90deg); transition: transform var(--d-rapida) var(--mola); }
+  .abrir[aria-expanded="true"] :global(.icone) { transform: rotate(-90deg); }
   @media (hover: hover) { .baralho:hover, .abrir:hover { background: var(--ritmo-suave); } }
   .pe { display: grid; }
   .pe :global(.acao) { justify-content: space-between; font-weight: 640; }
@@ -752,11 +754,13 @@
   .elos { display: flex; gap: 18px; }
   .lista { list-style: none; margin: 0 0 12px; padding: 0; }
   .lista li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--linha); }
-  .achado { flex: 1; min-width: 0; min-height: 88px; padding: 12px 0; display: flex; align-items: center; gap: 16px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
+  .achado { flex: 1; min-width: 0; min-height: 72px; padding: 11px 0; display: flex; align-items: center; gap: 16px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
   .dentro { flex: 1; min-width: 0; }
   .achado b, .achado em { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .achado b { font-weight: 640; }
-  .achado em { font-style: normal; font-size: 15px; }
+  .achado em { flex: 1; min-width: 0; font-style: normal; font-size: 15px; }
+  .baixo { display: flex; align-items: baseline; gap: 14px; margin-top: 2px; }
+  .achado .baixo small { flex: none; margin: 0; }
   .achado small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--grafite); }
   mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
   @media (hover: hover) { .achado:hover { background: var(--ritmo-suave); } }
@@ -779,13 +783,11 @@
     /* a lista à esquerda, o que cria e traz cartões à direita */
     .baralhos { display: grid; grid-template-columns: minmax(0, 700px) 280px; gap: 0 60px; align-items: start; }
     .baralhos > :global(*) { grid-column: 1; max-width: none; }
-    .baralhos > .pe { grid-column: 2; grid-row: 3; }
+    .baralhos > .pe { grid-column: 2; grid-row: 2 / span 2; }
     .falsa { max-width: none; }
-    .baralho { padding-inline: 4px; }
     .busca-tela { max-width: none; margin: 0; }
     .topo-busca { padding: 40px clamp(40px, 5vw, 80px) 8px calc(clamp(40px, 5vw, 80px) - 10px); max-width: 920px; }
     .achados { width: 100%; max-width: 920px; padding: 14px clamp(40px, 5vw, 80px) 60px; }
-    .achado { padding-inline: 4px; }
     .lote { grid-template-columns: repeat(4, 130px); padding-left: clamp(40px, 5vw, 80px); }
   }
 </style>

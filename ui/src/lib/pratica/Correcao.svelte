@@ -11,9 +11,9 @@
 
 <p class="correcao" lang="en">
   {#each ops as op, k (k)}
-    {#if op.tipo === "ok"}<span>{op.esperado}</span>
-    {:else if op.tipo === "troca"}<span><b class={op.causa}>{op.esperado}</b><small>{op.digitado}</small></span>
-    {:else if op.tipo === "falta"}<span><b class="escuta">{op.esperado}</b><small lang="pt-BR">faltou</small></span>
+    {#if op.tipo === "ok"}<span>{op.mostra ?? op.esperado}</span>
+    {:else if op.tipo === "troca"}<span><b class={op.causa}>{op.mostra ?? op.esperado}</b><small>{op.digitado}</small></span>
+    {:else if op.tipo === "falta"}<span><b class="escuta">{op.mostra ?? op.esperado}</b><small lang="pt-BR">faltou</small></span>
     {:else}<span><b class="sobra">{op.digitado}</b><small lang="pt-BR">sobrou</small></span>{/if}
   {/each}
 </p>

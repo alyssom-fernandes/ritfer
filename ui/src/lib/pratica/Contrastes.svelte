@@ -12,7 +12,7 @@
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
-  import { contrastes, embaralhar, type ItemContraste, type Padrao } from "./conteudo";
+  import { contrastes, embaralhar, pista, semPista, type ItemContraste, type Padrao } from "./conteudo";
   import { acertoNoPadrao, errosPendentes, eventos, registrar, registrarErro } from "./armazem";
 
   let { padroes: pedidos = [], onvoltar, titulo = "Contrastes gramaticais" }: { padroes?: string[]; onvoltar: () => void; titulo?: string } = $props();
@@ -96,11 +96,12 @@
   {:else if atual}
     <Mesa retorno={escolha !== null ? { estado: escolha === certa ? "certo" : "quase", titulo: escolha === certa ? "Certo" : certeza ? "Você tinha certeza: este vale rever" : `Você marcou ${escolha === "—" ? "nada" : `“${escolha}”`}`, anuncio: escolha === certa ? atual.item.e : `A forma certa é ${certa === "—" ? "nenhuma palavra" : certa}. ${atual.item.e}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
       {#snippet frente()}
-        <p class="v-frase" lang="en">{#each atual.item.f.split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
-        <p class="v-traducao">{atual.p.titulo}</p>
+        <p class="v-frase" lang="en">{#each semPista(atual.item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
+        <p class="v-traducao">{pista(atual.item.f) || atual.p.titulo}</p>
       {/snippet}
       {#snippet verso()}
-        <p class="v-frase" lang="en">{#each atual.item.f.split("___") as parte, k (k)}{parte}{#if k === 0}<b>{certa === "—" ? "∅" : certa}</b>{/if}{/each}</p>
+        <p class="v-frase" lang="en">{#each semPista(atual.item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<b>{certa === "—" ? "∅" : certa}</b>{/if}{/each}</p>
+        {#if pista(atual.item.f)}<p class="v-traducao">{pista(atual.item.f)}</p>{/if}
         <p class="porque">{atual.item.e}</p>
         {#if escolha !== certa}
           <p class="v-credito">{atual.p.regra}</p>

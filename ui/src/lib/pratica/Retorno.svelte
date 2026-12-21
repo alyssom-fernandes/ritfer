@@ -10,6 +10,7 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from "svelte";
   import Icone from "../Icone.svelte";
+  import Sinal from "./Sinal.svelte";
   import { fly, surgir } from "../movimento.svelte";
   import { somRetorno } from "../sons";
   import { anunciar } from "../anuncio.svelte";
@@ -29,7 +30,6 @@
     som?: boolean;
   } = $props();
 
-  const ICONE = { certo: "certo", erro: "erro", quase: "quase", info: "info" } as const;
   let botao = $state<HTMLButtonElement>();
   onMount(async () => {
     if (som) somRetorno(estado === "info" ? "quase" : estado);
@@ -41,7 +41,7 @@
 
 <section class="retorno {estado}" aria-label={titulo} in:fly={{ y: 12, duration: 200 }}>
   <div class="cabeca">
-    <span class="icone" in:surgir><Icone nome={ICONE[estado]} tamanho={26} /></span>
+    <span class="icone" in:surgir>{#if estado === "info"}<Icone nome="info" tamanho={26} />{:else}<Sinal certo={estado === "certo"} />{/if}</span>
     <p class="titulo">{titulo}</p>
   </div>
   {#if children}<div class="corpo">{@render children()}</div>{/if}

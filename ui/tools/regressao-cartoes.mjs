@@ -1,6 +1,6 @@
 // Ritfer: criar, editar, mover, etiquetar, suspender, reativar, excluir, desfazer, importar uma
 // planilha e mudar as opções de um baralho, pela interface, conferindo cada resultado no núcleo.
-// Uso: node tools/regressao-cartoes.mjs [URL do app de desenvolvimento]
+// Uso: node tools/regressao-cartoes.mjs [URL do app de desenvolvimento] (RITFER_LARGURAS=390 roda só o celular)
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro muda os cartões dela.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
@@ -23,7 +23,8 @@ const A = `Teste ${marca}`, B = `Outro ${marca}`;
 
 const b = await chromium.launch({ executablePath: exe });
 let falhas = 0, feitos = 0;
-for (const [w, h] of [[390, 844], [1280, 800]]) {
+const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
+for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: w < 720, isMobile: w < 720 });
   p.setDefaultTimeout(8000);
   const erros = [];
@@ -47,7 +48,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   };
   const desfazer = async () => { await p.click(".v-aviso button"); await espera(700); };
 
-  await p.goto(`${URL0}/#sem-guia`);
+  await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector(".comecar, .em-dia", { timeout: 40000 });
 
   await item("novo baralho vazio aparece na lista", async () => {
@@ -91,10 +92,35 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
     await buscar(palavra);
     if (!(await p.locator("mark").count())) return "o termo não aparece marcado";
     await p.locator(".achado", { hasText: "Segundo" }).click();
-    await p.waitForSelector(".v-escreve textarea");
-    await p.locator(".v-escreve textarea").nth(1).fill("Dois e meio.");
+    await p.waitForSelector(".v-escreve .rico");
+    await p.locator(".v-escreve .rico").nth(1).fill("Dois e meio.");
     await p.click("dialog .acima"); await espera(900);
     return igual(await quantos(`"Dois e meio." ${palavra}`), 1, "nota editada");
+  });
+  await item("negrito: aparece sem código, põe, tira e grava <b>", async () => {
+    const abrir = async () => { await buscar(palavra); await p.locator(".achado", { hasText: "Segundo" }).click(); await p.waitForSelector(".v-escreve .rico"); };
+    const verso = p.locator(".v-escreve .rico").nth(1);
+    await abrir();
+    // o cursor no começo da palavra pega ela, e não a anterior
+    await verso.click(); await p.keyboard.press("Control+Home");
+    await p.locator(".v-escreve .negrito").nth(1).click();
+    if ((await verso.innerHTML()) !== "<b>Dois</b> e meio.") return `o campo ficou ${await verso.innerHTML()}`;
+    await p.click("dialog .acima"); await espera(900);
+    const g = igual(await quantos(`"Verso:<b>Dois</b> e meio." ${palavra}`) + await quantos(`"Back:<b>Dois</b> e meio." ${palavra}`), 1, "nota com o negrito"); if (g) return g;
+    await abrir();
+    if ((await verso.innerText()).includes("<")) return "o código aparece no campo";
+    if (!(await p.locator("dialog .acima").isDisabled())) return "abrir já conta como mudança";
+    await verso.click(); await p.keyboard.press("Control+Home"); await p.keyboard.press("ArrowRight");
+    await p.locator(".v-escreve .negrito").nth(1).click();
+    if ((await verso.innerHTML()) !== "Dois e meio.") return `sem o negrito, ficou ${await verso.innerHTML()}`;
+    // pôr de novo, escrever em seguida e apagar o que escreveu: a palavra continua lá
+    await p.locator(".v-escreve .negrito").nth(1).click(); await p.keyboard.type("s");
+    if ((await verso.innerText()) !== "Doiss e meio.") return `escrever depois do negrito deixou ${await verso.innerText()}`;
+    await p.keyboard.press("Backspace"); await p.locator(".v-escreve .negrito").nth(1).click();
+    if ((await verso.innerHTML()) !== "Dois e meio.") return `na segunda vez, ficou ${await verso.innerHTML()}`;
+    await p.keyboard.press("End"); await p.keyboard.press("Enter"); await p.keyboard.type("a < b & c");
+    await p.click("dialog .acima"); await espera(900);
+    return igual(await quantos(`Verso:*&lt;*&amp;* ${palavra}`) + await quantos(`Back:*&lt;*&amp;* ${palavra}`), 1, "nota com quebra e sinais");
   });
   await item("etiquetar dois e desfazer", async () => {
     await buscar(palavra);

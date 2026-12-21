@@ -117,6 +117,7 @@
           {@const [cheia, reduzida] = atual.nota.split("→").map((x: string) => x.trim())}
           <p class="v-traducao">Na fala rápida, <b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>.</p>
         {/if}
+        {#if !resultado!.certo}<p class="v-credito">Embaixo de cada palavra, o que você escreveu.{#if resultado!.grafia}{" "}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{/if}</p>{/if}
       {/snippet}
       {#snippet pe()}
         <label class="v-campo"><span>O que você ouviu</span>
@@ -131,7 +132,7 @@
       {#snippet depois()}
         {#if resultado}
           {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
-          <p class="v-credito">{#if !resultado.certo}Embaixo de cada palavra, o que você escreveu.{" "}{#if resultado.grafia}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{" "}{/if}{/if}{atual.credito ?? ""}</p>
+          {#if atual.credito}<p class="v-credito">{atual.credito}</p>{/if}
         {/if}
       {/snippet}
     </Mesa>

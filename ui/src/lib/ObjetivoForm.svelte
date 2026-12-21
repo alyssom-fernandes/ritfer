@@ -56,28 +56,11 @@
 </div>
 
 <style>
-  .objetivo { display: grid; gap: var(--e4); }
-  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--e2); }
-  legend { font-weight: 650; margin-bottom: var(--e2); padding: 0; }
-  .opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--e2); }
-  .opcao { display: grid; gap: 2px; padding: var(--e3); border-radius: var(--r-controle); border: 1px solid var(--linha-forte); cursor: pointer; background: var(--papel); }
-  .opcao.marcada { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
-  .opcao input { position: absolute; opacity: 0; pointer-events: none; }
-  /* o foco tem outra forma que a seleção (tracejado e afastado): com a mesma borda, a opção
-     focada e a escolhida pareciam duas respostas marcadas */
-  .opcao:has(input:focus-visible) { outline: 2px dashed var(--foco); outline-offset: 4px; }
-  .opcao.marcada { background: color-mix(in srgb, var(--marca) 10%, var(--papel)); }
-  .opcao.marcada strong::after { content: " ✓"; color: var(--ritmo); }
-  .opcao span { color: var(--grafite); font-size: var(--t-1); }
-  .linha { display: flex; flex-wrap: wrap; gap: var(--e4); }
-  .linha label { display: grid; gap: 4px; font-weight: 600; }
-  .linha select, .linha input { font: inherit; font-weight: 400; min-height: 40px; box-sizing: border-box; }
-  /* os selects com a mesma cara do campo de texto (sem o cinza e os cantos retos do sistema) */
-  .linha input, .linha select { padding: 0 10px; border: 1px solid var(--linha-forte); border-radius: var(--r-controle); background: var(--superficie); color: var(--tinta); }
-  .linha select { padding-right: 32px; appearance: none; -webkit-appearance: none; cursor: pointer;
-    background: var(--superficie) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
-  @media (pointer: coarse) { .linha select, .linha input { min-height: 44px; } }
-  .nota { margin: 0; color: var(--grafite); font-size: var(--t-1); }
-  .acoes { display: flex; align-items: center; gap: var(--e3); }
-  .ok { color: var(--certo-texto); font-weight: 600; }
+  /* o desenho das opções, dos campos e dos botões vem de ajustes.css */
+  .objetivo { display: grid; gap: 22px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .opcao input { pointer-events: none; }
+  .linha label:first-child { grid-column: 1 / -1; }
+  .ok { color: var(--certo-texto); font-weight: 660; }
 </style>

@@ -68,12 +68,13 @@
 </div>
 
 <style>
-  .boas-vindas { max-width: 480px; min-height: calc(100dvh - 90px); margin: 0 auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+  .boas-vindas { max-width: 480px; min-height: calc(100dvh - 90px); margin: 0 auto; padding: 16px 22px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
   .cartao { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; padding: 30px 56px 34px 28px; border-radius: 26px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 34px) 0, 100% 0, 100% 100%, calc(100% - 17px) 100%); }
   h1 { margin: 40px 0 0; font-size: clamp(46px, 14.5vw, 68px); line-height: 0.96; font-weight: 780; font-stretch: 113%; letter-spacing: -0.035em; text-wrap: balance; }
   .cartao p { margin: 18px 0 0; font-size: 19px; line-height: 1.4; font-weight: 560; color: color-mix(in srgb, var(--frente-texto) 86%, var(--frente)); text-wrap: balance; }
-  .caminhos { display: grid; gap: 4px; }
+  /* por cima da sombra do cartão */
+  .caminhos { position: relative; z-index: 1; display: grid; gap: 4px; }
   .anki { display: grid; gap: 8px; padding: 2px 0 18px; }
   .v-erro { margin: 10px 0 0; }
   @media (min-width: 56.25em) {

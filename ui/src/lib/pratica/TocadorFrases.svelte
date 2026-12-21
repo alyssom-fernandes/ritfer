@@ -47,6 +47,8 @@
   function uma(k: number) { geracao++; tocandoTudo = false; void tocarUma(k); }
   onDestroy(pausar);
   onMount(() => { if (comecar) void tudo(0); });
+  /** "Maria: Hi." abre a fala de alguém */
+  const FALA = /^[A-Z][A-Za-z.]*(?: [A-Z][a-z]+)?: /;
   const paragrafos = $derived.by(() => {
     const ps: { f: FraseTexto; k: number }[][] = [];
     frases.forEach((f, k) => { (ps[f.p] ??= []).push({ f, k }); });
@@ -67,7 +69,7 @@
   {#if mostrarTexto}
     <div class="texto" lang="en">
       {#each paragrafos as par, n (n)}
-        <p>{#each par as { f, k } (k)}<button class="frase" class:agora={atual === k} onclick={() => uma(k)}>{f.t}</button>{" "}{/each}</p>
+        <p>{#each par as { f, k }, n (k)}{#if n && FALA.test(f.t)}<br />{/if}<button class="frase" class:agora={atual === k} onclick={() => uma(k)}>{f.t}</button>{" "}{/each}</p>
       {/each}
     </div>
   {/if}

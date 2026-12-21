@@ -50,7 +50,7 @@
     ["O que fazer quando não lembro a resposta?", "Aperte De novo: o cartão volta daqui a pouco, até ficar firme."],
     ["Quando um cartão volta?", "Perto do dia em que você o esqueceria. Quanto mais você acerta, mais longe fica a próxima revisão."],
     ["Como crio um cartão?", "No + do topo (Novo cartão): a pergunta na frente e a resposta no verso."],
-    ["Como transformo palavras em inglês em cartões?", "Em Inglês, na aba Ler, toque na palavra e escolha Adicionar aos cartões."],
+    ["Como transformo palavras em inglês em cartões?", "Em Inglês, abra um texto na aba Ler, toque na palavra e em Criar o cartão."],
     ["Como estudo também no celular?", "Em Ajustes, entre com uma conta do AnkiWeb. A mesma conta serve para o Anki e o AnkiDroid."],
   ];
 
@@ -332,8 +332,11 @@
   </div>
 {:else if resumo && resumo.cartoes === 0}
   <div class="inteira">
-    <h1 tabindex="-1">O primeiro cartão é seu</h1>
-    <p>Escreva uma coisa que você quer lembrar, ou traga os cartões que já tem.</p>
+    <!-- um cartão vazado: falta escrever -->
+    <div class="em-branco">
+      <h1 tabindex="-1">O primeiro cartão é seu</h1>
+      <p>Escreva uma coisa que você quer lembrar, ou traga os cartões que já tem.</p>
+    </div>
     <div class="pe">
       {#if onnovo}<button class="grande" onclick={onnovo}>Criar cartão</button>{/if}
       <button class="quieto" onclick={ondados}>Importar ou sincronizar</button>
@@ -435,10 +438,10 @@
 
 <style>
   .hoje { max-width: 480px; margin: 0 auto; padding: 14px 22px 26px; }
-  .recado { margin: 0 2px 18px; font-size: 16px; color: var(--grafite); text-wrap: pretty; }
+  .recado { margin: 0 0 18px; font-size: 16px; color: var(--grafite); text-wrap: pretty; }
 
   /* o cartão do dia: o mesmo do estudo, com a dobra à direita */
-  .heroi { position: relative; display: grid; margin: 10px 2px 34px; }
+  .heroi { position: relative; display: grid; margin: 10px 0 34px; }
   .monte { grid-area: 1 / 1; border-radius: 20px; border: 1px solid var(--linha); background: var(--superficie); transform: translateY(9px) rotate(5deg); }
   .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-3.5deg); }
   .cartao { grid-area: 1 / 1; position: relative; overflow: hidden; padding: 26px 48px 22px 24px; border-radius: 20px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
@@ -478,14 +481,17 @@
   .linhas em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
   .linhas small { font-size: 14px; color: var(--grafite); text-align: right; }
   .linhas :global(.icone) { color: var(--grafite); }
-  @media (hover: hover) { .linhas button:hover { background: var(--ritmo-suave); } }
+  @media (hover: hover) { .linhas button:hover { background: var(--ritmo-suave); box-shadow: -8px 0 0 var(--ritmo-suave), 8px 0 0 var(--ritmo-suave); } }
   .conselho { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); font-size: 14.5px; line-height: 1.45; color: var(--grafite); }
   .conselho strong { display: block; margin-bottom: 4px; color: var(--tinta); font-size: 16px; }
   .so-aqui { margin: 0; font-size: 14.5px; color: var(--grafite); }
 
   .so-largo { display: none; }
   /* uma tela com um assunto só: coleção vazia, falha */
-  .inteira { max-width: 480px; min-height: calc(100dvh - 160px); margin: 0 auto; padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; }
+  .inteira { max-width: 480px; min-height: calc(100dvh - 160px); margin: 0 auto; padding: 14px 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 2px solid var(--campo); border-radius: 22px; overflow: hidden; }
+  .em-branco::after { content: ""; position: absolute; inset: 0; background: var(--superficie-2); clip-path: polygon(calc(100% - 30px) 0, 100% 0, 100% 100%, calc(100% - 15px) 100%); }
+  .em-branco + .pe { margin-top: 18px; }
   .inteira h1 { font-size: 35px; line-height: 1.05; }
   .inteira p { margin: 14px 0 0; font-size: 17px; color: var(--grafite); text-wrap: pretty; }
   .pe { display: grid; gap: 4px; margin-top: 34px; }
@@ -508,7 +514,6 @@
     .semana { margin: 34px 0 16px; }
     .semana li { font-size: 15px; gap: 11px; }
     .semana .peca { width: 34px; height: 46px; border-radius: 8px; }
-    .linhas button { padding-inline: 4px; }
   }
   @media (min-width: 68.75em) { .so-largo { display: block; } }
   @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 26px; } .cartao { padding-block: 30px 28px; } h1 { font-size: 42px; } }

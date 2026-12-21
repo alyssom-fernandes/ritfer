@@ -14,25 +14,25 @@
   const GRUPOS: { tema: string; itens: Item[] }[] = [
     { tema: "Começar", itens: [
       { p: "O que é o Ritfer?", r: "Um app de cartões de memória compatível com o Anki: usa o mesmo núcleo, abre a mesma coleção e sincroniza com o AnkiWeb. Por cima, tem leitura e prática de inglês." },
-      { p: "Como eu estudo?", r: "Em Hoje, aperte Estudar agora. A Sessão de hoje junta as revisões do dia; quando há muito atraso, ela espalha o atraso por alguns dias, e o cartão mostra a data em que você fica em dia.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
+      { p: "Como eu estudo?", r: "Em Hoje, toque em Estudar. A sessão junta as revisões do dia; quando há muito atraso, ela espalha o atraso por alguns dias, e embaixo do cartão aparece a data em que você fica em dia.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
       { p: "O que significam De novo, Difícil, Bom e Fácil?", r: "De novo: não lembrou, o cartão volta logo. Difícil: lembrou com esforço. Bom: lembrou. Fácil: lembrou sem esforço, o intervalo cresce mais. Se preferir, Ajustes, Estudo troca para dois botões (não lembrei e lembrei).", ir: { rotulo: "Abrir Ajustes, Estudo", area: "dados", secao: "estudo" } },
-      { p: "Posso estudar um baralho só?", r: "Pode. Em Hoje, escolha o baralho na lista ao lado da sessão, ou abra Baralhos e clique nele." },
+      { p: "Posso estudar um baralho só?", r: "Pode. Em Hoje, escolha o baralho na lista, ou abra Baralhos, toque nele e em Estudar agora." },
     ] },
     { tema: "Sincronização", itens: [
       { p: "Como ligo a sincronização?", r: "Em Ajustes, Conta e sincronização, entre com a sua conta do AnkiWeb (a mesma do Anki e do AnkiDroid). A senha não fica gravada: o aparelho guarda só a chave de sessão.", ir: { rotulo: "Abrir a Conta", area: "dados", secao: "conta" } },
       { p: "Preciso sincronizar toda vez?", r: "Não. Com a conta ligada, o Ritfer sincroniza sozinho alguns segundos depois de abrir, quando a internet volta, ao sair do estudo e ao voltar depois de um tempo fora. Enquanto sincroniza, o app espera por ela; por isso ela nunca roda no meio do estudo. O botão Sincronizar agora fica para quando você quiser forçar." },
-      { p: "O que é a sincronização completa (um lado substitui o outro)?", r: "Às vezes o AnkiWeb não consegue juntar as mudanças dos dois lados: na primeira vez, ou depois de uma mudança na estrutura da coleção. Aí um lado inteiro substitui o outro. Quando um dos lados está vazio, o Ritfer escolhe sozinho; quando os dois têm dados, ele mostra quantos cartões cada um tem e pergunta. Antes de qualquer troca, guarda um backup deste aparelho." },
+      { p: "O que é a sincronização completa (um lado substitui o outro)?", r: "Às vezes o AnkiWeb não consegue juntar as mudanças dos dois lados: na primeira vez, ou depois de uma mudança na estrutura da coleção. Aí um lado inteiro substitui o outro. Quando um dos lados está vazio, o Ritfer escolhe sozinho; quando os dois têm dados, ele diz o que muda e pergunta qual fica. Antes de qualquer troca, guarda um backup deste aparelho." },
       { p: "A prática de inglês sincroniza?", r: "Não: exercícios, erros e palavras guardadas ficam neste aparelho. Para levar a outro, use Exportar toda a prática, em Progresso, Prática de inglês, e importe no outro aparelho.", ir: { rotulo: "Ir para Progresso", area: "relatorios" } },
     ] },
     { tema: "Cartões e baralhos", itens: [
-      { p: "Como crio um cartão?", r: "Novo cartão, na barra do topo (ou Alt N). Para esconder partes de uma imagem, use Cartão com imagem, em Baralhos." },
+      { p: "Como crio um cartão?", r: "No + do alto da tela; no computador, em Novo cartão (ou Alt N). Para esconder partes de uma imagem, use Cartão com imagem, em Baralhos." },
       { p: "Como acho um cartão?", r: "Na busca de Baralhos. Ela aceita a sintaxe de busca do Anki, como deck:Frases ou tag:verbo.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
-      { p: "Onde mudo os limites diários, a retenção e o FSRS?", r: "Nas Opções de cada baralho, em Baralhos. É a mesma tela do Anki do computador, com o simulador de carga e a otimização do FSRS." },
-      { p: "Um cartão vive dando errado. O que faço?", r: "Progresso lista os cartões-problema. Costuma ser o cartão: frase longa, duas palavras novas, sentido ambíguo. Reescreva (E no estudo edita) ou suspenda os que não valem o custo." },
+      { p: "Onde mudo os limites diários, a retenção e o FSRS?", r: "Em Baralhos, toque no baralho e em Opções. As principais ficam ali; Todas as opções do Anki abre a tela completa, com o simulador de carga e a otimização do FSRS." },
+      { p: "Um cartão vive dando errado. O que faço?", r: "Progresso mostra os que mais escapam. Costuma ser o cartão: frase longa, duas palavras novas, sentido ambíguo. Reescreva (E no estudo edita) ou suspenda os que não valem o custo." },
     ] },
     { tema: "Inglês", itens: [
       { p: "O que é a porcentagem em cada texto?", r: "A parte das palavras do texto que o app estima que você já sabe, pelos seus cartões, pelo teste de vocabulário e pelas palavras marcadas como já sei. Perto de 95%, a leitura flui; abaixo de 90%, pede consultas." },
-      { p: "Como transformo uma palavra do texto em cartão?", r: "No leitor, toque na palavra para ver o significado e separe as que quer aprender: o app cria um cartão para cada uma." },
+      { p: "Como transformo uma palavra do texto em cartão?", r: "No leitor, toque na palavra para ver o significado e em Criar o cartão: a frase do texto vai junto." },
       { p: "A prática mexe nas minhas revisões?", r: "Não. Os exercícios de Praticar ficam fora do baralho; os erros voltam até você acertar três vezes seguidas." },
       { p: "Para que serve a Trilha?", r: "Mostra o que você já consegue fazer em inglês, capacidade por capacidade, com o domínio medido pelos exercícios. Dá para começar por qualquer uma." },
     ] },
@@ -65,7 +65,7 @@
         <div class="v-secoes">
           {#each g.itens as i (i.p)}
             <details open={!!busca.trim()}>
-              <summary><span>{i.p}</span></summary>
+              <summary><span>{i.p.replace("De novo", "De\u00a0novo")}</span></summary>
               <p>{i.r}</p>
               {#if i.ir && onir}<button class="v-contorno" onclick={() => onir(i.ir!.area, i.ir!.secao)}>{i.ir.rotulo}<Icone nome="seta" tamanho={18} /></button>{/if}
             </details>

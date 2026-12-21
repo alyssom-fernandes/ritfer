@@ -22,5 +22,5 @@
 
 <style>
   .desligar { font-size: var(--t-1); margin-top: var(--e1); padding: 6px 12px; }
-  .estado { color: var(--grafite); font-size: var(--t-1); }
+  .estado { display: block; margin-top: 4px; font-size: 14px; }
 </style>

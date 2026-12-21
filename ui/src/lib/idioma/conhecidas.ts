@@ -50,8 +50,13 @@ export function lema(w: string): string {
 }
 
 /** Tira o HTML, os [sound:] e as entidades de um campo. */
+/** {{c1::texto::dica}} vira o texto; as de dentro primeiro, porque uma lacuna pode ter outra. */
+function semLacunas(t: string): string {
+  for (let antes = ""; antes !== t;) { antes = t; t = t.replace(/\{\{c[\d,]+::((?:(?!\{\{|\}\}|::)[\s\S])*)(?:::(?:(?!\{\{|\}\})[\s\S])*)?\}\}/g, "$1"); }
+  return t;
+}
 export function textoDoCampo(html: string): string {
-  return html.replace(/\[sound:[^\]]*\]/g, " ").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")
+  return semLacunas(html).replace(/\[sound:[^\]]*\]/g, " ").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 }

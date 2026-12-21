@@ -142,7 +142,7 @@
     <p class="v-intro">Cubra partes de uma imagem. Cada parte coberta vira um cartão.</p>
     <label class="escolher v-arquivo">
       <!-- um exemplo pronto: a casa com os nomes, dois deles cobertos -->
-      <svg class="amostra" viewBox="0 0 300 200" aria-hidden="true">
+      <svg class="amostra" viewBox="14 38 262 146" aria-hidden="true">
         <path class="traco" d="M96 96 150 48l54 48M108 88v70h84V88M136 158v-36h28v36M118 104h18v18h-18zM164 104h18v18h-18z" />
         <path class="fio" d="M178 72h34M127 122l-46 22M164 142h48" />
         <text x="218" y="77">roof</text>
@@ -223,16 +223,18 @@
 
 <style>
   .oclusao { --alto-imagem: 56dvh; }
-  .escolher { position: relative; min-height: min(440px, 56dvh); padding: 34px 24px; display: grid; justify-items: center; align-content: center; gap: 6px; border-radius: 24px; background: var(--superficie); text-align: center; cursor: pointer; }
-  .escolher .v-grande { max-width: 300px; margin-top: 22px; }
-  .tipos { font-size: 15px; color: var(--grafite); }
+  .escolher { position: relative; overflow: hidden; min-height: min(460px, 58dvh); padding: 26px 50px 24px 24px; display: grid; grid-template-rows: 1fr auto auto; gap: 10px; border-radius: 22px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); --marca: var(--ir); --marca-tinta: var(--ir-texto); cursor: pointer; }
+  .escolher::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
+  @media (min-width: 45em) { .escolher { max-width: 560px; padding: 34px 74px 34px 40px; } }
+  .escolher .v-grande { max-width: none; margin-top: 14px; }
+  .tipos { font-size: 14.5px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .escolher input { height: 100%; }
-  .amostra { width: min(100%, 320px); height: auto; }
-  .amostra text { fill: var(--tinta); font: 640 16px var(--fonte); }
-  .traco { fill: none; stroke: var(--tinta); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
-  .fio { fill: none; stroke: var(--campo); stroke-width: 2; stroke-linecap: round; }
-  .coberta { fill: var(--peca); }
-  .amostra .n { fill: #fff; text-anchor: middle; font-weight: 740; }
+  .amostra { align-self: center; width: 100%; height: auto; }
+  .amostra text { fill: var(--frente-texto); font: 640 16px var(--fonte); }
+  .traco { fill: none; stroke: var(--frente-texto); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+  .fio { fill: none; stroke: var(--dobra); stroke-width: 2; stroke-linecap: round; }
+  .coberta { fill: var(--dobra); }
+  .amostra .n { fill: var(--frente); text-anchor: middle; font-weight: 740; }
   .feito { margin: 0 0 18px; font-size: 16px; font-weight: 660; }
   .mesa-imagem, .area { display: grid; gap: 14px; align-content: start; min-width: 0; }
   .area .v-seg { margin: 0; }

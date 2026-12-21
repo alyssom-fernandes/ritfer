@@ -10,6 +10,7 @@
   import Icone from "../Icone.svelte";
   import { onMount, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Mesa from "./Mesa.svelte";
   import TocadorFrases from "./TocadorFrases.svelte";
   import PerguntasTexto from "./PerguntasTexto.svelte";
   import { embaralhar, textosAudio } from "./conteudo";
@@ -115,28 +116,36 @@
       </ul>
     {/if}
   {:else}
-    {#if radio}
-      <div>
-        <h2 class="v-pergunta" lang="en">{t.titulo}</h2>
-        <p class="v-explica">{t.tema}</p>
-      </div>
+    {#if radio && !perguntas && !resultado}
+      <!-- o rádio é um cartão só: o nome da história ou, se a pessoa pedir, a frase que está tocando -->
+      {#key t.id}
+        <Mesa>
+          {#snippet frente()}
+            <p class="v-traducao">{t!.tema}</p>
+            <p class="v-frase" lang="en">{mostrarTextoRadio && atual >= 0 ? frases[atual]?.t : t!.titulo}</p>
+          {/snippet}
+          {#snippet pe()}
+            <TocadorFrases {frases} bind:atual mostrarTexto={false} comecar onfim={() => montarPerguntas(2)} />
+            <button class="v-op" role="switch" aria-checked={mostrarTextoRadio} onclick={() => (mostrarTextoRadio = !mostrarTextoRadio)}><span>Mostrar a frase que toca</span><i class="v-chave"></i></button>
+            {#if tocandoRadio}<button class="v-contorno" onclick={() => montarPerguntas(2)}>Ir para as perguntas</button>{/if}
+          {/snippet}
+          {#snippet depois()}<p class="v-credito">Texto do Ritfer (CC0); áudio gerado com Kokoro-82M.</p>{/snippet}
+        </Mesa>
+      {/key}
     {/if}
+    {#if !radio}
     <!-- nas perguntas e no resultado, o texto sai da frente (dá para rever): a tela é de uma coisa só -->
-    <div class="texto" hidden={(!!perguntas?.length || !!resultado) && !radio && !revendo}>
+    <div class="texto" hidden={(!!perguntas?.length || !!resultado) && !revendo}>
     {#key t.id}
-      <TocadorFrases {frases} bind:atual mostrarTexto={!radio || mostrarTextoRadio} comecar={radio} onfim={radio ? () => montarPerguntas(2) : undefined} />
+      <TocadorFrases {frases} bind:atual />
     {/key}
-    {#if radio}
-      <button class="v-op" role="switch" aria-checked={mostrarTextoRadio} onclick={() => (mostrarTextoRadio = !mostrarTextoRadio)}><span>Mostrar o texto</span><i class="v-chave"></i></button>
-      {#if tocandoRadio && !perguntas && !resultado}<button class="v-contorno" onclick={() => montarPerguntas(2)}>Ir para as perguntas</button>{/if}
-    {:else}
       {#if t.texto_pt}
         <button class="v-op" role="switch" aria-checked={mostrarPt} onclick={() => (mostrarPt = !mostrarPt)}><span>Mostrar a tradução</span><i class="v-chave"></i></button>
         {#if mostrarPt}<p class="pt">{t.texto_pt}</p>{/if}
       {/if}
       {#if !perguntas && !resultado}<button class="v-grande" onclick={() => { revendo = false; montarPerguntas(4); }}>Responder às perguntas</button>{/if}
-    {/if}
     </div>
+    {/if}
     {#if perguntas}
       {#if perguntas.length}<PerguntasTexto {perguntas} onfim={fimDasPerguntas} />
         {#if !radio}<button class="v-quieto" onclick={() => { revendo = !revendo; if (revendo) scrollTo(0, 0); }}>{revendo ? "Esconder o texto" : "Rever o texto"}</button>{/if}
@@ -152,7 +161,7 @@
         {/snippet}
       </Fim>
     {/if}
-    {#if !perguntas && !resultado}<p class="v-credito">Texto do Ritfer (CC0); áudio gerado com Kokoro-82M.</p>{/if}
+    {#if !radio && !perguntas && !resultado}<p class="v-credito">Texto do Ritfer (CC0); áudio gerado com Kokoro-82M.</p>{/if}
   {/if}
 </Exercicio>
 

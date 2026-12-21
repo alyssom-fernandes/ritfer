@@ -45,5 +45,6 @@
     margin: 0 calc(-1 * var(--e5)) calc(-1 * var(--e5));
     padding: var(--e3) var(--e5) var(--e5);
     background: var(--folha);
+    display: grid; grid-template-columns: 1fr auto; gap: 8px;
   }
 </style>
