@@ -7,13 +7,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
+  import { imersao } from "../imersao.svelte";
   import Dica from "../Dica.svelte";
   import { onMount } from "svelte";
   import { nucleo, type Baralho } from "../nucleo";
   import { lerChave, lerPref, nomeDoArquivo, sintetizar } from "../vozGoogle";
   import { recalcular, lema, type Conhecimento } from "./conhecidas";
   import {
-    adivinharSignificado, camposIdioma, CHAVE_NOTA_IDIOMA, usarNotaIdioma, candidatas, comNegrito, definicaoMaisSimples, sentidoPelaTraducao, etiquetasDe, frenteAudioHtml, frenteHtml, tokensPt, verbete, versoAudioHtml, versoHtml,
+    adivinharSignificado, camposIdioma, glosas, CHAVE_NOTA_IDIOMA, usarNotaIdioma, candidatas, comNegrito, definicaoMaisSimples, sentidoPelaTraducao, etiquetasDe, frenteAudioHtml, frenteHtml, tokensPt, verbete, versoAudioHtml, versoHtml,
     type Candidata, type Rascunho,
   } from "./fabrica";
   import { frequencia, type Verbete } from "./pacote";
@@ -68,8 +70,10 @@
   const mostradas = $derived(lista.slice(pagina * 5, pagina * 5 + 5));
 
   function nomes(b: Baralho[], pai = ""): string[] {
-    return b.flatMap((x) => (x.filtrado ? [] : [x.nome, ...nomes(x.filhos)]));
+    // o nome vem só com a última parte: sem o do pai, o cartão iria para um baralho novo
+    return b.flatMap((x) => { const n = pai ? `${pai}::${x.nome}` : x.nome; return x.filtrado ? [] : [n, ...nomes(x.filhos, n)]; });
   }
+  onMount(() => imersao.entrar());
   onMount(async () => {
     freq = await frequencia();
     const r = await nucleo.baralhos().catch(() => null);
@@ -158,168 +162,127 @@
   }
 </script>
 
-<div class="fabrica">
-  <button class="voltar-pagina" onclick={onvoltar}>‹ Voltar</button>
-  <p class="passo">Palavra {i + 1} de {alvos.length}{criados ? `; ${criados} ${criados > 1 ? "cartões criados" : "cartão criado"}` : ""}</p>
-  <h1 lang="en">{lema(alvo)} {#if v?.ipa}<span class="ipa">{v.ipa}</span>{/if}</h1>
+<div class="v-pagina fabrica">
+  {#if rascunho}<button class="v-voltar" onclick={() => (rascunho = null)}><Icone nome="voltar" tamanho={20} />Frases</button>
+  {:else}<button class="v-voltar" onclick={onvoltar}><Icone nome="voltar" tamanho={20} />Voltar</button>{/if}
+  {#if alvos.length > 1 || criados}<p class="v-rot">Palavra {i + 1} de {alvos.length}{criados ? `, ${criados} ${criados > 1 ? "cartões criados" : "cartão criado"}` : ""}</p>{/if}
+  <h1 tabindex="-1" lang="en">{lema(alvo)}{#if v?.ipa}{" "}<small>{v.ipa}</small>{/if}</h1>
   {#if v}
-    <p class="sentido-curto">{[...new Set(v.sentidos.slice(0, 2).flatMap((s) => s.pt.length ? s.pt.slice(0, 3) : [s.defs[0]]))].join(", ")}</p>
+    <p class="v-intro">{glosas(v, 4, 2).join(", ") || v.sentidos[0]?.defs[0]}</p>
   {/if}
-  {#if aviso}<p class="aviso" role="status">{aviso}</p>{/if}
+  {#if aviso}<p class="v-erro" role="status">{aviso}</p>{/if}
 
   {#if carregando}
-    <p class="nota">Procurando frases…</p>
+    <p class="v-apoio" aria-busy="true">Procurando frases…</p>
   {:else if !rascunho}
     {#if !lista.length}
-      <p class="nota">Nenhuma frase do acervo tem esta palavra.{temIa ? "" : " Com uma chave grátis da Groq (Dados > Frases por IA), o app pode gerar frases simples com ela."}</p>
+      <h2>Nenhuma frase com esta palavra</h2>
+      <p class="v-apoio">{temIa ? "A IA pode escrever frases simples com ela." : "Com uma chave grátis da Groq (Ajustes, IA), o app escreve frases simples com ela."}</p>
     {:else}
-      <p class="instrucao">Escolha a frase em que você entende tudo, menos a palavra.</p>
-      <ol class="frases">
+      <h2>Em qual frase só esta palavra é nova?</h2>
+      <ol class="v-linhas frases">
         {#each mostradas as c (c.frase.enId)}
-          <li>
-            <button onclick={() => escolher(c)}>
-              <span class="en" lang="en">{@html comNegrito(c.frase.en, c.forma)}{#if c.frase.enId.startsWith("ia-")} <span class="selo">gerada por IA</span>{/if}</span>
-              <span class="pt">{c.frase.pt}</span>
-              <span class="novas" class:zero={!c.novas.length}>
-                {c.novas.length ? `+${c.novas.length} palavra${c.novas.length > 1 ? "s" : ""} nova${c.novas.length > 1 ? "s" : ""}: ${c.novas.join(", ")}` : "só esta palavra é nova"}
-              </span>
-            </button>
-          </li>
+          <li><button onclick={() => escolher(c)}><span>
+            <span class="en" lang="en">{@html comNegrito(c.frase.en, c.forma)}</span>
+            <em>{c.frase.pt}</em>
+            <em class:so={!c.novas.length}>{c.novas.length ? `Também ${c.novas.length > 1 ? "novas" : "nova"}: ${c.novas.join(", ")}` : "Só esta palavra é nova"}{c.frase.enId.startsWith("ia-") ? ". Escrita por IA" : ""}</em>
+          </span></button></li>
         {/each}
       </ol>
-      <div class="linha">
-        <button onclick={() => (pagina = (pagina + 1) * 5 < lista.length ? pagina + 1 : 0)} disabled={lista.length <= 5}>
-          {(pagina + 1) * 5 < lista.length ? "Outras 5" : "Voltar às primeiras"}
-        </button>
-        <span class="nota">{lista.length} frases com esta palavra</span>
-      </div>
+      {#if lista.length > 5}<button class="v-contorno" onclick={() => { pagina = (pagina + 1) * 5 < lista.length ? pagina + 1 : 0; scrollTo(0, 0); }}>{(pagina + 1) * 5 < lista.length ? "Ver outras frases" : "Voltar às primeiras"}</button>{/if}
     {/if}
-    {#if temIa}
-      <button class="discreto" onclick={gerarIa} disabled={gerando}>{gerando ? "Gerando…" : "Gerar frases com IA"}</button>
-    {/if}
-    <button class="discreto" onclick={proxima}>Pular esta palavra</button>
+    {#if temIa}<button class="v-quieto" onclick={gerarIa} disabled={gerando}>{gerando ? "Escrevendo…" : "Escrever frases com IA"}</button>{/if}
+    <button class="v-quieto" onclick={proxima}>Pular esta palavra</button>
   {:else}
     {@const r = rascunho}
-    <div class="nivel" role="radiogroup" aria-label="Formato do cartão">
-      <button role="radio" aria-checked={r.nivel === 1} class:marcado={r.nivel === 1} onclick={() => (r.nivel = 1)}>Nível 1: tradução</button>
-      <button role="radio" aria-checked={r.nivel === 2} class:marcado={r.nivel === 2} onclick={() => (r.nivel = 2)}>Nível 2: definição e fonética</button>
-    </div>
-    <div class="previa">
-      <div class="lado">
+    <div class="v-escreve">
+      <div class="face">
         <span class="rotulo">Frente</span>
-        <p class="en" lang="en">{@html comNegrito(r.frase.en, r.forma)}</p>
+        <p class="fixo" lang="en">{@html comNegrito(r.frase.en, r.forma)}</p>
       </div>
-      <div class="lado">
-        <span class="rotulo">Verso {#if r.nivel === 1}<Dica rotulo="Negrito no verso" texto="Toque nas palavras da tradução para pôr ou tirar o negrito do significado." />{/if}</span>
+      <div class="face">
+        <span class="rotulo">Verso</span>
         {#if r.nivel === 1}
-          <p class="pt">
+          <p class="fixo pt">
             {#each tokensPt(r.frase.pt) as t, idx (idx)}
-              {#if t.palavra}<button class="tok" class:negrito={r.destaquePt.includes(idx)} onclick={() => alternarDestaque(idx)}>{t.t}</button>{:else}{t.t}{/if}
+              {#if t.palavra}<button class="tok" class:negrito={r.destaquePt.includes(idx)} aria-pressed={r.destaquePt.includes(idx)} onclick={() => alternarDestaque(idx)}>{t.t}</button>{:else}{t.t}{/if}
             {/each}
           </p>
-
         {:else}
-          <p class="v2"><b lang="en">{r.alvo}</b> {r.ipa}<br>{r.definicao ? `(${r.definicao}) ` : ""}{r.significados}</p>
-          {#if v && v.sentidos.length > 1}
-            <label>Sentido
-              <select value={r.sentido} onchange={(e) => trocarSentido(Number(e.currentTarget.value))}>
-                {#each v.sentidos as s, n (n)}<option value={n}>{s.classe}: {s.pt.slice(0, 2).join(" / ") || s.defs[0].slice(0, 50)}</option>{/each}
-              </select>
-            </label>
-          {/if}
-          <label>Fonética <input bind:value={r.ipa} /></label>
-          {#if v && v.sentidos[r.sentido]?.defs.length > 1}
-            <label>Outras definições deste sentido
-              <select onchange={(e) => (r.definicao = e.currentTarget.value)}>
-                {#each v.sentidos[r.sentido].defs as d (d)}<option value={d} selected={d === r.definicao}>{d}</option>{/each}
-              </select>
-            </label>
-          {/if}
-          <label>Definição em inglês <input bind:value={r.definicao} lang="en" /></label>
-          <label>Significados <input bind:value={r.significados} /></label>
+          <p class="fixo"><b lang="en">{r.alvo}</b> {r.ipa}</p>
+          {#if r.definicao}<p class="def" lang="en">{r.definicao}</p>{/if}
+          <p class="def">{r.significados}</p>
         {/if}
       </div>
     </div>
-    <div class="opcoes">
-      <label>Baralho
-        <input list="baralhos-fabrica" bind:value={baralho} />
-        <datalist id="baralhos-fabrica">{#each baralhos as b (b)}<option value={b}></option>{/each}</datalist>
-      </label>
-      <label class="check" title={temChave ? "" : "Configure a chave em Dados > Voz do Google"}>
-        <input type="checkbox" bind:checked={comAudio} disabled={!temChave} />
-        Gravar o áudio da frase com a voz do Google{temChave ? "" : " (sem chave configurada)"}
-      </label>
-      <label class="check" title="Uma nota com quatro cartões: reconhecer, completar a lacuna, ouvir e produzir. Só o primeiro começa; cada um dos outros entra quando o anterior chega a 7 dias de intervalo.">
-        <input type="checkbox" bind:checked={notaIdioma} />
-        Nota de idioma: 4 cartões liberados aos poucos (reconhecer → lacuna → ouvir → produzir)
-      </label>
-      {#if !notaIdioma}
-      <label title="Um segundo cartão, que começa só com o áudio da frase: você ouve e tenta entender antes de ver o texto">Cartão de ouvir (a frente é só o áudio)
-        <select bind:value={audioPrimeiro}>
-          <option value="nao">Não criar</option>
-          <option value="sim">Criar também</option>
-          <option value="sorteio">Sortear por palavra (experimento)</option>
-        </select>
-      </label>
-      {#if audioPrimeiro === "sorteio"}<p class="nota">Metade das palavras, ao acaso, ganha o cartão de ouvir. Em Progresso, Prática de inglês, você compara os dois grupos.</p>{/if}
-      {/if}
+    {#if r.nivel === 1}<p class="v-apoio dica-tok">Toque numa palavra do verso para pôr ou tirar o negrito do significado.</p>{/if}
+
+    <p class="v-rotulo">No verso</p>
+    <div class="v-seg formato" role="radiogroup" aria-label="O que vai no verso">
+      <button role="radio" aria-checked={r.nivel === 1} onclick={() => (r.nivel = 1)}>A tradução</button>
+      <button role="radio" aria-checked={r.nivel === 2} onclick={() => (r.nivel = 2)}>A definição</button>
     </div>
-    {#if r.frase.enId.startsWith("ia-")}
-      <p class="creditos">Frase gerada por {r.frase.enAutor}. Confira se está natural antes de criar; a nota leva a etiqueta fonte::ia.</p>
-    {:else}
-      <p class="creditos">Frase do Tatoeba (#{r.frase.enId}, de {r.frase.enAutor}; tradução de {r.frase.ptAutor}), CC BY 2.0 FR. A nota leva a etiqueta da fonte.</p>
+    {#if r.nivel === 2}
+      <div class="campos">
+        {#if v && v.sentidos.length > 1}
+          <label class="v-campo"><span>Sentido</span>
+            <select value={r.sentido} onchange={(e) => trocarSentido(Number(e.currentTarget.value))}>
+              {#each v.sentidos as s, n (n)}<option value={n}>{s.classe}: {s.pt.slice(0, 2).join(" / ") || s.defs[0].slice(0, 50)}</option>{/each}
+            </select></label>
+        {/if}
+        {#if v && v.sentidos[r.sentido]?.defs.length > 1}
+          <label class="v-campo"><span>Trocar a definição</span>
+            <select onchange={(e) => (r.definicao = e.currentTarget.value)}>
+              {#each v.sentidos[r.sentido].defs as d (d)}<option value={d} selected={d === r.definicao}>{d}</option>{/each}
+            </select></label>
+        {/if}
+        <label class="v-campo"><span>Definição em inglês</span><textarea bind:value={r.definicao} lang="en" rows="2"></textarea></label>
+        <label class="v-campo"><span>Significados</span><input bind:value={r.significados} /></label>
+        <label class="v-campo"><span>Fonética</span><input bind:value={r.ipa} /></label>
+      </div>
     {/if}
-    <div class="linha">
-      <button class="primario" onclick={criar} disabled={ocupado || !baralho.trim()}>{ocupado ? "Criando…" : "Criar o cartão"}</button>
-      <button onclick={() => (rascunho = null)}>Escolher outra frase</button>
+
+    <button class="v-grande" onclick={criar} disabled={ocupado || !baralho.trim()}>{ocupado ? "Criando…" : "Criar o cartão"}</button>
+
+    <div class="v-secoes">
+      <details>
+        <summary><span>Baralho e tipo<em>{baralho || "Escolha um baralho"}{notaIdioma ? ", 4 cartões aos poucos" : ""}</em></span></summary>
+        <label class="v-campo"><span>Baralho</span>
+          <input list="baralhos-fabrica" bind:value={baralho} />
+          <datalist id="baralhos-fabrica">{#each baralhos as b (b)}<option value={b}></option>{/each}</datalist></label>
+        <button class="v-op" role="switch" aria-checked={notaIdioma} onclick={() => (notaIdioma = !notaIdioma)}><span>Quatro cartões, um de cada vez<em>Reconhecer, completar, ouvir e produzir. O próximo entra quando o anterior chega a 7 dias</em></span><i class="v-chave"></i></button>
+        <button class="v-op" role="switch" aria-checked={comAudio} disabled={!temChave} onclick={() => (comAudio = !comAudio)}><span>Áudio da frase<em>{temChave ? "Com a voz do Google" : "Precisa da chave, em Ajustes, Voz do Google"}</em></span><i class="v-chave"></i></button>
+        {#if !notaIdioma}
+          <label class="v-campo ouvir"><span>Cartão só com o áudio na frente</span>
+            <select bind:value={audioPrimeiro}>
+              <option value="nao">Não criar</option>
+              <option value="sim">Criar também</option>
+              <option value="sorteio">Sortear por palavra (experimento)</option>
+            </select>
+            {#if audioPrimeiro === "sorteio"}<small class="v-apoio">Metade das palavras, ao acaso, ganha esse cartão. Em Progresso você compara os dois grupos.</small>{/if}</label>
+        {/if}
+      </details>
     </div>
+    <p class="v-credito">{r.frase.enId.startsWith("ia-") ? `Frase escrita por ${r.frase.enAutor}. Confira se está natural antes de criar.` : `Frase do Tatoeba (#${r.frase.enId}, de ${r.frase.enAutor}; tradução de ${r.frase.ptAutor}), CC BY 2.0 FR.`}</p>
   {/if}
 </div>
 
 <style>
-  .fabrica { max-width: 1200px; }
-  @media (min-width: 68.75em) {
-    .frases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .previa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .linha button, .discreto, .nivel button {
-    font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta);
-    padding: 8px 14px; border-radius: var(--r-controle); cursor: pointer;
-  }
-  .discreto { background: transparent; margin-top: var(--e3); }
-  .primario { background: var(--marca) !important; color: var(--marca-tinta) !important; border-color: var(--marca) !important; font-weight: 600; }
-  button:disabled { opacity: 0.5; cursor: default; }
-  .passo { color: var(--grafite); font-size: var(--t-1); margin: var(--e3) 0 0; }
-  h1 { font-size: var(--t5); margin: 0; }
-  .ipa { font-size: var(--t1); color: var(--grafite); font-weight: 400; font-stretch: normal; }
-  .sentido-curto { color: var(--grafite); margin: var(--e1) 0 var(--e4); }
-  .instrucao { font-weight: 600; }
-  .frases { list-style: none; padding: 0; display: grid; gap: var(--e2); }
-  .frases button {
-    width: 100%; text-align: left; display: grid; gap: 4px; font: inherit; color: var(--tinta);
-    background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: var(--e3); cursor: pointer;
-  }
-  .frases button:hover { border-color: var(--marca); }
-  .en { font-size: 1.12rem; }
-  .pt { color: var(--grafite); }
-  .novas { font-size: var(--t-1); color: var(--grafite); }
-  .novas.zero { color: var(--marca); font-weight: 600; }
-  .linha { display: flex; gap: var(--e2); align-items: center; flex-wrap: wrap; margin-top: var(--e3); }
-  .nota { color: var(--grafite); font-size: var(--t-1); }
-  .aviso { border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
-  .nivel { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: var(--e3); }
-  .nivel button.marcado { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  .previa { display: grid; gap: var(--e2); }
-  .lado { border: 1px solid var(--linha); border-radius: var(--r-controle); background: var(--superficie); padding: var(--e3); display: grid; gap: var(--e2); }
-  .rotulo { font-size: var(--t-1); color: var(--grafite); }
-  .lado p { margin: 0; }
-  .tok { font: inherit; background: none; border: 0; padding: 0 1px; color: inherit; cursor: pointer; border-radius: 3px; }
-  .tok:hover { background: var(--superficie-2); }
-  .tok.negrito { font-weight: 800; background: var(--marca-suave); }
-  label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); }
-  input, select { font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 6px 8px; }
-  .check { display: flex; gap: var(--e2); align-items: center; }
-  .opcoes { display: grid; gap: var(--e2); margin-top: var(--e3); }
-  .creditos { color: var(--grafite); font-size: var(--t-1); }
-  .selo { font-size: var(--t-1); color: var(--grafite); border: 1px solid var(--linha); border-radius: 999px; padding: 1px 8px; margin-left: 6px; }
+  .fabrica > .v-rot { margin-bottom: 4px; }
+  h1 small { font-size: 18px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .en { font-size: 18px; line-height: 1.4; }
+  .en :global(b), .fixo :global(b) { font-weight: 800; }
+  .so { color: var(--tinta); font-weight: 620; }
+  .fixo { max-width: none; margin: 0; }
+  .fixo.pt { line-height: 1.5; }
+  .tok { min-height: 44px; margin: -8px 0; padding: 0 1px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+  .tok.negrito { font-weight: 820; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+  .def { max-width: none; margin: 4px 0 0; font-size: 17px; line-height: 1.4; color: var(--verso-sec); }
+  .dica-tok { margin: -10px 0 22px; }
+  .formato { margin: 0 0 22px; }
+  .v-secoes { margin: 18px 0 16px; border-top: 1px solid var(--linha); }
+  .v-secoes details[open] { padding-bottom: 18px; }
+  .v-secoes details > .v-campo { margin-top: 6px; }
+  .v-op:disabled { color: var(--grafite); cursor: default; }
+  .v-secoes details > .ouvir { margin-top: 18px; }
 </style>

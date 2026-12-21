@@ -6,9 +6,9 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import { destaques, lacuna, removerDestaque, responderDestaque, vencidos, type Destaque } from "./destaques";
   import { ouvir } from "./audio";
 
@@ -54,42 +54,39 @@
 <Exercicio titulo="Destaques que voltam" {onvoltar} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
   dica="As frases que você destacou no leitor voltam em 1, 3, 7, 14, 30, 60 e 120 dias, com uma palavra escondida. Não é cartão: não mexe nas revisões. Lembrou, a próxima volta demora mais; não lembrou, volta amanhã.">
   {#if !carregado}
-    <p class="aviso" aria-busy="true">Abrindo…</p>
+    <p class="v-traducao" aria-busy="true">Abrindo…</p>
   {:else if !atual}
-    <section class="bloco">
-      <p>{total ? `Nenhum destaque para hoje (${total} guardados).` : "Nenhum destaque ainda."} No leitor, toque numa palavra e use <strong>Destacar a frase</strong> para guardar uma frase que você quer reencontrar.</p>
-    </section>
+    <div class="v-vazio"><i></i>
+      <h2 class="v-pergunta">{fila.length ? "Pronto por hoje" : total ? "Nenhuma frase volta hoje" : "Nenhuma frase destacada"}</h2>
+      <p class="v-explica">{#if total}Você tem {total} {total === 1 ? "frase destacada" : "frases destacadas"}. {/if}No leitor, toque numa palavra, abra “Mais sobre a palavra” e use “Destacar a frase” para reencontrar a frase aqui.</p>
+      <button class="v-contorno" onclick={onvoltar}>Voltar</button>
+    </div>
   {:else}
-    <section class="bloco cartao-ex">
-      <p class="fonte">{atual.fonte}</p>
-      {#if buraco && !revelado}
-        <p class="frase" lang="en">{buraco.antes}<span class="buraco">{buraco.palavra[0]}{"_".repeat(Math.max(2, buraco.palavra.length - 1))}</span>{buraco.depois}</p>
-        <label class="so-leitor" for="dest-campo">A palavra que falta</label>
-        <input id="dest-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" spellcheck="false" placeholder="A palavra que falta (ou só pense) e Enter" />
-        <button class="botao" onclick={revelar}>Mostrar <kbd>Enter</kbd></button>
-      {:else}
-        <Retorno estado={!buraco ? "info" : acertou ? "certo" : escrito.trim() ? "erro" : "info"}
-          titulo={!buraco ? "A frase" : acertou ? "Isso" : escrito.trim() ? `Era "${buraco.palavra}"` : `A palavra: "${buraco.palavra}"`}
-          acao={() => responder(true)} rotuloAcao="Lembrei" atalho="">
-          <p class="frase" lang="en">{atual.frase}</p>
-          {#snippet extra()}
-            <button class="botao" onclick={() => responder(false)}>Não lembrei</button>
-            <button class="botao" onclick={() => ouvir(atual.url ?? null, atual.frase)}>Ouvir</button>
-            <button class="botao discreto" onclick={tirar}>Tirar dos destaques</button>
-          {/snippet}
-        </Retorno>
-      {/if}
-    </section>
+    <Mesa retorno={revelado || !buraco ? { estado: !buraco || !escrito.trim() ? "info" : acertou ? "certo" : "quase", titulo: !buraco ? "Você lembrava desta frase?" : acertou ? "Certo" : escrito.trim() ? `Você escreveu “${escrito.trim()}”` : "A palavra que faltava", acao: () => responder(true), rotulo: "Lembrei" } : null}>
+      {#snippet frente()}
+        {#if buraco}<p class="v-frase" lang="en">{buraco.antes}<span class="buraco">{buraco.palavra[0]}<i style:width="{Math.max(2, buraco.palavra.length - 1) * 0.55}em"></i></span>{buraco.depois}</p>{/if}
+        <p class="v-traducao">{atual.fonte}</p>
+      {/snippet}
+      {#snippet verso()}
+        <p class="v-frase" lang="en">{#if buraco}{buraco.antes}<b>{buraco.palavra}</b>{buraco.depois}{:else}{atual.frase}{/if}</p>
+        <p class="v-traducao">{atual.fonte}</p>
+      {/snippet}
+      {#snippet pe()}
+        <label class="v-campo"><span>Que palavra falta?</span>
+          <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+        <button class="v-grande" onclick={revelar}>{escrito.trim() ? "Conferir" : "Mostrar"} <kbd>Enter</kbd></button>
+      {/snippet}
+      {#snippet extra()}
+        <button class="botao" onclick={() => responder(false)}>Não lembrei</button>
+        <button class="botao" onclick={() => ouvir(atual.url ?? null, atual.frase)}>Ouvir</button>
+      {/snippet}
+      {#snippet depois()}{#if revelado}<button class="v-quieto" onclick={tirar}>Tirar dos destaques</button>{/if}{/snippet}
+    </Mesa>
   {/if}
 </Exercicio>
 
 <style>
-  .cartao-ex { gap: var(--e3); }
-  .fonte { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .frase { font-size: var(--t2); line-height: 1.4; margin: 0; max-width: none; }
-  .buraco { color: var(--ritmo); font-weight: 700; letter-spacing: 0.08em; }
-  .campo { font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .botao { justify-self: start; }
-  .discreto { color: var(--grafite); }
-  .aviso { color: var(--grafite); }
+  .buraco { white-space: nowrap; }
+  .buraco i { display: inline-block; height: 1em; margin-left: 2px; border-bottom: 3px solid var(--dobra); vertical-align: baseline; }
+  .v-frase b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 </style>

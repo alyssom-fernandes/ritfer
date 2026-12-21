@@ -5,6 +5,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
   import { embaralhar } from "./conteudo";
   import type { Pergunta } from "./leitura";
 
@@ -38,46 +39,45 @@
 </script>
 
 {#if atual}
-  <section class="bloco perguntas" aria-live="polite">
-    <p class="conta">Pergunta {i + 1} de {perguntas.length}</p>
-    {#if atual.tipo === "lacuna"}
-      <p class="enunciado">Complete com a palavra do texto:</p>
-      <p class="frase" lang="en">{atual.antes} <span class="lacuna">{resposta ? atual.certa : "____"}</span> {atual.depois}</p>
-      <div class="ops">{#each atual.opcoes as o (o)}<button class="botao" lang="en" disabled={resposta !== null} class:certa={resposta !== null && o === atual.certa} class:errada={resposta === o && o !== atual.certa} onclick={() => responder(o)}>{o}</button>{/each}</div>
-    {:else if atual.tipo === "esta"}
-      <p class="enunciado">Qual destas frases está no texto?</p>
-      <div class="ops col">{#each atual.opcoes as o (o)}<button class="botao op" lang="en" disabled={resposta !== null} class:certa={resposta !== null && o === atual.certa} class:errada={resposta === o && o !== atual.certa} onclick={() => responder(o)}>{o}</button>{/each}</div>
-    {:else}
-      <p class="enunciado">Ponha estas frases na ordem do texto:</p>
-      <ol class="montadas">{#each ordem as k, n (k)}<li class:certa={resposta !== null && k === n} class:errada={resposta !== null && k !== n} lang="en">{atual.frases[k]}</li>{/each}</ol>
-      <div class="ops col">{#each pilha as k (k)}<button class="botao op" lang="en" onclick={() => pegar(k)}>{atual.frases[k]}</button>{/each}</div>
-      {#if resposta === "erro"}<ol class="certas" lang="en">{#each atual.frases as f (f)}<li>{f}</li>{/each}</ol>{/if}
-    {/if}
-    {#if resposta !== null}
-      <p class="veredito" class:ok={resposta === "ok" || (atual.tipo !== "ordem" && resposta === atual.certa)}>
-        {resposta === "ok" || (atual.tipo !== "ordem" && resposta === atual.certa) ? "Certo." : "Não era essa."}
-      </p>
-      <button class="botao principal" onclick={proximo}>{i + 1 >= perguntas.length ? "Ver o resultado" : "Próxima"}</button>
-    {/if}
+  {@const acertou = resposta === "ok" || (atual.tipo !== "ordem" && resposta === atual.certa)}
+  <section class="perguntas" aria-label="Pergunta {i + 1} de {perguntas.length}">
+    <Mesa retorno={resposta !== null ? { estado: acertou ? "certo" : "quase", titulo: acertou ? "Certo" : "No texto está assim", acao: proximo, rotulo: i + 1 >= perguntas.length ? "Ver o resultado" : "Próxima pergunta" } : null}>
+      {#snippet frente()}
+        <p class="v-rot">Pergunta {i + 1} de {perguntas.length}</p>
+        {#if atual.tipo === "lacuna"}
+          <p class="v-frase" lang="en">{atual.antes} <span class="lacuna"></span> {atual.depois}</p>
+        {:else if atual.tipo === "esta"}
+          <p class="v-frase">Qual destas frases está no texto?</p>
+        {:else}
+          {#if ordem.length}<ol class="montadas" lang="en">{#each ordem as k (k)}<li>{atual.frases[k]}</li>{/each}</ol>
+          {:else}<p class="v-frase">Ponha as frases na ordem do texto</p>{/if}
+        {/if}
+      {/snippet}
+      {#snippet verso()}
+        {#if atual.tipo === "lacuna"}<p class="v-frase" lang="en">{atual.antes} <b>{atual.certa}</b> {atual.depois}</p>
+        {:else if atual.tipo === "esta"}<p class="v-frase" lang="en">{atual.certa}</p>
+        {:else}<ol class="montadas" lang="en">{#each atual.frases as f (f)}<li>{f}</li>{/each}</ol>{/if}
+        {#if !acertou && atual.tipo !== "ordem"}<p class="v-traducao">Você marcou: <span lang="en">{resposta}</span></p>{/if}
+      {/snippet}
+      {#snippet pe()}
+        {#if atual.tipo === "lacuna"}
+          <div class="v-ops curtas" class:tres={atual.opcoes.length === 3}>{#each atual.opcoes as o (o)}<button lang="en" onclick={() => responder(o)}>{o}</button>{/each}</div>
+        {:else if atual.tipo === "esta"}
+          <div class="v-ops">{#each atual.opcoes as o (o)}<button lang="en" onclick={() => responder(o)}>{o}</button>{/each}</div>
+        {:else}
+          <div class="v-ops">{#each pilha as k (k)}<button lang="en" onclick={() => pegar(k)}>{atual.frases[k]}</button>{/each}</div>
+        {/if}
+      {/snippet}
+    </Mesa>
   </section>
 {/if}
 
 <style>
-  .perguntas { gap: var(--e3); }
-  .conta { font-variant-numeric: tabular-nums; }
-  .enunciado { color: var(--tinta) !important; font-weight: 600; font-size: var(--t0) !important; }
-  .frase { font-size: var(--t1); margin: 0; line-height: 1.5; }
-  .lacuna { border-bottom: 2px solid var(--marca); padding: 0 6px; font-weight: 700; color: var(--marca); }
-  .ops { display: flex; flex-wrap: wrap; gap: var(--e2); }
-  .ops.col { display: grid; }
-  .op { justify-content: flex-start; text-align: left; }
-  .botao:disabled { opacity: 1; }
-  .certa { box-shadow: inset 0 0 0 2px var(--nota-3) !important; }
-  .errada { box-shadow: inset 0 0 0 2px var(--nota-1) !important; }
-  .montadas { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
-  .montadas li { padding: 4px 8px; border-radius: var(--r-mini); }
-  .certas { margin: 0; padding-left: 1.4em; color: var(--grafite); }
-  .veredito { font-weight: 650; color: var(--nota-1-texto) !important; font-size: var(--t0) !important; }
-  .veredito.ok { color: var(--nota-3-texto) !important; }
-  .perguntas > .botao { justify-self: start; }
+  .perguntas { margin: 8px -8px 0; }
+  .perguntas :global(.cartao) { min-height: max(260px, calc(var(--alto, 100dvh) - 480px)); }
+  .lacuna { display: inline-block; min-width: 3em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
+  .v-frase b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .montadas { margin: 0; padding: 0 0 0 1.4em; font-size: 18px; line-height: 1.4; font-weight: 580; }
+  .montadas li { padding: 7px 0 7px 4px; }
+  .montadas li::marker { color: var(--grafite); }
 </style>

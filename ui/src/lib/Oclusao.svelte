@@ -133,15 +133,29 @@
 
 <svelte:window onkeydown={tecla} />
 
-<div class="pagina oclusao">
-  <button class="voltar-pagina" onclick={onvoltar}><Icone nome="voltar" tamanho={18} /> Baralhos</button>
-  <header class="pagina-cabeca">
-    <h1 tabindex="-1" class="com-dica">Cartão com imagem <Dica rotulo="Como funciona" texto="Esconda partes de uma imagem (um mapa, um esquema, uma foto). Cada máscara vira um cartão: você vê a imagem com aquela parte coberta e tenta lembrar o que está embaixo. A nota usa o tipo do próprio Anki (oclusão de imagem) e funciona igual no Anki do computador." /></h1>
-  </header>
+<div class="v-pagina oclusao">
+  <button class="v-voltar" onclick={onvoltar}><Icone nome="voltar" tamanho={20} />Baralhos</button>
+  <h1 tabindex="-1" class="com-dica">Cartão com imagem <Dica rotulo="Como funciona" texto="Esconda partes de uma imagem (um mapa, um esquema, uma foto). Cada máscara vira um cartão: você vê a imagem com aquela parte coberta e tenta lembrar o que está embaixo. A nota usa o tipo do próprio Anki (oclusão de imagem) e funciona igual no Anki do computador." /></h1>
+  {#if aviso}<p class="feito" role="status">{aviso}</p>{/if}
 
-  <div class="com-painel">
-    <div class="area">
-      {#if url}
+  {#if !url}
+    <p class="v-intro">Cubra partes de uma imagem. Cada parte coberta vira um cartão.</p>
+    <label class="escolher v-arquivo">
+      <!-- a peça vazada, com uma parte coberta: o que a tela faz -->
+      <span class="amostra" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>Escolher uma imagem</strong>
+      <span class="tipos">PNG, JPG, WebP ou GIF</span>
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange={escolher} />
+    </label>
+  {:else}
+    <div class="mesa-imagem">
+      <div class="area">
+        <div class="v-seg" role="radiogroup" aria-label="Forma da máscara">
+          {#each FERRAMENTAS as f (f.id)}
+            <button role="radio" aria-checked={ferramenta === f.id && !mover} onclick={() => { ferramenta = f.id; mover = false; poligono = []; }} title="{f.nome} ({f.tecla})">{f.nome}</button>
+          {/each}
+          <button class="so-toque" role="radio" aria-checked={mover} onclick={() => { mover = true; poligono = []; }}>Rolar</button>
+        </div>
         <div class="caixa" class:poligono={ferramenta === "polygon"} class:mover bind:this={caixa} style:width={larguraCaixa}
           onpointerdown={baixo} onpointermove={move} onpointerup={cima} onpointercancel={() => (desenhando = null)} ondblclick={() => ferramenta === "polygon" && fecharPoligono()}
           role="application" aria-label="Imagem: desenhe uma máscara com a ferramenta {FERRAMENTAS.find((f) => f.id === ferramenta)?.nome}">
@@ -174,138 +188,68 @@
             <span class="ponto" class:primeiro={i === 0} style:left="{p[0] * 100}%" style:top="{p[1] * 100}%"></span>
           {/each}
         </div>
-      {:else}
-        <label class="vazio">
-          <Icone nome="imagem" tamanho={40} />
-          <strong>Escolher uma imagem</strong>
-          <span>PNG, JPG, WebP ou GIF</span>
-          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange={escolher} />
-        </label>
-      {/if}
+        <p class="v-apoio" aria-live="polite">
+          {#if mover}O dedo rola a página. Escolha uma forma para voltar a desenhar.
+          {:else if ferramenta === "polygon"}{poligono.length ? `${poligono.length} pontos. Toque no primeiro para fechar.` : "Toque para pôr cada ponto."}
+          {:else}Arraste sobre a imagem para cobrir uma parte.{/if}
+        </p>
+      </div>
+      <div class="lado">
+        {#if mascaras.length}
+          <ul class="mascaras" aria-label="Partes cobertas">
+            {#each mascaras as m, i (i)}<li><button onclick={() => (mascaras = mascaras.filter((_, j) => j !== i))} aria-label="Descobrir a parte {i + 1} ({m.forma === "rect" ? "retângulo" : m.forma === "ellipse" ? "elipse" : "polígono"})">{i + 1}<Icone nome="fechar" tamanho={16} /></button></li>{/each}
+          </ul>
+        {/if}
+        <button class="v-grande" onclick={criar} disabled={ocupado || !mascaras.length || !baralho.trim()}>{ocupado ? "Criando…" : mascaras.length ? `Criar ${mascaras.length} ${mascaras.length > 1 ? "cartões" : "cartão"}` : "Criar os cartões"}</button>
+        <label class="v-quieto v-arquivo">Trocar a imagem<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange={escolher} /></label>
+        <label class="v-campo"><span>Baralho</span><input bind:value={baralho} /></label>
+        <div class="v-secoes">
+          <details>
+            <summary><span>Título e texto do verso<em>{cabecalho || extra ? [cabecalho, extra].filter(Boolean).join(", ") : "Opcional"}</em></span></summary>
+            <label class="v-campo"><span>Título na frente</span><input bind:value={cabecalho} /></label>
+            <label class="v-campo"><span>Texto no verso</span><input bind:value={extra} /></label>
+          </details>
+        </div>
+      </div>
     </div>
-
-    <aside class="painel">
-      {#if url}
-        <section class="bloco" aria-labelledby="t-ferr-oc">
-          <h2 id="t-ferr-oc">Desenhar</h2>
-          <div class="ferramentas" role="radiogroup" aria-label="Forma da máscara">
-            {#each FERRAMENTAS as f (f.id)}
-              <button role="radio" aria-checked={ferramenta === f.id} class:ativa={ferramenta === f.id}
-                onclick={() => { ferramenta = f.id; poligono = []; }} title="{f.nome} ({f.tecla})">
-                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-                  {#if f.id === "rect"}<rect x="2.5" y="4" width="13" height="10" rx="1" />{:else if f.id === "ellipse"}<ellipse cx="9" cy="9" rx="6.5" ry="5" />{:else}<path d="M3 13.5 5 4l7 1.5 3 7-6 2.5Z" />{/if}
-                </svg>
-                {f.nome}
-              </button>
-            {/each}
-          </div>
-          <div class="modo-toque" role="radiogroup" aria-label="O dedo sobre a imagem">
-            <button role="radio" aria-checked={!mover} class:ativa={!mover} onclick={() => (mover = false)}>Desenhar</button>
-            <button role="radio" aria-checked={mover} class:ativa={mover} onclick={() => { mover = true; poligono = []; }}>Rolar</button>
-          </div>
-          <p class="estado" aria-live="polite">
-            {#if mover}
-              O dedo rola a página. Toque em Desenhar para voltar.
-            {:else if ferramenta === "polygon"}
-              {poligono.length ? `${poligono.length} pontos. Clique no primeiro ponto ou aperte Enter para fechar.` : "Clique para pôr cada ponto."}
-            {:else}
-              Arraste sobre a imagem.
-            {/if}
-          </p>
-          {#if mascaras.length}
-            <ol class="lista">
-              {#each mascaras as m, i (i)}
-                <li>
-                  <span>{i + 1}. {m.forma === "rect" ? "Retângulo" : m.forma === "ellipse" ? "Elipse" : "Polígono"}</span>
-                  <button onclick={() => (mascaras = mascaras.filter((_, j) => j !== i))} aria-label="Apagar a máscara {i + 1}"><Icone nome="fechar" tamanho={16} /></button>
-                </li>
-              {/each}
-            </ol>
-          {/if}
-          <label class="botao trocar">Trocar a imagem <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange={escolher} /></label>
-        </section>
-      {/if}
-      <section class="bloco" aria-labelledby="t-nota-oc">
-        <h2 id="t-nota-oc">Nota</h2>
-        <label>Baralho <input bind:value={baralho} /></label>
-        <details class="mais-opcoes">
-          <summary>Título e texto extra (opcional)</summary>
-          <label>Título na frente <input bind:value={cabecalho} /></label>
-          <label>Texto extra no verso <input bind:value={extra} /></label>
-        </details>
-        <button class="botao principal" onclick={criar} disabled={ocupado || !mascaras.length || !baralho.trim()}>
-          {ocupado ? "Criando…" : mascaras.length ? `Criar ${mascaras.length} ${mascaras.length > 1 ? "cartões" : "cartão"}` : "Criar os cartões"}
-        </button>
-        {#if aviso}<p class="aviso" role="status">{aviso}</p>{/if}
-      </section>
-    </aside>
-  </div>
+  {/if}
 </div>
 
 <style>
-  .area { min-width: 0; }
-  .vazio {
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: var(--e2);
-    min-height: 420px;
-    border: 2px dashed var(--linha-forte);
-    border-radius: var(--r-palco);
-    color: var(--grafite);
-    cursor: pointer;
-    text-align: center;
-  }
-  .vazio:hover, .vazio:focus-within { border-color: var(--marca); color: var(--tinta); }
-  .vazio strong { font-size: var(--t1); color: var(--tinta); }
-  .vazio input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .vazio:has(input:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
-  .oclusao { --alto-imagem: calc(100dvh - 240px); }
+  .oclusao { --alto-imagem: 56dvh; }
+  .escolher { position: relative; min-height: min(440px, 56dvh); padding: 34px 24px; display: grid; justify-items: center; align-content: center; gap: 6px; border-radius: 24px; background: var(--superficie); text-align: center; cursor: pointer; }
+  .escolher strong { margin-top: 24px; font-size: 23px; font-weight: 740; font-stretch: 109%; letter-spacing: -0.015em; }
+  .tipos { font-size: 15px; color: var(--grafite); }
+  .escolher input { height: 100%; }
+  .amostra { position: relative; width: 190px; height: 132px; border: 3px solid var(--campo); border-radius: 18px; }
+  .amostra i { position: absolute; border-radius: 9px; background: var(--peca); }
+  .amostra i:nth-child(1) { left: 20px; top: 22px; width: 62px; height: 34px; }
+  .amostra i:nth-child(2) { right: 20px; top: 40px; width: 46px; height: 58px; }
+  .amostra i:nth-child(3) { left: 34px; bottom: 20px; width: 74px; height: 26px; background: none; border: 2.5px dashed var(--campo); }
+  .feito { margin: 0 0 18px; font-size: 16px; font-weight: 660; }
+  .mesa-imagem, .area { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .area .v-seg { margin: 0; }
+  .so-toque { display: none; }
+  @media (pointer: coarse) { .so-toque { display: block; } }
+  .mascaras { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .mascaras button { min-width: 62px; min-height: 46px; padding: 0 10px 0 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; border-radius: 12px; background: var(--frente); color: var(--frente-texto); font: inherit; font-weight: 720; cursor: pointer; }
+  .lado { display: grid; gap: 6px; align-content: start; }
+  .lado .v-campo { margin: 14px 0 6px; }
+  .lado details .v-campo { margin: 4px 0 16px; }
+  /* as máscaras têm as cores do Anki: é assim que o cartão vai aparecer */
   .caixa.mover { touch-action: auto; cursor: default; }
-  .modo-toque { display: none; }
-  .caixa { position: relative; display: block; max-width: 100%; touch-action: none; cursor: crosshair; user-select: none; border-radius: var(--r-mini); overflow: hidden; }
+  .caixa { position: relative; display: block; max-width: 100%; margin: 0 auto; touch-action: none; cursor: crosshair; user-select: none; border-radius: 10px; overflow: hidden; }
   .caixa img { display: block; width: 100%; height: auto; }
   .camada { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .camada .m { fill: rgb(255 142 142 / 0.88); stroke: #212121; stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .camada .m.nova { fill: rgb(255 142 142 / 0.45); stroke-dasharray: 4 3; }
   .camada .m.aberta { fill: none; stroke: #ff3d3d; stroke-width: 2px; }
-  .numero { position: absolute; transform: translate(4px, 2px); font-size: 12px; font-weight: 750; color: #212121; pointer-events: none; }
+  .numero { position: absolute; transform: translate(4px, 2px); font-size: 13px; font-weight: 750; color: #212121; pointer-events: none; }
   .ponto { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #ff3d3d; border: 1.5px solid #fff; pointer-events: none; }
   .ponto.primeiro { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; border: 3px solid #ff3d3d; }
-  .ferramentas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .ferramentas button {
-    display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--linha-forte); border-radius: var(--r-controle);
-    background: none; color: var(--grafite); font: inherit; font-size: var(--t-1); font-weight: 620; cursor: pointer;
-  }
-  .ferramentas button:hover { color: var(--tinta); }
-  .ferramentas button.ativa { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
-  .estado { margin: 0; color: var(--grafite); font-size: var(--t-1); min-height: 2.6em; }
-  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 180px; overflow: auto; }
-  .lista li { display: flex; align-items: center; justify-content: space-between; font-size: var(--t-1); padding: 2px 0 2px 2px; }
-  .lista button { border: 0; background: none; color: var(--grafite); cursor: pointer; padding: 4px; border-radius: var(--r-mini); display: grid; }
-  .lista button:hover { color: var(--tinta); background: var(--superficie-2); }
-  label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 560; }
-  label input:not([type="file"]) { font: inherit; font-size: var(--t0); color: var(--tinta); background: var(--papel); border: 1px solid var(--linha-forte); border-radius: var(--r-controle); padding: 8px 10px; }
-  .trocar { display: inline-flex; justify-self: start; font-size: var(--t0); color: var(--tinta); }
-  .trocar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .trocar:has(input:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
-  .mais-opcoes summary { cursor: pointer; font-size: var(--t-1); color: var(--grafite); font-weight: 600; }
-  .mais-opcoes[open] { display: grid; gap: var(--e2); }
-  .aviso { margin: 0; border-left: 3px solid var(--marca); padding-left: var(--e2); color: var(--tinta) !important; }
-  @media (pointer: coarse) {
-    .ferramentas button { min-height: 52px; }
-    .lista button { min-width: 44px; min-height: 44px; place-items: center; margin: -6px 0; }
-    .lista li { padding-block: 0; }
-    .modo-toque { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: var(--r-controle); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-    .modo-toque button { min-height: 44px; border: 0; background: none; border-radius: 10px; font: inherit; font-weight: 620; color: var(--grafite); cursor: pointer; }
-    .modo-toque button.ativa { background: var(--tinta); color: var(--papel); }
-  }
-  /* celular: as ferramentas vêm antes da imagem (é preciso escolher antes de desenhar); a imagem não
-     passa de 60 % da tela, para a página ainda rolar pela margem e o botão Criar aparecer */
-  @media (max-width: 68.6875em) {
-    .oclusao { --alto-imagem: 60dvh; }
-    .com-painel { gap: var(--e4); }
-    .painel { display: contents; }
-    .painel > .bloco:first-child:not(:last-child) { order: -1; }
+  @media (min-width: 68.75em) {
+    .oclusao { --alto-imagem: calc(100dvh - 280px); }
+    .oclusao > :global(.mesa-imagem) { max-width: 1100px; }
+    .mesa-imagem { grid-template-columns: minmax(0, 1fr) 320px; gap: 34px; align-items: start; }
   }
 </style>

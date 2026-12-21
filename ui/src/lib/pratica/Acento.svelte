@@ -6,8 +6,10 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import BotaoOuvir from "./BotaoOuvir.svelte";
+  import Fim from "./Fim.svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import { embaralhar } from "./conteudo";
   import { registrar } from "./armazem";
   import { falar, temVoz } from "../voz";
@@ -67,41 +69,44 @@
 <Exercicio titulo="Acento dos cognatos" {onvoltar} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
   dica="Palavras parecidas com o português costumam levar o acento em outra sílaba. Ouça, escolha a sílaba forte e repita em voz alta, exagerando a forte e engolindo as fracas.">
   {#if !temVoz()}
-    <section class="bloco"><p>Este exercício usa a voz do sistema, que não está disponível neste navegador.</p></section>
+    <div>
+      <h2 class="v-pergunta">Falta a voz do sistema</h2>
+      <p class="v-explica">Este exercício usa a voz em inglês do aparelho, que não está disponível neste navegador.</p>
+    </div>
   {:else if atual}
-    <section class="bloco cartao-ex">
-      <p class="tipo">Qual sílaba é a forte?</p>
-      <div class="silabas" role="group" aria-label="Sílabas de {palavra(atual)}">
-        {#each atual.en as s, n (n)}
-          <button class="botao silaba" class:certa={escolha !== null && n === atual.forte} class:errada={escolha === n && n !== atual.forte}
-            disabled={escolha !== null} onclick={() => escolher(n)} lang="en">{s}</button>
-        {/each}
-      </div>
-      <button class="botao pequeno" onclick={ouvir}>Ouvir de novo</button>
-      {#if escolha !== null}
-        <Retorno estado={escolha === atual.forte ? "certo" : "erro"} titulo={escolha === atual.forte ? "Certo" : "A forte é outra"} acao={proximo} rotuloAcao="Próxima"
-          anuncio={`A sílaba forte é ${atual.en[atual.forte]}.`}>
-          <p class="modelo" lang="en">{#each atual.en as s, n (n)}{#if n}<span class="ponto">·</span>{/if}{#if n === atual.forte}<strong>{s.toUpperCase()}</strong>{:else}{s}{/if}{/each}</p>
-          {#if atual.pt}<p>Em português: {atual.pt}.</p>{/if}
-          <p>Agora diga em voz alta duas vezes, com a sílaba forte bem marcada.</p>
-        </Retorno>
-      {/if}
-    </section>
+    <Mesa retorno={escolha !== null ? { estado: escolha === atual.forte ? "certo" : "quase", titulo: escolha === atual.forte ? "Certo" : `Você marcou “${atual.en[escolha]}”`, anuncio: `A sílaba forte é ${atual.en[atual.forte]}.`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
+      {#snippet frente()}
+        <BotaoOuvir ontocar={ouvir} />
+      {/snippet}
+      {#snippet verso()}
+        <p class="palavra" lang="en">{#each atual.en as s, n (n)}{#if n === atual.forte}<strong>{s}</strong>{:else}<span>{s}</span>{/if}{/each}</p>
+        {#if atual.pt}<p class="v-traducao">Em português: {atual.pt}.</p>{/if}
+        <p class="v-traducao">Agora diga duas vezes em voz alta, com a sílaba forte bem marcada.</p>
+      {/snippet}
+      {#snippet pe()}
+        <p class="v-grava-rotulo">Qual sílaba é a forte?</p>
+        <div class="silabas" role="group" aria-label="Sílabas de {palavra(atual)}" lang="en">
+          {#each atual.en as s, n (n)}<button onclick={() => escolher(n)}>{s}</button>{/each}
+        </div>
+      {/snippet}
+      {#snippet extra()}<button class="botao" onclick={ouvir}>Ouvir de novo</button>{/snippet}
+    </Mesa>
   {:else}
-    <section class="bloco fim">
-      <h2>{acertos} de {fila.length} certas</h2>
-      <div class="acoes"><button class="botao principal" onclick={outra}>Outra rodada</button><button class="botao" onclick={onvoltar}>Voltar</button></div>
-    </section>
+    <Fim numero="{acertos} de {fila.length}" titulo="sílabas certas" certas={acertos} total={fila.length}>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={outra}>Outra rodada</button>
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
+      {/snippet}
+    </Fim>
   {/if}
 </Exercicio>
 
 <style>
-  .cartao-ex { gap: var(--e3); }
-  .tipo { color: var(--grafite); font-weight: 600; margin: 0; }
-  .silabas { display: flex; flex-wrap: wrap; gap: var(--e2); }
-  .silaba { font-size: var(--t2); min-width: 64px; }
-  .silaba:disabled { opacity: 1; cursor: default; }
-  .modelo { font-size: var(--t2); margin: 0; }
-  .ponto { color: var(--grafite); padding: 0 2px; }
-  .fim .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
+  /* a palavra inteira, partida nas sílabas: as peças se encostam como as letras */
+  .silabas { display: flex; gap: 3px; }
+  .silabas button { flex: 1 1 auto; min-width: 48px; min-height: 92px; padding: 0 6px; border: 0; border-radius: 6px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: clamp(21px, 6.6vw, 27px); font-weight: 730; font-stretch: 107%; letter-spacing: -0.01em; cursor: pointer; }
+  .silabas button:first-child { border-radius: 20px 6px 6px 20px; }
+  .silabas button:last-child { border-radius: 6px 20px 20px 6px; }
+  .palavra { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; font-size: clamp(34px, 11vw, 46px); line-height: 1.05; font-weight: 520; letter-spacing: -0.02em; }
+  .palavra strong { font-size: 1.28em; font-weight: 800; font-stretch: 112%; }
 </style>

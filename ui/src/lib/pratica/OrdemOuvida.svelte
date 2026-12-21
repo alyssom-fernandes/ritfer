@@ -6,9 +6,11 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import BotaoOuvir from "./BotaoOuvir.svelte";
+  import Fim from "./Fim.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { eventos, registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
@@ -73,61 +75,57 @@
   function proximo() { parar(); i++; preparar(); }
 </script>
 
-<Exercicio titulo="Tocar o que ouviu" onvoltar={nivel ? () => { parar(); nivel = 0; } : onvoltar} voltar={nivel ? "Tocar o que ouviu" : "Praticar"}
+<Exercicio titulo="Tocar o que ouviu" onvoltar={nivel ? () => { parar(); nivel = 0; } : onvoltar} voltar={nivel ? "Níveis" : "Praticar"}
   progresso={nivel && atual ? `${i + 1} de ${fila.length}` : ""}
   dica="Ouça a frase e toque nas palavras na ordem em que ouviu. Duas palavras não estão na frase. Treina separar as palavras da fala ligada, antes do ditado.">
   {#if !nivel}
-    <div class="escolha">
-      {#each [1, 2, 3, 4] as n (n)}
-        <button class="botao" onclick={() => comecar(n)}>Nível {n}</button>
-      {/each}
+    <div>
+      <h2 class="v-pergunta">Quantas palavras você já conhece?</h2>
+      <ul class="v-linhas">
+        {#each ["As 300 palavras mais comuns", "Até 800 palavras", "Até 2.000 palavras", "Até 5.000 palavras"] as rotulo, n (n)}
+          <li><button onclick={() => comecar(n + 1)}><span>{rotulo}</span><small>Nível {n + 1}</small></button></li>
+        {/each}
+      </ul>
     </div>
   {:else if atual}
-    <section class="bloco cartao-ex">
-      <div class="linha">
-        <button class="botao principal" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir</button>
-        <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en, 0.75)}>Ouvir devagar</button>
-      </div>
-      <div class="montada" aria-label="A frase que você montou" aria-live="polite">
-        {#each montada as m, k (m.id)}
-          <button class="bloco-palavra usado" onclick={() => tirar(k)} lang="en">{m.w}</button>
-        {:else}
-          <span class="vazio">Toque nas palavras abaixo, na ordem.</span>
-        {/each}
-      </div>
-      <div class="blocos" lang="en">
-        {#each blocos as b (b.id)}
-          <button class="bloco-palavra" disabled={b.usado || conferido !== null} onclick={() => usar(b)}>{b.w}</button>
-        {/each}
-      </div>
-      {#if conferido === null}
-        <button class="botao" onclick={conferir} disabled={!montada.length}>Conferir</button>
-      {:else}
-        <Retorno estado={conferido ? "certo" : "erro"} titulo={conferido ? "Certo" : "Era assim"} acao={proximo} rotuloAcao="Próxima"
-          anuncio={conferido ? "" : `A frase é: ${atual.en}`}>
-          <p class="frase" lang="en">{atual.en}</p>
-          <p class="pt">{atual.pt}</p>
-        </Retorno>
-      {/if}
-    </section>
+    <Mesa retorno={conferido === null ? null : { estado: conferido ? "certo" : "quase", titulo: conferido ? "Frase inteira, na ordem" : "A frase era esta", anuncio: conferido ? "" : `A frase é: ${atual.en}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" }}>
+      {#snippet frente()}
+        <BotaoOuvir pequeno ontocar={() => ouvir(audio.ditado(atual.id), atual.en)} ondevagar={() => ouvir(audio.ditado(atual.id), atual.en, 0.75)} />
+        <div class="v-montada" aria-label="A frase que você montou" aria-live="polite">
+          {#each montada as m, k (m.id)}
+            <button class="v-palavra" onclick={() => tirar(k)} lang="en" title="Tirar da frase">{m.w}</button>
+          {:else}
+            <span>Monte aqui a frase que você ouviu</span>
+          {/each}
+        </div>
+      {/snippet}
+      {#snippet verso()}
+        <p class="v-frase" lang="en">{atual.en}</p>
+        <p class="v-traducao">{atual.pt}</p>
+        {#if !conferido}<p class="v-credito">Você montou: <span lang="en">{montada.map((m) => m.w).join(" ")}</span></p>{/if}
+      {/snippet}
+      {#snippet pe()}
+        <div class="v-palavras banco" lang="en">
+          {#each blocos as b (b.id)}<button class="v-palavra" disabled={b.usado} onclick={() => usar(b)}>{b.w}</button>{/each}
+        </div>
+        <button class="v-grande" onclick={conferir} disabled={!montada.length}>Conferir</button>
+      {/snippet}
+      {#snippet extra()}
+        <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir</button>
+        <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en, 0.75)}>Devagar</button>
+      {/snippet}
+    </Mesa>
   {:else}
-    <section class="bloco">
-      <h2>{acertos} de {fila.length} na ordem certa</h2>
-      <div class="linha"><button class="botao principal" onclick={() => comecar(nivel)}>Outra rodada</button>
-        {#if nivel < 4}<button class="botao" onclick={() => comecar(nivel + 1)}>Nível {nivel + 1}</button>{/if}</div>
-    </section>
+    <Fim numero="{acertos} de {fila.length}" titulo="na ordem certa" certas={acertos} total={fila.length}>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={() => comecar(nivel)}>Outra rodada</button>
+        {#if nivel < 4}<button class="v-quieto" onclick={() => comecar(nivel + 1)}>Tentar o nível {nivel + 1}</button>{/if}
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
+      {/snippet}
+    </Fim>
   {/if}
 </Exercicio>
 
 <style>
-  .escolha, .linha { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .cartao-ex { gap: var(--e3); }
-  .montada { min-height: 52px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: var(--e2); border-radius: var(--r-controle); background: var(--papel); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .vazio { color: var(--grafite); }
-  .blocos { display: flex; flex-wrap: wrap; gap: 6px; }
-  .bloco-palavra { font: inherit; font-size: var(--t1); padding: 6px 12px; border-radius: var(--r-controle); border: 0; background: var(--superficie); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha-forte); cursor: pointer; }
-  .bloco-palavra:disabled { opacity: 0.35; cursor: default; }
-  .bloco-palavra.usado { background: var(--ritmo-suave); }
-  .frase { font-size: var(--t1); margin: 0; }
-  .pt { color: var(--grafite); margin: 0; }
+  .banco { min-height: 104px; align-content: flex-start; justify-content: center; padding: 4px 0; }
 </style>

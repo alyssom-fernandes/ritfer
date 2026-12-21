@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import Dica from "../Dica.svelte";
   import { nucleo } from "../nucleo";
   import { lema, type Conhecimento } from "./conhecidas";
@@ -26,6 +27,9 @@
   let lista = $state<Candidata[]>([]);
   let pagina = $state(0);
   let buscando = $state(false);
+  let buscou = $state(false);
+  // outro verbo no campo: as frases do anterior saem (o cartão sairia com o infinitivo errado)
+  $effect(() => { void verbo; lista = []; buscou = false; });
   const AUX = new Set(["have", "has", "had", "will", "would", "did", "do", "does", "didn't", "don't", "doesn't", "haven't", "hasn't", "hadn't", "won't", "not", "is", "are", "was", "were", "am", "been", "be"]);
   async function procurar() {
     const inf = verbo.trim().toLowerCase();
@@ -34,6 +38,7 @@
     pagina = 0;
     lista = (await candidatas(inf, conhecimento)).filter((c) => c.forma.toLowerCase() !== inf);
     buscando = false;
+    buscou = true;
   }
   /** A lacuna: a forma do verbo e os auxiliares logo antes dela ("have built", "didn't go"). */
   function lacuna(en: string, forma: string): { comLacuna: string; resposta: string } {
@@ -95,80 +100,65 @@
   }
 </script>
 
-<div class="producao">
-  <button class="voltar-pagina" onclick={onvoltar}>‹ Voltar</button>
+<div class="v-pagina producao">
+  <button class="v-voltar" onclick={onvoltar}><Icone nome="voltar" tamanho={20} />Ler</button>
   <h1 tabindex="-1" class="com-dica">Treinar verbos <Dica rotulo="Como funciona" texto="Cartões do português para o inglês com uma lacuna no verbo e o infinitivo como dica. No estudo, você digita a forma certa ou só revela (escolha em Ajustes). Erros comuns ganham explicação: builded, o auxiliar que faltou, a forma trocada." /></h1>
-  <p class="sub">Você lê a frase em português e escreve o verbo em inglês.</p>
+  <p class="v-intro">O cartão mostra a frase em português; você escreve o verbo em inglês.</p>
 
-  <div class="modo" role="radiogroup" aria-label="Origem da frase">
-    <button role="radio" aria-checked={origem === "acervo"} class:marcado={origem === "acervo"} onclick={() => (origem = "acervo")}>Frases do acervo</button>
-    <button role="radio" aria-checked={origem === "minha"} class:marcado={origem === "minha"} onclick={() => (origem = "minha")}>Minha frase</button>
+  <div class="v-seg origem" role="radiogroup" aria-label="De onde vem a frase">
+    <button role="radio" aria-checked={origem === "acervo"} onclick={() => (origem = "acervo")}>Frases prontas</button>
+    <button role="radio" aria-checked={origem === "minha"} onclick={() => (origem = "minha")}>Minha frase</button>
   </div>
-  <label class="baralho">Baralho <input bind:value={baralho} /></label>
-  {#if aviso}<p class="aviso" role="status">{aviso}{criados > 1 ? ` (${criados} nesta sessão)` : ""}</p>{/if}
+  {#if aviso}<p class="aviso" role="status">{aviso}{criados > 1 ? ` São ${criados} agora.` : ""}</p>{/if}
 
   {#if origem === "acervo"}
-    <form class="busca" onsubmit={(e) => { e.preventDefault(); procurar(); }}>
-      <label>Verbo no infinitivo <input bind:value={verbo} placeholder="build, go, choose…" lang="en" /></label>
-      <button type="submit" disabled={!verbo.trim() || buscando}>Procurar frases</button>
+    <form onsubmit={(e) => { e.preventDefault(); procurar(); }}>
+      <label class="v-campo"><span>Verbo no infinitivo</span><input bind:value={verbo} placeholder="build, go, choose" lang="en" autocapitalize="off" autocomplete="off" enterkeyhint="search" /></label>
+      <button class={lista.length ? "v-contorno" : "v-grande"} type="submit" disabled={!verbo.trim() || buscando}>{buscando ? "Procurando…" : "Procurar frases"}</button>
     </form>
-    {#if buscando}<p class="nota">Procurando…</p>
-    {:else if verbo && lista.length}
+    {#if verbo && lista.length && !buscando}
       <ol class="frases">
         {#each lista.slice(pagina * 5, pagina * 5 + 5) as c (c.frase.enId)}
           {@const l = lacuna(c.frase.en, c.forma)}
           <li>
-            <p class="pt">{c.frase.pt}</p>
-            <p class="en" lang="en">{l.comLacuna.replace("___", "_____")} <i>({verbo.trim().toLowerCase()})</i> → <b>{l.resposta}</b></p>
-            <p class="nota">{c.novas.length ? `+${c.novas.length} palavra${c.novas.length > 1 ? "s" : ""} nova${c.novas.length > 1 ? "s" : ""}` : "todas as outras palavras são conhecidas"}</p>
-            <button onclick={() => criarDoAcervo(c)} disabled={ocupado || !baralho.trim()}>Criar este cartão</button>
+            <p class="v-apoio">{c.frase.pt}</p>
+            <p class="en" lang="en">{#each l.comLacuna.split("___") as parte, n (n)}{parte}{#if n === 0}<b>{l.resposta}</b>{/if}{/each}</p>
+            <p class="v-apoio">{c.novas.length ? `Mais ${c.novas.length} ${c.novas.length > 1 ? "palavras novas" : "palavra nova"}` : "Você conhece as outras palavras"}</p>
+            <button class="botao" onclick={() => criarDoAcervo(c)} disabled={ocupado || !baralho.trim()}>Criar este cartão</button>
           </li>
         {/each}
       </ol>
-      {#if lista.length > 5}
-        <button class="mais" onclick={() => (pagina = (pagina + 1) * 5 < lista.length ? pagina + 1 : 0)}>{(pagina + 1) * 5 < lista.length ? "Outras 5" : "Voltar às primeiras"}</button>
-      {/if}
-    {:else if verbo && !buscando && lista.length === 0}
-      <p class="nota">Nenhuma frase do acervo tem outra forma desse verbo além do infinitivo.</p>
+      {#if lista.length > 5}<button class="v-quieto" onclick={() => (pagina = (pagina + 1) * 5 < lista.length ? pagina + 1 : 0)}>{(pagina + 1) * 5 < lista.length ? "Ver outras frases" : "Voltar às primeiras"}</button>{/if}
+    {:else if verbo && buscou && !buscando}
+      <p class="v-apoio nada">Nenhuma frase do acervo tem outra forma desse verbo além do infinitivo.</p>
     {/if}
   {:else}
-    <label>A frase em inglês <input bind:value={minhaEn} lang="en" placeholder="I have built two production systems." /></label>
-    <label>A frase em português <input bind:value={minhaPt} placeholder="Eu já construí dois sistemas em produção." /></label>
+    <label class="v-campo"><span>A frase em inglês</span><input bind:value={minhaEn} lang="en" autocapitalize="off" placeholder="I have built two systems." /></label>
+    <label class="v-campo"><span>A frase em português</span><input bind:value={minhaPt} placeholder="Eu construí dois sistemas." /></label>
     {#if minhaEn.trim()}
-      <p class="nota">Toque nas palavras que formam a lacuna (o verbo e os auxiliares):</p>
-      <p class="tokens" lang="en">
+      <p class="v-rotulo">Toque no verbo e nos auxiliares</p>
+      <div class="v-palavras" lang="en">
         {#each tokensMinha as t, idx (idx)}
-          {#if t.palavra}<button class:marcada={marcadas.includes(idx)} onclick={() => marcar(idx)}>{t.t}</button>{:else}{t.t}{/if}
+          {#if t.palavra}<button class="v-palavra" aria-pressed={marcadas.includes(idx)} onclick={() => marcar(idx)}>{t.t}</button>{/if}
         {/each}
-      </p>
-      <label>Infinitivo (a dica) <input bind:value={infinitivo} lang="en" /></label>
+      </div>
+      <label class="v-campo"><span>Infinitivo, a dica do cartão</span><input bind:value={infinitivo} lang="en" autocapitalize="off" /></label>
     {/if}
-    <button class="primario" onclick={criarMinha} disabled={ocupado || !marcadas.length || !minhaPt.trim() || !baralho.trim()}>Criar o cartão</button>
+    <button class="v-grande" onclick={criarMinha} disabled={ocupado || !marcadas.length || !minhaPt.trim() || !baralho.trim()}>Criar o cartão</button>
   {/if}
+  <label class="v-campo baralho"><span>Baralho dos cartões</span><input bind:value={baralho} /></label>
 </div>
 
 <style>
-  .producao { max-width: 1100px; }
-  h1 { font-size: var(--t5); margin: var(--e3) 0 var(--e2); }
-  .sub, .nota { color: var(--grafite); }
-  .nota { font-size: var(--t-1); margin: 0; }
-  button { font: inherit; cursor: pointer; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); padding: 8px 14px; border-radius: var(--r-controle); }
-  button:disabled { opacity: 0.5; cursor: default; }
-  .primario { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); font-weight: 600; margin-top: var(--e3); }
-  .modo { display: flex; gap: 4px; margin: var(--e4) 0 var(--e3); }
-  .modo button.marcado { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); margin-top: var(--e2); }
-  input { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 8px 10px; }
-  .busca { display: flex; gap: var(--e2); align-items: flex-end; flex-wrap: wrap; }
-  .busca label { flex: 1; }
-  .frases { list-style: none; padding: 0; display: grid; gap: var(--e2); margin-top: var(--e3); }
-  .frases li { border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: var(--e3); display: grid; gap: 6px; justify-items: start; }
-  .frases p { margin: 0; }
-  .en { font-size: 1.08rem; }
-  .pt { color: var(--grafite); }
-  .tokens { font-size: 1.15rem; line-height: 2.2; }
-  .tokens button { padding: 2px 6px; margin: 0 1px; }
-  .tokens button.marcada { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  .aviso { border-left: 3px solid var(--marca); padding-left: var(--e2); }
-  .mais { margin-top: var(--e3); }
+  .origem { margin: 0 0 22px; }
+  .aviso { margin: 0 0 18px; font-size: 16px; font-weight: 660; }
+  .frases { list-style: none; margin: 16px 0 6px; padding: 0; }
+  .frases li { padding: 18px 0; border-bottom: 1px solid var(--linha); }
+  .frases .botao { min-height: 48px; margin-top: 14px; }
+  .en { margin: 4px 0; font-size: 19px; line-height: 1.4; font-weight: 560; }
+  .en b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+  .nada { margin-top: 18px; }
+  .v-palavras { margin-bottom: 20px; }
+  .v-palavra[aria-pressed="true"] { border-color: var(--frente); background: var(--frente); color: var(--frente-texto); }
+  .baralho { margin: 34px 0 0; }
 </style>

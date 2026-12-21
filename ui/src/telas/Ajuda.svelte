@@ -5,6 +5,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../lib/Icone.svelte";
   import Atalhos from "../lib/Atalhos.svelte";
 
   let { onir }: { onir?: (area: "inicio" | "ler" | "baralhos" | "relatorios" | "dados", secao?: string) => void } = $props();
@@ -53,30 +54,30 @@
   });
 </script>
 
-<div class="pagina ajuda">
-  <header class="pagina-cabeca">
-    <h1 tabindex="-1">Ajuda</h1>
-    <input class="busca" type="search" placeholder="Buscar uma dúvida" aria-label="Buscar uma dúvida" bind:value={busca} />
-  </header>
+<div class="v-pagina ajuda">
+  <h1 tabindex="-1">Ajuda</h1>
+  <input class="v-busca" type="search" placeholder="Buscar uma dúvida" aria-label="Buscar uma dúvida" bind:value={busca} />
 
   <div class="grupos">
     {#each visiveis as g (g.tema)}
-      <section class="bloco" aria-label={g.tema}>
+      <section aria-label={g.tema}>
         <h2>{g.tema}</h2>
-        {#each g.itens as i (i.p)}
-          <details open={!!busca.trim()}>
-            <summary>{i.p}</summary>
-            <p>{i.r}</p>
-            {#if i.ir && onir}<button class="link" onclick={() => onir(i.ir!.area, i.ir!.secao)}>{i.ir.rotulo} →</button>{/if}
-          </details>
-        {/each}
+        <div class="v-secoes">
+          {#each g.itens as i (i.p)}
+            <details open={!!busca.trim()}>
+              <summary><span>{i.p}</span></summary>
+              <p>{i.r}</p>
+              {#if i.ir && onir}<button class="v-contorno" onclick={() => onir(i.ir!.area, i.ir!.secao)}>{i.ir.rotulo}<Icone nome="seta" tamanho={18} /></button>{/if}
+            </details>
+          {/each}
+        </div>
       </section>
     {/each}
-    {#if !visiveis.length}<p class="nada">Nenhuma dúvida com "{busca}".</p>{/if}
+    {#if !visiveis.length}<p class="v-apoio">Nenhuma dúvida com “{busca}”. Tente uma palavra só.</p>{/if}
   </div>
 
   {#if !busca.trim()}
-    <section class="bloco atalhos" aria-labelledby="t-atalhos">
+    <section class="atalhos" aria-labelledby="t-atalhos">
       <h2 id="t-atalhos">Atalhos de teclado</h2>
       <Atalhos />
     </section>
@@ -84,25 +85,16 @@
 </div>
 
 <style>
-  .busca { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: var(--r-controle); padding: 10px 14px; width: min(100%, 26rem); }
-  .busca:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .grupos { columns: 3 380px; column-gap: var(--e4); }
-  .grupos > section { break-inside: avoid; margin: 0 0 var(--e4); padding: var(--e4) var(--e5); }
-  h2 { margin: 0 0 var(--e2); font-size: var(--t1); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); }
-  details { border-top: 1px solid var(--linha); }
-  summary { cursor: pointer; padding: 12px 0; font-weight: 560; list-style: none; display: flex; justify-content: space-between; gap: var(--e3); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--grafite); font-weight: 400; }
-  details[open] summary::after { content: "−"; }
-  details p { margin: 0 0 var(--e2); color: var(--grafite); max-width: 62ch; }
-  .link { margin: 0 0 var(--e3); padding: 0; border: 0; background: none; color: var(--ritmo); font-weight: 600; cursor: pointer; }
-  .nada { color: var(--grafite); }
-  .atalhos { padding: var(--e4) var(--e5); }
-  .atalhos :global(.atalhos) { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--e5); }
+  .v-busca { max-width: 460px; }
+  .grupos { display: grid; gap: 34px; margin-top: 30px; }
+  .ajuda h2 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; font-weight: 740; font-stretch: 109%; letter-spacing: -0.018em; }
+  details { padding: 0; }
+  summary { text-wrap: balance; }
+  details p { margin: 0 0 14px; font-size: 16.5px; line-height: 1.55; color: var(--grafite); text-wrap: pretty; }
+  details .v-contorno { width: auto; min-height: 48px; margin-bottom: 18px; padding: 0 18px; font-size: 15.5px; }
+  .atalhos { margin-top: 40px; }
+  .atalhos :global(.atalhos) { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
   /* no toque não há teclado: a lista de atalhos só alongaria a página no celular */
   @media (hover: none) and (pointer: coarse) { .atalhos { display: none; } }
-  @media (pointer: coarse) { .link { min-height: 44px; padding-right: 8px; } summary { min-height: 44px; align-items: center; } }
-  @media (max-width: 44.9375em) {
-    .grupos > section, .atalhos { padding: var(--e3) var(--e4); }
-  }
+  @media (min-width: 68.75em) { .ajuda > :is(.grupos, .atalhos) { max-width: 1040px; } .grupos { grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: start; } }
 </style>

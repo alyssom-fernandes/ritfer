@@ -1,0 +1,52 @@
+<!--
+  O fim de uma rodada: um momento próprio. As peças enchem uma a uma (cheia é acerto, vazada é o que
+  falta), o resultado em número grande e a próxima ação no polegar.
+  Copyright (C) 2026 Alyssom Fernandes
+  Licença: GNU AGPL-3.0-or-later
+-->
+<script lang="ts">
+  import type { Snippet } from "svelte";
+
+  let { numero, titulo, feitas, certas = 0, total = 0, children, acoes }: {
+    /** o resultado em destaque: "7 de 8" */
+    numero?: string;
+    titulo: string;
+    /** o resultado de cada item, na ordem; sem ele, contam as certas e o total */
+    feitas?: boolean[]; certas?: number; total?: number;
+    children?: Snippet; acoes?: Snippet;
+  } = $props();
+  const pecas = $derived(feitas ?? Array.from({ length: total }, (_, k) => k < certas));
+  /** poucas peças ficam grandes; muitas, em fileiras de oito */
+  const colunas = $derived(pecas.length <= 5 ? pecas.length : pecas.length <= 10 ? Math.ceil(pecas.length / 2) : 8);
+</script>
+
+<section class="fim" aria-label="Fim da rodada">
+  <div class="meio">
+    {#if pecas.length}
+      <div class="retas" class:muitas={pecas.length > 10} style:--n={colunas} aria-hidden="true">{#each pecas as f, k (k)}<i class:feita={f} style:--k={k}></i>{/each}</div>
+    {/if}
+    <h2>{#if numero}<strong>{numero}</strong>{" "}{/if}{titulo}</h2>
+    {#if children}<div class="texto">{@render children()}</div>{/if}
+  </div>
+  {#if acoes}<div class="acoes-fim">{@render acoes()}</div>{/if}
+</section>
+
+<style>
+  .fim { min-height: 100%; display: flex; flex-direction: column; gap: 24px; }
+  .meio { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .retas { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 52px)); gap: 12px; margin-bottom: 34px; }
+  .retas i { aspect-ratio: 26 / 37; border: 2.5px solid var(--campo); border-radius: 18%; }
+  .muitas { gap: 9px; grid-template-columns: repeat(var(--n), minmax(0, 32px)); }
+  .muitas i { border-width: 2px; }
+  .retas .feita { background: var(--peca); border-color: var(--peca); }
+  @media (prefers-reduced-motion: no-preference) {
+    .retas .feita { animation: enche 200ms var(--mola) calc(120ms + var(--k) * 60ms) backwards; }
+    @keyframes enche { from { background: transparent; border-color: var(--campo); transform: scale(0.92); } }
+  }
+  h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; font-stretch: 107%; letter-spacing: -0.012em; text-wrap: balance; }
+  strong { display: block; margin-bottom: 6px; font-size: clamp(64px, 20vw, 88px); line-height: 0.95; font-weight: 760; font-stretch: 112%; letter-spacing: -0.045em; }
+  .texto { display: grid; gap: 10px; margin-top: 14px; }
+  .texto :global(p) { margin: 0; font-size: 16.5px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
+  .acoes-fim { display: grid; gap: 4px; }
+  @media (min-width: 45em) { .fim { min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; } .meio { padding: 30px 0 10px; } }
+</style>

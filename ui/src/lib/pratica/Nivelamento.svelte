@@ -7,6 +7,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { audio, contrastes, ditado, embaralhar, type FraseDitado, type ItemContraste, type Padrao } from "./conteudo";
@@ -91,53 +93,54 @@
   const NOMES_H: Record<Hab, string> = { ouvir: "Ouvir", gramatica: "Gramática" };
 </script>
 
-<Exercicio titulo="Nivelamento" onvoltar={teste ? () => (teste = null) : onvoltar} voltar={teste ? "Nivelamento" : "Praticar"}
+<Exercicio titulo="Nivelamento" onvoltar={teste ? () => (teste = null) : onvoltar} voltar={teste ? "Testes" : "Praticar"}
   progresso={teste === "ouvir" ? `${Math.min(i + 1, itensO.length)} de ${itensO.length}` : teste === "gramatica" ? `${Math.min(i + 1, itensG.length)} de ${itensG.length}` : ""}
   dica="Cada habilidade tem o seu nível: é comum ler melhor do que ouvir. Os níveis aqui são uma referência aproximada da escala do Quadro Europeu (A1 a B2), medida com poucos itens; refaça de tempos em tempos para ver a tendência.">
   {#if !teste}
-    <div class="habs">
-      {#each (["ouvir", "gramatica"] as Hab[]) as h (h)}
-        {@const ult = resultados[h]?.at(-1)}
-        {@const ant = resultados[h]?.at(-2)}
-        <section class="bloco">
-          <h2>{NOMES_H[h]}</h2>
-          {#if ult}
-            <p class="nivel">{ult.nivel} <span>({ult.pct}% em {data(ult.em)}{ant ? `; antes ${ant.nivel}, ${ant.pct}%` : ""})</span></p>
-            <p>{ult.detalhe}</p>
-          {:else}<p>Ainda não medido.</p>{/if}
-          <div class="acoes">
-            <button class="botao principal" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>{ult ? "Refazer" : "Fazer o teste"} ({h === "ouvir" ? "12 frases" : "12 questões"})</button>
-            {#if ult}<button class="botao" onclick={() => onabrir(h === "ouvir" ? "ditado" : "contrastes")}>Praticar</button>{/if}
-          </div>
-        </section>
-      {/each}
-      <section class="bloco">
-        <h2>Vocabulário</h2>
-        {#if vocab}<p>{vocab.semente ? `O teste de vocabulário já foi feito. Hoje o app conta ${vocab.conhecidas.toLocaleString("pt-BR")} palavras como conhecidas (marcadas, nos cartões ou indicadas pelo teste).` : "O teste de vocabulário fica na aba Ler, em Teste."}</p>{/if}
-      </section>
+    <div>
+      <h2 class="v-pergunta">Em que nível você está?</h2>
+      <p class="v-explica">Um teste curto para cada habilidade. O nível é aproximado.</p>
     </div>
+    {#each (["ouvir", "gramatica"] as Hab[]) as h (h)}
+      {@const ult = resultados[h]?.at(-1)}
+      {@const ant = resultados[h]?.at(-2)}
+      <section class="v-secao">
+        <h2>{NOMES_H[h]}</h2>
+        {#if ult}
+          <p class="nivel">{ult.nivel[0].toUpperCase() + ult.nivel.slice(1)}</p>
+          <p class="v-traducao">{ult.pct}% em {data(ult.em)}{ant ? `. Antes, ${ant.nivel} com ${ant.pct}%` : ""}. {ult.detalhe[0].toUpperCase() + ult.detalhe.slice(1)}</p>
+          <button class="v-contorno" onclick={() => onabrir(h === "ouvir" ? "ditado" : "contrastes")}>Praticar</button>
+          <button class="v-quieto" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Refazer o teste</button>
+        {:else}
+          <p class="v-traducao">{h === "ouvir" ? "Doze frases para ouvir e escrever." : "Doze frases para completar."}</p>
+          <button class="v-contorno" onclick={h === "ouvir" ? comecarOuvir : comecarGramatica}>Fazer o teste</button>
+        {/if}
+      </section>
+    {/each}
+    {#if vocab}
+      <section class="v-secao">
+        <h2>Vocabulário</h2>
+        <p class="v-traducao">{vocab.semente ? `O app conta ${vocab.conhecidas.toLocaleString("pt-BR")} palavras como conhecidas, pelos cartões, pelo que você marcou e pelo teste.` : "O teste fica na aba Ler, em Ferramentas."}</p>
+      </section>
+    {/if}
   {:else if teste === "ouvir" && itensO[i]}
-    <section class="bloco cartao-ex">
-      <p>Ouça e escreva. Pode ouvir de novo quantas vezes quiser.</p>
-      <button class="botao" onclick={() => ouvir(audio.ditado(itensO[i].id), itensO[i].en)}>Ouvir de novo</button>
-      <input bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" spellcheck="false" aria-label="O que você ouviu" onkeydown={(e) => e.key === "Enter" && proximoOuvir()} />
-      <button class="botao principal" onclick={proximoOuvir}>Próxima</button>
-    </section>
+    <Mesa>
+      {#snippet frente()}<BotaoOuvir ontocar={() => ouvir(audio.ditado(itensO[i].id), itensO[i].en)} />{/snippet}
+      {#snippet pe()}
+        <label class="v-campo"><span>O que você ouviu, mesmo que só um pedaço</span>
+          <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" onkeydown={(e) => e.key === "Enter" && proximoOuvir()} /></label>
+        <button class="v-grande" onclick={proximoOuvir}>Próxima</button>
+      {/snippet}
+    </Mesa>
   {:else if teste === "gramatica" && itensG[i]}
-    <section class="bloco cartao-ex">
-      <p class="frase" lang="en">{itensG[i].item.f.replace("___", "____")}</p>
-      <div class="ops">{#each itensG[i].opcoes as o (o)}<button class="botao" lang="en" onclick={() => responderG(o)}>{o === "—" ? "(nada)" : o}</button>{/each}</div>
-    </section>
+    <Mesa>
+      {#snippet frente()}<p class="v-frase" lang="en">{#each itensG[i].item.f.split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>{/snippet}
+      {#snippet pe()}<div class="v-ops curtas" class:tres={itensG[i].opcoes.length > 2 || itensG[i].opcoes.some((o) => o.length > 11)}>{#each itensG[i].opcoes as o (o)}<button lang={o === "—" ? "pt-BR" : "en"} onclick={() => responderG(o)}>{o === "—" ? "nada" : o}</button>{/each}</div>{/snippet}
+    </Mesa>
   {/if}
 </Exercicio>
 
 <style>
-  .habs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--e3); }
-  .nivel { font-size: var(--t3) !important; color: var(--tinta) !important; font-weight: 700; }
-  .nivel span { font-size: var(--t-1); color: var(--grafite); font-weight: 400; }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e2); }
-  .cartao-ex { gap: var(--e3); justify-items: start; }
-  .campo { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .frase { font-size: var(--t2) !important; color: var(--tinta) !important; }
-  .ops { display: flex; gap: var(--e2); flex-wrap: wrap; }
+  .nivel { margin: 0; font-size: 44px; line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.03em; }
+  .lacuna { display: inline-block; min-width: 3.2em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
 </style>

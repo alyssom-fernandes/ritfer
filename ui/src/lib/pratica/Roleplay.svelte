@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { audio, embaralhar, roleplays, type OpcaoRp, type Roleplay } from "./conteudo";
@@ -90,67 +91,63 @@
 <Exercicio titulo={r ? r.titulo : "Situações"} onvoltar={r && !id ? () => { parar(); r = null; } : onvoltar} voltar={r && !id ? "Situações" : "Praticar"}
   dica="Uma conversa com caminhos. Escolha o que diria ou escreva com as suas palavras. Opções que soam estranhas seguem a conversa, mas mostram o jeito comum.">
   {#if !r}
-    <ul class="lista">
+    <div>
+      <h2 class="v-pergunta">Onde você está?</h2>
+      <p class="v-explica">Escolha o que dizer; a conversa segue o seu caminho.</p>
+    </div>
+    <ul class="v-linhas">
       {#each lista as x (x.id)}
-        <li><button class="item" onclick={() => comecar(x)}><strong>{x.titulo}</strong><span>{x.nivel}{feitos.has(x.id) ? " · feito ✓" : ""}</span></button></li>
+        <li><button onclick={() => comecar(x)}><span>{x.titulo}</span><small>{feitos.has(x.id) ? "Feito" : x.nivel}</small></button></li>
       {/each}
     </ul>
+  {:else if fim}
+    <Fim numero="{boas} de {vezes}" titulo="respostas no jeito comum" certas={boas} total={vezes}>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={() => comecar(r!)}>Fazer de novo</button>
+        <button class="v-quieto" onclick={() => (r = null)}>Escolher outra situação</button>
+      {/snippet}
+    </Fim>
   {:else}
-    <p class="papel">{r.papel}</p>
-    <label class="troca"><input type="checkbox" bind:checked={mostrarPt} /> Mostrar o português</label>
-    <ol class="conversa" aria-live="polite">
-      {#each conversa as l, k (k)}
-        <li class={l.quem}>
-          <button class="balao" lang="en" disabled={l.quem === "voce"} onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.en === l.en)?.[0]; if (ch) void tocar(audio.roleplay(r!.id, ch)); }}>{l.en}</button>
-          {#if l.quem === "eles" && mostrarPt}<span class="pt">{l.pt}</span>{/if}
-          {#if l.marcas?.length}{#each l.marcas as m (m.inicio)}<span class="nota">“{m.trecho}”: {m.explica}</span>{/each}{/if}
-          {#if l.nota && (l.nota.motivo || l.marcas?.length)}<span class="nota">{l.nota.motivo} <span lang="en">{l.nota.quase}</span></span>{/if}
-        </li>
-      {/each}
-    </ol>
-    {#if fim}
-      <section class="bloco">
-        <h2>{boas} de {vezes} respostas no jeito comum</h2>
-        <div class="acoes"><button class="botao principal" onclick={() => comecar(r!)}>Fazer de novo</button><button class="botao" onclick={() => (r = null)}>Outra situação</button></div>
-      </section>
-    {:else if opcoes.length}
-      <div class="opcoes" role="group" aria-label="O que você diz?">
-        {#each opcoes as o (o.en)}<button class="botao op" lang="en" onclick={() => escolher(o)}>{o.en}</button>{/each}
+    <div class="cena">
+      <p class="v-traducao">{r.papel}</p>
+      <ol class="conversa" aria-live="polite">
+        {#each conversa as l, k (k)}
+          <li class:meu={l.quem === "voce"}>
+            {#if l.quem === "eles"}
+              <button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.en === l.en)?.[0]; if (ch) void tocar(audio.roleplay(r!.id, ch)); }}>{l.en}</button>
+              {#if mostrarPt}<span class="v-credito">{l.pt}</span>{/if}
+            {:else}<span class="v-fala minha" lang="en">{l.en}</span>{/if}
+            {#each l.marcas ?? [] as m (m.inicio)}<span class="nota">“{m.trecho}”: {m.explica}</span>{/each}
+            {#if l.nota && (l.nota.motivo || l.marcas?.length)}<span class="nota">{l.nota.motivo} <b lang="en">{l.nota.quase}</b></span>{/if}
+          </li>
+        {/each}
+      </ol>
+      <div class="fixo">
+        {#if opcoes.length}
+          <div class="v-ops" role="group" aria-label="O que você diz?">
+            {#each opcoes as o (o.en)}<button lang="en" onclick={() => escolher(o)}>{o.en}</button>{/each}
+          </div>
+        {:else if livre}
+          <label class="v-campo"><span>{livre.pede}</span>
+            <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" enterkeyhint="send" onkeydown={(e) => e.key === "Enter" && enviarLivre()} /></label>
+          {#if semPalavras}<p class="v-traducao" role="alert">Ainda não respondeu ao que foi pedido. Um jeito: <b lang="en">{livre.modelo}</b></p>{/if}
+          <button class="v-grande" onclick={enviarLivre} disabled={!escrito.trim()}>Dizer</button>
+        {/if}
+        <button class="v-quieto" aria-pressed={mostrarPt} onclick={() => (mostrarPt = !mostrarPt)}>{mostrarPt ? "Esconder o português" : "Mostrar o português"}</button>
       </div>
-    {:else if livre}
-      <div class="livre">
-        <label for="rp-campo">{livre.pede}</label>
-        <div class="linha">
-          <input id="rp-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" onkeydown={(e) => e.key === "Enter" && enviarLivre()} />
-          <button class="botao principal" onclick={enviarLivre} disabled={!escrito.trim()}>Dizer</button>
-        </div>
-        {#if semPalavras}<p class="aviso" role="alert">Ainda não respondeu o que foi pedido. Se travar, um jeito: <span lang="en">{livre.modelo}</span></p>{/if}
-      </div>
-    {/if}
+    </div>
   {/if}
 </Exercicio>
 
 <style>
-  .lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--e2); }
-  .item { width: 100%; text-align: left; font: inherit; color: var(--tinta); background: var(--superficie); border: 0; border-radius: var(--r-controle); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; display: grid; gap: 2px; }
-  .item span { color: var(--grafite); font-size: var(--t-1); }
-  .item:hover { background: var(--superficie-2); }
-  .papel { color: var(--grafite); margin: 0; }
-  .troca { display: inline-flex; gap: 6px; align-items: center; color: var(--grafite); }
-  .conversa { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e2); }
-  .conversa li { display: grid; gap: 4px; max-width: 80%; }
-  .conversa li.voce { justify-self: end; justify-items: end; text-align: right; }
-  .balao { font: inherit; font-size: var(--t1); border: 0; text-align: inherit; padding: 10px 14px; border-radius: 16px; background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra-palco); cursor: pointer; }
-  .voce .balao { background: var(--marca); color: var(--marca-tinta); cursor: default; opacity: 1; }
-  .pt { color: var(--grafite); font-size: var(--t-1); }
-  .nota { color: var(--tinta); font-size: var(--t-1); background: var(--papel); padding: 6px 10px; border-radius: var(--r-controle); box-shadow: inset 3px 0 0 var(--nota-2); text-align: left; }
-  .opcoes { display: grid; gap: var(--e2); }
-  .op { justify-content: flex-start; text-align: left; font-size: var(--t1); }
-  .livre { display: grid; gap: var(--e2); }
-  .livre label { font-weight: 600; }
-  .linha { display: flex; gap: var(--e2); }
-  .campo { flex: 1; min-width: 0; font: inherit; font-size: var(--t1); padding: 10px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .aviso { color: var(--tinta); margin: 0; }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  @media (max-width: 44.9375em) { .conversa li { max-width: 92%; } }
+  /* a conversa cresce de baixo para cima, e o que dizer fica no polegar */
+  .cena { min-height: calc(var(--alto, 100dvh) - 110px); display: flex; flex-direction: column; gap: 18px; }
+  .conversa { flex: 1; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  .conversa li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
+  .conversa .meu { align-self: flex-end; justify-items: end; }
+  .fixo { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 14px 22px calc(4px + env(safe-area-inset-bottom)); display: grid; gap: 8px; background: var(--papel); }
+  .nota { font-size: 15px; line-height: 1.45; color: var(--grafite); }
+  .meu .nota { text-align: right; }
+  b { color: var(--tinta); font-weight: 680; }
+  @media (min-width: 45em) { .cena { min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; } }
 </style>

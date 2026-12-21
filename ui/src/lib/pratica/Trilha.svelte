@@ -77,10 +77,14 @@
   <h2 class="so-leitor">Trilha</h2>
   {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
   {#if proximo && estados.size}
-    <button class="v-destaque" onclick={() => abrirPasso(proximo.p)}><strong>{rotulo(proximo.p)}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span></button>
+    <button class="v-destaque" onclick={() => abrirPasso(proximo.p)}><strong>{rotulo(proximo.p)}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span><b class="ir">Começar</b></button>
   {/if}
   <h2 class="com-dica">O que você já consegue <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. A peça de cada passo enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais (o passo conta como firme) e inteira quando você repete isso pelo menos 2 dias depois. Ela também esvazia se você errar. Dá para começar por qualquer uma." /></h2>
-  {#if caps.length}<p class="v-apoio">{dominadas} de {caps.length} capacidades firmes</p>{/if}
+  {#if caps.length}
+    <!-- a trilha inteira de uma vez: cada peça é uma capacidade -->
+    <div class="resumo"><strong>{dominadas}</strong><span>de {caps.length} capacidades firmes</span></div>
+    <div class="todas" aria-hidden="true">{#each caps as c (c.id)}{@const es = estados.get(c.id) ?? []}<i class="peca" class:feita={c.passos.length > 0 && es.filter(feito).length === c.passos.length} class:meio={es.some(feito)}></i>{/each}</div>
+  {/if}
   <ol class="caps">
     {#each caps as c (c.id)}
       {@const es = estados.get(c.id) ?? []}
@@ -106,6 +110,12 @@
 </div>
 
 <style>
+  .resumo { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 14px; font-size: 17px; font-weight: 640; }
+  .resumo strong { font-size: 60px; line-height: 0.95; font-weight: 760; font-stretch: 112%; letter-spacing: -0.045em; }
+  .todas { display: grid; grid-template-columns: repeat(15, minmax(0, 17px)); gap: 6px; margin-bottom: 18px; }
+  .todas .peca { width: auto; height: auto; aspect-ratio: 17 / 24; border-width: 2px; border-radius: 4.5px; border-color: var(--campo); transform: none; }
+  .todas .meio { border-color: var(--peca); }
+  .todas .feita { background: var(--peca); border-color: var(--peca); }
   .caps, .passos { list-style: none; margin: 0; padding: 0; }
   .cap { border-bottom: 1px solid var(--linha); }
   .cabeca, .passo { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 0; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }

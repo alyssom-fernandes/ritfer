@@ -268,19 +268,19 @@ kbd {
   align-items: center;
   justify-content: center;
   gap: var(--e2);
-  border: 1.5px solid var(--campo);
+  border: 0;
   border-radius: 13px;
-  padding: 9px 16px;
+  padding: 10px 17px;
   font: inherit;
   font-weight: 670;
   line-height: 1.2;
   color: var(--tinta);
-  background: none;
+  background: var(--superficie-2);
   cursor: pointer;
   text-align: center;
   transition: background var(--d-rapida), transform 90ms;
 }
-.botao:hover:not(:disabled) { background: var(--ritmo-suave); }
+.botao:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 10%, var(--superficie-2)); }
 .botao:active:not(:disabled) { transform: scale(0.98); }
 .botao:disabled { color: var(--nevoa); border-color: var(--linha); cursor: default; }
 .botao.principal { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); font-weight: 720; }

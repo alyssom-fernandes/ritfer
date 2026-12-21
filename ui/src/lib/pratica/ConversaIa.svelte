@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import { tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { respostaIa, temChaveIa } from "../idioma/ia";
@@ -94,94 +95,82 @@
   ];
 </script>
 
-<Exercicio titulo={modo ? MODOS.find((m) => m.id === modo)!.t : "Conversar com a IA"} onvoltar={modo ? () => { modo = null; resposta = ""; erro = ""; } : onvoltar} voltar={modo ? "Conversar com a IA" : "Praticar"}
+<Exercicio titulo={modo ? MODOS.find((m) => m.id === modo)!.t : "Conversar com a IA"} onvoltar={modo ? () => { modo = null; resposta = ""; erro = ""; } : onvoltar} voltar={modo ? "Opções" : "Praticar"}
   dica="Usa a IA da Groq com a sua chave (em Ajustes). Só vai o que você escreve nesta tela, nada da sua coleção. A IA pode errar, principalmente em gramática sutil.">
   {#if !temChave}
-    <section class="bloco"><p>Para usar, cole a sua chave da Groq em Ajustes, na seção IA. A chave fica só neste aparelho.</p></section>
+    <div>
+      <h2 class="v-pergunta">Falta a chave da IA</h2>
+      <p class="v-explica">Este exercício usa a Groq, com uma chave sua. Cole-a em Ajustes, na seção IA. Ela fica só neste aparelho.</p>
+    </div>
+    <button class="v-contorno" onclick={onvoltar}>Voltar</button>
   {:else if !modo}
-    <div class="modos">{#each MODOS as m (m.id)}<button class="modo" onclick={() => { modo = m.id; if (m.id === "conversa") msgs = []; }}><strong>{m.t}</strong><span>{m.d}</span></button>{/each}</div>
+    <div>
+      <h2 class="v-pergunta">O que você quer fazer?</h2>
+      <ul class="v-linhas">{#each MODOS as m (m.id)}<li><button onclick={() => { modo = m.id; if (m.id === "conversa") msgs = []; }}><span>{m.t}<em>{m.d}</em></span></button></li>{/each}</ul>
+    </div>
   {:else if modo === "conversa"}
-    <section class="bloco">
-      <div class="linha">
-        <label>Situação <select bind:value={cena}>{#each CENAS as c (c)}<option value={c}>{c}</option>{/each}</select></label>
-        <label>Nível <select bind:value={nivel}>{#each ["A1", "A2", "B1", "B2"] as n (n)}<option>{n}</option>{/each}</select></label>
-        <button class="botao principal" onclick={comecarConversa} disabled={pensando}>{msgs.length ? "Recomeçar" : "Começar"}</button>
-      </div>
+    {#if !msgs.length}
+      <h2 class="v-pergunta">Onde é a conversa?</h2>
+      <label class="v-campo"><span>Situação</span><select bind:value={cena}>{#each CENAS as c (c)}<option value={c}>{c[0].toUpperCase() + c.slice(1)}</option>{/each}</select></label>
+      <div class="v-seg" role="radiogroup" aria-label="Seu nível">{#each ["A1", "A2", "B1", "B2"] as n (n)}<button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)}>{n}</button>{/each}</div>
+      <button class="v-grande" onclick={comecarConversa} disabled={pensando} aria-busy={pensando}>{#if pensando}<i class="v-vira"></i>Começando…{:else}Começar{/if}</button>
+    {:else}
       <ol class="chat" aria-live="polite">
         {#each msgs as m, k (k)}
           <li class={m.quem}>
-            <span class="balao" lang="en">{m.en}</span>
-            {#if m.quem === "ia" && voz}<button class="mini" onclick={() => falarIngles(m.en)}>Ouvir</button>{/if}
-            {#if m.correcao}<span class="corr">{m.correcao}</span>{/if}
+            {#if m.quem === "ia" && voz}<button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => falarIngles(m.en)}>{m.en}</button>{:else}<span class="v-fala" class:minha={m.quem === "eu"} lang="en">{m.en}</span>{/if}
+            {#if m.correcao}<span class="nota">{m.correcao}</span>{/if}
           </li>
         {/each}
       </ol>
-      {#if msgs.length}
-        <div class="linha">
-          <input class="campo" bind:value={entrada} lang="en" placeholder="Responda em inglês" aria-label="Sua resposta" onkeydown={(e) => e.key === "Enter" && enviar()} />
-          <button class="botao principal" onclick={enviar} disabled={!entrada.trim() || pensando} aria-busy={pensando}>Enviar</button>
-        </div>
-      {/if}
-    </section>
-  {:else if modo === "pergunta" || modo === "reescrever"}
-    <section class="bloco">
-      <label for="ia-frase">{modo === "pergunta" ? "A frase" : "O seu texto em inglês"}</label>
-      <textarea id="ia-frase" bind:value={frase} rows={modo === "pergunta" ? 2 : 6} lang="en"></textarea>
-      {#if modo === "pergunta"}<label for="ia-duvida">Sua pergunta (opcional)</label><input id="ia-duvida" class="campo" bind:value={duvida} placeholder="Por que aqui é have been e não was?" />{/if}
-      <button class="botao principal" onclick={modo === "pergunta" ? perguntar : reescrever} disabled={!frase.trim() || pensando} aria-busy={pensando}>{pensando ? "Perguntando…" : modo === "pergunta" ? "Perguntar" : "Reescrever"}</button>
-      {#if resposta}<div class="ia"><p class="rotulo">Sugestão da IA (pode errar)</p><p class="pre">{resposta}</p></div>{/if}
-    </section>
-  {:else}
-    <section class="bloco">
-      <div class="linha">
-        <input class="campo" bind:value={duvida} placeholder="Assunto: alugar um carro, reclamar do barulho..." aria-label="Assunto do diálogo" />
-        <select bind:value={nivel} aria-label="Nível">{#each ["A1", "A2", "B1", "B2"] as n (n)}<option>{n}</option>{/each}</select>
-        <button class="botao principal" onclick={montarDialogo} disabled={pensando} aria-busy={pensando}>{pensando ? "Montando…" : "Montar"}</button>
+      <label class="v-campo"><span>Sua resposta, em inglês</span>
+        <input bind:value={entrada} lang="en" autocomplete="off" enterkeyhint="send" onkeydown={(e) => e.key === "Enter" && enviar()} /></label>
+      <div class="fazer">
+        <button class="v-grande" onclick={enviar} disabled={!entrada.trim() || pensando} aria-busy={pensando}>{#if pensando}<i class="v-vira"></i>Esperando…{:else}Enviar{/if}</button>
+        <button class="v-quieto" onclick={() => (msgs = [])} disabled={pensando}>Começar outra conversa</button>
       </div>
-      {#if dialogo.length}
-        <p>Toque numa palavra para guardá-la com a frase.</p>
-        <ol class="dl">
-          {#each dialogo as l, k (k)}
-            <li>
-              <span class="quem">{l.a}</span>
-              <span lang="en">{#each l.en.split(/(\s+)/) as w, n (n)}{#if /[A-Za-z]/.test(w)}<button class="w" class:guardada={guardadas.has(lema(w.replace(/[^A-Za-z'-]/g, "")))} onclick={() => guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)}>{w}</button>{:else}{w}{/if}{/each}</span>
-              {#if voz}<button class="mini" onclick={() => falarIngles(l.en)}>Ouvir</button>{/if}
-              <span class="pt">{l.pt}</span>
-            </li>
-          {/each}
-        </ol>
-      {/if}
-    </section>
+    {/if}
+  {:else if modo === "pergunta" || modo === "reescrever"}
+    <label class="v-campo"><span>{modo === "pergunta" ? "A frase em inglês" : "O seu texto em inglês"}</span>
+      <textarea class:curto={modo === "pergunta"} bind:value={frase} rows={modo === "pergunta" ? 2 : 6} lang="en"></textarea></label>
+    {#if modo === "pergunta"}<label class="v-campo"><span>Sua pergunta, se tiver uma</span><input bind:value={duvida} placeholder="Por que have been e não was?" /></label>{/if}
+    <button class="v-grande" onclick={modo === "pergunta" ? perguntar : reescrever} disabled={!frase.trim() || pensando} aria-busy={pensando}>{#if pensando}<i class="v-vira"></i>Perguntando…{:else}{modo === "pergunta" ? "Perguntar" : "Reescrever"}{/if}</button>
+    {#if resposta}<div class="v-ia"><p class="v-rot">Resposta da IA, que pode errar</p><p class="pre">{resposta}</p></div>{/if}
+  {:else}
+    <label class="v-campo"><span>Assunto</span><input bind:value={duvida} placeholder="Alugar um carro" /></label>
+    <div class="v-seg" role="radiogroup" aria-label="Nível">{#each ["A1", "A2", "B1", "B2"] as n (n)}<button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)}>{n}</button>{/each}</div>
+    <button class={dialogo.length ? "v-contorno" : "v-grande"} onclick={montarDialogo} disabled={pensando} aria-busy={pensando}>{#if pensando}<i class="v-vira"></i>Montando…{:else}Montar o diálogo{/if}</button>
+    {#if dialogo.length}
+      <p class="v-traducao">Toque numa palavra para guardá-la com a frase.</p>
+      <ol class="dl">
+        {#each dialogo as l, k (k)}
+          <li>
+            <span class="quem">{l.a}</span>
+            <span class="dito" lang="en">{#each l.en.split(/(\s+)/) as w, n (n)}{#if /[A-Za-z]/.test(w)}<span class="w" role="button" tabindex="0" class:guardada={guardadas.has(lema(w.replace(/[^A-Za-z'-]/g, "")))} onclick={() => guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)} onkeydown={(e) => e.key === "Enter" && guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)}>{w}</span>{:else}{w}{/if}{/each}</span>
+            {#if voz}<button class="ouve" onclick={() => falarIngles(l.en)} aria-label="Ouvir a fala {k + 1}"><Icone nome="som" tamanho={20} /></button>{/if}
+            <span class="pt">{l.pt}</span>
+          </li>
+        {/each}
+      </ol>
+    {/if}
   {/if}
-  {#if erro}<p role="alert">{erro}</p>{/if}
+  {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
 </Exercicio>
 
 <style>
-  .modos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--e2); }
-  .modo { font: inherit; text-align: left; border: 0; border-radius: var(--r-controle); background: var(--superficie); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); color: var(--tinta); cursor: pointer; display: grid; gap: 2px; }
-  .modo span { color: var(--grafite); font-size: var(--t-1); }
-  .modo:hover { background: var(--superficie-2); }
-  .linha { display: flex; gap: var(--e2); flex-wrap: wrap; align-items: center; }
-  .linha label { display: inline-flex; gap: 6px; align-items: center; color: var(--grafite); }
-  select { font: inherit; padding: 6px 10px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta); }
-  .campo { flex: 1; min-width: 200px; font: inherit; font-size: var(--t0); padding: 10px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  textarea { font: inherit; font-size: var(--t0); padding: 10px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); width: 100%; box-sizing: border-box; }
-  .chat { list-style: none; padding: 0; margin: var(--e2) 0; display: grid; gap: var(--e2); max-height: 55vh; overflow-y: auto; }
-  .chat li { display: grid; gap: 4px; max-width: 80%; justify-items: start; }
-  .chat li.eu { justify-self: end; justify-items: end; }
-  .balao { padding: 10px 14px; border-radius: 16px; background: var(--papel); font-size: var(--t1); }
-  .eu .balao { background: var(--marca); color: var(--marca-tinta); }
-  .corr { font-size: var(--t-1); padding: 6px 10px; border-radius: var(--r-controle); box-shadow: inset 3px 0 0 var(--nota-2); background: var(--papel); }
-  .mini { font: inherit; font-size: var(--t-1); border: 0; background: none; color: var(--grafite); cursor: pointer; text-decoration: underline; padding: 0; }
-  .ia { border-left: 3px solid var(--marca); padding: var(--e2) var(--e3); background: var(--papel); }
-  .ia p { margin: 0; }
-  .rotulo { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
+  .chat { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .chat li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
+  .chat .eu { justify-self: end; justify-items: end; }
+  .nota { font-size: 15px; line-height: 1.45; color: var(--grafite); text-align: right; }
+  .fazer { display: grid; gap: 4px; }
+  .v-campo .curto { min-height: 84px; }
   .pre { white-space: pre-wrap; }
-  .dl { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e2); }
-  .dl li { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 2px 8px; font-size: var(--t1); }
-  .dl .pt { grid-column: 2 / 4; color: var(--grafite); font-size: var(--t-1); }
-  .quem { font-weight: 700; color: var(--grafite); }
-  .w { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  .w:hover, .w.guardada { text-decoration: underline; }
-  .bloco > .botao { justify-self: start; }
+  .dl { list-style: none; padding: 0; margin: 0; }
+  .dl li { padding: 12px 0; display: grid; grid-template-columns: 22px 1fr auto; gap: 3px 8px; align-items: baseline; border-bottom: 1px solid var(--linha); }
+  .quem { font-size: 15px; font-weight: 700; color: var(--grafite); }
+  .dito { font-size: 18.5px; line-height: 1.5; font-weight: 560; }
+  .pt { grid-column: 2; font-size: 15px; color: var(--grafite); }
+  .ouve { width: 44px; height: 44px; display: grid; place-items: center; align-self: start; border: 0; background: none; color: var(--grafite); cursor: pointer; }
+  .w { cursor: pointer; }
+  .w.guardada { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 </style>

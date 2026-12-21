@@ -110,6 +110,15 @@ export function sentidoPelaTraducao(v: Verbete | null, palavraPt: string): { sen
 }
 
 /** Tokens de uma frase em português (letras com acento contam como letras). */
+/** As traduções curtas de uma palavra: o dicionário traz restos de pontuação ("dizer:"), várias numa
+ *  entrada só e repetições. */
+export function glosas(v: Verbete | null, quantas: number, sentidos = 1): string[] {
+  const partes = (v?.sentidos.filter((s) => s.pt.length).slice(0, sentidos) ?? [])
+    .flatMap((s) => s.pt.flatMap((g) => g.split(/[,;/]/)))
+    .map((g) => g.replace(/[\s:;.]+$/, "").trim()).filter(Boolean);
+  return [...new Set(partes)].slice(0, quantas);
+}
+
 export function tokensPt(texto: string): { t: string; palavra: boolean }[] {
   const out: { t: string; palavra: boolean }[] = [];
   let fim = 0;

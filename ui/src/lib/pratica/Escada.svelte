@@ -7,9 +7,10 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { compararVarias, normalizar, type Resultado } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
@@ -114,80 +115,64 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Exercicio titulo="Escada de produção" onvoltar={nivel ? () => (nivel = 0) : onvoltar} voltar={nivel ? "Escada" : "Praticar"}
-  progresso={nivel && atual ? `${i + 1} de ${fila.length} · degrau ${atual.degrau + 1}: ${DEGRAUS[atual.degrau]}` : ""}
+<Exercicio titulo="Escada de produção" onvoltar={nivel ? () => (nivel = 0) : onvoltar} voltar={nivel ? "Níveis" : "Praticar"}
+  progresso={nivel && atual ? `${i + 1} de ${fila.length}` : ""}
   dica="Cada frase começa no degrau Escolher. Acertou, ela sobe (Montar, depois Digitar); errou, desce um. Assim você só digita frases que já reconhece.">
   {#if !nivel}
-    <div class="niveis">
+    <div>
+      <h2 class="v-pergunta">Escolha, monte, digite</h2>
+      <p class="v-explica">Cada frase que você acerta sobe um degrau.</p>
+    </div>
+    <ul class="v-linhas">
       {#each [1, 2, 3, 4] as n (n)}
         {@const c = contagem(n)}
-        <button class="nivel" onclick={() => comecar(n)}><strong>Nível {n}</strong><span>{c.subindo} subindo · {c.prontas} de {c.total} no topo</span></button>
+        <li><button onclick={() => comecar(n)}><span>Nível {n}{#if c.total}<em>{c.prontas} de {c.total} no topo{c.subindo ? `, ${c.subindo} subindo` : ""}</em>{/if}</span></button></li>
       {/each}
-    </div>
+    </ul>
   {:else if atual}
-    <section class="bloco cartao-ex">
-      <p class="degrau" aria-hidden="true">{#each DEGRAUS as d, n (d)}<span class:feito={n < atual.degrau} class:agora={n === atual.degrau}>{d}</span>{/each}</p>
-      <p class="pt">{atual.f.pt}</p>
-      {#if atual.degrau === 0}
-        <div class="opcoes" role="group" aria-label="Qual é a tradução?">
-          {#each atual.opcoes as o (o)}
-            <button class="botao op" lang="en" disabled={!!resultado} class:certa={resultado && normalizar(o).join(" ") === normalizar(atual.f.en).join(" ")}
-              class:errada={escolha === o && !resultado?.ok} onclick={() => escolher(o)}>{o}</button>
-          {/each}
-        </div>
-      {:else if atual.degrau === 1}
-        <div class="montada" aria-label="A frase que você montou">
-          {#each montada as m, k (m.id)}<button class="bp usado" lang="en" onclick={() => tirar(k)}>{m.w}</button>{:else}<span class="vazio">Toque nas palavras na ordem.</span>{/each}
-        </div>
-        <div class="blocos" lang="en">{#each atual.blocos as b (b.id)}<button class="bp" disabled={b.usado || !!resultado} onclick={() => usar(b)}>{b.w}</button>{/each}</div>
-      {:else}
-        <label class="so-leitor" for="escada-campo">Em inglês</label>
-        <input id="escada-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" spellcheck="false" readonly={!!resultado} placeholder="Escreva em inglês" />
-        {#if !resultado}<button class="botao" onclick={conferirDigitado} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>{/if}
-      {/if}
-      {#if resultado}
-        <!-- o mesmo retorno dos outros exercícios; no primeiro degrau não há para onde descer -->
-        <Retorno estado={resultado.ok ? "certo" : "erro"} acao={proximo} rotuloAcao="Próxima" anuncio={resultado.ok ? "" : `A frase é: ${atual.f.en}`}
-          titulo={resultado.ok ? (atual.degrau === 2 ? "Certo: a frase chegou ao topo" : "Certo: sobe um degrau") : atual.degrau === 0 ? "Ainda não: a frase volta depois" : "Ainda não: desce um degrau"}>
-          <p class="en" lang="en">{atual.f.en}</p>
-          <p class="credito">Tatoeba #{atual.f.enId} ({atual.f.enAutor}) e #{atual.f.ptId} ({atual.f.ptAutor}), CC BY 2.0 FR</p>
-        </Retorno>
-      {/if}
-    </section>
+    <Mesa retorno={resultado ? { estado: resultado.ok ? "certo" : "quase", titulo: resultado.ok ? (atual.degrau === 2 ? "A frase chegou ao topo" : "Subiu um degrau") : atual.degrau === 0 ? "Ela volta depois" : "Desceu um degrau", anuncio: resultado.ok ? "" : `A frase é: ${atual.f.en}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" } : null}>
+      {#snippet frente()}
+        <!-- os três degraus da frase, do pé para o alto -->
+        <p class="degraus" aria-label="Degrau {atual.degrau + 1} de 3">{#each ["Escolher", "Montar", "Digitar"] as d, n (d)}<i class:feito={n < atual.degrau} class:agora={n === atual.degrau} style:--h="{14 + n * 9}px"></i>{/each}<span>{DEGRAUS[atual.degrau]}</span></p>
+        <p class="v-frase">{atual.f.pt}</p>
+        {#if atual.degrau === 1}
+          <div class="v-montada" aria-label="A frase que você montou">
+            {#each montada as m, k (m.id)}<button class="v-palavra" lang="en" onclick={() => tirar(k)} title="Tirar da frase">{m.w}</button>{:else}<span>Monte aqui em inglês</span>{/each}
+          </div>
+        {/if}
+      {/snippet}
+      {#snippet verso()}
+        <p class="v-frase" lang="en">{atual.f.en}</p>
+        <p class="v-traducao">{atual.f.pt}</p>
+        {#if !resultado?.ok}{@const sua = atual.degrau === 0 ? escolha : atual.degrau === 1 ? montada.map((m) => m.w).join(" ") : escrito}{#if sua}<p class="v-credito">A sua: <span lang="en">{sua}</span></p>{/if}{/if}
+      {/snippet}
+      {#snippet pe()}
+        {#if atual.degrau === 0}
+          <div class="v-ops" role="group" aria-label="Qual é a tradução?">{#each atual.opcoes as o (o)}<button lang="en" onclick={() => escolher(o)}>{o}</button>{/each}</div>
+        {:else if atual.degrau === 1}
+          <div class="v-palavras banco" lang="en">{#each atual.blocos as b (b.id)}<button class="v-palavra" disabled={b.usado} onclick={() => usar(b)}>{b.w}</button>{/each}</div>
+        {:else}
+          <label class="v-campo"><span>Em inglês</span>
+            <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+          <button class="v-grande" onclick={conferirDigitado} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
+        {/if}
+      {/snippet}
+      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.f.enId} ({atual.f.enAutor}) e #{atual.f.ptId} ({atual.f.ptAutor}), CC BY 2.0 FR</p>{/if}{/snippet}
+    </Mesa>
   {:else}
-    <section class="bloco">
-      <h2>{subiram} de {fila.length} subiram</h2>
-      <div class="acoes"><button class="botao principal" onclick={() => comecar(nivel)}>Outra rodada</button><button class="botao" onclick={() => (nivel = 0)}>Outro nível</button></div>
-    </section>
+    <Fim numero="{subiram} de {fila.length}" titulo="frases subiram um degrau" certas={subiram} total={fila.length}>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={() => comecar(nivel)}>Outra rodada</button>
+        <button class="v-quieto" onclick={() => (nivel = 0)}>Escolher outro nível</button>
+      {/snippet}
+    </Fim>
   {/if}
 </Exercicio>
 
 <style>
-  .niveis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--e2); }
-  .nivel { font: inherit; text-align: left; border: 0; border-radius: var(--r-controle); background: var(--superficie); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); color: var(--tinta); cursor: pointer; display: grid; gap: 2px; }
-  .nivel span { color: var(--grafite); font-size: var(--t-1); }
-  .nivel:hover { background: var(--superficie-2); }
-  .cartao-ex { gap: var(--e3); }
-  /* os degraus são só indicação (não se tocam): texto com setas, sem cara de aba */
-  .degrau { display: flex; gap: 6px; margin: 0; font-size: var(--t-1); color: var(--grafite); }
-  .degrau span + span::before { content: "›"; margin-right: 6px; color: var(--grafite); font-weight: 400; }
-  .degrau .feito { color: var(--nota-3-texto); }
-  .degrau .agora { color: var(--tinta); font-weight: 700; }
-  .pt { font-size: var(--t2) !important; color: var(--tinta) !important; }
-  .opcoes { display: grid; gap: var(--e2); }
-  .op { justify-content: flex-start; text-align: left; font-size: var(--t1); }
-  .op:disabled { opacity: 1; }
-  .op.certa { box-shadow: inset 0 0 0 2px var(--nota-3); }
-  .op.errada { box-shadow: inset 0 0 0 2px var(--nota-1); }
-  .montada { min-height: 52px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: var(--e2); border-radius: var(--r-controle); background: var(--papel); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .vazio { color: var(--grafite); }
-  .blocos { display: flex; flex-wrap: wrap; gap: 6px; }
-  .bp { font: inherit; font-size: var(--t1); padding: 6px 12px; border-radius: var(--r-controle); border: 0; background: var(--superficie); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha-forte); cursor: pointer; }
-  .bp:disabled { opacity: 0.35; cursor: default; }
-  .bp.usado { background: var(--ritmo-suave); }
-  .campo { font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .en { font-size: var(--t1); margin: 0; }
-  .credito { color: var(--grafite) !important; font-size: var(--t-1); }
-  .cartao-ex > .botao { justify-self: start; }
-  .acoes { display: flex; gap: var(--e2); }
+  .degraus { margin: 0; display: flex; align-items: flex-end; gap: 4px; font-size: 16px; font-weight: 660; color: var(--grafite); }
+  .degraus i { width: 13px; height: var(--h); border: 2px solid var(--campo); border-radius: 4px; }
+  .degraus .feito, .degraus .agora { background: var(--dobra); border-color: var(--dobra); }
+  .degraus span { margin-left: 8px; line-height: 1; }
+  .banco { min-height: 104px; align-content: flex-start; justify-content: center; padding: 4px 0; }
 </style>

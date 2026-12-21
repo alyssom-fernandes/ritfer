@@ -8,6 +8,9 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "../lib/pratica/Mesa.svelte";
+  import Icone from "../lib/Icone.svelte";
+  import { imersao } from "../lib/imersao.svelte";
   import Dica from "../lib/Dica.svelte";
   import { onMount, untrack } from "svelte";
   import { sons } from "../lib/cartao";
@@ -50,6 +53,7 @@
     const ingles = ws.filter((w) => (freqEn.get(w) ?? Infinity) <= 8000).length / ws.length;
     return /[ãõçáéíóúâêô]/i.test(textoFalado(html)) || ingles < 0.5 ? "pt-BR" : "en-US";
   }
+  onMount(() => imersao.entrar());
   onMount(() => {
     frequencia().then((f) => (freqEn = f)).catch(() => {});
     carregar();
@@ -176,95 +180,93 @@
   const ladosAtuais = $derived(atual ? ordemDosLados(atual) : ["", ""]);
 </script>
 
-<div class="pagina escuta">
-  <button class="voltar-pagina" onclick={sair}>‹ Hoje</button>
-  <header class="pagina-cabeca">
-    <div>
-      <h1 tabindex="-1" class="com-dica">Ouvir as revisões <Dica rotulo="Como funciona a escuta" texto="O app lê a frase, faz uma pausa para você lembrar e repetir em voz baixa, e lê a resposta. Ouvir não conta como revisão e não muda quando os cartões voltam." /></h1>
-      <p class="sub">Não conta como revisão.</p>
-    </div>
-
-  <div class="modo" role="radiogroup" aria-label="O que ouvir">
-    <button role="radio" aria-checked={modo === "vencidos"} class:marcado={modo === "vencidos"} onclick={() => { parar(); modo = "vencidos"; carregar(); }}>Revisões de hoje</button>
-    <button role="radio" aria-checked={modo === "hoje"} class:marcado={modo === "hoje"} onclick={() => { parar(); modo = "hoje"; carregar(); }}>Revisados hoje</button>
-    <button role="radio" aria-checked={modo === "revisados"} class:marcado={modo === "revisados"} onclick={() => { parar(); modo = "revisados"; carregar(); }}>Cartões já estudados</button>
-  </div>
+<div class="v-ex escuta">
+  <header class="cab">
+    <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Hoje</button>
+    <h1 tabindex="-1">Ouvir <Dica rotulo="Como funciona a escuta" texto="O app lê a frase, faz uma pausa para você lembrar e repetir em voz baixa, e lê a resposta. Ouvir não conta como revisão e não muda quando os cartões voltam. No fone: avançar pula, voltar repete, voltar duas vezes seguidas marca para rever." /></h1>
+    <span class="n">{itens.length && !terminou ? `${Math.min(i + 1, seq.length)} de ${seq.length}` : ""}</span>
   </header>
 
-  {#if carregando}
-    <p class="nota">Preparando a fila…</p>
-  {:else if !itens.length}
-    <p class="nota">{modo === "vencidos" ? "Nenhuma revisão vence hoje. Experimente ouvir cartões já estudados." : modo === "hoje" ? "Você ainda não respondeu nenhum cartão hoje." : "Ainda não há cartões estudados para ouvir."}</p>
-  {:else}
-    <div class="com-painel">
-    <section class="palco" aria-live="polite">
-      <p class="contador">{Math.min(i + 1, seq.length)} de {seq.length} na fila{esquecidos.length ? `; ${esquecidos.length} ${esquecidos.length > 1 ? "marcados" : "marcado"} para revisar depois` : ""}</p>
-      {#if terminou}
-        <p class="frase">Fim da fila.</p>
-        {#if esquecidos.length}<p class="nota">Os {esquecidos.length} cartões que você esqueceu ganharam a bandeira vermelha. Eles aparecem no estudo normal.</p>{/if}
-      {:else if atual}
-        <p class="frase" lang={idioma(ladosAtuais[0]).slice(0, 2)}>{textoFalado(ladosAtuais[0])}</p>
-        <p class="fase">{fase === "frase" ? "Ouça" : fase === "pausa" ? (pref.ordem === "pt-en" ? "Diga em inglês" : "Lembre e repita") : fase === "resposta" ? textoFalado(ladosAtuais[1]) : ""}</p>
-      {/if}
-      <div class="controles">
-        <button onclick={() => pular(-1)} aria-label="Cartão anterior" disabled={i === 0}>‹</button>
-        {#if tocando}
-          <button class="principal" onclick={parar}>Pausar</button>
-        {:else}
-          <button class="principal" onclick={() => { if (terminou) { i = 0; terminou = false; } tocar(); }}>{terminou ? "Ouvir de novo" : i ? "Continuar" : "Começar"}</button>
-        {/if}
-        <button onclick={() => pular(1)} aria-label="Próximo cartão" disabled={i >= seq.length - 1}>›</button>
-      </div>
-      <span class="com-dica">
-        <button class="esqueci" onclick={esqueci} disabled={!atual || esquecidos.includes(atual.id)}>
-          {atual && esquecidos.includes(atual.id) ? "Marcado para revisar depois" : "Marcar para revisar depois"}
-        </button>
-        <Dica rotulo="O que a marca faz" texto="Põe a bandeira vermelha no cartão (troca a bandeira que ele tiver), para você achá-lo depois: em Baralhos, Marcados para revisar. Não conta como resposta e não muda a data da próxima revisão." />
-      </span>
-      <p class="nota com-dica">Dá para usar pelo fone. <Dica rotulo="Botões do fone" texto="No fone: avançar pula, voltar repete, voltar duas vezes seguidas marca para rever." /></p>
-    </section>
-
-    <aside class="painel">
-    <section class="bloco ajustes" aria-labelledby="t-aj-escuta">
-      <h2 id="t-aj-escuta">Como tocar</h2>
-      <label>Velocidade <strong>{pref.velocidade.toFixed(2).replace(".", ",")}×</strong>
-        <input type="range" min="0.7" max="1.4" step="0.05" bind:value={pref.velocidade} /></label>
-      <label>Pausa para lembrar <strong>{pref.pausaBase.toFixed(1).replace(".", ",")} s</strong> + um pouco por palavra
-        <input type="range" min="1" max="8" step="0.5" bind:value={pref.pausaBase} /></label>
-      <label>Repetir a frase
-        <select bind:value={pref.repetir}><option value={1}>1 vez</option><option value={2}>2 vezes</option><option value={3}>3 vezes</option></select></label>
-      <label>Ordem
-        <select bind:value={pref.ordem} onchange={() => { parar(); i = 0; }}><option value="frente">Frente, pausa, verso</option><option value="pt-en">Português, pausa, inglês</option></select></label>
-      <label class="marcar"><input type="checkbox" bind:checked={pref.graduado} onchange={() => { parar(); i = 0; }} /> Repetir cada cartão mais duas vezes, com intervalo crescente</label>
-      <label>Resposta
-        <select bind:value={pref.resposta}><option value="ler">Ler depois da pausa</option><option value="nao">Não ler (só a frase)</option></select></label>
-      <p class="nota com-dica">Sem áudio gravado, usa a voz do sistema. <Dica rotulo="Tela bloqueada" texto="No iPhone, a voz do sistema para quando a tela bloqueia; o áudio gravado (Ajustes, Voz do Google) continua tocando." /></p>
-    </section>
-    </aside>
+  <div class="corpo">
+    <div class="v-seg" role="radiogroup" aria-label="O que ouvir">
+      <button role="radio" aria-checked={modo === "vencidos"} onclick={() => { parar(); modo = "vencidos"; carregar(); }}>De hoje</button>
+      <button role="radio" aria-checked={modo === "hoje"} onclick={() => { parar(); modo = "hoje"; carregar(); }}>Já revi hoje</button>
+      <button role="radio" aria-checked={modo === "revisados"} onclick={() => { parar(); modo = "revisados"; carregar(); }}>Estudados</button>
     </div>
-  {/if}
+
+    {#if carregando}
+      <p class="v-apoio" aria-busy="true">Preparando a fila…</p>
+    {:else if !itens.length}
+      <div class="v-vazio"><i></i>
+        <h2 class="v-pergunta">{modo === "vencidos" ? "Nada vence hoje" : modo === "hoje" ? "Nenhuma resposta hoje" : "Nenhum cartão estudado"}</h2>
+        <p class="v-explica">{modo === "vencidos" ? "Experimente ouvir os cartões que você já estudou." : modo === "hoje" ? "Depois de estudar, os cartões do dia aparecem aqui para ouvir." : "Os cartões entram aqui depois da primeira resposta."}</p>
+        {#if modo !== "revisados"}<button class="v-contorno" onclick={() => { modo = "revisados"; carregar(); }}>Ouvir os estudados</button>{/if}
+      </div>
+    {:else}
+      <!-- a frase é a frente; na resposta o verso desliza por cima, no tempo da voz -->
+      <Mesa outro={fase === "resposta" && !terminou} tempo={fase === "pausa" ? 0 : 1}>
+        {#snippet frente()}
+          {#if terminou}
+            <p class="v-frase">Fim da fila</p>
+            <p class="v-traducao">{esquecidos.length ? `${esquecidos.length} ${esquecidos.length === 1 ? "cartão ganhou" : "cartões ganharam"} a bandeira vermelha, para você rever em Baralhos.` : "Nenhum cartão marcado para rever."}</p>
+          {:else}
+            <p class="v-rot">{fase === "pausa" ? (pref.ordem === "pt-en" ? "Diga em inglês" : "Lembre e repita") : fase === "frase" ? "Ouça" : "Frase"}</p>
+            <p class="v-frase" aria-live="polite" lang={idioma(ladosAtuais[0]).slice(0, 2)}>{textoFalado(ladosAtuais[0])}</p>
+          {/if}
+        {/snippet}
+        {#snippet verso()}
+          <p class="v-traducao">{textoFalado(ladosAtuais[0])}</p>
+          <p class="v-frase" lang={idioma(ladosAtuais[1]).slice(0, 2)}>{textoFalado(ladosAtuais[1])}</p>
+        {/snippet}
+        {#snippet pe()}
+          <div class="controles">
+            <button class="lado" onclick={() => pular(-1)} aria-label="Cartão anterior" disabled={i === 0}><Icone nome="voltar" tamanho={28} /></button>
+            {#if tocando}<button class="v-grava" onclick={parar} aria-label="Pausar"><Icone nome="pausar" tamanho={36} /></button>
+            {:else}<button class="v-grava" onclick={() => { if (terminou) { i = 0; terminou = false; } tocar(); }} aria-label={terminou ? "Ouvir de novo" : i ? "Continuar" : "Começar"}><Icone nome={terminou ? "desfazer" : "tocar"} tamanho={36} /></button>{/if}
+            <button class="lado" onclick={() => pular(1)} aria-label="Próximo cartão" disabled={i >= seq.length - 1}><Icone nome="seta" tamanho={28} /></button>
+          </div>
+          <button class="v-quieto" onclick={esqueci} disabled={!atual || terminou || esquecidos.includes(atual.id)}>{atual && esquecidos.includes(atual.id) ? "Marcado para rever" : "Marcar para rever depois"}</button>
+        {/snippet}
+        {#snippet depois()}
+          <div class="v-secoes">
+            <details>
+              <summary><span>Como tocar<em>{pref.velocidade.toFixed(2).replace(".", ",")}×, pausa de {pref.pausaBase.toFixed(1).replace(".", ",")} s, {pref.ordem === "frente" ? "frente e verso" : "português e inglês"}</em></span></summary>
+              <div class="ajustes">
+                <label class="v-faixa-valor" for="esc-vel"><span>Velocidade</span><output>{pref.velocidade.toFixed(2).replace(".", ",")}×</output></label>
+                <input id="esc-vel" class="v-faixa" type="range" min="0.7" max="1.4" step="0.05" bind:value={pref.velocidade} style:--p="{((pref.velocidade - 0.7) / 0.7) * 100}%" />
+                <label class="v-faixa-valor" for="esc-pausa"><span>Pausa para lembrar</span><output>{pref.pausaBase.toFixed(1).replace(".", ",")} s</output></label>
+                <input id="esc-pausa" class="v-faixa" type="range" min="1" max="8" step="0.5" bind:value={pref.pausaBase} style:--p="{((pref.pausaBase - 1) / 7) * 100}%" />
+                <p class="v-rotulo">Ordem</p>
+                <div class="v-seg" role="radiogroup" aria-label="Ordem"><button role="radio" aria-checked={pref.ordem === "frente"} onclick={() => { pref.ordem = "frente"; parar(); i = 0; }}>Frente e verso</button><button role="radio" aria-checked={pref.ordem === "pt-en"} onclick={() => { pref.ordem = "pt-en"; parar(); i = 0; }}>Português primeiro</button></div>
+                <p class="v-rotulo">Repetir a frase</p>
+                <div class="v-seg" role="radiogroup" aria-label="Repetir a frase">{#each [1, 2, 3] as n (n)}<button role="radio" aria-checked={pref.repetir === n} onclick={() => (pref.repetir = n)}>{n} {n === 1 ? "vez" : "vezes"}</button>{/each}</div>
+                <button class="v-op" role="switch" aria-checked={pref.resposta === "ler"} onclick={() => (pref.resposta = pref.resposta === "ler" ? "nao" : "ler")}><span>Ler a resposta<em>Depois da pausa</em></span><i class="v-chave"></i></button>
+                <button class="v-op" role="switch" aria-checked={pref.graduado} onclick={() => { pref.graduado = !pref.graduado; parar(); i = 0; }}><span>Voltar cada cartão mais duas vezes<em>Com o intervalo crescendo dentro da fila</em></span><i class="v-chave"></i></button>
+              </div>
+            </details>
+          </div>
+          <p class="v-credito">Ouvir não conta como revisão. No iPhone, a voz do sistema para quando a tela bloqueia; o áudio gravado continua.</p>
+        {/snippet}
+      </Mesa>
+    {/if}
+  </div>
 </div>
 
 <style>
-  .nota { color: var(--grafite); margin: 0; }
-  .nota { font-size: var(--t-1); }
-  button { font: inherit; cursor: pointer; }
-  .modo button, .controles button, .esqueci {
-    border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); padding: 8px 14px; border-radius: var(--r-controle);
-  }
-  button:disabled { opacity: 0.45; cursor: default; }
-  .modo { display: flex; gap: 4px; flex-wrap: wrap; }
-  .modo button.marcado { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  .palco { border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-palco); padding: var(--e7) var(--e5); min-height: 360px; align-content: center; text-align: center; display: grid; gap: var(--e3); justify-items: center; }
-  .contador { color: var(--grafite); font-size: var(--t-1); margin: 0; font-variant-numeric: tabular-nums; }
-  .frase { font-size: var(--t4); max-width: 30ch; margin: 0; line-height: 1.25; }
-  .fase { color: var(--grafite); min-height: 1.5em; margin: 0; }
-  .controles { display: flex; gap: var(--e2); align-items: center; }
-  .controles button { min-width: 48px; min-height: 48px; font-size: 1.2rem; }
-  .controles .principal { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); font-weight: 650; padding: 0 28px; font-size: 1rem; box-shadow: 0 3px 0 var(--marca-sombra); }
-  .esqueci { border-color: var(--nota-1); }
-  .ajustes { gap: var(--e3); }
-  .ajustes label { display: grid; gap: 2px; color: var(--grafite); font-size: var(--t-1); }
-  .ajustes .marcar { display: flex; gap: 6px; align-items: flex-start; }
-  .ajustes select { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 6px 8px; justify-self: start; }
+  .escuta { max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .cab { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 14px 0 16px; }
+  .cab .v-voltar { margin: 0; justify-self: start; }
+  .cab h1 { margin: 0; display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 640; font-stretch: 100%; }
+  .n { justify-self: end; font-size: 14px; color: var(--grafite); }
+  .corpo { flex: 1; padding: 12px 14px 0; display: flex; flex-direction: column; gap: 14px; }
+  .corpo :global(> .mesa) { flex: 1; min-height: 0; }
+  .corpo :global(> .mesa > .cartao) { min-height: max(300px, calc(100dvh - 440px)); }
+  .controles { display: flex; align-items: center; justify-content: center; gap: 34px; }
+  .lado { width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--tinta); cursor: pointer; }
+  .lado:disabled { color: var(--linha-forte); cursor: default; }
+  .v-secoes { border-top: 1px solid var(--linha); }
+  .ajustes { padding-bottom: 16px; }
+  .ajustes .v-seg { margin: 0 0 18px; }
+  .ajustes .v-rotulo { margin-top: 14px; }
+  @media (min-width: 68.75em) { .escuta { max-width: 700px; padding-top: 24px; } .corpo :global(> .mesa > .cartao) { min-height: 360px; } }
 </style>

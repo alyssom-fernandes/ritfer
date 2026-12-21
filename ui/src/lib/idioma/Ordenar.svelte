@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import { onMount } from "svelte";
   import { nucleo, type Baralho, type NotaEstudo } from "../nucleo";
   import { CONHECIDOS, lema, negritos, textoDoCampo, type Conhecimento } from "./conhecidas";
@@ -20,7 +21,7 @@
   let aviso = $state("");
   let freq = new Map<string, number>();
 
-  function nomes(b: Baralho[]): string[] { return b.flatMap((x) => (x.filtrado ? [] : [x.nome, ...nomes(x.filhos)])); }
+  function nomes(b: Baralho[], pai = ""): string[] { return b.flatMap((x) => { const n = pai ? `${pai}::${x.nome}` : x.nome; return x.filtrado ? [] : [n, ...nomes(x.filhos, n)]; }); }
   onMount(async () => {
     freq = await frequencia();
     const r = await nucleo.baralhos().catch(() => null);
@@ -48,55 +49,47 @@
     ? a.novas - b.novas || a.posto - b.posto
     : a.posto - b.posto || a.novas - b.novas));
 
+  $effect(() => { void modo; aviso = ""; });
+
   async function aplicar() {
     const ids = ordenados.flatMap((x) => x.ids);
     const r = await nucleo.ordenarNovos(ids);
-    aviso = `Pronto: ${r.mudou} cartões novos reposicionados. Para desfazer, use Ctrl+Z no estudo ou reordene de novo.`;
+    aviso = `Pronto: ${r.mudou} ${r.mudou === 1 ? "cartão mudou" : "cartões mudaram"} de lugar. Dá para desfazer em Hoje.`;
   }
 </script>
 
-<div class="ordenar">
-  <button class="voltar-pagina" onclick={onvoltar}>‹ Voltar</button>
+<div class="v-pagina ordenar">
+  <button class="v-voltar" onclick={onvoltar}><Icone nome="voltar" tamanho={20} />Ler</button>
   <h1 tabindex="-1">Ordenar os cartões novos</h1>
-  <p class="sub">Muda só a ordem dos novos de um baralho; as revisões não mudam.</p>
-  <div class="linha">
-    <label>Baralho
-      <select bind:value={baralho} onchange={carregar}>{#each baralhos as b (b)}<option value={b}>{b}</option>{/each}</select>
-    </label>
-    <div class="modo" role="radiogroup" aria-label="Ordem">
-      <button role="radio" aria-checked={modo === "i1"} class:marcado={modo === "i1"} onclick={() => (modo = "i1")}>i+1: menos palavras novas primeiro</button>
-      <button role="radio" aria-checked={modo === "freq"} class:marcado={modo === "freq"} onclick={() => (modo = "freq")}>Palavra mais frequente primeiro</button>
-    </div>
+  <p class="v-intro">Muda só a ordem em que os novos aparecem. As revisões ficam como estão.</p>
+  <label class="v-campo"><span>Baralho</span>
+    <select bind:value={baralho} onchange={carregar}>{#each baralhos as b (b)}<option value={b}>{b}</option>{/each}</select></label>
+  <p class="v-rotulo">Primeiro</p>
+  <div class="v-seg" role="radiogroup" aria-label="Ordem">
+    <button role="radio" aria-checked={modo === "i1"} onclick={() => (modo = "i1")}>As frases mais fáceis</button>
+    <button role="radio" aria-checked={modo === "freq"} onclick={() => (modo = "freq")}>As palavras mais comuns</button>
   </div>
   {#if carregando}
-    <p class="nota">Lendo os cartões novos…</p>
+    <p class="v-apoio" aria-busy="true">Lendo os cartões novos…</p>
   {:else if !itens.length}
-    <p class="nota">Este baralho não tem cartões novos.</p>
+    <p class="v-apoio">Este baralho não tem cartões novos.</p>
   {:else}
-    <p class="nota">{itens.length} notas novas. As 12 primeiras na nova ordem:</p>
+    {#if aviso}<p class="feito" role="status">{aviso}</p>
+    {:else}<button class="v-grande" onclick={aplicar}>Usar esta ordem</button>{/if}
+    <h2 class="solto">Como fica</h2>
+    <p class="v-apoio">{itens.length === 1 ? "Uma nota nova." : `${itens.length.toLocaleString("pt-BR")} notas novas.`}{itens.length > 12 ? " As 12 primeiras:" : ""}</p>
     <ol class="previa">
       {#each ordenados.slice(0, 12) as x (x.nota.note_id)}
-        <li><span class="frente" lang="en">{x.frente}</span><span class="meta">{x.alvo} · {x.novas ? `+${x.novas} nova${x.novas > 1 ? "s" : ""}` : "só o alvo é novo"}</span></li>
+        <li><span lang="en">{x.frente}</span><em>{x.alvo !== "—" ? `${x.alvo}: ` : ""}{x.novas ? `mais ${x.novas} ${x.novas > 1 ? "palavras novas" : "palavra nova"}` : "só ela é nova"}</em></li>
       {/each}
     </ol>
-    <button class="primario" onclick={aplicar}>Aplicar esta ordem</button>
   {/if}
-  {#if aviso}<p class="aviso" role="status">{aviso}</p>{/if}
 </div>
 
 <style>
-  .ordenar { max-width: 760px; }
-  h1 { font-size: var(--t5); margin: var(--e3) 0 var(--e2); }
-  .sub, .nota { color: var(--grafite); }
-  .nota { font-size: var(--t-1); }
-  button, select { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 8px 14px; cursor: pointer; }
-  .linha { display: flex; gap: var(--e3); flex-wrap: wrap; align-items: flex-end; margin: var(--e3) 0; }
-  label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); }
-  .modo { display: flex; gap: 4px; flex-wrap: wrap; }
-  .modo button.marcado { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  .previa { display: grid; gap: 6px; padding-left: 1.4em; }
-  .previa li { display: grid; gap: 2px; }
-  .meta { color: var(--grafite); font-size: var(--t-1); }
-  .primario { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); font-weight: 600; margin-top: var(--e3); }
-  .aviso { border-left: 3px solid var(--marca); padding-left: var(--e2); }
+  .ordenar .v-seg { margin: 0 0 20px; }
+  .previa { list-style: none; margin: 6px 0 0; padding: 0; }
+  .previa li { padding: 13px 0; border-bottom: 1px solid var(--linha); font-size: 17px; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+  .previa em { display: block; margin-top: 2px; font-size: 14px; font-style: normal; font-weight: 500; color: var(--grafite); }
+  .feito { margin: 0; font-size: 16px; font-weight: 660; }
 </style>

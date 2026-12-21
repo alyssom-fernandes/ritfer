@@ -610,7 +610,8 @@
         {#each linhas as { b, nivel } (b.id)}
           <li style:--nivel={nivel}>
             <button class="baralho" onclick={() => (aberto = b)} aria-haspopup="dialog">
-              <span class="macinho" aria-hidden="true"><i></i><i style:transform="rotate({giro(b)}deg)"></i></span>
+              <!-- o baralho é um cartão com o que ele tem para hoje; quanto mais torto, mais atraso -->
+              <span class="macinho" class:vazio-hoje={!paraHoje(b)} aria-hidden="true"><i></i><i style:transform="rotate({giro(b)}deg)">{paraHoje(b) || ""}</i></span>
               <span class="nome">{nomeCurto(b.nome)}<em>{comoEsta(b)}</em></span>
             </button>
             {#if b.filhos.length}
@@ -718,12 +719,15 @@
 
   .arvore { list-style: none; margin: 0 0 26px; padding: 0; }
   .arvore li { display: flex; align-items: center; padding-left: calc(var(--nivel) * 26px); border-bottom: 1px solid var(--linha); }
-  .baralho { flex: 1; min-width: 0; min-height: 68px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
-  .nome { flex: 1; min-width: 0; font-weight: 620; overflow-wrap: anywhere; }
-  .nome em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
-  .macinho { position: relative; flex: none; width: 30px; height: 36px; }
-  .macinho i { position: absolute; inset: 3px 5px; border: 1.5px solid var(--papel); border-radius: 4px; background: var(--peca); }
+  .baralho { flex: 1; min-width: 0; min-height: 92px; padding: 12px 0; display: flex; align-items: center; gap: 20px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
+  .nome { flex: 1; min-width: 0; font-size: 19px; line-height: 1.25; font-weight: 680; font-stretch: 104%; letter-spacing: -0.008em; overflow-wrap: anywhere; }
+  .nome em { display: block; margin-top: 4px; font-style: normal; font-size: 14.5px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .macinho { position: relative; flex: none; width: 50px; height: 66px; }
+  .macinho i { position: absolute; inset: 2px; display: grid; place-items: center; padding-right: 7px; border: 2px solid var(--papel); border-radius: 9px; background: linear-gradient(var(--dobra), var(--dobra)) 100% 0 / 7px 100% no-repeat, var(--frente); color: var(--frente-texto); font-size: 17px; font-style: normal; font-weight: 740; font-stretch: 100%; letter-spacing: -0.03em; }
   .macinho i:first-child { background: var(--lombada); }
+  /* nada para hoje: a peça vazada */
+  .vazio-hoje i { border-color: var(--campo); background: var(--papel); }
+  .vazio-hoje i:first-child { display: none; }
   .abrir { width: 44px; height: 52px; flex: none; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   .abrir :global(.icone) { transition: transform var(--d-rapida) var(--mola); }
   .abrir[aria-expanded="true"] :global(.icone) { transform: rotate(90deg); }
@@ -768,7 +772,12 @@
   .par .v-contorno { min-height: 62px; }
 
   @media (min-width: 68.75em) {
-    .falsa { max-width: 760px; }
+    /* a lista à esquerda, o que cria e traz cartões à direita */
+    .baralhos { display: grid; grid-template-columns: minmax(0, 700px) 280px; gap: 0 60px; align-items: start; }
+    .baralhos > :global(*) { grid-column: 1; max-width: none; }
+    .baralhos > .pe { grid-column: 2; grid-row: 3; }
+    .pe :global(.v-quieto) { justify-content: flex-start; text-align: left; }
+    .falsa { max-width: none; }
     .baralho { padding-inline: 4px; }
     .busca-tela { max-width: none; margin: 0; }
     .topo-busca { padding: 40px clamp(40px, 5vw, 80px) 8px calc(clamp(40px, 5vw, 80px) - 10px); max-width: 920px; }

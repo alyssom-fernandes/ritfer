@@ -13,6 +13,16 @@
   import { imersao } from "../imersao.svelte";
 
   onMount(() => imersao.entrar());
+  // com o teclado do celular aberto, a altura útil é a da parte à vista, e não a da tela
+  let alto = $state(0);
+  onMount(() => {
+    const v = window.visualViewport;
+    if (!v) return;
+    const medir = () => (alto = v.scale > 1.01 ? alto : Math.round(v.height));
+    medir();
+    v.addEventListener("resize", medir);
+    return () => v.removeEventListener("resize", medir);
+  });
 
   let { titulo, dica = "", voltar = "Praticar", onvoltar, progresso = "", children, lado }: {
     titulo: string; dica?: string; voltar?: string; onvoltar: () => void; progresso?: string;
@@ -36,7 +46,7 @@
   function trocarSom() { som = PROXIMO[som]; gravarNivelSom(som); }
 </script>
 
-<div class="v-ex">
+<div class="v-ex" style:--alto={alto ? `${alto}px` : undefined}>
   <header class="cab">
     <button class="volta" onclick={sair}><Icone nome="voltar" tamanho={20} /><span>{rotuloVoltar}</span></button>
     <h1 tabindex="-1">{titulo}{#if dica}<Dica rotulo="Sobre {titulo}" texto={dica} />{/if}</h1>
@@ -64,13 +74,13 @@
 </div>
 
 <style>
-  .v-ex { max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
-  .cab { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 10px 0; }
+  .v-ex { max-width: 560px; min-height: var(--alto, 100dvh); margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .cab { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); gap: 4px; align-items: center; padding: 8px 10px 0; }
   .cab button { min-width: 44px; height: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
   @media (hover: hover) { .cab button:hover { color: var(--tinta); background: var(--ritmo-suave); } }
-  .cab .volta { justify-self: start; min-width: 0; }
+  .cab .volta { justify-self: start; white-space: nowrap; }
   .cab .som { justify-self: end; }
-  h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 15px; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; }
+  h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 15px; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px 22px 0; }
   .pecas { display: flex; gap: 7px; }
   .peca.feita { transform: none; }
@@ -79,10 +89,13 @@
   .n { margin-left: auto; padding-left: 8px; font-size: 14px; color: var(--grafite); white-space: nowrap; }
   .corpo-ex { flex: 1; padding: 26px 22px 0; }
   .coluna-ex { display: grid; gap: 22px; align-content: start; min-width: 0; }
+  /* a mesa e o fim da rodada ocupam a tela inteira */
+  .coluna-ex:has(> :global(:is(.mesa, .fim):only-child)) { align-content: stretch; grid-template-rows: 1fr; }
+  .corpo-ex:has(> :global(.mesa)) { padding: 14px 14px 0; }
   @media (min-width: 68.75em) {
     .v-ex { max-width: 760px; min-height: 0; padding-bottom: 60px; }
     .v-ex:has(> .com-painel) { max-width: 1080px; }
     .cab { padding: 22px 12px 0; }
-    .corpo-ex { padding-top: 40px; }
+    .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-top: 34px; }
   }
 </style>

@@ -18,6 +18,8 @@
   import { gravarSom, somLigado, tique } from "../lib/som";
   import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
   import { movimento, type PrefMovimento } from "../lib/movimento.svelte";
+  import { tema, type PrefTema } from "../lib/tema.svelte";
+  import { temChaveIa } from "../lib/idioma/ia";
   import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
   import EnvioFala from "../lib/pratica/EnvioFala.svelte";
@@ -350,10 +352,11 @@
 
   // as seções: um menu à esquerda (no celular, uma lista que abre cada seção) e uma seção por vez.
   // A busca procura no nome e nas palavras de cada uma.
-  type Secao = "conta" | "estudo" | "voz" | "metas" | "ia" | "dados" | "privacidade";
+  type Secao = "aparencia" | "conta" | "estudo" | "voz" | "metas" | "ia" | "dados" | "privacidade";
   const SECOES: { id: Secao; rotulo: string; palavras: string }[] = [
     { id: "conta", rotulo: "Conta e sincronização", palavras: "ankiweb sincronizar sincronização login entrar senha servidor conta e-mail nuvem completa" },
-    { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática movimento animação retenção fsrs" },
+    { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite movimento animação reduzir" },
+    { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática retenção fsrs" },
     { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
     { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga" },
     { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
@@ -368,6 +371,12 @@
   let secaoAberta = $state(!!inicial);
   const resumoSecao = $derived<Record<string, { texto: string; ruim?: boolean }>>({
     conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
+    aparencia: { texto: { sistema: "Tema do aparelho", escuro: "Tema escuro", claro: "Tema claro" }[tema.pref] },
+    estudo: { texto: botoes.modo === "dois" ? "Dois botões de resposta" : "Quatro botões de resposta" },
+    voz: { texto: voz.automatica ? "Lê os cartões em voz alta" : "Leitura em voz alta desligada" },
+    metas: { texto: "Foco, meta da semana e lembretes" },
+    ia: { texto: temChaveIa() ? "Ligada, com a sua chave" : "Desligada" },
+    privacidade: { texto: "O que sai deste aparelho" },
     dados: { texto: backups[0] ? `Último backup ${haQuanto(backups[0].quando_ms)}` : "Nenhum backup ainda" },
   });
   const secoesVisiveis = $derived.by(() => {
@@ -399,13 +408,11 @@
   }
 </script>
 
-<div class="pagina dados" class:secao-aberta={secaoAberta}>
+<div class="v-pagina v-ajustes dados" class:secao-aberta={secaoAberta}>
   {#if secaoAberta}
-    <button class="voltar-pagina so-celular" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={18} /> {subVoz ? "Voz e áudio" : "Ajustes"}</button>
+    <button class="v-voltar so-celular" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={20} />{subVoz ? "Voz e áudio" : "Ajustes"}</button>
   {/if}
-  <header class="pagina-cabeca">
-    <h1 tabindex="-1"><span class="titulo-geral">Ajustes</span><span class="titulo-aberto">{tituloAberto}</span></h1>
-  </header>
+  <h1 tabindex="-1"><span class="titulo-geral">Ajustes</span><span class="titulo-aberto">{tituloAberto}</span></h1>
 
 
   {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
@@ -413,11 +420,11 @@
 
   <div class="ajustes" class:aberto={secaoAberta}>
   <nav class="menu" aria-label="Seções dos ajustes">
-    <input class="busca" type="search" placeholder="Buscar um ajuste" aria-label="Buscar um ajuste" bind:value={busca} />
+    <input class="v-busca" type="search" placeholder="Buscar um ajuste" aria-label="Buscar um ajuste" bind:value={busca} />
     <ul>
       {#each secoesVisiveis as x (x.id)}
         <li><button class:ativa={secao === x.id} aria-current={secao === x.id ? "page" : undefined} onclick={() => abrir(x.id)}>
-          <span class="rotulo">{x.rotulo}</span>{#if x.resumo}<span class="resumo" class:ruim={x.ruim}>{x.resumo}</span>{/if}
+          <span class="rotulo">{x.rotulo}{#if x.resumo}<em class="resumo" class:ruim={x.ruim}>{x.resumo}</em>{/if}</span><Icone nome="seta" tamanho={18} />
         </button></li>
       {/each}
     </ul>
@@ -690,6 +697,18 @@
   </section>
   {/if}
 
+  {#if secao === "aparencia"}
+  <section class="bloco" aria-labelledby="t-aparencia">
+    <h2 id="t-aparencia" class="so-leitor">Aparência</h2>
+    <h3 class="titulo-lista primeiro">Tema</h3>
+    <div class="v-seg" role="radiogroup" aria-label="Tema">{#each [["sistema", "Automático"], ["escuro", "Escuro"], ["claro", "Claro"]] as [v, rot] (v)}<button role="radio" aria-checked={tema.pref === v} onclick={() => (tema.pref = v as PrefTema)}>{rot}</button>{/each}</div>
+    <p class="nota">Automático segue o aparelho. A escolha vale também dentro dos cartões.</p>
+    <h3 class="titulo-lista">Movimento</h3>
+    <div class="v-seg" role="radiogroup" aria-label="Movimento">{#each [["sistema", "Automático"], ["reduzido", "Reduzido"], ["completo", "Completo"]] as [v, rot] (v)}<button role="radio" aria-checked={movimento.pref === v} onclick={() => (movimento.pref = v as PrefMovimento)}>{rot}</button>{/each}</div>
+    <p class="nota">Reduzido troca deslizes por cortes, sem perder nenhuma informação.</p>
+  </section>
+  {/if}
+
   {#if secao === "estudo"}
   <section class="bloco" aria-labelledby="t-preferencias">
     <h2 id="t-preferencias">Como você estuda</h2>
@@ -769,26 +788,13 @@
         </select>
       </label>
     </div>
-    <div class="preferencia">
-      <label class="escolha">
-        <span class="texto">
-          <strong>Movimento</strong>
-          <span>Reduzido troca deslizes e tremidas por cortes, sem perder nenhuma informação. Sistema segue a opção de acessibilidade do aparelho.</span>
-        </span>
-        <select value={movimento.pref} onchange={(e) => (movimento.pref = e.currentTarget.value as PrefMovimento)}>
-          <option value="sistema">Como o sistema</option>
-          <option value="reduzido">Reduzido</option>
-          <option value="completo">Completo</option>
-        </select>
-      </label>
-    </div>
     <p class="nota">A retenção desejada, o FSRS (otimizar e simular a carga) e os limites de cada baralho ficam em Baralhos, no botão Opções ao lado de cada baralho.</p>
 
   </section>
   {/if}
   {#if secao === "voz" && subVoz}
     <div class="bloco-sub">
-      <button class="voltar-pagina so-largo" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={18} /> Voz e áudio</button>
+      <button class="v-voltar so-largo" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={20} />Voz e áudio</button>
       {#if subVoz === "google"}<VozGoogle />{:else}<AudioOffline />{/if}
     </div>
   {:else if secao === "voz"}
@@ -845,12 +851,12 @@
   <nav class="bloco subpaginas" aria-label="Mais de voz e áudio">
     <button onclick={() => abrirSubVoz("google")}>
       <span class="texto"><strong>Voz do Google</strong><span>Vozes neurais gravadas no próprio cartão</span></span>
-      <span class="seta" aria-hidden="true">›</span>
+      <Icone nome="seta" tamanho={18} />
     </button>
     {#if emPwa}
       <button onclick={() => abrirSubVoz("offline")}>
         <span class="texto"><strong>Áudio sem internet</strong><span>Os pacotes da prática, para usar offline</span></span>
-        <span class="seta" aria-hidden="true">›</span>
+        <Icone nome="seta" tamanho={18} />
       </button>
     {/if}
   </nav>
@@ -874,263 +880,75 @@
 {/if}
 
 <style>
-  .botoes-nota { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); margin-block: var(--e2); }
-  .botoes-nota .opcao {
-    display: flex; gap: var(--e2); align-items: flex-start; padding: var(--e3);
-    border: 1px solid var(--linha); border-radius: var(--r-controle); background: var(--superficie); cursor: pointer;
-  }
-  .botoes-nota .opcao.marcada { border-color: var(--marca); box-shadow: inset 0 0 0 1px var(--marca); }
-  .botoes-nota .opcao > span { display: grid; gap: 2px; }
-  .botoes-nota .opcao > span > span { color: var(--grafite); font-size: var(--t-1); }
-  .botoes-nota input { margin-top: 3px; accent-color: var(--marca); }
-  .pares { display: flex; flex-wrap: wrap; gap: var(--e3); margin-block: var(--e2); }
-  .pares label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); }
-  .aviso-nota { border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
-  @media (max-width: 35em) { .botoes-nota { grid-template-columns: 1fr; } }
-
-  /* o menu das seções e o conteúdo da escolhida */
-  .ajustes { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--e6); align-items: start; }
-  .menu { position: sticky; top: calc(60px + var(--e4)); display: grid; gap: var(--e3); }
-  .busca { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha-forte); border-radius: var(--r-controle); padding: 9px 12px; width: 100%; }
-  .busca:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .menu li button { width: 100%; display: grid; gap: 1px; text-align: left; border: 0; border-radius: 10px; padding: 9px 12px; background: none; color: var(--grafite); font-weight: 560; }
-  .menu li button:hover { color: var(--tinta); }
-  .menu li button.ativa { background: var(--superficie-2); color: var(--tinta); }
-  .menu .resumo { font-size: var(--t-1); font-weight: 450; color: var(--grafite); }
-  .menu .resumo::first-letter { text-transform: uppercase; }
-  .menu .resumo.ruim { color: var(--nota-1-texto); }
+  /* o desenho das peças vem de ajustes.css; aqui só o arranjo desta tela */
+  .ajustes { display: grid; gap: 18px; }
+  .menu { display: grid; gap: 10px; align-content: start; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li button { width: 100%; min-height: 74px; padding: 12px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .menu li button :global(.icone) { color: var(--grafite); }
+  .rotulo { flex: 1; min-width: 0; font-size: 18px; line-height: 1.25; font-weight: 680; font-stretch: 103%; }
+  .resumo { display: block; margin-top: 3px; font-size: 14.5px; font-style: normal; font-weight: 500; font-stretch: 100%; color: var(--grafite); }
+  .resumo::first-letter { text-transform: uppercase; }
+  .resumo.ruim { color: var(--quase-texto); }
   .conteudo { min-width: 0; }
-  /* as seções da escolha em colunas que se encaixam, quando há largura */
-  .secoes { columns: 2 460px; column-gap: var(--e4); }
-  .secoes > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
-  /* os voltar seguem o das outras telas (Icone "voltar"); o botão daqui não tem borda */
-  .voltar-pagina { border: 0; padding: 6px 8px 6px 2px; }
+  .secoes { display: grid; gap: 14px; }
+  .dados > .aviso, .dados > .erro { margin-bottom: 16px; }
   .so-celular, .titulo-aberto { display: none; }
-  .subpaginas { display: grid; gap: 0; }
-  .subpaginas button {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--e3);
-    text-align: left; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0;
-    padding: 12px 2px; min-height: 52px; font-weight: 450;
-  }
-  .subpaginas button:last-child { border-bottom: 0; }
-  .subpaginas .seta { font-size: 1.4em; line-height: 1; color: var(--grafite); }
-  .midia.ruim { color: var(--nota-1-texto); }
+  .secoes .v-seg { margin: 0; }
+  .bloco .primeiro { margin-top: 0 !important; }
+  .midia.ruim, .tipo.ruim { color: var(--quase-texto); }
+  .pares { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vozes { display: grid; gap: 16px; }
+  .vozes .escolha { display: flex; align-items: center; gap: 14px; }
+  .login { display: grid; gap: 14px; }
+  .decisao { display: grid; gap: 12px; padding: 20px; border: 1.5px solid var(--campo); border-radius: 18px; }
+  .decisao h3 { margin: 0; font-size: 20px; font-weight: 730; }
+  .decisao p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--grafite); }
+  .decisao .lado strong { color: var(--tinta); }
+  .escolhas { display: grid; gap: 4px; }
+  .escolhas button { display: grid; gap: 4px; padding: 16px 18px; border: 0; border-radius: 8px; background: var(--superficie-2); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .escolhas button:first-child { border-radius: 18px 18px 8px 8px; }
+  .escolhas button:last-child { border-radius: 8px 8px 18px 18px; }
+  .escolhas button:disabled { color: var(--nevoa); cursor: default; }
+  .escolhas strong { font-size: 17px; }
+  .escolhas span { font-size: 14.5px; line-height: 1.4; color: var(--grafite); }
+  .escolha { width: 100%; display: grid; gap: 10px; }
+  .lista li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; }
+  .lista .quando { grid-column: 1; }
+  .lista .tipo { grid-column: 2; grid-row: 1; justify-self: end; color: var(--grafite); }
+  .lista .detalhe { grid-column: 1 / -1; font-size: 14px; color: var(--grafite); overflow-wrap: anywhere; }
+  .linha-acoes, .confirmar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+  .confirmar { gap: 10px 18px; margin-top: 8px; }
+  .o-que-muda { grid-column: 1 / -1; }
+  .mais-backups { justify-self: start; }
+  .tecnico { font-size: 14px; color: var(--grafite); }
+  .tecnico p { margin: 4px 0 0; overflow-wrap: anywhere; }
+  .tempo { margin-left: 8px; color: var(--tinta); font-weight: 640; }
+  .indeterminada { height: 4px; margin: 6px 0; border-radius: 2px; background: var(--linha); overflow: hidden; }
+  .indeterminada span { display: block; width: 35%; height: 100%; margin-left: 32%; border-radius: inherit; background: var(--marca); }
+  @media (prefers-reduced-motion: no-preference) { .indeterminada span { margin-left: 0; animation: corre 1.3s var(--mola) infinite; } @keyframes corre { from { transform: translateX(-100%); } to { transform: translateX(290%); } } }
+  .cortina { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 22px; background: var(--veu); }
+  .cartaz { width: min(460px, 100%); display: grid; gap: 14px; padding: 26px 24px; border-radius: 22px; background: var(--folha); }
+  .cartaz strong { font-size: 21px; line-height: 1.2; font-weight: 730; }
+  .cartaz p { margin: 0; color: var(--grafite); }
   @media (max-width: 44.9375em) {
     .secao-aberta .so-celular { display: inline-flex; }
     .so-largo { display: none; }
     .secao-aberta .titulo-geral { display: none; }
     .secao-aberta .titulo-aberto { display: inline; }
-    .ajustes.aberto .repete { display: none; }
-    .ajustes { grid-template-columns: 1fr; gap: var(--e3); }
-    .menu { position: static; }
-    .menu li button { padding: 14px 12px; border-bottom: 1px solid var(--linha); border-radius: 0; }
-    .menu li button.ativa { background: none; }
-    .ajustes.aberto .menu { display: none; }
-    .ajustes:not(.aberto) .conteudo { display: none; }
+    .ajustes.aberto .repete, .ajustes.aberto .menu, .ajustes:not(.aberto) .conteudo { display: none; }
+    .secao-aberta .secoes { margin: 0 -12px; }
   }
-  h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
-  .titulo-lista { margin: var(--e4) 0 0; font-size: var(--t0); font-weight: 600; color: var(--grafite); }
-  section { display: grid; gap: var(--e3); align-content: start; }
-  .linha-estado { margin: 0; color: var(--grafite); max-width: 60ch; }
-  .linha-estado strong { color: var(--tinta); font-weight: 600; }
-  .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
-  /* .botao (o Entrar) segue o padrão das páginas, de tokens.css */
-  button:not(.botao) {
-    border: 1px solid var(--linha-forte);
-    background: none;
-    border-radius: var(--r-controle);
-    padding: 10px 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform var(--d-rapida) var(--mola), background var(--d-rapida);
+  @media (min-width: 45em) {
+    .dados { max-width: 1060px; }
+    .dados > .ajustes { max-width: 1000px; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; align-items: start; }
+    .menu { position: sticky; top: 24px; }
+    .menu li button { min-height: 66px; padding: 10px 14px; border: 0; border-radius: 14px; }
+    .menu li button :global(.icone) { display: none; }
+    .menu .rotulo { font-size: 16.5px; }
+    .menu li button.ativa { background: var(--superficie-2); }
+    .lista li { grid-template-columns: 11em 1fr auto; }
+    .lista .detalhe { grid-column: 2; grid-row: 1; }
+    .lista .tipo { grid-column: 3; }
   }
-  @media (hover: hover) { button:not(.botao):hover:not(:disabled) { background: var(--superficie-2); } }
-  button:not(.botao):active:not(:disabled) { transform: scale(0.985); }
-  button:not(.botao):disabled { opacity: 0.5; cursor: default; }
-  /* button.primario: com .primario só, o button:not(.botao) acima (mais específico) apagava o fundo e
-     o texto claro sumia no fundo claro */
-  button.primario { background: var(--tinta); color: var(--papel); border-color: transparent; }
-  @media (hover: hover) { button.primario:hover:not(:disabled) { background: color-mix(in srgb, var(--tinta) 88%, var(--papel)); } }
-  .perigo { border-color: var(--nota-1); color: var(--nota-1-texto); }
-  .discreto { border-color: transparent; color: var(--grafite); padding: 6px 10px; }
-  .login { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--e3); align-items: end; }
-  .login label { min-width: 0; }
-  .login input { width: 100%; min-width: 0; }
-  .login > button, .login > .nota { grid-column: 1 / -1; justify-self: start; }
-  .login label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 540; }
-  .login input {
-    font: inherit;
-    font-size: var(--t0);
-    color: var(--tinta);
-    background: var(--superficie);
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--r-controle);
-    padding: 9px 11px;
-  }
-  .login input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .login .principal, .login .nota { grid-column: 1 / -1; justify-self: start; }
-  .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
-  .aviso, .erro {
-    margin: 0;
-    padding: 10px 14px;
-    border-radius: var(--r-controle);
-    background: var(--superficie);
-    box-shadow: inset 3px 0 0 var(--nota-3), inset 0 0 0 1px var(--linha);
-  }
-  .erro { box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
-  .decisao {
-    background: var(--superficie);
-    border-radius: var(--r-palco);
-    padding: var(--e5);
-    box-shadow: var(--sombra-palco), inset 0 0 0 1px var(--ritmo-suave);
-    display: grid;
-    gap: var(--e3);
-  }
-  .decisao h3 { margin: 0; font-size: var(--t1); font-weight: 650; }
-  .decisao p { margin: 0; color: var(--grafite); max-width: 62ch; }
-  .lado strong { color: var(--tinta); }
-  .escolhas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
-  .escolhas button { display: grid; gap: 4px; text-align: left; padding: 14px 16px; background: var(--papel); }
-  .escolhas button span { font-weight: 450; color: var(--grafite); font-size: var(--t-1); }
-  .decisao .discreto { justify-self: start; }
-  .lista { list-style: none; margin: 0; padding: 0; }
-  .linha-acoes { display: flex; gap: var(--e2); justify-content: flex-end; }
-  .lista li {
-    display: grid;
-    grid-template-columns: 9.5em 9em 1fr auto;
-    align-items: center;
-    gap: var(--e3);
-    min-height: 44px;
-    border-bottom: 1px solid var(--linha);
-    font-size: var(--t-1);
-  }
-  .o-que-muda {
-    grid-column: 1 / -1;
-    margin: 0 0 var(--e3);
-    padding: var(--e2) var(--e3);
-    border-radius: var(--r-mini);
-    background: color-mix(in srgb, var(--nota-1) 10%, transparent);
-    color: var(--tinta);
-  }
-  .quando { color: var(--grafite); }
-  .preferencia { display: flex; align-items: center; gap: var(--e3); justify-content: space-between; flex-wrap: wrap; }
-  .escolha { display: flex; align-items: center; justify-content: space-between; gap: var(--e3); flex-wrap: wrap; width: 100%; }
-  .escolha .texto { display: grid; gap: 2px; flex: 1 1 260px; }
-  .escolha .texto span { color: var(--grafite); font-size: var(--t-1); }
-  .escolha select { font: inherit; padding: 8px 10px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta); min-height: 40px; }
-  .chave { display: flex; gap: var(--e3); align-items: flex-start; cursor: pointer; flex: 1; min-width: 240px; }
-  .chave input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .trilho {
-    flex: none;
-    width: 40px;
-    height: 24px;
-    margin-top: 1px;
-    border-radius: 999px;
-    background: var(--superficie-2);
-    box-shadow: inset 0 0 0 1px var(--linha-forte);
-    position: relative;
-    transition: background var(--d-rapida);
-  }
-  .trilho span {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--superficie);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
-    transition: transform var(--d-rapida) var(--mola);
-  }
-  .chave input:checked + .trilho { background: var(--marca); box-shadow: inset 0 0 0 1.5px var(--tinta); }
-  .chave input:checked + .trilho span { transform: translateX(16px); background: var(--marca-tinta); }
-  .chave input:focus-visible + .trilho { outline: 2px solid var(--foco); outline-offset: 2px; }
-  .texto { display: grid; gap: 2px; }
-  .vozes { display: grid; gap: var(--e3); padding-left: 52px; transition: opacity var(--d-rapida); }
-  .vozes.apagado select, .vozes.apagado input { opacity: 0.6; }
-  .vozes label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); font-weight: 540; }
-  .vozes label strong { color: var(--tinta); }
-  .escolha { display: flex; gap: var(--e2); align-items: center; }
-  .vozes select {
-    font: inherit;
-    font-size: var(--t0);
-    color: var(--tinta);
-    background: var(--superficie);
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--r-controle);
-    padding: 9px 11px;
-    min-width: 0;
-    flex: 1;
-    max-width: 440px;
-  }
-  .vozes input[type="range"] { max-width: 440px; accent-color: var(--tinta); }
-  @media (max-width: 40em) { .vozes { padding-left: 0; } }
-  .texto strong { font-weight: 620; }
-  .texto span { color: var(--grafite); font-size: var(--t-1); }
-  .quadro {
-    display: grid;
-    gap: 6px;
-    padding: var(--e4);
-    border-radius: var(--r-controle);
-    background: var(--superficie);
-    box-shadow: inset 3px 0 0 var(--ritmo), inset 0 0 0 1px var(--linha);
-  }
-  .quadro.ruim { box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
-  .quadro strong { font-weight: 650; }
-  .quadro p { margin: 0; color: var(--grafite); max-width: 62ch; }
-  .quadro .motivo { font-size: var(--t-1); }
-  .tecnico { font-size: var(--t-1); color: var(--grafite); }
-  .tecnico summary { cursor: pointer; width: fit-content; padding: 4px 0; }
-  .tecnico p { margin: 4px 0 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
-  .tempo { margin-left: var(--e2); color: var(--tinta); font-weight: 600; font-stretch: var(--largura-titulo); }
-  /* barra sem porcentagem: o trecho anda de um lado ao outro; sem movimento, fica parada no meio */
-  .indeterminada { height: 4px; border-radius: 999px; background: var(--ritmo-suave); overflow: hidden; margin: 4px 0; }
-  .indeterminada span { display: block; width: 35%; height: 100%; border-radius: inherit; background: var(--ritmo); margin-left: 32%; }
-  @media (prefers-reduced-motion: no-preference) {
-    .indeterminada span { margin-left: 0; animation: corre 1.3s var(--mola) infinite; }
-    @keyframes corre { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
-  }
-  .cortina {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    display: grid;
-    place-items: center;
-    padding: var(--e4);
-    background: color-mix(in srgb, var(--papel) 78%, transparent);
-    backdrop-filter: blur(6px);
-  }
-  .cartaz {
-    width: min(460px, 100%);
-    display: grid;
-    gap: var(--e3);
-    padding: var(--e5);
-    border-radius: var(--r-palco);
-    background: var(--superficie);
-    box-shadow: var(--sombra-palco);
-  }
-  .cartaz strong { font-size: var(--t1); font-weight: 650; }
-  .cartaz p { margin: 0; color: var(--grafite); }
-  .tipo { font-weight: 600; }
-  .tipo.ruim { color: var(--nota-1-texto); }
-  .detalhe { color: var(--grafite); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .confirmar { display: flex; gap: var(--e2); }
-  .mais-backups { justify-self: start; }
-  @media (max-width: 40em) {
-    .login, .escolhas { grid-template-columns: 1fr; }
-    /* no celular: quando e o quê à esquerda, uma embaixo da outra; ação à direita */
-    .lista li {
-      grid-template-columns: 1fr auto;
-      grid-template-areas: "quando acao" "detalhe acao";
-      padding: var(--e2) 0;
-      row-gap: 2px;
-    }
-    .lista .quando { grid-area: quando; }
-    .lista .detalhe { grid-area: detalhe; white-space: normal; }
-    .lista .tipo { display: none; }
-    .lista .linha-acoes, .lista .confirmar { grid-area: acao; }
-    .lista .confirmar { flex-direction: column; align-items: flex-end; }
-  }
-  .privacidade { margin: 0 0 var(--e2); padding-left: 1.2em; display: grid; gap: 4px; max-width: 70ch; }
 </style>

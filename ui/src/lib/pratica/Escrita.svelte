@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { revisar, ROTULOS_PADRAO, type Achado } from "./regras";
@@ -119,15 +120,15 @@
 <Exercicio titulo="Escrever" {onvoltar}
   dica="As marcas vêm de regras sobre os erros mais comuns de brasileiros. Elas não pegam tudo e às vezes marcam o que está certo: por isso dá para ignorar. Os erros que ficarem ao concluir vão para o banco de erros.">
   {#snippet lado()}
-    <section class="bloco">
-      <h2>Marcas ({achados.length})</h2>
-      {#if !achados.length}<p>{texto.trim() ? "Nenhum erro comum encontrado." : "Escreva para ver as marcas."}</p>{/if}
+    <section class="v-secao">
+      <h2>{achados.length ? `${achados.length} ${achados.length === 1 ? "ponto para olhar" : "pontos para olhar"}` : "Pontos para olhar"}</h2>
+      {#if !achados.length}<p class="v-traducao">{texto.trim() ? "Nenhum erro comum até aqui." : "Aparecem enquanto você escreve."}</p>{/if}
       <ul class="marcas">
         {#each achados as a (a.inicio)}
           <li class={a.grau}>
-            <p><strong lang="en">{a.trecho}</strong> → <span lang="en">{a.sugestao}</span></p>
-            <p class="explica">{a.explica}</p>
-            <div class="acoes">
+            <p class="troca" lang="en"><s>{a.trecho}</s> <b>{a.sugestao}</b></p>
+            <p class="v-traducao">{a.explica}</p>
+            <div class="par">
               {#if !/^\(/.test(a.sugestao) && a.grau === "erro"}<button class="botao pequeno" onclick={() => aplicar(a)}>Aplicar</button>{/if}
               <button class="botao pequeno" onclick={() => ignorar(a)}>Ignorar</button>
             </div>
@@ -136,80 +137,74 @@
       </ul>
     </section>
     {#if historico.length}
-      <section class="bloco">
+      <section class="v-secao">
         <h2>Textos anteriores</h2>
-        <ul class="hist">{#each historico.slice(0, 8) as h (h.id ?? h.em)}
+        <ul class="v-linhas">{#each historico.slice(0, 8) as h (h.id ?? h.em)}
           {@const vs = h.versoes ?? [{ em: h.em, texto: h.texto, erros: h.erros }]}
-          <li><button class="link" class:aberto={(h.id ?? h.em) === atualId} onclick={() => abrirDoHistorico(h)}>{data(h.em)}: {vs.length > 1 ? `${vs[0].erros} → ${vs.at(-1)!.erros} marcas, ${vs.length} versões` : `${h.erros} ${h.erros === 1 ? "marca" : "marcas"}`}</button></li>
+          <li><button aria-current={(h.id ?? h.em) === atualId ? "true" : undefined} onclick={() => abrirDoHistorico(h)}><span>{data(h.em)}<em>{vs.length > 1 ? `${vs.length} versões: de ${vs[0].erros} para ${vs.at(-1)!.erros} marcas` : `${h.erros} ${h.erros === 1 ? "marca" : "marcas"}`}</em></span><Icone nome="seta" tamanho={18} /></button></li>
         {/each}</ul>
       </section>
     {/if}
-  {/snippet}
-  <section class="bloco">
-    <div class="tema">
-      <p><strong>Tema:</strong> {tema}</p>
-      <span class="acoes-tema">
-        <button class="botao pequeno" onclick={diarioDeHoje}>Diário de hoje</button>
-        <button class="botao pequeno" onclick={() => (tema = embaralhar(TEMAS.filter((t) => t !== tema))[0])}>Outro tema</button>
-      </span>
-    </div>
-    <label class="so-leitor" for="escrita-texto">Seu texto em inglês</label>
-    <textarea id="escrita-texto" bind:value={texto} lang="en" rows="9" spellcheck="false" placeholder="Escreva aqui, em inglês"></textarea>
-    {#if achados.length}
-      <p class="texto-marcas" lang="en" aria-label="O texto com as marcas">
-        {#each pedacos as pd, k (k)}{#if pd.a}<mark class={pd.a.grau} title={pd.a.explica}>{pd.t}</mark>{:else}{pd.t}{/if}{/each}
-      </p>
-    {/if}
-    <p class="conta">{palavrasN} {palavrasN === 1 ? "palavra" : "palavras"}</p>
-    <div class="acoes">
-      <button class="botao principal" onclick={concluir} disabled={palavrasN < 5}>Concluir</button>
-      {#if temChaveIa()}<button class="botao" onclick={corrigirIa} disabled={palavrasN < 3 || pensando} aria-busy={pensando}>{pensando ? "Corrigindo…" : "Corrigir com IA"}</button>{/if}
-      <button class="botao" onclick={novo}>Começar outro</button>
-    </div>
     <QuisDizer fonte="escrita" />
-    {#if semOlhar !== null}<p class="nota-reescrita">Reescreva o mesmo texto de memória, sem olhar. Ao concluir, ele vira a versão seguinte, e o histórico mostra se as marcas caíram. <button class="link" onclick={() => { texto = semOlhar ?? ""; semOlhar = null; }}>Desistir e ver o anterior</button></p>{/if}
-    {#if concluido}<p class="feito" role="status">{concluido.erros ? `${concluido.erros} ${concluido.erros === 1 ? "erro foi" : "erros foram"} para o banco de erros.` : "Concluído sem marcas."}
-      {#if concluido.erros || corrigido}<button class="botao pequeno" onclick={reescreverSemOlhar}>Reescrever sem olhar</button>{/if}</p>{/if}
-    {#if erroIa}<p role="alert">{erroIa}</p>{/if}
-    {#if diff}
-      <div class="ia">
-        <p class="rotulo">Versão corrigida pela IA (pode errar), com as mudanças marcadas</p>
-        <p lang="en" class="diff">
-          {#each diff.ops as op, k (k)}
-            {#if op.tipo === "ok"}{op.esperado}{:else if op.tipo === "troca"}<s>{op.digitado}</s> <ins>{op.esperado}</ins>{:else if op.tipo === "falta"}<ins>{op.esperado}</ins>{:else}<s>{op.digitado}</s>{/if}{" "}
-          {/each}
-        </p>
-        <button class="botao pequeno" onclick={() => { texto = corrigido; diff = null; }}>Usar a versão corrigida</button>
-      </div>
-    {/if}
-  </section>
+  {/snippet}
+
+  <div>
+    <h2 class="v-pergunta">{tema}</h2>
+    <div class="temas">
+      <button class="v-elo" onclick={() => (tema = embaralhar(TEMAS.filter((t) => t !== tema))[0])}>Outro tema</button>
+      <button class="v-elo" onclick={diarioDeHoje}>Diário de hoje</button>
+    </div>
+  </div>
+  {#if semOlhar !== null}<p class="v-traducao">Reescreva o mesmo texto de memória. Ao concluir, ele vira a versão seguinte, e o histórico mostra se as marcas caíram. <button class="v-elo" onclick={() => { texto = semOlhar ?? ""; semOlhar = null; }}>Ver o anterior</button></p>{/if}
+  <label class="v-campo"><span>Seu texto, em inglês</span>
+    <textarea class="folha" bind:value={texto} lang="en" rows="9" spellcheck="false"></textarea>
+    <small class="v-apoio">{palavrasN} {palavrasN === 1 ? "palavra" : "palavras"}</small></label>
+  {#if achados.length}
+    <p class="texto-marcas" lang="en" aria-label="O texto com as marcas">
+      {#each pedacos as pd, k (k)}{#if pd.a}<mark class={pd.a.grau} title={pd.a.explica}>{pd.t}</mark>{:else}{pd.t}{/if}{/each}
+    </p>
+  {/if}
+  <div class="fazer">
+    <button class="v-grande" onclick={concluir} disabled={palavrasN < 5}>Concluir</button>
+    {#if temChaveIa()}<button class="v-contorno" onclick={corrigirIa} disabled={palavrasN < 3 || pensando} aria-busy={pensando}>{pensando ? "Corrigindo…" : "Corrigir com IA"}</button>{/if}
+    {#if texto.trim()}<button class="v-quieto" onclick={novo}>Começar outro texto</button>{/if}
+  </div>
+  {#if concluido}
+    <div class="v-ia" role="status">
+      <p><b>{concluido.erros ? `${concluido.erros} ${concluido.erros === 1 ? "ponto foi" : "pontos foram"} para o banco de erros.` : "Concluído, sem marcas."}</b></p>
+      {#if concluido.erros || corrigido}<button class="botao pequeno" onclick={reescreverSemOlhar}>Reescrever sem olhar</button>{/if}
+    </div>
+  {/if}
+  {#if erroIa}<p class="v-erro" role="alert">{erroIa}</p>{/if}
+  {#if diff}
+    <div class="v-ia">
+      <p class="v-rot">Versão da IA, que pode errar</p>
+      <p lang="en" class="diff">
+        {#each diff.ops as op, k (k)}
+          {#if op.tipo === "ok"}{op.esperado}{:else if op.tipo === "troca"}<s>{op.digitado}</s> <ins>{op.esperado}</ins>{:else if op.tipo === "falta"}<ins>{op.esperado}</ins>{:else}<s>{op.digitado}</s>{/if}{" "}
+        {/each}
+      </p>
+      <button class="botao pequeno" onclick={() => { texto = corrigido; diff = null; }}>Usar esta versão</button>
+    </div>
+  {/if}
 </Exercicio>
 
 <style>
-  .acoes-tema { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .nota-reescrita { color: var(--grafite); }
-  .hist .aberto { font-weight: 700; }
-  .tema { display: flex; gap: var(--e3); align-items: center; flex-wrap: wrap; justify-content: space-between; }
-  .tema p { margin: 0; color: var(--tinta) !important; font-size: var(--t0) !important; }
-  textarea { font: inherit; font-size: var(--t1); line-height: 1.6; padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); width: 100%; box-sizing: border-box; resize: vertical; }
-  .texto-marcas { white-space: pre-wrap; font-size: var(--t0) !important; color: var(--tinta) !important; line-height: 1.7; }
-  mark { background: none; color: inherit; text-decoration: underline wavy var(--nota-1); text-underline-offset: 3px; }
-  mark.dica { text-decoration-color: var(--nota-2); }
-  .conta { font-variant-numeric: tabular-nums; }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .marcas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3); }
-  .marcas li { display: grid; gap: 4px; padding-left: var(--e2); border-left: 3px solid var(--nota-1); }
-  .marcas li.dica { border-color: var(--nota-2); }
-  .marcas p { margin: 0; }
-  .explica { color: var(--grafite); font-size: var(--t-1); }
-  .botao.pequeno { padding: 5px 10px; font-size: var(--t-1); }
-  .feito { color: var(--tinta) !important; font-weight: 600; }
-  .ia { border-left: 3px solid var(--marca); padding: var(--e2) var(--e3); background: var(--papel); display: grid; gap: var(--e2); }
-  .ia p { margin: 0; }
-  .rotulo { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
+  .temas { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
+  .v-campo .folha { min-height: 220px; }
+  .texto-marcas { margin: 0; white-space: pre-wrap; font-size: 18px; line-height: 1.75; }
+  mark { background: none; color: inherit; text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  mark.dica { text-decoration-style: dotted; }
+  .fazer { display: grid; gap: 8px; }
+  .marcas { list-style: none; margin: 0; padding: 0; }
+  .marcas li { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--linha); }
+  .marcas li:first-child { padding-top: 0; border: 0; }
+  .troca { margin: 0; font-size: 18px; font-weight: 640; overflow-wrap: anywhere; }
+  s { color: var(--grafite); font-weight: 500; }
+  .par { display: flex; gap: 8px; margin-top: 4px; }
   .diff { line-height: 1.7; }
-  .diff s { color: var(--nota-1-texto); }
-  .diff ins { color: var(--nota-3-texto); text-decoration: none; font-weight: 700; }
-  .hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .link { font: inherit; border: 0; background: none; color: var(--marca); cursor: pointer; padding: 0; text-decoration: underline; text-align: left; }
+  ins { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 700; }
+  .v-ia > .botao { justify-self: start; }
+  [aria-current] span { font-weight: 760; }
+  @media (min-width: 68.75em) { .v-secao:first-child { padding-top: 0; border: 0; } }
 </style>

@@ -18,7 +18,7 @@
   function fechar() { dispensarObjetivo(); caixa?.close(); }
 </script>
 
-<dialog bind:this={caixa} class="primeira" aria-labelledby="t-primeira" onclose={() => { dispensarObjetivo(); onfechar(); }}>
+<dialog bind:this={caixa} class="primeira v-ajustes" aria-labelledby="t-primeira" onclose={() => { dispensarObjetivo(); onfechar(); }}>
   <header>
     <h2 id="t-primeira" tabindex="-1" bind:this={titulo}>Qual é o seu objetivo?</h2>
     <p>Três perguntas rápidas para o app sugerir a prática certa. Dá para mudar depois em Ajustes.</p>
@@ -29,13 +29,12 @@
 <style>
   .primeira {
     width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
-    padding: var(--e5); border: 0; border-radius: var(--r-palco);
-    background: var(--superficie); color: var(--tinta);
-    box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
+    padding: var(--e5); border: 0; border-radius: 24px;
+    background: var(--folha); color: var(--tinta);
   }
   .primeira::backdrop { background: var(--veu); }
   header { margin-bottom: var(--e4); }
-  h2 { margin: 0 0 var(--e2); }
+  h2 { margin: 0 0 var(--e2); font-size: 28px; line-height: 1.12; font-weight: 750; font-stretch: 111%; letter-spacing: -0.02em; }
   header p { margin: 0; color: var(--grafite); }
   h2:focus { outline: none; }
   /* os botões ficam presos ao pé do diálogo: no celular o conteúdo passa da tela, e o
@@ -45,7 +44,6 @@
     bottom: calc(-1 * var(--e5));
     margin: 0 calc(-1 * var(--e5)) calc(-1 * var(--e5));
     padding: var(--e3) var(--e5) var(--e5);
-    background: var(--superficie);
-    box-shadow: 0 -1px 0 var(--linha);
+    background: var(--folha);
   }
 </style>

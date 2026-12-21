@@ -6,9 +6,11 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import Correcao from "./Correcao.svelte";
+  import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
   import { embaralhar, sistema, type Corrigir, type Natural, type Transformar } from "./conteudo";
   import { compararVarias, type Resultado } from "./comparar";
@@ -96,92 +98,70 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Exercicio titulo={padrao ? `Reparar: ${ROTULOS_PADRAO[padrao] ?? padrao}` : "Transformar e corrigir"} onvoltar={modo && !padrao ? () => (modo = null) : onvoltar}
-  voltar={modo && !padrao ? "Transformar e corrigir" : "Praticar"} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
+<Exercicio titulo={padrao ? (ROTULOS_PADRAO[padrao] ?? padrao) : "Transformar e corrigir"} onvoltar={modo && !padrao ? () => (modo = null) : onvoltar}
+  voltar={modo && !padrao ? "Tipos" : "Praticar"} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
   dica="Três tipos de exercício de gramática. Contrações valem (doesn't = does not) e maiúsculas e pontuação não contam.">
   {#if !modo}
-    <div class="modos">
-      {#each MODOS as m (m.id)}
-        <button class="modo" onclick={() => comecar(m.id)}><strong>{m.t}</strong><span>{m.d}</span></button>
-      {/each}
+    <div>
+      <h2 class="v-pergunta">O que você quer fazer com a frase?</h2>
+      <ul class="v-linhas">
+        {#each MODOS as m (m.id)}
+          <li><button onclick={() => comecar(m.id)}><span>{m.t}<em>{m.d}</em></span></button></li>
+        {/each}
+      </ul>
     </div>
   {:else if atual}
-    <section class="bloco cartao-ex">
-      {#if atual.modo === "natural"}
-        <p class="pede">Qual soa mais natural?</p>
-        <div class="naturais">
-          {#each atual.ordem as l, n (l)}
-            <button class="botao frase-op" lang="en" disabled={!!escolha} class:certa={escolha && l === atual.x.c} class:errada={escolha === l && l !== atual.x.c}
-              onclick={() => escolher(l)}><kbd>{n + 1}</kbd> {atual.x[l]}</button>
-          {/each}
-        </div>
-        {#if escolha}
-          <Retorno estado={escolha === atual.x.c ? "certo" : "erro"} titulo={escolha === atual.x.c ? "Certo" : "A outra é mais natural"} acao={proximo} rotuloAcao="Próxima" anuncio={atual.x.e}>
-            <p>{atual.x.e}</p>
-          </Retorno>
-        {/if}
-      {:else}
-        <p class="pede">{atual.modo === "transformar" ? atual.x.pede : "Corrija a frase"}</p>
-        <p class="frase" lang="en">{atual.x.f}</p>
-        <label class="so-leitor" for="sistema-campo">Sua resposta</label>
-        <input id="sistema-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" spellcheck="false" readonly={!!resultado}
-          placeholder={atual.modo === "corrigir" ? "Reescreva a frase certa" : "Escreva a frase transformada"} />
-        {#if !resultado}
-          <div class="linha-dica">
-            <button class="botao" onclick={conferir} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
-            {#if dica < 2}<button class="botao discreto" onclick={() => dica++}>{dica ? "Mais uma pista" : "Pista"}</button>{/if}
-          </div>
-          {#if dica >= 1}<p class="pista" role="status">{#if atual.x.padrao && ROTULOS_PADRAO[atual.x.padrao]}Ponto: {ROTULOS_PADRAO[atual.x.padrao]}.{:else}Pense no tempo verbal e na ordem das palavras.{/if}{#if dica >= 2} <span lang="en">{iniciais(atual.x.r[0])}</span>{/if}</p>{/if}
-        {:else}
-          <p class="diff" lang="en">
-            {#each resultado.ops as op, k (k)}
-              {#if op.tipo === "ok"}<span class="ok">{op.esperado}</span>
-              {:else if op.tipo === "troca"}<span class="erro"><s>{op.digitado}</s> {op.esperado}</span>
-              {:else if op.tipo === "falta"}<span class="erro">{op.esperado}</span>
-              {:else}<span class="sobra"><s>{op.digitado}</s></span>{/if}{" "}
-            {/each}
-          </p>
-          <Retorno estado={resultado.certo ? "certo" : "erro"} titulo={resultado.certo ? "Certo" : "Ainda não"} acao={proximo} rotuloAcao="Próxima"
-            anuncio={resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`}>
-            {#if !resultado.certo}<p class="certa-r"><span class="rot">Uma resposta certa</span> <strong lang="en">{atual.x.r[0]}</strong></p>{/if}
-            {#if atual.modo === "corrigir"}<p class="explica">{atual.x.e}</p>{/if}
-            {#if !resultado.certo}<ExplicarIa frase={atual.x.f} certa={atual.x.r[0]} tentativa={escrito} />{/if}
-          </Retorno>
-        {/if}
-      {/if}
-    </section>
+    {#if atual.modo === "natural"}
+      <Mesa retorno={escolha ? { estado: escolha === atual.x.c ? "certo" : "quase", titulo: escolha === atual.x.c ? "É a mais natural" : "Esta é a mais natural", anuncio: atual.x.e, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
+        {#snippet frente()}<h2 class="v-pergunta grande">Qual soa mais natural?</h2>{/snippet}
+        {#snippet verso()}
+          {#if atual.modo === "natural"}
+            <p class="v-frase" lang="en">{atual.x[atual.x.c]}</p>
+            <p class="porque">{atual.x.e}</p>
+          {/if}
+        {/snippet}
+        {#snippet pe()}
+          {#if atual.modo === "natural"}
+            <div class="v-ops">{#each atual.ordem as l, n (l)}<button lang="en" onclick={() => escolher(l)}><kbd>{n + 1}</kbd>{atual.x[l]}</button>{/each}</div>
+          {/if}
+        {/snippet}
+      </Mesa>
+    {:else}
+      <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: resultado.certo ? "Certo" : "Quase: veja a diferença", anuncio: resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
+        {#snippet frente()}
+            <p class="pede">{atual.modo === "transformar" ? atual.x.pede : "Corrija a frase"}</p>
+            <p class="v-frase" lang="en">{atual.x.f}</p>
+            {#if dica >= 1}<p class="v-traducao" role="status">{#if atual.x.padrao && ROTULOS_PADRAO[atual.x.padrao]}Ponto: {ROTULOS_PADRAO[atual.x.padrao]}.{:else}Pense no tempo verbal e na ordem das palavras.{/if}{#if dica >= 2}{" "}<b lang="en">{iniciais(atual.x.r[0])}</b>{/if}</p>{/if}
+        {/snippet}
+        {#snippet verso()}
+          {#if resultado}
+            <Correcao ops={resultado.ops} />
+            {#if !resultado.certo}<p class="v-traducao">Uma resposta certa: <b lang="en">{atual.x.r[0]}</b></p>{/if}
+            {#if atual.modo === "corrigir"}<p class="porque">{atual.x.e}</p>{/if}
+          {/if}
+        {/snippet}
+        {#snippet pe()}
+          <label class="v-campo"><span>Sua frase</span>
+            <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+          <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
+          {#if dica < 2}<button class="v-quieto" onclick={() => dica++}>{dica ? "Mais uma pista" : "Pedir uma pista"}</button>{/if}
+        {/snippet}
+        {#snippet depois()}{#if resultado && !resultado.certo}<ExplicarIa frase={atual.x.f} certa={atual.x.r[0]} tentativa={escrito} />{/if}{/snippet}
+      </Mesa>
+    {/if}
   {:else}
-    <section class="bloco">
-      <h2>{acertos} de {fila.length} certas</h2>
-      <div class="acoes"><button class="botao principal" onclick={() => comecar(modo!)}>Outra rodada</button><button class="botao" onclick={onvoltar}>Voltar</button></div>
-    </section>
+    <Fim numero="{acertos} de {fila.length}" titulo="certas" certas={acertos} total={fila.length}>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={() => comecar(modo!)}>Outra rodada</button>
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
+      {/snippet}
+    </Fim>
   {/if}
 </Exercicio>
 
 <style>
-  .modos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--e2); }
-  .modo { font: inherit; text-align: left; border: 0; border-radius: var(--r-controle); background: var(--superficie); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); color: var(--tinta); cursor: pointer; display: grid; gap: 2px; }
-  .modo span { color: var(--grafite); font-size: var(--t-1); }
-  .modo:hover { background: var(--superficie-2); }
-  .cartao-ex { gap: var(--e3); }
-  .pede { color: var(--grafite) !important; font-weight: 650; font-size: var(--t0) !important; }
-  .frase { font-size: var(--t2); margin: 0; }
-  .campo { font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .diff { font-size: var(--t1); margin: 0; line-height: 1.7; }
-  .ok { color: var(--nota-3-texto); }
-  .erro { color: var(--nota-1-texto); font-weight: 700; }
-  .erro s, .sobra s { color: var(--grafite); font-weight: 400; }
-  .certa-r { margin: 0; display: grid; gap: 2px; }
-  .certa-r .rot { color: var(--grafite); font-size: var(--t-1); }
-  .certa-r strong { font-size: var(--t1); }
-  .explica { margin: 0; }
-  .naturais { display: grid; gap: var(--e2); }
-  .frase-op { justify-content: flex-start; text-align: left; font-size: var(--t1); }
-  .frase-op:disabled { opacity: 1; }
-  .frase-op.certa { box-shadow: inset 0 0 0 2px var(--nota-3); }
-  .frase-op.errada { box-shadow: inset 0 0 0 2px var(--nota-1); }
-  .acoes { display: flex; gap: var(--e2); }
-  .linha-dica { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .discreto { color: var(--grafite); }
-  .pista { margin: 0; color: var(--info-texto); font-weight: 600; }
+  .grande { font-size: clamp(34px, 11vw, 44px); line-height: 1.04; }
+  .pede { margin: 0; font-size: 17px; font-weight: 700; color: var(--dobra); }
+  .porque { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 560; }
+  .v-traducao b { color: var(--tinta); }
 </style>

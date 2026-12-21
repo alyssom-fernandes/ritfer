@@ -7,9 +7,11 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import Fim from "./Fim.svelte";
+  import Icone from "../Icone.svelte";
   import { onDestroy, onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import QuisDizer from "./QuisDizer.svelte";
   import { embaralhar, perguntas, type Pergunta } from "./conteudo";
   import { registrar, somarTempo } from "./armazem";
@@ -67,46 +69,51 @@
 <Exercicio titulo="4/3/2" {onvoltar} progresso={rodada >= 0 && rodada < 3 ? `${Math.floor(rodada) + 1} de 3` : ""}
   dica="Fale sobre o mesmo tema três vezes seguidas, cada vez com menos tempo. Na segunda e na terceira vez as palavras já estão à mão e saem mais rápido: é treino de fluência, não de vocabulário novo. Não pare para corrigir; anote depois o que faltou.">
   {#if !tema}
-    <p class="aviso" aria-busy="true">Escolhendo um tema…</p>
+    <p class="v-traducao" aria-busy="true">Escolhendo um tema…</p>
+  {:else if rodada === 3}
+    <Fim numero="3 vezes" titulo="o mesmo tema, com menos tempo" feitas={[true, true, true]}>
+      <p>{gravacoes.some(Boolean) ? "Compare a primeira com a última: quantas pausas sumiram, o que você disse mais rápido." : "Pense na primeira e na última: o que saiu mais rápido?"}</p>
+      {#if gravacoes.some(Boolean)}<div class="gravadas">{#each gravacoes as g, k (k)}{#if g}<button class="botao" onclick={() => tocarGravacao(g)}><Icone nome="tocar" tamanho={18} />{k + 1}ª vez</button>{/if}{/each}</div>{/if}
+      <QuisDizer fonte="4/3/2" />
+      {#snippet acoes()}
+        <button class="v-grande" onclick={recomecar}>Outro tema</button>
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
+      {/snippet}
+    </Fim>
   {:else}
-    <section class="bloco cartao-ex">
-      <p class="tema" lang="en">{tema.en}</p>
-      <p class="pt">{tema.pt}</p>
-      {#if rodada === -1}
-        <label class="opcao"><input type="checkbox" bind:checked={curto} /> Versão curta (2, 1½ e 1 minuto)</label>
-        <p class="ajuda">{curto ? "2:00, depois 1:30, depois 1:00." : "4:00, depois 3:00, depois 2:00."} {comGravador ? "Cada rodada é gravada neste aparelho." : "Este aparelho não grava: fale assim mesmo, o relógio conta."}</p>
-        <div class="linha">
-          <button class="botao principal" onclick={() => comecarRodada(0)}>Começar a 1ª rodada</button>
-          <button class="botao" onclick={outroTema}>Outro tema</button>
-        </div>
-      {:else if rodada === 0 || rodada === 1 || rodada === 2}
-        <p class="relogio" role="timer" aria-live="off">{mmss(resta)}</p>
-        <p class="ajuda">Rodada {rodada + 1}: fale sem parar. {rodada > 0 ? "Mesmo conteúdo, mais rápido." : "Diga tudo o que conseguir."}</p>
-        <button class="botao principal" onclick={terminarRodada}>Terminar a rodada</button>
-      {:else if rodada < 3}
-        <p class="ajuda">Respire. Na próxima rodada, o mesmo tema em {mmss(tempos[proxima])}.</p>
-        <button class="botao principal" onclick={() => comecarRodada(proxima)}>Começar a {proxima + 1}ª rodada</button>
-      {:else}
-        <Retorno estado="certo" titulo="As três rodadas feitas" acao={recomecar} rotuloAcao="Outro tema" atalho="">
-          <p>Compare a primeira com a última: quantas pausas sumiram, o que você disse mais rápido.</p>
-          {#snippet extra()}
-            {#each gravacoes as g, k (k)}{#if g}<button class="botao" onclick={() => tocarGravacao(g)}>Ouvir a {k + 1}ª</button>{/if}{/each}
-          {/snippet}
-        </Retorno>
-        <QuisDizer fonte="4/3/2" />
-      {/if}
-    </section>
+    {@const falando = rodada === 0 || rodada === 1 || rodada === 2}
+    <Mesa tempo={falando ? resta / tempos[rodada] : 1}>
+      {#snippet frente()}
+        <p class="v-frase" lang="en">{tema!.en}</p>
+        <p class="v-traducao">{tema!.pt}</p>
+        <p class="relogio" class:parado={!falando} role="timer" aria-live="off">{mmss(falando ? resta : tempos[rodada === -1 ? 0 : proxima])}</p>
+        <ol class="tempos" aria-label="As três vezes">{#each tempos as s, k (k)}<li class:feita={k < rodada} class:agora={k === (rodada === -1 ? 0 : Math.ceil(rodada))}><i class="peca" class:feita={k < rodada}></i>{mmss(s)}</li>{/each}</ol>
+      {/snippet}
+      {#snippet pe()}
+        {#if falando}
+          <button class="v-grava" onclick={terminarRodada} aria-label="Terminar esta vez"><i class="v-parar"></i></button>
+          <p class="v-grava-rotulo">{rodada > 0 ? "O mesmo conteúdo, mais rápido" : "Fale sem parar"}</p>
+        {:else}
+          <button class="v-grava" onclick={() => comecarRodada(rodada === -1 ? 0 : proxima)} aria-label={rodada === -1 ? "Começar a falar" : `Começar a ${proxima + 1}ª vez`}><Icone nome="microfone" tamanho={36} /></button>
+          <p class="v-grava-rotulo">{rodada === -1 ? "Toque e comece a falar" : "Respire. Agora em menos tempo"}</p>
+          {#if rodada === -1}
+            <div class="v-par"><button class="v-quieto" onclick={outroTema}>Outro tema</button><button class="v-quieto" onclick={() => (curto = !curto)}>{curto ? "Tempos longos" : "Tempos curtos"}</button></div>
+          {/if}
+        {/if}
+      {/snippet}
+      {#snippet depois()}{#if rodada === -1}<p class="v-credito centro">{comGravador ? "Cada vez é gravada só neste aparelho." : "Este aparelho não grava: fale assim mesmo, o relógio conta."}</p>{/if}{/snippet}
+    </Mesa>
   {/if}
 </Exercicio>
 
 <style>
-  .cartao-ex { gap: var(--e3); }
-  .tema { font-size: var(--t2); font-weight: 650; margin: 0; line-height: 1.3; }
-  .pt { color: var(--grafite); margin: 0; }
-  .ajuda { color: var(--grafite); margin: 0; }
-  .relogio { font-size: clamp(3rem, 12vw, 5rem); font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; line-height: 1; }
-  .linha { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .opcao { display: flex; gap: var(--e2); align-items: center; }
-  .botao { justify-self: start; }
-  .aviso { color: var(--grafite); }
+  .relogio { margin: 10px 0 0; font-size: clamp(84px, 27vw, 116px); font-weight: 760; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.9; }
+  .parado { opacity: 0.55; }
+  .tempos { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 18px; font-size: 16px; font-weight: 600; color: var(--grafite); }
+  .tempos li { display: flex; align-items: center; gap: 7px; }
+  .tempos .agora { color: var(--tinta); font-weight: 760; }
+  .tempos .peca { border-color: var(--campo); }
+  .tempos .peca.feita { background: var(--dobra); border-color: var(--dobra); transform: none; }
+  .gravadas { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .centro { text-align: center; }
 </style>

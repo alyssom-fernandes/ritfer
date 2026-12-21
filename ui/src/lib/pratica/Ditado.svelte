@@ -7,11 +7,13 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Icone from "../Icone.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
-  import Retorno from "./Retorno.svelte";
+  import Correcao from "./Correcao.svelte";
+  import Fim from "./Fim.svelte";
   import { tremer } from "../movimento.svelte";
   import { audio, conectada, ditado, embaralhar, type FraseConectada, type FraseDitado } from "./conteudo";
   import { compararVarias, type Resultado } from "./comparar";
@@ -93,11 +95,11 @@
 </script>
 
 <Exercicio titulo={modo === "conectada" ? "Fala conectada" : "Ditado"} onvoltar={modo && !modoInicial ? () => { parar(); modo = null; } : onvoltar}
-  voltar={modo && !modoInicial ? "Ditado" : "Praticar"} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
+  voltar={modo && !modoInicial ? "Níveis" : "Praticar"} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
   dica={modo === "conectada" ? "Frases ditas como se fala rápido (gonna, wanna, would've). Escreva por extenso ou como ouviu: as duas formas valem." : "Ouça e escreva o que ouviu. Maiúsculas, pontuação e contrações não contam. Erro de escuta é palavra trocada, faltando ou sobrando; erro de grafia é quando a palavra soa igual ou só a digitação escorregou."}>
   {#if !modo}
     <div>
-      <h2 class="pergunta">Quantas palavras você já conhece?</h2>
+      <h2 class="v-pergunta">Quantas palavras você já conhece?</h2>
       <ul class="v-linhas">
         {#each NIVEIS as rotulo, n (n)}
           <li><button onclick={() => comecar("ditado", n + 1)}><span>{rotulo}</span><small>Nível {n + 1}</small></button></li>
@@ -106,90 +108,50 @@
       </ul>
     </div>
   {:else if atual}
-    {#if !resultado}
-      <div>
-        <h2 class="pergunta">Ouça e escreva a frase</h2>
-        <p class="explica">{modo === "conectada" ? "Por extenso ou do jeito que soou. " : ""}Maiúsculas e pontuação não contam.</p>
-      </div>
-      <div class="ouvir">
-        <button class="v-grande" onclick={() => tocarAtual()}><Icone nome="som" tamanho={24} />Ouvir de novo</button>
-        <button class="v-contorno" onclick={() => tocarAtual(0.75)}>Devagar</button>
-      </div>
-      <label class="v-campo"><span>O que você ouviu</span>
-        <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
-      <button class="v-contorno conferir" onclick={conferir}>Conferir <kbd>Enter</kbd></button>
-    {:else}
-      <Retorno estado={resultado.certo ? "certo" : "quase"} acao={proximo} rotuloAcao={i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase"}
-        anuncio={resultado.certo ? "" : `A frase certa é: ${resultado.resposta}`} titulo={tituloDo(resultado)}>
-        <!-- a correção fica embaixo da palavra, como a tradução entre linhas de um livro de idiomas -->
-        <p class="correcao" lang="en">
-          {#each resultado.ops as op, k (k)}
-            {#if op.tipo === "ok"}<span>{op.esperado}</span>
-            {:else if op.tipo === "troca"}<span><b class={op.causa}>{op.esperado}</b><small>{op.digitado}</small></span>
-            {:else if op.tipo === "falta"}<span><b class="escuta">{op.esperado}</b><small lang="pt-BR">faltou</small></span>
-            {:else}<span><b class="sobra">{op.digitado}</b><small lang="pt-BR">sobrou</small></span>{/if}
-          {/each}
-        </p>
-        {#if atual.pt}<p class="pt">{atual.pt}</p>{/if}
+    <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: tituloDo(resultado), anuncio: resultado.certo ? "" : `A frase certa é: ${resultado.resposta}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" } : null}>
+      {#snippet frente()}<BotaoOuvir ontocar={() => tocarAtual()} ondevagar={() => tocarAtual(0.75)} />{/snippet}
+      {#snippet verso()}
+        <Correcao ops={resultado!.ops} />
+        {#if atual.pt}<p class="v-traducao">{atual.pt}</p>{/if}
         {#if atual.nota}
           {@const [cheia, reduzida] = atual.nota.split("→").map((x: string) => x.trim())}
-          <p class="pt">Na fala rápida, <b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>.</p>
+          <p class="v-traducao">Na fala rápida, <b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>.</p>
         {/if}
-        {#if !resultado.certo}
-          <ul class="motivos">
-            {#if resultado.escuta}<li><span><b class="escuta">Onda</b>: outra palavra, ou uma que faltou. Vale ouvir de novo devagar.</span></li>{/if}
-            {#if resultado.grafia}<li><span><b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.</span></li>{/if}
-          </ul>
+      {/snippet}
+      {#snippet pe()}
+        <label class="v-campo"><span>O que você ouviu</span>
+          <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+        <button class="v-grande" onclick={conferir}>Conferir <kbd>Enter</kbd></button>
+      {/snippet}
+      {#snippet extra()}
+        <button class="botao" onclick={() => tocarAtual()}>Ouvir</button>
+        <button class="botao" onclick={() => tocarAtual(0.7)}>Devagar</button>
+        <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}>Repetir</button>
+      {/snippet}
+      {#snippet depois()}
+        {#if resultado}
+          {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
+          <p class="v-credito">{#if !resultado.certo}{#if resultado.escuta}<b class="escuta">Onda</b>: outra palavra, ou uma que faltou.{" "}{/if}{#if resultado.grafia}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{" "}{/if}{/if}{atual.credito ?? ""}</p>
         {/if}
-        {#snippet extra()}
-          <button class="botao" onclick={() => tocarAtual()}><Icone nome="som" tamanho={20} />Ouvir</button>
-          <button class="botao" onclick={() => tocarAtual(0.7)}>Devagar</button>
-          <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}><Icone nome="microfone" tamanho={20} />Repetir em voz alta</button>
-        {/snippet}
-      </Retorno>
-      {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
-      {#if atual.credito}<p class="credito">{atual.credito}</p>{/if}
-    {/if}
+      {/snippet}
+    </Mesa>
   {:else}
-    <section class="fim">
-      <div class="retas" aria-hidden="true">{#each feitas as f, k (k)}<i class:feita={f}></i>{/each}</div>
-      <h2>{acertos} de {fila.length} frases inteiras</h2>
+    <Fim numero="{acertos} de {fila.length}" titulo={fila.length === 1 ? "frase inteira" : "frases inteiras"} {feitas}>
       <p>{acertos === fila.length ? "Todas de primeira. O próximo nível já deve ser um bom desafio." : "Repetir com frases novas mostra se a escuta melhorou de verdade, e não só a memória."}</p>
-      <div class="acoes-fim">
+      {#snippet acoes()}
         <button class="v-grande" onclick={() => comecar(modo!, nivel)}>Mais {fila.length} frases</button>
         {#if modo === "ditado" && nivel < 4}<button class="v-quieto" onclick={() => comecar("ditado", nivel + 1)}>Tentar o nível {nivel + 1}</button>{/if}
         <button class="v-quieto" onclick={onvoltar}>Voltar</button>
-      </div>
-    </section>
+      {/snippet}
+    </Fim>
   {/if}
 </Exercicio>
 
 <svelte:window onkeydown={tecla} />
 
 <style>
-  .pergunta { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 750; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
-  .pergunta + .v-linhas { margin-top: 14px; }
-  .explica { margin: 10px 0 0; font-size: 16px; color: var(--grafite); }
-  .ouvir { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-  .ouvir .v-contorno { width: auto; min-height: 62px; }
-  .v-campo { margin: 0; }
-  .correcao { max-width: none; display: flex; flex-wrap: wrap; gap: 16px 10px; margin: 8px 0; font-size: 25px; line-height: 1.2; font-weight: 640; font-stretch: 107%; letter-spacing: -0.012em; }
-  .correcao span { display: grid; justify-items: start; align-content: start; }
-  .correcao b { font-weight: 640; }
-  .correcao small { margin-top: 12px; font-size: 15px; line-height: 1.25; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
-  .escuta { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2.5px; text-underline-offset: 7px; }
-  .grafia { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 6px; }
-  .sobra { color: var(--grafite); text-decoration: line-through; }
-  .pt { font-size: 16px; color: var(--grafite); }
-  .pt b { color: var(--tinta); font-weight: 680; }
-  .motivos { list-style: none; margin: 4px 0 0; padding: 0; }
-  .motivos li { padding: 13px 0; border-top: 1px solid var(--linha); font-size: 15.5px; line-height: 1.45; color: var(--grafite); }
-  .motivos b { color: var(--tinta); font-weight: 680; text-underline-offset: 4px; }
-  .credito { margin: 0; }
-  .retas { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0 26px; }
-  .retas i { width: 27px; height: 38px; border: 2px solid var(--campo); border-radius: 6px; }
-  .retas .feita { background: var(--peca); border-color: var(--peca); }
-  .fim h2 { margin: 0; }
-  .fim p { margin: 14px 0 34px; color: var(--grafite); }
-  .acoes-fim { display: grid; gap: 4px; max-width: 480px; }
+  .v-credito b { color: var(--tinta); font-weight: 680; text-underline-offset: 4px; }
+  .escuta { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; }
+  .grafia { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; }
+  .v-traducao b { color: var(--tinta); font-weight: 680; }
 </style>

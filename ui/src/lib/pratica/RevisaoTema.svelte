@@ -36,16 +36,20 @@
 </script>
 
 {#if aberto}
-  <Consultar embutido busca={aberto.busca} titulo={aberto.tema} voltar="Revisão por tema" onsair={() => (aberto = null)} />
+  <Consultar busca={aberto.busca} titulo={aberto.tema} voltar="Temas" onsair={() => (aberto = null)} />
 {:else}
   <Exercicio titulo="Revisão por tema" {onvoltar}
     dica="Os seus cartões já estudados de uma situação: os que têm a etiqueta do tema e os que têm palavras-chave dos textos daquele tema. Rever aqui não conta como revisão nem muda as datas.">
-    <ul class="lista">
+    <div>
+      <h2 class="v-pergunta">Que situação você vai viver?</h2>
+      <p class="v-explica">Reveja os seus cartões dela. Não conta como revisão.</p>
+    </div>
+    <ul class="v-linhas">
       {#each temas as t (t.tema)}
         <li>
-          <button class="item" disabled={t.n === 0} onclick={() => (aberto = { tema: t.tema, busca: t.busca })}>
-            <strong>{t.tema[0].toUpperCase() + t.tema.slice(1)}</strong>
-            <span>{t.n === null ? "Contando…" : t.n === 0 ? "Nenhum cartão estudado com este tema" : `${t.n} ${t.n === 1 ? "cartão" : "cartões"}`}</span>
+          <button disabled={t.n === 0} onclick={() => (aberto = { tema: t.tema, busca: t.busca })}>
+            <span>{t.tema[0].toUpperCase() + t.tema.slice(1)}</span>
+            <small>{t.n === null ? "…" : t.n === 0 ? "Nenhum cartão" : `${t.n.toLocaleString("pt-BR")} ${t.n === 1 ? "cartão" : "cartões"}`}</small>
           </button>
         </li>
       {/each}
@@ -54,9 +58,5 @@
 {/if}
 
 <style>
-  .lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--e2); }
-  .item { width: 100%; text-align: left; font: inherit; color: var(--tinta); background: var(--superficie); border: 0; border-radius: var(--r-controle); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; display: grid; gap: 2px; }
-  .item span { color: var(--grafite); font-size: var(--t-1); }
-  .item:hover:not(:disabled) { background: var(--superficie-2); }
-  .item:disabled { cursor: default; opacity: 0.7; }
+  .v-linhas button:disabled { color: var(--grafite); cursor: default; }
 </style>

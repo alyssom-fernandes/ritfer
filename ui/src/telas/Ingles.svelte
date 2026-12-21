@@ -106,7 +106,7 @@
   .sem-aba p { margin: 0; }
   @media (min-width: 68.75em) {
     .faixa { max-width: none; margin: 0; padding: 46px clamp(40px, 5vw, 80px) 0; }
-    .faixa > * { max-width: 760px; }
+    .faixa > * { max-width: 1040px; }
     .faixa h1 { font-size: 38px; }
   }
 </style>

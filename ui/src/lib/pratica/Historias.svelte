@@ -6,6 +6,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Fim from "./Fim.svelte";
+  import Icone from "../Icone.svelte";
   import { onMount, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import TocadorFrases from "./TocadorFrases.svelte";
@@ -28,6 +30,7 @@
   let frases = $state<FraseTexto[]>([]);
   let atual = $state(-1);
   let mostrarPt = $state(false);
+  let revendo = $state(false);
   let perguntas = $state<Pergunta[] | null>(null);
   let resultado = $state<{ acertos: number; total: number } | null>(null);
   let tocandoRadio = $state(false);
@@ -47,8 +50,10 @@
 
   async function abrir(x: Texto) {
     parar();
-    t = x; atual = -1; mostrarPt = false; perguntas = null; resultado = null;
-    frases = await frasesDoTexto(x);
+    // as frases antes do texto: o rádio começa a tocar assim que o tocador aparece, e sem frases
+    // ele terminava na hora, sem perguntas
+    const fs = await frasesDoTexto(x);
+    frases = fs; t = x; atual = -1; mostrarPt = false; perguntas = null; resultado = null;
     scrollTo(0, 0);
   }
   function montarPerguntas(quantas: number) {
@@ -79,87 +84,82 @@
   function pararRadio() { tocandoRadio = false; parar(); t = null; }
 </script>
 
-<Exercicio titulo={radio ? "Rádio" : t ? t.titulo : "Histórias com perguntas"} onvoltar={t && !radio ? () => { parar(); t = null; } : radio && tocandoRadio ? pararRadio : onvoltar}
-  voltar={t && !radio ? "Histórias" : radio && tocandoRadio ? "Rádio" : "Praticar"}
+<Exercicio titulo={radio ? "Rádio" : t ? t.titulo : "Histórias"} onvoltar={t && !radio ? () => { parar(); t = null; } : radio && tocandoRadio ? pararRadio : onvoltar}
+  voltar={t && !radio ? "Histórias" : radio && tocandoRadio ? "Desligar" : "Praticar"}
   dica={radio ? "Os textos do nível tocam um depois do outro, sem o texto na tela. No fim de cada um, duas perguntas; depois o próximo começa sozinho." : "Ouça frase a frase (toque numa frase para repetir só ela) e responda às perguntas geradas do texto."}>
   {#if !t}
+    <div>
+      {#if radio}<h2 class="v-pergunta">Só ouvir, sem ler</h2>{:else}<h2 class="so-leitor">Que história você quer ler?</h2>{/if}
+      {#if radio}<p class="v-explica">Uma história depois da outra, com duas perguntas no fim de cada uma.</p>{/if}
+    </div>
     <div class="filtros">
-      <div class="chips" role="radiogroup" aria-label="Nível">
-        {#each ["A1", "A2", "B1"] as n (n)}<button role="radio" aria-checked={nivel === n} class:marcado={nivel === n} onclick={() => (nivel = n)}>{n}</button>{/each}
+      <div class="v-niveis" role="radiogroup" aria-label="Nível">
+        {#each ["A1", "A2", "B1"] as n (n)}<button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)}>{n}</button>{/each}
       </div>
-      <select bind:value={tema} aria-label="Tema">
+      <label class="v-campo"><span class="so-leitor">Tema</span><select bind:value={tema}>
         <option value="todos">Todos os temas</option>
-        {#each TEMAS as x (x)}<option value={x}>{x}</option>{/each}
-      </select>
+        {#each TEMAS as x (x)}<option value={x}>{x[0].toUpperCase() + x.slice(1)}</option>{/each}
+      </select></label>
     </div>
     {#if radio}
-      <section class="bloco">
-        <p>{lista.filter((x) => comAudio.has(x.id)).length} textos com áudio neste nível e tema.</p>
-        {#if placarRadio.textos}<p>Nesta sessão: {placarRadio.textos} textos, {placarRadio.acertos} de {placarRadio.total} perguntas certas.</p>{/if}
-        <button class="botao principal" onclick={proximoRadio} disabled={!lista.some((x) => comAudio.has(x.id))}>Ligar o rádio</button>
-        {#if !lista.some((x) => comAudio.has(x.id))}<p>Ainda não há textos com áudio gravado neste filtro.</p>{/if}
-      </section>
+      {@const n = lista.filter((x) => comAudio.has(x.id)).length}
+      <button class="v-grande" onclick={proximoRadio} disabled={!n}><Icone nome="tocar" tamanho={24} />Ligar o rádio</button>
+      <p class="v-traducao">{n ? `${n} ${n === 1 ? "história gravada" : "histórias gravadas"} neste nível e tema.` : "Ainda não há histórias gravadas com este filtro."}{#if placarRadio.textos}{" "}Agora há pouco você ouviu {placarRadio.textos} e acertou {placarRadio.acertos} de {placarRadio.total} perguntas.{/if}</p>
     {:else}
-      <ul class="lista">
-        {#each lista.slice(0, 60) as x (x.id)}
-          <li><button class="item" onclick={() => abrir(x)}>
-            <strong lang="en">{x.titulo}</strong>
-            <span>{x.tema} · {x.num_palavras} palavras{comAudio.has(x.id) ? " · com áudio" : ""}{lidos.has(x.id) ? (lidos.get(x.id) ? " · feito ✓" : " · feito") : ""}</span>
-          </button></li>
+      {@const x0 = lista.find((x) => !lidos.has(x.id))}
+      {#if x0}<button class="v-destaque" onclick={() => abrir(x0)}><strong lang="en">{x0.titulo}</strong><span>{x0.tema}, {x0.num_palavras} palavras{comAudio.has(x0.id) ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>{/if}
+      <ul class="v-linhas">
+        {#each lista.slice(0, 60).filter((x) => x !== x0) as x (x.id)}
+          <li><button onclick={() => abrir(x)}><span><span lang="en">{x.titulo}</span><em>{x.tema}, {x.num_palavras} palavras{comAudio.has(x.id) ? ", com áudio" : ""}</em></span>{#if lidos.has(x.id)}<small>Lida</small>{/if}</button></li>
         {/each}
       </ul>
     {/if}
   {:else}
-    <section class="bloco">
-      {#if radio}
-        <p class="tit-radio" lang="en">{t.titulo} <span>({t.tema})</span></p>
-        <label class="troca"><input type="checkbox" bind:checked={mostrarTextoRadio} /> Mostrar o texto</label>
-      {/if}
-      {#key t.id}
-        <TocadorFrases {frases} bind:atual mostrarTexto={!radio || mostrarTextoRadio} comecar={radio} onfim={radio ? () => montarPerguntas(2) : undefined} />
-      {/key}
-      {#if radio && tocandoRadio && !perguntas && !resultado}
-        <div class="acoes"><button class="botao" onclick={() => montarPerguntas(2)}>Ir para as perguntas</button><button class="botao" onclick={pararRadio}>Desligar</button></div>
-      {/if}
-      {#if !radio && t.texto_pt}
-        <label class="troca"><input type="checkbox" bind:checked={mostrarPt} /> Mostrar a tradução</label>
+    {#if radio}
+      <div>
+        <h2 class="v-pergunta" lang="en">{t.titulo}</h2>
+        <p class="v-explica">{t.tema}</p>
+      </div>
+    {/if}
+    <!-- nas perguntas e no resultado, o texto sai da frente (dá para rever): a tela é de uma coisa só -->
+    <div class="texto" hidden={(!!perguntas?.length || !!resultado) && !radio && !revendo}>
+    {#key t.id}
+      <TocadorFrases {frases} bind:atual mostrarTexto={!radio || mostrarTextoRadio} comecar={radio} onfim={radio ? () => montarPerguntas(2) : undefined} />
+    {/key}
+    {#if radio}
+      <button class="v-op" role="switch" aria-checked={mostrarTextoRadio} onclick={() => (mostrarTextoRadio = !mostrarTextoRadio)}><span>Mostrar o texto</span><i class="v-chave"></i></button>
+      {#if tocandoRadio && !perguntas && !resultado}<button class="v-contorno" onclick={() => montarPerguntas(2)}>Ir para as perguntas</button>{/if}
+    {:else}
+      {#if t.texto_pt}
+        <button class="v-op" role="switch" aria-checked={mostrarPt} onclick={() => (mostrarPt = !mostrarPt)}><span>Mostrar a tradução</span><i class="v-chave"></i></button>
         {#if mostrarPt}<p class="pt">{t.texto_pt}</p>{/if}
       {/if}
-      {#if !radio && !perguntas && !resultado}<button class="botao principal" onclick={() => montarPerguntas(4)}>Responder às perguntas</button>{/if}
-    </section>
+      {#if !perguntas && !resultado}<button class="v-grande" onclick={() => { revendo = false; montarPerguntas(4); }}>Responder às perguntas</button>{/if}
+    {/if}
+    </div>
     {#if perguntas}
       {#if perguntas.length}<PerguntasTexto {perguntas} onfim={fimDasPerguntas} />
-      {:else}<p>Este texto é curto demais para perguntas.</p>{/if}
+        {#if !radio}<button class="v-quieto" onclick={() => { revendo = !revendo; if (revendo) scrollTo(0, 0); }}>{revendo ? "Esconder o texto" : "Rever o texto"}</button>{/if}
+      {:else}<p class="v-traducao">Este texto é curto demais para perguntas.</p>
+        {#if radio}<button class="v-grande" onclick={proximoRadio}>Próxima história</button>{/if}{/if}
     {/if}
     {#if resultado && !radio}
-      <section class="bloco">
-        <h2>{resultado.acertos} de {resultado.total} certas</h2>
-        <div class="acoes">
-          {#if lista.find((x) => !lidos.has(x.id))}<button class="botao principal" onclick={() => abrir(lista.find((x) => !lidos.has(x.id))!)}>Próximo texto</button>{/if}
-          {#if onrecontar && t && t.palavras_chave.length >= 3}<button class="botao" onclick={() => onrecontar(t!.id)} title="Conte a história de novo com as suas palavras, usando as palavras-chave">Recontar esta história</button>{/if}
-          <button class="botao" onclick={() => { t = null; }}>Escolher outro</button>
-        </div>
-      </section>
+      <Fim numero="{resultado.acertos} de {resultado.total}" titulo="perguntas certas" certas={resultado.acertos} total={resultado.total}>
+        {#snippet acoes()}
+          {#if lista.find((x) => !lidos.has(x.id))}<button class="v-grande" onclick={() => abrir(lista.find((x) => !lidos.has(x.id))!)}>Próxima história</button>{/if}
+          {#if onrecontar && t && t.palavras_chave.length >= 3}<button class="v-contorno" onclick={() => onrecontar(t!.id)} title="Conte a história de novo com as suas palavras, usando as palavras-chave">Recontar em voz alta</button>{/if}
+          <button class="v-quieto" onclick={() => { t = null; }}>Escolher outra</button>
+        {/snippet}
+      </Fim>
     {/if}
-    <p class="credito">Texto do Ritfer (CC0); áudio gerado com Kokoro-82M.</p>
+    {#if !perguntas && !resultado}<p class="v-credito">Texto do Ritfer (CC0); áudio gerado com Kokoro-82M.</p>{/if}
   {/if}
 </Exercicio>
 
 <style>
-  .filtros { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; }
-  .chips { display: inline-flex; gap: 4px; }
-  .chips button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 6px 14px; background: var(--superficie); color: var(--grafite); cursor: pointer; box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .chips button.marcado { background: var(--marca); color: var(--marca-tinta); box-shadow: none; }
-  select { font: inherit; padding: 8px 12px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta); }
-  .lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--e2); }
-  .item { width: 100%; text-align: left; font: inherit; color: var(--tinta); background: var(--superficie); border: 0; border-radius: var(--r-controle); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; display: grid; gap: 2px; }
-  .item span { color: var(--grafite); font-size: var(--t-1); }
-  .item:hover { background: var(--superficie-2); }
-  .troca { display: inline-flex; gap: 6px; align-items: center; color: var(--grafite); }
-  .pt { white-space: pre-line; color: var(--grafite) !important; font-size: var(--t0) !important; max-width: 70ch; }
-  .tit-radio { font-size: var(--t2) !important; color: var(--tinta) !important; font-weight: 650; }
-  .tit-radio span { color: var(--grafite); font-weight: 400; font-size: var(--t0); }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .bloco > .botao { justify-self: start; }
-  .credito { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e3); }
+  .texto { display: grid; gap: 22px; }
+  .texto[hidden] { display: none; }
+  .filtros { display: grid; gap: 6px; }
+  .pt { margin: 0; white-space: pre-line; font-size: 16.5px; line-height: 1.6; color: var(--grafite); }
+  @media (min-width: 45em) { .filtros { grid-template-columns: auto 280px; align-items: center; justify-content: space-between; } }
 </style>

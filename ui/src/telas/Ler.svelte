@@ -64,6 +64,7 @@
   let nivel = $state(lerObjetivo()?.nivel ?? "todos");
   let fonte = $state("todas");
   let busca = $state("");
+  let filtrando = $state(false);
   let pagina = $state(1);
   const FONTES: Record<string, (t: Texto) => boolean> = {
     todas: () => true,
@@ -91,7 +92,7 @@
   let ajustando = $state(false);
   let maisPalavra = $state(false);
   $effect(() => { void escolhida?.lema; maisPalavra = false; });
-  $effect(() => (vista.nome === "leitor" ? imersao.entrar() : undefined));
+  $effect(() => (vista.nome === "biblioteca" ? undefined : imersao.entrar()));
   /** nenhum texto passa de 85% de cobertura: a tela começa pelo teste, que marca as palavras comuns já sabidas */
   let avisoDispensado = $state((() => { try { return !!localStorage.getItem("ritfer:aviso-nivel"); } catch { return false; } })());
   const nadaAlcancavel = $derived(!avisoDispensado && !!k && !k.semente && coberturas.size > 0 && Math.max(...coberturas.values()) < 90);
@@ -105,7 +106,7 @@
 
   // ---------------------------------------------------------------- leitor
   let destacadas = $state(new Set<string>());
-  let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; formas: string[]; frase: number | null } | null>(null);
+  let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; formas: string[]; frase: number | null; pos: number } | null>(null);
   let separadas = $state<string[]>([]);
   let guardadas = $state(new Set<string>());
   let mostrarTraducao = $state(false);
@@ -133,10 +134,10 @@
     const lista = (formasDoLema.get(l) ?? []).filter((x) => x !== l && freq.has(x));
     return [l, ...lista.sort((a, b) => a.length - b.length)].slice(0, 6);
   }
-  async function tocarPalavra(w: string, frase: number | null = null, el: HTMLElement | null = null) {
+  async function tocarPalavra(w: string, frase: number | null = null, el: HTMLElement | null = null, pos = -1) {
     const l = lema(w);
     const d = await dicionario();
-    escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase };
+    escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase, pos };
     if (el) void mostrarAcimaDoPainel(el);
   }
   /** no celular o painel da palavra sobe de baixo: a linha tocada sobe para ficar à vista acima dele */
@@ -326,7 +327,7 @@
   }
 </script>
 
-<div class={vista.nome === "leitor" ? "ler" : "v-pagina ler"}>
+<div class={vista.nome === "biblioteca" || vista.nome === "colar" ? "v-pagina ler" : "ler"}>
   {#if erro}
     <p class="v-erro" role="alert">{erro}</p>
   {:else if vista.nome === "biblioteca"}
@@ -339,7 +340,7 @@
         <button class="v-quieto" onclick={dispensarAviso}>Agora não</button>
       </div>
     {:else if sugerido}
-      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><span>Você já conhece {Math.round(coberturaDe(sugerido) ?? 0)}% das palavras. Leitura de {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}.</span></button>
+      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><span>Você já conhece {Math.round(coberturaDe(sugerido) ?? 0)}% das palavras. Leitura de {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}.</span><b class="ir">Ler</b></button>
     {/if}
 
     <div class="v-niveis" role="radiogroup" aria-label="Nível">
@@ -347,13 +348,14 @@
         <button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)} title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2+" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}</button>
       {/each}
     </div>
-    <input class="v-busca" type="search" bind:value={busca} placeholder="Buscar tema ou título" aria-label="Buscar por tema ou título" autocomplete="off" />
-    <div class="dois">
+    <div class="procura"><input class="v-busca" type="search" bind:value={busca} placeholder="Buscar tema ou título" aria-label="Buscar por tema ou título" autocomplete="off" />
+      <button class="v-elo" onclick={() => (filtrando = !filtrando)} aria-expanded={filtrando}>Filtrar{fonte !== "todas" || ordem !== "facil" ? " (1)" : ""}</button></div>
+    {#if filtrando}<div class="dois">
       <label class="v-campo"><span class="so-leitor">Tipo de texto</span><select bind:value={fonte}>
         <option value="todas">Todos os tipos</option><option value="ritfer">Dia a dia</option><option value="historias">Histórias</option><option value="voa">Notícias simples</option>
       </select></label>
       <label class="v-campo"><span class="so-leitor">Ordem</span><select bind:value={ordem}><option value="facil">Mais fáceis</option><option value="nivel">Por nível</option></select></label>
-    </div>
+    </div>{/if}
 
     <ul class="v-linhas textos">
       {#each visiveis as t (t.id)}
@@ -413,7 +415,7 @@
                       {@const e = k.estado(tk.t)}
                       {@const l = lema(tk.t)}
                       <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando" && !COMUNS.has(tk.t.toLowerCase())} class:separada={separadas.includes(l)}
-                        class:atual={escolhida?.lema === l} onclick={(ev) => tocarPalavra(tk.t, n, ev.currentTarget)} aria-describedby="estado-palavra-{e}">{tk.t}</button>
+                        class:atual={escolhida?.frase === n && escolhida.pos === j} onclick={(ev) => tocarPalavra(tk.t, n, ev.currentTarget, j)} aria-describedby="estado-palavra-{e}">{tk.t}</button>
                     {:else}{tk.t}{/if}
                   {/each}
                 </span>{" "}
@@ -542,10 +544,13 @@
 </div>
 
 <style>
-  .convite { margin: 0 0 26px; padding: 22px; border: 1px solid var(--linha); border-radius: 20px; background: var(--superficie); }
-  .convite strong { display: block; font-size: 22px; line-height: 1.15; font-weight: 740; font-stretch: 108%; }
-  .convite p { margin: 8px 0 18px; color: var(--grafite); }
+  .convite { position: relative; overflow: hidden; margin: 0 0 28px; padding: 24px 52px 16px 24px; border-radius: 22px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); --marca: var(--ir); --marca-tinta: var(--ir-texto); --tinta: var(--frente-texto); }
+  .convite::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
+  @media (min-width: 45em) { .convite { padding: 30px 80px 26px 32px; } .convite .v-quieto { width: auto; padding: 0 6px; display: inline-flex; } .convite .v-grande { display: inline-flex; width: 260px; margin-right: 18px; } }
+  .convite strong { display: block; font-size: 29px; line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
+  .convite p { margin: 10px 0 18px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .ler .v-busca { min-height: 48px; }
+  .procura { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; margin-bottom: 8px; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 6px; }
   .dois .v-campo { margin: 0; }
   .dois select { min-height: 48px; padding-block: 8px; }

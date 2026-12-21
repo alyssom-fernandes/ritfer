@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import { onDestroy, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
@@ -98,64 +99,70 @@
 
 <svelte:window onkeydown={tecla} />
 
-<Exercicio titulo="Vídeo com legenda" {onvoltar}
-  dica="Abra um vídeo ou áudio do aparelho e a legenda em inglês (.srt ou .vtt). Atalhos: R repete a frase, ← e → mudam de frase, Espaço toca ou pausa. Nada é enviado para a internet.">
-  {#snippet lado()}
-    <section class="bloco">
-      <h2>Arquivos</h2>
-      <label class="botao arquivo">{midia ? "Trocar o vídeo" : "Abrir o vídeo ou áudio"}<input type="file" accept="video/*,audio/*,.mkv" onchange={abrirMidia} /></label>
-      <label class="botao arquivo">{falas.length ? "Trocar a legenda" : "Abrir a legenda em inglês"}<input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e)} /></label>
-      <label class="botao arquivo">Legenda em português (opcional)<input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e, true)} /></label>
-      {#if nomeMidia}<p>{nomeMidia}</p>{/if}
-      {#if falas.length}<p>{falas.length} falas</p>{/if}
-      {#if erro}<p role="alert">{erro}</p>{/if}
-    </section>
-    {#if palavra}
-      <section class="bloco">
-        <h2 lang="en">{palavra.lema}</h2>
-        {#if palavra.v}
-          {#if palavra.v.ipa}<p>{palavra.v.ipa}</p>{/if}
-          {#each palavra.v.sentidos.slice(0, 2) as s, n (n)}<p><em>{s.classe}</em> {s.pt.slice(0, 4).join(", ") || s.defs[0]}</p>{/each}
-        {:else}<p>Esta palavra não está no dicionário do app.</p>{/if}
-        <button class="botao principal" onclick={guardar} disabled={guardadas.has(palavra.lema)}>{guardadas.has(palavra.lema) ? "Guardada ✓" : "Guardar para depois"}</button>
-      </section>
-    {/if}
-  {/snippet}
+{#snippet arquivos()}
+  <ul class="v-linhas">
+    <li><label class="v-linha v-arquivo"><span>{midia ? "Trocar o vídeo ou áudio" : "Abrir o vídeo ou áudio"}{#if nomeMidia}<em>{nomeMidia}</em>{/if}</span><Icone nome={midia ? "certo" : "seta"} tamanho={18} /><input type="file" accept="video/*,audio/*,.mkv" onchange={abrirMidia} /></label></li>
+    <li><label class="v-linha v-arquivo"><span>{falas.length ? "Trocar a legenda em inglês" : "Abrir a legenda em inglês"}<em>{falas.length ? `${falas.length} falas` : ".srt ou .vtt"}</em></span><Icone nome={falas.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e)} /></label></li>
+    <li><label class="v-linha v-arquivo"><span>Legenda em português<em>{falasPt.length ? `${falasPt.length} falas` : "Opcional"}</em></span><Icone nome={falasPt.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e, true)} /></label></li>
+  </ul>
+  {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
+{/snippet}
 
+{#snippet ajustes()}
+  {#if palavra}
+    <section class="v-secao">
+      <h2 class="palavra" lang="en">{palavra.lema}{#if palavra.v?.ipa}{" "}<small>{palavra.v.ipa}</small>{/if}</h2>
+      {#if palavra.v}
+        {#each palavra.v.sentidos.slice(0, 2) as s, n (n)}<p class="sentido">{s.pt.slice(0, 4).join(", ") || s.defs[0]} <small>({s.classe})</small></p>{/each}
+      {:else}<p class="v-traducao">Esta palavra não está no dicionário do app.</p>{/if}
+      <button class="v-contorno" onclick={guardar} disabled={guardadas.has(palavra.lema)}>{guardadas.has(palavra.lema) ? "Guardada" : "Guardar para depois"}</button>
+    </section>
+  {/if}
+  <section class="v-secao">
+    <h2>Como tocar</h2>
+    <div>
+      <button class="v-op" role="switch" aria-checked={pausarNoFim} onclick={() => (pausarNoFim = !pausarNoFim)}><span>Pausar no fim de cada frase</span><i class="v-chave"></i></button>
+      <button class="v-op" role="switch" aria-checked={esconder} onclick={() => (esconder = !esconder)}><span>Esconder a legenda<em>Para treinar a escuta</em></span><i class="v-chave"></i></button>
+      {#if falasPt.length}<button class="v-op" role="switch" aria-checked={mostrarPt} onclick={() => (mostrarPt = !mostrarPt)}><span>Mostrar o português</span><i class="v-chave"></i></button>{/if}
+    </div>
+    <div class="v-seg" role="radiogroup" aria-label="Velocidade">{#each [0.75, 0.9, 1] as v (v)}<button role="radio" aria-checked={velocidade === v} onclick={() => (velocidade = v)}>{v === 1 ? "Normal" : `${v.toLocaleString("pt-BR")}×`}</button>{/each}</div>
+  </section>
+  <section class="v-secao"><h2>Arquivos</h2>{@render arquivos()}</section>
+{/snippet}
+
+<Exercicio titulo="Vídeo com legenda" {onvoltar} lado={falas.length ? ajustes : undefined}
+  dica="Abra um vídeo ou áudio do aparelho e a legenda em inglês (.srt ou .vtt). Atalhos: R repete a frase, ← e → mudam de frase, Espaço toca ou pausa. Nada é enviado para a internet.">
+  {#if !falas.length}
+    <div>
+      <h2 class="v-pergunta">Estude com um vídeo seu</h2>
+      <p class="v-explica">Abra o vídeo e a legenda: o app toca frase a frase. Serve também um podcast com a transcrição. Nada sai do aparelho.</p>
+    </div>
+    {@render arquivos()}
+  {/if}
   {#if midia}
     {#if ehVideo}
       <!-- svelte-ignore a11y_media_has_caption -->
-      <video bind:this={el} src={midia} controls ontimeupdate={aoTempo} onplay={() => (pararCronometro ??= cronometro("video"))} onpause={() => { pararCronometro?.(); pararCronometro = null; }} class="video"></video>
+      <video bind:this={el} src={midia} controls playsinline ontimeupdate={aoTempo} onplay={() => (pararCronometro ??= cronometro("video"))} onpause={() => { pararCronometro?.(); pararCronometro = null; }} class="video"></video>
     {:else}
       <audio bind:this={el} src={midia} controls ontimeupdate={aoTempo} onplay={() => (pararCronometro ??= cronometro("escuta"))} onpause={() => { pararCronometro?.(); pararCronometro = null; }}></audio>
     {/if}
-  {:else}
-    <section class="bloco"><p>Comece abrindo o vídeo (ou áudio) e a legenda em inglês, no painel ao lado. Dá para usar só a legenda com o áudio de um podcast, ou um vídeo seu com a legenda baixada.</p></section>
   {/if}
-
+  {#if atual >= 0 && midia}
+    <section class="atual" aria-live="polite">
+      <p class="v-frase" lang="en">{esconder && !revelada.has(atual) ? "…" : falas[atual].texto}</p>
+      <div class="v-par">
+        <button class="botao" onclick={() => tocarFala(atual)}>Repetir <kbd>R</kbd></button>
+        <button class="botao principal" onclick={continuar}>Continuar <kbd>Espaço</kbd></button>
+      </div>
+      <button class="v-elo" onclick={() => (dublar = !dublar)} aria-expanded={dublar}>Repetir em voz alta</button>
+      {#if dublar}<ShadowingFrase texto={falas[atual].texto} chave={`legenda:${nomeMidia}:${atual}`} tocarModelo={(v) => tocarFala(atual, v)} />{/if}
+    </section>
+  {/if}
   {#if falas.length}
-    <div class="opcoes">
-      <label class="troca"><input type="checkbox" bind:checked={pausarNoFim} /> Pausar no fim de cada frase</label>
-      <label class="troca"><input type="checkbox" bind:checked={esconder} /> Esconder a legenda (treinar a escuta)</label>
-      {#if falasPt.length}<label class="troca"><input type="checkbox" bind:checked={mostrarPt} /> Português</label>{/if}
-      <label class="troca">Velocidade
-        <select bind:value={velocidade}>{#each [0.75, 0.9, 1] as v (v)}<option value={v}>{v}×</option>{/each}</select>
-      </label>
-    </div>
-    {#if atual >= 0 && midia}
-      <section class="bloco atual" aria-live="polite">
-        <div class="acoes">
-          <button class="botao" onclick={() => tocarFala(atual)}>Repetir a frase <kbd>R</kbd></button>
-          <button class="botao principal" onclick={continuar}>Continuar <kbd>Espaço</kbd></button>
-          <button class="botao" onclick={() => (dublar = !dublar)} aria-expanded={dublar}>Repetir em voz alta</button>
-        </div>
-        {#if dublar}<ShadowingFrase texto={falas[atual].texto} chave={`legenda:${nomeMidia}:${atual}`} tocarModelo={(v) => tocarFala(atual, v)} />{/if}
-      </section>
-    {/if}
     <ol class="falas">
       {#each falas as f, k (k)}
         <li id="fala-{k}" class:agora={k === atual}>
-          <button class="tempo" onclick={() => tocarFala(k)} aria-label="Tocar a fala {k + 1}">{fmt(f.inicio)}</button>
+          <button class="tempo" onclick={() => tocarFala(k)} disabled={!midia} aria-label="Tocar a fala {k + 1}">{fmt(f.inicio)}</button>
           <div class="txt">
             {#if esconder && !revelada.has(k)}
               <span class="oculta">
@@ -163,7 +170,7 @@
                 <button class="botao pequeno" onclick={() => entendeu(k, false)}>Não entendi</button>
               </span>
             {:else}
-              <span lang="en">{#each tokens(f.texto) as tk, n (n)}{#if tk.palavra}<button class="w" onclick={() => tocarPalavra(tk.t, f.texto)}>{tk.t}</button>{:else}{tk.t}{/if}{/each}</span>
+              <span lang="en">{#each tokens(f.texto) as tk, n (n)}{#if tk.palavra}<span class="w" role="button" tabindex="0" onclick={() => tocarPalavra(tk.t, f.texto)} onkeydown={(e) => e.key === "Enter" && tocarPalavra(tk.t, f.texto)}>{tk.t}</span>{:else}{tk.t}{/if}{/each}</span>
               {#if mostrarPt && falasPt.length}<span class="pt">{parDe(f, falasPt)?.texto ?? ""}</span>{/if}
             {/if}
           </div>
@@ -174,22 +181,23 @@
 </Exercicio>
 
 <style>
-  .arquivo { position: relative; width: 100%; }
-  .arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-  .video { width: 100%; max-height: 52vh; background: #000; border-radius: var(--r-controle); }
+  label.v-linha > span { flex: 1; min-width: 0; font-weight: 620; overflow-wrap: anywhere; }
+  .video { width: 100%; max-height: 52vh; background: #000; border-radius: 13px; }
   audio { width: 100%; }
-  .opcoes { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e4); }
-  .troca { display: inline-flex; gap: 6px; align-items: center; color: var(--grafite); }
-  select { font: inherit; padding: 4px 8px; border-radius: var(--r-mini); border: 1px solid var(--linha-forte); background: var(--superficie); color: var(--tinta); }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .falas { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 60vh; overflow-y: auto; }
-  .falas li { display: grid; grid-template-columns: auto 1fr; gap: var(--e3); padding: 6px 8px; border-radius: var(--r-controle); align-items: baseline; }
-  .falas li.agora { background: var(--marca-suave); }
-  .tempo { font: inherit; font-size: var(--t-1); font-variant-numeric: tabular-nums; color: var(--grafite); background: none; border: 0; cursor: pointer; padding: 2px 4px; }
-  .txt { display: grid; gap: 2px; font-size: var(--t1); }
-  .w { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  .w:hover { text-decoration: underline; }
-  .pt { color: var(--grafite); font-size: var(--t-1); }
-  .oculta { display: flex; gap: var(--e2); }
-  .botao.pequeno { padding: 4px 10px; font-size: var(--t-1); }
+  .atual { display: grid; gap: 14px; }
+  .atual .v-elo { justify-self: start; }
+  .falas { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; }
+  .falas li { display: grid; grid-template-columns: 52px 1fr; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--linha); align-items: start; }
+  .falas li.agora { font-weight: 680; }
+  .tempo { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  .tempo:disabled { cursor: default; }
+  .txt { display: grid; gap: 2px; padding: 9px 0; font-size: 18px; line-height: 1.45; }
+  .w { cursor: pointer; }
+  .w:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .pt { color: var(--grafite); font-size: 15px; font-weight: 500; }
+  .oculta { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0; }
+  .palavra { font-size: 26px; }
+  small { font-size: 15px; font-weight: 500; color: var(--grafite); }
+  .sentido { margin: 0; font-size: 17px; font-weight: 600; }
+  @media (min-width: 68.75em) { .v-secao:first-child { padding-top: 0; border: 0; } }
 </style>

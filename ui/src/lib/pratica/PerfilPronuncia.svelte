@@ -74,34 +74,27 @@
 
 <Exercicio titulo="Perfil de pronúncia" {onvoltar}
   dica="Os oito pontos em que o português mais puxa a pronúncia do inglês. O acerto vem dos exercícios de ouvir dos últimos {DIAS} dias; com menos de {MINIMO} respostas, o ponto fica como não medido. Primeiro perceber (ouvir a diferença), depois produzir (dizer e comparar com o modelo).">
-  {#if primeiro && (primeiro.e.pct ?? 100) < 90}
-    <p class="comece">Comece por <strong>{primeiro.p.titulo}</strong>: é o seu ponto mais fraco agora.</p>
-  {/if}
-  <ul class="padroes">
+  <div>
+    <h2 class="v-pergunta">{primeiro && (primeiro.e.pct ?? 100) < 90 ? `Comece por ${primeiro.p.titulo}` : "Oito sons que o português puxa"}</h2>
+    <p class="v-explica">{primeiro && (primeiro.e.pct ?? 100) < 90 ? "É o seu ponto mais fraco agora." : "O acerto sai dos exercícios de ouvir."}</p>
+  </div>
+  <div class="v-secoes">
     {#each PADROES as p (p.id)}
       {@const e = estado(p.id)}
-      <li class="bloco">
-        <div class="cabeca"><h2>{p.titulo}</h2><span class="estado {e.classe}">{e.rotulo}</span></div>
-        <p class="porque">{p.porque}</p>
-        <div class="acoes">
-          <button class="botao" class:principal={e.classe !== "firme"} onclick={() => onabrir(p.perceber.ex, p.perceber.arg)}>1. Perceber: {p.perceber.rotulo}</button>
-          <button class="botao" onclick={() => onabrir(p.produzir.ex, p.produzir.arg)}>2. Produzir: {p.produzir.rotulo}</button>
+      <details open={primeiro?.p.id === p.id}>
+        <summary><span>{p.titulo}<em>{e.rotulo[0].toUpperCase() + e.rotulo.slice(1)}</em></span></summary>
+        <div class="dentro">
+          <p class="v-traducao">{p.porque}</p>
+          <button class="v-contorno" onclick={() => onabrir(p.perceber.ex, p.perceber.arg)}>{p.perceber.rotulo}</button>
+          <button class="v-quieto" onclick={() => onabrir(p.produzir.ex, p.produzir.arg)}>{p.produzir.rotulo}</button>
         </div>
-      </li>
+      </details>
     {/each}
-  </ul>
+  </div>
 </Exercicio>
 
 <style>
-  .comece { margin: 0 0 var(--e3); }
-  .padroes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--e3); }
-  .padroes li { display: grid; gap: var(--e2); align-content: start; }
-  .cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--e2); }
-  h2 { font-size: var(--t1); margin: 0; }
-  .estado { font-size: var(--t-1); font-weight: 600; color: var(--grafite); }
-  .estado.fraco { color: var(--erro-texto); }
-  .estado.quase { color: var(--quase-texto, var(--tinta)); }
-  .estado.firme { color: var(--certo-texto); }
-  .porque { margin: 0; color: var(--grafite); font-size: var(--t-1); }
-  .acoes { display: flex; flex-wrap: wrap; gap: var(--e2); }
+  .v-secoes { border-top: 1px solid var(--linha); }
+  .dentro { display: grid; gap: 6px; padding-bottom: 16px; }
+  .dentro .v-traducao { margin-bottom: 8px; }
 </style>

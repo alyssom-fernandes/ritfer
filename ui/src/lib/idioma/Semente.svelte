@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import Dica from "../Dica.svelte";
   import { onMount } from "svelte";
   import { marcar, type Conhecimento } from "./conhecidas";
@@ -59,47 +60,32 @@
   }
 </script>
 
-<div class="semente">
-  <button class="voltar-pagina" onclick={() => onfim(null)}>‹ Voltar</button>
-  <h1 tabindex="-1" class="com-dica">Teste de vocabulário <Dica rotulo="Por que há palavras que não existem" texto="Algumas palavras da lista não existem: elas servem para calibrar o resultado. Seja honesto; leva um minuto." /></h1>
+<div class="v-pagina semente">
+  <button class="v-voltar" onclick={() => onfim(null)}><Icone nome="voltar" tamanho={20} />Ler</button>
   {#if resultado === null}
-    <p class="sub">Toque nas palavras que você <strong>sabe o que significam</strong>.</p>
-    <div class="palavras" lang="en">
+    <h1 tabindex="-1" class="com-dica">Quais você conhece? <Dica rotulo="Por que há palavras que não existem" texto="Algumas palavras da lista não existem: elas servem para calibrar o resultado. Seja honesto; leva um minuto." /></h1>
+    <p class="v-intro">Toque só nas palavras que você sabe o que significam.</p>
+    <div class="v-fichas" lang="en">
       {#each itens as it (it.w)}
-        <button class:sei={sei.has(it.w)} aria-pressed={sei.has(it.w)} onclick={() => alternar(it.w)}>{it.w}</button>
+        <button aria-pressed={sei.has(it.w)} onclick={() => alternar(it.w)}>{it.w}</button>
       {/each}
     </div>
-    <button class="primario" onclick={calcular} disabled={!itens.length}>Ver o resultado</button>
+    <div class="pe"><button class="v-grande" onclick={calcular} disabled={!itens.length}>{sei.size ? `Pronto, conheço ${sei.size}` : "Não conheço nenhuma"}</button></div>
   {:else}
-    <p class="resultado">
-      {#if resultado}
-        Você deve conhecer boa parte das <strong>{resultado.toLocaleString("pt-BR")}</strong> palavras mais frequentes do inglês.
-      {:else}
-        Você está começando: o app vai considerar só o que estiver nos seus cartões.
-      {/if}
-    </p>
-    <p class="nota">É uma estimativa. Essas palavras contam como "supostas conhecidas" para ordenar frases e medir textos; nunca como aprendidas. Você pode refazer o teste quando quiser, e o "já sei" ajusta palavra por palavra.</p>
-    <div class="linha">
-      <button class="primario" onclick={guardar}>Usar este resultado</button>
-      <button onclick={() => { resultado = null; sei = new Set(); }}>Refazer</button>
+    <h1 tabindex="-1" class:n={!!resultado}>{resultado ? resultado.toLocaleString("pt-BR") : "Você está começando"}</h1>
+    <p class="diz">{resultado ? "Você deve conhecer boa parte das palavras mais comuns do inglês até aqui." : "O app vai contar só o que estiver nos seus cartões."}</p>
+    <p class="v-apoio">É uma estimativa, usada para ordenar frases e textos. Nada conta como aprendido por causa dela, e o “Já sei” ajusta palavra por palavra.</p>
+    <div class="acoes">
+      <button class="v-grande" onclick={guardar}>Usar este resultado</button>
+      <button class="v-quieto" onclick={() => { resultado = null; sei = new Set(); }}>Refazer o teste</button>
     </div>
   {/if}
 </div>
 
 <style>
-  .semente { max-width: 720px; }
-  h1 { font-size: var(--t5); margin: var(--e3) 0 var(--e2); }
-  .sub, .nota { color: var(--grafite); }
-  .nota { font-size: var(--t-1); }
-  .linha button, .palavras button {
-    font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta);
-    padding: 8px 14px; border-radius: var(--r-controle); cursor: pointer;
-  }
-  .palavras { display: flex; flex-wrap: wrap; gap: var(--e2); margin: var(--e4) 0; }
-  .palavras button { border-radius: 999px; font-size: 1.05rem; }
-  .palavras button.sei { background: var(--marca); color: var(--marca-tinta); border-color: var(--marca); }
-  .primario { background: var(--marca) !important; color: var(--marca-tinta) !important; border: 1px solid var(--marca) !important; font: inherit; font-weight: 600; padding: 10px 16px; border-radius: var(--r-controle); cursor: pointer; }
-  .primario:disabled { opacity: 0.5; }
-  .resultado { font-size: var(--t2); }
-  .linha { display: flex; gap: var(--e2); flex-wrap: wrap; }
+  .v-fichas button { min-height: 48px; font-size: 17px; }
+  .pe { position: sticky; bottom: 0; margin: 0 -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
+  .semente .n { margin-bottom: 8px; font-size: clamp(64px, 20vw, 96px); line-height: 0.95; letter-spacing: -0.04em; }
+  .diz { margin: 0 0 14px; font-size: 20px; line-height: 1.35; font-weight: 640; text-wrap: balance; }
+  .acoes { display: grid; gap: 4px; margin-top: 30px; }
 </style>

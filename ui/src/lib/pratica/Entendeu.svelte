@@ -73,55 +73,45 @@
 </script>
 
 {#if estado !== "nada"}
-  <div class="entendeu" aria-live="polite">
+  <div class="v-ia" aria-live="polite">
     {#if estado === "aviso"}
       <p class="titulo">Ver o que a máquina entendeu?</p>
-      <p class="nota">A gravação sai deste aparelho e vai para a Groq, que devolve o texto. Vai só o áudio, com a sua chave. Dá para desligar em Ajustes, Privacidade.</p>
-      <div class="acoes">
+      <p class="v-credito">A gravação sai deste aparelho e vai para a Groq, que devolve o texto. Vai só o áudio, com a sua chave. Dá para desligar em Ajustes, Privacidade.</p>
+      <div class="v-par">
         <button class="botao" onclick={aceitar}>Enviar</button>
         <button class="botao" onclick={() => (estado = "nada")}>Agora não</button>
       </div>
     {:else if estado === "enviando"}
-      <p class="nota" aria-busy="true">Ouvindo a gravação…</p>
+      <p class="v-credito" aria-busy="true">Ouvindo a gravação…</p>
     {:else if estado === "erro"}
-      <p class="nota" role="alert">{erro}</p>
+      <p class="v-credito" role="alert">{erro}</p>
       {#if audio}<button class="botao pequeno" onclick={() => audio && enviar(audio)}>Tentar de novo</button>{/if}
     {:else}
-      <dl class="linhas">
-        {#if esperado}
-          <dt>A frase</dt>
-          <dd lang="en">
-            {#if pedacos}
-              <!-- o que a máquina ouviu a mais aparece na linha de baixo, no texto dela -->
-              {#each pedacos as p, k (k)}
-                {#if p.perdida}<span class="perdida" title={p.ouviu ? `A máquina ouviu “${p.ouviu}”` : "A máquina não ouviu esta palavra"}>{p.t}</span>{:else}{p.t}{/if}{" "}
-              {/each}
-            {:else}{esperado}{/if}
-          </dd>
-        {/if}
-        <dt>A máquina entendeu</dt>
-        <dd class="ouvido" lang="en">{texto}</dd>
-      </dl>
-      {#if pedacos?.some((p) => p.perdida)}
-        <p class="legenda"><span class="l-perdida">sublinhado</span>: a máquina não reconheceu. Não é nota: ouça a sua gravação nesse ponto.</p>
+      {#if esperado}
+        <p class="v-rot">A frase</p>
+        <p class="dita" lang="en">
+          {#if pedacos}
+            <!-- o que a máquina ouviu a mais aparece na linha de baixo, no texto dela -->
+            {#each pedacos as p, k (k)}
+              {#if p.perdida}<span class="perdida" title={p.ouviu ? `A máquina ouviu “${p.ouviu}”` : "A máquina não ouviu esta palavra"}>{p.t}</span>{:else}{p.t}{/if}{" "}
+            {/each}
+          {:else}{esperado}{/if}
+        </p>
       {/if}
-      {#if onusar}<button class="botao pequeno" onclick={() => onusar(texto)}>Usar este texto em "Escrever o que eu disse"</button>{/if}
+      <p class="v-rot">A máquina entendeu</p>
+      <p class="dita" lang="en">{texto}</p>
+      {#if pedacos?.some((p) => p.perdida)}
+        <p class="v-credito"><span class="perdida">Onda</span>: a máquina não reconheceu. Não é nota: ouça a sua gravação nesse ponto.</p>
+      {/if}
+      {#if onusar}<button class="botao pequeno" onclick={() => onusar(texto)}>Usar em “Escrever o que eu disse”</button>{/if}
     {/if}
   </div>
 {/if}
 
 <style>
-  .entendeu { display: grid; gap: var(--e2); border-left: 3px solid var(--marca); padding: var(--e2) var(--e3); background: var(--papel); border-radius: 0 var(--r-controle) var(--r-controle) 0; }
-  .titulo { margin: 0; font-weight: 650; }
-  .nota { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .acoes { display: flex; flex-wrap: wrap; gap: var(--e2); }
-  .linhas { display: grid; grid-template-columns: max-content 1fr; gap: var(--e1) var(--e3); margin: 0; align-items: baseline; }
-  .linhas dt { color: var(--grafite); font-size: var(--t-1); }
-  .linhas dd { margin: 0; font-size: var(--t1); line-height: 1.6; }
-  .ouvido { color: var(--tinta); }
-  .perdida { color: var(--nota-1-texto); font-weight: 700; text-decoration: underline wavy; }
-  .legenda { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .l-perdida { text-decoration: underline wavy var(--erro-texto); }
-  .botao.pequeno { padding: 6px 10px; font-size: var(--t-1); justify-self: start; }
-  @media (max-width: 32.5em) { .linhas { grid-template-columns: 1fr; } .linhas dd { margin-bottom: var(--e1); } }
+  .titulo { font-weight: 680; }
+  .v-ia .v-credito { font-size: 14.5px; }
+  .v-ia .dita { font-size: 19px; line-height: 1.5; font-weight: 600; }
+  .perdida { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .v-ia > .botao { justify-self: start; }
 </style>

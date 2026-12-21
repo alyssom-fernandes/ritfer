@@ -7,16 +7,17 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
+  import { imersao } from "./imersao.svelte";
   import Icone from "./Icone.svelte";
   import PalcoCartao from "./PalcoCartao.svelte";
   import { nucleo, type Cartao } from "./nucleo";
 
-  let { baralho = "", dids = [], busca = "", titulo = "", voltar = "Baralhos", embutido = false, onsair }: {
+  let { baralho = "", dids = [], busca = "", titulo = "", voltar = "Baralhos", onsair }: {
     baralho?: string;
     /** os ids do baralho e dos que estão dentro dele: um subbaralho ("Frases::Casa") não se acha
      *  pelo nome curto, e o nome pode ter * ou _, que a busca do Anki lê como curinga */
     dids?: number[];
-    busca?: string; titulo?: string; voltar?: string; embutido?: boolean; onsair: () => void;
+    busca?: string; titulo?: string; voltar?: string; onsair: () => void;
   } = $props();
   let cartoes = $state<Cartao[]>([]);
   let i = $state(0);
@@ -24,6 +25,7 @@
   let carregando = $state(true);
   let erro = $state("");
 
+  onMount(() => imersao.entrar());
   onMount(async () => {
     try {
       const consulta = busca
@@ -51,7 +53,7 @@
 
 <svelte:window onkeydown={tecla} />
 
-<div class={embutido ? "consultar" : "v-pagina consultar"}>
+<div class="v-pagina consultar">
   <button class="v-voltar" onclick={onsair}><Icone nome="voltar" tamanho={20} />{voltar}</button>
   <h1 tabindex="-1" class="v-titulo">{titulo || baralho}</h1>
   <p class="v-intro">Só olhar: não conta como revisão.</p>

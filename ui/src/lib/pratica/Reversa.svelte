@@ -7,9 +7,11 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Mesa from "./Mesa.svelte";
+  import Correcao from "./Correcao.svelte";
+  import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import Retorno from "./Retorno.svelte";
   import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
   import { comparar, type Resultado } from "./comparar";
   import { registrar } from "./armazem";
@@ -47,49 +49,41 @@
 
 <Exercicio titulo="Do português de volta" {onvoltar} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
   dica="A frase está em português; escreva em inglês e compare com a original. Várias respostas podem servir: a comparação mostra o que foi igual e o que foi diferente, e você decide. Escrever antes de ver é o que fixa.">
-  <div class="niveis" role="group" aria-label="Nível">
-    {#each NIVEIS as r, n (n)}<button class="filtro" aria-pressed={nivel === n + 1} onclick={() => comecar(n + 1)}>{r}</button>{/each}
-  </div>
   {#if atual}
-    <section class="bloco cartao-ex">
-      <p class="pt-grande">{atual.pt}</p>
-      <label class="so-leitor" for="reversa-campo">Em inglês</label>
-      <textarea id="reversa-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" rows="2" spellcheck="false" readonly={!!resultado}
-        placeholder="Escreva em inglês e aperte Enter" onkeydown={tecla}></textarea>
-      {#if !resultado}
-        <button class="botao" onclick={conferir} disabled={!escrito.trim()}>Comparar <kbd>Enter</kbd></button>
-      {:else}
-        <Retorno estado={resultado.certo ? "certo" : "info"} titulo={resultado.certo ? "Igual à original" : `${resultado.acertos} de ${resultado.total} palavras iguais à original`}
-          acao={proximo} rotuloAcao="Próxima" anuncio={`A original: ${atual.en}`}>
-          <dl class="linhas">
-            <dt>A original</dt><dd class="original" lang="en">{atual.en}</dd>
-            <dt>A sua</dt><dd class="sua" lang="en">{escrito}</dd>
-          </dl>
-          {#if !resultado.certo}<p class="nota">Se a sua diz a mesma coisa com outras palavras, ela também serve. Compare a ordem das palavras e as palavrinhas (artigos, preposições).</p>{/if}
-          {#snippet extra()}<button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir a original</button>{/snippet}
-        </Retorno>
-        <p class="credito">Tatoeba #{atual.enId} ({atual.enAutor}) e #{atual.ptId} ({atual.ptAutor}), CC BY 2.0 FR</p>
-      {/if}
-    </section>
+    <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "info", titulo: resultado.certo ? "Igual à original" : `${resultado.acertos} de ${resultado.total} palavras iguais`, anuncio: `A original: ${atual.en}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Terminar" : "Próxima frase" } : null}>
+      {#snippet topo()}
+        {#if i === 0 && !resultado}
+          <div class="v-niveis" role="radiogroup" aria-label="Dificuldade">
+            {#each NIVEIS as r, n (n)}<button role="radio" aria-checked={nivel === n + 1} onclick={() => comecar(n + 1)}>{r}</button>{/each}
+          </div>
+        {/if}
+      {/snippet}
+      {#snippet frente()}<p class="v-frase">{atual.pt}</p>{/snippet}
+      {#snippet verso()}
+        <Correcao ops={resultado!.ops} />
+        {#if !resultado!.certo}<p class="v-traducao">Se a sua diz a mesma coisa com outras palavras, ela também serve.</p>{/if}
+      {/snippet}
+      {#snippet pe()}
+        <label class="v-campo"><span>Em inglês, antes de ver a original</span>
+          <textarea class="curto" bind:this={campo} bind:value={escrito} lang="en" rows="2" autocapitalize="off" spellcheck="false" enterkeyhint="done" onkeydown={tecla}></textarea></label>
+        <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Comparar <kbd>Enter</kbd></button>
+      {/snippet}
+      {#snippet extra()}<button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir a original</button>{/snippet}
+      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}) e #{atual.ptId} ({atual.ptAutor}), CC BY 2.0 FR</p>{/if}{/snippet}
+    </Mesa>
   {:else if fila.length}
-    <section class="bloco"><p>Rodada feita.</p><button class="botao principal" onclick={() => comecar(nivel)}>Outra rodada</button></section>
+    <Fim numero={String(fila.length)} titulo="frases escritas" certas={fila.length} total={fila.length}>
+      <p>Aqui não há placar: várias respostas podem servir.</p>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={() => comecar(nivel)}>Outra rodada</button>
+        {#if nivel < 4}<button class="v-quieto" onclick={() => comecar(nivel + 1)}>Tentar as mais difíceis</button>{/if}
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
+      {/snippet}
+    </Fim>
   {/if}
 </Exercicio>
 
 <style>
-  .niveis { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .filtro { font: inherit; font-size: var(--t-1); font-weight: 600; border: 1px solid var(--linha-forte); background: none; color: var(--grafite); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
-  .filtro[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
-  .cartao-ex { gap: var(--e3); }
-  .pt-grande { font-size: var(--t2); font-weight: 600; margin: 0; line-height: 1.35; }
-  .campo { font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); resize: vertical; }
-  .linhas { display: grid; grid-template-columns: max-content 1fr; gap: var(--e1) var(--e3); margin: 0; }
-  .linhas dt { color: var(--grafite); font-size: var(--t-1); }
-  .linhas dd { margin: 0; }
-  .original { font-size: var(--t1); font-weight: 650; }
-  .sua { color: var(--grafite); }
-  .nota, .credito { color: var(--grafite); margin: 0; }
-  .credito { font-size: var(--t-1); }
-  .botao { justify-self: start; }
-  @media (max-width: 32.5em) { .linhas { grid-template-columns: 1fr; } }
+  .v-niveis { margin: -4px 0 0 2px; }
+  .v-campo .curto { min-height: 80px; }
 </style>

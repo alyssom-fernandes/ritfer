@@ -4,6 +4,7 @@
 // (também dentro do cartão, que é um quadro separado) e erro de script.
 // Uso: node tools/verificar-visual.mjs [URL] [parte do nome da tela | exercicios]
 //   "exercicios" abre cada exercício do Praticar; RITFER_FOTOS=PASTA guarda uma captura de cada um.
+//   Em partes, para não pesar: RITFER_LARGURAS=390,1280 e RITFER_PARTE=0-8 (posição do exercício).
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
@@ -20,12 +21,15 @@ const exe = join(base, readdirSync(base).find((x) => x.startsWith("chromium_head
 /** roda na página: devolve a lista de problemas do que está à vista */
 function examina(toque) {
   const o = [];
+  // o balão fechado da dica fica no lugar, invisível, e contaria como texto que vaza do título
+  const baloes = [...document.querySelectorAll(".balao:not(.aberta)")];
+  for (const e of baloes) e.style.display = "none";
   const vis = (e) => { const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0 && getComputedStyle(e).visibility !== "hidden" && (!e.checkVisibility || e.checkVisibility()); };
   const modal = [...document.querySelectorAll("dialog:modal")].at(-1);
   const M = modal ?? document.querySelector(".app") ?? document.body;
   const nome = (e) => (e.getAttribute("aria-label") || e.textContent || e.id || "").trim().replace(/\s+/g, " ").slice(0, 28);
   if (toque) for (const e of M.querySelectorAll("button, input:not([type=checkbox], [type=radio], [type=range]), select, textarea, summary")) {
-    if (!vis(e) || e.closest(".so-leitor")) continue;
+    if (!vis(e) || e.closest(".so-leitor") || (e.matches(".palavra, .frase, .tok") && /^inline/.test(getComputedStyle(e).display))) continue; // palavra dentro do texto corrido
     const q = e.getBoundingClientRect();
     // o alvo pode crescer com um ::after transparente
     const a = getComputedStyle(e, "::after"), extra = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0;
@@ -35,7 +39,7 @@ function examina(toque) {
   for (const e of M.querySelectorAll("*")) {
     if (!vis(e)) continue;
     const q = e.getBoundingClientRect();
-    if (e.matches("button, h1, h2, h3") && e.scrollWidth > e.clientWidth + 2 && !e.matches(".interroga, .com-dica") && getComputedStyle(e).overflowX !== "hidden") o.push(`vaza "${nome(e)}"`);
+    if (e.matches("button, h1, h2, h3") && e.scrollWidth > e.clientWidth + 2 && !e.matches(".interroga, .com-dica, :has(> .dica)") && getComputedStyle(e).overflowX !== "hidden") o.push(`vaza "${nome(e)}"`);
     let rola = false;
     for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) { rola = true; break; }
     if (!rola && (q.right > innerWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
@@ -77,6 +81,7 @@ function examina(toque) {
   };
   textos(M);
   for (const f of M.querySelectorAll(".palco iframe")) if (vis(f) && !f.closest("[inert]") && f.contentDocument?.body) textos(f.contentDocument.body);
+  for (const e of baloes) e.style.display = "";
   return [...new Set(o)];
 }
 
@@ -106,28 +111,52 @@ const TELAS = [
   ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".v-elo:has-text('Pronto')"); await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve textarea"); }],
   ["busca sem resultado", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.fill(".v-busca", "xyzabc"); await p.waitForSelector(".vazio"); }],
   ["consultar", async (p) => { await p.click(".volta"); await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
-  ["ler", async (p) => { await p.click(".v-voltar"); await aba("Ler")(p); }],
+  ["ler", async (p) => { await p.locator(".v-voltar:visible").first().click({ timeout: 600 }).catch(() => {}); await aba("Ler")(p); }],
   ["leitor", async (p) => { await p.locator(".texto").first().click(); await p.waitForSelector(".corpo .palavra"); await p.waitForTimeout(600); }],
   ["palavra tocada", async (p) => { await p.locator(".corpo .palavra").nth(4).click(); await p.waitForSelector(".palavra-painel"); await p.click(".mais-palavra"); }],
   ["ajustar a letra", async (p) => { await p.click(".palavra-painel .fechar"); await p.click(".aa"); }],
-  ["colar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".mesa-leitura .cab button"); await p.waitForTimeout(200); }],
+  ["colar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".mesa-leitura .cab button"); await p.click(".v-linhas button:has-text('Colar e ler')"); await p.waitForSelector(".ler textarea"); }],
+  ["fábrica, palavras do dia", async (p) => { await aba("Ler")(p); await p.click(".v-linhas button:has-text('Palavras do dia')"); await p.waitForSelector(".mesa .palavra"); }],
+  ["fábrica, frases", async (p) => { await p.click(".mesa .pe button:has-text('Outra frase')"); await p.waitForSelector(".fabrica .frases button"); }],
+  ["fábrica, cartão", async (p) => { await p.locator(".fabrica .frases button").first().click(); await p.waitForSelector(".fabrica .v-escreve"); }],
+  ["fábrica, definição", async (p) => { await p.click(".fabrica .formato button >> nth=1"); await p.click(".fabrica summary"); }],
+  ["treinar verbos", async (p) => { await p.click(".v-voltar"); await p.click(".v-voltar"); await p.click(".v-ex .volta"); await p.click(".v-linhas button:has-text('Treinar verbos')"); await p.fill(".producao form input", "go"); await p.click(".producao form button"); await p.waitForSelector(".producao .frases li"); }],
+  ["treinar verbos, minha frase", async (p) => { await p.click(".producao .origem button >> nth=1"); await p.fill(".producao .v-campo input >> nth=0", "I have built two systems."); await p.locator(".producao .v-palavra").nth(1).click(); }],
+  ["ordenar os novos", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Ordenar os cart')"); await p.waitForSelector(".ordenar .previa li"); }],
+  ["teste de vocabulário", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Teste de voc')"); await p.waitForSelector(".semente .v-fichas button"); await p.locator(".semente .v-fichas button").nth(2).click(); }],
+  ["teste de vocabulário, resultado", async (p) => { await p.click(".semente .v-grande"); }],
   ["praticar", aba("Praticar")],
   ["trilha", aba("Trilha")],
   ["ajustes", area("dados")],
+  ["ajustes, aparência", async (p) => { await p.click(".menu button:has-text('Aparência')"); }],
+  ["ajustes, estudo", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Estudo')"); }],
+  ["ajustes, voz", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Voz e áudio')"); }],
+  ["ajustes, metas", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Objetivo')"); }],
+  ["ajustes, conta", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Conta')"); }],
+  ["ajustes, dados", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Dados')"); }],
+  ["ajustes, privacidade", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Privacidade')"); }],
+  ["ajustes, ia", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Inteligência')"); }],
   ["ajuda", area("ajuda")],
+  ["ouvir as revisões", async (p) => { await p.click("[data-tela=inicio]:visible"); await p.locator("button:has-text('Ouvir')").first().click(); await p.waitForSelector(".escuta"); await p.waitForTimeout(500); }],
+  ["cartão com imagem", async (p) => { await p.locator(".escuta .v-voltar").first().click(); await p.click("[data-tela=baralhos]:visible"); await p.locator("button:has-text('partes da imagem')").first().click(); await p.waitForSelector(".oclusao"); }],
 ];
 
+// cada grupo começa pelo Hoje, numa página nova: dá para rodar um só (RITFER_GRUPO=1-2)
+const INICIOS = ["hoje", "progresso", "baralhos", "ler", "fábrica, palavras do dia", "praticar", "ajuda"].map((n) => TELAS.findIndex((t) => t[0] === n));
+const GRUPOS = INICIOS.map((i, k) => TELAS.slice(i, INICIOS[k + 1] ?? TELAS.length));
+const [G0, G1] = (process.env.RITFER_GRUPO ?? `0-${GRUPOS.length - 1}`).split("-").map(Number);
 const b = await chromium.launch({ executablePath: exe });
 let ruins = 0, vistas = 0;
 const erros = new Set();
-async function largura([w, h]) {
+async function largura(tam) { for (const g of GRUPOS.slice(G0, (G1 ?? G0) + 1)) await grupo(tam, g); }
+async function grupo([w, h], telas) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: w < 720, isMobile: w < 720, colorScheme: "dark" });
-  p.setDefaultTimeout(15000);
+  p.setDefaultTimeout(8000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
   await p.goto(`${URL0}/#sem-guia`);
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
-  for (const [nome, ir] of TELAS) {
+  for (const [nome, ir] of telas) {
     onde = `${w} ${nome}`;
     try {
       if ((await ir(p)) === false) continue;
@@ -137,6 +166,7 @@ async function largura([w, h]) {
         await p.waitForTimeout(nome === "frente" || nome === "verso" ? 450 : 120);
         await p.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))]));
         vistas++;
+        if (process.env.RITFER_FOTOS && (!SO || nome.includes(SO))) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `${w}-${tema}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) });
         if (SO && !nome.includes(SO)) continue;
         const r = await p.evaluate(examina, w < 720);
         if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }
@@ -169,31 +199,33 @@ async function exercicios([w, h]) {
     await p.emulateMedia({ colorScheme: "dark" });
     if (process.env.RITFER_FOTOS) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `${w}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) });
   };
-  for (let i = 0; i < nomes.length; i++) {
+  const [de, ate] = (process.env.RITFER_PARTE ?? `0-${nomes.length - 1}`).split("-").map(Number);
+  for (let i = de; i <= Math.min(ate, nomes.length - 1); i++) {
     onde = `${w} ${nomes[i]}`;
     try {
       await abrirGrupos();
       await p.locator(".praticar .ex").nth(i).click();
       await p.waitForSelector(".v-ex");
-      await p.waitForTimeout(700);
+      await p.waitForTimeout(400);
       await ver(nomes[i]);
       const dentro = p.locator(".v-ex .corpo-ex").locator("button:visible:enabled").first();
-      if (await dentro.count()) { await dentro.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(700); if (await p.locator(".v-ex").count()) await ver(`${nomes[i]}, passo 2`); }
+      if (await dentro.count()) { await dentro.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(500); if (await p.locator(".v-ex").count()) await ver(`${nomes[i]}, passo 2`); }
     } catch (e) { ruins++; console.log(w, nomes[i], "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160)); }
     // volta para a lista (um exercício pode ter mais de um nível de "voltar")
-    for (let k = 0; k < 4 && !(await p.locator(".praticar").count()); k++) { if (await p.locator("dialog[open]").count()) await p.keyboard.press("Escape"); await p.locator(".v-ex .volta").first().click().catch(() => {}); await p.waitForTimeout(250); }
+    for (let k = 0; k < 4 && !(await p.locator(".praticar").count()); k++) { if (await p.locator("dialog[open]").count()) await p.keyboard.press("Escape"); await p.locator(".v-ex .volta, .v-voltar").first().click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(250); }
   }
   await p.close();
 }
+const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
 if (SO === "exercicios") {
-  await Promise.all([exercicios([390, 844]), exercicios([1280, 800])]);
+  await Promise.all([[390, 844], [1280, 800]].filter(quer).map(exercicios));
   console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
   await b.close();
   process.exit(ruins || erros.size ? 1 : 0);
 }
 // duas larguras por vez: com quatro, a máquina de 5,9 GB troca memória com o disco
-await Promise.all([largura([390, 844]), largura([1280, 800])]);
-await Promise.all([largura([320, 568]), largura([800, 1000])]);
+await Promise.all([[390, 844], [1280, 800]].filter(quer).map(largura));
+await Promise.all([[320, 568], [800, 1000]].filter(quer).map(largura));
 console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
 await b.close();
 process.exit(ruins || erros.size ? 1 : 0);

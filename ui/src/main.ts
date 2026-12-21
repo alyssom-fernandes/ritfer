@@ -1,6 +1,7 @@
 import "@fontsource-variable/mona-sans/wdth.css";
 import "./tokens.css";
 import "./controles.css";
+import "./ajustes.css";
 import "./lib/tema.svelte";
 import { mount } from "svelte";
 import App from "./App.svelte";

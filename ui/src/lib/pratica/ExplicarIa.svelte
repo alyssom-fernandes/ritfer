@@ -33,19 +33,16 @@
 
 {#if disponivel}
   {#if texto}
-    <div class="ia" role="status">
-      <p class="rotulo">Sugestão da IA (pode errar)</p>
+    <div class="v-ia" role="status">
+      <p class="v-rot">Sugestão da IA, que pode errar</p>
       <p>{texto}</p>
     </div>
   {:else}
     <button class="botao" onclick={explicar} disabled={pensando} aria-busy={pensando}>{pensando ? "Perguntando…" : certa ? "Explicar com IA" : "Explicar a frase com IA"}</button>
-    {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
+    {#if erro}<p class="v-credito" role="alert">{erro}</p>{/if}
   {/if}
 {/if}
 
 <style>
-  .ia { border-left: 3px solid var(--marca); padding: var(--e2) var(--e3); background: var(--papel); border-radius: 0 var(--r-controle) var(--r-controle) 0; }
-  .ia p { margin: 0; }
-  .ia .rotulo { color: var(--grafite); font-size: var(--t-1); font-weight: 600; margin-bottom: 4px; }
-  .erro { color: var(--tinta); margin: 0; }
+  .botao { justify-self: start; min-height: 48px; }
 </style>

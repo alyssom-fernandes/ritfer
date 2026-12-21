@@ -6,14 +6,17 @@
 
 import { untrack } from "svelte";
 
+// a conta fica fora do Svelte: na limpeza de um $effect, uma leitura de $state devolve o valor de
+// antes da mudança, e a soma se perdia quando uma tela abria no mesmo instante em que outra fechava
+let conta = 0;
 let abertos = $state(0);
 export const imersao = {
   get ativa() { return abertos > 0; },
   /** marca um exercício aberto; devolve a função que o fecha (para o retorno de um $effect) */
   entrar(): () => void {
     // sem rastrear: quem chama de um $effect não passa a depender da própria contagem
-    untrack(() => abertos++);
+    untrack(() => (abertos = ++conta));
     let saiu = false;
-    return () => { if (!saiu) { saiu = true; untrack(() => abertos--); } };
+    return () => { if (!saiu) { saiu = true; untrack(() => (abertos = --conta)); } };
   },
 };

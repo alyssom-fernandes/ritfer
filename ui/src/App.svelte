@@ -574,7 +574,7 @@
     .coluna button:not(.marca):hover { background: var(--superficie); }
     .coluna button.ativo:not(.marca) { background: var(--superficie-2); color: var(--tinta); font-weight: 700; }
     .coluna .marca { padding: 0 12px; margin-bottom: 14px; }
-    .coluna button.novo:not(.marca) { margin-bottom: 14px; border: 1.5px solid var(--campo); color: var(--tinta); font-weight: 660; }
+    .coluna button.novo:not(.marca) { margin-bottom: 14px; background: var(--superficie-2); color: var(--tinta); font-weight: 660; }
     .coluna .empurra { margin-top: auto; }
     @media (max-height: 37.5em) { .coluna { padding-block: 14px 10px; gap: 0; } .coluna button:not(.marca) { min-height: 44px; } .coluna .marca, .coluna button.novo:not(.marca) { margin-bottom: 8px; } }
   }

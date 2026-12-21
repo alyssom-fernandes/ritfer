@@ -47,64 +47,62 @@
     onfim={async (k2) => { k = k2; await removerCandidatos(fabrica!); fabrica = null; escolhidas = new Set(); await carregar(); }}
     onvoltar={() => (fabrica = null)} />
 {:else}
+  {@const paraCartao = [...escolhidas].filter((l) => !l.startsWith("pt:"))}
+  {@const arquivadas = lista.filter((c) => c.arquivado).length}
   <Exercicio titulo="Palavras guardadas" {onvoltar}
-    dica="As palavras que você guardou com o botão Guardar no leitor, nas legendas e nas lições. A frase de origem vai junto, para o cartão nascer com contexto. A caixa guarda até {LIMITE_CANDIDATOS}; acima disso as mais antigas vão para o arquivo.">
-    {#snippet lado()}
-      <section class="bloco">
-        <h2>{escolhidas.size} {escolhidas.size === 1 ? "escolhida" : "escolhidas"}</h2>
-        <button class="botao principal" disabled={!escolhidas.size || !k} onclick={() => (fabrica = [...escolhidas].filter((l) => !l.startsWith("pt:")))}>Criar {escolhidas.size === 1 ? "o cartão" : "os cartões"}</button>
-        <button class="botao" disabled={!escolhidas.size} onclick={jaSei}>Já sei</button>
-        <button class="botao" disabled={!escolhidas.size} onclick={() => arquivar(!verArquivo)}>{verArquivo ? "Tirar do arquivo" : "Arquivar"}</button>
-        <button class="botao" disabled={!escolhidas.size} onclick={apagar}>Apagar da caixa</button>
-      </section>
-    {/snippet}
-    <div class="topo">
-      <div class="abas" role="tablist" aria-label="Quais palavras">
-        <button role="tab" aria-selected={!verArquivo} onclick={() => { verArquivo = false; escolhidas = new Set(); }}>Na caixa ({lista.filter((c) => !c.arquivado).length})</button>
-        <button role="tab" aria-selected={verArquivo} onclick={() => { verArquivo = true; escolhidas = new Set(); }}>Arquivo ({lista.filter((c) => c.arquivado).length})</button>
+    dica="As palavras que você guardou no leitor, nas legendas e nas lições. A frase de origem vai junto, para o cartão nascer com contexto. A caixa guarda até {LIMITE_CANDIDATOS}; acima disso as mais antigas vão para o arquivo.">
+    {#if arquivadas || verArquivo}
+      <div class="v-seg" role="radiogroup" aria-label="Quais palavras">
+        <button role="radio" aria-checked={!verArquivo} onclick={() => { verArquivo = false; escolhidas = new Set(); }}>Para ver ({lista.length - arquivadas})</button>
+        <button role="radio" aria-checked={verArquivo} onclick={() => { verArquivo = true; escolhidas = new Set(); }}>Arquivo ({arquivadas})</button>
       </div>
-      {#if visiveis.length}<button class="botao pequeno" onclick={() => (escolhidas = escolhidas.size === visiveis.length ? new Set() : new Set(visiveis.map((c) => c.lema)))}>{escolhidas.size === visiveis.length ? "Desmarcar todas" : "Marcar todas"}</button>{/if}
-    </div>
+    {/if}
     {#if !visiveis.length}
-      <section class="bloco"><p>{verArquivo ? "Nada no arquivo." : "Nenhuma palavra guardada. No leitor, toque numa palavra e use Guardar para depois."}</p></section>
+      <div class="v-vazio"><i></i>
+        <h2 class="v-pergunta">{verArquivo ? "Nada no arquivo" : "Nenhuma palavra guardada"}</h2>
+        {#if !verArquivo}<p class="v-explica">No leitor, toque numa palavra e use “Ver depois”. Ela aparece aqui, com a frase de onde veio.</p>{/if}
+      </div>
+      <button class="v-contorno" onclick={onvoltar}>Voltar</button>
     {:else}
-      <ul class="lista">
+      <div class="topo">
+        <h2 class="v-pergunta">Quais viram cartão?</h2>
+        <button class="v-elo" onclick={() => (escolhidas = escolhidas.size === visiveis.length ? new Set() : new Set(visiveis.map((c) => c.lema)))}>{escolhidas.size === visiveis.length ? "Desmarcar todas" : "Marcar todas"}</button>
+      </div>
+      <ul class="v-linhas">
         {#each visiveis as c (c.lema)}
           <li>
-            <label class="cand" class:marcada={escolhidas.has(c.lema)}>
-              <input type="checkbox" checked={escolhidas.has(c.lema)} onchange={() => alternar(c.lema)} />
-              <span class="corpo">
-                {#if c.lema.startsWith("pt:")}
-                  <span class="lema" lang="pt-BR">Você quis dizer: “{c.forma}”</span>
-                  <span class="frase">Descubra como se diz (Conversar com a IA ou um dicionário), guarde a palavra em inglês e apague esta nota.</span>
-                {:else}
-                <span class="lema" lang="en">{c.lema}{#if (c.vezes ?? 1) > 1}<span class="vezes"> · guardada {c.vezes} vezes</span>{/if}</span>
-                {#if c.frase}<span class="frase" lang="en">{#each destacar(c.frase, c.forma) as p, n (n)}{#if p.d}<strong>{p.t}</strong>{:else}{p.t}{/if}{/each}</span>{/if}
-                {/if}
-                <span class="fonte">{c.fonte} · {data(c.em)}</span>
+            <button aria-pressed={escolhidas.has(c.lema)} onclick={() => alternar(c.lema)}>
+              <i class="v-marca"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6.3 2.7 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></i>
+              <span>
+                {#if c.lema.startsWith("pt:")}“{c.forma}”<em>Descubra como se diz, guarde a palavra em inglês e apague esta nota</em>
+                {:else}<span lang="en">{c.lema}</span>
+                  {#if c.frase}<em class="frase" lang="en">{#each destacar(c.frase, c.forma) as p, n (n)}{#if p.d}<b>{p.t}</b>{:else}{p.t}{/if}{/each}</em>{/if}{/if}
+                <em>{c.fonte}, {data(c.em)}{(c.vezes ?? 1) > 1 ? `. Guardada ${c.vezes} vezes` : ""}</em>
               </span>
-            </label>
+            </button>
           </li>
         {/each}
       </ul>
+      {#if escolhidas.size}
+        <div class="lote">
+          <button class="v-grande" disabled={!paraCartao.length || !k} onclick={() => (fabrica = paraCartao)}>Criar {paraCartao.length === 1 ? "o cartão" : `${paraCartao.length || "os"} cartões`}</button>
+          <div class="tres">
+            <button class="v-quieto" onclick={jaSei}>Já sei</button>
+            <button class="v-quieto" onclick={() => arquivar(!verArquivo)}>{verArquivo ? "Desarquivar" : "Arquivar"}</button>
+            <button class="v-quieto" onclick={apagar}>Apagar</button>
+          </div>
+        </div>
+      {/if}
     {/if}
   </Exercicio>
 {/if}
 
 <style>
-  .topo { display: flex; justify-content: space-between; align-items: center; gap: var(--e2); flex-wrap: wrap; }
-  .abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 6px 14px; background: none; color: var(--grafite); cursor: pointer; }
-  .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
-  .botao.pequeno { padding: 5px 10px; font-size: var(--t-1); }
-  .lista { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e2); }
-  .cand { display: flex; gap: var(--e3); align-items: flex-start; background: var(--superficie); border-radius: var(--r-controle); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; }
-  .cand.marcada { box-shadow: inset 0 0 0 2px var(--marca); }
-  .cand input { margin-top: 5px; }
-  .corpo { display: grid; gap: 2px; min-width: 0; }
-  .lema { font-weight: 700; font-size: var(--t1); }
-  .vezes { color: var(--grafite); font-weight: 500; font-size: var(--t-1); }
-  .frase { color: var(--tinta); }
-  .fonte { color: var(--grafite); font-size: var(--t-1); }
-  :global(.painel) .botao { width: 100%; }
+  .topo { display: grid; gap: 6px; justify-items: start; }
+  .v-linhas .frase { font-size: 16px; color: var(--tinta); }
+  b { font-weight: 740; }
+  .lote { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 12px 22px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .tres .v-quieto { padding: 0 4px; }
+  @media (min-width: 45em) { .tres { max-width: 360px; } }
 </style>

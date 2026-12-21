@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Icone from "../Icone.svelte";
   import { onMount } from "svelte";
   import { gravar, temGravador, tocarGravacao, type Gravacao as Rec } from "../voz";
   import { gravacoes, guardarGravacao, registrar, type Gravacao } from "./armazem";
@@ -71,42 +72,38 @@
 </script>
 
 <div class="shadow" role="group" aria-label="Repetir em voz alta">
-  <div class="linha">
-    <div class="vel" role="radiogroup" aria-label="Velocidade">
-      {#each [0.7, 0.85, 1] as v (v)}
-        <button role="radio" aria-checked={velocidade === v} class:marcado={velocidade === v} onclick={() => (velocidade = v)}>{v === 1 ? "normal" : `${v}×`}</button>
-      {/each}
-    </div>
-    <button class="botao" onclick={modelo}>Ouvir</button>
+  {#if temGravador()}
+    <button class="v-contorno" class:v-gravando={!!gravando} onclick={alternarGravacao} aria-pressed={!!gravando}>{#if gravando}<i class="v-parar"></i>Parar e guardar{:else}<Icone nome="microfone" tamanho={22} />Gravar a minha voz{/if}</button>
+  {/if}
+  <div class="v-par">
+    <button class="botao" onclick={modelo}><Icone nome="som" tamanho={20} />Modelo</button>
     {#if ciclo}
       <button class="botao" onclick={pararCiclo}>Parar</button>
     {:else}
       <button class="botao" onclick={emCiclo} title="Toca 3 vezes, com uma pausa para você repetir junto">Repetir 3 vezes</button>
     {/if}
-    {#if temGravador()}
-      <button class="botao" class:gravando={!!gravando} onclick={alternarGravacao} aria-pressed={!!gravando}>{gravando ? "Parar e guardar" : "Gravar a minha voz"}</button>
-    {/if}
+  </div>
+  <div class="v-seg" role="radiogroup" aria-label="Velocidade do modelo">
+    {#each [0.7, 0.85, 1] as v (v)}
+      <button role="radio" aria-checked={velocidade === v} onclick={() => (velocidade = v)}>{v === 1 ? "Normal" : `${v.toLocaleString("pt-BR")}×`}</button>
+    {/each}
   </div>
   <Entendeu audio={ultima} esperado={texto} />
-  {#if semAudio}<p class="nota">Este aparelho não tem voz em inglês para esta frase.</p>{/if}
+  {#if semAudio}<p class="v-credito">Este aparelho não tem voz em inglês para esta frase.</p>{/if}
   {#if tentativas.length}
-    <div class="linha tentativas">
-      <span class="nota">Suas gravações:</span>
+    <p class="v-rot">Suas gravações</p>
+    <div class="gravadas">
       {#each tentativas as t, n (t.id)}
-        <button class="botao pequeno" onclick={() => tocarGravacao(t.blob)}>{n === 0 && tentativas.length > 1 ? "Primeira" : "Gravação"} ({quando(t.em)})</button>
+        <button class="botao pequeno" onclick={() => tocarGravacao(t.blob)}>{n === 0 && tentativas.length > 1 ? "Primeira" : "Gravação"}, {quando(t.em)}</button>
       {/each}
-      <button class="botao pequeno" onclick={compararUltima}>A última e depois o modelo</button>
+      <button class="botao pequeno" onclick={compararUltima}>A última e o modelo</button>
     </div>
   {/if}
 </div>
 
 <style>
-  .shadow { display: grid; gap: var(--e2); }
-  .linha { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }
-  .vel { display: inline-flex; border-radius: var(--r-controle); box-shadow: inset 0 0 0 1px var(--linha-forte); overflow: hidden; }
-  .vel button { font: inherit; border: 0; background: none; color: var(--tinta); padding: 8px 12px; cursor: pointer; }
-  .vel button.marcado { background: var(--marca); color: var(--marca-tinta); }
-  .gravando { box-shadow: inset 0 0 0 2px var(--nota-1); }
-  .nota { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .botao.pequeno { padding: 6px 10px; font-size: var(--t-1); }
+  .shadow { display: grid; gap: 10px; }
+  .shadow .v-seg { margin: 0; }
+  .gravadas { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (min-width: 45em) { .shadow .v-seg { max-width: 360px; } }
 </style>

@@ -24,18 +24,12 @@
 </script>
 
 <form class="quis" onsubmit={guardar}>
-  <label for="quis-{fonte}">Faltou alguma palavra? Anote em português o que você quis dizer</label>
-  <div class="linha">
-    <input id="quis-{fonte}" bind:value={texto} lang="pt-BR" autocomplete="off" placeholder="ex.: prazo de entrega, eu estava com vergonha" />
-    <button class="botao" type="submit" disabled={!texto.trim()}>Guardar</button>
-  </div>
-  {#if guardadas.length}<p class="ok" role="status">Na caixa de palavras guardadas: {guardadas.join(", ")}. Lá você descobre como se diz e cria o cartão.</p>{/if}
+  <label class="v-campo"><span>Faltou alguma palavra?</span>
+    <input bind:value={texto} lang="pt-BR" autocomplete="off" enterkeyhint="done" placeholder="Em português: prazo de entrega" /></label>
+  {#if texto.trim()}<button class="v-contorno" type="submit">Guardar para descobrir depois</button>{/if}
+  {#if guardadas.length}<p class="v-credito" role="status">Em Palavras guardadas: {guardadas.join(", ")}. Lá você descobre como se diz e cria o cartão.</p>{/if}
 </form>
 
 <style>
-  .quis { display: grid; gap: var(--e1); margin-top: var(--e3); }
-  label { color: var(--grafite); font-size: var(--t-1); }
-  .linha { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  input { flex: 1 1 220px; font: inherit; padding: 10px 12px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .ok { margin: 0; color: var(--certo-texto); font-size: var(--t-1); }
+  .quis { display: grid; gap: 10px; }
 </style>

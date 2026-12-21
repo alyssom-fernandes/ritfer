@@ -6,13 +6,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Exercicio from "../pratica/Exercicio.svelte";
+  import Mesa from "../pratica/Mesa.svelte";
+  import Fim from "../pratica/Fim.svelte";
   import { onMount, untrack } from "svelte";
   import { nucleo } from "../nucleo";
-  import Icone from "../Icone.svelte";
   import { lerChave, lerPref, nomeDoArquivo, sintetizar } from "../vozGoogle";
   import { marcar, recalcular, type Conhecimento } from "./conhecidas";
   import {
-    adivinharSignificado, camposIdioma, comNegrito, definicaoMaisSimples, etiquetasDe, frenteHtml, sentidoPelaTraducao, tokensPt,
+    adivinharSignificado, camposIdioma, glosas, comNegrito, definicaoMaisSimples, etiquetasDe, frenteHtml, sentidoPelaTraducao, tokensPt,
     usarNotaIdioma, verbete, versoHtml, type Candidata, type Rascunho,
   } from "./fabrica";
   import { frequencia, type Verbete } from "./pacote";
@@ -60,10 +62,7 @@
     finally { buscandoMais = false; }
   }
 
-  /** o significado curto da linha: as primeiras traduções do primeiro sentido com português */
-  // o dicionário traz restos de pontuação ("dizer:") e repetições: limpa antes de juntar
-  const significado = (v: Verbete | null) =>
-    [...new Set((v?.sentidos.find((s) => s.pt.length)?.pt ?? []).map((g) => g.replace(/[\s:;,]+$/, "").trim()).filter(Boolean))].slice(0, 2).join(", ");
+  const significado = (v: Verbete | null) => glosas(v, 3).join(", ");
 
   /** O cartão como a fábrica faria ao escolher a frase: o significado destacado na tradução, o
    *  sentido que ela indica e o nível de verso da última vez. */
@@ -114,82 +113,53 @@
       it.ocupado = false;
     }
   }
-  const pendentes = $derived(itens.filter((i) => !i.feito).length);
+  const atual = $derived(itens.find((i) => !i.feito));
 </script>
 
-<div class="palavras-dia">
-  <button class="voltar-pagina" onclick={onvoltar}><Icone nome="voltar" tamanho={18} /> Biblioteca</button>
-  <header class="pagina-cabeca">
-    <div>
-      <h1 tabindex="-1">Palavras do dia</h1>
-      <p class="sub">As mais frequentes que você ainda não sabe.</p>
-    </div>
-  </header>
-  {#if erro}<p class="aviso" role="alert">{erro}</p>{/if}
+<!-- uma palavra por vez, como uma pilha de cartões: criar ou "já sei" passa para a próxima -->
+<Exercicio titulo="Palavras do dia" {onvoltar} voltar="Ler" progresso={atual ? `${itens.indexOf(atual) + 1} de ${itens.length}` : ""}
+  dica="As mais comuns que você ainda não sabe, uma por vez. O cartão nasce com a frase mais fácil do acervo; em Outra frase você escolhe outra.">
+  {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
   {#if carregando}
-    <p class="nota" role="status">Escolhendo as palavras…</p>
+    <p class="v-traducao" role="status" aria-busy="true">Escolhendo as palavras…</p>
   {:else if !itens.length}
-    <p class="nota">Nenhuma palavra nova entre as frequentes do acervo. Você já cobre a lista.</p>
+    <div class="v-vazio"><i></i>
+      <h2 class="v-pergunta">Você já cobre a lista</h2>
+      <p class="v-explica">Nenhuma palavra comum do acervo é nova para você.</p>
+      <button class="v-contorno" onclick={onvoltar}>Voltar</button>
+    </div>
+  {:else if atual}
+    <Mesa>
+      {#snippet frente()}
+        <h2 class="palavra" lang="en">{atual.p.lema}</h2>
+        <p class="sig">{significado(atual.v)}</p>
+        {#if atual.frase}
+          <p class="en" lang="en">{@html comNegrito(atual.frase.frase.en, atual.frase.forma)}</p>
+          {#if atual.frase.frase.pt}<p class="v-traducao">{atual.frase.frase.pt}</p>{/if}
+        {:else}<p class="v-traducao">Nenhuma frase do acervo tem esta palavra.</p>{/if}
+      {/snippet}
+      {#snippet pe()}
+        {#if atual.erro}<p class="v-erro" role="alert">{atual.erro}</p>{/if}
+        {#if atual.frase}<button class="v-grande" onclick={() => criar(atual)} disabled={atual.ocupado}>{#if atual.ocupado}<i class="v-vira"></i>Criando…{:else}Criar o cartão{/if}</button>{/if}
+        <div class="v-par"><button class="v-contorno" onclick={() => jaSei(atual)} disabled={atual.ocupado}>Já sei</button><button class="v-contorno" onclick={() => onfabrica(atual.p.lema)} disabled={atual.ocupado}>{atual.frase ? "Outra frase" : "Procurar"}</button></div>
+        {#if !k0.semente}<button class="v-quieto" onclick={onteste}>Já sei a maioria: fazer o teste</button>{/if}
+      {/snippet}
+    </Mesa>
   {:else}
-    {#if !k0.semente}
-      <p class="nota">Já sabe estas? Toque em "Já sei" ou <button class="link" onclick={onteste}>faça o teste de 2 minutos</button>.</p>
-    {/if}
-    <ol class="lista">
-      {#each itens as it (it.p.lema)}
-        <li class:feito={!!it.feito}>
-          <div class="cab">
-            <strong lang="en">{it.p.lema}</strong>
-            <span class="sig">{significado(it.v)}</span>
-            <span class="posto" title="Posição na lista de frequência">nº {it.p.posto.toLocaleString("pt-BR")}</span>
-          </div>
-          {#if it.frase}
-            <p class="en" lang="en">{@html comNegrito(it.frase.frase.en, it.frase.forma)}</p>
-            {#if it.frase.frase.pt}<p class="pt">{it.frase.frase.pt}</p>{/if}
-          {:else}
-            <p class="pt">Nenhuma frase do acervo tem esta palavra.</p>
-          {/if}
-          <div class="acoes">
-            {#if it.feito === "cartao"}
-              <span class="ok" role="status">Cartão criado ✓</span>
-            {:else if it.feito === "sei"}
-              <span class="ok" role="status">Marcada como sabida ✓</span>
-            {:else}
-              {#if it.frase}
-                <button class="botao principal" onclick={() => criar(it)} disabled={it.ocupado}>{it.ocupado ? "Criando…" : "Criar o cartão"}</button>
-              {/if}
-              <button class="botao" onclick={() => onfabrica(it.p.lema)} disabled={it.ocupado}>{it.frase ? "Outra frase" : "Na fábrica"}</button>
-              <button class="botao" onclick={() => jaSei(it)} disabled={it.ocupado}>Já sei</button>
-            {/if}
-          </div>
-          {#if it.erro}<p class="aviso" role="alert">{it.erro}</p>{/if}
-        </li>
-      {/each}
-    </ol>
-    {#if !pendentes}
-      <p class="fim">Feito por hoje.
-        <button class="botao" onclick={mais} disabled={buscandoMais}>{buscandoMais ? "Buscando…" : `Mais ${POR_DIA}`}</button></p>
-    {/if}
+    {@const novos = itens.filter((i) => i.feito === "cartao").length}
+    <Fim numero={String(novos)} titulo={novos === 1 ? "cartão novo" : "cartões novos"} feitas={itens.map((i) => i.feito === "cartao")}>
+      <p>{itens.length - novos ? `Você já sabia ${itens.length - novos === 1 ? "uma" : itens.length - novos} das ${itens.length} palavras de hoje.` : "As cinco palavras de hoje entram nos seus cartões."}</p>
+      {#snippet acoes()}
+        <button class="v-grande" onclick={mais} disabled={buscandoMais}>{buscandoMais ? "Buscando…" : `Ver mais ${POR_DIA}`}</button>
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
+      {/snippet}
+    </Fim>
   {/if}
-</div>
+</Exercicio>
 
 <style>
-  .palavras-dia { display: grid; gap: var(--e3); align-content: start; max-width: 46rem; }
-  .lista { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--linha); border-radius: var(--r-controle); background: var(--superficie); overflow: hidden; }
-  .lista li { display: grid; gap: 4px; padding: var(--e3); }
-  .lista li + li { border-top: 1px solid var(--linha); }
-  .lista li.feito { opacity: 0.7; }
-  .cab { display: flex; align-items: baseline; gap: var(--e2); flex-wrap: wrap; }
-  .cab strong { font-size: var(--t2); font-stretch: var(--largura-titulo); line-height: 1.1; }
-  .sig { color: var(--tinta); flex: 1; min-width: 0; }
-  .posto { color: var(--grafite); font-size: var(--t-1); font-variant-numeric: tabular-nums; }
-  .en { margin: 0; }
-  .pt { margin: 0; color: var(--grafite); font-size: var(--t-1); }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: 4px; align-items: center; }
-  /* os três botões numa linha só no celular de 390 px */
-  .acoes .botao { padding: 8px 12px; white-space: nowrap; }
-  .link { font: inherit; background: none; border: 0; padding: 0; color: var(--ritmo); text-decoration: underline; cursor: pointer; }
-  .ok { color: var(--certo-texto); font-weight: 600; }
-  .aviso { margin: 0; color: var(--nota-1-texto, var(--tinta)); font-size: var(--t-1); }
-  .nota { color: var(--grafite); margin: 0; }
-  .fim { display: flex; align-items: center; gap: var(--e3); margin: 0; color: var(--grafite); }
+  .palavra { margin: 0; font-size: clamp(46px, 15vw, 66px); line-height: 0.98; font-weight: 770; font-stretch: 112%; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+  .sig { margin: -4px 0 0; font-size: 19px; line-height: 1.3; font-weight: 640; }
+  .en { margin: 18px 0 0; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 21px; line-height: 1.35; font-weight: 580; }
+  .en :global(b) { font-weight: 800; text-decoration: underline; text-decoration-color: var(--dobra); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 </style>

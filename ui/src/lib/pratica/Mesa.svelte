@@ -1,0 +1,122 @@
+<!--
+  A mesa do exercício: um cartão grande e, no pé, a ação. A pergunta é a frente; a resposta é o
+  verso, que desliza da direita e cobre a frente, como no estudo (PalcoCartao.svelte). O cartão
+  ocupa a altura que sobra; com o teclado aberto, ele encolhe e o campo continua à vista.
+  O retorno (certo, quase, info) tem ícone, frase e som; a próxima ação recebe o foco.
+  Copyright (C) 2026 Alyssom Fernandes
+  Licença: GNU AGPL-3.0-or-later
+-->
+<script lang="ts" module>
+  export interface RetornoMesa {
+    estado: "certo" | "quase" | "info";
+    titulo: string;
+    /** o que o leitor de tela ouve depois do título */
+    anuncio?: string;
+    acao: () => void;
+    rotulo?: string;
+  }
+</script>
+
+<script lang="ts">
+  import { tick, type Snippet } from "svelte";
+  import Icone from "../Icone.svelte";
+  import { somRetorno } from "../sons";
+  import { anunciar } from "../anuncio.svelte";
+
+  let { retorno = null, outro = false, frente, verso, pe, extra, topo, depois, tempo = null }: {
+    retorno?: RetornoMesa | null;
+    /** mostra o verso sem ser resposta: a fala da outra pessoa, num diálogo */
+    outro?: boolean;
+    frente: Snippet; verso?: Snippet;
+    /** o pé enquanto é pergunta */
+    pe?: Snippet;
+    /** botões secundários depois da resposta */
+    extra?: Snippet;
+    /** acima do cartão */
+    topo?: Snippet;
+    /** abaixo de tudo: créditos, repetir em voz alta */
+    depois?: Snippet;
+    /** de 1 a 0: a faixa do cartão encolhe com o tempo que passa */
+    tempo?: number | null;
+  } = $props();
+
+  let botao = $state<HTMLButtonElement>();
+  let visto = false;
+  $effect(() => {
+    const r = retorno;
+    if (!r) { visto = false; return; }
+    if (visto) return;
+    visto = true;
+    somRetorno(r.estado === "info" ? "quase" : r.estado);
+    anunciar([r.titulo, r.anuncio].filter(Boolean).join(". "));
+    void tick().then(() => botao?.focus({ preventScroll: true }));
+  });
+</script>
+
+<div class="mesa">
+  {#if topo}{@render topo()}{/if}
+  <div class="cartao" class:virado={!!retorno || outro}>
+    <div class="lado frente" inert={!!retorno || outro}>{@render frente()}</div>
+    <div class="folha" aria-hidden={!retorno && !outro}>
+      <div class="lado verso">
+        {#if retorno}
+          <p class="titulo {retorno.estado}"><Icone nome={retorno.estado === "certo" ? "certo" : retorno.estado === "quase" ? "quase" : "info"} tamanho={24} /><span>{retorno.titulo}</span></p>
+        {/if}
+        {#if (retorno || outro) && verso}{@render verso()}{/if}
+      </div>
+      <i class="lombada" aria-hidden="true"></i>
+      <i class="dobra" aria-hidden="true" style:transform={tempo === null ? undefined : `scaleY(${Math.max(0, tempo)})`}></i>
+    </div>
+  </div>
+  <div class="pe">
+    {#if retorno}
+      {#if extra}<div class="extra">{@render extra()}</div>{/if}
+      <button class="v-grande" bind:this={botao} onclick={retorno.acao}>{retorno.rotulo ?? "Continuar"} <kbd>Enter</kbd></button>
+    {:else if pe}{@render pe()}{/if}
+  </div>
+  {#if depois}<div class="depois">{@render depois()}</div>{/if}
+</div>
+
+<style>
+  .mesa { min-height: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .cartao { flex: 1 0 auto; min-height: 190px; position: relative; isolation: isolate; display: grid; overflow: hidden; border-radius: 22px; background: var(--frente); box-shadow: var(--sombra-cartao); }
+  .cartao > * { grid-area: 1 / 1; min-width: 0; }
+  .lado { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  /* dentro do cartão as peças comuns (texto, campo, botão) usam as cores da face */
+  .frente {
+    --tinta: var(--frente-texto); --grafite: color-mix(in srgb, var(--frente-texto) 80%, var(--frente)); --nevoa: color-mix(in srgb, var(--frente-texto) 66%, var(--frente));
+    --linha: color-mix(in srgb, var(--frente-texto) 24%, var(--frente)); --campo: color-mix(in srgb, var(--frente-texto) 58%, var(--frente));
+    --superficie: color-mix(in srgb, #000 20%, var(--frente)); --superficie-2: color-mix(in srgb, var(--frente-texto) 15%, var(--frente)); --ritmo-suave: color-mix(in srgb, var(--frente-texto) 12%, transparent);
+    --marca: var(--ir); --marca-tinta: var(--ir-texto); --ritmo: var(--dobra); --foco: var(--ir);
+    margin-right: 26px; padding: 26px 16px 26px 24px; color: var(--tinta);
+  }
+  .verso {
+    --tinta: var(--verso-texto); --grafite: var(--verso-sec); --linha: color-mix(in srgb, var(--verso-texto) 18%, var(--verso)); --superficie: color-mix(in srgb, var(--verso-texto) 6%, var(--verso));
+    --superficie-2: color-mix(in srgb, var(--verso-texto) 12%, var(--verso));
+    min-height: 100%; padding: 26px 34px 26px 50px; background: var(--verso); color: var(--tinta);
+  }
+  .virado .frente { visibility: hidden; transition: visibility 0s 360ms; }
+  .folha { position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
+  .virado .folha { transform: translate3d(-13px, 0, 0); transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1); pointer-events: auto; }
+  .lombada { position: absolute; inset: 0 auto 0 0; width: 31px; background: var(--lombada); clip-path: polygon(0 0, 20px 0, 30px 100%, 0 100%); }
+  .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); transform-origin: 0 100%; transition: transform 1s linear; }
+  .virado .dobra { opacity: 0; transition: opacity 180ms linear 40ms; }
+  .titulo { margin: 0; display: flex; align-items: flex-start; gap: 9px; font-size: 17px; line-height: 1.35; font-weight: 700; }
+  .titulo :global(.icone) { flex: none; }
+  .titulo.certo { color: var(--certo-texto); }
+  .titulo.quase { color: var(--quase-texto); }
+  /* por cima da sombra do cartão */
+  .pe { position: relative; z-index: 1; display: grid; gap: 10px; }
+  .extra { display: flex; gap: 8px; }
+  .extra :global(.botao) { flex: 1 1 0; min-width: 0; padding-inline: 8px; font-size: 15px; }
+  .depois { display: grid; gap: 14px; padding-top: 4px; }
+  @media (min-width: 45em) {
+    .mesa { min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; }
+    .cartao { min-height: 340px; }
+    .frente { margin-right: 34px; padding: 36px 28px 36px 40px; }
+    .verso { padding: 36px 52px 36px 66px; }
+    .extra :global(.botao) { flex: none; padding-inline: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .virado .folha, .virado .dobra, .virado .frente, .dobra { transition: none; } }
+  :global(.sem-movimento) :is(.folha, .dobra, .frente) { transition: none !important; }
+</style>

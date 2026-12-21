@@ -2,8 +2,6 @@
      usa o Anki traz a coleção (backup .colpkg ou AnkiWeb); quem é novo começa do zero. -->
 <script lang="ts">
   import Marca from "../lib/Marca.svelte";
-  import Icone from "../lib/Icone.svelte";
-  import Dica from "../lib/Dica.svelte";
   import { criarColecao, emPwa, importarColecao, podeImportar } from "../lib/nucleo";
 
   let { onimportou }: { onimportou: (destino?: "dados") => void } = $props();
@@ -44,96 +42,45 @@
   }
 </script>
 
+<!-- um cartão grande com a promessa do app, e os dois caminhos no polegar -->
 <div class="boas-vindas">
-  <section class="apresenta">
-    <div class="marca"><Marca altura={72} /></div>
-    <h1 tabindex="-1">Lembre do que estuda.</h1>
-    <p class="sub">Cartões de pergunta e resposta que voltam no dia em que você está para esquecer.
-      Com o mesmo núcleo do Anki.</p>
+  <section class="cartao">
+    <div class="marca"><Marca altura={52} /></div>
+    <h1 tabindex="-1">Lembre do que estuda</h1>
+    <p>Cada cartão volta no dia em que você está para esquecer.</p>
   </section>
 
   <section class="caminhos" aria-label="Como começar">
-    <div class="caminho">
-      <h2>Sou novo aqui</h2>
-      <p>Crie os seus cartões, tire cartões de textos em inglês ou comece por seis cartões de exemplo que ensinam o app.</p>
-      <button class="botao principal" onclick={() => criar()} disabled={!!ocupado || !podeImportar}>
-        <Icone nome="estudar" tamanho={14} /> {ocupado === "criar" ? "Preparando…" : "Começar do zero"}
-      </button>
+    <button class="v-grande" onclick={() => criar()} disabled={!!ocupado || !podeImportar}>{ocupado === "criar" ? "Preparando…" : "Começar do zero"}</button>
+    <div class="v-secoes">
+      <details>
+        <summary><span>Já uso o Anki<em>Cartões, histórico e mídia entram como estão</em></span></summary>
+        <div class="anki">
+          <button class="v-contorno" onclick={() => criar("dados")} disabled={!!ocupado || !podeImportar}>{ocupado === "sincronizar" ? "Preparando…" : "Entrar com o AnkiWeb"}</button>
+          <button class="v-contorno" onclick={escolher} disabled={!!ocupado || !podeImportar}>{ocupado === "importar" ? "Importando…" : "Escolher um arquivo .colpkg"}</button>
+          <p class="v-apoio">O arquivo sai do Anki do computador, em Arquivo, Exportar, Pacote de coleção.{#if emPwa}{" "}Sem a mídia ele fica bem mais leve para o celular.{/if}</p>
+        </div>
+      </details>
     </div>
-
-    <div class="caminho">
-      <h2>Já uso o Anki</h2>
-      <p>Seus cartões, o histórico e a mídia entram como estão, e o agendamento continua igual.</p>
-      <div class="acoes">
-        <button class="botao" onclick={escolher} disabled={!!ocupado || !podeImportar}>
-          {ocupado === "importar" ? "Importando…" : "Trazer do Anki do computador"}
-        </button>
-        <Dica rotulo="Como gerar o backup" texto="No Anki do computador: Arquivo, Exportar. Escolha Pacote de coleção do Anki (.colpkg), marque Incluir mídia e salve. Depois escolha o arquivo aqui." />
-      </div>
-      <div class="acoes">
-        <button class="botao" onclick={() => criar("dados")} disabled={!!ocupado || !podeImportar}>
-          {ocupado === "sincronizar" ? "Preparando…" : "Entrar com o AnkiWeb"}
-        </button>
-        <Dica rotulo="Sobre o AnkiWeb" texto="Use a mesma conta do Anki e do AnkiDroid. Você entra em Ajustes e o app baixa a coleção inteira na primeira sincronização." />
-      </div>
-    </div>
-
     <input bind:this={seletor} type="file" accept=".colpkg" hidden
       onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) importar(f); e.currentTarget.value = ""; }} />
-    {#if !podeImportar}
-      <p class="nota">Funciona no app instalado ou no navegador (PWA).</p>
-    {:else if emPwa}
-      <p class="nota">No navegador, a coleção fica guardada neste aparelho. Um backup sem mídia é bem mais leve para o celular.</p>
-    {/if}
-    {#if erro}
-      <p class="erro" role="alert">{erro}</p>
-    {/if}
+    {#if !podeImportar}<p class="v-apoio">Funciona no app instalado ou no navegador (PWA).</p>{/if}
+    {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
   </section>
 </div>
 
 <style>
-  .boas-vindas {
-    min-height: calc(100dvh - 100px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr);
-    gap: var(--e7);
-    align-items: center;
-    padding: var(--e5) clamp(var(--e5), 6vw, var(--e8)) var(--e7);
-    max-width: 1440px;
-    margin: 0 auto;
-  }
-  .marca { color: var(--tinta); margin-bottom: var(--e5); }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.6rem, 6vw, var(--t7));
-    letter-spacing: -0.02em;
-    line-height: 0.95;
-    text-wrap: balance;
-  }
-  .sub { margin: var(--e4) 0 0; color: var(--grafite); font-size: var(--t1); max-width: 40ch; text-wrap: pretty; }
-  .caminhos { display: grid; gap: var(--e4); }
-  .caminho {
-    background: var(--superficie);
-    border-radius: var(--r-palco);
-    box-shadow: var(--sombra-palco);
-    padding: var(--e5);
-    display: grid;
-    gap: var(--e3);
-    justify-items: start;
-  }
-  .caminho h2 { margin: 0; font-size: var(--t2); letter-spacing: -0.01em; }
-  .caminho p { margin: 0; color: var(--grafite); max-width: 48ch; }
-  .acoes { display: flex; align-items: center; gap: 4px; }
-  .nota { margin: 0; font-size: var(--t-1); color: var(--grafite); }
-  .erro {
-    margin: 0;
-    padding: 10px 14px;
-    border-radius: var(--r-controle);
-    background: var(--superficie);
-    box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha);
-  }
-  @media (max-width: 56.1875em) {
-    .boas-vindas { grid-template-columns: 1fr; gap: var(--e5); align-items: start; padding-top: var(--e4); }
-    .marca { display: none; }
+  .boas-vindas { max-width: 480px; min-height: calc(100dvh - 90px); margin: 0 auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+  .cartao { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; padding: 30px 56px 34px 28px; border-radius: 26px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 34px) 0, 100% 0, 100% 100%, calc(100% - 17px) 100%); }
+  .marca { margin-bottom: auto; color: var(--frente-texto); }
+  h1 { margin: 40px 0 0; font-size: clamp(46px, 14.5vw, 68px); line-height: 0.96; font-weight: 780; font-stretch: 113%; letter-spacing: -0.035em; text-wrap: balance; }
+  .cartao p { margin: 18px 0 0; font-size: 19px; line-height: 1.4; font-weight: 560; color: color-mix(in srgb, var(--frente-texto) 86%, var(--frente)); text-wrap: balance; }
+  .caminhos { display: grid; gap: 4px; }
+  .anki { display: grid; gap: 8px; padding: 2px 0 18px; }
+  .v-erro { margin: 10px 0 0; }
+  @media (min-width: 56.25em) {
+    .boas-vindas { max-width: 1080px; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 60px; padding: 24px 40px; }
+    .cartao { min-height: min(600px, calc(100dvh - 180px)); padding: 44px 90px 48px 46px; }
   }
 </style>

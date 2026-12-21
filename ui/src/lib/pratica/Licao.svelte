@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import Fim from "./Fim.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import TocadorFrases from "./TocadorFrases.svelte";
@@ -90,71 +91,63 @@
 {:else}
 <Exercicio titulo={parte ? parte.titulo : "Lição do seu material"} onvoltar={parte ? () => (parte = null) : onvoltar} voltar={parte ? "Lição" : "Praticar"}
   dica="Cole um texto ou abra um arquivo .txt, .srt, .vtt ou EPUB (livro sem DRM). O arquivo é lido no aparelho e não vai para lugar nenhum. Textos muito longos usam só o começo (cerca de 1.500 palavras).">
-  {#snippet lado()}
-    {#if parte && cob}
-      <section class="bloco">
-        <h2>Você conhece {cob.pct}% das palavras</h2>
-        <p>{cob.pct >= 98 ? "Leitura fácil: dá para ler sem parar." : cob.pct >= 95 ? "Bom para aprender lendo: poucas palavras novas." : cob.pct >= 90 ? "Exigente: vale ler com o dicionário." : "Difícil para agora: muitas palavras novas por linha."}</p>
-        <p>{novas.length} palavras novas.</p>
-      </section>
-    {/if}
-  {/snippet}
   {#if !parte}
-    <section class="bloco">
-      <label for="licao-texto">Cole um texto em inglês</label>
-      <textarea id="licao-texto" bind:value={colado} rows="8" lang="en"></textarea>
-      <div class="acoes">
-        <button class="botao principal" disabled={colado.trim().split(/\s+/).length < 20} onclick={() => abrir({ titulo: "Texto colado", texto: colado.trim(), palavras: colado.trim().split(/\s+/).length })}>Montar a lição</button>
-        <label class="botao arquivo">Abrir um arquivo<input type="file" accept=".txt,.srt,.vtt,.epub,text/plain,application/epub+zip" onchange={abrirArquivo} /></label>
-      </div>
-      {#if carregando}<p>Abrindo…</p>{/if}
-      {#if erro}<p role="alert">{erro}</p>{/if}
-    </section>
+    {@const curto = colado.trim().split(/\s+/).length < 20}
+    <div>
+      <h2 class="v-pergunta">Faça uma lição do que você lê</h2>
+      <p class="v-explica">As palavras novas viram cartões, e o texto ganha perguntas. Nada sai do aparelho.</p>
+    </div>
+    <label class="v-campo"><span>Texto em inglês</span>
+      <textarea bind:value={colado} rows="8" lang="en" placeholder="Cole aqui, com pelo menos 20 palavras"></textarea></label>
+    <div class="fazer">
+      <button class="v-grande" disabled={curto} onclick={() => abrir({ titulo: "Texto colado", texto: colado.trim(), palavras: colado.trim().split(/\s+/).length })}>Montar a lição</button>
+      <label class="v-quieto v-arquivo">Abrir um arquivo (.txt, .srt, EPUB)<input type="file" accept=".txt,.srt,.vtt,.epub,text/plain,application/epub+zip" onchange={abrirArquivo} /></label>
+    </div>
+    {#if carregando}<p class="v-traducao" role="status">Abrindo…</p>{/if}
+    {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     {#if partes.length > 1}
-      <section class="bloco">
+      <section class="v-secao">
         <h2>Escolha uma parte</h2>
-        <ul class="partes">{#each partes as p, n (n)}<li><button class="item" onclick={() => abrir(p)}><strong>{p.titulo}</strong><span>{p.palavras} palavras</span></button></li>{/each}</ul>
+        <ul class="v-linhas">{#each partes as p, n (n)}<li><button onclick={() => abrir(p)}><span>{p.titulo}</span><small>{p.palavras.toLocaleString("pt-BR")} palavras</small></button></li>{/each}</ul>
       </section>
     {/if}
   {:else}
-    <section class="bloco">
-      <h2>Palavras novas, das mais comuns para as mais raras</h2>
-      {#if !novas.length}<p>Nenhuma palavra nova: você conhece tudo neste texto.</p>{/if}
-      <ul class="novas">
-        {#each novas.slice(0, 40) as n (n.lema)}
-          <li><label class:marcada={escolhidas.has(n.lema)}><input type="checkbox" checked={escolhidas.has(n.lema)} onchange={() => alternar(n.lema)} /> <span lang="en">{n.lema}</span>{#if guardadas.has(n.lema)} ✓{/if}</label></li>
-        {/each}
-      </ul>
-      <div class="acoes">
-        <button class="botao principal" disabled={!escolhidas.size} onclick={() => (fabrica = [...escolhidas])}>Criar cartões ({escolhidas.size})</button>
-        <button class="botao" disabled={!escolhidas.size} onclick={guardarEscolhidas}>Guardar para depois</button>
+    {#if cob}
+      <div>
+        <h2 class="v-pergunta">Você conhece {Math.round(cob.pct)}% das palavras</h2>
+        <p class="v-explica">{cob.pct >= 98 ? "Leitura fácil: dá para ler sem parar." : cob.pct >= 95 ? "Bom para aprender lendo: poucas palavras novas." : cob.pct >= 90 ? "Exigente: vale ler com o dicionário." : "Difícil para agora: muitas palavras novas por linha."}</p>
       </div>
-    </section>
-    <section class="bloco">
-      <h2>O texto</h2>
-      <TocadorFrases {frases} />
+    {/if}
+    <TocadorFrases {frases} />
+    <section class="v-secao">
+      <h2>{novas.length ? `${novas.length} ${novas.length === 1 ? "palavra nova" : "palavras novas"}` : "Nenhuma palavra nova"}</h2>
+      {#if novas.length}
+        <p class="v-traducao">Das mais comuns para as mais raras. Escolha as que viram cartão.</p>
+        <div class="v-fichas" role="group" aria-label="Palavras novas" lang="en">
+          {#each novas.slice(0, 40) as n (n.lema)}<button aria-pressed={escolhidas.has(n.lema)} title={guardadas.has(n.lema) ? "Já guardada" : undefined} onclick={() => alternar(n.lema)}>{n.lema}</button>{/each}
+        </div>
+        <div class="fazer">
+          <button class="v-contorno" disabled={!escolhidas.size} onclick={() => (fabrica = [...escolhidas])}>Criar {escolhidas.size === 1 ? "1 cartão" : `${escolhidas.size} cartões`}</button>
+          <button class="v-quieto" disabled={!escolhidas.size || [...escolhidas].every((l) => guardadas.has(l))} onclick={guardarEscolhidas}>{escolhidas.size && [...escolhidas].every((l) => guardadas.has(l)) ? "Guardadas" : "Guardar para depois"}</button>
+        </div>
+      {/if}
     </section>
     {#if perguntas}
-      {#if perguntas.length}<PerguntasTexto {perguntas} onfim={fim} />{:else}<p>Texto curto demais para perguntas.</p>{/if}
+      {#if perguntas.length}<PerguntasTexto {perguntas} onfim={fim} />{:else}<p class="v-traducao">Texto curto demais para perguntas.</p>{/if}
     {:else if resultado}
-      <section class="bloco"><h2>{resultado.acertos} de {resultado.total} certas</h2><button class="botao" onclick={fazerPerguntas}>Outras perguntas</button></section>
+      <Fim numero="{resultado.acertos} de {resultado.total}" titulo="perguntas certas" certas={resultado.acertos} total={resultado.total}>
+        {#snippet acoes()}
+          <button class="v-grande" onclick={fazerPerguntas}>Outras perguntas</button>
+          <button class="v-quieto" onclick={() => (parte = null)}>Outro texto</button>
+        {/snippet}
+      </Fim>
     {:else}
-      <button class="botao principal" onclick={fazerPerguntas}>Responder às perguntas</button>
+      <button class="v-grande" onclick={fazerPerguntas}>Responder às perguntas</button>
     {/if}
   {/if}
 </Exercicio>
 {/if}
 
 <style>
-  label[for="licao-texto"] { font-weight: 600; }
-  textarea { font: inherit; font-size: var(--t0); padding: 10px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); width: 100%; box-sizing: border-box; }
-  .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .arquivo { position: relative; }
-  .arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .partes { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--e2); max-height: 50vh; overflow-y: auto; }
-  .item { width: 100%; text-align: left; font: inherit; color: var(--tinta); background: var(--papel); border: 0; border-radius: var(--r-controle); padding: var(--e2) var(--e3); cursor: pointer; display: flex; justify-content: space-between; gap: var(--e2); }
-  .item span { color: var(--grafite); font-size: var(--t-1); }
-  .novas { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .novas label { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linha-forte); cursor: pointer; }
-  .novas label.marcada { box-shadow: inset 0 0 0 2px var(--marca); }
+  .fazer { display: grid; gap: 4px; }
 </style>

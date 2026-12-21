@@ -139,7 +139,7 @@
 
     {#if recomendado}
       <button class="v-destaque" onclick={() => abrir(recomendado.c.ex, recomendado.c.arg)}>
-        <strong>{recomendado.c.titulo}</strong><span>{recomendado.c.texto} {recomendado.motivo} {recomendado.c.min} min</span></button>
+        <strong>{recomendado.c.titulo}</strong><span>{recomendado.c.texto} {recomendado.c.min} min</span><b class="ir">Começar</b></button>
     {/if}
 
     {#if pendentes || guardadas || destaquesHoje}
