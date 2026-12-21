@@ -7,11 +7,15 @@
   import { onMount, type Snippet } from "svelte";
   import Icone from "./Icone.svelte";
 
-  let { titulo, onfechar, children, rodape, alta = false }: {
+  let { titulo, onfechar, children, rodape, topo, podeFechar, alta = false }: {
     titulo: string;
     onfechar: () => void;
     children: Snippet;
     rodape?: Snippet;
+    /** o que vai no lugar do título e do fechar (formulários: Cancelar, título, Salvar) */
+    topo?: Snippet<[() => void]>;
+    /** antes de fechar por Esc, toque fora ou puxão: falso segura a folha aberta */
+    podeFechar?: () => boolean;
     /** quase a tela toda no celular (formulários) */
     alta?: boolean;
   } = $props();
@@ -21,6 +25,8 @@
     caixa.showModal();
     return () => { if (caixa?.open) caixa.close(); };
   });
+
+  const fechar = () => { if (podeFechar && !podeFechar()) { puxado = 0; return; } caixa.close(); };
 
   let inicio = 0;
   let puxado = $state(0);
@@ -37,17 +43,20 @@
   function soltar() {
     if (!puxando) return;
     puxando = false;
-    if (puxado > 90) caixa.close();
+    if (puxado > 90) fechar();
     else puxado = 0;
   }
 </script>
 
 <dialog bind:this={caixa} class="folha" class:alta aria-label={titulo} onclose={onfechar}
-  onclick={(e) => { if (e.target === caixa) caixa.close(); }} style:translate={puxado ? `0 ${puxado}px` : undefined}>
+  oncancel={(e) => { if (e.target !== caixa) return; e.preventDefault(); fechar(); }}
+  onclick={(e) => { if (e.target === caixa) fechar(); }} style:translate={puxado ? `0 ${puxado}px` : undefined}>
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="cabeca" onpointerdown={pegar} onpointermove={puxar} onpointerup={soltar} onpointercancel={soltar}>
-    <h2>{titulo}</h2>
-    <button class="fecha" onclick={() => caixa.close()} aria-label="Fechar"><Icone nome="fechar" tamanho={22} /></button>
+    {#if topo}{@render topo(fechar)}{:else}
+      <h2>{titulo}</h2>
+      <button class="fecha" onclick={fechar} aria-label="Fechar"><Icone nome="fechar" tamanho={22} /></button>
+    {/if}
   </div>
   <div class="miolo">{@render children()}</div>
   {#if rodape}<div class="rodape">{@render rodape()}</div>{/if}
@@ -62,8 +71,14 @@
   @keyframes veu { from { opacity: 0; } }
   .cabeca { flex: none; position: relative; display: flex; align-items: center; gap: var(--e2); min-height: 70px; padding: 18px 8px 6px 22px; touch-action: none; }
   .cabeca::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--campo); }
-  h2 { flex: 1; margin: 0; font-size: 20px; font-weight: 730; line-height: 1.2; }
   .fecha { width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
+  /* o topo dos formulários: três partes, o título no meio */
+  .cabeca :global(.texto), .cabeca :global(.acima) { min-height: 44px; border: 0; font: inherit; font-size: 16px; cursor: pointer; }
+  .cabeca :global(.texto) { padding: 0 8px 0 0; background: none; color: var(--grafite); font-weight: 620; }
+  .cabeca :global(.acima) { margin-right: 14px; padding: 0 16px; border-radius: 12px; background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
+  .cabeca :global(.acima:disabled) { background: var(--superficie-2); color: var(--nevoa); cursor: default; }
+  .cabeca :global(h2) { flex: 1; margin: 0; font-size: 20px; font-weight: 730; line-height: 1.2; }
+  .cabeca :global(.texto + h2) { text-align: center; font-size: 18px; }
   .miolo { flex: 1; min-height: 0; overflow: auto; padding: 4px 22px 22px; overscroll-behavior: contain; }
   .miolo:last-child { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
   .rodape { flex: none; display: grid; gap: 4px; padding: 12px 22px calc(16px + env(safe-area-inset-bottom)); }

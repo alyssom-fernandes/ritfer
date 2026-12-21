@@ -662,7 +662,7 @@
       <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): abrem no navegador, que leva a palavra pesquisada.</li>
       <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho; para onde vão depois é escolha sua.</li>
     </ul>
-    <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Relatórios, Prática de inglês.</p>
+    <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Progresso, Prática de inglês.</p>
   </section>
   {/if}
 

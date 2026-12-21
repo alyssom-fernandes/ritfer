@@ -268,7 +268,7 @@ export const nucleo = {
   ttsAnexar: (note_id: number, campo: number, som: string, trocar: boolean) =>
     pedir<{ ok: boolean; mudou: boolean }>({ m: "tts_anexar", note_id, campo, som, trocar }),
   estado: () => pedir<Estado>({ m: "estado" }),
-  baralhos: () => pedir<{ atual: number; baralhos: Baralho[] }>({ m: "baralhos" }),
+  baralhos: () => pedir<{ atual: number; baralhos: Baralho[]; voltas?: Record<string, number> }>({ m: "baralhos" }),
   escolherBaralho: (deck_id: number) => pedir({ m: "escolher_baralho", deck_id }),
   fila: () => pedir<Fila>({ m: "fila" }),
   responder: (card_id: number, nota: 1 | 2 | 3 | 4, tempo_ms: number) =>
@@ -489,7 +489,17 @@ async function pedirNovo<T>(pedido: Pedido): Promise<T> {
   }
 }
 
+/** As opções principais de um baralho (opcoes.rs). `retencao` é nula sem o FSRS. */
+export interface Opcoes {
+  nome: string; novos: number; revisoes: number; retencao: number | null;
+  predefinicao: string; baralhos: number; dias_sem_otimizar: number | null;
+}
+
 export const navegador = {
+  /** cria um baralho vazio; "::" separa os subbaralhos */
+  criarBaralho: (nome: string) => pedirNovo<{ id: number; existia: boolean }>({ m: "baralho_criar", nome }),
+  opcoes: (deck_id: number) => pedirNovo<Opcoes>({ m: "opcoes_ler", deck_id }),
+  gravarOpcoes: (deck_id: number, o: { novos?: number; revisoes?: number; retencao?: number }) => pedirNovo<Opcoes>({ m: "opcoes_gravar", deck_id, ...o }),
   opcoesNovoCartao: () => pedirNovo<OpcoesNovoCartao>({ m: "novo_cartao_opcoes" }),
   /** `tipo`: o id de um tipo da coleção ou `{ estoque }` de um tipo padrão que falta;
    *  `baralho`: o id ou um nome (criado se não existir) */

@@ -7,6 +7,8 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
+  import Folha from "./Folha.svelte";
+  import Dialogo from "./Dialogo.svelte";
   import { nucleo, type Nota } from "./nucleo";
 
   let { alvo, onfechar, onsalvou, onexcluir }: {
@@ -17,7 +19,7 @@
     onexcluir?: (note_id: number) => void;
   } = $props();
 
-  let caixa: HTMLDialogElement;
+  let corpo = $state<HTMLFormElement>();
   let nota = $state<Nota | null>(null);
   let campos = $state<string[]>([]);
   let etiquetas = $state("");
@@ -25,7 +27,6 @@
   let salvando = $state(false);
 
   onMount(() => {
-    caixa.showModal();
     nucleo.notaLer(alvo).then(
       (n) => {
         nota = n;
@@ -33,7 +34,7 @@
         etiquetas = n.etiquetas.join(" ");
         // o foco vai para o primeiro campo, com o cursor no fim
         requestAnimationFrame(() => {
-          const t = caixa.querySelector<HTMLTextAreaElement>("textarea");
+          const t = corpo?.querySelector<HTMLTextAreaElement>("textarea");
           t?.focus();
           t?.setSelectionRange(t.value.length, t.value.length);
         });
@@ -48,7 +49,7 @@
     erro = "";
     try {
       const r = await nucleo.notaGravar(nota.note_id, campos, etiquetas.split(/\s+/).filter(Boolean));
-      caixa.close();
+      onfechar();
       onsalvou(r.mudou);
     } catch (e) {
       erro = `Não foi salvo: ${e instanceof Error ? e.message : e}`;
@@ -57,15 +58,22 @@
     }
   }
 
-  /** A caixa de texto cresce com o conteúdo, até um limite; depois rola. */
-  function crescer(el: HTMLTextAreaElement) {
-    const ajustar = () => {
-      el.style.height = "auto";
-      el.style.height = `${Math.min(el.scrollHeight + 2, 320)}px`;
-    };
+  /** A caixa de texto cresce com o conteúdo, até o limite do CSS; depois rola. */
+  function crescer(el: HTMLTextAreaElement, _valor: string) {
+    const ajustar = () => { el.style.height = "auto"; el.style.height = `${el.scrollHeight + 2}px`; };
     requestAnimationFrame(ajustar);
-    el.addEventListener("input", ajustar);
-    return { destroy: () => el.removeEventListener("input", ajustar) };
+    return { update: ajustar };
+  }
+  const NOMES: Record<string, string> = { Front: "Frente", Back: "Verso", Text: "Texto", "Back Extra": "Verso extra", Extra: "Extra" };
+  /** frente e verso ficam no cartão; um tipo de um campo só, ou de lacunas, usa uma face */
+  const nasFaces = $derived(!nota ? 0 : /\{\{c\d+::/.test(campos[0] ?? "") ? 1 : Math.min(2, nota.campos.length));
+  const comHtml = $derived(campos.some((c) => /<\w|&\w+;/.test(c)));
+  let descartar = $state(false);
+  const mudou = $derived(!!nota && (nota.campos.some((c, i) => c.valor !== campos[i]) || nota.etiquetas.join(" ") !== etiquetas.trim()));
+  function podeFechar(): boolean {
+    if (!mudou || salvando) return !salvando;
+    descartar = true;
+    return false;
   }
 
   function tecla(e: KeyboardEvent) {
@@ -76,102 +84,46 @@
   }
 </script>
 
-<dialog
-  bind:this={caixa}
-  class="editar"
-  aria-labelledby="t-editar"
-  onclose={onfechar}
-  onkeydown={tecla}
-  onclick={(e) => { if (e.target === caixa) caixa.close(); }}
->
-  <form method="dialog" onsubmit={(e) => { e.preventDefault(); salvar(); }}>
-    <header>
-      <h2 id="t-editar">Editar a nota</h2>
-      {#if nota}
-        <p class="sub">
-          {nota.tipo}{#if nota.cartoes > 1}{" "}· a mudança vale para os {nota.cartoes} cartões desta nota{/if}
-        </p>
-      {/if}
-    </header>
+<svelte:window onkeydown={tecla} />
 
+<Folha titulo="Editar cartão" alta {podeFechar} {onfechar}>
+  {#snippet topo(fechar)}
+    <button type="button" class="texto" onclick={fechar}>Cancelar</button>
+    <h2>Editar cartão</h2>
+    <button type="submit" form="form-editar" class="acima" disabled={!mudou || salvando}>{salvando ? "Salvando…" : "Salvar"}</button>
+  {/snippet}
+
+  <form id="form-editar" bind:this={corpo} onsubmit={(e) => { e.preventDefault(); salvar(); }}>
+    {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     {#if nota}
-      <div class="campos">
-        {#each nota.campos as c, i (c.nome)}
-          <label>
-            <span class="nome">{c.nome}</span>
-            <textarea bind:value={campos[i]} use:crescer rows="2" spellcheck="true"></textarea>
-          </label>
+      <div class="v-escreve">
+        {#each nota.campos.slice(0, nasFaces) as c, i (c.nome)}
+          <label class="face"><span class="rotulo">{NOMES[c.nome] ?? c.nome}</span>
+            <textarea bind:value={campos[i]} use:crescer={campos[i]} rows="2" spellcheck="true"></textarea></label>
         {/each}
-        <label>
-          <span class="nome">Etiquetas <span class="dica">separadas por espaço</span></span>
-          <input bind:value={etiquetas} autocomplete="off" spellcheck="false" />
-        </label>
       </div>
-      <p class="nota">O texto é o HTML do Anki: negrito é <code>&lt;b&gt;</code>, quebra de linha é <code>&lt;br&gt;</code>.</p>
+      {#each nota.campos.slice(nasFaces) as c, k (c.nome)}
+        <label class="v-campo"><span>{NOMES[c.nome] ?? c.nome}</span>
+          <textarea bind:value={campos[k + nasFaces]} use:crescer={campos[k + nasFaces]} rows="1" spellcheck="true"></textarea></label>
+      {/each}
+      <label class="v-campo"><span>Etiquetas</span>
+        <input bind:value={etiquetas} placeholder="Separadas por espaço" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
+      <p class="v-apoio">Editar não muda a data da revisão.{#if nota.cartoes > 1}{" "}A mudança vale para os {nota.cartoes} cartões desta nota.{/if}{#if comHtml}{" "}O texto entre &lt; e &gt; é formatação: &lt;b&gt; é negrito, &lt;br&gt; quebra a linha.{/if}</p>
+      {#if onexcluir}<button type="button" class="v-quieto v-perigo excluir" onclick={() => { const id = nota!.note_id; onfechar(); onexcluir(id); }}>Excluir cartão</button>{/if}
     {:else if !erro}
-      <p class="carregando" aria-busy="true">Abrindo a nota…</p>
+      <p class="v-apoio" aria-busy="true">Abrindo o cartão…</p>
     {/if}
-
-    {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
-
-    <footer>
-      {#if onexcluir && nota}
-        <button type="button" class="botao excluir" onclick={() => { const id = nota!.note_id; caixa.close(); onexcluir(id); }}>Excluir</button>
-      {/if}
-      <button type="button" class="botao" onclick={() => caixa.close()}>Cancelar <kbd>Esc</kbd></button>
-      <button type="submit" class="botao principal" disabled={!nota || salvando}>
-        {salvando ? "Salvando…" : "Salvar"} <kbd>Ctrl Enter</kbd>
-      </button>
-    </footer>
   </form>
-</dialog>
+</Folha>
+
+{#if descartar}
+  <Dialogo titulo="Descartar a mudança?" onfechar={() => (descartar = false)}>
+    <p>O que você escreveu ainda não foi salvo.</p>
+    <button class="v-grande" onclick={() => (descartar = false)}>Continuar editando</button>
+    <button class="v-quieto v-perigo" onclick={() => { descartar = false; onfechar(); }}>Descartar</button>
+  </Dialogo>
+{/if}
 
 <style>
-  .editar {
-    width: min(640px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-    padding: 0;
-    border: 0;
-    border-radius: var(--r-palco);
-    background: var(--superficie);
-    color: var(--tinta);
-    box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
-  }
-  .editar::backdrop { background: var(--veu); }
-  @media (prefers-reduced-motion: no-preference) {
-    .editar[open] { animation: abre var(--d-media) var(--mola); }
-    @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
-  }
-  form { display: grid; gap: var(--e4); padding: var(--e5); }
-  h2 { margin: 0; font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.015em; }
-  .sub { margin: 2px 0 0; color: var(--grafite); }
-  .campos { display: grid; gap: var(--e4); }
-  label { display: grid; gap: 6px; }
-  .nome { font-size: var(--t-1); font-weight: 600; color: var(--grafite); }
-  .dica { font-weight: 450; }
-  textarea, input {
-    font: inherit;
-    font-size: max(1rem, var(--t0));
-    color: var(--tinta);
-    background: var(--papel);
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--r-controle);
-    padding: 10px 12px;
-    width: 100%;
-    resize: vertical;
-    line-height: 1.45;
-  }
-  textarea:focus-visible, input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .nota, .carregando { margin: 0; font-size: var(--t-1); color: var(--grafite); }
-  code { font-size: 0.95em; }
-  .erro { margin: 0; padding: 10px 14px; border-radius: var(--r-controle); box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
-  footer { display: flex; justify-content: flex-end; gap: var(--e2); flex-wrap: wrap; }
-  /* os botões comuns das páginas (.botao e .botao.principal, em tokens.css), como no resto do app (07-15) */
-  footer .botao { min-height: 44px; }
-  .excluir { margin-right: auto; color: var(--nota-1-texto); }
-  @media (max-width: 35em) {
-    form { padding: var(--e4); }
-    footer .botao { flex: 1; }
-    footer kbd { display: none; }
-  }
+  .excluir { margin-top: 14px; }
 </style>

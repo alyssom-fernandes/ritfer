@@ -1,0 +1,129 @@
+// Ritfer: criar um baralho vazio, as opções principais de um baralho e quando cada um volta.
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+//
+// As opções passam pelo mesmo caminho da tela do Anki (`get_deck_configs_for_update` e
+// `update_deck_configs`): é ele que recalcula a memória dos cartões quando a retenção muda. O
+// Anki guarda cada valor na predefinição, que pode servir a vários baralhos, ou só no baralho;
+// aqui se escreve onde o valor que vale já está.
+
+use anyhow::anyhow;
+use anyhow::bail;
+use anki_proto::deck_config::DeckConfigsForUpdate;
+use anki_proto::deck_config::UpdateDeckConfigsRequest;
+use anki_proto::decks::DeckId;
+use serde_json::json;
+use serde_json::Value;
+
+use crate::texto;
+use crate::Nucleo;
+use crate::Result;
+use crate::DECKS;
+
+const SERVICO: &str = "BackendDeckConfigService";
+
+impl Nucleo {
+    /// `{"m": "baralho_criar", "nome"}`: `{id, existia}`. "::" separa os subbaralhos, como no Anki.
+    pub(crate) fn baralho_criar(&self, p: &Value) -> Result<Value> {
+        let nome = texto(p, "nome")?;
+        let nome = nome.trim();
+        if nome.is_empty() {
+            bail!("falta o nome do baralho");
+        }
+        let existia = self
+            .ponte
+            .chamar::<DeckId>(DECKS, "get_deck_id_by_name", &anki_proto::generic::String { val: nome.into() })
+            .is_ok_and(|d| d.did != 0);
+        Ok(json!({ "id": self.baralho_por_nome(nome)?, "existia": existia }))
+    }
+
+    /// Daqui a quantos dias volta o próximo cartão de cada baralho (sem os filhos): `{"<id>": dias}`.
+    /// Só os que voltam depois de hoje; um cartão emprestado a um filtrado conta no baralho dele.
+    pub(crate) fn proximas_voltas(&self, dia_de_hoje: u32) -> Result<Value> {
+        let linhas = self.ponte.consultar(
+            "select case when odid then odid else did end as d, min(case when odid then odue else due end) - ?1 as dias
+             from cards where queue in (2, 3) group by d having dias > 0",
+            json!([dia_de_hoje]),
+        )?;
+        let mapa: serde_json::Map<String, Value> = linhas
+            .into_iter()
+            .filter_map(|l| Some((l.first()?.as_i64()?.to_string(), l.get(1)?.clone())))
+            .collect();
+        Ok(Value::Object(mapa))
+    }
+
+    fn opcoes_do_anki(&self, did: i64) -> Result<DeckConfigsForUpdate> {
+        self.ponte.chamar(SERVICO, "get_deck_configs_for_update", &DeckId { did })
+    }
+
+    /// `{"m": "opcoes_ler", "deck_id"}`: novos e revisões por dia, a retenção desejada (nula sem o
+    /// FSRS), a predefinição e a quantos baralhos ela serve.
+    pub(crate) fn opcoes_ler(&self, p: &Value) -> Result<Value> {
+        let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
+        let o = self.opcoes_do_anki(did)?;
+        let atual = o.current_deck.as_ref().ok_or_else(|| anyhow!("baralho sem opções"))?;
+        let limites = atual.limits.unwrap_or_default();
+        let extra = o
+            .all_config
+            .iter()
+            .find(|c| c.config.as_ref().is_some_and(|x| x.id == atual.config_id))
+            .ok_or_else(|| anyhow!("predefinição não encontrada"))?;
+        let config = extra.config.as_ref().ok_or_else(|| anyhow!("predefinição vazia"))?;
+        let c = config.config.as_ref().ok_or_else(|| anyhow!("predefinição vazia"))?;
+        Ok(json!({
+            "nome": atual.name,
+            "novos": limites.new.unwrap_or(c.new_per_day),
+            "revisoes": limites.review.unwrap_or(c.reviews_per_day),
+            "retencao": o.fsrs.then(|| (limites.desired_retention.unwrap_or(c.desired_retention) * 100.0).round() as i64),
+            "predefinicao": config.name,
+            "baralhos": extra.use_count,
+            "dias_sem_otimizar": o.fsrs.then_some(o.days_since_last_fsrs_optimize),
+        }))
+    }
+
+    /// `{"m": "opcoes_gravar", "deck_id", "novos"?, "revisoes"?, "retencao"?}`: grava só o que veio.
+    /// As datas já marcadas ficam (`fsrs_reschedule` desligado, o padrão do Anki). Dá para desfazer.
+    pub(crate) fn opcoes_gravar(&self, p: &Value) -> Result<Value> {
+        let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
+        let o = self.opcoes_do_anki(did)?;
+        let atual = o.current_deck.ok_or_else(|| anyhow!("baralho sem opções"))?;
+        let mut limites = atual.limits.unwrap_or_default();
+        let mut config = o
+            .all_config
+            .into_iter()
+            .filter_map(|c| c.config)
+            .find(|c| c.id == atual.config_id)
+            .ok_or_else(|| anyhow!("predefinição não encontrada"))?;
+        let c = config.config.as_mut().ok_or_else(|| anyhow!("predefinição vazia"))?;
+        let numero = |campo: &str, max: i64| p[campo].as_i64().map(|v| v.clamp(0, max) as u32);
+        if let Some(v) = numero("novos", 9999) {
+            if limites.new.is_some() { limites.new = Some(v) } else { c.new_per_day = v }
+        }
+        if let Some(v) = numero("revisoes", 9999) {
+            if limites.review.is_some() { limites.review = Some(v) } else { c.reviews_per_day = v }
+        }
+        if let Some(v) = p["retencao"].as_i64() {
+            // a faixa que o Anki aceita
+            let v = v.clamp(70, 99) as f32 / 100.0;
+            if limites.desired_retention.is_some() { limites.desired_retention = Some(v) } else { c.desired_retention = v }
+        }
+        let _: anki_proto::collection::OpChanges = self.ponte.chamar(
+            SERVICO,
+            "update_deck_configs",
+            &UpdateDeckConfigsRequest {
+                target_deck_id: did,
+                configs: vec![config],
+                removed_config_ids: vec![],
+                mode: 0,
+                card_state_customizer: o.card_state_customizer,
+                limits: Some(limites),
+                new_cards_ignore_review_limit: o.new_cards_ignore_review_limit,
+                fsrs: o.fsrs,
+                apply_all_parent_limits: o.apply_all_parent_limits,
+                fsrs_reschedule: false,
+                fsrs_health_check: o.fsrs_health_check,
+            },
+        )?;
+        self.opcoes_ler(p)
+    }
+}

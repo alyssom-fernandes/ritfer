@@ -89,9 +89,23 @@ const TELAS = [
   ["verso", async (p) => { await p.click(".mostrar"); await p.waitForSelector(".palco.virado"); await p.waitForTimeout(500); }],
   ["este cartão", async (p) => { await p.click("[aria-label^='Mais ações']"); await p.waitForTimeout(350); }],
   ["frase nova", async (p) => { const b = p.locator("dialog button:has-text('Frase nova')"); if (!(await b.count())) { await p.keyboard.press("Escape"); return false; } await b.click(); await p.waitForTimeout(1500); }],
-  ["relatórios", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".kpis"); await p.waitForTimeout(500); }],
-  ["baralhos", area("baralhos")],
-  ["ler", aba("Ler")],
+  ["progresso", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".secoes"); await p.waitForTimeout(500); }],
+  ["progresso, tudo aberto", async (p) => { await p.evaluate(() => document.querySelectorAll(".secoes > details:not(.larga)").forEach((d) => (d.open = true))); await p.waitForTimeout(1500); }],
+  ["baralhos", async (p) => { await p.click("[data-tela=baralhos]:visible"); await p.waitForSelector(".baralho"); }],
+  ["ações do baralho", async (p) => { await p.locator(".baralho", { hasText: "Frases" }).first().click(); }],
+  ["opções do baralho", async (p) => { await p.click("dialog button:has-text('Opções')"); await p.waitForSelector(".v-numero"); }],
+  ["novo baralho", async (p) => { await p.click(".v-voltar"); await p.click("button:has-text('Novo baralho')"); }],
+  ["busca vazia", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".falsa"); }],
+  ["busca", async (p) => { await p.fill(".v-busca", "river"); await p.waitForSelector(".achado"); }],
+  ["busca com detalhes", async (p) => { await p.click(".v-elo:has-text('Detalhes')"); }],
+  ["seleção", async (p) => { await p.click(".v-elo:has-text('Menos')"); await p.click(".v-elo:has-text('Selecionar')"); await p.locator(".achado").first().click(); }],
+  ["mover para", async (p) => { await p.click(".lote button:has-text('Mover')"); await p.waitForSelector("dialog .v-linhas button"); }],
+  ["etiquetar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Etiquetar')"); }],
+  ["excluir", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Mais')"); await p.click("dialog button:has-text('Excluir')"); await p.waitForSelector("dialog .v-perigo"); }],
+  ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".v-elo:has-text('Pronto')"); await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve textarea"); }],
+  ["busca sem resultado", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.fill(".v-busca", "xyzabc"); await p.waitForSelector(".vazio"); }],
+  ["consultar", async (p) => { await p.click(".volta"); await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
+  ["ler", async (p) => { await p.click(".v-voltar"); await aba("Ler")(p); }],
   ["praticar", aba("Praticar")],
   ["trilha", aba("Trilha")],
   ["ajustes", area("dados")],
@@ -116,6 +130,7 @@ async function largura([w, h]) {
       for (const tema of ["dark", "light"]) {
         await p.emulateMedia({ colorScheme: tema });
         await p.waitForTimeout(nome === "frente" || nome === "verso" ? 450 : 120);
+        await p.evaluate(() => Promise.race([Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))]));
         vistas++;
         if (SO && !nome.includes(SO)) continue;
         const r = await p.evaluate(examina, w < 720);

@@ -33,7 +33,7 @@
   let rascunho = $state<Rascunho | null>(null);
   let baralhos = $state<string[]>([]);
   let baralho = $state(localStorage.getItem("ritfer:fabrica-baralho") ?? "");
-  // o cartão de ouvir: nunca, sempre, ou sorteado por palavra (o experimento de Relatórios, Prática de inglês)
+  // o cartão de ouvir: nunca, sempre, ou sorteado por palavra (o experimento de Progresso, Prática de inglês)
   type ModoOuvir = "nao" | "sim" | "sorteio";
   let audioPrimeiro = $state<ModoOuvir>((() => { const v = localStorage.getItem("ritfer:fabrica-audio-primeiro"); return v === "1" || v === "sim" ? "sim" : v === "sorteio" ? "sorteio" : "nao"; })());
   $effect(() => localStorage.setItem("ritfer:fabrica-audio-primeiro", audioPrimeiro));
@@ -261,7 +261,7 @@
           <option value="sorteio">Sortear por palavra (experimento)</option>
         </select>
       </label>
-      {#if audioPrimeiro === "sorteio"}<p class="nota">Metade das palavras, ao acaso, ganha o cartão de ouvir. Em Relatórios, Prática de inglês, você compara os dois grupos.</p>{/if}
+      {#if audioPrimeiro === "sorteio"}<p class="nota">Metade das palavras, ao acaso, ganha o cartão de ouvir. Em Progresso, Prática de inglês, você compara os dois grupos.</p>{/if}
       {/if}
     </div>
     {#if r.frase.enId.startsWith("ia-")}

@@ -11,11 +11,11 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import { navegador, type OpcoesNovoCartao } from "./nucleo";
-  import Dica from "./Dica.svelte";
+  import Folha from "./Folha.svelte";
+  import Dialogo from "./Dialogo.svelte";
 
   let { onfechar }: { onfechar: (criou: boolean) => void } = $props();
 
-  let caixa: HTMLDialogElement;
   let opcoes = $state<OpcoesNovoCartao | null>(null);
   /** "t<id>" para um tipo da coleção, "e<n>" para um tipo padrão que falta */
   let escolha = $state("");
@@ -106,10 +106,26 @@
     }
   }
 
-  onMount(() => {
-    caixa.showModal();
-    void carregar();
-  });
+  onMount(() => { void carregar(); });
+
+  /** o cartão ainda não criado não se perde num toque fora: pergunta antes */
+  let descartar = $state(false);
+  const escrito = $derived(campos.some((c) => c.trim()));
+  function podeFechar(): boolean {
+    if (!escrito || ocupado) return !ocupado;
+    descartar = true;
+    return false;
+  }
+  /** a caixa cresce com o texto, até o limite do CSS; depois rola */
+  function crescer(el: HTMLTextAreaElement, _valor: string) {
+    const ajustar = () => { el.style.height = "auto"; el.style.height = `${el.scrollHeight + 2}px`; };
+    requestAnimationFrame(ajustar);
+    return { update: ajustar };
+  }
+  /** nos tipos de pergunta e resposta, os dois primeiros campos são o próprio cartão */
+  const nasFaces = $derived(!tipo ? 0 : tipo.cloze ? 1 : Math.min(2, tipo.campos.length));
+  const nomeTipo = (t: { nome: string; estoque: number | null }) =>
+    (t.estoque === null ? null : ["Frente e verso", "Frente e verso, mais o invertido", "Frente e verso, invertido opcional", "Digitar a resposta", "Lacunas no texto"][t.estoque]) ?? t.nome;
 
   /** Ctrl+Shift+C do Anki: põe {{cN::…}} em volta da seleção, com N o próximo número
    *  (ou o mesmo do último, com Alt). Sem seleção, o cursor fica dentro da lacuna. */
@@ -175,10 +191,6 @@
     }
   }
 
-  function fechar() {
-    caixa.close();
-    onfechar(criados > 0);
-  }
   function tecla(e: KeyboardEvent) {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { criar(e); return; }
     if (tipo?.cloze && (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "c") {
@@ -188,139 +200,83 @@
   }
 </script>
 
-<dialog bind:this={caixa} class="novo" aria-labelledby="t-novo" onclose={() => onfechar(criados > 0)} onkeydown={tecla}>
-  <form onsubmit={criar}>
-    <header>
-      <h2 id="t-novo">Novo cartão</h2>
-    </header>
+<svelte:window onkeydown={tecla} />
 
+<Folha titulo="Novo cartão" alta {podeFechar} onfechar={() => onfechar(criados > 0)}>
+  {#snippet topo(fechar)}
+    <button type="button" class="texto" onclick={fechar}>{criados && !escrito ? "Fechar" : "Cancelar"}</button>
+    <h2>Novo cartão</h2>
+    <button type="submit" form="form-novo" class="acima" disabled={ocupado || !tipo || !campos[0]?.trim()}>{ocupado ? "Criando…" : "Criar"}</button>
+  {/snippet}
+
+  <form id="form-novo" onsubmit={criar}>
     {#if erroAbrir}
-      <p class="erro" role="alert">{erroAbrir}</p>
-      <div class="acoes-erro"><button type="button" class="botao" onclick={carregar}>Tentar de novo</button></div>
-    {:else if !opcoes}
-      <p class="carregando" aria-busy="true">Abrindo…</p>
+      <p class="v-erro" role="alert">{erroAbrir}</p>
+      <button type="button" class="v-contorno" onclick={carregar}>Tentar de novo</button>
+    {:else if !opcoes || !tipo}
+      <p class="v-apoio" aria-busy="true">Abrindo…</p>
     {:else}
-      <div class="linha">
-        <label>
-          <span class="nome">Tipo</span>
-          <select value={escolha} onchange={(e) => trocarTipo(e.currentTarget.value)}>
-            {#each lista as t (t.valor)}<option value={t.valor}>{t.nome}</option>{/each}
-          </select>
-        </label>
-        <div class="campo">
-          <span class="nome"><label for="campo-baralho">Baralho</label> <Dica rotulo="Sobre o baralho" texto="Escolha um da lista ou escreva um nome novo para criar o baralho. Use :: para um subbaralho, como em Inglês::Verbos." /></span>
-          <input id="campo-baralho" bind:value={baralho} list="lista-baralhos" autocomplete="off" />
-          <datalist id="lista-baralhos">
-            {#each nomesBaralhos as n (n)}<option value={n}></option>{/each}
-          </datalist>
-        </div>
-      </div>
-
-      {#if tipo}
-        {#each tipo.campos as nome, i (`${tipo.valor}-${i}`)}
-          {#if ehInverterOpcional(i)}
-            <label class="marcar">
-              <input type="checkbox" checked={!!campos[i]?.trim()} onchange={(e) => (campos[i] = e.currentTarget.checked ? "y" : "")} />
-              <span>Criar também o cartão invertido</span>
-            </label>
-          {:else}
-            <div class="campo">
-              <div class="rotulo-campo">
-                <label class="nome" for="campo-{i}">{nomeCampo(nome)}</label>
-                {#if tipo.cloze && i === 0}
-                  <span class="lacunas">
-                    <button type="button" class="botao lacuna" onpointerdown={(e) => e.preventDefault()} onclick={() => lacuna(i)}
-                      title="Nova lacuna (Ctrl+Shift+C)" aria-label="Nova lacuna"><span class="colchete">[…]</span></button>
-                    <button type="button" class="botao lacuna" onpointerdown={(e) => e.preventDefault()} onclick={() => lacuna(i, true)}
-                      title="Lacuna com o mesmo número (Ctrl+Shift+Alt+C)" aria-label="Lacuna com o mesmo número"><span class="colchete">[…]</span> igual</button>
-                  </span>
-                {/if}
-              </div>
-              <textarea id="campo-{i}" bind:this={caixas[i]} bind:value={campos[i]} rows="2"
-                placeholder={i === 0 ? (tipo.cloze ? "Ex.: A capital da França é {{c1::Paris}}." : "Ex.: Como se diz “cesta” em inglês?") : i === 1 && !tipo.cloze ? "Ex.: basket" : ""}></textarea>
-            </div>
-          {/if}
+      <div class="v-escreve">
+        {#each tipo.campos.slice(0, nasFaces) as nome, i (`${tipo.valor}-${i}`)}
+          <div class="face">
+            <span class="rotulo"><label for="campo-{i}">{nomeCampo(nome)}</label>
+              {#if tipo.cloze}
+                <span class="lacunas">
+                  <button type="button" onpointerdown={(e) => e.preventDefault()} onclick={() => lacuna(i)} title="Nova lacuna (Ctrl+Shift+C)">Lacuna</button>
+                  {#if /\{\{c\d+::/.test(campos[i] ?? "")}<button type="button" onpointerdown={(e) => e.preventDefault()} onclick={() => lacuna(i, true)} title="Lacuna com o mesmo número (Ctrl+Shift+Alt+C)">Junto da última</button>{/if}
+                </span>
+              {/if}
+            </span>
+            <textarea id="campo-{i}" bind:this={caixas[i]} bind:value={campos[i]} use:crescer={campos[i]} rows="2"
+              placeholder={i === 0 ? (tipo.cloze ? "Escreva a frase, marque a palavra e toque em Lacuna" : "O que você quer lembrar") : "A resposta"}></textarea>
+          </div>
         {/each}
-      {/if}
-      {#if avisos.length}<ul class="avisos-cartao" aria-live="polite">{#each avisos as a (a)}<li>{a}</li>{/each}</ul>{/if}
+      </div>
+      {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
+      {#if criados}<p class="criado" role="status"><b>{criados === 1 ? "Cartão criado" : `${criados} cartões criados`}.</b> Por último: {ultimo}</p>{/if}
+      {#if avisos.length}<ul class="avisos" aria-live="polite">{#each avisos as a (a)}<li>{a}</li>{/each}</ul>{/if}
 
-      <label>
-        <span class="nome">Etiquetas <span class="sub">separadas por espaço</span></span>
-        <input bind:value={etiquetas} autocomplete="off" spellcheck="false" autocapitalize="off" />
+      {#each tipo.campos.slice(nasFaces) as nome, k (`${tipo.valor}-${k + nasFaces}`)}
+        {@const i = k + nasFaces}
+        {#if ehInverterOpcional(i)}
+          <button type="button" class="v-op" role="checkbox" aria-checked={!!campos[i]?.trim()} onclick={() => (campos[i] = campos[i]?.trim() ? "" : "y")}>
+            <span>Criar também o invertido<em>Outro cartão, do verso para a frente</em></span><i class="v-chave"></i></button>
+        {:else}
+          <label class="v-campo"><span>{nomeCampo(nome)}</span>
+            <textarea bind:this={caixas[i]} bind:value={campos[i]} use:crescer={campos[i]} rows="1"></textarea></label>
+        {/if}
+      {/each}
+
+      <label class="v-campo"><span>Baralho</span>
+        <input bind:value={baralho} list="lista-baralhos" autocomplete="off" />
+        <datalist id="lista-baralhos">{#each nomesBaralhos as n (n)}<option value={n}></option>{/each}</datalist>
+        {#if baralho.trim() && !nomesBaralhos.includes(baralho.trim())}<small class="v-apoio">Baralho novo: nasce com este cartão.</small>{/if}
+      </label>
+      <label class="v-campo"><span>Tipo</span>
+        <select value={escolha} onchange={(e) => trocarTipo(e.currentTarget.value)}>
+          {#each lista as t (t.valor)}<option value={t.valor}>{nomeTipo(t)}</option>{/each}
+        </select>
+      </label>
+      <label class="v-campo"><span>Etiquetas</span>
+        <input bind:value={etiquetas} placeholder="Separadas por espaço" autocomplete="off" spellcheck="false" autocapitalize="off" />
       </label>
     {/if}
-
-    {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
-    {#if criados}
-      <p class="feito" role="status">{criados === 1 ? "1 cartão criado" : `${criados} cartões criados`}: “{ultimo}”.</p>
-    {/if}
-
-    <footer>
-      <button type="button" class="botao" onclick={fechar}>{criados ? "Fechar" : "Cancelar"}</button>
-      <button type="submit" class="botao principal" disabled={ocupado || !tipo}>{ocupado ? "Criando…" : "Criar"} <kbd>Ctrl Enter</kbd></button>
-    </footer>
   </form>
-</dialog>
+</Folha>
+
+{#if descartar}
+  <Dialogo titulo="Descartar o que você escreveu?" onfechar={() => (descartar = false)}>
+    <p>O cartão ainda não foi criado.</p>
+    <button class="v-grande" onclick={() => (descartar = false)}>Continuar escrevendo</button>
+    <button class="v-quieto v-perigo" onclick={() => { descartar = false; onfechar(criados > 0); }}>Descartar</button>
+  </Dialogo>
+{/if}
 
 <style>
-  .novo {
-    width: min(620px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-    padding: 0;
-    border: 0;
-    border-radius: var(--r-palco);
-    background: var(--superficie);
-    color: var(--tinta);
-    box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
-  }
-  .novo::backdrop { background: var(--veu); }
-  @media (prefers-reduced-motion: no-preference) {
-    .novo[open] { animation: abre var(--d-media) var(--mola); }
-    @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
-  }
-  form { display: grid; gap: var(--e4); padding: var(--e5); }
-  h2 { margin: 0; font-size: var(--t2); letter-spacing: -0.015em; }
-  label, .campo { display: grid; gap: 6px; }
-  .nome label { display: inline; }
-  .nome { font-size: var(--t-1); font-weight: 650; color: var(--grafite); display: flex; align-items: center; gap: 4px; }
-  .sub { font-weight: 450; }
-  textarea, input:not([type="checkbox"]), select {
-    font: inherit;
-    font-size: max(1rem, var(--t0));
-    color: var(--tinta);
-    background: var(--papel);
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--r-controle);
-    padding: 10px 12px;
-    width: 100%;
-    resize: vertical;
-    line-height: 1.45;
-    min-height: 44px;
-  }
-  textarea::placeholder, input::placeholder { color: var(--grafite); opacity: 0.85; }
-  textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4); align-items: end; }
-  .rotulo-campo { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e2); min-height: 24px; }
-  .lacunas { display: flex; gap: 6px; }
-  .lacuna { padding: 4px 12px; font-weight: 600; }
-  .colchete { font-family: ui-monospace, monospace; font-weight: 700; }
-  .marcar { display: flex; gap: var(--e2); align-items: center; cursor: pointer; min-height: 44px; }
-  .marcar input { width: 20px; height: 20px; margin: 0; accent-color: var(--marca); flex: none; }
-  .erro, .feito { margin: 0; padding: 10px 14px; border-radius: var(--r-controle); }
-  .erro { box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
-  .feito { box-shadow: inset 3px 0 0 var(--nota-3), inset 0 0 0 1px var(--linha); }
-  .carregando { margin: 0; color: var(--grafite); }
-  .acoes-erro { display: flex; }
-  footer { display: flex; justify-content: flex-end; gap: var(--e2); flex-wrap: wrap; }
-  /* os botões são os das páginas (.botao e .botao.principal, em tokens.css): o mesmo par em
-     todos os diálogos */
-  footer .botao { padding: 11px 18px; min-height: 44px; }
-  @media (pointer: coarse) { .lacuna { min-height: 44px; min-width: 44px; } }
-  @media (max-width: 35em) {
-    .linha { grid-template-columns: 1fr; }
-    form { padding: var(--e4); }
-    footer .botao { flex: 1; }
-    footer kbd { display: none; }
-  }
-  .avisos-cartao { margin: 0; padding-left: 1.1em; color: var(--quase-texto); font-size: var(--t-1); display: grid; gap: 2px; }
+  .lacunas { display: flex; gap: 6px; margin: -10px 0; }
+  .lacunas button { min-height: 44px; padding: 0 12px; border: 1.5px solid color-mix(in srgb, currentColor 50%, transparent); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .criado { margin: 0 0 18px; font-size: 15px; color: var(--grafite); overflow-wrap: anywhere; }
+  .criado b { color: var(--certo-texto); font-weight: 690; }
+  .avisos { margin: 0 0 18px; padding-left: 1.1em; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.4; color: var(--quase-texto); }
+  .v-op { margin-bottom: 18px; }
 </style>

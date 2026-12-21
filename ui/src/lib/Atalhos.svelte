@@ -6,7 +6,7 @@
 <script lang="ts">
   let { so }: { so?: string } = $props();
   const GRUPOS: { tela: string; itens: [string, string][] }[] = [
-    { tela: "Em qualquer tela", itens: [["Ctrl K ou /", "Buscar cartões"], ["Alt N", "Novo cartão"], ["Alt 1 a Alt 5", "Hoje, Inglês, Baralhos, Relatórios, Ajustes"], ["Esc", "Fechar a janela aberta"]] },
+    { tela: "Em qualquer tela", itens: [["Ctrl K ou /", "Buscar cartões"], ["Alt N", "Novo cartão"], ["Alt 1 a Alt 5", "Hoje, Inglês, Baralhos, Progresso, Ajustes"], ["Esc", "Fechar a janela aberta"]] },
     { tela: "Estudo", itens: [
       ["Espaço ou Enter", "Mostrar a resposta; depois, responder com o botão padrão"], ["1 2 3 4", "De novo, Difícil, Bom, Fácil"],
       ["Ctrl Z", "Desfazer"], ["R", "Ouvir de novo"], ["G", "Gravar a sua voz e comparar"], ["F", "Frase nova com a palavra do cartão"],

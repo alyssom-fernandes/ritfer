@@ -348,12 +348,12 @@ async function fluxosInterface(largura, altura) {
       }
       if (vazias.length) throw new Error(`seção(ões) sem conteúdo ou com rolagem lateral: ${vazias.join(", ")}`);
     });
-    await tela("Relatórios abrem", async () => {
+    await tela("Progresso abre", async () => {
       await area("relatorios");
-      await pg.waitForSelector("h1:has-text('Relatórios')", { timeout: 15000 });
+      await pg.waitForSelector(".progresso .secoes", { timeout: 15000 });
       await espera(1500);
     });
-    await tela("Relatórios: \"Gráficos completos do Anki\" abre", async () => {
+    await tela("Progresso: \"Gráficos completos do Anki\" abre", async () => {
       await pg.click("summary:has-text('Gráficos completos do Anki')");
       await pg.waitForSelector("iframe.pronto", { timeout: 45000 });
     });

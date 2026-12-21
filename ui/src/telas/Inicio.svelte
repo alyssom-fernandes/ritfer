@@ -1,10 +1,11 @@
 <!-- Hoje: um cartão com o que fazer agora, a semana e o que vem depois das revisões.
-     O ano de estudo e a sequência ficam em Relatórios; a árvore inteira, com a busca, em Baralhos. -->
+     O ano de estudo e a sequência ficam em Progresso; a árvore inteira, com a busca, em Baralhos. -->
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import Plano, { calcularPlano } from "../lib/Plano.svelte";
   import { atualizarEmblema } from "../lib/emblema";
   import Icone from "../lib/Icone.svelte";
+  import Carga from "../lib/Carga.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
@@ -125,7 +126,6 @@
     }
     proximos = lista;
   }
-  const maiorDia = $derived(Math.max(1, ...proximos.map((p) => p.n)));
   onMount(async () => {
     try {
       const [r, d] = await Promise.all([recomendacaoAgora(!temChaveIa()), destaquesVencidos()]);
@@ -418,11 +418,7 @@
       {#if proximos.length}
         <div class="so-largo">
           <h2>Próximos sete dias</h2>
-          <ul class="carga">
-            {#each proximos as p, i (i)}
-              <li><b>{numero.format(p.n)}</b><span class="pilha" aria-hidden="true">{#each { length: p.n ? Math.max(1, Math.round((p.n / maiorDia) * 8)) : 0 } as _, k (k)}<i></i>{/each}</span><span>{p.nome}</span></li>
-            {/each}
-          </ul>
+          <Carga dias={proximos} />
         </div>
       {/if}
       {#if !sincroniza}
@@ -488,13 +484,6 @@
   .so-aqui { margin: 0; font-size: 14.5px; color: var(--grafite); }
 
   .so-largo { display: none; }
-  .carga { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; min-height: 122px; margin: 16px 0 30px; padding: 0; list-style: none; }
-  .carga li { display: grid; justify-items: center; gap: 5px; font-size: 13px; color: var(--grafite); }
-  .carga b { color: var(--tinta); font-size: 14px; font-weight: 680; }
-  .pilha { display: grid; gap: 3px; }
-  .pilha i { width: 26px; height: 7px; border-radius: 2px; background: var(--peca); }
-  .carga li:first-child i { background: var(--marca); }
-
   /* uma tela com um assunto só: coleção vazia, falha */
   .inteira { max-width: 480px; min-height: calc(100dvh - 160px); margin: 0 auto; padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; }
   .inteira h1 { font-size: 35px; line-height: 1.05; }

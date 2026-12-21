@@ -288,3 +288,46 @@ fn oclusao_recusa_dois_pontos_no_nome() {
     }));
     assert!(r.unwrap_err().to_string().contains("nome de imagem inválido"));
 }
+
+/// Virada, etapa 2: criar baralho vazio, as opções principais e a próxima volta de cada baralho.
+#[test]
+fn opcoes_do_baralho() {
+    let pasta = Pasta::nova("opcoes");
+    let mut n = nucleo(&pasta, 30, None);
+    let novo = ok(&mut n, json!({ "m": "baralho_criar", "nome": " Viagem::Hotel " }));
+    assert_eq!(novo["existia"], false);
+    let id = novo["id"].as_i64().unwrap();
+    let de_novo = ok(&mut n, json!({ "m": "baralho_criar", "nome": "Viagem::Hotel" }));
+    assert_eq!((de_novo["id"].as_i64(), &de_novo["existia"]), (Some(id), &json!(true)));
+    let antes = ok(&mut n, json!({ "m": "opcoes_ler", "deck_id": id }));
+    assert_eq!(antes["novos"], 20);
+    let r = ok(&mut n, json!({ "m": "opcoes_gravar", "deck_id": id, "novos": 7 }));
+    assert_eq!(r["novos"], 7);
+    assert_eq!(r["revisoes"], antes["revisoes"], "o que não foi pedido não muda");
+    assert!(r["retencao"].is_null(), "sem o FSRS não há retenção a escolher");
+
+    // com o FSRS ligado, a retenção é lida, gravada e não mexe no resto; e o FSRS continua ligado
+    let _: anki_proto::collection::OpChanges = n
+        .ponte()
+        .chamar(
+            "BackendConfigService",
+            "set_config_json",
+            &anki_proto::config::SetConfigJsonRequest { key: "fsrs".into(), value_json: b"true".to_vec(), undoable: false },
+        )
+        .unwrap();
+    assert_eq!(ok(&mut n, json!({ "m": "opcoes_ler", "deck_id": id }))["retencao"], 90);
+    let r = ok(&mut n, json!({ "m": "opcoes_gravar", "deck_id": id, "retencao": 87 }));
+    assert_eq!((&r["retencao"], &r["novos"]), (&json!(87), &json!(7)));
+    assert_eq!(ok(&mut n, json!({ "m": "opcoes_ler", "deck_id": id }))["retencao"], 87);
+    assert_eq!(ok(&mut n, json!({ "m": "opcoes_gravar", "deck_id": id, "retencao": 10 }))["retencao"], 70, "a faixa do Anki");
+    assert!(ok(&mut n, json!({ "m": "baralhos" }))["voltas"].as_object().unwrap().is_empty());
+
+    // com um cartão respondido "Fácil", o baralho dele diz em quantos dias volta
+    let c = ok(&mut n, json!({ "m": "nota_criar", "baralho": "Verbos", "frente": "a", "verso": "b" }));
+    let did = c["deck_id"].as_i64().unwrap();
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": did }));
+    let cartao = ok(&mut n, json!({ "m": "fila" }))["cartao"]["id"].as_i64().unwrap();
+    ok(&mut n, json!({ "m": "responder", "card_id": cartao, "nota": 4, "tempo_ms": 900 }));
+    let voltas = ok(&mut n, json!({ "m": "baralhos" }))["voltas"].clone();
+    assert!(voltas[did.to_string()].as_i64().unwrap() > 0, "{voltas}");
+}

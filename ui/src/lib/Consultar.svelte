@@ -7,7 +7,6 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import Dica from "./Dica.svelte";
   import Icone from "./Icone.svelte";
   import PalcoCartao from "./PalcoCartao.svelte";
   import { nucleo, type Cartao } from "./nucleo";
@@ -52,35 +51,28 @@
 
 <svelte:window onkeydown={tecla} />
 
-<div class={embutido ? "consultar" : "pagina consultar"}>
-  <button class="voltar-pagina" onclick={onsair}><Icone nome="voltar" tamanho={18} /> {voltar}</button>
-  <header class="pagina-cabeca">
-    <div>
-      <h1 tabindex="-1" class="com-dica">Consultar: {titulo || baralho} <Dica rotulo="O que é consultar" texto="Rever sem contar: nada é respondido e as datas das revisões não mudam. Para aprender, Estudar (tentar lembrar antes de ver) funciona melhor." /></h1>
-      <p class="sub">Não conta como revisão.{#if cartoes.length}{" "}{i + 1} de {cartoes.length}{cartoes.length === 300 ? " (os primeiros 300)" : ""}.{/if}</p>
-    </div>
-    <div class="pagina-acoes"><button class="botao" onclick={embaralhar} disabled={cartoes.length < 2}>Embaralhar</button></div>
-  </header>
-  {#if carregando}<p class="nota">Abrindo os cartões…</p>
-  {:else if erro}<p role="alert">{erro}</p>
-  {:else if !atual}<p class="nota">Este baralho não tem cartões para consultar.</p>
+<div class={embutido ? "consultar" : "v-pagina consultar"}>
+  <button class="v-voltar" onclick={onsair}><Icone nome="voltar" tamanho={20} />{voltar}</button>
+  <h1 tabindex="-1" class="v-titulo">{titulo || baralho}</h1>
+  <p class="v-intro">Só olhar: não conta como revisão.</p>
+  {#if carregando}<p class="v-apoio" aria-busy="true">Abrindo os cartões…</p>
+  {:else if erro}<p class="v-erro" role="alert">{erro}</p>
+  {:else if !atual}<p class="v-apoio">Este baralho não tem cartões para consultar.</p>
   {:else}
-    <div class="palco">
-      {#key atual.id}<PalcoCartao cartao={atual} {revelado} />{/key}
-    </div>
-    <div class="controles">
-      <button class="botao" onclick={() => ir(-1)} disabled={i === 0} aria-label="Cartão anterior">‹ Anterior</button>
-      {#if !revelado}<button class="botao principal" onclick={() => (revelado = true)}>Mostrar a resposta <kbd>Espaço</kbd></button>
-      {:else}<button class="botao principal" onclick={() => ir(1)} disabled={i >= cartoes.length - 1}>Próximo <kbd>Espaço</kbd></button>{/if}
-      {#if !revelado}<button class="botao" onclick={() => ir(1)} disabled={i >= cartoes.length - 1} aria-label="Pular para o próximo cartão sem ver a resposta">Pular ›</button>{/if}
+    <div class="anda"><span>{i + 1} de {cartoes.length}{cartoes.length === 300 ? " (os primeiros 300)" : ""}</span><button class="v-elo" onclick={embaralhar} disabled={cartoes.length < 2}>Embaralhar</button></div>
+    <div class="mesa">{#key atual.id}<PalcoCartao cartao={atual} {revelado} cheio historia={false} ontocar={() => (revelado = true)} />{/key}</div>
+    {#if !revelado}<button class="v-grande" onclick={() => (revelado = true)}>Mostrar resposta <kbd>Espaço</kbd></button>
+    {:else}<button class="v-grande" onclick={() => ir(1)} disabled={i >= cartoes.length - 1}>Próximo <kbd>Espaço</kbd></button>{/if}
+    <div class="lados">
+      <button class="v-quieto" onclick={() => ir(-1)} disabled={i === 0}>Anterior</button>
+      <button class="v-quieto" onclick={() => ir(1)} disabled={i >= cartoes.length - 1 || revelado}>Pular</button>
     </div>
   {/if}
 </div>
 
 <style>
-  .nota { color: var(--grafite); }
-  .palco { max-width: 760px; }
-  .controles { display: flex; gap: var(--e2); flex-wrap: wrap; margin-top: var(--e4); max-width: 760px; justify-content: center; }
-  @media (pointer: coarse) { .controles .botao { min-height: 48px; } }
-  .botao kbd { font-size: var(--t-1); }
+  .anda { display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--grafite); }
+  .mesa { height: clamp(260px, calc(100dvh - 480px), 460px); margin: 6px 0 18px; }
+  .lados { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 360px; }
+  @media (max-width: 45em) { .lados { max-width: none; } }
 </style>

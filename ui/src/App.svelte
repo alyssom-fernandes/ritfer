@@ -141,7 +141,7 @@
     { id: "ingles", rotulo: "Inglês: ler, praticar e trilha", grupo: "Ir para", fazer: () => irPara("ler") },
     { id: "baralhos", rotulo: "Baralhos e opções de cada baralho", grupo: "Ir para", fazer: () => irPara("baralhos") },
     { id: "oclusao", rotulo: "Cartão de imagem (oclusão)", grupo: "Cartões", fazer: () => irPara("oclusao") },
-    { id: "relatorios", rotulo: "Relatórios e sua semana", grupo: "Ir para", fazer: () => irPara("relatorios") },
+    { id: "relatorios", rotulo: "Progresso: quanto você lembra, próximos dias e números", grupo: "Ir para", fazer: () => irPara("relatorios") },
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
     { id: "ajuda", rotulo: "Ajuda: dúvidas comuns e atalhos", grupo: "Ajuda", fazer: () => irPara("ajuda") },
   ];
@@ -201,7 +201,7 @@
     { id: "inicio", rotulo: "Hoje", icone: "hoje" },
     { id: "ler", rotulo: "Inglês", icone: "ler" },
     { id: "baralhos", rotulo: "Baralhos", icone: "baralhos" },
-    { id: "relatorios", rotulo: "Relatórios", icone: "relatorios" },
+    { id: "relatorios", rotulo: "Progresso", icone: "relatorios" },
     { id: "dados", rotulo: "Ajustes", icone: "ajustes" },
   ];
   // Ajustes saiu da cápsula e da barra de baixo: fica na engrenagem do topo (Alt+5 continua)
@@ -553,6 +553,7 @@
   .coluna { display: none; }
   /* exercício aberto: a barra sai e o espaço dela volta para o exercício */
   .app.imersivo .abas-celular { display: none; }
+  @media (max-width: 68.6875em) { .app.imersivo > .topo { display: none; } }
   .app.com-navegacao.imersivo { padding-bottom: env(safe-area-inset-bottom); }
   @media (max-width: 68.6875em) { .aviso-sync, .aviso-versao { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 

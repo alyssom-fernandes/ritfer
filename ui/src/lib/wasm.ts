@@ -40,7 +40,7 @@ const SO_LEITURA = new Set([
   "backups", "historico_sync", "estado_sync", "estado_midia", "notas_estudo", "marcas_ler", "fila_escuta", "relatorios",
   "buscar", "comparar", "nota_ler", "calibracao", "tts_tipos", "tts_candidatos", "guardadas",
   // partes de importação vão para /tmp, fora do IndexedDB; metadados e opções só leem
-  "importar_parte", "importar_descartar", "csv_metadados", "novo_cartao_opcoes",
+  "importar_parte", "importar_descartar", "csv_metadados", "novo_cartao_opcoes", "opcoes_ler",
 ]);
 
 let M: any = null;

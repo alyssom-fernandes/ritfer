@@ -6,12 +6,14 @@
   do que entrou. Antes de importar, o núcleo faz um backup.
 -->
 <script lang="ts">
+  import Folha from "./Folha.svelte";
+  import Icone from "./Icone.svelte";
   import { importacao, type Delimitador, type Duplicadas, type EscolhasCsv, type MetadadosCsv, type ResumoImportacao } from "./nucleo";
 
-  let { onmudou, desligado = false }: { onmudou: () => void; desligado?: boolean } = $props();
+  let { onmudou, desligado = false, classe = "botao" }: { onmudou: () => void; desligado?: boolean; classe?: string } = $props();
 
   let seletor = $state<HTMLInputElement>();
-  let caixa = $state<HTMLDialogElement>();
+  let aberta = $state(false);
   type Etapa = "enviando" | "apkg" | "csv" | "importando" | "feito";
   let etapa = $state<Etapa>("enviando");
   let arquivo = $state<{ nome: string; bytes: number; tipo: "apkg" | "csv" } | null>(null);
@@ -74,9 +76,10 @@
     } else erro = "";
     arquivo = { nome: f.name, bytes: f.size, tipo: ext === "apkg" ? "apkg" : "csv" };
     nome = null; resumo = null; meta = null; enviado = 0; agendamento = false;
+    linhaPrevia = 0;
     tipo = 0; campos = []; baralho = 0; baralhoNovo = "";
     etapa = "enviando";
-    caixa?.showModal();
+    aberta = true;
     if (erro) return;
     try {
       nome = await importacao.enviar(f, (feito) => (enviado = feito));
@@ -146,8 +149,21 @@
     }
   }
 
+  // ---- a prévia: cada linha da planilha como o cartão que ela vira
+  let linhaPrevia = $state(0);
+  /** os dois primeiros campos com coluna escolhida são a frente e o verso */
+  const faces = $derived.by(() => {
+    if (!meta || !tipoAtual || !meta.previa.length) return [];
+    const l = meta.previa[Math.min(linhaPrevia, meta.previa.length - 1)] ?? [];
+    return tipoAtual.campos.slice(0, 2).map((nome, i) => ({ nome: nomeCampo(nome), texto: campos[i] ? semHtml(l[campos[i] - 1] ?? "") : "" }));
+  });
+  const NOMES: Record<string, string> = { Front: "Frente", Back: "Verso", Text: "Texto", "Back Extra": "Verso extra", Extra: "Extra" };
+  const nomeCampo = (n: string) => NOMES[n] ?? n;
+  function trocarLados() { [campos[0], campos[1]] = [campos[1], campos[0]]; }
+
   function fechar() {
-    caixa?.close();
+    aberta = false;
+    aoFechar();
   }
   function aoFechar() {
     // desistiu antes de importar: o arquivo enviado sai do aparelho
@@ -171,194 +187,109 @@
   });
 </script>
 
-<button class="botao" onclick={() => seletor?.click()} disabled={desligado}>Importar baralho ou planilha</button>
+<button class={classe} onclick={() => seletor?.click()} disabled={desligado}>Importar planilha ou baralho</button>
 <input bind:this={seletor} type="file" accept=".apkg,.csv,.tsv,.txt" hidden onchange={escolher} />
 
-<dialog bind:this={caixa} class="importar" aria-labelledby="t-importar" onclose={aoFechar}>
-  <div class="corpo">
-    <header>
-      <h2 id="t-importar">{arquivo?.tipo === "csv" ? "Importar planilha" : "Importar baralho"}</h2>
-      {#if arquivo}<p class="arquivo">{arquivo.nome} · {mb(arquivo.bytes)}</p>{/if}
-    </header>
+{#if aberta}
+<Folha titulo={arquivo?.tipo === "csv" ? "Importar planilha" : "Importar baralho"} alta={etapa === "csv"} podeFechar={() => etapa !== "importando"} onfechar={fechar}>
+  {#if arquivo}<p class="arquivo">{arquivo.nome}, {mb(arquivo.bytes)}.{#if etapa === "csv" && faces.length}{" "}Veja como cada linha vira cartão.{/if}</p>{/if}
 
-    {#if etapa === "enviando" && !erro}
-      <p role="status">Lendo o arquivo… {arquivo?.bytes ? Math.round((enviado / arquivo.bytes) * 100) : 0}%</p>
-      <progress max={arquivo?.bytes || 1} value={enviado}></progress>
-    {:else if etapa === "apkg"}
-      <p class="linha-estado">Os cartões entram junto com os seus; nada da sua coleção é trocado. Antes, o Ritfer faz um backup.</p>
-      <label class="marcar">
-        <input type="checkbox" bind:checked={agendamento} />
-        <span>Trazer o histórico de estudo do baralho <small>(deixe desligado num baralho baixado da internet)</small></span>
-      </label>
-    {:else if etapa === "csv" && meta}
-      <div class="grade">
-        <label>
-          <span class="nome">Separador</span>
-          <select bind:value={delimitador} disabled={lendo}
-            onchange={(e) => { delimitador = e.currentTarget.value as Delimitador; mudarSeparador(); }}>
-            {#each SEPARADORES as s (s.id)}<option value={s.id}>{s.rotulo}</option>{/each}
-          </select>
-        </label>
-        <label>
-          <span class="nome">Tipo de nota</span>
-          <select bind:value={tipo} disabled={lendo}
-            onchange={(e) => { const v = e.currentTarget.value; tipo = v === "coluna" ? "coluna" : Number(v); mudarTipo(); }}>
-            {#if meta.tipo && "coluna" in meta.tipo}<option value="coluna">Do arquivo (coluna {meta.tipo.coluna})</option>{/if}
-            {#each meta.tipos as t (t.id)}<option value={t.id}>{t.nome}</option>{/each}
-          </select>
-        </label>
-        <label>
-          <span class="nome">Baralho</span>
-          <select bind:value={baralho} disabled={lendo}>
-            {#if meta.baralho && "coluna" in meta.baralho}<option value="coluna">Do arquivo (coluna {meta.baralho.coluna})</option>{/if}
-            {#each meta.baralhos as b (b.id)}<option value={b.id}>{b.nome}</option>{/each}
-            <option value="novo">Novo baralho…</option>
-          </select>
-        </label>
-        {#if baralho === "novo"}
-          <label>
-            <span class="nome">Nome do baralho novo</span>
-            <input bind:value={baralhoNovo} placeholder="Ex.: Inglês::Planilha" />
-          </label>
-        {/if}
+  {#if etapa === "enviando" && !erro}
+    <p class="andamento" role="status"><i class="v-vira" aria-hidden="true"></i>Lendo o arquivo, {arquivo?.bytes ? Math.round((enviado / arquivo.bytes) * 100) : 0}%</p>
+  {:else if etapa === "apkg"}
+    <p class="v-apoio maior">Os cartões entram junto com os seus; nada da sua coleção é trocado. Antes, o Ritfer guarda um backup.</p>
+    <button type="button" class="v-op" role="switch" aria-checked={agendamento} onclick={() => (agendamento = !agendamento)}>
+      <span>Trazer o histórico de estudo<em>Deixe desligado num baralho baixado da internet</em></span><i class="v-chave"></i></button>
+  {:else if etapa === "csv" && meta}
+    {#if faces.length}
+      <div class="v-escreve previa" aria-live="polite">
+        {#each faces as f (f.nome)}<div class="face"><span class="rotulo">{f.nome}</span><b class="fixo">{f.texto || "(vazio)"}</b></div>{/each}
       </div>
-
-      {#if tipoAtual}
-        <fieldset>
-          <legend class="nome">Coluna de cada campo</legend>
-          {#each tipoAtual.campos as campo, i (i)}
-            <label class="mapa">
-              <span>{campo}</span>
-              <select bind:value={campos[i]} disabled={lendo}>
-                <option value={0}>Nenhuma</option>
-                {#each colunas as c (c.n)}<option value={c.n}>{c.rotulo}</option>{/each}
-              </select>
-            </label>
-          {/each}
-          <label class="mapa">
-            <span>Etiquetas</span>
-            <select bind:value={colunaEtiquetas} disabled={lendo}>
-              <option value={0}>Nenhuma</option>
-              {#each colunas as c (c.n)}<option value={c.n}>{c.rotulo}</option>{/each}
-            </select>
-          </label>
-        </fieldset>
+      {#if meta.previa.length > 1}
+        <div class="anda">
+          <button type="button" onclick={() => (linhaPrevia = Math.max(0, linhaPrevia - 1))} disabled={linhaPrevia === 0} aria-label="Linha anterior"><Icone nome="voltar" tamanho={20} /></button>
+          <span>Linha {linhaPrevia + 1} da prévia</span>
+          <button type="button" onclick={() => (linhaPrevia = Math.min(meta!.previa.length - 1, linhaPrevia + 1))} disabled={linhaPrevia >= meta.previa.length - 1} aria-label="Próxima linha"><Icone nome="seta" tamanho={20} /></button>
+        </div>
       {/if}
-
-      <div class="grade">
-        <label>
-          <span class="nome">Se a nota já existir</span>
-          <select bind:value={duplicadas}>
-            <option value="atualizar">Atualizar a que existe</option>
-            <option value="manter">Manter a que existe</option>
-            <option value="duplicar">Criar outra</option>
-          </select>
-        </label>
-        <label>
-          <span class="nome">Etiquetas em todas</span>
-          <input bind:value={etiquetas} placeholder="Ex.: planilha" autocomplete="off" />
-        </label>
-      </div>
-      <label class="marcar">
-        <input type="checkbox" bind:checked={html} disabled={lendo}
-          onchange={(e) => { html = e.currentTarget.checked; mudarSeparador(); }} />
-        <span>O texto tem HTML</span>
-      </label>
-
-      <!-- a tabela larga rola de lado: com foco, rola pelo teclado -->
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div class="previa" role="region" aria-label="Prévia das primeiras linhas" tabindex="0">
-        <table>
-          <caption>Primeiras linhas</caption>
-          <thead><tr>{#each colunas as c (c.n)}<th scope="col">{meta.colunas[c.n - 1] || `Coluna ${c.n}`}</th>{/each}</tr></thead>
-          <tbody>
-            {#each meta.previa as linha, i (i)}
-              <tr>{#each colunas as c (c.n)}<td>{semHtml(linha[c.n - 1] ?? "")}</td>{/each}</tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-    {:else if etapa === "importando"}
-      <p role="status">Guardando um backup e importando…</p>
-      <progress></progress>
-    {:else if etapa === "feito" && resumo}
-      <ul class="resumo" role="status">
-        <li><strong>{plural(resumo.novas, "nota nova", "notas novas")}</strong></li>
-        {#if resumo.atualizadas}<li>{plural(resumo.atualizadas, "nota atualizada", "notas atualizadas")}</li>{/if}
-        <li>{plural(resumo.ignoradas, "ignorada", "ignoradas")}{motivos ? `: ${motivos}` : ""}</li>
-      </ul>
-      {#if resumo.exemplos.novas.length}
-        <p class="exemplos">Entre as novas: {resumo.exemplos.novas.map(semHtml).filter(Boolean).join(" · ")}</p>
-      {/if}
-      <p class="nota">O backup de antes está em Seus dados e backups.</p>
     {/if}
 
-    {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
+    {#if tipoAtual}
+      {#each tipoAtual.campos as campo, i (i)}
+        <label class="v-campo"><span>{nomeCampo(campo)}</span>
+          <select bind:value={campos[i]} disabled={lendo}>
+            <option value={0}>Nenhuma coluna</option>
+            {#each colunas as c (c.n)}<option value={c.n}>{c.rotulo}</option>{/each}
+          </select></label>
+      {/each}
+      {#if tipoAtual.campos.length === 2}<button type="button" class="v-quieto troca" onclick={trocarLados}>Trocar frente e verso</button>{/if}
+    {/if}
+    <label class="v-campo"><span>Baralho</span>
+      <select bind:value={baralho} disabled={lendo}>
+        {#if meta.baralho && "coluna" in meta.baralho}<option value="coluna">Do arquivo (coluna {meta.baralho.coluna})</option>{/if}
+        {#each meta.baralhos as b (b.id)}<option value={b.id}>{b.nome}</option>{/each}
+        <option value="novo">Novo baralho…</option>
+      </select></label>
+    {#if baralho === "novo"}<label class="v-campo"><span>Nome do baralho novo</span><input bind:value={baralhoNovo} placeholder="Viagem" autocomplete="off" /></label>{/if}
+    <label class="v-campo"><span>Se o cartão já existir</span>
+      <select bind:value={duplicadas}>
+        <option value="atualizar">Atualizar o que existe</option>
+        <option value="manter">Manter o que existe</option>
+        <option value="duplicar">Criar outro</option>
+      </select></label>
 
-    <footer>
-      {#if etapa === "feito"}
-        <button type="button" class="botao principal" onclick={fechar}>Pronto</button>
-      {:else}
-        <button type="button" class="botao" onclick={fechar} disabled={etapa === "importando"}>Cancelar</button>
-        {#if etapa === "apkg" || etapa === "csv"}
-          <button type="button" class="botao principal" onclick={importar} disabled={lendo || !nome}>Importar</button>
-        {/if}
-      {/if}
-    </footer>
-  </div>
-</dialog>
+    <details>
+      <summary>Separador, tipo, etiquetas e HTML</summary>
+      <label class="v-campo"><span>Separador</span>
+        <select bind:value={delimitador} disabled={lendo} onchange={(e) => { delimitador = e.currentTarget.value as Delimitador; mudarSeparador(); }}>
+          {#each SEPARADORES as s (s.id)}<option value={s.id}>{s.rotulo}</option>{/each}
+        </select></label>
+      <label class="v-campo"><span>Tipo de cartão</span>
+        <select bind:value={tipo} disabled={lendo} onchange={(e) => { const v = e.currentTarget.value; tipo = v === "coluna" ? "coluna" : Number(v); mudarTipo(); }}>
+          {#if meta.tipo && "coluna" in meta.tipo}<option value="coluna">Do arquivo (coluna {meta.tipo.coluna})</option>{/if}
+          {#each meta.tipos as t (t.id)}<option value={t.id}>{t.nome}</option>{/each}
+        </select></label>
+      <label class="v-campo"><span>Coluna das etiquetas</span>
+        <select bind:value={colunaEtiquetas} disabled={lendo}>
+          <option value={0}>Nenhuma coluna</option>
+          {#each colunas as c (c.n)}<option value={c.n}>{c.rotulo}</option>{/each}
+        </select></label>
+      <label class="v-campo"><span>Etiquetas em todos</span><input bind:value={etiquetas} placeholder="planilha" autocomplete="off" autocapitalize="off" /></label>
+      <button type="button" class="v-op" role="switch" aria-checked={html} disabled={lendo} onclick={() => { html = !html; mudarSeparador(); }}><span>O texto tem HTML</span><i class="v-chave"></i></button>
+    </details>
+  {:else if etapa === "importando"}
+    <p class="andamento" role="status"><i class="v-vira" aria-hidden="true"></i>Guardando um backup e importando…</p>
+  {:else if etapa === "feito" && resumo}
+    <div role="status">
+      <p class="grande-numero">{plural(resumo.novas, "cartão novo", "cartões novos")}</p>
+      <p class="v-apoio maior">{#if resumo.atualizadas}{plural(resumo.atualizadas, "atualizado", "atualizados")}. {/if}{#if resumo.ignoradas}{plural(resumo.ignoradas, "ficou de fora", "ficaram de fora")}{motivos ? `: ${motivos}` : ""}. {/if}O backup de antes está em Ajustes, Dados e backups.</p>
+      {#if resumo.exemplos.novas.length}<ul class="exemplos">{#each resumo.exemplos.novas.map(semHtml).filter(Boolean) as e (e)}<li>{e}</li>{/each}</ul>{/if}
+    </div>
+  {/if}
+  {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
+
+  {#snippet rodape()}
+    {#if etapa === "feito"}<button type="button" class="v-grande" onclick={fechar}>Pronto</button>
+    {:else if etapa === "apkg" || etapa === "csv"}<button type="button" class="v-grande" onclick={importar} disabled={lendo || !nome}>Importar</button>{/if}
+  {/snippet}
+</Folha>
+{/if}
 
 <style>
-  .importar {
-    width: min(680px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-    padding: 0;
-    border: 0;
-    border-radius: var(--r-palco);
-    background: var(--superficie);
-    color: var(--tinta);
-    box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .importar::backdrop { background: var(--veu); }
-  .corpo { display: grid; gap: var(--e4); padding: var(--e5); }
-  h2 { margin: 0; font-size: var(--t2); letter-spacing: -0.015em; }
-  .arquivo { margin: 4px 0 0; color: var(--grafite); font-size: var(--t-1); overflow-wrap: anywhere; }
-  .linha-estado, .nota, .exemplos { margin: 0; }
-  .nota, .exemplos { color: var(--grafite); font-size: var(--t-1); }
-  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--e3); }
-  label { display: grid; gap: 6px; }
-  .nome { font-size: var(--t-1); font-weight: 650; color: var(--grafite); }
-  select, input:not([type="checkbox"]) {
-    font: inherit;
-    font-size: max(1rem, var(--t0));
-    color: var(--tinta);
-    background: var(--papel);
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--r-controle);
-    padding: 9px 10px;
-    width: 100%;
-    min-height: 44px;
-  }
-  select:focus-visible, input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--e2); }
-  legend { padding: 0; margin-bottom: var(--e2); }
-  .mapa { grid-template-columns: minmax(90px, 0.6fr) 1fr; align-items: center; }
-  .mapa span { overflow-wrap: anywhere; }
-  .marcar { display: flex; gap: var(--e2); align-items: flex-start; cursor: pointer; }
-  .marcar input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--marca); flex: none; }
-  .marcar small { display: block; color: var(--grafite); font-size: var(--t-1); }
-  .previa { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--r-controle); }
-  table { border-collapse: collapse; width: 100%; font-size: var(--t-1); }
-  caption { text-align: left; padding: 8px 10px 4px; font-weight: 650; color: var(--grafite); }
-  th, td { text-align: left; padding: 6px 10px; border-top: 1px solid var(--linha); max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  th { font-weight: 650; }
-  progress { width: 100%; accent-color: var(--marca); }
-  .resumo { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
-  .erro { margin: 0; padding: 10px 14px; border-radius: var(--r-controle); box-shadow: inset 3px 0 0 var(--nota-1), inset 0 0 0 1px var(--linha); }
-  footer { display: flex; justify-content: flex-end; gap: var(--e2); flex-wrap: wrap; }
-  footer .botao { padding: 11px 18px; }
-  @media (pointer: coarse) { .marcar { min-height: 44px; align-items: center; } .marcar input { margin: 0; } }
-  @media (max-width: 35em) { .corpo { padding: var(--e4); } .mapa { grid-template-columns: 1fr; } }
+  .arquivo { margin: 0 0 18px; color: var(--grafite); font-size: 16px; overflow-wrap: anywhere; }
+  .maior { margin-bottom: 14px; font-size: 16px; }
+  .andamento { display: flex; align-items: center; gap: 13px; margin: 20px 0; font-size: 17px; font-weight: 620; }
+  .previa { margin-bottom: 4px; }
+  .anda { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 15px; color: var(--grafite); }
+  .anda button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--tinta); cursor: pointer; }
+  .anda button:disabled { color: var(--linha-forte); cursor: default; }
+  .troca { margin: -8px 0 12px; }
+  details { border-top: 1px solid var(--linha); }
+  summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-weight: 640; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 9px; height: 9px; margin-right: 6px; border: solid var(--grafite); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 160ms; }
+  details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  .grande-numero { margin: 6px 0 10px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
+  .exemplos { list-style: none; margin: 0; padding: 0; }
+  .exemplos li { padding: 12px 0; border-top: 1px solid var(--linha); font-weight: 620; overflow-wrap: anywhere; }
 </style>

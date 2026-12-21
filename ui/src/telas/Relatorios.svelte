@@ -1,9 +1,9 @@
 <!--
-  Ritfer: Relatórios. Cada bloco mostra o número, em quantas revisões ele se baseia
-  (amostra pequena é avisada) e o que fazer com ele. Tudo vem do histórico de revisões
-  da coleção e do motor de palavras conhecidas; nada sai do aparelho. Uma página só: a faixa dos
-  números principais, os blocos, a prática de inglês e, no fim, os gráficos do próprio Anki
-  (lib/TelaAnki.svelte), que só carregam quando a seção é aberta.
+  Ritfer: Progresso. No alto, o que responde "como estou indo": quanto você lembra, o que vem nos
+  próximos dias e os cartões que mais escapam. O resto fica fechado, um assunto por linha, com o
+  número e o que fazer com ele. Tudo vem do histórico de revisões da coleção e do motor de palavras
+  conhecidas; nada sai do aparelho. Os gráficos do próprio Anki (lib/TelaAnki.svelte) só carregam
+  quando a seção deles abre.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
@@ -12,6 +12,9 @@
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import TelaAnki from "../lib/TelaAnki.svelte";
+  import Carga from "../lib/Carga.svelte";
+  import Folha from "../lib/Folha.svelte";
+  import Icone from "../lib/Icone.svelte";
   import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
   import { nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
@@ -21,11 +24,11 @@
   let { ondados, onbuscar, onpraticar, onopcoes }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void } = $props();
   /** os gráficos do Anki carregam só quando a seção é aberta (é uma página inteira num iframe) */
   let ankiAberto = $state(false);
-  /** no celular, a prática de inglês começa fechada e a lista de cartões-problema mais curta */
-  const movel = matchMedia("(max-width: 44.9375em)").matches;
-  const nProblemas = movel ? 3 : 5;
-  /** no celular, só os números e a carga à vista; o resto atrás de "Mais relatórios" (eram 3,9 telas) */
-  let mais = $state(!movel);
+  const nProblemas = 5;
+  /** a seção da calibração foi aberta (o núcleo atende um pedido por vez: só calcula a pedido) */
+  let calibAberta = $state(false);
+  /** o cartão que escapa, tocado na lista */
+  let problema = $state<Relatorios["problemas"][number] | null>(null);
   let r = $state<Relatorios | null>(null);
   let k = $state<Conhecimento | null>(null);
   // a carga em minutos: o tempo médio por resposta medido no revlog (as últimas 1.000)
@@ -56,6 +59,11 @@
     }
   });
 
+  const nomesDia = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
+  const seteDias = $derived(Array.from({ length: 7 }, (_, d) => {
+    const t = new Date(); t.setDate(t.getDate() + d);
+    return { nome: d ? nomesDia.format(t).replace(".", "") : "hoje", n: cargaDia(d) };
+  }));
   const AMOSTRA = 50;
   const pct = (a: number, n: number) => (n ? Math.round((a / n) * 1000) / 10 : 0);
   const num = new Intl.NumberFormat("pt-BR");
@@ -216,11 +224,12 @@
   const marcos = $derived([...marcosCartoes, ...listarMarcos()].sort((a, b) => b.em - a.em));
   // a calibração sai sozinha: relatório entrega o resultado, não pede trabalho
   // (no celular, só quando "Mais relatórios" abre: o núcleo atende um pedido por vez)
+  const NOTAS: [keyof Relatorios["por_nota"], string, number][] = [["de_novo", "De novo", 1], ["dificil", "Difícil", 2], ["bom", "Bom", 3], ["facil", "Fácil", 4]];
   let calibPedida = false;
   $effect(() => {
-    if (!mais || calibPedida) return;
+    if (!calibAberta || calibPedida) return;
     calibPedida = true;
-    setTimeout(() => { if (!calib && !calculando) calibrar(); }, 600);
+    if (!calib && !calculando) void calibrar();
   });
   onMount(async () => {
     const ne = await nucleo.notasEstudo("tag:ritfer-producao").catch(() => null);
@@ -241,319 +250,234 @@
   }
 </script>
 
-<div class="pagina relatorios">
-  <header class="pagina-cabeca">
-    <h1 tabindex="-1" class="com-dica">Relatórios <Dica rotulo="De onde vêm os números" texto="Do seu histórico de revisões, neste aparelho. Com menos de {AMOSTRA} revisões, um número aparece em cinza, com borda tracejada: ainda é cedo para concluir." /></h1>
-  </header>
-
-  <AnoDeEstudo />
-
-  {#if r}
-    {@const ret = retencaoMostrada.at(-1)}
-    <!-- a faixa do topo: os números que respondem "como estou indo", sem texto em volta -->
-    <dl class="kpis">
-      <div class:pouco={!ret || ret.revisoes < AMOSTRA}>
-        <dt class="com-dica">Retenção <Dica rotulo="Sobre a retenção" texto="Das revisões de cartões já aprendidos, quantas você acertou. Perto de 90% (o padrão do FSRS) é o esperado; bem abaixo, otimize o FSRS nas Opções do baralho; bem acima, dá para revisar menos." /></dt>
-        <dd>{!ret?.revisoes ? "—" : ret.revisoes < AMOSTRA ? "poucas" : fmtPct(pct(ret.acertos, ret.revisoes))}</dd>
-        <span>{ret ? (ret.dias === 365 ? "no último ano" : `em ${ret.dias} dias`) : ""}</span>
-      </div>
-      <div><dt>Revisões hoje</dt><dd>{num.format(cargaDia(0))}</dd><span>{minCarga(cargaDia(0)) !== null ? `cerca de ${minCarga(cargaDia(0))} min` : "com o atraso"}</span></div>
-      <div><dt>Por dia, próximos 30</dt><dd>{num.format(Math.round(cargaMedia))}</dd><span>revisões, sem os novos</span></div>
-      <div><dt>Tempo por dia</dt><dd>{minutos(tempoMedia)} min</dd><span>média de 30 dias</span></div>
-      {#if funil.length}<div><dt>Palavras reconhecidas</dt><dd>{num.format(funil[2].n)}</dd><span>de {num.format(funil[0].n)} vistas</span></div>{/if}
-      {#if r.maduros.length}<div><dt>Cartões maduros</dt><dd>{num.format(r.maduros.at(-1)!.total)}</dd><span>21 dias ou mais</span></div>{/if}
-    </dl>
-  {/if}
-
-  <div class="grade">
-
+<div class="v-pagina progresso">
   {#if erro}
-    <p class="erro">{erro}</p>
+    <h1 tabindex="-1">Progresso</h1>
+    <p class="v-erro" role="alert">{erro}</p>
   {:else if !r}
-    <p class="nota" aria-busy="true">Calculando…</p>
+    <h1 tabindex="-1">Progresso</h1>
+    <p class="v-apoio" aria-busy="true">Calculando…</p>
   {:else}
-    {#if mais}
-    <section class="bloco" aria-labelledby="t-voc">
-      <h2 id="t-voc">Vocabulário</h2>
-      {#if funil.length}
-        {@const topo = Math.max(1, funil[0].n)}
-        <ol class="funil" aria-label="Funil das palavras">
-          {#each funil as f (f.rotulo)}
-            <li><span class="barra-funil" style:width="{Math.max(2, (f.n / topo) * 100)}%"></span><span class="num">{num.format(f.n)}</span> <span class="rot">{f.rotulo}</span> <span class="n">{f.nota}</span></li>
-          {/each}
-        </ol>
-      {/if}
-      {#if r.maduros.length > 1}
-        <figure class="linha-grafico">
-          <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Cartões que chegaram a 21 dias de intervalo ao longo do tempo: {r.maduros.at(-1)?.total}">
-            <path d={caminho(r.maduros, 600, 110)} fill="none" stroke="var(--marca)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
-          </svg>
-          <figcaption>Cartões que chegaram a 21 dias de intervalo: <strong>{num.format(r.maduros.at(-1)!.total)}</strong>, desde {diaCurto.format(new Date(r.maduros[0].dia_ms)).replace(/\.$/, "")}.</figcaption>
-        </figure>
-      {/if}
-    </section>
+    {@const ret = retencaoMostrada.at(-1)}
+    {@const lembra = ret && ret.revisoes >= AMOSTRA ? Math.round(pct(ret.acertos, ret.revisoes)) : null}
+    {#if lembra !== null}
+      <h1 tabindex="-1">Você lembra de {lembra} em cada 100 cartões</h1>
+      <div class="cem" role="img" aria-label="{lembra} de 100">{#each { length: 100 } as _, i (i)}<i class:feita={i < lembra}></i>{/each}</div>
+      <p class="v-apoio pe-cem">{ret!.dias === 365 ? "No último ano" : `Nos últimos ${ret!.dias} dias`}, em {num.format(ret!.revisoes)} revisões. {lembra >= 95 ? "Perto de 90 é o ponto certo: acima disso, você revisa mais do que precisa." : lembra >= 85 ? "Perto de 90 é o ponto certo." : "Perto de 90 é o ponto certo. Ajustar o FSRS nas opções do baralho costuma ajudar."}</p>
+    {:else}
+      <h1 tabindex="-1">Ainda é cedo para medir</h1>
+      <p class="v-intro">Com {AMOSTRA} revisões de cartões já aprendidos, aparece aqui quanto você lembra.</p>
     {/if}
 
-    <section class="bloco" aria-labelledby="t-carga">
-      <h2 id="t-carga">Revisões dos próximos 30 dias</h2>
-      <div class="barras" role="img" aria-label="Revisões por dia nos próximos 30 dias; o maior dia tem {pico?.cartoes ?? 0}">
-        {#each Array.from({ length: 30 }, (_, d) => r!.carga.find((c) => c.dia === d)?.cartoes ?? 0) as n, d (d)}
-          <span class="barra" class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title="{d === 0 ? 'Hoje (com o atraso)' : `Daqui a ${d} dia${d > 1 ? 's' : ''}`}: {textoCarga(n)}"></span>
+    <h2>Próximos sete dias</h2>
+    <Carga dias={seteDias} />
+    <p class="v-apoio">{textoCarga(cargaDia(0))} hoje{cargaDia(0) > cargaMedia * 2 ? ", com o atraso" : ""}. {Math.round(cargaMedia)} por dia, em média, no próximo mês.</p>
+    <p class="elos">
+      {#if segurados || totalNovos > 0}<button class="v-elo" onclick={novosDeHoje} disabled={ocupado}>{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Deixar os ${totalNovos} novos para amanhã`}</button>{/if}
+      {#if baralhoAtual && onopcoes}<button class="v-elo" onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>{/if}
+    </p>
+    {#if avisoNovos}<p class="v-apoio" role="status">{avisoNovos}</p>{/if}
+
+    <h2 class="solto">Os que mais escapam</h2>
+    {#if r.problemas.length}
+      <ul class="v-linhas escapam">
+        {#each todosProblemas ? r.problemas : r.problemas.slice(0, nProblemas) as p (p.card_id)}
+          <li><button onclick={() => (problema = p)}><span>{p.frente || "(sem texto)"}</span><small>{p.suspenso ? "suspenso" : p.motivo === "lapsos" ? `${p.lapsos} erros` : `${p.erros_iniciais} erros no começo`}</small></button></li>
         {/each}
-      </div>
-      <p class="eixo"><span>hoje</span><span>+30 dias</span></p>
-      {#if pico && pico.cartoes > 0}
-        <details class="espalhar" open={!movel && pico.cartoes > cargaMedia * 2 && pico.cartoes > 20}>
-          <summary>Espalhar um pico</summary>
-          <div class="campos">
-            <label>Do dia
-              <select bind:value={picoDia}>{#each r.carga.filter((c) => c.cartoes > 0) as c (c.dia)}<option value={c.dia}>{c.dia === 0 ? "hoje" : `+${c.dia}`} ({c.cartoes})</option>{/each}</select></label>
-            <label>Quantas revisões <input type="number" min="0" max={cargaDia(picoDia)} bind:value={picoQuantos} /></label>
-            <label>Para
-              <select bind:value={picoPara}>{#each [-3, -2, -1, 1, 2, 3, 5, 7] as d (d)}<option value={d}>{d > 0 ? `${d} dia${d > 1 ? "s" : ""} depois` : `${-d} dia${d < -1 ? "s" : ""} antes`}</option>{/each}</select></label>
-          </div>
-          <div class="barras previa-barras" role="img" aria-label="Prévia da carga depois de espalhar">
-            {#each previa as n, d (d)}<span class="barra" class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title={String(n)}></span>{/each}
-          </div>
-          <p class="nota">Prévia. Vão os cartões de intervalo maior, que aguentam melhor.</p>
-          <button class="aplicar" onclick={espalhar} disabled={!picoQuantos || ocupado}>Aplicar</button>
-          {#if picoAviso}<p class="acao">{picoAviso}</p>{/if}
+      </ul>
+      {#if r.problemas.length > nProblemas}<button class="v-elo" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar menos" : `Ver os ${r.problemas.length}`}</button>{/if}
+    {:else}
+      <p class="v-apoio">Nenhum por enquanto. Aqui aparecem os cartões que você já errou 4 vezes ou mais.</p>
+    {/if}
+
+    <div class="ano"><AnoDeEstudo /></div>
+
+    <h2>Mais números</h2>
+    <div class="secoes">
+      {#if funil.length || r.maduros.length > 1}
+        <details>
+          <summary><span>Vocabulário{#if funil.length}<em>{num.format(funil[2].n)} palavras reconhecidas</em>{/if}</span></summary>
+          {#if funil.length}
+            {@const topo = Math.max(1, funil[0].n)}
+            <ol class="funil" aria-label="Das palavras vistas às produzidas">
+              {#each funil as f (f.rotulo)}
+                <li><span><b>{num.format(f.n)}</b> {f.rotulo}</span><i style:width="{Math.max(1, (f.n / topo) * 100)}%"></i><em>{f.nota}</em></li>
+              {/each}
+            </ol>
+          {/if}
+          {#if r.maduros.length > 1}
+            <figure class="linha-grafico">
+              <svg viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Cartões que chegaram a 21 dias de intervalo ao longo do tempo: {r.maduros.at(-1)?.total}">
+                <path d={caminho(r.maduros, 600, 110)} fill="none" stroke="var(--ritmo)" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+              </svg>
+              <figcaption><b>{num.format(r.maduros.at(-1)!.total)}</b> cartões já chegaram a 21 dias de intervalo, desde {diaCurto.format(new Date(r.maduros[0].dia_ms)).replace(/\.$/, "")}.</figcaption>
+            </figure>
+          {/if}
+          {#if producao && producao.verbos}
+            <p>Você já produz <b>{num.format(producao.maduros)}</b> de {num.format(producao.verbos)} verbos. Cada verbo que você reconhece pode virar um cartão de produção em Inglês, Ler, Verbos.</p>
+          {/if}
         </details>
       {/if}
-      {#if pico && pico.dia > 0 && pico.cartoes > cargaMedia * 2 && pico.cartoes > 20}
-        <p class="acao">Pico daqui a {pico.dia} dia{pico.dia > 1 ? "s" : ""} ({textoCarga(pico.cartoes)}): segure os novos nos dias anteriores.</p>
-      {/if}
-      <div class="aliviar" role="group" aria-label="Aliviar a carga">
-        <span class="rot-aliviar">Aliviar:</span>
-        {#if segurados || totalNovos > 0}
-          <button onclick={novosDeHoje} disabled={ocupado} title="Muda só o limite de hoje, como o Estudo personalizado do Anki; as opções do baralho não mudam">{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Sem novos hoje (${totalNovos})`}</button>
-        {/if}
-        {#if baralhoAtual && onopcoes}
-          <button onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>
-        {/if}
-      </div>
-      {#if avisoNovos}<p class="acao" role="status">{avisoNovos}</p>{/if}
-    </section>
 
-    {#if mais}
-
-    {#if calib || calculando || (calibErro && !calibErro.startsWith("Ainda não dá"))}
-    <section class="bloco" aria-labelledby="t-calib">
-      <h2 id="t-calib" class="com-dica">Calibração do FSRS <Dica rotulo="Sobre Calibração do FSRS" texto="O quanto a chance de lembrar que o FSRS previu bate com o que aconteceu nas suas revisões (erro médio por faixas de previsão). É o número que o Anki mostra ao otimizar os parâmetros." /></h2>
-      {#if calib}
-        <div class="tiles">
-          <div class="tile"><span class="grande">{(calib.rmse * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</span><span class="rot">erro de calibração</span><span class="n">baralho {calib.baralho}</span></div>
-          <div class="tile"><span class="grande">{calib.log_loss.toLocaleString("pt-BR", { maximumFractionDigits: 3 })}</span><span class="rot">log loss</span><span class="n">menor é melhor</span></div>
-        </div>
-        <p class="acao">
-          {calib.rmse < 0.05 ? "Abaixo de 5%: as previsões batem bem com a sua memória." : calib.rmse < 0.1 ? "Entre 5% e 10%: razoável. Otimizar os parâmetros nas opções do baralho pode melhorar." : "Acima de 10%: os parâmetros não descrevem bem a sua memória. Otimize nas opções do baralho (Anki: Opções > FSRS > Otimizar)."}
-          {calib.otimizados ? "" : " Este baralho usa os parâmetros padrão: nunca foi otimizado."}
-        </p>
-      {:else}
-        {#if calculando}<p class="nota" aria-busy="true">Calculando…</p>{/if}
-        {#if calibErro}<p class="nota">{calibErro}</p>{/if}
-      {/if}
-    </section>
-    {/if}
-
-    {#if producao && producao.verbos}
-      <section class="bloco" aria-labelledby="t-prod">
-        <h2 id="t-prod">Reconhece × produz</h2>
-        <p><span class="grande inline">{num.format(contagem?.aprendida ?? 0)}</span> palavras que você reconhece (cartões maduros) e <span class="grande inline">{num.format(producao.maduros)}</span> de {num.format(producao.verbos)} verbos que você já produz (cartões de produção maduros).</p>
-        <p class="acao">Cada verbo que você reconhece pode virar um cartão de produção (Inglês, aba Ler, Verbos).</p>
-      </section>
-    {/if}
-
-    <section class="bloco" aria-labelledby="t-prob">
-      <h2 id="t-prob" class="com-dica">Cartões-problema <Dica rotulo="Sobre Cartões-problema" texto="Cartões com 4 ou mais lapsos, ou que você errou 2 vezes ou mais nas 4 primeiras revisões depois de aprendidos. Costuma ser o cartão, não você: frase longa, duas palavras novas, sentido ambíguo." /></h2>
-      {#if r.problemas.length}
-        <ul class="problemas">
-          {#each todosProblemas ? r.problemas : r.problemas.slice(0, nProblemas) as p (p.card_id)}
-            <li class:suspenso={p.suspenso}>
-              <span class="frente">{p.frente || "(sem texto)"}</span>
-              <span class="motivo">{p.motivo === "lapsos" ? `${p.lapsos} lapsos em ${p.revisoes} revisões` : `${p.erros_iniciais} erros nas primeiras revisões`}</span>
-              {#if onbuscar}<button onclick={() => onbuscar(`cid:${p.card_id}`)} title="Abre o cartão na busca, onde dá para editar">Ver e editar</button>{/if}
-              {#if p.suspenso}<span class="motivo">suspenso</span>{:else}<button onclick={() => suspender(p.card_id)}>Suspender</button>{/if}
-            </li>
+      <details>
+        <summary><span>Próximos 30 dias<em>{num.format(Math.round(cargaMedia))} revisões por dia, sem contar os novos</em></span></summary>
+        <div class="barras" role="img" aria-label="Revisões por dia nos próximos 30 dias; o maior dia tem {pico?.cartoes ?? 0}">
+          {#each Array.from({ length: 30 }, (_, d) => cargaDia(d)) as n, d (d)}
+            <span class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title="{d === 0 ? 'Hoje, com o atraso' : `Daqui a ${d} ${d > 1 ? 'dias' : 'dia'}`}: {textoCarga(n)}"></span>
           {/each}
-        </ul>
-        {#if r.problemas.length > nProblemas}
-          <button class="mais" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? `Mostrar só ${nProblemas}` : `Mostrar todos (${r.problemas.length})`}</button>
+        </div>
+        <p class="eixo" aria-hidden="true"><span>hoje</span><span>daqui a 30 dias</span></p>
+        {#if pico && pico.dia > 0 && pico.cartoes > cargaMedia * 2 && pico.cartoes > 20}
+          <p>O dia mais cheio é daqui a {pico.dia} {pico.dia > 1 ? "dias" : "dia"}: {textoCarga(pico.cartoes)}. Dá para espalhar.</p>
         {/if}
-      {:else}
-        <p class="nota">Nenhum cartão-problema por enquanto.</p>
+        {#if pico && pico.cartoes > 0}
+          <h3>Espalhar um dia cheio</h3>
+          <div class="campos">
+            <label class="v-campo"><span>Do dia</span>
+              <select bind:value={picoDia}>{#each r.carga.filter((c) => c.cartoes > 0) as c (c.dia)}<option value={c.dia}>{c.dia === 0 ? "Hoje" : `Daqui a ${c.dia}`} ({c.cartoes})</option>{/each}</select></label>
+            <label class="v-campo"><span>Quantas revisões</span><input type="number" inputmode="numeric" min="0" max={cargaDia(picoDia)} bind:value={picoQuantos} /></label>
+            <label class="v-campo"><span>Para</span>
+              <select bind:value={picoPara}>{#each [-3, -2, -1, 1, 2, 3, 5, 7] as d (d)}<option value={d}>{d > 0 ? `${d} ${d > 1 ? "dias" : "dia"} depois` : `${-d} ${d < -1 ? "dias" : "dia"} antes`}</option>{/each}</select></label>
+          </div>
+          <div class="barras" role="img" aria-label="Como a carga fica depois de espalhar">{#each previa as n, d (d)}<span class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title={String(n)}></span>{/each}</div>
+          <p class="v-apoio">Prévia. Vão os cartões de intervalo maior, que aguentam melhor.</p>
+          <button class="v-contorno" onclick={espalhar} disabled={!picoQuantos || ocupado}>Espalhar {picoQuantos || ""} {picoQuantos === 1 ? "revisão" : "revisões"}</button>
+        {/if}
+        {#if picoAviso}<p role="status">{picoAviso}</p>{/if}
+      </details>
+
+      <details>
+        <summary><span>Tempo de estudo<em>{minutos(tempoMedia)} min por dia, na média de 30 dias</em></span></summary>
+        <div class="barras" role="img" aria-label="Minutos por dia nos últimos 30 dias; média de {minutos(tempoMedia)}">{#each tempoDias as ms, i (i)}<span class:hoje={i === 29} style:height="{(ms / tempoMax) * 100}%" title="{minutos(ms)} min"></span>{/each}</div>
+        <p class="eixo" aria-hidden="true"><span>30 dias atrás</span><span>hoje</span></p>
+      </details>
+
+      {#if totalNotas}
+        <details>
+          <summary><span>Suas respostas<em>{fmtPct(pct(r.por_nota.bom, totalNotas))} Bom, {fmtPct(pct(r.por_nota.de_novo, totalNotas))} De novo</em></span></summary>
+          <div class="fatias" role="img" aria-label="De novo {pct(r.por_nota.de_novo, totalNotas)}%, Difícil {pct(r.por_nota.dificil, totalNotas)}%, Bom {pct(r.por_nota.bom, totalNotas)}%, Fácil {pct(r.por_nota.facil, totalNotas)}%">
+            {#each NOTAS as [chave, nome, n] (chave)}{@const v = r.por_nota[chave]}{#if v}<span style:flex={v} style:background="var(--nota-{n})" title="{nome}: {v}"></span>{/if}{/each}
+          </div>
+          <p class="legenda">{#each NOTAS as [chave, nome, n] (chave)}<span><i style:background="var(--nota-{n})"></i>{nome} {fmtPct(pct(r.por_nota[chave], totalNotas))}</span>{/each}</p>
+          <p class="v-apoio">Últimos 90 dias, {num.format(totalNotas)} respostas.</p>
+          {#if totalNotas >= 300 && extremos < 2 && prefLocal().modo === "quatro"}
+            <p>Difícil e Fácil somam {fmtPct(extremos)}. Com dois botões, o estudo fica mais rápido sem perder nada. {#if ondados}<button class="v-elo" onclick={ondados}>Mudar em Ajustes</button>{/if}</p>
+          {/if}
+        </details>
       {/if}
-    </section>
 
-    {#if marcos.length}
-      <section class="bloco" aria-labelledby="t-marcos">
-        <h2 id="t-marcos" class="com-dica">Marcos <Dica rotulo="De onde vêm" texto="Só o que aconteceu, com a data da primeira vez: cartões que chegaram a 21 dias (do histórico), o primeiro texto lido com 95% das palavras conhecidas, séries de leitura completas e capacidades da Trilha concluídas." /></h2>
-        <ol class="marcos">
-          {#each marcos.slice(0, 12) as m (m.id)}<li><time datetime={new Date(m.em).toISOString().slice(0, 10)}>{new Date(m.em).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }).replace(/\.(?= )/, "")}</time> {m.texto}</li>{/each}
-        </ol>
-      </section>
-    {/if}
-
-    <section class="bloco" aria-labelledby="t-hora">
-      <h2 id="t-hora" class="com-dica">Acerto por hora do dia <Dica rotulo="Sobre Acerto por hora do dia" texto="Últimos 180 dias. Horas com menos de 30 revisões ficam apagadas. Cuidado: a hora se mistura com o cansaço e com o tipo de cartão de cada sessão." /></h2>
-      <div class="barras horas">
-        {#each r.por_hora as h (h.hora)}
-          <span class="barra" class:pouco={h.revisoes < 30} style:height="{h.revisoes ? Math.max(4, pct(h.acertos, h.revisoes) - 50) * 2 : 0}%"
-            title="{h.hora}h: {h.revisoes ? fmtPct(pct(h.acertos, h.revisoes)) : 'sem revisões'} em {h.revisoes} revisões"></span>
-        {/each}
-      </div>
-      <p class="eixo"><span>0h</span><span>12h</span><span>23h</span></p>
-      {#if melhorHora && piorHora && pct(melhorHora.acertos, melhorHora.revisoes) - pct(piorHora.acertos, piorHora.revisoes) >= 3}
-        <p class="acao">Você acerta mais às {melhorHora.hora}h ({fmtPct(pct(melhorHora.acertos, melhorHora.revisoes))}) do que às {piorHora.hora}h ({fmtPct(pct(piorHora.acertos, piorHora.revisoes))}). Se puder, deixe os cartões novos para os melhores horários.</p>
-      {:else if horasValidas.length}
-        <p class="acao">Sem diferença relevante entre os horários: estude quando for melhor para você.</p>
+      {#if horasValidas.length}
+        <details>
+          <summary><span>Melhor hora do dia<em>{melhorHora && piorHora && pct(melhorHora.acertos, melhorHora.revisoes) - pct(piorHora.acertos, piorHora.revisoes) >= 3 ? `Você acerta mais às ${melhorHora.hora}h` : "Sem diferença que importe"}</em></span></summary>
+          <div class="barras">
+            {#each r.por_hora as h (h.hora)}<span class:pouco={h.revisoes < 30} style:height="{h.revisoes ? Math.max(4, pct(h.acertos, h.revisoes) - 50) * 2 : 0}%" title="{h.hora}h: {h.revisoes ? fmtPct(pct(h.acertos, h.revisoes)) : 'sem revisões'} em {h.revisoes} revisões"></span>{/each}
+          </div>
+          <p class="eixo" aria-hidden="true"><span>0h</span><span>12h</span><span>23h</span></p>
+          {#if melhorHora && piorHora && pct(melhorHora.acertos, melhorHora.revisoes) - pct(piorHora.acertos, piorHora.revisoes) >= 3}
+            <p>{fmtPct(pct(melhorHora.acertos, melhorHora.revisoes))} às {melhorHora.hora}h e {fmtPct(pct(piorHora.acertos, piorHora.revisoes))} às {piorHora.hora}h. Se puder, deixe os cartões novos para os melhores horários.</p>
+          {:else}<p>Estude quando for melhor para você.</p>{/if}
+          <p class="v-apoio">Últimos 180 dias. As horas com menos de 30 revisões ficam vazadas. O cansaço e o tipo de cartão também pesam.</p>
+        </details>
       {/if}
-    </section>
 
-    <section class="bloco" aria-labelledby="t-botoes">
-      <h2 id="t-botoes" class="com-dica">Botões usados <Dica rotulo="Sobre Botões usados" texto="Últimos 90 dias, {num.format(totalNotas)} respostas." /></h2>
-      <div class="pilha" role="img" aria-label="De novo {pct(r.por_nota.de_novo, totalNotas)}%, Difícil {pct(r.por_nota.dificil, totalNotas)}%, Bom {pct(r.por_nota.bom, totalNotas)}%, Fácil {pct(r.por_nota.facil, totalNotas)}%">
-        {#each [["de_novo", "De novo", 1], ["dificil", "Difícil", 2], ["bom", "Bom", 3], ["facil", "Fácil", 4]] as [chave, nome, n] (chave)}
-          {@const v = r.por_nota[chave as keyof Relatorios["por_nota"]]}
-          {#if v}<span style:flex={v} style:background="var(--nota-{n})" title="{nome}: {v}"></span>{/if}
-        {/each}
-      </div>
-      <p class="legenda-notas">
-        {#each [["de_novo", "De novo"], ["dificil", "Difícil"], ["bom", "Bom"], ["facil", "Fácil"]] as [chave, nome] (chave)}
-          <span>{nome} {fmtPct(pct(r.por_nota[chave as keyof Relatorios["por_nota"]], totalNotas))}</span>
-        {/each}
-      </p>
-      {#if totalNotas >= 300 && extremos < 2 && prefLocal().modo === "quatro"}
-        <p class="acao">Difícil e Fácil somam {fmtPct(extremos)} das suas respostas. O modo de dois botões deixaria o estudo mais rápido sem perder nada.
-          {#if ondados}<button class="link" onclick={ondados}>Ligar em Ajustes</button>{/if}</p>
-      {/if}
-    </section>
-
-    <section class="bloco" aria-labelledby="t-tempo">
-      <h2 id="t-tempo">Tempo de estudo</h2>
-      <div class="barras">
-        {#each tempoDias as ms, i (i)}<span class="barra" class:hoje={i === 29} style:height="{(ms / tempoMax) * 100}%" title="{minutos(ms)} min"></span>{/each}
-      </div>
-      <p class="eixo"><span>30 dias atrás</span><span>hoje</span></p>
-    </section>
-
-    {#if r.novos_primeira_semana.novos}
-    <section class="bloco" aria-labelledby="t-novos">
-      <h2 id="t-novos">Novos na primeira semana</h2>
       {#if r.novos_primeira_semana.novos}
         {@const v = pct(r.novos_primeira_semana.sem_erro, r.novos_primeira_semana.novos)}
-        <p><span class="grande inline">{fmtPct(v)}</span> dos {num.format(r.novos_primeira_semana.novos)} cartões começados nos últimos 4 meses passaram a primeira semana sem nenhum "De novo".</p>
-        <p class="acao">{v < 60 ? "Muitos cartões novos tropeçam logo: frases com mais de uma palavra nova pesam. Na fábrica, prefira as frases marcadas \"só esta palavra é nova\"." : "Os cartões novos estão no tamanho certo para você."}</p>
-      {:else}
-        <p class="nota">Ainda não há cartões novos suficientes para medir.</p>
+        <details>
+          <summary><span>Cartões novos<em>{fmtPct(v)} passam a primeira semana sem erro</em></span></summary>
+          <p>De {num.format(r.novos_primeira_semana.novos)} cartões começados nos últimos 4 meses. {v < 60 ? "Muitos tropeçam logo: frases com mais de uma palavra nova pesam. Prefira as que têm só uma." : "Os cartões novos estão no tamanho certo para você."}</p>
+        </details>
       {/if}
-    </section>
-    {/if}
-    {/if}
+
+      <details ontoggle={(e) => { if (e.currentTarget.open) calibAberta = true; }}>
+        <summary><span>Precisão das datas<em>Quanto a previsão do FSRS bate com a sua memória</em></span></summary>
+        {#if calib}
+          <p><b class="destaque">{(calib.rmse * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</b> de erro no baralho {calib.baralho}. {calib.rmse < 0.05 ? "Abaixo de 5%: as previsões batem bem." : calib.rmse < 0.1 ? "Entre 5% e 10%: razoável. Ajustar o FSRS nas opções do baralho pode melhorar." : "Acima de 10%: vale ajustar o FSRS nas opções do baralho."}{calib.otimizados ? "" : " Este baralho nunca foi ajustado ao seu histórico."}</p>
+          <p class="v-apoio">Log loss: {calib.log_loss.toLocaleString("pt-BR", { maximumFractionDigits: 3 })}. São os mesmos números que o Anki mostra.</p>
+        {:else if calculando}<p class="v-apoio" aria-busy="true">Calculando…</p>
+        {:else if calibErro}<p class="v-apoio">{calibErro}</p>{/if}
+      </details>
+
+      {#if marcos.length}
+        <details>
+          <summary><span>Marcos<em>{marcos[0].texto}</em></span></summary>
+          <ol class="marcos">{#each marcos.slice(0, 12) as m (m.id)}<li><span>{m.texto}</span><time datetime={new Date(m.em).toISOString().slice(0, 10)}>{new Date(m.em).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "")}</time></li>{/each}</ol>
+        </details>
+      {/if}
+
+      <details class="larga">
+        <summary><span id="t-pratica">Prática de inglês<em>Exercícios, erros e sons dos últimos dias</em></span></summary>
+        <RelatorioPratica {onpraticar} />
+      </details>
+      <details class="larga" ontoggle={(e) => { if (e.currentTarget.open) ankiAberto = true; }}>
+        <summary><span>Gráficos completos do Anki<em>Previsão, intervalos, estabilidade, dificuldade</em></span></summary>
+        {#if ankiAberto}<TelaAnki {onbuscar} />{/if}
+      </details>
+    </div>
   {/if}
-  </div>
-
-  {#if r && !mais}
-    <button class="ver-mais" onclick={() => (mais = true)}>Mais relatórios <span aria-hidden="true">›</span>
-      <span class="nota">vocabulário, cartões-problema, marcos, horários, botões e tempo</span></button>
-  {/if}
-
-  <details class="secao" open={!movel}>
-    <summary><h2 id="t-pratica" class="titulo-secao">Prática de inglês</h2></summary>
-    <RelatorioPratica {onpraticar} />
-  </details>
-
-  <details class="bloco anki" ontoggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) ankiAberto = true; }}>
-    <summary><span class="titulo-secao">Gráficos completos do Anki</span> <span class="nota">previsão, intervalos, estabilidade, dificuldade, horas e botões</span></summary>
-    {#if ankiAberto}<TelaAnki {onbuscar} />{/if}
-  </details>
 </div>
 
+{#if problema}
+  {@const p = problema}
+  <Folha titulo={p.frente || "(sem texto)"} onfechar={() => (problema = null)}>
+    <p class="motivo">{p.motivo === "lapsos" ? `Você errou ${p.lapsos} vezes em ${p.revisoes} revisões.` : `${p.erros_iniciais} erros nas primeiras revisões depois de aprendido.`} Costuma ser o cartão, não você: frase longa, duas palavras novas ou sentido ambíguo.</p>
+    <ul class="acoes-lista">
+      {#if onbuscar}<li><button onclick={() => { const id = p.card_id; problema = null; onbuscar(`cid:${id}`); }}><Icone nome="lapis" tamanho={22} /><span>Ver e editar</span></button></li>{/if}
+      {#if !p.suspenso}<li><button onclick={() => { const id = p.card_id; problema = null; void suspender(id); }}><Icone nome="pausar" tamanho={22} /><span>Suspender<em>Não volta até você reativar</em></span></button></li>{/if}
+    </ul>
+  </Folha>
+{/if}
+
 <style>
-  /* a faixa do topo: um número grande por tema, com o rótulo em cima e o contexto embaixo */
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--e3); margin: 0 0 var(--e5); }
-  .kpis > div { display: grid; gap: 2px; align-content: start; padding: var(--e4); border-radius: var(--r-controle); background: var(--superficie); box-shadow: var(--sombra-palco); }
-  .kpis dt { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
-  .kpis dd { margin: 0; font-size: var(--t4); font-weight: 720; font-stretch: var(--largura-titulo); line-height: 1.05; letter-spacing: -0.01em; }
-  .kpis span { color: var(--grafite); font-size: var(--t-1); }
-  .kpis > div.pouco { box-shadow: none; border: 1px dashed var(--linha-forte); background: none; }
-  .kpis > div.pouco dd { color: var(--grafite); font-size: var(--t2); }
-  .secao { margin-top: var(--e4); }
-  .ver-mais { width: 100%; min-height: 52px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--e2); font: inherit; font-weight: 680; color: var(--tinta); text-align: left;
-    background: var(--superficie); border: 0; border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; }
-  .ver-mais .nota { flex-basis: 100%; font-weight: 400; }
-  .secao > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: var(--e2); }
-  .secao > summary::-webkit-details-marker { display: none; }
-  .secao > summary::after { content: "›"; color: var(--grafite); font-size: var(--t2); transform: rotate(90deg); transition: transform var(--d-rapida); margin-bottom: var(--e3); }
-  .secao:not([open]) > summary::after { transform: none; }
-  .titulo-secao { margin: 0 0 var(--e3); font-size: var(--t2); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); }
-  .anki { margin-top: var(--e5); padding: var(--e4) var(--e5); }
-  .anki > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e1) var(--e3); }
-  .anki > summary .titulo-secao { margin: 0; font-size: var(--t1); }
-  .anki[open] > summary { margin-bottom: var(--e4); }
-  @media (max-width: 44.9375em) {
-    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); }
-    .kpis > div { padding: var(--e3); }
-    .kpis dd { font-size: var(--t3); }
-    .anki { padding: var(--e3); }
+  .cem { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px 5px; margin: 22px 0 12px; }
+  .cem i { aspect-ratio: 0.7; border: 1.5px solid var(--campo); border-radius: 2.5px; }
+  .cem .feita { background: var(--peca); border-color: var(--peca); }
+  .pe-cem { margin-bottom: 32px; font-size: 14.5px; }
+  .elos { max-width: none; display: flex; flex-wrap: wrap; gap: 0 24px; margin: 4px 0 0; }
+  .escapam { margin-bottom: 4px; }
+  .ano { margin-top: 34px; }
+  .motivo { margin: 0 0 12px; color: var(--grafite); }
+
+  .secoes { margin-top: 6px; }
+  .secoes > details { border-bottom: 1px solid var(--linha); }
+  .secoes > details > summary { min-height: 68px; padding: 10px 0; display: flex; align-items: center; gap: 14px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 620; }
+  .secoes > details > summary::-webkit-details-marker { display: none; }
+  .secoes > details > summary > span { flex: 1; min-width: 0; }
+  .secoes > details > summary em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+  .secoes > details > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--grafite); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 160ms; }
+  .secoes > details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  .secoes > details[open] { padding-bottom: 22px; }
+  .secoes p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--grafite); text-wrap: pretty; }
+  .secoes p b, figcaption b { color: var(--tinta); font-weight: 690; }
+  .secoes .v-apoio { font-size: 14px; }
+  .secoes b.destaque { font-size: 24px; font-weight: 750; font-stretch: 110%; }
+  .secoes h3 { margin: 24px 0 12px; font-size: 16px; font-weight: 690; }
+
+  .barras { display: flex; align-items: flex-end; gap: 3px; height: 96px; margin-top: 8px; border-bottom: 1px solid var(--linha-forte); }
+  .barras span { flex: 1; min-width: 0; min-height: 1px; border-radius: 2px 2px 0 0; background: var(--peca); }
+  .barras .hoje { background: var(--marca); }
+  .barras .pouco { background: none; border: 1.5px solid var(--campo); border-bottom: 0; }
+  .secoes .eixo { max-width: none; display: flex; justify-content: space-between; margin: 5px 0 0; font-size: 13px; }
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 12px; }
+  .campos + .barras { margin-top: 0; }
+  .secoes .v-contorno { margin-top: 14px; }
+  .fatias { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; }
+  .secoes .legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14.5px; }
+  .legenda span { display: inline-flex; align-items: center; gap: 7px; }
+  .legenda i { width: 9px; height: 13px; border-radius: 2.5px; }
+  .funil { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; }
+  .funil li { display: grid; gap: 5px; }
+  .funil b { font-weight: 720; }
+  .funil i { height: 7px; border-radius: 2px; background: var(--peca); }
+  .funil em { font-style: normal; font-size: 14px; color: var(--grafite); }
+  .linha-grafico { margin: 22px 0 0; }
+  .linha-grafico svg { display: block; width: 100%; height: 90px; border-bottom: 1px solid var(--linha-forte); }
+  figcaption { margin-top: 8px; font-size: 14.5px; color: var(--grafite); }
+  .marcos { list-style: none; margin: 0; padding: 0; }
+  .marcos li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 15.5px; }
+  .marcos time { flex: none; font-size: 14px; color: var(--grafite); }
+  @media (min-width: 68.75em) {
+    .secoes:has(> .larga[open]) { max-width: none; }
+    .secoes > details:not(.larga) { max-width: 760px; }
+    .cem { gap: 8px 7px; max-width: 620px !important; }
   }
-  /* colunas que se encaixam (alvenaria): um bloco curto não deixa um buraco embaixo dele */
-  .grade { columns: 3 420px; column-gap: var(--e4); }
-  .grade > :global(*) { break-inside: avoid; margin: 0 0 var(--e4); }
-  .grade > :global(.larga) { column-span: all; }
-  .mais { justify-self: start; font: inherit; font-size: var(--t-1); border: 0; background: none; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; }
-  .nota { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--e2); }
-  .grade > :global(.bloco) { container-type: inline-size; }
-  @container (max-width: 600px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .tile { border: 1px solid var(--linha); background: var(--papel); border-radius: var(--r-controle); padding: var(--e3); display: grid; gap: 2px; }
-  /* com poucas revisões o número é provisório: borda tracejada e cor de grafite (sem opacidade, que derrubaria o contraste) */
-  .grande { font-size: var(--t3); font-weight: 780; font-stretch: var(--largura-titulo); line-height: 1.05; }
-  .grande.inline { font-size: var(--t3); }
-  .rot { font-weight: 600; }
-  .n { color: var(--grafite); font-size: var(--t-1); }
-  .acao { margin: var(--e2) 0 0; padding-left: var(--e2); border-left: 3px solid var(--marca); max-width: 62ch; font-size: var(--t-1); color: var(--tinta); }
-  .barras { display: flex; align-items: flex-end; gap: 3px; height: 90px; border-bottom: 1px solid var(--linha); }
-  .barras .barra { flex: 1; background: var(--marca); border-radius: 2px 2px 0 0; min-height: 1px; }
-  .barras .barra.hoje { background: var(--tinta); }
-  .barras .barra.pouco { opacity: 0.3; }
-  .eixo { display: flex; justify-content: space-between; color: var(--grafite); font-size: var(--t-1); margin: 4px 0 0; }
-  .linha-grafico { margin: var(--e4) 0 0; }
-  .linha-grafico svg { width: 100%; height: 90px; display: block; border-bottom: 1px solid var(--linha); }
-  .linha-grafico figcaption { color: var(--grafite); font-size: var(--t-1); margin-top: 4px; }
-  .problemas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .problemas li { display: grid; grid-template-columns: 1fr auto auto auto; gap: var(--e3); align-items: center; border: 1px solid var(--linha); background: var(--superficie); border-radius: var(--r-controle); padding: 8px 12px; }
-  .problemas li.suspenso { border-style: dashed; }
-  .problemas li.suspenso .frente { color: var(--grafite); }
-  .problemas .frente { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .problemas .motivo { color: var(--grafite); font-size: var(--t-1); white-space: nowrap; }
-  .problemas button { font: inherit; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); border-radius: var(--r-controle); padding: 4px 10px; cursor: pointer; }
-  .espalhar { margin: var(--e3) 0; }
-  .espalhar summary { cursor: pointer; color: var(--grafite); }
-  .espalhar .campos { display: flex; gap: var(--e3); flex-wrap: wrap; margin: var(--e2) 0; }
-  .espalhar label { display: grid; gap: 4px; font-size: var(--t-1); color: var(--grafite); }
-  .espalhar select, .espalhar input { font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 6px 8px; }
-  .espalhar input { width: 7em; }
-  .previa-barras .barra { background: var(--marca-cartao, var(--marca)); }
-  .aplicar { font: inherit; border: 1px solid var(--marca); background: var(--marca); color: var(--marca-tinta); border-radius: var(--r-controle); padding: 8px 14px; cursor: pointer; font-weight: 600; }
-  .aplicar:disabled { opacity: 0.5; }
-  .pilha { display: flex; height: 18px; border-radius: 4px; overflow: hidden; }
-  .legenda-notas { display: flex; gap: var(--e3); flex-wrap: wrap; color: var(--grafite); font-size: var(--t-1); }
-  .link { font: inherit; background: none; border: 0; color: var(--marca); text-decoration: underline; cursor: pointer; padding: 0; }
-  .erro { color: var(--tinta); border-left: 3px solid var(--nota-1); padding-left: var(--e2); }
-  .problemas { container-type: inline-size; }
-  @container (max-width: 34em) { .problemas li { display: flex; flex-wrap: wrap; gap: var(--e2); } .problemas li > .frente, .problemas li > .motivo { flex-basis: 100%; min-width: 0; } }
-  .funil { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
-  .funil li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--e2); position: relative; padding: 6px 10px; }
-  .barra-funil { position: absolute; inset: 0 auto 0 0; background: var(--ritmo-suave); border-radius: var(--r-controle); z-index: 0; }
-  .funil li > :not(.barra-funil) { position: relative; z-index: 1; }
-  .funil .num { font-weight: 700; font-size: var(--t1); }
-  .funil .rot { font-weight: 600; }
-  .funil .n { color: var(--grafite); font-size: var(--t-1); }
-  .marcos { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
-  .marcos time { color: var(--grafite); font-variant-numeric: tabular-nums; margin-right: 6px; }
-  .aliviar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2, .5rem); margin-top: var(--e2, .5rem); }
-  .rot-aliviar { font-weight: 600; }
-  .aliviar button { font: inherit; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); border-radius: var(--r-controle); padding: 6px 12px; min-height: 36px; cursor: pointer; }
-  .aliviar button:hover { border-color: var(--marca); }
 </style>

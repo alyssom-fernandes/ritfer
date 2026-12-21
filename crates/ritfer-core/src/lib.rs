@@ -146,6 +146,7 @@ mod tts;
 mod idioma;
 mod relatorios;
 mod nota_idioma;
+mod opcoes;
 mod telas_anki;
 // pacote P da rodada 3: criar cartão de qualquer tipo e ações do navegador
 mod paridade;
@@ -337,11 +338,17 @@ impl Nucleo {
                     pt.chamar(DECKS, "deck_tree", &DeckTreeRequest { now: agora_s() })?;
                 let atual: anki_proto::decks::Deck =
                     pt.chamar(DECKS, "get_current_deck", &Empty {})?;
+                let hoje: SchedTimingTodayResponse = pt.chamar(SCHED, "sched_timing_today", &Empty {})?;
                 Ok(json!({
                     "atual": atual.id,
+                    "voltas": self.proximas_voltas(hoje.days_elapsed)?,
                     "baralhos": arvore.children.iter().map(no_baralho).collect::<Vec<_>>(),
                 }))
             }
+            // criar baralho e as opções principais dele (opcoes.rs)
+            "baralho_criar" => self.baralho_criar(p),
+            "opcoes_ler" => self.opcoes_ler(p),
+            "opcoes_gravar" => self.opcoes_gravar(p),
             "escolher_baralho" => {
                 let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
                 let _: OpChanges = pt.chamar(DECKS, "set_current_deck", &DeckId { did })?;

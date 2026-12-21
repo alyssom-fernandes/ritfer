@@ -21,13 +21,13 @@
       { p: "Como ligo a sincronização?", r: "Em Ajustes, Conta e sincronização, entre com a sua conta do AnkiWeb (a mesma do Anki e do AnkiDroid). A senha não fica gravada: o aparelho guarda só a chave de sessão.", ir: { rotulo: "Abrir a Conta", area: "dados", secao: "conta" } },
       { p: "Preciso sincronizar toda vez?", r: "Não. Com a conta ligada, o Ritfer sincroniza sozinho alguns segundos depois de abrir, quando a internet volta, ao sair do estudo e ao voltar depois de um tempo fora. Enquanto sincroniza, o app espera por ela; por isso ela nunca roda no meio do estudo. O botão Sincronizar agora fica para quando você quiser forçar." },
       { p: "O que é a sincronização completa (um lado substitui o outro)?", r: "Às vezes o AnkiWeb não consegue juntar as mudanças dos dois lados: na primeira vez, ou depois de uma mudança na estrutura da coleção. Aí um lado inteiro substitui o outro. Quando um dos lados está vazio, o Ritfer escolhe sozinho; quando os dois têm dados, ele mostra quantos cartões cada um tem e pergunta. Antes de qualquer troca, guarda um backup deste aparelho." },
-      { p: "A prática de inglês sincroniza?", r: "Não: exercícios, erros e palavras guardadas ficam neste aparelho. Para levar a outro, use Exportar toda a prática, em Relatórios, Prática de inglês, e importe no outro aparelho.", ir: { rotulo: "Ir para Relatórios", area: "relatorios" } },
+      { p: "A prática de inglês sincroniza?", r: "Não: exercícios, erros e palavras guardadas ficam neste aparelho. Para levar a outro, use Exportar toda a prática, em Progresso, Prática de inglês, e importe no outro aparelho.", ir: { rotulo: "Ir para Progresso", area: "relatorios" } },
     ] },
     { tema: "Cartões e baralhos", itens: [
       { p: "Como crio um cartão?", r: "Novo cartão, na barra do topo (ou Alt N). Para esconder partes de uma imagem, use Cartão com imagem, em Baralhos." },
       { p: "Como acho um cartão?", r: "Na busca de Baralhos. Ela aceita a sintaxe de busca do Anki, como deck:Frases ou tag:verbo.", ir: { rotulo: "Ir para Baralhos", area: "baralhos" } },
       { p: "Onde mudo os limites diários, a retenção e o FSRS?", r: "Nas Opções de cada baralho, em Baralhos. É a mesma tela do Anki do computador, com o simulador de carga e a otimização do FSRS." },
-      { p: "Um cartão vive dando errado. O que faço?", r: "Relatórios lista os cartões-problema. Costuma ser o cartão: frase longa, duas palavras novas, sentido ambíguo. Reescreva (E no estudo edita) ou suspenda os que não valem o custo." },
+      { p: "Um cartão vive dando errado. O que faço?", r: "Progresso lista os cartões-problema. Costuma ser o cartão: frase longa, duas palavras novas, sentido ambíguo. Reescreva (E no estudo edita) ou suspenda os que não valem o custo." },
     ] },
     { tema: "Inglês", itens: [
       { p: "O que é a porcentagem em cada texto?", r: "A parte das palavras do texto que o app estima que você já sabe, pelos seus cartões, pelo teste de vocabulário e pelas palavras marcadas como já sei. Perto de 95%, a leitura flui; abaixo de 90%, pede consultas." },

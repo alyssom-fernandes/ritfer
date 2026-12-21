@@ -5,7 +5,7 @@
     | "hoje" | "ler" | "baralhos" | "relatorios" | "ajustes" | "mais" | "ajuda" | "estudar"
     | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar"
     | "certo" | "erro" | "quase" | "info" | "som" | "sem-som" | "microfone" | "tocar" | "pausar" | "fixar" | "historico"
-    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta";
+    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta" | "olho" | "etiqueta";
   let { nome, tamanho = 20 }: { nome: NomeIcone; tamanho?: number } = $props();
 </script>
 
@@ -88,6 +88,10 @@
     <path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13" />
   {:else if nome === "seta"}
     <path d="m9.500 6 6 6-6 6" />
+  {:else if nome === "olho"}
+    <path d="M2.500 12C5 7.500 8.500 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-6 6.500-9.500 6.500S5 16.500 2.500 12z" /><circle cx="12" cy="12" r="2.800" />
+  {:else if nome === "etiqueta"}
+    <path d="M4 12.500V5a1 1 0 0 1 1-1h7.500l7.500 7.500-8.500 8.500zM8.300 8.300v.1" />
   {/if}
 </svg>
 
