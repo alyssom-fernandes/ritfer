@@ -10,7 +10,6 @@
   import { documento, ehVideo, imagensAMedir, medirImagens, sons, type Cores } from "./cartao";
   import type { Cartao } from "./nucleo";
   import { tema } from "./tema.svelte";
-  import { movimento } from "./movimento.svelte";
 
   let { cartao, lado, ritfer, cores, ativo = true, altura = $bindable(200), ontocar, onpronto }: {
     cartao: Cartao;
@@ -96,7 +95,6 @@
     void medidas;
     return documento(revelado ? cartao.verso : cartao.frente, cartao.css, revelado ? "verso" : "frente", {
       escuro: tema.escuro,
-      animar: !movimento.reduzido,
       cores,
       ritfer,
       largura,
@@ -129,6 +127,17 @@
   }
   let observador: ResizeObserver | undefined;
 
+  /** [sound:video.mp4] virou <video> no cartão: toca sozinho quando a face aparece, como no Anki
+   *  (no verso, só os que não vieram da pergunta). O verso é desenhado antes, sem tocar. */
+  function tocarVideo() {
+    const doc = quadro?.contentDocument;
+    if (!doc || !(cartao.audio?.tocar_sozinho ?? true)) return;
+    const daFrente = revelado ? new Set(sons(cartao.frente).filter(ehVideo)) : new Set<string>();
+    [...doc.querySelectorAll<HTMLVideoElement>("video.ritfer-video")]
+      .find((v) => !daFrente.has(v.dataset.nome ?? ""))?.play().catch(() => {});
+  }
+  $effect(() => { if (ativo && aparece) tocarVideo(); });
+
   function medir() {
     const doc = quadro?.contentDocument;
     if (!doc) return;
@@ -157,13 +166,6 @@
         if (copia.defaultPrevented) ev.preventDefault();
       });
       if (!revelado && ontocar) docAtual.documentElement.classList.add("revelar-toque");
-      // [sound:video.mp4] virou <video> no cartão: toca sozinho, como o Anki (no verso, só os
-      // que não vieram da pergunta)
-      const daFrente = revelado ? new Set(sons(cartao.frente).filter(ehVideo)) : new Set<string>();
-      const video = [...docAtual.querySelectorAll<HTMLVideoElement>("video.ritfer-video")]
-        .find((v) => !daFrente.has(v.dataset.nome ?? ""));
-      // "Não tocar o áudio sozinho" do baralho vale também para o vídeo
-      if (cartao.audio?.tocar_sozinho ?? true) video?.play().catch(() => {});
     }
     observador?.disconnect();
     const corpo = quadro.contentDocument?.body;

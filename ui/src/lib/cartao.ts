@@ -96,7 +96,7 @@ function marcarResposta(html: string): string {
 export interface Cores { texto: string; suave: string; fundo: string; fio: string }
 
 export interface Visual {
-  escuro: boolean; animar: boolean; imagemMax: number;
+  escuro: boolean; imagemMax: number;
   cores: Cores;
   /** a letra e o desenho do Ritfer, para o cartão que ainda tem o visual padrão do Anki */
   ritfer: boolean;
@@ -278,10 +278,6 @@ img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.p
     : v.escuro
       ? `.card{background:transparent!important;color:${c.texto}!important}a{color:${c.suave}}`
       : `.card{background:transparent!important}`;
-  const animacao = v.animar
-    ? `hr#answer{transform-origin:left;animation:risco .24s cubic-bezier(.22,1,.36,1) both}
-@keyframes risco{from{transform:scaleX(0)}to{transform:none}}`
-    : "";
   return `<!DOCTYPE html><html class="${v.escuro ? "nightMode night_mode" : ""}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="color-scheme" content="${v.escuro ? "dark" : "light"}">
@@ -312,8 +308,7 @@ video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;marg
    toque a um elemento "clicável", e o cursor de mão diz isso a ele */
 html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ritfer-aviso{font-size:15px;opacity:.75}
-hr#answer{border:0;height:1px;background:${c.fio};margin:22px 0}
-${animacao}</style>
+hr#answer{border:0;height:1px;background:${c.fio};margin:22px 0}</style>
 <style>${cssComMidia(css)}</style><style>${tema}</style>
 </head><body class="${classesDoCorpo(v)}"><div class="ritfer-zoom">${corpo}</div></body></html>`;
 }

@@ -11,8 +11,8 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import { fly, fade } from "../lib/movimento.svelte";
-  import { cubicOut } from "svelte/easing";
+  import { dur, fly, fade } from "../lib/movimento.svelte";
+  import { cubicInOut } from "svelte/easing";
   import Compasso from "../lib/Compasso.svelte";
   import PalcoCartao from "../lib/PalcoCartao.svelte";
   import FraseAncora, { palavraDoCartao } from "../lib/pratica/FraseAncora.svelte";
@@ -77,6 +77,10 @@
   // botões à mostra (Dados > Preferências): os quatro, ou um "não lembrei" e um "lembrei";
   // as teclas 1 a 4 continuam valendo todas
   let botoes = $state(prefLocal());
+  // só no endereço de teste: os modelos dos botões, para o autor escolher no iPhone
+  const emTeste = !!import.meta.env.VITE_TESTE;
+  let modelo = $state((() => { try { return (emTeste && localStorage.getItem("ritfer:modelo-notas")) || "A"; } catch { return "A"; } })());
+  function trocarModelo(m: string) { modelo = m; try { localStorage.setItem("ritfer:modelo-notas", m); } catch { /* vale só agora */ } }
   const notasVisiveis = $derived(visiveis(botoes));
 
   // leitor de tela: a data em que o cartão volta, por extenso ("quinta-feira, 19 de dezembro")
@@ -112,7 +116,8 @@
   const erradas = new Set<number>();
   let escrevendoDica = $state(false);
   let novaDica = $state("");
-  const precisaDica = $derived(!!cartao && revelado && ((cartao.lapsos ?? 0) >= 2 || erradas.has(cartao.id)));
+  const dificil = $derived(!!cartao && ((cartao.lapsos ?? 0) >= 2 || erradas.has(cartao.id)));
+  const precisaDica = $derived(dificil && revelado);
   const dicaAtual = $derived(cartao?.note_id ? dicas.get(cartao.note_id) ?? "" : "");
   async function guardarDica() {
     if (!cartao?.note_id || !novaDica.trim()) return;
@@ -224,7 +229,20 @@
     if ((metaFeita || acabou) && !fimSessao) fimSessao = performance.now();
   });
 
-  function novoCartao(f: Fila) {
+  // cada cartão mostrado ganha um número: o mesmo cartão que volta logo também troca à vista
+  let serie = $state(0);
+  // ao desfazer, o cartão volta de onde saiu
+  let voltando = $state(false);
+  /** o cartão respondido sai do monte pela esquerda; o próximo sobe por baixo dele */
+  function sai(_no: Element) {
+    if (voltando) return { duration: dur(160), css: (t: number) => `opacity: ${t}` };
+    return { duration: dur(380), easing: cubicInOut, css: (t: number, u: number) =>
+      `z-index: 3; transform: translate3d(${-u * 86}%, ${u * 10}px, 0) rotate(${-u * 9}deg); opacity: ${Math.min(1, t * 3)}` };
+  }
+
+  function novoCartao(f: Fila, volta = false) {
+    voltando = volta;
+    serie++;
     fila = f;
     revelado = false;
     digitado = "";
@@ -263,8 +281,8 @@
   }
   $effect(() => () => clearTimeout(lento));
 
-  async function carregar() {
-    novoCartao(await nucleo.fila());
+  async function carregar(volta = false) {
+    novoCartao(await nucleo.fila(), volta);
   }
 
   /**
@@ -540,7 +558,7 @@
         const ultimo = feitos.pop();
         ultimaNota = null;
         fimSessao = 0;
-        if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender") await carregar();
+        if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender") await carregar(true);
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
           tempos = tempos.slice(0, -1);
@@ -669,7 +687,6 @@
           <div class="registro" class:muitos={batidas.length > 16} role="img" aria-label="As {batidas.length} respostas desta sessão, na ordem; {deNovo} com De novo">
             {#each batidas.slice(-120) as n, k (k)}<span class="peca feita" class:k1={n === 1} style:--g="{GIRO[n]}deg" style:--k={k}></span>{/each}
           </div>
-          <p class="legenda">Quanto mais torto, antes ele volta.</p>
         {/if}
         <h1>
           {#if metaFeita && origem === "plano"}A cota de hoje está feita.
@@ -710,8 +727,8 @@
         {#if restam > 2}<i class="monte" aria-hidden="true"></i>{/if}
         {#if restam > 1}<i class="monte perto" aria-hidden="true"></i>{/if}
         {#if cartao}
-          {#key cartao.id}
-            <div class="cartao" out:fade={{ duration: 90, easing: cubicOut }}>
+          {#key serie}
+            <div class="cartao" class:volta={voltando} out:sai>
               <!-- um cartão que quebra ao montar (HTML estranho de um deck antigo) não trava a
                    sessão: aparece um aviso no lugar dele, e os botões continuam valendo -->
               <svelte:boundary onerror={(e, refazer) => { console.error("cartão não abriu", e); refazerPalco = refazer; }}>
@@ -733,7 +750,9 @@
       </div>
 
       {#if cartao}
-        <div class="controles" bind:clientHeight={altBase}>
+        <!-- o cartão difícil ganha uma linha a mais no verso: o lugar dela já fica reservado na frente,
+             para o cartão não mudar de tamanho enquanto vira -->
+        <div class="controles" class:dificil class:clinico={dificil && (cartao.lapsos ?? 0) >= 4 && !dicaAtual} bind:clientHeight={altBase}>
           {#if comCampo && !revelado}
             <label class="digitar" in:fade={{ duration: 120 }}>
               <span class="so-leitor">Digite a resposta e aperte Enter para conferir</span>
@@ -781,11 +800,15 @@
                   </div>
                 </div>
               {:else}
-                <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Este cartão está difícil: criar uma dica para lembrar</button>
+                <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Criar uma dica para este cartão</button>
               {/if}
             {/if}
-            {#if batidas.length < 3}<p class="regra">Quanto mais torto, antes ele volta</p>{/if}
-            <div class="notas" class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
+            {#if emTeste}
+              <div class="modelos" role="group" aria-label="Modelo dos botões">
+                <span>Modelo</span>{#each ["A", "B", "C", "D"] as m (m)}<button aria-pressed={modelo === m} onclick={() => trocarModelo(m)}>{m}</button>{/each}
+              </div>
+            {/if}
+            <div class="notas" data-modelo={modelo} class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
               {#each notasVisiveis as n (n)}
                 {@const i = n - 1}
                 {@const nome = NOMES[i]}
@@ -794,14 +817,12 @@
                   class:pressionado={pressionado === i + 1}
                   data-nota={i + 1}
                   style:--cor="var(--nota-{i + 1})"
-                  style:--g="{GIRO[i + 1]}deg"
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
                   title="{SIGNIFICA[i]}. Volta em {cartao.rotulos[i] ?? ''}."
                 >
-                  <span class="peca" aria-hidden="true"></span>
-                  <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
                   <span class="nome">{notasVisiveis.length === 2 ? (i > 1 ? "Lembrei" : "Não lembrei") : nome}</span>
+                  <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
                   <kbd>{i + 1}</kbd>
                 </button>
               {/each}
@@ -878,10 +899,14 @@
   .monte { grid-area: 1 / 1; border-radius: 20px; border: 1px solid var(--linha); background: var(--superficie); transform: translateY(7px) rotate(2deg); }
   .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-1.6deg); }
   @media (prefers-reduced-motion: no-preference) {
-    .cartao { animation: entra 280ms var(--mola); }
-    @keyframes entra { from { transform: translateY(10px) rotate(-3.5deg); } }
+    .cartao { animation: sobe 380ms 40ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+    .cartao.volta { z-index: 3; animation: volta 380ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+    /* do lugar do monte de trás, com a cor dele, até a frente */
+    @keyframes sobe { from { transform: translate3d(0, 5px, 0) rotate(-1.6deg) scale(0.97); opacity: 0.42; } }
+    @keyframes volta { from { transform: translate3d(-86%, 10px, 0) rotate(-9deg); opacity: 0; } 40% { opacity: 1; } }
   }
 
+  :global(.app.foco) { overflow-x: clip; }
   .controles { flex: none; display: grid; gap: var(--e2); align-content: end; min-height: 138px; padding: 0 22px 22px; }
   .nova-dica { display: flex; gap: var(--e2); }
   .nova-dica input { flex: 1; min-width: 0; min-height: 44px; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: var(--r-controle); padding: 8px 12px; }
@@ -896,21 +921,38 @@
   .digitar input::placeholder { color: var(--grafite); }
   .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
 
-  .mostrar, .primario { width: 100%; min-height: 62px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; transition: transform 90ms; }
+  .mostrar, .primario { width: 100%; min-height: 68px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; transition: transform 90ms; }
   .mostrar:active, .primario:active, .nota:active, .nota.pressionado { transform: scale(0.98); }
   .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
 
-  .regra { margin: 0; max-width: none; text-align: center; font-size: 14px; color: var(--grafite); }
+  .controles.dificil { min-height: 190px; }
+  .controles.clinico { min-height: 212px; }
   .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .notas.duas { grid-template-columns: 1fr 1fr; }
-  .nota { min-width: 0; min-height: 86px; padding: 8px 4px; display: grid; justify-items: center; align-content: center; gap: 5px; border: 1px solid var(--linha); border-radius: 15px; background: var(--superficie); color: var(--tinta); cursor: pointer; transition: transform 90ms; }
-  @media (hover: hover) { .nota:hover { border-color: var(--cor); } }
-  .nota.pressionado { border-color: var(--cor); }
+  .nota { position: relative; min-width: 0; height: 68px; padding: 0 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; border-radius: 15px; background: none; color: var(--tinta); cursor: pointer; transition: transform 90ms; }
   .nota:disabled { cursor: progress; }
-  .nota .peca { width: 14px; height: 20px; border: 0; background: var(--cor); transform: rotate(var(--g)); }
-  .intervalo { font-size: 17px; font-weight: 730; line-height: 1.1; white-space: nowrap; }
-  .nome { font-size: 14px; font-weight: 600; line-height: 1.1; color: var(--grafite); }
+  .nome { font-size: 16px; font-weight: 720; line-height: 1.1; white-space: nowrap; }
+  .intervalo { font-size: 13.5px; font-weight: 560; line-height: 1.1; white-space: nowrap; color: var(--grafite); }
   .nota kbd { display: none; }
+  /* A: superfície lisa, nome e prazo */
+  [data-modelo="A"] .nota { background: var(--superficie); }
+  [data-modelo="A"] .nota.pressionado { background: var(--superficie-2); }
+  /* B: a cor da nota no fundo, bem baixa, e no nome */
+  [data-modelo="B"] .nota { background: color-mix(in srgb, var(--cor) 15%, var(--papel)); }
+  [data-modelo="B"] .nome { color: var(--cor); }
+  [data-modelo="B"] .intervalo { color: var(--tinta); }
+  /* C: uma barra só, em quatro partes */
+  .notas[data-modelo="C"] { gap: 0; border-radius: 15px; background: var(--superficie); overflow: hidden; }
+  [data-modelo="C"] .nota { border-radius: 0; }
+  [data-modelo="C"] .nota + .nota::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: var(--linha-forte); }
+  [data-modelo="C"] .nota.pressionado { background: var(--superficie-2); }
+  /* D: o Bom é o botão; os outros, texto */
+  .notas[data-modelo="D"]:not(.duas) { grid-template-columns: 1fr 0.95fr 1.5fr 0.85fr; gap: 4px; }
+  [data-modelo="D"] .nota[data-nota="3"] { background: var(--marca); color: var(--marca-tinta); }
+  [data-modelo="D"] .nota[data-nota="3"] .intervalo { color: inherit; }
+  .modelos { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; color: var(--grafite); }
+  .modelos button { width: 44px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--tinta); font-weight: 700; cursor: pointer; }
+  .modelos button[aria-pressed="true"] { background: var(--superficie-2); }
 
   .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; padding: var(--e4) var(--e5); }
   .atalhos-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--e3); }
@@ -919,7 +961,7 @@
   /* o fim: as peças da sessão, na ordem em que foram respondidas */
   .fim { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
   .corpo-fim { margin: auto 0; padding: 24px 26px; }
-  .registro { display: flex; flex-wrap: wrap; gap: 12px 11px; margin: 0 0 14px; padding: 4px; }
+  .registro { display: flex; flex-wrap: wrap; gap: 12px 11px; margin: 0 0 30px; padding: 4px; }
   .registro .peca { width: 27px; height: 38px; border: 0; border-radius: 6px; background: var(--peca); }
   .registro .peca.k1 { background: var(--nota-1); }
   .registro.muitos { gap: 9px 8px; }
@@ -931,7 +973,6 @@
   .fim h1 { margin: 0; font-size: clamp(32px, 10.2vw, 40px); line-height: 1.04; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
   .fim p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
   .fim p b { color: var(--tinta); font-weight: 680; }
-  .fim p.legenda { margin: 0 0 30px; font-size: 14px; }
   .fim p.gravacao { font-size: 14px; }
   .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
   .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
@@ -945,19 +986,23 @@
 
   .aviso { position: fixed; z-index: 20; left: 50%; bottom: calc(var(--acima, 0px) + 8px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 88vw; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
 
+  /* no computador, o número da tecla no canto, sem moldura */
+  @media (min-width: 45em) and (hover: hover) {
+    .nota kbd { position: absolute; top: 8px; right: 10px; display: block; min-width: 0; padding: 0; border: 0; line-height: 1; font-size: 13px; color: inherit; opacity: 0.85; }
+    .nota:hover { filter: brightness(1.12); }
+  }
   @media (pointer: coarse), (max-width: 45em) { .mostrar kbd, .primario kbd, .acoes kbd { display: none; } }
   /* tela muito estreita (ou letra do sistema ampliada): as notas em duas linhas */
   @media (max-width: 21.9em) {
-    .notas:not(.duas) { grid-template-columns: 1fr 1fr; }
-    .nota { min-height: 64px; grid-template-columns: auto auto; gap: 3px 9px; align-items: center; justify-content: center; }
-    .nome { grid-column: 1 / -1; }
+    .notas { gap: 5px; }
+    .nome { font-size: 15px; }
   }
   /* celular deitado, zoom de 200%: a página rola em vez de espremer o cartão */
   @media (max-height: 34em) {
     .estudo { height: auto; min-height: 100dvh; }
     .cena { margin-block: 12px; }
     .controles { min-height: 0; padding-bottom: 12px; }
-    .nota { min-height: 60px; }
+    .nota { height: 56px; }
   }
   @media (min-width: 45em) {
     .estudo { max-width: 844px; }
@@ -965,10 +1010,10 @@
     .miolo { flex: none; margin-bottom: auto; }
     .estudo > :global(.trilho) { margin-top: auto; }
     .cena { flex: none; height: min(500px, calc(100dvh - 290px)); }
-    .controles { min-height: 166px; align-content: start; }
+    .controles { min-height: 140px; align-content: start; }
     .notas { gap: 12px; }
-    .nota { min-height: 106px; }
-    .nota kbd { display: inline-grid; }
+    .nota { height: 76px; }
+    .nome { font-size: 17px; }
     .fim { width: 100%; max-width: 640px; margin: 0 auto; }
   }
 </style>
