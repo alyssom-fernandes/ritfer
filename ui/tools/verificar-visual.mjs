@@ -138,7 +138,7 @@ const TELAS = [
   ["ajustes, ia", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Inteligência')"); }],
   ["ajuda", area("ajuda")],
   ["ouvir as revisões", async (p) => { await p.click("[data-tela=inicio]:visible"); await p.locator("button:has-text('Ouvir')").first().click(); await p.waitForSelector(".escuta"); await p.waitForTimeout(500); }],
-  ["cartão com imagem", async (p) => { await p.locator(".escuta .v-voltar").first().click(); await p.click("[data-tela=baralhos]:visible"); await p.locator("button:has-text('partes da imagem')").first().click(); await p.waitForSelector(".oclusao"); }],
+  ["cartão com imagem", async (p) => { await p.locator(".escuta .v-voltar").first().click(); await p.click("[data-tela=baralhos]:visible"); await p.locator("button:has-text('Cartão com imagem')").first().click(); await p.waitForSelector(".oclusao"); }],
 ];
 
 // cada grupo começa pelo Hoje, numa página nova: dá para rodar um só (RITFER_GRUPO=1-2)

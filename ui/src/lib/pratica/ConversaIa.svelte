@@ -161,7 +161,7 @@
   .chat { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   .chat li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
   .chat .eu { justify-self: end; justify-items: end; }
-  .nota { font-size: 15px; line-height: 1.45; color: var(--grafite); text-align: right; }
+  .nota { padding: 11px 16px 12px; border-radius: 15px; background: var(--superficie); font-size: 15.5px; line-height: 1.45; text-align: left; }
   .fazer { display: grid; gap: 4px; }
   .v-campo .curto { min-height: 84px; }
   .pre { white-space: pre-wrap; }

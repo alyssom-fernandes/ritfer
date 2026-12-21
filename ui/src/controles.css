@@ -249,5 +249,8 @@ button.v-fala { cursor: pointer; }
   .v-pagina.ler .textos, .v-pagina.praticar .v-secoes, .v-pagina.trilha .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
   .v-destaque { min-height: 190px; padding: 28px 80px 28px 32px; }
   .v-destaque strong { font-size: 36px; }
+  .v-destaque::after { clip-path: polygon(calc(100% - 42px) 0, 100% 0, 100% 100%, calc(100% - 24px) 100%); }
   .v-destaque span { max-width: 56ch; font-size: 16.5px; }
 }
+.v-destaque q { display: block; margin-top: 10px; quotes: none; font-size: 18px; line-height: 1.38; font-weight: 560; }
+.v-destaque q + span { margin-top: 12px; font-size: 14.5px; }

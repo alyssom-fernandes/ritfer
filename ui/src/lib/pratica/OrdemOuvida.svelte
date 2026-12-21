@@ -25,6 +25,8 @@
   let montada = $state<{ w: string; id: number }[]>([]);
   let conferido = $state<boolean | null>(null);
   let acertos = $state(0);
+  /** as frases que escaparam, para reler no fim da rodada */
+  let erradas = $state<string[]>([]);
   let vistos = new Set<string>();
 
   const palavrasDe = (f: string) => f.replace(/[.,!?;:"]/g, "").split(/\s+/).filter(Boolean);
@@ -38,7 +40,7 @@
     nivel = n;
     const doNivel = todas.filter((f) => f.nivel === n);
     fila = [...embaralhar(doNivel.filter((f) => !vistos.has(f.id))), ...embaralhar(doNivel.filter((f) => vistos.has(f.id)))].slice(0, 10);
-    i = 0; acertos = 0;
+    i = 0; acertos = 0; erradas = [];
     preparar();
   }
   const atual = $derived(fila[i]);
@@ -68,7 +70,7 @@
     if (!atual) return;
     const certo = montada.map((m) => m.w.toLowerCase()).join(" ") === palavrasDe(atual.en).map((w) => w.toLowerCase()).join(" ");
     conferido = certo;
-    if (certo) acertos++;
+    if (certo) acertos++; else erradas = [...erradas, atual.en];
     await registrar({ tipo: "ordem-ouvida", item: atual.id, ok: certo, novo: !vistos.has(atual.id), detalhe: { nivel } });
     vistos.add(atual.id);
   }
@@ -116,7 +118,7 @@
       {/snippet}
     </Mesa>
   {:else}
-    <Fim numero="{acertos} de {fila.length}" titulo="na ordem certa" certas={acertos} total={fila.length}>
+    <Fim numero="{acertos} de {fila.length}" titulo="na ordem certa" certas={acertos} total={fila.length} rever={erradas}>
       {#snippet acoes()}
         <button class="v-grande" onclick={() => comecar(nivel)}>Outra rodada</button>
         {#if nivel < 4}<button class="v-quieto" onclick={() => comecar(nivel + 1)}>Tentar o nível {nivel + 1}</button>{/if}

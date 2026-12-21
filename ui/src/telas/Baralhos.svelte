@@ -623,8 +623,8 @@
       </ul>
       <div class="pe">
         <button class="v-contorno" onclick={() => { criando = true; erroNovo = ""; }}>Novo baralho</button>
-        <Importar classe="v-quieto" onmudou={() => { void lerBaralhos(); contarAtalhos(); }} />
-        {#if onoclusao}<button class="v-quieto" onclick={onoclusao}>Cartão com partes da imagem escondidas</button>{/if}
+        <Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); contarAtalhos(); }} />
+        {#if onoclusao}<button class="v-linha acao" onclick={onoclusao}><span>Cartão com imagem<em>Esconda partes de um mapa, um esquema, uma foto</em></span><Icone nome="seta" tamanho={18} /></button>{/if}
       </div>
     {:else}
       <div class="carregando" aria-busy="true"><span class="so-leitor">Abrindo os baralhos</span></div>
@@ -732,7 +732,11 @@
   .abrir :global(.icone) { transition: transform var(--d-rapida) var(--mola); }
   .abrir[aria-expanded="true"] :global(.icone) { transform: rotate(90deg); }
   @media (hover: hover) { .baralho:hover, .abrir:hover { background: var(--ritmo-suave); } }
-  .pe { display: grid; gap: 4px; }
+  .pe { display: grid; }
+  .pe :global(.acao) { justify-content: space-between; font-weight: 640; }
+  .pe .v-contorno { margin-bottom: 8px; }
+  .pe :global(.acao em) { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--grafite); }
+  .pe :global(.acao .icone) { flex: none; color: var(--grafite); }
   .carregando { height: 40vh; }
   .intro-folha + .v-grande { margin-bottom: 8px; }
   .intro-folha { margin: 0 0 16px; color: var(--grafite); font-size: 16px; }
@@ -776,7 +780,6 @@
     .baralhos { display: grid; grid-template-columns: minmax(0, 700px) 280px; gap: 0 60px; align-items: start; }
     .baralhos > :global(*) { grid-column: 1; max-width: none; }
     .baralhos > .pe { grid-column: 2; grid-row: 3; }
-    .pe :global(.v-quieto) { justify-content: flex-start; text-align: left; }
     .falsa { max-width: none; }
     .baralho { padding-inline: 4px; }
     .busca-tela { max-width: none; margin: 0; }

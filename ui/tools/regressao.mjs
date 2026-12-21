@@ -335,7 +335,7 @@ async function fluxosInterface(largura, altura) {
       const vazias = [];
       for (let i = 0; i < n; i++) {
         // o botão de voltar mudou de classe no redesenho (.voltar, .voltar-pagina); sai de subpáginas também
-        for (let k = 0; k < 3 && !(await menu.nth(i).isVisible()); k++) await pg.locator(".voltar:visible, .voltar-pagina:visible").first().click({ timeout: 5000 });
+        for (let k = 0; k < 3 && !(await menu.nth(i).isVisible()); k++) await pg.locator(".voltar:visible, .v-voltar:visible, .volta:visible").first().click({ timeout: 5000 });
         const nome = (await menu.nth(i).locator(".rotulo").innerText()).trim();
         await menu.nth(i).click();
         await espera(500);
@@ -367,7 +367,7 @@ async function fluxosInterface(largura, altura) {
     });
     await tela("Inglês: Praticar abre", async () => {
       await pg.getByRole("tab", { name: "Praticar" }).click();
-      await pg.waitForSelector("#painel-ingles .pagina.praticar, #painel-ingles button.ex", { timeout: 20000 });
+      await pg.waitForSelector("#painel-ingles .praticar, #painel-ingles button.ex", { timeout: 20000 });
     });
     await tela("Inglês: Trilha abre", async () => {
       await pg.getByRole("tab", { name: "Trilha" }).click();

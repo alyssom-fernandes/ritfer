@@ -55,8 +55,8 @@
   </header>
   {#if progresso}
     <div class="trilho">
-      {#if passo && passo.total <= 14}
-        <span class="pecas" aria-hidden="true">{#each { length: passo.total } as _, k (k)}<i class="peca" class:feita={k < passo.feitos} class:agora={k === passo.feitos}></i>{/each}</span>
+      {#if passo && passo.total <= 20}
+        <span class="pecas" class:muitas={passo.total > 14} aria-hidden="true">{#each { length: passo.total } as _, k (k)}<i class="peca" class:feita={k < passo.feitos} class:agora={k === passo.feitos}></i>{/each}</span>
       {:else if passo}
         <span class="fio" aria-hidden="true"><i style:transform="scaleX({passo.feitos / passo.total})"></i></span>
       {/if}
@@ -83,6 +83,8 @@
   h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 15px; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px 22px 0; }
   .pecas { display: flex; gap: 7px; }
+  .muitas { flex: 1; gap: 4px; }
+  .muitas .peca { flex: 0 1 11px; width: auto; height: 14px; }
   .peca.feita { transform: none; }
   .fio { flex: 1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }

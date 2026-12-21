@@ -27,6 +27,8 @@
   let respostas = $state<string[]>([]);
   let conferido = $state(false);
   let acertos = $state(0);
+  /** as frases que escaparam, para reler no fim da rodada */
+  let erradas = $state<string[]>([]);
   let bloco = $state<HTMLElement>();
 
   onMount(async () => {
@@ -58,7 +60,7 @@
     if (!atual || conferido) return;
     conferido = true;
     if (todasCertas) acertos++;
-    else tremer(bloco);
+    else { erradas = [...erradas, atual.en]; tremer(bloco); }
     await registrar({ tipo: "ditado", item: `fracas:${atual.id}`, ok: todasCertas, novo: true, detalhe: { modo: "fracas", certas: lacunas.filter(certa).length, total: lacunas.length } });
   }
   function proximo() { parar(); i++; void preparar(); }
@@ -101,10 +103,10 @@
       {#snippet depois()}{#if conferido}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}), CC BY 2.0 FR</p>{/if}{/snippet}
     </Mesa>
   {:else if fila.length}
-    <Fim numero="{acertos} de {fila.length}" titulo="frases sem erro" certas={acertos} total={fila.length}>
+    <Fim numero="{acertos} de {fila.length}" titulo="frases sem erro" certas={acertos} total={fila.length} rever={erradas}>
       <p>Repetir com frases novas mostra se o ouvido está pegando as palavrinhas.</p>
       {#snippet acoes()}
-        <button class="v-grande" onclick={() => { i = 0; acertos = 0; fila = embaralhar(fila); void preparar(); }}>Outra rodada</button>
+        <button class="v-grande" onclick={() => { i = 0; acertos = 0; erradas = []; fila = embaralhar(fila); void preparar(); }}>Outra rodada</button>
         <button class="v-quieto" onclick={onvoltar}>Voltar</button>
       {/snippet}
     </Fim>

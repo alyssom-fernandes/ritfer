@@ -24,6 +24,8 @@
   let i = $state(0);
   let escolha = $state<string | null>(null);
   let acertos = $state(0);
+  /** as frases que escaparam, para reler no fim da rodada */
+  let erradas = $state<string[]>([]);
   let emSessao = $state(false);
   // confiança antes da resposta (opcional): "certeza e errou" é o erro que mais vale rever
   let certeza = $state(false);
@@ -43,7 +45,7 @@
     const novos = embaralhar(itens.filter((x) => !vistos.has(`${x.p.id}:${x.item.f}`)));
     const velhos = embaralhar(itens.filter((x) => vistos.has(`${x.p.id}:${x.item.f}`)));
     fila = [...novos, ...velhos].slice(0, 8).map((x) => ({ ...x, opcoes: embaralhar(x.item.o) }));
-    i = 0; acertos = 0; escolha = null; emSessao = true; certeza = false; certezas = { n: 0, ok: 0 };
+    i = 0; acertos = 0; erradas = []; escolha = null; emSessao = true; certeza = false; certezas = { n: 0, ok: 0 };
   }
 
   const atual = $derived(fila[i]);
@@ -62,6 +64,7 @@
       acertos++;
       await acertoNoPadrao(atual.p.id);
     } else {
+      erradas = [...erradas, preenchida(atual.item.f, certa)];
       await registrarErro(atual.p.id, atual.p.titulo, { errado: preenchida(atual.item.f, o), certo: preenchida(atual.item.f, certa) });
     }
   }
@@ -113,7 +116,7 @@
       {#snippet depois()}{#if escolha !== null && escolha !== certa}<ExplicarIa frase={atual.item.f} certa={preenchida(atual.item.f, certa)} tentativa={preenchida(atual.item.f, escolha)} />{/if}{/snippet}
     </Mesa>
   {:else}
-    <Fim numero="{acertos} de {fila.length}" titulo={acertos === fila.length ? "Tudo certo nesta rodada" : "certas"} certas={acertos} total={fila.length}>
+    <Fim numero="{acertos} de {fila.length}" titulo={acertos === fila.length ? "Tudo certo nesta rodada" : "certas"} certas={acertos} total={fila.length} rever={erradas}>
       {#if acertos < fila.length}<p>As erradas voltam com outras frases do mesmo ponto, em Refazer o que você errou.</p>{/if}
       {#if certezas.n}<p>Quando você tinha certeza: {certezas.ok} de {certezas.n} certas.{certezas.ok < certezas.n ? " As que falharam são regras que você acha que sabe: leia de novo." : ""}</p>{/if}
       {#snippet acoes()}

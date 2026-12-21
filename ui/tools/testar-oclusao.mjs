@@ -17,7 +17,7 @@ try {
   await pg.evaluate(() => localStorage.setItem("ritfer:guia-visto", "1"));
   await pg.click("[data-tela=baralhos]");
   await pg.click("button:has-text('Cartão com imagem')");
-  await pg.setInputFiles(".vazio input", imagem);
+  await pg.setInputFiles(".escolher input", imagem);
   await pg.waitForSelector(".caixa img");
   await espera(600);
   const r = await (await pg.$(".caixa")).boundingBox();
@@ -35,14 +35,14 @@ try {
   await pg.keyboard.press("Enter");
   await espera(300);
   await pg.screenshot({ path: join(saida, "oclusao-editor.png") });
-  await pg.fill("label:has-text('Baralho') input", "Teste de oclusão");
+  await pg.fill(".oclusao .v-campo:has-text('Baralho') input", "Teste de oclusão");
   await pg.click("button:has-text('Criar 3 cartões')");
-  await pg.waitForSelector(".aviso");
-  console.log(await pg.textContent(".aviso"));
+  await pg.waitForSelector(".oclusao .feito");
+  console.log(await pg.textContent(".oclusao .feito"));
   // estudar o baralho novo
   await pg.click("[data-tela=baralhos]");
-  await pg.waitForSelector("tbody .estudar");
-  await pg.click("tbody .estudar:has-text('Teste de oclusão')");
+  await pg.waitForSelector(".baralho");
+  await pg.click(".baralho:has-text('Teste de oclusão')"); await pg.click("dialog button:has-text('Estudar agora')");
   for (let i = 0; i < 3; i++) {
     await pg.waitForSelector(".palco iframe");
     await espera(900);

@@ -1,7 +1,6 @@
 <!-- Primeira abertura: ainda não há coleção neste aparelho. Dois caminhos lado a lado: quem já
      usa o Anki traz a coleção (backup .colpkg ou AnkiWeb); quem é novo começa do zero. -->
 <script lang="ts">
-  import Marca from "../lib/Marca.svelte";
   import { criarColecao, emPwa, importarColecao, podeImportar } from "../lib/nucleo";
 
   let { onimportou }: { onimportou: (destino?: "dados") => void } = $props();
@@ -45,7 +44,6 @@
 <!-- um cartão grande com a promessa do app, e os dois caminhos no polegar -->
 <div class="boas-vindas">
   <section class="cartao">
-    <div class="marca"><Marca altura={52} /></div>
     <h1 tabindex="-1">Lembre do que estuda</h1>
     <p>Cada cartão volta no dia em que você está para esquecer.</p>
   </section>
@@ -73,7 +71,6 @@
   .boas-vindas { max-width: 480px; min-height: calc(100dvh - 90px); margin: 0 auto; padding: 8px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
   .cartao { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; padding: 30px 56px 34px 28px; border-radius: 26px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 34px) 0, 100% 0, 100% 100%, calc(100% - 17px) 100%); }
-  .marca { margin-bottom: auto; color: var(--frente-texto); }
   h1 { margin: 40px 0 0; font-size: clamp(46px, 14.5vw, 68px); line-height: 0.96; font-weight: 780; font-stretch: 113%; letter-spacing: -0.035em; text-wrap: balance; }
   .cartao p { margin: 18px 0 0; font-size: 19px; line-height: 1.4; font-weight: 560; color: color-mix(in srgb, var(--frente-texto) 86%, var(--frente)); text-wrap: balance; }
   .caminhos { display: grid; gap: 4px; }

@@ -141,10 +141,16 @@
   {#if !url}
     <p class="v-intro">Cubra partes de uma imagem. Cada parte coberta vira um cartão.</p>
     <label class="escolher v-arquivo">
-      <!-- a peça vazada, com uma parte coberta: o que a tela faz -->
-      <span class="amostra" aria-hidden="true"><i></i><i></i><i></i></span>
-      <strong>Escolher uma imagem</strong>
-      <span class="tipos">PNG, JPG, WebP ou GIF</span>
+      <!-- um exemplo pronto: a casa com os nomes, dois deles cobertos -->
+      <svg class="amostra" viewBox="0 0 300 200" aria-hidden="true">
+        <path class="traco" d="M96 96 150 48l54 48M108 88v70h84V88M136 158v-36h28v36M118 104h18v18h-18zM164 104h18v18h-18z" />
+        <path class="fio" d="M178 72h34M127 122l-46 22M164 142h48" />
+        <text x="218" y="77">roof</text>
+        <rect class="coberta" x="20" y="133" width="62" height="25" rx="7" /><text class="n" x="51" y="151">1</text>
+        <rect class="coberta" x="217" y="129" width="54" height="25" rx="7" /><text class="n" x="244" y="147">2</text>
+      </svg>
+      <span class="v-grande">Escolher uma imagem</span>
+      <span class="tipos">Foto, mapa ou esquema. PNG, JPG, WebP ou GIF</span>
       <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange={escolher} />
     </label>
   {:else}
@@ -218,14 +224,15 @@
 <style>
   .oclusao { --alto-imagem: 56dvh; }
   .escolher { position: relative; min-height: min(440px, 56dvh); padding: 34px 24px; display: grid; justify-items: center; align-content: center; gap: 6px; border-radius: 24px; background: var(--superficie); text-align: center; cursor: pointer; }
-  .escolher strong { margin-top: 24px; font-size: 23px; font-weight: 740; font-stretch: 109%; letter-spacing: -0.015em; }
+  .escolher .v-grande { max-width: 300px; margin-top: 22px; }
   .tipos { font-size: 15px; color: var(--grafite); }
   .escolher input { height: 100%; }
-  .amostra { position: relative; width: 190px; height: 132px; border: 3px solid var(--campo); border-radius: 18px; }
-  .amostra i { position: absolute; border-radius: 9px; background: var(--peca); }
-  .amostra i:nth-child(1) { left: 20px; top: 22px; width: 62px; height: 34px; }
-  .amostra i:nth-child(2) { right: 20px; top: 40px; width: 46px; height: 58px; }
-  .amostra i:nth-child(3) { left: 34px; bottom: 20px; width: 74px; height: 26px; background: none; border: 2.5px dashed var(--campo); }
+  .amostra { width: min(100%, 320px); height: auto; }
+  .amostra text { fill: var(--tinta); font: 640 16px var(--fonte); }
+  .traco { fill: none; stroke: var(--tinta); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+  .fio { fill: none; stroke: var(--campo); stroke-width: 2; stroke-linecap: round; }
+  .coberta { fill: var(--peca); }
+  .amostra .n { fill: #fff; text-anchor: middle; font-weight: 740; }
   .feito { margin: 0 0 18px; font-size: 16px; font-weight: 660; }
   .mesa-imagem, .area { display: grid; gap: 14px; align-content: start; min-width: 0; }
   .area .v-seg { margin: 0; }

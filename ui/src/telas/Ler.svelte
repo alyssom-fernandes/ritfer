@@ -87,6 +87,8 @@
   const contagem = $derived(k?.contagem());
   /** o texto sugerido: o que ele mais entende entre os que ainda não leu */
   const sugerido = $derived(!k || busca ? null : [...filtrados].filter((t) => !lidos.has(t.id)).sort((a, b) => (coberturaDe(b) ?? 0) - (coberturaDe(a) ?? 0))[0] ?? null);
+  /** as primeiras palavras do texto, para o cartão mostrar o que se vai ler */
+  const comeco = (t: string) => { const l = t.replace(/\s+/g, " ").trim(); return l.length <= 110 ? l : `${l.slice(0, 110).replace(/\s+\S*$/, "")}…`; };
   const minutosDe = (t: Texto) => Math.max(1, Math.round(t.num_palavras / 120));
   // o texto aberto ganha a tela: as barras saem, e o tocador e a palavra ficam embaixo
   let ajustando = $state(false);
@@ -340,7 +342,7 @@
         <button class="v-quieto" onclick={dispensarAviso}>Agora não</button>
       </div>
     {:else if sugerido}
-      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><span>Você já conhece {Math.round(coberturaDe(sugerido) ?? 0)}% das palavras. Leitura de {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}.</span><b class="ir">Ler</b></button>
+      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><q lang="en">{comeco(sugerido.texto_en)}</q><span>{Math.round(coberturaDe(sugerido) ?? 0)}% conhecido, {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>
     {/if}
 
     <div class="v-niveis" role="radiogroup" aria-label="Nível">
@@ -457,7 +459,7 @@
               {@const sentidos = escolhida.verbete.sentidos}
               <!-- só a primeira tradução à vista: a ordem do dicionário põe gíria em segundo ("ball":
                    bola / testículo); as outras ficam em "Mais sobre a palavra" -->
-              {#if sentidos[0].pt.length}<p class="sentido">{sentidos[0].pt[0]}</p>{/if}
+              {#if sentidos[0].pt.length}<p class="sentido">{sentidos[0].pt[0].replace(/\s*\([^)]*\)/g, "") || sentidos[0].pt[0]}</p>{/if}
               <p class="v-apoio" lang="en">{sentidos[0].defs[0]}</p>
             {:else}
               <p class="v-apoio">Esta palavra não está no dicionário do app.</p>

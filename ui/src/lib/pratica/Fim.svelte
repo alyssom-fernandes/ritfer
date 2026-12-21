@@ -7,12 +7,14 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
-  let { numero, titulo, feitas, certas = 0, total = 0, children, acoes }: {
+  let { numero, titulo, feitas, certas = 0, total = 0, rever = [], children, acoes }: {
     /** o resultado em destaque: "7 de 8" */
     numero?: string;
     titulo: string;
     /** o resultado de cada item, na ordem; sem ele, contam as certas e o total */
     feitas?: boolean[]; certas?: number; total?: number;
+    /** as frases que escaparam, para ler de novo antes de sair */
+    rever?: string[];
     children?: Snippet; acoes?: Snippet;
   } = $props();
   const pecas = $derived(feitas ?? Array.from({ length: total }, (_, k) => k < certas));
@@ -26,6 +28,10 @@
       <div class="retas" class:muitas={pecas.length > 10} style:--n={colunas} aria-hidden="true">{#each pecas as f, k (k)}<i class:feita={f} style:--k={k}></i>{/each}</div>
     {/if}
     <h2>{#if numero}<strong>{numero}</strong>{" "}{/if}{titulo}</h2>
+    {#if rever.length}
+      <ul class="rever" aria-label="Para ler de novo" lang="en">{#each rever.slice(0, 3) as r, k (k)}<li>{r[0].toUpperCase() + r.slice(1)}</li>{/each}</ul>
+      {#if rever.length > 3}<p class="mais">e mais {rever.length - 3}</p>{/if}
+    {/if}
     {#if children}<div class="texto">{@render children()}</div>{/if}
   </div>
   {#if acoes}<div class="acoes-fim">{@render acoes()}</div>{/if}
@@ -45,6 +51,13 @@
   }
   h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; font-stretch: 107%; letter-spacing: -0.012em; text-wrap: balance; }
   strong { display: block; margin-bottom: 6px; font-size: clamp(64px, 20vw, 88px); line-height: 0.95; font-weight: 760; font-stretch: 112%; letter-spacing: -0.045em; }
+  /* o verso das que escaparam: a mesma cor da resposta */
+  .rever { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 4px; }
+  .rever li { padding: 12px 16px; border-radius: 6px; background: var(--verso); color: var(--verso-texto); font-size: 17px; line-height: 1.35; font-weight: 600; box-shadow: 0 0 0 1px var(--linha); }
+  .rever li:first-child { border-radius: 16px 16px 6px 6px; }
+  .rever li:last-child { border-radius: 6px 6px 16px 16px; }
+  .rever li:only-child { border-radius: 16px; }
+  .mais { margin: 8px 0 0; font-size: 15px; color: var(--grafite); }
   .texto { display: grid; gap: 10px; margin-top: 14px; }
   .texto :global(p) { margin: 0; font-size: 16.5px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
   .acoes-fim { display: grid; gap: 4px; }

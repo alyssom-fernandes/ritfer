@@ -187,7 +187,7 @@
   });
 </script>
 
-<button class={classe} onclick={() => seletor?.click()} disabled={desligado}>Importar planilha ou baralho</button>
+<button class={classe} onclick={() => seletor?.click()} disabled={desligado}>{#if classe.includes("acao")}<span>Importar<em>Planilha ou baralho do Anki</em></span><Icone nome="seta" tamanho={18} />{:else}Importar planilha ou baralho{/if}</button>
 <input bind:this={seletor} type="file" accept=".apkg,.csv,.tsv,.txt" hidden onchange={escolher} />
 
 {#if aberta}

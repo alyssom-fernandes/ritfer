@@ -117,8 +117,13 @@
               <button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.en === l.en)?.[0]; if (ch) void tocar(audio.roleplay(r!.id, ch)); }}>{l.en}</button>
               {#if mostrarPt}<span class="v-credito">{l.pt}</span>{/if}
             {:else}<span class="v-fala minha" lang="en">{l.en}</span>{/if}
-            {#each l.marcas ?? [] as m (m.inicio)}<span class="nota">“{m.trecho}”: {m.explica}</span>{/each}
-            {#if l.nota && (l.nota.motivo || l.marcas?.length)}<span class="nota">{l.nota.motivo} <b lang="en">{l.nota.quase}</b></span>{/if}
+            {#if l.marcas?.length || l.nota?.motivo}
+              <div class="correcao">
+                {#each l.marcas ?? [] as m (m.inicio)}<p>“{m.trecho}”: {m.explica}</p>{/each}
+                {#if l.nota?.motivo && !l.marcas?.length}<p>{l.nota.motivo}</p>{/if}
+                {#if l.nota?.quase}<p class="diga"><span>{l.nota.motivo.startsWith("Um jeito") ? "Também" : "Diga"}</span> <b lang="en">{l.nota.quase}</b></p>{/if}
+              </div>
+            {/if}
           </li>
         {/each}
       </ol>
@@ -146,8 +151,10 @@
   .conversa li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
   .conversa .meu { align-self: flex-end; justify-items: end; }
   .fixo { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 14px 22px calc(4px + env(safe-area-inset-bottom)); display: grid; gap: 8px; background: var(--papel); }
-  .nota { font-size: 15px; line-height: 1.45; color: var(--grafite); }
-  .meu .nota { text-align: right; }
+  .correcao { display: grid; gap: 6px; padding: 12px 16px 13px; border-left: 0; border-radius: 15px; background: var(--superficie); text-align: left; }
+  .correcao p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--grafite); }
+  .correcao .diga { font-size: 17px; line-height: 1.35; }
+  .diga span { margin-right: 4px; }
   b { color: var(--tinta); font-weight: 680; }
   @media (min-width: 45em) { .cena { min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; } }
 </style>

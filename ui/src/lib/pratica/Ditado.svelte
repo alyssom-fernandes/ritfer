@@ -131,12 +131,12 @@
       {#snippet depois()}
         {#if resultado}
           {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
-          <p class="v-credito">{#if !resultado.certo}{#if resultado.escuta}<b class="escuta">Onda</b>: outra palavra, ou uma que faltou.{" "}{/if}{#if resultado.grafia}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{" "}{/if}{/if}{atual.credito ?? ""}</p>
+          <p class="v-credito">{#if !resultado.certo}Embaixo de cada palavra, o que você escreveu.{" "}{#if resultado.grafia}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{" "}{/if}{/if}{atual.credito ?? ""}</p>
         {/if}
       {/snippet}
     </Mesa>
   {:else}
-    <Fim numero="{acertos} de {fila.length}" titulo={fila.length === 1 ? "frase inteira" : "frases inteiras"} {feitas}>
+    <Fim numero="{acertos} de {fila.length}" titulo={fila.length === 1 ? "frase inteira" : "frases inteiras"} {feitas} rever={fila.filter((_, k) => !feitas[k]).map((f) => f.fala)}>
       <p>{acertos === fila.length ? "Todas de primeira. O próximo nível já deve ser um bom desafio." : "Repetir com frases novas mostra se a escuta melhorou de verdade, e não só a memória."}</p>
       {#snippet acoes()}
         <button class="v-grande" onclick={() => comecar(modo!, nivel)}>Mais {fila.length} frases</button>
@@ -151,7 +151,6 @@
 
 <style>
   .v-credito b { color: var(--tinta); font-weight: 680; text-underline-offset: 4px; }
-  .escuta { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; }
   .grafia { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; }
   .v-traducao b { color: var(--tinta); font-weight: 680; }
 </style>

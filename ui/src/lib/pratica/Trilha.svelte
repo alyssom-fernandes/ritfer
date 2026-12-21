@@ -79,10 +79,10 @@
   {#if proximo && estados.size}
     <button class="v-destaque" onclick={() => abrirPasso(proximo.p)}><strong>{rotulo(proximo.p)}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span><b class="ir">Começar</b></button>
   {/if}
-  <h2 class="com-dica">O que você já consegue <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. A peça de cada passo enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais (o passo conta como firme) e inteira quando você repete isso pelo menos 2 dias depois. Ela também esvazia se você errar. Dá para começar por qualquer uma." /></h2>
+  <h2 class="com-dica">{dominadas ? "O que você já consegue" : "O que você vai conseguir"} <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. A peça de cada passo enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais (o passo conta como firme) e inteira quando você repete isso pelo menos 2 dias depois. Ela também esvazia se você errar. Dá para começar por qualquer uma." /></h2>
   {#if caps.length}
     <!-- a trilha inteira de uma vez: cada peça é uma capacidade -->
-    <div class="resumo"><strong>{dominadas}</strong><span>de {caps.length} capacidades firmes</span></div>
+    <div class="resumo"><strong>{dominadas || caps.length}</strong><span>{dominadas ? `de ${caps.length} capacidades firmes` : "capacidades para construir"}</span></div>
     <div class="todas" aria-hidden="true">{#each caps as c (c.id)}{@const es = estados.get(c.id) ?? []}<i class="peca" class:feita={c.passos.length > 0 && es.filter(feito).length === c.passos.length} class:meio={es.some(feito)}></i>{/each}</div>
   {/if}
   <ol class="caps">
