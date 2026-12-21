@@ -98,8 +98,12 @@ export interface Cores { texto: string; suave: string; fundo: string; fio: strin
 export interface Visual {
   escuro: boolean; imagemMax: number;
   cores: Cores;
-  /** a letra e o desenho do Ritfer, para o cartão que ainda tem o visual padrão do Anki */
+  /** o cartão ainda tem o visual padrão do Anki: ganha as cores e (com `letra`) a letra do Ritfer */
   ritfer: boolean;
+  /** a letra do Ritfer nesse cartão (Ajustes > Aparência); desligada, fica a do modelo. Padrão: sim */
+  letra?: boolean;
+  /** o tamanho da letra escolhido, 1 = 100% (Ajustes > Aparência) */
+  escala?: number;
   /** a largura do quadro, para a frase caber sem partir palavra */
   largura: number;
   /** o modelo do cartão (0 = o primeiro): o Anki põe `card{ord+1}` no body */
@@ -139,8 +143,8 @@ export function visualDeFabrica(css: string): boolean {
 }
 
 /** O corpo da frase: grande quando é curta, menor quando é longa, e nunca tão grande que a maior
- *  palavra passe da linha. */
-export function corpoDaFrase(html: string, largura: number): number {
+ *  palavra passe da linha (nem com o tamanho escolhido nos ajustes, `escala`). */
+export function corpoDaFrase(html: string, largura: number, escala = 1): number {
   const doc = new DOMParser().parseFromString(html, "text/html");
   doc.querySelectorAll("style, script").forEach((e) => e.remove());
   const texto = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
@@ -149,7 +153,7 @@ export function corpoDaFrase(html: string, largura: number): number {
   const maior = Math.max(1, ...texto.split(" ").map((p) => p.length));
   const amplo = largura >= 560;
   const util = largura - (amplo ? 100 : 44);
-  return Math.max(16, Math.floor(Math.min(base * (amplo ? 1.36 : 1), util / (maior * 0.6))));
+  return Math.max(Math.round(16 * Math.min(1, escala)), Math.floor(Math.min(base * (amplo ? 1.36 : 1) * escala, util / (maior * 0.6))));
 }
 
 /** Tamanho natural das imagens de oclusão com coordenadas antigas, em pixels (por nome). */
@@ -246,9 +250,13 @@ export function oclusaoEmCss(html: string): string {
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
   const origem = origemMidia();
   const c = v.cores;
+  const escala = v.escala ?? 1;
+  const px = (n: number) => Math.round(n * escala);
+  // a letra do Ritfer: só no cartão de fábrica, e se não foi desligada nos ajustes
+  const letra = v.ritfer && (v.letra ?? true);
   let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html))));
   const parte = lado === "verso" ? html.slice((html.match(/<hr id=["']?answer["']?\s*\/?>/i)?.index ?? -1) + 1).replace(/^hr[^>]*>/, "") : html;
-  const frase = v.ritfer ? corpoDaFrase(parte, v.largura) : 0;
+  const frase = letra ? corpoDaFrase(parte, v.largura, escala) : 0;
   if (lado === "verso") corpo = marcarResposta(corpo);
   // base-uri e form-action: o cartão não troca a base dos links nem envia formulário
   // (o sandbox já barra o envio; a CSP fecha também o caminho do <base>)
@@ -266,28 +274,35 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // somaria ao min-height de 100vh e o quadro cresceria a cada medida.
   // O cartão personalizado mantém a fonte e o tamanho do próprio modelo; o app só ajusta o fundo e
   // a cor do texto ao tema, como o Anki faz no modo noturno, e amplia 20% nas telas largas, como o
-  // zoom do Anki. O cartão com o visual de fábrica (v.ritfer) usa a letra do Ritfer.
-  const tema = v.ritfer
+  // zoom do Anki. O cartão com o visual de fábrica (v.ritfer) usa a letra do Ritfer; com ela
+  // desligada nos ajustes, fica com a letra do modelo, nas cores do cartão do Ritfer. O tamanho
+  // escolhido (`escala`) vale para todos: na letra do Ritfer muda o corpo; nos outros, o zoom.
+  const tema = letra
     ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
 body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.018em;text-align:left;text-wrap:pretty;align-content:start}
 b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-decoration-thickness:3px;text-underline-offset:.17em;text-decoration-skip-ink:none}
-.ritfer-pergunta{font-size:${v.largura >= 560 ? 20 : 17}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
+.ritfer-pergunta{font-size:${px(v.largura >= 560 ? 20 : 17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
 .ritfer-pergunta b,.ritfer-pergunta strong{font-weight:700;font-stretch:100%;text-decoration-thickness:2px}
-img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.pista,.sig,.exemplo{font-size:max(15px,.62em);line-height:1.4;font-weight:520;letter-spacing:0;font-stretch:100%;opacity:1;color:${c.suave}}
-.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(20px,.8em)}`
-    : v.escuro
-      ? `.card{background:transparent!important;color:${c.texto}!important}a{color:${c.suave}}`
-      : `.card{background:transparent!important}`;
+img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.pista,.sig,.exemplo{font-size:max(${px(15)}px,.62em);line-height:1.4;font-weight:520;letter-spacing:0;font-stretch:100%;opacity:1;color:${c.suave}}
+.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(${px(20)}px,.8em)}`
+    : v.ritfer
+      ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}b,strong,.cloze{color:inherit!important}.ritfer-pergunta{color:${c.suave}}`
+      : v.escuro
+        ? `.card{background:transparent!important;color:${c.texto}!important}a{color:${c.suave}}`
+        : `.card{background:transparent!important}`;
+  // zoom da letra do modelo: o tamanho escolhido e, nas telas largas, mais 20%
+  const zoom = (z: number) => `.ritfer-zoom{zoom:${+z.toFixed(3)}}img{max-height:${Math.round(v.imagemMax / z)}px}`;
   return `<!DOCTYPE html><html class="${v.escuro ? "nightMode night_mode" : ""}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="color-scheme" content="${v.escuro ? "dark" : "light"}">
 <style>:root{color-scheme:${v.escuro ? "dark" : "light"}}
-${v.ritfer ? `@font-face{font-family:Mona;src:url(${new URL(monaEstendida, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F}
+${letra ? `@font-face{font-family:Mona;src:url(${new URL(monaEstendida, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F}
 @font-face{font-family:Mona;src:url(${new URL(monaLatina, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 ` : ""}html,body{margin:0;padding:0;background:transparent}
-body.card{--pv:${v.ritfer ? (lado === "frente" ? "clamp(36px,22vh,130px)" : "clamp(30px,12vh,90px)") : "28px"};--ph:24px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
+body.card{--pv:${letra ? (lado === "frente" ? "clamp(36px,22vh,130px)" : "clamp(30px,12vh,90px)") : "28px"};--ph:24px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
 img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
-@media (min-width:560px){body.card{--ph:${v.ritfer ? 50 : 36}px;${v.ritfer ? "" : "--pv:40px;"}padding-bottom:32px}${v.ritfer ? "" : `.ritfer-zoom{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}`}}
+${!letra && escala !== 1 ? zoom(escala) : ""}
+@media (min-width:560px){body.card{--ph:${letra ? 50 : 36}px;${letra ? "" : "--pv:40px;"}padding-bottom:32px}${letra ? "" : zoom(1.2 * escala)}}
 /* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
 html.longo body.card{--pv:28px}
 html.longo .ritfer-pergunta{position:sticky;top:calc(-1*var(--pv));z-index:1;margin:calc(-1*var(--pv)) calc(-1*var(--ph)) 0;padding:var(--pv) var(--ph) 10px;

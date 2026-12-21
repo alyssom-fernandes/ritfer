@@ -60,11 +60,22 @@ const passo = async (nome, fn) => {
     erros.push(`[${nome}] o roteiro não conseguiu: ${String(e).split("\n")[0].slice(0, 200)}`);
     if (pendentes.size) erros.push(`[${nome}] pedidos sem resposta: ${[...pendentes.values()].join(" | ")}`);
     if (process.env.RITFER_FOTO_FALHA) console.log(`[${nome}] main:`, await pg.evaluate(() => document.querySelector("main")?.outerHTML.slice(0, 600)).catch(() => "?"));
-    if (process.env.RITFER_FOTO_FALHA) await pg.screenshot({ path: join(process.env.RITFER_FOTO_FALHA, `falha-${nome}.png`) }).catch(() => {});
+    // sem ":" no nome: no Windows ele vira um fluxo escondido do arquivo, e a foto some
+    if (process.env.RITFER_FOTO_FALHA) await pg.screenshot({ path: join(process.env.RITFER_FOTO_FALHA, `falha-${nome.replace(/[^\p{L}\d-]+/gu, "-")}.png`) }).catch(() => {});
   }
   await espera(700);
 };
 const area = (id) => pg.click(`[data-tela=${id}]:visible`);
+// visual Virada: a busca de cartões é uma tela própria, aberta pelo campo falso de Baralhos
+const BUSCA = "input[aria-label^='Buscar nos seus cartões']";
+// sai de subpáginas (leitor, busca, exercício) até `alvo` aparecer; as barras somem dentro delas
+const voltarAte = async (alvo) => {
+  for (let k = 0; k < 4 && !(await pg.locator(alvo).first().isVisible().catch(() => false)); k++) {
+    await pg.locator(".v-voltar:visible, .v-ex .volta:visible, .topo-busca .volta:visible, .mesa-leitura .cab > button:first-child:visible").first().click({ timeout: 5000 });
+    await espera(600);
+  }
+};
+const comeca = (t) => new RegExp("^" + t.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&"));
 
 await passo("abrir", async () => {
   await pg.evaluate(() => { localStorage.setItem("ritfer:guia-visto", "1"); localStorage.setItem("ritfer:objetivo-dispensado", "1"); });
@@ -103,72 +114,87 @@ await passo("ler", async () => {
   await pg.waitForSelector(".corpo button", { timeout: 15000 });
   await pg.click(".corpo button");
   await espera(800);
-  if (await pg.locator("button:has-text('Guardar para depois')").count()) await pg.click("button:has-text('Guardar para depois')");
-  await pg.click(".ajuste-leitura summary");
+  if (await pg.locator("button:has-text('Ver depois')").count()) await pg.click("button:has-text('Ver depois')");
+  // a letra e o espaço do leitor, numa folha
+  await pg.click("button.aa");
   await pg.click("button[aria-label='Letra maior']");
+  await pg.keyboard.press("Escape");
+  await espera(400);
 });
 // a prática: cada exercício abre, faz a primeira escolha e volta ao painel
-const EXERCICIOS = ["Ditado", "Tocar o que ouviu", "Fala conectada", "Sons parecidos", "Rádio", "Contrastes para brasileiros",
-  "Transformar e corrigir", "Escada de produção", "Escrever", "Diálogos", "Situações", "Falar sem modelo", "Histórias com perguntas",
-  "Lição do seu material", "Vídeo com legenda", "Palavras guardadas", "Revisão por tema", "Banco de erros", "Nivelamento", "Conversar com a IA"];
+const EXERCICIOS = ["Ditado", "Tocar o que ouviu", "Palavras fracas", "Fala conectada", "Sons parecidos", "Reconstruir", "Rádio",
+  "Contrastes para brasileiros", "Transformar e corrigir", "Escada de produção", "Do português de volta", "Escrever", "Diálogos",
+  "Situações", "4/3/2", "Falar sem modelo", "Acento dos cognatos", "Destaques que voltam", "Histórias com perguntas",
+  "Lição do seu material", "Vídeo com legenda", "Palavras guardadas", "Revisão por tema", "Perfil de pronúncia",
+  "Banco de erros", "Nivelamento", "Conversar com a IA"];
+const PAINEL = ".v-pagina.praticar";
 await passo("praticar", async () => {
+  // o leitor esconde as abas: volta à biblioteca antes
+  await voltarAte("#aba-ingles-praticar");
   await pg.click("#aba-ingles-praticar");
-  await pg.waitForSelector(".pagina.praticar", { timeout: 10000 });
+  await pg.waitForSelector(PAINEL, { timeout: 10000 });
 });
 for (const ex of EXERCICIOS) {
   await passo(`praticar: ${ex}`, async () => {
-    await pg.click(`button.ex:has-text("${ex}")`);
+    // pelo começo do nome: "Escrever" não pega outro exercício que fale em escrever
+    await pg.locator("button.ex").filter({ hasText: comeca(ex) }).first().click();
     await espera(1500);
-    const primeiro = pg.locator(".coluna-ex button:not(.voltar-pagina):not([disabled])").first();
+    // o primeiro botão à vista: alguns ficam dentro de partes fechadas
+    const primeiro = pg.locator(".coluna-ex button:not([disabled]):visible").first();
     if (await primeiro.count()) { await primeiro.click(); await espera(1500); }
     if (ex === "Escrever") {
-      await pg.fill("#escrita-texto", "I have 30 years and I live here since 5 years. She don't like it.");
+      await pg.fill("textarea.folha", "I have 30 years and I live here since 5 years. She don't like it.");
       await espera(500);
       const marcas = await pg.locator(".marcas li").count();
       if (marcas < 3) erros.push(`[praticar: Escrever] esperava ao menos 3 marcas, vieram ${marcas}`);
     }
-    for (let i = 0; i < 4 && !(await pg.locator(".pagina.praticar").count()); i++) {
-      await pg.click(".voltar-pagina");
-      await espera(700);
-    }
-    if (!(await pg.locator(".pagina.praticar").count())) throw new Error("não voltou ao painel da prática");
+    await voltarAte(PAINEL);
+    if (!(await pg.locator(PAINEL).count())) throw new Error("não voltou ao painel da prática");
   });
 }
 await passo("trilha", async () => {
+  await voltarAte("#aba-ingles-trilha");
   await pg.click("#aba-ingles-trilha");
   await pg.waitForSelector(".caps .cabeca", { timeout: 10000 });
   if (!(await pg.locator(".passo").count())) await pg.click(".caps .cabeca");
   await pg.click(".passo >> nth=0");
   await espera(1500);
+  // o passo abre um exercício, que esconde as abas: sai pelo "voltar" dele
+  await voltarAte("#aba-ingles-trilha");
   await pg.click("#aba-ingles-trilha");
   await espera(800);
 });
 await passo("baralhos", async () => {
+  await voltarAte("[data-tela=baralhos]");
   await area("baralhos");
-  await pg.waitForSelector("#campo-busca", { timeout: 15000 });
-  await pg.fill("#campo-busca", "deck:*");
+  await pg.waitForSelector("button.baralho", { timeout: 15000 });
+  await pg.click(".v-busca.falsa");
+  await pg.waitForSelector(BUSCA, { timeout: 5000 });
+  await pg.fill(BUSCA, "deck:*");
+  await pg.keyboard.press("Enter");
   await espera(800);
 });
 await passo("consultar", async () => {
-  await pg.fill("#campo-busca", "");
-  await pg.keyboard.press("Enter");
-  await espera(800);
-  await pg.locator("button.consultar").first().evaluate((b) => b.click());
-  await pg.waitForSelector(".consultar iframe", { timeout: 15000 });
+  await voltarAte("button.baralho");
+  // Consultar fica na folha de cada baralho
+  await pg.click("button.baralho >> nth=0");
+  await pg.click("dialog.folha[open] button:has-text('Consultar os cartões')");
+  await pg.waitForSelector(".consultar .palco iframe", { timeout: 15000 });
   await pg.keyboard.press("Space");
   await espera(500);
   await pg.keyboard.press("ArrowRight");
   await espera(500);
   await pg.keyboard.press("Escape");
-  await pg.waitForSelector("#campo-busca", { timeout: 5000 });
+  await pg.waitForSelector("button.baralho", { timeout: 5000 });
 });
 await passo("oclusao", async () => {
   await pg.click("button:has-text('Cartão com imagem')");
   await espera(800);
+  await voltarAte("button.baralho");
 });
 await passo("novo-cartao", async () => {
   await pg.click("[data-acao=novo]:visible");
-  await pg.waitForSelector("dialog.novo[open]", { timeout: 5000 });
+  await pg.waitForSelector("dialog.folha[open][aria-label='Novo cartão']", { timeout: 5000 });
   await pg.keyboard.press("Escape");
 });
 await passo("relatorios", async () => {
@@ -187,17 +213,19 @@ await passo("graficos-anki", async () => {
   if (await barra.count()) {
     await barra.scrollIntoViewIfNeeded();
     await barra.click({ force: true });
-    await pg.waitForSelector("#campo-busca", { timeout: 10000 });
+    await pg.waitForSelector(BUSCA, { timeout: 10000 });
     await espera(800);
-    busca = await pg.inputValue("#campo-busca");
+    busca = await pg.inputValue(BUSCA);
     if (!busca) erros.push("[graficos-anki] o clique na barra não levou a consulta à busca");
   } else {
     erros.push("[graficos-anki] nenhuma barra clicável achada");
   }
 });
 await passo("relatorios-de-volta", async () => {
+  await voltarAte("[data-tela=relatorios]");
   await area("relatorios");
-  await pg.waitForSelector("h1:has-text('Relatórios')", { timeout: 10000 });
+  // Relatórios virou Progresso na Virada
+  await pg.waitForSelector("h1:has-text('Progresso')", { timeout: 10000 });
   // a Prática de inglês é uma seção aberta no computador e fechada no celular
   await pg.waitForSelector("#t-pratica", { timeout: 10000 });
   await espera(1500);
@@ -210,12 +238,12 @@ await passo("ajustes", async () => {
   const n = await menu.count();
   if (n < 5) erros.push(`[ajustes] o menu devia ter as seções dos ajustes, tem ${n}`);
   for (let i = 0; i < n; i++) {
-    for (let k = 0; k < 3 && !(await menu.nth(i).isVisible()); k++) await pg.locator(".voltar:visible, .voltar-pagina:visible").first().click();
+    for (let k = 0; k < 3 && !(await menu.nth(i).isVisible()); k++) await pg.locator(".v-voltar:visible").first().click();
     await menu.nth(i).click();
     await espera(400);
     if (!(await pg.evaluate(() => (document.querySelector(".conteudo")?.innerText ?? "").trim().length > 40))) erros.push(`[ajustes] a seção ${i + 1} abriu vazia`);
   }
-  for (let k = 0; k < 3 && !(await menu.first().isVisible()); k++) await pg.locator(".voltar:visible, .voltar-pagina:visible").first().click();
+  for (let k = 0; k < 3 && !(await menu.first().isVisible()); k++) await pg.locator(".v-voltar:visible").first().click();
   await pg.click("nav[aria-label='Seções dos ajustes'] button:has-text('Objetivo e metas')");
   await pg.waitForSelector("#t-habito", { timeout: 5000 });
   await espera(1000);
@@ -224,7 +252,7 @@ await passo("escuta", async () => {
   await area("inicio");
   await pg.click("button:has-text('Ouvir as revisões')");
   await espera(1200);
-  await pg.click("button[role=radio]:has-text('Revisados hoje')");
+  await pg.click("button[role=radio]:has-text('Já revi hoje')");
   await espera(1200);
   await area("inicio");
 });

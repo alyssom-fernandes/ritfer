@@ -351,7 +351,12 @@ export const nucleo = {
     pedir<ItemSync>({ m: "sincronizar_completa", sentido }),
   historicoSync: async () => (await pedir<{ itens: ItemSync[] }>({ m: "historico_sync" })).itens,
   estadoMidia: async () => {
-    const r = await pedir<EstadoMidia>({ m: "estado_midia" });
+    // a resposta traz o erro da mídia no campo `erro`, que pedir() leria como falha do próprio
+    // pedido: a linha "a última sincronização falhou" nunca aparecia. Falha do pedido não tem `estado`.
+    const r = JSON.parse(await transportar({ m: "estado_midia" })) as EstadoMidia | { erro?: unknown };
+    if (!r || typeof r !== "object" || !("estado" in r)) {
+      throw new ErroNucleo(String((r as { erro?: unknown } | null)?.erro ?? "estado_midia sem resposta").replace(/[\u2068\u2069]/g, ""));
+    }
     // no PWA a mídia baixada em segundo plano fica só na memória até a próxima gravação, e
     // estado_midia é leitura: quando ela termina, grava
     if (emPwa && midiaAtiva && !r.ativa) void persistir();

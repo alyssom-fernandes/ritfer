@@ -523,7 +523,14 @@
   .falha-dados h1 { margin: 0; font-size: var(--t3); }
   .falha-dados p { margin: 0; color: var(--grafite); }
   .falha-dados details { color: var(--grafite); font-size: var(--t-1); }
+  /* o "Detalhe técnico" como nos Ajustes: alvo de 44 px e a seta de abrir */
+  .falha-dados summary { min-height: 44px; display: flex; align-items: center; gap: 10px; font-weight: 640; cursor: pointer; list-style: none; }
+  .falha-dados summary::-webkit-details-marker { display: none; }
+  .falha-dados summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--grafite); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 160ms; }
+  .falha-dados details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
   .acoes-falha { display: flex; flex-wrap: wrap; gap: var(--e2); }
+  .acoes-falha .botao, .faixa-falha .botao { min-height: 48px; padding-inline: 20px; }
+  @media (max-width: 44.9375em) { .acoes-falha { display: grid; width: 100%; } .acoes-falha .botao { min-height: 52px; } }
   .backups-falha { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); width: 100%; }
   .backups-falha li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e3); }
   .backups-falha .quando-falha { flex: 1 1 10rem; display: grid; color: var(--tinta); }

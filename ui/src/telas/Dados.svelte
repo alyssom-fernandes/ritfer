@@ -19,6 +19,7 @@
   import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
   import { movimento, type PrefMovimento } from "../lib/movimento.svelte";
   import { tema, type PrefTema } from "../lib/tema.svelte";
+  import { letra, TAMANHO } from "../lib/letra.svelte";
   import { temChaveIa } from "../lib/idioma/ia";
   import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
@@ -357,7 +358,7 @@
   type Secao = "aparencia" | "conta" | "estudo" | "voz" | "metas" | "ia" | "dados" | "privacidade";
   const SECOES: { id: Secao; rotulo: string; palavras: string }[] = [
     { id: "conta", rotulo: "Conta e sincronização", palavras: "ankiweb sincronizar sincronização login entrar senha servidor conta e-mail nuvem completa" },
-    { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite movimento animação reduzir" },
+    { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite letra fonte tamanho maior menor zoom cartão movimento animação reduzir" },
     { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática retenção fsrs" },
     { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
     { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga" },
@@ -373,7 +374,7 @@
   let secaoAberta = $state(!!inicial);
   const resumoSecao = $derived<Record<string, { texto: string; ruim?: boolean }>>({
     conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
-    aparencia: { texto: { sistema: "Tema do aparelho", escuro: "Tema escuro", claro: "Tema claro" }[tema.pref] },
+    aparencia: { texto: `${{ sistema: "Tema do aparelho", escuro: "Tema escuro", claro: "Tema claro" }[tema.pref]}, letra ${letra.tamanho}%` },
     estudo: { texto: botoes.modo === "dois" ? "Dois botões de resposta" : "Quatro botões de resposta" },
     voz: { texto: voz.automatica ? "Lê os cartões em voz alta" : "Leitura em voz alta desligada" },
     metas: { texto: "Foco, meta da semana e lembretes" },
@@ -417,9 +418,6 @@
   <h1 tabindex="-1"><span class="titulo-geral">Ajustes</span><span class="titulo-aberto">{tituloAberto}</span></h1>
 
 
-  {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
-  {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
-
   <div class="ajustes" class:aberto={secaoAberta}>
   <nav class="menu" aria-label="Seções dos ajustes">
     <input class="v-busca" type="search" placeholder="Buscar um ajuste" aria-label="Buscar um ajuste" bind:value={busca} />
@@ -433,13 +431,16 @@
     {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com "{busca}".</p>{/if}
   </nav>
   <div class="conteudo">
+  <!-- o resultado de uma ação fica junto da seção em que ela aconteceu (no computador, ao lado do menu) -->
+  {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
+  {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
   <div class="secoes">
   {#if secao === "conta"}
   <section class="bloco" aria-labelledby="t-sync">
     <h2 id="t-sync" class="repete">Conta e sincronização</h2>
     {#if estado?.servidor}
       <p class="linha-estado">
-        Sincroniza com <strong>{estado.servidor.endpoint ?? "o AnkiWeb"}</strong>
+        Sincroniza com {#if estado.servidor.endpoint}<strong>{estado.servidor.endpoint}</strong>{:else}o <strong>AnkiWeb</strong>{/if}
         como <strong>{estado.servidor.usuario}</strong>.
       </p>
       {#if midia && midia.estado !== "parada"}
@@ -451,10 +452,11 @@
         {/if}
       {/if}
       {#if !online}
-        <div class="quadro ruim" role="status">
+        <!-- sem internet não é falha: aviso neutro -->
+        <div class="quadro" role="status">
           <strong>Este aparelho está sem internet.</strong>
-          <p>Estudar continua normal: as respostas ficam guardadas aqui e sobem na próxima sincronização.
-            O botão volta quando a conexão voltar.</p>
+          <p>Estudar continua normal: as respostas ficam guardadas aqui e sobem na próxima sincronização,
+            quando a conexão voltar.</p>
         </div>
       {:else if ocupado === "sincronizar" || ocupado === "completa"}
         <div class="quadro" role="status" aria-live="polite">
@@ -533,7 +535,7 @@
     {/if}
 
     {#if historico.length}
-      <h3 class="titulo-lista">Neste aparelho</h3>
+      <h3 class="titulo-lista">Sincronizações deste aparelho</h3>
       <ul class="lista">
         {#each historico.slice(0, 8) as i (i.quando_ms)}
           <li>
@@ -707,9 +709,29 @@
   {#if secao === "aparencia"}
   <section class="bloco" aria-labelledby="t-aparencia">
     <h2 id="t-aparencia" class="so-leitor">Aparência</h2>
+    <!-- a amostra: um cartão com o tema, a letra e o tamanho escolhidos -->
+    <div class="amostra" class:modelo={!letra.ritfer} style:--escala={letra.tamanho / 100} aria-hidden="true"><p>Onde está a <b>vela</b>?</p></div>
     <h3 class="titulo-lista primeiro">Tema</h3>
     <div class="v-seg" role="radiogroup" aria-label="Tema">{#each [["sistema", "Automático"], ["escuro", "Escuro"], ["claro", "Claro"]] as [v, rot] (v)}<button role="radio" aria-checked={tema.pref === v} onclick={() => (tema.pref = v as PrefTema)}>{rot}</button>{/each}</div>
     <p class="nota">Automático segue o aparelho. A escolha vale também dentro dos cartões.</p>
+    <h3 class="titulo-lista">Letra dos cartões</h3>
+    <div class="tamanho">
+      <label class="v-faixa-valor" for="letra-tamanho"><span>Tamanho</span><output>{letra.tamanho}%</output></label>
+      <input id="letra-tamanho" type="range" min={TAMANHO.min} max={TAMANHO.max} step={TAMANHO.passo} value={letra.tamanho}
+        style:--p="{((letra.tamanho - TAMANHO.min) / (TAMANHO.max - TAMANHO.min)) * 100}%" aria-valuetext="{letra.tamanho}%"
+        oninput={(e) => (letra.tamanho = Number(e.currentTarget.value))} />
+      <p class="v-pontas" aria-hidden="true"><span>Menor</span><span>Maior</span></p>
+    </div>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" checked={letra.ritfer} onchange={(e) => (letra.ritfer = e.currentTarget.checked)} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto">
+          <strong>Usar a letra do Ritfer</strong>
+          <span>Vale para os cartões que ainda têm o visual padrão do Anki. Os que você personalizou ficam como estão.</span>
+        </span>
+      </label>
+    </div>
     <h3 class="titulo-lista">Movimento</h3>
     <div class="v-seg" role="radiogroup" aria-label="Movimento">{#each [["sistema", "Automático"], ["reduzido", "Reduzido"], ["completo", "Completo"]] as [v, rot] (v)}<button role="radio" aria-checked={movimento.pref === v} onclick={() => (movimento.pref = v as PrefMovimento)}>{rot}</button>{/each}</div>
     <p class="nota">Reduzido troca deslizes por cortes, sem perder nenhuma informação.</p>
@@ -836,7 +858,7 @@
         {/each}
         <label>
           <span>Velocidade <strong>{voz.velocidade.toFixed(2).replace(".", ",")}×</strong></span>
-          <input type="range" min="0.6" max="1.4" step="0.05" bind:value={voz.velocidade} disabled={!voz.automatica} />
+          <input type="range" min="0.6" max="1.4" step="0.05" bind:value={voz.velocidade} disabled={!voz.automatica} style:--p="{((voz.velocidade - 0.6) / 0.8) * 100}%" />
         </label>
       </div>
       <p class="nota com-dica">Vozes neste aparelho: {idiomas.join(", ")}. <Dica rotulo="Outros idiomas" texto="Cartões num idioma sem voz não são lidos (o app avisa). No Windows, outros idiomas entram em Configurações, Hora e idioma, Fala." /></p>
@@ -899,7 +921,7 @@
   .resumo.ruim { color: var(--quase-texto); }
   .conteudo { min-width: 0; }
   .secoes { display: grid; gap: 14px; }
-  .dados > .aviso, .dados > .erro { margin-bottom: 16px; }
+  .conteudo > .aviso, .conteudo > .erro { margin-bottom: 16px; }
   .so-celular, .titulo-aberto { display: none; }
   .secoes .v-seg { margin: 0; }
   .bloco .primeiro { margin-top: 0 !important; }
@@ -907,6 +929,17 @@
   .pares { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .vozes { display: grid; gap: 16px; }
   .vozes .escolha { display: flex; align-items: center; gap: 14px; }
+  /* a amostra: o cartão do estudo, pequeno, com a letra e o tamanho escolhidos */
+  .amostra { position: relative; isolation: isolate; overflow: hidden; max-width: 460px; min-height: 142px; margin-bottom: 8px; padding: 24px 50px 26px 24px; display: flex; align-items: center; border-radius: 20px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .amostra::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); }
+  .amostra p { margin: 0; font: 620 calc(27px * var(--escala, 1))/1.18 var(--fonte); font-stretch: 108%; letter-spacing: -0.018em; text-wrap: pretty; }
+  .amostra b { font-weight: 800; font-stretch: 112%; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 48%, transparent); text-decoration-thickness: 3px; text-underline-offset: 0.17em; text-decoration-skip-ink: none; }
+  /* sem a letra do Ritfer: a do modelo padrão do Anki */
+  .amostra.modelo { justify-content: center; }
+  .amostra.modelo p { font: 400 calc(20px * var(--escala, 1))/1.5 Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: center; }
+  .amostra.modelo b { font-weight: 700; font-stretch: 100%; text-decoration: none; }
+  .tamanho { max-width: 460px; }
+  .tamanho .v-faixa-valor { margin-top: 0; }
   .login { display: grid; gap: 14px; }
   .decisao { display: grid; gap: 12px; padding: 20px; border: 1.5px solid var(--campo); border-radius: 18px; }
   .decisao h3 { margin: 0; font-size: 20px; font-weight: 730; }

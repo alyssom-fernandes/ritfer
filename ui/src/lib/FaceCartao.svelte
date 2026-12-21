@@ -10,6 +10,7 @@
   import { documento, ehVideo, imagensAMedir, medirImagens, sons, type Cores } from "./cartao";
   import type { Cartao } from "./nucleo";
   import { tema } from "./tema.svelte";
+  import { letra } from "./letra.svelte";
 
   let { cartao, lado, ritfer, cores, ativo = true, altura = $bindable(200), ontocar, onpronto }: {
     cartao: Cartao;
@@ -97,6 +98,9 @@
       escuro: tema.escuro,
       cores,
       ritfer,
+      // a letra e o tamanho escolhidos em Ajustes > Aparência
+      letra: letra.ritfer,
+      escala: letra.tamanho / 100,
       largura,
       // uma imagem nunca passa de 40% da tela: a pergunta e os botões continuam à vista
       imagemMax: Math.round(innerHeight * 0.4),
@@ -146,57 +150,108 @@
     altura = Math.max(200, zoom ? Math.ceil(zoom.getBoundingClientRect().bottom + (doc.scrollingElement?.scrollTop ?? 0) + 32) : 200);
     requestAnimationFrame(conferirRolagem);
   }
-  function carregou() {
+
+  // Cada srcdoc cria um documento novo no quadro, e o `load` dele espera a letra e as imagens: com
+  // a letra lenta (aparelho lento, primeira abertura sem cache), o cartão ficava escondido até ela
+  // chegar. Agora o app olha o quadro a cada quadro de tela e liga o documento (cliques, teclas e
+  // medida) assim que o texto está lá. A face aparece no `load`, com a letra e as imagens, como
+  // antes; se ele demora, aparece 250 ms depois do srcdoc, com a letra do sistema até a do Ritfer
+  // chegar (font-display: swap).
+  const preparados = new WeakSet<Document>();
+  const mostrados = new WeakSet<Document>();
+  const ajustados = new WeakSet<Document>();
+  $effect(() => {
+    void html;
+    // o documento de antes continua no quadro até o novo entrar
+    const anterior = quadro.contentDocument;
+    const inicio = performance.now();
+    let id = requestAnimationFrame(function olhar() {
+      const doc = quadro?.contentDocument;
+      // lido até o fim: o documento recém-criado chega a dizer "complete" antes de o HTML entrar, ainda sem corpo
+      if (doc?.body && doc.URL === "about:srcdoc" && doc.readyState !== "loading" && !(doc === anterior && mostrados.has(doc))) {
+        if (!preparados.has(doc)) preparar(doc);
+        if (performance.now() - inicio >= 250) mostrar(doc);
+        if (doc !== anterior && mostrados.has(doc)) return;
+      }
+      if (performance.now() - inicio < 10_000) id = requestAnimationFrame(olhar);
+    });
+    return () => cancelAnimationFrame(id);
+  });
+
+  /** liga o documento novo do quadro: a medida, os cliques e as teclas */
+  function preparar(doc: Document) {
+    preparados.add(doc);
     medir();
-    const docAtual = quadro.contentDocument;
-    // a face só aparece com a letra pronta (ou em 250 ms), para o texto não trocar de forma à vista
-    const pronto = () => { if (docAtual === quadro?.contentDocument) { medir(); aparece = true; onpronto?.(); } };
-    void Promise.race([docAtual?.fonts?.ready, new Promise((ok) => setTimeout(ok, 250))]).then(pronto, pronto);
-    if (docAtual) {
-      docAtual.addEventListener("click", (ev) => clique(ev, docAtual));
-      // um clique no cartão leva o foco para dentro do quadro; as teclas do estudo (Espaço, 1 a 4)
-      // continuam valendo: o app recebe uma cópia de cada tecla apertada ali
-      docAtual.addEventListener("keydown", (ev) => {
-        if ((ev.target as Element | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
-        const copia = new KeyboardEvent("keydown", {
-          key: ev.key, code: ev.code, ctrlKey: ev.ctrlKey, shiftKey: ev.shiftKey, altKey: ev.altKey,
-          metaKey: ev.metaKey, repeat: ev.repeat, isComposing: ev.isComposing, cancelable: true,
-        });
-        window.dispatchEvent(copia);
-        if (copia.defaultPrevented) ev.preventDefault();
+    doc.addEventListener("click", (ev) => clique(ev, doc));
+    // um clique no cartão leva o foco para dentro do quadro; as teclas do estudo (Espaço, 1 a 4)
+    // continuam valendo: o app recebe uma cópia de cada tecla apertada ali
+    doc.addEventListener("keydown", (ev) => {
+      if ((ev.target as Element | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
+      const copia = new KeyboardEvent("keydown", {
+        key: ev.key, code: ev.code, ctrlKey: ev.ctrlKey, shiftKey: ev.shiftKey, altKey: ev.altKey,
+        metaKey: ev.metaKey, repeat: ev.repeat, isComposing: ev.isComposing, cancelable: true,
       });
-      if (!revelado && ontocar) docAtual.documentElement.classList.add("revelar-toque");
-    }
+      window.dispatchEvent(copia);
+      if (copia.defaultPrevented) ev.preventDefault();
+    });
+    if (!revelado && ontocar) doc.documentElement?.classList.add("revelar-toque");
     observador?.disconnect();
-    const corpo = quadro.contentDocument?.body;
-    if (corpo) {
-      observador = new ResizeObserver(medir);
-      observador.observe(corpo);
-    }
+    observador = new ResizeObserver(medir);
+    if (doc.body) observador.observe(doc.body);
+    // o conteúdo também: o corpo tem pelo menos a altura do quadro, e a letra que chega depois
+    // muda só o tamanho do texto
+    const zoom = doc.querySelector(".ritfer-zoom");
+    if (zoom) observador.observe(zoom);
     quadro.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
-    // verso comprido: a pergunta fica recolhida no topo (toque abre) e a resposta começa
-    // logo abaixo dela; nada some, e ninguém precisa rolar para achar a resposta
-    const doc = quadro.contentDocument;
-    const el = doc?.scrollingElement;
-    const pergunta = doc?.querySelector<HTMLElement>(".ritfer-pergunta");
+  }
+
+  /** a face aparece uma vez por documento, já medida */
+  function mostrar(doc: Document) {
+    if (doc !== quadro?.contentDocument || mostrados.has(doc)) return;
+    mostrados.add(doc);
+    medir();
+    ajustarVerso(doc);
+    aparece = true;
+    onpronto?.();
+  }
+
+  /** Verso comprido: a pergunta fica recolhida no topo (toque abre) e a resposta começa logo abaixo
+   *  dela; nada some, e ninguém precisa rolar para achar a resposta. Uma vez por documento e só
+   *  enquanto ninguém rolou: no `load` (imagens e letra prontas) ele pode ter ficado comprido. */
+  function ajustarVerso(doc: Document) {
+    const el = doc.scrollingElement;
+    const pergunta = doc.querySelector<HTMLElement>(".ritfer-pergunta");
+    const raiz = doc.documentElement;
+    if (!revelado || ajustados.has(doc) || !raiz || !el || !pergunta || el.scrollTop > 4 || el.scrollHeight <= el.clientHeight + 4) return;
+    ajustados.add(doc);
     // pergunta com imagem ou vídeo não é recolhida (cortaria a mídia); só rola até a resposta
-    const comMidia = !!pergunta?.querySelector("img, video");
-    if (revelado && doc && el && pergunta && comMidia && el.scrollHeight > el.clientHeight + 4) {
+    if (pergunta.querySelector("img, video")) {
       requestAnimationFrame(() => {
         const hr = doc.getElementById("answer");
         if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - 120) });
         conferirRolagem();
       });
-    } else if (revelado && doc && el && pergunta && el.scrollHeight > el.clientHeight + 4) {
-      doc.documentElement.classList.add("longo");
-      pergunta.title = "Ver a pergunta inteira";
-      pergunta.addEventListener("click", () => doc.documentElement.classList.toggle("pergunta-aberta"));
-      requestAnimationFrame(() => {
-        const hr = doc.getElementById("answer");
-        if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - pergunta.offsetHeight - 8) });
-        conferirRolagem();
-      });
+      return;
     }
+    raiz.classList.add("longo");
+    pergunta.title = "Ver a pergunta inteira";
+    pergunta.addEventListener("click", () => raiz.classList.toggle("pergunta-aberta"));
+    requestAnimationFrame(() => {
+      const hr = doc.getElementById("answer");
+      if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - pergunta.offsetHeight - 8) });
+      conferirRolagem();
+    });
+  }
+
+  function carregou() {
+    const doc = quadro?.contentDocument;
+    if (!doc?.body || doc.URL !== "about:srcdoc") return;
+    if (!preparados.has(doc)) preparar(doc);
+    medir();
+    ajustarVerso(doc);
+    // a face espera a letra (ou 250 ms), para o texto não trocar de forma à vista
+    const pronto = () => mostrar(doc);
+    void Promise.race([doc.fonts?.ready, new Promise((ok) => setTimeout(ok, 250))]).then(pronto, pronto);
   }
   $effect(() => () => observador?.disconnect());
 </script>

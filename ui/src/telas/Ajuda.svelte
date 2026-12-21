@@ -17,6 +17,7 @@
       { p: "Como eu estudo?", r: "Em Hoje, toque em Estudar. A sessão junta as revisões do dia; quando há muito atraso, ela espalha o atraso por alguns dias, e embaixo do cartão aparece a data em que você fica em dia.", ir: { rotulo: "Ir para Hoje", area: "inicio" } },
       { p: "O que significam De novo, Difícil, Bom e Fácil?", r: "De novo: não lembrou, o cartão volta logo. Difícil: lembrou com esforço. Bom: lembrou. Fácil: lembrou sem esforço, o intervalo cresce mais. Se preferir, Ajustes, Estudo troca para dois botões (não lembrei e lembrei).", ir: { rotulo: "Abrir Ajustes, Estudo", area: "dados", secao: "estudo" } },
       { p: "Posso estudar um baralho só?", r: "Pode. Em Hoje, escolha o baralho na lista, ou abra Baralhos, toque nele e em Estudar agora." },
+      { p: "Dá para aumentar a letra dos cartões?", r: "Dá. Em Ajustes, Aparência, o Tamanho vai de 80% a 150% e vale para todos os cartões deste aparelho. Ali também fica Usar a letra do Ritfer: desligada, os cartões com o visual padrão do Anki ficam com a letra do próprio modelo, como no Anki.", ir: { rotulo: "Abrir Aparência", area: "dados", secao: "aparencia" } },
     ] },
     { tema: "Sincronização", itens: [
       { p: "Como ligo a sincronização?", r: "Em Ajustes, Conta e sincronização, entre com a sua conta do AnkiWeb (a mesma do Anki e do AnkiDroid). A senha não fica gravada: o aparelho guarda só a chave de sessão.", ir: { rotulo: "Abrir a Conta", area: "dados", secao: "conta" } },
