@@ -6,20 +6,26 @@
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
-<script lang="ts">
+<script lang="ts" module>
   import { negritos, textoDoCampo } from "../idioma/conhecidas";
-  import { formas, frases, type Frase } from "../idioma/pacote";
-  import { registrar } from "./armazem";
-  import { falarIngles } from "./audio";
 
-  let { frente, verso, abrir = $bindable(false) }: { frente: string; verso: string; abrir?: boolean } = $props();
-
-  const alvo = $derived.by(() => {
+  /** a palavra em inglês do cartão: a do negrito, ou a frente inteira quando é uma palavra só */
+  export function palavraDoCartao(frente: string, verso: string): string | null {
     const b = [...negritos(verso), ...negritos(frente)].find((x) => /^[A-Za-z][A-Za-z' -]{1,30}$/.test(x));
     if (b) return b.toLowerCase();
     const f = textoDoCampo(frente);
     return /^[A-Za-z][A-Za-z'-]{1,24}$/.test(f) ? f.toLowerCase() : null;
-  });
+  }
+</script>
+
+<script lang="ts">
+  import { formas, frases, type Frase } from "../idioma/pacote";
+  import { registrar } from "./armazem";
+  import { falarIngles } from "./audio";
+
+  let { frente, verso, abrir = false }: { frente: string; verso: string; abrir?: boolean } = $props();
+
+  const alvo = $derived(palavraDoCartao(frente, verso));
   let frase = $state<Frase | null | undefined>(undefined);
   let verPt = $state(false);
   let respondeu = $state<boolean | null>(null);
@@ -62,10 +68,7 @@
   }
 </script>
 
-{#if alvo}
-  {#if !abrir}
-    <button class="abrir-frase" onclick={() => (abrir = true)} title="A palavra numa frase que você nunca viu; não muda o agendamento">Frase nova com “{alvo}” <kbd>F</kbd></button>
-  {:else}
+{#if alvo && abrir}
     <div class="frase-nova" role="note" aria-live="polite">
       {#if frase === undefined}<p class="nota">Procurando uma frase…</p>
       {:else if frase === null}<p class="nota">Não achei outra frase com “{alvo}” no acervo.</p>
@@ -83,18 +86,14 @@
         <p class="credito">Tatoeba #{frase.enId} ({frase.enAutor}), CC BY 2.0 FR</p>
       {/if}
     </div>
-  {/if}
 {/if}
 
 <style>
-  .abrir-frase { font: inherit; font-size: var(--t-1); border: 0; background: none; color: var(--grafite); cursor: pointer; padding: 4px 8px; border-radius: var(--r-controle); }
-  .abrir-frase:hover { color: var(--tinta); background: var(--ritmo-suave); }
-  .abrir-frase kbd { font-size: 0.85em; }
-  .frase-nova { display: grid; gap: 4px; padding: var(--e2) var(--e3); border-radius: var(--r-controle); background: var(--superficie); box-shadow: inset 3px 0 0 var(--marca); text-align: left; max-width: 640px; width: 100%; }
+  .frase-nova { display: grid; gap: 4px; padding: var(--e2) var(--e3); border-radius: var(--r-controle); background: var(--superficie); border: 1px solid var(--linha); text-align: left; max-width: 640px; width: 100%; }
   .frase-nova p { margin: 0; }
   .en { font-size: var(--t1); }
   .pt, .nota, .credito { color: var(--grafite); font-size: var(--t-1); }
   .linha { display: flex; gap: var(--e2); flex-wrap: wrap; align-items: center; }
-  .mini { font: inherit; font-size: var(--t-1); border: 0; background: none; color: var(--grafite); text-decoration: underline; cursor: pointer; padding: 0 4px; }
-  .mini-b { font: inherit; font-size: var(--t-1); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); border-radius: var(--r-controle); padding: 4px 10px; cursor: pointer; }
+  .mini { min-height: 44px; font: inherit; font-size: 15px; font-weight: 640; border: 0; background: none; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; padding: 0 6px; }
+  .mini-b { min-height: 44px; font: inherit; font-weight: 640; border: 1.5px solid var(--campo); background: none; color: var(--tinta); border-radius: var(--r-controle); padding: 0 14px; cursor: pointer; }
 </style>

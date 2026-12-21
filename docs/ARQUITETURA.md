@@ -77,10 +77,11 @@ Fica na tabela `config` da coleção, em chaves `ritfer:*` (escopo 17.9). Hoje e
 
 ## Interface
 
-- `ui/src/tokens.css`: cor, tipo (Mona Sans variável), espaço, raio e movimento. O tema escuro segue o sistema.
-- `ui/src/telas/Inicio.svelte`: a linha do ritmo (um ano de revisões), o plano de retomada e os baralhos.
-- `ui/src/telas/Estudo.svelte`: cartão, compasso da sessão, botões com intervalo e tecla, desfazer e áudio.
-- `ui/src/lib/cartao.ts` e `PalcoCartao.svelte`: o cartão no iframe isolado (ver [SEGURANCA.md](SEGURANCA.md)).
+- `ui/src/tokens.css`: cor (paleta Ameixa), tipo (Mona Sans variável), espaço, raio e movimento. `ui/src/lib/tema.svelte.ts` decide claro ou escuro e põe `data-tema` na raiz.
+- `ui/src/telas/Inicio.svelte`: o cartão do dia, a semana, a prática e os baralhos. O ano de revisões fica em Relatórios (`AnoDeEstudo.svelte`); o prazo do atraso, numa folha (`Plano.svelte`).
+- `ui/src/telas/Estudo.svelte`: o cartão, o trilho da sessão, as notas com intervalo e inclinação, o menu do cartão e o fim.
+- `ui/src/lib/cartao.ts`, `FaceCartao.svelte` e `PalcoCartao.svelte`: cada lado do cartão num iframe isolado (ver [SEGURANCA.md](SEGURANCA.md)). O verso só vira depois de desenhado. A letra do Ritfer entra só no cartão com o visual de fábrica do Anki.
+- `ui/tools/verificar-visual.mjs`: mede alvos, contraste e texto que vaza nas telas do app.
 
 ## Compilação
 

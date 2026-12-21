@@ -12,12 +12,15 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fly, fade } from "../lib/movimento.svelte";
-  import { cubicOut, quintOut } from "svelte/easing";
+  import { cubicOut } from "svelte/easing";
   import Compasso from "../lib/Compasso.svelte";
   import PalcoCartao from "../lib/PalcoCartao.svelte";
-  import FraseAncora from "../lib/pratica/FraseAncora.svelte";
+  import FraseAncora, { palavraDoCartao } from "../lib/pratica/FraseAncora.svelte";
   import Atalhos from "../lib/Atalhos.svelte";
   import EditarNota from "../lib/EditarNota.svelte";
+  import Folha from "../lib/Folha.svelte";
+  import Icone from "../lib/Icone.svelte";
+  import { GIRO } from "../lib/giro";
   import { sequenciaDeAudio, sons, type ItemAudio } from "../lib/cartao";
   import { tique } from "../lib/som";
   import {
@@ -69,43 +72,6 @@
   const gravadorVisivel = prefVoz.gravador && temGravador();
   const avisados = new Set<string>();
   let pressionado = $state<number | null>(null);
-  // a saída do cartão diz o que a nota fez: "De novo" cai (volta logo), "Fácil" sobe longe
-  const SAIDA: Record<number, number> = { 1: 22, 2: 8, 3: -16, 4: -34 };
-  let saidaY = $state(-14);
-  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /**
-   * O momento da sessão: a batida sai do botão da nota e voa em arco até a vaga
-   * dela no compasso. Só depois a vaga acende. Sem movimento, só acende.
-   */
-  function voarBatida(nota: number) {
-    if (semMovimento) return;
-    const origemEl = document.querySelector<HTMLElement>(`.nota[data-nota="${nota}"]`);
-    const alvo = document.querySelector<HTMLElement>(".compasso .vaga.proxima");
-    if (!origemEl || !alvo) return;
-    const a = origemEl.getBoundingClientRect();
-    const b = alvo.getBoundingClientRect();
-    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
-    const x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
-    const ponto = document.createElement("span");
-    ponto.className = "batida-voando";
-    ponto.style.background = `var(--nota-${nota})`;
-    document.body.append(ponto);
-    const meio = { x: (x0 + x1) / 2 + (x1 < x0 ? -40 : 40), y: Math.min(y0, y1) - 60 };
-    const anim = ponto.animate(
-      [
-        { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 0.95 },
-        { transform: `translate(${meio.x}px, ${meio.y}px) scale(0.8)`, opacity: 1, offset: 0.45 },
-        { transform: `translate(${x1}px, ${y1}px) scale(0.45)`, opacity: 1 },
-      ],
-      { duration: 260, easing: "cubic-bezier(.3,.7,.4,1)" },
-    );
-    // some no fim da animação, ou por tempo (abas fora da tela congelam animações)
-    const remover = () => ponto.remove();
-    anim.finished.then(remover, remover);
-    setTimeout(remover, 500);
-  }
-
   const NOMES = ["De novo", "Difícil", "Bom", "Fácil"] as const;
   const SIGNIFICA = ["Não lembrei", "Lembrei, com esforço", "Lembrei", "Lembrei sem pensar"] as const;
   // botões à mostra (Dados > Preferências): os quatro, ou um "não lembrei" e um "lembrei";
@@ -179,14 +145,26 @@
   // frase nova com a palavra do cartão (tecla F), a lista de atalhos (tecla ?)
   let fraseAberta = $state(false);
   let atalhosAbertos = $state(false);
-  // quantos dos últimos 7 dias tiveram estudo (para o resumo, sem cobrar sequência)
-  let diasNaSemana = $state<number | null>(null);
-  $effect(() => {
-    if (!(metaFeita || acabou) || diasNaSemana !== null) return;
-    nucleo.historico(7).then((h) => (diasNaSemana = h.dias.filter((d) => d.revisoes > 0).length)).catch(() => {});
+  // as ações do cartão que não são responder (ouvir, gravar, editar, adiar, suspender)
+  let maisAberto = $state(false);
+  const restam = $derived(contagens.novos + contagens.aprendizado + contagens.revisao);
+  const palavra = $derived(cartao ? palavraDoCartao(cartao.frente, cartao.verso) : null);
+  function escolher(acao: () => void) { maisAberto = false; acao(); }
+  // o que foi respondido nesta sessão, na ordem (o registro do fim)
+  let vistos = $state<{ id: number; nota: number; lapsos: number; texto: string }[]>([]);
+  const deNovo = $derived(batidas.filter((b) => b === 1).length);
+  /** a frase que já foi esquecida 2 vezes ou mais e hoje saiu na primeira tentativa */
+  const venceu = $derived.by(() => {
+    const errados = new Set(vistos.filter((v) => v.nota === 1).map((v) => v.id));
+    return vistos.filter((v) => v.lapsos >= 2 && v.nota >= 3 && !errados.has(v.id) && v.texto && v.texto.length <= 120)
+      .sort((a, b) => b.lapsos - a.lapsos)[0] ?? null;
   });
-  // resumo da sessão, para a tela de fim
-  const porNota = $derived([1, 2, 3, 4].map((n) => batidas.filter((b) => b === n).length));
+  // quantos cartões da coleção voltam amanhã
+  let voltamAmanha = $state<number | null>(null);
+  $effect(() => {
+    if (!(metaFeita || acabou) || voltamAmanha !== null) return;
+    nucleo.buscar("prop:due=1 -is:suspended", 1).then((r) => (voltamAmanha = r.por === "cartao" ? r.total : null)).catch(() => {});
+  });
   const duracao = $derived.by(() => {
     const total = tempos.reduce((a, b) => a + b, 0) / 1000;
     if (total < 10) return `${total.toFixed(1).replace(".", ",")} s`;
@@ -242,7 +220,6 @@
     const t = setTimeout(() => (ultimaNota = null), 5000);
     return () => clearTimeout(t);
   });
-  const segMedio = $derived(tempos.length ? tempos.reduce((a, b) => a + b, 0) / tempos.length / 1000 : 0);
   $effect(() => {
     if ((metaFeita || acabou) && !fimSessao) fimSessao = performance.now();
   });
@@ -320,6 +297,7 @@
   const tocaSozinho = (c: NonNullable<typeof cartao>) => c.audio?.tocar_sozinho ?? true;
   const repeticao = (c: NonNullable<typeof cartao>) => (c.audio?.repetir_pergunta ?? true ? "tudo" : "resposta") as "tudo" | "resposta";
   const ladoAtual = () => cartao ? audioDoLado(cartao, revelado ? "verso" : "frente", versoComparado ?? cartao.verso, repeticao(cartao)) : [];
+  const temAudio = $derived(!!cartao && (sequenciaDeAudio(cartao.frente).length > 0 || sequenciaDeAudio(cartao.verso).length > 0 || ladoAtual().length > 0));
 
   /** idiomas sem voz neste aparelho: na leitura automática, só uma nota ao lado do "Ouvir de novo" */
   let semVoz = $state<string[]>([]);
@@ -519,17 +497,14 @@
     ocupado = true;
     try {
       pressionado = nota;
-      saidaY = SAIDA[nota];
       setTimeout(() => (pressionado = null), 180);
       const ms = Math.round(performance.now() - inicioCartao);
       const resposta = await nucleo.responder(cartao.id, nota, ms);
-      // o voo lê as posições agora e segue sozinho; o próximo cartão não espera por ele
-      voarBatida(nota);
-      // o som (se ligado em Dados > Preferências) soa quando a batida pousa no compasso
-      tique(nota, semMovimento ? 0 : 0.24);
+      tique(nota, 0);
       anuncio = `${NOMES[nota - 1]}. Volta ${quandoVolta(cartao.rotulos[nota - 1] ?? "", resposta.volta_ms)}.`;
       ultimaNota = nota;
       feitos.push("resposta");
+      vistos = [...vistos, { id: cartao.id, nota, lapsos: cartao.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? cartao.verso) }];
       batidas = [...batidas, nota];
       tempos = [...tempos, Math.min(ms, 60_000)];
       novoCartao(await nucleo.fila());
@@ -544,7 +519,6 @@
     if (!cartao || ocupado) return;
     ocupado = true;
     try {
-      saidaY = 18;
       await (acao === "adiar" ? nucleo.adiar(cartao.id) : nucleo.suspender(cartao.id));
       feitos.push(acao);
       ultimaNota = null;
@@ -570,6 +544,8 @@
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
           tempos = tempos.slice(0, -1);
+          vistos = vistos.slice(0, -1);
+          voltamAmanha = null;
           if (cartao) await mostrarVerso(cartao);
           aviso = "Resposta desfeita. Responda de novo.";
         } else if (ultimo === "edicao" || ultimo === "marca") {
@@ -594,7 +570,7 @@
   }
 
   function tecla(e: KeyboardEvent) {
-    if (e.repeat || e.altKey || e.metaKey || editando) return;
+    if (e.repeat || e.altKey || e.metaKey || editando || maisAberto) return;
     // num campo de texto as teclas são do texto (o campo trata o próprio Enter e Esc)
     if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.ctrlKey) {
@@ -644,40 +620,42 @@
 <svelte:window onkeydown={tecla} />
 
 <div class="estudo">
-  <header class="topo">
-    <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)">
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      <span>Hoje</span>
-    </button>
+  <header class="cab">
+    <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)"><Icone nome="voltar" tamanho={20} /><span>Hoje</span></button>
     <div class="onde">
       <strong>{baralho}</strong>
-      {#if tipo && !metaFeita && !acabou}<span class="so-leitor">{tipo}</span>{/if}
+      {#if tipo && !metaFeita && !acabou}<span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
     </div>
-    <div class="contagens" role="group" aria-label="Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo, {contagens.revisao} para revisar">
-      <span class="c-novo">{contagens.novos} <small>{contagens.novos === 1 ? "novo" : "novos"}</small></span>
-      <span class="c-aprendizado">{contagens.aprendizado} <small>aprendendo</small></span>
-      <span class="c-revisao">{contagens.revisao} <small>revisar</small></span>
+    <div class="acoes-cab">
+      {#if !(metaFeita || acabou)}
+        <button onclick={desfazer} disabled={!feitos.length || ocupado}
+          title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação (Ctrl Z)"}
+          aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
+        {#if gravacao}
+          <button onclick={alternarGravacao} aria-label="Parar e comparar" title="Parar e comparar (G)"><span class="rec" aria-hidden="true"></span></button>
+        {:else if temAudio}
+          <button onclick={() => tocar(ladoAtual(), true)} aria-label="Ouvir de novo"
+            title={semVoz.length ? `Este aparelho não tem voz para ${semVoz.join(", ")}` : "Ouvir de novo (R)"}><Icone nome={semVoz.length ? "sem-som" : "som"} tamanho={22} /></button>
+        {/if}
+        <button onclick={() => (maisAberto = true)} disabled={!cartao} aria-label="Mais ações: gravar, editar, adiar, suspender" title="Mais ações"><Icone nome="pontos" tamanho={22} /></button>
+      {/if}
     </div>
   </header>
 
-  {#if !vazioDesdeOInicio}
-    <div class="progresso">
-      <Compasso meta={alvo} {batidas} {antes} fechado={metaFeita || acabou} />
-      <span class="placar"><strong>{antes + batidas.length}</strong> de {antes + alvo}</span>
-    </div>
-  {:else}
-    <div></div>
+  {#if !(metaFeita || acabou)}
+    <Compasso meta={alvo} {batidas} {antes} />
   {/if}
 
   {#if metaFeita || acabou}
     {#if vazioDesdeOInicio}
-    <section class="fim" in:fly={{ y: 16, duration: 420, easing: quintOut }}>
+    <section class="fim">
+      <div class="corpo-fim">
       <h1>Este baralho não tem nada para hoje.</h1>
-      <p class="ritmo-fim">
+      <p>
         Os cartões dele já foram revistos, ou ainda não venceram.
         {#if amanha}Amanhã {amanha === 1 ? "vence 1 cartão" : `vencem ${amanha} cartões`} deste baralho.{:else if amanha === 0}Amanhã também não vence nenhum.{/if}
       </p>
-      <p class="nota-fim">Estudar outro baralho não mexe neste.</p>
+      </div>
       <div class="acoes">
         <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
         {#if adiados}<button onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
@@ -685,42 +663,31 @@
       </div>
     </section>
     {:else}
-    <section class="fim" in:fly={{ y: 16, duration: 420, easing: quintOut }}>
-      <h1>
-        {#if metaFeita && origem === "plano"}A cota de hoje está feita.
-        {:else if metaFeita}Sessão concluída.
-        {:else}Nada mais para hoje neste baralho.{/if}
-      </h1>
-      <dl class="resumo">
-        <div><dt>Respostas</dt><dd>{batidas.length}</dd></div>
-        <div><dt>Tempo</dt><dd>{duracao}</dd></div>
-        {#if segMedio}<div><dt>Por cartão</dt><dd>{segMedio.toFixed(segMedio < 1 ? 2 : 1).replace(".", ",")} s</dd></div>{/if}
-      </dl>
-      {#if batidas.length}
-        <ul class="por-nota" aria-label="Respostas por nota">
-          {#each NOMES as nome, i (nome)}
-            <li style:--cor="var(--nota-{i + 1})" style:--parte={porNota[i] / batidas.length}>
-              <span class="barra"></span>
-              <span class="rotulo">{nome}</span>
-              <span class="valor">{porNota[i]}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-      {#if batidas.length > 1}
-        <p class="ritmo-fim">
-          {#if porNota[0] === 0}Nenhum "De novo" nesta sessão.{:else if porNota[0] === 1}Um cartão voltou com "De novo".{:else}{porNota[0]} cartões voltaram com "De novo".{/if}
+    <section class="fim">
+      <div class="corpo-fim">
+        {#if batidas.length}
+          <div class="registro" class:muitos={batidas.length > 16} role="img" aria-label="As {batidas.length} respostas desta sessão, na ordem; {deNovo} com De novo">
+            {#each batidas.slice(-120) as n, k (k)}<span class="peca feita" class:k1={n === 1} style:--g="{GIRO[n]}deg" style:--k={k}></span>{/each}
+          </div>
+          <p class="legenda">Quanto mais torto, antes ele volta.</p>
+        {/if}
+        <h1>
+          {#if metaFeita && origem === "plano"}A cota de hoje está feita.
+          {:else if batidas.length}Sessão concluída.
+          {:else}Nada mais para hoje neste baralho.{/if}
+        </h1>
+        <p>
+          {#if batidas.length}{batidas.length} {batidas.length === 1 ? "resposta" : "respostas"} em {duracao}.{/if}
+          {#if voltamAmanha}<b>{voltamAmanha}</b> {voltamAmanha === 1 ? "cartão volta" : "cartões voltam"} amanhã.{:else if voltamAmanha === 0}Amanhã nenhum cartão volta.{/if}
+          {#if metaFeita && origem === "plano" && !acabou}O que sobrou, o plano reparte nos próximos dias.{/if}
         </p>
-      {/if}
-      {#if metaFeita && origem === "plano"}
-        <p class="nota-fim">O plano recalcula amanhã com o que sobrou.</p>
-      {/if}
-      {#if diasNaSemana !== null}
-        <p class="nota-fim">Você estudou em {diasNaSemana} dos últimos 7 dias.</p>
-      {/if}
-      {#if emPwa && feitos.length}
-        <p class="nota-fim gravacao" role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
-      {/if}
+        {#if venceu}
+          <p class="lembranca">Você já esqueceu esta {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
+        {/if}
+        {#if emPwa && feitos.length}
+          <p class="gravacao" role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
+        {/if}
+      </div>
       <div class="acoes" bind:clientHeight={altBase}>
         <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
         {#if metaFeita && !acabou}
@@ -740,13 +707,15 @@
   {:else}
     <div class="miolo">
       <div class="cena">
+        {#if restam > 2}<i class="monte" aria-hidden="true"></i>{/if}
+        {#if restam > 1}<i class="monte perto" aria-hidden="true"></i>{/if}
         {#if cartao}
           {#key cartao.id}
-            <div class="cartao" in:fly={{ y: 20, duration: 200, easing: quintOut, opacity: 0 }} out:fly={{ y: saidaY, duration: 120, easing: cubicOut, opacity: 0 }}>
+            <div class="cartao" out:fade={{ duration: 90, easing: cubicOut }}>
               <!-- um cartão que quebra ao montar (HTML estranho de um deck antigo) não trava a
                    sessão: aparece um aviso no lugar dele, e os botões continuam valendo -->
               <svelte:boundary onerror={(e, refazer) => { console.error("cartão não abriu", e); refazerPalco = refazer; }}>
-                <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado}
+                <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} cheio
                   ontocar={comCampo ? undefined : () => { if (!revelado) revelar(); }} />
                 {#snippet failed()}
                   <div class="cartao-falhou" role="alert">
@@ -792,7 +761,7 @@
             </button>
           {:else}
             {#if explicacao}<p class="explicacao" role="status">{explicacao}</p>{/if}
-            {#key cartao.id}<FraseAncora frente={cartao.frente} verso={cartao.verso} bind:abrir={fraseAberta} />{/key}
+            {#key cartao.id}<FraseAncora frente={cartao.frente} verso={cartao.verso} abrir={fraseAberta} />{/key}
             {#if precisaDica && dicaAtual}
               <p class="explicacao dica" role="note"><strong>Sua dica:</strong> {dicaAtual}</p>
             {:else if precisaDica && cartao.note_id}
@@ -815,8 +784,9 @@
                 <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Este cartão está difícil: criar uma dica para lembrar</button>
               {/if}
             {/if}
+            {#if batidas.length < 3}<p class="regra">Quanto mais torto, antes ele volta</p>{/if}
             <div class="notas" class:duas={notasVisiveis.length === 2} role="group" aria-label="Quão bem você lembrou">
-              {#each notasVisiveis as n, j (n)}
+              {#each notasVisiveis as n (n)}
                 {@const i = n - 1}
                 {@const nome = NOMES[i]}
                 <button
@@ -824,39 +794,19 @@
                   class:pressionado={pressionado === i + 1}
                   data-nota={i + 1}
                   style:--cor="var(--nota-{i + 1})"
-                  style:--cor-texto="var(--nota-{i + 1}-texto)"
-                  style:--i={j}
+                  style:--g="{GIRO[i + 1]}deg"
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
                   title="{SIGNIFICA[i]}. Volta em {cartao.rotulos[i] ?? ''}."
                 >
-                  <span class="nome">{nome}</span>
+                  <span class="peca" aria-hidden="true"></span>
                   <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
+                  <span class="nome">{notasVisiveis.length === 2 ? (i > 1 ? "Lembrei" : "Não lembrei") : nome}</span>
                   <kbd>{i + 1}</kbd>
                 </button>
               {/each}
             </div>
           {/if}
-          <div class="secundarios">
-            <button onclick={desfazer} disabled={!feitos.length || ocupado}
-              title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação"}
-              aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}>
-              Desfazer <kbd>Ctrl Z</kbd>
-            </button>
-            {#if sequenciaDeAudio(cartao.frente).length || sequenciaDeAudio(cartao.verso).length || ladoAtual().length}
-              <button onclick={() => tocar(ladoAtual(), true)}
-                title={semVoz.length ? `Este aparelho não tem voz para ${semVoz.join(", ")}` : undefined}>Ouvir de novo{#if semVoz.length}<span class="sem-voz"> (sem voz {semVoz.join(", ")})</span>{/if} <kbd>R</kbd></button>
-            {/if}
-            {#if gravadorVisivel}
-              <button class:gravando={!!gravacao} onclick={alternarGravacao} aria-pressed={!!gravacao}
-                title="Grave a sua pronúncia; ao parar, você ouve a sua voz e depois o modelo">
-                {#if gravacao}<span class="rec" aria-hidden="true"></span>Parar e comparar{:else}Gravar minha voz{/if} <kbd>G</kbd>
-              </button>
-            {/if}
-            <button onclick={editar} disabled={ocupado} title="Corrigir a nota deste cartão">Editar <kbd>E</kbd></button>
-            <button onclick={() => tirar("adiar")} disabled={ocupado} title="O cartão sai da fila de hoje e volta amanhã">Adiar <kbd>-</kbd></button>
-            <button onclick={() => tirar("suspender")} disabled={ocupado} title="O cartão sai das revisões até você reativar">Suspender <kbd>S</kbd></button>
-          </div>
         </div>
       {/if}
     </div>
@@ -867,6 +817,19 @@
       <div class="atalhos-cab"><strong>Atalhos</strong><button onclick={() => (atalhosAbertos = false)}>Fechar <kbd>Esc</kbd></button></div>
       <Atalhos so="Estudo" />
     </div>
+  {/if}
+
+  {#if maisAberto && cartao}
+    <Folha titulo="Este cartão" onfechar={() => (maisAberto = false)}>
+      <ul class="acoes-lista">
+        {#if temAudio}<li><button onclick={() => escolher(() => tocar(ladoAtual(), true))}><Icone nome="som" tamanho={22} /><span>Ouvir de novo{#if semVoz.length}<em>Este aparelho não tem voz para {semVoz.join(", ")}</em>{/if}</span><kbd>R</kbd></button></li>{/if}
+        {#if gravadorVisivel}<li><button onclick={() => escolher(alternarGravacao)}><Icone nome="microfone" tamanho={22} /><span>{gravacao ? "Parar e comparar" : "Gravar a minha voz"}<em>Você ouve a sua e depois o modelo</em></span><kbd>G</kbd></button></li>{/if}
+        {#if revelado && palavra}<li><button onclick={() => escolher(() => (fraseAberta = true))}><Icone nome="ler" tamanho={22} /><span>Frase nova com “{palavra}”<em>Não muda a data da revisão</em></span><kbd>F</kbd></button></li>{/if}
+        <li><button onclick={() => escolher(editar)} disabled={ocupado}><Icone nome="lapis" tamanho={22} /><span>Editar</span><kbd>E</kbd></button></li>
+        <li><button onclick={() => escolher(() => tirar("adiar"))} disabled={ocupado}><Icone nome="amanha" tamanho={22} /><span>Adiar para amanhã<em>Sai só da sessão de hoje</em></span><kbd>-</kbd></button></li>
+        <li><button onclick={() => escolher(() => tirar("suspender"))} disabled={ocupado}><Icone nome="pausar" tamanho={22} /><span>Suspender<em>Não volta até você reativar</em></span><kbd>S</kbd></button></li>
+      </ul>
+    </Folha>
   {/if}
 
   {#if editando && cartao}
@@ -885,276 +848,127 @@
 
 <style>
   .estudo {
-    max-width: 860px;
+    max-width: 480px;
+    height: 100dvh;
     margin: 0 auto;
-    padding: var(--e4) var(--e5) var(--e5);
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: auto auto 1fr;
-    gap: var(--e4);
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    display: flex;
+    flex-direction: column;
   }
-  .estudo > * { min-width: 0; }
-  .topo {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: var(--e4);
-    min-height: 44px;
-  }
-  .voltar {
-    border: 0;
-    background: none;
-    padding: 6px 10px 6px 4px;
-    margin-left: -4px;
-    border-radius: 999px;
-    color: var(--grafite);
-    cursor: pointer;
-    display: inline-flex;
-    gap: 2px;
-    align-items: center;
-    font-weight: 520;
-    transition: color var(--d-rapida), background var(--d-rapida);
-  }
-  .voltar:hover { color: var(--tinta); background: var(--superficie-2); }
-  .onde { display: flex; align-items: baseline; gap: var(--e3); min-width: 0; }
-  .onde strong { font-weight: 580; color: var(--grafite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .contagens { display: flex; gap: var(--e3); font-weight: 650; font-stretch: var(--largura-titulo); font-size: var(--t0); }
-  .contagens small { font-size: var(--t-1); font-weight: 500; font-stretch: 100%; color: var(--grafite); }
-  .c-novo { color: var(--c-novo); }
-  .c-aprendizado { color: var(--c-aprendizado); }
-  .c-revisao { color: var(--c-revisao); }
+  .estudo > :global(.trilho) { flex: none; padding: 8px 22px 0; }
 
-  .progresso { display: flex; align-items: center; gap: var(--e4); }
-  .progresso :global(.compasso) { flex: 1; }
-  .placar { margin-left: auto; color: var(--grafite); font-size: var(--t-1); white-space: nowrap; line-height: 1; }
-  .placar strong { color: var(--tinta); font-weight: 680; font-size: var(--t0); }
-
-  /* o cartão e os controles andam juntos, no meio da tela */
-  .miolo {
-    display: grid;
-    align-content: start;
-    gap: var(--e5);
-    padding-top: clamp(var(--e4), 9vh, 104px);
-    padding-bottom: var(--e6);
-  }
-  .cena { display: grid; }
-  .cartao { grid-area: 1 / 1; }
-
-  .controles { display: grid; gap: var(--e3); }
-  .nova-dica { display: flex; gap: var(--e2); margin: 0 0 var(--e2); }
-  .nova-dica input { flex: 1; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); padding: 8px 10px; }
-  .nova-dica button, .pedir-dica { font: inherit; border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); border-radius: var(--r-controle); padding: 6px 12px; cursor: pointer; }
-  .pedir-dica { display: block; margin: 0 auto var(--e2); color: var(--grafite); font-size: var(--t-1); }
-  .clinica { display: grid; justify-items: center; gap: var(--e1); margin: 0 auto var(--e2); text-align: center; }
-  .clinica p { margin: 0; color: var(--quase-texto); font-size: var(--t-1); font-weight: 600; }
-  .clinica-acoes { display: flex; flex-wrap: wrap; gap: var(--e2); justify-content: center; }
-  .clinica-acoes .pedir-dica { margin: 0; }
-  .explicacao { margin: 0 0 var(--e2); padding: 8px 12px; border-left: 3px solid var(--marca); background: var(--superficie); border-radius: 0 var(--r-controle) var(--r-controle) 0; }
-  .digitar { display: grid; }
-  .digitar input {
-    font: inherit;
-    /* 16 px no mínimo: o iPhone não amplia a tela ao focar */
-    font-size: max(1rem, var(--t1));
-    color: var(--tinta);
-    background: var(--superficie);
-    border: 1px solid var(--linha-forte);
-    border-radius: var(--r-controle);
-    padding: 14px 16px;
-    min-height: 52px;
-    box-sizing: border-box;
-    width: 100%;
-  }
-  .digitar input::placeholder { color: var(--grafite); }
-  .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
-  .mostrar {
-    width: 100%;
-    border: 0;
-    border-radius: var(--r-controle);
-    padding: 16px;
-    background: var(--tinta);
-    color: var(--papel);
-    font-weight: 620;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--e3);
-    cursor: pointer;
-    transition: transform var(--d-rapida) var(--mola);
-  }
-  .mostrar:active { transform: scale(0.99); }
-  .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, var(--papel) 30%, transparent); }
-  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e2); }
-  /* dois botões: mais largos e mais altos, centrados sob o cartão */
-  .notas.duas { grid-template-columns: repeat(2, 1fr); max-width: 520px; margin-inline: auto; width: 100%; }
-  .notas.duas .nota { min-height: 64px; }
-  .nota {
-    position: relative;
-    border: 1px solid var(--linha);
-    background: var(--superficie);
-    border-radius: var(--r-controle);
-    padding: 12px 12px 10px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "nome tecla" "intervalo tecla";
-    text-align: left;
-    gap: 2px var(--e2);
-    cursor: pointer;
-    overflow: hidden;
-    animation: entra 180ms var(--mola) both;
-    animation-delay: calc(var(--i) * 25ms);
-    transition: border-color var(--d-rapida), transform var(--d-rapida) var(--mola);
-  }
-  .nota::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--cor);
-    opacity: 0;
-    transition: opacity var(--d-rapida);
-  }
-  @media (hover: hover) {
-    .nota:hover { border-color: var(--cor); }
-    .nota:hover::before { opacity: 0.07; }
-  }
-  .nota:active, .nota.pressionado { transform: scale(0.97); border-color: var(--cor); }
-  .nota.pressionado::before { opacity: 0.14; }
-  .nota:disabled { cursor: progress; }
-  /* o intervalo é a informação de ritmo: ele lidera, o nome da nota acompanha */
-  .nome { grid-area: nome; font-weight: 560; font-size: var(--t-1); color: var(--grafite); position: relative; }
-  .intervalo { grid-area: intervalo; color: var(--cor-texto); font-weight: 680; font-stretch: var(--largura-titulo); font-size: var(--t1); letter-spacing: 0.005em; line-height: 1.2; position: relative; }
-  .nota kbd { grid-area: tecla; align-self: center; position: relative; }
-  /* botão estreito (fonte grande, zoom): a tecla sai e o nome não quebra no meio */
-  .nota { container-type: inline-size; }
-  @container (max-width: 7.5rem) { .nota kbd { display: none; } }
-  @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  :global(.batida-voando) {
-    position: fixed;
-    left: -5px;
-    top: -5px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 50;
-  }
-
-  .secundarios { display: flex; flex-wrap: wrap; gap: var(--e1); justify-content: center; }
-  .secundarios button {
-    border: 0;
-    background: none;
-    color: var(--grafite);
-    font-size: 0.8125rem;
-    font-weight: 520;
-    display: inline-flex;
-    gap: var(--e2);
-    align-items: center;
-    cursor: pointer;
-    min-height: 44px;
-    padding: 0 var(--e3);
-    border-radius: var(--r-controle);
-  }
-  .secundarios button:hover:not(:disabled) { color: var(--tinta); background: var(--superficie-2); }
-  .secundarios button:disabled { opacity: 0.55; cursor: default; }
-  .secundarios button.gravando { color: var(--nota-1-texto); background: color-mix(in srgb, var(--nota-1) 10%, transparent); }
-  .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--nota-1); }
+  .cab { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 10px 0; }
+  .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
+  .cab button:disabled { opacity: 0.4; cursor: default; }
+  @media (hover: hover) { .cab button:hover:not(:disabled) { color: var(--tinta); background: var(--ritmo-suave); } }
+  .voltar { justify-self: start; }
+  .onde { min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .onde strong { font-weight: 620; font-size: 15px; }
+  .acoes-cab { justify-self: end; display: flex; }
+  .acoes-cab button { padding: 0; }
+  .rec { width: 14px; height: 14px; border-radius: 50%; background: var(--erro); }
   @media (prefers-reduced-motion: no-preference) { .rec { animation: rec 1s ease-in-out infinite alternate; } }
   @keyframes rec { to { opacity: 0.35; } }
 
-  .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--superficie); border-radius: var(--r-palco); padding: var(--e4) var(--e5); box-shadow: 0 16px 48px rgb(0 0 0 / 0.35), 0 0 0 1px var(--linha-forte); }
+  /* a mesa: o cartão ocupa o que sobra entre o trilho e os botões */
+  .miolo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .cena { position: relative; flex: 1; min-height: 200px; margin: 22px 22px 20px; display: grid; }
+  .cartao { grid-area: 1 / 1; min-width: 0; z-index: 2; }
+  /* o monte atrás: só enquanto ainda há cartão na fila */
+  .monte { grid-area: 1 / 1; border-radius: 20px; border: 1px solid var(--linha); background: var(--superficie); transform: translateY(7px) rotate(2deg); }
+  .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-1.6deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cartao { animation: entra 280ms var(--mola); }
+    @keyframes entra { from { transform: translateY(10px) rotate(-3.5deg); } }
+  }
+
+  .controles { flex: none; display: grid; gap: var(--e2); align-content: end; min-height: 138px; padding: 0 22px 22px; }
+  .nova-dica { display: flex; gap: var(--e2); }
+  .nova-dica input { flex: 1; min-width: 0; min-height: 44px; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: var(--r-controle); padding: 8px 12px; }
+  .nova-dica button, .pedir-dica { min-height: 44px; font: inherit; font-weight: 640; border: 0; background: none; color: var(--tinta); padding: 0 12px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .pedir-dica { justify-self: center; font-size: 14px; }
+  .clinica { display: grid; justify-items: center; text-align: center; }
+  .clinica p { margin: 0; color: var(--grafite); font-size: 14px; font-weight: 560; }
+  .clinica-acoes { display: flex; flex-wrap: wrap; justify-content: center; }
+  .explicacao { margin: 0; max-width: none; padding: 10px 14px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); font-size: 15px; }
+  .digitar { display: grid; }
+  .digitar input { width: 100%; min-height: 54px; padding: 12px 16px; font: inherit; font-size: 18px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: 15px; }
+  .digitar input::placeholder { color: var(--grafite); }
+  .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
+
+  .mostrar, .primario { width: 100%; min-height: 62px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; transition: transform 90ms; }
+  .mostrar:active, .primario:active, .nota:active, .nota.pressionado { transform: scale(0.98); }
+  .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+  .regra { margin: 0; max-width: none; text-align: center; font-size: 14px; color: var(--grafite); }
+  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .notas.duas { grid-template-columns: 1fr 1fr; }
+  .nota { min-width: 0; min-height: 86px; padding: 8px 4px; display: grid; justify-items: center; align-content: center; gap: 5px; border: 1px solid var(--linha); border-radius: 15px; background: var(--superficie); color: var(--tinta); cursor: pointer; transition: transform 90ms; }
+  @media (hover: hover) { .nota:hover { border-color: var(--cor); } }
+  .nota.pressionado { border-color: var(--cor); }
+  .nota:disabled { cursor: progress; }
+  .nota .peca { width: 14px; height: 20px; border: 0; background: var(--cor); transform: rotate(var(--g)); }
+  .intervalo { font-size: 17px; font-weight: 730; line-height: 1.1; white-space: nowrap; }
+  .nome { font-size: 14px; font-weight: 600; line-height: 1.1; color: var(--grafite); }
+  .nota kbd { display: none; }
+
+  .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; padding: var(--e4) var(--e5); }
   .atalhos-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--e3); }
   .atalhos-cab button { font: inherit; border: 0; background: none; color: var(--grafite); cursor: pointer; }
-  .fim { align-self: center; max-width: 520px; width: 100%; padding-bottom: var(--e7); display: grid; gap: var(--e5); }
-  .fim h1 { margin: 0; font-size: var(--t4); font-weight: var(--peso-titulo); font-stretch: var(--largura-titulo); letter-spacing: -0.012em; line-height: 1.08; text-wrap: balance; }
-  .resumo { margin: 0; display: flex; gap: var(--e6); }
-  .resumo div { display: grid; gap: 2px; }
-  .resumo dt { font-size: var(--t-1); color: var(--grafite); }
-  .resumo dd { margin: 0; font-size: var(--t2); font-weight: 660; font-stretch: var(--largura-titulo); }
-  .por-nota { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
-  .por-nota li { display: grid; grid-template-columns: 6.5em 1fr 2.5em; align-items: center; gap: var(--e3); font-size: var(--t-1); }
-  .por-nota .barra {
-    grid-column: 2;
-    grid-row: 1;
-    height: 5px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--cor) calc(var(--parte) * 100%), var(--superficie-2) 0);
-    transform-origin: left;
-    animation: enche var(--d-lenta) var(--mola) both;
-  }
-  .por-nota .rotulo { grid-column: 1; grid-row: 1; color: var(--grafite); }
-  .por-nota .valor { grid-column: 3; grid-row: 1; text-align: right; font-weight: 620; }
-  @keyframes enche { from { transform: scaleX(0); } to { transform: none; } }
-  .nota-fim { margin: 0; color: var(--grafite); }
-  .ritmo-fim { margin: 0; color: var(--tinta); max-width: 46ch; }
-  .acoes { display: flex; gap: var(--e3); flex-wrap: wrap; }
-  .acoes button {
-    border: 1px solid var(--linha-forte);
-    background: none;
-    border-radius: var(--r-controle);
-    padding: 11px 16px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    gap: var(--e3);
-    align-items: center;
-  }
-  /* a ação que fecha a sessão vai no acento, como o Começar do Hoje */
-  .acoes .primario { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); border-color: transparent; font-weight: 700; }
-  .acoes .primario:active { transform: translateY(3px); box-shadow: none; }
-  .acoes .primario kbd { border-color: color-mix(in srgb, var(--marca-tinta) 45%, transparent); }
 
-  .acoes .leve { border-color: transparent; color: var(--grafite); font-weight: 560; }
-  .acoes .leve:hover:not(:disabled) { color: var(--tinta); background: var(--superficie-2); }
-  .cartao-falhou { background: var(--superficie); border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: var(--e5); display: grid; gap: var(--e3); justify-items: center; text-align: center; }
+  /* o fim: as peças da sessão, na ordem em que foram respondidas */
+  .fim { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+  .corpo-fim { margin: auto 0; padding: 24px 26px; }
+  .registro { display: flex; flex-wrap: wrap; gap: 12px 11px; margin: 0 0 14px; padding: 4px; }
+  .registro .peca { width: 27px; height: 38px; border: 0; border-radius: 6px; background: var(--peca); }
+  .registro .peca.k1 { background: var(--nota-1); }
+  .registro.muitos { gap: 9px 8px; }
+  .registro.muitos .peca { width: 16px; height: 23px; border-radius: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .registro .peca { animation: assenta 300ms calc(min(var(--k), 60) * 14ms) var(--mola) both; }
+    @keyframes assenta { from { translate: 0 -14px; opacity: 0; } }
+  }
+  .fim h1 { margin: 0; font-size: clamp(32px, 10.2vw, 40px); line-height: 1.04; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
+  .fim p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
+  .fim p b { color: var(--tinta); font-weight: 680; }
+  .fim p.legenda { margin: 0 0 30px; font-size: 14px; }
+  .fim p.gravacao { font-size: 14px; }
+  .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
+  .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
+  .acoes { flex: none; display: grid; gap: 4px; padding: 0 22px 22px; }
+  .acoes button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }
+  .acoes button.leve:not(.primario) { color: var(--grafite); }
+
+  .cartao-falhou { height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--e3); padding: var(--e5); text-align: center; background: var(--superficie); border: 1px solid var(--linha); border-radius: 20px; }
   .cartao-falhou p { margin: 0; color: var(--grafite); max-width: 40ch; }
   .cartao-falhou strong { color: var(--tinta); }
 
-  .sem-voz { color: var(--grafite); font-weight: 400; }
-  .aviso {
-    position: fixed;
-    left: 50%;
-    top: calc(var(--e5) + env(safe-area-inset-top));
-    transform: translateX(-50%);
-    background: var(--tinta);
-    color: var(--papel);
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: var(--t-1);
-    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.4);
-  }
+  .aviso { position: fixed; z-index: 20; left: 50%; bottom: calc(var(--acima, 0px) + 8px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 88vw; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
 
-  @media (max-width: 35em) {
-    .estudo {
-      padding: var(--e2) var(--e3) calc(var(--e3) + env(safe-area-inset-bottom));
-      gap: var(--e3);
-      grid-template-rows: auto auto 1fr;
-    }
-    /* no celular o cartão fica no alto e os botões embaixo, ao alcance do polegar */
-    /* no celular o cartão fica no meio do espaço livre e os botões embaixo, ao alcance do polegar */
-    .miolo { grid-template-rows: 1fr auto; align-content: stretch; padding: 0; gap: var(--e4); }
-    .cena { align-content: center; padding-bottom: var(--e6); }
-    .fim { align-self: stretch; padding: var(--e6) 0 0; display: flex; flex-direction: column; }
-    /* a ação do fim fica embaixo, ao alcance do polegar */
-    /* um botão por linha, o principal em cima e na largura toda: nada quebra em 3 linhas */
-    .fim .acoes { margin-top: auto; flex-direction: column; gap: var(--e2); }
-    .fim .acoes button { justify-content: center; min-height: 52px; width: 100%; }
-    .fim .acoes .leve { min-height: 44px; }
-    .aviso {
-      top: auto;
-      bottom: calc(var(--acima, 0px) + var(--e3) + env(safe-area-inset-bottom));
-      max-width: calc(100vw - 2 * var(--e4));
-      width: max-content;
-      text-align: center;
-      border-radius: 18px;
-    }
-    .notas { gap: 6px; }
-    .nota { min-height: 56px; padding: 12px 6px 10px; grid-template-columns: 1fr; grid-template-areas: "nome" "intervalo"; text-align: center; }
-    .nota kbd { display: none; }
-    /* o compasso e o "x de y" já dizem o que falta: as contagens saem no celular */
-    .contagens { display: none; }
-    .nome { font-size: var(--t-1); }
-    .intervalo { font-size: var(--t0); }
-    .secundarios kbd, .mostrar kbd, .primario kbd { display: none; }
-    .mostrar { padding: 18px; }
-    .resumo { gap: var(--e5); }
+  @media (pointer: coarse), (max-width: 45em) { .mostrar kbd, .primario kbd, .acoes kbd { display: none; } }
+  /* tela muito estreita (ou letra do sistema ampliada): as notas em duas linhas */
+  @media (max-width: 21.9em) {
+    .notas:not(.duas) { grid-template-columns: 1fr 1fr; }
+    .nota { min-height: 64px; grid-template-columns: auto auto; gap: 3px 9px; align-items: center; justify-content: center; }
+    .nome { grid-column: 1 / -1; }
+  }
+  /* celular deitado, zoom de 200%: a página rola em vez de espremer o cartão */
+  @media (max-height: 34em) {
+    .estudo { height: auto; min-height: 100dvh; }
+    .cena { margin-block: 12px; }
+    .controles { min-height: 0; padding-bottom: 12px; }
+    .nota { min-height: 60px; }
+  }
+  @media (min-width: 45em) {
+    .estudo { max-width: 844px; }
+    .cab { padding: 16px 12px 0; }
+    .miolo { flex: none; margin-bottom: auto; }
+    .estudo > :global(.trilho) { margin-top: auto; }
+    .cena { flex: none; height: min(500px, calc(100dvh - 290px)); }
+    .controles { min-height: 166px; align-content: start; }
+    .notas { gap: 12px; }
+    .nota { min-height: 106px; }
+    .nota kbd { display: inline-grid; }
+    .fim { width: 100%; max-width: 640px; margin: 0 auto; }
   }
 </style>

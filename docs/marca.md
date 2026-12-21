@@ -49,3 +49,7 @@ O acento marca o que se faz ou se escolhe agora: a aba ativa, os botões que com
 Uma família só, a Mona Sans variável, em duas larguras: condensada (78%) e pesada (780) nos títulos e nos números que contam a história; largura normal no texto corrido.
 
 O contraste é medido em todos os textos de seis telas, nos dois temas (`node ui/tools/capturas.mjs PASTA URL a11y`); nenhum texto pode ficar abaixo de 4,5:1.
+
+## Paleta Ameixa (21/12/2026)
+
+Substitui a índigo e lavanda, no app inteiro. Escolha do autor; as rodadas e as notas estão em `pesquisa-visual-r12.md`. Fundo neutro (`#0b0b0c` no escuro, `#ececee` no claro), cartão `#5c2a50` / `#6a2d5c`, pingo do logotipo `#b85a9f` / `#94457f`. O ladrilho do ícone passou a preto neutro, com o cartão em ameixa. Todos os valores estão em `ui/src/tokens.css`.

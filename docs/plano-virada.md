@@ -1,0 +1,63 @@
+# Plano: levar o visual Virada (paleta Ameixa) ao app
+
+Proposta de 21/12/2026. **Aprovada pelo autor no mesmo dia, sem agentes. Etapa 1 feita no ramo `virada`; não publicada.** Referência visual: `dados/prototipos/virada` (`PASSAGEM.md` diz como abrir). Decisões e notas: `docs/pesquisa-visual-r12.md`.
+
+## O que existe hoje
+- As cores vêm quase todas de `ui/src/tokens.css`, então a paleta troca em um lugar só. Fora dele: `cartao.ts`, o CSS das telas do Anki embutidas (`ui/telas-anki/ritfer-anki.css`), `NomeVazado.svelte`, `Plano.svelte` e um ponto em `App.svelte`. As cores da oclusão são as do Anki e ficam.
+- 82 componentes têm estilo próprio; 47 deles são de inglês (prática e idioma). O desenho novo é aplicado tela a tela.
+- O protótipo tem 64 telas, mas só um exercício completo, o Ditado. Os outros exercícios, a fábrica de cartões, a oclusão, a escuta e a ajuda não têm desenho próprio: seguem o padrão do Ditado, das folhas e dos ajustes.
+
+## O que não muda
+Agendamento, sincronização, formato da coleção, compatibilidade com o Anki, atalhos de teclado e as funções atuais. Função do app que o protótipo não mostra continua acessível.
+
+## Etapas
+
+| Etapa | Entra | Pronto quando |
+|---|---|---|
+| 1. Base e estudo | Paleta, botões, barra, logotipo e ícone; Hoje, cartão, notas e fim da sessão | Regressão passa; contraste e alvos de 44 px medidos; você estuda uma sessão no iPhone |
+| 2. Cartões e progresso | Baralhos, busca, novo cartão, editar, importar, opções, Progresso | Criar, editar, mover, excluir, desfazer e importar testados numa cópia da coleção |
+| 3. Inglês | Ler, leitor, Praticar, Trilha, Ditado e os demais exercícios | Cada exercício aberto e percorrido, nos dois temas |
+| 4. Ajustes e estados | Ajustes, conta, conflito, falhas, primeira abertura, computador; as funções novas de Aparência | Estados ruins capturados; tema manual vale também dentro do cartão e das telas do Anki |
+| 5. Conferência final | Todas as telas em 320, 375, 390 e 1280 px, iPhone real, documentação | Sem problema na medição e com o seu ok no iPhone |
+
+A partir da etapa 1 as outras telas já ficam com as cores novas, ainda no desenho antigo.
+
+## O que não é só visual
+
+| Item | De onde sai | Etapa |
+|---|---|---|
+| Inclinação das notas, progresso e registro do fim | Já existe na sessão de estudo | 1 |
+| "Já voltou N vezes" e último intervalo | O núcleo hoje só manda ao cartão o número de esquecimentos. Pede um campo novo no núcleo e recompilar o WebAssembly | 1 |
+| Letra do Ritfer nos cartões | Novo. Só em cartão com o visual padrão do Anki; os personalizados ficam como estão | 1 |
+| "O próximo cartão volta na quinta", por baralho | Consulta nova no núcleo | 2 |
+| Prévia da importação como cartão | A leitura das primeiras linhas (até 5) já existe; falta a tela | 2 |
+| Tema claro, escuro ou automático | Novo. Hoje o app só segue o aparelho | 4 |
+| Tamanho da letra dos cartões e a chave da letra do Ritfer | Novo | 4 |
+
+## Riscos
+1. **O cartão virando no iPhone.** Cada cartão roda num quadro isolado, e o app o redesenha ao revelar. O efeito de virar precisa de duas faces prontas, o que pode pesar ou piscar. É a primeira coisa a testar; se falhar, a resposta troca sem virar, como já acontece em "movimento reduzido".
+2. **Cartões personalizados do Anki** com cor própria sobre o fundo ameixa. Conferir contraste numa cópia da coleção; se um modelo define cores, ele fica sobre fundo neutro.
+3. **Ícone do iPhone.** O sistema pode manter o ícone antigo até o app ser removido e adicionado de novo à tela de início. Remover pode apagar os dados locais: antes, sincronizar e baixar um backup.
+4. **Regressão.** A bateria usa textos e classes da tela atual ("Mostrar", "Relatórios"). Ela é ajustada junto, sem tirar nenhum teste.
+
+## Como trabalhar
+- Num ramo próprio (`virada`), com um commit por etapa. O `main` continua igual ao app publicado, livre para correções.
+- `ui/tools/capturas.mjs` tem mudança de outra sessão sem commit: não entra nos commits deste trabalho.
+- Testes só com coleção de demonstração ou cópia, nunca com a sua.
+- iPhone: um endereço de teste separado, com cartões de exemplo. Os dados do app oficial ficam em outro endereço e não são tocados, e o retransmissor só aceita a origem do app, então o teste não sincroniza. Criar esse endereço e cada publicação pedem o seu ok na hora.
+- Voltar atrás: publicar de novo a versão do `main`. As etapas não mudam o formato da coleção.
+
+## Quem faz e quanto custa
+Recomendado: **sem agentes**, na sessão principal, uma etapa por vez. As telas dividem os mesmos arquivos de base, e uma mão só mantém o desenho igual.
+
+| | Sessão principal | Com agentes (alternativa) |
+|---|---|---|
+| Agentes | 0 | 4 construtores Opus (1 high no estudo, 3 medium) e 1 verificador Opus medium, 3 ao mesmo tempo no máximo |
+| Tempo de trabalho | 4 a 7 h no total; etapa 1, 1 a 2 h | 2 a 3,5 h |
+| Tokens dos agentes | 0 | 1,5 a 2,5 M |
+| Limite de 5 h | Sem medição anterior; será medido na etapa 1 | +26 a 43 pontos |
+| Limite semanal | Sem medição anterior; será medido na etapa 1 | +3 a 5 pontos |
+| O que se perde | Mais demorado | Risco de telas com acabamento diferente e de conflito nos arquivos de base |
+
+São estimativas. As dos agentes partem da rodada 2 de correções do Ritfer (20/12: 2,15 M, +37 pontos de 5 h, +4 semanais, cerca de 1 h 30). Os tempos não incluem as suas conferências.
+Uso em 21/12, antes de começar: 20% do limite de 5 h e 17% do semanal.

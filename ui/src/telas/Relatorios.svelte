@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import AnoDeEstudo from "../lib/AnoDeEstudo.svelte";
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import TelaAnki from "../lib/TelaAnki.svelte";
@@ -245,6 +246,8 @@
     <h1 tabindex="-1" class="com-dica">Relatórios <Dica rotulo="De onde vêm os números" texto="Do seu histórico de revisões, neste aparelho. Com menos de {AMOSTRA} revisões, um número aparece em cinza, com borda tracejada: ainda é cedo para concluir." /></h1>
   </header>
 
+  <AnoDeEstudo />
+
   {#if r}
     {@const ret = retencaoMostrada.at(-1)}
     <!-- a faixa do topo: os números que respondem "como estou indo", sem texto em volta -->
@@ -473,9 +476,8 @@
   .kpis dt { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
   .kpis dd { margin: 0; font-size: var(--t4); font-weight: 720; font-stretch: var(--largura-titulo); line-height: 1.05; letter-spacing: -0.01em; }
   .kpis span { color: var(--grafite); font-size: var(--t-1); }
-  .kpis > div:first-child dd { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .kpis > div.pouco { box-shadow: none; border: 1px dashed var(--linha-forte); background: none; }
-  .kpis > div.pouco dd { color: var(--grafite); background: none; -webkit-background-clip: initial; background-clip: initial; font-size: var(--t2); }
+  .kpis > div.pouco dd { color: var(--grafite); font-size: var(--t2); }
   .secao { margin-top: var(--e4); }
   .ver-mais { width: 100%; min-height: 52px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--e2); font: inherit; font-weight: 680; color: var(--tinta); text-align: left;
     background: var(--superficie); border: 0; border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); cursor: pointer; }

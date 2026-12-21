@@ -74,7 +74,7 @@
     color: var(--tinta);
     box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
   }
-  .folha::backdrop { background: rgb(12 11 30 / 0.5); backdrop-filter: blur(3px); }
+  .folha::backdrop { background: var(--veu); }
   .conteudo { display: grid; gap: var(--e3); padding: var(--e5); max-height: calc(100dvh - 24px); }
   h2 { margin: 0; font-size: var(--t1); }
   ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; max-height: 50dvh; border-radius: var(--r-controle); box-shadow: inset 0 0 0 1px var(--linha); }

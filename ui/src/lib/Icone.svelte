@@ -1,14 +1,15 @@
-<!-- Ícones da navegação e das ações: traço de 1,75 px na cor do texto, desenhados numa grade de 24.
+<!-- Ícones da navegação e das ações: traço de 2 px na cor do texto, desenhados numa grade de 24.
      Sempre acompanham um rótulo escrito; sozinhos não explicam nada (aria-hidden). -->
 <script lang="ts">
   export type NomeIcone =
     | "hoje" | "ler" | "baralhos" | "relatorios" | "ajustes" | "mais" | "ajuda" | "estudar"
     | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar"
-    | "certo" | "erro" | "quase" | "info" | "som" | "sem-som" | "microfone" | "tocar" | "pausar" | "fixar" | "historico";
+    | "certo" | "erro" | "quase" | "info" | "som" | "sem-som" | "microfone" | "tocar" | "pausar" | "fixar" | "historico"
+    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta";
   let { nome, tamanho = 20 }: { nome: NomeIcone; tamanho?: number } = $props();
 </script>
 
-<svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+<svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icone">
   {#if nome === "hoje"}
     <!-- o dia de hoje: uma folha de calendário com o dia marcado -->
@@ -75,6 +76,18 @@
     <path d="M9 3.5h6l-1 5.5 3.5 3.5v1.5h-11v-1.5L10 9z" /><path d="M12 14v6.5" />
   {:else if nome === "historico"}
     <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" /><path d="M4.5 4.5V9H9M12 8v4.5l3 2" />
+  {:else if nome === "pontos"}
+    <g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></g>
+  {:else if nome === "desfazer"}
+    <path d="M4.5 5v5.500H10M4.900 10.500A8 8 0 1 1 4.500 14" />
+  {:else if nome === "lapis"}
+    <path d="m5 19 1-4.200L16.300 4.500l3.200 3.200L9.200 18zM14 6.800l3.200 3.200" />
+  {:else if nome === "amanha"}
+    <rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.500 10h17M9 15.200h6M12.500 12.700l2.500 2.500-2.500 2.500" />
+  {:else if nome === "lixo"}
+    <path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13" />
+  {:else if nome === "seta"}
+    <path d="m9.500 6 6 6-6 6" />
   {/if}
 </svg>
 

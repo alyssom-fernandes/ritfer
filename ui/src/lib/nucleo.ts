@@ -19,6 +19,8 @@ export interface Cartao {
   /** as opções de áudio da predefinição do baralho (Opções, Áudio) */
   audio?: { tocar_sozinho: boolean; repetir_pergunta: boolean };
   lapsos?: number;
+  /** quantos dias o cartão esperou antes de cada volta, a última é a de hoje (vazio: nunca visto) */
+  voltas?: number[];
   fila: "novo" | "aprendizado" | "revisao";
   frente: string;
   verso: string;

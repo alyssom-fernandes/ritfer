@@ -273,7 +273,7 @@
     color: var(--tinta);
     box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
   }
-  .novo::backdrop { background: rgb(12 11 30 / 0.5); backdrop-filter: blur(3px); }
+  .novo::backdrop { background: var(--veu); }
   @media (prefers-reduced-motion: no-preference) {
     .novo[open] { animation: abre var(--d-media) var(--mola); }
     @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(0.985); } }

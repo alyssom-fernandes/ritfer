@@ -1,62 +1,66 @@
-/* Ritfer: tokens de design.
-   Paleta índigo e lavanda (escolhida pelo autor em 15/12/2026): papel lavanda-claro,
-   tinta índigo e um só acento, o violeta (--marca), usado no que se faz ou se escolhe agora:
-   a aba ativa, os botões que começam ou fecham uma sessão, o dia de hoje no calendário,
-   os links. Sobre o acento o texto é sempre --marca-tinta (branco no claro, índigo no escuro).
-   O calendário usa o mesmo violeta em cinco intensidades.
-   Uma família (Mona Sans variável) em duas larguras: condensada e pesada nos títulos e nos
-   números que contam a história; normal no texto corrido. */
+/* Ritfer: tokens de design. Visual "Virada", paleta Ameixa (escolhida pelo autor em 21/12/2026;
+   docs/pesquisa-visual-r12.md e docs/plano-virada.md).
+   O cartão é o pingo do i do logotipo, ampliado: --frente, --dobra e --verso só aparecem nele.
+   As peças pequenas repetem a forma: vazada é o que falta, cheia (--peca) é o que foi feito, e
+   quanto mais torta, antes o cartão volta. O fundo é neutro, sem puxar para a cor da marca.
+   --marca é a ação (sobre ela, sempre --marca-tinta). Sem degradê, brilho ou relevo.
+   Uma família, Mona Sans variável, larga e pesada nos títulos.
+   O tema vem de lib/tema.svelte.ts, que põe data-tema na raiz. */
 
 :root {
-  /* cor: funções, não enfeite */
-  --papel: #ffffff;
-  --superficie: #fbfbfa;
-  --superficie-2: #f1f1ef;
-  --tinta: #1f1f1e;
-  --grafite: #5f5e59;
-  --nevoa: #8f8e88;
-  --linha: rgb(31 31 30 / 0.08);
-  --linha-forte: rgb(31 31 30 / 0.17);
-  /* o acento como texto (links, rótulos ativos): passa de 4,5:1 no papel e na superfície */
-  --ritmo: #3b57e8;
-  --ritmo-suave: rgb(59 87 232 / 0.07);
-  /* o acento como preenchimento; por cima dele, sempre --marca-tinta */
-  --marca: #3b57e8;
-  --marca-suave: rgb(59 87 232 / 0.18);
+  --papel: #ececee;
+  --superficie: #ffffff;
+  --superficie-2: #dcdce1;
+  --folha: #f5f5f6;
+  --tinta: #161618;
+  --grafite: #52525a;
+  --nevoa: #62626a;
+  --linha: #d0d0d5;
+  --linha-forte: #a9a9b1;
+  --campo: #777780;
+  --ritmo: #8a3b75;
+  --ritmo-suave: rgb(106 45 92 / 0.08);
+  --marca: #6a2d5c;
+  --marca-suave: rgb(106 45 92 / 0.2);
   --marca-tinta: #ffffff;
-  --marca-sombra: #2a3fb8;
-  --marca-cartao: #9db0fd; /* a dobra do cartão, no pingo do logotipo */
-  --foco: #3b57e8;
+  --foco: #6a2d5c;
+  --frente: #6a2d5c;
+  --frente-texto: #fbeff6;
+  --dobra: #e6bbd8;
+  --verso: #fbf7fa;
+  --verso-texto: #1c1319;
+  --verso-sec: #5c4d57;
+  --lombada: #94457f;
+  --grifo: #94457f;
+  --marcas: #3d1533;
+  --peca: #6a2d5c;
+  --pingo: #94457f;
+  --ir: #ffffff;
+  --ir-texto: #451a3a;
+  --nota-1: #c42d1b;
+  --nota-2: #8a5200;
+  --nota-3: #0b6b4b;
+  --nota-4: #2747b8;
+  --certo: #0e6b62;
+  --erro: #b3261e;
+  --quase: #845400;
+  --cal-0: rgb(22 22 24 / 0.07);
+  --cal-1: #e0bfd6;
+  --cal-2: #c18bb0;
+  --cal-3: #945083;
+  --cal-4: #6a2d5c;
+  --veu: rgb(6 7 9 / 0.42);
+  --sombra-palco: 0 0 0 1px var(--linha);
+  --sombra-cartao: 0 18px 30px -18px rgb(30 20 28 / 0.45);
 
-  /* as quatro notas, na semântica que o usuário de Anki já conhece */
-  --nota-1: #e5484d;
-  --nota-2: #c9772b;
-  --nota-3: #1a9e75;
-  --nota-4: #3b6fe0;
-
-  /* as notas como texto: no tema claro, o mesmo matiz mais escuro, para passar de 4,5:1
-     sobre o papel e a superfície (medido em ui/tools/capturas.mjs, contraste-*.json) */
-  --nota-1-texto: #c4252c;
-  --nota-2-texto: #9a520f;
-  --nota-3-texto: #11765a;
-  --nota-4-texto: #2c5bc6;
-
-  /* contagens (só texto): novos, aprendizado, revisão */
-  --c-novo: #2c5bc6;
-  --c-aprendizado: #c4252c;
-  --c-revisao: #11765a;
-
-  /* o calendário: cinco tons de tinta sobre o papel (0 = nenhum estudo) */
-  --cal-0: rgb(31 31 30 / 0.06);
-  --cal-1: #dce3fe;
-  --cal-2: #aebefc;
-  --cal-3: #7d93fa;
-  --cal-4: #3b57e8;
+  /* as notas e os estados já passam de 4,5:1 como texto: um valor só para peça e texto */
+  --nota-1-texto: var(--nota-1); --nota-2-texto: var(--nota-2); --nota-3-texto: var(--nota-3); --nota-4-texto: var(--nota-4);
+  --c-novo: var(--nota-4); --c-aprendizado: var(--nota-1); --c-revisao: var(--nota-3);
 
   /* tipo: escala de terça maior (1,25) sobre 15 px; o miúdo não desce de 13 px */
   --fonte: "Mona Sans Variable", "Segoe UI Variable", system-ui, sans-serif;
-  --largura-titulo: 100%; /* títulos e números: condensada */
-  --peso-titulo: 560;
+  --largura-titulo: 108%; /* títulos e números */
+  --peso-titulo: 740;
   --t-1: 0.8125rem; /* 13 */
   --t0: 0.9375rem;  /* 15 */
   --t1: 1.172rem;   /* 18,75 */
@@ -82,53 +86,55 @@
   --d-media: 280ms;
   --d-lenta: 520ms;
 
-  /* degrau de superfície: filete de 1 px e uma sombra rente e longa, sem halo */
-  --sombra-palco: 0 0 0 1px rgb(31 31 30 / 0.07), 0 1px 2px rgb(31 31 30 / 0.04), 0 12px 28px -18px rgb(31 31 30 / 0.2);
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* o escuro "espacial": quase preto com um fio de azul-violeta, superfícies que sobem um degrau */
-    --papel: #0b0b12;
-    --superficie: #13131d;
-    --superficie-2: #1c1c29;
-    --tinta: #ecebf5;
-    --grafite: #a9a8bd;
-    --nevoa: #6c6b82;
-    --linha: rgb(236 235 245 / 0.07);
-    --linha-forte: rgb(236 235 245 / 0.15);
-    --ritmo: #8da0fb;
-    --ritmo-suave: rgb(141 160 251 / 0.1);
-    --marca: #8da0fb;
-    --marca-suave: rgb(141 160 251 / 0.26);
-    --foco: #8da0fb;
-    --marca-tinta: #111111;
-    --marca-sombra: #4b6bfb;
-    --marca-cartao: #c3cefe;
-    --nota-1: #ff6b6f;
-    --nota-2: #e3954f;
-    --nota-3: #3cc48f;
-    --nota-4: #6b93ff;
-    --nota-1-texto: #ff6b6f;
-    --nota-2-texto: #e3954f;
-    --nota-3-texto: #3cc48f;
-    --nota-4-texto: #6b93ff;
-    --c-novo: #6b93ff;
-    --c-aprendizado: #ff6b6f;
-    --c-revisao: #3cc48f;
-    --cal-0: rgb(237 237 235 / 0.06);
-    --cal-1: rgb(141 160 251 / 0.25);
-    --cal-2: rgb(141 160 251 / 0.48);
-    --cal-3: rgb(141 160 251 / 0.75);
-    --cal-4: #c3cefe;
-    --sombra-palco: 0 0 0 1px rgb(236 235 245 / 0.07), 0 1px 0 rgb(0 0 0 / 0.4), 0 18px 36px -22px rgb(0 0 0 / 0.8);
-    /* a nebulosa: dois brilhos fracos atrás de tudo, presos à janela */
-    --nebulosa: radial-gradient(1100px 620px at 88% -12%, rgb(124 92 246 / 0.16), transparent 62%),
-      radial-gradient(900px 560px at -8% 4%, rgb(75 107 251 / 0.11), transparent 60%),
-      radial-gradient(700px 500px at 60% 110%, rgb(240 138 107 / 0.05), transparent 60%);
-    color-scheme: dark;
-  }
+:root[data-tema="escuro"] {
+  --papel: #0b0b0c;
+  --superficie: #19191b;
+  --superficie-2: #2b2b30;
+  --folha: #151517;
+  --tinta: #f3f3f5;
+  --grafite: #b5b5bc;
+  --nevoa: #919199;
+  --linha: #313135;
+  --linha-forte: #4b4b52;
+  --campo: #74747b;
+  --ritmo: #e2a9cf;
+  --ritmo-suave: rgb(243 243 245 / 0.07);
+  --marca: #ece3e9;
+  --marca-suave: rgb(226 169 207 / 0.28);
+  --marca-tinta: #2a1023;
+  --foco: #ece3e9;
+  --frente: #5c2a50;
+  --frente-texto: #fbeff6;
+  --dobra: #e2a9cf;
+  --verso: #2e1f2b;
+  --verso-texto: #f8eef4;
+  --verso-sec: #cdb6c5;
+  --lombada: #9c4a87;
+  --grifo: #e2a9cf;
+  --marcas: #3d1533;
+  --peca: #743865;
+  --pingo: #b85a9f;
+  --ir: #f3ebf0;
+  --ir-texto: #451a3a;
+  --nota-1: #ff9a94;
+  --nota-2: #ffc46b;
+  --nota-3: #7ee2a8;
+  --nota-4: #a9bdff;
+  --certo: #5cd0c8;
+  --erro: #ff8f80;
+  --quase: #e6b84f;
+  --cal-0: rgb(243 243 245 / 0.08);
+  --cal-1: #432339;
+  --cal-2: #743865;
+  --cal-3: #b85a9f;
+  --cal-4: #e2a9cf;
+  --veu: rgb(6 7 9 / 0.68);
+  --sombra-palco: 0 0 0 1px var(--linha);
+  --sombra-cartao: 0 18px 30px -16px rgb(0 0 0 / 0.75);
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -140,7 +146,7 @@
 html, body { margin: 0; height: 100%; }
 
 body {
-  background: var(--nebulosa, none) fixed, var(--papel);
+  background: var(--papel);
   color: var(--tinta);
   font-family: var(--fonte);
   font-size: var(--t0);
@@ -239,7 +245,7 @@ kbd {
   gap: var(--e6);
   align-items: start;
 }
-.painel { position: sticky; top: calc(64px + var(--e4)); display: grid; gap: var(--e4); min-width: 0; }
+.painel { position: sticky; top: var(--e5); display: grid; gap: var(--e4); min-width: 0; }
 .bloco {
   background: var(--superficie);
   border-radius: var(--r-palco);
@@ -276,9 +282,9 @@ kbd {
 }
 .botao:hover:not(:disabled) { background: var(--superficie-2); }
 .botao:disabled { opacity: 0.5; cursor: default; }
-.botao.principal { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 3px 0 var(--marca-sombra); }
-.botao.principal:hover:not(:disabled) { background: color-mix(in srgb, var(--marca) 90%, #fff); }
-.botao.principal:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--marca-sombra); }
+.botao.principal { background: var(--marca); color: var(--marca-tinta); box-shadow: none; }
+.botao.principal:hover:not(:disabled) { background: color-mix(in srgb, var(--marca) 90%, var(--papel)); }
+.botao:active:not(:disabled) { transform: scale(0.98); }
 .voltar-pagina {
   display: inline-flex;
   align-items: center;
@@ -315,19 +321,16 @@ main p { max-width: 64ch; }
 
 /* ------------------------------------------------------------------ estados e movimento
    As cores de estado (acerto, erro, quase, informação) com fundo, borda e texto, nos dois temas
-   (derivam das cores das notas, que já têm contraste medido). O ajuste "Movimento: Reduzido"
+   (--certo, --erro e --quase no alto, separados das notas). O ajuste "Movimento: Reduzido"
    do app põe a classe sem-movimento na raiz; as transições do Svelte passam por
    lib/movimento.svelte.ts. */
 :root {
-  --certo: var(--nota-3);
-  --certo-texto: var(--nota-3-texto);
-  --certo-fundo: color-mix(in srgb, var(--nota-3) 11%, var(--superficie));
-  --erro: var(--nota-1);
-  --erro-texto: var(--nota-1-texto);
-  --erro-fundo: color-mix(in srgb, var(--nota-1) 10%, var(--superficie));
-  --quase: var(--nota-2);
-  --quase-texto: var(--nota-2-texto);
-  --quase-fundo: color-mix(in srgb, var(--nota-2) 12%, var(--superficie));
+  --certo-texto: var(--certo);
+  --certo-fundo: color-mix(in srgb, var(--certo) 11%, var(--superficie));
+  --erro-texto: var(--erro);
+  --erro-fundo: color-mix(in srgb, var(--erro) 10%, var(--superficie));
+  --quase-texto: var(--quase);
+  --quase-fundo: color-mix(in srgb, var(--quase) 12%, var(--superficie));
   --info: var(--nota-4);
   --info-texto: var(--nota-4-texto);
   --info-fundo: color-mix(in srgb, var(--nota-4) 10%, var(--superficie));
@@ -381,8 +384,8 @@ button.errada::after { content: "✕"; color: var(--erro-texto); }
   :where(summary) { min-height: 44px; padding-block: 10px; }
 }
 
-/* a assinatura do visual: o degradê (azul, violeta, coral), só nos pontos de destaque: o nome
-   na saudação (vazado, lib/NomeVazado.svelte), o contorno do cartão principal e os títulos-herói */
-:root { --degrade: linear-gradient(90deg, #4b6bfb 0%, #9b6bf0 45%, #f08a6b 100%); }
-.grad-texto { background: var(--degrade); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.grad-borda { background: linear-gradient(var(--superficie), var(--superficie)) padding-box, linear-gradient(120deg, #4b6bfb, #9b6bf0 50%, #f08a6b) border-box; border: 1.5px solid transparent; }
+/* a peça: o cartão do logotipo em miniatura. Vazada = falta; cheia = feita; --g gira (só em revisão) */
+.peca { display: block; flex: none; width: 11px; height: 16px; border-radius: 3px; border: 1.5px solid var(--grafite); }
+.peca.feita { background: var(--grafite); transform: rotate(var(--g, 0deg)); }
+.peca.k1 { background: var(--nota-1); border-color: var(--nota-1); }
+.peca.agora { background: var(--marca); border-color: var(--marca); }

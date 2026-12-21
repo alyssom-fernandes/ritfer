@@ -9,68 +9,68 @@
    quem dá o fundo é o bloco da página de Relatórios, em volta do iframe. */
 
 :root {
-  --fg: #2a2560;
-  --fg-subtle: #585380;
-  --fg-disabled: #6f6a96;
-  --fg-faint: #6f6a96;
-  --fg-link: #4a2ff0;
+  --fg: #161618;
+  --fg-subtle: #52525a;
+  --fg-disabled: #62626a;
+  --fg-faint: #62626a;
+  --fg-link: #8a3b75;
   --canvas: #ffffff;
-  --canvas-elevated: #f3f1fb;
+  --canvas-elevated: #ececee;
   --canvas-inset: #ffffff;
   --canvas-overlay: #ffffff;
-  --canvas-code: #f3f1fb;
-  --border: rgb(42 37 96 / 0.22);
-  --border-subtle: rgb(42 37 96 / 0.1);
-  --border-strong: #585380;
-  --border-focus: #5b3fff;
+  --canvas-code: #ececee;
+  --border: #a9a9b1;
+  --border-subtle: #d0d0d5;
+  --border-strong: #52525a;
+  --border-focus: #6a2d5c;
   --button-bg: #ffffff;
   --button-gradient-start: #ffffff;
   --button-gradient-end: #ffffff;
-  --button-hover-border: #585380;
-  --button-primary-bg: #5b3fff;
-  --button-primary-gradient-start: #5b3fff;
-  --button-primary-gradient-end: #5b3fff;
-  --shadow: rgb(42 37 96 / 0.12);
-  --shadow-subtle: rgb(42 37 96 / 0.22);
-  --shadow-focus: #5b3fff;
-  --selected-bg: rgb(91 63 255 / 0.14);
-  --selected-fg: #2a2560;
-  --highlight-bg: rgb(91 63 255 / 0.3);
-  --highlight-fg: #2a2560;
+  --button-hover-border: #52525a;
+  --button-primary-bg: #6a2d5c;
+  --button-primary-gradient-start: #6a2d5c;
+  --button-primary-gradient-end: #6a2d5c;
+  --shadow: rgb(22 22 24 / 0.12);
+  --shadow-subtle: rgb(22 22 24 / 0.2);
+  --shadow-focus: #6a2d5c;
+  --selected-bg: rgb(106 45 92 / 0.14);
+  --selected-fg: #161618;
+  --highlight-bg: rgb(106 45 92 / 0.3);
+  --highlight-fg: #161618;
   --border-radius: 10px;
   --border-radius-medium: 14px;
   --border-radius-large: 18px;
 }
 
 :root.night-mode {
-  --fg: #ecebf5;
-  --fg-subtle: #a9a8bd;
-  --fg-disabled: #6c6b82;
-  --fg-faint: #6c6b82;
-  --fg-link: #8da0fb;
-  --canvas: #13131d;
-  --canvas-elevated: #0b0b12;
-  --canvas-inset: #13131d;
-  --canvas-overlay: #13131d;
-  --canvas-code: #0b0b12;
-  --border: rgb(236 235 245 / 0.15);
-  --border-subtle: rgb(236 235 245 / 0.07);
-  --border-strong: #a9a8bd;
-  --border-focus: #8da0fb;
-  --button-bg: #1c1c29;
-  --button-gradient-start: #1c1c29;
-  --button-gradient-end: #1c1c29;
-  --button-hover-border: #a9a8bd;
-  --button-primary-bg: #4b6bfb;
-  --button-primary-gradient-start: #4b6bfb;
-  --button-primary-gradient-end: #4b6bfb;
+  --fg: #f3f3f5;
+  --fg-subtle: #b5b5bc;
+  --fg-disabled: #919199;
+  --fg-faint: #919199;
+  --fg-link: #e2a9cf;
+  --canvas: #19191b;
+  --canvas-elevated: #0b0b0c;
+  --canvas-inset: #19191b;
+  --canvas-overlay: #19191b;
+  --canvas-code: #0b0b0c;
+  --border: #4b4b52;
+  --border-subtle: #313135;
+  --border-strong: #b5b5bc;
+  --border-focus: #ece3e9;
+  --button-bg: #2b2b30;
+  --button-gradient-start: #2b2b30;
+  --button-gradient-end: #2b2b30;
+  --button-hover-border: #b5b5bc;
+  --button-primary-bg: #743865;
+  --button-primary-gradient-start: #743865;
+  --button-primary-gradient-end: #743865;
   --shadow: rgb(0 0 0 / 0.35);
-  --shadow-subtle: rgb(239 237 255 / 0.12);
-  --shadow-focus: #8da0fb;
-  --selected-bg: rgb(141 160 251 / 0.22);
-  --selected-fg: #ecebf5;
-  --highlight-bg: rgb(141 160 251 / 0.4);
-  --highlight-fg: #ecebf5;
+  --shadow-subtle: rgb(243 243 245 / 0.12);
+  --shadow-focus: #ece3e9;
+  --selected-bg: rgb(226 169 207 / 0.22);
+  --selected-fg: #f3f3f5;
+  --highlight-bg: rgb(226 169 207 / 0.4);
+  --highlight-fg: #f3f3f5;
 }
 
 html,
@@ -104,10 +104,10 @@ html body {
 /* o calendário pinta os dias sem estudo com cinza fixo (calendar.ts: #ddd no claro, #333 no
    escuro); ficam com a cor de dia vazio do calendário do Ritfer (--cal-0) */
 svg rect[fill="#ddd"] {
-  fill: rgb(42 37 96 / 0.08);
+  fill: rgb(22 22 24 / 0.07);
 }
 svg rect[fill="#333"] {
-  fill: rgb(239 237 255 / 0.07);
+  fill: rgb(243 243 245 / 0.08);
 }
 
 /* os números dos eixos vêm com opacity: 0.5 (Graph.svelte), abaixo de 4,5:1 no tema claro:

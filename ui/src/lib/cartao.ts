@@ -7,6 +7,8 @@
 // só deixa carregar mídia da origem de mídia. O áudio sai do cartão: as marcas
 // [sound:arquivo] viram uma lista que o app toca, fora do iframe.
 
+import monaLatina from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
+import monaEstendida from "@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wdth-normal.woff2?url";
 import { origemMidia, urlMidia } from "./nucleo";
 import { falasDoCartao, semFalas, TTS, type Fala } from "./voz";
 
@@ -90,8 +92,16 @@ function marcarResposta(html: string): string {
   return `<div class="ritfer-pergunta">${html.slice(0, m.index)}</div>${m[0]}<div class="ritfer-resposta">${html.slice(fim)}</div>`;
 }
 
+/** As cores da face em que o cartão está (tokens.css); o iframe não enxerga as variáveis do app. */
+export interface Cores { texto: string; suave: string; fundo: string; fio: string }
+
 export interface Visual {
   escuro: boolean; animar: boolean; imagemMax: number;
+  cores: Cores;
+  /** a letra e o desenho do Ritfer, para o cartão que ainda tem o visual padrão do Anki */
+  ritfer: boolean;
+  /** a largura do quadro, para a frase caber sem partir palavra */
+  largura: number;
   /** o modelo do cartão (0 = o primeiro): o Anki põe `card{ord+1}` no body */
   ord?: number;
   /** aparelho de toque: o AnkiMobile e o AnkiDroid põem `mobile` (e `iphone`/`android`) no body */
@@ -105,6 +115,41 @@ export function classesDoCorpo(v: Visual): string {
   if (v.escuro) c.push("nightMode", "night_mode");
   if (v.movel) c.push("mobile", ...(v.movel === "outro" ? [] : [v.movel]));
   return c.join(" ");
+}
+
+/** O CSS do modelo ainda é o de fábrica (do Anki ou do tipo "Ritfer Idioma")? Só esses cartões
+ *  ganham a letra do Ritfer; quem mexeu no próprio modelo o vê como fez. Vale se todo seletor e
+ *  toda declaração estão na lista: qualquer coisa a mais é personalização. */
+const DE_FABRICA: Record<string, RegExp> = {
+  ".card": /^(font-family:(arial|system-ui,sans-serif)|font-size:(20|22)px|line-height:1\.5|text-align:center|color:black|background-color:white|background:white)$/,
+  ".cloze": /^(font-weight:bold|color:blue)$/,
+  ".nightmode .cloze": /^color:lightblue$/,
+  ".frase": /^font-size:1\.1em$/,
+  ".pista": /^(opacity:\.75|font-size:\.85em|margin-top:\.6em)$/,
+  ".sig,.exemplo": /^font-size:\.9em$/,
+};
+export function visualDeFabrica(css: string): boolean {
+  const limpo = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").toLowerCase().trim();
+  const resto = limpo.replace(/([^{}]+)\{([^{}]*)\}/g, (t, sel: string, corpo: string) => {
+    const regra = DE_FABRICA[sel.trim().replace(/\s*,\s*/g, ",")];
+    const certas = regra && corpo.split(";").every((d) => { const x = d.trim().replace(/\s*([:,])\s*/g, "$1"); return !x || regra.test(x); });
+    return certas ? "" : t;
+  });
+  return !resto.trim();
+}
+
+/** O corpo da frase: grande quando é curta, menor quando é longa, e nunca tão grande que a maior
+ *  palavra passe da linha. */
+export function corpoDaFrase(html: string, largura: number): number {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("style, script").forEach((e) => e.remove());
+  const texto = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
+  const n = texto.length;
+  const base = n > 220 ? 18 : n > 130 ? 21 : n > 75 ? 24 : n > 44 ? 29 : 34;
+  const maior = Math.max(1, ...texto.split(" ").map((p) => p.length));
+  const amplo = largura >= 560;
+  const util = largura - (amplo ? 100 : 44);
+  return Math.max(16, Math.floor(Math.min(base * (amplo ? 1.36 : 1), util / (maior * 0.6))));
 }
 
 /** Tamanho natural das imagens de oclusão com coordenadas antigas, em pixels (por nome). */
@@ -200,7 +245,10 @@ export function oclusaoEmCss(html: string): string {
 
 export function documento(html: string, css: string, lado: "frente" | "verso", v: Visual): string {
   const origem = origemMidia();
+  const c = v.cores;
   let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html))));
+  const parte = lado === "verso" ? html.slice((html.match(/<hr id=["']?answer["']?\s*\/?>/i)?.index ?? -1) + 1).replace(/^hr[^>]*>/, "") : html;
+  const frase = v.ritfer ? corpoDaFrase(parte, v.largura) : 0;
   if (lado === "verso") corpo = marcarResposta(corpo);
   // base-uri e form-action: o cartão não troca a base dos links nem envia formulário
   // (o sandbox já barra o envio; a CSP fecha também o caminho do <base>)
@@ -209,40 +257,48 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
     `style-src 'unsafe-inline' ${origem}`,
     `img-src ${origem} data:`,
     `media-src ${origem}`,
-    `font-src ${origem} data:`,
+    `font-src ${origem} ${location.origin} data:`,
     "base-uri 'none'",
     "form-action 'none'",
   ].join("; ");
   // O body é o .card, como no Anki (o CSS do modelo vale nele); o espaço em volta é do app
   // (body.card vence o .card do modelo), e o zoom fica num div de dentro, porque no body ele
   // somaria ao min-height de 100vh e o quadro cresceria a cada medida.
-  // O cartão mantém a fonte e o tamanho do próprio modelo do Anki. O app só
-  // ajusta o fundo e a cor do texto ao tema, como o Anki faz no modo noturno, e
-  // amplia o cartão inteiro em 20% nas telas largas, como o zoom do Anki.
-  const tema = v.escuro
-    ? `.card{background:transparent!important;color:#efedff!important}a{color:#b7a8ff}`
-    : `.card{background:transparent!important}`;
+  // O cartão personalizado mantém a fonte e o tamanho do próprio modelo; o app só ajusta o fundo e
+  // a cor do texto ao tema, como o Anki faz no modo noturno, e amplia 20% nas telas largas, como o
+  // zoom do Anki. O cartão com o visual de fábrica (v.ritfer) usa a letra do Ritfer.
+  const tema = v.ritfer
+    ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
+body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.018em;text-align:left;text-wrap:pretty;align-content:start}
+b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-decoration-thickness:3px;text-underline-offset:.17em;text-decoration-skip-ink:none}
+.ritfer-pergunta{font-size:${v.largura >= 560 ? 20 : 17}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
+.ritfer-pergunta b,.ritfer-pergunta strong{font-weight:700;font-stretch:100%;text-decoration-thickness:2px}
+img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.pista,.sig,.exemplo{font-size:max(15px,.62em);line-height:1.4;font-weight:520;letter-spacing:0;font-stretch:100%;opacity:1;color:${c.suave}}
+.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(20px,.8em)}`
+    : v.escuro
+      ? `.card{background:transparent!important;color:${c.texto}!important}a{color:${c.suave}}`
+      : `.card{background:transparent!important}`;
   const animacao = v.animar
     ? `hr#answer{transform-origin:left;animation:risco .24s cubic-bezier(.22,1,.36,1) both}
-       .ritfer-resposta{animation:surge .26s cubic-bezier(.22,1,.36,1) .04s both}
-       @keyframes risco{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
-       @keyframes surge{from{opacity:0;transform:translateY(6px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}`
+@keyframes risco{from{transform:scaleX(0)}to{transform:none}}`
     : "";
   return `<!DOCTYPE html><html class="${v.escuro ? "nightMode night_mode" : ""}"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="color-scheme" content="${v.escuro ? "dark" : "light"}">
 <style>:root{color-scheme:${v.escuro ? "dark" : "light"}}
-html,body{margin:0;padding:0;background:transparent}
-body.card{padding:28px 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
+${v.ritfer ? `@font-face{font-family:Mona;src:url(${new URL(monaEstendida, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:block;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F}
+@font-face{font-family:Mona;src:url(${new URL(monaLatina, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+` : ""}html,body{margin:0;padding:0;background:transparent}
+body.card{--pv:${v.ritfer ? (lado === "frente" ? "clamp(36px,22vh,130px)" : "clamp(30px,12vh,90px)") : "28px"};--ph:24px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
 img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
-@media (min-width:560px){body.card{padding:40px 36px}.ritfer-zoom{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}}
+@media (min-width:560px){body.card{--ph:${v.ritfer ? 50 : 36}px;${v.ritfer ? "" : "--pv:40px;"}padding-bottom:32px}${v.ritfer ? "" : `.ritfer-zoom{zoom:1.2}img{max-height:${Math.round(v.imagemMax / 1.2)}px}`}}
 /* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
-html.longo .ritfer-pergunta{position:sticky;top:-40px;z-index:1;margin:-40px -36px 0;padding:40px 36px 10px;
-  background:${v.escuro ? "#1d1a36" : "#ffffff"};max-height:calc(2 * 1.5em + 4px);overflow:hidden;
+html.longo body.card{--pv:28px}
+html.longo .ritfer-pergunta{position:sticky;top:calc(-1*var(--pv));z-index:1;margin:calc(-1*var(--pv)) calc(-1*var(--ph)) 0;padding:var(--pv) var(--ph) 10px;
+  background:${c.fundo};max-height:calc(2 * 1.5em + 10px + var(--pv));overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
-  opacity:.72;cursor:pointer}
-html.longo.pergunta-aberta .ritfer-pergunta{max-height:none;opacity:1;-webkit-mask-image:none;mask-image:none}
-@media (max-width:559px){html.longo .ritfer-pergunta{top:-28px;margin:-28px -24px 0;padding:28px 24px 10px}}
+  cursor:pointer}
+html.longo.pergunta-aberta .ritfer-pergunta{max-height:none;-webkit-mask-image:none;mask-image:none}
 /* resposta digitada: a comparação do Anki (compare_answer), legível nos dois temas */
 #typeans{width:100%;box-sizing:border-box;line-height:1.75}
 code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
@@ -256,7 +312,7 @@ video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;marg
    toque a um elemento "clicável", e o cursor de mão diz isso a ele */
 html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ritfer-aviso{font-size:15px;opacity:.75}
-hr#answer{border:0;height:1px;background:${v.escuro ? "rgba(239,237,255,.16)" : "rgba(42,37,96,.14)"};margin:22px 0}
+hr#answer{border:0;height:1px;background:${c.fio};margin:22px 0}
 ${animacao}</style>
 <style>${cssComMidia(css)}</style><style>${tema}</style>
 </head><body class="${classesDoCorpo(v)}"><div class="ritfer-zoom">${corpo}</div></body></html>`;

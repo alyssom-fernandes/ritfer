@@ -321,7 +321,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .importar::backdrop { background: rgb(12 11 30 / 0.5); backdrop-filter: blur(3px); }
+  .importar::backdrop { background: var(--veu); }
   .corpo { display: grid; gap: var(--e4); padding: var(--e5); }
   h2 { margin: 0; font-size: var(--t2); letter-spacing: -0.015em; }
   .arquivo { margin: 4px 0 0; color: var(--grafite); font-size: var(--t-1); overflow-wrap: anywhere; }

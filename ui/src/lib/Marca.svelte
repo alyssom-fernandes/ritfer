@@ -1,8 +1,8 @@
 <!-- O logotipo: "ritfer" com o pingo do i em forma de cartão de estudo, virando.
      Os traçados são os do vetor gerado na IA do Figma e escolhido pelo autor (arquivo
      "Ritfer — logotipo", nó 1:68), sem redesenho: só as cores fixas viraram as do tema, para
-     funcionar no claro e no escuro. Letras na cor do texto; o cartão no acento (--marca), com a
-     dobra num tom mais claro (--marca-cartao). O ícone do app (casca/tauri/icone.svg) é o "i"
+     funcionar no claro e no escuro. Letras na cor do texto; o cartão no --pingo, com a
+     dobra num tom mais claro (--dobra). O ícone do app (casca/tauri/icone.svg) é o "i"
      desta arte, com o mesmo cartão. Ao abrir, o cartão vira uma vez; para quem prefere menos
      movimento, ele já está no lugar. -->
 <script lang="ts">
@@ -19,8 +19,8 @@
     <path fill-rule="evenodd" clip-rule="evenodd" d="M386 79C408 79 419 90.3333 419 113V117C419 121.667 416.333 124 411 124H373C375 132 380.667 136 390 136C396 136 401.667 134.667 407 132C411 130 414 131.333 416 136L417 138C419 142.667 417.667 146 413 148C406.333 151.333 398.333 153 389 153C364.333 153 352 140.667 352 116C352 91.3333 363.333 79 386 79ZM373 109H399C398.333 100.333 394 96 386 96C378.667 96 374.333 100.333 373 109Z" />
   </g>
   <g class="vira">
-    <path d="M205 48L226 42C228.667 41.3333 230.333 42.3333 231 45L234 59C234.667 61.6667 233.667 63.3333 231 64L211 70C208.333 70.6667 206.667 69.6667 206 67L202 53C201.333 50.3333 202.333 48.6667 205 48Z" fill="var(--marca)" />
-    <path d="M226 42C228.667 41.3333 230.333 42.3333 231 45L234 59C234.667 61.6667 233.667 63.3333 231 64L227 65L226 42Z" fill="var(--marca-cartao)" />
+    <path d="M205 48L226 42C228.667 41.3333 230.333 42.3333 231 45L234 59C234.667 61.6667 233.667 63.3333 231 64L211 70C208.333 70.6667 206.667 69.6667 206 67L202 53C201.333 50.3333 202.333 48.6667 205 48Z" fill="var(--pingo)" />
+    <path d="M226 42C228.667 41.3333 230.333 42.3333 231 45L234 59C234.667 61.6667 233.667 63.3333 231 64L227 65L226 42Z" fill="var(--dobra)" />
   </g>
 </svg>
 

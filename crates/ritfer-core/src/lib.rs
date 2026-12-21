@@ -681,6 +681,7 @@ impl Nucleo {
                 // as opções de áudio da predefinição do baralho, como o Anki lê (cards.py, autoplay e replay_question_audio_on_answer_side)
                 "audio": { "tocar_sozinho": tocar_sozinho, "repetir_pergunta": repetir_pergunta },
                 "lapsos": card.lapses,
+                "voltas": self.voltas(card.id).unwrap_or_default(),
                 "fila": fila_nome,
                 "frente": frente,
                 "verso": verso,
@@ -690,6 +691,19 @@ impl Nucleo {
             },
             "contagens": contagens,
         }))
+    }
+
+    /// Quantos dias o cartão esperou antes de cada volta, da primeira à de hoje: a lateral do
+    /// cartão desenha essas marcas, e o texto diz "Já voltou N vezes". Vem do revlog; várias
+    /// respostas no mesmo dia do Anki contam uma vez. Vazio: o cartão nunca foi visto antes de hoje.
+    fn voltas(&self, card_id: i64) -> Result<Vec<i64>> {
+        let hoje: SchedTimingTodayResponse = self.ponte.chamar(SCHED, "sched_timing_today", &Empty {})?;
+        let linhas = self.ponte.consultar(
+            "select distinct (?1 - id) / 86400000 as d from revlog where cid = ?2 and ease > 0 order by d desc",
+            json!([hoje.next_day_at * 1000, card_id]),
+        )?;
+        let dias: Vec<i64> = linhas.iter().filter_map(|l| l.first().and_then(Value::as_i64)).collect();
+        Ok(esperas(&dias))
     }
 
     /// (tocar o áudio sozinho, repetir a pergunta ao repetir o verso) da predefinição do
@@ -713,6 +727,17 @@ impl Nucleo {
         };
         ler().unwrap_or((true, true))
     }
+}
+
+/// De "há quantos dias foi cada estudo" (do mais antigo ao mais novo, 0 = hoje) para a espera
+/// antes de cada volta; a última é a volta de hoje, estudada ou não.
+fn esperas(dias_atras: &[i64]) -> Vec<i64> {
+    let mut v: Vec<i64> = dias_atras.windows(2).map(|p| p[0] - p[1]).collect();
+    match dias_atras.last() {
+        Some(&ultimo) if ultimo > 0 => v.push(ultimo),
+        _ => {}
+    }
+    v
 }
 
 /// Reescreve o rótulo do Anki em pt-BR ("<10 min(s)", "1,8 mês(es)", "1,9 a", com marcas
@@ -750,6 +775,14 @@ pub fn rotulo_curto(original: &str) -> String {
 #[cfg(test)]
 mod testes {
     use super::rotulo_curto;
+
+    #[test]
+    fn esperas_entre_as_voltas() {
+        assert_eq!(super::esperas(&[]), Vec::<i64>::new());
+        assert_eq!(super::esperas(&[0]), Vec::<i64>::new()); // visto pela primeira vez hoje
+        assert_eq!(super::esperas(&[12, 11, 8, 0]), vec![1, 3, 8]); // já respondido hoje
+        assert_eq!(super::esperas(&[12, 11, 8]), vec![1, 3, 8]); // vencido hoje, sem responder
+    }
 
     #[test]
     fn rotulos_naturais() {

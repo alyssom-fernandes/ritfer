@@ -1,232 +1,110 @@
 <!--
-  O palco do cartão: um iframe isolado (sem scripts do cartão) que cresce até a
-  altura do conteúdo. `allow-same-origin` sem `allow-scripts` deixa o app medir a
-  altura, e o cartão continua sem rodar nada (escopo 8 e 17.10).
-  Como o cartão não roda script, o app trata por ele os cliques que o Anki trata com script:
-  a dica ({{hint:}}) abre no lugar, um link https abre fora do app (no próprio quadro, ele
-  trocaria o cartão pela página) e um toque fora dos controles revela a resposta (`ontocar`).
+  O palco do cartão: o pingo do i do logotipo, ampliado. Duas faces, cada uma no seu quadro isolado
+  (FaceCartao.svelte): na frente, o verso aparece só como a dobra da direita; ao revelar, a dobra
+  corre até a esquerda e o verso fica à vista. O verso só é montado ao revelar e só vira depois de
+  desenhado: até lá a pergunta continua na tela, sem piscar.
+  Cartão com modelo personalizado fica em fundo neutro, porque a cor dele foi feita para isso.
 -->
 <script lang="ts">
-  import { documento, ehVideo, imagensAMedir, medirImagens, sons } from "./cartao";
+  import FaceCartao from "./FaceCartao.svelte";
+  import { visualDeFabrica, type Cores } from "./cartao";
   import type { Cartao } from "./nucleo";
+  import { tema } from "./tema.svelte";
 
-  let { cartao, revelado, ontocar }: {
+  let { cartao, revelado, cheio = false, historia = true, ontocar }: {
     cartao: Cartao;
     revelado: boolean;
+    /** ocupa a altura que o lugar der (o estudo); sem isso, cresce com o conteúdo */
+    cheio?: boolean;
+    /** mostra quantas vezes o cartão já voltou */
+    historia?: boolean;
     /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
     ontocar?: () => void;
   } = $props();
 
-  const emTauri = "__TAURI_INTERNALS__" in window;
-  /** Link do cartão: só https (e http) sai, para o navegador do sistema; o resto não faz nada. */
-  function abrirFora(url: string) {
-    if (!/^https?:\/\//i.test(url)) return;
-    if (emTauri) {
-      void import("@tauri-apps/api/core").then(({ invoke }) => invoke("abrir_link", { url })).catch(() => {});
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-  }
-  const INTERATIVO = "a, button, input, textarea, select, label, summary, details, audio, video, [contenteditable], [tabindex]";
-
-  function clique(ev: MouseEvent, doc: Document) {
-    const alvo = ev.target as Element | null;
-    const el = alvo?.nodeType === 1 ? alvo : (alvo as Node | null)?.parentElement ?? null;
-    // {{hint:Campo}}: o Anki gera <a class=hint href="#" onclick=...> e a <div id="hint…"> escondida
-    const dica = el?.closest<HTMLAnchorElement>("a.hint");
-    if (dica) {
-      ev.preventDefault();
-      const id = dica.getAttribute("onclick")?.match(/getElementById\(\s*['"]([^'"]+)['"]/)?.[1];
-      const texto = (id && doc.getElementById(id)) || dica.nextElementSibling;
-      // o elemento é do documento do quadro: `instanceof HTMLElement` (do app) daria falso
-      if (texto && "style" in texto) {
-        dica.style.display = "none";
-        (texto as HTMLElement).style.display = "block";
-      }
-      return;
-    }
-    const link = el?.closest<HTMLAnchorElement>("a[href]");
-    if (link) {
-      ev.preventDefault();
-      const href = link.getAttribute("href") ?? "";
-      if (href.startsWith("#")) {
-        if (href.length > 1) doc.getElementById(decodeURIComponentSeguro(href.slice(1)))?.scrollIntoView({ block: "start" });
-        return;
-      }
-      abrirFora(link.href);
-      return;
-    }
-    if (revelado || !ontocar || el?.closest(INTERATIVO)) return;
-    // quem arrasta para selecionar um trecho não quer revelar
-    const sel = doc.getSelection();
-    if (sel && !sel.isCollapsed) return;
-    ontocar();
-  }
-  function decodeURIComponentSeguro(s: string): string {
-    try { return decodeURIComponent(s); } catch { return s; }
-  }
-
-  const escuro = matchMedia("(prefers-color-scheme: dark)");
-  // o aparelho de toque, para as classes do body (o CSS de modelos para celular usa .mobile)
-  const movel = matchMedia("(pointer: coarse)").matches
-    ? /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-      ? "iphone" as const
-      : /Android/.test(navigator.userAgent) ? "android" as const : "outro" as const
-    : undefined;
-  const animar = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let ehEscuro = $state(escuro.matches);
-  $effect(() => {
-    const mudar = () => (ehEscuro = escuro.matches);
-    escuro.addEventListener("change", mudar);
-    return () => escuro.removeEventListener("change", mudar);
+  const ritfer = $derived(visualDeFabrica(cartao.css));
+  /** as cores de cada face, lidas de tokens.css */
+  const cores = $derived.by((): { frente: Cores; verso: Cores } => {
+    void tema.escuro;
+    const e = getComputedStyle(document.documentElement);
+    const c = (n: string) => e.getPropertyValue(`--${n}`).trim();
+    const neutra: Cores = { texto: c("tinta"), suave: c("grafite"), fundo: c("superficie"), fio: c("linha-forte") };
+    if (!ritfer) return { frente: neutra, verso: neutra };
+    return {
+      frente: { texto: c("frente-texto"), suave: c("dobra"), fundo: c("frente"), fio: c("dobra") },
+      verso: { texto: c("verso-texto"), suave: c("verso-sec"), fundo: c("verso"), fio: `color-mix(in srgb, ${c("grifo")} 40%, transparent)` },
+    };
   });
 
-  // oclusão com máscaras antigas, em pixels: mede a imagem antes e desenha de novo
-  let medidas = $state(0);
-  $effect(() => {
-    const faltam = imagensAMedir(revelado ? cartao.verso : cartao.frente);
-    if (faltam.length) medirImagens(faltam).then(() => medidas++);
+  let alturaFrente = $state(200), alturaVerso = $state(200);
+  let versoPronto = $state(false);
+  $effect(() => { if (!revelado) versoPronto = false; });
+  const virado = $derived(revelado && versoPronto);
+  const altura = $derived(virado ? alturaVerso : alturaFrente);
+
+  // a lateral guarda as voltas do cartão: cada marca mais longe da anterior, como os intervalos
+  const voltas = $derived(historia ? cartao.voltas ?? [] : []);
+  const marcas = $derived.by(() => {
+    const soma: number[] = [];
+    for (const d of voltas) soma.push((soma.at(-1) ?? 0) + d);
+    const fim = Math.max(200, soma.at(-1) ?? 0);
+    return soma.slice(-14).map((s) => Math.min(97, Math.sqrt(s / fim) * 100));
   });
-
-  const html = $derived.by(() => {
-    void medidas;
-    return documento(revelado ? cartao.verso : cartao.frente, cartao.css, revelado ? "verso" : "frente", {
-      escuro: ehEscuro,
-      animar,
-      // uma imagem nunca passa de 40% da tela: a pergunta e os botões continuam à vista
-      imagemMax: Math.round(innerHeight * 0.4),
-      ord: cartao.ord,
-      movel,
-    });
+  const texto = $derived.by(() => {
+    if (!historia || !cartao.voltas) return "";
+    const n = voltas.length, ultimo = voltas.at(-1) ?? 0;
+    if (!n) return cartao.fila === "novo" ? "Primeira vez que você vê este." : "";
+    return `Já voltou ${n} ${n === 1 ? "vez" : "vezes"}. O último intervalo foi de ${ultimo} ${ultimo === 1 ? "dia" : "dias"}.`;
   });
-
-  let quadro: HTMLIFrameElement;
-  let altura = $state(200);
-  // quando o cartão é maior que o palco, ele rola por dentro; o degradê embaixo avisa
-  let temMais = $state(false);
-  let temAntes = $state(false);
-  function conferirRolagem() {
-    const el = quadro?.contentDocument?.scrollingElement;
-    temMais = !!el && el.scrollTop + el.clientHeight < el.scrollHeight - 8;
-    temAntes = !!el && el.scrollTop > 4;
-  }
-  let observador: ResizeObserver | undefined;
-
-  function medir() {
-    const doc = quadro?.contentDocument;
-    if (!doc) return;
-    altura = Math.max(200, Math.ceil(doc.documentElement.scrollHeight));
-    requestAnimationFrame(conferirRolagem);
-  }
-  function carregou() {
-    medir();
-    const docAtual = quadro.contentDocument;
-    if (docAtual) {
-      docAtual.addEventListener("click", (ev) => clique(ev, docAtual));
-      // um clique no cartão leva o foco para dentro do quadro; as teclas do estudo (Espaço, 1 a 4)
-      // continuam valendo: o app recebe uma cópia de cada tecla apertada ali
-      docAtual.addEventListener("keydown", (ev) => {
-        if ((ev.target as Element | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
-        const copia = new KeyboardEvent("keydown", {
-          key: ev.key, code: ev.code, ctrlKey: ev.ctrlKey, shiftKey: ev.shiftKey, altKey: ev.altKey,
-          metaKey: ev.metaKey, repeat: ev.repeat, isComposing: ev.isComposing, cancelable: true,
-        });
-        window.dispatchEvent(copia);
-        if (copia.defaultPrevented) ev.preventDefault();
-      });
-      if (!revelado && ontocar) docAtual.documentElement.classList.add("revelar-toque");
-      // [sound:video.mp4] virou <video> no cartão: toca sozinho, como o Anki (no verso, só os
-      // que não vieram da pergunta)
-      const daFrente = revelado ? new Set(sons(cartao.frente).filter(ehVideo)) : new Set<string>();
-      const video = [...docAtual.querySelectorAll<HTMLVideoElement>("video.ritfer-video")]
-        .find((v) => !daFrente.has(v.dataset.nome ?? ""));
-      // "Não tocar o áudio sozinho" do baralho vale também para o vídeo
-      if (cartao.audio?.tocar_sozinho ?? true) video?.play().catch(() => {});
-    }
-    observador?.disconnect();
-    const corpo = quadro.contentDocument?.body;
-    if (corpo) {
-      observador = new ResizeObserver(medir);
-      observador.observe(corpo);
-    }
-    quadro.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
-    // verso comprido: a pergunta fica recolhida no topo (toque abre) e a resposta começa
-    // logo abaixo dela; nada some, e ninguém precisa rolar para achar a resposta
-    const doc = quadro.contentDocument;
-    const el = doc?.scrollingElement;
-    const pergunta = doc?.querySelector<HTMLElement>(".ritfer-pergunta");
-    // pergunta com imagem ou vídeo não é recolhida (cortaria a mídia); só rola até a resposta
-    const comMidia = !!pergunta?.querySelector("img, video");
-    if (revelado && doc && el && pergunta && comMidia && el.scrollHeight > el.clientHeight + 4) {
-      requestAnimationFrame(() => {
-        const hr = doc.getElementById("answer");
-        if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - 120) });
-        conferirRolagem();
-      });
-    } else if (revelado && doc && el && pergunta && el.scrollHeight > el.clientHeight + 4) {
-      doc.documentElement.classList.add("longo");
-      pergunta.title = "Ver a pergunta inteira";
-      pergunta.addEventListener("click", () => doc.documentElement.classList.toggle("pergunta-aberta"));
-      requestAnimationFrame(() => {
-        const hr = doc.getElementById("answer");
-        if (hr) el.scrollTo({ top: Math.max(0, hr.offsetTop - pergunta.offsetHeight - 8) });
-        conferirRolagem();
-      });
-    }
-  }
-  $effect(() => () => observador?.disconnect());
 </script>
 
-<div class="palco" class:tem-mais={temMais} class:tem-antes={temAntes} style:--altura="{altura}px">
-  <iframe
-    bind:this={quadro}
-    title={revelado ? "Resposta do cartão" : "Pergunta do cartão"}
-    sandbox="allow-same-origin"
-    srcdoc={html}
-    onload={carregou}
-  ></iframe>
+<div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura + (texto ? 44 : 0)}px">
+  <div class="face frente">
+    <FaceCartao {cartao} lado="frente" {ritfer} cores={cores.frente} ativo={!virado} bind:altura={alturaFrente} {ontocar} />
+    {#if texto}<p class="historia">{texto}</p>{/if}
+  </div>
+  {#if marcas.length}<span class="voltas" aria-hidden="true">{#each marcas as y, i (i)}<i style:top="{y}%"></i>{/each}</span>{/if}
+  <div class="face verso">
+    {#if revelado}
+      <FaceCartao {cartao} lado="verso" {ritfer} cores={cores.verso} ativo={virado} bind:altura={alturaVerso} onpronto={() => (versoPronto = true)} />
+    {/if}
+  </div>
 </div>
 
 <style>
   .palco {
-    background: var(--superficie);
-    border-radius: var(--r-palco);
-    box-shadow: var(--sombra-palco);
-    overflow: hidden;
+    --cor-frente: var(--frente);
+    --cor-verso: var(--verso);
     position: relative;
-    /* o palco usa a altura que sobra entre o topo e os botões */
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--cor-frente);
+    box-shadow: var(--sombra-cartao);
     height: min(var(--altura), max(260px, calc(100dvh - 330px)));
     transition: height var(--d-media) var(--mola);
   }
-  /* "há mais": uma etiqueta no canto, sem apagar o texto que está à vista */
-  .palco::after, .palco::before {
-    position: absolute;
-    right: 12px;
-    z-index: 2;
-    pointer-events: none;
-    font-size: 11px;
-    font-weight: 560;
-    line-height: 1;
-    padding: 5px 9px;
-    border-radius: 999px;
-    color: var(--grafite);
-    background: var(--superficie-2);
-    box-shadow: 0 0 0 1px var(--linha);
-    opacity: 0;
-    transition: opacity var(--d-rapida);
-  }
-  .palco::after { content: "mais abaixo ↓"; bottom: 10px; }
-  .palco.tem-mais::after { opacity: 1; }
-  .palco::before { content: "↑"; top: 10px; }
-  .palco.tem-antes::before { opacity: 1; }
-  @media (max-width: 35em) {
-    .palco { height: min(var(--altura), max(220px, calc(100dvh - 300px))); }
-  }
-  iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: transparent;
-  }
+  .palco.cheio { height: 100%; }
+  .palco.proprio { --cor-frente: var(--superficie); --cor-verso: var(--superficie); }
+  .palco.proprio::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linha); pointer-events: none; }
+
+  .frente { position: absolute; inset: 0 26px 0 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .historia { margin: 0; padding: 8px 20px 22px 24px; font-size: 14px; line-height: 1.4; font-weight: 560; color: color-mix(in srgb, var(--frente-texto) 82%, var(--frente)); }
+  .proprio .historia { color: var(--grafite); }
+  .virado .frente { visibility: hidden; }
+
+  /* na pergunta, o verso é só a dobra; ao virar, ele corre até a lombada */
+  .verso { position: absolute; inset: -1px; padding: 1px 1px 1px 18px; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
+  .verso > :global(.quadro) { opacity: 0; }
+  .virado { background: var(--lombada); }
+  .virado .verso { pointer-events: auto; background: var(--cor-verso); clip-path: polygon(7px 0, 100% 0, 100% 100%, 17px 100%); transition: clip-path 220ms var(--mola), background-color 160ms; }
+  .virado .verso > :global(.quadro) { opacity: 1; transition: opacity 160ms 80ms; }
+
+  .voltas { position: absolute; z-index: 3; inset: 26px 0 26px auto; width: 15px; pointer-events: none; }
+  .voltas i { position: absolute; right: 3px; width: 10px; height: 3px; border-radius: 2px; background: var(--marcas); }
+  .virado .voltas { opacity: 0; }
+
+  @media (min-width: 35.0625em) { .historia { padding-left: 50px; padding-bottom: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .palco, .virado .verso, .virado .verso > :global(.quadro) { transition: none; } }
+  :global(.sem-movimento) .palco, :global(.sem-movimento) .virado .verso { transition: none; }
 </style>

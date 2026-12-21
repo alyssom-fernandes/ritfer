@@ -96,10 +96,10 @@
   .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e5); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)) 0; }
   .faixa h1 { margin: 0; font-size: var(--t5); letter-spacing: -0.012em; line-height: 1; }
   .ingles :global(#painel-ingles > .pagina) { padding-top: var(--e4); }
-  .abas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .abas button { font: inherit; font-weight: 620; border: 0; border-radius: 999px; padding: 7px 18px; background: none; color: var(--grafite); cursor: pointer; }
+  .abas { display: flex; gap: 14px; border-bottom: 1px solid var(--linha); }
+  .abas button { min-width: 44px; min-height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
   .abas button:hover { color: var(--tinta); }
-  .abas button[aria-selected="true"] { background: var(--marca); color: var(--marca-tinta); }
+  .abas button[aria-selected="true"] { color: var(--tinta); border-color: var(--marca); font-weight: 720; }
   .sem-aba { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)); color: var(--grafite); }
   .sem-aba p { margin: 0; }
   @media (max-width: 44.9375em) { .faixa { padding: var(--e4) var(--e4) 0; } .faixa h1 { font-size: var(--t3); } }

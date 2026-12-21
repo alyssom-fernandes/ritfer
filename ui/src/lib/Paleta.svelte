@@ -63,7 +63,7 @@
 
 <style>
   .paleta { width: min(640px, calc(100vw - 2 * var(--e4))); margin: 12vh auto auto; padding: 0; border: 0; border-radius: var(--r-palco); background: var(--superficie); color: var(--tinta); box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.5); }
-  .paleta::backdrop { background: rgb(10 8 30 / 0.45); }
+  .paleta::backdrop { background: var(--veu); }
   input { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--t1); padding: var(--e4); border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); outline: none; }
   ul { list-style: none; margin: 0; padding: var(--e2); display: grid; gap: 2px; max-height: 52vh; overflow: auto; }
   button { width: 100%; display: flex; justify-content: space-between; gap: var(--e3); align-items: baseline; font: inherit; text-align: left; border: 0; background: none; color: var(--tinta); padding: 10px var(--e3); border-radius: var(--r-controle); cursor: pointer; min-height: 44px; }

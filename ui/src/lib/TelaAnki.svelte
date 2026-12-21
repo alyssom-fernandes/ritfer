@@ -10,6 +10,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { tema } from "./tema.svelte";
   import { onMount } from "svelte";
   import { emPwa, urlTelaAnki } from "./nucleo";
 
@@ -26,10 +27,8 @@
   let iframe = $state<HTMLIFrameElement>();
   let altura = $state(0);
   let estado = $state<"carregando" | "pronto" | "falhou">("carregando");
-  const temaEscuro = matchMedia("(prefers-color-scheme: dark)");
-  let escuro = $state(temaEscuro.matches);
   // o Anki liga o tema escuro pelo #night no endereço (ts/lib/tslib/nightmode.ts)
-  const src = $derived(urlTelaAnki(rota) + (escuro ? "#night" : ""));
+  const src = $derived(urlTelaAnki(rota) + (tema.escuro ? "#night" : ""));
   // no app e no servidor de desenvolvimento a tela tem origem própria, e o sandbox impede que ela
   // navegue a janela ou abra outras. No PWA ela é da mesma origem (precisa do service worker), e
   // allow-scripts com allow-same-origin não isolaria nada: lá fica sem sandbox
@@ -52,12 +51,16 @@
     }, 20000);
   }
 
+  // trocar o tema recarrega a tela do Anki
+  let temaAntes = tema.escuro;
+  $effect(() => {
+    if (tema.escuro === temaAntes) return;
+    temaAntes = tema.escuro;
+    estado = "carregando";
+    esperar();
+  });
+
   onMount(() => {
-    const trocouTema = () => {
-      escuro = temaEscuro.matches;
-      estado = "carregando";
-      esperar();
-    };
     const ouvir = (e: MessageEvent) => {
       if (!iframe || e.source !== iframe.contentWindow) return;
       const d = e.data as { ritferTela?: string; altura?: number; comando?: string } | null;
@@ -73,11 +76,9 @@
         estado = "pronto";
       }
     };
-    temaEscuro.addEventListener("change", trocouTema);
     addEventListener("message", ouvir);
     esperar();
     return () => {
-      temaEscuro.removeEventListener("change", trocouTema);
       removeEventListener("message", ouvir);
       clearTimeout(espera);
     };

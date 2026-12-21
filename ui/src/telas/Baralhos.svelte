@@ -706,7 +706,7 @@
     width: min(420px, calc(100vw - 24px)); padding: var(--e5); border: 0; border-radius: var(--r-palco);
     background: var(--superficie); color: var(--tinta); box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
   }
-  .pergunta-caixa::backdrop { background: rgb(12 11 30 / 0.5); backdrop-filter: blur(3px); }
+  .pergunta-caixa::backdrop { background: var(--veu); }
   .pergunta-caixa h2 { margin: 0 0 var(--e2); font-size: var(--t1); }
   .pergunta-caixa p { margin: 0; color: var(--grafite); }
   .pergunta-caixa form { display: grid; gap: var(--e3); }

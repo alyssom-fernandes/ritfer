@@ -33,7 +33,7 @@
     background: var(--superficie); color: var(--tinta);
     box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
   }
-  .primeira::backdrop { background: rgb(12 11 30 / 0.5); backdrop-filter: blur(3px); }
+  .primeira::backdrop { background: var(--veu); }
   header { margin-bottom: var(--e4); }
   h2 { margin: 0 0 var(--e2); }
   header p { margin: 0; color: var(--grafite); }

@@ -197,12 +197,12 @@
     return () => { removeEventListener("online", ligar); removeEventListener("offline", desligar); };
   });
 
-  const AREAS: { id: Area; rotulo: string; curto: string; icone: NomeIcone }[] = [
-    { id: "inicio", rotulo: "Hoje", curto: "Hoje", icone: "hoje" },
-    { id: "ler", rotulo: "Inglês", curto: "Inglês", icone: "ler" },
-    { id: "baralhos", rotulo: "Baralhos", curto: "Baralhos", icone: "baralhos" },
-    { id: "relatorios", rotulo: "Relatórios", curto: "Relatórios", icone: "relatorios" },
-    { id: "dados", rotulo: "Ajustes", curto: "Ajustes", icone: "ajustes" },
+  const AREAS: { id: Area; rotulo: string; icone: NomeIcone }[] = [
+    { id: "inicio", rotulo: "Hoje", icone: "hoje" },
+    { id: "ler", rotulo: "Inglês", icone: "ler" },
+    { id: "baralhos", rotulo: "Baralhos", icone: "baralhos" },
+    { id: "relatorios", rotulo: "Relatórios", icone: "relatorios" },
+    { id: "dados", rotulo: "Ajustes", icone: "ajustes" },
   ];
   // Ajustes saiu da cápsula e da barra de baixo: fica na engrenagem do topo (Alt+5 continua)
   const NAVEGACAO = AREAS.filter((a) => a.id !== "dados");
@@ -215,24 +215,6 @@
   // enquanto o núcleo abre, as barras já aparecem (sem responder ao toque): a tela não fica vazia
   // e nada pula de lugar quando o Hoje chega
   const comBarras = $derived(comNavegacao || tela.nome === "carregando");
-
-  // o realce da cápsula: a posição e a largura da área ativa. As medidas saem de um
-  // ResizeObserver, que roda com o layout já pronto (ler offsetLeft na montagem forçava um
-  // layout inteiro da página antes da hora); trocar de área só lê o que já foi medido.
-  let capsula = $state<HTMLElement>();
-  let medidas = $state<Record<string, { x: number; w: number }>>({});
-  const realce = $derived((area && medidas[area]) || { x: 0, w: 0 });
-  $effect(() => {
-    const c = capsula;
-    if (!c) return;
-    const ro = new ResizeObserver(() => {
-      const m: Record<string, { x: number; w: number }> = {};
-      for (const b of c.querySelectorAll<HTMLElement>("button[data-tela]")) m[b.dataset.tela!] = { x: b.offsetLeft, w: b.offsetWidth };
-      medidas = m;
-    });
-    for (const b of c.querySelectorAll("button[data-tela]")) ro.observe(b);
-    return () => ro.disconnect();
-  });
 
   async function atualizarEstado() {
     estado = await nucleo.estado().catch(() => null);
@@ -363,39 +345,29 @@
 
 <div class="app" class:com-navegacao={comBarras} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comBarras}
-    <!-- a barra do topo: a marca, as quatro áreas numa cápsula (o realce desliza até a escolhida)
-         e, à direita, criar, ajustes e ajuda. A sincronização aparece no Hoje e em Ajustes.
-         No celular as áreas descem para a barra de baixo. -->
+    <!-- no computador, uma coluna à esquerda: a marca, criar, as áreas e, no pé, ajuda e ajustes.
+         No celular e no tablet, a marca e as ações em cima e as áreas embaixo, no polegar. -->
+    <nav class="coluna" aria-label="Áreas" inert={!comNavegacao}>
+      <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>
+      <button class="novo" onclick={() => (novoAberto = true)} data-acao="novo">Novo cartão</button>
+      {#each NAVEGACAO as a (a.id)}
+        <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined} onclick={() => irPara(a.id)}>
+          <Icone nome={a.icone} tamanho={24} />{a.rotulo}
+        </button>
+      {/each}
+      <button class="empurra" class:ativo={tela.nome === "ajuda"} data-tela="ajuda" onclick={() => irPara("ajuda")} aria-current={tela.nome === "ajuda" ? "page" : undefined}><Icone nome="ajuda" tamanho={24} />Ajuda</button>
+      <button class:ativo={area === "dados"} data-tela="dados" onclick={() => irPara("dados")} aria-current={area === "dados" ? "page" : undefined}><Icone nome="ajustes" tamanho={24} />Ajustes</button>
+    </nav>
     <header class="topo" inert={!comNavegacao}>
-      <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje">
-        <Marca altura={26} />
-      </button>
-
-      <nav class="capsula" aria-label="Áreas" bind:this={capsula} style:--x="{realce.x}px" style:--w="{realce.w}px">
-        <span class="realce" class:visivel={realce.w > 0} aria-hidden="true"></span>
-        {#each NAVEGACAO as a (a.id)}
-          <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
-            onclick={() => irPara(a.id)}>
-            <Icone nome={a.icone} tamanho={18} />
-            <span class="longo">{a.rotulo}</span><span class="curto">{a.curto}</span>
-          </button>
-        {/each}
-      </nav>
-
+      <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>
       <div class="acoes-topo">
-        <button class="acao-topo" onclick={() => (novoAberto = true)} data-acao="novo" title="Novo cartão">
-          <Icone nome="mais" tamanho={18} /><span class="rotulo-acao">Novo cartão</span><span class="so-leitor rotulo-curto">Novo cartão</span>
-        </button>
-        <button class="acao-topo" class:ativo={area === "dados"} data-tela="dados" onclick={() => irPara("dados")} aria-current={area === "dados" ? "page" : undefined} title="Ajustes: sincronizar, backups, hábito, sons, privacidade">
-          <Icone nome="ajustes" tamanho={18} /><span class="rotulo-acao">Ajustes</span><span class="so-leitor rotulo-curto">Ajustes</span>
-        </button>
-        <button class="acao-topo" class:ativo={tela.nome === "ajuda"} data-tela="ajuda" onclick={() => irPara("ajuda")} aria-current={tela.nome === "ajuda" ? "page" : undefined} title="Dúvidas comuns e atalhos">
-          <Icone nome="ajuda" tamanho={18} /><span class="rotulo-acao">Ajuda</span><span class="so-leitor rotulo-curto">Ajuda</span>
-        </button>
+        <button onclick={() => (novoAberto = true)} data-acao="novo" aria-label="Novo cartão" title="Novo cartão"><Icone nome="mais" tamanho={24} /></button>
+        <button data-tela="ajuda" class:ativo={tela.nome === "ajuda"} onclick={() => irPara("ajuda")} aria-label="Ajuda" title="Dúvidas comuns e atalhos" aria-current={tela.nome === "ajuda" ? "page" : undefined}><Icone nome="ajuda" tamanho={24} /></button>
+        <button data-tela="dados" class:ativo={area === "dados"} onclick={() => irPara("dados")} aria-label="Ajustes" title="Ajustes" aria-current={area === "dados" ? "page" : undefined}><Icone nome="ajustes" tamanho={24} /></button>
       </div>
     </header>
   {:else if tela.nome === "boas-vindas" || tela.nome === "falha"}
-    <header class="topo-simples"><Marca altura={26} /></header>
+    <header class="topo-simples"><Marca altura={30} /></header>
   {/if}
 
   <main>
@@ -507,8 +479,8 @@
       {#each NAVEGACAO as a (a.id)}
         <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
           onclick={() => irPara(a.id)}>
-          <Icone nome={a.icone} tamanho={22} />
-          <span>{a.curto}</span>
+          <Icone nome={a.icone} tamanho={24} />
+          <span>{a.rotulo}</span>
         </button>
       {/each}
     </nav>
@@ -540,7 +512,7 @@
   /* a região viva única: fixa, para não somar altura à página */
   .vivo { position: fixed; top: 0; left: 0; }
   main { min-width: 0; }
-  .faixa-falha { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; margin: var(--e3) var(--e4) 0; padding: var(--e3) var(--e4); border-radius: var(--r-controle); background: var(--superficie); box-shadow: inset 3px 0 0 var(--nota-1, #e5484d), inset 0 0 0 1px var(--linha); }
+  .faixa-falha { display: flex; align-items: center; gap: var(--e3); flex-wrap: wrap; margin: var(--e3) var(--e4) 0; padding: var(--e3) var(--e4); border-radius: var(--r-controle); background: var(--superficie); border: 1.5px solid var(--erro); }
   .faixa-falha p { margin: 0; flex: 1 1 18rem; color: var(--grafite); }
   .faixa-falha strong { display: block; color: var(--tinta); }
   .abrindo { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: var(--e3); color: var(--tinta); animation: aparecer 0.3s ease 0.4s both; }
@@ -560,178 +532,49 @@
   .titulo-backups { margin: var(--e2) 0 0; font-size: var(--t1); }
   .backups-falha .tamanho, .falha-dados .nota { color: var(--grafite); font-size: var(--t-1); }
   .erro-falha { color: var(--tinta) !important; }
-  .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 999px; background: var(--superficie); color: var(--grafite); font: inherit; font-size: var(--t-1); box-shadow: var(--sombra-palco); cursor: pointer; white-space: nowrap; }
+  .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--folha); color: var(--grafite); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
   .aviso-versao strong { color: var(--tinta); margin-left: 4px; }
   main :global(h1:focus) { outline: none; }
 
-  /* ---------------------------------------------------------------- a barra do topo */
-  .topo {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    align-items: center;
-    gap: var(--e4);
-    height: 60px;
-    padding: 0 clamp(var(--e4), 2.4vw, var(--e6));
-    background: var(--papel);
-    box-shadow: 0 1px 0 var(--linha);
-  }
-  .marca {
-    justify-self: start;
-    display: inline-flex;
-    border: 0;
-    background: none;
-    padding: var(--e1) var(--e2) var(--e1) 0;
-    color: var(--tinta);
-    cursor: pointer;
-    border-radius: var(--r-controle);
-  }
-  /* as áreas numa cápsula; o realce (no acento) corre até a área escolhida */
-  .capsula {
-    position: relative;
-    display: flex;
-    gap: 2px;
-    padding: 4px;
-    border-radius: 12px;
-    background: transparent;
-  }
-  .realce {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 0;
-    width: var(--w);
-    transform: translateX(var(--x));
-    border-radius: 9px;
-    background: var(--superficie-2);
-    opacity: 0;
-    transition: transform var(--d-media) var(--mola), width var(--d-media) var(--mola);
-  }
-  .realce.visivel { opacity: 1; }
-  .capsula button {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    height: 36px;
-    padding: 0 14px 0 11px;
-    border: 0;
-    border-radius: 9px;
-    background: none;
-    color: var(--grafite);
-    font-weight: 500;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color var(--d-media), background var(--d-rapida);
-  }
-  .capsula button:hover:not(.ativo) { color: var(--tinta); background: var(--ritmo-suave); }
-  .capsula button.ativo { color: var(--tinta); }
-  .capsula button:focus-visible { outline-offset: -2px; border-radius: 999px; }
-  .curto { display: none; }
+  /* ---------------------------------------------------------------- celular e tablet */
+  .marca { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); cursor: pointer; }
+  .topo { display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 12px 0 22px; }
+  .acoes-topo { display: flex; }
+  .acoes-topo button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); cursor: pointer; }
+  .acoes-topo button.ativo { color: var(--tinta); }
+  @media (hover: hover) { .acoes-topo button:hover { color: var(--tinta); background: var(--ritmo-suave); } }
+  .topo-simples { padding: calc(20px + env(safe-area-inset-top)) 22px 0; color: var(--tinta); }
+  .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(92vw, 34rem); min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--campo); border-radius: 12px; background: var(--folha); color: var(--tinta); font: inherit; font-size: 15px; cursor: pointer; }
 
-  .acoes-topo { justify-self: end; display: flex; align-items: center; gap: 6px; }
+  .app.com-navegacao { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .abas-celular { position: fixed; inset: auto 0 0 0; z-index: 6; display: grid; grid-template-columns: repeat(4, minmax(0, 140px)); justify-content: center; padding: 7px 8px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
+  .abas-celular button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 52px; padding: 0; border: 0; background: none; color: var(--grafite); font-size: 13px; cursor: pointer; }
+  .abas-celular button.ativo { color: var(--tinta); font-weight: 700; }
+  .coluna { display: none; }
+  /* exercício aberto: a barra sai e o espaço dela volta para o exercício */
+  .app.imersivo .abas-celular { display: none; }
+  .app.com-navegacao.imersivo { padding-bottom: env(safe-area-inset-bottom); }
+  @media (max-width: 68.6875em) { .aviso-sync, .aviso-versao { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 
-  .acao-topo {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 38px;
-    padding: 0 12px 0 10px;
-    border: 0;
-    border-radius: 999px;
-    background: none;
-    color: var(--grafite);
-    font-weight: 500;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .acao-topo:hover { color: var(--tinta); background: var(--ritmo-suave); }
-  .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; max-width: min(92vw, 34rem); padding: 10px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: var(--t-1); box-shadow: var(--sombra-palco); cursor: pointer; }
-  @media (max-width: 44.9375em) { .aviso-sync, .aviso-versao { bottom: calc(84px + env(safe-area-inset-bottom)); } }
-  .acao-topo.ativo { color: var(--tinta); background: var(--ritmo-suave); }
-  .rotulo-curto { display: none; }
-
-  .topo-simples { padding: var(--e5) var(--e6) 0; color: var(--tinta); }
-  @media (min-width: 56.25em) { .topo-simples { display: none; } }
-  .abas-celular { display: none; }
-
-  /* janela média: rótulos curtos, a busca só com a lupa */
-  @media (max-width: 85.3125em) {
-    .longo { display: none; }
-    .curto { display: inline; }
-  }
-  @media (max-width: 71.875em) {
-    .capsula button { padding: 0 12px 0 10px; gap: 6px; }
-  }
-  @media (max-width: 63.9375em) {
-    .topo { grid-template-columns: auto auto 1fr; }
-
-    .capsula button { padding: 0 10px; }
-    .capsula button :global(.icone) { display: none; }
-    .rotulo-acao { display: none; }
-    .rotulo-curto { display: inline; }
-    .acao-topo { width: 38px; padding: 0; justify-content: center; }
-  }
-
-  /* toque (celular e tablet): os controles da barra do topo com pelo menos 44 px (guia da Apple) */
-  @media (pointer: coarse) {
-    .acao-topo { min-width: 44px; min-height: 44px; }
-    .marca { min-height: 44px; align-items: center; }
-    .capsula button { height: 44px; }
-  }
-  @media (pointer: coarse) and (max-width: 63.9375em) {
-    .acao-topo { width: 44px; }
-  }
-
-  /* celular deitado ou zoom de 200%: a barra de baixo encolhe (só os ícones), sobra tela para o conteúdo */
-  @media (max-width: 44.9375em) and (max-height: 28em) {
-    .app.com-navegacao { padding-bottom: calc(52px + env(safe-area-inset-bottom)) !important; }
-    .abas-celular button { min-height: 48px !important; gap: 0 !important; }
+  /* celular deitado ou zoom de 200%: a barra de baixo fica só com os ícones, sobra tela para o conteúdo */
+  @media (max-width: 68.6875em) and (max-height: 28em) {
+    .app.com-navegacao { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+    .abas-celular { padding-block: 2px calc(2px + env(safe-area-inset-bottom)); }
+    .abas-celular button { min-height: 46px; }
     .abas-celular button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .topo { height: 48px !important; }
   }
-  /* ---------------------------------------------------------------- celular: áreas embaixo, no polegar */
-  @media (max-width: 44.9375em) {
-    .app.com-navegacao { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
-    .topo { grid-template-columns: 1fr auto; height: 56px; }
-    .capsula { display: none; }
-    .abas-celular {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      position: fixed;
-      inset: auto 0 0 0;
-      padding-bottom: env(safe-area-inset-bottom);
-      background: var(--papel);
-      border-top: 1px solid var(--linha);
-      z-index: 6;
-    }
-    .abas-celular button {
-      display: grid;
-      justify-items: center;
-      gap: 3px;
-      min-height: 64px;
-      padding: 9px 2px 8px;
-      border: 0;
-      background: none;
-      color: var(--grafite);
-      font-size: var(--t-1);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .abas-celular button.ativo { color: var(--tinta); }
-    /* exercício aberto: a barra sai e o espaço dela volta para o exercício */
-    .app.imersivo .abas-celular { display: none; }
-    .app.com-navegacao.imersivo { padding-bottom: env(safe-area-inset-bottom); }
-    .abas-celular button.ativo :global(.icone) {
-      color: var(--marca-tinta);
-      background: var(--marca);
-      border-radius: 999px;
-      width: 52px;
-      padding: 3px 0;
-      height: 28px;
-    }
+
+  /* ---------------------------------------------------------------- computador: a coluna */
+  @media (min-width: 68.75em) {
+    .topo, .abas-celular { display: none; }
+    .app.com-navegacao, .app.com-navegacao.imersivo { padding: 0 0 0 244px; }
+    .coluna { position: fixed; inset: 0 auto 0 0; z-index: 6; width: 244px; display: flex; flex-direction: column; gap: 4px; padding: 26px 16px 20px; overflow: auto; border-right: 1px solid var(--linha); }
+    .coluna button:not(.marca) { flex: none; min-height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--grafite); font-size: 16px; text-align: left; cursor: pointer; }
+    .coluna button:not(.marca):hover { background: var(--superficie); }
+    .coluna button.ativo:not(.marca) { background: var(--superficie-2); color: var(--tinta); font-weight: 700; }
+    .coluna .marca { padding: 0 12px; margin-bottom: 14px; }
+    .coluna button.novo:not(.marca) { margin-bottom: 14px; border: 1.5px solid var(--campo); color: var(--tinta); font-weight: 660; }
+    .coluna .empurra { margin-top: auto; }
+    @media (max-height: 37.5em) { .coluna { padding-block: 14px 10px; gap: 0; } .coluna button:not(.marca) { min-height: 44px; } .coluna .marca, .coluna button.novo:not(.marca) { margin-bottom: 8px; } }
   }
 </style>

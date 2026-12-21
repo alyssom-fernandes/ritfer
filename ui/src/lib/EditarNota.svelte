@@ -137,7 +137,7 @@
     color: var(--tinta);
     box-shadow: var(--sombra-palco), 0 0 0 1px var(--linha);
   }
-  .editar::backdrop { background: rgb(12 11 9 / 0.5); backdrop-filter: blur(3px); }
+  .editar::backdrop { background: var(--veu); }
   @media (prefers-reduced-motion: no-preference) {
     .editar[open] { animation: abre var(--d-media) var(--mola); }
     @keyframes abre { from { opacity: 0; transform: translateY(10px) scale(0.985); } }

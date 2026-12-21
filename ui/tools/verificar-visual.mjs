@@ -1,0 +1,133 @@
+// Ritfer: confere o desenho das telas do app, uma por uma, nos dois temas e em quatro larguras.
+// Em cada tela: alvo de toque menor que 44 px (só nas larguras de celular), rolagem lateral da
+// página, texto que vaza do botão ou do título, elemento fora da tela, contraste abaixo de AA
+// (também dentro do cartão, que é um quadro separado) e erro de script.
+// Uso: node tools/verificar-visual.mjs [URL] [parte do nome da tela]
+// Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença: GNU AGPL-3.0-or-later
+import { chromium } from "playwright-core";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { readdirSync } from "node:fs";
+
+const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
+const SO = process.argv[3] ?? "";
+const base = join(homedir(), "AppData/Local/ms-playwright");
+const exe = join(base, readdirSync(base).find((x) => x.startsWith("chromium_headless_shell")), "chrome-headless-shell-win64/chrome-headless-shell.exe");
+
+/** roda na página: devolve a lista de problemas do que está à vista */
+function examina(toque) {
+  const o = [];
+  const vis = (e) => { const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0 && getComputedStyle(e).visibility !== "hidden" && (!e.checkVisibility || e.checkVisibility()); };
+  const modal = [...document.querySelectorAll("dialog:modal")].at(-1);
+  const M = modal ?? document.querySelector(".app") ?? document.body;
+  const nome = (e) => (e.getAttribute("aria-label") || e.textContent || e.id || "").trim().replace(/\s+/g, " ").slice(0, 28);
+  if (toque) for (const e of M.querySelectorAll("button, input:not([type=checkbox], [type=radio], [type=range]), select, textarea, summary")) {
+    if (!vis(e) || e.closest(".so-leitor")) continue;
+    const q = e.getBoundingClientRect();
+    // o alvo pode crescer com um ::after transparente
+    const a = getComputedStyle(e, "::after"), extra = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0;
+    if (q.width + extra < 43.5 || q.height + extra < 43.5) o.push(`alvo "${nome(e)}" ${Math.round(q.width)}x${Math.round(q.height)}`);
+  }
+  if (document.documentElement.scrollWidth > innerWidth + 1) o.push(`página larga: ${document.documentElement.scrollWidth}`);
+  for (const e of M.querySelectorAll("*")) {
+    if (!vis(e)) continue;
+    const q = e.getBoundingClientRect();
+    if (e.matches("button, h1, h2, h3") && e.scrollWidth > e.clientWidth + 2 && !e.matches(".interroga, .com-dica") && getComputedStyle(e).overflowX !== "hidden") o.push(`vaza "${nome(e)}"`);
+    let rola = false;
+    for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) { rola = true; break; }
+    if (!rola && (q.right > innerWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
+  }
+  // contraste do texto sobre o fundo opaco mais próximo, atravessando o quadro do cartão
+  const tela = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const guarda = new Map();
+  const cor = (s) => {
+    if (!guarda.has(s)) { tela.clearRect(0, 0, 1, 1); tela.fillStyle = s; tela.fillRect(0, 0, 1, 1); const d = tela.getImageData(0, 0, 1, 1).data; guarda.set(s, [d[0], d[1], d[2], d[3] / 255]); }
+    return guarda.get(s);
+  };
+  const L = ([r, g, b]) => { const f = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const pai = (e) => e.parentElement ?? e.ownerDocument.defaultView?.frameElement ?? null;
+  const textos = (raiz) => {
+    const w = raiz.ownerDocument.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    const ja = new Set();
+    let n;
+    while ((n = w.nextNode())) {
+      const e = n.parentElement;
+      if (!n.textContent.trim() || ja.has(e) || !vis(e) || e.closest(".so-leitor, option, [aria-hidden=true], :disabled, style, script, .medida, svg")) continue;
+      ja.add(e);
+      const c = getComputedStyle(e);
+      let op = 1, b = null;
+      const camadas = [];
+      for (let a = e; a; a = pai(a)) {
+        const x = getComputedStyle(a);
+        op *= +x.opacity;
+        if (!b) { const k = cor(x.backgroundColor); if (k[3] > 0.98) b = k; else if (k[3] > 0) camadas.push(k); }
+      }
+      if (op < 0.1) continue;
+      b ??= cor(getComputedStyle(document.body).backgroundColor);
+      for (const k of camadas.reverse()) b = b.map((v, i) => (i < 3 ? k[i] * k[3] + v * (1 - k[3]) : 1));
+      let t = cor(c.color);
+      t = t.map((v, i) => (i < 3 ? v * t[3] * op + b[i] * (1 - t[3] * op) : 1));
+      const x = L(t), d = L(b), r = (Math.max(x, d) + 0.05) / (Math.min(x, d) + 0.05);
+      const g = parseFloat(c.fontSize), min = g >= 24 || (g >= 18.6 && +c.fontWeight >= 700) ? 3 : 4.5;
+      if (r < min - 0.01) o.push(`contraste ${r.toFixed(2)} "${n.textContent.trim().slice(0, 28)}"`);
+    }
+  };
+  textos(M);
+  for (const f of M.querySelectorAll(".palco iframe")) if (vis(f) && !f.closest("[inert]") && f.contentDocument?.body) textos(f.contentDocument.body);
+  return [...new Set(o)];
+}
+
+const area = (id) => async (p) => { await p.keyboard.press("Escape"); await p.click(`[data-tela=${id}]:visible`); };
+const aba = (nome) => async (p) => { await p.click("[data-tela=ler]:visible"); await p.getByRole("tab", { name: nome }).click(); };
+const TELAS = [
+  ["hoje", async (p) => { await p.click("[data-tela=inicio]:visible"); await p.waitForSelector(".comecar"); await p.waitForTimeout(500); }],
+  ["ritmo", async (p) => { const b = p.locator(".atraso .elo"); if (await b.count()) await b.click(); else return false; }],
+  ["novo cartão", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-acao=novo]:visible"); await p.waitForTimeout(700); }],
+  ["frente", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click("[data-tela=inicio]:visible"); await p.click(".comecar"); await p.waitForSelector(".palco .aparece"); await p.waitForTimeout(400); }],
+  ["verso", async (p) => { await p.click(".mostrar"); await p.waitForSelector(".palco.virado"); await p.waitForTimeout(500); }],
+  ["este cartão", async (p) => { await p.click("[aria-label^='Mais ações']"); await p.waitForTimeout(350); }],
+  ["frase nova", async (p) => { const b = p.locator("dialog button:has-text('Frase nova')"); if (!(await b.count())) { await p.keyboard.press("Escape"); return false; } await b.click(); await p.waitForTimeout(1500); }],
+  ["relatórios", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".kpis"); await p.waitForTimeout(500); }],
+  ["baralhos", area("baralhos")],
+  ["ler", aba("Ler")],
+  ["praticar", aba("Praticar")],
+  ["trilha", aba("Trilha")],
+  ["ajustes", area("dados")],
+  ["ajuda", area("ajuda")],
+];
+
+const b = await chromium.launch({ executablePath: exe });
+let ruins = 0, vistas = 0;
+const erros = new Set();
+async function largura([w, h]) {
+  const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: w < 720, isMobile: w < 720, colorScheme: "dark" });
+  p.setDefaultTimeout(15000);
+  let onde = "";
+  p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
+  await p.goto(`${URL0}/#sem-guia`);
+  await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
+  for (const [nome, ir] of TELAS) {
+    onde = `${w} ${nome}`;
+    try {
+      if ((await ir(p)) === false) continue;
+      await p.waitForTimeout(450);
+      for (const tema of ["dark", "light"]) {
+        await p.emulateMedia({ colorScheme: tema });
+        await p.waitForTimeout(nome === "frente" || nome === "verso" ? 450 : 120);
+        vistas++;
+        if (SO && !nome.includes(SO)) continue;
+        const r = await p.evaluate(examina, w < 720);
+        if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }
+      }
+    } catch (e) { ruins++; console.log(w, nome, "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160)); }
+  }
+  await p.close();
+}
+// duas larguras por vez: com quatro, a máquina de 5,9 GB troca memória com o disco
+await Promise.all([largura([390, 844]), largura([1280, 800])]);
+await Promise.all([largura([320, 568]), largura([800, 1000])]);
+console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
+await b.close();
+process.exit(ruins || erros.size ? 1 : 0);
