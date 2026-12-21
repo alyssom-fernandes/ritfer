@@ -61,3 +61,8 @@ Recomendado: **sem agentes**, na sessão principal, uma etapa por vez. As telas 
 
 São estimativas. As dos agentes partem da rodada 2 de correções do Ritfer (20/12: 2,15 M, +37 pontos de 5 h, +4 semanais, cerca de 1 h 30). Os tempos não incluem as suas conferências.
 Uso em 21/12, antes de começar: 20% do limite de 5 h e 17% do semanal.
+
+## Medido
+- **Etapa 1 (21/12/2026), na sessão principal, sem agentes:** cerca de 30 min depois da aprovação; +7 pontos do limite de 5 h e +1 do semanal, com a escrita do plano incluída. A estimativa era de 1 a 2 h.
+- Regressão: 18 de 18 itens da interface e 7 de 7 de gravação no PWA local. Núcleo: 13 testes. Hoje, ritmo, frente, verso, menu do cartão e frase nova sem problema de alvo, contraste ou vazamento em 4 larguras e 2 temas.
+- Ficaram para as próximas etapas: alvos menores que 44 px em Relatórios, Baralhos, Ler, Praticar e Trilha; ícones do app Windows; seletores de `capturas.mjs` e das outras ferramentas de captura.
