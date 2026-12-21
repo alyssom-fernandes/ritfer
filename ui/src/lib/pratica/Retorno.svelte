@@ -54,37 +54,24 @@
 </section>
 
 <style>
-  .retorno {
-    --cor: var(--info);
-    --cor-texto: var(--info-texto);
-    --fundo: var(--info-fundo);
-    display: grid;
-    gap: var(--e2);
-    padding: var(--e3) var(--e4) var(--e4);
-    border-radius: var(--r-controle);
-    background: var(--fundo);
-    box-shadow: inset 0 3px 0 var(--cor), 0 0 0 1px color-mix(in srgb, var(--cor) 35%, transparent);
-    color: var(--tinta);
-  }
-  .certo { --cor: var(--certo); --cor-texto: var(--certo-texto); --fundo: var(--certo-fundo); }
-  .erro { --cor: var(--erro); --cor-texto: var(--erro-texto); --fundo: var(--erro-fundo); }
-  .quase { --cor: var(--quase); --cor-texto: var(--quase-texto); --fundo: var(--quase-fundo); }
-  .cabeca { display: flex; align-items: center; gap: var(--e2); }
+  /* sem caixa e sem vermelho: errar aqui é parte do treino. O estado vem do ícone e das palavras */
+  .retorno { --cor-texto: var(--info-texto); display: grid; gap: 14px; color: var(--tinta); }
+  .certo { --cor-texto: var(--certo-texto); }
+  .erro, .quase { --cor-texto: var(--quase-texto); }
+  .cabeca { display: flex; align-items: center; gap: 10px; }
   .icone { color: var(--cor-texto); display: grid; }
-  .titulo { margin: 0; font-weight: 720; font-size: var(--t1); color: var(--cor-texto); }
-  .corpo { display: grid; gap: var(--e2); }
+  .titulo { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 740; font-stretch: 108%; letter-spacing: -0.012em; text-wrap: balance; }
+  .corpo { display: grid; gap: 10px; }
   .corpo :global(p) { margin: 0; }
-  .rodape { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; margin-top: var(--e1); }
+  .rodape { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
   .extra { display: contents; }
   .acoes { order: -1; }
-  /* no celular, o botão principal fica preso embaixo, no polegar, enquanto o retorno está na tela
-     (preso ao bloco do retorno, não à página); os secundários ficam no fluxo, acima dele */
+  /* no celular, a próxima ação fica presa embaixo, no polegar; as secundárias ficam no fluxo */
   @media (max-width: 44.9375em) {
     .rodape { display: contents; }
-    .extra { display: flex; flex-wrap: wrap; gap: var(--e2); }
-    .acoes { order: 0; position: sticky; bottom: env(safe-area-inset-bottom); z-index: 2; margin: 0 calc(-1 * var(--e4)) calc(-1 * var(--e4));
-      padding: var(--e3) var(--e4); background: var(--fundo); border-radius: 0 0 var(--r-controle) var(--r-controle);
-      box-shadow: 0 -10px 18px -14px rgb(0 0 0 / 0.35); }
-    .acoes .principal { width: 100%; min-height: 48px; justify-content: center; }
+    .extra { display: flex; flex-wrap: wrap; gap: 8px; }
+    .retorno .acoes { order: 0; position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
+    .acoes .principal { width: 100%; }
+    .acoes kbd { display: none; }
   }
 </style>

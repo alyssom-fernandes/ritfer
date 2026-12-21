@@ -8,7 +8,6 @@
 -->
 <script lang="ts">
   import { onMount, setContext, untrack } from "svelte";
-  import Dica from "../Dica.svelte";
   import Ditado from "./Ditado.svelte";
   import Reconstruir from "./Reconstruir.svelte";
   import Destaques from "./Destaques.svelte";
@@ -97,19 +96,12 @@
   const escondidos = $derived(GRUPOS.flatMap((g) => g.itens).filter((c) => !passa(c)).length);
   const recomendado = $derived(recomendar(resumo, filtros, semIa));
   const grupos = $derived(GRUPOS.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length));
-  // no celular, cada grupo é uma linha que abre (como a lista de Ajustes do iOS): os 27 cartões
-  // com descrição davam 5,6 telas; a descrição fica para o computador
-  const movel = matchMedia("(max-width: 44.9375em)").matches;
-  let abertos = $state<Set<string>>(new Set());
-  function alternarGrupo(t: string) {
-    const n = new Set(abertos);
-    if (n.has(t)) n.delete(t); else n.add(t);
-    abertos = n;
-  }
+  // no computador os grupos já vêm abertos; no celular, só o primeiro
+  const largo = matchMedia("(min-width: 68.75em)").matches;
 </script>
 
 {#if aberto}
-  <div class="pagina">
+  <div>
     {#if aberto.ex === "ditado"}<Ditado onvoltar={voltar} />
     {:else if aberto.ex === "reconstruir"}<Reconstruir onvoltar={voltar} />
     {:else if aberto.ex === "destaques"}<Destaques onvoltar={voltar} />
@@ -141,106 +133,46 @@
     {#if vindoDaTrilha}<p class="trilha-nota">Aberto pela trilha: na aba Trilha, o passo é recalculado pelo que você acertou aqui.</p>{/if}
   </div>
 {:else}
-  <div class="pagina praticar">
-    <!-- o título visível é o da área (Inglês), na linha das abas -->
+  <div class="v-pagina praticar">
+    <!-- o título visível é o da área (Inglês), em cima das abas -->
     <h2 class="so-leitor">Praticar</h2>
 
-    {#if pendentes || guardadas || destaquesHoje}
-      <div class="hoje" role="group" aria-label="Para hoje">
-        {#if pendentes}<button class="botao principal" onclick={() => abrir("erros")}>Reparar {pendentes} {pendentes === 1 ? "erro" : "erros"}</button>{/if}
-        {#if destaquesHoje}<button class="botao" onclick={() => abrir("destaques")}>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</button>{/if}
-        {#if guardadas}<button class="botao" onclick={() => abrir("candidatos")}>{guardadas} {guardadas === 1 ? "palavra guardada" : "palavras guardadas"}</button>{/if}
-      </div>
-    {/if}
-
-    <div class="filtros" role="group" aria-label="Filtros">
-      {#each FILTROS as f (f.id)}
-        <button class="filtro" aria-pressed={filtros.has(f.id)} title={f.dica} onclick={() => alternar(f.id)}>{f.rotulo}</button>
-      {/each}
-      {#if escondidos}<span class="escondidos">{escondidos} escondidos pelos filtros</span>{/if}
-    </div>
-
     {#if recomendado}
-      <section class="recomendado" aria-labelledby="t-recomendado">
-        <h2 id="t-recomendado">Recomendado agora</h2>
-        <button class="ex destaque" onclick={() => abrir(recomendado.c.ex, recomendado.c.arg)}>
-          <span class="titulo">{recomendado.c.titulo}</span>
-          <span class="texto">{recomendado.c.texto}</span>
-          <span class="motivo">{recomendado.motivo}</span>
-          <span class="meta">cerca de {recomendado.c.min} min</span>
-        </button>
-      </section>
+      <button class="v-destaque" onclick={() => abrir(recomendado.c.ex, recomendado.c.arg)}>
+        <strong>{recomendado.c.titulo}</strong><span>{recomendado.c.texto} {recomendado.motivo} {recomendado.c.min} min</span></button>
     {/if}
 
-    {#each grupos as g, n (g.titulo)}
-      {@const aberto = !movel || abertos.has(g.titulo)}
-      <section class="grupo" class:linha={movel} aria-labelledby="grupo-{n}">
-        {#if movel}
-          <h2 id="grupo-{n}" class="cabeca-grupo">
-            <button class="abre" aria-expanded={aberto} aria-controls="itens-{n}" onclick={() => alternarGrupo(g.titulo)}>
-              <span class="nome">{g.titulo}</span><span class="qtd">{g.itens.length}</span><span class="seta" aria-hidden="true">›</span>
-            </button>
-          </h2>
-        {:else}
-          <h2 id="grupo-{n}" class="com-dica">{g.titulo} <Dica rotulo="Sobre {g.titulo}" texto={g.dica} /></h2>
-        {/if}
-        {#if aberto}
-        {#if movel}<p class="dica-grupo">{g.dica}</p>{/if}
-        <ul class="grade" id="itens-{n}">
-          {#each g.itens as c (c.ex)}
-            <li>
-              <button class="ex" onclick={() => abrir(c.ex, c.arg)}>
-                <span class="titulo">{c.titulo}</span>
-                <span class="texto">{c.texto}</span>
-                {#if c.ia && semIa}<span class="meta">Precisa da chave da IA (Ajustes, seção IA)</span>
-                {:else}<span class="meta">cerca de {c.min} min{#if numeros(c.tipos)} · {numeros(c.tipos)}{/if}</span>{/if}
-              </button>
-            </li>
-          {/each}
-        </ul>
-        {/if}
-      </section>
-    {/each}
+    {#if pendentes || guardadas || destaquesHoje}
+      <h2>Para hoje</h2>
+      <ul class="v-linhas">
+        {#if pendentes}<li><button onclick={() => abrir("erros")}><span>Refazer o que você errou</span><small>{pendentes} {pendentes === 1 ? "item" : "itens"}</small></button></li>{/if}
+        {#if destaquesHoje}<li><button onclick={() => abrir("destaques")}><span>Frases que você destacou</span><small>{destaquesHoje}</small></button></li>{/if}
+        {#if guardadas}<li><button onclick={() => abrir("candidatos")}><span>Palavras guardadas</span><small>{guardadas}</small></button></li>{/if}
+      </ul>
+    {/if}
+
+    <div class="v-fichas" role="group" aria-label="Mostrar só">
+      {#each FILTROS as f (f.id)}<button aria-pressed={filtros.has(f.id)} title={f.dica} onclick={() => alternar(f.id)}>{f.rotulo}</button>{/each}
+    </div>
+    {#if escondidos}<p class="v-apoio escondidos">{escondidos} {escondidos === 1 ? "exercício escondido" : "exercícios escondidos"} pelos filtros.</p>{/if}
+
+    <div class="v-secoes">
+      {#each grupos as g, n (g.titulo)}
+        <details open={largo || n === 0}>
+          <summary class="abre"><span>{g.titulo}<em>{g.dica}</em></span></summary>
+          <ul class="v-linhas">
+            {#each g.itens as c (c.ex)}
+              <li><button class="ex" onclick={() => abrir(c.ex, c.arg)}><span>{c.titulo}<em>{c.ia && semIa ? "Precisa da chave da IA, em Ajustes" : c.texto}{#if numeros(c.tipos)}{" "}{numeros(c.tipos)}.{/if}</em></span><small>{c.min} min</small></button></li>
+            {/each}
+          </ul>
+        </details>
+      {/each}
+    </div>
   </div>
 {/if}
 
 <style>
-  .hoje { display: flex; flex-wrap: wrap; gap: var(--e2); margin-bottom: var(--e5); }
-  .grupo { margin-bottom: var(--e6); }
-  .grupo h2 { font-size: var(--t2); margin: 0 0 var(--e3); }
-  .grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--e3); }
-  .ex { width: 100%; height: 100%; text-align: left; font: inherit; color: var(--tinta); background: var(--superficie); border: 0; border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: var(--e4) var(--e4) var(--e4); cursor: pointer; display: grid; gap: 4px; align-content: start; }
-  .ex:hover { background: var(--superficie-2); }
-  .titulo { font-weight: 680; font-size: var(--t1); }
-  .texto { color: var(--grafite); font-size: var(--t-1); line-height: 1.4; }
-  .meta { color: var(--grafite); font-size: var(--t-1); font-weight: 600; margin-top: 4px; }
-  .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); margin-bottom: var(--e5); }
-  .filtro { font: inherit; font-size: var(--t-1); font-weight: 600; border: 1px solid var(--linha-forte); background: none; color: var(--grafite); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
-  .filtro:hover { color: var(--tinta); }
-  .filtro[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
-  .escondidos { color: var(--grafite); font-size: var(--t-1); }
-  .recomendado { margin-bottom: var(--e6); max-width: 560px; }
-  .recomendado h2 { font-size: var(--t2); margin: 0 0 var(--e3); }
-  .destaque { box-shadow: var(--sombra-palco), inset 0 0 0 2px var(--marca); }
-  .motivo { color: var(--ritmo); font-size: var(--t-1); font-weight: 600; margin-top: 4px; }
-  /* celular: grupos em linhas que abrem; cartões sem descrição, mais baixos */
-  .grupo.linha { margin-bottom: var(--e2); }
-  .cabeca-grupo { margin: 0 !important; }
-  .abre { width: 100%; min-height: 52px; display: flex; align-items: center; gap: var(--e2); font: inherit; font-size: var(--t1); font-weight: 680; color: var(--tinta); text-align: left;
-    background: var(--superficie); border: 0; border-radius: var(--r-palco); box-shadow: var(--sombra-palco); padding: 0 var(--e4); cursor: pointer; }
-  .abre .nome { flex: 1; }
-  .abre .qtd { color: var(--grafite); font-size: var(--t-1); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .abre .seta { color: var(--grafite); font-size: var(--t2); line-height: 1; transition: transform var(--d-rapida); }
-  .abre[aria-expanded="true"] .seta { transform: rotate(90deg); }
-  .dica-grupo { color: var(--grafite); font-size: var(--t-1); margin: var(--e2) var(--e1); }
-  .linha .grade { gap: var(--e2); }
-  .linha .ex { padding: var(--e3) var(--e4); min-height: 52px; }
-  .linha .ex .texto { display: none; }
-  .linha .ex .meta { margin-top: 0; }
-  @media (max-width: 44.9375em) {
-    .hoje, .filtros { margin-bottom: var(--e3); }
-    .recomendado { margin-bottom: var(--e4); }
-    .recomendado h2 { font-size: var(--t1); margin-bottom: var(--e2); }
-  }
-  .trilha-nota { color: var(--grafite); font-size: var(--t-1); margin-top: var(--e5); }
+  .escondidos { margin: -12px 0 14px; }
+  .trilha-nota { max-width: 560px; margin: 0 auto; padding: 0 22px 24px; font-size: 14px; color: var(--grafite); }
+  @media (min-width: 68.75em) { .trilha-nota { max-width: 760px; } }
 </style>

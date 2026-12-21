@@ -116,3 +116,54 @@
   .v-linhas > li > button { padding-inline: 4px; }
   .v-aviso { left: calc(50% + 122px); bottom: 34px; }
 }
+
+/* seções que abrem: um assunto por linha, dizendo o essencial fechado */
+.v-secoes > details { border-bottom: 1px solid var(--linha); }
+.v-secoes > details > summary { min-height: 68px; padding: 10px 0; display: flex; align-items: center; gap: 14px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 620; }
+.v-secoes > details > summary::-webkit-details-marker { display: none; }
+.v-secoes > details > summary > span { flex: 1; min-width: 0; }
+.v-secoes > details > summary em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+.v-secoes > details > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--grafite); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 160ms; }
+.v-secoes > details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.v-secoes .v-linhas { margin: 0 0 14px; padding-left: 16px; }
+.v-secoes .v-linhas > li:last-child > button { border-bottom: 0; }
+
+/* o cartão de destaque: a sugestão do momento */
+.v-destaque { position: relative; display: block; width: 100%; margin: 0 0 28px; padding: 20px 46px 20px 22px; overflow: hidden; border: 1px solid var(--linha); border-radius: 20px; background: var(--superficie); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.v-destaque::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 24px) 0, 100% 0, 100% 100%, calc(100% - 12px) 100%); pointer-events: none; }
+.v-destaque strong { display: block; font-size: 25px; line-height: 1.12; font-weight: 760; font-stretch: 110%; letter-spacing: -0.02em; text-wrap: balance; }
+.v-destaque span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--grafite); }
+
+/* filtros: texto que se sublinha (nível) e fichas que ligam (sem som, sem microfone) */
+.v-niveis { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px -10px; }
+.v-niveis button { min-width: 44px; min-height: 44px; padding: 0 11px; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
+.v-niveis [aria-checked="true"] { color: var(--tinta); font-weight: 760; text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.v-fichas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.v-fichas button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
+.v-fichas [aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
+
+/* ---------------------------------------------------------------- dentro de um exercício
+   A moldura é lib/pratica/Exercicio.svelte. Estas regras dão o mesmo desenho aos 25 exercícios:
+   sem caixas em volta, um botão cheio por tela, campos grandes. O ".app" na frente vence a classe
+   local de cada componente. */
+.app .v-ex .bloco { padding: 0; border-radius: 0; background: none; box-shadow: none; gap: 14px; }
+.app .v-ex .bloco > h2, .app .v-ex .bloco h3 { font-size: 19px; font-weight: 700; font-stretch: 104%; }
+.app .v-ex .bloco > p { font-size: 15.5px; }
+.app .v-ex .painel .bloco { padding-top: 20px; border-top: 1px solid var(--linha); }
+.app .v-ex .botao { min-height: 50px; padding: 10px 18px; font-size: 16px; }
+.app .v-ex .botao.pequeno { min-height: 44px; padding: 6px 14px; font-size: 15px; }
+.app .v-ex .botao.principal { min-height: 58px; border-radius: 15px; font-size: 17.5px; font-weight: 730; }
+.app .v-ex input.campo, .app .v-ex textarea.campo, .app .v-ex input[type="text"], .app .v-ex textarea, .app .v-ex input[type="search"] { min-height: 54px; padding: 13px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font-size: 18px; }
+.app .v-ex select { min-height: 50px; padding: 10px 14px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font-size: 16px; }
+.app .v-ex :is(input, textarea)::placeholder { color: var(--grafite); }
+.app .v-ex .credito, .app .v-ex .nota { font-size: 14px; color: var(--grafite); }
+.app .v-ex .fim h2 { font-size: clamp(28px, 8.4vw, 36px); line-height: 1.06; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
+.app .v-ex .fim p { font-size: 16.5px; }
+/* escolhas (alternativas, situações, níveis) em linhas ou caixas de contorno, sem sombra */
+.app .v-ex :is(.opcao-nivel, .opcao, .escolha > button, .ops > button, .opcoes > button, .lista > li > button) { min-height: 56px; padding: 13px 16px; border: 1.5px solid var(--campo); border-radius: 13px; background: none; box-shadow: none; color: var(--tinta); font-size: 16px; }
+.app .v-ex :is(.opcao-nivel, .opcao, .escolha > button, .ops > button, .opcoes > button, .lista > li > button):hover:not(:disabled) { background: var(--ritmo-suave); }
+.app .v-ex :is(.escolha, .opcoes, .ops) { gap: 10px; }
+@media (max-width: 44.9375em) {
+  .app .v-ex .acoes { display: grid; gap: 8px; }
+  .app .v-ex .bloco > .botao, .app .v-ex .acoes > .botao { width: 100%; }
+}

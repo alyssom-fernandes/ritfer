@@ -92,15 +92,21 @@
 </div>
 
 <style>
-  /* o título da área e as abas numa linha só; o conteúdo começa logo abaixo */
-  .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3) var(--e5); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)) 0; }
-  .faixa h1 { margin: 0; font-size: var(--t5); letter-spacing: -0.012em; line-height: 1; }
-  .ingles :global(#painel-ingles > .pagina) { padding-top: var(--e4); }
+  /* o título da área e as abas; o conteúdo começa logo abaixo */
+  .faixa { max-width: 480px; margin: 0 auto; padding: 14px 22px 0; }
+  .faixa h1 { margin: 6px 0 8px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
+  .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
+  /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */
+  :global(.app.imersivo) .faixa { display: none; }
   .abas { display: flex; gap: 14px; border-bottom: 1px solid var(--linha); }
   .abas button { min-width: 44px; min-height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
   .abas button:hover { color: var(--tinta); }
   .abas button[aria-selected="true"] { color: var(--tinta); border-color: var(--marca); font-weight: 720; }
   .sem-aba { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)); color: var(--grafite); }
   .sem-aba p { margin: 0; }
-  @media (max-width: 44.9375em) { .faixa { padding: var(--e4) var(--e4) 0; } .faixa h1 { font-size: var(--t3); } }
+  @media (min-width: 68.75em) {
+    .faixa { max-width: none; margin: 0; padding: 46px clamp(40px, 5vw, 80px) 0; }
+    .faixa > * { max-width: 760px; }
+    .faixa h1 { font-size: 38px; }
+  }
 </style>

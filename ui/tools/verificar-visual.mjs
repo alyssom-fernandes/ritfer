@@ -2,7 +2,8 @@
 // Em cada tela: alvo de toque menor que 44 px (só nas larguras de celular), rolagem lateral da
 // página, texto que vaza do botão ou do título, elemento fora da tela, contraste abaixo de AA
 // (também dentro do cartão, que é um quadro separado) e erro de script.
-// Uso: node tools/verificar-visual.mjs [URL] [parte do nome da tela]
+// Uso: node tools/verificar-visual.mjs [URL] [parte do nome da tela | exercicios]
+//   "exercicios" abre cada exercício do Praticar; RITFER_FOTOS=PASTA guarda uma captura de cada um.
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
@@ -106,6 +107,10 @@ const TELAS = [
   ["busca sem resultado", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.fill(".v-busca", "xyzabc"); await p.waitForSelector(".vazio"); }],
   ["consultar", async (p) => { await p.click(".volta"); await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
   ["ler", async (p) => { await p.click(".v-voltar"); await aba("Ler")(p); }],
+  ["leitor", async (p) => { await p.locator(".texto").first().click(); await p.waitForSelector(".corpo .palavra"); await p.waitForTimeout(600); }],
+  ["palavra tocada", async (p) => { await p.locator(".corpo .palavra").nth(4).click(); await p.waitForSelector(".palavra-painel"); await p.click(".mais-palavra"); }],
+  ["ajustar a letra", async (p) => { await p.click(".palavra-painel .fechar"); await p.click(".aa"); }],
+  ["colar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".mesa-leitura .cab button"); await p.waitForTimeout(200); }],
   ["praticar", aba("Praticar")],
   ["trilha", aba("Trilha")],
   ["ajustes", area("dados")],
@@ -139,6 +144,52 @@ async function largura([w, h]) {
     } catch (e) { ruins++; console.log(w, nome, "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160)); }
   }
   await p.close();
+}
+// cada exercício do Praticar, no estado em que abre e depois do primeiro botão dele
+async function exercicios([w, h]) {
+  const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: w < 720, isMobile: w < 720, colorScheme: "dark" });
+  p.setDefaultTimeout(12000);
+  let onde = "";
+  p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
+  await p.goto(`${URL0}/#sem-guia`);
+  await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
+  await aba("Praticar")(p);
+  await p.waitForSelector(".praticar .ex", { state: "attached" });
+  const abrirGrupos = () => p.evaluate(() => document.querySelectorAll(".praticar details").forEach((d) => (d.open = true)));
+  await abrirGrupos();
+  const nomes = await p.locator(".praticar .ex > span").evaluateAll((l) => l.map((e) => e.firstChild.textContent.trim()));
+  const ver = async (nome) => {
+    for (const tema of ["dark", "light"]) {
+      await p.emulateMedia({ colorScheme: tema });
+      await p.waitForTimeout(200);
+      vistas++;
+      const r = await p.evaluate(examina, w < 720);
+      if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }
+    }
+    await p.emulateMedia({ colorScheme: "dark" });
+    if (process.env.RITFER_FOTOS) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `${w}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) });
+  };
+  for (let i = 0; i < nomes.length; i++) {
+    onde = `${w} ${nomes[i]}`;
+    try {
+      await abrirGrupos();
+      await p.locator(".praticar .ex").nth(i).click();
+      await p.waitForSelector(".v-ex");
+      await p.waitForTimeout(700);
+      await ver(nomes[i]);
+      const dentro = p.locator(".v-ex .corpo-ex").locator("button:visible:enabled").first();
+      if (await dentro.count()) { await dentro.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(700); if (await p.locator(".v-ex").count()) await ver(`${nomes[i]}, passo 2`); }
+    } catch (e) { ruins++; console.log(w, nomes[i], "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160)); }
+    // volta para a lista (um exercício pode ter mais de um nível de "voltar")
+    for (let k = 0; k < 4 && !(await p.locator(".praticar").count()); k++) { if (await p.locator("dialog[open]").count()) await p.keyboard.press("Escape"); await p.locator(".v-ex .volta").first().click().catch(() => {}); await p.waitForTimeout(250); }
+  }
+  await p.close();
+}
+if (SO === "exercicios") {
+  await Promise.all([exercicios([390, 844]), exercicios([1280, 800])]);
+  console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
+  await b.close();
+  process.exit(ruins || erros.size ? 1 : 0);
 }
 // duas larguras por vez: com quatro, a máquina de 5,9 GB troca memória com o disco
 await Promise.all([largura([390, 844]), largura([1280, 800])]);

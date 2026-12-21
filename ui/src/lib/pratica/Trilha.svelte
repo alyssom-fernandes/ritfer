@@ -9,6 +9,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Dica from "../Dica.svelte";
+  import Icone from "../Icone.svelte";
   import { trilha, contrastes, dialogos, roleplays, perguntas, pares, type Capacidade, type PassoTrilha } from "./conteudo";
   import { registrarMarco } from "../marcos";
   import { estadosDosPassos, eventosEmOrdem, feito, PONTOS, type EstadoPasso } from "./dominio";
@@ -60,39 +61,42 @@
   }
   const ROT_ESTADO: Record<EstadoPasso, string> = { "nao-iniciado": "Não começado", tentou: "Tentou", familiar: "Familiar", proficiente: "Proficiente", dominado: "Dominado" };
   const dominadas = $derived(caps.filter((c) => estados.get(c.id)?.every(feito)).length);
-  /** a capacidade em pontos (50 familiar, 80 proficiente, 100 dominado), de 0 a 100 */
-  const pontos = (es: EstadoPasso[]) => (es.length ? Math.round(es.reduce((s, e) => s + PONTOS[e], 0) / es.length) : 0);
+  /** o próximo passo: o primeiro que ainda não está firme, na ordem da trilha */
+  const proximo = $derived.by(() => {
+    for (const c of caps) {
+      const es = estados.get(c.id) ?? [];
+      const k = es.findIndex((e) => !feito(e));
+      if (k >= 0) return { c, p: c.passos[k] };
+    }
+    return null;
+  });
+  const cheio = (e: EstadoPasso | undefined) => (e === "tentou" ? 25 : PONTOS[e ?? "nao-iniciado"]);
 </script>
 
-<div class="pagina trilha">
-  <header class="pagina-cabeca">
-    <div>
-      <h2 class="so-leitor">Trilha</h2>
-      <p class="sub com-dica">{caps.length ? `${dominadas} de ${caps.length} capacidades dominadas` : ""} <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. Cada passo tem um nível, calculado das últimas tentativas: Tentou, Familiar (60 a 79% de acerto), Proficiente (80% ou mais: o passo conta como feito) e Dominado (proficiente de novo pelo menos 2 dias depois). O nível também desce se você errar. A porcentagem da capacidade soma 50, 80 e 100 pontos por passo; clicar em concluir não conta. Dá para começar por qualquer capacidade." /></p>
-    </div>
-  </header>
-  {#if erro}<p role="alert">{erro}</p>{/if}
+<div class="v-pagina trilha">
+  <h2 class="so-leitor">Trilha</h2>
+  {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
+  {#if proximo && estados.size}
+    <button class="v-destaque" onclick={() => abrirPasso(proximo.p)}><strong>{rotulo(proximo.p)}</strong><span>{TIPO[proximo.p.tipo]}. Próximo passo de “{proximo.c.titulo}”.</span></button>
+  {/if}
+  <h2 class="com-dica">O que você já consegue <Dica rotulo="Como funciona a trilha" texto="Cada capacidade junta alguns exercícios. A peça de cada passo enche com as suas últimas tentativas: um pouco quando você tentou, metade de 60% a 79% de acerto, quase toda com 80% ou mais (o passo conta como firme) e inteira quando você repete isso pelo menos 2 dias depois. Ela também esvazia se você errar. Dá para começar por qualquer uma." /></h2>
+  {#if caps.length}<p class="v-apoio">{dominadas} de {caps.length} capacidades firmes</p>{/if}
   <ol class="caps">
-    {#each caps as c, n (c.id)}
+    {#each caps as c (c.id)}
       {@const es = estados.get(c.id) ?? []}
-      {@const feitos = es.filter(feito).length}
-      <li class="cap" class:dominada={feitos === c.passos.length && c.passos.length > 0}>
+      <li class="cap">
         <button class="cabeca" onclick={() => (aberta = aberta === c.id ? null : c.id)} aria-expanded={aberta === c.id}>
-          <span class="num" aria-hidden="true">{feitos === c.passos.length && c.passos.length ? "✓" : n + 1}</span>
-          <span class="titulo">{c.titulo}</span>
-          <span class="meta">{c.nivel} · {feitos} de {c.passos.length} passos · {pontos(es)}%</span>
-          <span class="barra" aria-hidden="true"><span style="width:{pontos(es)}%"></span></span>
+          <span class="dentro"><b>{c.titulo}</b><em>{c.nivel}, {es.filter(feito).length} de {c.passos.length} passos firmes</em></span>
+          <span class="pecas" aria-hidden="true">{#each c.passos as _, k (k)}<i style:--p="{cheio(es[k])}%" class:toda={es[k] === "dominado"}></i>{/each}</span>
         </button>
         {#if aberta === c.id}
           <ul class="passos">
             {#each c.passos as p, k (k)}
-              <li>
-                <button class="passo" onclick={() => abrirPasso(p)}>
-                  <span class="tipo">{TIPO[p.tipo]}</span>
-                  <span class="nome" lang={p.tipo === "fala" ? "en" : undefined}>{rotulo(p)}</span>
-                  <span class="estado {es[k]}">{ROT_ESTADO[es[k] ?? "nao-iniciado"]}</span>
-                </button>
-              </li>
+              <li><button class="passo" onclick={() => abrirPasso(p)}>
+                <span class="pecas" aria-hidden="true"><i style:--p="{cheio(es[k])}%" class:toda={es[k] === "dominado"}></i></span>
+                <span class="dentro"><b lang={p.tipo === "fala" ? "en" : undefined}>{rotulo(p)}</b><em>{TIPO[p.tipo]}, {ROT_ESTADO[es[k] ?? "nao-iniciado"].toLowerCase()}</em></span>
+                <Icone nome="seta" tamanho={18} />
+              </button></li>
             {/each}
           </ul>
         {/if}
@@ -102,28 +106,21 @@
 </div>
 
 <style>
-  .caps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); max-width: 900px; }
-  .cap { background: var(--superficie); border-radius: var(--r-palco); box-shadow: var(--sombra-palco); overflow: hidden; }
-  .cabeca { width: 100%; font: inherit; color: var(--tinta); background: none; border: 0; cursor: pointer; text-align: left; display: grid; grid-template-columns: 36px 1fr; gap: 2px var(--e3); padding: var(--e3) var(--e4); align-items: center; }
-  .cabeca:hover { background: var(--superficie-2); }
-  /* título, a linha de progresso embaixo dele (ao lado, ela espremia o título em 3 linhas) e a barra */
-  .num { grid-row: span 3; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--papel); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-  .dominada .num { background: var(--nota-3); color: #fff; box-shadow: none; }
-  .titulo { font-weight: 680; font-size: var(--t1); }
-  .meta { color: var(--grafite); font-size: var(--t-1); }
-  .barra { grid-column: 2; margin-top: 4px; height: 6px; border-radius: 3px; background: var(--ritmo-suave); overflow: hidden; }
-  .barra span { display: block; height: 100%; background: var(--nota-3); }
-  .passos { list-style: none; margin: 0; padding: 0 var(--e4) var(--e3) calc(36px + var(--e3) + var(--e4)); display: grid; gap: 4px; }
-  .passo { width: 100%; font: inherit; color: var(--tinta); background: var(--papel); border: 0; border-radius: var(--r-controle); padding: var(--e2) var(--e3); display: grid; grid-template-columns: 110px 1fr auto; gap: var(--e3); align-items: center; cursor: pointer; text-align: left; }
-  .passo:hover { background: var(--ritmo-suave); }
-  .tipo { color: var(--grafite); font-size: var(--t-1); font-weight: 600; }
-  .estado { font-size: var(--t-1); font-weight: 600; color: var(--grafite); }
-  .estado.dominado { color: var(--nota-3-texto); }
-  .estado.proficiente { color: var(--nota-4-texto); }
-  .estado.familiar, .estado.tentou { color: var(--nota-2-texto); }
-  @media (max-width: 44.9375em) {
-    .passos { padding-left: var(--e3); }
-    .passo { grid-template-columns: 1fr auto; }
-    .tipo { grid-column: 1 / 3; }
-  }
+  .caps, .passos { list-style: none; margin: 0; padding: 0; }
+  .cap { border-bottom: 1px solid var(--linha); }
+  .cabeca, .passo { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 0; border: 0; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .cabeca { min-height: 84px; }
+  .dentro { flex: 1; min-width: 0; }
+  .dentro b { display: block; font-size: 18px; line-height: 1.25; font-weight: 660; text-wrap: balance; }
+  .dentro em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: var(--grafite); }
+  .passos { padding: 0 0 12px 8px; }
+  .passo { min-height: 58px; padding: 8px 0; }
+  .passo b { font-size: 16px; font-weight: 600; }
+  .passo em { margin-top: 1px; }
+  .passo :global(.icone) { color: var(--grafite); }
+  .pecas { flex: none; display: flex; gap: 4px; }
+  .pecas i { width: 13px; height: 18px; border: 1.5px solid var(--grafite); border-radius: 3.5px; background: linear-gradient(var(--grafite), var(--grafite)) 0 100% / 100% var(--p) no-repeat; }
+  .pecas .toda { background: var(--marca); border-color: var(--marca); }
+  @media (hover: hover) { .cabeca:hover, .passo:hover { background: var(--ritmo-suave); } }
+  @media (max-width: 21.9em) { .cabeca .pecas { gap: 3px; } .cabeca .pecas i { width: 10px; height: 14px; } }
 </style>

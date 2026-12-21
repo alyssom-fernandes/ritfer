@@ -9,6 +9,7 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
+  import Icone from "../Icone.svelte";
   import ShadowingFrase from "./ShadowingFrase.svelte";
   import Retorno from "./Retorno.svelte";
   import { tremer } from "../movimento.svelte";
@@ -27,6 +28,8 @@
   let escrito = $state("");
   let resultado = $state<(Resultado & { resposta: string }) | null>(null);
   let acertos = $state(0);
+  /** o resultado de cada frase da rodada, na ordem */
+  let feitas = $state<boolean[]>([]);
   let vistos = new Set<string>();
   let campo = $state<HTMLInputElement>();
   let mostrarRepetir = $state(false);
@@ -52,7 +55,7 @@
     while (lista.length < 10 && (novos.length || velhos.length)) {
       lista.push((lista.length % 4 === 3 && velhos.length ? velhos : novos.length ? novos : velhos).shift()!);
     }
-    fila = lista; i = 0; acertos = 0; resultado = null; escrito = "";
+    fila = lista; i = 0; acertos = 0; feitas = []; resultado = null; escrito = "";
     void tocarAtual();
   }
 
@@ -66,6 +69,7 @@
   async function conferir() {
     if (!atual || resultado) return;
     resultado = await compararVarias(atual.aceitas, escrito);
+    feitas = [...feitas, resultado.certo];
     if (resultado.certo) acertos++;
     else if (resultado.escuta) tremer(campo);
     await registrar({ tipo: modo === "ditado" ? "ditado" : "conectada", item: atual.id, ok: resultado.certo, novo: !vistos.has(atual.id),
@@ -82,6 +86,9 @@
     if (e.key === "Enter") { e.preventDefault(); resultado ? proximo() : conferir(); }
     else if (e.ctrlKey && e.key === " ") { e.preventDefault(); void tocarAtual(); }
   }
+  const tituloDo = (r: Resultado) => r.certo ? "Frase inteira, sem erro"
+    : r.escuta === 0 ? (r.grafia === 1 ? "Você ouviu tudo. Uma palavra se escreve de outro jeito" : "Você ouviu tudo. Faltou só a escrita")
+    : r.escuta === 1 ? "Uma palavra passou despercebida" : `${r.escuta} palavras passaram despercebidas`;
   const NIVEIS = ["As 300 palavras mais comuns", "Até 800 palavras", "Até 2.000 palavras", "Até 5.000 palavras"];
 </script>
 
@@ -89,71 +96,69 @@
   voltar={modo && !modoInicial ? "Ditado" : "Praticar"} progresso={modo && atual ? `${i + 1} de ${fila.length}` : ""}
   dica={modo === "conectada" ? "Frases ditas como se fala rápido (gonna, wanna, would've). Escreva por extenso ou como ouviu: as duas formas valem." : "Ouça e escreva o que ouviu. Maiúsculas, pontuação e contrações não contam. Erro de escuta é palavra trocada, faltando ou sobrando; erro de grafia é quando a palavra soa igual ou só a digitação escorregou."}>
   {#if !modo}
-    <div class="escolha">
-      {#each NIVEIS as rotulo, n (n)}
-        <button class="opcao-nivel" onclick={() => comecar("ditado", n + 1)}><strong>Nível {n + 1}</strong><span>{rotulo}</span></button>
-      {/each}
-      <button class="opcao-nivel" onclick={() => comecar("conectada")}><strong>Fala conectada</strong><span>gonna, wanna, would've</span></button>
+    <div>
+      <h2 class="pergunta">Quantas palavras você já conhece?</h2>
+      <ul class="v-linhas">
+        {#each NIVEIS as rotulo, n (n)}
+          <li><button onclick={() => comecar("ditado", n + 1)}><span>{rotulo}</span><small>Nível {n + 1}</small></button></li>
+        {/each}
+        <li><button onclick={() => comecar("conectada")}><span>Fala conectada<em>gonna, wanna, would've</em></span></button></li>
+      </ul>
     </div>
   {:else if atual}
-    <section class="bloco cartao-ex">
-      <div class="ouvir">
-        <button class="botao principal" onclick={() => tocarAtual()}>Ouvir <kbd>Ctrl+Espaço</kbd></button>
-        <button class="botao" onclick={() => tocarAtual(0.75)}>Ouvir devagar</button>
+    {#if !resultado}
+      <div>
+        <h2 class="pergunta">Ouça e escreva a frase</h2>
+        <p class="explica">{modo === "conectada" ? "Por extenso ou do jeito que soou. " : ""}Maiúsculas e pontuação não contam.</p>
       </div>
-      <label class="so-leitor" for="ditado-campo">O que você ouviu</label>
-      <input id="ditado-campo" bind:this={campo} bind:value={escrito} class="campo" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"
-        placeholder="Escreva o que ouviu e aperte Enter" readonly={!!resultado} />
-      {#if !resultado}
-        <button class="botao" onclick={conferir}>Conferir <kbd>Enter</kbd></button>
-      {:else}
-        <Retorno estado={resultado.certo ? "certo" : resultado.escuta ? "erro" : "quase"} acao={proximo} rotuloAcao="Próxima"
-          anuncio={resultado.certo ? "" : `A frase certa é: ${resultado.resposta}`}
-          titulo={resultado.certo ? "Tudo certo" : [resultado.escuta ? `${resultado.escuta} ${resultado.escuta === 1 ? "erro" : "erros"} de escuta` : "", resultado.grafia ? `${resultado.grafia} de grafia` : ""].filter(Boolean).join(" e ")}>
-          {#if resultado.certo}
-            <p class="resposta" lang="en">{resultado.resposta}</p>
-          {:else}
-            <dl class="linhas">
-              <dt>Você escreveu</dt><dd class="escrito" lang="en">{escrito.trim() || "(nada)"}</dd>
-              <dt>O certo é</dt><dd class="resposta" lang="en">{resultado.resposta}</dd>
-            </dl>
-            <p class="diff" lang="en" aria-label="Correção palavra a palavra">
-              {#each resultado.ops as op, k (k)}
-                {#if op.tipo === "ok"}<span class="ok">{op.esperado}</span>
-                {:else if op.tipo === "troca"}<span class="troca {op.causa}" title="Você escreveu {op.digitado}"><s>{op.digitado}</s> <span class="certo">{op.esperado}</span></span>
-                {:else if op.tipo === "falta"}<span class="falta" title="Faltou">{op.esperado}</span>
-                {:else}<span class="sobra" title="Sobrou"><s>{op.digitado}</s></span>{/if}{" "}
-              {/each}
-            </p>
-            <p class="legenda"><span class="l-escuta">sublinhado ondulado</span>: não ouviu ou ouviu outra palavra · <span class="l-grafia">laranja</span>: soa igual, só a grafia · <s>riscado</s>: o que você escreveu</p>
-          {/if}
-          {#if atual.pt}<p class="pt">{atual.pt}</p>{/if}
-          {#if atual.nota}
-            <!-- a fala conectada: a forma escrita ao lado da falada, com a redução em destaque -->
-            {@const [cheia, reduzida] = atual.nota.split("→").map((x: string) => x.trim())}
-            <dl class="formas-fala">
-              <dt>Escrita</dt><dd lang="en">{(atual.aceitas?.[0] ?? atual.fala)}</dd>
-              <dt>Falada</dt><dd lang="en">{#if reduzida && atual.fala.toLowerCase().includes(reduzida.toLowerCase())}{@const k = atual.fala.toLowerCase().indexOf(reduzida.toLowerCase())}{atual.fala.slice(0, k)}<mark>{atual.fala.slice(k, k + reduzida.length)}</mark>{atual.fala.slice(k + reduzida.length)}{:else}{atual.fala}{/if}</dd>
-            </dl>
-            <p class="pt">Redução: {cheia} → {reduzida}</p>
-          {/if}
-          {#snippet extra()}
-            <button class="botao" onclick={() => tocarAtual()}>Ouvir de novo</button>
-            {#if atual.nota}<button class="botao" onclick={() => tocarAtual(0.7)}>Ouvir devagar</button>{/if}
-            <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}>Repetir em voz alta</button>
-          {/snippet}
-        </Retorno>
-        {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
-        {#if atual.credito}<p class="credito">{atual.credito}</p>{/if}
-      {/if}
-    </section>
+      <div class="ouvir">
+        <button class="v-grande" onclick={() => tocarAtual()}><Icone nome="som" tamanho={24} />Ouvir de novo</button>
+        <button class="v-contorno" onclick={() => tocarAtual(0.75)}>Devagar</button>
+      </div>
+      <label class="v-campo"><span>O que você ouviu</span>
+        <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+      <button class="v-contorno conferir" onclick={conferir}>Conferir <kbd>Enter</kbd></button>
+    {:else}
+      <Retorno estado={resultado.certo ? "certo" : "quase"} acao={proximo} rotuloAcao={i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase"}
+        anuncio={resultado.certo ? "" : `A frase certa é: ${resultado.resposta}`} titulo={tituloDo(resultado)}>
+        <!-- a correção fica embaixo da palavra, como a tradução entre linhas de um livro de idiomas -->
+        <p class="correcao" lang="en">
+          {#each resultado.ops as op, k (k)}
+            {#if op.tipo === "ok"}<span>{op.esperado}</span>
+            {:else if op.tipo === "troca"}<span><b class={op.causa}>{op.esperado}</b><small>{op.digitado}</small></span>
+            {:else if op.tipo === "falta"}<span><b class="escuta">{op.esperado}</b><small lang="pt-BR">faltou</small></span>
+            {:else}<span><b class="sobra">{op.digitado}</b><small lang="pt-BR">sobrou</small></span>{/if}
+          {/each}
+        </p>
+        {#if atual.pt}<p class="pt">{atual.pt}</p>{/if}
+        {#if atual.nota}
+          {@const [cheia, reduzida] = atual.nota.split("→").map((x: string) => x.trim())}
+          <p class="pt">Na fala rápida, <b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>.</p>
+        {/if}
+        {#if !resultado.certo}
+          <ul class="motivos">
+            {#if resultado.escuta}<li><span><b class="escuta">Onda</b>: outra palavra, ou uma que faltou. Vale ouvir de novo devagar.</span></li>{/if}
+            {#if resultado.grafia}<li><span><b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.</span></li>{/if}
+          </ul>
+        {/if}
+        {#snippet extra()}
+          <button class="botao" onclick={() => tocarAtual()}><Icone nome="som" tamanho={20} />Ouvir</button>
+          <button class="botao" onclick={() => tocarAtual(0.7)}>Devagar</button>
+          <button class="botao" onclick={() => (mostrarRepetir = !mostrarRepetir)} aria-expanded={mostrarRepetir}><Icone nome="microfone" tamanho={20} />Repetir em voz alta</button>
+        {/snippet}
+      </Retorno>
+      {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
+      {#if atual.credito}<p class="credito">{atual.credito}</p>{/if}
+    {/if}
   {:else}
-    <section class="bloco fim">
-      <h2>{acertos} de {fila.length} sem nenhum erro</h2>
-      <p>Repetir o nível com frases novas mostra se a escuta melhorou de verdade, e não só a memória das frases.</p>
-      <div class="acoes">
-        <button class="botao principal" onclick={() => comecar(modo!, nivel)}>Outra rodada</button>
-        {#if modo === "ditado" && nivel < 4}<button class="botao" onclick={() => comecar("ditado", nivel + 1)}>Nível {nivel + 1}</button>{/if}
+    <section class="fim">
+      <div class="retas" aria-hidden="true">{#each feitas as f, k (k)}<i class:feita={f}></i>{/each}</div>
+      <h2>{acertos} de {fila.length} frases inteiras</h2>
+      <p>{acertos === fila.length ? "Todas de primeira. O próximo nível já deve ser um bom desafio." : "Repetir com frases novas mostra se a escuta melhorou de verdade, e não só a memória."}</p>
+      <div class="acoes-fim">
+        <button class="v-grande" onclick={() => comecar(modo!, nivel)}>Mais {fila.length} frases</button>
+        {#if modo === "ditado" && nivel < 4}<button class="v-quieto" onclick={() => comecar("ditado", nivel + 1)}>Tentar o nível {nivel + 1}</button>{/if}
+        <button class="v-quieto" onclick={onvoltar}>Voltar</button>
       </div>
     </section>
   {/if}
@@ -162,33 +167,29 @@
 <svelte:window onkeydown={tecla} />
 
 <style>
-  .escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--e2); }
-  .opcao-nivel { font: inherit; text-align: left; border: 0; border-radius: var(--r-controle); background: var(--superficie); box-shadow: var(--sombra-palco); padding: var(--e3) var(--e4); color: var(--tinta); cursor: pointer; display: grid; gap: 2px; }
-  .opcao-nivel span { color: var(--grafite); font-size: var(--t-1); }
-  .opcao-nivel:hover { background: var(--superficie-2); }
-  .cartao-ex { gap: var(--e3); }
-  .ouvir, .acoes { display: flex; gap: var(--e2); flex-wrap: wrap; }
-  .campo { font: inherit; font-size: var(--t1); padding: 12px 14px; border-radius: var(--r-controle); border: 1px solid var(--linha-forte); background: var(--papel); color: var(--tinta); }
-  .diff { font-size: var(--t1); line-height: 1.7; margin: 0; max-width: none; }
-  .ok { color: var(--nota-3-texto); }
-  .troca.escuta .certo, .falta { color: var(--nota-1-texto); font-weight: 700; text-decoration: underline wavy; }
-  .troca.grafia .certo { color: var(--nota-2-texto); font-weight: 700; }
-  .troca s, .sobra s { color: var(--grafite); font-weight: 400; }
-  .linhas { display: grid; grid-template-columns: max-content 1fr; gap: var(--e1) var(--e3); margin: 0; align-items: baseline; }
-  .linhas dt { color: var(--grafite); font-size: var(--t-1); }
-  .linhas dd { margin: 0; }
-  .escrito { color: var(--grafite); }
-  .linhas .resposta { font-size: var(--t2); font-weight: 650; line-height: 1.3; }
-  .legenda { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .l-escuta { text-decoration: underline wavy var(--erro-texto); }
-  .l-grafia { color: var(--nota-2-texto); font-weight: 650; }
-  @media (max-width: 32.5em) { .linhas { grid-template-columns: 1fr; } .linhas dd { margin-bottom: var(--e1); } }
-  .resposta { font-size: var(--t1); margin: 0; }
-  .pt { color: var(--grafite); margin: 0; }
-  .credito { color: var(--grafite); font-size: var(--t-1); margin: 0; }
-  .botao kbd { font-size: var(--t-1); }
-  .formas-fala { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--e3); margin: 0; }
-  .formas-fala dt { color: var(--grafite); font-weight: 600; }
-  .formas-fala dd { margin: 0; }
-  .formas-fala mark { background: var(--quase-fundo); color: var(--tinta); font-weight: 700; border-radius: 3px; padding: 0 2px; }
+  .pergunta { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 750; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
+  .pergunta + .v-linhas { margin-top: 14px; }
+  .explica { margin: 10px 0 0; font-size: 16px; color: var(--grafite); }
+  .ouvir { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  .ouvir .v-contorno { width: auto; min-height: 62px; }
+  .v-campo { margin: 0; }
+  .correcao { max-width: none; display: flex; flex-wrap: wrap; gap: 16px 10px; margin: 8px 0; font-size: 25px; line-height: 1.2; font-weight: 640; font-stretch: 107%; letter-spacing: -0.012em; }
+  .correcao span { display: grid; justify-items: start; align-content: start; }
+  .correcao b { font-weight: 640; }
+  .correcao small { margin-top: 12px; font-size: 15px; line-height: 1.25; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .escuta { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2.5px; text-underline-offset: 7px; }
+  .grafia { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 6px; }
+  .sobra { color: var(--grafite); text-decoration: line-through; }
+  .pt { font-size: 16px; color: var(--grafite); }
+  .pt b { color: var(--tinta); font-weight: 680; }
+  .motivos { list-style: none; margin: 4px 0 0; padding: 0; }
+  .motivos li { padding: 13px 0; border-top: 1px solid var(--linha); font-size: 15.5px; line-height: 1.45; color: var(--grafite); }
+  .motivos b { color: var(--tinta); font-weight: 680; text-underline-offset: 4px; }
+  .credito { margin: 0; }
+  .retas { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0 26px; }
+  .retas i { width: 27px; height: 38px; border: 2px solid var(--campo); border-radius: 6px; }
+  .retas .feita { background: var(--peca); border-color: var(--peca); }
+  .fim h2 { margin: 0; }
+  .fim p { margin: 14px 0 34px; color: var(--grafite); }
+  .acoes-fim { display: grid; gap: 4px; max-width: 480px; }
 </style>

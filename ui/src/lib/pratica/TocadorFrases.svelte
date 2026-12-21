@@ -7,6 +7,7 @@
 -->
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
+  import Icone from "../Icone.svelte";
   import { ouvir, parar, esperar, temVozIngles } from "./audio";
   import { somarTempo } from "./armazem";
   import type { FraseTexto } from "./leitura";
@@ -56,15 +57,11 @@
 <div class="tocador" role="group" aria-label="Ouvir o texto">
   {#if !semAudio}
   <div class="controles">
-    {#if tocandoTudo}<button class="botao" onclick={pausar}>Pausar</button>
-    {:else}<button class="botao principal" onclick={() => tudo()}>{atual > 0 ? "Continuar" : "Ouvir o texto"}</button>{/if}
-    <button class="botao" onclick={() => uma(Math.max(0, atual - (tocandoTudo ? 1 : 0)))} disabled={atual < 0} title="Repetir a frase">Repetir a frase</button>
-    <button class="botao" onclick={() => uma(Math.min(frases.length - 1, atual + 1))} title="Próxima frase">Próxima</button>
-    <div class="vel" role="radiogroup" aria-label="Velocidade">
-      {#each [0.75, 0.9, 1, 1.15] as v (v)}
-        <button role="radio" aria-checked={velocidade === v} class:marcado={velocidade === v} onclick={() => (velocidade = v)}>{v}×</button>
-      {/each}
-    </div>
+    <button class="play" onclick={() => (tocandoTudo ? pausar() : tudo())} aria-label={tocandoTudo ? "Pausar" : atual > 0 ? "Continuar a ouvir" : "Ouvir o texto"}><Icone nome={tocandoTudo ? "pausar" : "tocar"} tamanho={24} /></button>
+    <span class="onde">{atual < 0 ? "Ouvir o texto" : `Frase ${atual + 1} de ${frases.length}`}</span>
+    <button onclick={() => uma(Math.max(0, atual - (tocandoTudo ? 1 : 0)))} disabled={atual < 0} aria-label="Repetir a frase" title="Repetir a frase"><Icone nome="desfazer" tamanho={22} /></button>
+    <button onclick={() => uma(Math.min(frases.length - 1, atual + 1))} aria-label="Próxima frase" title="Próxima frase"><Icone nome="seta" tamanho={22} /></button>
+    <button class="vel" onclick={() => (velocidade = [1, 1.15, 0.75, 0.9][([1, 1.15, 0.75, 0.9].indexOf(velocidade) + 1) % 4])} aria-label="Velocidade {velocidade.toLocaleString('pt-BR')} vezes. Trocar">{velocidade.toLocaleString("pt-BR")}×</button>
   </div>
   {:else}<p class="aviso">Este texto não tem áudio gravado, e este aparelho não tem voz em inglês para lê-lo.</p>{/if}
   {#if mostrarTexto}
@@ -78,10 +75,11 @@
 
 <style>
   .tocador { display: grid; gap: var(--e3); }
-  .controles { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; }
-  .vel { display: inline-flex; border-radius: var(--r-controle); box-shadow: inset 0 0 0 1px var(--linha-forte); overflow: hidden; }
-  .vel button { font: inherit; border: 0; background: none; color: var(--tinta); padding: 8px 10px; cursor: pointer; font-variant-numeric: tabular-nums; }
-  .vel button.marcado { background: var(--marca); color: var(--marca-tinta); }
+  .controles { display: flex; align-items: center; gap: 6px; }
+  .controles button { min-width: 44px; height: 44px; display: grid; place-items: center; padding: 0 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font: inherit; font-weight: 640; cursor: pointer; }
+  .controles button:disabled { color: var(--linha-forte); cursor: default; }
+  .controles .play { width: 52px; height: 52px; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); }
+  .onde { flex: 1; padding-left: 6px; font-size: 15px; color: var(--grafite); }
   .aviso { color: var(--grafite); margin: 0; font-size: var(--t-1); }
   .texto { font-size: var(--t1); line-height: 1.75; max-width: 70ch; }
   .texto p { margin: 0 0 var(--e3); }
