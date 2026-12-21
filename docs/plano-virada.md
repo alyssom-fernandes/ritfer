@@ -66,3 +66,4 @@ Uso em 21/12, antes de começar: 20% do limite de 5 h e 17% do semanal.
 - **Etapa 1 (21/12/2026), na sessão principal, sem agentes:** cerca de 30 min depois da aprovação; +7 pontos do limite de 5 h e +1 do semanal, com a escrita do plano incluída. A estimativa era de 1 a 2 h.
 - Regressão: 18 de 18 itens da interface e 7 de 7 de gravação no PWA local. Núcleo: 13 testes. Hoje, ritmo, frente, verso, menu do cartão e frase nova sem problema de alvo, contraste ou vazamento em 4 larguras e 2 temas.
 - Ficaram para as próximas etapas: alvos menores que 44 px em Relatórios, Baralhos, Ler, Praticar e Trilha; ícones do app Windows; seletores de `capturas.mjs` e das outras ferramentas de captura.
+- **Endereço de teste (criado em 21/12/2026, com o ok do autor):** https://ritfer-virada.retransmissor.workers.dev, Worker `ritfer-virada` no Cloudflare. Separado do oficial, com o nome "Ritfer teste", sem indexação e sem sincronizar. Apagar quando a Virada for publicada.
