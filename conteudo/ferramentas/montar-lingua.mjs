@@ -208,7 +208,9 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   if (lingua === "ja") {
     const ts = new Set();
     const cata = (v, k) => { if (typeof v === "string") { if (!["pt", "titulo_pt", "e", "regra", "papel", "pede", "dica", "como", "consigo", "id"].includes(k) && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(v)) ts.add(v); } else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) if (!q.startsWith("_")) cata(x, Array.isArray(v) ? k : q); };
-    for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) cata(d[k], k);
+    // o verso do cartão mostra a frase completa, que não está escrita em lugar nenhum
+    const completa = (v) => { if (v && typeof v === "object") { if (typeof v.f === "string" && v.f.includes("___") && v.o?.[v.c] !== undefined) ts.add(completar(v.f, v.o[v.c])); for (const x of Object.values(v)) completa(x); } };
+    for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) { cata(d[k], k); completa(d[k]); }
     grava("base", "leituras", json(leituras([...ts])));
   }
   if (falas.length) grava("base", "falas", json(indice));

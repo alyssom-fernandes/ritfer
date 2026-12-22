@@ -1,6 +1,6 @@
 # Pacote de língua, formato 1
 
-Cada língua do Ritfer é um pacote: textos, exercícios, dicionário, frases e áudio, com um manifesto que diz o que há dentro. O app não sabe nada de uma língua além do que o pacote e a ficha dela (`ui/src/lib/idioma/linguas.ts`) dizem. Decidido em 22/12/2026.
+Cada língua do Ritfer é um pacote: textos, exercícios, dicionário, frases e áudio, com um manifesto que diz o que há dentro. O app não sabe nada de uma língua além do que o pacote e a ficha dela (`ui/src/lib/lingua/linguas.ts`) dizem. Decidido em 22/12/2026 e provado no mesmo dia com um pacote pequeno em espanhol e outro em japonês (`conteudo/ferramentas/prova`).
 
 ## Onde cada coisa mora
 
@@ -12,10 +12,20 @@ Cada língua do Ritfer é um pacote: textos, exercícios, dicionário, frases e 
 | `conteudo/<l>/proprios/<exercicio>.json` | exercícios que só essa língua tem | à mão |
 | `conteudo/<l>/correcoes.json` | palavra → tradução certa, no lugar da automática (falsos cognatos, as mais comuns) | à mão |
 | `conteudo/<l>/dados/` | frases, dicionário, formas e frequência gerados de fontes livres | `lingua.mjs`; fora do git |
-| `conteudo/<l>/audio/` | lotes de áudio prontos, com índice | GitHub (`audio.yml`) |
+| `conteudo/<l>/audio/lista.jsonl` | as falas que ainda não têm gravação; o GitHub (`audio.yml`) devolve os lotes, que entram no pacote com `--levas` | `montar-lingua.mjs <l> falas` |
 | `ui/public/pacotes/<l>/` | o pacote que o app baixa | `montar-lingua.mjs` |
 
 Línguas: `en`, `es`, `fr`, `de`, `ja`.
+
+Três comandos levam do texto escrito ao pacote:
+
+```
+node conteudo/ferramentas/conferir.mjs es          # erros e avisos do que foi escrito
+node conteudo/ferramentas/montar-lingua.mjs es falas   # o que falta gravar
+node conteudo/ferramentas/montar-lingua.mjs es montar --levas PASTA
+```
+
+Com erro no conteúdo ou fala sem gravação, o pacote não sai (`--parcial` deixa sair, para experimentar).
 
 ## Regras que valem para todo arquivo
 
@@ -33,7 +43,7 @@ Línguas: `en`, `es`, `fr`, `de`, `ja`.
 {
   "id": "comida-a1-03", "nivel": "A1", "tema": "comida", "capacidade": "pedir-comida", "genero": "dialogo",
   "titulo": "Dos cafés", "titulo_pt": "Dois cafés",
-  "vozes": { "Camila": "f", "mesero": "m" },
+  "vozes": { "Camila": "f", "mesero": "m" }, "nomes": ["Camila"], "lugar": "Bogotá",
   "paragrafos": [
     { "f": [["Camila entra en un café.", "Camila entra num café."], ["Tiene hambre.", "Ela está com fome."]] },
     { "q": "mesero", "f": [["Buenos días.", "Bom dia."], ["¿Qué va a tomar?", "O que vai querer?"]] }
@@ -47,6 +57,7 @@ Línguas: `en`, `es`, `fr`, `de`, `ja`.
 
 - Uma frase por par `[t, pt]`, na ordem. `q` é quem fala: aparece na tela e nunca é lido em voz alta.
 - `vozes` diz se cada personagem é `f` ou `m`; a narração usa a voz do texto. Tradução concorda com o gênero.
+- `nomes` e `lugar` servem ao conferidor: o mesmo nome aparece em até três textos do pacote, e ninguém escreve cinco textos na mesma cidade. Não vão para o app.
 - `palavras`: de 4 a 6, na forma em que aparecem no texto, com o sentido daquele uso.
 - `perguntas`: três, de `assunto`, `detalhe` e `conclusao`. Em português no A1 e no A2; na língua no B1 e no B2 (aí `q` e `o` são na língua). `onde` é o índice da frase que prova a resposta, contando todas as frases do texto a partir de 0.
 
@@ -80,7 +91,7 @@ Línguas: `en`, `es`, `fr`, `de`, `ja`.
 
 ### Exercícios próprios (`proprios/<ex>.json`)
 
-`{ "ex", "titulo", "frente": "estudar", "motor", "vozes"?, "itens": [...] }`. `frente` é `entender`, `produzir`, `estudar` ou `fluencia`. O `motor` escolhe a tela, e a tela não sabe de que língua é:
+`{ "ex", "titulo", "como": "Escolha a partícula que completa a frase.", "frente": "estudar", "motor", "vozes"?, "itens": [...] }`. `como` é a instrução da tela, numa frase. A opção `—` quer dizer que não entra nada na lacuna. `frente` é `entender`, `produzir`, `estudar` ou `fluencia`. O `motor` escolhe a tela, e a tela não sabe de que língua é:
 
 | Motor | O que a tela faz | Campos do item | Usam |
 |---|---|---|---|
@@ -106,27 +117,52 @@ Línguas: `en`, `es`, `fr`, `de`, `ja`.
 {
   "formato": 1, "lingua": "es", "versao": "3f2a9c1be07d",
   "contagens": { "textos": 300, "dialogos": 40 },
-  "exercicios": [{ "ex": "falsos-amigos", "titulo": "Parece, mas não é", "motor": "escolha", "frente": "estudar" }],
+  "exercicios": [{ "ex": "falsos-amigos", "titulo": "Parece, mas não é", "motor": "escolha", "frente": "estudar", "como": "Escolha o que a palavra quer dizer." }],
   "vozes": { "ef_dora": { "nome": "Dora", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" } },
+  "arquivos": { "textos": "textos-7877856367fe.bin", "pratica": "pratica-031e0be42a07.bin" },
   "partes": {
-    "base": [["pratica.3f2a9c1b.gz", 182331, 640112, "3f2a9c1b"]],
-    "frases": [["frases.88d1c002.gz", 2411090, 8178398, "88d1c002"]],
-    "audio": [["audio-001.5c0f77aa.bin", 2097152, 2097152, "5c0f77aa"]]
+    "base": [["pratica-031e0be42a07.bin", 182331, 640112, "031e0be42a07"]],
+    "frases": [["frases-88d1c0021f4b.bin", 2411090, 8178398, "88d1c0021f4b"]],
+    "audio": [["audio-5c0f77aa91e3.bin", 2097152, 2097152, "5c0f77aa91e3"]]
   },
   "fontes": [{ "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases e ditado", "versao": "19/12/2026" }]
 }
 ```
 
-- Cada arquivo: nome com o resumo do conteúdo, bytes a baixar, bytes depois de aberto e resumo. Mudou o conteúdo, muda o nome; o que não mudou não se baixa de novo.
-- Textos e dados vão comprimidos (gzip) e o app os abre com `DecompressionStream`: ocupam menos no aparelho, e o tamanho mostrado antes de baixar é o que vai trafegar, medido.
+- Cada arquivo: nome com o resumo do conteúdo, bytes a baixar, bytes depois de aberto e resumo (12 dígitos do SHA-256). Mudou o conteúdo, muda o nome; o que não mudou não se baixa de novo.
+- `arquivos` liga o nome de sempre ao nome desta versão: `textos`, `pratica`, `dicionario`, `formas`, `frequencia`, `frases`, `falas` (o índice do áudio) e, no japonês, `leituras`.
+- Textos e dados vão comprimidos (gzip) e o app os abre com `DecompressionStream`: ocupam menos no aparelho, e o tamanho mostrado antes de baixar é o que vai trafegar, medido. A extensão é `.bin` porque alguns servidores descomprimem `.gz` por conta própria, e aí o resumo não bate.
 - `versao` é o resumo da lista de arquivos.
+- `/pacotes/linguas.json` lista só as línguas prontas, com o tamanho de cada parte. Língua pela metade não aparece no app.
 - **Fora da instalação do app.** O service worker não baixa `/pacotes/`. O pacote só vem quando a pessoa escolhe a língua, com o tamanho à vista, e sai pelo mesmo lugar. Remover um pacote não apaga cartões, palavras nem gravações.
 - **Onde fica no aparelho:** no cache `ritfer-audio-v1`, que as versões antigas do app já preservam. Baixa de 3 em 3 arquivos e confere estado, tamanho e resumo antes de guardar. Parou no meio, continua do que falta.
 - **Versão nova:** baixa ao lado; o manifesto só troca com tudo conferido; depois sai o que sobrou.
+- **Sem baixar o áudio**, o app busca o lote de uma fala na hora em que ela toca e o guarda.
+
+### Leitura do japonês (`leituras`)
+
+`{ frase: "友[とも]だち|が|来[き]ます>来る|。" }`: palavras separadas por `|`, a leitura entre colchetes só nos kanji e a forma de dicionário depois de `>` quando é outra. Calculada na montagem por `leituras.py` (fugashi e UniDic), o mesmo analisador que a voz usa: o que se lê é o que se ouve.
+
+### Do lado do app (`ui/src/lib/lingua`)
+
+| Arquivo | O que faz |
+|---|---|
+| `linguas.ts` | a ficha de cada língua: marca do HTML, vozes do sistema, reconhecimento de fala, letras que o teclado brasileiro não tem |
+| `pacotes.ts` | baixar, conferir, continuar, trocar de versão, abrir e remover |
+| `som.ts` | tira a fala do lote |
+| `conteudo.ts` | textos, prática, dicionário, frases e leituras, com os tipos deste formato |
+| `texto.ts` | corta um texto em palavras; no japonês, com a leitura |
+| `comparar.ts` | compara o que a pessoa escreveu com a resposta e diz se faltou acento, se foi grafia ou se é outra palavra; no japonês vale em kana ou em kanji |
+| `adivinhar.ts` | sugere a língua de um baralho pelos cartões que ele já tem |
+| `ime.ts` | o Enter que confirma os kanji não envia a resposta |
+| `Leitura.svelte`, `CampoLingua.svelte` | a palavra com a leitura em cima; o campo de escrever, com as letras da língua |
+
+Provas: `node src/lib/lingua/lingua.teste.mjs`, `node src/lib/lingua/pacotes.teste.mjs` e `node tools/teste-lingua.mjs`, na pasta `ui`.
 
 ## Áudio
 
-- A chave de uma fala é o resumo curto de `voz|texto` (função `chaveDeAudio`, igual no montador e no app). O texto mudou, a chave muda, e a conferência acusa a fala sem áudio.
+- A chave de uma fala são 10 dígitos do SHA-256 de `voz|texto|velocidade|leitura`. O montador a escreve em cada item (campo `a`; `am` no modelo das perguntas; terceiro lugar da frase nos textos) e o app só a procura no índice. O texto mudou, a chave muda, e a montagem acusa a fala sem gravação.
+- A1 toca a 0,9 da velocidade e A2 a 0,95: gravado assim, e não esticado no aparelho.
 - Lotes `.bin` de até 2 MB, com MP3 inteiros colados, e um índice `{ chave: [lote, início, tamanho, ms] }`. O Cloudflare não atende pedido de trecho em arquivo estático; por isso o lote é pequeno e o trecho se corta no aparelho.
 - O que se usa junto (um texto, um diálogo) fica no mesmo lote.
 - Sem o pacote de áudio baixado, o app busca o lote na hora e o guarda. Sem rede e sem lote, usa a voz do sistema da mesma língua; sem ela, avisa.
@@ -135,5 +171,5 @@ Línguas: `en`, `es`, `fr`, `de`, `ja`.
 ## O que é da pessoa, não do pacote
 
 - Cartões, palavras guardadas, erros, gravações e histórico nunca ficam dentro do pacote.
-- `ritfer-pratica` (IndexedDB) continua como está e é o inglês. As outras línguas usam `ritfer-pratica-linguas`, com a língua na chave: assim uma versão antiga do app ainda abre o que é dela.
+- `ritfer-pratica` (IndexedDB) continua como está e é o inglês. Cada outra língua tem o seu banco, com o mesmo desenho: `ritfer-pratica-es`, `ritfer-pratica-fr`, `ritfer-pratica-de`, `ritfer-pratica-ja`. Assim uma versão antiga do app ainda abre o que é dela, e nenhum registro precisa ganhar um campo novo.
 - O que cada baralho é (uma língua ou outra matéria) fica na chave `ritfer:linguas` da coleção, que sincroniza com o resto.

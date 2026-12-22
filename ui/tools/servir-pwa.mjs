@@ -12,13 +12,16 @@ const R = resolve(process.argv[2] ?? fileURLToPath(new URL("../dist-pwa", import
 const PORTA = Number(process.argv[3] ?? 8788);
 const T = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".mp3": "audio/mpeg", ".tsv": "text/tab-separated-values; charset=utf-8" };
 const base = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp", "Cross-Origin-Resource-Policy": "same-origin", "Cache-Control": "no-cache" };
-const VIAGEM = `(()=>{let d=0;try{if(typeof document!=="undefined"){d=+((/viagem=(-?[0-9.]+)/.exec(document.cookie)||[])[1]||0)}else{const x=new XMLHttpRequest();x.open("GET","/__viagem",false);x.send();d=+x.responseText||0}}catch(e){}if(!d)return;const D=Date,o=d*864e5;class V extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+o)}static now(){return D.now()+o}}globalThis.Date=V})();\n`;
+const VIAGEM = `(()=>{if(globalThis.__viajou)return;globalThis.__viajou=1;let d=0;try{if(typeof document!=="undefined"){d=+((/viagem=(-?[0-9.]+)/.exec(document.cookie)||[])[1]||0)}else{const x=new XMLHttpRequest();x.open("GET","/__viagem",false);x.send();d=+x.responseText||0}}catch(e){}if(!d)return;const D=Date,o=d*864e5;class V extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+o)}static now(){return D.now()+o}}globalThis.Date=V})();\n`;
+const SEM_GUARDAR = `self.addEventListener("fetch",(e)=>{if(new URL(e.request.url).pathname.startsWith("/__viagem"))e.stopImmediatePropagation()});\n`;
 const cookie = (q) => Number((/viagem=(-?[0-9.]+)/.exec(q.headers.cookie ?? "") ?? [])[1] ?? 0);
 
 http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, "http://x").pathname);
   if (p === "/__viagem") { r.writeHead(200, { ...base, "Content-Type": "text/plain", "Cache-Control": "no-store" }); return r.end(String(cookie(q))); }
   if (p === "/__viagem.js") { r.writeHead(200, { ...base, "Content-Type": "text/javascript", "Cache-Control": "no-store" }); return r.end(VIAGEM); }
+  // o service worker não pode guardar o dia da viagem: sem isto, só o primeiro salto valia
+  if (p === "/sw.js") { r.writeHead(200, { ...base, "Content-Type": "text/javascript", "Cache-Control": "no-store" }); return r.end(SEM_GUARDAR + readFileSync(join(R, p), "utf8")); }
   let f = join(R, p);
   if (!f.replaceAll("\\", "/").startsWith(R) || !existsSync(f) || statSync(f).isDirectory()) f = join(R, "index.html");
   const tipo = T[extname(f)] ?? "application/octet-stream";

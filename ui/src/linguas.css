@@ -1,0 +1,11 @@
+/* Ritfer: letra das línguas que não se escrevem com o alfabeto latino.
+   Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
+   O mesmo kanji tem desenhos diferentes no Japão e na China: sem dizer a língua e a letra, o aparelho
+   escolhe o desenho chinês (直, 骨, 今). A letra é a do sistema: a do Mac e do iPhone, a do Windows, a do Android. */
+:lang(ja) { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic Medium", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", "Source Han Sans JP", system-ui, sans-serif; letter-spacing: 0; font-stretch: normal; }
+/* a frase não se parte no meio de uma palavra onde o navegador sabe; no resto, a pontuação nunca abre linha */
+:lang(ja) { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+:lang(ja) :is(ruby, button) { word-break: keep-all; }
+/* A leitura dos textos do app é posicionada por lib/lingua/Leitura.svelte, e ligar ou desligar não move o texto.
+   Quem mostra texto com leitura usa altura de linha de 1,9 ou mais. A regra daqui é para o <ruby> dos cartões. */
+ruby { ruby-position: over; line-height: 1; }

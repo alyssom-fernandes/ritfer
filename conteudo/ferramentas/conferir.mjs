@@ -42,7 +42,7 @@ export function completar(f, o) {
 
 // Letras que não existem na língua (fora de nome próprio): português que escapou.
 const ESTRANHA = {
-  es: /[ãõçâêôàèìòùäëïö]/i, fr: /[ãõáíóúñìò]/i, de: /[ãõçáíóúâêôàèñ]/i,
+  en: /[ãõçâêôàèìòùäëöáíóúñ]/i, es: /[ãõçâêôàèìòùäëïö]/i, fr: /[ãõáíóúñìò]/i, de: /[ãõçáíóúâêôàèñ]/i,
 };
 export function letrasEstranhas(lingua, t) {
   if (lingua === "ja") return [];
@@ -344,7 +344,7 @@ export function contar(d) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [lingua, filtro = ""] = process.argv.slice(2);
-  if (!["es", "fr", "de", "ja"].includes(lingua)) { console.error("uso: node conteudo/ferramentas/conferir.mjs es|fr|de|ja [arquivo]"); process.exit(2); }
+  if (!["en", "es", "fr", "de", "ja"].includes(lingua)) { console.error("uso: node conteudo/ferramentas/conferir.mjs en|es|fr|de|ja [arquivo]"); process.exit(2); }
   const d = ler(lingua), { erros, avisos } = conferir(d, filtro);
   const mostra = (nome, l) => { for (const [a, i, m] of l.slice(0, 120)) console.log(`${nome} ${a} ${i}: ${m}`); if (l.length > 120) console.log(`... e mais ${l.length - 120}`); };
   mostra("ERRO", erros); mostra("aviso", avisos);

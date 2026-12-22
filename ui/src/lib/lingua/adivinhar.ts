@@ -1,0 +1,50 @@
+// Ritfer: em que língua está um texto curto, pelas palavras mais comuns de cada uma e pelas letras que só
+// ela tem. Serve para sugerir a língua de um baralho; quem decide é a pessoa.
+// As listas são as 140 palavras mais comuns do wordfreq 3.1.1 (CC BY-SA 4.0).
+// Copyright (C) 2026 Alyssom Fernandes
+// Licença do código: GNU AGPL-3.0-or-later
+
+import type { IdLingua } from "./linguas";
+
+type Id = IdLingua | "pt";
+const LISTAS: Record<Exclude<Id, "ja">, string> = {
+  pt: "de a o que e do em da é para não um uma com no se na por os eu como as mais dos mas foi ao me você ser seu sua tem são das ou à ele muito isso já nos também quando está meu pelo ela vai só dia pela sobre bem até mesmo pode pessoas te ter tudo ainda aqui fazer minha anos todos quem sem agora entre era seus nas assim depois este onde vou brasil mundo estão esse tempo vida essa eles há porque tenho casa nada the ver melhor bom foram sempre ano grande esta vez aos apenas coisa sou suas dois nunca todo quero mim parte outros hoje sei tão então nem nossa faz cidade qual às deus quer estou trabalho nós durante estado forma novo pra seja dias maior outro primeiro será",
+  en: "the to and of a in i is for that you it on with this was be as are have at he not by but from my or we an your all so his they me if one can will just like about up out what has when more do no were who had it's their there her which time get been would she new people how don't some also them now other i'm its our than good only after first him into know see two make over think any then could back these us want because go well said way most much very where even should may here need really did right work year years being day too going before off why made still take got many never those life say world down great through you're last s that's",
+  es: "de la que el en y a los no un se por es del las con una para lo su al como me más si pero te o mi le este sus esta todo ya ha cuando yo ser son sin hay está fue tu muy sobre también todos eso tiene nos porque qué así años dos bien entre puede desde hasta hacer ahora era esto vez hace nada ni donde parte solo algo tiempo día uno mejor mucho tan ver vida e ese han mismo siempre tengo cada después están gente esa estado estoy mundo va año les mas otro otros gracias otra cosas gran menos nunca personas tanto antes poco sea había tener trabajo durante ellos lugar creo cómo hecho quiero sólo aunque contra cuenta decir gobierno país soy todas casa estos forma he nuevo sido él aquí",
+  fr: "de la le et l à les est en des d un que a pas une du il pour dans je qui c au ce sur qu par on ne plus avec j n mais se vous s ça tu elle son y ai ou si sont tout fait nous comme être bien ils cette faire sa aux même me ont t m était été mon ses lui aussi peut deux leur moi ces quand après suis très tous sans avoir non où va encore alors avait entre temps ans autres dit ma là peu autre france rien dire monde te fois faut toujours voir bon contre votre avant depuis donc notre sous jamais vie moins dont toi déjà quoi soit trop leurs ton toute chez gens juste oui vraiment ainsi as grand pays français mes beaucoup jour quelques comment",
+  de: "die der und in das ich ist nicht zu den von mit es ein auf für im sie eine sich auch dem des als er an dass so bei wie aber aus hat sind nach noch wir du war nur wenn oder wird was werden einen am man um haben einer zum kann über da dann einem schon habe ja mehr mir sein vor mal zur durch hier mich bis doch ihr immer jetzt diese wurde wieder keine alle sehr können muss uns bin unter vom gut gibt hatte ihre dieser gegen seine alles also geht viel zeit ab ganz machen denn meine damit dir will einfach ohne weil beim etwas waren zwei mein eines kein seit soll selbst wo dich menschen hab heute kommt nichts nun würde leben wer macht anderen deutschland ihm jahr ob ihn jahren seiner viele",
+};
+// a palavra que várias línguas têm vale menos para cada uma: "de" não decide entre português e espanhol
+const PESO = new Map<string, Partial<Record<Id, number>>>();
+for (const [l, texto] of Object.entries(LISTAS)) for (const w of texto.split(" ")) PESO.set(w, { ...PESO.get(w), [l]: 0 });
+for (const x of PESO.values()) { const n = Object.keys(x).length; for (const l of Object.keys(x)) x[l as Id] = 1 / (n * n); }
+const LETRAS: [Id, RegExp, number][] = [
+  ["es", /[ñ¿¡]/g, 2], ["pt", /[ãõ]|ções|ção|lh[aeo]|nh[aeo]/g, 1.2], ["de", /[ßäö]|sch|(?<=\p{L})ung(?!\p{L})/gu, 1.2], ["fr", /[œèùëïû]|eaux?(?!\p{L})|(?<!\p{L})(?:qu|[ldjmnsc])['’]/gu, 1.2],
+];
+
+/** Pontos de cada língua num texto; o japonês se reconhece pelo kana. */
+export function pontos(texto: string): Partial<Record<Id, number>> {
+  const s = texto.normalize("NFC").toLowerCase(), out: Partial<Record<Id, number>> = {};
+  const poe = (l: Id, v: number) => { out[l] = (out[l] ?? 0) + v; };
+  const kana = (s.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) ?? []).length;
+  if (kana) poe("ja", kana);
+  for (const w of s.replace(/’/g, "'").match(/\p{L}+(?:'\p{L}+)?/gu) ?? []) for (const [l, v] of Object.entries(PESO.get(w) ?? {})) poe(l as Id, v!);
+  for (const [l, re, v] of LETRAS) { const n = (s.match(re) ?? []).length; if (n) poe(l, n * v); }
+  return out;
+}
+
+/** A língua de um conjunto de textos (o mesmo campo de vários cartões); nula na dúvida. */
+export function adivinhar(textos: string[]): Id | null {
+  const soma: Partial<Record<Id, number>> = {};
+  for (const t of textos) for (const [l, v] of Object.entries(pontos(t))) soma[l as Id] = (soma[l as Id] ?? 0) + v!;
+  const [a, b] = Object.entries(soma).sort((x, y) => y[1] - x[1]);
+  // pede um mínimo de sinal e uma folga sobre a segunda colocada
+  return a && a[1] >= 1.5 && a[1] >= (b?.[1] ?? 0) * 1.6 ? (a[0] as Id) : null;
+}
+
+/** De que língua é um baralho: a que aparece num dos campos e não é o português. */
+export function linguaDosCampos(cartoes: string[][]): IdLingua | null {
+  const n = Math.max(0, ...cartoes.map((c) => c.length));
+  const achadas = Array.from({ length: n }, (_, i) => adivinhar(cartoes.map((c) => c[i] ?? ""))).filter((x): x is IdLingua => !!x && x !== "pt");
+  return achadas[0] ?? null;
+}

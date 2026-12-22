@@ -1,0 +1,81 @@
+// Ritfer: teste do corte de palavras e da comparação de respostas nas línguas do app.
+// Rodar com Node 24, na pasta ui: node src/lib/lingua/lingua.teste.mjs
+// Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
+import "../../../tools/ts-no-node.mjs";
+import { readFileSync } from "node:fs";
+const { tokens, palavras, lerCorte, buscas, grupos, vaos } = await import("./texto.ts");
+const { comparar, compararVarias, porExtenso, normalizar } = await import("./comparar.ts");
+const { linguaDaMarca } = await import("./linguas.ts");
+let ruins = 0, n = 0;
+const igual = (nome, veio, esperado) => { n++; const a = JSON.stringify(veio), b = JSON.stringify(esperado); if (a !== b) { ruins++; console.log(`ERRO ${nome}\n  veio     ${a}\n  esperado ${b}`); } };
+
+// ---- cortes
+igual("es palavras", palavras("es", "¿Qué va a tomar el niño?"), ["qué", "va", "a", "tomar", "el", "niño"]);
+igual("fr elisão", tokens("fr", "J’ai soif, qu'est-ce que c'est ?").filter((t) => t.palavra).map((t) => t.t), ["ai", "soif", "est-ce", "que", "est"]);
+igual("fr aujourd'hui", palavras("fr", "Aujourd’hui, l’eau est froide."), ["aujourd'hui", "eau", "est", "froide"]);
+igual("de composta", palavras("de", "Die Straßenbahn fährt über die Brücke."), ["die", "straßenbahn", "fährt", "über", "die", "brücke"]);
+igual("en contração", palavras("en", "I don’t know, it's fine."), ["i", "don't", "know", "it's", "fine"]);
+igual("o texto se refaz", tokens("fr", "« L'été », dit-il.").map((t) => t.t).join(""), "« L'été », dit-il.");
+igual("ja corte do pacote", lerCorte("食[た]べました>食べる|友[とも]だち|は|10日[とおか]|。").map((t) => [t.t, t.palavra, t.lema ?? null, t.leitura ?? null]),
+  [["食べました", true, "食べる", [["食", "た"], ["べました", null]]], ["友だち", true, null, [["友", "とも"], ["だち", null]]], ["は", true, null, null], ["10日", true, null, [["10日", "とおか"]]], ["。", false, null, null]]);
+igual("ja sem pacote", tokens("ja", "猫が好きです。", null, (w) => ({ 猫: "ねこ" })[w]).filter((t) => t.palavra).map((t) => [t.t, t.leitura?.[0][1] ?? null])[0], ["猫", "ねこ"]);
+igual("busca pela base", buscas("Corrió", undefined, { corrió: "correr" }), ["corrió", "correr"]);
+igual("marca da voz", ["es_MX", "pt-BR", "ja", "", "fr-CA"].map(linguaDaMarca), ["es", null, "ja", null, "fr"]);
+
+// ---- o que não se separa na quebra de linha
+const gr = (l, t, c) => grupos(l, tokens(l, t, c)).map((g) => g.map((k) => k.t).join(""));
+igual("fr grupos", gr("fr", "« J’ai\u00a0faim\u00a0», dit-il."), ["«", " ", "J’ai\u00a0faim\u00a0»,", " ", "dit-il."]);
+igual("es grupos", gr("es", "Sí. ¿Y tú, «Ana»?"), ["Sí.", " ", "¿Y", " ", "tú,", " ", "«Ana»?"]);
+igual("ja grupos", gr("ja", "x", { x: "ゆきさん|は|「|駅[えき]|の|前[まえ]|」|に|入[はい]ります>入る|。" }), ["ゆきさんは", "「駅の", "前」に", "入ります。"]);
+igual("grupos não perdem nada", gr("de", "Er sagt: „Komm!“ Und\ndann?").join(""), "Er sagt: „Komm!“ Und dann?");
+
+// ---- o vão da leitura: por cima de kana avança um quarto de letra; por cima de outro kanji, nada
+igual("ja vão entre kana", vaos(lerCorte("は|私[わたし]|は")), [[[0, 0]], [[0, 0]], [[0, 0]]]);
+igual("ja vão entre kanji", vaos(lerCorte("今日[きょう]|私[わたし]|は|志[こころざし]|を")), [[[0, 0]], [[0.25, 0]], [[0, 0]], [[0.5, 0.5]], [[0, 0]]]);
+igual("ja vão dentro da palavra", vaos(lerCorte("承[うけたまわ]ります")), [[[0.75, 0.5], [0, 0]]]);
+igual("ja vão com número", vaos(lerCorte("10日[とおか]|に")), [[[0, 0]], [[0, 0]]]);
+
+// ---- números
+igual("es números", [0, 16, 21, 31, 100].map((x) => porExtenso("es", x)), ["cero", "dieciséis", "veintiuno", "treinta y uno", "cien"]);
+igual("fr números", [21, 70, 71, 80, 81, 91, 99].map((x) => porExtenso("fr", x)), ["vingt et un", "soixante-dix", "soixante et onze", "quatre-vingts", "quatre-vingt-un", "quatre-vingt-onze", "quatre-vingt-dix-neuf"]);
+igual("de números", [1, 21, 30, 77].map((x) => porExtenso("de", x)), ["eins", "einundzwanzig", "dreißig", "siebenundsiebzig"]);
+
+// ---- respostas
+const certo = (l, a, b, ap) => igual(`${l} certo: ${a} = ${b}`, comparar(l, a, b, ap).certo, true);
+const erra = (l, a, b, causas, ap) => igual(`${l} erro: ${a} ≠ ${b}`, comparar(l, a, b, ap).ops.filter((o) => o.tipo !== "ok").map((o) => o.causa ?? o.tipo), causas);
+certo("es", "¿Qué va a tomar?", "que va a tomar".replace("que", "qué"));
+certo("es", "Tengo 21 años.", "tengo veintiuno años");
+erra("es", "El niño come.", "el nino come", ["acento"]);
+erra("es", "Voy a la oficina.", "boy a la oficina", ["grafia"]);
+erra("es", "Lo vi ayer.", "la vi ayer", ["escuta"], { conhece: (w) => ["la", "lo"].includes(w) });
+erra("es", "Vi a María en el mercado.", "vi María en el mercado", ["falta"]);
+certo("fr", "J’ai deux enfants.", "j'ai 2 enfants");
+certo("fr", "Ma sœur est là.", "ma soeur est là");
+certo("fr", "Qu’est-ce que c’est ?", "qu'est ce que c'est");
+erra("fr", "Il a parlé.", "il a parler", ["grafia"]);
+erra("fr", "Il est à Paris.", "il est a paris", ["acento"]);
+certo("de", "Die Straße ist schön.", "die strasse ist schoen");
+certo("de", "Ich heiße Müller.", "ich heiße müller");
+erra("de", "Ich sehe den Hund.", "ich sehe dem hund", ["escuta"], { conhece: (w) => w === "dem" });
+igual("de caixa na tela", comparar("de", "Ich trinke Kaffee.", "ich trinke tee").ops.at(-1).mostra, "Kaffee");
+igual("várias respostas", compararVarias("es", ["Se lo voy a dar.", "Voy a dárselo."], "voy a dárselo").resposta, "Voy a dárselo.");
+
+const cortes = { "明日、友だちと映画を見ます。": "明日[あした]|、|友[とも]だち|と|映画[えいが]|を|見[み]ます>見る|。", "コーヒーを二つください。": "コーヒー|を|二[ふた]つ|ください>くださる|。" };
+const leituraDe = (w) => ({ 友達: "ともだち", 映画: "えいが", 明日: "あした" })[w];
+const ap = { cortes, leituraDe };
+certo("ja", "明日、友だちと映画を見ます。", "明日友だちと映画を見ます", ap);
+certo("ja", "明日、友だちと映画を見ます。", "あしたともだちとえいがをみます", ap);
+certo("ja", "明日、友だちと映画を見ます。", "あした友達と映画を見ます。", ap);
+certo("ja", "コーヒーを二つください。", "こーひーをふたつください", ap);
+certo("ja", "コーヒーを二つください。", "コーヒーを二つ下さい".replace("下さい", "ください"), ap);
+erra("ja", "明日、友だちと映画を見ます。", "あしたともだちがえいがをみます", ["escuta"], ap);
+erra("ja", "コーヒーを二つください。", "コヒーを二つください", ["grafia"], ap);
+erra("ja", "明日、友だちと映画を見ます。", "あしたえいがをみます", ["falta", "falta"], ap);
+igual("ja palavra do erro", comparar("ja", "明日、友だちと映画を見ます。", "あしたともだちがえいがをみます", ap).ops.filter((o) => o.tipo === "troca").map((o) => [o.mostra, o.digitado]), [["と", "が"]]);
+igual("ja vazio", comparar("ja", "はい。", "").certo, false);
+
+// ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto
+for (const [texto, linha] of Object.entries(JSON.parse(readFileSync(new URL("../../../../conteudo/ferramentas/prova/leituras.json", import.meta.url), "utf8")))) igual("ja se refaz: " + texto, lerCorte(linha).map((t) => t.t).join(""), texto);
+console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);
+process.exitCode = ruins ? 1 : 0;
+void normalizar;
