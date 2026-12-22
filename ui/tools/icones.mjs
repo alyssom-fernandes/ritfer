@@ -5,16 +5,14 @@
 // - experimentos/wasm/web: icone-192.png, icone-512.png;
 // - na pasta da prova (opcional): o ícone em 16, 32 e 180 px, ampliado 8x sem suavizar, e
 //   em fundo claro e escuro, para conferir que se lê nos tamanhos pequenos.
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { homedir } from "node:os";
 
 const raiz = resolve(import.meta.dirname, "..", "..");
 const svg = readFileSync(join(raiz, "casca/tauri/icone.svg"), "utf-8");
 const prova = process.argv[2];
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const nav = await chromium.launch({ executablePath: exe });
+const nav = await motor.launch();
 const pg = await nav.newPage();
 
 async function png(tamanho, destino) {

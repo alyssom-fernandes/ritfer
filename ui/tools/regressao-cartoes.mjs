@@ -4,14 +4,9 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro muda os cartões dela.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { chromium } from "playwright-core";
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { readdirSync } from "node:fs";
+import { motor } from "./motor.mjs";
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
-const base = join(homedir(), "AppData/Local/ms-playwright");
-const exe = join(base, readdirSync(base).find((x) => x.startsWith("chromium_headless_shell")), "chrome-headless-shell-win64/chrome-headless-shell.exe");
 const pedir = async (corpo) => {
   const r = await (await fetch(`${URL0}/ritfer`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) })).json();
   if (r.erro) throw new Error(r.erro);
@@ -21,7 +16,7 @@ const quantos = async (busca) => (await pedir({ m: "buscar", busca, limite: 1 })
 const marca = `r${Date.now().toString(36)}`;
 const A = `Teste ${marca}`, B = `Outro ${marca}`;
 
-const b = await chromium.launch({ executablePath: exe });
+const b = await motor.launch();
 let falhas = 0, feitos = 0;
 const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
 for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {

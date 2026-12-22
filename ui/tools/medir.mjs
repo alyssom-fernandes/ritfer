@@ -3,17 +3,15 @@
 // texto mais longa (em caracteres) e uma captura. Grava medidas.json e as capturas na PASTA.
 // Uso: node tools/medir.mjs PASTA [URL] [tema: dark|light]
 // Precisa do Vite e do servidor_dev com a coleção de demonstração (restaura um backup no fim).
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 
 const saida = process.argv[2] ?? "medidas";
 const url = process.argv[3] ?? "http://127.0.0.1:5173/";
 const tema = process.argv[4] ?? "dark";
 mkdirSync(saida, { recursive: true });
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const navegador = await chromium.launch({ executablePath: exe });
+const navegador = await motor.launch();
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then((r) => r.json());
 const inicial = (await pedir({ m: "backup_criar" })).nome;

@@ -1,14 +1,12 @@
 // Ritfer: pranchas da revisão estrutural (antes e depois), para mostrar a outras IAs.
 // Uso: node tools/pranchas-estrutura.mjs PASTA_ANTES PASTA_DEPOIS PASTA_EXTRAS SAIDA
 // As pastas vêm de tools/medir.mjs (antes e depois) e de capturas avulsas (extras).
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 
 const [antes, depois, extras, saida] = process.argv.slice(2);
 mkdirSync(saida, { recursive: true });
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
 const img = (p) => existsSync(p) ? `data:image/png;base64,${readFileSync(p).toString("base64")}` : "";
 const A = (n) => join(antes, n), D = (n) => join(depois, n), X = (n) => join(extras, n);
 
@@ -37,7 +35,7 @@ const pranchas = [
     itens: [[X("hoje-real/hoje-1366x638-1.png"), "1366×638: sem rolagem"], [X("hoje-real/hoje-1366x688-1.25.png"), "125%: o botão de estudar continua na primeira tela"]] },
 ];
 
-const b = await chromium.launch({ executablePath: exe });
+const b = await motor.launch();
 const pg = await b.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
 for (const p of pranchas) {
   const html = `<!doctype html><meta charset="utf-8"><style>

@@ -3,16 +3,14 @@
 // Uso: node tools/estresse.mjs PASTA_DE_SAIDA [URL]
 // Precisa do Vite e do servidor_dev com uma coleção que tenha o baralho "Estresse"
 // (oraculo/colecao_estresse.py).
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 
 const saida = process.argv[2] ?? "estresse";
 const url = process.argv[3] ?? "http://127.0.0.1:5173/";
 mkdirSync(saida, { recursive: true });
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const nav = await chromium.launch({ executablePath: exe });
+const nav = await motor.launch();
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const pedir = (corpo) => fetch(new URL("/ritfer", url), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) }).then((r) => r.json());

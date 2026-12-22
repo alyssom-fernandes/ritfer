@@ -13,11 +13,11 @@
 // Parte 2, interface no app de desenvolvimento, em 390×844 e 1440×900.
 // Os seletores são os estáveis (data-tela, papéis ARIA, títulos); se um quebrar por mudança de
 // interface, o item vem marcado "seletor" para não se confundir com defeito de dados.
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { readdirSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 
 const PWA = (process.argv[2] ?? "http://127.0.0.1:8788").replace(/\/$/, "");
 const DEV = (process.argv[3] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
@@ -27,8 +27,6 @@ const TMP = join(tmpdir(), `ritfer-regressao-${process.pid}`);
 mkdirSync(TMP, { recursive: true });
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-const base = join(process.env.LOCALAPPDATA ?? "", "ms-playwright");
-const exe = join(base, readdirSync(base).find((x) => x.startsWith("chromium_headless_shell")), "chrome-headless-shell-win64", "chrome-headless-shell.exe");
 
 const resultados = [];
 const registrar = (nome, ok, motivo = "") => {
@@ -55,7 +53,7 @@ const item = async (nome, fn) => {
 const abrirNavegador = async (nome, largura, altura) => {
   const perfil = join(TMP, `perfil-${nome}`);
   rmSync(perfil, { recursive: true, force: true });
-  const ctx = await chromium.launchPersistentContext(perfil, { executablePath: exe, viewport: { width: largura, height: altura }, colorScheme: "dark" });
+  const ctx = await motor.launchPersistentContext(perfil, { viewport: { width: largura, height: altura }, colorScheme: "dark" });
   const pg = ctx.pages()[0] ?? (await ctx.newPage());
   const fechar = async () => { await ctx.close().catch(() => {}); rmSync(perfil, { recursive: true, force: true }); };
   return { ctx, pg, fechar };

@@ -7,9 +7,8 @@
 //      RITFER_IMPORTAR=copia.colpkg node tools/varrer-erros.mjs http://localhost:8443/   (o PWA, perfil limpo)
 // Sai com código 1 se achar algum erro.
 import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { join } from "node:path";
-import { homedir } from "node:os";
-import { readdirSync } from "node:fs";
 
 const alvo = process.argv[2] ?? "http://127.0.0.1:5173/";
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -18,10 +17,7 @@ if (alvo.startsWith("cdp:")) {
   navegador = await chromium.connectOverCDP(`http://127.0.0.1:${alvo.slice(4)}`);
   pg = navegador.contexts()[0].pages()[0];
 } else {
-  const base = join(process.env.LOCALAPPDATA ?? join(homedir(), "AppData/Local"), "ms-playwright");
-  const dir = readdirSync(base).find((x) => x.startsWith("chromium_headless_shell"));
-  const exe = join(base, dir, "chrome-headless-shell-win64", "chrome-headless-shell.exe");
-  navegador = await chromium.launch({ executablePath: exe });
+  navegador = await motor.launch();
   pg = await (await navegador.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
   await pg.goto(alvo + "#sem-guia");
 }

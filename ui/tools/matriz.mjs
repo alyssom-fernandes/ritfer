@@ -5,13 +5,11 @@
 // Uso: node tools/matriz.mjs [URL]   (precisa do Vite e do servidor_dev com uma CÓPIA da demo)
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 
 const url = process.argv[2] ?? "http://127.0.0.1:5173/";
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const navegador = await chromium.launch({ executablePath: exe });
+const navegador = await motor.launch();
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const MATRIZ = [

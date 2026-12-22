@@ -1,12 +1,10 @@
 // O Hoje em janelas reais: rolagem e se o botão de estudar cabe na primeira tela.
 // Uso: node tools/medir-hoje.mjs [URL] [PASTA_CAPTURAS]
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 const url = process.argv[2] ?? "http://127.0.0.1:5173/";
 const saida = process.argv[3];
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const b = await chromium.launch({ executablePath: exe });
+const b = await motor.launch();
 // janela (px da tela) e escala do Windows; a área em px CSS é janela / escala
 const casos = [
   ["1366×768 inteira", 1366, 768, 1],

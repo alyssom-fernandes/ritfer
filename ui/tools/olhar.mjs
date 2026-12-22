@@ -2,12 +2,9 @@
 // Uso: node tools/olhar.mjs SAIDA.png LARGURA ALTURA [dark|light] [passos...]
 // Cada passo é um seletor para clicar, ou "goto:?x#hash", "eval:código", "tecla:Tecla", "esperar:ms".
 // Precisa do Vite e do servidor_dev; abre com "#sem-guia" para a visita guiada não aparecer.
-import { chromium } from "playwright-core";
-import { join } from "node:path";
-import { homedir } from "node:os";
+import { motor } from "./motor.mjs";
 const [saida, w, h, tema = "dark", ...passos] = process.argv.slice(2);
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
-const b = await chromium.launch({ executablePath: exe });
+const b = await motor.launch();
 const movel = +w < 720;
 const ctx = await b.newContext({ viewport: { width: +w, height: +h }, colorScheme: tema, hasTouch: movel, isMobile: movel });
 const pg = await ctx.newPage();

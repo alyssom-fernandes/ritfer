@@ -8,15 +8,11 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { chromium } from "playwright-core";
-import { homedir } from "node:os";
+import { motor } from "./motor.mjs";
 import { join } from "node:path";
-import { readdirSync } from "node:fs";
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
 const SO = process.argv[3] ?? "";
-const base = join(homedir(), "AppData/Local/ms-playwright");
-const exe = join(base, readdirSync(base).find((x) => x.startsWith("chromium_headless_shell")), "chrome-headless-shell-win64/chrome-headless-shell.exe");
 
 /** roda na página: devolve a lista de problemas do que está à vista */
 function examina(toque) {
@@ -150,7 +146,7 @@ const TELAS = [
 const INICIOS = ["hoje", "progresso", "baralhos", "ler", "fábrica, palavras do dia", "praticar", "ajuda"].map((n) => TELAS.findIndex((t) => t[0] === n));
 const GRUPOS = INICIOS.map((i, k) => TELAS.slice(i, INICIOS[k + 1] ?? TELAS.length));
 const [G0, G1] = (process.env.RITFER_GRUPO ?? `0-${GRUPOS.length - 1}`).split("-").map(Number);
-const b = await chromium.launch({ executablePath: exe });
+const b = await motor.launch();
 let ruins = 0, vistas = 0;
 const erros = new Set();
 async function largura(tam) { for (const g of GRUPOS.slice(G0, (G1 ?? G0) + 1)) await grupo(tam, g); }

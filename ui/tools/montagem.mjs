@@ -2,14 +2,12 @@
 // Uso: node tools/montagem.mjs PASTA_CAPTURAS PASTA_SAIDA [estresse]
 // A prancha das novidades também lê PASTA_CAPTURAS/../estresse e PASTA_CAPTURAS/../estados
 // (saídas de tools/estresse.mjs e tools/estados.mjs), quando existirem.
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 
 const [pasta, saida] = process.argv.slice(2);
 mkdirSync(saida, { recursive: true });
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
 const img = (n) => `data:image/png;base64,${readFileSync(join(pasta, n)).toString("base64")}`;
 
 const pranchas = [
@@ -89,7 +87,7 @@ if (process.argv[4] === "estresse") {
   }
 }
 
-const nav = await chromium.launch({ executablePath: exe });
+const nav = await motor.launch();
 for (const p of pranchas) {
   const pg = await nav.newPage({ viewport: { width: p.largura, height: 1000 } });
   await pg.setContent(`<!DOCTYPE html><html><body style="margin:0;background:#e9eaf0;font:20px system-ui;color:#171a2c">

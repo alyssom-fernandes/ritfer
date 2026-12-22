@@ -1,13 +1,11 @@
 // Ritfer: pranchas da avaliação geral (rodada 10), para mostrar às IAs.
 // Uso: node tools/pranchas-r10.mjs PASTA_CAPTURAS SAIDA   (as capturas vêm de tools/capturas.mjs, pc e iphone)
-import { chromium } from "playwright-core";
+import { motor } from "./motor.mjs";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { homedir } from "node:os";
 
 const [cap, saida] = process.argv.slice(2);
 mkdirSync(saida, { recursive: true });
-const exe = join(homedir(), "AppData/Local/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-win64/chrome-headless-shell.exe");
 const img = (n) => { const p = join(cap, n); return existsSync(p) ? `data:image/png;base64,${readFileSync(p).toString("base64")}` : ""; };
 
 const pranchas = [
@@ -32,7 +30,7 @@ const pranchas = [
       ["iphone-light-29-relatorios-pratica.png", "Relatórios, Prática"], ["iphone-light-10-dados.png", "Ajustes"], ["iphone-light-13-estudo-fim.png", "Fim da sessão"]] },
 ];
 
-const b = await chromium.launch({ executablePath: exe });
+const b = await motor.launch();
 const pg = await b.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
 for (const p of pranchas) {
   const html = `<!doctype html><meta charset="utf-8"><style>
