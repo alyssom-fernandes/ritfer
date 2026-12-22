@@ -131,10 +131,13 @@ const abrirPwa = async (nome) => {
   await pg.goto(`${PWA}/#sem-guia`);
   await pg.waitForFunction(() => window.__M && window.__M.FS, null, { timeout: 40000 });
   await espera(1500);
-  const b = (f) => readFileSync(join(COL, f)).toString("base64");
+  // o -wal só existe quando a coleção não foi fechada (no PC); no GitHub, ela vem fechada
+  const b = (f) => (existsSync(join(COL, f)) ? readFileSync(join(COL, f)).toString("base64") : null);
   await pg.evaluate(async (d) => {
     const M = window.__M; const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-    M.FS.writeFile("/dados/colecao/collection.anki2", b(d.db)); M.FS.writeFile("/dados/colecao/collection.anki2-wal", b(d.wal));
+    M.FS.writeFile("/dados/colecao/collection.anki2", b(d.db));
+    if (d.wal) M.FS.writeFile("/dados/colecao/collection.anki2-wal", b(d.wal));
+    else if (M.FS.analyzePath("/dados/colecao/collection.anki2-wal").exists) M.FS.unlink("/dados/colecao/collection.anki2-wal");
     await new Promise((r) => M.FS.syncfs(false, r));
     localStorage.setItem("ritfer:objetivo", d.obj);
   }, { db: b("collection.anki2"), wal: b("collection.anki2-wal"), obj: OBJETIVO });
@@ -351,7 +354,9 @@ async function fluxosInterface(largura, altura) {
       await pg.waitForSelector(".progresso .mais-numeros", { timeout: 15000 });
       await espera(1500);
     });
-    await tela("Progresso: \"Gráficos completos do Anki\" abre", async () => {
+    // as telas do Anki (ui/public/anki-web) não estão no repositório: no GitHub, este item não existe
+    if (!existsSync(join(import.meta.dirname, "..", "public", "anki-web"))) console.log("pulado Progresso: \"Gráficos completos do Anki\" (sem as telas do Anki nesta montagem)");
+    else await tela("Progresso: \"Gráficos completos do Anki\" abre", async () => {
       await pg.click(".mais-numeros button");
       await pg.click("summary:has-text('Gráficos completos do Anki')");
       await pg.waitForSelector("iframe.pronto", { timeout: 45000 });

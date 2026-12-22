@@ -96,13 +96,19 @@ export function temVoz(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
+/** Uma voz por endereço: o WebKit pode listar a mesma voz duas vezes, e a lista de escolha usa o endereço como chave. */
+export function semRepetir(vozes: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+  const vistas = new Set<string>();
+  return vozes.filter((v) => !vistas.has(v.voiceURI) && vistas.add(v.voiceURI));
+}
+
 /** As vozes do sistema; algumas plataformas só as listam depois do evento voiceschanged. */
 export function listarVozes(): Promise<SpeechSynthesisVoice[]> {
   if (!temVoz()) return Promise.resolve([]);
-  const agora = speechSynthesis.getVoices();
+  const agora = semRepetir(speechSynthesis.getVoices());
   if (agora.length) return Promise.resolve(agora);
   return new Promise((ok) => {
-    const fim = () => ok(speechSynthesis.getVoices());
+    const fim = () => ok(semRepetir(speechSynthesis.getVoices()));
     speechSynthesis.addEventListener("voiceschanged", fim, { once: true });
     setTimeout(fim, 1500);
   });

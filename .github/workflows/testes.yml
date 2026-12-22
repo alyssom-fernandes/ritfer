@@ -14,6 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  tipos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: cd ui && npm ci --silent && npm run check && for t in $(find src tools -name "*.teste.mjs"); do echo "== $t"; node "$t" || exit 1; done
+
   nucleo:
     runs-on: ubuntu-24.04
     timeout-minutes: 90

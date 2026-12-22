@@ -10,7 +10,7 @@ import { join, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const R = resolve(process.argv[2] ?? fileURLToPath(new URL("../dist-pwa", import.meta.url))).replaceAll("\\", "/");
 const PORTA = Number(process.argv[3] ?? 8788);
-const T = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".mp3": "audio/mpeg", ".tsv": "text/tab-separated-values; charset=utf-8" };
+const T = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".mp3": "audio/mpeg", ".tsv": "text/tab-separated-values; charset=utf-8" };
 const base = { "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Embedder-Policy": "require-corp", "Cross-Origin-Resource-Policy": "same-origin", "Cache-Control": "no-cache" };
 const VIAGEM = `(()=>{let d=0;try{if(typeof document!=="undefined"){d=+((/viagem=(-?[0-9.]+)/.exec(document.cookie)||[])[1]||0)}else{const x=new XMLHttpRequest();x.open("GET","/__viagem",false);x.send();d=+x.responseText||0}}catch(e){}if(!d)return;const D=Date,o=d*864e5;class V extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+o)}static now(){return D.now()+o}}globalThis.Date=V})();\n`;
 const cookie = (q) => Number((/viagem=(-?[0-9.]+)/.exec(q.headers.cookie ?? "") ?? [])[1] ?? 0);

@@ -6,6 +6,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 import { spawn, execFileSync } from "node:child_process";
+import { request } from "node:http";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -17,14 +18,24 @@ const iphones = Object.entries(lista).filter(([s]) => s.includes("iOS")).sort(([
 const ap = iphones.find((d) => d.name === APARELHO) ?? iphones.find((d) => /^iPhone 1[67]$/.test(d.name)) ?? iphones[0];
 console.log("aparelho:", ap.name, ap.sistema);
 execFileSync("xcrun", ["simctl", "bootstatus", ap.udid, "-b"], { stdio: "ignore", timeout: 600000 });
-const driver = spawn("safaridriver", ["-p", "4444"], { stdio: "ignore" });
-await esperar(2000);
-const W = "http://127.0.0.1:4444";
-const req = async (m, c, corpo) => { const r = await fetch(W + c, { method: m, headers: { "Content-Type": "application/json" }, body: corpo ? JSON.stringify(corpo) : m === "POST" ? "{}" : undefined }); const j = await r.json(); if (j.value?.error) throw new Error(`${j.value.error}: ${j.value.message}`.slice(0, 300)); return j.value; };
+// o Safari aberto antes: a primeira partida dele no simulador é lenta
+try { execFileSync("xcrun", ["simctl", "openurl", ap.udid, URL0], { stdio: "ignore", timeout: 240000 }); } catch (e) { console.log("abrir o Safari antes:", String(e.message).split("\n")[0]); }
+const t0 = Date.now(), seg = () => `${Math.round((Date.now() - t0) / 1000)} s`;
+const driver = spawn("safaridriver", ["-p", "4444", "--diagnose"], { stdio: "inherit" });
+// node:http, e não fetch: o fetch do Node desiste em 5 min, e abrir a sessão pode passar disso
+const pedir = (m, c, corpo, prazo = 900000) => new Promise((ok, nao) => {
+  const r = request({ host: "127.0.0.1", port: 4444, method: m, path: c, headers: { "Content-Type": "application/json" }, timeout: prazo }, (x) => { let t = ""; x.on("data", (d) => (t += d)); x.on("end", () => { try { ok(JSON.parse(t)); } catch { nao(new Error(`resposta ${x.statusCode}: ${t.slice(0, 200)}`)); } }); });
+  r.on("timeout", () => r.destroy(new Error(`sem resposta em ${prazo / 1000} s`))); r.on("error", nao);
+  r.end(corpo ? JSON.stringify(corpo) : m === "POST" ? "{}" : undefined);
+});
+const req = async (m, c, corpo, prazo) => { const j = await pedir(m, c, corpo, prazo); if (j.value?.error) throw new Error(`${j.value.error}: ${j.value.message}`.slice(0, 300)); return j.value; };
+for (let k = 0; k < 60; k++) { try { await req("GET", "/status", undefined, 3000); break; } catch { await esperar(1000); } }
+console.log("safaridriver pronto em", seg());
 let falhas = 0, s;
 const item = async (nome, fn) => { try { const r = await fn(); console.log(`ok     ${nome}${r ? `: ${r}` : ""}`); } catch (e) { falhas++; console.log(`FALHOU ${nome}: ${String(e.message ?? e).split("\n")[0].slice(0, 260)}`); } };
 try {
   s = (await req("POST", "/session", { capabilities: { alwaysMatch: { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": ap.udid } } })).sessionId;
+  console.log("sessão aberta em", seg());
   const S = `/session/${s}`;
   const js = (f, ...args) => req("POST", `${S}/execute/sync`, { script: `return (${f}).apply(null, arguments)`, args });
   const foto = (n) => { try { execFileSync("xcrun", ["simctl", "io", ap.udid, "screenshot", join(FOTOS, `${n}.png`)], { stdio: "ignore", timeout: 60000 }); } catch { /* segue sem a foto */ } };
@@ -45,6 +56,10 @@ try {
     if (m.topo < 0 || m.topo > m.altura - 24) throw new Error(`campo em ${Math.round(m.topo)} de ${Math.round(m.altura)} visíveis`);
     return `visível: ${Math.round(m.altura)} de ${Math.round(m.janela)} px`;
   });
-} catch (e) { falhas++; console.log("FALHOU sessão do Safari:", String(e.message ?? e).slice(0, 400)); }
+} catch (e) {
+  falhas++; console.log("FALHOU sessão do Safari:", seg(), e.code ?? "", String(e.message ?? e).slice(0, 400));
+  // sem a sessão, ao menos a foto do app aberto de verdade no iPhone
+  try { execFileSync("xcrun", ["simctl", "openurl", ap.udid, URL0], { stdio: "ignore", timeout: 120000 }); await esperar(45000); execFileSync("xcrun", ["simctl", "io", ap.udid, "screenshot", join(FOTOS, "00-sem-sessao.png")], { stdio: "ignore", timeout: 60000 }); } catch (x) { console.log("nem a foto:", String(x.message).split("\n")[0]); }
+}
 finally { if (s) await req("DELETE", `/session/${s}`).catch(() => {}); driver.kill(); }
 process.exit(falhas ? 1 : 0);

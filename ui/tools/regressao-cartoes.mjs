@@ -4,7 +4,11 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro muda os cartões dela.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { join } from "node:path";
 import { motor } from "./motor.mjs";
+
+/** com RITFER_FOTOS, a tela de cada falha fica guardada (no GitHub, vai no artefato) */
+const FOTOS = process.env.RITFER_FOTOS;
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
 const pedir = async (corpo) => {
@@ -34,7 +38,10 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
       if (r) throw new Error(r);
       if (erros.length > antes) throw new Error(`erro de script: ${erros.at(-1)}`);
       console.log(`ok     ${w} ${nome}`);
-    } catch (e) { falhas++; console.log(`FALHOU ${w} ${nome}: ${String(e.message ?? e).split("\n")[0].slice(0, 200)}`); }
+    } catch (e) {
+      falhas++; console.log(`FALHOU ${w} ${nome}: ${String(e.message ?? e).split("\n").slice(0, 3).join(" ").slice(0, 300)}`);
+      if (FOTOS) await p.screenshot({ path: join(FOTOS, `falha-${w}-${nome.replace(/[^\p{L}\d]+/gu, "-").slice(0, 60)}.png`) }).catch(() => {});
+    }
   };
   const igual = (tem, quer, oque) => (tem === quer ? "" : `${oque}: ${tem}, esperava ${quer}`);
   const buscar = async (q) => {
@@ -161,7 +168,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.waitForSelector(".achado"); await p.click(".topo-busca .volta");
   });
   await item("Progresso: ver e editar um cartão que escapa", async () => {
-    await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".secoes");
+    await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".progresso .mais-numeros");
     if (!(await p.locator(".escapam button").count())) return;
     await p.locator(".escapam button").first().click(); await p.click("dialog button:has-text('Ver e editar')"); await p.waitForSelector(".achado"); await p.click(".topo-busca .volta");
   });
@@ -169,6 +176,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const did = (await pedir({ m: "baralho_criar", nome: DA })).id;
     const antes = await pedir({ m: "opcoes_ler", deck_id: did });
     if (await p.locator(".topo-busca .volta").count()) await p.click(".topo-busca .volta");
+    await p.click("[data-tela=baralhos]:visible");
     await p.locator(`.baralho:has-text("${DA}")`).click(); await p.click("dialog button:has-text('Opções')");
     await p.click("[aria-label='Mais cartões novos']"); await p.click("[aria-label='Mais cartões novos']"); await espera(1200);
     const r = await pedir({ m: "opcoes_ler", deck_id: did });
