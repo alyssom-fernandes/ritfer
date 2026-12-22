@@ -159,7 +159,8 @@
       {:else if pausa}
         <span class="pausa">{pausa} dias de pausa</span>
       {:else}
-        <strong>{estudados}</strong> {estudados === 1 ? "dia" : "dias"} com estudo
+        <!-- o período ao lado do número: embaixo, o Progresso mostra também o total e o mês -->
+        <strong>{estudados}</strong> {estudados === 1 ? "dia" : "dias"} com estudo {semanas === 26 ? "nos últimos 6 meses" : "no último ano"}
       {/if}
     </span>
     <span class="legenda" aria-hidden="true">

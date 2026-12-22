@@ -27,8 +27,9 @@ const CACHE = "ritfer-lembrete-v1";
 export interface LembretePush { ligado: boolean; hora: string; id?: string }
 
 export function lerLembretePush(): LembretePush {
-  try { return { ligado: false, hora: "21:00", ...JSON.parse(localStorage.getItem(LOCAL) ?? "{}") }; }
-  catch { return { ligado: false, hora: "21:00" }; }
+  // a mesma hora inicial do lembrete do Windows e do calendário (habito.ts)
+  try { return { ligado: false, hora: "20:00", ...JSON.parse(localStorage.getItem(LOCAL) ?? "{}") }; }
+  catch { return { ligado: false, hora: "20:00" }; }
 }
 function gravarLocal(l: LembretePush): void {
   try { localStorage.setItem(LOCAL, JSON.stringify(l)); } catch { /* vale só agora */ }

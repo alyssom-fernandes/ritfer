@@ -227,8 +227,12 @@
   let marcosDias = $state<{ id: string; texto: string; em: number }[]>([]);
   onMount(() => {
     lerSequencia().then(({ dias, seq, habito }) => {
+      const comSequencia = habito.sequencia !== false;
+      // "100 dias estudados no total" no mesmo dia de "100 dias seguidos" repete o mesmo fato: fica
+      // só o da sequência
+      const mesmoDia = new Set(seq.marcos.filter((m) => m.tipo === "sequencia").map((m) => `${m.n}:${m.dia}`));
       marcosDias = seq.marcos
-        .filter((m) => m.tipo === "total" || habito.sequencia !== false)
+        .filter((m) => (m.tipo === "sequencia" ? comSequencia : !(comSequencia && mesmoDia.has(`${m.n}:${m.dia}`))))
         .map((m) => ({
           id: `${m.tipo}:${m.n}`,
           texto: m.tipo === "sequencia" ? `${num.format(m.n)} dias seguidos` : `${num.format(m.n)} dias estudados no total`,
@@ -414,7 +418,7 @@
 
       {#if marcos.length}
         <details>
-          <summary><span>Marcos<em>{marcos[0].texto}</em></span></summary>
+          <summary><span>Marcos<em>{marcos.length === 1 ? marcos[0].texto : `${marcos.length} marcos alcançados`}</em></span></summary>
           <ol class="marcos">{#each marcos.slice(0, 12) as m (m.id)}<li><span>{m.texto}</span><time datetime={new Date(m.em).toISOString().slice(0, 10)}>{new Date(m.em).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "")}</time></li>{/each}</ol>
         </details>
       {/if}

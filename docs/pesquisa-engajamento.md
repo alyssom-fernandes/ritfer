@@ -32,15 +32,15 @@ Como cada decisão em aberto foi resolvida:
 | 5. Número no ícone | em Ajustes, Objetivo e metas (o convite no Hoje saiu: o dono achou mal posicionado) | ponto no ícone: DAU +6% no Duolingo |
 | 6. Push no iPhone | feito: Worker à parte, `ritfer-lembrete` | a recomendação do documento e de DeepSeek e Muse; o ChatGPT avisou para não fazer só para imitar: aqui ele só avisa nos dias sem estudo e para no sétimo dia |
 | 7. Marcos | sequência: 3, 7, 14, 30, 100, 180, 365, 500 e 1.000 dias; total: 100, 365 e 1.000 dias estudados | Duolingo (+1,7% no 7º dia com a animação de marcos); a Muse pediu marcos cedo (3, 7, 14) |
-| 8. Compromisso | "Quero chegar a" em Ajustes; com meta, o Hoje mostra "30 / de 100" | "Comprometer-me com a meta" no Duolingo |
+| 8. Compromisso | "Quero chegar a" em Ajustes; com meta, o Progresso mostra "182 dias seguidos, rumo a 365" (o Hoje mostra só os dias seguidos: "de 100" se lia como fração na revisão com as IAs) | "Comprometer-me com a meta" no Duolingo |
 
 O que entrou, tela por tela:
-- **Hoje** (`Inicio.svelte`): a semana passou a usar o dia do Anki (estudar à meia-noite e meia conta para o dia anterior, como as revisões) e mostra o dia guardado por folga ou pela volta como peça meio cheia e o descanso, inclusive o que ainda vai chegar, como traço leve. Os dias seguidos entram na própria linha da semana, depois de um fio, como uma oitava coluna: o número na altura das peças e "seguidos" (ou "de 100", com meta) na altura dos nomes dos dias. Sem frase solta, sem "?" e sem convite: a primeira versão tinha uma linha cinza embaixo da semana e uma caixa de convite no meio da tela, e o dono achou mal posicionado e com cara de IA. Na espera da volta, a frase da semana ganha "Estude hoje e ontem fica guardado.". Com a sequência em zero, nada aparece; o recorde fica em Progresso.
-- **Fim da sessão** (`Estudo.svelte`): quando a sessão faz o dia contar, o parágrafo que já existia ganha "182 dias seguidos." (e "Ontem ficou guardado." quando foi a volta). No dia de marco, o título vira "30 dias seguidos." no lugar de "A cota de hoje está feita.", com o som de marco se os sons estiverem ligados.
-- **Progresso** (`AnoDeEstudo.svelte`, `Relatorios.svelte`): sequência, recorde, dias estudados (total e no mês), folgas e dias guardados, a volta e a meta mínima, em duas colunas; os marcos da sequência e do total entram na lista de Marcos com a data em que cada um foi alcançado pela primeira vez (calculada da história).
-- **Ajustes, Objetivo e metas** (`Habito.svelte`): mostrar a sequência no Hoje, "Quero chegar a", dias de descanso (os sete dias numa linha) com a opção dos dias leves, e o lembrete à noite por push (no app instalado; fora dele, como instalar).
+- **Hoje** (`Inicio.svelte`): a semana passou a usar o dia do Anki (estudar à meia-noite e meia conta para o dia anterior, como as revisões) e mostra o dia coberto por folga ou pela volta como peça cheia só na metade de baixo e o descanso, inclusive o que ainda vai chegar, como traço curto. Os dias seguidos entram na própria linha da semana, depois de um fio, como uma oitava coluna: o número na altura das peças e "seguidos" na altura dos nomes dos dias. Sem frase solta, sem "?" e sem convite: a primeira versão tinha uma linha cinza embaixo da semana e uma caixa de convite no meio da tela, e o dono achou mal posicionado e com cara de IA. Na espera da volta, a frase da semana ganha "Estude hoje e ontem não quebra a sequência.". Com a sequência em zero, nada aparece; o recorde fica em Progresso.
+- **Fim da sessão** (`Estudo.svelte`): quando a sessão faz o dia contar, o parágrafo que já existia ganha "182 dias seguidos." (e "Ontem não quebrou a sequência." quando foi a volta). No dia de marco, o título vira "30 dias seguidos." no lugar de "A cota de hoje está feita.", com o som de marco se os sons estiverem ligados.
+- **Progresso** (`AnoDeEstudo.svelte`, `Relatorios.svelte`): sequência (com a meta, "rumo a 365"), recorde, dias estudados (no total e no mês, na mesma linha) e folgas, em duas colunas; os marcos da sequência e do total entram na lista de Marcos com a data em que cada um foi alcançado pela primeira vez (calculada da história).
+- **Ajustes, Objetivo e metas** (`Habito.svelte`): mostrar a sequência no Hoje, "Quero chegar a", dias de descanso (os sete dias numa linha, nas fichas de Praticar) com a opção de menos revisões nesses dias (os dias leves), e o lembrete à noite por push (no app instalado; fora dele, como instalar). Ligar e desligar usa a chave dos outros Ajustes.
 - **Privacidade e Ajuda** (`Dados.svelte`, `Ajuda.svelte`): o que o lembrete guarda no servidor; que os dias de prática vão com a coleção; três perguntas novas (sequência, descanso, lembrete).
-- **Lembrete do Windows** (`habito.ts`): conta também a prática, cita a sequência ("47 dias seguidos. Hoje, 10 cartões já bastam.") e se cala depois de 7 dias seguidos sem estudo.
+- **Lembrete do Windows** (`habito.ts`): conta também a prática, cita a sequência ("47 dias seguidos. Hoje, um cartão já conta.") e se cala depois de 7 dias seguidos sem estudo.
 - **Regra** (`lib/sequencia.ts`) e **dias de estudo** (`lib/dias.ts`): sem o teto de 365 dias (a história inteira, até 3.650 dias, que é o teto do núcleo).
 - **Núcleo** (`opcoes.rs`, `dias_leves`): marca dias da semana como "mínimo" nos dias leves de todas as predefinições, sem trocar a predefinição de nenhum baralho; usa o baralho padrão como alvo, porque o atual pode ser o filtrado do plano.
 - **Lembrete por push**: `lib/lembrete.ts` (ligar com o toque da pessoa, avisar o servidor quando o dia conta, o texto do aviso), `public/sw.js` (mostra o aviso e abre o app no toque) e `casca/cloudflare/lembrete/` (Worker, configuração, gerador de chaves e testes). Detalhes de segurança em `docs/SEGURANCA.md`.
@@ -58,6 +58,30 @@ Conferido:
 - `cargo test -p ritfer-core --test rodada2 dias_leves`: duas predefinições mudam e nenhum baralho troca de predefinição, com o baralho atual sendo um filtrado. Foi esse teste que pegou o erro "deck not normal" visto na tela.
 - No app, com uma cópia da coleção de demonstração e 381 dias de estudo montados (`dados/engajamento`): a espera da volta no Hoje; uma sessão que fez o dia contar ("O dia que faltou ficou guardado. O dia contou: 182 dias seguidos."); a folga ganha no 182º dia; o convite de meta (365, 500, 1.000); Progresso com recorde 200 e os marcos com data; domingo como descanso e os dias leves gravados ([1, 1, 1, 1, 1, 1, 0] na predefinição).
 - Não dá para conferir aqui: o push chegando de verdade (precisa do Worker publicado e do iPhone).
+
+Revisão com as IAs, para manter o padrão do resto do app (21 e 22/12/2026, à noite, pela skill `seis-ias`): as
+telas novas foram ao lado de telas já aprovadas (Hoje antes da sequência, estudo, fim de rodada, Progresso, Ajustes
+de Aparência e de Estudo, Baralhos), com os textos novos ao lado de textos de referência. Gemini, DeepSeek e Muse
+viram as pranchas; ChatGPT e Perplexity receberam as telas descritas; o Grok ficou fora (limite do plano grátis).
+Registro completo, com as notas, o que foi recusado e os links das conversas, em `docs/pesquisa-visual-r12.md`,
+rodada 11 (fora do git). O que mudou:
+- Ajustes: ligar e desligar com a chave dos outros Ajustes; os dias de descanso nas fichas de Praticar, sem
+  contorno; "Testar" ao lado da hora; a nota do FSRS saiu dos Ajustes e ficou na Ajuda.
+- Progresso: de nove para quatro linhas (sequência com "rumo a 365", recorde, dias estudados no total e no mês,
+  folgas); "176 dias com estudo nos últimos 6 meses" embaixo do calendário; marcos sem o de 100 repetido e com
+  "7 marcos alcançados" no resumo.
+- Semana do Hoje: o dia coberto é cheio só na metade de baixo, hoje feito fica sem o anel claro, o descanso é um
+  traço curto, o número é menor (22 px) e o Hoje mostra sempre "seguidos" ("de 365" se lia como fração). Em
+  320 px, peças e nomes menores: o vão entre "sáb" e "dom" foi de 3 para 7 px.
+- Textos sem "guardado" nem "volta", que não se explicavam: "Estude hoje e ontem não quebra a sequência.", "Ontem
+  não quebrou a sequência." e, na Ajuda, "estudar no dia seguinte mantém a sequência".
+- Uma regra só: com a sequência à vista, o aviso da noite diz "Hoje, um cartão já conta."; o recado da volta e a
+  dica das metas deixaram de dizer que 10 cartões fazem o dia contar.
+- Média da nota geral de quem viu imagem: 6,3 antes e 6,9 depois (na mesma conversa, então não é independente).
+- Conferido: `svelte-check` sem erro nem aviso; `testar-sequencia.ts` 16 de 16; `verificar-visual.mjs` 510 telas
+  sem problema; `RITFER_SO=ui regressao.mjs` 18 de 18.
+- Fica com o dono: "A cota de hoje está feita", que três das cinco leram como obrigação, e se o número no ícone e o
+  lembrete no calendário continuam ao lado do lembrete à noite.
 
 Para publicar (cada passo pede o ok do dono):
 1. O Worker do lembrete, em `casca/cloudflare/lembrete`: `wrangler kv namespace create LEMBRETES` (pôr o id no `wrangler.toml`), `node gerar-chaves.mjs` (a pública vai para `VAPID_PUBLICA`), `wrangler secret put VAPID_PRIVADA` (a privada, que não fica em arquivo) e `wrangler deploy`.

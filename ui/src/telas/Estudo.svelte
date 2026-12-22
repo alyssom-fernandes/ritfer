@@ -727,8 +727,10 @@
           {#if batidas.length}{batidas.length} {batidas.length === 1 ? "resposta" : "respostas"} em {duracao}.{/if}
           {#if voltamAmanha}<b>{voltamAmanha}</b> {voltamAmanha === 1 ? "cartão volta" : "cartões voltam"} amanhã.{:else if voltamAmanha === 0}Amanhã nenhum cartão volta.{/if}
           {#if metaFeita && origem === "plano" && !acabou}O que sobrou, o plano reparte nos próximos dias.{/if}
+          <!-- o dia salvo pela volta não ganha nome próprio: "não quebrou a sequência" se explica sozinho,
+               sem dar a entender que houve estudo nele -->
           {#if fimDia && !fimDia.marco}<b>{fimDia.dias.toLocaleString("pt-BR")}</b> {fimDia.dias === 1 ? "dia seguido." : "dias seguidos."}{/if}
-          {#if fimDia?.volta}{fimDia.volta === "ontem" ? "Ontem ficou guardado." : "O dia que faltou ficou guardado."}{/if}
+          {#if fimDia?.volta}{fimDia.volta === "ontem" ? "Ontem não quebrou a sequência." : "O dia que faltou não quebrou a sequência."}{/if}
         </p>
         {#if venceu}
           <p class="lembranca">Você já esqueceu esta {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>

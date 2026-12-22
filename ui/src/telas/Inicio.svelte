@@ -111,7 +111,7 @@
     });
   });
   const rotuloDia: Record<string, string> = {
-    estudado: ", estudado", folga: ", guardado por uma folga", volta: ", guardado pela volta", espera: ", sem estudo, esperando a volta",
+    estudado: ", estudado", folga: ", sem estudo, coberto por uma folga", volta: ", sem estudo, coberto pelo estudo do dia seguinte", espera: ", sem estudo; estudando hoje, a sequência não quebra",
     descanso: ", descanso", parado: "", hoje: ", hoje", futuro: "",
   };
   const diasSemana = $derived(semana.filter((d) => d.estado === "estudado").length);
@@ -120,7 +120,7 @@
   const esperaTexto = $derived.by(() => {
     if (!mostrarSeq || !seq?.espera || !diasEst) return "";
     const dia = [...seq.estados].find(([, e]) => e === "espera")?.[0];
-    return dia === diasEst.hoje - 1 ? "Estude hoje e ontem fica guardado." : "Estude hoje e o dia que faltou fica guardado.";
+    return dia === diasEst.hoje - 1 ? "Estude hoje e ontem não quebra a sequência." : "Estude hoje e o dia que faltou não quebra a sequência.";
   });
 
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
@@ -375,7 +375,7 @@
         <p class="faixa">Ainda não sincronizou neste aparelho. <button class="elo" onclick={ondados}>Ver</button></p>
       {/if}
       {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
-        <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if calculo && calculo.falta > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já conta" : "cartões já contam"}.{/if}</p>
+        <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if calculo && calculo.falta > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
       {:else if habito.porque}
         <p class="recado">{habito.porque}</p>
       {/if}
@@ -412,7 +412,7 @@
           {/each}
         </ul>
         {#if mostrarSeq && seq && seq.dias > 0}
-          <p class="seguidos"><b>{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}</span></b><span>{habito.alvo && seq.dias < habito.alvo ? `de ${habito.alvo.toLocaleString("pt-BR")}` : seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
+          <p class="seguidos"><b>{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
         {/if}
       </div>
       <p class="semana-diz">{#if diasSemana >= metaSemana}Meta da semana feita: <b>{diasSemana} {diasSemana === 1 ? "dia" : "dias"}</b> de estudo.{:else}Você estudou <b>{diasSemana} dos {metaSemana} dias</b> da sua meta da semana.{/if}
@@ -496,20 +496,31 @@
   .semana .cheia { background: var(--peca); border-color: var(--peca); }
   .semana .e-hoje { color: var(--tinta); font-weight: 700; }
   .semana .e-hoje .peca { border-color: var(--marca); }
+  /* o contorno claro quer dizer "falta hoje": feito, hoje fica só cheio, com o nome em negrito */
+  .semana .e-hoje .cheia { border-color: var(--peca); }
   /* dia sem estudo é um traço, sem cobrança */
   .semana .parada .peca { height: 4px; border: 0; border-radius: 2px; background: var(--campo); }
   .semana-diz { margin: 0 0 32px; font-size: 14.5px; color: var(--grafite); }
   .semana-diz b { color: var(--tinta); font-weight: 650; }
-  /* o dia guardado (folga ou volta): a peça meio cheia, contou sem estudo */
-  .semana .guardada { background: color-mix(in srgb, var(--peca) 30%, transparent); border-color: var(--peca); }
-  /* o descanso planejado: um traço mais leve que o do dia parado */
-  .semana .descanso .peca { height: 4px; border: 0; border-radius: 2px; background: var(--linha-forte); opacity: 0.6; }
+  /* o dia que conta sem estudo (folga ou volta): a peça meio cheia, a metade de baixo */
+  .semana .guardada { background: linear-gradient(to top, var(--peca) 50%, transparent 50%); border-color: var(--peca); }
+  /* o descanso planejado: um traço curto, para não se confundir com o dia que faltou */
+  .semana .descanso .peca { width: 14px; height: 4px; border: 0; border-radius: 2px; background: var(--campo); }
   /* a semana e os dias seguidos na mesma linha: o número na altura da peça, o rótulo na dos dias */
   .semana-linha { display: flex; align-items: flex-start; margin: 0 0 14px; }
   .semana-linha .semana { flex: 1; margin: 0; }
   .seguidos { display: grid; grid-template-rows: 30px auto; justify-items: center; align-items: center; gap: 9px; margin: 0 0 0 8px; padding-left: 12px; border-left: 1px solid var(--linha); }
-  .seguidos b { font-size: 25px; line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--tinta); }
+  .seguidos b { font-size: 22px; line-height: 1; font-weight: 730; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--tinta); }
   .seguidos > span { font-size: 13px; color: var(--grafite); white-space: nowrap; }
+  /* celular estreito (320 px): peças, nomes e número menores, para os oito caberem com folga */
+  @media (max-width: 22.4375em) {
+    .semana li { font-size: 12px; gap: 8px; }
+    .semana .peca { width: 19px; height: 27px; }
+    .semana .descanso .peca { width: 12px; }
+    .seguidos { grid-template-rows: 27px auto; gap: 8px; margin-left: 4px; padding-left: 8px; }
+    .seguidos b { font-size: 20px; }
+    .seguidos > span { font-size: 12px; }
+  }
 
   h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
   .linhas { list-style: none; margin: 0 0 26px; padding: 0; }
@@ -551,10 +562,11 @@
     .semana-linha { margin: 34px 0 16px; }
     .semana-linha .semana { margin: 0; }
     .seguidos { grid-template-rows: 46px auto; gap: 11px; margin-left: 12px; padding-left: 16px; }
-    .seguidos b { font-size: 38px; }
+    .seguidos b { font-size: 34px; }
     .seguidos > span { font-size: 15px; }
     .semana li { font-size: 15px; gap: 11px; }
     .semana .peca { width: 34px; height: 46px; border-radius: 8px; }
+    .semana .descanso .peca { width: 20px; }
   }
   @media (min-width: 68.75em) { .so-largo { display: block; } }
   @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 26px; } .cartao { padding-block: 30px 28px; } h1 { font-size: 42px; } }

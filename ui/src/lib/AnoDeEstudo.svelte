@@ -1,6 +1,6 @@
-<!-- O ano de estudo (calendário ou linha) e a sequência por inteiro: os dias seguidos, as folgas, os
-     dias guardados, o recorde e o total de dias estudados, que nunca zeram. O Hoje mostra só a
-     sequência pequena, junto da semana. -->
+<!-- O ano de estudo (calendário ou linha) e a sequência por inteiro: os dias seguidos, o recorde e
+     o total de dias estudados, que nunca zeram, e as folgas. O Hoje mostra só a sequência pequena,
+     junto da semana. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import CalendarioDoRitmo from "./CalendarioDoRitmo.svelte";
@@ -34,7 +34,6 @@
     try { localStorage.setItem("ritfer:vista-ritmo", v); } catch { /* sem localStorage: vale só agora */ }
   }
   const semEstudar = $derived(dias?.find((d) => d.revisoes > 0)?.dias_atras ?? null);
-  const feitasHoje = $derived(dias?.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
   const seq = $derived(diasEst ? sequenciaDe(diasEst, habito) : null);
   // os dias com estudo (cartões ou prática) neste mês do calendário
   const noMes = $derived.by(() => {
@@ -59,22 +58,18 @@
       </div>
     </div>
     {#if vista === "calendario"}<CalendarioDoRitmo {dias} diasSemEstudar={semEstudar} />{:else}<LinhaDoRitmo {dias} diasSemEstudar={semEstudar} />{/if}
+    <!-- poucas linhas, cada contagem com o seu período: a sequência (e até onde a pessoa quer ir),
+         o recorde, os dias estudados no total e no mês, as folgas. O resto da regra fica na dica. -->
     <dl class="numeros" aria-label="Sequência de dias">
       {#if seq && habito.sequencia !== false && (seq.dias > 0 || seq.recorde > 0)}
-        <dt>Sequência</dt><dd><strong>{nDias(seq.dias)}</strong></dd>
-        {#if habito.alvo}<dt>Meta</dt><dd>{n(habito.alvo)} dias seguidos</dd>{/if}
-        <dt>Recorde</dt><dd><strong>{n(seq.recorde)} {seq.recorde === 1 ? "dia" : "dias"}</strong></dd>
-        <dt>Dias estudados</dt><dd>{n(seq.total)} no total</dd>
-        <dt>Em {nomeMes}</dt><dd>{noMes} {noMes === 1 ? "dia" : "dias"}</dd>
-        <dt class="com-dica">Folgas <Dica rotulo="Folgas e volta" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua. Sem folga, estudar no dia seguinte guarda o dia que faltou: é a volta, que vale uma vez a cada {INTERVALO_VOLTA} dias. Dias de descanso, em Ajustes, não contam nem quebram." /></dt>
+        <dt>Sequência</dt><dd><strong>{nDias(seq.dias)}</strong>{habito.alvo && seq.dias < habito.alvo ? `, rumo a ${n(habito.alvo)}` : ""}</dd>
+        <dt>Recorde</dt><dd><strong>{nDias(seq.recorde)}</strong></dd>
+        <dt>Dias estudados</dt><dd>{n(seq.total)} no total, {noMes} em {nomeMes}</dd>
+        <dt class="com-dica">Folgas <Dica rotulo="Folgas" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. Dias de descanso, em Ajustes, não contam nem quebram." /></dt>
         <dd>{seq.folgas === 0 ? "nenhuma guardada" : `${seq.folgas} de ${MAX_FOLGAS} guardadas`}</dd>
-        {#if seq.guardados}<dt>Dias guardados</dt><dd>{n(seq.guardados)} nesta sequência</dd>{/if}
-        <dt>Volta</dt><dd>{seq.voltaEm ? `livre de novo em ${n(seq.voltaEm)} ${seq.voltaEm === 1 ? "dia" : "dias"}` : "livre"}</dd>
       {:else}
-        <dt>Em {nomeMes}</dt><dd>{noMes} {noMes === 1 ? "dia estudado" : "dias estudados"}</dd>
+        <dt>Dias estudados</dt><dd>{seq ? `${n(seq.total)} no total, ` : ""}{noMes} em {nomeMes}</dd>
       {/if}
-      <dt class="com-dica">Meta mínima <Dica rotulo="Meta mínima" texto="Um número pequeno de cartões para os dias corridos. Qualquer estudo já faz o dia contar; a meta mínima é o pouco que já vale a pena. Muda em Ajustes, Objetivo e metas." /></dt>
-      <dd>{feitasHoje >= habito.meta ? "feita hoje" : `${feitasHoje} de ${habito.meta} hoje`}</dd>
     </dl>
   </section>
 {/if}

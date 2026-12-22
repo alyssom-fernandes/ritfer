@@ -41,9 +41,9 @@
       const saem = (h.leves ?? []).filter((d) => !dias.includes(d));
       await navegador.diasLeves(dias.map(doAnki), saem.map(doAnki));
       h.leves = [...dias];
-      avisoLeves = dias.length ? "Feito: os próximos agendamentos evitam esses dias." : "Feito: os dias voltaram ao normal.";
+      avisoLeves = dias.length ? "Feito: as próximas revisões evitam esses dias." : "Feito: esses dias voltaram ao normal.";
     } catch (e) {
-      avisoLeves = `Os dias leves não mudaram: ${e instanceof Error ? e.message : e}`;
+      avisoLeves = `As revisões não mudaram: ${e instanceof Error ? e.message : e}`;
     } finally {
       mexendoLeves = false;
     }
@@ -170,7 +170,7 @@
 </script>
 
 <section class="bloco" aria-labelledby="t-habito">
-  <h2 id="t-habito" class="com-dica">Hábito e metas <Dica rotulo="Sobre as metas" texto="A meta mínima é pequena de propósito: num dia corrido, ela já faz o dia contar na semana. A meta e o plano por data vão com a coleção e sincronizam." /></h2>
+  <h2 id="t-habito" class="com-dica">Hábito e metas <Dica rotulo="Sobre as metas" texto="A meta mínima é pequena de propósito: num dia corrido, é o pouco que já vale a pena. Qualquer estudo faz o dia contar. As metas e o plano por data vão com a coleção e sincronizam." /></h2>
   <label class="campo">Meta mínima do dia
     <span class="linha"><input type="number" min="1" max="500" bind:value={h.meta} /> cartões</span>
   </label>
@@ -178,8 +178,15 @@
     <span class="linha"><input type="number" min="1" max="7" bind:value={h.semana} /> dias por semana</span>
   </label>
 
-  <h3 class="titulo-lista com-dica">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um dia conta com um cartão ou um exercício de inglês. A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}: um dia sem estudo gasta uma folga e a sequência segue. Sem folga, estudar no dia seguinte guarda o dia que faltou, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total de dias estudados nunca zeram." /></h3>
-  <label class="linha marcar"><input type="checkbox" checked={h.sequencia !== false} onchange={(e) => (h.sequencia = e.currentTarget.checked)} /> Mostrar a sequência no Hoje</label>
+  <!-- ligar e desligar é a chave dos outros Ajustes: o nome, a explicação embaixo e a peça à direita -->
+  <h3 class="titulo-lista com-dica">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um dia conta com um cartão ou um exercício de inglês. A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}: um dia sem estudo gasta uma folga e a sequência segue. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total de dias estudados nunca zeram." /></h3>
+  <div class="preferencia">
+    <label class="chave">
+      <input type="checkbox" role="switch" checked={h.sequencia !== false} onchange={(e) => (h.sequencia = e.currentTarget.checked)} />
+      <span class="trilho" aria-hidden="true"><span></span></span>
+      <span class="texto"><strong>Mostrar a sequência no Hoje</strong><span>O número fica ao lado da semana; o recorde e o total, em Progresso.</span></span>
+    </label>
+  </div>
   <label class="campo">Quero chegar a
     <span class="linha"><select bind:value={h.alvo}>
       <option value={0}>Sem meta</option>
@@ -195,8 +202,13 @@
     {/each}
   </div>
   {#if descanso.length || (h.leves ?? []).length}
-    <label class="linha marcar"><input type="checkbox" checked={(h.leves ?? []).length > 0} disabled={mexendoLeves} onchange={mudarLeves} /> Pôr menos revisões nesses dias</label>
-    <p class="nota">O FSRS evita marcar revisões nesses dias (os dias leves do Anki, em todas as predefinições). O que já está marcado não muda.</p>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" checked={(h.leves ?? []).length > 0} disabled={mexendoLeves} onchange={mudarLeves} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto"><strong>Menos revisões nesses dias</strong><span>As revisões já marcadas ficam como estão.</span></span>
+      </label>
+    </div>
   {/if}
   {#if avisoLeves}<p class="nota" role="status">{avisoLeves}</p>{/if}
 
@@ -227,8 +239,14 @@
 
   {#if ehApp()}
     <h3 class="titulo-lista com-dica">Lembrete <Dica rotulo="Como o lembrete funciona" texto="Uma notificação do Windows na hora escolhida, só nos dias em que você ainda não estudou. Funciona com o app aberto, mesmo minimizado. Vale só neste aparelho." /></h3>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" bind:checked={lembrete.ligado} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto"><strong>Avisar neste aparelho</strong><span>Só nos dias sem estudo, na hora abaixo.</span></span>
+      </label>
+    </div>
     <div class="linha">
-      <label class="linha"><input type="checkbox" bind:checked={lembrete.ligado} /> Lembrar às</label>
       <input type="time" bind:value={lembrete.hora} disabled={!lembrete.ligado} aria-label="Hora do lembrete" />
       <button class="botao" onclick={testar}>Testar</button>
     </div>
@@ -238,8 +256,15 @@
 
   {#if podePush}
     <h3 class="titulo-lista com-dica">Lembrete à noite <Dica rotulo="Como o lembrete funciona" texto="Na hora escolhida, só nos dias que ainda não tiveram estudo, um aviso neste aparelho; ele para depois de 7 dias seguidos sem estudo. Para avisar, um servidor do Ritfer guarda o endereço de aviso deste aparelho (dado pela Apple ou pelo Google), a hora, o fuso e a data do último dia com estudo; nada dos cartões. Desligar apaga o registro." /></h3>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" checked={push.ligado} disabled={mexendoPush} onchange={mudarPush} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto"><strong>Avisar neste aparelho</strong><span>Só nos dias sem estudo, na hora abaixo.</span></span>
+      </label>
+    </div>
+    <!-- a hora e o teste na mesma linha: o Testar só aparece com o aviso ligado -->
     <div class="linha">
-      <label class="linha"><input type="checkbox" checked={push.ligado} disabled={mexendoPush} onchange={mudarPush} /> Lembrar às</label>
       <input type="time" value={push.hora} onchange={mudarHoraPush} aria-label="Hora do lembrete à noite" />
       {#if push.ligado}<button class="botao" onclick={testarPush}>Testar</button>{/if}
     </div>
@@ -250,12 +275,17 @@
   {/if}
 
   {#if podeEmblema}
-    <h3 class="titulo-lista">No ícone do app</h3>
-    <label class="linha marcar"><input type="checkbox" checked={emblema} onchange={mudarEmblema} /> Mostrar no ícone quantos cartões faltam</label>
+    <div class="preferencia">
+      <label class="chave">
+        <input type="checkbox" role="switch" checked={emblema} onchange={mudarEmblema} />
+        <span class="trilho" aria-hidden="true"><span></span></span>
+        <span class="texto"><strong>No ícone do app</strong><span>Quantos cartões faltam hoje.</span></span>
+      </label>
+    </div>
     {#if avisoEmblema}<p class="nota" role="alert">{avisoEmblema}</p>{/if}
   {/if}
 
-  <h3 class="titulo-lista com-dica">Lembrete no calendário <Dica rotulo="Para que serve" texto="Um evento que se repete todo dia na hora escolhida, no calendário do celular ou do computador (iPhone, Android, Outlook, Google). Serve onde o app não manda notificação, como o PWA do iPhone. Abra o arquivo baixado para adicionar ao calendário." /></h3>
+  <h3 class="titulo-lista com-dica">Lembrete no calendário <Dica rotulo="Para que serve" texto="Um evento que se repete todo dia na hora escolhida, no calendário do celular ou do computador (iPhone, Android, Outlook, Google). Serve onde o lembrete à noite não chega. Abra o arquivo baixado para adicionar ao calendário." /></h3>
   <div class="linha">
     <input type="time" bind:value={horaIcs} aria-label="Hora do lembrete no calendário" />
     <button class="botao" onclick={baixarIcs}>Baixar o lembrete (.ics)</button>
@@ -281,12 +311,11 @@
   .bloco > .botao { justify-self: start; }
   .atalhos { margin-top: var(--e3); }
   .atalhos summary { cursor: pointer; font-weight: 650; margin-bottom: var(--e3); }
-  .marcar { cursor: pointer; flex-wrap: nowrap; }
-  .marcar input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--marca); }
-  /* os sete dias numa linha a partir de 375 px, com alvo de 44 px; no celular menor, duas linhas */
-  .dias-semana { display: flex; flex-wrap: wrap; gap: 3px; max-width: 460px; }
-  .dia { flex: 1 0 44px; max-width: 64px; min-height: 44px; padding: 0; border: 1.5px solid var(--linha-forte); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
-  .dia[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
+  /* os sete dias numa linha a partir de 375 px, com alvo de 44 px; no celular menor, duas linhas.
+     São as fichas de Praticar (Sem som, Sem microfone): cinza cheio, sem contorno; a marcada enche */
+  .dias-semana { display: flex; flex-wrap: wrap; gap: 4px; max-width: 460px; }
+  .dia { flex: 1 0 44px; max-width: 64px; min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
+  .dia[aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
   .dia:disabled { cursor: progress; opacity: 0.7; }
   /* no toque não há teclado: a lista de atalhos só alonga a página */
   @media (hover: none) and (pointer: coarse) { .atalhos { display: none; } }

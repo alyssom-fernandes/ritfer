@@ -150,7 +150,9 @@ export const nDias = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "d
 export function textoLembrete(seq: Sequencia, h: Habito): string {
   const bastam = `Hoje, ${h.meta} ${h.meta === 1 ? "cartão já basta" : "cartões já bastam"}.`;
   const mostra = h.sequencia !== false;
-  if (mostra && seq.espera) return `Faltou um dia. Estudando hoje, ele fica guardado e a sequência de ${seq.dias.toLocaleString("pt-BR")} dias segue.`;
-  if (mostra && seq.dias > 0) return `${nDias(seq.dias)}. ${bastam}`;
+  // com a sequência à vista, o aviso diz a regra dela: um cartão já faz o dia contar (dizer "10
+  // cartões já bastam" faria parecer que a sequência pede a meta mínima)
+  if (mostra && seq.espera) return `Estude hoje e o dia que faltou não quebra a sequência de ${seq.dias.toLocaleString("pt-BR")} dias.`;
+  if (mostra && seq.dias > 0) return `${nDias(seq.dias)}. Hoje, um cartão já conta.`;
   return `${bastam} Um exercício de inglês também conta.`;
 }
