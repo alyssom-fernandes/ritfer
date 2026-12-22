@@ -1,0 +1,344 @@
+[
+ {
+  "id": "f23",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "t": "What time do you get up on weekdays?",
+  "pt": "A que horas você acorda durante a semana?",
+  "ajuda": "I get up at... Then I... I leave home at...",
+  "modelo": "I get up at six thirty. Then I have coffee and take a shower. I leave home at seven fifteen."
+ },
+ {
+  "id": "f24",
+  "nivel": "A1",
+  "capacidade": "apresentar",
+  "t": "What's in your bag right now?",
+  "pt": "O que tem na sua bolsa ou mochila agora?",
+  "ajuda": "There's a... There are... I always carry...",
+  "modelo": "There's a book, a bottle of water, and my wallet. There are two pens too. I always carry an umbrella."
+ },
+ {
+  "id": "f25",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "t": "Who do you live with?",
+  "pt": "Com quem você mora?",
+  "ajuda": "I live with... We have... My sister is...",
+  "modelo": "I live with my husband and our daughter. We have a cat too. My daughter is six years old."
+ },
+ {
+  "id": "f26",
+  "nivel": "A1",
+  "capacidade": "clima-planos",
+  "t": "What's the weather like today?",
+  "pt": "Como está o tempo hoje?",
+  "ajuda": "It's... today. It's going to... I want to...",
+  "modelo": "It's hot and sunny today. It's going to rain at night. I want to go to the park before that."
+ },
+ {
+  "id": "f27",
+  "nivel": "A1",
+  "capacidade": "descrever-pessoa",
+  "t": "Describe your best friend.",
+  "pt": "Descreva o seu melhor amigo ou a sua melhor amiga.",
+  "ajuda": "My best friend is... She has... She's always...",
+  "modelo": "My best friend is Lara. She's short, and she has long brown hair. She's always late, but she's very funny."
+ },
+ {
+  "id": "f28",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "t": "What do you like to do after work or school?",
+  "pt": "O que você gosta de fazer depois do trabalho ou da aula?",
+  "ajuda": "After work, I like to... I also... I don't like...",
+  "modelo": "After work, I like to walk with my dog. I also watch TV with my mother. I don't like cooking at night."
+ },
+ {
+  "id": "f29",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "t": "What clothes are you wearing today?",
+  "pt": "Que roupa você está usando hoje?",
+  "ajuda": "I'm wearing... My shoes are... It's...",
+  "modelo": "I'm wearing jeans and a gray T-shirt. My shoes are black. It's cold, so I have a jacket too."
+ },
+ {
+  "id": "f30",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "t": "What's near your house?",
+  "pt": "O que tem perto da sua casa?",
+  "ajuda": "There's a... near my house. There are... There isn't...",
+  "modelo": "There's a bakery near my house, and it's very good. There are two schools on my street. There isn't a subway station."
+ },
+ {
+  "id": "f31",
+  "nivel": "A1",
+  "capacidade": "numeros",
+  "t": "What do you usually buy at the supermarket, and how much does it cost?",
+  "pt": "O que você costuma comprar no supermercado, e quanto custa?",
+  "ajuda": "I usually buy... It costs... I never buy...",
+  "modelo": "I usually buy rice, eggs, and fruit. It costs about eighty reais a week. I never buy soda."
+ },
+ {
+  "id": "f32",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "t": "What can you cook?",
+  "pt": "O que você sabe cozinhar?",
+  "ajuda": "I can cook... I can't... My favorite is...",
+  "modelo": "I can cook rice, beans, and eggs. I can't make bread. My favorite is my mother's soup."
+ },
+ {
+  "id": "f33",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "What did you do on your last birthday?",
+  "pt": "O que você fez no seu último aniversário?",
+  "ajuda": "On my last birthday, I... First, we... After that,...",
+  "modelo": "On my last birthday, I had lunch with my family. First, we ate at my aunt's house. After that, my friends came over, and we danced until midnight."
+ },
+ {
+  "id": "f34",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "t": "Which do you prefer, the beach or the mountains? Why?",
+  "pt": "Você prefere praia ou montanha? Por quê?",
+  "ajuda": "I prefer... because... The beach is... than...",
+  "modelo": "I prefer the mountains because they're quieter. The beach is more fun than the mountains in summer, but it's too crowded for me."
+ },
+ {
+  "id": "f35",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "t": "Tell me about the last time you were sick.",
+  "pt": "Conte sobre a última vez que você ficou doente.",
+  "ajuda": "The last time I was sick was... I had... I felt better when...",
+  "modelo": "The last time I was sick was in June. I had a fever and a bad headache. I stayed in bed for two days, and my neighbor brought me soup."
+ },
+ {
+  "id": "f36",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "What was your first job or your first school like?",
+  "pt": "Como foi o seu primeiro emprego ou a sua primeira escola?",
+  "ajuda": "My first job was... I had to... I liked it because...",
+  "modelo": "My first job was in a bookstore. I had to put the books in order every morning. I liked it because I could read when it was quiet."
+ },
+ {
+  "id": "f37",
+  "nivel": "A2",
+  "capacidade": "direcoes",
+  "t": "How do you get from the airport to your house?",
+  "pt": "Como se vai do aeroporto até a sua casa?",
+  "ajuda": "First, take... Then get off at... It takes...",
+  "modelo": "First, take the bus to the city center. Then get off at the big square and walk two blocks. It takes about fifty minutes."
+ },
+ {
+  "id": "f38",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "t": "What have you bought recently, and are you happy with it?",
+  "pt": "O que você comprou há pouco tempo, e gostou?",
+  "ajuda": "I've just bought... It's better than... The only problem is...",
+  "modelo": "I've just bought a new chair for my desk. It's better than the old one, and my back doesn't hurt anymore. The only problem is the color."
+ },
+ {
+  "id": "f39",
+  "nivel": "A2",
+  "capacidade": "onde-moro",
+  "t": "What are the rules in your house or office?",
+  "pt": "Quais são as regras na sua casa ou no seu escritório?",
+  "ajuda": "You have to... You can't... You don't have to...",
+  "modelo": "In my house, you have to take off your shoes at the door. You can't use your phone at the table. You don't have to make your bed on Sundays."
+ },
+ {
+  "id": "f40",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "What did you use to do as a child that you don't do now?",
+  "pt": "O que você fazia quando criança e não faz mais?",
+  "ajuda": "When I was a child, I used to... Every summer, we... Now I...",
+  "modelo": "When I was a child, I used to climb trees with my cousins. Every summer, we stayed at my grandfather's farm. Now I spend my summers at the office."
+ },
+ {
+  "id": "f41",
+  "nivel": "B1",
+  "capacidade": "conselhos",
+  "t": "What advice would you give someone moving to your city?",
+  "pt": "Que conselho você daria a quem vai se mudar para a sua cidade?",
+  "ajuda": "If I were you, I'd... You should... Try not to...",
+  "modelo": "If I were you, I'd look for a place near the subway. You should visit the street markets, because the food is cheap and fresh. Try not to drive at six in the evening."
+ },
+ {
+  "id": "f42",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "t": "Tell me about a trip that went wrong.",
+  "pt": "Conte sobre uma viagem que deu errado.",
+  "ajuda": "A few years ago, I... While we were..., ... In the end,...",
+  "modelo": "A few years ago, I went camping with two friends. While we were sleeping, the river rose, and our food floated away. In the end, we ate cookies for two days and laughed about it."
+ },
+ {
+  "id": "f43",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "t": "What will you do if you don't reach your goal this year?",
+  "pt": "O que você vai fazer se não alcançar a sua meta este ano?",
+  "ajuda": "If I don't..., I'll... I'm going to... Unless...",
+  "modelo": "I want to finish my course by December. If I don't, I'll study during my vacation. I'm not going to give up, because I've already done the hardest part."
+ },
+ {
+  "id": "f44",
+  "nivel": "B1",
+  "capacidade": "noticias",
+  "t": "Summarize a news story you read this week.",
+  "pt": "Resuma uma notícia que você leu esta semana.",
+  "ajuda": "I read that... According to... What surprised me was...",
+  "modelo": "I read that my city is going to open three new parks. According to the article, one of them used to be a parking lot. What surprised me was that the neighbors asked for it for ten years."
+ },
+ {
+  "id": "f45",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "t": "What's a rule you disagree with, and why?",
+  "pt": "De que regra você discorda, e por quê?",
+  "ajuda": "I don't agree with... because... I understand that..., but...",
+  "modelo": "I don't agree with the dress code at my office, because we never see customers. I understand that it looks professional, but nobody works better in a tie."
+ },
+ {
+  "id": "f46",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "Should companies let people work from anywhere? Defend your view.",
+  "pt": "As empresas deveriam deixar as pessoas trabalharem de qualquer lugar? Defenda a sua posição.",
+  "ajuda": "I'm in favor of... The main reason is... Some people argue that..., but...",
+  "modelo": "I'm in favor of it, as long as the results are clear. The main reason is that people waste hours in traffic. Some people argue that teams grow apart, but regular meetings can solve that."
+ },
+ {
+  "id": "f47",
+  "nivel": "B2",
+  "capacidade": "hipoteses",
+  "t": "What would your life be like if you had chosen a different career?",
+  "pt": "Como seria a sua vida se você tivesse escolhido outra carreira?",
+  "ajuda": "If I had become..., I would... I might have... Still,...",
+  "modelo": "If I had become a musician, I would travel much more. I might have lived in another country by now. Still, I don't think I would have slept as well as I do."
+ },
+ {
+  "id": "f48",
+  "nivel": "B2",
+  "capacidade": "apresentacao",
+  "t": "Explain a complex idea from your field to someone outside it.",
+  "pt": "Explique uma ideia complexa da sua área para alguém de fora.",
+  "ajuda": "Think of it as... In other words,... The key point is...",
+  "modelo": "In accounting, we talk about cash flow. Think of it as the water in a tank: what matters is not only how much comes in, but when. A company can sell a lot and still run dry."
+ },
+ {
+  "id": "f49",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "Has social media done more harm than good?",
+  "pt": "As redes sociais fizeram mais mal do que bem?",
+  "ajuda": "On the one hand,... On the other hand,... All things considered,...",
+  "modelo": "On the one hand, it has helped people find jobs and old friends. On the other hand, it has made us less patient. All things considered, I think the harm comes from how much we use it."
+ },
+ {
+  "id": "f50",
+  "nivel": "B2",
+  "capacidade": "relatar",
+  "t": "Describe a time you had to give someone bad news.",
+  "pt": "Descreva uma vez em que você precisou dar uma má notícia.",
+  "ajuda": "I had to tell... that... I started by... He asked me if...",
+  "modelo": "I once had to tell a colleague that her project had been canceled. I started by saying that the decision had nothing to do with her work. She asked me if there was anything she could do, and we made a plan together."
+ },
+ {
+  "id": "f51",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "How should a city deal with traffic?",
+  "pt": "Como uma cidade deveria lidar com o trânsito?",
+  "ajuda": "The first step should be... Rather than..., ... This would lead to...",
+  "modelo": "The first step should be better buses, because people won't leave their cars without a good option. Rather than building more roads, I would give buses their own lanes. This would lead to shorter trips for everyone."
+ },
+ {
+  "id": "f52",
+  "nivel": "B2",
+  "capacidade": "registro",
+  "t": "What's a commonly held belief you think is wrong?",
+  "pt": "Que crença comum você acha errada?",
+  "ajuda": "People tend to believe that... In fact,... What they forget is...",
+  "modelo": "People tend to believe that you can't learn a language after forty. In fact, adults learn grammar faster than children. What they forget is that children practice all day long."
+ },
+ {
+  "id": "f53",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "Make the case for or against tipping.",
+  "pt": "Argumente a favor ou contra a gorjeta.",
+  "ajuda": "I'm against... because... Supporters say... However,...",
+  "modelo": "I'm against tipping because a salary shouldn't depend on a customer's mood. Supporters say it rewards good service. However, there is good service in places where nobody tips."
+ },
+ {
+  "id": "f54",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "t": "Tell me about a negotiation, big or small, that you handled well.",
+  "pt": "Conte sobre uma negociação, grande ou pequena, que você conduziu bem.",
+  "ajuda": "I was trying to... They wanted..., so I offered... We ended up...",
+  "modelo": "I was trying to rent an apartment that was a little too expensive. The owner wanted a long contract, so I offered to sign for two years if he lowered the rent. We ended up meeting in the middle."
+ },
+ {
+  "id": "f55",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "What should schools teach that they don't teach now?",
+  "pt": "O que as escolas deveriam ensinar e não ensinam?",
+  "ajuda": "Schools should... What's missing is... If students learned...",
+  "modelo": "Schools should teach students how to manage money. What's missing is practice, not theory. If students learned to plan a month's budget at fifteen, fewer adults would be in debt."
+ },
+ {
+  "id": "f56",
+  "nivel": "B2",
+  "capacidade": "apresentacao",
+  "t": "How has your industry changed, and where is it heading?",
+  "pt": "Como a sua área mudou, e para onde ela vai?",
+  "ajuda": "Over the last ten years,... What used to be... is now... I expect...",
+  "modelo": "Over the last ten years, my industry has moved almost entirely online. What used to be a phone call is now a message. I expect the simple tasks to disappear, but not the difficult conversations."
+ },
+ {
+  "id": "f57",
+  "nivel": "B2",
+  "capacidade": "relatar",
+  "t": "Describe a mistake that taught you something.",
+  "pt": "Descreva um erro que ensinou alguma coisa a você.",
+  "ajuda": "I had assumed that... It turned out that... Since then, I've...",
+  "modelo": "I had assumed that my client had read the contract, so I never mentioned the deadline. It turned out that he hadn't, and we lost a week. Since then, I've always summed up the important points in an email."
+ },
+ {
+  "id": "f58",
+  "nivel": "B2",
+  "capacidade": "hipoteses",
+  "t": "If you could change one law, which would it be?",
+  "pt": "Se você pudesse mudar uma lei, qual seria?",
+  "ajuda": "If I could change..., I would... It would mean that... Of course,...",
+  "modelo": "If I could change one law, I would give parents the same amount of leave. It would mean that nobody had to choose between a job and a baby. Of course, small companies would need some help."
+ },
+ {
+  "id": "f59",
+  "nivel": "B2",
+  "capacidade": "reunioes",
+  "t": "What makes someone a good leader?",
+  "pt": "O que faz de alguém um bom líder?",
+  "ajuda": "A good leader is someone who... It's not about..., but... The best one I've had...",
+  "modelo": "A good leader is someone who listens before deciding. It takes courage to say “I was wrong” in front of the team. The best boss I've had did that twice, and we trusted her more each time."
+ },
+ {
+  "id": "f60",
+  "nivel": "B2",
+  "capacidade": "comparar",
+  "t": "Is it better to rent or to buy a home?",
+  "pt": "É melhor alugar ou comprar uma casa?",
+  "ajuda": "It depends on... Buying makes sense if... Renting gives you...",
+  "modelo": "It depends on how long you plan to stay. Buying makes sense if you're sure about the city and have some savings. Renting gives you freedom, and that has a value too."
+ }
+]

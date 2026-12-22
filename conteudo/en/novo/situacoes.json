@@ -1,0 +1,1395 @@
+[
+ {
+  "id": "rp-nao-entendi",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "titulo": "Não entendi o atendente",
+  "voz": "f",
+  "papel": "Você está na recepção de um curso em Toronto, e a atendente fala rápido demais.",
+  "nos": {
+   "a": {
+    "t": "Hi! Did you bring your ID and proof of address?",
+    "pt": "Oi! Você trouxe o documento e o comprovante de endereço?",
+    "opcoes": [
+     {
+      "t": "Sorry, I didn't understand nothing.",
+      "pt": "Desculpe, não entendi nada.",
+      "vai": "b",
+      "quase": "Sorry, I didn't understand.",
+      "motivo": "Com didn't, “nada” é anything: I didn't understand anything."
+     },
+     {
+      "t": "Repeat, please.",
+      "pt": "Repita, por favor.",
+      "vai": "b",
+      "quase": "Could you repeat that, please?",
+      "motivo": "Sozinho, repeat soa como ordem. Could you... é um pedido."
+     },
+     {
+      "t": "Sorry, could you repeat that, please?",
+      "pt": "Desculpe, pode repetir, por favor?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Of course. Do you have your ID?",
+    "pt": "Claro. Você está com o documento?",
+    "opcoes": [
+     {
+      "t": "Yes, I have here.",
+      "pt": "Sim, tenho aqui.",
+      "vai": "c",
+      "quase": "Yes, I have it here.",
+      "motivo": "Have pede o que se tem: I have it."
+     },
+     {
+      "t": "Yes, I have it here.",
+      "pt": "Sim, está aqui comigo.",
+      "vai": "c"
+     },
+     {
+      "t": "Yes, here it is.",
+      "pt": "Sim, está aqui.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Great. And do you have proof of address?",
+    "pt": "Ótimo. E o comprovante de endereço?",
+    "livre": {
+     "pede": "Pergunte o que quer dizer “proof of address”.",
+     "aceita": [
+      "what does",
+      "what is",
+      "what's",
+      "what’s",
+      "mean"
+     ],
+     "recusa": [
+      "what means"
+     ],
+     "modelo": "What does “proof of address” mean?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "It's a paper with your name and address, like a phone bill.",
+    "pt": "É um papel com o seu nome e endereço, como uma conta de telefone.",
+    "opcoes": [
+     {
+      "t": "Ah, I understanded.",
+      "pt": "Ah, entendi.",
+      "vai": "e",
+      "quase": "Ah, I understand now.",
+      "motivo": "Understand é irregular: o passado é understood."
+     },
+     {
+      "t": "Oh, I see. I have a phone bill at home.",
+      "pt": "Ah, entendi. Tenho uma conta de telefone em casa.",
+      "vai": "e"
+     },
+     {
+      "t": "So a phone bill is okay?",
+      "pt": "Então uma conta de telefone serve?",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Perfect. You can bring it tomorrow, before five.",
+    "pt": "Perfeito. Você pode trazer amanhã, antes das cinco.",
+    "opcoes": [
+     {
+      "t": "Until five tomorrow?",
+      "pt": "Até as cinco, amanhã?",
+      "vai": "f",
+      "quase": "By five tomorrow?",
+      "motivo": "“Até” de prazo é by. Until diz quanto tempo algo dura."
+     },
+     {
+      "t": "Tomorrow, before five. Thank you!",
+      "pt": "Amanhã, antes das cinco. Valeu!",
+      "vai": "f"
+     },
+     {
+      "t": "Before five tomorrow. Got it, thanks.",
+      "pt": "Antes das cinco, amanhã. Entendi, valeu.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Exactly. See you tomorrow!",
+    "pt": "Isso mesmo. Até amanhã!",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-loja",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "titulo": "A camiseta não serviu",
+  "voz": "m",
+  "papel": "Você está no provador de uma loja em Miami, e a camiseta média ficou pequena.",
+  "nos": {
+   "a": {
+    "t": "How's the T-shirt?",
+    "pt": "E a camiseta?",
+    "opcoes": [
+     {
+      "t": "It's too small. Do you have a large?",
+      "pt": "Ficou pequena demais. Tem a grande?",
+      "vai": "b"
+     },
+     {
+      "t": "It's too small. I want a bigger.",
+      "pt": "Ficou pequena demais. Quero uma maior.",
+      "vai": "b",
+      "quase": "It's too small. Can I try a bigger one?",
+      "motivo": "Sem o nome da coisa, entra one: a bigger one."
+     },
+     {
+      "t": "It's small for me. Can I try a large?",
+      "pt": "Está pequena para mim. Posso provar a grande?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Sure. Here's a large. Is that one better?",
+    "pt": "Claro. Aqui está a grande. Essa ficou melhor?",
+    "opcoes": [
+     {
+      "t": "Yes, it's more good.",
+      "pt": "Ficou, está melhor.",
+      "vai": "c",
+      "quase": "Yes, it's better.",
+      "motivo": "Good vira better, nunca more good."
+     },
+     {
+      "t": "Yes, it fits perfectly.",
+      "pt": "Ficou, serviu certinho.",
+      "vai": "c"
+     },
+     {
+      "t": "Yes, this one is great.",
+      "pt": "Ficou, esta está ótima.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Great! We also have it in black and in gray.",
+    "pt": "Ótimo! Também temos em preto e em cinza.",
+    "livre": {
+     "pede": "Pergunte quanto custa a camiseta.",
+     "aceita": [
+      "how much"
+     ],
+     "recusa": [
+      "how many",
+      "how much costs"
+     ],
+     "modelo": "How much is it?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "It's twenty-five dollars, or two for forty.",
+    "pt": "São vinte e cinco dólares, ou duas por quarenta.",
+    "opcoes": [
+     {
+      "t": "I'll take two, please. One black and one gray.",
+      "pt": "Vou levar duas, por favor. Uma preta e uma cinza.",
+      "vai": "e"
+     },
+     {
+      "t": "Just one, please.",
+      "pt": "Só uma, por favor.",
+      "vai": "e"
+     },
+     {
+      "t": "I'll to take one.",
+      "pt": "Vou levar uma.",
+      "vai": "e",
+      "quase": "I'll take one.",
+      "motivo": "Depois de will, o verbo vem sem to."
+     }
+    ]
+   },
+   "e": {
+    "t": "All right. Cash or card?",
+    "pt": "Certo. Dinheiro ou cartão?",
+    "opcoes": [
+     {
+      "t": "In card, please.",
+      "pt": "No cartão, por favor.",
+      "vai": "f",
+      "quase": "By card, please.",
+      "motivo": "Forma de pagamento pede by: by card."
+     },
+     {
+      "t": "Card, please.",
+      "pt": "Cartão, por favor.",
+      "vai": "f"
+     },
+     {
+      "t": "I'll pay by card.",
+      "pt": "Vou pagar com cartão.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Here's your receipt. Have a great day!",
+    "pt": "Aqui está o recibo. Tenha um ótimo dia!",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-farmacia",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "titulo": "Dor de garganta",
+  "voz": "f",
+  "papel": "Você está com dor de garganta e entra numa farmácia em Chicago.",
+  "nos": {
+   "a": {
+    "t": "Hello. How can I help you?",
+    "pt": "Olá. Como posso ajudar?",
+    "opcoes": [
+     {
+      "t": "I'm with pain in the throat.",
+      "pt": "Estou com dor na garganta.",
+      "vai": "b",
+      "quase": "I have a sore throat.",
+      "motivo": "“Estar com” uma dor é have: I have a sore throat."
+     },
+     {
+      "t": "I have a sore throat. Do you have anything for it?",
+      "pt": "Estou com dor de garganta. Tem alguma coisa para isso?",
+      "vai": "b"
+     },
+     {
+      "t": "My throat hurts a lot.",
+      "pt": "Minha garganta dói muito.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "I see. How long have you had it?",
+    "pt": "Certo. Há quanto tempo você está assim?",
+    "opcoes": [
+     {
+      "t": "Since Monday.",
+      "pt": "Desde segunda.",
+      "vai": "c"
+     },
+     {
+      "t": "There are three days.",
+      "pt": "Há três dias.",
+      "vai": "c",
+      "quase": "For three days.",
+      "motivo": "Há quanto tempo se diz com for: for three days."
+     },
+     {
+      "t": "For three days.",
+      "pt": "Há três dias.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Do you have a fever?",
+    "pt": "Você está com febre?",
+    "opcoes": [
+     {
+      "t": "No, I don't, but I have a cough.",
+      "pt": "Não, mas estou com tosse.",
+      "vai": "d"
+     },
+     {
+      "t": "No, I'm not, but I have a cough.",
+      "pt": "Não, mas estou com tosse.",
+      "vai": "d",
+      "quase": "No, I don't, but I have a cough.",
+      "motivo": "A pergunta é com do; a resposta curta também."
+     },
+     {
+      "t": "A little, at night.",
+      "pt": "Um pouco, à noite.",
+      "vai": "d"
+     }
+    ]
+   },
+   "d": {
+    "t": "Are you allergic to any medicine?",
+    "pt": "Você tem alergia a algum remédio?",
+    "livre": {
+     "pede": "Diga que você tem alergia a penicilina.",
+     "aceita": [
+      "allergic to penicillin",
+      "penicillin allergy",
+      "allergy to penicillin"
+     ],
+     "recusa": [
+      "not allergic",
+      "don't",
+      "no allergy",
+      "n’t"
+     ],
+     "modelo": "Yes, I'm allergic to penicillin.",
+     "vai": "e"
+    }
+   },
+   "e": {
+    "t": "Okay. Take one of these every eight hours, after meals.",
+    "pt": "Certo. Tome um destes a cada oito horas, depois das refeições.",
+    "opcoes": [
+     {
+      "t": "How long should I take it?",
+      "pt": "Por quanto tempo eu devo tomar?",
+      "vai": "f"
+     },
+     {
+      "t": "How many days I should take it?",
+      "pt": "Quantos dias eu devo tomar?",
+      "vai": "f",
+      "quase": "How many days should I take it?",
+      "motivo": "Na pergunta, should vem antes do sujeito."
+     },
+     {
+      "t": "Every eight hours, after meals. For how many days?",
+      "pt": "De oito em oito horas, depois das refeições. Por quantos dias?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "For five days. If it doesn't get better, see a doctor.",
+    "pt": "Por cinco dias. Se não melhorar, procure um médico.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-trem",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "titulo": "O trem errado",
+  "voz": "m",
+  "papel": "Você saiu de Nova York no trem errado e fala com o funcionário.",
+  "nos": {
+   "a": {
+    "t": "Tickets, please. Hmm, this ticket is for Philadelphia.",
+    "pt": "Passagens, por favor. Hum, esta passagem é para a Filadélfia.",
+    "opcoes": [
+     {
+      "t": "Yes. Isn't this the train to Philadelphia?",
+      "pt": "Sim. Este não é o trem para a Filadélfia?",
+      "vai": "b"
+     },
+     {
+      "t": "Yes. I took the wrong train?",
+      "pt": "Sim. Peguei o trem errado?",
+      "vai": "b",
+      "quase": "Yes. Did I take the wrong train?",
+      "motivo": "A pergunta no passado leva did: did I take."
+     },
+     {
+      "t": "That's right. Am I on the wrong train?",
+      "pt": "Isso. Estou no trem errado?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "You are. This one goes to Boston.",
+    "pt": "Está. Este vai para Boston.",
+    "livre": {
+     "pede": "Pergunte onde você deve descer.",
+     "aceita": [
+      "where should i get off",
+      "where do i get off",
+      "where can i get off",
+      "where do i have to get off",
+      "where do i need to get off",
+      "where should i change",
+      "where can i change"
+     ],
+     "recusa": [
+      "get down"
+     ],
+     "modelo": "Where should I get off?",
+     "vai": "c"
+    }
+   },
+   "c": {
+    "t": "Get off at the next stop, Stamford, and take a train back to New York.",
+    "pt": "Desça na próxima parada, Stamford, e pegue um trem de volta para Nova York.",
+    "opcoes": [
+     {
+      "t": "I need to buy other ticket?",
+      "pt": "Preciso comprar outra passagem?",
+      "vai": "d",
+      "quase": "Do I need to buy another ticket?",
+      "motivo": "Uma outra é another; e a pergunta começa com do."
+     },
+     {
+      "t": "Which platform is it?",
+      "pt": "De qual plataforma sai?",
+      "vai": "d"
+     },
+     {
+      "t": "Do I need a new ticket?",
+      "pt": "Preciso de outra passagem?",
+      "vai": "d"
+     }
+    ]
+   },
+   "d": {
+    "t": "Your ticket is still good. Just go to platform two.",
+    "pt": "A sua passagem ainda vale. É só ir para a plataforma dois.",
+    "opcoes": [
+     {
+      "t": "So I get off in Stamford and go in platform two.",
+      "pt": "Então eu desço em Stamford e vou na plataforma dois.",
+      "vai": "e",
+      "quase": "So I get off in Stamford and go to platform two.",
+      "motivo": "Ir a um lugar é go to."
+     },
+     {
+      "t": "Platform two, got it. When's the next train?",
+      "pt": "Plataforma dois, entendi. Quando sai o próximo trem?",
+      "vai": "e"
+     },
+     {
+      "t": "So I get off in Stamford and go to platform two.",
+      "pt": "Então eu desço em Stamford e vou para a plataforma dois.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "The next one leaves at ten forty, so you'll have fifteen minutes.",
+    "pt": "O próximo sai às dez e quarenta, então você vai ter quinze minutos.",
+    "opcoes": [
+     {
+      "t": "Thanks! You saved my day.",
+      "pt": "Valeu! Você salvou o meu dia.",
+      "vai": "f"
+     },
+     {
+      "t": "Thank you so much for your help.",
+      "pt": "Agradeço muito a sua ajuda.",
+      "vai": "f"
+     },
+     {
+      "t": "Thank you for help me.",
+      "pt": "Agradeço por me ajudar.",
+      "vai": "f",
+      "quase": "Thank you for helping me.",
+      "motivo": "Depois de for, o verbo leva -ing."
+     }
+    ]
+   },
+   "f": {
+    "t": "No problem. It happens every day.",
+    "pt": "Sem problema. Acontece todo dia.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-convite",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "titulo": "Um jantar que não dá",
+  "voz": "f",
+  "papel": "Uma colega convida você para jantar no sábado e insiste. Você não pode.",
+  "nos": {
+   "a": {
+    "t": "I'm having a dinner at my place on Saturday. You have to come!",
+    "pt": "Vou dar um jantar lá em casa no sábado. Você tem que ir!",
+    "opcoes": [
+     {
+      "t": "Sorry, I don't can on Saturday.",
+      "pt": "Desculpe, no sábado eu não posso.",
+      "vai": "b",
+      "quase": "Sorry, I can't on Saturday.",
+      "motivo": "Can já faz a negativa: can't."
+     },
+     {
+      "t": "Thanks for the invitation, but I can't on Saturday.",
+      "pt": "Agradeço o convite, mas no sábado eu não posso.",
+      "vai": "b"
+     },
+     {
+      "t": "I'd love to, but I already have plans.",
+      "pt": "Eu adoraria, mas já tenho compromisso.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Oh, come on! Just for an hour?",
+    "pt": "Ah, vai! Só uma horinha?",
+    "livre": {
+     "pede": "Recuse com um motivo: é o aniversário da sua mãe.",
+     "aceita": [
+      "mother's birthday",
+      "mom's birthday",
+      "mother’s birthday",
+      "mom’s birthday",
+      "birthday of my mother"
+     ],
+     "recusa": [
+      "i can come",
+      "i'll come",
+      "isn't my",
+      "not my"
+     ],
+     "modelo": "I really can't. It's my mother's birthday.",
+     "vai": "c"
+    }
+   },
+   "c": {
+    "t": "Oh, then you can't miss it. What a shame, though.",
+    "pt": "Ah, então não dá para faltar. Mas que pena.",
+    "opcoes": [
+     {
+      "t": "How about next Saturday?",
+      "pt": "Que tal no outro sábado?",
+      "vai": "d"
+     },
+     {
+      "t": "Maybe we can have lunch during the week.",
+      "pt": "Talvez a gente possa almoçar durante a semana.",
+      "vai": "d"
+     },
+     {
+      "t": "Let's to do it another day.",
+      "pt": "Vamos fazer isso outro dia.",
+      "vai": "d",
+      "quase": "Let's do it another day.",
+      "motivo": "Depois de let's, o verbo vem sem to."
+     }
+    ]
+   },
+   "d": {
+    "t": "Good idea! I'm free for lunch on Wednesday, or for dinner next Saturday.",
+    "pt": "Boa ideia! Estou livre para almoçar na quarta, ou para jantar no outro sábado.",
+    "opcoes": [
+     {
+      "t": "Wednesday is good to me.",
+      "pt": "Quarta é bom para mim.",
+      "vai": "e",
+      "quase": "Wednesday is good for me.",
+      "motivo": "Bom para alguém: good for."
+     },
+     {
+      "t": "Next Saturday is perfect. What can I bring?",
+      "pt": "No outro sábado está perfeito. O que eu levo?",
+      "vai": "e"
+     },
+     {
+      "t": "Wednesday works for me.",
+      "pt": "Quarta está bom para mim.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Great, see you then! And happy birthday to your mom.",
+    "pt": "Ótimo, até lá! E parabéns para a sua mãe.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-conserto",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "titulo": "O chuveiro parou",
+  "voz": "m",
+  "papel": "O chuveiro da casa que você alugou em Austin parou. Você liga para o técnico.",
+  "nos": {
+   "a": {
+    "t": "Hello, what's the problem?",
+    "pt": "Alô, qual é o problema?",
+    "opcoes": [
+     {
+      "t": "There's no hot water in the shower.",
+      "pt": "Não tem água quente no chuveiro.",
+      "vai": "b"
+     },
+     {
+      "t": "The shower stopped working this morning.",
+      "pt": "O chuveiro parou de funcionar hoje de manhã.",
+      "vai": "b"
+     },
+     {
+      "t": "The shower isn't work.",
+      "pt": "O chuveiro não funciona.",
+      "vai": "b",
+      "quase": "The shower isn't working.",
+      "motivo": "Depois de isn't, o verbo leva -ing."
+     }
+    ]
+   },
+   "b": {
+    "t": "Is there any water at all, or is it just cold?",
+    "pt": "Não sai água nenhuma, ou só sai fria?",
+    "opcoes": [
+     {
+      "t": "There's water, but it's cold.",
+      "pt": "Sai água, mas é fria.",
+      "vai": "c"
+     },
+     {
+      "t": "Have water, but it's cold.",
+      "pt": "Tem água, mas é fria.",
+      "vai": "c",
+      "quase": "There's water, but it's cold.",
+      "motivo": "“Tem”, de existir, é there is."
+     },
+     {
+      "t": "It's just cold.",
+      "pt": "Só sai fria.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "It's probably the heater. I can come on Thursday.",
+    "pt": "Deve ser o aquecedor. Posso ir na quinta.",
+    "livre": {
+     "pede": "Peça para ele vir antes, hoje ou amanhã.",
+     "aceita": [
+      "today",
+      "tomorrow",
+      "sooner",
+      "earlier",
+      "before thursday"
+     ],
+     "recusa": [
+      "not today",
+      "not tomorrow",
+      "can't today",
+      "can't tomorrow"
+     ],
+     "modelo": "Could you come today or tomorrow?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Well, I could come tomorrow at eight in the morning.",
+    "pt": "Bom, eu poderia ir amanhã às oito da manhã.",
+    "opcoes": [
+     {
+      "t": "Eight is perfect. How much do you charge?",
+      "pt": "Às oito está perfeito. Quanto você cobra?",
+      "vai": "e"
+     },
+     {
+      "t": "That works. How much will it cost?",
+      "pt": "Pode ser. Quanto vai custar?",
+      "vai": "e"
+     },
+     {
+      "t": "That works. How much costs?",
+      "pt": "Pode ser. Quanto custa?",
+      "vai": "e",
+      "quase": "That works. How much does it cost?",
+      "motivo": "A pergunta pede does it: how much does it cost?"
+     }
+    ]
+   },
+   "e": {
+    "t": "The visit is seventy dollars. If I fix the heater, you only pay for the repair.",
+    "pt": "A visita custa setenta dólares. Se eu consertar o aquecedor, você só paga o conserto.",
+    "opcoes": [
+     {
+      "t": "Okay. Please call me when you're on your way.",
+      "pt": "Certo. Me ligue quando estiver a caminho, por favor.",
+      "vai": "f"
+     },
+     {
+      "t": "Okay. Please call to me before you come.",
+      "pt": "Certo. Me ligue antes de vir, por favor.",
+      "vai": "f",
+      "quase": "Okay. Please call me before you come.",
+      "motivo": "Call não leva to: call me."
+     },
+     {
+      "t": "That's fine. See you tomorrow at eight.",
+      "pt": "Tudo bem. Até amanhã às oito.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Will do. And please don't open the heater!",
+    "pt": "Pode deixar. E, por favor, não abra o aquecedor!",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-devolucao",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "titulo": "Sem a nota fiscal",
+  "voz": "f",
+  "papel": "Você quer devolver um fone de ouvido com defeito, mas perdeu a nota.",
+  "nos": {
+   "a": {
+    "t": "Hi. What can I do for you?",
+    "pt": "Oi. Em que posso ajudar?",
+    "opcoes": [
+     {
+      "t": "I want to devolve these headphones.",
+      "pt": "Quero devolver este fone.",
+      "vai": "b",
+      "quase": "I'd like to return these headphones.",
+      "motivo": "Devolver na loja é return. Devolve é outra coisa."
+     },
+     {
+      "t": "I'd like to return these headphones. The left side doesn't work.",
+      "pt": "Quero devolver este fone. O lado esquerdo não funciona.",
+      "vai": "b"
+     },
+     {
+      "t": "I bought these last week, and one side stopped working.",
+      "pt": "Comprei este fone na semana passada, e um lado parou de funcionar.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "I'm sorry about that. Do you have the receipt?",
+    "pt": "Sinto muito. Você tem a nota fiscal?",
+    "opcoes": [
+     {
+      "t": "I'm afraid I lost it, but I paid by card.",
+      "pt": "Infelizmente eu perdi, mas paguei com cartão.",
+      "vai": "c"
+     },
+     {
+      "t": "I don't have it, but I can show you the payment on my phone.",
+      "pt": "Não tenho, mas posso mostrar o pagamento no celular.",
+      "vai": "c"
+     },
+     {
+      "t": "I losed it, but I paid by card.",
+      "pt": "Eu perdi, mas paguei com cartão.",
+      "vai": "c",
+      "quase": "I lost it, but I paid by card.",
+      "motivo": "Lose é irregular: lost."
+     }
+    ]
+   },
+   "c": {
+    "t": "Normally we can't accept returns without a receipt.",
+    "pt": "Normalmente não aceitamos devolução sem a nota.",
+    "livre": {
+     "pede": "Pergunte se o extrato do cartão serve como prova.",
+     "aceita": [
+      "statement",
+      "card payment",
+      "proof of payment",
+      "proof of purchase",
+      "as proof"
+     ],
+     "recusa": [
+      "i don't have",
+      "i can't show"
+     ],
+     "modelo": "Could you accept my card statement as proof?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "I can accept that, but only for an exchange, not a refund.",
+    "pt": "Isso eu aceito, mas só para troca, não para reembolso.",
+    "opcoes": [
+     {
+      "t": "I prefer the money than an exchange.",
+      "pt": "Prefiro o dinheiro à troca.",
+      "vai": "f",
+      "quase": "I'd rather have the money than an exchange.",
+      "motivo": "Prefer não combina com than: I'd rather... than."
+     },
+     {
+      "t": "I'd rather have a refund. Could I speak to the manager?",
+      "pt": "Prefiro o reembolso. Posso falar com a gerência?",
+      "vai": "f"
+     },
+     {
+      "t": "An exchange is fine, as long as the new pair works.",
+      "pt": "Pode ser troca, desde que o novo funcione.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Let's test them before you leave. Here you go.",
+    "pt": "Vamos testar antes de você sair. Aqui está.",
+    "fim": true
+   },
+   "f": {
+    "t": "I'm the manager, actually. I can give you store credit for the full price.",
+    "pt": "Na verdade, a gerente sou eu. Posso dar um crédito na loja, no valor total.",
+    "opcoes": [
+     {
+      "t": "All right, I'll take the credit. How long do I have to use it?",
+      "pt": "Está bem, aceito o crédito. Quanto tempo eu tenho para usar?",
+      "vai": "g"
+     },
+     {
+      "t": "Okay, I accept to take the credit.",
+      "pt": "Certo, aceito ficar com o crédito.",
+      "vai": "g",
+      "quase": "Okay, I'll take the credit.",
+      "motivo": "Accept não leva to + verbo."
+     },
+     {
+      "t": "Does the credit have an expiration date?",
+      "pt": "O crédito tem prazo de validade?",
+      "vai": "g"
+     }
+    ]
+   },
+   "g": {
+    "t": "It's good for a year. Here's your card.",
+    "pt": "Vale por um ano. Aqui está o seu cartão.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-opiniao",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "titulo": "A reunião pede a sua opinião",
+  "voz": "m",
+  "papel": "Um colega propõe fechar a loja aos domingos. Você discorda.",
+  "nos": {
+   "a": {
+    "t": "So, I think we should close on Sundays. What do you think?",
+    "pt": "Então, acho que deveríamos fechar aos domingos. O que você acha?",
+    "opcoes": [
+     {
+      "t": "I understand why, but I disagree.",
+      "pt": "Entendo o motivo, mas discordo.",
+      "vai": "b"
+     },
+     {
+      "t": "I see your point, but I'm not sure that's a good idea.",
+      "pt": "Entendo o seu lado, mas não sei se é uma boa ideia.",
+      "vai": "b"
+     },
+     {
+      "t": "I understand, but I'm not agree.",
+      "pt": "Entendo, mas não concordo.",
+      "vai": "b",
+      "quase": "I understand, but I don't agree.",
+      "motivo": "Agree é verbo: I don't agree."
+     }
+    ]
+   },
+   "b": {
+    "t": "Why not? Everyone is exhausted by the weekend.",
+    "pt": "Por que não? Todo mundo chega exausto no fim de semana.",
+    "opcoes": [
+     {
+      "t": "That's true, and we need to fix it. But Sunday is our busiest day.",
+      "pt": "É verdade, e precisamos resolver isso. Mas domingo é o nosso dia mais cheio.",
+      "vai": "c"
+     },
+     {
+      "t": "You're right about that, but we'd lose a lot of customers.",
+      "pt": "Nisso você tem razão, mas perderíamos muitos clientes.",
+      "vai": "c"
+     },
+     {
+      "t": "Is true, but Sunday is our busiest day.",
+      "pt": "É verdade, mas domingo é o nosso dia mais cheio.",
+      "vai": "c",
+      "quase": "That's true, but Sunday is our busiest day.",
+      "motivo": "Falta o sujeito: that's true."
+     }
+    ]
+   },
+   "c": {
+    "t": "Hmm. So what do you suggest?",
+    "pt": "Hum. Então o que você sugere?",
+    "livre": {
+     "pede": "Sugira fechar na segunda em vez do domingo.",
+     "aceita": [
+      "monday"
+     ],
+     "recusa": [
+      "not monday",
+      "not on monday",
+      "n't close on monday"
+     ],
+     "modelo": "What if we closed on Mondays instead?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Mondays? But that's when the deliveries come.",
+    "pt": "Na segunda? Mas é quando chegam as entregas.",
+    "opcoes": [
+     {
+      "t": "What if one person came in just for the deliveries?",
+      "pt": "E se uma pessoa viesse só para as entregas?",
+      "vai": "e"
+     },
+     {
+      "t": "We can to ask them to come on Tuesday.",
+      "pt": "Podemos pedir para virem na terça.",
+      "vai": "e",
+      "quase": "We can ask them to come on Tuesday.",
+      "motivo": "Depois de can, o verbo vem sem to."
+     },
+     {
+      "t": "We could ask them to come on Tuesday.",
+      "pt": "Podemos pedir para virem na terça.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "That could work. Should we try it for a month?",
+    "pt": "Pode funcionar. Testamos por um mês?",
+    "opcoes": [
+     {
+      "t": "Sounds good. Let's decide after we see the results.",
+      "pt": "Boa. Vamos decidir depois de ver os resultados.",
+      "vai": "f"
+     },
+     {
+      "t": "Yes. After we will see the results, we decide.",
+      "pt": "Sim. Depois que virmos os resultados, decidimos.",
+      "vai": "f",
+      "quase": "Yes. After we see the results, we'll decide.",
+      "motivo": "Depois de after, presente, sem will."
+     },
+     {
+      "t": "Yes, and then we can compare the numbers.",
+      "pt": "Sim, e depois comparamos os números.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Deal. I'll talk to the rest of the team.",
+    "pt": "Fechado. Vou falar com o resto da equipe.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-aluguel",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "titulo": "O contrato do apartamento",
+  "voz": "f",
+  "papel": "Você vai alugar um apartamento, e a dona pede três meses de depósito.",
+  "nos": {
+   "a": {
+    "t": "I'd need three months' rent as a deposit before you move in.",
+    "pt": "Eu precisaria de três meses de aluguel como depósito antes da mudança.",
+    "opcoes": [
+     {
+      "t": "May I ask why it's three months?",
+      "pt": "Posso perguntar por que são três meses?",
+      "vai": "b"
+     },
+     {
+      "t": "Why you need three months?",
+      "pt": "Por que você precisa de três meses?",
+      "vai": "b",
+      "quase": "Why do you need three months?",
+      "motivo": "A pergunta pede do antes do sujeito."
+     },
+     {
+      "t": "That's more than I expected. Is there a reason?",
+      "pt": "É mais do que eu esperava. Tem algum motivo?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "The last tenant left without paying. I have to protect myself.",
+    "pt": "O último inquilino saiu sem pagar. Preciso me proteger.",
+    "opcoes": [
+     {
+      "t": "That must have been hard. My last landlord can speak for me.",
+      "pt": "Deve ter sido difícil. O dono do último apartamento pode falar por mim.",
+      "vai": "c"
+     },
+     {
+      "t": "I understand. I can show you proof of income and a reference.",
+      "pt": "Entendo. Posso mostrar comprovante de renda e uma referência.",
+      "vai": "c"
+     },
+     {
+      "t": "I understand, but I always pay in day.",
+      "pt": "Entendo, mas eu sempre pago em dia.",
+      "vai": "c",
+      "quase": "I understand, but I always pay on time.",
+      "motivo": "Pagar em dia é pay on time."
+     }
+    ]
+   },
+   "c": {
+    "t": "That helps. What did you have in mind?",
+    "pt": "Isso ajuda. O que você tinha em mente?",
+    "livre": {
+     "pede": "Proponha um mês de depósito.",
+     "aceita": [
+      "one month",
+      "1 month",
+      "a month's",
+      "a month’s",
+      "one-month"
+     ],
+     "recusa": [
+      "not one month",
+      "no deposit",
+      "more than one month"
+     ],
+     "modelo": "Would you accept one month's rent as a deposit?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "One month is too little for me. I could do two.",
+    "pt": "Um mês é pouco para mim. Eu aceitaria dois.",
+    "opcoes": [
+     {
+      "t": "Two months is okay if I can pay it in two parts.",
+      "pt": "Dois meses está bom, se eu puder pagar em duas partes.",
+      "vai": "e"
+     },
+     {
+      "t": "Okay, but when do you devolve the money?",
+      "pt": "Certo, mas quando você devolve o dinheiro?",
+      "vai": "e",
+      "quase": "Okay, but when do I get the money back?",
+      "motivo": "Receber de volta é get back. Devolve é falso amigo."
+     },
+     {
+      "t": "I can do two, as long as the lease says when I get it back.",
+      "pt": "Aceito dois, desde que o contrato diga quando eu recebo de volta.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "That sounds fair. Anything else?",
+    "pt": "Parece justo. Mais alguma coisa?",
+    "opcoes": [
+     {
+      "t": "Could you put this by written?",
+      "pt": "Você pode pôr isso por escrito?",
+      "vai": "f",
+      "quase": "Could you put this in writing?",
+      "motivo": "Por escrito é in writing."
+     },
+     {
+      "t": "I'd like to have it in the lease before I sign.",
+      "pt": "Quero isso no contrato antes de assinar.",
+      "vai": "f"
+     },
+     {
+      "t": "Could you put all of that in writing?",
+      "pt": "Você pode pôr tudo isso por escrito?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Of course. I'll send you the new version tonight.",
+    "pt": "Claro. Mando a versão nova hoje à noite.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-negociar",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "titulo": "O cliente quer desconto",
+  "voz": "m",
+  "papel": "Um cliente quer 20% de desconto e metade do prazo. Quem vende o serviço é você.",
+  "nos": {
+   "a": {
+    "t": "We're ready to sign, but we'd need twenty percent off.",
+    "pt": "Estamos prontos para assinar, mas precisaríamos de vinte por cento de desconto.",
+    "opcoes": [
+     {
+      "t": "Impossible. We don't give discounts.",
+      "pt": "Impossível. Não damos desconto.",
+      "vai": "b",
+      "quase": "I'm afraid we can't go that low.",
+      "motivo": "Impossible fecha a conversa. Uma recusa leve deixa espaço para trocar."
+     },
+     {
+      "t": "Twenty percent is difficult. What's behind that number?",
+      "pt": "Vinte por cento é difícil. De onde vem esse número?",
+      "vai": "b"
+     },
+     {
+      "t": "I'd like to help. Could you tell me more about your budget?",
+      "pt": "Quero ajudar. Você pode falar mais do seu orçamento?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "That's all we have left for this year. And we need it in three weeks.",
+    "pt": "É tudo o que nos resta este ano. E precisamos em três semanas.",
+    "opcoes": [
+     {
+      "t": "We could lower the price if the deadline stayed at six weeks.",
+      "pt": "Poderíamos baixar o preço se o prazo continuasse em seis semanas.",
+      "vai": "c"
+     },
+     {
+      "t": "If price is the issue, we could start with a smaller package.",
+      "pt": "Se o problema é o preço, podemos começar com um pacote menor.",
+      "vai": "c"
+     },
+     {
+      "t": "If you will give us more time, we can lower the price.",
+      "pt": "Se vocês nos derem mais tempo, podemos baixar o preço.",
+      "vai": "c",
+      "quase": "If you give us more time, we can lower the price.",
+      "motivo": "Depois de if, presente, sem will."
+     }
+    ]
+   },
+   "c": {
+    "t": "Hmm. What would you need from us to get to ten percent?",
+    "pt": "Hum. O que você precisaria de nós para chegar a dez por cento?",
+    "livre": {
+     "pede": "Aceite 10% em troca de metade do pagamento adiantado.",
+     "aceita": [
+      "up front",
+      "upfront",
+      "in advance",
+      "advance payment",
+      "before we start"
+     ],
+     "recusa": [
+      "not up front",
+      "no advance",
+      "without an advance"
+     ],
+     "modelo": "We could do ten percent if you paid half up front.",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Half up front is fine. But the deadline really matters to us.",
+    "pt": "Metade adiantada está bem. Mas o prazo é muito importante para nós.",
+    "opcoes": [
+     {
+      "t": "We can make an effort for deliver in three weeks.",
+      "pt": "Podemos nos esforçar para entregar em três semanas.",
+      "vai": "e",
+      "quase": "We can make an effort to deliver in three weeks.",
+      "motivo": "Para + verbo é to: an effort to deliver."
+     },
+     {
+      "t": "We could deliver the first part in three weeks and the rest in six.",
+      "pt": "Podemos entregar a primeira parte em três semanas e o resto em seis.",
+      "vai": "e"
+     },
+     {
+      "t": "What do you absolutely need by week three?",
+      "pt": "Do que vocês precisam sem falta até a terceira semana?",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "The website by week three. The rest can wait.",
+    "pt": "O site até a terceira semana. O resto pode esperar.",
+    "opcoes": [
+     {
+      "t": "Okay, it's combined.",
+      "pt": "Certo, está combinado.",
+      "vai": "f",
+      "quase": "Okay, we have a deal.",
+      "motivo": "“Combinado” é we have a deal, ou agreed."
+     },
+     {
+      "t": "So: ten percent off, half up front, the website in three weeks, and the rest in six.",
+      "pt": "Então: dez por cento de desconto, metade adiantada, o site em três semanas e o resto em seis.",
+      "vai": "f"
+     },
+     {
+      "t": "Let me put that in an email so we're on the same page.",
+      "pt": "Vou pôr isso num e-mail para ficar claro para os dois lados.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Perfect. Send it over, and I'll sign today.",
+    "pt": "Perfeito. Mande, e eu assino hoje.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ },
+ {
+  "id": "rp-voo",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "titulo": "Cancelado de madrugada",
+  "voz": "f",
+  "papel": "Seu voo foi cancelado de madrugada, e a companhia oferece só um voucher.",
+  "nos": {
+   "a": {
+    "t": "I'm sorry about the cancellation. Here's a thirty-dollar meal voucher.",
+    "pt": "Sinto muito pelo cancelamento. Aqui está um voucher de trinta dólares para refeição.",
+    "opcoes": [
+     {
+      "t": "That's not enough! I know my rights!",
+      "pt": "Isso não basta! Eu conheço os meus direitos!",
+      "vai": "b",
+      "quase": "I'm afraid that's not enough. What else can you offer?",
+      "motivo": "Assim soa como briga. Diga o que falta e pergunte o que mais há."
+     },
+     {
+      "t": "I appreciate it, but that doesn't solve the problem.",
+      "pt": "Agradeço, mas isso não resolve o problema.",
+      "vai": "b"
+     },
+     {
+      "t": "Thank you, but I also need a place to sleep and a new flight.",
+      "pt": "Agradeço, mas também preciso de um lugar para dormir e de outro voo.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "The cancellation was due to weather, so we don't cover hotels.",
+    "pt": "O cancelamento foi por causa do tempo, então não cobrimos hotel.",
+    "livre": {
+     "pede": "Conteste: os outros voos estão saindo normalmente.",
+     "aceita": [
+      "other flights",
+      "other planes",
+      "other airlines",
+      "flights are leaving",
+      "flights are still"
+     ],
+     "recusa": [
+      "aren't leaving",
+      "are canceled",
+      "are cancelled",
+      "not leaving"
+     ],
+     "modelo": "But other flights are leaving on time. Could you check the reason again?",
+     "vai": "c"
+    }
+   },
+   "c": {
+    "t": "Let me check. You're right: it says crew shortage.",
+    "pt": "Deixe-me verificar. Tem razão: aqui diz falta de tripulação.",
+    "opcoes": [
+     {
+      "t": "Then you have to pay me the hotel.",
+      "pt": "Então vocês têm que me pagar o hotel.",
+      "vai": "d",
+      "quase": "Then I'd like you to pay for the hotel.",
+      "motivo": "Pagar uma coisa é pay for; e you have to soa como ordem."
+     },
+     {
+      "t": "In that case, what are my options?",
+      "pt": "Nesse caso, quais são as minhas opções?",
+      "vai": "d"
+     },
+     {
+      "t": "Then the airline is responsible, so I'd like a hotel for tonight.",
+      "pt": "Então a responsabilidade é da companhia, e eu quero um hotel para esta noite.",
+      "vai": "d"
+     }
+    ]
+   },
+   "d": {
+    "t": "I can book you a hotel, and there's a flight tomorrow at noon.",
+    "pt": "Posso reservar um hotel, e tem um voo amanhã ao meio-dia.",
+    "opcoes": [
+     {
+      "t": "Could you put me on the first flight out, even with another airline?",
+      "pt": "Você pode me colocar no primeiro voo, mesmo de outra companhia?",
+      "vai": "e"
+     },
+     {
+      "t": "I have a meeting at ten. Is there anything earlier?",
+      "pt": "Tenho uma reunião às dez. Tem alguma coisa mais cedo?",
+      "vai": "e"
+     },
+     {
+      "t": "I need of an earlier flight.",
+      "pt": "Preciso de um voo mais cedo.",
+      "vai": "e",
+      "quase": "I need an earlier flight.",
+      "motivo": "Need não leva of."
+     }
+    ]
+   },
+   "e": {
+    "t": "There's one at six with a partner airline. It has one seat left.",
+    "pt": "Tem um às seis, de uma companhia parceira. Resta um lugar.",
+    "opcoes": [
+     {
+      "t": "Perfect. Please send me the hotel and the flight in writing.",
+      "pt": "Perfeito. Me mande o hotel e o voo por escrito, por favor.",
+      "vai": "f"
+     },
+     {
+      "t": "I stay with it. Could you confirm by email?",
+      "pt": "Fico com ele. Você pode confirmar por e-mail?",
+      "vai": "f",
+      "quase": "I'll take it. Could you confirm by email?",
+      "motivo": "Aceitar uma oferta na hora: I'll take it."
+     },
+     {
+      "t": "I'll take it. Could you confirm everything by email?",
+      "pt": "Fico com ele. Você pode confirmar tudo por e-mail?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Done. The shuttle to the hotel leaves in five minutes.",
+    "pt": "Pronto. O transporte para o hotel sai em cinco minutos.",
+    "fim": true
+   }
+  },
+  "inicio": "a"
+ }
+]

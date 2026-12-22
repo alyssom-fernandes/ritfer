@@ -1,0 +1,1853 @@
+[
+ {
+  "id": "make-do",
+  "nivel": "A2",
+  "titulo": "make × do",
+  "regra": "Make para o que se cria ou decide (a mistake, a decision); do para tarefa e favor (the dishes, homework).",
+  "contraste": [
+   "I did a mistake.",
+   "I made a mistake."
+  ],
+  "itens": [
+   {
+    "f": "I ___ a mistake in the report.",
+    "pt": "Cometi um erro no relatório.",
+    "o": [
+     "took",
+     "did",
+     "made"
+    ],
+    "c": 2,
+    "e": "Erro pede make: make a mistake."
+   },
+   {
+    "f": "Who's going to ___ the dishes tonight?",
+    "pt": "Quem vai lavar a louça hoje à noite?",
+    "o": [
+     "do",
+     "make",
+     "take"
+    ],
+    "c": 0,
+    "e": "Louça é tarefa de casa: do the dishes."
+   },
+   {
+    "f": "Can you ___ me a favor?",
+    "pt": "Você pode me fazer um favor?",
+    "o": [
+     "do",
+     "make",
+     "give"
+    ],
+    "c": 0,
+    "e": "Favor pede do: do me a favor."
+   },
+   {
+    "f": "We have to ___ a decision by Friday.",
+    "pt": "Precisamos tomar uma decisão até sexta.",
+    "o": [
+     "make",
+     "do"
+    ],
+    "c": 0,
+    "e": "Decisão pede make: make a decision."
+   },
+   {
+    "f": "I need to ___ a phone call.",
+    "pt": "Preciso fazer uma ligação.",
+    "o": [
+     "do",
+     "make"
+    ],
+    "c": 1,
+    "e": "Ligação pede make: make a phone call."
+   },
+   {
+    "f": "My son ___ his homework before dinner.",
+    "pt": "Meu filho faz a lição de casa antes do jantar.",
+    "o": [
+     "makes",
+     "does",
+     "takes"
+    ],
+    "c": 1,
+    "e": "Lição de casa é tarefa: do homework."
+   },
+   {
+    "f": "Don't ___ so much noise!",
+    "pt": "Não façam tanto barulho!",
+    "o": [
+     "make",
+     "do"
+    ],
+    "c": 0,
+    "e": "Barulho é algo que se produz: make noise."
+   },
+   {
+    "f": "He ___ a lot of money last year.",
+    "pt": "Ele ganhou muito dinheiro no ano passado.",
+    "o": [
+     "did",
+     "made"
+    ],
+    "c": 1,
+    "e": "Ganhar dinheiro trabalhando é make money."
+   }
+  ]
+ },
+ {
+  "id": "say-tell",
+  "nivel": "A2",
+  "titulo": "say × tell",
+  "regra": "Tell leva a pessoa logo depois (tell me); say leva o que foi dito, ou to + pessoa.",
+  "contraste": [
+   "She said me the truth.",
+   "She told me the truth."
+  ],
+  "itens": [
+   {
+    "f": "She ___ me the truth.",
+    "pt": "Ela me disse a verdade.",
+    "o": [
+     "said",
+     "told",
+     "spoke"
+    ],
+    "c": 1,
+    "e": "Com a pessoa logo depois (me), é tell."
+   },
+   {
+    "f": "He ___ that he was tired.",
+    "pt": "Ele disse que estava cansado.",
+    "o": [
+     "told",
+     "talked",
+     "said"
+    ],
+    "c": 2,
+    "e": "Sem a pessoa a quem se diz, é say."
+   },
+   {
+    "f": "What did you ___ to her?",
+    "pt": "O que você disse para ela?",
+    "o": [
+     "tell",
+     "say"
+    ],
+    "c": 1,
+    "e": "Com to antes da pessoa, é say."
+   },
+   {
+    "f": "Can you ___ me your name again?",
+    "pt": "Pode me dizer o seu nome de novo?",
+    "o": [
+     "say",
+     "speak",
+     "tell"
+    ],
+    "c": 2,
+    "e": "Me vem logo depois: tell me."
+   },
+   {
+    "f": "They ___ us a funny story.",
+    "pt": "Eles nos contaram uma história engraçada.",
+    "o": [
+     "told",
+     "said"
+    ],
+    "c": 0,
+    "e": "Contar uma história a alguém: tell."
+   },
+   {
+    "f": "My boss ___, “Good job!”",
+    "pt": "Meu chefe disse: “Bom trabalho!”",
+    "o": [
+     "said",
+     "told"
+    ],
+    "c": 0,
+    "e": "Para citar a fala, usa-se say."
+   },
+   {
+    "f": "I ___ him to wait outside.",
+    "pt": "Eu disse para ele esperar lá fora.",
+    "o": [
+     "told",
+     "said",
+     "spoke"
+    ],
+    "c": 0,
+    "e": "Pedir que alguém faça algo: tell + pessoa + to."
+   },
+   {
+    "f": "Don't ___ anything yet.",
+    "pt": "Não diga nada ainda.",
+    "o": [
+     "tell",
+     "say",
+     "talk"
+    ],
+    "c": 1,
+    "e": "Sem pessoa depois do verbo: say anything."
+   }
+  ]
+ },
+ {
+  "id": "comparativos",
+  "nivel": "A2",
+  "titulo": "taller, more expensive",
+  "regra": "Adjetivo curto ganha -er; longo leva more. Depois vem than.",
+  "contraste": [
+   "She is more tall than me.",
+   "She is taller than me."
+  ],
+  "itens": [
+   {
+    "f": "My sister is ___ than me.",
+    "pt": "Minha irmã é mais alta do que eu.",
+    "o": [
+     "tallest",
+     "more tall",
+     "taller"
+    ],
+    "c": 2,
+    "e": "Tall é curto: ganha -er."
+   },
+   {
+    "f": "This phone is ___ than the old one.",
+    "pt": "Este celular é mais caro do que o antigo.",
+    "o": [
+     "more expensive",
+     "expensiver",
+     "most expensive"
+    ],
+    "c": 0,
+    "e": "Expensive é longo: leva more."
+   },
+   {
+    "f": "Today is hotter ___ yesterday.",
+    "pt": "Hoje está mais quente do que ontem.",
+    "o": [
+     "then",
+     "than",
+     "that"
+    ],
+    "c": 1,
+    "e": "“Do que”, na comparação, é than."
+   },
+   {
+    "f": "The bus is ___ than the subway, but it's slower.",
+    "pt": "O ônibus é mais barato do que o metrô, mas é mais lento.",
+    "o": [
+     "more cheap",
+     "cheaper"
+    ],
+    "c": 1,
+    "e": "Cheap é curto: cheaper."
+   },
+   {
+    "f": "This exercise is ___ than the first one.",
+    "pt": "Este exercício é mais fácil do que o primeiro.",
+    "o": [
+     "easier",
+     "more easy"
+    ],
+    "c": 0,
+    "e": "Terminado em -y: o y vira -ier."
+   },
+   {
+    "f": "My English is ___ now than last year.",
+    "pt": "Meu inglês está melhor agora do que no ano passado.",
+    "o": [
+     "more good",
+     "better",
+     "gooder"
+    ],
+    "c": 1,
+    "e": "Good muda de forma: better."
+   },
+   {
+    "f": "The traffic is ___ on Fridays.",
+    "pt": "O trânsito é pior às sextas.",
+    "o": [
+     "more bad",
+     "badder",
+     "worse"
+    ],
+    "c": 2,
+    "e": "Bad muda de forma: worse."
+   },
+   {
+    "f": "Is the red one as good ___ the blue one?",
+    "pt": "O vermelho é tão bom quanto o azul?",
+    "o": [
+     "as",
+     "than",
+     "like"
+    ],
+    "c": 0,
+    "e": "Igualdade: as... as."
+   }
+  ]
+ },
+ {
+  "id": "preposicoes-tempo",
+  "nivel": "A1",
+  "titulo": "in, on, at: o tempo",
+  "regra": "At com hora; on com dia e data; in com mês, ano e parte do dia.",
+  "contraste": [
+   "I work in Monday.",
+   "I work on Monday."
+  ],
+  "itens": [
+   {
+    "f": "The class starts ___ nine o'clock.",
+    "pt": "A aula começa às nove.",
+    "o": [
+     "on",
+     "in",
+     "at"
+    ],
+    "c": 2,
+    "e": "Hora pede at."
+   },
+   {
+    "f": "I work ___ Mondays.",
+    "pt": "Eu trabalho às segundas.",
+    "o": [
+     "on",
+     "in",
+     "at"
+    ],
+    "c": 0,
+    "e": "Dia da semana pede on."
+   },
+   {
+    "f": "My birthday is ___ July.",
+    "pt": "Meu aniversário é em julho.",
+    "o": [
+     "at",
+     "in",
+     "on"
+    ],
+    "c": 1,
+    "e": "Mês pede in."
+   },
+   {
+    "f": "The meeting is ___ March 10th.",
+    "pt": "A reunião é em 10 de março.",
+    "o": [
+     "at",
+     "in",
+     "on"
+    ],
+    "c": 2,
+    "e": "Data com o dia pede on."
+   },
+   {
+    "f": "She was born ___ 1998.",
+    "pt": "Ela nasceu em 1998.",
+    "o": [
+     "in",
+     "on"
+    ],
+    "c": 0,
+    "e": "Ano pede in."
+   },
+   {
+    "f": "I drink coffee ___ the morning.",
+    "pt": "Eu tomo café de manhã.",
+    "o": [
+     "at",
+     "on",
+     "in"
+    ],
+    "c": 2,
+    "e": "Parte do dia pede in: in the morning."
+   },
+   {
+    "f": "What are you doing ___ next week?",
+    "pt": "O que você vai fazer na semana que vem?",
+    "o": [
+     "on",
+     "—",
+     "in"
+    ],
+    "c": 1,
+    "e": "Com next, last e this não entra preposição."
+   },
+   {
+    "f": "I can't sleep ___ night.",
+    "pt": "Não consigo dormir à noite.",
+    "o": [
+     "in",
+     "at",
+     "on"
+    ],
+    "c": 1,
+    "e": "Night é exceção: at night."
+   }
+  ]
+ },
+ {
+  "id": "preposicoes-lugar",
+  "nivel": "A1",
+  "titulo": "in, on, at: o lugar",
+  "regra": "In: dentro; on: encostado, rua e transporte grande; at: ponto ou endereço.",
+  "contraste": [
+   "The keys are in the table.",
+   "The keys are on the table."
+  ],
+  "itens": [
+   {
+    "f": "The keys are ___ the table, next to the phone.",
+    "pt": "As chaves estão em cima da mesa, do lado do telefone.",
+    "o": [
+     "on",
+     "in",
+     "at"
+    ],
+    "c": 0,
+    "e": "Em cima, encostado: on."
+   },
+   {
+    "f": "The milk is ___ the fridge door.",
+    "pt": "O leite está na porta da geladeira.",
+    "o": [
+     "at",
+     "in"
+    ],
+    "c": 1,
+    "e": "Guardado dentro de um espaço: in."
+   },
+   {
+    "f": "I live ___ Brazil.",
+    "pt": "Eu moro no Brasil.",
+    "o": [
+     "in",
+     "at",
+     "on"
+    ],
+    "c": 0,
+    "e": "País e cidade pedem in."
+   },
+   {
+    "f": "She's waiting ___ the bus stop.",
+    "pt": "Ela está esperando no ponto de ônibus.",
+    "o": [
+     "on",
+     "at"
+    ],
+    "c": 1,
+    "e": "Um ponto no mapa: at."
+   },
+   {
+    "f": "I met her ___ the train to Boston.",
+    "pt": "Eu a conheci no trem para Boston.",
+    "o": [
+     "at",
+     "on"
+    ],
+    "c": 1,
+    "e": "Trem, ônibus e avião: on."
+   },
+   {
+    "f": "I live ___ 25 Main Street.",
+    "pt": "Eu moro na rua Main, número 25.",
+    "o": [
+     "in",
+     "on",
+     "at"
+    ],
+    "c": 2,
+    "e": "Endereço com número: at."
+   },
+   {
+    "f": "There's a nice picture ___ the wall.",
+    "pt": "Tem um quadro bonito na parede.",
+    "o": [
+     "at",
+     "on",
+     "in"
+    ],
+    "c": 1,
+    "e": "Encostado na superfície: on."
+   },
+   {
+    "f": "My office is ___ the third floor.",
+    "pt": "Meu escritório fica no terceiro andar.",
+    "o": [
+     "on",
+     "in",
+     "at"
+    ],
+    "c": 0,
+    "e": "Andar pede on."
+   }
+  ]
+ },
+ {
+  "id": "passiva",
+  "nivel": "B1",
+  "titulo": "A casa foi construída: was built",
+  "regra": "Be + particípio. By só quando importa dizer quem fez.",
+  "contraste": [
+   "The house built in 1990.",
+   "The house was built in 1990."
+  ],
+  "itens": [
+   {
+    "f": "This house ___ in 1990.",
+    "pt": "Esta casa foi construída em 1990.",
+    "o": [
+     "is built",
+     "was built",
+     "built"
+    ],
+    "c": 1,
+    "e": "A casa não constrói: was + built."
+   },
+   {
+    "f": "These shoes ___ in Italy.",
+    "pt": "Estes sapatos são feitos na Itália.",
+    "o": [
+     "are made",
+     "make",
+     "are making"
+    ],
+    "c": 0,
+    "e": "Os sapatos recebem a ação: are + made."
+   },
+   {
+    "f": "The meeting ___ until next week.",
+    "pt": "A reunião foi adiada para a semana que vem.",
+    "o": [
+     "was postponing",
+     "postponed",
+     "was postponed"
+    ],
+    "c": 2,
+    "e": "Alguém adiou a reunião: was + particípio."
+   },
+   {
+    "f": "The song was written ___ her brother in one night.",
+    "pt": "A música foi escrita pelo irmão dela numa noite.",
+    "o": [
+     "of",
+     "from",
+     "by"
+    ],
+    "c": 2,
+    "e": "Quem fez entra com by."
+   },
+   {
+    "f": "English ___ in many countries.",
+    "pt": "Fala-se inglês em muitos países.",
+    "o": [
+     "is spoken",
+     "speaks",
+     "is speaking"
+    ],
+    "c": 0,
+    "e": "O inglês é falado: is + spoken."
+   },
+   {
+    "f": "My bike was ___ last night.",
+    "pt": "Roubaram a minha bicicleta ontem à noite.",
+    "o": [
+     "stolen",
+     "stole"
+    ],
+    "c": 0,
+    "e": "Depois de was vem o particípio: stolen."
+   },
+   {
+    "f": "The packages will ___ tomorrow.",
+    "pt": "Os pacotes vão ser entregues amanhã.",
+    "o": [
+     "delivered",
+     "be delivered",
+     "deliver"
+    ],
+    "c": 1,
+    "e": "No futuro: will be + particípio."
+   },
+   {
+    "f": "The results ___ yesterday.",
+    "pt": "Os resultados foram anunciados ontem.",
+    "o": [
+     "was announced",
+     "were announced"
+    ],
+    "c": 1,
+    "e": "Results é plural: were."
+   }
+  ]
+ },
+ {
+  "id": "modais",
+  "nivel": "A2",
+  "titulo": "can, should, must",
+  "regra": "Depois de can, should e must, o verbo vem sem to e sem -s.",
+  "contraste": [
+   "You should to rest.",
+   "You should rest."
+  ],
+  "itens": [
+   {
+    "f": "You should ___ more water.",
+    "pt": "Você deveria beber mais água.",
+    "o": [
+     "drinking",
+     "to drink",
+     "drink"
+    ],
+    "c": 2,
+    "e": "Depois de should, verbo sem to."
+   },
+   {
+    "f": "She can ___ three languages.",
+    "pt": "Ela sabe falar três línguas.",
+    "o": [
+     "to speak",
+     "speak",
+     "speaks"
+    ],
+    "c": 1,
+    "e": "Depois de can, verbo sem -s."
+   },
+   {
+    "f": "You ___ smoke here. It's not allowed.",
+    "pt": "Você não pode fumar aqui. É proibido.",
+    "o": [
+     "can't",
+     "don't can"
+    ],
+    "c": 0,
+    "e": "Can já faz a negativa: can't."
+   },
+   {
+    "f": "Can you ___ me with this bag?",
+    "pt": "Você pode me ajudar com esta mala?",
+    "o": [
+     "help",
+     "helping",
+     "to help"
+    ],
+    "c": 0,
+    "e": "Depois de can, verbo sem to."
+   },
+   {
+    "f": "You must ___ your seat belt.",
+    "pt": "Você tem que usar o cinto de segurança.",
+    "o": [
+     "wearing",
+     "to wear",
+     "wear"
+    ],
+    "c": 2,
+    "e": "Depois de must, verbo sem to."
+   },
+   {
+    "f": "I ___ go to the dentist tomorrow.",
+    "pt": "Tenho que ir ao dentista amanhã.",
+    "o": [
+     "have to",
+     "have",
+     "must to"
+    ],
+    "c": 0,
+    "e": "Have to leva to; must, não."
+   },
+   {
+    "f": "You don't ___ come if you're tired.",
+    "pt": "Você não precisa vir se estiver cansado.",
+    "o": [
+     "have to",
+     "must"
+    ],
+    "c": 0,
+    "e": "“Não precisa” é don't have to."
+   },
+   {
+    "f": "He might ___ late today.",
+    "pt": "Talvez ele se atrase hoje.",
+    "o": [
+     "to be",
+     "be",
+     "is"
+    ],
+    "c": 1,
+    "e": "Depois de might, a forma base: be."
+   }
+  ]
+ },
+ {
+  "id": "futuro",
+  "nivel": "A2",
+  "titulo": "going to × will",
+  "regra": "Plano: going to. Decisão na hora: will. Combinado com hora: presente contínuo.",
+  "contraste": [
+   "I will to travel tomorrow.",
+   "I'm going to travel tomorrow."
+  ],
+  "itens": [
+   {
+    "f": "I'm going ___ a cake on Sunday.",
+    "pt": "Vou fazer um bolo no domingo.",
+    "o": [
+     "make",
+     "to make",
+     "making"
+    ],
+    "c": 1,
+    "e": "Plano: be going to + verbo."
+   },
+   {
+    "f": "The phone is ringing. I'll ___ it!",
+    "pt": "O telefone está tocando. Eu atendo!",
+    "o": [
+     "to get",
+     "getting",
+     "get"
+    ],
+    "c": 2,
+    "e": "Depois de will, verbo sem to."
+   },
+   {
+    "f": "Look at those clouds! It's ___ rain.",
+    "pt": "Olhe essas nuvens! Vai chover.",
+    "o": [
+     "going to",
+     "will",
+     "go to"
+    ],
+    "c": 0,
+    "e": "O sinal está à vista: is going to."
+   },
+   {
+    "f": "We ___ dinner with my parents tonight at eight.",
+    "pt": "Vamos jantar com os meus pais hoje às oito.",
+    "o": [
+     "going to have",
+     "will having",
+     "are having"
+    ],
+    "c": 2,
+    "e": "Combinado com hora: presente contínuo."
+   },
+   {
+    "f": "That bag looks heavy. I ___ you with it.",
+    "pt": "Essa mala parece pesada. Eu te ajudo.",
+    "o": [
+     "will help",
+     "am helping",
+     "help"
+    ],
+    "c": 0,
+    "e": "Decidido agora: will."
+   },
+   {
+    "f": "What ___ you going to do after work?",
+    "pt": "O que você vai fazer depois do trabalho?",
+    "o": [
+     "will",
+     "are",
+     "do"
+    ],
+    "c": 1,
+    "e": "Going to pede o verbo be: are you."
+   },
+   {
+    "f": "She ___ be late, so let's start.",
+    "pt": "Ela vai se atrasar, então vamos começar.",
+    "o": [
+     "will going to",
+     "is going to"
+    ],
+    "c": 1,
+    "e": "Ou will, ou be going to: nunca os dois."
+   },
+   {
+    "f": "I think Brazil ___ win.",
+    "pt": "Acho que o Brasil vai ganhar.",
+    "o": [
+     "is going",
+     "goes to",
+     "will"
+    ],
+    "c": 2,
+    "e": "Opinião sobre o futuro: will + verbo."
+   }
+  ]
+ },
+ {
+  "id": "ing",
+  "nivel": "B1",
+  "titulo": "enjoy cooking × want to cook",
+  "regra": "Enjoy, finish, mind e preposição pedem -ing; want, decide e hope pedem to.",
+  "contraste": [
+   "I enjoy to cook.",
+   "I enjoy cooking."
+  ],
+  "itens": [
+   {
+    "f": "I enjoy ___ for friends.",
+    "pt": "Gosto de cozinhar para os amigos.",
+    "o": [
+     "cooking",
+     "cook",
+     "to cook"
+    ],
+    "c": 0,
+    "e": "Enjoy pede -ing."
+   },
+   {
+    "f": "She decided ___ her job.",
+    "pt": "Ela decidiu sair do emprego.",
+    "o": [
+     "quitting",
+     "to quit",
+     "quit"
+    ],
+    "c": 1,
+    "e": "Decide pede to + verbo."
+   },
+   {
+    "f": "Thanks for ___ me.",
+    "pt": "Obrigado por me ajudar.",
+    "o": [
+     "helping",
+     "help",
+     "to help"
+    ],
+    "c": 0,
+    "e": "Depois de preposição (for), -ing."
+   },
+   {
+    "f": "Have you finished ___ the report?",
+    "pt": "Você terminou de escrever o relatório?",
+    "o": [
+     "writing",
+     "to write"
+    ],
+    "c": 0,
+    "e": "Finish pede -ing."
+   },
+   {
+    "f": "We hope ___ you soon.",
+    "pt": "Esperamos ver você em breve.",
+    "o": [
+     "seeing",
+     "to see"
+    ],
+    "c": 1,
+    "e": "Hope pede to + verbo."
+   },
+   {
+    "f": "He left without ___ goodbye.",
+    "pt": "Ele foi embora sem se despedir.",
+    "o": [
+     "to say",
+     "saying",
+     "say"
+    ],
+    "c": 1,
+    "e": "Depois de without, -ing."
+   },
+   {
+    "f": "Would you mind ___ the door?",
+    "pt": "Você se importa de fechar a porta?",
+    "o": [
+     "closing",
+     "to close"
+    ],
+    "c": 0,
+    "e": "Mind pede -ing."
+   },
+   {
+    "f": "I'm interested in ___ more about it.",
+    "pt": "Tenho interesse em saber mais sobre isso.",
+    "o": [
+     "learning",
+     "to learn",
+     "learn"
+    ],
+    "c": 0,
+    "e": "Depois de in, -ing."
+   }
+  ]
+ },
+ {
+  "id": "used-to",
+  "nivel": "B1",
+  "titulo": "used to × be used to",
+  "regra": "Used to + verbo: costumava. Be used to + -ing: estar acostumado.",
+  "contraste": [
+   "I use to play soccer when I was a kid.",
+   "I used to play soccer when I was a kid."
+  ],
+  "itens": [
+   {
+    "f": "I ___ live in Curitiba, but now I live here.",
+    "pt": "Eu morava em Curitiba, mas agora moro aqui.",
+    "o": [
+     "use to",
+     "am used to",
+     "used to"
+    ],
+    "c": 2,
+    "e": "Costumava e não acontece mais: used to."
+   },
+   {
+    "f": "She's used to ___ early.",
+    "pt": "Ela está acostumada a acordar cedo.",
+    "o": [
+     "got up",
+     "getting up",
+     "get up"
+    ],
+    "c": 1,
+    "e": "Be used to pede -ing."
+   },
+   {
+    "f": "My father ___ smoke, but he stopped.",
+    "pt": "Meu pai fumava, mas parou.",
+    "o": [
+     "is used to",
+     "used to"
+    ],
+    "c": 1,
+    "e": "Hábito que acabou: used to."
+   },
+   {
+    "f": "I'm not ___ this weather yet.",
+    "pt": "Ainda não estou acostumado com este clima.",
+    "o": [
+     "use to",
+     "used to"
+    ],
+    "c": 1,
+    "e": "Estar acostumado: be used to."
+   },
+   {
+    "f": "There ___ be a bakery on this corner.",
+    "pt": "Tinha uma padaria nesta esquina.",
+    "o": [
+     "use to",
+     "was used to",
+     "used to"
+    ],
+    "c": 2,
+    "e": "Existia e não existe mais: there used to be."
+   },
+   {
+    "f": "It took me a while to get used to ___ on the left.",
+    "pt": "Demorei para me acostumar a dirigir do lado esquerdo.",
+    "o": [
+     "driving",
+     "drive"
+    ],
+    "c": 0,
+    "e": "Get used to pede -ing."
+   },
+   {
+    "f": "We ___ go there every summer when we were kids.",
+    "pt": "A gente ia lá todo verão quando era criança.",
+    "o": [
+     "are used to",
+     "got used to",
+     "used to"
+    ],
+    "c": 2,
+    "e": "Costume do passado: used to + verbo."
+   },
+   {
+    "f": "Are you used to ___ alone?",
+    "pt": "Você está acostumado a morar sozinho?",
+    "o": [
+     "live",
+     "living",
+     "lived"
+    ],
+    "c": 1,
+    "e": "Be used to pede -ing."
+   }
+  ]
+ },
+ {
+  "id": "condicionais",
+  "nivel": "B1",
+  "titulo": "If I have × if I had",
+  "regra": "Possível: if + presente, depois will. Imaginado: if + passado, depois would.",
+  "contraste": [
+   "If I will have time, I'll call you.",
+   "If I have time, I'll call you."
+  ],
+  "itens": [
+   {
+    "f": "If I ___ time, I'll call you.",
+    "pt": "Se eu tiver tempo, te ligo.",
+    "o": [
+     "will have",
+     "had",
+     "have"
+    ],
+    "c": 2,
+    "e": "Depois de if, presente; o will fica do outro lado."
+   },
+   {
+    "f": "If it ___ tomorrow, we'll stay home.",
+    "pt": "Se chover amanhã, vamos ficar em casa.",
+    "o": [
+     "rains",
+     "will rain",
+     "rain"
+    ],
+    "c": 0,
+    "e": "If + presente: it rains, com -s."
+   },
+   {
+    "f": "If I were you, I ___ talk to her.",
+    "pt": "Se eu fosse você, falaria com ela.",
+    "o": [
+     "will",
+     "would"
+    ],
+    "c": 1,
+    "e": "Situação imaginada: would."
+   },
+   {
+    "f": "If we had a car, we ___ go there on weekends.",
+    "pt": "Se a gente tivesse carro, poderia ir lá nos fins de semana.",
+    "o": [
+     "could",
+     "can"
+    ],
+    "c": 0,
+    "e": "Imaginado: can vira could."
+   },
+   {
+    "f": "What would you do if you ___ the lottery?",
+    "pt": "O que você faria se ganhasse na loteria?",
+    "o": [
+     "win",
+     "won",
+     "would win"
+    ],
+    "c": 1,
+    "e": "Imaginado: if + passado."
+   },
+   {
+    "f": "I'll send it when I ___ home.",
+    "pt": "Eu mando quando chegar em casa.",
+    "o": [
+     "get",
+     "got",
+     "will get"
+    ],
+    "c": 0,
+    "e": "When segue a mesma regra: presente, sem will."
+   },
+   {
+    "f": "If you ___ hurry, you'll miss the bus.",
+    "pt": "Se você não se apressar, vai perder o ônibus.",
+    "o": [
+     "don't",
+     "won't"
+    ],
+    "c": 0,
+    "e": "Depois de if, presente: don't."
+   },
+   {
+    "f": "She'd be happier if she ___ closer to work.",
+    "pt": "Ela seria mais feliz se morasse mais perto do trabalho.",
+    "o": [
+     "lived",
+     "lives",
+     "would live"
+    ],
+    "c": 0,
+    "e": "Would de um lado, passado do outro."
+   }
+  ]
+ },
+ {
+  "id": "condicional-3",
+  "nivel": "B2",
+  "titulo": "If I had known",
+  "regra": "Passado que não aconteceu: if + had + particípio, depois would have + particípio.",
+  "contraste": [
+   "If I would know, I would have helped.",
+   "If I had known, I would have helped."
+  ],
+  "itens": [
+   {
+    "f": "If I ___ about it, I would have helped.",
+    "pt": "Se eu soubesse disso, teria ajudado.",
+    "o": [
+     "would know",
+     "have known",
+     "had known"
+    ],
+    "c": 2,
+    "e": "Não soube, e já passou: had known."
+   },
+   {
+    "f": "We would have arrived on time if we ___ earlier.",
+    "pt": "A gente teria chegado na hora se tivesse saído mais cedo.",
+    "o": [
+     "have left",
+     "would leave",
+     "had left"
+    ],
+    "c": 2,
+    "e": "Depois de if: had + particípio."
+   },
+   {
+    "f": "If you had called, I ___ you up.",
+    "pt": "Se você tivesse ligado, eu teria ido te buscar.",
+    "o": [
+     "will have picked",
+     "would have picked",
+     "had picked"
+    ],
+    "c": 1,
+    "e": "Resultado que não houve: would have + particípio."
+   },
+   {
+    "f": "She wouldn't have missed the train if she ___ the alarm.",
+    "pt": "Ela não teria perdido o trem se tivesse ouvido o alarme.",
+    "o": [
+     "has heard",
+     "had heard"
+    ],
+    "c": 1,
+    "e": "Depois de if, sobre o passado: had + particípio."
+   },
+   {
+    "f": "I ___ bought it if it had been cheaper.",
+    "pt": "Eu teria comprado se fosse mais barato.",
+    "o": [
+     "would have",
+     "had",
+     "would"
+    ],
+    "c": 0,
+    "e": "Would have + particípio: would have bought."
+   },
+   {
+    "f": "If they hadn't helped us, we ___ still be there.",
+    "pt": "Se não tivessem nos ajudado, a gente ainda estaria lá.",
+    "o": [
+     "had",
+     "would",
+     "will"
+    ],
+    "c": 1,
+    "e": "Resultado no presente: would + verbo."
+   },
+   {
+    "f": "You should ___ told me.",
+    "pt": "Você deveria ter me contado.",
+    "o": [
+     "have",
+     "be",
+     "had"
+    ],
+    "c": 0,
+    "e": "Sobre o passado: should have + particípio."
+   },
+   {
+    "f": "I wish I ___ harder in college.",
+    "pt": "Queria ter estudado mais na faculdade.",
+    "o": [
+     "had studied",
+     "have studied"
+    ],
+    "c": 0,
+    "e": "Wish sobre o passado: had + particípio."
+   }
+  ]
+ },
+ {
+  "id": "relativos",
+  "nivel": "B1",
+  "titulo": "who, which, that",
+  "regra": "Pessoa: who ou that. Coisa: which ou that. Lugar: where. Posse: whose.",
+  "contraste": [
+   "The man which called you is here.",
+   "The man who called you is here."
+  ],
+  "itens": [
+   {
+    "f": "The woman ___ lives upstairs is a doctor.",
+    "pt": "A mulher que mora em cima é médica.",
+    "o": [
+     "she",
+     "which",
+     "who"
+    ],
+    "c": 2,
+    "e": "Pessoa: who."
+   },
+   {
+    "f": "This is the book ___ changed my mind.",
+    "pt": "Este é o livro que me fez mudar de ideia.",
+    "o": [
+     "what",
+     "that",
+     "who"
+    ],
+    "c": 1,
+    "e": "Coisa: that ou which; nunca who nem what."
+   },
+   {
+    "f": "The restaurant ___ we had lunch was cheap.",
+    "pt": "O restaurante onde almoçamos era barato.",
+    "o": [
+     "which",
+     "where",
+     "that"
+    ],
+    "c": 1,
+    "e": "Lugar em que algo acontece: where."
+   },
+   {
+    "f": "That's the man ___ car was stolen.",
+    "pt": "Aquele é o homem que teve o carro roubado.",
+    "o": [
+     "whose",
+     "that",
+     "who"
+    ],
+    "c": 0,
+    "e": "O carro é dele: whose."
+   },
+   {
+    "f": "The movie we saw ___ really long.",
+    "pt": "O filme que a gente viu era muito longo.",
+    "o": [
+     "it was",
+     "was"
+    ],
+    "c": 1,
+    "e": "Movie já é o sujeito: não se repete com it."
+   },
+   {
+    "f": "Is there anyone here ___ speaks Portuguese?",
+    "pt": "Tem alguém aqui que fale português?",
+    "o": [
+     "who",
+     "which"
+    ],
+    "c": 0,
+    "e": "Pessoa: who."
+   },
+   {
+    "f": "Everything ___ he said was true.",
+    "pt": "Tudo o que ele disse era verdade.",
+    "o": [
+     "what",
+     "who",
+     "that"
+    ],
+    "c": 2,
+    "e": "Depois de everything, that; nunca what."
+   },
+   {
+    "f": "___ I need is a vacation.",
+    "pt": "O que eu preciso é de férias.",
+    "o": [
+     "What",
+     "That",
+     "Which"
+    ],
+    "c": 0,
+    "e": "“O que” no começo da frase: what."
+   }
+  ]
+ },
+ {
+  "id": "perguntas-indiretas",
+  "nivel": "B1",
+  "titulo": "Do you know where it is?",
+  "regra": "Pergunta dentro de outra frase: sujeito antes do verbo, sem do nem did.",
+  "contraste": [
+   "Do you know where is the bank?",
+   "Do you know where the bank is?"
+  ],
+  "itens": [
+   {
+    "f": "Do you know where ___?",
+    "pt": "Você sabe onde fica o banco?",
+    "o": [
+     "the bank is",
+     "is the bank",
+     "the bank"
+    ],
+    "c": 0,
+    "e": "Dentro de outra pergunta, o sujeito vem antes do verbo."
+   },
+   {
+    "f": "Can you tell me what time ___?",
+    "pt": "Pode me dizer a que horas abre?",
+    "o": [
+     "does it open",
+     "opens it",
+     "it opens"
+    ],
+    "c": 2,
+    "e": "Sem does: it opens."
+   },
+   {
+    "f": "I don't know why ___ angry.",
+    "pt": "Não sei por que ele está bravo.",
+    "o": [
+     "is he",
+     "he is"
+    ],
+    "c": 1,
+    "e": "Depois de I don't know, ordem de afirmação."
+   },
+   {
+    "f": "Could you tell me how much ___?",
+    "pt": "Poderia me dizer quanto custa isto?",
+    "o": [
+     "does this cost",
+     "this costs",
+     "costs this"
+    ],
+    "c": 1,
+    "e": "Sem does: this costs."
+   },
+   {
+    "f": "I wonder if ___ home.",
+    "pt": "Será que ela está em casa?",
+    "o": [
+     "she's",
+     "is she"
+    ],
+    "c": 0,
+    "e": "Pergunta de sim ou não: if + ordem normal."
+   },
+   {
+    "f": "Do you remember what ___?",
+    "pt": "Você lembra o que ele disse?",
+    "o": [
+     "did he say",
+     "he said",
+     "said he"
+    ],
+    "c": 1,
+    "e": "Sem did: he said."
+   },
+   {
+    "f": "Do you know ___ the store is open today?",
+    "pt": "Você sabe se a loja abre hoje?",
+    "o": [
+     "does",
+     "what",
+     "if"
+    ],
+    "c": 2,
+    "e": "“Se”, na pergunta indireta, é if."
+   },
+   {
+    "f": "Let me check when ___.",
+    "pt": "Deixa eu ver quando o trem sai.",
+    "o": [
+     "the train leaves",
+     "does the train leave"
+    ],
+    "c": 0,
+    "e": "Sem does: the train leaves."
+   }
+  ]
+ },
+ {
+  "id": "simples-continuo",
+  "nivel": "A1",
+  "titulo": "I work × I'm working",
+  "regra": "Hábito: I work. Agora: I'm working. Know, want e need ficam no simples.",
+  "contraste": [
+   "I'm knowing him.",
+   "I know him."
+  ],
+  "itens": [
+   {
+    "f": "I ___ to work every day.",
+    "pt": "Eu vou a pé para o trabalho todo dia.",
+    "o": [
+     "walking",
+     "walk",
+     "am walking"
+    ],
+    "c": 1,
+    "e": "Hábito (every day): presente simples."
+   },
+   {
+    "f": "Be quiet. The baby ___.",
+    "pt": "Silêncio. O bebê está dormindo.",
+    "o": [
+     "sleeps",
+     "is sleeping",
+     "sleep"
+    ],
+    "c": 1,
+    "e": "Está acontecendo agora: is + -ing."
+   },
+   {
+    "f": "I ___ him. He's my neighbor.",
+    "pt": "Eu conheço ele. É meu vizinho.",
+    "o": [
+     "am knowing",
+     "know"
+    ],
+    "c": 1,
+    "e": "Know não se usa com -ing."
+   },
+   {
+    "f": "What ___ right now?",
+    "pt": "O que você está fazendo agora?",
+    "o": [
+     "do you do",
+     "you are doing",
+     "are you doing"
+    ],
+    "c": 2,
+    "e": "Right now pede are you + -ing."
+   },
+   {
+    "f": "I ___ a glass of water, please.",
+    "pt": "Quero um copo de água, por favor.",
+    "o": [
+     "am wanting",
+     "want"
+    ],
+    "c": 1,
+    "e": "Want não se usa com -ing."
+   },
+   {
+    "f": "My parents ___ in Recife.",
+    "pt": "Meus pais moram em Recife.",
+    "o": [
+     "live",
+     "are live",
+     "living"
+    ],
+    "c": 0,
+    "e": "Situação que dura: presente simples."
+   },
+   {
+    "f": "Take an umbrella. It ___.",
+    "pt": "Leve um guarda-chuva. Está chovendo.",
+    "o": [
+     "rains",
+     "raining",
+     "is raining"
+    ],
+    "c": 2,
+    "e": "Agora: is + -ing."
+   },
+   {
+    "f": "He usually ___ at seven.",
+    "pt": "Ele costuma acordar às sete.",
+    "o": [
+     "is getting up",
+     "gets up"
+    ],
+    "c": 1,
+    "e": "Usually marca hábito: presente simples."
+   }
+  ]
+ },
+ {
+  "id": "quantificadores",
+  "nivel": "A1",
+  "titulo": "much, many, a few, a little",
+  "regra": "O que se conta: many, a few. O que não se conta: much, a little.",
+  "contraste": [
+   "I have much friends.",
+   "I have many friends."
+  ],
+  "itens": [
+   {
+    "f": "How ___ brothers do you have?",
+    "pt": "Quantos irmãos você tem?",
+    "o": [
+     "many",
+     "lot",
+     "much"
+    ],
+    "c": 0,
+    "e": "Irmãos se contam: many."
+   },
+   {
+    "f": "How ___ money do you need?",
+    "pt": "De quanto dinheiro você precisa?",
+    "o": [
+     "many",
+     "much",
+     "lot of"
+    ],
+    "c": 1,
+    "e": "Money não se conta: much."
+   },
+   {
+    "f": "There are ___ apples in the kitchen.",
+    "pt": "Tem algumas maçãs na cozinha.",
+    "o": [
+     "a few",
+     "much",
+     "a little"
+    ],
+    "c": 0,
+    "e": "Maçãs se contam: a few."
+   },
+   {
+    "f": "Can I have ___ milk in my coffee?",
+    "pt": "Pode pôr um pouco de leite no meu café?",
+    "o": [
+     "a little",
+     "many",
+     "a few"
+    ],
+    "c": 0,
+    "e": "Leite não se conta: a little."
+   },
+   {
+    "f": "We don't have ___ time.",
+    "pt": "Não temos muito tempo.",
+    "o": [
+     "much",
+     "many"
+    ],
+    "c": 0,
+    "e": "Time não se conta: much."
+   },
+   {
+    "f": "She has ___ of friends at school.",
+    "pt": "Ela tem muitos amigos na escola.",
+    "o": [
+     "many",
+     "a lot",
+     "much"
+    ],
+    "c": 1,
+    "e": "Antes de of, a lot: a lot of friends."
+   },
+   {
+    "f": "There isn't ___ bread. Let's buy more.",
+    "pt": "Não tem pão. Vamos comprar mais.",
+    "o": [
+     "no",
+     "some",
+     "any"
+    ],
+    "c": 2,
+    "e": "Na negativa, any."
+   },
+   {
+    "f": "Just ___ sugar, please.",
+    "pt": "Só um pouco de açúcar, por favor.",
+    "o": [
+     "a little",
+     "a few"
+    ],
+    "c": 0,
+    "e": "Açúcar não se conta: a little."
+   }
+  ]
+ },
+ {
+  "id": "his-her-your",
+  "nivel": "A1",
+  "titulo": "seu, dele, dela: your, his, her",
+  "regra": "Olhe quem é o dono: his, dele; her, dela; your, de você.",
+  "contraste": [
+   "Maria called your brother.",
+   "Maria called her brother."
+  ],
+  "itens": [
+   {
+    "f": "This is Maria, and this is ___ husband, Paulo.",
+    "pt": "Esta é a Maria, e este é o marido dela, o Paulo.",
+    "o": [
+     "your",
+     "his",
+     "her"
+    ],
+    "c": 2,
+    "e": "Marido da Maria: her."
+   },
+   {
+    "f": "Paulo cuts ___ own hair.",
+    "pt": "O Paulo corta o próprio cabelo.",
+    "o": [
+     "his",
+     "her",
+     "your"
+    ],
+    "c": 0,
+    "e": "O cabelo é do Paulo: his."
+   },
+   {
+    "f": "Hi, I'm Ana. And you? What's ___ name?",
+    "pt": "Oi, eu sou a Ana. E você? Qual é o seu nome?",
+    "o": [
+     "your",
+     "his",
+     "her"
+    ],
+    "c": 0,
+    "e": "A pergunta é para quem ouve: your."
+   },
+   {
+    "f": "My sister is looking for ___ glasses. She can't read without them.",
+    "pt": "Minha irmã está procurando os óculos dela. Ela não lê sem eles.",
+    "o": [
+     "his",
+     "her",
+     "its"
+    ],
+    "c": 1,
+    "e": "Os óculos são dela: her."
+   },
+   {
+    "f": "We painted ___ kitchen ourselves.",
+    "pt": "Nós mesmos pintamos a nossa cozinha.",
+    "o": [
+     "us",
+     "our"
+    ],
+    "c": 1,
+    "e": "De nós, antes do nome: our."
+   },
+   {
+    "f": "The dog is eating ___ food.",
+    "pt": "O cachorro está comendo a comida dele.",
+    "o": [
+     "it's",
+     "it",
+     "its"
+    ],
+    "c": 2,
+    "e": "De bicho ou coisa: its, sem apóstrofo."
+   },
+   {
+    "f": "My neighbors sold ___ car. They want a bike now.",
+    "pt": "Meus vizinhos venderam o carro deles. Agora querem uma bicicleta.",
+    "o": [
+     "they",
+     "them",
+     "their"
+    ],
+    "c": 2,
+    "e": "Deles, delas: their."
+   },
+   {
+    "f": "Mr. Silva loves ___ wife, and she loves him.",
+    "pt": "O senhor Silva ama a esposa, e ela ama o marido.",
+    "o": [
+     "her",
+     "his"
+    ],
+    "c": 1,
+    "e": "A esposa é dele: his, mesmo sendo mulher."
+   }
+  ]
+ },
+ {
+  "id": "to-for",
+  "nivel": "A2",
+  "titulo": "para: to × for",
+  "regra": "Para + verbo: to. Para + coisa ou pessoa: for.",
+  "contraste": [
+   "I came here for study.",
+   "I came here to study."
+  ],
+  "itens": [
+   {
+    "f": "I came here ___ English.",
+    "pt": "Vim aqui para estudar inglês.",
+    "o": [
+     "for study",
+     "to study",
+     "for to study"
+    ],
+    "c": 1,
+    "e": "Para + verbo: to study."
+   },
+   {
+    "f": "This gift is ___ you.",
+    "pt": "Este presente é para você.",
+    "o": [
+     "for",
+     "to"
+    ],
+    "c": 0,
+    "e": "Para + pessoa que recebe: for."
+   },
+   {
+    "f": "We stopped ___ a coffee.",
+    "pt": "A gente parou para um café.",
+    "o": [
+     "at",
+     "for",
+     "to"
+    ],
+    "c": 1,
+    "e": "Para + coisa: for."
+   },
+   {
+    "f": "She called ___ me good news.",
+    "pt": "Ela ligou para me dar uma boa notícia.",
+    "o": [
+     "for giving",
+     "for give",
+     "to give"
+    ],
+    "c": 2,
+    "e": "Para + verbo: to give."
+   },
+   {
+    "f": "I need glasses ___.",
+    "pt": "Preciso de óculos para ler.",
+    "o": [
+     "for read",
+     "to read"
+    ],
+    "c": 1,
+    "e": "Para + verbo: to read."
+   },
+   {
+    "f": "He went to the store ___ milk.",
+    "pt": "Ele foi à loja buscar leite.",
+    "o": [
+     "for",
+     "to"
+    ],
+    "c": 0,
+    "e": "Buscar uma coisa: for + a coisa."
+   },
+   {
+    "f": "What do you use this ___?",
+    "pt": "Para que você usa isto?",
+    "o": [
+     "for",
+     "to"
+    ],
+    "c": 0,
+    "e": "Para quê? No fim da pergunta: for."
+   },
+   {
+    "f": "I'm saving money ___ a house.",
+    "pt": "Estou juntando dinheiro para comprar uma casa.",
+    "o": [
+     "for buy",
+     "for to buy",
+     "to buy"
+    ],
+    "c": 2,
+    "e": "Para + verbo: to buy."
+   }
+  ]
+ },
+ {
+  "id": "ordem",
+  "nivel": "A1",
+  "titulo": "A ordem das palavras",
+  "regra": "O objeto fica colado no verbo; o adjetivo, antes do nome; always e never, antes do verbo.",
+  "contraste": [
+   "I like very much this song.",
+   "I like this song very much."
+  ],
+  "itens": [
+   {
+    "f": "I like ___.",
+    "pt": "Gosto muito desta música.",
+    "o": [
+     "this song very much",
+     "very much this song"
+    ],
+    "c": 0,
+    "e": "Nada entra entre o verbo e o que se gosta."
+   },
+   {
+    "f": "She has a ___.",
+    "pt": "Ela tem um carro vermelho.",
+    "o": [
+     "car red",
+     "red car"
+    ],
+    "c": 1,
+    "e": "Adjetivo antes do nome: red car."
+   },
+   {
+    "f": "I ___ coffee at night.",
+    "pt": "Eu nunca tomo café à noite.",
+    "o": [
+     "never drink",
+     "drink never",
+     "don't never drink"
+    ],
+    "c": 0,
+    "e": "Never vem antes do verbo, sem don't."
+   },
+   {
+    "f": "I speak ___.",
+    "pt": "Falo bem inglês.",
+    "o": [
+     "well English",
+     "English well"
+    ],
+    "c": 1,
+    "e": "Primeiro o que se fala, depois como."
+   },
+   {
+    "f": "We have a ___.",
+    "pt": "Temos um cachorro preto grande.",
+    "o": [
+     "big black dog",
+     "black big dog",
+     "dog big black"
+    ],
+    "c": 0,
+    "e": "Tamanho vem antes da cor."
+   },
+   {
+    "f": "What ___?",
+    "pt": "O que significa esta palavra?",
+    "o": [
+     "this word means",
+     "does this word mean",
+     "means this word"
+    ],
+    "c": 1,
+    "e": "Na pergunta: does + sujeito + verbo."
+   },
+   {
+    "f": "I ___ late on weekends.",
+    "pt": "Costumo dormir até tarde nos fins de semana.",
+    "o": [
+     "sleep usually",
+     "usually sleep"
+    ],
+    "c": 1,
+    "e": "Usually vem antes do verbo."
+   },
+   {
+    "f": "There's a ___ near here.",
+    "pt": "Tem um bom restaurante italiano aqui perto.",
+    "o": [
+     "Italian good restaurant",
+     "restaurant Italian good",
+     "good Italian restaurant"
+    ],
+    "c": 2,
+    "e": "Opinião, origem, e só então o nome."
+   }
+  ]
+ }
+]

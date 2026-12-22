@@ -1,0 +1,1404 @@
+{
+ "transformar": [
+  {
+   "id": "t-for-since-1",
+   "nivel": "A2",
+   "f": "I started working here two years ago.",
+   "pede": "Diga há quanto tempo, com for",
+   "r": [
+    "I've worked here for two years.",
+    "I have worked here for two years.",
+    "I've been working here for two years.",
+    "I have been working here for two years."
+   ],
+   "padrao": "for-since"
+  },
+  {
+   "id": "t-artigos-1",
+   "nivel": "A1",
+   "f": "She works as a nurse.",
+   "pede": "Diga a profissão dela com is",
+   "r": [
+    "She's a nurse.",
+    "She is a nurse."
+   ],
+   "padrao": "artigos"
+  },
+  {
+   "id": "t-incontaveis-1",
+   "nivel": "A2",
+   "f": "Can you give me a tip?",
+   "pede": "Troque tip por advice",
+   "r": [
+    "Can you give me some advice?",
+    "Can you give me a piece of advice?",
+    "Can you give me advice?"
+   ],
+   "padrao": "incontaveis"
+  },
+  {
+   "id": "t-there-is-1",
+   "nivel": "A1",
+   "f": "The kitchen has two windows.",
+   "pede": "Comece com There",
+   "r": [
+    "There are two windows in the kitchen."
+   ],
+   "padrao": "there-is"
+  },
+  {
+   "id": "t-sujeito-1",
+   "nivel": "A1",
+   "f": "The weather is cold today.",
+   "pede": "Comece com It",
+   "r": [
+    "It's cold today.",
+    "It is cold today."
+   ],
+   "padrao": "sujeito"
+  },
+  {
+   "id": "t-sujeito-2",
+   "nivel": "B1",
+   "f": "Learning a language in a year is possible.",
+   "pede": "Comece com It",
+   "r": [
+    "It's possible to learn a language in a year.",
+    "It is possible to learn a language in a year."
+   ],
+   "padrao": "sujeito"
+  },
+  {
+   "id": "t-be-have-1",
+   "nivel": "A1",
+   "f": "She was born twenty years ago.",
+   "pede": "Diga a idade dela",
+   "r": [
+    "She's twenty years old.",
+    "She is twenty years old.",
+    "She's twenty.",
+    "She is twenty.",
+    "She's 20 years old.",
+    "She is 20 years old.",
+    "She's 20.",
+    "She is 20."
+   ],
+   "padrao": "be-have"
+  },
+  {
+   "id": "t-be-have-2",
+   "nivel": "A1",
+   "f": "I need to eat something.",
+   "pede": "Diga que você está com fome",
+   "r": [
+    "I'm hungry.",
+    "I am hungry."
+   ],
+   "padrao": "be-have"
+  },
+  {
+   "id": "t-falsos-cognatos-1",
+   "nivel": "B1",
+   "f": "In fact, I grew up in Bahia.",
+   "pede": "Troque in fact por actually",
+   "r": [
+    "Actually, I grew up in Bahia.",
+    "I actually grew up in Bahia."
+   ],
+   "padrao": "falsos-cognatos"
+  },
+  {
+   "id": "t-falsos-cognatos-2",
+   "nivel": "B1",
+   "f": "He acted like he didn't know.",
+   "pede": "Use pretended",
+   "r": [
+    "He pretended he didn't know.",
+    "He pretended that he didn't know.",
+    "He pretended not to know."
+   ],
+   "padrao": "falsos-cognatos"
+  },
+  {
+   "id": "t-make-do-1",
+   "nivel": "B1",
+   "f": "She decided quickly.",
+   "pede": "Use decision",
+   "r": [
+    "She made a quick decision.",
+    "She made a decision quickly.",
+    "She made the decision quickly."
+   ],
+   "padrao": "make-do"
+  },
+  {
+   "id": "t-make-do-2",
+   "nivel": "A2",
+   "f": "I washed the dishes last night.",
+   "pede": "Troque wash por do",
+   "r": [
+    "I did the dishes last night."
+   ],
+   "padrao": "make-do"
+  },
+  {
+   "id": "t-say-tell-1",
+   "nivel": "A2",
+   "f": "He said to me that he was sick.",
+   "pede": "Troque said to por told",
+   "r": [
+    "He told me that he was sick.",
+    "He told me he was sick."
+   ],
+   "padrao": "say-tell"
+  },
+  {
+   "id": "t-say-tell-2",
+   "nivel": "B1",
+   "f": "She told us that the food was good.",
+   "pede": "Tire o us e troque o verbo",
+   "r": [
+    "She said that the food was good.",
+    "She said the food was good."
+   ],
+   "padrao": "say-tell"
+  },
+  {
+   "id": "t-comparativos-1",
+   "nivel": "A2",
+   "f": "The train is faster than the bus.",
+   "pede": "Comece com The bus, usando slow",
+   "r": [
+    "The bus is slower than the train."
+   ],
+   "padrao": "comparativos"
+  },
+  {
+   "id": "t-comparativos-2",
+   "nivel": "A2",
+   "f": "The first book is interesting, but the second one isn't.",
+   "pede": "Compare: The first book is...",
+   "r": [
+    "The first book is more interesting than the second one.",
+    "The first book is more interesting than the second."
+   ],
+   "padrao": "comparativos"
+  },
+  {
+   "id": "t-preposicoes-tempo-1",
+   "nivel": "A1",
+   "f": "The party is on Saturday. It starts at eight.",
+   "pede": "Uma frase só: The party starts...",
+   "r": [
+    "The party starts at eight on Saturday.",
+    "The party starts on Saturday at eight."
+   ],
+   "padrao": "preposicoes-tempo"
+  },
+  {
+   "id": "t-preposicoes-tempo-2",
+   "nivel": "A1",
+   "f": "My birthday is on July 9th.",
+   "pede": "Diga só o mês",
+   "r": [
+    "My birthday is in July."
+   ],
+   "padrao": "preposicoes-tempo"
+  },
+  {
+   "id": "t-preposicoes-lugar-1",
+   "nivel": "A1",
+   "f": "My address is 40 River Street.",
+   "pede": "Diga onde você mora",
+   "r": [
+    "I live at 40 River Street."
+   ],
+   "padrao": "preposicoes-lugar"
+  },
+  {
+   "id": "t-preposicoes-lugar-2",
+   "nivel": "A1",
+   "f": "There's water inside the bottle.",
+   "pede": "Troque inside por uma palavra menor",
+   "r": [
+    "There's water in the bottle.",
+    "There is water in the bottle."
+   ],
+   "padrao": "preposicoes-lugar"
+  },
+  {
+   "id": "t-passiva-1",
+   "nivel": "B1",
+   "f": "They built this church in 1750.",
+   "pede": "Comece com This church",
+   "r": [
+    "This church was built in 1750."
+   ],
+   "padrao": "passiva"
+  },
+  {
+   "id": "t-modais-1",
+   "nivel": "A2",
+   "f": "It's a good idea for you to sleep more.",
+   "pede": "Dê o conselho com should",
+   "r": [
+    "You should sleep more."
+   ],
+   "padrao": "modais"
+  },
+  {
+   "id": "t-futuro-1",
+   "nivel": "A2",
+   "f": "I plan to study abroad next year.",
+   "pede": "Use going to",
+   "r": [
+    "I'm going to study abroad next year.",
+    "I am going to study abroad next year."
+   ],
+   "padrao": "futuro"
+  },
+  {
+   "id": "t-futuro-2",
+   "nivel": "A2",
+   "f": "Our dinner with Ana is at eight tonight.",
+   "pede": "Comece com We're having",
+   "r": [
+    "We're having dinner with Ana at eight tonight.",
+    "We are having dinner with Ana at eight tonight.",
+    "We're having dinner with Ana tonight at eight.",
+    "We are having dinner with Ana tonight at eight."
+   ],
+   "padrao": "futuro"
+  },
+  {
+   "id": "t-ing-1",
+   "nivel": "B1",
+   "f": "I like to read at night.",
+   "pede": "Troque like por enjoy",
+   "r": [
+    "I enjoy reading at night."
+   ],
+   "padrao": "ing"
+  },
+  {
+   "id": "t-ing-2",
+   "nivel": "B1",
+   "f": "She left and didn't say goodbye.",
+   "pede": "Uma frase só, com without",
+   "r": [
+    "She left without saying goodbye."
+   ],
+   "padrao": "ing"
+  },
+  {
+   "id": "t-used-to-1",
+   "nivel": "B1",
+   "f": "When I was a child, I played outside every day.",
+   "pede": "Use used to",
+   "r": [
+    "When I was a child, I used to play outside every day.",
+    "I used to play outside every day when I was a child."
+   ],
+   "padrao": "used-to"
+  },
+  {
+   "id": "t-used-to-2",
+   "nivel": "B1",
+   "f": "Getting up early is normal for me.",
+   "pede": "Comece com I'm used to",
+   "r": [
+    "I'm used to getting up early.",
+    "I am used to getting up early."
+   ],
+   "padrao": "used-to"
+  },
+  {
+   "id": "t-condicionais-1",
+   "nivel": "B1",
+   "f": "Maybe it will rain. In that case, we'll stay home.",
+   "pede": "Uma frase só, com If",
+   "r": [
+    "If it rains, we'll stay home.",
+    "If it rains, we will stay home.",
+    "We'll stay home if it rains.",
+    "We will stay home if it rains."
+   ],
+   "padrao": "condicionais"
+  },
+  {
+   "id": "t-condicionais-2",
+   "nivel": "B1",
+   "f": "I don't have a car, so I take the bus.",
+   "pede": "Imagine o contrário: If I had...",
+   "r": [
+    "If I had a car, I wouldn't take the bus.",
+    "If I had a car, I would not take the bus."
+   ],
+   "padrao": "condicionais"
+  },
+  {
+   "id": "t-condicional-3-1",
+   "nivel": "B2",
+   "f": "I didn't study, so I didn't pass the test.",
+   "pede": "Imagine o contrário: If I had...",
+   "r": [
+    "If I had studied, I would have passed the test."
+   ],
+   "padrao": "condicional-3"
+  },
+  {
+   "id": "t-condicional-3-2",
+   "nivel": "B2",
+   "f": "You didn't tell me about the party.",
+   "pede": "Reclame com should have",
+   "r": [
+    "You should have told me about the party.",
+    "You should've told me about the party."
+   ],
+   "padrao": "condicional-3"
+  },
+  {
+   "id": "t-relativos-1",
+   "nivel": "B1",
+   "f": "I have a friend. He lives in Canada.",
+   "pede": "Uma frase só, com who",
+   "r": [
+    "I have a friend who lives in Canada."
+   ],
+   "padrao": "relativos"
+  },
+  {
+   "id": "t-relativos-2",
+   "nivel": "B1",
+   "f": "This is the restaurant. We met here.",
+   "pede": "Uma frase só, com where",
+   "r": [
+    "This is the restaurant where we met."
+   ],
+   "padrao": "relativos"
+  },
+  {
+   "id": "t-perguntas-indiretas-1",
+   "nivel": "B1",
+   "f": "Where is the bathroom?",
+   "pede": "Comece com Do you know",
+   "r": [
+    "Do you know where the bathroom is?"
+   ],
+   "padrao": "perguntas-indiretas"
+  },
+  {
+   "id": "t-perguntas-indiretas-2",
+   "nivel": "B1",
+   "f": "What time does the museum close?",
+   "pede": "Comece com Can you tell me",
+   "r": [
+    "Can you tell me what time the museum closes?"
+   ],
+   "padrao": "perguntas-indiretas"
+  },
+  {
+   "id": "t-simples-continuo-1",
+   "nivel": "A1",
+   "f": "I work from home on Fridays.",
+   "pede": "Troque on Fridays por right now",
+   "r": [
+    "I'm working from home right now.",
+    "I am working from home right now."
+   ],
+   "padrao": "simples-continuo"
+  },
+  {
+   "id": "t-simples-continuo-2",
+   "nivel": "A1",
+   "f": "He's cooking dinner now.",
+   "pede": "Troque now por every night",
+   "r": [
+    "He cooks dinner every night."
+   ],
+   "padrao": "simples-continuo"
+  },
+  {
+   "id": "t-quantificadores-1",
+   "nivel": "A2",
+   "f": "I have a lot of work today.",
+   "pede": "Negativa, com much",
+   "r": [
+    "I don't have much work today.",
+    "I do not have much work today."
+   ],
+   "padrao": "quantificadores"
+  },
+  {
+   "id": "t-quantificadores-2",
+   "nivel": "A1",
+   "f": "There are some eggs in the fridge.",
+   "pede": "Pergunta",
+   "r": [
+    "Are there any eggs in the fridge?",
+    "Are there some eggs in the fridge?",
+    "Are there eggs in the fridge?"
+   ],
+   "padrao": "quantificadores"
+  },
+  {
+   "id": "t-his-her-your-1",
+   "nivel": "A1",
+   "f": "This car belongs to my sister.",
+   "pede": "Comece com This is, sem dizer sister",
+   "r": [
+    "This is her car."
+   ],
+   "padrao": "his-her-your"
+  },
+  {
+   "id": "t-his-her-your-2",
+   "nivel": "A1",
+   "f": "John has a sister. She's a singer.",
+   "pede": "Uma frase só, começando com His",
+   "r": [
+    "His sister is a singer."
+   ],
+   "padrao": "his-her-your"
+  },
+  {
+   "id": "t-to-for-1",
+   "nivel": "A2",
+   "f": "I went to the bakery because I wanted bread.",
+   "pede": "Uma frase só, com for",
+   "r": [
+    "I went to the bakery for bread."
+   ],
+   "padrao": "to-for"
+  },
+  {
+   "id": "t-to-for-2",
+   "nivel": "A2",
+   "f": "She's saving money because she wants to buy a bike.",
+   "pede": "Uma frase só, com to",
+   "r": [
+    "She's saving money to buy a bike.",
+    "She is saving money to buy a bike."
+   ],
+   "padrao": "to-for"
+  },
+  {
+   "id": "t-ordem-1",
+   "nivel": "A1",
+   "f": "I drink coffee in the morning.",
+   "pede": "Ponha always",
+   "r": [
+    "I always drink coffee in the morning."
+   ],
+   "padrao": "ordem"
+  },
+  {
+   "id": "t-ordem-2",
+   "nivel": "A1",
+   "f": "She has a cat. It's small and black.",
+   "pede": "Uma frase só",
+   "r": [
+    "She has a small black cat.",
+    "She has a small, black cat."
+   ],
+   "padrao": "ordem"
+  }
+ ],
+ "corrigir": [
+  {
+   "id": "c-for-since-1",
+   "nivel": "A2",
+   "f": "I know her since five years.",
+   "r": [
+    "I've known her for five years.",
+    "I have known her for five years."
+   ],
+   "padrao": "for-since",
+   "e": "Duração pede for, com have + particípio."
+  },
+  {
+   "id": "c-for-since-2",
+   "nivel": "A2",
+   "f": "We are living here since 2019.",
+   "r": [
+    "We've lived here since 2019.",
+    "We have lived here since 2019.",
+    "We've been living here since 2019.",
+    "We have been living here since 2019."
+   ],
+   "padrao": "for-since",
+   "e": "Começou no passado e continua: have lived ou have been living."
+  },
+  {
+   "id": "c-regencia-1",
+   "nivel": "A2",
+   "f": "I'm interested on this job.",
+   "r": [
+    "I'm interested in this job.",
+    "I am interested in this job."
+   ],
+   "padrao": "regencia",
+   "e": "Interested pede in."
+  },
+  {
+   "id": "c-artigos-1",
+   "nivel": "A1",
+   "f": "I love the music.",
+   "r": [
+    "I love music."
+   ],
+   "padrao": "artigos",
+   "e": "Música em geral não leva the."
+  },
+  {
+   "id": "c-artigos-2",
+   "nivel": "A1",
+   "f": "He is good student.",
+   "r": [
+    "He's a good student.",
+    "He is a good student."
+   ],
+   "padrao": "artigos",
+   "e": "Nome no singular leva a ou an, mesmo com adjetivo antes."
+  },
+  {
+   "id": "c-incontaveis-1",
+   "nivel": "A2",
+   "f": "We bought new furnitures.",
+   "r": [
+    "We bought new furniture.",
+    "We bought some new furniture."
+   ],
+   "padrao": "incontaveis",
+   "e": "Furniture não tem plural."
+  },
+  {
+   "id": "c-incontaveis-2",
+   "nivel": "A2",
+   "f": "I have a good news for you.",
+   "r": [
+    "I have good news for you.",
+    "I have some good news for you."
+   ],
+   "padrao": "incontaveis",
+   "e": "News não se conta: sem a."
+  },
+  {
+   "id": "c-there-is-1",
+   "nivel": "A1",
+   "f": "Has a problem with my ticket.",
+   "r": [
+    "There's a problem with my ticket.",
+    "There is a problem with my ticket."
+   ],
+   "padrao": "there-is",
+   "e": "“Tem”, de existir, é there is."
+  },
+  {
+   "id": "c-sujeito-1",
+   "nivel": "A1",
+   "f": "Is very late. Let's go home.",
+   "r": [
+    "It's very late. Let's go home.",
+    "It is very late. Let's go home."
+   ],
+   "padrao": "sujeito",
+   "e": "Toda frase precisa de sujeito: it is."
+  },
+  {
+   "id": "c-sujeito-2",
+   "nivel": "A1",
+   "f": "My brother he lives in Natal.",
+   "r": [
+    "My brother lives in Natal."
+   ],
+   "padrao": "sujeito",
+   "e": "O sujeito aparece uma vez só: sem he."
+  },
+  {
+   "id": "c-be-have-1",
+   "nivel": "A1",
+   "f": "My son has seven years.",
+   "r": [
+    "My son is seven years old.",
+    "My son is seven.",
+    "My son's seven.",
+    "My son is seven."
+   ],
+   "padrao": "be-have",
+   "e": "Idade usa be: is seven."
+  },
+  {
+   "id": "c-be-have-2",
+   "nivel": "A2",
+   "f": "You have reason.",
+   "r": [
+    "You're right.",
+    "You are right."
+   ],
+   "padrao": "be-have",
+   "e": "Ter razão é be right."
+  },
+  {
+   "id": "c-falsos-cognatos-1",
+   "nivel": "B1",
+   "f": "I pretend to travel next year.",
+   "r": [
+    "I intend to travel next year.",
+    "I plan to travel next year.",
+    "I'm planning to travel next year.",
+    "I am planning to travel next year.",
+    "I'm going to travel next year.",
+    "I am going to travel next year."
+   ],
+   "padrao": "falsos-cognatos",
+   "e": "Pretender é intend ou plan. Pretend é fingir."
+  },
+  {
+   "id": "c-falsos-cognatos-2",
+   "nivel": "B1",
+   "f": "I assisted the game on TV.",
+   "r": [
+    "I watched the game on TV."
+   ],
+   "padrao": "falsos-cognatos",
+   "e": "Assistir à TV é watch. Assist é ajudar."
+  },
+  {
+   "id": "c-make-do-1",
+   "nivel": "A2",
+   "f": "Can you make me a favor?",
+   "r": [
+    "Can you do me a favor?"
+   ],
+   "padrao": "make-do",
+   "e": "Favor pede do."
+  },
+  {
+   "id": "c-make-do-2",
+   "nivel": "A2",
+   "f": "I have to do a decision today.",
+   "r": [
+    "I have to make a decision today."
+   ],
+   "padrao": "make-do",
+   "e": "Decisão pede make."
+  },
+  {
+   "id": "c-say-tell-1",
+   "nivel": "A2",
+   "f": "He said me a secret.",
+   "r": [
+    "He told me a secret."
+   ],
+   "padrao": "say-tell",
+   "e": "Com a pessoa logo depois, é tell."
+  },
+  {
+   "id": "c-say-tell-2",
+   "nivel": "A2",
+   "f": "They told that the store was closed.",
+   "r": [
+    "They said that the store was closed.",
+    "They said the store was closed.",
+    "They told me that the store was closed.",
+    "They told me the store was closed.",
+    "They told us that the store was closed.",
+    "They told us the store was closed."
+   ],
+   "padrao": "say-tell",
+   "e": "Tell precisa da pessoa. Sem ela, say."
+  },
+  {
+   "id": "c-say-tell-3",
+   "nivel": "A2",
+   "f": "Say me your address.",
+   "r": [
+    "Tell me your address."
+   ],
+   "padrao": "say-tell",
+   "e": "Dizer algo a alguém: tell me."
+  },
+  {
+   "id": "c-comparativos-1",
+   "nivel": "A2",
+   "f": "My new job is more easy than the old one.",
+   "r": [
+    "My new job is easier than the old one."
+   ],
+   "padrao": "comparativos",
+   "e": "Easy é curto: easier."
+  },
+  {
+   "id": "c-comparativos-2",
+   "nivel": "A2",
+   "f": "São Paulo is bigger that Curitiba.",
+   "r": [
+    "São Paulo is bigger than Curitiba."
+   ],
+   "padrao": "comparativos",
+   "e": "“Do que”, na comparação, é than."
+  },
+  {
+   "id": "c-preposicoes-tempo-1",
+   "nivel": "A1",
+   "f": "I was born in May 3rd.",
+   "r": [
+    "I was born on May 3rd."
+   ],
+   "padrao": "preposicoes-tempo",
+   "e": "Data com o dia pede on."
+  },
+  {
+   "id": "c-preposicoes-tempo-2",
+   "nivel": "A1",
+   "f": "We have a meeting in the Friday.",
+   "r": [
+    "We have a meeting on Friday."
+   ],
+   "padrao": "preposicoes-tempo",
+   "e": "Dia da semana pede on, sem the."
+  },
+  {
+   "id": "c-preposicoes-lugar-1",
+   "nivel": "A1",
+   "f": "The keys are in the table, next to the lamp.",
+   "r": [
+    "The keys are on the table, next to the lamp."
+   ],
+   "padrao": "preposicoes-lugar",
+   "e": "Em cima, encostado: on."
+  },
+  {
+   "id": "c-preposicoes-lugar-2",
+   "nivel": "A2",
+   "f": "I'm in the bus. I'll be there in ten minutes.",
+   "r": [
+    "I'm on the bus. I'll be there in ten minutes.",
+    "I'm on the bus. I will be there in ten minutes.",
+    "I am on the bus. I'll be there in ten minutes.",
+    "I am on the bus. I will be there in ten minutes."
+   ],
+   "padrao": "preposicoes-lugar",
+   "e": "Ônibus, trem e avião pedem on."
+  },
+  {
+   "id": "c-preposicoes-lugar-3",
+   "nivel": "A1",
+   "f": "She's waiting for us in the bus stop.",
+   "r": [
+    "She's waiting for us at the bus stop.",
+    "She is waiting for us at the bus stop."
+   ],
+   "padrao": "preposicoes-lugar",
+   "e": "Um ponto de encontro pede at."
+  },
+  {
+   "id": "c-passiva-1",
+   "nivel": "B1",
+   "f": "The email sent yesterday by my boss.",
+   "r": [
+    "The email was sent yesterday by my boss.",
+    "The email was sent by my boss yesterday."
+   ],
+   "padrao": "passiva",
+   "e": "Quem recebe a ação pede be: was sent."
+  },
+  {
+   "id": "c-passiva-2",
+   "nivel": "B1",
+   "f": "My wallet was stole on the bus.",
+   "r": [
+    "My wallet was stolen on the bus."
+   ],
+   "padrao": "passiva",
+   "e": "Depois de was vem o particípio: stolen."
+  },
+  {
+   "id": "c-modais-1",
+   "nivel": "A2",
+   "f": "You must to show your passport.",
+   "r": [
+    "You must show your passport."
+   ],
+   "padrao": "modais",
+   "e": "Depois de must, o verbo vem sem to."
+  },
+  {
+   "id": "c-modais-2",
+   "nivel": "A1",
+   "f": "My sister cans swim very well.",
+   "r": [
+    "My sister can swim very well."
+   ],
+   "padrao": "modais",
+   "e": "Can nunca leva -s."
+  },
+  {
+   "id": "c-futuro-1",
+   "nivel": "A2",
+   "f": "I will to call you tomorrow.",
+   "r": [
+    "I'll call you tomorrow.",
+    "I will call you tomorrow."
+   ],
+   "padrao": "futuro",
+   "e": "Depois de will, o verbo vem sem to."
+  },
+  {
+   "id": "c-futuro-2",
+   "nivel": "A2",
+   "f": "They going to move in June.",
+   "r": [
+    "They're going to move in June.",
+    "They are going to move in June."
+   ],
+   "padrao": "futuro",
+   "e": "Going to precisa do be: they are going to."
+  },
+  {
+   "id": "c-ing-1",
+   "nivel": "B1",
+   "f": "I'm thinking about to change jobs.",
+   "r": [
+    "I'm thinking about changing jobs.",
+    "I am thinking about changing jobs."
+   ],
+   "padrao": "ing",
+   "e": "Depois de preposição, o verbo leva -ing."
+  },
+  {
+   "id": "c-ing-2",
+   "nivel": "B1",
+   "f": "He finished to paint the house.",
+   "r": [
+    "He finished painting the house."
+   ],
+   "padrao": "ing",
+   "e": "Finish pede -ing."
+  },
+  {
+   "id": "c-ing-3",
+   "nivel": "B1",
+   "f": "I want visiting my grandmother this weekend.",
+   "r": [
+    "I want to visit my grandmother this weekend."
+   ],
+   "padrao": "ing",
+   "e": "Want pede to + verbo."
+  },
+  {
+   "id": "c-used-to-1",
+   "nivel": "B1",
+   "f": "I use to work at a bank, but I left in 2020.",
+   "r": [
+    "I used to work at a bank, but I left in 2020."
+   ],
+   "padrao": "used-to",
+   "e": "Costume que acabou: used to, com d."
+  },
+  {
+   "id": "c-used-to-2",
+   "nivel": "B1",
+   "f": "She's used to drive in the city.",
+   "r": [
+    "She's used to driving in the city.",
+    "She is used to driving in the city."
+   ],
+   "padrao": "used-to",
+   "e": "Estar acostumado pede -ing: used to driving."
+  },
+  {
+   "id": "c-used-to-3",
+   "nivel": "B1",
+   "f": "I was used to play chess with my grandfather when I was a kid.",
+   "r": [
+    "I used to play chess with my grandfather when I was a kid."
+   ],
+   "padrao": "used-to",
+   "e": "“Costumava” é used to, sem was."
+  },
+  {
+   "id": "c-condicionais-1",
+   "nivel": "B1",
+   "f": "If I will see him, I'll tell him.",
+   "r": [
+    "If I see him, I'll tell him.",
+    "If I see him, I will tell him."
+   ],
+   "padrao": "condicionais",
+   "e": "Depois de if, presente, sem will."
+  },
+  {
+   "id": "c-condicionais-2",
+   "nivel": "B1",
+   "f": "If I would have more money, I would travel more.",
+   "r": [
+    "If I had more money, I'd travel more.",
+    "If I had more money, I would travel more."
+   ],
+   "padrao": "condicionais",
+   "e": "Depois de if, o imaginado vai no passado: had."
+  },
+  {
+   "id": "c-condicionais-3",
+   "nivel": "B1",
+   "f": "What you would do in my place?",
+   "r": [
+    "What would you do in my place?"
+   ],
+   "padrao": "condicionais",
+   "e": "Na pergunta, would vem antes do sujeito."
+  },
+  {
+   "id": "c-condicional-3-1",
+   "nivel": "B2",
+   "f": "If I would have known, I would have come.",
+   "r": [
+    "If I had known, I would have come.",
+    "If I'd known, I would have come.",
+    "If I'd known, I'd have come.",
+    "If I had known, I'd have come."
+   ],
+   "padrao": "condicional-3",
+   "e": "Depois de if, had + particípio, sem would."
+  },
+  {
+   "id": "c-condicional-3-2",
+   "nivel": "B2",
+   "f": "If we had left earlier, we would arrive on time yesterday.",
+   "r": [
+    "If we had left earlier, we would have arrived on time yesterday.",
+    "If we'd left earlier, we would have arrived on time yesterday."
+   ],
+   "padrao": "condicional-3",
+   "e": "Resultado que não aconteceu: would have + particípio."
+  },
+  {
+   "id": "c-condicional-3-3",
+   "nivel": "B2",
+   "f": "I wish I knew that yesterday.",
+   "r": [
+    "I wish I had known that yesterday.",
+    "I wish I'd known that yesterday."
+   ],
+   "padrao": "condicional-3",
+   "e": "Wish sobre o passado pede had + particípio."
+  },
+  {
+   "id": "c-relativos-1",
+   "nivel": "B1",
+   "f": "The woman which works here is my aunt.",
+   "r": [
+    "The woman who works here is my aunt.",
+    "The woman that works here is my aunt."
+   ],
+   "padrao": "relativos",
+   "e": "Pessoa pede who ou that."
+  },
+  {
+   "id": "c-relativos-2",
+   "nivel": "B1",
+   "f": "The book that I bought it is great.",
+   "r": [
+    "The book that I bought is great.",
+    "The book I bought is great.",
+    "The book which I bought is great."
+   ],
+   "padrao": "relativos",
+   "e": "That já é o livro: não se repete com it."
+  },
+  {
+   "id": "c-relativos-3",
+   "nivel": "B1",
+   "f": "Everything what you need is here.",
+   "r": [
+    "Everything that you need is here.",
+    "Everything you need is here."
+   ],
+   "padrao": "relativos",
+   "e": "Depois de everything, that ou nada. Nunca what."
+  },
+  {
+   "id": "c-perguntas-indiretas-1",
+   "nivel": "B1",
+   "f": "Do you know where is my phone?",
+   "r": [
+    "Do you know where my phone is?"
+   ],
+   "padrao": "perguntas-indiretas",
+   "e": "Dentro de outra pergunta, o sujeito vem antes do verbo."
+  },
+  {
+   "id": "c-perguntas-indiretas-2",
+   "nivel": "B1",
+   "f": "I don't know what does this word mean.",
+   "r": [
+    "I don't know what this word means.",
+    "I do not know what this word means."
+   ],
+   "padrao": "perguntas-indiretas",
+   "e": "Dentro de outra frase, sem does: this word means."
+  },
+  {
+   "id": "c-perguntas-indiretas-3",
+   "nivel": "B1",
+   "f": "Can you tell me how much is it?",
+   "r": [
+    "Can you tell me how much it is?"
+   ],
+   "padrao": "perguntas-indiretas",
+   "e": "Dentro de outra pergunta, it vem antes de is."
+  },
+  {
+   "id": "c-simples-continuo-1",
+   "nivel": "A1",
+   "f": "I'm knowing this song.",
+   "r": [
+    "I know this song."
+   ],
+   "padrao": "simples-continuo",
+   "e": "Know não se usa com -ing."
+  },
+  {
+   "id": "c-simples-continuo-2",
+   "nivel": "A1",
+   "f": "Look! It rains.",
+   "r": [
+    "Look! It's raining.",
+    "Look! It is raining."
+   ],
+   "padrao": "simples-continuo",
+   "e": "Está acontecendo agora: is + -ing."
+  },
+  {
+   "id": "c-simples-continuo-3",
+   "nivel": "A1",
+   "f": "What do you do right now? Can you talk?",
+   "r": [
+    "What are you doing right now? Can you talk?"
+   ],
+   "padrao": "simples-continuo",
+   "e": "Right now pede are + -ing."
+  },
+  {
+   "id": "c-quantificadores-1",
+   "nivel": "A1",
+   "f": "There are much people here.",
+   "r": [
+    "There are many people here.",
+    "There are a lot of people here."
+   ],
+   "padrao": "quantificadores",
+   "e": "People se conta: many ou a lot of."
+  },
+  {
+   "id": "c-quantificadores-2",
+   "nivel": "A2",
+   "f": "I only have a few money.",
+   "r": [
+    "I only have a little money."
+   ],
+   "padrao": "quantificadores",
+   "e": "Money não se conta: a little."
+  },
+  {
+   "id": "c-quantificadores-3",
+   "nivel": "A1",
+   "f": "How many time do we have?",
+   "r": [
+    "How much time do we have?"
+   ],
+   "padrao": "quantificadores",
+   "e": "Time, tempo, não se conta: how much."
+  },
+  {
+   "id": "c-his-her-your-1",
+   "nivel": "A1",
+   "f": "My grandmother loves his garden. She's there every day.",
+   "r": [
+    "My grandmother loves her garden. She's there every day.",
+    "My grandmother loves her garden. She is there every day."
+   ],
+   "padrao": "his-her-your",
+   "e": "O jardim é da avó: her."
+  },
+  {
+   "id": "c-his-her-your-2",
+   "nivel": "A1",
+   "f": "Mr. Lima lost her glasses, so he can't read.",
+   "r": [
+    "Mr. Lima lost his glasses, so he can't read.",
+    "Mr. Lima lost his glasses, so he cannot read."
+   ],
+   "padrao": "his-her-your",
+   "e": "Os óculos são dele: his."
+  },
+  {
+   "id": "c-his-her-your-3",
+   "nivel": "A1",
+   "f": "The children forgot his backpacks at school.",
+   "r": [
+    "The children forgot their backpacks at school."
+   ],
+   "padrao": "his-her-your",
+   "e": "Deles ou delas: their."
+  },
+  {
+   "id": "c-to-for-1",
+   "nivel": "A2",
+   "f": "I came here for to learn English.",
+   "r": [
+    "I came here to learn English."
+   ],
+   "padrao": "to-for",
+   "e": "Para + verbo é só to, sem for."
+  },
+  {
+   "id": "c-to-for-2",
+   "nivel": "A2",
+   "f": "I bought this present to my mother.",
+   "r": [
+    "I bought this present for my mother."
+   ],
+   "padrao": "to-for",
+   "e": "Quem vai receber leva for."
+  },
+  {
+   "id": "c-to-for-3",
+   "nivel": "A2",
+   "f": "I use this app for study every day.",
+   "r": [
+    "I use this app to study every day.",
+    "I use this app for studying every day."
+   ],
+   "padrao": "to-for",
+   "e": "Para + verbo: to study."
+  },
+  {
+   "id": "c-ordem-1",
+   "nivel": "A1",
+   "f": "I like very much this city.",
+   "r": [
+    "I like this city very much.",
+    "I really like this city."
+   ],
+   "padrao": "ordem",
+   "e": "O que se gosta fica colado no verbo."
+  },
+  {
+   "id": "c-ordem-2",
+   "nivel": "A2",
+   "f": "He speaks very well English.",
+   "r": [
+    "He speaks English very well."
+   ],
+   "padrao": "ordem",
+   "e": "Primeiro o que se fala, depois como."
+  },
+  {
+   "id": "c-ordem-3",
+   "nivel": "A1",
+   "f": "I have a shirt blue.",
+   "r": [
+    "I have a blue shirt."
+   ],
+   "padrao": "ordem",
+   "e": "Adjetivo vem antes do nome."
+  }
+ ],
+ "natural": [
+  {
+   "id": "n-21",
+   "nivel": "A1",
+   "a": "I'm thirty years old.",
+   "b": "I have thirty years.",
+   "c": "a",
+   "e": "Idade usa be, não have."
+  },
+  {
+   "id": "n-22",
+   "nivel": "A1",
+   "a": "Close the TV, please.",
+   "b": "Turn off the TV, please.",
+   "c": "b",
+   "e": "Aparelho se desliga com turn off."
+  },
+  {
+   "id": "n-23",
+   "nivel": "A1",
+   "a": "I'm hungry.",
+   "b": "I'm with hunger.",
+   "c": "a",
+   "e": "“Estar com fome” é be hungry."
+  },
+  {
+   "id": "n-24",
+   "nivel": "A1",
+   "a": "I have fear of dogs.",
+   "b": "I'm afraid of dogs.",
+   "c": "b",
+   "e": "“Ter medo” é be afraid of."
+  },
+  {
+   "id": "n-25",
+   "nivel": "A1",
+   "a": "It's cold today.",
+   "b": "Today is making cold.",
+   "c": "a",
+   "e": "“Fazer frio” é it's cold."
+  },
+  {
+   "id": "n-26",
+   "nivel": "A2",
+   "a": "We're making a party on Saturday.",
+   "b": "We're having a party on Saturday.",
+   "c": "b",
+   "e": "“Dar uma festa” é have a party."
+  },
+  {
+   "id": "n-27",
+   "nivel": "A2",
+   "a": "I caught a cold.",
+   "b": "I stayed with a cold.",
+   "c": "a",
+   "e": "“Ficar resfriado” é catch a cold."
+  },
+  {
+   "id": "n-28",
+   "nivel": "A2",
+   "a": "I lost the bus.",
+   "b": "I missed the bus.",
+   "c": "b",
+   "e": "Perder ônibus é miss. Lose é perder um objeto."
+  },
+  {
+   "id": "n-29",
+   "nivel": "A2",
+   "a": "Can I have the check, please?",
+   "b": "Can you bring the account, please?",
+   "c": "a",
+   "e": "A conta do restaurante é check."
+  },
+  {
+   "id": "n-30",
+   "nivel": "A2",
+   "a": "Can you pull a picture of us?",
+   "b": "Can you take a picture of us?",
+   "c": "b",
+   "e": "“Tirar foto” é take a picture."
+  },
+  {
+   "id": "n-31",
+   "nivel": "A2",
+   "a": "Could you lend me your pen?",
+   "b": "Could you borrow me your pen?",
+   "c": "a",
+   "e": "Quem empresta, lend. Quem pega emprestado, borrow."
+  },
+  {
+   "id": "n-32",
+   "nivel": "A2",
+   "a": "I didn't sleep well this night.",
+   "b": "I didn't sleep well last night.",
+   "c": "b",
+   "e": "A noite que passou é last night."
+  },
+  {
+   "id": "n-33",
+   "nivel": "A2",
+   "a": "It's raining hard.",
+   "b": "It's raining strong.",
+   "c": "a",
+   "e": "Chuva forte: raining hard."
+  },
+  {
+   "id": "n-34",
+   "nivel": "A2",
+   "a": "Good weekend!",
+   "b": "Have a nice weekend!",
+   "c": "b",
+   "e": "O desejo leva o verbo: have a nice weekend."
+  },
+  {
+   "id": "n-35",
+   "nivel": "B1",
+   "a": "I'm in a hurry.",
+   "b": "I'm with hurry.",
+   "c": "a",
+   "e": "“Estar com pressa” é be in a hurry."
+  },
+  {
+   "id": "n-36",
+   "nivel": "B1",
+   "a": "I changed my idea.",
+   "b": "I changed my mind.",
+   "c": "b",
+   "e": "“Mudar de ideia” é change your mind."
+  },
+  {
+   "id": "n-37",
+   "nivel": "B1",
+   "a": "How long does it take to get there?",
+   "b": "How much time does it delay to get there?",
+   "c": "a",
+   "e": "“Demorar” é take."
+  },
+  {
+   "id": "n-38",
+   "nivel": "B1",
+   "a": "I crossed with an old friend yesterday.",
+   "b": "I ran into an old friend yesterday.",
+   "c": "b",
+   "e": "Encontrar por acaso é run into."
+  },
+  {
+   "id": "n-39",
+   "nivel": "B1",
+   "a": "That makes sense.",
+   "b": "That does sense.",
+   "c": "a",
+   "e": "“Fazer sentido” é make sense."
+  },
+  {
+   "id": "n-40",
+   "nivel": "B1",
+   "a": "I took a free day.",
+   "b": "I took a day off.",
+   "c": "b",
+   "e": "“Tirar um dia de folga” é take a day off."
+  },
+  {
+   "id": "n-41",
+   "nivel": "B2",
+   "a": "We need to meet the deadline.",
+   "b": "We need to respect the limit date.",
+   "c": "a",
+   "e": "“Cumprir o prazo” é meet the deadline."
+  },
+  {
+   "id": "n-42",
+   "nivel": "B2",
+   "a": "Let's go direct to the point.",
+   "b": "Let's get to the point.",
+   "c": "b",
+   "e": "“Ir direto ao ponto” é get to the point."
+  },
+  {
+   "id": "n-43",
+   "nivel": "B2",
+   "a": "I'll get back to you tomorrow.",
+   "b": "I'll give you a return tomorrow.",
+   "c": "a",
+   "e": "“Dar um retorno” é get back to someone."
+  },
+  {
+   "id": "n-44",
+   "nivel": "B2",
+   "a": "Until where I know, they're closed.",
+   "b": "As far as I know, they're closed.",
+   "c": "b",
+   "e": "“Até onde eu sei” é as far as I know."
+  }
+ ]
+}
