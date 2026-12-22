@@ -29,3 +29,6 @@
 
 # segredos locais do wrangler dev (casca/cloudflare/lembrete/gerar-chaves.mjs --local)
 .dev.vars
+
+# dados gerados das línguas (o pacote pronto fica em ui/public/pacotes)
+conteudo/*/dados/
