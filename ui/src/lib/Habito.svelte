@@ -188,7 +188,7 @@
   </label>
 
   <h3 class="titulo-lista">Dias de descanso</h3>
-  <p class="nota">Não contam nem quebram a sequência. Valem de hoje em diante; os dias que passaram ficam como estavam.</p>
+  <p class="nota">Não contam nem quebram a sequência. Valem a partir de hoje.</p>
   <div class="dias-semana" role="group" aria-label="Dias de descanso">
     {#each SEMANA as [dia, nome] (dia)}
       <button class="dia" aria-pressed={descanso.includes(dia)} disabled={hojeAnki === null || mexendoLeves} onclick={() => alternarDescanso(dia)}>{nome}</button>
@@ -196,7 +196,7 @@
   </div>
   {#if descanso.length || (h.leves ?? []).length}
     <label class="linha marcar"><input type="checkbox" checked={(h.leves ?? []).length > 0} disabled={mexendoLeves} onchange={mudarLeves} /> Pôr menos revisões nesses dias</label>
-    <p class="nota">Usa os dias leves do FSRS, em todas as predefinições: os próximos agendamentos evitam esses dias, e o que já está marcado fica. Ajuste fino em Baralhos, Opções, Todas as opções do Anki.</p>
+    <p class="nota">O FSRS evita marcar revisões nesses dias (os dias leves do Anki, em todas as predefinições). O que já está marcado não muda.</p>
   {/if}
   {#if avisoLeves}<p class="nota" role="status">{avisoLeves}</p>{/if}
 

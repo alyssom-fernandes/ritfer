@@ -8,16 +8,13 @@
   import Icone from "../lib/Icone.svelte";
   import Carga from "../lib/Carga.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
-  import { contaDoPlano, gravarHabito, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
+  import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
   import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
-  import { descansoDe, lerDias, nDias, semanaDe, sequenciaDe, type Dias } from "../lib/dias";
-  import { proximosMarcos } from "../lib/sequencia";
-  import { emblemaLigado, ligarEmblema, temEmblema } from "../lib/emblema";
-  import { atualizarLembrete, lerLembretePush, ligarLembretePush, pushDisponivel } from "../lib/lembrete";
-  import Dica from "../lib/Dica.svelte";
+  import { descansoDe, lerDias, semanaDe, sequenciaDe, type Dias } from "../lib/dias";
+  import { atualizarLembrete } from "../lib/lembrete";
 
   let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
@@ -119,46 +116,13 @@
   };
   const diasSemana = $derived(semana.filter((d) => d.estado === "estudado").length);
   const metaSemana = $derived(habito.semana ?? 4);
-
-  // um convite por vez, só depois de o dia contar, e no máximo um por dia (aceito ou dispensado,
-  // o próximo fica para outro dia): até onde ir, o número no ícone, o lembrete da noite
-  const lerDispensa = (n: string) => { try { return localStorage.getItem(`ritfer:convite-${n}`) === "nao"; } catch { return false; } };
-  const diaDeHoje = new Date().toDateString();
-  const jaConvidouHoje = (() => { try { return localStorage.getItem("ritfer:convite-dia") === diaDeHoje; } catch { return false; } })();
-  const marcarConvite = () => { try { localStorage.setItem("ritfer:convite-dia", diaDeHoje); } catch { /* vale só agora */ } };
-  let dispensados = $state<string[]>([]);
-  const dispensar = (n: string, aviso = "Tudo bem. Dá para mudar quando quiser em Ajustes, Objetivo e metas.") => {
-    try { localStorage.setItem(`ritfer:convite-${n}`, "nao"); } catch { /* vale só agora */ }
-    marcarConvite();
-    dispensados = [...dispensados, n];
-    respostaConvite = aviso;
-  };
-  let lembreteLigado = $state(lerLembretePush().ligado);
-  let respostaConvite = $state("");
-  const convite = $derived.by((): "alvo" | "emblema" | "lembrete" | null => {
-    if (!seq?.hojeFeito || jaConvidouHoje) return null;
-    const fora = (n: string) => dispensados.includes(n) || lerDispensa(n);
-    if (mostrarSeq && !habito.alvo && seq.dias >= 3 && !fora("alvo")) return "alvo";
-    if (temEmblema() && !emblemaLigado() && !fora("emblema")) return "emblema";
-    if (pushDisponivel() && !lembreteLigado && !fora("lembrete")) return "lembrete";
-    return null;
+  // na espera da volta, uma frase só, depois da frase da semana
+  const esperaTexto = $derived.by(() => {
+    if (!mostrarSeq || !seq?.espera || !diasEst) return "";
+    const dia = [...seq.estados].find(([, e]) => e === "espera")?.[0];
+    return dia === diasEst.hoje - 1 ? "Estude hoje e ontem fica guardado." : "Estude hoje e o dia que faltou fica guardado.";
   });
-  async function escolherAlvo(n: number) {
-    habito = { ...habito, alvo: n };
-    marcarConvite();
-    try { await gravarHabito(habito); respostaConvite = `Combinado: ${n.toLocaleString("pt-BR")} dias seguidos. Dá para mudar em Ajustes, Objetivo e metas.`; }
-    catch { respostaConvite = "A meta não foi salva. Tente em Ajustes, Objetivo e metas."; }
-  }
-  async function aceitarEmblema() {
-    const r = await ligarEmblema(true);
-    if (r.ligado) { marcarConvite(); respostaConvite = "Pronto: o ícone mostra quantos cartões faltam."; }
-    else dispensar("emblema", r.motivo ?? "O ícone não aceitou o número.");
-  }
-  async function aceitarLembrete() {
-    const r = await ligarLembretePush("21:00");
-    if (r.ok) { lembreteLigado = true; marcarConvite(); respostaConvite = "Pronto: às 21h, só nos dias sem estudo. A hora muda em Ajustes, Objetivo e metas."; }
-    else dispensar("lembrete", r.motivo ?? "O lembrete não ligou.");
-  }
+
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
   let proximos = $state<{ nome: string; n: number }[]>([]);
   async function verProximos() {
@@ -436,43 +400,26 @@
         <div class="atraso"><span>Sem atrasados por volta de <b>{calculo.termino}</b></span><button class="elo" onclick={() => (ritmoAberto = true)}>Ajustar</button></div>
       {/if}
 
-      <ul class="semana" aria-label="Sua semana">
-        {#each semana as d (d.dia)}
-          <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
-            <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span>{d.nome}<span class="so-leitor">{rotuloDia[d.estado]}</span>
-          </li>
-        {/each}
-      </ul>
+      <!-- a semana e, na mesma linha, os dias seguidos: um número com o rótulo na altura dos dias,
+           sem frase. Com a sequência em zero, nada aparece (a quebra não se destaca); o recorde, as
+           folgas e o total ficam em Progresso. -->
+      <div class="semana-linha">
+        <ul class="semana" aria-label="Sua semana">
+          {#each semana as d (d.dia)}
+            <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
+              <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span>{d.nome}<span class="so-leitor">{rotuloDia[d.estado]}</span>
+            </li>
+          {/each}
+        </ul>
+        {#if mostrarSeq && seq && seq.dias > 0}
+          <p class="seguidos"><b>{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}</span></b><span>{habito.alvo && seq.dias < habito.alvo ? `de ${habito.alvo.toLocaleString("pt-BR")}` : seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
+        {/if}
+      </div>
       <p class="semana-diz">{#if diasSemana >= metaSemana}Meta da semana feita: <b>{diasSemana} {diasSemana === 1 ? "dia" : "dias"}</b> de estudo.{:else}Você estudou <b>{diasSemana} dos {metaSemana} dias</b> da sua meta da semana.{/if}
-        {#if contaData && habito.data}{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia${habito.data.baralho ? ` em ${habito.data.baralho}` : ""}.` : "."}{/if}</p>
-      {#if mostrarSeq && seq && (seq.dias > 0 || seq.recorde > 0)}
-        <!-- a sequência: pequena, junto da semana; a quebra nunca aparece sozinha (recorde e total ao lado) -->
-        <p class="seq-diz">
-          <span>{#if seq.espera}Faltou um dia. Estudando hoje, ele fica guardado e a sequência de <b>{seq.dias.toLocaleString("pt-BR")} dias</b> segue.
-          {:else if seq.dias === 0 || (seq.dias === 1 && seq.recorde > 1)}{seq.dias === 0 ? "Recomeça hoje." : "Recomeçou hoje."} Seu recorde: <b>{seq.recorde.toLocaleString("pt-BR")} {seq.recorde === 1 ? "dia" : "dias"}</b> · {seq.total.toLocaleString("pt-BR")} {seq.total === 1 ? "dia estudado" : "dias estudados"}.
-          {:else}<b>{habito.alvo && seq.dias < habito.alvo ? `${seq.dias.toLocaleString("pt-BR")} de ${habito.alvo.toLocaleString("pt-BR")} dias seguidos` : nDias(seq.dias)}</b>{seq.folgas ? ` · ${seq.folgas} ${seq.folgas === 1 ? "folga guardada" : "folgas guardadas"}` : ""}
-          {/if}</span>
-          <Dica rotulo="Como a sequência funciona" texto="Um dia conta com um cartão ou um exercício de inglês. A cada 7 dias de estudo você guarda uma folga, até 2: um dia sem estudo gasta uma folga e a sequência segue. Sem folga, estudar no dia seguinte guarda o dia que faltou (uma vez a cada 30 dias). Dias de descanso, em Ajustes, não contam nem quebram. O recorde e o total de dias estudados nunca zeram." />
-        </p>
-      {/if}
+        {#if contaData && habito.data}{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia${habito.data.baralho ? ` em ${habito.data.baralho}` : ""}.` : "."}{/if}{#if esperaTexto}{" "}{esperaTexto}{/if}</p>
     </div>
 
     <div class="depois">
-      {#if respostaConvite}
-        <p class="conselho" role="status">{respostaConvite}</p>
-      {:else if convite === "alvo" && seq}
-        <aside class="conselho convite"><strong>Até onde você quer ir?</strong>
-          Uma meta de dias seguidos; a sequência mostra quanto falta.
-          <span class="botoes">{#each proximosMarcos(seq.dias) as n (n)}<button onclick={() => escolherAlvo(n)}>{n.toLocaleString("pt-BR")} dias</button>{/each}<button class="leve" onclick={() => dispensar("alvo")}>Agora não</button></span></aside>
-      {:else if convite === "emblema"}
-        <aside class="conselho convite"><strong>Mostrar no ícone quantos cartões faltam?</strong>
-          O número aparece no ícone do Ritfer e some quando o dia termina. No iPhone, pede a permissão de notificação.
-          <span class="botoes"><button onclick={aceitarEmblema}>Mostrar no ícone</button><button class="leve" onclick={() => dispensar("emblema")}>Agora não</button></span></aside>
-      {:else if convite === "lembrete"}
-        <aside class="conselho convite"><strong>Um aviso à noite, só nos dias sem estudo?</strong>
-          Às 21h, se o dia ainda não teve estudo; para depois de 7 dias seguidos sem estudo. Para avisar, um servidor guarda o endereço de aviso deste aparelho, a hora e a data do último estudo; nada dos cartões.
-          <span class="botoes"><button onclick={aceitarLembrete}>Ligar às 21h</button><button class="leve" onclick={() => dispensar("lembrete")}>Agora não</button></span></aside>
-      {/if}
       {#if novosRapido}
         <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
           Você começou {numero.format(novosRapido.novos)} novos em 7 dias e reviu {numero.format(novosRapido.antigos)} antigos. As revisões desses novos chegam nos próximos dias; se o tempo for curto, diminua os novos por dia.</aside>
@@ -557,12 +504,12 @@
   .semana .guardada { background: color-mix(in srgb, var(--peca) 30%, transparent); border-color: var(--peca); }
   /* o descanso planejado: um traço mais leve que o do dia parado */
   .semana .descanso .peca { height: 4px; border: 0; border-radius: 2px; background: var(--linha-forte); opacity: 0.6; }
-  .semana-diz:has(+ .seq-diz) { margin-bottom: 8px; }
-  .seq-diz { display: flex; align-items: center; gap: 6px; margin: 0 0 32px; font-size: 14.5px; color: var(--grafite); text-wrap: pretty; }
-  .seq-diz b { color: var(--tinta); font-weight: 650; }
-  .convite .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .convite button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--linha-forte); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-weight: 650; cursor: pointer; }
-  .convite button.leve { border-color: transparent; color: var(--grafite); }
+  /* a semana e os dias seguidos na mesma linha: o número na altura da peça, o rótulo na dos dias */
+  .semana-linha { display: flex; align-items: flex-start; margin: 0 0 14px; }
+  .semana-linha .semana { flex: 1; margin: 0; }
+  .seguidos { display: grid; grid-template-rows: 30px auto; justify-items: center; align-items: center; gap: 9px; margin: 0 0 0 8px; padding-left: 12px; border-left: 1px solid var(--linha); }
+  .seguidos b { font-size: 25px; line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--tinta); }
+  .seguidos > span { font-size: 13px; color: var(--grafite); white-space: nowrap; }
 
   h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
   .linhas { list-style: none; margin: 0 0 26px; padding: 0; }
@@ -601,7 +548,11 @@
     .comecar { width: fit-content; min-width: 260px; padding-inline: 24px; }
     .heroi { margin-bottom: 40px; }
     .atraso { font-size: 16px; }
-    .semana { margin: 34px 0 16px; }
+    .semana-linha { margin: 34px 0 16px; }
+    .semana-linha .semana { margin: 0; }
+    .seguidos { grid-template-rows: 46px auto; gap: 11px; margin-left: 12px; padding-left: 16px; }
+    .seguidos b { font-size: 38px; }
+    .seguidos > span { font-size: 15px; }
     .semana li { font-size: 15px; gap: 11px; }
     .semana .peca { width: 34px; height: 46px; border-radius: 8px; }
   }

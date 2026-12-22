@@ -173,7 +173,7 @@
   });
   // o fim da sessão que fez o dia contar: "O dia contou: 48 dias seguidos" (e o som de marco nos
   // marcos, se os sons estiverem ligados). Uma sessão a mais no mesmo dia não repete a linha.
-  let fimDia = $state<{ dias: number; marco: boolean; volta: boolean } | null>(null);
+  let fimDia = $state<{ dias: number; marco: boolean; volta: "ontem" | "antes" | null } | null>(null);
   let fimDiaPedido = false;
   $effect(() => {
     if (!(metaFeita || acabou) || fimDiaPedido || batidas.length === 0) return;
@@ -193,7 +193,9 @@
       semHoje.delete(d.hoje);
       const antes = sequenciaDe({ ...d, estudados: semHoje }, h);
       const marco = MARCOS_SEQUENCIA.includes(depois.dias);
-      fimDia = { dias: depois.dias, marco, volta: antes.espera && !depois.espera };
+      // a volta guardou um dia: ontem, ou um anterior (com descanso no meio)
+      const guardou = antes.espera && !depois.espera ? [...antes.estados].find(([, e]) => e === "espera")?.[0] : undefined;
+      fimDia = { dias: depois.dias, marco, volta: guardou === undefined ? null : guardou === d.hoje - 1 ? "ontem" : "antes" };
       if (marco) somRetorno("marco");
     } catch { /* sem a linha: o resto do fim continua */ }
   }
@@ -716,7 +718,8 @@
           </div>
         {/if}
         <h1>
-          {#if metaFeita && origem === "plano"}A cota de hoje está feita.
+          {#if fimDia?.marco}{nDias(fimDia.dias)}.
+          {:else if metaFeita && origem === "plano"}A cota de hoje está feita.
           {:else if batidas.length}Sessão concluída.
           {:else}Nada mais para hoje neste baralho.{/if}
         </h1>
@@ -724,10 +727,9 @@
           {#if batidas.length}{batidas.length} {batidas.length === 1 ? "resposta" : "respostas"} em {duracao}.{/if}
           {#if voltamAmanha}<b>{voltamAmanha}</b> {voltamAmanha === 1 ? "cartão volta" : "cartões voltam"} amanhã.{:else if voltamAmanha === 0}Amanhã nenhum cartão volta.{/if}
           {#if metaFeita && origem === "plano" && !acabou}O que sobrou, o plano reparte nos próximos dias.{/if}
+          {#if fimDia && !fimDia.marco}<b>{fimDia.dias.toLocaleString("pt-BR")}</b> {fimDia.dias === 1 ? "dia seguido." : "dias seguidos."}{/if}
+          {#if fimDia?.volta}{fimDia.volta === "ontem" ? "Ontem ficou guardado." : "O dia que faltou ficou guardado."}{/if}
         </p>
-        {#if fimDia}
-          <p class="dia-contou" class:marco={fimDia.marco} role="status">{#if fimDia.volta}O dia que faltou ficou guardado.{" "}{/if}{#if fimDia.marco}<b>{nDias(fimDia.dias)}.</b>{:else}O dia contou: <b>{nDias(fimDia.dias)}</b>.{/if}</p>
-        {/if}
         {#if venceu}
           <p class="lembranca">Você já esqueceu esta {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
         {/if}
@@ -989,8 +991,6 @@
   .fim p b { color: var(--tinta); font-weight: 680; }
   .fim p.gravacao { font-size: 14px; }
   .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
-  .fim p.dia-contou { margin-top: 10px; }
-  .fim p.dia-contou.marco b { font-size: 21px; font-weight: 740; }
   .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
   .acoes { flex: none; display: grid; gap: 4px; padding: 0 22px 22px; }
   .acoes button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }

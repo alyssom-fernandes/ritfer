@@ -61,14 +61,17 @@
     {#if vista === "calendario"}<CalendarioDoRitmo {dias} diasSemEstudar={semEstudar} />{:else}<LinhaDoRitmo {dias} diasSemEstudar={semEstudar} />{/if}
     <dl class="numeros" aria-label="Sequência de dias">
       {#if seq && habito.sequencia !== false && (seq.dias > 0 || seq.recorde > 0)}
-        <dt>Sequência</dt><dd><strong>{nDias(seq.dias)}</strong>{#if habito.alvo && seq.dias < habito.alvo}, rumo a {n(habito.alvo)}{/if}</dd>
+        <dt>Sequência</dt><dd><strong>{nDias(seq.dias)}</strong></dd>
+        {#if habito.alvo}<dt>Meta</dt><dd>{n(habito.alvo)} dias seguidos</dd>{/if}
         <dt>Recorde</dt><dd><strong>{n(seq.recorde)} {seq.recorde === 1 ? "dia" : "dias"}</strong></dd>
-        <dt>Dias estudados</dt><dd>{n(seq.total)} no total · {noMes} em {nomeMes}</dd>
+        <dt>Dias estudados</dt><dd>{n(seq.total)} no total</dd>
+        <dt>Em {nomeMes}</dt><dd>{noMes} {noMes === 1 ? "dia" : "dias"}</dd>
         <dt class="com-dica">Folgas <Dica rotulo="Folgas e volta" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua. Sem folga, estudar no dia seguinte guarda o dia que faltou: é a volta, que vale uma vez a cada {INTERVALO_VOLTA} dias. Dias de descanso, em Ajustes, não contam nem quebram." /></dt>
-        <dd>{seq.folgas === 0 ? "nenhuma guardada" : `${seq.folgas} de ${MAX_FOLGAS} guardadas`}{seq.guardados ? ` · ${n(seq.guardados)} ${seq.guardados === 1 ? "dia guardado" : "dias guardados"} nesta sequência` : ""}</dd>
+        <dd>{seq.folgas === 0 ? "nenhuma guardada" : `${seq.folgas} de ${MAX_FOLGAS} guardadas`}</dd>
+        {#if seq.guardados}<dt>Dias guardados</dt><dd>{n(seq.guardados)} nesta sequência</dd>{/if}
         <dt>Volta</dt><dd>{seq.voltaEm ? `livre de novo em ${n(seq.voltaEm)} ${seq.voltaEm === 1 ? "dia" : "dias"}` : "livre"}</dd>
       {:else}
-        <dt>Dias estudados</dt><dd>{noMes} em {nomeMes}</dd>
+        <dt>Em {nomeMes}</dt><dd>{noMes} {noMes === 1 ? "dia estudado" : "dias estudados"}</dd>
       {/if}
       <dt class="com-dica">Meta mínima <Dica rotulo="Meta mínima" texto="Um número pequeno de cartões para os dias corridos. Qualquer estudo já faz o dia contar; a meta mínima é o pouco que já vale a pena. Muda em Ajustes, Objetivo e metas." /></dt>
       <dd>{feitasHoje >= habito.meta ? "feita hoje" : `${feitasHoje} de ${habito.meta} hoje`}</dd>
