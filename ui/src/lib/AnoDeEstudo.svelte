@@ -1,18 +1,27 @@
-<!-- O ano de estudo (calendário ou linha) e a sequência com folgas. Morava no Hoje; é contexto, não ação. -->
+<!-- O ano de estudo (calendário ou linha) e a sequência por inteiro: os dias seguidos, as folgas, os
+     dias guardados, o recorde e o total de dias estudados, que nunca zeram. O Hoje mostra só a
+     sequência pequena, junto da semana. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import CalendarioDoRitmo from "./CalendarioDoRitmo.svelte";
   import LinhaDoRitmo from "./LinhaDoRitmo.svelte";
   import Dica from "./Dica.svelte";
   import { nucleo, type DiaHistorico } from "./nucleo";
-  import { calcularSequencia, MAX_FOLGAS } from "./sequencia";
+  import { INTERVALO_VOLTA, MAX_FOLGAS } from "./sequencia";
   import { HABITO_PADRAO, lerHabito, type Habito } from "./habito";
+  import { inicioDe, lerDias, nDias, sequenciaDe, type Dias } from "./dias";
 
   let dias = $state<DiaHistorico[] | null>(null);
+  let diasEst = $state<Dias | null>(null);
   let habito = $state<Habito>({ ...HABITO_PADRAO });
-  onMount(() => {
-    nucleo.historico(365).then((h) => (dias = h.dias)).catch(() => {});
+  onMount(async () => {
     lerHabito().then((h) => (habito = h)).catch(() => {});
+    try {
+      // a história inteira para a sequência e o recorde; o desenho mostra o último ano
+      const [r, h] = await Promise.all([nucleo.resumo(), nucleo.historico(3650)]);
+      dias = h.dias.filter((d) => d.dias_atras < 365);
+      diasEst = await lerDias(r, h);
+    } catch { /* sem núcleo: a seção não aparece */ }
   });
 
   // calendário (grade de dias) ou linha; a escolha fica neste aparelho
@@ -26,9 +35,18 @@
   }
   const semEstudar = $derived(dias?.find((d) => d.revisoes > 0)?.dias_atras ?? null);
   const feitasHoje = $derived(dias?.find((d) => d.dias_atras === 0)?.revisoes ?? 0);
-  const seq = $derived(calcularSequencia(dias ?? []));
-  const noMes = $derived((dias ?? []).filter((d) => d.dias_atras < new Date().getDate() && d.revisoes > 0).length);
+  const seq = $derived(diasEst ? sequenciaDe(diasEst, habito) : null);
+  // os dias com estudo (cartões ou prática) neste mês do calendário
+  const noMes = $derived.by(() => {
+    const d = diasEst;
+    if (!d) return 0;
+    const diaDoMes = new Date(inicioDe(d.hoje, d)).getDate();
+    let n = 0;
+    for (let x = d.hoje - diaDoMes + 1; x <= d.hoje; x++) if (d.estudados.has(x)) n++;
+    return n;
+  });
   const nomeMes = new Date().toLocaleDateString("pt-BR", { month: "long" });
+  const n = (x: number) => x.toLocaleString("pt-BR");
 </script>
 
 {#if dias}
@@ -41,16 +59,20 @@
       </div>
     </div>
     {#if vista === "calendario"}<CalendarioDoRitmo {dias} diasSemEstudar={semEstudar} />{:else}<LinhaDoRitmo {dias} diasSemEstudar={semEstudar} />{/if}
-    <div class="sequencia" aria-label="Sequência de dias">
-      {#if seq.dias > 0}
-        <span><strong>{seq.dias}</strong> {seq.dias === 1 ? "dia seguido" : "dias seguidos"}</span>
-        <span class="com-dica">{seq.folgas === 0 ? "Nenhuma folga guardada" : `${seq.folgas} de ${MAX_FOLGAS} folgas guardadas`}
-          <Dica rotulo="O que é uma folga" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga, e a sequência continua." /></span>
+    <dl class="numeros" aria-label="Sequência de dias">
+      {#if seq && habito.sequencia !== false && (seq.dias > 0 || seq.recorde > 0)}
+        <dt>Sequência</dt><dd><strong>{nDias(seq.dias)}</strong>{#if habito.alvo && seq.dias < habito.alvo}, rumo a {n(habito.alvo)}{/if}</dd>
+        <dt>Recorde</dt><dd><strong>{n(seq.recorde)} {seq.recorde === 1 ? "dia" : "dias"}</strong></dd>
+        <dt>Dias estudados</dt><dd>{n(seq.total)} no total · {noMes} em {nomeMes}</dd>
+        <dt class="com-dica">Folgas <Dica rotulo="Folgas e volta" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua. Sem folga, estudar no dia seguinte guarda o dia que faltou: é a volta, que vale uma vez a cada {INTERVALO_VOLTA} dias. Dias de descanso, em Ajustes, não contam nem quebram." /></dt>
+        <dd>{seq.folgas === 0 ? "nenhuma guardada" : `${seq.folgas} de ${MAX_FOLGAS} guardadas`}{seq.guardados ? ` · ${n(seq.guardados)} ${seq.guardados === 1 ? "dia guardado" : "dias guardados"} nesta sequência` : ""}</dd>
+        <dt>Volta</dt><dd>{seq.voltaEm ? `livre de novo em ${n(seq.voltaEm)} ${seq.voltaEm === 1 ? "dia" : "dias"}` : "livre"}</dd>
+      {:else}
+        <dt>Dias estudados</dt><dd>{noMes} em {nomeMes}</dd>
       {/if}
-      <span>{noMes} {noMes === 1 ? "dia" : "dias"} em {nomeMes}</span>
-      <span class="com-dica">{feitasHoje >= habito.meta ? "Meta mínima de hoje feita" : `Meta mínima de hoje: ${feitasHoje} de ${habito.meta}`}
-        <Dica rotulo="Meta mínima" texto="Um número pequeno de cartões que já faz o dia contar, para os dias corridos. Muda em Ajustes, Hábito e metas." /></span>
-    </div>
+      <dt class="com-dica">Meta mínima <Dica rotulo="Meta mínima" texto="Um número pequeno de cartões para os dias corridos. Qualquer estudo já faz o dia contar; a meta mínima é o pouco que já vale a pena. Muda em Ajustes, Objetivo e metas." /></dt>
+      <dd>{feitasHoje >= habito.meta ? "feita hoje" : `${feitasHoje} de ${habito.meta} hoje`}</dd>
+    </dl>
   </section>
 {/if}
 
@@ -62,6 +84,9 @@
   .vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 11px; background: none; font-size: 14px; font-weight: 620; color: var(--grafite); cursor: pointer; }
   .vistas [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   @media (pointer: coarse) { .vistas button { min-height: 44px; } }
-  .sequencia { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--e5); margin-top: var(--e3); font-size: 14.5px; color: var(--grafite); }
-  .sequencia strong { color: var(--tinta); font-weight: 680; }
+  /* rótulo e valor, em duas colunas: a sequência, o recorde e o total ficam lado a lado com o que vale hoje */
+  .numeros { display: grid; grid-template-columns: max-content 1fr; gap: 8px var(--e4); margin: var(--e4) 0 0; font-size: 14.5px; }
+  .numeros dt { color: var(--grafite); }
+  .numeros dd { margin: 0; color: var(--tinta); text-wrap: pretty; }
+  .numeros strong { font-weight: 680; }
 </style>

@@ -17,8 +17,29 @@ export interface Habito {
   gatilho?: string;
   /** a meta da semana: em quantos dias estudar (cartões ou prática contam), em qualquer ordem */
   semana?: number;
+  /** mostrar a sequência de dias no Hoje (padrão: sim) */
+  sequencia?: boolean;
+  /** até onde a pessoa quer chegar, em dias seguidos (0 = sem meta) */
+  alvo?: number;
+  /** os dias de descanso planejados, por período: cada um vale do dia do Anki "desde" em
+   *  diante, para que mudar não reescreva o passado. Dias da semana com 0 = domingo. */
+  descanso?: { desde: number; dias: number[] }[];
+  /** os dias da semana (0 = domingo) que o app pôs como "mínimo" nos dias leves do FSRS */
+  leves?: number[];
 }
-export const HABITO_PADRAO: Habito = { meta: 10, data: null, porque: "", gatilho: "", semana: 4 };
+export const HABITO_PADRAO: Habito = { meta: 10, data: null, porque: "", gatilho: "", semana: 4, sequencia: true, alvo: 0, descanso: [], leves: [] };
+
+/** Os dias de descanso que valem hoje (0 = domingo). */
+export function descansoAtual(h: Habito): number[] {
+  const p = h.descanso ?? [];
+  return p.length ? p[p.length - 1].dias : [];
+}
+
+/** Os períodos de descanso com a mudança valendo de hoje em diante; o passado fica como era. */
+export function mudarDescanso(h: Habito, hoje: number, dias: number[]): { desde: number; dias: number[] }[] {
+  const antes = (h.descanso ?? []).filter((p) => p.desde < hoje);
+  return [...antes, { desde: hoje, dias: [...new Set(dias)].sort((a, b) => a - b) }];
+}
 const CHAVE = "ritfer:habito";
 
 export async function lerHabito(): Promise<Habito> {
@@ -76,8 +97,9 @@ export async function avisar(titulo: string, corpo: string): Promise<void> {
   await invoke("avisar", { titulo, corpo });
 }
 
-/** Verifica, a cada minuto, se passou da hora e o dia ainda não tem estudo; avisa uma vez por dia.
- *  Funciona enquanto o app estiver aberto (mesmo minimizado). */
+/** Verifica, a cada minuto, se passou da hora e o dia ainda não tem estudo (cartão ou prática);
+ *  avisa uma vez por dia. Depois de 7 dias seguidos sem estudo, se cala, como o Duolingo, que
+ *  para no sétimo dia. Funciona enquanto o app estiver aberto (mesmo minimizado). */
 export function vigiarLembrete(): () => void {
   if (!ehApp()) return () => {};
   const conferir = async () => {
@@ -89,11 +111,11 @@ export function vigiarLembrete(): () => void {
     const dia = dataLocal(agora);
     if (localStorage.getItem("ritfer:lembrete-dia") === dia) return;
     try {
-      const r = await nucleo.resumo();
-      if ((r.dias_sem_estudar ?? 1) <= 0) { localStorage.setItem("ritfer:lembrete-dia", dia); return; }
-      const hab = await lerHabito();
+      const { lerSequencia, textoLembrete, diasSemEstudo } = await import("./dias");
+      const { dias, seq, habito } = await lerSequencia();
       localStorage.setItem("ritfer:lembrete-dia", dia);
-      await avisar("Ritfer", `${r.vencidos ? `${r.vencidos} revisões esperam.` : "Nada vencido hoje."} ${hab.meta} cartões já fazem o dia contar.`);
+      if (seq.hojeFeito || diasSemEstudo(dias) >= 7) return;
+      await avisar("Ritfer", textoLembrete(seq, habito));
     } catch { /* tenta de novo no próximo minuto */ }
   };
   const t = setInterval(conferir, 60_000);

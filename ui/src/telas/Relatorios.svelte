@@ -20,6 +20,7 @@
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
   import { listarMarcos } from "../lib/marcos";
+  import { inicioDe, lerSequencia } from "../lib/dias";
 
   let { ondados, onbuscar, onpraticar, onopcoes }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void } = $props();
   /** os gráficos do Anki carregam só quando a seção é aberta (é uma página inteira num iframe) */
@@ -221,7 +222,21 @@
       return p ? [{ id: `maduros:${alvo}`, texto: alvo === 1 ? "Primeiro cartão com 21 dias de intervalo" : `${num.format(alvo)} cartões com 21 dias de intervalo`, em: p.dia_ms }] : [];
     });
   });
-  const marcos = $derived([...marcosCartoes, ...listarMarcos()].sort((a, b) => b.em - a.em));
+  // os marcos da sequência e do total de dias estudados, com o dia em que cada um foi alcançado
+  // pela primeira vez (saem da história, como os dos cartões)
+  let marcosDias = $state<{ id: string; texto: string; em: number }[]>([]);
+  onMount(() => {
+    lerSequencia().then(({ dias, seq, habito }) => {
+      marcosDias = seq.marcos
+        .filter((m) => m.tipo === "total" || habito.sequencia !== false)
+        .map((m) => ({
+          id: `${m.tipo}:${m.n}`,
+          texto: m.tipo === "sequencia" ? `${num.format(m.n)} dias seguidos` : `${num.format(m.n)} dias estudados no total`,
+          em: inicioDe(m.dia, dias),
+        }));
+    }).catch(() => {});
+  });
+  const marcos = $derived([...marcosCartoes, ...marcosDias, ...listarMarcos()].sort((a, b) => b.em - a.em));
   // a calibração sai sozinha: relatório entrega o resultado, não pede trabalho
   // (no celular, só quando "Mais relatórios" abre: o núcleo atende um pedido por vez)
   const NOTAS: [keyof Relatorios["por_nota"], string, number][] = [["de_novo", "De novo", 1], ["dificil", "Difícil", 2], ["bom", "Bom", 3], ["facil", "Fácil", 4]];

@@ -361,7 +361,7 @@
     { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite letra fonte tamanho maior menor zoom cartão movimento animação reduzir" },
     { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática retenção fsrs" },
     { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
-    { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga" },
+    { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga sequência dias seguidos recorde descanso dias leves noite aviso push notificação ícone" },
     { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
     { id: "dados", rotulo: "Dados e backups", palavras: "backup restaurar importar exportar baixar levar anki colpkg coleção cópia trocar histórico" },
     { id: "privacidade", rotulo: "Privacidade", palavras: "privacidade dados sai aparelho rastreador exportar" },
@@ -669,16 +669,17 @@
   {#if secao === "privacidade"}
   <section class="bloco" aria-labelledby="t-privacidade">
     <h2 id="t-privacidade" class="repete">O que sai deste aparelho</h2>
-    <p class="nota">O Ritfer não tem servidor, conta, anúncio nem rastreador. Seus cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
+    <p class="nota">O Ritfer não tem conta, anúncio nem rastreador, e seus cartões não vão para servidor do Ritfer. Os cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
     <ul class="privacidade">
       <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o servidor que você configurou), como no Anki.</li>
       <li><strong>IA</strong>: a frase ou o texto daquela pergunta vai para o Groq, com a sua chave, só quando você aperta o botão.</li>
       <EnvioFala />
       <li><strong>Voz do Google</strong> (se você ligou): o texto do cartão vai para o serviço de voz para virar áudio.</li>
+      <li><strong>Lembrete à noite</strong> (se você ligou): um servidor do Ritfer guarda o endereço de aviso deste aparelho (dado pela Apple ou pelo Google), a hora escolhida, o fuso e a data do último dia com estudo, para avisar só nos dias sem estudo. Nada dos cartões. Desligar apaga o registro; sem notícia por 60 dias, ele some sozinho.</li>
       <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): abrem no navegador, que leva a palavra pesquisada.</li>
       <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho; para onde vão depois é escolha sua.</li>
     </ul>
-    <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Progresso, Prática de inglês.</p>
+    <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Progresso, Prática de inglês. Só os números dos dias com prática vão com a coleção, para a semana e a sequência serem as mesmas nos aparelhos.</p>
   </section>
   {/if}
 

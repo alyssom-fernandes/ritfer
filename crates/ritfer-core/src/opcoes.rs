@@ -81,6 +81,64 @@ impl Nucleo {
         }))
     }
 
+    /// `{"m": "dias_leves", "minimos": [..], "normais": [..]}`: nos dias leves (Easy Days) de todas
+    /// as predefinições, põe os dias da semana de `minimos` como "mínimo" (quase nenhuma revisão) e
+    /// devolve os de `normais` ao normal. 0 = segunda, como no Anki. Os outros dias ficam como a
+    /// pessoa deixou. Vale para os próximos agendamentos; as datas já marcadas ficam
+    /// (`fsrs_reschedule` desligado). Devolve `{predefinicoes: [{nome, dias}]}`.
+    pub(crate) fn dias_leves(&self, p: &Value) -> Result<Value> {
+        let dias = |campo: &str| -> Vec<usize> {
+            p[campo]
+                .as_array()
+                .map(|a| a.iter().filter_map(|v| v.as_u64()).filter(|&v| v < 7).map(|v| v as usize).collect())
+                .unwrap_or_default()
+        };
+        let (minimos, normais) = (dias("minimos"), dias("normais"));
+        // o baralho padrão (id 1) sempre existe e é normal; o atual pode ser um filtrado (o do
+        // plano, depois do estudo), e o Anki não lê opções de filtrado
+        let alvo = 1;
+        let o = self.opcoes_do_anki(alvo)?;
+        let deck = o.current_deck.ok_or_else(|| anyhow!("baralho sem opções"))?;
+        let mut configs: Vec<_> = o.all_config.into_iter().filter_map(|c| c.config).collect();
+        for c in &mut configs {
+            let Some(inner) = c.config.as_mut() else { continue };
+            if inner.easy_days_percentages.len() != 7 {
+                inner.easy_days_percentages = vec![1.0; 7];
+            }
+            for &d in &normais {
+                inner.easy_days_percentages[d] = 1.0;
+            }
+            for &d in &minimos {
+                inner.easy_days_percentages[d] = 0.0;
+            }
+        }
+        // o Anki aplica ao baralho alvo a última predefinição da lista: a dele vai por último,
+        // e nenhum baralho muda de predefinição
+        configs.sort_by_key(|c| c.id == deck.config_id);
+        let resumo: Vec<Value> = configs
+            .iter()
+            .map(|c| json!({ "nome": c.name, "dias": c.config.as_ref().map(|i| i.easy_days_percentages.clone()) }))
+            .collect();
+        let _: anki_proto::collection::OpChanges = self.ponte.chamar(
+            SERVICO,
+            "update_deck_configs",
+            &UpdateDeckConfigsRequest {
+                target_deck_id: alvo,
+                configs,
+                removed_config_ids: vec![],
+                mode: 0,
+                card_state_customizer: o.card_state_customizer,
+                limits: Some(deck.limits.unwrap_or_default()),
+                new_cards_ignore_review_limit: o.new_cards_ignore_review_limit,
+                fsrs: o.fsrs,
+                apply_all_parent_limits: o.apply_all_parent_limits,
+                fsrs_reschedule: false,
+                fsrs_health_check: o.fsrs_health_check,
+            },
+        )?;
+        Ok(json!({ "predefinicoes": resumo }))
+    }
+
     /// `{"m": "opcoes_gravar", "deck_id", "novos"?, "revisoes"?, "retencao"?}`: grava só o que veio.
     /// As datas já marcadas ficam (`fsrs_reschedule` desligado, o padrão do Anki). Dá para desfazer.
     pub(crate) fn opcoes_gravar(&self, p: &Value) -> Result<Value> {

@@ -26,3 +26,6 @@
 
 # cache do Wrangler (Cloudflare): fica só neste PC
 .wrangler/
+
+# segredos locais do wrangler dev (casca/cloudflare/lembrete/gerar-chaves.mjs --local)
+.dev.vars

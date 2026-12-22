@@ -1,0 +1,24 @@
+# Ritfer: o lembrete da noite por push (worker.js). Separado do app e do retransmissor.
+# Antes de publicar (cada passo pede o ok do dono, porque mexe na conta do Cloudflare):
+#   1. wrangler kv namespace create LEMBRETES      e pôr o id abaixo
+#   2. node gerar-chaves.mjs                       e pôr a pública em VAPID_PUBLICA
+#   3. wrangler secret put VAPID_PRIVADA           e colar a privada (JWK) que o passo 2 mostrou
+#   4. wrangler deploy
+# Para testar no computador: node gerar-chaves.mjs --local (escreve .dev.vars, fora do git) e
+# wrangler dev --test-scheduled. Os testes sem rede: node testar.mjs.
+name = "ritfer-lembrete"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "LEMBRETES"
+id = "trocar-pelo-id-do-kv"
+
+[vars]
+# as origens do app: o oficial, o endereço de teste, o servidor de desenvolvimento e o app Windows
+ORIGENS = "https://ritfer.retransmissor.workers.dev,https://ritfer-virada.retransmissor.workers.dev,http://127.0.0.1:5173,http://localhost:5173,http://tauri.localhost,tauri://localhost"
+CONTATO = "https://ritfer.retransmissor.workers.dev"
+VAPID_PUBLICA = "trocar-pela-chave-publica"

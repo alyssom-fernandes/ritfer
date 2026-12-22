@@ -32,6 +32,11 @@
   import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
   import { aceitasDe, explicar } from "../lib/idioma/producao";
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
+  import { lerDias, nDias, sequenciaDe } from "../lib/dias";
+  import { lerHabito } from "../lib/habito";
+  import { MARCOS_SEQUENCIA } from "../lib/sequencia";
+  import { somRetorno } from "../lib/sons";
+  import { atualizarLembrete } from "../lib/lembrete";
 
   let { meta, baralho, origem, onsair, onbaralhos, onouvir, antes = 0 }: {
     meta: number;
@@ -166,6 +171,32 @@
     if (!(metaFeita || acabou) || voltamAmanha !== null) return;
     nucleo.buscar("prop:due=1 -is:suspended", 1).then((r) => (voltamAmanha = r.por === "cartao" ? r.total : null)).catch(() => {});
   });
+  // o fim da sessão que fez o dia contar: "O dia contou: 48 dias seguidos" (e o som de marco nos
+  // marcos, se os sons estiverem ligados). Uma sessão a mais no mesmo dia não repete a linha.
+  let fimDia = $state<{ dias: number; marco: boolean; volta: boolean } | null>(null);
+  let fimDiaPedido = false;
+  $effect(() => {
+    if (!(metaFeita || acabou) || fimDiaPedido || batidas.length === 0) return;
+    fimDiaPedido = true;
+    void calcularFimDia(batidas.length);
+  });
+  async function calcularFimDia(respostas: number) {
+    try {
+      const [d, h] = await Promise.all([lerDias(), lerHabito()]);
+      const depois = sequenciaDe(d, h);
+      // o lembrete da noite fica sabendo que hoje já teve estudo
+      void atualizarLembrete({ dias: d, seq: depois, habito: h });
+      if (h.sequencia === false || !depois.hojeFeito) return;
+      // antes desta sessão, o dia já contava? (respostas de antes ou prática)
+      if ((d.cartoes.get(d.hoje) ?? 0) - respostas > 0 || d.pratica.has(d.hoje)) return;
+      const semHoje = new Set(d.estudados);
+      semHoje.delete(d.hoje);
+      const antes = sequenciaDe({ ...d, estudados: semHoje }, h);
+      const marco = MARCOS_SEQUENCIA.includes(depois.dias);
+      fimDia = { dias: depois.dias, marco, volta: antes.espera && !depois.espera };
+      if (marco) somRetorno("marco");
+    } catch { /* sem a linha: o resto do fim continua */ }
+  }
   const duracao = $derived.by(() => {
     const total = tempos.reduce((a, b) => a + b, 0) / 1000;
     if (total < 10) return `${total.toFixed(1).replace(".", ",")} s`;
@@ -694,6 +725,9 @@
           {#if voltamAmanha}<b>{voltamAmanha}</b> {voltamAmanha === 1 ? "cartão volta" : "cartões voltam"} amanhã.{:else if voltamAmanha === 0}Amanhã nenhum cartão volta.{/if}
           {#if metaFeita && origem === "plano" && !acabou}O que sobrou, o plano reparte nos próximos dias.{/if}
         </p>
+        {#if fimDia}
+          <p class="dia-contou" class:marco={fimDia.marco} role="status">{#if fimDia.volta}O dia que faltou ficou guardado.{" "}{/if}{#if fimDia.marco}<b>{nDias(fimDia.dias)}.</b>{:else}O dia contou: <b>{nDias(fimDia.dias)}</b>.{/if}</p>
+        {/if}
         {#if venceu}
           <p class="lembranca">Você já esqueceu esta {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
         {/if}
@@ -955,6 +989,8 @@
   .fim p b { color: var(--tinta); font-weight: 680; }
   .fim p.gravacao { font-size: 14px; }
   .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
+  .fim p.dia-contou { margin-top: 10px; }
+  .fim p.dia-contou.marco b { font-size: 21px; font-weight: 740; }
   .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
   .acoes { flex: none; display: grid; gap: 4px; padding: 0 22px 22px; }
   .acoes button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }

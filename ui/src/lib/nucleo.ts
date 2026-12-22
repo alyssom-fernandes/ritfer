@@ -505,6 +505,10 @@ export const navegador = {
   criarBaralho: (nome: string) => pedirNovo<{ id: number; existia: boolean }>({ m: "baralho_criar", nome }),
   opcoes: (deck_id: number) => pedirNovo<Opcoes>({ m: "opcoes_ler", deck_id }),
   gravarOpcoes: (deck_id: number, o: { novos?: number; revisoes?: number; retencao?: number }) => pedirNovo<Opcoes>({ m: "opcoes_gravar", deck_id, ...o }),
+  /** dias leves do FSRS em todas as predefinições: `minimos` viram "mínimo", `normais` voltam ao
+   *  normal (0 = segunda, como no Anki); os outros dias ficam como estão */
+  diasLeves: (minimos: number[], normais: number[]) =>
+    pedirNovo<{ predefinicoes: { nome: string; dias: number[] | null }[] }>({ m: "dias_leves", minimos, normais }),
   opcoesNovoCartao: () => pedirNovo<OpcoesNovoCartao>({ m: "novo_cartao_opcoes" }),
   /** `tipo`: o id de um tipo da coleção ou `{ estoque }` de um tipo padrão que falta;
    *  `baralho`: o id ou um nome (criado se não existir) */

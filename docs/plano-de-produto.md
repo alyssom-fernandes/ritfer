@@ -246,3 +246,13 @@ A avaliação própria está em `docs/avaliacao-geral-r10.md`; o consenso das de
 movimento e som, responsividade e acessibilidade, núcleo de estudo, métodos, ferramentas, atividades, hábito,
 relatórios), o que já entrou no app e o plano do que falta, separado entre o que não depende de decisão do autor e o
 que depende, estão em `docs/pesquisa-rodada-10.md`.
+
+## Engajamento: a sequência sem penhasco (21/12/2026)
+
+Pesquisa do puxão do Duolingo (fontes primárias, estudos, Hacker News, lojas e cinco das seis IAs) em
+`docs/pesquisa-engajamento.md`. A pedido do dono ("Faça tudo que você e as IAs recomendarem"), entrou no mesmo dia: a
+sequência pequena no Hoje com folgas, a volta (estudar no dia seguinte guarda o dia que faltou, uma vez a cada 30 dias),
+recorde e total que nunca zeram, dias de descanso (com os dias leves do FSRS, se a pessoa quiser), marcos, o convite
+para escolher até onde ir, o número no ícone por convite e o lembrete da noite por push num Worker à parte
+(`casca/cloudflare/lembrete`). É uma exceção ao "sem servidor": só para quem liga, sem nada dos cartões. Publicar o app
+e o Worker espera o ok dele.

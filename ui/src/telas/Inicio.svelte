@@ -1,5 +1,6 @@
-<!-- Hoje: um cartão com o que fazer agora, a semana e o que vem depois das revisões.
-     O ano de estudo e a sequência ficam em Progresso; a árvore inteira, com a busca, em Baralhos. -->
+<!-- Hoje: um cartão com o que fazer agora, a semana com a sequência pequena embaixo e o que vem
+     depois das revisões. O ano de estudo, o recorde e o total ficam em Progresso; a árvore
+     inteira, com a busca, em Baralhos. -->
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import Plano, { calcularPlano } from "../lib/Plano.svelte";
@@ -7,12 +8,16 @@
   import Icone from "../lib/Icone.svelte";
   import Carga from "../lib/Carga.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
-  import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
+  import { contaDoPlano, gravarHabito, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
-  import { eventos as eventosPratica } from "../lib/pratica/armazem";
   import { lerObjetivo } from "../lib/objetivo";
   import { temChaveIa } from "../lib/idioma/ia";
+  import { descansoDe, lerDias, nDias, semanaDe, sequenciaDe, type Dias } from "../lib/dias";
+  import { proximosMarcos } from "../lib/sequencia";
+  import { emblemaLigado, ligarEmblema, temEmblema } from "../lib/emblema";
+  import { atualizarLembrete, lerLembretePush, ligarLembretePush, pushDisponivel } from "../lib/lembrete";
+  import Dica from "../lib/Dica.svelte";
 
   let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
@@ -87,30 +92,73 @@
   // a sessão do dia continua depois das revisões: uma prática recomendada e os destaques que voltam
   let recomendada = $state<{ ex: string; titulo: string; min: number; motivo: string } | null>(null);
   let destaquesHoje = $state(0);
-  // a semana do calendário (de segunda a hoje): dias com cartões ou com prática
-  const segunda = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
-  const chaveDia = (ms: number) => { const d = new Date(ms); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
-  let diasPratica = $state(new Set<string>());
-  onMount(async () => {
-    try { diasPratica = new Set((await eventosPratica({ desde: segunda.getTime() })).map((e) => chaveDia(e.em))); } catch { /* sem prática neste aparelho */ }
-  });
-  /** os sete dias, de segunda a domingo: estudado, parado, hoje ou por vir */
+  // os dias de estudo pelo dia do Anki (cartões ou prática; lib/dias.ts) e a sequência
+  let diasEst = $state<Dias | null>(null);
+  const seq = $derived(diasEst ? sequenciaDe(diasEst, habito) : null);
+  const mostrarSeq = $derived(habito.sequencia !== false);
+  const NOMES = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  /** os sete dias, de segunda a domingo: estudado, guardado (folga ou volta), descanso, parado,
+   *  hoje ou por vir. Com a sequência escondida, o dia guardado aparece como parado. */
   const semana = $derived.by(() => {
-    const s = new Set(diasPratica);
-    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-    for (const d of dias) {
-      if (d.revisoes <= 0 || d.dias_atras > 7) continue;
-      const t = new Date(hoje); t.setDate(t.getDate() - d.dias_atras);
-      s.add(chaveDia(t.getTime()));
-    }
+    const d = diasEst;
+    if (!d) return [];
+    const posHoje = (semanaDe(d.hoje, d) + 6) % 7;
+    const descanso = descansoDe(habito, d);
     return Array.from({ length: 7 }, (_, i) => {
-      const t = new Date(segunda); t.setDate(t.getDate() + i);
-      const feito = s.has(chaveDia(t.getTime()));
-      return { nome: ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"][i], feito, hoje: t.getTime() === hoje.getTime(), passou: t < hoje };
+      const dia = d.hoje - posHoje + i;
+      // o descanso que ainda vai chegar já aparece: a semana mostra o plano
+      let estado: string = dia > d.hoje ? (descanso(dia) ? "descanso" : "futuro")
+        : seq?.estados.get(dia) ?? (d.estudados.has(dia) ? "estudado" : dia === d.hoje ? "hoje" : "parado");
+      if (!mostrarSeq && (estado === "folga" || estado === "volta" || estado === "espera")) estado = "parado";
+      return { dia, nome: NOMES[semanaDe(dia, d)], estado, hoje: dia === d.hoje };
     });
   });
-  const diasSemana = $derived(semana.filter((d) => d.feito).length);
+  const rotuloDia: Record<string, string> = {
+    estudado: ", estudado", folga: ", guardado por uma folga", volta: ", guardado pela volta", espera: ", sem estudo, esperando a volta",
+    descanso: ", descanso", parado: "", hoje: ", hoje", futuro: "",
+  };
+  const diasSemana = $derived(semana.filter((d) => d.estado === "estudado").length);
   const metaSemana = $derived(habito.semana ?? 4);
+
+  // um convite por vez, só depois de o dia contar, e no máximo um por dia (aceito ou dispensado,
+  // o próximo fica para outro dia): até onde ir, o número no ícone, o lembrete da noite
+  const lerDispensa = (n: string) => { try { return localStorage.getItem(`ritfer:convite-${n}`) === "nao"; } catch { return false; } };
+  const diaDeHoje = new Date().toDateString();
+  const jaConvidouHoje = (() => { try { return localStorage.getItem("ritfer:convite-dia") === diaDeHoje; } catch { return false; } })();
+  const marcarConvite = () => { try { localStorage.setItem("ritfer:convite-dia", diaDeHoje); } catch { /* vale só agora */ } };
+  let dispensados = $state<string[]>([]);
+  const dispensar = (n: string, aviso = "Tudo bem. Dá para mudar quando quiser em Ajustes, Objetivo e metas.") => {
+    try { localStorage.setItem(`ritfer:convite-${n}`, "nao"); } catch { /* vale só agora */ }
+    marcarConvite();
+    dispensados = [...dispensados, n];
+    respostaConvite = aviso;
+  };
+  let lembreteLigado = $state(lerLembretePush().ligado);
+  let respostaConvite = $state("");
+  const convite = $derived.by((): "alvo" | "emblema" | "lembrete" | null => {
+    if (!seq?.hojeFeito || jaConvidouHoje) return null;
+    const fora = (n: string) => dispensados.includes(n) || lerDispensa(n);
+    if (mostrarSeq && !habito.alvo && seq.dias >= 3 && !fora("alvo")) return "alvo";
+    if (temEmblema() && !emblemaLigado() && !fora("emblema")) return "emblema";
+    if (pushDisponivel() && !lembreteLigado && !fora("lembrete")) return "lembrete";
+    return null;
+  });
+  async function escolherAlvo(n: number) {
+    habito = { ...habito, alvo: n };
+    marcarConvite();
+    try { await gravarHabito(habito); respostaConvite = `Combinado: ${n.toLocaleString("pt-BR")} dias seguidos. Dá para mudar em Ajustes, Objetivo e metas.`; }
+    catch { respostaConvite = "A meta não foi salva. Tente em Ajustes, Objetivo e metas."; }
+  }
+  async function aceitarEmblema() {
+    const r = await ligarEmblema(true);
+    if (r.ligado) { marcarConvite(); respostaConvite = "Pronto: o ícone mostra quantos cartões faltam."; }
+    else dispensar("emblema", r.motivo ?? "O ícone não aceitou o número.");
+  }
+  async function aceitarLembrete() {
+    const r = await ligarLembretePush("21:00");
+    if (r.ok) { lembreteLigado = true; marcarConvite(); respostaConvite = "Pronto: às 21h, só nos dias sem estudo. A hora muda em Ajustes, Objetivo e metas."; }
+    else dispensar("lembrete", r.motivo ?? "O lembrete não ligou.");
+  }
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
   let proximos = $state<{ nome: string; n: number }[]>([]);
   async function verProximos() {
@@ -141,8 +189,9 @@
     // servidor de desenvolvimento, se algo foi solto, o resumo e os baralhos são relidos
     const liberar = nucleo.liberarIrmaos().catch(() => null);
     try {
+      // o histórico inteiro (até 3.650 dias): a sequência e o recorde olham a história toda
       const [r, h, b, p] = await Promise.all([
-        nucleo.resumo(), nucleo.historico(365), nucleo.baralhos(), nucleo.lerPlano(),
+        nucleo.resumo(), nucleo.historico(3650), nucleo.baralhos(), nucleo.lerPlano(),
       ]);
       void liberar.then(async (x) => {
         if (!x?.liberados) return;
@@ -163,6 +212,12 @@
         idPlano = typeof did === "number" && did > 0 ? did : null;
       }).catch(() => {});
       lerHabito().then(async (x) => { habito = x; contaData = await contaDoPlano(x).catch(() => null); }).catch(() => {});
+      // os dias de estudo (cartões e prática) para a semana e a sequência; depois, o lembrete da
+      // noite fica sabendo se hoje já teve estudo
+      Promise.all([lerDias(r, h), lerHabito()]).then(([d, x]) => {
+        diasEst = d;
+        void atualizarLembrete({ dias: d, seq: sequenciaDe(d, x), habito: x });
+      }).catch(() => {});
       // novos rápido demais: na última semana, mais cartões começados do que cartões antigos revistos
       Promise.all([nucleo.buscar("introduced:7", 1), nucleo.buscar("rated:7 -introduced:7", 1)]).then(([a, b]) => {
         if (a.total >= 30 && a.total > b.total) novosRapido = { novos: a.total, antigos: b.total };
@@ -382,17 +437,42 @@
       {/if}
 
       <ul class="semana" aria-label="Sua semana">
-        {#each semana as d (d.nome)}
-          <li class:e-hoje={d.hoje} class:parada={d.passou && !d.feito}>
-            <span class="peca" class:cheia={d.feito}></span>{d.nome}<span class="so-leitor">{d.feito ? ", estudado" : d.hoje ? ", hoje" : ""}</span>
+        {#each semana as d (d.dia)}
+          <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
+            <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span>{d.nome}<span class="so-leitor">{rotuloDia[d.estado]}</span>
           </li>
         {/each}
       </ul>
       <p class="semana-diz">{#if diasSemana >= metaSemana}Meta da semana feita: <b>{diasSemana} {diasSemana === 1 ? "dia" : "dias"}</b> de estudo.{:else}Você estudou <b>{diasSemana} dos {metaSemana} dias</b> da sua meta da semana.{/if}
         {#if contaData && habito.data}{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia${habito.data.baralho ? ` em ${habito.data.baralho}` : ""}.` : "."}{/if}</p>
+      {#if mostrarSeq && seq && (seq.dias > 0 || seq.recorde > 0)}
+        <!-- a sequência: pequena, junto da semana; a quebra nunca aparece sozinha (recorde e total ao lado) -->
+        <p class="seq-diz">
+          <span>{#if seq.espera}Faltou um dia. Estudando hoje, ele fica guardado e a sequência de <b>{seq.dias.toLocaleString("pt-BR")} dias</b> segue.
+          {:else if seq.dias === 0 || (seq.dias === 1 && seq.recorde > 1)}{seq.dias === 0 ? "Recomeça hoje." : "Recomeçou hoje."} Seu recorde: <b>{seq.recorde.toLocaleString("pt-BR")} {seq.recorde === 1 ? "dia" : "dias"}</b> · {seq.total.toLocaleString("pt-BR")} {seq.total === 1 ? "dia estudado" : "dias estudados"}.
+          {:else}<b>{habito.alvo && seq.dias < habito.alvo ? `${seq.dias.toLocaleString("pt-BR")} de ${habito.alvo.toLocaleString("pt-BR")} dias seguidos` : nDias(seq.dias)}</b>{seq.folgas ? ` · ${seq.folgas} ${seq.folgas === 1 ? "folga guardada" : "folgas guardadas"}` : ""}
+          {/if}</span>
+          <Dica rotulo="Como a sequência funciona" texto="Um dia conta com um cartão ou um exercício de inglês. A cada 7 dias de estudo você guarda uma folga, até 2: um dia sem estudo gasta uma folga e a sequência segue. Sem folga, estudar no dia seguinte guarda o dia que faltou (uma vez a cada 30 dias). Dias de descanso, em Ajustes, não contam nem quebram. O recorde e o total de dias estudados nunca zeram." />
+        </p>
+      {/if}
     </div>
 
     <div class="depois">
+      {#if respostaConvite}
+        <p class="conselho" role="status">{respostaConvite}</p>
+      {:else if convite === "alvo" && seq}
+        <aside class="conselho convite"><strong>Até onde você quer ir?</strong>
+          Uma meta de dias seguidos; a sequência mostra quanto falta.
+          <span class="botoes">{#each proximosMarcos(seq.dias) as n (n)}<button onclick={() => escolherAlvo(n)}>{n.toLocaleString("pt-BR")} dias</button>{/each}<button class="leve" onclick={() => dispensar("alvo")}>Agora não</button></span></aside>
+      {:else if convite === "emblema"}
+        <aside class="conselho convite"><strong>Mostrar no ícone quantos cartões faltam?</strong>
+          O número aparece no ícone do Ritfer e some quando o dia termina. No iPhone, pede a permissão de notificação.
+          <span class="botoes"><button onclick={aceitarEmblema}>Mostrar no ícone</button><button class="leve" onclick={() => dispensar("emblema")}>Agora não</button></span></aside>
+      {:else if convite === "lembrete"}
+        <aside class="conselho convite"><strong>Um aviso à noite, só nos dias sem estudo?</strong>
+          Às 21h, se o dia ainda não teve estudo; para depois de 7 dias seguidos sem estudo. Para avisar, um servidor guarda o endereço de aviso deste aparelho, a hora e a data do último estudo; nada dos cartões.
+          <span class="botoes"><button onclick={aceitarLembrete}>Ligar às 21h</button><button class="leve" onclick={() => dispensar("lembrete")}>Agora não</button></span></aside>
+      {/if}
       {#if novosRapido}
         <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
           Você começou {numero.format(novosRapido.novos)} novos em 7 dias e reviu {numero.format(novosRapido.antigos)} antigos. As revisões desses novos chegam nos próximos dias; se o tempo for curto, diminua os novos por dia.</aside>
@@ -473,6 +553,16 @@
   .semana .parada .peca { height: 4px; border: 0; border-radius: 2px; background: var(--campo); }
   .semana-diz { margin: 0 0 32px; font-size: 14.5px; color: var(--grafite); }
   .semana-diz b { color: var(--tinta); font-weight: 650; }
+  /* o dia guardado (folga ou volta): a peça meio cheia, contou sem estudo */
+  .semana .guardada { background: color-mix(in srgb, var(--peca) 30%, transparent); border-color: var(--peca); }
+  /* o descanso planejado: um traço mais leve que o do dia parado */
+  .semana .descanso .peca { height: 4px; border: 0; border-radius: 2px; background: var(--linha-forte); opacity: 0.6; }
+  .semana-diz:has(+ .seq-diz) { margin-bottom: 8px; }
+  .seq-diz { display: flex; align-items: center; gap: 6px; margin: 0 0 32px; font-size: 14.5px; color: var(--grafite); text-wrap: pretty; }
+  .seq-diz b { color: var(--tinta); font-weight: 650; }
+  .convite .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .convite button { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--linha-forte); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-weight: 650; cursor: pointer; }
+  .convite button.leve { border-color: transparent; color: var(--grafite); }
 
   h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
   .linhas { list-style: none; margin: 0 0 26px; padding: 0; }

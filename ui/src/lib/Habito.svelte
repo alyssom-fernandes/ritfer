@@ -1,6 +1,8 @@
 <!--
-  Ajustes: hábito e metas. A meta mínima do dia, o plano por data (prova ou entrevista), o
-  lembrete do app no Windows e a lista de atalhos de teclado.
+  Ajustes: hábito e metas. A meta mínima do dia, a meta da semana, a sequência (mostrar no Hoje
+  e até onde ir), os dias de descanso (e os dias leves do FSRS), o plano por data (prova ou
+  entrevista), o lembrete do app no Windows, o lembrete à noite por push, o número no ícone, o
+  lembrete no calendário e a lista de atalhos de teclado.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
@@ -8,11 +10,84 @@
   import { onMount } from "svelte";
   import Dica from "./Dica.svelte";
   import Atalhos from "./Atalhos.svelte";
-  import { avisar, contaDoPlano, dataLocal, ehApp, gravarHabito, gravarLembrete, HABITO_PADRAO, lerHabito, lerLembrete, type Habito } from "./habito";
+  import { avisar, contaDoPlano, dataLocal, descansoAtual, ehApp, gravarHabito, gravarLembrete, HABITO_PADRAO, lerHabito, lerLembrete, mudarDescanso, type Habito } from "./habito";
   import { emblemaLigado, ligarEmblema, temEmblema } from "./emblema";
-  import { nucleo } from "./nucleo";
+  import { navegador, nucleo } from "./nucleo";
+  import { desligarLembretePush, lerLembretePush, ligarLembretePush, pushDisponivel, pushPrecisaInstalar, testarLembretePush } from "./lembrete";
+  import { INTERVALO_VOLTA, MAX_FOLGAS } from "./sequencia";
 
   let h = $state<Habito>({ ...HABITO_PADRAO });
+
+  // ---- dias de descanso: valem de hoje em diante (o passado fica); opcionalmente, também nos
+  // dias leves do FSRS, para as revisões não se acumularem nesses dias
+  const SEMANA: [number, string][] = [[1, "seg"], [2, "ter"], [3, "qua"], [4, "qui"], [5, "sex"], [6, "sáb"], [0, "dom"]];
+  /** dia da semana do JS (0 = domingo) para o índice do Anki (0 = segunda) */
+  const doAnki = (d: number) => (d + 6) % 7;
+  let hojeAnki = $state<number | null>(null);
+  let avisoLeves = $state("");
+  let mexendoLeves = $state(false);
+  const descanso = $derived(descansoAtual(h));
+  async function alternarDescanso(dia: number) {
+    if (hojeAnki === null) return;
+    const novos = descanso.includes(dia) ? descanso.filter((x) => x !== dia) : [...descanso, dia];
+    h.descanso = mudarDescanso(h, hojeAnki, novos);
+    if ((h.leves ?? []).length) await aplicarLeves(novos);
+  }
+  /** põe os dias de `dias` como "mínimo" nos dias leves e devolve ao normal os que saíram */
+  async function aplicarLeves(dias: number[]) {
+    mexendoLeves = true;
+    avisoLeves = "";
+    try {
+      const saem = (h.leves ?? []).filter((d) => !dias.includes(d));
+      await navegador.diasLeves(dias.map(doAnki), saem.map(doAnki));
+      h.leves = [...dias];
+      avisoLeves = dias.length ? "Feito: os próximos agendamentos evitam esses dias." : "Feito: os dias voltaram ao normal.";
+    } catch (e) {
+      avisoLeves = `Os dias leves não mudaram: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      mexendoLeves = false;
+    }
+  }
+  async function mudarLeves(e: Event) {
+    const quer = (e.currentTarget as HTMLInputElement).checked;
+    await aplicarLeves(quer ? descanso : []);
+  }
+
+  // ---- o lembrete à noite por push (iPhone instalado, Android, navegador do computador)
+  const podePush = pushDisponivel();
+  const precisaInstalar = pushPrecisaInstalar();
+  let push = $state(lerLembretePush());
+  let avisoPush = $state("");
+  let mexendoPush = $state(false);
+  async function mudarPush(e: Event) {
+    const quer = (e.currentTarget as HTMLInputElement).checked;
+    mexendoPush = true;
+    avisoPush = "";
+    if (quer) {
+      const r = await ligarLembretePush(push.hora);
+      avisoPush = r.ok ? `Ligado: às ${push.hora}, só nos dias sem estudo.` : (r.motivo ?? "");
+    } else {
+      await desligarLembretePush();
+      avisoPush = "Desligado. O servidor apagou o registro deste aparelho.";
+    }
+    push = lerLembretePush();
+    mexendoPush = false;
+  }
+  async function mudarHoraPush(e: Event) {
+    const hora = (e.currentTarget as HTMLInputElement).value;
+    if (!/^\d{2}:\d{2}$/.test(hora)) return;
+    push = { ...push, hora };
+    if (!push.ligado) return;
+    const r = await ligarLembretePush(hora);
+    avisoPush = r.ok ? `Agora às ${hora}.` : (r.motivo ?? "");
+    push = lerLembretePush();
+  }
+  async function testarPush() {
+    avisoPush = "";
+    const r = await testarLembretePush();
+    avisoPush = r.ok ? "Pedido enviado: o aviso deve chegar em alguns segundos." : (r.motivo ?? "");
+  }
+
   let carregado = false;
   // o texto do que está na coleção: só grava quando ele muda. Abrir a seção não regrava (cada
   // gravação carimba um mtime novo, e na sincronização o mais novo vence: o valor velho deste
@@ -37,6 +112,7 @@
   }
 
   onMount(async () => {
+    nucleo.resumo().then((r) => (hojeAnki = r.dia_do_anki)).catch(() => {});
     h = await lerHabito();
     gravado = JSON.stringify(h);
     carregado = true;
@@ -101,6 +177,29 @@
   <label class="campo">Meta da semana <span class="nota">Dias com estudo, em qualquer ordem. Cartões e prática de inglês contam, e o que faltar não vira dívida.</span>
     <span class="linha"><input type="number" min="1" max="7" bind:value={h.semana} /> dias por semana</span>
   </label>
+
+  <h3 class="titulo-lista com-dica">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um dia conta com um cartão ou um exercício de inglês. A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}: um dia sem estudo gasta uma folga e a sequência segue. Sem folga, estudar no dia seguinte guarda o dia que faltou, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total de dias estudados nunca zeram." /></h3>
+  <label class="linha marcar"><input type="checkbox" checked={h.sequencia !== false} onchange={(e) => (h.sequencia = e.currentTarget.checked)} /> Mostrar a sequência no Hoje</label>
+  <label class="campo">Quero chegar a
+    <span class="linha"><select bind:value={h.alvo}>
+      <option value={0}>Sem meta</option>
+      {#each [7, 14, 30, 50, 100, 180, 365, 500, 1000] as n (n)}<option value={n}>{n.toLocaleString("pt-BR")} dias seguidos</option>{/each}
+    </select></span>
+  </label>
+
+  <h3 class="titulo-lista">Dias de descanso</h3>
+  <p class="nota">Não contam nem quebram a sequência. Valem de hoje em diante; os dias que passaram ficam como estavam.</p>
+  <div class="dias-semana" role="group" aria-label="Dias de descanso">
+    {#each SEMANA as [dia, nome] (dia)}
+      <button class="dia" aria-pressed={descanso.includes(dia)} disabled={hojeAnki === null || mexendoLeves} onclick={() => alternarDescanso(dia)}>{nome}</button>
+    {/each}
+  </div>
+  {#if descanso.length || (h.leves ?? []).length}
+    <label class="linha marcar"><input type="checkbox" checked={(h.leves ?? []).length > 0} disabled={mexendoLeves} onchange={mudarLeves} /> Pôr menos revisões nesses dias</label>
+    <p class="nota">Usa os dias leves do FSRS, em todas as predefinições: os próximos agendamentos evitam esses dias, e o que já está marcado fica. Ajuste fino em Baralhos, Opções, Todas as opções do Anki.</p>
+  {/if}
+  {#if avisoLeves}<p class="nota" role="status">{avisoLeves}</p>{/if}
+
   <label class="campo">Por que você está estudando <span class="nota">Aparece no alto do Hoje, nas suas palavras.</span>
     <input bind:value={h.porque} maxlength="120" placeholder="Ex.: passar na entrevista sem travar" />
   </label>
@@ -137,6 +236,19 @@
     {#if testeErro}<p class="nota" role="alert">A notificação não saiu: {testeErro}</p>{/if}
   {/if}
 
+  {#if podePush}
+    <h3 class="titulo-lista com-dica">Lembrete à noite <Dica rotulo="Como o lembrete funciona" texto="Na hora escolhida, só nos dias que ainda não tiveram estudo, um aviso neste aparelho; ele para depois de 7 dias seguidos sem estudo. Para avisar, um servidor do Ritfer guarda o endereço de aviso deste aparelho (dado pela Apple ou pelo Google), a hora, o fuso e a data do último dia com estudo; nada dos cartões. Desligar apaga o registro." /></h3>
+    <div class="linha">
+      <label class="linha"><input type="checkbox" checked={push.ligado} disabled={mexendoPush} onchange={mudarPush} /> Lembrar às</label>
+      <input type="time" value={push.hora} onchange={mudarHoraPush} aria-label="Hora do lembrete à noite" />
+      {#if push.ligado}<button class="botao" onclick={testarPush}>Testar</button>{/if}
+    </div>
+    {#if avisoPush}<p class="nota" role="status">{avisoPush}</p>{/if}
+  {:else if precisaInstalar}
+    <h3 class="titulo-lista">Lembrete à noite</h3>
+    <p class="nota">O aviso chega ao Ritfer instalado como app. No iPhone: no Safari, Compartilhar, Adicionar à Tela de Início; depois, abra o Ritfer por lá e volte aqui.</p>
+  {/if}
+
   {#if podeEmblema}
     <h3 class="titulo-lista">No ícone do app</h3>
     <label class="linha marcar"><input type="checkbox" checked={emblema} onchange={mudarEmblema} /> Mostrar no ícone quantos cartões faltam</label>
@@ -171,6 +283,11 @@
   .atalhos summary { cursor: pointer; font-weight: 650; margin-bottom: var(--e3); }
   .marcar { cursor: pointer; flex-wrap: nowrap; }
   .marcar input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--marca); }
+  /* os sete dias numa linha a partir de 375 px, com alvo de 44 px; no celular menor, duas linhas */
+  .dias-semana { display: flex; flex-wrap: wrap; gap: 3px; max-width: 460px; }
+  .dia { flex: 1 0 44px; max-width: 64px; min-height: 44px; padding: 0; border: 1.5px solid var(--linha-forte); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+  .dia[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
+  .dia:disabled { cursor: progress; opacity: 0.7; }
   /* no toque não há teclado: a lista de atalhos só alonga a página */
   @media (hover: none) and (pointer: coarse) { .atalhos { display: none; } }
 </style>

@@ -18,6 +18,8 @@ const PREFIXO = "ritfer-pwa-";
 // o áudio baixado para usar sem internet fica num cache à parte, que a troca de versão não apaga
 // (Ajustes > Áudio sem internet). A coleção nunca está aqui: ela fica no IndexedDB.
 const AUDIO = "ritfer-audio-v1";
+// o texto do lembrete da noite, que a página atualiza (ui/src/lib/lembrete.ts); também fica
+const LEMBRETE = "ritfer-lembrete-v1";
 
 /** Responde a um pedido de áudio a partir do arquivo inteiro guardado; com Range, devolve
  *  206 Partial Content (sem isso, o player não deixa avançar no áudio offline). */
@@ -157,7 +159,7 @@ self.addEventListener("message", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== AUDIO).map((k) => caches.delete(k))))
+    .then((ks) => Promise.all(ks.filter((k) => k !== VERSAO && k !== AUDIO && k !== LEMBRETE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -209,6 +211,30 @@ async function doCache(pedido, url) {
   c.put(pedido, copia).catch(() => {});
   return r;
 }
+
+// O lembrete da noite (casca/cloudflare/lembrete): o push chega sem conteúdo, só nos dias que ainda
+// não tiveram estudo, e o aviso leva o texto que a página guardou. O iPhone exige que todo push
+// mostre um aviso.
+self.addEventListener("push", (e) => {
+  e.waitUntil((async () => {
+    let titulo = "Ritfer";
+    let corpo = "Hoje ainda não teve estudo. Uns cartões ou um exercício já fazem o dia contar.";
+    try {
+      const r = await (await caches.open(LEMBRETE)).match("/__lembrete/texto");
+      if (r) { const j = await r.json(); titulo = j.titulo || titulo; corpo = j.corpo || corpo; }
+    } catch { /* fica o texto padrão */ }
+    await self.registration.showNotification(titulo, { body: corpo, icon: "/icone-256.png", tag: "ritfer-lembrete", data: { url: "/" } });
+  })());
+});
+// o toque no aviso abre o app (ou traz para frente o que já está aberto)
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const abertas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of abertas) if ("focus" in c) return c.focus();
+    return self.clients.openWindow("/");
+  })());
+});
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);

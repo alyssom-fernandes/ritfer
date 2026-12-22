@@ -331,3 +331,76 @@ fn opcoes_do_baralho() {
     let voltas = ok(&mut n, json!({ "m": "baralhos" }))["voltas"].clone();
     assert!(voltas[did.to_string()].as_i64().unwrap() > 0, "{voltas}");
 }
+
+/// Os dias de descanso viram "mínimo" nos dias leves de todas as predefinições, os outros dias
+/// ficam, e nenhum baralho troca de predefinição (o Anki aplica ao alvo a última da lista).
+#[test]
+fn dias_leves_em_todas_as_predefinicoes() {
+    use anki_proto::deck_config::DeckConfigsForUpdate;
+    use anki_proto::deck_config::UpdateDeckConfigsRequest;
+    let pasta = Pasta::nova("leves");
+    let mut n = nucleo(&pasta, 30, None);
+    let a = ok(&mut n, json!({ "m": "baralho_criar", "nome": "A" }))["id"].as_i64().unwrap();
+    let b = ok(&mut n, json!({ "m": "baralho_criar", "nome": "B" }))["id"].as_i64().unwrap();
+    // B ganha uma predefinição própria, "Outra"
+    let o: DeckConfigsForUpdate = n
+        .ponte()
+        .chamar("BackendDeckConfigService", "get_deck_configs_for_update", &anki_proto::decks::DeckId { did: b })
+        .unwrap();
+    let mut outra = o.defaults.clone().unwrap();
+    outra.name = "Outra".into();
+    let _: anki_proto::collection::OpChanges = n
+        .ponte()
+        .chamar(
+            "BackendDeckConfigService",
+            "update_deck_configs",
+            &UpdateDeckConfigsRequest {
+                target_deck_id: b,
+                configs: vec![outra],
+                removed_config_ids: vec![],
+                mode: 0,
+                card_state_customizer: o.card_state_customizer,
+                limits: o.current_deck.and_then(|d| d.limits),
+                new_cards_ignore_review_limit: o.new_cards_ignore_review_limit,
+                fsrs: o.fsrs,
+                apply_all_parent_limits: o.apply_all_parent_limits,
+                fsrs_reschedule: false,
+                fsrs_health_check: o.fsrs_health_check,
+            },
+        )
+        .unwrap();
+    let predef = |n: &mut Nucleo, did: i64| ok(n, json!({ "m": "opcoes_ler", "deck_id": did }))["predefinicao"].clone();
+    assert_eq!(predef(&mut n, b), json!("Outra"));
+    let antes_a = predef(&mut n, a);
+
+    // o baralho atual é um filtrado (como o do plano, depois do estudo): o Anki não lê opções de
+    // filtrado, e os dias leves têm de funcionar mesmo assim
+    ok(&mut n, json!({ "m": "nota_criar", "baralho": "A", "frente": "x", "verso": "y" }));
+    let mut f: anki_proto::decks::FilteredDeckForUpdate = n
+        .ponte()
+        .chamar("BackendDecksService", "get_or_create_filtered_deck", &anki_proto::decks::DeckId { did: 0 })
+        .unwrap();
+    f.name = "Filtrado".into();
+    f.allow_empty = true;
+    if let Some(t) = f.config.as_mut().and_then(|c| c.search_terms.first_mut()) {
+        t.search = "deck:A".into();
+    }
+    let filtrado: anki_proto::collection::OpChangesWithId =
+        n.ponte().chamar("BackendDecksService", "add_or_update_filtered_deck", &f).unwrap();
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": filtrado.id }));
+    // domingo (6) e sábado (5) viram mínimo
+    let r = ok(&mut n, json!({ "m": "dias_leves", "minimos": [6, 5], "normais": [] }));
+    let lista = r["predefinicoes"].as_array().unwrap();
+    assert!(lista.len() >= 2, "{r}");
+    for p in lista {
+        assert_eq!(p["dias"], json!([1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0]), "{p}");
+    }
+    assert_eq!(predef(&mut n, a), antes_a, "o baralho atual continua na mesma predefinição");
+    assert_eq!(predef(&mut n, b), json!("Outra"), "o outro baralho também");
+
+    // tirar o sábado volta só ele ao normal; o domingo fica
+    let r = ok(&mut n, json!({ "m": "dias_leves", "minimos": [6], "normais": [5] }));
+    for p in r["predefinicoes"].as_array().unwrap() {
+        assert_eq!(p["dias"], json!([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0]), "{p}");
+    }
+}

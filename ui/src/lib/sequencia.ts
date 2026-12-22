@@ -1,38 +1,134 @@
-// Ritfer: sequência de dias, com folgas guardadas e sem punição (escopo 5, item 5).
+// Ritfer: a sequência de dias, sem penhasco (docs/pesquisa-engajamento.md).
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
-// Regra: cada 7 dias de estudo na sequência guardam 1 folga (no máximo 2). Um dia
-// sem estudo gasta uma folga, se houver, e a sequência segue. Sem folga, ela
-// recomeça, sem aviso vermelho nem perda de nada além do número. Hoje ainda não
-// conta como falta: o dia não acabou.
-
-import type { DiaHistorico } from "./nucleo";
+// Um dia conta com qualquer estudo (uma resposta de cartão ou um exercício de inglês); quem
+// monta os dias é lib/dias.ts. Aqui só a regra, olhando a história inteira, do dia mais antigo
+// até hoje:
+// - cada 7 dias estudados na sequência guardam 1 folga (no máximo 2). Um dia sem estudo gasta
+//   uma folga e a sequência segue: o dia fica "guardado";
+// - sem folga, a volta: estudar no próximo dia guarda o dia que faltou. Vale uma vez a cada 30
+//   dias. Faltar de novo antes de voltar recomeça a sequência;
+// - dias de descanso planejados não contam nem quebram;
+// - hoje ainda não é falta: o dia não acabou;
+// - o recorde e o total de dias estudados nunca zeram.
+// Os dias guardados (folga ou volta) não somam: a sequência conta os dias estudados.
+// Sem importações: roda também no teste de ui/tools/testar-sequencia.ts.
 
 export const POR_FOLGA = 7;
 export const MAX_FOLGAS = 2;
+export const INTERVALO_VOLTA = 30;
+/** os marcos da sequência e do total de dias estudados */
+export const MARCOS_SEQUENCIA = [3, 7, 14, 30, 100, 180, 365, 500, 1000];
+export const MARCOS_TOTAL = [100, 365, 1000];
+
+/**
+ * - estudado: o dia teve estudo;
+ * - folga / volta: sem estudo, mas guardado (por uma folga ou pela volta no dia seguinte);
+ * - espera: sem estudo, esperando a volta (estudar no próximo dia o guarda);
+ * - descanso: dia de descanso planejado, sem estudo;
+ * - parado: sem estudo e sem nada que o guardasse;
+ * - hoje: hoje, ainda sem estudo.
+ */
+export type EstadoDia = "estudado" | "folga" | "volta" | "espera" | "descanso" | "parado" | "hoje";
+
+export interface Marco { tipo: "sequencia" | "total"; n: number; dia: number }
 
 export interface Sequencia {
+  /** dias estudados na sequência atual */
   dias: number;
+  /** dias sem estudo guardados por folga ou pela volta, na sequência atual */
+  guardados: number;
+  /** folgas guardadas agora (0 a MAX_FOLGAS) */
   folgas: number;
   hojeFeito: boolean;
+  /** um dia sem estudo espera a volta: estudar hoje o guarda e a sequência segue */
+  espera: boolean;
+  /** daqui a quantos dias a volta pode ser usada de novo (0 = já pode) */
+  voltaEm: number;
+  /** a maior sequência já feita (dias estudados) */
+  recorde: number;
+  /** dias estudados no total */
+  total: number;
+  /** o estado de cada dia, do primeiro com estudo até hoje */
+  estados: Map<number, EstadoDia>;
+  /** a primeira vez que cada marco foi alcançado (o dia) */
+  marcos: Marco[];
 }
 
-export function calcularSequencia(historico: DiaHistorico[], janela = 365): Sequencia {
-  const estudou = new Set(historico.filter((d) => d.revisoes > 0).map((d) => d.dias_atras));
-  let dias = 0;
-  let folgas = 0;
-  for (let atras = janela - 1; atras >= 0; atras--) {
-    if (estudou.has(atras)) {
+export interface EntradaSequencia {
+  /** o dia de hoje (um número que cresce um por dia, como o dia do Anki) */
+  hoje: number;
+  /** os dias com estudo */
+  estudados: ReadonlySet<number>;
+  /** o dia é de descanso planejado? */
+  descanso?: (dia: number) => boolean;
+}
+
+export function calcularSequencia(e: EntradaSequencia): Sequencia {
+  const descanso = e.descanso ?? (() => false);
+  let inicio = e.hoje;
+  for (const d of e.estudados) if (d < inicio) inicio = d;
+  let dias = 0, guardados = 0, folgas = 0, recorde = 0, total = 0;
+  let espera: number | null = null;
+  let ultimaVolta: number | null = null;
+  const estados = new Map<number, EstadoDia>();
+  const marcos: Marco[] = [];
+  const vistos = new Set<number>();
+  const recomecar = () => { dias = 0; guardados = 0; folgas = 0; };
+
+  for (let d = inicio; d <= e.hoje; d++) {
+    if (e.estudados.has(d)) {
+      if (espera !== null) {
+        // a volta: o dia que faltou fica guardado
+        estados.set(espera, "volta");
+        guardados++;
+        ultimaVolta = d;
+        espera = null;
+      }
       dias++;
+      total++;
       if (dias % POR_FOLGA === 0 && folgas < MAX_FOLGAS) folgas++;
-    } else if (atras === 0) {
-      // hoje ainda não acabou
+      estados.set(d, "estudado");
+      if (dias > recorde) recorde = dias;
+      if (MARCOS_SEQUENCIA.includes(dias) && !vistos.has(dias)) {
+        vistos.add(dias);
+        marcos.push({ tipo: "sequencia", n: dias, dia: d });
+      }
+      if (MARCOS_TOTAL.includes(total)) marcos.push({ tipo: "total", n: total, dia: d });
+    } else if (d === e.hoje) {
+      estados.set(d, "hoje");
+    } else if (descanso(d)) {
+      estados.set(d, "descanso");
+    } else if (espera !== null) {
+      // faltou de novo antes de voltar: a sequência recomeça (o recorde e o total ficam)
+      estados.set(espera, "parado");
+      estados.set(d, "parado");
+      espera = null;
+      recomecar();
     } else if (folgas > 0) {
       folgas--;
+      guardados++;
+      estados.set(d, "folga");
+    } else if (dias > 0 && (ultimaVolta === null || d - ultimaVolta >= INTERVALO_VOLTA)) {
+      espera = d;
+      estados.set(d, "espera");
     } else {
-      dias = 0;
+      estados.set(d, "parado");
+      recomecar();
     }
   }
-  return { dias, folgas, hojeFeito: estudou.has(0) };
+
+  return {
+    dias, guardados, folgas,
+    hojeFeito: e.estudados.has(e.hoje),
+    espera: espera !== null,
+    voltaEm: ultimaVolta === null ? 0 : Math.max(0, ultimaVolta + INTERVALO_VOLTA - e.hoje),
+    recorde, total, estados, marcos,
+  };
+}
+
+/** Os próximos marcos da sequência acima de um número de dias (para escolher até onde ir). */
+export function proximosMarcos(dias: number, quantos = 3): number[] {
+  return [7, 14, 30, 50, 100, 180, 365, 500, 1000].filter((n) => n > dias).slice(0, quantos);
 }

@@ -349,6 +349,7 @@ impl Nucleo {
             "baralho_criar" => self.baralho_criar(p),
             "opcoes_ler" => self.opcoes_ler(p),
             "opcoes_gravar" => self.opcoes_gravar(p),
+            "dias_leves" => self.dias_leves(p),
             "escolher_baralho" => {
                 let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
                 let _: OpChanges = pt.chamar(DECKS, "set_current_deck", &DeckId { did })?;

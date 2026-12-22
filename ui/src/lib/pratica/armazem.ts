@@ -101,6 +101,10 @@ async function loja(nome: string, modo: IDBTransactionMode = "readonly"): Promis
 
 export async function registrar(ev: Omit<Evento, "em" | "id"> & { em?: number }): Promise<void> {
   const e: Evento = { ...ev, em: ev.em ?? Date.now() };
+  // o dia com prática vai para a coleção (lib/dias.ts), para a semana e a sequência serem as
+  // mesmas nos aparelhos; só o número do dia, uma vez por dia
+  // (eventos antigos, de uma importação, entram de uma vez na próxima abertura do Hoje)
+  if (Date.now() - e.em < 2 * 86_400_000) void import("../dias").then((m) => m.marcarPratica(e.em)).catch(() => {});
   const l = await loja("eventos", "readwrite");
   if (!l) { memoria.eventos.push(e); return; }
   await pedido(l.add(e));
@@ -351,6 +355,8 @@ export async function importarPratica(texto: string): Promise<{ eventos: number;
   const n = { eventos: 0, erros: 0, candidatos: 0, valores: 0 };
   const chaveEv = (e: Evento) => `${e.tipo}|${e.item}|${e.em}`;
   const temEv = new Set((await eventos()).map(chaveEv));
+  // os dias da prática importada vão para a coleção na próxima abertura do Hoje (lib/dias.ts)
+  try { localStorage.removeItem("ritfer:dias-pratica-juntados"); } catch { /* vale só agora */ }
   for (const e of d.eventos ?? []) {
     if (temEv.has(chaveEv(e))) continue;
     const { id: _id, ...sem } = e as Evento & { id?: number };
