@@ -92,8 +92,9 @@ Contagem no app, antes e depois (palavras visíveis): Hoje 99 → 76; folha dos 
 39 → 29; Progresso 232 → 164; ano de estudo 61 → 42; Objetivo e metas 257 → 168; Ajustes > Estudo 112 → 61;
 Privacidade 278 → 157. Nas notas de "limpeza do texto" que cinco das IAs deram ao antes e ao depois, na mesma
 conversa (não independentes), a média foi de 4,2 para 7,0. Recusado: notação de painel ("13/dia · ~2 min", "1/4"), tirar o "por volta de" da data (é
-estimativa) e esconder a Privacidade atrás de toques. Ficam com o dono o título "A cota de hoje está feita." e o
-desfazer do fim como ícone.
+estimativa) e esconder a Privacidade atrás de toques. Decisões do dono (22/12/2026): o título do fim e do Hoje
+depois da cota virou "Feito por hoje." ("cota" soava a obrigação para três das cinco IAs da rodada 11), e o desfazer
+do fim fica só no ícone do topo, por enquanto.
 
 Depois do corte de texto, uma rodada nova, com quatro critérios e conversas novas, mostrou que o texto já era o
 critério mais bem avaliado (média de 8,4) e que o que faltava era organização e estrutura (7,8). As seis pediram

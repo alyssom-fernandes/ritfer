@@ -769,7 +769,7 @@
         {/if}
         <h1>
           {#if fimDia?.marco}{nDias(fimDia.dias)}.
-          {:else if metaFeita && origem === "plano"}A cota de hoje está feita.
+          {:else if metaFeita && origem === "plano"}Feito por hoje.
           {:else if batidas.length}Sessão concluída.
           {:else}Nada mais para hoje neste baralho.{/if}
         </h1>

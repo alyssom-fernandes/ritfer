@@ -279,7 +279,7 @@
         : { titulo: calculo.falta === 1 ? "Falta 1 cartão" : `Faltam ${numero.format(calculo.falta)} cartões`, sub: `Você já fez ${numero.format(feitasHoje)}. ${min(calculo.falta)}`, botao: "Continuar", meta: calculo.falta };
     }
     // o botão já diz que dá para seguir: embaixo do título, só o que foi feito
-    if (resumo.vencidos > 0) return { titulo: "A cota de hoje está feita", sub: `${c(feitasHoje, "resposta", "respostas")} hoje.`, botao: "Estudar mais um pouco", meta: calculo.cota };
+    if (resumo.vencidos > 0) return { titulo: "Feito por hoje", sub: `${c(feitasHoje, "resposta", "respostas")} hoje.`, botao: "Estudar mais um pouco", meta: calculo.cota };
     if (novos > 0) return { titulo: `${c(novos, "cartão", "cartões")} em ${alvoNovos!.b.nome.split("::").at(-1)}`, sub: feitasHoje ? "As revisões de hoje estão feitas." : "Nada vence hoje.", botao: "Estudar", meta: calculo.cota };
     return null;
   });

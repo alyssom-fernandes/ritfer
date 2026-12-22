@@ -82,11 +82,13 @@ rodada 11 (fora do git). O que mudou:
   sem problema; `RITFER_SO=ui regressao.mjs` 18 de 18.
 - Fica com o dono: "A cota de hoje está feita", que três das cinco leram como obrigação, e se o número no ícone e o
   lembrete no calendário continuam ao lado do lembrete à noite.
+- Decidido pelo dono em 22/12/2026: o título virou "Feito por hoje."; o número no ícone e o lembrete no calendário
+  ficam até ele testar o lembrete à noite no iPhone.
 
 Para publicar (cada passo pede o ok do dono):
 1. O Worker do lembrete, em `casca/cloudflare/lembrete`: `wrangler kv namespace create LEMBRETES` (pôr o id no `wrangler.toml`), `node gerar-chaves.mjs` (a pública vai para `VAPID_PUBLICA`), `wrangler secret put VAPID_PRIVADA` (a privada, que não fica em arquivo) e `wrangler deploy`.
 2. O app com o endereço do lembrete no build: `VITE_RITFER_LEMBRETE=https://ritfer-lembrete.retransmissor.workers.dev`, junto do `VITE_RITFER_RELAY` de sempre (roteiro em `docs/plano-virada.md`). Sem essa variável, o lembrete por push não aparece e o resto funciona.
-3. No iPhone: abrir o app instalado, Ajustes, Objetivo e metas, Lembrete à noite, Testar.
+3. No iPhone: abrir o app instalado, Ajustes, Lembretes, Lembrete à noite, Testar.
 
 ## O que faltou na primeira pesquisa (22/12/2026)
 
