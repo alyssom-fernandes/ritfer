@@ -1,15 +1,17 @@
 <!-- O ano de estudo (calendário ou linha) e a sequência por inteiro: os dias seguidos, o recorde e
      o total de dias estudados, que nunca zeram, e as folgas. O Hoje mostra só a sequência pequena,
-     junto da semana. -->
+     junto da semana. Cada valor é um número com a unidade, sem segunda frase: o próximo título e a
+     regra das folgas ficam nas dicas, e a lista dos títulos, na Ajuda (rodada 12, 22/12/2026). -->
 <script lang="ts">
   import { onMount } from "svelte";
   import CalendarioDoRitmo from "./CalendarioDoRitmo.svelte";
   import LinhaDoRitmo from "./LinhaDoRitmo.svelte";
   import Dica from "./Dica.svelte";
+  import Chama from "./Chama.svelte";
   import { nucleo, type DiaHistorico } from "./nucleo";
-  import { INTERVALO_VOLTA, MAX_FOLGAS } from "./sequencia";
+  import { INTERVALO_VOLTA, MAX_FOLGAS, tituloDe } from "./sequencia";
   import { HABITO_PADRAO, lerHabito, type Habito } from "./habito";
-  import { inicioDe, lerDias, nDias, sequenciaDe, type Dias } from "./dias";
+  import { lerDias, sequenciaDe, type Dias } from "./dias";
 
   let dias = $state<DiaHistorico[] | null>(null);
   let diasEst = $state<Dias | null>(null);
@@ -35,17 +37,8 @@
   }
   const semEstudar = $derived(dias?.find((d) => d.revisoes > 0)?.dias_atras ?? null);
   const seq = $derived(diasEst ? sequenciaDe(diasEst, habito) : null);
-  // os dias com estudo (cartões ou prática) neste mês do calendário
-  const noMes = $derived.by(() => {
-    const d = diasEst;
-    if (!d) return 0;
-    const diaDoMes = new Date(inicioDe(d.hoje, d)).getDate();
-    let n = 0;
-    for (let x = d.hoje - diaDoMes + 1; x <= d.hoje; x++) if (d.estudados.has(x)) n++;
-    return n;
-  });
-  const nomeMes = new Date().toLocaleDateString("pt-BR", { month: "long" });
   const n = (x: number) => x.toLocaleString("pt-BR");
+  const emDias = (x: number) => `${n(x)} ${x === 1 ? "dia" : "dias"}`;
 </script>
 
 {#if dias}
@@ -58,17 +51,21 @@
       </div>
     </div>
     {#if vista === "calendario"}<CalendarioDoRitmo {dias} diasSemEstudar={semEstudar} />{:else}<LinhaDoRitmo {dias} diasSemEstudar={semEstudar} />{/if}
-    <!-- poucas linhas, cada contagem com o seu período: a sequência (e até onde a pessoa quer ir),
-         o recorde, os dias estudados no total e no mês, as folgas. O resto da regra fica na dica. -->
+    <!-- poucas linhas, cada uma um número: a sequência (e até onde a pessoa quer ir), o recorde, o
+         título, os dias estudados no total e as folgas. O resto da regra fica nas dicas. -->
     <dl class="numeros" aria-label="Sequência de dias">
       {#if seq && habito.sequencia !== false && (seq.dias > 0 || seq.recorde > 0)}
-        <dt>Sequência</dt><dd><strong>{nDias(seq.dias)}</strong>{habito.alvo && seq.dias < habito.alvo ? `, rumo a ${n(habito.alvo)}` : ""}</dd>
-        <dt>Recorde</dt><dd><strong>{nDias(seq.recorde)}</strong></dd>
-        <dt>Dias estudados</dt><dd>{n(seq.total)} no total, {noMes} em {nomeMes}</dd>
-        <dt class="com-dica">Folgas <Dica rotulo="Folgas" texto="A cada 7 dias de estudo você guarda uma folga, até {MAX_FOLGAS}. Um dia sem estudo gasta uma folga e a sequência continua. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. Dias de descanso, em Ajustes, não contam nem quebram." /></dt>
-        <dd>{seq.folgas === 0 ? "nenhuma guardada" : `${seq.folgas} de ${MAX_FOLGAS} guardadas`}</dd>
-      {:else}
-        <dt>Dias estudados</dt><dd>{seq ? `${n(seq.total)} no total, ` : ""}{noMes} em {nomeMes}</dd>
+        <dt>Sequência</dt><dd class="com-chama"><Chama acesa={seq.hojeFeito} tamanho={16} /><strong>{emDias(seq.dias)}</strong>{habito.alvo && seq.dias < habito.alvo ? `, rumo a ${n(habito.alvo)}` : ""}</dd>
+        <dt>Recorde</dt><dd><strong>{emDias(seq.recorde)}</strong></dd>
+        <!-- o título sobe com o recorde (Faísca aos 3 dias, Chama aos 7...) e não cai quando a sequência recomeça -->
+        {@const t = tituloDe(seq.recorde)}
+        <dt class="com-dica">Título <Dica rotulo="Títulos" texto={`Cada marco da sequência dá um título, que fica mesmo quando ela recomeça.${t.proximo ? ` O próximo é ${t.proximo.nome}, aos ${n(t.proximo.dias)} dias seguidos.` : ""}`} /></dt>
+        <dd>{#if t.atual}<strong>{t.atual}</strong>{:else}nenhum ainda{/if}</dd>
+        <dt>Dias estudados</dt><dd>{n(seq.total)} no total</dd>
+        <dt class="com-dica">Folgas <Dica rotulo="Folgas" texto="A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}. Um dia sem estudo gasta uma. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias." /></dt>
+        <dd>{seq.folgas === 0 ? "nenhuma" : `${seq.folgas} de ${MAX_FOLGAS}`}</dd>
+      {:else if seq}
+        <dt>Dias estudados</dt><dd>{n(seq.total)} no total</dd>
       {/if}
     </dl>
   </section>
@@ -87,4 +84,5 @@
   .numeros dt { color: var(--grafite); }
   .numeros dd { margin: 0; color: var(--tinta); text-wrap: pretty; }
   .numeros strong { font-weight: 680; }
+  .numeros .com-chama { display: flex; align-items: center; gap: 5px; }
 </style>

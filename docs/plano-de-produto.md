@@ -256,3 +256,15 @@ recorde e total que nunca zeram, dias de descanso (com os dias leves do FSRS, se
 para escolher até onde ir, o número no ícone por convite e o lembrete da noite por push num Worker à parte
 (`casca/cloudflare/lembrete`). É uma exceção ao "sem servidor": só para quem liga, sem nada dos cartões. Publicar o app
 e o Worker espera o ok dele.
+
+Em 22/12/2026, o dono pediu o foguinho da sequência e títulos que sobem com ela, "como se subisse de ranking"; entraram
+o foguinho (apagado até estudar no dia, aceso depois) e nove títulos que saem do recorde (de Faísca, aos 3 dias, a
+Constelação, aos 1.000). Pediu também, **para o futuro, ver amigos**: a concorrência ajudaria. Isso muda a decisão
+da rodada 9, que recusava o social; precisa de servidor e de contas, e fica para depois, com a pesquisa do que o
+Duolingo faz (sequência com amigos em níveis de 7, 14, 30 e 50 dias; ligas semanais) em `docs/pesquisa-engajamento.md`.
+
+Também em 22/12/2026, a pedido do dono: o plano dos atrasados aceita um número livre de dias e de minutos ("Outro") e,
+por tempo, a sessão acaba quando o tempo estudado hoje chega aos minutos, em vez de virar uma estimativa de cartões; a
+cota feita oferece "Estudar mais um pouco" no próprio fim da sessão; a frente do cartão usa a maior letra em que a
+frase cabe, centralizada (o verso não muda); o botão de som do topo do estudo silencia o que tocaria sozinho (tecla M);
+e a linha "Já voltou N vezes" saiu do pé do cartão.

@@ -27,6 +27,10 @@
   import Habito from "../lib/Habito.svelte";
   import VozGoogle from "../lib/VozGoogle.svelte";
   import ObjetivoForm from "../lib/ObjetivoForm.svelte";
+  import { FOCOS, lerObjetivo } from "../lib/objetivo";
+  import { ehApp, lerHabito, lerLembrete, type Habito as Hab } from "../lib/habito";
+  import { lerLembretePush } from "../lib/lembrete";
+  import { emblemaLigado, temEmblema } from "../lib/emblema";
   import AudioOffline from "../lib/AudioOffline.svelte";
   import Importar from "../lib/Importar.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
@@ -355,13 +359,16 @@
 
   // as seções: um menu à esquerda (no celular, uma lista que abre cada seção) e uma seção por vez.
   // A busca procura no nome e nas palavras de cada uma.
-  type Secao = "aparencia" | "conta" | "estudo" | "voz" | "metas" | "ia" | "dados" | "privacidade";
+  // "Objetivo e metas" virou três seções curtas (rodada 13, 22/12/2026): objetivo, metas e lembretes
+  type Secao = "aparencia" | "conta" | "estudo" | "voz" | "objetivo" | "metas" | "lembretes" | "ia" | "dados" | "privacidade";
   const SECOES: { id: Secao; rotulo: string; palavras: string }[] = [
     { id: "conta", rotulo: "Conta e sincronização", palavras: "ankiweb sincronizar sincronização login entrar senha servidor conta e-mail nuvem completa" },
     { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite letra fonte tamanho maior menor zoom cartão movimento animação reduzir" },
     { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática retenção fsrs" },
     { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
-    { id: "metas", rotulo: "Objetivo e metas", palavras: "objetivo nome chamado foco nível minutos hábito meta mínima lembrete semana data prova folga sequência dias seguidos recorde descanso dias leves noite aviso push notificação ícone" },
+    { id: "objetivo", rotulo: "Objetivo", palavras: "objetivo nome chamado foco nível minutos inglês ler ouvir falar escrever por que motivo quando onde" },
+    { id: "metas", rotulo: "Metas e sequência", palavras: "hábito meta mínima semana sequência dias seguidos recorde folga descanso dias leves data prova plano" },
+    { id: "lembretes", rotulo: "Lembretes", palavras: "lembrete noite aviso push notificação ícone número calendário ics windows hora" },
     { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
     { id: "dados", rotulo: "Dados e backups", palavras: "backup restaurar importar exportar baixar levar anki colpkg coleção cópia trocar histórico" },
     { id: "privacidade", rotulo: "Privacidade", palavras: "privacidade dados sai aparelho rastreador exportar" },
@@ -372,12 +379,30 @@
   let secao = $state<Secao>(SECOES.some((x) => x.id === inicial) ? (inicial as Secao) : "conta");
   /** no celular: a lista de seções ou uma seção aberta */
   let secaoAberta = $state(!!inicial);
+  // o estado de verdade nas três seções do hábito, relido ao voltar para a lista
+  let habitoResumo = $state<Hab | null>(null);
+  let versaoResumo = $state(0);
+  const relerResumo = () => { versaoResumo++; lerHabito().then((h) => (habitoResumo = h)).catch(() => {}); };
+  onMount(relerResumo);
+  const resumoHabito = $derived.by(() => {
+    void versaoResumo;
+    const o = lerObjetivo();
+    const p = lerLembretePush();
+    const l = lerLembrete();
+    const h = habitoResumo;
+    return {
+      // sem objetivo gravado, o formulário mostra o padrão (um pouco de tudo, 10 min): o resumo diz o mesmo
+      objetivo: { texto: `${FOCOS.find((f) => f.id === (o?.foco ?? "tudo"))?.rotulo ?? "Um pouco de tudo"}, ${o?.minutos ?? 10} min por dia` },
+      metas: { texto: h ? `${h.meta} ${h.meta === 1 ? "cartão" : "cartões"} por dia, ${h.semana ?? 4} ${(h.semana ?? 4) === 1 ? "dia" : "dias"} por semana` : "" },
+      lembretes: { texto: p.ligado ? `À noite, às ${p.hora}` : ehApp() && l.ligado ? `Às ${l.hora}, neste aparelho` : temEmblema() && emblemaLigado() ? "Número no ícone do app" : "Desligados" },
+    };
+  });
   const resumoSecao = $derived<Record<string, { texto: string; ruim?: boolean }>>({
     conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
     aparencia: { texto: `${{ sistema: "Tema do aparelho", escuro: "Tema escuro", claro: "Tema claro" }[tema.pref]}, letra ${letra.tamanho}%` },
     estudo: { texto: botoes.modo === "dois" ? "Dois botões de resposta" : "Quatro botões de resposta" },
     voz: { texto: voz.automatica ? "Lê os cartões em voz alta" : "Leitura em voz alta desligada" },
-    metas: { texto: "Foco, meta da semana e lembretes" },
+    ...resumoHabito,
     ia: { texto: temChaveIa() ? "Ligada, com a sua chave" : "Desligada" },
     privacidade: { texto: "O que sai deste aparelho" },
     dados: { texto: backups[0] ? `Último backup ${haQuanto(backups[0].quando_ms)}` : "Nenhum backup ainda" },
@@ -396,6 +421,7 @@
     secao = id;
     secaoAberta = true;
     subVoz = null;
+    relerResumo();
     scrollTo(0, 0);
   }
   function abrirSubVoz(id: "google" | "offline") {
@@ -407,6 +433,7 @@
   function voltarUmNivel() {
     if (subVoz) subVoz = null;
     else secaoAberta = false;
+    relerResumo();
     scrollTo(0, 0);
   }
 </script>
@@ -669,17 +696,19 @@
   {#if secao === "privacidade"}
   <section class="bloco" aria-labelledby="t-privacidade">
     <h2 id="t-privacidade" class="repete">O que sai deste aparelho</h2>
-    <p class="nota">O Ritfer não tem conta, anúncio nem rastreador, e seus cartões não vão para servidor do Ritfer. Os cartões, a prática e as gravações ficam neste aparelho. Só sai alguma coisa quando você faz uma destas ações:</p>
+    <!-- o que sai e para onde, uma frase curta por item; como levar a prática a outro aparelho fica
+         na Ajuda (rodada 12, 22/12/2026) -->
+    <p class="nota">Sem conta, anúncio ou rastreador. Cartões, prática e gravações ficam neste aparelho. Só sai algo quando você usa:</p>
     <ul class="privacidade">
-      <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o servidor que você configurou), como no Anki.</li>
-      <li><strong>IA</strong>: a frase ou o texto daquela pergunta vai para o Groq, com a sua chave, só quando você aperta o botão.</li>
+      <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o seu servidor), como no Anki.</li>
+      <li><strong>IA</strong>: a frase ou o texto da pergunta vai para o Groq, com a sua chave.</li>
       <EnvioFala />
-      <li><strong>Voz do Google</strong> (se você ligou): o texto do cartão vai para o serviço de voz para virar áudio.</li>
-      <li><strong>Lembrete à noite</strong> (se você ligou): um servidor do Ritfer guarda o endereço de aviso deste aparelho (dado pela Apple ou pelo Google), a hora escolhida, o fuso e a data do último dia com estudo, para avisar só nos dias sem estudo. Nada dos cartões. Desligar apaga o registro; sem notícia por 60 dias, ele some sozinho.</li>
-      <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): abrem no navegador, que leva a palavra pesquisada.</li>
-      <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho; para onde vão depois é escolha sua.</li>
+      <li><strong>Voz do Google</strong>: o texto do cartão vira áudio no serviço do Google.</li>
+      <li><strong>Lembrete à noite</strong>: um servidor do Ritfer guarda o endereço de aviso, a hora e o último dia com estudo, nada dos cartões. Desligar apaga.</li>
+      <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): o navegador leva a palavra pesquisada.</li>
+      <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho.</li>
     </ul>
-    <p class="nota">A prática de inglês (exercícios, erros, palavras guardadas, destaques) não sincroniza: para levar a outro aparelho, use Exportar toda a prática, em Progresso, Prática de inglês. Só os números dos dias com prática vão com a coleção, para a semana e a sequência serem as mesmas nos aparelhos.</p>
+    <p class="nota">A prática de inglês fica neste aparelho; só os dias em que houve prática sincronizam.</p>
   </section>
   {/if}
 
@@ -700,11 +729,12 @@
   {/if}
 
 
-  {#if secao === "metas"}
+  {#if secao === "objetivo"}
   <section class="bloco" aria-labelledby="t-objetivo">
     <h2 id="t-objetivo" class="repete">Objetivo</h2>
-    <ObjetivoForm />
+    <ObjetivoForm naHora />
   </section>
+  <Habito parte="objetivo" />
   {/if}
 
   {#if secao === "aparencia"}
@@ -729,7 +759,7 @@
         <span class="trilho" aria-hidden="true"><span></span></span>
         <span class="texto">
           <strong>Usar a letra do Ritfer</strong>
-          <span>Vale para os cartões que ainda têm o visual padrão do Anki. Os que você personalizou ficam como estão.</span>
+          <span>Só nos cartões com o visual padrão do Anki.</span>
         </span>
       </label>
     </div>
@@ -747,11 +777,11 @@
     <div class="botoes-nota" role="radiogroup" aria-labelledby="t-botoes">
       <label class="opcao" class:marcada={botoes.modo === "quatro"}>
         <input type="radio" name="modo-botoes" checked={botoes.modo === "quatro"} onchange={() => mudarBotoes({ modo: "quatro" })} />
-        <span><strong>Quatro botões</strong><span>De novo, Difícil, Bom e Fácil, como no Anki.</span></span>
+        <span><strong>Quatro botões</strong><span>De novo, Difícil, Bom e Fácil.</span></span>
       </label>
       <label class="opcao" class:marcada={botoes.modo === "dois"}>
         <input type="radio" name="modo-botoes" checked={botoes.modo === "dois"} onchange={() => mudarBotoes({ modo: "dois" })} />
-        <span><strong>Dois botões</strong><span>Um para "não lembrei" e um para "lembrei". Menos decisão a cada cartão.</span></span>
+        <span><strong>Dois botões</strong><span>Não lembrei e Lembrei.</span></span>
       </label>
     </div>
     {#if botoes.modo === "dois"}
@@ -789,7 +819,6 @@
         <span class="trilho" aria-hidden="true"><span></span></span>
         <span class="texto">
           <strong>Só revelar, sem digitar</strong>
-          <span>O campo de digitar some; você responde de cabeça e revela.</span>
         </span>
       </label>
     </div>
@@ -799,7 +828,7 @@
         <span class="trilho" aria-hidden="true"><span></span></span>
         <span class="texto">
           <strong>Som na batida</strong>
-          <span>Um tique curto a cada resposta.</span>
+          <span>Um tique a cada resposta.</span>
         </span>
       </label>
       <button class="discreto" onclick={ouvirSom}>Ouvir</button>
@@ -809,7 +838,7 @@
       <label class="escolha">
         <span class="texto">
           <strong>Sons da prática</strong>
-          <span>Acerto, erro e fim de rodada nos exercícios de inglês. O áudio das frases não muda, e o som nunca toca por cima de uma frase.</span>
+          <span>Acerto, erro e fim de rodada nos exercícios.</span>
         </span>
         <select value={sonsPratica} onchange={(e) => mudarSonsPratica(e.currentTarget.value as NivelSom)}>
           <option value="desligado">Desligados</option>
@@ -818,7 +847,7 @@
         </select>
       </label>
     </div>
-    <p class="nota">Quanto você quer lembrar, o FSRS e os limites por dia são de cada baralho: em Baralhos, toque nele e em Opções.</p>
+    <p class="nota">Quanto lembrar, o FSRS e os limites ficam nas Opções de cada baralho.</p>
 
   </section>
   {/if}
@@ -839,7 +868,7 @@
           <span class="trilho" aria-hidden="true"><span></span></span>
           <span class="texto">
             <strong>Ler os cartões em voz alta</strong>
-            <span>Lê a pergunta quando ela aparece e a resposta quando você a revela.<span class="so-largo"> R repete.</span></span>
+            <span>A pergunta ao aparecer, a resposta ao revelar.<span class="so-largo"> R repete.</span></span>
           </span>
         </label>
       </div>
@@ -872,7 +901,7 @@
           <span class="trilho" aria-hidden="true"><span></span></span>
           <span class="texto">
             <strong>Gravador para treinar a fala</strong>
-            <span>No estudo, você grava a resposta e ouve a sua voz antes do modelo. Nada é guardado.<span class="so-largo"> G grava.</span></span>
+            <span>Grave e ouça a sua voz antes do modelo. Nada é guardado.<span class="so-largo"> G grava.</span></span>
           </span>
         </label>
       </div>
@@ -892,7 +921,8 @@
   </nav>
   {/if}
   {#if secao === "ia"}<ChaveIa />{/if}
-  {#if secao === "metas"}<Habito />{/if}
+  {#if secao === "metas"}<Habito parte="metas" />{/if}
+  {#if secao === "lembretes"}<Habito parte="lembretes" />{/if}
   </div>
   </div>
 </div>

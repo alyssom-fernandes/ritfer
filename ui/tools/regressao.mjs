@@ -350,10 +350,11 @@ async function fluxosInterface(largura, altura) {
     });
     await tela("Progresso abre", async () => {
       await area("relatorios");
-      await pg.waitForSelector(".progresso .secoes", { timeout: 15000 });
+      await pg.waitForSelector(".progresso .mais-numeros", { timeout: 15000 });
       await espera(1500);
     });
     await tela("Progresso: \"Gráficos completos do Anki\" abre", async () => {
+      await pg.click(".mais-numeros button");
       await pg.click("summary:has-text('Gráficos completos do Anki')");
       await pg.waitForSelector("iframe.pronto", { timeout: 45000 });
     });

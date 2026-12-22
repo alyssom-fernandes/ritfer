@@ -38,7 +38,7 @@
     | { nome: "falha" }
     | { nome: "boas-vindas" }
     | { nome: "inicio"; comecar?: boolean }
-    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number }
+    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number; tempo?: { meta: number; antes: number } }
     | { nome: "dados"; secao?: string }
     | { nome: "ler"; ex?: string }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
@@ -261,8 +261,9 @@
     if (e?.aberta) void navigator.storage?.persist?.().catch(() => false);
   });
 
-  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0) {
-    tela = { nome: "estudo", meta, baralho, origem, antes };
+  // tempo: o plano por tempo (a cota é o tempo estudado hoje, em ms)
+  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }) {
+    tela = { nome: "estudo", meta, baralho, origem, antes, tempo };
   }
   function irPara(nome: Area | "escuta" | "oclusao" | "ajuda", buscar = false) {
     tela = nome === "baralhos" ? { nome, buscar } : { nome };
@@ -446,7 +447,7 @@
           comecarJa={tela.comecar} />
       {/key}
     {:else if tela.nome === "estudo"}
-      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
+      <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
         onbaralhos={() => irPara("baralhos")} onouvir={() => { irPara("escuta"); tela = { nome: "escuta", modo: "hoje" }; }} />
     {:else if tela.nome === "baralhos"}
       {#key versao}

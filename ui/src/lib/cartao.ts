@@ -279,7 +279,7 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // escolhido (`escala`) vale para todos: na letra do Ritfer muda o corpo; nos outros, o zoom.
   const tema = letra
     ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
-body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.018em;text-align:left;text-wrap:pretty;align-content:start}
+body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.018em;text-align:left;text-wrap:pretty;align-content:${lado === "frente" ? "center" : "start"}}
 b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-decoration-thickness:3px;text-underline-offset:.17em;text-decoration-skip-ink:none}
 .ritfer-pergunta{font-size:${px(v.largura >= 560 ? 20 : 17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
 .ritfer-pergunta b,.ritfer-pergunta strong{font-weight:700;font-stretch:100%;text-decoration-thickness:2px}
@@ -299,7 +299,7 @@ img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.p
 ${letra ? `@font-face{font-family:Mona;src:url(${new URL(monaEstendida, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F}
 @font-face{font-family:Mona;src:url(${new URL(monaLatina, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 ` : ""}html,body{margin:0;padding:0;background:transparent}
-body.card{--pv:${letra ? (lado === "frente" ? "clamp(36px,22vh,130px)" : "clamp(30px,12vh,90px)") : "28px"};--ph:24px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
+body.card{--pv:${letra ? (lado === "frente" ? "32px" : "clamp(30px,12vh,90px)") : "28px"};--ph:24px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
 img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
 ${!letra && escala !== 1 ? zoom(escala) : ""}
 @media (min-width:560px){body.card{--ph:${letra ? 50 : 36}px;${letra ? "" : "--pv:40px;"}padding-bottom:32px}${letra ? "" : zoom(1.2 * escala)}}

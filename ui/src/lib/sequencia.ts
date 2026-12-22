@@ -22,6 +22,24 @@ export const INTERVALO_VOLTA = 30;
 export const MARCOS_SEQUENCIA = [3, 7, 14, 30, 100, 180, 365, 500, 1000];
 export const MARCOS_TOTAL = [100, 365, 1000];
 
+/** Os títulos da sequência, como níveis que sobem com o fogo (pedido do dono em 22/12/2026, como a
+ *  conquista "Wildfire" do Duolingo): cada um vem no marco do mesmo número de dias seguidos. Saem do
+ *  recorde, então ficam: a sequência que recomeça não tira o título já ganho. */
+export const TITULOS: readonly (readonly [number, string])[] = [
+  [3, "Faísca"], [7, "Chama"], [14, "Labareda"], [30, "Fogueira"], [100, "Forja"],
+  [180, "Farol"], [365, "Sol"], [500, "Estrela"], [1000, "Constelação"],
+];
+
+/** O título de quem já chegou a `dias` seguidos (use o recorde) e o próximo, com os dias dele. */
+export function tituloDe(dias: number): { atual: string | null; proximo: { nome: string; dias: number } | null } {
+  let atual: string | null = null;
+  for (const [n, nome] of TITULOS) {
+    if (dias < n) return { atual, proximo: { nome, dias: n } };
+    atual = nome;
+  }
+  return { atual, proximo: null };
+}
+
 /**
  * - estudado: o dia teve estudo;
  * - folga / volta: sem estudo, mas guardado (por uma folga ou pela volta no dia seguinte);

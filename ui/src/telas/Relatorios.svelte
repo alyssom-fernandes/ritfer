@@ -1,7 +1,7 @@
 <!--
   Ritfer: Progresso. No alto, o que responde "como estou indo": quanto você lembra, o que vem nos
-  próximos dias e os cartões que mais escapam. O resto fica fechado, um assunto por linha, com o
-  número e o que fazer com ele. Tudo vem do histórico de revisões da coleção e do motor de palavras
+  próximos dias, os cartões que mais escapam e o ano de estudo. O resto mora numa página à parte,
+  "Mais números", um assunto por linha, com o número e o que fazer com ele (rodada 13). Tudo vem do histórico de revisões da coleção e do motor de palavras
   conhecidas; nada sai do aparelho. Os gráficos do próprio Anki (lib/TelaAnki.svelte) só carregam
   quando a seção deles abre.
   Copyright (C) 2026 Alyssom Fernandes
@@ -16,11 +16,13 @@
   import Folha from "../lib/Folha.svelte";
   import Icone from "../lib/Icone.svelte";
   import RelatorioPratica from "../lib/pratica/RelatorioPratica.svelte";
-  import { nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
+  import { nucleo, type Baralho, type Plano, type Relatorios } from "../lib/nucleo";
+  import { calcularPlano } from "../lib/Plano.svelte";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
   import { listarMarcos } from "../lib/marcos";
   import { inicioDe, lerSequencia } from "../lib/dias";
+  import { tituloDe } from "../lib/sequencia";
 
   let { ondados, onbuscar, onpraticar, onopcoes }: { ondados?: () => void; onbuscar?: (consulta: string) => void; onpraticar?: (ex: string) => void; onopcoes?: (deckId: number) => void } = $props();
   /** os gráficos do Anki carregam só quando a seção é aberta (é uma página inteira num iframe) */
@@ -47,6 +49,18 @@
   const totalNovos = $derived(comNovos.reduce((a, b) => a + b.novos, 0));
   let avisoNovos = $state("");
   let erro = $state("");
+  /** "Mais números", a página à parte */
+  let maisAberto = $state(false);
+  let tituloMais = $state<HTMLHeadingElement>();
+  async function abrirMais(sim: boolean) {
+    maisAberto = sim;
+    scrollTo(0, 0);
+    await Promise.resolve();
+    (sim ? tituloMais : (document.querySelector(".progresso h1") as HTMLHeadingElement | null))?.focus();
+  }
+  /** o que o plano faz hoje, a mesma conta do Hoje: com atrasados, a barra de hoje é a cota, não o
+   *  atraso inteiro (o gráfico do Hoje no computador já fazia assim) */
+  let cotaHoje = $state<number | null>(null);
   onMount(async () => {
     try {
       r = await nucleo.relatorios();
@@ -54,6 +68,12 @@
       const res = await nucleo.resumo().catch(() => null);
       if (res && res.respostas_na_media >= 20) msResposta = res.media_ms_resposta;
       diaAnki = res?.dia_do_anki ?? 0;
+      if (res && res.vencidos > 0) {
+        const [p, h] = await Promise.all([nucleo.lerPlano().catch(() => null), nucleo.historico(1).catch(() => null)]);
+        const plano: Plano = { modo: "prazo", dias: 14, minutos: 15, ...(p ?? {}) };
+        const feitas = h?.dias.find((d) => d.dias_atras === 0)?.revisoes ?? 0;
+        cotaHoje = calcularPlano(res, plano, feitas).falta;
+      }
       await lerAtual();
     } catch (e) {
       erro = `Os relatórios não saíram: ${(e as Error).message}`;
@@ -63,12 +83,13 @@
   const nomesDia = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
   const seteDias = $derived(Array.from({ length: 7 }, (_, d) => {
     const t = new Date(); t.setDate(t.getDate() + d);
-    return { nome: d ? nomesDia.format(t).replace(".", "") : "hoje", n: cargaDia(d) };
+    return { nome: d ? nomesDia.format(t).replace(".", "") : "hoje", n: d || cotaHoje === null ? cargaDia(d) : Math.min(cargaDia(0), cotaHoje) };
   }));
   const AMOSTRA = 50;
   const pct = (a: number, n: number) => (n ? Math.round((a / n) * 1000) / 10 : 0);
   const num = new Intl.NumberFormat("pt-BR");
-  const fmtPct = (v: number) => `${v.toLocaleString("pt-BR")}%`;
+  // inteiro, sempre: "78,2% Bom, 10% De novo" misturava casas decimais
+  const fmtPct = (v: number) => `${Math.round(v).toLocaleString("pt-BR")}%`;
   const minutos = (ms: number) => Math.round(ms / 60000);
   const diaCurto = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" });
 
@@ -235,7 +256,8 @@
         .filter((m) => (m.tipo === "sequencia" ? comSequencia : !(comSequencia && mesmoDia.has(`${m.n}:${m.dia}`))))
         .map((m) => ({
           id: `${m.tipo}:${m.n}`,
-          texto: m.tipo === "sequencia" ? `${num.format(m.n)} dias seguidos` : `${num.format(m.n)} dias estudados no total`,
+          // o marco da sequência traz o título que ele deu (Faísca, Chama...)
+          texto: m.tipo === "sequencia" ? `${num.format(m.n)} dias seguidos: ${tituloDe(m.n).atual ?? ""}`.replace(/: $/, "") : `${num.format(m.n)} dias estudados no total`,
           em: inicioDe(m.dia, dias),
         }));
     }).catch(() => {});
@@ -276,42 +298,9 @@
   {:else if !r}
     <h1 tabindex="-1">Progresso</h1>
     <p class="v-apoio" aria-busy="true">Calculando…</p>
-  {:else}
-    {@const ret = retencaoMostrada.at(-1)}
-    {@const lembra = ret && ret.revisoes >= AMOSTRA ? Math.round(pct(ret.acertos, ret.revisoes)) : null}
-    {#if lembra !== null}
-      <h1 tabindex="-1">Você lembra de {lembra} em cada 100 cartões</h1>
-      <div class="cem" role="img" aria-label="{lembra} de 100">{#each { length: 100 } as _, i (i)}<i class:feita={i < lembra}></i>{/each}</div>
-      <p class="v-apoio pe-cem">{ret!.dias === 365 ? "No último ano" : `Nos últimos ${ret!.dias} dias`}, em {num.format(ret!.revisoes)} revisões. {lembra >= 95 ? "Perto de 90 é o ponto certo: acima disso, você revisa mais do que precisa." : lembra >= 85 ? "Perto de 90 é o ponto certo." : "Perto de 90 é o ponto certo. Ajustar o FSRS nas opções do baralho costuma ajudar."}</p>
-    {:else}
-      <h1 tabindex="-1">Ainda é cedo para medir</h1>
-      <p class="v-intro">Com {AMOSTRA} revisões de cartões já aprendidos, aparece aqui quanto você lembra.</p>
-    {/if}
-
-    <h2>Próximos sete dias</h2>
-    <Carga dias={seteDias} />
-    <p class="v-apoio">{textoCarga(cargaDia(0))} hoje{cargaDia(0) > cargaMedia * 2 ? ", com o atraso" : ""}. {Math.round(cargaMedia)} por dia, em média, no próximo mês.</p>
-    <p class="elos">
-      {#if segurados || totalNovos > 0}<button class="v-elo" onclick={novosDeHoje} disabled={ocupado}>{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Deixar os ${totalNovos} novos para amanhã`}</button>{/if}
-      {#if baralhoAtual && onopcoes}<button class="v-elo" onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>{/if}
-    </p>
-    {#if avisoNovos}<p class="v-apoio" role="status">{avisoNovos}</p>{/if}
-
-    <h2 class="solto">Os que mais escapam</h2>
-    {#if r.problemas.length}
-      <ul class="v-linhas escapam">
-        {#each todosProblemas ? r.problemas : r.problemas.slice(0, nProblemas) as p (p.card_id)}
-          <li><button onclick={() => (problema = p)}><span>{p.frente || "(sem texto)"}</span><small>{p.suspenso ? "suspenso" : p.motivo === "lapsos" ? `${p.lapsos} erros` : `${p.erros_iniciais} erros no começo`}</small></button></li>
-        {/each}
-      </ul>
-      {#if r.problemas.length > nProblemas}<button class="v-elo" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar menos" : `Ver os ${r.problemas.length}`}</button>{/if}
-    {:else}
-      <p class="v-apoio">Nenhum por enquanto. Aqui aparecem os cartões que você já errou 4 vezes ou mais.</p>
-    {/if}
-
-    <div class="ano"><AnoDeEstudo /></div>
-
-    <h2>Mais números</h2>
+  {:else if maisAberto}
+    <button class="v-voltar" onclick={() => abrirMais(false)}><Icone nome="voltar" tamanho={20} />Progresso</button>
+    <h1 tabindex="-1" bind:this={tituloMais}>Mais números</h1>
     <div class="secoes">
       {#if funil.length || r.maduros.length > 1}
         <details>
@@ -339,7 +328,7 @@
       {/if}
 
       <details>
-        <summary><span>Próximos 30 dias<em>{num.format(Math.round(cargaMedia))} revisões por dia, sem contar os novos</em></span></summary>
+        <summary><span>Próximos 30 dias<em>{num.format(Math.round(cargaMedia))} revisões por dia</em></span></summary>
         <div class="barras" role="img" aria-label="Revisões por dia nos próximos 30 dias; o maior dia tem {pico?.cartoes ?? 0}">
           {#each Array.from({ length: 30 }, (_, d) => cargaDia(d)) as n, d (d)}
             <span class:hoje={d === 0} style:height="{(n / cargaMax) * 100}%" title="{d === 0 ? 'Hoje, com o atraso' : `Daqui a ${d} ${d > 1 ? 'dias' : 'dia'}`}: {textoCarga(n)}"></span>
@@ -366,7 +355,7 @@
       </details>
 
       <details>
-        <summary><span>Tempo de estudo<em>{minutos(tempoMedia)} min por dia, na média de 30 dias</em></span></summary>
+        <summary><span>Tempo de estudo<em>{minutos(tempoMedia)} min por dia, em média</em></span></summary>
         <div class="barras" role="img" aria-label="Minutos por dia nos últimos 30 dias; média de {minutos(tempoMedia)}">{#each tempoDias as ms, i (i)}<span class:hoje={i === 29} style:height="{(ms / tempoMax) * 100}%" title="{minutos(ms)} min"></span>{/each}</div>
         <p class="eixo" aria-hidden="true"><span>30 dias atrás</span><span>hoje</span></p>
       </details>
@@ -387,7 +376,7 @@
 
       {#if horasValidas.length}
         <details>
-          <summary><span>Melhor hora do dia<em>{melhorHora && piorHora && pct(melhorHora.acertos, melhorHora.revisoes) - pct(piorHora.acertos, piorHora.revisoes) >= 3 ? `Você acerta mais às ${melhorHora.hora}h` : "Sem diferença que importe"}</em></span></summary>
+          <summary><span>Melhor hora do dia<em>{melhorHora && piorHora && pct(melhorHora.acertos, melhorHora.revisoes) - pct(piorHora.acertos, piorHora.revisoes) >= 3 ? `Você acerta mais às ${melhorHora.hora}h` : "Nenhuma hora se destaca"}</em></span></summary>
           <div class="barras">
             {#each r.por_hora as h (h.hora)}<span class:pouco={h.revisoes < 30} style:height="{h.revisoes ? Math.max(4, pct(h.acertos, h.revisoes) - 50) * 2 : 0}%" title="{h.hora}h: {h.revisoes ? fmtPct(pct(h.acertos, h.revisoes)) : 'sem revisões'} em {h.revisoes} revisões"></span>{/each}
           </div>
@@ -408,7 +397,7 @@
       {/if}
 
       <details ontoggle={(e) => { if (e.currentTarget.open) calibAberta = true; }}>
-        <summary><span>Precisão das datas<em>Quanto a previsão do FSRS bate com a sua memória</em></span></summary>
+        <summary><span>Precisão das datas<em>Quanto o FSRS acerta</em></span></summary>
         {#if calib}
           <p><b class="destaque">{(calib.rmse * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</b> de erro no baralho {calib.baralho}. {calib.rmse < 0.05 ? "Abaixo de 5%: as previsões batem bem." : calib.rmse < 0.1 ? "Entre 5% e 10%: razoável. Ajustar o FSRS nas opções do baralho pode melhorar." : "Acima de 10%: vale ajustar o FSRS nas opções do baralho."}{calib.otimizados ? "" : " Este baralho nunca foi ajustado ao seu histórico."}</p>
           <p class="v-apoio">Log loss: {calib.log_loss.toLocaleString("pt-BR", { maximumFractionDigits: 3 })}. São os mesmos números que o Anki mostra.</p>
@@ -424,7 +413,7 @@
       {/if}
 
       <details class="larga">
-        <summary><span id="t-pratica">Prática de inglês<em>Exercícios, erros e sons dos últimos dias</em></span></summary>
+        <summary><span id="t-pratica">Prática de inglês<em>Exercícios, erros e sons</em></span></summary>
         <RelatorioPratica {onpraticar} />
       </details>
       <details class="larga" ontoggle={(e) => { if (e.currentTarget.open) ankiAberto = true; }}>
@@ -432,6 +421,47 @@
         {#if ankiAberto}<TelaAnki {onbuscar} />{/if}
       </details>
     </div>
+  {:else}
+    {@const ret = retencaoMostrada.at(-1)}
+    {@const lembra = ret && ret.revisoes >= AMOSTRA ? Math.round(pct(ret.acertos, ret.revisoes)) : null}
+    {#if lembra !== null}
+      <h1 tabindex="-1">Você lembra de {lembra} em cada 100 cartões</h1>
+      <div class="cem" role="img" aria-label="{lembra} de 100">{#each { length: 100 } as _, i (i)}<i class:feita={i < lembra}></i>{/each}</div>
+      <!-- o tamanho da amostra, para o número não enganar; a régua (perto de 90) só quando o número está longe dela, e a explicação na Ajuda -->
+      <p class="v-apoio pe-cem">{num.format(ret!.revisoes)} revisões {ret!.dias === 365 ? "no último ano" : `nos últimos ${ret!.dias} dias`}.{lembra >= 95 || lembra < 85 ? " O ideal fica perto de 90." : ""}</p>
+    {:else}
+      <h1 tabindex="-1">Ainda é cedo para medir</h1>
+      <p class="v-intro">Com {AMOSTRA} revisões de cartões já aprendidos, aparece aqui quanto você lembra.</p>
+    {/if}
+
+    <h2>Próximos sete dias</h2>
+    <Carga dias={seteDias} />
+    <!-- as barras já dão o número de cada dia; embaixo, só o tempo de hoje -->
+    {#if minCarga(seteDias[0].n)}<p class="v-apoio">Hoje, cerca de {minCarga(seteDias[0].n)} min de revisão.</p>{/if}
+    <p class="elos">
+      {#if segurados || totalNovos > 0}<button class="v-elo" onclick={novosDeHoje} disabled={ocupado}>{segurados ? `Devolver os ${totalSegurados} novos de hoje` : `Deixar os ${totalNovos} novos para amanhã`}</button>{/if}
+      {#if baralhoAtual && onopcoes}<button class="v-elo" onclick={() => onopcoes(baralhoAtual!.id)}>Opções de {baralhoAtual.nome}</button>{/if}
+    </p>
+    {#if avisoNovos}<p class="v-apoio" role="status">{avisoNovos}</p>{/if}
+
+    <h2 class="solto">Os que mais escapam</h2>
+    {#if r.problemas.length}
+      <ul class="v-linhas escapam">
+        {#each todosProblemas ? r.problemas : r.problemas.slice(0, nProblemas) as p (p.card_id)}
+          <li><button onclick={() => (problema = p)}><span>{p.frente || "(sem texto)"}</span><small>{p.suspenso ? "suspenso" : p.motivo === "lapsos" ? `${p.lapsos} erros` : `${p.erros_iniciais} erros no começo`}</small></button></li>
+        {/each}
+      </ul>
+      {#if r.problemas.length > nProblemas}<button class="v-elo" onclick={() => (todosProblemas = !todosProblemas)} aria-expanded={todosProblemas}>{todosProblemas ? "Mostrar menos" : `Ver os ${r.problemas.length}`}</button>{/if}
+    {:else}
+      <p class="v-apoio">Nenhum por enquanto.</p>
+    {/if}
+
+    <div class="ano"><AnoDeEstudo /></div>
+
+    <!-- o resto mora numa página à parte: o resumo fica curto (rodada 13) -->
+    <ul class="v-linhas mais-numeros">
+      <li><button onclick={() => abrirMais(true)}><span>Mais números<em>Vocabulário, tempo, respostas e os gráficos do Anki</em></span><Icone nome="seta" tamanho={18} /></button></li>
+    </ul>
   {/if}
 </div>
 

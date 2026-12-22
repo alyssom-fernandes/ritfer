@@ -54,3 +54,59 @@ Captura rápida de frase; telas do próprio Anki embutidas (fase 0.7, parada ant
 - Rodada 5: a pilha do desfazer no estudo não era reativa, então o botão Desfazer ficava apagado depois de adiar ou suspender (o Ctrl+Z funcionava). Corrigido junto com a edição da nota.
 - Rodada 5: a cópia original do `nucleo_teste.py` grava `lastUnburied` ao abrir a fila num dia novo (o agendador do Anki faz o mesmo); o teste A passou a aceitar essa chave.
 - PWA: recarregar a página travava ao abrir a coleção salva (a abertura esperava a própria inicialização). Corrigido; testado importar, estudar e recarregar com o progresso preservado.
+
+## Menos texto nas telas (22/12/2026)
+
+O dono achou que várias telas tinham "uma poluição muito grande de textos", ao contrário de apps nativos como o
+Duolingo, e mandou três exemplos: a folha dos atrasados, o fim da sessão e o ano de estudo. Antes de perguntar às
+seis IAs, um roteiro contou o texto de cada tela no celular (390 px): palavras visíveis, frases, blocos de 15
+palavras ou mais e dicas "?". Além das três, as piores eram Objetivo e metas, Privacidade, o Progresso inteiro,
+Ajustes > Estudo e a frase embaixo da semana no Hoje. As seis receberam as telas, com quatro de referência já
+limpas, e depois o antes e o depois.
+
+O diagnóstico que se repetiu: não era a estética, era cada bloco explicar o sistema inteiro, no mesmo cinza, ao lado
+do número que a pessoa veio ver. A regra que ficou:
+
+- Um bloco de texto tem até 12 palavras e uma ideia.
+- Nota embaixo de um controle só quando a consequência não é óbvia, em até seis palavras.
+- Cada fato aparece uma vez por tela; o que é quantidade vira número com o rótulo curto, sem segunda frase.
+- Cálculo, regra e "como funciona" ficam na Ajuda ou numa dica, não na tela de uso.
+- No fim da sessão e embaixo da semana, no máximo uma linha a mais.
+
+O que mudou, em resumo:
+
+- Fim da sessão: o parágrafo virou uma fileira de números com o rótulo embaixo (respostas, tempo de estudo, cartões
+  que voltam amanhã e os dias seguidos com o foguinho), no padrão dos dias seguidos do Hoje. No máximo uma linha a
+  mais (o título novo ou a frase que hoje saiu de primeira). O desfazer passou ao ícone do topo, o mesmo do estudo.
+- Folha dos atrasados: "170 atrasados.", as opções e o resultado com a data; a conta (tempo médio por resposta,
+  tempo contado como no Anki) foi para a Ajuda.
+- Hoje: embaixo da semana, uma linha: "Estudar hoje mantém a sequência." quando a sequência depende de hoje, ou a
+  meta da semana ("Meta da semana: 1 de 4 dias."). O motivo da prática recomendada cabe numa linha curta.
+- Progresso e ano de estudo: o número e o período, sem a aula; a régua do "perto de 90" só quando o número está
+  longe dela; valores curtos (Sequência "182 dias", Recorde "200 dias", Título "Farol", Folgas "1 de 2"); o próximo
+  título e a regra das folgas nas dicas; os nove títulos na Ajuda.
+- Objetivo e metas, Estudo, Voz, Aparência e Privacidade: notas de uma linha ou nenhuma; na Privacidade, uma frase
+  curta por destino.
+
+Contagem no app, antes e depois (palavras visíveis): Hoje 99 → 76; folha dos atrasados 72 → 37; fim da sessão
+39 → 29; Progresso 232 → 164; ano de estudo 61 → 42; Objetivo e metas 257 → 168; Ajustes > Estudo 112 → 61;
+Privacidade 278 → 157. Nas notas de "limpeza do texto" que cinco das IAs deram ao antes e ao depois, na mesma
+conversa (não independentes), a média foi de 4,2 para 7,0. Recusado: notação de painel ("13/dia · ~2 min", "1/4"), tirar o "por volta de" da data (é
+estimativa) e esconder a Privacidade atrás de toques. Ficam com o dono o título "A cota de hoje está feita." e o
+desfazer do fim como ícone.
+
+Depois do corte de texto, uma rodada nova, com quatro critérios e conversas novas, mostrou que o texto já era o
+critério mais bem avaliado (média de 8,4) e que o que faltava era organização e estrutura (7,8). As seis pediram
+as mesmas mudanças, e o dono mandou aplicar estas cinco:
+
+- Fim da sessão: o corpo encosta nas ações, sem o vão no meio; "Voltar para Hoje" é a única ação cheia, e as
+  outras viraram elos.
+- Hoje sem a seção Baralhos, que repetia a aba.
+- Progresso: a barra de hoje usa a cota do plano, a mesma conta do Hoje (antes, 157 no Progresso e "13 cartões"
+  no Hoje); as porcentagens são inteiras; "Mais números" virou uma página própria.
+- Ajustes: "Objetivo e metas", uma página longa com Salvar só numa parte, virou três seções curtas (Objetivo,
+  Metas e sequência, Lembretes), cada uma com o estado real na lista, e tudo vale na hora. Os atalhos de teclado
+  ficaram só na Ajuda.
+
+O 10 não foi a meta: o pedido pôs o 9 no nível do Duolingo e dos apps da Apple, a mesma IA varia até 0,6 ponto
+com o mesmo pedido, e elas mesmas disseram que não vale perseguir 10 em telas de consulta rara.

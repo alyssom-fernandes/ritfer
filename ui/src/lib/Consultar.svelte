@@ -62,7 +62,7 @@
   {:else if !atual}<p class="v-apoio">Este baralho não tem cartões para consultar.</p>
   {:else}
     <div class="anda"><span>{i + 1} de {cartoes.length}{cartoes.length === 300 ? " (os primeiros 300)" : ""}</span><button class="v-elo" onclick={embaralhar} disabled={cartoes.length < 2}>Embaralhar</button></div>
-    <div class="mesa">{#key atual.id}<PalcoCartao cartao={atual} {revelado} cheio historia={false} ontocar={() => (revelado = true)} />{/key}</div>
+    <div class="mesa">{#key atual.id}<PalcoCartao cartao={atual} {revelado} cheio ontocar={() => (revelado = true)} />{/key}</div>
     {#if !revelado}<button class="v-grande" onclick={() => (revelado = true)}>Mostrar resposta <kbd>Espaço</kbd></button>
     {:else}<button class="v-grande" onclick={() => ir(1)} disabled={i >= cartoes.length - 1}>Próximo <kbd>Espaço</kbd></button>{/if}
     <div class="lados">

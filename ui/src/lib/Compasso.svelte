@@ -6,7 +6,9 @@
   import { GIRO } from "./giro";
   // antes: respostas que já entraram hoje na mesma sessão do plano, para quem continua ver
   // "3 de 10" e não recomeçar em "0 de 7" (a nota delas não é conhecida aqui: peça reta)
-  let { meta, batidas, antes = 0 }: { meta: number; batidas: number[]; antes?: number } = $props();
+  // tempo: o plano por tempo (ms); o trilho vira um fio com os minutos estudados hoje
+  let { meta, batidas, antes = 0, tempo }: { meta: number; batidas: number[]; antes?: number; tempo?: { meta: number; feito: number } } = $props();
+  const minutos = (ms: number) => Math.floor(ms / 60_000);
   const feitas = $derived(antes + batidas.length);
   const total = $derived(Math.max(meta + antes, feitas));
   const nomes = ["", "De novo", "Difícil", "Bom", "Fácil"];
@@ -19,6 +21,13 @@
   });
 </script>
 
+{#if tempo}
+  <div class="trilho" role="progressbar" aria-valuemin="0" aria-valuemax={minutos(tempo.meta)} aria-valuenow={Math.min(minutos(tempo.feito), minutos(tempo.meta))}
+    aria-label="Tempo estudado hoje" aria-valuetext="{minutos(tempo.feito)} de {minutos(tempo.meta)} minutos; {resumo}">
+    <span class="fio"><i style:transform="scaleX({Math.min(1, tempo.feito / tempo.meta)})"></i></span>
+    <span class="n">{minutos(tempo.feito)} de {minutos(tempo.meta)} min</span>
+  </div>
+{:else}
 <div class="trilho" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow={feitas} aria-label="Progresso da sessão" aria-valuetext={resumo}>
   {#if total > 16}
     <span class="fio"><i style:transform="scaleX({feitas / total})"></i></span>
@@ -30,6 +39,7 @@
   {/if}
   <span class="n">{feitas} de {total}</span>
 </div>
+{/if}
 
 <style>
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; }

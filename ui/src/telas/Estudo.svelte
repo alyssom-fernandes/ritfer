@@ -23,6 +23,7 @@
   import { GIRO } from "../lib/giro";
   import { sequenciaDeAudio, sons, type ItemAudio } from "../lib/cartao";
   import { tique } from "../lib/som";
+  import { alternarSomDoEstudo, somDoEstudo } from "../lib/somDoEstudo.svelte";
   import {
     calar, falar, gravar, lerPrefVoz, ondeInstalarVoz, parteDaResposta, temGravador, textoFalado, tocarGravacao,
     type Gravacao,
@@ -34,14 +35,18 @@
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
   import { lerDias, nDias, sequenciaDe } from "../lib/dias";
   import { lerHabito } from "../lib/habito";
-  import { MARCOS_SEQUENCIA } from "../lib/sequencia";
+  import { MARCOS_SEQUENCIA, tituloDe } from "../lib/sequencia";
+  import Chama from "../lib/Chama.svelte";
   import { somRetorno } from "../lib/sons";
   import { atualizarLembrete } from "../lib/lembrete";
 
-  let { meta, baralho, origem, onsair, onbaralhos, onouvir, antes = 0 }: {
+  let { meta, baralho, origem, onsair, onbaralhos, onouvir, antes = 0, tempo }: {
     meta: number;
     /** revisões da mesma sessão do plano já feitas hoje (o placar continua de onde parou) */
     antes?: number;
+    /** o plano por tempo: a cota é o tempo estudado hoje (ms), não um número de cartões; `antes` é o
+     *  que já foi estudado hoje quando a sessão abriu */
+    tempo?: { meta: number; antes: number };
     baralho: string;
     origem: "plano" | "baralho";
     onsair: () => void;
@@ -136,11 +141,15 @@
   const contagens = $derived<Contagens>(fila?.contagens ?? { novos: 0, aprendizado: 0, revisao: 0 });
   // A cota é do plano. No baralho, como no Anki, a sessão vai até a fila esvaziar: um "De novo"
   // devolve o cartão, e parar na contagem do começo deixaria cartões em aprendizado.
-  const metaFeita = $derived(origem === "plano" && meta > 0 && batidas.length >= meta && !continuar);
+  // por tempo, a cota fecha na resposta em que o tempo de hoje chega aos minutos do plano
+  const msSessao = $derived(tempos.reduce((a, b) => a + b, 0));
+  const metaFeita = $derived(origem === "plano" && !continuar
+    && (tempo ? tempo.antes + msSessao >= tempo.meta : meta > 0 && batidas.length >= meta));
   const acabou = $derived(!!fila && !cartao);
-  // o "de quantos" do baralho cresce com o que volta: respondidas + o que a fila ainda tem
+  // o "de quantos" do baralho cresce com o que volta: respondidas + o que a fila ainda tem; no plano,
+  // depois de "Continuar estudando" ou "Estudar mais um pouco", a mesma conta (a cota já passou)
   const alvo = $derived(
-    origem === "baralho" && fila
+    (origem === "baralho" || continuar) && fila
       ? Math.max(1, batidas.length + (cartao ? contagens.novos + contagens.aprendizado + contagens.revisao : 0))
       : meta,
   );
@@ -173,7 +182,8 @@
   });
   // o fim da sessão que fez o dia contar: "O dia contou: 48 dias seguidos" (e o som de marco nos
   // marcos, se os sons estiverem ligados). Uma sessão a mais no mesmo dia não repete a linha.
-  let fimDia = $state<{ dias: number; marco: boolean; volta: "ontem" | "antes" | null } | null>(null);
+  // titulo: o título que o recorde ganhou nesta sessão (Faísca, Chama...), se ganhou
+  let fimDia = $state<{ dias: number; marco: boolean; volta: "ontem" | "antes" | null; titulo: string | null } | null>(null);
   let fimDiaPedido = false;
   $effect(() => {
     if (!(metaFeita || acabou) || fimDiaPedido || batidas.length === 0) return;
@@ -195,9 +205,34 @@
       const marco = MARCOS_SEQUENCIA.includes(depois.dias);
       // a volta guardou um dia: ontem, ou um anterior (com descanso no meio)
       const guardou = antes.espera && !depois.espera ? [...antes.estados].find(([, e]) => e === "espera")?.[0] : undefined;
-      fimDia = { dias: depois.dias, marco, volta: guardou === undefined ? null : guardou === d.hoje - 1 ? "ontem" : "antes" };
-      if (marco) somRetorno("marco");
+      const titulo = tituloDe(depois.recorde).atual;
+      fimDia = { dias: depois.dias, marco, volta: guardou === undefined ? null : guardou === d.hoje - 1 ? "ontem" : "antes", titulo: titulo !== tituloDe(antes.recorde).atual ? titulo : null };
+      if (marco && !somDoEstudo.mudo) somRetorno("marco");
     } catch { /* sem a linha: o resto do fim continua */ }
+  }
+  // A cota do plano feita e a fila desta sessão no fim: ainda há atrasados? Então dá para seguir
+  // daqui mesmo ("Estudar mais um pouco"), sem voltar ao Hoje: o plano monta mais um lote no mesmo
+  // baralho filtrado, do tamanho da cota.
+  let atrasadosNoFim = $state<number | null>(null);
+  $effect(() => {
+    if (!(metaFeita && acabou && origem === "plano") || atrasadosNoFim !== null) return;
+    nucleo.resumo().then((r) => (atrasadosNoFim = r.vencidos)).catch(() => {});
+  });
+  async function maisUmPouco() {
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      const r = await nucleo.planoAplicar(Math.max(meta, 10));
+      if (r.encerrado || !r.cartoes) { atrasadosNoFim = 0; return; }
+      continuar = true;
+      fimSessao = 0;
+      atrasadosNoFim = null;
+      await carregar();
+    } catch (e) {
+      aviso = `Não deu para seguir: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      ocupado = false;
+    }
   }
   const duracao = $derived.by(() => {
     const total = tempos.reduce((a, b) => a + b, 0) / 1000;
@@ -280,7 +315,7 @@
     escrevendoDica = false;
     fraseAberta = false;
     inicioCartao = performance.now();
-    if (f.cartao && tocaSozinho(f.cartao)) tocar(audioDoLado(f.cartao, "frente"));
+    if (f.cartao && !somDoEstudo.mudo && tocaSozinho(f.cartao)) tocar(audioDoLado(f.cartao, "frente"));
     // um minuto parado no mesmo cartão (a ideia do Speed Focus do Anki): um lembrete, sem decidir nada
     clearTimeout(lento);
     if (f.cartao) lento = setTimeout(() => {
@@ -367,6 +402,15 @@
     });
   }
 
+  /** Liga ou desliga o som do estudo (botão do topo, tecla M); ao desligar, cala o que está tocando. */
+  function mudar() {
+    if (!alternarSomDoEstudo()) return;
+    vez++;
+    pararSom?.();
+    tocando?.pause();
+    calar();
+  }
+
   async function tocar(itens: ItemAudio[], pedido = false) {
     const minha = ++vez;
     pararSom?.();
@@ -426,7 +470,7 @@
     } finally {
       ocupado = false;
     }
-    if (tocaSozinho(c)) tocar(audioDoLado(c, "verso", versoComparado ?? c.verso));
+    if (!somDoEstudo.mudo && tocaSozinho(c)) tocar(audioDoLado(c, "verso", versoComparado ?? c.verso));
   }
 
   /** Treino de fala: grava (G), e ao parar toca a sua voz e logo depois o modelo do cartão. */
@@ -547,7 +591,7 @@
       setTimeout(() => (pressionado = null), 180);
       const ms = Math.round(performance.now() - inicioCartao);
       const resposta = await nucleo.responder(cartao.id, nota, ms);
-      tique(nota, 0);
+      if (!somDoEstudo.mudo) tique(nota, 0);
       anuncio = `${NOMES[nota - 1]}. Volta ${quandoVolta(cartao.rotulos[nota - 1] ?? "", resposta.volta_ms)}.`;
       ultimaNota = nota;
       feitos.push("resposta");
@@ -632,6 +676,7 @@
       return;
     }
     if (e.key === "r" || e.key === "R") { if (cartao) tocar(ladoAtual(), true); return; }
+    if (e.key === "m" || e.key === "M") { mudar(); return; }
     if ((e.key === "g" || e.key === "G") && gravadorVisivel) { e.preventDefault(); alternarGravacao(); return; }
     if (e.key === "-") { tirar("adiar"); return; }
     if (e.key === "s" || e.key === "S" || e.key === "@") { tirar("suspender"); return; }
@@ -674,15 +719,21 @@
       {#if tipo && !metaFeita && !acabou}<span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
     </div>
     <div class="acoes-cab">
-      {#if !(metaFeita || acabou)}
+      {#if (metaFeita || acabou) && feitos.length}
+        <!-- no fim, o desfazer fica onde estava no estudo (no celular não há Ctrl+Z): um toque errado
+             no último cartão ainda tem volta, sem uma quarta linha de botão embaixo -->
+        <button onclick={desfazer} disabled={ocupado} title="Desfazer a última resposta (Ctrl Z)"
+          aria-label={feitos[feitos.length - 1] === "resposta" ? "Desfazer a última resposta" : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
+      {:else if !(metaFeita || acabou)}
         <button onclick={desfazer} disabled={!feitos.length || ocupado}
           title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação (Ctrl Z)"}
           aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
         {#if gravacao}
           <button onclick={alternarGravacao} aria-label="Parar e comparar" title="Parar e comparar (G)"><span class="rec" aria-hidden="true"></span></button>
-        {:else if temAudio}
-          <button onclick={() => tocar(ladoAtual(), true)} aria-label="Ouvir de novo"
-            title={semVoz.length ? `Este aparelho não tem voz para ${semVoz.join(", ")}` : "Ouvir de novo (R)"}><Icone nome={semVoz.length ? "sem-som" : "som"} tamanho={22} /></button>
+        {:else if temAudio || somDoEstudo.mudo}
+          <!-- o som do topo silencia o que tocaria sozinho; ouvir de novo fica no menu e no R -->
+          <button onclick={mudar} aria-pressed={somDoEstudo.mudo} aria-label="Silenciar os cartões"
+            title={somDoEstudo.mudo ? "Som desligado: cartões e falas não tocam sozinhos (M)" : "Silenciar os cartões e as falas (M)"}><Icone nome={somDoEstudo.mudo ? "sem-som" : "som"} tamanho={22} /></button>
         {/if}
         <button onclick={() => (maisAberto = true)} disabled={!cartao} aria-label="Mais ações: gravar, editar, adiar, suspender" title="Mais ações"><Icone nome="pontos" tamanho={22} /></button>
       {/if}
@@ -690,7 +741,7 @@
   </header>
 
   {#if !(metaFeita || acabou)}
-    <Compasso meta={alvo} {batidas} {antes} />
+    <Compasso meta={alvo} {batidas} {antes} tempo={tempo && !continuar ? { meta: tempo.meta, feito: tempo.antes + msSessao } : undefined} />
   {/if}
 
   {#if metaFeita || acabou}
@@ -698,10 +749,9 @@
     <section class="fim">
       <div class="corpo-fim">
       <h1>Este baralho não tem nada para hoje.</h1>
-      <p>
-        Os cartões dele já foram revistos, ou ainda não venceram.
-        {#if amanha}Amanhã {amanha === 1 ? "vence 1 cartão" : `vencem ${amanha} cartões`} deste baralho.{:else if amanha === 0}Amanhã também não vence nenhum.{/if}
-      </p>
+      {#if amanha !== null}
+        <p>{#if amanha}Amanhã {amanha === 1 ? "vence 1 cartão" : `vencem ${amanha} cartões`} deste baralho.{:else}Amanhã também não vence nenhum.{/if}</p>
+      {/if}
       </div>
       <div class="acoes">
         <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
@@ -723,34 +773,43 @@
           {:else if batidas.length}Sessão concluída.
           {:else}Nada mais para hoje neste baralho.{/if}
         </h1>
-        <p>
-          {#if batidas.length}{batidas.length} {batidas.length === 1 ? "resposta" : "respostas"} em {duracao}.{/if}
-          {#if voltamAmanha}<b>{voltamAmanha}</b> {voltamAmanha === 1 ? "cartão volta" : "cartões voltam"} amanhã.{:else if voltamAmanha === 0}Amanhã nenhum cartão volta.{/if}
-          {#if metaFeita && origem === "plano" && !acabou}O que sobrou, o plano reparte nos próximos dias.{/if}
-          <!-- o dia salvo pela volta não ganha nome próprio: "não quebrou a sequência" se explica sozinho,
-               sem dar a entender que houve estudo nele -->
-          {#if fimDia && !fimDia.marco}<b>{fimDia.dias.toLocaleString("pt-BR")}</b> {fimDia.dias === 1 ? "dia seguido." : "dias seguidos."}{/if}
-          {#if fimDia?.volta}{fimDia.volta === "ontem" ? "Ontem não quebrou a sequência." : "O dia que faltou não quebrou a sequência."}{/if}
-        </p>
-        {#if venceu}
-          <p class="lembranca">Você já esqueceu esta {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
+        <!-- o placar: cada fato é um número com o rótulo embaixo, como os dias seguidos do Hoje, no
+             lugar do parágrafo de quatro frases (rodada 12, 22/12/2026). No dia de marco, os dias
+             seguidos já são o título. -->
+        {#if batidas.length}
+          <p class="placar">
+            <span><b>{batidas.length.toLocaleString("pt-BR")}</b> {batidas.length === 1 ? "resposta" : "respostas"}</span>
+            <span><b>{duracao}</b> de estudo</span>
+            {#if voltamAmanha !== null}<span><b>{voltamAmanha.toLocaleString("pt-BR")}</b> {voltamAmanha === 1 ? "volta amanhã" : "voltam amanhã"}</span>{/if}
+            {#if fimDia && !fimDia.marco}<span><b class="com-chama"><Chama acesa />{fimDia.dias.toLocaleString("pt-BR")}</b> {fimDia.dias === 1 ? "seguido" : "seguidos"}</span>{/if}
+          </p>
+        {/if}
+        <!-- uma coisa a mais, no máximo: o título novo, que é raro, ou a frase que hoje saiu de primeira.
+             O dia salvo pelo estudo de hoje não ganha frase à vista: o número dos seguidos já diz -->
+        {#if fimDia?.volta}<p class="so-leitor">{fimDia.volta === "ontem" ? "Ontem não quebrou a sequência." : "O dia que faltou não quebrou a sequência."}</p>{/if}
+        {#if fimDia?.titulo}
+          <p class="extra">Novo título: <b>{fimDia.titulo}</b></p>
+        {:else if venceu}
+          <p class="lembranca">Você esqueceu {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
         {/if}
         {#if emPwa && feitos.length}
-          <p class="gravacao" role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
+          <!-- à vista só enquanto grava; depois, só o leitor de tela ouve que salvou -->
+          <p class="gravacao" class:so-leitor={!gravando} role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
         {/if}
       </div>
       <div class="acoes" bind:clientHeight={altBase}>
         <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
-        {#if metaFeita && !acabou}
-          <button onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
-        {/if}
-        {#if acabou && adiados}<button onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
-        {#if onouvir && batidas.length}<button onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
-        <!-- no celular não há Ctrl+Z: um toque errado no último cartão ainda tem volta aqui -->
-        {#if feitos.length}
-          <button class="leve" onclick={desfazer} disabled={ocupado}>
-            {feitos[feitos.length - 1] === "resposta" ? "Desfazer a última resposta" : "Desfazer"} <kbd>Ctrl Z</kbd>
-          </button>
+        <!-- uma ação cheia só; as outras são elos, numa linha (rodada 13) -->
+        {#if (metaFeita && (!acabou || atrasadosNoFim)) || (acabou && adiados) || (onouvir && batidas.length)}
+          <p class="elos-fim">
+            {#if metaFeita && !acabou}
+              <button class="v-elo" onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
+            {:else if metaFeita && acabou && atrasadosNoFim}
+              <button class="v-elo" onclick={maisUmPouco} disabled={ocupado}>Estudar mais um pouco</button>
+            {/if}
+            {#if acabou && adiados}<button class="v-elo" onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
+            {#if onouvir && batidas.length}<button class="v-elo" onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
+          </p>
         {/if}
       </div>
     </section>
@@ -978,7 +1037,7 @@
 
   /* o fim: as peças da sessão, na ordem em que foram respondidas */
   .fim { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
-  .corpo-fim { margin: auto 0; padding: 24px 26px; }
+  .corpo-fim { margin: auto 0 0; padding: 24px 26px 30px; }
   .registro { display: flex; flex-wrap: wrap; gap: 12px 11px; margin: 0 0 30px; padding: 4px; }
   .registro .peca { width: 27px; height: 38px; border: 0; border-radius: 6px; background: var(--peca); }
   .registro .peca.k1 { background: var(--nota-1); }
@@ -991,12 +1050,21 @@
   .fim h1 { margin: 0; font-size: clamp(32px, 10.2vw, 40px); line-height: 1.04; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
   .fim p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
   .fim p b { color: var(--tinta); font-weight: 680; }
+  /* o placar: o número grande e o rótulo embaixo, lado a lado, como os dias seguidos do Hoje */
+  /* quatro colunas no celular comum; no de 320 px, a quarta desce para uma segunda linha */
+  .fim p.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 16px 12px; margin-top: 26px; }
+  .placar > span { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 6px; font-size: 14px; line-height: 1.2; color: var(--grafite); }
+  .fim .placar b { display: flex; align-items: center; gap: 3px; font-size: 26px; line-height: 1; font-weight: 730; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* o foguinho aceso antes dos dias seguidos: o dia contou */
+  .placar .com-chama :global(.chama) { width: 0.85em; height: 0.85em; }
+  .fim p.extra { margin-top: 22px; color: var(--grafite); }
+  .fim .elos-fim { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 24px; margin: 6px 0 0; }
+  .fim .elos-fim .v-elo { font-size: 15.5px; }
   .fim p.gravacao { font-size: 14px; }
   .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
   .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
   .acoes { flex: none; display: grid; gap: 4px; padding: 0 22px 22px; }
-  .acoes button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }
-  .acoes button.leve:not(.primario) { color: var(--grafite); }
+  .acoes > button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }
 
   .cartao-falhou { height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--e3); padding: var(--e5); text-align: center; background: var(--superficie); border: 1px solid var(--linha); border-radius: 20px; }
   .cartao-falhou p { margin: 0; color: var(--grafite); max-width: 40ch; }

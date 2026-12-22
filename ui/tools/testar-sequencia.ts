@@ -2,7 +2,7 @@
 //   node tools/testar-sequencia.ts      (em ui; o Node 24 lê TypeScript direto)
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { calcularSequencia, MAX_FOLGAS, proximosMarcos } from "../src/lib/sequencia.ts";
+import { calcularSequencia, MAX_FOLGAS, proximosMarcos, tituloDe } from "../src/lib/sequencia.ts";
 
 let falhas = 0, total = 0;
 function igual(obtido: unknown, esperado: unknown, nome: string) {
@@ -85,6 +85,10 @@ const seq = (linha: string, descanso?: (d: number) => boolean) => calcularSequen
 }
 igual(proximosMarcos(47), [50, 100, 180], "os próximos marcos acima de 47");
 igual(proximosMarcos(0), [7, 14, 30], "os primeiros marcos");
+igual(tituloDe(0), { atual: null, proximo: { nome: "Faísca", dias: 3 } }, "sem título antes dos 3 dias");
+igual(tituloDe(3).atual, "Faísca", "o primeiro título no 3º dia");
+igual(tituloDe(200), { atual: "Farol", proximo: { nome: "Sol", dias: 365 } }, "o título do recorde de 200 e o próximo");
+igual(tituloDe(1000), { atual: "Constelação", proximo: null }, "o último título, sem próximo");
 
 console.log(falhas ? `${falhas} de ${total} testes falharam` : `${total} de ${total} testes passaram`);
 process.exit(falhas ? 1 : 0);

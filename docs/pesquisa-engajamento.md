@@ -88,6 +88,49 @@ Para publicar (cada passo pede o ok do dono):
 2. O app com o endereço do lembrete no build: `VITE_RITFER_LEMBRETE=https://ritfer-lembrete.retransmissor.workers.dev`, junto do `VITE_RITFER_RELAY` de sempre (roteiro em `docs/plano-virada.md`). Sem essa variável, o lembrete por push não aparece e o resto funciona.
 3. No iPhone: abrir o app instalado, Ajustes, Objetivo e metas, Lembrete à noite, Testar.
 
+## O que faltou na primeira pesquisa (22/12/2026)
+
+O dono achou a busca fraca: faltavam coisas que fazem o Duolingo segurar a sequência, a começar pelo foguinho e por
+títulos que sobem com ela, "como se subisse de ranking". Desta vez, posts do próprio Duolingo e análises de terceiros,
+marcados como tal.
+
+Conferido no blog do Duolingo:
+- A animação de marco virou uma fênix em chamas ("Fire Duo"): a chama sozinha não se entendia em todas as culturas, e
+  os marcos passaram a ser tratados como "power-ups" de jogo, com um cartão para compartilhar. Sem número publicado;
+  as "early metrics" mostraram mais gente mantendo a sequência (Kurt Hartfelder, 21/01/2022).
+- Conquistas novas, com níveis de dificuldade e recordes pessoais, entre eles "Longest Streak"; sem números
+  (Jackson Shuttleworth, 11/12/2023).
+
+Segundo análises de terceiros (não conferido com o Duolingo):
+- O foguinho tem estados: laranja quando a sequência avança no dia; com halo amarelo na "Perfect Streak" (dias
+  seguidos sem congelamento); dias salvos por congelamento com floco de neve no calendário; a "Perfect Week" vira uma
+  barra contínua (Deconstructor of Fun).
+- A conquista "Wildfire" sobe em 10 níveis pela sequência: 3, 7, 14, 30, 60, 90, 120, 180, 270 e 365 dias (guias
+  lingoly e duolingoguides, que divergem em parte).
+- A Streak Society tem níveis desde 7 dias, com baús; aos 365, o número da sequência aparece embaixo do nome na liga
+  (lingoly, Deconstructor of Fun). No primeiro uso, a pessoa escolhe uma meta de 7, 14 ou 30 dias.
+- Sequência com amigos em níveis de 7, 14, 30 e 50 dias, até cinco, que só avança quando os dois estudam no mesmo
+  dia; ligas semanais por pontos (Deconstructor of Fun; blog do Duolingo sobre a Friend Streak, já citado acima).
+
+O que entrou (22/12/2026):
+- **O foguinho** ao lado do número, no Hoje e no fim da sessão: apagado (só o contorno, cinza) enquanto hoje não teve
+  estudo, aceso (cheio, no acento da paleta) depois. É a regra das peças: vazada falta, cheia está feita.
+- **Nove títulos**, um em cada marco: Faísca (3 dias seguidos), Chama (7), Labareda (14), Fogueira (30), Forja (100),
+  Farol (180), Sol (365), Estrela (500) e Constelação (1.000). Saem do recorde, então não caem quando a sequência
+  recomeça (o passado nunca some). Aparecem em Progresso ("Título: Farol; o próximo, Sol, aos 365 dias seguidos"),
+  na lista de Marcos e no fim da sessão em que um título novo chega ("Novo título: Fogueira.").
+
+O que fica como opção, para o dono decidir:
+- O halo da "sequência perfeita" no foguinho (dias seguidos sem folga nem volta).
+- Um cartão para compartilhar o marco.
+- Amigos e ligas: pedido do dono para o futuro; precisa de servidor e de contas (`docs/plano-de-produto.md`).
+
+Fontes: [animação de marco](https://blog.duolingo.com/streak-milestone-design-animation) ·
+[conquistas](https://blog.duolingo.com/achievement-badges) ·
+[Deconstructor of Fun, sequência](https://duolingo.deconstructoroffun.com/mechanics/streaks) ·
+[lingoly, conquistas](https://lingoly.io/duolingo-achievements/) ·
+[lingoly, Streak Society](https://lingoly.io/duolingo-streak-society/)
+
 ## A resposta curta
 
 1. O puxão do Duolingo não é uma peça só. São cinco juntas: **uma barra mínima que conta** (uma lição), **o número à

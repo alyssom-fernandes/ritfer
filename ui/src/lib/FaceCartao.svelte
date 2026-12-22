@@ -11,8 +11,9 @@
   import type { Cartao } from "./nucleo";
   import { tema } from "./tema.svelte";
   import { letra } from "./letra.svelte";
+  import { somDoEstudo } from "./somDoEstudo.svelte";
 
-  let { cartao, lado, ritfer, cores, ativo = true, altura = $bindable(200), ontocar, onpronto }: {
+  let { cartao, lado, ritfer, cores, ativo = true, encaixar = false, altura = $bindable(200), ontocar, onpronto }: {
     cartao: Cartao;
     lado: "frente" | "verso";
     /** a letra do Ritfer, no cartão com o visual de fábrica */
@@ -20,6 +21,8 @@
     cores: Cores;
     /** a face à vista: a outra sai do leitor de tela e do teclado */
     ativo?: boolean;
+    /** a frase da frente no tamanho do cartão (o palco cheio do estudo e da consulta) */
+    encaixar?: boolean;
     /** a altura do conteúdo, em px */
     altura?: number;
     /** o cartão desenhado, com a letra já carregada */
@@ -114,13 +117,49 @@
   // só na montagem e quando a largura muda de faixa: redesenhar a cada pixel recarregaria o quadro
   let largura = $state(360);
   $effect(() => {
+    let alturaVista = quadro?.clientHeight ?? 0;
     const ro = new ResizeObserver(() => {
       const w = quadro?.clientWidth ?? 0;
       if (w && Math.abs(w - largura) > 24) largura = w;
+      // o cartão ficou mais alto ou mais baixo (a janela, o teclado): a frase se ajusta de novo
+      const h = quadro?.clientHeight ?? 0;
+      const doc = quadro?.contentDocument;
+      if (Math.abs(h - alturaVista) > 8 && doc && mostrados.has(doc)) { alturaVista = h; encaixarFrase(doc); }
     });
     ro.observe(quadro);
     return () => ro.disconnect();
   });
+
+  /** A frase da frente no tamanho do cartão: a maior letra em que ela cabe inteira, sem partir
+   *  palavra, entre 20 e 46 px no celular (64 no computador), vezes o tamanho escolhido em Aparência.
+   *  Curta, fica grande; comprida, diminui. Só no texto com a letra do Ritfer: com imagem, vídeo,
+   *  campo ou tabela, o cartão fica como o modelo pede. O verso não muda: o foco ali é a resposta. */
+  function encaixarFrase(doc: Document) {
+    if (!encaixar || revelado || !ritfer || !letra.ritfer) return;
+    const corpo = doc.body, raiz = doc.documentElement;
+    const conteudo = doc.querySelector<HTMLElement>(".ritfer-zoom");
+    if (!corpo || !raiz || !conteudo || conteudo.querySelector("img, video, input, textarea, select, table")) return;
+    const cs = doc.defaultView?.getComputedStyle(corpo);
+    if (!cs) return;
+    const alto = raiz.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const largo = raiz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (alto < 80 || largo < 80) return;
+    const escala = letra.tamanho / 100;
+    const min = Math.round(20 * escala), max = Math.round((largo >= 460 ? 64 : 46) * escala);
+    // durante a medida a palavra não parte: se não cabe na linha, a letra diminui
+    corpo.style.overflowWrap = "normal";
+    const cabe = (px: number) => {
+      corpo.style.fontSize = `${px}px`;
+      return conteudo.scrollHeight <= alto && conteudo.scrollWidth <= conteudo.clientWidth + 1;
+    };
+    if (!cabe(max)) {
+      // busca binária: `baixo` sempre cabe (ou é o mínimo), `cima` não cabe
+      let baixo = min, cima = max;
+      while (cima - baixo > 1) { const m = (baixo + cima) >> 1; if (cabe(m)) baixo = m; else cima = m; }
+      cabe(baixo);
+    }
+    corpo.style.overflowWrap = "";
+  }
   // quando o cartão é maior que o palco, ele rola por dentro; o degradê embaixo avisa
   let temMais = $state(false);
   let temAntes = $state(false);
@@ -135,7 +174,7 @@
    *  (no verso, só os que não vieram da pergunta). O verso é desenhado antes, sem tocar. */
   function tocarVideo() {
     const doc = quadro?.contentDocument;
-    if (!doc || !(cartao.audio?.tocar_sozinho ?? true)) return;
+    if (!doc || somDoEstudo.mudo || !(cartao.audio?.tocar_sozinho ?? true)) return;
     const daFrente = revelado ? new Set(sons(cartao.frente).filter(ehVideo)) : new Set<string>();
     [...doc.querySelectorAll<HTMLVideoElement>("video.ritfer-video")]
       .find((v) => !daFrente.has(v.dataset.nome ?? ""))?.play().catch(() => {});
@@ -203,12 +242,15 @@
     const zoom = doc.querySelector(".ritfer-zoom");
     if (zoom) observador.observe(zoom);
     quadro.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
+    // a letra do Ritfer que chega depois muda a largura do texto: a frase se ajusta de novo
+    void doc.fonts?.ready.then(() => { if (mostrados.has(doc)) encaixarFrase(doc); });
   }
 
   /** a face aparece uma vez por documento, já medida */
   function mostrar(doc: Document) {
     if (doc !== quadro?.contentDocument || mostrados.has(doc)) return;
     mostrados.add(doc);
+    encaixarFrase(doc);
     medir();
     ajustarVerso(doc);
     aparece = true;

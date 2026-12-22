@@ -6,6 +6,7 @@
   import Plano, { calcularPlano } from "../lib/Plano.svelte";
   import { atualizarEmblema } from "../lib/emblema";
   import Icone from "../lib/Icone.svelte";
+  import Chama from "../lib/Chama.svelte";
   import Carga from "../lib/Carga.svelte";
   import { nucleo, type Baralho, type DiaHistorico, type Plano as TPlano, type Resumo, type Saude } from "../lib/nucleo";
   import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
@@ -17,7 +18,7 @@
   import { atualizarLembrete } from "../lib/lembrete";
 
   let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, comecarJa = false, sincroniza = false, online = true }: {
-    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number) => void;
+    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: { meta: number; antes: number }) => void;
     onbaralhos: () => void;
     ondados: () => void;
     /** abre Ajustes, Dados e backups (a saída quando a coleção não abre) */
@@ -116,12 +117,8 @@
   };
   const diasSemana = $derived(semana.filter((d) => d.estado === "estudado").length);
   const metaSemana = $derived(habito.semana ?? 4);
-  // na espera da volta, uma frase só, depois da frase da semana
-  const esperaTexto = $derived.by(() => {
-    if (!mostrarSeq || !seq?.espera || !diasEst) return "";
-    const dia = [...seq.estados].find(([, e]) => e === "espera")?.[0];
-    return dia === diasEst.hoje - 1 ? "Estude hoje e ontem não quebra a sequência." : "Estude hoje e o dia que faltou não quebra a sequência.";
-  });
+  // na espera da volta, esta frase toma o lugar da frase da semana: é a que pede algo hoje
+  const esperaTexto = $derived(mostrarSeq && seq?.espera && diasEst ? "Estudar hoje mantém a sequência." : "");
 
   // o que vem pela frente, no computador: quantos cartões vencem em cada um dos próximos sete dias
   let proximos = $state<{ nome: string; n: number }[]>([]);
@@ -253,19 +250,37 @@
   const faltamHoje = $derived(!resumo || !calculo ? null : resumo.vencidos > 0 ? calculo.falta : (alvoNovos?.n ?? 0));
   $effect(() => { if (faltamHoje !== null) atualizarEmblema(faltamHoje); });
 
+  // o tempo estudado hoje (o revlog, como o Anki conta), para o plano por tempo
+  const msHoje = $derived(dias.find((d) => d.dias_atras === 0)?.ms ?? 0);
+  type Dia = { titulo: string; sub: string; botao: string; meta: number; tempo?: { meta: number; antes: number } };
   /** o cartão do dia: o que ele diz e o que o botão faz (um número só na tela) */
-  const dia = $derived.by(() => {
+  const dia = $derived.by((): Dia | null => {
     if (!resumo || !calculo) return null;
     const c = (n: number, s1: string, sn: string) => `${numero.format(n)} ${n === 1 ? s1 : sn}`;
     const min = (n: number) => { const m = Math.max(1, Math.ceil((n * calculo.segPorResposta) / 60)); return `Cerca de ${m} ${m === 1 ? "minuto" : "minutos"}`; };
     const novos = alvoNovos?.n ?? 0;
-    if (resumo.vencidos > 0 && calculo.falta > 0) {
+    // Plano por tempo: a cota é o tempo estudado hoje, contado enquanto se estuda; o baralho do
+    // plano leva cartões de sobra para o tempo (1,5 vez o que cabe no seu ritmo), e a sessão fecha
+    // pelo relógio. Quem é mais rápido que a média e esvazia o lote segue com "Estudar mais um pouco".
+    if (plano.modo === "tempo" && resumo.vencidos > 0) {
+      const metaMs = plano.minutos * 60_000;
+      const faltaMs = metaMs - msHoje;
+      if (faltaMs > 0) {
+        const m = Math.max(1, Math.ceil(faltaMs / 60_000));
+        const lote = Math.min(resumo.vencidos, Math.max(10, Math.ceil((faltaMs / 1000 / calculo.segPorResposta) * 1.5)));
+        const tempo = { meta: metaMs, antes: msHoje };
+        return msHoje < 60_000
+          ? { titulo: `${c(plano.minutos, "minuto", "minutos")} para hoje`, sub: "O tempo conta enquanto você estuda.", botao: "Estudar", meta: lote, tempo }
+          : { titulo: m === 1 ? "Falta 1 minuto" : `Faltam ${m} minutos`, sub: `Você já estudou ${c(Math.floor(msHoje / 60_000), "minuto", "minutos")} hoje.`, botao: "Continuar", meta: lote, tempo };
+      }
+    } else if (resumo.vencidos > 0 && calculo.falta > 0) {
       return feitasHoje === 0
         ? { titulo: `${c(calculo.falta, "cartão", "cartões")} para hoje`, sub: min(calculo.falta), botao: "Estudar", meta: calculo.falta }
         : { titulo: calculo.falta === 1 ? "Falta 1 cartão" : `Faltam ${numero.format(calculo.falta)} cartões`, sub: `Você já fez ${numero.format(feitasHoje)}. ${min(calculo.falta)}`, botao: "Continuar", meta: calculo.falta };
     }
-    if (resumo.vencidos > 0) return { titulo: "A cota de hoje está feita", sub: `${c(feitasHoje, "resposta", "respostas")} hoje. Dá para adiantar o que está atrasado.`, botao: "Estudar mais um pouco", meta: calculo.cota };
-    if (novos > 0) return { titulo: `${c(novos, "cartão", "cartões")} em ${alvoNovos!.b.nome.split("::").at(-1)}`, sub: feitasHoje ? "As revisões de hoje estão feitas. Estes são novos ou ainda em aprendizado." : "Nada vence hoje. Estes são novos ou ainda em aprendizado.", botao: "Estudar", meta: calculo.cota };
+    // o botão já diz que dá para seguir: embaixo do título, só o que foi feito
+    if (resumo.vencidos > 0) return { titulo: "A cota de hoje está feita", sub: `${c(feitasHoje, "resposta", "respostas")} hoje.`, botao: "Estudar mais um pouco", meta: calculo.cota };
+    if (novos > 0) return { titulo: `${c(novos, "cartão", "cartões")} em ${alvoNovos!.b.nome.split("::").at(-1)}`, sub: feitasHoje ? "As revisões de hoje estão feitas." : "Nada vence hoje.", botao: "Estudar", meta: calculo.cota };
     return null;
   });
   let voltamAmanha = $state<number | null>(null);
@@ -273,11 +288,6 @@
     if (!resumo || dia || voltamAmanha !== null) return;
     nucleo.buscar("prop:due=1 -is:suspended", 1).then((r) => (voltamAmanha = r.por === "cartao" ? r.total : null)).catch(() => {});
   });
-  const quantos = (b: Baralho) => [
-    b.novos ? `${numero.format(b.novos)} ${b.novos === 1 ? "novo" : "novos"}` : "",
-    b.aprendizado ? `${numero.format(b.aprendizado)} aprendendo` : "",
-    b.revisao ? `${numero.format(b.revisao)} para rever` : "",
-  ].filter(Boolean).join(", ");
   let ritmoAberto = $state(false);
 
   let comecando = $state(false);
@@ -296,7 +306,7 @@
   }
 
   // o plano monta o baralho filtrado "Recuperação" com a cota que falta hoje (escopo 17.2)
-  async function comecar(meta: number) {
+  async function comecar(meta: number, tempo?: { meta: number; antes: number }) {
     if (comecando) return;
     // nada vencido: o plano não tem o que montar; a sessão são os novos (uma coleção recém-criada)
     if (resumo && resumo.vencidos === 0) {
@@ -318,7 +328,7 @@
       if (r.em_outros_filtrados) {
         avisoPlano = `${r.em_outros_filtrados} cartões vencidos estão noutros baralhos filtrados e ficaram fora do plano.`;
       }
-      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano", feitasHoje);
+      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano", feitasHoje, tempo);
     } catch (e) {
       avisoPlano = `A sessão não abriu: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -386,13 +396,13 @@
           <div class="cartao">
             <h1 tabindex="-1">{dia.titulo}</h1>
             <p>{dia.sub}</p>
-            <button class="comecar" disabled={comecando} aria-busy={comecando} onclick={() => comecar(dia!.meta)}>{comecando ? "Abrindo…" : dia.botao} <kbd>Enter</kbd></button>
+            <button class="comecar" disabled={comecando} aria-busy={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}>{comecando ? "Abrindo…" : dia.botao} <kbd>Enter</kbd></button>
           </div>
         </div>
       {:else}
         <div class="em-dia">
           <h1 tabindex="-1">Tudo em dia</h1>
-          <p>{#if voltamAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} <b>{numero.format(voltamAmanha)} {voltamAmanha === 1 ? "cartão" : "cartões"}</b>.{:else}Nada volta hoje. As próximas revisões aparecem nos próximos dias.{/if}</p>
+          {#if voltamAmanha !== null}<p>{#if voltamAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} <b>{numero.format(voltamAmanha)} {voltamAmanha === 1 ? "cartão" : "cartões"}</b>.{:else}Amanhã também está livre.{/if}</p>{/if}
         </div>
       {/if}
       {#if avisoPlano}<p class="recado" role="status">{avisoPlano}</p>{/if}
@@ -412,20 +422,24 @@
           {/each}
         </ul>
         {#if mostrarSeq && seq && seq.dias > 0}
-          <p class="seguidos"><b>{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
+          <p class="seguidos"><b><Chama acesa={seq.hojeFeito} />{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}{seq.hojeFeito ? "" : ", hoje ainda sem estudo"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
         {/if}
       </div>
-      <p class="semana-diz">{#if diasSemana >= metaSemana}Meta da semana feita: <b>{diasSemana} {diasSemana === 1 ? "dia" : "dias"}</b> de estudo.{:else}Você estudou <b>{diasSemana} dos {metaSemana} dias</b> da sua meta da semana.{/if}
-        {#if contaData && habito.data}{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia${habito.data.baralho ? ` em ${habito.data.baralho}` : ""}.` : "."}{/if}{#if esperaTexto}{" "}{esperaTexto}{/if}</p>
+      <!-- embaixo da semana, uma linha curta: o que pede algo hoje (a sequência à espera) ou a meta
+           da semana, que as peças não dizem. A data do plano, quando há, vem numa linha própria. -->
+      <p class="semana-diz">{#if esperaTexto}{esperaTexto}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
+      {#if contaData && habito.data}
+        <p class="semana-diz data">{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia` : ""}.</p>
+      {/if}
     </div>
 
     <div class="depois">
       {#if novosRapido}
         <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
-          Você começou {numero.format(novosRapido.novos)} novos em 7 dias e reviu {numero.format(novosRapido.antigos)} antigos. As revisões desses novos chegam nos próximos dias; se o tempo for curto, diminua os novos por dia.</aside>
+          Você começou {numero.format(novosRapido.novos)} novos em 7 dias. Se o tempo for curto, diminua os novos por dia.</aside>
       {:else if saude?.aviso}
         <aside class="conselho"><strong>O “Difícil” parece fazer o papel do “De novo”</strong>
-          Depois de um “Difícil”, a revisão seguinte passou em {pct(saude.passou_depois_dificil)} das vezes; depois de um “Bom”, em {pct(saude.passou_depois_bom)}. Quando você não lembrou, “De novo” agenda melhor.</aside>
+          Depois de um “Difícil”, a revisão seguinte passou em {pct(saude.passou_depois_dificil)}; depois de um “Bom”, em {pct(saude.passou_depois_bom)}. Se não lembrou, use “De novo”.</aside>
       {/if}
       <h2>Depois dos cartões</h2>
       <ul class="linhas">
@@ -437,13 +451,6 @@
         {/if}
         {#if onouvir}<li><button onclick={onouvir}><span>Ouvir as revisões em voz alta</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
         {#if onler}<li><button onclick={onler}><span>Ler um texto em inglês</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
-      </ul>
-      <h2>Baralhos</h2>
-      <ul class="linhas">
-        {#each paraHoje as { b } (b.id)}
-          <li><button onclick={() => estudarBaralho(b)} disabled={comecando} aria-label="Estudar {b.nome}: {quantos(b)}"><span>{b.nome.replaceAll("::", ", ")}</span><small>{quantos(b)}</small></button></li>
-        {/each}
-        <li><button onclick={onbaralhos}><span>{paraHoje.length ? "Todos os baralhos" : "Nenhum baralho tem cartões para hoje"}</span><Icone nome="seta" tamanho={18} /></button></li>
       </ul>
       {#if proximos.length}
         <div class="so-largo">
@@ -501,6 +508,7 @@
   /* dia sem estudo é um traço, sem cobrança */
   .semana .parada .peca { height: 4px; border: 0; border-radius: 2px; background: var(--campo); }
   .semana-diz { margin: 0 0 32px; font-size: 14.5px; color: var(--grafite); }
+  .semana-diz:has(+ .data) { margin-bottom: 6px; }
   .semana-diz b { color: var(--tinta); font-weight: 650; }
   /* o dia que conta sem estudo (folga ou volta): a peça meio cheia, a metade de baixo */
   .semana .guardada { background: linear-gradient(to top, var(--peca) 50%, transparent 50%); border-color: var(--peca); }
@@ -510,8 +518,10 @@
   .semana-linha { display: flex; align-items: flex-start; margin: 0 0 14px; }
   .semana-linha .semana { flex: 1; margin: 0; }
   .seguidos { display: grid; grid-template-rows: 30px auto; justify-items: center; align-items: center; gap: 9px; margin: 0 0 0 8px; padding-left: 12px; border-left: 1px solid var(--linha); }
-  .seguidos b { font-size: 22px; line-height: 1; font-weight: 730; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--tinta); }
+  .seguidos b { display: flex; align-items: center; gap: 3px; font-size: 22px; line-height: 1; font-weight: 730; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--tinta); }
   .seguidos > span { font-size: 13px; color: var(--grafite); white-space: nowrap; }
+  /* o foguinho acompanha o número: apagado até estudar hoje, aceso depois */
+  .seguidos :global(.chama) { width: 0.9em; height: 0.9em; }
   /* celular estreito (320 px): peças, nomes e número menores, para os oito caberem com folga */
   @media (max-width: 22.4375em) {
     .semana li { font-size: 12px; gap: 8px; }

@@ -76,17 +76,17 @@ export function recomendar(resumo: Map<TipoPratica, { recente: [number, number] 
     return { c, feitos, taxa: feitos ? certos / feitos : 1 };
   });
   const fracos = medidas.filter((m) => m.feitos >= 3 && m.taxa < 0.7).sort((a, b) => a.taxa - b.taxa);
-  if (fracos.length) return { c: fracos[0].c, motivo: `Acerto de ${Math.round(fracos[0].taxa * 100)} % nas últimas duas semanas: é onde a prática rende mais.` };
+  if (fracos.length) return { c: fracos[0].c, motivo: `${Math.round(fracos[0].taxa * 100)}% de acerto em 2 semanas` };
   // e, entre os nunca feitos, os que cabem nos minutos do objetivo
   const minutos = lerObjetivo()?.minutos ?? 0;
   const cabem = <T extends { c: Cartao }>(l: T[]) => (minutos && l.some((m) => m.c.min <= minutos) ? l.filter((m) => m.c.min <= minutos) : l);
   const nunca = preferir(cabem(medidas.filter((m) => !m.feitos)));
   if (nunca.length) {
     const dia = Math.floor(Date.now() / 86_400_000);
-    return { c: nunca[dia % nunca.length].c, motivo: "Você não fez este nas últimas duas semanas: variar a habilidade ajuda a fixar." };
+    return { c: nunca[dia % nunca.length].c, motivo: "Sem fazer há 2 semanas" };
   }
   const menos = [...preferir(medidas)].sort((a, b) => a.feitos - b.feitos)[0];
-  return { c: menos.c, motivo: `O que você menos praticou nas duas semanas (${menos.feitos} ${menos.feitos === 1 ? "item" : "itens"}).` };
+  return { c: menos.c, motivo: "O menos praticado em 2 semanas" };
 }
 
 /** A recomendação lida do armazém (para o Hoje). */

@@ -1,17 +1,20 @@
 <!--
   Ritfer: o formulário do objetivo (foco, minutos por dia e nível). Usado na janela da
-  primeira abertura e em Ajustes.
+  primeira abertura, com o botão de começar, e em Ajustes, onde vale na hora como o resto dos
+  Ajustes, sem Salvar (rodada 13, 22/12/2026).
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
   import { FOCOS, MINUTOS, NIVEIS_OBJETIVO, gravarObjetivo, lerObjetivo, type Foco, type NivelObjetivo, type Objetivo } from "./objetivo";
 
-  let { onsalvo, ondispensar, rotulo = "Salvar" }: {
+  let { onsalvo, ondispensar, rotulo = "Salvar", naHora = false }: {
     onsalvo?: (o: Objetivo) => void;
     /** na primeira abertura: o "Agora não", ao lado do botão principal */
     ondispensar?: () => void;
     rotulo?: string;
+    /** em Ajustes: grava a cada mudança e não mostra botão */
+    naHora?: boolean;
   } = $props();
   const atual = lerObjetivo();
   let foco = $state<Foco>(atual?.foco ?? "tudo");
@@ -25,6 +28,17 @@
     setTimeout(() => (salvo = false), 3000);
     onsalvo?.(o);
   }
+  // na hora: a primeira passada só lê (abrir a página não regrava); depois, cada mudança grava,
+  // com uma pausa curta para o nome digitado
+  let lido = false;
+  let espera: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => {
+    const o = { foco, minutos, nivel, nome: nome.trim().slice(0, 40) };
+    if (!naHora) return;
+    if (!lido) { lido = true; return; }
+    clearTimeout(espera);
+    espera = setTimeout(() => onsalvo?.(gravarObjetivo(o)), 400);
+  });
 </script>
 
 <div class="objetivo">
@@ -47,12 +61,14 @@
     <label>Seu nível hoje
       <select bind:value={nivel}>{#each NIVEIS_OBJETIVO as n (n.id)}<option value={n.id}>{n.rotulo}</option>{/each}</select></label>
   </div>
-  <p class="nota">Isso muda a prática recomendada (o seu foco vem primeiro) e o nível em que a biblioteca de textos abre. Não muda os cartões.</p>
-  <div class="acoes">
-    <button class="botao principal" onclick={salvar}>{rotulo}</button>
-    {#if ondispensar}<button class="botao" onclick={ondispensar}>Agora não</button>{/if}
-    {#if salvo}<span class="ok" role="status">Salvo ✓</span>{/if}
-  </div>
+  <p class="nota">Muda a prática e os textos, não os cartões.</p>
+  {#if !naHora}
+    <div class="acoes">
+      <button class="botao principal" onclick={salvar}>{rotulo}</button>
+      {#if ondispensar}<button class="botao" onclick={ondispensar}>Agora não</button>{/if}
+      {#if salvo}<span class="ok" role="status">Salvo ✓</span>{/if}
+    </div>
+  {/if}
 </div>
 
 <style>

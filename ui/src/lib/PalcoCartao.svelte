@@ -13,13 +13,13 @@
   import type { Cartao } from "./nucleo";
   import { tema } from "./tema.svelte";
 
-  let { cartao, revelado, cheio = false, historia = true, ontocar }: {
+  // A linha "Já voltou N vezes" saiu do pé do cartão (22/12/2026, pedido do dono: tirava o foco
+  // da frase). O cartão fica só com a pergunta e a resposta.
+  let { cartao, revelado, cheio = false, ontocar }: {
     cartao: Cartao;
     revelado: boolean;
-    /** ocupa a altura que o lugar der (o estudo); sem isso, cresce com o conteúdo */
+    /** ocupa a altura que o lugar der (o estudo): a frase da frente se ajusta ao tamanho do cartão */
     cheio?: boolean;
-    /** mostra quantas vezes o cartão já voltou */
-    historia?: boolean;
     /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
     ontocar?: () => void;
   } = $props();
@@ -48,20 +48,11 @@
   $effect(() => { if (!montarVerso) versoPronto = false; });
   const virado = $derived(revelado && versoPronto);
   const altura = $derived(virado ? alturaVerso : alturaFrente);
-
-  const voltas = $derived(historia ? cartao.voltas ?? [] : []);
-  const texto = $derived.by(() => {
-    if (!historia || !cartao.voltas) return "";
-    const n = voltas.length, ultimo = voltas.at(-1) ?? 0;
-    if (!n) return cartao.fila === "novo" ? "Primeira vez que você vê este." : "";
-    return `Já voltou ${n} ${n === 1 ? "vez" : "vezes"}. O último intervalo foi de ${ultimo} ${ultimo === 1 ? "dia" : "dias"}.`;
-  });
 </script>
 
-<div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura + (texto ? 44 : 0)}px">
+<div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura}px">
   <div class="face frente">
-    <FaceCartao {cartao} lado="frente" {ritfer} cores={cores.frente} ativo={!virado} bind:altura={alturaFrente} {ontocar} onpronto={adiantarVerso} />
-    {#if texto}<p class="historia">{texto}</p>{/if}
+    <FaceCartao {cartao} lado="frente" {ritfer} cores={cores.frente} ativo={!virado} encaixar={cheio} bind:altura={alturaFrente} {ontocar} onpronto={adiantarVerso} />
   </div>
   <div class="verso">
     <div class="folha-verso">
@@ -94,9 +85,7 @@
   .palco.proprio { --cor-frente: var(--superficie); --cor-verso: var(--superficie); }
   .palco.proprio::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linha); pointer-events: none; }
 
-  .frente { position: absolute; inset: 0 26px 0 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-  .historia { margin: 0; padding: 8px 20px 22px 24px; font-size: 14px; line-height: 1.4; font-weight: 560; color: color-mix(in srgb, var(--frente-texto) 82%, var(--frente)); }
-  .proprio .historia { color: var(--grafite); }
+  .frente { position: absolute; inset: 0 26px 0 0; display: grid; grid-template-rows: minmax(0, 1fr); }
   /* a frente só some depois de coberta */
   .virado .frente { visibility: hidden; transition: visibility 0s var(--vira); }
 
@@ -109,7 +98,6 @@
   .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); will-change: opacity; }
   .virado .dobra { opacity: 0; transition: opacity 200ms linear 40ms; }
 
-  @media (min-width: 35.0625em) { .historia { padding-left: 50px; padding-bottom: 28px; } }
   @media (prefers-reduced-motion: reduce) { .palco { --vira: 0ms; } .palco, .virado .dobra { transition: none; } }
   :global(.sem-movimento) .palco { --vira: 0ms; transition: none; }
 </style>
