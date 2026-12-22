@@ -15,10 +15,10 @@ crons = ["*/15 * * * *"]
 
 [[kv_namespaces]]
 binding = "LEMBRETES"
-id = "trocar-pelo-id-do-kv"
+id = "626ebfe2722142d79a1cb0a207f01c66"
 
 [vars]
 # as origens do app: o oficial, o endereço de teste, o servidor de desenvolvimento e o app Windows
 ORIGENS = "https://ritfer.retransmissor.workers.dev,https://ritfer-virada.retransmissor.workers.dev,http://127.0.0.1:5173,http://localhost:5173,http://tauri.localhost,tauri://localhost"
 CONTATO = "https://ritfer.retransmissor.workers.dev"
-VAPID_PUBLICA = "trocar-pela-chave-publica"
+VAPID_PUBLICA = "BI2KKs4HGZx8-K2uK4_wFqM5BUdGrZ-eCxScEeJWdQ8nMFLSxYP3zRrwCInOabAlgwfsIH_0i3JqP151v9_FyT0"
