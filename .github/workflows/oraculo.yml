@@ -37,7 +37,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Compilar o oráculo e o núcleo de teste (ritfer-core + rslib)
-        run: cargo build -p ritfer-oraculo -p ritfer-core --example repl
+        # em dois comandos: com --example, o cargo compila só o exemplo e o
+        # programa ritfer-oraculo nunca era criado
+        run: |
+          cargo build -p ritfer-oraculo
+          cargo build -p ritfer-core --example repl
 
       - uses: actions/setup-python@v5
         with:
