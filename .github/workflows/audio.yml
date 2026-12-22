@@ -59,7 +59,7 @@ jobs:
         run: |
           pip install --quiet -r conteudo/ferramentas/falar-requisitos.txt
           bash conteudo/ferramentas/modelos-voz.sh "$RITFER_MODELOS" "${{ needs.plano.outputs.lista }}"
-          sudo apt-get install -y -qq ffmpeg > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Falar e conferir
         run: python conteudo/ferramentas/falar.py "${{ needs.plano.outputs.lista }}" falas "${{ matrix.parte }}/${{ needs.plano.outputs.total }}"
       - uses: actions/upload-artifact@v4
