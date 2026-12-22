@@ -7,7 +7,7 @@ baixar() { [ -s "$2" ] || curl -fsSL --retry 4 -o "$2" "$1"; }
 K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 if grep -qv '"voz": *"piper:' "$L"; then baixar $K/kokoro-v1.0.onnx "$P/kokoro-v1.0.onnx"; baixar $K/voices-v1.0.bin "$P/voices-v1.0.bin"; fi
 # piper:de_DE-thorsten-high -> de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
-grep -o '"piper:[^"#]*' "$L" | sort -u | sed 's/"piper://' | while read -r v; do
+{ grep -o '"piper:[^"#]*' "$L" || true; } | sort -u | sed 's/"piper://' | while read -r v; do
   loc=${v%%-*}; resto=${v#*-}; nome=${resto%-*}; q=${resto##*-}
   B=https://huggingface.co/rhasspy/piper-voices/resolve/main/${loc%%_*}/$loc/$nome/$q
   baixar "$B/$v.onnx" "$P/$v.onnx"; baixar "$B/$v.onnx.json" "$P/$v.onnx.json"; curl -fsSL "$B/MODEL_CARD" | head -30 || true
