@@ -149,7 +149,7 @@ def main():
             destino = os.path.join(saida, x["k"] + ".mp3")
             if os.path.exists(destino):
                 continue
-            lingua = x.get("l") or ("de" if x["voz"].startswith("piper:de") else LINGUA_DE.get(x["voz"][0], "en"))
+            lingua = x.get("l") or (x["voz"][6:8] if x["voz"].startswith("piper:") else LINGUA_DE.get(x["voz"][0], "en"))
             base, melhor = float(x.get("v", 1.0)), None
             for tentativa, fator in enumerate([1.0, 0.93, 1.06]):
                 t = time.time()

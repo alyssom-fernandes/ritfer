@@ -1,0 +1,246 @@
+// Ritfer: monta o pacote de uma língua (ui/public/pacotes/<l>) a partir de conteudo/<l>.
+// Formato em docs/pacote-de-lingua.md. Copyright (C) 2026 Alyssom Fernandes
+// Licença do script: GNU AGPL-3.0-or-later. O conteúdo leva a licença de cada fonte.
+//
+// Uso: node conteudo/ferramentas/montar-lingua.mjs LINGUA falas  [--levas PASTA]...
+//        escreve conteudo/<l>/audio/lista.jsonl com as falas que ainda não têm áudio
+//      node conteudo/ferramentas/montar-lingua.mjs LINGUA montar [--levas PASTA]... [--parcial] [--saida PASTA]
+//        monta o pacote; sem --parcial, para se houver erro no conteúdo ou fala sem áudio
+// --levas: pasta com lotes novos (indice.json e audio-NNN.bin de lotes.mjs). O que já está no pacote
+// montado antes também serve de fonte: depois de montar, a pasta da leva pode sair.
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { gzipSync, gunzipSync } from "node:zlib";
+import { spawnSync } from "node:child_process";
+import { ler, conferir, contar, completar, palavrasDe, RAIZ, REGUA } from "./conferir.mjs";
+
+const TETO = 2 * 1024 * 1024;
+const sha = (b) => createHash("sha256").update(b).digest("hex");
+/** a chave de uma fala: muda quando muda a voz, o texto, a velocidade ou a leitura */
+export const chave = (f) => sha([f.voz, f.t, f.v ?? 1, f.le ?? ""].join("|")).slice(0, 10);
+const VELOCIDADE = { A1: 0.9, A2: 0.95, B1: 1, B2: 1 };
+const escolhe = (l, semente) => l[parseInt(sha(semente).slice(0, 8), 16) % l.length];
+
+/** Espaços da tipografia francesa que o escritor digita como espaço comum. */
+const tipografia = (lingua, s) => (lingua === "fr" && typeof s === "string" ? s.replace(/ ([?!;])/g, "\u202f$1").replace(/ :/g, "\u00a0:").replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»") : s);
+
+/** Põe a chave do áudio em cada item e devolve a lista de falas, na ordem do uso.
+ *  `caixa` junta em lotes o que se baixa junto: mudar um texto só refaz o lote da caixa dele. */
+export function falar(d) {
+  const { lingua, ficha } = d, vozes = ficha.vozes, todas = Object.keys(vozes);
+  const doGenero = (g) => { const l = todas.filter((v) => vozes[v].genero === g); return l.length ? l : todas; };
+  const falas = new Map();
+  const poe = (caixa, grupo, voz, t, v, le) => {
+    // o reconhecedor e a voz leem o texto com espaço comum
+    const f = { voz, t: t.replace(/[\u00a0\u202f]/g, " "), ...(v && v !== 1 ? { v } : {}), ...(le ? { le } : {}) };
+    const k = chave(f);
+    const ja = falas.get(k);
+    if (ja && ja.t !== f.t) throw new Error(`chave repetida: "${ja.t}" e "${f.t}"`);
+    if (!ja) falas.set(k, { k, ...f, g: grupo, caixa });
+    return k;
+  };
+  const papeis = (x) => {
+    const usadas = new Set(), out = {};
+    for (const [n, g] of Object.entries(x.vozes ?? {})) {
+      const c = doGenero(g), livres = c.filter((v) => !usadas.has(v));
+      usadas.add((out[n] = escolhe(livres.length ? livres : c, x.id + n)));
+    }
+    const livres = todas.filter((v) => !usadas.has(v));
+    out[""] = escolhe(livres.length ? livres : todas, x.id);
+    return out;
+  };
+  for (const x of d.textos) {
+    const p = papeis(x), v = VELOCIDADE[x.nivel];
+    for (const par of x.paragrafos) par.f = par.f.map(([t, pt], j) => [t, pt, poe(`textos ${x.nivel} ${x.capacidade}`, "t:" + x.id, p[par.q ?? ""], t, v, par.le?.[j])]);
+  }
+  for (const x of d.dialogos) { const p = papeis(x), v = VELOCIDADE[x.nivel]; for (const f of x.falas) f.a = poe(`dialogos ${x.nivel}`, "d:" + x.id, p[f.q], f.t, v, f.le); }
+  for (const x of d.situacoes) {
+    const deles = escolhe(doGenero(x.voz), x.id), minha = escolhe(todas.filter((v) => v !== deles).length ? todas.filter((v) => v !== deles) : todas, x.id + "eu"), v = VELOCIDADE[x.nivel];
+    for (const no of Object.values(x.nos)) {
+      no.a = poe("situacoes", "s:" + x.id, deles, no.t, v, no.le);
+      for (const o of no.opcoes ?? []) if (!o.quase) o.a = poe("situacoes", "s:" + x.id, minha, o.t, v, o.le);
+      if (no.livre) no.livre.a = poe("situacoes", "s:" + x.id, minha, no.livre.modelo, v, no.livre.le);
+    }
+  }
+  for (const x of d.contrastes) x.itens.forEach((i, j) => { i.a = poe(`contrastes ${x.nivel}`, "c:" + x.id, escolhe(todas, x.id + j), completar(i.f, i.o[i.c]), VELOCIDADE[x.nivel], i.le); });
+  for (const k of ["transformar", "corrigir", "natural"]) for (const x of d.sistema[k]) x.a = poe("sistema", null, escolhe(todas, x.id), k === "natural" ? x[x.c] : x.r[0], VELOCIDADE[x.nivel], x.le);
+  for (const x of d.perguntas) { const q = escolhe(todas, x.id), r = todas.filter((v) => v !== q); x.a = poe("perguntas", "p:" + x.id, q, x.t, VELOCIDADE[x.nivel], x.le); x.am = poe("perguntas", "p:" + x.id, escolhe(r.length ? r : todas, x.id + "m"), x.modelo, VELOCIDADE[x.nivel], x.le_modelo); }
+  for (const x of d.ditado) x.a = poe(`ditado ${x.nivel}`, null, escolhe(todas, x.id), x.t, VELOCIDADE[x.nivel], x.le);
+  for (const p of d.proprios) {
+    if (p.motor === "pares") p.vozes = (p.vozes ?? todas).filter((v) => vozes[v]);
+    for (const x of p.itens) {
+      const v = escolhe(todas, p.ex + x.id), rap = VELOCIDADE[x.nivel];
+      if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = p.vozes.map((z) => poe("sons " + p.ex, "o:" + x.id, z, w, 0.9)); continue; }
+      const f = p.motor === "montar" ? x.r[0] : p.motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
+      x.a = poe("proprios " + p.ex, null, v, f, rap, x.le);
+      if (x.par?.f) x.par.a = poe("proprios " + p.ex, null, v, x.par.f, rap);
+      if (p.motor === "tocar" && x.f && x.palavra && x.palavra !== x.f) x.ap = poe("proprios " + p.ex, null, v, x.palavra, 0.9);
+    }
+  }
+  return [...falas.values()];
+}
+
+/** De onde sai o MP3 de cada chave: das levas novas e do pacote que já existe. */
+export function fontesDeAudio(levas, pacote) {
+  const mapa = new Map(), abertos = new Map();
+  const ler = (arq) => abertos.get(arq) ?? abertos.set(arq, readFileSync(arq)).get(arq);
+  for (const p of levas) {
+    const i = JSON.parse(readFileSync(join(p, "indice.json"), "utf8"));
+    for (const [k, [n, ini, tam, ms]] of Object.entries(i)) mapa.set(k, { arq: join(p, `audio-${String(n).padStart(3, "0")}.bin`), ini, tam, ms });
+  }
+  const man = join(pacote, "manifesto.json");
+  if (existsSync(man)) {
+    const nome = JSON.parse(readFileSync(man, "utf8")).arquivos?.falas;
+    if (nome && existsSync(join(pacote, nome))) {
+      const i = JSON.parse(gunzipSync(readFileSync(join(pacote, nome))));
+      for (const [k, [n, ini, tam, ms]] of Object.entries(i.f)) if (!mapa.has(k)) mapa.set(k, { arq: join(pacote, i.lotes[n]), ini, tam, ms });
+    }
+  }
+  return { tem: (k) => mapa.has(k), ms: (k) => mapa.get(k).ms, mp3: (k) => { const x = mapa.get(k); return ler(x.arq).subarray(x.ini, x.ini + x.tam); } };
+}
+
+const CLASSE = { s: "noun", np: "name", v: "verb", interj: "intj", part: "particle", loc: "phrase", contr: "contraction", art: "article" };
+/** O dicionário no formato do app, com as correções escritas à mão na frente. */
+export function dicionarioDoApp(bruto, correcoes) {
+  const out = {};
+  for (const [w, v] of Object.entries(bruto)) {
+    const sentidos = v.s.map((s) => ({ classe: CLASSE[s.c] ?? s.c, ...(s.g ? { genero: s.g } : {}), pt: s.pt, ...(s.pt.length ? {} : { defs: s.en.slice(0, 2) }) })).filter((s) => s.pt.length || s.defs?.length);
+    if (sentidos.length) out[w] = { ...(v.t && v.t !== w ? { t: v.t } : {}), ...(v.l ? { leitura: v.l } : {}), ipa: v.ipa ?? null, sentidos };
+  }
+  for (const [w, c] of Object.entries(correcoes)) {
+    const porClasse = Array.isArray(c) || typeof c === "string" ? { "": [].concat(c) } : c;
+    const v = (out[w] ??= { ipa: null, sentidos: [] });
+    for (const [classe, pt] of Object.entries(porClasse).reverse()) {
+      const l = [].concat(pt), i = classe ? v.sentidos.findIndex((s) => s.classe === classe) : v.sentidos.findIndex((s) => s.pt.length);
+      const s = i >= 0 ? v.sentidos.splice(i, 1)[0] : { classe: classe || "phrase", pt: [] };
+      // a correção substitui: a tradução errada não fica como segunda opção
+      v.sentidos.unshift({ ...s, pt: l, defs: undefined, certo: 1 });
+    }
+  }
+  return out;
+}
+
+/** Cortes e leituras do japonês, calculados com o mesmo analisador da voz (leituras.py). */
+function leituras(textos) {
+  const py = join(RAIZ, ".ferramentas", "kokoro", "Scripts", "python.exe");
+  const r = spawnSync(existsSync(py) ? py : "python3", ["-I", join(RAIZ, "conteudo", "ferramentas", "leituras.py")], { input: JSON.stringify(textos), encoding: "utf8", maxBuffer: 1 << 28, env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
+  if (r.status !== 0) throw new Error("leituras.py: " + (r.stderr || r.error?.message));
+  return JSON.parse(r.stdout);
+}
+
+export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
+  const d = ler(lingua);
+  const pacote = saida ?? join(RAIZ, "ui", "public", "pacotes", lingua);
+  const { erros } = conferir(d);
+  if (erros.length && !parcial) throw new Error(`${erros.length} erros no conteúdo; rode conferir.mjs ${lingua}`);
+  if (!d.ficha) throw new Error(`falta conteudo/${lingua}/lingua.json`);
+  // tipografia antes das chaves: o texto da tela é o do pacote
+  const passa = (v) => (Array.isArray(v) ? v.map(passa) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k.startsWith("_") || k === "pt" ? x : passa(x)])) : tipografia(lingua, v));
+  if (lingua === "fr") for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
+  const falas = falar(d);
+  const fonte = fontesDeAudio(levas, pacote);
+  const semAudio = falas.filter((f) => !fonte.tem(f.k));
+  if (semAudio.length && !parcial) throw new Error(`${semAudio.length} falas sem áudio (ex.: "${semAudio[0].t}"); rode "falas", gere e monte com --levas`);
+
+  mkdirSync(pacote, { recursive: true });
+  const antes = new Set(readdirSync(pacote));
+  const feitos = [], arquivos = {}, partes = { base: [], frases: [], audio: [] };
+  const grava = (parte, nome, bruto, comprime = true) => {
+    const b = comprime ? gzipSync(bruto, { level: 9 }) : bruto;
+    const h = sha(b).slice(0, 12), arq = `${nome}-${h}.bin`;
+    writeFileSync(join(pacote, arq), b); feitos.push(arq);
+    partes[parte].push([arq, b.length, bruto.length, h]);
+    if (comprime) arquivos[nome] = arq;
+    return arq;
+  };
+  const json = (v) => Buffer.from(JSON.stringify(v));
+  const limpo = (x) => Object.fromEntries(Object.entries(x).filter(([k, v]) => !k.startsWith("_") && !["nomes_", "le", "lugar"].includes(k) && v !== undefined));
+
+  // ------------------------------------------------------------ lotes de áudio, por caixa
+  const caixas = new Map();
+  for (const f of falas) if (fonte.tem(f.k)) (caixas.get(f.caixa) ?? caixas.set(f.caixa, []).get(f.caixa)).push(f);
+  const indice = { lotes: [], f: {} };
+  let ms = 0;
+  for (const [, l] of caixas) {
+    let lote = [], tam = 0;
+    const fecha = () => {
+      if (!lote.length) return;
+      const n = indice.lotes.push(grava("audio", "audio", Buffer.concat(lote.map((x) => x.b)), false)) - 1;
+      for (const x of lote) indice.f[x.k][0] = n;
+      lote = []; tam = 0;
+    };
+    // um texto ou diálogo não se parte entre dois lotes
+    const grupos = [];
+    for (const f of l) (f.g && grupos.at(-1)?.g === f.g ? grupos.at(-1) : grupos[grupos.push({ g: f.g, l: [] }) - 1]).l.push(f);
+    for (const g of grupos) {
+      const bs = g.l.map((f) => ({ k: f.k, b: fonte.mp3(f.k) })), soma = bs.reduce((s, x) => s + x.b.length, 0);
+      if (tam && tam + soma > TETO) fecha();
+      for (const x of bs) { const dur = fonte.ms(x.k); indice.f[x.k] = [0, tam, x.b.length, dur]; ms += dur; lote.push(x); tam += x.b.length; }
+    }
+    fecha();
+  }
+
+  // ------------------------------------------------------------ conteúdo
+  const total = contar(d);
+  const textos = d.textos.map((x) => {
+    const t = limpo(x); delete t.nomes; delete t.vozes;
+    return { ...t, n: palavrasDe(lingua, x.paragrafos.flatMap((p) => p.f.map((f) => f[0])).join(lingua === "ja" ? "" : " ")).length };
+  });
+  grava("base", "textos", json(textos));
+  grava("base", "pratica", json({
+    contrastes: d.contrastes.map(limpo), dialogos: d.dialogos.map(limpo), situacoes: d.situacoes.map(limpo),
+    sistema: Object.fromEntries(Object.entries(d.sistema).map(([k, l]) => [k, l.map(limpo)])),
+    perguntas: d.perguntas.map(limpo), ditado: d.ditado.map(limpo), capacidades: d.capacidades.map(limpo), proprios: d.proprios.map(limpo),
+  }));
+  const dados = join(d.base, "dados");
+  let palavrasDic = 0, nFrases = 0;
+  if (existsSync(join(dados, "dicionario.json"))) {
+    const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes);
+    palavrasDic = Object.values(dic).filter((v) => v.sentidos.some((s) => s.pt.length)).length;
+    grava("base", "dicionario", json(dic));
+    grava("base", "formas", readFileSync(join(dados, "formas.json")));
+    grava("base", "frequencia", json(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).slice(0, 25000)));
+    const tsv = readFileSync(join(dados, "frases.tsv"));
+    nFrases = tsv.toString("utf8").split("\n").length - 1;
+    grava("frases", "frases", tsv);
+  } else if (!parcial) throw new Error(`faltam os dados: rode lingua.mjs ${lingua} frases dicionario`);
+  if (lingua === "ja") {
+    const ts = new Set();
+    const cata = (v, k) => { if (typeof v === "string") { if (!["pt", "titulo_pt", "e", "regra", "papel", "pede", "dica", "como", "consigo", "id"].includes(k) && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(v)) ts.add(v); } else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) if (!q.startsWith("_")) cata(x, Array.isArray(v) ? k : q); };
+    for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) cata(d[k], k);
+    grava("base", "leituras", json(leituras([...ts])));
+  }
+  if (falas.length) grava("base", "falas", json(indice));
+
+  const manifesto = {
+    formato: 1, lingua, nome: d.ficha.nome, propria: d.ficha.propria, regiao: d.ficha.regiao, escrita: d.ficha.escrita ?? "latina", vozSistema: d.ficha.vozSistema,
+    versao: sha(feitos.join("\n")).slice(0, 12), niveis: ["A1", "A2", "B1", "B2"],
+    contagens: { ...total, palavras: palavrasDic, frases: nFrases, minutosDeAudio: Math.round(ms / 60000) },
+    exercicios: d.proprios.map((p) => ({ ex: p.ex, titulo: p.titulo, motor: p.motor, frente: p.frente, como: p.como })),
+    vozes: d.ficha.vozes, arquivos, partes, fontes: d.ficha.fontes,
+  };
+  writeFileSync(join(pacote, "manifesto.json"), JSON.stringify(manifesto));
+  writeFileSync(join(pacote, "LEIA-ME.md"), `# Pacote de ${d.ficha.nome.toLowerCase()} (Ritfer)\n\nGerado por \`conteudo/ferramentas/montar-lingua.mjs\`. Não editar à mão.\n\n| Fonte | O que vem dela | Licença |\n|---|---|---|\n${(d.ficha.fontes ?? []).map((f) => `| [${f.nome}](${f.url})${f.versao ? `, ${f.versao}` : ""} | ${f.usa} | ${f.licenca} |`).join("\n")}\n`);
+  for (const f of antes) if (/-[0-9a-f]{12}\.bin$/.test(f) && !feitos.includes(f)) rmSync(join(pacote, f));
+  return { manifesto, falas: falas.length, semAudio: semAudio.length, erros: erros.length, pacote };
+}
+
+const [lingua, que, ...resto] = process.argv.slice(2);
+if (process.argv[1]?.replace(/\\/g, "/").endsWith("montar-lingua.mjs")) {
+  const op = (n) => resto.flatMap((x, i) => (x === n ? [resto[i + 1]] : []));
+  const levas = op("--levas").map((p) => resolve(p));
+  const mb = (n) => (n / 1048576).toFixed(2).replace(".", ",") + " MB";
+  if (que === "falas") {
+    const d = ler(lingua), falas = falar(d), fonte = fontesDeAudio(levas, join(RAIZ, "ui", "public", "pacotes", lingua));
+    const novas = falas.filter((f) => !fonte.tem(f.k));
+    mkdirSync(join(d.base, "audio"), { recursive: true });
+    writeFileSync(join(d.base, "audio", "lista.jsonl"), novas.map(({ caixa, ...f }) => JSON.stringify(f)).join("\n") + "\n");
+    const porVoz = {}; for (const f of novas) porVoz[f.voz] = (porVoz[f.voz] ?? 0) + 1;
+    console.log(`${falas.length} falas; ${novas.length} sem áudio na lista conteudo/${lingua}/audio/lista.jsonl`, JSON.stringify(porVoz));
+  } else if (que === "montar") {
+    const r = montar(lingua, { levas, parcial: resto.includes("--parcial"), saida: op("--saida")[0] && resolve(op("--saida")[0]) });
+    for (const [p, l] of Object.entries(r.manifesto.partes)) console.log(`${p}: ${l.length} arquivos, ${mb(l.reduce((s, x) => s + x[1], 0))} a baixar${p === "audio" ? "" : " (" + l.map((x) => `${x[0].replace(/-[0-9a-f]{12}\.bin$/, "")} ${mb(x[1])}`).join(", ") + ")"}`);
+    console.log("versão", r.manifesto.versao, JSON.stringify(r.manifesto.contagens), `${r.falas} falas, ${r.semAudio} sem áudio, ${r.erros} erros;`, `régua cheia: ${Object.entries(REGUA).every(([k, n]) => r.manifesto.contagens[k] >= n) ? "sim" : "não"}`);
+  } else { console.error("uso: node conteudo/ferramentas/montar-lingua.mjs es|fr|de|ja falas|montar [--levas PASTA] [--parcial] [--saida PASTA]"); process.exitCode = 2; }
+}

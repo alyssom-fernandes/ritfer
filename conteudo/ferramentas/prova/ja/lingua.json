@@ -1,0 +1,33 @@
+{
+ "lingua": "ja",
+ "nome": "Japonês",
+ "propria": "日本語",
+ "regiao": "fala de Tóquio",
+ "escrita": "japonesa",
+ "vozSistema": [
+  "ja-JP",
+  "ja"
+ ],
+ "vozes": {
+  "jf_alpha": {
+   "nome": "Alpha",
+   "genero": "f",
+   "motor": "Kokoro-82M",
+   "licenca": "Apache-2.0"
+  },
+  "jm_kumo": {
+   "nome": "Kumo",
+   "genero": "m",
+   "motor": "Kokoro-82M",
+   "licenca": "Apache-2.0"
+  }
+ },
+ "fontes": [
+  {
+   "nome": "Ritfer",
+   "url": "https://github.com/alyssom-fernandes/ritfer",
+   "licenca": "CC0 1.0",
+   "usa": "conteúdo de prova"
+  }
+ ]
+}

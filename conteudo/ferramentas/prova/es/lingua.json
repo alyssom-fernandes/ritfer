@@ -1,0 +1,20 @@
+{
+  "lingua": "es",
+  "nome": "Espanhol",
+  "propria": "Español",
+  "regiao": "América Latina",
+  "escrita": "latina",
+  "vozSistema": ["es-MX", "es-US", "es-419", "es-CO", "es-AR", "es-CL", "es-ES", "es"],
+  "vozes": {
+    "ef_dora": { "nome": "Dora", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "em_alex": { "nome": "Alex", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "em_santa": { "nome": "Santa", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" }
+  },
+  "fontes": [
+    { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
+    { "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases com tradução e ditado, com o autor de cada uma", "versao": "exportação de 19/12/2026" },
+    { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário, pronúncia, gênero e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
+    { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
+    { "nome": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licenca": "Apache-2.0", "usa": "vozes" }
+  ]
+}

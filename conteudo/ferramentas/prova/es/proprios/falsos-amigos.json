@@ -1,0 +1,2 @@
+{ "ex": "falsos-amigos", "titulo": "Parece, mas não é", "motor": "escolha", "frente": "estudar", "como": "Escolha o sentido da palavra nesta frase.",
+  "itens": [{ "id": "fa-largo", "nivel": "A2", "palavra": "larga", "f": "La calle es muy larga.", "pt": "A rua é muito comprida.", "o": ["comprida", "larga", "distante"], "c": 0, "e": "Larga é comprida. Rua larga é ancha.", "par": { "pt": "larga", "t": "ancha", "f": "La calle es muy ancha." } }] }

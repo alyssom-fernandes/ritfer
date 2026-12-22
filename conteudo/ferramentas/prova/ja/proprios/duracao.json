@@ -1,0 +1,37 @@
+{
+ "ex": "duracao",
+ "titulo": "Curto ou longo",
+ "motor": "pares",
+ "frente": "entender",
+ "como": "Ouça e escolha a palavra.",
+ "itens": [
+  {
+   "id": "vogal-longa",
+   "titulo": "Vogal curta × longa",
+   "dica": "A vogal longa dura o dobro. Conte dois tempos.",
+   "pares": [
+    [
+     "おばさん",
+     "おばあさん"
+    ],
+    [
+     "おじさん",
+     "おじいさん"
+    ],
+    [
+     "いえ",
+     "いいえ"
+    ],
+    [
+     "ゆき",
+     "ゆうき"
+    ],
+    [
+     "ここ",
+     "そこ",
+     "controle"
+    ]
+   ]
+  }
+ ]
+}

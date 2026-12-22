@@ -1,0 +1,11 @@
+[{ "id": "muy-mucho", "nivel": "A1", "titulo": "muy × mucho", "regra": "Muy antes de adjetivo e advérbio; mucho com verbo e substantivo.", "contraste": ["Este es muy mejor.", "Este es mucho mejor."],
+  "itens": [
+    { "f": "Este es ___ mejor.", "pt": "Este é muito melhor.", "o": ["mucho", "muy", "muchos"], "c": 0, "e": "Antes de mejor, usa-se mucho." },
+    { "f": "La sopa está ___ caliente.", "pt": "A sopa está muito quente.", "o": ["muy", "mucho", "mucha"], "c": 0, "e": "Caliente é adjetivo: muy." },
+    { "f": "Trabajo ___.", "pt": "Trabalho muito.", "o": ["mucho", "muy"], "c": 0, "e": "Depois do verbo: mucho." },
+    { "f": "Hay ___ gente.", "pt": "Tem muita gente.", "o": ["mucha", "muy", "mucho"], "c": 0, "e": "Gente é feminino: mucha." },
+    { "f": "Habla ___ rápido.", "pt": "Fala muito rápido.", "o": ["muy", "mucho"], "c": 0, "e": "Rápido aqui é advérbio: muy." },
+    { "f": "Tengo ___ sueño.", "pt": "Estou com muito sono.", "o": ["mucho", "muy", "mucha"], "c": 0, "e": "Sueño é substantivo masculino: mucho." },
+    { "f": "Es ___ mayor que yo.", "pt": "É muito mais velho do que eu.", "o": ["mucho", "muy"], "c": 0, "e": "Antes de mayor, usa-se mucho." },
+    { "f": "Llegas ___ tarde.", "pt": "Você chega muito tarde.", "o": ["muy", "mucho"], "c": 0, "e": "Tarde é advérbio: muy." }
+  ] }]

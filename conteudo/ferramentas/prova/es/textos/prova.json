@@ -1,0 +1,21 @@
+[
+  {
+    "id": "comida-a1-01", "nivel": "A1", "tema": "comida", "capacidade": "pedir-comida", "genero": "dialogo",
+    "titulo": "Dos cafés", "titulo_pt": "Dois cafés", "lugar": "Bogotá", "nomes": ["Camila"],
+    "vozes": { "Camila": "f", "mesero": "m" },
+    "paragrafos": [
+      { "f": [["Camila entra en un café.", "Camila entra num café."], ["Son las cuatro y tiene hambre.", "São quatro horas e ela está com fome."]] },
+      { "q": "mesero", "f": [["¡Buenas tardes!", "Boa tarde!"], ["¿Qué va a tomar?", "O que vai querer?"]] },
+      { "q": "Camila", "f": [["Un café con leche, por favor.", "Um café com leite, por favor."], ["¿Hay pan de queso?", "Tem pão de queijo?"]] },
+      { "q": "mesero", "f": [["Sí, está muy rico.", "Tem, está uma delícia."]] },
+      { "q": "Camila", "f": [["Entonces quiero dos.", "Então quero dois."]] },
+      { "f": [["El mesero trae dos cafés y un pan de queso.", "O garçom traz dois cafés e um pão de queijo."], ["Camila se ríe y toma los dos.", "Camila ri e toma os dois."]] }
+    ],
+    "palavras": [{ "t": "hambre", "pt": "fome" }, { "t": "mesero", "pt": "garçom" }, { "t": "rico", "pt": "gostoso" }, { "t": "trae", "pt": "traz" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde a Camila está?", "o": ["Num café", "Em casa", "No trabalho"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que ela pede para comer?", "o": ["Pão de queijo", "Um bolo", "Uma sopa"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "Por que ela ri no fim?", "o": ["O garçom trocou os números", "O café está frio", "Ela esqueceu a carteira"], "c": 0, "onde": 8 }
+    ]
+  }
+]

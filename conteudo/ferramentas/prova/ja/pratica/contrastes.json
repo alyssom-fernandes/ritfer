@@ -1,0 +1,98 @@
+[
+ {
+  "id": "ni-de",
+  "nivel": "A1",
+  "titulo": "に × で",
+  "regra": "に diz onde alguém ou algo está; で, onde a ação acontece.",
+  "contraste": [
+   "カフェにコーヒーを飲みます。",
+   "カフェでコーヒーを飲みます。"
+  ],
+  "itens": [
+   {
+    "f": "駅___友だちがいます。",
+    "pt": "Meu amigo está na estação.",
+    "o": [
+     "に",
+     "で",
+     "を"
+    ],
+    "c": 0,
+    "e": "います diz onde alguém está: に."
+   },
+   {
+    "f": "カフェ___コーヒーを飲みます。",
+    "pt": "Tomo café no café.",
+    "o": [
+     "で",
+     "に",
+     "が"
+    ],
+    "c": 0,
+    "e": "Tomar é ação: o lugar dela leva で."
+   },
+   {
+    "f": "図書館___本を読みます。",
+    "pt": "Leio na biblioteca.",
+    "o": [
+     "で",
+     "に",
+     "の"
+    ],
+    "c": 0,
+    "e": "Ler é ação: o lugar dela leva で."
+   },
+   {
+    "f": "東京___住んでいます。",
+    "pt": "Moro em Tóquio.",
+    "o": [
+     "に",
+     "で"
+    ],
+    "c": 0,
+    "e": "Morar pede に: é onde se fica."
+   },
+   {
+    "f": "机の上___本があります。",
+    "pt": "Tem um livro em cima da mesa.",
+    "o": [
+     "に",
+     "で",
+     "を"
+    ],
+    "c": 0,
+    "e": "あります diz onde a coisa está: に."
+   },
+   {
+    "f": "公園___走ります。",
+    "pt": "Corro no parque.",
+    "o": [
+     "で",
+     "に"
+    ],
+    "c": 0,
+    "e": "Correr é ação: o lugar dela leva で."
+   },
+   {
+    "f": "うち___昼ごはんを食べます。",
+    "pt": "Almoço em casa.",
+    "o": [
+     "で",
+     "に"
+    ],
+    "c": 0,
+    "e": "Comer é ação: o lugar dela leva で."
+   },
+   {
+    "f": "部屋___猫がいます。",
+    "pt": "Tem um gato no quarto.",
+    "o": [
+     "に",
+     "で"
+    ],
+    "c": 0,
+    "e": "います diz onde o gato está: に."
+   }
+  ]
+ }
+]

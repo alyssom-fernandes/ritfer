@@ -1,0 +1,164 @@
+[
+ {
+  "id": "cafe-a1-01",
+  "nivel": "A1",
+  "tema": "comida",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "雨の日のカフェ",
+  "titulo_pt": "Um café num dia de chuva",
+  "lugar": "Tóquio",
+  "nomes": [
+   "ゆき"
+  ],
+  "vozes": {
+   "ゆき": "f",
+   "店員": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "今日は雨です。",
+      "Hoje está chovendo."
+     ],
+     [
+      "ゆきさんは駅の前のカフェに入ります。",
+      "Yuki entra no café em frente à estação."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "いらっしゃいませ。",
+      "Seja bem-vinda."
+     ],
+     [
+      "何名様ですか。",
+      "São quantas pessoas?"
+     ]
+    ]
+   },
+   {
+    "q": "ゆき",
+    "f": [
+     [
+      "一人です。",
+      "Só eu."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "こちらへどうぞ。",
+      "Por aqui, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "ゆき",
+    "f": [
+     [
+      "コーヒーを一つください。",
+      "Um café, por favor."
+     ],
+     [
+      "それから、ケーキを二つお願いします。",
+      "E dois bolos, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "二つですか。",
+      "Dois?"
+     ]
+    ]
+   },
+   {
+    "q": "ゆき",
+    "f": [
+     [
+      "はい、友だちが来ます。",
+      "Sim, uma amiga vem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "五時です。",
+      "São cinco horas."
+     ],
+     [
+      "でも、友だちは来ません。",
+      "Mas a amiga não vem."
+     ],
+     [
+      "ゆきさんはケーキを二つ食べます。",
+      "Yuki come os dois bolos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "雨",
+    "pt": "chuva"
+   },
+   {
+    "t": "駅",
+    "pt": "estação"
+   },
+   {
+    "t": "友だち",
+    "pt": "amigo, amiga"
+   },
+   {
+    "t": "二つ",
+    "pt": "dois (coisas)"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a Yuki está?",
+    "o": [
+     "Num café",
+     "Em casa",
+     "No trem"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela pede?",
+    "o": [
+     "Um café e dois bolos",
+     "Dois cafés",
+     "Só um bolo"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece com o segundo bolo?",
+    "o": [
+     "Yuki come",
+     "A amiga come",
+     "Volta para a cozinha"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ }
+]

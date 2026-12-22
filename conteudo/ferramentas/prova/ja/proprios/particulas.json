@@ -1,0 +1,22 @@
+{
+ "ex": "particulas",
+ "titulo": "A partícula certa",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "Escolha a partícula que completa a frase.",
+ "itens": [
+  {
+   "id": "pa-01",
+   "nivel": "A1",
+   "f": "水___飲みます。",
+   "o": [
+    "を",
+    "が",
+    "に"
+   ],
+   "c": 0,
+   "pt": "Bebo água.",
+   "e": "Água é o que se bebe: を."
+  }
+ ]
+}

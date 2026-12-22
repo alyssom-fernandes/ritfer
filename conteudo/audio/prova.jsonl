@@ -1,0 +1,64 @@
+{"k":"fed006c0ab","voz":"jm_kumo","t":"今日は雨です。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"d7ba658061","voz":"jm_kumo","t":"ゆきさんは駅の前のカフェに入ります。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"30dabe2708","voz":"jm_kumo","t":"いらっしゃいませ。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"7d26fa33df","voz":"jm_kumo","t":"何名様ですか。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"dc137ade70","voz":"jf_alpha","t":"一人です。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"2748d7e046","voz":"jm_kumo","t":"こちらへどうぞ。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"3069de67c2","voz":"jf_alpha","t":"コーヒーを一つください。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"ccbaa5d77c","voz":"jf_alpha","t":"それから、ケーキを二つお願いします。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"0052ca8771","voz":"jm_kumo","t":"二つですか。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"7b736edbcd","voz":"jf_alpha","t":"はい、友だちが来ます。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"8f4867e336","voz":"jm_kumo","t":"五時です。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"12b58178c2","voz":"jm_kumo","t":"でも、友だちは来ません。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"13b216fe84","voz":"jm_kumo","t":"ゆきさんはケーキを二つ食べます。","v":0.9,"g":"t:cafe-a1-01"}
+{"k":"75f73557a3","voz":"jm_kumo","t":"駅に友だちがいます。","v":0.9,"g":"c:ni-de"}
+{"k":"b9d8c39d86","voz":"jm_kumo","t":"カフェでコーヒーを飲みます。","v":0.9,"g":"c:ni-de"}
+{"k":"d0912bb885","voz":"jm_kumo","t":"図書館で本を読みます。","v":0.9,"g":"c:ni-de"}
+{"k":"bfd8ebebee","voz":"jm_kumo","t":"東京に住んでいます。","v":0.9,"g":"c:ni-de"}
+{"k":"d00ef6d2f5","voz":"jm_kumo","t":"机の上に本があります。","v":0.9,"g":"c:ni-de"}
+{"k":"4000b7fd9c","voz":"jm_kumo","t":"公園で走ります。","v":0.9,"g":"c:ni-de"}
+{"k":"9b5802574a","voz":"jf_alpha","t":"うちで昼ごはんを食べます。","v":0.9,"g":"c:ni-de"}
+{"k":"33897e0659","voz":"jm_kumo","t":"部屋に猫がいます。","v":0.9,"g":"c:ni-de"}
+{"k":"34b343ff14","voz":"jm_kumo","t":"明日、友だちと映画を見ます。","v":0.9,"g":null}
+{"k":"48f8969dda","voz":"jf_alpha","t":"おばさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"f86af60e1f","voz":"jm_kumo","t":"おばさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"a77f09e8ea","voz":"jf_alpha","t":"おばあさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"dace1ca8e7","voz":"jm_kumo","t":"おばあさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"30448651b8","voz":"jf_alpha","t":"おじさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"cfca5fcd7c","voz":"jm_kumo","t":"おじさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"25d7b60a72","voz":"jf_alpha","t":"おじいさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"2f6e696554","voz":"jm_kumo","t":"おじいさん","v":0.9,"g":"o:vogal-longa"}
+{"k":"1cb32f21a0","voz":"jf_alpha","t":"いえ","v":0.9,"g":"o:vogal-longa"}
+{"k":"b23ca868e3","voz":"jm_kumo","t":"いえ","v":0.9,"g":"o:vogal-longa"}
+{"k":"86408c2b9e","voz":"jf_alpha","t":"いいえ","v":0.9,"g":"o:vogal-longa"}
+{"k":"35140558b8","voz":"jm_kumo","t":"いいえ","v":0.9,"g":"o:vogal-longa"}
+{"k":"2559ac4182","voz":"jf_alpha","t":"ゆき","v":0.9,"g":"o:vogal-longa"}
+{"k":"637b5204ae","voz":"jm_kumo","t":"ゆき","v":0.9,"g":"o:vogal-longa"}
+{"k":"e60a9fdf0f","voz":"jf_alpha","t":"ゆうき","v":0.9,"g":"o:vogal-longa"}
+{"k":"f5e45d9a75","voz":"jm_kumo","t":"ゆうき","v":0.9,"g":"o:vogal-longa"}
+{"k":"b8b3ead514","voz":"jf_alpha","t":"ここ","v":0.9,"g":"o:vogal-longa"}
+{"k":"3e7d6825a3","voz":"jm_kumo","t":"ここ","v":0.9,"g":"o:vogal-longa"}
+{"k":"0f8854242a","voz":"jf_alpha","t":"そこ","v":0.9,"g":"o:vogal-longa"}
+{"k":"e8b5e8c909","voz":"jm_kumo","t":"そこ","v":0.9,"g":"o:vogal-longa"}
+{"k":"5b1d29bf29","voz":"jm_kumo","t":"水を飲みます。","v":0.9,"g":null}
+{"k":"9ff2877731","voz":"em_alex","t":"Camila entra en un café.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"96ba4de411","voz":"em_alex","t":"Son las cuatro y tiene hambre.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"bca9692617","voz":"em_santa","t":"¡Buenas tardes!","v":0.9,"g":"t:comida-a1-01"}
+{"k":"bacc4f3664","voz":"em_santa","t":"¿Qué va a tomar?","v":0.9,"g":"t:comida-a1-01"}
+{"k":"375cc25fa6","voz":"ef_dora","t":"Un café con leche, por favor.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"b5c7448362","voz":"ef_dora","t":"¿Hay pan de queso?","v":0.9,"g":"t:comida-a1-01"}
+{"k":"fa829e067f","voz":"em_santa","t":"Sí, está muy rico.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"b99daaed9e","voz":"ef_dora","t":"Entonces quiero dos.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"dab76a0273","voz":"em_alex","t":"El mesero trae dos cafés y un pan de queso.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"7fb48c53f7","voz":"em_alex","t":"Camila se ríe y toma los dos.","v":0.9,"g":"t:comida-a1-01"}
+{"k":"bd5716a52e","voz":"ef_dora","t":"Este es mucho mejor.","v":0.9,"g":"c:muy-mucho"}
+{"k":"0a4e784467","voz":"ef_dora","t":"La sopa está muy caliente.","v":0.9,"g":"c:muy-mucho"}
+{"k":"181b869086","voz":"em_santa","t":"Trabajo mucho.","v":0.9,"g":"c:muy-mucho"}
+{"k":"cec34df9d2","voz":"em_alex","t":"Hay mucha gente.","v":0.9,"g":"c:muy-mucho"}
+{"k":"2ba494a72d","voz":"ef_dora","t":"Habla muy rápido.","v":0.9,"g":"c:muy-mucho"}
+{"k":"6ebcc381ed","voz":"em_alex","t":"Tengo mucho sueño.","v":0.9,"g":"c:muy-mucho"}
+{"k":"d8eace76f8","voz":"em_alex","t":"Es mucho mayor que yo.","v":0.9,"g":"c:muy-mucho"}
+{"k":"6abf3be637","voz":"em_santa","t":"Llegas muy tarde.","v":0.9,"g":"c:muy-mucho"}
+{"k":"5fe52fb53b","voz":"ef_dora","t":"Tengo mucha hambre.","v":0.9,"g":null}
+{"k":"a94449454c","voz":"ef_dora","t":"La calle es muy larga.","v":0.95,"g":null}
+{"k":"acbffe9152","voz":"ef_dora","t":"La calle es muy ancha.","v":0.95,"g":null}
