@@ -1,0 +1,23 @@
+{
+  "lingua": "fr",
+  "nome": "Francês",
+  "propria": "Français",
+  "regiao": "França",
+  "escrita": "latina",
+  "vozSistema": ["fr-FR", "fr-CA", "fr-BE", "fr-CH", "fr"],
+  "vozes": {
+    "ff_siwis": { "nome": "Siwis", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "piper:fr_FR-upmc-medium#0": { "nome": "Jessica", "genero": "f", "motor": "Piper, base UPMC", "licenca": "CC BY-SA 4.0" },
+    "piper:fr_FR-tom-medium": { "nome": "Tom", "genero": "m", "motor": "Piper, base Tom", "licenca": "AGPL-3.0" },
+    "piper:fr_FR-upmc-medium#1": { "nome": "Pierre", "genero": "m", "motor": "Piper, base UPMC", "licenca": "CC BY-SA 4.0" }
+  },
+  "fontes": [
+    { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
+    { "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases com tradução e ditado, com o autor de cada uma", "versao": "exportação de 19/12/2026" },
+    { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário, pronúncia, gênero e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
+    { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
+    { "nome": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licenca": "Apache-2.0", "usa": "vozes" },
+    { "nome": "Piper, vozes Jessica e Pierre", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/upmc/medium", "licenca": "CC BY-SA 4.0", "usa": "vozes" },
+    { "nome": "Piper, voz Tom", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/tom/medium", "licenca": "AGPL-3.0", "usa": "voz" }
+  ]
+}

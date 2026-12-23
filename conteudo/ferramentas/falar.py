@@ -51,6 +51,14 @@ def fonemas_ja(texto):
     return f[0] if isinstance(f, tuple) else f
 
 
+def fonemas_espeak(texto, lingua):
+    """Os fonemas sem a marca de troca de língua: "(en)pʊl(fr)" viraria som, porque o Kokoro conhece essas letras."""
+    from phonemizer import phonemize
+    k = kokoro()
+    f = phonemize(texto.strip(), lingua, preserve_punctuation=True, with_stress=True, language_switch="remove-flags")
+    return "".join(p for p in f if p in k.tokenizer.vocab).strip()
+
+
 def estilo(voz):
     """O nome de uma voz do Kokoro, ou a média pesada dos timbres de uma mistura."""
     if "+" not in voz:
@@ -75,7 +83,7 @@ def sintetizar(voz, texto, velocidade):
         return np.concatenate(partes), _piper[nome].config.sample_rate
     if voz.startswith("j"):
         return kokoro().create(fonemas_ja(texto), voice=estilo(voz), speed=velocidade, is_phonemes=True)
-    return kokoro().create(texto, voice=estilo(voz), speed=velocidade, lang=KOKORO_LINGUA[voz[0]])
+    return kokoro().create(fonemas_espeak(texto, KOKORO_LINGUA[voz[0]]), voice=estilo(voz), speed=velocidade, is_phonemes=True)
 
 
 def aparar(a, taxa, folga=0.12):

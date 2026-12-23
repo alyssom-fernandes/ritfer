@@ -15,6 +15,7 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import { spawnSync } from "node:child_process";
 import { ler, conferir, contar, completar, palavrasDe, RAIZ, REGUA } from "./conferir.mjs";
 import { ANTES, depoisDe } from "../../ui/src/lib/lingua/contexto.ts";
+import { leituraDaVoz } from "./leitura-voz.mjs";
 
 const TETO = 2 * 1024 * 1024;
 const sha = (b) => createHash("sha256").update(b).digest("hex");
@@ -37,8 +38,10 @@ export function falar(d) {
   const doGenero = (g) => { const l = todas.filter((v) => vozes[v].genero === g); return l.length ? l : todas; };
   const falas = new Map();
   const poe = (caixa, grupo, voz, t, v, le) => {
-    // o reconhecedor e a voz leem o texto com espaço comum
-    const f = { voz, t: t.replace(/[\u00a0\u202f]/g, " "), ...(v && v !== 1 ? { v } : {}), ...(le ? { le } : {}) };
+    // o reconhecedor e a voz leem o texto com espaço comum; data, hora e palavra de fora a voz lê por extenso
+    const comum = t.replace(/[\u00a0\u202f]/g, " ");
+    le ??= leituraDaVoz(lingua, comum);
+    const f = { voz, t: comum, ...(v && v !== 1 ? { v } : {}), ...(le ? { le } : {}) };
     const k = chave(f);
     const ja = falas.get(k);
     if (ja && ja.t !== f.t) throw new Error(`chave repetida: "${ja.t}" e "${f.t}"`);

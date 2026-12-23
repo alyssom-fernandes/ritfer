@@ -1,0 +1,23 @@
+{
+  "lingua": "de",
+  "nome": "Alemão",
+  "propria": "Deutsch",
+  "regiao": "Alemanha",
+  "escrita": "latina",
+  "vozSistema": ["de-DE", "de-AT", "de-CH", "de"],
+  "vozes": {
+    "piper:de_DE-thorsten-high": { "nome": "Thorsten", "genero": "m", "motor": "Piper, base Thorsten-Voice", "licenca": "CC0 1.0" },
+    "piper:de_DE-karlsson-low": { "nome": "Karlsson", "genero": "m", "motor": "Piper, base M-AILABS", "licenca": "M-AILABS" },
+    "piper:de_DE-kerstin-low": { "nome": "Kerstin", "genero": "f", "motor": "Piper, base Kerstin", "licenca": "CC0 1.0" },
+    "piper:de_DE-ramona-low": { "nome": "Ramona", "genero": "f", "motor": "Piper, base M-AILABS", "licenca": "M-AILABS" }
+  },
+  "fontes": [
+    { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
+    { "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases com tradução e ditado, com o autor de cada uma", "versao": "exportação de 19/12/2026" },
+    { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário, pronúncia, gênero e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
+    { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
+    { "nome": "Piper, voz Thorsten", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/high", "licenca": "CC0 1.0", "usa": "voz" },
+    { "nome": "Piper, voz Kerstin", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/low", "licenca": "CC0 1.0", "usa": "voz" },
+    { "nome": "Piper, vozes Karlsson e Ramona", "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE", "licenca": "M-AILABS", "usa": "vozes" }
+  ]
+}

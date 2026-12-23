@@ -363,7 +363,9 @@
    "pt": "Estamos em abril.",
    "e": "Ouve-se o n de en antes de avril.",
    "vaos": true,
-   "livres": []
+   "livres": [
+    1
+   ]
   },
   {
    "id": "l7-20",
@@ -525,7 +527,8 @@
    "pt": "Um estudante inglês e a irmã dele.",
    "e": "Un se liga ao nome. Nome no singular não se liga ao adjetivo seguinte.",
    "vaos": true,
-   "livres": []
+   "livres": [],
+   "le": "Un étudiant anglais, et sa sœur."
   },
   {
    "id": "l7-28",
@@ -625,6 +628,7 @@
    "e": "O adjetivo antes do nome se liga a ele: o s soa z.",
    "vaos": true,
    "livres": [
+    2,
     3
    ]
   }

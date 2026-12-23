@@ -15,7 +15,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "laute"
    },
    {
     "tipo": "fala",
@@ -43,7 +43,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "satzbau"
    },
    {
     "tipo": "fala",
@@ -103,7 +103,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "artikel"
    },
    {
     "tipo": "fala",
@@ -131,7 +131,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "satzbau"
+    "ex": "komposita"
    },
    {
     "tipo": "contraste",
@@ -195,7 +195,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "kasus"
    },
    {
     "tipo": "contraste",
@@ -227,7 +227,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "satzbau"
    },
    {
     "tipo": "fala",
@@ -255,7 +255,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "komposita"
+    "ex": "artikel"
    },
    {
     "tipo": "contraste",
@@ -287,7 +287,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "kasus"
    },
    {
     "tipo": "situacao",
@@ -323,7 +323,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "satzbau"
+    "ex": "komposita"
    },
    {
     "tipo": "situacao",
@@ -359,7 +359,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "trennbar"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -391,7 +391,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "kasus"
    },
    {
     "tipo": "contraste",
@@ -423,7 +423,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "trennbar"
    },
    {
     "tipo": "contraste",
@@ -459,7 +459,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "komposita"
+    "ex": "kasus"
    },
    {
     "tipo": "situacao",
@@ -495,7 +495,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "artikel"
    },
    {
     "tipo": "situacao",
@@ -531,7 +531,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "satzbau"
+    "ex": "laute"
    },
    {
     "tipo": "contraste",
@@ -595,7 +595,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "komposita"
    },
    {
     "tipo": "fala",
@@ -659,7 +659,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "komposita"
+    "ex": "artikel"
    },
    {
     "tipo": "situacao",
@@ -695,7 +695,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "satzbau"
    },
    {
     "tipo": "fala",
@@ -723,7 +723,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "satzbau"
+    "ex": "kasus"
    },
    {
     "tipo": "situacao",
@@ -759,7 +759,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "trennbar"
+    "ex": "artikel"
    },
    {
     "tipo": "contraste",
@@ -791,7 +791,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "satzbau"
    },
    {
     "tipo": "situacao",
@@ -827,7 +827,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -859,7 +859,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "komposita"
+    "ex": "laute"
    },
    {
     "tipo": "situacao",
@@ -895,7 +895,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "artikel"
    },
    {
     "tipo": "situacao",
@@ -959,7 +959,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "trennbar"
+    "ex": "satzbau"
    },
    {
     "tipo": "situacao",
@@ -995,7 +995,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -1027,7 +1027,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "satzbau"
    },
    {
     "tipo": "fala",
@@ -1083,7 +1083,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -1115,7 +1115,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "satzbau"
+    "ex": "artikel"
    },
    {
     "tipo": "fala",
@@ -1143,7 +1143,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "trennbar"
+    "ex": "satzbau"
    },
    {
     "tipo": "situacao",
@@ -1179,7 +1179,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -1211,7 +1211,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "satzbau"
    },
    {
     "tipo": "situacao",
@@ -1247,7 +1247,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "komposita"
+    "ex": "laute"
    },
    {
     "tipo": "contraste",
@@ -1275,7 +1275,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "laute"
+    "ex": "komposita"
    },
    {
     "tipo": "fala",
@@ -1299,7 +1299,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "satzbau"
+    "ex": "artikel"
    },
    {
     "tipo": "situacao",
@@ -1335,7 +1335,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "trennbar"
+    "ex": "kasus"
    },
    {
     "tipo": "contraste",
@@ -1363,7 +1363,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "artikel"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -1391,7 +1391,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "kasus"
+    "ex": "satzbau"
    },
    {
     "tipo": "contraste",
@@ -1419,7 +1419,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "komposita"
+    "ex": "artikel"
    },
    {
     "tipo": "contraste",
