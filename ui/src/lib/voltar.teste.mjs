@@ -6,13 +6,13 @@ import { pathToFileURL } from "node:url";
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 /** o histórico do navegador: uma lista de entradas e onde se está; cada go() chega `demora` ms depois */
-const pilha = { estados: [null], onde: 0, demora: 5, saiu: false, ouvintes: [] };
+const pilha = { estados: [null], onde: 0, demora: 5, saiu: false, ouvintes: [], pedidos: 0, surdo: false };
 globalThis.window = globalThis;
 globalThis.history = {
   get state() { return pilha.estados[pilha.onde]; },
   replaceState(s) { pilha.estados[pilha.onde] = s; },
   pushState(s) { pilha.estados.length = pilha.onde + 1; pilha.estados.push(s); pilha.onde++; },
-  go(n) { setTimeout(() => { if (pilha.onde + n < 0) { pilha.saiu = true; return; } pilha.onde += n; pilha.ouvintes.forEach((f) => f()); }, pilha.demora); },
+  go(n) { pilha.pedidos++; if (pilha.surdo) return; setTimeout(() => { if (pilha.onde + n < 0) { pilha.saiu = true; return; } pilha.onde += n; pilha.ouvintes.forEach((f) => f()); }, pilha.demora); },
   scrollRestoration: "auto",
 };
 globalThis.addEventListener = (tipo, f) => { if (tipo === "popstate") pilha.ouvintes.push(f); };
@@ -51,6 +51,27 @@ history.go(-1);
 await espera(30);
 quer("o voltar do aparelho fecha a de cima", fechou.join(), "e");
 quer("e deixa a de baixo", pilha.onde, 1);
+
+// uma página pesada: o voltar leva 1,8 s para chegar. Pedido duas vezes, sairia do app
+pilha.demora = 1800; pilha.pedidos = 0;
+const f = abrir("f");
+await espera(30);
+quer("duas camadas de novo", pilha.onde, 2);
+f();
+await espera(4200);
+quer("um pedido só, por mais que demore", pilha.pedidos, 1);
+quer("a de baixo continua aberta", `${pilha.onde} ${fechou.join()}`, "1 e");
+
+// o navegador ignora o pedido: não se insiste para sempre, e a camada seguinte volta a acertar
+pilha.surdo = true; pilha.pedidos = 0;
+const g = abrir("g");
+await espera(30);
+g();
+await espera(6600);
+quer("quem ignora não recebe pedido atrás de pedido", pilha.pedidos, 1);
+pilha.surdo = false; pilha.demora = 5;
+const h = abrir("h"); await espera(30); h(); await espera(60);
+quer("e a próxima acerta a conta", pilha.onde, 1);
 
 console.log(`${certas} de ${certas + erradas} certas`);
 process.exit(erradas ? 1 : 0);

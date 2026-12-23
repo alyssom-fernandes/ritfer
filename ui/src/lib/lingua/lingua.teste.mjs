@@ -122,6 +122,9 @@ const { linguaDosCampos } = await import("./adivinhar.ts");
 for (const [nome, cartoes] of Object.entries({
   "Física com fórmulas": [["Velocidade média", "v = s / t"], ["Segunda lei", "F = m a"], ["Energia", "E = m c² ; t em s, d em m"]],
   "Química": [["N", "Nitrogênio"], ["S", "Enxofre"], ["C", "Carbono"]], "Direito": [["Artigo 0 cmt9t390", "Lei."], ["Artigo 1 cmt9t390", "Lei."]],
+  // letra grudada em número não é palavra ("am" é alemão), nem a mesma palavra em todos os cartões é prova bastante
+  "código com letras no meio": [0, 1, 2, 3].map((n) => [`Artigo ${n} cmy0am5691536`, "Lei."]), "horas": [["Abre o fórum", "8 am"], ["Audiência", "9 am"], ["Almoço", "11 am"], ["Volta", "1 pm"]],
+  "nome repetido": ["Mogno", "Cedro", "Ipê", "Pinho"].map((x) => [x, `Madeira, catálogo The ${x}`]),
   "Anatomia": [["Fêmur", "Coxa."]], "unidades": [["5 l em ml", "5000 ml"], ["3 m em cm", "300 cm"]],
 })) igual("palpite: " + nome, linguaDosCampos(cartoes), null);
 const nosDois = (l) => l.flatMap(([a, b]) => [[a, b], [b, a]]);
@@ -129,6 +132,8 @@ igual("palpite: inglês nos dois sentidos", linguaDosCampos(nosDois([["A chaleir
 igual("palpite: espanhol nos dois sentidos", linguaDosCampos(nosDois([["Ele não sabe onde estão as chaves.", "Él no sabe dónde están las llaves."], ["Eu também quero ir com vocês.", "Yo también quiero ir con ustedes."], ["Hoje faz muito frio.", "Hoy hace mucho frío."], ["A menina está lendo um livro.", "La niña está leyendo un libro."], ["O que você vai fazer amanhã?", "¿Qué vas a hacer mañana?"]])), "es");
 igual("palpite: Direito nos dois sentidos", linguaDosCampos(nosDois([["Qual é o prazo de validade de um concurso público?", "Até dois anos, prorrogável uma vez pelo mesmo período."], ["Quem pode propor ação direta de inconstitucionalidade?", "Os legitimados do artigo 103 da Constituição."], ["O que é a legalidade para a administração?", "Só fazer o que a lei autoriza."], ["Princípio da impessoalidade", "O ato não serve para promover ninguém."]])), null);
 igual("palpite: francês de verdade", linguaDosCampos([["Il n'est pas dans la maison.", "Ele não está em casa."], ["C'est à moi.", "É meu."]]), "fr");
+igual("palpite: vocabulário alemão, só artigo e nome", linguaDosCampos([["der Hund", "o cachorro"], ["die Katze", "a gata"], ["das Haus", "a casa"]]), "de");
+igual("palpite: japonês com número grudado", linguaDosCampos([["3時に起きます", "Acordo às três."], ["5時です", "São cinco horas."]]), "ja");
 igual("palpite: inglês de verdade", linguaDosCampos([["The cat is on the table", "O gato está na mesa"]]), "en");
 
 // ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto

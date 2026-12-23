@@ -30,7 +30,7 @@ html { -webkit-tap-highlight-color: transparent; }
 :is(button, summary, nav, [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="option"], [role="menuitem"]):not(.palavra) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .v-perigo { color: var(--erro); }
 .v-grande.v-perigo { background: var(--erro); color: var(--papel); }
-.v-elo { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 680; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.v-elo { min-width: 44px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 680; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .v-elo:disabled { color: var(--nevoa); text-decoration-color: transparent; cursor: default; }
 .v-grande kbd, .v-contorno kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
 @media (pointer: coarse), (max-width: 45em) { .v-grande kbd, .v-contorno kbd { display: none; } }

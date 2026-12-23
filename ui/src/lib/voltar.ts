@@ -25,6 +25,19 @@ const altura = (): number | null => {
   return typeof n === "number" ? n : null;
 };
 
+const CONFERE = 700, VEZES = 8;
+/** O popstate do nosso voltar ainda não veio. Página pesada demora, e pedir de novo valia por dois: fechava a tela de
+ *  baixo ou saía do app. Então se olha onde a página está: no mesmo lugar, espera-se mais; quem se recusa a voltar
+ *  por uns 6 s fica como está, até a próxima camada abrir ou fechar. */
+function conferir(vez: number) {
+  if (!indo) return;
+  const n = altura();
+  if (n === real) { if (vez < VEZES) espera = setTimeout(conferir, CONFERE, vez + 1); else indo = false; return; }
+  indo = false;
+  real = n ?? real;
+  marcar();
+}
+
 /** Deixa o histórico com uma entrada por camada. Espera a tela assentar: fechar uma folha e abrir
  *  outra em seguida não mexe em nada. */
 function acertar() {
@@ -33,10 +46,8 @@ function acertar() {
   if (real > camadas.length) {
     indo = true;
     history.go(camadas.length - real);
-    // o navegador pode não mandar o popstate (a entrada já saiu): não ficar esperando para sempre. Uma espera só: a
-    // de um voltar que já chegou, sobrando para o seguinte, pedia o mesmo voltar duas vezes e fechava a tela de baixo
     clearTimeout(espera);
-    espera = setTimeout(() => { if (indo) { indo = false; real = altura() ?? real; marcar(); } }, 700);
+    espera = setTimeout(conferir, CONFERE, 1);
     return;
   }
   while (real < camadas.length) { real++; history.pushState({ ritfer: real }, ""); }

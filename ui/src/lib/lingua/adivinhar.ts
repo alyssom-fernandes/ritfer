@@ -23,21 +23,28 @@ const LETRAS: [Id, RegExp, number][] = [
   ["es", /[ñ¿¡]/g, 2], ["pt", /[ãõ]|ções|ção|lh[aeo]|nh[aeo]/g, 1.2], ["de", /[ßäö]|sch|(?<=\p{L})ung(?!\p{L})/gu, 1.2], ["fr", /[œèùëïû]|eaux?(?!\p{L})|(?<!\p{L})(?:qu|[ldjmnsc])['’]/gu, 1.2],
 ];
 
-/** Pontos de cada língua num texto; o japonês se reconhece pelo kana. */
+/** Cada sinal de língua num texto: a palavra ou a letra que o deu, e quanto vale. O japonês se reconhece pelo kana. */
+function sinais(texto: string, poe: (l: Id, sinal: string, v: number) => void): void {
+  const s = texto.normalize("NFC").toLowerCase();
+  for (const [k] of s.matchAll(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu)) poe("ja", k, 1);
+  // letra grudada em número é código ou fórmula, e não palavra: o "am" de "cmy0am5" não é alemão
+  const t = s.replace(/’/g, "'").replace(/[\p{L}\p{N}]*\p{N}[\p{L}\p{N}]*/gu, " ");
+  for (const [w] of t.matchAll(/\p{L}+(?:'\p{L}+)?/gu)) for (const [l, v] of Object.entries(PESO.get(w) ?? {})) poe(l as Id, w, v!);
+  for (const [l, re, v] of LETRAS) for (const [m] of t.matchAll(re)) poe(l, `…${m}`, v);
+}
+
+/** Pontos de cada língua num texto. */
 export function pontos(texto: string): Partial<Record<Id, number>> {
-  const s = texto.normalize("NFC").toLowerCase(), out: Partial<Record<Id, number>> = {};
-  const poe = (l: Id, v: number) => { out[l] = (out[l] ?? 0) + v; };
-  const kana = (s.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) ?? []).length;
-  if (kana) poe("ja", kana);
-  for (const w of s.replace(/’/g, "'").match(/\p{L}+(?:'\p{L}+)?/gu) ?? []) for (const [l, v] of Object.entries(PESO.get(w) ?? {})) poe(l as Id, v!);
-  for (const [l, re, v] of LETRAS) { const n = (s.match(re) ?? []).length; if (n) poe(l, n * v); }
+  const out: Partial<Record<Id, number>> = {};
+  sinais(texto, (l, _, v) => { out[l] = (out[l] ?? 0) + v; });
   return out;
 }
 
 /** A língua de um conjunto de textos (o mesmo campo de vários cartões); nula na dúvida. */
 export function adivinhar(textos: string[], minimo = 1.5, folga = 1.6): Id | null {
-  const soma: Partial<Record<Id, number>> = {};
-  for (const t of textos) for (const [l, v] of Object.entries(pontos(t))) soma[l as Id] = (soma[l as Id] ?? 0) + v!;
+  // o mesmo sinal repetido em todos os cartões continua sendo uma prova só: ele vale no máximo 1,2, menos que o mínimo
+  const por = new Map<string, number>(), soma: Partial<Record<Id, number>> = {};
+  for (const t of textos) sinais(t, (l, s, v) => { const k = `${l} ${s}`, ja = por.get(k) ?? 0, mais = Math.min(v, 1.2 - ja); if (mais > 0) { por.set(k, ja + mais); soma[l] = (soma[l] ?? 0) + mais; } });
   const [a, b] = Object.entries(soma).sort((x, y) => y[1] - x[1]);
   // pede um mínimo de sinal e uma folga sobre a segunda colocada
   return a && a[1] >= minimo && a[1] >= (b?.[1] ?? 0) * folga ? (a[0] as Id) : null;

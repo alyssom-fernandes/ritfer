@@ -265,6 +265,13 @@
   .total { font-weight: 500; color: var(--grafite); }
   .assuntos .fio { position: absolute; inset: auto 0 0; height: 4px; margin: 0; border-radius: 2px; }
   @media (hover: hover) { .assuntos li:hover { background: var(--superficie-2); } }
+  /* 320 px: os números se apertam para "fundamentais" caber inteira no nome */
+  @media (max-width: 21.875em) {
+    .assuntos { --larga: 50px; }
+    .assuntos button { padding-right: 8px; font-size: 15px; }
+    .colunas { font-size: 13px; }
+    .colunas .firme::before, .colunas .visto::before { width: 7px; height: 7px; margin-right: 4px; }
+  }
 
   @media (min-width: 45em) {
     .quando { max-width: 560px; }
