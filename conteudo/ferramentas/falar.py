@@ -115,13 +115,39 @@ def ouvir(a, taxa, lingua):
     return " ".join(p.text.strip() for p in partes)
 
 
+# Palavra solta não dá contexto ao reconhecedor, que chuta ("ajo" virava "Nacho", "jarra" virava "Esa es la verdad").
+# Ela é ouvida também depois de uma frase da mesma voz, e vale a melhor das duas escutas.
+APOIO = {"es": "La palabra es", "fr": "Le mot est", "de": "Das Wort ist", "en": "The word is", "ja": "この言葉は"}
+_apoio = {}
+
+
+def ouvir_curta(a, taxa, lingua, voz, alvo):
+    if (voz, lingua) not in _apoio:
+        b, tb = sintetizar(voz, APOIO[lingua], 1.0)
+        _apoio[voz, lingua] = (aparar(np.asarray(b, dtype=np.float32), tb), normal(ouvir(aparar(np.asarray(b, dtype=np.float32), tb), tb, lingua), lingua))
+    b, antes = _apoio[voz, lingua]
+    ouviu = ouvir(np.concatenate([b, np.zeros(int(taxa * 0.3), np.float32), a]), taxa, lingua)
+    return distancia(antes + alvo, normal(ouviu, lingua)) / max(1, len(alvo)), ouviu
+
+
+POR_CENTO = {"es": " por ciento ", "fr": " pour cent ", "de": " prozent ", "en": " percent "}
+
+
+def por_extenso(m, lingua):
+    from num2words import num2words
+    d = m.group()
+    # telefone, código e hora lidos algarismo por algarismo
+    return " " + " ".join(num2words(int(c), lang=lingua) for c in (d if d[0] == "0" and len(d) > 1 or len(d) > 6 else [d])) + " "
+
+
 def normal(t, lingua):
     """Só o que se ouve: sem sinal, sem maiúscula, número por extenso e grafias de mesmo som juntas."""
     t = unicodedata.normalize("NFC", t).lower()
     if lingua != "ja":
         try:
-            from num2words import num2words
-            t = re.sub(r"\d+", lambda m: " " + num2words(int(m.group()), lang=lingua) + " ", t)
+            t = re.sub(r"(?<=\d)[.\u202f\u00a0 ,](?=\d{3}(?!\d))", "", t).replace("%", POR_CENTO.get(lingua, "%"))
+            t = re.sub(r"(?<=\d)-(?=\d)", "", t)
+            t = re.sub(r"\d+", lambda m: por_extenso(m, lingua), t)
         except Exception:
             pass
     if lingua == "es":
@@ -177,6 +203,10 @@ def main():
                     seg_ouvir += time.time() - t
                     alvo = normal(x["t"], lingua)
                     erro = distancia(alvo, normal(ouviu, lingua)) / max(1, len(alvo))
+                    if erro > 0.12 and len(alvo) <= (6 if lingua == "ja" else 12) and lingua in APOIO:
+                        com, outra = ouvir_curta(a, taxa, lingua, x["voz"], alvo)
+                        if com < erro:
+                            erro, ouviu = com, outra
                 if melhor is None or erro < melhor[0]:
                     melhor = (erro, ouviu, a, taxa, tentativa)
                 if erro <= 0.12:

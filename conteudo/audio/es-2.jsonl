@@ -1,0 +1,203 @@
+{"k":"1fded32419","voz":"em_santa","t":"Preguntale por esa vez que quiso irse, porque a mí nunca me lo había contado.","g":"t:relatar-b2-03"}
+{"k":"e69165c2c9","voz":"ef_dora+if_sara*2","t":"Bueno, ese. ¿Tiene alguno junto a la ventana?","v":0.95,"g":"d:trem"}
+{"k":"10dfbb7839","voz":"ef_dora","t":"Aquí está su factura, señor. ¿Se la envío por correo electrónico?","g":"c:se-lo"}
+{"k":"964b92dd48","voz":"em_santa","t":"¿Y?","v":0.9,"g":"t:gostos-a1-02"}
+{"k":"59f7bc5cb4","voz":"em_alex","t":"Sí.","v":0.9,"g":"t:gostos-a1-03"}
+{"k":"21999f5d05","voz":"ef_dora","t":"hago","v":0.9,"g":"o:j-g"}
+{"k":"f1d7825b5c","voz":"em_santa","t":"Ah.","v":0.95,"g":"t:convite-a2-03"}
+{"k":"2c232b22c8","voz":"em_santa","t":"jarra","v":0.9,"g":"o:j-g"}
+{"k":"7fde621a19","voz":"em_alex","t":"¡Ah!","v":0.9,"g":"t:nao-entendi-a1-02"}
+{"k":"3104076464","voz":"ef_dora","t":"Ah.","v":0.9,"g":"t:onde-moro-a1-03"}
+{"k":"a3f81ebaed","voz":"em_alex","t":"héroe","v":0.9,"g":null}
+{"k":"aa96a82194","voz":"ef_dora","t":"tic","v":0.9,"g":"o:t-ch"}
+{"k":"e28343f9b0","voz":"em_alex","t":"tic","v":0.9,"g":"o:t-ch"}
+{"k":"d82e67bd4a","voz":"ef_dora","t":"abra","v":0.9,"g":"o:l-r"}
+{"k":"0ca176a445","voz":"ef_dora","t":"jarra","v":0.9,"g":"o:j-g"}
+{"k":"bf9a1adb38","voz":"em_alex","t":"jarra","v":0.9,"g":"o:j-g"}
+{"k":"c1ae2e1dcc","voz":"ef_dora","t":"mojo","v":0.9,"g":"o:j-rr"}
+{"k":"571379c93e","voz":"ef_dora+if_sara*2","t":"jarra","v":0.9,"g":"o:j-g"}
+{"k":"ae361e5518","voz":"ef_dora+if_sara*2","t":"¿Y yo?","v":0.9,"g":"t:onde-moro-a1-04"}
+{"k":"1c5ad01622","voz":"em_santa","t":"Sí.","v":0.95,"g":"t:ontem-a2-03"}
+{"k":"3ba2b1ab7d","voz":"ef_dora+if_sara*2","t":"ahora","v":0.9,"g":"o:r-rr"}
+{"k":"625182e45a","voz":"em_alex","t":"ajo","v":0.9,"g":"o:j-g"}
+{"k":"996688f004","voz":"ef_dora+if_sara*2","t":"ahorra","v":0.9,"g":"o:r-rr"}
+{"k":"703a36ce20","voz":"em_santa","t":"Al cero nueve ocho, siete seis cinco, cuatro tres dos uno.","v":0.95,"g":"d:recado"}
+{"k":"69231bb5b6","voz":"em_alex","t":"jota","v":0.9,"g":"o:j-rr"}
+{"k":"35f43be6db","voz":"em_alex","t":"Este.","g":"t:reunioes-b1-01"}
+{"k":"da9d588d4d","voz":"ef_dora","t":"jota","v":0.9,"g":"o:j-rr"}
+{"k":"da3af42f83","voz":"ef_dora","t":"habla","v":0.9,"g":"o:l-r"}
+{"k":"76a5948fed","voz":"em_alex","t":"Es el cero, nueve, ocho, cuatro, cuatro, dos.","v":0.9,"g":"t:numeros-a1-01"}
+{"k":"7fba2d7ec2","voz":"em_santa","t":"ajo","v":0.9,"g":"o:j-g"}
+{"k":"694b16af55","voz":"em_santa","t":"chía","v":0.9,"g":"o:t-ch"}
+{"k":"fdd96073d6","voz":"em_santa","t":"hago","v":0.9,"g":"o:j-g"}
+{"k":"a88bfa199d","voz":"em_santa","t":"chic","v":0.9,"g":"o:t-ch"}
+{"k":"ccbce796cb","voz":"em_alex","t":"Ocho.","v":0.9,"g":"t:nao-entendi-a1-05"}
+{"k":"9777fce57a","voz":"ef_dora","t":"ajo","v":0.9,"g":"o:j-g"}
+{"k":"d3e5e0dded","voz":"ef_dora+if_sara*2","t":"ajo","v":0.9,"g":"o:j-g"}
+{"k":"71998fc19f","voz":"ef_dora","t":"Es ese.","v":0.9,"g":"t:descrever-pessoa-a1-02"}
+{"k":"510be9adba","voz":"ef_dora","t":"ahorra","v":0.9,"g":"o:r-rr"}
+{"k":"ebc411537c","voz":"ef_dora+if_sara*2","t":"copla","v":0.9,"g":"o:l-r"}
+{"k":"960d127624","voz":"em_alex","t":"¿Ahora?","v":0.95,"g":"t:transporte-a2-03"}
+{"k":"973db4114f","voz":"ef_dora","t":"¿Quién es?","v":0.9,"g":"t:nao-entendi-a1-02"}
+{"k":"9386e5e421","voz":"em_alex","t":"moro","v":0.9,"g":"o:r-rr"}
+{"k":"aff4be39f4","voz":"em_alex","t":"chita","v":0.9,"g":"o:t-ch"}
+{"k":"e3892e1227","voz":"em_santa","t":"No.","v":0.95,"g":"t:saude-a2-01"}
+{"k":"f257260154","voz":"em_santa","t":"coro","v":0.9,"g":"o:r-rr"}
+{"k":"97ac2c9611","voz":"em_santa","t":"abra","v":0.9,"g":"o:l-r"}
+{"k":"27d1289b6b","voz":"em_alex","t":"No.","v":0.95,"g":"t:viagem-a2-01"}
+{"k":"3ae58c4b31","voz":"em_alex","t":"mojo","v":0.9,"g":"o:j-rr"}
+{"k":"0f6b2461a9","voz":"em_alex","t":"majo","v":0.9,"g":"o:j-g"}
+{"k":"391a8bc409","voz":"em_alex","t":"tico","v":0.9,"g":"o:t-ch"}
+{"k":"1a23de8d0c","voz":"em_santa","t":"Un poco.","v":0.95,"g":"t:saude-a2-01"}
+{"k":"30ae2f5903","voz":"em_santa","t":"mojo","v":0.9,"g":"o:j-rr"}
+{"k":"56911622c2","voz":"em_santa","t":"majo","v":0.9,"g":"o:j-g"}
+{"k":"91d0aba611","voz":"ef_dora","t":"No.","v":0.9,"g":"t:clima-planos-a1-02"}
+{"k":"ae881392b9","voz":"em_alex","t":"tajo","v":0.9,"g":"o:j-rr"}
+{"k":"5acdaca8f6","voz":"ef_dora","t":"ahora","v":0.9,"g":"o:r-rr"}
+{"k":"aa5fb9e5c7","voz":"ef_dora+if_sara*2","t":"abra","v":0.9,"g":"o:l-r"}
+{"k":"85ba9f3f2b","voz":"em_santa","t":"Ingrid.","g":"t:problema-b1-05"}
+{"k":"31c22ffc8e","voz":"em_alex","t":"coro","v":0.9,"g":"o:r-rr"}
+{"k":"bf22585670","voz":"em_alex","t":"ahora","v":0.9,"g":"o:r-rr"}
+{"k":"f23a305351","voz":"em_alex","t":"abra","v":0.9,"g":"o:l-r"}
+{"k":"4d01b94b96","voz":"em_alex","t":"¿Y el agua?","g":"t:instrucoes-b1-01"}
+{"k":"7b03f66053","voz":"ef_dora","t":"Todos.","v":0.9,"g":"t:familia-a1-08"}
+{"k":"296eca3992","voz":"ef_dora","t":"parra","v":0.9,"g":"o:r-rr"}
+{"k":"c1b210a5fe","voz":"ef_dora+if_sara*2","t":"parra","v":0.9,"g":"o:r-rr"}
+{"k":"05e22c9cc7","voz":"em_alex","t":"ahorra","v":0.9,"g":"o:r-rr"}
+{"k":"7d935622e3","voz":"em_alex","t":"plisa","v":0.9,"g":"o:l-r"}
+{"k":"8a07b146db","voz":"ef_dora","t":"Esa es.","v":0.9,"g":"t:onde-moro-a1-01"}
+{"k":"cf83062f08","voz":"em_santa","t":"parra","v":0.9,"g":"o:r-rr"}
+{"k":"0fd3c1cc74","voz":"em_santa","t":"plisa","v":0.9,"g":"o:l-r"}
+{"k":"ccc7ce8746","voz":"em_santa","t":"morro","v":0.9,"g":"o:r-rr"}
+{"k":"74319e7001","voz":"ef_dora","t":"tarro","v":0.9,"g":"o:j-rr"}
+{"k":"ee8e2481e5","voz":"ef_dora","t":"copra","v":0.9,"g":"o:l-r"}
+{"k":"2aa5a850d6","voz":"em_alex","t":"tarro","v":0.9,"g":"o:j-rr"}
+{"k":"0494863bad","voz":"em_alex","t":"copra","v":0.9,"g":"o:l-r"}
+{"k":"f5b51e558b","voz":"em_santa","t":"Sí: erre, e, zeta, e, ene, de, e.","v":0.95,"g":"d:recado"}
+{"k":"31c37bad9c","voz":"em_alex","t":"hijo","v":0.9,"g":"o:j-g"}
+{"k":"fc7e3be8af","voz":"em_alex","t":"chic","v":0.9,"g":"o:t-ch"}
+{"k":"0bd8e74a42","voz":"ef_dora+if_sara*2","t":"hago","v":0.9,"g":"o:j-g"}
+{"k":"3f7853bdf5","voz":"ef_dora+if_sara*2","t":"tic","v":0.9,"g":"o:t-ch"}
+{"k":"de13136e86","voz":"em_santa","t":"¿Aló?","v":0.95,"g":"s:rp-conserto"}
+{"k":"b8572ed002","voz":"em_alex","t":"hago","v":0.9,"g":"o:j-g"}
+{"k":"fcd4bad514","voz":"ef_dora","t":"hijo","v":0.9,"g":"o:j-g"}
+{"k":"cfb7fe66b3","voz":"ef_dora","t":"chic","v":0.9,"g":"o:t-ch"}
+{"k":"b874266ae2","voz":"ef_dora+if_sara*2","t":"hijo","v":0.9,"g":"o:j-g"}
+{"k":"163ba5eb1e","voz":"ef_dora+if_sara*2","t":"chic","v":0.9,"g":"o:t-ch"}
+{"k":"e08606f5be","voz":"ef_dora","t":"¿Aló?","v":0.95,"g":"t:saude-a2-03"}
+{"k":"abe53da801","voz":"em_santa","t":"Germán","g":"t:instrucoes-b1-05"}
+{"k":"5f4a02e52c","voz":"ef_dora","t":"higo","v":0.9,"g":"o:j-g"}
+{"k":"2ca9fe3235","voz":"ef_dora","t":"tía","v":0.9,"g":"o:t-ch"}
+{"k":"e1844190df","voz":"ef_dora+if_sara*2","t":"higo","v":0.9,"g":"o:j-g"}
+{"k":"6d0feae43b","voz":"em_alex","t":"higo","v":0.9,"g":"o:j-g"}
+{"k":"a9915a2508","voz":"em_alex","t":"Uno.","v":0.95,"g":"t:saude-a2-02"}
+{"k":"54a5f6fc53","voz":"em_santa","t":"higo","v":0.9,"g":"o:j-g"}
+{"k":"39ec3d9eab","voz":"ef_dora","t":"chía","v":0.9,"g":"o:t-ch"}
+{"k":"4e2ad9f5e0","voz":"em_alex","t":"Pe, a, pe, a, ele, o.","v":0.9,"g":"t:nao-entendi-a1-04"}
+{"k":"7bf9b1ddd5","voz":"em_santa","t":"para","v":0.9,"g":"o:r-rr"}
+{"k":"3730f6f92e","voz":"em_santa","t":"paja","v":0.9,"g":"o:j-rr"}
+{"k":"a54896f8e7","voz":"em_santa","t":"china","v":0.9,"g":"o:t-ch"}
+{"k":"fc1a64e289","voz":"ef_dora","t":"majo","v":0.9,"g":"o:j-g"}
+{"k":"e8f298b041","voz":"ef_dora","t":"tita","v":0.9,"g":"o:t-ch"}
+{"k":"27c3f50ba6","voz":"ef_dora+if_sara*2","t":"mojo","v":0.9,"g":"o:j-rr"}
+{"k":"353c1d5a68","voz":"ef_dora+if_sara*2","t":"majo","v":0.9,"g":"o:j-g"}
+{"k":"95cd189317","voz":"ef_dora+if_sara*2","t":"tico","v":0.9,"g":"o:t-ch"}
+{"k":"0414882acb","voz":"ef_dora+if_sara*2","t":"tita","v":0.9,"g":"o:t-ch"}
+{"k":"74040cb1eb","voz":"ef_dora+if_sara*2","t":"Otra.","g":"t:noticias-b1-04"}
+{"k":"673a874f99","voz":"em_alex","t":"tita","v":0.9,"g":"o:t-ch"}
+{"k":"9bdec02a9a","voz":"ef_dora","t":"caro","v":0.9,"g":"o:r-rr"}
+{"k":"818756adf8","voz":"ef_dora+if_sara*2","t":"¿Pá qué?","v":0.9,"g":"t:nao-entendi-a1-04"}
+{"k":"08b15b5661","voz":"em_santa","t":"moro","v":0.9,"g":"o:r-rr"}
+{"k":"1b15c46e62","voz":"em_santa","t":"jota","v":0.9,"g":"o:j-rr"}
+{"k":"bb0e30a6a5","voz":"em_santa","t":"bajo","v":0.9,"g":"o:j-rr"}
+{"k":"43370e193d","voz":"ef_dora","t":"tajo","v":0.9,"g":"o:j-rr"}
+{"k":"4ba4c18b54","voz":"ef_dora","t":"tino","v":0.9,"g":"o:t-ch"}
+{"k":"951db43799","voz":"em_santa","t":"¡Hola, Abril!","v":0.95,"g":"t:fim-de-semana-a2-06"}
+{"k":"d92cba8a04","voz":"ef_dora+if_sara*2","t":"habla","v":0.9,"g":"o:l-r"}
+{"k":"27430da321","voz":"ef_dora+if_sara*2","t":"tina","v":0.9,"g":"o:t-ch"}
+{"k":"b838170628","voz":"em_alex","t":"rota","v":0.9,"g":"o:j-rr"}
+{"k":"80baacd024","voz":"em_alex","t":"vago","v":0.9,"g":"o:j-g"}
+{"k":"5221e44bd8","voz":"em_alex","t":"habla","v":0.9,"g":"o:l-r"}
+{"k":"a178629b84","voz":"em_alex","t":"tina","v":0.9,"g":"o:t-ch"}
+{"k":"cf9720e65d","voz":"em_alex","t":"tino","v":0.9,"g":"o:t-ch"}
+{"k":"79e79448fe","voz":"em_santa","t":"rota","v":0.9,"g":"o:j-rr"}
+{"k":"d23a7eb911","voz":"em_santa","t":"tajo","v":0.9,"g":"o:j-rr"}
+{"k":"db12409cc7","voz":"em_santa","t":"vago","v":0.9,"g":"o:j-g"}
+{"k":"a6b1593585","voz":"em_santa","t":"tino","v":0.9,"g":"o:t-ch"}
+{"k":"9c30adc354","voz":"ef_dora","t":"coro","v":0.9,"g":"o:r-rr"}
+{"k":"1c454de28d","voz":"ef_dora","t":"para","v":0.9,"g":"o:r-rr"}
+{"k":"7db3de3370","voz":"ef_dora","t":"gota","v":0.9,"g":"o:j-g"}
+{"k":"1f1d1657f5","voz":"ef_dora+if_sara*2","t":"para","v":0.9,"g":"o:r-rr"}
+{"k":"41b9f758b6","voz":"ef_dora+if_sara*2","t":"paja","v":0.9,"g":"o:j-rr"}
+{"k":"ab8952b9a8","voz":"em_alex","t":"para","v":0.9,"g":"o:r-rr"}
+{"k":"4fba31d80d","voz":"em_alex","t":"gota","v":0.9,"g":"o:j-g"}
+{"k":"dba90a7a67","voz":"ef_dora","t":"Buena idea.","v":0.9,"g":"t:apresentar-a1-02"}
+{"k":"52b64ec6ba","voz":"em_alex","t":"ruego","v":0.9,"g":"o:j-rr"}
+{"k":"8eabd599aa","voz":"em_alex","t":"frota","v":0.9,"g":"o:l-r"}
+{"k":"cc0464fdba","voz":"em_alex","t":"prisa","v":0.9,"g":"o:l-r"}
+{"k":"3dfb1218c4","voz":"em_santa","t":"tarro","v":0.9,"g":"o:j-rr"}
+{"k":"f80d4ce3c3","voz":"em_santa","t":"Praga","v":0.9,"g":"o:l-r"}
+{"k":"f900fb3592","voz":"em_santa","t":"copra","v":0.9,"g":"o:l-r"}
+{"k":"fbffc2761b","voz":"ef_dora","t":"perro","v":0.9,"g":"o:r-rr"}
+{"k":"52cb4e8421","voz":"ef_dora","t":"juego","v":0.9,"g":"o:j-rr"}
+{"k":"3acb131569","voz":"ef_dora","t":"flota","v":0.9,"g":"o:l-r"}
+{"k":"5d05abb1cb","voz":"ef_dora","t":"plisa","v":0.9,"g":"o:l-r"}
+{"k":"2c40750471","voz":"ef_dora+if_sara*2","t":"perro","v":0.9,"g":"o:r-rr"}
+{"k":"0f81583195","voz":"ef_dora+if_sara*2","t":"juego","v":0.9,"g":"o:j-rr"}
+{"k":"a1837abf32","voz":"em_alex","t":"parra","v":0.9,"g":"o:r-rr"}
+{"k":"1312d48583","voz":"em_alex","t":"juego","v":0.9,"g":"o:j-rr"}
+{"k":"bd1fb0072d","voz":"em_alex","t":"flota","v":0.9,"g":"o:l-r"}
+{"k":"4a58f8a854","voz":"em_santa","t":"ahorra","v":0.9,"g":"o:r-rr"}
+{"k":"7b07d965bc","voz":"em_santa","t":"Ramón","v":0.9,"g":"o:j-rr"}
+{"k":"697368addc","voz":"em_santa","t":"juego","v":0.9,"g":"o:j-rr"}
+{"k":"0e889cb5bc","voz":"em_santa","t":"flota","v":0.9,"g":"o:l-r"}
+{"k":"dd809c93a0","voz":"em_santa","t":"ruego","v":0.9,"g":"o:j-rr"}
+{"k":"f9734623d6","voz":"em_santa","t":"frota","v":0.9,"g":"o:l-r"}
+{"k":"dfcaf4583d","voz":"em_santa","t":"prisa","v":0.9,"g":"o:l-r"}
+{"k":"add2f9033f","voz":"ef_dora","t":"cerro","v":0.9,"g":"o:r-rr"}
+{"k":"3060d738ec","voz":"ef_dora+if_sara*2","t":"carro","v":0.9,"g":"o:r-rr"}
+{"k":"1706a3f609","voz":"ef_dora+if_sara*2","t":"cerro","v":0.9,"g":"o:r-rr"}
+{"k":"b6d3d3fce4","voz":"ef_dora+if_sara*2","t":"morro","v":0.9,"g":"o:r-rr"}
+{"k":"da1cd63fee","voz":"ef_dora+if_sara*2","t":"plaga","v":0.9,"g":"o:l-r"}
+{"k":"48d2da517d","voz":"em_santa","t":"Dos por quinientos.","v":0.9,"g":"t:loja-a1-01"}
+{"k":"7ec7d0a5af","voz":"em_alex","t":"carro","v":0.9,"g":"o:r-rr"}
+{"k":"105d23c599","voz":"em_alex","t":"cerro","v":0.9,"g":"o:r-rr"}
+{"k":"43184a748e","voz":"em_alex","t":"morro","v":0.9,"g":"o:r-rr"}
+{"k":"6c75e1460c","voz":"em_alex","t":"copla","v":0.9,"g":"o:l-r"}
+{"k":"9162cf5d85","voz":"em_santa","t":"carro","v":0.9,"g":"o:r-rr"}
+{"k":"ba5afaaebb","voz":"em_santa","t":"cerro","v":0.9,"g":"o:r-rr"}
+{"k":"b8ca2db7d8","voz":"em_santa","t":"copla","v":0.9,"g":"o:l-r"}
+{"k":"da93aaacae","voz":"ef_dora","t":"jamón","v":0.9,"g":"o:j-rr"}
+{"k":"1ca1694094","voz":"ef_dora","t":"Praga","v":0.9,"g":"o:l-r"}
+{"k":"4c193abb6b","voz":"ef_dora+if_sara*2","t":"jamón","v":0.9,"g":"o:j-rr"}
+{"k":"a85701252b","voz":"ef_dora+if_sara*2","t":"tarro","v":0.9,"g":"o:j-rr"}
+{"k":"00e0665e2a","voz":"ef_dora+if_sara*2","t":"copra","v":0.9,"g":"o:l-r"}
+{"k":"c6c4a22c47","voz":"em_alex","t":"jamón","v":0.9,"g":"o:j-rr"}
+{"k":"115205d247","voz":"ef_dora+if_sara*2","t":"Si me paga la mitad por adelantado, le hago un cinco por ciento.","g":"s:rp-negociar"}
+{"k":"6826804cdb","voz":"em_santa","t":"Puedo mandarle un descuento del diez por ciento para la próxima.","g":"t:reclamacao-b2-02"}
+{"k":"bc0e6f716e","voz":"em_alex","t":"¿También el ají?","v":0.9,"g":"d:gostos"}
+{"k":"5debab9164","voz":"ef_dora+if_sara*2","t":"¿Veinte?","v":0.95,"g":"t:telefone-a2-02"}
+{"k":"eea3afd6f3","voz":"em_alex","t":"Lo tomo.","v":0.95,"g":"t:viagem-a2-02"}
+{"k":"d326840c52","voz":"em_alex","t":"No abre.","v":0.95,"g":"t:conserto-a2-04"}
+{"k":"65ff991a9d","voz":"em_alex","t":"Pápalo.","v":0.9,"g":"t:nao-entendi-a1-04"}
+{"k":"4cbfcc6ac1","voz":"ef_dora+if_sara*2","t":"Me voy a Camaná.","v":0.95,"g":"t:favor-a2-05"}
+{"k":"10dc5122ac","voz":"ef_dora","t":"Ximena","g":"t:experiencias-b1-05"}
+{"k":"f8b1b33121","voz":"em_santa","t":"Mañana le pago.","v":0.9,"g":"t:pedir-comida-a1-05"}
+{"k":"8a779c1c1d","voz":"ef_dora+if_sara*2","t":"Sale a las tres.","v":0.95,"g":"t:transporte-a2-03"}
+{"k":"9d35f2fbef","voz":"ef_dora","t":"rechina","v":0.9,"g":"o:t-ch"}
+{"k":"b72c7e6432","voz":"em_santa","t":"Ni una palabra.","v":0.95,"g":"t:ontem-a2-02"}
+{"k":"8db252f0ad","voz":"ef_dora+if_sara*2","t":"régimen","v":0.9,"g":null}
+{"k":"183d55bbcb","voz":"ef_dora","t":"Y es cerca, mi rey. En camión.","v":0.95,"g":"t:favor-a2-02"}
+{"k":"810f96e333","voz":"ef_dora","t":"Regular.","v":0.95,"g":"t:fim-de-semana-a2-03"}
+{"k":"4a0fe3dc74","voz":"em_santa","t":"Está en la cocina.","v":0.95,"g":"t:ontem-a2-03"}
+{"k":"9633e5ad64","voz":"em_santa","t":"Itzel se quita un audífono.","v":0.9,"g":"t:saudar-a1-05"}
+{"k":"372040bf7c","voz":"em_alex","t":"Sale a las dos y diez. Ahí sí hay.","v":0.95,"g":"d:trem"}
+{"k":"b374055932","voz":"em_alex","t":"¿A las seis, dijiste?","g":"t:planos-b1-02"}
+{"k":"18b86cb371","voz":"em_alex","t":"Ah, es que es lunes. ¿Va al trabajo?","v":0.9,"g":"d:vizinho"}
+{"k":"13604c1da2","voz":"ef_dora+if_sara*2","t":"La entrada cuesta diez mil guaraníes.","v":0.95,"g":"t:fim-de-semana-a2-07"}
+{"k":"d6b676090e","voz":"em_santa","t":"Hola, Nahuel:","v":0.9,"g":"t:clima-planos-a1-06"}
+{"k":"2a1a0b1676","voz":"em_alex","t":"¿Ni un poco?","v":0.9,"g":"t:clima-planos-a1-02"}
+{"k":"285d306c05","voz":"em_santa","t":"Hola, Tadeo:","g":"t:planos-b1-05"}
+{"k":"f86fa98cbe","voz":"em_alex","t":"¿Ella lo oyó?","g":"t:relatar-b2-01"}
+{"k":"7d0de03415","voz":"ef_dora+if_sara*2","t":"¡Mi niña, qué temprano!","v":0.95,"g":"t:viagem-a2-03"}
+{"k":"219cdcb74c","voz":"em_santa","t":"Buenos días. ¿Está el ingeniero, por favor?","v":0.95,"g":"d:recado"}
