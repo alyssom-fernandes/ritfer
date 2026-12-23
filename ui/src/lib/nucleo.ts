@@ -45,7 +45,8 @@ export interface Busca {
   total: number;
   /** "nota" quando a coleção está no modo de notas do navegador do Anki: aí o id é de nota */
   por: "cartao" | "nota";
-  itens: { id: number; pergunta: string; resposta: string; baralho: string; vence: string; estado: string;
+  itens: { id: number; pergunta: string; resposta: string; baralho: string; vence: string;
+           /** "suspenso", "adiado", "marcado" ou nada */ estado: string; /** 0 = sem bandeira, 1 a 7 */ bandeira?: number;
            lapsos?: string; revisoes?: string; intervalo?: string; recuperabilidade?: string }[];
 }
 

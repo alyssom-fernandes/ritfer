@@ -24,6 +24,7 @@
   import { lerMaterias, materias } from "../lib/materias.svelte";
   import { buscaDaMateria, type Materia } from "../lib/materias";
   import DetalheCartao from "../lib/DetalheCartao.svelte";
+  import MaisAcoes, { BANDEIRAS, CORES_BANDEIRA, type EtapaMais } from "../lib/MaisAcoes.svelte";
   import MenuContexto, { type Acao } from "../lib/MenuContexto.svelte";
   import Abas from "../lib/Abas.svelte";
   import Prova from "../lib/prova/Prova.svelte";
@@ -442,9 +443,10 @@
   let confirmarExcluir = $state<{ alvo: Alvo; notas: number; cartoes: number } | null>(null);
   let escolhendoBaralho = $state(false);
   let etiquetando = $state(false);
+  /** a folha de mais ações: fechada (null), na lista ("") ou já numa delas */
+  let mais = $state<EtapaMais | null>(null);
   let etiquetaTexto = $state("");
   /** reativar e excluir: o "Mais" da barra */
-  let maisAcoes = $state(false);
 
   const plural = (n: number, um: string, varios: string) => `${numero.format(n)} ${n === 1 ? um : varios}`;
   const alvoDe = (ids: number[]): Alvo => (busca?.por === "nota" ? { note_ids: ids } : { card_ids: ids });
@@ -515,6 +517,14 @@
 
   const suspender = () => agir(async (a) => `${plural((await navegador.suspender(a)).cartoes, "cartão suspenso", "cartões suspensos")}.`);
   const reativarLote = () => agir(async (a) => `${plural((await navegador.reativar(a)).cartoes, "cartão reativado", "cartões reativados")}.`);
+  /** as ações da folha "Mais" pedem os cartões; no modo de notas, os de cada nota */
+  const agirNosCartoes = (acao: (cartoes: number[], alvo: Alvo) => Promise<string>) => agir(async (a) =>
+    acao("card_ids" in a ? a.card_ids : (await navegador.buscarIds(`nid:${a.note_ids.join(",")}`)).ids, a));
+  /** Ctrl+1 a 7, como no Anki: a bandeira que o cartão já tem sai */
+  const porBandeira = (b: number) => agirNosCartoes(async (c) => {
+    const nova = cartaoEmFoco?.bandeira === b ? 0 : b, r = await nucleo.lote(c, "bandeira", { bandeira: nova });
+    return nova ? `Bandeira ${BANDEIRAS[b].toLowerCase()} em ${plural(r.cartoes, "cartão", "cartões")}.` : `Bandeira tirada de ${plural(r.cartoes, "cartão", "cartões")}.`;
+  });
   function mudarBaralho(b: number | string) {
     escolhendoBaralho = false;
     void agir(async (a) => {
@@ -682,6 +692,7 @@
       { nome: "Etiquetar", icone: "etiqueta", tecla: "T", fazer: () => { etiquetaTexto = ""; etiquetando = true; } },
       ...(tirado ? [] : [{ nome: "Suspender", icone: "pausar", tecla: "S", fazer: suspender } satisfies Acao]),
       ...(tirado || n > 1 ? [{ nome: "Reativar", icone: "certo", tecla: tirado ? "S" : undefined, fazer: reativarLote } satisfies Acao] : []),
+      { nome: "Mais ações", icone: "pontos", fazer: () => (mais = "") },
       { nome: n > 1 ? `Excluir ${numero.format(n)}` : "Excluir", icone: "lixo", tecla: "Del", perigo: true, fazer: () => void pedirExclusao() },
     ];
   });
@@ -725,8 +736,12 @@
   /** a tecla só vale com o foco na tabela ou no painel: fora deles, T e S são do app inteiro */
   function teclaDaMesa(e: KeyboardEvent) {
     const alvo = e.target as HTMLElement, ctrl = e.ctrlKey || e.metaKey;
-    if (editandoAqui || menu || e.altKey || alvo.closest("input, textarea, select, [contenteditable]") || !busca?.itens.length) return;
+    if (editandoAqui || menu || alvo.closest("input, textarea, select, [contenteditable]") || !busca?.itens.length) return;
     const naTabela = !!tabela?.contains(alvo), k = e.key;
+    // as teclas do navegador do Anki: a data, voltar a novo, localizar e substituir
+    const folha = !ctrl ? undefined : e.altKey ? ({ KeyN: "novo", KeyF: "trocar" } as const)[e.code as "KeyN"] : e.shiftKey && e.code === "KeyD" ? "data" : undefined;
+    if (folha) { mais = folha; e.preventDefault(); e.stopPropagation(); return; }
+    if (e.altKey) return;
     let fez = true;
     if (naTabela && k === "ArrowDown") irParaLinha(linhaEmFoco + 1, e.shiftKey);
     else if (naTabela && k === "ArrowUp") { if (linhaEmFoco === 0 && !e.shiftKey) campo?.focus(); else irParaLinha(linhaEmFoco - 1, e.shiftKey); }
@@ -737,6 +752,7 @@
     else if (k === " " && alvo.matches(".fila")) { if (ctrl) { alternarItem(emFoco!); if (!selecionados.size) selecionados = new Set([emFoco!]); } else virado = !virado; }
     else if (k === "Enter" && alvo.matches(".fila")) editarEmFoco();
     else if (k.toLowerCase() === "a" && ctrl) void marcarTodos();
+    else if (ctrl && !e.shiftKey && /^[1-7]$/.test(k)) void porBandeira(Number(k));
     else if (k === "Escape" && selecionados.size > 1) irParaLinha(linhaEmFoco);
     else if (k === "Escape" && consulta) { consulta = ""; campo?.focus(); }
     else if (k === "Escape" && naBusca && !atual) sairDaBusca();
@@ -897,7 +913,7 @@
                 {#if c.id === "p"}<b role="gridcell">{#each partes(semArquivo(i.pergunta) || (i.pergunta || parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]?.n}{/if}</b>
                 {:else if c.id === "r"}<span role="gridcell">{#each partes(parteDe[i.id] ? parteDe[i.id]!.nome : semArquivo(i.resposta)) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</span>
                 {:else if c.id === "a"}<span role="gridcell">{nomeCurto(i.baralho)}</span>
-                {:else if c.id === "v"}<span role="gridcell">{voltaCurta(i)}</span>
+                {:else if c.id === "v"}<span role="gridcell">{#if i.bandeira}{@render bandeira(i.bandeira)}{/if}{voltaCurta(i)}</span>
                 {:else}<span role="gridcell" class="numero">{i.lapsos && i.lapsos !== "0" ? i.lapsos : ""}</span>{/if}
               {/each}
             </div>
@@ -984,7 +1000,7 @@
         <button onclick={() => (escolhendoBaralho = true)} disabled={!selecionados.size || agindo}><Icone nome="baralhos" tamanho={22} />Mover</button>
         <button onclick={() => { etiquetaTexto = ""; etiquetando = true; }} disabled={!selecionados.size || agindo}><Icone nome="etiqueta" tamanho={22} />Etiquetar</button>
         <button onclick={suspender} disabled={!selecionados.size || agindo}><Icone nome="pausar" tamanho={22} />Suspender</button>
-        <button onclick={() => (maisAcoes = true)} disabled={!selecionados.size || agindo}><Icone nome="pontos" tamanho={22} />Mais</button>
+        <button onclick={() => (mais = "")} disabled={!selecionados.size || agindo}><Icone nome="pontos" tamanho={22} />Mais</button>
       </div>
     {/if}
   </div>
@@ -1060,7 +1076,7 @@
           <span class="dentro">
             <b>{#each partes(semArquivo(i.pergunta) || (i.pergunta || parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]?.n}{/if}</b>
             <span class="baixo"><em>{#each partes(parteDe[i.id] ? parteDe[i.id]!.nome : semArquivo(i.resposta)) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
-              <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}</small></span>
+              <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{/if}{#if i.bandeira}{@render bandeira(i.bandeira)}{/if}</small></span>
             {#if maisColunas && busca?.por === "cartao"}<small>{extras(i)}</small>{/if}
           </span>
         </button>
@@ -1121,13 +1137,13 @@
   </Folha>
 {/if}
 
-{#if maisAcoes}
-  <Folha titulo={plural(selecionados.size, "selecionado", "selecionados")} onfechar={() => (maisAcoes = false)}>
-    <ul class="acoes-lista">
-      <li><button onclick={() => { maisAcoes = false; reativarLote(); }}><Icone nome="certo" tamanho={22} /><span>Reativar<em>Voltam para as revisões</em></span></button></li>
-      <li><button class="perigo" onclick={() => { maisAcoes = false; void pedirExclusao(); }}><Icone nome="lixo" tamanho={22} /><span>Excluir</span></button></li>
-    </ul>
-  </Folha>
+{#snippet bandeira(b: number)}<i class="bandeira" style:background={CORES_BANDEIRA[b]}><span class="so-leitor">bandeira {BANDEIRAS[b].toLowerCase()}, </span></i>{/snippet}
+
+{#if mais !== null && selecionados.size}
+  <MaisAcoes quantos={selecionados.size} exemplo={busca?.por === "nota" ? { note_id: [...selecionados][0] } : { card_id: [...selecionados][0] }} etapa={mais} onagir={(f) => void agirNosCartoes(f)} onfechar={() => (mais = null)}>
+    {#snippet antes()}{#if !mesa}<li><button onclick={() => { mais = null; reativarLote(); }}><Icone nome="certo" tamanho={22} /><span>Reativar<em>Voltam para as revisões</em></span></button></li>{/if}{/snippet}
+    {#snippet depois()}{#if !mesa}<li><button class="v-perigo" onclick={() => { mais = null; void pedirExclusao(); }}><Icone nome="lixo" tamanho={22} /><span>Excluir</span></button></li>{/if}{/snippet}
+  </MaisAcoes>
 {/if}
 
 {#if menu}<MenuContexto {...menu} onfechar={() => (menu = null)} />{/if}
@@ -1273,6 +1289,8 @@
   .achado small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--grafite); }
   mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
   @media (hover: hover) { .achado:hover { background: var(--ritmo-suave); } }
+  .bandeira { display: inline-block; width: 9px; height: 12px; margin-right: 7px; border-radius: 2.5px; vertical-align: -1px; }
+  small .bandeira { margin: 0 0 0 7px; }
   .lote { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
   .lote button { min-width: 0; letter-spacing: -0.01em; min-height: 56px; padding: 0; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; background: none; color: var(--tinta); font-size: 14px; font-weight: 620; cursor: pointer; }
   .lote button:disabled { color: var(--nevoa); cursor: default; }

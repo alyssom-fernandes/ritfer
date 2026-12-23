@@ -8,6 +8,7 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
   import Dica from "../lib/Dica.svelte";
+  import Verificar from "../lib/ajustes/Verificar.svelte";
   import Icone from "../lib/Icone.svelte";
   import { fly } from "../lib/movimento.svelte";
   import { quintOut } from "svelte/easing";
@@ -40,13 +41,15 @@
   import Ajuda from "./Ajuda.svelte";
 
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
-  let { estado, onmudou, onestado, onir, onsecao, secaoInicial }: {
+  let { estado, onmudou, onestado, onir, onbuscar, onsecao, secaoInicial }: {
     estado: Estado | null;
     /** abrir direto numa seção (o aviso de sincronização abre a Conta; a lateral, a Ajuda) */
     secaoInicial?: string;
     onmudou: () => void;
     onestado: () => Promise<Estado | null>;
     onir?: (area: Area) => void;
+    /** abre a busca de Matérias com uma consulta */
+    onbuscar?: (consulta: string) => void;
     /** a seção à vista: a lateral do computador acende a Ajuda ou os Ajustes */
     onsecao?: (s: Secao | null) => void;
   } = $props();
@@ -719,6 +722,7 @@
     </div>
   </section>
   {/if}
+  <Verificar ocupado={!!ocupado || !estado?.aberta} onver={onbuscar} onmudou={() => { onmudou?.(); void recarregar(); }} />
   {/if}
   {#if secao === "estudo"}<Estudo onmaterias={onir ? () => onir("baralhos") : undefined} />
   {:else if secao === "objetivo"}

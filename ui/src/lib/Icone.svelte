@@ -5,7 +5,7 @@
     | "hoje" | "ler" | "baralhos" | "relatorios" | "ajustes" | "mais" | "ajuda" | "estudar"
     | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar"
     | "certo" | "erro" | "quase" | "info" | "som" | "sem-som" | "microfone" | "tocar" | "pausar" | "fixar" | "historico"
-    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta" | "olho" | "etiqueta" | "lista";
+    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta" | "olho" | "etiqueta" | "lista" | "bandeira" | "trocar";
   let { nome, tamanho = 20 }: { nome: NomeIcone; tamanho?: number } = $props();
 </script>
 
@@ -92,6 +92,10 @@
     <path d="m9.500 6 6 6-6 6" />
   {:else if nome === "olho"}
     <path d="M2.500 12C5 7.500 8.500 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-6 6.500-9.500 6.500S5 16.500 2.500 12z" /><circle cx="12" cy="12" r="2.800" />
+  {:else if nome === "bandeira"}
+    <path d="M6 20.500v-16M6 5.500h11.500l-2.500 4 2.500 4H6" />
+  {:else if nome === "trocar"}
+    <path d="M4 8.500h14M14.500 5l3.500 3.500-3.500 3.500M20 15.500H6M9.500 12 6 15.500 9.500 19" />
   {:else if nome === "etiqueta"}
     <path d="M4 12.500V5a1 1 0 0 1 1-1h7.500l7.500 7.500-8.500 8.500zM8.300 8.300v.1" />
   {/if}

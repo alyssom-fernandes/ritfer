@@ -330,7 +330,6 @@ impl Nucleo {
                 2 => "suspenso",
                 10 => "adiado",
                 1 => "marcado",
-                3..=9 => "bandeira",
                 _ => "",
             };
             itens.push(json!({
@@ -344,7 +343,18 @@ impl Nucleo {
                 "intervalo": celula(6),
                 "recuperabilidade": celula(7),
                 "estado": estado,
+                "bandeira": if (3..=9).contains(&linha.color) { linha.color - 2 } else { 0 },
             }));
+        }
+        // a cor da linha diz uma coisa só, e a bandeira esconde que o cartão está suspenso
+        if !por_notas && !itens.is_empty() {
+            let ids: Vec<String> = itens.iter().map(|i| i["id"].to_string()).collect();
+            let fora = pt.consultar(&format!("select id, queue from cards where queue < 0 and id in ({})", ids.join(",")), json!([]))?;
+            for l in &fora {
+                if let Some(i) = itens.iter_mut().find(|i| i["id"] == l[0]) {
+                    i["estado"] = json!(if l[1] == -1 { "suspenso" } else { "adiado" });
+                }
+            }
         }
         Ok(json!({
             "total": r.ids.len(),

@@ -131,7 +131,7 @@
           const v = await nucleo.cartoesVazios();
           const ids = v.notas.filter((x) => x.note_id === nota!.note_id).flatMap((x) => x.card_ids);
           if (ids.length) foram = (await nucleo.cartoesVaziosExcluir(ids)).cartoes;
-        } catch { /* salvo; os cartões vazios ficam para "Verificar" em Ajustes */ }
+        } catch { /* salvo; os cartões vazios ficam para "Verificar a coleção", em Ajustes */ }
       }
       onfechar();
       if (r.mudou) avisar(foram ? `Salvo. ${foram} ${foram === 1 ? "cartão excluído" : "cartões excluídos"}.` : "Salvo.", true, foram ? 2 : 1);

@@ -543,6 +543,11 @@ fn linhas_da_tabela_e_acoes_em_lote() {
     let antes = acao(&mut n);
     assert!(erro(&mut n, json!({ "m": "lote", "card_ids": [ids[0]], "acao": "vencimento", "dias": "x" })).contains("1-7"));
     assert_eq!(acao(&mut n), antes, "o pedido errado não limpa o desfazer");
+    // na busca, a bandeira não esconde que o cartão está suspenso
+    ok(&mut n, json!({ "m": "lote", "card_ids": [ids[1]], "acao": "bandeira", "bandeira": 2 }));
+    ok(&mut n, json!({ "m": "lote", "card_ids": [ids[1]], "acao": "suspender" }));
+    let i = ok(&mut n, json!({ "m": "buscar", "busca": format!("cid:{}", ids[1]) }))["itens"][0].clone();
+    assert_eq!((&i["estado"], &i["bandeira"]), (&json!("suspenso"), &json!(2)));
     // no modo de notas, o primeiro cartão de cada uma
     let invertido = tipo(&mut n, 1);
     let nota = ok(&mut n, json!({ "m": "nota_adicionar", "tipo_id": invertido, "baralho": "I", "campos": ["ida", "volta"], "etiquetas": ["marked"] }));

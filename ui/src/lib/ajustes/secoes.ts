@@ -49,6 +49,7 @@ export const AJUSTES: Ajuste[] = [
   { nome: "Criar backup", secao: "dados", em: "aj-backups", chaves: "copia de seguranca guardar" },
   { nome: "Restaurar um backup", secao: "dados", em: "aj-backups", chaves: "recuperar voltar copia apagar baixar" },
   { nome: "Trazer baralho, planilha ou coleção", secao: "dados", em: "aj-trazer", chaves: "importar apkg csv excel colpkg anki" },
+  { nome: "Verificar a coleção", secao: "dados", em: "aj-verificar", chaves: "consertar banco erro midia imagens sons faltando sem uso lixeira cartoes vazios integridade" },
   { nome: "Levar para o Anki", secao: "dados", em: "aj-levar", chaves: "exportar colpkg baixar colecao computador" },
   { nome: "O que sai deste aparelho", secao: "privacidade", chaves: "privacidade dados rastreador" },
   { nome: "Envio da gravação", secao: "privacidade", em: "aj-envio", chaves: "whisper maquina entendeu fala desligar" },
