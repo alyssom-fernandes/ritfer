@@ -249,7 +249,28 @@
   "pb-0423_the-mouse-dragon": "inglês errado na origem",
   "pb-0424_the-moon-and-daisy": "inglês errado na origem",
   "pb-0427_food-thieves": "inglês errado na origem",
-  "pb-0428_shyamlal-your-work": "inglês errado na origem"
+  "pb-0428_shyamlal-your-work": "inglês errado na origem",
+  "voa-a-walk-in-kyiv-7567970": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-bakota-beautiful-place-with-a-frightening-history--7586634": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-berdiansk-ukrainian-city-at-crossroads-7577135": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-berdychiv-town-of-greatness-7583907": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-how-ukrainian-schools-are-changing-7529278": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-kherson-s-resilience-7527675": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-my-wonderful-kyrylivka-7600398": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-the-pearl-of-ukraine-7548347": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-tupychiv-7574996": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-researchers-climate-change-made-brazil-s-floods-twice-as-likely-7647544": "adaptado de reportagem da Reuters",
+  "voa-us-approves-weight-loss-drug-to-reduce-heart-disease-risk-7532146": "adaptado de reportagem da Associated Press",
+  "voa-nasa-rover-captures-rock-showing-possible-signs-of-microbial-life-7726382": "escrito a partir de reportagem da Agence France-Presse",
+  "voa-study-free-school-meals-linked-to-reduction-in-childhood-obesity-7552037": "adaptado de artigo da The Conversation, cuja licença não permite adaptar",
+  "voa-germany-aims-to-increase-educational-choices-for-its-youth-7546334": "reportagem do Hechinger Report",
+  "voa-more-writing-feedback-what-is-your-national-dish--7564700": "mostra frases erradas de alunos para corrigir: numa leitura, o erro pode virar cartão",
+  "voa-writing-feedback-large-numbers--7594923": "mostra frases erradas de alunos para corrigir: numa leitura, o erro pode virar cartão",
+  "voa-writing-feedback-what-is-your-national-dish--7553899": "mostra frases erradas de alunos para corrigir: numa leitura, o erro pode virar cartão",
+  "voa-talking-about-your-dreams-7533958": "mostra frases erradas de alunos para corrigir: numa leitura, o erro pode virar cartão",
+  "voa-reviewing-prefixes-in-protest-stories-7614325": "mostra frases erradas de alunos para corrigir: numa leitura, o erro pode virar cartão",
+  "voa-mykolaiv-is-a-city-on-the-wave--7548598": "texto de participante de concurso: não é produção só da VOA, e o domínio público não está claro",
+  "voa-how-to-summon-others--7920108": "a página da fonte termina no meio da explicação"
  },
  "trocas": {
   "asp-0032_where-is-the-rat": [
@@ -572,6 +593,84 @@
    [
     "fed up of",
     "fed up with"
+   ]
+  ],
+  "voa-are-you-strong-out-of-the-gate--7645574": [
+   [
+    "means the very of beginning of something",
+    "means the very beginning of something"
+   ]
+  ],
+  "voa-kicking-off-a-new-year-7922042": [
+   [
+    "Sometime a person moves",
+    "Sometimes a person moves"
+   ]
+  ],
+  "voa-be-careful-what-you-bank-on--7703514": [
+   [
+    "a organic",
+    "an organic"
+   ]
+  ],
+  "voa-spoiled-food-and-drink-7717616": [
+   [
+    "all of food types",
+    "all food types"
+   ]
+  ],
+  "voa-when-or-that--7572215": [
+   [
+    "Ma,am",
+    "Ma’am"
+   ]
+  ],
+  "voa-mardis-gras-the-biggest-party-in-new-orleans-7985877": [
+   [
+    "Mardis Gras: The",
+    "Mardi Gras: The"
+   ]
+  ],
+  "voa-researchers-books-about-difficult-adult-subjects-make-kids-better-readers-7533936": [
+   [
+    "at University of North Carolina- Greensboro",
+    "at the University of North Carolina-Greensboro"
+   ]
+  ],
+  "voa-remaining-remainder-and-rest-of-7927796": [
+   [
+    "For example,.¦.¦. can I replace",
+    "For example, can I replace"
+   ]
+  ],
+  "voa-beach-coast-shore--7989017": [
+   [
+    "the differences between¶the beach,.¦.¦. coast and shore.",
+    "the differences between the beach, coast and shore."
+   ]
+  ],
+  "voa-new-discovery-could-explain-what-gives-mars-its-red-color-7990107": [
+   [
+    "for VOA Learning English, based on reports from",
+    "for VOA Learning English."
+   ]
+  ],
+  "voa-historians-remember-president-jimmy-carter-s-efforts-to-aid-afghan-rebels-7932830": [
+   [
+    "raised concerns¶in Washington.",
+    "raised concerns in Washington."
+   ]
+  ],
+  "voa-us-workers-secretly-take-workations--7642462": [
+   [
+    "Dora Mekour ",
+    "Dora Mekouar "
+   ]
+  ],
+  "voa-why-is-methane-gas-coming-out-of-the-ground-on-mars--7585439": [
+   [
+    "VOA Learning Englis,",
+    "VOA Learning English,"
    ]
   ]
  }

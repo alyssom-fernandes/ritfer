@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { DA_PAGINA, DE_OUTRO } from "./livres.mjs";
 
 export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 /** a prova do montador usa um conteúdo pequeno, noutra pasta */
@@ -198,6 +199,18 @@ export function conferir(d, filtro = "") {
       const raras = [...new Set(palavrasDe(lingua, tudo).map((w) => (lingua === "en" ? w.replace(/n['’]t$|['’](?:s|re|ll|m|ve|d)$/, "") : w)))].filter((w) => w.length > 2 && !apoio.has(w) && !(lingua !== "de" && proprios.has(w)) && postoDe(w) > RARA[x.nivel]);
       if (raras.length > (x.nivel === "A1" ? 2 : 4)) A(arq, i, `palavras difíceis para ${x.nivel}, sem apoio: ${raras.join(", ")}`);
     }
+  }
+  // textos de fonte livre: nada da página da fonte (botão, teste, endereço), nenhum código de HTML, nada que termine no meio, e só o que é mesmo livre
+  for (const x of d.livres) {
+    const linhas = x.paragrafos.map((p) => p.f.map((f) => f[0]).join(" "));
+    if (!x.licenca || !x.url || !x.creditos?.length) E(x._arq, x.id, "sem licença, endereço ou crédito");
+    if (!linhas.length) { E(x._arq, x.id, "vazio"); continue; }
+    for (const [i, l] of [x.titulo, ...linhas].entries()) {
+      if (DA_PAGINA.test(l.trim())) E(x._arq, x.id, `parágrafo ${i} é da página, e não do texto: ${l.slice(0, 60)}`);
+      if (/&#?\w+;|<\/?[a-z][^>]*>|\ufffd/i.test(l)) E(x._arq, x.id, `código no parágrafo ${i}: ${l.slice(0, 80)}`);
+      if (/VOA/.test(x.fonte) && DE_OUTRO.test(l)) E(x._arq, x.id, `não é só da VOA: ${l.slice(0, 100)}`);
+    }
+    if (/[:,;]$/.test(linhas.at(-1).trim())) E(x._arq, x.id, `termina no meio: ${linhas.at(-1).slice(-60)}`);
   }
   for (const [n, l] of nomes) if (l.length > 3) for (const i of l.slice(3)) E(d.textos.find((t) => t.id === i)._arq, i, `nome "${n}" em mais de 3 textos (${l.join(", ")})`);
 

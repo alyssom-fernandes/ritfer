@@ -12,6 +12,7 @@
 import { gunzipSync } from "node:zlib";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { DA_PAGINA, DE_OUTRO } from "./livres.mjs";
 
 const saida = process.argv[2];
 const maximo = Number(process.argv[3] ?? 800);
@@ -60,7 +61,7 @@ for (const url of [...urls].sort((a, b) => num(b) - num(a))) {
     const pars = [...trecho.matchAll(/<(p|h2|h3)[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => tirarTags(m[2]))
       .filter((p) => p && !/^No media source/i.test(p));
     const corte = pars.findIndex((p) => /^Words in This Story/i.test(p) || /^_{5,}/.test(p));
-    const texto = (corte >= 0 ? pars.slice(0, corte) : pars).filter((p) => !/^_{5,}$/.test(p)).join("\n\n").trim();
+    const texto = (corte >= 0 ? pars.slice(0, corte) : pars).filter((p) => !DA_PAGINA.test(p)).join("\n\n").trim();
     const glossario = corte >= 0 ? pars.slice(corte + 1).join("\n") : "";
     const audio = (html.match(/<source src="(https:\/\/[^"]+\.mp3)"/) ?? [, ""])[1];
     const palavras = texto.split(/\s+/).filter(Boolean).length;
@@ -69,7 +70,7 @@ for (const url of [...urls].sort((a, b) => num(b) - num(a))) {
     writeFileSync(arq, JSON.stringify({
       id: `voa-${id}`, fonte: "VOA Learning English", url, licenca: "Domínio público (crédito: Voice of America)",
       titulo, secao: tirarTags(secao), audio_mp3: audio, texto_en: texto, glossario: glossario.slice(0, 3000),
-      menciona_agencia: /Associated Press|Reuters|Agence France|\bAFP\b|\(AP\)/.test(texto), num_palavras: palavras,
+      menciona_agencia: DE_OUTRO.test(texto), num_palavras: palavras,
     }, null, 1));
     feitos++;
     if (feitos % 50 === 0) console.log("matérias gravadas:", feitos);
