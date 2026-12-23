@@ -7,7 +7,7 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { motor, MOTOR, pagina } from "./motor.mjs";
-import { irParaMaterias } from "./ir.mjs";
+import { capasCortadas, irParaMaterias } from "./ir.mjs";
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, ""), LARGURAS = (process.env.RITFER_LARGURAS ?? "390,1280").split(",").map(Number);
 const SO = process.env.RITFER_SO?.toLowerCase(), FOTOS = process.env.RITFER_FOTOS;
@@ -58,6 +58,7 @@ for (const larg of LARGURAS) {
     await folha(pg);
     const todas = await pg.locator("[data-pronto]").count();
     conferir(todas >= 10, `${todas} prontas à mostra`);
+    const cortadas = await capasCortadas(pg); conferir(!cortadas, `a capa corta: ${cortadas}`);
     await foto(pg, `folha-${larg}`);
     await pg.fill("dialog.folha input", "Direito Constitucional");
     await pg.waitForFunction(() => document.querySelectorAll("[data-pronto]").length === 1);

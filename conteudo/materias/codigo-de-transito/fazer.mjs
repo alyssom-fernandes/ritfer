@@ -48,7 +48,7 @@ for (const l of readFileSync(join(AQUI, "cartoes.txt"), "utf8").split("\n").map(
 for (const f of falhas) console.log("FALHA", f);
 const baralho = {
   id: "codigo-de-transito", nome: "Código de Trânsito", resumo: "Regras, infrações e habilitação para a prova da CNH.", area: "Trânsito",
-  amostra: "ctb-61-p1-i-d-30-km-h",
+  amostra: "ctb-259-i-7-pontos",
   fontes: [{ nome: "Câmara dos Deputados: Lei 9.503/1997 (CTB), texto atualizado", url: URL_LEI, licenca: "ato oficial (Lei 9.610, art. 8º, IV)", em: EM }],
   cartoes,
 };

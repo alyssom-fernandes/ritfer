@@ -81,3 +81,15 @@ export async function editarCartao(p, linha) {
   await linha.click();
   if (naMesa(p)) await p.locator(".lado .acoes button", { hasText: "Editar" }).click();
 }
+/** As matérias prontas cuja amostra não cabe na capa, ou em que uma palavra se partiu no fim da linha. */
+export const capasCortadas = (p) => p.evaluate(() => {
+  const textos = [...document.querySelectorAll("[data-pronto] [aria-hidden=true]")].map((x) => x.querySelector(".dentro") ?? x).filter((x) => x.textContent.trim());
+  if (!textos.length) return "(nenhuma capa com texto para medir)";
+  return textos.flatMap((e) => {
+  const no = [...e.childNodes].find((x) => x.nodeType === 3 && x.data.trim());
+  if (!no) return [];
+  const r = document.createRange();
+  const partida = [...no.data.matchAll(/\S+/g)].some((m) => { r.setStart(no, m.index); r.setEnd(no, m.index + m[0].length); return r.getClientRects().length > 1; });
+  return partida || e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 ? [no.data.trim()] : [];
+  }).join("; ");
+});

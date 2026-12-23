@@ -19,7 +19,7 @@
   {#key rotulo}
     <button class="folha frente" class:virado aria-label={virado ? "Ver a pergunta" : "Ver a resposta"} onclick={() => (virado = !virado)} in:fly={{ y: 46, duration: 300, easing: quintOut }}>
       {#if virado}<strong>{cartao.verso}</strong><span class="pe">Volta quando você estiver para esquecer.</span>
-      {:else}<strong lang={cartao.tag}>{cartao.frente}</strong><span class="pe">{rotulo}</span>{/if}
+      {:else}{#if cartao.capa}<img src={cartao.capa} alt={cartao.frente} />{:else}<strong lang={cartao.tag}>{cartao.frente}</strong>{/if}<span class="pe">{rotulo}</span>{/if}
     </button>
   {/key}
 </div>
@@ -35,7 +35,8 @@
   .atras .pe { opacity: 0; }
   .virado { background: var(--verso); color: var(--verso-texto); }
   .virado::after { background: var(--lombada); }
-  strong { font-size: var(--letra, 1.6875rem); line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  strong { font-size: var(--letra, min(1.6875rem, 8.44vw)); line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  img { min-height: 0; flex: 1; max-width: 100%; max-height: calc(var(--alto, 190px) - 76px); object-fit: contain; object-position: 0 50%; }
   .pe { font-size: 0.90625rem; line-height: 1.35; font-weight: 600; color: color-mix(in srgb, var(--frente-texto) 86%, var(--frente)); }
   .virado .pe { color: var(--verso-sec); }
 </style>

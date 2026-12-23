@@ -7,7 +7,7 @@
 // Licença: GNU AGPL-3.0-or-later
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { irPara } from "./ir.mjs";
+import { capasCortadas, irPara } from "./ir.mjs";
 import { motor, MOTOR } from "./motor.mjs";
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, ""), FOTOS = process.env.RITFER_FOTOS;
@@ -281,6 +281,37 @@ for (const [w, h] of LARGURAS) {
     if (!s.pedidos.some((q) => q.m === "escolher_baralho" && q.deck_id === 77)) return "o cartão não nasce na matéria";
     if (/ingl|língua/i.test(await p.locator("dialog[open]").innerText())) return "fala de língua a quem quer Direito";
   }, { ...POUCO, baralho_criar: { id: 77, existia: false }, escolher_baralho: { ok: true }, baralhos: { atual: 77, baralhos: [baralho(77, "Direito Civil", 0, 0, 0)] } }, novo);
+  await item("abertura: matéria pronta, da folha ao estudo dela", async (p, s) => {
+    await inicio(p); const porta = p.getByRole("button", { name: /Matérias prontas/ }); await porta.waitFor(); await p.waitForTimeout(300); await foto(p, "ab-pronta-0"); let x = await larga(p); if (x) return x;
+    await porta.click(); await p.waitForSelector("dialog[open] [data-pronto=capitais]"); await foto(p, "ab-pronta-1", false);
+    if (await p.locator("dialog[open] [data-pronto]").count() < 12) return "faltam matérias na folha";
+    // a amostra cabe na capa, da tela mais estreita à folha do computador; e lá as doze enchem a folha
+    const tela = p.viewportSize();
+    for (const width of [320, 360, tela.width]) { await p.setViewportSize({ ...tela, width }); await p.waitForTimeout(120); const c = await capasCortadas(p); if (c) return `a ${width} px a capa corta: ${c}`; }
+    if (tela.width >= 720) { const sobra = await p.evaluate(() => { const m = document.querySelector("dialog[open] .miolo"), u = [...m.querySelectorAll("li")].at(-1); return Math.round(m.getBoundingClientRect().bottom - u.getBoundingClientRect().bottom); }); if (sobra > 40) return `sobram ${sobra} px vazios embaixo das matérias`; }
+    await p.click("dialog[open] [data-pronto=capitais]"); const escolher = p.getByRole("button", { name: /^Escolher/ }); await escolher.waitFor(); await p.getByRole("radio", { name: "20", exact: true }).click(); await foto(p, "ab-pronta-2", false);
+    await escolher.click(); await p.waitForSelector("dialog[open]", { state: "detached" }); await foto(p, "ab-pronta-3");
+    if (!/Brasil/.test(await p.locator(".monte .frente").innerText())) return "o cartão não mostra a matéria escolhida";
+    if (!(await p.locator(".linha", { hasText: "Capitais do mundo" }).locator("input").isChecked())) return "a escolhida não entrou na lista";
+    x = await larga(p); if (x) return x;
+    await p.waitForTimeout(400); await p.getByRole("button", { name: "Continuar" }).click(); await p.waitForSelector(".estudo", { timeout: 20000 });
+    const q = s.pedidos.find((y) => y.m === "baralho_pronto"); if (!q) return "não pôs os cartões na coleção";
+    if (q.id !== "capitais" || q.novos !== 20 || q.cartoes.length < 200) return `pôs ${q.id}, ${q.novos} por dia e ${q.cartoes.length} cartões`;
+    if (!s.pedidos.some((y) => y.m === "escolher_baralho" && y.deck_id === 88)) return "não abriu no baralho dela";
+    return await p.locator("dialog[open]").count() ? "uma pergunta tapou o estudo" : "";
+  }, { ...POUCO, baralho_pronto: { deck_id: 88, criadas: 385, cartoes: 385, ja_tinha: 0 }, escolher_baralho: { ok: true }, baralhos: { atual: 88, baralhos: [baralho(88, "Capitais do mundo", 20, 0, 385)] } }, novo);
+  await item("abertura: o nome escrito que já existe pronto", async (p, s) => {
+    await inicio(p); await p.locator(".linha input").last().focus(); await p.keyboard.press("Space"); await p.waitForTimeout(150); await p.keyboard.type("bandeiras");
+    const elo = p.getByRole("button", { name: "Bandeiras do mundo" }); await elo.waitFor(); await foto(p, "ab-parecida", false); const x = await larga(p); if (x) return x;
+    if (await elo.evaluate((e) => { const r = e.getBoundingClientRect(), a = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !(a && e.contains(a)); })) return "a sugestão nasce atrás do Continuar";
+    await elo.click(); await p.getByRole("button", { name: /^Escolher/ }).click(); await p.waitForSelector("dialog[open]", { state: "detached" }); await p.waitForTimeout(400);
+    if (await p.locator(".qual").count()) return "ficou também a matéria vazia com o mesmo nome";
+    if (await p.locator(".linha input:checked").count() !== 1) return "a pronta não ficou escolhida";
+    // tirar é tocar de novo na linha
+    await p.locator(".linha", { hasText: "Bandeiras do mundo" }).click(); await p.waitForTimeout(200);
+    if (await p.locator(".linha", { hasText: "Bandeiras do mundo" }).count() || await p.getByRole("button", { name: "Continuar" }).isEnabled()) return "não saiu da lista";
+    return s.pedidos.some((y) => /baralho_(criar|pronto)/.test(y.m)) ? "mexeu na coleção antes do Continuar" : "";
+  }, POUCO, novo);
   await item("abertura: já uso o Anki, até o primeiro cartão", async (p) => {
     await inicio(p); await p.getByText("Já uso o Anki").click(); await p.waitForTimeout(300); await foto(p, "ab-anki"); const x = await larga(p); if (x) return x;
     await p.getByRole("button", { name: /Escolher um arquivo/ }).click(); await p.getByRole("button", { name: "Ver o que há para hoje" }).click();
@@ -289,7 +320,7 @@ for (const [w, h] of LARGURAS) {
   }, {}, novo);
   await item("abertura: sem internet, a outra matéria continua", async (p) => {
     await inicio(p); await p.getByText("as línguas não aparecem").waitFor(); return await larga(p) || (await p.locator(".linha").count() === 1 ? "" : "sem a outra matéria");
-  }, POUCO, { ...novo, semRede: /linguas\.json/ });
+  }, POUCO, { ...novo, semRede: /linguas\.json|baralhos\/indice\.json/ });
   await item("abertura: o download que cai deixa tentar de novo, e nada é criado", async (p) => {
     await inicio(p); await p.locator(".linha", { hasText: "Espanhol" }).click(); await p.getByRole("button", { name: "Continuar" }).click(); await p.getByRole("alert").waitFor(); await foto(p, "ab-caiu");
     if (await p.evaluate(() => window.__casca)) return "criou a coleção sem a língua"; return await p.getByRole("button", { name: "Tentar de novo" }).isEnabled() ? "" : "não deixa tentar de novo";

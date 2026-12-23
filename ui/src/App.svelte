@@ -608,8 +608,10 @@
         // direto ao que se escolheu: a primeira lição pronta, ou o primeiro cartão da matéria
         await atualizarEstado();
         const l = await lerMaterias().catch(() => []);
-        const m = l.find((y) => y.partes.some((p) => p.id === x.materia));
+        const da = (id?: number) => l.find((y) => y.partes.some((p) => p.id === id)), m = da(x.materia), pronta = da(x.pronta);
         if (x.lingua) { irPara("ler", { ex: "pronta" }); return; }
+        const parte = pronta?.partes.find((p) => p.n > 0) ?? pronta?.partes[0];
+        if (pronta && parte) { estudarParte(pronta, parte); return; }
         if (!m) { irPara("inicio"); return; }
         await nucleo.escolherBaralho(x.materia!).catch(() => {});
         abrirMateria(m);
