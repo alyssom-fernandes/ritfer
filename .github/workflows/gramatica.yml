@@ -1,0 +1,68 @@
+name: gramática
+
+# Passa todas as frases do acervo (as cinco línguas e o português das traduções e dos baralhos prontos) pelo
+# LanguageTool, que roda aqui mesmo: nada sai da máquina. O resultado é uma lista para ler, no artefato "gramatica <língua>".
+on:
+  push:
+    branches: [nivel-mundial]
+    paths:
+      - ".github/workflows/gramatica.yml"
+      - "conteudo/ferramentas/gramatica.mjs"
+      - "conteudo/ferramentas/para-gramatica.mjs"
+      - "conteudo/*/textos/**"
+      - "conteudo/*/livres/**"
+      - "conteudo/*/pratica/**"
+      - "conteudo/*/proprios/**"
+      - "conteudo/materias/**"
+
+concurrency:
+  group: gramatica-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  corrigir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lingua: [en, es, fr, de, pt, ja]
+    name: gramática ${{ matrix.lingua }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/languagetool
+          key: languagetool-stable-1
+      - name: LanguageTool
+        run: |
+          if ! ls ~/languagetool/*/languagetool-server.jar > /dev/null 2>&1; then
+            mkdir -p ~/languagetool
+            curl -fsSL --retry 3 -o /tmp/lt.zip https://languagetool.org/download/LanguageTool-stable.zip \
+              || curl -fsSL --retry 3 -o /tmp/lt.zip https://languagetool.org/download/LanguageTool-6.6.zip
+            unzip -q /tmp/lt.zip -d ~/languagetool
+          fi
+          ls ~/languagetool
+          cd ~/languagetool/*/
+          nohup java -Xmx6g -cp "languagetool-server.jar" org.languagetool.server.HTTPServer --port 8081 > /tmp/lt.log 2>&1 &
+          for i in $(seq 60); do curl -fs "http://127.0.0.1:8081/v2/languages" > /dev/null && exit 0; sleep 2; done
+          tail -50 /tmp/lt.log; exit 1
+      - name: Corrigir
+        run: |
+          node conteudo/ferramentas/para-gramatica.mjs /tmp/frases.jsonl ${{ matrix.lingua }}
+          node conteudo/ferramentas/gramatica.mjs /tmp/frases.jsonl ${{ matrix.lingua }} gramatica-${{ matrix.lingua }}.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gramatica ${{ matrix.lingua }}
+          path: gramatica-*.jsonl
+          retention-days: 14

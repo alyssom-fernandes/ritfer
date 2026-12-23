@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { RAIZ } from "./conferir.mjs";
+import { cortar } from "./frases.mjs";
 
 const VELHO = join(RAIZ, "ui", "public", "pacotes", "en"), EN = join(RAIZ, "conteudo", "en");
 if (!process.argv.includes("--de-novo")) { console.error("o inglês já foi convertido; veja o topo do arquivo"); process.exit(1); }
@@ -29,18 +30,7 @@ const antigo = existsSync(join(VELHO, "textos.json")) ? VELHO : null;
 if (!antigo) throw new Error("o pacote antigo do inglês não está mais aqui: a fonte já é conteudo/en");
 
 // ---------- frases ----------
-const ABREV = /(?<![\p{L}\d])(Mr|Mrs|Ms|Dr|St|Jr|Sr|Sra|Dra|Profa?|Sta|vs|etc|Gen|Gov|Sen|Rep|Lt|Col|Capt|U\.S|U\.N|U\.K|D\.C|[A-HJ-Z])\.$/u;
-/** corta um parágrafo em frases: não para em "Mr." nem em "9:30 a.m. on", nem antes de "disse ela" */
-export function cortar(p) {
-  const t = p.trim().replace(/\s+/g, " "), out = []; let de = 0;
-  for (const m of t.matchAll(/[.!?…]+["”’')\]]*(?=\s|$)/g)) {
-    const ate = m.index + m[0].length, resto = t.slice(ate).trimStart();
-    if (/^(["“'‘(—–-]\s*)?\p{Ll}/u.test(resto) || (/["”]$/.test(m[0]) && /^I (said|say|asked|ask|answered|thought|shouted|replied)[.]/.test(resto)) || (m[0] === "." && ABREV.test(t.slice(de, ate))) || (/\b[ap]\.m\.$/.test(t.slice(de, ate)) && !/^["“]?[A-Z]/.test(resto)) || (/\bNo\.$/.test(t.slice(de, ate)) && /^\d/.test(resto))) continue;
-    out.push(t.slice(de, ate).trim()); de = ate;
-  }
-  if (t.slice(de).trim()) out.push(t.slice(de).trim());
-  return out;
-}
+export { cortar };
 /** "— Omar, levanta! — diz ela. — Está na hora." vira “Omar, levanta!”, diz ela. “Está na hora.” */
 export function aspas(linha) {
   if (!/^—\s*/.test(linha)) return linha.replace(/"([^"]*)"/g, "“$1”");
