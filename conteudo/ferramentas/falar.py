@@ -5,12 +5,15 @@
 # Uso: python falar.py LISTA.jsonl SAIDA [parte/total]
 #   LISTA: uma fala por linha: {"k": chave, "voz": "ef_dora", "t": "texto", "v": 1.0, "kbps": 32, "le": "leitura"}
 #          (v, kbps e le são opcionais; "le" é o texto que a voz lê quando ele difere do que se mostra)
+#          "outras": ["voz", …] são as vozes a experimentar quando a primeira não acerta: só para palavra solta,
+#          porque numa conversa ou num texto a voz não pode trocar no meio
 #   SAIDA/<k>.mp3 e SAIDA/relatorio-<parte>.jsonl (o que o reconhecedor ouviu e a taxa de erro)
 # Vozes: Kokoro-82M (Apache-2.0) pelo nome; "ef_dora+if_sara" mistura os dois timbres em partes iguais e
 #        "ef_dora*0+if_sara" usa só o segundo, com a pronúncia da língua do primeiro ("*n" é o peso);
 #        "piper:<modelo>" usa um modelo do Piper na pasta de modelos ("#n" escolhe o falante).
 # Variáveis: RITFER_MODELOS (pasta com kokoro-v1.0.onnx, voices-v1.0.bin e os modelos do Piper),
-#            RITFER_OUVIR=0 desliga a conferência, RITFER_WHISPER (padrão "small").
+#            RITFER_OUVIR=0 desliga a conferência, RITFER_WHISPER (padrão "small"),
+#            RITFER_TENTATIVAS (padrão 3): quantas vezes refazer uma fala que o reconhecedor não entendeu.
 # Roda no GitHub (.github/workflows/audio.yml) e no PC. Pula o que já existe em SAIDA.
 import json
 import os
@@ -129,13 +132,16 @@ APOIO = {"es": "La palabra es", "fr": "Le mot est", "de": "Das Wort ist", "en": 
 _apoio = {}
 
 
-def ouvir_curta(a, taxa, lingua, voz, alvo):
+def ouvir_curta(a, taxa, lingua, voz, texto):
     if (voz, lingua) not in _apoio:
         b, tb = sintetizar(voz, APOIO[lingua], 1.0)
-        _apoio[voz, lingua] = (aparar(np.asarray(b, dtype=np.float32), tb), normal(ouvir(aparar(np.asarray(b, dtype=np.float32), tb), tb, lingua), lingua))
+        b = aparar(np.asarray(b, dtype=np.float32), tb)
+        _apoio[voz, lingua] = (b, ouvir(b, tb, lingua).rstrip(". "))
     b, antes = _apoio[voz, lingua]
     ouviu = ouvir(np.concatenate([b, np.zeros(int(taxa * 0.3), np.float32), a]), taxa, lingua)
-    return distancia(antes + alvo, normal(ouviu, lingua)) / max(1, len(alvo)), ouviu
+    # o erro é da palavra, não da frase de apoio inteira
+    alvo, frase = normal(texto, lingua), normal(antes, lingua)
+    return quanto_errou(antes + " " + texto, ouviu, lingua) * len(frase + alvo) / max(1, len(alvo)), ouviu
 
 
 POR_CENTO = {"es": " por ciento ", "fr": " pour cent ", "de": " prozent ", "en": " percent "}
@@ -171,6 +177,45 @@ def normal(t, lingua):
     return "".join(c for c in t if c.isalnum())
 
 
+# A mesma fala tem mais de uma escrita ("C'est sale" e "C'est salle", "7h30" e "sept heures et demie"): o que
+# vale é o som. As duas viram fonemas do espeak, e a vogal aberta e a fechada contam como uma.
+ESPEAK = {"es": "es-419", "fr": "fr-fr", "de": "de", "en": "en-us"}
+HORAS = {"fr": " heures ", "de": " Uhr ", "es": " horas ", "en": " "}
+JUNTA = str.maketrans({"ɛ": "e", "ɔ": "o", "œ": "ø", "ə": None, "ɡ": "g", "ː": None, "‿": None, "-": None, " ": None, "ˈ": None, "ˌ": None})
+
+
+_espeak = {}
+
+
+def som(t, lingua):
+    if lingua not in _espeak:
+        import espeakng_loader
+        from phonemizer.backend import EspeakBackend
+        from phonemizer.backend.espeak.wrapper import EspeakWrapper
+        EspeakWrapper.set_library(espeakng_loader.get_library_path())
+        EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
+        _espeak[lingua] = EspeakBackend(ESPEAK[lingua], preserve_punctuation=False, with_stress=False, language_switch="remove-flags")
+    h = HORAS[lingua]
+    t = re.sub(r"(\d+)\s*h\s*(\d+)", rf"\1{h}\2", t) if lingua == "fr" else re.sub(r"(\d+)[:.](\d\d)\s*(?:Uhr)?(?!\d)", rf"\1{h}\2", t)
+    if lingua == "fr":
+        t = re.sub(r"(\d)\s*h\b", r"\1 heures", t).replace(" et demie", " 30").replace("M. ", "monsieur ").replace("Mme ", "madame ")
+        t = re.sub(r"\b(?:septante|soixante[- ]dix)\b", "70", t)
+    t = re.sub(r"(\d+)[,.](\d\d)\s*€", r"\1 euros \2", t).replace("€", " euros ").replace("m²", " mètres carrés " if lingua == "fr" else " m² ")
+    t = re.sub(r"(?<=\d)[- ](?=\d)", " ", t)
+    f = _espeak[lingua].phonemize([t], strip=True)
+    return (f[0] if f else "").replace("œ̃", "ɛ̃").translate(JUNTA)
+
+
+def quanto_errou(texto, ouviu, lingua):
+    """O menor entre a diferença das letras e a dos sons, de 0 a 1."""
+    alvo = normal(texto, lingua)
+    erro = distancia(alvo, normal(ouviu, lingua)) / max(1, len(alvo))
+    if erro and lingua in ESPEAK:
+        a = som(texto, lingua)
+        erro = min(erro, distancia(a, som(ouviu, lingua)) / max(1, len(a)))
+    return erro
+
+
 def distancia(a, b):
     ant = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -181,6 +226,10 @@ def distancia(a, b):
     return ant[-1]
 
 
+# a mesma fala um pouco mais devagar ou mais depressa sai com outra articulação
+FATORES = [1.0, 0.93, 1.06, 0.88, 0.97, 1.03, 0.9, 0.95]
+
+
 def main():
     lista, saida = sys.argv[1], sys.argv[2]
     parte, total = (int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "1/1").split("/"))
@@ -189,6 +238,7 @@ def main():
         falas = [json.loads(x) for x in f if x.strip()]
     falas = falas[parte - 1::total]
     conferir = os.environ.get("RITFER_OUVIR", "1") != "0"
+    tentativas = int(os.environ.get("RITFER_TENTATIVAS", "3"))
     t0 = time.time()
     seg_voz = seg_ouvir = seg_audio = 0.0
     refeitas = ruins = novas = 0
@@ -199,9 +249,10 @@ def main():
                 continue
             lingua = x.get("l") or (x["voz"][6:8] if x["voz"].startswith("piper:") else LINGUA_DE.get(x["voz"][0], "en"))
             base, melhor = float(x.get("v", 1.0)), None
-            for tentativa, fator in enumerate([1.0, 0.93, 1.06]):
+            jeitos = [(x["voz"], f) for f in FATORES[:tentativas]] + [(v, f) for v in x.get("outras", []) for f in FATORES[:3]]
+            for tentativa, (voz, fator) in enumerate(jeitos):
                 t = time.time()
-                a, taxa = sintetizar(x["voz"], x.get("le") or x["t"], base * fator)
+                a, taxa = sintetizar(voz, x.get("le") or x["t"], base * fator)
                 a = aparar(np.asarray(a, dtype=np.float32), taxa)
                 seg_voz += time.time() - t
                 erro, ouviu = 0.0, None
@@ -209,23 +260,22 @@ def main():
                     t = time.time()
                     ouviu = ouvir(a, taxa, lingua)
                     seg_ouvir += time.time() - t
-                    alvo = normal(x["t"], lingua)
-                    erro = distancia(alvo, normal(ouviu, lingua)) / max(1, len(alvo))
-                    if erro > 0.12 and len(alvo) <= (6 if lingua == "ja" else 12) and lingua in APOIO:
-                        com, outra = ouvir_curta(a, taxa, lingua, x["voz"], alvo)
+                    erro = quanto_errou(x["t"], ouviu, lingua)
+                    if erro > 0.12 and len(normal(x["t"], lingua)) <= (6 if lingua == "ja" else 12) and lingua in APOIO:
+                        com, outra = ouvir_curta(a, taxa, lingua, voz, x["t"])
                         if com < erro:
                             erro, ouviu = com, outra
                 if melhor is None or erro < melhor[0]:
-                    melhor = (erro, ouviu, a, taxa, tentativa)
+                    melhor = (erro, ouviu, a, taxa, tentativa, voz)
                 if erro <= 0.12:
                     break
-            erro, ouviu, a, taxa, tentativa = melhor
+            erro, ouviu, a, taxa, tentativa, voz = melhor
             refeitas += tentativa > 0
             ruins += erro > 0.12
             novas += 1
             seg_audio += len(a) / taxa
             gravar_mp3(a, taxa, destino, int(x.get("kbps", 32)))
-            rel.write(json.dumps({"k": x["k"], "voz": x["voz"], "t": x["t"], "ouviu": ouviu, "erro": round(erro, 3), "ms": round(1000 * len(a) / taxa)}, ensure_ascii=False) + "\n")
+            rel.write(json.dumps({"k": x["k"], "voz": voz, "t": x["t"], "ouviu": ouviu, "erro": round(erro, 3), "ms": round(1000 * len(a) / taxa)}, ensure_ascii=False) + "\n")
             if i % 50 == 0:
                 print(f"{i}/{len(falas)} em {time.time() - t0:.0f} s", flush=True)
     print(f"pronto: {novas} falas, {seg_audio / 60:.1f} min de áudio, voz {seg_voz:.0f} s, conferência {seg_ouvir:.0f} s, total {time.time() - t0:.0f} s; {refeitas} melhoraram na segunda ou terceira tentativa, {ruins} acima de 12% de erro", flush=True)

@@ -1,7 +1,8 @@
 name: audio
 
 # Gera a voz do conteúdo (Kokoro e Piper), confere com o Whisper e junta em lotes.
-# O que gerar está em conteudo/audio/pedido.json: {"nome": "es", "lista": "conteudo/audio/es.jsonl", "partes": 12}.
+# O que gerar está em conteudo/audio/pedido.json: {"nome": "es", "lista": "conteudo/audio/es.jsonl", "partes": 12};
+# para refazer o que saiu ruim, "ouvinte" (um reconhecedor maior) e "tentativas" (quantas vezes por fala).
 # O resultado sai como artefato ("lotes <nome>"); nada é publicado daqui.
 on:
   push:
@@ -19,6 +20,8 @@ jobs:
       lista: ${{ steps.p.outputs.lista }}
       total: ${{ steps.p.outputs.total }}
       partes: ${{ steps.p.outputs.partes }}
+      ouvinte: ${{ steps.p.outputs.ouvinte }}
+      tentativas: ${{ steps.p.outputs.tentativas }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -26,7 +29,7 @@ jobs:
           node -e '
             const p = JSON.parse(require("fs").readFileSync("conteudo/audio/pedido.json", "utf8"));
             const n = p.partes ?? 1;
-            console.log(`nome=${p.nome}\nlista=${p.lista}\ntotal=${n}\npartes=${JSON.stringify([...Array(n)].map((_, i) => i + 1))}`);
+            console.log(`nome=${p.nome}\nlista=${p.lista}\ntotal=${n}\npartes=${JSON.stringify([...Array(n)].map((_, i) => i + 1))}\nouvinte=${p.ouvinte ?? "small"}\ntentativas=${p.tentativas ?? 3}`);
           ' >> "$GITHUB_OUTPUT"
 
   falar:
@@ -42,6 +45,8 @@ jobs:
     env:
       RITFER_MODELOS: ${{ github.workspace }}/modelos
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
+      RITFER_WHISPER: ${{ needs.plano.outputs.ouvinte }}
+      RITFER_TENTATIVAS: ${{ needs.plano.outputs.tentativas }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
