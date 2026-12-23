@@ -44,8 +44,9 @@ export function falar(d) {
     if (!ja) falas.set(k, { k, ...f, g: grupo, caixa });
     return k;
   };
+  // `so`: as vozes que servem a este item ("go two blocks" não combina com sotaque britânico)
   const papeis = (x) => {
-    const usadas = new Set(), out = {};
+    const usadas = new Set(), out = {}, todas = x.so ?? Object.keys(vozes), doGenero = (g) => { const l = todas.filter((v) => vozes[v].genero === g); return l.length ? l : todas; };
     for (const [n, g] of Object.entries(x.vozes ?? {})) {
       const c = doGenero(g), livres = c.filter((v) => !usadas.has(v));
       usadas.add((out[n] = escolhe(livres.length ? livres : c, x.id + n)));

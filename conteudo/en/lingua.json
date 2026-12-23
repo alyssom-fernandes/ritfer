@@ -1,0 +1,26 @@
+{
+  "lingua": "en",
+  "nome": "Inglês",
+  "propria": "English",
+  "regiao": "Estados Unidos, com duas vozes britânicas",
+  "escrita": "latina",
+  "vozSistema": ["en-US", "en-GB", "en-AU", "en-CA", "en"],
+  "vozes": {
+    "af_heart": { "nome": "Heart", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "af_sarah": { "nome": "Sarah", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "bf_emma": { "nome": "Emma", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "am_michael": { "nome": "Michael", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "am_adam": { "nome": "Adam", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "bm_george": { "nome": "George", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" }
+  },
+  "fontes": [
+    { "nome": "Ritfer", "url": "https://github.com/alyssom-fernandes/ritfer", "licenca": "CC0 1.0", "usa": "textos, diálogos, situações, contrastes e exercícios" },
+    { "nome": "StoryWeaver", "url": "https://storyweaver.org.in", "licenca": "CC BY 4.0", "usa": "histórias curtas, com os autores em cada uma" },
+    { "nome": "African Storybook", "url": "https://africanstorybook.org", "licenca": "CC BY 4.0", "usa": "histórias curtas, com os autores em cada uma" },
+    { "nome": "VOA Learning English", "url": "https://learningenglish.voanews.com", "licenca": "domínio público", "usa": "notícias em inglês mais simples" },
+    { "nome": "Tatoeba", "url": "https://tatoeba.org", "licenca": "CC BY 2.0 FR", "usa": "frases com tradução e ditado, com o autor de cada uma", "versao": "exportação de 19/12/2026" },
+    { "nome": "Wiktionary em inglês e em português", "url": "https://kaikki.org", "licenca": "CC BY-SA 4.0", "usa": "dicionário, pronúncia e formas, extraídos pelo Kaikki", "versao": "dezembro de 2026" },
+    { "nome": "wordfreq", "url": "https://github.com/rspeer/wordfreq", "licenca": "CC BY-SA 4.0", "usa": "ordem das palavras mais comuns", "versao": "3.1.1" },
+    { "nome": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licenca": "Apache-2.0", "usa": "vozes" }
+  ]
+}
