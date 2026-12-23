@@ -1,0 +1,810 @@
+[
+ {
+  "id": "registro-b2-01",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "registro",
+  "genero": "cena",
+  "titulo": "Hiermit fordere ich Sie auf",
+  "titulo_pt": "Venho por meio desta exigir",
+  "lugar": "Kassel",
+  "nomes": [
+   "Nadine",
+   "Bruno"
+  ],
+  "vozes": {
+   "Nadine": "f",
+   "Bruno": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Seit drei Wochen steht ein rostiges Fahrrad vor Nadines Kellertür, und nun reicht es ihr.",
+      "Há três semanas há uma bicicleta enferrujada na frente da porta do depósito da Nadine, e agora chega."
+     ],
+     [
+      "Sie tippt am Küchentisch einen Brief, der sich gewaschen hat.",
+      "Na mesa da cozinha, ela digita uma carta de respeito."
+     ],
+     [
+      "„Sehr geehrter Herr Lindner, hiermit fordere ich Sie auf, Ihr Fahrzeug bis Freitag zu entfernen.",
+      "“Prezado senhor Lindner, venho por meio desta solicitar que retire seu veículo até sexta-feira."
+     ],
+     [
+      "Andernfalls sehe ich mich gezwungen, die Hausverwaltung einzuschalten.“",
+      "Caso contrário, ver-me-ei obrigada a acionar a administradora.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sie liest den Text zweimal, findet ihn großartig und klingelt im dritten Stock, um ihn persönlich zu überreichen.",
+      "Ela lê o texto duas vezes, acha magnífico e toca a campainha do terceiro andar para entregar em mãos."
+     ],
+     [
+      "Die Tür geht auf, und vor ihr steht ein Mann in Jogginghose, der eine Müslischale hält.",
+      "A porta se abre, e diante dela está um homem de calça de moletom segurando uma tigela de granola."
+     ],
+     [
+      "Er schaut sie an, dann den Brief, dann wieder sie.",
+      "Ele olha para ela, depois para a carta, depois para ela de novo."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Nadine?",
+      "Nadine?"
+     ],
+     [
+      "Nadine aus der 9b?",
+      "A Nadine da turma 9b?"
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Bruno?!",
+      "Bruno?!"
+     ],
+     [
+      "Du bist der Herr Lindner?",
+      "Você é o senhor Lindner?"
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Leider.",
+      "Infelizmente."
+     ],
+     [
+      "Komm rein, ich hab Kaffee, oder so was Ähnliches.",
+      "Entra, tem café, ou alguma coisa parecida."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Nadine will den Brief unauffällig in die Tasche stecken, aber Bruno hat ihn schon in der Hand.",
+      "Nadine tenta enfiar a carta na bolsa como quem não quer nada, mas Bruno já está com ela na mão."
+     ],
+     [
+      "Er liest laut und macht dazu die Stimme eines Richters.",
+      "Lê em voz alta, fazendo voz de juiz."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "„Ich sehe mich gezwungen.“",
+      "“Ver-me-ei obrigada.”"
+     ],
+     [
+      "Alter, wer redet denn so?",
+      "Cara, quem é que fala desse jeito?"
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Na, Leute, die ein Fahrrad vor der Tür haben.",
+      "Ué, gente que tem uma bicicleta na frente da porta."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Das Ding ist total hinüber, das weiß ich auch.",
+      "Aquilo está um caco, isso eu sei."
+     ],
+     [
+      "Ich wollte es seit Ewigkeiten zum Schrottplatz bringen, aber ich krieg's einfach nicht gebacken.",
+      "Faz séculos que quero levar para o ferro-velho, mas simplesmente não consigo me mexer."
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Freitag, mein Lieber, fahren wir zusammen hin.",
+      "Sexta-feira, meu querido, a gente vai junto."
+     ],
+     [
+      "Sonst schalte ich die Hausverwaltung ein.",
+      "Senão eu aciono a administradora."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Jetzt reicht's aber.",
+      "Agora já deu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er lacht so, dass die Milch aus der Schale schwappt.",
+      "Ele ri tanto que o leite transborda da tigela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "rostiges",
+    "pt": "enferrujada"
+   },
+   {
+    "t": "entfernen",
+    "pt": "retirar"
+   },
+   {
+    "t": "Andernfalls",
+    "pt": "caso contrário"
+   },
+   {
+    "t": "hinüber",
+    "pt": "estragada"
+   },
+   {
+    "t": "Schrottplatz",
+    "pt": "ferro-velho"
+   },
+   {
+    "t": "schwappt",
+    "pt": "transborda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Warum schreibt Nadine den Brief?",
+    "o": [
+     "Weil der Nachbar nachts zu laut ist",
+     "Weil ein Fahrrad ihren Keller blockiert",
+     "Weil die Hausverwaltung nicht antwortet"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Woher kennt Bruno Nadine?",
+    "o": [
+     "Aus der Schulzeit",
+     "Aus der Hausverwaltung",
+     "Aus einem Büro"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was zeigt Nadines letzter Satz?",
+    "o": [
+     "Sie hat vor, Bruno wirklich anzuzeigen",
+     "Sie versteht den Witz von Bruno nicht",
+     "Sie benutzt die steife Formel jetzt als Scherz"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "registro-b2-02",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "registro",
+  "genero": "carta",
+  "titulo": "Ein Plädoyer für das Sie",
+  "titulo_pt": "Em defesa do “o senhor”",
+  "lugar": "Freiburg",
+  "nomes": [
+   "Anselm"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Mitbewohnerinnen und Mitbewohner der Hausnummer 14,",
+      "Caros moradores e moradoras do número 14,"
+     ],
+     [
+      "seit dem Hoffest liegt der Vorschlag auf dem Tisch, im Haus das Sie abzuschaffen.",
+      "desde a festa no pátio está na mesa a proposta de abolir o “Sie” no prédio."
+     ],
+     [
+      "Ich bin dagegen, und ich möchte begründen, warum.",
+      "Sou contra, e quero explicar por quê."
+     ],
+     [
+      "Das Sie ist kein Zeichen von Kälte, sondern ein Zaun mit Gartentor.",
+      "O “Sie” não é sinal de frieza, e sim uma cerca com portãozinho."
+     ],
+     [
+      "Man kann es jederzeit öffnen, aber man muss nicht.",
+      "A gente pode abrir quando quiser, mas não é obrigado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Wer sagt: „Sie haben gestern um halb eins gestaubsaugt“, klingt sachlich.",
+      "Quem diz “o senhor passou o aspirador ontem à meia-noite e meia” soa objetivo."
+     ],
+     [
+      "Wer sagt: „Du hast gestern um halb eins gestaubsaugt“, klingt, als wolle er sich scheiden lassen.",
+      "Quem diz “você passou o aspirador ontem à meia-noite e meia” parece que quer o divórcio."
+     ],
+     [
+      "Je freundlicher das Haus, desto gefährlicher wird das Du, denn unter Freunden traut sich niemand mehr, sich zu beschweren.",
+      "Quanto mais amigável o prédio, mais perigoso fica o “du”, porque entre amigos ninguém mais tem coragem de reclamar."
+     ],
+     [
+      "Außerdem hätte ich Herrn Demir im Erdgeschoss niemals um sein Bügeleisen bitten können, wenn wir schon beim zweiten Treffen zum Du übergegangen wären; so blieb es ein höfliches Geschäft, und er hat es pünktlich zurückbekommen.",
+      "Além disso, eu jamais teria conseguido pedir o ferro de passar ao senhor Demir do térreo se a gente tivesse passado para o “du” já no segundo encontro; assim continuou um trato cortês, e o ferro voltou no prazo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Allerdings will ich nicht stur sein.",
+      "Mas não quero ser cabeça-dura."
+     ],
+     [
+      "Wer mit mir nachts im Keller steht und mit Eimern gegen den Wasserrohrbruch kämpft, darf mich danach Anselm nennen.",
+      "Quem passar a noite comigo no porão lutando com baldes contra um cano estourado pode depois me chamar de Anselm."
+     ],
+     [
+      "Das ist am vergangenen Sonntag mit zwei Personen passiert, und ich habe mich, ehrlich gesagt, sehr gefreut.",
+      "Isso aconteceu no domingo passado com duas pessoas, e, para ser sincero, fiquei muito contente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Trotzdem sollte niemand das Du verordnen.",
+      "Mesmo assim, ninguém deveria impor o “du” por decreto."
+     ],
+     [
+      "Nähe entsteht nicht durch einen Aushang neben den Briefkästen, sondern dadurch, dass man einander die Tür aufhält, Pakete annimmt und im richtigen Moment wegschaut.",
+      "Proximidade não nasce de um aviso ao lado das caixas de correio, e sim de segurar a porta um para o outro, receber pacotes e desviar o olhar na hora certa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Mit vorzüglicher Hochachtung",
+      "Com a mais elevada consideração,"
+     ],
+     [
+      "Ihr Anselm Keller, 2. Stock",
+      "seu Anselm Keller, 2º andar"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "P.S. Katja und Murat: Ihr bekommt die Gummistiefel morgen zurück.",
+      "P.S.: Katja e Murat: amanhã eu devolvo as botas de borracha de vocês."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "abzuschaffen",
+    "pt": "abolir"
+   },
+   {
+    "t": "Zaun",
+    "pt": "cerca"
+   },
+   {
+    "t": "gestaubsaugt",
+    "pt": "passou aspirador"
+   },
+   {
+    "t": "Bügeleisen",
+    "pt": "ferro de passar"
+   },
+   {
+    "t": "Wasserrohrbruch",
+    "pt": "cano estourado"
+   },
+   {
+    "t": "stur",
+    "pt": "cabeça-dura"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Welche Position vertritt Anselm?",
+    "o": [
+     "Das Hoffest soll künftig ausfallen",
+     "Nachts darf niemand mehr staubsaugen",
+     "Im Haus soll man beim Sie bleiben"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wie beschreibt er das Sie?",
+    "o": [
+     "Als Mauer ohne Fenster",
+     "Als Zaun mit einem Tor",
+     "Als Geschäft mit Zinsen"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was verrät das P.S.?",
+    "o": [
+     "Mit Katja und Murat ist er nun beim Du",
+     "Die beiden sind kürzlich ausgezogen",
+     "Er hat die Stiefel heimlich behalten"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "hipoteses-b2-01",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "hipoteses",
+  "genero": "dialogo",
+  "titulo": "Das Haus am Deich",
+  "titulo_pt": "A casa junto ao dique",
+  "lugar": "Cuxhaven",
+  "nomes": [
+   "Lore",
+   "Achim"
+  ],
+  "vozes": {
+   "Lore": "f",
+   "Achim": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lore und Achim gehen am Deich entlang, wie jeden Sonntag, und bleiben vor dem kleinen roten Haus stehen.",
+      "Lore e Achim caminham pelo dique, como todo domingo, e param diante da casinha vermelha."
+     ],
+     [
+      "Vor fünfzehn Jahren hätten sie es kaufen können, für den Preis eines guten Autos.",
+      "Há quinze anos eles poderiam tê-la comprado pelo preço de um bom carro."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Schau mal, die Fensterläden sind jetzt blau.",
+      "Olha, as venezianas agora são azuis."
+     ],
+     [
+      "Wenn wir damals Ja gesagt hätten, säßen wir jetzt da oben auf der Terrasse.",
+      "Se a gente tivesse dito sim na época, estaria agora sentado ali em cima no terraço."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Und hätten ein neues Dach bezahlt, eine neue Heizung und eine Abwasserleitung, die im Sommer stinkt.",
+      "E teria pago um telhado novo, um aquecimento novo e um encanamento de esgoto que fede no verão."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Du hast gesagt, es riecht nach Feuchtigkeit.",
+      "Você disse que estava com cheiro de umidade."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Es hat nach Feuchtigkeit gerochen!",
+      "E estava mesmo com cheiro de umidade!"
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Es hat nach Äpfeln gerochen, die alte Frau hatte welche im Flur.",
+      "Estava com cheiro de maçã, a velhinha tinha maçãs no corredor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Aus dem Haus kommt ein junger Mann mit einem Kind auf dem Arm und winkt freundlich.",
+      "Da casa sai um rapaz com uma criança no colo e acena, simpático."
+     ],
+     [
+      "Achim winkt zurück, etwas zu lange.",
+      "Achim acena de volta, um pouco demais."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Vielleicht hätte ich mich nicht so anstellen sollen.",
+      "Talvez eu não devesse ter feito tanto drama."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Vielleicht.",
+      "Talvez."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Aber dann hätten wir die Reise nach Island nie gemacht.",
+      "Mas aí a gente nunca teria feito a viagem à Islândia."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Du hast dort sechs Tage lang gefroren und jeden Abend nach Hause telefoniert.",
+      "Lá você passou seis dias com frio e ligou para casa toda noite."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Ich würde trotzdem nichts anders machen.",
+      "Mesmo assim eu não mudaria nada."
+     ],
+     [
+      "Na ja, fast nichts.",
+      "Bom, quase nada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der junge Mann ruft über den Zaun, ob sie kurz die Leiter halten könnten, die Dachrinne sei wieder voll.",
+      "O rapaz grita por cima da cerca, perguntando se eles podem segurar a escada um instante, porque a calha está cheia de novo."
+     ],
+     [
+      "Achim sieht Lore an und grinst zum ersten Mal an diesem Nachmittag.",
+      "Achim olha para Lore e, pela primeira vez na tarde, abre um sorriso."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Siehst du?",
+      "Viu só?"
+     ],
+     [
+      "Die Rinne wäre jetzt meine.",
+      "Essa calha agora seria minha."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Sie wäre unsere, und du würdest sie trotzdem nicht sauber machen.",
+      "Seria nossa, e você não limparia do mesmo jeito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Deich",
+    "pt": "dique"
+   },
+   {
+    "t": "Abwasserleitung",
+    "pt": "esgoto"
+   },
+   {
+    "t": "Feuchtigkeit",
+    "pt": "umidade"
+   },
+   {
+    "t": "anstellen",
+    "pt": "fazer drama"
+   },
+   {
+    "t": "Dachrinne",
+    "pt": "calha"
+   },
+   {
+    "t": "grinst",
+    "pt": "sorri"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber sprechen die beiden?",
+    "o": [
+     "Über ein Haus, das sie nicht gekauft haben",
+     "Über eine Reise, die sie bald planen",
+     "Über ein Haus, das sie jetzt verkaufen"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wonach roch es laut Lore damals?",
+    "o": [
+     "Nach Fisch vom Hafen",
+     "Nach nassem Holz",
+     "Nach Äpfeln im Flur"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum grinst Achim am Ende?",
+    "o": [
+     "Der junge Mann lädt ihn zum Essen ein",
+     "Die volle Dachrinne gibt ihm recht",
+     "Lore will nun doch Island besuchen"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "hipoteses-b2-02",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "hipoteses",
+  "genero": "diario",
+  "titulo": "Das Klavier",
+  "titulo_pt": "O piano",
+  "lugar": "Görlitz",
+  "nomes": [
+   "Oskar"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sonntag, halb elf abends.",
+      "Domingo, dez e meia da noite."
+     ],
+     [
+      "Über mir spielt Herr Novak wieder denselben Walzer, und jedes Mal stolpert er an derselben Stelle.",
+      "Em cima de mim, o senhor Novak toca de novo a mesma valsa, e toda vez tropeça no mesmo trecho."
+     ],
+     [
+      "Ich habe mitgezählt: heute elfmal.",
+      "Contei: hoje foram onze vezes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dabei hätte dieses Klavier eigentlich bei mir stehen sollen.",
+      "E pensar que esse piano devia estar na minha casa."
+     ],
+     [
+      "Als die alte Frau Seifert auszog, fragte sie mich im April, ob ich es haben wolle, umsonst, ich müsse nur zwei Träger bezahlen.",
+      "Quando a velha dona Seifert se mudou, em abril, ela me perguntou se eu o queria, de graça, só teria que pagar dois carregadores."
+     ],
+     [
+      "Ich sagte, dafür hätte ich keinen Platz und spielen könne ich auch nicht.",
+      "Eu disse que não tinha espaço e que nem sabia tocar."
+     ],
+     [
+      "„Ach, Oskar“, sagte sie, „ein Zimmer ohne Klavier ist doch nur ein Zimmer.“",
+      "“Ah, Oskar”, disse ela, “um quarto sem piano é só um quarto.”"
+     ],
+     [
+      "Ich blieb trotzdem beim Nein.",
+      "Mesmo assim mantive o não."
+     ],
+     [
+      "Beides stimmte nur halb.",
+      "As duas coisas eram só meia verdade."
+     ],
+     [
+      "Als Kind habe ich vier Jahre lang Unterricht gehabt, und die Wand im Flur ist leer.",
+      "Quando criança tive quatro anos de aula, e a parede do corredor está vazia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hätte ich Ja gesagt, dann müsste ich jetzt nicht mit Ohrstöpseln im Bett liegen.",
+      "Se eu tivesse dito sim, não estaria agora na cama de tampão no ouvido."
+     ],
+     [
+      "Vielleicht würde ich selbst wieder üben, natürlich nur tagsüber, und wäre ein Nachbar, den alle mögen.",
+      "Talvez eu mesmo voltasse a praticar, só de dia, claro, e fosse um vizinho de quem todos gostam."
+     ],
+     [
+      "Vielleicht aber auch nicht, und das Ding wäre nur ein teures Regal für Rechnungen geworden.",
+      "Ou talvez não, e o troço teria virado só uma estante cara para contas a pagar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Heute Nachmittag habe ich Herrn Novak im Treppenhaus getroffen.",
+      "Hoje à tarde encontrei o senhor Novak na escada."
+     ],
+     [
+      "Er entschuldigte sich für den Lärm und meinte, er komme an einer Stelle einfach nicht weiter.",
+      "Ele pediu desculpa pelo barulho e disse que empacou num trecho e não sai disso."
+     ],
+     [
+      "Ich hätte nur nicken müssen.",
+      "Era só eu ter feito que sim com a cabeça."
+     ],
+     [
+      "Stattdessen habe ich gesagt, dass man den vierten Finger nehmen muss, und jetzt soll ich morgen um sieben hinaufkommen.",
+      "Em vez disso, eu disse que é preciso usar o quarto dedo, e agora tenho que subir amanhã às sete."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Unten im Keller liegen noch meine alten Noten, falls die Mäuse sie nicht gefressen haben.",
+      "Lá no porão ainda estão minhas partituras antigas, se os ratos não comeram."
+     ],
+     [
+      "Ich habe keine Ahnung, ob ich noch spielen kann.",
+      "Não faço a menor ideia se ainda sei tocar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "stolpert",
+    "pt": "tropeça"
+   },
+   {
+    "t": "umsonst",
+    "pt": "de graça"
+   },
+   {
+    "t": "Träger",
+    "pt": "carregadores"
+   },
+   {
+    "t": "Ohrstöpseln",
+    "pt": "tampões de ouvido"
+   },
+   {
+    "t": "üben",
+    "pt": "praticar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in dem Eintrag?",
+    "o": [
+     "Um eine Wohnung, die Oskar verlassen will",
+     "Um ein Klavier, das Oskar abgelehnt hat",
+     "Um einen Nachbarn, der ausziehen will"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum lehnte er das Klavier damals ab?",
+    "o": [
+     "Angeblich hatte er keinen Platz und konnte nicht spielen",
+     "Frau Seifert wollte zu viel Geld dafür",
+     "Die Träger hatten im April keine Zeit"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was bedeutet Oskars Antwort im Treppenhaus für ihn?",
+    "o": [
+     "Er darf das Klavier jetzt mitnehmen",
+     "Er bekommt den Lärm endlich los",
+     "Er muss nun beweisen, dass er spielen kann"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ }
+]

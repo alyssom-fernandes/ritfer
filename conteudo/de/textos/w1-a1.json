@@ -1,0 +1,2462 @@
+[
+ {
+  "id": "saudar-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Moin am Abend",
+  "titulo_pt": "Moin à noite",
+  "lugar": "Cuxhaven",
+  "nomes": [
+   "Achim",
+   "Lore"
+  ],
+  "vozes": {
+   "Achim": "m",
+   "Lore": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Es ist neun Uhr abends am Hafen in Cuxhaven.",
+      "São nove da noite no porto de Cuxhaven."
+     ],
+     [
+      "Achim kauft ein Fischbrötchen.",
+      "Achim compra um sanduíche de peixe."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Moin!",
+      "Moin!"
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Moin?",
+      "Moin?"
+     ],
+     [
+      "Es ist doch schon Abend!",
+      "Mas já é de noite!"
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Hier sagt man immer Moin.",
+      "Aqui a gente fala moin o tempo todo."
+     ],
+     [
+      "Morgens, mittags und nachts.",
+      "De manhã, ao meio-dia e de madrugada."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Und zum Abschied?",
+      "E na despedida?"
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Tschüss.",
+      "Tchau."
+     ],
+     [
+      "Oder einfach noch einmal Moin.",
+      "Ou simplesmente moin de novo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Achim nimmt das Brötchen und bezahlt.",
+      "Achim pega o sanduíche e paga."
+     ],
+     [
+      "Beim Gehen dreht er sich um.",
+      "Já saindo, ele se vira."
+     ]
+    ]
+   },
+   {
+    "q": "Achim",
+    "f": [
+     [
+      "Danke, moin und gute Nacht!",
+      "Obrigado, moin e boa noite!"
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Jetzt übertreiben Sie aber.",
+      "Agora o senhor está exagerando."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Hafen",
+    "pt": "porto"
+   },
+   {
+    "t": "Abschied",
+    "pt": "despedida"
+   },
+   {
+    "t": "dreht er sich um",
+    "pt": "se vira"
+   },
+   {
+    "t": "übertreiben",
+    "pt": "exagerar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a conversa?",
+    "o": [
+     "Sobre quando se diz moin",
+     "Sobre o preço do peixe",
+     "Sobre o horário do porto"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que horas são na cena?",
+    "o": [
+     "Nove da manhã",
+     "Meio-dia",
+     "Nove da noite"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Lore diz que Achim exagera?",
+    "o": [
+     "Ele quer pagar o sanduíche duas vezes",
+     "Ele junta duas despedidas e um agradecimento",
+     "Ele volta para comprar outro sanduíche"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Bitte leise",
+  "titulo_pt": "Fale baixo, por favor",
+  "lugar": "Leipzig",
+  "nomes": [
+   "Berta",
+   "Ruben"
+  ],
+  "vozes": {
+   "Berta": "f",
+   "Ruben": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ruben trifft seine Nachbarin im Treppenhaus.",
+      "Ruben encontra a vizinha na escada do prédio."
+     ]
+    ]
+   },
+   {
+    "q": "Ruben",
+    "f": [
+     [
+      "Guten Abend, Frau Berta!",
+      "Boa noite, dona Berta!"
+     ],
+     [
+      "Wie geht es Ihnen?",
+      "Como a senhora está?"
+     ]
+    ]
+   },
+   {
+    "q": "Berta",
+    "f": [
+     [
+      "Pst!",
+      "Psiu!"
+     ],
+     [
+      "Nicht so laut, bitte.",
+      "Não tão alto, por favor."
+     ],
+     [
+      "Mein Enkel schläft.",
+      "Meu neto está dormindo."
+     ]
+    ]
+   },
+   {
+    "q": "Ruben",
+    "f": [
+     [
+      "Oh, Entschuldigung.",
+      "Ah, desculpe."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Jetzt sprechen beide ganz leise.",
+      "Agora os dois falam bem baixinho."
+     ]
+    ]
+   },
+   {
+    "q": "Berta",
+    "f": [
+     [
+      "Danke.",
+      "Obrigada."
+     ],
+     [
+      "Er schläft erst seit zehn Minuten.",
+      "Ele só está dormindo há dez minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Ruben",
+    "f": [
+     [
+      "Dann gehe ich jetzt.",
+      "Então vou indo."
+     ],
+     [
+      "Schönen Abend noch.",
+      "Uma boa noite para a senhora."
+     ]
+    ]
+   },
+   {
+    "q": "Berta",
+    "f": [
+     [
+      "Danke, gleichfalls.",
+      "Obrigada, igualmente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ruben geht die Treppe hinunter.",
+      "Ruben desce a escada."
+     ],
+     [
+      "Oben winkt Berta noch einmal.",
+      "Lá de cima, Berta acena mais uma vez."
+     ]
+    ]
+   },
+   {
+    "q": "Berta",
+    "f": [
+     [
+      "TSCHÜSS, HERR NACHBAR!",
+      "TCHAU, SEU VIZINHO!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Oben weint sofort ein Baby.",
+      "Lá em cima um bebê começa a chorar na hora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Treppenhaus",
+    "pt": "escada do prédio"
+   },
+   {
+    "t": "laut",
+    "pt": "alto"
+   },
+   {
+    "t": "Enkel",
+    "pt": "neto"
+   },
+   {
+    "t": "leise",
+    "pt": "baixinho"
+   },
+   {
+    "t": "weint",
+    "pt": "chora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde os dois se encontram?",
+    "o": [
+     "No ponto de ônibus",
+     "Na escada do prédio",
+     "Numa padaria"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Berta pede a Ruben?",
+    "o": [
+     "Que fale mais baixo",
+     "Que volte mais tarde",
+     "Que leve o neto"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem acorda o bebê?",
+    "o": [
+     "Ruben, com o boa-noite",
+     "A mãe, ao abrir a porta",
+     "A própria Berta, com o tchau"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Schönes Wochenende",
+  "titulo_pt": "Bom fim de semana",
+  "lugar": "Bremen",
+  "nomes": [
+   "Nadine",
+   "Horst"
+  ],
+  "vozes": {
+   "Nadine": "f",
+   "Horst": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Es ist Freitag, fünf Uhr.",
+      "É sexta, cinco horas."
+     ],
+     [
+      "Im Büro machen alle Feierabend.",
+      "No escritório, todo mundo está encerrando o expediente."
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "So, ich gehe.",
+      "Bom, estou indo."
+     ],
+     [
+      "Schönes Wochenende, Horst!",
+      "Bom fim de semana, Horst!"
+     ]
+    ]
+   },
+   {
+    "q": "Horst",
+    "f": [
+     [
+      "Leider nicht.",
+      "Infelizmente não."
+     ],
+     [
+      "Ich arbeite Samstag und Sonntag.",
+      "Eu trabalho sábado e domingo."
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Oh.",
+      "Ah."
+     ],
+     [
+      "Dann einen schönen Montag!",
+      "Então uma boa segunda!"
+     ]
+    ]
+   },
+   {
+    "q": "Horst",
+    "f": [
+     [
+      "Am Montag habe ich frei.",
+      "Segunda eu estou de folga."
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Dann schönes Wochenende am Montag?",
+      "Então bom fim de semana na segunda?"
+     ]
+    ]
+   },
+   {
+    "q": "Horst",
+    "f": [
+     [
+      "Das klingt komisch.",
+      "Isso soa esquisito."
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Was sage ich denn?",
+      "E o que é que eu falo?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Horst denkt kurz nach.",
+      "Horst pensa um pouco."
+     ]
+    ]
+   },
+   {
+    "q": "Horst",
+    "f": [
+     [
+      "Sag einfach tschüss.",
+      "Diz só tchau."
+     ]
+    ]
+   },
+   {
+    "q": "Nadine",
+    "f": [
+     [
+      "Tschüss, Horst.",
+      "Tchau, Horst."
+     ],
+     [
+      "Und viel Spaß am Samstag!",
+      "E divirta-se no sábado!"
+     ]
+    ]
+   },
+   {
+    "q": "Horst",
+    "f": [
+     [
+      "Raus!",
+      "Fora daqui!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Feierabend",
+    "pt": "fim do expediente"
+   },
+   {
+    "t": "Leider",
+    "pt": "infelizmente"
+   },
+   {
+    "t": "frei",
+    "pt": "de folga"
+   },
+   {
+    "t": "klingt",
+    "pt": "soa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema de Nadine?",
+    "o": [
+     "Terminar o trabalho antes das cinco",
+     "Trocar a folga com o colega",
+     "Achar a despedida certa para o colega"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando Horst vai trabalhar?",
+    "o": [
+     "Só na segunda-feira",
+     "No sábado e no domingo",
+     "Na sexta à noite"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Horst manda Nadine sair no fim?",
+    "o": [
+     "Ela brinca com o sábado de trabalho dele",
+     "Ela não quer trabalhar no lugar dele",
+     "Ela esquece de dizer tchau"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "cena",
+  "titulo": "Ein Zettel an der Tür",
+  "titulo_pt": "Um bilhete na porta",
+  "lugar": "Freiburg",
+  "nomes": [
+   "Erwin",
+   "Mila"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Erwin grüßt jeden im Haus.",
+      "Erwin cumprimenta todo mundo do prédio."
+     ],
+     [
+      "Nur die neue Nachbarin antwortet nie.",
+      "Só a vizinha nova nunca responde."
+     ],
+     [
+      "Sie heißt Mila und hat immer Kopfhörer auf.",
+      "Ela se chama Mila e está sempre de fone."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "„Guten Morgen!“, sagt Erwin am Montag.",
+      "“Bom dia!”, diz Erwin na segunda."
+     ],
+     [
+      "Mila geht vorbei.",
+      "Mila passa reto."
+     ],
+     [
+      "„Schönen Tag!“, sagt er am Dienstag.",
+      "“Tenha um bom dia!”, ele diz na terça."
+     ],
+     [
+      "Wieder nichts.",
+      "Nada de novo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Mittwoch nimmt Erwin ein Blatt Papier.",
+      "Na quarta, Erwin pega uma folha de papel."
+     ],
+     [
+      "Er schreibt groß „GUTEN MORGEN“ darauf.",
+      "Escreve nela “BOM DIA” em letras grandes."
+     ],
+     [
+      "Er wartet auf der Treppe und hält das Blatt hoch.",
+      "Ele espera na escada e levanta a folha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Mila bleibt stehen und lacht.",
+      "Mila para e ri."
+     ],
+     [
+      "Sie nimmt die Kopfhörer ab und sucht einen Stift.",
+      "Ela tira o fone e procura uma caneta."
+     ],
+     [
+      "Unter seine Worte schreibt sie: „Kaffee um neun, erste Etage.“",
+      "Embaixo das palavras dele, ela escreve: “Café às nove, primeiro andar.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "grüßt",
+    "pt": "cumprimenta"
+   },
+   {
+    "t": "Kopfhörer",
+    "pt": "fone de ouvido"
+   },
+   {
+    "t": "vorbei",
+    "pt": "reto"
+   },
+   {
+    "t": "Blatt",
+    "pt": "folha"
+   },
+   {
+    "t": "Stift",
+    "pt": "caneta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que incomoda Erwin?",
+    "o": [
+     "A vizinha nova não responde aos cumprimentos",
+     "A vizinha nova ouve música alta demais",
+     "A vizinha nova ocupa a escada"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Erwin faz na quarta?",
+    "o": [
+     "Toca a campainha da vizinha com café",
+     "Coloca uma carta na porta do prédio",
+     "Mostra um cumprimento escrito numa folha"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como a história termina?",
+    "o": [
+     "Mila pede que Erwin fale mais alto",
+     "Mila convida Erwin para um café",
+     "Mila devolve a folha sem ler"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "relato",
+  "titulo": "Die Frau mit der Post",
+  "titulo_pt": "A moça do correio",
+  "lugar": "Kassel",
+  "nomes": [
+   "Gerda"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Jeden Tag um elf Uhr kommt die Post.",
+      "Todo dia às onze chega o correio."
+     ],
+     [
+      "Gerda wartet schon am Fenster.",
+      "Gerda já espera na janela."
+     ],
+     [
+      "Der Briefträger sagt immer nur ein Wort: „Tag!“",
+      "O carteiro sempre diz uma palavra só: “Dia!”"
+     ],
+     [
+      "Gerda sagt: „Guten Tag, junger Mann!“",
+      "Gerda responde: “Bom dia, meu jovem!”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Heute kommt eine Frau.",
+      "Hoje vem uma mulher."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "„Guten Tag!",
+      "“Bom dia!"
+     ],
+     [
+      "Wo ist denn der junge Mann?“, fragt Gerda.",
+      "Cadê o rapaz?”, pergunta Gerda."
+     ],
+     [
+      "„Er hat Urlaub“, sagt die Frau.",
+      "“Ele está de férias”, diz a mulher."
+     ],
+     [
+      "„Ich habe etwas für Sie.“",
+      "“Tenho uma coisa para a senhora.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Es ist eine Postkarte mit Strand und Palmen.",
+      "É um cartão-postal com praia e palmeiras."
+     ],
+     [
+      "Gerda setzt die Brille auf und dreht die Karte um.",
+      "Gerda põe os óculos e vira o cartão."
+     ],
+     [
+      "Auf der Karte steht nur: „Tag!“",
+      "No cartão está escrito apenas: “Dia!”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Briefträger",
+    "pt": "carteiro"
+   },
+   {
+    "t": "Urlaub",
+    "pt": "férias"
+   },
+   {
+    "t": "Strand",
+    "pt": "praia"
+   },
+   {
+    "t": "Brille",
+    "pt": "óculos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre quem é o texto?",
+    "o": [
+     "Uma carteira no primeiro dia",
+     "Uma senhora e o carteiro dela",
+     "Um casal viajando de férias"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que hoje vem uma mulher?",
+    "o": [
+     "O carteiro está de férias",
+     "O carteiro mudou de horário",
+     "O carteiro se aposentou"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o cartão mostra sobre o carteiro?",
+    "o": [
+     "De férias, ele sente falta do trabalho",
+     "Ele não sabe o nome da senhora",
+     "Mesmo de férias, ele continua de poucas palavras"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "mensagem",
+  "titulo": "Der Teller von unten",
+  "titulo_pt": "O prato da vizinha de baixo",
+  "lugar": "Görlitz",
+  "nomes": [
+   "Ilka"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Guten Morgen, du Schlafmütze!",
+      "Bom dia, dorminhoco!"
+     ],
+     [
+      "Ich bin schon weg, mein Zug fährt früh.",
+      "Eu já saí, meu trem sai cedo."
+     ],
+     [
+      "Bitte geh heute zu Frau Scholz im Erdgeschoss.",
+      "Por favor, passa hoje na dona Scholz, no térreo."
+     ],
+     [
+      "Sag ihr bitte vielen Dank für den Mohnkuchen.",
+      "Agradece muito a ela pelo bolo de papoula."
+     ],
+     [
+      "Ihr Teller steht neben der Spüle und ist sauber.",
+      "O prato dela está do lado da pia, limpinho."
+     ],
+     [
+      "Sei nett und sag „Grüß Sie“, nicht nur „Hi“.",
+      "Seja simpático e diga “Grüß Sie”, não só “Oi”."
+     ],
+     [
+      "Vielleicht möchte sie ein bisschen reden.",
+      "Talvez ela queira conversar um pouco."
+     ],
+     [
+      "Dann hör bitte zu, auch zehn Minuten.",
+      "Aí escuta, por favor, nem que sejam dez minutos."
+     ],
+     [
+      "Und noch etwas: Es gibt keinen Kuchen mehr.",
+      "E mais uma coisa: não tem mais bolo."
+     ],
+     [
+      "Such bitte nicht im Kühlschrank.",
+      "Nem adianta procurar na geladeira."
+     ],
+     [
+      "Den Rest habe ich in meiner Dose dabei.",
+      "O resto vai comigo, no meu potinho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Danke und bis heute Abend, deine Ilka",
+      "Obrigada e até de noite, sua Ilka"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schlafmütze",
+    "pt": "dorminhoco"
+   },
+   {
+    "t": "Erdgeschoss",
+    "pt": "térreo"
+   },
+   {
+    "t": "Mohnkuchen",
+    "pt": "bolo de papoula"
+   },
+   {
+    "t": "Spüle",
+    "pt": "pia"
+   },
+   {
+    "t": "Dose",
+    "pt": "potinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve a mensagem?",
+    "o": [
+     "Convidar uma vizinha para o jantar",
+     "Avisar que o trem está atrasado",
+     "Pedir que alguém agradeça a uma vizinha"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está o prato da vizinha?",
+    "o": [
+     "Na mesa do térreo",
+     "Ao lado da pia",
+     "Dentro da geladeira"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que dá para entender sobre o bolo?",
+    "o": [
+     "Ilka provavelmente comeu o último pedaço",
+     "A vizinha quer o bolo de volta hoje",
+     "Ninguém na casa gostou do bolo"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "aviso",
+  "titulo": "Servus im Hof",
+  "titulo_pt": "Um oi no pátio",
+  "lugar": "Graz",
+  "nomes": [
+   "Zita"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Nachbarinnen und Nachbarn, grüß Gott!",
+      "Queridas vizinhas e queridos vizinhos, olá!"
+     ],
+     [
+      "Ich heiße Zita und wohne seit Jänner im zweiten Stock.",
+      "Meu nome é Zita e moro no segundo andar desde janeiro."
+     ],
+     [
+      "Ich kenne hier noch niemanden.",
+      "Ainda não conheço ninguém aqui."
+     ],
+     [
+      "Am Freitag um sechs gibt es im Hof Brot mit Kürbiskernöl.",
+      "Na sexta às seis tem pão com óleo de semente de abóbora no pátio."
+     ],
+     [
+      "Bitte kommen Sie alle!",
+      "Venham todos, por favor!"
+     ],
+     [
+      "Sie müssen nichts mitbringen.",
+      "Não precisa trazer nada."
+     ],
+     [
+      "Nur einen Sessel, ich habe leider nur zwei.",
+      "Só uma cadeira, porque infelizmente eu só tenho duas."
+     ],
+     [
+      "Sie haben keine Zeit?",
+      "Não tem tempo?"
+     ],
+     [
+      "Dann sagen Sie im Lift einfach „Servus, Zita!“.",
+      "Então é só dizer no elevador: “Servus, Zita!”."
+     ],
+     [
+      "So weiß ich: Das ist ein Nachbar.",
+      "Assim eu fico sabendo: esse é um vizinho."
+     ],
+     [
+      "Und noch eine Frage an den Mann im Lift am Montag:",
+      "E mais uma pergunta para o moço do elevador de segunda:"
+     ],
+     [
+      "Sind Sie ein Nachbar oder der Paketdienst?",
+      "o senhor é vizinho ou entregador?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Hof",
+    "pt": "pátio"
+   },
+   {
+    "t": "Kürbiskernöl",
+    "pt": "óleo de abóbora"
+   },
+   {
+    "t": "Sessel",
+    "pt": "cadeira"
+   },
+   {
+    "t": "Lift",
+    "pt": "elevador"
+   },
+   {
+    "t": "Jänner",
+    "pt": "janeiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que é o aviso?",
+    "o": [
+     "Para uma moradora nova conhecer os vizinhos",
+     "Para anunciar uma obra no elevador",
+     "Para vender óleo de abóbora no pátio"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que os vizinhos precisam levar?",
+    "o": [
+     "Um pão",
+     "Uma garrafa de óleo",
+     "Uma cadeira"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que pode fazer quem não tem tempo na sexta?",
+    "o": [
+     "Deixar uma cadeira na porta dela",
+     "Cumprimentar Zita pelo nome no elevador",
+     "Mandar um recado pelo entregador"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "descricao",
+  "titulo": "Mahlzeit!",
+  "titulo_pt": "Mahlzeit!",
+  "lugar": "Bremen",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In meinem Büro in Bremen gibt es ein Wort für alles.",
+      "No meu escritório em Bremen existe uma palavra para tudo."
+     ],
+     [
+      "Um zwölf Uhr sagt niemand mehr „Guten Tag“.",
+      "Ao meio-dia ninguém mais diz “bom dia”."
+     ],
+     [
+      "Alle sagen „Mahlzeit!“.",
+      "Todos dizem “Mahlzeit!”."
+     ],
+     [
+      "Das heißt eigentlich: Guten Appetit.",
+      "Na verdade isso quer dizer: bom apetite."
+     ],
+     [
+      "Aber man sagt es auch ohne Essen.",
+      "Mas se diz também sem comida nenhuma."
+     ],
+     [
+      "Der Kollege am Drucker sagt Mahlzeit.",
+      "O colega na impressora diz Mahlzeit."
+     ],
+     [
+      "Die Chefin am Telefon sagt Mahlzeit.",
+      "A chefe no telefone diz Mahlzeit."
+     ],
+     [
+      "Ein Mann kommt aus der Toilette und sagt Mahlzeit.",
+      "Um homem sai do banheiro e diz Mahlzeit."
+     ],
+     [
+      "Um drei Uhr sagen es immer noch zwei Leute.",
+      "Às três ainda tem duas pessoas dizendo."
+     ],
+     [
+      "Und ich?",
+      "E eu?"
+     ],
+     [
+      "Ich esse seit Montag keinen Salat mehr am Schreibtisch.",
+      "Desde segunda não como mais salada na minha mesa."
+     ],
+     [
+      "Sonst muss ich hundertmal „Danke“ sagen.",
+      "Senão tenho que dizer “obrigado” cem vezes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "eigentlich",
+    "pt": "na verdade"
+   },
+   {
+    "t": "Drucker",
+    "pt": "impressora"
+   },
+   {
+    "t": "Schreibtisch",
+    "pt": "mesa de trabalho"
+   },
+   {
+    "t": "Sonst",
+    "pt": "senão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o texto?",
+    "o": [
+     "O cardápio do almoço no escritório",
+     "Um cumprimento usado no escritório",
+     "Uma chefe que fala muito no telefone"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a palavra quer dizer na origem?",
+    "o": [
+     "Bom apetite",
+     "Até logo",
+     "Bom trabalho"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a pessoa parou de comer na mesa?",
+    "o": [
+     "Porque a chefe proibiu salada no escritório",
+     "Porque o colega da impressora come a salada dela",
+     "Para não ter de agradecer a cada um que passa"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "Im Hinterhaus",
+  "titulo_pt": "No prédio dos fundos",
+  "lugar": "Leipzig",
+  "nomes": [
+   "Amelie"
+  ],
+  "vozes": {
+   "Amelie": "f",
+   "Fahrer": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Amelie hat Hunger.",
+      "Amelie está com fome."
+     ],
+     [
+      "Ihr Telefon klingelt.",
+      "O telefone dela toca."
+     ]
+    ]
+   },
+   {
+    "q": "Fahrer",
+    "f": [
+     [
+      "Hallo, ich bin mit dem Essen da.",
+      "Oi, cheguei com a comida."
+     ],
+     [
+      "Ich finde Ihren Namen nicht.",
+      "Não estou achando o seu nome."
+     ]
+    ]
+   },
+   {
+    "q": "Amelie",
+    "f": [
+     [
+      "Ich wohne im Hinterhaus.",
+      "Eu moro no prédio dos fundos."
+     ],
+     [
+      "Gehen Sie durch das große Tor.",
+      "Passe pelo portão grande."
+     ]
+    ]
+   },
+   {
+    "q": "Fahrer",
+    "f": [
+     [
+      "Okay.",
+      "Certo."
+     ],
+     [
+      "Hier gibt es viele Fahrräder.",
+      "Aqui tem um monte de bicicleta."
+     ]
+    ]
+   },
+   {
+    "q": "Amelie",
+    "f": [
+     [
+      "Rechts sind die Mülltonnen, links ist meine Tür.",
+      "À direita ficam as lixeiras, à esquerda é a minha porta."
+     ]
+    ]
+   },
+   {
+    "q": "Fahrer",
+    "f": [
+     [
+      "Die grüne Tür?",
+      "A porta verde?"
+     ]
+    ]
+   },
+   {
+    "q": "Amelie",
+    "f": [
+     [
+      "Genau.",
+      "Isso."
+     ],
+     [
+      "Dann die Treppe hoch, fünfter Stock.",
+      "Depois sobe a escada, quinto andar."
+     ]
+    ]
+   },
+   {
+    "q": "Fahrer",
+    "f": [
+     [
+      "Gibt es einen Aufzug?",
+      "Tem elevador?"
+     ]
+    ]
+   },
+   {
+    "q": "Amelie",
+    "f": [
+     [
+      "Nein, leider nicht.",
+      "Não, infelizmente não."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Es ist kurz still.",
+      "Fica um silêncio."
+     ]
+    ]
+   },
+   {
+    "q": "Fahrer",
+    "f": [
+     [
+      "Dann wohnen Sie jetzt kurz im Erdgeschoss.",
+      "Então agora a senhora vai morar um instantinho no térreo."
+     ]
+    ]
+   },
+   {
+    "q": "Amelie",
+    "f": [
+     [
+      "Schon gut, ich komme runter.",
+      "Tudo bem, eu desço."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Hinterhaus",
+    "pt": "prédio dos fundos"
+   },
+   {
+    "t": "Tor",
+    "pt": "portão"
+   },
+   {
+    "t": "Mülltonnen",
+    "pt": "lixeiras"
+   },
+   {
+    "t": "Aufzug",
+    "pt": "elevador"
+   },
+   {
+    "t": "runter",
+    "pt": "para baixo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o entregador liga?",
+    "o": [
+     "Ele perdeu o pedido no caminho",
+     "Ele quer cobrar antes de subir",
+     "Ele não acha o nome na entrada"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fica ao lado direito no pátio?",
+    "o": [
+     "A porta verde",
+     "As lixeiras",
+     "O elevador"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Amelie vai descer?",
+    "o": [
+     "O entregador não quer subir cinco andares",
+     "A porta do prédio está quebrada",
+     "O entregador não pode deixar a bicicleta"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "Dusche in der Küche",
+  "titulo_pt": "Chuveiro na cozinha",
+  "lugar": "Görlitz",
+  "nomes": [
+   "Niklas",
+   "Paula"
+  ],
+  "vozes": {
+   "Niklas": "m",
+   "Paula": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Niklas zeigt Paula seine neue Wohnung in der Altstadt.",
+      "Niklas mostra a Paula o apartamento novo dele no centro histórico."
+     ]
+    ]
+   },
+   {
+    "q": "Niklas",
+    "f": [
+     [
+      "Hier ist der Flur, und da ist das Zimmer.",
+      "Aqui é o corredor, e ali é o quarto."
+     ]
+    ]
+   },
+   {
+    "q": "Paula",
+    "f": [
+     [
+      "Schön hoch!",
+      "Que teto alto!"
+     ],
+     [
+      "Und so große Fenster.",
+      "E que janelas grandes."
+     ]
+    ]
+   },
+   {
+    "q": "Niklas",
+    "f": [
+     [
+      "Das Haus ist über hundert Jahre alt.",
+      "O prédio tem mais de cem anos."
+     ]
+    ]
+   },
+   {
+    "q": "Paula",
+    "f": [
+     [
+      "Wo ist denn das Bad?",
+      "E o banheiro, cadê?"
+     ]
+    ]
+   },
+   {
+    "q": "Niklas",
+    "f": [
+     [
+      "Die Toilette ist hier links.",
+      "A privada fica aqui à esquerda."
+     ]
+    ]
+   },
+   {
+    "q": "Paula",
+    "f": [
+     [
+      "Und die Dusche?",
+      "E o chuveiro?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Niklas öffnet die Küchentür.",
+      "Niklas abre a porta da cozinha."
+     ],
+     [
+      "Neben dem Herd steht eine Kabine.",
+      "Ao lado do fogão tem um boxe."
+     ]
+    ]
+   },
+   {
+    "q": "Niklas",
+    "f": [
+     [
+      "Sehr praktisch.",
+      "Muito prático."
+     ],
+     [
+      "Ich dusche und höre das Wasser für die Nudeln.",
+      "Eu tomo banho e escuto a água do macarrão."
+     ]
+    ]
+   },
+   {
+    "q": "Paula",
+    "f": [
+     [
+      "Und am Samstag kochen wir hier?",
+      "E sábado a gente cozinha aqui?"
+     ]
+    ]
+   },
+   {
+    "q": "Niklas",
+    "f": [
+     [
+      "Klar!",
+      "Claro!"
+     ]
+    ]
+   },
+   {
+    "q": "Paula",
+    "f": [
+     [
+      "Gut, dann koche ich, und du duschst vorher bei mir.",
+      "Beleza, então eu cozinho, e você toma banho antes, lá em casa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Altstadt",
+    "pt": "centro histórico"
+   },
+   {
+    "t": "Flur",
+    "pt": "corredor"
+   },
+   {
+    "t": "Herd",
+    "pt": "fogão"
+   },
+   {
+    "t": "Nudeln",
+    "pt": "macarrão"
+   },
+   {
+    "t": "vorher",
+    "pt": "antes"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois estão fazendo?",
+    "o": [
+     "Conhecendo o apartamento novo de Niklas",
+     "Procurando um restaurante no centro",
+     "Consertando o chuveiro de Paula"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica o chuveiro?",
+    "o": [
+     "No corredor, ao lado da privada",
+     "No quarto, perto das janelas",
+     "Na cozinha, ao lado do fogão"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Paula quer evitar no sábado?",
+    "o": [
+     "Que Niklas cozinhe macarrão outra vez",
+     "Que Niklas tome banho enquanto ela cozinha",
+     "Que os dois jantem no corredor"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "Nasse Füße",
+  "titulo_pt": "Pés molhados",
+  "lugar": "Freiburg",
+  "nomes": [
+   "Oskar",
+   "Yvonne"
+  ],
+  "vozes": {
+   "Oskar": "m",
+   "Yvonne": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Oskar wohnt erst seit heute in Freiburg.",
+      "Oskar mora em Freiburg só desde hoje."
+     ]
+    ]
+   },
+   {
+    "q": "Oskar",
+    "f": [
+     [
+      "Entschuldigung, gibt es hier einen Supermarkt?",
+      "Com licença, tem um supermercado por aqui?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvonne",
+    "f": [
+     [
+      "Ja, gleich um die Ecke.",
+      "Tem, logo ali na esquina."
+     ],
+     [
+      "Neben der Bäckerei.",
+      "Do lado da padaria."
+     ]
+    ]
+   },
+   {
+    "q": "Oskar",
+    "f": [
+     [
+      "Und eine Haltestelle?",
+      "E um ponto de ônibus?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvonne",
+    "f": [
+     [
+      "Die Straßenbahn hält vor der Kirche.",
+      "O bonde para na frente da igreja."
+     ]
+    ]
+   },
+   {
+    "q": "Oskar",
+    "f": [
+     [
+      "Super, vielen Dank!",
+      "Ótimo, muito obrigado!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er geht los und schaut nicht nach unten.",
+      "Ele sai andando sem olhar para o chão."
+     ],
+     [
+      "Sein Fuß landet im Bächle, im kleinen Wasserkanal.",
+      "O pé dele vai parar no Bächle, o canalzinho de água."
+     ]
+    ]
+   },
+   {
+    "q": "Yvonne",
+    "f": [
+     [
+      "Oh!",
+      "Ih!"
+     ],
+     [
+      "Jetzt müssen Sie jemanden aus Freiburg heiraten.",
+      "Agora você vai ter que casar com alguém de Freiburg."
+     ]
+    ]
+   },
+   {
+    "q": "Oskar",
+    "f": [
+     [
+      "Wirklich?",
+      "Sério?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvonne",
+    "f": [
+     [
+      "Das sagt man hier so.",
+      "É o que se diz por aqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Oskar sieht Yvonne an und lächelt.",
+      "Oskar olha para Yvonne e sorri."
+     ]
+    ]
+   },
+   {
+    "q": "Oskar",
+    "f": [
+     [
+      "Und Sie?",
+      "E você?"
+     ],
+     [
+      "Sind Sie aus Freiburg?",
+      "Você é de Freiburg?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvonne",
+    "f": [
+     [
+      "Nein, aus Bremen.",
+      "Não, sou de Bremen."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "um die Ecke",
+    "pt": "na esquina"
+   },
+   {
+    "t": "Haltestelle",
+    "pt": "ponto"
+   },
+   {
+    "t": "Straßenbahn",
+    "pt": "bonde"
+   },
+   {
+    "t": "heiraten",
+    "pt": "casar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que Oskar precisa no começo?",
+    "o": [
+     "Achar um par de sapatos secos",
+     "Saber o que há perto da casa nova",
+     "Comprar uma passagem de trem"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece quando ele sai andando?",
+    "o": [
+     "Ele pisa num canal de água",
+     "Ele perde o bonde na igreja",
+     "Ele esbarra na porta da padaria"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Segundo a resposta de Yvonne, o ditado da cidade vale para os dois?",
+    "o": [
+     "Sim, porque ela mora ao lado",
+     "Sim, porque ele molhou o pé",
+     "Não, porque ela não é de Freiburg"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "cena",
+  "titulo": "Wo ist das Klo?",
+  "titulo_pt": "Cadê o banheiro?",
+  "lugar": "Bremen",
+  "nomes": [
+   "Stefan"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Stefan ist zum ersten Mal bei seinen Freunden.",
+      "Stefan está pela primeira vez na casa dos amigos."
+     ],
+     [
+      "Das Haus ist schmal und hoch, typisch Bremen.",
+      "A casa é estreita e alta, bem de Bremen."
+     ],
+     [
+      "Er trinkt drei Gläser Tee und muss dann dringend.",
+      "Ele toma três copos de chá e aí fica apertado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die erste Tür ist die Speisekammer.",
+      "A primeira porta é a despensa."
+     ],
+     [
+      "Die zweite Tür führt in den Keller.",
+      "A segunda porta leva ao porão."
+     ],
+     [
+      "Er geht eine Etage nach oben.",
+      "Ele sobe um andar."
+     ],
+     [
+      "Da ist das Schlafzimmer, und dort schläft ein großer Hund.",
+      "Ali fica o quarto, e nele dorme um cachorro grande."
+     ],
+     [
+      "Stefan schließt die Tür sehr vorsichtig.",
+      "Stefan fecha a porta com muito cuidado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "„Wo ist denn euer Klo?“, ruft er nach unten.",
+      "“Cadê o banheiro de vocês?”, ele grita lá para baixo."
+     ],
+     [
+      "„Zwischen den Etagen, hinter dem Vorhang!“, ruft jemand.",
+      "“Entre um andar e outro, atrás da cortina!”, grita alguém."
+     ],
+     [
+      "Stefan sieht den Vorhang.",
+      "Stefan vê a cortina."
+     ],
+     [
+      "Er war schon dreimal daneben.",
+      "Ele já tinha passado três vezes do lado dela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "schmal",
+    "pt": "estreita"
+   },
+   {
+    "t": "dringend",
+    "pt": "apertado"
+   },
+   {
+    "t": "Speisekammer",
+    "pt": "despensa"
+   },
+   {
+    "t": "Keller",
+    "pt": "porão"
+   },
+   {
+    "t": "Vorhang",
+    "pt": "cortina"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Stefan está procurando?",
+    "o": [
+     "O cachorro dos amigos dele",
+     "Um copo para tomar chá",
+     "O banheiro da casa dos amigos"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele encontra no andar de cima?",
+    "o": [
+     "Uma despensa cheia de chá",
+     "Um cachorro dormindo no quarto",
+     "Um amigo atrás de uma cortina"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não achou o banheiro antes?",
+    "o": [
+     "Fica escondido por uma cortina entre os andares",
+     "Fica no porão, atrás da segunda porta",
+     "Fica dentro do quarto do cachorro"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "relato",
+  "titulo": "Die beste Aussicht",
+  "titulo_pt": "A melhor vista",
+  "lugar": "Kassel",
+  "nomes": [
+   "Leonhard"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Leonhard wohnt in Kassel, ganz oben unter dem Dach.",
+      "Leonhard mora em Kassel, lá em cima, debaixo do telhado."
+     ],
+     [
+      "Die Wohnung ist klein: ein Zimmer, eine Küche, ein Bad.",
+      "O apartamento é pequeno: um quarto, uma cozinha, um banheiro."
+     ],
+     [
+      "Aber er sagt allen: „Ich sehe den Herkules!“",
+      "Mas ele diz a todo mundo: “Daqui eu vejo o Hércules!”"
+     ],
+     [
+      "Der Herkules ist eine berühmte Figur hoch auf dem Berg.",
+      "O Hércules é uma estátua famosa no alto do morro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Sonntag kommen vier Gäste.",
+      "No domingo chegam quatro visitas."
+     ],
+     [
+      "Alle wollen sofort ans Fenster.",
+      "Todos querem ir logo para a janela."
+     ],
+     [
+      "Im Zimmer sieht man nur Autos.",
+      "Do quarto só se veem carros."
+     ],
+     [
+      "In der Küche sieht man nur Dächer.",
+      "Da cozinha só se veem telhados."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Leonhard zeigt auf das Bad.",
+      "Leonhard aponta para o banheiro."
+     ],
+     [
+      "Man muss auf die Toilette steigen und den Hals lang machen.",
+      "É preciso subir na privada e esticar o pescoço."
+     ],
+     [
+      "Jetzt stehen vier Leute vor dem Bad Schlange.",
+      "Agora tem quatro pessoas fazendo fila na porta do banheiro."
+     ],
+     [
+      "Leonhard kocht inzwischen Kaffee.",
+      "Enquanto isso, Leonhard faz café."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Dach",
+    "pt": "telhado"
+   },
+   {
+    "t": "Dächer",
+    "pt": "telhados"
+   },
+   {
+    "t": "Gäste",
+    "pt": "visitas"
+   },
+   {
+    "t": "steigen",
+    "pt": "subir"
+   },
+   {
+    "t": "Schlange",
+    "pt": "fila"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o texto?",
+    "o": [
+     "A vista do apartamento pequeno de Leonhard",
+     "Um passeio de quatro amigos pelo morro",
+     "A reforma do banheiro de Leonhard"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde se vê o Hércules?",
+    "o": [
+     "Do quarto, olhando para os carros",
+     "Da cozinha, por cima dos telhados",
+     "Do banheiro, em cima da privada"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que há fila na porta do banheiro?",
+    "o": [
+     "O chá das visitas fez efeito",
+     "Cada visita quer ver a estátua",
+     "O café está sendo servido ali"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "mensagem",
+  "titulo": "Das Meer ist weg",
+  "titulo_pt": "O mar sumiu",
+  "lugar": "Cuxhaven",
+  "nomes": [
+   "Johanna"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Schwester, ich bin in Cuxhaven!",
+      "Querida irmã, estou em Cuxhaven!"
+     ],
+     [
+      "Meine Wohnung hat zwei Zimmer und einen Balkon.",
+      "Meu apartamento tem dois quartos e uma varanda."
+     ],
+     [
+      "Unten im Haus gibt es eine Eisdiele.",
+      "No térreo do prédio tem uma sorveteria."
+     ],
+     [
+      "Der Bahnhof ist zehn Minuten zu Fuß.",
+      "A estação fica a dez minutos a pé."
+     ],
+     [
+      "Und vom Balkon sehe ich das Meer!",
+      "E da varanda eu vejo o mar!"
+     ],
+     [
+      "So war es heute Morgen.",
+      "Pelo menos hoje de manhã via."
+     ],
+     [
+      "Jetzt ist es Nachmittag, und da ist nur Schlamm.",
+      "Agora é de tarde, e só tem lama."
+     ],
+     [
+      "Die Leute gehen dort spazieren, ohne Schuhe.",
+      "As pessoas passeiam ali, descalças."
+     ],
+     [
+      "Sogar zwei Pferde mit einem Wagen sind da.",
+      "Tem até dois cavalos puxando uma carroça."
+     ],
+     [
+      "Du möchtest am Samstag baden?",
+      "Você quer tomar banho de mar no sábado?"
+     ],
+     [
+      "Dann komm bitte um elf, nicht um vier.",
+      "Então chega às onze, por favor, não às quatro."
+     ],
+     [
+      "Um vier gibt es nur Füße und Pferde.",
+      "Às quatro só tem pés e cavalos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Viele Grüße, Johanna",
+      "Um beijo, Johanna"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Eisdiele",
+    "pt": "sorveteria"
+   },
+   {
+    "t": "Bahnhof",
+    "pt": "estação"
+   },
+   {
+    "t": "Schlamm",
+    "pt": "lama"
+   },
+   {
+    "t": "Pferde",
+    "pt": "cavalos"
+   },
+   {
+    "t": "baden",
+    "pt": "tomar banho de mar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Johanna escreve?",
+    "o": [
+     "Para pedir dinheiro para o aluguel",
+     "Para contar como é o lugar onde mora agora",
+     "Para vender a varanda do apartamento"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há na vista à tarde?",
+    "o": [
+     "Lama, gente e cavalos",
+     "Água cheia de barcos",
+     "Uma fila na sorveteria"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a irmã deve chegar às onze?",
+    "o": [
+     "Depois disso a sorveteria fecha",
+     "À tarde não há trem na estação",
+     "Nessa hora ainda tem água para o banho"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "anuncio",
+  "titulo": "Zimmer mit Musik",
+  "titulo_pt": "Quarto com música",
+  "lugar": "Freiburg",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Zimmer frei in unserer WG in Freiburg!",
+      "Quarto vago na nossa república em Freiburg!"
+     ],
+     [
+      "Es ist vierzehn Quadratmeter groß und sehr hell.",
+      "Tem quatorze metros quadrados e é bem claro."
+     ],
+     [
+      "Es kostet nur 290 Euro im Monat.",
+      "Custa só 290 euros por mês."
+     ],
+     [
+      "Wir sind zu dritt und haben eine Katze.",
+      "Somos três e temos uma gata."
+     ],
+     [
+      "Die Küche ist groß, der Balkon ist winzig.",
+      "A cozinha é grande, a varanda é minúscula."
+     ],
+     [
+      "Zur Uni sind es acht Minuten mit dem Fahrrad.",
+      "De bicicleta são oito minutos até a universidade."
+     ],
+     [
+      "Ein Bäcker und ein Park sind ganz nah.",
+      "Tem padaria e parque bem pertinho."
+     ],
+     [
+      "Warum ist das Zimmer so billig?",
+      "Por que o quarto é tão barato?"
+     ],
+     [
+      "Unser Nachbar spielt Tuba.",
+      "Nosso vizinho toca tuba."
+     ],
+     [
+      "Er ist sehr nett, und er übt jeden Tag.",
+      "Ele é muito gente boa, e ensaia todo dia."
+     ],
+     [
+      "Aber keine Angst, nur von sechs bis sieben.",
+      "Mas não se preocupe, é só das seis às sete."
+     ],
+     [
+      "Morgens.",
+      "Da manhã."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "WG",
+    "pt": "república"
+   },
+   {
+    "t": "hell",
+    "pt": "claro"
+   },
+   {
+    "t": "winzig",
+    "pt": "minúscula"
+   },
+   {
+    "t": "billig",
+    "pt": "barato"
+   },
+   {
+    "t": "übt",
+    "pt": "ensaia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio oferece?",
+    "o": [
+     "Aulas de tuba perto da universidade",
+     "Uma gata para adoção",
+     "Um quarto numa moradia dividida"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o quarto é barato?",
+    "o": [
+     "Por causa da varanda muito pequena",
+     "Por causa do vizinho que toca tuba",
+     "Por ficar longe da universidade"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem teria mais problema com esse quarto?",
+    "o": [
+     "Alguém que gosta de dormir até tarde",
+     "Alguém que trabalha sempre à noite",
+     "Alguém que só anda de bicicleta"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "descricao",
+  "titulo": "Frühstück im Ausland",
+  "titulo_pt": "Café da manhã no exterior",
+  "lugar": "Görlitz",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ich wohne in Görlitz, ganz am Ende von Deutschland.",
+      "Eu moro em Görlitz, bem no finzinho da Alemanha."
+     ],
+     [
+      "Meine Straße ist alt und hat bunte Häuser.",
+      "Minha rua é antiga e tem casas coloridas."
+     ],
+     [
+      "Meine Wohnung liegt im dritten Stock.",
+      "Meu apartamento fica no terceiro andar."
+     ],
+     [
+      "Sie hat eine Küche, ein Zimmer und knarrende Dielen.",
+      "Tem cozinha, um quarto e um assoalho que range."
+     ],
+     [
+      "Vom Fenster sehe ich den Fluss, die Neiße.",
+      "Da janela eu vejo o rio, o Neisse."
+     ],
+     [
+      "Auf der anderen Seite ist schon Polen.",
+      "Do outro lado já é a Polônia."
+     ],
+     [
+      "Die Stadt dort heißt Zgorzelec.",
+      "A cidade ali se chama Zgorzelec."
+     ],
+     [
+      "Mein Bäcker ist dort, gleich hinter der Brücke.",
+      "Minha padaria é lá, logo depois da ponte."
+     ],
+     [
+      "Ich gehe in Hausschuhen los, na gut, fast.",
+      "Vou de chinelo mesmo, quer dizer, quase."
+     ],
+     [
+      "Die Verkäuferin sagt „Dzień dobry“, ich sage „Guten Morgen“.",
+      "A atendente diz “Dzień dobry”, eu digo “Guten Morgen”."
+     ],
+     [
+      "Am Ende tauschen wir.",
+      "No fim, a gente troca."
+     ],
+     [
+      "Und so frühstücke ich jeden Tag mit Brötchen aus dem Ausland.",
+      "E assim todo dia meu café da manhã tem pão do exterior."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "knarrende Dielen",
+    "pt": "assoalho que range"
+   },
+   {
+    "t": "Fluss",
+    "pt": "rio"
+   },
+   {
+    "t": "Brücke",
+    "pt": "ponte"
+   },
+   {
+    "t": "Hausschuhen",
+    "pt": "chinelo"
+   },
+   {
+    "t": "Verkäuferin",
+    "pt": "atendente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o assunto do texto?",
+    "o": [
+     "O lugar onde a pessoa mora, na fronteira",
+     "Um curso de polonês numa padaria",
+     "Uma viagem de férias à Polônia"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica a padaria?",
+    "o": [
+     "No térreo do prédio",
+     "No fim da mesma rua",
+     "Do outro lado da ponte"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o pão vem do exterior?",
+    "o": [
+     "A padaria importa farinha de muito longe",
+     "A padaria fica em outro país, a poucos passos",
+     "A pessoa viaja para o trabalho todo dia"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ }
+]

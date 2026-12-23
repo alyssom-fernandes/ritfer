@@ -1,0 +1,2455 @@
+[
+ {
+  "id": "conserto-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "Zwischen acht und sechzehn Uhr",
+  "titulo_pt": "Entre oito e dezesseis horas",
+  "lugar": "Leipzig",
+  "nomes": [
+   "Matthias"
+  ],
+  "vozes": {
+   "Frau Kunze": "f",
+   "Matthias": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Seit gestern ist die Heizung bei Matthias kalt.",
+      "Desde ontem o aquecedor do Matthias está frio."
+     ],
+     [
+      "Draußen sind es minus acht Grad.",
+      "Lá fora faz oito graus negativos."
+     ],
+     [
+      "Er ruft die Hausverwaltung an.",
+      "Ele liga para a administradora do prédio."
+     ]
+    ]
+   },
+   {
+    "q": "Frau Kunze",
+    "f": [
+     [
+      "Guten Morgen, was kann ich für Sie tun?",
+      "Bom dia, em que posso ajudar?"
+     ]
+    ]
+   },
+   {
+    "q": "Matthias",
+    "f": [
+     [
+      "Meine Heizung ist kaputt, sie macht nur noch Geräusche.",
+      "Meu aquecedor quebrou, agora só faz barulho."
+     ]
+    ]
+   },
+   {
+    "q": "Frau Kunze",
+    "f": [
+     [
+      "Der Techniker kommt morgen zwischen acht und sechzehn Uhr.",
+      "O técnico vai amanhã entre oito e dezesseis horas."
+     ]
+    ]
+   },
+   {
+    "q": "Matthias",
+    "f": [
+     [
+      "Geht es vielleicht ein bisschen genauer?",
+      "Não dá para ser um pouco mais preciso?"
+     ],
+     [
+      "Ich muss arbeiten.",
+      "Eu tenho que trabalhar."
+     ]
+    ]
+   },
+   {
+    "q": "Frau Kunze",
+    "f": [
+     [
+      "Leider nicht.",
+      "Infelizmente não."
+     ],
+     [
+      "Haben Sie eine Nachbarin mit Schlüssel?",
+      "O senhor tem alguma vizinha que fique com a chave?"
+     ]
+    ]
+   },
+   {
+    "q": "Matthias",
+    "f": [
+     [
+      "Ja, die Frau Lehmann aus dem ersten Stock.",
+      "Tenho, a dona Lehmann, do primeiro andar."
+     ],
+     [
+      "Aber sie hat nur Zeit bis drei.",
+      "Mas ela só pode até as três."
+     ]
+    ]
+   },
+   {
+    "q": "Frau Kunze",
+    "f": [
+     [
+      "Dann schreibe ich: bitte vor drei.",
+      "Então vou anotar: favor ir antes das três."
+     ]
+    ]
+   },
+   {
+    "q": "Matthias",
+    "f": [
+     [
+      "Wirklich?",
+      "Sério?"
+     ],
+     [
+      "Das geht?",
+      "Dá para fazer isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Frau Kunze",
+    "f": [
+     [
+      "Schreiben kann ich alles.",
+      "Anotar eu anoto qualquer coisa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am nächsten Tag kommt der Techniker um kurz nach vier.",
+      "No dia seguinte, o técnico chega pouco depois das quatro."
+     ],
+     [
+      "Frau Lehmann ist längst beim Friseur.",
+      "A dona Lehmann já foi há tempos para o cabeleireiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Heizung",
+    "pt": "aquecedor"
+   },
+   {
+    "t": "Geräusche",
+    "pt": "barulho"
+   },
+   {
+    "t": "Hausverwaltung",
+    "pt": "administradora"
+   },
+   {
+    "t": "genauer",
+    "pt": "mais preciso"
+   },
+   {
+    "t": "längst",
+    "pt": "há tempos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Matthias liga?",
+    "o": [
+     "A chave do apartamento sumiu",
+     "O aquecedor está quebrado",
+     "A conta do aquecimento veio alta"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem pode abrir a porta para o técnico?",
+    "o": [
+     "Uma vizinha do primeiro andar",
+     "Uma funcionária da administradora",
+     "O próprio cabeleireiro"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual foi o resultado do pedido de “antes das três”?",
+    "o": [
+     "O técnico chegou na hora combinada",
+     "A vizinha esperou o técnico até as quatro",
+     "Não adiantou, o técnico chegou mais tarde"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "Die Zweimarkmünze",
+  "titulo_pt": "A moeda de dois marcos",
+  "lugar": "Bremen",
+  "nomes": [
+   "Elke"
+  ],
+  "vozes": {
+   "Elke": "f",
+   "Herr Wulf": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Elkes Waschmaschine pumpt nicht mehr ab.",
+      "A máquina de lavar da Elke não está mais bombeando."
+     ],
+     [
+      "In der Trommel steht trübes Wasser.",
+      "Tem água turva parada no tambor."
+     ],
+     [
+      "Herr Wulf vom Kundendienst kniet auf dem Küchenboden.",
+      "O senhor Wulf, da assistência técnica, está ajoelhado no chão da cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "Herr Wulf",
+    "f": [
+     [
+      "Wann haben Sie das letzte Mal das Sieb sauber gemacht?",
+      "Quando foi a última vez que a senhora limpou o filtro?"
+     ]
+    ]
+   },
+   {
+    "q": "Elke",
+    "f": [
+     [
+      "Welches Sieb?",
+      "Que filtro?"
+     ]
+    ]
+   },
+   {
+    "q": "Herr Wulf",
+    "f": [
+     [
+      "Aha.",
+      "Aham."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er öffnet unten eine Klappe, und das Wasser läuft in eine Schüssel.",
+      "Ele abre uma tampinha, e a água escorre para uma bacia."
+     ],
+     [
+      "Dann holt er etwas aus dem Filter.",
+      "Depois tira alguma coisa do filtro."
+     ]
+    ]
+   },
+   {
+    "q": "Herr Wulf",
+    "f": [
+     [
+      "Schauen Sie mal: zwei Mark.",
+      "Olha só: dois marcos."
+     ],
+     [
+      "Früher war das noch Geld.",
+      "Antigamente isso ainda era dinheiro."
+     ]
+    ]
+   },
+   {
+    "q": "Elke",
+    "f": [
+     [
+      "Aber ich wohne erst seit zwei Jahren hier.",
+      "Mas eu só moro aqui há dois anos."
+     ],
+     [
+      "Und die Maschine ist neu!",
+      "E a máquina é nova!"
+     ]
+    ]
+   },
+   {
+    "q": "Herr Wulf",
+    "f": [
+     [
+      "Neu?",
+      "Nova?"
+     ],
+     [
+      "Dann haben Sie die Münze vielleicht selbst gewaschen.",
+      "Então vai ver a senhora mesma lavou a moeda."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Elke denkt an die alte Jeansjacke vom Flohmarkt.",
+      "Elke se lembra da jaqueta jeans velha que comprou na feira de usados."
+     ],
+     [
+      "Sie hat die Taschen nie kontrolliert.",
+      "Ela nunca conferiu os bolsos."
+     ]
+    ]
+   },
+   {
+    "q": "Elke",
+    "f": [
+     [
+      "Gehört die Münze jetzt Ihnen oder mir?",
+      "A moeda agora é sua ou minha?"
+     ]
+    ]
+   },
+   {
+    "q": "Herr Wulf",
+    "f": [
+     [
+      "Behalten Sie sie, ich nehme achtzig Euro.",
+      "Pode ficar com ela, eu fico com oitenta euros."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "trübes",
+    "pt": "turva"
+   },
+   {
+    "t": "Sieb",
+    "pt": "filtro"
+   },
+   {
+    "t": "Klappe",
+    "pt": "tampinha"
+   },
+   {
+    "t": "Münze",
+    "pt": "moeda"
+   },
+   {
+    "t": "Flohmarkt",
+    "pt": "feira de usados"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema na casa de Elke?",
+    "o": [
+     "O chão da cozinha está rachado",
+     "A máquina rasgou uma jaqueta",
+     "A máquina de lavar não escoa a água"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o técnico acha no filtro?",
+    "o": [
+     "Um botão de calça",
+     "Uma moeda antiga",
+     "Uma chave pequena"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De onde a moeda provavelmente veio?",
+    "o": [
+     "Do bolso de uma jaqueta usada",
+     "Do dono anterior da máquina",
+     "Do bolso do próprio técnico"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "Klingeln ist schwierig",
+  "titulo_pt": "Tocar a campainha é difícil",
+  "lugar": "Kassel",
+  "nomes": [
+   "Ralf"
+  ],
+  "vozes": {
+   "Ralf": "m",
+   "Elektriker": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ralfs Türklingel funktioniert seit einer Woche nicht.",
+      "Faz uma semana que a campainha do Ralf não funciona."
+     ],
+     [
+      "Zwei Pakete sind deshalb zurück zur Post gegangen.",
+      "Por isso duas encomendas já voltaram para o correio."
+     ]
+    ]
+   },
+   {
+    "q": "Ralf",
+    "f": [
+     [
+      "Können Sie heute noch kommen?",
+      "O senhor consegue vir hoje mesmo?"
+     ]
+    ]
+   },
+   {
+    "q": "Elektriker",
+    "f": [
+     [
+      "Heute nicht, aber morgen am Nachmittag.",
+      "Hoje não, mas amanhã à tarde."
+     ],
+     [
+      "Was ist denn genau kaputt?",
+      "O que é que quebrou exatamente?"
+     ]
+    ]
+   },
+   {
+    "q": "Ralf",
+    "f": [
+     [
+      "Man drückt auf den Knopf, und nichts passiert.",
+      "A gente aperta o botão e não acontece nada."
+     ],
+     [
+      "Kein Ton, kein Licht.",
+      "Nem som, nem luz."
+     ]
+    ]
+   },
+   {
+    "q": "Elektriker",
+    "f": [
+     [
+      "Gut.",
+      "Certo."
+     ],
+     [
+      "Wenn ich da bin, klingle ich kurz.",
+      "Quando eu chegar, toco a campainha rapidinho."
+     ]
+    ]
+   },
+   {
+    "q": "Ralf",
+    "f": [
+     [
+      "Die Klingel ist doch kaputt!",
+      "Mas a campainha está quebrada!"
+     ]
+    ]
+   },
+   {
+    "q": "Elektriker",
+    "f": [
+     [
+      "Stimmt.",
+      "É mesmo."
+     ],
+     [
+      "Dann rufe ich an.",
+      "Então eu ligo."
+     ]
+    ]
+   },
+   {
+    "q": "Ralf",
+    "f": [
+     [
+      "Mein Handy hat in der Wohnung keinen Empfang.",
+      "Meu celular não pega dentro do apartamento."
+     ]
+    ]
+   },
+   {
+    "q": "Elektriker",
+    "f": [
+     [
+      "Dann warten Sie am Fenster.",
+      "Então espere na janela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ralf steht am nächsten Tag zwei Stunden lang am Fenster.",
+      "No dia seguinte, Ralf passa duas horas na janela."
+     ],
+     [
+      "Endlich kommt der Wagen, aber Ralf ist gerade auf der Toilette.",
+      "Enfim o carro chega, mas Ralf está justamente no banheiro."
+     ],
+     [
+      "Unten hupt jemand, ganz lange.",
+      "Lá embaixo alguém buzina, um tempão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Klingel",
+    "pt": "campainha"
+   },
+   {
+    "t": "Knopf",
+    "pt": "botão"
+   },
+   {
+    "t": "Empfang",
+    "pt": "sinal"
+   },
+   {
+    "t": "hupt",
+    "pt": "buzina"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que está quebrado?",
+    "o": [
+     "A campainha da porta",
+     "O telefone de Ralf",
+     "A janela do apartamento"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a última solução do eletricista?",
+    "o": [
+     "Que Ralf espere no térreo",
+     "Que Ralf deixe um bilhete",
+     "Que Ralf espere na janela"
+    ],
+    "c": 2,
+    "onde": 13
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o eletricista parece avisar que chegou?",
+    "o": [
+     "Tocando a campainha consertada",
+     "Buzinando lá na rua",
+     "Ligando para o vizinho de baixo"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "cena",
+  "titulo": "Der Gürtel",
+  "titulo_pt": "O cinto",
+  "lugar": "Görlitz",
+  "nomes": [
+   "Rosemarie"
+  ],
+  "vozes": {
+   "Rosemarie": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ein Sturm kommt, und Rosemaries Küchenfenster geht nicht zu.",
+      "Vem um temporal, e a janela da cozinha da Rosemarie não fecha."
+     ],
+     [
+      "Sie zieht am Griff, und plötzlich hat sie den Griff in der Hand.",
+      "Ela puxa o trinco, e de repente o trinco sai na mão dela."
+     ],
+     [
+      "Sie bindet das Fenster mit einem braunen Gürtel an der Heizung fest.",
+      "Ela amarra a janela no aquecedor com um cinto marrom."
+     ],
+     [
+      "Das hält erstaunlich gut.",
+      "Segura que é uma beleza."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Telefon sagt der Tischler, er hat erst in drei Wochen Zeit.",
+      "No telefone, o marceneiro diz que só tem horário daqui a três semanas."
+     ],
+     [
+      "Rosemarie sagt, dass das kein Problem ist.",
+      "Rosemarie diz que não tem problema."
+     ],
+     [
+      "Der Gürtel hält, die Küche ist trocken, und sie ist zufrieden.",
+      "O cinto aguenta, a cozinha está seca, e ela está satisfeita."
+     ],
+     [
+      "Nach vier Tagen ruft sie den Tischler wieder an.",
+      "Quatro dias depois, ela liga de novo para o marceneiro."
+     ]
+    ]
+   },
+   {
+    "q": "Rosemarie",
+    "f": [
+     [
+      "Können Sie doch früher kommen?",
+      "O senhor não consegue vir antes, não?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er fragt: „Ist etwas passiert?“",
+      "Ele pergunta: “Aconteceu alguma coisa?”"
+     ]
+    ]
+   },
+   {
+    "q": "Rosemarie",
+    "f": [
+     [
+      "Der Gürtel gehört meinem Mann.",
+      "O cinto é do meu marido."
+     ],
+     [
+      "Und seine Hose rutscht.",
+      "E a calça dele está caindo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Sturm",
+    "pt": "temporal"
+   },
+   {
+    "t": "Griff",
+    "pt": "trinco"
+   },
+   {
+    "t": "bindet",
+    "pt": "amarra"
+   },
+   {
+    "t": "Gürtel",
+    "pt": "cinto"
+   },
+   {
+    "t": "Tischler",
+    "pt": "marceneiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que acontece na cozinha de Rosemarie?",
+    "o": [
+     "A chuva estraga o aquecedor novo",
+     "A janela não fecha na hora do temporal",
+     "O marido dela quebra uma cadeira"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Com o que ela prende a janela?",
+    "o": [
+     "Com um cinto",
+     "Com uma corda",
+     "Com um cabide"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela quer adiantar a visita?",
+    "o": [
+     "A cozinha começou a alagar",
+     "O marceneiro vai viajar logo",
+     "O marido está precisando do cinto"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "relato",
+  "titulo": "Nur bei Westwind",
+  "titulo_pt": "Só com vento oeste",
+  "lugar": "Cuxhaven",
+  "nomes": [
+   "Gerhard"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Gerhards Dach ist nur bei Westwind undicht.",
+      "O telhado do Gerhard só tem goteira com vento oeste."
+     ],
+     [
+      "Dann tropft es im Schlafzimmer genau auf sein Kopfkissen.",
+      "Aí pinga no quarto bem em cima do travesseiro dele."
+     ],
+     [
+      "Der Dachdecker ist im Oktober gekommen.",
+      "O telhadista veio em outubro."
+     ],
+     [
+      "Die Sonne hat geschienen, und er hat nichts gefunden.",
+      "Fazia sol, e ele não achou nada."
+     ],
+     [
+      "Im November ist er wieder gekommen, ohne Wind, und hat wieder nichts gefunden.",
+      "Em novembro voltou, sem vento, e de novo não achou nada."
+     ],
+     [
+      "„Vielleicht schwitzen Sie nachts stark“, hat er gesagt.",
+      "“Vai ver o senhor sua muito de noite”, ele disse."
+     ],
+     [
+      "Gerhard war beleidigt.",
+      "Gerhard ficou ofendido."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Gestern hat es endlich richtig aus Westen gestürmt.",
+      "Ontem finalmente veio um temporal forte do oeste."
+     ],
+     [
+      "Gerhard hat sofort angerufen und gerufen: „Jetzt tropft es!“",
+      "Gerhard ligou na mesma hora e gritou: “Agora está pingando!”"
+     ],
+     [
+      "Der Dachdecker hat gesagt, dass er bei Sturm nicht aufs Dach darf.",
+      "O telhadista disse que com temporal não pode subir no telhado."
+     ],
+     [
+      "Er kommt nächste Woche, wenn das Wetter gut ist.",
+      "Ele vem na semana que vem, se o tempo estiver bom."
+     ],
+     [
+      "Gerhard hat jetzt einen sehr guten Eimer.",
+      "Agora Gerhard tem um balde muito bom."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "undicht",
+    "pt": "com goteira"
+   },
+   {
+    "t": "tropft",
+    "pt": "pinga"
+   },
+   {
+    "t": "Kopfkissen",
+    "pt": "travesseiro"
+   },
+   {
+    "t": "Dachdecker",
+    "pt": "telhadista"
+   },
+   {
+    "t": "Eimer",
+    "pt": "balde"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o defeito na casa de Gerhard?",
+    "o": [
+     "Uma janela que bate",
+     "Um colchão que mofou",
+     "Uma goteira no telhado"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o problema aparece?",
+    "o": [
+     "Quando Gerhard dorme de tarde",
+     "Quando o vento vem do oeste",
+     "Quando faz sol em outubro"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o conserto não anda?",
+    "o": [
+     "O telhadista só sobe com tempo bom, e aí não há goteira",
+     "O telhadista não acredita que Gerhard tenha um balde",
+     "O telhadista só atende a chamados em novembro"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "mensagem",
+  "titulo": "Die Gabel",
+  "titulo_pt": "O garfo",
+  "lugar": "Freiburg",
+  "nomes": [
+   "Nele"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sehr geehrter Herr Baumann,",
+      "Prezado senhor Baumann,"
+     ],
+     [
+      "seit Sonntag läuft bei mir die Toilettenspülung ohne Pause.",
+      "desde domingo a descarga aqui em casa não para de correr."
+     ],
+     [
+      "Ich höre das Wasser auch nachts.",
+      "Escuto a água até de noite."
+     ],
+     [
+      "Ich habe den Deckel abgenommen, aber ich verstehe nichts davon.",
+      "Tirei a tampa, mas não entendo nada disso."
+     ],
+     [
+      "Ich glaube, dass die Dichtung alt ist.",
+      "Acho que a vedação está velha."
+     ],
+     [
+      "Können Sie bitte bis Freitag jemanden schicken?",
+      "O senhor poderia mandar alguém até sexta?"
+     ],
+     [
+      "Ich bin am Mittwoch und Donnerstag ab fünf zu Hause.",
+      "Quarta e quinta estou em casa a partir das cinco."
+     ],
+     [
+      "Das Wasser ist teuer, und am Ende bezahlen wir beide.",
+      "A água é cara, e no fim nós dois pagamos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Viele Grüße, Nele Fuchs",
+      "Atenciosamente, Nele Fuchs"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "P.S. Im Moment halte ich den Hebel mit einer Gabel fest.",
+      "P.S.: No momento, estou segurando a alavanca com um garfo."
+     ],
+     [
+      "Bitte sagen Sie dem Handwerker, dass er die Gabel nicht wegwerfen soll.",
+      "Por favor, avise o encanador para não jogar o garfo fora."
+     ],
+     [
+      "Sie ist von meiner Tante.",
+      "É da minha tia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Toilettenspülung",
+    "pt": "descarga"
+   },
+   {
+    "t": "Deckel",
+    "pt": "tampa"
+   },
+   {
+    "t": "Dichtung",
+    "pt": "vedação"
+   },
+   {
+    "t": "schicken",
+    "pt": "mandar"
+   },
+   {
+    "t": "Hebel",
+    "pt": "alavanca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Nele escreve?",
+    "o": [
+     "Para pedir o conserto da descarga",
+     "Para reclamar do preço do aluguel",
+     "Para devolver um garfo emprestado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que dias ela pode receber alguém?",
+    "o": [
+     "Domingo e sexta, de manhã",
+     "Segunda e sexta, à noite",
+     "Quarta e quinta, no fim da tarde"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o garfo está fazendo na casa dela?",
+    "o": [
+     "Abrindo a tampa que emperrou",
+     "Ajudando a parar a água por enquanto",
+     "Trancando a porta do banheiro"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "aviso",
+  "titulo": "Kein warmes Wasser",
+  "titulo_pt": "Sem água quente",
+  "lugar": "Bremen",
+  "nomes": [
+   "Berta"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Mieterinnen und Mieter, am Dienstag gibt es kein warmes Wasser.",
+      "Caros moradores, na terça não vai ter água quente."
+     ],
+     [
+      "Von acht bis siebzehn Uhr tauschen wir den Boiler im Keller.",
+      "Das oito às dezessete vamos trocar o boiler no porão."
+     ],
+     [
+      "Die Techniker brauchen Zugang zu allen Kellerräumen.",
+      "Os técnicos precisam ter acesso a todos os depósitos do porão."
+     ],
+     [
+      "Bitte räumen Sie Fahrräder und Kisten aus dem Gang.",
+      "Tirem bicicletas e caixas do corredor, por favor."
+     ],
+     [
+      "Wer nicht zu Hause ist, gibt den Schlüssel bitte Frau Berta im Erdgeschoss.",
+      "Quem não estiver em casa deixe a chave com a dona Berta, no térreo."
+     ],
+     [
+      "Frau Berta möchte an dem Tag Wasser für alle kochen, die sich waschen müssen.",
+      "Nesse dia a dona Berta quer ferver água para todos que precisarem se lavar."
+     ],
+     [
+      "Bringen Sie bitte einen eigenen Topf mit.",
+      "Tragam a própria panela, por favor."
+     ],
+     [
+      "Sie hat nur zwei, und in einem ist Grünkohl.",
+      "Ela só tem duas, e numa delas tem couve."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ihre Hausverwaltung",
+      "A administração do prédio"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Mieterinnen",
+    "pt": "moradoras"
+   },
+   {
+    "t": "Zugang",
+    "pt": "acesso"
+   },
+   {
+    "t": "Gang",
+    "pt": "corredor"
+   },
+   {
+    "t": "Topf",
+    "pt": "panela"
+   },
+   {
+    "t": "Grünkohl",
+    "pt": "couve"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que vai acontecer na terça?",
+    "o": [
+     "Vai haver limpeza geral das bicicletas",
+     "Vai faltar água quente para a troca do boiler",
+     "Vai haver um almoço com couve no porão"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica a chave de quem vai sair?",
+    "o": [
+     "Com uma moradora do térreo",
+     "Com os técnicos no porão",
+     "No corredor, numa caixa"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é bom levar uma panela?",
+    "o": [
+     "A administradora vai distribuir comida depois do serviço",
+     "Os técnicos precisam de panelas para recolher a água",
+     "A dona Berta vai esquentar água para os vizinhos, mas tem poucas"
+    ],
+    "c": 2,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "instrucoes",
+  "titulo": "Wenn alles funktioniert",
+  "titulo_pt": "Se tudo funcionar",
+  "lugar": "Graz",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo, schön, dass du auf die Wohnung aufpasst!",
+      "Oi, que bom que você vai cuidar do apartamento!"
+     ],
+     [
+      "Ein paar Dinge musst du wissen.",
+      "Tem umas coisas que você precisa saber."
+     ],
+     [
+      "Die Kühlschranktür schließt nicht richtig, also stell einen Sessel davor.",
+      "A porta da geladeira não fecha direito, então encoste uma cadeira nela."
+     ],
+     [
+      "Am Herd funktioniert nur die Platte hinten links.",
+      "No fogão só funciona a boca de trás, à esquerda."
+     ],
+     [
+      "Die Lampe im Bad geht an, wenn du zweimal klatschst.",
+      "A lâmpada do banheiro acende se você bater palmas duas vezes."
+     ],
+     [
+      "Das war nicht so geplant.",
+      "Não era para ser assim."
+     ],
+     [
+      "Wenn es im Jänner sehr kalt ist, friert das Fenster zu.",
+      "Se fizer muito frio em janeiro, a janela congela e trava."
+     ],
+     [
+      "Dann hilft der Föhn, aber nicht in der Badewanne!",
+      "Aí o secador resolve, mas não dentro da banheira!"
+     ],
+     [
+      "Der Müll kommt in ein Sackerl und dann in den Hof.",
+      "O lixo vai num saquinho e depois para o pátio."
+     ],
+     [
+      "Wenn alles funktioniert, ruf mich bitte sofort an.",
+      "Se tudo funcionar, me liga na hora."
+     ],
+     [
+      "Dann stimmt nämlich etwas nicht.",
+      "Porque aí tem alguma coisa errada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Danke und viel Glück, Paula",
+      "Obrigada e boa sorte, Paula"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kühlschranktür",
+    "pt": "porta da geladeira"
+   },
+   {
+    "t": "Platte",
+    "pt": "boca"
+   },
+   {
+    "t": "klatschst",
+    "pt": "bate palmas"
+   },
+   {
+    "t": "Föhn",
+    "pt": "secador"
+   },
+   {
+    "t": "Sackerl",
+    "pt": "saquinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para quem é o texto?",
+    "o": [
+     "Para o técnico que vai consertar o fogão",
+     "Para o novo inquilino que assina o contrato",
+     "Para quem vai cuidar do apartamento"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para onde vai o saquinho de lixo?",
+    "o": [
+     "Para o porão",
+     "Para o pátio",
+     "Para o banheiro"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ligar se tudo funcionar?",
+    "o": [
+     "O normal ali é as coisas darem defeito",
+     "A dona quer alugar o imóvel mais caro",
+     "O conserto custa caro e precisa de aviso"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "Das Sofa im dritten Stock",
+  "titulo_pt": "O sofá no terceiro andar",
+  "lugar": "Leipzig",
+  "nomes": [
+   "Felix",
+   "Aurelia"
+  ],
+  "vozes": {
+   "Aurelia": "f",
+   "Felix": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Aurelia hat ein Sofa gekauft, gebraucht, für vierzig Euro.",
+      "Aurelia comprou um sofá usado por quarenta euros."
+     ],
+     [
+      "Sie wohnt im vierten Stock ohne Aufzug.",
+      "Ela mora no quarto andar sem elevador."
+     ],
+     [
+      "Sie klingelt bei ihrem Nachbarn.",
+      "Ela toca a campainha do vizinho."
+     ]
+    ]
+   },
+   {
+    "q": "Aurelia",
+    "f": [
+     [
+      "Felix, kannst du mir bitte kurz helfen?",
+      "Felix, você pode me dar uma ajuda rapidinha?"
+     ]
+    ]
+   },
+   {
+    "q": "Felix",
+    "f": [
+     [
+      "Kommt darauf an.",
+      "Depende."
+     ],
+     [
+      "Was heißt kurz?",
+      "O que é rapidinha?"
+     ]
+    ]
+   },
+   {
+    "q": "Aurelia",
+    "f": [
+     [
+      "Ein Sofa, vier Etagen.",
+      "Um sofá, quatro andares."
+     ]
+    ]
+   },
+   {
+    "q": "Felix",
+    "f": [
+     [
+      "Oh.",
+      "Ih."
+     ],
+     [
+      "Tragen geht nicht, mein Rücken macht heute nicht mit.",
+      "Carregar não dá, minhas costas hoje estão ruins."
+     ],
+     [
+      "Aber ich kann die Tür halten und Kaffee kochen.",
+      "Mas posso segurar a porta e fazer café."
+     ]
+    ]
+   },
+   {
+    "q": "Aurelia",
+    "f": [
+     [
+      "Das ist lieb, aber ein Sofa trinkt keinen Kaffee.",
+      "É muito fofo, mas sofá não toma café."
+     ]
+    ]
+   },
+   {
+    "q": "Felix",
+    "f": [
+     [
+      "Dann frage ich meine Freunde aus dem Fußballverein.",
+      "Então vou chamar meus amigos do time de futebol."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zwei große Männer kommen nach zwanzig Minuten.",
+      "Vinte minutos depois chegam dois homens grandes."
+     ],
+     [
+      "Zwischen dem zweiten und dritten Stock bleibt das Sofa stecken.",
+      "Entre o segundo e o terceiro andar o sofá entala."
+     ],
+     [
+      "Niemand kann vor oder zurück.",
+      "Ninguém consegue ir nem para frente nem para trás."
+     ],
+     [
+      "Felix bringt vier Tassen, und alle setzen sich.",
+      "Felix traz quatro xícaras, e todo mundo se senta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gebraucht",
+    "pt": "usado"
+   },
+   {
+    "t": "Rücken",
+    "pt": "costas"
+   },
+   {
+    "t": "Tür",
+    "pt": "porta"
+   },
+   {
+    "t": "stecken",
+    "pt": "entalado"
+   },
+   {
+    "t": "Tassen",
+    "pt": "xícaras"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Aurelia precisa?",
+    "o": [
+     "De ajuda para levar um sofá escada acima",
+     "De ajuda para vender um sofá velho",
+     "De ajuda para fazer café para visitas"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Felix não quer carregar?",
+    "o": [
+     "Está indo jogar futebol",
+     "Acha o sofá caro demais",
+     "Está com dor nas costas"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como termina a cena?",
+    "o": [
+     "Felix leva o sofá sozinho até o quarto andar",
+     "Todos tomam café sentados no sofá preso na escada",
+     "Os amigos desistem e vão embora para o treino"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "Die Bohrmaschine",
+  "titulo_pt": "A furadeira",
+  "lugar": "Bremen",
+  "nomes": [
+   "Winfried",
+   "Lore"
+  ],
+  "vozes": {
+   "Lore": "f",
+   "Winfried": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lore möchte ein Bild aufhängen, aber sie hat keine Bohrmaschine.",
+      "Lore quer pendurar um quadro, mas não tem furadeira."
+     ],
+     [
+      "Sie klingelt bei Winfried Haas.",
+      "Ela toca a campainha de Winfried Haas."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Herr Haas, darf ich mir Ihre Bohrmaschine leihen?",
+      "Seu Haas, posso pegar sua furadeira emprestada?"
+     ]
+    ]
+   },
+   {
+    "q": "Winfried",
+    "f": [
+     [
+      "Die Maschine verleihe ich nicht.",
+      "A máquina eu não empresto."
+     ],
+     [
+      "Aber ich bohre gern selbst.",
+      "Mas faço o furo eu mesmo, com prazer."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Das ist aber nett.",
+      "Que gentileza."
+     ],
+     [
+      "Haben Sie denn Zeit?",
+      "E o senhor tem tempo?"
+     ]
+    ]
+   },
+   {
+    "q": "Winfried",
+    "f": [
+     [
+      "Ich bin seit März in Rente, ich habe nur Zeit.",
+      "Estou aposentado desde março, tempo é o que não me falta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "In ihrem Wohnzimmer misst er die Wand zweimal aus.",
+      "Na sala dela, ele mede a parede duas vezes."
+     ],
+     [
+      "Dann holt er seine Brille aus der Tasche und setzt sie wieder nicht auf.",
+      "Depois tira os óculos do bolso e acaba não colocando."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Ist das gerade?",
+      "Está reto?"
+     ]
+    ]
+   },
+   {
+    "q": "Winfried",
+    "f": [
+     [
+      "Kerzengerade.",
+      "Retíssimo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er bohrt, sie hängt das Bild auf, und beide treten zurück.",
+      "Ele fura, ela pendura o quadro, e os dois se afastam."
+     ],
+     [
+      "Das Schiff auf dem Bild fährt bergauf.",
+      "O navio do quadro está navegando morro acima."
+     ]
+    ]
+   },
+   {
+    "q": "Lore",
+    "f": [
+     [
+      "Danke, wirklich!",
+      "Obrigada, de verdade!"
+     ],
+     [
+      "Möchten Sie einen Tee?",
+      "O senhor aceita um chá?"
+     ]
+    ]
+   },
+   {
+    "q": "Winfried",
+    "f": [
+     [
+      "Gern.",
+      "Aceito."
+     ],
+     [
+      "Die Maschine ist übrigens noch ganz heil.",
+      "A máquina, aliás, continua inteirinha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bohrmaschine",
+    "pt": "furadeira"
+   },
+   {
+    "t": "leihen",
+    "pt": "pegar emprestado"
+   },
+   {
+    "t": "Rente",
+    "pt": "aposentadoria"
+   },
+   {
+    "t": "bergauf",
+    "pt": "morro acima"
+   },
+   {
+    "t": "heil",
+    "pt": "inteira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Lore quer?",
+    "o": [
+     "Uma cadeira para trocar uma lâmpada",
+     "Uma furadeira para pendurar um quadro",
+     "Um quadro novo para a sala"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a condição de Winfried?",
+    "o": [
+     "Ele mesmo faz o furo",
+     "Ela precisa fazer o chá antes",
+     "A máquina volta antes de março"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ficou o resultado?",
+    "o": [
+     "A parede ficou rachada",
+     "A furadeira ficou quebrada",
+     "O quadro ficou torto"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "Leere Flaschen",
+  "titulo_pt": "Garrafas vazias",
+  "lugar": "Kassel",
+  "nomes": [
+   "Bruno"
+  ],
+  "vozes": {
+   "Studentin": "f",
+   "Bruno": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vor dem Supermarkt schiebt Bruno einen vollen Einkaufswagen.",
+      "Na frente do supermercado, Bruno empurra um carrinho cheio."
+     ],
+     [
+      "Eine Studentin sieht ihn und bleibt stehen.",
+      "Uma estudante vê e para."
+     ]
+    ]
+   },
+   {
+    "q": "Studentin",
+    "f": [
+     [
+      "Darf ich Ihnen helfen?",
+      "O senhor quer uma ajuda?"
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Danke, sehr nett, aber es geht schon.",
+      "Obrigado, muito gentil, mas eu dou conta."
+     ]
+    ]
+   },
+   {
+    "q": "Studentin",
+    "f": [
+     [
+      "Die Tüten sehen aber schwer aus.",
+      "Mas as sacolas parecem pesadas."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Das sind nur leere Pfandflaschen.",
+      "São só garrafas vazias para devolver."
+     ],
+     [
+      "Sie sind laut, aber nicht schwer.",
+      "Fazem barulho, mas não pesam."
+     ]
+    ]
+   },
+   {
+    "q": "Studentin",
+    "f": [
+     [
+      "Ach so.",
+      "Ah, tá."
+     ],
+     [
+      "Dann einen schönen Tag!",
+      "Então tenha um bom dia!"
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Moment!",
+      "Um momento!"
+     ],
+     [
+      "Sie können mir doch helfen.",
+      "A senhorita pode me ajudar, sim."
+     ],
+     [
+      "Der Automat im Laden nimmt meine Flaschen nie.",
+      "A máquina do mercado nunca aceita minhas garrafas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Studentin dreht jede Flasche so, dass der Strichcode oben ist.",
+      "A estudante vira cada garrafa com o código de barras para cima."
+     ],
+     [
+      "Nach fünf Minuten kommt ein Bon über sechs Euro fünfzig heraus.",
+      "Depois de cinco minutos sai um cupom de seis euros e cinquenta."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Wunderbar!",
+      "Maravilha!"
+     ],
+     [
+      "Den Bon behalten Sie, ich kaufe heute sowieso nichts.",
+      "O cupom fica com a senhorita, hoje eu não vou comprar nada mesmo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Einkaufswagen",
+    "pt": "carrinho"
+   },
+   {
+    "t": "Tüten",
+    "pt": "sacolas"
+   },
+   {
+    "t": "Pfandflaschen",
+    "pt": "garrafas retornáveis"
+   },
+   {
+    "t": "Strichcode",
+    "pt": "código de barras"
+   },
+   {
+    "t": "Bon",
+    "pt": "cupom"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a cena?",
+    "o": [
+     "Um senhor que reclama do preço das compras",
+     "Uma estudante que perdeu um cupom de desconto",
+     "Uma estudante que oferece ajuda a um senhor"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Bruno diz que dá conta no começo?",
+    "o": [
+     "As compras vão de táxi para casa",
+     "As sacolas têm só garrafas vazias",
+     "A casa dele fica ao lado do mercado"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a estudante ganha no fim?",
+    "o": [
+     "O dinheiro das garrafas devolvidas",
+     "O carrinho com as sacolas",
+     "Uma compra paga por Bruno"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "cena",
+  "titulo": "Die Plastikpflanzen",
+  "titulo_pt": "As plantas de plástico",
+  "lugar": "Görlitz",
+  "nomes": [
+   "Anselm",
+   "Ottilie"
+  ],
+  "vozes": {
+   "Ottilie": "f",
+   "Anselm": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Anselm fährt zwei Wochen an die Ostsee.",
+      "Anselm vai passar duas semanas no mar Báltico."
+     ],
+     [
+      "Er gibt seiner Nachbarin Ottilie den Schlüssel und bittet sie um einen Gefallen.",
+      "Ele dá a chave à vizinha Ottilie e pede um favor."
+     ],
+     [
+      "„Kannst du meine Pflanzen gießen und die Post holen?“",
+      "“Você pode molhar minhas plantas e pegar a correspondência?”"
+     ],
+     [
+      "Ottilie sagt sofort ja.",
+      "Ottilie aceita na hora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Jeden zweiten Tag gießt sie zwölf Töpfe.",
+      "Dia sim, dia não, ela rega doze vasos."
+     ],
+     [
+      "Sie dreht sie zum Licht und wischt sogar die Blätter ab.",
+      "Vira todos para a luz e até passa um pano nas folhas."
+     ],
+     [
+      "Die Post legt sie ordentlich auf den Küchentisch.",
+      "A correspondência, ela põe arrumadinha na mesa da cozinha."
+     ],
+     [
+      "Dann kommt Anselm zurück und ist begeistert.",
+      "Aí Anselm volta e fica encantado."
+     ]
+    ]
+   },
+   {
+    "q": "Anselm",
+    "f": [
+     [
+      "Danke!",
+      "Obrigado!"
+     ],
+     [
+      "Die Pflanzen sehen aus wie neu.",
+      "As plantas parecem novas."
+     ]
+    ]
+   },
+   {
+    "q": "Ottilie",
+    "f": [
+     [
+      "Sie haben aber kaum Wasser genommen.",
+      "Mas elas quase não beberam água."
+     ]
+    ]
+   },
+   {
+    "q": "Anselm",
+    "f": [
+     [
+      "Kein Wunder, elf sind aus Plastik.",
+      "Também pudera, onze são de plástico."
+     ],
+     [
+      "Nur der Kaktus ist echt.",
+      "Só o cacto é de verdade."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ottilie schaut lange auf den Kaktus.",
+      "Ottilie olha um bom tempo para o cacto."
+     ],
+     [
+      "Er steht in einem großen Teller voll Wasser.",
+      "Ele está num prato fundo, cheio de água."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Gefallen",
+    "pt": "favor"
+   },
+   {
+    "t": "gießen",
+    "pt": "regar"
+   },
+   {
+    "t": "begeistert",
+    "pt": "encantado"
+   },
+   {
+    "t": "Kaktus",
+    "pt": "cacto"
+   },
+   {
+    "t": "echt",
+    "pt": "de verdade"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual favor Anselm pede?",
+    "o": [
+     "Cuidar das plantas e da correspondência",
+     "Cuidar de um gato durante as férias",
+     "Receber uma entrega de vasos novos"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como Ottilie faz o serviço?",
+    "o": [
+     "Só na véspera da volta",
+     "Com a ajuda de um jardineiro",
+     "Com um capricho enorme"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que pode ter acontecido com o cacto?",
+    "o": [
+     "Foi trocado por um de plástico",
+     "Recebeu água demais",
+     "Ficou sem nenhuma luz"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "relato",
+  "titulo": "Elf Pakete",
+  "titulo_pt": "Onze pacotes",
+  "lugar": "Cuxhaven",
+  "nomes": [
+   "Marlene"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Marlene arbeitet den ganzen Tag, und deshalb nehmen die Nachbarn ihre Pakete an.",
+      "Marlene trabalha o dia inteiro, e por isso os vizinhos recebem os pacotes dela."
+     ],
+     [
+      "Am Abend geht sie von Tür zu Tür.",
+      "De noite ela vai de porta em porta."
+     ],
+     [
+      "Herr Petersen will immer zuerst über die Möwen sprechen.",
+      "O senhor Petersen sempre quer falar primeiro das gaivotas."
+     ],
+     [
+      "Die junge Familie bittet sie, fünf Minuten auf das Baby zu schauen.",
+      "O casal jovem pede que ela olhe o bebê por cinco minutos."
+     ],
+     [
+      "Frau Meyer gibt ihr das Paket nie ohne Suppe.",
+      "A dona Meyer nunca entrega o pacote sem um prato de sopa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Im Dezember hat Marlene zwei Wochen Urlaub gehabt.",
+      "Em dezembro, Marlene tirou duas semanas de férias."
+     ],
+     [
+      "Sie hat allen gesagt: „Jetzt helfe ich euch.",
+      "Ela disse a todos: “Agora quem ajuda sou eu."
+     ],
+     [
+      "Ich bin den ganzen Tag zu Hause.“",
+      "Vou ficar em casa o dia todo.”"
+     ],
+     [
+      "Heute stehen elf fremde Pakete in ihrem Flur.",
+      "Hoje há onze pacotes dos outros no corredor dela."
+     ],
+     [
+      "Keiner holt sie ab.",
+      "Ninguém vem buscar."
+     ],
+     [
+      "Alle warten, dass Marlene sie bringt, mit Suppe.",
+      "Todos estão esperando que Marlene leve, com sopa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Möwen",
+    "pt": "gaivotas"
+   },
+   {
+    "t": "Urlaub",
+    "pt": "férias"
+   },
+   {
+    "t": "fremde",
+    "pt": "dos outros"
+   },
+   {
+    "t": "Flur",
+    "pt": "corredor"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o texto?",
+    "o": [
+     "A demora do correio na cidade",
+     "A troca de favores com pacotes entre vizinhos",
+     "Uma vizinha que vende sopa em casa"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Marlene oferece em dezembro?",
+    "o": [
+     "Ajudar, já que vai estar em casa",
+     "Cuidar do bebê todas as noites",
+     "Cozinhar sopa para o prédio"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é a consequência da oferta?",
+    "o": [
+     "Os vizinhos param de falar com ela",
+     "Ela precisa voltar antes para o trabalho",
+     "Ela fica cheia de pacotes dos vizinhos"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "mensagem",
+  "titulo": "Kehrwoche",
+  "titulo_pt": "A semana da faxina",
+  "lugar": "Freiburg",
+  "nomes": [
+   "Simon"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hi Jule,",
+      "Oi, Jule,"
+     ],
+     [
+      "kannst du mir bitte helfen?",
+      "você pode me ajudar?"
+     ],
+     [
+      "Diese Woche habe ich Kehrwoche, aber ich muss nach Stuttgart.",
+      "Esta semana é a minha vez de limpar a escada e a calçada, mas tenho que ir a Stuttgart."
+     ],
+     [
+      "Kannst du das für mich übernehmen?",
+      "Você pode assumir no meu lugar?"
+     ],
+     [
+      "Ich mache dann im März und April deine.",
+      "Aí eu faço as suas em março e abril."
+     ],
+     [
+      "Zwei für eine, das ist doch ein gutes Angebot, oder?",
+      "Duas por uma, é uma boa oferta, né?"
+     ],
+     [
+      "Besen und Eimer stehen unter der Treppe.",
+      "A vassoura e o balde estão debaixo da escada."
+     ],
+     [
+      "Die Schneeschaufel steht im Keller, und ich sage es dir lieber gleich: Am Samstag soll es schneien.",
+      "A pá de neve está no porão, e prefiro já avisar: a previsão é de neve no sábado."
+     ],
+     [
+      "Wenn du jetzt nein sagst, verstehe ich das.",
+      "Se você disser não agora, eu entendo."
+     ],
+     [
+      "Ich bringe dir aber auch Schokolade mit.",
+      "Mas eu ainda trago chocolate para você."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Danke dir, Simon",
+      "Valeu, Simon"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kehrwoche",
+    "pt": "semana da faxina"
+   },
+   {
+    "t": "übernehmen",
+    "pt": "assumir"
+   },
+   {
+    "t": "Angebot",
+    "pt": "oferta"
+   },
+   {
+    "t": "Besen",
+    "pt": "vassoura"
+   },
+   {
+    "t": "Schneeschaufel",
+    "pt": "pá de neve"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Simon pede?",
+    "o": [
+     "Que Jule cuide do apartamento dele",
+     "Que Jule compre uma vassoura nova",
+     "Que Jule faça a limpeza da vez dele"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele oferece em troca?",
+    "o": [
+     "Pagar a passagem para Stuttgart",
+     "Fazer duas vezes a limpeza dela",
+     "Consertar a escada em abril"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o pedido é pior do que parece?",
+    "o": [
+     "Pode ser preciso tirar neve no sábado",
+     "O porão está trancado sem chave",
+     "A limpeza vai durar até abril"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "anuncio",
+  "titulo": "Tauschen wir?",
+  "titulo_pt": "Vamos trocar?",
+  "lugar": "Leipzig",
+  "nomes": [
+   "Achim"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ich biete Hilfe im Haus!",
+      "Ofereço ajuda no prédio!"
+     ],
+     [
+      "Ich kann Kisten tragen, Löcher bohren und Fahrräder reparieren.",
+      "Sei carregar caixas, furar parede e consertar bicicleta."
+     ],
+     [
+      "Ich habe auch eine lange Leiter.",
+      "Também tenho uma escada comprida."
+     ],
+     [
+      "Geld möchte ich nicht.",
+      "Dinheiro eu não quero."
+     ],
+     [
+      "Abends bin ich fast immer da, und am Wochenende auch.",
+      "De noite estou quase sempre em casa, e no fim de semana também."
+     ],
+     [
+      "Aber ich brauche selbst Hilfe: Ich muss meiner Tante einen Brief schreiben.",
+      "Mas eu também preciso de ajuda: tenho que escrever uma carta para a minha tia."
+     ],
+     [
+      "Sie hat kein Handy, und meine Schrift ist schrecklich.",
+      "Ela não tem celular, e minha letra é horrível."
+     ],
+     [
+      "Zweimal hat sie schon angerufen, weil sie nichts lesen konnte.",
+      "Ela já ligou duas vezes porque não conseguiu ler nada."
+     ],
+     [
+      "Wer schön schreibt, bekommt drei Reparaturen.",
+      "Quem escrever bonito ganha três consertos."
+     ],
+     [
+      "Ihr könnt diesen Zettel gut lesen?",
+      "Dá para ler bem este papel?"
+     ],
+     [
+      "Den hat meine Nachbarin geschrieben.",
+      "Foi minha vizinha que escreveu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Achim, dritter Stock links",
+      "Achim, terceiro andar, à esquerda"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Löcher",
+    "pt": "furos"
+   },
+   {
+    "t": "Leiter",
+    "pt": "escada"
+   },
+   {
+    "t": "Schrift",
+    "pt": "letra"
+   },
+   {
+    "t": "schrecklich",
+    "pt": "horrível"
+   },
+   {
+    "t": "Zettel",
+    "pt": "papel"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio propõe?",
+    "o": [
+     "Trocar consertos por ajuda com uma carta",
+     "Vender uma escada comprida usada",
+     "Procurar alguém para uma mudança paga"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a tia ligou duas vezes?",
+    "o": [
+     "Não recebeu o presente de aniversário",
+     "Queria a bicicleta consertada logo",
+     "Não conseguiu ler o que ele escreveu"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o próprio bilhete está legível?",
+    "o": [
+     "Achim fez um curso de caligrafia",
+     "Não foi Achim que o escreveu",
+     "Foi impresso numa loja do bairro"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "noticia",
+  "titulo": "Zweitausend Bücher zu Fuß",
+  "titulo_pt": "Dois mil livros a pé",
+  "lugar": "Kassel",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In der Friedrich-Ebert-Straße haben am Samstag Nachbarn einer Buchhändlerin geholfen.",
+      "Na Friedrich-Ebert-Straße, vizinhos ajudaram no sábado a dona de uma livraria."
+     ],
+     [
+      "Ihr Laden ist umgezogen, nur achtzig Meter weiter.",
+      "A loja dela se mudou, só oitenta metros adiante."
+     ],
+     [
+      "Ein Lastwagen war ihr zu teuer.",
+      "Um caminhão saía caro demais para ela."
+     ],
+     [
+      "Deshalb hat sie einen Zettel ins Fenster gehängt: „Wer trägt mit?“",
+      "Por isso pendurou um cartaz na vitrine: “Quem ajuda a carregar?”"
+     ],
+     [
+      "Mehr als sechzig Leute sind gekommen.",
+      "Vieram mais de sessenta pessoas."
+     ],
+     [
+      "Sie haben eine lange Kette gemacht und die Bücher von Hand zu Hand gegeben.",
+      "Fizeram uma fila comprida e passaram os livros de mão em mão."
+     ],
+     [
+      "Nach zwei Stunden war alles im neuen Laden, fast alles.",
+      "Duas horas depois, tudo estava na loja nova, quase tudo."
+     ],
+     [
+      "Ein Krimi ist erst am Montag angekommen.",
+      "Um romance policial só chegou na segunda."
+     ],
+     [
+      "Ein älterer Herr musste vorher unbedingt noch das Ende lesen.",
+      "Um senhor de idade precisou ler o final antes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Buchhändlerin",
+    "pt": "livreira"
+   },
+   {
+    "t": "umgezogen",
+    "pt": "mudou"
+   },
+   {
+    "t": "Lastwagen",
+    "pt": "caminhão"
+   },
+   {
+    "t": "Kette",
+    "pt": "fila"
+   },
+   {
+    "t": "Krimi",
+    "pt": "romance policial"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a notícia?",
+    "o": [
+     "Uma livraria fechou depois de anos",
+     "Vizinhos ajudaram a mudar uma livraria",
+     "Um caminhão bloqueou uma rua no sábado"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como a livreira pediu ajuda?",
+    "o": [
+     "Com um cartaz na vitrine",
+     "Com um anúncio no jornal",
+     "Batendo de porta em porta"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que um livro chegou dois dias depois?",
+    "o": [
+     "Um ajudante deixou cair no caminho",
+     "A livreira esqueceu na loja antiga",
+     "Um ajudante levou para terminar de ler"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ }
+]
