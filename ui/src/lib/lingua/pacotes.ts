@@ -80,6 +80,8 @@ export async function disponiveis(): Promise<Disponivel[]> {
 
 /** O manifesto do que está no aparelho; nulo quando a língua não foi baixada. */
 export const instalado = async (l: IdLingua): Promise<Manifesto | null> => lerJson<Manifesto>(await abrirCache(), endereco(l, "manifesto.json"));
+/** As fontes de uma língua, também da que não está no aparelho (aí, com internet). */
+export const fontesDe = async (l: IdLingua): Promise<Manifesto["fontes"]> => ((await instalado(l)) ?? ((await (await buscar(endereco(l, "manifesto.json"))).json()) as Manifesto)).fontes;
 const nomesGuardados = async (c: Cache, l: IdLingua): Promise<Set<string>> => {
   const p = `${BASE}${l}/`;
   return new Set((await c.keys()).map((r) => new URL(r.url, "http://x").pathname).filter((x) => x.startsWith(p)).map((x) => x.slice(p.length)));

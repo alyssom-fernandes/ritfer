@@ -1,0 +1,90 @@
+# Ritfer: os 193 membros da ONU, mais Vaticano e Palestina. A ordem é a de estudo: Brasil, vizinhos e, depois, do mais populoso ao menos
+# (população do Wikidata, P1082, consultada em 23/12/2026). Nomes na forma usada no Brasil (IBGE Países, com as exceções do relatório).
+# Copyright (C) 2026 Alyssom Fernandes
+# Licença: GNU AGPL-3.0-or-later
+AS, CC, AN, EU, AF, AS_, OC = "América do Sul", "América Central e Caribe", "América do Norte", "Europa", "África", "Ásia", "Oceania"
+
+# (ISO 3166-1, país, capital ou None quando há mais de um cartão, continente)
+PAISES = [
+    ("br", "Brasil", "Brasília", AS), ("ar", "Argentina", "Buenos Aires", AS), ("uy", "Uruguai", "Montevidéu", AS), ("py", "Paraguai", "Assunção", AS),
+    ("bo", "Bolívia", None, AS), ("pe", "Peru", "Lima", AS), ("co", "Colômbia", "Bogotá", AS), ("ve", "Venezuela", "Caracas", AS),
+    ("gy", "Guiana", "Georgetown", AS), ("sr", "Suriname", "Paramaribo", AS), ("cl", "Chile", "Santiago", AS), ("ec", "Equador", "Quito", AS),
+    ("cn", "China", "Pequim", AS_), ("in", "Índia", "Nova Délhi", AS_), ("us", "Estados Unidos", "Washington", AN), ("id", "Indonésia", "Jacarta", AS_),
+    ("pk", "Paquistão", "Islamabad", AS_), ("ng", "Nigéria", "Abuja", AF), ("bd", "Bangladesh", "Daca", AS_), ("ru", "Rússia", "Moscou", EU),
+    ("mx", "México", "Cidade do México", AN), ("et", "Etiópia", "Adis Abeba", AF), ("jp", "Japão", "Tóquio", AS_), ("eg", "Egito", "Cairo", AF),
+    ("ph", "Filipinas", "Manila", AS_), ("cd", "República Democrática do Congo", "Kinshasa", AF), ("vn", "Vietnã", "Hanói", AS_), ("ir", "Irã", "Teerã", AS_),
+    ("tr", "Turquia", "Ancara", AS_), ("de", "Alemanha", "Berlim", EU), ("fr", "França", "Paris", EU), ("gb", "Reino Unido", "Londres", EU),
+    ("th", "Tailândia", "Bangkok", AS_), ("za", "África do Sul", None, AF), ("tz", "Tanzânia", "Dodoma", AF), ("it", "Itália", "Roma", EU),
+    ("mm", "Mianmar", "Naypyidaw", AS_), ("co2", None, None, None), ("ke", "Quênia", "Nairóbi", AF), ("kr", "Coreia do Sul", "Seul", AS_),
+    ("es", "Espanha", "Madri", EU), ("ug", "Uganda", "Kampala", AF), ("af", "Afeganistão", "Cabul", AS_), ("dz", "Argélia", "Argel", AF),
+    ("ua", "Ucrânia", "Kiev", EU), ("sd", "Sudão", "Cartum", AF), ("iq", "Iraque", "Bagdá", AS_), ("pl", "Polônia", "Varsóvia", EU),
+    ("ca", "Canadá", "Ottawa", AN), ("ma", "Marrocos", "Rabat", AF), ("ao", "Angola", "Luanda", AF), ("uz", "Uzbequistão", "Tashkent", AS_),
+    ("my", "Malásia", None, AS_), ("sa", "Arábia Saudita", "Riad", AS_), ("gh", "Gana", "Acra", AF), ("mg", "Madagascar", "Antananarivo", AF),
+    ("mz", "Moçambique", "Maputo", AF), ("ci", "Costa do Marfim", None, AF), ("np", "Nepal", "Catmandu", AS_), ("cm", "Camarões", "Iaundé", AF),
+    ("ye", "Iêmen", None, AS_), ("au", "Austrália", "Camberra", OC), ("kp", "Coreia do Norte", "Pyongyang", AS_), ("sy", "Síria", "Damasco", AS_),
+    ("bf", "Burkina Faso", "Uagadugu", AF), ("ml", "Mali", "Bamako", AF), ("ne", "Níger", "Niamei", AF), ("lk", "Sri Lanka", None, AS_),
+    ("kz", "Cazaquistão", "Astana", AS_), ("td", "Chade", "N'Djamena", AF), ("zm", "Zâmbia", "Lusaca", AF), ("ro", "Romênia", "Bucareste", EU),
+    ("gt", "Guatemala", "Cidade da Guatemala", CC), ("so", "Somália", "Mogadíscio", AF), ("mw", "Malauí", "Lilongue", AF), ("gn", "Guiné", "Conacri", AF),
+    ("nl", "Países Baixos", None, EU), ("sn", "Senegal", "Dacar", AF), ("kh", "Camboja", "Phnom Penh", AS_), ("zw", "Zimbábue", "Harare", AF),
+    ("rw", "Ruanda", "Kigali", AF), ("bj", "Benin", None, AF), ("bi", "Burundi", None, AF), ("ss", "Sudão do Sul", "Juba", AF),
+    ("ss2", None, None, None), ("ss3", None, None, None),
+    ("be", "Bélgica", "Bruxelas", EU), ("tn", "Tunísia", "Túnis", AF), ("ss4", None, None, None), ("cu", "Cuba", "Havana", CC),
+    ("ht", "Haiti", "Porto Príncipe", CC), ("cz", "República Tcheca", "Praga", EU), ("do", "República Dominicana", "Santo Domingo", CC),
+    ("gr", "Grécia", "Atenas", EU), ("se", "Suécia", "Estocolmo", EU), ("jo", "Jordânia", "Amã", AS_), ("pt", "Portugal", "Lisboa", EU),
+    ("az", "Azerbaijão", "Baku", AS_), ("ae", "Emirados Árabes Unidos", "Abu Dhabi", AS_), ("il", "Israel", None, AS_), ("hu", "Hungria", "Budapeste", EU),
+    ("tj", "Tadjiquistão", "Duchambé", AS_), ("by", "Belarus", "Minsk", EU), ("pg", "Papua Nova Guiné", "Porto Moresby", OC), ("at", "Áustria", "Viena", EU),
+    ("ch", "Suíça", "Berna", EU), ("hn", "Honduras", "Tegucigalpa", CC), ("tg", "Togo", "Lomé", AF), ("sl", "Serra Leoa", "Freetown", AF),
+    ("kg", "Quirguistão", "Bisqueque", AS_), ("rs", "Sérvia", "Belgrado", EU), ("la", "Laos", "Vientiane", AS_), ("bg", "Bulgária", "Sófia", EU),
+    ("ly", "Líbia", "Trípoli", AF), ("cg", "República do Congo", "Brazzaville", AF), ("tm", "Turcomenistão", "Asgabate", AS_), ("lb", "Líbano", "Beirute", AS_),
+    ("dk", "Dinamarca", "Copenhague", EU), ("sg", "Singapura", None, AS_), ("fi", "Finlândia", "Helsinque", EU), ("no", "Noruega", "Oslo", EU),
+    ("sk", "Eslováquia", "Bratislava", EU), ("cr", "Costa Rica", "San José", CC), ("nz", "Nova Zelândia", "Wellington", OC), ("lr", "Libéria", "Monróvia", AF),
+    ("cf", "República Centro-Africana", "Bangui", AF), ("ie", "Irlanda", "Dublin", EU), ("ps", "Palestina", None, AS_), ("ni", "Nicarágua", "Manágua", CC),
+    ("om", "Omã", "Mascate", AS_), ("mr", "Mauritânia", "Nuaquechote", AF), ("pa", "Panamá", "Cidade do Panamá", CC), ("kw", "Kuwait", "Cidade do Kuwait", AS_),
+    ("hr", "Croácia", "Zagreb", EU), ("ge", "Geórgia", "Tbilisi", AS_), ("ba", "Bósnia e Herzegovina", "Sarajevo", EU), ("er", "Eritreia", "Asmara", AF),
+    ("mn", "Mongólia", "Ulan Bator", AS_), ("am", "Armênia", "Ierevan", AS_), ("lt", "Lituânia", "Vilnius", EU), ("jm", "Jamaica", "Kingston", CC),
+    ("al", "Albânia", "Tirana", EU), ("qa", "Catar", "Doha", AS_), ("gm", "Gâmbia", "Banjul", AF), ("na", "Namíbia", "Windhoek", AF),
+    ("bw", "Botsuana", "Gaborone", AF), ("md", "Moldávia", "Chisinau", EU), ("ga", "Gabão", "Libreville", AF), ("ls", "Lesoto", "Maseru", AF),
+    ("si", "Eslovênia", "Liubliana", EU), ("gw", "Guiné-Bissau", "Bissau", AF), ("lv", "Letônia", "Riga", EU), ("gq", "Guiné Equatorial", None, AF),
+    ("mk", "Macedônia do Norte", "Skopje", EU), ("bh", "Barein", "Manama", AS_), ("tt", "Trinidad e Tobago", "Port of Spain", CC), ("cy", "Chipre", "Nicósia", AS_),
+    ("tl", "Timor-Leste", "Díli", AS_), ("ee", "Estônia", "Tallinn", EU), ("mu", "Maurício", "Port Louis", AF), ("sz", "Eswatini", None, AF),
+    ("dj", "Djibuti", None, AF), ("fj", "Fiji", "Suva", OC), ("km", "Comores", "Moroni", AF), ("bt", "Butão", "Timbu", AS_),
+    ("lu", "Luxemburgo", None, EU), ("sb", "Ilhas Salomão", "Honiara", OC), ("me", "Montenegro", "Podgorica", EU), ("mt", "Malta", "Valeta", EU),
+    ("sv2", None, None, None), ("cv", "Cabo Verde", "Praia", AF), ("sr2", None, None, None), ("bn", "Brunei", "Bandar Seri Begawan", AS_),
+    ("mv", "Maldivas", "Malé", AS_), ("bz", "Belize", "Belmopan", CC), ("bs", "Bahamas", "Nassau", CC), ("is", "Islândia", "Reykjavik", EU),
+    ("vu", "Vanuatu", "Porto Vila", OC), ("bb", "Barbados", "Bridgetown", CC), ("ws", "Samoa", "Apia", OC), ("st", "São Tomé e Príncipe", "São Tomé", AF),
+    ("lc", "Santa Lúcia", "Castries", CC), ("sc", "Seicheles", "Vitória", AF), ("ki", "Kiribati", "Taraua do Sul", OC), ("gd", "Granada", "Saint George's", CC),
+    ("vc", "São Vicente e Granadinas", "Kingstown", CC), ("to", "Tonga", "Nuku'alofa", OC), ("ag", "Antígua e Barbuda", "Saint John's", CC),
+    ("ad", "Andorra", "Andorra-a-Velha", EU), ("fm", "Micronésia", "Paliquir", OC), ("dm", "Dominica", "Roseau", CC), ("mh", "Ilhas Marshall", "Majuro", OC),
+    ("kn", "São Cristóvão e Nevis", "Basseterre", CC), ("mc", "Mônaco", None, EU), ("li", "Liechtenstein", "Vaduz", EU), ("sm", "San Marino", "Cidade de San Marino", EU),
+    ("pw", "Palau", "Ngerulmud", OC), ("nr", "Nauru", None, OC), ("tv", "Tuvalu", "Funafuti", OC), ("va", "Vaticano", "Cidade do Vaticano", EU),
+    ("sv", "El Salvador", "San Salvador", CC),
+]
+PAISES = [p for p in PAISES if p[1]]
+# El Salvador entra no lugar que a população dele pede (antes de Cabo Verde seria muito tarde)
+_sv = PAISES.pop()
+PAISES.insert([p[0] for p in PAISES].index("ni") + 1, _sv)
+
+# os de mais de um cartão: (chave, pergunta, resposta, linha de baixo ou None)
+MAIS = {
+    "bo": [("bo-sede", "Bolívia: onde fica a sede do governo?", "La Paz", None), ("bo-const", "Bolívia: qual é a capital pela Constituição?", "Sucre", None)],
+    "za": [("za-exec", "África do Sul: qual é a capital do Executivo?", "Pretória", None), ("za-leg", "África do Sul: onde fica o Parlamento?", "Cidade do Cabo", None),
+           ("za-jud", "África do Sul: qual é a capital do Judiciário?", "Bloemfontein", None)],
+    "my": [("my-capital", "Malásia: qual é a capital oficial?", "Kuala Lumpur", None), ("my-sede", "Malásia: qual é o centro administrativo do governo?", "Putrajaya", None)],
+    "ci": [("ci-capital", "Costa do Marfim: qual é a capital oficial?", "Yamoussoukro", None), ("ci-sede", "Costa do Marfim: onde fica a sede do governo, na prática?", "Abidjan", None)],
+    "ye": [("ye-const", "Iêmen: qual é a capital pela Constituição?", "Sanaa", None), ("ye-sede", "Iêmen: qual é a sede provisória do governo reconhecido?", "Áden", None)],
+    "lk": [("lk-capital", "Sri Lanka: qual é a capital oficial, onde fica o Parlamento?", "Sri Jayawardenepura Kotte", None),
+           ("lk-comercial", "Sri Lanka: qual é a maior cidade e centro comercial?", "Colombo", None)],
+    "nl": [("nl-const", "Países Baixos: qual é a capital pela Constituição?", "Amsterdã", None), ("nl-sede", "Países Baixos: onde fica a sede do governo?", "Haia", None)],
+    "bj": [("bj-capital", "Benin: qual é a capital oficial?", "Porto Novo", None), ("bj-sede", "Benin: onde fica a sede do governo?", "Cotonou", None)],
+    "bi": [("bi-politica", "Burundi: qual é a capital política?", "Guitega", None), ("bi-economica", "Burundi: qual é a capital econômica?", "Bujumbura", None)],
+    "il": [("il-declarada", "Israel: que cidade o país declara como capital?", "Jerusalém", "O status dela não é reconhecido pela maior parte dos países."),
+           ("il-embaixada", "Israel: em que cidade fica a embaixada do Brasil?", "Tel Aviv", None)],
+    "sg": [("sg-capital", "Singapura: qual é a capital?", "A própria Singapura (é uma cidade-Estado)", None)],
+    "ps": [("ps-sede", "Palestina: onde fica a sede do governo?", "Ramallah", None), ("ps-reivindicada", "Palestina: que capital o país reivindica?", "Jerusalém Oriental", None)],
+    "gq": [("gq-capital", "Guiné Equatorial: qual é a capital oficial desde 2026?", "Ciudad de la Paz", "Antes era Malabo.")],
+    "sz": [("sz-sede", "Eswatini: qual é a capital administrativa?", "Mbabane", None), ("sz-leg", "Eswatini: qual é a capital real e legislativa?", "Lobamba", None)],
+    "dj": [("dj-capital", "Djibuti (o país): qual é a capital?", "Djibuti, com o mesmo nome do país", None)],
+    "lu": [("lu-capital", "Luxemburgo (o país): qual é a capital?", "Cidade de Luxemburgo", None)],
+    "mc": [("mc-capital", "Mônaco: qual é a capital?", "O próprio Mônaco (é uma cidade-Estado)", None)],
+    "nr": [("nr-sede", "Nauru não tem capital oficial: onde fica o governo?", "No distrito de Yaren", None)],
+}

@@ -289,9 +289,12 @@ desenvolvimento e no PWA.
 | Servidor de desenvolvimento | `http://127.0.0.1:27800/graphs`: a porta do `servidor_dev`, origem separada do Vite | o `servidor_dev` |
 | PWA | `/graphs`, na mesma origem (o Caddy reescreve `/graphs` e `/_app/` para `anki-web/`) | o service worker (`ui/public/sw.js`) manda o pedido à janela do Ritfer, que tem o núcleo em WebAssembly, e devolve a resposta |
 
-- Os arquivos da tela saem do build do Anki (`anki-upstream/out/sveltekit`, 4,4 MB em 130
-  arquivos) e são copiados para `ui/public/anki-web` (fora do git) por
-  `node ui/tools/telas-anki.mjs`. O Vite os leva para `ui/dist` e `ui/dist-pwa`; no app, eles
+- Os arquivos da tela são os do Anki 26.11 (4,4 MB em 130 arquivos), copiados para
+  `ui/public/anki-web` (fora do git) por `node ui/tools/telas-anki.mjs [pasta]`. Desde 23/12/2026
+  eles vêm do pacote oficial, sem compilar nada: `pip download aqt==26.11 --no-deps`, abrir o
+  arquivo e passar a pasta `_aqt/data/web/sveltekit`. É assim que o GitHub monta
+  (`.github/workflows/testes.yml`). Sem a pasta, o script usa o build local
+  (`anki-upstream/out/sveltekit`), descrito abaixo. O Vite os leva para `ui/dist` e `ui/dist-pwa`; no app, eles
   vão embutidos no executável com o resto da interface.
 - A cópia põe no `index.html` do Anki dois arquivos do Ritfer (`ui/telas-anki`):
   - `ritfer-anki.css`: as cores e a fonte do Ritfer na moldura (fundo, texto, bordas, botões,

@@ -1,0 +1,92 @@
+[
+ {
+  "arquivo": "celula-animal.png",
+  "titulo": "Célula animal",
+  "origem": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_en.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal)",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Animal_cell_structure_en.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-vegetal.png",
+  "titulo": "Célula vegetal",
+  "origem": "https://commons.wikimedia.org/wiki/File:Plant_cell_structure_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); versão em português no Wikimedia Commons",
+  "licenca": "CC0 1.0",
+  "licenca_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-mitocondria.png",
+  "titulo": "Mitocôndria",
+  "origem": "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); tradução de Felipe Fontoura",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_pt.svg",
+  "mudou": "convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-cloroplasto.png",
+  "titulo": "Cloroplasto",
+  "origem": "https://commons.wikimedia.org/wiki/File:Scheme_Chloroplast-es.svg",
+  "autor": "Miguelsierra",
+  "licenca": "CC BY-SA 4.0",
+  "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-bacteria.png",
+  "titulo": "Célula de bactéria",
+  "origem": "https://commons.wikimedia.org/wiki/File:Average_prokaryote_cell_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); rótulos de LipeFontoura",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Average_prokaryote_cell_pt.svg",
+  "mudou": "convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-membrana.png",
+  "titulo": "Membrana plasmática",
+  "origem": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); tradução de PatríciaR",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Cell_membrane_detailed_diagram_pt.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-mitose.png",
+  "titulo": "Mitose, em resumo",
+  "origem": "https://commons.wikimedia.org/wiki/File:Major_events_in_mitosis.svg",
+  "autor": "Mysid; baseado em figura do NCBI",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Major_events_in_mitosis.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-meiose.png",
+  "titulo": "Meiose, em resumo",
+  "origem": "https://commons.wikimedia.org/wiki/File:MajorEventsInMeiosis_variant.svg",
+  "autor": "Jakov; baseado em figura de Pixel",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:MajorEventsInMeiosis_variant.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "celula-dna.webp",
+  "titulo": "Molécula de DNA",
+  "origem": "https://commons.wikimedia.org/wiki/File:DNA_chemical_structure_pt.svg",
+  "autor": "Lijealso",
+  "licenca": "CC BY-SA 3.0",
+  "licenca_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "mudou": "rótulos traduzidos, convertida para WebP e reduzida",
+  "em": "2026-12-23"
+ }
+]

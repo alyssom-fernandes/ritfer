@@ -43,6 +43,9 @@ export function medidas(caminho) {
   return null;
 }
 
+/** quantos cartões uma nota rende: um por parte escondida ou por lacuna numerada, dois quando também pergunta ao contrário */
+export const rende = (c) => (c.tipo === "invertido" ? 2 : c.tipo === "imagem" ? c.mascaras?.length ?? 0 : c.tipo === "lacuna" ? new Set([...String(c.texto).matchAll(/\{\{c(\d+)::/g)].map((m) => m[1])).size : 1);
+
 export function conferir(id) {
   const erros = [], avisos = [], E = (m) => erros.push(m), A = (m) => avisos.push(m), pasta = join(RAIZ, id);
   let b;
@@ -54,6 +57,7 @@ export function conferir(id) {
   if (!b.area) E("falta a área");
   if (!b.fontes?.length) E("falta fonte");
   for (const f of b.fontes ?? []) {
+    if (/\(s\)|\.json|cada um/.test(f.nome ?? "")) E(`nome de fonte que não se lê bem na tela: ${f.nome}`);
     if (!f.nome || !DIA.test(f.em ?? "")) E(`fonte sem nome ou sem data: ${JSON.stringify(f).slice(0, 90)}`);
     if (!LICENCAS.test(f.licenca ?? "")) E(`licença fora da lista: "${f.licenca}"`);
     if (!f.url && f.licenca !== "feito para o Ritfer") E(`fonte sem endereço: ${f.nome}`);
@@ -140,7 +144,7 @@ export function conferir(id) {
   if (assuntos.has("") && l.length > 40) E(`${assuntos.get("")} cartões sem assunto`);
   if (assuntos.size > 12) E(`${assuntos.size} assuntos (até 12)`);
   for (const [a, n] of assuntos) if (a && n < 5) A(`o assunto "${a}" tem só ${n}`);
-  const lados = l.reduce((s, c) => s + (c.tipo === "invertido" ? 2 : c.tipo === "imagem" ? c.mascaras?.length ?? 0 : c.tipo === "lacuna" ? new Set([...String(c.texto).matchAll(/\{\{c(\d+)::/g)].map((m) => m[1])).size : 1), 0);
+  const lados = l.reduce((s, c) => s + rende(c), 0);
   return { id, erros, avisos, cartoes: lados, notas: l.length, assuntos: assuntos.size, imagens: arquivos.length, peso };
 }
 

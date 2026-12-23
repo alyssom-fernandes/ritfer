@@ -347,7 +347,7 @@ export const nucleo = {
   /** muda só o limite de novos de hoje (negativo segura; o mesmo valor positivo devolve) */
   novosHoje: (delta: number, deck_id?: number) => pedir<{ ok: boolean; deck_id: number; delta: number }>({ m: "novos_hoje", delta, ...(deck_id ? { deck_id } : {}) }),
   calibracao: (busca = "") => pedir<{ log_loss: number; rmse: number; otimizados: boolean; baralho: string }>({ m: "calibracao", busca }),
-  oclusaoCriar: (p: { nome: string; dados: string; mascaras: { forma?: "rect" | "ellipse" | "polygon"; left: number; top: number; width: number; height: number; pontos?: [number, number][] }[];
+  oclusaoCriar: (p: { nome: string; dados: string; mascaras: { forma?: "rect" | "ellipse" | "polygon"; left: number; top: number; width: number; height: number; pontos?: [number, number][]; nome?: string }[];
                     cabecalho: string; extra: string; baralho: string; etiquetas: string[] }) =>
     pedir<{ ok: boolean; cartoes: number; deck_id: number }>({ m: "oclusao_criar", ...p }),
   // ------- onda 2, pacote C1 (crates/ritfer-core/src/{gestao,tabela,manutencao,tipos}.rs)
@@ -527,6 +527,8 @@ export interface LinhaCartao {
   ord: number;
   /** cartão de imagem com partes escondidas */
   oclusao: boolean;
+  /** numa imagem com partes, o nome da que o cartão pergunta; vazio se ela não tem nome */
+  parte: string;
   estado: "novo" | "aprendendo" | "revisao" | "reaprendendo";
   suspenso: boolean; adiado: boolean; marcado: boolean;
   /** 0 = sem bandeira, 1 a 7 */
@@ -788,6 +790,11 @@ export interface Opcoes {
 export const navegador = {
   /** cria um baralho vazio; "::" separa os subbaralhos */
   criarBaralho: (nome: string) => pedirNovo<{ id: number; existia: boolean }>({ m: "baralho_criar", nome }),
+  /** uma matéria pronta (lib/prontos), num passo só do desfazer; `novos` por dia vale só para a que nasce agora */
+  baralhoPronto: (id: string, nome: string, cartoes: object[], midia: object, novos: number) =>
+    pedirNovo<{ deck_id: number; criadas: number; cartoes: number; ja_tinha: number }>({ m: "baralho_pronto", id, nome, cartoes, midia, novos }),
+  /** as prontas que já estão na coleção: quantas notas e um baralho em que há cartões delas */
+  prontosTem: () => pedirNovo<{ tem: Record<string, { notas: number; deck_id: number }> }>({ m: "prontos_tem" }),
   opcoes: (deck_id: number) => pedirNovo<Opcoes>({ m: "opcoes_ler", deck_id }),
   gravarOpcoes: (deck_id: number, o: { novos?: number; revisoes?: number; retencao?: number }) => pedirNovo<Opcoes>({ m: "opcoes_gravar", deck_id, ...o }),
   /** dias leves do FSRS em todas as predefinições: `minimos` viram "mínimo", `normais` voltam ao

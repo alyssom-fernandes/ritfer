@@ -28,6 +28,12 @@ export function nomeDoBaralho(id: number): string | null {
   return null;
 }
 
+/** A matéria em que este baralho está, em qualquer altura. */
+export async function materiaDoBaralho(id: number): Promise<Materia | null> {
+  const tem = (b: Baralho): boolean => b.id === id || b.filhos.some(tem);
+  return (await lerMaterias()).find((m) => m.partes.some((p) => p.id === id || tem(p.baralho))) ?? null;
+}
+
 /** Lê de novo. `arvore`: os baralhos, para quem acabou de pedi-los ao núcleo. */
 export async function lerMaterias(arvore?: Baralho[]): Promise<Materia[]> {
   const minha = ++vez, raizes = arvore ?? await semOPlano((await nucleo.baralhos()).baralhos), ids: number[] = [];

@@ -271,6 +271,8 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith("/pacotes/") && url.pathname.endsWith(".mp3")) { e.respondWith(audio(e.request)); return; }
   // o resto do pacote quem guarda é a página: aqui ficaria em dobro
   if (url.pathname.startsWith("/pacotes/")) return;
+  // as matérias prontas entram na coleção uma vez só: guardar o arquivo aqui seria à toa
+  if (url.pathname.startsWith("/baralhos/")) return;
   if (e.request.mode === "navigate" && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.startsWith("/anki-web/")) {
     e.respondWith(casca(e.request));
     return;

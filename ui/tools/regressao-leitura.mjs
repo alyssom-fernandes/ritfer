@@ -7,7 +7,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 import { irPara } from "./ir.mjs";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { motor, MOTOR } from "./motor.mjs";
@@ -255,9 +255,7 @@ for (const [w, h] of LARGURAS) {
     return (await p.locator(".progresso .carga").count()) ? "sete zeros no lugar de um gráfico" : "";
   }, { ...comAtraso, relatorios: REL([]), resumo: { ...resumo, vencidos: 0 }, baralhos: baralhos(0), buscar: { total: 0, por: "cartao", itens: [] } });
   // as telas do Anki não estão no repositório (saem da instalação do Anki): sem elas, não há o que medir
-  const TELAS_ANKI = existsSync(join(import.meta.dirname, "..", "public", "anki-web"));
-  if (!TELAS_ANKI) console.log("pulado T10: os gráficos do Anki (sem as telas do Anki nesta montagem)");
-  if (TELAS_ANKI && MOTOR === "chromium") await item("T10 os gráficos do Anki com a letra do app, em português, na coleção inteira", async (p) => {
+  if (MOTOR === "chromium") await item("T10 os gráficos do Anki com a letra do app, em português, na coleção inteira", async (p) => {
     await irProgresso(p); await p.locator(".mais-numeros button").click();
     // em 1536 os dois toques caem no mesmo ponto, e lib/toqueDuplo.ts engole o segundo se vier em 350 ms
     await p.waitForTimeout(500); await p.locator("summary", { hasText: "Gráficos completos" }).click();

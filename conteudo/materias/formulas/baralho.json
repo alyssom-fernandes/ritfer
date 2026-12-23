@@ -1,0 +1,1560 @@
+{
+ "id": "formulas",
+ "nome": "Fórmulas de exatas",
+ "resumo": "Matemática e física, com o que é cada letra.",
+ "area": "Matemática e Física",
+ "amostra": "area-circulo",
+ "fontes": [
+  {
+   "nome": "Fórmulas e exemplos do Ritfer",
+   "licenca": "feito para o Ritfer",
+   "em": "2026-12-23"
+  }
+ ],
+ "cartoes": [
+  {
+   "k": "area-quadrado",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do quadrado de lado L",
+   "verso": "\\(A = L^2\\)",
+   "extra": "L: lado"
+  },
+  {
+   "k": "diagonal-quadrado",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Diagonal do quadrado de lado L",
+   "verso": "\\(d = L\\sqrt{2}\\)",
+   "extra": "L: lado"
+  },
+  {
+   "k": "area-retangulo",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do retângulo de base b e altura h",
+   "verso": "\\(A = b \\cdot h\\)",
+   "extra": "b: base; h: altura"
+  },
+  {
+   "k": "diagonal-retangulo",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Diagonal do retângulo de base b e altura h",
+   "verso": "\\(d = \\sqrt{b^2 + h^2}\\)",
+   "extra": "b: base; h: altura"
+  },
+  {
+   "k": "area-triangulo",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do triângulo de base b e altura h",
+   "verso": "\\(A = \\dfrac{b \\cdot h}{2}\\)",
+   "extra": "b: base; h: altura relativa à base"
+  },
+  {
+   "k": "area-triangulo-equilatero",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do triângulo equilátero de lado L",
+   "verso": "\\(A = \\dfrac{L^2\\sqrt{3}}{4}\\)",
+   "extra": "L: lado"
+  },
+  {
+   "k": "altura-triangulo-equilatero",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Altura do triângulo equilátero de lado L",
+   "verso": "\\(h = \\dfrac{L\\sqrt{3}}{2}\\)",
+   "extra": "L: lado"
+  },
+  {
+   "k": "area-triangulo-seno",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do triângulo com lados a e b e ângulo C entre eles",
+   "verso": "\\(A = \\dfrac{a \\cdot b \\cdot \\operatorname{sen} C}{2}\\)",
+   "extra": "a, b: lados; C: ângulo entre eles"
+  },
+  {
+   "k": "heron",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Fórmula de Heron para a área do triângulo",
+   "verso": "\\(A = \\sqrt{p(p-a)(p-b)(p-c)}\\)",
+   "extra": "a, b, c: lados; p: semiperímetro"
+  },
+  {
+   "k": "pitagoras",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Teorema de Pitágoras",
+   "verso": "\\(a^2 = b^2 + c^2\\)",
+   "extra": "a: hipotenusa; b, c: catetos"
+  },
+  {
+   "k": "area-trapezio",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do trapézio",
+   "verso": "\\(A = \\dfrac{(B + b) \\cdot h}{2}\\)",
+   "extra": "B: base maior; b: base menor; h: altura"
+  },
+  {
+   "k": "area-losango",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do losango",
+   "verso": "\\(A = \\dfrac{D \\cdot d}{2}\\)",
+   "extra": "D: diagonal maior; d: diagonal menor"
+  },
+  {
+   "k": "area-paralelogramo",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do paralelogramo",
+   "verso": "\\(A = b \\cdot h\\)",
+   "extra": "b: base; h: altura relativa à base"
+  },
+  {
+   "k": "area-circulo",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do círculo de raio r",
+   "verso": "\\(A = \\pi r^2\\)",
+   "extra": "r: raio"
+  },
+  {
+   "k": "comprimento-circunferencia",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Comprimento da circunferência de raio r",
+   "verso": "\\(C = 2\\pi r\\)",
+   "extra": "r: raio"
+  },
+  {
+   "k": "area-setor",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do setor circular de ângulo θ em radianos",
+   "verso": "\\(A = \\dfrac{\\theta r^2}{2}\\)",
+   "extra": "r: raio; θ: ângulo central em radianos"
+  },
+  {
+   "k": "comprimento-arco",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Comprimento do arco de ângulo θ em radianos",
+   "verso": "\\(\\ell = \\theta \\cdot r\\)",
+   "extra": "r: raio; θ: ângulo central em radianos"
+  },
+  {
+   "k": "area-coroa",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área da coroa circular de raios R e r",
+   "verso": "\\(A = \\pi (R^2 - r^2)\\)",
+   "extra": "R: raio maior; r: raio menor"
+  },
+  {
+   "k": "area-hexagono",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Área do hexágono regular de lado L",
+   "verso": "\\(A = \\dfrac{3L^2\\sqrt{3}}{2}\\)",
+   "extra": "L: lado"
+  },
+  {
+   "k": "soma-angulos-internos",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Soma dos ângulos internos de um polígono de n lados",
+   "verso": "\\(S_i = (n - 2) \\cdot 180^\\circ\\)",
+   "extra": "n: número de lados"
+  },
+  {
+   "k": "angulo-interno-regular",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Ângulo interno do polígono regular de n lados",
+   "verso": "\\(a_i = \\dfrac{(n - 2) \\cdot 180^\\circ}{n}\\)",
+   "extra": "n: número de lados"
+  },
+  {
+   "k": "diagonais-poligono",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Número de diagonais de um polígono de n lados",
+   "verso": "\\(d = \\dfrac{n(n - 3)}{2}\\)",
+   "extra": "n: número de lados"
+  },
+  {
+   "k": "distancia-pontos",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Distância entre dois pontos no plano",
+   "verso": "\\(d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\)",
+   "extra": "(x₁, y₁) e (x₂, y₂): os pontos"
+  },
+  {
+   "k": "ponto-medio",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Ponto médio do segmento AB",
+   "verso": "\\(M = \\left(\\dfrac{x_A + x_B}{2}, \\dfrac{y_A + y_B}{2}\\right)\\)",
+   "extra": "A e B: extremidades"
+  },
+  {
+   "k": "coeficiente-angular",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Coeficiente angular da reta por dois pontos",
+   "verso": "\\(m = \\dfrac{y_2 - y_1}{x_2 - x_1}\\)",
+   "extra": "(x₁, y₁) e (x₂, y₂): pontos da reta"
+  },
+  {
+   "k": "equacao-circunferencia",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Equação da circunferência de centro (a, b) e raio r",
+   "verso": "\\((x - a)^2 + (y - b)^2 = r^2\\)",
+   "extra": "(a, b): centro; r: raio"
+  },
+  {
+   "k": "distancia-ponto-reta",
+   "a": "Geometria plana",
+   "tipo": "basico",
+   "frente": "Distância do ponto (x₀, y₀) à reta ax + by + c = 0",
+   "verso": "\\(d = \\dfrac{|a x_0 + b y_0 + c|}{\\sqrt{a^2 + b^2}}\\)",
+   "extra": "a, b, c: coeficientes da reta"
+  },
+  {
+   "k": "volume-cubo",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume do cubo de aresta a",
+   "verso": "\\(V = a^3\\)",
+   "extra": "a: aresta"
+  },
+  {
+   "k": "diagonal-cubo",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Diagonal do cubo de aresta a",
+   "verso": "\\(d = a\\sqrt{3}\\)",
+   "extra": "a: aresta"
+  },
+  {
+   "k": "area-cubo",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Área total do cubo de aresta a",
+   "verso": "\\(A = 6a^2\\)",
+   "extra": "a: aresta"
+  },
+  {
+   "k": "volume-paralelepipedo",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume do paralelepípedo reto-retângulo",
+   "verso": "\\(V = a \\cdot b \\cdot c\\)",
+   "extra": "a, b, c: as três dimensões"
+  },
+  {
+   "k": "diagonal-paralelepipedo",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Diagonal do paralelepípedo reto-retângulo",
+   "verso": "\\(d = \\sqrt{a^2 + b^2 + c^2}\\)",
+   "extra": "a, b, c: as três dimensões"
+  },
+  {
+   "k": "volume-prisma",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume do prisma",
+   "verso": "\\(V = A_b \\cdot h\\)",
+   "extra": "A_b: área da base; h: altura"
+  },
+  {
+   "k": "volume-cilindro",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume do cilindro de raio r e altura h",
+   "verso": "\\(V = \\pi r^2 h\\)",
+   "extra": "r: raio; h: altura"
+  },
+  {
+   "k": "area-lateral-cilindro",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Área lateral do cilindro",
+   "verso": "\\(A_\\ell = 2\\pi r h\\)",
+   "extra": "r: raio; h: altura"
+  },
+  {
+   "k": "volume-cone",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume do cone de raio r e altura h",
+   "verso": "\\(V = \\dfrac{\\pi r^2 h}{3}\\)",
+   "extra": "r: raio da base; h: altura"
+  },
+  {
+   "k": "geratriz-cone",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Geratriz do cone reto",
+   "verso": "\\(g = \\sqrt{r^2 + h^2}\\)",
+   "extra": "r: raio; h: altura"
+  },
+  {
+   "k": "area-lateral-cone",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Área lateral do cone reto",
+   "verso": "\\(A_\\ell = \\pi r g\\)",
+   "extra": "r: raio; g: geratriz"
+  },
+  {
+   "k": "volume-piramide",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume da pirâmide",
+   "verso": "\\(V = \\dfrac{A_b \\cdot h}{3}\\)",
+   "extra": "A_b: área da base; h: altura"
+  },
+  {
+   "k": "volume-esfera",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Volume da esfera de raio r",
+   "verso": "\\(V = \\dfrac{4\\pi r^3}{3}\\)",
+   "extra": "r: raio"
+  },
+  {
+   "k": "area-esfera",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Área da superfície da esfera de raio r",
+   "verso": "\\(A = 4\\pi r^2\\)",
+   "extra": "r: raio"
+  },
+  {
+   "k": "euler",
+   "a": "Geometria espacial",
+   "tipo": "basico",
+   "frente": "Relação de Euler para poliedros convexos",
+   "verso": "\\(V - A + F = 2\\)",
+   "extra": "V: vértices; A: arestas; F: faces"
+  },
+  {
+   "k": "seno",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Seno de um ângulo agudo no triângulo retângulo",
+   "verso": "\\(\\operatorname{sen}\\alpha = \\dfrac{\\text{cateto oposto}}{\\text{hipotenusa}}\\)",
+   "extra": "α: o ângulo agudo"
+  },
+  {
+   "k": "cosseno",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Cosseno de um ângulo agudo no triângulo retângulo",
+   "verso": "\\(\\cos\\alpha = \\dfrac{\\text{cateto adjacente}}{\\text{hipotenusa}}\\)",
+   "extra": "α: o ângulo agudo"
+  },
+  {
+   "k": "tangente",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Tangente de um ângulo agudo no triângulo retângulo",
+   "verso": "\\(\\operatorname{tg}\\alpha = \\dfrac{\\text{cateto oposto}}{\\text{cateto adjacente}}\\)",
+   "extra": "α: o ângulo agudo"
+  },
+  {
+   "k": "tangente-razao",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Tangente escrita com seno e cosseno",
+   "verso": "\\(\\operatorname{tg} x = \\dfrac{\\operatorname{sen} x}{\\cos x}\\)",
+   "extra": "vale se cos x ≠ 0"
+  },
+  {
+   "k": "fundamental",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Relação fundamental da trigonometria",
+   "verso": "\\(\\operatorname{sen}^2 x + \\cos^2 x = 1\\)",
+   "extra": "x: qualquer ângulo"
+  },
+  {
+   "k": "secante",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Relação entre secante e tangente",
+   "verso": "\\(\\sec^2 x = 1 + \\operatorname{tg}^2 x\\)",
+   "extra": "vale se cos x ≠ 0"
+  },
+  {
+   "k": "cossecante",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Relação entre cossecante e cotangente",
+   "verso": "\\(\\operatorname{cossec}^2 x = 1 + \\operatorname{cotg}^2 x\\)",
+   "extra": "vale se sen x ≠ 0"
+  },
+  {
+   "k": "lei-senos",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Lei dos senos",
+   "verso": "\\(\\dfrac{a}{\\operatorname{sen} A} = \\dfrac{b}{\\operatorname{sen} B} = \\dfrac{c}{\\operatorname{sen} C} = 2R\\)",
+   "extra": "a, b, c: lados opostos a A, B, C; R: raio da circunferência circunscrita"
+  },
+  {
+   "k": "lei-cossenos",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Lei dos cossenos",
+   "verso": "\\(a^2 = b^2 + c^2 - 2bc\\cos A\\)",
+   "extra": "a: lado oposto ao ângulo A"
+  },
+  {
+   "k": "seno-soma",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Seno da soma: sen(a + b)",
+   "verso": "\\(\\operatorname{sen}(a+b) = \\operatorname{sen} a \\cos b + \\operatorname{sen} b \\cos a\\)",
+   "extra": "a, b: ângulos"
+  },
+  {
+   "k": "seno-diferenca",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Seno da diferença: sen(a − b)",
+   "verso": "\\(\\operatorname{sen}(a-b) = \\operatorname{sen} a \\cos b - \\operatorname{sen} b \\cos a\\)",
+   "extra": "a, b: ângulos"
+  },
+  {
+   "k": "cosseno-soma",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Cosseno da soma: cos(a + b)",
+   "verso": "\\(\\cos(a+b) = \\cos a \\cos b - \\operatorname{sen} a \\operatorname{sen} b\\)",
+   "extra": "a, b: ângulos"
+  },
+  {
+   "k": "cosseno-diferenca",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Cosseno da diferença: cos(a − b)",
+   "verso": "\\(\\cos(a-b) = \\cos a \\cos b + \\operatorname{sen} a \\operatorname{sen} b\\)",
+   "extra": "a, b: ângulos"
+  },
+  {
+   "k": "tangente-soma",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Tangente da soma: tg(a + b)",
+   "verso": "\\(\\operatorname{tg}(a+b) = \\dfrac{\\operatorname{tg} a + \\operatorname{tg} b}{1 - \\operatorname{tg} a \\operatorname{tg} b}\\)",
+   "extra": "a, b: ângulos"
+  },
+  {
+   "k": "seno-dobro",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Seno do arco dobro: sen 2x",
+   "verso": "\\(\\operatorname{sen} 2x = 2 \\operatorname{sen} x \\cos x\\)",
+   "extra": "x: ângulo"
+  },
+  {
+   "k": "cosseno-dobro",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Cosseno do arco dobro: cos 2x",
+   "verso": "\\(\\cos 2x = \\cos^2 x - \\operatorname{sen}^2 x\\)",
+   "extra": "x: ângulo"
+  },
+  {
+   "k": "radianos",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Conversão de graus para radianos",
+   "verso": "\\(\\theta_{rad} = \\theta_{graus} \\cdot \\dfrac{\\pi}{180}\\)",
+   "extra": "180° equivalem a π radianos"
+  },
+  {
+   "k": "periodo-senoide",
+   "a": "Trigonometria",
+   "tipo": "basico",
+   "frente": "Período de f(x) = sen(kx)",
+   "verso": "\\(T = \\dfrac{2\\pi}{|k|}\\)",
+   "extra": "k: coeficiente de x, diferente de zero"
+  },
+  {
+   "k": "bhaskara",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Raízes da equação ax² + bx + c = 0",
+   "verso": "\\(x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}\\)",
+   "extra": "Δ = b² − 4ac; a ≠ 0"
+  },
+  {
+   "k": "delta",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Discriminante da equação do 2º grau",
+   "verso": "\\(\\Delta = b^2 - 4ac\\)",
+   "extra": "a, b, c: coeficientes"
+  },
+  {
+   "k": "soma-raizes",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Soma das raízes da equação do 2º grau",
+   "verso": "\\(x_1 + x_2 = -\\dfrac{b}{a}\\)",
+   "extra": "a, b: coeficientes de ax² + bx + c = 0"
+  },
+  {
+   "k": "produto-raizes",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Produto das raízes da equação do 2º grau",
+   "verso": "\\(x_1 \\cdot x_2 = \\dfrac{c}{a}\\)",
+   "extra": "a, c: coeficientes de ax² + bx + c = 0"
+  },
+  {
+   "k": "vertice-x",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Abscissa do vértice da parábola",
+   "verso": "\\(x_v = -\\dfrac{b}{2a}\\)",
+   "extra": "y = ax² + bx + c"
+  },
+  {
+   "k": "vertice-y",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Ordenada do vértice da parábola",
+   "verso": "\\(y_v = -\\dfrac{\\Delta}{4a}\\)",
+   "extra": "Δ: discriminante; a: coeficiente de x²"
+  },
+  {
+   "k": "forma-fatorada",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Forma fatorada da função do 2º grau",
+   "verso": "\\(f(x) = a(x - x_1)(x - x_2)\\)",
+   "extra": "x₁, x₂: raízes; a: coeficiente de x²"
+  },
+  {
+   "k": "funcao-afim",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Forma da função do 1º grau",
+   "verso": "\\(f(x) = ax + b\\)",
+   "extra": "a: taxa de variação (a ≠ 0); b: valor inicial"
+  },
+  {
+   "k": "zero-afim",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Zero da função f(x) = ax + b",
+   "verso": "\\(x = -\\dfrac{b}{a}\\)",
+   "extra": "a ≠ 0"
+  },
+  {
+   "k": "quadrado-soma",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Quadrado da soma: (a + b)²",
+   "verso": "\\((a+b)^2 = a^2 + 2ab + b^2\\)",
+   "extra": "a, b: números quaisquer"
+  },
+  {
+   "k": "quadrado-diferenca",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Quadrado da diferença: (a − b)²",
+   "verso": "\\((a-b)^2 = a^2 - 2ab + b^2\\)",
+   "extra": "a, b: números quaisquer"
+  },
+  {
+   "k": "diferenca-quadrados",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Produto da soma pela diferença: a² − b²",
+   "verso": "\\(a^2 - b^2 = (a+b)(a-b)\\)",
+   "extra": "a, b: números quaisquer"
+  },
+  {
+   "k": "cubo-soma",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Cubo da soma: (a + b)³",
+   "verso": "\\((a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\\)",
+   "extra": "a, b: números quaisquer"
+  },
+  {
+   "k": "soma-cubos",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Fatoração da soma de cubos: a³ + b³",
+   "verso": "\\(a^3 + b^3 = (a+b)(a^2 - ab + b^2)\\)",
+   "extra": "a, b: números quaisquer"
+  },
+  {
+   "k": "diferenca-cubos",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Fatoração da diferença de cubos: a³ − b³",
+   "verso": "\\(a^3 - b^3 = (a-b)(a^2 + ab + b^2)\\)",
+   "extra": "a, b: números quaisquer"
+  },
+  {
+   "k": "juros-simples",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Juros simples",
+   "verso": "\\(J = C \\cdot i \\cdot t\\)",
+   "extra": "C: capital; i: taxa por período; t: número de períodos"
+  },
+  {
+   "k": "juros-compostos",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Montante a juros compostos",
+   "verso": "\\(M = C(1+i)^t\\)",
+   "extra": "C: capital; i: taxa por período; t: número de períodos"
+  },
+  {
+   "k": "media-aritmetica",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Média aritmética de n valores",
+   "verso": "\\(\\bar{x} = \\dfrac{x_1 + x_2 + \\dots + x_n}{n}\\)",
+   "extra": "x₁ … xₙ: os valores"
+  },
+  {
+   "k": "media-ponderada",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Média ponderada",
+   "verso": "\\(\\bar{x} = \\dfrac{p_1 x_1 + \\dots + p_n x_n}{p_1 + \\dots + p_n}\\)",
+   "extra": "pᵢ: peso do valor xᵢ"
+  },
+  {
+   "k": "media-geometrica",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Média geométrica de dois números positivos",
+   "verso": "\\(G = \\sqrt{a \\cdot b}\\)",
+   "extra": "a, b: números positivos"
+  },
+  {
+   "k": "media-harmonica",
+   "a": "Funções e álgebra",
+   "tipo": "basico",
+   "frente": "Média harmônica de dois números positivos",
+   "verso": "\\(H = \\dfrac{2ab}{a + b}\\)",
+   "extra": "a, b: números positivos"
+  },
+  {
+   "k": "definicao-log",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Definição de logaritmo",
+   "verso": "\\(\\log_b a = x \\iff b^x = a\\)",
+   "extra": "a > 0; b > 0 e b ≠ 1"
+  },
+  {
+   "k": "log-produto",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Logaritmo do produto",
+   "verso": "\\(\\log_b (xy) = \\log_b x + \\log_b y\\)",
+   "extra": "x, y > 0"
+  },
+  {
+   "k": "log-quociente",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Logaritmo do quociente",
+   "verso": "\\(\\log_b \\dfrac{x}{y} = \\log_b x - \\log_b y\\)",
+   "extra": "x, y > 0"
+  },
+  {
+   "k": "log-potencia",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Logaritmo da potência",
+   "verso": "\\(\\log_b x^k = k \\log_b x\\)",
+   "extra": "x > 0"
+  },
+  {
+   "k": "mudanca-base",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Mudança de base do logaritmo",
+   "verso": "\\(\\log_b a = \\dfrac{\\log_c a}{\\log_c b}\\)",
+   "extra": "c: a nova base"
+  },
+  {
+   "k": "log-um",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Logaritmo de 1 em qualquer base",
+   "verso": "\\(\\log_b 1 = 0\\)",
+   "extra": "b > 0 e b ≠ 1"
+  },
+  {
+   "k": "potencias-mesma-base-produto",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Produto de potências de mesma base",
+   "verso": "\\(a^m \\cdot a^n = a^{m+n}\\)",
+   "extra": "a: a base"
+  },
+  {
+   "k": "potencias-mesma-base-quociente",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Quociente de potências de mesma base",
+   "verso": "\\(\\dfrac{a^m}{a^n} = a^{m-n}\\)",
+   "extra": "a ≠ 0"
+  },
+  {
+   "k": "potencia-de-potencia",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Potência de uma potência",
+   "verso": "\\((a^m)^n = a^{m \\cdot n}\\)",
+   "extra": "a: a base"
+  },
+  {
+   "k": "expoente-negativo",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Potência de expoente negativo",
+   "verso": "\\(a^{-n} = \\dfrac{1}{a^n}\\)",
+   "extra": "a ≠ 0"
+  },
+  {
+   "k": "expoente-fracionario",
+   "a": "Logaritmo e exponencial",
+   "tipo": "basico",
+   "frente": "Potência de expoente fracionário",
+   "verso": "\\(a^{\\frac{m}{n}} = \\sqrt[n]{a^m}\\)",
+   "extra": "a > 0; n: índice da raiz"
+  },
+  {
+   "k": "pa-termo-geral",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Termo geral da progressão aritmética",
+   "verso": "\\(a_n = a_1 + (n-1)r\\)",
+   "extra": "a₁: primeiro termo; r: razão; n: posição"
+  },
+  {
+   "k": "pa-soma",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Soma dos n primeiros termos da PA",
+   "verso": "\\(S_n = \\dfrac{(a_1 + a_n) n}{2}\\)",
+   "extra": "a₁: primeiro termo; aₙ: último; n: quantidade"
+  },
+  {
+   "k": "pa-termo-medio",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Termo central de três termos seguidos de uma PA",
+   "verso": "\\(b = \\dfrac{a + c}{2}\\)",
+   "extra": "a, b, c: termos em PA"
+  },
+  {
+   "k": "pg-termo-geral",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Termo geral da progressão geométrica",
+   "verso": "\\(a_n = a_1 q^{n-1}\\)",
+   "extra": "a₁: primeiro termo; q: razão; n: posição"
+  },
+  {
+   "k": "pg-soma-finita",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Soma dos n primeiros termos da PG",
+   "verso": "\\(S_n = \\dfrac{a_1 (q^n - 1)}{q - 1}\\)",
+   "extra": "vale para q ≠ 1"
+  },
+  {
+   "k": "pg-soma-infinita",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Soma da PG infinita com |q| < 1",
+   "verso": "\\(S = \\dfrac{a_1}{1 - q}\\)",
+   "extra": "a₁: primeiro termo; q: razão"
+  },
+  {
+   "k": "pg-termo-medio",
+   "a": "Progressões",
+   "tipo": "basico",
+   "frente": "Termo central de três termos seguidos de uma PG",
+   "verso": "\\(b^2 = a \\cdot c\\)",
+   "extra": "a, b, c: termos em PG"
+  },
+  {
+   "k": "fatorial",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Fatorial de n",
+   "verso": "\\(n! = n (n-1) (n-2) \\cdots 1\\)",
+   "extra": "n natural; 0! = 1"
+  },
+  {
+   "k": "permutacao",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Permutação simples de n elementos",
+   "verso": "\\(P_n = n!\\)",
+   "extra": "n: elementos distintos"
+  },
+  {
+   "k": "permutacao-repeticao",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Permutação com elementos repetidos",
+   "verso": "\\(P = \\dfrac{n!}{a! \\, b! \\cdots}\\)",
+   "extra": "n: total; a, b: quantas vezes cada elemento se repete"
+  },
+  {
+   "k": "permutacao-circular",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Permutação circular de n elementos",
+   "verso": "\\((n-1)!\\)",
+   "extra": "n: elementos em volta de uma mesa"
+  },
+  {
+   "k": "arranjo",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Arranjo simples (a ordem importa)",
+   "verso": "\\(A_{n,p} = \\dfrac{n!}{(n-p)!}\\)",
+   "extra": "n: total; p: escolhidos"
+  },
+  {
+   "k": "combinacao",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Combinação simples (a ordem não importa)",
+   "verso": "\\(C_{n,p} = \\dfrac{n!}{p!(n-p)!}\\)",
+   "extra": "n: total; p: escolhidos"
+  },
+  {
+   "k": "principio-multiplicativo",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Princípio fundamental da contagem em duas etapas",
+   "verso": "\\(N = m \\cdot n\\)",
+   "extra": "m: opções da 1ª etapa; n: opções da 2ª"
+  },
+  {
+   "k": "probabilidade",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Probabilidade com casos igualmente prováveis",
+   "verso": "\\(P(E) = \\dfrac{n(E)}{n(\\Omega)}\\)",
+   "extra": "n(E): casos favoráveis; n(Ω): casos possíveis"
+  },
+  {
+   "k": "complementar",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Probabilidade de o evento não acontecer",
+   "verso": "\\(P(\\bar{E}) = 1 - P(E)\\)",
+   "extra": "Ē: evento complementar"
+  },
+  {
+   "k": "uniao",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Probabilidade de A ou B",
+   "verso": "\\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\)",
+   "extra": "A ∩ B: os dois juntos"
+  },
+  {
+   "k": "condicional",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Probabilidade condicional de A dado B",
+   "verso": "\\(P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}\\)",
+   "extra": "P(B) > 0"
+  },
+  {
+   "k": "independentes",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Probabilidade de A e B independentes",
+   "verso": "\\(P(A \\cap B) = P(A) \\cdot P(B)\\)",
+   "extra": "um evento não muda a chance do outro"
+  },
+  {
+   "k": "binomial",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Probabilidade de k sucessos em n tentativas",
+   "verso": "\\(P = C_{n,k} \\, p^k (1-p)^{n-k}\\)",
+   "extra": "p: chance de sucesso em cada tentativa"
+  },
+  {
+   "k": "subconjuntos",
+   "a": "Combinatória e probabilidade",
+   "tipo": "basico",
+   "frente": "Número de subconjuntos de um conjunto de n elementos",
+   "verso": "\\(2^n\\)",
+   "extra": "n: elementos do conjunto"
+  },
+  {
+   "k": "velocidade-media",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Velocidade média",
+   "verso": "\\(v_m = \\dfrac{\\Delta s}{\\Delta t}\\)",
+   "extra": "Δs: deslocamento; Δt: intervalo de tempo"
+  },
+  {
+   "k": "aceleracao-media",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Aceleração média",
+   "verso": "\\(a_m = \\dfrac{\\Delta v}{\\Delta t}\\)",
+   "extra": "Δv: variação da velocidade; Δt: intervalo de tempo"
+  },
+  {
+   "k": "mru",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Função horária da posição no movimento uniforme",
+   "verso": "\\(s = s_0 + v t\\)",
+   "extra": "s₀: posição inicial; v: velocidade; t: tempo"
+  },
+  {
+   "k": "muv-posicao",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Função horária da posição no movimento uniformemente variado",
+   "verso": "\\(s = s_0 + v_0 t + \\dfrac{a t^2}{2}\\)",
+   "extra": "s₀, v₀: posição e velocidade iniciais; a: aceleração"
+  },
+  {
+   "k": "muv-velocidade",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Função horária da velocidade no movimento uniformemente variado",
+   "verso": "\\(v = v_0 + a t\\)",
+   "extra": "v₀: velocidade inicial; a: aceleração"
+  },
+  {
+   "k": "torricelli",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Equação de Torricelli",
+   "verso": "\\(v^2 = v_0^2 + 2 a \\Delta s\\)",
+   "extra": "Δs: deslocamento; não usa o tempo"
+  },
+  {
+   "k": "queda-livre-altura",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Altura percorrida em queda livre a partir do repouso",
+   "verso": "\\(h = \\dfrac{g t^2}{2}\\)",
+   "extra": "g: gravidade; t: tempo"
+  },
+  {
+   "k": "queda-livre-velocidade",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Velocidade em queda livre depois de cair uma altura h",
+   "verso": "\\(v = \\sqrt{2 g h}\\)",
+   "extra": "g: gravidade; h: altura"
+  },
+  {
+   "k": "altura-maxima",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Altura máxima no lançamento vertical para cima",
+   "verso": "\\(H = \\dfrac{v_0^2}{2g}\\)",
+   "extra": "v₀: velocidade inicial; g: gravidade"
+  },
+  {
+   "k": "alcance",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Alcance do lançamento oblíquo em terreno plano",
+   "verso": "\\(A = \\dfrac{v_0^2 \\operatorname{sen} 2\\theta}{g}\\)",
+   "extra": "v₀: velocidade inicial; θ: ângulo com o chão; sem resistência do ar"
+  },
+  {
+   "k": "frequencia-periodo",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Relação entre frequência e período",
+   "verso": "\\(f = \\dfrac{1}{T}\\)",
+   "extra": "f: frequência; T: período"
+  },
+  {
+   "k": "velocidade-angular",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Velocidade angular no movimento circular uniforme",
+   "verso": "\\(\\omega = \\dfrac{2\\pi}{T}\\)",
+   "extra": "T: período"
+  },
+  {
+   "k": "velocidade-linear-circular",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Relação entre velocidade linear e angular",
+   "verso": "\\(v = \\omega R\\)",
+   "extra": "ω: velocidade angular; R: raio"
+  },
+  {
+   "k": "aceleracao-centripeta",
+   "a": "Cinemática",
+   "tipo": "basico",
+   "frente": "Aceleração centrípeta",
+   "verso": "\\(a_c = \\dfrac{v^2}{R}\\)",
+   "extra": "v: velocidade; R: raio da curva"
+  },
+  {
+   "k": "segunda-lei",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Segunda lei de Newton",
+   "verso": "\\(F_R = m a\\)",
+   "extra": "F_R: força resultante; m: massa; a: aceleração"
+  },
+  {
+   "k": "peso",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Força peso",
+   "verso": "\\(P = m g\\)",
+   "extra": "m: massa; g: gravidade"
+  },
+  {
+   "k": "atrito",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Força de atrito cinético",
+   "verso": "\\(f_{at} = \\mu_c N\\)",
+   "extra": "μ_c: coeficiente de atrito cinético; N: força normal"
+  },
+  {
+   "k": "plano-inclinado",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Componente do peso ao longo do plano inclinado",
+   "verso": "\\(P_t = m g \\operatorname{sen}\\theta\\)",
+   "extra": "θ: ângulo do plano com a horizontal"
+  },
+  {
+   "k": "plano-inclinado-normal",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Componente do peso perpendicular ao plano inclinado",
+   "verso": "\\(P_n = m g \\cos\\theta\\)",
+   "extra": "θ: ângulo do plano com a horizontal"
+  },
+  {
+   "k": "hooke",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Lei de Hooke (força elástica)",
+   "verso": "\\(F = k x\\)",
+   "extra": "k: constante da mola; x: deformação"
+  },
+  {
+   "k": "trabalho",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Trabalho de uma força constante",
+   "verso": "\\(\\tau = F d \\cos\\theta\\)",
+   "extra": "d: deslocamento; θ: ângulo entre a força e o deslocamento"
+  },
+  {
+   "k": "energia-cinetica",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Energia cinética",
+   "verso": "\\(E_c = \\dfrac{m v^2}{2}\\)",
+   "extra": "m: massa; v: velocidade"
+  },
+  {
+   "k": "energia-potencial-gravitacional",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Energia potencial gravitacional",
+   "verso": "\\(E_{pg} = m g h\\)",
+   "extra": "h: altura em relação ao nível de referência"
+  },
+  {
+   "k": "energia-potencial-elastica",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Energia potencial elástica",
+   "verso": "\\(E_{pe} = \\dfrac{k x^2}{2}\\)",
+   "extra": "k: constante da mola; x: deformação"
+  },
+  {
+   "k": "teorema-energia-cinetica",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Teorema da energia cinética",
+   "verso": "\\(\\tau_R = \\Delta E_c\\)",
+   "extra": "τ_R: trabalho da força resultante"
+  },
+  {
+   "k": "potencia",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Potência média",
+   "verso": "\\(P = \\dfrac{\\tau}{\\Delta t}\\)",
+   "extra": "τ: trabalho; Δt: tempo gasto"
+  },
+  {
+   "k": "potencia-forca-velocidade",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Potência de uma força na direção da velocidade",
+   "verso": "\\(P = F v\\)",
+   "extra": "F: força; v: velocidade"
+  },
+  {
+   "k": "quantidade-movimento",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Quantidade de movimento",
+   "verso": "\\(Q = m v\\)",
+   "extra": "m: massa; v: velocidade"
+  },
+  {
+   "k": "impulso",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Impulso de uma força constante",
+   "verso": "\\(I = F \\Delta t\\)",
+   "extra": "F: força; Δt: tempo de ação"
+  },
+  {
+   "k": "teorema-impulso",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Teorema do impulso",
+   "verso": "\\(I = \\Delta Q\\)",
+   "extra": "I: impulso resultante; Q: quantidade de movimento"
+  },
+  {
+   "k": "gravitacao",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Lei da gravitação universal",
+   "verso": "\\(F = \\dfrac{G M m}{d^2}\\)",
+   "extra": "G: constante gravitacional; d: distância entre os centros"
+  },
+  {
+   "k": "momento",
+   "a": "Dinâmica e energia",
+   "tipo": "basico",
+   "frente": "Momento (torque) de uma força em relação a um ponto",
+   "verso": "\\(M = F d\\)",
+   "extra": "d: distância do ponto à linha de ação da força"
+  },
+  {
+   "k": "densidade",
+   "a": "Hidrostática",
+   "tipo": "basico",
+   "frente": "Densidade de um corpo",
+   "verso": "\\(d = \\dfrac{m}{V}\\)",
+   "extra": "m: massa; V: volume"
+  },
+  {
+   "k": "pressao",
+   "a": "Hidrostática",
+   "tipo": "basico",
+   "frente": "Pressão de uma força sobre uma área",
+   "verso": "\\(p = \\dfrac{F}{A}\\)",
+   "extra": "F: força perpendicular à superfície; A: área"
+  },
+  {
+   "k": "pressao-hidrostatica",
+   "a": "Hidrostática",
+   "tipo": "basico",
+   "frente": "Pressão total a uma profundidade h num líquido",
+   "verso": "\\(p = p_0 + d g h\\)",
+   "extra": "p₀: pressão na superfície; d: densidade do líquido"
+  },
+  {
+   "k": "empuxo",
+   "a": "Hidrostática",
+   "tipo": "basico",
+   "frente": "Empuxo (princípio de Arquimedes)",
+   "verso": "\\(E = d_L V_d g\\)",
+   "extra": "d_L: densidade do líquido; V_d: volume deslocado"
+  },
+  {
+   "k": "pascal",
+   "a": "Hidrostática",
+   "tipo": "basico",
+   "frente": "Prensa hidráulica (princípio de Pascal)",
+   "verso": "\\(\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}\\)",
+   "extra": "F: forças; A: áreas dos êmbolos"
+  },
+  {
+   "k": "vazao",
+   "a": "Hidrostática",
+   "tipo": "basico",
+   "frente": "Vazão de um líquido num cano",
+   "verso": "\\(Q = A v\\)",
+   "extra": "A: área da seção; v: velocidade do líquido"
+  },
+  {
+   "k": "celsius-fahrenheit",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Conversão entre Celsius e Fahrenheit",
+   "verso": "\\(\\dfrac{C}{5} = \\dfrac{F - 32}{9}\\)",
+   "extra": "C: graus Celsius; F: graus Fahrenheit"
+  },
+  {
+   "k": "celsius-kelvin",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Conversão de Celsius para Kelvin",
+   "verso": "\\(K = C + 273{,}15\\)",
+   "extra": "K: kelvin; C: graus Celsius"
+  },
+  {
+   "k": "calor-sensivel",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Calor sensível (muda a temperatura)",
+   "verso": "\\(Q = m c \\Delta T\\)",
+   "extra": "c: calor específico; ΔT: variação de temperatura"
+  },
+  {
+   "k": "calor-latente",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Calor latente (muda o estado físico)",
+   "verso": "\\(Q = m L\\)",
+   "extra": "m: massa; L: calor latente"
+  },
+  {
+   "k": "capacidade-termica",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Capacidade térmica",
+   "verso": "\\(C = m c\\)",
+   "extra": "m: massa; c: calor específico"
+  },
+  {
+   "k": "dilatacao-linear",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Dilatação linear",
+   "verso": "\\(\\Delta L = L_0 \\alpha \\Delta T\\)",
+   "extra": "α: coeficiente de dilatação linear"
+  },
+  {
+   "k": "dilatacao-coeficientes",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Relação entre os coeficientes de dilatação",
+   "verso": "\\(\\beta = 2\\alpha \\text{ e } \\gamma = 3\\alpha\\)",
+   "extra": "α: linear; β: superficial; γ: volumétrico"
+  },
+  {
+   "k": "gas-ideal",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Equação dos gases ideais (Clapeyron)",
+   "verso": "\\(p V = n R T\\)",
+   "extra": "n: número de mols; R: constante dos gases; T: em kelvin"
+  },
+  {
+   "k": "lei-geral-gases",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Lei geral dos gases",
+   "verso": "\\(\\dfrac{p_1 V_1}{T_1} = \\dfrac{p_2 V_2}{T_2}\\)",
+   "extra": "temperaturas em kelvin; mesma quantidade de gás"
+  },
+  {
+   "k": "primeira-lei",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Primeira lei da termodinâmica",
+   "verso": "\\(Q = \\tau + \\Delta U\\)",
+   "extra": "Q: calor recebido; τ: trabalho do gás; ΔU: variação da energia interna"
+  },
+  {
+   "k": "rendimento",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Rendimento de uma máquina térmica",
+   "verso": "\\(\\eta = 1 - \\dfrac{Q_f}{Q_q}\\)",
+   "extra": "Q_q: calor da fonte quente; Q_f: calor rejeitado"
+  },
+  {
+   "k": "carnot",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Rendimento do ciclo de Carnot",
+   "verso": "\\(\\eta = 1 - \\dfrac{T_f}{T_q}\\)",
+   "extra": "temperaturas em kelvin"
+  },
+  {
+   "k": "velocidade-onda",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Velocidade de uma onda",
+   "verso": "\\(v = \\lambda f\\)",
+   "extra": "λ: comprimento de onda; f: frequência"
+  },
+  {
+   "k": "indice-refracao",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Índice de refração de um meio",
+   "verso": "\\(n = \\dfrac{c}{v}\\)",
+   "extra": "c: velocidade da luz no vácuo; v: no meio"
+  },
+  {
+   "k": "snell",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Lei de Snell (refração)",
+   "verso": "\\(n_1 \\operatorname{sen}\\theta_1 = n_2 \\operatorname{sen}\\theta_2\\)",
+   "extra": "θ: ângulos medidos com a normal"
+  },
+  {
+   "k": "angulo-limite",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Ângulo limite de reflexão total",
+   "verso": "\\(\\operatorname{sen} L = \\dfrac{n_{\\text{menor}}}{n_{\\text{maior}}}\\)",
+   "extra": "n: índices de refração dos dois meios"
+  },
+  {
+   "k": "gauss-espelhos",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Equação de Gauss para espelhos e lentes",
+   "verso": "\\(\\dfrac{1}{f} = \\dfrac{1}{p} + \\dfrac{1}{p'}\\)",
+   "extra": "f: distância focal; p: do objeto; p′: da imagem"
+  },
+  {
+   "k": "aumento",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Aumento linear transversal de espelhos e lentes",
+   "verso": "\\(A = \\dfrac{i}{o} = -\\dfrac{p'}{p}\\)",
+   "extra": "i: altura da imagem; o: do objeto"
+  },
+  {
+   "k": "vergencia",
+   "a": "Térmica e óptica",
+   "tipo": "basico",
+   "frente": "Vergência de uma lente",
+   "verso": "\\(V = \\dfrac{1}{f}\\)",
+   "extra": "f em metros; V em dioptrias"
+  },
+  {
+   "k": "coulomb",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Lei de Coulomb",
+   "verso": "\\(F = \\dfrac{k |q_1 q_2|}{d^2}\\)",
+   "extra": "k: constante eletrostática; q: cargas; d: distância"
+  },
+  {
+   "k": "campo-eletrico",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Campo elétrico de uma carga puntiforme",
+   "verso": "\\(E = \\dfrac{k |Q|}{d^2}\\)",
+   "extra": "Q: carga que cria o campo; d: distância"
+  },
+  {
+   "k": "forca-campo",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Força sobre uma carga num campo elétrico",
+   "verso": "\\(F = |q| E\\)",
+   "extra": "q: carga; E: campo"
+  },
+  {
+   "k": "potencial",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Potencial elétrico de uma carga puntiforme",
+   "verso": "\\(V = \\dfrac{k Q}{d}\\)",
+   "extra": "Q: carga (com sinal); d: distância"
+  },
+  {
+   "k": "trabalho-campo",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Trabalho da força elétrica entre dois pontos",
+   "verso": "\\(\\tau = q (V_A - V_B)\\)",
+   "extra": "q: carga; V: potenciais de A e de B"
+  },
+  {
+   "k": "corrente",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Corrente elétrica",
+   "verso": "\\(i = \\dfrac{\\Delta Q}{\\Delta t}\\)",
+   "extra": "ΔQ: carga que passa; Δt: tempo"
+  },
+  {
+   "k": "ohm",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Primeira lei de Ohm",
+   "verso": "\\(U = R i\\)",
+   "extra": "U: tensão; R: resistência; i: corrente"
+  },
+  {
+   "k": "segunda-ohm",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Segunda lei de Ohm",
+   "verso": "\\(R = \\rho \\dfrac{L}{A}\\)",
+   "extra": "ρ: resistividade; L: comprimento; A: área da seção"
+  },
+  {
+   "k": "potencia-eletrica",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Potência elétrica",
+   "verso": "\\(P = U i\\)",
+   "extra": "U: tensão; i: corrente"
+  },
+  {
+   "k": "potencia-resistor",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Potência dissipada num resistor, a partir da corrente",
+   "verso": "\\(P = R i^2\\)",
+   "extra": "R: resistência; i: corrente"
+  },
+  {
+   "k": "potencia-resistor-tensao",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Potência dissipada num resistor, a partir da tensão",
+   "verso": "\\(P = \\dfrac{U^2}{R}\\)",
+   "extra": "U: tensão; R: resistência"
+  },
+  {
+   "k": "energia-eletrica",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Energia consumida por um aparelho",
+   "verso": "\\(E = P \\Delta t\\)",
+   "extra": "P: potência; Δt: tempo ligado"
+  },
+  {
+   "k": "serie",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Resistência equivalente em série",
+   "verso": "\\(R_{eq} = R_1 + R_2 + \\dots + R_n\\)",
+   "extra": "a corrente é a mesma em todos"
+  },
+  {
+   "k": "paralelo",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Resistência equivalente em paralelo",
+   "verso": "\\(\\dfrac{1}{R_{eq}} = \\dfrac{1}{R_1} + \\dots + \\dfrac{1}{R_n}\\)",
+   "extra": "a tensão é a mesma em todos"
+  },
+  {
+   "k": "paralelo-dois",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Equivalente de dois resistores em paralelo",
+   "verso": "\\(R_{eq} = \\dfrac{R_1 R_2}{R_1 + R_2}\\)",
+   "extra": "vale só para dois"
+  },
+  {
+   "k": "gerador",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Equação do gerador real",
+   "verso": "\\(U = \\varepsilon - r i\\)",
+   "extra": "ε: força eletromotriz; r: resistência interna"
+  },
+  {
+   "k": "receptor",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Equação do receptor",
+   "verso": "\\(U = \\varepsilon' + r' i\\)",
+   "extra": "ε′: força contraeletromotriz; r′: resistência interna"
+  },
+  {
+   "k": "capacitancia",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Capacitância de um capacitor",
+   "verso": "\\(C = \\dfrac{Q}{U}\\)",
+   "extra": "Q: carga armazenada; U: tensão"
+  },
+  {
+   "k": "energia-capacitor",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Energia armazenada num capacitor",
+   "verso": "\\(E = \\dfrac{C U^2}{2}\\)",
+   "extra": "C: capacitância; U: tensão"
+  },
+  {
+   "k": "forca-magnetica-carga",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Força magnética sobre uma carga em movimento",
+   "verso": "\\(F = |q| v B \\operatorname{sen}\\theta\\)",
+   "extra": "B: campo magnético; θ: ângulo entre v e B"
+  },
+  {
+   "k": "forca-magnetica-fio",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Força magnética sobre um fio com corrente",
+   "verso": "\\(F = B i L \\operatorname{sen}\\theta\\)",
+   "extra": "L: comprimento do fio no campo; θ: ângulo entre o fio e o campo"
+  },
+  {
+   "k": "fluxo-magnetico",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Fluxo magnético através de uma espira",
+   "verso": "\\(\\Phi = B A \\cos\\theta\\)",
+   "extra": "θ: ângulo entre B e a normal ao plano da espira"
+  },
+  {
+   "k": "faraday",
+   "a": "Eletricidade",
+   "tipo": "basico",
+   "frente": "Lei de Faraday (fem induzida média)",
+   "verso": "\\(\\varepsilon = -\\dfrac{\\Delta\\Phi}{\\Delta t}\\)",
+   "extra": "ΔΦ: variação do fluxo; o sinal é a lei de Lenz"
+  }
+ ]
+}

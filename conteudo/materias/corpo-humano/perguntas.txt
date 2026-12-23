@@ -1,0 +1,71 @@
+# Ossos e músculos
+osso-mais-longo|Qual é o osso mais longo do corpo humano?|Fêmur
+menores-ossos|Em que parte do corpo ficam os três menores ossos?|Na orelha média
+ossos-adulto|Quantos ossos tem um adulto, em média?|206
+medula-ossea|Que tecido dentro dos ossos produz as células do sangue?|Medula óssea vermelha
+articulacao|Como se chama o ponto de encontro entre dois ou mais ossos?|Articulação
+tendao|O que liga um músculo a um osso?|O tendão
+ligamento|O que liga um osso a outro osso numa articulação?|O ligamento
+calcio|Que mineral dá dureza aos ossos, junto com o fósforo?|Cálcio
+musculo-involuntario|Que tipo de músculo faz o intestino se mover, sem o nosso comando?|Músculo liso
+musculo-voluntario|Que tipo de músculo move o esqueleto, pela nossa vontade?|Músculo estriado esquelético
+caixa-toracica|Que ossos protegem o coração e os pulmões?|As costelas e o esterno
+cranio-funcao|Que órgão o crânio protege?|O encéfalo
+# Coração e sangue
+coracao-camaras|Quantas câmaras tem o coração humano?|Quatro: dois átrios e dois ventrículos
+ventriculo-esquerdo|Que câmara do coração bombeia o sangue para o corpo todo?|O ventrículo esquerdo
+ventriculo-direito|Que câmara do coração manda o sangue para os pulmões?|O ventrículo direito
+arterias|Que vasos levam o sangue do coração para o corpo?|As artérias
+veias|Que vasos trazem o sangue de volta ao coração?|As veias
+capilares|Em que vasos acontecem as trocas entre o sangue e os tecidos?|Nos capilares
+hemacias|Que célula do sangue transporta oxigênio?|A hemácia (glóbulo vermelho)
+hemoglobina|Que proteína das hemácias se liga ao oxigênio?|Hemoglobina
+leucocitos|Que células do sangue atuam na defesa do organismo?|Os leucócitos (glóbulos brancos)
+plaquetas|Que elementos do sangue ajudam na coagulação?|As plaquetas
+plasma|Como se chama a parte líquida do sangue?|Plasma
+pequena-circulacao|Como se chama o caminho coração → pulmões → coração?|Pequena circulação
+grande-circulacao|Como se chama o caminho coração → corpo → coração?|Grande circulação
+valvas|O que impede o sangue de voltar dentro do coração?|As valvas
+# Digestão
+saliva-amilase|Que enzima da saliva começa a digerir o amido?|Amilase salivar (ptialina)
+esofago|Que tubo leva o alimento da faringe ao estômago?|O esôfago
+peristaltismo|Como se chamam as contrações que empurram o alimento pelo tubo digestório?|Movimentos peristálticos
+acido-gastrico|Que ácido o estômago produz?|Ácido clorídrico
+pepsina|Que enzima do estômago começa a digerir as proteínas?|Pepsina
+bile|Que órgão produz a bile?|O fígado
+vesicula|Onde a bile fica armazenada?|Na vesícula biliar
+bile-funcao|Que nutriente a bile ajuda a digerir, ao emulsificá-lo?|Gordura
+insulina|Que órgão produz a insulina?|O pâncreas
+insulina-funcao|Que hormônio faz a glicose do sangue entrar nas células?|A insulina
+glucagon|Que hormônio do pâncreas aumenta a glicose no sangue?|O glucagon
+absorcao|Em que órgão ocorre a maior parte da absorção de nutrientes?|No intestino delgado
+vilosidades|Que dobras do intestino delgado aumentam a área de absorção?|As vilosidades
+agua-grosso|Que órgão absorve água e forma as fezes?|O intestino grosso
+# Respiração
+alveolos|Onde acontece a troca de gases nos pulmões?|Nos alvéolos
+diafragma|Que músculo principal faz a gente inspirar?|O diafragma
+hematose|Como se chama a troca de gás carbônico por oxigênio nos pulmões?|Hematose
+traqueia|Que tubo liga a laringe aos brônquios?|A traqueia
+laringe|Em que órgão ficam as pregas vocais?|Na laringe
+epiglote|Que estrutura impede o alimento de entrar na laringe?|A epiglote
+# Excreção
+rins|Que órgãos filtram o sangue e formam a urina?|Os rins
+nefron|Qual é a unidade funcional do rim?|O néfron
+ureter|Que canal leva a urina do rim à bexiga?|O ureter
+uretra|Que canal leva a urina da bexiga para fora?|A uretra
+ureia|Que substância tóxica o fígado transforma em ureia?|A amônia
+suor|Que glândulas da pele ajudam a controlar a temperatura?|As sudoríparas
+# Nervos e sentidos
+neuronio|Qual é a célula que transmite impulsos nervosos?|O neurônio
+sinapse|Como se chama o ponto de comunicação entre dois neurônios?|Sinapse
+dendrito|Que parte do neurônio recebe os sinais?|Os dendritos
+axonio|Que parte do neurônio leva o impulso para longe do corpo celular?|O axônio
+cerebelo|Que parte do encéfalo cuida do equilíbrio e da coordenação?|O cerebelo
+bulbo|Que parte do encéfalo controla a respiração e os batimentos?|O bulbo
+retina|Em que parte do olho ficam os cones e os bastonetes?|Na retina
+cristalino|Que lente do olho muda de forma para focar?|O cristalino
+pupila|Como se chama a abertura da íris por onde a luz entra?|Pupila
+coclea|Que estrutura da orelha interna é responsável pela audição?|A cóclea
+equilibrio|Que estrutura da orelha interna participa do equilíbrio?|Os canais semicirculares
+melanina|Que pigmento dá cor à pele e protege dos raios UV?|Melanina
+epiderme|Qual é a camada mais externa da pele?|A epiderme

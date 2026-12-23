@@ -48,6 +48,10 @@ Ritfer não é afiliado, endossado nem patrocinado pela Ankitects Pty Ltd, pela 
 
 | Pacote | Licença |
 |---|---|
+| mathjax-full | Apache-2.0 |
+| pdfjs-dist | Apache-2.0 |
+| tesseract.js | Apache-2.0 |
+| @tesseract.js-data/por | MIT |
 | svelte | MIT |
 | vite | MIT |
 | @sveltejs/vite-plugin-svelte | MIT |

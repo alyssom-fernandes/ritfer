@@ -34,6 +34,7 @@
   import { GRUPOS, procurarAjuste, SECOES, type Ajuste, type Secao } from "../lib/ajustes/secoes";
   import Aparencia from "../lib/ajustes/Aparencia.svelte";
   import Estudo from "../lib/ajustes/Estudo.svelte";
+  import Fontes from "../lib/ajustes/Fontes.svelte";
   import Privacidade from "../lib/ajustes/Privacidade.svelte";
   import Voz from "../lib/ajustes/Voz.svelte";
   import Ajuda from "./Ajuda.svelte";
@@ -339,6 +340,8 @@
   /** a seção acesa na lista: a Voz do Google abre a partir de Voz e áudio */
   const acesa = $derived(SECOES[secao].dentro ?? secao);
   const achados = $derived(procurarAjuste(busca));
+  // aberta pelo endereço, a seção pode estar no fim de uma lista que rola
+  $effect(() => { if (largo) lista?.querySelector(`[data-secao="${acesa}"]`)?.scrollIntoView({ block: "nearest" }); });
 
   // o endereço diz a seção à vista; ao sair, ele volta a ser o do app
   $effect(() => {
@@ -732,6 +735,7 @@
       <Linguas escolher={false} />
     </section>
   {:else if secao === "privacidade"}<Privacidade />
+  {:else if secao === "fontes"}<Fontes />
   {:else if secao === "ia"}<ChaveIa />
   {:else if secao === "ajuda"}<Ajuda inicial={duvida} onir={(a, x) => (a === "dados" ? conhecida(x) && void abrir(x, { focar: true }) : onir?.(a))} />{/if}
   </div>
@@ -848,6 +852,12 @@
     .dados { max-width: none; }
     .dados > .ajustes { max-width: 1320px; grid-template-columns: 264px minmax(0, 1fr); gap: 0 clamp(48px, 5vw, 96px); }
     .menu { top: 40px; max-height: calc(100dvh - 80px); }
+    /* a tela de um notebook (1536 × 864): as quinze seções à vista, sem rolar */
+    @media (max-height: 940px) and (pointer: fine) {
+      .menu { top: 28px; max-height: calc(100dvh - 44px); }
+      .grupo { margin-top: 12px !important; }
+      .menu li button { min-height: 36px; padding-block: 5px; }
+    }
     .menu h1 { font-size: 38px; }
     .titulo-secao { margin-top: 9px; }
     .secoes > :global(.aparencia) { max-width: none; }

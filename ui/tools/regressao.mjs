@@ -674,9 +674,8 @@ async function fluxosInterface(largura, altura) {
       await pg.waitForSelector(".progresso .mais-numeros", { timeout: 15000 });
       await espera(1500);
     });
-    // as telas do Anki (ui/public/anki-web) não estão no repositório: no GitHub, este item não existe
-    if (!existsSync(join(import.meta.dirname, "..", "public", "anki-web"))) console.log("pulado Progresso: \"Gráficos completos do Anki\" (sem as telas do Anki nesta montagem)");
-    else await tela("Progresso: \"Gráficos completos do Anki\" abre", async () => {
+    // as telas do Anki vêm de ui/tools/telas-anki.mjs, aqui e no GitHub: sem elas, este item falha
+    await tela("Progresso: \"Gráficos completos do Anki\" abre", async () => {
       await pg.click(".mais-numeros button");
       await pg.click("summary:has-text('Gráficos completos do Anki')");
       await pg.waitForSelector("iframe.pronto", { timeout: 45000 });

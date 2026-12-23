@@ -10,7 +10,7 @@
   import Icone from "./Icone.svelte";
   import { camada } from "./voltar";
 
-  let { titulo, onfechar, children, rodape, topo, podeFechar, alta = false }: {
+  let { titulo, onfechar, children, rodape, topo, podeFechar, onvoltar, alta = false, larga = false }: {
     titulo: string;
     onfechar: () => void;
     children: Snippet;
@@ -20,8 +20,12 @@
     /** antes de fechar por Esc, toque fora, puxão ou pelo voltar do sistema (`porVoltar`): falso
      *  segura a folha aberta. No voltar, quem guarda rascunho deixa fechar sem perguntar */
     podeFechar?: (porVoltar: boolean) => boolean;
+    /** a folha tem uma etapa antes desta: mostra o voltar ao lado do título */
+    onvoltar?: () => void;
     /** quase a tela toda no celular (formulários) */
     alta?: boolean;
+    /** no computador, uma janela larga, com a mesma altura em todas as etapas */
+    larga?: boolean;
   } = $props();
 
   let caixa: HTMLDialogElement;
@@ -57,12 +61,13 @@
   }
 </script>
 
-<dialog bind:this={caixa} class="folha" class:alta aria-label={titulo} onclose={onfechar}
+<dialog bind:this={caixa} class="folha" class:alta class:larga aria-label={titulo} onclose={onfechar}
   oncancel={(e) => { if (e.target !== caixa) return; e.preventDefault(); fechar(); }}
   onclick={(e) => { if (e.target === caixa) fechar(); }} style:translate={puxado ? `0 ${puxado}px` : undefined}>
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="cabeca" onpointerdown={pegar} onpointermove={puxar} onpointerup={soltar} onpointercancel={soltar}>
     {#if topo}{@render topo(fechar)}{:else}
+      {#if onvoltar}<button class="fecha volta" onclick={onvoltar} aria-label="Voltar"><Icone nome="voltar" tamanho={22} /></button>{/if}
       <h2>{titulo}</h2>
       <button class="fecha" onclick={fechar} aria-label="Fechar"><Icone nome="fechar" tamanho={22} /></button>
     {/if}
@@ -80,7 +85,8 @@
   @keyframes veu { from { opacity: 0; } }
   .cabeca { flex: none; position: relative; display: flex; align-items: center; gap: var(--e2); min-height: 70px; padding: 18px 8px 6px 22px; touch-action: none; }
   .cabeca::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--campo); }
-  .fecha { width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
+  .volta { margin: 0 -4px 0 -14px; }
+  .fecha { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   /* o topo dos formulários: três partes, o título no meio */
   .cabeca :global(.texto), .cabeca :global(.acima) { min-height: 44px; border: 0; font: inherit; font-size: 16px; cursor: pointer; }
   .cabeca :global(.texto) { padding: 0 8px 0 0; background: none; color: var(--grafite); font-weight: 620; }
@@ -102,6 +108,7 @@
   .miolo :global(.acoes-lista .perigo), .miolo :global(.acoes-lista .perigo .icone) { color: var(--erro); }
   @media (min-width: 45em) {
     .folha, .alta { inset: 0; margin: auto; height: fit-content; max-width: 520px; max-height: 86dvh; border-radius: 22px; }
+    .larga { width: calc(100% - 64px); max-width: 1120px; height: min(86dvh, 780px); max-height: none; }
     .cabeca { min-height: 60px; padding-top: 12px; touch-action: auto; }
     .cabeca::before { display: none; }
   }

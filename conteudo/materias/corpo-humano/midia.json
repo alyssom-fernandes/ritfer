@@ -1,0 +1,122 @@
+[
+ {
+  "arquivo": "corpo-esqueleto.png",
+  "titulo": "Esqueleto, de frente",
+  "origem": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_en.svg",
+  "autor": "LadyofHats Mariana Ruiz Villarreal",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_en.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-cranio-frente.png",
+  "titulo": "Ossos do crânio, de frente",
+  "origem": "https://commons.wikimedia.org/wiki/File:Human_skull_front_simplified_(bones)_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); versão em português no Wikimedia Commons",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Human_skull_front_simplified_(bones)_pt.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-cranio-lado.png",
+  "titulo": "Ossos do crânio, de lado",
+  "origem": "https://commons.wikimedia.org/wiki/File:Human_skull_side_simplified_(bones)_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); versão em português no Wikimedia Commons",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Human_skull_side_simplified_(bones)_pt.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-coluna.png",
+  "titulo": "Coluna vertebral",
+  "origem": "https://commons.wikimedia.org/wiki/File:Illu_vertebral_column.svg",
+  "autor": "Arcadian; vetorizado por Pixelsquid",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Illu_vertebral_column.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-mao.png",
+  "titulo": "Ossos da mão",
+  "origem": "https://commons.wikimedia.org/wiki/File:Scheme_human_hand_bones-pt.svg",
+  "autor": "Original by LadyofHats. Translated by Rodrigo.dst.",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Scheme_human_hand_bones-pt.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-coracao.png",
+  "titulo": "Coração, em corte",
+  "origem": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)_pt.svg",
+  "autor": "Wapcaplet; versão em português no Wikimedia Commons",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(cropped)_pt.svg",
+  "mudou": "convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-digestorio.png",
+  "titulo": "Sistema digestório",
+  "origem": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_pt.svg",
+  "autor": "Mariana Ruiz (LadyofHats), Jmarchn",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_pt.svg",
+  "mudou": "convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-respiratorio.png",
+  "titulo": "Sistema respiratório",
+  "origem": "https://commons.wikimedia.org/wiki/File:Respiratory_system-pt.svg",
+  "autor": "Theresa knott, Angelito7",
+  "licenca": "CC BY-SA 3.0",
+  "licenca_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-urinario.png",
+  "titulo": "Sistema urinário",
+  "origem": "https://commons.wikimedia.org/wiki/File:Illu_urinary_system.svg",
+  "autor": "Arcadian, Thstehle",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Illu_urinary_system.svg",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-olho.png",
+  "titulo": "Olho, em corte",
+  "origem": "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye_pt.svg",
+  "autor": "Rhcastilhos. And Jmarchn.",
+  "licenca": "CC BY-SA 3.0",
+  "licenca_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-orelha.png",
+  "titulo": "Orelha, em corte",
+  "origem": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear_pt.svg",
+  "autor": "Lars Chittka e Axel Brockmann (PLoS Biology, 2005); vetorização de Inductiveload; versão em português de Ruryk e Jmarchn",
+  "licenca": "CC BY 2.5",
+  "licenca_url": "https://creativecommons.org/licenses/by/2.5",
+  "mudou": "rótulos traduzidos, convertida para PNG e reduzida",
+  "em": "2026-12-23"
+ },
+ {
+  "arquivo": "corpo-neuronio.webp",
+  "titulo": "Neurônio",
+  "origem": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_pt.svg",
+  "autor": "LadyofHats (Mariana Ruiz Villarreal); versão em português de Lijealso",
+  "licenca": "domínio público",
+  "licenca_url": "https://commons.wikimedia.org/wiki/File:Complete_neuron_cell_diagram_pt.svg",
+  "mudou": "rótulos traduzidos, convertida para WebP e reduzida",
+  "em": "2026-12-23"
+ }
+]

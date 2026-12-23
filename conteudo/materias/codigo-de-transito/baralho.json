@@ -1,0 +1,1529 @@
+{
+ "id": "codigo-de-transito",
+ "nome": "Código de Trânsito",
+ "resumo": "Regras, infrações e habilitação para a prova da CNH.",
+ "area": "Trânsito",
+ "amostra": "ctb-61-p1-i-d-30-km-h",
+ "fontes": [
+  {
+   "nome": "Câmara dos Deputados: Lei 9.503/1997 (CTB), texto atualizado",
+   "url": "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html",
+   "licenca": "ato oficial (Lei 9.610, art. 8º, IV)",
+   "em": "2026-12-23"
+  }
+ ],
+ "cartoes": [
+  {
+   "k": "ctb-anexo-acostamento",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “parte da via diferenciada da pista de rolamento destinada à parada ou estacionamento de veículos, em caso de emergência”?",
+   "verso": "Acostamento",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-calcada",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “parte da via, normalmente segregada e em nível diferente, não destinada à circulação de veículos, reservada ao trânsito de pedestres”?",
+   "verso": "Calçada",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-canteiro-central",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “obstáculo físico construído como separador de duas pistas de rolamento”?",
+   "verso": "Canteiro central",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-ciclofaixa",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “parte da pista de rolamento destinada à circulação exclusiva de ciclos, delimitada por sinalização específica”?",
+   "verso": "Ciclofaixa",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-ciclovia",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “pista própria destinada à circulação de ciclos, separada fisicamente do tráfego comum”?",
+   "verso": "Ciclovia",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-cruzamento",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “interseção de duas vias em nível”?",
+   "verso": "Cruzamento",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-estacionamento",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “imobilização de veículos por tempo superior ao necessário para embarque ou desembarque de passageiros”?",
+   "verso": "Estacionamento",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-parada",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “imobilização do veículo com a finalidade e pelo tempo estritamente necessário para efetuar embarque ou desembarque de passageiros”?",
+   "verso": "Parada",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-interrupcao-de-marcha",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “imobilização do veículo para atender circunstância momentânea do trânsito”?",
+   "verso": "Interrupção de marcha",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-estrada",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “via rural não pavimentada”?",
+   "verso": "Estrada",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-rodovia",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “via rural pavimentada”?",
+   "verso": "Rodovia",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-lote-lindeiro",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “aquele situado ao longo das vias urbanas ou rurais e que com elas se limita”?",
+   "verso": "Lote lindeiro",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-ultrapassagem",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “movimento de passar à frente de outro veículo que se desloca no mesmo sentido, em menor velocidade e na mesma faixa de tráfego, necessitando sair e retornar à faixa de origem”?",
+   "verso": "Ultrapassagem",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-passagem-por-outro-veiculo",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “movimento de passagem à frente de outro veículo que se desloca no mesmo sentido, em menor velocidade, mas em faixas distintas da via”?",
+   "verso": "Passagem por outro veículo",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-noite",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “período do dia compreendido entre o pôr-do-sol e o nascer do sol”?",
+   "verso": "Noite",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-luz-baixa",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “facho de luz do veículo destinada a iluminar a via diante do veículo, sem ocasionar ofuscamento”?",
+   "verso": "Luz baixa",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-luz-de-posicao",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “luz do veículo destinada a indicar a presença e a largura do veículo”?",
+   "verso": "Luz de posição (lanterna)",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-pisca-alerta",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “luz intermitente do veículo, utilizada em caráter de advertência”?",
+   "verso": "Pisca-alerta",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-refugio",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “parte da via, devidamente sinalizada e protegida, destinada ao uso de pedestres durante a travessia da mesma”?",
+   "verso": "Refúgio",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-ilha",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “obstáculo físico, colocado na pista de rolamento, destinado à ordenação dos fluxos de trânsito em uma interseção”?",
+   "verso": "Ilha",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-passarela",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “obra de arte destinada à transposição de vias, em desnível aéreo, e ao uso de pedestres”?",
+   "verso": "Passarela",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-lotacao",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “carga útil máxima, incluindo condutor e passageiros, que o veículo transporta”?",
+   "verso": "Lotação",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-tara",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “peso próprio do veículo, acrescido dos pesos de carroçaria e equipamento, do combustível”?",
+   "verso": "Tara",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-peso-bruto-total",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “peso máximo que o veículo transmite ao pavimento, constituído da soma da tara mais a lotação”?",
+   "verso": "Peso bruto total",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-caminhonete",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “veículo destinado ao transporte de carga com peso bruto total de até três mil e quinhentos quilogramas”?",
+   "verso": "Caminhonete",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-camioneta",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “veículo misto destinado ao transporte de passageiros e carga no mesmo compartimento”?",
+   "verso": "Camioneta",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-motoneta",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “veículo automotor de duas rodas, dirigido por condutor em posição sentada”?",
+   "verso": "Motoneta",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-motocicleta",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “dirigido por condutor em posição montada”?",
+   "verso": "Motocicleta",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-automovel",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “veículo automotor destinado ao transporte de passageiros, com capacidade para até oito pessoas, exclusive o condutor”?",
+   "verso": "Automóvel",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-microonibus",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “veículo automotor de transporte coletivo com capacidade para até vinte passageiros”?",
+   "verso": "Micro-ônibus",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-onibus",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “veículo automotor de transporte coletivo com capacidade para mais de vinte passageiros”?",
+   "verso": "Ônibus",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-etilometro",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “aparelho destinado à medição do teor alcoólico no ar alveolar”?",
+   "verso": "Etilômetro (bafômetro)",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-via-local",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “aquela caracterizada por interseções em nível não semaforizadas, destinada apenas ao acesso local ou a áreas restritas”?",
+   "verso": "Via local",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-via-arterial",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “aquela caracterizada por interseções em nível, geralmente controlada por semáforo, com acessibilidade aos lotes lindeiros”?",
+   "verso": "Via arterial",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-via-coletora",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “aquela destinada a coletar e distribuir o trânsito que tenha necessidade de entrar ou sair das vias de trânsito rápido ou arteriais”?",
+   "verso": "Via coletora",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-via-de-transito-rapido",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “aquela caracterizada por acessos especiais com trânsito livre, sem interseções em nível”?",
+   "verso": "Via de trânsito rápido",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-retorno",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “movimento de inversão total de sentido da direção original de veículos”?",
+   "verso": "Retorno",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-passagem-de-nivel",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “todo cruzamento de nível entre uma via e uma linha férrea ou trilho de bonde com pista própria”?",
+   "verso": "Passagem de nível",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-anexo-manobra",
+   "a": "Conceitos do Anexo I",
+   "tipo": "basico",
+   "frente": "Que termo o CTB define assim: “movimento executado pelo condutor para alterar a posição em que o veículo está no momento em relação à via”?",
+   "verso": "Manobra",
+   "extra": "CTB, Anexo I"
+  },
+  {
+   "k": "ctb-29-i-direito",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "A circulação far-se-á pelo lado {{c1::direito}} da via, admitindo-se as exceções devidamente sinalizadas.",
+   "extra": "CTB, art. 29, I"
+  },
+  {
+   "k": "ctb-29-iii-a-aquele-que-estiver-circulando",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Quando veículos, transitando por fluxos que se cruzem, se aproximarem de local não sinalizado… terá preferência de passagem: no caso de apenas um fluxo ser proveniente de rodovia, {{c1::aquele que estiver circulando por ela}}.",
+   "extra": "CTB, art. 29, III, a"
+  },
+  {
+   "k": "ctb-29-iii-b-aquele-que-estiver-circulando",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Quando veículos, transitando por fluxos que se cruzem, se aproximarem de local não sinalizado… terá preferência de passagem: no caso de rotatória, {{c1::aquele que estiver circulando por ela}}.",
+   "extra": "CTB, art. 29, III, b"
+  },
+  {
+   "k": "ctb-29-iii-c-direita",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Quando veículos, transitando por fluxos que se cruzem, se aproximarem de local não sinalizado… terá preferência de passagem: nos demais casos, o que vier pela {{c1::direita}} do condutor.",
+   "extra": "CTB, art. 29, III, c"
+  },
+  {
+   "k": "ctb-29-ix-esquerda",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "A ultrapassagem de outro veículo em movimento deverá ser feita pela {{c1::esquerda}}.",
+   "extra": "CTB, art. 29, IX"
+  },
+  {
+   "k": "ctb-29-vi-batedores",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Os veículos precedidos de {{c1::batedores}} terão prioridade de passagem.",
+   "extra": "CTB, art. 29, VI"
+  },
+  {
+   "k": "ctb-29-xii-trilhos",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Os veículos que se deslocam sobre {{c1::trilhos}} terão preferência de passagem sobre os demais.",
+   "extra": "CTB, art. 29, XII"
+  },
+  {
+   "k": "ctb-29-v-adentre-ou-se-saia-dos-imoveis",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O trânsito de veículos sobre passeios, calçadas e nos acostamentos, só poderá ocorrer para que se {{c1::adentre ou se saia dos imóveis}} ou áreas especiais de estacionamento.",
+   "extra": "CTB, art. 29, V"
+  },
+  {
+   "k": "ctb-29-vii-c-efetiva-prestacao-de-servico-d",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O uso de dispositivos de alarme sonoro e de iluminação intermitente somente poderá ocorrer por ocasião da {{c1::efetiva prestação de serviço de urgência}}.",
+   "extra": "CTB, art. 29, VII, c"
+  },
+  {
+   "k": "ctb-29-p2-menores",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Os veículos de maior porte serão sempre responsáveis pela segurança dos {{c1::menores}}.",
+   "extra": "CTB, art. 29, § 2º"
+  },
+  {
+   "k": "ctb-30-i-acelerar",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Todo condutor, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá: se estiver circulando pela faixa da esquerda, deslocar-se para a faixa da direita, sem {{c1::acelerar}} a marcha.",
+   "extra": "CTB, art. 30, I"
+  },
+  {
+   "k": "ctb-30-ii-manter-se-naquela-na-qual-esta",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Todo condutor, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá: se estiver circulando pelas demais faixas, {{c1::manter-se naquela na qual está circulando}}.",
+   "extra": "CTB, art. 30, II"
+  },
+  {
+   "k": "ctb-32-caput-curvas-e-em-aclives-sem-visibi",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor não poderá ultrapassar veículos em vias com duplo sentido de direção e pista única, nos trechos em {{c1::curvas e em aclives sem visibilidade suficiente}}.",
+   "extra": "CTB, art. 32"
+  },
+  {
+   "k": "ctb-32-caput-passagens-de-nivel",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor não poderá ultrapassar veículos… nas {{c1::passagens de nível}}, nas pontes e viadutos.",
+   "extra": "CTB, art. 32"
+  },
+  {
+   "k": "ctb-33-caput-ultrapassagem",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Nas interseções e suas proximidades, o condutor não poderá efetuar {{c1::ultrapassagem}}.",
+   "extra": "CTB, art. 33"
+  },
+  {
+   "k": "ctb-35-caput-luz-indicadora-de-direcao",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Antes de iniciar qualquer manobra que implique um deslocamento lateral, o condutor deverá indicar seu propósito de forma clara e com a devida antecedência, por meio da {{c1::luz indicadora de direção}}.",
+   "extra": "CTB, art. 35"
+  },
+  {
+   "k": "ctb-36-caput-veiculos-e-pedestres",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor que for ingressar numa via, procedente de um lote lindeiro a essa via, deverá dar preferência aos {{c1::veículos e pedestres}} que por ela estejam transitando.",
+   "extra": "CTB, art. 36"
+  },
+  {
+   "k": "ctb-40-i-b-tuneis",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor manterá acesos os faróis do veículo, por meio da utilização da luz baixa: mesmo durante o dia, em {{c1::túneis}} e sob chuva, neblina ou cerração.",
+   "extra": "CTB, art. 40, I, b"
+  },
+  {
+   "k": "ctb-40-ii-alta",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Nas vias não iluminadas o condutor deve usar luz {{c1::alta}}, exceto ao cruzar com outro veículo ou ao segui-lo.",
+   "extra": "CTB, art. 40, II"
+  },
+  {
+   "k": "ctb-40-iii-ultrapassar",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "A troca de luz baixa e alta, de forma intermitente e por curto período de tempo… só poderá ser utilizada para indicar a intenção de {{c1::ultrapassar}} o veículo.",
+   "extra": "CTB, art. 40, III"
+  },
+  {
+   "k": "ctb-40-v-a-emergencia",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor utilizará o pisca-alerta nas seguintes situações: em imobilizações ou situações de {{c1::emergência}}.",
+   "extra": "CTB, art. 40, V, a"
+  },
+  {
+   "k": "ctb-40-p2-pista-simples",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Os veículos que não dispuserem de luzes de rodagem diurna deverão manter acesos os faróis nas rodovias de {{c1::pista simples}} situadas fora dos perímetros urbanos.",
+   "extra": "CTB, art. 40, § 2º"
+  },
+  {
+   "k": "ctb-41-i-sinistros",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor de veículo só poderá fazer uso de buzina, desde que em toque breve… para fazer as advertências necessárias a fim de evitar {{c1::sinistros}}.",
+   "extra": "CTB, art. 41, I"
+  },
+  {
+   "k": "ctb-41-ii-fora-das-areas-urbanas",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O condutor de veículo só poderá fazer uso de buzina… {{c1::fora das áreas urbanas}}, quando for conveniente advertir a um condutor que se tem o propósito de ultrapassá-lo.",
+   "extra": "CTB, art. 41, II"
+  },
+  {
+   "k": "ctb-42-caput-seguranca",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Nenhum condutor deverá frear bruscamente seu veículo, salvo por razões de {{c1::segurança}}.",
+   "extra": "CTB, art. 42"
+  },
+  {
+   "k": "ctb-44-caput-moderada",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Ao aproximar-se de qualquer tipo de cruzamento, o condutor do veículo deve demonstrar prudência especial, transitando em velocidade {{c1::moderada}}.",
+   "extra": "CTB, art. 44"
+  },
+  {
+   "k": "ctb-47-caput-embarque-ou-desembarque-de-pas",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Quando proibido o estacionamento na via, a parada deverá restringir-se ao tempo indispensável para {{c1::embarque ou desembarque de passageiros}}.",
+   "extra": "CTB, art. 47"
+  },
+  {
+   "k": "ctb-47-pu-estacionamento",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "A operação de carga ou descarga… é considerada {{c1::estacionamento}}.",
+   "extra": "CTB, art. 47, parágrafo único"
+  },
+  {
+   "k": "ctb-48-p2-perpendicular",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O estacionamento dos veículos motorizados de duas rodas será feito em posição {{c1::perpendicular}} à guia da calçada (meio-fio) e junto a ela.",
+   "extra": "CTB, art. 48, § 2º"
+  },
+  {
+   "k": "ctb-49-pu-calcada",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "O embarque e o desembarque devem ocorrer sempre do lado da {{c1::calçada}}, exceto para o condutor.",
+   "extra": "CTB, art. 49, parágrafo único"
+  },
+  {
+   "k": "ctb-64-caput-10-dez-anos",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "As crianças com idade inferior a {{c1::10 (dez) anos}} que não tenham atingido 1,45 m (um metro e quarenta e cinco centímetros) de altura devem ser transportadas nos bancos traseiros.",
+   "extra": "CTB, art. 64"
+  },
+  {
+   "k": "ctb-64-caput-1-45-m-um-metro-e-quarenta-e",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "As crianças com idade inferior a 10 (dez) anos que não tenham atingido {{c1::1,45 m (um metro e quarenta e cinco centímetros)}} de altura devem ser transportadas nos bancos traseiros.",
+   "extra": "CTB, art. 64"
+  },
+  {
+   "k": "ctb-65-caput-todas-as-vias",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "É obrigatório o uso do cinto de segurança para condutor e passageiros em {{c1::todas as vias}} do território nacional.",
+   "extra": "CTB, art. 65"
+  },
+  {
+   "k": "ctb-46-caput-sinalizacao-de-advertencia",
+   "a": "Normas de circulação",
+   "tipo": "lacuna",
+   "texto": "Sempre que for necessária a imobilização temporária de um veículo no leito viário, em situação de emergência, deverá ser providenciada a imediata {{c1::sinalização de advertência}}.",
+   "extra": "CTB, art. 46"
+  },
+  {
+   "k": "ctb-61-p1-i-a-80-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é a velocidade máxima nas vias de trânsito rápido?",
+   "verso": "80 km/h",
+   "extra": "CTB, art. 61, § 1º, I, a"
+  },
+  {
+   "k": "ctb-61-p1-i-b-60-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é a velocidade máxima nas vias arteriais?",
+   "verso": "60 km/h",
+   "extra": "CTB, art. 61, § 1º, I, b"
+  },
+  {
+   "k": "ctb-61-p1-i-c-40-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é a velocidade máxima nas vias coletoras?",
+   "verso": "40 km/h",
+   "extra": "CTB, art. 61, § 1º, I, c"
+  },
+  {
+   "k": "ctb-61-p1-i-d-30-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Qual é a velocidade máxima nas vias locais urbanas sem sinalização?",
+   "verso": "30 km/h",
+   "extra": "CTB, art. 61, § 1º, I, d"
+  },
+  {
+   "k": "ctb-61-p1-ii-c-60-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é a velocidade máxima nas estradas?",
+   "verso": "60 km/h",
+   "extra": "CTB, art. 61, § 1º, II, c"
+  },
+  {
+   "k": "ctb-61-p1-ii-a-110-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é o máximo para automóveis em rodovia de pista dupla?",
+   "verso": "110 km/h",
+   "extra": "CTB, art. 61, § 1º, II, a"
+  },
+  {
+   "k": "ctb-61-p1-ii-b-100-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é o máximo para automóveis em rodovia de pista simples?",
+   "verso": "100 km/h",
+   "extra": "CTB, art. 61, § 1º, II, b"
+  },
+  {
+   "k": "ctb-61-p1-ii-a-90-km-h",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem sinalização, qual é o máximo para caminhões em rodovia de pista dupla?",
+   "verso": "90 km/h",
+   "extra": "CTB, art. 61, § 1º, II, a"
+  },
+  {
+   "k": "ctb-62-caput-metade",
+   "a": "Velocidade e vias",
+   "tipo": "lacuna",
+   "texto": "A velocidade mínima não poderá ser inferior à {{c1::metade}} da velocidade máxima estabelecida.",
+   "extra": "CTB, art. 62"
+  },
+  {
+   "k": "ctb-60-i-a-transito-rapido-arterial-col",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Quais são as quatro classes de vias urbanas?",
+   "verso": "Trânsito rápido, arterial, coletora e local",
+   "extra": "CTB, art. 60, I, a"
+  },
+  {
+   "k": "ctb-60-ii-a-rodovias-e-estradas",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Quais são os dois tipos de via rural?",
+   "verso": "Rodovias e estradas",
+   "extra": "CTB, art. 60, II, a"
+  },
+  {
+   "k": "ctb-58-caput-pelos-bordos-da-pista-no-mesm",
+   "a": "Velocidade e vias",
+   "tipo": "basico",
+   "frente": "Sem ciclovia, ciclofaixa nem acostamento, por onde circula a bicicleta?",
+   "verso": "Pelos bordos da pista, no mesmo sentido do fluxo",
+   "extra": "CTB, art. 58"
+  },
+  {
+   "k": "ctb-57-caput-direita",
+   "a": "Velocidade e vias",
+   "tipo": "lacuna",
+   "texto": "Os ciclomotores devem ser conduzidos pela {{c1::direita}} da pista de rolamento.",
+   "extra": "CTB, art. 57"
+  },
+  {
+   "k": "ctb-54-i-viseira-ou-oculos-protetores",
+   "a": "Velocidade e vias",
+   "tipo": "lacuna",
+   "texto": "Os condutores de motocicletas, motonetas e ciclomotores só poderão circular nas vias: utilizando capacete de segurança, com {{c1::viseira ou óculos protetores}}.",
+   "extra": "CTB, art. 54, I"
+  },
+  {
+   "k": "ctb-54-ii-as-duas-maos",
+   "a": "Velocidade e vias",
+   "tipo": "lacuna",
+   "texto": "Os condutores de motocicletas, motonetas e ciclomotores só poderão circular nas vias: segurando o guidom com {{c1::as duas mãos}}.",
+   "extra": "CTB, art. 54, II"
+  },
+  {
+   "k": "ctb-68-p1-pedestre",
+   "a": "Velocidade e vias",
+   "tipo": "lacuna",
+   "texto": "O ciclista desmontado empurrando a bicicleta equipara-se ao {{c1::pedestre}} em direitos e deveres.",
+   "extra": "CTB, art. 68, § 1º"
+  },
+  {
+   "k": "ctb-143-i-categoria-a",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "Que categoria de habilitação conduz motocicleta (duas ou três rodas)?",
+   "verso": "Categoria A",
+   "extra": "CTB, art. 143, I"
+  },
+  {
+   "k": "ctb-143-ii-3-500-kg",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "Qual o limite de peso bruto total da categoria B?",
+   "verso": "3.500 kg",
+   "extra": "CTB, art. 143, II"
+  },
+  {
+   "k": "ctb-143-ii-oito-lugares",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Categoria B - condutor de veículo motorizado… cuja lotação não exceda a {{c1::oito lugares}}, excluído o do motorista.",
+   "extra": "CTB, art. 143, II"
+  },
+  {
+   "k": "ctb-143-iii-categoria-c",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "Que categoria conduz caminhão com peso bruto total acima de 3.500 kg?",
+   "verso": "Categoria C",
+   "extra": "CTB, art. 143, III"
+  },
+  {
+   "k": "ctb-143-iv-categoria-d",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "Que categoria é exigida para transportar mais de 8 passageiros?",
+   "verso": "Categoria D",
+   "extra": "CTB, art. 143, IV"
+  },
+  {
+   "k": "ctb-143-v-6-000-kg-seis-mil-quilogramas",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Categoria E… cuja unidade acoplada, reboque, semirreboque, trailer ou articulada tenha {{c1::6.000 kg (seis mil quilogramas)}} ou mais de peso bruto total.",
+   "extra": "CTB, art. 143, V"
+  },
+  {
+   "k": "ctb-143-p1-1-um-ano",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Para habilitar-se na categoria C, o condutor deverá estar habilitado no mínimo há {{c1::1 (um) ano}} na categoria B.",
+   "extra": "CTB, art. 143, § 1º"
+  },
+  {
+   "k": "ctb-144-pu-b",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "O trator de roda e os equipamentos automotores destinados a executar trabalhos agrícolas poderão ser conduzidos em via pública também por condutor habilitado na categoria {{c1::B}}.",
+   "extra": "CTB, art. 144, parágrafo único"
+  },
+  {
+   "k": "ctb-145-i-vinte-e-um-anos",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Para habilitar-se nas categorias D e E… o candidato deverá preencher os seguintes requisitos: ser maior de {{c1::vinte e um anos}}.",
+   "extra": "CTB, art. 145, I"
+  },
+  {
+   "k": "ctb-145-ii-a-dois-anos-na-categoria-b",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Para habilitar-se nas categorias D e E… estar habilitado: no mínimo há {{c1::dois anos na categoria B}}, ou no mínimo há um ano na categoria C, quando pretender habilitar-se na categoria D.",
+   "extra": "CTB, art. 145, II, a"
+  },
+  {
+   "k": "ctb-145-iii-12-doze-meses",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Para habilitar-se nas categorias D e E… não ter cometido mais de uma infração gravíssima nos últimos {{c1::12 (doze) meses}}.",
+   "extra": "CTB, art. 145, III"
+  },
+  {
+   "k": "ctb-140-i-saber-ler-e-escrever",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "Para se habilitar, o candidato precisa ser penalmente imputável, ter identidade e…",
+   "verso": "Saber ler e escrever",
+   "extra": "CTB, art. 140, I"
+  },
+  {
+   "k": "ctb-147-p2-i-10-dez-anos",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "O exame de aptidão física e mental… será preliminar e renovável com a seguinte periodicidade: a cada {{c1::10 (dez) anos}}, para condutores com idade inferior a 50 (cinquenta) anos.",
+   "extra": "CTB, art. 147, § 2º, I"
+  },
+  {
+   "k": "ctb-147-p2-ii-5-cinco-anos",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "O exame de aptidão física e mental… será preliminar e renovável com a seguinte periodicidade: a cada {{c1::5 (cinco) anos}}, para condutores com idade igual ou superior a 50 (cinquenta) anos e inferior a 70 (setenta) anos.",
+   "extra": "CTB, art. 147, § 2º, II"
+  },
+  {
+   "k": "ctb-147-p2-iii-3-tres-anos",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "O exame de aptidão física e mental… será preliminar e renovável com a seguinte periodicidade: a cada {{c1::3 (três) anos}}, para condutores com idade igual ou superior a 70 (setenta) anos.",
+   "extra": "CTB, art. 147, § 2º, III"
+  },
+  {
+   "k": "ctb-147-p3-avaliacao-psicologica",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "Quem exerce atividade remunerada ao volante faz, além do exame de aptidão, que avaliação?",
+   "verso": "Avaliação psicológica",
+   "extra": "CTB, art. 147, § 3º"
+  },
+  {
+   "k": "ctb-148-p1-direcao-defensiva",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "A formação de condutores deverá incluir, obrigatoriamente, curso de {{c1::direção defensiva}}.",
+   "extra": "CTB, art. 148, § 1º"
+  },
+  {
+   "k": "ctb-148-p2-um-ano",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Ao candidato aprovado será conferida Permissão para Dirigir, com validade de {{c1::um ano}}.",
+   "extra": "CTB, art. 148, § 2º"
+  },
+  {
+   "k": "ctb-148-p3-grave-ou-gravissima",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "A Carteira Nacional de Habilitação será conferida ao condutor no término de um ano… desde que o mesmo não tenha cometido nenhuma infração de natureza {{c1::grave ou gravíssima}} ou seja reincidente em infração média.",
+   "extra": "CTB, art. 148, § 3º"
+  },
+  {
+   "k": "ctb-148-p4-reinicia-todo-o-processo-de-ha",
+   "a": "Habilitação",
+   "tipo": "basico",
+   "frente": "O que acontece com quem não obtém a CNH definitiva ao fim da Permissão?",
+   "verso": "Reinicia todo o processo de habilitação",
+   "extra": "CTB, art. 148, § 4º"
+  },
+  {
+   "k": "ctb-148-a-caput-c-d-e-e",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "Os condutores das categorias {{c1::C, D e E}} deverão comprovar resultado negativo em exame toxicológico.",
+   "extra": "CTB, art. 148-A"
+  },
+  {
+   "k": "ctb-159-iii-documento-de-identidade",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "A Carteira Nacional de Habilitação… terá fé pública e equivalerá a {{c1::documento de identidade}} no território nacional.",
+   "extra": "CTB, art. 159, III"
+  },
+  {
+   "k": "ctb-159-p1-porte",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "É obrigatório o {{c1::porte}} da Permissão para Dirigir ou da Carteira Nacional de Habilitação quando o condutor estiver à direção do veículo.",
+   "extra": "CTB, art. 159, § 1º"
+  },
+  {
+   "k": "ctb-159-p1-a-sistema-informatizado",
+   "a": "Habilitação",
+   "tipo": "lacuna",
+   "texto": "O porte do documento de habilitação será dispensado quando, no momento da fiscalização, for possível ter acesso ao {{c1::sistema informatizado}}.",
+   "extra": "CTB, art. 159, § 1-A"
+  },
+  {
+   "k": "ctb-259-i-7-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Quantos pontos vale uma infração gravíssima?",
+   "verso": "7 pontos",
+   "extra": "CTB, art. 259, I"
+  },
+  {
+   "k": "ctb-259-ii-5-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Quantos pontos vale uma infração grave?",
+   "verso": "5 pontos",
+   "extra": "CTB, art. 259, II"
+  },
+  {
+   "k": "ctb-259-iii-4-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Quantos pontos vale uma infração média?",
+   "verso": "4 pontos",
+   "extra": "CTB, art. 259, III"
+  },
+  {
+   "k": "ctb-259-iv-3-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Quantos pontos vale uma infração leve?",
+   "verso": "3 pontos",
+   "extra": "CTB, art. 259, IV"
+  },
+  {
+   "k": "ctb-261-i-a-20-vinte-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "A penalidade de suspensão do direito de dirigir será imposta… no período de 12 (doze) meses… {{c1::20 (vinte) pontos}}, caso constem 2 (duas) ou mais infrações gravíssimas na pontuação.",
+   "extra": "CTB, art. 261, I, a"
+  },
+  {
+   "k": "ctb-261-i-b-30-trinta-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "A penalidade de suspensão do direito de dirigir será imposta… no período de 12 (doze) meses… {{c1::30 (trinta) pontos}}, caso conste 1 (uma) infração gravíssima na pontuação.",
+   "extra": "CTB, art. 261, I, b"
+  },
+  {
+   "k": "ctb-261-i-c-40-quarenta-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "A penalidade de suspensão do direito de dirigir será imposta… no período de 12 (doze) meses… {{c1::40 (quarenta) pontos}}, caso não conste nenhuma infração gravíssima na pontuação.",
+   "extra": "CTB, art. 261, I, c"
+  },
+  {
+   "k": "ctb-261-i-12-doze-meses",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "A penalidade de suspensão do direito de dirigir será imposta… o infrator atingir, no período de {{c1::12 (doze) meses}}, a seguinte contagem de pontos.",
+   "extra": "CTB, art. 261, I"
+  },
+  {
+   "k": "ctb-261-p5-40-pontos",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Para quem exerce atividade remunerada ao volante, a suspensão vem com quantos pontos?",
+   "verso": "40 pontos",
+   "extra": "CTB, art. 261, § 5º"
+  },
+  {
+   "k": "ctb-261-p1-i-de-6-meses-a-1-ano",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Qual o prazo da suspensão por pontos, sem reincidência?",
+   "verso": "De 6 meses a 1 ano",
+   "extra": "CTB, art. 261, § 1º, I"
+  },
+  {
+   "k": "ctb-261-p2-o-curso-de-reciclagem",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Cumprida a suspensão, além de cumprir a penalidade, o que o condutor precisa fazer para reaver a CNH?",
+   "verso": "O curso de reciclagem",
+   "extra": "CTB, art. 261, § 2º"
+  },
+  {
+   "k": "ctb-263-i-cassacao-da-habilitacao",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Que penalidade recebe quem dirige com o direito de dirigir suspenso?",
+   "verso": "Cassação da habilitação",
+   "extra": "CTB, art. 263, I"
+  },
+  {
+   "k": "ctb-263-p2-dois-anos",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "Decorridos {{c1::dois anos}} da cassação da Carteira Nacional de Habilitação, o infrator poderá requerer sua reabilitação.",
+   "extra": "CTB, art. 263, § 2º"
+  },
+  {
+   "k": "ctb-267-caput-leve-ou-media",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "Deverá ser imposta a penalidade de advertência por escrito à infração de natureza {{c1::leve ou média}}.",
+   "extra": "CTB, art. 267"
+  },
+  {
+   "k": "ctb-267-caput-12-doze-meses",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "Deverá ser imposta a penalidade de advertência por escrito à infração de natureza leve ou média… caso o infrator não tenha cometido nenhuma outra infração nos últimos {{c1::12 (doze) meses}}.",
+   "extra": "CTB, art. 267"
+  },
+  {
+   "k": "ctb-256-vii-frequencia-obrigatoria-em-curs",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Além de multa, suspensão e cassação, que curso o CTB inclui entre as penalidades?",
+   "verso": "Frequência obrigatória em curso de reciclagem",
+   "extra": "CTB, art. 256, VII"
+  },
+  {
+   "k": "ctb-256-i-advertencia-por-escrito",
+   "a": "Pontos e penalidades",
+   "tipo": "basico",
+   "frente": "Qual é a penalidade mais branda prevista no CTB?",
+   "verso": "Advertência por escrito",
+   "extra": "CTB, art. 256, I"
+  },
+  {
+   "k": "ctb-265-caput-amplo-direito-de-defesa",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "As penalidades de suspensão do direito de dirigir e de cassação… serão aplicadas por decisão fundamentada… assegurado ao infrator {{c1::amplo direito de defesa}}.",
+   "extra": "CTB, art. 265"
+  },
+  {
+   "k": "ctb-257-p3-condutor",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "Ao {{c1::condutor}} caberá a responsabilidade pelas infrações decorrentes de atos praticados na direção do veículo.",
+   "extra": "CTB, art. 257, § 3º"
+  },
+  {
+   "k": "ctb-257-p7-30-trinta-dias",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "Quando não for imediata a identificação do infrator, o principal condutor ou o proprietário do veículo terá o prazo de {{c1::30 (trinta) dias}}, contado da notificação da autuação, para apresentá-lo.",
+   "extra": "CTB, art. 257, § 7º"
+  },
+  {
+   "k": "ctb-270-p1-regularizada-a-situacao",
+   "a": "Pontos e penalidades",
+   "tipo": "lacuna",
+   "texto": "Quando a irregularidade puder ser sanada no local da infração, o veículo será liberado tão logo seja {{c1::regularizada a situação}}.",
+   "extra": "CTB, art. 270, § 1º"
+  },
+  {
+   "k": "ctb-162-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir sem possuir CNH, Permissão ou Autorização para Ciclomotor é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 162, I"
+  },
+  {
+   "k": "ctb-162-iii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir veículo de categoria diferente da sua habilitação é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 162, III"
+  },
+  {
+   "k": "ctb-162-v-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir com a CNH vencida há mais de 30 dias é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 162, V"
+  },
+  {
+   "k": "ctb-162-vi-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir sem as lentes corretoras exigidas na habilitação é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 162, VI"
+  },
+  {
+   "k": "ctb-165-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir sob influência de álcool é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 165"
+  },
+  {
+   "k": "ctb-165-a-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Recusar o teste do bafômetro é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 165-A"
+  },
+  {
+   "k": "ctb-167-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Não usar o cinto de segurança é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 167"
+  },
+  {
+   "k": "ctb-168-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Transportar criança sem as normas de segurança é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 168"
+  },
+  {
+   "k": "ctb-169-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir sem atenção ou sem os cuidados indispensáveis à segurança é infração…",
+   "verso": "Leve",
+   "extra": "CTB, art. 169"
+  },
+  {
+   "k": "ctb-170-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir ameaçando pedestres que atravessam a via é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 170"
+  },
+  {
+   "k": "ctb-173-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Disputar corrida (racha) é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 173"
+  },
+  {
+   "k": "ctb-175-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Fazer manobra perigosa, com arrancada brusca ou derrapagem, é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 175"
+  },
+  {
+   "k": "ctb-176-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Envolvido em sinistro com vítima que não presta socorro, podendo, comete infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 176, I"
+  },
+  {
+   "k": "ctb-181-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar na esquina, a menos de cinco metros da transversal, é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 181, I"
+  },
+  {
+   "k": "ctb-181-ii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar a mais de 50 cm e até 1 m da calçada é infração…",
+   "verso": "Leve",
+   "extra": "CTB, art. 181, II"
+  },
+  {
+   "k": "ctb-181-iii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar a mais de um metro da calçada é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 181, III"
+  },
+  {
+   "k": "ctb-181-v-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar na pista de rolamento de rodovia é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 181, V"
+  },
+  {
+   "k": "ctb-181-vii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar no acostamento, sem força maior, é infração…",
+   "verso": "Leve",
+   "extra": "CTB, art. 181, VII"
+  },
+  {
+   "k": "ctb-181-viii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar no passeio ou sobre faixa de pedestre é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 181, VIII"
+  },
+  {
+   "k": "ctb-181-ix-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar em frente a guia rebaixada de entrada de veículos é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 181, IX"
+  },
+  {
+   "k": "ctb-181-xi-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar em fila dupla é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 181, XI"
+  },
+  {
+   "k": "ctb-181-xiv-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Estacionar em viaduto, ponte ou túnel é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 181, XIV"
+  },
+  {
+   "k": "ctb-186-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Transitar na contramão em via de duplo sentido, fora de ultrapassagem, é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 186, I"
+  },
+  {
+   "k": "ctb-186-ii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Transitar na contramão em via de sentido único é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 186, II"
+  },
+  {
+   "k": "ctb-208-caput-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Avançar o sinal vermelho do semáforo é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 208"
+  },
+  {
+   "k": "ctb-214-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Não dar preferência ao pedestre que está na faixa é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 214, I"
+  },
+  {
+   "k": "ctb-214-iv-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Não dar preferência ao pedestre que já iniciou a travessia, sem sinalização, é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 214, IV"
+  },
+  {
+   "k": "ctb-218-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Exceder a velocidade máxima em até 20% é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 218, I"
+  },
+  {
+   "k": "ctb-218-ii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Exceder a máxima em mais de 20% e até 50% é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 218, II"
+  },
+  {
+   "k": "ctb-218-iii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Exceder a velocidade máxima em mais de 50% é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 218, III"
+  },
+  {
+   "k": "ctb-230-v-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Conduzir veículo que não esteja registrado e licenciado é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 230, V"
+  },
+  {
+   "k": "ctb-230-xviii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Conduzir veículo em mau estado de conservação, comprometendo a segurança, é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 230, XVIII"
+  },
+  {
+   "k": "ctb-230-xix-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Não acionar o limpador de para-brisa sob chuva é infração…",
+   "verso": "Grave",
+   "extra": "CTB, art. 230, XIX"
+  },
+  {
+   "k": "ctb-230-xxii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Conduzir veículo com lâmpadas queimadas é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 230, XXII"
+  },
+  {
+   "k": "ctb-244-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Conduzir motocicleta sem capacete é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 244, I"
+  },
+  {
+   "k": "ctb-244-iii-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Fazer malabarismo ou empinar motocicleta é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 244, III"
+  },
+  {
+   "k": "ctb-244-v-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Levar na moto criança menor de 10 anos é infração…",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 244, V"
+  },
+  {
+   "k": "ctb-252-vi-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir usando fones de ouvido é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 252, VI"
+  },
+  {
+   "k": "ctb-252-iv-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir com calçado que não se firme nos pés é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 252, IV"
+  },
+  {
+   "k": "ctb-252-i-gravidade",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir com o braço do lado de fora é infração…",
+   "verso": "Média",
+   "extra": "CTB, art. 252, I"
+  },
+  {
+   "k": "ctb-252-pu-gravissima",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir segurando ou manuseando o celular é infração de que natureza?",
+   "verso": "Gravíssima",
+   "extra": "CTB, art. 252, parágrafo único"
+  },
+  {
+   "k": "ctb-165-caput-12-meses",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Qual é o prazo de suspensão para quem dirige sob influência de álcool?",
+   "verso": "12 meses",
+   "extra": "CTB, art. 165"
+  },
+  {
+   "k": "ctb-165-caput-10-vezes",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Dirigir alcoolizado leva multa multiplicada quantas vezes?",
+   "verso": "10 vezes",
+   "extra": "CTB, art. 165"
+  },
+  {
+   "k": "ctb-165-pu-12-meses",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Em quanto tempo a reincidência no álcool ao volante dobra a multa?",
+   "verso": "12 meses",
+   "extra": "CTB, art. 165, parágrafo único"
+  },
+  {
+   "k": "ctb-218-iii-suspensao-do-direito-de-dirigi",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Que penalidade, além da multa, tem quem excede a máxima em mais de 50%?",
+   "verso": "Suspensão do direito de dirigir",
+   "extra": "CTB, art. 218, III"
+  },
+  {
+   "k": "ctb-244-i-suspensao-do-direito-de-dirigi",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "Que penalidade, além da multa, tem quem pilota sem capacete?",
+   "verso": "Suspensão do direito de dirigir",
+   "extra": "CTB, art. 244, I"
+  },
+  {
+   "k": "ctb-254-i-so-para-cruza-la-onde-for-perm",
+   "a": "Infrações e gravidade",
+   "tipo": "basico",
+   "frente": "O pedestre pode andar na pista de rolamento?",
+   "verso": "Só para cruzá-la onde for permitido",
+   "extra": "CTB, art. 254, I"
+  },
+  {
+   "k": "ctb-302-caput-culposo",
+   "a": "Crimes de trânsito",
+   "tipo": "lacuna",
+   "texto": "Praticar homicídio {{c1::culposo}} na direção de veiculo automotor.",
+   "extra": "CTB, art. 302"
+  },
+  {
+   "k": "ctb-302-caput-detencao-de-2-a-4-anos-mais-s",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Qual é a pena-base do homicídio culposo na direção?",
+   "verso": "Detenção de 2 a 4 anos, mais suspensão ou proibição de dirigir",
+   "extra": "CTB, art. 302"
+  },
+  {
+   "k": "ctb-302-p1-ii-aumenta-de-um-terco-a-metade",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Atropelar na faixa ou na calçada faz o que com a pena do homicídio culposo?",
+   "verso": "Aumenta de um terço à metade",
+   "extra": "CTB, art. 302, § 1º, II"
+  },
+  {
+   "k": "ctb-302-p3-reclusao-de-5-a-8-anos",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Qual a pena do homicídio culposo com o motorista sob efeito de álcool?",
+   "verso": "Reclusão de 5 a 8 anos",
+   "extra": "CTB, art. 302, § 3º"
+  },
+  {
+   "k": "ctb-303-caput-culposa",
+   "a": "Crimes de trânsito",
+   "tipo": "lacuna",
+   "texto": "Praticar lesão corporal {{c1::culposa}} na direção de veículo automotor.",
+   "extra": "CTB, art. 303"
+  },
+  {
+   "k": "ctb-304-caput-imediato-socorro",
+   "a": "Crimes de trânsito",
+   "tipo": "lacuna",
+   "texto": "Deixar o condutor do veículo, na ocasião do sinistro, de prestar {{c1::imediato socorro}} à vítima.",
+   "extra": "CTB, art. 304"
+  },
+  {
+   "k": "ctb-304-pu-nao-o-condutor-responde-do-me",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "A omissão de socorro some se terceiros prestarem o socorro?",
+   "verso": "Não, o condutor responde do mesmo jeito",
+   "extra": "CTB, art. 304, parágrafo único"
+  },
+  {
+   "k": "ctb-305-caput-fugir-a-responsabilidade",
+   "a": "Crimes de trânsito",
+   "tipo": "lacuna",
+   "texto": "Afastar-se o condutor do veículo do local do sinistro, para {{c1::fugir à responsabilidade}} penal ou civil.",
+   "extra": "CTB, art. 305"
+  },
+  {
+   "k": "ctb-306-caput-psicomotora",
+   "a": "Crimes de trânsito",
+   "tipo": "lacuna",
+   "texto": "Conduzir veículo automotor com capacidade {{c1::psicomotora}} alterada em razão da influência de álcool.",
+   "extra": "CTB, art. 306"
+  },
+  {
+   "k": "ctb-306-p1-i-6-decigramas",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "No crime de dirigir embriagado, qual a concentração mínima de álcool por litro de sangue?",
+   "verso": "6 decigramas",
+   "extra": "CTB, art. 306, § 1º, I"
+  },
+  {
+   "k": "ctb-306-p1-i-0-3-miligrama",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "No crime de dirigir embriagado, qual a concentração mínima de álcool por litro de ar alveolar?",
+   "verso": "0,3 miligrama",
+   "extra": "CTB, art. 306, § 1º, I"
+  },
+  {
+   "k": "ctb-307-caput-crime",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Violar a suspensão do direito de dirigir imposta pelo CTB é o quê?",
+   "verso": "Crime",
+   "extra": "CTB, art. 307"
+  },
+  {
+   "k": "ctb-308-caput-crime",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Participar de corrida não autorizada em via pública, gerando perigo, é o quê?",
+   "verso": "Crime",
+   "extra": "CTB, art. 308"
+  },
+  {
+   "k": "ctb-309-caput-crime",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Dirigir sem habilitação, gerando perigo de dano, é crime ou só infração?",
+   "verso": "Crime",
+   "extra": "CTB, art. 309"
+  },
+  {
+   "k": "ctb-310-caput-sim",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Entregar o carro a quem não é habilitado é crime?",
+   "verso": "Sim",
+   "extra": "CTB, art. 310"
+  },
+  {
+   "k": "ctb-311-caput-trafegar-em-velocidade-incompa",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Que conduta perto de escolas e hospitais é crime, se gerar perigo de dano?",
+   "verso": "Trafegar em velocidade incompatível com a segurança",
+   "extra": "CTB, art. 311"
+  },
+  {
+   "k": "ctb-312-caput-crime",
+   "a": "Crimes de trânsito",
+   "tipo": "basico",
+   "frente": "Alterar o local de um sinistro com vítima para enganar a polícia ou o juiz é o quê?",
+   "verso": "Crime",
+   "extra": "CTB, art. 312"
+  }
+ ]
+}

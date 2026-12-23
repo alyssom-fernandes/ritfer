@@ -1,0 +1,86 @@
+# Organelas
+ribossomo|Que organela produz proteínas?|O ribossomo
+mitocondria|Em que organela acontece a maior parte da respiração celular?|Na mitocôndria
+atp|Que molécula guarda a energia produzida na respiração celular?|ATP
+cloroplasto|Que organela faz a fotossíntese?|O cloroplasto
+clorofila|Que pigmento verde capta a luz na fotossíntese?|A clorofila
+nucleo|Onde fica a maior parte do DNA de uma célula eucariótica?|No núcleo
+nucleolo|Que parte do núcleo produz o RNA dos ribossomos?|O nucléolo
+golgi|Que organela empacota e distribui proteínas e lipídios?|O complexo golgiense
+rer|Que retículo tem ribossomos e produz proteínas para exportação?|O retículo endoplasmático rugoso
+rel|Que retículo produz lipídios e não tem ribossomos?|O retículo endoplasmático liso
+lisossomo|Que organela faz a digestão dentro da célula animal?|O lisossomo
+peroxissomo|Que organela quebra a água oxigenada com a catalase?|O peroxissomo
+vacuolo|Que organela grande da célula vegetal guarda água e sais?|O vacúolo
+centriolo|Que estrutura da célula animal ajuda a formar o fuso na divisão?|O centríolo
+citoesqueleto|Que rede de filamentos dá forma à célula?|O citoesqueleto
+citoplasma|Como se chama o espaço entre a membrana e o núcleo?|Citoplasma
+# Membrana
+membrana-composicao|De que é feita principalmente a membrana plasmática?|De fosfolipídios e proteínas
+modelo-mosaico|Que nome tem o modelo atual da membrana plasmática?|Mosaico fluido
+permeabilidade|Como se chama a propriedade da membrana de escolher o que passa?|Permeabilidade seletiva
+difusao|Como se chama o movimento de soluto do meio mais para o menos concentrado?|Difusão
+osmose|Como se chama a passagem de água através de uma membrana semipermeável?|Osmose
+transporte-ativo|Que transporte pela membrana gasta energia, contra o gradiente?|Transporte ativo
+bomba-sodio|Que bomba tira sódio e põe potássio para dentro da célula?|Bomba de sódio e potássio
+fagocitose|Como se chama a célula englobar partículas sólidas?|Fagocitose
+pinocitose|Como se chama a célula englobar gotículas de líquido?|Pinocitose
+exocitose|Como se chama a eliminação de substâncias por vesículas?|Exocitose
+# Tipos de célula
+procarionte|Que tipo de célula não tem núcleo delimitado por membrana?|Procariótica
+eucarionte|Que tipo de célula tem núcleo organizado?|Eucariótica
+bacteria-procarionte|A que tipo celular pertencem as bactérias?|Procariótico
+nucleoide|Como se chama a região do DNA na bactéria?|Nucleoide
+plasmideo|Que pequeno DNA circular extra a bactéria pode ter?|Plasmídeo
+parede-vegetal|De que é feita principalmente a parede da célula vegetal?|De celulose
+parede-fungo|De que é feita a parede das células dos fungos?|De quitina
+parede-bacteria|De que é feita a parede das bactérias?|De peptidoglicano
+vegetal-animal|Que organela de fotossíntese a célula vegetal tem e a animal não?|O cloroplasto
+virus|Os vírus são formados por células?|Não, são acelulares
+# DNA e RNA
+dna-estrutura|Que forma tem a molécula de DNA?|Dupla-hélice
+dna-acucar|Que açúcar faz parte do DNA?|Desoxirribose
+rna-acucar|Que açúcar faz parte do RNA?|Ribose
+base-rna|Que base o RNA tem no lugar da timina?|Uracila
+base-par-a|No DNA, com que base a adenina se pareia?|Timina
+base-par-c|No DNA, com que base a citosina se pareia?|Guanina
+nucleotideo|Quais são as três partes de um nucleotídeo?|Fosfato, açúcar e base nitrogenada
+dna-fitas|Quantas fitas têm, em geral, o DNA e o RNA?|DNA duas; RNA uma
+replicacao|Como se chama a cópia do DNA?|Replicação
+semiconservativa|Por que a replicação do DNA é chamada semiconservativa?|Cada molécula nova guarda uma fita antiga
+transcricao|Como se chama a produção de RNA a partir do DNA?|Transcrição
+traducao|Como se chama a produção de proteína a partir do RNA mensageiro?|Tradução
+codon|Como se chama cada trinca de bases do RNA mensageiro?|Códon
+trna|Que RNA leva os aminoácidos até o ribossomo?|O RNA transportador
+gene|Como se chama um trecho de DNA com a informação para um produto?|Gene
+# Divisão celular
+mitose-resultado|Quantas células a mitose forma, e como são?|Duas, iguais à célula-mãe
+meiose-resultado|Quantas células a meiose forma, e como são?|Quatro, com metade dos cromossomos
+mitose-funcao|Que divisão serve ao crescimento e à reposição de tecidos?|Mitose
+meiose-funcao|Que divisão forma os gametas em animais?|Meiose
+crossing-over|Em que divisão ocorre o crossing-over?|Na meiose
+prophase-1|Em que fase da meiose ocorre o crossing-over?|Prófase I
+profase|Em que fase da mitose os cromossomos se condensam?|Prófase
+metafase|Em que fase os cromossomos se alinham no equador da célula?|Metáfase
+anafase|Em que fase as cromátides-irmãs se separam?|Anáfase
+telofase|Em que fase se formam os dois novos núcleos?|Telófase
+citocinese|Como se chama a divisão do citoplasma?|Citocinese
+interfase|Em que período a célula duplica o DNA antes de se dividir?|Na interfase (fase S)
+haploide|Como se chama a célula com um só conjunto de cromossomos?|Haploide
+diploide|Como se chama a célula com dois conjuntos de cromossomos?|Diploide
+homologos|Em que divisão da meiose os cromossomos homólogos se separam?|Na meiose I
+irmas|Em que divisão da meiose as cromátides-irmãs se separam?|Na meiose II
+humano-cromossomos|Quantos cromossomos tem uma célula somática humana?|46
+gameta-cromossomos|Quantos cromossomos tem um gameta humano?|23
+# Genética
+genotipo|Como se chama o conjunto de genes de um indivíduo?|Genótipo
+fenotipo|Como se chama o conjunto de características observáveis?|Fenótipo
+alelo|Como se chamam as formas diferentes de um mesmo gene?|Alelos
+homozigoto|Como se chama quem tem os dois alelos iguais?|Homozigoto
+heterozigoto|Como se chama quem tem dois alelos diferentes?|Heterozigoto
+dominante|Como se chama o alelo que se manifesta mesmo em dose única?|Dominante
+recessivo|Como se chama o alelo que só se manifesta em dose dupla?|Recessivo
+mendel|Quem formulou as primeiras leis da hereditariedade, com ervilhas?|Gregor Mendel
+mutacao|Como se chama uma mudança na sequência do DNA?|Mutação
+cariotipo|Como se chama o conjunto de cromossomos de uma célula, organizado?|Cariótipo
+sexo|Que par de cromossomos sexuais tem, em geral, o homem?|XY

@@ -1,0 +1,205 @@
+# Conceitos do Anexo I
+D|ACOSTAMENTO|parte da via diferenciada da pista de rolamento destinada à parada ou estacionamento de veículos, em caso de emergência|Acostamento
+D|CALÇADA|parte da via, normalmente segregada e em nível diferente, não destinada à circulação de veículos, reservada ao trânsito de pedestres|Calçada
+D|CANTEIRO CENTRAL|obstáculo físico construído como separador de duas pistas de rolamento|Canteiro central
+D|CICLOFAIXA|parte da pista de rolamento destinada à circulação exclusiva de ciclos, delimitada por sinalização específica|Ciclofaixa
+D|CICLOVIA|pista própria destinada à circulação de ciclos, separada fisicamente do tráfego comum|Ciclovia
+D|CRUZAMENTO|interseção de duas vias em nível|Cruzamento
+D|ESTACIONAMENTO|imobilização de veículos por tempo superior ao necessário para embarque ou desembarque de passageiros|Estacionamento
+D|PARADA|imobilização do veículo com a finalidade e pelo tempo estritamente necessário para efetuar embarque ou desembarque de passageiros|Parada
+D|INTERRUPÇÃO DE MARCHA|imobilização do veículo para atender circunstância momentânea do trânsito|Interrupção de marcha
+D|ESTRADA|via rural não pavimentada|Estrada
+D|RODOVIA|via rural pavimentada|Rodovia
+D|LOTE LINDEIRO|aquele situado ao longo das vias urbanas ou rurais e que com elas se limita|Lote lindeiro
+D|ULTRAPASSAGEM|movimento de passar à frente de outro veículo que se desloca no mesmo sentido, em menor velocidade e na mesma faixa de tráfego, necessitando sair e retornar à faixa de origem|Ultrapassagem
+D|PASSAGEM POR OUTRO VEÍCULO|movimento de passagem à frente de outro veículo que se desloca no mesmo sentido, em menor velocidade, mas em faixas distintas da via|Passagem por outro veículo
+D|NOITE|período do dia compreendido entre o pôr-do-sol e o nascer do sol|Noite
+D|LUZ BAIXA|facho de luz do veículo destinada a iluminar a via diante do veículo, sem ocasionar ofuscamento|Luz baixa
+D|LUZ DE POSIÇÃO|luz do veículo destinada a indicar a presença e a largura do veículo|Luz de posição (lanterna)
+D|PISCA-ALERTA|luz intermitente do veículo, utilizada em caráter de advertência|Pisca-alerta
+D|REFÚGIO|parte da via, devidamente sinalizada e protegida, destinada ao uso de pedestres durante a travessia da mesma|Refúgio
+D|ILHA|obstáculo físico, colocado na pista de rolamento, destinado à ordenação dos fluxos de trânsito em uma interseção|Ilha
+D|PASSARELA|obra de arte destinada à transposição de vias, em desnível aéreo, e ao uso de pedestres|Passarela
+D|LOTAÇÃO|carga útil máxima, incluindo condutor e passageiros, que o veículo transporta|Lotação
+D|TARA|peso próprio do veículo, acrescido dos pesos de carroçaria e equipamento, do combustível|Tara
+D|PESO BRUTO TOTAL|peso máximo que o veículo transmite ao pavimento, constituído da soma da tara mais a lotação|Peso bruto total
+D|CAMINHONETE|veículo destinado ao transporte de carga com peso bruto total de até três mil e quinhentos quilogramas|Caminhonete
+D|CAMIONETA|veículo misto destinado ao transporte de passageiros e carga no mesmo compartimento|Camioneta
+D|MOTONETA|veículo automotor de duas rodas, dirigido por condutor em posição sentada|Motoneta
+D|MOTOCICLETA|dirigido por condutor em posição montada|Motocicleta
+D|AUTOMÓVEL|veículo automotor destinado ao transporte de passageiros, com capacidade para até oito pessoas, exclusive o condutor|Automóvel
+D|MICROÔNIBUS|veículo automotor de transporte coletivo com capacidade para até vinte passageiros|Micro-ônibus
+D|ÔNIBUS|veículo automotor de transporte coletivo com capacidade para mais de vinte passageiros|Ônibus
+D|ETILÔMETRO|aparelho destinado à medição do teor alcoólico no ar alveolar|Etilômetro (bafômetro)
+D|VIA LOCAL|aquela caracterizada por interseções em nível não semaforizadas, destinada apenas ao acesso local ou a áreas restritas|Via local
+D|VIA ARTERIAL|aquela caracterizada por interseções em nível, geralmente controlada por semáforo, com acessibilidade aos lotes lindeiros|Via arterial
+D|VIA COLETORA|aquela destinada a coletar e distribuir o trânsito que tenha necessidade de entrar ou sair das vias de trânsito rápido ou arteriais|Via coletora
+D|VIA DE TRÂNSITO RÁPIDO|aquela caracterizada por acessos especiais com trânsito livre, sem interseções em nível|Via de trânsito rápido
+D|RETORNO|movimento de inversão total de sentido da direção original de veículos|Retorno
+D|PASSAGEM DE NÍVEL|todo cruzamento de nível entre uma via e uma linha férrea ou trilho de bonde com pista própria|Passagem de nível
+D|MANOBRA|movimento executado pelo condutor para alterar a posição em que o veículo está no momento em relação à via|Manobra
+# Normas de circulação
+29|I|a circulação far-se-á pelo lado [[direito]] da via, admitindo-se as exceções devidamente sinalizadas
+29|III.a|quando veículos, transitando por fluxos que se cruzem, se aproximarem de local não sinalizado»terá preferência de passagem:»no caso de apenas um fluxo ser proveniente de rodovia, [[aquele que estiver circulando por ela]]
+29|III.b|quando veículos, transitando por fluxos que se cruzem, se aproximarem de local não sinalizado»terá preferência de passagem:»no caso de rotatória, [[aquele que estiver circulando por ela]]
+29|III.c|quando veículos, transitando por fluxos que se cruzem, se aproximarem de local não sinalizado»terá preferência de passagem:»nos demais casos, o que vier pela [[direita]] do condutor
+29|IX|a ultrapassagem de outro veículo em movimento deverá ser feita pela [[esquerda]]
+29|VI|os veículos precedidos de [[batedores]] terão prioridade de passagem
+29|XII|os veículos que se deslocam sobre [[trilhos]] terão preferência de passagem sobre os demais
+29|V|o trânsito de veículos sobre passeios, calçadas e nos acostamentos, só poderá ocorrer para que se [[adentre ou se saia dos imóveis]] ou áreas especiais de estacionamento
+29|VII.c|o uso de dispositivos de alarme sonoro e de iluminação intermitente somente poderá ocorrer por ocasião da [[efetiva prestação de serviço de urgência]]
+29|§2|os veículos de maior porte serão sempre responsáveis pela segurança dos [[menores]]
+30|I|Todo condutor, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá:»se estiver circulando pela faixa da esquerda, deslocar-se para a faixa da direita, sem [[acelerar]] a marcha
+30|II|Todo condutor, ao perceber que outro que o segue tem o propósito de ultrapassá-lo, deverá:»se estiver circulando pelas demais faixas, [[manter-se naquela na qual está circulando]]
+32|caput|O condutor não poderá ultrapassar veículos em vias com duplo sentido de direção e pista única, nos trechos em [[curvas e em aclives sem visibilidade suficiente]]
+32|caput|O condutor não poderá ultrapassar veículos»nas [[passagens de nível]], nas pontes e viadutos
+33|caput|Nas interseções e suas proximidades, o condutor não poderá efetuar [[ultrapassagem]]
+35|caput|Antes de iniciar qualquer manobra que implique um deslocamento lateral, o condutor deverá indicar seu propósito de forma clara e com a devida antecedência, por meio da [[luz indicadora de direção]]
+36|caput|O condutor que for ingressar numa via, procedente de um lote lindeiro a essa via, deverá dar preferência aos [[veículos e pedestres]] que por ela estejam transitando
+40|I.b|o condutor manterá acesos os faróis do veículo, por meio da utilização da luz baixa:»mesmo durante o dia, em [[túneis]] e sob chuva, neblina ou cerração
+40|II|nas vias não iluminadas o condutor deve usar luz [[alta]], exceto ao cruzar com outro veículo ou ao segui-lo
+40|III|a troca de luz baixa e alta, de forma intermitente e por curto período de tempo»só poderá ser utilizada para indicar a intenção de [[ultrapassar]] o veículo
+40|V.a|O condutor utilizará o pisca-alerta nas seguintes situações:»em imobilizações ou situações de [[emergência]]
+40|§2|Os veículos que não dispuserem de luzes de rodagem diurna deverão manter acesos os faróis nas rodovias de [[pista simples]] situadas fora dos perímetros urbanos
+41|I|O condutor de veículo só poderá fazer uso de buzina, desde que em toque breve»para fazer as advertências necessárias a fim de evitar [[sinistros]]
+41|II|O condutor de veículo só poderá fazer uso de buzina»[[fora das áreas urbanas]], quando for conveniente advertir a um condutor que se tem o propósito de ultrapassá-lo
+42|caput|Nenhum condutor deverá frear bruscamente seu veículo, salvo por razões de [[segurança]]
+44|caput|Ao aproximar-se de qualquer tipo de cruzamento, o condutor do veículo deve demonstrar prudência especial, transitando em velocidade [[moderada]]
+47|caput|Quando proibido o estacionamento na via, a parada deverá restringir-se ao tempo indispensável para [[embarque ou desembarque de passageiros]]
+47|pu|A operação de carga ou descarga»é considerada [[estacionamento]]
+48|§2|O estacionamento dos veículos motorizados de duas rodas será feito em posição [[perpendicular]] à guia da calçada (meio-fio) e junto a ela
+49|pu|O embarque e o desembarque devem ocorrer sempre do lado da [[calçada]], exceto para o condutor
+64|caput|As crianças com idade inferior a [[10 (dez) anos]] que não tenham atingido 1,45 m (um metro e quarenta e cinco centímetros) de altura devem ser transportadas nos bancos traseiros
+64|caput|As crianças com idade inferior a 10 (dez) anos que não tenham atingido [[1,45 m (um metro e quarenta e cinco centímetros)]] de altura devem ser transportadas nos bancos traseiros
+65|caput|É obrigatório o uso do cinto de segurança para condutor e passageiros em [[todas as vias]] do território nacional
+46|caput|Sempre que for necessária a imobilização temporária de um veículo no leito viário, em situação de emergência, deverá ser providenciada a imediata [[sinalização de advertência]]
+# Velocidade e vias
+?61|§1.I.a|Sem sinalização, qual é a velocidade máxima nas vias de trânsito rápido?|80 km/h
+?61|§1.I.b|Sem sinalização, qual é a velocidade máxima nas vias arteriais?|60 km/h
+?61|§1.I.c|Sem sinalização, qual é a velocidade máxima nas vias coletoras?|40 km/h
+?61|§1.I.d|Qual é a velocidade máxima nas vias locais urbanas sem sinalização?|30 km/h
+?61|§1.II.c|Sem sinalização, qual é a velocidade máxima nas estradas?|60 km/h
+?61|§1.II.a|Sem sinalização, qual é o máximo para automóveis em rodovia de pista dupla?|110 km/h
+?61|§1.II.b|Sem sinalização, qual é o máximo para automóveis em rodovia de pista simples?|100 km/h
+?61|§1.II.a|Sem sinalização, qual é o máximo para caminhões em rodovia de pista dupla?|90 km/h
+62|caput|A velocidade mínima não poderá ser inferior à [[metade]] da velocidade máxima estabelecida
+?60|I.a|Quais são as quatro classes de vias urbanas?|Trânsito rápido, arterial, coletora e local
+?60|II.a|Quais são os dois tipos de via rural?|Rodovias e estradas
+?58|caput|Sem ciclovia, ciclofaixa nem acostamento, por onde circula a bicicleta?|Pelos bordos da pista, no mesmo sentido do fluxo
+57|caput|Os ciclomotores devem ser conduzidos pela [[direita]] da pista de rolamento
+54|I|Os condutores de motocicletas, motonetas e ciclomotores só poderão circular nas vias:»utilizando capacete de segurança, com [[viseira ou óculos protetores]]
+54|II|Os condutores de motocicletas, motonetas e ciclomotores só poderão circular nas vias:»segurando o guidom com [[as duas mãos]]
+68|§1|O ciclista desmontado empurrando a bicicleta equipara-se ao [[pedestre]] em direitos e deveres
+# Habilitação
+?143|I|Que categoria de habilitação conduz motocicleta (duas ou três rodas)?|Categoria A
+?143|II|Qual o limite de peso bruto total da categoria B?|3.500 kg
+143|II|Categoria B - condutor de veículo motorizado»cuja lotação não exceda a [[oito lugares]], excluído o do motorista
+?143|III|Que categoria conduz caminhão com peso bruto total acima de 3.500 kg?|Categoria C
+?143|IV|Que categoria é exigida para transportar mais de 8 passageiros?|Categoria D
+143|V|Categoria E»cuja unidade acoplada, reboque, semirreboque, trailer ou articulada tenha [[6.000 kg (seis mil quilogramas)]] ou mais de peso bruto total
+143|§1|Para habilitar-se na categoria C, o condutor deverá estar habilitado no mínimo há [[1 (um) ano]] na categoria B
+144|pu|O trator de roda e os equipamentos automotores destinados a executar trabalhos agrícolas poderão ser conduzidos em via pública também por condutor habilitado na categoria [[B]]
+145|I|Para habilitar-se nas categorias D e E»o candidato deverá preencher os seguintes requisitos:»ser maior de [[vinte e um anos]]
+145|II.a|Para habilitar-se nas categorias D e E»estar habilitado:»no mínimo há [[dois anos na categoria B]], ou no mínimo há um ano na categoria C, quando pretender habilitar-se na categoria D
+145|III|Para habilitar-se nas categorias D e E»não ter cometido mais de uma infração gravíssima nos últimos [[12 (doze) meses]]
+?140|I|Para se habilitar, o candidato precisa ser penalmente imputável, ter identidade e…|Saber ler e escrever
+147|§2.I|O exame de aptidão física e mental»será preliminar e renovável com a seguinte periodicidade:»a cada [[10 (dez) anos]], para condutores com idade inferior a 50 (cinquenta) anos
+147|§2.II|O exame de aptidão física e mental»será preliminar e renovável com a seguinte periodicidade:»a cada [[5 (cinco) anos]], para condutores com idade igual ou superior a 50 (cinquenta) anos e inferior a 70 (setenta) anos
+147|§2.III|O exame de aptidão física e mental»será preliminar e renovável com a seguinte periodicidade:»a cada [[3 (três) anos]], para condutores com idade igual ou superior a 70 (setenta) anos
+?147|§3|Quem exerce atividade remunerada ao volante faz, além do exame de aptidão, que avaliação?|Avaliação psicológica
+148|§1|A formação de condutores deverá incluir, obrigatoriamente, curso de [[direção defensiva]]
+148|§2|Ao candidato aprovado será conferida Permissão para Dirigir, com validade de [[um ano]]
+148|§3|A Carteira Nacional de Habilitação será conferida ao condutor no término de um ano»desde que o mesmo não tenha cometido nenhuma infração de natureza [[grave ou gravíssima]] ou seja reincidente em infração média
+?148|§4|O que acontece com quem não obtém a CNH definitiva ao fim da Permissão?|Reinicia todo o processo de habilitação
+148-A|caput|Os condutores das categorias [[C, D e E]] deverão comprovar resultado negativo em exame toxicológico
+159|III|A Carteira Nacional de Habilitação»terá fé pública e equivalerá a [[documento de identidade]] no território nacional
+159|§1|É obrigatório o [[porte]] da Permissão para Dirigir ou da Carteira Nacional de Habilitação quando o condutor estiver à direção do veículo
+159|§1-A|O porte do documento de habilitação será dispensado quando, no momento da fiscalização, for possível ter acesso ao [[sistema informatizado]]
+# Pontos e penalidades
+?259|I|Quantos pontos vale uma infração gravíssima?|7 pontos
+?259|II|Quantos pontos vale uma infração grave?|5 pontos
+?259|III|Quantos pontos vale uma infração média?|4 pontos
+?259|IV|Quantos pontos vale uma infração leve?|3 pontos
+261|I.a|A penalidade de suspensão do direito de dirigir será imposta»no período de 12 (doze) meses»[[20 (vinte) pontos]], caso constem 2 (duas) ou mais infrações gravíssimas na pontuação
+261|I.b|A penalidade de suspensão do direito de dirigir será imposta»no período de 12 (doze) meses»[[30 (trinta) pontos]], caso conste 1 (uma) infração gravíssima na pontuação
+261|I.c|A penalidade de suspensão do direito de dirigir será imposta»no período de 12 (doze) meses»[[40 (quarenta) pontos]], caso não conste nenhuma infração gravíssima na pontuação
+261|I|A penalidade de suspensão do direito de dirigir será imposta»o infrator atingir, no período de [[12 (doze) meses]], a seguinte contagem de pontos
+?261|§5|Para quem exerce atividade remunerada ao volante, a suspensão vem com quantos pontos?|40 pontos
+?261|§1.I|Qual o prazo da suspensão por pontos, sem reincidência?|De 6 meses a 1 ano
+?261|§2|Cumprida a suspensão, além de cumprir a penalidade, o que o condutor precisa fazer para reaver a CNH?|O curso de reciclagem
+?263|I|Que penalidade recebe quem dirige com o direito de dirigir suspenso?|Cassação da habilitação
+263|§2|Decorridos [[dois anos]] da cassação da Carteira Nacional de Habilitação, o infrator poderá requerer sua reabilitação
+267|caput|Deverá ser imposta a penalidade de advertência por escrito à infração de natureza [[leve ou média]]
+267|caput|Deverá ser imposta a penalidade de advertência por escrito à infração de natureza leve ou média»caso o infrator não tenha cometido nenhuma outra infração nos últimos [[12 (doze) meses]]
+?256|VII|Além de multa, suspensão e cassação, que curso o CTB inclui entre as penalidades?|Frequência obrigatória em curso de reciclagem
+?256|I|Qual é a penalidade mais branda prevista no CTB?|Advertência por escrito
+265|caput|As penalidades de suspensão do direito de dirigir e de cassação»serão aplicadas por decisão fundamentada»assegurado ao infrator [[amplo direito de defesa]]
+257|§3|Ao [[condutor]] caberá a responsabilidade pelas infrações decorrentes de atos praticados na direção do veículo
+257|§7|Quando não for imediata a identificação do infrator, o principal condutor ou o proprietário do veículo terá o prazo de [[30 (trinta) dias]], contado da notificação da autuação, para apresentá-lo
+270|§1|Quando a irregularidade puder ser sanada no local da infração, o veículo será liberado tão logo seja [[regularizada a situação]]
+# Infrações e gravidade
+G|162|I|Dirigir sem possuir CNH, Permissão ou Autorização para Ciclomotor é infração…
+G|162|III|Dirigir veículo de categoria diferente da sua habilitação é infração…
+G|162|V|Dirigir com a CNH vencida há mais de 30 dias é infração…
+G|162|VI|Dirigir sem as lentes corretoras exigidas na habilitação é infração…
+G|165|caput|Dirigir sob influência de álcool é infração…
+G|165-A|caput|Recusar o teste do bafômetro é infração…
+G|167|caput|Não usar o cinto de segurança é infração…
+G|168|caput|Transportar criança sem as normas de segurança é infração…
+G|169|caput|Dirigir sem atenção ou sem os cuidados indispensáveis à segurança é infração…
+G|170|caput|Dirigir ameaçando pedestres que atravessam a via é infração…
+G|173|caput|Disputar corrida (racha) é infração…
+G|175|caput|Fazer manobra perigosa, com arrancada brusca ou derrapagem, é infração…
+G|176|I|Envolvido em sinistro com vítima que não presta socorro, podendo, comete infração…
+G|181|I|Estacionar na esquina, a menos de cinco metros da transversal, é infração…
+G|181|II|Estacionar a mais de 50 cm e até 1 m da calçada é infração…
+G|181|III|Estacionar a mais de um metro da calçada é infração…
+G|181|V|Estacionar na pista de rolamento de rodovia é infração…
+G|181|VII|Estacionar no acostamento, sem força maior, é infração…
+G|181|VIII|Estacionar no passeio ou sobre faixa de pedestre é infração…
+G|181|IX|Estacionar em frente a guia rebaixada de entrada de veículos é infração…
+G|181|XI|Estacionar em fila dupla é infração…
+G|181|XIV|Estacionar em viaduto, ponte ou túnel é infração…
+G|186|I|Transitar na contramão em via de duplo sentido, fora de ultrapassagem, é infração…
+G|186|II|Transitar na contramão em via de sentido único é infração…
+G|208|caput|Avançar o sinal vermelho do semáforo é infração…
+G|214|I|Não dar preferência ao pedestre que está na faixa é infração…
+G|214|IV|Não dar preferência ao pedestre que já iniciou a travessia, sem sinalização, é infração…
+G|218|I|Exceder a velocidade máxima em até 20% é infração…
+G|218|II|Exceder a máxima em mais de 20% e até 50% é infração…
+G|218|III|Exceder a velocidade máxima em mais de 50% é infração…
+G|230|V|Conduzir veículo que não esteja registrado e licenciado é infração…
+G|230|XVIII|Conduzir veículo em mau estado de conservação, comprometendo a segurança, é infração…
+G|230|XIX|Não acionar o limpador de para-brisa sob chuva é infração…
+G|230|XXII|Conduzir veículo com lâmpadas queimadas é infração…
+G|244|I|Conduzir motocicleta sem capacete é infração…
+G|244|III|Fazer malabarismo ou empinar motocicleta é infração…
+G|244|V|Levar na moto criança menor de 10 anos é infração…
+G|252|VI|Dirigir usando fones de ouvido é infração…
+G|252|IV|Dirigir com calçado que não se firme nos pés é infração…
+G|252|I|Dirigir com o braço do lado de fora é infração…
+?252|pu|Dirigir segurando ou manuseando o celular é infração de que natureza?|Gravíssima
+?165|caput|Qual é o prazo de suspensão para quem dirige sob influência de álcool?|12 meses
+?165|caput|Dirigir alcoolizado leva multa multiplicada quantas vezes?|10 vezes
+?165|pu|Em quanto tempo a reincidência no álcool ao volante dobra a multa?|12 meses
+?218|III|Que penalidade, além da multa, tem quem excede a máxima em mais de 50%?|Suspensão do direito de dirigir
+?244|I|Que penalidade, além da multa, tem quem pilota sem capacete?|Suspensão do direito de dirigir
+?254|I|O pedestre pode andar na pista de rolamento?|Só para cruzá-la onde for permitido
+# Crimes de trânsito
+302|caput|Praticar homicídio [[culposo]] na direção de veiculo automotor
+?302|caput|Qual é a pena-base do homicídio culposo na direção?|Detenção de 2 a 4 anos, mais suspensão ou proibição de dirigir
+?302|§1.II|Atropelar na faixa ou na calçada faz o que com a pena do homicídio culposo?|Aumenta de um terço à metade
+?302|§3|Qual a pena do homicídio culposo com o motorista sob efeito de álcool?|Reclusão de 5 a 8 anos
+303|caput|Praticar lesão corporal [[culposa]] na direção de veículo automotor
+304|caput|Deixar o condutor do veículo, na ocasião do sinistro, de prestar [[imediato socorro]] à vítima
+?304|pu|A omissão de socorro some se terceiros prestarem o socorro?|Não, o condutor responde do mesmo jeito
+305|caput|Afastar-se o condutor do veículo do local do sinistro, para [[fugir à responsabilidade]] penal ou civil
+306|caput|Conduzir veículo automotor com capacidade [[psicomotora]] alterada em razão da influência de álcool
+?306|§1.I|No crime de dirigir embriagado, qual a concentração mínima de álcool por litro de sangue?|6 decigramas
+?306|§1.I|No crime de dirigir embriagado, qual a concentração mínima de álcool por litro de ar alveolar?|0,3 miligrama
+?307|caput|Violar a suspensão do direito de dirigir imposta pelo CTB é o quê?|Crime
+?308|caput|Participar de corrida não autorizada em via pública, gerando perigo, é o quê?|Crime
+?309|caput|Dirigir sem habilitação, gerando perigo de dano, é crime ou só infração?|Crime
+?310|caput|Entregar o carro a quem não é habilitado é crime?|Sim
+?311|caput|Que conduta perto de escolas e hospitais é crime, se gerar perigo de dano?|Trafegar em velocidade incompatível com a segurança
+?312|caput|Alterar o local de um sinistro com vítima para enganar a polícia ou o juiz é o quê?|Crime

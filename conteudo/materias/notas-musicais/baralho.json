@@ -1,0 +1,703 @@
+{
+ "id": "notas-musicais",
+ "nome": "Notas na pauta",
+ "resumo": "Ler notas, figuras, armaduras e compassos na pauta.",
+ "area": "Música",
+ "amostra": "sol-sol4",
+ "capa": "capa.png",
+ "fontes": [
+  {
+   "nome": "Desenhos do Ritfer, com os sinais da fonte Bravura (SIL OFL 1.1)",
+   "licenca": "feito para o Ritfer",
+   "em": "2026-12-23"
+  }
+ ],
+ "cartoes": [
+  {
+   "k": "sol-la4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Lá",
+   "extra": "No 2º espaço",
+   "imagem": "nota-sol-la4.png"
+  },
+  {
+   "k": "sol-sol4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Sol",
+   "extra": "Na 2ª linha",
+   "imagem": "nota-sol-sol4.png"
+  },
+  {
+   "k": "sol-si4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Si",
+   "extra": "Na 3ª linha",
+   "imagem": "nota-sol-si4.png"
+  },
+  {
+   "k": "sol-fa4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Fá",
+   "extra": "No 1º espaço",
+   "imagem": "nota-sol-fa4.png"
+  },
+  {
+   "k": "sol-do5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Dó",
+   "extra": "No 3º espaço",
+   "imagem": "nota-sol-do5.png"
+  },
+  {
+   "k": "sol-mi4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Mi",
+   "extra": "Na 1ª linha",
+   "imagem": "nota-sol-mi4.png"
+  },
+  {
+   "k": "sol-re5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Ré",
+   "extra": "Na 4ª linha",
+   "imagem": "nota-sol-re5.png"
+  },
+  {
+   "k": "sol-re4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Ré",
+   "extra": "No espaço logo abaixo da pauta",
+   "imagem": "nota-sol-re4.png"
+  },
+  {
+   "k": "sol-mi5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Mi",
+   "extra": "No 4º espaço",
+   "imagem": "nota-sol-mi5.png"
+  },
+  {
+   "k": "sol-do4",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Dó",
+   "extra": "Na 1ª linha suplementar inferior; é o dó central",
+   "imagem": "nota-sol-do4.png"
+  },
+  {
+   "k": "sol-fa5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Fá",
+   "extra": "Na 5ª linha",
+   "imagem": "nota-sol-fa5.png"
+  },
+  {
+   "k": "sol-sol5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Sol",
+   "extra": "No espaço logo acima da pauta",
+   "imagem": "nota-sol-sol5.png"
+  },
+  {
+   "k": "sol-la5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Lá",
+   "extra": "Na 1ª linha suplementar superior",
+   "imagem": "nota-sol-la5.png"
+  },
+  {
+   "k": "sol-si5",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Si",
+   "extra": "No espaço acima da 1ª linha suplementar superior",
+   "imagem": "nota-sol-si5.png"
+  },
+  {
+   "k": "sol-do6",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Dó",
+   "extra": "Na 2ª linha suplementar superior",
+   "imagem": "nota-sol-do6.png"
+  },
+  {
+   "k": "fa-mi3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Mi",
+   "extra": "No 3º espaço",
+   "imagem": "nota-fa-mi3.png"
+  },
+  {
+   "k": "fa-re3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Ré",
+   "extra": "Na 3ª linha",
+   "imagem": "nota-fa-re3.png"
+  },
+  {
+   "k": "fa-fa3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Fá",
+   "extra": "Na 4ª linha",
+   "imagem": "nota-fa-fa3.png"
+  },
+  {
+   "k": "fa-do3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Dó",
+   "extra": "No 2º espaço",
+   "imagem": "nota-fa-do3.png"
+  },
+  {
+   "k": "fa-sol3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Sol",
+   "extra": "No 4º espaço",
+   "imagem": "nota-fa-sol3.png"
+  },
+  {
+   "k": "fa-si2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Si",
+   "extra": "Na 2ª linha",
+   "imagem": "nota-fa-si2.png"
+  },
+  {
+   "k": "fa-la3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Lá",
+   "extra": "Na 5ª linha",
+   "imagem": "nota-fa-la3.png"
+  },
+  {
+   "k": "fa-la2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Lá",
+   "extra": "No 1º espaço",
+   "imagem": "nota-fa-la2.png"
+  },
+  {
+   "k": "fa-si3",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Si",
+   "extra": "No espaço logo acima da pauta",
+   "imagem": "nota-fa-si3.png"
+  },
+  {
+   "k": "fa-sol2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Sol",
+   "extra": "Na 1ª linha",
+   "imagem": "nota-fa-sol2.png"
+  },
+  {
+   "k": "fa-do4",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Dó",
+   "extra": "Na 1ª linha suplementar superior; é o dó central",
+   "imagem": "nota-fa-do4.png"
+  },
+  {
+   "k": "fa-fa2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Fá",
+   "extra": "No espaço logo abaixo da pauta",
+   "imagem": "nota-fa-fa2.png"
+  },
+  {
+   "k": "fa-mi2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Mi",
+   "extra": "Na 1ª linha suplementar inferior",
+   "imagem": "nota-fa-mi2.png"
+  },
+  {
+   "k": "fa-re2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Ré",
+   "extra": "No espaço abaixo da 1ª linha suplementar inferior",
+   "imagem": "nota-fa-re2.png"
+  },
+  {
+   "k": "fa-do2",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que nota é esta?",
+   "verso": "Dó",
+   "extra": "Na 2ª linha suplementar inferior",
+   "imagem": "nota-fa-do2.png"
+  },
+  {
+   "k": "clave-sol",
+   "a": "Clave de sol",
+   "tipo": "basico",
+   "frente": "Que clave é esta?",
+   "verso": "Clave de sol",
+   "extra": "Marca o sol na 2ª linha",
+   "imagem": "clave-sol.png"
+  },
+  {
+   "k": "clave-fa",
+   "a": "Clave de fá",
+   "tipo": "basico",
+   "frente": "Que clave é esta?",
+   "verso": "Clave de fá",
+   "extra": "Marca o fá na 4ª linha",
+   "imagem": "clave-fa.png"
+  },
+  {
+   "k": "figura-semibreve",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que figura é esta?",
+   "verso": "Semibreve",
+   "extra": "Vale 4 tempos quando a semínima vale 1",
+   "imagem": "figura-semibreve.png"
+  },
+  {
+   "k": "figura-minima",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que figura é esta?",
+   "verso": "Mínima",
+   "extra": "Vale 2 tempos quando a semínima vale 1",
+   "imagem": "figura-minima.png"
+  },
+  {
+   "k": "figura-seminima",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que figura é esta?",
+   "verso": "Semínima",
+   "extra": "Vale 1 tempo quando a semínima vale 1",
+   "imagem": "figura-seminima.png"
+  },
+  {
+   "k": "figura-colcheia",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que figura é esta?",
+   "verso": "Colcheia",
+   "extra": "Vale meio tempo quando a semínima vale 1",
+   "imagem": "figura-colcheia.png"
+  },
+  {
+   "k": "figura-semicolcheia",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que figura é esta?",
+   "verso": "Semicolcheia",
+   "extra": "Vale um quarto de tempo quando a semínima vale 1",
+   "imagem": "figura-semicolcheia.png"
+  },
+  {
+   "k": "pausa-semibreve",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que pausa é esta?",
+   "verso": "Pausa de semibreve",
+   "extra": "Silêncio de 4 tempos quando a semínima vale 1",
+   "imagem": "pausa-semibreve.png"
+  },
+  {
+   "k": "pausa-minima",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que pausa é esta?",
+   "verso": "Pausa de mínima",
+   "extra": "Silêncio de 2 tempos quando a semínima vale 1",
+   "imagem": "pausa-minima.png"
+  },
+  {
+   "k": "pausa-seminima",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que pausa é esta?",
+   "verso": "Pausa de semínima",
+   "extra": "Silêncio de 1 tempo quando a semínima vale 1",
+   "imagem": "pausa-seminima.png"
+  },
+  {
+   "k": "pausa-colcheia",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que pausa é esta?",
+   "verso": "Pausa de colcheia",
+   "extra": "Silêncio de meio tempo quando a semínima vale 1",
+   "imagem": "pausa-colcheia.png"
+  },
+  {
+   "k": "pausa-semicolcheia",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Que pausa é esta?",
+   "verso": "Pausa de semicolcheia",
+   "extra": "Silêncio de um quarto de tempo quando a semínima vale 1",
+   "imagem": "pausa-semicolcheia.png"
+  },
+  {
+   "k": "semibreve-minimas",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Quantas mínimas cabem numa semibreve?",
+   "verso": "Duas"
+  },
+  {
+   "k": "minima-seminimas",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Quantas semínimas cabem numa mínima?",
+   "verso": "Duas"
+  },
+  {
+   "k": "seminima-colcheias",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Quantas colcheias cabem numa semínima?",
+   "verso": "Duas"
+  },
+  {
+   "k": "colcheia-semicolcheias",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Quantas semicolcheias cabem numa colcheia?",
+   "verso": "Duas"
+  },
+  {
+   "k": "semibreve-seminimas",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Quantas semínimas cabem numa semibreve?",
+   "verso": "Quatro"
+  },
+  {
+   "k": "ponto-aumento",
+   "a": "Figuras e pausas",
+   "tipo": "basico",
+   "frente": "Quanto o ponto de aumento acrescenta à duração da figura?",
+   "verso": "A metade do valor dela"
+  },
+  {
+   "k": "armadura-do-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Dó maior",
+   "extra": "Sem sustenidos nem bemóis; a relativa é Lá menor",
+   "imagem": "armadura-do.png"
+  },
+  {
+   "k": "armadura-do-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Lá menor",
+   "extra": "Sem sustenidos nem bemóis; a relativa é Dó maior",
+   "imagem": "armadura-do.png"
+  },
+  {
+   "k": "armadura-sol-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Sol maior",
+   "extra": "1 sustenido; a relativa é Mi menor",
+   "imagem": "armadura-sol.png"
+  },
+  {
+   "k": "armadura-sol-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Mi menor",
+   "extra": "1 sustenido; a relativa é Sol maior",
+   "imagem": "armadura-sol.png"
+  },
+  {
+   "k": "armadura-fa-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Fá maior",
+   "extra": "1 bemol; a relativa é Ré menor",
+   "imagem": "armadura-fa.png"
+  },
+  {
+   "k": "armadura-fa-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Ré menor",
+   "extra": "1 bemol; a relativa é Fá maior",
+   "imagem": "armadura-fa.png"
+  },
+  {
+   "k": "armadura-re-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Ré maior",
+   "extra": "2 sustenidos; a relativa é Si menor",
+   "imagem": "armadura-re.png"
+  },
+  {
+   "k": "armadura-re-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Si menor",
+   "extra": "2 sustenidos; a relativa é Ré maior",
+   "imagem": "armadura-re.png"
+  },
+  {
+   "k": "armadura-sib-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Si bemol maior",
+   "extra": "2 bemóis; a relativa é Sol menor",
+   "imagem": "armadura-sib.png"
+  },
+  {
+   "k": "armadura-sib-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Sol menor",
+   "extra": "2 bemóis; a relativa é Si bemol maior",
+   "imagem": "armadura-sib.png"
+  },
+  {
+   "k": "armadura-la-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Lá maior",
+   "extra": "3 sustenidos; a relativa é Fá sustenido menor",
+   "imagem": "armadura-la.png"
+  },
+  {
+   "k": "armadura-la-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Fá sustenido menor",
+   "extra": "3 sustenidos; a relativa é Lá maior",
+   "imagem": "armadura-la.png"
+  },
+  {
+   "k": "armadura-mib-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Mi bemol maior",
+   "extra": "3 bemóis; a relativa é Dó menor",
+   "imagem": "armadura-mib.png"
+  },
+  {
+   "k": "armadura-mib-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Dó menor",
+   "extra": "3 bemóis; a relativa é Mi bemol maior",
+   "imagem": "armadura-mib.png"
+  },
+  {
+   "k": "armadura-mi-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Mi maior",
+   "extra": "4 sustenidos; a relativa é Dó sustenido menor",
+   "imagem": "armadura-mi.png"
+  },
+  {
+   "k": "armadura-mi-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Dó sustenido menor",
+   "extra": "4 sustenidos; a relativa é Mi maior",
+   "imagem": "armadura-mi.png"
+  },
+  {
+   "k": "armadura-lab-maior",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade maior tem esta armadura?",
+   "verso": "Lá bemol maior",
+   "extra": "4 bemóis; a relativa é Fá menor",
+   "imagem": "armadura-lab.png"
+  },
+  {
+   "k": "armadura-lab-menor",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Que tonalidade menor tem esta armadura?",
+   "verso": "Fá menor",
+   "extra": "4 bemóis; a relativa é Lá bemol maior",
+   "imagem": "armadura-lab.png"
+  },
+  {
+   "k": "ordem-sustenidos",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Em que ordem os sustenidos entram na armadura?",
+   "verso": "Fá, dó, sol, ré, lá, mi, si"
+  },
+  {
+   "k": "ordem-bemois",
+   "a": "Armaduras",
+   "tipo": "basico",
+   "frente": "Em que ordem os bemóis entram na armadura?",
+   "verso": "Si, mi, lá, ré, sol, dó, fá"
+  },
+  {
+   "k": "compasso-2-4-tempos",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Quantos tempos tem cada compasso desta fórmula?",
+   "verso": "2 tempos",
+   "extra": "2/4: compasso simples binário",
+   "imagem": "compasso-2-4.png"
+  },
+  {
+   "k": "compasso-2-4-unidade",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Que figura vale um tempo neste compasso?",
+   "verso": "A semínima",
+   "extra": "O número de baixo, 4, indica a semínima",
+   "imagem": "compasso-2-4.png"
+  },
+  {
+   "k": "compasso-3-4-tempos",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Quantos tempos tem cada compasso desta fórmula?",
+   "verso": "3 tempos",
+   "extra": "3/4: compasso simples ternário",
+   "imagem": "compasso-3-4.png"
+  },
+  {
+   "k": "compasso-3-4-unidade",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Que figura vale um tempo neste compasso?",
+   "verso": "A semínima",
+   "extra": "O número de baixo, 4, indica a semínima",
+   "imagem": "compasso-3-4.png"
+  },
+  {
+   "k": "compasso-4-4-tempos",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Quantos tempos tem cada compasso desta fórmula?",
+   "verso": "4 tempos",
+   "extra": "4/4: compasso simples quaternário",
+   "imagem": "compasso-4-4.png"
+  },
+  {
+   "k": "compasso-4-4-unidade",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Que figura vale um tempo neste compasso?",
+   "verso": "A semínima",
+   "extra": "O número de baixo, 4, indica a semínima",
+   "imagem": "compasso-4-4.png"
+  },
+  {
+   "k": "compasso-2-2-tempos",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Quantos tempos tem cada compasso desta fórmula?",
+   "verso": "2 tempos",
+   "extra": "2/2: compasso simples binário",
+   "imagem": "compasso-2-2.png"
+  },
+  {
+   "k": "compasso-2-2-unidade",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Que figura vale um tempo neste compasso?",
+   "verso": "A mínima",
+   "extra": "O número de baixo, 2, indica a mínima",
+   "imagem": "compasso-2-2.png"
+  },
+  {
+   "k": "compasso-3-8-tempos",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Quantos tempos tem cada compasso desta fórmula?",
+   "verso": "3 tempos",
+   "extra": "3/8: compasso simples ternário",
+   "imagem": "compasso-3-8.png"
+  },
+  {
+   "k": "compasso-3-8-unidade",
+   "a": "Compassos",
+   "tipo": "basico",
+   "frente": "Que figura vale um tempo neste compasso?",
+   "verso": "A colcheia",
+   "extra": "O número de baixo, 8, indica a colcheia",
+   "imagem": "compasso-3-8.png"
+  }
+ ]
+}

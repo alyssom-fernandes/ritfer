@@ -1,0 +1,1747 @@
+{
+ "id": "corpo-humano",
+ "nome": "Corpo humano",
+ "resumo": "Partes do corpo em desenhos e o que cada uma faz",
+ "area": "Biologia",
+ "amostra": "prancha-coracao",
+ "capa": "capa.webp",
+ "fontes": [
+  {
+   "nome": "Wikimedia Commons, 9 esquemas",
+   "url": "https://commons.wikimedia.org/wiki/File:Human_skeleton_front_en.svg",
+   "licenca": "domínio público",
+   "em": "2026-12-23"
+  },
+  {
+   "nome": "Wikimedia Commons, 2 esquemas",
+   "url": "https://commons.wikimedia.org/wiki/File:Respiratory_system-pt.svg",
+   "licenca": "CC BY-SA 3.0",
+   "em": "2026-12-23"
+  },
+  {
+   "nome": "Wikimedia Commons, 1 esquema",
+   "url": "https://commons.wikimedia.org/wiki/File:Anatomy_of_the_Human_Ear_pt.svg",
+   "licenca": "CC BY 2.5",
+   "em": "2026-12-23"
+  },
+  {
+   "nome": "Perguntas do Ritfer, 30 delas conferidas na Wikipédia",
+   "url": "https://pt.wikipedia.org/wiki/Cora%C3%A7%C3%A3o",
+   "licenca": "feito para o Ritfer",
+   "em": "2026-12-23"
+  }
+ ],
+ "cartoes": [
+  {
+   "k": "prancha-esqueleto",
+   "a": "Ossos e músculos",
+   "tipo": "imagem",
+   "imagem": "corpo-esqueleto.png",
+   "mascaras": [
+    {
+     "x": 0.5519,
+     "y": 0.1239,
+     "w": 0.1231,
+     "h": 0.0208,
+     "r": "Mandíbula"
+    },
+    {
+     "x": 0.694,
+     "y": 0.1642,
+     "w": 0.1099,
+     "h": 0.0208,
+     "r": "Clavícula"
+    },
+    {
+     "x": 0.6911,
+     "y": 0.1989,
+     "w": 0.1099,
+     "h": 0.0188,
+     "r": "Escápula"
+    },
+    {
+     "x": 0.6922,
+     "y": 0.2185,
+     "w": 0.0941,
+     "h": 0.0188,
+     "r": "Esterno"
+    },
+    {
+     "x": 0.6914,
+     "y": 0.2445,
+     "w": 0.1044,
+     "h": 0.0208,
+     "r": "Costelas"
+    },
+    {
+     "x": 0.7199,
+     "y": 0.3245,
+     "w": 0.0835,
+     "h": 0.0217,
+     "r": "Úmero"
+    },
+    {
+     "x": 0.7841,
+     "y": 0.3751,
+     "w": 0.0612,
+     "h": 0.0179,
+     "r": "Ulna"
+    },
+    {
+     "x": 0.7837,
+     "y": 0.3938,
+     "w": 0.0744,
+     "h": 0.0168,
+     "r": "Rádio"
+    },
+    {
+     "x": 0.7861,
+     "y": 0.4114,
+     "w": 0.1691,
+     "h": 0.0197,
+     "r": "Cintura pélvica"
+    },
+    {
+     "x": 0.6072,
+     "y": 0.4759,
+     "w": 0.077,
+     "h": 0.0208,
+     "r": "Carpo"
+    },
+    {
+     "x": 0.5882,
+     "y": 0.5024,
+     "w": 0.1243,
+     "h": 0.0208,
+     "r": "Metacarpo"
+    },
+    {
+     "x": 0.587,
+     "y": 0.5243,
+     "w": 0.1097,
+     "h": 0.0208,
+     "r": "Falanges (da mão)"
+    },
+    {
+     "x": 0.5886,
+     "y": 0.649,
+     "w": 0.0817,
+     "h": 0.0208,
+     "r": "Fêmur"
+    },
+    {
+     "x": 0.5862,
+     "y": 0.6896,
+     "w": 0.0796,
+     "h": 0.0208,
+     "r": "Patela"
+    },
+    {
+     "x": 0.5838,
+     "y": 0.7268,
+     "w": 0.0651,
+     "h": 0.0208,
+     "r": "Tíbia"
+    },
+    {
+     "x": 0.5862,
+     "y": 0.7696,
+     "w": 0.0783,
+     "h": 0.0208,
+     "r": "Fíbula"
+    },
+    {
+     "x": 0.5862,
+     "y": 0.8967,
+     "w": 0.0704,
+     "h": 0.0208,
+     "r": "Tarso"
+    },
+    {
+     "x": 0.5862,
+     "y": 0.92,
+     "w": 0.1178,
+     "h": 0.0208,
+     "r": "Metatarso"
+    },
+    {
+     "x": 0.5935,
+     "y": 0.9469,
+     "w": 0.1097,
+     "h": 0.0208,
+     "r": "Falanges (do pé)"
+    },
+    {
+     "x": 0.0767,
+     "y": 0.1037,
+     "w": 0.1165,
+     "h": 0.0365,
+     "r": "Vértebras cervicais"
+    },
+    {
+     "x": 0.1077,
+     "y": 0.1473,
+     "w": 0.1165,
+     "h": 0.0365,
+     "r": "Vértebras torácicas"
+    },
+    {
+     "x": 0.0989,
+     "y": 0.3178,
+     "w": 0.1165,
+     "h": 0.0365,
+     "r": "Vértebras lombares"
+    },
+    {
+     "x": 0.059,
+     "y": 0.4248,
+     "w": 0.0744,
+     "h": 0.0189,
+     "r": "Sacro"
+    },
+    {
+     "x": 0.0466,
+     "y": 0.4445,
+     "w": 0.0849,
+     "h": 0.0189,
+     "r": "Cóccix"
+    }
+   ],
+   "cabecalho": "Esqueleto, de frente"
+  },
+  {
+   "k": "prancha-cranio-frente",
+   "a": "Ossos e músculos",
+   "tipo": "imagem",
+   "imagem": "corpo-cranio-frente.png",
+   "mascaras": [
+    {
+     "x": 0.8064,
+     "y": 0.3227,
+     "w": 0.1474,
+     "h": 0.0395,
+     "r": "Osso frontal"
+    },
+    {
+     "x": 0.107,
+     "y": 0.7294,
+     "w": 0.0882,
+     "h": 0.0395,
+     "r": "Maxila"
+    },
+    {
+     "x": 0.0277,
+     "y": 0.2732,
+     "w": 0.1569,
+     "h": 0.0395,
+     "r": "Osso parietal"
+    },
+    {
+     "x": 0.0034,
+     "y": 0.5073,
+     "w": 0.1803,
+     "h": 0.0395,
+     "r": "Osso esfenoide"
+    },
+    {
+     "x": 0.778,
+     "y": 0.4599,
+     "w": 0.1727,
+     "h": 0.0395,
+     "r": "Osso temporal"
+    },
+    {
+     "x": 0.0331,
+     "y": 0.1915,
+     "w": 0.1648,
+     "h": 0.0395,
+     "r": "Osso lacrimal"
+    },
+    {
+     "x": 0.7896,
+     "y": 0.7064,
+     "w": 0.1628,
+     "h": 0.0395,
+     "r": "Osso etmoide"
+    },
+    {
+     "x": 0.1033,
+     "y": 0.8404,
+     "w": 0.131,
+     "h": 0.0395,
+     "r": "Mandíbula"
+    },
+    {
+     "x": 0.1007,
+     "y": 0.1274,
+     "w": 0.1299,
+     "h": 0.0395,
+     "r": "Osso nasal"
+    },
+    {
+     "x": 0.7564,
+     "y": 0.637,
+     "w": 0.1977,
+     "h": 0.0395,
+     "r": "Osso zigomático"
+    }
+   ],
+   "cabecalho": "Ossos do crânio, de frente"
+  },
+  {
+   "k": "prancha-cranio-lado",
+   "a": "Ossos e músculos",
+   "tipo": "imagem",
+   "imagem": "corpo-cranio-lado.png",
+   "mascaras": [
+    {
+     "x": 0.8426,
+     "y": 0.6373,
+     "w": 0.14,
+     "h": 0.0418,
+     "r": "Osso occipital"
+    },
+    {
+     "x": 0.1443,
+     "y": 0.201,
+     "w": 0.1218,
+     "h": 0.0418,
+     "r": "Osso frontal"
+    },
+    {
+     "x": 0.1011,
+     "y": 0.5966,
+     "w": 0.0734,
+     "h": 0.0418,
+     "r": "Maxila"
+    },
+    {
+     "x": 0.784,
+     "y": 0.1213,
+     "w": 0.1296,
+     "h": 0.0418,
+     "r": "Osso parietal"
+    },
+    {
+     "x": 0.0464,
+     "y": 0.3137,
+     "w": 0.1489,
+     "h": 0.0418,
+     "r": "Osso esfenoide"
+    },
+    {
+     "x": 0.4544,
+     "y": 0.4654,
+     "w": 0.1426,
+     "h": 0.0418,
+     "r": "Osso temporal"
+    },
+    {
+     "x": 0.0209,
+     "y": 0.5507,
+     "w": 0.1361,
+     "h": 0.0418,
+     "r": "Osso lacrimal"
+    },
+    {
+     "x": 0.054,
+     "y": 0.3752,
+     "w": 0.1347,
+     "h": 0.0418,
+     "r": "Osso etmoide"
+    },
+    {
+     "x": 0.0743,
+     "y": 0.8464,
+     "w": 0.1085,
+     "h": 0.0418,
+     "r": "Mandíbula"
+    },
+    {
+     "x": 0.0824,
+     "y": 0.4322,
+     "w": 0.1075,
+     "h": 0.0418,
+     "r": "Osso nasal"
+    },
+    {
+     "x": 0.5046,
+     "y": 0.7944,
+     "w": 0.1632,
+     "h": 0.0418,
+     "r": "Osso zigomático"
+    }
+   ],
+   "cabecalho": "Ossos do crânio, de lado"
+  },
+  {
+   "k": "prancha-coluna",
+   "a": "Ossos e músculos",
+   "tipo": "imagem",
+   "imagem": "corpo-coluna.png",
+   "mascaras": [
+    {
+     "x": 0.0036,
+     "y": 0.1504,
+     "w": 0.2666,
+     "h": 0.0408,
+     "r": "Vértebras cervicais"
+    },
+    {
+     "x": 0.0054,
+     "y": 0.2239,
+     "w": 0.27,
+     "h": 0.0408,
+     "r": "Vértebras torácicas"
+    },
+    {
+     "x": 0,
+     "y": 0.6611,
+     "w": 0.2718,
+     "h": 0.0408,
+     "r": "Vértebras lombares"
+    },
+    {
+     "x": 0.0506,
+     "y": 0.7952,
+     "w": 0.0863,
+     "h": 0.0408,
+     "r": "Sacro"
+    },
+    {
+     "x": 0.0429,
+     "y": 0.8906,
+     "w": 0.2853,
+     "h": 0.0408,
+     "r": "Vértebras coccígeas"
+    },
+    {
+     "x": 0.7463,
+     "y": 0.0817,
+     "w": 0.2522,
+     "h": 0.0408,
+     "r": "Curvatura cervical"
+    },
+    {
+     "x": 0.7399,
+     "y": 0.3422,
+     "w": 0.2557,
+     "h": 0.0408,
+     "r": "Curvatura torácica"
+    },
+    {
+     "x": 0.7391,
+     "y": 0.6489,
+     "w": 0.2436,
+     "h": 0.0408,
+     "r": "Curvatura lombar"
+    },
+    {
+     "x": 0.7413,
+     "y": 0.848,
+     "w": 0.2302,
+     "h": 0.0408,
+     "r": "Curvatura sacral"
+    }
+   ],
+   "cabecalho": "Coluna vertebral"
+  },
+  {
+   "k": "prancha-mao",
+   "a": "Ossos e músculos",
+   "tipo": "imagem",
+   "imagem": "corpo-mao.png",
+   "mascaras": [
+    {
+     "x": 0.0107,
+     "y": 0.2089,
+     "w": 0.3251,
+     "h": 0.0554,
+     "r": "Falanges médias"
+    },
+    {
+     "x": 0.0119,
+     "y": 0.5136,
+     "w": 0.3692,
+     "h": 0.0554,
+     "r": "Falanges proximais"
+    },
+    {
+     "x": 0.0095,
+     "y": 0.0467,
+     "w": 0.3088,
+     "h": 0.0554,
+     "r": "Falanges distais"
+    },
+    {
+     "x": 0.0416,
+     "y": 0.6693,
+     "w": 0.2042,
+     "h": 0.0554,
+     "r": "Metacarpo"
+    },
+    {
+     "x": 0.0446,
+     "y": 0.8671,
+     "w": 0.1206,
+     "h": 0.0554,
+     "r": "Carpo"
+    }
+   ],
+   "cabecalho": "Ossos da mão"
+  },
+  {
+   "k": "osso-mais-longo",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Qual é o osso mais longo do corpo humano?",
+   "verso": "Fêmur"
+  },
+  {
+   "k": "menores-ossos",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Em que parte do corpo ficam os três menores ossos?",
+   "verso": "Na orelha média"
+  },
+  {
+   "k": "ossos-adulto",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Quantos ossos tem um adulto, em média?",
+   "verso": "206"
+  },
+  {
+   "k": "medula-ossea",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Que tecido dentro dos ossos produz as células do sangue?",
+   "verso": "Medula óssea vermelha"
+  },
+  {
+   "k": "articulacao",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Como se chama o ponto de encontro entre dois ou mais ossos?",
+   "verso": "Articulação"
+  },
+  {
+   "k": "tendao",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "O que liga um músculo a um osso?",
+   "verso": "O tendão"
+  },
+  {
+   "k": "ligamento",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "O que liga um osso a outro osso numa articulação?",
+   "verso": "O ligamento"
+  },
+  {
+   "k": "calcio",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Que mineral dá dureza aos ossos, junto com o fósforo?",
+   "verso": "Cálcio"
+  },
+  {
+   "k": "musculo-involuntario",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Que tipo de músculo faz o intestino se mover, sem o nosso comando?",
+   "verso": "Músculo liso"
+  },
+  {
+   "k": "musculo-voluntario",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Que tipo de músculo move o esqueleto, pela nossa vontade?",
+   "verso": "Músculo estriado esquelético"
+  },
+  {
+   "k": "caixa-toracica",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Que ossos protegem o coração e os pulmões?",
+   "verso": "As costelas e o esterno"
+  },
+  {
+   "k": "cranio-funcao",
+   "a": "Ossos e músculos",
+   "tipo": "basico",
+   "frente": "Que órgão o crânio protege?",
+   "verso": "O encéfalo"
+  },
+  {
+   "k": "prancha-coracao",
+   "a": "Coração e sangue",
+   "tipo": "imagem",
+   "imagem": "corpo-coracao.png",
+   "mascaras": [
+    {
+     "x": 0.3791,
+     "y": 0.021,
+     "w": 0.2362,
+     "h": 0.062,
+     "r": "Artéria carótida comum esquerda"
+    },
+    {
+     "x": 0.1416,
+     "y": 0.0311,
+     "w": 0.2056,
+     "h": 0.0619,
+     "r": "Tronco braquiocefálico"
+    },
+    {
+     "x": 0.6297,
+     "y": 0.0744,
+     "w": 0.1298,
+     "h": 0.0909,
+     "r": "Artéria subclávia esquerda"
+    },
+    {
+     "x": 0.6375,
+     "y": 0.1792,
+     "w": 0.1313,
+     "h": 0.0909,
+     "r": "Artéria pulmonar esquerda"
+    },
+    {
+     "x": 0.0661,
+     "y": 0.216,
+     "w": 0.1356,
+     "h": 0.0619,
+     "r": "Veia cava superior"
+    },
+    {
+     "x": 0.4457,
+     "y": 0.2177,
+     "w": 0.0774,
+     "h": 0.0277,
+     "r": "Aorta"
+    },
+    {
+     "x": 0.8182,
+     "y": 0.3463,
+     "w": 0.1605,
+     "h": 0.1484,
+     "r": "Veias pulmonares esquerdas"
+    },
+    {
+     "x": 0.5143,
+     "y": 0.4412,
+     "w": 0.122,
+     "h": 0.0835,
+     "r": "Átrio esquerdo"
+    },
+    {
+     "x": 0.2736,
+     "y": 0.5278,
+     "w": 0.0865,
+     "h": 0.0617,
+     "r": "Átrio direito"
+    },
+    {
+     "x": 0.8729,
+     "y": 0.5283,
+     "w": 0.0783,
+     "h": 0.0565,
+     "r": "Valva mitral"
+    },
+    {
+     "x": 0.0254,
+     "y": 0.5438,
+     "w": 0.1304,
+     "h": 0.0619,
+     "r": "Tronco pulmonar"
+    },
+    {
+     "x": 0.5835,
+     "y": 0.6207,
+     "w": 0.142,
+     "h": 0.0919,
+     "r": "Ventrículo esquerdo"
+    },
+    {
+     "x": 0.8512,
+     "y": 0.635,
+     "w": 0.1147,
+     "h": 0.0565,
+     "r": "Valva da aorta"
+    },
+    {
+     "x": 0.05,
+     "y": 0.6395,
+     "w": 0.1304,
+     "h": 0.0907,
+     "r": "Valva do tronco pulmonar"
+    },
+    {
+     "x": 0.4109,
+     "y": 0.7514,
+     "w": 0.1391,
+     "h": 0.0566,
+     "r": "Ventrículo direito"
+    },
+    {
+     "x": 0.0717,
+     "y": 0.751,
+     "w": 0.1335,
+     "h": 0.0619,
+     "r": "Valva tricúspide"
+    },
+    {
+     "x": 0.7982,
+     "y": 0.9295,
+     "w": 0.1386,
+     "h": 0.0278,
+     "r": "Pericárdio"
+    },
+    {
+     "x": 0.1267,
+     "y": 0.9496,
+     "w": 0.2373,
+     "h": 0.028,
+     "r": "Veia cava inferior"
+    }
+   ],
+   "cabecalho": "Coração, em corte"
+  },
+  {
+   "k": "coracao-camaras",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Quantas câmaras tem o coração humano?",
+   "verso": "Quatro: dois átrios e dois ventrículos"
+  },
+  {
+   "k": "ventriculo-esquerdo",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que câmara do coração bombeia o sangue para o corpo todo?",
+   "verso": "O ventrículo esquerdo"
+  },
+  {
+   "k": "ventriculo-direito",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que câmara do coração manda o sangue para os pulmões?",
+   "verso": "O ventrículo direito"
+  },
+  {
+   "k": "arterias",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que vasos levam o sangue do coração para o corpo?",
+   "verso": "As artérias"
+  },
+  {
+   "k": "veias",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que vasos trazem o sangue de volta ao coração?",
+   "verso": "As veias"
+  },
+  {
+   "k": "capilares",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Em que vasos acontecem as trocas entre o sangue e os tecidos?",
+   "verso": "Nos capilares"
+  },
+  {
+   "k": "hemacias",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que célula do sangue transporta oxigênio?",
+   "verso": "A hemácia (glóbulo vermelho)"
+  },
+  {
+   "k": "hemoglobina",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que proteína das hemácias se liga ao oxigênio?",
+   "verso": "Hemoglobina"
+  },
+  {
+   "k": "leucocitos",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que células do sangue atuam na defesa do organismo?",
+   "verso": "Os leucócitos (glóbulos brancos)"
+  },
+  {
+   "k": "plaquetas",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Que elementos do sangue ajudam na coagulação?",
+   "verso": "As plaquetas"
+  },
+  {
+   "k": "plasma",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Como se chama a parte líquida do sangue?",
+   "verso": "Plasma"
+  },
+  {
+   "k": "pequena-circulacao",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Como se chama o caminho coração → pulmões → coração?",
+   "verso": "Pequena circulação"
+  },
+  {
+   "k": "grande-circulacao",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "Como se chama o caminho coração → corpo → coração?",
+   "verso": "Grande circulação"
+  },
+  {
+   "k": "valvas",
+   "a": "Coração e sangue",
+   "tipo": "basico",
+   "frente": "O que impede o sangue de voltar dentro do coração?",
+   "verso": "As valvas"
+  },
+  {
+   "k": "prancha-digestorio",
+   "a": "Digestão",
+   "tipo": "imagem",
+   "imagem": "corpo-digestorio.png",
+   "mascaras": [
+    {
+     "x": 0.1708,
+     "y": 0.0657,
+     "w": 0.0832,
+     "h": 0.0308,
+     "r": "Palato"
+    },
+    {
+     "x": 0.1605,
+     "y": 0.1225,
+     "w": 0.0935,
+     "h": 0.0308,
+     "r": "Língua"
+    },
+    {
+     "x": 0.1431,
+     "y": 0.2698,
+     "w": 0.1374,
+     "h": 0.0291,
+     "r": "Sublingual"
+    },
+    {
+     "x": 0.089,
+     "y": 0.2997,
+     "w": 0.1915,
+     "h": 0.0276,
+     "r": "Submandibular"
+    },
+    {
+     "x": 0.1707,
+     "y": 0.3281,
+     "w": 0.1083,
+     "h": 0.0293,
+     "r": "Parótida"
+    },
+    {
+     "x": 0.6914,
+     "y": 0.1616,
+     "w": 0.1001,
+     "h": 0.0308,
+     "r": "Faringe"
+    },
+    {
+     "x": 0.6924,
+     "y": 0.2042,
+     "w": 0.1062,
+     "h": 0.0308,
+     "r": "Esôfago"
+    },
+    {
+     "x": 0.1357,
+     "y": 0.4627,
+     "w": 0.0914,
+     "h": 0.0308,
+     "r": "Fígado"
+    },
+    {
+     "x": 0.1152,
+     "y": 0.5088,
+     "w": 0.1121,
+     "h": 0.0541,
+     "r": "Vesícula biliar"
+    },
+    {
+     "x": 0.0768,
+     "y": 0.5725,
+     "w": 0.1529,
+     "h": 0.0543,
+     "r": "Ducto biliar comum"
+    },
+    {
+     "x": 0.7639,
+     "y": 0.5109,
+     "w": 0.1275,
+     "h": 0.0308,
+     "r": "Estômago"
+    },
+    {
+     "x": 0.7639,
+     "y": 0.5432,
+     "w": 0.1143,
+     "h": 0.0308,
+     "r": "Pâncreas"
+    },
+    {
+     "x": 0.7763,
+     "y": 0.5751,
+     "w": 0.1271,
+     "h": 0.0457,
+     "r": "Ducto pancreático"
+    },
+    {
+     "x": 0.1082,
+     "y": 0.7086,
+     "w": 0.1177,
+     "h": 0.0304,
+     "r": "Duodeno"
+    },
+    {
+     "x": 0.14,
+     "y": 0.7398,
+     "w": 0.0865,
+     "h": 0.0295,
+     "r": "Jejuno"
+    },
+    {
+     "x": 0.1713,
+     "y": 0.7701,
+     "w": 0.0552,
+     "h": 0.0299,
+     "r": "Íleo"
+    },
+    {
+     "x": 0.7641,
+     "y": 0.8084,
+     "w": 0.07,
+     "h": 0.0308,
+     "r": "Ceco"
+    },
+    {
+     "x": 0.2108,
+     "y": 0.8826,
+     "w": 0.1242,
+     "h": 0.0308,
+     "r": "Apêndice"
+    },
+    {
+     "x": 0.3808,
+     "y": 0.9315,
+     "w": 0.0728,
+     "h": 0.0308,
+     "r": "Ânus"
+    },
+    {
+     "x": 0.7586,
+     "y": 0.8928,
+     "w": 0.1232,
+     "h": 0.0303,
+     "r": "Sigmoide"
+    },
+    {
+     "x": 0.7586,
+     "y": 0.9263,
+     "w": 0.0651,
+     "h": 0.0308,
+     "r": "Reto"
+    },
+    {
+     "x": 0.7625,
+     "y": 0.7074,
+     "w": 0.132,
+     "h": 0.0498,
+     "r": "Cólon transverso"
+    },
+    {
+     "x": 0.7643,
+     "y": 0.7581,
+     "w": 0.1395,
+     "h": 0.0503,
+     "r": "Cólon ascendente"
+    },
+    {
+     "x": 0.7605,
+     "y": 0.8401,
+     "w": 0.1543,
+     "h": 0.0519,
+     "r": "Cólon descendente"
+    }
+   ],
+   "cabecalho": "Sistema digestório"
+  },
+  {
+   "k": "saliva-amilase",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que enzima da saliva começa a digerir o amido?",
+   "verso": "Amilase salivar (ptialina)"
+  },
+  {
+   "k": "esofago",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que tubo leva o alimento da faringe ao estômago?",
+   "verso": "O esôfago"
+  },
+  {
+   "k": "peristaltismo",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Como se chamam as contrações que empurram o alimento pelo tubo digestório?",
+   "verso": "Movimentos peristálticos"
+  },
+  {
+   "k": "acido-gastrico",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que ácido o estômago produz?",
+   "verso": "Ácido clorídrico"
+  },
+  {
+   "k": "pepsina",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que enzima do estômago começa a digerir as proteínas?",
+   "verso": "Pepsina"
+  },
+  {
+   "k": "bile",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que órgão produz a bile?",
+   "verso": "O fígado"
+  },
+  {
+   "k": "vesicula",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Onde a bile fica armazenada?",
+   "verso": "Na vesícula biliar"
+  },
+  {
+   "k": "bile-funcao",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que nutriente a bile ajuda a digerir, ao emulsificá-lo?",
+   "verso": "Gordura"
+  },
+  {
+   "k": "insulina",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que órgão produz a insulina?",
+   "verso": "O pâncreas"
+  },
+  {
+   "k": "insulina-funcao",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que hormônio faz a glicose do sangue entrar nas células?",
+   "verso": "A insulina"
+  },
+  {
+   "k": "glucagon",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que hormônio do pâncreas aumenta a glicose no sangue?",
+   "verso": "O glucagon"
+  },
+  {
+   "k": "absorcao",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Em que órgão ocorre a maior parte da absorção de nutrientes?",
+   "verso": "No intestino delgado"
+  },
+  {
+   "k": "vilosidades",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que dobras do intestino delgado aumentam a área de absorção?",
+   "verso": "As vilosidades"
+  },
+  {
+   "k": "agua-grosso",
+   "a": "Digestão",
+   "tipo": "basico",
+   "frente": "Que órgão absorve água e forma as fezes?",
+   "verso": "O intestino grosso"
+  },
+  {
+   "k": "prancha-respiratorio",
+   "a": "Respiração",
+   "tipo": "imagem",
+   "imagem": "corpo-respiratorio.png",
+   "mascaras": [
+    {
+     "x": 0.7461,
+     "y": 0.2222,
+     "w": 0.1046,
+     "h": 0.0436,
+     "r": "Nariz"
+    },
+    {
+     "x": 0.7322,
+     "y": 0.3025,
+     "w": 0.0979,
+     "h": 0.0436,
+     "r": "Boca"
+    },
+    {
+     "x": 0.7197,
+     "y": 0.3791,
+     "w": 0.1617,
+     "h": 0.0436,
+     "r": "Traqueia"
+    },
+    {
+     "x": 0.108,
+     "y": 0.377,
+     "w": 0.1556,
+     "h": 0.0436,
+     "r": "Pulmões"
+    },
+    {
+     "x": 0,
+     "y": 0.8692,
+     "w": 0.1907,
+     "h": 0.0436,
+     "r": "Diafragma"
+    }
+   ],
+   "cabecalho": "Sistema respiratório"
+  },
+  {
+   "k": "alveolos",
+   "a": "Respiração",
+   "tipo": "basico",
+   "frente": "Onde acontece a troca de gases nos pulmões?",
+   "verso": "Nos alvéolos"
+  },
+  {
+   "k": "diafragma",
+   "a": "Respiração",
+   "tipo": "basico",
+   "frente": "Que músculo principal faz a gente inspirar?",
+   "verso": "O diafragma"
+  },
+  {
+   "k": "hematose",
+   "a": "Respiração",
+   "tipo": "basico",
+   "frente": "Como se chama a troca de gás carbônico por oxigênio nos pulmões?",
+   "verso": "Hematose"
+  },
+  {
+   "k": "traqueia",
+   "a": "Respiração",
+   "tipo": "basico",
+   "frente": "Que tubo liga a laringe aos brônquios?",
+   "verso": "A traqueia"
+  },
+  {
+   "k": "laringe",
+   "a": "Respiração",
+   "tipo": "basico",
+   "frente": "Em que órgão ficam as pregas vocais?",
+   "verso": "Na laringe"
+  },
+  {
+   "k": "epiglote",
+   "a": "Respiração",
+   "tipo": "basico",
+   "frente": "Que estrutura impede o alimento de entrar na laringe?",
+   "verso": "A epiglote"
+  },
+  {
+   "k": "prancha-urinario",
+   "a": "Excreção",
+   "tipo": "imagem",
+   "imagem": "corpo-urinario.png",
+   "mascaras": [
+    {
+     "x": 0.8607,
+     "y": 0.3804,
+     "w": 0.1198,
+     "h": 0.0675,
+     "r": "Rim"
+    },
+    {
+     "x": 0.7946,
+     "y": 0.5439,
+     "w": 0.173,
+     "h": 0.0675,
+     "r": "Ureter"
+    },
+    {
+     "x": 0.796,
+     "y": 0.8043,
+     "w": 0.1906,
+     "h": 0.0675,
+     "r": "Bexiga"
+    },
+    {
+     "x": 0.8109,
+     "y": 0.8794,
+     "w": 0.1727,
+     "h": 0.0675,
+     "r": "Uretra"
+    }
+   ],
+   "cabecalho": "Sistema urinário"
+  },
+  {
+   "k": "rins",
+   "a": "Excreção",
+   "tipo": "basico",
+   "frente": "Que órgãos filtram o sangue e formam a urina?",
+   "verso": "Os rins"
+  },
+  {
+   "k": "nefron",
+   "a": "Excreção",
+   "tipo": "basico",
+   "frente": "Qual é a unidade funcional do rim?",
+   "verso": "O néfron"
+  },
+  {
+   "k": "ureter",
+   "a": "Excreção",
+   "tipo": "basico",
+   "frente": "Que canal leva a urina do rim à bexiga?",
+   "verso": "O ureter"
+  },
+  {
+   "k": "uretra",
+   "a": "Excreção",
+   "tipo": "basico",
+   "frente": "Que canal leva a urina da bexiga para fora?",
+   "verso": "A uretra"
+  },
+  {
+   "k": "ureia",
+   "a": "Excreção",
+   "tipo": "basico",
+   "frente": "Que substância tóxica o fígado transforma em ureia?",
+   "verso": "A amônia"
+  },
+  {
+   "k": "suor",
+   "a": "Excreção",
+   "tipo": "basico",
+   "frente": "Que glândulas da pele ajudam a controlar a temperatura?",
+   "verso": "As sudoríparas"
+  },
+  {
+   "k": "prancha-olho",
+   "a": "Nervos e sentidos",
+   "tipo": "imagem",
+   "imagem": "corpo-olho.png",
+   "mascaras": [
+    {
+     "x": 0.5813,
+     "y": 0.0717,
+     "w": 0.0972,
+     "h": 0.0425,
+     "r": "Pupila"
+    },
+    {
+     "x": 0.8,
+     "y": 0.1273,
+     "w": 0.0501,
+     "h": 0.0414,
+     "r": "Íris"
+    },
+    {
+     "x": 0.0425,
+     "y": 0.1064,
+     "w": 0.2591,
+     "h": 0.0388,
+     "r": "Câmara posterior"
+    },
+    {
+     "x": 0.4287,
+     "y": 0.2431,
+     "w": 0.1423,
+     "h": 0.0425,
+     "r": "Cristalino"
+    },
+    {
+     "x": 0.3781,
+     "y": 0.0299,
+     "w": 0.1135,
+     "h": 0.0425,
+     "r": "Córnea"
+    },
+    {
+     "x": 0.0517,
+     "y": 0.0367,
+     "w": 0.2428,
+     "h": 0.0689,
+     "r": "Câmara anterior (humor aquoso)"
+    },
+    {
+     "x": 0.8158,
+     "y": 0.1695,
+     "w": 0.0954,
+     "h": 0.0734,
+     "r": "Corpo ciliar"
+    },
+    {
+     "x": 0.0242,
+     "y": 0.2882,
+     "w": 0.1152,
+     "h": 0.0425,
+     "r": "Esclera"
+    },
+    {
+     "x": 0.8194,
+     "y": 0.2511,
+     "w": 0.1207,
+     "h": 0.0425,
+     "r": "Coroide"
+    },
+    {
+     "x": 0.809,
+     "y": 0.7382,
+     "w": 0.1008,
+     "h": 0.0425,
+     "r": "Retina"
+    },
+    {
+     "x": 0.0459,
+     "y": 0.161,
+     "w": 0.1588,
+     "h": 0.1065,
+     "r": "Ligamento suspensor da lente"
+    },
+    {
+     "x": 0.6979,
+     "y": 0.9056,
+     "w": 0.184,
+     "h": 0.0425,
+     "r": "Disco óptico"
+    },
+    {
+     "x": 0.3594,
+     "y": 0.9068,
+     "w": 0.1894,
+     "h": 0.0425,
+     "r": "Nervo óptico"
+    },
+    {
+     "x": 0.7236,
+     "y": 0.8407,
+     "w": 0.2039,
+     "h": 0.0403,
+     "r": "Fóvea central"
+    },
+    {
+     "x": 0.5256,
+     "y": 0.383,
+     "w": 0.1149,
+     "h": 0.0632,
+     "r": "Canal hialóideo"
+    },
+    {
+     "x": 0.0279,
+     "y": 0.708,
+     "w": 0.175,
+     "h": 0.1065,
+     "r": "Vasos sanguíneos da retina"
+    },
+    {
+     "x": 0.3761,
+     "y": 0.3442,
+     "w": 0.1054,
+     "h": 0.0745,
+     "r": "Humor vítreo"
+    },
+    {
+     "x": 0.744,
+     "y": 0.7944,
+     "w": 0.1912,
+     "h": 0.0403,
+     "r": "Mácula lútea"
+    }
+   ],
+   "cabecalho": "Olho, em corte"
+  },
+  {
+   "k": "prancha-orelha",
+   "a": "Nervos e sentidos",
+   "tipo": "imagem",
+   "imagem": "corpo-orelha.png",
+   "mascaras": [
+    {
+     "x": 0.495,
+     "y": 0.7644,
+     "w": 0.1358,
+     "h": 0.09,
+     "r": "Cavidade Timpânica"
+    },
+    {
+     "x": 0.4639,
+     "y": 0.241,
+     "w": 0.1049,
+     "h": 0.0512,
+     "r": "Bigorna"
+    },
+    {
+     "x": 0.3358,
+     "y": 0.2742,
+     "w": 0.1025,
+     "h": 0.0512,
+     "r": "Martelo"
+    },
+    {
+     "x": 0.721,
+     "y": 0.1493,
+     "w": 0.1866,
+     "h": 0.09,
+     "r": "Canais Semicirculares"
+    },
+    {
+     "x": 0.8229,
+     "y": 0.2664,
+     "w": 0.1302,
+     "h": 0.09,
+     "r": "Nervo Vestibular"
+    },
+    {
+     "x": 0.8501,
+     "y": 0.5904,
+     "w": 0.1016,
+     "h": 0.09,
+     "r": "Nervo Coclear"
+    },
+    {
+     "x": 0.7939,
+     "y": 0.8688,
+     "w": 0.1133,
+     "h": 0.09,
+     "r": "Tuba Auditiva"
+    },
+    {
+     "x": 0.3558,
+     "y": 0.8983,
+     "w": 0.116,
+     "h": 0.0512,
+     "r": "Tímpano"
+    },
+    {
+     "x": 0.2063,
+     "y": 0.775,
+     "w": 0.1975,
+     "h": 0.09,
+     "r": "Meato Acústico Externo"
+    },
+    {
+     "x": 0.4396,
+     "y": 0.0587,
+     "w": 0.2732,
+     "h": 0.09,
+     "r": "Estribo (ligado à Janela Oval)"
+    },
+    {
+     "x": 0.8362,
+     "y": 0.7145,
+     "w": 0.0915,
+     "h": 0.0512,
+     "r": "Cóclea"
+    },
+    {
+     "x": 0.584,
+     "y": 0.8685,
+     "w": 0.115,
+     "h": 0.09,
+     "r": "Janela Redonda"
+    },
+    {
+     "x": 0.3456,
+     "y": 0.1753,
+     "w": 0.1126,
+     "h": 0.0512,
+     "r": "Pavilhão"
+    }
+   ],
+   "cabecalho": "Orelha, em corte"
+  },
+  {
+   "k": "prancha-neuronio",
+   "a": "Nervos e sentidos",
+   "tipo": "imagem",
+   "imagem": "corpo-neuronio.webp",
+   "mascaras": [
+    {
+     "x": 0.0515,
+     "y": 0.3433,
+     "w": 0.0902,
+     "h": 0.0331,
+     "r": "Ribossomos"
+    },
+    {
+     "x": 0.0391,
+     "y": 0.548,
+     "w": 0.0575,
+     "h": 0.0343,
+     "r": "Núcleo"
+    },
+    {
+     "x": 0.0208,
+     "y": 0.5836,
+     "w": 0.0707,
+     "h": 0.0324,
+     "r": "Nucléolo"
+    },
+    {
+     "x": 0.0063,
+     "y": 0.6172,
+     "w": 0.0814,
+     "h": 0.0324,
+     "r": "Membrana"
+    },
+    {
+     "x": 0,
+     "y": 0.6496,
+     "w": 0.0913,
+     "h": 0.0343,
+     "r": "Microtúbulo"
+    },
+    {
+     "x": 0.5306,
+     "y": 0.5321,
+     "w": 0.0594,
+     "h": 0.0343,
+     "r": "Axônio"
+    },
+    {
+     "x": 0.697,
+     "y": 0.297,
+     "w": 0.1081,
+     "h": 0.0343,
+     "r": "Nó de Ranvier"
+    },
+    {
+     "x": 0,
+     "y": 0.3775,
+     "w": 0.1459,
+     "h": 0.0331,
+     "r": "Complexo golgiense"
+    },
+    {
+     "x": 0.2738,
+     "y": 0.1188,
+     "w": 0.1299,
+     "h": 0.0343,
+     "r": "Neurotransmissor"
+    },
+    {
+     "x": 0.039,
+     "y": 0.2878,
+     "w": 0.1177,
+     "h": 0.0343,
+     "r": "Polirribossomos"
+    },
+    {
+     "x": 0.1284,
+     "y": 0.2204,
+     "w": 0.041,
+     "h": 0.0343,
+     "r": "RER"
+    },
+    {
+     "x": 0.1496,
+     "y": 0.7632,
+     "w": 0.0393,
+     "h": 0.0343,
+     "r": "REL"
+    },
+    {
+     "x": 0.0755,
+     "y": 0.7157,
+     "w": 0.0919,
+     "h": 0.0343,
+     "r": "Mitocôndria"
+    },
+    {
+     "x": 0.7844,
+     "y": 0.787,
+     "w": 0.1145,
+     "h": 0.0343,
+     "r": "Microfilamento"
+    },
+    {
+     "x": 0.8421,
+     "y": 0.4832,
+     "w": 0.1317,
+     "h": 0.0543,
+     "r": "Bainha de mielina (Célula de Schwann)"
+    },
+    {
+     "x": 0.6574,
+     "y": 0.5915,
+     "w": 0.1091,
+     "h": 0.0517,
+     "r": "Núcleo (Célula de Schwann)"
+    },
+    {
+     "x": 0.6768,
+     "y": 0.0937,
+     "w": 0.1437,
+     "h": 0.0343,
+     "r": "Vesículas sinápticas"
+    },
+    {
+     "x": 0.6892,
+     "y": 0.1795,
+     "w": 0.1142,
+     "h": 0.0343,
+     "r": "Fenda sináptica"
+    },
+    {
+     "x": 0.6757,
+     "y": 0.2337,
+     "w": 0.1271,
+     "h": 0.0343,
+     "r": "Terminal axônico"
+    },
+    {
+     "x": 0.3161,
+     "y": 0.0659,
+     "w": 0.0986,
+     "h": 0.0343,
+     "r": "Neurofibrilas"
+    },
+    {
+     "x": 0.1316,
+     "y": 0.0622,
+     "w": 0.0874,
+     "h": 0.0331,
+     "r": "Dendritos"
+    },
+    {
+     "x": 0.5901,
+     "y": 0.8796,
+     "w": 0.0874,
+     "h": 0.0331,
+     "r": "Dendritos (de baixo)"
+    },
+    {
+     "x": 0.3444,
+     "y": 0.1758,
+     "w": 0.0782,
+     "h": 0.0327,
+     "r": "Receptor"
+    }
+   ],
+   "cabecalho": "Neurônio"
+  },
+  {
+   "k": "neuronio",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Qual é a célula que transmite impulsos nervosos?",
+   "verso": "O neurônio"
+  },
+  {
+   "k": "sinapse",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Como se chama o ponto de comunicação entre dois neurônios?",
+   "verso": "Sinapse"
+  },
+  {
+   "k": "dendrito",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que parte do neurônio recebe os sinais?",
+   "verso": "Os dendritos"
+  },
+  {
+   "k": "axonio",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que parte do neurônio leva o impulso para longe do corpo celular?",
+   "verso": "O axônio"
+  },
+  {
+   "k": "cerebelo",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que parte do encéfalo cuida do equilíbrio e da coordenação?",
+   "verso": "O cerebelo"
+  },
+  {
+   "k": "bulbo",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que parte do encéfalo controla a respiração e os batimentos?",
+   "verso": "O bulbo"
+  },
+  {
+   "k": "retina",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Em que parte do olho ficam os cones e os bastonetes?",
+   "verso": "Na retina"
+  },
+  {
+   "k": "cristalino",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que lente do olho muda de forma para focar?",
+   "verso": "O cristalino"
+  },
+  {
+   "k": "pupila",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Como se chama a abertura da íris por onde a luz entra?",
+   "verso": "Pupila"
+  },
+  {
+   "k": "coclea",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que estrutura da orelha interna é responsável pela audição?",
+   "verso": "A cóclea"
+  },
+  {
+   "k": "equilibrio",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que estrutura da orelha interna participa do equilíbrio?",
+   "verso": "Os canais semicirculares"
+  },
+  {
+   "k": "melanina",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Que pigmento dá cor à pele e protege dos raios UV?",
+   "verso": "Melanina"
+  },
+  {
+   "k": "epiderme",
+   "a": "Nervos e sentidos",
+   "tipo": "basico",
+   "frente": "Qual é a camada mais externa da pele?",
+   "verso": "A epiderme"
+  }
+ ]
+}
