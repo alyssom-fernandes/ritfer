@@ -846,16 +846,16 @@
   {
    "id": "s7-38",
    "nivel": "B2",
-   "pt": "Embora estivesse cansado, ele ainda trabalhou muito tempo.",
+   "pt": "Embora estivesse cansado, ele trabalhou muito.",
    "pecas": [
     "er",
     "hat",
     "gearbeitet",
-    "noch lange",
+    "viel",
     "Obwohl er müde war,"
    ],
    "r": [
-    "Obwohl er müde war, hat er noch lange gearbeitet."
+    "Obwohl er müde war, hat er viel gearbeitet."
    ],
    "e": "A oração com obwohl ocupa o primeiro lugar; hat, o segundo.",
    "inicio": "Obwohl er müde war,",

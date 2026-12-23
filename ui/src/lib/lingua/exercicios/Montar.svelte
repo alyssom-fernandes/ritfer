@@ -52,6 +52,10 @@
   const letras = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
   /** as letras estão certas e na ordem: o que sobrou foi o espaço ("an komme") */
   const partido = $derived(!!veredito && !veredito.ok && x.r.some((r) => letras(r) === letras(montada)));
+  const palavras = (s: string) => s.split(/\s+/).map(letras).sort().join(" ");
+  /** e o contrário: "aufstehe" numa peça só, onde são duas palavras */
+  const colado = $derived(!!x.verbo && !!veredito && !veredito.ok && motivo() === "ordem" && !x.r.some((r) => palavras(r) === palavras(montada)));
+  function motivo() { return erroDeMontar(ap.l, frase.map((n) => x.pecas[n]), x.r); }
   const outras = $derived(veredito ? x.r.filter((r) => r !== veredito!.r) : []);
   const tocar = (sozinho = false) => void ouvir(x.ar?.[Math.max(0, x.r.indexOf(veredito?.r ?? x.r[0]))] ?? (veredito && veredito.r !== x.r[0] ? undefined : x.a), veredito?.r ?? x.r[0], sozinho);
 
@@ -63,11 +67,19 @@
   }
   const noBanco = (n: number) => banco?.querySelector<HTMLElement>(`[data-n="${n}"]`);
   const naFrase = (n: number) => linha?.querySelector<HTMLElement>(`[data-n="${n}"]`);
+  /** Na tela baixa a frase tem duas linhas e rola por dentro: a peça nova fica à vista, e a página não se mexe. */
+  function mostra(p: HTMLElement | null | undefined) {
+    if (!p || !linha || linha.scrollHeight <= linha.clientHeight) return;
+    const a = linha.getBoundingClientRect(), b = p.getBoundingClientRect();
+    if (b.bottom > a.bottom - 8) linha.scrollTop += b.bottom - a.bottom + 10;
+    else if (b.top < a.top + 4) linha.scrollTop -= a.top + 4 - b.top;
+  }
   async function por(n: number, teclou = false) {
     if (veredito || n >= x.pecas.length || frase.includes(n)) return;
     const de = noBanco(n)?.getBoundingClientRect();
     frase = [...frase, n];
     await tick();
+    mostra(naFrase(n));
     voa(de, naFrase(n));
     // quem anda com Tab segue para a próxima peça livre, e não volta ao começo da página
     if (teclou) (banco?.querySelector<HTMLElement>("button:not(:disabled)") ?? conferir)?.focus();
@@ -88,7 +100,7 @@
     aoResponder({ ok: c.certo, escolhida: montada, certa: veredito.r, ...(c.certo ? {} : { detalhe: { erro: erroDeMontar(ap.l, pecas, x.r) } }) });
     tocar(true);
   }
-  const titulo = $derived(!veredito ? "" : veredito.ok ? "Certo" : partido ? "Aqui é uma palavra só" : erroDeMontar(ap.l, frase.map((n) => x.pecas[n]), x.r) === "ordem" ? "A ordem é outra" : "Quase: compare as peças");
+  const titulo = $derived(!veredito ? "" : veredito.ok ? "Certo" : partido ? "Aqui é uma palavra só" : colado ? "Aqui o verbo se separa" : motivo() === "ordem" ? "A ordem é outra" : "Quase: compare as peças");
   function tecla(e: KeyboardEvent) {
     if (veredito) teclado(e, { espaco: () => tocar(), enter: seguir });
     else teclado(e, { numero: (n) => void por(n), enter: frase.length > base ? responder : undefined, apagar: () => void tirar(frase.length - 1) });
@@ -165,5 +177,11 @@
     .lugar { height: 44px; }
     .inicio { min-height: 44px; font-size: 17px; }
     .verbo { margin-top: -4px; padding: 2px 9px; font-size: 16px; }
+  }
+  /* tela baixa: a frase ocupa duas linhas de peças, no máximo, e rola por dentro; a folga de 4px é do anel da casa */
+  @media (max-height: 38.75em) {
+    .px-monta > .mesa-frase { box-sizing: border-box; width: calc(100% + 8px); max-height: 108px; margin: -4px -4px 0; padding: 4px 4px 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+    .px-monta > .mesa-frase::-webkit-scrollbar { display: none; }
+    .molde { max-height: 94px; overflow: hidden; }
   }
 </style>

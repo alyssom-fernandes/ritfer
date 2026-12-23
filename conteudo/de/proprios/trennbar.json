@@ -310,20 +310,19 @@
   {
    "id": "t8-13",
    "nivel": "A1",
-   "pt": "Amanhã eu preciso levantar às seis.",
+   "pt": "Amanhã eu preciso levantar cedo.",
    "pecas": [
     "auf",
     "aufstehen",
     "morgen",
     "stehen",
     "muss",
-    "um sechs Uhr",
+    "früh",
     "ich"
    ],
    "r": [
-    "Morgen muss ich um sechs Uhr aufstehen.",
-    "Ich muss morgen um sechs Uhr aufstehen.",
-    "Um sechs Uhr muss ich morgen aufstehen."
+    "Morgen muss ich früh aufstehen.",
+    "Ich muss morgen früh aufstehen."
    ],
    "e": "Com muss, o outro verbo vai inteiro para o fim: aufstehen.",
    "verbo": "aufstehen",
@@ -610,20 +609,17 @@
   {
    "id": "t8-25",
    "nivel": "A2",
-   "pt": "No sábado eu arrumo o meu quarto.",
+   "pt": "Eu arrumo o meu quarto.",
    "pecas": [
     "auf",
-    "ich",
     "mein Zimmer",
     "aufräume",
-    "am Samstag",
+    "ich",
     "räume"
    ],
    "r": [
-    "Am Samstag räume ich mein Zimmer auf.",
-    "Ich räume am Samstag mein Zimmer auf.",
-    "Ich räume mein Zimmer am Samstag auf.",
-    "Mein Zimmer räume ich am Samstag auf."
+    "Ich räume mein Zimmer auf.",
+    "Mein Zimmer räume ich auf."
    ],
    "e": "Auf- se separa: räume fica em segundo, e auf fecha a frase.",
    "verbo": "aufräumen",
@@ -640,12 +636,11 @@
    "nivel": "B1",
    "pt": "Eu ligo quando chegar a Berlim.",
    "pecas": [
-    "komme",
-    "an",
-    "ankomme",
-    "in Berlin",
     "ich",
+    "in Berlin",
+    "komme",
     "wenn",
+    "ankomme",
     "Ich rufe an,"
    ],
    "r": [
@@ -666,11 +661,11 @@
    "nivel": "B1",
    "pt": "Ela está cansada porque levanta cedo.",
    "pecas": [
-    "aufsteht",
-    "früh",
     "auf",
-    "weil",
+    "aufsteht",
     "steht",
+    "weil",
+    "früh",
     "sie",
     "Sie ist müde,"
    ],
@@ -692,12 +687,12 @@
    "nivel": "B1",
    "pt": "Ele diz que o curso começa amanhã.",
    "pecas": [
+    "morgen",
     "anfängt",
+    "dass",
+    "der Kurs",
     "fängt",
     "an",
-    "der Kurs",
-    "morgen",
-    "dass",
     "Er sagt,"
    ],
    "r": [
@@ -717,17 +712,17 @@
   {
    "id": "t8-29",
    "nivel": "B1",
-   "pt": "Os turistas descobrem a cidade.",
+   "pt": "Nós descobrimos a cidade.",
    "pecas": [
     "entdecken",
-    "die Stadt",
     "ent",
+    "wir",
     "decken",
-    "die Touristen"
+    "die Stadt"
    ],
    "r": [
-    "Die Touristen entdecken die Stadt.",
-    "Die Stadt entdecken die Touristen."
+    "Wir entdecken die Stadt.",
+    "Die Stadt entdecken wir."
    ],
    "e": "Ent- não se separa: entdecken fica inteiro no segundo lugar.",
    "verbo": "entdecken",
@@ -743,11 +738,11 @@
    "nivel": "B1",
    "pt": "O professor explica a regra.",
    "pecas": [
-    "klärt",
     "er",
     "die Regel",
-    "erklärt",
-    "der Lehrer"
+    "klärt",
+    "der Lehrer",
+    "erklärt"
    ],
    "r": [
     "Der Lehrer erklärt die Regel.",
@@ -767,12 +762,12 @@
    "nivel": "B1",
    "pt": "Eu imagino a viagem.",
    "pecas": [
-    "stelle",
-    "vor",
+    "mir",
     "die Reise",
-    "vorstelle",
     "ich",
-    "mir"
+    "vorstelle",
+    "stelle",
+    "vor"
    ],
    "r": [
     "Ich stelle mir die Reise vor.",
@@ -794,10 +789,10 @@
    "pt": "No verão nós vamos nos mudar.",
    "pecas": [
     "um",
+    "ziehen",
     "umziehen",
     "im Sommer",
-    "wir",
-    "ziehen"
+    "wir"
    ],
    "r": [
     "Im Sommer ziehen wir um.",
@@ -818,9 +813,9 @@
    "nivel": "B1",
    "pt": "Ela propõe outra data.",
    "pecas": [
+    "vor",
     "vorschlägt",
     "sie",
-    "vor",
     "einen anderen Termin",
     "schlägt"
    ],
@@ -844,9 +839,9 @@
    "pt": "Eu me esqueci de ligar para você.",
    "pecas": [
     "anzurufen",
-    "anrufen",
     "zu",
     "dich",
+    "anrufen",
     "Ich habe vergessen,"
    ],
    "r": [
@@ -865,21 +860,17 @@
   {
    "id": "t8-35",
    "nivel": "B2",
-   "pt": "Hoje a diretora assina o contrato.",
+   "pt": "A diretora assina o contrato.",
    "pecas": [
+    "unter",
     "schreibt",
     "den Vertrag",
-    "unterschreibt",
-    "unter",
-    "heute",
-    "die Chefin"
+    "die Chefin",
+    "unterschreibt"
    ],
    "r": [
-    "Heute unterschreibt die Chefin den Vertrag.",
-    "Die Chefin unterschreibt heute den Vertrag.",
-    "Den Vertrag unterschreibt die Chefin heute.",
-    "Die Chefin unterschreibt den Vertrag heute.",
-    "Heute unterschreibt den Vertrag die Chefin."
+    "Die Chefin unterschreibt den Vertrag.",
+    "Den Vertrag unterschreibt die Chefin."
    ],
    "e": "Unter- às vezes se separa; em unterschreiben, assinar, fica colado.",
    "verbo": "unterschreiben",
@@ -895,10 +886,10 @@
    "nivel": "B2",
    "pt": "Eu traduzo o texto para o alemão.",
    "pecas": [
-    "übersetze",
-    "ins Deutsche",
     "setze",
+    "ins Deutsche",
     "den Text",
+    "übersetze",
     "über",
     "ich"
    ],

@@ -33,6 +33,8 @@
   const temElo = (n: number) => x.certas.includes(n) || livres.includes(n) || sobras.includes(n);
   const titulo = $derived(ok ? "Certo" : !varias ? `Você tocou em ${entre(escrito(marcadas))}` : faltou && sobrou ? "Umas sim, outras não" : faltou ? (faltou === 1 ? "Faltou uma" : `Faltaram ${faltou}`) : sobrou === 1 ? "Uma sobrou" : `${sobrou} sobraram`);
   const longa = $derived(alvo.length > 14);
+  /** os vãos são cortes dentro de uma palavra, e não ligações entre duas */
+  const cortes = $derived(!!x.vaos && !partes.some((p) => p.espaco));
   // a chave da palavra sozinha é `ap`; sem frase, é a do próprio item
   const tocar = (sozinho = false) => void ouvir(x.palavra && x.f ? x.ap : x.a, alvo, sozinho);
 
@@ -83,7 +85,7 @@
       {:else}<p class="v-frase px-palavra" class:media={longa} lang={tag}><span class="so-leitor">{alvo}</span><span aria-hidden="true">{#each partes as p, n (n)}{p.espaco ? " " : ""}<span class:forte={x.certas.includes(n)}>{p.t}</span>{/each}</span></p>{/if}
       <p class="v-traducao">{x.pt}</p>
       <p class="px-porque">{x.e}</p>
-      {#if x.vaos && (livres.length || sobrou)}<p class="legenda" aria-hidden="true">{#if sobrou}<span><span class="elo sobra">{@render traco(false)}</span>não se liga</span>{/if}{#if livres.length}<span><span class="elo livre">{@render traco(false)}</span>tanto faz</span>{/if}</p>{/if}
+      {#if x.vaos && (livres.length || sobrou)}<p class="legenda" aria-hidden="true">{#if sobrou}<span><span class="elo sobra">{@render traco(cortes)}</span>{cortes ? "não se corta" : "não se liga"}</span>{/if}{#if livres.length}<span><span class="elo livre">{@render traco(cortes)}</span>tanto faz</span>{/if}</p>{/if}
       {#if x.palavra && x.f}
         {@const f = x.f}
         <button class="exemplo" onclick={() => void ouvir(x.a, f)} aria-label="Ouvir: {f}"><Icone nome="som" tamanho={22} /><TextoLingua a={ap} t={f} /></button>
@@ -143,6 +145,8 @@
   .legenda { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; line-height: 1.4; color: var(--grafite); }
   .legenda .elo { width: 24px; margin-right: 7px; }
   .legenda .elo svg { bottom: 0; width: 24px; height: 11px; }
+  .legenda .elo:has(.corte) { width: 8px; margin-right: 6px; }
+  .legenda .elo svg.corte { bottom: -4px; width: 7px; height: 20px; }
   .forte { font-weight: 850; border-bottom: 4px solid var(--grifo); }
   .px-palavra span:not(.forte, .so-leitor, [aria-hidden]) { color: var(--grafite); }
   .exemplo { width: 100%; min-height: 48px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 620; line-height: 1.35; text-align: left; cursor: pointer; }

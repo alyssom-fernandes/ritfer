@@ -392,38 +392,37 @@
   {
    "id": "k9-23",
    "nivel": "B1",
-   "palavra": "Versicherungskarte",
-   "f": "Die Versicherungskarte ist neu.",
+   "palavra": "Monatskarte",
+   "f": "Die Monatskarte ist günstig.",
    "partes": [
-    "Ver",
-    "si",
-    "cherungs",
+    "Mo",
+    "nats",
     "kar",
     "te"
    ],
    "certas": [
-    2
+    1
    ],
-   "pt": "o cartão do seguro",
-   "e": "Versicherung, seguro, e Karte, cartão. O s só liga as duas.",
+   "pt": "o passe mensal",
+   "e": "Monat, mês, e Karte, bilhete: o bilhete do mês. O s só liga.",
    "vaos": true
   },
   {
    "id": "k9-24",
    "nivel": "B2",
-   "palavra": "Geschwindigkeitsbegrenzung",
-   "f": "Hier gilt eine Geschwindigkeitsbegrenzung.",
+   "palavra": "Steuererklärung",
+   "f": "Die Steuererklärung ist fertig.",
    "partes": [
-    "Geschwin",
-    "digkeits",
-    "be",
-    "grenzung"
+    "Steu",
+    "er",
+    "erklä",
+    "rung"
    ],
    "certas": [
     1
    ],
-   "pt": "o limite de velocidade",
-   "e": "Geschwindigkeit, velocidade, e Begrenzung, limite. O s só liga.",
+   "pt": "a declaração de imposto",
+   "e": "Steuer, imposto, e Erklärung, declaração. Cada parte tem o seu er.",
    "vaos": true
   },
   {
@@ -478,9 +477,9 @@
    "f": "Siehst du die Schildkröte?",
    "pt": "Você está vendo a tartaruga?",
    "o": [
-    "placa",
+    "caranguejo",
     "tartaruga",
-    "caranguejo"
+    "placa"
    ],
    "c": 1,
    "e": "Schild, escudo, e Kröte, sapo: o sapo de escudo.",
@@ -493,11 +492,11 @@
    "f": "Die Glühbirne ist kaputt.",
    "pt": "A lâmpada queimou.",
    "o": [
-    "pera",
+    "lâmpada",
     "fogueira",
-    "lâmpada"
+    "pera"
    ],
-   "c": 2,
+   "c": 0,
    "e": "Glühen, arder em brasa, e Birne, pera: é a forma dela.",
    "motor": "escolha"
   },
@@ -508,8 +507,8 @@
    "f": "Wo ist hier eine Tankstelle?",
    "pt": "Onde tem um posto de gasolina aqui?",
    "o": [
-    "ponto de ônibus",
     "aquário",
+    "ponto de ônibus",
     "posto de gasolina"
    ],
    "c": 2,
@@ -523,11 +522,11 @@
    "f": "Da kommt ein Krankenwagen.",
    "pt": "Vem vindo uma ambulância.",
    "o": [
-    "carro quebrado",
     "ambulância",
-    "enfermaria"
+    "enfermaria",
+    "carro quebrado"
    ],
-   "c": 1,
+   "c": 0,
    "e": "Kranke, doentes, e Wagen, carro: o carro dos doentes.",
    "motor": "escolha"
   },
@@ -538,11 +537,11 @@
    "f": "Haben Sie einen Stadtplan?",
    "pt": "A senhora tem um mapa da cidade?",
    "o": [
-    "mapa da cidade",
     "plano de governo",
+    "mapa da cidade",
     "muro da cidade"
    ],
-   "c": 0,
+   "c": 1,
    "e": "Stadt, cidade, e Plan, que aqui é mapa.",
    "motor": "escolha"
   },
@@ -553,11 +552,11 @@
    "f": "Der Arbeitgeber hat angerufen.",
    "pt": "O empregador ligou.",
    "o": [
-    "empregador",
     "empregado",
+    "empregador",
     "desempregado"
    ],
-   "c": 0,
+   "c": 1,
    "e": "Arbeit, trabalho, e Geber, quem dá: quem dá o trabalho.",
    "motor": "escolha"
   },
@@ -569,10 +568,10 @@
    "pt": "O remédio tem um efeito colateral.",
    "o": [
     "prazo de validade",
-    "efeito colateral",
-    "efeito rápido"
+    "efeito rápido",
+    "efeito colateral"
    ],
-   "c": 1,
+   "c": 2,
    "e": "Neben, ao lado, e Wirkung, efeito: o efeito que vem ao lado.",
    "motor": "escolha"
   },
@@ -583,11 +582,11 @@
    "f": "Wann hast du Feierabend?",
    "pt": "A que horas é o seu fim de expediente?",
    "o": [
-    "fim de expediente",
     "feriado",
-    "festa à noite"
+    "festa à noite",
+    "fim de expediente"
    ],
-   "c": 0,
+   "c": 2,
    "e": "Feier é festa, e Abend, noite; juntas, a hora de largar o trabalho.",
    "motor": "escolha"
   },

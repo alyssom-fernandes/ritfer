@@ -50,20 +50,20 @@
 
 <svelte:window onkeydown={tecla} />
 
-{#snippet lema()}<span lang={LINGUAS[ap.l].tag}>{x.lema}</span>{/snippet}
+{#snippet lema()}<span class="lema" lang={LINGUAS[ap.l].tag}>{x.lema}</span>{/snippet}
 
 <Mesa retorno={agora ? null : { estado: ok ? "certo" : "quase", titulo, anuncio: `${x.o[x.c]}: ${x.o2[x.c2]}. ${x.e}`, acao: seguir, rotulo }}>
   {#snippet topo()}<p class="px-como">{como}</p>{/snippet}
   {#snippet frente()}
-    <div class="px-frente" tabindex="-1">
+    <div class="px-frente" class:papel tabindex="-1">
       <Frase {ap} f={x.f} aberta={um === null} resposta={x.o[x.c]} />
       {#if primeira}
-        {#if papel}<p class="porque">Que papel tem {@render lema()}?</p>{/if}
+        {#if papel}<p class="porque">{@render lema()} Qual é o papel?</p>{/if}
         {#if traduz}<p class="v-traducao" role="status">{x.pt}</p>{:else}<button class="v-elo" onclick={() => (traduz = true)}>Em português</button>{/if}
       {:else}
         <div class="segunda" tabindex="-1" bind:this={pergunta}>
           {#if papel}<p class="v-traducao">{certo2 ? `Isso: ${x.o2[x.c2]}.` : `Aqui é ${entre(x.o2[x.c2])}.`}</p>
-          <p class="porque">E o artigo de {@render lema()}?</p>
+          <p class="porque">{@render lema()} E o artigo?</p>
           {:else}<p class="v-traducao">{certo1 ? "Isso." : `Você marcou ${diz(x.o[um ?? 0])}. Aqui é ${diz(x.o[x.c])}.`}</p>
           <p class="porque">Por quê?</p>{/if}
         </div>
@@ -95,11 +95,13 @@
   .passo.dois :global(.v-ops > button) { min-height: 62px; font-size: 20px; }
   .segunda { display: grid; gap: 6px; outline: none; }
   .porque { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 740; font-stretch: 107%; }
+  .lema { display: inline-block; margin-right: 4px; padding: 3px 10px; border-radius: 9px; background: var(--superficie-2); font-size: 19px; white-space: nowrap; }
   .motivo { margin: 0; }
   .motivo span { display: inline-block; padding: 5px 11px; border-radius: 9px; background: var(--superficie-2); font-size: 16px; line-height: 1.3; font-weight: 700; }
   @media (prefers-reduced-motion: no-preference) {
     .segunda, .passo.segundo > :global(*) { animation: px-entra 240ms var(--curva-entrada); }
     @keyframes px-entra { from { opacity: 0; transform: translateY(8px); } }
   }
+  @media (max-height: 43.75em) { .passo { min-height: 176px; } .passo.dois :global(.v-ops > button) { min-height: 56px; } .papel > :global(.v-frase.v-frase) { --maior: 27px; } }
   @media (max-height: 38.75em), (max-width: 22.5em) { .passo { min-height: 164px; } .passo.dois :global(.v-ops > button) { min-height: 52px; font-size: 18px; } }
 </style>
