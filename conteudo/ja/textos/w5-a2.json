@@ -1,0 +1,2334 @@
+[
+ {
+  "id": "direcoes-a2-01",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "山はどっち",
+  "titulo_pt": "Para que lado fica a montanha?",
+  "lugar": "神戸",
+  "nomes": [],
+  "vozes": {
+   "旅行者": "m",
+   "地元の人": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "旅行者",
+    "f": [
+     [
+      "すみません、駅の北口はどっちですか。",
+      "Com licença, para que lado fica a saída norte da estação?"
+     ]
+    ]
+   },
+   {
+    "q": "地元の人",
+    "f": [
+     [
+      "北ですか。",
+      "Norte?"
+     ],
+     [
+      "神戸では、山があるほうが北ですよ。",
+      "Aqui em Kobe, o lado da montanha é o norte."
+     ],
+     [
+      "海があるほうが南です。",
+      "O lado do mar é o sul."
+     ],
+     [
+      "だから、みんな「山側」「海側」と言います。",
+      "Por isso todo mundo fala “lado da montanha” e “lado do mar”."
+     ]
+    ]
+   },
+   {
+    "q": "旅行者",
+    "f": [
+     [
+      "へえ、便利ですね。",
+      "Olha, que prático."
+     ],
+     [
+      "じゃあ、北口は山側ですね。",
+      "Então a saída norte é do lado da montanha."
+     ]
+    ]
+   },
+   {
+    "q": "地元の人",
+    "f": [
+     [
+      "はい、まっすぐ行って、2つ目の角を右に曲がってください。",
+      "Isso, siga reto e vire à direita na segunda esquina."
+     ]
+    ]
+   },
+   {
+    "q": "旅行者",
+    "f": [
+     [
+      "ありがとうございます。",
+      "Muito obrigado."
+     ],
+     [
+      "あの、山はどこですか。",
+      "Mas... onde está a montanha?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "今日は朝から霧です。",
+      "Hoje tem neblina desde cedo."
+     ],
+     [
+      "ビルの上は真っ白で、何も見えません。",
+      "Acima dos prédios está tudo branco, não se vê nada."
+     ]
+    ]
+   },
+   {
+    "q": "地元の人",
+    "f": [
+     [
+      "あれ、本当ですね。",
+      "Ué, é mesmo."
+     ],
+     [
+      "山が見えないから、私も今、ちょっとわからなくなりました。",
+      "Sem ver a montanha, agora até eu fiquei meio perdida."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "北口",
+    "pt": "saída norte"
+   },
+   {
+    "t": "角",
+    "pt": "esquina"
+   },
+   {
+    "t": "曲がって",
+    "pt": "vire"
+   },
+   {
+    "t": "霧",
+    "pt": "neblina"
+   },
+   {
+    "t": "真っ白",
+    "pt": "branquinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o viajante procura?",
+    "o": [
+     "Um mirante na montanha",
+     "O porto da cidade",
+     "A saída norte da estação"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em Kobe, onde fica o norte?",
+    "o": [
+     "Do lado da montanha",
+     "Do lado do mar",
+     "Na saída da segunda esquina"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a moradora se confunde no fim?",
+    "o": [
+     "Ela é nova na cidade",
+     "A neblina esconde o ponto de referência dela",
+     "O viajante mostrou um mapa errado"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-02",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "上がってください",
+  "titulo_pt": "Pode subir",
+  "lugar": "京都",
+  "nomes": [
+   "梨花",
+   "良子"
+  ],
+  "vozes": {
+   "梨花": "f",
+   "良子": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "梨花",
+    "f": [
+     [
+      "もしもし、良子？",
+      "Alô, Yoshiko?"
+     ],
+     [
+      "今、地下鉄を降りたよ。",
+      "Acabei de descer do metrô."
+     ],
+     [
+      "喫茶店はどこ？",
+      "Cadê o café?"
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "駅を出て、そのまま烏丸通を上がって。",
+      "Saindo da estação, é só subir a avenida Karasuma."
+     ],
+     [
+      "2つ目の角を左に曲がって。すぐだから。",
+      "Vira à esquerda na segunda esquina, é logo ali."
+     ]
+    ]
+   },
+   {
+    "q": "梨花",
+    "f": [
+     [
+      "上がるの？",
+      "Subir?"
+     ],
+     [
+      "わかった。",
+      "Tá bom."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "10分後、梨花からまた電話が来た。",
+      "Dez minutos depois, a Rika liga de novo."
+     ]
+    ]
+   },
+   {
+    "q": "梨花",
+    "f": [
+     [
+      "ねえ、今、ビルの4階にいるんだけど、喫茶店がないよ。",
+      "Ó, estou no quarto andar de um prédio e não tem café nenhum."
+     ],
+     [
+      "歯医者しかない。",
+      "Só tem um dentista."
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "4階？",
+      "Quarto andar?"
+     ],
+     [
+      "どうして階段を上ったの？",
+      "Por que você subiu a escada?"
+     ]
+    ]
+   },
+   {
+    "q": "梨花",
+    "f": [
+     [
+      "だって、上がってって言ったでしょう。",
+      "Ué, você não falou pra subir?"
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "京都の「上がる」は、北へ行くことなの。",
+      "Em Kyoto, “subir” quer dizer ir para o norte."
+     ],
+     [
+      "ビルを出て、もっと北へ歩いて。",
+      "Sai do prédio e anda mais para o norte."
+     ],
+     [
+      "早く下りてきて。",
+      "Desce logo."
+     ],
+     [
+      "コーヒーが冷めるよ。",
+      "O café vai esfriar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "地下鉄",
+    "pt": "metrô"
+   },
+   {
+    "t": "喫茶店",
+    "pt": "café, cafeteria"
+   },
+   {
+    "t": "階段",
+    "pt": "escada"
+   },
+   {
+    "t": "歯医者",
+    "pt": "dentista"
+   },
+   {
+    "t": "冷める",
+    "pt": "esfriar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Rika está tentando fazer?",
+    "o": [
+     "Marcar uma consulta no dentista",
+     "Chegar ao café onde a amiga está",
+     "Pegar o metrô para o norte"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Rika está na segunda ligação?",
+    "o": [
+     "Dentro do metrô",
+     "Na porta do café",
+     "No quarto andar de um prédio"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Yoshiko quis dizer com “subir”?",
+    "o": [
+     "Seguir a rua para o norte",
+     "Subir até o quarto andar",
+     "Andar até o alto de um morro"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-03",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "番号の石",
+  "titulo_pt": "As pedras numeradas",
+  "lugar": "熊本",
+  "nomes": [],
+  "vozes": {
+   "観光客": "f",
+   "おじいさん": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "観光客",
+    "f": [
+     [
+      "すみません、熊本城の入り口へ行きたいんですが。",
+      "Com licença, eu queria chegar à entrada do castelo de Kumamoto."
+     ]
+    ]
+   },
+   {
+    "q": "おじいさん",
+    "f": [
+     [
+      "ああ、この道をまっすぐ行ってください。",
+      "Ah, siga reto por esta rua."
+     ],
+     [
+      "橋を渡ってください。",
+      "Atravesse a ponte."
+     ],
+     [
+      "左に広い場所があります。",
+      "À esquerda tem uma área grande."
+     ],
+     [
+      "そこに石がたくさん並んでいます。",
+      "Lá tem um monte de pedras enfileiradas."
+     ]
+    ]
+   },
+   {
+    "q": "観光客",
+    "f": [
+     [
+      "石ですか。",
+      "Pedras?"
+     ]
+    ]
+   },
+   {
+    "q": "おじいさん",
+    "f": [
+     [
+      "ええ、一つ一つに番号が書いてあるんです。",
+      "Isso, cada uma tem um número pintado."
+     ],
+     [
+      "お城の壁の石で、直すのを待っています。",
+      "São pedras da muralha, esperando o conserto."
+     ],
+     [
+      "番号を見ながら歩いて、「200」の前で右に曲がってください。",
+      "Vá olhando os números e, em frente à “200”, vire à direita."
+     ]
+    ]
+   },
+   {
+    "q": "観光客",
+    "f": [
+     [
+      "わかりやすいですね。",
+      "Que fácil."
+     ],
+     [
+      "友だちにもこの道を教えます。",
+      "Vou ensinar esse caminho a uma amiga."
+     ],
+     [
+      "来年来ると言っていたから。",
+      "Ela disse que vem no ano que vem."
+     ]
+    ]
+   },
+   {
+    "q": "おじいさん",
+    "f": [
+     [
+      "あ、それは困ったな。",
+      "Ih, aí complica."
+     ],
+     [
+      "石は毎月、少しずつ壁に帰っていくんです。",
+      "Todo mês algumas pedras voltam para a muralha."
+     ],
+     [
+      "来年、「200」はもう壁の中かもしれませんよ。",
+      "No ano que vem a “200” talvez já esteja lá em cima."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "入り口",
+    "pt": "entrada"
+   },
+   {
+    "t": "橋",
+    "pt": "ponte"
+   },
+   {
+    "t": "番号",
+    "pt": "número"
+   },
+   {
+    "t": "直す",
+    "pt": "consertar"
+   },
+   {
+    "t": "壁",
+    "pt": "muralha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a turista quer?",
+    "o": [
+     "Chegar à entrada do castelo",
+     "Comprar uma pedra de lembrança",
+     "Encontrar uma amiga na ponte"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde ela deve virar à direita?",
+    "o": [
+     "Antes de atravessar a ponte",
+     "Em frente à pedra de número 200",
+     "Na entrada da área grande"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o caminho não vai servir para a amiga?",
+    "o": [
+     "A ponte vai ser fechada no ano que vem",
+     "O castelo vai mudar de entrada",
+     "As pedras de referência estão voltando para a muralha"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-04",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "cena",
+  "titulo": "浴衣の人について",
+  "titulo_pt": "Atrás de quem está de yukata",
+  "lugar": "松山",
+  "nomes": [
+   "千尋"
+  ],
+  "vozes": {
+   "千尋": "f",
+   "おばあさん": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "夜の道後は、浴衣の人が多い。",
+      "À noite, em Dōgo, há muita gente de yukata."
+     ],
+     [
+      "千尋は温泉の場所を知らない。",
+      "A Chihiro não sabe onde ficam as termas."
+     ],
+     [
+      "そのとき、知らないおばあさんが声をかけた。",
+      "Nisso, uma senhora desconhecida puxa conversa."
+     ]
+    ]
+   },
+   {
+    "q": "おばあさん",
+    "f": [
+     [
+      "すみません、温泉はどちらでしょうか。",
+      "Com licença, para que lado ficam as termas?"
+     ]
+    ]
+   },
+   {
+    "q": "千尋",
+    "f": [
+     [
+      "私も行くところです。",
+      "Eu também estou indo."
+     ],
+     [
+      "一緒に行きましょう。",
+      "Vamos juntas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "千尋は、タオルを持った家族について歩いた。",
+      "A Chihiro foi seguindo uma família com toalhas."
+     ],
+     [
+      "角を2つ曲がって、坂を上った。",
+      "Viraram duas esquinas e subiram uma ladeira."
+     ],
+     [
+      "家族は、小さい旅館に入っていった。",
+      "A família entrou numa pousada pequena."
+     ],
+     [
+      "お風呂から帰る人たちだったのだ。",
+      "Eles estavam voltando do banho, não indo."
+     ]
+    ]
+   },
+   {
+    "q": "千尋",
+    "f": [
+     [
+      "ごめんなさい、温泉じゃありませんでした。",
+      "Desculpe, não eram as termas."
+     ]
+    ]
+   },
+   {
+    "q": "おばあさん",
+    "f": [
+     [
+      "あら、ここは私の旅館です。",
+      "Olha, esta é a minha pousada."
+     ],
+     [
+      "出てから30分も、帰り道を探していたの。",
+      "Fazia meia hora que eu procurava o caminho de volta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "浴衣",
+    "pt": "quimono leve"
+   },
+   {
+    "t": "坂",
+    "pt": "ladeira"
+   },
+   {
+    "t": "旅館",
+    "pt": "pousada japonesa"
+   },
+   {
+    "t": "お風呂",
+    "pt": "o banho"
+   },
+   {
+    "t": "帰り道",
+    "pt": "o caminho de volta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Chihiro tenta encontrar?",
+    "o": [
+     "A pousada onde está hospedada",
+     "Uma loja de toalhas",
+     "As termas"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem Chihiro resolve seguir?",
+    "o": [
+     "Uma família com toalhas",
+     "Um homem com um mapa",
+     "Um funcionário da pousada"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a senhora fica contente com o erro?",
+    "o": [
+     "Ganhou um banho na pousada",
+     "Acabou reencontrando a própria pousada",
+     "A pousada tem termas melhores"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-05",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "relato",
+  "titulo": "モノレールの下",
+  "titulo_pt": "Embaixo do monotrilho",
+  "lugar": "立川",
+  "nomes": [
+   "和樹"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "和樹は、大きい公園へコスモスを見に行くことにした。",
+      "O Kazuki resolveu ir ao parque grande ver os cosmos."
+     ],
+     [
+      "立川の駅で、駅員に道を聞いた。",
+      "Na estação de Tachikawa, pediu informação a um funcionário."
+     ],
+     [
+      "駅員は「北口を出て、モノレールの下を歩いてください」と言った。",
+      "O funcionário disse: “Saia pelo norte e ande por baixo do monotrilho”."
+     ],
+     [
+      "和樹は駅を出て、すぐに上を見た。",
+      "O Kazuki saiu e logo olhou para cima."
+     ],
+     [
+      "モノレールがある。",
+      "Lá estava o monotrilho."
+     ],
+     [
+      "だから、その下を歩いた。",
+      "Então foi andando por baixo dele."
+     ],
+     [
+      "30分歩いた。それでも花はない。",
+      "Vinte, trinta minutos de caminhada, e nada de flor."
+     ],
+     [
+      "実は、和樹が出たのは南口だった。",
+      "Na verdade, ele tinha saído pelo sul."
+     ],
+     [
+      "モノレールは南にも続いているのだ。",
+      "O monotrilho continua para o sul também."
+     ],
+     [
+      "最後に着いたのは、大学の前だった。",
+      "Acabou chegando à porta de uma universidade."
+     ],
+     [
+      "ちょうど学生の祭りの日だった。",
+      "Era justo dia de festa dos estudantes."
+     ],
+     [
+      "和樹は焼きそばを2皿食べて、歌を聞いた。",
+      "O Kazuki comeu dois pratos de yakisoba e ouviu música."
+     ],
+     [
+      "コスモスは来週でもいい。",
+      "Os cosmos podem esperar até a semana que vem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "駅員",
+    "pt": "funcionário da estação"
+   },
+   {
+    "t": "北口",
+    "pt": "saída norte"
+   },
+   {
+    "t": "南口",
+    "pt": "saída sul"
+   },
+   {
+    "t": "祭り",
+    "pt": "festa"
+   },
+   {
+    "t": "焼きそば",
+    "pt": "macarrão frito"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para onde o Kazuki queria ir?",
+    "o": [
+     "Para a festa de uma universidade",
+     "Para um parque com flores",
+     "Para a casa de um estudante"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual foi o erro dele?",
+    "o": [
+     "Pegou o monotrilho errado",
+     "Entendeu outro nome de parque",
+     "Saiu pela porta sul"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como terminou o dia?",
+    "o": [
+     "Aproveitou uma festa em vez de ver flores",
+     "Voltou para casa com fome",
+     "Viu os cosmos já no fim da tarde"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-06",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "mensagem",
+  "titulo": "雪の日の目印",
+  "titulo_pt": "A referência nos dias de neve",
+  "lugar": "青森",
+  "nomes": [
+   "奈緒"
+  ],
+  "vozes": {
+   "孫": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "孫",
+    "f": [
+     [
+      "奈緒へ、おばあちゃんの家までの道を書くね。",
+      "Vou te escrever o caminho até a casa da vó."
+     ],
+     [
+      "バスは「神社前」で降りて。",
+      "Desce do ônibus em “Frente do Santuário”."
+     ],
+     [
+      "道を渡って、まっすぐ歩いてね。",
+      "Atravessa e segue reto."
+     ],
+     [
+      "いつもは、赤いポストの角を右に曲がるんだけど、今週は雪がすごいの。",
+      "Normalmente vira à direita na caixa de correio vermelha, mas esta semana tem neve demais."
+     ],
+     [
+      "ポストは雪の下だと思う。",
+      "Acho que a caixa está debaixo dela."
+     ],
+     [
+      "屋根の青い家もあるけど、今は全部の屋根が白いよ。",
+      "Tem uma casa de telhado azul, mas agora todo telhado está branco."
+     ],
+     [
+      "だから、バスを降りるときに、私に電話して。",
+      "Então me liga quando for descer do ônibus."
+     ],
+     [
+      "おじいちゃんが角に立って、長いシャベルを上げるから。",
+      "O vô vai ficar na esquina levantando uma pá comprida."
+     ],
+     [
+      "それが目印です。",
+      "Essa é a referência."
+     ],
+     [
+      "追伸。",
+      "P.S."
+     ],
+     [
+      "おじいちゃんは、もう外に立っています。",
+      "O vô já está lá fora."
+     ],
+     [
+      "まだ朝の8時で、あなたのバスは午後3時なんだけど。",
+      "São oito da manhã, e o seu ônibus é só às três da tarde."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "神社",
+    "pt": "santuário"
+   },
+   {
+    "t": "渡って",
+    "pt": "atravessa"
+   },
+   {
+    "t": "屋根",
+    "pt": "telhado"
+   },
+   {
+    "t": "目印",
+    "pt": "ponto de referência"
+   },
+   {
+    "t": "追伸",
+    "pt": "P.S."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata a mensagem?",
+    "o": [
+     "De como chegar à casa da avó",
+     "De como tirar neve do telhado",
+     "De uma encomenda no correio"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a caixa de correio não serve esta semana?",
+    "o": [
+     "Foi pintada de branco",
+     "Deve estar coberta de neve",
+     "Mudaram de lugar"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o avô está fazendo de exagerado?",
+    "o": [
+     "Tirando neve de todos os telhados",
+     "Indo buscar a pessoa de ônibus",
+     "Esperando na rua muitas horas antes"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-07",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "instrucoes",
+  "titulo": "茶畑の歩き方",
+  "titulo_pt": "Como andar pelos campos de chá",
+  "lugar": "静岡",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "お茶の祭りに来る皆様へ。",
+      "A quem vem à festa do chá."
+     ],
+     [
+      "駅から会場まで、歩いて25分です。",
+      "Da estação até o local são 25 minutos a pé."
+     ],
+     [
+      "まず、駅を出て左へ進んでください。",
+      "Primeiro, saia da estação e siga para a esquerda."
+     ],
+     [
+      "川を渡ってください。その先は道の両側が茶畑です。",
+      "Atravesse o rio: dali em diante há campos de chá dos dois lados."
+     ],
+     [
+      "坂を上って、古い倉庫の角を右に曲がってください。",
+      "Suba a ladeira e vire à direita no canto do velho depósito."
+     ],
+     [
+      "畑には、背の高い扇風機がたくさん立っています。",
+      "Nos campos há muitos ventiladores altos em postes."
+     ],
+     [
+      "寒い朝に、お茶の葉を守るためのものです。",
+      "Servem para proteger as folhas de chá nas manhãs frias."
+     ],
+     [
+      "去年の案内には「扇風機を右に曲がる」と書きました。",
+      "No guia do ano passado escrevemos “vire à direita no ventilador”."
+     ],
+     [
+      "扇風機は全部で300本以上あります。",
+      "São mais de 300 ventiladores."
+     ],
+     [
+      "多くの方が、夕方まで帰ってきませんでした。",
+      "Muita gente só voltou no fim da tarde."
+     ],
+     [
+      "今年は、青い扇風機を1本だけ立てました。",
+      "Este ano colocamos um único ventilador azul."
+     ],
+     [
+      "会場はその下です。",
+      "O local é embaixo dele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "会場",
+    "pt": "local do evento"
+   },
+   {
+    "t": "茶畑",
+    "pt": "campo de chá"
+   },
+   {
+    "t": "倉庫",
+    "pt": "depósito"
+   },
+   {
+    "t": "扇風機",
+    "pt": "ventilador"
+   },
+   {
+    "t": "葉",
+    "pt": "folha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que servem as instruções?",
+    "o": [
+     "Para cuidar das folhas de chá",
+     "Para instalar ventiladores",
+     "Para chegar à festa do chá"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para que servem os ventiladores nos campos?",
+    "o": [
+     "Proteger o chá no frio",
+     "Refrescar os visitantes",
+     "Secar as folhas colhidas"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que há um ventilador azul este ano?",
+    "o": [
+     "Os antigos quebraram no inverno",
+     "Os outros eram iguais demais e confundiam",
+     "O azul protege melhor as folhas"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-08",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "diario",
+  "titulo": "碁盤の町",
+  "titulo_pt": "A cidade em tabuleiro",
+  "lugar": "京都",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "京都に引っ越して1週間。",
+      "Uma semana desde que me mudei para Kyoto."
+     ],
+     [
+      "道はまっすぐだから、簡単だと思っていた。",
+      "Achei que seria fácil, porque as ruas são retas."
+     ],
+     [
+      "ところが、どの角も同じに見える。",
+      "Só que toda esquina parece igual."
+     ],
+     [
+      "今日は会社の帰りに、1時間も迷った。",
+      "Hoje, voltando do trabalho, fiquei uma hora perdido."
+     ],
+     [
+      "和菓子屋の前を3回通った。",
+      "Passei três vezes pela mesma doceria."
+     ],
+     [
+      "4回目に、店のおじいさんが出てきた。",
+      "Na quarta, o senhor da loja saiu."
+     ],
+     [
+      "住所を見せたとき、おじいさんは急に歌い始めた。",
+      "Quando mostrei o endereço, ele de repente começou a cantar."
+     ],
+     [
+      "京都の子どもは、この歌で通りの名前を覚えると言う。",
+      "Diz que é com essa música que as crianças daqui decoram o nome das ruas."
+     ],
+     [
+      "歌の順番のとおりに歩いて、やっと家に着いた。",
+      "Andei na ordem da música e cheguei em casa."
+     ],
+     [
+      "夜、歌をノートに書いた。",
+      "À noite anotei a letra no caderno."
+     ],
+     [
+      "明日から迷わない。",
+      "A partir de amanhã não me perco mais."
+     ],
+     [
+      "問題は、歌がまだ頭から出ていかないことだ。",
+      "O problema é que a música ainda não saiu da minha cabeça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "引っ越して",
+    "pt": "mudar de casa"
+   },
+   {
+    "t": "迷った",
+    "pt": "me perdi"
+   },
+   {
+    "t": "通った",
+    "pt": "passei"
+   },
+   {
+    "t": "住所",
+    "pt": "endereço"
+   },
+   {
+    "t": "順番",
+    "pt": "ordem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o diário?",
+    "o": [
+     "Começar um curso de canto",
+     "Aprender a se achar numa cidade nova",
+     "Procurar uma doceria famosa"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o senhor da loja faz para ajudar?",
+    "o": [
+     "Desenha um mapa no caderno",
+     "Leva a pessoa até em casa",
+     "Canta uma música com os nomes das ruas"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é o novo problema no fim?",
+    "o": [
+     "A música não sai da cabeça",
+     "O caderno ficou na loja",
+     "O caminho do trabalho mudou"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-01",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "新青森の弁当",
+  "titulo_pt": "A marmita de Shin-Aomori",
+  "lugar": "青森",
+  "nomes": [
+   "貴之"
+  ],
+  "vozes": {
+   "貴之": "m",
+   "駅員": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "貴之",
+    "f": [
+     [
+      "すみません、この新幹線は青森の駅に行きますか。",
+      "Com licença, este trem-bala vai até a estação de Aomori?"
+     ]
+    ]
+   },
+   {
+    "q": "駅員",
+    "f": [
+     [
+      "いいえ、新幹線はここ、新青森までです。",
+      "Não, o trem-bala só vai até aqui, Shin-Aomori."
+     ],
+     [
+      "青森駅へは、3番線の電車に乗り換えてください。",
+      "Para a estação de Aomori, faça baldeação no trem da plataforma 3."
+     ]
+    ]
+   },
+   {
+    "q": "貴之",
+    "f": [
+     [
+      "次の電車は何時ですか。",
+      "A que horas é o próximo?"
+     ]
+    ]
+   },
+   {
+    "q": "駅員",
+    "f": [
+     [
+      "40分後です。",
+      "Daqui a 40 minutos."
+     ]
+    ]
+   },
+   {
+    "q": "貴之",
+    "f": [
+     [
+      "じゃあ、駅弁を買う時間がありますね。",
+      "Então dá tempo de comprar uma marmita."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "貴之はホタテの弁当を買って、ベンチに座った。",
+      "O Takayuki comprou uma marmita de vieiras e sentou num banco."
+     ],
+     [
+      "とてもおいしかったから、ゆっくり食べた。",
+      "Estava tão boa que ele comeu devagar."
+     ],
+     [
+      "最後の一口のとき、電車のドアが閉まった。",
+      "No último bocado, a porta do trem se fechou."
+     ]
+    ]
+   },
+   {
+    "q": "駅員",
+    "f": [
+     [
+      "お客様、今の電車でしたよ。",
+      "Senhor, era aquele o seu trem."
+     ],
+     [
+      "次は1時間後です。",
+      "O próximo é só daqui a uma hora."
+     ]
+    ]
+   },
+   {
+    "q": "貴之",
+    "f": [
+     [
+      "ちょうどよかった。",
+      "Veio a calhar."
+     ],
+     [
+      "カニの弁当も食べてみたかったんです。",
+      "Eu queria mesmo provar a de caranguejo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "番線",
+    "pt": "plataforma"
+   },
+   {
+    "t": "乗り換えて",
+    "pt": "faça baldeação"
+   },
+   {
+    "t": "駅弁",
+    "pt": "marmita de estação"
+   },
+   {
+    "t": "ホタテ",
+    "pt": "vieira"
+   },
+   {
+    "t": "一口",
+    "pt": "bocado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para onde o Takayuki quer ir?",
+    "o": [
+     "Para a estação de Aomori",
+     "Para Shin-Aomori",
+     "Para o mercado de peixe"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele precisa fazer?",
+    "o": [
+     "Esperar outro trem-bala",
+     "Trocar de trem na plataforma 3",
+     "Pegar um táxi na saída"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não se importa de perder o trem?",
+    "o": [
+     "O próximo trem é mais barato",
+     "Uma vieira caiu no chão",
+     "Ganhou tempo para outra marmita"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-02",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "運転手さんはいない",
+  "titulo_pt": "Não tem maquinista",
+  "lugar": "神戸",
+  "nomes": [],
+  "vozes": {
+   "お母さん": "f",
+   "子ども": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "子ども",
+    "f": [
+     [
+      "お母さん、一番前の席があいてる！",
+      "Mãe, o primeiro banco está vago!"
+     ],
+     [
+      "座ってもいい？",
+      "Posso sentar?"
+     ]
+    ]
+   },
+   {
+    "q": "お母さん",
+    "f": [
+     [
+      "いいよ。",
+      "Pode."
+     ],
+     [
+      "でも、立たないでね。",
+      "Mas não fica em pé, hein."
+     ]
+    ]
+   },
+   {
+    "q": "子ども",
+    "f": [
+     [
+      "あれ、運転手さんがいない。",
+      "Ué, não tem maquinista."
+     ],
+     [
+      "どうして動くの？",
+      "Como é que anda?"
+     ]
+    ]
+   },
+   {
+    "q": "お母さん",
+    "f": [
+     [
+      "この電車は、コンピューターが運転するの。",
+      "Esse trem quem dirige é o computador."
+     ]
+    ]
+   },
+   {
+    "q": "子ども",
+    "f": [
+     [
+      "じゃあ、ぼくが運転してもいい？",
+      "Então posso dirigir eu?"
+     ]
+    ]
+   },
+   {
+    "q": "お母さん",
+    "f": [
+     [
+      "いいけど、仕事だから、最後まで頑張ってね。",
+      "Pode, mas é trabalho: tem que ir até o fim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "子どもは、駅に着くたびに「右のドアが開きます」と言った。",
+      "A cada estação, o menino anunciava: “As portas da direita vão abrir”."
+     ],
+     [
+      "橋の上では「海をご覧ください」と言った。",
+      "Na ponte, dizia: “Apreciem o mar”."
+     ],
+     [
+      "後ろの席のおじさんは、本当に海を見た。",
+      "O senhor do banco de trás olhou mesmo o mar."
+     ]
+    ]
+   },
+   {
+    "q": "お母さん",
+    "f": [
+     [
+      "運転手さん、終点ですよ。",
+      "Senhor maquinista, é o ponto final."
+     ],
+     [
+      "降りますよ。",
+      "Vamos descer."
+     ]
+    ]
+   },
+   {
+    "q": "子ども",
+    "f": [
+     [
+      "だめ。",
+      "Não posso."
+     ],
+     [
+      "ぼくは帰りも仕事だから。",
+      "A volta também é meu turno."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "運転手",
+    "pt": "maquinista"
+   },
+   {
+    "t": "運転する",
+    "pt": "dirigir"
+   },
+   {
+    "t": "開きます",
+    "pt": "abrem"
+   },
+   {
+    "t": "橋",
+    "pt": "ponte"
+   },
+   {
+    "t": "終点",
+    "pt": "ponto final"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o menino faz no trem?",
+    "o": [
+     "Procura o maquinista de verdade",
+     "Dorme no colo da mãe",
+     "Brinca de maquinista no primeiro banco"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que não há maquinista?",
+    "o": [
+     "O trem é dirigido por computador",
+     "Ele desceu na estação anterior",
+     "O trem está parado no pátio"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o menino não quer descer?",
+    "o": [
+     "Quer ver o mar mais de perto",
+     "Acha que ainda tem a viagem de volta para conduzir",
+     "Esqueceu algo no banco de trás"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-03",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "1万円の朝",
+  "titulo_pt": "A manhã da nota de 10.000",
+  "lugar": "熊本",
+  "nomes": [
+   "宏"
+  ],
+  "vozes": {
+   "宏": "m",
+   "運転手": "m",
+   "おばあさん": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "熊本の市電は、降りるときにお金を払う。",
+      "No bonde de Kumamoto, paga-se ao descer."
+     ],
+     [
+      "宏は旅行で来た。",
+      "O Hiroshi está de viagem."
+     ],
+     [
+      "財布には1万円札しかない。",
+      "Na carteira só tem uma nota de 10.000 ienes."
+     ]
+    ]
+   },
+   {
+    "q": "宏",
+    "f": [
+     [
+      "すみません、これで払えますか。",
+      "Com licença, dá para pagar com isto?"
+     ]
+    ]
+   },
+   {
+    "q": "運転手",
+    "f": [
+     [
+      "すみません、車内の両替は1000円札だけなんです。",
+      "Desculpe, aqui dentro só trocamos nota de 1000."
+     ]
+    ]
+   },
+   {
+    "q": "宏",
+    "f": [
+     [
+      "困ったな。",
+      "E agora?"
+     ],
+     [
+      "次で乗り換えて、空港のバスに乗らなきゃいけないんです。",
+      "Tenho que descer e pegar o ônibus do aeroporto."
+     ]
+    ]
+   },
+   {
+    "q": "おばあさん",
+    "f": [
+     [
+      "はい、200円。",
+      "Toma, 200 ienes."
+     ],
+     [
+      "これで降りなさい。",
+      "Desce com isso."
+     ]
+    ]
+   },
+   {
+    "q": "宏",
+    "f": [
+     [
+      "えっ、でも、このお金はどうやって返しますか。",
+      "Nossa, mas como eu devolvo?"
+     ],
+     [
+      "明日はもう東京なんです。",
+      "Amanhã já estou em Tóquio."
+     ]
+    ]
+   },
+   {
+    "q": "おばあさん",
+    "f": [
+     [
+      "私は毎週火曜日、この電車で病院の友だちに会いに行くの。",
+      "Toda terça eu pego este bonde para visitar uma amiga."
+     ],
+     [
+      "次に熊本に来るときは、火曜日に乗ってください。",
+      "Quando voltar a Kumamoto, ande de bonde numa terça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "市電",
+    "pt": "bonde"
+   },
+   {
+    "t": "1万円札",
+    "pt": "nota de 10.000"
+   },
+   {
+    "t": "車内",
+    "pt": "dentro do veículo"
+   },
+   {
+    "t": "両替",
+    "pt": "troca de dinheiro"
+   },
+   {
+    "t": "返しますか",
+    "pt": "devolver"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema do Hiroshi?",
+    "o": [
+     "Perdeu a carteira no bonde",
+     "Não tem dinheiro trocado para o bonde",
+     "Pegou o bonde na direção errada"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que nota o motorista consegue trocar?",
+    "o": [
+     "A de 10.000 ienes",
+     "Nenhuma, só moedas",
+     "A de 1000 ienes"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o Hiroshi poderá pagar a senhora?",
+    "o": [
+     "Voltando à cidade e pegando o bonde numa terça",
+     "Mandando o dinheiro de Tóquio",
+     "Entregando ao motorista do ônibus"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-04",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "cena",
+  "titulo": "手で回す機関車",
+  "titulo_pt": "A locomotiva virada no braço",
+  "lugar": "松山",
+  "nomes": [
+   "大地"
+  ],
+  "vozes": {
+   "大地": "m",
+   "車掌": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "松山の町には、昔の汽車の形をした電車が走っている。",
+      "Em Matsuyama circula um trem com o formato de uma antiga maria-fumaça."
+     ],
+     [
+      "終点に着くと、この小さい機関車は向きを変える。",
+      "No ponto final, a pequena locomotiva precisa mudar de direção."
+     ],
+     [
+      "線路の上で、運転手と車掌が手で回すのだ。",
+      "Sobre o trilho, o maquinista e a condutora a giram no braço."
+     ],
+     [
+      "大地はそれを初めて見た。",
+      "É a primeira vez que o Daichi vê isso."
+     ]
+    ]
+   },
+   {
+    "q": "大地",
+    "f": [
+     [
+      "すごい！",
+      "Que incrível!"
+     ],
+     [
+      "写真を撮ってもいいですか。",
+      "Posso tirar foto?"
+     ]
+    ]
+   },
+   {
+    "q": "車掌",
+    "f": [
+     [
+      "どうぞ。",
+      "Pode."
+     ],
+     [
+      "でも、線路の中に入ってはいけませんよ。",
+      "Só não pode entrar nos trilhos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "大地は前から撮って、横から撮った。",
+      "O Daichi filmou de frente e de lado."
+     ],
+     [
+      "それから、長いビデオも撮った。",
+      "Depois gravou um vídeo longo."
+     ],
+     [
+      "そのとき、後ろで「発車します」と聞こえた。",
+      "Nisso, ouviu atrás de si: “Vamos partir”."
+     ],
+     [
+      "大地が乗るはずの市電だった。",
+      "Era o bonde que ele devia pegar."
+     ]
+    ]
+   },
+   {
+    "q": "車掌",
+    "f": [
+     [
+      "次の電車は10分後です。",
+      "O próximo vem em dez minutos."
+     ],
+     [
+      "反対からも撮りたい人は、今がいいですよ。",
+      "Quem quiser filmar do outro lado também, a hora é agora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "汽車",
+    "pt": "maria-fumaça"
+   },
+   {
+    "t": "終点",
+    "pt": "ponto final"
+   },
+   {
+    "t": "向き",
+    "pt": "direção"
+   },
+   {
+    "t": "車掌",
+    "pt": "condutora"
+   },
+   {
+    "t": "線路",
+    "pt": "trilho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Daichi está vendo?",
+    "o": [
+     "Uma locomotiva sendo virada no braço",
+     "Um trem sendo lavado",
+     "Uma fábrica de trens"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a condutora proíbe?",
+    "o": [
+     "Tirar fotos",
+     "Entrar nos trilhos",
+     "Tocar na locomotiva"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela diz que agora é a hora?",
+    "o": [
+     "A locomotiva vai ser desligada",
+     "A luz está acabando",
+     "Ele perdeu o bonde e tem dez minutos livres"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-05",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "relato",
+  "titulo": "一番前の富士山",
+  "titulo_pt": "O Fuji no primeiro banco",
+  "lugar": "立川",
+  "nomes": [
+   "涼子"
+  ],
+  "vozes": {
+   "涼子": "f",
+   "部長": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "涼子は毎朝、モノレールで会社に行く。",
+      "Toda manhã a Ryōko vai de monotrilho para o trabalho."
+     ],
+     [
+      "今朝は、一番前の席があいていた。",
+      "Hoje o primeiro banco estava vago."
+     ],
+     [
+      "空がきれいで、遠くに白い富士山が見えた。",
+      "O céu estava limpo, e ao longe se via o Fuji branco."
+     ],
+     [
+      "涼子はずっと富士山を見ていた。",
+      "Ela ficou olhando para ele o tempo todo."
+     ],
+     [
+      "気がついたとき、もう終点だった。",
+      "Quando deu por si, estava no ponto final."
+     ],
+     [
+      "降りる駅より、8つも先だ。",
+      "Oito estações depois da sua."
+     ],
+     [
+      "急いで反対の電車に乗ったが、会社に着いたのは9時40分だった。",
+      "Pegou correndo o trem de volta, mas chegou às 9h40."
+     ],
+     [
+      "涼子は部長の席へ行って、頭を下げた。",
+      "Foi até a mesa do chefe e se curvou."
+     ]
+    ]
+   },
+   {
+    "q": "涼子",
+    "f": [
+     [
+      "遅くなって、申し訳ありません。",
+      "Peço desculpas pelo atraso."
+     ],
+     [
+      "電車が遅れまして。",
+      "É que o trem atrasou."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "そうですか。",
+      "Ah, é?"
+     ],
+     [
+      "ところで、今朝の富士山はきれいでしたね。",
+      "Aliás, o Fuji estava lindo hoje de manhã, né?"
+     ],
+     [
+      "私は二両目にいたので、終点まで行った人がよく見えましたよ。",
+      "Eu estava no segundo vagão e vi muito bem quem foi até o fim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "終点",
+    "pt": "ponto final"
+   },
+   {
+    "t": "反対",
+    "pt": "sentido contrário"
+   },
+   {
+    "t": "部長",
+    "pt": "chefe de setor"
+   },
+   {
+    "t": "遅れまして",
+    "pt": "atrasou"
+   },
+   {
+    "t": "二両目",
+    "pt": "segundo vagão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Ryōko chegou tarde?",
+    "o": [
+     "O monotrilho parou no caminho",
+     "Acordou depois da hora",
+     "Ficou olhando a montanha e passou da estação"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que desculpa ela dá ao chefe?",
+    "o": [
+     "Que o trem atrasou",
+     "Que estava doente",
+     "Que perdeu o primeiro trem"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a resposta do chefe revela?",
+    "o": [
+     "Ele também se atrasou por causa da chuva",
+     "Ele viu o que realmente aconteceu",
+     "Ele acreditou na desculpa"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-06",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "mensagem",
+  "titulo": "みかん8個の旅",
+  "titulo_pt": "Viagem de oito mikans",
+  "lugar": "静岡",
+  "nomes": [],
+  "vozes": {
+   "私": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "私",
+    "f": [
+     [
+      "ごめん、今日は帰りが遅くなる。",
+      "Desculpa, hoje vou chegar tarde."
+     ],
+     [
+      "大雨で、新幹線が静岡で止まっているの。",
+      "O trem-bala está parado em Shizuoka por causa do temporal."
+     ],
+     [
+      "もう3時間になるよ。",
+      "Já faz três horas."
+     ],
+     [
+      "車内のお弁当は全部売り切れで、すごくおなかがすいていた。",
+      "A comida do vagão esgotou, e eu estava morrendo de fome."
+     ],
+     [
+      "そうしたら、隣のおばあさんが、袋からみかんを出してくれた。",
+      "Aí a senhora do lado tirou mikans de uma sacola e me deu."
+     ],
+     [
+      "娘さんの家に持っていく、お土産だって。",
+      "Disse que eram presente para a casa da filha."
+     ],
+     [
+      "私が「もらってもいいんですか」と聞いたとき、「どうせ重いから」と笑っていた。",
+      "Perguntei se podia mesmo, e ela riu: “Pesam mesmo”."
+     ],
+     [
+      "1個食べるたびに、また1個くれる。",
+      "Eu comia uma, ela me dava outra."
+     ],
+     [
+      "全部で8個もらった。",
+      "Ganhei oito ao todo."
+     ],
+     [
+      "お土産はみかんです。",
+      "Vou levar mikan de presente."
+     ],
+     [
+      "3個しか残っていないけど。",
+      "Só que sobraram três."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "大雨",
+    "pt": "temporal"
+   },
+   {
+    "t": "止まって",
+    "pt": "parado"
+   },
+   {
+    "t": "売り切れ",
+    "pt": "esgotado"
+   },
+   {
+    "t": "お土産",
+    "pt": "presente de viagem"
+   },
+   {
+    "t": "残って",
+    "pt": "sobrando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a pessoa vai chegar tarde?",
+    "o": [
+     "Ela foi visitar a filha de uma senhora",
+     "O trem está parado pela chuva",
+     "Ela perdeu o trem-bala"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem deu comida a ela?",
+    "o": [
+     "A vendedora do vagão",
+     "A filha da senhora",
+     "A passageira do lado"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quantas mikans ela já comeu?",
+    "o": [
+     "Cinco",
+     "Três",
+     "Oito"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-07",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "aviso",
+  "titulo": "秋の市バス",
+  "titulo_pt": "Os ônibus do outono",
+  "lugar": "京都",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "市バスをご利用の皆様へ。",
+      "Aos usuários do ônibus municipal."
+     ],
+     [
+      "11月は、観光のお客様が大変多くなります。",
+      "Em novembro chegam muitíssimos turistas."
+     ],
+     [
+      "清水寺へ行くバスは、2台続けて満員のことがあります。",
+      "No ônibus do templo Kiyomizu, às vezes passam dois lotados seguidos."
+     ],
+     [
+      "大きい荷物は、駅で預けてからご乗車ください。",
+      "Deixe malas grandes guardadas na estação antes de embarcar."
+     ],
+     [
+      "急いでいる方は、地下鉄をお使いください。",
+      "Quem tem pressa, use o metrô."
+     ],
+     [
+      "3つ先まで行く方は、歩いたほうが早いときもあります。",
+      "Para até três pontos, às vezes é mais rápido ir a pé."
+     ],
+     [
+      "それでもバスの窓から紅葉を見たい方は、朝6時のバスがおすすめです。",
+      "Se mesmo assim quiser ver as folhas vermelhas pela janela, recomendamos o ônibus das 6 da manhã."
+     ],
+     [
+      "その時間のお客様は、たいてい運転手のほかに、お坊さんが一人だけです。",
+      "Nesse horário, além do motorista, geralmente só há um monge."
+     ],
+     [
+      "お坊さんは寝ていることが多いので、静かにご乗車ください。",
+      "Como o monge costuma estar dormindo, embarque em silêncio."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "観光",
+    "pt": "turismo"
+   },
+   {
+    "t": "荷物",
+    "pt": "bagagem"
+   },
+   {
+    "t": "預けて",
+    "pt": "deixar guardado"
+   },
+   {
+    "t": "紅葉",
+    "pt": "folhas de outono"
+   },
+   {
+    "t": "お坊さん",
+    "pt": "monge"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata o aviso?",
+    "o": [
+     "Da lotação dos ônibus no outono",
+     "Do novo preço das passagens",
+     "De uma visita guiada ao templo"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fazer com malas grandes?",
+    "o": [
+     "Levá-las no fundo do ônibus",
+     "Guardá-las na estação",
+     "Mandá-las pelo metrô"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o ônibus das 6 é recomendado?",
+    "o": [
+     "Nessa hora passam dois seguidos",
+     "O templo é de graça nessa hora",
+     "Nessa hora ele vai quase vazio"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-08",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "diario",
+  "titulo": "そっくりのバス",
+  "titulo_pt": "Ônibus iguaizinhos",
+  "lugar": "青森",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "夜10時、青森から東京へのバスに乗った。",
+      "Às dez da noite peguei o ônibus de Aomori para Tóquio."
+     ],
+     [
+      "となりは、大きい体のおじさんだった。",
+      "Do meu lado, um senhor grandalhão."
+     ],
+     [
+      "夜中の2時に、バスが休憩で止まった。",
+      "Às duas da manhã o ônibus parou para descanso."
+     ],
+     [
+      "寒かったから、温かいそばを食べた。",
+      "Fazia frio, então tomei um soba quente."
+     ],
+     [
+      "戻ったとき、同じ色のバスが2台並んでいた。",
+      "Quando voltei, havia dois ônibus da mesma cor lado a lado."
+     ],
+     [
+      "「たぶんこれだ」と思って乗って、席で目を閉じた。",
+      "Pensei “deve ser este”, subi e fechei os olhos no banco."
+     ],
+     [
+      "少しして、運転手に肩をたたかれた。",
+      "Pouco depois, o motorista bateu no meu ombro."
+     ],
+     [
+      "「お客さん、このバスは仙台へ行きますよ」",
+      "“Este vai para Sendai, viu?”"
+     ],
+     [
+      "靴を持ったまま、走って降りた。",
+      "Desci correndo, com os sapatos na mão."
+     ],
+     [
+      "自分のバスは、まだ待っていてくれた。",
+      "O meu ônibus ainda estava me esperando."
+     ],
+     [
+      "ただし、私の席では、となりのおじさんが横になって寝ていた。",
+      "Só que o senhor do lado dormia deitado no meu banco."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "夜中",
+    "pt": "de madrugada"
+   },
+   {
+    "t": "休憩",
+    "pt": "parada para descanso"
+   },
+   {
+    "t": "肩",
+    "pt": "ombro"
+   },
+   {
+    "t": "靴",
+    "pt": "sapatos"
+   },
+   {
+    "t": "横になって",
+    "pt": "deitado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que conta o diário?",
+    "o": [
+     "Uma noite num restaurante de soba",
+     "Uma viagem de trem para Sendai",
+     "Um engano numa viagem noturna de ônibus"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a pessoa errou de ônibus?",
+    "o": [
+     "Havia dois da mesma cor juntos",
+     "O motorista mandou trocar",
+     "O ônibus mudou de vaga para Sendai"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que ela encontra ao voltar ao ônibus certo?",
+    "o": [
+     "O ônibus já tinha partido",
+     "O banco ocupado pelo vizinho",
+     "Os sapatos dela no banco"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ }
+]

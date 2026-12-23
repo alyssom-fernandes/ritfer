@@ -1,0 +1,799 @@
+[
+ {
+  "id": "argumentar-b2-01",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "carta",
+  "titulo": "雪かきは朝の会議",
+  "titulo_pt": "A reunião da pá",
+  "lugar": "青森",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "町内会だよりの編集部の皆様へ。",
+      "À redação do boletim da associação do bairro."
+     ],
+     [
+      "先月号に「町の雪かき当番はやめて、全部業者に頼むべきだ」という投書が載っていました。",
+      "No número do mês passado saiu uma carta dizendo que o rodízio de tirar neve deveria acabar e que tudo deveria ser entregue a uma empresa."
+     ],
+     [
+      "たしかに、朝6時に起きて雪をかくのは楽ではありません。",
+      "É verdade que levantar às 6 para tirar neve não é fácil."
+     ],
+     [
+      "私も腰を痛めたことがありますし、当番の朝は、布団の中で雪がやむことを祈っています。",
+      "Eu mesmo já machuquei as costas e, nas manhãs do meu turno, fico debaixo do cobertor rezando para parar de nevar."
+     ],
+     [
+      "お年寄りだけの家に同じ仕事をさせるのは、無理があるとも思います。",
+      "Também acho que não dá para exigir o mesmo serviço das casas onde só moram idosos."
+     ],
+     [
+      "しかし、当番をなくすことには賛成できません。",
+      "Mas não posso concordar com o fim do rodízio."
+     ],
+     [
+      "雪かきの朝は、この町でたった一つ、全員が顔を合わせる時間だからです。",
+      "Porque a manhã da pá é o único momento em que todo mundo deste bairro se vê."
+     ],
+     [
+      "今年の1月、いつも一番に出てくる角の家のご主人が、珍しく姿を見せませんでした。",
+      "Em janeiro deste ano, o senhor da casa da esquina, sempre o primeiro a sair, não apareceu, o que era raro."
+     ],
+     [
+      "心配して戸をたたくと、水道が凍って、お湯も出ずに困っていらっしゃいました。",
+      "Preocupados, batemos à porta: o encanamento tinha congelado e ele estava sem saber o que fazer, até sem água quente."
+     ],
+     [
+      "業者の機械は道をきれいにしてくれますが、誰が出てこないかまでは気づいてくれません。",
+      "A máquina da empresa limpa a rua, mas não repara em quem deixou de sair."
+     ],
+     [
+      "お金の問題もあります。",
+      "Há também o dinheiro."
+     ],
+     [
+      "投書の方の計算では、一軒あたり月3000円だそうですが、雪の多い年には、それで足りるとは限りません。",
+      "Pela conta da carta, seriam 3000 ienes por mês por casa, mas num ano de muita neve isso pode não bastar."
+     ],
+     [
+      "ですから、私の提案はこうです。",
+      "Minha proposta, então, é esta."
+     ],
+     [
+      "当番は続ける。",
+      "O rodízio continua."
+     ],
+     [
+      "ただし、力仕事が難しい家は、お茶を出す係にする。",
+      "Mas as casas que não aguentam o esforço passam a ser responsáveis pelo chá."
+     ],
+     [
+      "大きな道だけは業者に頼む。",
+      "Só as ruas grandes ficam com a empresa."
+     ],
+     [
+      "これなら、誰も無理をせずに、朝の会議を続けられるはずです。",
+      "Assim ninguém se força, e a nossa reunião matinal continua."
+     ],
+     [
+      "最後に一つお願いがあります。",
+      "Para terminar, um pedido."
+     ],
+     [
+      "私が寝坊した日は、うちの前から始めていただけると、大変助かります。",
+      "No dia em que eu perder a hora, agradeceria muito se começassem pela frente da minha casa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "投書",
+    "pt": "carta de leitor"
+   },
+   {
+    "t": "業者",
+    "pt": "empresa contratada"
+   },
+   {
+    "t": "当番",
+    "pt": "turno, rodízio"
+   },
+   {
+    "t": "提案",
+    "pt": "proposta"
+   },
+   {
+    "t": "寝坊",
+    "pt": "perder a hora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この手紙を書いた目的は何ですか。",
+    "o": [
+     "業者の料金が高すぎると苦情を言うこと",
+     "お年寄りに雪かきを手伝ってもらうこと",
+     "雪かきの当番を続けるべきだと訴えること"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "当番のおかげで分かった出来事は何ですか。",
+    "o": [
+     "ある家の水道が凍って困っていたこと",
+     "業者の機械が道を壊したこと",
+     "一軒の家が引っ越していたこと"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "筆者の提案では、重い雪かきができない家はどうなりますか。",
+    "o": [
+     "月3000円を払って休む",
+     "別の役目で参加を続ける",
+     "当番から名前を消される"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-02",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "dialogo",
+  "titulo": "米は誰が持つ",
+  "titulo_pt": "Quem carrega o arroz",
+  "lugar": "神戸",
+  "nomes": [
+   "潤",
+   "伸子"
+  ],
+  "vozes": {
+   "潤": "m",
+   "伸子": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "潤",
+    "f": [
+     [
+      "やっぱり駅前のマンションにしようよ。",
+      "Vamos ficar com o apartamento em frente à estação, vai."
+     ],
+     [
+      "歩いて2分、コンビニは1階。",
+      "Dois minutos a pé, e a loja de conveniência é no térreo."
+     ],
+     [
+      "どこに迷うところがあるの。",
+      "Que dúvida pode haver?"
+     ]
+    ]
+   },
+   {
+    "q": "伸子",
+    "f": [
+     [
+      "たしかに便利なのは認める。",
+      "Que é prático, eu reconheço."
+     ],
+     [
+      "雨の日も濡れないしね。",
+      "Nem em dia de chuva a gente se molha."
+     ],
+     [
+      "でも、私は坂の上の家がいいと思う。",
+      "Mas, para mim, a casa no alto da ladeira é melhor."
+     ]
+    ]
+   },
+   {
+    "q": "潤",
+    "f": [
+     [
+      "駅から坂を15分も上るんだよ。",
+      "São 15 minutos de subida desde a estação."
+     ]
+    ]
+   },
+   {
+    "q": "伸子",
+    "f": [
+     [
+      "昨日、実際に歩いて数えてみた。",
+      "Ontem fui lá e contei andando."
+     ],
+     [
+      "階段が212段、時間は13分。",
+      "São 212 degraus e 13 minutos."
+     ],
+     [
+      "途中にベンチが2つある。",
+      "No meio do caminho há dois bancos."
+     ],
+     [
+      "八百屋も魚屋も、帰り道に全部寄れる。",
+      "E na volta dá para passar na quitanda e na peixaria."
+     ],
+     [
+      "上の家のおばあさんは、80歳なのに毎日上ってるって。",
+      "A senhora da casa de cima tem 80 anos e sobe aquilo todo dia."
+     ]
+    ]
+   },
+   {
+    "q": "潤",
+    "f": [
+     [
+      "その数字、引っ越しに反対する証拠にしか聞こえないんだけど。",
+      "Esses números só me soam como prova contra a mudança."
+     ]
+    ]
+   },
+   {
+    "q": "伸子",
+    "f": [
+     [
+      "家賃は駅前より月2万円安いの。",
+      "O aluguel é 20.000 ienes por mês mais barato que o da estação."
+     ],
+     [
+      "1年で24万円。",
+      "Em um ano, 240.000."
+     ],
+     [
+      "しかも、窓から港が全部見える。",
+      "E da janela dá para ver o porto inteiro."
+     ]
+    ]
+   },
+   {
+    "q": "潤",
+    "f": [
+     [
+      "景色は3日で飽きるって言うじゃない。",
+      "Dizem que de paisagem a gente enjoa em três dias."
+     ]
+    ]
+   },
+   {
+    "q": "伸子",
+    "f": [
+     [
+      "コンビニが下にある生活も、お金が3日でなくなる生活かもしれないよ。",
+      "E morar em cima de loja de conveniência pode ser ver o dinheiro acabar em três dias."
+     ],
+     [
+      "先月、夜中にアイスを何回買いに行った？",
+      "No mês passado, quantas vezes você saiu de madrugada para comprar sorvete?"
+     ]
+    ]
+   },
+   {
+    "q": "潤",
+    "f": [
+     [
+      "それは今、関係ないでしょう。",
+      "Isso não vem ao caso agora."
+     ]
+    ]
+   },
+   {
+    "q": "伸子",
+    "f": [
+     [
+      "関係あるよ。",
+      "Vem, sim."
+     ],
+     [
+      "坂があれば、行かなくなる。",
+      "Com ladeira, você para de ir."
+     ],
+     [
+      "健康にもいいし、貯金もできる。",
+      "Faz bem à saúde e ainda sobra para guardar."
+     ],
+     [
+      "だから、多少不便でも、坂の上のほうが私たちには合ってる。",
+      "Por isso, mesmo sendo menos cômodo, o alto da ladeira combina mais com a gente."
+     ]
+    ]
+   },
+   {
+    "q": "潤",
+    "f": [
+     [
+      "わかった。",
+      "Está bem."
+     ],
+     [
+      "そこまで言うなら、坂の上でいい。",
+      "Já que você insiste tanto, pode ser a ladeira."
+     ],
+     [
+      "ただし、条件が一つある。",
+      "Mas tem uma condição."
+     ],
+     [
+      "米を買う日は、君が担ぐこと。",
+      "No dia de comprar arroz, quem carrega é você."
+     ],
+     [
+      "10キロの袋を、一番下から一番上までだよ。",
+      "O saco de 10 quilos, lá de baixo até lá em cima."
+     ]
+    ]
+   },
+   {
+    "q": "伸子",
+    "f": [
+     [
+      "いいよ。",
+      "Fechado."
+     ],
+     [
+      "うちはこれからパンにするから。",
+      "Daqui para a frente a gente come pão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "認める",
+    "pt": "reconheço"
+   },
+   {
+    "t": "段",
+    "pt": "degraus"
+   },
+   {
+    "t": "家賃",
+    "pt": "aluguel"
+   },
+   {
+    "t": "飽きる",
+    "pt": "enjoar"
+   },
+   {
+    "t": "担ぐ",
+    "pt": "carregar nas costas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "二人は何を話し合っていますか。",
+    "o": [
+     "港へ旅行に行くかどうか",
+     "どちらの住まいを選ぶか",
+     "コンビニで何を買うか"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "伸子が自分の意見の証拠にしたことはどれですか。",
+    "o": [
+     "不動産屋の人のすすめ",
+     "友達が坂の町で暮らした経験",
+     "歩いて調べた段数と時間や家賃の差"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の伸子の答えから何が分かりますか。",
+    "o": [
+     "重い米を運ばずに済ませるつもりである",
+     "米の代わりに潤に担いでもらう",
+     "条件を聞いて駅前に決め直す"
+    ],
+    "c": 0,
+    "onde": 30
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-03",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "relato",
+  "titulo": "熱いお茶の味",
+  "titulo_pt": "O gosto do chá quente",
+  "lugar": "静岡",
+  "nomes": [
+   "梨花",
+   "義男"
+  ],
+  "vozes": {
+   "部長": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "静岡の小さな会社に入って半年の梨花は、ある会議で手を挙げた。",
+      "Com seis meses numa pequena empresa de Shizuoka, a Rika levantou a mão numa reunião."
+     ],
+     [
+      "夏の来客には、熱いお茶ではなく、水で出した冷たいお茶を出したい、という提案だった。",
+      "A proposta: servir às visitas, no verão, chá frio, de infusão lenta, em vez de chá quente."
+     ],
+     [
+      "部長の義男は、すぐに首を横に振った。",
+      "O chefe de setor, Yoshio, balançou a cabeça na hora."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "うちは創業以来40年、お客様には熱いお茶を出してきた。",
+      "Há 40 anos, desde a fundação, servimos chá quente aos clientes."
+     ],
+     [
+      "静岡の会社がそれをやめるわけにはいかないよ。",
+      "Uma empresa de Shizuoka não pode largar isso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "梨花は、伝統を大事にする気持ちはよく分かると答えた。",
+      "A Rika respondeu que entendia muito bem o apego à tradição."
+     ],
+     [
+      "確かに、寒い季節に出す熱いお茶ほど、ほっとするものはない。",
+      "De fato, nada reconforta tanto quanto um chá quente na época fria."
+     ],
+     [
+      "しかし、この夏、受付で調べたところ、30人の来客のうち21人が、お茶に口をつけずに帰っていた。",
+      "Mas, numa contagem na recepção neste verão, 21 de 30 visitantes tinham ido embora sem tocar no chá."
+     ],
+     [
+      "35度の道を歩いてきた人に、湯気の立つ茶碗を出しているのである。",
+      "Estavam servindo xícaras fumegantes a quem acabara de andar na rua a 35 graus."
+     ],
+     [
+      "残されたお茶は、結局、流しに捨てられる。",
+      "O chá que sobra acaba indo pelo ralo."
+     ],
+     [
+      "お客様のための伝統が、お客様に飲まれていないとしたら、何のためだろうか。",
+      "Se uma tradição feita para o cliente não é bebida pelo cliente, para que serve?"
+     ],
+     [
+      "部長は腕を組んで、しばらく考えてから、こう言った。",
+      "O chefe cruzou os braços, pensou um pouco e disse:"
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "味を比べさせてくれ。",
+      "Quero comparar o sabor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "次の日、梨花は同じ茶葉で、熱いお茶と冷たいお茶を用意した。",
+      "No dia seguinte, a Rika preparou chá quente e chá gelado com as mesmas folhas."
+     ],
+     [
+      "違いが分からないように、部長には目を閉じてもらった。",
+      "E pediu ao chefe que fechasse os olhos."
+     ],
+     [
+      "ただ、熱さだけは隠しようがないので、熱いほうは人肌まで冷ましておいた。",
+      "Como o calor não dá para disfarçar, deixou o quente esfriar até a temperatura do corpo."
+     ],
+     [
+      "部長は二つをゆっくり飲んで、大きくうなずいた。",
+      "O chefe tomou os dois devagar e assentiu com firmeza."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "ほら、こっちだ。",
+      "Aí está: é este."
+     ],
+     [
+      "この甘さは、熱いお湯でなければ出ないんだよ。",
+      "Essa doçura só sai com água quente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "指の先にあったのは、冷たいほうの茶碗だった。",
+      "O dedo apontava para a xícara do gelado."
+     ],
+     [
+      "梨花は何も言わずに、茶碗の下の紙をそっと部長に見せた。",
+      "Sem dizer nada, a Rika mostrou discretamente o papel que estava debaixo da xícara."
+     ],
+     [
+      "部長は紙を二度読んで、咳を一つした。",
+      "O chefe leu duas vezes e pigarreou."
+     ]
+    ]
+   },
+   {
+    "q": "部長",
+    "f": [
+     [
+      "……伝統というのは、時代に合わせて育てるものだね。",
+      "...Tradição é uma coisa que se cultiva de acordo com os tempos, né."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "その週から、受付の冷蔵庫には、水出しのお茶が並んでいる。",
+      "Desde aquela semana, há chá de infusão a frio na geladeira da recepção."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "来客",
+    "pt": "visitas"
+   },
+   {
+    "t": "創業",
+    "pt": "fundação"
+   },
+   {
+    "t": "伝統",
+    "pt": "tradição"
+   },
+   {
+    "t": "湯気",
+    "pt": "vapor"
+   },
+   {
+    "t": "水出し",
+    "pt": "infusão a frio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この話で梨花がしたかったことは何ですか。",
+    "o": [
+     "夏のお客様への出し方を変えること",
+     "会社のお茶を別の産地に変えること",
+     "受付の仕事をやめること"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "梨花が自分の考えの根拠にしたのはどんな事実ですか。",
+    "o": [
+     "熱いお茶の葉の値段が上がったこと",
+     "多くの客がお茶を飲まずに帰っていたこと",
+     "客から苦情の手紙が届いたこと"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "部長が「伝統は育てるもの」と言ったのはなぜだと考えられますか。",
+    "o": [
+     "熱いお茶がまずいと最初から思っていたから",
+     "梨花が会社をやめると言ったから",
+     "自分がほめたのが冷たいお茶だと分かったから"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-04",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "diario",
+  "titulo": "下手な俳句の言い分",
+  "titulo_pt": "Em defesa do haiku ruim",
+  "lugar": "松山",
+  "nomes": [
+   "宏"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "妻にまた笑われた。",
+      "Minha mulher riu de mim outra vez."
+     ],
+     [
+      "町の俳句ポストに、私が毎週3枚も紙を入れていることを、である。",
+      "O motivo: ponho três papeizinhos por semana na caixa de haiku da cidade."
+     ],
+     [
+      "「宏の俳句は、天気の報告でしょう」と妻は言う。",
+      "“Haiku de Hiroshi é boletim do tempo”, diz ela."
+     ],
+     [
+      "反論したかったが、手帳を読み返すと、「今日は雨、傘が重くて雨の音」などと書いてある。",
+      "Quis rebater, mas, relendo a caderneta, achei coisas como “Hoje chove / o guarda-chuva pesa / barulho de chuva”."
+     ],
+     [
+      "たしかに、うまいとは言えない。",
+      "Admito que bom não é."
+     ],
+     [
+      "雨が二回も出てくるし、選ばれたことは一度もない。",
+      "A chuva aparece duas vezes, e nunca fui selecionado."
+     ],
+     [
+      "それでも、私は下手な句こそ出すべきだと考えている。",
+      "Mesmo assim, sustento que justamente o haiku ruim deve ser enviado."
+     ],
+     [
+      "理由は三つある。",
+      "Por três razões."
+     ],
+     [
+      "第一に、出すと決めると、ものをよく見るようになる。",
+      "Primeira: quem decide enviar passa a olhar melhor as coisas."
+     ],
+     [
+      "去年まで、会社の帰り道に何があるか、私はほとんど知らなかった。",
+      "Até o ano passado, eu mal sabia o que havia no caminho de volta do trabalho."
+     ],
+     [
+      "今は、風呂屋の煙突から出る湯気や、電停で眠る猫を知っている。",
+      "Hoje conheço o vapor da chaminé da casa de banhos e o gato que dorme no ponto do bonde."
+     ],
+     [
+      "第二に、上手になるまで出さないと言っていたら、一生出せない。",
+      "Segunda: se eu só for enviar quando souber fazer, nunca vou enviar."
+     ],
+     [
+      "第三に、選ぶ人の身にもなってほしい。",
+      "Terceira: pensem no lado de quem julga."
+     ],
+     [
+      "名作ばかりが入っていたら、疲れてしまうだろう。",
+      "Se só chegassem obras-primas, a pessoa ia se cansar."
+     ],
+     [
+      "私の句は、言わば、読む人の休憩所なのである。",
+      "Meu haiku é, por assim dizer, a área de descanso do leitor."
+     ],
+     [
+      "ここまで書いて、われながら立派な論だと思った。",
+      "Escrito isso, achei o meu argumento admirável."
+     ],
+     [
+      "そこへ、妻が郵便物を持って入ってきた。",
+      "Nisso, minha mulher entrou com a correspondência."
+     ],
+     [
+      "今月の入選句が発表されたという。",
+      "Saíram os selecionados do mês."
+     ],
+     [
+      "一番上にあったのは、妻の名前だった。",
+      "No topo estava o nome dela."
+     ],
+     [
+      "いつの間に出していたのか、まったく知らなかった。",
+      "Eu não fazia ideia de que ela andava enviando."
+     ],
+     [
+      "句はこうである。",
+      "O poema é este:"
+     ],
+     [
+      "「秋の夜、夫のいびきに虫も黙る」",
+      "“Noite de outono / ao ronco do meu marido / até os grilos se calam”"
+     ],
+     [
+      "納得できないところはあるが、いい句だと認めざるを得ない。",
+      "Há pontos que não aceito, mas sou obrigado a admitir que é um bom haiku."
+     ],
+     [
+      "来週は、いびきをかく側の気持ちを詠んで出すつもりだ。",
+      "Na semana que vem pretendo mandar um sobre os sentimentos de quem ronca."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "反論",
+    "pt": "rebater"
+   },
+   {
+    "t": "煙突",
+    "pt": "chaminé"
+   },
+   {
+    "t": "名作",
+    "pt": "obra-prima"
+   },
+   {
+    "t": "入選",
+    "pt": "selecionado"
+   },
+   {
+    "t": "いびき",
+    "pt": "ronco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "筆者が主張していることは何ですか。",
+    "o": [
+     "俳句は上手な人だけが出すべきだ",
+     "天気の俳句は一番むずかしい",
+     "上手でなくても俳句を出したほうがいい"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "俳句を出すようになって、筆者はどう変わりましたか。",
+    "o": [
+     "身の回りのものをよく見るようになった",
+     "会社を早く出るようになった",
+     "妻より朝早く起きるようになった"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の部分が面白いのはなぜですか。",
+    "o": [
+     "妻が筆者の俳句を自分の名前で出したから",
+     "理屈を述べた筆者より、笑っていた妻が先に選ばれたから",
+     "筆者のいびきがうるさくて妻が投書したから"
+    ],
+    "c": 1,
+    "onde": 18
+   }
+  ]
+ }
+]

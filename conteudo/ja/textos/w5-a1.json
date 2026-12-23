@@ -1,0 +1,2277 @@
+[
+ {
+  "id": "numeros-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "7本目の串",
+  "titulo_pt": "O sétimo espeto",
+  "lugar": "静岡",
+  "nomes": [
+   "秀樹"
+  ],
+  "vozes": {
+   "店の人": "f",
+   "秀樹": "m",
+   "隣の客": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "静岡のおでん屋は、黒いスープです。",
+      "A casa de oden de Shizuoka tem um caldo preto."
+     ],
+     [
+      "秀樹さんの皿に、串が7本あります。",
+      "No prato do Hideki há sete espetos."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "お会計は700円です。",
+      "A conta deu 700 ienes."
+     ],
+     [
+      "1本100円ですよ。",
+      "É 100 ienes cada espeto."
+     ]
+    ]
+   },
+   {
+    "q": "秀樹",
+    "f": [
+     [
+      "ええと、私は6本食べました。",
+      "Hum, eu comi seis."
+     ],
+     [
+      "卵と、大根と、黒はんぺんと……。",
+      "Ovo, nabo, hanpen preto..."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "でも、串は7本です。",
+      "Mas são sete espetos."
+     ],
+     [
+      "一、二、三、四、五、六、七。",
+      "Um, dois, três, quatro, cinco, seis, sete."
+     ]
+    ]
+   },
+   {
+    "q": "隣の客",
+    "f": [
+     [
+      "あ、すみません。",
+      "Ah, desculpe."
+     ],
+     [
+      "7本目は私の串です。",
+      "O sétimo espeto é meu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "黒い",
+    "pt": "preto"
+   },
+   {
+    "t": "串",
+    "pt": "espeto"
+   },
+   {
+    "t": "お会計",
+    "pt": "a conta"
+   },
+   {
+    "t": "大根",
+    "pt": "nabo"
+   },
+   {
+    "t": "皿",
+    "pt": "prato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde o Hideki está?",
+    "o": [
+     "Numa casa de oden",
+     "Numa peixaria",
+     "Numa feira de ovos"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos espetos o Hideki comeu?",
+    "o": [
+     "Sete",
+     "Seis",
+     "Cem"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quanto o Hideki deve pagar?",
+    "o": [
+     "700 ienes",
+     "100 ienes",
+     "600 ienes"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "1と7",
+  "titulo_pt": "Um ou sete",
+  "lugar": "京都",
+  "nomes": [
+   "美和"
+  ],
+  "vozes": {
+   "美和": "f",
+   "男の人": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "美和",
+    "f": [
+     [
+      "もしもし、豆腐屋さんですか。",
+      "Alô, é da casa de tofu?"
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "いいえ、違います。",
+      "Não, não é."
+     ],
+     [
+      "何番にかけましたか。",
+      "Para que número a senhora ligou?"
+     ]
+    ]
+   },
+   {
+    "q": "美和",
+    "f": [
+     [
+      "ええと、231の4567です。",
+      "Hum, 231-4567."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "うちは4561です。",
+      "O nosso é 4561."
+     ],
+     [
+      "最後は「いち」です。",
+      "O último é “ichi”, um."
+     ],
+     [
+      "「しち」ではありません。",
+      "Não é “shichi”, sete."
+     ]
+    ]
+   },
+   {
+    "q": "美和",
+    "f": [
+     [
+      "すみません。",
+      "Me desculpe."
+     ]
+    ]
+   },
+   {
+    "q": "男の人",
+    "f": [
+     [
+      "いいえ。",
+      "Imagine."
+     ],
+     [
+      "うちは和菓子の店です。",
+      "Aqui é uma doceria."
+     ],
+     [
+      "豆腐はありませんが、ようかんはあります。",
+      "Tofu não tem, mas tem yokan."
+     ]
+    ]
+   },
+   {
+    "q": "美和",
+    "f": [
+     [
+      "……じゃあ、ようかんを2本ください。",
+      "...Então me vê duas barras de yokan."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "豆腐屋",
+    "pt": "casa de tofu"
+   },
+   {
+    "t": "最後",
+    "pt": "o último"
+   },
+   {
+    "t": "和菓子",
+    "pt": "doce japonês"
+   },
+   {
+    "t": "ようかん",
+    "pt": "doce de feijão em barra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para onde Miwa queria ligar?",
+    "o": [
+     "Para uma doceria",
+     "Para a casa de um amigo",
+     "Para uma casa de tofu"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o último número do telefone do homem?",
+    "o": [
+     "Um",
+     "Sete",
+     "Quatro"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece no fim?",
+    "o": [
+     "O homem vende tofu para ela",
+     "Miwa compra um doce em vez de tofu",
+     "Miwa liga de novo para o número certo"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "朝のりんご",
+  "titulo_pt": "Maçãs de manhã cedo",
+  "lugar": "青森",
+  "nomes": [],
+  "vozes": {
+   "客": "f",
+   "りんご屋": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "朝6時の青森の市場です。",
+      "Mercado de Aomori, seis da manhã."
+     ],
+     [
+      "とても寒いです。",
+      "Faz muito frio."
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "りんごはいくらですか。",
+      "Quanto é a maçã?"
+     ]
+    ]
+   },
+   {
+    "q": "りんご屋",
+    "f": [
+     [
+      "1個150円、3個で400円です。",
+      "Uma é 150 ienes; três, 400."
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "じゃあ、3個ください。",
+      "Então me vê três."
+     ]
+    ]
+   },
+   {
+    "q": "りんご屋",
+    "f": [
+     [
+      "はい、500円です。",
+      "Pronto, 500 ienes."
+     ]
+    ]
+   },
+   {
+    "q": "客",
+    "f": [
+     [
+      "えっ、400円ではありませんか。",
+      "Ué, não são 400?"
+     ]
+    ]
+   },
+   {
+    "q": "りんご屋",
+    "f": [
+     [
+      "あ、そうです、400円です。",
+      "Ah, é isso, são 400."
+     ],
+     [
+      "寒い朝は、頭が動きません。",
+      "Em manhã fria a cabeça não funciona."
+     ],
+     [
+      "すみません、もう1個どうぞ。",
+      "Desculpe, leve mais uma."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "市場",
+    "pt": "mercado"
+   },
+   {
+    "t": "いくら",
+    "pt": "quanto custa"
+   },
+   {
+    "t": "りんご",
+    "pt": "maçã"
+   },
+   {
+    "t": "頭",
+    "pt": "cabeça"
+   },
+   {
+    "t": "動きません",
+    "pt": "não funciona"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que o texto trata?",
+    "o": [
+     "De uma colheita de maçãs",
+     "Da compra de maçãs num mercado",
+     "De um café da manhã em casa"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o preço certo de três maçãs?",
+    "o": [
+     "500 ienes",
+     "150 ienes",
+     "400 ienes"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Com quantas maçãs a cliente sai?",
+    "o": [
+     "Quatro",
+     "Três",
+     "Uma"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "cena",
+  "titulo": "4時と4日",
+  "titulo_pt": "Quatro horas e dia quatro",
+  "lugar": "立川",
+  "nomes": [
+   "泰造",
+   "花"
+  ],
+  "vozes": {
+   "泰造": "m",
+   "花": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "立川の駅の前です。",
+      "Em frente à estação de Tachikawa."
+     ],
+     [
+      "泰造さんは時計を見ます。",
+      "O Taizō olha o relógio."
+     ],
+     [
+      "今、4時20分です。",
+      "Agora são 4h20."
+     ],
+     [
+      "花さんは来ません。",
+      "A Hana não aparece."
+     ],
+     [
+      "泰造さんは電話をかけます。",
+      "O Taizō telefona."
+     ]
+    ]
+   },
+   {
+    "q": "泰造",
+    "f": [
+     [
+      "花、今どこですか。",
+      "Hana, onde você está agora?"
+     ],
+     [
+      "約束は4時ですよ。",
+      "O combinado é às quatro."
+     ]
+    ]
+   },
+   {
+    "q": "花",
+    "f": [
+     [
+      "おじいちゃん、約束は4日の7時です。",
+      "Vô, o combinado é dia quatro, às sete."
+     ],
+     [
+      "今日は4日です。",
+      "Hoje é dia quatro."
+     ],
+     [
+      "今はまだ4時20分です。",
+      "E agora ainda são 4h20."
+     ]
+    ]
+   },
+   {
+    "q": "泰造",
+    "f": [
+     [
+      "ああ、まだまだですね。",
+      "Ah, então ainda falta um tempão."
+     ]
+    ]
+   },
+   {
+    "q": "花",
+    "f": [
+     [
+      "じゃあ、今行きます。",
+      "Então eu vou agora."
+     ],
+     [
+      "一緒にラーメンを食べませんか。",
+      "Vamos comer um lámen juntos?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "時計",
+    "pt": "relógio"
+   },
+   {
+    "t": "約束",
+    "pt": "o combinado"
+   },
+   {
+    "t": "4日",
+    "pt": "dia quatro"
+   },
+   {
+    "t": "おじいちゃん",
+    "pt": "vovô"
+   },
+   {
+    "t": "まだ",
+    "pt": "ainda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Taizō faz na estação?",
+    "o": [
+     "Espera a Hana",
+     "Compra um relógio",
+     "Vende lámen"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para que horas era o encontro?",
+    "o": [
+     "Quatro horas",
+     "Sete horas",
+     "Três horas"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Taizō chegou cedo demais?",
+    "o": [
+     "O relógio dele está atrasado",
+     "A Hana mudou o horário hoje",
+     "Confundiu o dia quatro com quatro horas"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "relato",
+  "titulo": "蛇口のジュース",
+  "titulo_pt": "Suco na torneira",
+  "lugar": "松山",
+  "nomes": [
+   "透"
+  ],
+  "vozes": {
+   "店の人": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "松山には、みかんジュースの蛇口があります。",
+      "Em Matsuyama existe torneira de suco de mikan."
+     ],
+     [
+      "透さんはそれを飲みたいです。",
+      "O Tōru quer tomar."
+     ],
+     [
+      "財布に1000円あります。",
+      "Na carteira há 1000 ienes."
+     ],
+     [
+      "1杯350円です。",
+      "O copo custa 350."
+     ],
+     [
+      "透さんは1杯飲みます。",
+      "O Tōru toma um copo."
+     ],
+     [
+      "おいしいです。",
+      "É uma delícia."
+     ],
+     [
+      "もう1杯飲みます。",
+      "Toma mais um."
+     ],
+     [
+      "残りは300円です。",
+      "Sobram 300 ienes."
+     ],
+     [
+      "帰りの電車は200円です。",
+      "O bonde de volta custa 200."
+     ],
+     [
+      "でも、もう1杯飲みたいです。",
+      "Mas ele quer mais um."
+     ],
+     [
+      "透さんは蛇口をじっと見ます。",
+      "O Tōru fica olhando a torneira."
+     ]
+    ]
+   },
+   {
+    "q": "店の人",
+    "f": [
+     [
+      "小さいコップは100円ですよ。",
+      "O copo pequeno é 100 ienes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "蛇口",
+    "pt": "torneira"
+   },
+   {
+    "t": "財布",
+    "pt": "carteira"
+   },
+   {
+    "t": "1杯",
+    "pt": "um copo"
+   },
+   {
+    "t": "残り",
+    "pt": "o que sobra"
+   },
+   {
+    "t": "帰り",
+    "pt": "a volta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que há de especial no lugar?",
+    "o": [
+     "O bonde é de graça",
+     "Os copos são de mikan",
+     "O suco sai de uma torneira"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o copo normal?",
+    "o": [
+     "350 ienes",
+     "100 ienes",
+     "200 ienes"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o copo pequeno resolve o problema do Tōru?",
+    "o": [
+     "Ele fica com 300 ienes",
+     "Ele bebe mais e ainda paga o bonde",
+     "Ele ganha a passagem de volta"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "mensagem",
+  "titulo": "団子の計算",
+  "titulo_pt": "A conta dos bolinhos",
+  "lugar": "熊本",
+  "nomes": [
+   "礼子",
+   "大地"
+  ],
+  "vozes": {
+   "礼子": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "礼子",
+    "f": [
+     [
+      "大地へ。",
+      "Para o Daichi."
+     ],
+     [
+      "今日の午後3時に、おばあちゃんが来ます。",
+      "Hoje às três da tarde a vovó vem."
+     ],
+     [
+      "駅の前の店で、いきなり団子を買ってください。",
+      "Compre ikinari dango na loja em frente à estação."
+     ],
+     [
+      "1個150円です。",
+      "Cada um custa 150 ienes."
+     ],
+     [
+      "お金はテーブルの上に2000円あります。",
+      "Tem 2000 ienes em cima da mesa."
+     ],
+     [
+      "おばあちゃんは3個、私とあなたは2個ずつです。",
+      "Três para a vovó, dois para mim e dois para você."
+     ],
+     [
+      "お父さんは8個食べます。",
+      "Seu pai come oito."
+     ],
+     [
+      "全部で15個です。",
+      "São quinze no total."
+     ],
+     [
+      "お金は少し足りません。",
+      "O dinheiro não dá, falta um pouco."
+     ],
+     [
+      "残りはお父さんにもらってください。",
+      "O resto você pede ao seu pai."
+     ],
+     [
+      "母より。",
+      "Da sua mãe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "午後",
+    "pt": "tarde"
+   },
+   {
+    "t": "いきなり団子",
+    "pt": "bolinho de batata-doce"
+   },
+   {
+    "t": "全部で",
+    "pt": "no total"
+   },
+   {
+    "t": "足りません",
+    "pt": "não é suficiente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a mãe pede?",
+    "o": [
+     "Para o filho buscar a avó",
+     "Para o filho comprar bolinhos",
+     "Para o filho cozinhar batata-doce"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem come mais bolinhos?",
+    "o": [
+     "A avó",
+     "Daichi",
+     "O pai"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Daichi precisa falar com o pai?",
+    "o": [
+     "Os 2000 ienes não pagam os quinze",
+     "O pai sabe onde fica a loja",
+     "A avó chega mais cedo"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "aviso",
+  "titulo": "休みの日が変わります",
+  "titulo_pt": "O dia de folga mudou",
+  "lugar": "神戸",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "いつも来てくださるお客様へ。",
+      "Aos clientes de sempre."
+     ],
+     [
+      "中華街の豚まんの店です。",
+      "Aqui é a loja de butaman do bairro chinês."
+     ],
+     [
+      "毎日、午前10時に開けます。",
+      "Abrimos todo dia às 10 da manhã."
+     ],
+     [
+      "豚まんは1個200円です。",
+      "Cada butaman custa 200 ienes."
+     ],
+     [
+      "1人10個までです。",
+      "O limite é de dez por pessoa."
+     ],
+     [
+      "休みは水曜日です。",
+      "A folga é na quarta-feira."
+     ],
+     [
+      "でも、今週は水曜日も開けます。",
+      "Mas nesta semana abrimos também na quarta."
+     ],
+     [
+      "今週の休みは火曜日です。",
+      "A folga desta semana é na terça."
+     ],
+     [
+      "火曜日に店へ来ましたか。",
+      "Você veio à loja na terça?"
+     ],
+     [
+      "本当にすみません。",
+      "Mil desculpas."
+     ],
+     [
+      "この紙は水曜日の朝に出しました。",
+      "Este aviso foi colocado na quarta de manhã."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "中華街",
+    "pt": "bairro chinês"
+   },
+   {
+    "t": "豚まん",
+    "pt": "pão recheado de porco"
+   },
+   {
+    "t": "午前",
+    "pt": "da manhã"
+   },
+   {
+    "t": "休み",
+    "pt": "folga"
+   },
+   {
+    "t": "今週",
+    "pt": "nesta semana"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De que trata o aviso?",
+    "o": [
+     "Do horário e da folga de uma loja",
+     "De uma festa no bairro chinês",
+     "De um aumento de preço"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos butaman cada pessoa pode comprar?",
+    "o": [
+     "No máximo dois",
+     "No máximo dez",
+     "Quantos quiser"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a loja pede desculpas?",
+    "o": [
+     "Os butaman acabaram na terça",
+     "A loja abriu tarde na quarta",
+     "O aviso saiu depois do dia fechado"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "descricao",
+  "titulo": "川の2メートル",
+  "titulo_pt": "Dois metros à beira do rio",
+  "lugar": "京都",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "夕方6時の鴨川です。",
+      "O rio Kamo às seis da tarde."
+     ],
+     [
+      "川のそばに、二人で座っている人がたくさんいます。",
+      "À beira do rio há muita gente sentada em duplas."
+     ],
+     [
+      "1組、2組、3組……全部で12組です。",
+      "Um par, dois, três... são doze ao todo."
+     ],
+     [
+      "みんな、川を見ています。",
+      "Todos estão olhando o rio."
+     ],
+     [
+      "組と組の間は、約2メートルです。",
+      "Entre um par e outro há cerca de dois metros."
+     ],
+     [
+      "誰もものさしを持っていません。",
+      "Ninguém tem régua."
+     ],
+     [
+      "ルールもありません。",
+      "Regra também não existe."
+     ],
+     [
+      "でも、いつも2メートルです。",
+      "Mas são sempre dois metros."
+     ],
+     [
+      "あ、鳥が1羽来ました。",
+      "Olha, chegou uma ave."
+     ],
+     [
+      "大きいさぎです。",
+      "É uma garça grande."
+     ],
+     [
+      "さぎも、右の人から2メートルの所に立ちます。",
+      "A garça também para a dois metros da pessoa da direita."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "夕方",
+    "pt": "fim de tarde"
+   },
+   {
+    "t": "1組",
+    "pt": "um par"
+   },
+   {
+    "t": "間",
+    "pt": "intervalo"
+   },
+   {
+    "t": "ものさし",
+    "pt": "régua"
+   },
+   {
+    "t": "さぎ",
+    "pt": "garça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o texto descreve?",
+    "o": [
+     "Uma competição de pesca",
+     "Uma aula sobre pássaros",
+     "Gente sentada à beira do rio"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos pares há ali?",
+    "o": [
+     "Doze",
+     "Seis",
+     "Dois"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a garça faz de curioso?",
+    "o": [
+     "Senta no meio de um par",
+     "Respeita a mesma distância das pessoas",
+     "Conta os pares do rio"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "雨の前に",
+  "titulo_pt": "Antes da chuva",
+  "lugar": "静岡",
+  "nomes": [
+   "芽衣",
+   "渉"
+  ],
+  "vozes": {
+   "芽衣": "f",
+   "渉": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "芽衣",
+    "f": [
+     [
+      "渉さん、明日、富士山を見に行きませんか。",
+      "Wataru, vamos ver o monte Fuji amanhã?"
+     ]
+    ]
+   },
+   {
+    "q": "渉",
+    "f": [
+     [
+      "明日は雨です。",
+      "Amanhã vai chover."
+     ],
+     [
+      "あさっても雨です。",
+      "Depois de amanhã também."
+     ]
+    ]
+   },
+   {
+    "q": "芽衣",
+    "f": [
+     [
+      "ええっ。",
+      "Ah, não."
+     ],
+     [
+      "私はあさっての夜、帰ります。",
+      "Eu vou embora depois de amanhã à noite."
+     ]
+    ]
+   },
+   {
+    "q": "渉",
+    "f": [
+     [
+      "じゃあ、今行きましょう。",
+      "Então vamos agora."
+     ],
+     [
+      "まだ4時です。",
+      "Ainda são quatro horas."
+     ],
+     [
+      "自転車で海の近くへ行きましょう。",
+      "Vamos de bicicleta até perto do mar."
+     ]
+    ]
+   },
+   {
+    "q": "芽衣",
+    "f": [
+     [
+      "はあ、はあ……着きました。",
+      "Uf, uf... chegamos."
+     ],
+     [
+      "でも、雲ばかりですね。",
+      "Mas só tem nuvem."
+     ]
+    ]
+   },
+   {
+    "q": "渉",
+    "f": [
+     [
+      "上を見てください。",
+      "Olhe mais para cima."
+     ],
+     [
+      "もっと上です。",
+      "Mais."
+     ]
+    ]
+   },
+   {
+    "q": "芽衣",
+    "f": [
+     [
+      "あ、てっぺんだけ見えます！",
+      "Ah, dá para ver só o topo!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "あさって",
+    "pt": "depois de amanhã"
+   },
+   {
+    "t": "自転車",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "雲",
+    "pt": "nuvem"
+   },
+   {
+    "t": "てっぺん",
+    "pt": "o topo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois querem fazer?",
+    "o": [
+     "Andar de barco no mar",
+     "Ver o monte Fuji",
+     "Comprar uma bicicleta"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que eles vão hoje mesmo?",
+    "o": [
+     "O Wataru viaja amanhã",
+     "A bicicleta é emprestada",
+     "Vai chover nos próximos dias"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Mei consegue ver no fim?",
+    "o": [
+     "O pico acima das nuvens",
+     "O monte inteiro",
+     "Só a chuva no mar"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "温泉の前に",
+  "titulo_pt": "Antes das termas",
+  "lugar": "青森",
+  "nomes": [
+   "義男",
+   "澄子"
+  ],
+  "vozes": {
+   "義男": "m",
+   "澄子": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "義男",
+    "f": [
+     [
+      "澄子さん、温泉へ行きませんか。",
+      "Sumiko, não quer ir às termas?"
+     ],
+     [
+      "今日は寒いですね。",
+      "Hoje está frio, hein."
+     ]
+    ]
+   },
+   {
+    "q": "澄子",
+    "f": [
+     [
+      "行きたいです。",
+      "Querer eu quero."
+     ],
+     [
+      "でも、うちの前は雪の山です。",
+      "Mas na frente da minha casa tem uma montanha de neve."
+     ]
+    ]
+   },
+   {
+    "q": "義男",
+    "f": [
+     [
+      "じゃあ、一緒に雪かきをしましょう。",
+      "Então vamos tirar a neve juntos."
+     ],
+     [
+      "温泉はそのあとです。",
+      "As termas ficam para depois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "二人は1時間、雪かきをします。",
+      "Os dois passam uma hora tirando neve."
+     ],
+     [
+      "道がきれいになりました。",
+      "O caminho ficou limpo."
+     ],
+     [
+      "でも、空からまた雪が来ます。",
+      "Mas do céu vem neve de novo."
+     ],
+     [
+      "たくさん来ます。",
+      "Muita."
+     ]
+    ]
+   },
+   {
+    "q": "澄子",
+    "f": [
+     [
+      "義男さん、もう一度しますか。",
+      "Yoshio, vamos fazer tudo outra vez?"
+     ]
+    ]
+   },
+   {
+    "q": "義男",
+    "f": [
+     [
+      "いいえ。",
+      "Não."
+     ],
+     [
+      "温泉は明日にしましょう。",
+      "As termas ficam para amanhã."
+     ],
+     [
+      "今日はうちでお茶を飲みませんか。",
+      "Que tal um chá lá em casa hoje?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "温泉",
+    "pt": "águas termais"
+   },
+   {
+    "t": "雪かき",
+    "pt": "tirar a neve"
+   },
+   {
+    "t": "道",
+    "pt": "caminho"
+   },
+   {
+    "t": "空",
+    "pt": "céu"
+   },
+   {
+    "t": "もう一度",
+    "pt": "mais uma vez"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual era o plano do Yoshio?",
+    "o": [
+     "Ir às termas com a vizinha",
+     "Viajar para ver a neve",
+     "Abrir uma casa de chá"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo eles tiram neve?",
+    "o": [
+     "Um dia",
+     "Uma hora",
+     "Meia hora"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que eles decidem fazer hoje?",
+    "o": [
+     "Tirar neve mais uma vez",
+     "Ir às termas mais tarde",
+     "Tomar chá em vez de ir às termas"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "38度の午後",
+  "titulo_pt": "Uma tarde de 38 graus",
+  "lugar": "京都",
+  "nomes": [
+   "優斗"
+  ],
+  "vozes": {
+   "先輩": "f",
+   "優斗": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "先輩",
+    "f": [
+     [
+      "暑いですね。",
+      "Que calor."
+     ],
+     [
+      "今日は38度です。",
+      "Hoje está fazendo 38 graus."
+     ]
+    ]
+   },
+   {
+    "q": "優斗",
+    "f": [
+     [
+      "かき氷を食べに行きませんか。",
+      "Vamos comer uma raspadinha de gelo?"
+     ],
+     [
+      "おいしい店があります。",
+      "Conheço um lugar ótimo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "店の前に、長い列があります。",
+      "Na frente da loja há uma fila enorme."
+     ],
+     [
+      "紙に「2時間待ちです」とあります。",
+      "Um papel diz: “Espera de 2 horas”."
+     ]
+    ]
+   },
+   {
+    "q": "先輩",
+    "f": [
+     [
+      "2時間ですか。",
+      "Duas horas?"
+     ],
+     [
+      "私たちは氷より先に、水になりますよ。",
+      "A gente vira água antes do gelo."
+     ]
+    ]
+   },
+   {
+    "q": "優斗",
+    "f": [
+     [
+      "じゃあ、うちへ来てください。",
+      "Então venha à minha casa."
+     ],
+     [
+      "冷蔵庫に氷があります。",
+      "Tem gelo na geladeira."
+     ]
+    ]
+   },
+   {
+    "q": "先輩",
+    "f": [
+     [
+      "かき氷の機械はありますか。",
+      "Você tem máquina de raspadinha?"
+     ]
+    ]
+   },
+   {
+    "q": "優斗",
+    "f": [
+     [
+      "ありません。",
+      "Não tenho."
+     ],
+     [
+      "でも、金づちはあります。",
+      "Mas martelo eu tenho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "かき氷",
+    "pt": "raspadinha de gelo"
+   },
+   {
+    "t": "列",
+    "pt": "fila"
+   },
+   {
+    "t": "冷蔵庫",
+    "pt": "geladeira"
+   },
+   {
+    "t": "機械",
+    "pt": "máquina"
+   },
+   {
+    "t": "金づち",
+    "pt": "martelo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os colegas querem comer?",
+    "o": [
+     "Macarrão frio",
+     "Sorvete de chá",
+     "Raspadinha de gelo"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo é a espera na loja?",
+    "o": [
+     "Duas horas",
+     "Dez minutos",
+     "Meia hora"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Yūto pretende preparar o gelo?",
+    "o": [
+     "Usando a máquina de casa",
+     "Quebrando-o com um martelo",
+     "Pegando emprestado da loja"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "cena",
+  "titulo": "雨の公園",
+  "titulo_pt": "O parque na chuva",
+  "lugar": "立川",
+  "nomes": [
+   "晴彦",
+   "るり"
+  ],
+  "vozes": {
+   "晴彦": "m",
+   "るり": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "日曜日の朝です。",
+      "Manhã de domingo."
+     ],
+     [
+      "立川は雨です。",
+      "Chove em Tachikawa."
+     ],
+     [
+      "晴彦さんはまた天気を見ます。",
+      "O Haruhiko olha a previsão de novo."
+     ]
+    ]
+   },
+   {
+    "q": "晴彦",
+    "f": [
+     [
+      "るり、午後は晴れです。",
+      "Ruri, de tarde vai fazer sol."
+     ],
+     [
+      "公園は午後に行きましょう。",
+      "A gente vai ao parque de tarde."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "午後1時です。",
+      "Uma da tarde."
+     ],
+     [
+      "まだ雨です。",
+      "Ainda chove."
+     ],
+     [
+      "晴彦さんは、まだスマホを見ています。",
+      "O Haruhiko continua olhando o celular."
+     ]
+    ]
+   },
+   {
+    "q": "晴彦",
+    "f": [
+     [
+      "スマホは「晴れ」ですよ。",
+      "No celular está dando sol."
+     ]
+    ]
+   },
+   {
+    "q": "るり",
+    "f": [
+     [
+      "お父さん、窓を見てください。",
+      "Pai, olhe a janela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "るりさんは、もう長ぐつをはいています。",
+      "A Ruri já está de botas."
+     ]
+    ]
+   },
+   {
+    "q": "るり",
+    "f": [
+     [
+      "雨の公園へ行きませんか。",
+      "Vamos ao parque na chuva?"
+     ],
+     [
+      "かえるがたくさんいますよ。",
+      "Tem um monte de sapo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "天気",
+    "pt": "o tempo"
+   },
+   {
+    "t": "晴れ",
+    "pt": "sol"
+   },
+   {
+    "t": "窓",
+    "pt": "janela"
+   },
+   {
+    "t": "長ぐつ",
+    "pt": "galochas"
+   },
+   {
+    "t": "かえる",
+    "pt": "sapo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que pai e filha planejam?",
+    "o": [
+     "Uma compra de celular",
+     "Um passeio no parque",
+     "Uma limpeza das janelas"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o celular diz à tarde?",
+    "o": [
+     "Que vai nevar",
+     "Que vai chover muito",
+     "Que faz sol"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Ruri propõe?",
+    "o": [
+     "Aproveitar a chuva para ver sapos",
+     "Esperar o sol em casa",
+     "Comprar botas novas"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "relato",
+  "titulo": "雪の俳句",
+  "titulo_pt": "Um haiku de neve",
+  "lugar": "松山",
+  "nomes": [
+   "克也"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "松山の町には、俳句のポストがあります。",
+      "Na cidade de Matsuyama há caixas de correio para haiku."
+     ],
+     [
+      "克也さんは俳句を書きたいです。",
+      "O Katsuya quer escrever um."
+     ],
+     [
+      "テーマは雪です。",
+      "O tema é neve."
+     ],
+     [
+      "でも、今日はいい天気です。",
+      "Mas hoje o tempo está ótimo."
+     ],
+     [
+      "空は青いです。",
+      "O céu está azul."
+     ],
+     [
+      "克也さんはベンチで雪を待ちます。",
+      "O Katsuya espera a neve num banco."
+     ],
+     [
+      "1時間待ちます。",
+      "Espera uma hora."
+     ],
+     [
+      "2時間待ちます。",
+      "Espera duas."
+     ],
+     [
+      "雪は来ません。",
+      "A neve não vem."
+     ],
+     [
+      "となりの人は言います。",
+      "A pessoa ao lado diz:"
+     ],
+     [
+      "「みかん、どうぞ。」",
+      "“Aceita uma mikan?”"
+     ],
+     [
+      "冷たくて丸いみかんです。",
+      "Uma mikan redonda e geladinha."
+     ],
+     [
+      "克也さんはペンを持ちます。",
+      "O Katsuya pega a caneta."
+     ],
+     [
+      "今日のテーマは、みかんです。",
+      "O tema de hoje é a mikan."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "俳句",
+    "pt": "haiku, poema curto"
+   },
+   {
+    "t": "空",
+    "pt": "céu"
+   },
+   {
+    "t": "待ちます",
+    "pt": "espera"
+   },
+   {
+    "t": "丸い",
+    "pt": "redonda"
+   },
+   {
+    "t": "テーマ",
+    "pt": "tema"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Katsuya quer fazer?",
+    "o": [
+     "Escrever um poema",
+     "Mandar uma carta à família",
+     "Plantar mikan"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como está o tempo?",
+    "o": [
+     "Nevando",
+     "Céu azul",
+     "Chovendo"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele muda de tema?",
+    "o": [
+     "A caixa não aceita poema de neve",
+     "A pessoa ao lado pediu",
+     "A neve não veio e ganhou uma fruta"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "mensagem",
+  "titulo": "阿蘇へ行きませんか",
+  "titulo_pt": "Vamos ao monte Aso?",
+  "lugar": "熊本",
+  "nomes": [
+   "君江"
+  ],
+  "vozes": {
+   "君江": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "君江",
+    "f": [
+     [
+      "こんにちは、君江です。",
+      "Oi, aqui é a Kimie."
+     ],
+     [
+      "土曜日は晴れです。",
+      "Sábado vai fazer sol."
+     ],
+     [
+      "一緒に阿蘇へ行きませんか。",
+      "Vamos juntas a Aso?"
+     ],
+     [
+      "山は緑で、とてもきれいです。",
+      "A montanha está verde, uma beleza."
+     ],
+     [
+      "町は30度ですが、山は20度です。",
+      "Na cidade faz 30 graus, mas lá em cima faz 20."
+     ],
+     [
+      "上着を持って来てください。",
+      "Traga um casaco."
+     ],
+     [
+      "お弁当は私が作ります。",
+      "A marmita eu faço."
+     ],
+     [
+      "朝8時に、車で行きます。",
+      "Passo de carro às oito da manhã."
+     ],
+     [
+      "帰りは夕方です。",
+      "A volta é no fim da tarde."
+     ],
+     [
+      "それから、山の道には牛がいます。",
+      "Ah, e na estrada da serra tem vaca."
+     ],
+     [
+      "そのとき、車は待ちます。",
+      "Aí o carro espera."
+     ],
+     [
+      "牛は急ぎません。",
+      "Vaca não tem pressa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "緑",
+    "pt": "verde"
+   },
+   {
+    "t": "上着",
+    "pt": "casaco"
+   },
+   {
+    "t": "お弁当",
+    "pt": "marmita"
+   },
+   {
+    "t": "牛",
+    "pt": "vaca"
+   },
+   {
+    "t": "急ぎません",
+    "pt": "não tem pressa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Kimie propõe?",
+    "o": [
+     "Uma visita a uma fazenda de leite",
+     "Um almoço na casa dela",
+     "Um passeio à montanha no sábado"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que levar casaco?",
+    "o": [
+     "Lá em cima é mais fresco",
+     "Vai chover no sábado",
+     "Elas voltam de madrugada"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que pode atrasar o passeio?",
+    "o": [
+     "O calor de 30 graus",
+     "Vacas na estrada",
+     "A marmita"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "aviso",
+  "titulo": "風の日のお花見",
+  "titulo_pt": "Piquenique das cerejeiras com vento",
+  "lugar": "神戸",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "町のみなさんへ。",
+      "Aos moradores do bairro."
+     ],
+     [
+      "日曜日に、海の公園でお花見をしましょう。",
+      "No domingo, vamos ver as cerejeiras no parque à beira-mar."
+     ],
+     [
+      "時間は午前11時です。",
+      "É às 11 da manhã."
+     ],
+     [
+      "天気は晴れですが、風が強いです。",
+      "Vai fazer sol, mas o vento é forte."
+     ],
+     [
+      "大きい石を4個持って来てください。",
+      "Tragam quatro pedras grandes."
+     ],
+     [
+      "シートの上に置きます。",
+      "Vão em cima da lona."
+     ],
+     [
+      "紙のコップは軽いです。",
+      "Copo de papel é leve."
+     ],
+     [
+      "重いコップを持って来てください。",
+      "Tragam copos pesados."
+     ],
+     [
+      "雨の日は、お花見はありません。",
+      "Se chover, não tem piquenique."
+     ],
+     [
+      "去年、青いシートが1枚、海へ行きました。",
+      "No ano passado, uma lona azul foi parar no mar."
+     ],
+     [
+      "まだ帰って来ません。",
+      "Ainda não voltou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "お花見",
+    "pt": "ver as cerejeiras"
+   },
+   {
+    "t": "石",
+    "pt": "pedra"
+   },
+   {
+    "t": "軽い",
+    "pt": "leve"
+   },
+   {
+    "t": "重い",
+    "pt": "pesado"
+   },
+   {
+    "t": "去年",
+    "pt": "ano passado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso organiza?",
+    "o": [
+     "Uma limpeza da praia",
+     "Um piquenique sob as cerejeiras",
+     "Uma corrida no parque"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para que servem as pedras?",
+    "o": [
+     "Para marcar o lugar",
+     "Para fazer uma fogueira",
+     "Para segurar a lona"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aviso fala do vento?",
+    "o": [
+     "Ele já levou uma lona embora",
+     "As flores já caíram todas",
+     "O mar fica perigoso para nadar"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "entrevista",
+  "titulo": "梨の畑の天気",
+  "titulo_pt": "O tempo no pomar de peras",
+  "lugar": "立川",
+  "nomes": [],
+  "vozes": {
+   "記者": "f",
+   "梨農家": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "記者",
+    "f": [
+     [
+      "立川にも畑があるんですね。",
+      "Então Tachikawa também tem roça."
+     ]
+    ]
+   },
+   {
+    "q": "梨農家",
+    "f": [
+     [
+      "ええ、うちは梨を作っています。",
+      "Tem, sim, nós plantamos pera."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "毎朝、何をしますか。",
+      "O que o senhor faz toda manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "梨農家",
+    "f": [
+     [
+      "まず空を見ます。",
+      "Primeiro olho o céu."
+     ],
+     [
+      "それから天気のニュースを見ます。",
+      "Depois vejo a previsão."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "雨の日は休みですか。",
+      "Em dia de chuva o senhor folga?"
+     ]
+    ]
+   },
+   {
+    "q": "梨農家",
+    "f": [
+     [
+      "いいえ、雨の日も仕事はあります。",
+      "Não, com chuva também tem serviço."
+     ]
+    ]
+   },
+   {
+    "q": "記者",
+    "f": [
+     [
+      "嫌いな天気は何ですか。",
+      "Que tempo o senhor detesta?"
+     ]
+    ]
+   },
+   {
+    "q": "梨農家",
+    "f": [
+     [
+      "台風です。",
+      "Tufão."
+     ],
+     [
+      "風で梨が落ちます。",
+      "O vento derruba as peras."
+     ],
+     [
+      "下の梨はジュースにします。",
+      "As peras do chão viram suco."
+     ],
+     [
+      "台風の次の日、飲みに来てください。",
+      "No dia seguinte a um tufão, venha tomar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "畑",
+    "pt": "roça"
+   },
+   {
+    "t": "梨",
+    "pt": "pera japonesa"
+   },
+   {
+    "t": "台風",
+    "pt": "tufão"
+   },
+   {
+    "t": "落ちます",
+    "pt": "caem"
+   },
+   {
+    "t": "仕事",
+    "pt": "trabalho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a entrevista?",
+    "o": [
+     "O tempo na vida de um produtor de pera",
+     "A história da cidade",
+     "Uma receita de doce de pera"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual tempo o produtor mais detesta?",
+    "o": [
+     "Chuva fraca",
+     "Tufão",
+     "Neve"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele convida para depois do tufão?",
+    "o": [
+     "Aí o pomar fica mais bonito",
+     "Aí ele tira folga",
+     "Aí há suco das peras caídas"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ }
+]

@@ -1,0 +1,2214 @@
+[
+ {
+  "id": "problema-b1-01",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "dialogo",
+  "titulo": "坂の上のイノシシ",
+  "titulo_pt": "O javali no alto da ladeira",
+  "lugar": "神戸",
+  "nomes": [
+   "信子"
+  ],
+  "vozes": {
+   "信子": "f",
+   "市の職員": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "市の職員",
+    "f": [
+     [
+      "はい、環境の係でございます。",
+      "Pois não, setor de meio ambiente."
+     ]
+    ]
+   },
+   {
+    "q": "信子",
+    "f": [
+     [
+      "あの、ごみのことで困っているんですが。",
+      "Olha, é que estou com um problema com o lixo."
+     ],
+     [
+      "毎週月曜の朝、ごみ置き場がめちゃくちゃにされるんです。",
+      "Toda segunda de manhã o ponto de lixo aparece todo revirado."
+     ]
+    ]
+   },
+   {
+    "q": "市の職員",
+    "f": [
+     [
+      "カラスでしょうか。",
+      "Seriam os corvos?"
+     ]
+    ]
+   },
+   {
+    "q": "信子",
+    "f": [
+     [
+      "いいえ、イノシシです。",
+      "Não, é javali."
+     ],
+     [
+      "坂の上から降りてくるのを、この目で見ました。",
+      "Vi com estes olhos ele descendo lá do alto da ladeira."
+     ]
+    ]
+   },
+   {
+    "q": "市の職員",
+    "f": [
+     [
+      "ネットはお使いになっていますか。",
+      "A senhora está usando rede de proteção?"
+     ]
+    ]
+   },
+   {
+    "q": "信子",
+    "f": [
+     [
+      "ネットも箱も使ってみたんですが、鼻で上手に開けてしまうんです。",
+      "Já tentei rede e caixa, mas ele abre direitinho com o focinho."
+     ],
+     [
+      "重い石を置いたら、石まで転がされました。",
+      "Botei uma pedra pesada, e ele rolou até a pedra."
+     ]
+    ]
+   },
+   {
+    "q": "市の職員",
+    "f": [
+     [
+      "ごみは何時ごろ出していらっしゃいますか。",
+      "A que horas vocês costumam pôr o lixo?"
+     ]
+    ]
+   },
+   {
+    "q": "信子",
+    "f": [
+     [
+      "みんな、日曜の夜に出してしまうみたいで。",
+      "Parece que o pessoal põe no domingo à noite mesmo."
+     ]
+    ]
+   },
+   {
+    "q": "市の職員",
+    "f": [
+     [
+      "それなら、朝8時に出すようにしていただくのが一番です。",
+      "Então o melhor é todos passarem a pôr às 8 da manhã."
+     ],
+     [
+      "夜に食べ物がなければ、来なくなりますから。",
+      "Sem comida de noite, ele para de aparecer."
+     ]
+    ]
+   },
+   {
+    "q": "信子",
+    "f": [
+     [
+      "わかりました。掲示板に紙を貼っておきます。",
+      "Entendi, vou colar um aviso no mural."
+     ],
+     [
+      "あの、本当に来なくなるんでしょうか。",
+      "Mas será que ele para mesmo?"
+     ]
+    ]
+   },
+   {
+    "q": "市の職員",
+    "f": [
+     [
+      "そう願っています。",
+      "É o que eu espero."
+     ],
+     [
+      "実は、今朝、うちの玄関の前にもいたんです。",
+      "Na verdade, hoje de manhã tinha um na porta da minha casa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "困っている",
+    "pt": "com problema"
+   },
+   {
+    "t": "ごみ置き場",
+    "pt": "ponto de lixo"
+   },
+   {
+    "t": "転がされました",
+    "pt": "foi rolada"
+   },
+   {
+    "t": "掲示板",
+    "pt": "mural de avisos"
+   },
+   {
+    "t": "玄関",
+    "pt": "porta de entrada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "信子は何について相談していますか。",
+    "o": [
+     "坂の道の工事のこと",
+     "ごみを荒らす動物のこと",
+     "カラスの巣のこと"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "信子が試して失敗したことは何ですか。",
+    "o": [
+     "朝8時にごみを出すこと",
+     "掲示板に紙を貼ること",
+     "ネットや箱や石を使うこと"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の言葉から何がわかりますか。",
+    "o": [
+     "職員も同じ問題を抱えている",
+     "職員はイノシシを飼っている",
+     "職員はこれから引っ越す"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-02",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "dialogo",
+  "titulo": "みたらしの染み",
+  "titulo_pt": "A mancha de molho de dango",
+  "lugar": "京都",
+  "nomes": [
+   "奈緒"
+  ],
+  "vozes": {
+   "奈緒": "f",
+   "店員": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "店員",
+    "f": [
+     [
+      "お帰りなさいませ。",
+      "Seja bem-vinda de volta."
+     ],
+     [
+      "お着物はいかがでしたか。",
+      "E o quimono, que tal?"
+     ]
+    ]
+   },
+   {
+    "q": "奈緒",
+    "f": [
+     [
+      "それが、ちょっと汚してしまったんです。",
+      "Então, é que acabei sujando um pouco."
+     ],
+     [
+      "お団子を食べていたら、たれが袖に落ちて。",
+      "Eu estava comendo dango e o molho caiu na manga."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "みたらし団子でございますね。",
+      "Dango com molho de shoyu, pelo que vejo."
+     ]
+    ]
+   },
+   {
+    "q": "奈緒",
+    "f": [
+     [
+      "すぐにハンカチに水をつけて、こすったんです。",
+      "Na hora molhei o lenço e esfreguei."
+     ],
+     [
+      "そうしたら、染みがどんどん大きくなって。",
+      "Aí a mancha foi só crescendo."
+     ],
+     [
+      "隣にいた知らない方が、お湯を使うといいって言うので、それもやってみました。",
+      "Uma pessoa desconhecida do lado disse que água quente resolvia, e eu tentei também."
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "それで、どうなりましたか。",
+      "E o que aconteceu?"
+     ]
+    ]
+   },
+   {
+    "q": "奈緒",
+    "f": [
+     [
+      "今は、手のひらぐらいの大きさです。",
+      "Agora está do tamanho da palma da mão."
+     ],
+     [
+      "弁償しなければいけませんか。",
+      "Vou ter que pagar pelo estrago?"
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "いえ、保険に入っていらっしゃるので、大丈夫ですよ。",
+      "Não, a senhora fez o seguro, pode ficar tranquila."
+     ],
+     [
+      "この通りにはお団子屋さんが五軒もあるので、よくあることなんです。",
+      "Só nesta rua há cinco lojas de dango, então acontece muito."
+     ]
+    ]
+   },
+   {
+    "q": "奈緒",
+    "f": [
+     [
+      "よかった。",
+      "Que alívio."
+     ],
+     [
+      "明日も借りたいんですが、おすすめはありますか。",
+      "Quero alugar amanhã de novo. O que você recomenda?"
+     ]
+    ]
+   },
+   {
+    "q": "店員",
+    "f": [
+     [
+      "でしたら、こちらの茶色いお着物はいかがでしょう。",
+      "Nesse caso, que tal este quimono marrom?"
+     ],
+     [
+      "何本召し上がっても、目立ちません。",
+      "Pode comer quantos espetos quiser que não aparece."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "着物",
+    "pt": "quimono"
+   },
+   {
+    "t": "袖",
+    "pt": "manga"
+   },
+   {
+    "t": "染み",
+    "pt": "mancha"
+   },
+   {
+    "t": "弁償",
+    "pt": "indenizar"
+   },
+   {
+    "t": "召し上がって",
+    "pt": "comer"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "奈緒はなぜ困っていますか。",
+    "o": [
+     "借りた着物を汚したから",
+     "借りた着物をなくしたから",
+     "団子屋が閉まっていたから"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "染みが大きくなったのはどうしてですか。",
+    "o": [
+     "雨の中を長く歩いたから",
+     "水でこすったりお湯を使ったりしたから",
+     "店員が洗うのを忘れたから"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "店員が茶色の着物を勧めるのはなぜですか。",
+    "o": [
+     "一番値段が安いから",
+     "団子屋の人に人気があるから",
+     "汚れても分かりにくいから"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-03",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "relato",
+  "titulo": "緑のカーテン",
+  "titulo_pt": "A cortina verde",
+  "lugar": "熊本",
+  "nomes": [
+   "純一"
+  ],
+  "vozes": {
+   "純一": "m",
+   "大家": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "熊本の夏は、夜になっても暑い。",
+      "No verão de Kumamoto, o calor não passa nem à noite."
+     ],
+     [
+      "引っ越してきたばかりの純一は、エアコンが冷えないことに気がついた。",
+      "Recém-mudado, o Junichi percebeu que o ar-condicionado não gelava."
+     ],
+     [
+      "フィルターを掃除しても、電池を換えても、だめだった。",
+      "Limpou o filtro, trocou a pilha do controle: nada."
+     ],
+     [
+      "仕方がないので、大家に電話した。",
+      "Sem saída, ligou para a proprietária."
+     ]
+    ]
+   },
+   {
+    "q": "純一",
+    "f": [
+     [
+      "エアコンをつけているのに、部屋が32度もあるんです。",
+      "O ar está ligado e o quarto continua a 32 graus."
+     ]
+    ]
+   },
+   {
+    "q": "大家",
+    "f": [
+     [
+      "外の機械は見てみましたか。",
+      "Já olhou o aparelho do lado de fora?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "ベランダに出ると、機械がどこにもない。",
+      "Na varanda, não havia aparelho em lugar nenhum."
+     ],
+     [
+      "あるのは、緑の葉の壁だけだった。",
+      "Só uma parede de folhas verdes."
+     ],
+     [
+      "隣の人が日よけに育てているゴーヤが、こちらまで伸びてきていたのだ。",
+      "A goya que o vizinho plantava como quebra-sol tinha avançado para o lado dele."
+     ],
+     [
+      "葉をよけると、機械が苦しそうに回っていた。",
+      "Afastando as folhas, achou o aparelho girando a duras penas."
+     ],
+     [
+      "事情を話すと、隣の人は何度も頭を下げて、すぐにつるを切ってくれた。",
+      "Quando explicou, o vizinho se curvou várias vezes e cortou os ramos na hora."
+     ],
+     [
+      "その晩から、部屋はよく冷えるようになった。",
+      "A partir daquela noite, o quarto passou a gelar bem."
+     ],
+     [
+      "次の朝、ドアを開けると、袋が置いてあった。",
+      "Na manhã seguinte, ao abrir a porta, achou uma sacola."
+     ],
+     [
+      "中には大きなゴーヤが6本と、「おわびです」というメモ。",
+      "Dentro, seis goyas enormes e um bilhete: “Com minhas desculpas”."
+     ],
+     [
+      "純一は、苦いものがまったく食べられない。",
+      "O Junichi não consegue comer nada amargo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "大家",
+    "pt": "proprietária do imóvel"
+   },
+   {
+    "t": "日よけ",
+    "pt": "quebra-sol"
+   },
+   {
+    "t": "つる",
+    "pt": "ramos de trepadeira"
+   },
+   {
+    "t": "おわび",
+    "pt": "pedido de desculpas"
+   },
+   {
+    "t": "苦い",
+    "pt": "amargo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この話は主に何の話ですか。",
+    "o": [
+     "ゴーヤの料理を習う話",
+     "大家と家賃を相談する話",
+     "エアコンが冷えない原因を見つける話"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "エアコンがうまく動かなかった原因は何ですか。",
+    "o": [
+     "隣の植物が外の機械を隠していた",
+     "フィルターが汚れていた",
+     "リモコンの電池が切れていた"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "隣の人のおわびが純一にとって困るのはなぜですか。",
+    "o": [
+     "ゴーヤがまたエアコンをふさぐから",
+     "もらった野菜が食べられないから",
+     "お返しを買うお金がないから"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-04",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "relato",
+  "titulo": "白い山の中の車",
+  "titulo_pt": "O carro dentro da montanha branca",
+  "lugar": "青森",
+  "nomes": [
+   "三郎"
+  ],
+  "vozes": {
+   "三郎": "m",
+   "隣の奥さん": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "一晩で雪が60センチも積もった朝だった。",
+      "Era uma manhã depois de cair 60 centímetros de neve numa noite."
+     ],
+     [
+      "三郎は8時に病院の予約があった。",
+      "O Saburō tinha consulta às 8."
+     ],
+     [
+      "駐車場には、白くて丸い山が並んでいる。",
+      "No estacionamento, havia uma fileira de montes brancos e redondos."
+     ],
+     [
+      "自分の車は右から3番目のはずだ。",
+      "O carro dele devia ser o terceiro da direita."
+     ],
+     [
+      "三郎はシャベルを持って、一生懸命に掘った。",
+      "Pegou a pá e cavou com toda a força."
+     ],
+     [
+      "屋根が出て、窓が出て、1時間後、やっと全部出た。",
+      "Apareceu o teto, apareceu o vidro e, uma hora depois, o carro inteiro."
+     ],
+     [
+      "汗をかきながら鍵を差したが、回らない。",
+      "Suado, enfiou a chave, mas ela não girou."
+     ],
+     [
+      "よく見ると、後ろの席に赤ちゃんのいすがある。",
+      "Olhando bem, havia uma cadeirinha de bebê no banco de trás."
+     ],
+     [
+      "三郎には赤ちゃんはいない。",
+      "O Saburō não tem bebê."
+     ],
+     [
+      "そのとき、隣の奥さんが子どもを抱いて出てきた。",
+      "Nisso, saiu a vizinha com o filho no colo."
+     ]
+    ]
+   },
+   {
+    "q": "隣の奥さん",
+    "f": [
+     [
+      "まあ、うちの車を出してくれたんですか。",
+      "Nossa, o senhor desenterrou o nosso carro?"
+     ],
+     [
+      "今日は熱を出した子を医者に連れて行かなきゃいけなくて、どうしようかと思っていたんです。",
+      "Hoje tenho que levar o menino com febre ao médico e não sabia o que fazer."
+     ]
+    ]
+   },
+   {
+    "q": "三郎",
+    "f": [
+     [
+      "……いいえ、朝の運動です。",
+      "...Imagine, é meu exercício matinal."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "奥さんは何度もお礼を言って、出かけていった。",
+      "A vizinha agradeceu várias vezes e saiu."
+     ],
+     [
+      "三郎は病院に電話して、予約を午後に変えてもらった。",
+      "O Saburō ligou para o hospital e passou a consulta para a tarde."
+     ],
+     [
+      "それから、右から4番目の山の前に立った。",
+      "Depois, parou diante do quarto monte da direita."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "積もった",
+    "pt": "acumulou"
+   },
+   {
+    "t": "駐車場",
+    "pt": "estacionamento"
+   },
+   {
+    "t": "掘った",
+    "pt": "cavou"
+   },
+   {
+    "t": "汗",
+    "pt": "suor"
+   },
+   {
+    "t": "お礼",
+    "pt": "agradecimento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "三郎に何が起きましたか。",
+    "o": [
+     "車の鍵を雪の中に落とした",
+     "間違えて隣の車を掘り出した",
+     "病院で長く待たされた"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "掘った車が自分のものでないと分かったのはなぜですか。",
+    "o": [
+     "車の色が違ったから",
+     "隣の人に止められたから",
+     "赤ちゃんのいすがあったから"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "話の最後で、三郎はこれから何をすると考えられますか。",
+    "o": [
+     "もう一度、雪を掘る",
+     "歩いて病院へ行く",
+     "隣の人の車を借りる"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-05",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "mensagem",
+  "titulo": "予約が二つ",
+  "titulo_pt": "Duas reservas na mesma sala",
+  "lugar": "立川",
+  "nomes": [
+   "冬美"
+  ],
+  "vozes": {
+   "冬美": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "冬美",
+    "f": [
+     [
+      "合唱の会の皆さん、冬美です。",
+      "Pessoal do coral, aqui é a Fuyumi."
+     ],
+     [
+      "土曜日の練習のことで、お知らせがあります。",
+      "Tenho um aviso sobre o ensaio de sábado."
+     ],
+     [
+      "実は、市民会館の第2室が、二重に予約されていたんです。",
+      "A sala 2 do centro comunitário foi reservada duas vezes."
+     ],
+     [
+      "私たちは先月、インターネットで申し込みました。",
+      "Nós pedimos pela internet no mês passado."
+     ],
+     [
+      "確認のメールも残っています。",
+      "Tenho até o e-mail de confirmação."
+     ],
+     [
+      "ところが、相手の会は、窓口の紙に名前を書いたそうです。",
+      "Só que o outro grupo, pelo visto, escreveu o nome no papel do balcão."
+     ],
+     [
+      "会館に3回電話したんですが、担当の人が月曜まで休みで、どうにもなりません。",
+      "Liguei três vezes, mas o responsável só volta segunda e não há o que fazer."
+     ],
+     [
+      "ほかの部屋も全部うまっていました。",
+      "As outras salas também estão todas ocupadas."
+     ],
+     [
+      "それで、昨日の夜、相手の代表の方と直接話してみました。",
+      "Então ontem à noite conversei direto com a representante deles."
+     ],
+     [
+      "80歳の女性で、民謡の会の先生だそうです。",
+      "É uma senhora de 80 anos, professora de canto folclórico."
+     ],
+     [
+      "事情を説明すると、「じゃあ、一緒に使えばいいじゃない」と言われました。",
+      "Quando expliquei, ela disse: “Ora, é só usarmos juntos”."
+     ],
+     [
+      "前半は私たちが歌って、後半はあちらが歌います。",
+      "Na primeira metade cantamos nós; na segunda, eles."
+     ],
+     [
+      "ただし、条件が一つあります。",
+      "Mas há uma condição."
+     ],
+     [
+      "最後に一曲、全員で民謡を歌うことです。",
+      "No fim, todo mundo canta junto uma canção folclórica."
+     ],
+     [
+      "歌詞を送りますから、土曜日までに読んでおいてください。",
+      "Vou mandar a letra; leiam até sábado, por favor."
+     ],
+     [
+      "全部で12番まであるそうです。",
+      "Parece que são 12 estrofes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "二重",
+    "pt": "em duplicidade"
+   },
+   {
+    "t": "窓口",
+    "pt": "balcão de atendimento"
+   },
+   {
+    "t": "担当",
+    "pt": "responsável"
+   },
+   {
+    "t": "民謡",
+    "pt": "canção folclórica"
+   },
+   {
+    "t": "歌詞",
+    "pt": "letra da música"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このメッセージは何について知らせていますか。",
+    "o": [
+     "部屋の予約が重なった問題とその解決",
+     "合唱の会の新しい先生の紹介",
+     "市民会館が休みになる日"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "冬美が会館に電話しても解決しなかったのはなぜですか。",
+    "o": [
+     "メールを消してしまったから",
+     "担当者が休みだったから",
+     "電話がずっと話し中だったから"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "土曜日の練習はどうなりますか。",
+    "o": [
+     "民謡の会が別の部屋に移る",
+     "練習は月曜日に変わる",
+     "二つの会が同じ部屋を使い、最後に一緒に歌う"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-06",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "instrucoes",
+  "titulo": "お茶が出ないとき",
+  "titulo_pt": "Quando o chá não sai",
+  "lugar": "静岡",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "社内の皆さんへ。",
+      "A todos os funcionários."
+     ],
+     [
+      "給湯室のお茶の機械がよく止まるので、直し方をまとめました。",
+      "Como a máquina de chá da copa vive parando, reunimos como consertá-la."
+     ],
+     [
+      "まず、赤いランプがついているかどうかを見てください。",
+      "Primeiro, veja se a luz vermelha está acesa."
+     ],
+     [
+      "ついていたら、水が足りません。",
+      "Se estiver, falta água."
+     ],
+     [
+      "タンクに水を入れてから、青いボタンを1回押します。",
+      "Encha o reservatório e aperte uma vez o botão azul."
+     ],
+     [
+      "何回も押すと、お茶が3杯分続けて出ます。",
+      "Se apertar várias vezes, saem três copos seguidos."
+     ],
+     [
+      "ランプが消えているのにお茶が出ないときは、茶葉の箱を開けてください。",
+      "Se a luz estiver apagada e não sair chá, abra a caixa das folhas."
+     ],
+     [
+      "葉がぬれて固まっていたら、新しいものに換えます。",
+      "Se as folhas estiverem molhadas e empelotadas, troque."
+     ],
+     [
+      "コンセントが抜けていることもあります。",
+      "Às vezes é a tomada que está solta."
+     ],
+     [
+      "掃除の人が使ったあと、忘れてしまうらしいです。",
+      "Parece que o pessoal da limpeza usa e esquece de religar."
+     ],
+     [
+      "お茶がぬるい場合は、5分待ってください。",
+      "Se o chá sair morno, espere 5 minutos."
+     ],
+     [
+      "機械をたたいても、温かくはなりません。",
+      "Bater na máquina não esquenta."
+     ],
+     [
+      "それでもだめなら、経理の人に聞いてください。",
+      "Se nada disso resolver, pergunte ao pessoal do financeiro."
+     ],
+     [
+      "毎朝一番に飲んでいるので、止まる原因も知っているはずです。",
+      "Como é quem toma o primeiro chá do dia, deve saber também por que ela para."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "給湯室",
+    "pt": "copa"
+   },
+   {
+    "t": "茶葉",
+    "pt": "folhas de chá"
+   },
+   {
+    "t": "固まって",
+    "pt": "empelotadas"
+   },
+   {
+    "t": "ぬるい",
+    "pt": "morno"
+   },
+   {
+    "t": "経理",
+    "pt": "financeiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "これは何の説明ですか。",
+    "o": [
+     "おいしいお茶の育て方",
+     "新しい社員の仕事の決まり",
+     "会社のお茶の機械の直し方"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "赤いランプがついているときは、どうしますか。",
+    "o": [
+     "水を入れて青いボタンを1回押す",
+     "茶葉を新しいものに換える",
+     "5分待ってから飲む"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の文が言いたいのはどんなことですか。",
+    "o": [
+     "経理の人がお茶を飲むのを禁止している",
+     "経理の人が機械の状態を一番よく知っている",
+     "経理の人が新しい機械を買う"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-07",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "noticia",
+  "titulo": "5分早い時計",
+  "titulo_pt": "O relógio adiantado em cinco minutos",
+  "lugar": "松山",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "松山市内のある商店街で、大きな時計が話題になっている。",
+      "Numa galeria comercial de Matsuyama, um relógio grande virou assunto."
+     ],
+     [
+      "いつ見ても、5分ほど進んでいるのだ。",
+      "A qualquer hora, está uns cinco minutos adiantado."
+     ],
+     [
+      "先月、通行人から「バスの時間を間違えた」という声があった。",
+      "No mês passado, um pedestre reclamou: “Errei a hora do ônibus”."
+     ],
+     [
+      "商店街の人が修理を頼んだが、時計に故障はなかった。",
+      "Os lojistas chamaram o conserto, mas o relógio não tinha defeito."
+     ],
+     [
+      "調べていくと、時計の前でパン屋をしている男性が、自分で針を進めていたことが分かった。",
+      "Investigando, descobriu-se que um padeiro em frente adiantava os ponteiros por conta própria."
+     ],
+     [
+      "男性によると、近くの高校の生徒が、いつも電車の時間ぎりぎりまで店でパンを選んでいるという。",
+      "Segundo ele, os alunos de um colégio próximo sempre escolhiam pão até a última hora do bonde."
+     ],
+     [
+      "走って道を渡る子を見て、危ないと思ったそうだ。",
+      "Via a garotada atravessando a rua correndo e achou perigoso."
+     ],
+     [
+      "「5分早くしておけば、歩いて行けるから」と男性は話している。",
+      "“Deixando cinco minutos adiantado, dá para irem andando”, diz ele."
+     ],
+     [
+      "ところが、生徒の一人に聞くと、意外な答えが返ってきた。",
+      "Mas a resposta de um dos alunos foi inesperada."
+     ],
+     [
+      "「あの時計が早いのは、みんな知っています」",
+      "“Todo mundo sabe que aquele relógio é adiantado.”"
+     ],
+     [
+      "そのため、今では時計より5分あとに店を出るようにしているそうだ。",
+      "Por isso, agora eles saem da loja cinco minutos depois do que o relógio indica."
+     ],
+     [
+      "商店街は、時計を正しい時間に戻すかどうか、来月の会議で決める予定だ。",
+      "A galeria vai decidir na reunião do mês que vem se acerta o relógio."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "商店街",
+    "pt": "galeria comercial"
+   },
+   {
+    "t": "故障",
+    "pt": "defeito"
+   },
+   {
+    "t": "針",
+    "pt": "ponteiros"
+   },
+   {
+    "t": "生徒",
+    "pt": "alunos"
+   },
+   {
+    "t": "会議",
+    "pt": "reunião"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このニュースは何を伝えていますか。",
+    "o": [
+     "古い時計が新しくなること",
+     "時計がわざと早くされていたこと",
+     "高校の近くにパン屋ができたこと"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "男性はなぜ時計を早くしたのですか。",
+    "o": [
+     "パンをもっと早く売り切るため",
+     "バスの会社に頼まれたから",
+     "生徒が走らなくていいようにするため"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "男性の考えはうまくいったと言えますか。",
+    "o": [
+     "いいえ、生徒はその分ゆっくりしているから",
+     "はい、生徒はみんな歩くようになったから",
+     "はい、時計が正しい時間に戻ったから"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-01",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "dialogo",
+  "titulo": "鈴を預かる",
+  "titulo_pt": "Guardando os guizos",
+  "lugar": "青森",
+  "nomes": [
+   "朝陽"
+  ],
+  "vozes": {
+   "朝陽": "m",
+   "母": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "朝陽",
+    "f": [
+     [
+      "母さん、高校を出たら、東京の専門学校に行こうと思ってる。",
+      "Mãe, quando terminar o colégio, estou pensando em fazer um curso técnico em Tóquio."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "料理の学校？",
+      "A escola de cozinha?"
+     ]
+    ]
+   },
+   {
+    "q": "朝陽",
+    "f": [
+     [
+      "うん。2年勉強して、そのあと店で働くつもり。",
+      "É. Estudo dois anos e depois pretendo trabalhar num restaurante."
+     ],
+     [
+      "いつか自分の店を持てたらいいなと思ってる。",
+      "Quem sabe um dia eu tenha o meu próprio."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "お金はどうするの。",
+      "E o dinheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "朝陽",
+    "f": [
+     [
+      "奨学金をもらえたら、あとはアルバイトで何とかなると思う。",
+      "Se eu conseguir a bolsa, o resto acho que dou um jeito com bico."
+     ],
+     [
+      "もらえなかったら、1年働いてから行く。",
+      "Se não conseguir, trabalho um ano e vou depois."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "ちゃんと考えてあるのね。",
+      "Você pensou direitinho, hein."
+     ],
+     [
+      "じゃあ、ねぶたはどうするの。",
+      "E o Nebuta, como fica?"
+     ],
+     [
+      "生まれてから毎年、跳ねてきたでしょう。",
+      "Você pula no festival todo ano desde que nasceu."
+     ]
+    ]
+   },
+   {
+    "q": "朝陽",
+    "f": [
+     [
+      "8月には必ず帰ってくるよ。",
+      "Em agosto eu volto sem falta."
+     ],
+     [
+      "バイトを休めなくても、夜のバスで来る。",
+      "Mesmo que não me liberem do bico, venho no ônibus da noite."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "店で働くようになったら、そんなに簡単に休めないと思うけど。",
+      "Quando estiver num restaurante, acho que não vai ser tão fácil folgar."
+     ]
+    ]
+   },
+   {
+    "q": "朝陽",
+    "f": [
+     [
+      "そのときは、ねぶたの日が休みの店を作る。",
+      "Aí eu abro um restaurante que fecha nos dias do Nebuta."
+     ]
+    ]
+   },
+   {
+    "q": "母",
+    "f": [
+     [
+      "大きく出たね。",
+      "Olha a ambição."
+     ],
+     [
+      "お父さんに聞かせたら、きっと泣くよ。",
+      "Se o seu pai ouvir isso, ele chora, pode apostar."
+     ],
+     [
+      "じゃあ、衣装の鈴は、私が預かっておく。",
+      "Então os guizos da sua fantasia ficam comigo."
+     ],
+     [
+      "8月に取りに来なかったら、私が付けて跳ねるから。",
+      "Se não vier buscar em agosto, quem vai pular com eles sou eu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "専門学校",
+    "pt": "curso técnico"
+   },
+   {
+    "t": "奨学金",
+    "pt": "bolsa de estudos"
+   },
+   {
+    "t": "跳ねて",
+    "pt": "pulando no festival"
+   },
+   {
+    "t": "衣装",
+    "pt": "fantasia do festival"
+   },
+   {
+    "t": "鈴",
+    "pt": "guizos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "朝陽は母に何を話していますか。",
+    "o": [
+     "卒業したあとの計画",
+     "祭りの衣装の値段",
+     "母の店の手伝い"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "奨学金がもらえなかったら、どうしますか。",
+    "o": [
+     "東京へ行くのをやめる",
+     "1年働いてから学校に行く",
+     "母に全部出してもらう"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "母が鈴を預かるのはどうしてだと考えられますか。",
+    "o": [
+     "鈴を売ってお金にするから",
+     "息子がもう祭りに出ないから",
+     "息子に8月に帰ってきてほしいから"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-02",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "dialogo",
+  "titulo": "いかなごは何キロ",
+  "titulo_pt": "Quantos quilos de filhotes de peixe?",
+  "lugar": "神戸",
+  "nomes": [
+   "良子"
+  ],
+  "vozes": {
+   "良子": "f",
+   "夫": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "夫",
+    "f": [
+     [
+      "来週、いかなごの漁が始まるらしいよ。",
+      "Parece que a pesca do ikanago começa semana que vem."
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "今年もくぎ煮を作るつもりだけど、去年みたいに高かったら、少しにする。",
+      "Este ano pretendo fazer o cozido de novo, mas se estiver caro como no ano passado, faço pouco."
+     ]
+    ]
+   },
+   {
+    "q": "夫",
+    "f": [
+     [
+      "少しって、どのくらい？",
+      "Pouco quanto?"
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "1キロ。",
+      "Um quilo."
+     ],
+     [
+      "それ以上は絶対に買わない。",
+      "Nem um grama a mais."
+     ]
+    ]
+   },
+   {
+    "q": "夫",
+    "f": [
+     [
+      "東京の娘と、お母さんと、隣のおばあちゃんに送るんじゃないの？",
+      "Você não ia mandar para a nossa filha em Tóquio, para a sua mãe e para a vovó aqui do lado?"
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "娘には送る。",
+      "Para a filha eu mando."
+     ],
+     [
+      "お母さんは自分で作るって言ってたし、隣のおばあちゃんも作る予定だって。",
+      "Minha mãe disse que vai fazer a dela, e a vovó do lado também pretende."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "解禁の日の朝、町のあちこちから、甘いしょうゆのにおいがしてきた。",
+      "Na manhã da abertura da pesca, o cheiro de shoyu adocicado começou a sair de todo canto do bairro."
+     ],
+     [
+      "良子はにおいをかぎながら、魚屋へ急いだ。",
+      "A Yoshiko apressou o passo até a peixaria, farejando o ar."
+     ],
+     [
+      "店の前には、もう20人ぐらい並んでいた。",
+      "Na porta já havia umas vinte pessoas na fila."
+     ],
+     [
+      "1時間後、夫が台所に入ると、大きな鍋が二つ火にかかっていた。",
+      "Uma hora depois, o marido entrou na cozinha e viu duas panelas enormes no fogo."
+     ]
+    ]
+   },
+   {
+    "q": "夫",
+    "f": [
+     [
+      "これ、何キロ？",
+      "Quantos quilos tem aí?"
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "3キロ。",
+      "Três."
+     ]
+    ]
+   },
+   {
+    "q": "夫",
+    "f": [
+     [
+      "高かったら1キロって言ってたのに。",
+      "Você falou que se estivesse caro era um quilo."
+     ],
+     [
+      "安かったの？",
+      "Estava barato?"
+     ]
+    ]
+   },
+   {
+    "q": "良子",
+    "f": [
+     [
+      "知らない。",
+      "Sei lá."
+     ],
+     [
+      "値段を見る前に、「3キロください」って言っちゃったの。",
+      "Antes de olhar o preço, já tinha pedido três quilos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "漁",
+    "pt": "pesca"
+   },
+   {
+    "t": "くぎ煮",
+    "pt": "cozido adocicado de peixinhos"
+   },
+   {
+    "t": "解禁",
+    "pt": "abertura da temporada"
+   },
+   {
+    "t": "鍋",
+    "pt": "panela"
+   },
+   {
+    "t": "値段",
+    "pt": "preço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "二人は何の話をしていますか。",
+    "o": [
+     "娘の引っ越しの予定",
+     "新しい魚屋の場所",
+     "春に作る魚の料理の計画"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "良子は最初、どうすると言っていましたか。",
+    "o": [
+     "高かったら1キロだけ買う",
+     "今年は作らないで母にもらう",
+     "佐々木さんの分も作る"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "結局、良子はなぜ3キロ買ったのですか。",
+    "o": [
+     "今年は値段がとても安かったから",
+     "値段を確かめないで注文してしまったから",
+     "夫に多く買うように頼まれたから"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-03",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "relato",
+  "titulo": "とろろまで15キロ",
+  "titulo_pt": "Quinze quilômetros até o tororo",
+  "lugar": "静岡",
+  "nomes": [
+   "伸也"
+  ],
+  "vozes": {
+   "店の主人": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "伸也は前から、昔の街道を歩いてみたいと思っていた。",
+      "Fazia tempo que o Shin'ya queria percorrer a antiga estrada real."
+     ],
+     [
+      "今年の目標は、静岡の町から丸子まで歩いて、名物のとろろ汁を食べることだ。",
+      "A meta deste ano: ir a pé de Shizuoka até Mariko e comer o famoso caldo de inhame ralado."
+     ],
+     [
+      "雨なら中止、晴れなら朝9時に出発する予定だった。",
+      "Com chuva, cancelava; com sol, sairia às 9."
+     ],
+     [
+      "土曜日は晴れたが、起きたら11時だった。",
+      "Sábado fez sol, mas ele acordou às 11."
+     ],
+     [
+      "それでも、伸也は靴をはいた。",
+      "Mesmo assim, calçou os sapatos."
+     ],
+     [
+      "途中で茶屋に寄ったり、橋の上で写真を撮ったりして、思ったより時間がかかった。",
+      "Parando numa casa de chá e fotografando das pontes, demorou mais do que pensava."
+     ],
+     [
+      "ようやく店に着いたのは、夕方の5時過ぎだった。",
+      "Só chegou ao restaurante depois das cinco da tarde."
+     ],
+     [
+      "戸には「本日の分は終わりました」という札がかかっていた。",
+      "Na porta, uma plaquinha: “Por hoje acabou”."
+     ],
+     [
+      "伸也がその場にしゃがんでいると、戸が開いて、店の主人が出てきた。",
+      "Ele estava de cócoras ali mesmo quando a porta se abriu e a dona saiu."
+     ]
+    ]
+   },
+   {
+    "q": "店の主人",
+    "f": [
+     [
+      "歩いて来たんですか。",
+      "O senhor veio andando?"
+     ],
+     [
+      "ご飯は少し残っていますけど、山芋はまだすっていないんですよ。",
+      "Sobrou um pouco de arroz, mas o inhame ainda não está ralado."
+     ],
+     [
+      "自分ですれるなら、どうぞ。",
+      "Se o senhor mesmo ralar, pode entrar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "伸也は40分かけて、山芋をすった。",
+      "O Shin'ya levou 40 minutos ralando inhame."
+     ],
+     [
+      "足より腕が痛くなった。",
+      "O braço acabou doendo mais que as pernas."
+     ],
+     [
+      "来年は次の町まで歩くつもりだったが、今は、ゴールはまたここでもいいと思っている。",
+      "A ideia era seguir até a próxima cidade no ano que vem, mas agora ele acha que a chegada pode muito bem ser aqui de novo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "街道",
+    "pt": "estrada antiga"
+   },
+   {
+    "t": "目標",
+    "pt": "meta"
+   },
+   {
+    "t": "茶屋",
+    "pt": "casa de chá"
+   },
+   {
+    "t": "山芋",
+    "pt": "inhame japonês"
+   },
+   {
+    "t": "腕",
+    "pt": "braço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "伸也の計画は何でしたか。",
+    "o": [
+     "電車で橋の写真を撮りに行くこと",
+     "歩いて行って名物を食べること",
+     "静岡の店で働き始めること"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "店に着いたとき、どうなっていましたか。",
+    "o": [
+     "店は休みの日だった",
+     "客が長く並んでいた",
+     "その日の料理はもう終わっていた"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "伸也が「ゴールはまたここでもいい」と思うのはなぜでしょう。",
+    "o": [
+     "特別に食べさせてもらった経験がうれしかったから",
+     "次の町までの道がなくなったから",
+     "腕が痛くてもう歩けないから"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-04",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "relato",
+  "titulo": "全部の停留所",
+  "titulo_pt": "Todos os pontos",
+  "lugar": "熊本",
+  "nomes": [
+   "恵美"
+  ],
+  "vozes": {
+   "豆腐屋": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "恵美は3月に、40年勤めた会社を辞めた。",
+      "Em março, a Emi saiu da empresa onde trabalhou 40 anos."
+     ],
+     [
+      "次の目標は、もう決めてある。",
+      "A próxima meta já está decidida."
+     ],
+     [
+      "熊本の市電の停留所を全部降りて、それぞれの町で何か一つ食べることだ。",
+      "Descer em todos os pontos do bonde de Kumamoto e comer alguma coisa em cada bairro."
+     ],
+     [
+      "地図に印をつけて、1日に4つずつ回れば、10日ほどで終わると計算した。",
+      "Marcou o mapa e calculou: quatro pontos por dia, uns dez dias."
+     ],
+     [
+      "雨の日は休み、暑い日は午前中だけにするつもりだった。",
+      "Em dia de chuva, folga; em dia de calor, só de manhã."
+     ],
+     [
+      "初日は、家の近くの停留所から始めた。",
+      "No primeiro dia, começou pelo ponto perto de casa."
+     ],
+     [
+      "毎日通っていたのに、降りたことは一度もない。",
+      "Passava ali todo dia e nunca tinha descido."
+     ],
+     [
+      "角に小さな豆腐屋があったので、入ってみた。",
+      "Na esquina havia uma lojinha de tofu, e ela entrou."
+     ]
+    ]
+   },
+   {
+    "q": "豆腐屋",
+    "f": [
+     [
+      "毎朝、電車の窓からこっちを見ていた人でしょう。",
+      "A senhora é quem olhava para cá da janela do bonde toda manhã, não é?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "そう言われて、恵美は驚いた。",
+      "A Emi se espantou."
+     ],
+     [
+      "それから豆腐屋の奥さんがお茶を出してくれて、井戸の水の話になり、娘さんの結婚の話になった。",
+      "Aí a mulher dele serviu chá, a conversa foi para a água do poço e dali para o casamento da filha."
+     ],
+     [
+      "気がつくと、外は暗くなっていた。",
+      "Quando viu, já estava escuro."
+     ],
+     [
+      "結局、初日に回れた停留所は一つだけだ。",
+      "No fim, fez um único ponto no primeiro dia."
+     ],
+     [
+      "予定では、全部の停留所を10日で回るはずだった。",
+      "O plano era fazer todos em dez dias."
+     ],
+     [
+      "今のペースだと10年かかる。",
+      "No ritmo atual, vai levar dez anos."
+     ],
+     [
+      "恵美は手帳の「10日」を消して、うれしそうに「10年」と書いた。",
+      "A Emi riscou “10 dias” na agenda e, toda contente, escreveu “10 anos”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "停留所",
+    "pt": "ponto do bonde"
+   },
+   {
+    "t": "勤めた",
+    "pt": "trabalhou"
+   },
+   {
+    "t": "印",
+    "pt": "marca"
+   },
+   {
+    "t": "井戸",
+    "pt": "poço"
+   },
+   {
+    "t": "手帳",
+    "pt": "agenda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "恵美は会社を辞めて、何をしようとしていますか。",
+    "o": [
+     "市電の停留所を一つずつ訪ねること",
+     "豆腐の作り方を習うこと",
+     "熊本の地図を作る仕事をすること"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "初日に予定どおり進まなかったのはなぜですか。",
+    "o": [
+     "雨が急に降り出したから",
+     "豆腐屋で長く話してしまったから",
+     "市電が途中で止まったから"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の恵美の気持ちに近いのはどれですか。",
+    "o": [
+     "計画が失敗して悔しい",
+     "早く終わらせるために急ぎたい",
+     "時間がかかるほど楽しみが続く"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-05",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "mensagem",
+  "titulo": "夏の湯豆腐",
+  "titulo_pt": "Yudofu no verão",
+  "lugar": "京都",
+  "nomes": [
+   "若菜"
+  ],
+  "vozes": {
+   "若菜": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "若菜",
+    "f": [
+     [
+      "来月、京都に来てくれるの、すごく楽しみにしてる。",
+      "Estou doida para você chegar em Kyoto no mês que vem."
+     ],
+     [
+      "2日間の予定を考えたから、聞いて。",
+      "Montei a programação dos dois dias, escuta só."
+     ],
+     [
+      "1日目が晴れたら、自転車を借りて、川沿いを北へ走ろうと思う。",
+      "Se o primeiro dia for de sol, a gente aluga bicicleta e segue o rio para o norte."
+     ],
+     [
+      "途中で疲れたら、座ってパンを食べればいいし。",
+      "Se cansar no caminho, é só sentar e comer um pão."
+     ],
+     [
+      "雨なら、大きいお寺の廊下で、庭を見ながら何もしない。",
+      "Se chover, a gente fica na varanda de um templo grande olhando o jardim e fazendo nada."
+     ],
+     [
+      "もし気温が35度を超えたら、外は歩かないで、昼は映画にする。",
+      "Se passar de 35 graus, nada de andar na rua: de dia, cinema."
+     ],
+     [
+      "京都の夏を甘く見ると、本当に倒れるから。",
+      "Quem subestima o verão de Kyoto desmaia de verdade."
+     ],
+     [
+      "2日目の朝は、行列ができる前に、朝ご飯の店に行くつもり。",
+      "No segundo dia, pretendo ir ao café da manhã antes de formar fila."
+     ],
+     [
+      "7時に起きられなかったら、うちで卵かけご飯ね。",
+      "Se não der para acordar às 7, é arroz com ovo cru lá em casa."
+     ],
+     [
+      "台風が来た場合は、帰る日を延ばしてもいいよ。",
+      "Se vier tufão, pode adiar a volta."
+     ],
+     [
+      "布団はあるから。",
+      "Futon eu tenho."
+     ],
+     [
+      "それから、夜の予定だけは、天気に関係なく決まってる。",
+      "Agora, a programação da noite não depende do tempo."
+     ],
+     [
+      "うちで湯豆腐。",
+      "Yudofu aqui em casa."
+     ],
+     [
+      "真夏なのは分かってるけど、前に約束したでしょう。",
+      "Sei que é pleno verão, mas a gente combinou."
+     ],
+     [
+      "クーラーを一番強くして、セーターを着て食べるつもりだから、長袖を持ってきてね。",
+      "A ideia é botar o ar no máximo e comer de blusão, então traz manga comprida."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "川沿い",
+    "pt": "beira do rio"
+   },
+   {
+    "t": "廊下",
+    "pt": "varanda corrida"
+   },
+   {
+    "t": "行列",
+    "pt": "fila"
+   },
+   {
+    "t": "布団",
+    "pt": "futon"
+   },
+   {
+    "t": "長袖",
+    "pt": "manga comprida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "このメッセージの目的は何ですか。",
+    "o": [
+     "京都への引っ越しを手伝ってもらうこと",
+     "旅行に行けないことを謝ること",
+     "友達が来る2日間の計画を伝えること"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "雨が降ったら、何をするつもりですか。",
+    "o": [
+     "お寺で庭を眺める",
+     "自転車で川沿いを走る",
+     "映画館へ行く"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "長袖を持ってくるように言うのはなぜですか。",
+    "o": [
+     "京都の夜は夏でも寒いから",
+     "冷房を強くして熱い料理を食べるから",
+     "お寺では腕を出してはいけないから"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-06",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "anuncio",
+  "titulo": "地下で育つ野菜",
+  "titulo_pt": "A verdura que cresce no subsolo",
+  "lugar": "立川",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "【手伝ってくれる人を募集します】",
+      "Procuram-se ajudantes."
+     ],
+     [
+      "立川の畑の下に、深さ3メートルの穴があります。",
+      "Debaixo da nossa roça em Tachikawa há um buraco de 3 metros de profundidade."
+     ],
+     [
+      "うちはそこで、白いウドを育てています。",
+      "É lá que cultivamos o udo branco."
+     ],
+     [
+      "光を当てないので、雪のように白くなるのです。",
+      "Sem luz, ele fica branco como neve."
+     ],
+     [
+      "3月の週末に、収穫を手伝ってくれる方を探しています。",
+      "Procuramos quem ajude na colheita nos fins de semana de março."
+     ],
+     [
+      "時間は朝8時から昼までの予定です。",
+      "O horário previsto é das 8 ao meio-dia."
+     ],
+     [
+      "はしごで下りるので、高い所や暗い所が苦手な方は、上で箱に詰める仕事をお願いします。",
+      "A descida é por escada; quem não gosta de altura ou de escuro fica em cima encaixotando."
+     ],
+     [
+      "汚れてもいい服と、長ぐつを用意してください。",
+      "Venha de roupa que possa sujar e de botas."
+     ],
+     [
+      "穴の中は冬でも暖かいので、厚い上着はいりません。",
+      "Lá dentro é quente até no inverno, dispensa casaco grosso."
+     ],
+     [
+      "雨でも作業はします。",
+      "Chovendo, o trabalho acontece."
+     ],
+     [
+      "地下には雨が降らないからです。",
+      "No subsolo não chove."
+     ],
+     [
+      "お礼は、とれたてのウドです。",
+      "O pagamento é em udo recém-colhido."
+     ],
+     [
+      "持てるだけ持って帰ってください。",
+      "Leve o quanto conseguir carregar."
+     ],
+     [
+      "料理の仕方が分からなくても、心配はいりません。",
+      "Não sabe preparar? Sem problema."
+     ],
+     [
+      "作業のあと、妻が3時間ほど説明するつもりでいます。",
+      "Depois do serviço, minha mulher pretende explicar por umas três horas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "収穫",
+    "pt": "colheita"
+   },
+   {
+    "t": "はしご",
+    "pt": "escada de mão"
+   },
+   {
+    "t": "詰める",
+    "pt": "encaixotar"
+   },
+   {
+    "t": "作業",
+    "pt": "serviço"
+   },
+   {
+    "t": "とれたて",
+    "pt": "recém-colhido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "これは何のためのお知らせですか。",
+    "o": [
+     "地下室を借りる人を探すため",
+     "野菜の収穫を手伝う人を集めるため",
+     "料理教室の生徒を集めるため"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "暗い場所が苦手な人は、何をしますか。",
+    "o": [
+     "長ぐつを洗う",
+     "料理を作る",
+     "上で箱に詰める"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の文からどんなことが想像できますか。",
+    "o": [
+     "帰る時間は昼よりずっと遅くなるかもしれない",
+     "妻はウドの料理が嫌いらしい",
+     "説明を聞かないとウドがもらえない"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-07",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "diario",
+  "titulo": "水曜日の札",
+  "titulo_pt": "A plaquinha de quarta-feira",
+  "lugar": "松山",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "この春で、店を始めて35年になる。",
+      "Nesta primavera o restaurante faz 35 anos."
+     ],
+     [
+      "膝も腰も痛いし、来年の3月で閉めようと思っている。",
+      "Joelho e costas doem, e estou pensando em fechar em março do ano que vem."
+     ],
+     [
+      "閉めたら、妻とフェリーで九州へ行くつもりだ。",
+      "Fechando, pretendo ir a Kyushu de balsa com minha mulher."
+     ],
+     [
+      "朝はゆっくり起きて、人が作った鯛めしを食べる。",
+      "Acordar tarde e comer um taimeshi feito por outra pessoa."
+     ],
+     [
+      "今日、昼の客が帰ったあとで、妻にその話をした。",
+      "Hoje, depois que o último cliente do almoço saiu, contei a ela."
+     ],
+     [
+      "妻は「いいんじゃない」と言った。",
+      "Ela disse: “Por que não?”."
+     ],
+     [
+      "ところが、夕方、いつもの男の子が来た。",
+      "Só que no fim da tarde apareceu o menino de sempre."
+     ],
+     [
+      "母親が夜遅くまで働いているので、週に3回、ここで晩ご飯を食べる子だ。",
+      "A mãe trabalha até tarde, e ele janta aqui três vezes por semana."
+     ],
+     [
+      "その子が、宿題をしながら言った。",
+      "Fazendo a lição, ele disse:"
+     ],
+     [
+      "「ぼく、中学生になったら、大盛りにするんだ」",
+      "“Quando eu entrar no ginásio, vou pedir prato grande.”"
+     ],
+     [
+      "中学に入るのは、再来年の4月だそうだ。",
+      "Ele só entra no ginásio em abril do outro ano."
+     ],
+     [
+      "夜、妻ともう一度相談した。",
+      "À noite, conversei de novo com minha mulher."
+     ],
+     [
+      "店はまだ閉めない。",
+      "Ainda não vamos fechar."
+     ],
+     [
+      "まず、水曜日を休みにすることから始めるつもりだ。",
+      "A ideia é começar folgando às quartas."
+     ],
+     [
+      "妻は何も言わずに、「水曜定休」の札を作り始めた。",
+      "Sem dizer nada, ela começou a fazer a plaquinha “Fechado às quartas”."
+     ],
+     [
+      "フェリーの時間を調べたら、水曜の朝にも一便あった。",
+      "Fui ver o horário da balsa: tem uma na quarta de manhã também."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "膝",
+    "pt": "joelho"
+   },
+   {
+    "t": "鯛めし",
+    "pt": "arroz com pargo"
+   },
+   {
+    "t": "宿題",
+    "pt": "lição de casa"
+   },
+   {
+    "t": "大盛り",
+    "pt": "porção grande"
+   },
+   {
+    "t": "定休",
+    "pt": "folga fixa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "この日記の中心になる出来事は何ですか。",
+    "o": [
+     "店を閉める計画を考え直したこと",
+     "フェリーの旅行から帰ったこと",
+     "新しい料理を始めたこと"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "書いた人はなぜすぐに店を閉めないことにしたと考えられますか。",
+    "o": [
+     "妻が旅行に反対したから",
+     "男の子が先の話を楽しみにしているから",
+     "膝と腰が治ったから"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "最後の一文にはどんな気持ちが表れていますか。",
+    "o": [
+     "フェリーが混んでいることへの不満",
+     "もう旅行はあきらめるという決心",
+     "休みの日に短い旅ができるかもしれないという期待"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ }
+]
