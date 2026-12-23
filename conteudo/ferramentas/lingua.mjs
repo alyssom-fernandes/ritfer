@@ -173,9 +173,11 @@ if (etapas.includes("dicionario")) {
   };
   // 1ª leitura: verbetes (sentidos em inglês, som, gênero) e formas flexionadas
   let lidas = 0;
+  // o nome da língua entra na busca: "fin" traz derivados de outras línguas antes da própria palavra
+  const cabeca = new RegExp('"word": ("(?:[^"\\\\]|\\\\.)*"), "lang": "' + L.nome + '"');
   for await (const l of gz(join(fontes, "wiktionary", `en-${L.nome}.jsonl.gz`))) {
     lidas++;
-    const mw = l.match(/"word": ("(?:[^"\\]|\\.)*"), "lang": /);
+    const mw = l.match(cabeca);
     if (!mw) continue;
     const w = nfc(JSON.parse(mw[1])).replace(/’/g, "'"), k = baixa(w);
     if (!vocab.has(k)) continue;
@@ -183,19 +185,22 @@ if (etapas.includes("dicionario")) {
     const classe = POS[e.pos];
     if (!classe) continue;
     const proprios = [];
+    const cabecalho = (e.head_templates ?? []).map((h) => h.expansion ?? "").join(" ");
+    // "fin m or (archaic) f": o arcaico é do gênero, não do sentido, e a extração marca todos os sentidos
+    const daCabeca = new Set([...RUIM].filter((t) => cabecalho.includes(`(${t})`) && e.senses.every((s) => (s.tags ?? []).includes(t))));
     for (const s of e.senses ?? []) {
       const alvo = s.form_of?.[0]?.word ?? null;
       if (alvo) { if (!(s.tags ?? []).some((t) => ["obsolete", "archaic", "misspelling"].includes(t))) somaForma(k, baixa(alvo), (s.tags ?? []).filter((t) => t !== "form-of").join(" ")); continue; }
       const alt = s.alt_of?.[0]?.word;
       if (alt) { somaForma(k, baixa(alt), "variante"); continue; }
-      if ((s.tags ?? []).some((t) => RUIM.has(t)) || !s.glosses?.length) continue;
+      if ((s.tags ?? []).some((t) => RUIM.has(t) && !daCabeca.has(t)) || !s.glosses?.length) continue;
       const g = s.glosses.at(-1);
       if (g.length < 160) proprios.push({ en: g, r: (s.tags ?? []).filter((t) => ["colloquial", "slang", "vulgar", "formal", "Spain", "Mexico", "Argentina", "Latin-America", "Switzerland", "Austria", "Canada", "Quebec", "Belgium", "figuratively", "reflexive", "transitive", "intransitive"].includes(t)) });
     }
     if (!proprios.length) continue;
     const sons = (e.sounds ?? []).filter((s) => s.ipa);
     const am = sons.find((s) => (s.tags ?? []).some((t) => /Latin-America/.test(t)) && s.ipa.startsWith("/")) ?? sons.find((s) => s.ipa.startsWith("/") && !(s.tags ?? []).some((t) => /Spain|Austria|Switzerland|Quebec|Canada|Louisiana/.test(t))) ?? sons[0];
-    const args = (e.head_templates ?? []).map((h) => h.expansion ?? "").join(" ");
+    const args = cabecalho.replace(/\bor \((?:archaic|obsolete|rare|dated|nonstandard|proscribed)[^)]*\) [mfn]\b/g, "");
     let genero = null;
     if (classe === "s") {
       if (lingua === "de") { const m = args.match(/\b([mfn])\b(?: or ([mfn])\b)?/); genero = m ? m[1] + (m[2] ?? "") : null; }
@@ -209,7 +214,7 @@ if (etapas.includes("dicionario")) {
   // língua e traduções dos verbetes portugueses) e as tabelas de tradução do Wiktionary em inglês.
   const cand = new Map(); // palavra -> classe -> Map(pt -> {n, sentido})
   const CL = { noun: "s", verb: "v", adj: "adj", adv: "adv", prep: "prep", conj: "conj", pron: "pron", det: "det", article: "art", intj: "interj", num: "num", particle: "part", phrase: "loc", name: "np", contraction: "contr" };
-  const poe = (w, classe, pt, fonte, sentido) => {
+  const poe = (w, classe, pt, fonte, sentido, ingles) => {
     const k = baixa(w).replace(/^(?:der|die|das|el|la|los|las|le|les|l') ?/, (m) => (vocab.has(baixa(w)) ? m : ""));
     if (!vocab.has(k)) return;
     // "lembrar (alguém de algo)" fica "lembrar"; "cai fora! - (coloquial: ...)" fica "cai fora!"
@@ -217,8 +222,8 @@ if (etapas.includes("dicionario")) {
     if (!p || p.length > 60) return;
     const porClasse = cand.get(k) ?? cand.set(k, new Map()).get(k);
     const m = porClasse.get(classe) ?? porClasse.set(classe, new Map()).get(classe);
-    const x = m.get(p) ?? m.set(p, { n: 0, f: new Set(), s: null }).get(p);
-    x.n++; x.f.add(fonte); if (sentido && !x.s) x.s = sentido;
+    const x = m.get(p) ?? m.set(p, { n: 0, f: new Set(), en: new Set() }).get(p);
+    x.n++; x.f.add(fonte); if (ingles) x.en.add(ingles);
   };
   for await (const l of gz(join(fontes, "wiktionary", "pt-todos.jsonl.gz"))) {
     const proprio = l.includes(`"lang_code": "${lingua}", "lang": "`) ;
@@ -228,7 +233,7 @@ if (etapas.includes("dicionario")) {
     if (!classe || !e.word) continue;
     if (e.lang_code === lingua) {
       for (const s of e.senses ?? []) for (const g of s.glosses ?? []) {
-        if (/^(?:forma|plural|feminino|masculino|singular|particípio|gerúndio|terceira|primeira|segunda|o mesmo que|vide|ver|abreviatura|sigla)\b/i.test(g)) continue;
+        if (/^(?:flex[ãa]o|forma|plural|feminino|masculino|singular|particípio|gerúndio|terceira|primeira|segunda|o mesmo que|vide|ver|abreviatura|sigla)\b/i.test(g)) continue;
         // "casa; moradia" vira duas; uma definição longa fica inteira
         for (const p of g.split(/\s*[;,]\s*/).length <= 4 && g.length < 60 ? g.split(/\s*[;,]\s*/) : [g]) poe(e.word, classe, p, "wp", null);
       }
@@ -236,11 +241,15 @@ if (etapas.includes("dicionario")) {
       for (const t of e.translations ?? []) if (t.lang_code === lingua && t.word) poe(t.word, classe, e.word, "tp", t.sense ?? null);
     }
   }
+  // o inglês de cada palavra portuguesa, em todas as tabelas: é com ele que o sentido se confere adiante
+  const inglesDe = new Map(), tabelasDe = new Map();
   for await (const l of linhasDe(createReadStream(join(fontes, "wiktionary", "pivo.jsonl")))) {
-    if (!l.includes(`"${lingua}":`)) continue;
     const e = JSON.parse(l), classe = CL[e.pos];
     if (!classe) continue;
-    for (const x of e[lingua]) for (const p of e.pt) if (!(p.g ?? []).includes("archaic")) poe(x.w, classe, p.w, "pv", null);
+    for (const p of e.pt) { const k = classe + "|" + nfc(p.w).toLowerCase(); (inglesDe.get(k) ?? inglesDe.set(k, new Set()).get(k)).add(e.en.toLowerCase()); }
+    if (!e[lingua]) continue;
+    for (const p of new Set(e.pt.map((x) => classe + "|" + nfc(x.w).toLowerCase()))) tabelasDe.set(p, (tabelasDe.get(p) ?? 0) + 1);
+    for (const x of e[lingua]) for (const p of e.pt) if (!(p.g ?? []).includes("archaic")) poe(x.w, classe, p.w, "pv", null, e.en);
   }
   // 3ª: o uso. Quantas vezes a tradução aparece junto da palavra nas frases do Tatoeba decide a ordem.
   // Conta a palavra portuguesa nas formas dela (carro, carros; falar, falou), nunca o começo igual
@@ -261,31 +270,129 @@ if (etapas.includes("dicionario")) {
     }
   }
   const usoDe = (w, p) => { const n = juntos.get(w + "|" + p) ?? 0, acaso = ((nL.get(w) ?? 0) * (nPt.get(p) ?? 0)) / frases.length; return n > acaso * 3 ? n : 0; };
+  if (process.env.RITFER_PROVAS) writeFileSync(process.env.RITFER_PROVAS, JSON.stringify(Object.fromEntries([...cand].map(([w, pc]) => [w, Object.fromEntries([...pc].map(([c, m]) => [c, [...m].map(([p, x]) => [p, [...x.f].join("+"), x.n, [...x.en], usoDe(w, p), postoPt.get(p.toLowerCase()) ?? 99999])]))]))));
+  // 4ª: a prova. Um sentido só entra se o inglês da palavra portuguesa está na definição do verbete
+  // ("caminhão" é truck, e truck não define "carro"), se o uso nas frases confirma, ou se duas fontes
+  // dizem o mesmo. Sorteio de 22/12/2026: sem isto, dois de cinco verbetes traziam sentido errado.
+  const cabecas = (g) => g.replace(/\([^)]*\)|\[[^\]]*\]/g, " ").toLowerCase().split(/\s*[;,:]\s*|\s+or\s+/).map((x) => x.replace(/^(?:to|a|an|the)\s+/, "").replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  const singular = (x) => x.replace(/-/g, "").replace(/(?:es|s)\b/g, "");
+  /** o inglês de `p` define este verbete? Primeiro igual a uma das definições; depois, só com o inglês da
+   *  própria tabela que juntou as duas, dentro da definição ("regulation" em "set of regulations"). Gíria não prova. */
+  const confere = (s, p, daTabela) => {
+    const en = inglesDe.get(s.c + "|" + p.toLowerCase()), defs = s.en.filter((x) => !(x.r ?? []).some((r) => r === "slang" || r === "vulgar" || r === "colloquial"));
+    if (en && defs.some((x) => cabecas(x.en).some((y) => en.has(y)))) return true;
+    return defs.some((x) => { const t = " " + singular(x.en.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^\p{L}\s-]/gu, " ")) + " "; return [...daTabela].some((y) => y.length > 3 && t.includes(" " + singular(y) + " ")); });
+  };
+  /** parentes de verdade ("eliminación" e "eliminação"): vindos de uma tabela de tradução, não são falsos amigos */
+  const parente = (a, b) => {
+    a = a.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/cion$/, "cao").replace(/dad$/, "dade").replace(/ll/g, "l"); b = b.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    if (Math.min(a.length, b.length) < 5) return false;
+    let l = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); l = n; }
+    return l[b.length] / Math.max(a.length, b.length) <= 0.3;
+  };
+  // português de Portugal, quando há outra opção: "pelos vistos", "comboio", "actividade"
+  const DE_LA = /^(?:pelos vistos|autocarro|comboio|telem[óo]vel|rapariga|cave|sertã|deitar fora|em linha|ecrã|talho|peúga|frigorífico|casa de banho|pequeno-almoço|chávena|sanita|travão|camião|camionista|registo|utente|montra|guarda-redes|betão|biberão|agrafo|rebuçado|ementa|portagem|boleia|berma|relva|miúdo|puto|equipa|ténis|desporto|desportivo|golo|carta de condução|blogue|bilhete de identidade|hospedeira|passeio|grelhador|magoar|percurso|fixe|tareia|gajo|bué)$/;
+  const semAcento = (x) => x.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/ct/g, "t").replace(/c[cç]/g, "c").replace(/pt/g, "t").replace(/-/g, "");
+  const brasileiro = (l) => { const f = l.filter((x) => !DE_LA.test(x.p) && !(/ct|cç|pç|[óé][nm]/.test(x.p) && l.some((y) => y !== x && semAcento(y.p) === semAcento(x.p)))); return f.length ? f : l; };
   const PESO = { wp: 2, tp: 2, pv: 1 };
   const ordem = (w, m) => {
     let l = [...m].map(([p, x]) => ({ p, u: usoDe(w, p), f: [...x.f].reduce((s, y) => s + PESO[y], 0) + Math.min(x.n, 4) / 4, r: postoPt.get(p.toLowerCase()) ?? 99999 }));
     const total = l.reduce((s, x) => s + x.u, 0);
     // tradução que o uso não confirma e que quase ninguém escreve no Brasil sai, se houver outra
     if (total >= 5) l = l.filter((x) => x.u / total >= 0.02 || (x.f >= 2 && x.r < 20000));
-    const boas = l.filter((x) => x.r < 60000 || x.p.includes(" "));
+    const boas = l.filter((x) => x.r < 60000 || /[ -]/.test(x.p));
     if (boas.length) l = boas;
     const v = (x) => (total ? (x.u / total) * 12 : 0) + Math.log2(x.u + 1) * 0.6 + x.f - Math.log10(x.r) - Math.max(0, x.p.split(" ").length - 2) * 1.5;
     return l.sort((a, b) => v(b) - v(a));
   };
   const obj = {};
   let comPt = 0;
-  for (const [k, v] of dic) {
-    const porClasse = cand.get(k);
-    for (const s of v.s) {
-      const m = porClasse?.get(s.c);
-      if (m) { s.pt = ordem(k, m).slice(0, 6).map((x) => x.p); m.usado = true; }
+  const NO_MAX = 4;
+  /** as candidatas de uma classe repartidas pelos verbetes dela: cada palavra vai ao verbete que a define */
+  const reparte = (k, verbetes, m) => {
+    let l = brasileiro(ordem(k, m));
+    // "sol" e "Sol" são uma tradução só; e palavra de um gênero não traz o par do outro ("mecánico: mecânica")
+    const menores = new Set(l.map((x) => x.p)), generos = new Set(verbetes.map((s) => s.g ?? "")), g = generos.size === 1 ? [...generos][0] : "";
+    l = l.filter((x) => { const b = x.p[0].toLowerCase() + x.p.slice(1); return b === x.p || !menores.has(b); });
+    const fem = g === "f" || (!g && /feminine/.test([...(formas.get(k)?.values() ?? [])].join(" ")));
+    if (g === "m" || fem) l = l.filter((x) => !(fem ? /o$/.test(x.p) && menores.has(x.p.slice(0, -1) + "a") : /a$/.test(x.p) && menores.has(x.p.slice(0, -1) + "o")));
+    const total = l.reduce((s, x) => s + x.u, 0), onde = new Map(verbetes.map((s) => [s, []]));
+    const comDef = verbetes.filter((s) => s.en.length), definida = l.some((x) => comDef.some((s) => confere(s, x.p, m.get(x.p).en)));
+    const sobra = [];
+    // uma tabela só, sem uso: vale quando a palavra portuguesa quase só traduz esta ("padrão" traduz tanta
+    // coisa que uma tabela com "vara" não prova nada) ou quando é parente dela
+    const fraca = (x) => { const y = m.get(x.p); return x.u < 2 && y.f.size === 1 && y.n === 1 && !(comDef.length && y.f.has("wp")) && !parente(k, x.p) && 1 / (tabelasDe.get(verbetes[0].c + "|" + x.p.toLowerCase()) ?? 1) < 0.2; };
+    l = l.filter((x) => !(comDef.length && fraca(x)));
+    for (const x of l) {
+      const donos = comDef.filter((s) => confere(s, x.p, m.get(x.p).en)), fontes = m.get(x.p).f.size;
+      if (donos.length) for (const s of donos) onde.get(s).push(x);
+      else if ((x.u >= 3 && x.u / total >= 0.1) || (!definida && parente(k, x.p)) || (x.u >= 1 && fontes >= 2) || (!comDef.length && (fontes >= 2 || m.get(x.p).f.has("wp")))) onde.get(verbetes[0]).push(x);
+      else sobra.push(x);
     }
-    // sentido só no Wikcionário em português: entra como classe própria
-    for (const [c, m] of porClasse ?? []) if (!m.usado) v.s.push({ c, pt: ordem(k, m).slice(0, 6).map((x) => x.p), en: [] });
+    // nada passou: fica a melhor, se veio de tradução direta ou de duas fontes; senão a definição responde sozinha
+    if (![...onde.values()].some((x) => x.length)) { const x = sobra.find((y) => m.get(y.p).f.size >= 2 || !m.get(y.p).f.has("pv") || m.get(y.p).n >= 2) ?? (comDef.length ? null : sobra[0]); if (x) onde.get(verbetes[0]).push(x); }
+    for (const [s, xs] of onde) s.pt = xs.sort((a, b) => l.indexOf(a) - l.indexOf(b)).filter((x, i) => i === 0 || x.u >= 2 || (i < 3 && (m.get(x.p).f.size >= 2 || m.get(x.p).n >= 2) && x.r < 15000)).slice(0, NO_MAX).map((x) => x.p);
+  };
+  // quantas vezes a palavra vem com maiúscula no meio da frase: "como" quase nunca é o lago Como
+  const nome2 = new Map();
+  for (const f of frases) for (const m of nfc(f[0]).matchAll(/(?<=[\p{L}\p{N},;] )\p{L}+/gu)) { const k = baixa(m[0]), a = nome2.get(k) ?? nome2.set(k, [0, 0]).get(k); a[m[0] === k ? 0 : 1]++; }
+  const eNome = (k) => { const [a, b] = nome2.get(k) ?? [0, 0]; return a + b ? b / (a + b) : 0; };
+  const LUGAR = /\b(?:country|continent|city|capital|town|village|state|province|region|island|islands|ocean|sea|river|mountain|mountains|planet|language|department|municipality)\b/i;
+  for (const [k, v] of dic) {
+    for (const [c, m] of cand.get(k) ?? []) {
+      let vs = v.s.filter((s) => s.c === c);
+      if (!vs.length) { vs = [{ c, pt: [], en: [] }]; v.s.push(vs[0]); }
+      reparte(k, vs, m);
+    }
+    // nome de pessoa não se traduz; nome próprio que não é lugar só fica quando a palavra não é outra coisa
+    for (const s of v.s) if (s.c === "np" && s.en.some((x) => /\b(?:given name|surname)\b/.test(x.en))) { s.pt = []; s.nome = 1; }
+    // nome de pessoa que o Wikcionário em português põe como substantivo ("juan: João") é nome, e classe
+    // sem definição em inglês só fica quando não há outra, ou quando o uso confirma palavra nova
+    const nome = v.s.some((s) => s.nome), ditas = new Set(v.s.filter((s) => s.en.length).flatMap((s) => s.pt));
+    if (v.s.some((s) => s.en.length)) v.s = v.s.filter((s) => s.en.length || (!nome && s.pt.some((p) => usoDe(k, p) >= 3 && !ditas.has(p))));
+    const outra = v.s.some((s) => s.c !== "np" && s.pt.length);
+    if (eNome(k) < 0.2 && lingua !== "de" && lingua !== "ja" && nome2.has(k)) v.s = v.s.filter((s) => s.c !== "np").map((s) => ({ ...s, pt: s.pt.filter((p) => p !== k[0].toUpperCase() + k.slice(1)) }));
+    let l = v.s.filter((s) => s.c !== "np" || !outra || (eNome(k) >= 0.2 && s.pt.length && s.en.some((x) => LUGAR.test(x.en))));
+    if (lingua !== "de" && eNome(k) < 0.5) l = [...l.filter((s) => s.c !== "np"), ...l.filter((s) => s.c === "np")];
+    // verbete sem português só fica se nenhum outro da palavra tem; e o mesmo sentido não aparece duas vezes
+    if (l.some((s) => s.pt.length)) l = l.filter((s) => s.pt.length);
+    const juntas = [];
+    for (const s of l) {
+      const igual = s.pt.length && juntas.find((x) => x.c === s.c && x.pt.join("|") === s.pt.join("|"));
+      if (!igual) { juntas.push(s); continue; }
+      igual.en.push(...s.en);
+      if (s.g && igual.g && s.g !== igual.g) igual.g = "mf";
+    }
+    v.s = juntas;
     if (v.s.some((s) => s.pt.length)) comPt++;
   }
-  for (const [k, porClasse] of cand) if (!dic.has(k)) { dic.set(k, { t: k, ipa: null, s: [...porClasse].map(([c, m]) => ({ c, pt: ordem(k, m).slice(0, 6).map((x) => x.p), en: [] })) }); comPt++; }
+  for (const [k, porClasse] of cand) if (!dic.has(k)) { const s = [...porClasse].map(([c, m]) => { const x = { c, pt: [], en: [] }; reparte(k, [x], m); return x; }).filter((x) => x.pt.length); if (s.length) { dic.set(k, { t: k, ipa: null, s }); comPt++; } }
   for (const k of [...dic.keys()].sort((a, b) => (posto.get(a) ?? 1e9) - (posto.get(b) ?? 1e9))) obj[k] = dic.get(k);
+  // "notas" é plural de "nota" e também gíria para metido; "rayos", raios e uma praga. Quando o uso nunca
+  // confirma o verbete próprio e confirma o da palavra de origem, o próprio sai e quem responde é a origem.
+  let saiu = 0;
+  // nas frases em que a grafia aparece, a tradução traz o sentido dela ou o da palavra de origem?
+  const pesa = new Map(); // forma -> [próprio, origem]
+  const fmt = (w) => new Set((obj[w]?.s ?? []).flatMap((s) => s.pt.flatMap((p) => [...formasPt(p, s.c)])));
+  const guardado = new Map(), de = (w) => guardado.get(w) ?? guardado.set(w, fmt(w)).get(w);
+  for (const f of frases) {
+    const q = palavrasPt(f[1]), tem = new Set(); for (let a = 0; a < q.length; a++) for (let n = 1; n <= 3 && a + n <= q.length; n++) tem.add(q.slice(a, a + n).join(" "));
+    for (const w of new Set(palavras(f[0]))) {
+      if (!obj[w] || !formas.has(w)) continue;
+      const x = pesa.get(w) ?? pesa.set(w, [0, 0]).get(w);
+      if ([...de(w)].some((y) => tem.has(y))) x[0]++;
+      if ([...formas.get(w).keys()].some((o) => o !== w && [...de(o)].some((y) => tem.has(y)))) x[1]++;
+    }
+  }
+  for (const [f, m] of formas) {
+    const v = obj[f]; if (!v) continue;
+    const [meu, dela] = pesa.get(f) ?? [0, 0];
+    if (![...m.keys()].some((l) => l !== f && obj[l]?.s.some((s) => s.pt.length)) || meu > dela) continue;
+    const vale = v.s.filter((s) => s.en.some((x) => !(x.r ?? []).some((r) => r === "slang" || r === "vulgar" || r === "colloquial")));
+    if (vale.length) { v.s = vale; v.d = 1; } else { delete obj[f]; dic.delete(f); saiu++; }
+  }
+  console.log(`${saiu} verbetes que só escondiam a palavra de origem; ${Object.values(obj).filter((v) => v.d).length} ficam depois dela`);
   const fo = {};
   for (const [f, m] of formas) if (vocab.has(f)) { const ls = [...m.keys()].filter((x) => dic.has(x)); if (ls.length) fo[f] = ls.length === 1 ? ls[0] : ls; }
   writeFileSync(join(saida, "dicionario.json"), JSON.stringify(obj));

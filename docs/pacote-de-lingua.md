@@ -10,7 +10,8 @@ Cada língua do Ritfer é um pacote: textos, exercícios, dicionário, frases e 
 | `conteudo/<l>/textos/*.json` | textos próprios, com perguntas | à mão |
 | `conteudo/<l>/pratica/*.json` | contrastes, diálogos, situações, sistema, perguntas, ditado, capacidades | à mão (o ditado sai do Tatoeba e é revisado) |
 | `conteudo/<l>/proprios/<exercicio>.json` | exercícios que só essa língua tem | à mão |
-| `conteudo/<l>/correcoes.json` | palavra → tradução certa, no lugar da automática (falsos cognatos, as mais comuns) | à mão |
+| `conteudo/<l>/correcoes.json` | palavra → `{ classe: [traduções], "so"?: 1 }`, no lugar da automática (falsos cognatos, as mais comuns); com `so`, só as classes escritas ficam | à mão |
+| `conteudo/<l>/revisao.txt` | o dicionário revisto linha por linha: `ejercer: v exercer`, ou `juan: -` para tirar. Vale por cima das fontes e por baixo de `correcoes.json` | revisão em blocos, em duas leituras |
 | `conteudo/<l>/dados/` | frases, dicionário, formas e frequência gerados de fontes livres | `lingua.mjs`; fora do git |
 | `conteudo/<l>/audio/lista.jsonl` | as falas que ainda não têm gravação; o GitHub (`audio.yml`) devolve os lotes, que entram no pacote com `--levas` | `montar-lingua.mjs <l> falas` |
 | `ui/public/pacotes/<l>/` | o pacote que o app baixa | `montar-lingua.mjs` |
@@ -124,7 +125,9 @@ O que vale em qualquer língua:
 ## Dados gerados
 
 - `frases.tsv`: `t pt id autor pt_id pt_autor nativo`, sem frase repetida, com a tradução brasileira melhor avaliada. `nativo` é 1 quando quem escreveu declara a língua como materna no Tatoeba ou a frase foi aprovada lá.
-- `dicionario.json`: `{ palavra: { "t"?, "leitura"?, "ipa", "sentidos": [{ "classe", "genero"?, "pt": [], "via"? }] } }`, chave em minúsculas. `t` só quando a grafia tem maiúscula. `via: "en"` marca a tradução que veio do inglês.
+- `dicionario.json`: `{ palavra: { "t"?, "leitura"?, "ipa", "depois"?, "sentidos": [{ "classe", "genero"?, "pt": [], "via"? }] } }`, chave em minúsculas. `t` só quando a grafia tem maiúscula. `via: "en"` marca a tradução que veio do inglês.
+- De onde vem o português do dicionário: três fontes de candidatas (o Wikcionário em português, as traduções dos verbetes portugueses e as tabelas do Wiktionary em inglês). Uma candidata só entra com prova: o inglês dela está na definição, o uso no Tatoeba confirma, ou duas fontes dizem o mesmo. `depois: 1` é a grafia que quase sempre é flexão de outra palavra ("saco", de sacar): o app mostra primeiro a palavra de origem.
+- Prova não é revisão. As 8.000 palavras mais comuns são lidas linha por linha em `revisao.txt`, duas vezes, e o que é função, falso amigo ou caso delicado fica em `correcoes.json`.
 - `formas.json`: forma flexionada → palavra de base (ou lista delas).
 - `frequencia.json`: palavras da mais à menos comum.
 
@@ -167,8 +170,10 @@ O que vale em qualquer língua:
 | Arquivo | O que faz |
 |---|---|
 | `linguas.ts` | a ficha de cada língua: marca do HTML, vozes do sistema, reconhecimento de fala, letras que o teclado brasileiro não tem |
+| `atual.svelte.ts` | a língua em estudo agora (`lingua.id`, `ficha`, `tag`, `nome`, `trocar`) |
 | `pacotes.ts` | baixar, conferir, continuar, trocar de versão, abrir e remover |
 | `som.ts` | tira a fala do lote |
+| `tocador.ts` | `ouvirFala(chave, texto)`: toca a gravação; sem ela, a voz do sistema |
 | `conteudo.ts` | textos, prática, dicionário, frases e leituras, com os tipos deste formato |
 | `texto.ts` | corta um texto em palavras; no japonês, com a leitura |
 | `comparar.ts` | compara o que a pessoa escreveu com a resposta e diz se faltou acento, se foi grafia ou se é outra palavra; no japonês vale em kana ou em kanji |
@@ -185,7 +190,12 @@ Provas: `node src/lib/lingua/lingua.teste.mjs`, `node src/lib/lingua/pacotes.tes
 - Lotes `.bin` de até 2 MB, com MP3 inteiros colados, e um índice `{ chave: [lote, início, tamanho, ms] }`. O Cloudflare não atende pedido de trecho em arquivo estático; por isso o lote é pequeno e o trecho se corta no aparelho.
 - O que se usa junto (um texto, um diálogo) fica no mesmo lote.
 - Sem o pacote de áudio baixado, o app busca o lote na hora e o guarda. Sem rede e sem lote, usa a voz do sistema da mesma língua; sem ela, avisa.
-- Toda fala passa por um reconhecedor (Whisper), que transcreve e compara. Acima de 12% de diferença, a fala é refeita ou entra numa lista para revisão.
+- Toda fala passa por um reconhecedor (Whisper), que transcreve e compara. Acima de 12% de diferença, a fala é refeita ou entra numa lista para revisão. Palavra solta não dá contexto a ele ("ajo" virava "Nacho"): ela é ouvida também depois de uma frase da mesma voz ("La palabra es… ajo"), e vale a melhor das duas escutas.
+- Voz: o nome de um timbre do Kokoro (`ef_dora`), uma mistura (`ef_dora+if_sara*2`, com peso) ou uma do Piper (`piper:<modelo>`, com `#n` para escolher o falante).
+
+## A prova de uma língua
+
+`node conteudo/ferramentas/amostra.mjs LINGUA SEMENTE` sorteia 100 itens de todos os tipos, sempre os mesmos para a mesma semente. Uma banca lê sem saber de onde vieram, e cada apontamento é conferido. A língua só entra no app com até 2 erros de língua e nenhum de sentido; se não passar, conserta-se a classe do erro e sorteia-se de novo.
 
 ## O que é da pessoa, não do pacote
 

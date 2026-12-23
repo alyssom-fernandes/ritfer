@@ -115,7 +115,7 @@
      "más"
     ],
     "c": 0,
-    "e": "Antes de mejor, sempre mucho."
+    "e": "Antes de mejor, “muito” é mucho, e não muy."
    },
    {
     "f": "La sopa está ___ caliente.",
@@ -147,7 +147,7 @@
      "muy"
     ],
     "c": 1,
-    "e": "Antes de bien, sempre muy."
+    "e": "Antes de bien, “muito” é muy, e não mucho."
    },
    {
     "f": "Trabajo ___ los lunes.",
@@ -504,7 +504,7 @@
      "en el"
     ],
     "c": 0,
-    "e": "A + el sempre se juntam: al banco."
+    "e": "A + el se juntam: al banco."
    },
    {
     "f": "Vivo ___ calle Mayor.",
@@ -525,7 +525,7 @@
      "de el"
     ],
     "c": 0,
-    "e": "De + el sempre se juntam: del baño."
+    "e": "De + el se juntam: del baño."
    },
    {
     "f": "El gato está ___ cocina.",
@@ -647,7 +647,7 @@
    },
    {
     "f": "Mi cumpleaños es ___ 5 de mayo.",
-    "pt": "O meu aniversário é em 5 de maio.",
+    "pt": "O meu aniversário é no dia 5 de maio.",
     "o": [
      "en el",
      "el",
@@ -805,7 +805,7 @@
      "—"
     ],
     "c": 1,
-    "e": "Procura-se uma pessoa: buscar a, e nunca por."
+    "e": "Procura-se uma pessoa: buscar a, e não por."
    },
    {
     "f": "¿Conoces ___ profesor nuevo?",
@@ -1155,7 +1155,7 @@
     "e": "No pedido, os dois colam no fim, e le vira se."
    },
    {
-    "f": "Aquí está su factura, señor. ¿___ envío por correo?",
+    "f": "Aquí está su factura, señor. ¿___ envío por correo electrónico?",
     "pt": "Aqui está a sua nota, senhor. Envio por e-mail?",
     "o": [
      "Se la",
@@ -1456,7 +1456,7 @@
      "es llegado"
     ],
     "c": 1,
-    "e": "Com llegado, sempre ha."
+    "e": "Quem acompanha llegado é haber: ha llegado."
    }
   ]
  },
@@ -2245,7 +2245,7 @@
   "id": "apocope",
   "nivel": "A2",
   "titulo": "un buen amigo, el primer día",
-  "regra": "Bueno, malo, primero, tercero, alguno e ninguno perdem o -o antes de palavra masculina. Grande vira gran antes de qualquer uma.",
+  "regra": "Bueno, malo, primero, tercero, alguno e ninguno perdem o -o antes de palavra masculina no singular. Grande vira gran antes de masculina e de feminina: gran amigo, gran amiga.",
   "contraste": [
    "Es un bueno amigo.",
    "Es un buen amigo."
@@ -2271,7 +2271,7 @@
      "tercero"
     ],
     "c": 0,
-    "e": "Antes de piso, tercero vira tercer."
+    "e": "Antes de masculino singular, como piso, tercero vira tercer."
    },
    {
     "f": "Hoy hace ___ tiempo: llueve mucho.",
@@ -2495,7 +2495,7 @@
      "que"
     ],
     "c": 0,
-    "e": "Tan sempre faz par com como."
+    "e": "Para comparar, tan faz par com como."
    },
    {
     "f": "Gano menos ___ mi hermana.",

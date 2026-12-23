@@ -32,7 +32,7 @@ export interface Capacidade { id: string; nivel: Nivel; titulo: string; consigo:
 export interface Proprio { ex: string; titulo: string; motor: "escolha" | "duplo" | "pares" | "tocar" | "montar" | "escrita"; frente: "entender" | "produzir" | "estudar" | "fluencia"; como: string; /** uma instrução por motor, quando o exercício mistura dois */ comoPor?: Record<string, string>; /** a tradução aparece antes da resposta */ verPt?: boolean; vozes?: string[]; itens: Record<string, unknown>[] }
 export interface Pratica { contrastes: Contraste[]; dialogos: Dialogo[]; situacoes: Situacao[]; sistema: { transformar: Transformar[]; corrigir: Corrigir[]; natural: Natural[] }; perguntas: Pergunta[]; ditado: FraseDitado[]; capacidades: Capacidade[]; proprios: Proprio[] }
 export interface Sentido { classe: string; genero?: string; pt: string[]; via?: string; defs?: string[]; certo?: 1 }
-export interface Verbete { t?: string; leitura?: string; ipa: string | null; sentidos: Sentido[] }
+export interface Verbete { t?: string; leitura?: string; ipa: string | null; /** verbete raro com a grafia de uma flexão comum: cede a vez à palavra de origem */ depois?: 1; sentidos: Sentido[] }
 
 export const NADA = "—";
 /** A frase com a opção no lugar da lacuna ("—" quer dizer que não entra nada), igual à do montador
@@ -65,11 +65,16 @@ export async function apoio(l: IdLingua): Promise<ApoioLingua> {
 }
 export const tokensDe = (a: ApoioLingua, texto: string): Token[] => tokens(a.l, texto, a.cortes, a.leituraDe);
 
+export interface Achado { chave: string; verbete: Verbete; /** outras leituras da mesma grafia: "vino" é vinho e também forma de "venir" */ tambem: { chave: string; verbete: Verbete }[] }
 /** O verbete de uma palavra do texto: por ela mesma, pela forma de dicionário ou pela base conhecida. */
-export async function procurar(l: IdLingua, palavra: string, lema?: string): Promise<{ chave: string; verbete: Verbete } | null> {
+export async function procurar(l: IdLingua, palavra: string, lema?: string): Promise<Achado | null> {
   const [d, f] = await Promise.all([dicionario(l), formas(l).catch(() => ({}))]);
+  return achar(d, f, palavra, lema);
+}
+export function achar(d: Record<string, Verbete>, f: Record<string, string | string[]>, palavra: string, lema?: string): Achado | null {
   // a forma de dicionário vem antes quando a palavra é só flexão dela ("食べました" → "食べる")
-  const lista = lema ? [lema, ...buscas(palavra, undefined, f)] : buscas(palavra, undefined, f);
-  for (const w of lista) if (Object.hasOwn(d, w)) return { chave: w, verbete: d[w] };
-  return null;
+  const lista = [...new Set(lema ? [lema, ...buscas(palavra, undefined, f)] : buscas(palavra, undefined, f))]
+    .filter((w) => Object.hasOwn(d, w)).map((w) => ({ chave: w, verbete: d[w] }))
+    .sort((a, b) => (a.verbete.depois ?? 0) - (b.verbete.depois ?? 0));
+  return lista.length ? { ...lista[0], tambem: lista.slice(1, 3) } : null;
 }

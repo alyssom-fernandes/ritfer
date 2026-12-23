@@ -63,7 +63,20 @@ export function ler(lingua) {
   for (const k of ["transformar", "corrigir", "natural"]) d.sistema[k] ??= [];
   for (const f of pasta("proprios")) { const p = abrir("proprios/" + f); if (p) d.proprios.push({ ...p, _arq: "proprios/" + f }); }
   d.correcoes = existsSync(join(base, "correcoes.json")) ? (abrir("correcoes.json") ?? {}) : {};
+  d.revisao = existsSync(join(base, "revisao.txt")) ? lerRevisao(readFileSync(join(base, "revisao.txt"), "utf8")) : {};
   return d;
+}
+
+/** O dicionário revisto linha por linha: "ejercer: v exercer | s exercício", ou "juan: -" para tirar o verbete.
+ *  Devolve palavra -> null ou [[classe, [tradução]]]; a última linha de uma palavra vale. */
+export function lerRevisao(texto) {
+  const r = {};
+  for (const l of texto.split(/\r?\n/)) {
+    const i = l.indexOf(": "); if (i < 1 || l[0] === "#") continue;
+    const w = l.slice(0, i), v = l.slice(i + 2).trim();
+    r[w] = v === "-" ? null : v.split("|").map((p) => { const m = /^\s*(\S+)\s+(.+?)\s*$/.exec(p); return m ? [m[1], m[2].split(/\s*,\s*/)] : null; }).filter(Boolean);
+  }
+  return r;
 }
 
 export function conferir(d, filtro = "") {
@@ -111,7 +124,10 @@ export function conferir(d, filtro = "") {
     P(arq, i, s, onde);
     const n = String(s ?? "").split(/\s+/).length;
     if (n > 20) E(arq, i, `${onde} com ${n} palavras (até 15)`); else if (n > 15) A(arq, i, `${onde} com ${n} palavras (até 15)`);
+    absoluta(arq, i, s, onde);
   };
+  /** "sempre" e "nunca" numa regra só ficam se não houver contraexemplo corrente ("antes de mejor, sempre mucho" esquecia bastante mejor) */
+  const absoluta = (arq, i, s, onde) => { const m = /(?<!\p{L})(sempre|nunca|jamais)(?!\p{L})/iu.exec(s ?? ""); if (m) A(arq, i, `${onde} com "${m[0]}": confira se não há exceção`); };
   const opcoes = (arq, i, o, c, min = 2, max = 4) => {
     if (!Array.isArray(o) || o.length < min || o.length > max) return E(arq, i, `de ${min} a ${max} opções`);
     if (new Set(o.map((x) => String(x).toLowerCase())).size !== o.length) E(arq, i, "opções repetidas: " + o.join(" / "));
@@ -187,7 +203,7 @@ export function conferir(d, filtro = "") {
   const padroes = new Set(d.contrastes.map((c) => c.id));
   for (const x of d.contrastes) {
     const arq = "pratica/contrastes.json";
-    id(arq, x, "contraste"); nivel(arq, x); P(arq, x.id, String(x.titulo ?? "").replace(/[^\p{L}\s]/gu, "").replace(/\s+/g, " ").trim(), "titulo"); P(arq, x.id, x.regra, "regra");
+    id(arq, x, "contraste"); nivel(arq, x); P(arq, x.id, String(x.titulo ?? "").replace(/[^\p{L}\s]/gu, "").replace(/\s+/g, " ").trim(), "titulo"); P(arq, x.id, x.regra, "regra"); absoluta(arq, x.id, x.regra, "regra");
     if (!Array.isArray(x.contraste) || x.contraste.length !== 2) E(arq, x.id, "contraste: [errado, certo]"); else T(arq, x.id, x.contraste[1], "contraste certo");
     const it = x.itens ?? [];
     if (it.length !== 8) E(arq, x.id, `${it.length} itens (são 8)`);

@@ -1906,8 +1906,8 @@
    },
    {
     "q": "A",
-    "t": "Bueno, ese. ¿Tiene junto a la ventana?",
-    "pt": "Tá, esse mesmo. Tem do lado da janela?"
+    "t": "Bueno, ese. ¿Tiene alguno junto a la ventana?",
+    "pt": "Tá, esse mesmo. Tem algum do lado da janela?"
    },
    {
     "q": "B",
@@ -3625,7 +3625,7 @@
    {
     "q": "B",
     "t": "La tienda es justo lo que más me urge.",
-    "pt": "A loja é justamente o que tenho mais urgência."
+    "pt": "A loja é justamente o mais urgente para mim."
    },
    {
     "q": "A",

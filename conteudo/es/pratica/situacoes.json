@@ -617,7 +617,7 @@
       "pt": "Tenho comido muito peixe.",
       "vai": "d",
       "quase": "Comí mucho pescado.",
-      "motivo": "O que aconteceu ontem é comí; e tengo nunca vai com comido."
+      "motivo": "“Tenho comido” não vira tengo comido: o que já aconteceu é comí."
      }
     ]
    },
@@ -1852,7 +1852,7 @@
       "pt": "Se fosse para a feira, eu faria uma parte.",
       "vai": "c",
       "quase": "Si fuera para la feria, haría una parte.",
-      "motivo": "Depois de si nunca vem sería: fuera."
+      "motivo": "“Se fosse” é si fuera, e não si sería."
      },
      {
       "t": "Entonces preparemos para la feria solo la portada y los productos.",

@@ -74,6 +74,16 @@ erra("ja", "明日、友だちと映画を見ます。", "あしたえいがを�
 igual("ja palavra do erro", comparar("ja", "明日、友だちと映画を見ます。", "あしたともだちがえいがをみます", ap).ops.filter((o) => o.tipo === "troca").map((o) => [o.mostra, o.digitado]), [["と", "が"]]);
 igual("ja vazio", comparar("ja", "はい。", "").certo, false);
 
+// ---- dicionário: a palavra mais provável na frente, as outras leituras ao lado
+const { achar } = await import("./conteudo.ts");
+const dic = { vino: { s: [{ c: "s", pt: ["vinho"] }] }, venir: { s: [{ c: "v", pt: ["vir"] }] }, saco: { depois: 1, s: [{ c: "s", pt: ["saco"] }] }, sacar: { s: [{ c: "v", pt: ["tirar"] }] }, 食べる: { s: [{ c: "v", pt: ["comer"] }] } };
+const flex = { vino: "venir", saco: "sacar", 食べました: "食べる" }, acha = (w, l) => { const a = achar(dic, flex, w, l); return a && [a.chave, a.tambem.map((x) => x.chave)]; };
+igual("verbete próprio vem antes da flexão", acha("Vino"), ["vino", ["venir"]]);
+igual("o que quase sempre é flexão cede a vez", acha("saco"), ["sacar", ["saco"]]);
+igual("flexão acha a base", acha("食べました"), ["食べる", []]);
+igual("palavra de fora", acha("xyz"), null);
+igual("nome de propriedade do objeto não é palavra", achar({}, {}, "constructor"), null);
+
 // ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto
 for (const [texto, linha] of Object.entries(JSON.parse(readFileSync(new URL("../../../../conteudo/ferramentas/prova/leituras.json", import.meta.url), "utf8")))) igual("ja se refaz: " + texto, lerCorte(linha).map((t) => t.t).join(""), texto);
 console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);

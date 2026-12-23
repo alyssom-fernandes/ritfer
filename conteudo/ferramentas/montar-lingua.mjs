@@ -104,16 +104,26 @@ export function fontesDeAudio(levas, pacote) {
 }
 
 const CLASSE = { s: "noun", np: "name", v: "verb", interj: "intj", part: "particle", loc: "phrase", contr: "contraction", art: "article" };
-/** O dicionário no formato do app, com as correções escritas à mão na frente. */
-export function dicionarioDoApp(bruto, correcoes) {
+/** O dicionário no formato do app: por cima das fontes, a revisão linha por linha (revisao.txt); por cima de tudo, as correções à mão. */
+export function dicionarioDoApp(bruto, correcoes, revisao = {}) {
   const out = {};
   for (const [w, v] of Object.entries(bruto)) {
     const sentidos = v.s.map((s) => ({ classe: CLASSE[s.c] ?? s.c, ...(s.g ? { genero: s.g } : {}), pt: s.pt, ...(s.pt.length ? {} : { defs: s.en.slice(0, 2) }) })).filter((s) => s.pt.length || s.defs?.length);
-    if (sentidos.length) out[w] = { ...(v.t && v.t !== w ? { t: v.t } : {}), ...(v.l ? { leitura: v.l } : {}), ipa: v.ipa ?? null, sentidos };
+    if (sentidos.length) out[w] = { ...(v.t && v.t !== w ? { t: v.t } : {}), ...(v.d ? { depois: 1 } : {}), ...(v.l ? { leitura: v.l } : {}), ipa: v.ipa ?? null, sentidos };
+  }
+  for (const [w, linhas] of Object.entries(revisao)) {
+    const antes = out[w]?.sentidos ?? (bruto[w]?.s ?? []).map((s) => ({ classe: CLASSE[s.c] ?? s.c, ...(s.g ? { genero: s.g } : {}) }));
+    if (!linhas) { delete out[w]; continue; }
+    const generos = (c) => [...new Set(antes.filter((s) => s.classe === c && s.genero).map((s) => s.genero))];
+    out[w] = { ...(bruto[w]?.t && bruto[w].t !== w ? { t: bruto[w].t } : {}), ...(bruto[w]?.l ? { leitura: bruto[w].l } : {}), ipa: bruto[w]?.ipa ?? null,
+      sentidos: linhas.map(([c, pt]) => { const classe = CLASSE[c] ?? c, g = generos(classe); return { classe, ...(g.length ? { genero: g.length > 1 ? "mf" : g[0] } : {}), pt, certo: 1 }; }) };
   }
   for (const [w, c] of Object.entries(correcoes)) {
-    const porClasse = Array.isArray(c) || typeof c === "string" ? { "": [].concat(c) } : c;
+    // "so": só estas classes ficam ("te" é o pronome; "nome da letra T" não ajuda quem lê)
+    const { so, ...porClasse } = Array.isArray(c) || typeof c === "string" ? { "": [].concat(c) } : c;
     const v = (out[w] ??= { ipa: null, sentidos: [] });
+    delete v.depois;
+    if (so) v.sentidos = v.sentidos.filter((s) => porClasse[s.classe]);
     for (const [classe, pt] of Object.entries(porClasse).reverse()) {
       const l = [].concat(pt), i = classe ? v.sentidos.findIndex((s) => s.classe === classe) : v.sentidos.findIndex((s) => s.pt.length);
       const s = i >= 0 ? v.sentidos.splice(i, 1)[0] : { classe: classe || "phrase", pt: [] };
@@ -199,7 +209,7 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   const dados = join(d.base, "dados");
   let palavrasDic = 0, nFrases = 0;
   if (existsSync(join(dados, "dicionario.json"))) {
-    const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes);
+    const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes, d.revisao);
     palavrasDic = Object.values(dic).filter((v) => v.sentidos.some((s) => s.pt.length)).length;
     grava("base", "dicionario", json(dic));
     grava("base", "formas", readFileSync(join(dados, "formas.json")));

@@ -1123,7 +1123,7 @@
     "Yo voy al banco."
    ],
    "padrao": "contracciones",
-   "e": "A + el sempre se juntam: al."
+   "e": "A + el se juntam: al."
   },
   {
    "id": "c-contracciones-2",
@@ -1416,7 +1416,7 @@
     "¿Dónde hay un baño?"
    ],
    "padrao": "hay",
-   "e": "El baño é um certo: está. Hay só com un."
+   "e": "El baño é um certo: está. Hay pede un: hay un baño."
   },
   {
    "id": "c-hace-tiempo-1",
@@ -1543,7 +1543,7 @@
     "Si yo tuviese dinero, yo viajaría."
    ],
    "padrao": "si",
-   "e": "Depois de si nunca vem tendría: tuviera."
+   "e": "A condição, com si, leva tuviera; o resultado é que fica em viajaría."
   },
   {
    "id": "c-si-3",
@@ -2046,7 +2046,7 @@
    "a": "El domingo me quedé en casa.",
    "b": "El domingo quedé en casa.",
    "c": "a",
-   "e": "Ficar num lugar é quedarse, sempre com me, te, se."
+   "e": "Pessoa que fica num lugar: quedarse, com me, te, se."
   },
   {
    "id": "n-18",
