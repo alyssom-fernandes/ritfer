@@ -23,9 +23,11 @@
   $effect(() => {
     const p = perguntas[i];
     if (p?.tipo === "ordem") {
-      // nunca já na ordem certa: tocar de cima para baixo acertava sem ler
-      do { pilha = embaralhar(p.frases.map((_, k) => k)); } while (pilha.every((k, n) => k === n));
-      ordem = [];
+      // nunca já na ordem certa: tocar de cima para baixo acertava sem ler. O sorteio é feito fora de `pilha`:
+      // lido aqui dentro, tocar numa frase refazia o sorteio e apagava o que a pessoa já tinha posto
+      let nova: number[];
+      do { nova = embaralhar(p.frases.map((_, k) => k)); } while (nova.every((k, n) => k === n));
+      pilha = nova; ordem = [];
     }
   });
 

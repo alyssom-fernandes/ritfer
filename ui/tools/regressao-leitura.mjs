@@ -168,7 +168,7 @@ for (const [w, h] of LARGURAS) {
 
   // ------------------------------------------------------------------ teste de palavras
   const fazerTeste = async (p, quantas) => {
-    await p.getByRole("button", { name: /Fazer o teste/ }).first().click(); await p.waitForSelector(".v-fichas button");
+    await p.getByRole("button", { name: /Fazer o teste|teste de palavras/i }).first().click(); await p.waitForSelector(".v-fichas button");
     const fichas = p.locator(".v-fichas button"), lista = await fichas.allInnerTexts();
     const inventadas = await p.evaluate(async () => { const d = await (await fetch("/pacotes/en/dicionario.json")).json(); return [...document.querySelectorAll(".v-fichas button")].map((x) => x.innerText.trim()).filter((x) => !d[x]); });
     let n = 0; for (let i = 0; i < lista.length && n < quantas; i++) if (!inventadas.includes(lista[i].trim())) { await fichas.nth(i).click(); n++; }

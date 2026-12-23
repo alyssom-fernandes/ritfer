@@ -122,6 +122,8 @@ jobs:
           - { nome: "criação 1536", modo: dev, env: "RITFER_LARGURAS=1536", cmd: "node tools/regressao-criacao.mjs" }
           - { nome: "leitura 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-leitura.mjs" }
           - { nome: "leitura 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-leitura.mjs" }
+          - { nome: "línguas", modo: dev, env: "RITFER_SO=", cmd: "node tools/regressao-linguas.mjs" }
+          - { nome: "exercícios próprios", modo: dev, env: "RITFER_SO=", cmd: "node tools/regressao-proprios.mjs" }
           - { nome: "cartões 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-cartoes.mjs" }
           - { nome: "cartões 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-cartoes.mjs" }
     name: ${{ matrix.parte.nome }} (${{ matrix.motor }})

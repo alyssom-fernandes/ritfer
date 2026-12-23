@@ -35,11 +35,12 @@ const SEM_NO_WEBKIT = [
   ["sem internet, o nivelamento", "não toca MP3"], ["sem internet, a história", "não toca MP3"],
   ["microfone solto ao sair", "sem microfone"], ["gravação que não coube", "sem microfone"],
 ];
-/** O WebKit do Playwright também não traz a fala do sistema, que o Safari tem: entra uma, sem vozes. */
-const falaDoSistema = () => {
-  if ("speechSynthesis" in window) return;
+/** A fala do sistema no WebKit do Playwright: no Windows não existe, e no Linux o objeto se refaz e perde
+ *  o que o teste pôs nele. Entra uma nossa, sem vozes, com a mesma forma da do Safari. */
+const falaDoSistema = (troca) => {
+  if (!troca && "speechSynthesis" in window) return;
   Object.defineProperty(window, "speechSynthesis", { configurable: true, value: Object.assign(new EventTarget(), { getVoices: () => [], speak() {}, cancel() {}, pause() {}, resume() {}, speaking: false, pending: false, paused: false }) });
-  window.SpeechSynthesisUtterance ??= class extends EventTarget { constructor(t) { super(); this.text = t; } };
+  window.SpeechSynthesisUtterance = class extends EventTarget { constructor(t) { super(); this.text = t; } };
 };
 const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
 for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
@@ -53,7 +54,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     p = await c.newPage();
     p.setDefaultTimeout(8000);
     p.on("pageerror", (e) => erros.push(e.message));
-    await p.addInitScript(falaDoSistema);
+    await p.addInitScript(falaDoSistema, MOTOR === "webkit");
     if (antes) await p.addInitScript(antes);
     await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
     await p.waitForSelector(".comecar, .em-dia", { timeout: 40000 });
@@ -456,6 +457,29 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const v = await p.evaluate(() => { const e = document.querySelector(".perguntas"), r = e.getBoundingClientRect(); return { topo: r.top, pe: r.bottom, alto: innerHeight, foco: e.contains(document.activeElement) }; });
     if (v.topo < -1 || (v.pe > v.alto + 1 && v.topo > 60)) return `a pergunta vai de ${Math.round(v.topo)} a ${Math.round(v.pe)} em ${v.alto}`;
     return v.foco ? "" : "o foco não foi para a pergunta";
+  });
+  await item("perguntas: a ordem que a pessoa monta fica, e a certa conta", async () => {
+    // tocar numa frase refazia o sorteio e apagava as que já estavam no lugar (22/12/2026)
+    const F = ["Ana opens the small shop at seven.", "She puts fresh bread on the long table.", "An old sailor buys two warm rolls.", "He tells a story about a blue whale.", "The children listen near the window.", "At noon the shop closes for lunch."];
+    await abrir();
+    await praticar("Lição do seu material");
+    await p.fill("textarea", F.join(" "));
+    await p.click("button:has-text('Montar a lição')"); await espera(1500);
+    await p.click("button:has-text('Responder às perguntas')"); await espera(500);
+    for (let q = 0; q < 4; q++) {
+      const ops = p.locator(".perguntas .v-ops button");
+      if (!/Ponha as frases na ordem/.test(await p.locator(".perguntas").innerText())) {
+        await ops.first().click(); await espera(450); await p.click("button:has-text('Próxima pergunta')", { timeout: 3000 }); await espera(450); continue;
+      }
+      const tres = (await ops.allInnerTexts()).sort((a, b) => F.indexOf(a) - F.indexOf(b));
+      for (let k = 0; k < 3; k++) {
+        await p.locator(".perguntas .v-ops button", { hasText: tres[k] }).click({ timeout: 3000 }); await espera(450);
+        const n = await p.locator(".perguntas .montadas li").count();
+        if (k < 2 && n !== k + 1) return `depois de ${k + 1} toques, ${n} frases no lugar`;
+      }
+      return /Certo/.test(await p.locator(".perguntas").innerText()) ? "" : "a ordem certa não contou";
+    }
+    return "nenhuma pergunta de ordem";
   });
   await item("lição: sem palavras de iniciante, cartões de uma vez, com desfazer", async () => {
     await abrir();
