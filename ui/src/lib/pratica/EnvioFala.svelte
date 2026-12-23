@@ -12,7 +12,7 @@
 </script>
 
 <li>
-  <strong>O que a máquina entendeu</strong>: a gravação da prática vai para o Groq (Whisper), com a sua chave, depois do aviso. A frase esperada não vai.
+  <strong>O que a máquina entendeu</strong>: a gravação vai para a Groq, com a sua chave, depois do aviso.
   {#if ligado}
     <br /><button class="botao desligar" onclick={() => { desligarEnvio(); ligado = false; }}>Desligar o envio</button>
   {:else}

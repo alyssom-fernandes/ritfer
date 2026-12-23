@@ -34,6 +34,10 @@ export type Passo = { tipo: "dialogo" | "contraste" | "situacao" | "fala" | "tex
 export interface Capacidade { id: string; nivel: Nivel; titulo: string; consigo: string; passos: Passo[] }
 export type MotorProprio = "escolha" | "duplo" | "pares" | "tocar" | "montar" | "escrita" | "ditado" | "lacunas";
 export interface Proprio { ex: string; titulo: string; /** duas amostras, para a lista de exercícios */ exemplo?: string; motor: MotorProprio; frente: "entender" | "produzir" | "estudar" | "fluencia"; como: string; /** uma instrução por motor, quando o exercício mistura dois */ comoPor?: Record<string, string>; /** a tradução aparece antes da resposta */ verPt?: boolean; vozes?: string[]; itens: Record<string, unknown>[] }
+/** tocar: com `vaos`, o alvo é o vão entre as partes, e `certas` guarda a parte que vem antes dele. `livres`: os vãos que tanto faz tocar; com ele, mesmo vazio, a pessoa confere no botão */
+export interface VaosTocar { vaos?: boolean; livres?: number[] }
+/** escolha: `ouveAntes` toca a frase ao abrir (homófonos: o som não entrega); `fixas`: as opções ficam na ordem do pacote, igual em todo item (le, la) */
+export interface ModosEscolha { ouveAntes?: boolean; fixas?: boolean }
 export interface Pratica { contrastes: Contraste[]; dialogos: Dialogo[]; situacoes: Situacao[]; sistema: { transformar: Transformar[]; corrigir: Corrigir[]; natural: Natural[] }; perguntas: Pergunta[]; ditado: FraseDitado[]; capacidades: Capacidade[]; proprios: Proprio[] }
 export interface Sentido { classe: string; genero?: string; pt: string[]; via?: string; defs?: string[]; certo?: 1; /** só no inglês: a tradução com o sentido dela, da tabela do Wiktionary */ trad?: [string, string][] }
 export interface Verbete { t?: string; leitura?: string; ipa: string | null; /** verbete raro com a grafia de uma flexão comum: cede a vez à palavra de origem */ depois?: 1; sentidos: Sentido[] }

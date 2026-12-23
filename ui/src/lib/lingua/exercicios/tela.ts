@@ -3,7 +3,7 @@
 // Licença: GNU AGPL-3.0-or-later
 import type { ApoioLingua } from "../conteudo";
 
-export interface RespostaTela { ok: boolean; escolhida: string; certa: string; detalhe?: Record<string, unknown> }
+export interface RespostaTela { ok: boolean; escolhida: string; certa: string; detalhe?: Record<string, unknown>; /** respondeu lendo, porque o som não veio: não conta como escuta */ semSom?: boolean }
 export interface PropsTela<T> {
   ap: ApoioLingua; x: T;
   /** a instrução, em português, numa linha */

@@ -130,6 +130,9 @@ jobs:
           - { nome: "exercícios próprios", modo: dev, env: "RITFER_SO=", cmd: "node tools/regressao-proprios.mjs" }
           - { nome: "cartões 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-cartoes.mjs" }
           - { nome: "cartões 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-cartoes.mjs" }
+          - { nome: "lição 390", modo: dev, env: "RITFER_LARGURAS=390,320", cmd: "node tools/regressao-licao.mjs" }
+          - { nome: "lição 1280", modo: dev, env: "RITFER_LARGURAS=1280,1536", cmd: "node tools/regressao-licao.mjs" }
+          - { nome: "lição em espanhol", modo: dev, env: "RITFER_LARGURAS=390,1280 RITFER_LINGUA=es", cmd: "node tools/regressao-licao.mjs" }
     name: ${{ matrix.parte.nome }} (${{ matrix.motor }})
     env:
       RITFER_MOTOR: ${{ matrix.motor }}

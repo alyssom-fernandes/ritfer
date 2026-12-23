@@ -695,7 +695,7 @@ async function fluxosInterface(largura, altura) {
     });
     await tela("Inglês: Trilha abre", async () => {
       await pg.getByRole("tab", { name: "Trilha" }).click();
-      await pg.waitForSelector("#painel-ingles .caps, #painel-ingles .passo", { timeout: 20000 });
+      await pg.waitForSelector("#painel-ingles .trilha .licao", { timeout: 20000 });
     });
     await tela("Ajuda abre", async () => {
       await area("ajuda");

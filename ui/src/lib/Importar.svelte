@@ -13,7 +13,11 @@
   import { avisar, desfazer } from "./desfazer.svelte";
   import { importacao, navegador, nucleo, type OpcoesNovoCartao, type Delimitador, type Duplicadas, type EscolhasCsv, type MetadadosCsv, type ResumoImportacao } from "./nucleo";
 
-  let { onmudou, desligado = false, classe = "botao" }: { onmudou: () => void; desligado?: boolean; classe?: string } = $props();
+  import { onMount } from "svelte";
+  let { onmudou, desligado = false, classe = "botao", arquivoInicial, onfim }: { onmudou: () => void; desligado?: boolean; classe?: string;
+    /** já com o arquivo (quem o abriu foi a tela de criar cartões): sem botão, começa sozinho */
+    arquivoInicial?: File; onfim?: () => void } = $props();
+  onMount(() => { if (arquivoInicial) void comecar(arquivoInicial); });
 
   let seletor = $state<HTMLInputElement>();
   let aberta = $state(false);
@@ -256,6 +260,7 @@
       desfez = false;
       onmudou();
     }
+    onfim?.();
   }
   let desfez = false;
   async function voltarAtras() {
@@ -278,7 +283,7 @@
   });
 </script>
 
-<button class={classe} onclick={() => seletor?.click()} disabled={desligado}>{#if classe.includes("acao")}<span>Importar<em>Planilha ou baralho do Anki</em></span><Icone nome="seta" tamanho={18} />{:else}Importar planilha ou baralho{/if}</button>
+{#if !arquivoInicial}<button class={classe} onclick={() => seletor?.click()} disabled={desligado}>{#if classe.includes("acao")}<span>Importar<em>Planilha ou baralho do Anki</em></span><Icone nome="seta" tamanho={18} />{:else}Importar planilha ou baralho{/if}</button>{/if}
 <input bind:this={seletor} type="file" accept=".apkg,.csv,.tsv,.txt" hidden onchange={escolher} />
 
 {#if aberta}

@@ -525,12 +525,14 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("trilha volta aberta onde estava", async () => {
     await abrir();
     await irPara(p, "ler"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
-    await p.waitForSelector(".cap .cabeca"); await p.locator(".cap .cabeca").nth(6).click(); await espera(300);
-    const titulo = await p.locator(".cap .cabeca[aria-expanded=true] b").innerText();
-    await p.locator(".passo").nth(1).scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
-    await p.locator(".passo").nth(1).click(); await p.waitForSelector(".v-ex"); await espera(400);
-    await p.locator(".v-ex header button, .v-ex .v-voltar").first().click(); await p.waitForSelector(".cap .cabeca[aria-expanded=true]"); await espera(400);
-    const t2 = await p.locator(".cap .cabeca[aria-expanded=true] b").innerText(), y2 = await p.evaluate(() => scrollY);
+    await p.waitForSelector(".trilha .licao"); await p.locator(".trilha .linha").nth(5).click(); await espera(500);
+    const titulo = await p.locator(".licao h4").innerText();
+    if (await p.locator(".escolher > summary").count()) { await p.locator(".escolher > summary").click(); await espera(300); }
+    const passo = p.locator(".trilha .passos button").nth(1);
+    await passo.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
+    await passo.click(); await p.waitForSelector(".v-ex"); await espera(400);
+    await p.locator(".v-ex header button, .v-ex .v-voltar").first().click(); await p.waitForSelector(".trilha .licao"); await espera(400);
+    const t2 = await p.locator(".licao h4").innerText(), y2 = await p.evaluate(() => scrollY);
     return t2 !== titulo ? `voltou em "${t2}"` : Math.abs(y - y2) > 40 ? `a página estava em ${y} e voltou em ${y2}` : "";
   });
   await item("IA sem chave leva aos Ajustes", async () => {
@@ -625,9 +627,9 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await abrir();
     await irPara(p, "ler"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
     // o passo de falar tem uma pergunta só: "Consegui" já leva ao fim
-    await p.waitForSelector(".cap"); await espera(400);
-    if (!(await p.locator(".passo").count())) { await p.locator(".cabeca").first().click(); await espera(400); }
-    await p.locator(".passo", { has: p.locator("b[lang=en]") }).first().click(); await p.waitForSelector(".v-ex"); await espera(500);
+    await p.waitForSelector(".trilha .licao"); await espera(400);
+    if (await p.locator(".escolher > summary").count()) { await p.locator(".escolher > summary").click(); await espera(300); }
+    await p.locator(".trilha .passos button", { has: p.locator("b[lang=en]") }).first().click(); await p.waitForSelector(".v-ex"); await espera(500);
     await p.locator("button", { hasText: /^Consegui$/ }).click(); await espera(1500);
     return (await p.locator("text=/Próximo passo:/").count()) ? "" : "não oferece";
   });

@@ -221,8 +221,11 @@ html { -webkit-tap-highlight-color: transparent; }
 
 /* a frase dentro do cartão, no tamanho da do estudo */
 /* --n é o tamanho da frase (Mesa.svelte): "Good morning!" enche o cartão, a comprida cabe inteira */
-.v-ex .cartao .v-frase { --maior: 42px; font-size: min(clamp(24px, calc(var(--maior) + 3px - var(--n, 60) * 0.21px), var(--maior)), max(24px, calc(var(--alto, 100dvh) * 0.058))); line-height: 1.14; font-weight: 690; font-stretch: 104%; letter-spacing: -0.022em; text-wrap: balance; }
+.v-ex .cartao .v-frase { --maior: 42px; font-size: min(clamp(24px, calc(var(--maior) + 3px - var(--n, 60) * var(--cede, 0.21px)), var(--maior)), max(24px, calc(var(--alto, 100dvh) * 0.058))); line-height: 1.14; font-weight: 690; font-stretch: 104%; letter-spacing: -0.022em; text-wrap: balance; }
+/* com as peças para montar no mesmo cartão, a frase cede espaço a elas */
+.v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { --maior: 31px; --cede: 0.2px; }
 @media (max-width: 22.5em) { .v-ex .cartao .v-frase { --maior: 34px; } }
+@media (max-height: 38.75em) { .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { font-size: 20px; line-height: 1.2; } .v-ex .pe .v-grande { min-height: 52px; } }
 .v-ex .cartao .v-frase.longa { font-size: 21px; line-height: 1.5; }
 .v-ex .cartao .v-apoio, .v-ex .cartao .v-traducao { font-size: 16px; }
 /* escrever no pé: o campo e o conferir formam um bloco só */
@@ -277,8 +280,8 @@ button.v-fala { cursor: pointer; }
   .v-ex .mesa .v-ops.curtas.tres > button { min-height: 72px; }
   .v-ex .mesa .v-ops.curtas.tres > button:first-child { border-radius: 20px 6px 6px 20px; }
   .v-ex .mesa .v-ops.curtas.tres > button:last-child { border-radius: 6px 20px 20px 6px; }
-  .v-pagina.ler > *, .v-pagina.praticar > *, .v-pagina.trilha > * { max-width: 1040px; }
-  .v-pagina.ler .textos, .v-pagina.praticar .v-secoes, .v-pagina.trilha .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
+  .v-pagina.ler > *, .v-pagina.praticar > * { max-width: 1040px; }
+  .v-pagina.ler .textos, .v-pagina.praticar .v-secoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
   .v-destaque { min-height: 190px; padding: 28px 80px 28px 32px; }
   .v-destaque strong { font-size: 36px; }
   .v-destaque::after { clip-path: polygon(calc(100% - 42px) 0, 100% 0, 100% 100%, calc(100% - 24px) 100%); }

@@ -13,18 +13,21 @@
   import Opcoes from "./Opcoes.svelte";
   import Som from "./Som.svelte";
   import BotaoOuvir from "../../pratica/BotaoOuvir.svelte";
+  import type { ModosEscolha } from "../conteudo";
   import { LINGUAS } from "../linguas";
   import { fraseDe, NADA, opcoesEmPortugues, type ItemEscolhaP } from "./rodada";
   import { entre, teclado, type PropsTela } from "./tela";
 
-  let { ap, x, como, rotulo, verPt = false, ouvir, aoResponder, seguir }: PropsTela<ItemEscolhaP> = $props();
+  let { ap, x, como, rotulo, verPt = false, ouvir, aoResponder, seguir }: PropsTela<ItemEscolhaP & ModosEscolha> = $props();
   let marcada = $state<number | null>(null), traduz = $state(false);
-  onMount(() => { traduz = verPt; if (x.ouvido) tocar(); });
+  onMount(() => { traduz = verPt; if (x.ouvido) tocar(); else if (x.ouveAntes) tocar(true); });
 
   const lacuna = $derived(!!x.f?.includes("___")), emPt = $derived(opcoesEmPortugues(x)), frase = $derived(fraseDe(x));
   const ok = $derived(marcada === x.c), dita = $derived(marcada === null ? "" : x.o[marcada] === NADA ? "nada" : x.o[marcada]);
   /** ouvir antes só quando não entrega a resposta */
-  const podeOuvir = $derived((!!x.f && !lacuna) || !!x.prova || !!x.ouvido);
+  const podeOuvir = $derived((!!x.f && !lacuna) || !!x.prova || !!x.ouvido || !!x.ouveAntes);
+  /** a pergunta feita na língua, que a frase com lacuna responde */
+  const conversa = $derived(x.emPt === false && x.f ? x.pergunta : undefined);
   // na tradução, o sentido da palavra marcada fica à vista
   const pedacos = $derived.by(() => {
     const i = emPt && x.palavra ? x.pt.toLowerCase().indexOf(x.o[x.c].toLowerCase()) : -1, n = x.o[x.c].length;
@@ -48,17 +51,18 @@
 <Mesa retorno={marcada === null ? null : { estado: ok ? "certo" : "quase", titulo: ok ? "Certo" : dita.length > 24 ? "A que combina é esta" : `Você marcou ${dita === "nada" ? dita : entre(dita)}`, anuncio: `${ok ? "" : `A resposta é ${x.o[x.c] === NADA ? "nada" : x.o[x.c]}. `}${x.e}`, acao: seguir, rotulo }}>
   {#snippet topo()}<p class="px-como">{como}</p>{/snippet}
   {#snippet frente()}
-    <div class="px-frente" tabindex="-1">
-      {#if x.pergunta}<p class="v-frase" class:px-situacao={!x.f} lang={x.emPt === false ? LINGUAS[ap.l].tag : undefined}>{x.pergunta}</p>{/if}
+    <div class="px-frente" class:duas={!!x.pergunta && !!x.f && !conversa} tabindex="-1">
+      {#if conversa}<p class="conversa"><TextoLingua a={ap} t={conversa} /></p>{:else if x.pergunta}<p class="v-frase" class:px-situacao={!x.f} lang={x.emPt === false ? LINGUAS[ap.l].tag : undefined}>{x.pergunta}</p>{/if}
       {#if x.f}<Frase {ap} f={x.f} aberta={lacuna} resposta={lacuna ? x.o[x.c] : undefined} palavra={x.palavra} />
       {:else if x.palavra}<Frase {ap} f={x.palavra} classe="px-palavra" />{/if}
       {#if x.ouvido}<BotaoOuvir ontocar={() => tocar()} />
-      {:else if podeOuvir}<button class="px-ouve" onclick={() => tocar()}><Icone nome="som" tamanho={22} />{x.prova ? "Ouvir a fala" : "Ouvir"}</button>{/if}
+      {:else if podeOuvir}<button class="px-ouve" onclick={() => tocar()}><Icone nome="som" tamanho={22} />{x.prova ? "Ouvir a fala" : x.ouveAntes ? "Ouvir de novo" : "Ouvir"}</button>{/if}
       {#if lacuna}{#if traduz}<p class="v-traducao" role="status">{x.pt}</p>{:else}<button class="v-elo" onclick={() => (traduz = true)}>Em português</button>{/if}{/if}
     </div>
   {/snippet}
   {#snippet verso()}
     <div class="px">
+      {#if conversa}<p class="conversa"><TextoLingua a={ap} t={conversa} /></p>{/if}
       <Frase {ap} f={x.f ?? frase} resposta={lacuna ? x.o[x.c] : undefined} palavra={x.palavra} />
       <p class="v-traducao">{pedacos[0]}{#if pedacos[1]}<b>{pedacos[1]}</b>{/if}{pedacos[2]}</p>
       {#if x.e}<p class="px-porque">{x.e}</p>{/if}
@@ -76,6 +80,10 @@
 </Mesa>
 
 <style>
+  /* quem pergunta fala mais baixo que a resposta, que é onde a pessoa trabalha */
+  .conversa { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--grafite); text-wrap: balance; }
+  .px .conversa { margin-bottom: -6px; font-size: 17px; }
+  @media (min-width: 68.75em) { .conversa { font-size: 26px; } .px .conversa { font-size: 21px; } }
   .px-par { width: 100%; padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; border: 0; border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
   .px-par > span { min-width: 0; display: grid; gap: 1px; }
   .px-par :global(.icone) { flex: none; margin-top: 1px; color: var(--grafite); }
@@ -84,5 +92,7 @@
   .exemplo { font-size: 15px; line-height: 1.35; }
   @media (hover: hover) { .px-par:hover { background: var(--superficie-2); } }
   .v-traducao b { color: var(--tinta); font-weight: 720; }
-  @media (max-height: 38.75em), (max-width: 22.5em) { .px-par { padding: 8px 10px; gap: 8px; } .px-par b { font-size: 16px; } .px-par small { font-size: 13px; } .exemplo { font-size: 14px; } }
+  /* iPhone SE: com a segunda palavra no verso, ou pergunta e frase na frente, a letra cede espaço para caber sem rolar */
+  @media (max-height: 43.75em) { .px:has(.px-par) > :global(.px-frase.v-frase) { --maior: 30px; } .px-frente.duas > :global(.v-frase.v-frase) { --maior: 27px; } .px-par { padding: 9px 12px; } }
+  @media (max-height: 38.75em), (max-width: 22.5em) { .conversa { font-size: 18px; } .px .conversa { font-size: 16px; } .px-par { padding: 8px 10px; gap: 8px; } .px-par b { font-size: 16px; } .px-par small { font-size: 13px; } .exemplo { font-size: 14px; } }
 </style>

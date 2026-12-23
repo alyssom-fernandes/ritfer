@@ -145,4 +145,10 @@
     .linha .cola { margin-left: -6px; padding-left: 2px; }
     .lugar { height: 44px; }
   }
+  /* tela baixa: a peça usada sai do banco e abre lugar para a linha que cresce */
+  @media (max-height: 38.75em) {
+    .molde { display: none; }
+    .linha { min-height: 94px; }
+    .banco .v-palavra:disabled { display: none; }
+  }
 </style>

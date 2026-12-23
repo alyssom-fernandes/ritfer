@@ -13,7 +13,10 @@
   "dependencies": {
     "@fontsource-variable/mona-sans": "5.3.1",
     "@tauri-apps/api": "2.13.0",
-    "mathjax-full": "3.2.2"
+    "@tesseract.js-data/por": "^1.0.0",
+    "mathjax-full": "3.2.2",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.3",

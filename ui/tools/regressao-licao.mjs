@@ -32,9 +32,9 @@ for (const [w, h] of LARGURAS) {
   async function abrir({ som = true, tema = process.env.RITFER_TEMA } = {}) {
     await ctx?.close();
     ctx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS && celular ? 2 : 1 }), hasTouch: celular, reducedMotion: "reduce", colorScheme: tema === "escuro" ? "dark" : "light" });
-    p = await ctx.newPage(); p.setDefaultTimeout(9000); erros = [];
+    p = await ctx.newPage(); p.setDefaultTimeout(+(process.env.RITFER_ESPERA ?? 15000)); erros = [];
     p.on("pageerror", (e) => erros.push(e.message));
-    if (!som) await p.route(/\.(mp3|ogg|wav|bin|sons?)(\?|$)|\/audio\/|\/falas/, (r) => r.abort());
+    if (!som) await p.route(/\/audio-[0-9a-f]+\.bin|\.mp3(\?|$)/, (r) => r.abort());
     await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
     await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
   }
@@ -54,7 +54,7 @@ for (const [w, h] of LARGURAS) {
   const medir = (rola) => p.evaluate((rola) => {
     const d = document.documentElement, o = [];
     if (d.scrollWidth > innerWidth + 1) o.push(`página larga: ${d.scrollWidth}`);
-    if (!rola && d.scrollHeight > innerHeight + 1) o.push(`a tela rola: ${d.scrollHeight} em ${innerHeight}`);
+    if (!rola && d.scrollHeight > innerHeight + 1) o.push(`a tela rola: ${d.scrollHeight} em ${innerHeight} (${[".cab", ".trilho", ".mesa", ".cartao", ".lado.frente > *", ".v-montada", ".pe", ".depois"].map((s) => { const e = document.querySelector(`.v-ex ${s}`); return e ? `${s} ${Math.round(e.getBoundingClientRect().top)}+${Math.round(e.getBoundingClientRect().height)}` : ""; }).filter(Boolean).join(", ")})`);
     for (const b of document.querySelectorAll(".v-ex button")) { const r = b.getBoundingClientRect(); if (!r.width || b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue; if (r.right > innerWidth + 1 || r.left < -1) o.push(`fora da tela "${b.textContent.trim().slice(0, 24)}"`); if (!rola && b.matches(".v-grande") && r.bottom > innerHeight + 1) o.push(`botão abaixo da tela "${b.textContent.trim().slice(0, 24)}"`); }
     return o;
   }, rola);
@@ -164,7 +164,8 @@ for (const [w, h] of LARGURAS) {
     for (let k = 0; k < 4; k++) await passo();
     const antes = passoDe(await licao()).id, n = (await licao()).licao.passos.length;
     await p.reload(); await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
-    if (!/Você parou no 5 de/.test(await p.locator("main").innerText())) return "o Hoje não diz onde parou";
+    // a linha da lição chega quando o pacote da língua abre
+    if (!(await p.locator("main").getByText(/Você parou no 5 de/).first().waitFor({ timeout: 25000 }).then(() => true, () => false))) return "o Hoje não diz onde parou";
     await trilha();
     const t = await p.locator(".licao").innerText(); if (!t.includes(`Você parou no 5 de ${n}`) || !/Continuar a lição/.test(t)) return `o cartão diz: ${t.replace(/\s+/g, " ")}`;
     await comecar();

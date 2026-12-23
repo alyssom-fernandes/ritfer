@@ -89,10 +89,10 @@
   {/if}
   {#if semSom.motivo}
     <div class="sem-som" role="alert">
-      <p>{semSom.motivo === "rede" ? `Sem internet: o áudio não chegou.${pular ? " O exercício continua quando ela voltar." : ""}`
-        : semSom.motivo === "voz" ? `Este aparelho não tem voz em ${lingua.nome}. ${ondeInstalarVoz()}` : "Falta o áudio desta frase."}{#if pular && semSom.motivo !== "rede"}{" "}Esta pergunta não conta.{/if}</p>
+      <p>{semSom.motivo === "rede" ? "Sem internet: o áudio não chegou."
+        : semSom.motivo === "voz" ? `Este aparelho não tem voz em ${lingua.nome}. ${ondeInstalarVoz()}` : "Falta o áudio desta frase."}{#if pular}{" "}Esta pergunta não conta.{/if}</p>
       <div><button class="v-elo" onclick={tentarSom} disabled={tentando}>Tentar de novo</button>
-        {#if pular && semSom.motivo !== "rede"}<button class="v-elo" onclick={() => { semSom.limpar(); pular!(); }}>Pular sem contar</button>{/if}</div>
+        {#if pular}<button class="v-elo" onclick={() => { semSom.limpar(); pular!(); }}>Pular sem contar</button>{/if}</div>
     </div>
   {/if}
   {#if lado}
@@ -116,8 +116,8 @@
   h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 15px; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px 22px 0; }
   .pecas { display: flex; gap: 7px; }
-  .muitas { flex: 1; gap: 4px; }
-  .muitas .peca { flex: 0 1 11px; width: auto; height: 14px; }
+  .muitas { flex: 1; min-width: 0; gap: 4px; }
+  .muitas .peca { flex: 0 1 11px; width: auto; min-width: 0; height: 14px; }
   .peca.feita { transform: none; }
   .fio { flex: 1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }

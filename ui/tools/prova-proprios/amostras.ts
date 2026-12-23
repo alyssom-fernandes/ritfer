@@ -30,6 +30,11 @@ const exercicios: Record<string, Proprio> = {
     { id: "de-4", nivel: "A2", motor: "duplo", f: "Der Hund liegt unter ___ Tisch.", o: ["dem", "den", "der"], c: 0, o2: ["onde está", "para onde vai", "quem faz"], c2: 0, pt: "O cachorro está deitado embaixo da mesa.", e: "Lugar parado leva dativo: der Tisch vira dem Tisch." },
     { id: "de-5", nivel: "B1", motor: "tocar", palavra: "Geschwindigkeitsbegrenzung", partes: ["Geschwindig", "keits", "begrenz", "ung"], certas: [2, 3], pt: "limite de velocidade", e: "A última palavra manda: Begrenzung, o limite.", f: "Hier gilt eine Geschwindigkeitsbegrenzung." },
   ] },
+  // o corte no meio da palavra (vaos sem espaço): um só responde no toque; com dois, há Conferir
+  "fr/corte": { ...base, ex: "corte", titulo: "Onde a palavra se parte", motor: "tocar", como: "Toque onde a palavra se parte.", itens: [
+    { id: "co-1", nivel: "A2", vaos: true, palavra: "parapluie", partes: ["pa", "ra", "pluie"], certas: [1], pt: "guarda-chuva", e: "Para, que protege, mais pluie, chuva.", f: "Prends ton parapluie." },
+    { id: "co-2", nivel: "B1", vaos: true, palavra: "Geschwindigkeitsbegrenzung", partes: ["Geschwindig", "keits", "begrenz", "ung"], certas: [0, 1], pt: "limite de velocidade", e: "Palavra comprida, só para medir a tela.", f: "Une phrase." },
+  ] },
   "fr/prova": { ...base, ex: "prova", titulo: "Letras mudas", motor: "tocar", como: "Toque nas letras que não se ouvem.", itens: [
     { id: "fr-1", nivel: "A2", palavra: "parlent", partes: ["p", "a", "r", "l", "e", "n", "t"], certas: [4, 5, 6], pt: "falam", e: "No plural do presente, -ent não se ouve.", f: "Ils parlent français." },
     { id: "fr-2", nivel: "A1", f: "Les amis arrivent.", partes: ["Le", "s", "amis", "arrivent."], certas: [1], pt: "Os amigos chegam.", e: "Antes de vogal, o s de les se ouve como z." },

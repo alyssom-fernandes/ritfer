@@ -74,7 +74,7 @@
   function respondeu(r: RespostaTela) {
     if (!a || !p) return;
     const primeira = !a.fila[a.i].volta;
-    if (p.reg) void registrar({ tipo: p.reg.tipo, item: p.reg.item, ok: r.ok, detalhe: { ...r.detalhe, licao: a.licao.id, ...(p.reg.nivel ? { nivel: p.reg.nivel } : {}), ...(primeira ? {} : { volta: true }), ...(r.ok ? {} : { escolhida: r.escolhida, certa: r.certa }) } });
+    if (p.reg && !r.semSom) void registrar({ tipo: p.reg.tipo, item: p.reg.item, ok: r.ok, detalhe: { ...r.detalhe, licao: a.licao.id, ...(p.reg.nivel ? { nivel: p.reg.nivel } : {}), ...(primeira ? {} : { volta: true }), ...(r.ok ? {} : { escolhida: r.escolhida, certa: r.certa }) } });
     if (r.ok && p.reg?.tipo === "contraste") void acertoNoPadrao(p.reg.item.slice(0, p.reg.item.indexOf(":")));
     a = responderLicao(a, r.ok);
     void guardarLicao(a);
@@ -110,7 +110,7 @@
   const comum = $derived({ ap: ap!, rotulo: "Continuar", ouvir, aoResponder: respondeu, seguir: () => void seguir() });
   const pergunta = $derived(p?.tela === "responder" ? m?.perguntas.find((x) => x.id === p.pergunta) : undefined);
   /** a pergunta de agora só existe com o som */
-  const soOuvindo = $derived(!!p && ((p.tela === "escrever" && p.x.modo === "ditado") || (p.tela === "item" && p.x.motor === "escolha" && !!p.x.ouvido)));
+  const soOuvindo = $derived(p?.tela === "item" && p.x.motor === "escolha" && !!p.x.ouvido);
   /** as frases da lição, para levar: primeiro as que escaparam */
   const paraLevar = $derived.by(() => {
     if (!a || !fim) return [];

@@ -1,6 +1,6 @@
 // Ritfer: prova das telas dos exercícios próprios (src/lib/lingua/exercicios) no navegador. Sobe o próprio Vite
 // na porta 5191 e o encerra no fim. Na raiz do repositório:
-//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|cabe|teclado|fotos]
+//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|cabe|teclado|frances|fotos] [--lingua fr]
 // RITFER_MOTOR=webkit roda no motor do iPhone.
 // Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -11,7 +11,7 @@ import { createServer } from "vite";
 import { motor, MOTOR, pagina } from "./motor.mjs";
 
 const UI = join(dirname(fileURLToPath(import.meta.url)), ".."), op = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
-const FOTOS = op("--fotos"), SO = op("--so"), quer = (x) => !SO || SO === x;
+const FOTOS = op("--fotos"), SO = op("--so"), LINGUA = op("--lingua"), quer = (x) => !SO || SO === x;
 const cache = mkdtempSync(join(tmpdir(), "ritfer-proprios-"));
 const vite = await createServer({ root: UI, configFile: join(UI, "vite.config.ts"), cacheDir: cache, logLevel: "error", server: { port: 5191, strictPort: true, hmr: false, watch: null, fs: { allow: [join(UI, "..")] } } });
 await vite.listen();
@@ -21,6 +21,9 @@ let n = 0, ruins = 0;
 const certo = (nome, ok, extra = "") => { n++; if (!ok) ruins++; if (!ok || !/^\s/.test(nome)) console.log(`${ok ? "ok  " : "ERRO"} ${nome}${ok ? "" : "  " + extra}`); };
 const TELAS = [["celular", 390, 844], ["pequeno", 320, 568], ["computador", 1280, 720]];
 const PROVAS = [["es", "falsos-amigos"], ["es", "gemelas"], ["es", "por-para"], ["es", "pronombres"], ["es", "tratamiento"], ["ja", "prova"], ["de", "prova"], ["fr", "prova"]];
+PROVAS.push(["fr", "lettres-muettes"], ["fr", "liaison"], ["fr", "genre"], ["fr", "homophones"], ["fr", "y-en"], ["fr", "corte"]);
+const MOTOR_FR = { "lettres-muettes": "tocar", liaison: "tocar", genre: "escolha", homophones: "escolha", "y-en": "escolha", corte: "tocar" };
+if (LINGUA) PROVAS.splice(0, PROVAS.length, ...PROVAS.filter(([l]) => l === LINGUA));
 const letras = (s) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
 /** as peças, na ordem, que fazem a primeira resposta */
 function ordem(pecas, r) {
@@ -72,7 +75,7 @@ async function responder(x, motorDoEx, ok, modo) {
   else if (m === "tocar") {
     const alvo = ok ? x.certas : [[...x.partes.keys()].find((k) => !x.certas.includes(k))];
     for (const k of alvo) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator("[data-parte]").nth(k).tap(); await espera(); }
-    if (x.certas.length > 1) { if (modo === "teclas") await p.keyboard.press("Enter"); else await p.getByRole("button", { name: "Conferir" }).tap(); }
+    if (x.certas.length > 1 || x.livres) { if (modo === "teclas") await p.keyboard.press("Enter"); else await p.getByRole("button", { name: "Conferir" }).tap(); }
   } else if (m === "montar") {
     const l = ordem(x.pecas, x.r[0]), feito = ok ? l : [...l].reverse();
     for (const k of feito) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator(".banco button").nth(k).tap(); await p.waitForTimeout(30); }
@@ -89,8 +92,8 @@ try {
   if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex] of PROVAS) {
     const modo = w < 720 ? "toque" : "teclas", nome = `${tela} ${l}/${ex}`;
     await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
-    const d = await itens(), motorDoEx = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar" }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
-    const quais = l === "es" ? [0, 2, 12, 20, 28, 5].map((k) => d[k]) : d;
+    const d = await itens(), motorDoEx = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar", ...MOTOR_FR }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
+    const quais = d.length > 8 ? [0, 2, 12, 20, 28, 5].map((k) => d[k]) : d;
     await trocar(ex, quais.map((x) => x.id));
     // erra a primeira e acerta o resto: ela volta depois de três
     const fila = quais.map((x) => [x, false]); fila.splice(Math.min(4, fila.length), 0, [quais[0], true]);
@@ -100,7 +103,7 @@ try {
       const t = await progresso();
       if (/de novo/.test(t) !== volta) problemas.push(`${x.id}: progresso "${t}"`);
       const falou = await p.evaluate(() => window.falas.length);
-      if (i && falou !== 0) problemas.push(`${x.id}: tocou antes da resposta`);
+      if (i && falou !== (x.ouveAntes ? 1 : 0)) problemas.push(`${x.id}: tocou antes da resposta`);
       await responder(x, motorDoEx, i !== 0, modo);
       await p.waitForTimeout(60);
       for (const y of await medir(w < 720)) problemas.push(`${x.id} verso: ${y}`);
@@ -115,11 +118,11 @@ try {
     const m = await medir(w < 720); certo(`  ${nome}: fim sem sobra`, !m.length, m.join());
   }
 
-  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["ja", "sons", "longo"]]) {
+  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["fr", "sons", "an-on"], ["ja", "sons", "longo"]].filter(([l]) => !LINGUA || l === LINGUA)) {
     const modo = w < 720 ? "toque" : "teclas";
     await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
     const problemas = [];
-    if (l === "es") { for (const y of await medir(w < 720)) if (!y.startsWith("altura")) problemas.push("lista: " + y); await p.locator(".v-linhas button").first().click(); await p.waitForTimeout(400); }
+    if (l !== "ja") { for (const y of await medir(w < 720)) if (!y.startsWith("altura")) problemas.push("lista: " + y); await p.locator(".v-linhas button").first().click(); await p.waitForTimeout(400); }
     for (let i = 0; i < 20; i++) {
       await p.waitForFunction(() => window.falas.length > 0, null, { timeout: 3000 });
       const dita = (await p.evaluate(() => window.falas.splice(0).at(-1))).split("|")[1];
@@ -140,7 +143,7 @@ try {
 
   if (quer("cabe")) for (const [w, h] of [[320, 568], [375, 667], [390, 844]]) for (const [l, ex] of PROVAS) {
     await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
-    const d = await itens(), ruim = [], padrao = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar" }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
+    const d = await itens(), ruim = [], padrao = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar", ...MOTOR_FR }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
     for (const x of d) {
       await trocar(ex, [x.id]);
       for (const y of await medir(true)) ruim.push(`${x.id} frente: ${y}`);
@@ -194,14 +197,35 @@ try {
     certo("na lição, o resultado volta para quem chamou", (await p.locator("#estado").textContent()) === "2 de 2", await p.locator("#estado").textContent());
   }
 
+  if (quer("frances")) {
+    const marca = async (ex, id, ks) => { await trocar(ex, [id]); for (const k of ks) await p.keyboard.press(String(k + 1)); await p.keyboard.press("Enter"); await virou(); return { r: (await respostas()).at(-1), titulo: await p.locator(".verso .titulo").innerText() }; };
+    await abrir(1280, 720, "l=fr&ex=liaison&so=l7-01");
+    for (const [nome, id, ks, ok, titulo] of [["só a obrigatória vale", "l7-01", [0], true, "Certo"], ["a facultativa junto também vale", "l7-01", [0, 1], true, "Certo"], ["só a facultativa: faltou uma", "l7-01", [1], false, "Faltou uma"], ["ligar depois de et sobra", "l7-03", [0, 2], false, "Uma sobrou"], ["duas ligações", "l7-21", [0, 1], true, "Certo"]]) {
+      const v = await marca("liaison", id, ks); certo(`liaison: ${nome}`, v.r.ok === ok && v.titulo === titulo, JSON.stringify(v));
+    }
+    await trocar("liaison", ["l7-01"]); await p.keyboard.press("3");
+    certo("liaison: depois da última palavra não há vão", (await p.locator(".vao").count()) === 2 && (await p.locator('.vao[aria-pressed="true"]').count()) === 0);
+    await p.locator(".vao").first().focus(); await p.keyboard.press("Space");
+    certo("liaison: Espaço no vão focado marca", (await p.locator('.vao[aria-pressed="true"]').count()) === 1);
+    await trocar("corte", ["co-1"]); await p.keyboard.press("2"); await virou();
+    certo("corte: com um só, o toque responde", (await respostas()).at(-1).ok && (await respostas()).at(-1).certa === "ra|pluie", JSON.stringify((await respostas()).at(-1)));
+    await abrir(1280, 720, "l=fr&ex=homophones&so=h10-01"); await p.waitForTimeout(100);
+    certo("homophones: a frase inteira toca ao abrir", (await p.evaluate(() => window.falas.join())) === "fr-FR|Il est très fatigué.", await p.evaluate(() => window.falas.join()));
+    await abrir(390, 844, "l=fr&ex=homophones&so=h10-01&voz=nenhuma"); await p.waitForTimeout(1600);
+    certo("homophones: sem voz no aparelho, a frente não reclama sozinha", (await p.locator(".sem-som").count()) === 0);
+    await abrir(1280, 720, "l=fr&ex=genre"); const ordens = new Set((await itens()).map((x) => x.o.join()));
+    certo("genre: le e la, un e une, nesta ordem em todo item", [...ordens].sort().join(" ") === "le,la un,une", [...ordens].join(" "));
+  }
+
   if (FOTOS && quer("fotos")) for (const [tela, w, h] of TELAS) for (const tema of tela === "pequeno" ? ["claro"] : ["claro", "escuro"]) {
     const tira = async (l, ex, id, motorDele, nome, certoOuNao = false) => {
+      if (LINGUA && l !== LINGUA) return;
       await abrir(w, h, `l=${l}&ex=${ex}&so=${id}`, tema);
       const x = (await itens()).find((y) => y.id === id), b = `${tela}-${tema}-${nome}`;
       await foto(`${b}-1`);
       if (motorDele === "duplo") { await p.keyboard.press(String(((x.c + 1) % x.o.length) + 1)); await foto(`${b}-2`); await p.keyboard.press(String(x.c2 + 1)); await virou(); }
       else if (motorDele === "montar") { const l1 = ordem(x.pecas, x.r.at(-1)); for (const k of certoOuNao ? l1 : [...l1].reverse()) await p.keyboard.press(String(k + 1)); await foto(`${b}-2`); await p.keyboard.press("Enter"); await virou(); }
-      else await responder(x, motorDele, certoOuNao, "teclas");
+      else { if (x.vaos && x.livres) { await p.keyboard.press(String(x.certas[0] + 1)); await foto(`${b}-2`); await p.keyboard.press(String(x.certas[0] + 1)); } await responder(x, motorDele, certoOuNao, "teclas"); }
       await foto(`${b}-3`);
     };
     await tira("es", "falsos-amigos", "fa13-20", "escolha", "falsos");
@@ -215,6 +239,8 @@ try {
     await tira("ja", "prova", "ja-6", "montar", "ja-montar");
     await tira("de", "prova", "de-2", "montar", "de-casas");
     await tira("fr", "prova", "fr-1", "tocar", "fr-mudas");
+    for (const [ex, id, nome, bem] of [["lettres-muettes", "lm15-17", "fr-lettres", true], ["liaison", "l7-20", "fr-liaison", true], ["liaison", "l7-03", "fr-liaison-erro"], ["genre", "g5-01", "fr-genre"], ["homophones", "h10-27", "fr-homophones"], ["y-en", "ye4-04", "fr-y-en", true], ["corte", "co-1", "fr-corte", true]]) await tira("fr", ex, id, MOTOR_FR[ex], nome, bem);
+    if (LINGUA && LINGUA !== "es") continue;
     await abrir(w, h, "l=es&ex=sonidos", tema); await foto(`${tela}-${tema}-sons-0`);
     await p.locator(".v-linhas button").first().click(); await foto(`${tela}-${tema}-sons-1`); await p.keyboard.press("1"); await virou(); await foto(`${tela}-${tema}-sons-3`);
     await abrir(w, h, "l=es&ex=por-para&so=pp8-01,pp8-02,pp8-13,pp8-15,pp8-17", tema);

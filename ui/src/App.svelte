@@ -26,7 +26,6 @@
   import Oclusao from "./lib/Oclusao.svelte";
   import NovoCartao from "./lib/NovoCartao.svelte";
   import Paleta, { type Acao } from "./lib/Paleta.svelte";
-  import Ajuda from "./telas/Ajuda.svelte";
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
   import { dispensarObjetivo, perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
@@ -271,10 +270,12 @@
   });
 
   const AREAS = [{ id: "inicio", rotulo: "Hoje" }, { id: "baralhos", rotulo: "Matérias" }, { id: "relatorios", rotulo: "Progresso" }] as const;
+  /** a seção à vista nos Ajustes: a Ajuda é uma delas e tem o próprio lugar na lateral */
+  let secaoAjustes = $state<string | null>(null);
   /** a área acesa em cada tela (a escuta é do Hoje; a língua e o cartão com imagem, das Matérias) */
   const area = $derived(
     tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" || tela.nome === "ler" ? "baralhos"
-      : ["inicio", "baralhos", "relatorios", "dados", "ajuda"].includes(tela.nome) ? tela.nome : null,
+      : tela.nome === "dados" || tela.nome === "ajuda" ? (secaoAjustes === "ajuda" ? "ajuda" : "dados") : ["inicio", "baralhos", "relatorios"].includes(tela.nome) ? tela.nome : null,
   );
   const materiaAberta = $derived(tela.nome === "ler" ? lingua.id : tela.nome === "baralhos" ? tela.materia ?? null : null);
   let materiaNova = $state(false);
@@ -429,7 +430,17 @@
   // interrompe o estudo nem a tela de falha. Com o app já aberto, o hashchange traz o texto novo.
   let lerDeFora = $state<(TextoDeFora & { n: number }) | null>(null);
   let lerPendente: TextoDeFora | null = null;
+  /** a entrada do histórico já era nossa (tem a altura do voltar.ts): não é um endereço novo */
+  let peloHistorico = false;
   function receberFragmento() {
+    // o endereço de uma seção dos Ajustes (#ajustes/aparencia), numa aba nova ou colado com o app aberto
+    const ajuste = /^#ajustes\/([a-z]+)$/.exec(location.hash);
+    if (ajuste) {
+      // andar no histórico passa por endereços antigos: quem manda ali é o voltar.ts, e o endereço segue a tela
+      if (peloHistorico) { if (tela.nome !== "dados" && tela.nome !== "ajuda") history.replaceState(history.state, "", location.pathname + location.search); }
+      else if (tela.nome === "carregando" || comNavegacao) abrirAjustes(ajuste[1]);
+      return;
+    }
     const r = lerFragmento(location.hash);
     if (!r) return;
     limparFragmento();
@@ -447,8 +458,10 @@
     if (tela.nome === "inicio" && lerPendente) entregarLer();
   });
   $effect(() => {
+    const pop = (e: PopStateEvent) => { peloHistorico = typeof e.state?.ritfer === "number"; setTimeout(() => (peloHistorico = false), 60); };
+    addEventListener("popstate", pop);
     addEventListener("hashchange", receberFragmento);
-    return () => removeEventListener("hashchange", receberFragmento);
+    return () => { removeEventListener("popstate", pop); removeEventListener("hashchange", receberFragmento); };
   });
   // ---- fim do bloco do pacote L
   // de dentro de um exercício (a chave da IA que falta), direto na seção dos Ajustes
@@ -473,8 +486,8 @@
       onassunto={(m, id) => { recorte.escolher(id); if (!m.lingua) return; const aba = document.querySelector<HTMLElement>("#aba-ingles-cartoes"); if (aba) aba.click(); else irPara("ler", { aba: "cartoes" }); }} onsoltar={soltarCartoes}
       onbuscar={() => (paletaAberta = true)} onnovo={() => (novoAberto = true)} />
     <header class="topo" inert={!comBarras}>
-      {#if materiaAberta !== null || tela.nome === "ajuda"}
-        <button class="de-volta" onclick={() => { if (tela.nome === "ajuda") irPara("dados"); else { guardarUltima(""); irPara("baralhos"); } }}><Icone nome="voltar" tamanho={20} />{tela.nome === "ajuda" ? "Ajustes" : "Matérias"}</button>
+      {#if materiaAberta !== null}
+        <button class="de-volta" onclick={() => { guardarUltima(""); irPara("baralhos"); }}><Icone nome="voltar" tamanho={20} />Matérias</button>
       {:else}<button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>{/if}
       <div class="acoes-topo">
         <button data-acao="buscar" onclick={() => (paletaAberta = true)} aria-label="Buscar" title="Buscar"><Icone nome="buscar" tamanho={23} /></button>
@@ -552,11 +565,21 @@
       <div class="abrindo" aria-live="polite"><p>Abrindo a coleção…</p></div>
     {:else if tela.nome === "boas-vindas"}
       <BoasVindas onimportou={async (d, veioDoAnki) => {
-        // quem traz cartões do Anki já tem o que estudar: nada de perguntas sobre o inglês
+        // quem traz cartões do Anki já tem as próprias metas: nada de perguntas
         if (d || veioDoAnki) { dispensarObjetivo(); objetivoAberto = false; }
         await colecaoMudou();
         if (d) irPara(d);
         if (veioDoAnki) recibo = await lerRecibo().catch(() => null);
+      }} onpronta={async (x) => {
+        // direto ao que se escolheu: a primeira lição pronta, ou o primeiro cartão da matéria
+        await atualizarEstado();
+        const l = await lerMaterias().catch(() => []);
+        const m = l.find((y) => y.partes.some((p) => p.id === x.materia));
+        if (x.lingua) { irPara("ler", { ex: "pronta" }); return; }
+        if (!m) { irPara("inicio"); return; }
+        await nucleo.escolherBaralho(x.materia!).catch(() => {});
+        abrirMateria(m);
+        novoAberto = true;
       }} />
     {:else if tela.nome === "inicio"}
       {#key versao}
@@ -566,6 +589,7 @@
           sincroniza={!!estado?.servidor} {online}
           comecarJa={tela.comecar} />
       {/key}
+      {#if objetivoAberto}<PrimeiraAbertura onfechar={() => { objetivoAberto = false; mudancas++; }} />{/if}
     {:else if tela.nome === "estudo"}
       {#key versao}
         <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
@@ -580,7 +604,7 @@
       <Oclusao onvoltar={() => irPara("baralhos")} />
     {:else if tela.nome === "relatorios"}
       {#key versao}
-        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => irPara("baralhos", { opcoes: id })} onpraticar={(ex) => irPara("ler", { ex })} />
+        <Relatorios ondados={() => abrirAjustes("estudo")} onbuscar={buscarCartoes} onopcoes={(id) => irPara("baralhos", { opcoes: id })} onpraticar={(ex) => irPara("ler", { ex })} onmateria={abrirMateria} />
       {/key}
     {:else if tela.nome === "escuta"}
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
@@ -588,12 +612,10 @@
       {#key versao}
         <Ingles onhoje={() => irPara("inicio")} exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
       {/key}
-    {:else if tela.nome === "ajuda"}
-      <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
-    {:else if tela.nome === "dados"}
+    {:else if tela.nome === "dados" || tela.nome === "ajuda"}
       <!-- (tela: tocar em Ajustes de novo volta ao menu, e um atalho para uma seção abre nela mesmo já estando aqui) -->
       {#key tela}{#key versao}
-        <Dados {estado} secaoInicial={tela.secao} onajuda={() => irPara("ajuda")} onmudou={colecaoMudou} onestado={atualizarEstado} />
+        <Dados {estado} secaoInicial={tela.nome === "ajuda" ? "ajuda" : tela.secao} onsecao={(x) => { secaoAjustes = x; if (tela.nome === "dados") tela.secao = x ?? undefined; }} onir={irPara} onmudou={colecaoMudou} onestado={atualizarEstado} />
       {/key}{/key}
     {/if}
   </main>
@@ -605,10 +627,6 @@
       {/each}
       <button class="criar" data-acao="novo" onclick={() => (novoAberto = true)} aria-label="Criar cartão"><Icone nome="mais" tamanho={22} /></button>
     </nav>
-  {/if}
-  <!-- dentro do .app: as peças dela são as mesmas dos Ajustes (ajustes.css) -->
-  {#if objetivoAberto && comNavegacao}
-    <PrimeiraAbertura onfechar={() => { objetivoAberto = false; mudancas++; }} />
   {/if}
 </div>
 
@@ -627,7 +645,7 @@
 {/if}
 {#if materiaNova}<NovaMateria onfechar={() => (materiaNova = false)} onpronta={(m) => abrirMateria(m)} />{/if}
 {#if novoAberto}
-  <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou) mudancas++; }} />
+  <NovoCartao materia={materiaAberta} onfechar={(criou) => { novoAberto = false; if (criou) mudancas++; }} />
 {/if}
 {#if recibo}
   <Folha titulo="Seus cartões chegaram" onfechar={() => (recibo = null)}>

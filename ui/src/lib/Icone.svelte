@@ -5,7 +5,7 @@
     | "hoje" | "ler" | "baralhos" | "relatorios" | "ajustes" | "mais" | "ajuda" | "estudar"
     | "ouvir" | "buscar" | "imagem" | "fechar" | "voltar"
     | "certo" | "erro" | "quase" | "info" | "som" | "sem-som" | "microfone" | "tocar" | "pausar" | "fixar" | "historico"
-    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta" | "olho" | "etiqueta";
+    | "pontos" | "desfazer" | "lapis" | "amanha" | "lixo" | "seta" | "olho" | "etiqueta" | "lista";
   let { nome, tamanho = 20 }: { nome: NomeIcone; tamanho?: number } = $props();
 </script>
 
@@ -86,6 +86,8 @@
     <rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.500 10h17M9 15.200h6M12.500 12.700l2.500 2.500-2.500 2.500" />
   {:else if nome === "lixo"}
     <path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13" />
+  {:else if nome === "lista"}
+    <path d="M9 6.5h11M9 12h11M9 17.5h11" /><path d="M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01" stroke-width="2.6" />
   {:else if nome === "seta"}
     <path d="m9.500 6 6 6-6 6" />
   {:else if nome === "olho"}

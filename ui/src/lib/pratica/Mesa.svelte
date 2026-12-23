@@ -140,7 +140,7 @@
   }
   /* no computador, o mesmo palco do estudo: o cartão largo no meio, e tudo cabe sem rolar */
   @media (min-width: 68.75em) {
-    .mesa { max-width: clamp(720px, 37.5vw, 1040px); max-height: calc(100dvh - 108px); }
+    .mesa { max-width: clamp(720px, 37.5vw, 1040px); max-height: calc(100dvh - 118px); }
     .cartao { flex: 0 1 min(clamp(300px, 56dvh, 900px), 620px); min-height: max-content; }
     .lado { min-height: 250px; }
     .frente { margin-right: 40px; padding: 40px 34px 40px 52px; }

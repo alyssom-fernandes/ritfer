@@ -24,6 +24,23 @@ const quantos = async (busca) => (await pedir({ m: "buscar", busca, limite: 1 })
 const config = (chave) => pedir({ m: "config_ler", chave }).then((r) => r.valor ?? null);
 const IMAGEM = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAoAAAAHCAIAAAC+zks0AAAAEklEQVR4nGP4z8DAgBsTlhy+agCHCQ5WZk0pHAAAAABJRU5ErkJggg==", "base64");
 
+/** um cartão proposto em "Vários" */
+const PROPOSTO = "dialog .lista li[data-item]";
+/** um PDF pequeno, feito na hora: uma lista de linhas por página */
+function pdf(paginas) {
+  const o = ["<< /Type /Catalog /Pages 2 0 R >>", `<< /Type /Pages /Kids [${paginas.map((_, i) => `${4 + i * 2} 0 R`).join(" ")}] /Count ${paginas.length} >>`, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"];
+  paginas.forEach((l, i) => { const t = `BT /F1 14 Tf 60 740 Td 20 TL ${l.map((x) => `(${x.replace(/[()\\]/g, "\\$&")}) Tj T*`).join(" ")} ET`; o.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + i * 2} 0 R >>`, `<< /Length ${t.length} >>\nstream\n${t}\nendstream`); });
+  let s = "%PDF-1.4\n"; const onde = o.map((x, i) => { const p = s.length; s += `${i + 1} 0 obj\n${x}\nendobj\n`; return p; }), x = s.length;
+  s += `xref\n0 ${o.length + 1}\n0000000000 65535 f \n${onde.map((n) => `${String(n).padStart(10, "0")} 00000 n \n`).join("")}trailer\n<< /Size ${o.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+  return Buffer.from(s, "latin1");
+}
+/** um décimo de segundo de lá, em WAV */
+function som() {
+  const n = 1600, b = Buffer.alloc(44 + n * 2); b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(16000, 24); b.writeUInt32LE(32000, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(9000 * Math.sin(i * 440 * 2 * Math.PI / 16000)), 44 + i * 2);
+  return b;
+}
+
 /** apaga o que o roteiro criou: os baralhos com a marca no nome e os cartões que sobraram fora deles */
 async function limpar(marca) {
   const ids = [], andar = (l) => l.forEach((x) => (x.nome.includes(marca) ? ids.push(x.id) : andar(x.filhos)));
@@ -53,6 +70,8 @@ try {
       await p.goto("about:blank").catch(() => p.goto("about:blank"));
       await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
       await p.waitForSelector(".hoje h1", { timeout: 40000 });
+      // cada item começa sem o rascunho do anterior
+      await p.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith("ritfer:rascunho:")) localStorage.removeItem(k); });
       await espera(500);
     };
     const item = async (nome, fn) => {
@@ -276,6 +295,7 @@ try {
       const t = await p.innerText("#campo-0"); if (t.includes("{{")) return `mostra código: ${t}`;
       if (await onde() !== antes) return "o botão Lacuna mudou de lugar";
       await p.keyboard.type(", na França");
+      const pv = await previa(/Paris/); if (pv) return pv;
       await p.fill("dialog input[list]", D2); await p.click("dialog .acima"); await p.waitForSelector(".criado");
       return igual(await quantos(`"*{{c1\\:\\:Paris}}, na França*" ${m}`), 1, "o cartão gravado");
     });
@@ -285,19 +305,149 @@ try {
       await p.getByRole("button", { name: "Itálico" }).nth(1).click();
       await p.fill("dialog input[list]", D2); await p.click("dialog .acima"); await p.waitForSelector(".criado");
       const n = await quantos(`"*<b>forte</b>*<i>leve</i>*" Formato ${m}`); if (n !== 1) return "negrito e itálico não foram gravados";
-      await p.click("#campo-0"); await p.keyboard.type(`Lista ${m}`); await p.click("#campo-1"); await p.getByRole("button", { name: "Lista", exact: true }).nth(1).click();
+      await p.click("#campo-0"); await p.keyboard.type(`Lista ${m}`); await p.click("#campo-1"); await p.getByRole("button", { name: "Lista", exact: true }).last().click();
       await p.keyboard.type("um"); await p.keyboard.press("Enter"); await p.keyboard.type("dois"); await p.click("dialog .acima"); await espera(900);
       return igual(await quantos(`"*<ul><li>um</li><li>dois</li></ul>*" Lista ${m}`), 1, "a lista gravada");
     });
-    await item("lista colada oferece criar os vários, com um desfazer; repetido avisa", async () => {
+    await item("lista colada num campo vira vários cartões, com um desfazer; repetido avisa", async () => {
       await novo(); await p.fill("dialog input[list]", D2);
       await colar("#campo-0", `úmero ${m}; braço\nrádio ${m}; antebraço\npatela ${m}; joelho`);
-      await p.click("dialog button:has-text('Criar os 3 cartões')"); await p.waitForSelector(".criado");
+      await p.waitForSelector(PROPOSTO); const l = igual(await p.locator(PROPOSTO).count(), 3, "propostos"); if (l) return l;
+      if (await p.inputValue("dialog input[list]:visible") !== D2) return "a matéria escolhida se perdeu ao trocar de aba";
+      await p.click("dialog .acima"); await p.waitForSelector(".criado:visible button");
       const n = igual(await quantos(`braço OR antebraço OR joelho ${m}`) >= 3, true, "criou os 3"); if (n) return n;
-      await p.click(".criado button"); await espera(900);
+      await p.click(".criado:visible button"); await espera(900);
       const d = igual(await quantos(`patela ${m}`), 0, "depois de desfazer"); if (d) return d;
-      await criar(D2, `Repetido ${m}`, "x"); await p.fill("#campo-0", `Repetido ${m}`);
+      await criar(D2, `Repetido ${m}`, "x"); await p.click("#aba-um"); await p.fill("#campo-0", `Repetido ${m}`);
       await p.waitForSelector("dialog :text('Já existe um cartão igual')");
+    });
+
+    // ------------------------------------------------------------------ vários de uma vez
+    const varios = async (texto) => {
+      await p.click("[data-acao=novo]:visible"); await p.waitForSelector("dialog select"); await p.click("#aba-varios"); await p.waitForSelector(".origem textarea");
+      if (texto) { await colar(".origem textarea", texto); await p.waitForSelector(".propostos"); }
+    };
+    const criarVarios = async () => { await p.fill("dialog input[list]:visible", D2); await p.click("dialog .acima"); await p.waitForSelector(".criado:visible button", { timeout: 15000 }); };
+    const verTexto = async () => { if (w < 1100) await p.click(".lados button:has-text('Texto')"); await p.waitForSelector(".fonte"); };
+    const verCartoes = async () => { if (w < 1100) await p.click(".lados button:has-text('Cartões')"); };
+    await item("vários: a tabela colada perde o título, troca de coluna e se cria com um desfazer", async () => {
+      await varios(`Órgão\tFunção\nSenado ${m}\tJulga o Presidente\nCâmara ${m}\tAutoriza o processo`);
+      const n = igual(await p.locator(PROPOSTO).count(), 2, "propostos"); if (n) return n;
+      await p.click("button[aria-label='Trocar as colunas']"); await espera(200);
+      const t = igual((await p.locator(`${PROPOSTO} .rico`).first().innerText()).trim(), "Julga o Presidente", "a frente depois da troca"); if (t) return t;
+      await p.click("button[aria-label='Trocar as colunas']"); await p.locator(`${PROPOSTO} .marcar`).nth(1).click(); await criarVarios();
+      const c = igual(await quantos(`"Senado ${m}"`), 1, "o marcado") || igual(await quantos(`"Câmara ${m}"`), 0, "o desmarcado"); if (c) return c;
+      await p.click(".criado:visible button"); await espera(900);
+      return igual(await quantos(`"Senado ${m}"`), 0, "depois de desfazer");
+    });
+    await item("vários: do texto corrido saem cartões, e um toque numa palavra faz mais um", async () => {
+      await varios(`O Senado ${m} tem 81 senadores. O voto é secreto e direto.\n\nHabeas corpus ${m} é a garantia contra prisão ilegal.`);
+      const n = igual(await p.locator(PROPOSTO).count(), 2, "propostos"); if (n) return n;
+      await verTexto();
+      const onde = await p.locator(".fonte span[data-a]", { hasText: "secreto" }).evaluate((e) => { const r = document.createRange(), t = e.firstChild, i = t.data.indexOf("secreto"); r.setStart(t, i); r.setEnd(t, i + 7); const b = r.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+      await p.mouse.click(...onde); await espera(200);
+      await p.focus(".fonte"); await verCartoes(); await p.waitForSelector(PROPOSTO);
+      const d = igual(await p.locator(PROPOSTO).count(), 3, "depois do toque"); if (d) return d;
+      await criarVarios();
+      return igual(await quantos(`"*voto é {{c1\\:\\:secreto}} e direto*"`) >= 1, true, "a lacuna tocada") || igual(await quantos(`"*tem {{c1\\:\\:81}} senadores*" ${m}`), 1, "o número") || igual(await quantos(`"*garantia contra prisão ilegal*" ${m}`), 1, "a definição");
+    });
+    await item("vários: dividir, juntar e trocar os lados de um cartão", async () => {
+      await varios(`Poderes ${m}: Executivo; Legislativo; Judiciário\nDolo ${m}: vontade de praticar o crime`);
+      const opcao = async (k, nome) => { await p.locator(`${PROPOSTO} .pontos`).nth(k).click(); await p.getByRole("menuitem", { name: nome }).click(); await espera(200); };
+      await opcao(0, /Dividir em 3/); const a = igual(await p.locator(PROPOSTO).count(), 4, "depois de dividir"); if (a) return a;
+      await opcao(0, /Juntar/); const b = igual(await p.locator(PROPOSTO).count(), 3, "depois de juntar"); if (b) return b;
+      await opcao(2, /Trocar frente/);
+      return igual((await p.locator(`${PROPOSTO} .rico`).nth(4).innerText()).trim().toLowerCase(), "vontade de praticar o crime", "a frente trocada");
+    });
+    await item("vários: o que foi colado volta depois de recarregar", async () => {
+      await varios(`fêmur ${m}: osso da coxa\ntíbia ${m}: osso da canela`); await espera(500);
+      await p.reload(); await p.waitForSelector(".hoje h1"); await espera(500); await p.click("[data-acao=novo]:visible"); await p.waitForSelector(PROPOSTO);
+      const n = igual(await p.locator(PROPOSTO).count(), 2, "propostos que voltaram"); if (n) return n;
+      await p.click(".rascunho button"); await espera(600);
+      return igual(await p.evaluate(() => localStorage.getItem("ritfer:rascunho:varios-cartoes")), null, "o rascunho guardado");
+    });
+    await item("vários: planilha CSV abre na mesma prévia, com vírgula dentro da célula", async () => {
+      await varios(); await p.setInputFiles(".abrir input[accept*='.csv']", { name: "ossos.csv", mimeType: "text/csv", buffer: Buffer.from(`Osso,Onde fica\nfêmur ${m},"coxa, na perna"\nrádio ${m},antebraço\n`) });
+      await p.waitForSelector(PROPOSTO);
+      return igual(await p.locator(PROPOSTO).count(), 2, "propostos") || igual((await p.locator(`${PROPOSTO} .rico`).nth(1).innerText()).trim(), "coxa, na perna", "o verso");
+    });
+    await item("vários: PDF escolhe as páginas, lê o texto e propõe", async () => {
+      await varios(); await p.setInputFiles(".abrir input[accept*='.pdf']", { name: "lei.pdf", mimeType: "application/pdf", buffer: pdf([[`O Senado ${m} tem 81 senadores.`], ["Esta segunda linha fica de fora."]]) });
+      await p.waitForSelector(".paginas li canvas", { timeout: 25000 });
+      const n = igual(await p.locator(".paginas li [aria-pressed=true]").count(), 2, "páginas já marcadas"); if (n) return n;
+      await p.locator(".paginas li button").nth(1).click(); await p.click(".paginas button:has-text('Usar 1 página')"); await p.waitForSelector(PROPOSTO, { timeout: 15000 });
+      const t = await p.locator(PROPOSTO).first().innerText(); return t.includes(`O Senado ${m} tem 81`) ? "" : `propôs: ${t}`;
+    });
+    await item("vários: a foto se lê neste aparelho e vira cartão", async () => {
+      const foto = await p.evaluate(() => { const c = document.createElement("canvas"); c.width = 1100; c.height = 320; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 1100, 320); x.fillStyle = "#111"; x.font = "44px Arial"; x.fillText("O Senado Federal tem 81 senadores.", 60, 110); x.fillText("O mandato deles é de oito anos.", 60, 200); return c.toDataURL("image/png").split(",")[1]; });
+      const fora = []; const olha = (r) => { if (!/^(https?:\/\/(127\.0\.0\.1|localhost)|data:|blob:)/.test(r.url())) fora.push(r.url()); }; p.on("request", olha);
+      await varios(); await p.setInputFiles(".abrir input[accept='image/*']", { name: "quadro.png", mimeType: "image/png", buffer: Buffer.from(foto, "base64") });
+      await p.click("button:has-text('Ler o texto')"); await p.waitForSelector(PROPOSTO, { timeout: 90000 }); p.off("request", olha);
+      if (fora.length) return `saiu do app: ${fora[0]}`;
+      const t = await p.locator("ul.lista").innerText(); return /81/.test(t) && /oito anos/.test(t) ? "" : `leu: ${t}`;
+    });
+
+    // ------------------------------------------------------------------ cartão para qualquer matéria
+    const guardou = async (texto, busca, oque) => { await p.fill("dialog input[list]:visible", D2); await p.click("dialog .acima"); await p.waitForSelector(".criado:visible button"); return igual(await quantos(`${busca} ${texto}`), 1, oque); };
+    const por = async (nome) => { const direto = p.getByRole("button", { name: nome, exact: true }).last(); if (await direto.isVisible().catch(() => false)) return direto.click(); await p.getByRole("button", { name: /^Pôr lista/ }).last().click(); await p.getByRole("menuitem", { name: nome }).click(); };
+    /** o que o cartão da prévia mostra: `o que` é um texto (RegExp) ou um seletor */
+    async function previa(oque) {
+      if (w < 1100) await p.click("dialog .ver");
+      for (let k = 0; k < 40; k++) {
+        for (const f of p.frames().slice(1)) if (await f.evaluate((q) => (q.sel ? [...document.querySelectorAll(q.sel)].some((e) => e.tagName !== "IMG" || e.naturalWidth > 0) : new RegExp(q.re).test(document.body?.innerText ?? "")), oque instanceof RegExp ? { re: oque.source } : { sel: oque }).catch(() => false)) { if (w < 1100) await p.click("dialog .ver"); return ""; }
+        await espera(150);
+      }
+      return `a prévia não mostra ${oque}`;
+    }
+    await item("fórmula: escolhe, vê desenhada, grava e aparece no cartão", async () => {
+      await novo(); await p.click("#campo-0"); await p.keyboard.type(`Bhaskara ${m}`); await p.click("#campo-1"); await por("Fórmula");
+      await p.locator("dialog textarea:visible").last().fill("x=\\frac{-b}{2a}"); await espera(600); await p.getByRole("button", { name: /^(Pôr|Usar|Pronto)/ }).last().click(); await espera(300);
+      const largura = await p.locator("#campo-1 .formula").evaluate((e) => e.getBoundingClientRect().width); if (largura < 40) return `a fórmula tem ${largura} px no campo`;
+      return (await previa(".ritfer-formula svg")) || guardou(m, '"*frac*" Bhaskara', "a fórmula gravada");
+    });
+    await item("código: letra de máquina e recuo mantido", async () => {
+      await novo(); await p.click("#campo-0"); await p.keyboard.type(`Laço ${m}`); await p.click("#campo-1"); await por("Código");
+      await p.keyboard.type("for i in x:"); await p.keyboard.press("Enter"); await p.keyboard.type("  print(i)"); await espera(200);
+      const g = (await previa("pre code")) || await guardou(m, '"*<pre*" Laço', "o código gravado"); if (g) return g;
+      const nota = (await pedir({ m: "buscar", busca: `Laço ${m}`, limite: 1 })).itens[0], campos = JSON.stringify(await pedir({ m: "nota_ler", card_id: nota.id }));
+      return /for i in x:(\\n|<br>)  print\(i\)/.test(campos) ? "" : `o recuo se perdeu: ${campos.slice(0, 300)}`;
+    });
+    await item("imagem num campo: escolhida do aparelho, aparece e grava", async () => {
+      await novo(); await p.click("#campo-0"); await p.keyboard.type(`Que osso ${m}`); await p.click("#campo-1");
+      const [escolha] = await Promise.all([p.waitForEvent("filechooser"), por("Imagem")]);
+      await escolha.setFiles({ name: `osso${m}.png`, mimeType: "image/png", buffer: IMAGEM }); await p.waitForSelector("#campo-1 img");
+      return (await previa("img")) || guardou(m, '"*<img*" osso', "a imagem gravada");
+    });
+    await item("som num campo: de um arquivo, e grava", async () => {
+      await novo(); await p.click("#campo-0"); await p.keyboard.type(`Que nota ${m}`); await p.click("#campo-1"); await por("Som");
+      await p.locator("dialog input[accept*='audio']").last().setInputFiles({ name: `la${m}.wav`, mimeType: "audio/wav", buffer: som() }); await espera(500);
+      const ok = p.getByRole("button", { name: /^(Pôr|Usar|Pronto)/ }).last(); if (await ok.isVisible().catch(() => false)) await ok.click();
+      await espera(500); return guardou(m, '"*[sound\\:*" nota', "o som gravado");
+    });
+    await item("digitar a resposta: a prévia mostra onde se digita, e o tipo fica", async () => {
+      await novo("Digitar a resposta"); await p.fill("#campo-0", `Capital do Peru ${m}`); await p.fill("#campo-1", "Lima");
+      const n = await guardou(m, "Peru", "o cartão gravado"); if (n) return n;
+      return igual(await p.locator("dialog select").first().evaluate((s) => s.selectedOptions[0].textContent), "Digitar a resposta", "o tipo do próximo");
+    });
+    await item("lacuna num cartão de pergunta: vira lacuna, e o próximo volta a ser pergunta", async () => {
+      await novo(); await p.click("#campo-0"); await p.keyboard.type(`O mandato ${m} dura quatro`); await p.getByRole("button", { name: "Lacuna", exact: true }).click(); await espera(200);
+      const g = await guardou(m, '"*{{c1\\:\\:quatro}}*"', "a lacuna gravada"); if (g) return g;
+      return igual(await p.locator("dialog select").first().evaluate((s) => s.selectedOptions[0].textContent), "Frente e verso", "o tipo do próximo");
+    });
+    await item("em série, só com o teclado: Ctrl+Enter cria e volta ao primeiro campo", async () => {
+      await novo(); await p.fill("dialog input[list]", D2); await p.click("#campo-0");
+      for (const k of ["um", "dois", "três"]) { await p.keyboard.type(`Série ${k} ${m}`); await p.keyboard.press("Tab"); if ((await p.evaluate(() => document.activeElement?.id)) !== "campo-1") return "Tab não foi da frente ao verso"; await p.keyboard.type("sim"); await p.keyboard.press("Control+Enter"); await p.waitForFunction((t) => document.querySelector(".criado")?.textContent.includes(t), `Série ${k}`); await espera(150); if ((await p.evaluate(() => document.activeElement?.id)) !== "campo-0") return "o foco não voltou ao primeiro campo"; }
+      const n = igual(await quantos(`Série ${m}`), 3, "criados"); if (n) return n;
+      await p.click(".criado:visible button"); await espera(900);
+      return igual(await quantos(`Série ${m}`), 2, "depois de desfazer o último");
+    });
+    await item("no estudo: fórmula, código e imagem aparecem", async () => {
+      const D3 = `Tudo ${m}`, nome = `f${m}.png`; await pedir({ m: "midia_adicionar", nome, dados: IMAGEM.toString("base64") }).catch(() => {});
+      await criar(D3, "\\(x^2\\)", "<pre style=\"text-align:left\"><code>a\n  b</code></pre>");
+      await folhaDe(D3); await p.click("dialog button:has-text('Estudar agora')"); await p.waitForSelector(".mostrar", { timeout: 15000 });
+      const tem = async (sel) => { for (let k = 0; k < 40; k++) { for (const f of p.frames()) if (await f.locator(sel).count().catch(() => 0)) return true; await espera(150); } return false; };
+      if (!(await tem(".ritfer-formula svg"))) return "a fórmula não se desenhou no estudo";
+      await p.click(".mostrar"); return (await tem("pre code")) ? "" : "o código não apareceu no verso";
     });
 
     // ------------------------------------------------------------------ importar
