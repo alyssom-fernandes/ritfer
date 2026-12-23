@@ -69,7 +69,8 @@
   const GENERICAS = new Set(["like", "how", "what", "people", "good", "work", "know", "want", "think"]);
   /** a palavra-chave no começo de uma palavra ("how" não casa com "show"; "problem" casa com
    *  "problems"); a de várias palavras, em sequência */
-  const soPalavras = (x: string) => ` ${x.toLowerCase().replace(/[^a-z']+/g, " ").trim()} `;
+  // sem acento dos dois lados: "que es" é a resposta de quem quis dizer "qué es"
+  const soPalavras = (x: string) => ` ${x.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}']+/gu, " ").trim()} `;
   const tem = (t: string, a: string) => t.includes(soPalavras(a).trimEnd());
   function enviarLivre() {
     const l = r?.nos[no]?.livre;

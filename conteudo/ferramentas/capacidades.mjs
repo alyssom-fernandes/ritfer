@@ -9,9 +9,9 @@
 // diálogo abre pelo texto. O exercício próprio é o que treina o mesmo assunto dos contrastes dela.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CONTEUDO, RAIZ, carregar } from "./conferir.mjs";
+import { CONTEUDO, RAIZ, ler } from "./conferir.mjs";
 
-const lingua = process.argv[2], d = carregar(lingua);
+const lingua = process.argv[2], d = ler(lingua);
 // contraste -> exercício próprio; "" = o que gira quando nenhum contraste puxa um deles
 const PROPRIO = {
   en: { "": ["pares", "conectada", "fracas", "acento", "colocacoes"] },

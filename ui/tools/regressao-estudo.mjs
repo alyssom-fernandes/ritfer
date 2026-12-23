@@ -625,7 +625,11 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
       }
     });
     if (!onde) return "nenhuma palavra comum no texto";
-    await p.mouse.click(onde.x, onde.y); await espera(1200);
+    await p.mouse.click(onde.x, onde.y);
+    // a palavra aparece na hora; a tradução, quando o dicionário abrir (a máquina do teste pode estar lenta)
+    const naHora = await p.waitForSelector(".sentido", { timeout: 1000 }).then(() => true, () => false);
+    if (!naHora) return `${onde.w}: o toque não respondeu em 1 s`;
+    await p.waitForFunction(() => /:/.test(document.querySelector(".sentido span")?.textContent ?? ""), null, { timeout: 15000 }).catch(() => {});
     const t = await p.locator(".sentido").innerText({ timeout: 1500 }).catch(() => "");
     return t.startsWith(`${onde.w}:`) && !/não está/.test(t) ? "" : `${onde.w}: nada aparece ${t}`;
   });

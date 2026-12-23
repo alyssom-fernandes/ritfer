@@ -30,3 +30,45 @@ Seletor global de matéria (estado escondido; quem o propôs voltou atrás); ár
 
 ### Para a rodada de protótipos
 Três direções que não dividem o objeto principal: a Virada adaptada (o cartão), o dia em faixas que encolhem (parte da coluna do Grok) e o dia como painel de peças que viram (parte da fita da Perplexity e dos módulos do ChatGPT).
+
+## Rodada 2, 22/12/2026: voto nos três desenhos
+**Material:** uma prancha por desenho, com as mesmas nove telas (seis do celular, três do computador, duas no tema claro), o mesmo conteúdo e as letras em ordem diferente para cada IA. O movimento foi descrito em texto. Nada dizia qual é o desenho de hoje. Notas de 0 a 10 em seis quesitos.
+
+**Quem votou:** Gemini, Muse e DeepSeek viram as imagens (as três acertaram a cor de cada desenho e a segunda linha da tabela). Perplexity só leu. Grok ficou fora (limite do plano na primeira mensagem). ChatGPT sem anexos até 23/12 às 10h16.
+
+| | Virada (o cartão e o monte) | Faixas (campos que crescem) | Painel (peças que acendem) | Escolha |
+|---|---|---|---|---|
+| Gemini | 8,4 | 7,0 | 7,4 | Virada |
+| Muse | 8,3 | 7,9 | 7,7 | Virada |
+| DeepSeek | 8,2 | 8,1 | 7,8 | Virada |
+| **Média de quem viu** | **8,3** | **7,7** | **7,6** | |
+| Perplexity (só leu) | 8,3 | 7,3 | 7,0 | Virada |
+
+Média de quem viu, por quesito:
+
+| Quesito | Virada | Faixas | Painel |
+|---|---|---|---|
+| Fácil para quem nunca usou | 8,6 | 7,5 | 6,7 |
+| Completa sem ser complexa | 8,3 | 7,4 | 6,9 |
+| Dá vontade de voltar | 8,2 | 7,7 | 8,3 |
+| Moderna e com cara própria | 7,9 | 8,3 | 8,9 |
+| No celular | 8,6 | 7,9 | 7,2 |
+| No computador | 8,2 | 7,1 | 7,6 |
+
+**Decisão: a Virada fica.** Quatro de quatro escolheram a mesma letra, com o mesmo motivo: o cartão ensina o mecanismo sozinho. É também a que ganhou no uso medido, e trocar custa. Onde ela perde, em cara própria, a resposta vem do que as outras duas fazem melhor.
+
+### O que entra
+| Ideia | Quem | Como fica |
+|---|---|---|
+| O monte com um traço por cartão vira ruído ("parece texto ilegível ou conteúdo carregando") | Muse, DeepSeek; Gemini diz "pilhas demais" | Monte com poucos traços retos e o número ao lado; só os últimos cartões são contados um a um |
+| O fim do dia como imagem única, que não se repete | as quatro (do Painel) | Os cartões do dia formam a imagem: um por resposta, com o giro da nota |
+| A tarefa do exercício vem antes do cartão | Muse | "Monte a frase em espanhol" sobe para o alto da tela |
+| Letra grande de verdade na pergunta e na resposta | DeepSeek, Muse (das Faixas) | A escala da Faixas entra no cartão |
+| Prova e tempo na linha de cada matéria | Gemini, Perplexity (das outras duas) | "26 cartões, 4 min" e "Prova em 31 de dezembro" |
+| Notas maiores no celular | Muse (64 px), DeepSeek (52 px), Gemini (mais alto) | 64 px, com o prazo legível |
+| Cartão do computador com largura limitada e as notas na mesma largura | Muse, Perplexity | Até 720 px |
+| A faixa da dobra igual em todo lugar, também na tabela | Muse | Uma medida só |
+
+### O que não entra
+Meta diária em barra no Hoje (o total já é a meta); legenda ensinando a tocar (o botão diz "Mostrar resposta"); esconder a coluna de acertos e limitar a tabela a seis linhas (é a tabela que o computador precisa); tirar as cores das notas (são as do estudo de hoje, e quem vem do Anki as conhece); nomes na vertical; o padrão de peças no alto do Hoje.
+

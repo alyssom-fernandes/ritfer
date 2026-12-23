@@ -80,7 +80,8 @@
     if (ok) semRede = false; else faltou(k, false);
   }
   // ------------------------------------------------ a palavra tocada, com o sentido
-  let sentido = $state<{ k: number; forma: string; pt: string[]; guardada: boolean } | null>(null);
+  /** `pt` nulo: o dicionário ainda está abrindo; a palavra já aparece, para o toque responder na hora */
+  let sentido = $state<{ k: number; forma: string; pt: string[] | null; guardada: boolean } | null>(null);
   $effect(() => { void frases; untrack(() => (sentido = null)); });
   /** a palavra debaixo do dedo, pelo ponto do toque no texto da frase */
   function palavraNoPonto(e: MouseEvent): string | null {
@@ -98,8 +99,9 @@
     const w = palavraNoPonto(e);
     void uma(k);
     if (!w) { sentido = null; return; }
+    sentido = { k, forma: w, pt: null, guardada: false };
     const pt = glosas(await verbete(w).catch(() => null), 3, 2);
-    sentido = { k, forma: w, pt, guardada: false };
+    if (sentido?.k === k && sentido.forma === w) sentido = { ...sentido, pt };
   }
   async function guardarPalavra() {
     const s = sentido;
@@ -133,7 +135,7 @@
       {#each paragrafos as par, n (n)}
         <p>{#each par as { f, k }, n (k)}{#if n && FALA.test(f.t)}<br />{/if}<button class="frase" class:agora={atual === k} onclick={(e) => tocarFrase(e, k)}>{f.t}</button>{" "}{/each}</p>
         {#if sentido && par.some((x) => x.k === sentido!.k)}
-          <div class="sentido" role="status"><span><b lang="en">{sentido.forma}</b>{sentido.pt.length ? `: ${sentido.pt.join(", ")}` : ": não está no dicionário do app"}</span>
+          <div class="sentido" role="status"><span><b lang="en">{sentido.forma}</b>{sentido.pt === null ? "" : sentido.pt.length ? `: ${sentido.pt.join(", ")}` : ": não está no dicionário do app"}</span>
             <button class="v-elo" disabled={sentido.guardada} onclick={guardarPalavra}>{sentido.guardada ? "Guardada" : "Guardar"}</button></div>
         {/if}
       {/each}
