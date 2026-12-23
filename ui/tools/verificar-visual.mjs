@@ -122,7 +122,7 @@ const TELAS = [
   ["treinar verbos", async (p) => { await p.click(".v-voltar"); await p.click(".v-voltar"); await p.click(".v-ex .volta"); await p.click(".v-linhas button:has-text('Treinar verbos')"); await p.fill(".producao form input", "go"); await p.click(".producao form button"); await p.waitForSelector(".producao .frases li"); }],
   ["treinar verbos, minha frase", async (p) => { await p.click(".producao .origem button >> nth=1"); await p.fill(".producao .v-campo input >> nth=0", "I have built two systems."); await p.locator(".producao .v-palavra").nth(1).click(); }],
   ["ordenar os novos", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Ordenar os cart')"); await p.waitForSelector(".ordenar .previa li"); }],
-  ["teste de vocabulário", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Teste de voc')"); await p.waitForSelector(".semente .v-fichas button"); await p.locator(".semente .v-fichas button").nth(2).click(); }],
+  ["teste de vocabulário", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('este de palavras')"); await p.waitForSelector(".semente .v-fichas button"); await p.locator(".semente .v-fichas button").nth(2).click(); }],
   ["teste de vocabulário, resultado", async (p) => { await p.click(".semente .v-grande"); }],
   ["praticar", async (p) => { await aba("Praticar")(p); await p.waitForSelector(".praticar .ex", { state: "attached" }); }],
   ["trilha", async (p) => { await aba("Trilha")(p); await p.waitForSelector(".trilha .caps"); }],

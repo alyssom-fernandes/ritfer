@@ -6,7 +6,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 import { join } from "node:path";
-import { motor } from "./motor.mjs";
+import { motor, MOTOR } from "./motor.mjs";
 
 const FOTOS = process.env.RITFER_FOTOS;
 const SO = (process.env.RITFER_SO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -29,6 +29,18 @@ const SVG_IMG = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="800"
 const b = await motor.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
 let falhas = 0, feitos = 0;
 const nomesCriados = [];
+// O WebKit do Playwright não toca MP3 nem tem microfone de mentira: nele estes casos não medem o app.
+// No iPhone, eles estão no roteiro de prova do aparelho.
+const SEM_NO_WEBKIT = [
+  ["sem internet, o nivelamento", "não toca MP3"], ["sem internet, a história", "não toca MP3"],
+  ["microfone solto ao sair", "sem microfone"], ["gravação que não coube", "sem microfone"],
+];
+/** O WebKit do Playwright também não traz a fala do sistema, que o Safari tem: entra uma, sem vozes. */
+const falaDoSistema = () => {
+  if ("speechSynthesis" in window) return;
+  Object.defineProperty(window, "speechSynthesis", { configurable: true, value: Object.assign(new EventTarget(), { getVoices: () => [], speak() {}, cancel() {}, pause() {}, resume() {}, speaking: false, pending: false, paused: false }) });
+  window.SpeechSynthesisUtterance ??= class extends EventTarget { constructor(t) { super(); this.text = t; } };
+};
 const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
 for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   const cel = w < 720;
@@ -41,6 +53,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     p = await c.newPage();
     p.setDefaultTimeout(8000);
     p.on("pageerror", (e) => erros.push(e.message));
+    await p.addInitScript(falaDoSistema);
     if (antes) await p.addInitScript(antes);
     await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
     await p.waitForSelector(".comecar, .em-dia", { timeout: 40000 });
@@ -48,6 +61,8 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   const espera = (ms) => p.waitForTimeout(ms);
   const item = async (nome, fn) => {
     if (SO.length && !SO.some((s) => nome.includes(s))) return;
+    const sem = MOTOR === "webkit" && SEM_NO_WEBKIT.find(([n]) => nome.includes(n));
+    if (sem) { console.log(`pulado ${w} ${nome} (WebKit do Playwright: ${sem[1]})`); return; }
     feitos++;
     try {
       const antes = erros.length;

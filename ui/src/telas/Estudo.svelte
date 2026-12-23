@@ -544,7 +544,7 @@
   /** Bandeira do Anki (Ctrl+1 a Ctrl+7); a mesma de novo tira (o app só sabe a que pôs nesta sessão). */
   const bandeiras = new Map<number, number>();
   /** as cores das bandeiras do Anki; o número dentro é o da tecla, para quem não distingue a cor */
-  const TINTAS = ["#ff7b7b", "#f5aa41", "#86ce5d", "#6f9dff", "#f097e4", "#5ccfca", "#9f63d3"];
+  const TINTAS = ["#ff7b7b", "#f5aa41", "#86ce5d", "#6f9dff", "#f097e4", "#5ccfca", "#ab72dd"];
   const CORES = ["", "vermelha", "laranja", "verde", "azul", "rosa", "turquesa", "roxa"];
   async function porBandeira(n: number) {
     if (!cartao || ocupado) return;

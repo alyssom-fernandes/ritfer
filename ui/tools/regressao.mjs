@@ -572,7 +572,9 @@ async function testeD7() {
     });
   } catch (e) { registrar("D7 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await t.fechar(); }
 }
-const abrirAjuste = async (pg, ...nomes) => { await pg.click("[data-tela=dados]:visible", { timeout: 30000 }); for (const n of nomes) await pg.locator(`.ajustes button:has-text("${n}"):visible`).first().click({ timeout: 10000 }); };
+// 400 ms entre um toque e outro: dois toques no mesmo ponto em menos de 350 ms são toque duplo, e o app
+// ignora o segundo (lib/toqueDuplo.ts); numa máquina rápida, "Áudio sem internet" nem abria
+const abrirAjuste = async (pg, ...nomes) => { await pg.click("[data-tela=dados]:visible", { timeout: 30000 }); for (const n of nomes) { await espera(400); await pg.locator(`.ajustes button:has-text("${n}"):visible`).first().click({ timeout: 10000 }); } };
 
 async function testeEstudar3() {
   const t = await abrirPwa("e3");

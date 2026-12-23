@@ -19,10 +19,10 @@
 </span>
 
 <style>
-  .formato { flex: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 4px; margin: -10px 0 -6px; }
+  .formato { flex: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 2px; margin: -10px 0 -6px; }
   /* com os botões da lacuna são duas linhas no celular: o texto não encosta neles */
   .formato:has(.borda) { margin-bottom: 6px; }
-  .formato button { min-width: 40px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 640; cursor: pointer; }
+  .formato button { min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 640; cursor: pointer; }
   .formato b { font-weight: 820; }
   .formato i { font-family: Georgia, serif; font-size: 17px; }
   .formato .borda { padding: 0 11px; margin-left: 4px; border: 1.5px solid color-mix(in srgb, currentColor 50%, transparent); font-size: 14px; font-weight: 700; }

@@ -64,6 +64,9 @@ function ligar() {
   // a página recarregou com camadas abertas: o app volta ao começo, e o histórico também
   if (n === null) history.replaceState({ ritfer: 0 }, "");
   else real = n;
+  // quem devolve a página à altura certa são as telas: no Safari, o navegador restaurava depois delas a
+  // altura da entrada do histórico, e voltar de um exercício ou de um texto caía no topo
+  history.scrollRestoration = "manual";
   addEventListener("popstate", aoVoltar);
   if (real) marcar();
 }
