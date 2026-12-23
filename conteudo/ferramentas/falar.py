@@ -6,7 +6,9 @@
 #   LISTA: uma fala por linha: {"k": chave, "voz": "ef_dora", "t": "texto", "v": 1.0, "kbps": 32, "le": "leitura"}
 #          (v, kbps e le são opcionais; "le" é o texto que a voz lê quando ele difere do que se mostra)
 #   SAIDA/<k>.mp3 e SAIDA/relatorio-<parte>.jsonl (o que o reconhecedor ouviu e a taxa de erro)
-# Vozes: Kokoro-82M (Apache-2.0) pelo nome; "piper:<modelo>" usa um modelo do Piper na pasta de modelos.
+# Vozes: Kokoro-82M (Apache-2.0) pelo nome; "ef_dora+if_sara" mistura os dois timbres em partes iguais e
+#        "ef_dora*0+if_sara" usa só o segundo, com a pronúncia da língua do primeiro ("*n" é o peso);
+#        "piper:<modelo>" usa um modelo do Piper na pasta de modelos ("#n" escolhe o falante).
 # Variáveis: RITFER_MODELOS (pasta com kokoro-v1.0.onnx, voices-v1.0.bin e os modelos do Piper),
 #            RITFER_OUVIR=0 desliga a conferência, RITFER_WHISPER (padrão "small").
 # Roda no GitHub (.github/workflows/audio.yml) e no PC. Pula o que já existe em SAIDA.
@@ -49,6 +51,18 @@ def fonemas_ja(texto):
     return f[0] if isinstance(f, tuple) else f
 
 
+def estilo(voz):
+    """O nome de uma voz do Kokoro, ou a média pesada dos timbres de uma mistura."""
+    if "+" not in voz:
+        return voz
+    soma, total = 0, 0.0
+    for parte in voz.split("+"):
+        nome, _, peso = parte.partition("*")
+        p = float(peso) if peso else 1.0
+        soma, total = soma + p * kokoro().get_voice_style(nome), total + p
+    return (soma / total).astype(np.float32)
+
+
 def sintetizar(voz, texto, velocidade):
     if voz.startswith("piper:"):
         from piper import PiperVoice, SynthesisConfig
@@ -60,8 +74,8 @@ def sintetizar(voz, texto, velocidade):
         partes = [c.audio_float_array for c in _piper[nome].synthesize(texto, syn_config=cfg)]
         return np.concatenate(partes), _piper[nome].config.sample_rate
     if voz.startswith("j"):
-        return kokoro().create(fonemas_ja(texto), voice=voz, speed=velocidade, is_phonemes=True)
-    return kokoro().create(texto, voice=voz, speed=velocidade, lang=KOKORO_LINGUA[voz[0]])
+        return kokoro().create(fonemas_ja(texto), voice=estilo(voz), speed=velocidade, is_phonemes=True)
+    return kokoro().create(texto, voice=estilo(voz), speed=velocidade, lang=KOKORO_LINGUA[voz[0]])
 
 
 def aparar(a, taxa, folga=0.12):
