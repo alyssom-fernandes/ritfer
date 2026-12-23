@@ -1278,7 +1278,7 @@
   .achados { flex: 1; padding: 6px 22px 32px; }
   .contagem { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; min-height: 44px; margin: 0 0 2px; font-size: 0.9375rem; color: var(--grafite); }
   .elos { display: flex; gap: 18px; }
-  .ordem { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 0.9375rem; color: var(--grafite); }
+  .ordem { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 0 0 6px; font-size: 0.9375rem; color: var(--grafite); }
   .ordem select { min-width: 0; min-height: 44px; padding: 0 8px; border: 1.5px solid var(--campo); border-radius: 11px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 620; }
   .lista { list-style: none; margin: 0 0 12px; padding: 0; }
   .lista li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--linha); }
