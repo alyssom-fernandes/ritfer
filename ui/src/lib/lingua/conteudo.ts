@@ -17,7 +17,7 @@ export interface Texto {
   id: string; nivel: Nivel; tema: string; capacidade: string; genero: string; titulo: string; titulo_pt: string;
   paragrafos: { q?: string; f: FraseTexto[] }[]; palavras: { t: string; pt: string }[]; perguntas: PerguntaLida[]; /** quantas palavras (no japonês, letras) */ n: number;
 }
-export interface ItemEscolha { id?: string; nivel?: Nivel; f?: string; palavra?: string; pergunta?: string; o: string[]; c: number; pt: string; e: string; par?: { f?: string; o?: string; pt?: string; a?: string }; a?: string }
+export interface ItemEscolha { id?: string; nivel?: Nivel; f?: string; palavra?: string; pergunta?: string; o: string[]; c: number; pt: string; e: string; par?: { t?: string; pt?: string; f?: string; a?: string }; a?: string }
 export interface Contraste { id: string; nivel: Nivel; titulo: string; regra: string; contraste: [string, string]; itens: ItemEscolha[] }
 export interface Dialogo { id: string; nivel: Nivel; capacidade: string; titulo: string; nomes: Record<string, string>; eu: string; falas: { q: string; t: string; pt: string; a?: string }[]; perguntas: PerguntaLida[] }
 export interface NoSituacao { t: string; pt: string; a?: string; opcoes?: { t: string; pt?: string; vai: string; quase?: string; motivo?: string; a?: string }[]; livre?: { pede: string; aceita: string[]; recusa?: string[]; modelo: string; vai: string; a?: string }; fim?: boolean }
@@ -29,14 +29,18 @@ export interface Pergunta { id: string; nivel: Nivel; capacidade: string; t: str
 export interface FraseDitado { id: string; nivel: Nivel; t: string; pt: string; fonte: string; ids?: number[]; autores?: string[]; a?: string }
 export type Passo = { tipo: "dialogo" | "contraste" | "situacao" | "fala" | "texto"; id: string } | { tipo: "proprio"; ex: string; tags?: string[] };
 export interface Capacidade { id: string; nivel: Nivel; titulo: string; consigo: string; passos: Passo[] }
-export interface Proprio { ex: string; titulo: string; motor: "escolha" | "duplo" | "pares" | "tocar" | "montar" | "escrita"; frente: "entender" | "produzir" | "estudar" | "fluencia"; como: string; vozes?: string[]; itens: Record<string, unknown>[] }
+export interface Proprio { ex: string; titulo: string; motor: "escolha" | "duplo" | "pares" | "tocar" | "montar" | "escrita"; frente: "entender" | "produzir" | "estudar" | "fluencia"; como: string; /** uma instrução por motor, quando o exercício mistura dois */ comoPor?: Record<string, string>; /** a tradução aparece antes da resposta */ verPt?: boolean; vozes?: string[]; itens: Record<string, unknown>[] }
 export interface Pratica { contrastes: Contraste[]; dialogos: Dialogo[]; situacoes: Situacao[]; sistema: { transformar: Transformar[]; corrigir: Corrigir[]; natural: Natural[] }; perguntas: Pergunta[]; ditado: FraseDitado[]; capacidades: Capacidade[]; proprios: Proprio[] }
 export interface Sentido { classe: string; genero?: string; pt: string[]; via?: string; defs?: string[]; certo?: 1 }
 export interface Verbete { t?: string; leitura?: string; ipa: string | null; sentidos: Sentido[] }
 
-/** a lacuna de uma frase com a opção no lugar; "—" quer dizer que não entra nada */
 export const NADA = "—";
-export const completar = (f: string, o: string) => (o === NADA ? f.replace(/\s?___/, "") : f.replace("___", o));
+/** A frase com a opção no lugar da lacuna ("—" quer dizer que não entra nada), igual à do montador
+ *  (conteudo/ferramentas/conferir.mjs): é por ela que se acham o corte e a leitura do japonês. */
+export function completar(f: string, o: string): string {
+  const s = f.replace("___", o === NADA ? "" : o).replace(/ +/g, " ").replace(/ ([.,。、？！…])/g, "$1").trim();
+  return s.replace(/^([¿¡«„"]?\s*)(\p{Ll})/u, (_m, a: string, b: string) => a + b.toUpperCase());
+}
 
 export const textos = (l: IdLingua) => abrir<Texto[]>(l, "textos");
 export const pratica = (l: IdLingua) => abrir<Pratica>(l, "pratica");

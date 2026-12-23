@@ -1,4 +1,4 @@
-// Ritfer: o armazém da prática, neste aparelho (IndexedDB "ritfer-pratica").
+// Ritfer: o armazém da prática, neste aparelho (IndexedDB, um banco por língua).
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
@@ -8,11 +8,18 @@
 // pessoa escolhe. Fica no aparelho (não sincroniza pelo AnkiWeb); vai junto nos backups do app
 // (nucleo.ts, `backupCriar`).
 //
+// Cada língua tem o seu banco, todos iguais: o "ritfer-pratica" de sempre é o inglês, e as outras são
+// "ritfer-pratica-es", "-fr"… Assim nenhum registro ganhou campo, o histórico do inglês fica onde
+// está e uma versão antiga do app continua abrindo o dela. As funções valem para a língua que está na
+// tela (lib/lingua/atual.svelte.ts) quando são chamadas; o último parâmetro escolhe outra.
+//
 // Gravado é só o que passou do `oncomplete` da transação: um pedido que deu certo ainda pode ser
 // desfeito no fim, por falta de espaço (onda 2, D5). O que não entrou fica numa fila na memória, as
 // leituras já contam com ele, a faixa "não está salvando" aparece (a mesma da coleção, em
 // wasm.ts) e o app tenta de novo: na próxima gravação, ao voltar ao app e a cada 15 s.
 
+import { lingua } from "../lingua/atual.svelte";
+import { LINGUAS, type IdLingua } from "../lingua/linguas";
 import { avisarFalhaDaPratica, ligarPratica } from "../wasm";
 
 export type TipoPratica =
@@ -62,6 +69,7 @@ export interface Gravacao {
 }
 
 const NOME = "ritfer-pratica";
+const nomeDoBanco = (l: IdLingua) => (l === "en" ? NOME : `${NOME}-${l}`);
 /** Não subir: uma versão antiga do app ainda pode abrir estes dados, e recusaria um banco mais novo. */
 const VERSAO = 1;
 type Loja = "eventos" | "candidatos" | "erros" | "gravacoes" | "kv";
@@ -77,17 +85,34 @@ export class ErroPratica extends Error {
   }
 }
 
-let banco: Promise<IDBDatabase> | null = null;
-/** depois de um banco que não respondeu, um respiro: cada tela não espera o prazo de novo */
-let respiroAte = 0;
+/** O depósito de uma língua: o banco dela e o que ainda não entrou nele. */
+interface Deposito {
+  l: IdLingua;
+  banco: Promise<IDBDatabase> | null;
+  /** depois de um banco que não respondeu, um respiro: cada tela não espera o prazo de novo */
+  respiroAte: number;
+  fila: Mudanca[];
+  descarregando: Promise<boolean> | null;
+  relogio?: ReturnType<typeof setTimeout>;
+  falha: ErroPratica | null;
+  /** chaves lidas quando o banco não abria: quem as leu recebeu o padrão, não o que está guardado */
+  lidasAsCegas: Set<string>;
+}
+const depositos = new Map<IdLingua, Deposito>();
+function deposito(l: IdLingua): Deposito {
+  let d = depositos.get(l);
+  if (!d) depositos.set(l, (d = { l, banco: null, respiroAte: 0, fila: [], descarregando: null, falha: null, lidasAsCegas: new Set() }));
+  return d;
+}
+
 /** Abre o banco. Se não abrir, rejeita e a próxima chamada tenta de novo. */
-function abrir(): Promise<IDBDatabase> {
-  if (banco) return banco;
-  if (Date.now() < respiroAte) return Promise.reject(new Error("o banco da prática não respondeu"));
+function abrir(d: Deposito): Promise<IDBDatabase> {
+  if (d.banco) return d.banco;
+  if (Date.now() < d.respiroAte) return Promise.reject(new Error("o banco da prática não respondeu"));
   const este = new Promise<IDBDatabase>((ok, erro) => {
-    const r = indexedDB.open(NOME, VERSAO);
+    const r = indexedDB.open(nomeDoBanco(d.l), VERSAO);
     // o Safari às vezes nunca responde: não prende a prática para sempre
-    const prazo = setTimeout(() => { respiroAte = Date.now() + 10_000; erro(new Error("o banco da prática não respondeu")); }, 8000);
+    const prazo = setTimeout(() => { d.respiroAte = Date.now() + 10_000; erro(new Error("o banco da prática não respondeu")); }, 8000);
     r.onupgradeneeded = () => {
       const db = r.result;
       const ev = db.createObjectStore("eventos", { keyPath: "id", autoIncrement: true });
@@ -102,16 +127,16 @@ function abrir(): Promise<IDBDatabase> {
     r.onsuccess = () => {
       clearTimeout(prazo);
       const db = r.result;
-      if (banco !== este) { db.close(); return; } // passou do prazo: outra abertura já valeu
+      if (d.banco !== este) { db.close(); return; } // passou do prazo: outra abertura já valeu
       // conexão derrubada (o Safari faz isso ao voltar do segundo plano): a próxima abre outra
-      db.onclose = () => { if (banco === este) banco = null; };
-      db.onversionchange = () => { db.close(); if (banco === este) banco = null; };
+      db.onclose = () => { if (d.banco === este) d.banco = null; };
+      db.onversionchange = () => { db.close(); if (d.banco === este) d.banco = null; };
       ok(db);
     };
     r.onerror = () => { clearTimeout(prazo); erro(r.error ?? new Error("o banco da prática não abriu")); };
   });
-  banco = este;
-  este.catch(() => { if (banco === este) banco = null; });
+  d.banco = este;
+  este.catch(() => { if (d.banco === este) d.banco = null; });
   return este;
 }
 
@@ -119,13 +144,13 @@ function pedido<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((ok, falha) => { r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error); });
 }
 /** Uma loja para ler, ou nulo se o banco não abre agora. Uma conexão morta é trocada por outra. */
-async function loja(nome: Loja): Promise<IDBObjectStore | null> {
+async function loja(d: Deposito, nome: Loja): Promise<IDBObjectStore | null> {
   for (let vez = 0; ; vez++) {
-    const este = banco;
+    const este = d.banco;
     try {
-      return (await abrir()).transaction(nome).objectStore(nome);
+      return (await abrir(d)).transaction(nome).objectStore(nome);
     } catch {
-      if (banco === este) banco = null;
+      if (d.banco === este) d.banco = null;
       if (vez) return null;
     }
   }
@@ -133,11 +158,11 @@ async function loja(nome: Loja): Promise<IDBObjectStore | null> {
 
 /** A mesma loja, com a certeza de que nenhuma gravação da fila está no meio: senão, o que ela leva
  *  contaria duas vezes (no banco e na fila). Quem recebe a loja lê a fila logo em seguida. */
-async function lojaQuieta(nome: Loja): Promise<IDBObjectStore | null> {
+async function lojaQuieta(d: Deposito, nome: Loja): Promise<IDBObjectStore | null> {
   for (let vez = 0; ; vez++) {
-    if (descarregando) await descarregando;
-    const l = await loja(nome);
-    if (!descarregando || vez > 20) return l;
+    if (d.descarregando) await d.descarregando;
+    const l = await loja(d, nome);
+    if (!d.descarregando || vez > 20) return l;
   }
 }
 /** O valor como está agora (quem chamou pode mudar o objeto depois). Lança se não der para guardar. */
@@ -147,10 +172,9 @@ const copia = <T>(v: T): T => structuredClone(v);
  *  `chave`, é um registro a mais numa loja de número automático. Como parte do valor de agora, a
  *  leitura e a gravação ficam na mesma transação, e tentar de novo mais tarde não perde nada. */
 interface Mudanca { loja: Loja; chave?: IDBValidKey; mudar: (antes: unknown) => unknown }
-let fila: Mudanca[] = [];
 
-async function gravar(ms: Mudanca[]): Promise<void> {
-  const db = await abrir();
+async function gravar(d: Deposito, ms: Mudanca[]): Promise<void> {
+  const db = await abrir(d);
   const t = db.transaction([...new Set(ms.map((m) => m.loja))], "readwrite");
   const fim = new Promise<void>((ok, erro) => {
     t.oncomplete = () => ok();
@@ -182,58 +206,73 @@ async function gravar(ms: Mudanca[]): Promise<void> {
   }
   await fim;
 }
-async function gravarComOutraVez(ms: Mudanca[]): Promise<void> {
-  const este = banco;
+async function gravarComOutraVez(d: Deposito, ms: Mudanca[]): Promise<void> {
+  const este = d.banco;
   try {
-    await gravar(ms);
+    await gravar(d, ms);
   } catch (e) {
     if (new ErroPratica(e).cota) throw e;
     // uma conexão morta não volta: fecha, esquece e tenta uma vez com outra
-    if (este && banco === este) { void este.then((db) => db.close()).catch(() => {}); banco = null; }
-    await gravar(ms);
+    if (este && d.banco === este) { void este.then((db) => db.close()).catch(() => {}); d.banco = null; }
+    await gravar(d, ms);
   }
 }
 
-let descarregando: Promise<boolean> | null = null;
-let relogio: ReturnType<typeof setTimeout> | undefined;
-/** Grava o que está na fila. Verdadeiro quando não sobrou nada na memória. */
-export function salvarPratica(): Promise<boolean> {
-  descarregando ??= (async () => {
+/** A faixa "não está salvando" fala por todas as línguas: só sai quando nenhuma tem falha. */
+function avisar() {
+  const e = [...depositos.values()].find((d) => d.falha)?.falha;
+  avisarFalhaDaPratica(e ? { cota: e.cota, detalhe: e.message } : null);
+}
+function descarregar(d: Deposito): Promise<boolean> {
+  d.descarregando ??= (async () => {
     await null; // sem isto, com a fila vazia o `finally` viria antes da atribuição
     try {
-      while (fila.length) {
-        const vao = fila.slice();
-        await gravarComOutraVez(vao);
-        fila = fila.slice(vao.length);
+      while (d.fila.length) {
+        const vao = d.fila.slice();
+        await gravarComOutraVez(d, vao);
+        d.fila = d.fila.slice(vao.length);
       }
-      avisarFalhaDaPratica(null);
+      d.falha = null;
+      avisar();
       return true;
     } catch (e) {
-      const erro = new ErroPratica(e);
-      console.warn("ritfer: a prática não foi gravada", erro);
-      avisarFalhaDaPratica({ cota: erro.cota, detalhe: erro.message });
-      clearTimeout(relogio);
-      relogio = setTimeout(() => void salvarPratica(), 15_000);
+      d.falha = new ErroPratica(e);
+      console.warn("ritfer: a prática não foi gravada", d.falha);
+      avisar();
+      clearTimeout(d.relogio);
+      d.relogio = setTimeout(() => void descarregar(d), 15_000);
       return false;
-    } finally { descarregando = null; }
+    } finally { d.descarregando = null; }
   })();
-  return descarregando;
+  return d.descarregando;
 }
-async function guardar(...ms: Mudanca[]): Promise<boolean> {
-  fila.push(...ms);
+/** Grava o que está na fila, em todas as línguas. Verdadeiro quando não sobrou nada na memória. */
+export async function salvarPratica(): Promise<boolean> {
+  return (await Promise.all([...depositos.values()].map(descarregar))).every(Boolean);
+}
+async function guardar(l: IdLingua, ...ms: Mudanca[]): Promise<boolean> {
+  const d = deposito(l);
+  d.fila.push(...ms);
   // uma gravação já em curso pode ter saído sem estas: depois dela, outra
-  if (descarregando) await descarregando;
-  return fila.length ? salvarPratica() : true;
+  if (d.descarregando) await d.descarregando;
+  return d.fila.length ? descarregar(d) : true;
 }
 ligarPratica(salvarPratica);
 if (typeof document !== "undefined") {
-  document.addEventListener("visibilitychange", () => { if (fila.length) void salvarPratica(); });
+  document.addEventListener("visibilitychange", () => { if ([...depositos.values()].some((d) => d.fila.length)) void salvarPratica(); });
+}
+
+/** As línguas com prática neste aparelho. O inglês entra sempre; das outras, só as que já têm banco,
+ *  para uma conta de todas não criar bancos vazios. */
+export async function linguasComPratica(): Promise<IdLingua[]> {
+  const nomes = await indexedDB.databases?.().then((v) => new Set(v.map((x) => x.name))).catch(() => null);
+  return (Object.keys(LINGUAS) as IdLingua[]).filter((l) => l === "en" || !nomes || nomes.has(nomeDoBanco(l)) || depositos.has(l));
 }
 
 /** Tudo de uma loja, já com o que ainda espera na fila. */
-async function tudo<T>(nome: Loja, ler: (l: IDBObjectStore) => IDBRequest<unknown[]> = (l) => l.getAll()): Promise<T[]> {
-  const l = await lojaQuieta(nome);
-  const espera = fila.filter((m) => m.loja === nome);
+async function tudo<T>(de: IdLingua, nome: Loja, ler: (l: IDBObjectStore) => IDBRequest<unknown[]> = (l) => l.getAll()): Promise<T[]> {
+  const d = deposito(de), l = await lojaQuieta(d, nome);
+  const espera = d.fila.filter((m) => m.loja === nome);
   const lista = l ? await pedido(ler(l)) as T[] : [];
   if (!espera.length) return lista;
   const novos = espera.filter((m) => m.chave === undefined).map((m) => m.mudar(undefined) as T);
@@ -250,27 +289,33 @@ async function tudo<T>(nome: Loja, ler: (l: IDBObjectStore) => IDBRequest<unknow
 // ---------------------------------------------------------------- eventos
 
 /** Verdadeiro: gravado no aparelho. Falso: está na memória, a faixa avisou e o app tenta de novo. */
-export async function registrar(ev: Omit<Evento, "em" | "id"> & { em?: number }): Promise<boolean> {
+export async function registrar(ev: Omit<Evento, "em" | "id"> & { em?: number }, l: IdLingua = lingua.id): Promise<boolean> {
   const e: Evento = copia({ ...ev, em: ev.em ?? Date.now() });
   // o dia com prática vai para a coleção (lib/dias.ts), para a semana e a sequência serem as
   // mesmas nos aparelhos; só o número do dia, uma vez por dia
   // (eventos antigos, de uma importação, entram de uma vez na próxima abertura do Hoje)
   if (Date.now() - e.em < 2 * 86_400_000) void import("../dias").then((m) => m.marcarPratica(e.em)).catch(() => {});
-  return guardar({ loja: "eventos", mudar: () => e });
+  return guardar(l, { loja: "eventos", mudar: () => e });
 }
 
-export async function eventos(filtro: { desde?: number; tipo?: TipoPratica } = {}): Promise<Evento[]> {
+export async function eventos(filtro: { desde?: number; tipo?: TipoPratica } = {}, de: IdLingua = lingua.id): Promise<Evento[]> {
   // com data, só o trecho do índice: os eventos crescem com os anos e o iPhone lê tudo a cada aba
   const { tipo, desde } = filtro;
-  const lista = await tudo<Evento>("eventos", (l) =>
+  const lista = await tudo<Evento>(de, "eventos", (l) =>
     tipo ? l.index("tipo").getAll(tipo) : desde !== undefined ? l.index("em").getAll(IDBKeyRange.lowerBound(desde)) : l.getAll());
   return lista.filter((e) => (filtro.desde === undefined || e.em >= filtro.desde) && (!filtro.tipo || e.tipo === filtro.tipo));
 }
 
+/** Os eventos de todas as línguas, na ordem do tempo (os dias de estudo e a semana contam todas). */
+export async function eventosDeTodas(filtro: { desde?: number; tipo?: TipoPratica } = {}): Promise<(Evento & { lingua: IdLingua })[]> {
+  const listas = await Promise.all((await linguasComPratica()).map(async (l) => (await eventos(filtro, l)).map((e) => ({ ...e, lingua: l }))));
+  return listas.flat().sort((a, b) => a.em - b.em);
+}
+
 /** Acertos por tipo de prática, em duas janelas: as últimas duas semanas e as duas anteriores. */
-export async function resumoPorTipo(): Promise<Map<TipoPratica, { recente: [number, number]; antes: [number, number]; novoRecente: [number, number] }>> {
+export async function resumoPorTipo(l: IdLingua = lingua.id): Promise<Map<TipoPratica, { recente: [number, number]; antes: [number, number]; novoRecente: [number, number] }>> {
   const agora = Date.now(), quinzena = 14 * 86400000;
-  const lista = await eventos({ desde: agora - 2 * quinzena });
+  const lista = await eventos({ desde: agora - 2 * quinzena }, l);
   const m = new Map<TipoPratica, { recente: [number, number]; antes: [number, number]; novoRecente: [number, number] }>();
   for (const e of lista) {
     const r = m.get(e.tipo) ?? { recente: [0, 0], antes: [0, 0], novoRecente: [0, 0] };
@@ -288,8 +333,8 @@ export async function resumoPorTipo(): Promise<Map<TipoPratica, { recente: [numb
 /** A caixa de candidatos guarda no máximo este tanto de itens ativos; o mais antigo vai para o arquivo. */
 export const LIMITE_CANDIDATOS = 200;
 
-export async function guardarCandidato(c: Omit<Candidato, "em"> & { em?: number }): Promise<boolean> {
-  const ativos = (await candidatos()).filter((x) => x.lema !== c.lema).sort((a, b) => a.em - b.em);
+export async function guardarCandidato(c: Omit<Candidato, "em"> & { em?: number }, l: IdLingua = lingua.id): Promise<boolean> {
+  const ativos = (await candidatos(false, l)).filter((x) => x.lema !== c.lema).sort((a, b) => a.em - b.em);
   const em = c.em ?? Date.now();
   const novo = copia(c);
   const mudancas: Mudanca[] = [{
@@ -297,25 +342,25 @@ export async function guardarCandidato(c: Omit<Candidato, "em"> & { em?: number 
     mudar: (antes) => ({ ...novo, em, arquivado: false, vezes: ((antes as Candidato | undefined)?.vezes ?? 0) + 1 }),
   }];
   for (const v of ativos.slice(0, Math.max(0, ativos.length + 1 - LIMITE_CANDIDATOS))) mudancas.push(arquivar(v.lema, true));
-  return guardar(...mudancas);
+  return guardar(l, ...mudancas);
 }
 
-export async function candidatos(comArquivados = false): Promise<Candidato[]> {
-  return (await tudo<Candidato>("candidatos")).filter((c) => comArquivados || !c.arquivado).sort((a, b) => b.em - a.em);
+export async function candidatos(comArquivados = false, l: IdLingua = lingua.id): Promise<Candidato[]> {
+  return (await tudo<Candidato>(l, "candidatos")).filter((c) => comArquivados || !c.arquivado).sort((a, b) => b.em - a.em);
 }
 
 const arquivar = (lema: string, sim: boolean): Mudanca =>
   ({ loja: "candidatos", chave: lema, mudar: (antes) => antes && { ...(antes as Candidato), arquivado: sim } });
-export const arquivarCandidato = (lema: string, sim = true): Promise<boolean> => guardar(arquivar(lema, sim));
+export const arquivarCandidato = (lema: string, sim = true, l: IdLingua = lingua.id): Promise<boolean> => guardar(l, arquivar(lema, sim));
 
-export const removerCandidatos = (lemas: string[]): Promise<boolean> =>
-  guardar(...lemas.map((lema): Mudanca => ({ loja: "candidatos", chave: lema, mudar: () => undefined })));
+export const removerCandidatos = (lemas: string[], l: IdLingua = lingua.id): Promise<boolean> =>
+  guardar(l, ...lemas.map((lema): Mudanca => ({ loja: "candidatos", chave: lema, mudar: () => undefined })));
 
 // ---------------------------------------------------------------- banco de erros
 
-export async function registrarErro(padrao: string, rotulo: string, exemplo?: { errado: string; certo: string }): Promise<boolean> {
+export async function registrarErro(padrao: string, rotulo: string, exemplo?: { errado: string; certo: string }, l: IdLingua = lingua.id): Promise<boolean> {
   const agora = Date.now();
-  return guardar({
+  return guardar(l, {
     loja: "erros", chave: padrao,
     mudar: (antes) => {
       const a = (antes as ErroPadrao | undefined) ?? { padrao, rotulo, vezes: 0, ultimo: 0, acertosDepois: 0, exemplos: [] };
@@ -326,16 +371,16 @@ export async function registrarErro(padrao: string, rotulo: string, exemplo?: { 
 }
 
 /** Um acerto no padrão: três seguidos tiram o padrão da fila de reparo. */
-export const acertoNoPadrao = (padrao: string): Promise<boolean> =>
-  guardar({ loja: "erros", chave: padrao, mudar: (antes) => antes && { ...(antes as ErroPadrao), acertosDepois: (antes as ErroPadrao).acertosDepois + 1 } });
+export const acertoNoPadrao = (padrao: string, l: IdLingua = lingua.id): Promise<boolean> =>
+  guardar(l, { loja: "erros", chave: padrao, mudar: (antes) => antes && { ...(antes as ErroPadrao), acertosDepois: (antes as ErroPadrao).acertosDepois + 1 } });
 
-export async function erros(): Promise<ErroPadrao[]> {
-  return (await tudo<ErroPadrao>("erros")).sort((a, b) => (b.acertosDepois < 3 ? 1 : 0) - (a.acertosDepois < 3 ? 1 : 0) || b.ultimo - a.ultimo);
+export async function erros(l: IdLingua = lingua.id): Promise<ErroPadrao[]> {
+  return (await tudo<ErroPadrao>(l, "erros")).sort((a, b) => (b.acertosDepois < 3 ? 1 : 0) - (a.acertosDepois < 3 ? 1 : 0) || b.ultimo - a.ultimo);
 }
 
 /** Os padrões que ainda pedem reparo (menos de 3 acertos seguidos depois do último erro). */
-export async function errosPendentes(): Promise<ErroPadrao[]> {
-  return (await erros()).filter((e) => e.acertosDepois < 3);
+export async function errosPendentes(l: IdLingua = lingua.id): Promise<ErroPadrao[]> {
+  return (await erros(l)).filter((e) => e.acertosDepois < 3);
 }
 
 // ---------------------------------------------------------------- gravações
@@ -345,13 +390,13 @@ const POR_ITEM = 3;
 
 /** Guarda a voz da pessoa. Rejeita com `ErroPratica` (`cota`: sem espaço) quando não deu: o áudio
  *  é grande demais para esperar na memória, e quem gravou precisa saber na hora. */
-export async function guardarGravacao(g: Omit<Gravacao, "id" | "em">): Promise<void> {
+export async function guardarGravacao(g: Omit<Gravacao, "id" | "em">, l: IdLingua = lingua.id): Promise<void> {
   const nova: Gravacao = { ...g, em: Date.now() };
   // fica a primeira (para comparar a evolução) e as mais recentes
-  const ja = await gravacoes(g.chave);
+  const ja = await gravacoes(g.chave, l);
   const saem = ja.length + 1 > POR_ITEM ? ja.slice(1, ja.length + 1 - POR_ITEM + 1) : [];
   try {
-    await gravarComOutraVez([
+    await gravarComOutraVez(deposito(l), [
       { loja: "gravacoes", mudar: () => nova },
       ...saem.map((x): Mudanca => ({ loja: "gravacoes", chave: x.id!, mudar: () => undefined })),
     ]);
@@ -360,22 +405,19 @@ export async function guardarGravacao(g: Omit<Gravacao, "id" | "em">): Promise<v
   }
 }
 
-export async function gravacoes(chave?: string): Promise<Gravacao[]> {
-  const lista = await tudo<Gravacao>("gravacoes", (l) => (chave ? l.index("chave").getAll(chave) : l.getAll()));
+export async function gravacoes(chave?: string, de: IdLingua = lingua.id): Promise<Gravacao[]> {
+  const lista = await tudo<Gravacao>(de, "gravacoes", (l) => (chave ? l.index("chave").getAll(chave) : l.getAll()));
   return lista.filter((g) => !chave || g.chave === chave).sort((a, b) => a.em - b.em);
 }
 
-export const apagarGravacao = (id: number): Promise<boolean> => guardar({ loja: "gravacoes", chave: id, mudar: () => undefined });
+export const apagarGravacao = (id: number, l: IdLingua = lingua.id): Promise<boolean> => guardar(l, { loja: "gravacoes", chave: id, mudar: () => undefined });
 
 // ---------------------------------------------------------------- chave e valor (tempo, preferências)
 
-/** Chaves lidas quando o banco não abria: quem as leu recebeu o padrão, não o que está guardado. */
-const lidasAsCegas = new Set<string>();
-
 /** Todos os valores avulsos, já com o que ainda espera na fila; nulo no lugar do banco que não abre. */
-async function lerValores(): Promise<{ mapa: Map<string, unknown>; cego: boolean }> {
-  const l = await lojaQuieta("kv");
-  const espera = fila.filter((m) => m.loja === "kv");
+async function lerValores(de: IdLingua): Promise<{ mapa: Map<string, unknown>; cego: boolean }> {
+  const d = deposito(de), l = await lojaQuieta(d, "kv");
+  const espera = d.fila.filter((m) => m.loja === "kv");
   const mapa = new Map<string, unknown>();
   if (l) {
     const [chaves, valores] = await Promise.all([pedido(l.getAllKeys()), pedido(l.getAll())]);
@@ -388,23 +430,23 @@ async function lerValores(): Promise<{ mapa: Map<string, unknown>; cego: boolean
   return { mapa, cego: !l };
 }
 
-export async function lerKv<T>(chave: string, padrao: T): Promise<T> {
-  const l = await lojaQuieta("kv");
-  const espera = fila.filter((m) => m.loja === "kv" && m.chave === chave);
-  if (!l) lidasAsCegas.add(chave); else lidasAsCegas.delete(chave);
+export async function lerKv<T>(chave: string, padrao: T, de: IdLingua = lingua.id): Promise<T> {
+  const d = deposito(de), l = await lojaQuieta(d, "kv");
+  const espera = d.fila.filter((m) => m.loja === "kv" && m.chave === chave);
+  if (!l) d.lidasAsCegas.add(chave); else d.lidasAsCegas.delete(chave);
   const v = espera.reduce<unknown>((antes, m) => m.mudar(antes), l ? await pedido(l.get(chave)) : undefined);
   return (v as T) ?? padrao;
 }
 
 /** Muda um valor a partir do que está guardado, numa transação só. */
-export const mudarKv = <T>(chave: string, mudar: (antes: T | undefined) => T | undefined): Promise<boolean> =>
-  guardar({ loja: "kv", chave, mudar: mudar as (antes: unknown) => unknown });
+export const mudarKv = <T>(chave: string, mudar: (antes: T | undefined) => T | undefined, l: IdLingua = lingua.id): Promise<boolean> =>
+  guardar(l, { loja: "kv", chave, mudar: mudar as (antes: unknown) => unknown });
 
-export async function gravarKv(chave: string, valor: unknown): Promise<boolean> {
+export async function gravarKv(chave: string, valor: unknown, l: IdLingua = lingua.id): Promise<boolean> {
   // quem leu às cegas partiu de uma lista vazia: gravar por cima apagaria a lista de verdade
-  const cega = lidasAsCegas.has(chave);
+  const cega = deposito(l).lidasAsCegas.has(chave);
   const fixo = copia(valor);
-  return guardar({ loja: "kv", chave, mudar: (antes) => (cega ? juntarValores(antes, fixo) : fixo) });
+  return guardar(l, { loja: "kv", chave, mudar: (antes) => (cega ? juntarValores(antes, fixo) : fixo) });
 }
 function juntarValores(antes: unknown, novo: unknown): unknown {
   if (Array.isArray(antes) && Array.isArray(novo)) {
@@ -421,7 +463,7 @@ export const dia = (ms = Date.now()) => new Date(ms).toLocaleDateString("sv");
 export type TipoTempo = "leitura" | "escuta" | "video" | "fala";
 
 /** Soma tempo de contato com o idioma (leitura, escuta, vídeo, fala) no dia de hoje. */
-export async function somarTempo(tipo: TipoTempo, ms: number): Promise<void> {
+export async function somarTempo(tipo: TipoTempo, ms: number, l: IdLingua = lingua.id): Promise<void> {
   if (ms < 1000) return;
   // uma sessão esquecida aberta não conta mais que 30 minutos de uma vez
   const soma = Math.min(ms, 30 * 60000);
@@ -429,32 +471,39 @@ export async function somarTempo(tipo: TipoTempo, ms: number): Promise<void> {
     const v = { leitura: 0, escuta: 0, video: 0, fala: 0, ...antes };
     v[tipo] = (v[tipo] ?? 0) + soma;
     return v;
-  });
+  }, l);
 }
 
 /** O tempo dos últimos `n` dias, contando hoje (n chaves de dia). */
-export const tempoDosUltimosDias = (n: number) => tempoTotal(Date.now() - (n - 1) * 86400000);
+export const tempoDosUltimosDias = (n: number, l: IdLingua = lingua.id) => tempoTotal(Date.now() - (n - 1) * 86400000, l);
 
 /** O tempo de contato somado por tipo, desde uma data (ou desde sempre). */
-export async function tempoTotal(desdeMs = 0): Promise<Record<TipoTempo, number>> {
+export async function tempoTotal(desdeMs = 0, l: IdLingua = lingua.id): Promise<Record<TipoTempo, number>> {
   const total: Record<TipoTempo, number> = { leitura: 0, escuta: 0, video: 0, fala: 0 };
   const desde = dia(desdeMs || 0);
-  for (const [chave, v] of (await lerValores()).mapa) {
+  for (const [chave, v] of (await lerValores(l)).mapa) {
     if (!chave.startsWith("tempo:") || chave.slice(6) < desde) continue;
     for (const k of Object.keys(total) as TipoTempo[]) total[k] += (v as Record<TipoTempo, number>)[k] ?? 0;
   }
   return total;
 }
 
+/** O mesmo, somando todas as línguas. */
+export async function tempoDeTodas(desdeMs = 0): Promise<Record<TipoTempo, number>> {
+  const total: Record<TipoTempo, number> = { leitura: 0, escuta: 0, video: 0, fala: 0 };
+  for (const t of await Promise.all((await linguasComPratica()).map((l) => tempoTotal(desdeMs, l)))) for (const k of Object.keys(total) as TipoTempo[]) total[k] += t[k];
+  return total;
+}
+
 /** Mede o tempo enquanto a tela está visível; chame o retorno para parar e somar. */
-export function cronometro(tipo: TipoTempo): () => void {
+export function cronometro(tipo: TipoTempo, l: IdLingua = lingua.id): () => void {
   let inicio = document.visibilityState === "visible" ? Date.now() : 0;
   // grava a cada vez que a tela some: o iOS encerra o PWA em segundo plano sem rodar a limpeza
   const gravar = () => {
     if (!inicio) return;
     const ms = Date.now() - inicio;
     inicio = 0;
-    void somarTempo(tipo, ms);
+    void somarTempo(tipo, ms, l);
   };
   const mudou = () => {
     if (document.visibilityState === "visible") { if (!inicio) inicio = Date.now(); }
@@ -471,22 +520,32 @@ export function cronometro(tipo: TipoTempo): () => void {
 
 // ---------------------------------------------------------------- exportar
 
+interface Exportada { eventos?: Evento[]; erros?: ErroPadrao[]; candidatos?: Candidato[]; valores?: Record<string, unknown> }
+const exportarUma = async (l: IdLingua): Promise<Required<Exportada>> => ({
+  eventos: await tudo<Evento>(l, "eventos"), erros: await tudo<ErroPadrao>(l, "erros"), candidatos: await tudo<Candidato>(l, "candidatos"),
+  valores: Object.fromEntries((await lerValores(l)).mapa),
+});
+const temAlgo = (d: Exportada) => !!(d.eventos?.length || d.erros?.length || d.candidatos?.length || Object.keys(d.valores ?? {}).length);
+
 /** Tudo o que a prática guardou neste aparelho, em JSON aberto (sem as gravações de voz, que
- *  são áudio): eventos, erros, palavras guardadas e os valores avulsos (tempo, preferências). */
+ *  são áudio): eventos, erros, palavras guardadas e os valores avulsos (tempo, preferências). O
+ *  inglês fica na raiz, como sempre foi, e as outras línguas em `linguas`: um app antigo que
+ *  importe este arquivo aproveita o inglês e deixa o resto. */
 export async function exportarPratica(): Promise<string> {
+  const linguas: Partial<Record<IdLingua, Exportada>> = {};
+  for (const l of await linguasComPratica()) if (l !== "en") { const d = await exportarUma(l); if (temAlgo(d)) linguas[l] = d; }
   return JSON.stringify({
     formato: "ritfer-pratica", versao: 1, exportado: new Date().toISOString(),
-    eventos: await tudo("eventos"), erros: await tudo("erros"), candidatos: await tudo("candidatos"),
-    valores: Object.fromEntries((await lerValores()).mapa),
+    ...(await exportarUma("en")), ...(Object.keys(linguas).length ? { linguas } : {}),
   }, null, 1);
 }
 
-/** A prática para ir junto num backup, compacta; nula quando não há nada (ou o banco não abre: um
+/** A prática para ir junto num backup, compacta; nula quando não há nada (ou um banco não abre: um
  *  backup vazio de um banco cheio enganaria). */
 export async function praticaParaBackup(): Promise<string | null> {
-  if (!(await loja("kv"))) return null;
-  const d = JSON.parse(await exportarPratica()) as { eventos: unknown[]; erros: unknown[]; candidatos: unknown[]; valores: object };
-  return d.eventos.length || d.erros.length || d.candidatos.length || Object.keys(d.valores).length ? JSON.stringify(d) : null;
+  for (const l of await linguasComPratica()) if (!(await loja(deposito(l), "kv"))) return null;
+  const d = JSON.parse(await exportarPratica()) as Exportada & { linguas?: Record<string, Exportada> };
+  return temAlgo(d) || d.linguas ? JSON.stringify(d) : null;
 }
 
 /** Junta neste aparelho a prática exportada de outro (o JSON de exportarPratica). Nada é apagado:
@@ -495,11 +554,23 @@ export async function praticaParaBackup(): Promise<string | null> {
  *  (somar contaria duas vezes ao importar o mesmo arquivo de novo, ou um arquivo que já trouxe o
  *  tempo daqui); outros valores só entram se aqui não existirem. */
 export async function importarPratica(texto: string): Promise<{ eventos: number; erros: number; candidatos: number; valores: number }> {
-  const d = JSON.parse(texto) as { formato?: string; eventos?: Evento[]; erros?: ErroPadrao[]; candidatos?: Candidato[]; valores?: Record<string, unknown> };
+  const d = JSON.parse(texto) as Exportada & { formato?: string; linguas?: Partial<Record<IdLingua, Exportada>> };
   if (d.formato !== "ritfer-pratica") throw new Error("Este arquivo não é uma exportação da prática do Ritfer.");
   const n = { eventos: 0, erros: 0, candidatos: 0, valores: 0 };
+  let recente = 0;
+  for (const l of Object.keys(LINGUAS) as IdLingua[]) {
+    const deles = l === "en" ? d : d.linguas?.[l];
+    if (deles) recente = Math.max(recente, await importarUma(l, deles, n));
+  }
+  // os dias da prática importada vão para a coleção na próxima abertura do Hoje (lib/dias.ts)
+  try { localStorage.removeItem("ritfer:dias-pratica-juntados"); } catch { /* vale só agora */ }
+  if (Date.now() - recente < 2 * 86_400_000) void import("../dias").then((m) => m.marcarPratica(recente)).catch(() => {});
+  return n;
+}
+/** Junta a prática de uma língua e soma em `n` o que entrou; devolve quando foi o evento mais novo. */
+async function importarUma(l: IdLingua, d: Exportada, n: { eventos: number; erros: number; candidatos: number; valores: number }): Promise<number> {
   const chaveEv = (e: Evento) => `${e.tipo}|${e.item}|${e.em}`;
-  const temEv = new Set((await eventos()).map(chaveEv));
+  const temEv = new Set((await eventos({}, l)).map(chaveEv));
   // tudo numa transação: um arquivo grande não faz milhares de gravações, e ou entra tudo ou nada
   const mudancas: Mudanca[] = [];
   let recente = 0;
@@ -510,12 +581,12 @@ export async function importarPratica(texto: string): Promise<{ eventos: number;
     temEv.add(chaveEv(e)); n.eventos++;
     recente = Math.max(recente, e.em);
   }
-  const errosAqui = new Map((await erros()).map((x) => [x.padrao, x]));
+  const errosAqui = new Map((await erros(l)).map((x) => [x.padrao, x]));
   for (const x of d.erros ?? []) {
     const aqui = errosAqui.get(x.padrao);
     if (!aqui || x.ultimo > aqui.ultimo) { mudancas.push({ loja: "erros", chave: x.padrao, mudar: () => x }); n.erros++; }
   }
-  const candAqui = new Map((await candidatos(true)).map((c) => [c.lema, c]));
+  const candAqui = new Map((await candidatos(true, l)).map((c) => [c.lema, c]));
   for (const c of d.candidatos ?? []) {
     const aqui = candAqui.get(c.lema);
     if (!aqui || c.em > aqui.em) { candAqui.set(c.lema, c); mudancas.push({ loja: "candidatos", chave: c.lema, mudar: () => c }); n.candidatos++; }
@@ -523,7 +594,7 @@ export async function importarPratica(texto: string): Promise<{ eventos: number;
   // as importadas respeitam o limite da caixa: as ativas mais antigas vão para o arquivo
   const ativos = [...candAqui.values()].filter((c) => !c.arquivado).sort((a, b) => a.em - b.em);
   for (const v of ativos.slice(0, Math.max(0, ativos.length - LIMITE_CANDIDATOS))) mudancas.push(arquivar(v.lema, true));
-  const { mapa: valores } = await lerValores();
+  const { mapa: valores } = await lerValores(l);
   for (const [k, v] of Object.entries(d.valores ?? {})) {
     const aqui = valores.get(k);
     let novo: unknown;
@@ -546,10 +617,7 @@ export async function importarPratica(texto: string): Promise<{ eventos: number;
     if (novo !== undefined) { const fixo = novo; mudancas.push({ loja: "kv", chave: k, mudar: () => fixo }); }
   }
   if (mudancas.length) {
-    try { await gravarComOutraVez(mudancas); } catch (e) { throw new ErroPratica(e); }
+    try { await gravarComOutraVez(deposito(l), mudancas); } catch (e) { throw new ErroPratica(e); }
   }
-  // os dias da prática importada vão para a coleção na próxima abertura do Hoje (lib/dias.ts)
-  try { localStorage.removeItem("ritfer:dias-pratica-juntados"); } catch { /* vale só agora */ }
-  if (Date.now() - recente < 2 * 86_400_000) void import("../dias").then((m) => m.marcarPratica(recente)).catch(() => {});
-  return n;
+  return recente;
 }

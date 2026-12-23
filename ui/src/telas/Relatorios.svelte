@@ -19,7 +19,7 @@
   import { navegador, nucleo, type Baralho, type Relatorios } from "../lib/nucleo";
   import { formulasNaLinha } from "../lib/formulas";
   import { quantoHoje, type Hoje } from "../lib/hoje";
-  import { eventos } from "../lib/pratica/armazem";
+  import { eventosDeTodas } from "../lib/pratica/armazem";
   import { camada } from "../lib/voltar";
   import { conhecimento, lema, recalcular, textoDoCampo, type Conhecimento } from "../lib/idioma/conhecidas";
   import { prefLocal } from "../lib/botoes";
@@ -77,7 +77,7 @@
   onMount(async () => {
     try {
       const [rel, h, evs] = await Promise.all([
-        nucleo.relatorios(), quantoHoje().catch(() => null), eventos({ desde: Date.now() - 30 * 86_400_000 }).catch(() => []),
+        nucleo.relatorios(), quantoHoje().catch(() => null), eventosDeTodas({ desde: Date.now() - 30 * 86_400_000 }).catch(() => []),
       ]);
       const res = h?.resumo;
       if (res && res.respostas_na_media >= 20) msResposta = res.media_ms_resposta;

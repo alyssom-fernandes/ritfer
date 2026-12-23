@@ -8,7 +8,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { nucleo } from "../nucleo";
-  import { eventos, tempoTotal } from "./armazem";
+  import { eventosDeTodas, tempoDeTodas } from "./armazem";
 
   interface Fatos { ano: number; dias: number; revisoes: number; ms: number; maiorSeq: number; criados: number; praticas: number; inputMs: number; melhorMes: string | null }
   let f = $state<Fatos | null>(null);
@@ -31,8 +31,8 @@
     }
     const melhor = [...porMes.entries()].sort((a, b) => b[1] - a[1])[0];
     const criados = (await nucleo.buscar(`added:${diasNoAno}`, 1).catch(() => ({ total: 0 }))).total;
-    const praticas = (await eventos({ desde: inicio.getTime() })).length;
-    const t = await tempoTotal(inicio.getTime());
+    const praticas = (await eventosDeTodas({ desde: inicio.getTime() })).length;
+    const t = await tempoDeTodas(inicio.getTime());
     f = {
       ano, dias: comEstudo.size, revisoes: doAno.reduce((s, d) => s + d.revisoes, 0), ms: doAno.reduce((s, d) => s + d.ms, 0),
       maiorSeq: maior, criados, praticas, inputMs: t.leitura + t.escuta + t.video + t.fala,

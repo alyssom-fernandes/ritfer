@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import { errosPendentes, eventos, lerKv, gravarKv } from "./armazem";
+  import { errosPendentes, eventosDeTodas, lerKv, gravarKv } from "./armazem";
   import { nucleo } from "../nucleo";
 
   const segunda = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; })();
@@ -22,7 +22,7 @@
 
   onMount(async () => {
     const [h, evs, erros] = await Promise.all([
-      nucleo.historico(diasPassados).catch(() => null), eventos({ desde: segunda.getTime() }), errosPendentes().catch(() => []),
+      nucleo.historico(diasPassados).catch(() => null), eventosDeTodas({ desde: segunda.getTime() }), errosPendentes().catch(() => []),
     ]);
     const chave = (ms: number) => new Date(ms).toDateString();
     const dias = new Set(evs.map((e) => chave(e.em)));

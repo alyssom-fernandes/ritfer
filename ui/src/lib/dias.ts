@@ -10,7 +10,7 @@
 // números dos dias, nada do que foi praticado.
 
 import { nucleo, type DiaHistorico } from "./nucleo";
-import { eventos } from "./pratica/armazem";
+import { eventosDeTodas } from "./pratica/armazem";
 import { lerHabito, type Habito } from "./habito";
 import { calcularSequencia, type Sequencia } from "./sequencia";
 
@@ -87,7 +87,7 @@ export async function lerDias(r?: { proximo_dia_ms: number; dia_do_anki: number 
   let primeira = false;
   try { primeira = localStorage.getItem("ritfer:dias-pratica-juntados") !== "1"; } catch { /* sem localStorage */ }
   let local: number[] = [];
-  try { local = (await eventos({ desde: inicioDe(base.hoje - (primeira ? 3650 : 14), base) })).map((e) => diaDe(e.em, base)); } catch { /* sem prática */ }
+  try { local = (await eventosDeTodas({ desde: inicioDe(base.hoje - (primeira ? 3650 : 14), base) })).map((e) => diaDe(e.em, base)); } catch { /* sem prática */ }
   const guardadaSet = new Set(guardada);
   const faltam = [...new Set(local)].filter((d) => !guardadaSet.has(d) && d <= base.hoje);
   if (faltam.length) void guardarPratica(faltam);

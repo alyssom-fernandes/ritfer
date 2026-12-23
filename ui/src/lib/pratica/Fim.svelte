@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import { getContext, onMount, type Snippet } from "svelte";
+  import { lingua } from "../lingua/atual.svelte";
 
   let { numero, titulo, feitas, certas = 0, total = 0, rever = [], children, acoes }: {
     /** o resultado em destaque: "7 de 8" */
@@ -38,7 +39,7 @@
     {/if}
     <h2>{#if numero}<strong>{numero}</strong>{" "}{/if}{titulo}</h2>
     {#if rever.length}
-      <ul class="rever" aria-label="Para ler de novo" lang="en">{#each rever.slice(0, 3) as r, k (k)}<li>{r[0].toUpperCase() + r.slice(1)}</li>{/each}</ul>
+      <ul class="rever" aria-label="Para ler de novo" lang={lingua.tag}>{#each rever.slice(0, 3) as r, k (k)}<li>{r[0].toUpperCase() + r.slice(1)}</li>{/each}</ul>
       {#if rever.length > 3}<p class="mais">e mais {rever.length - 3}</p>{/if}
     {/if}
     {#if children}<div class="texto">{@render children()}</div>{/if}
