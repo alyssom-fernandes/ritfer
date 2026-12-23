@@ -23,9 +23,11 @@ function outroInstalado() {
   return {};
 }
 const extra = outroInstalado();
+// os argumentos de linha de comando são do Chromium; o WebKit nem abre com eles
+const limpar = (o) => (MOTOR === "webkit" ? (({ args, ...resto }) => resto)(o) : o);
 export const motor = {
-  launch: (o = {}) => base.launch({ ...extra, ...o }),
-  launchPersistentContext: (pasta, o = {}) => base.launchPersistentContext(pasta, { ...extra, ...o }),
+  launch: (o = {}) => base.launch({ ...extra, ...limpar(o) }),
+  launchPersistentContext: (pasta, o = {}) => base.launchPersistentContext(pasta, { ...extra, ...limpar(o) }),
 };
 
 /** opções de uma página de celular ou de computador; o WebKit do Playwright no Linux e no Windows aceita as mesmas */

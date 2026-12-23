@@ -330,7 +330,9 @@ try {
       await arrastar(0.2, 0.2, 0.4, 0.2);
       await p.locator("dialog .mascaras button").nth(1).click(); await p.click("dialog .acima"); await p.waitForSelector(".v-aviso:has-text('Salvo')"); await espera(700);
       const n = igual(await quantos(`osso-${m}`), 1, "cartões depois de apagar uma parte"); if (n) return n;
-      if (!(await quantos(`"*rect\\:left=0.3*" osso-${m}`))) return "a parte não mudou de lugar";
+      // a posição sai em fração da imagem; o WebKit arredonda o arrasto em meio ponto
+      const nota = (await pedir({ m: "buscar", busca: `osso-${m}`, limite: 1 })).itens[0]; const campos = JSON.stringify(await pedir({ m: "nota_ler", card_id: nota.id }));
+      const lado = Number(/rect:left=([\d.]+)/.exec(campos)?.[1]); if (!(Math.abs(lado - 0.3) < 0.015)) return `a parte não mudou de lugar: left=${lado}`;
       await p.click(".v-aviso button:has-text('Desfazer')"); await espera(900);
       return igual(await quantos(`osso-${m}`), 2, "cartões depois de desfazer");
     });

@@ -9,6 +9,7 @@
 //   - o controle debaixo do dedo não é mais o mesmo, ou o texto dele mudou; em qualquer tela;
 //   - ou, no estudo e nos exercícios, sempre. Ficam de fora o que se toca depressa de propósito
 //     (fichas de palavra, + e −) e os campos de texto, que seguem só a primeira regra.
+// Voltar é a exceção: cada toque sai de um nível, e quem quer sair de dois toca duas vezes.
 // Tecla segurada (event.repeat) em Enter e Espaço também não aciona botão nem responde.
 // O primeiro toque passa na hora: nada aqui espera para saber se vem outro.
 
@@ -17,6 +18,7 @@ const CONTROLE = "button, a, label, input, textarea, select, summary, video, aud
 const TREINO = ".estudo, .v-ex";
 const DEPRESSA = ".v-palavra, .v-fichas *, .v-numero *, [data-rapido], input, textarea, select, video, audio, [contenteditable]";
 const CAMPO = "textarea, select, [contenteditable]";
+const VOLTAR = ".volta, .v-voltar";
 
 const texto = (el: Element) => `${el.getAttribute("aria-label") ?? ""}|${el.textContent ?? ""}`;
 
@@ -35,7 +37,7 @@ export function instalarToqueDuplo(alvo: Window = window): () => void {
     const bruto = e.target as Element;
     const el = bruto.closest?.(CONTROLE) ?? bruto;
     const perto = ultimo && quando - ultimo.quando <= JANELA_MS && Math.hypot(e.clientX - ultimo.x, e.clientY - ultimo.y) <= RAIO_PX;
-    if (ultimo && perto) {
+    if (ultimo && perto && !(el.matches(VOLTAR) && ultimo.el.matches(VOLTAR))) {
       const mudou = el !== ultimo.el || texto(el) !== ultimo.texto;
       if (mudou || (el.closest(TREINO) && !el.matches(DEPRESSA))) {
         e.preventDefault();
