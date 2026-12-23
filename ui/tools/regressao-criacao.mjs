@@ -110,7 +110,8 @@ try {
       if (!(await config("ritfer:plano")) && dito !== soma) return igual(dito, soma, "o título");
       if (!(await p.locator(".montes [data-materia]").count())) return "não diz quanto é de cada baralho";
       await p.click(".comecar"); await p.waitForSelector(".estudo, .palco");
-      if (await config("ritfer:recuperacao").then((v) => v?.did)) return "montou o baralho do plano sem ninguém escolher";
+      // o baralho, e não a chave guardada: ela fica com o número do último plano encerrado (o item "Hoje com plano", na largura de antes)
+      if ((await pedir({ m: "baralhos" })).baralhos.some((x) => x.filtrado && x.nome.startsWith("Recuperação"))) return "montou o baralho do plano sem ninguém escolher";
       return did ? "" : "sem baralho";
     });
     await item("Hoje: o que o limite segurou se libera ali", async () => {
@@ -229,11 +230,15 @@ try {
       await criar(D1, `Aviso ${m}`, "antes"); await abrir();
       await buscar(`Aviso ${m}`);
       await editar("Primeira");
-      const tapa = await p.evaluate(() => {
+      const tapado = () => p.evaluate(() => {
         const a = document.querySelector(".v-aviso").getBoundingClientRect();
-        return [...document.querySelectorAll("nav.abas-celular, main .v-grande")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.top < a.bottom && r.bottom > a.top && r.left < a.right && r.right > a.left; }).map((e) => e.textContent.trim().slice(0, 30));
+        return [...document.querySelectorAll("nav.abas-celular, .topo-busca, main .v-grande, main .v-voltar, main [role=toolbar], main h1")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && getComputedStyle(e).visibility !== "hidden" && r.top < a.bottom && r.bottom > a.top && r.left < a.right && r.right > a.left; }).map((e) => (e.textContent.trim() || e.className).slice(0, 30));
       });
-      if (tapa.length) return `o aviso tapa ${tapa.join(", ")}`;
+      let tapa = await tapado(); if (tapa.length) return `o aviso tapa ${tapa.join(", ")}`;
+      // com vários escolhidos, a barra da seleção entra no pé
+      await escolherCartoes(p, 0); await espera(700);
+      tapa = await tapado(); if (tapa.length) return `com um cartão escolhido, o aviso tapa ${tapa.join(", ")}`;
+      if (w < 720) { await p.keyboard.press("Escape"); await p.waitForSelector(".lote", { state: "hidden" }); }
       // outra mudança entra sem a tela saber (outra aba): o botão do aviso velho não mexe nela
       await criar(`Outro ${m}`, `Por cima ${m}`, "1");
       await p.click(".v-aviso button:has-text('Desfazer')"); await espera(900);

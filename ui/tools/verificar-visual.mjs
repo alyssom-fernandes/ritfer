@@ -49,6 +49,27 @@ function examina(toque) {
     for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) { rola = true; break; }
     if (!rola && (q.right > innerWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
   }
+  // texto por cima de texto: linhas de dois blocos diferentes que se cruzam (o que é preso à tela passa por cima de propósito)
+  {
+    const bloco = (e) => { while (e && /^(inline|contents)$/.test(getComputedStyle(e).display)) e = e.parentElement; return e; };
+    const preso = (e) => { for (let a = e; a && a !== M; a = a.parentElement) if (/fixed|sticky/.test(getComputedStyle(a).position)) return a; return null; };
+    const linhas = [], w = document.createTreeWalker(M, NodeFilter.SHOW_TEXT), faixa = document.createRange();
+    for (let n; (n = w.nextNode()); ) {
+      const e = n.parentElement;
+      if (!n.textContent.trim() || !vis(e) || +getComputedStyle(e).opacity < 0.1 || e.closest(".so-leitor, option, [aria-hidden=true], style, script, .medida, svg, .monte")) continue;
+      let corte = [0, 0, innerWidth, innerHeight * 6];
+      for (let a = e; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowY)) { const q = a.getBoundingClientRect(); corte = [Math.max(corte[0], q.left), Math.max(corte[1], q.top), Math.min(corte[2], q.right), Math.min(corte[3], q.bottom)]; }
+      faixa.selectNodeContents(n);
+      // a caixa da letra é mais alta que a letra: fica só o miolo, para título de entrelinha apertada não contar
+      for (const q of faixa.getClientRects()) { const x = [Math.max(q.left, corte[0]), Math.max(q.top + q.height * 0.24, corte[1]), Math.min(q.right, corte[2]), Math.min(q.bottom - q.height * 0.24, corte[3])]; if (x[2] - x[0] > 3 && x[3] - x[1] > 2) linhas.push({ e, x, b: bloco(e), p: preso(e), t: n.textContent.trim().slice(0, 24) }); }
+    }
+    linhas.sort((a, b) => a.x[1] - b.x[1]);
+    for (let i = 0; i < linhas.length; i++) for (let j = i + 1; j < linhas.length && linhas[j].x[1] < linhas[i].x[3] - 2; j++) {
+      const a = linhas[i], c = linhas[j];
+      if (a.b === c.b || a.p !== c.p || a.b.contains(c.e) || c.b.contains(a.e)) continue;
+      if (Math.min(a.x[2], c.x[2]) - Math.max(a.x[0], c.x[0]) > 3) o.push(`texto por cima: "${a.t}" e "${c.t}"`);
+    }
+  }
   // contraste do texto sobre o fundo opaco mais próximo, atravessando o quadro do cartão
   const tela = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   const guarda = new Map();
@@ -96,7 +117,13 @@ const area = (id) => async (p) => { await p.keyboard.press("Escape"); await irPa
 const aba = (nome) => async (p) => { await irPara(p, "ler"); await p.getByRole("tab", { name: nome }).click(); };
 const TELAS = [
   ["hoje", async (p) => { await p.click("[data-tela=inicio]:visible"); await p.waitForSelector(".comecar"); await p.waitForTimeout(500); }],
-  ["ritmo", async (p) => { const b = p.locator(".atraso .elo"); if (await b.count()) await b.click(); else return false; }],
+  // o mesmo Hoje com um recado a mais e muitas matérias: a coluna cresce, e nada pode passar por cima de nada
+  ["hoje, apertado", async (p) => p.evaluate(() => {
+    const sub = document.querySelector(".hoje .sub"), l = [...document.querySelectorAll(".hoje .montes > li")]; if (!sub || !l.length) return false;
+    const r = sub.cloneNode(true); r.dataset.extra = ""; r.textContent = "Você fez 128 dias seguidos. A contagem recomeça hoje. Se hoje estiver corrido, 20 cartões já valem a pena."; sub.after(r);
+    for (let i = l.length; i < 9; i++) { const c = l[i % l.length].cloneNode(true); c.dataset.extra = ""; l.at(-1).after(c); }
+  })],
+  ["ritmo", async (p) => { await p.evaluate(() => document.querySelectorAll(".hoje [data-extra]").forEach((e) => e.remove())); const b = p.locator(".atraso .elo"); if (await b.count()) await b.click(); else return false; }],
   ["novo cartão", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-acao=novo]:visible"); await p.waitForTimeout(700); }],
   ["frente", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click("[data-tela=inicio]:visible"); await p.click(".comecar"); await p.waitForSelector(".palco .aparece"); await p.waitForTimeout(400); }],
   ["verso", async (p) => { await p.click(".mostrar"); await p.waitForSelector(".palco.virado"); await p.waitForTimeout(500); }],

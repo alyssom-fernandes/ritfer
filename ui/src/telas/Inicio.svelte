@@ -727,24 +727,24 @@
     .txt > span i { display: none; }
   }
 
-  /* computador: o dia à esquerda, o cartão à direita; embaixo, cada matéria com o nome sob o dia e o monte sob o cartão */
+  /* computador: à esquerda, o dia, a semana e o botão, cada um na sua linha; à direita, o cartão, da altura dos três;
+     embaixo, cada matéria com o nome sob o dia e o monte sob o cartão */
   @media (min-width: 60em) {
     .hoje { --lado: clamp(32px, 3.6vw, 56px); max-width: 1440px; margin: 0; padding: 40px var(--lado) 56px; }
-    .agora { grid-template-columns: clamp(250px, 24.7vw, 400px) minmax(0, 1fr); grid-template-rows: minmax(300px, 1fr) auto; column-gap: clamp(32px, 3.6vw, 56px); }
+    .agora { grid-template-columns: clamp(250px, 24.7vw, 400px) minmax(0, 1fr); grid-template-rows: auto minmax(26px, 1fr) auto auto auto; column-gap: clamp(32px, 3.6vw, 56px); }
     /* sobra um pedaço embaixo de propósito: o começo do que vem depois avisa que há mais */
     .com-cartoes .agora { min-height: min(calc(100dvh - 128px), 940px); }
     .dia { padding-top: 0; }
     h1 { font-size: clamp(42px, 4.1vw, 62px); }
     .sub, .sub:has(.elo) { margin-top: 16px; padding: 0; font-size: 17px; line-height: 1.5; }
-    .mesa { grid-area: 1 / 2; margin: 8px 6px 0 10px; }
+    .mesa { grid-area: 1 / 2 / 5 / 3; min-height: 292px; margin: 8px 6px 0 10px; }
     .torto { transform: rotate(-1.4deg); }
     .vira-ja { position: absolute; right: 56px; bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; transform: rotate(-1.4deg); color: var(--frente-texto); font-weight: 600; pointer-events: none; }
     .vira-ja kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
-    .ir { grid-area: 1 / 1; position: static; align-self: end; margin: 0; padding: 0 0 22px; background: none; }
-    .ritmo { grid-area: 1 / 1; justify-self: start; align-self: end; margin-bottom: 104px; }
-    /* feito: sem o botão, a semana desce até o pé da coluna, e o título guarda o lugar dela */
-    .livre .agora, .livre .agora:not(:has(.amanha)) { grid-template-rows: auto auto; }
-    .livre .dia { padding-bottom: 118px; }
+    .ir { grid-area: 4 / 1; position: static; margin: 0; padding: 0 0 22px; background: none; }
+    .ritmo { grid-area: 3 / 1; justify-self: start; margin-bottom: 26px; }
+    /* feito: sem o botão, a semana é o pé da coluna */
+    .livre .agora, .livre .agora:not(:has(.amanha)) { grid-template-rows: auto minmax(40px, 1fr) auto auto auto; }
     .livre .ritmo { margin-bottom: 0; }
     .semana-linha { gap: 22px; }
     .semana { gap: 14px; }
@@ -755,7 +755,7 @@
     .seguidos > span { font-size: 13px; line-height: 1.2; color: var(--grafite); }
     .semana-diz { margin: 12px 0 0; font-size: 14.5px; color: var(--grafite); }
     .semana-diz b { color: var(--tinta); font-weight: 650; }
-    .montes { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: subgrid; }
+    .montes { grid-area: 5 / 1 / 6 / -1; display: grid; grid-template-columns: subgrid; }
     .montes li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
     .linha { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; margin-top: 14px; border-radius: 8px; }
     .junto { margin-top: 0; }
@@ -767,7 +767,7 @@
     .muitas .linha { margin-top: 8px; }
     .muitas .txt { min-height: 26px; flex-wrap: nowrap; }
     .muitas .txt b { width: auto; font-size: 17px; }
-    .amanha { grid-area: 1 / 2; align-self: start; margin: 8px 0 0; }
+    .amanha { grid-area: 1 / 2 / 5 / 3; align-self: start; margin: 8px 0 0; }
     .vazado { min-height: 200px; padding: 32px 64px 32px 36px; font-size: 36px; }
     .depois { display: grid; grid-template-columns: minmax(0, 620px) minmax(280px, 420px); gap: 0 clamp(40px, 6vw, 96px); margin-top: 40px; align-items: start; }
     .livre .agora { min-height: 0; }
@@ -784,9 +784,9 @@
     .txt > span { font-size: 17px; }
     .linha { margin-top: 20px; }
     .comecar { min-height: 64px; font-size: 20px; }
-    .ritmo { margin-bottom: 118px; }
+    .ritmo { margin-bottom: 32px; }
     .depois { grid-template-columns: minmax(0, 760px) minmax(320px, 620px); }
   }
   /* janela baixa: o título cede para o cartão e as matérias */
-  @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 22px; } h1 { font-size: 40px; } .ritmo { margin-bottom: 90px; } }
+  @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 22px; } h1 { font-size: 40px; } .ritmo { margin-bottom: 14px; } }
 </style>
