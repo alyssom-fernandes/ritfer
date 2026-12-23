@@ -102,6 +102,25 @@ Com erro no conteúdo ou fala sem gravação, o pacote não sai (`--parcial` dei
 | `montar` | montar a frase com peças, com casas marcadas | `pt`, `pecas`, `r`, `casas`?, `e` | satzbau, trennbar, pronombres |
 | `escrita` | ouvir, ver e traçar um sinal, e depois uma palavra | `sinal`, `som`, `tracos`, `confunde`, `palavra` | kana, kanji |
 
+O que vale em qualquer língua:
+
+- **Motor por item:** o item pode trazer o seu `motor`, diferente do exercício (gemelas mistura `escolha` e `tocar`). Aí o exercício traz `comoPor`: `{ "escolha": "Complete com el ou la.", "tocar": "Toque na sílaba mais forte." }`.
+- **`verPt: true`** no exercício mostra a tradução antes da resposta (partículas do japonês).
+- **montar:** em `f`, `[o trecho entre colchetes]` sai marcado. A peça `-lo` cola na de antes e `an-` na de depois. `casas` são posições a partir de 0, e `-1` é o último lugar. Todas as respostas de `r` valem, e cada uma ganha a sua gravação (`ar`, posta pelo montador; `a` é a da primeira).
+- **tocar:** quando `palavra` está dentro de uma frase `f`, o montador põe em `ap` a gravação só da palavra.
+- **pares:** o par com `"controle"` no fim nunca aparece no treino e mede se a pessoa ouve a diferença em palavra nova. O montador põe em `sons` a gravação de cada palavra nas vozes do exercício.
+- **O que a tela registra:** `detalhe.volta: true` é a segunda tentativa de um item errado e não conta como item visto. Em pares, `item` é `grupo:palavra`, com `detalhe.teste` no controle.
+
+### Ferramentas de quem escreve
+
+| Comando | O que faz |
+|---|---|
+| `node conteudo/ferramentas/compacto.mjs LINGUA PASTA` | lê a prática escrita em formato curto (uma linha por item) e grava os JSON; abre as respostas com partes opcionais |
+| `node conteudo/ferramentas/capacidades.mjs LINGUA` | monta as 45 capacidades com os passos que existem de verdade no pacote |
+| `node conteudo/ferramentas/ditado-lingua.mjs LINGUA gravar` | escolhe as frases do ditado no Tatoeba, por nível, menos as que a revisão tirou (`ditado-revisao.tsv`) |
+| `node conteudo/ferramentas/revisar.mjs LINGUA …` | aplica as correções de uma revisão, conferindo o trecho antigo |
+| `node conteudo/ferramentas/conferir.mjs LINGUA [parte]` | confere tudo e conta a régua |
+
 ## Dados gerados
 
 - `frases.tsv`: `t pt id autor pt_id pt_autor nativo`, sem frase repetida, com a tradução brasileira melhor avaliada. `nativo` é 1 quando quem escreveu declara a língua como materna no Tatoeba ou a frase foi aprovada lá.

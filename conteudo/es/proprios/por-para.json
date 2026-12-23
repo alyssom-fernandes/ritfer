@@ -1,0 +1,657 @@
+{
+ "ex": "por-para",
+ "titulo": "Por ou para, e por quê",
+ "motor": "duplo",
+ "frente": "estudar",
+ "como": "Complete a frase e diga o motivo.",
+ "itens": [
+  {
+   "id": "pp8-01",
+   "nivel": "A1",
+   "f": "Este regalo es ___ mi madre.",
+   "pt": "Este presente é para a minha mãe.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "para quem é",
+    "o trajeto",
+    "a causa"
+   ],
+   "c2": 0,
+   "e": "A mãe vai receber o presente: quem recebe leva para."
+  },
+  {
+   "id": "pp8-02",
+   "nivel": "A1",
+   "f": "Estudio español ___ viajar.",
+   "pt": "Estudo espanhol para viajar.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 1,
+   "o2": [
+    "a causa",
+    "a finalidade",
+    "o prazo"
+   ],
+   "c2": 1,
+   "e": "Viajar é o objetivo do estudo: finalidade leva para."
+  },
+  {
+   "id": "pp8-03",
+   "nivel": "A1",
+   "f": "Trabajo ___ la mañana.",
+   "pt": "Trabalho de manhã.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "a finalidade",
+    "o prazo",
+    "a parte do dia"
+   ],
+   "c2": 2,
+   "e": "Parte do dia leva por: por la mañana, por la tarde, por la noche."
+  },
+  {
+   "id": "pp8-04",
+   "nivel": "A1",
+   "f": "Gracias ___ tu ayuda.",
+   "pt": "Obrigado pela sua ajuda.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "o prazo",
+    "para quem é",
+    "a causa"
+   ],
+   "c2": 2,
+   "e": "A ajuda é o motivo do agradecimento: gracias pede por."
+  },
+  {
+   "id": "pp8-05",
+   "nivel": "A1",
+   "f": "Tengo una carta ___ usted.",
+   "pt": "Tenho uma carta para o senhor.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 1,
+   "o2": [
+    "para quem é",
+    "o meio",
+    "a troca"
+   ],
+   "c2": 0,
+   "e": "Usted é quem vai receber a carta: para."
+  },
+  {
+   "id": "pp8-06",
+   "nivel": "A1",
+   "f": "Una mesa ___ dos personas, por favor.",
+   "pt": "Uma mesa para duas pessoas, por favor.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "a troca",
+    "para quem é",
+    "o trajeto"
+   ],
+   "c2": 1,
+   "e": "As duas pessoas vão usar a mesa: para."
+  },
+  {
+   "id": "pp8-07",
+   "nivel": "A1",
+   "f": "Mañana salgo ___ Lima.",
+   "pt": "Amanhã viajo para Lima.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 1,
+   "o2": [
+    "o destino",
+    "a causa",
+    "o meio"
+   ],
+   "c2": 0,
+   "e": "Lima é onde a viagem termina: destino leva para."
+  },
+  {
+   "id": "pp8-08",
+   "nivel": "A1",
+   "f": "Uso lentes ___ leer.",
+   "pt": "Uso óculos para ler.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "o meio",
+    "a finalidade",
+    "a causa"
+   ],
+   "c2": 1,
+   "e": "Ler é para que servem os óculos: finalidade."
+  },
+  {
+   "id": "pp8-09",
+   "nivel": "A1",
+   "f": "Hablamos ___ teléfono todos los días.",
+   "pt": "Nós nos falamos por telefone todos os dias.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "o meio",
+    "a finalidade",
+    "para quem é"
+   ],
+   "c2": 0,
+   "e": "O telefone é o meio que leva a conversa: por."
+  },
+  {
+   "id": "pp8-10",
+   "nivel": "A1",
+   "f": "Siempre tomo té ___ la tarde.",
+   "pt": "Sempre tomo chá à tarde.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "o destino",
+    "o prazo",
+    "a parte do dia"
+   ],
+   "c2": 2,
+   "e": "Onde o português diz à tarde, o espanhol diz por la tarde."
+  },
+  {
+   "id": "pp8-11",
+   "nivel": "A1",
+   "f": "Este vaso es ___ el jugo.",
+   "pt": "Este copo é para o suco.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "o trajeto",
+    "a finalidade",
+    "a causa"
+   ],
+   "c2": 1,
+   "e": "É para isso que o copo serve: finalidade leva para."
+  },
+  {
+   "id": "pp8-12",
+   "nivel": "A1",
+   "f": "Hoy es el cumpleaños de Ana. Estas flores son ___ ella.",
+   "pt": "Hoje é o aniversário da Ana. Estas flores são para ela.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "a causa",
+    "para quem é",
+    "a troca"
+   ],
+   "c2": 1,
+   "e": "O aniversário é a causa, mas ella é quem recebe: para."
+  },
+  {
+   "id": "pp8-13",
+   "nivel": "A2",
+   "f": "Cancelaron el vuelo ___ la nieve.",
+   "pt": "Cancelaram o voo por causa da neve.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "a finalidade",
+    "o prazo",
+    "a causa"
+   ],
+   "c2": 2,
+   "e": "A neve provocou o cancelamento: causa leva por."
+  },
+  {
+   "id": "pp8-14",
+   "nivel": "A2",
+   "f": "¿Cuánto pagaste ___ los zapatos?",
+   "pt": "Quanto você pagou pelos sapatos?",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "a troca",
+    "o destino",
+    "a finalidade"
+   ],
+   "c2": 0,
+   "e": "O dinheiro foi trocado pelos sapatos: por."
+  },
+  {
+   "id": "pp8-15",
+   "nivel": "A2",
+   "f": "Me gusta caminar ___ el parque.",
+   "pt": "Gosto de caminhar pelo parque.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "o destino",
+    "a finalidade",
+    "o trajeto"
+   ],
+   "c2": 2,
+   "e": "O parque é por onde se anda, e não aonde se chega."
+  },
+  {
+   "id": "pp8-16",
+   "nivel": "A2",
+   "f": "La tarea es ___ el viernes.",
+   "pt": "A lição de casa é para sexta-feira.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 1,
+   "o2": [
+    "a troca",
+    "o prazo",
+    "a causa"
+   ],
+   "c2": 1,
+   "e": "Sexta é o último dia para entregar: prazo leva para."
+  },
+  {
+   "id": "pp8-17",
+   "nivel": "A2",
+   "f": "Te mando las fotos ___ correo.",
+   "pt": "Eu mando as fotos para você por e-mail.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "o meio",
+    "o prazo",
+    "para quem é"
+   ],
+   "c2": 0,
+   "e": "O correio eletrônico é o meio do envio: por."
+  },
+  {
+   "id": "pp8-18",
+   "nivel": "A2",
+   "f": "Llegué tarde ___ el tráfico.",
+   "pt": "Cheguei tarde por causa do trânsito.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "o destino",
+    "o meio",
+    "a causa"
+   ],
+   "c2": 2,
+   "e": "O trânsito provocou o atraso: causa leva por."
+  },
+  {
+   "id": "pp8-19",
+   "nivel": "A2",
+   "f": "Cambié mi bicicleta ___ una guitarra.",
+   "pt": "Troquei a minha bicicleta por um violão.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "a troca",
+    "a finalidade",
+    "para quem é"
+   ],
+   "c2": 0,
+   "e": "Uma coisa no lugar da outra: troca leva por."
+  },
+  {
+   "id": "pp8-20",
+   "nivel": "A2",
+   "f": "El tren pasa ___ mi pueblo.",
+   "pt": "O trem passa pela minha cidadezinha.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "o destino",
+    "o trajeto",
+    "o prazo"
+   ],
+   "c2": 1,
+   "e": "O trem atravessa o lugar e segue viagem: trajeto leva por."
+  },
+  {
+   "id": "pp8-21",
+   "nivel": "A2",
+   "f": "___ mí, esta sopa está muy salada.",
+   "pt": "Para mim, esta sopa está muito salgada.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "a troca",
+    "a opinião",
+    "a causa"
+   ],
+   "c2": 1,
+   "e": "É o que eu acho da sopa: opinião leva para."
+  },
+  {
+   "id": "pp8-22",
+   "nivel": "A2",
+   "f": "¿Tiene algo ___ el dolor de cabeza?",
+   "pt": "Tem alguma coisa para dor de cabeça?",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 1,
+   "o2": [
+    "o trajeto",
+    "a troca",
+    "a finalidade"
+   ],
+   "c2": 2,
+   "e": "O remédio serve para tirar a dor: finalidade leva para."
+  },
+  {
+   "id": "pp8-23",
+   "nivel": "A2",
+   "f": "Ahorro dinero ___ comprar una casa.",
+   "pt": "Guardo dinheiro para comprar uma casa.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "o meio",
+    "a finalidade",
+    "a causa"
+   ],
+   "c2": 1,
+   "e": "Comprar a casa é o objetivo: finalidade leva para."
+  },
+  {
+   "id": "pp8-24",
+   "nivel": "A2",
+   "f": "Perdón ___ la demora.",
+   "pt": "Desculpe a demora.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "a finalidade",
+    "o prazo",
+    "a causa"
+   ],
+   "c2": 2,
+   "e": "A demora é o motivo da desculpa: perdón pede por."
+  },
+  {
+   "id": "pp8-25",
+   "nivel": "A2",
+   "f": "Vendí el carro ___ tres mil dólares.",
+   "pt": "Vendi o carro por três mil dólares.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "a troca",
+    "o prazo",
+    "a finalidade"
+   ],
+   "c2": 0,
+   "e": "O carro saiu e o dinheiro entrou: preço leva por."
+  },
+  {
+   "id": "pp8-26",
+   "nivel": "A2",
+   "f": "El museo está cerrado ___ obras.",
+   "pt": "O museu está fechado por causa de obras.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "a causa",
+    "o meio",
+    "o destino"
+   ],
+   "c2": 0,
+   "e": "As obras explicam a porta fechada: causa leva por."
+  },
+  {
+   "id": "pp8-27",
+   "nivel": "B1",
+   "f": "Necesito el informe ___ el lunes.",
+   "pt": "Preciso do relatório para segunda-feira.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 1,
+   "o2": [
+    "o meio",
+    "a troca",
+    "o prazo"
+   ],
+   "c2": 2,
+   "e": "Segunda é a data limite: prazo leva para."
+  },
+  {
+   "id": "pp8-28",
+   "nivel": "B1",
+   "f": "Don Quijote fue escrito ___ Cervantes.",
+   "pt": "Dom Quixote foi escrito por Cervantes.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "quem fez",
+    "a finalidade",
+    "para quem é"
+   ],
+   "c2": 0,
+   "e": "Cervantes é o autor: quem faz a ação leva por."
+  },
+  {
+   "id": "pp8-29",
+   "nivel": "B1",
+   "f": "Se enojó ___ una tontería.",
+   "pt": "Ficou com raiva por uma bobagem.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "o destino",
+    "a finalidade",
+    "a causa"
+   ],
+   "c2": 2,
+   "e": "A bobagem provocou a raiva: causa leva por."
+  },
+  {
+   "id": "pp8-30",
+   "nivel": "B1",
+   "f": "El gato entró ___ la ventana.",
+   "pt": "O gato entrou pela janela.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "a causa",
+    "o trajeto",
+    "o destino"
+   ],
+   "c2": 1,
+   "e": "A janela é a passagem, e a casa é o destino: por."
+  },
+  {
+   "id": "pp8-31",
+   "nivel": "B1",
+   "f": "El jefe está enfermo; hoy voy yo ___ él.",
+   "pt": "O chefe está doente; hoje eu vou no lugar dele.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "no lugar de alguém",
+    "a finalidade",
+    "para quem é"
+   ],
+   "c2": 0,
+   "e": "Eu substituo o chefe: ir no lugar de outro leva por."
+  },
+  {
+   "id": "pp8-32",
+   "nivel": "B1",
+   "f": "Vivió en Quito ___ casi diez años.",
+   "pt": "Morou em Quito por quase dez anos.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "a causa",
+    "a duração",
+    "o prazo"
+   ],
+   "c2": 1,
+   "e": "São os anos que durou, e não uma data limite: por."
+  },
+  {
+   "id": "pp8-33",
+   "nivel": "B1",
+   "f": "Votamos ___ la candidata más joven.",
+   "pt": "Votamos na candidata mais jovem.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "o destino",
+    "o apoio a alguém",
+    "o prazo"
+   ],
+   "c2": 1,
+   "e": "Votar en vira votar por quando se apoia alguém."
+  },
+  {
+   "id": "pp8-34",
+   "nivel": "B2",
+   "f": "Habla muy bien ___ ser principiante.",
+   "pt": "Fala muito bem para um principiante.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 0,
+   "o2": [
+    "a comparação",
+    "a causa",
+    "o prazo"
+   ],
+   "c2": 0,
+   "e": "Compara com o que se espera de um principiante: para."
+  },
+  {
+   "id": "pp8-35",
+   "nivel": "B2",
+   "f": "___ lo que dicen, el barrio ya es seguro.",
+   "pt": "Pelo que dizem, o bairro já é seguro.",
+   "o": [
+    "por",
+    "para"
+   ],
+   "c": 0,
+   "o2": [
+    "a finalidade",
+    "a fonte da notícia",
+    "o destino"
+   ],
+   "c2": 1,
+   "e": "O que dizem é de onde vem a informação: por lo que dicen."
+  },
+  {
+   "id": "pp8-36",
+   "nivel": "B2",
+   "f": "Le dieron un premio ___ defender el bosque.",
+   "pt": "Deram um prêmio a ela por defender a floresta.",
+   "o": [
+    "para",
+    "por"
+   ],
+   "c": 1,
+   "o2": [
+    "para quem é",
+    "a finalidade",
+    "a causa"
+   ],
+   "c2": 2,
+   "e": "Ela já defendeu, e isso explica o prêmio: causa leva por."
+  }
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "ex": "pronombres",
+ "titulo": "Troque pelo pronome",
+ "motor": "montar",
+ "frente": "estudar",
+ "como": "Troque o trecho por um pronome.",
+ "itens": [
+  {
+   "id": "p10-01",
+   "nivel": "A1",
+   "pt": "Eu o compro de manhã.",
+   "f": "Compro [el pan] por la mañana.",
+   "pecas": [
+    "lo",
+    "compro",
+    "por la mañana",
+    "la"
+   ],
+   "r": [
+    "Lo compro por la mañana.",
+    "Por la mañana lo compro."
+   ],
+   "e": "El pan é masculino: lo, antes do verbo conjugado."
+  },
+  {
+   "id": "p10-02",
+   "nivel": "A1",
+   "pt": "Eu a vejo com o meu filho.",
+   "f": "Veo [la televisión] con mi hijo.",
+   "pecas": [
+    "con mi hijo",
+    "lo",
+    "veo",
+    "la"
+   ],
+   "r": [
+    "La veo con mi hijo.",
+    "Con mi hijo la veo."
+   ],
+   "e": "La televisión é feminina: la, antes do verbo."
+  },
+  {
+   "id": "p10-03",
+   "nivel": "A1",
+   "pt": "Não estou com elas.",
+   "f": "No tengo [las llaves].",
+   "pecas": [
+    "tengo",
+    "las",
+    "no",
+    "los"
+   ],
+   "r": [
+    "No las tengo."
+   ],
+   "e": "Las llaves, feminino plural: las. O pronome fica entre no e o verbo."
+  },
+  {
+   "id": "p10-04",
+   "nivel": "A1",
+   "pt": "Eu não o conheço.",
+   "f": "No conozco [a Pedro].",
+   "pecas": [
+    "no",
+    "conozco",
+    "lo",
+    "él"
+   ],
+   "r": [
+    "No lo conozco."
+   ],
+   "e": "Pedro vira lo, antes do verbo. Él não serve para quem recebe a ação."
+  },
+  {
+   "id": "p10-05",
+   "nivel": "A1",
+   "pt": "Onde você os compra?",
+   "f": "¿Dónde compras [los tomates]?",
+   "pecas": [
+    "compras",
+    "los",
+    "las",
+    "dónde"
+   ],
+   "r": [
+    "¿Dónde los compras?"
+   ],
+   "e": "Los tomates, masculino plural: los, colado antes do verbo."
+  },
+  {
+   "id": "p10-06",
+   "nivel": "A1",
+   "pt": "O meu filho a quer.",
+   "f": "Mi hijo quiere [la pelota roja].",
+   "pecas": [
+    "quiere",
+    "mi hijo",
+    "lo",
+    "la"
+   ],
+   "r": [
+    "Mi hijo la quiere.",
+    "La quiere mi hijo."
+   ],
+   "e": "La pelota é feminina: la, logo antes de quiere."
+  },
+  {
+   "id": "p10-07",
+   "nivel": "A1",
+   "pt": "Eu o leio em casa.",
+   "f": "Leo [el periódico] en casa.",
+   "pecas": [
+    "leo",
+    "la",
+    "en casa",
+    "lo"
+   ],
+   "r": [
+    "Lo leo en casa.",
+    "En casa lo leo."
+   ],
+   "e": "El periódico é masculino: lo, antes do verbo."
+  },
+  {
+   "id": "p10-08",
+   "nivel": "A1",
+   "pt": "Você já o tem?",
+   "f": "¿Ya tienes [la dirección]?",
+   "pecas": [
+    "ya",
+    "la",
+    "lo",
+    "tienes"
+   ],
+   "r": [
+    "¿Ya la tienes?",
+    "¿La tienes ya?"
+   ],
+   "e": "Endereço é feminino em espanhol, la dirección: por isso la."
+  },
+  {
+   "id": "p10-09",
+   "nivel": "A1",
+   "pt": "A Ana nos convida.",
+   "f": "Ana invita [a Luis y a mí].",
+   "pecas": [
+    "nos",
+    "invita",
+    "Ana",
+    "los"
+   ],
+   "r": [
+    "Ana nos invita.",
+    "Nos invita Ana."
+   ],
+   "e": "Luis e eu somos nós: nos, antes do verbo."
+  },
+  {
+   "id": "p10-10",
+   "nivel": "A1",
+   "pt": "Quem a abre?",
+   "f": "¿Quién abre [la ventana]?",
+   "pecas": [
+    "la",
+    "quién",
+    "lo",
+    "abre"
+   ],
+   "r": [
+    "¿Quién la abre?"
+   ],
+   "e": "La ventana é feminina: la, entre quién e o verbo."
+  },
+  {
+   "id": "p10-11",
+   "nivel": "A2",
+   "pt": "Sempre lhes escrevo.",
+   "f": "Siempre escribo [a mis padres].",
+   "pecas": [
+    "los",
+    "siempre",
+    "les",
+    "escribo"
+   ],
+   "r": [
+    "Siempre les escribo.",
+    "Les escribo siempre."
+   ],
+   "e": "Os pais recebem o que se escreve: les, e não los."
+  },
+  {
+   "id": "p10-12",
+   "nivel": "A2",
+   "pt": "Quero vê-lo.",
+   "f": "Quiero ver [la película].",
+   "pecas": [
+    "la",
+    "-lo",
+    "ver",
+    "quiero",
+    "-la"
+   ],
+   "r": [
+    "Quiero verla.",
+    "La quiero ver."
+   ],
+   "e": "Com dois verbos, há dois lugares: antes de quiero ou colado em ver."
+  },
+  {
+   "id": "p10-13",
+   "nivel": "A2",
+   "pt": "Eu a vi no mercado.",
+   "f": "Vi [a María] en el mercado.",
+   "pecas": [
+    "la",
+    "en el mercado",
+    "vi",
+    "ella"
+   ],
+   "r": [
+    "La vi en el mercado.",
+    "En el mercado la vi."
+   ],
+   "e": "María é quem foi vista: la, antes do verbo, e nunca ella depois."
+  },
+  {
+   "id": "p10-14",
+   "nivel": "A2",
+   "pt": "Eu lhe disse a verdade.",
+   "f": "Dije la verdad [a Ana].",
+   "pecas": [
+    "le",
+    "la verdad",
+    "lo",
+    "dije"
+   ],
+   "r": [
+    "Le dije la verdad.",
+    "La verdad le dije."
+   ],
+   "e": "Ana ouve a verdade, então recebe: le, para homem ou mulher."
+  },
+  {
+   "id": "p10-15",
+   "nivel": "A2",
+   "pt": "Vou ligar para eles.",
+   "f": "Voy a llamar [a mis abuelos].",
+   "pecas": [
+    "-las",
+    "voy a",
+    "llamar",
+    "-los",
+    "los"
+   ],
+   "r": [
+    "Voy a llamarlos.",
+    "Los voy a llamar."
+   ],
+   "e": "Llamar pede los para os avós: antes de voy ou colado em llamar."
+  },
+  {
+   "id": "p10-16",
+   "nivel": "A2",
+   "pt": "Eu o estou lendo.",
+   "f": "Estoy leyendo [el libro].",
+   "pecas": [
+    "leyéndolo",
+    "lo",
+    "estoy",
+    "leyendo"
+   ],
+   "r": [
+    "Lo estoy leyendo.",
+    "Estoy leyéndolo."
+   ],
+   "e": "Antes de estoy ou colado no gerúndio, que ganha acento: leyéndolo."
+  },
+  {
+   "id": "p10-17",
+   "nivel": "A2",
+   "pt": "Feche-a, por favor.",
+   "f": "Cierra [la puerta], por favor.",
+   "pecas": [
+    "la",
+    "ciérrala",
+    "por favor",
+    "cierra"
+   ],
+   "r": [
+    "Ciérrala, por favor.",
+    "Por favor, ciérrala."
+   ],
+   "e": "Num pedido afirmativo, o pronome vai colado no fim: ciérrala."
+  },
+  {
+   "id": "p10-18",
+   "nivel": "A2",
+   "pt": "Eu lhe dou um presente.",
+   "f": "Doy un regalo [a mi hermana].",
+   "pecas": [
+    "le",
+    "un regalo",
+    "doy",
+    "la"
+   ],
+   "r": [
+    "Le doy un regalo.",
+    "Un regalo le doy."
+   ],
+   "e": "A irmã recebe o presente: le, mesmo sendo mulher."
+  },
+  {
+   "id": "p10-19",
+   "nivel": "A2",
+   "pt": "Você pode trazê-lo?",
+   "f": "¿Puedes traer [el menú]?",
+   "pecas": [
+    "puedes",
+    "traer",
+    "-la",
+    "-lo",
+    "lo"
+   ],
+   "r": [
+    "¿Puedes traerlo?",
+    "¿Lo puedes traer?"
+   ],
+   "e": "El menú: lo, antes de puedes ou colado em traer."
+  },
+  {
+   "id": "p10-20",
+   "nivel": "A2",
+   "pt": "Não o encontro.",
+   "f": "No encuentro [mi teléfono].",
+   "pecas": [
+    "encuentro",
+    "lo",
+    "él",
+    "no"
+   ],
+   "r": [
+    "No lo encuentro."
+   ],
+   "e": "El teléfono vira lo. Él só faz o papel de sujeito."
+  },
+  {
+   "id": "p10-21",
+   "nivel": "A2",
+   "pt": "Eu lhe perguntei as horas.",
+   "f": "Pregunté la hora [a un señor].",
+   "pecas": [
+    "le",
+    "pregunté",
+    "la hora",
+    "lo"
+   ],
+   "r": [
+    "Le pregunté la hora.",
+    "La hora le pregunté."
+   ],
+   "e": "O que se pergunta é a hora; o senhor recebe a pergunta: le."
+  },
+  {
+   "id": "p10-22",
+   "nivel": "A2",
+   "pt": "Temos que pagá-la.",
+   "f": "Tenemos que pagar [la cuenta].",
+   "pecas": [
+    "-lo",
+    "tenemos que",
+    "pagar",
+    "la",
+    "-la"
+   ],
+   "r": [
+    "Tenemos que pagarla.",
+    "La tenemos que pagar."
+   ],
+   "e": "La cuenta: la, antes de tenemos ou colado em pagar."
+  },
+  {
+   "id": "p10-23",
+   "nivel": "A2",
+   "pt": "Eu lhes ensino espanhol.",
+   "f": "Enseño español [a los niños].",
+   "pecas": [
+    "enseño",
+    "los",
+    "español",
+    "les"
+   ],
+   "r": [
+    "Les enseño español.",
+    "Español les enseño."
+   ],
+   "e": "O que se ensina é o espanhol; as crianças recebem: les."
+  },
+  {
+   "id": "p10-24",
+   "nivel": "A2",
+   "pt": "Acabo de vê-lo.",
+   "f": "Acabo de ver [a tu hermano].",
+   "pecas": [
+    "-lo",
+    "él",
+    "ver",
+    "lo",
+    "acabo de"
+   ],
+   "r": [
+    "Acabo de verlo.",
+    "Lo acabo de ver."
+   ],
+   "e": "O irmão foi visto: lo, antes de acabo ou colado em ver."
+  },
+  {
+   "id": "p10-25",
+   "nivel": "A2",
+   "pt": "Já a fiz.",
+   "f": "Ya hice [la tarea].",
+   "pecas": [
+    "lo",
+    "ya",
+    "la",
+    "hice"
+   ],
+   "r": [
+    "Ya la hice.",
+    "La hice ya."
+   ],
+   "e": "La tarea é feminina: la, logo antes de hice."
+  },
+  {
+   "id": "p10-26",
+   "nivel": "A2",
+   "pt": "Eu as perdi.",
+   "f": "He perdido [las llaves].",
+   "pecas": [
+    "he",
+    "-las",
+    "perdido",
+    "las"
+   ],
+   "r": [
+    "Las he perdido."
+   ],
+   "e": "He e perdido não se separam, e nada cola no particípio: las vem antes."
+  },
+  {
+   "id": "p10-27",
+   "nivel": "A2",
+   "pt": "Espere por eles aqui.",
+   "f": "Espera [a los niños] aquí.",
+   "pecas": [
+    "los",
+    "espéralos",
+    "espera",
+    "aquí"
+   ],
+   "r": [
+    "Espéralos aquí.",
+    "Aquí espéralos."
+   ],
+   "e": "É um pedido afirmativo: o pronome cola no fim, espéralos."
+  },
+  {
+   "id": "p10-28",
+   "nivel": "B1",
+   "pt": "Não a abra.",
+   "f": "No abras [la ventana].",
+   "pecas": [
+    "abras",
+    "-la",
+    "no",
+    "la"
+   ],
+   "r": [
+    "No la abras."
+   ],
+   "e": "Com no, o pedido muda a ordem: o pronome volta para antes do verbo."
+  },
+  {
+   "id": "p10-29",
+   "nivel": "B1",
+   "pt": "Vou dá-lo a ela.",
+   "f": "Voy a dar [el libro] [a Ana].",
+   "pecas": [
+    "se",
+    "le",
+    "lo",
+    "voy a",
+    "dar",
+    "dárselo"
+   ],
+   "r": [
+    "Se lo voy a dar.",
+    "Voy a dárselo."
+   ],
+   "e": "Le antes de lo vira se. O par anda junto: antes ou no fim."
+  },
+  {
+   "id": "p10-30",
+   "nivel": "B1",
+   "pt": "Eu as dei a ele.",
+   "f": "Di [las llaves] [a Carlos].",
+   "pecas": [
+    "se",
+    "le",
+    "las",
+    "di"
+   ],
+   "r": [
+    "Se las di."
+   ],
+   "e": "Le antes de las vira se. Primeiro quem recebe, depois a coisa."
+  },
+  {
+   "id": "p10-31",
+   "nivel": "B1",
+   "pt": "Você o empresta para mim?",
+   "f": "¿Me prestas [tu paraguas]?",
+   "pecas": [
+    "me",
+    "te",
+    "lo",
+    "prestas"
+   ],
+   "r": [
+    "¿Me lo prestas?"
+   ],
+   "e": "Primeiro quem recebe, me; depois a coisa, lo."
+  },
+  {
+   "id": "p10-32",
+   "nivel": "B1",
+   "pt": "Eu as mando para você amanhã.",
+   "f": "Te mando [las fotos] mañana.",
+   "pecas": [
+    "mando",
+    "te",
+    "las",
+    "mañana"
+   ],
+   "r": [
+    "Te las mando mañana.",
+    "Mañana te las mando."
+   ],
+   "e": "Primeiro te, quem recebe; depois las, as fotos. Os dois antes do verbo."
+  },
+  {
+   "id": "p10-33",
+   "nivel": "B1",
+   "pt": "Não a diga para mim.",
+   "f": "No me digas [la respuesta].",
+   "pecas": [
+    "digas",
+    "me",
+    "la",
+    "no"
+   ],
+   "r": [
+    "No me la digas."
+   ],
+   "e": "Pedido com no: os dois pronomes antes do verbo, me e depois la."
+  },
+  {
+   "id": "p10-34",
+   "nivel": "B1",
+   "pt": "Já o devolvi a ela.",
+   "f": "Ya devolví [el dinero] [a mi jefa].",
+   "pecas": [
+    "devolví",
+    "lo",
+    "le",
+    "se",
+    "ya"
+   ],
+   "r": [
+    "Ya se lo devolví.",
+    "Se lo devolví ya."
+   ],
+   "e": "Le e lo não ficam lado a lado: le vira se."
+  },
+  {
+   "id": "p10-35",
+   "nivel": "B2",
+   "pt": "Estão pedindo isso a eles.",
+   "f": "Están pidiendo [el dinero] [a sus padres].",
+   "pecas": [
+    "lo",
+    "pidiendo",
+    "pidiéndoselo",
+    "les",
+    "están",
+    "se"
+   ],
+   "r": [
+    "Se lo están pidiendo.",
+    "Están pidiéndoselo."
+   ],
+   "e": "Les também vira se antes de lo, mesmo sendo plural."
+  },
+  {
+   "id": "p10-36",
+   "nivel": "B2",
+   "pt": "Seria preciso dizê-la a eles.",
+   "f": "Habría que decir [la verdad] [a los vecinos].",
+   "pecas": [
+    "decir",
+    "se",
+    "decírsela",
+    "habría que",
+    "la"
+   ],
+   "r": [
+    "Habría que decírsela."
+   ],
+   "e": "Com hay que e habría que, o pronome não sobe: fica colado no infinitivo."
+  }
+ ]
+}

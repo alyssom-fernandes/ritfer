@@ -1,0 +1,577 @@
+{
+ "ex": "gemelas",
+ "titulo": "Gêmeas diferentes",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "Acerte o gênero e a sílaba forte.",
+ "comoPor": {
+  "escolha": "Complete com el ou la.",
+  "tocar": "Toque na sílaba mais forte."
+ },
+ "itens": [
+  {
+   "id": "g7-01",
+   "nivel": "A1",
+   "f": "___ viaje fue increíble.",
+   "pt": "A viagem foi incrível.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "Palavra terminada em -aje é masculina: el viaje, el paisaje."
+  },
+  {
+   "id": "g7-02",
+   "nivel": "A1",
+   "f": "___ leche está en la mesa.",
+   "pt": "O leite está na mesa.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 0,
+   "e": "Leite muda de gênero: em espanhol é la leche."
+  },
+  {
+   "id": "g7-03",
+   "nivel": "A1",
+   "palavra": "nivel",
+   "f": "¿Qué nivel de español tienes?",
+   "partes": [
+    "ni",
+    "vel"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "nível",
+   "e": "Sem acento e com l no fim: a última é a forte, e não ní.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-04",
+   "nivel": "A1",
+   "f": "¿Me pasas ___ sal?",
+   "pt": "Você me passa o sal?",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "O sal, em espanhol, é feminino: la sal."
+  },
+  {
+   "id": "g7-05",
+   "nivel": "A1",
+   "f": "Me gusta ___ color de tu casa.",
+   "pt": "Gosto da cor da sua casa.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 1,
+   "e": "Quase tudo em -or é masculino: el color, el dolor, el calor."
+  },
+  {
+   "id": "g7-06",
+   "nivel": "A1",
+   "palavra": "alguien",
+   "f": "¿Hay alguien en casa?",
+   "partes": [
+    "al",
+    "guien"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "alguém",
+   "e": "Alguém é forte no fim; alguien é forte no começo.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-07",
+   "nivel": "A1",
+   "f": "Me duele ___ nariz.",
+   "pt": "O meu nariz está doendo.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "O nariz vira feminino: la nariz."
+  },
+  {
+   "id": "g7-08",
+   "nivel": "A1",
+   "f": "¿Leíste ___ mensaje?",
+   "pt": "Você leu a mensagem?",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 1,
+   "e": "A terminação -agem do português é -aje, masculina: el mensaje."
+  },
+  {
+   "id": "g7-09",
+   "nivel": "A1",
+   "palavra": "policía",
+   "f": "La policía llegó rápido.",
+   "partes": [
+    "po",
+    "li",
+    "cí",
+    "a"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "polícia",
+   "e": "O acento separa cí de a, e a força fica em cí.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-10",
+   "nivel": "A1",
+   "f": "___ árbol da mucha sombra.",
+   "pt": "A árvore dá muita sombra.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A árvore vira masculina: el árbol, los árboles."
+  },
+  {
+   "id": "g7-11",
+   "nivel": "A1",
+   "f": "___ computadora es de mi hermana.",
+   "pt": "O computador é da minha irmã.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 0,
+   "e": "Na América Latina se diz la computadora, no feminino."
+  },
+  {
+   "id": "g7-12",
+   "nivel": "A2",
+   "palavra": "límite",
+   "f": "El límite es de cien kilómetros.",
+   "partes": [
+    "lí",
+    "mi",
+    "te"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "limite",
+   "e": "O acento mostra a força em lí. Em português, ela está em mi.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-13",
+   "nivel": "A2",
+   "f": "___ puente pasa sobre el río.",
+   "pt": "A ponte passa sobre o rio.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A ponte vira masculina: el puente."
+  },
+  {
+   "id": "g7-14",
+   "nivel": "A2",
+   "f": "Perdí ___ costumbre de leer.",
+   "pt": "Perdi o costume de ler.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "Palavra em -umbre é feminina: la costumbre, la legumbre."
+  },
+  {
+   "id": "g7-15",
+   "nivel": "A2",
+   "palavra": "teléfono",
+   "f": "Mi teléfono no tiene batería.",
+   "partes": [
+    "te",
+    "lé",
+    "fo",
+    "no"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "telefone",
+   "e": "Em português a força está em fo; em espanhol, o acento a põe em lé.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-16",
+   "nivel": "A2",
+   "f": "Vio ___ sangre y se asustó.",
+   "pt": "Viu o sangue e se assustou.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "O sangue vira feminino: la sangre."
+  },
+  {
+   "id": "g7-17",
+   "nivel": "A2",
+   "f": "___ miel viene de las abejas.",
+   "pt": "O mel vem das abelhas.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 0,
+   "e": "O mel vira feminino, como o sal: la miel, la sal."
+  },
+  {
+   "id": "g7-18",
+   "nivel": "A2",
+   "palavra": "cerebro",
+   "f": "El cerebro también descansa.",
+   "partes": [
+    "ce",
+    "re",
+    "bro"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "cérebro",
+   "e": "Sem acento e com vogal no fim: a penúltima é a forte.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-19",
+   "nivel": "A2",
+   "f": "___ dolor ya pasó.",
+   "pt": "A dor já passou.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A dor vira masculina: el dolor, como el color."
+  },
+  {
+   "id": "g7-20",
+   "nivel": "A2",
+   "f": "___ equipo juega mañana.",
+   "pt": "A equipe joga amanhã.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A equipe termina em -o em espanhol: el equipo."
+  },
+  {
+   "id": "g7-21",
+   "nivel": "A2",
+   "palavra": "academia",
+   "f": "Voy a una academia de baile.",
+   "partes": [
+    "a",
+    "ca",
+    "de",
+    "mia"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "academia",
+   "e": "Sem acento no i, mia é uma sílaba só. A força fica em de.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-22",
+   "nivel": "A2",
+   "f": "Me encanta ___ sonrisa de Ana.",
+   "pt": "Adoro o sorriso da Ana.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "O sorriso vira feminino: la sonrisa."
+  },
+  {
+   "id": "g7-23",
+   "nivel": "A2",
+   "f": "___ pesadilla no me dejó dormir.",
+   "pt": "O pesadelo não me deixou dormir.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "O pesadelo termina em -a em espanhol: la pesadilla."
+  },
+  {
+   "id": "g7-24",
+   "nivel": "A2",
+   "palavra": "alergia",
+   "f": "Tengo alergia al polvo.",
+   "partes": [
+    "a",
+    "ler",
+    "gia"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "alergia",
+   "e": "Sem acento no i, gia é uma sílaba só. A força fica em ler.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-25",
+   "nivel": "A2",
+   "f": "¿Dónde está ___ crema de manos?",
+   "pt": "Onde está o creme para as mãos?",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 1,
+   "e": "O creme vira feminino: la crema."
+  },
+  {
+   "id": "g7-26",
+   "nivel": "A2",
+   "palavra": "héroe",
+   "f": "Mi padre es mi héroe.",
+   "partes": [
+    "hé",
+    "ro",
+    "e"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "herói",
+   "e": "Herói é forte no fim; héroe é forte no começo.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-27",
+   "nivel": "A2",
+   "palavra": "océano",
+   "f": "El océano Pacífico es enorme.",
+   "partes": [
+    "o",
+    "cé",
+    "a",
+    "no"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "oceano",
+   "e": "O acento puxa a força para cé. Em português, ela está em a.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-28",
+   "nivel": "B1",
+   "f": "Nadie sabe ___ origen de esa palabra.",
+   "pt": "Ninguém sabe a origem dessa palavra.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A origem vira masculina: el origen."
+  },
+  {
+   "id": "g7-29",
+   "nivel": "B1",
+   "f": "___ protesta empezó a las cinco.",
+   "pt": "O protesto começou às cinco.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 0,
+   "e": "O protesto termina em -a em espanhol: la protesta."
+  },
+  {
+   "id": "g7-30",
+   "nivel": "B1",
+   "palavra": "síntoma",
+   "f": "La fiebre es un síntoma.",
+   "partes": [
+    "sín",
+    "to",
+    "ma"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "sintoma",
+   "e": "O acento põe a força em sín. Em português, ela está em to.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-31",
+   "nivel": "B1",
+   "f": "___ análisis llega mañana.",
+   "pt": "A análise chega amanhã.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 1,
+   "e": "A análise vira masculina: el análisis, los análisis."
+  },
+  {
+   "id": "g7-32",
+   "nivel": "B1",
+   "f": "___ estreno es el viernes.",
+   "pt": "A estreia é na sexta-feira.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A estreia termina em -o em espanhol: el estreno."
+  },
+  {
+   "id": "g7-33",
+   "nivel": "B1",
+   "palavra": "democracia",
+   "f": "Vivimos en una democracia.",
+   "partes": [
+    "de",
+    "mo",
+    "cra",
+    "cia"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "democracia",
+   "e": "Sem acento no i, cia é uma sílaba só. A força fica em cra.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-34",
+   "nivel": "B1",
+   "f": "Me molesta ___ desorden de tu cuarto.",
+   "pt": "A bagunça do seu quarto me incomoda.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 1,
+   "e": "A desordem vira masculina: el desorden, el orden."
+  },
+  {
+   "id": "g7-35",
+   "nivel": "B1",
+   "palavra": "atmósfera",
+   "f": "La contaminación daña la atmósfera.",
+   "partes": [
+    "at",
+    "mós",
+    "fe",
+    "ra"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "atmosfera",
+   "e": "O acento põe a força em mós. Em português, ela está em fe.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-36",
+   "nivel": "B1",
+   "palavra": "oxígeno",
+   "f": "Sin oxígeno no hay vida.",
+   "partes": [
+    "o",
+    "xí",
+    "ge",
+    "no"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "oxigênio",
+   "e": "O acento põe a força em xí. Em português, ela está em gê.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-37",
+   "nivel": "B1",
+   "palavra": "régimen",
+   "f": "El médico le recomendó un régimen.",
+   "partes": [
+    "ré",
+    "gi",
+    "men"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "regime",
+   "e": "O acento põe a força em ré. Em português, ela está em gi.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-38",
+   "nivel": "B1",
+   "palavra": "gaucho",
+   "f": "El gaucho monta a caballo.",
+   "partes": [
+    "gau",
+    "cho"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "gaúcho",
+   "e": "Sem acento, au é um som só. Em português, o ú se separa.",
+   "motor": "tocar"
+  },
+  {
+   "id": "g7-39",
+   "nivel": "B2",
+   "f": "El banco descubrió ___ fraude.",
+   "pt": "O banco descobriu a fraude.",
+   "o": [
+    "la",
+    "el"
+   ],
+   "c": 1,
+   "e": "A fraude vira masculina: el fraude."
+  },
+  {
+   "id": "g7-40",
+   "nivel": "B2",
+   "f": "___ pétalo cayó sobre la mesa.",
+   "pt": "A pétala caiu sobre a mesa.",
+   "o": [
+    "el",
+    "la"
+   ],
+   "c": 0,
+   "e": "A pétala termina em -o em espanhol: el pétalo."
+  }
+ ]
+}

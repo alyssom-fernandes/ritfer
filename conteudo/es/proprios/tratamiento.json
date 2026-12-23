@@ -1,0 +1,425 @@
+{
+ "ex": "tratamiento",
+ "titulo": "Tú, usted, ustedes",
+ "motor": "escolha",
+ "frente": "produzir",
+ "como": "Qual frase combina com a situação?",
+ "itens": [
+  {
+   "id": "t11-01",
+   "nivel": "A1",
+   "pergunta": "Você pergunta o nome a uma senhora no balcão.",
+   "pt": "Como a senhora se chama?",
+   "o": [
+    "¿Cómo se llaman ustedes?",
+    "¿Cómo te llamas?",
+    "¿Cómo se llama usted?"
+   ],
+   "c": 2,
+   "e": "Uma pessoa só, desconhecida e mais velha: usted."
+  },
+  {
+   "id": "t11-02",
+   "nivel": "A1",
+   "pergunta": "Você convida dois amigos para jantar.",
+   "pt": "Vocês querem jantar comigo?",
+   "o": [
+    "¿Quieren cenar conmigo?",
+    "¿Quiere cenar conmigo?",
+    "¿Quieres cenar conmigo?"
+   ],
+   "c": 0,
+   "e": "São dois: ustedes, mesmo entre amigos."
+  },
+  {
+   "id": "t11-03",
+   "nivel": "A1",
+   "pergunta": "Você pergunta a idade de uma criança.",
+   "pt": "Quantos anos você tem?",
+   "o": [
+    "¿Cuántos años tienen ustedes?",
+    "¿Cuántos años tienes?",
+    "¿Cuántos años tiene usted?"
+   ],
+   "c": 1,
+   "e": "Com criança se usa tú: tienes."
+  },
+  {
+   "id": "t11-04",
+   "nivel": "A1",
+   "pergunta": "Você encontra o seu melhor amigo na rua.",
+   "pt": "Oi, como você está?",
+   "o": [
+    "Hola, ¿cómo estás?",
+    "Hola, ¿cómo están ustedes?",
+    "Hola, ¿cómo está usted?"
+   ],
+   "c": 0,
+   "e": "Amigo próximo e um só: tú."
+  },
+  {
+   "id": "t11-05",
+   "nivel": "A1",
+   "pergunta": "Você entra na consulta de um médico que não conhece.",
+   "pt": "Bom dia, como vai o senhor?",
+   "o": [
+    "Buenos días, ¿cómo está?",
+    "Buenos días, ¿cómo están?",
+    "Buenos días, ¿cómo estás?"
+   ],
+   "c": 0,
+   "e": "Primeiro contato com o médico: usted, com está."
+  },
+  {
+   "id": "t11-06",
+   "nivel": "A1",
+   "pergunta": "Você pergunta a um casal de idosos de onde eles são.",
+   "pt": "De onde os senhores são?",
+   "o": [
+    "¿De dónde eres?",
+    "¿De dónde es usted?",
+    "¿De dónde son ustedes?"
+   ],
+   "c": 2,
+   "e": "São duas pessoas: ustedes serve ao respeito e à amizade."
+  },
+  {
+   "id": "t11-07",
+   "nivel": "A1",
+   "pergunta": "Você pede o telefone de um colega de turma.",
+   "pt": "Você me dá o seu número?",
+   "o": [
+    "¿Me da su número?",
+    "¿Me das tu número?",
+    "¿Me dan su número?"
+   ],
+   "c": 1,
+   "e": "Entre colegas de turma, tú: das e tu."
+  },
+  {
+   "id": "t11-08",
+   "nivel": "A1",
+   "pergunta": "Um policial ajudou você. Você agradece.",
+   "pt": "O senhor é muito gentil.",
+   "o": [
+    "Eres muy amable.",
+    "Ustedes son muy amables.",
+    "Usted es muy amable."
+   ],
+   "c": 2,
+   "e": "Autoridade em serviço, uma pessoa só: usted."
+  },
+  {
+   "id": "t11-09",
+   "nivel": "A1",
+   "pergunta": "Você quer saber se a sua irmã mais nova está com fome.",
+   "pt": "Você está com fome?",
+   "o": [
+    "¿Tienes hambre?",
+    "¿Tiene hambre?",
+    "¿Tienen hambre?"
+   ],
+   "c": 0,
+   "e": "Irmã mais nova é tú: tienes."
+  },
+  {
+   "id": "t11-10",
+   "nivel": "A1",
+   "pergunta": "Três visitas chegaram à sua casa. Você oferece café.",
+   "pt": "Vocês querem café?",
+   "o": [
+    "¿Quieres café?",
+    "¿Quieren café?",
+    "¿Quiere café?"
+   ],
+   "c": 1,
+   "e": "São três visitas: ustedes, com quieren."
+  },
+  {
+   "id": "t11-11",
+   "nivel": "A2",
+   "pergunta": "Você pede informação a um senhor na rua.",
+   "pt": "Com licença, o senhor sabe onde fica o metrô?",
+   "o": [
+    "Disculpa, ¿sabes dónde está el metro?",
+    "Disculpen, ¿saben dónde está el metro?",
+    "Disculpe, ¿sabe dónde está el metro?"
+   ],
+   "c": 2,
+   "e": "Um desconhecido mais velho: usted, com disculpe e sabe."
+  },
+  {
+   "id": "t11-12",
+   "nivel": "A2",
+   "pergunta": "Você pede a um amigo que espere por você.",
+   "pt": "Espere por mim aqui.",
+   "o": [
+    "Espérame aquí.",
+    "Espéreme aquí.",
+    "Espérenme aquí."
+   ],
+   "c": 0,
+   "e": "Pedido a um amigo: tú, espera mais me."
+  },
+  {
+   "id": "t11-13",
+   "nivel": "A2",
+   "pergunta": "Você trabalha num restaurante e atende um casal.",
+   "pt": "O que os senhores vão beber?",
+   "o": [
+    "¿Qué vas a tomar?",
+    "¿Qué va a tomar?",
+    "¿Qué van a tomar?"
+   ],
+   "c": 2,
+   "e": "A pergunta é para os dois: ustedes, com van."
+  },
+  {
+   "id": "t11-14",
+   "nivel": "A2",
+   "pergunta": "Você trabalha num hotel e recebe um hóspede idoso.",
+   "pt": "O senhor me permite o seu passaporte?",
+   "o": [
+    "¿Me permites tu pasaporte?",
+    "¿Me permite su pasaporte?",
+    "¿Me permiten sus pasaportes?"
+   ],
+   "c": 1,
+   "e": "Um hóspede e atendimento formal: usted, com permite e su."
+  },
+  {
+   "id": "t11-15",
+   "nivel": "A2",
+   "pergunta": "Você trata a sua sogra por usted e quer visitá-la.",
+   "pt": "Posso visitar a senhora no domingo?",
+   "o": [
+    "¿Las puedo visitar el domingo?",
+    "¿Te puedo visitar el domingo?",
+    "¿La puedo visitar el domingo?"
+   ],
+   "c": 2,
+   "e": "Usted é terceira pessoa também no pronome: la, e não te."
+  },
+  {
+   "id": "t11-16",
+   "nivel": "A2",
+   "pergunta": "Você manda o seu cachorro sentar.",
+   "pt": "Senta!",
+   "o": [
+    "¡Siéntense!",
+    "¡Siéntese!",
+    "¡Siéntate!"
+   ],
+   "c": 2,
+   "e": "Com bicho de estimação se usa tú: siéntate."
+  },
+  {
+   "id": "t11-17",
+   "nivel": "A2",
+   "pergunta": "Você dá aula e fala com a turma toda.",
+   "pt": "Abram o livro, por favor.",
+   "o": [
+    "Abre el libro, por favor.",
+    "Abran el libro, por favor.",
+    "Abra el libro, por favor."
+   ],
+   "c": 1,
+   "e": "A turma é plural: ustedes, com abran."
+  },
+  {
+   "id": "t11-18",
+   "nivel": "A2",
+   "pergunta": "Você escreve pela primeira vez a uma cliente.",
+   "pt": "Envio o orçamento à senhora.",
+   "o": [
+    "Le envío el presupuesto.",
+    "Te envío el presupuesto.",
+    "Les envío el presupuesto."
+   ],
+   "c": 0,
+   "e": "Uma cliente e contato formal: le é o pronome de usted."
+  },
+  {
+   "id": "t11-19",
+   "nivel": "A2",
+   "pergunta": "Uma amiga faz aniversário. Você escreve a ela.",
+   "pt": "Desejo a você um feliz aniversário.",
+   "o": [
+    "Te deseo un feliz cumpleaños.",
+    "Le deseo un feliz cumpleaños.",
+    "Les deseo un feliz cumpleaños."
+   ],
+   "c": 0,
+   "e": "Uma amiga só: te é o pronome de tú."
+  },
+  {
+   "id": "t11-20",
+   "nivel": "A2",
+   "pergunta": "Num café, você quer a cadeira vazia da mesa de dois desconhecidos.",
+   "pt": "Vocês estão usando esta cadeira?",
+   "o": [
+    "¿Estás usando esta silla?",
+    "¿Están usando esta silla?",
+    "¿Está usando esta silla?"
+   ],
+   "c": 1,
+   "e": "A mesa é dos dois: ustedes, com están."
+  },
+  {
+   "id": "t11-21",
+   "nivel": "A2",
+   "pergunta": "Você trata o seu chefe por usted e quer almoçar com ele.",
+   "pt": "O senhor já almoçou?",
+   "o": [
+    "¿Ya almorzaste?",
+    "¿Ya almorzaron?",
+    "¿Ya almorzó?"
+   ],
+   "c": 2,
+   "e": "Usted leva verbo de terceira pessoa também no passado: almorzó."
+  },
+  {
+   "id": "t11-22",
+   "nivel": "B1",
+   "pergunta": "Você dá um conselho a um amigo doente.",
+   "pt": "Se eu fosse você, iria ao médico.",
+   "o": [
+    "Yo que ustedes, iría al médico.",
+    "Yo que tú, iría al médico.",
+    "Yo que usted, iría al médico."
+   ],
+   "c": 1,
+   "e": "Conselho a um amigo só: yo que tú."
+  },
+  {
+   "id": "t11-23",
+   "nivel": "B1",
+   "pergunta": "A sua professora diz: “Puedes tutearme”. Você oferece ajuda.",
+   "pt": "Ajudo você com as sacolas?",
+   "o": [
+    "¿Las ayudo con las bolsas?",
+    "¿Te ayudo con las bolsas?",
+    "¿La ayudo con las bolsas?"
+   ],
+   "c": 1,
+   "e": "Tutear é tratar por tú: ela mesma pediu, então te."
+  },
+  {
+   "id": "t11-24",
+   "nivel": "B1",
+   "pergunta": "Numa entrevista de emprego, você não ouviu a entrevistadora.",
+   "pt": "A senhora poderia repetir a pergunta?",
+   "o": [
+    "¿Podrían repetir la pregunta?",
+    "¿Podrías repetir la pregunta?",
+    "¿Podría repetir la pregunta?"
+   ],
+   "c": 2,
+   "e": "Entrevista pede distância, e ela é uma só: usted, podría."
+  },
+  {
+   "id": "t11-25",
+   "nivel": "B1",
+   "pergunta": "Você chama todos os vizinhos para a sua festa.",
+   "pt": "Convido vocês para a festa.",
+   "o": [
+    "Los invito a la fiesta.",
+    "Lo invito a la fiesta.",
+    "Te invito a la fiesta."
+   ],
+   "c": 0,
+   "e": "São vários vizinhos: los é o pronome de ustedes."
+  },
+  {
+   "id": "t11-26",
+   "nivel": "B1",
+   "pergunta": "Um argentino da sua idade quer saber de onde você é. O que ele diz?",
+   "pt": "De onde você é?",
+   "o": [
+    "¿De dónde sos?",
+    "¿De dónde eres?",
+    "¿De dónde sois?"
+   ],
+   "c": 0,
+   "e": "Na Argentina, no lugar de tú se usa vos: vos sos."
+  },
+  {
+   "id": "t11-27",
+   "nivel": "B1",
+   "pergunta": "Em Madri, uma amiga convida você e o seu irmão. O que ela diz?",
+   "pt": "Vocês querem vir à festa?",
+   "o": [
+    "¿Queréis venir a la fiesta?",
+    "¿Quieres venir a la fiesta?",
+    "¿Querés venir a la fiesta?"
+   ],
+   "c": 0,
+   "e": "Na Espanha, amigos no plural são vosotros: queréis, com i."
+  },
+  {
+   "id": "t11-28",
+   "nivel": "B1",
+   "pergunta": "Um amigo de Buenos Aires oferece café só a você. O que ele diz?",
+   "pt": "Você quer um café?",
+   "o": [
+    "¿Queréis un café?",
+    "¿Querés un café?",
+    "¿Quieres un café?"
+   ],
+   "c": 1,
+   "e": "Vos leva a força no fim e perde o i: querés."
+  },
+  {
+   "id": "t11-29",
+   "nivel": "B1",
+   "pergunta": "Em Madri, um colega fala com você e mais dois. O que ele diz?",
+   "pt": "Vocês têm planos para hoje?",
+   "o": [
+    "¿Tenéis planes para hoy?",
+    "¿Tenés planes para hoy?",
+    "¿Tienes planes para hoy?"
+   ],
+   "c": 0,
+   "e": "São três colegas, na Espanha: vosotros tenéis. Tenés é de vos."
+  },
+  {
+   "id": "t11-30",
+   "nivel": "B2",
+   "pergunta": "Você termina uma carta formal ao diretor da escola.",
+   "pt": "Fico à sua disposição.",
+   "o": [
+    "Quedo a vuestra disposición.",
+    "Quedo a tu disposición.",
+    "Quedo a su disposición."
+   ],
+   "c": 2,
+   "e": "Carta formal a uma pessoa: usted, com su."
+  },
+  {
+   "id": "t11-31",
+   "nivel": "B2",
+   "pergunta": "Em Montevidéu, uma moça chama a amiga para perto. O que ela diz?",
+   "pt": "Vem, que já vai começar.",
+   "o": [
+    "Vengan, que ya empieza.",
+    "Vení, que ya empieza.",
+    "Venid, que ya empieza."
+   ],
+   "c": 1,
+   "e": "No Uruguai se usa vos: vení. Venid é da Espanha, no plural."
+  },
+  {
+   "id": "t11-32",
+   "nivel": "B2",
+   "pergunta": "Qual destas perguntas só se ouve na Espanha?",
+   "pt": "Vocês moram aqui?",
+   "o": [
+    "¿Ustedes viven aquí?",
+    "¿Vos vivís aquí?",
+    "¿Vosotros vivís aquí?"
+   ],
+   "c": 2,
+   "e": "Vivís serve a vos e a vosotros; só vosotros é da Espanha."
+  }
+ ]
+}

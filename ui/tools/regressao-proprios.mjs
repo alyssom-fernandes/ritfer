@@ -1,0 +1,230 @@
+// Ritfer: prova das telas dos exercícios próprios (src/lib/lingua/exercicios) no navegador. Sobe o próprio Vite
+// na porta 5191 e o encerra no fim. Na raiz do repositório:
+//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|cabe|teclado|fotos]
+// RITFER_MOTOR=webkit roda no motor do iPhone.
+// Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
+import { motor, MOTOR, pagina } from "./motor.mjs";
+
+const UI = join(dirname(fileURLToPath(import.meta.url)), ".."), op = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
+const FOTOS = op("--fotos"), SO = op("--so"), quer = (x) => !SO || SO === x;
+const cache = mkdtempSync(join(tmpdir(), "ritfer-proprios-"));
+const vite = await createServer({ root: UI, configFile: join(UI, "vite.config.ts"), cacheDir: cache, logLevel: "error", server: { port: 5191, strictPort: true, hmr: false, watch: null, fs: { allow: [join(UI, "..")] } } });
+await vite.listen();
+const BASE = "http://127.0.0.1:5191/tools/prova-proprios/index.html";
+
+let n = 0, ruins = 0;
+const certo = (nome, ok, extra = "") => { n++; if (!ok) ruins++; if (!ok || !/^\s/.test(nome)) console.log(`${ok ? "ok  " : "ERRO"} ${nome}${ok ? "" : "  " + extra}`); };
+const TELAS = [["celular", 390, 844], ["pequeno", 320, 568], ["computador", 1280, 720]];
+const PROVAS = [["es", "falsos-amigos"], ["es", "gemelas"], ["es", "por-para"], ["es", "pronombres"], ["es", "tratamiento"], ["ja", "prova"], ["de", "prova"], ["fr", "prova"]];
+const letras = (s) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+/** as peças, na ordem, que fazem a primeira resposta */
+function ordem(pecas, r) {
+  const usa = (resto, feitas) => { if (!resto) return feitas; for (let k = 0; k < pecas.length; k++) { const y = letras(pecas[k]); if (!feitas.includes(k) && resto.startsWith(y)) { const m = usa(resto.slice(y.length), [...feitas, k]); if (m) return m; } } return null; };
+  // "-lo" só serve colada: das ordens possíveis, a que respeita o hífen
+  const todas = []; const anda = (resto, feitas) => { if (!resto) { todas.push(feitas); return; } for (let k = 0; k < pecas.length; k++) { const y = letras(pecas[k]); if (!feitas.includes(k) && resto.startsWith(y)) anda(resto.slice(y.length), [...feitas, k]); } };
+  anda(letras(r), []);
+  const junta = (l) => l.reduce((s, k) => s + (pecas[k].startsWith("-") || !s ? "" : " ") + pecas[k].replace(/^-/, ""), "");
+  return todas.find((l) => junta(l).toLowerCase() === r.toLowerCase().replace(/[¿?.,]/g, "")) ?? todas[0] ?? usa(letras(r), []);
+}
+const nav = await motor.launch();
+let p, cx; const erros = [];
+async function abrir(w, h, q, tema, parado = false) {
+  await cx?.close();
+  cx = await nav.newContext({ ...pagina(w, h, { deviceScaleFactor: FOTOS ? 2 : 1, colorScheme: tema === "escuro" ? "dark" : "light", reducedMotion: parado ? "reduce" : "no-preference" }) });
+  p = await cx.newPage();
+  p.on("pageerror", (e) => erros.push(String(e))); p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") erros.push(m.text()); });
+  await p.goto(`${BASE}?${q}${tema ? `&tema=${tema}` : ""}`, { waitUntil: "load" });
+  await p.locator(".v-ex").waitFor({ timeout: 60000 });
+  await p.evaluate(() => document.fonts.ready);
+}
+const trocar = async (ex, so) => { await p.evaluate(([a, b]) => window.abrir(a, b), [ex, so]); await p.waitForTimeout(40); };
+const itens = () => p.evaluate(() => window.itens());
+const respostas = () => p.evaluate(() => window.respostas);
+/** o que passa da tela, o que é pequeno demais para o dedo, o texto cortado */
+const medir = (toque) => p.evaluate((toque) => {
+  const de = document.documentElement, out = [];
+  if (de.scrollWidth > innerWidth) out.push(`largura ${de.scrollWidth} > ${innerWidth}`);
+  if (de.scrollHeight > innerHeight + 1) out.push(`altura ${de.scrollHeight} > ${innerHeight}`);
+  for (const b of document.querySelectorAll(".v-ex button")) {
+    if (b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue;
+    const r = b.getBoundingClientRect();
+    if (!r.width) continue;
+    if (toque && (r.width < 43.9 || r.height < 43.9) && !b.closest(".dica") && !b.className.includes("dica")) out.push(`alvo ${Math.round(r.width)}×${Math.round(r.height)} "${b.textContent.trim().slice(0, 20)}"`);
+    if (r.left < -0.5 || r.right > innerWidth + 0.5) out.push(`fora da tela "${b.textContent.trim().slice(0, 20)}"`);
+    if (!b.closest(".cab") && b.scrollWidth > b.clientWidth + 1) out.push(`texto passa do botão "${b.textContent.trim().slice(0, 30)}"`);
+  }
+  return out;
+}, toque);
+const virou = () => p.locator(".cartao.virado").waitFor({ timeout: 4000 });
+
+/** Responde o item da vez. `modo`: "toque" ou "teclas". */
+async function responder(x, motorDoEx, ok, modo) {
+  const m = x.motor ?? motorDoEx, espera = () => p.waitForTimeout(modo === "toque" ? 380 : 20);
+  const opcao = async (k) => { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator(".v-ops > button").nth(k).tap(); };
+  await espera();
+  if (m === "escolha") await opcao(ok ? x.c : (x.c + 1) % x.o.length);
+  else if (m === "duplo") { await opcao(ok ? x.c : (x.c + 1) % x.o.length); await espera(); await opcao(x.c2); }
+  else if (m === "tocar") {
+    const alvo = ok ? x.certas : [[...x.partes.keys()].find((k) => !x.certas.includes(k))];
+    for (const k of alvo) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator("[data-parte]").nth(k).tap(); await espera(); }
+    if (x.certas.length > 1) { if (modo === "teclas") await p.keyboard.press("Enter"); else await p.getByRole("button", { name: "Conferir" }).tap(); }
+  } else if (m === "montar") {
+    const l = ordem(x.pecas, x.r[0]), feito = ok ? l : [...l].reverse();
+    for (const k of feito) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator(".banco button").nth(k).tap(); await p.waitForTimeout(30); }
+    await espera();
+    if (modo === "teclas") await p.keyboard.press("Enter"); else await p.getByRole("button", { name: "Conferir" }).tap();
+  }
+  await virou();
+}
+const seguir = async (modo) => { if (modo === "teclas") await p.keyboard.press("Enter"); else { await p.waitForTimeout(380); await p.locator(".pe .v-grande").tap(); } await p.waitForTimeout(40); };
+const progresso = () => p.locator(".trilho .n").textContent();
+const foto = async (nome) => { if (!FOTOS) return; mkdirSync(FOTOS, { recursive: true }); await p.waitForTimeout(450); await p.screenshot({ path: join(FOTOS, `${nome}.png`) }); };
+
+try {
+  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex] of PROVAS) {
+    const modo = w < 720 ? "toque" : "teclas", nome = `${tela} ${l}/${ex}`;
+    await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
+    const d = await itens(), motorDoEx = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar" }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
+    const quais = l === "es" ? [0, 2, 12, 20, 28, 5].map((k) => d[k]) : d;
+    await trocar(ex, quais.map((x) => x.id));
+    // erra a primeira e acerta o resto: ela volta depois de três
+    const fila = quais.map((x) => [x, false]); fila.splice(Math.min(4, fila.length), 0, [quais[0], true]);
+    const problemas = [];
+    for (const [i, [x, volta]] of fila.entries()) {
+      for (const y of await medir(w < 720)) problemas.push(`${x.id} frente: ${y}`);
+      const t = await progresso();
+      if (/de novo/.test(t) !== volta) problemas.push(`${x.id}: progresso "${t}"`);
+      const falou = await p.evaluate(() => window.falas.length);
+      if (i && falou !== 0) problemas.push(`${x.id}: tocou antes da resposta`);
+      await responder(x, motorDoEx, i !== 0, modo);
+      await p.waitForTimeout(60);
+      for (const y of await medir(w < 720)) problemas.push(`${x.id} verso: ${y}`);
+      const r = (await respostas()).at(-1);
+      if (r.item !== x.id || r.ok !== (i !== 0) || !!r.detalhe?.volta !== volta) problemas.push(`${x.id}: gravou ${JSON.stringify(r)}`);
+      if (!(await p.evaluate(() => window.falas.splice(0).length))) problemas.push(`${x.id}: a resposta não tocou`);
+      if (!(await p.evaluate(() => document.activeElement?.matches(".pe .v-grande")))) problemas.push(`${x.id}: o foco não foi ao botão`);
+      await seguir(modo);
+    }
+    certo(`${nome}: errado volta depois de três, foco, som e medidas`, !problemas.length, problemas.join("\n       "));
+    certo(`${nome}: o fim conta só a primeira`, (await p.locator(".fim h2").innerText()).replace(/\s+/g, " ").startsWith(`${quais.length - 1} de ${quais.length}`), await p.locator(".v-ex").innerText());
+    const m = await medir(w < 720); certo(`  ${nome}: fim sem sobra`, !m.length, m.join());
+  }
+
+  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["ja", "sons", "longo"]]) {
+    const modo = w < 720 ? "toque" : "teclas";
+    await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
+    const problemas = [];
+    if (l === "es") { for (const y of await medir(w < 720)) if (!y.startsWith("altura")) problemas.push("lista: " + y); await p.locator(".v-linhas button").first().click(); await p.waitForTimeout(400); }
+    for (let i = 0; i < 20; i++) {
+      await p.waitForFunction(() => window.falas.length > 0, null, { timeout: 3000 });
+      const dita = (await p.evaluate(() => window.falas.splice(0).at(-1))).split("|")[1];
+      const ops = await p.locator(".v-ops > button").evaluateAll((b) => b.map((x) => (x.querySelector(".tl") ?? x).textContent.trim()));
+      const k = ops.indexOf(dita), alvo = i % 5 === 0 ? 1 - k : k;
+      if (k < 0) problemas.push(`${dita} não está em ${ops}`);
+      if (i < 2) for (const y of await medir(w < 720)) problemas.push(`frente: ${y}`);
+      await p.waitForTimeout(modo === "toque" ? 380 : 20);
+      if (modo === "teclas") await p.keyboard.press(String(alvo + 1)); else await p.locator(".v-ops > button").nth(alvo).tap();
+      await virou();
+      if (i < 2) for (const y of await medir(w < 720)) problemas.push(`verso: ${y}`);
+      const r = (await respostas()).at(-1);
+      if (r.ok !== (alvo === k) || !r.item.startsWith(grupo + ":") || r.detalhe.teste !== i >= 16) problemas.push(JSON.stringify(r));
+      await seguir(modo);
+    }
+    certo(`${tela} ${l}/${ex}: 16 de treino e 4 de teste`, !problemas.length && (await p.locator(".fim h2").innerText()).replace(/\s+/g, " ").startsWith("12 de 16"), problemas.join("\n       ") + (await p.locator(".v-ex").innerText()));
+  }
+
+  if (quer("cabe")) for (const [w, h] of [[320, 568], [375, 667], [390, 844]]) for (const [l, ex] of PROVAS) {
+    await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
+    const d = await itens(), ruim = [], padrao = { "falsos-amigos": "escolha", gemelas: "escolha", tratamiento: "escolha", "por-para": "duplo", pronombres: "montar" }[ex] ?? { ja: "escolha", de: "montar", fr: "tocar" }[l];
+    for (const x of d) {
+      await trocar(ex, [x.id]);
+      for (const y of await medir(true)) ruim.push(`${x.id} frente: ${y}`);
+      const m = x.motor ?? padrao;
+      if (m === "montar") { for (const k of x.pecas.keys()) await p.keyboard.press(String(k + 1)); await p.waitForTimeout(10); for (const y of await medir(true)) ruim.push(`${x.id} montada: ${y}`); await p.keyboard.press("Enter"); await virou(); }
+      else { if (m === "duplo") { await p.keyboard.press(String(((x.c + 1) % x.o.length) + 1)); await p.waitForTimeout(20); for (const y of await medir(true)) ruim.push(`${x.id} motivo: ${y}`); } await responder(m === "duplo" ? { ...x, motor: "escolha", o: x.o2, c: x.c2 } : x, padrao, false, "teclas"); }
+      await p.waitForTimeout(20);
+      for (const y of await medir(true)) ruim.push(`${x.id} verso: ${y}`);
+    }
+    certo(`${w}×${h} ${l}/${ex}: os ${d.length} itens cabem sem rolar, errando`, !ruim.length, `${ruim.length}\n       ` + ruim.slice(0, 12).join("\n       "));
+  }
+
+  if (quer("teclado")) {
+    await abrir(1280, 720, "l=es&ex=pronombres&so=p10-12");
+    const naFrase = () => p.locator(".linha .v-palavra").count();
+    await p.keyboard.press("1"); await p.keyboard.press("2"); await p.keyboard.press("Backspace");
+    certo("Backspace tira a última peça", (await naFrase()) === 1);
+    const caixa = () => p.locator(".banco button").evaluateAll((b) => b.map((x) => { const r = x.getBoundingClientRect(); return [r.x, r.y, r.width].map(Math.round).join(); }).join(" "));
+    const antes = await caixa(); await p.keyboard.press("3"); await p.waitForTimeout(300);
+    certo("nada pula de lugar no banco", antes === (await caixa()));
+    await p.locator(".linha .v-palavra").first().focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(300);
+    certo("na frase, Enter devolve a peça e o foco vai com ela", (await naFrase()) === 1 && (await p.evaluate(() => !!document.activeElement?.closest(".banco"))));
+    // as duas posições do pronome valem
+    for (const k of [0, 1]) {
+      await trocar("pronombres", ["p10-12"]);
+      const x = (await itens()).find((y) => y.id === "p10-12");
+      for (const q of ordem(x.pecas, x.r[k])) await p.keyboard.press(String(q + 1));
+      await p.keyboard.press("Enter"); await virou();
+      certo(`vale "${x.r[k]}"`, (await respostas()).at(-1).ok, JSON.stringify((await respostas()).at(-1)));
+    }
+    await abrir(1280, 720, "l=es&ex=falsos-amigos");
+    certo("a rodada tem oito", (await progresso()) === "1 de 8", await progresso());
+    await p.keyboard.press("Space");
+    certo("Espaço ouve a frase antes de responder", (await p.evaluate(() => window.falas.length)) === 1);
+    await p.keyboard.press("1"); await virou(); await p.waitForTimeout(80);
+    const f0 = await p.evaluate(() => window.falas.length); await p.keyboard.press("Space"); await p.waitForTimeout(60);
+    certo("Espaço no verso ouve de novo e não avança", (await p.evaluate(() => window.falas.length)) === f0 + 1 && (await p.locator(".cartao.virado").count()) === 1);
+    await p.keyboard.press("Enter"); await p.waitForTimeout(60);
+    certo("a pergunta nova recebe o foco", await p.evaluate(() => !!document.activeElement?.matches(".px-frente")));
+    await p.keyboard.press("Tab"); await p.keyboard.press("Tab");
+    certo("Tab leva do Ouvir à primeira opção, com foco à vista", await p.evaluate(() => { const e = document.activeElement; return !!e?.closest(".v-ops") && getComputedStyle(e).outlineStyle !== "none"; }), await p.evaluate(() => document.activeElement?.outerHTML.slice(0, 120)));
+    await p.keyboard.press("Space"); await virou();
+    certo("Espaço numa opção focada escolhe", (await respostas()).length === 2);
+    await abrir(390, 844, "l=es&ex=por-para&voz=nenhuma");
+    await p.locator(".v-ops > button").first().tap(); await p.waitForTimeout(400); await p.locator(".v-ops > button").first().tap(); await virou(); await p.waitForTimeout(1600);
+    certo("sem voz no aparelho, o verso não reclama sozinho", (await p.locator(".sem-som").count()) === 0);
+    await p.locator(".px-som").tap(); await p.locator(".sem-som").waitFor({ timeout: 4000 });
+    certo("e avisa quando a pessoa pede para ouvir", true);
+    await abrir(390, 844, "l=es&ex=por-para&licao=1&so=pp8-01,pp8-02");
+    for (let i = 0; i < 2; i++) { const x = (await itens())[i]; await responder(x, "duplo", true, "toque"); await seguir("toque"); }
+    certo("na lição, o resultado volta para quem chamou", (await p.locator("#estado").textContent()) === "2 de 2", await p.locator("#estado").textContent());
+  }
+
+  if (FOTOS && quer("fotos")) for (const [tela, w, h] of TELAS) for (const tema of tela === "pequeno" ? ["claro"] : ["claro", "escuro"]) {
+    const tira = async (l, ex, id, motorDele, nome, certoOuNao = false) => {
+      await abrir(w, h, `l=${l}&ex=${ex}&so=${id}`, tema);
+      const x = (await itens()).find((y) => y.id === id), b = `${tela}-${tema}-${nome}`;
+      await foto(`${b}-1`);
+      if (motorDele === "duplo") { await p.keyboard.press(String(((x.c + 1) % x.o.length) + 1)); await foto(`${b}-2`); await p.keyboard.press(String(x.c2 + 1)); await virou(); }
+      else if (motorDele === "montar") { const l1 = ordem(x.pecas, x.r.at(-1)); for (const k of certoOuNao ? l1 : [...l1].reverse()) await p.keyboard.press(String(k + 1)); await foto(`${b}-2`); await p.keyboard.press("Enter"); await virou(); }
+      else await responder(x, motorDele, certoOuNao, "teclas");
+      await foto(`${b}-3`);
+    };
+    await tira("es", "falsos-amigos", "fa13-20", "escolha", "falsos");
+    await tira("es", "gemelas", "g7-01", "escolha", "genero", true);
+    await tira("es", "gemelas", "g7-15", "tocar", "silaba");
+    await tira("es", "por-para", "pp8-15", "duplo", "duplo");
+    await tira("es", "pronombres", "p10-12", "montar", "montar", true);
+    await tira("es", "tratamiento", "t11-01", "escolha", "tratamento");
+    await tira("ja", "prova", "ja-1", "escolha", "ja-particula");
+    await tira("ja", "prova", "ja-3", "escolha", "ja-formal");
+    await tira("ja", "prova", "ja-6", "montar", "ja-montar");
+    await tira("de", "prova", "de-2", "montar", "de-casas");
+    await tira("fr", "prova", "fr-1", "tocar", "fr-mudas");
+    await abrir(w, h, "l=es&ex=sonidos", tema); await foto(`${tela}-${tema}-sons-0`);
+    await p.locator(".v-linhas button").first().click(); await foto(`${tela}-${tema}-sons-1`); await p.keyboard.press("1"); await virou(); await foto(`${tela}-${tema}-sons-3`);
+    await abrir(w, h, "l=es&ex=por-para&so=pp8-01,pp8-02,pp8-13,pp8-15,pp8-17", tema);
+    for (let i = 0; i < 9 && (await p.locator(".fim").count()) === 0; i++) { await p.keyboard.press("1"); await p.waitForTimeout(30); await p.keyboard.press("1"); await virou(); await p.keyboard.press("Enter"); await p.waitForTimeout(50); }
+    await p.waitForTimeout(900); await foto(`${tela}-${tema}-fim`);
+  }
+  certo("sem erro nem aviso no console", !erros.length, [...new Set(erros)].slice(0, 8).join(" | "));
+} catch (e) { certo("roteiro até o fim", false, `${String(e.stack ?? e).slice(0, 900)} | ${[...new Set(erros)].slice(0, 5).join(" | ")}`); if (FOTOS) await foto("erro").catch(() => {}); }
+await nav.close().catch(() => {});
+await vite.close();
+rmSync(cache, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+console.log(`${MOTOR}: ${ruins ? `${ruins} de ${n} falharam` : `${n} certos`}`);
+process.exit(ruins ? 1 : 0);

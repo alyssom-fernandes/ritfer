@@ -75,6 +75,8 @@ export function falar(d) {
       const motor = x.motor ?? p.motor;
       const f = motor === "montar" ? x.r[0] : motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
       x.a = poe("proprios " + p.ex, null, v, f, rap, x.le);
+      // montar aceita mais de uma ordem: cada resposta tem a sua gravação
+      if (motor === "montar" && x.r.length > 1) x.ar = x.r.map((r, i) => (i ? poe("proprios " + p.ex, null, v, r, rap) : x.a));
       if (x.par?.f) x.par.a = poe("proprios " + p.ex, null, v, x.par.f, rap);
       if (motor === "tocar" && x.f && x.palavra && x.palavra !== x.f) x.ap = poe("proprios " + p.ex, null, v, x.palavra, 0.9);
     }
@@ -208,7 +210,7 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   } else if (!parcial) throw new Error(`faltam os dados: rode lingua.mjs ${lingua} frases dicionario`);
   if (lingua === "ja") {
     const ts = new Set();
-    const cata = (v, k) => { if (typeof v === "string") { if (!["pt", "titulo_pt", "e", "regra", "papel", "pede", "dica", "como", "consigo", "id"].includes(k) && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(v)) ts.add(v); } else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) if (!q.startsWith("_")) cata(x, Array.isArray(v) ? k : q); };
+    const cata = (v, k) => { if (typeof v === "string") { if (!["pt", "titulo_pt", "e", "regra", "papel", "pede", "dica", "como", "consigo", "id"].includes(k) && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(v)) ts.add(v.replace(/[[\]]/g, "")); } else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) if (!q.startsWith("_")) cata(x, Array.isArray(v) ? k : q); };
     // o verso do cartão mostra a frase completa, que não está escrita em lugar nenhum
     const completa = (v) => { if (v && typeof v === "object") { if (typeof v.f === "string" && v.f.includes("___") && v.o?.[v.c] !== undefined) ts.add(completar(v.f, v.o[v.c])); for (const x of Object.values(v)) completa(x); } };
     for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) { cata(d[k], k); completa(d[k]); }

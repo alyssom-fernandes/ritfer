@@ -1,0 +1,769 @@
+{
+ "ex": "falsos-amigos",
+ "titulo": "Parece, mas não é",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "O que quer dizer a palavra marcada?",
+ "itens": [
+  {
+   "id": "fa13-01",
+   "nivel": "A1",
+   "palavra": "apellido",
+   "f": "¿Cuál es tu apellido?",
+   "pt": "Qual é o seu sobrenome?",
+   "o": [
+    "sobrenome",
+    "apelido",
+    "endereço"
+   ],
+   "c": 0,
+   "e": "Apellido é o nome da família. O nome que os amigos dão é apodo.",
+   "par": {
+    "t": "apodo",
+    "pt": "apelido",
+    "f": "Mi apodo es Beto."
+   }
+  },
+  {
+   "id": "fa13-02",
+   "nivel": "A1",
+   "palavra": "vaso",
+   "f": "Quiero un vaso de agua, por favor.",
+   "pt": "Quero um copo de água, por favor.",
+   "o": [
+    "jarro",
+    "vaso",
+    "copo"
+   ],
+   "c": 2,
+   "e": "Vaso é o copo de beber. O de plantas se chama maceta.",
+   "par": {
+    "t": "maceta",
+    "pt": "vaso",
+    "f": "La maceta está en el balcón."
+   }
+  },
+  {
+   "id": "fa13-03",
+   "nivel": "A1",
+   "palavra": "oficina",
+   "f": "Mi oficina está en el quinto piso.",
+   "pt": "O meu escritório fica no quinto andar.",
+   "o": [
+    "oficina",
+    "escritório",
+    "apartamento"
+   ],
+   "c": 1,
+   "e": "Oficina é lugar de mesa e computador. Carro se conserta no taller.",
+   "par": {
+    "t": "taller",
+    "pt": "oficina",
+    "f": "El carro está en el taller."
+   }
+  },
+  {
+   "id": "fa13-04",
+   "nivel": "A1",
+   "palavra": "largo",
+   "f": "Mi hermana tiene el pelo largo.",
+   "pt": "A minha irmã tem o cabelo comprido.",
+   "o": [
+    "liso",
+    "largo",
+    "comprido"
+   ],
+   "c": 2,
+   "e": "Largo mede o comprimento. Para a largura, a palavra é ancho.",
+   "par": {
+    "t": "ancho",
+    "pt": "largo",
+    "f": "El río es muy ancho."
+   }
+  },
+  {
+   "id": "fa13-05",
+   "nivel": "A1",
+   "palavra": "rojo",
+   "f": "Mi carro es rojo.",
+   "pt": "O meu carro é vermelho.",
+   "o": [
+    "preto",
+    "vermelho",
+    "roxo"
+   ],
+   "c": 1,
+   "e": "Rojo é a cor do sangue e do tomate. Roxo é morado.",
+   "par": {
+    "t": "morado",
+    "pt": "roxo",
+    "f": "Quiero el vestido morado."
+   }
+  },
+  {
+   "id": "fa13-06",
+   "nivel": "A1",
+   "palavra": "escoba",
+   "f": "¿Dónde está la escoba? El piso está sucio.",
+   "pt": "Onde está a vassoura? O chão está sujo.",
+   "o": [
+    "vassoura",
+    "escova",
+    "lixeira"
+   ],
+   "c": 0,
+   "e": "A escoba varre o chão. A de dentes e a de cabelo são cepillo.",
+   "par": {
+    "t": "cepillo",
+    "pt": "escova",
+    "f": "Necesito un cepillo de dientes."
+   }
+  },
+  {
+   "id": "fa13-07",
+   "nivel": "A1",
+   "palavra": "cena",
+   "f": "La cena está lista.",
+   "pt": "O jantar está pronto.",
+   "o": [
+    "jantar",
+    "cena",
+    "conta"
+   ],
+   "c": 0,
+   "e": "Cena é a refeição da noite. A cena do filme é escena.",
+   "par": {
+    "t": "escena",
+    "pt": "cena",
+    "f": "La última escena es muy triste."
+   }
+  },
+  {
+   "id": "fa13-08",
+   "nivel": "A1",
+   "palavra": "taza",
+   "f": "Una taza de café, por favor.",
+   "pt": "Uma xícara de café, por favor.",
+   "o": [
+    "taça",
+    "garrafa",
+    "xícara"
+   ],
+   "c": 2,
+   "e": "Taza tem asa e serve café ou chá. Vinho se bebe em copa.",
+   "par": {
+    "t": "copa",
+    "pt": "taça",
+    "f": "Una copa de vino, por favor."
+   }
+  },
+  {
+   "id": "fa13-09",
+   "nivel": "A1",
+   "palavra": "pastel",
+   "f": "Compré un pastel para tu cumpleaños.",
+   "pt": "Comprei um bolo para o seu aniversário.",
+   "o": [
+    "pastel",
+    "presente",
+    "bolo"
+   ],
+   "c": 2,
+   "e": "Pastel é o bolo doce, de festa. O salgado com recheio é empanada.",
+   "par": {
+    "t": "empanada",
+    "pt": "pastel",
+    "f": "Quiero una empanada de carne."
+   }
+  },
+  {
+   "id": "fa13-10",
+   "nivel": "A1",
+   "palavra": "flaco",
+   "f": "Mi perro está muy flaco.",
+   "pt": "O meu cachorro está muito magro.",
+   "o": [
+    "magro",
+    "fraco",
+    "velho"
+   ],
+   "c": 0,
+   "e": "Flaco fala do peso. Quem está sem força está débil.",
+   "par": {
+    "t": "débil",
+    "pt": "fraco",
+    "f": "Estoy débil después de la gripe."
+   }
+  },
+  {
+   "id": "fa13-11",
+   "nivel": "A1",
+   "palavra": "pronto",
+   "f": "Volvemos pronto.",
+   "pt": "Voltamos logo.",
+   "o": [
+    "juntos",
+    "logo",
+    "pronto"
+   ],
+   "c": 1,
+   "e": "Pronto fala de tempo: daqui a pouco. O que está pronto está listo.",
+   "par": {
+    "t": "listo",
+    "pt": "pronto",
+    "f": "El almuerzo está listo."
+   }
+  },
+  {
+   "id": "fa13-12",
+   "nivel": "A2",
+   "palavra": "exquisita",
+   "f": "La sopa está exquisita.",
+   "pt": "A sopa está deliciosa.",
+   "o": [
+    "esquisita",
+    "deliciosa",
+    "fria"
+   ],
+   "c": 1,
+   "e": "Exquisito é elogio: muito gostoso. O que é esquisito é raro.",
+   "par": {
+    "t": "rara",
+    "pt": "esquisita",
+    "f": "¡Qué sopa más rara!"
+   }
+  },
+  {
+   "id": "fa13-13",
+   "nivel": "A2",
+   "palavra": "polvo",
+   "f": "Hay mucho polvo encima de la mesa.",
+   "pt": "Tem muita poeira em cima da mesa.",
+   "o": [
+    "comida",
+    "polvo",
+    "poeira"
+   ],
+   "c": 2,
+   "e": "Polvo é o pó que se junta nos móveis. O bicho do mar é pulpo.",
+   "par": {
+    "t": "pulpo",
+    "pt": "polvo",
+    "f": "El pulpo vive en el mar."
+   }
+  },
+  {
+   "id": "fa13-14",
+   "nivel": "A2",
+   "palavra": "Todavía",
+   "f": "Todavía no tengo hambre.",
+   "pt": "Ainda não estou com fome.",
+   "o": [
+    "todavia",
+    "quase",
+    "ainda"
+   ],
+   "c": 2,
+   "e": "Todavía quer dizer ainda. Para ligar ideias contrárias, use sin embargo.",
+   "par": {
+    "t": "sin embargo",
+    "pt": "todavia",
+    "f": "Llueve; sin embargo, vamos a salir."
+   }
+  },
+  {
+   "id": "fa13-15",
+   "nivel": "A2",
+   "palavra": "sitio",
+   "f": "Este sitio es muy tranquilo.",
+   "pt": "Este lugar é muito tranquilo.",
+   "o": [
+    "lugar",
+    "horário",
+    "sítio"
+   ],
+   "c": 0,
+   "e": "Sitio é qualquer lugar. A propriedade no campo é finca.",
+   "par": {
+    "t": "finca",
+    "pt": "sítio",
+    "f": "Mis abuelos viven en una finca."
+   }
+  },
+  {
+   "id": "fa13-16",
+   "nivel": "A2",
+   "palavra": "zurdo",
+   "f": "Mi hermano es zurdo: escribe con la izquierda.",
+   "pt": "O meu irmão é canhoto: escreve com a esquerda.",
+   "o": [
+    "surdo",
+    "canhoto",
+    "tímido"
+   ],
+   "c": 1,
+   "e": "Zurdo usa a mão esquerda. Quem não ouve é sordo.",
+   "par": {
+    "t": "sordo",
+    "pt": "surdo",
+    "f": "Mi abuelo es un poco sordo."
+   }
+  },
+  {
+   "id": "fa13-17",
+   "nivel": "A2",
+   "palavra": "embarazada",
+   "f": "Mi prima está embarazada.",
+   "pt": "A minha prima está grávida.",
+   "o": [
+    "grávida",
+    "embaraçada",
+    "doente"
+   ],
+   "c": 0,
+   "e": "Embarazada espera um bebê. Quem está com vergonha está avergonzada.",
+   "par": {
+    "t": "avergonzada",
+    "pt": "embaraçada",
+    "f": "Estoy avergonzada por mi error."
+   }
+  },
+  {
+   "id": "fa13-18",
+   "nivel": "A2",
+   "palavra": "pegar",
+   "f": "Voy a pegar la foto en el cuaderno.",
+   "pt": "Vou colar a foto no caderno.",
+   "o": [
+    "pegar",
+    "colar",
+    "procurar"
+   ],
+   "c": 1,
+   "e": "Pegar é grudar com cola. Para o ônibus, o espanhol usa tomar.",
+   "par": {
+    "t": "tomar",
+    "pt": "pegar",
+    "f": "Voy a tomar el autobús."
+   }
+  },
+  {
+   "id": "fa13-19",
+   "nivel": "A2",
+   "palavra": "cuello",
+   "f": "Me duele el cuello.",
+   "pt": "O meu pescoço está doendo.",
+   "o": [
+    "pescoço",
+    "coelho",
+    "joelho"
+   ],
+   "c": 0,
+   "e": "O cuello segura a cabeça. O coelho é conejo.",
+   "par": {
+    "t": "conejo",
+    "pt": "coelho",
+    "f": "El conejo come zanahorias."
+   }
+  },
+  {
+   "id": "fa13-20",
+   "nivel": "A2",
+   "palavra": "brincar",
+   "f": "No puedes brincar en la cama.",
+   "pt": "Você não pode pular na cama.",
+   "o": [
+    "brincar",
+    "comer",
+    "pular"
+   ],
+   "c": 2,
+   "e": "Brincar é dar saltos. O que a criança faz com brinquedos é jugar.",
+   "par": {
+    "t": "jugar",
+    "pt": "brincar",
+    "f": "Los niños quieren jugar en el parque."
+   }
+  },
+  {
+   "id": "fa13-21",
+   "nivel": "A2",
+   "palavra": "acuerdo",
+   "f": "No me acuerdo de su nombre.",
+   "pt": "Não me lembro do nome dele.",
+   "o": [
+    "canso",
+    "lembro",
+    "acordo"
+   ],
+   "c": 1,
+   "e": "Acordarse é lembrar. Sair do sono é despertarse.",
+   "par": {
+    "t": "me despierto",
+    "pt": "acordo",
+    "f": "Me despierto a las seis."
+   }
+  },
+  {
+   "id": "fa13-22",
+   "nivel": "A2",
+   "palavra": "rato",
+   "f": "Espera un rato, por favor.",
+   "pt": "Espere um pouco, por favor.",
+   "o": [
+    "pouco",
+    "rato",
+    "colega"
+   ],
+   "c": 0,
+   "e": "Un rato é um tempo curto. O animal é ratón.",
+   "par": {
+    "t": "ratón",
+    "pt": "rato",
+    "f": "El gato mira al ratón."
+   }
+  },
+  {
+   "id": "fa13-23",
+   "nivel": "A2",
+   "palavra": "salsa",
+   "f": "La salsa está muy picante.",
+   "pt": "O molho está muito apimentado.",
+   "o": [
+    "salsa",
+    "carne",
+    "molho"
+   ],
+   "c": 2,
+   "e": "Salsa é qualquer molho. O tempero verde é perejil.",
+   "par": {
+    "t": "perejil",
+    "pt": "salsa",
+    "f": "Ponle perejil a la sopa."
+   }
+  },
+  {
+   "id": "fa13-24",
+   "nivel": "A2",
+   "palavra": "cola",
+   "f": "Hay una cola enorme en el banco.",
+   "pt": "Tem uma fila enorme no banco.",
+   "o": [
+    "cola",
+    "fila",
+    "porta"
+   ],
+   "c": 1,
+   "e": "Cola é a fila de gente. O que gruda papel é pegamento.",
+   "par": {
+    "t": "pegamento",
+    "pt": "cola",
+    "f": "Necesito pegamento para el papel."
+   }
+  },
+  {
+   "id": "fa13-25",
+   "nivel": "A2",
+   "palavra": "carpeta",
+   "f": "Guarda los papeles en la carpeta.",
+   "pt": "Guarde os papéis na pasta.",
+   "o": [
+    "carpete",
+    "pasta",
+    "gaveta"
+   ],
+   "c": 1,
+   "e": "A carpeta guarda papéis ou arquivos. O que cobre o chão é alfombra.",
+   "par": {
+    "t": "alfombra",
+    "pt": "carpete",
+    "f": "La alfombra de la sala es nueva."
+   }
+  },
+  {
+   "id": "fa13-26",
+   "nivel": "A2",
+   "palavra": "balcón",
+   "f": "Tomamos café en el balcón.",
+   "pt": "Tomamos café na sacada.",
+   "o": [
+    "sacada",
+    "balcão",
+    "quintal"
+   ],
+   "c": 0,
+   "e": "Balcón fica do lado de fora da janela. O da loja é mostrador.",
+   "par": {
+    "t": "mostrador",
+    "pt": "balcão",
+    "f": "Pague en el mostrador, por favor."
+   }
+  },
+  {
+   "id": "fa13-27",
+   "nivel": "A2",
+   "palavra": "enojada",
+   "f": "Ana está enojada conmigo.",
+   "pt": "A Ana está brava comigo.",
+   "o": [
+    "contente",
+    "enjoada",
+    "brava"
+   ],
+   "c": 2,
+   "e": "Enojada é com raiva. Quem enjoa no barco está mareada.",
+   "par": {
+    "t": "mareada",
+    "pt": "enjoada",
+    "f": "Estoy mareada por el viaje."
+   }
+  },
+  {
+   "id": "fa13-28",
+   "nivel": "B1",
+   "palavra": "crianza",
+   "f": "La crianza de los hijos exige paciencia.",
+   "pt": "A criação dos filhos exige paciência.",
+   "o": [
+    "criança",
+    "criação",
+    "mesada"
+   ],
+   "c": 1,
+   "e": "Crianza é o ato de criar os filhos. A criança é niño ou niña.",
+   "par": {
+    "t": "niña",
+    "pt": "criança",
+    "f": "La niña duerme en el sofá."
+   }
+  },
+  {
+   "id": "fa13-29",
+   "nivel": "B1",
+   "palavra": "Extraño",
+   "f": "Extraño mucho a mi familia.",
+   "pt": "Sinto muita saudade da minha família.",
+   "o": [
+    "visito",
+    "estranho",
+    "sinto saudade"
+   ],
+   "c": 2,
+   "e": "Extrañar a alguien é sentir falta da pessoa. Achar estranho é parecer raro.",
+   "par": {
+    "t": "me parece raro",
+    "pt": "estranho",
+    "f": "Me parece raro su silencio."
+   }
+  },
+  {
+   "id": "fa13-30",
+   "nivel": "B1",
+   "palavra": "tires",
+   "f": "No tires ese papel, es importante.",
+   "pt": "Não jogue fora esse papel, é importante.",
+   "o": [
+    "jogue fora",
+    "dobre",
+    "tire"
+   ],
+   "c": 0,
+   "e": "Tirar é jogar, até no lixo. Para tirar de um lugar, use sacar.",
+   "par": {
+    "t": "saques",
+    "pt": "tire",
+    "f": "No saques las manos del volante."
+   }
+  },
+  {
+   "id": "fa13-31",
+   "nivel": "B1",
+   "palavra": "late",
+   "f": "El corazón me late muy rápido.",
+   "pt": "O meu coração está batendo muito rápido.",
+   "o": [
+    "dói",
+    "late",
+    "bate"
+   ],
+   "c": 2,
+   "e": "O coração late, ou seja, bate. O cachorro ladra.",
+   "par": {
+    "t": "ladra",
+    "pt": "late",
+    "f": "El perro ladra toda la noche."
+   }
+  },
+  {
+   "id": "fa13-32",
+   "nivel": "B1",
+   "palavra": "reto",
+   "f": "Aprender chino es un gran reto.",
+   "pt": "Aprender chinês é um grande desafio.",
+   "o": [
+    "desafio",
+    "prazer",
+    "reto"
+   ],
+   "c": 0,
+   "e": "Reto é o que põe você à prova. O caminho sem curva é recto.",
+   "par": {
+    "t": "recto",
+    "pt": "reto",
+    "f": "El camino es largo y recto."
+   }
+  },
+  {
+   "id": "fa13-33",
+   "nivel": "B1",
+   "palavra": "firma",
+   "f": "Falta tu firma en el contrato.",
+   "pt": "Falta a sua assinatura no contrato.",
+   "o": [
+    "data",
+    "assinatura",
+    "firma"
+   ],
+   "c": 1,
+   "e": "Aqui, firma é o nome escrito à mão. O lugar de trabalho é empresa.",
+   "par": {
+    "t": "empresa",
+    "pt": "firma",
+    "f": "Trabajo en una empresa pequeña."
+   }
+  },
+  {
+   "id": "fa13-34",
+   "nivel": "B1",
+   "palavra": "suceso",
+   "f": "El periódico habla del suceso de anoche.",
+   "pt": "O jornal fala do acontecimento de ontem à noite.",
+   "o": [
+    "acontecimento",
+    "sucesso",
+    "clima"
+   ],
+   "c": 0,
+   "e": "Suceso é algo que aconteceu. Quando dá muito certo, é éxito.",
+   "par": {
+    "t": "éxito",
+    "pt": "sucesso",
+    "f": "La película fue un éxito."
+   }
+  },
+  {
+   "id": "fa13-35",
+   "nivel": "B1",
+   "palavra": "grasa",
+   "f": "Esta carne tiene mucha grasa.",
+   "pt": "Esta carne tem muita gordura.",
+   "o": [
+    "pimenta",
+    "graça",
+    "gordura"
+   ],
+   "c": 2,
+   "e": "Grasa é a gordura da comida ou do corpo. Graça é gracia.",
+   "par": {
+    "t": "gracia",
+    "pt": "graça",
+    "f": "Su broma no tiene gracia."
+   }
+  },
+  {
+   "id": "fa13-36",
+   "nivel": "B1",
+   "palavra": "desarrolla",
+   "f": "La empresa desarrolla programas para escuelas.",
+   "pt": "A empresa desenvolve programas para escolas.",
+   "o": [
+    "vende",
+    "desenvolve",
+    "desenrola"
+   ],
+   "c": 1,
+   "e": "Desarrollar é fazer crescer ou criar. Abrir um rolo é desenrollar.",
+   "par": {
+    "t": "desenrolla",
+    "pt": "desenrola",
+    "f": "El vendedor desenrolla la alfombra."
+   }
+  },
+  {
+   "id": "fa13-37",
+   "nivel": "B2",
+   "palavra": "ganancia",
+   "f": "La ganancia de la tienda bajó este mes.",
+   "pt": "O lucro da loja caiu este mês.",
+   "o": [
+    "aluguel",
+    "ganância",
+    "lucro"
+   ],
+   "c": 2,
+   "e": "Ganancia é o dinheiro que sobra no negócio. A ganância é codicia.",
+   "par": {
+    "t": "codicia",
+    "pt": "ganância",
+    "f": "La codicia lo dejó sin amigos."
+   }
+  },
+  {
+   "id": "fa13-38",
+   "nivel": "B2",
+   "palavra": "concertar",
+   "f": "Quiero concertar una cita con la doctora.",
+   "pt": "Quero marcar uma consulta com a doutora.",
+   "o": [
+    "cancelar",
+    "consertar",
+    "marcar"
+   ],
+   "c": 2,
+   "e": "Concertar é combinar dia e hora. Para o que quebrou, use arreglar.",
+   "par": {
+    "t": "arreglar",
+    "pt": "consertar",
+    "f": "Tengo que arreglar la bicicleta."
+   }
+  },
+  {
+   "id": "fa13-39",
+   "nivel": "B2",
+   "palavra": "vago",
+   "f": "Mi primo es un vago: nunca busca trabajo.",
+   "pt": "O meu primo é um preguiçoso: nunca procura trabalho.",
+   "o": [
+    "azarado",
+    "preguiçoso",
+    "vago"
+   ],
+   "c": 1,
+   "e": "Vago é quem foge do trabalho. O lugar vago está libre.",
+   "par": {
+    "t": "libre",
+    "pt": "vago",
+    "f": "¿Este asiento está libre?"
+   }
+  },
+  {
+   "id": "fa13-40",
+   "nivel": "B2",
+   "palavra": "Logró",
+   "f": "Logró convencer a su jefe.",
+   "pt": "Conseguiu convencer o chefe.",
+   "o": [
+    "conseguiu",
+    "lograu",
+    "evitou"
+   ],
+   "c": 0,
+   "e": "Lograr é alcançar o que se queria. Lograr alguém é engañar.",
+   "par": {
+    "t": "engañó",
+    "pt": "lograu",
+    "f": "El vendedor engañó a sus clientes."
+   }
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "ex": "sonidos",
+ "titulo": "Sons que mudam a palavra",
+ "motor": "pares",
+ "frente": "estudar",
+ "como": "Qual das duas você ouviu?",
+ "itens": [
+  {
+   "id": "r-rr",
+   "titulo": "r × rr",
+   "dica": "Um r entre vogais é um toque só da língua; rr vibra várias vezes.",
+   "pares": [
+    [
+     "pero",
+     "perro"
+    ],
+    [
+     "caro",
+     "carro"
+    ],
+    [
+     "coro",
+     "corro"
+    ],
+    [
+     "cero",
+     "cerro"
+    ],
+    [
+     "para",
+     "parra"
+    ],
+    [
+     "moro",
+     "morro"
+    ],
+    [
+     "ahora",
+     "ahorra",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "j-rr",
+   "titulo": "j × rr",
+   "dica": "O j raspa atrás, como o rr de muitos brasileiros. O rr vibra na ponta da língua, e o r inicial também.",
+   "pares": [
+    [
+     "jota",
+     "rota"
+    ],
+    [
+     "jamón",
+     "Ramón"
+    ],
+    [
+     "bajo",
+     "barro"
+    ],
+    [
+     "paja",
+     "parra"
+    ],
+    [
+     "juego",
+     "ruego"
+    ],
+    [
+     "tajo",
+     "tarro"
+    ],
+    [
+     "mojo",
+     "morro",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "j-g",
+   "titulo": "j × g",
+   "dica": "O j é só ar que raspa. O g entre vogais é suave e tem voz.",
+   "pares": [
+    [
+     "hijo",
+     "higo"
+    ],
+    [
+     "ajo",
+     "hago"
+    ],
+    [
+     "paja",
+     "paga"
+    ],
+    [
+     "jarra",
+     "garra"
+    ],
+    [
+     "majo",
+     "mago"
+    ],
+    [
+     "bajo",
+     "vago"
+    ],
+    [
+     "jota",
+     "gota",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "l-r",
+   "titulo": "l × r depois de consoante",
+   "dica": "No l a ponta da língua fica parada no céu da boca; no r ela bate uma vez e solta.",
+   "pares": [
+    [
+     "blinda",
+     "brinda"
+    ],
+    [
+     "habla",
+     "abra"
+    ],
+    [
+     "flota",
+     "frota"
+    ],
+    [
+     "plaga",
+     "Praga"
+    ],
+    [
+     "flanco",
+     "franco"
+    ],
+    [
+     "copla",
+     "copra"
+    ],
+    [
+     "plisa",
+     "prisa",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "t-ch",
+   "titulo": "t × ch antes de i",
+   "dica": "Em espanhol, tía não tem o chiado do português: o t fica seco. O chiado é outra letra, o ch.",
+   "pares": [
+    [
+     "tía",
+     "chía"
+    ],
+    [
+     "tico",
+     "chico"
+    ],
+    [
+     "tina",
+     "china"
+    ],
+    [
+     "tic",
+     "chic"
+    ],
+    [
+     "tino",
+     "chino"
+    ],
+    [
+     "tita",
+     "chita"
+    ],
+    [
+     "retina",
+     "rechina",
+     "controle"
+    ]
+   ]
+  }
+ ]
+}
