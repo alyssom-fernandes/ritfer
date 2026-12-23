@@ -80,6 +80,36 @@ const CORRETAS = [
   "I am of Italian descent.",
   "The company was founded in 1990.",
   "I need speed.",
+  // 23/12: as regras novas do passado, da pessoa e do verbo depois de can, don't e have
+  "Yesterday my brother bought a car.",
+  "Yesterday, we were at home.",
+  "Yesterday we have been.",
+  "She is tired from last night.",
+  "It is the same as last year.",
+  "I have pictures from last week.",
+  "Why doesn't he tell me jokes anymore?",
+  "Didn’t your mother teach you to say thank you?",
+  "What's your mother like?",
+  "She helps her mother make breakfast.",
+  "I made my brother go to school.",
+  "The friends of my sister have a dog.",
+  "My mother and my sister have a dog.",
+  "Keep it open.",
+  "I prefer it like that.",
+  "I want to marry somebody like her.",
+  "The can opens easily.",
+  "I do what I can to help you.",
+  "It's a must to see.",
+  "I cannot fell this tree.",
+  "What I did helped a lot.",
+  "The best boss I've had did that twice.",
+  "I have got to go now.",
+  "He who doesn't has already lost.",
+  "I would have gone years ago.",
+  "When you go to Boston, could I go with you?",
+  "Did you live in Boston for a long time?",
+  "I no longer work here.",
+  "She not only works, she studies.",
 ];
 
 /** com erro: a marca esperada (padrão) e, se dado, um pedaço da sugestão */
@@ -118,6 +148,32 @@ const ERRADAS = [
   ["There are many peoples in my city.", "plural", "people"],
   ["The peoples are friendly.", "plural", "people"],
   ["I am of Brazil.", "regencia", "from Brazil"],
+  // 23/12: passavam em silêncio, ou a sugestão ensinava errado ("she goes" para um fato passado)
+  ["Last weekend she go to the party.", "passado", "Last weekend she went"],
+  ["Last weekend she goes to the party.", "passado", "Last weekend she went"],
+  ["She go to the party last weekend.", "passado", "She went to the party last weekend"],
+  ["Yesterday my brother buy a car.", "passado", "Yesterday my brother bought"],
+  ["Yesterday I have a meeting.", "passado", "Yesterday I had"],
+  ["Yesterday, we are at home.", "passado", "Yesterday, we were"],
+  ["Yesterday I'm at home.", "passado", "Yesterday I was"],
+  ["We are at home yesterday.", "passado", "We were at home yesterday"],
+  ["Yesterday I don't go to work.", "passado", "Yesterday I didn't"],
+  ["I don't go to work yesterday.", "passado", "I didn't go to work yesterday"],
+  ["Do you go to the beach yesterday?", "passado", "Did you go to the beach yesterday"],
+  ["I have went to the beach.", "pp-past", "have gone"],
+  ["Have you ever saw this movie?", "pp-past", "Have you ever seen"],
+  ["She can sings.", "auxiliares", "can sing"],
+  ["I will went tomorrow.", "auxiliares", "will go"],
+  ["I must to go.", "modais", "must go"],
+  ["I can to swim.", "modais", "I can swim"],
+  ["She doesn't likes coffee.", "auxiliares", "doesn't like"],
+  ["I no like coffee.", "auxiliares", "I don't like"],
+  ["She no have a car.", "auxiliares", "She doesn't have"],
+  ["I not like coffee.", "auxiliares", "I don't like"],
+  ["My sister have a dog.", "terceira", "My sister has"],
+  ["My sister don't like it.", "terceira", "My sister doesn't"],
+  // o apóstrofo curvo do iPhone
+  ["He don’t like it.", "terceira", "He doesn't"],
 ];
 
 let falhas = 0;
@@ -131,6 +187,16 @@ for (const [f, padrao, sug] of ERRADAS) {
   else if (sug && !a.sugestao.includes(sug)) { falhas++; console.log(`FALHA (sugestão): "${f}" → "${a.sugestao}", esperava conter "${sug}"`); }
 }
 console.log(`${CORRETAS.length} corretas, ${ERRADAS.length} com erro: ${falhas ? `${falhas} falha(s)` : "tudo certo"}`);
+
+// alarme falso, medido: as frases do Tatoeba que estão no app são de gente que fala inglês. As poucas marcas
+// que sobram são erros de verdade delas ("Which movie did you chose") ou usos raros
+{
+  const frases = String(pacote("en").bruto("frases")).split("\n").slice(1).map((l) => l.split("\t")[0]).filter(Boolean);
+  const marcadas = frases.filter((f) => revisar(f).some((a) => a.grau === "erro"));
+  const teto = Math.ceil(frases.length / 5000);
+  if (marcadas.length > teto) { falhas++; console.log(`FALHA (alarme falso): ${marcadas.length} de ${frases.length} frases certas, teto ${teto}, como ${JSON.stringify(marcadas.slice(0, 6))}`); }
+  else console.log(`${frases.length} frases certas do acervo: ${marcadas.length} marcadas (teto ${teto})`);
+}
 
 // o conteúdo dos exercícios: o que a tela precisa para não ficar sem tradução, sem modelo ou injusta
 const EN = pacote("en").ler("pratica"), proprio = (ex) => EN.proprios.find((x) => x.ex === ex).itens;
