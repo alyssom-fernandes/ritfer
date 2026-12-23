@@ -13,7 +13,7 @@ export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 /** a prova do montador usa um conteúdo pequeno, noutra pasta */
 export const CONTEUDO = process.env.RITFER_CONTEUDO ? resolve(process.env.RITFER_CONTEUDO) : join(RAIZ, "conteudo");
 export const NIVEIS = ["A1", "A2", "B1", "B2"];
-export const MOTORES = ["escolha", "duplo", "pares", "tocar", "montar", "escrita"];
+export const MOTORES = ["escolha", "duplo", "pares", "tocar", "montar", "escrita", "ditado", "lacunas"];
 export const FRENTES = ["entender", "produzir", "estudar", "fluencia"];
 /** a opção "—" é "nada": some da frase montada */
 export const NADA = "—";
@@ -58,6 +58,8 @@ export function ler(lingua) {
   const d = { lingua, base, arquivos: [], ficha: existsSync(join(base, "lingua.json")) ? json(join(base, "lingua.json")) : null, textos: [], proprios: [], quebrados: [] };
   const abrir = (rel) => { try { const v = json(join(base, rel)); d.arquivos.push(rel); return v; } catch (e) { d.quebrados.push([rel, e.message]); return null; } };
   for (const f of pasta("textos")) for (const t of abrir("textos/" + f) ?? []) d.textos.push({ ...t, _arq: "textos/" + f });
+  d.livres = [];
+  for (const f of pasta("livres")) for (const t of abrir("livres/" + f) ?? []) d.livres.push({ ...t, _arq: "livres/" + f });
   for (const n of ["contrastes", "dialogos", "situacoes", "perguntas", "ditado", "capacidades"]) d[n] = existsSync(join(base, "pratica", n + ".json")) ? (abrir(`pratica/${n}.json`) ?? []) : [];
   d.sistema = existsSync(join(base, "pratica", "sistema.json")) ? (abrir("pratica/sistema.json") ?? {}) : {};
   for (const k of ["transformar", "corrigir", "natural"]) d.sistema[k] ??= [];
@@ -182,7 +184,7 @@ export function conferir(d, filtro = "") {
     const baixo = " " + (ja ? tudo : tudo.toLowerCase()) + " ";
     for (const w of pal) {
       T(arq, i, w.t, "palavra-chave"); P(arq, i, w.pt, "palavra-chave pt");
-      const alvo = ja ? w.t : String(w.t).toLowerCase();
+      const alvo = ja ? (w.f ?? w.t) : String(w.f ?? w.t).toLowerCase(); // `f`: como a palavra aparece no texto, quando `t` é a forma de dicionário
       const pos = baixo.indexOf(alvo);
       if (pos < 0 || (!ja && !new RegExp(`(?<!\\p{L})${alvo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u").test(baixo))) E(arq, i, `palavra-chave "${w.t}" não está no texto nessa forma`);
     }
@@ -206,7 +208,7 @@ export function conferir(d, filtro = "") {
     id(arq, x, "contraste"); nivel(arq, x); P(arq, x.id, String(x.titulo ?? "").replace(/[^\p{L}\s]/gu, "").replace(/\s+/g, " ").trim(), "titulo"); P(arq, x.id, x.regra, "regra"); absoluta(arq, x.id, x.regra, "regra");
     if (!Array.isArray(x.contraste) || x.contraste.length !== 2) E(arq, x.id, "contraste: [errado, certo]"); else T(arq, x.id, x.contraste[1], "contraste certo");
     const it = x.itens ?? [];
-    if (it.length !== 8) E(arq, x.id, `${it.length} itens (são 8)`);
+    if (it.length < 8 || it.length > 10) E(arq, x.id, `${it.length} itens (de 8 a 10)`);
     if (it.filter((y) => (y.o ?? []).length >= 3).length < 4) E(arq, x.id, "pelo menos 4 itens com três opções");
     it.forEach((y, j) => {
       const i = `${x.id} item ${j + 1}`;
@@ -304,7 +306,7 @@ export function conferir(d, filtro = "") {
         continue;
       }
       if (motor === "escrita") { if (!x.sinal || !x.som) E(arq, x.id, "falta sinal ou som"); continue; }
-      nivel(arq, x); P(arq, x.id, x.pt); explica(arq, x.id, x.e);
+      nivel(arq, x); P(arq, x.id, x.pt); if (motor !== "lacunas") explica(arq, x.id, x.e); // completar de ouvido não pede explicação
       if (motor === "escolha" || motor === "duplo") {
         if (!x.f && !x.pergunta) E(arq, x.id, "falta f ou pergunta");
         if (x.pergunta) P(arq, x.id, x.pergunta, "pergunta");
@@ -314,6 +316,8 @@ export function conferir(d, filtro = "") {
         else (x.o ?? []).forEach((o) => T(arq, x.id, o, "opção"));
         if (x.par) { P(arq, x.id, x.par.pt, "par.pt"); T(arq, x.id, x.par.t, "par.t"); if (x.par.f) T(arq, x.id, x.par.f, "par.f"); }
       }
+      if (motor === "ditado") { T(arq, x.id, x.f, "f"); if (!x.r?.length) E(arq, x.id, "faltam as respostas aceitas"); for (const r of x.r ?? []) T(arq, x.id, r, "r"); }
+      if (motor === "lacunas") { T(arq, x.id, String(x.f).replace(/[[\]]/g, ""), "f"); if (!/\[[^\]]+\]/.test(x.f ?? "")) E(arq, x.id, "nenhuma palavra entre colchetes"); }
       if (motor === "tocar") {
         const alvo = x.palavra ?? x.f; T(arq, x.id, alvo, x.palavra ? "palavra" : "f"); if (x.palavra && x.f) T(arq, x.id, x.f, "f");
         const lim = (s) => String(s).replace(/\s/g, "");

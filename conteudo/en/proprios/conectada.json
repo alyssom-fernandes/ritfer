@@ -1,0 +1,328 @@
+{
+ "ex": "conectada",
+ "titulo": "Fala conectada",
+ "como": "Escreva a frase inteira que você ouviu, sem as reduções.",
+ "frente": "entender",
+ "motor": "ditado",
+ "itens": [
+  {
+   "id": "fc-01",
+   "nivel": "A2",
+   "f": "I’m gonna call you later.",
+   "r": [
+    "I’m going to call you later.",
+    "I’m gonna call you later.",
+    "I am going to call you later."
+   ],
+   "pt": "Vou te ligar mais tarde.",
+   "e": "Na fala rápida, “going to” vira “gonna”."
+  },
+  {
+   "id": "fc-02",
+   "nivel": "A2",
+   "f": "Do you wanna grab some lunch?",
+   "r": [
+    "Do you want to grab some lunch?",
+    "Do you wanna grab some lunch?"
+   ],
+   "pt": "Quer almoçar alguma coisa?",
+   "e": "Na fala rápida, “want to” vira “wanna”."
+  },
+  {
+   "id": "fc-03",
+   "nivel": "A2",
+   "f": "I gotta go now.",
+   "r": [
+    "I’ve got to go now.",
+    "I have got to go now.",
+    "I gotta go now.",
+    "I got to go now.",
+    "I have to go now."
+   ],
+   "pt": "Tenho que ir agora.",
+   "e": "Na fala rápida, “got to” vira “gotta”."
+  },
+  {
+   "id": "fc-04",
+   "nivel": "A2",
+   "f": "What are you gonna do this weekend?",
+   "r": [
+    "What are you going to do this weekend?",
+    "What are you gonna do this weekend?"
+   ],
+   "pt": "O que você vai fazer neste fim de semana?",
+   "e": "Na fala rápida, “going to” vira “gonna”."
+  },
+  {
+   "id": "fc-05",
+   "nivel": "A2",
+   "f": "Did you eat yet?",
+   "r": [
+    "Did you eat yet?"
+   ],
+   "pt": "Você já comeu?",
+   "e": "Na fala rápida, “did you” vira “didja”."
+  },
+  {
+   "id": "fc-06",
+   "nivel": "A2",
+   "f": "Would you like some coffee?",
+   "r": [
+    "Would you like some coffee?"
+   ],
+   "pt": "Você quer um café?",
+   "e": "Na fala rápida, “would you” vira “wouldja”."
+  },
+  {
+   "id": "fc-07",
+   "nivel": "B1",
+   "f": "I should have told you.",
+   "r": [
+    "I should have told you.",
+    "I should’ve told you."
+   ],
+   "pt": "Eu devia ter te contado.",
+   "e": "Na fala rápida, “should have” vira “shoulda”."
+  },
+  {
+   "id": "fc-08",
+   "nivel": "B1",
+   "f": "You could have asked me.",
+   "r": [
+    "You could have asked me.",
+    "You could’ve asked me."
+   ],
+   "pt": "Você podia ter me perguntado.",
+   "e": "Na fala rápida, “could have” vira “coulda”."
+  },
+  {
+   "id": "fc-09",
+   "nivel": "B1",
+   "f": "I would have helped if I’d known.",
+   "r": [
+    "I would have helped if I had known.",
+    "I would’ve helped if I’d known.",
+    "I would have helped if I’d known.",
+    "I would’ve helped if I had known."
+   ],
+   "pt": "Eu teria ajudado se soubesse.",
+   "e": "Na fala rápida, “would have” vira “woulda”; “I had” vira “I’d”."
+  },
+  {
+   "id": "fc-10",
+   "nivel": "A2",
+   "f": "Let me know what you think.",
+   "r": [
+    "Let me know what you think."
+   ],
+   "pt": "Me diga o que você acha.",
+   "e": "Na fala rápida, “let me” vira “lemme”."
+  },
+  {
+   "id": "fc-11",
+   "nivel": "A2",
+   "f": "Give me a second.",
+   "r": [
+    "Give me a second."
+   ],
+   "pt": "Me dá um segundo.",
+   "e": "Na fala rápida, “give me” vira “gimme”."
+  },
+  {
+   "id": "fc-12",
+   "nivel": "A2",
+   "f": "I don’t know what to do.",
+   "r": [
+    "I don’t know what to do."
+   ],
+   "pt": "Não sei o que fazer.",
+   "e": "Na fala rápida, “don’t know” vira “dunno”."
+  },
+  {
+   "id": "fc-13",
+   "nivel": "A2",
+   "f": "What do you mean?",
+   "r": [
+    "What do you mean?"
+   ],
+   "pt": "Como assim?",
+   "e": "Na fala rápida, “what do you” vira “whaddaya”."
+  },
+  {
+   "id": "fc-14",
+   "nivel": "A2",
+   "f": "Where did you put it?",
+   "r": [
+    "Where did you put it?"
+   ],
+   "pt": "Onde você colocou?",
+   "e": "Na fala rápida, “did you” vira “didja”; “put it” vira “pudit”."
+  },
+  {
+   "id": "fc-15",
+   "nivel": "A2",
+   "f": "Got it, thanks.",
+   "r": [
+    "Got it, thanks.",
+    "Got it. Thanks."
+   ],
+   "pt": "Entendi, obrigado.",
+   "e": "Na fala rápida, “got it” vira “godit”."
+  },
+  {
+   "id": "fc-16",
+   "nivel": "A2",
+   "f": "It’s kind of hard to explain.",
+   "r": [
+    "It’s kind of hard to explain.",
+    "It’s kinda hard to explain."
+   ],
+   "pt": "É meio difícil de explicar.",
+   "e": "Na fala rápida, “kind of” vira “kinda”."
+  },
+  {
+   "id": "fc-17",
+   "nivel": "B1",
+   "f": "I have a lot of work to do.",
+   "r": [
+    "I have a lot of work to do.",
+    "I have a lotta work to do."
+   ],
+   "pt": "Tenho muito trabalho para fazer.",
+   "e": "Na fala rápida, “lot of” vira “lotta”."
+  },
+  {
+   "id": "fc-18",
+   "nivel": "A2",
+   "f": "Not at all.",
+   "r": [
+    "Not at all."
+   ],
+   "pt": "De jeito nenhum. (ou: de nada)",
+   "e": "Na fala rápida, “not at all” vira “nada tall”."
+  },
+  {
+   "id": "fc-19",
+   "nivel": "A2",
+   "f": "Did you get a chance to look at it?",
+   "r": [
+    "Did you get a chance to look at it?"
+   ],
+   "pt": "Você teve a chance de dar uma olhada?",
+   "e": "Na fala rápida, “get a” vira “geda”; “at it” vira “adit”."
+  },
+  {
+   "id": "fc-20",
+   "nivel": "A2",
+   "f": "Can I ask you something?",
+   "r": [
+    "Can I ask you something?"
+   ],
+   "pt": "Posso te perguntar uma coisa?",
+   "e": "Na fala rápida, “can I” vira “c’nI”; “ask you” vira “askyou”."
+  },
+  {
+   "id": "fc-21",
+   "nivel": "A2",
+   "f": "We need to talk about it.",
+   "r": [
+    "We need to talk about it."
+   ],
+   "pt": "A gente precisa falar sobre isso.",
+   "e": "Na fala rápida, “need to” vira “needa”; “about it” vira “abowdit”."
+  },
+  {
+   "id": "fc-22",
+   "nivel": "A2",
+   "f": "I’ll be right back.",
+   "r": [
+    "I’ll be right back."
+   ],
+   "pt": "Já volto.",
+   "e": "Na fala rápida, “I’ll” vira “all”."
+  },
+  {
+   "id": "fc-23",
+   "nivel": "A2",
+   "f": "Has she already left?",
+   "r": [
+    "Has she already left?"
+   ],
+   "pt": "Ela já foi embora?",
+   "e": "Na fala rápida, “has she” vira “hashe”."
+  },
+  {
+   "id": "fc-24",
+   "nivel": "A2",
+   "f": "Tell them I’ll be late.",
+   "r": [
+    "Tell them I’ll be late.",
+    "Tell ’em I’ll be late."
+   ],
+   "pt": "Diga a eles que vou me atrasar.",
+   "e": "Na fala rápida, “them” vira “'em”."
+  },
+  {
+   "id": "fc-25",
+   "nivel": "A2",
+   "f": "What’s going on?",
+   "r": [
+    "What’s going on?"
+   ],
+   "pt": "O que está acontecendo?",
+   "e": "Na fala rápida, “what is” vira “what’s”; “going on” vira “goin' on”."
+  },
+  {
+   "id": "fc-26",
+   "nivel": "B1",
+   "f": "I’ve been waiting for an hour.",
+   "r": [
+    "I’ve been waiting for an hour.",
+    "I have been waiting for an hour."
+   ],
+   "pt": "Estou esperando há uma hora.",
+   "e": "Na fala rápida, “for an” vira “feran”."
+  },
+  {
+   "id": "fc-27",
+   "nivel": "B1",
+   "f": "You’re supposed to be here at nine.",
+   "r": [
+    "You’re supposed to be here at nine.",
+    "You are supposed to be here at nine."
+   ],
+   "pt": "Você deveria estar aqui às nove.",
+   "e": "Na fala rápida, “supposed to” vira “supposta”."
+  },
+  {
+   "id": "fc-28",
+   "nivel": "B1",
+   "f": "I used to live there.",
+   "r": [
+    "I used to live there."
+   ],
+   "pt": "Eu morava lá.",
+   "e": "Na fala rápida, “used to” vira “useta”."
+  },
+  {
+   "id": "fc-29",
+   "nivel": "A2",
+   "f": "Why don’t you come with us?",
+   "r": [
+    "Why don’t you come with us?"
+   ],
+   "pt": "Por que você não vem com a gente?",
+   "e": "Na fala rápida, “don’t you” vira “dontcha”."
+  },
+  {
+   "id": "fc-30",
+   "nivel": "A2",
+   "f": "Nice to meet you.",
+   "r": [
+    "Nice to meet you."
+   ],
+   "pt": "Prazer em conhecer você.",
+   "e": "Na fala rápida, “meet you” vira “meechu”."
+  }
+ ]
+}

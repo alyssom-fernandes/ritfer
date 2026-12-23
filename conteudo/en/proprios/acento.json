@@ -1,0 +1,915 @@
+{
+ "ex": "acento",
+ "titulo": "Acento dos cognatos",
+ "como": "Toque na sílaba mais forte.",
+ "frente": "estudar",
+ "motor": "tocar",
+ "itens": [
+  {
+   "id": "comfortable",
+   "nivel": "A2",
+   "palavra": "comfortable",
+   "partes": [
+    "com",
+    "fort",
+    "a",
+    "ble"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "confortável",
+   "e": "Em inglês, a força fica em COM. Em português, em TÁ."
+  },
+  {
+   "id": "vegetable",
+   "nivel": "A2",
+   "palavra": "vegetable",
+   "partes": [
+    "veg",
+    "e",
+    "ta",
+    "ble"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "vegetal",
+   "e": "Em inglês, a força fica em VEG. Em português, em TAL."
+  },
+  {
+   "id": "chocolate",
+   "nivel": "A2",
+   "palavra": "chocolate",
+   "partes": [
+    "choc",
+    "o",
+    "late"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "chocolate",
+   "e": "Em inglês, a força fica em CHOC. Em português, em LA."
+  },
+  {
+   "id": "interesting",
+   "nivel": "A2",
+   "palavra": "interesting",
+   "partes": [
+    "in",
+    "ter",
+    "est",
+    "ing"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "interessante",
+   "e": "Em inglês, a força fica em IN. Em português, em SAN."
+  },
+  {
+   "id": "restaurant",
+   "nivel": "A2",
+   "palavra": "restaurant",
+   "partes": [
+    "res",
+    "tau",
+    "rant"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "restaurante",
+   "e": "Em inglês, a força fica em RES. Em português, em RAN."
+  },
+  {
+   "id": "develop",
+   "nivel": "A2",
+   "palavra": "develop",
+   "partes": [
+    "de",
+    "vel",
+    "op"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "desenvolver",
+   "e": "Em inglês, a força fica em VEL. Em português, em VER."
+  },
+  {
+   "id": "hotel",
+   "nivel": "A2",
+   "palavra": "hotel",
+   "partes": [
+    "ho",
+    "tel"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "hotel",
+   "e": "Em inglês, a força fica em TEL. Em português, em TEL."
+  },
+  {
+   "id": "computer",
+   "nivel": "A2",
+   "palavra": "computer",
+   "partes": [
+    "com",
+    "pu",
+    "ter"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "computador",
+   "e": "Em inglês, a força fica em PU. Em português, em DOR."
+  },
+  {
+   "id": "television",
+   "nivel": "A2",
+   "palavra": "television",
+   "partes": [
+    "tel",
+    "e",
+    "vi",
+    "sion"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "televisão",
+   "e": "Em inglês, a força fica em TEL. Em português, em SÃO."
+  },
+  {
+   "id": "hospital",
+   "nivel": "A2",
+   "palavra": "hospital",
+   "partes": [
+    "hos",
+    "pi",
+    "tal"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "hospital",
+   "e": "Em inglês, a força fica em HOS. Em português, em TAL."
+  },
+  {
+   "id": "animal",
+   "nivel": "A2",
+   "palavra": "animal",
+   "partes": [
+    "an",
+    "i",
+    "mal"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "animal",
+   "e": "Em inglês, a força fica em AN. Em português, em MAL."
+  },
+  {
+   "id": "capital",
+   "nivel": "A2",
+   "palavra": "capital",
+   "partes": [
+    "cap",
+    "i",
+    "tal"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "capital",
+   "e": "Em inglês, a força fica em CAP. Em português, em TAL."
+  },
+  {
+   "id": "important",
+   "nivel": "A2",
+   "palavra": "important",
+   "partes": [
+    "im",
+    "por",
+    "tant"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "importante",
+   "e": "Em inglês, a força fica em POR. Em português, em TAN."
+  },
+  {
+   "id": "photography",
+   "nivel": "A2",
+   "palavra": "photography",
+   "partes": [
+    "pho",
+    "tog",
+    "ra",
+    "phy"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "fotografia",
+   "e": "Em inglês, a força fica em TOG. Em português, em FI."
+  },
+  {
+   "id": "photograph",
+   "nivel": "A2",
+   "palavra": "photograph",
+   "partes": [
+    "pho",
+    "to",
+    "graph"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "foto",
+   "e": "Em photograph, PHO; em photography, a força passa para TOG."
+  },
+  {
+   "id": "economy",
+   "nivel": "A2",
+   "palavra": "economy",
+   "partes": [
+    "e",
+    "con",
+    "o",
+    "my"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "economia",
+   "e": "Em inglês, a força fica em CON. Em português, em MI."
+  },
+  {
+   "id": "different",
+   "nivel": "A2",
+   "palavra": "different",
+   "partes": [
+    "dif",
+    "fer",
+    "ent"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "diferente",
+   "e": "Em inglês, a força fica em DIF. Em português, em REN."
+  },
+  {
+   "id": "family",
+   "nivel": "A2",
+   "palavra": "family",
+   "partes": [
+    "fam",
+    "i",
+    "ly"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "família",
+   "e": "Em inglês, a força fica em FAM. Em português, em MÍ."
+  },
+  {
+   "id": "banana",
+   "nivel": "A2",
+   "palavra": "banana",
+   "partes": [
+    "ba",
+    "na",
+    "na"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "banana",
+   "e": "Em inglês, a força fica em NA. Em português, em NA."
+  },
+  {
+   "id": "museum",
+   "nivel": "A2",
+   "palavra": "museum",
+   "partes": [
+    "mu",
+    "se",
+    "um"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "museu",
+   "e": "Em inglês, a força fica em SE. Em português, em SEU."
+  },
+  {
+   "id": "problem",
+   "nivel": "A2",
+   "palavra": "problem",
+   "partes": [
+    "prob",
+    "lem"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "problema",
+   "e": "Em inglês, a força fica em PROB. Em português, em BLE."
+  },
+  {
+   "id": "celebrate",
+   "nivel": "A2",
+   "palavra": "celebrate",
+   "partes": [
+    "cel",
+    "e",
+    "brate"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "celebrar",
+   "e": "Em inglês, a força fica em CEL. Em português, em BRAR."
+  },
+  {
+   "id": "material",
+   "nivel": "A2",
+   "palavra": "material",
+   "partes": [
+    "ma",
+    "te",
+    "ri",
+    "al"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "material",
+   "e": "Em inglês, a força fica em TE. Em português, em AL."
+  },
+  {
+   "id": "natural",
+   "nivel": "A2",
+   "palavra": "natural",
+   "partes": [
+    "nat",
+    "u",
+    "ral"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "natural",
+   "e": "Em inglês, a força fica em NAT. Em português, em RAL."
+  },
+  {
+   "id": "original",
+   "nivel": "A2",
+   "palavra": "original",
+   "partes": [
+    "o",
+    "rig",
+    "i",
+    "nal"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "original",
+   "e": "Em inglês, a força fica em RIG. Em português, em NAL."
+  },
+  {
+   "id": "event",
+   "nivel": "A2",
+   "palavra": "event",
+   "partes": [
+    "e",
+    "vent"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "evento",
+   "e": "Em inglês, a força fica em VENT. Em português, em VEN."
+  },
+  {
+   "id": "program",
+   "nivel": "A2",
+   "palavra": "program",
+   "partes": [
+    "pro",
+    "gram"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "programa",
+   "e": "Em inglês, a força fica em PRO. Em português, em GRA."
+  },
+  {
+   "id": "moment",
+   "nivel": "A2",
+   "palavra": "moment",
+   "partes": [
+    "mo",
+    "ment"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "momento",
+   "e": "Em inglês, a força fica em MO. Em português, em MEN."
+  },
+  {
+   "id": "secretary",
+   "nivel": "A2",
+   "palavra": "secretary",
+   "partes": [
+    "sec",
+    "re",
+    "tar",
+    "y"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "secretária",
+   "e": "Em inglês, a força fica em SEC. Em português, em TÁ."
+  },
+  {
+   "id": "democracy",
+   "nivel": "A2",
+   "palavra": "democracy",
+   "partes": [
+    "de",
+    "moc",
+    "ra",
+    "cy"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "democracia",
+   "e": "Em inglês, a força fica em MOC. Em português, em CI."
+  },
+  {
+   "id": "psychology",
+   "nivel": "A2",
+   "palavra": "psychology",
+   "partes": [
+    "psy",
+    "chol",
+    "o",
+    "gy"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "psicologia",
+   "e": "Em inglês, a força fica em CHOL. Em português, em GI."
+  },
+  {
+   "id": "biology",
+   "nivel": "A2",
+   "palavra": "biology",
+   "partes": [
+    "bi",
+    "ol",
+    "o",
+    "gy"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "biologia",
+   "e": "Em inglês, a força fica em OL. Em português, em GI."
+  },
+  {
+   "id": "technology",
+   "nivel": "A2",
+   "palavra": "technology",
+   "partes": [
+    "tech",
+    "nol",
+    "o",
+    "gy"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "tecnologia",
+   "e": "Em inglês, a força fica em NOL. Em português, em GI."
+  },
+  {
+   "id": "industry",
+   "nivel": "A2",
+   "palavra": "industry",
+   "partes": [
+    "in",
+    "dus",
+    "try"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "indústria",
+   "e": "Em inglês, a força fica em IN. Em português, em DÚS."
+  },
+  {
+   "id": "character",
+   "nivel": "A2",
+   "palavra": "character",
+   "partes": [
+    "char",
+    "ac",
+    "ter"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "personagem",
+   "e": "Em inglês, a força fica em CHAR. Em português, em NA."
+  },
+  {
+   "id": "product",
+   "nivel": "A2",
+   "palavra": "product",
+   "partes": [
+    "prod",
+    "uct"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "produto",
+   "e": "Em inglês, a força fica em PROD. Em português, em DU."
+  },
+  {
+   "id": "project",
+   "nivel": "A2",
+   "palavra": "project",
+   "partes": [
+    "proj",
+    "ect"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "projeto",
+   "e": "Em inglês, a força fica em PROJ. Em português, em JE."
+  },
+  {
+   "id": "contact",
+   "nivel": "A2",
+   "palavra": "contact",
+   "partes": [
+    "con",
+    "tact"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "contato",
+   "e": "Em inglês, a força fica em CON. Em português, em TA."
+  },
+  {
+   "id": "calendar",
+   "nivel": "A2",
+   "palavra": "calendar",
+   "partes": [
+    "cal",
+    "en",
+    "dar"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "calendário",
+   "e": "Em inglês, a força fica em CAL. Em português, em DÁ."
+  },
+  {
+   "id": "elevator",
+   "nivel": "A2",
+   "palavra": "elevator",
+   "partes": [
+    "el",
+    "e",
+    "va",
+    "tor"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "elevador",
+   "e": "Em inglês, a força fica em EL. Em português, em DOR."
+  },
+  {
+   "id": "excellent",
+   "nivel": "A2",
+   "palavra": "excellent",
+   "partes": [
+    "ex",
+    "cel",
+    "lent"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "excelente",
+   "e": "Em inglês, a força fica em EX. Em português, em LEN."
+  },
+  {
+   "id": "elephant",
+   "nivel": "A2",
+   "palavra": "elephant",
+   "partes": [
+    "el",
+    "e",
+    "phant"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "elefante",
+   "e": "Em inglês, a força fica em EL. Em português, em FAN."
+  },
+  {
+   "id": "crocodile",
+   "nivel": "A2",
+   "palavra": "crocodile",
+   "partes": [
+    "croc",
+    "o",
+    "dile"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "crocodilo",
+   "e": "Em inglês, a força fica em CROC. Em português, em DI."
+  },
+  {
+   "id": "violence",
+   "nivel": "A2",
+   "palavra": "violence",
+   "partes": [
+    "vi",
+    "o",
+    "lence"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "violência",
+   "e": "Em inglês, a força fica em VI. Em português, em LÊN."
+  },
+  {
+   "id": "positive",
+   "nivel": "A2",
+   "palavra": "positive",
+   "partes": [
+    "pos",
+    "i",
+    "tive"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "positivo",
+   "e": "Em inglês, a força fica em POS. Em português, em TI."
+  },
+  {
+   "id": "negative",
+   "nivel": "A2",
+   "palavra": "negative",
+   "partes": [
+    "neg",
+    "a",
+    "tive"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "negativo",
+   "e": "Em inglês, a força fica em NEG. Em português, em TI."
+  },
+  {
+   "id": "government",
+   "nivel": "A2",
+   "palavra": "government",
+   "partes": [
+    "gov",
+    "ern",
+    "ment"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "governo",
+   "e": "Em inglês, a força fica em GOV. Em português, em VER."
+  },
+  {
+   "id": "paragraph",
+   "nivel": "A2",
+   "palavra": "paragraph",
+   "partes": [
+    "par",
+    "a",
+    "graph"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "parágrafo",
+   "e": "Em inglês, a força fica em PAR. Em português, em RÁ."
+  },
+  {
+   "id": "avenue",
+   "nivel": "A2",
+   "palavra": "avenue",
+   "partes": [
+    "av",
+    "e",
+    "nue"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "avenida",
+   "e": "Em inglês, a força fica em AV. Em português, em NI."
+  },
+  {
+   "id": "machine",
+   "nivel": "A2",
+   "palavra": "machine",
+   "partes": [
+    "ma",
+    "chine"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "máquina",
+   "e": "Em inglês, a força fica em CHINE. Em português, em MÁ."
+  },
+  {
+   "id": "academy",
+   "nivel": "A2",
+   "palavra": "academy",
+   "partes": [
+    "a",
+    "cad",
+    "e",
+    "my"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "academia",
+   "e": "Em inglês, a força fica em CAD. Em português, em MI."
+  },
+  {
+   "id": "energy",
+   "nivel": "A2",
+   "palavra": "energy",
+   "partes": [
+    "en",
+    "er",
+    "gy"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "energia",
+   "e": "Em inglês, a força fica em EN. Em português, em GI."
+  },
+  {
+   "id": "category",
+   "nivel": "A2",
+   "palavra": "category",
+   "partes": [
+    "cat",
+    "e",
+    "gor",
+    "y"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "categoria",
+   "e": "Em inglês, a força fica em CAT. Em português, em RI."
+  },
+  {
+   "id": "memory",
+   "nivel": "A2",
+   "palavra": "memory",
+   "partes": [
+    "mem",
+    "o",
+    "ry"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "memória",
+   "e": "Em inglês, a força fica em MEM. Em português, em MÓ."
+  },
+  {
+   "id": "history",
+   "nivel": "A2",
+   "palavra": "history",
+   "partes": [
+    "his",
+    "to",
+    "ry"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "história",
+   "e": "Em inglês, a força fica em HIS. Em português, em TÓ."
+  },
+  {
+   "id": "salary",
+   "nivel": "A2",
+   "palavra": "salary",
+   "partes": [
+    "sal",
+    "a",
+    "ry"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "salário",
+   "e": "Em inglês, a força fica em SAL. Em português, em LÁ."
+  },
+  {
+   "id": "necessary",
+   "nivel": "A2",
+   "palavra": "necessary",
+   "partes": [
+    "nec",
+    "es",
+    "sar",
+    "y"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "necessário",
+   "e": "Em inglês, a força fica em NEC. Em português, em SÁ."
+  },
+  {
+   "id": "organize",
+   "nivel": "A2",
+   "palavra": "organize",
+   "partes": [
+    "or",
+    "gan",
+    "ize"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "organizar",
+   "e": "Em inglês, a força fica em OR. Em português, em ZAR."
+  },
+  {
+   "id": "visit",
+   "nivel": "A2",
+   "palavra": "visit",
+   "partes": [
+    "vis",
+    "it"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "visita",
+   "e": "Em inglês, a força fica em VIS. Em português, em SI."
+  },
+  {
+   "id": "concert",
+   "nivel": "A2",
+   "palavra": "concert",
+   "partes": [
+    "con",
+    "cert"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "concerto",
+   "e": "Em inglês, a força fica em CON. Em português, em CER."
+  }
+ ]
+}
