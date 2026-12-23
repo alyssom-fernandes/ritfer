@@ -23,6 +23,10 @@ const quantos = async (busca) => (await pedir({ m: "buscar", busca, limite: 1 })
 const marca = `r${Date.now().toString(36)}`;
 const A = `Teste ${marca}`, B = `Outro ${marca}`;
 
+// A coleção de demonstração já nasce com o que consertar: 799 cartões têm histórico escrito por SQL, sem o
+// horário da última revisão. Parte de um banco limpo, para o item "verificar" medir só o que o roteiro deixou.
+await pedir({ m: "verificar_banco" });
+
 const b = await motor.launch();
 let falhas = 0, feitos = 0;
 const quer = ([w]) => !process.env.RITFER_LARGURAS || process.env.RITFER_LARGURAS.split(",").includes(String(w));
