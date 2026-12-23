@@ -35,3 +35,4 @@ conteudo/*/dados/
 
 # a lista de falas sem áudio, gerada por montar-lingua.mjs
 conteudo/*/audio/lista.jsonl
+conteudo/*/audio/todas.jsonl

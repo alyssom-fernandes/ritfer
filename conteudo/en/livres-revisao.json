@@ -1,0 +1,578 @@
+{
+ "fora": {
+  "asp-0012_my-village": "inglês errado na origem",
+  "asp-0020_pickpocketer": "inglês errado na origem",
+  "asp-0022_my-baby-boy": "inglês errado na origem",
+  "asp-0026_imagine": "inglês errado na origem",
+  "asp-0029_sniffles-the-crocodile-and-punch-the-butterfly": "mesma história que pb-0097_sniffles-the-crocodile-and-punch-the-butterfly",
+  "asp-0037_king-of-the-birds": "mesma história que pb-0276_king-of-birds",
+  "asp-0046_monkeys-visit-to-the-hunters-home": "inglês errado na origem",
+  "asp-0061_flowers": "inglês errado na origem",
+  "asp-0069_my-new-friends": "inglês errado na origem",
+  "asp-0077_the-bleeding-apple": "mesma história que asp-0300_the-bleeding-apple",
+  "asp-0079_jojo-and-cow": "inglês errado na origem",
+  "asp-0086_things-i-do-at-school": "inglês errado na origem",
+  "asp-0090_huts-in-our-village": "inglês errado na origem",
+  "asp-0092_hare-and-tortoise-again": "mesma história que pb-0098_the-hare-the-tortoise-again",
+  "asp-0104_letter-to-mum-brief-vir-mama": "mesma história que asp-0013_letter-to-mum",
+  "asp-0114_the-cat-and-the-rats": "inglês errado na origem",
+  "asp-0116_wamange-the-weak-man": "inglês errado na origem",
+  "asp-0122_i-love-to-read": "inglês errado na origem",
+  "asp-0128_the-girl-who-played": "inglês errado na origem",
+  "asp-0131_fun-at-the-farm": "inglês errado na origem",
+  "asp-0135_monkey-eats-his-own-tail": "inglês errado na origem",
+  "asp-0142_the-boy-who-would-not-listen": "inglês errado na origem",
+  "asp-0145_inyang-and-the-bird": "inglês errado na origem",
+  "asp-0146_my-first-trip-to-kampala": "inglês errado na origem",
+  "asp-0155_the-jungle-school": "mesma história que pb-0037_the-jungle-school",
+  "asp-0163_a-dog": "inglês errado na origem",
+  "asp-0171_the-boy-who-played": "inglês errado na origem",
+  "asp-0180_vayu-the-wind": "mesma história que pb-0003_vayu-the-wind",
+  "asp-0191_what-will-i-use-to-travel": "inglês errado na origem",
+  "asp-0205_sound-aaa": "inglês errado na origem",
+  "asp-0208_inyang-and-the-bird": "inglês errado na origem",
+  "asp-0209_greedy-mairu": "inglês errado na origem",
+  "asp-0218_grandmother-and-the-smelly-girl": "inglês errado na origem",
+  "asp-0225_clever-goats": "inglês errado na origem",
+  "asp-0239_namorutunga": "mesma história que asp-0080_namoratunga",
+  "asp-0244_the-girl-with-one-breast": "violência contra a mulher, sem nada que a situe",
+  "asp-0246_the-happy-revival": "inglês errado na origem",
+  "asp-0258_the-animals-of-uganda": "inglês errado na origem",
+  "asp-0259_a-king-finds-a-husband-for-his-princess": "inglês errado na origem",
+  "asp-0266_bunty-and-bubbly": "mesma história que pb-0047_bunty-and-bubbly",
+  "asp-0279_rat-and-frog": "inglês errado na origem",
+  "asp-0307_thandi-misses-her-school-bus": "inglês errado na origem",
+  "asp-0308_the-honeyguides-revenge": "mesma história que asp-0072_the-honeyguides-revenge",
+  "asp-0317_a-king-finds-a-husband-for-his-princess-wiwo": "inglês errado na origem",
+  "asp-0319_teacher-mulongo": "inglês errado na origem",
+  "asp-0325_rat-and-frog": "inglês errado na origem",
+  "asp-0330_a-greedy-boy": "inglês errado na origem",
+  "asp-0334_the-frog-and-the-lizard": "inglês errado na origem",
+  "asp-0340_the-happy-revival": "inglês errado na origem",
+  "asp-0344_how-tembe-spends-her-day-in-life": "inglês errado na origem",
+  "asp-0353_a-naughty-girl": "inglês errado na origem",
+  "asp-0357_mwari-and-the-ogre": "inglês errado na origem",
+  "asp-0359_my-dog": "inglês errado na origem",
+  "asp-0363_the-banana-thieves": "inglês errado na origem",
+  "pb-0053_the-moon-and-the-cap": "mesma história que asp-0149_the-moon-and-the-cap",
+  "pb-0072_happy-and-sad-tell-me-now-series": "mesma história que asp-0265_tell-me.now-happy-and-sad",
+  "pb-0073_colours-tell-me-now-series": "mesma história que asp-0355_tell-me.now-colours",
+  "pb-0076_paplu-the-giant": "inglês errado na origem",
+  "pb-0108_the-royal-toothache": "inglês errado na origem",
+  "pb-0109_monkey-business-on-stage-kallu-s-world-2": "inglês errado na origem",
+  "pb-0143_the-lantern-queen": "inglês errado na origem",
+  "pb-0145_the-jolly-juggler": "inglês errado na origem",
+  "pb-0147_mili-s-birthday-celebration": "inglês errado na origem",
+  "pb-0148_booboo-sings-for-vihaan": "inglês errado na origem",
+  "pb-0154_the-princess-and-the-veggy-lion": "inglês errado na origem",
+  "pb-0155_when-percy-said-sorry": "inglês errado na origem",
+  "pb-0159_the-puppy-that-did-not-bark": "inglês errado na origem",
+  "pb-0160_preetha-aunty-my-teacher": "inglês errado na origem",
+  "pb-0161_the-cave-party": "inglês errado na origem",
+  "pb-0162_climb-and-hop": "inglês errado na origem",
+  "pb-0164_the-horrible-crocobots": "inglês errado na origem",
+  "pb-0165_the-story-pooping-cat": "inglês errado na origem",
+  "pb-0168_my-anti-litter-poem": "inglês errado na origem",
+  "pb-0169_eat-and-share": "inglês errado na origem",
+  "pb-0173_fun-with-balloon": "inglês errado na origem",
+  "pb-0174_my-friend-trace-roger-the-robot": "inglês errado na origem",
+  "pb-0175_don-t-get-scared-try": "inglês errado na origem",
+  "pb-0176_nadir-s-pet": "inglês errado na origem",
+  "pb-0177_amazing-ants": "inglês errado na origem",
+  "pb-0178_long-water": "inglês errado na origem",
+  "pb-0179_stripey-the-bee": "inglês errado na origem",
+  "pb-0180_the-rainbow-story": "inglês errado na origem",
+  "pb-0181_prakruti": "inglês errado na origem",
+  "pb-0182_animals-are-kind": "inglês errado na origem",
+  "pb-0187_happy-world": "inglês errado na origem",
+  "pb-0188_where-is-my-mother": "inglês errado na origem",
+  "pb-0189_tina-and-the-crazy-animal": "inglês errado na origem",
+  "pb-0191_richard-s-unlucky-day": "inglês errado na origem",
+  "pb-0192_the-disaster": "inglês errado na origem",
+  "pb-0193_timmi-s-dream": "inglês errado na origem",
+  "pb-0194_dadhi-s-crazy-specatal-day": "inglês errado na origem",
+  "pb-0195_the-party": "inglês errado na origem",
+  "pb-0196_mr-fish-won-t-talk": "inglês errado na origem",
+  "pb-0197_the-race": "inglês errado na origem",
+  "pb-0199_the-magical-zoo": "inglês errado na origem",
+  "pb-0200_the-unusual-rainmaking-duet": "inglês errado na origem",
+  "pb-0201_the-brave-girl": "inglês errado na origem",
+  "pb-0202_sheela-learns-to-make-friends": "inglês errado na origem",
+  "pb-0203_the-train-journey": "inglês errado na origem",
+  "pb-0205_golu-detective": "inglês errado na origem",
+  "pb-0206_the-duet-of-rainmakers": "inglês errado na origem",
+  "pb-0207_no-tricking-kutti": "inglês errado na origem",
+  "pb-0208_the-brave-kitten": "inglês errado na origem",
+  "pb-0209_the-man-likes-to-sing": "inglês errado na origem",
+  "pb-0212_clean-surroundings-and-keep-bright": "inglês errado na origem",
+  "pb-0213_kalaywani-teacher-class": "inglês errado na origem",
+  "pb-0214_chameleon-life": "inglês errado na origem",
+  "pb-0216_school-going-boy-story": "inglês errado na origem",
+  "pb-0217_the-king-and-his-music": "inglês errado na origem",
+  "pb-0218_monkey-in-the-kitchen": "inglês errado na origem",
+  "pb-0219_be-greater-than-others": "inglês errado na origem",
+  "pb-0220_monkey-and-yummy-mangoes": "inglês errado na origem",
+  "pb-0222_honey-bee-journey": "inglês errado na origem",
+  "pb-0223_mischievous-monkey": "inglês errado na origem",
+  "pb-0224_hoggy-and-ramu": "inglês errado na origem",
+  "pb-0225_naughty-children": "inglês errado na origem",
+  "pb-0226_diwali": "inglês errado na origem",
+  "pb-0227_the-dog": "texto de outra origem, posto lá como próprio",
+  "pb-0228_granny-and-her-bird-friend": "inglês errado na origem",
+  "pb-0229_manya-s-perfect-dress": "inglês errado na origem",
+  "pb-0230_didi-s-knowledge": "inglês errado na origem",
+  "pb-0231_shruti-s-secret-to-winning": "inglês errado na origem",
+  "pb-0232_my-best-friend": "inglês errado na origem",
+  "pb-0233_follow-your-dreams": "inglês errado na origem",
+  "pb-0234_tita": "inglês errado na origem",
+  "pb-0235_shambu-and-the-little-man": "inglês errado na origem",
+  "pb-0236_amma-s-stories": "inglês errado na origem",
+  "pb-0237_the-missing-cat": "inglês errado na origem",
+  "pb-0241_rachel-and-big-ben": "inglês errado na origem",
+  "pb-0242_cute-rat": "inglês errado na origem",
+  "pb-0243_where-is-my-home": "inglês errado na origem",
+  "pb-0244_when-the-wind-blew-today": "inglês errado na origem",
+  "pb-0246_crumbled-tear-laden-walls": "inglês errado na origem",
+  "pb-0247_it-s-bath-time": "inglês errado na origem",
+  "pb-0248_ham-and-lily": "inglês errado na origem",
+  "pb-0250_the-angry-shopkeeper": "inglês errado na origem",
+  "pb-0251_windy-s-adventure": "inglês errado na origem",
+  "pb-0252_the-book-of-poems": "texto de outra origem, posto lá como próprio",
+  "pb-0253_dia-s-favourite-festivals": "inglês errado na origem",
+  "pb-0254_the-magical-jackal": "inglês errado na origem",
+  "pb-0255_the-love-of-art": "inglês errado na origem",
+  "pb-0256_my-juggling-grandma": "inglês errado na origem",
+  "pb-0257_nina-plays-with-the-butterflies": "inglês errado na origem",
+  "pb-0258_gargi-and-soapy": "inglês errado na origem",
+  "pb-0259_treasure-of-deeds": "inglês errado na origem",
+  "pb-0260_guess-this-place-ghost-town": "inglês errado na origem",
+  "pb-0261_aditi-s-trip-to-moon": "inglês errado na origem",
+  "pb-0262_many-bananas": "inglês errado na origem",
+  "pb-0263_hacking-is-life-part-2-the-kid-can-t-be-kidnapped": "inglês errado na origem",
+  "pb-0264_the-perfect-project": "inglês errado na origem",
+  "pb-0265_mittai-lals-sweet-dream": "inglês errado na origem",
+  "pb-0266_intelligent-friends": "inglês errado na origem",
+  "pb-0267_the-little-girl-and-teddy": "inglês errado na origem",
+  "pb-0268_the-girl-and-the-bear": "inglês errado na origem",
+  "pb-0269_hooray-it-s-sunday-time-for-leisure-shower-and-fun-time": "inglês errado na origem",
+  "pb-0270_viva-the-curious-girl": "inglês errado na origem",
+  "pb-0271_best-friends-forever": "inglês errado na origem",
+  "pb-0272_life-s-lighter-moments": "inglês errado na origem",
+  "pb-0273_app-ily-ever-after": "inglês errado na origem",
+  "pb-0274_wonders-of-martina-s-adventure": "inglês errado na origem",
+  "pb-0275_cinderella": "inglês errado na origem",
+  "pb-0277_the-brave-boy": "inglês errado na origem",
+  "pb-0278_queen-s-village": "inglês errado na origem",
+  "pb-0279_croaky-the-frog": "inglês errado na origem",
+  "pb-0280_the-day-of-an-owl": "inglês errado na origem",
+  "pb-0281_abhinav-and-the-cat": "inglês errado na origem",
+  "pb-0282_the-avengers-and-the-age-of-powerful-mach-green-goblin": "inglês errado na origem",
+  "pb-0283_food-makes-everything-better": "inglês errado na origem",
+  "pb-0284_our-earth-is-precious": "inglês errado na origem",
+  "pb-0285_zara": "inglês errado na origem",
+  "pb-0286_the-clever-tortoise-and-the-foolish-fox": "inglês errado na origem",
+  "pb-0287_my-family": "inglês errado na origem",
+  "pb-0288_adventures-of-anna": "inglês errado na origem",
+  "pb-0290_sheema-and-king-kenrykoof": "inglês errado na origem",
+  "pb-0291_akash-s-sweet-lesson-to-brush": "inglês errado na origem",
+  "pb-0292_god": "inglês errado na origem",
+  "pb-0294_truth-alone-triumphs": "inglês errado na origem",
+  "pb-0295_silly-billy-meet-the-ministry-of-petrol-pumps": "inglês errado na origem",
+  "pb-0296_rizwan-and-his-friends-having-fun-in-the-snow": "inglês errado na origem",
+  "pb-0297_holiday-fun": "inglês errado na origem",
+  "pb-0298_inhabitants-of-the-sea": "texto de outra origem, posto lá como próprio",
+  "pb-0300_toothpaste-trouble": "inglês errado na origem",
+  "pb-0301_and-this-is-how-the-earth-got-colour": "inglês errado na origem",
+  "pb-0302_oliver-beats-his-problem": "inglês errado na origem",
+  "pb-0303_my-brother": "inglês errado na origem",
+  "pb-0306_our-easy-escape": "inglês errado na origem",
+  "pb-0307_hyena-and-raven": "mesma história que asp-0170_hyena-and-raven",
+  "pb-0308_starry-and-the-land-of-the-unknown": "inglês errado na origem",
+  "pb-0309_a-kind-boy": "inglês errado na origem",
+  "pb-0310_the-moon-and-the-stars": "inglês errado na origem",
+  "pb-0311_the-huge-beauty": "inglês errado na origem",
+  "pb-0312_the-bizarre-island": "inglês errado na origem",
+  "pb-0313_long-live-friendship-a-humorous-play-for-children": "inglês errado na origem",
+  "pb-0314_loving-family": "inglês errado na origem",
+  "pb-0315_chottu-the-little-boy": "inglês errado na origem",
+  "pb-0316_everything-happens-for-the-good": "inglês errado na origem",
+  "pb-0317_lalu-the-owl": "inglês errado na origem",
+  "pb-0320_the-rabbit-s-kite-tales": "inglês errado na origem",
+  "pb-0321_drigo-lost-in-space": "inglês errado na origem",
+  "pb-0322_the-carpenter-s-last-job": "texto de outra origem, posto lá como próprio",
+  "pb-0323_chhoti-and-bade": "inglês errado na origem",
+  "pb-0325_trip-to-the-dragon-land": "inglês errado na origem",
+  "pb-0328_little-blue-alien": "inglês errado na origem",
+  "pb-0329_the-change": "inglês errado na origem",
+  "pb-0330_eldorado": "inglês errado na origem",
+  "pb-0333_the-indigo-fairy-and-the-lizard": "inglês errado na origem",
+  "pb-0334_kardi": "inglês errado na origem",
+  "pb-0337_jack-and-anny-go-to-space": "inglês errado na origem",
+  "pb-0338_the-birthday-party": "não é uma história: são instruções para o professor",
+  "pb-0339_the-indigo-fairy-and-the-water-buffaloes": "inglês errado na origem",
+  "pb-0340_the-indigo-fairy-and-the-frogs": "inglês errado na origem",
+  "pb-0341_fonky-s-fishy-party": "inglês errado na origem",
+  "pb-0342_unbreakable-frendship": "inglês errado na origem",
+  "pb-0343_a-bear-makes-lasting-memories": "inglês errado na origem",
+  "pb-0344_gabbar-is-back": "inglês errado na origem",
+  "pb-0351_moti-and-mohan": "inglês errado na origem",
+  "pb-0356_life-full-of-dreams": "inglês errado na origem",
+  "pb-0357_sam-the-dragon": "inglês errado na origem",
+  "pb-0358_nanni-s-birthday-gift": "inglês errado na origem",
+  "pb-0361_journey-to-many-lands": "inglês errado na origem",
+  "pb-0362_shriya-and-her-piyali": "inglês errado na origem",
+  "pb-0363_pet-respect": "inglês errado na origem",
+  "pb-0364_talking-tree-of-alpha-town": "inglês errado na origem",
+  "pb-0365_ananya-s-first-story": "inglês errado na origem",
+  "pb-0366_little-madhu-s-dream": "inglês errado na origem",
+  "pb-0367_rupa-s-vacation": "inglês errado na origem",
+  "pb-0370_terrific-trio": "inglês errado na origem",
+  "pb-0372_mango-tango": "inglês errado na origem",
+  "pb-0379_lalu-the-owl": "inglês errado na origem",
+  "pb-0382_crocky-and-friends": "inglês errado na origem",
+  "pb-0383_tintu-s-day-at-garden": "inglês errado na origem",
+  "pb-0389_my-best-friend-and-i": "inglês errado na origem",
+  "pb-0390_browny-the-horse": "inglês errado na origem",
+  "pb-0392_we-don-t-pick-up-dog-family": "inglês errado na origem",
+  "pb-0394_the-big-game": "inglês errado na origem",
+  "pb-0400_nanni-and-the-oil-spill": "inglês errado na origem",
+  "pb-0401_baby-in-the-clouds": "inglês errado na origem",
+  "pb-0403_the-messy-desk": "inglês errado na origem",
+  "pb-0406_a-helping-hand": "inglês errado na origem",
+  "pb-0409_the-wait": "inglês errado na origem",
+  "pb-0413_chimni": "inglês errado na origem",
+  "pb-0415_frog-in-the-movie": "inglês errado na origem",
+  "pb-0418_can-you-smile-when-you-snore": "inglês errado na origem",
+  "pb-0420_amit-and-his-football": "inglês errado na origem",
+  "pb-0421_under-the-sea": "inglês errado na origem",
+  "pb-0422_happy-holi": "inglês errado na origem",
+  "pb-0423_the-mouse-dragon": "inglês errado na origem",
+  "pb-0424_the-moon-and-daisy": "inglês errado na origem",
+  "pb-0427_food-thieves": "inglês errado na origem",
+  "pb-0428_shyamlal-your-work": "inglês errado na origem"
+ },
+ "trocas": {
+  "asp-0032_where-is-the-rat": [
+   [
+    "can not",
+    "cannot"
+   ]
+  ],
+  "asp-0033_the-big-juicy-mango": [
+   [
+    "First comes the flowers",
+    "First come the flowers"
+   ]
+  ],
+  "asp-0040_kato-clever-and-the-big-trouble": [
+   [
+    "wory",
+    "worry"
+   ],
+   [
+    "may be we",
+    "maybe we"
+   ]
+  ],
+  "asp-0082_lion-is-sick": [
+   [
+    "so happy to see, my",
+    "so happy to see you, my"
+   ]
+  ],
+  "asp-0088_young-palinyang": [
+   [
+    "He lead them",
+    "He led them"
+   ]
+  ],
+  "asp-0133_little-badger-goes-to-the-moon": [
+   [
+    "are to small",
+    "are too small"
+   ]
+  ],
+  "asp-0150_disagreement-among-occupations": [
+   [
+    "you would you would not",
+    "you would not"
+   ]
+  ],
+  "asp-0157_children-like-to-play": [
+   [
+    "net ball",
+    "netball"
+   ]
+  ],
+  "asp-0162_hare-and-hyena": [
+   [
+    "a lot food",
+    "a lot of food"
+   ]
+  ],
+  "asp-0203_searching-spirit-spring": [
+   [
+    "villagersgathered",
+    "villagers gathered"
+   ],
+   [
+    "heradventures",
+    "her adventures"
+   ],
+   [
+    "talesof",
+    "tales of"
+   ],
+   [
+    "andeaten",
+    "and eaten"
+   ],
+   [
+    "toshare",
+    "to share"
+   ],
+   [
+    "villagersrejoiced",
+    "villagers rejoiced"
+   ],
+   [
+    "as she a passed",
+    "as she passed"
+   ]
+  ],
+  "asp-0207_the-wise-man": [
+   [
+    "fatherin-law",
+    "father-in-law"
+   ]
+  ],
+  "asp-0220_keeper-and-his-special-nursery": [
+   [
+    "five months’ old",
+    "five months old"
+   ]
+  ],
+  "asp-0238_who-wet-the-bed": [
+   [
+    "to else to blame",
+    "else to blame"
+   ]
+  ],
+  "asp-0270_hare-tricks-tortoise": [
+   [
+    "Tortoises money",
+    "Tortoise’s money"
+   ]
+  ],
+  "asp-0277_friends": [
+   [
+    "hide-andseek",
+    "hide-and-seek"
+   ]
+  ],
+  "asp-0286_swimming": [
+   [
+    "upsidedown",
+    "upside down"
+   ]
+  ],
+  "asp-0295_the-rainbow": [
+   [
+    "a blue windows",
+    "blue windows"
+   ]
+  ],
+  "asp-0306_my-daughter-polar": [
+   [
+    "This my daughter Polar.",
+    "This is my daughter Polar."
+   ],
+   [
+    "Polar tells her friends too",
+    "Polar tells her friends too."
+   ]
+  ],
+  "asp-0329_lazy-anansi": [
+   [
+    "in the mean time",
+    "in the meantime"
+   ]
+  ],
+  "asp-0348_things-i-know": [
+   [
+    "a cock.",
+    "a rooster."
+   ],
+   [
+    "two cocks",
+    "two roosters"
+   ]
+  ],
+  "pb-0004_chuskit-goes-to-school": [
+   [
+    "near by",
+    "nearby"
+   ],
+   [
+    "have to workout",
+    "have to work out"
+   ]
+  ],
+  "pb-0008_my-fish-no-my-fish": [
+   [
+    "for sometime",
+    "for some time"
+   ]
+  ],
+  "pb-0011_sister-sister-where-does-the-sun-go-at-night": [
+   [
+    "That’s were",
+    "That’s where"
+   ]
+  ],
+  "pb-0027_jungle-brew": [
+   [
+    "fly in to the village",
+    "fly into the village"
+   ],
+   [
+    "ap-preciate",
+    "appreciate"
+   ]
+  ],
+  "pb-0043_sister-sister-why-don-t-things-fall-up": [
+   [
+    "fed up of",
+    "fed up with"
+   ]
+  ],
+  "pb-0049_kaka-and-munni-a-folktale-from-punjab": [
+   [
+    "a scissor or",
+    "scissors or"
+   ]
+  ],
+  "pb-0061_lassi-ice-cream-or-falooda": [
+   [
+    "new year’s day for my family",
+    "New Year’s Day for my family"
+   ]
+  ],
+  "pb-0069_the-red-raincoat": [
+   [
+    "No my dear",
+    "No, my dear"
+   ]
+  ],
+  "pb-0070_bani": [
+   [
+    "May be sing",
+    "Maybe sing"
+   ]
+  ],
+  "pb-0079_kallu-s-world-1-in-big-trouble-again": [
+   [
+    "May be I",
+    "Maybe I"
+   ]
+  ],
+  "pb-0082_the-woodcutter-of-gura-a-folktale-from-ethiopia": [
+   [
+    "when yo do",
+    "when you do"
+   ]
+  ],
+  "pb-0090_raza-meets-the-king": [
+   [
+    "cusine",
+    "cuisine"
+   ]
+  ],
+  "pb-0116_wailers-three-a-folktale-from-china": [
+   [
+    "sobbibng",
+    "sobbing"
+   ],
+   [
+    "running nose",
+    "runny nose"
+   ],
+   [
+    "in china",
+    "in China"
+   ]
+  ],
+  "pb-0126_busy-ants": [
+   [
+    "hard working",
+    "hardworking"
+   ]
+  ],
+  "pb-0127_clean-cat": [
+   [
+    "short cuts",
+    "shortcuts"
+   ]
+  ],
+  "pb-0135_singing-in-the-rain": [
+   [
+    "dinosuar",
+    "dinosaur"
+   ]
+  ],
+  "pb-0152_mangoes-for-moidootty": [
+   [
+    "I wont",
+    "I won’t"
+   ],
+   [
+    "simply cant",
+    "simply can’t"
+   ]
+  ],
+  "pb-0170_what-makes-you-special": [
+   [
+    "What’s makes",
+    "What makes"
+   ]
+  ],
+  "pb-0299_how-does-the-toothpaste-get-into-the-tube": [
+   [
+    "A ear bud",
+    "An ear bud"
+   ],
+   [
+    "toothsticks",
+    "tooth sticks"
+   ]
+  ],
+  "pb-0305_the-cloud-dragon": [
+   [
+    "breath fire",
+    "breathe fire"
+   ]
+  ],
+  "pb-0369_karthik-loves-to-read": [
+   [
+    " too?:)",
+    " too?"
+   ]
+  ],
+  "pb-0404_the-mango-pickle": [
+   [
+    "not to good",
+    "not too good"
+   ],
+   [
+    "who’s hearing",
+    "whose hearing"
+   ]
+  ],
+  "pb-0410_inside-the-world-wide-web": [
+   [
+    "fed up of",
+    "fed up with"
+   ]
+  ]
+ }
+}

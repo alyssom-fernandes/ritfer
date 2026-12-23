@@ -3,7 +3,7 @@
 // Licença do script: GNU AGPL-3.0-or-later. O conteúdo leva a licença de cada fonte.
 //
 // Uso: node conteudo/ferramentas/montar-lingua.mjs LINGUA falas  [--levas PASTA]...
-//        escreve conteudo/<l>/audio/lista.jsonl com as falas que ainda não têm áudio
+//        escreve conteudo/<l>/audio/lista.jsonl com as falas que ainda não têm áudio (e, com --todas, todas.jsonl)
 //      node conteudo/ferramentas/montar-lingua.mjs LINGUA montar [--levas PASTA]... [--parcial] [--saida PASTA]
 //        monta o pacote; sem --parcial, para se houver erro no conteúdo ou fala sem áudio
 // --levas: pasta com lotes novos (indice.json e audio-NNN.bin de lotes.mjs). O que já está no pacote
@@ -200,6 +200,10 @@ export function formasDoApp(lingua, formas, dic, tsv, posto = new Map()) {
   return out;
 }
 
+/** Título, saudação e assinatura não têm ponto no fim: cada um fica na sua linha, sem grudar na frase seguinte. */
+const semPonto = (t) => !/[.!?…:;。！？‽」』]$/u.test(t.replace(/[\s"'”’“‘»«)\]）]+$/u, ""));
+const emLinhas = (ps) => ps.flatMap(({ le: _, ...p }) => (p.q ? [p] : p.f.reduce((l, f, i) => { if (!i || semPonto(p.f[i - 1][0])) l.push([]); l.at(-1).push(f); return l; }, []).map((f) => ({ ...p, f }))));
+
 /** Os textos e a prática como vão no pacote: com a aspa da língua, a contagem de palavras e sem as anotações do escritor. */
 export function conteudoDoPacote(lingua, d) {
   // tipografia antes das chaves: o texto da tela é o do pacote
@@ -211,8 +215,8 @@ export function conteudoDoPacote(lingua, d) {
   const quantas = (x) => palavrasDe(lingua, x.paragrafos.flatMap((p) => p.f.map((f) => f[0])).join(lingua === "ja" ? "" : " ")).length;
   return {
     falas,
-    textos: d.textos.map((x) => { const t = limpo(x); delete t.nomes; delete t.vozes; return { ...t, tema: t.tema.replaceAll("-", " "), n: quantas(x) }; }),
-    livres: (d.livres ?? []).map((x) => { const t = limpo(x); delete t.nomes; return { palavras: [], perguntas: [], ...t, n: quantas(x) }; }),
+    textos: d.textos.map((x) => { const t = limpo(x); delete t.nomes; delete t.vozes; t.paragrafos = emLinhas(t.paragrafos); return { ...t, tema: t.tema.replaceAll("-", " "), n: quantas(x) }; }),
+    livres: (d.livres ?? []).map((x) => { const t = limpo(x); delete t.nomes; t.paragrafos = emLinhas(t.paragrafos); return { palavras: [], perguntas: [], ...t, n: quantas(x) }; }),
     pratica: {
       contrastes: d.contrastes.map(limpo), dialogos: d.dialogos.map(limpo), situacoes: d.situacoes.map(limpo),
       sistema: Object.fromEntries(Object.entries(d.sistema).map(([k, l]) => [k, l.map(limpo)])),
@@ -335,6 +339,7 @@ if (process.argv[1]?.replace(/\\/g, "/").endsWith("montar-lingua.mjs")) {
     const novas = falas.filter((f) => !fonte.tem(f.k));
     mkdirSync(join(d.base, "audio"), { recursive: true });
     writeFileSync(join(d.base, "audio", "lista.jsonl"), novas.map(({ caixa, ...f }) => JSON.stringify(f)).join("\n") + "\n");
+    if (resto.includes("--todas")) writeFileSync(join(d.base, "audio", "todas.jsonl"), falas.map(({ caixa, ...f }) => JSON.stringify(f)).join("\n") + "\n");
     const porVoz = {}; for (const f of novas) porVoz[f.voz] = (porVoz[f.voz] ?? 0) + 1;
     console.log(`${falas.length} falas; ${novas.length} sem áudio na lista conteudo/${lingua}/audio/lista.jsonl`, JSON.stringify(porVoz));
   } else if (que === "montar") {

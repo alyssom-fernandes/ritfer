@@ -4,7 +4,7 @@
 //
 // Uso: node conteudo/ferramentas/livres.mjs [--ver ID]     (sem --ver, grava conteudo/en/livres/*.json)
 //
-// Lê dados/acervo/{asp-source,pb-source}/en/*.md (fora do git) e conteudo/en/livres/revisao.json, que diz
+// Lê dados/acervo/{asp-source,pb-source}/en/*.md (fora do git) e conteudo/en/livres-revisao.json, que diz
 // o que ficou de fora e por quê, e o que se corrigiu em cada texto. Os textos que já estão no JSON são os
 // que se refazem: a ferramenta não acrescenta nenhum. O nível, os créditos e o id não mudam.
 //
@@ -20,11 +20,16 @@ const FONTES = { "african-storybook": ["asp-source", "asp"], storyweaver: ["pb-s
 const FIM = /[.!?…:]["”'’)\]]*$|["”]$/;
 export const curvas = (s) => s.replace(/(^|[\s(—])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(“])'(?=\w)/g, "$1‘").replace(/'/g, "’").replace(/‘(em|til|cause)\b/g, "’$1");
 
+/** "everyday" só é uma palavra antes de um nome ("everyday life"); no resto, é "every day" */
+const ADVERBIO = /\b([Ee])veryday\b(?!\s+(?:life|lives|things?|objects?|use|clothes|items?|words?|activit|chores?|tasks?|problems?|language|routine|world|job|stuff|people|food|work|English|part))/g;
 /** Digitação que se acerta sem olhar: marca de itálico, espaço antes da pontuação e falta dele depois, "i" sozinho,
- *  reticências de dois ou cinco pontos, "could'nt". O que depende de sentido vai em revisao.json. */
+ *  reticências de dois ou cinco pontos, "could'nt". O que depende de sentido vai em livres-revisao.json. */
 export const digitacao = (s) => s.replace(/(^|[\s("“])[_*]+(?=\S)/g, "$1").replace(/(\S)[_*]+(?=[\s.,;:!?)"”]|$)/g, "$1")
   .replace(/\.{2,}|…\.+/g, "…").replace(/\s+([,.;:!?…]+)(?=[\s"”'’)]|$)/g, "$1").replace(/([!?])\.(?=[\s"”]|$)/g, "$1").replace(/(?<=[\p{L}\d"”’')])([,;!?])(?=\p{L})/gu, "$1 ").replace(/(\p{Ll}{2})\.(?=\p{Lu}\p{Ll})/gu, "$1. ").replace(/…(?=\p{L})/gu, "… ")
-  .replace(/(^|[\s“"(])i(?=['’](?:m|ll|ve|d)\b|\s+\p{L})/gu, "$1I").replace(/\b(could|did|does|is|was|would|should|has|have|had|do|were|are)['’]nt\b/gi, "$1n't").replace(/,{2,}/g, ",").replace(/([!?])\1{2,}/g, "$1").trim();
+  .replace(/(^|[\s“"(])i(?=['’](?:m|ll|ve|d)\b|\s+\p{L})/gu, "$1I").replace(/\b(could|did|does|is|was|would|should|has|have|had|do|were|are)['’]nt\b/gi, "$1n't").replace(/,{2,}/g, ",").replace(/([!?])\1{2,}/g, "$1")
+  .replace(/´/g, "'").replace(/([!?]["”]),(?=\s)/g, "$1").replace(/\b([oO]['’]) clock\b/g, "$1clock").replace(ADVERBIO, (_, e) => `${e}very day`)
+  .replace(/([.,!?])”(?=\p{L})/gu, (_, p, i, t) => { const a = t.slice(0, i); return a.split("“").length > a.split("”").length ? `${p}” ` : `${p} “`; }).replace(/([.,!?]")(?=\p{Ll})/gu, "$1 ").replace(/([.!?,])“(?=\S)/g, "$1 “").replace(/“\s+/g, "“").replace(/\s+,\s*(?=\p{L})/gu, ", ")
+  .replace(/\b(to|the|a|at|was|is|of|and|before|he|she)\s+\1\b/g, "$1").replace(/(\p{Ll}{2})\.(\p{Ll})(?=\p{Ll}+\s)/gu, (t, a, b) => (/^(?:com|org|net|co)/.test(b) ? t : `${a}. ${b.toUpperCase()}`)).trim();
 
 /** As páginas do livro, cada uma com as suas linhas ("" marca a linha em branco dentro da página). */
 export function paginas(md) {
@@ -54,7 +59,7 @@ export function paragrafos(pags) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const ver = process.argv.includes("--ver") ? process.argv[process.argv.indexOf("--ver") + 1] : null;
-  const rev = existsSync(join(LIVRES, "revisao.json")) ? JSON.parse(readFileSync(join(LIVRES, "revisao.json"), "utf8")) : { fora: {}, trocas: {} };
+  const rev = existsSync(join(LIVRES, "..", "livres-revisao.json")) ? JSON.parse(readFileSync(join(LIVRES, "..", "livres-revisao.json"), "utf8")) : { fora: {}, trocas: {} };
   for (const [nome, [pasta, pre]] of Object.entries(FONTES)) {
     const arq = join(LIVRES, `${nome}.json`), antes = JSON.parse(readFileSync(arq, "utf8")), depois = [];
     let frases = 0, sem = 0;
