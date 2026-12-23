@@ -137,21 +137,34 @@
     });
   });
 
-  let quadro: HTMLIFrameElement;
-  let aparece = $state(false);
+  // Cada desenho do cartão entra num quadro novo, e o de antes fica à vista até ele estar pronto. Trocar o
+  // srcdoc do mesmo quadro é uma navegação: no Safari ela entrava no histórico, e fechar uma folha (que
+  // volta uma entrada) trocava o app inteiro pelo cartão, uma tela branca
+  let serie = 0;
+  const nova = $derived({ n: ++serie, html });
+  let vista = $state.raw<{ n: number; html: string } | null>(null);
+  const folhas = $derived(vista && vista.n !== nova.n ? [vista, nova] : [nova]);
+  /** o quadro mais novo, e a caixa dos dois */
+  let quadro: HTMLIFrameElement | undefined, doQuadro: { n: number; html: string } | null = null;
+  let caixa: HTMLDivElement;
+  function ligarQuadro(el: HTMLIFrameElement, f: { n: number; html: string }) {
+    quadro = el; doQuadro = f;
+    return { destroy() { if (quadro === el) quadro = undefined; } };
+  }
+  let aparece = $state(false), trocou = $state(false);
   // só na montagem e quando a largura muda de faixa: redesenhar a cada pixel recarregaria o quadro
   let largura = $state(360);
   $effect(() => {
-    let alturaVista = quadro?.clientHeight ?? 0;
+    let alturaVista = caixa.clientHeight;
     const ro = new ResizeObserver(() => {
-      const w = quadro?.clientWidth ?? 0;
+      const w = caixa.clientWidth;
       if (w && Math.abs(w - largura) > 24) largura = w;
       // o cartão ficou mais alto ou mais baixo (a janela, o teclado): a frase se ajusta de novo
-      const h = quadro?.clientHeight ?? 0;
+      const h = caixa.clientHeight;
       const doc = quadro?.contentDocument;
       if (Math.abs(h - alturaVista) > 8 && doc && mostrados.has(doc)) { alturaVista = h; encaixarFrase(doc); ajustarImagem(doc); }
     });
-    ro.observe(quadro);
+    ro.observe(caixa);
     return () => ro.disconnect();
   });
 
@@ -237,27 +250,24 @@
     requestAnimationFrame(conferirRolagem);
   }
 
-  // Cada srcdoc cria um documento novo no quadro, e o `load` dele espera a letra e as imagens: com
-  // a letra lenta (aparelho lento, primeira abertura sem cache), o cartão ficava escondido até ela
-  // chegar. Agora o app olha o quadro a cada quadro de tela e liga o documento (cliques, teclas e
-  // medida) assim que o texto está lá. A face aparece no `load`, com a letra e as imagens, como
-  // antes; se ele demora, aparece 250 ms depois do srcdoc, com a letra do sistema até a do Ritfer
-  // chegar (font-display: swap).
+  // O `load` do quadro espera a letra e as imagens: com a letra lenta (aparelho lento, primeira
+  // abertura sem cache), o cartão ficava escondido até ela chegar. O app olha o quadro a cada quadro
+  // de tela e liga o documento (cliques, teclas e medida) assim que o texto está lá. A face aparece no
+  // `load`, com a letra e as imagens; se ele demora, aparece 250 ms depois do srcdoc, com a letra do
+  // sistema até a do Ritfer chegar (font-display: swap).
   const preparados = new WeakSet<Document>();
   const mostrados = new WeakSet<Document>();
   const ajustados = new WeakSet<Document>();
   $effect(() => {
-    void html;
-    // o documento de antes continua no quadro até o novo entrar
-    const anterior = quadro.contentDocument;
+    void nova;
     const inicio = performance.now();
     let id = requestAnimationFrame(function olhar() {
       const doc = quadro?.contentDocument;
       // lido até o fim: o documento recém-criado chega a dizer "complete" antes de o HTML entrar, ainda sem corpo
-      if (doc?.body && doc.URL === "about:srcdoc" && doc.readyState !== "loading" && !(doc === anterior && mostrados.has(doc))) {
+      if (doc?.body && doc.URL === "about:srcdoc" && doc.readyState !== "loading") {
         if (!preparados.has(doc)) preparar(doc);
         if (performance.now() - inicio >= esperaDaLetra()) mostrar(doc);
-        if (doc !== anterior && mostrados.has(doc)) return;
+        if (mostrados.has(doc)) return;
       }
       if (performance.now() - inicio < 10_000) id = requestAnimationFrame(olhar);
     });
@@ -288,7 +298,7 @@
     // muda só o tamanho do texto
     const zoom = doc.querySelector(".ritfer-zoom");
     if (zoom) observador.observe(zoom);
-    quadro.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
+    quadro?.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
     // a letra do Ritfer que chega depois muda a largura do texto: a frase se ajusta de novo
     void doc.fonts?.ready.then(() => { if (mostrados.has(doc)) encaixarFrase(doc); });
   }
@@ -302,6 +312,8 @@
     ajustarImagem(doc);
     medir();
     ajustarVerso(doc);
+    trocou = aparece;
+    vista = doQuadro;
     aparece = true;
     onpronto?.();
   }
@@ -334,8 +346,9 @@
     });
   }
 
-  function carregou() {
-    const doc = quadro?.contentDocument;
+  function carregou(de: HTMLIFrameElement) {
+    if (de !== quadro) return;
+    const doc = de.contentDocument;
     if (!doc?.body || doc.URL !== "about:srcdoc") return;
     if (!preparados.has(doc)) preparar(doc);
     if (mostrados.has(doc)) ajustarImagem(doc);
@@ -348,21 +361,26 @@
   $effect(() => () => observador?.disconnect());
 </script>
 
-<div class="quadro" class:tem-mais={temMais && ativo} class:tem-antes={temAntes && ativo} class:aparece inert={!ativo}>
-  <iframe
-    bind:this={quadro}
-    class:ativo
-    title={revelado ? "Resposta do cartão" : "Pergunta do cartão"}
-    sandbox="allow-same-origin"
-    srcdoc={html}
-    onload={carregou}
-  ></iframe>
+<div class="quadro" bind:this={caixa} class:tem-mais={temMais && ativo} class:tem-antes={temAntes && ativo} class:aparece class:trocou inert={!ativo}>
+  {#each folhas as f (f.n)}
+    <iframe
+      use:ligarQuadro={f}
+      class:espera={f.n !== vista?.n}
+      aria-hidden={f.n !== nova.n}
+      title={f.n !== nova.n ? "" : revelado ? "Resposta do cartão" : "Pergunta do cartão"}
+      sandbox="allow-same-origin"
+      srcdoc={f.html}
+      onload={(e) => carregou(e.currentTarget as HTMLIFrameElement)}
+    ></iframe>
+  {/each}
 </div>
 
 <style>
   .quadro { position: relative; width: 100%; height: 100%; min-height: 0; }
-  iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; }
-  .aparece iframe { opacity: 1; transition: opacity 120ms; }
+  iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: transparent; opacity: 0; }
+  .aparece iframe:not(.espera) { opacity: 1; transition: opacity 120ms; }
+  /* quem entra no lugar de outro já entra inteiro: apagar e acender piscava */
+  .trocou iframe:not(.espera) { transition: none; }
   /* "há mais": uma etiqueta no canto, sem apagar o texto que está à vista */
   .quadro::after, .quadro::before {
     position: absolute;

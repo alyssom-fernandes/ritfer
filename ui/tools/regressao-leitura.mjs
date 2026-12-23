@@ -284,7 +284,8 @@ for (const [w, h] of LARGURAS) {
   }, NOVA);
 
   // ------------------------------------------------------------------ Ajustes e Ajuda
-  const irAjustes = async (p, q) => { await p.keyboard.press("Alt+4"); await p.waitForSelector(".menu .v-busca"); if (q) { await p.locator(".menu button", { hasText: q }).click(); await p.waitForTimeout(300); } };
+  // 450 ms: o app engole um segundo toque no mesmo lugar em até 350 ms, e a máquina rápida chegava antes disso
+  const irAjustes = async (p, q) => { await p.keyboard.press("Alt+4"); await p.waitForSelector(".menu .v-busca"); if (q) { await p.locator(".menu button", { hasText: q }).click(); await p.waitForTimeout(450); } };
   await item("T36 a chave da IA vem depois de uma linha e um link", async (p) => {
     await irAjustes(p, "Inteligência artificial"); const antes = await p.evaluate(() => { const c = document.querySelector("section[aria-labelledby=t-ia]"), i = c.querySelector("input"); const r = document.createRange(); r.setStart(c, 0); r.setEndBefore(i); return r.toString().trim().split(/\s+/).length; });
     if (antes > 25) return `${antes} palavras antes do campo`;

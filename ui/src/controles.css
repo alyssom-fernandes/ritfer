@@ -61,6 +61,8 @@ html { -webkit-tap-highlight-color: transparent; }
 .v-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 10px 0; padding: 4px; border-radius: 15px; background: var(--superficie-2); }
 .v-seg button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font: inherit; font-weight: 620; line-height: 1.2; cursor: pointer; }
 .v-seg :is([aria-checked="true"], [aria-selected="true"]) { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
+/* a 320 px, "Automático, Reduzido, Completo" passava 6 px da tela */
+@media (max-width: 22.5em) { .v-seg { font-size: 15px; } .v-seg button { padding-inline: 3px; } }
 
 /* chave: a peça vazada anda e enche */
 .v-op { width: 100%; min-height: 62px; padding: 11px 0; display: flex; align-items: center; gap: 18px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
