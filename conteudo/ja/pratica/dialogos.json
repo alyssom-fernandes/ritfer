@@ -1,0 +1,4065 @@
+[
+ {
+  "id": "vizinho",
+  "nivel": "A1",
+  "capacidade": "saudar",
+  "titulo": "Cumprimentar um vizinho no elevador",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ラウラ",
+   "B": "木村"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "おはようございます。",
+    "pt": "Bom dia."
+   },
+   {
+    "q": "A",
+    "t": "おはようございます。302号室のラウラです。よろしくお願いします。",
+    "pt": "Bom dia. Eu sou a Laura, do 302. Muito prazer.",
+    "le": "おはようございます。さんまるにごうしつのラウラです。よろしくお願いします。"
+   },
+   {
+    "q": "B",
+    "t": "ああ、新しい方ですね。七階の木村です。こちらこそ。",
+    "pt": "Ah, a moradora nova. Eu sou o Kimura, do sétimo andar. O prazer é meu.",
+    "le": "ああ、新しいかたですね。ななかいの木村です。こちらこそ。"
+   },
+   {
+    "q": "A",
+    "t": "今日は寒いですね。",
+    "pt": "Está frio hoje, né?",
+    "le": "きょうは寒いですね。"
+   },
+   {
+    "q": "B",
+    "t": "そうですね。あ、傘はありますか。午後は雨ですよ。",
+    "pt": "É mesmo. Ah, tem guarda-chuva? À tarde vai chover."
+   },
+   {
+    "q": "A",
+    "t": "えっ、雨ですか。傘は部屋です。",
+    "pt": "Ih, chuva? O guarda-chuva está no apartamento."
+   },
+   {
+    "q": "B",
+    "t": "じゃ、これをどうぞ。私は車です。",
+    "pt": "Então pegue este. Eu vou de carro.",
+    "le": "じゃ、これをどうぞ。わたしは車です。"
+   },
+   {
+    "q": "A",
+    "t": "えっ、いいんですか。ありがとうございます！",
+    "pt": "Nossa, posso mesmo? Muito obrigada!"
+   },
+   {
+    "q": "B",
+    "t": "いいえ。いってらっしゃい。",
+    "pt": "Imagina. Bom dia para você."
+   },
+   {
+    "q": "A",
+    "t": "いってきます！",
+    "pt": "Até mais tarde!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Em que andar o Kimura mora?",
+    "o": [
+     "No sétimo",
+     "No segundo",
+     "No terceiro"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Kimura não precisa do guarda-chuva?",
+    "o": [
+     "Ele tem dois",
+     "Ele não vai sair",
+     "Ele vai de carro"
+    ],
+    "c": 2,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "apresentar",
+  "nivel": "A1",
+  "capacidade": "apresentar",
+  "titulo": "O primeiro dia do curso",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "カイオ",
+   "B": "小川"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "はじめまして。小川です。",
+    "pt": "Muito prazer. Eu sou a Ogawa."
+   },
+   {
+    "q": "A",
+    "t": "はじめまして。カイオです。よろしくお願いします。",
+    "pt": "Muito prazer. Eu sou o Caio. Prazer em conhecer você."
+   },
+   {
+    "q": "B",
+    "t": "カイオさん、お国はどちらですか。",
+    "pt": "Caio, de que país você é?",
+    "le": "カイオさん、おくにはどちらですか。"
+   },
+   {
+    "q": "A",
+    "t": "ブラジルです。レシフェから来ました。",
+    "pt": "Do Brasil. Eu vim de Recife."
+   },
+   {
+    "q": "B",
+    "t": "レシフェ？どんな町ですか。",
+    "pt": "Recife? Como é a cidade?"
+   },
+   {
+    "q": "A",
+    "t": "海の町です。とてもきれいですよ。",
+    "pt": "É uma cidade de praia. É muito bonita."
+   },
+   {
+    "q": "B",
+    "t": "いいですね。お仕事は何ですか。",
+    "pt": "Que bom. E qual é o seu trabalho?",
+    "le": "いいですね。お仕事はなんですか。"
+   },
+   {
+    "q": "A",
+    "t": "料理人です。",
+    "pt": "Sou cozinheiro."
+   },
+   {
+    "q": "B",
+    "t": "えっ、料理人？ここは料理教室ですよ。",
+    "pt": "Quê, cozinheiro? Isto aqui é uma aula de culinária!"
+   },
+   {
+    "q": "A",
+    "t": "はい。でも、日本の料理は初めてです。",
+    "pt": "Pois é. Mas comida japonesa é a primeira vez.",
+    "le": "はい。でも、にほんの料理は初めてです。"
+   },
+   {
+    "q": "B",
+    "t": "じゃ、一緒に頑張りましょう！",
+    "pt": "Então vamos nos esforçar juntos!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que o Caio faz?",
+    "o": [
+     "É professor",
+     "É pescador",
+     "É cozinheiro"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde os dois estão?",
+    "o": [
+     "Num restaurante",
+     "Numa aula de culinária",
+     "Numa praia"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "repetir",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "titulo": "Pedir para repetir",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ビアンカ",
+   "B": "松田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "いらっしゃいませ。航空便ですか、船便ですか。",
+    "pt": "Pois não. Vai por via aérea ou marítima?"
+   },
+   {
+    "q": "A",
+    "t": "すみません、もう一度お願いします。",
+    "pt": "Desculpe, pode repetir?",
+    "le": "すみません、もういちどお願いします。"
+   },
+   {
+    "q": "B",
+    "t": "飛行機ですか。船ですか。",
+    "pt": "De avião? De navio?"
+   },
+   {
+    "q": "A",
+    "t": "ああ、飛行機でお願いします。",
+    "pt": "Ah, de avião, por favor."
+   },
+   {
+    "q": "B",
+    "t": "はい。中身は何ですか。",
+    "pt": "Certo. Qual é o conteúdo?",
+    "le": "はい。なかみはなんですか。"
+   },
+   {
+    "q": "A",
+    "t": "「なかみ」？「なかみ」は何ですか。",
+    "pt": "“Nakami”? O que é “nakami”?",
+    "le": "「なかみ」？「なかみ」はなんですか。"
+   },
+   {
+    "q": "B",
+    "t": "この箱の中のものです。本ですか。服ですか。",
+    "pt": "É o que está dentro desta caixa. São livros? Roupas?"
+   },
+   {
+    "q": "A",
+    "t": "あ、わかりました！服とお菓子です。",
+    "pt": "Ah, entendi! Roupas e doces."
+   },
+   {
+    "q": "B",
+    "t": "はい。3,800円です。",
+    "pt": "Certo. São 3.800 ienes.",
+    "le": "はい。さんぜんはっぴゃくえんです。"
+   },
+   {
+    "q": "A",
+    "t": "すみません、ゆっくりお願いします。",
+    "pt": "Desculpe, mais devagar, por favor."
+   },
+   {
+    "q": "B",
+    "t": "三千、八百円です。",
+    "pt": "Três mil e oitocentos ienes.",
+    "le": "さんぜん、はっぴゃくえんです。"
+   },
+   {
+    "q": "A",
+    "t": "はい、どうぞ。ありがとうございます。",
+    "pt": "Aqui está. Muito obrigada."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que é “nakami”?",
+    "o": [
+     "O tamanho da caixa",
+     "O que está dentro da caixa",
+     "O endereço de quem recebe"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como a caixa vai viajar?",
+    "o": [
+     "De avião",
+     "De navio",
+     "De trem"
+    ],
+    "c": 0,
+    "onde": 3
+   }
+  ]
+ },
+ {
+  "id": "numero-telefone",
+  "nivel": "A1",
+  "capacidade": "numeros",
+  "titulo": "Trocar telefone e marcar a hora",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "エリーザ",
+   "B": "石井"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "石井さん、土曜日に一緒に勉強しませんか。",
+    "pt": "Ishii, vamos estudar juntos no sábado?",
+    "le": "石井さん、どようびに一緒に勉強しませんか。"
+   },
+   {
+    "q": "B",
+    "t": "いいですね。電話番号は何番ですか。",
+    "pt": "Boa. Qual é o seu telefone?"
+   },
+   {
+    "q": "A",
+    "t": "080-0000-7219です。",
+    "pt": "É 080-0000-7219.",
+    "le": "ゼロハチゼロ、ゼロゼロゼロゼロ、ななにいちきゅうです。"
+   },
+   {
+    "q": "B",
+    "t": "080の、0000の…ゼロが多いですね。",
+    "pt": "080, 0000... Quanto zero, né?",
+    "le": "ゼロハチゼロの、ゼロゼロゼロゼロの…ゼロが多いですね。"
+   },
+   {
+    "q": "A",
+    "t": "はい。最後は7219です。",
+    "pt": "É. O final é 7219.",
+    "le": "はい。最後はななにいちきゅうです。"
+   },
+   {
+    "q": "B",
+    "t": "ええと、1219ですか。",
+    "pt": "Deixa eu ver, 1219?",
+    "le": "ええと、いちにいちきゅうですか。"
+   },
+   {
+    "q": "A",
+    "t": "いいえ、「いち」じゃないです。「なな」です。",
+    "pt": "Não, não é “um”. É “sete”."
+   },
+   {
+    "q": "B",
+    "t": "あ、すみません。7219ですね。何時に会いますか。",
+    "pt": "Ah, desculpa. 7219, né? A que horas a gente se encontra?",
+    "le": "あ、すみません。ななにいちきゅうですね。何時に会いますか。"
+   },
+   {
+    "q": "A",
+    "t": "4時はどうですか。",
+    "pt": "Que tal às quatro?",
+    "le": "よじはどうですか。"
+   },
+   {
+    "q": "B",
+    "t": "4時はちょっと…。5時はどうですか。",
+    "pt": "Às quatro fica meio ruim... Que tal às cinco?",
+    "le": "よじはちょっと…。ごじはどうですか。"
+   },
+   {
+    "q": "A",
+    "t": "大丈夫です。じゃ、5時に図書館で。",
+    "pt": "Pode ser. Então às cinco, na biblioteca.",
+    "le": "大丈夫です。じゃ、ごじに図書館で。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Que número o Ishii entende errado?",
+    "o": [
+     "O dois",
+     "O sete",
+     "O nove"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas eles vão se encontrar?",
+    "o": [
+     "Às quatro",
+     "Às cinco",
+     "Às sete"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "fotos-familia",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "titulo": "Mostrar as fotos da família",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ブルーノ",
+   "B": "中村"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "それ、ご家族の写真ですか。",
+    "pt": "Essa é uma foto da sua família?"
+   },
+   {
+    "q": "A",
+    "t": "はい。これは母です。これは父です。",
+    "pt": "É. Esta é a minha mãe. Este é o meu pai."
+   },
+   {
+    "q": "B",
+    "t": "お母さん、若いですね！この人はお姉さんですか。",
+    "pt": "Como a sua mãe é jovem! Esta é a sua irmã mais velha?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ、妹です。22歳です。",
+    "pt": "Não, é a minha irmã mais nova. Tem 22 anos.",
+    "le": "いいえ、妹です。にじゅうにさいです。"
+   },
+   {
+    "q": "B",
+    "t": "へえ、背が高いですね。",
+    "pt": "Nossa, ela é alta, né?"
+   },
+   {
+    "q": "A",
+    "t": "はい。妹はバレーの選手です。",
+    "pt": "É. A minha irmã é jogadora de vôlei."
+   },
+   {
+    "q": "B",
+    "t": "すごい！この犬もご家族ですね。",
+    "pt": "Que demais! Este cachorro também é da família, né?"
+   },
+   {
+    "q": "A",
+    "t": "はい。名前は「フェイジョン」です。",
+    "pt": "É. O nome dele é Feijão."
+   },
+   {
+    "q": "B",
+    "t": "フェイジョン？",
+    "pt": "Feijão?"
+   },
+   {
+    "q": "A",
+    "t": "黒い豆です。犬も黒いです。",
+    "pt": "É aquele grão preto. O cachorro também é preto."
+   },
+   {
+    "q": "B",
+    "t": "ははは、かわいい！",
+    "pt": "Ha, ha, que fofo!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quem é a moça alta da foto?",
+    "o": [
+     "A irmã mais velha do Bruno",
+     "A mãe do Bruno",
+     "A irmã mais nova do Bruno"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o cachorro se chama Feijão?",
+    "o": [
+     "Porque é preto",
+     "Porque come muito feijão",
+     "Porque é pequeno"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "horario",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "titulo": "A que horas você acorda?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "カミラ",
+   "B": "藤田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "カミラさん、毎朝何時に起きますか。",
+    "pt": "Camila, a que horas você acorda de manhã?"
+   },
+   {
+    "q": "A",
+    "t": "5時半に起きます。",
+    "pt": "Acordo às cinco e meia.",
+    "le": "ごじはんに起きます。"
+   },
+   {
+    "q": "B",
+    "t": "えっ、早いですね！朝、何をしますか。",
+    "pt": "Nossa, que cedo! O que você faz de manhã?",
+    "le": "えっ、早いですね！朝、なにをしますか。"
+   },
+   {
+    "q": "A",
+    "t": "お弁当を作ります。それから、犬と散歩します。",
+    "pt": "Faço a marmita. Depois passeio com o cachorro."
+   },
+   {
+    "q": "B",
+    "t": "へえ。仕事は何時からですか。",
+    "pt": "Puxa. O trabalho começa a que horas?"
+   },
+   {
+    "q": "A",
+    "t": "9時からです。8時の電車に乗ります。",
+    "pt": "Às nove. Pego o trem das oito.",
+    "le": "くじからです。はちじの電車に乗ります。"
+   },
+   {
+    "q": "B",
+    "t": "夜は何時に寝ますか。",
+    "pt": "E à noite, que horas você dorme?"
+   },
+   {
+    "q": "A",
+    "t": "10時に寝ます。藤田さんは？",
+    "pt": "Durmo às dez. E você, Fujita?",
+    "le": "じゅうじに寝ます。藤田さんは？"
+   },
+   {
+    "q": "B",
+    "t": "私は2時に寝ます。朝は8時50分に起きます。",
+    "pt": "Eu durmo às duas. De manhã, acordo às oito e cinquenta.",
+    "le": "わたしはにじに寝ます。朝ははちじごじゅっぷんに起きます。"
+   },
+   {
+    "q": "A",
+    "t": "えっ、8時50分？仕事は9時からですよ！",
+    "pt": "Quê, oito e cinquenta? O trabalho começa às nove!",
+    "le": "えっ、はちじごじゅっぷん？仕事はくじからですよ！"
+   },
+   {
+    "q": "B",
+    "t": "はい。私の会社は、うちの一階です。",
+    "pt": "Pois é. A minha empresa fica no térreo da minha casa.",
+    "le": "はい。わたしの会社は、うちの一階です。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que a Camila faz antes do trabalho?",
+    "o": [
+     "Faz a marmita e passeia com o cachorro",
+     "Limpa a casa e estuda",
+     "Corre e lê o jornal"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Fujita pode acordar às 8h50?",
+    "o": [
+     "Ele começa às dez",
+     "Ele vai de carro",
+     "Ele trabalha no mesmo prédio em que mora"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "meu-bairro",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "titulo": "Como é o seu bairro",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ダニエル",
+   "B": "岡田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "ダニエルさんのうちはどこですか。",
+    "pt": "Daniel, onde fica a sua casa?"
+   },
+   {
+    "q": "A",
+    "t": "世田谷です。駅から5分です。",
+    "pt": "Em Setagaya. Fica a cinco minutos da estação.",
+    "le": "世田谷です。駅からごふんです。"
+   },
+   {
+    "q": "B",
+    "t": "いいですね。近くに何がありますか。",
+    "pt": "Que bom. O que tem por perto?",
+    "le": "いいですね。近くになにがありますか。"
+   },
+   {
+    "q": "A",
+    "t": "駅の前にスーパーがあります。うちの隣はパン屋です。",
+    "pt": "Em frente à estação tem um supermercado. Do lado da minha casa é uma padaria."
+   },
+   {
+    "q": "B",
+    "t": "パン屋の隣！いいですね。",
+    "pt": "Do lado da padaria! Que bom!"
+   },
+   {
+    "q": "A",
+    "t": "はい。でも、毎朝5時に起きます。いいにおいです。",
+    "pt": "É. Mas acordo às cinco toda manhã. É o cheirinho bom.",
+    "le": "はい。でも、毎朝ごじに起きます。いいにおいです。"
+   },
+   {
+    "q": "B",
+    "t": "ははは。部屋は広いですか。",
+    "pt": "Ha, ha. O apartamento é grande?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ、狭いです。でも、うちの後ろに大きい公園があります。",
+    "pt": "Não, é apertado. Mas atrás da minha casa tem um parque grande."
+   },
+   {
+    "q": "B",
+    "t": "へえ。静かですか。",
+    "pt": "Olha só. É tranquilo?"
+   },
+   {
+    "q": "A",
+    "t": "はい。猫がたくさんいますよ。",
+    "pt": "É. Tem um monte de gatos."
+   },
+   {
+    "q": "B",
+    "t": "猫！今度、行きたいです。",
+    "pt": "Gatos! Quero ir lá um dia."
+   },
+   {
+    "q": "A",
+    "t": "どうぞ。パンもおいしいですよ。",
+    "pt": "Venha. O pão também é uma delícia."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que tem do lado da casa do Daniel?",
+    "o": [
+     "Uma estação",
+     "Uma padaria",
+     "Um supermercado"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica o parque?",
+    "o": [
+     "Em frente à estação",
+     "Do lado do supermercado",
+     "Atrás da casa"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "gostos",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "titulo": "Do que você gosta?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ジュリア",
+   "B": "原"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "ジュリアさん、どんな音楽が好きですか。",
+    "pt": "Júlia, de que tipo de música você gosta?"
+   },
+   {
+    "q": "A",
+    "t": "ロックが好きです。原さんは？",
+    "pt": "Gosto de rock. E você, Hara?"
+   },
+   {
+    "q": "B",
+    "t": "私は演歌が好きです。",
+    "pt": "Eu gosto de enka.",
+    "le": "わたしは演歌が好きです。"
+   },
+   {
+    "q": "A",
+    "t": "えんか？それは何ですか。",
+    "pt": "Enka? O que é isso?",
+    "le": "えんか？それはなんですか。"
+   },
+   {
+    "q": "B",
+    "t": "日本の古い歌です。おばあさんの好きな音楽です。",
+    "pt": "São canções japonesas antigas. É a música preferida das avós.",
+    "le": "にほんの古い歌です。おばあさんの好きな音楽です。"
+   },
+   {
+    "q": "A",
+    "t": "へえ。原さんは若いですよね？",
+    "pt": "Ah, é? Mas você é jovem, não é?"
+   },
+   {
+    "q": "B",
+    "t": "25歳です。カラオケも大好きですよ。",
+    "pt": "Tenho 25 anos. E adoro karaokê.",
+    "le": "にじゅうごさいです。カラオケも大好きですよ。"
+   },
+   {
+    "q": "A",
+    "t": "私も好きです！でも、歌は下手です。",
+    "pt": "Eu também gosto! Mas canto mal.",
+    "le": "わたしも好きです！でも、歌は下手です。"
+   },
+   {
+    "q": "B",
+    "t": "大丈夫です。金曜日、一緒に行きませんか。",
+    "pt": "Não tem problema. Vamos juntos na sexta?",
+    "le": "大丈夫です。きんようび、一緒に行きませんか。"
+   },
+   {
+    "q": "A",
+    "t": "いいですね。演歌も聞きたいです。",
+    "pt": "Boa! Quero ouvir enka também."
+   },
+   {
+    "q": "B",
+    "t": "じゃ、私はロックを歌います！",
+    "pt": "Então eu canto rock!",
+    "le": "じゃ、わたしはロックを歌います！"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que é enka?",
+    "o": [
+     "Música japonesa antiga",
+     "Uma dança",
+     "Rock japonês"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que eles vão fazer na sexta?",
+    "o": [
+     "Ir ao karaokê",
+     "Ir a um show de rock",
+     "Visitar a avó dele"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "quem-e",
+  "nivel": "A1",
+  "capacidade": "descrever-pessoa",
+  "titulo": "Quem é o Yamaguchi?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "チアゴ",
+   "B": "杉本"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "チアゴさん、山口さんはどの人ですか。",
+    "pt": "Thiago, qual deles é o Yamaguchi?"
+   },
+   {
+    "q": "A",
+    "t": "あの人です。背が高い人です。",
+    "pt": "É aquele ali. O alto."
+   },
+   {
+    "q": "B",
+    "t": "ええと、黒い服の人ですか。",
+    "pt": "Deixa eu ver, o de roupa preta?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ、黒い服の人は部長です。山口さんは帽子の人です。",
+    "pt": "Não, o de roupa preta é o diretor. O Yamaguchi é o de chapéu."
+   },
+   {
+    "q": "B",
+    "t": "帽子？赤い帽子ですか。",
+    "pt": "Chapéu? O chapéu vermelho?"
+   },
+   {
+    "q": "A",
+    "t": "はい、赤い帽子です。",
+    "pt": "Isso, o chapéu vermelho."
+   },
+   {
+    "q": "B",
+    "t": "ああ、わかりました。髪が長いですね。",
+    "pt": "Ah, já vi. Ele tem o cabelo comprido, né?"
+   },
+   {
+    "q": "A",
+    "t": "えっ、長い？山口さんの髪は短いですよ。",
+    "pt": "Quê, comprido? O cabelo do Yamaguchi é curto!"
+   },
+   {
+    "q": "B",
+    "t": "でも、赤い帽子…。あ、こっちに来ます。",
+    "pt": "Mas o chapéu vermelho... Ah, está vindo para cá."
+   },
+   {
+    "q": "A",
+    "t": "あっ、すみません！あれは山口さんの弟さんです。",
+    "pt": "Ih, desculpa! Aquele é o irmão mais novo do Yamaguchi."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quem está de roupa preta?",
+    "o": [
+     "O Yamaguchi",
+     "O diretor",
+     "O irmão do Yamaguchi"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem está vindo na direção deles?",
+    "o": [
+     "O diretor",
+     "O Yamaguchi",
+     "O irmão do Yamaguchi"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "cafe",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "titulo": "Pedir num café",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "マリアナ",
+   "B": "店員"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "いらっしゃいませ。お一人ですか。",
+    "pt": "Boa tarde. É só uma pessoa?",
+    "le": "いらっしゃいませ。おひとりですか。"
+   },
+   {
+    "q": "A",
+    "t": "はい、一人です。",
+    "pt": "Sim, só eu.",
+    "le": "はい、ひとりです。"
+   },
+   {
+    "q": "B",
+    "t": "こちらへどうぞ。ご注文は？",
+    "pt": "Por aqui, por favor. O que vai pedir?"
+   },
+   {
+    "q": "A",
+    "t": "ええと、ホットコーヒーを一つお願いします。",
+    "pt": "Hum, um café quente, por favor."
+   },
+   {
+    "q": "B",
+    "t": "はい。ケーキはいかがですか。",
+    "pt": "Certo. Aceita um bolo?"
+   },
+   {
+    "q": "A",
+    "t": "何がありますか。",
+    "pt": "O que tem?",
+    "le": "なにがありますか。"
+   },
+   {
+    "q": "B",
+    "t": "チーズケーキとりんごのケーキがあります。",
+    "pt": "Tem cheesecake e bolo de maçã."
+   },
+   {
+    "q": "A",
+    "t": "じゃ、りんごのケーキをください。",
+    "pt": "Então quero o bolo de maçã, por favor."
+   },
+   {
+    "q": "B",
+    "t": "あ、すみません。りんごのケーキは、もうないです。",
+    "pt": "Ah, desculpe. O bolo de maçã acabou."
+   },
+   {
+    "q": "A",
+    "t": "じゃ、チーズケーキをお願いします。",
+    "pt": "Então o cheesecake, por favor."
+   },
+   {
+    "q": "B",
+    "t": "はい。全部で950円です。",
+    "pt": "Certo. No total são 950 ienes.",
+    "le": "はい。全部できゅうひゃくごじゅうえんです。"
+   },
+   {
+    "q": "A",
+    "t": "カードでお願いします。",
+    "pt": "No cartão, por favor."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Que bolo a Mariana vai comer?",
+    "o": [
+     "Bolo de maçã",
+     "Cheesecake",
+     "Nenhum"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como ela paga?",
+    "o": [
+     "No cartão",
+     "Pelo celular",
+     "Em dinheiro"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "comprar-camiseta",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "titulo": "Comprar uma camiseta",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ルーカス",
+   "B": "店員"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、このTシャツはいくらですか。",
+    "pt": "Com licença, quanto é esta camiseta?",
+    "le": "すみません、このティーシャツはいくらですか。"
+   },
+   {
+    "q": "B",
+    "t": "2,500円です。",
+    "pt": "São 2.500 ienes.",
+    "le": "にせんごひゃくえんです。"
+   },
+   {
+    "q": "A",
+    "t": "青いのはありますか。",
+    "pt": "Tem azul?"
+   },
+   {
+    "q": "B",
+    "t": "はい、青と白があります。サイズは？",
+    "pt": "Tenho azul e branca. Que tamanho?"
+   },
+   {
+    "q": "A",
+    "t": "Lをお願いします。試着室はどこですか。",
+    "pt": "L, por favor. Onde fica o provador?",
+    "le": "エルをお願いします。試着室はどこですか。"
+   },
+   {
+    "q": "B",
+    "t": "あちらです。どうぞ。",
+    "pt": "É ali. Fique à vontade."
+   },
+   {
+    "q": "A",
+    "t": "うーん、ちょっと小さいです。XLはありますか。",
+    "pt": "Hum, ficou um pouco pequena. Tem XL?",
+    "le": "うーん、ちょっと小さいです。エックスエルはありますか。"
+   },
+   {
+    "q": "B",
+    "t": "すみません、青はLまでです。白はXLもありますよ。",
+    "pt": "Desculpe, a azul só vai até o L. A branca tem XL também.",
+    "le": "すみません、青はエルまでです。白はエックスエルもありますよ。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、白をください。",
+    "pt": "Então vou levar a branca."
+   },
+   {
+    "q": "B",
+    "t": "ありがとうございます。袋はどうしますか。",
+    "pt": "Obrigada. Vai querer sacola?"
+   },
+   {
+    "q": "A",
+    "t": "袋は大丈夫です。",
+    "pt": "Não precisa de sacola."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qual camiseta o Lucas leva?",
+    "o": [
+     "A azul, L",
+     "A azul, XL",
+     "A branca, XL"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não leva a azul?",
+    "o": [
+     "Não tem no tamanho dele",
+     "É mais cara",
+     "Ele não gostou da cor"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "clima",
+  "nivel": "A1",
+  "capacidade": "clima-planos",
+  "titulo": "Praia amanhã?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ナタリア",
+   "B": "石川"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "石川さん、明日の天気はどうですか。",
+    "pt": "Ishikawa, como vai estar o tempo amanhã?",
+    "le": "石川さん、あしたの天気はどうですか。"
+   },
+   {
+    "q": "B",
+    "t": "ええと、晴れです。33度ですよ。",
+    "pt": "Deixa eu ver... sol. E 33 graus!",
+    "le": "ええと、晴れです。さんじゅうさんどですよ。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、海に行きませんか。",
+    "pt": "Então vamos à praia?"
+   },
+   {
+    "q": "B",
+    "t": "いいですね！何時に行きましょうか。",
+    "pt": "Boa! A que horas a gente vai?"
+   },
+   {
+    "q": "A",
+    "t": "10時はどうですか。",
+    "pt": "Que tal às dez?",
+    "le": "じゅうじはどうですか。"
+   },
+   {
+    "q": "B",
+    "t": "あ、待ってください。午後は雨です。",
+    "pt": "Ah, espera aí. À tarde vai chover."
+   },
+   {
+    "q": "A",
+    "t": "えー、雨？何時からですか。",
+    "pt": "Ah, não, chuva? A partir de que horas?"
+   },
+   {
+    "q": "B",
+    "t": "1時からです。",
+    "pt": "A partir da uma.",
+    "le": "いちじからです。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、7時に行きましょう。",
+    "pt": "Então vamos às sete.",
+    "le": "じゃ、しちじに行きましょう。"
+   },
+   {
+    "q": "B",
+    "t": "7時…早いですね。でも、行きましょう！",
+    "pt": "Às sete... que cedo, hein? Mas vamos!",
+    "le": "しちじ…早いですね。でも、行きましょう！"
+   },
+   {
+    "q": "A",
+    "t": "私はお弁当を作ります。",
+    "pt": "Eu faço o lanche.",
+    "le": "わたしはお弁当を作ります。"
+   },
+   {
+    "q": "B",
+    "t": "じゃ、私は傘を二本持っていきます。",
+    "pt": "Então eu levo dois guarda-chuvas.",
+    "le": "じゃ、わたしは傘をにほん持っていきます。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "Por que eles vão mais cedo?",
+    "o": [
+     "Porque a praia fica longe",
+     "Porque à tarde vai chover",
+     "Porque de manhã é mais fresco"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Ishikawa vai levar?",
+    "o": [
+     "Uma bola",
+     "O lanche",
+     "Dois guarda-chuvas"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "caminho",
+  "nivel": "A2",
+  "capacidade": "direcoes",
+  "titulo": "Como chego ao museu?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "カロリーナ",
+   "B": "近所の人"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、さくら美術館に行きたいんですが。",
+    "pt": "Com licença, eu queria ir ao Museu Sakura."
+   },
+   {
+    "q": "B",
+    "t": "美術館？ええと、この道をまっすぐ行って、二つ目の信号を右に曲がってください。",
+    "pt": "O museu? Bom, siga reto nesta rua e vire à direita no segundo semáforo."
+   },
+   {
+    "q": "A",
+    "t": "二つ目の信号を右ですね。",
+    "pt": "Segundo semáforo, à direita, certo?"
+   },
+   {
+    "q": "B",
+    "t": "はい。それから、橋を渡ってください。美術館は左にあります。",
+    "pt": "Isso. Depois atravesse a ponte. O museu fica à esquerda."
+   },
+   {
+    "q": "A",
+    "t": "歩いて何分ぐらいですか。",
+    "pt": "Dá quantos minutos a pé?",
+    "le": "歩いてなんぷんぐらいですか。"
+   },
+   {
+    "q": "B",
+    "t": "10分ぐらいかな。でも、今日は月曜日ですよね。",
+    "pt": "Uns dez minutos, acho. Mas hoje é segunda, não é?",
+    "le": "じゅっぷんぐらいかな。でも、きょうはげつようびですよね。"
+   },
+   {
+    "q": "A",
+    "t": "はい、月曜日ですけど…。",
+    "pt": "É, segunda-feira...",
+    "le": "はい、げつようびですけど…。"
+   },
+   {
+    "q": "B",
+    "t": "美術館、月曜日は休みですよ。",
+    "pt": "O museu fecha às segundas.",
+    "le": "美術館、げつようびは休みですよ。"
+   },
+   {
+    "q": "A",
+    "t": "えっ、本当ですか。",
+    "pt": "Ah, não, sério?"
+   },
+   {
+    "q": "B",
+    "t": "ええ。でも、橋の前のそば屋はやっていますよ。おいしいです。",
+    "pt": "É. Mas a casa de soba antes da ponte está aberta. É muito boa."
+   },
+   {
+    "q": "A",
+    "t": "じゃ、そこに行ってみます。ありがとうございました！",
+    "pt": "Então vou até lá. Muito obrigada!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Onde é preciso virar?",
+    "o": [
+     "No primeiro semáforo, à direita",
+     "No segundo semáforo, à esquerda",
+     "No segundo semáforo, à direita"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Carolina não vai ao museu?",
+    "o": [
+     "Ele fecha na segunda-feira",
+     "Ele fica longe demais",
+     "Ele é caro"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "ontem-noite",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "titulo": "Você não atendeu ontem",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "アリーネ",
+   "B": "西田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "アリーネ、昨日電話したけど、出なかったね。",
+    "pt": "Aline, liguei ontem, mas você não atendeu.",
+    "le": "アリーネ、きのう電話したけど、出なかったね。"
+   },
+   {
+    "q": "A",
+    "t": "ごめん！お風呂に入ってた。",
+    "pt": "Desculpa! Eu estava no banho."
+   },
+   {
+    "q": "B",
+    "t": "1時間も？3回電話したよ。",
+    "pt": "Uma hora inteira? Liguei três vezes.",
+    "le": "いちじかんも？さんかい電話したよ。"
+   },
+   {
+    "q": "A",
+    "t": "うん…実は、お風呂で寝てた。",
+    "pt": "É... na verdade, dormi na banheira."
+   },
+   {
+    "q": "B",
+    "t": "えっ、大丈夫だった？",
+    "pt": "Quê? Ficou tudo bem?"
+   },
+   {
+    "q": "A",
+    "t": "うん。お湯が冷たくなって、起きた。",
+    "pt": "Fiquei. A água esfriou, e eu acordei."
+   },
+   {
+    "q": "B",
+    "t": "疲れてたんだね。",
+    "pt": "Você estava cansada, né?"
+   },
+   {
+    "q": "A",
+    "t": "うん、仕事が10時まであったから。西田くんは何してた？",
+    "pt": "É, trabalhei até as dez. E você, Nishida, o que fez?",
+    "le": "うん、仕事がじゅうじまであったから。西田くんはなにしてた？"
+   },
+   {
+    "q": "B",
+    "t": "一人でサッカーを見てた。ブラジル、勝ったよ。",
+    "pt": "Fiquei vendo futebol sozinho. O Brasil ganhou.",
+    "le": "ひとりでサッカーを見てた。ブラジル、勝ったよ。"
+   },
+   {
+    "q": "A",
+    "t": "えー！何対何？",
+    "pt": "Ah! Quanto foi?",
+    "le": "えー！なんたいなん？"
+   },
+   {
+    "q": "B",
+    "t": "3対1。すごくいい試合だった。",
+    "pt": "Três a um. Foi um jogaço.",
+    "le": "さんたいいち。すごくいい試合だった。"
+   },
+   {
+    "q": "A",
+    "t": "ああ、見たかった…。",
+    "pt": "Ai, eu queria ter visto..."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Aline não atendeu?",
+    "o": [
+     "Estava vendo o jogo",
+     "Estava trabalhando",
+     "Dormiu na banheira"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto foi o jogo?",
+    "o": [
+     "Três a um para o Brasil",
+     "Três a dois para o Brasil",
+     "Um a um"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "aeroporto",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "titulo": "A mala não apareceu",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "フェリペ",
+   "B": "係の人"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、スーツケースが出てこないんですが。",
+    "pt": "Com licença, a minha mala não apareceu."
+   },
+   {
+    "q": "B",
+    "t": "どの便でしたか。",
+    "pt": "Qual era o voo?"
+   },
+   {
+    "q": "A",
+    "t": "ドバイからの便です。1時間待ちました。",
+    "pt": "O voo de Dubai. Já esperei uma hora.",
+    "le": "ドバイからの便です。いちじかん待ちました。"
+   },
+   {
+    "q": "B",
+    "t": "荷物の券はありますか。",
+    "pt": "O senhor tem o comprovante da bagagem?"
+   },
+   {
+    "q": "A",
+    "t": "はい、これです。",
+    "pt": "Tenho, é este aqui."
+   },
+   {
+    "q": "B",
+    "t": "どんなスーツケースですか。",
+    "pt": "Como é a mala?"
+   },
+   {
+    "q": "A",
+    "t": "緑で、大きいです。黄色いリボンがついています。",
+    "pt": "É verde e grande. Tem uma fita amarela."
+   },
+   {
+    "q": "B",
+    "t": "少々お待ちください。…あ、あそこにありますよ。緑で、黄色いリボンの。",
+    "pt": "Um momento... Ah, está ali. Verde, com fita amarela."
+   },
+   {
+    "q": "A",
+    "t": "いえ、あれは私のより小さいです。",
+    "pt": "Não, aquela é menor do que a minha.",
+    "le": "いえ、あれはわたしのより小さいです。"
+   },
+   {
+    "q": "B",
+    "t": "じゃ、小さいスーツケースのお客様が、間違えて持っていったかもしれませんね。",
+    "pt": "Então o dono da mala pequena talvez tenha levado a sua por engano."
+   },
+   {
+    "q": "A",
+    "t": "えっ、どうしましょう。",
+    "pt": "Puxa, e agora?"
+   },
+   {
+    "q": "B",
+    "t": "あ、あの方です！走って戻ってきました。",
+    "pt": "Ah, é aquela pessoa! Voltou correndo.",
+    "le": "あ、あのかたです！走って戻ってきました。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Como é a mala do Felipe?",
+    "o": [
+     "Verde e pequena, com fita amarela",
+     "Verde e grande, com fita amarela",
+     "Amarela e grande, com fita verde"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que aconteceu com a mala?",
+    "o": [
+     "Ficou em Dubai",
+     "Outra pessoa levou por engano",
+     "Quebrou na viagem"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "hotel",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "titulo": "A reserva está errada",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "パトリシア",
+   "B": "フロント"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "いらっしゃいませ。お名前をお願いします。",
+    "pt": "Boa noite. O seu nome, por favor."
+   },
+   {
+    "q": "A",
+    "t": "パトリシア・ソウザです。二泊で予約しました。",
+    "pt": "Patrícia Souza. Reservei duas noites.",
+    "le": "パトリシア・ソウザです。にはくで予約しました。"
+   },
+   {
+    "q": "B",
+    "t": "ソウザ様ですね。…申し訳ございません。ご予約は明日からでございます。",
+    "pt": "Senhora Souza... Sinto muito. A sua reserva começa amanhã.",
+    "le": "ソウザ様ですね。…申し訳ございません。ご予約はあしたからでございます。"
+   },
+   {
+    "q": "A",
+    "t": "えっ、明日から？今日は14日ですよね。",
+    "pt": "Quê, amanhã? Hoje é dia 14, não é?",
+    "le": "えっ、あしたから？きょうはじゅうよっかですよね。"
+   },
+   {
+    "q": "B",
+    "t": "いえ、今日は13日でございます。",
+    "pt": "Não, senhora, hoje é dia 13.",
+    "le": "いえ、きょうはじゅうさんにちでございます。"
+   },
+   {
+    "q": "A",
+    "t": "あっ、間違えました…。今日、部屋はありますか。",
+    "pt": "Ih, eu me enganei... Tem quarto para hoje?",
+    "le": "あっ、間違えました…。きょう、部屋はありますか。"
+   },
+   {
+    "q": "B",
+    "t": "はい、ございます。朝食付きで9,800円です。",
+    "pt": "Temos, sim. São 9.800 ienes, com café da manhã.",
+    "le": "はい、ございます。朝食付きできゅうせんはっぴゃくえんです。"
+   },
+   {
+    "q": "A",
+    "t": "よかった！じゃ、今日から三泊お願いします。",
+    "pt": "Que bom! Então três noites, a partir de hoje, por favor.",
+    "le": "よかった！じゃ、きょうからさんぱくお願いします。"
+   },
+   {
+    "q": "B",
+    "t": "かしこまりました。お部屋は八階です。",
+    "pt": "Perfeitamente. O quarto fica no oitavo andar.",
+    "le": "かしこまりました。お部屋ははっかいです。"
+   },
+   {
+    "q": "A",
+    "t": "朝ごはんは何時からですか。",
+    "pt": "O café da manhã é a partir de que horas?"
+   },
+   {
+    "q": "B",
+    "t": "7時からでございます。明日、14日の朝です。",
+    "pt": "A partir das sete. Amanhã, dia 14, de manhã.",
+    "le": "しちじからでございます。あした、じゅうよっかの朝です。"
+   },
+   {
+    "q": "A",
+    "t": "ははは、はい。もう間違えません！",
+    "pt": "Ha, ha, certo. Não me engano mais!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "Qual foi o engano da Patrícia?",
+    "o": [
+     "Ela esqueceu de reservar",
+     "Ela errou o dia de hoje",
+     "Ela foi ao hotel errado"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantas noites ela vai ficar ao todo?",
+    "o": [
+     "Duas",
+     "Uma",
+     "Três"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "farmacia",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "titulo": "Dor de garganta",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "グスタボ",
+   "B": "薬剤師"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "こんにちは。どうしましたか。",
+    "pt": "Boa tarde. O que houve?"
+   },
+   {
+    "q": "A",
+    "t": "昨日から、のどが痛いです。",
+    "pt": "Desde ontem, estou com dor de garganta.",
+    "le": "きのうから、のどが痛いです。"
+   },
+   {
+    "q": "B",
+    "t": "熱はありますか。",
+    "pt": "Está com febre?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ、熱はないです。でも、声が変です。",
+    "pt": "Não, febre não. Mas a voz está esquisita."
+   },
+   {
+    "q": "B",
+    "t": "本当ですね。せきは出ますか。",
+    "pt": "É verdade. Está com tosse?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ、せきも出ません。",
+    "pt": "Não, tosse também não."
+   },
+   {
+    "q": "B",
+    "t": "仕事でたくさん話しますか。",
+    "pt": "Fala muito no trabalho?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ。昨日、カラオケで5時間歌いました。",
+    "pt": "Não. Ontem cantei cinco horas no karaokê.",
+    "le": "いいえ。きのう、カラオケでごじかん歌いました。"
+   },
+   {
+    "q": "B",
+    "t": "5時間！ああ、それですね。",
+    "pt": "Cinco horas! Ah, então é isso.",
+    "le": "ごじかん！ああ、それですね。"
+   },
+   {
+    "q": "A",
+    "t": "やっぱり…。何かいい薬はありますか。",
+    "pt": "Eu sabia... Tem algum remédio bom?",
+    "le": "やっぱり…。なにかいい薬はありますか。"
+   },
+   {
+    "q": "B",
+    "t": "薬より、のどのあめがいいですよ。それから、今日は歌わないでくださいね。",
+    "pt": "Melhor do que remédio é uma pastilha. E nada de cantar hoje, viu?",
+    "le": "薬より、のどのあめがいいですよ。それから、きょうは歌わないでくださいね。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele está com dor de garganta?",
+    "o": [
+     "Pegou uma gripe",
+     "Fala muito no trabalho",
+     "Cantou cinco horas"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a farmacêutica recomenda?",
+    "o": [
+     "Uma pastilha para a garganta",
+     "Um remédio para tosse",
+     "Ir ao médico"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana",
+  "nivel": "A2",
+  "capacidade": "fim-de-semana",
+  "titulo": "Como foi o fim de semana?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "レティシア",
+   "B": "今井"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "週末はどうでしたか。",
+    "pt": "Como foi o fim de semana?"
+   },
+   {
+    "q": "A",
+    "t": "楽しかったです。高尾山に登りました。",
+    "pt": "Foi ótimo. Subi o monte Takao."
+   },
+   {
+    "q": "B",
+    "t": "へえ、いいですね。天気はどうでしたか。",
+    "pt": "Que bacana! E o tempo, como estava?"
+   },
+   {
+    "q": "A",
+    "t": "よかったですよ。でも、人がとても多かったです。",
+    "pt": "Estava bom. Mas tinha muita gente."
+   },
+   {
+    "q": "B",
+    "t": "ああ、紅葉の季節ですからね。",
+    "pt": "Ah, é época das folhas vermelhas, né?",
+    "le": "ああ、こうようの季節ですからね。"
+   },
+   {
+    "q": "A",
+    "t": "そうなんです。今井さんは、何をしましたか。",
+    "pt": "Pois é. E você, Imai, o que fez?",
+    "le": "そうなんです。今井さんは、なにをしましたか。"
+   },
+   {
+    "q": "B",
+    "t": "私は、ずっと家にいました。",
+    "pt": "Eu fiquei em casa o tempo todo.",
+    "le": "わたしは、ずっと家にいました。"
+   },
+   {
+    "q": "A",
+    "t": "そうですか。ゆっくりできましたね。",
+    "pt": "Ah, é? Então deu para descansar."
+   },
+   {
+    "q": "B",
+    "t": "いえ、それが…子どもの宿題で、紙の山を作っていました。",
+    "pt": "Que nada... Passei fazendo uma montanha de papel, para a lição do meu filho."
+   },
+   {
+    "q": "A",
+    "t": "えっ、山？じゃ、今井さんも山ですね！",
+    "pt": "Quê, uma montanha? Então você também foi de montanha!"
+   },
+   {
+    "q": "B",
+    "t": "ははは。登るより大変でしたよ。",
+    "pt": "Ha, ha. Deu mais trabalho do que subir uma."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Como estava o monte Takao?",
+    "o": [
+     "Com tempo bom e muita gente",
+     "Com chuva e pouca gente",
+     "Com neve"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Imai fez em casa?",
+    "o": [
+     "Um bolo",
+     "Uma montanha de papel",
+     "Descansou o dia todo"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "reuniao-marcar",
+  "nivel": "A2",
+  "capacidade": "agenda",
+  "titulo": "Marcar uma reunião",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "エドゥアルド",
+   "B": "青木"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "青木さん、打ち合わせをしたいんですが、木曜日の午後はどうですか。",
+    "pt": "Aoki, eu queria marcar uma reunião. Que tal quinta à tarde?",
+    "le": "青木さん、打ち合わせをしたいんですが、もくようびの午後はどうですか。"
+   },
+   {
+    "q": "B",
+    "t": "木曜日の午後は、ちょっと…。",
+    "pt": "Quinta à tarde fica meio complicado...",
+    "le": "もくようびの午後は、ちょっと…。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、金曜日の10時は？",
+    "pt": "Então sexta, às dez?",
+    "le": "じゃ、きんようびのじゅうじは？"
+   },
+   {
+    "q": "B",
+    "t": "10時は、ほかの会議があります。11時からは大丈夫です。",
+    "pt": "Às dez tenho outra reunião. A partir das onze, pode ser.",
+    "le": "じゅうじは、ほかの会議があります。じゅういちじからは大丈夫です。"
+   },
+   {
+    "q": "A",
+    "t": "わかりました。金曜日の11時ですね。",
+    "pt": "Certo. Sexta às onze, então.",
+    "le": "わかりました。きんようびのじゅういちじですね。"
+   },
+   {
+    "q": "B",
+    "t": "はい。二階の会議室を予約しますね。…あれ、いっぱいです。",
+    "pt": "Isso. Vou reservar a sala do segundo andar... Ué, está ocupada."
+   },
+   {
+    "q": "A",
+    "t": "じゃ、下のカフェでしませんか。",
+    "pt": "Então vamos fazer no café lá embaixo?"
+   },
+   {
+    "q": "B",
+    "t": "いいですね。コーヒーも飲めますね。",
+    "pt": "Boa ideia. E ainda dá para tomar um café."
+   },
+   {
+    "q": "A",
+    "t": "はい。じゃ、資料は私が持っていきます。",
+    "pt": "Isso. Então eu levo o material.",
+    "le": "はい。じゃ、資料はわたしが持っていきます。"
+   },
+   {
+    "q": "B",
+    "t": "お願いします。コーヒーは私が払いますよ。",
+    "pt": "Por favor. O café é por minha conta.",
+    "le": "お願いします。コーヒーはわたしが払いますよ。"
+   },
+   {
+    "q": "A",
+    "t": "えっ、いいんですか。じゃ、ケーキもお願いします！",
+    "pt": "Sério? Então um bolo também, por favor!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quando vai ser a reunião?",
+    "o": [
+     "Sexta às onze",
+     "Sexta às dez",
+     "Quinta à tarde"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a reunião vai ser no café?",
+    "o": [
+     "A sala é pequena",
+     "A Aoki não gosta da sala",
+     "A sala está ocupada"
+    ],
+    "c": 2,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "recado",
+  "nivel": "A2",
+  "capacidade": "telefone",
+  "titulo": "Deixar um recado",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ヴァネッサ",
+   "B": "受付"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "はい、さくら出版でございます。",
+    "pt": "Editora Sakura, bom dia."
+   },
+   {
+    "q": "A",
+    "t": "私、みどり書店のヴァネッサと申します。大野さんはいらっしゃいますか。",
+    "pt": "Aqui é a Vanessa, da Livraria Midori. A senhora Ohno está?",
+    "le": "わたし、みどり書店のヴァネッサと申します。大野さんはいらっしゃいますか。"
+   },
+   {
+    "q": "B",
+    "t": "申し訳ございません。大野は今、出かけております。",
+    "pt": "Sinto muito. A Ohno saiu neste momento."
+   },
+   {
+    "q": "A",
+    "t": "何時ごろ戻りますか。",
+    "pt": "A que horas ela volta?"
+   },
+   {
+    "q": "B",
+    "t": "4時ごろ戻る予定です。",
+    "pt": "A previsão é por volta das quatro.",
+    "le": "よじごろ戻る予定です。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、伝言をお願いできますか。",
+    "pt": "Então posso deixar um recado?"
+   },
+   {
+    "q": "B",
+    "t": "はい、どうぞ。",
+    "pt": "Claro, pode falar."
+   },
+   {
+    "q": "A",
+    "t": "明日の会議は、2時じゃなくて3時からです。そう伝えてください。",
+    "pt": "A reunião de amanhã não é às duas, é às três. Diga isso a ela, por favor.",
+    "le": "あしたの会議は、にじじゃなくてさんじからです。そう伝えてください。"
+   },
+   {
+    "q": "B",
+    "t": "明日の会議は3時からですね。かしこまりました。",
+    "pt": "A reunião de amanhã é às três. Certo.",
+    "le": "あしたの会議はさんじからですね。かしこまりました。"
+   },
+   {
+    "q": "A",
+    "t": "よろしくお願いします。",
+    "pt": "Muito obrigada."
+   },
+   {
+    "q": "B",
+    "t": "…あ、大野が今、戻りました！少々お待ちください。",
+    "pt": "... Ah, a Ohno acabou de voltar! Um momento, por favor."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o recado?",
+    "o": [
+     "A reunião foi cancelada",
+     "A reunião de amanhã é às duas",
+     "A reunião de amanhã é às três"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece no fim da ligação?",
+    "o": [
+     "A linha cai",
+     "A Ohno chega",
+     "A Vanessa desiste do recado"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "trem",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "titulo": "Este trem vai para Kamakura?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "マテウス",
+   "B": "駅員"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、この電車は鎌倉に行きますか。",
+    "pt": "Com licença, este trem vai para Kamakura?"
+   },
+   {
+    "q": "B",
+    "t": "いいえ、行きません。大船で乗りかえてください。",
+    "pt": "Não vai, não. Faça baldeação em Ofuna.",
+    "le": "いいえ、行きません。おおふなで乗りかえてください。"
+   },
+   {
+    "q": "A",
+    "t": "おおふな？何番線ですか。",
+    "pt": "Ofuna? Qual é a plataforma?"
+   },
+   {
+    "q": "B",
+    "t": "ここは3番線です。大船行きは5番線ですよ。",
+    "pt": "Aqui é a 3. O trem para Ofuna sai da 5.",
+    "le": "ここはさんばんせんです。おおふなゆきはごばんせんですよ。"
+   },
+   {
+    "q": "A",
+    "t": "5番線ですね。次は何時ですか。",
+    "pt": "Plataforma 5, certo. A que horas é o próximo?",
+    "le": "ごばんせんですね。次は何時ですか。"
+   },
+   {
+    "q": "B",
+    "t": "10時12分です。でも、今、15分ぐらい遅れています。",
+    "pt": "Às 10h12. Mas está com uns 15 minutos de atraso.",
+    "le": "じゅうじじゅうにふんです。でも、今、じゅうごふんぐらい遅れています。"
+   },
+   {
+    "q": "A",
+    "t": "そうですか。じゃ、お弁当を買う時間がありますね。",
+    "pt": "Ah, é? Então dá tempo de comprar uma marmita."
+   },
+   {
+    "q": "B",
+    "t": "はい。売店は、あの階段の横です。",
+    "pt": "Dá, sim. A lojinha fica ao lado daquela escada."
+   },
+   {
+    "q": "A",
+    "t": "ありがとうございます。おすすめは何ですか。",
+    "pt": "Obrigado. O que a senhora recomenda?",
+    "le": "ありがとうございます。おすすめはなんですか。"
+   },
+   {
+    "q": "B",
+    "t": "しゅうまい弁当です。でも、早く行ったほうがいいですよ。",
+    "pt": "A marmita de shumai. Mas é bom ir logo."
+   },
+   {
+    "q": "A",
+    "t": "えっ、電車が来ますか。",
+    "pt": "Ué, o trem já vem?"
+   },
+   {
+    "q": "B",
+    "t": "いいえ、お弁当がなくなります！",
+    "pt": "Não, é a marmita que acaba!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "De que plataforma sai o trem para Ofuna?",
+    "o": [
+     "Da 12",
+     "Da 5",
+     "Da 3"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é bom se apressar?",
+    "o": [
+     "A marmita pode acabar",
+     "O trem já vem",
+     "A lojinha vai fechar"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "convite",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "titulo": "Convite para o nabe",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ラリッサ",
+   "B": "村上"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "来週の土曜日、うちで鍋をするんだけど、来ない？",
+    "pt": "Sábado que vem vou fazer um nabe lá em casa. Quer vir?",
+    "le": "来週のどようび、うちで鍋をするんだけど、来ない？"
+   },
+   {
+    "q": "A",
+    "t": "行きたい！何時から？",
+    "pt": "Quero! A partir de que horas?"
+   },
+   {
+    "q": "B",
+    "t": "6時から。みんな、何か一つ持ってくるよ。",
+    "pt": "Das seis. Cada um leva alguma coisa.",
+    "le": "ろくじから。みんな、なにか一つ持ってくるよ。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、私はブラジルのお菓子を作るね。",
+    "pt": "Então eu faço um doce brasileiro.",
+    "le": "じゃ、わたしはブラジルのお菓子を作るね。"
+   },
+   {
+    "q": "B",
+    "t": "いいね！どんなお菓子？",
+    "pt": "Boa! Que tipo de doce?"
+   },
+   {
+    "q": "A",
+    "t": "小さくて丸いチョコレート。とても甘いよ。",
+    "pt": "Uma bolinha de chocolate. É bem doce."
+   },
+   {
+    "q": "B",
+    "t": "楽しみ！あ、猫は大丈夫？",
+    "pt": "Já quero! Ah, você se dá bem com gato?"
+   },
+   {
+    "q": "A",
+    "t": "大好きだけど、どうして？",
+    "pt": "Adoro. Por quê?"
+   },
+   {
+    "q": "B",
+    "t": "先月、猫をもらったんだ。名前は「なべ」。",
+    "pt": "Ganhei um gato no mês passado. O nome dele é Nabe."
+   },
+   {
+    "q": "A",
+    "t": "えっ、「なべ」？どうして？",
+    "pt": "Quê, Nabe? Por quê?"
+   },
+   {
+    "q": "B",
+    "t": "いつも鍋の中で寝るから。土曜日の鍋は新しいのだよ！",
+    "pt": "Porque ele vive dormindo dentro da panela. Mas a de sábado é nova, tá?",
+    "le": "いつも鍋の中で寝るから。どようびの鍋は新しいのだよ！"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que a Larissa vai levar?",
+    "o": [
+     "Uma panela",
+     "Um doce de chocolate",
+     "Uma bebida"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o gato se chama Nabe?",
+    "o": [
+     "Porque é redondo",
+     "Porque come de tudo",
+     "Porque dorme na panela"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "dois-celulares",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "titulo": "Qual dos dois celulares?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ハファエル",
+   "B": "店員"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、この二つは何が違いますか。",
+    "pt": "Com licença, qual é a diferença entre estes dois?",
+    "le": "すみません、この二つはなにが違いますか。"
+   },
+   {
+    "q": "B",
+    "t": "黒いほうが新しいです。カメラもいいですよ。",
+    "pt": "O preto é mais novo. A câmera também é melhor."
+   },
+   {
+    "q": "A",
+    "t": "値段はどうですか。",
+    "pt": "E o preço?"
+   },
+   {
+    "q": "B",
+    "t": "黒いほうは8万円、白いほうは5万円です。",
+    "pt": "O preto custa 80 mil ienes, e o branco, 50 mil.",
+    "le": "黒いほうははちまんえん、白いほうはごまんえんです。"
+   },
+   {
+    "q": "A",
+    "t": "うーん。電池はどちらが長いですか。",
+    "pt": "Hum. Em qual a bateria dura mais?"
+   },
+   {
+    "q": "B",
+    "t": "実は、白いほうが長いです。",
+    "pt": "Na verdade, no branco."
+   },
+   {
+    "q": "A",
+    "t": "へえ。じゃ、白いほうがいいかな。",
+    "pt": "Ah, é? Então acho que o branco é melhor."
+   },
+   {
+    "q": "B",
+    "t": "写真はよく撮りますか。",
+    "pt": "O senhor tira muita foto?"
+   },
+   {
+    "q": "A",
+    "t": "うちの猫の写真だけです。",
+    "pt": "Só do meu gato."
+   },
+   {
+    "q": "B",
+    "t": "猫は速く動きますから、カメラがいいほうがいいですよ。",
+    "pt": "Gato se mexe rápido, então é bom ter uma câmera boa."
+   },
+   {
+    "q": "A",
+    "t": "大丈夫です。うちの猫は、いつも寝ています。白いほうをください！",
+    "pt": "Não tem problema. O meu vive dormindo. Vou levar o branco!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Em que o branco é melhor?",
+    "o": [
+     "Na câmera",
+     "No preço e na bateria",
+     "Na cor da tela"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não precisa de uma câmera melhor?",
+    "o": [
+     "Ele não gosta de fotos",
+     "Ele já tem uma câmera",
+     "O gato dele fica parado"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "torneira",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "titulo": "A torneira não fecha",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "タチアナ",
+   "B": "修理の人"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "もしもし、台所の水が止まらないんです。",
+    "pt": "Alô, a água da cozinha não para."
+   },
+   {
+    "q": "B",
+    "t": "いつからですか。",
+    "pt": "Desde quando?"
+   },
+   {
+    "q": "A",
+    "t": "今朝からです。蛇口が壊れています。",
+    "pt": "Desde hoje cedo. A torneira está quebrada.",
+    "le": "けさからです。蛇口が壊れています。"
+   },
+   {
+    "q": "B",
+    "t": "わかりました。今日の3時はどうですか。",
+    "pt": "Entendi. Pode ser hoje às três?",
+    "le": "わかりました。きょうのさんじはどうですか。"
+   },
+   {
+    "q": "A",
+    "t": "もっと早く来てもらえませんか。水がたくさん出ているんです。",
+    "pt": "Não dá para vir mais cedo? Está saindo muita água."
+   },
+   {
+    "q": "B",
+    "t": "じゃ、1時に行きます。流しの下に、丸いハンドルがありますか。",
+    "pt": "Então vou à uma. Embaixo da pia tem um registro redondo?",
+    "le": "じゃ、いちじに行きます。流しの下に、丸いハンドルがありますか。"
+   },
+   {
+    "q": "A",
+    "t": "ええと…あ、ありました。",
+    "pt": "Deixa eu ver... Ah, achei."
+   },
+   {
+    "q": "B",
+    "t": "それを右に回してください。",
+    "pt": "Gire para a direita."
+   },
+   {
+    "q": "A",
+    "t": "…あっ、止まりました！",
+    "pt": "... Ah, parou!"
+   },
+   {
+    "q": "B",
+    "t": "よかった。じゃ、1時に行きますね。",
+    "pt": "Que bom. Então chego à uma.",
+    "le": "よかった。じゃ、いちじに行きますね。"
+   },
+   {
+    "q": "A",
+    "t": "ありがとうございます。あの、お皿は…。",
+    "pt": "Obrigada. E, hum, a louça...?"
+   },
+   {
+    "q": "B",
+    "t": "すみません、それは1時まで待ってください！",
+    "pt": "Desculpe, essa vai ter que esperar até a uma!",
+    "le": "すみません、それはいちじまで待ってください！"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "A que horas o técnico vai?",
+    "o": [
+     "À uma",
+     "Às três",
+     "Às duas"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como a água parou?",
+    "o": [
+     "Ela girou o registro embaixo da pia",
+     "Parou sozinha",
+     "O técnico trocou a torneira"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "favor",
+  "nivel": "A2",
+  "capacidade": "favor",
+  "titulo": "Você pode ler isto para mim?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ヴィトル",
+   "B": "上田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "上田さん、今、ちょっといいですか。",
+    "pt": "Dona Ueda, a senhora tem um minutinho?"
+   },
+   {
+    "q": "B",
+    "t": "うん、どうしたの？",
+    "pt": "Tenho, o que foi?"
+   },
+   {
+    "q": "A",
+    "t": "この紙を読んでもらえませんか。漢字が難しくて…。",
+    "pt": "Pode ler este papel para mim? Os kanji são difíceis..."
+   },
+   {
+    "q": "B",
+    "t": "いいよ。ああ、これは水道のお知らせだね。",
+    "pt": "Claro. Ah, é um aviso sobre a água."
+   },
+   {
+    "q": "A",
+    "t": "水道ですか。",
+    "pt": "Sobre a água?"
+   },
+   {
+    "q": "B",
+    "t": "うん。水曜日の9時から12時まで、水が出ないって。",
+    "pt": "É. Diz que na quarta, das nove ao meio-dia, vai faltar água.",
+    "le": "うん。すいようびのくじからじゅうにじまで、水が出ないって。"
+   },
+   {
+    "q": "A",
+    "t": "えっ、水曜日は明日ですよね。",
+    "pt": "Quê? Quarta é amanhã, não é?",
+    "le": "えっ、すいようびはあしたですよね。"
+   },
+   {
+    "q": "B",
+    "t": "そう。シャワーは早く浴びたほうがいいよ。",
+    "pt": "É. É bom tomar banho cedo."
+   },
+   {
+    "q": "A",
+    "t": "はい。助かりました。ありがとうございます。",
+    "pt": "Tá bom. A senhora me salvou. Obrigado."
+   },
+   {
+    "q": "B",
+    "t": "いいえ。じゃ、私も一つお願いしてもいい？",
+    "pt": "De nada. E eu posso pedir um favor também?",
+    "le": "いいえ。じゃ、わたしも一つお願いしてもいい？"
+   },
+   {
+    "q": "A",
+    "t": "もちろんです。何でも言ってください。",
+    "pt": "Claro. Pode falar, qualquer coisa."
+   },
+   {
+    "q": "B",
+    "t": "この瓶、開けてくれる？固くて…。",
+    "pt": "Abre este pote para mim? Está duro...",
+    "le": "この瓶、あけてくれる？固くて…。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quando vai faltar água?",
+    "o": [
+     "Quarta, o dia todo",
+     "Quarta, das nove ao meio-dia",
+     "Hoje, a partir das nove"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a dona Ueda pede?",
+    "o": [
+     "Que ele abra um pote",
+     "Que ele compre água",
+     "Que ele leia um aviso"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "problema",
+  "nivel": "B1",
+  "capacidade": "problema",
+  "titulo": "Não consigo entrar no sistema",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "イザベラ",
+   "B": "小野"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、昨日から会社のシステムにログインできないんですが。",
+    "pt": "Com licença, desde ontem não consigo entrar no sistema da empresa.",
+    "le": "すみません、きのうから会社のシステムにログインできないんですが。"
+   },
+   {
+    "q": "B",
+    "t": "画面に何か出ますか。",
+    "pt": "Aparece alguma coisa na tela?",
+    "le": "画面になにか出ますか。"
+   },
+   {
+    "q": "A",
+    "t": "「パスワードが違います」と出ます。でも、合っているはずなんです。",
+    "pt": "Aparece “senha incorreta”. Mas ela tem que estar certa."
+   },
+   {
+    "q": "B",
+    "t": "最近、パスワードを変えましたか。",
+    "pt": "Você trocou a senha há pouco tempo?"
+   },
+   {
+    "q": "A",
+    "t": "はい、先週。もう三回試したんですが、だめでした。",
+    "pt": "Troquei, na semana passada. Já tentei três vezes e nada."
+   },
+   {
+    "q": "B",
+    "t": "キーボードの言語はどうなっていますか。",
+    "pt": "Em que língua está o teclado?"
+   },
+   {
+    "q": "A",
+    "t": "言語？あ、ポルトガル語になっています。",
+    "pt": "Língua? Ah, está em português."
+   },
+   {
+    "q": "B",
+    "t": "それですね。記号の場所が違うんですよ。",
+    "pt": "É isso. Os símbolos ficam em outro lugar."
+   },
+   {
+    "q": "A",
+    "t": "日本語に直したら…あ、できました！",
+    "pt": "Mudando para japonês... ah, consegui!",
+    "le": "にほんごに直したら…あ、できました！"
+   },
+   {
+    "q": "B",
+    "t": "よかったです。ところで、パスワードを付箋に書いて貼るのは、やめたほうがいいですよ。",
+    "pt": "Que bom. A propósito, é melhor não deixar a senha colada num post-it."
+   },
+   {
+    "q": "A",
+    "t": "えっ、見えましたか。すぐ捨てます！",
+    "pt": "Ih, dava para ver? Já vou jogar fora!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "どうしてログインできませんでしたか。",
+    "o": [
+     "パソコンが壊れていたから",
+     "パスワードを忘れたから",
+     "キーボードの言語が違っていたから"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "付箋には何が書いてありましたか。",
+    "o": [
+     "会議の時間",
+     "パスワード",
+     "電話番号"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "esclarecer",
+  "nivel": "B1",
+  "capacidade": "reunioes",
+  "titulo": "Só para confirmar",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "レアンドロ",
+   "B": "山崎"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "では、新しいポスターは、来週の金曜日までにお願いします。",
+    "pt": "Então, o cartaz novo é para sexta que vem, por favor.",
+    "le": "では、新しいポスターは、来週のきんようびまでにお願いします。"
+   },
+   {
+    "q": "A",
+    "t": "すみません、一つ確認してもいいですか。",
+    "pt": "Desculpe, posso confirmar uma coisa?"
+   },
+   {
+    "q": "B",
+    "t": "はい、どうぞ。",
+    "pt": "Claro."
+   },
+   {
+    "q": "A",
+    "t": "金曜日までというのは、印刷も終わっているということですか。",
+    "pt": "Até sexta quer dizer já impresso?",
+    "le": "きんようびまでというのは、印刷も終わっているということですか。"
+   },
+   {
+    "q": "B",
+    "t": "いいえ、デザインだけです。印刷はその後で大丈夫です。",
+    "pt": "Não, só o design. A impressão pode ficar para depois.",
+    "le": "いいえ、デザインだけです。印刷はそのあとで大丈夫です。"
+   },
+   {
+    "q": "A",
+    "t": "つまり、金曜日にデザインをお見せすればいいんですね。",
+    "pt": "Ou seja, na sexta basta eu mostrar o design.",
+    "le": "つまり、きんようびにデザインをお見せすればいいんですね。"
+   },
+   {
+    "q": "B",
+    "t": "そうです。…あ、金曜日は部長が出張でした。",
+    "pt": "Isso. ... Ah, na sexta o diretor está viajando.",
+    "le": "そうです。…あ、きんようびは部長が出張でした。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、木曜日のほうがいいですか。",
+    "pt": "Então é melhor na quinta?",
+    "le": "じゃ、もくようびのほうがいいですか。"
+   },
+   {
+    "q": "B",
+    "t": "そうですね。木曜日の午前中にお願いできますか。",
+    "pt": "É mesmo. Pode ser na quinta de manhã?",
+    "le": "そうですね。もくようびのごぜんちゅうにお願いできますか。"
+   },
+   {
+    "q": "A",
+    "t": "わかりました。木曜日の午前中に、デザインだけ、ですね。",
+    "pt": "Entendido. Quinta de manhã, só o design.",
+    "le": "わかりました。もくようびのごぜんちゅうに、デザインだけ、ですね。"
+   },
+   {
+    "q": "B",
+    "t": "はい。確認してくれて助かりました。",
+    "pt": "Isso. Ainda bem que você confirmou."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "レアンドロさんは、いつまでに何をしますか。",
+    "o": [
+     "木曜日の午前中までにデザインを作る",
+     "木曜日までに印刷を終わらせる",
+     "金曜日までにデザインを作る"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "どうして予定が早くなりましたか。",
+    "o": [
+     "デザインがもうできているから",
+     "印刷に時間がかかるから",
+     "金曜日は部長がいないから"
+    ],
+    "c": 2,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "entrevista",
+  "nivel": "B1",
+  "capacidade": "entrevista",
+  "titulo": "Entrevista num hotel",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "デボラ",
+   "B": "面接官"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "どうぞ、おかけください。まず、自己紹介をお願いします。",
+    "pt": "Sente-se, por favor. Primeiro, fale um pouco sobre você."
+   },
+   {
+    "q": "A",
+    "t": "デボラ・リマと申します。ブラジルで五年間、ホテルの受付をしていました。",
+    "pt": "Eu me chamo Débora Lima. No Brasil, trabalhei cinco anos na recepção de um hotel."
+   },
+   {
+    "q": "B",
+    "t": "なぜ日本で働きたいと思ったんですか。",
+    "pt": "Por que quis trabalhar no Japão?",
+    "le": "なぜにほんで働きたいと思ったんですか。"
+   },
+   {
+    "q": "A",
+    "t": "日本のお客様によく道を聞かれて、日本語を勉強し始めたのがきっかけです。",
+    "pt": "Os hóspedes japoneses viviam me perguntando o caminho, e foi aí que comecei a estudar japonês.",
+    "le": "にほんのお客様によく道を聞かれて、にほんごを勉強し始めたのがきっかけです。"
+   },
+   {
+    "q": "B",
+    "t": "なるほど。困ったことはありましたか。",
+    "pt": "Entendo. Já passou por algum aperto?"
+   },
+   {
+    "q": "A",
+    "t": "はい。夜中に「部屋に鳥がいる」と電話がありました。",
+    "pt": "Sim. Uma madrugada ligaram dizendo que tinha um pássaro no quarto."
+   },
+   {
+    "q": "B",
+    "t": "鳥ですか。どうしましたか。",
+    "pt": "Um pássaro? E o que você fez?"
+   },
+   {
+    "q": "A",
+    "t": "窓を開けて、電気を消して、静かに待ちました。10分ぐらいで出ていきました。",
+    "pt": "Abri a janela, apaguei a luz e esperei em silêncio. Em uns dez minutos ele saiu.",
+    "le": "窓をあけて、電気を消して、静かに待ちました。じゅっぷんぐらいで出ていきました。"
+   },
+   {
+    "q": "B",
+    "t": "落ち着いていますね。何か質問はありますか。",
+    "pt": "Que calma! Tem alguma pergunta?",
+    "le": "落ち着いていますね。なにか質問はありますか。"
+   },
+   {
+    "q": "A",
+    "t": "はい。こちらのホテルにも、鳥は来ますか。",
+    "pt": "Tenho. Neste hotel também aparecem pássaros?"
+   },
+   {
+    "q": "B",
+    "t": "ははは。カラスなら、毎朝来ますよ。",
+    "pt": "Ha, ha. Corvo aparece toda manhã."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "デボラさんは、どうして日本語の勉強を始めましたか。",
+    "o": [
+     "日本に家族がいるから",
+     "日本のお客様に道を聞かれたから",
+     "日本の映画が好きだから"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "部屋に鳥がいたとき、デボラさんはどうしましたか。",
+    "o": [
+     "警察に電話した",
+     "大きい声を出した",
+     "窓を開けて待った"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "devolver",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "titulo": "Trocar o fone que não funciona",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "アンドレ",
+   "B": "店員"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみません、昨日ここで買ったイヤホンなんですが、片方から音が出ないんです。",
+    "pt": "Com licença, é sobre este fone que comprei aqui ontem. Um lado não sai som.",
+    "le": "すみません、きのうここで買ったイヤホンなんですが、片方から音が出ないんです。"
+   },
+   {
+    "q": "B",
+    "t": "申し訳ございません。レシートはお持ちですか。",
+    "pt": "Sinto muito. O senhor está com o recibo?"
+   },
+   {
+    "q": "A",
+    "t": "それが、捨ててしまったんです。でも、箱はあります。",
+    "pt": "Pior que joguei fora. Mas tenho a caixa."
+   },
+   {
+    "q": "B",
+    "t": "カードでお支払いでしたか。",
+    "pt": "O pagamento foi no cartão?"
+   },
+   {
+    "q": "A",
+    "t": "はい、カードです。",
+    "pt": "Foi, no cartão."
+   },
+   {
+    "q": "B",
+    "t": "でしたら、お調べできます。…はい、確認できました。交換と返金、どちらがよろしいですか。",
+    "pt": "Então consigo consultar. ... Pronto, localizei. Prefere trocar ou receber o dinheiro de volta?"
+   },
+   {
+    "q": "A",
+    "t": "できれば、交換してもらいたいんですが。",
+    "pt": "Se possível, eu gostaria de trocar."
+   },
+   {
+    "q": "B",
+    "t": "申し訳ございません。黒は売り切れで、今あるのはピンクだけなんです。",
+    "pt": "Sinto muito. O preto esgotou; agora só temos o rosa."
+   },
+   {
+    "q": "A",
+    "t": "ピンク…。娘が好きな色ですね。",
+    "pt": "Rosa... É a cor de que a minha filha gosta."
+   },
+   {
+    "q": "B",
+    "t": "では、ピンクになさいますか。",
+    "pt": "Então vai ficar com o rosa?"
+   },
+   {
+    "q": "A",
+    "t": "はい。でも、娘に取られないように気をつけます。",
+    "pt": "Vou. Mas vou tomar cuidado para a minha filha não pegar para ela."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "イヤホンの何が問題でしたか。",
+    "o": [
+     "片方から音が出なかった",
+     "箱が壊れていた",
+     "色が違っていた"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "アンドレさんは最後にどうしましたか。",
+    "o": [
+     "ピンクのイヤホンに交換した",
+     "お金を返してもらった",
+     "黒いイヤホンを待つことにした"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "ja-esteve",
+  "nivel": "B1",
+  "capacidade": "experiencias",
+  "titulo": "Você já foi a um onsen?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "シモーネ",
+   "B": "平野"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "シモーネさん、温泉に行ったことがありますか。",
+    "pt": "Simone, você já foi a um onsen?"
+   },
+   {
+    "q": "A",
+    "t": "一度だけあります。箱根に行きました。",
+    "pt": "Uma vez só. Fui a Hakone.",
+    "le": "いちどだけあります。箱根に行きました。"
+   },
+   {
+    "q": "B",
+    "t": "どうでしたか。",
+    "pt": "E como foi?"
+   },
+   {
+    "q": "A",
+    "t": "最初は恥ずかしくて、5分で出ちゃいました。",
+    "pt": "No começo fiquei com vergonha e saí em cinco minutos.",
+    "le": "最初は恥ずかしくて、ごふんで出ちゃいました。"
+   },
+   {
+    "q": "B",
+    "t": "初めての人は、みんなそう言いますね。",
+    "pt": "Todo mundo diz isso na primeira vez."
+   },
+   {
+    "q": "A",
+    "t": "でも、知らないおばあさんに「もったいないよ」って言われて、もう一度入ったんです。",
+    "pt": "Mas uma senhora que eu nem conhecia me disse “que desperdício”, e eu entrei de novo.",
+    "le": "でも、知らないおばあさんに「もったいないよ」って言われて、もういちど入ったんです。"
+   },
+   {
+    "q": "B",
+    "t": "へえ、それで？",
+    "pt": "Olha só, e aí?"
+   },
+   {
+    "q": "A",
+    "t": "1時間も話して、二人とも顔が真っ赤になりました。",
+    "pt": "Conversamos uma hora, e nós duas ficamos com a cara vermelha.",
+    "le": "いちじかんも話して、ふたりとも顔が真っ赤になりました。"
+   },
+   {
+    "q": "B",
+    "t": "ははは。その人とは、また会いましたか。",
+    "pt": "Ha, ha. E você reviu essa senhora?"
+   },
+   {
+    "q": "A",
+    "t": "はい。来月、一緒に別の温泉に行くんです。",
+    "pt": "Revi. Mês que vem vamos juntas a outro onsen."
+   },
+   {
+    "q": "B",
+    "t": "いいですね。今度は5分じゃないですね。",
+    "pt": "Que bom! Desta vez não vão ser só cinco minutos.",
+    "le": "いいですね。今度はごふんじゃないですね。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "シモーネさんは、どうして5分で出ましたか。",
+    "o": [
+     "時間がなかったから",
+     "お湯が熱かったから",
+     "恥ずかしかったから"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "来月、何をしますか。",
+    "o": [
+     "平野さんと温泉に行く",
+     "おばあさんと別の温泉に行く",
+     "一人で箱根に行く"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "filme",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "titulo": "Gostou do filme?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "イゴール",
+   "B": "大塚"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "どうだった？私はすごくよかったと思う。",
+    "pt": "O que você achou? Eu achei ótimo.",
+    "le": "どうだった？わたしはすごくよかったと思う。"
+   },
+   {
+    "q": "A",
+    "t": "うーん、映像はきれいだったけど、話がちょっと長かったかな。",
+    "pt": "Hum, a imagem era linda, mas achei a história meio comprida."
+   },
+   {
+    "q": "B",
+    "t": "えっ、そう？最後の手紙のところ、泣いちゃった。",
+    "pt": "Ah, é? Na parte da carta, no fim, eu chorei."
+   },
+   {
+    "q": "A",
+    "t": "確かに、あそこはよかった。でも、犯人はすぐわかったよ。",
+    "pt": "Verdade, ali foi bom. Mas o culpado eu descobri logo."
+   },
+   {
+    "q": "B",
+    "t": "えっ、いつわかったの？",
+    "pt": "Quê? Descobriu quando?"
+   },
+   {
+    "q": "A",
+    "t": "最初の10分。あの庭師、夏なのにずっと手袋をしてたから。",
+    "pt": "Nos primeiros dez minutos. Aquele jardineiro estava sempre de luva, em pleno verão.",
+    "le": "最初のじゅっぷん。あの庭師、夏なのにずっと手袋をしてたから。"
+   },
+   {
+    "q": "B",
+    "t": "私、最後まで全然気がつかなかった…。",
+    "pt": "Eu não percebi nada até o fim...",
+    "le": "わたし、最後まで全然気がつかなかった…。"
+   },
+   {
+    "q": "A",
+    "t": "じゃ、大塚さんのほうが楽しめたね。",
+    "pt": "Então você aproveitou mais do que eu."
+   },
+   {
+    "q": "B",
+    "t": "そうかも。次はコメディーにしない？",
+    "pt": "Pode ser. Que tal uma comédia na próxima?"
+   },
+   {
+    "q": "A",
+    "t": "賛成。犯人がいない映画がいいな。",
+    "pt": "Concordo. Quero um filme sem culpado."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "イゴールさんは、映画のどこがよくなかったと言っていますか。",
+    "o": [
+     "話が長かったところ",
+     "映像が暗かったところ",
+     "最後の手紙のところ"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "どうして犯人がわかりましたか。",
+    "o": [
+     "庭にいなかったから",
+     "手紙を書いていたから",
+     "夏なのに手袋をしていたから"
+    ],
+    "c": 2,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "receita",
+  "nivel": "B1",
+  "capacidade": "instrucoes",
+  "titulo": "Pão de queijo por telefone",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ファビアナ",
+   "B": "吉田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "もしもし、ポン・デ・ケイジョを作っているんですけど、教えてもらえますか。",
+    "pt": "Alô, estou fazendo pão de queijo; você pode me explicar?"
+   },
+   {
+    "q": "A",
+    "t": "いいですよ。まず、牛乳と油を鍋に入れて、沸かしてください。",
+    "pt": "Claro. Primeiro, ponha o leite e o óleo numa panela e deixe ferver."
+   },
+   {
+    "q": "B",
+    "t": "はい、沸きました。",
+    "pt": "Pronto, ferveu."
+   },
+   {
+    "q": "A",
+    "t": "そうしたら、粉にかけて混ぜます。熱いので、手で触らないでくださいね。",
+    "pt": "Aí você despeja no polvilho e mistura. Está quente, então não ponha a mão."
+   },
+   {
+    "q": "B",
+    "t": "わかりました。卵も今入れますか。",
+    "pt": "Entendi. O ovo também entra agora?"
+   },
+   {
+    "q": "A",
+    "t": "いえ、少し冷めてから入れてください。熱いと、固まってしまいますから。",
+    "pt": "Não, espere esfriar um pouco. Se estiver quente, ele cozinha."
+   },
+   {
+    "q": "B",
+    "t": "なるほど。それで、丸くして焼けばいいんですね。",
+    "pt": "Entendi. Aí é só enrolar e assar, né?"
+   },
+   {
+    "q": "A",
+    "t": "はい、180度で25分です。いいにおいがしてきますよ。",
+    "pt": "Isso, 25 minutos a 180 graus. Vai subir um cheirinho bom.",
+    "le": "はい、ひゃくはちじゅうどでにじゅうごふんです。いいにおいがしてきますよ。"
+   },
+   {
+    "q": "B",
+    "t": "よし、入れました！…あれ、このチーズは、いつ使うんですか。",
+    "pt": "Pronto, pus no forno! ... Ué, e este queijo, quando eu uso?"
+   },
+   {
+    "q": "A",
+    "t": "えっ、チーズ、入れてないんですか。",
+    "pt": "Quê? Você não pôs o queijo?"
+   },
+   {
+    "q": "B",
+    "t": "はい…。じゃ、これは何ですか。",
+    "pt": "Não... Então o que é isto?",
+    "le": "はい…。じゃ、これはなんですか。"
+   },
+   {
+    "q": "A",
+    "t": "それは、ただの丸いパンですね！",
+    "pt": "Isso é só um pão redondo!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "卵はいつ入れますか。",
+    "o": [
+     "牛乳と一緒に",
+     "少し冷めてから",
+     "焼く前の日に"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "吉田さんは何を忘れましたか。",
+    "o": [
+     "卵を入れること",
+     "チーズを入れること",
+     "牛乳を沸かすこと"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "perdi-o-voo",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "titulo": "Perdi o voo",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ウーゴ",
+   "B": "三浦"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "あれ、ウーゴ？昨日ブラジルに帰るって言ってなかった？",
+    "pt": "Ué, Hugo? Você não disse que voltava para o Brasil ontem?",
+    "le": "あれ、ウーゴ？きのうブラジルに帰るって言ってなかった？"
+   },
+   {
+    "q": "A",
+    "t": "それが、飛行機に乗り遅れたんだ。",
+    "pt": "Pois é, perdi o avião."
+   },
+   {
+    "q": "B",
+    "t": "えっ、どうして？",
+    "pt": "Quê? Como?"
+   },
+   {
+    "q": "A",
+    "t": "空港には4時間前に着いたんだけど…。",
+    "pt": "Cheguei ao aeroporto quatro horas antes...",
+    "le": "空港にはよじかん前に着いたんだけど…。"
+   },
+   {
+    "q": "B",
+    "t": "じゃ、余裕だったんじゃない？",
+    "pt": "Então dava tempo de sobra, não?"
+   },
+   {
+    "q": "A",
+    "t": "うん。だから、マッサージのいすに座って、音楽を聞きながら待ってたんだ。",
+    "pt": "Dava. Por isso me sentei numa cadeira de massagem e fiquei esperando, ouvindo música."
+   },
+   {
+    "q": "B",
+    "t": "まさか、寝ちゃったの？",
+    "pt": "Não me diga que você dormiu!"
+   },
+   {
+    "q": "A",
+    "t": "うん。起きたら、搭乗口に誰もいなかった。",
+    "pt": "Dormi. Quando acordei, não tinha ninguém no portão."
+   },
+   {
+    "q": "B",
+    "t": "うわあ。それで、どうするの？",
+    "pt": "Nossa! E agora?"
+   },
+   {
+    "q": "A",
+    "t": "係の人が明日の便に変えてくれた。でも、今夜泊まるところがなくて…。",
+    "pt": "A atendente me passou para o voo de amanhã. Mas não tenho onde dormir hoje...",
+    "le": "係の人があしたの便に変えてくれた。でも、今夜泊まるところがなくて…。"
+   },
+   {
+    "q": "B",
+    "t": "わかった。うちに来て。でも、明日は私が起こすからね！",
+    "pt": "Tá bom, vem lá para casa. Mas amanhã quem te acorda sou eu!",
+    "le": "わかった。うちに来て。でも、あしたはわたしが起こすからね！"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "ウーゴさんは、どうして飛行機に乗れませんでしたか。",
+    "o": [
+     "空港で寝てしまったから",
+     "空港に着くのが遅かったから",
+     "パスポートを忘れたから"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "今夜、ウーゴさんはどこに泊まりますか。",
+    "o": [
+     "空港",
+     "ホテル",
+     "三浦さんのうち"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conselho",
+  "nivel": "B1",
+  "capacidade": "conselhos",
+  "titulo": "O vizinho do violão",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "モニカ",
+   "B": "松本"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "松本さん、ちょっと相談してもいいですか。",
+    "pt": "Matsumoto, posso te pedir um conselho?"
+   },
+   {
+    "q": "B",
+    "t": "いいよ。どうしたの？",
+    "pt": "Pode. O que foi?"
+   },
+   {
+    "q": "A",
+    "t": "隣の部屋の人が、毎晩12時までギターを弾くんです。",
+    "pt": "O vizinho do lado toca violão toda noite até a meia-noite.",
+    "le": "隣の部屋の人が、毎晩じゅうにじまでギターを弾くんです。"
+   },
+   {
+    "q": "B",
+    "t": "それは困るね。もう話してみた？",
+    "pt": "Que chato. Já tentou conversar?"
+   },
+   {
+    "q": "A",
+    "t": "いいえ。怒られたらどうしようと思って…。",
+    "pt": "Não. Fico com medo de ele se irritar..."
+   },
+   {
+    "q": "B",
+    "t": "じゃ、直接言わないで、大家さんに相談したほうがいいよ。",
+    "pt": "Então não fale direto com ele; é melhor procurar o dono do prédio."
+   },
+   {
+    "q": "A",
+    "t": "でも、私が言ったって、わかりませんか。",
+    "pt": "Mas não vão saber que fui eu?",
+    "le": "でも、わたしが言ったって、わかりませんか。"
+   },
+   {
+    "q": "B",
+    "t": "大家さんは全部の部屋に手紙を入れるから、大丈夫だと思う。",
+    "pt": "O dono põe a carta em todos os apartamentos, então acho que não tem problema."
+   },
+   {
+    "q": "A",
+    "t": "なるほど。じゃ、明日電話してみます。",
+    "pt": "Entendi. Então amanhã eu ligo.",
+    "le": "なるほど。じゃ、あした電話してみます。"
+   },
+   {
+    "q": "B",
+    "t": "ところで、上手なの？そのギター。",
+    "pt": "Aliás, ele toca bem?"
+   },
+   {
+    "q": "A",
+    "t": "それが、いつも同じ曲で、同じところを間違えるんです。",
+    "pt": "Pois é, toca sempre a mesma música e erra no mesmo lugar."
+   },
+   {
+    "q": "B",
+    "t": "ああ、それはつらいね！",
+    "pt": "Ai, isso dói!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "松本さんは、どうしたほうがいいと言いましたか。",
+    "o": [
+     "大家さんに相談したほうがいい",
+     "引っ越したほうがいい",
+     "隣の人に直接話したほうがいい"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "モニカさんは、どうして隣の人に話しませんでしたか。",
+    "o": [
+     "隣の人を知らなかったから",
+     "怒られるのが心配だったから",
+     "ギターが好きだったから"
+    ],
+    "c": 1,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "mudar-cidade",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "titulo": "Mudar para o interior",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ペドロ",
+   "B": "内田"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "ペドロさん、引っ越すって本当？",
+    "pt": "Pedro, é verdade que você vai se mudar?"
+   },
+   {
+    "q": "A",
+    "t": "はい。春になったら、長野に行こうと思っています。",
+    "pt": "É. Quando chegar a primavera, penso em ir para Nagano."
+   },
+   {
+    "q": "B",
+    "t": "長野！仕事はどうするの？",
+    "pt": "Nagano! E o trabalho?"
+   },
+   {
+    "q": "A",
+    "t": "今の会社で、家から働けることになったんです。",
+    "pt": "A minha empresa liberou o trabalho de casa."
+   },
+   {
+    "q": "B",
+    "t": "いいなあ。でも、どうして長野？",
+    "pt": "Que inveja! Mas por que Nagano?"
+   },
+   {
+    "q": "A",
+    "t": "山が好きだし、家賃も東京の半分なんです。",
+    "pt": "Eu gosto de montanha, e o aluguel é metade do de Tóquio."
+   },
+   {
+    "q": "B",
+    "t": "でも、冬は雪がすごいよ。大丈夫？",
+    "pt": "Mas no inverno neva muito. Vai dar conta?"
+   },
+   {
+    "q": "A",
+    "t": "それが心配で…。雪かきをしたことがないんです。",
+    "pt": "É isso que me preocupa... Nunca tirei neve com pá."
+   },
+   {
+    "q": "B",
+    "t": "じゃ、決める前に、一度冬に行ってみたら？",
+    "pt": "Então por que não vai uma vez no inverno, antes de decidir?",
+    "le": "じゃ、決める前に、いちど冬に行ってみたら？"
+   },
+   {
+    "q": "A",
+    "t": "そうですね。一月に行って、嫌にならなかったら、決めます。",
+    "pt": "Boa. Vou em janeiro; se eu não pegar raiva, decido.",
+    "le": "そうですね。いちがつに行って、嫌にならなかったら、決めます。"
+   },
+   {
+    "q": "B",
+    "t": "嫌になったら？",
+    "pt": "E se pegar?"
+   },
+   {
+    "q": "A",
+    "t": "沖縄にします！",
+    "pt": "Aí vou para Okinawa!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "ペドロさんは、どうして長野に引っ越したいですか。",
+    "o": [
+     "会社が長野にあるから",
+     "雪が好きだから",
+     "山が好きで、家賃が安いから"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "一月に何をしますか。",
+    "o": [
+     "長野に行ってみる",
+     "沖縄に旅行する",
+     "長野に引っ越す"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "noticia",
+  "nivel": "B1",
+  "capacidade": "noticias",
+  "titulo": "Viu a notícia de hoje?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "アマンダ",
+   "B": "川口"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "川口さん、今朝のニュース、見ましたか。",
+    "pt": "Kawaguchi, viu a notícia de hoje cedo?",
+    "le": "川口さん、けさのニュース、見ましたか。"
+   },
+   {
+    "q": "B",
+    "t": "いや、見てない。何かあったの？",
+    "pt": "Não vi. Aconteceu alguma coisa?",
+    "le": "いや、見てない。なにかあったの？"
+   },
+   {
+    "q": "A",
+    "t": "動物園から猿が逃げたそうです。",
+    "pt": "Dizem que um macaco fugiu do zoológico."
+   },
+   {
+    "q": "B",
+    "t": "えっ、どうやって？",
+    "pt": "Quê? Como?"
+   },
+   {
+    "q": "A",
+    "t": "ニュースによると、台風で木が倒れて、そこを渡ったそうです。",
+    "pt": "Segundo a notícia, o tufão derrubou uma árvore, e ele atravessou por ela."
+   },
+   {
+    "q": "B",
+    "t": "へえ、頭がいいね。もう見つかったの？",
+    "pt": "Olha, que esperto! Já acharam?"
+   },
+   {
+    "q": "A",
+    "t": "まだみたいです。バナナの好きな、小さい猿だそうです。",
+    "pt": "Parece que ainda não. Dizem que é um macaquinho que gosta de banana."
+   },
+   {
+    "q": "B",
+    "t": "うちの近くだな。危なくない？",
+    "pt": "É perto da minha casa. Não é perigoso?"
+   },
+   {
+    "q": "A",
+    "t": "おとなしいそうですが、近づかないで、電話してほしいと言っていました。",
+    "pt": "Dizem que é manso, mas pediram para não chegar perto e ligar para lá."
+   },
+   {
+    "q": "B",
+    "t": "…あのさ、昨日ベランダに干したバナナ、朝なくなってたんだけど。",
+    "pt": "... Escuta, a banana que deixei secando na varanda ontem sumiu de manhã.",
+    "le": "…あのさ、きのうベランダに干したバナナ、朝なくなってたんだけど。"
+   },
+   {
+    "q": "A",
+    "t": "えっ！川口さん、すぐ電話しましょう！",
+    "pt": "Quê? Kawaguchi, vamos ligar já!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "猿はどうやって逃げましたか。",
+    "o": [
+     "トラックに乗った",
+     "開いていたドアから出た",
+     "倒れた木を渡った"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "川口さんのうちのバナナは、どうしてなくなったと考えられますか。",
+    "o": [
+     "家族が食べたから",
+     "猿が食べたから",
+     "風で落ちたから"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "aluguel",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "titulo": "Alugar um apartamento",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ロドリゴ",
+   "B": "不動産屋"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "この部屋、家賃はいくらですか。",
+    "pt": "Quanto é o aluguel deste apartamento?"
+   },
+   {
+    "q": "B",
+    "t": "7万円です。それから、管理費が5千円かかります。",
+    "pt": "70 mil ienes. E tem 5 mil de condomínio.",
+    "le": "ななまんえんです。それから、管理費がごせんえんかかります。"
+   },
+   {
+    "q": "A",
+    "t": "ほかに、最初に払うお金はありますか。",
+    "pt": "E tem mais alguma coisa para pagar no começo?"
+   },
+   {
+    "q": "B",
+    "t": "はい。敷金と礼金が、一か月分ずつです。",
+    "pt": "Tem. Um mês de shikikin e um de reikin.",
+    "le": "はい。敷金と礼金が、いっかげつ分ずつです。"
+   },
+   {
+    "q": "A",
+    "t": "敷金は、出るときに返してもらえるんですよね。",
+    "pt": "O shikikin é devolvido quando a gente sai, não é?"
+   },
+   {
+    "q": "B",
+    "t": "はい、部屋がきれいなら、ほとんど戻ります。ただ、礼金は戻りません。",
+    "pt": "Sim, se o apartamento estiver em ordem, volta quase tudo. Mas o reikin não volta."
+   },
+   {
+    "q": "A",
+    "t": "そうですか…。礼金がない部屋はありませんか。",
+    "pt": "Entendi... Não tem algum sem reikin?"
+   },
+   {
+    "q": "B",
+    "t": "ありますよ。駅から歩いて20分ですが、よろしいですか。",
+    "pt": "Tem, sim. Fica a vinte minutos a pé da estação; tudo bem?",
+    "le": "ありますよ。駅から歩いてにじゅっぷんですが、よろしいですか。"
+   },
+   {
+    "q": "A",
+    "t": "自転車があるので、大丈夫です。",
+    "pt": "Eu tenho bicicleta, então tudo bem."
+   },
+   {
+    "q": "B",
+    "t": "よかったです。では、見に行きましょう。坂の上ですから、景色がいいですよ。",
+    "pt": "Que bom. Então vamos ver. Fica no alto da ladeira, e a vista é linda."
+   },
+   {
+    "q": "A",
+    "t": "坂の上…。毎日、いい運動になりますね。",
+    "pt": "No alto da ladeira... Vai ser um belo exercício diário."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "礼金について、正しいのはどれですか。",
+    "o": [
+     "部屋がきれいなら戻る",
+     "出るときに全部戻る",
+     "払ったら戻らない"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "ロドリゴさんは、どんな部屋を見に行きますか。",
+    "o": [
+     "坂の下にある、広い部屋",
+     "駅に近くて、家賃が安い部屋",
+     "駅から遠いが、礼金がない部屋"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "trabalho-remoto",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "titulo": "Defender o trabalho de casa",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "ヘロイーザ",
+   "B": "野口"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "来月から、全員、毎日出社に戻そうと思うんだけど、どうかな。",
+    "pt": "A partir do mês que vem, estou pensando em voltar com todo mundo no escritório todo dia. O que acha?"
+   },
+   {
+    "q": "A",
+    "t": "お気持ちはわかります。ただ、一度この数字を見ていただけませんか。",
+    "pt": "Entendo o seu lado. Só que eu queria que o senhor visse estes números.",
+    "le": "お気持ちはわかります。ただ、いちどこの数字を見ていただけませんか。"
+   },
+   {
+    "q": "B",
+    "t": "数字？",
+    "pt": "Números?"
+   },
+   {
+    "q": "A",
+    "t": "在宅の日のほうが、お客様への返事が平均で一時間早いんです。",
+    "pt": "Nos dias em casa, a resposta aos clientes sai, em média, uma hora mais rápido."
+   },
+   {
+    "q": "B",
+    "t": "確かに早いね。しかし、新人が相談しにくいという声もあるよ。",
+    "pt": "É rápido mesmo. Mas tem gente dizendo que os novatos ficam sem jeito de perguntar."
+   },
+   {
+    "q": "A",
+    "t": "おっしゃるとおりです。ですから、週に二日だけ、全員が出社する日を作ってはどうでしょうか。",
+    "pt": "O senhor tem razão. Por isso, que tal criar dois dias por semana em que todos vêm?",
+    "le": "おっしゃるとおりです。ですから、週にふつかだけ、全員が出社する日を作ってはどうでしょうか。"
+   },
+   {
+    "q": "B",
+    "t": "なるほど。相談はその日にまとめるわけか。",
+    "pt": "Entendi. As dúvidas ficam para esses dias."
+   },
+   {
+    "q": "A",
+    "t": "はい。まず三か月試して、うまくいかなければ見直すということで。",
+    "pt": "Isso. Testamos três meses e, se não funcionar, revemos.",
+    "le": "はい。まずさんかげつ試して、うまくいかなければ見直すということで。"
+   },
+   {
+    "q": "B",
+    "t": "わかった。じゃ、火曜と木曜にしよう。",
+    "pt": "Certo. Então terça e quinta."
+   },
+   {
+    "q": "A",
+    "t": "ありがとうございます。部長も、在宅の日を作られますか。",
+    "pt": "Obrigada. O senhor também vai tirar dias em casa?"
+   },
+   {
+    "q": "B",
+    "t": "いや、私は毎日来るよ。家だと、犬が会議に入ってくるからね。",
+    "pt": "Não, eu venho todo dia. Em casa, o cachorro entra nas reuniões.",
+    "le": "いや、わたしは毎日来るよ。家だと、犬が会議に入ってくるからね。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "ヘロイーザさんは、何を根拠に在宅勤務を勧めていますか。",
+    "o": [
+     "新人が相談しやすいこと",
+     "お客様への返事が早いこと",
+     "交通費が安くなること"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "二人はどんな結論を出しましたか。",
+    "o": [
+     "週に二日、全員が出社する",
+     "全員が毎日家で働く",
+     "毎日、全員が出社する"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "prazo-e-preco",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "titulo": "Prazo e preço",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "ガブリエル",
+   "B": "宮本"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "お見積もり、ありがとうございました。実は、予算を少し超えておりまして…。",
+    "pt": "Obrigado pelo orçamento. Na verdade, ele passou um pouco da nossa verba..."
+   },
+   {
+    "q": "B",
+    "t": "そうですか。どのくらいをお考えでしょうか。",
+    "pt": "Entendo. Em quanto o senhor pensava?"
+   },
+   {
+    "q": "A",
+    "t": "80万円でお願いできないでしょうか。",
+    "pt": "Não seria possível por 800 mil ienes?",
+    "le": "はちじゅうまんえんでお願いできないでしょうか。"
+   },
+   {
+    "q": "B",
+    "t": "80万円ですと、正直、厳しいですね。",
+    "pt": "Por 800 mil, para ser sincera, fica difícil.",
+    "le": "はちじゅうまんえんですと、正直、厳しいですね。"
+   },
+   {
+    "q": "A",
+    "t": "では、納期を二週間延ばすとしたら、いかがでしょう。",
+    "pt": "E se o prazo fosse duas semanas maior?",
+    "le": "では、納期をにしゅうかん延ばすとしたら、いかがでしょう。"
+   },
+   {
+    "q": "B",
+    "t": "それなら人を増やさずに済みますので、85万円まで下げられます。",
+    "pt": "Aí não precisamos de mais gente, e dá para baixar até 850 mil.",
+    "le": "それなら人を増やさずに済みますので、はちじゅうごまんえんまで下げられます。"
+   },
+   {
+    "q": "A",
+    "t": "写真をこちらで用意した場合は、もう少し下がりますか。",
+    "pt": "E, se nós fornecermos as fotos, dá para baixar mais um pouco?"
+   },
+   {
+    "q": "B",
+    "t": "そうですね…。それでしたら、80万円でお受けします。",
+    "pt": "Bem... Nesse caso, fechamos por 800 mil.",
+    "le": "そうですね…。それでしたら、はちじゅうまんえんでお受けします。"
+   },
+   {
+    "q": "A",
+    "t": "ありがとうございます。では、社内で検討いたします。",
+    "pt": "Muito obrigado. Então vamos analisar internamente."
+   },
+   {
+    "q": "B",
+    "t": "あの、「検討します」というのは…やはり、難しいということでしょうか。",
+    "pt": "Hum, esse “vamos analisar”... quer dizer que não vai dar?"
+   },
+   {
+    "q": "A",
+    "t": "いえいえ、本当に検討するんです！明日の午前中にお返事します。",
+    "pt": "Não, não, vamos analisar de verdade! Respondo amanhã de manhã.",
+    "le": "いえいえ、本当に検討するんです！あしたのごぜんちゅうにお返事します。"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "80万円になった条件は何ですか。",
+    "o": [
+     "納期を延ばし、写真を用意すること",
+     "写真の数を減らすこと",
+     "納期を早くし、人を増やすこと"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "宮本さんは、なぜ最後に心配になりましたか。",
+    "o": [
+     "予算がもっと低いとわかったから",
+     "「検討します」は断る意味でも使われるから",
+     "返事が来週になると言われたから"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "voo-cancelado",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "titulo": "O voo foi cancelado",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "レナータ",
+   "B": "空港の係員"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "すみませんが、福岡行きが欠航になったと、今聞いたんですが。",
+    "pt": "Com licença, acabei de saber que o voo para Fukuoka foi cancelado.",
+    "le": "すみませんが、福岡ゆきが欠航になったと、今聞いたんですが。"
+   },
+   {
+    "q": "B",
+    "t": "大変申し訳ございません。強風のため、本日の便はすべて欠航となりました。",
+    "pt": "Sentimos muito. Por causa do vento forte, todos os voos de hoje foram cancelados."
+   },
+   {
+    "q": "A",
+    "t": "天気は仕方がないんですが、何の連絡もないまま、二時間も待っていたんです。",
+    "pt": "O tempo não é culpa de ninguém, mas esperei duas horas sem nenhum aviso.",
+    "le": "天気は仕方がないんですが、なんの連絡もないまま、二時間も待っていたんです。"
+   },
+   {
+    "q": "B",
+    "t": "ご案内が遅れましたこと、心よりおわび申し上げます。",
+    "pt": "Pedimos sinceras desculpas pela demora em avisar."
+   },
+   {
+    "q": "A",
+    "t": "明日の朝、妹の結婚式があるんです。今日中に着く方法はないでしょうか。",
+    "pt": "Amanhã de manhã é o casamento da minha irmã. Não há como chegar ainda hoje?",
+    "le": "あしたの朝、妹の結婚式があるんです。きょうじゅうに着く方法はないでしょうか。"
+   },
+   {
+    "q": "B",
+    "t": "新幹線でしたら、最終に間に合うかと存じます。",
+    "pt": "De trem-bala, creio que ainda dá para pegar o último."
+   },
+   {
+    "q": "A",
+    "t": "その切符代は、出していただけるんでしょうか。",
+    "pt": "E vocês cobrem essa passagem?"
+   },
+   {
+    "q": "B",
+    "t": "あいにく、切符代はお客様のご負担となりますが、航空券は全額お返しいたします。",
+    "pt": "Infelizmente a passagem fica por conta da senhora, mas devolvemos o valor integral do voo."
+   },
+   {
+    "q": "A",
+    "t": "わかりました。では、払い戻しの手続きは後でもできますか。",
+    "pt": "Certo. E o reembolso pode ser pedido depois?",
+    "le": "わかりました。では、払い戻しの手続きはあとでもできますか。"
+   },
+   {
+    "q": "B",
+    "t": "はい、30日以内でしたら、お電話で承ります。",
+    "pt": "Sim, por telefone, em até 30 dias.",
+    "le": "はい、さんじゅうにち以内でしたら、お電話で承ります。"
+   },
+   {
+    "q": "A",
+    "t": "助かります。じゃ、スピーチは新幹線の中で練習します！",
+    "pt": "Que alívio! Então ensaio o discurso no trem!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "レナータさんは、何に不満を持っていますか。",
+    "o": [
+     "新幹線が遅いこと",
+     "欠航の連絡がなかったこと",
+     "風が強かったこと"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "お金について、正しいのはどれですか。",
+    "o": [
+     "新幹線の切符代は会社が払う",
+     "航空券の代金は全額戻る",
+     "何も戻ってこない"
+    ],
+    "c": 1,
+    "onde": 7
+   }
+  ]
+ }
+]

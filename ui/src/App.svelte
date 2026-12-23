@@ -15,6 +15,7 @@
   import { lerMaterias, materias } from "./lib/materias.svelte";
   import type { DepoisDaqui, Materia, Parte, ProximoPasso } from "./lib/materias";
   import { comVoo } from "./lib/voo";
+  import { finaisDeHoje, lerProvas, provas, trazerPlanoAntigo } from "./lib/prova/provas.svelte";
   import Inicio from "./telas/Inicio.svelte";
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
@@ -48,15 +49,15 @@
     | { nome: "falha" }
     | { nome: "boas-vindas" }
     | { nome: "inicio"; comecar?: boolean }
-    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number; tempo?: { meta: number; antes: number }; materia?: string; parte?: number; virado?: boolean }
+    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho" | "prova"; antes?: number; tempo?: { meta: number; antes: number }; materia?: string; parte?: number; virado?: boolean; /** veio da tela da prova, e volta para ela */ volta?: "prova"; aquecer?: boolean }
     | { nome: "dados"; secao?: string }
-    | { nome: "ler"; ex?: string; aba?: "ler" | "cartoes" }
+    | { nome: "ler"; ex?: string; aba?: "ler" | "cartoes"; prova?: number }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
     | { nome: "ajuda" }
     | { nome: "oclusao" }
     /** sem matéria: a lista delas; `buscar`: a busca em todos os cartões */
-    | { nome: "baralhos"; materia?: string; buscar?: boolean; consulta?: string; opcoes?: number };
+    | { nome: "baralhos"; materia?: string; prova?: number; buscar?: boolean; consulta?: string; opcoes?: number };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar a tela ao voltar a ela
   /** algo mudou por fora (um cartão criado, uma sincronização, um desfazer): a tela relê os dados
@@ -297,7 +298,10 @@
   }
   $effect(() => { if (tela.nome === "baralhos" && tela.materia && materias.pronto && !materias.achar(tela.materia)) untrack(() => irPara("baralhos")); });
   // a lateral e a lista seguem o que muda por fora; o Hoje lê junto com a conta do dia
-  $effect(() => { void mexeu; void versao; if (estado?.aberta && tela.nome !== "inicio" && tela.nome !== "estudo") void lerMaterias().catch(() => {}); });
+  $effect(() => { void mexeu; void versao; if (estado?.aberta && tela.nome !== "inicio" && tela.nome !== "estudo") void Promise.all([lerMaterias(), lerProvas()]).catch(() => {}); });
+  // o antigo "Plano por data" vira a prova da matéria, uma vez
+  let trouxe = false;
+  $effect(() => { if (!trouxe && estado?.aberta && materias.pronto && provas.pronto) { trouxe = true; void trazerPlanoAntigo().catch(() => {}); } });
   const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando" && tela.nome !== "falha");
   // enquanto o núcleo abre, as barras já aparecem: a tela não fica vazia e nada pula de lugar quando
   // o Hoje chega. Um toque nelas antes disso vale assim que der (`cedo`)
@@ -353,7 +357,7 @@
   });
 
   // tempo: o plano por tempo (a cota é o tempo estudado hoje, em ms)
-  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }, mais: { materia?: string; parte?: number; virado?: boolean } = {}) {
+  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }, mais: { materia?: string; parte?: number; virado?: boolean; volta?: "prova" } = {}) {
     aoEstudo({ nome: "estudo", meta, baralho, origem, antes, tempo, ...mais });
   }
   /** Do Hoje, o cartão que já está na mesa voa até o lugar dele no estudo (lib/voo.ts). */
@@ -365,6 +369,20 @@
   function estudarParte(m: Materia, p: Parte, virado = false) {
     void nucleo.escolherBaralho(p.id).then(() => aoEstudo({ nome: "estudo", meta: p.n, baralho: m.nome, origem: "baralho", materia: m.id, parte: p.id, virado }))
       .catch((e) => avisar(`${m.nome} não abriu: ${mensagem(e)}`, false));
+  }
+  /** A parte de hoje da revisão final (lib/prova): um baralho que só existe durante a sessão e não muda data nenhuma. */
+  async function reverFinal(r: { materia: string; baralho: number; desde: number; cota: number; aquecer?: boolean }, volta?: "prova") {
+    try {
+      const x = await nucleo.provaMontar(r.baralho, r.desde, r.cota);
+      if (!x.cartoes) { avisar("Tudo já passou na revisão final.", false); mudancas++; return; }
+      aoEstudo({ nome: "estudo", meta: x.cartoes, baralho: r.aquecer ? "Aquecimento" : "Revisão final", origem: "prova", materia: r.materia, parte: r.baralho, volta, aquecer: r.aquecer });
+    } catch (e) { avisar(`A revisão final não abriu: ${mensagem(e)}`, false); }
+  }
+  function sairDoEstudo() {
+    const t = tela.nome === "estudo" ? tela : null, m = t?.volta === "prova" ? materias.achar(t.materia) : null;
+    if (t?.origem === "prova") void nucleo.provaGuardar().catch(() => {});
+    if (m) abrirMateria(m, m.lingua ? { aba: "cartoes", prova: t!.parte } : { prova: t!.parte }); else irPara("inicio");
+    sincronizarDepois();
   }
   function irPara(nome: Destino, extra: Record<string, unknown> = {}) {
     if (tela.nome === "carregando") { cedo = () => irPara(nome, extra); return; }
@@ -389,11 +407,14 @@
   async function proximoPasso(): Promise<DepoisDaqui> {
     const h = await quantoHoje(), l = await lerMaterias(h.baralhos), id = tela.nome === "estudo" ? tela.materia : undefined;
     const nada = { passo: null as ProximoPasso | null, maisTarde: h.conta.maisTarde, feitasHoje: h.feitasHoje, msHoje: h.dias.find((d) => d.dias_atras === 0)?.ms ?? 0 };
-    if (h.conta.plano) return nada;
+    // a sessão aberta na tela da prova acaba nela; a revisão final de cada prova entra logo depois dos cartões da matéria
+    if (h.conta.plano || (tela.nome === "estudo" && tela.volta)) return nada;
     const i = l.findIndex((m) => m.id === id), daVez = l[i]?.partes.find((p) => p.n > 0);
     if (daVez) return { ...nada, passo: { mesma: true, nome: l[i].nome, faltam: daVez.n, outras: [], ir: () => estudarParte(l[i], daVez) } };
-    const outras = [...l.slice(i + 1), ...l.slice(0, i + 1)].filter((m) => m.partes.some((p) => p.n > 0)), m = outras[0];
-    return m ? { ...nada, passo: { mesma: false, nome: m.nome, faltam: m.n, outras: outras.map((x) => ({ id: x.id, nome: x.nome, n: x.n })), ir: () => estudarParte(m, m.partes.find((p) => p.n > 0)!) } } : nada;
+    const finais = (await finaisDeHoje().catch(() => [])).map((f) => ({ id: `prova-${f.baralho}`, nome: `Revisão final, ${f.materia.nome}`, n: f.resta, dela: f.materia.id === id, ir: () => void reverFinal({ materia: f.materia.id, baralho: f.baralho, desde: f.desde, cota: f.resta }) }));
+    const outras = [...finais.filter((f) => f.dela), ...[...l.slice(i + 1), ...l.slice(0, i + 1)].flatMap((m) => { const p = m.partes.find((x) => x.n > 0); return p ? [{ id: m.id, nome: m.nome, n: m.n, ir: () => estudarParte(m, p) }] : []; }), ...finais.filter((f) => !f.dela)];
+    const m = outras[0];
+    return m ? { ...nada, passo: { mesma: false, nome: m.nome, faltam: m.n, outras: outras.map(({ id, nome, n }) => ({ id, nome, n })), ir: m.ir } } : nada;
   }
   /** As teclas de qualquer tela com a barra, iguais às do Anki. A tela que usa uma delas para outra
    *  coisa trata antes e chama preventDefault; num exercício ou no leitor (imersão), as letras são dele. */
@@ -585,19 +606,19 @@
       {#key versao}
         <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => abrirAjustes("conta")} onbackups={() => abrirAjustes("dados")}
           onouvir={() => irPara("escuta")} onler={() => (lingua.escolhida ? irPara("ler", { aba: "ler" }) : (materiaNova = true))} onbuscar={buscarCartoes} mudou={mexeu} onnovo={() => (novoAberto = true)}
-          onpraticar={(ex) => irPara("ler", { ex })}
+          onpraticar={(ex) => irPara("ler", { ex })} onfinal={(r) => void reverFinal(r)}
           sincroniza={!!estado?.servidor} {online}
           comecarJa={tela.comecar} />
       {/key}
       {#if objetivoAberto}<PrimeiraAbertura onfechar={() => { objetivoAberto = false; mudancas++; }} />{/if}
     {:else if tela.nome === "estudo"}
       {#key versao}
-        <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
+        <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} volta={tela.volta} aquecer={tela.aquecer} onsair={sairDoEstudo}
           onbaralhos={() => irPara("baralhos")} onouvir={() => irPara("escuta", { modo: "hoje" })} proximo={proximoPasso} materia={tela.materia} parte={tela.parte} virado={tela.virado} />
       {/key}
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} materia={tela.materia} onmateria={abrirMateria} onnovamateria={() => (materiaNova = true)} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
+        <Baralhos onestudar={estudar} materia={tela.materia} prova={tela.prova} onprova={(r) => void reverFinal(r, "prova")} onmateria={abrirMateria} onnovamateria={() => (materiaNova = true)} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
           onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
@@ -610,7 +631,7 @@
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles onhoje={() => irPara("inicio")} exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
+        <Ingles onhoje={() => irPara("inicio")} exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} prova={tela.prova ?? null} onprova={(r) => void reverFinal(r, "prova")} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
       {/key}
     {:else if tela.nome === "dados" || tela.nome === "ajuda"}
       <!-- (tela: tocar em Ajustes de novo volta ao menu, e um atalho para uma seção abre nela mesmo já estando aqui) -->

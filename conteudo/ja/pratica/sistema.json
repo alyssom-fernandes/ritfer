@@ -1,0 +1,2237 @@
+{
+ "transformar": [
+  {
+   "id": "t-ordem-1",
+   "nivel": "A1",
+   "f": "飲みます／コーヒーを／父は",
+   "pede": "Ponha em ordem. Comece com 父は",
+   "r": [
+    "父はコーヒーを飲みます。"
+   ],
+   "padrao": "ordem"
+  },
+  {
+   "id": "t-ordem-2",
+   "nivel": "A1",
+   "f": "行きます／京都に／明日",
+   "pede": "Ponha em ordem. Comece com 明日",
+   "r": [
+    "明日、京都に行きます。"
+   ],
+   "padrao": "ordem",
+   "le": "あした、京都に行きます。"
+  },
+  {
+   "id": "t-wa-topico-1",
+   "nivel": "A1",
+   "f": "アナさんは学生です。",
+   "pede": "Diga o mesmo de você",
+   "r": [
+    "私は学生です。",
+    "私も学生です。",
+    "学生です。"
+   ],
+   "padrao": "wa-topico",
+   "le": "わたしは学生です。"
+  },
+  {
+   "id": "t-wa-topico-2",
+   "nivel": "A1",
+   "f": "肉を食べません。",
+   "pede": "Faça da carne o assunto da frase. Comece com 肉",
+   "r": [
+    "肉は食べません。"
+   ],
+   "padrao": "wa-topico"
+  },
+  {
+   "id": "t-wa-ga-1",
+   "nivel": "A2",
+   "f": "山田さんが来ました。",
+   "pede": "Pergunte quem veio",
+   "r": [
+    "だれが来ましたか。",
+    "どなたが来ましたか。",
+    "来たのはだれですか。",
+    "来たのはどなたですか。"
+   ],
+   "padrao": "wa-ga"
+  },
+  {
+   "id": "t-wa-ga-2",
+   "nivel": "A2",
+   "f": "赤いかばんがいちばん安いです。",
+   "pede": "Pergunte qual deles é o mais barato. Comece com どれ",
+   "r": [
+    "どれがいちばん安いですか。",
+    "どれがいちばん安い？"
+   ],
+   "padrao": "wa-ga"
+  },
+  {
+   "id": "t-wa-ga-3",
+   "nivel": "A2",
+   "f": "だれが作りましたか。",
+   "pede": "Responda que foi a sua mãe, com 作りました",
+   "r": [
+    "母が作りました。"
+   ],
+   "padrao": "wa-ga"
+  },
+  {
+   "id": "t-o-objeto-1",
+   "nivel": "A1",
+   "f": "水を飲みます。",
+   "pede": "Pergunte o que a pessoa bebe",
+   "r": [
+    "何を飲みますか。"
+   ],
+   "padrao": "o-objeto",
+   "le": "なにを飲みますか。"
+  },
+  {
+   "id": "t-o-objeto-2",
+   "nivel": "A1",
+   "f": "音楽が好きです。",
+   "pede": "Troque 好きです por 聞きます",
+   "r": [
+    "音楽を聞きます。"
+   ],
+   "padrao": "o-objeto"
+  },
+  {
+   "id": "t-ni-de-1",
+   "nivel": "A1",
+   "f": "図書館にいます。",
+   "pede": "Troque います por 勉強します",
+   "r": [
+    "図書館で勉強します。"
+   ],
+   "padrao": "ni-de"
+  },
+  {
+   "id": "t-ni-de-2",
+   "nivel": "A1",
+   "f": "公園で遊びます。",
+   "pede": "Troque 遊びます por 行きます",
+   "r": [
+    "公園に行きます。",
+    "公園へ行きます。"
+   ],
+   "padrao": "ni-de"
+  },
+  {
+   "id": "t-ni-de-3",
+   "nivel": "A2",
+   "f": "このホテルで働いています。",
+   "pede": "Troque 働いています por 泊まっています",
+   "r": [
+    "このホテルに泊まっています。"
+   ],
+   "padrao": "ni-de"
+  },
+  {
+   "id": "t-ni-tempo-1",
+   "nivel": "A1",
+   "f": "明日、テストがあります。",
+   "pede": "Troque 明日 por 金曜日",
+   "r": [
+    "金曜日にテストがあります。",
+    "金曜日はテストがあります。",
+    "金曜日テストがあります。"
+   ],
+   "padrao": "ni-tempo",
+   "le": "きんようびにテストがあります。"
+  },
+  {
+   "id": "t-ni-tempo-2",
+   "nivel": "A1",
+   "f": "日曜日に走ります。",
+   "pede": "Troque 日曜日 por 毎日",
+   "r": [
+    "毎日走ります。"
+   ],
+   "padrao": "ni-tempo"
+  },
+  {
+   "id": "t-ni-tempo-3",
+   "nivel": "A1",
+   "f": "映画は7時からです。",
+   "pede": "Troque からです por 始まります",
+   "r": [
+    "映画は7時に始まります。",
+    "映画は7時から始まります。"
+   ],
+   "padrao": "ni-tempo",
+   "le": "映画はしちじに始まります。"
+  },
+  {
+   "id": "t-no-1",
+   "nivel": "A1",
+   "f": "この傘は妹のです。",
+   "pede": "Comece com これは",
+   "r": [
+    "これは妹の傘です。"
+   ],
+   "padrao": "no"
+  },
+  {
+   "id": "t-no-2",
+   "nivel": "A1",
+   "f": "田中さんは日本語を教えます。",
+   "pede": "Diga a profissão dela, com 先生",
+   "r": [
+    "田中さんは日本語の先生です。"
+   ],
+   "padrao": "no",
+   "le": "田中さんはにほんごの先生です。"
+  },
+  {
+   "id": "t-no-3",
+   "nivel": "A1",
+   "f": "ホテルは駅の後ろにあります。",
+   "pede": "Diga que fica em frente à estação",
+   "r": [
+    "ホテルは駅の前にあります。",
+    "ホテルは駅の前です。"
+   ],
+   "padrao": "no"
+  },
+  {
+   "id": "t-aru-iru-1",
+   "nivel": "A1",
+   "f": "机の上に本があります。",
+   "pede": "Troque 本 por 猫",
+   "r": [
+    "机の上に猫がいます。"
+   ],
+   "padrao": "aru-iru"
+  },
+  {
+   "id": "t-aru-iru-2",
+   "nivel": "A1",
+   "f": "公園に犬がいます。",
+   "pede": "Troque 犬 por ベンチ",
+   "r": [
+    "公園にベンチがあります。"
+   ],
+   "padrao": "aru-iru"
+  },
+  {
+   "id": "t-aru-iru-3",
+   "nivel": "A1",
+   "f": "冷蔵庫に牛乳があります。",
+   "pede": "Diga que não tem",
+   "r": [
+    "冷蔵庫に牛乳がありません。",
+    "冷蔵庫に牛乳がないです。",
+    "冷蔵庫に牛乳はありません。",
+    "冷蔵庫に牛乳はないです。"
+   ],
+   "padrao": "aru-iru"
+  },
+  {
+   "id": "t-na-adj-1",
+   "nivel": "A1",
+   "f": "この町は静かです。",
+   "pede": "Comece com ここは e termine com 町です",
+   "r": [
+    "ここは静かな町です。"
+   ],
+   "padrao": "na-adj"
+  },
+  {
+   "id": "t-na-adj-2",
+   "nivel": "A1",
+   "f": "この花はきれいです。",
+   "pede": "Comece com これは",
+   "r": [
+    "これはきれいな花です。"
+   ],
+   "padrao": "na-adj"
+  },
+  {
+   "id": "t-na-adj-3",
+   "nivel": "A1",
+   "f": "この家は大きいです。",
+   "pede": "Comece com これは",
+   "r": [
+    "これは大きい家です。",
+    "これは大きな家です。"
+   ],
+   "padrao": "na-adj"
+  },
+  {
+   "id": "t-i-adj-passado-1",
+   "nivel": "A2",
+   "f": "今日は寒いです。",
+   "pede": "Comece com 昨日は",
+   "r": [
+    "昨日は寒かったです。"
+   ],
+   "padrao": "i-adj-passado",
+   "le": "きのうは寒かったです。"
+  },
+  {
+   "id": "t-i-adj-passado-2",
+   "nivel": "A2",
+   "f": "ホテルの部屋は静かです。",
+   "pede": "Passe para o passado",
+   "r": [
+    "ホテルの部屋は静かでした。",
+    "ホテルの部屋は静かだったです。"
+   ],
+   "padrao": "i-adj-passado"
+  },
+  {
+   "id": "t-i-adj-passado-3",
+   "nivel": "A2",
+   "f": "天気がいいです。",
+   "pede": "Passe para o passado",
+   "r": [
+    "天気がよかったです。",
+    "天気が良かったです。"
+   ],
+   "padrao": "i-adj-passado"
+  },
+  {
+   "id": "t-i-adj-negativa-1",
+   "nivel": "A1",
+   "f": "この店は高いです。",
+   "pede": "Diga que não é",
+   "r": [
+    "この店は高くないです。",
+    "この店は高くありません。"
+   ],
+   "padrao": "i-adj-negativa"
+  },
+  {
+   "id": "t-i-adj-negativa-2",
+   "nivel": "A1",
+   "f": "今日は天気がいいです。",
+   "pede": "Diga que não está",
+   "r": [
+    "今日は天気がよくないです。",
+    "今日は天気がよくありません。",
+    "今日は天気はよくないです。",
+    "今日は天気はよくありません。"
+   ],
+   "padrao": "i-adj-negativa",
+   "le": "きょうは天気がよくないです。"
+  },
+  {
+   "id": "t-i-adj-negativa-3",
+   "nivel": "A1",
+   "f": "この漢字は難しいですか。",
+   "pede": "Responda que não. Comece com いいえ",
+   "r": [
+    "いいえ、この漢字は難しくないです。",
+    "いいえ、この漢字は難しくありません。",
+    "いいえ、難しくないです。",
+    "いいえ、難しくありません。"
+   ],
+   "padrao": "i-adj-negativa"
+  },
+  {
+   "id": "t-suki-ga-1",
+   "nivel": "A1",
+   "f": "ラーメンを食べます。",
+   "pede": "Troque 食べます por 好きです",
+   "r": [
+    "ラーメンが好きです。"
+   ],
+   "padrao": "suki-ga"
+  },
+  {
+   "id": "t-suki-ga-2",
+   "nivel": "A1",
+   "f": "私は犬が好きです。",
+   "pede": "Diga que não gosta",
+   "r": [
+    "私は犬が好きじゃないです。",
+    "私は犬が好きじゃありません。",
+    "私は犬が好きではないです。",
+    "私は犬が好きではありません。",
+    "私は犬は好きじゃないです。",
+    "私は犬は好きじゃありません。",
+    "私は犬は好きではないです。",
+    "私は犬は好きではありません。",
+    "犬が好きじゃないです。",
+    "犬が好きじゃありません。",
+    "犬が好きではないです。",
+    "犬が好きではありません。",
+    "犬は好きじゃないです。",
+    "犬は好きじゃありません。",
+    "犬は好きではないです。",
+    "犬は好きではありません。",
+    "私は犬がきらいです。",
+    "私は犬はきらいです。",
+    "犬がきらいです。",
+    "犬はきらいです。"
+   ],
+   "padrao": "suki-ga",
+   "le": "わたしは犬が好きじゃないです。"
+  },
+  {
+   "id": "t-suki-ga-3",
+   "nivel": "A1",
+   "f": "弟はサッカーをします。",
+   "pede": "Diga que ele joga bem, com 上手",
+   "r": [
+    "弟はサッカーが上手です。"
+   ],
+   "padrao": "suki-ga"
+  },
+  {
+   "id": "t-hoshii-tai-1",
+   "nivel": "A2",
+   "f": "京都へ行きます。",
+   "pede": "Diga que você quer ir",
+   "r": [
+    "京都へ行きたいです。",
+    "京都に行きたいです。"
+   ],
+   "padrao": "hoshii-tai"
+  },
+  {
+   "id": "t-hoshii-tai-2",
+   "nivel": "A2",
+   "f": "新しい靴を買います。",
+   "pede": "Diga que você quer a coisa, com ほしい",
+   "r": [
+    "新しい靴がほしいです。"
+   ],
+   "padrao": "hoshii-tai"
+  },
+  {
+   "id": "t-hoshii-tai-3",
+   "nivel": "A2",
+   "f": "何を食べますか。",
+   "pede": "Pergunte o que a pessoa quer comer",
+   "r": [
+    "何を食べたいですか。",
+    "何が食べたいですか。"
+   ],
+   "padrao": "hoshii-tai",
+   "le": "なにを食べたいですか。"
+  },
+  {
+   "id": "t-ligar-te-1",
+   "nivel": "A2",
+   "f": "このかばんは軽いです。便利です。",
+   "pede": "Junte numa frase só, na mesma ordem",
+   "r": [
+    "このかばんは軽くて便利です。",
+    "このかばんは軽くて、便利です。"
+   ],
+   "padrao": "ligar-te"
+  },
+  {
+   "id": "t-ligar-te-2",
+   "nivel": "A2",
+   "f": "この公園は静かです。きれいです。",
+   "pede": "Junte numa frase só, na mesma ordem",
+   "r": [
+    "この公園は静かできれいです。"
+   ],
+   "padrao": "ligar-te"
+  },
+  {
+   "id": "t-ligar-te-3",
+   "nivel": "A2",
+   "f": "姉は会社員です。28歳です。",
+   "pede": "Junte numa frase só, na mesma ordem",
+   "r": [
+    "姉は会社員で、28歳です。"
+   ],
+   "padrao": "ligar-te",
+   "le": "姉は会社員で、にじゅうはっさいです。"
+  },
+  {
+   "id": "t-te-forma-1",
+   "nivel": "A2",
+   "f": "窓を閉めます。",
+   "pede": "Peça isso a alguém, com ください",
+   "r": [
+    "窓を閉めてください。"
+   ],
+   "padrao": "te-forma"
+  },
+  {
+   "id": "t-te-forma-2",
+   "nivel": "A2",
+   "f": "ここに座ります。",
+   "pede": "Peça permissão, com もいいですか",
+   "r": [
+    "ここに座ってもいいですか。"
+   ],
+   "padrao": "te-forma"
+  },
+  {
+   "id": "t-te-forma-3",
+   "nivel": "A2",
+   "f": "顔を洗います。それから、ごはんを食べます。",
+   "pede": "Junte com a forma em て",
+   "r": [
+    "顔を洗って、ごはんを食べます。",
+    "顔を洗って、それからごはんを食べます。",
+    "顔を洗ってから、ごはんを食べます。"
+   ],
+   "padrao": "te-forma"
+  },
+  {
+   "id": "t-te-iru-1",
+   "nivel": "A2",
+   "f": "兄は去年、結婚しました。",
+   "pede": "Diga que ele é casado",
+   "r": [
+    "兄はもう結婚しています。",
+    "兄はもう結婚してます。",
+    "兄は結婚しています。",
+    "兄は結婚してます。"
+   ],
+   "padrao": "te-iru"
+  },
+  {
+   "id": "t-te-iru-2",
+   "nivel": "A2",
+   "f": "大阪に引っ越しました。",
+   "pede": "Diga que agora você mora lá. Comece com 今",
+   "r": [
+    "今、大阪に住んでいます。",
+    "今、大阪に住んでます。",
+    "今、私は大阪に住んでいます。",
+    "今、私は大阪に住んでます。",
+    "今は大阪に住んでいます。",
+    "今は大阪に住んでます。"
+   ],
+   "padrao": "te-iru"
+  },
+  {
+   "id": "t-te-iru-3",
+   "nivel": "A2",
+   "f": "父は新聞を読みます。",
+   "pede": "Diga que é isso que ele está fazendo agora. Comece com 父は",
+   "r": [
+    "父は今、新聞を読んでいます。",
+    "父は今、新聞を読んでます。",
+    "父は新聞を読んでいます。",
+    "父は新聞を読んでます。"
+   ],
+   "padrao": "te-iru"
+  },
+  {
+   "id": "t-kara-node-1",
+   "nivel": "A2",
+   "f": "頭が痛いです。早く帰ります。",
+   "pede": "Junte com から, na mesma ordem",
+   "r": [
+    "頭が痛いから、早く帰ります。",
+    "頭が痛いですから、早く帰ります。"
+   ],
+   "padrao": "kara-node"
+  },
+  {
+   "id": "t-kara-node-2",
+   "nivel": "A2",
+   "f": "明日は休みです。海に行きます。",
+   "pede": "Junte com ので, na mesma ordem",
+   "r": [
+    "明日は休みなので、海に行きます。",
+    "明日は休みですので、海に行きます。"
+   ],
+   "padrao": "kara-node",
+   "le": "あしたは休みなので、海に行きます。"
+  },
+  {
+   "id": "t-kara-node-3",
+   "nivel": "A2",
+   "f": "バスが来ませんでした。歩きました。",
+   "pede": "Junte com ので, na mesma ordem",
+   "r": [
+    "バスが来なかったので、歩きました。",
+    "バスが来ませんでしたので、歩きました。"
+   ],
+   "padrao": "kara-node"
+  },
+  {
+   "id": "t-desu-casual-1",
+   "nivel": "A2",
+   "f": "明日、来ますか。",
+   "pede": "Pergunte o mesmo a um amigo",
+   "r": [
+    "明日、来る？",
+    "明日、来るの？"
+   ],
+   "padrao": "desu-casual",
+   "le": "あした、来る？"
+  },
+  {
+   "id": "t-desu-casual-2",
+   "nivel": "A2",
+   "f": "この本、読んだ？",
+   "pede": "Pergunte o mesmo à sua professora, com ました",
+   "r": [
+    "この本、読みましたか。",
+    "この本を、読みましたか。",
+    "この本は、読みましたか。",
+    "この本、お読みになりましたか。",
+    "この本を、お読みになりましたか。",
+    "この本は、お読みになりましたか。",
+    "この本、読まれましたか。",
+    "この本を、読まれましたか。",
+    "この本は、読まれましたか。"
+   ],
+   "padrao": "desu-casual"
+  },
+  {
+   "id": "t-desu-casual-3",
+   "nivel": "A2",
+   "f": "昨日は楽しかったです。",
+   "pede": "Diga o mesmo a um amigo",
+   "r": [
+    "昨日は楽しかった。",
+    "昨日は楽しかったよ。",
+    "昨日は楽しかったね。",
+    "昨日は楽しかったな。"
+   ],
+   "padrao": "desu-casual",
+   "le": "きのうは楽しかった。"
+  },
+  {
+   "id": "t-ageru-kureru-1",
+   "nivel": "B1",
+   "f": "母が私にセーターをくれました。",
+   "pede": "Comece com 私は e use もらう",
+   "r": [
+    "私は母にセーターをもらいました。",
+    "私は母からセーターをもらいました。"
+   ],
+   "padrao": "ageru-kureru",
+   "le": "わたしは母にセーターをもらいました。"
+  },
+  {
+   "id": "t-ageru-kureru-2",
+   "nivel": "B1",
+   "f": "私は友だちに手伝ってもらいました。",
+   "pede": "Comece com 友だちが",
+   "r": [
+    "友だちが私を手伝ってくれました。",
+    "友だちが手伝ってくれました。"
+   ],
+   "padrao": "ageru-kureru",
+   "le": "友だちがわたしを手伝ってくれました。"
+  },
+  {
+   "id": "t-ageru-kureru-3",
+   "nivel": "B1",
+   "f": "鈴木さんが妹に花をくれました。",
+   "pede": "Comece com 妹は e use もらう",
+   "r": [
+    "妹は鈴木さんに花をもらいました。",
+    "妹は鈴木さんから花をもらいました。"
+   ],
+   "padrao": "ageru-kureru"
+  },
+  {
+   "id": "t-contadores-1",
+   "nivel": "A1",
+   "f": "猫が一匹います。",
+   "pede": "Diga que são três",
+   "r": [
+    "猫が三匹います。",
+    "猫が3匹います。",
+    "三匹の猫がいます。",
+    "3匹の猫がいます。",
+    "三匹います。",
+    "3匹います。"
+   ],
+   "padrao": "contadores",
+   "le": "猫がさんびきいます。"
+  },
+  {
+   "id": "t-contadores-2",
+   "nivel": "A1",
+   "f": "切符を一枚ください。",
+   "pede": "Peça duas",
+   "r": [
+    "切符を二枚ください。",
+    "切符を2枚ください。"
+   ],
+   "padrao": "contadores"
+  },
+  {
+   "id": "t-contadores-3",
+   "nivel": "A1",
+   "f": "学生が一人います。",
+   "pede": "Diga que são quatro",
+   "r": [
+    "学生が四人います。",
+    "学生が4人います。",
+    "四人の学生がいます。",
+    "4人の学生がいます。"
+   ],
+   "padrao": "contadores",
+   "le": "学生がよにんいます。"
+  },
+  {
+   "id": "t-numeros-leitura-1",
+   "nivel": "A1",
+   "f": "今、3時です。",
+   "pede": "Diga que é uma hora mais tarde",
+   "r": [
+    "今、4時です。",
+    "今、四時です。"
+   ],
+   "padrao": "numeros-leitura",
+   "le": "今、よじです。"
+  },
+  {
+   "id": "t-numeros-leitura-2",
+   "nivel": "A1",
+   "f": "8時に起きます。",
+   "pede": "Diga que é uma hora mais tarde",
+   "r": [
+    "9時に起きます。",
+    "九時に起きます。"
+   ],
+   "padrao": "numeros-leitura",
+   "le": "くじに起きます。"
+  },
+  {
+   "id": "t-yo-ne-1",
+   "nivel": "A1",
+   "f": "今日は暑いです。",
+   "pede": "Comente com alguém que também está com calor",
+   "r": [
+    "今日は暑いですね。",
+    "今日は暑いね。"
+   ],
+   "padrao": "yo-ne",
+   "le": "きょうは暑いですね。"
+  },
+  {
+   "id": "t-yo-ne-2",
+   "nivel": "A1",
+   "f": "バスが来ました。",
+   "pede": "Avise uma pessoa que não viu",
+   "r": [
+    "バスが来ましたよ。"
+   ],
+   "padrao": "yo-ne"
+  },
+  {
+   "id": "t-anata-1",
+   "nivel": "A1",
+   "f": "あなたはどこに住んでいますか。",
+   "pede": "Pergunte à dona Mori (森さん), sem あなた",
+   "r": [
+    "森さんは、どこに住んでいますか。",
+    "森さんはどこに住んでいますか。",
+    "森さん、どこに住んでいますか。"
+   ],
+   "padrao": "anata"
+  },
+  {
+   "id": "t-anata-2",
+   "nivel": "A1",
+   "f": "あなたのかばんは重いですか。",
+   "pede": "Pergunte ao seu Abe (阿部さん), sem あなた",
+   "r": [
+    "阿部さんのかばんは重いですか。",
+    "阿部さん、かばんは重いですか。"
+   ],
+   "padrao": "anata"
+  },
+  {
+   "id": "t-relativa-1",
+   "nivel": "B1",
+   "f": "昨日、本を買いました。その本はおもしろいです。",
+   "pede": "Junte numa frase só. Comece com 昨日",
+   "r": [
+    "昨日買った本はおもしろいです。",
+    "昨日、買った本はおもしろいです。"
+   ],
+   "padrao": "relativa",
+   "le": "きのう買った本はおもしろいです。"
+  },
+  {
+   "id": "t-relativa-2",
+   "nivel": "B1",
+   "f": "友だちがケーキを作りました。おいしかったです。",
+   "pede": "Junte numa frase só. Comece com 友だち",
+   "r": [
+    "友だちが作ったケーキはおいしかったです。",
+    "友だちの作ったケーキはおいしかったです。",
+    "友だちが作ってくれたケーキはおいしかったです。"
+   ],
+   "padrao": "relativa"
+  },
+  {
+   "id": "t-relativa-3",
+   "nivel": "B1",
+   "f": "あの人は赤い帽子をかぶっています。",
+   "pede": "Pergunte quem é. Comece com 赤い帽子",
+   "r": [
+    "赤い帽子をかぶっている人はだれですか。",
+    "赤い帽子をかぶっている人はどなたですか。",
+    "赤い帽子をかぶっているあの人はだれですか。",
+    "赤い帽子をかぶっているあの人はどなたですか。",
+    "赤い帽子をかぶった人はだれですか。",
+    "赤い帽子をかぶった人はどなたですか。"
+   ],
+   "padrao": "relativa"
+  },
+  {
+   "id": "t-to-omou-1",
+   "nivel": "B1",
+   "f": "明日は晴れです。",
+   "pede": "Diga que é o que você acha, com と思います",
+   "r": [
+    "明日は晴れだと思います。",
+    "明日は晴れると思います。",
+    "明日は晴れだろうと思います。",
+    "明日は晴れるだろうと思います。",
+    "明日は晴れになると思います。",
+    "私は明日は晴れだと思います。",
+    "私は明日は晴れると思います。",
+    "私は明日は晴れだろうと思います。",
+    "私は明日は晴れるだろうと思います。",
+    "私は明日は晴れになると思います。"
+   ],
+   "padrao": "to-omou",
+   "le": "あしたは晴れだと思います。"
+  },
+  {
+   "id": "t-to-omou-2",
+   "nivel": "B1",
+   "f": "この映画はおもしろいです。",
+   "pede": "Diga que é o que você acha, com と思います",
+   "r": [
+    "この映画はおもしろいと思います。",
+    "私はこの映画はおもしろいと思います。"
+   ],
+   "padrao": "to-omou"
+  },
+  {
+   "id": "t-to-omou-3",
+   "nivel": "B1",
+   "f": "来年、引っ越します。",
+   "pede": "Diga que você está pensando nisso, com と思っています",
+   "r": [
+    "来年、引っ越そうと思っています。",
+    "来年、引っ越したいと思っています。"
+   ],
+   "padrao": "to-omou"
+  },
+  {
+   "id": "t-condicionais-1",
+   "nivel": "B1",
+   "f": "家に帰ります。それから、電話します。",
+   "pede": "Junte com たら",
+   "r": [
+    "家に帰ったら、電話します。"
+   ],
+   "padrao": "condicionais"
+  },
+  {
+   "id": "t-condicionais-2",
+   "nivel": "B1",
+   "f": "このボタンを押します。ドアが開きます。",
+   "pede": "Junte com と",
+   "r": [
+    "このボタンを押すと、ドアがあきます。",
+    "このボタンを押すと、ドアが開きます。",
+    "このボタンを押すと、ドアがひらきます。"
+   ],
+   "padrao": "condicionais"
+  },
+  {
+   "id": "t-condicionais-3",
+   "nivel": "B1",
+   "f": "安いです。それなら買います。",
+   "pede": "Junte com ば",
+   "r": [
+    "安ければ、買います。",
+    "安ければ買います。"
+   ],
+   "padrao": "condicionais"
+  },
+  {
+   "id": "t-potencial-ga-1",
+   "nivel": "A1",
+   "f": "ピアノを弾きます。",
+   "pede": "Diga que sabe tocar. Use できます",
+   "r": [
+    "ピアノができます。",
+    "ピアノを弾くことができます。"
+   ],
+   "padrao": "potencial-ga"
+  },
+  {
+   "id": "t-potencial-ga-2",
+   "nivel": "A1",
+   "f": "英語を話します。",
+   "pede": "Troque 話します por わかります",
+   "r": [
+    "英語がわかります。"
+   ],
+   "padrao": "potencial-ga"
+  },
+  {
+   "id": "t-passiva-1",
+   "nivel": "B1",
+   "f": "先生が私をほめました。",
+   "pede": "Comece com 私は",
+   "r": [
+    "私は先生にほめられました。",
+    "私は先生からほめられました。"
+   ],
+   "padrao": "passiva",
+   "le": "わたしは先生にほめられました。"
+  },
+  {
+   "id": "t-passiva-2",
+   "nivel": "B1",
+   "f": "だれかが私の自転車を盗みました。",
+   "pede": "Comece com 私は",
+   "r": [
+    "私はだれかに自転車を盗まれました。",
+    "私はだれかに自転車をだれかに盗まれました。",
+    "私は自転車を盗まれました。",
+    "私は自転車をだれかに盗まれました。"
+   ],
+   "padrao": "passiva",
+   "le": "わたしはだれかに自転車を盗まれました。"
+  },
+  {
+   "id": "t-passiva-3",
+   "nivel": "B1",
+   "f": "世界中の人がこの歌を歌っています。",
+   "pede": "Comece com この歌は",
+   "r": [
+    "この歌は世界中の人に歌われています。",
+    "この歌は世界中の人によって歌われています。"
+   ],
+   "padrao": "passiva",
+   "le": "この歌はせかいじゅうの人に歌われています。"
+  },
+  {
+   "id": "t-jidoshi-1",
+   "nivel": "A2",
+   "f": "電気をつけました。",
+   "pede": "Não diga quem fez. Comece com 電気が",
+   "r": [
+    "電気がつきました。"
+   ],
+   "padrao": "jidoshi"
+  },
+  {
+   "id": "t-jidoshi-2",
+   "nivel": "A2",
+   "f": "授業が始まります。",
+   "pede": "Diga quem faz. Comece com 先生が",
+   "r": [
+    "先生が授業を始めます。"
+   ],
+   "padrao": "jidoshi"
+  },
+  {
+   "id": "t-gairaigo-1",
+   "nivel": "A2",
+   "f": "ここに名前を書いてください。",
+   "pede": "Peça uma assinatura, com サイン",
+   "r": [
+    "ここにサインをしてください。",
+    "ここにサインしてください。",
+    "ここにサインをお願いします。",
+    "ここにサインを書いてください。",
+    "ここにサインをください。"
+   ],
+   "padrao": "gairaigo"
+  }
+ ],
+ "corrigir": [
+  {
+   "id": "c-ordem-1",
+   "nivel": "A1",
+   "f": "私は飲みます水を。",
+   "r": [
+    "私は水を飲みます。",
+    "水を飲みます。"
+   ],
+   "padrao": "ordem",
+   "e": "O verbo fecha a frase: a água vem antes.",
+   "le": "わたしは水を飲みます。"
+  },
+  {
+   "id": "c-ordem-2",
+   "nivel": "A1",
+   "f": "姉はです先生。",
+   "r": [
+    "姉は先生です。"
+   ],
+   "padrao": "ordem",
+   "e": "です vem depois de “professora”, no fim."
+  },
+  {
+   "id": "c-wa-topico-1",
+   "nivel": "A1",
+   "f": "私わブラジル人です。",
+   "r": [
+    "私はブラジル人です。",
+    "ブラジル人です。"
+   ],
+   "padrao": "wa-topico",
+   "e": "Soa “wa”, mas a marca do assunto se escreve は.",
+   "le": "わたしはブラジルじんです。"
+  },
+  {
+   "id": "c-wa-topico-2",
+   "nivel": "A1",
+   "f": "お名前が何ですか。",
+   "r": [
+    "お名前は何ですか。",
+    "お名前は？",
+    "お名前は何とおっしゃいますか。"
+   ],
+   "padrao": "wa-topico",
+   "e": "O nome é o assunto da pergunta: お名前は.",
+   "le": "お名前はなんですか。"
+  },
+  {
+   "id": "c-wa-ga-1",
+   "nivel": "A2",
+   "f": "だれは電話しましたか。",
+   "r": [
+    "だれが電話しましたか。",
+    "どなたが電話しましたか。"
+   ],
+   "padrao": "wa-ga",
+   "e": "“Quem” é o que se quer descobrir: だれが."
+  },
+  {
+   "id": "c-wa-ga-2",
+   "nivel": "A2",
+   "f": "この中で、どれはいちばん新しいですか。",
+   "r": [
+    "この中で、どれがいちばん新しいですか。",
+    "この中では、どれがいちばん新しいですか。"
+   ],
+   "padrao": "wa-ga",
+   "e": "“Qual” é a novidade que se pede: どれが."
+  },
+  {
+   "id": "c-o-objeto-1",
+   "nivel": "A1",
+   "f": "毎朝、パンが食べます。",
+   "r": [
+    "毎朝、パンを食べます。",
+    "毎朝、私はパンを食べます。",
+    "私は毎朝、パンを食べます。",
+    "私は毎朝パンを食べます。"
+   ],
+   "padrao": "o-objeto",
+   "e": "O pão é o que se come: を."
+  },
+  {
+   "id": "c-o-objeto-2",
+   "nivel": "A1",
+   "f": "日本語お勉強します。",
+   "r": [
+    "私は日本語を勉強します。",
+    "日本語を勉強します。",
+    "日本語の勉強をします。"
+   ],
+   "padrao": "o-objeto",
+   "e": "Soa “o”, mas a marca se escreve を.",
+   "le": "わたしはにほんごを勉強します。"
+  },
+  {
+   "id": "c-o-objeto-3",
+   "nivel": "A1",
+   "f": "夜、テレビに見ます。",
+   "r": [
+    "夜、テレビを見ます。",
+    "夜はテレビを見ます。"
+   ],
+   "padrao": "o-objeto",
+   "e": "A televisão é o que se vê: を."
+  },
+  {
+   "id": "c-ni-de-1",
+   "nivel": "A1",
+   "f": "レストランに昼ごはんを食べます。",
+   "r": [
+    "レストランで昼ごはんを食べます。",
+    "昼ごはんをレストランで食べます。"
+   ],
+   "padrao": "ni-de",
+   "e": "Comer é ação: o lugar dela leva で."
+  },
+  {
+   "id": "c-ni-de-2",
+   "nivel": "A1",
+   "f": "母は大阪で住んでいます。",
+   "r": [
+    "母は大阪に住んでいます。"
+   ],
+   "padrao": "ni-de",
+   "e": "住む pede に: é onde a pessoa fica."
+  },
+  {
+   "id": "c-ni-tempo-1",
+   "nivel": "A1",
+   "f": "昨日に友だちに会いました。",
+   "r": [
+    "昨日、友だちに会いました。",
+    "昨日、友だちと会いました。",
+    "昨日友だちに会いました。",
+    "昨日友だちと会いました。",
+    "昨日は友だちに会いました。",
+    "昨日は友だちと会いました。",
+    "昨日は、友だちに会いました。",
+    "昨日は、友だちと会いました。"
+   ],
+   "padrao": "ni-tempo",
+   "e": "昨日 já diz quando, sem に.",
+   "le": "きのう、友だちに会いました。"
+  },
+  {
+   "id": "c-ni-tempo-2",
+   "nivel": "A1",
+   "f": "毎朝にコーヒーを飲みます。",
+   "r": [
+    "毎朝、コーヒーを飲みます。"
+   ],
+   "padrao": "ni-tempo",
+   "e": "“Toda manhã” vai direto, sem に."
+  },
+  {
+   "id": "c-ni-tempo-3",
+   "nivel": "A1",
+   "f": "仕事は9時で始まります。",
+   "r": [
+    "仕事は9時に始まります。",
+    "仕事は9時から始まります。"
+   ],
+   "padrao": "ni-tempo",
+   "e": "Hora em que algo começa leva に.",
+   "le": "仕事はくじに始まります。"
+  },
+  {
+   "id": "c-no-1",
+   "nivel": "A1",
+   "f": "これは本の私です。",
+   "r": [
+    "これは私の本です。"
+   ],
+   "padrao": "no",
+   "e": "Primeiro de quem é, depois a coisa: 私の本.",
+   "le": "これはわたしの本です。"
+  },
+  {
+   "id": "c-no-2",
+   "nivel": "A1",
+   "f": "明日、友だち家に行きます。",
+   "r": [
+    "明日、友だちの家に行きます。",
+    "明日、友だちの家へ行きます。",
+    "明日、友だちのうちに行きます。",
+    "明日、友だちのうちへ行きます。"
+   ],
+   "padrao": "no",
+   "e": "Entre o dono e a casa entra の.",
+   "le": "あした、友だちの家に行きます。"
+  },
+  {
+   "id": "c-aru-iru-1",
+   "nivel": "A1",
+   "f": "部屋に弟があります。",
+   "r": [
+    "部屋に弟がいます。",
+    "弟は部屋にいます。"
+   ],
+   "padrao": "aru-iru",
+   "e": "Irmão é gente: います."
+  },
+  {
+   "id": "c-aru-iru-2",
+   "nivel": "A1",
+   "f": "今日は授業がいます。",
+   "r": [
+    "今日は授業があります。"
+   ],
+   "padrao": "aru-iru",
+   "e": "Aula é evento: あります.",
+   "le": "きょうは授業があります。"
+  },
+  {
+   "id": "c-na-adj-1",
+   "nivel": "A1",
+   "f": "昨日、有名の店に行きました。",
+   "r": [
+    "昨日、有名な店に行きました。",
+    "昨日、有名な店へ行きました。",
+    "昨日、有名なお店に行きました。",
+    "昨日、有名なお店へ行きました。"
+   ],
+   "padrao": "na-adj",
+   "e": "有名 antes do nome leva な.",
+   "le": "きのう、有名な店に行きました。"
+  },
+  {
+   "id": "c-na-adj-2",
+   "nivel": "A1",
+   "f": "隣の家に大きいの犬がいます。",
+   "r": [
+    "隣の家に大きい犬がいます。",
+    "隣の家に大きな犬がいます。"
+   ],
+   "padrao": "na-adj",
+   "e": "大きい já acaba em い: vai direto no nome."
+  },
+  {
+   "id": "c-i-adj-passado-1",
+   "nivel": "A2",
+   "f": "パーティーは楽しいでした。",
+   "r": [
+    "パーティーは楽しかったです。"
+   ],
+   "padrao": "i-adj-passado",
+   "e": "Quem muda é 楽しい: sai い, entra かった."
+  },
+  {
+   "id": "c-i-adj-passado-2",
+   "nivel": "A2",
+   "f": "昨日は天気がいいでした。",
+   "r": [
+    "昨日は天気がよかったです。",
+    "昨日は天気が良かったです。",
+    "昨日はいい天気でした。",
+    "昨日はよい天気でした。"
+   ],
+   "padrao": "i-adj-passado",
+   "e": "いい muda de cara no passado: よかった.",
+   "le": "きのうは天気がよかったです。"
+  },
+  {
+   "id": "c-i-adj-passado-3",
+   "nivel": "A2",
+   "f": "テストは難しいじゃなかったです。",
+   "r": [
+    "テストは難しくなかったです。",
+    "テストは難しくありませんでした。"
+   ],
+   "padrao": "i-adj-passado",
+   "e": "“Não foi difícil”: 難しくない vira 難しくなかった."
+  },
+  {
+   "id": "c-i-adj-negativa-1",
+   "nivel": "A1",
+   "f": "この本はおもしろいじゃないです。",
+   "r": [
+    "この本はおもしろくないです。",
+    "この本はおもしろくありません。"
+   ],
+   "padrao": "i-adj-negativa",
+   "e": "O い do fim vira くない."
+  },
+  {
+   "id": "c-i-adj-negativa-2",
+   "nivel": "A1",
+   "f": "今日は寒いくないです。",
+   "r": [
+    "今日は寒くないです。",
+    "今日は寒くありません。"
+   ],
+   "padrao": "i-adj-negativa",
+   "e": "O い cai antes de くない.",
+   "le": "きょうは寒くないです。"
+  },
+  {
+   "id": "c-suki-ga-1",
+   "nivel": "A1",
+   "f": "私は音楽を好きです。",
+   "r": [
+    "私は音楽が好きです。",
+    "音楽が好きです。"
+   ],
+   "padrao": "suki-ga",
+   "e": "O que agrada vem com が.",
+   "le": "わたしは音楽が好きです。"
+  },
+  {
+   "id": "c-suki-ga-2",
+   "nivel": "A1",
+   "f": "私は猫が好きます。",
+   "r": [
+    "私は猫が好きです。",
+    "猫が好きです。"
+   ],
+   "padrao": "suki-ga",
+   "e": "好き não é verbo: leva です, não ます.",
+   "le": "わたしは猫が好きです。"
+  },
+  {
+   "id": "c-hoshii-tai-1",
+   "nivel": "A2",
+   "f": "水を飲むほしいです。",
+   "r": [
+    "水を飲みたいです。",
+    "水が飲みたいです。",
+    "水がほしいです。"
+   ],
+   "padrao": "hoshii-tai",
+   "e": "Querer fazer é verbo + たい: 飲みたい."
+  },
+  {
+   "id": "c-hoshii-tai-2",
+   "nivel": "A2",
+   "f": "私は時計をほしいです。",
+   "r": [
+    "私は時計がほしいです。",
+    "時計がほしいです。"
+   ],
+   "padrao": "hoshii-tai",
+   "e": "A coisa desejada vem com が.",
+   "le": "わたしは時計がほしいです。"
+  },
+  {
+   "id": "c-hoshii-tai-3",
+   "nivel": "A2",
+   "f": "弟は車がほしいです。",
+   "r": [
+    "弟は車をほしがっています。",
+    "弟は車がほしがっています。",
+    "弟は車がほしいと言っています。",
+    "弟は車がほしいそうです。",
+    "弟は車がほしいみたいです。",
+    "弟は車がほしいようです。"
+   ],
+   "padrao": "hoshii-tai",
+   "e": "Vontade de outra pessoa, vista de fora: ほしがっています."
+  },
+  {
+   "id": "c-ligar-te-1",
+   "nivel": "A2",
+   "f": "この店は安いとおいしいです。",
+   "r": [
+    "この店は安くておいしいです。",
+    "この店は安くて、おいしいです。"
+   ],
+   "padrao": "ligar-te",
+   "e": "と só junta nomes; 安い liga com くて."
+  },
+  {
+   "id": "c-ligar-te-2",
+   "nivel": "A2",
+   "f": "あの先生は親切とおもしろいです。",
+   "r": [
+    "あの先生は親切でおもしろいです。",
+    "あの先生は親切で、おもしろいです。"
+   ],
+   "padrao": "ligar-te",
+   "e": "親切 leva な, e liga com で."
+  },
+  {
+   "id": "c-te-forma-1",
+   "nivel": "A2",
+   "f": "ここで待ちてください。",
+   "r": [
+    "ここで待ってください。",
+    "ここで待っていてください。"
+   ],
+   "padrao": "te-forma",
+   "e": "待つ: o つ vira って."
+  },
+  {
+   "id": "c-te-forma-2",
+   "nivel": "A2",
+   "f": "渋谷に行きて、映画を見ました。",
+   "r": [
+    "渋谷に行って、映画を見ました。",
+    "渋谷へ行って、映画を見ました。"
+   ],
+   "padrao": "te-forma",
+   "e": "行く foge da regra: 行って."
+  },
+  {
+   "id": "c-te-iru-1",
+   "nivel": "A2",
+   "f": "田中さんの住所を知りますか。",
+   "r": [
+    "田中さんの住所を知っていますか。",
+    "田中さんの住所をご存じですか。"
+   ],
+   "padrao": "te-iru",
+   "e": "Saber é estar sabendo: 知っています."
+  },
+  {
+   "id": "c-te-iru-2",
+   "nivel": "A2",
+   "f": "いいえ、知っていません。",
+   "r": [
+    "いいえ、知りません。"
+   ],
+   "padrao": "te-iru",
+   "e": "“Não sei” não segue o par: 知りません."
+  },
+  {
+   "id": "c-te-iru-3",
+   "nivel": "A2",
+   "f": "昼ごはんは、まだ食べませんでした。",
+   "r": [
+    "昼ごはんは、まだ食べていません。",
+    "昼ごはんは、まだ食べていないです。",
+    "昼ごはんは、まだ食べてません。",
+    "昼ごはんは、まだ食べてないです。",
+    "昼ごはんは、まだです。"
+   ],
+   "padrao": "te-iru",
+   "e": "“Ainda não” é como está agora: まだ…ていません."
+  },
+  {
+   "id": "c-kara-node-1",
+   "nivel": "A2",
+   "f": "から雨です、出かけません。",
+   "r": [
+    "雨だから、出かけません。",
+    "雨ですから、出かけません。",
+    "雨なので、出かけません。",
+    "雨ですので、出かけません。"
+   ],
+   "padrao": "kara-node",
+   "e": "O motivo vem antes de から."
+  },
+  {
+   "id": "c-kara-node-2",
+   "nivel": "A2",
+   "f": "おいしいだから、また来ます。",
+   "r": [
+    "おいしいから、また来ます。",
+    "おいしいですから、また来ます。",
+    "おいしいので、また来ます。",
+    "おいしいですので、また来ます。"
+   ],
+   "padrao": "kara-node",
+   "e": "おいしい acaba em い: から vai direto."
+  },
+  {
+   "id": "c-kara-node-3",
+   "nivel": "A2",
+   "f": "熱があるなので、休みます。",
+   "r": [
+    "熱があるので、休みます。",
+    "熱があるから、休みます。",
+    "熱がありますので、休みます。",
+    "熱がありますから、休みます。"
+   ],
+   "padrao": "kara-node",
+   "e": "Depois de verbo, ので vai direto."
+  },
+  {
+   "id": "c-desu-casual-1",
+   "nivel": "A2",
+   "f": "先生、明日来る？",
+   "r": [
+    "先生、明日来ますか。",
+    "先生、明日いらっしゃいますか。",
+    "先生、明日来られますか。",
+    "先生、明日は来ますか。",
+    "先生、明日はいらっしゃいますか。",
+    "先生、明日は来られますか。",
+    "先生、明日、来ますか。",
+    "先生、明日、いらっしゃいますか。",
+    "先生、明日、来られますか。"
+   ],
+   "padrao": "desu-casual",
+   "e": "Com a professora se usa ます.",
+   "le": "先生、あした来ますか。"
+  },
+  {
+   "id": "c-desu-casual-2",
+   "nivel": "A2",
+   "f": "うん、今日は寒いだね。",
+   "r": [
+    "うん、今日は寒いね。",
+    "うん、今日は寒いんだね。"
+   ],
+   "padrao": "desu-casual",
+   "e": "寒い acaba em い: não leva だ.",
+   "le": "うん、きょうは寒いね。"
+  },
+  {
+   "id": "c-ageru-kureru-1",
+   "nivel": "B1",
+   "f": "友だちが私にチョコをあげました。",
+   "r": [
+    "友だちが私にチョコをくれました。",
+    "友だちがチョコをくれました。",
+    "私は友だちにチョコをもらいました。",
+    "私は友だちからチョコをもらいました。",
+    "友だちにチョコをもらいました。",
+    "友だちからチョコをもらいました。"
+   ],
+   "padrao": "ageru-kureru",
+   "e": "O presente veio para mim: くれる.",
+   "le": "友だちがわたしにチョコをくれました。"
+  },
+  {
+   "id": "c-ageru-kureru-2",
+   "nivel": "B1",
+   "f": "先生が私に漢字を教えてあげました。",
+   "r": [
+    "先生が私に漢字を教えてくれました。",
+    "先生が私に漢字を教えてくださいました。",
+    "先生が漢字を教えてくれました。",
+    "先生が漢字を教えてくださいました。",
+    "私は先生に漢字を教えてもらいました。",
+    "私は先生に漢字を教えていただきました。",
+    "先生に漢字を教えてもらいました。",
+    "先生に漢字を教えていただきました。"
+   ],
+   "padrao": "ageru-kureru",
+   "e": "O favor foi para mim: てくれる.",
+   "le": "先生がわたしに漢字を教えてくれました。"
+  },
+  {
+   "id": "c-contadores-1",
+   "nivel": "A1",
+   "f": "うちに三の猫がいます。",
+   "r": [
+    "うちに猫が三匹います。",
+    "うちに猫が3匹います。",
+    "うちに三匹の猫がいます。",
+    "うちに3匹の猫がいます。",
+    "うちに三匹猫がいます。",
+    "うちに3匹猫がいます。"
+   ],
+   "padrao": "contadores",
+   "e": "Bicho pequeno pede 匹 depois do número.",
+   "le": "うちに猫がさんびきいます。"
+  },
+  {
+   "id": "c-contadores-2",
+   "nivel": "A1",
+   "f": "子どもが二ついます。",
+   "r": [
+    "子どもが二人います。",
+    "子どもが2人います。"
+   ],
+   "padrao": "contadores",
+   "e": "Gente se conta com 人; つ é para coisas.",
+   "le": "子どもがふたりいます。"
+  },
+  {
+   "id": "c-numeros-leitura-1",
+   "nivel": "A1",
+   "f": "今、よんじです。",
+   "r": [
+    "今、四時です。",
+    "今、4時です。",
+    "今、よじです。"
+   ],
+   "padrao": "numeros-leitura",
+   "e": "Com hora, o 4 encurta: よじ.",
+   "le": "今、よじです。"
+  },
+  {
+   "id": "c-numeros-leitura-2",
+   "nivel": "A1",
+   "f": "かぞくはしにんです。",
+   "r": [
+    "家族は四人です。",
+    "家族は4人です。",
+    "かぞくはよにんです。"
+   ],
+   "padrao": "numeros-leitura",
+   "e": "Com gente, 4 é よ; しにん soa como “morto”.",
+   "le": "家族はよにんです。"
+  },
+  {
+   "id": "c-numeros-leitura-3",
+   "nivel": "A1",
+   "f": "会議はきゅうじからです。",
+   "r": [
+    "会議は九時からです。",
+    "会議は9時からです。",
+    "会議はくじからです。"
+   ],
+   "padrao": "numeros-leitura",
+   "e": "Com hora, o 9 é く: くじ.",
+   "le": "会議はくじからです。"
+  },
+  {
+   "id": "c-yo-ne-1",
+   "nivel": "A1",
+   "f": "あっ、お客さん、傘を忘れましたね！",
+   "r": [
+    "あっ、お客さん、傘を忘れましたよ！",
+    "あっ、お客さん、傘を忘れていますよ！",
+    "あっ、お客さん、傘を忘れてますよ！",
+    "あっ、お客さん、傘お忘れですよ！",
+    "あっ、お客さん、傘をお忘れですよ！"
+   ],
+   "padrao": "yo-ne",
+   "e": "A pessoa ainda não percebeu: よ avisa."
+  },
+  {
+   "id": "c-yo-ne-2",
+   "nivel": "A1",
+   "f": "本当に、いい天気ですよ。",
+   "r": [
+    "本当にいい天気ですね。",
+    "本当に、いい天気ですね。"
+   ],
+   "padrao": "yo-ne",
+   "e": "Você está concordando com alguém: ね."
+  },
+  {
+   "id": "c-anata-1",
+   "nivel": "A1",
+   "f": "田中さん、あなたは学生ですか。",
+   "r": [
+    "田中さんは学生ですか。",
+    "田中さん、学生ですか。"
+   ],
+   "padrao": "anata",
+   "e": "Para quem se conhece, o nome + さん basta."
+  },
+  {
+   "id": "c-anata-2",
+   "nivel": "A1",
+   "f": "先生、あなたの本はどれですか。",
+   "r": [
+    "先生の本はどれですか。",
+    "先生、先生の本はどれですか。"
+   ],
+   "padrao": "anata",
+   "e": "Com professor, se repete 先生 no lugar de “você”."
+  },
+  {
+   "id": "c-relativa-1",
+   "nivel": "B1",
+   "f": "これは昨日撮ったの写真です。",
+   "r": [
+    "これは昨日撮った写真です。"
+   ],
+   "padrao": "relativa",
+   "e": "A explicação cola no nome, sem の.",
+   "le": "これはきのう撮った写真です。"
+  },
+  {
+   "id": "c-relativa-2",
+   "nivel": "B1",
+   "f": "これは母が作りましたケーキです。",
+   "r": [
+    "これは母が作ったケーキです。",
+    "これは母の作ったケーキです。",
+    "これは母が作ってくれたケーキです。"
+   ],
+   "padrao": "relativa",
+   "e": "Antes do nome, forma simples: 作った."
+  },
+  {
+   "id": "c-to-omou-1",
+   "nivel": "B1",
+   "f": "日本の電車は便利と思います。",
+   "r": [
+    "日本の電車は便利だと思います。"
+   ],
+   "padrao": "to-omou",
+   "e": "便利 leva だ antes de と思います.",
+   "le": "にほんの電車は便利だと思います。"
+  },
+  {
+   "id": "c-to-omou-2",
+   "nivel": "B1",
+   "f": "それはいいですと思います。",
+   "r": [
+    "それはいいと思います。",
+    "いいと思います。"
+   ],
+   "padrao": "to-omou",
+   "e": "Antes de と vai a forma simples: いい."
+  },
+  {
+   "id": "c-condicionais-1",
+   "nivel": "B1",
+   "f": "駅に着くと、電話してください。",
+   "r": [
+    "駅に着いたら、電話してください。",
+    "駅に着いたら、電話をしてください。",
+    "駅に着いたら、電話をください。"
+   ],
+   "padrao": "condicionais",
+   "e": "Depois vem um pedido: たら, e não と."
+  },
+  {
+   "id": "c-condicionais-2",
+   "nivel": "B1",
+   "f": "明日、雨が降るたら、行きません。",
+   "r": [
+    "明日、雨が降ったら、行きません。",
+    "明日、雨が降れば、行きません。",
+    "明日、雨が降るなら、行きません。",
+    "明日、雨が降ったなら、行きません。"
+   ],
+   "padrao": "condicionais",
+   "e": "たら nasce do passado: 降った + ら.",
+   "le": "あした、雨が降ったら、行きません。"
+  },
+  {
+   "id": "c-potencial-ga-1",
+   "nivel": "A1",
+   "f": "私は漢字をわかりません。",
+   "r": [
+    "私は漢字がわかりません。",
+    "私は漢字はわかりません。",
+    "漢字がわかりません。",
+    "漢字はわかりません。"
+   ],
+   "padrao": "potencial-ga",
+   "e": "O que se entende vem com が.",
+   "le": "わたしは漢字がわかりません。"
+  },
+  {
+   "id": "c-potencial-ga-2",
+   "nivel": "A1",
+   "f": "何のスポーツをできますか。",
+   "r": [
+    "何のスポーツができますか。",
+    "どんなスポーツができますか。",
+    "スポーツは何ができますか。"
+   ],
+   "padrao": "potencial-ga",
+   "e": "O que se sabe fazer vem com が.",
+   "le": "なんのスポーツができますか。"
+  },
+  {
+   "id": "c-passiva-1",
+   "nivel": "B1",
+   "f": "電車で足が踏みました。",
+   "r": [
+    "電車で足を踏まれました。",
+    "電車で人に足を踏まれました。",
+    "電車でだれかに足を踏まれました。",
+    "電車で私は足を踏まれました。",
+    "電車で私は人に足を踏まれました。",
+    "電車で私はだれかに足を踏まれました。"
+   ],
+   "padrao": "passiva",
+   "e": "Eu sofri a ação: 踏まれる, e o pé fica com を."
+  },
+  {
+   "id": "c-passiva-2",
+   "nivel": "B1",
+   "f": "私は先生にほめました。",
+   "r": [
+    "私は先生にほめられました。",
+    "私は先生からほめられました。",
+    "先生にほめられました。",
+    "先生からほめられました。"
+   ],
+   "padrao": "passiva",
+   "e": "O professor é quem elogiou; eu recebi: ほめられる.",
+   "le": "わたしは先生にほめられました。"
+  },
+  {
+   "id": "c-jidoshi-1",
+   "nivel": "A2",
+   "f": "あっ、コップが割りました。",
+   "r": [
+    "あっ、コップが割れました。",
+    "あっ、コップを割りました。"
+   ],
+   "padrao": "jidoshi",
+   "e": "O copo quebrou sozinho: が pede 割れる."
+  },
+  {
+   "id": "c-jidoshi-2",
+   "nivel": "A2",
+   "f": "電車が止めています。",
+   "r": [
+    "電車が止まっています。",
+    "電車が止まってます。"
+   ],
+   "padrao": "jidoshi",
+   "e": "O trem está parado: が pede 止まる."
+  },
+  {
+   "id": "c-jidoshi-3",
+   "nivel": "A2",
+   "f": "かばんが小さくて、閉めません。",
+   "r": [
+    "かばんが小さくて、閉まりません。",
+    "かばんが小さくて、閉められません。"
+   ],
+   "padrao": "jidoshi",
+   "e": "É a bolsa que não fecha: 閉まる vira 閉まりません."
+  },
+  {
+   "id": "c-gairaigo-1",
+   "nivel": "A2",
+   "f": "兄は頭がスマートです。",
+   "r": [
+    "兄は頭がいいです。",
+    "兄は賢いです。"
+   ],
+   "padrao": "gairaigo",
+   "e": "スマート é magro e elegante; inteligente é 頭がいい."
+  },
+  {
+   "id": "c-gairaigo-2",
+   "nivel": "A2",
+   "f": "私は学生のアパートメントに住んでいます。",
+   "r": [
+    "私は学生のアパートに住んでいます。",
+    "私は学生のマンションに住んでいます。",
+    "学生のアパートに住んでいます。",
+    "学生のマンションに住んでいます。",
+    "私は学生アパートに住んでいます。",
+    "学生アパートに住んでいます。"
+   ],
+   "padrao": "gairaigo",
+   "e": "Em japonês a palavra encurtou: アパート.",
+   "le": "わたしは学生のアパートに住んでいます。"
+  },
+  {
+   "id": "c-gairaigo-3",
+   "nivel": "A2",
+   "f": "パソコンを使いたいんですが、アウトレットはありますか。",
+   "r": [
+    "パソコンを使いたいんですが、コンセントはありますか。"
+   ],
+   "padrao": "gairaigo",
+   "e": "アウトレット é loja de desconto; tomada é コンセント."
+  },
+  {
+   "id": "c-gairaigo-4",
+   "nivel": "A2",
+   "f": "新しいノートのコンピューターを買いました。",
+   "r": [
+    "新しいノートパソコンを買いました。",
+    "新しいパソコンを買いました。",
+    "新しいノートPCを買いました。"
+   ],
+   "padrao": "gairaigo",
+   "e": "Notebook é uma palavra só: ノートパソコン."
+  }
+ ],
+ "natural": [
+  {
+   "id": "n-01",
+   "nivel": "A1",
+   "a": "いただきます。",
+   "b": "いい食欲を。",
+   "c": "a",
+   "e": "Antes de comer, a frase feita é いただきます."
+  },
+  {
+   "id": "n-02",
+   "nivel": "A1",
+   "a": "25歳を持っています。",
+   "b": "25歳です。",
+   "c": "b",
+   "e": "Idade se diz com です, sem “ter”.",
+   "le": "にじゅうごさいです。"
+  },
+  {
+   "id": "n-03",
+   "nivel": "A1",
+   "a": "今、何時ですか。",
+   "b": "今、時間は何ですか。",
+   "c": "a",
+   "e": "Que horas é 何時."
+  },
+  {
+   "id": "n-04",
+   "nivel": "A1",
+   "a": "空腹を持っています。",
+   "b": "おなかがすきました。",
+   "c": "b",
+   "e": "“Estou com fome” é “a barriga esvaziou”."
+  },
+  {
+   "id": "n-05",
+   "nivel": "A1",
+   "a": "日本は初めてです。",
+   "b": "日本で初めての時間です。",
+   "c": "a",
+   "e": "A primeira vez é 初めて; 時間 é o tempo do relógio.",
+   "le": "にほんは初めてです。"
+  },
+  {
+   "id": "n-06",
+   "nivel": "A1",
+   "a": "シャワーを取ります。",
+   "b": "シャワーを浴びます。",
+   "c": "b",
+   "e": "“Tomar banho” não usa pegar: 浴びます."
+  },
+  {
+   "id": "n-07",
+   "nivel": "A1",
+   "a": "薬を飲みます。",
+   "b": "薬を取ります。",
+   "c": "a",
+   "e": "Remédio, em japonês, se bebe: 飲みます."
+  },
+  {
+   "id": "n-08",
+   "nivel": "A1",
+   "a": "明日まで。",
+   "b": "また明日。",
+   "c": "b",
+   "e": "“Até amanhã” é また明日; 明日まで diz o prazo.",
+   "le": "またあした。"
+  },
+  {
+   "id": "n-09",
+   "nivel": "A1",
+   "a": "写真を撮ってください。",
+   "b": "写真を一つ作ってください。",
+   "c": "a",
+   "e": "Foto se tira com 撮る, não se faz."
+  },
+  {
+   "id": "n-10",
+   "nivel": "A1",
+   "a": "今、雨しています。",
+   "b": "雨が降っています。",
+   "c": "b",
+   "e": "A chuva cai: 雨が降る."
+  },
+  {
+   "id": "n-11",
+   "nivel": "A1",
+   "a": "兄が一人います。",
+   "b": "一人の兄を持っています。",
+   "c": "a",
+   "e": "Ter irmão é います; 持っています é para coisas.",
+   "le": "兄がひとりいます。"
+  },
+  {
+   "id": "n-12",
+   "nivel": "A1",
+   "a": "日本語を話すことを少し知っています。",
+   "b": "日本語が少しできます。",
+   "c": "b",
+   "e": "“Sei falar” não usa 知る: できます.",
+   "le": "にほんごが少しできます。"
+  },
+  {
+   "id": "n-13",
+   "nivel": "A1",
+   "a": "水をください。",
+   "b": "私に水を与えてください。",
+   "c": "a",
+   "e": "“Me dá” some: 水をください basta."
+  },
+  {
+   "id": "n-14",
+   "nivel": "A1",
+   "a": "歯を洗います。",
+   "b": "歯を磨きます。",
+   "c": "b",
+   "e": "Dente se escova: 磨きます, não 洗います."
+  },
+  {
+   "id": "n-15",
+   "nivel": "A1",
+   "a": "うちは四人家族です。",
+   "b": "私たちは家で四です。",
+   "c": "a",
+   "e": "“Somos quatro” pede o contador de gente: 四人.",
+   "le": "うちはよにん家族です。"
+  },
+  {
+   "id": "n-16",
+   "nivel": "A2",
+   "a": "風邪を取りました。",
+   "b": "風邪をひきました。",
+   "c": "b",
+   "e": "“Pegar gripe” é 風邪をひく."
+  },
+  {
+   "id": "n-17",
+   "nivel": "A2",
+   "a": "電車に乗ります。",
+   "b": "電車を取ります。",
+   "c": "a",
+   "e": "“Pegar o trem” é subir nele: 乗ります."
+  },
+  {
+   "id": "n-18",
+   "nivel": "A2",
+   "a": "熱い水をください。",
+   "b": "お湯をください。",
+   "c": "b",
+   "e": "Água quente tem palavra própria: お湯."
+  },
+  {
+   "id": "n-19",
+   "nivel": "A2",
+   "a": "電気を消してください。",
+   "b": "電気を閉めてください。",
+   "c": "a",
+   "e": "A luz se apaga: 消す; 閉める é para porta."
+  },
+  {
+   "id": "n-20",
+   "nivel": "A2",
+   "a": "質問を作ってもいいですか。",
+   "b": "質問してもいいですか。",
+   "c": "b",
+   "e": "“Fazer uma pergunta” é 質問する."
+  },
+  {
+   "id": "n-21",
+   "nivel": "A2",
+   "a": "彼は背が高いです。",
+   "b": "彼は高いです。",
+   "c": "a",
+   "e": "Gente alta é 背が高い; 高い sozinho lembra preço."
+  },
+  {
+   "id": "n-22",
+   "nivel": "A2",
+   "a": "私は失われました。",
+   "b": "道に迷いました。",
+   "c": "b",
+   "e": "“Estou perdido” é 道に迷う."
+  },
+  {
+   "id": "n-23",
+   "nivel": "A2",
+   "a": "すごく眠いです。",
+   "b": "たくさんの眠りを持っています。",
+   "c": "a",
+   "e": "Estar com sono é uma palavra só: 眠い."
+  },
+  {
+   "id": "n-24",
+   "nivel": "A2",
+   "a": "一つの瞬間、お願いします。",
+   "b": "ちょっと待ってください。",
+   "c": "b",
+   "e": "“Um momento” é pedir para esperar: ちょっと待って."
+  },
+  {
+   "id": "n-25",
+   "nivel": "A2",
+   "a": "お疲れさまでした。",
+   "b": "良い仕事でした。さようなら。",
+   "c": "a",
+   "e": "Na saída do trabalho, a despedida é お疲れさまでした."
+  },
+  {
+   "id": "n-26",
+   "nivel": "A2",
+   "a": "昨日、変な夢をしました。",
+   "b": "昨日、変な夢を見ました。",
+   "c": "b",
+   "e": "Sonho se vê: 夢を見る.",
+   "le": "きのう、へんな夢を見ました。"
+  },
+  {
+   "id": "n-27",
+   "nivel": "A2",
+   "a": "電話に出ませんでした。",
+   "b": "電話を答えませんでした。",
+   "c": "a",
+   "e": "Atender o telefone é 電話に出る."
+  },
+  {
+   "id": "n-28",
+   "nivel": "A2",
+   "a": "私は自分をとても楽しませました。",
+   "b": "とても楽しかったです。",
+   "c": "b",
+   "e": "“Me diverti” é só 楽しかった, sem “me”."
+  },
+  {
+   "id": "n-29",
+   "nivel": "A2",
+   "a": "明日は用事があります。",
+   "b": "明日は約束を持っています。",
+   "c": "a",
+   "e": "Compromisso se diz com あります, não 持っています.",
+   "le": "あしたは用事があります。"
+  },
+  {
+   "id": "n-30",
+   "nivel": "A2",
+   "a": "今日はたくさん風していますね。",
+   "b": "今日は風が強いですね。",
+   "c": "b",
+   "e": "O vento é forte: 強い.",
+   "le": "きょうは風が強いですね。"
+  },
+  {
+   "id": "n-31",
+   "nivel": "A2",
+   "a": "誕生日はいつですか。",
+   "b": "あなたはいつ年を作りますか。",
+   "c": "a",
+   "e": "“Fazer anos” não se traduz: pergunte pela data.",
+   "le": "たんじょうびはいつですか。"
+  },
+  {
+   "id": "n-32",
+   "nivel": "B1",
+   "a": "それは依存します。",
+   "b": "それは場合によります。",
+   "c": "b",
+   "e": "“Depende” é “conforme o caso”: 場合による."
+  },
+  {
+   "id": "n-33",
+   "nivel": "B1",
+   "a": "時間がかかります。",
+   "b": "時間を持っていきます。",
+   "c": "a",
+   "e": "“Levar tempo” é かかる; 持っていく é carregar."
+  },
+  {
+   "id": "n-34",
+   "nivel": "B1",
+   "a": "私はほとんど転びました。",
+   "b": "もう少しで転ぶところでした。",
+   "c": "b",
+   "e": "“Quase caí” é もう少しで…ところでした."
+  },
+  {
+   "id": "n-35",
+   "nivel": "B1",
+   "a": "会社を辞めました。",
+   "b": "会社から出ました。",
+   "c": "a",
+   "e": "“Sair do emprego” é 辞める; 出る é sair pela porta."
+  },
+  {
+   "id": "n-36",
+   "nivel": "B1",
+   "a": "私を聞いてくれてありがとう。",
+   "b": "話を聞いてくれてありがとう。",
+   "c": "b",
+   "e": "O que se ouve é a conversa: 話を聞く."
+  },
+  {
+   "id": "n-37",
+   "nivel": "B1",
+   "a": "彼とは気が合います。",
+   "b": "彼とは自分をよく与えます。",
+   "c": "a",
+   "e": "“Me dou bem” é 気が合う."
+  },
+  {
+   "id": "n-38",
+   "nivel": "B1",
+   "a": "やっと決定を取りました。",
+   "b": "やっと決心がつきました。",
+   "c": "b",
+   "e": "“Tomar uma decisão” não usa pegar: 決心がつく."
+  },
+  {
+   "id": "n-39",
+   "nivel": "B1",
+   "a": "ここだけの話ですが、来月引っ越します。",
+   "b": "私たちの間で、来月引っ越します。",
+   "c": "a",
+   "e": "“Cá entre nós” é ここだけの話."
+  },
+  {
+   "id": "n-40",
+   "nivel": "B1",
+   "a": "それに重要性を与えないでください。",
+   "b": "気にしないでください。",
+   "c": "b",
+   "e": "“Não ligue” é 気にしないで."
+  },
+  {
+   "id": "n-41",
+   "nivel": "B1",
+   "a": "時間が足りません。",
+   "b": "時間が私に欠けています。",
+   "c": "a",
+   "e": "“Me falta tempo” é 時間が足りない, sem “me”."
+  },
+  {
+   "id": "n-42",
+   "nivel": "B1",
+   "a": "時間に着いて、良いです。",
+   "b": "間に合ってよかったです。",
+   "c": "b",
+   "e": "Chegar a tempo é 間に合う."
+  },
+  {
+   "id": "n-43",
+   "nivel": "B2",
+   "a": "いつもお世話になっております。",
+   "b": "あなたが元気であることを願っています。",
+   "c": "a",
+   "e": "E-mail de trabalho abre com お世話になっております."
+  },
+  {
+   "id": "n-44",
+   "nivel": "B2",
+   "a": "あなたの返事を待っています。",
+   "b": "ご返信をお待ちしております。",
+   "c": "b",
+   "e": "Em e-mail formal, あなた e 待っています soam como cobrança."
+  },
+  {
+   "id": "n-45",
+   "nivel": "B2",
+   "a": "念のため、もう一度確認させてください。",
+   "b": "疑いのために、もう一度確認させてください。",
+   "c": "a",
+   "e": "“Por via das dúvidas” é 念のため.",
+   "le": "念のため、もういちど確認させてください。"
+  },
+  {
+   "id": "n-46",
+   "nivel": "B2",
+   "a": "主題を変えながら、来週は空いていますか。",
+   "b": "話は変わりますが、来週は空いていますか。",
+   "c": "b",
+   "e": "“Mudando de assunto” é 話は変わりますが.",
+   "le": "話は変わりますが、来週はあいていますか。"
+  },
+  {
+   "id": "n-47",
+   "nivel": "B2",
+   "a": "おっしゃることはよくわかります。",
+   "b": "あなたの点がよく見えます。",
+   "c": "a",
+   "e": "“Entendo o seu ponto” não usa 点 nem 見える."
+  },
+  {
+   "id": "n-48",
+   "nivel": "B2",
+   "a": "それは少しの理由を持っていますね。",
+   "b": "それは一理ありますね。",
+   "c": "b",
+   "e": "“Tem certa razão” é 一理ある.",
+   "le": "それはいちりありますね。"
+  },
+  {
+   "id": "n-49",
+   "nivel": "B2",
+   "a": "お手数ですが、ご確認をお願いいたします。",
+   "b": "仕事をあげますが、確認してください。",
+   "c": "a",
+   "e": "O pedido formal reconhece o trabalho: お手数ですが."
+  },
+  {
+   "id": "n-50",
+   "nivel": "B2",
+   "a": "計算の終わりに、行かないことにしました。",
+   "b": "結局、行かないことにしました。",
+   "c": "b",
+   "e": "“No fim das contas” é 結局."
+  }
+ ]
+}

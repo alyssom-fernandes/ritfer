@@ -328,7 +328,9 @@ try {
       if (texto) { await colar(".origem textarea", texto); await p.waitForSelector(".propostos"); }
     };
     const criarVarios = async () => { await p.fill("dialog input[list]:visible", D2); await p.click("dialog .acima"); await p.waitForSelector(".criado:visible button", { timeout: 15000 }); };
-    const verTexto = async () => { if (w < 1100) await p.click(".lados button:has-text('Texto')"); await p.waitForSelector(".fonte"); };
+    // lista e texto usam content-visibility: no quadro em que aparecem, o que ainda não foi pintado não tem texto nem altura certa
+    const pintado = () => p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 30)))));
+    const verTexto = async () => { if (w < 1100) await p.click(".lados button:has-text('Texto')"); await p.waitForSelector(".fonte"); await pintado(); };
     const verCartoes = async () => { if (w < 1100) await p.click(".lados button:has-text('Cartões')"); };
     await item("vários: a tabela colada perde o título, troca de coluna e se cria com um desfazer", async () => {
       await varios(`Órgão\tFunção\nSenado ${m}\tJulga o Presidente\nCâmara ${m}\tAutoriza o processo`);
@@ -375,14 +377,14 @@ try {
       await varios(); await p.setInputFiles(".abrir input[accept*='.pdf']", { name: "lei.pdf", mimeType: "application/pdf", buffer: pdf([[`O Senado ${m} tem 81 senadores.`], ["Esta segunda linha fica de fora."]]) });
       await p.waitForSelector(".paginas li canvas", { timeout: 25000 });
       const n = igual(await p.locator(".paginas li [aria-pressed=true]").count(), 2, "páginas já marcadas"); if (n) return n;
-      await p.locator(".paginas li button").nth(1).click(); await p.click(".paginas button:has-text('Usar 1 página')"); await p.waitForSelector(PROPOSTO, { timeout: 15000 });
+      await p.locator(".paginas li button").nth(1).click(); await p.click(".paginas button:has-text('Usar 1 página')"); await p.waitForSelector(PROPOSTO, { timeout: 15000 }); await pintado();
       const t = await p.locator(PROPOSTO).first().innerText(); return t.includes(`O Senado ${m} tem 81`) ? "" : `propôs: ${t}`;
     });
     await item("vários: a foto se lê neste aparelho e vira cartão", async () => {
       const foto = await p.evaluate(() => { const c = document.createElement("canvas"); c.width = 1100; c.height = 320; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 1100, 320); x.fillStyle = "#111"; x.font = "44px Arial"; x.fillText("O Senado Federal tem 81 senadores.", 60, 110); x.fillText("O mandato deles é de oito anos.", 60, 200); return c.toDataURL("image/png").split(",")[1]; });
       const fora = []; const olha = (r) => { if (!/^(https?:\/\/(127\.0\.0\.1|localhost)|data:|blob:)/.test(r.url())) fora.push(r.url()); }; p.on("request", olha);
       await varios(); await p.setInputFiles(".abrir input[accept='image/*']", { name: "quadro.png", mimeType: "image/png", buffer: Buffer.from(foto, "base64") });
-      await p.click("button:has-text('Ler o texto')"); await p.waitForSelector(PROPOSTO, { timeout: 90000 }); p.off("request", olha);
+      await p.click("button:has-text('Ler o texto')"); await p.waitForSelector(PROPOSTO, { timeout: 90000 }); await pintado(); p.off("request", olha);
       if (fora.length) return `saiu do app: ${fora[0]}`;
       const t = await p.locator("ul.lista").innerText(); return /81/.test(t) && /oito anos/.test(t) ? "" : `leu: ${t}`;
     });

@@ -93,15 +93,18 @@
 
 <style>
   /* a conversa comprida rola dentro do cartão: o botão continua no lugar */
-  .conversa { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-height: max(200px, calc(var(--alto, 100dvh) - 330px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .conversa { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: max(200px, calc(var(--alto, 100dvh) - 330px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .conversa li { display: grid; justify-items: start; gap: 1px; scroll-margin: 40px; transition: opacity 180ms; }
-  .conversa .troca:not(:first-child) { margin-top: 6px; }
+  .conversa .troca:not(:first-child) { margin-top: 4px; }
   /* a fala que ainda não foi dita guarda o lugar: nada pula quando ela chega */
   .conversa .falta { opacity: 0; }
   .conversa .quieta:not(.falta) { opacity: 0.5; }
   small { font-size: 14px; font-weight: 600; color: var(--grafite); }
-  li button { margin: 0; padding: 1px 0; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 20px; line-height: 1.32; font-weight: 640; font-stretch: 104%; letter-spacing: -0.008em; text-align: left; text-wrap: pretty; cursor: pointer; }
-  @media (min-width: 68.75em) { .conversa { gap: 14px; } li button { font-size: 24px; } }
+  /* a fala tem a altura do dedo: tocar nela é ouvir de novo */
+  li button { min-height: 44px; margin: 0; padding: 8px 0; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 20px; line-height: 1.32; font-weight: 640; font-stretch: 104%; letter-spacing: -0.008em; text-align: left; text-wrap: pretty; cursor: pointer; }
+  li small + button { padding-top: 4px; }
+  li button + span { margin-top: -6px; padding-bottom: 6px; }
+  @media (min-width: 68.75em) { .conversa { gap: 4px; } li button { font-size: 24px; } }
   li span { font-size: 15.5px; line-height: 1.38; color: var(--grafite); }
   @media (hover: hover) { li button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--grifo); } }
   @media (max-width: 22.5em) { li button { font-size: 18px; } }

@@ -10,6 +10,7 @@
   import { untrack } from "svelte";
   import Ler from "./Ler.svelte";
   import Baralhos from "./Baralhos.svelte";
+  import Abas from "../lib/Abas.svelte";
   import Preparar from "../lib/lingua/Preparar.svelte";
   import { lingua } from "../lib/lingua/atual.svelte";
   import { lerMaterias, materias } from "../lib/materias.svelte";
@@ -36,8 +37,9 @@
   // a primeira chave é de quando só havia inglês, e ainda diz que a pessoa já estudava (lib/lingua/migracao.ts)
   const chave = () => `ritfer:aba:${lingua.id}`;
   const lerAba = () => { try { return (localStorage.getItem(chave()) ?? (lingua.id === "en" ? localStorage.getItem("ritfer-ingles-aba") : null)) as Aba | null; } catch { return null; } };
-  let { abaInicial = null, exercicio = null, deFora = null, onrecebido, onhoje, onestudar, onnovo, onoclusao, mudou = 0 }: {
+  let { abaInicial = null, prova = null, onprova, exercicio = null, deFora = null, onrecebido, onhoje, onestudar, onnovo, onoclusao, mudou = 0 }: {
     abaInicial?: Aba | null; exercicio?: string | null;
+    /** abre a prova deste baralho, na aba Cartões */ prova?: number | null; onprova?: import("svelte").ComponentProps<typeof Baralhos>["onprova"];
     /** um texto que chegou de fora (#ler=): abre direto no leitor */
     deFora?: TextoDeFora | null; onrecebido?: () => void;
     /** volta ao Hoje, quando foi ele que abriu o exercício */ onhoje?: () => void;
@@ -80,15 +82,6 @@
     aba = a;
     try { localStorage.setItem(chave(), a); } catch { /* vale só agora */ }
   }
-  function tecla(e: KeyboardEvent) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    const i = ABAS.findIndex((x) => x.id === aba);
-    const prox = ABAS[(i + (e.key === "ArrowRight" ? 1 : ABAS.length - 1)) % ABAS.length].id;
-    textoDoLer = null;
-    escolher(prox);
-    document.getElementById(`aba-ingles-${prox}`)?.focus();
-  }
   function abrirExercicio(ex: string, arg?: string) {
     pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "trilha" };
     escolher("praticar");
@@ -105,16 +98,11 @@
 <div class="ingles">
   <header class="faixa">
     <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}{#if nivel && !escolhendo}{" "}<span>{nivel}</span>{/if}</h1>
-    {#if !escolhendo && pacote !== "nenhum"}<div class="abas" role="tablist" aria-label={lingua.titulo}>
-      {#each ABAS as a (a.id)}
-        <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
-          onclick={() => { textoDoLer = null; escolher(a.id); }} onkeydown={tecla}>{a.rotulo}</button>
-      {/each}
-    </div>{/if}
+    {#if !escolhendo && pacote !== "nenhum"}<Abas abas={ABAS} {aba} rotulo={lingua.titulo} prefixo="aba-ingles" painel="painel-ingles" onescolher={(a) => { textoDoLer = null; escolher(a); }} />{/if}
   </header>
   <div id="painel-ingles" role={escolhendo ? undefined : "tabpanel"} aria-labelledby={escolhendo ? undefined : `aba-ingles-${aba}`}>
     {#if aba === "cartoes"}
-      <Baralhos materia={lingua.id} embutido {onestudar} {mudou} {onnovo} {onoclusao} />
+      <Baralhos materia={lingua.id} embutido {prova} {onprova} {onestudar} {mudou} {onnovo} {onoclusao} />
     {:else}
     <Preparar bind:escolhendo>
     {#if aba === "ler"}
@@ -139,10 +127,6 @@
   .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
   /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */
   :global(.app.imersivo) .faixa { display: none; }
-  .abas { display: flex; gap: 14px; border-bottom: 1px solid var(--linha); }
-  .abas button { min-width: 44px; min-height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
-  .abas button:hover { color: var(--tinta); }
-  .abas button[aria-selected="true"] { color: var(--tinta); border-color: var(--marca); font-weight: 720; }
   .sem-aba { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)); color: var(--grafite); }
   .sem-aba p { margin: 0; }
   @media (min-width: 68.75em) {

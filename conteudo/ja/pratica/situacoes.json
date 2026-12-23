@@ -1,0 +1,2094 @@
+[
+ {
+  "id": "rp-nao-entendi",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "titulo": "Não entendi a atendente",
+  "voz": "f",
+  "papel": "Você está na recepção de uma escola de japonês em Tóquio, e a atendente fala rápido demais.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "いらっしゃいませ。ご入学ですか、お問い合わせですか。",
+    "pt": "Boa tarde. É matrícula ou informação?",
+    "opcoes": [
+     {
+      "t": "すみません、もう一度お願いします。",
+      "pt": "Desculpe, pode repetir?",
+      "vai": "b",
+      "le": "すみません、もういちどお願いします。"
+     },
+     {
+      "t": "わかりません。もう一度。",
+      "pt": "Não entendo. De novo.",
+      "vai": "b",
+      "quase": "すみません、もう一度お願いします。",
+      "motivo": "Sem すみません e お願いします, soa como ordem."
+     },
+     {
+      "t": "すみません、ゆっくりお願いします。",
+      "pt": "Desculpe, mais devagar, por favor.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "あ、すみません。日本語を勉強しますか。",
+    "pt": "Ah, desculpe. Você quer estudar japonês?",
+    "opcoes": [
+     {
+      "t": "はい、日本語を勉強したいです。",
+      "pt": "Sim, quero estudar japonês.",
+      "vai": "c",
+      "le": "はい、にほんごを勉強したいです。"
+     },
+     {
+      "t": "はい、日本語を好きです。",
+      "pt": "Sim, eu gosto de japonês.",
+      "vai": "c",
+      "quase": "はい、日本語が好きです。",
+      "motivo": "Aquilo de que se gosta vem com が."
+     },
+     {
+      "t": "はい、日本語のクラスはありますか。",
+      "pt": "Sim. Tem curso de japonês?",
+      "vai": "c",
+      "le": "はい、にほんごのクラスはありますか。"
+     }
+    ],
+    "le": "あ、すみません。にほんごを勉強しますか。"
+   },
+   "c": {
+    "t": "はい。じゃ、この申込書をお願いします。",
+    "pt": "Certo. Então preencha este mōshikomisho, por favor.",
+    "livre": {
+     "pede": "Pergunte o que é “申込書”.",
+     "aceita": [
+      "何ですか",
+      "なんですか",
+      "何でしょう",
+      "なんでしょう",
+      "は何",
+      "はなに",
+      "はなん",
+      "意味",
+      "いみ",
+      "わかりません",
+      "分かりません"
+     ],
+     "recusa": [],
+     "modelo": "すみません、「申込書」は何ですか。",
+     "vai": "d",
+     "le": "すみません、「もうしこみしょ」はなんですか。"
+    },
+    "le": "はい。じゃ、このもうしこみしょをお願いします。"
+   },
+   "d": {
+    "t": "この紙です。ここに名前、ここに電話番号をお願いします。",
+    "pt": "É este papel. Aqui o nome e aqui o telefone, por favor.",
+    "opcoes": [
+     {
+      "t": "ここは名前、ここは電話番号ですね。",
+      "pt": "Aqui é o nome e aqui o telefone, certo?",
+      "vai": "e"
+     },
+     {
+      "t": "わかりました。ペンはいますか。",
+      "pt": "Entendi. Tem caneta?",
+      "vai": "e",
+      "quase": "わかりました。ペンはありますか。",
+      "motivo": "Caneta é coisa: あります. います é para gente e bicho."
+     },
+     {
+      "t": "わかりました。ペンはありますか。",
+      "pt": "Entendi. Tem caneta?",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "はい。ペンもどうぞ。クラスは月曜日からです。",
+    "pt": "Isso. Aqui está a caneta também. As aulas começam na segunda.",
+    "opcoes": [
+     {
+      "t": "時間は何ですか。",
+      "pt": "Qual é a hora?",
+      "vai": "f",
+      "quase": "何時からですか。",
+      "motivo": "Que horas é 何時; 時間は何 pergunta o que é o tempo."
+     },
+     {
+      "t": "月曜日ですね。何時ですか。",
+      "pt": "Na segunda, certo. A que horas?",
+      "vai": "f",
+      "le": "げつようびですね。何時ですか。"
+     },
+     {
+      "t": "何時からですか。",
+      "pt": "A partir de que horas?",
+      "vai": "f"
+     }
+    ],
+    "le": "はい。ペンもどうぞ。クラスはげつようびからです。"
+   },
+   "f": {
+    "t": "10時からです。待っていますね！",
+    "pt": "A partir das dez. Espero você!",
+    "fim": true,
+    "le": "じゅうじからです。待っていますね！"
+   }
+  }
+ },
+ {
+  "id": "rp-cafe",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "titulo": "Pedir num café",
+  "voz": "m",
+  "papel": "Você entra num café perto da estação, com sede e com fome.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "いらっしゃいませ。ご注文は？",
+    "pt": "Boa tarde. O que vai pedir?",
+    "opcoes": [
+     {
+      "t": "私はカフェラテが欲しいです。",
+      "pt": "Eu quero um café com leite.",
+      "vai": "b",
+      "quase": "カフェラテをお願いします。",
+      "motivo": "欲しいです fala da sua vontade; para pedir, お願いします."
+     },
+     {
+      "t": "カフェラテを一つお願いします。",
+      "pt": "Um café com leite, por favor.",
+      "vai": "b"
+     },
+     {
+      "t": "カフェラテをください。",
+      "pt": "Um café com leite, por favor.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "ホットですか、アイスですか。",
+    "pt": "Quente ou gelado?",
+    "opcoes": [
+     {
+      "t": "寒いのをお願いします。",
+      "pt": "O frio, por favor.",
+      "vai": "c",
+      "quase": "冷たいのをお願いします。",
+      "motivo": "寒い é o frio do tempo; bebida gelada é 冷たい."
+     },
+     {
+      "t": "アイスをお願いします。",
+      "pt": "Gelado, por favor.",
+      "vai": "c"
+     },
+     {
+      "t": "ホットでお願いします。",
+      "pt": "Quente, por favor.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "はい。食べ物はいかがですか。",
+    "pt": "Certo. E para comer?",
+    "livre": {
+     "pede": "Pergunte o que tem para comer.",
+     "aceita": [
+      "何があります",
+      "なにがあります",
+      "何がある",
+      "なにがある",
+      "何ですか",
+      "なんですか",
+      "は何",
+      "何がいい",
+      "食べ物はあ",
+      "食べ物があ",
+      "たべものはあ",
+      "はありますか",
+      "メニュー",
+      "おすすめ",
+      "どんな"
+     ],
+     "recusa": [
+      "いりません",
+      "要りません"
+     ],
+     "modelo": "食べ物は何がありますか。",
+     "vai": "d",
+     "le": "食べ物はなにがありますか。"
+    }
+   },
+   "d": {
+    "t": "サンドイッチとカレーがあります。",
+    "pt": "Tem sanduíche e curry.",
+    "opcoes": [
+     {
+      "t": "サンドイッチを一ください。",
+      "pt": "Um sanduíche, por favor.",
+      "vai": "e",
+      "quase": "サンドイッチを一つください。",
+      "motivo": "O número sozinho não conta coisas: 一つ."
+     },
+     {
+      "t": "カレーは辛いですか。",
+      "pt": "O curry é apimentado?",
+      "vai": "g",
+      "le": "カレーはからいですか。"
+     },
+     {
+      "t": "サンドイッチを一つください。",
+      "pt": "Um sanduíche, por favor.",
+      "vai": "e"
+     }
+    ]
+   },
+   "g": {
+    "t": "いいえ、甘いですよ。子どもも大好きです。",
+    "pt": "Não, é suave. As crianças também adoram.",
+    "opcoes": [
+     {
+      "t": "じゃ、サンドイッチをください。",
+      "pt": "Então o sanduíche, por favor.",
+      "vai": "e"
+     },
+     {
+      "t": "じゃ、カレーを食べるです。",
+      "pt": "Então vou comer curry.",
+      "vai": "e",
+      "quase": "じゃ、カレーをお願いします。",
+      "motivo": "食べる já é o verbo: です não entra depois."
+     },
+     {
+      "t": "じゃ、カレーをお願いします。",
+      "pt": "Então o curry, por favor.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "はい。ここで食べますか。",
+    "pt": "Certo. Vai comer aqui?",
+    "opcoes": [
+     {
+      "t": "いいえ、持ち帰りでお願いします。",
+      "pt": "Não, é para viagem, por favor.",
+      "vai": "f"
+     },
+     {
+      "t": "はい、ここに食べます。",
+      "pt": "Sim, vou comer aqui.",
+      "vai": "f",
+      "quase": "はい、ここで食べます。",
+      "motivo": "Comer é ação: o lugar dela leva で."
+     },
+     {
+      "t": "はい、ここで食べます。",
+      "pt": "Sim, vou comer aqui.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "全部で1,200円です。少々お待ちください。",
+    "pt": "No total são 1.200 ienes. Um momento, por favor.",
+    "fim": true,
+    "le": "全部でせんにひゃくえんです。少々お待ちください。"
+   }
+  }
+ },
+ {
+  "id": "rp-loja",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "titulo": "O sapato ficou apertado",
+  "voz": "f",
+  "papel": "Você está numa loja de sapatos em Asakusa e acabou de provar um par.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "いかがですか。",
+    "pt": "E aí, como ficou?",
+    "opcoes": [
+     {
+      "t": "小さいです。大きいのはありますか。",
+      "pt": "Está pequeno. Tem um maior?",
+      "vai": "b"
+     },
+     {
+      "t": "ちょっと小さいです。",
+      "pt": "Está um pouco pequeno.",
+      "vai": "b"
+     },
+     {
+      "t": "小さい。だめ。",
+      "pt": "Pequeno. Não dá.",
+      "vai": "b",
+      "quase": "ちょっと小さいです。",
+      "motivo": "だめ soa ríspido; ちょっと deixa a frase gentil."
+     }
+    ]
+   },
+   "b": {
+    "t": "じゃ、これはいかがですか。26センチです。",
+    "pt": "Então que tal este? É 26 centímetros.",
+    "opcoes": [
+     {
+      "t": "はい、これを着ます。",
+      "pt": "Sim, vou vestir este.",
+      "vai": "c",
+      "quase": "はい、これを履きます。",
+      "motivo": "Sapato e calça se vestem com 履く; 着る é para camisa e casaco."
+     },
+     {
+      "t": "ありがとうございます。履きたいです。",
+      "pt": "Obrigado. Quero provar.",
+      "vai": "c"
+     },
+     {
+      "t": "いいですね。それをお願いします。",
+      "pt": "Que bom. Esse, por favor.",
+      "vai": "c"
+     }
+    ],
+    "le": "じゃ、これはいかがですか。にじゅうろくセンチです。"
+   },
+   "c": {
+    "t": "ぴったりですね！黒と茶色がありますよ。",
+    "pt": "Serviu direitinho! Tem preto e marrom.",
+    "livre": {
+     "pede": "Pergunte quanto custa.",
+     "aceita": [
+      "いくら",
+      "値段",
+      "ねだん",
+      "何円",
+      "なんえん"
+     ],
+     "recusa": [],
+     "modelo": "この靴はいくらですか。",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "8,900円です。二足で15,000円ですよ。",
+    "pt": "São 8.900 ienes. Dois pares saem por 15.000.",
+    "opcoes": [
+     {
+      "t": "じゃ、黒を一足ください。",
+      "pt": "Então um par do preto, por favor.",
+      "vai": "e",
+      "le": "じゃ、黒をいっそくください。"
+     },
+     {
+      "t": "じゃ、二人ください。",
+      "pt": "Então dois, por favor.",
+      "vai": "e",
+      "quase": "じゃ、二足ください。",
+      "motivo": "二人 são duas pessoas; par de sapato se conta com 足."
+     },
+     {
+      "t": "じゃ、黒と茶色をお願いします。",
+      "pt": "Então o preto e o marrom, por favor.",
+      "vai": "e"
+     }
+    ],
+    "le": "はっせんきゅうひゃくえんです。にそくでいちまんごせんえんですよ。"
+   },
+   "e": {
+    "t": "ありがとうございます。袋はいりますか。",
+    "pt": "Obrigada. Vai querer sacola?",
+    "opcoes": [
+     {
+      "t": "いいえ、いません。",
+      "pt": "Não quero.",
+      "vai": "f",
+      "quase": "いいえ、いりません。",
+      "motivo": "いません é “não está” (gente, bicho); não precisar é いりません."
+     },
+     {
+      "t": "はい、お願いします。",
+      "pt": "Sim, por favor.",
+      "vai": "f"
+     },
+     {
+      "t": "いいえ、大丈夫です。",
+      "pt": "Não, não precisa.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "はい。では、こちらへどうぞ。ありがとうございます！",
+    "pt": "Certo. Então por aqui, por favor. Muito obrigada!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-hotel",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "titulo": "A água quente não sai",
+  "voz": "m",
+  "papel": "Você está no quarto do hotel, quer tomar banho antes de sair, e a água só sai gelada. Você liga para a recepção.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "はい、フロントでございます。",
+    "pt": "Recepção, boa tarde.",
+    "opcoes": [
+     {
+      "t": "502号室です。シャワーのお湯が出ません。",
+      "pt": "Aqui é do 502. A água quente do chuveiro não sai.",
+      "vai": "b",
+      "le": "ごまるにごうしつです。シャワーのお湯が出ません。"
+     },
+     {
+      "t": "すみません、お湯が出ないんですが。",
+      "pt": "Com licença, a água quente não sai.",
+      "vai": "b"
+     },
+     {
+      "t": "すみません、熱い水がありません。",
+      "pt": "Com licença, não tem água quente.",
+      "vai": "b",
+      "quase": "すみません、お湯が出ないんですが。",
+      "motivo": "Água quente é uma palavra só: お湯."
+     }
+    ]
+   },
+   "b": {
+    "t": "申し訳ございません。水は出ますか。",
+    "pt": "Sentimos muito. A água fria sai?",
+    "opcoes": [
+     {
+      "t": "はい。でも、とても冷たいです。",
+      "pt": "Sai. Mas é muito gelada.",
+      "vai": "c"
+     },
+     {
+      "t": "はい、水は出ます。",
+      "pt": "Sim, a fria sai.",
+      "vai": "c"
+     },
+     {
+      "t": "はい。でも、とても寒い水です。",
+      "pt": "Sai. Mas é uma água muito fria.",
+      "vai": "c",
+      "quase": "はい。でも、とても冷たい水です。",
+      "motivo": "寒い é o frio do tempo; o que se toca é 冷たい."
+     }
+    ]
+   },
+   "c": {
+    "t": "かしこまりました。係の者が30分後に行きます。",
+    "pt": "Certo. Um funcionário vai aí em trinta minutos.",
+    "livre": {
+     "pede": "Diga que vai sair às sete e pergunte se não dá para vir mais cedo.",
+     "aceita": [
+      "7時",
+      "七時",
+      "しちじ",
+      "早く",
+      "はやく",
+      "間に合",
+      "まにあ",
+      "急い",
+      "いそい",
+      "すぐ"
+     ],
+     "recusa": [
+      "大丈夫です。待ちます"
+     ],
+     "modelo": "7時に出かけるので、もっと早く来てもらえませんか。",
+     "vai": "d",
+     "le": "しちじに出かけるので、もっと早く来てもらえませんか。"
+    },
+    "le": "かしこまりました。係の者がさんじゅっぷんごに行きます。"
+   },
+   "d": {
+    "t": "では、すぐに別のお部屋を用意しましょうか。",
+    "pt": "Então quer que eu prepare outro quarto agora mesmo?",
+    "opcoes": [
+     {
+      "t": "はい、お願いします。",
+      "pt": "Sim, por favor.",
+      "vai": "e"
+     },
+     {
+      "t": "同じ階ですか。",
+      "pt": "É no mesmo andar?",
+      "vai": "g",
+      "le": "おなじかいですか。"
+     },
+     {
+      "t": "はい、部屋を変わってください。",
+      "pt": "Sim, mude de quarto, por favor.",
+      "vai": "e",
+      "quase": "はい、部屋を変えてください。",
+      "motivo": "Quem troca é o hotel: 変える. Com 変わって, quem muda é ele."
+     }
+    ]
+   },
+   "g": {
+    "t": "いいえ、九階です。海が見えますよ。",
+    "pt": "Não, é no nono. Dá para ver o mar.",
+    "opcoes": [
+     {
+      "t": "いいですね。お願いします。",
+      "pt": "Que bom. Por favor.",
+      "vai": "e"
+     },
+     {
+      "t": "いいですね。九階を行きます。",
+      "pt": "Que bom. Vou para o nono.",
+      "vai": "e",
+      "quase": "いいですね。九階に行きます。",
+      "motivo": "O lugar para onde se vai leva に."
+     },
+     {
+      "t": "じゃ、荷物を運んでもらえますか。",
+      "pt": "Então pode levar as malas para mim?",
+      "vai": "e"
+     }
+    ],
+    "le": "いいえ、きゅうかいです。海が見えますよ。"
+   },
+   "e": {
+    "t": "かしこまりました。新しい鍵をお持ちします。",
+    "pt": "Certo. Já levo a chave nova.",
+    "opcoes": [
+     {
+      "t": "ありがとうございます。待っています。",
+      "pt": "Obrigada. Fico esperando.",
+      "vai": "f"
+     },
+     {
+      "t": "ありがとうございます。助かります。",
+      "pt": "Obrigada. Ajuda muito.",
+      "vai": "f"
+     },
+     {
+      "t": "ありがとうございます。鍵が待っています。",
+      "pt": "Obrigada. Fico esperando a chave.",
+      "vai": "f",
+      "quase": "ありがとうございます。鍵を待っています。",
+      "motivo": "Com が, é a chave que espera você: o que se espera leva を."
+     }
+    ]
+   },
+   "f": {
+    "t": "ご迷惑をおかけしました。朝食は無料でございます。",
+    "pt": "Desculpe o transtorno. O café da manhã é por nossa conta.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-farmacia",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "titulo": "Olhos coçando",
+  "voz": "f",
+  "papel": "É primavera, e os seus olhos coçam desde ontem. Você entra numa farmácia.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "こんにちは。どうしましたか。",
+    "pt": "Boa tarde. O que houve?",
+    "opcoes": [
+     {
+      "t": "目をかゆいです。",
+      "pt": "Estou com coceira nos olhos.",
+      "vai": "b",
+      "quase": "目がかゆいです。",
+      "motivo": "A parte do corpo que incomoda vem com が."
+     },
+     {
+      "t": "目がかゆくて、くしゃみも出ます。",
+      "pt": "Os meus olhos coçam, e também estou espirrando.",
+      "vai": "b"
+     },
+     {
+      "t": "昨日から目がかゆいんです。",
+      "pt": "Estou com os olhos coçando desde ontem.",
+      "vai": "b",
+      "le": "きのうから目がかゆいんです。"
+     }
+    ]
+   },
+   "b": {
+    "t": "ああ、花粉かもしれませんね。熱はありますか。",
+    "pt": "Ah, pode ser o pólen. Está com febre?",
+    "opcoes": [
+     {
+      "t": "いいえ、熱はいません。",
+      "pt": "Não, não tenho febre.",
+      "vai": "c",
+      "quase": "いいえ、熱はありません。",
+      "motivo": "Febre não é gente nem bicho: ありません."
+     },
+     {
+      "t": "熱はないです。",
+      "pt": "Febre, não.",
+      "vai": "c"
+     },
+     {
+      "t": "いいえ、ありません。",
+      "pt": "Não.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "じゃ、この薬がいいですよ。今、ほかの薬を飲んでいますか。",
+    "pt": "Então este remédio é bom. Está tomando algum outro?",
+    "livre": {
+     "pede": "Diga que não e pergunte se este remédio dá sono.",
+     "aceita": [
+      "眠く",
+      "ねむく",
+      "眠い",
+      "ねむい",
+      "眠たく",
+      "ねむたく"
+     ],
+     "recusa": [],
+     "modelo": "いいえ、飲んでいません。この薬は眠くなりますか。",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "これは眠くなりませんよ。目薬もあります。",
+    "pt": "Este não dá sono. Tem colírio também.",
+    "opcoes": [
+     {
+      "t": "じゃ、両方ください。",
+      "pt": "Então vou levar os dois.",
+      "vai": "e"
+     },
+     {
+      "t": "じゃ、二をください。",
+      "pt": "Então quero dois.",
+      "vai": "e",
+      "quase": "じゃ、二つください。",
+      "motivo": "O número sozinho não conta coisas: 二つ."
+     },
+     {
+      "t": "目薬だけお願いします。",
+      "pt": "Só o colírio, por favor.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "はい。外ではマスクをしたほうがいいですよ。",
+    "pt": "Certo. Na rua, é bom usar máscara.",
+    "opcoes": [
+     {
+      "t": "マスクはありますか。",
+      "pt": "Tem máscara?",
+      "vai": "f"
+     },
+     {
+      "t": "わかりました。そうします。",
+      "pt": "Entendi. Vou fazer isso.",
+      "vai": "g"
+     },
+     {
+      "t": "はい、マスクを着ます。",
+      "pt": "Sim, vou usar máscara.",
+      "vai": "g",
+      "quase": "はい、マスクをします。",
+      "motivo": "Máscara se usa com する ou つける; 着る é para roupa."
+     }
+    ]
+   },
+   "f": {
+    "t": "はい、あそこの棚にあります。お大事に。",
+    "pt": "Tem, naquela prateleira. Melhoras!",
+    "fim": true
+   },
+   "g": {
+    "t": "はい。お大事に。",
+    "pt": "Isso. Melhoras!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-trem",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "titulo": "Esqueci a bolsa no trem",
+  "voz": "m",
+  "papel": "Você desceu do trem e percebeu que a sua bolsa preta, pequena, ficou lá dentro. Você procura um funcionário da estação.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "はい、どうしましたか。",
+    "pt": "Pois não, o que houve?",
+    "opcoes": [
+     {
+      "t": "すみません、電車にかばんを忘れました。",
+      "pt": "Com licença, esqueci a bolsa no trem.",
+      "vai": "b"
+     },
+     {
+      "t": "忘れ物をしました。かばんです。",
+      "pt": "Esqueci uma coisa. É uma bolsa.",
+      "vai": "b"
+     },
+     {
+      "t": "すみません、電車にかばんを忘れます。",
+      "pt": "Com licença, esqueci a bolsa no trem.",
+      "vai": "b",
+      "quase": "すみません、電車にかばんを忘れました。",
+      "motivo": "Já aconteceu: 忘れました."
+     }
+    ]
+   },
+   "b": {
+    "t": "どの電車ですか。",
+    "pt": "Em qual trem?",
+    "opcoes": [
+     {
+      "t": "今の新宿行きです。",
+      "pt": "No que ia para Shinjuku, agora há pouco.",
+      "vai": "c",
+      "le": "今の新宿ゆきです。"
+     },
+     {
+      "t": "新宿を行く電車です。",
+      "pt": "No trem que vai para Shinjuku.",
+      "vai": "c",
+      "quase": "新宿行きの電車です。",
+      "motivo": "O destino do trem se diz com 行き."
+     },
+     {
+      "t": "10時15分の新宿行きです。",
+      "pt": "No das 10h15, para Shinjuku.",
+      "vai": "c",
+      "le": "じゅうじじゅうごふんの新宿ゆきです。"
+     }
+    ]
+   },
+   "c": {
+    "t": "わかりました。どんなかばんですか。",
+    "pt": "Certo. Como é a bolsa?",
+    "livre": {
+     "pede": "Descreva a bolsa: preta e pequena.",
+     "aceita": [
+      "黒",
+      "くろ",
+      "小さ",
+      "ちいさ"
+     ],
+     "recusa": [
+      "白",
+      "しろい",
+      "大き",
+      "おおき"
+     ],
+     "modelo": "黒くて小さいかばんです。",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "中に何が入っていますか。",
+    "pt": "O que tem dentro?",
+    "opcoes": [
+     {
+      "t": "財布と本が入っています。",
+      "pt": "Tem a carteira e um livro.",
+      "vai": "e"
+     },
+     {
+      "t": "財布と本がいます。",
+      "pt": "Tem a carteira e um livro.",
+      "vai": "e",
+      "quase": "財布と本があります。",
+      "motivo": "Carteira e livro são coisas: あります."
+     },
+     {
+      "t": "本と赤い財布です。",
+      "pt": "Um livro e uma carteira vermelha.",
+      "vai": "e"
+     }
+    ],
+    "le": "中になにが入っていますか。"
+   },
+   "e": {
+    "t": "少々お待ちください。…あ、新宿駅にありましたよ！",
+    "pt": "Um momento... Ah, está na estação de Shinjuku!",
+    "opcoes": [
+     {
+      "t": "よかった！新宿まで何分ですか。",
+      "pt": "Que bom! Dá quantos minutos até Shinjuku?",
+      "vai": "g",
+      "le": "よかった！新宿までなんぷんですか。"
+     },
+     {
+      "t": "いいでした！ありがとうございます。",
+      "pt": "Que bom! Muito obrigada.",
+      "vai": "f",
+      "quase": "よかったです！ありがとうございます。",
+      "motivo": "いい muda de forma no passado: よかった."
+     },
+     {
+      "t": "よかった！ありがとうございます。",
+      "pt": "Que bom! Muito obrigada.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "新宿駅の忘れ物センターに行ってくださいね。",
+    "pt": "Vá até os achados e perdidos da estação de Shinjuku.",
+    "fim": true
+   },
+   "g": {
+    "t": "20分ぐらいです。次の電車は3番線ですよ。",
+    "pt": "Uns vinte minutos. O próximo trem sai da plataforma 3.",
+    "fim": true,
+    "le": "にじゅっぷんぐらいです。次の電車はさんばんせんですよ。"
+   }
+  }
+ },
+ {
+  "id": "rp-convite",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "titulo": "Ver as cerejeiras",
+  "voz": "f",
+  "papel": "Uma amiga do trabalho chama você para ver as cerejeiras. Entre vocês, a conversa é informal.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "ねえ、日曜日、お花見に行かない？",
+    "pt": "Ei, vamos ver as cerejeiras no domingo?",
+    "opcoes": [
+     {
+      "t": "うん、行くほしい。",
+      "pt": "Sim, quero ir.",
+      "vai": "b",
+      "quase": "うん、行きたい。",
+      "motivo": "Querer fazer é verbo + たい."
+     },
+     {
+      "t": "いいね！行きたい。",
+      "pt": "Boa! Quero ir.",
+      "vai": "b"
+     },
+     {
+      "t": "行く！何時から？",
+      "pt": "Vou! A partir de que horas?",
+      "vai": "b"
+     }
+    ],
+    "le": "ねえ、にちようび、お花見に行かない？"
+   },
+   "b": {
+    "t": "11時から、上野公園で。みんな、食べ物を持ってくるよ。",
+    "pt": "Às onze, no parque Ueno. Cada um leva uma comida.",
+    "opcoes": [
+     {
+      "t": "じゃ、飲み物を持ってくるね。",
+      "pt": "Então eu trago a bebida.",
+      "vai": "c",
+      "quase": "じゃ、飲み物を持っていくね。",
+      "motivo": "Daqui para o parque é 持っていく; 持ってくる é para cá."
+     },
+     {
+      "t": "じゃ、サンドイッチを作るね。",
+      "pt": "Então eu faço sanduíche.",
+      "vai": "c"
+     },
+     {
+      "t": "じゃ、飲み物を持っていくね。",
+      "pt": "Então eu levo a bebida.",
+      "vai": "c"
+     }
+    ],
+    "le": "じゅういちじから、上野公園で。みんな、食べ物を持ってくるよ。"
+   },
+   "c": {
+    "t": "ありがとう！…あれ、日曜日は雨だって。どうしよう。",
+    "pt": "Obrigada! ... Ih, diz que domingo vai chover. E agora?",
+    "livre": {
+     "pede": "Sugira ir no sábado.",
+     "aceita": [
+      "土曜",
+      "どよう"
+     ],
+     "recusa": [
+      "土曜日はだめ",
+      "土曜日は無理",
+      "土曜日は仕事"
+     ],
+     "modelo": "じゃ、土曜日はどう？",
+     "vai": "d",
+     "le": "じゃ、どようびはどう？"
+    },
+    "le": "ありがとう！…あれ、にちようびは雨だって。どうしよう。"
+   },
+   "d": {
+    "t": "土曜日、いいね！でも、人が多いよ。",
+    "pt": "Sábado, boa! Mas vai ter muita gente.",
+    "opcoes": [
+     {
+      "t": "じゃ、朝早く行かない？",
+      "pt": "Então vamos bem cedo?",
+      "vai": "e"
+     },
+     {
+      "t": "じゃ、朝早く行きませんか。",
+      "pt": "Então não gostaria de ir bem cedo?",
+      "vai": "e",
+      "quase": "じゃ、朝早く行かない？",
+      "motivo": "Ela fala de forma simples; entre amigos, responda igual."
+     },
+     {
+      "t": "大丈夫。9時に行こう。",
+      "pt": "Tudo bem. Vamos às nove.",
+      "vai": "e",
+      "le": "大丈夫。くじに行こう。"
+     }
+    ],
+    "le": "どようび、いいね！でも、人が多いよ。"
+   },
+   "e": {
+    "t": "いいね！誰が場所を取る？",
+    "pt": "Boa! Quem guarda o lugar?",
+    "opcoes": [
+     {
+      "t": "私が行くよ。",
+      "pt": "Eu vou.",
+      "vai": "f",
+      "le": "わたしが行くよ。"
+     },
+     {
+      "t": "私は取るよ。",
+      "pt": "Eu guardo.",
+      "vai": "f",
+      "quase": "私が取るよ。",
+      "motivo": "Responde ao “quem”: 私が."
+     },
+     {
+      "t": "一緒に行かない？",
+      "pt": "Vamos juntos?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "ありがとう！じゃ、土曜日、桜の下でね。",
+    "pt": "Obrigada! Então sábado, embaixo das cerejeiras.",
+    "fim": true,
+    "le": "ありがとう！じゃ、どようび、桜の下でね。"
+   }
+  }
+ },
+ {
+  "id": "rp-conserto",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "titulo": "O ar-condicionado parou",
+  "voz": "m",
+  "papel": "É agosto, o ar-condicionado da sua casa parou, e você liga para a assistência técnica.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "はい、修理センターです。",
+    "pt": "Central de consertos, bom dia.",
+    "opcoes": [
+     {
+      "t": "エアコンが壊しました。",
+      "pt": "O ar-condicionado quebrou.",
+      "vai": "b",
+      "quase": "エアコンが壊れました。",
+      "motivo": "Ele quebrou sozinho: 壊れる."
+     },
+     {
+      "t": "エアコンが壊れているんですが。",
+      "pt": "O meu ar-condicionado está quebrado.",
+      "vai": "b"
+     },
+     {
+      "t": "エアコンから冷たい風が出ないんです。",
+      "pt": "Não sai ar frio do ar-condicionado.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "いつからですか。",
+    "pt": "Desde quando?",
+    "opcoes": [
+     {
+      "t": "二日の前です。",
+      "pt": "Há dois dias.",
+      "vai": "c",
+      "quase": "二日前からです。",
+      "motivo": "前 cola no número, sem の; e “desde” é から."
+     },
+     {
+      "t": "昨日の夜からです。",
+      "pt": "Desde ontem à noite.",
+      "vai": "c",
+      "le": "きのうの夜からです。"
+     },
+     {
+      "t": "おとといからです。",
+      "pt": "Desde anteontem.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "変な音はしますか。",
+    "pt": "Faz algum barulho estranho?",
+    "opcoes": [
+     {
+      "t": "はい、大きい音がします。",
+      "pt": "Faz, um barulho alto.",
+      "vai": "d"
+     },
+     {
+      "t": "はい、大きい音をします。",
+      "pt": "Faz, um barulho alto.",
+      "vai": "d",
+      "quase": "はい、大きい音がします。",
+      "motivo": "O barulho se ouve sozinho: 音がする."
+     },
+     {
+      "t": "いいえ、音はしません。",
+      "pt": "Não, barulho não faz.",
+      "vai": "d"
+     }
+    ],
+    "le": "へんな音はしますか。"
+   },
+   "d": {
+    "t": "わかりました。木曜日に伺いますが、いかがですか。",
+    "pt": "Entendi. Podemos ir na quinta; o que acha?",
+    "livre": {
+     "pede": "Diga que quinta não dá e peça sexta-feira.",
+     "aceita": [
+      "金曜",
+      "きんよう"
+     ],
+     "recusa": [
+      "金曜日はだめ",
+      "金曜日は無理",
+      "金曜日はちょっと"
+     ],
+     "modelo": "すみません、木曜日はちょっと…。金曜日はどうですか。",
+     "vai": "e",
+     "le": "すみません、もくようびはちょっと…。きんようびはどうですか。"
+    },
+    "le": "わかりました。もくようびに伺いますが、いかがですか。"
+   },
+   "e": {
+    "t": "金曜日ですね。午前と午後、どちらがいいですか。",
+    "pt": "Sexta, certo. Prefere de manhã ou à tarde?",
+    "opcoes": [
+     {
+      "t": "午後のほうがいいです。",
+      "pt": "À tarde é melhor.",
+      "vai": "f"
+     },
+     {
+      "t": "午前中にお願いします。",
+      "pt": "De manhã, por favor.",
+      "vai": "f",
+      "le": "ごぜんちゅうにお願いします。"
+     },
+     {
+      "t": "午前がもっといいです。",
+      "pt": "De manhã é melhor.",
+      "vai": "f",
+      "quase": "午前のほうがいいです。",
+      "motivo": "Para escolher entre dois: のほうがいい."
+     }
+    ],
+    "le": "きんようびですね。午前と午後、どちらがいいですか。"
+   },
+   "f": {
+    "t": "わかりました。暑いですから、水をたくさん飲んでくださいね。",
+    "pt": "Certo. Está quente, então beba bastante água.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-atraso",
+  "nivel": "B1",
+  "capacidade": "problema",
+  "titulo": "O trem parou no caminho",
+  "voz": "f",
+  "papel": "O trem parou, você vai se atrasar para a reunião das dez e liga para a sua chefe.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "はい、高木です。どうしたの？",
+    "pt": "Alô, é a Takagi. O que houve?",
+    "opcoes": [
+     {
+      "t": "おはようございます。電車が止まっていて、少し遅れそうです。",
+      "pt": "Bom dia. O trem está parado, e acho que vou me atrasar um pouco.",
+      "vai": "b"
+     },
+     {
+      "t": "すみません、電車が動かなくて、遅れそうなんです。",
+      "pt": "Desculpe, o trem não anda, e parece que vou me atrasar.",
+      "vai": "b"
+     },
+     {
+      "t": "すみません、電車が止めて、遅れます。",
+      "pt": "Desculpe, o trem parou, e vou me atrasar.",
+      "vai": "b",
+      "quase": "すみません、電車が止まって、遅れそうです。",
+      "motivo": "電車が pede 止まる; 止める é parar alguma coisa."
+     }
+    ]
+   },
+   "b": {
+    "t": "あら、大変ね。今、どこ？",
+    "pt": "Nossa, que chato. Onde você está agora?",
+    "opcoes": [
+     {
+      "t": "まだ品川駅です。",
+      "pt": "Ainda na estação de Shinagawa.",
+      "vai": "c"
+     },
+     {
+      "t": "まだ品川駅にあります。",
+      "pt": "Ainda estou na estação de Shinagawa.",
+      "vai": "c",
+      "quase": "まだ品川駅にいます。",
+      "motivo": "Quem está lá é você, gente: います."
+     },
+     {
+      "t": "品川駅の手前で止まっています。",
+      "pt": "Parado um pouco antes da estação de Shinagawa.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "10時の会議、どうする？",
+    "pt": "E a reunião das dez, como fazemos?",
+    "livre": {
+     "pede": "Diga que chega às dez e meia e peça para começarem sem você.",
+     "aceita": [
+      "10時半",
+      "十時半",
+      "じゅうじはん",
+      "10時30分",
+      "10:30",
+      "先に",
+      "さきに",
+      "始めて",
+      "はじめて"
+     ],
+     "recusa": [
+      "始めないで",
+      "はじめないで",
+      "待って",
+      "まってくださ"
+     ],
+     "modelo": "10時半ごろ着きそうです。先に始めていてください。",
+     "vai": "d",
+     "le": "じゅうじはんごろ着きそうです。先に始めていてください。"
+    },
+    "le": "じゅうじの会議、どうする？"
+   },
+   "d": {
+    "t": "わかった。資料はどこ？",
+    "pt": "Entendi. Onde está o material?",
+    "opcoes": [
+     {
+      "t": "昨日、メールで送っておきました。",
+      "pt": "Já deixei enviado por e-mail ontem.",
+      "vai": "e",
+      "le": "きのう、メールで送っておきました。"
+     },
+     {
+      "t": "机の上で置いてあります。",
+      "pt": "Está em cima da minha mesa.",
+      "vai": "e",
+      "quase": "机の上に置いてあります。",
+      "motivo": "Onde a coisa ficou leva に."
+     },
+     {
+      "t": "机の上に置いてあります。",
+      "pt": "Está em cima da minha mesa.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "ありがとう。じゃ、あなたの発表は最後にするね。",
+    "pt": "Obrigada. Então deixo a sua apresentação para o fim.",
+    "opcoes": [
+     {
+      "t": "助かります。ご迷惑をおかけします。",
+      "pt": "Ajuda muito. Desculpe o transtorno.",
+      "vai": "f"
+     },
+     {
+      "t": "ありがとうございます。駅に着いたら、連絡します。",
+      "pt": "Obrigado. Quando chegar à estação, aviso.",
+      "vai": "f"
+     },
+     {
+      "t": "ありがとうございます。駅に着くと、連絡します。",
+      "pt": "Obrigado. Quando chegar à estação, aviso.",
+      "vai": "f",
+      "quase": "ありがとうございます。駅に着いたら、連絡します。",
+      "motivo": "Depois vem algo que você decide fazer: たら."
+     }
+    ]
+   },
+   "f": {
+    "t": "気をつけて来てね。走らなくていいから。",
+    "pt": "Venha com cuidado. Não precisa correr.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-entrevista",
+  "nivel": "B1",
+  "capacidade": "entrevista",
+  "titulo": "Entrevista numa livraria",
+  "voz": "m",
+  "papel": "Você se candidatou a uma vaga numa livraria de Tóquio e está na entrevista.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "今日はありがとうございます。まず、自己紹介をお願いします。",
+    "pt": "Obrigado por vir. Primeiro, apresente-se, por favor.",
+    "opcoes": [
+     {
+      "t": "ブラジルの出身で、日本に来て二年になります。よろしくお願いいたします。",
+      "pt": "Sou do Brasil e faz dois anos que vim para o Japão. Muito prazer.",
+      "vai": "b",
+      "le": "ブラジルの出身で、にほんに来て二年になります。よろしくお願いいたします。"
+     },
+     {
+      "t": "ブラジルから参りました。前は図書館で働いていました。よろしくお願いいたします。",
+      "pt": "Vim do Brasil. Antes eu trabalhava numa biblioteca. Muito prazer.",
+      "vai": "b"
+     },
+     {
+      "t": "ブラジルから来た。よろしくね。",
+      "pt": "Vim do Brasil. Prazer, hein?",
+      "vai": "b",
+      "quase": "ブラジルから参りました。よろしくお願いいたします。",
+      "motivo": "Em entrevista, a forma simples soa como conversa de amigo."
+     }
+    ],
+    "le": "きょうはありがとうございます。まず、自己紹介をお願いします。"
+   },
+   "b": {
+    "t": "どうしてこの店で働きたいと思いましたか。",
+    "pt": "Por que quis trabalhar nesta loja?",
+    "livre": {
+     "pede": "Diga que gosta de livros e que quer usar o japonês no trabalho.",
+     "aceita": [
+      "本が好き",
+      "ほんがすき",
+      "本が大好き",
+      "日本語を使",
+      "にほんごをつか",
+      "日本語が使",
+      "日本語で",
+      "本が大すき",
+      "本がすき",
+      "本を読む"
+     ],
+     "recusa": [
+      "好きじゃ",
+      "好きでは",
+      "使いたくない"
+     ],
+     "modelo": "本が好きで、日本語を使って働きたいと思ったからです。",
+     "vai": "c",
+     "le": "本が好きで、にほんごを使って働きたいと思ったからです。"
+    }
+   },
+   "c": {
+    "t": "そうですか。お客様に聞かれた本の場所がわからなかったら、どうしますか。",
+    "pt": "Entendi. E se um cliente perguntar de um livro e você não souber onde está?",
+    "opcoes": [
+     {
+      "t": "「少々お待ちください」と言って、店の人に聞きます。",
+      "pt": "Digo “um momento, por favor” e pergunto a um colega.",
+      "vai": "d"
+     },
+     {
+      "t": "お客様と一緒に探してみます。",
+      "pt": "Tento procurar junto com o cliente.",
+      "vai": "d"
+     },
+     {
+      "t": "「知りません」と言います。",
+      "pt": "Digo “não sei”.",
+      "vai": "d",
+      "quase": "「確認いたします」と言います。",
+      "motivo": "知りません soa como “não é problema meu”."
+     }
+    ]
+   },
+   "d": {
+    "t": "いいですね。土曜日と日曜日も働けますか。",
+    "pt": "Ótimo. Pode trabalhar aos sábados e domingos também?",
+    "opcoes": [
+     {
+      "t": "土曜日は働くができます。",
+      "pt": "Sábado eu posso trabalhar.",
+      "vai": "e",
+      "quase": "土曜日は働けます。",
+      "motivo": "“Poder trabalhar” é uma palavra só: 働ける."
+     },
+     {
+      "t": "はい、どちらも働けます。",
+      "pt": "Sim, posso nos dois.",
+      "vai": "e"
+     },
+     {
+      "t": "土曜日は大丈夫ですが、日曜日は難しいです。",
+      "pt": "Sábado tudo bem, mas domingo é difícil.",
+      "vai": "e",
+      "le": "どようびは大丈夫ですが、にちようびは難しいです。"
+     }
+    ],
+    "le": "いいですね。どようびとにちようびも働けますか。"
+   },
+   "e": {
+    "t": "わかりました。何か質問はありますか。",
+    "pt": "Certo. Tem alguma pergunta?",
+    "opcoes": [
+     {
+      "t": "いつごろご連絡をいただけますか。",
+      "pt": "Mais ou menos quando terei uma resposta?",
+      "vai": "f"
+     },
+     {
+      "t": "給料はいくら？",
+      "pt": "Quanto é o salário?",
+      "vai": "f",
+      "quase": "お給料について伺ってもよろしいですか。",
+      "motivo": "Assim soa como cobrança; peça licença para perguntar."
+     },
+     {
+      "t": "仕事は何時から何時まででしょうか。",
+      "pt": "O expediente é de que horas a que horas?",
+      "vai": "f"
+     }
+    ],
+    "le": "わかりました。なにか質問はありますか。"
+   },
+   "f": {
+    "t": "はい。詳しいことは、金曜日までにお電話でお伝えします。ありがとうございました。",
+    "pt": "Certo. Os detalhes eu passo por telefone até sexta. Muito obrigado.",
+    "fim": true,
+    "le": "はい。詳しいことは、きんようびまでにお電話でお伝えします。ありがとうございました。"
+   }
+  }
+ },
+ {
+  "id": "rp-devolucao",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "titulo": "O zíper da jaqueta",
+  "voz": "f",
+  "papel": "A jaqueta que você comprou ontem veio com defeito no zíper, e você jogou o recibo fora. Pagou com cartão.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "いらっしゃいませ。",
+    "pt": "Boa tarde.",
+    "opcoes": [
+     {
+      "t": "すみません、この上着を返品したいんですが。",
+      "pt": "Com licença, eu gostaria de devolver esta jaqueta.",
+      "vai": "b"
+     },
+     {
+      "t": "この上着は悪いです。お金を返してください。",
+      "pt": "Esta jaqueta é ruim. Devolva o meu dinheiro.",
+      "vai": "b",
+      "quase": "すみません、この上着を返品したいんですが。",
+      "motivo": "Cobrar de cara fecha a conversa; たいんですが abre."
+     },
+     {
+      "t": "すみません、昨日買った上着のことなんですが…。",
+      "pt": "Com licença, é sobre a jaqueta que comprei ontem...",
+      "vai": "b",
+      "le": "すみません、きのう買った上着のことなんですが…。"
+     }
+    ]
+   },
+   "b": {
+    "t": "申し訳ございません。どうなさいましたか。",
+    "pt": "Sinto muito. O que aconteceu?",
+    "opcoes": [
+     {
+      "t": "ファスナーが途中で止まってしまうんです。",
+      "pt": "O zíper para no meio.",
+      "vai": "c"
+     },
+     {
+      "t": "ファスナーが閉めないんです。",
+      "pt": "O zíper não fecha.",
+      "vai": "c",
+      "quase": "ファスナーが閉まらないんです。",
+      "motivo": "É o zíper que não fecha: 閉まる."
+     },
+     {
+      "t": "ファスナーが閉まらないんです。",
+      "pt": "O zíper não fecha.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "本当ですね。レシートはお持ちですか。",
+    "pt": "É verdade. Está com o recibo?",
+    "livre": {
+     "pede": "Diga que não tem o recibo, mas que pagou com cartão.",
+     "aceita": [
+      "カード"
+     ],
+     "recusa": [
+      "カードじゃな",
+      "カードではな",
+      "現金で"
+     ],
+     "modelo": "レシートは捨ててしまったんですが、カードで払いました。",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "では、お調べします。…はい、確認できました。交換と返金、どちらになさいますか。",
+    "pt": "Então vou consultar. ... Pronto, localizei. Prefere trocar ou receber o dinheiro?",
+    "opcoes": [
+     {
+      "t": "交換をお願いします。",
+      "pt": "Trocar, por favor.",
+      "vai": "e"
+     },
+     {
+      "t": "交換を欲しいです。",
+      "pt": "Quero a troca.",
+      "vai": "e",
+      "quase": "交換をお願いします。",
+      "motivo": "欲しい fala de coisas que se quer ter; para pedir, お願いします."
+     },
+     {
+      "t": "返金をお願いします。",
+      "pt": "O dinheiro, por favor.",
+      "vai": "g"
+     }
+    ]
+   },
+   "e": {
+    "t": "同じサイズは、紺だけなんですが、よろしいですか。",
+    "pt": "No mesmo tamanho só tem azul-marinho; tudo bem?",
+    "opcoes": [
+     {
+      "t": "じゃ、返金にしてもらえますか。",
+      "pt": "Então pode me devolver o dinheiro?",
+      "vai": "g"
+     },
+     {
+      "t": "紺はいいです。",
+      "pt": "O azul-marinho é bom.",
+      "vai": "f",
+      "quase": "紺でいいです。",
+      "motivo": "紺はいいです soa como recusa: “dispenso”."
+     },
+     {
+      "t": "はい、紺でお願いします。",
+      "pt": "Sim, pode ser o azul-marinho.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "かしこまりました。ファスナーも確認しますね。…はい、大丈夫です。",
+    "pt": "Certo. Já confiro o zíper também. ... Pronto, está perfeito.",
+    "fim": true
+   },
+   "g": {
+    "t": "かしこまりました。全額、カードにお戻しします。",
+    "pt": "Certo. O valor total volta para o cartão.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-opiniao",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "titulo": "A festa no karaokê",
+  "voz": "m",
+  "papel": "Um colega está organizando a festa de fim de ano e quer que seja num karaokê. Você não acha boa ideia. A conversa é informal.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "今年の忘年会、カラオケにしようと思うんだけど、どう思う？",
+    "pt": "Estou pensando em fazer a festa de fim de ano num karaokê. O que você acha?",
+    "opcoes": [
+     {
+      "t": "カラオケもいいけど、話しにくいかも。",
+      "pt": "Karaokê é legal, mas talvez seja ruim para conversar.",
+      "vai": "b"
+     },
+     {
+      "t": "いいだと思うけど、歌わない人はどうする？",
+      "pt": "Acho bom, mas e quem não canta?",
+      "vai": "b",
+      "quase": "いいと思うけど、歌わない人はどうする？",
+      "motivo": "いい não leva だ antes de と思う."
+     },
+     {
+      "t": "いいと思うけど、歌わない人はどうする？",
+      "pt": "Acho bom, mas e quem não canta?",
+      "vai": "b"
+     }
+    ],
+    "le": "ことしの忘年会、カラオケにしようと思うんだけど、どう思う？"
+   },
+   "b": {
+    "t": "歌わない人は、聞いていればいいんじゃない？",
+    "pt": "Quem não canta pode ficar ouvindo, não?",
+    "livre": {
+     "pede": "Discorde com jeito: diga que ficar só ouvindo talvez seja chato.",
+     "aceita": [
+      "つまらな",
+      "退屈",
+      "たいくつ",
+      "違うと思",
+      "ちがうと思",
+      "楽しくな",
+      "たのしくな",
+      "楽しめな",
+      "かわいそう",
+      "飽き",
+      "寂し",
+      "さびし",
+      "疲れ",
+      "恥ずかし",
+      "おもしろくな",
+      "面白くな"
+     ],
+     "recusa": [
+      "つまらなくない",
+      "退屈じゃない",
+      "違わない"
+     ],
+     "modelo": "うーん、ちょっと違うと思う。聞くだけだと、つまらないかもしれないよ。",
+     "vai": "c"
+    }
+   },
+   "c": {
+    "t": "そうか…。じゃ、ほかにいい案ある？",
+    "pt": "É... Então tem outra ideia?",
+    "opcoes": [
+     {
+      "t": "ボウリングのほうが、みんな楽しめると思う。",
+      "pt": "Acho que todo mundo se diverte mais no boliche.",
+      "vai": "d"
+     },
+     {
+      "t": "鍋の店はどう？みんなで話せるし。",
+      "pt": "Que tal um restaurante de nabe? Dá para todo mundo conversar.",
+      "vai": "d"
+     },
+     {
+      "t": "ボウリングはカラオケよりもっといい。",
+      "pt": "Boliche é melhor do que karaokê.",
+      "vai": "d",
+      "quase": "ボウリングのほうがいいと思う。",
+      "motivo": "Compare com のほうが; と思う deixa a opinião gentil."
+     }
+    ]
+   },
+   "d": {
+    "t": "いいね。でも、予算は一人4,000円なんだ。",
+    "pt": "Boa. Mas o orçamento é de 4.000 ienes por pessoa.",
+    "opcoes": [
+     {
+      "t": "4,000円あれば、足りると思うよ。",
+      "pt": "Com 4.000 ienes acho que dá.",
+      "vai": "e",
+      "le": "よんせんえんあれば、足りると思うよ。"
+     },
+     {
+      "t": "昼にすれば、もっと安くなるんじゃない？",
+      "pt": "Se for no almoço, não fica mais barato?",
+      "vai": "e"
+     },
+     {
+      "t": "4,000円で足りるだと思うよ。",
+      "pt": "Com 4.000 ienes acho que dá.",
+      "vai": "e",
+      "quase": "4,000円で足りると思うよ。",
+      "motivo": "Depois de verbo, と思う vai direto, sem だ."
+     }
+    ],
+    "le": "いいね。でも、予算はひとりよんせんえんなんだ。"
+   },
+   "e": {
+    "t": "よし、それで決まり。店の予約、頼んでもいい？",
+    "pt": "Fechado, então. Posso te pedir para reservar?",
+    "opcoes": [
+     {
+      "t": "いいよ。予約を作るね。",
+      "pt": "Pode. Vou fazer a reserva.",
+      "vai": "f",
+      "quase": "いいよ。予約しておくね。",
+      "motivo": "Reservar é 予約する; 作る é fabricar."
+     },
+     {
+      "t": "いいよ。明日、電話しておくね。",
+      "pt": "Pode. Amanhã eu ligo.",
+      "vai": "f",
+      "le": "いいよ。あした、電話しておくね。"
+     },
+     {
+      "t": "いいよ。何人で予約すればいい？",
+      "pt": "Pode. Reservo para quantas pessoas?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "ありがとう！12人でお願い。カラオケは、二次会で行こう！",
+    "pt": "Valeu! Para doze pessoas. O karaokê fica para depois da festa!",
+    "fim": true,
+    "le": "ありがとう！じゅうににんでお願い。カラオケは、にじかいで行こう！"
+   }
+  }
+ },
+ {
+  "id": "rp-aluguel",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "titulo": "Baixar o custo da mudança",
+  "voz": "f",
+  "papel": "Você está numa imobiliária procurando apartamento. Quer gastar o mínimo na entrada.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "いらっしゃいませ。どんなお部屋をお探しですか。",
+    "pt": "Boa tarde. Que tipo de apartamento procura?",
+    "opcoes": [
+     {
+      "t": "家賃が6万円ぐらいの部屋を探しているんですが。",
+      "pt": "Procuro um apartamento com aluguel de uns 60 mil ienes.",
+      "vai": "b",
+      "le": "家賃がろくまんえんぐらいの部屋を探しているんですが。"
+     },
+     {
+      "t": "駅に近いと静かな部屋を探しています。",
+      "pt": "Procuro um apartamento perto da estação e tranquilo.",
+      "vai": "b",
+      "quase": "駅に近くて静かな部屋を探しています。",
+      "motivo": "Duas qualidades se ligam com くて, não com と."
+     },
+     {
+      "t": "駅に近くて、静かな部屋を探しています。",
+      "pt": "Procuro um apartamento tranquilo e perto da estação.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "こちらはいかがですか。駅から8分で、6万5千円です。",
+    "pt": "Que tal este? Fica a oito minutos da estação e custa 65 mil ienes.",
+    "opcoes": [
+     {
+      "t": "管理費は入っていますか。",
+      "pt": "O condomínio está incluído?",
+      "vai": "c"
+     },
+     {
+      "t": "日当たりはいいですか。",
+      "pt": "Bate sol?",
+      "vai": "c"
+     },
+     {
+      "t": "太陽はありますか。",
+      "pt": "Tem sol?",
+      "vai": "c",
+      "quase": "日当たりはいいですか。",
+      "motivo": "O sol que entra em casa é 日当たり; 太陽 é o astro."
+     }
+    ],
+    "le": "こちらはいかがですか。駅からはっぷんで、ろくまんごせんえんです。"
+   },
+   "c": {
+    "t": "はい、日当たりがよくて、管理費も入っています。ただ、礼金が一か月分かかります。",
+    "pt": "Sim, bate bastante sol, e o condomínio está incluído. Só que tem um mês de reikin.",
+    "livre": {
+     "pede": "Pergunte se dá para baixar ou tirar o reikin.",
+     "aceita": [
+      "安く",
+      "やすく",
+      "下げ",
+      "さげ",
+      "なしに",
+      "無しに",
+      "なくして",
+      "なしで",
+      "なくなり",
+      "半分",
+      "はんぶん",
+      "交渉",
+      "まけて",
+      "ゼロ"
+     ],
+     "recusa": [
+      "安くない"
+     ],
+     "modelo": "礼金を安くしてもらうことはできませんか。",
+     "vai": "d"
+    },
+    "le": "はい、日当たりがよくて、管理費も入っています。ただ、礼金がいっかげつ分かかります。"
+   },
+   "d": {
+    "t": "大家さんに聞いてみますね。…半分でいいそうです。",
+    "pt": "Vou perguntar ao proprietário. ... Ele disse que pode ser a metade.",
+    "opcoes": [
+     {
+      "t": "ありがとうございます。部屋を見ることはできますか。",
+      "pt": "Obrigado. Posso ver o apartamento?",
+      "vai": "e"
+     },
+     {
+      "t": "本当ですか。助かります。",
+      "pt": "Sério? Ajuda muito.",
+      "vai": "e"
+     },
+     {
+      "t": "ありがとうございます。部屋を見えますか。",
+      "pt": "Obrigado. Posso ver o apartamento?",
+      "vai": "e",
+      "quase": "ありがとうございます。部屋を見られますか。",
+      "motivo": "見える é estar à vista; poder ir ver é 見られる."
+     }
+    ]
+   },
+   "e": {
+    "t": "では、今から見に行きましょう。契約には、在留カードが必要です。",
+    "pt": "Então vamos ver agora. Para o contrato, é preciso o cartão de residência.",
+    "opcoes": [
+     {
+      "t": "はい、今、持ちます。",
+      "pt": "Certo, tenho aqui.",
+      "vai": "f",
+      "quase": "はい、今、持っています。",
+      "motivo": "Estar com a coisa agora: 持っています."
+     },
+     {
+      "t": "はい、今、持っています。",
+      "pt": "Certo, estou com ele aqui.",
+      "vai": "f"
+     },
+     {
+      "t": "在留カードのほかに、何かいりますか。",
+      "pt": "Além do cartão de residência, precisa de mais alguma coisa?",
+      "vai": "f",
+      "le": "在留カードのほかに、なにかいりますか。"
+     }
+    ]
+   },
+   "f": {
+    "t": "在留カードと、給料がわかる書類があれば大丈夫です。では、行きましょう！",
+    "pt": "Com o cartão de residência e um comprovante de renda, está tudo certo. Vamos lá!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-negociar",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "titulo": "Negociar o prazo da tradução",
+  "voz": "m",
+  "papel": "Você é tradutora autônoma. Um cliente liga com um trabalho urgente.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "この翻訳、できれば来週の月曜までにお願いしたいんですが。",
+    "pt": "Esta tradução, se possível, eu queria para segunda que vem.",
+    "opcoes": [
+     {
+      "t": "分量を教えていただけますか。",
+      "pt": "Pode me dizer o tamanho?",
+      "vai": "b"
+     },
+     {
+      "t": "月曜は無理です。",
+      "pt": "Segunda é impossível.",
+      "vai": "b",
+      "quase": "月曜ですと、少し難しいかもしれません。",
+      "motivo": "無理です fecha a porta; 難しい já diz o mesmo com jeito."
+     },
+     {
+      "t": "月曜ですと、少し厳しいかもしれません。",
+      "pt": "Para segunda, talvez fique um pouco apertado.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "全部で30ページなんです。急なお願いで申し訳ないんですが…。",
+    "pt": "São trinta páginas ao todo. Desculpe pedir tão em cima da hora...",
+    "livre": {
+     "pede": "Proponha entregar metade na segunda e o resto na quinta.",
+     "aceita": [
+      "半分",
+      "はんぶん",
+      "15ページ",
+      "残り",
+      "のこり",
+      "木曜",
+      "もくよう"
+     ],
+     "recusa": [
+      "全部月曜",
+      "全部、月曜"
+     ],
+     "modelo": "月曜に半分、残りは木曜にお送りするというのはいかがでしょうか。",
+     "vai": "c"
+    },
+    "le": "全部でさんじゅっページなんです。急なお願いで申し訳ないんですが…。"
+   },
+   "c": {
+    "t": "なるほど、二回に分けるわけですね。料金は、いつもと同じでよろしいですか。",
+    "pt": "Entendi, em duas entregas. O valor é o de sempre?",
+    "opcoes": [
+     {
+      "t": "お急ぎの分だけ、一割ほど上乗せをお願いできればと思います。",
+      "pt": "Só na parte urgente, gostaria de pedir um acréscimo de uns 10%.",
+      "vai": "d",
+      "le": "お急ぎの分だけ、いちわりほど上乗せをお願いできればと思います。"
+     },
+     {
+      "t": "恐れ入りますが、お急ぎの場合は追加料金をいただいております。",
+      "pt": "Desculpe, mas em casos urgentes eu cobro uma taxa extra.",
+      "vai": "d"
+     },
+     {
+      "t": "いいえ、もっとお金が欲しいです。",
+      "pt": "Não, quero mais dinheiro.",
+      "vai": "d",
+      "quase": "恐れ入りますが、追加料金をお願いできますでしょうか。",
+      "motivo": "欲しい mostra desejo pessoal; em negócio, peça com お願いできますか."
+     }
+    ],
+    "le": "なるほど、にかいに分けるわけですね。料金は、いつもと同じでよろしいですか。"
+   },
+   "d": {
+    "t": "追加料金ですか。うーん、社内で検討させてください。",
+    "pt": "Taxa extra? Hum, preciso avaliar internamente.",
+    "opcoes": [
+     {
+      "t": "では、次回もご依頼いただけるなら、今回は通常の料金でお受けします。",
+      "pt": "Então, se houver um próximo trabalho, faço este pelo valor normal.",
+      "vai": "e"
+     },
+     {
+      "t": "ありがとうございます。では、決まりですね。",
+      "pt": "Obrigada. Então está fechado.",
+      "vai": "e",
+      "quase": "承知しました。お返事をお待ちしております。",
+      "motivo": "検討 ainda não é um sim; muitas vezes é um não educado."
+     },
+     {
+      "t": "承知しました。今日中にお返事をいただければ、すぐに始められます。",
+      "pt": "Certo. Se responder ainda hoje, já posso começar.",
+      "vai": "e",
+      "le": "承知しました。きょうじゅうにお返事をいただければ、すぐに始められます。"
+     }
+    ]
+   },
+   "e": {
+    "t": "ありがとうございます。今、上司に確認しますね。…それで大丈夫だそうです！",
+    "pt": "Obrigado. Vou confirmar agora com o meu chefe. ... Ele disse que assim está ótimo!",
+    "opcoes": [
+     {
+      "t": "ありがとうございます。では、条件をメールでお送りします。",
+      "pt": "Obrigada. Então envio as condições por e-mail.",
+      "vai": "f"
+     },
+     {
+      "t": "ありがとうございます。メールを送ってあげます。",
+      "pt": "Obrigada. Vou mandar um e-mail para o senhor.",
+      "vai": "f",
+      "quase": "ありがとうございます。メールをお送りします。",
+      "motivo": "てあげます soa como se fosse um favor ao cliente."
+     },
+     {
+      "t": "助かります。念のため、メールでもいただけますか。",
+      "pt": "Que bom. Por garantia, pode me mandar por e-mail também?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "はい、よろしくお願いします。月曜、お待ちしております。",
+    "pt": "Certo, conto com você. Até segunda.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-voo",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "titulo": "Perdi a conexão",
+  "voz": "f",
+  "papel": "O seu primeiro voo atrasou, e você perdeu a conexão para Naha. Está no balcão da companhia, em Haneda.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "お待たせいたしました。ご用件を伺います。",
+    "pt": "Obrigada por aguardar. Em que posso ajudar?",
+    "opcoes": [
+     {
+      "t": "あなたの会社のせいで、那覇行きを失いました。",
+      "pt": "Por culpa da sua empresa, perdi o voo para Naha.",
+      "vai": "b",
+      "quase": "前の便の遅れで、那覇行きに乗れなかったんですが。",
+      "motivo": "Perder um voo não é 失う; e あなた soa como briga."
+     },
+     {
+      "t": "すみませんが、前の便が遅れて、那覇行きに乗り継げなかったんです。",
+      "pt": "Com licença, o voo anterior atrasou, e não consegui pegar a conexão para Naha.",
+      "vai": "b",
+      "le": "すみませんが、前の便が遅れて、那覇ゆきに乗り継げなかったんです。"
+     },
+     {
+      "t": "前の便の遅れで、乗り継ぎに間に合わなかったんですが。",
+      "pt": "Por causa do atraso do voo anterior, não cheguei a tempo da conexão.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "大変申し訳ございません。次の便は、明日の朝になります。",
+    "pt": "Sentimos muito. O próximo voo é amanhã de manhã.",
+    "opcoes": [
+     {
+      "t": "今日中に着く方法はないでしょうか。",
+      "pt": "Não haveria como chegar ainda hoje?",
+      "vai": "c",
+      "le": "きょうじゅうに着く方法はないでしょうか。"
+     },
+     {
+      "t": "ほかの会社の便に変えていただくことはできませんか。",
+      "pt": "Não seria possível me passar para um voo de outra companhia?",
+      "vai": "c"
+     },
+     {
+      "t": "明日はだめです。今日の便をください。",
+      "pt": "Amanhã não serve. Quero um voo de hoje.",
+      "vai": "c",
+      "quase": "今日中に着きたいのですが、何とかなりませんか。",
+      "motivo": "だめです e ください soam como ordem; のですが abre a negociação."
+     }
+    ],
+    "le": "大変申し訳ございません。次の便は、あしたの朝になります。"
+   },
+   "c": {
+    "t": "あいにく、本日の便は、他社も含めてすべて満席でございます。",
+    "pt": "Infelizmente, todos os voos de hoje, inclusive os de outras companhias, estão lotados.",
+    "livre": {
+     "pede": "Peça que a companhia arrume um hotel para esta noite.",
+     "aceita": [
+      "ホテル",
+      "宿泊",
+      "しゅくはく",
+      "泊ま",
+      "とまる",
+      "とまれ",
+      "宿を"
+     ],
+     "recusa": [
+      "いりません",
+      "要りません",
+      "自分で払"
+     ],
+     "modelo": "では、今夜のホテルを用意していただけないでしょうか。",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "かしこまりました。ホテルはこちらでご用意いたします。お食事代も、二千円までお出しします。",
+    "pt": "Certo. O hotel fica por nossa conta. Também cobrimos a refeição, até dois mil ienes.",
+    "opcoes": [
+     {
+      "t": "ありがとうございます。領収書は必要ですか。",
+      "pt": "Obrigado. Preciso do recibo?",
+      "vai": "e"
+     },
+     {
+      "t": "ホテルまでの交通費も出していただけますか。",
+      "pt": "O transporte até o hotel também está incluído?",
+      "vai": "e"
+     },
+     {
+      "t": "二千円は少なすぎます。",
+      "pt": "Dois mil ienes é pouco demais.",
+      "vai": "e",
+      "quase": "二千円ですと、少し足りないかもしれません。",
+      "motivo": "A frase indireta pede mais sem acusar."
+     }
+    ],
+    "le": "かしこまりました。ホテルはこちらでご用意いたします。お食事代も、にせんえんまでお出しします。"
+   },
+   "e": {
+    "t": "領収書をお持ちいただければ、交通費も含めて、後日お支払いいたします。",
+    "pt": "Trazendo os recibos, pagamos depois, incluindo o transporte.",
+    "opcoes": [
+     {
+      "t": "わかりました。遅延証明書もいただけますか。",
+      "pt": "Certo. Pode me dar também o comprovante do atraso?",
+      "vai": "f"
+     },
+     {
+      "t": "念のため、今の内容を書面でいただけますか。",
+      "pt": "Por garantia, pode me dar isso por escrito?",
+      "vai": "f"
+     },
+     {
+      "t": "今の話を紙でください。",
+      "pt": "Quero essa conversa em papel.",
+      "vai": "f",
+      "quase": "今の内容を書面でいただけますか。",
+      "motivo": "Documento por escrito é 書面; 紙 é qualquer papel."
+     }
+    ]
+   },
+   "f": {
+    "t": "かしこまりました。すぐにご用意いたします。ご不便をおかけして、申し訳ございませんでした。",
+    "pt": "Certo. Providencio agora mesmo. Pedimos desculpas pelo transtorno.",
+    "fim": true
+   }
+  }
+ }
+]

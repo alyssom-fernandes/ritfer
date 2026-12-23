@@ -52,7 +52,7 @@ fn somar_na_origem(lista: &mut [Value], e: &[Value]) -> bool {
 
 impl Nucleo {
     /// O id do baralho, se ele existir e for filtrado; senão 0.
-    fn se_filtrado(&self, did: i64) -> i64 {
+    pub(crate) fn se_filtrado(&self, did: i64) -> i64 {
         if did == 0 {
             return 0;
         }
@@ -78,7 +78,7 @@ impl Nucleo {
         self.se_filtrado(r.map(|d| d.did).unwrap_or(0))
     }
 
-    fn contar_no(&self, did: i64) -> Result<usize> {
+    pub(crate) fn contar_no(&self, did: i64) -> Result<usize> {
         if did == 0 {
             return Ok(0);
         }
@@ -146,27 +146,34 @@ impl Nucleo {
         Ok(json!({ "ok": true, "havia": true }))
     }
 
-    /// A lista de baralhos sem o filtrado do plano: ele é um meio, não um baralho da pessoa. Os
-    /// cartões emprestados a ele voltam a contar no baralho de origem e nos pais dele (H10).
+    /// A lista de baralhos sem o filtrado do plano nem a fatia da revisão final: eles são um meio, não
+    /// um baralho da pessoa. Os cartões emprestados a eles voltam a contar no baralho de origem e nos
+    /// pais dele (H10).
     pub(crate) fn sem_o_plano(&self, mut lista: Vec<Value>) -> Result<Vec<Value>> {
-        let did = self.id_recuperacao();
-        if did == 0 {
-            return Ok(lista);
+        for did in [self.id_recuperacao(), self.fatia_da_prova()] {
+            if did != 0 {
+                self.devolver_a_conta(did, &mut lista)?;
+            }
         }
+        Ok(lista)
+    }
+
+    fn devolver_a_conta(&self, did: i64, lista: &mut Vec<Value>) -> Result<()> {
         lista.retain(|b| b["id"].as_i64() != Some(did));
         let hoje: anki_proto::scheduler::SchedTimingTodayResponse =
             self.ponte.chamar(crate::SCHED, "sched_timing_today", &generic::Empty {})?;
         // o mesmo corte da árvore do Anki: o aprendizado que vence dentro do "aprender antes"
         let corte = agora_ms() / 1000 + self.ler_config("collapseTime")?.as_i64().unwrap_or(1200);
+        // na prévia (sem reagendar), a data de verdade está em `odue`; no plano, o vencido já é a fila
         let emprestados = self.ponte.consultar(
             "select odid, sum(queue = 0), sum((queue = 1 and due < ?2) or (queue = 3 and due <= ?1)),
-                    sum(queue = 2 and due <= ?1), count()
+                    sum((queue = 2 and due <= ?1 and (odue = 0 or odue <= ?1)) or (queue = 4 and odue <= ?1)), count()
              from cards where did = ?3 and odid != 0 group by odid",
             json!([hoje.days_elapsed, corte, did]),
         )?;
         for e in &emprestados {
-            somar_na_origem(&mut lista, e);
+            somar_na_origem(lista, e);
         }
-        Ok(lista)
+        Ok(())
     }
 }

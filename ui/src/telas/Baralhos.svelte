@@ -25,16 +25,24 @@
   import { buscaDaMateria, type Materia } from "../lib/materias";
   import DetalheCartao from "../lib/DetalheCartao.svelte";
   import MenuContexto, { type Acao } from "../lib/MenuContexto.svelte";
+  import Abas from "../lib/Abas.svelte";
+  import Prova from "../lib/prova/Prova.svelte";
+  import { provas } from "../lib/prova/provas.svelte";
+  import { emDias, momento } from "../lib/prova/conta";
   import { assuntosDe, baralhoUnico, CARTOES, recorte } from "../lib/recorte.svelte";
   import { camada } from "../lib/voltar";
   import { entregarArquivo, exportarArquivo, navegador, nucleo, type Alvo, type Baralho, type Busca, type Coluna, type Ordem } from "../lib/nucleo";
 
-  let { onestudar, materia = null, embutido = false, onmateria, onnovamateria, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
-    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: undefined, mais?: { materia?: string; parte?: number }) => void;
+  let { onestudar, materia = null, embutido = false, prova = null, onprova, onmateria, onnovamateria, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
+    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: undefined, mais?: { materia?: string; parte?: number; volta?: "prova" }) => void;
     /** a matéria aberta: só os baralhos dela, e a busca só nos cartões dela. Sem ela, a lista das matérias */
     materia?: string | null;
     /** dentro da página da língua: o título é o dela */
     embutido?: boolean;
+    /** abre já na prova deste baralho */
+    prova?: number | null;
+    /** rever a parte do dia da revisão final (App.svelte monta a sessão) */
+    onprova?: (r: { materia: string; baralho: number; desde: number; cota: number; aquecer?: boolean }) => void;
     onmateria?: (m: Materia) => void;
     onnovamateria?: () => void;
     /** cresce quando algo muda por fora (cartão criado, sincronização, desfazer): relê no lugar */
@@ -61,6 +69,22 @@
   /** o baralho de que se fala: o assunto escolhido ou a matéria que é um baralho só */
   const comOpcoes = $derived(assunto ?? (atual ? baralhoUnico(atual) : null));
   const aqui = $derived(comOpcoes ? comOpcoes.nome.split("::").at(-1)! : atual?.nome ?? "");
+  // ---- a prova com data: uma aba da matéria; numa língua, a tela de um baralho dela
+  let naProva = $state<number | null>(untrack(() => prova));
+  const daProva = $derived(naProva === null ? null : atual?.partes.find((p) => p.id === naProva)?.baralho ?? null);
+  const comAbas = $derived(!!materia && !embutido && !!atual?.partes.length);
+  const ABAS = [{ id: "cartoes" as const, rotulo: "Cartões" }, { id: "prova" as const, rotulo: "Prova" }];
+  function trocarAba(a: "cartoes" | "prova") {
+    if (a === "prova") recorte.escolher(null);
+    naProva = a === "prova" ? atual!.partes[0].id : null;
+    void tick().then(() => document.getElementById(`aba-materia-${a}`)?.focus());
+  }
+  // um assunto escolhido na lateral é uma lista de cartões
+  $effect(() => { if (recorte.assunto && !embutido) naProva = null; });
+  $effect(() => (naProva !== null && embutido ? camada(() => (naProva = null)) : undefined));
+  const quandoDoBaralho = (id: number) => { const m = provas.de(id), d = m ? momento(m, provas.hoje).dias : -1; return d < 0 ? "" : d ? `${emDias(d)[0].toUpperCase()}${emDias(d).slice(1)}` : "É hoje"; };
+  /** "prova em 12 dias", na linha da matéria */
+  const quandoProva = (m: Materia) => { const p = provas.daMateria(m); return p && p.quando.dias >= 0 ? `prova ${emDias(p.quando.dias)}` : ""; };
   let daMateria = $state(false);
   const abrirMais = () => { if (comOpcoes) aberto = comOpcoes; else daMateria = true; };
   const estudarDaqui = () => { const b = assunto ?? atual?.partes.find((x) => x.n > 0)?.baralho; if (b) void estudar(b); };
@@ -126,6 +150,7 @@
   $effect(() => (opcoes ? camada(() => { opcoes = null; void lerBaralhos().catch(() => {}); }) : undefined));
   async function abrirBusca(q?: string, focar = true) {
     if (q !== undefined) consulta = q;
+    naProva = null;
     naBusca = true;
     scrollTo(0, 0);
     await tick();
@@ -141,14 +166,14 @@
   // toque não enfileira uma segunda sessão
   let abrindo = $state<number | null>(null);
   let erroEstudo = $state("");
-  async function estudar(b: Baralho) {
+  async function estudar(b: Baralho, volta?: "prova") {
     if (abrindo !== null) return;
     abrindo = b.id;
     erroEstudo = "";
     try {
       await nucleo.escolherBaralho(b.id);
       const m = materias.lista.find((x) => x.partes.some((p) => idsDe(p.baralho).includes(b.id)));
-      onestudar(b.novos + b.aprendizado + b.revisao, m && m.partes.length > 1 ? `${m.nome}, ${nomeCurto(b.nome)}` : nomeCurto(b.nome), "baralho", 0, undefined, { materia: m?.id, parte: m?.partes.find((p) => idsDe(p.baralho).includes(b.id))?.id });
+      onestudar(b.novos + b.aprendizado + b.revisao, m && m.partes.length > 1 ? `${m.nome}, ${nomeCurto(b.nome)}` : nomeCurto(b.nome), "baralho", 0, undefined, { materia: m?.id, parte: m?.partes.find((p) => idsDe(p.baralho).includes(b.id))?.id, volta });
     } catch (e) {
       erroEstudo = `${b.nome} não abriu: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -805,10 +830,20 @@
   <Consultar baralho={consultando.nome} dids={consultando.dids} onsair={() => (consultando = null)} />
 {:else if opcoes}
   <OpcoesBaralho id={opcoes.id} nome={nomeCurto(opcoes.nome)} onsair={() => { opcoes = null; void lerBaralhos().catch(() => {}); }} />
+{:else if daProva && atual}
+  {@const b = daProva}
+  <div class="v-pagina da-prova" class:embutido>
+    {#if embutido}<button class="v-voltar" onclick={() => (naProva = null)}><Icone nome="voltar" tamanho={20} />Cartões</button><h2 class="v-titulo">{nomeCurto(b.nome)}</h2>
+    {:else}<h1 tabindex="-1">{atual.nome}</h1>{@render abas()}{/if}
+    <div id="painel-materia" role={embutido ? undefined : "tabpanel"} aria-labelledby={embutido ? undefined : "aba-materia-prova"}>
+      <Prova baralho={b.id} paraHoje={b.novos + b.aprendizado + b.revisao} abrindo={abrindo !== null} {mudou} onestudar={() => void estudar(b, "prova")} onrever={(r) => onprova?.({ materia: atual!.id, baralho: b.id, ...r })} />
+    </div>
+  </div>
 {:else if mesa}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="mesa" class:dentro={embutido} use:ateOFim onkeydown={teclaDaMesa}>
     {#if !embutido}<h1 tabindex="-1">{assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "Buscar"}</h1>{/if}
+    {#if comAbas}{@render abas()}{/if}
     <div class="barra" role="search">
       <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos cartões, com a sintaxe do Anki"
         placeholder="Buscar em {assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "todos os cartões"}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown={teclaBusca} />
@@ -949,6 +984,7 @@
 {:else}
   <div class="v-pagina baralhos" class:embutido class:raiz={!materia}>
     {#if !embutido}<h1 tabindex="-1">{materia ? atual?.nome ?? "" : "Matérias"}</h1>{/if}
+    {#if comAbas}{@render abas()}{/if}
     {#if atual?.partes.length}
       <div class="comeco">
         {#if paraEstudar}<button class="v-grande estudar" disabled={abrindo !== null} onclick={estudarDaqui}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(paraEstudar)}`}</button>
@@ -974,7 +1010,7 @@
             <li><button class="baralho" class:quieta={!m.n} data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} onclick={() => onmateria?.(m)}>
               <!-- a matéria é um cartão com o que ela tem para hoje; quanto mais torto, mais atraso -->
               <span class="macinho" class:vazio-hoje={!m.n} aria-hidden="true"><i></i><i style:transform="rotate({giroDa(m)}deg)">{m.n || ""}</i></span>
-              <span class="nome">{m.nome}<em>{comoVai(m)}</em></span><Icone nome="seta" tamanho={18} />
+              <span class="nome">{m.nome}<em>{comoVai(m)}{#if quandoProva(m)}<i>{quandoProva(m)}</i>{/if}</em></span><Icone nome="seta" tamanho={18} />
             </button></li>
           {/each}
         </ul>
@@ -996,6 +1032,10 @@
     {/if}
   </div>
 {/if}
+
+{#snippet abas()}
+  <div class="abas-materia"><Abas abas={ABAS} aba={naProva === null ? "cartoes" : "prova"} rotulo={atual?.nome ?? ""} prefixo="aba-materia" painel="painel-materia" onescolher={trocarAba} /></div>
+{/snippet}
 
 {#snippet trazer()}
   <Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); void buscar(consulta.trim(), true); contarAtalhos(); }} />
@@ -1047,6 +1087,7 @@
         <li><button onclick={() => { consultando = { nome: nomeCurto(b.nome), dids: idsDe(b) }; aberto = null; scrollTo(0, 0); }}><Icone nome="olho" tamanho={22} /><span>Consultar os cartões<em>Só olhar. Não conta como revisão</em></span></button></li>
       {/if}
       {#if !b.filtrado}<li><button onclick={() => { dentroDe = caminho(b.id) ?? ""; aberto = null; erroNovo = ""; criando = true; }}><Icone nome="mais" tamanho={22} /><span>Novo baralho<em>Dentro deste</em></span></button></li>
+        {#if embutido && atual?.partes.some((p) => p.id === b.id)}<li><button onclick={() => { naProva = b.id; aberto = null; scrollTo(0, 0); }}><Icone nome="hoje" tamanho={22} /><span>Prova com data<em>{quandoDoBaralho(b.id) || "Rever tudo antes do dia"}</em></span></button></li>{/if}
         <li><button onclick={() => abrirOpcoes(b)}><Icone nome="ajustes" tamanho={22} /><span>Opções<em>Novos e revisões por dia</em></span></button></li>
         <li><button onclick={() => { renomeando = { b, nome: nomeCurto(b.nome), erro: "" }; aberto = null; }}><Icone nome="lapis" tamanho={22} /><span>Renomear</span></button></li>
         <li><button onclick={() => { movendo = b; aberto = null; }}><Icone nome="baralhos" tamanho={22} /><span>Mover<em>Para dentro de outro baralho</em></span></button></li>
@@ -1164,6 +1205,8 @@
   .falsa { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: 14px; padding-block: 0; color: var(--grafite); text-align: left; cursor: pointer; }
   @media (pointer: coarse), (max-width: 45em) { .falsa kbd { display: none; } }
 
+  .abas-materia { margin: -8px 0 18px; }
+  .nome em i { display: block; margin-top: 2px; font-style: normal; font-weight: 640; color: var(--tinta); }
   .arvore { list-style: none; margin: 0 0 26px; padding: 0; }
   .arvore li { display: flex; align-items: center; border-bottom: 1px solid var(--linha); }
   /* os assuntos, em fita: passam da borda da tela e rolam. (relative: o texto só para leitor de tela é absoluto e,
@@ -1241,6 +1284,7 @@
   /* a mesa do computador: a tabela rola por dentro; ao lado, o cartão escolhido */
   .mesa { display: flex; flex-direction: column; max-width: 2200px; padding: 40px var(--margem) 0; }
   .mesa.dentro { padding-top: 20px; }
+  .mesa .abas-materia { flex: none; margin: -10px 0 18px; }
   .mesa h1 { margin: 0 0 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 38px; line-height: 1.1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.024em; }
   .barra { flex: none; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .barra .v-busca { flex: 1 1 auto; max-width: 460px; height: 44px; min-height: 44px; margin: 0; padding-block: 0; }
@@ -1290,6 +1334,9 @@
     .baralhos > :global(*) { grid-column: 1; max-width: none; }
     .baralhos > .pe { grid-column: 2; grid-row: 2 / span 2; }
     .falsa { max-width: none; }
+    .da-prova > :global(*) { max-width: 1760px; }
+    .da-prova .abas-materia { margin-bottom: 34px; }
+    .raiz .nome em i { color: inherit; }
     .busca-tela { max-width: none; margin: 0; }
     .topo-busca { padding: 40px var(--margem) 8px calc(var(--margem) - 10px); max-width: 920px; }
     .achados { width: 100%; max-width: 920px; padding: 14px var(--margem) 60px; }

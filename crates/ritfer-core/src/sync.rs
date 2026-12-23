@@ -160,6 +160,8 @@ impl Nucleo {
 
     /// Sincronização normal + junção das chaves "ritfer:*" (vence o maior mtime).
     pub(crate) fn sincronizar(&mut self) -> Result<Value> {
+        // o baralho temporário da revisão final é deste aparelho
+        self.prova_guardar()?;
         let antes = self.chaves_ritfer()?;
         let (total_antes, pendentes) = self.contagem_revlog()?;
         let resultado = match self.sync_normal() {

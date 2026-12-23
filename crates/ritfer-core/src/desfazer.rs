@@ -55,6 +55,14 @@ const NOMES: [(&str, &str); 35] = [
     ("Preferências", "Mudar preferências"),
 ];
 const SELECAO: &str = "Selecionar Baralho";
+/// Montar e guardar a fatia da revisão final (prova.rs) também não são ações da pessoa.
+pub(crate) const MONTAR_PROVA: &str = "Montar a revisão final";
+pub(crate) const GUARDAR_PROVA: &str = "Guardar a revisão final";
+
+/// O passo é do app, e não de quem estuda: o desfazer passa por cima dele.
+fn interno(op: &str) -> bool {
+    [SELECAO, MONTAR_PROVA, GUARDAR_PROVA].contains(&op)
+}
 
 /// O nome do Anki sem o preenchimento invisível que algumas traduções trazem no fim (U+FFA0).
 fn limpo(do_anki: &str) -> &str {
@@ -99,21 +107,35 @@ impl Nucleo {
     /// Escolhe o baralho do estudo. O que estava no topo da pilha fica anotado, porque a escolha
     /// entra por cima (ver o começo do arquivo).
     pub(crate) fn escolher_baralho(&mut self, did: i64) -> Result<()> {
+        // a fatia da revisão final só existe enquanto se está nela
+        let fatia = self.fatia_da_prova();
+        if fatia != 0 && fatia != did {
+            self.prova_guardar()?;
+        }
+        self.por_cima(|n| {
+            let _: OpChanges = n.ponte.chamar(DECKS, "set_current_deck", &DeckId { did })?;
+            Ok(())
+        })
+    }
+
+    /// Faz um passo interno do app e anota o que estava no topo da pilha, que é o que o próximo
+    /// "Desfazer" vai desfazer.
+    pub(crate) fn por_cima<T>(&mut self, f: impl FnOnce(&mut Self) -> Result<T>) -> Result<T> {
         let antes = self.pilha()?;
         if antes.undo.is_empty() {
             self.sob_escolha.clear();
         }
-        let _: OpChanges = self.ponte.chamar(DECKS, "set_current_deck", &DeckId { did })?;
+        let r = f(self)?;
         let depois = self.pilha()?;
-        if limpo(&depois.undo) == SELECAO && depois.last_step != antes.last_step {
-            let em_cima = if limpo(&antes.undo) == SELECAO {
+        if interno(limpo(&depois.undo)) && depois.last_step != antes.last_step {
+            let em_cima = if interno(limpo(&antes.undo)) {
                 self.sob_escolha.last().cloned().flatten()
             } else {
                 Some(antes.undo).filter(|u| !u.is_empty())
             };
             self.sob_escolha.push(em_cima);
         }
-        Ok(())
+        Ok(r)
     }
 
     /// `{"m": "desfazer"}`: `{ok, acao, desfeito}`, ou `{ok: false, motivo}`.
@@ -126,7 +148,7 @@ impl Nucleo {
                 break None;
             }
             let r: OpChangesAfterUndo = self.ponte.chamar(COL, "undo", &Empty {})?;
-            if limpo(&r.operation) != SELECAO {
+            if !interno(limpo(&r.operation)) {
                 break Some(nome_da_acao(&r.operation));
             }
             self.sob_escolha.pop();
@@ -151,7 +173,7 @@ impl Nucleo {
         let topo = self.pilha()?.undo;
         let acao = match limpo(&topo) {
             "" => None,
-            SELECAO => self.sob_escolha.last().cloned().flatten(),
+            topo if interno(topo) => self.sob_escolha.last().cloned().flatten(),
             _ => Some(topo),
         };
         Ok(json!({ "acao": acao.map(|a| nome_da_acao(&a)) }))

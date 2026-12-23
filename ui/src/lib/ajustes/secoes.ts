@@ -31,7 +31,6 @@ export const AJUSTES: Ajuste[] = [
   { nome: "Meta do dia e da semana", secao: "metas", em: "aj-metas", chaves: "minima cartoes quantos habito" },
   { nome: "Sequência de dias", secao: "metas", em: "aj-sequencia", chaves: "seguidos recorde fogo chama folga" },
   { nome: "Dias de descanso", secao: "metas", em: "aj-descanso", chaves: "folga fim de semana leves menos revisoes" },
-  { nome: "Plano por data", secao: "metas", em: "aj-data", chaves: "prova viagem concurso prazo" },
   { nome: "Lembrete para estudar", secao: "lembretes", chaves: "aviso noite notificacao push hora alarme" },
   { nome: "Número no ícone do app", secao: "lembretes", em: "aj-icone", chaves: "emblema bolinha quantos faltam" },
   { nome: "Lembrete no calendário", secao: "lembretes", em: "aj-calendario", chaves: "ics agenda google outlook" },

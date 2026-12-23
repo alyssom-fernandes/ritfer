@@ -1,8 +1,8 @@
 <!--
   Ajustes: o que é do hábito, em três páginas curtas (rodada 13, 22/12/2026), cada uma pela sua
   parte: "objetivo" (o motivo e o "quando e onde", junto do objetivo da língua); "metas" (a meta
-  mínima do dia, a meta da semana, a sequência, os dias de descanso com os dias leves do FSRS e o
-  plano por data); "lembretes" (o do app no Windows, o da noite por push, o número no ícone e o do
+  mínima do dia, a meta da semana, a sequência e os dias de descanso com os dias leves do FSRS; a data
+  de prova mora na matéria, em lib/prova); "lembretes" (o do app no Windows, o da noite por push, o número no ícone e o do
   calendário). Tudo vale na hora. Os atalhos de teclado ficam na Ajuda.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
@@ -10,7 +10,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Dica from "./Dica.svelte";
-  import { avisar, contaDoPlano, dataLocal, descansoAtual, ehApp, gravarHabito, gravarLembrete, HABITO_PADRAO, lerHabito, lerLembrete, mudarDescanso, type Habito } from "./habito";
+  import { avisar, descansoAtual, ehApp, gravarHabito, gravarLembrete, HABITO_PADRAO, lerHabito, lerLembrete, mudarDescanso, type Habito } from "./habito";
   import { emblemaLigado, ligarEmblema, temEmblema } from "./emblema";
   import { navegador, nucleo } from "./nucleo";
   import { desligarLembretePush, lerLembretePush, ligarLembretePush, pushDisponivel, pushPrecisaInstalar, testarLembretePush } from "./lembrete";
@@ -94,8 +94,6 @@
   // gravação carimba um mtime novo, e na sincronização o mais novo vence: o valor velho deste
   // aparelho apagaria a meta mudada no outro)
   let gravado = "";
-  let baralhos = $state<string[]>([]);
-  let conta = $state<{ dias: number; novos: number; porDia: number } | null>(null);
   let lembrete = $state(lerLembrete());
   let testeErro = $state("");
   let testeOk = $state(false);
@@ -117,16 +115,6 @@
     h = await lerHabito();
     gravado = JSON.stringify(h);
     carregado = true;
-    const b = await nucleo.baralhos().catch(() => null);
-    const nomes: string[] = [];
-    // o caminho inteiro ("Frases::Casa"): a busca deck:"Casa" só acharia um baralho de primeiro nível
-    const andar = (xs: { nome: string; filtrado: boolean; filhos: typeof xs }[], pai: string) => xs.forEach((x) => {
-      const nome = pai ? `${pai}::${x.nome}` : x.nome;
-      if (!x.filtrado) nomes.push(nome);
-      andar(x.filhos, nome);
-    });
-    if (b) andar(b.baralhos, "");
-    baralhos = nomes;
   });
   let tempo: ReturnType<typeof setTimeout> | undefined;
   $effect(() => {
@@ -134,11 +122,10 @@
     if (!carregado) return;
     const texto = JSON.stringify(v);
     clearTimeout(tempo);
-    if (texto === gravado) { void contaDoPlano(v).then((c) => (conta = c)).catch(() => {}); return; }
+    if (texto === gravado) return;
     tempo = setTimeout(async () => {
       try { await gravarHabito(v); gravado = texto; erroGravar = ""; }
       catch (e) { erroGravar = `A meta não foi salva: ${e instanceof Error ? e.message : e}`; }
-      conta = await contaDoPlano(v).catch(() => null);
     }, 400);
   });
   $effect(() => gravarLembrete($state.snapshot(lembrete)));
@@ -146,8 +133,6 @@
     testeErro = ""; testeOk = false;
     try { await avisar("Ritfer", "Assim aparece o lembrete."); testeOk = true; } catch (e) { testeErro = String(e); }
   }
-  // o dia daqui (o toISOString daria o dia em UTC: depois das 21h em Brasília, já é amanhã)
-  const hoje = dataLocal(new Date());
   // lembrete pelo calendário (.ics): um evento diário que repete, para o celular e para quem não
   // usa o app de computador (o PWA do iPhone não notifica sem servidor). O arquivo não sai daqui.
   let horaIcs = $state(lembrete.hora || "20:00");
@@ -228,24 +213,6 @@
     {/if}
     {#if avisoLeves}<p class="nota" role="status">{avisoLeves}</p>{/if}
 
-    <h3 class="titulo-lista" id="aj-data">Plano por data</h3>
-    <p class="nota">Para uma prova ou viagem.</p>
-    {#if h.data}
-      <div class="grade-data">
-        <label class="campo">O que é <input bind:value={h.data.oque} placeholder="Entrevista" /></label>
-        <label class="campo">Quando <input type="date" min={hoje} bind:value={h.data.quando} /></label>
-        <label class="campo">Baralho
-          <select bind:value={h.data.baralho}><option value="">Todos</option>{#each baralhos as b (b)}<option value={b}>{b}</option>{/each}</select>
-        </label>
-      </div>
-      {#if conta}
-        <p class="conta">{conta.dias === 0 ? "É hoje." : `Faltam ${conta.dias} ${conta.dias === 1 ? "dia" : "dias"}`}{conta.novos ? `: ${conta.porDia} novos por dia terminam os ${conta.novos} que faltam, com folga para revisar no fim.` : ": não há novos para começar nesse baralho."}</p>
-      {/if}
-      <button class="botao" onclick={() => (h.data = null)}>Tirar o plano por data</button>
-    {:else}
-      <button class="botao" onclick={() => (h.data = { quando: hoje, oque: "", baralho: "" })}>Marcar uma data</button>
-    {/if}
-
     {#if erroGravar}<p class="nota" role="alert">{erroGravar}</p>{/if}
   </section>
 {:else}
@@ -314,8 +281,6 @@
   input[type="number"] { width: 6em; }
   .titulo-lista { margin: var(--e3) 0 0; font-size: var(--t0); }
   .nota { margin: 0; color: var(--grafite); font-size: var(--t-1); }
-  .grade-data { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: var(--e2); }
-  .conta { margin: 0; color: var(--tinta); }
   .bloco > .botao { justify-self: start; }
   /* os sete dias numa linha a partir de 375 px, com alvo de 44 px; no celular menor, duas linhas.
      São as fichas de Praticar (Sem som, Sem microfone): cinza cheio, sem contorno; a marcada enche */

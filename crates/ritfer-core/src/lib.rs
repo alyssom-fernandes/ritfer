@@ -140,6 +140,7 @@ const IMPEXP: &str = "BackendImportExportService";
 mod cartoes;
 mod dados;
 mod plano;
+mod prova;
 mod saude;
 mod sync;
 mod tts;
@@ -270,6 +271,8 @@ impl Nucleo {
             },
         )?;
         self.colecao = Some(caminho.to_path_buf());
+        // o app fechou no meio da revisão final: os cartões voltam para casa
+        self.prova_guardar()?;
         let hoje: SchedTimingTodayResponse =
             self.ponte.chamar(SCHED, "sched_timing_today", &Empty {})?;
         Ok(json!({ "ok": true, "dia_do_anki": hoje.days_elapsed }))
@@ -537,6 +540,11 @@ impl Nucleo {
             // planejador (plano.rs) e saúde (saude.rs)
             "plano_aplicar" => self.plano_aplicar(p),
             "plano_encerrar" => self.plano_encerrar(),
+            // a prova com data (prova.rs): as contas, a fatia do dia da revisão final e os novos por dia
+            "prova_contas" => self.prova_contas(p),
+            "prova_montar" => self.prova_montar(p),
+            "prova_guardar" => self.prova_guardar(),
+            "prova_ritmo" => self.prova_ritmo(p),
             "saude" => self.saude(),
             "tts_tipos" => self.tts_tipos(),
             "tts_candidatos" => self.tts_candidatos(p),
@@ -760,6 +768,8 @@ impl Nucleo {
                 "rotulos": rotulos.vals.iter().map(|r| rotulo_curto(r)).collect::<Vec<_>>(),
             },
             "contagens": contagens,
+            // a fatia da revisão final: as respostas não mudam as datas (prova.rs)
+            "prova": card.deck_id == self.fatia_da_prova() && card.original_deck_id != 0,
         }))
     }
 

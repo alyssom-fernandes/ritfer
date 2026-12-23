@@ -693,3 +693,118 @@ fn backup_leva_a_pratica_ao_lado() {
     let sobras = std::fs::read_dir(pasta.0.join("app").join("backups")).unwrap().flatten();
     assert_eq!(sobras.filter(|e| e.file_name().to_string_lossy().ends_with(".pratica.json")).count(), 1);
 }
+
+// ---------------------------------------------------------------- a prova com data (prova.rs)
+
+/// Marca a data dos cartões: `dias` como o Anki escreve ("0", "5", "-3").
+fn marcar(n: &mut Nucleo, ids: &[i64], dias: &str) {
+    let pedido = anki_proto::scheduler::SetDueDateRequest { card_ids: ids.to_vec(), days: dias.into(), config_key: None };
+    let _: anki_proto::collection::OpChanges = n.ponte().chamar("BackendSchedulerService", "set_due_date", &pedido).unwrap();
+}
+
+/// (tipo, fila, data, intervalo, baralho) de cada cartão, na ordem do id: o que o agendamento guarda.
+fn agendamento(n: &mut Nucleo) -> Value {
+    json!(n.ponte().consultar("select id, type, queue, due, ivl, factor, reps, lapses, did, odid, data from cards order by id", json!([])).unwrap())
+}
+
+#[test]
+fn a_revisao_final_passa_por_tudo_sem_mudar_nenhuma_data() {
+    let pasta = Pasta::nova("prova");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Direito::Poderes", 6);
+    let pai = ok(&mut n, json!({ "m": "baralhos" }))["baralhos"][0]["id"].as_i64().unwrap();
+    let ids = achados(&mut n, "deck:Direito");
+    marcar(&mut n, &ids[..2], "30");
+    marcar(&mut n, &ids[2..4], "3");
+    let contas = ok(&mut n, json!({ "m": "prova_contas", "deck_id": pai, "dias": 5, "desde": 1 }));
+    assert_eq!((&contas["total"], &contas["novos"], &contas["vistos"]), (&json!(6), &json!(2), &json!(4)), "{contas}");
+    assert_eq!((&contas["firmes"], &contas["agenda"]), (&json!(2), &json!([0, 0, 0, 2, 0, 0])), "{contas}");
+    // marcar a data não é responder: os quatro ainda faltam
+    assert_eq!((&contas["revistos"], &contas["faltam"]), (&json!(0), &json!(4)), "{contas}");
+
+    let antes = agendamento(&mut n);
+    let r = ok(&mut n, json!({ "m": "prova_montar", "deck_id": pai, "desde": 1, "cota": 3 }));
+    assert_eq!(r["cartoes"], 3, "{r}");
+    // o baralho temporário não aparece, e nada some do baralho de origem
+    let durante = ok(&mut n, json!({ "m": "baralhos" }))["baralhos"].clone();
+    assert!(no(&durante, r["deck_id"].as_i64().unwrap()).is_none(), "{durante}");
+    assert_eq!((&no(&durante, did).unwrap()["total"], &no(&durante, did).unwrap()["revisao"]), (&json!(6), &json!(0)), "{durante}");
+    for k in 0..3 {
+        let f = ok(&mut n, json!({ "m": "fila" }));
+        assert_eq!(f["prova"], true, "{f}");
+        ok(&mut n, json!({ "m": "responder", "card_id": f["cartao"]["id"], "nota": 3, "ms": 1000 }));
+        let _ = k;
+    }
+    let fim = ok(&mut n, json!({ "m": "fila" }));
+    assert!(fim["cartao"].is_null(), "{fim}");
+    assert_eq!(ok(&mut n, json!({ "m": "prova_guardar" }))["havia"], true);
+    assert!(achados(&mut n, "deck:filtered").is_empty());
+    // o FSRS e as datas ficam como estavam; só o número de respostas anda, como na prévia do Anki
+    let limpo = |v: &Value| -> Vec<Value> {
+        v.as_array().unwrap().iter().map(|l| { let mut l = l.as_array().unwrap().clone(); l.remove(6); json!(l) }).collect()
+    };
+    assert_eq!(limpo(&agendamento(&mut n)), limpo(&antes));
+
+    // a fatia seguinte só tem o que falta, e depois dela não falta nada
+    let contas = ok(&mut n, json!({ "m": "prova_contas", "deck_id": pai, "dias": 5, "desde": 1 }));
+    assert_eq!((&contas["revistos"], &contas["faltam"], &contas["hoje"]), (&json!(3), &json!(1), &json!(3)), "{contas}");
+    assert_eq!(ok(&mut n, json!({ "m": "prova_montar", "deck_id": pai, "desde": 1, "cota": 9 }))["cartoes"], 1);
+    let f = ok(&mut n, json!({ "m": "fila" }));
+    ok(&mut n, json!({ "m": "responder", "card_id": f["cartao"]["id"], "nota": 3, "ms": 1000 }));
+    assert_eq!(ok(&mut n, json!({ "m": "prova_montar", "deck_id": pai, "desde": 1, "cota": 9 }))["cartoes"], 0);
+    assert!(achados(&mut n, "deck:filtered").is_empty());
+}
+
+#[test]
+fn a_fatia_some_ao_escolher_outro_baralho_e_ao_reabrir() {
+    let pasta = Pasta::nova("prova-some");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Direito", 4);
+    let outro = encher(&mut n, "Outro", 1);
+    let ids = achados(&mut n, "deck:Direito");
+    marcar(&mut n, &ids, "4");
+    ok(&mut n, json!({ "m": "prova_montar", "deck_id": did, "desde": 1, "cota": 4 }));
+    assert_eq!(achados(&mut n, "deck:filtered").len(), 4);
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": outro }));
+    assert!(achados(&mut n, "deck:filtered").is_empty());
+    ok(&mut n, json!({ "m": "prova_montar", "deck_id": did, "desde": 1, "cota": 4 }));
+    ok(&mut n, json!({ "m": "fechar" }));
+    n.abrir(&pasta.0.join("colecao").join("collection.anki2")).unwrap();
+    assert!(achados(&mut n, "deck:filtered").is_empty(), "o app fechou no meio: os cartões voltam");
+}
+
+#[test]
+fn desfazer_na_revisao_final_desfaz_a_resposta_e_nao_o_baralho_temporario() {
+    let pasta = Pasta::nova("prova-desfazer");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Direito", 3);
+    let ids = achados(&mut n, "deck:Direito");
+    marcar(&mut n, &ids, "4");
+    ok(&mut n, json!({ "m": "prova_montar", "deck_id": did, "desde": 1, "cota": 3 }));
+    // antes da primeira resposta, o desfazer não oferece "montar"
+    assert_ne!(ok(&mut n, json!({ "m": "desfazer_estado" }))["acao"], "Montar a revisão final");
+    let f = ok(&mut n, json!({ "m": "fila" }));
+    ok(&mut n, json!({ "m": "responder", "card_id": f["cartao"]["id"], "nota": 3, "ms": 1000 }));
+    ok(&mut n, json!({ "m": "prova_guardar" }));
+    assert_eq!(ok(&mut n, json!({ "m": "desfazer_estado" }))["acao"], "Responder");
+    assert_eq!(desfazer(&mut n), "Responder");
+    let contas = ok(&mut n, json!({ "m": "prova_contas", "deck_id": did, "dias": 4, "desde": 1 }));
+    assert_eq!(contas["revistos"], 0, "{contas}");
+    // a resposta desfeita põe a pessoa de volta na fatia, no mesmo cartão
+    let g = ok(&mut n, json!({ "m": "fila" }));
+    assert_eq!((&g["prova"], &g["cartao"]["id"]), (&json!(true), &f["cartao"]["id"]), "{g}");
+}
+
+#[test]
+fn novos_por_dia_da_prova_valem_so_no_baralho_e_voltam() {
+    let pasta = Pasta::nova("prova-ritmo");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Direito", 3);
+    let outro = encher(&mut n, "Outro", 3);
+    let normal = ok(&mut n, json!({ "m": "opcoes_ler", "deck_id": outro }))["novos"].clone();
+    let r = ok(&mut n, json!({ "m": "prova_ritmo", "deck_id": did, "novos": 35 }));
+    assert_eq!((&r["antes"], &r["novos"]), (&Value::Null, &json!(35)), "{r}");
+    assert_eq!(ok(&mut n, json!({ "m": "opcoes_ler", "deck_id": outro }))["novos"], normal, "o outro baralho não muda");
+    let r = ok(&mut n, json!({ "m": "prova_ritmo", "deck_id": did, "novos": null }));
+    assert_eq!((&r["antes"], &r["novos"]), (&json!(35), &normal), "{r}");
+}

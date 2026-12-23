@@ -12,6 +12,7 @@
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { ouvirFala } from "../lingua/tocador";
+  import { paraHiragana } from "../lingua/texto";
   import { embaralhar, situacoes, type NoSituacao, type Situacao } from "./conteudo";
   import { eventos, registrar } from "./armazem";
   import { parar } from "./audio";
@@ -75,15 +76,18 @@
    *  "problems"); a de várias palavras, em sequência */
   // sem acento dos dois lados: "que es" é a resposta de quem quis dizer "qué es"
   const soPalavras = (x: string) => ` ${x.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}']+/gu, " ").trim()} `;
-  const tem = (t: string, a: string) => t.includes(soPalavras(a).trimEnd());
+  // o japonês não separa as palavras: compara tudo junto, com katakana e hiragana valendo o mesmo
+  const japones = $derived(lingua.id === "ja");
+  const soLetras = (x: string) => paraHiragana(x.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""));
+  const tem = (t: string, a: string) => t.includes(japones ? soLetras(a) : soPalavras(a).trimEnd());
   function enviarLivre() {
     const l = r?.nos[no]?.livre;
     if (!l || !escrito.trim()) return;
-    const t = soPalavras(escrito);
+    const t = japones ? soLetras(escrito) : soPalavras(escrito);
     const achadas = l.aceita.filter((a) => tem(t, a));
     // "I don't want to move" tem a palavra-chave e diz o contrário
     const contra = (l.recusa ?? []).some((a) => tem(t, a));
-    const ok = !contra && escrito.trim().split(/\s+/).length >= 2 && (achadas.some((a) => !GENERICAS.has(a.toLowerCase())) || achadas.length >= 2);
+    const ok = !contra && (japones ? t.length : escrito.trim().split(/\s+/).length) >= 2 && (achadas.some((a) => !GENERICAS.has(a.toLowerCase())) || achadas.length >= 2);
     if (!ok) { semPalavras = true; return; }
     vezes++;
     // as regras de correção são do inglês

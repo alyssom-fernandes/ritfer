@@ -79,7 +79,8 @@
 {/snippet}
 
 <style>
-  .lado { min-height: 0; overflow-y: auto; padding: 0 0 24px; }
+  /* 10 px de cada lado: o fundo de quem está sob o mouse passa do texto sem fazer o painel rolar de lado */
+  .lado { min-height: 0; overflow-y: auto; margin: 0 -10px; padding: 0 10px 24px; }
   .mesinha { height: clamp(220px, 36vh, 420px); display: grid; }
   .mesinha > :global(.palco) { height: 100%; }
   .grupo { padding: 8px 6px 0; }

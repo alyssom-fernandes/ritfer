@@ -7,6 +7,7 @@
 //   - WebAssembly (PWA, compilado com `vite build --mode pwa`): o núcleo roda na página (wasm.ts);
 //   - desenvolvimento no navegador: POST /ritfer, encaminhado pelo Vite ao servidor_dev.
 
+import type { Contas as ContasDaProva } from "./prova/conta";
 import { formulasNaLinha } from "./formulas";
 import { COLECAO, importarArquivo, lerBackupWasm, pedirWasm, persistir, tirarTemporarioWasm, urlMidiaWasm, zipDaGuardadaWasm } from "./wasm";
 
@@ -48,7 +49,8 @@ export interface Busca {
            lapsos?: string; revisoes?: string; intervalo?: string; recuperabilidade?: string }[];
 }
 
-export interface Fila { cartao: Cartao | null; contagens: Contagens }
+/** `prova`: o cartão é da revisão final, e responder não muda a data dele */
+export interface Fila { cartao: Cartao | null; contagens: Contagens; prova?: boolean }
 
 export interface Baralho {
   id: number; nome: string; novos: number; aprendizado: number; revisao: number;
@@ -431,6 +433,17 @@ export const nucleo = {
     pedir<{ deck_id?: number; nome?: string; cartoes?: number; em_outros_filtrados?: number; encerrado?: boolean }>(
       { m: "plano_aplicar", cota }),
   planoEncerrar: () => pedir({ m: "plano_encerrar" }),
+  // a prova com data (prova.rs): as contas do baralho, a parte do dia da revisão final, que não muda data nenhuma,
+  // e os novos por dia só deste baralho
+  provaContas: (baralhoId: number, dias: number, desde: number) =>
+    pedirNovo<ContasDaProva>({ m: "prova_contas", deck_id: baralhoId, dias, desde }),
+  /** junta a parte de hoje e a torna o baralho atual; 0 cartões = não falta nenhum */
+  provaMontar: (baralhoId: number, desde: number, cota: number) =>
+    pedirNovo<{ deck_id?: number; cartoes: number }>({ m: "prova_montar", deck_id: baralhoId, desde, cota }),
+  provaGuardar: () => pedirNovo<{ havia: boolean }>({ m: "prova_guardar" }),
+  /** `antes`: o limite que era só dele (nulo = nenhum); `novos`: o que vale agora. Sem o segundo número, só lê */
+  provaRitmo: (baralhoId: number, novos?: number | null) =>
+    pedirNovo<{ antes: number | null; novos: number }>({ m: "prova_ritmo", deck_id: baralhoId, ...(novos === undefined ? {} : { novos }) }),
   saude: () => pedir<Saude>({ m: "saude" }),
   // backups
   backups: async () => (await pedir<Backups>({ m: "backups" })).itens,

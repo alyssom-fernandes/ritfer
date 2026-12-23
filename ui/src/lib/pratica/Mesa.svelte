@@ -99,7 +99,8 @@
 </div>
 
 <style>
-  .mesa { min-height: 100%; display: flex; flex-direction: column; gap: 14px; }
+  /* quem estica a mesa é a grade de Exercicio.svelte: com altura em porcentagem, o Safari guardava a de antes do aviso de som e a tela rolava */
+  .mesa { display: flex; flex-direction: column; gap: 14px; }
   .cartao { flex: 1 0 auto; min-height: 190px; position: relative; isolation: isolate; display: grid; overflow: hidden; border-radius: 22px; background: var(--frente); box-shadow: var(--sombra-cartao); }
   .cartao > * { grid-area: 1 / 1; min-width: 0; }
   .lado { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
@@ -133,7 +134,7 @@
   .extra :global(.botao) { flex: 1 1 0; min-width: 0; padding-inline: 8px; font-size: 15px; }
   .depois { display: grid; gap: 14px; padding-top: 4px; }
   @media (min-width: 45em) {
-    .mesa { min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; }
+    .mesa { max-width: 620px; width: 100%; margin: 0 auto; }
     .cartao { min-height: 340px; }
     .frente { margin-right: 34px; padding: 36px 28px 36px 40px; }
     .verso { padding: 36px 52px 36px 66px; }

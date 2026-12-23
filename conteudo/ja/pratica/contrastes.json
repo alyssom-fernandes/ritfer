@@ -1,0 +1,3009 @@
+[
+ {
+  "id": "ordem",
+  "nivel": "A1",
+  "titulo": "O verbo fecha a frase",
+  "regra": "Primeiro o assunto, depois os complementos, e o verbo no fim.",
+  "contraste": [
+   "私は食べますパンを。",
+   "私はパンを食べます。"
+  ],
+  "itens": [
+   {
+    "f": "私は___。",
+    "pt": "Eu como pão.",
+    "o": [
+     "パンを食べます",
+     "食べますパンを",
+     "食べますパン"
+    ],
+    "c": 0,
+    "e": "O pão vem antes, e o verbo fecha a frase.",
+    "le": "わたしはパンを食べます。"
+   },
+   {
+    "f": "毎朝、___。",
+    "pt": "Toda manhã eu tomo café.",
+    "o": [
+     "コーヒー飲みますを",
+     "飲みますコーヒーを",
+     "コーヒーを飲みます"
+    ],
+    "c": 2,
+    "e": "飲みます é o verbo: fica no fim, depois do café com を."
+   },
+   {
+    "f": "兄は___。",
+    "pt": "O meu irmão mais velho é médico.",
+    "o": [
+     "医者です",
+     "です医者"
+    ],
+    "c": 0,
+    "e": "です também fecha a frase: vem depois de “médico”."
+   },
+   {
+    "f": "明日、___か。",
+    "pt": "Você vai à escola amanhã?",
+    "o": [
+     "行きます学校に",
+     "学校に行きます",
+     "に学校行きます"
+    ],
+    "c": 1,
+    "e": "O に cola depois do lugar, e o verbo vem no fim, antes de か.",
+    "le": "あした、学校に行きますか。"
+   },
+   {
+    "f": "___か。",
+    "pt": "O que você vai comer?",
+    "o": [
+     "食べます何を",
+     "何食べますを",
+     "何を食べます"
+    ],
+    "c": 2,
+    "e": "Na pergunta a ordem é a mesma: 何を antes, verbo no fim.",
+    "le": "なにを食べますか。"
+   },
+   {
+    "f": "私の家は___。",
+    "pt": "A minha casa é pequena.",
+    "o": [
+     "小さいです",
+     "です小さい"
+    ],
+    "c": 0,
+    "e": "“Pequena” vem antes de です, que fecha a frase.",
+    "le": "わたしの家は小さいです。"
+   },
+   {
+    "f": "週末は___。",
+    "pt": "No fim de semana eu não trabalho.",
+    "o": [
+     "しません仕事を",
+     "仕事をしません",
+     "ない仕事をします"
+    ],
+    "c": 1,
+    "e": "O “não” fica dentro do verbo, no fim: しません."
+   },
+   {
+    "f": "父は___。",
+    "pt": "O meu pai mora em Osaka.",
+    "o": [
+     "大阪に住んでいます",
+     "住んでいます大阪に",
+     "住んでいます大阪"
+    ],
+    "c": 0,
+    "e": "Osaka com に vem antes; “mora” fecha a frase."
+   }
+  ]
+ },
+ {
+  "id": "wa-topico",
+  "nivel": "A1",
+  "titulo": "は marca o assunto",
+  "regra": "は se lê “wa” e mostra de que se fala; não é o verbo ser.",
+  "contraste": [
+   "私わ学生です。",
+   "私は学生です。"
+  ],
+  "itens": [
+   {
+    "f": "私___ブラジル人です。",
+    "pt": "Eu sou do Brasil.",
+    "o": [
+     "わ",
+     "は",
+     "を"
+    ],
+    "c": 1,
+    "e": "Soa “wa”, mas a marca do assunto se escreve は.",
+    "le": "わたしはブラジルじんです。"
+   },
+   {
+    "f": "これ___水ですか。",
+    "pt": "Isto é água?",
+    "o": [
+     "です",
+     "を",
+     "は"
+    ],
+    "c": 2,
+    "e": "“Isto” é o assunto: は. O “é” está em です, no fim."
+   },
+   {
+    "f": "肉___食べません。",
+    "pt": "Carne, eu não como.",
+    "o": [
+     "に",
+     "わ",
+     "は"
+    ],
+    "c": 2,
+    "e": "A carne é o assunto da frase: 肉は."
+   },
+   {
+    "f": "今日___月曜日です。",
+    "pt": "Hoje é segunda-feira.",
+    "o": [
+     "に",
+     "は",
+     "わ"
+    ],
+    "c": 1,
+    "e": "Fala-se de hoje: 今日は.",
+    "le": "きょうはげつようびです。"
+   },
+   {
+    "f": "トイレ___どこですか。",
+    "pt": "Onde fica o banheiro?",
+    "o": [
+     "は",
+     "を",
+     "が"
+    ],
+    "c": 0,
+    "e": "O banheiro é o assunto; a pergunta vem depois dele."
+   },
+   {
+    "f": "私の名前___アナです。",
+    "pt": "O meu nome é Ana.",
+    "o": [
+     "です",
+     "は"
+    ],
+    "c": 1,
+    "e": "です aparece uma vez, no fim; depois de “nome” vai は.",
+    "le": "わたしの名前はアナです。"
+   },
+   {
+    "f": "お仕事___何ですか。",
+    "pt": "Qual é o seu trabalho?",
+    "o": [
+     "は",
+     "を",
+     "が"
+    ],
+    "c": 0,
+    "e": "O trabalho é o assunto, e 何 vem depois: は.",
+    "le": "お仕事はなんですか。"
+   },
+   {
+    "f": "週末___何をしますか。",
+    "pt": "O que você faz no fim de semana?",
+    "o": [
+     "を",
+     "は"
+    ],
+    "c": 1,
+    "e": "を já está com 何; o fim de semana é o assunto.",
+    "le": "週末はなにをしますか。"
+   }
+  ]
+ },
+ {
+  "id": "wa-ga",
+  "nivel": "A2",
+  "titulo": "は × が",
+  "regra": "が vem com “quem”, “qual” e “o quê” quando fazem a ação, e com a informação nova. は retoma o assunto.",
+  "contraste": [
+   "だれは来ましたか。",
+   "だれが来ましたか。"
+  ],
+  "itens": [
+   {
+    "f": "だれ___来ましたか。",
+    "pt": "Quem veio?",
+    "o": [
+     "が",
+     "は",
+     "を"
+    ],
+    "c": 0,
+    "e": "“Quem” é o que se quer descobrir: だれが."
+   },
+   {
+    "f": "この中で、どれ___おすすめですか。",
+    "pt": "Destes, qual você recomenda?",
+    "o": [
+     "は",
+     "が"
+    ],
+    "c": 1,
+    "e": "“Qual” é a novidade que se pede: どれが."
+   },
+   {
+    "f": "「だれが払いましたか。」「中山さん___払いました。」",
+    "pt": "“Quem pagou?” “Foi a Nakayama.”",
+    "o": [
+     "は",
+     "が"
+    ],
+    "c": 1,
+    "e": "O nome responde ao “quem”: é a informação nova."
+   },
+   {
+    "f": "あ、雨___降っています。",
+    "pt": "Ih, está chovendo.",
+    "o": [
+     "が",
+     "を",
+     "は"
+    ],
+    "c": 0,
+    "e": "A pessoa acabou de notar a chuva: é novidade."
+   },
+   {
+    "f": "昔々、おじいさん___いました。",
+    "pt": "Era uma vez um velhinho.",
+    "o": [
+     "が",
+     "は"
+    ],
+    "c": 0,
+    "e": "Ele aparece pela primeira vez na história: が."
+   },
+   {
+    "f": "「中山さんはどこですか。」「中山さん___会議室です。」",
+    "pt": "“Cadê a Nakayama?” “Ela está na sala de reunião.”",
+    "o": [
+     "が",
+     "は",
+     "を"
+    ],
+    "c": 1,
+    "e": "Já se falava dela; o novo é o lugar: は."
+   },
+   {
+    "f": "このスープ、味___どうですか。",
+    "pt": "Esta sopa, o que achou do sabor?",
+    "o": [
+     "を",
+     "が",
+     "は"
+    ],
+    "c": 2,
+    "e": "O sabor é o assunto, e どう vem depois: は."
+   },
+   {
+    "f": "果物の中で、何___いちばん好きですか。",
+    "pt": "De que fruta você mais gosta?",
+    "o": [
+     "を",
+     "は",
+     "が"
+    ],
+    "c": 2,
+    "e": "何 é o que se quer saber, e 好き pede が.",
+    "le": "果物の中で、なにがいちばん好きですか。"
+   }
+  ]
+ },
+ {
+  "id": "o-objeto",
+  "nivel": "A1",
+  "titulo": "を marca o que recebe a ação",
+  "regra": "を se lê “o” e vem depois da coisa que se come, bebe, vê, compra.",
+  "contraste": [
+   "パンが食べます。",
+   "パンを食べます。"
+  ],
+  "itens": [
+   {
+    "f": "朝、パン___食べます。",
+    "pt": "De manhã eu como pão.",
+    "o": [
+     "が",
+     "を",
+     "に"
+    ],
+    "c": 1,
+    "e": "O pão é o que se come: を."
+   },
+   {
+    "f": "毎日、水___飲みます。",
+    "pt": "Eu bebo água todo dia.",
+    "o": [
+     "お",
+     "が",
+     "を"
+    ],
+    "c": 2,
+    "e": "Soa “o”, mas a marca se escreve を."
+   },
+   {
+    "f": "うちで日本語___勉強します。",
+    "pt": "Eu estudo japonês em casa.",
+    "o": [
+     "を",
+     "に"
+    ],
+    "c": 0,
+    "e": "O japonês é o que se estuda: を.",
+    "le": "うちでにほんごを勉強します。"
+   },
+   {
+    "f": "友だちと映画___見ます。",
+    "pt": "Vou ver um filme com um amigo.",
+    "o": [
+     "を",
+     "が",
+     "に"
+    ],
+    "c": 0,
+    "e": "O filme é o que se vê: を."
+   },
+   {
+    "f": "ここに名前___書いてください。",
+    "pt": "Escreva o seu nome aqui.",
+    "o": [
+     "に",
+     "が",
+     "を"
+    ],
+    "c": 2,
+    "e": "O nome é o que se escreve; o lugar já está com に."
+   },
+   {
+    "f": "みんなで写真___撮りましょう。",
+    "pt": "Vamos tirar uma foto todos juntos.",
+    "o": [
+     "が",
+     "を"
+    ],
+    "c": 1,
+    "e": "A foto é o que se tira: を."
+   },
+   {
+    "f": "スーパーで何___買いますか。",
+    "pt": "O que você vai comprar no supermercado?",
+    "o": [
+     "が",
+     "を",
+     "お"
+    ],
+    "c": 1,
+    "e": "“O quê” é a coisa comprada: 何を.",
+    "le": "スーパーでなにを買いますか。"
+   },
+   {
+    "f": "すみません、コーヒー___二つください。",
+    "pt": "Por favor, dois cafés.",
+    "o": [
+     "を",
+     "に",
+     "が"
+    ],
+    "c": 0,
+    "e": "O café é o que se pede: を antes da quantidade."
+   }
+  ]
+ },
+ {
+  "id": "ni-de",
+  "nivel": "A1",
+  "titulo": "に × で",
+  "regra": "で: onde a ação acontece. に: onde algo está e para onde se vai.",
+  "contraste": [
+   "図書館に勉強します。",
+   "図書館で勉強します。"
+  ],
+  "itens": [
+   {
+    "f": "図書館___勉強します。",
+    "pt": "Eu estudo na biblioteca.",
+    "o": [
+     "に",
+     "で",
+     "を"
+    ],
+    "c": 1,
+    "e": "Estudar é ação, e a biblioteca é o lugar dela: で."
+   },
+   {
+    "f": "駅の前___コンビニがあります。",
+    "pt": "Tem uma loja de conveniência em frente à estação.",
+    "o": [
+     "を",
+     "で",
+     "に"
+    ],
+    "c": 2,
+    "e": "あります diz onde a loja está: に."
+   },
+   {
+    "f": "カフェ___友だちと話します。",
+    "pt": "Eu converso com um amigo no café.",
+    "o": [
+     "で",
+     "に"
+    ],
+    "c": 0,
+    "e": "Conversar é ação: o lugar leva で."
+   },
+   {
+    "f": "父は今、庭___います。",
+    "pt": "O meu pai está no quintal agora.",
+    "o": [
+     "へ",
+     "に",
+     "で"
+    ],
+    "c": 1,
+    "e": "います diz onde ele está: に."
+   },
+   {
+    "f": "土曜日、浅草___行きます。",
+    "pt": "No sábado vou a Asakusa.",
+    "o": [
+     "に",
+     "を",
+     "で"
+    ],
+    "c": 0,
+    "e": "É para onde se vai: に.",
+    "le": "どようび、浅草に行きます。"
+   },
+   {
+    "f": "教室___お弁当を食べます。",
+    "pt": "Eu como a marmita na sala de aula.",
+    "o": [
+     "で",
+     "へ",
+     "に"
+    ],
+    "c": 0,
+    "e": "Comer é ação, e a sala é o lugar dela: で."
+   },
+   {
+    "f": "明日、公園___コンサートがあります。",
+    "pt": "Amanhã tem um show no parque.",
+    "o": [
+     "を",
+     "に",
+     "で"
+    ],
+    "c": 2,
+    "e": "Show é evento, acontece: o lugar leva で, mesmo com あります.",
+    "le": "あした、公園でコンサートがあります。"
+   },
+   {
+    "f": "妹は横浜___住んでいます。",
+    "pt": "A minha irmã mora em Yokohama.",
+    "o": [
+     "で",
+     "に"
+    ],
+    "c": 1,
+    "e": "住む pede に: é onde a pessoa fica."
+   }
+  ]
+ },
+ {
+  "id": "ni-tempo",
+  "nivel": "A1",
+  "titulo": "に com hora e data",
+  "regra": "Com hora, dia do mês e dia da semana, に. Ontem, hoje, amanhã e “todo dia” vão sem に.",
+  "contraste": [
+   "昨日に映画を見ました。",
+   "昨日、映画を見ました。"
+  ],
+  "itens": [
+   {
+    "f": "毎日、七時___起きます。",
+    "pt": "Eu acordo às sete todos os dias.",
+    "o": [
+     "で",
+     "に",
+     "を"
+    ],
+    "c": 1,
+    "e": "É hora do relógio: 七時に.",
+    "le": "毎日、しちじに起きます。"
+   },
+   {
+    "f": "昨日___映画を見ました。",
+    "pt": "Ontem eu vi um filme.",
+    "o": [
+     "—",
+     "に",
+     "で"
+    ],
+    "c": 0,
+    "e": "昨日 já diz quando, sem に.",
+    "le": "きのう映画を見ました。"
+   },
+   {
+    "f": "日曜日___テニスをします。",
+    "pt": "No domingo eu jogo tênis.",
+    "o": [
+     "を",
+     "に",
+     "で"
+    ],
+    "c": 1,
+    "e": "Dia da semana leva に, como “no domingo”.",
+    "le": "にちようびにテニスをします。"
+   },
+   {
+    "f": "明日___何をしますか。",
+    "pt": "O que você vai fazer amanhã?",
+    "o": [
+     "—",
+     "に"
+    ],
+    "c": 0,
+    "e": "明日 entra direto na frase, sem に.",
+    "le": "あしたなにをしますか。"
+   },
+   {
+    "f": "毎朝___コーヒーを飲みます。",
+    "pt": "Toda manhã eu tomo café.",
+    "o": [
+     "で",
+     "—",
+     "に"
+    ],
+    "c": 1,
+    "e": "毎朝 já é “toda manhã”: nada depois."
+   },
+   {
+    "f": "三月十日___日本に行きます。",
+    "pt": "Vou ao Japão no dia dez de março.",
+    "o": [
+     "に",
+     "で"
+    ],
+    "c": 0,
+    "e": "É uma data do calendário: に.",
+    "le": "さんがつとおかににほんに行きます。"
+   },
+   {
+    "f": "仕事は五時___終わります。",
+    "pt": "O trabalho termina às cinco.",
+    "o": [
+     "を",
+     "に"
+    ],
+    "c": 1,
+    "e": "Hora em que algo acontece: 五時に."
+   },
+   {
+    "f": "今___どこにいますか。",
+    "pt": "Onde você está agora?",
+    "o": [
+     "—",
+     "で",
+     "に"
+    ],
+    "c": 0,
+    "e": "今 vai sozinho; o に da frase é do lugar."
+   }
+  ]
+ },
+ {
+  "id": "no",
+  "nivel": "A1",
+  "titulo": "の: o dono vem antes",
+  "regra": "Dono + の + coisa. A ordem é o contrário do português.",
+  "contraste": [
+   "本の私",
+   "私の本"
+  ],
+  "itens": [
+   {
+    "f": "これは___です。",
+    "pt": "Este é o meu livro.",
+    "o": [
+     "本の私",
+     "私本",
+     "私の本"
+    ],
+    "c": 2,
+    "e": "Primeiro de quem é, depois a coisa: 私の本.",
+    "le": "これはわたしの本です。"
+   },
+   {
+    "f": "___はどこですか。",
+    "pt": "Onde está a bolsa da Ana?",
+    "o": [
+     "かばんのアナさん",
+     "アナさんかばん",
+     "アナさんのかばん"
+    ],
+    "c": 2,
+    "e": "A dona vem antes da bolsa, com の no meio."
+   },
+   {
+    "f": "母は日本語___先生です。",
+    "pt": "A minha mãe é professora de japonês.",
+    "o": [
+     "の",
+     "は",
+     "な"
+    ],
+    "c": 0,
+    "e": "“De japonês” diz que professora: 日本語の.",
+    "le": "母はにほんごの先生です。"
+   },
+   {
+    "f": "これはだれ___傘ですか。",
+    "pt": "De quem é este guarda-chuva?",
+    "o": [
+     "が",
+     "の",
+     "は"
+    ],
+    "c": 1,
+    "e": "“De quem” é だれの, antes da coisa."
+   },
+   {
+    "f": "駅___前で会いましょう。",
+    "pt": "Vamos nos encontrar em frente à estação.",
+    "o": [
+     "が",
+     "に",
+     "の"
+    ],
+    "c": 2,
+    "e": "“A frente da estação”: 駅の前."
+   },
+   {
+    "f": "このかばんは姉___です。",
+    "pt": "Esta bolsa é da minha irmã.",
+    "o": [
+     "は",
+     "の"
+    ],
+    "c": 1,
+    "e": "“Da minha irmã”, sem repetir a bolsa: 姉の."
+   },
+   {
+    "f": "兄は車___会社で働いています。",
+    "pt": "O meu irmão trabalha numa empresa de carros.",
+    "o": [
+     "の",
+     "な"
+    ],
+    "c": 0,
+    "e": "“De carros” liga duas coisas: の."
+   },
+   {
+    "f": "___電話番号は何番ですか。",
+    "pt": "Qual é o telefone da loja?",
+    "o": [
+     "のお店",
+     "お店の",
+     "お店な"
+    ],
+    "c": 1,
+    "e": "O の vem colado depois do dono, não antes."
+   }
+  ]
+ },
+ {
+  "id": "aru-iru",
+  "nivel": "A1",
+  "titulo": "あります × います",
+  "regra": "います para gente e bicho. あります para coisa, planta e evento.",
+  "contraste": [
+   "部屋に猫があります。",
+   "部屋に猫がいます。"
+  ],
+  "itens": [
+   {
+    "f": "部屋に猫が___。",
+    "pt": "Tem um gato no quarto.",
+    "o": [
+     "います",
+     "あります",
+     "です"
+    ],
+    "c": 0,
+    "e": "Gato é bicho: います."
+   },
+   {
+    "f": "駅の前に銀行が___。",
+    "pt": "Tem um banco em frente à estação.",
+    "o": [
+     "います",
+     "です",
+     "あります"
+    ],
+    "c": 2,
+    "e": "Banco é coisa: あります."
+   },
+   {
+    "f": "今日は会議が___。",
+    "pt": "Hoje tem reunião.",
+    "o": [
+     "います",
+     "あります"
+    ],
+    "c": 1,
+    "e": "Reunião é evento: あります.",
+    "le": "きょうは会議があります。"
+   },
+   {
+    "f": "公園に子どもがたくさん___。",
+    "pt": "Tem muita criança no parque.",
+    "o": [
+     "います",
+     "です",
+     "あります"
+    ],
+    "c": 0,
+    "e": "Criança é gente: います."
+   },
+   {
+    "f": "庭に大きい木が___。",
+    "pt": "Tem uma árvore grande no quintal.",
+    "o": [
+     "あります",
+     "います"
+    ],
+    "c": 0,
+    "e": "Planta é viva, mas não sai do lugar: あります."
+   },
+   {
+    "f": "ポケットに鍵が___。",
+    "pt": "A chave está no bolso.",
+    "o": [
+     "います",
+     "あります"
+    ],
+    "c": 1,
+    "e": "Chave é coisa: あります."
+   },
+   {
+    "f": "「店長は___か。」「はい、二階です。」",
+    "pt": "“O gerente está?” “Está, no segundo andar.”",
+    "o": [
+     "います",
+     "あります"
+    ],
+    "c": 0,
+    "e": "Pergunta por uma pessoa: います."
+   },
+   {
+    "f": "この川に魚が___。",
+    "pt": "Tem peixe neste rio.",
+    "o": [
+     "います",
+     "です",
+     "あります"
+    ],
+    "c": 0,
+    "e": "Os peixes estão vivos, nadando: います."
+   }
+  ]
+ },
+ {
+  "id": "na-adj",
+  "nivel": "A1",
+  "titulo": "Palavras que levam な antes do nome",
+  "regra": "きれい, 静か, 元気, ひま levam な antes do nome; 大きい, 高い e outras em い vão direto.",
+  "contraste": [
+   "静かの町",
+   "静かな町"
+  ],
+  "itens": [
+   {
+    "f": "静か___町に住んでいます。",
+    "pt": "Eu moro numa cidade tranquila.",
+    "o": [
+     "—",
+     "な",
+     "の"
+    ],
+    "c": 1,
+    "e": "静か antes de um nome leva な."
+   },
+   {
+    "f": "きれい___花ですね。",
+    "pt": "Que flor bonita, né?",
+    "o": [
+     "の",
+     "く",
+     "な"
+    ],
+    "c": 2,
+    "e": "きれい acaba em い, mas é do grupo do な."
+   },
+   {
+    "f": "森さんは元気___人です。",
+    "pt": "A Mori é uma pessoa animada.",
+    "o": [
+     "の",
+     "な"
+    ],
+    "c": 1,
+    "e": "元気 diz como a pessoa é: な antes de 人."
+   },
+   {
+    "f": "今日はひま___です。",
+    "pt": "Hoje estou à toa.",
+    "o": [
+     "な",
+     "—",
+     "の"
+    ],
+    "c": 1,
+    "e": "Antes de です não entra nada: ひまです.",
+    "le": "きょうはひまです。"
+   },
+   {
+    "f": "有名___レストランで食べました。",
+    "pt": "Comi num restaurante famoso.",
+    "o": [
+     "の",
+     "い",
+     "な"
+    ],
+    "c": 2,
+    "e": "有名 antes do restaurante pede な."
+   },
+   {
+    "f": "大きい___家ですね。",
+    "pt": "Que casa grande, né?",
+    "o": [
+     "な",
+     "—",
+     "の"
+    ],
+    "c": 1,
+    "e": "大きい já acaba em い: vai direto antes de 家."
+   },
+   {
+    "f": "これは便利___アプリです。",
+    "pt": "Este é um aplicativo prático.",
+    "o": [
+     "な",
+     "の"
+    ],
+    "c": 0,
+    "e": "便利 antes do nome leva な."
+   },
+   {
+    "f": "好き___食べ物は何ですか。",
+    "pt": "Qual é a sua comida favorita?",
+    "o": [
+     "—",
+     "の",
+     "な"
+    ],
+    "c": 2,
+    "e": "好き funciona igual: 好きな食べ物.",
+    "le": "好きな食べ物はなんですか。"
+   }
+  ]
+ },
+ {
+  "id": "i-adj-passado",
+  "nivel": "A2",
+  "titulo": "Passado das palavras em い",
+  "regra": "O い do fim vira かった; です não muda. いい vira よかった.",
+  "contraste": [
+   "おいしいでした。",
+   "おいしかったです。"
+  ],
+  "itens": [
+   {
+    "f": "昨日のラーメンは___。",
+    "pt": "O lámen de ontem estava gostoso.",
+    "o": [
+     "おいしいでした",
+     "おいしいかったです",
+     "おいしかったです"
+    ],
+    "c": 2,
+    "e": "O passado fica em おいしい: sai い, entra かった.",
+    "le": "きのうのラーメンはおいしかったです。"
+   },
+   {
+    "f": "旅行はとても___。",
+    "pt": "A viagem foi muito divertida.",
+    "o": [
+     "楽しかったです",
+     "楽しいでした",
+     "楽しかったでした"
+    ],
+    "c": 0,
+    "e": "Um passado só: 楽しかった já basta, e です não muda."
+   },
+   {
+    "f": "昨日は___。",
+    "pt": "Ontem fez frio.",
+    "o": [
+     "寒いでした",
+     "寒かったです",
+     "寒いです"
+    ],
+    "c": 1,
+    "e": "Foi ontem, então 寒い vira 寒かった.",
+    "le": "きのうは寒かったです。"
+   },
+   {
+    "f": "ホテルの部屋は___。",
+    "pt": "O quarto do hotel era silencioso.",
+    "o": [
+     "静かでした",
+     "静かかったです",
+     "静かいでした"
+    ],
+    "c": 0,
+    "e": "静か não acaba em い: aqui quem muda é です."
+   },
+   {
+    "f": "あの映画はあまり___。",
+    "pt": "Aquele filme não foi muito interessante.",
+    "o": [
+     "おもしろいじゃなかったです",
+     "おもしろくないでした",
+     "おもしろくなかったです"
+    ],
+    "c": 2,
+    "e": "“Não foi”: くない vira くなかった."
+   },
+   {
+    "f": "先週は仕事が___。",
+    "pt": "Semana passada o trabalho foi puxado.",
+    "o": [
+     "忙しいでした",
+     "忙しかったです"
+    ],
+    "c": 1,
+    "e": "忙しい muda por dentro: 忙しかった."
+   },
+   {
+    "f": "日曜日は天気が___。",
+    "pt": "No domingo o tempo estava bom.",
+    "o": [
+     "よかったです",
+     "いかったです",
+     "いいでした"
+    ],
+    "c": 0,
+    "e": "いい muda de cara no passado: よかった.",
+    "le": "にちようびは天気がよかったです。"
+   },
+   {
+    "f": "「ケーキ、どうだった？」「すごく___。」",
+    "pt": "“E o bolo?” “Uma delícia!”",
+    "o": [
+     "おいしかった",
+     "おいしいだった"
+    ],
+    "c": 0,
+    "e": "Entre amigos cai o です, e おいしかった fica igual."
+   }
+  ]
+ },
+ {
+  "id": "i-adj-negativa",
+  "nivel": "A1",
+  "titulo": "Negativa das palavras em い",
+  "regra": "O い do fim vira くない. いい vira よくない.",
+  "contraste": [
+   "おいしいじゃないです。",
+   "おいしくないです。"
+  ],
+  "itens": [
+   {
+    "f": "この本は___。",
+    "pt": "Este livro não é caro.",
+    "o": [
+     "高いくないです",
+     "高くないです",
+     "高いじゃないです"
+    ],
+    "c": 1,
+    "e": "Sai o い de 高い e entra くない."
+   },
+   {
+    "f": "今日は___。",
+    "pt": "Hoje não está frio.",
+    "o": [
+     "寒くないです",
+     "寒いじゃないです"
+    ],
+    "c": 0,
+    "e": "寒い nega por dentro: 寒くない.",
+    "le": "きょうは寒くないです。"
+   },
+   {
+    "f": "このゲームは___。",
+    "pt": "Este jogo não é divertido.",
+    "o": [
+     "おもしろくないです",
+     "おもしろいないです",
+     "おもしろいじゃないです"
+    ],
+    "c": 0,
+    "e": "O い cai antes de くない."
+   },
+   {
+    "f": "今日は天気が___。",
+    "pt": "Hoje o tempo não está bom.",
+    "o": [
+     "いくないです",
+     "いいじゃないです",
+     "よくないです"
+    ],
+    "c": 2,
+    "e": "いい nega com outra forma: よくない.",
+    "le": "きょうは天気がよくないです。"
+   },
+   {
+    "f": "私の部屋はあまり___。",
+    "pt": "O meu quarto não é muito grande.",
+    "o": [
+     "広いです",
+     "広くないです",
+     "広いじゃないです"
+    ],
+    "c": 1,
+    "e": "あまり pede o “não” no fim: 広くない.",
+    "le": "わたしの部屋はあまり広くないです。"
+   },
+   {
+    "f": "この町は___。",
+    "pt": "Esta cidade não é silenciosa.",
+    "o": [
+     "静かじゃないです",
+     "静かないです",
+     "静かくないです"
+    ],
+    "c": 0,
+    "e": "静か não acaba em い: nega com じゃない."
+   },
+   {
+    "f": "駅はここから___よ。",
+    "pt": "A estação não é longe daqui.",
+    "o": [
+     "遠いないです",
+     "遠くないです"
+    ],
+    "c": 1,
+    "e": "遠い perde o い: 遠くない."
+   },
+   {
+    "f": "兄は___。",
+    "pt": "O meu irmão não é professor.",
+    "o": [
+     "先生じゃないです",
+     "先生くないです"
+    ],
+    "c": 0,
+    "e": "先生 é nome, sem い no fim: じゃない."
+   }
+  ]
+ },
+ {
+  "id": "suki-ga",
+  "nivel": "A1",
+  "titulo": "好き leva が",
+  "regra": "A coisa de que se gosta, ou em que se é bom, vem com が.",
+  "contraste": [
+   "すしを好きです。",
+   "すしが好きです。"
+  ],
+  "itens": [
+   {
+    "f": "私はすし___好きです。",
+    "pt": "Eu gosto de sushi.",
+    "o": [
+     "に",
+     "が",
+     "を"
+    ],
+    "c": 1,
+    "e": "O que agrada vem com が.",
+    "le": "わたしはすしが好きです。"
+   },
+   {
+    "f": "犬___好きですか。",
+    "pt": "Você gosta de cachorro?",
+    "o": [
+     "に",
+     "を",
+     "が"
+    ],
+    "c": 2,
+    "e": "O cachorro é o que agrada: が."
+   },
+   {
+    "f": "弟は野菜___きらいです。",
+    "pt": "O meu irmão mais novo detesta verdura.",
+    "o": [
+     "で",
+     "を",
+     "が"
+    ],
+    "c": 2,
+    "e": "きらい funciona como 好き: が."
+   },
+   {
+    "f": "どんな音楽___好きですか。",
+    "pt": "De que tipo de música você gosta?",
+    "o": [
+     "を",
+     "が",
+     "は"
+    ],
+    "c": 1,
+    "e": "A música é o que agrada, e a pergunta é por ela: が."
+   },
+   {
+    "f": "姉は歌___上手です。",
+    "pt": "A minha irmã canta bem.",
+    "o": [
+     "が",
+     "に",
+     "を"
+    ],
+    "c": 0,
+    "e": "Aquilo em que a pessoa é boa também leva が."
+   },
+   {
+    "f": "海と山と、どちら___好きですか。",
+    "pt": "Você prefere o mar ou a montanha?",
+    "o": [
+     "を",
+     "が"
+    ],
+    "c": 1,
+    "e": "どちら é o que agrada mais: が."
+   },
+   {
+    "f": "私は猫が___。",
+    "pt": "Eu gosto de gatos.",
+    "o": [
+     "好きです",
+     "好きます",
+     "好きいます"
+    ],
+    "c": 0,
+    "e": "好き não é verbo: não ganha ます, ganha です.",
+    "le": "わたしは猫が好きです。"
+   },
+   {
+    "f": "冬___あまり好きじゃないです。",
+    "pt": "Eu não gosto muito do inverno.",
+    "o": [
+     "を",
+     "が"
+    ],
+    "c": 1,
+    "e": "Na negativa a marca continua: が."
+   }
+  ]
+ },
+ {
+  "id": "hoshii-tai",
+  "nivel": "A2",
+  "titulo": "ほしい × たい",
+  "regra": "Querer uma coisa: coisa + が + ほしい. Querer fazer: verbo + たい.",
+  "contraste": [
+   "日本へ行くほしいです。",
+   "日本へ行きたいです。"
+  ],
+  "itens": [
+   {
+    "f": "日本へ___です。",
+    "pt": "Quero ir ao Japão.",
+    "o": [
+     "行きほしい",
+     "行きたい",
+     "行くほしい"
+    ],
+    "c": 1,
+    "e": "Ir é ação: 行きます vira 行きたい.",
+    "le": "にほんへ行きたいです。"
+   },
+   {
+    "f": "新しい自転車が___です。",
+    "pt": "Quero uma bicicleta nova.",
+    "o": [
+     "ほしいたい",
+     "ほしい",
+     "したい"
+    ],
+    "c": 1,
+    "e": "Bicicleta é coisa: ほしい, sem verbo."
+   },
+   {
+    "f": "のどがかわきました。水が___です。",
+    "pt": "Estou com sede. Quero beber água.",
+    "o": [
+     "飲みほしい",
+     "飲むたい",
+     "飲みたい"
+    ],
+    "c": 2,
+    "e": "飲みます perde ます e ganha たい."
+   },
+   {
+    "f": "誕生日に何が___ですか。",
+    "pt": "O que você quer de aniversário?",
+    "o": [
+     "ほしい",
+     "たい"
+    ],
+    "c": 0,
+    "e": "たい precisa de um verbo antes; para presente, ほしい.",
+    "le": "たんじょうびになにがほしいですか。"
+   },
+   {
+    "f": "今日は早く___です。",
+    "pt": "Hoje quero voltar cedo para casa.",
+    "o": [
+     "帰るたい",
+     "帰るほしい",
+     "帰りたい"
+    ],
+    "c": 2,
+    "e": "Voltar é ação: 帰ります vira 帰りたい.",
+    "le": "きょうは早く帰りたいです。"
+   },
+   {
+    "f": "弟は新しいゲームを___。",
+    "pt": "O meu irmão quer um jogo novo.",
+    "o": [
+     "ほしがっています",
+     "ほしいです"
+    ],
+    "c": 0,
+    "e": "É a vontade de outra pessoa, vista de fora: ほしがっています."
+   },
+   {
+    "f": "もっと時間___ほしいです。",
+    "pt": "Quero mais tempo.",
+    "o": [
+     "が",
+     "の",
+     "に"
+    ],
+    "c": 0,
+    "e": "A coisa desejada vem com が."
+   },
+   {
+    "f": "今日はどこにも___です。",
+    "pt": "Hoje não quero ir a lugar nenhum.",
+    "o": [
+     "行きたいじゃない",
+     "行きたくない",
+     "行きたいない"
+    ],
+    "c": 1,
+    "e": "たい nega como 高い: たくない.",
+    "le": "きょうはどこにも行きたくないです。"
+   }
+  ]
+ },
+ {
+  "id": "ligar-te",
+  "nivel": "A2",
+  "titulo": "Ligar duas qualidades",
+  "regra": "と só liga nomes. Palavra em い: くて. Palavra com な e nome: で.",
+  "contraste": [
+   "安いとおいしいです。",
+   "安くておいしいです。"
+  ],
+  "itens": [
+   {
+    "f": "この店は___おいしいです。",
+    "pt": "Esta loja é barata e gostosa.",
+    "o": [
+     "安くて",
+     "安いで",
+     "安いと"
+    ],
+    "c": 0,
+    "e": "安い liga com くて; と só junta nomes."
+   },
+   {
+    "f": "あの公園は___きれいです。",
+    "pt": "Aquele parque é tranquilo e bonito.",
+    "o": [
+     "静かと",
+     "静かで",
+     "静かて"
+    ],
+    "c": 1,
+    "e": "静か é do grupo do な: liga com で."
+   },
+   {
+    "f": "姉は___、やさしいです。",
+    "pt": "A minha irmã é inteligente e gentil.",
+    "o": [
+     "頭がいいと",
+     "頭がいくて",
+     "頭がよくて"
+    ],
+    "c": 2,
+    "e": "いい liga como よくて."
+   },
+   {
+    "f": "妹は大学生___、二十歳です。",
+    "pt": "A minha irmã é universitária e tem vinte anos.",
+    "o": [
+     "で",
+     "と",
+     "て"
+    ],
+    "c": 0,
+    "e": "Depois de nome, です vira で para continuar.",
+    "le": "妹は大学生で、はたちです。"
+   },
+   {
+    "f": "パン___牛乳を買いました。",
+    "pt": "Comprei pão e leite.",
+    "o": [
+     "で",
+     "て",
+     "と"
+    ],
+    "c": 2,
+    "e": "São duas coisas, dois nomes: と."
+   },
+   {
+    "f": "新しい部屋は___、明るいです。",
+    "pt": "O quarto novo é espaçoso e claro.",
+    "o": [
+     "広いくて",
+     "広くて"
+    ],
+    "c": 1,
+    "e": "O い cai antes de くて."
+   },
+   {
+    "f": "このかばんは___便利です。",
+    "pt": "Esta bolsa é leve e prática.",
+    "o": [
+     "軽いで",
+     "軽くと",
+     "軽くて"
+    ],
+    "c": 2,
+    "e": "軽い acaba em い: 軽くて."
+   },
+   {
+    "f": "うちは駅から___、ちょっと不便です。",
+    "pt": "A minha casa é longe da estação e meio fora de mão.",
+    "o": [
+     "遠くて",
+     "遠いて"
+    ],
+    "c": 0,
+    "e": "遠い perde o い e ganha くて."
+   }
+  ]
+ },
+ {
+  "id": "te-forma",
+  "nivel": "A2",
+  "titulo": "A forma em て",
+  "regra": "書く: 書いて. 待つ: 待って. 飲む: 飲んで. 食べる: 食べて. 行く foge da regra: 行って.",
+  "contraste": [
+   "行きてください。",
+   "行ってください。"
+  ],
+  "itens": [
+   {
+    "f": "この道をまっすぐ___ください。",
+    "pt": "Siga reto nesta rua.",
+    "o": [
+     "行って",
+     "行きて",
+     "行いて"
+    ],
+    "c": 0,
+    "e": "行く é a exceção: 行って."
+   },
+   {
+    "f": "ここに名前を___ください。",
+    "pt": "Escreva o seu nome aqui.",
+    "o": [
+     "書って",
+     "書いて",
+     "書きて"
+    ],
+    "c": 1,
+    "e": "書く: o く vira いて."
+   },
+   {
+    "f": "ちょっと___ください。",
+    "pt": "Espere um pouco, por favor.",
+    "o": [
+     "待て",
+     "待って",
+     "待ちて"
+    ],
+    "c": 1,
+    "e": "待つ: o つ vira って."
+   },
+   {
+    "f": "窓を___もいいですか。",
+    "pt": "Posso abrir a janela?",
+    "o": [
+     "開けって",
+     "開けて"
+    ],
+    "c": 1,
+    "e": "開ける só troca る por て.",
+    "le": "窓をあけてもいいですか。"
+   },
+   {
+    "f": "朝ごはんを___、出かけました。",
+    "pt": "Tomei café da manhã e saí.",
+    "o": [
+     "食べって",
+     "食べんで",
+     "食べて"
+    ],
+    "c": 2,
+    "e": "食べる só troca る por て."
+   },
+   {
+    "f": "お茶を___、帰りました。",
+    "pt": "Tomei um chá e fui embora.",
+    "o": [
+     "飲んで",
+     "飲みて",
+     "飲んて"
+    ],
+    "c": 0,
+    "e": "飲む: o む vira んで, com som de “d”."
+   },
+   {
+    "f": "ここで靴を___ください。",
+    "pt": "Tire os sapatos aqui.",
+    "o": [
+     "脱いて",
+     "脱いで"
+    ],
+    "c": 1,
+    "e": "脱ぐ acaba em ぐ: vira いで, com som de “d”."
+   },
+   {
+    "f": "宿題を___から、遊びます。",
+    "pt": "Vou brincar depois de fazer a lição.",
+    "o": [
+     "して",
+     "しって"
+    ],
+    "c": 0,
+    "e": "する é irregular: して."
+   }
+  ]
+ },
+ {
+  "id": "te-iru",
+  "nivel": "A2",
+  "titulo": "ている: ação e estado",
+  "regra": "ている diz o que está acontecendo e também o que ficou assim: casado, morando, sabendo.",
+  "contraste": [
+   "姉は結婚します。",
+   "姉は結婚しています。"
+  ],
+  "itens": [
+   {
+    "f": "姉は去年から___。",
+    "pt": "A minha irmã é casada desde o ano passado.",
+    "o": [
+     "結婚しています",
+     "結婚します",
+     "結婚です"
+    ],
+    "c": 0,
+    "e": "Casou e continua casada: ています."
+   },
+   {
+    "f": "父は今、シャワーを___。",
+    "pt": "O meu pai está tomando banho agora.",
+    "o": [
+     "浴びます",
+     "浴びています",
+     "浴びてあります"
+    ],
+    "c": 1,
+    "e": "Está no meio da ação, agora: ています."
+   },
+   {
+    "f": "三年前から東京に___。",
+    "pt": "Moro em Tóquio há três anos.",
+    "o": [
+     "住んでいます",
+     "住みます"
+    ],
+    "c": 0,
+    "e": "Começou antes e continua: 住んでいます."
+   },
+   {
+    "f": "すみません、この席、空いて___か。",
+    "pt": "Com licença, este lugar está livre?",
+    "o": [
+     "あります",
+     "います"
+    ],
+    "c": 1,
+    "e": "O lugar ficou vago e está assim: 空いています.",
+    "le": "すみません、この席、あいていますか。"
+   },
+   {
+    "f": "あ、電車がまだ駅に___。",
+    "pt": "Olha, o trem ainda está parado na estação.",
+    "o": [
+     "止まりています",
+     "止まっています",
+     "止まります"
+    ],
+    "c": 1,
+    "e": "Parou e continua parado: 止まっています."
+   },
+   {
+    "f": "店長の電話番号を___か。",
+    "pt": "Você sabe o telefone do gerente?",
+    "o": [
+     "知っています",
+     "知りています",
+     "知ります"
+    ],
+    "c": 0,
+    "e": "Saber é ter ficado sabendo: 知っています."
+   },
+   {
+    "f": "「もう食べましたか。」「いいえ、まだ___。」",
+    "pt": "“Já comeu?” “Não, ainda não.”",
+    "o": [
+     "食べていません",
+     "食べませんでした"
+    ],
+    "c": 0,
+    "e": "“Ainda não” é como está agora: ていません."
+   },
+   {
+    "f": "見て、あの人、変な帽子を___よ。",
+    "pt": "Olha, aquela pessoa está com um chapéu esquisito.",
+    "o": [
+     "かぶります",
+     "かぶるです",
+     "かぶっています"
+    ],
+    "c": 2,
+    "e": "O chapéu já está na cabeça: ています.",
+    "le": "見て、あの人、へんな帽子をかぶっていますよ。"
+   }
+  ]
+ },
+ {
+  "id": "kara-node",
+  "nivel": "A2",
+  "titulo": "から e ので depois do motivo",
+  "regra": "Primeiro o motivo, com から ou ので no fim dele; depois o resultado.",
+  "contraste": [
+   "から疲れました、寝ます。",
+   "疲れたから、寝ます。"
+  ],
+  "itens": [
+   {
+    "f": "___、もう寝ます。",
+    "pt": "Cansei, então já vou dormir.",
+    "o": [
+     "から疲れた",
+     "なぜなら疲れた",
+     "疲れたから"
+    ],
+    "c": 2,
+    "e": "O から vem no fim do motivo, não no começo."
+   },
+   {
+    "f": "雨が___、タクシーで行きましょう。",
+    "pt": "Está chovendo, então vamos de táxi.",
+    "o": [
+     "から降っている",
+     "降っているだから",
+     "降っているから"
+    ],
+    "c": 2,
+    "e": "Depois de verbo, から vai direto, sem だ."
+   },
+   {
+    "f": "明日は休み___、ゆっくり寝ます。",
+    "pt": "Amanhã é folga, então vou dormir bastante.",
+    "o": [
+     "だから",
+     "なから",
+     "から"
+    ],
+    "c": 0,
+    "e": "休み é nome: precisa de だ antes de から.",
+    "le": "あしたは休みだから、ゆっくり寝ます。"
+   },
+   {
+    "f": "熱がある___、今日は休みます。",
+    "pt": "Estou com febre, então hoje vou faltar.",
+    "o": [
+     "なので",
+     "ので",
+     "だので"
+    ],
+    "c": 1,
+    "e": "Depois de verbo, ので vai direto.",
+    "le": "熱があるので、きょうは休みます。"
+   },
+   {
+    "f": "この店は有名___、いつも込んでいます。",
+    "pt": "Esta loja é famosa, então vive cheia.",
+    "o": [
+     "だので",
+     "ので",
+     "なので"
+    ],
+    "c": 2,
+    "e": "有名 leva な antes de ので."
+   },
+   {
+    "f": "「どうして食べないんですか。」「おなかが___。」",
+    "pt": "“Por que não come?” “Porque estou de barriga cheia.”",
+    "o": [
+     "からいっぱい",
+     "いっぱいですから",
+     "いっぱいから"
+    ],
+    "c": 1,
+    "e": "いっぱい precisa de です ou だ antes de から."
+   },
+   {
+    "f": "ちょっと寒い___、窓を閉めてもいいですか。",
+    "pt": "Está meio frio; posso fechar a janela?",
+    "o": [
+     "だので",
+     "ので"
+    ],
+    "c": 1,
+    "e": "寒い acaba em い: ので vai direto."
+   },
+   {
+    "f": "用事がある___、お先に失礼します。",
+    "pt": "Tenho um compromisso, então já vou indo.",
+    "o": [
+     "だから",
+     "ので"
+    ],
+    "c": 1,
+    "e": "だから não vem depois de verbo; ので vem."
+   }
+  ]
+ },
+ {
+  "id": "desu-casual",
+  "nivel": "A2",
+  "titulo": "です・ます × fala simples",
+  "regra": "Um jeito só por conversa: com desconhecidos e no trabalho, です・ます; com amigos, a forma simples.",
+  "contraste": [
+   "先生、明日来る？",
+   "先生、明日来ますか。"
+  ],
+  "itens": [
+   {
+    "f": "先生、明日___。",
+    "pt": "Professora, a senhora vem amanhã?",
+    "o": [
+     "来ますか",
+     "来る？",
+     "来るか"
+    ],
+    "c": 0,
+    "e": "Com a professora se usa ます.",
+    "le": "先生、あした来ますか。"
+   },
+   {
+    "f": "ねえ、お母さん、明日何時に___？",
+    "pt": "Ô, mãe, que horas você acorda amanhã?",
+    "o": [
+     "起きる",
+     "起きますの",
+     "起きるです"
+    ],
+    "c": 0,
+    "e": "Em casa, a forma simples vai sozinha, sem です.",
+    "le": "ねえ、お母さん、あした何時に起きる？"
+   },
+   {
+    "f": "課長、この資料を___。",
+    "pt": "Chefe, o senhor pode ver este documento?",
+    "o": [
+     "見て",
+     "見てくれる？",
+     "見ていただけますか"
+    ],
+    "c": 2,
+    "e": "Com o chefe, o pedido vai na forma polida."
+   },
+   {
+    "f": "「今日、暑いね。」「うん、暑い___。」",
+    "pt": "“Que calor hoje, né?” “É, que calor.”",
+    "o": [
+     "ね",
+     "だね"
+    ],
+    "c": 0,
+    "e": "暑い acaba em い: não leva だ.",
+    "le": "「きょう、暑いね。」「うん、暑いね。」"
+   },
+   {
+    "f": "すみません、これはいくら___。",
+    "pt": "Com licença, quanto custa isto?",
+    "o": [
+     "ですか",
+     "だ",
+     "だか"
+    ],
+    "c": 0,
+    "e": "Com o atendente, a pergunta fecha com ですか."
+   },
+   {
+    "f": "うん、昨日は休み___よ。",
+    "pt": "É, ontem eu estava de folga.",
+    "o": [
+     "だったでした",
+     "だった",
+     "でしただ"
+    ],
+    "c": 1,
+    "e": "Resposta com うん é conversa de amigo: だった.",
+    "le": "うん、きのうは休みだったよ。"
+   },
+   {
+    "f": "はじめまして。アナ___。よろしくお願いします。",
+    "pt": "Muito prazer. Eu sou a Ana.",
+    "o": [
+     "だよ",
+     "です",
+     "だ"
+    ],
+    "c": 1,
+    "e": "Quem acabou de se conhecer usa です."
+   },
+   {
+    "f": "「ごはん、食べた？」「ううん、まだ___。」",
+    "pt": "“Já comeu?” “Não, ainda não.”",
+    "o": [
+     "食べてないだ",
+     "食べてない"
+    ],
+    "c": 1,
+    "e": "食べてない já fecha a frase simples; だ não entra."
+   }
+  ]
+ },
+ {
+  "id": "ageru-kureru",
+  "nivel": "B1",
+  "titulo": "あげる × くれる × もらう",
+  "regra": "Dar para os outros: あげる. Dar para mim ou para os meus: くれる. Receber: もらう.",
+  "contraste": [
+   "友だちが私に本をあげました。",
+   "友だちが私に本をくれました。"
+  ],
+  "itens": [
+   {
+    "f": "友だちが私に本を___。",
+    "pt": "Um amigo me deu um livro.",
+    "o": [
+     "あげました",
+     "もらいました",
+     "くれました"
+    ],
+    "c": 2,
+    "e": "O livro veio para mim, e quem deu é o amigo: くれる.",
+    "le": "友だちがわたしに本をくれました。"
+   },
+   {
+    "f": "母の日に、私は母に花を___。",
+    "pt": "No Dia das Mães, dei flores para a minha mãe.",
+    "o": [
+     "あげました",
+     "くださいました",
+     "くれました"
+    ],
+    "c": 0,
+    "e": "As flores saíram de mim: あげる.",
+    "le": "母の日に、わたしは母に花をあげました。"
+   },
+   {
+    "f": "私は先輩にこの辞書を___。",
+    "pt": "Ganhei este dicionário de um veterano.",
+    "o": [
+     "もらいました",
+     "くれました"
+    ],
+    "c": 0,
+    "e": "Quem recebeu é o assunto da frase: もらう.",
+    "le": "わたしは先輩にこの辞書をもらいました。"
+   },
+   {
+    "f": "友だちが私を駅まで迎えに来て___。",
+    "pt": "Um amigo veio me buscar na estação.",
+    "o": [
+     "くれました",
+     "もらいました",
+     "あげました"
+    ],
+    "c": 0,
+    "e": "Um favor feito para mim, contado por quem fez: てくれる.",
+    "le": "友だちがわたしを駅まで迎えに来てくれました。"
+   },
+   {
+    "f": "鈴木さんが私の妹に漢字を教えて___。",
+    "pt": "O Suzuki ensinou kanji à minha irmã.",
+    "o": [
+     "あげました",
+     "くれました",
+     "もらいました"
+    ],
+    "c": 1,
+    "e": "Favor para a minha irmã conta como favor para mim.",
+    "le": "鈴木さんがわたしの妹に漢字を教えてくれました。"
+   },
+   {
+    "f": "すみません、写真を撮って___か。",
+    "pt": "Com licença, você pode tirar uma foto para mim?",
+    "o": [
+     "あげます",
+     "くれました",
+     "もらえます"
+    ],
+    "c": 2,
+    "e": "Peço para receber o favor: てもらえますか."
+   },
+   {
+    "f": "私は隣の人に荷物を運んで___。",
+    "pt": "O vizinho carregou as malas para mim.",
+    "o": [
+     "もらいました",
+     "くれました"
+    ],
+    "c": 0,
+    "e": "O assunto sou eu, que recebi a ajuda: てもらう.",
+    "le": "わたしは隣の人に荷物を運んでもらいました。"
+   },
+   {
+    "f": "弟が困っていたので、私が手伝って___。",
+    "pt": "O meu irmão estava em apuros, e eu ajudei.",
+    "o": [
+     "くれました",
+     "あげました"
+    ],
+    "c": 1,
+    "e": "A ajuda saiu de mim para ele: てあげる.",
+    "le": "弟が困っていたので、わたしが手伝ってあげました。"
+   }
+  ]
+ },
+ {
+  "id": "contadores",
+  "nivel": "A1",
+  "titulo": "Número + contador",
+  "regra": "Cada tipo de coisa tem o seu: 人 gente, 匹 bicho pequeno, 枚 coisa fina, 本 comprida, 冊 livro, つ geral.",
+  "contraste": [
+   "三の猫がいます。",
+   "猫が三匹います。"
+  ],
+  "itens": [
+   {
+    "f": "うちに猫が___います。",
+    "pt": "Tenho três gatos em casa.",
+    "o": [
+     "三人",
+     "三つ",
+     "三匹"
+    ],
+    "c": 2,
+    "e": "Bicho pequeno se conta com 匹.",
+    "le": "うちに猫がさんびきいます。"
+   },
+   {
+    "f": "私の家族は___です。",
+    "pt": "Somos quatro na minha família.",
+    "o": [
+     "四つ",
+     "四人",
+     "四個"
+    ],
+    "c": 1,
+    "e": "Gente se conta com 人.",
+    "le": "わたしの家族はよにんです。"
+   },
+   {
+    "f": "切符を___ください。",
+    "pt": "Duas passagens, por favor.",
+    "o": [
+     "二枚",
+     "二冊",
+     "二本"
+    ],
+    "c": 0,
+    "e": "Bilhete é fino e chato: 枚."
+   },
+   {
+    "f": "水を___ください。",
+    "pt": "Duas garrafas de água, por favor.",
+    "o": [
+     "二本",
+     "二台",
+     "二枚"
+    ],
+    "c": 0,
+    "e": "Garrafa é comprida: 本."
+   },
+   {
+    "f": "今月、本を___読みました。",
+    "pt": "Este mês li três livros.",
+    "o": [
+     "三本",
+     "三冊",
+     "三枚"
+    ],
+    "c": 1,
+    "e": "Livro se conta com 冊; 本 aqui é a palavra “livro”."
+   },
+   {
+    "f": "駐車場に車が___あります。",
+    "pt": "Tem dois carros no estacionamento.",
+    "o": [
+     "二匹",
+     "二人",
+     "二台"
+    ],
+    "c": 2,
+    "e": "Carro e máquina se contam com 台."
+   },
+   {
+    "f": "りんごを___ください。",
+    "pt": "Cinco maçãs, por favor.",
+    "o": [
+     "五つ",
+     "五"
+    ],
+    "c": 0,
+    "e": "O número sozinho não conta coisas: 五つ."
+   },
+   {
+    "f": "コーヒーを___飲みました。",
+    "pt": "Tomei uma xícara de café.",
+    "o": [
+     "一枚",
+     "一杯"
+    ],
+    "c": 1,
+    "e": "Bebida na xícara ou no copo: 杯."
+   }
+  ]
+ },
+ {
+  "id": "numeros-leitura",
+  "nivel": "A1",
+  "titulo": "4, 7 e 9 mudam de leitura",
+  "regra": "4 é よん, よ ou し; 7 é なな ou しち; 9 é きゅう ou く. Depende da palavra que vem depois.",
+  "contraste": [
+   "今、よんじです。",
+   "今、よじです。"
+  ],
+  "itens": [
+   {
+    "f": "三時の次は、___です。",
+    "pt": "Depois das três vêm as quatro.",
+    "o": [
+     "よんじ",
+     "しじ",
+     "よじ"
+    ],
+    "c": 2,
+    "e": "Com hora, o 4 encurta: よじ."
+   },
+   {
+    "f": "朝ごはんは___に食べます。",
+    "pt": "Eu tomo café da manhã às sete.",
+    "o": [
+     "しちじ",
+     "なのじ"
+    ],
+    "c": 0,
+    "e": "Sete horas: しちじ. なの é de 七日, dia sete."
+   },
+   {
+    "f": "会議は___からです。",
+    "pt": "A reunião é a partir das nove.",
+    "o": [
+     "きゅうじ",
+     "くじ",
+     "ここのじ"
+    ],
+    "c": 1,
+    "e": "Com hora, o 9 é く: くじ."
+   },
+   {
+    "f": "うちは___家族です。",
+    "pt": "Somos quatro na família.",
+    "o": [
+     "よにん",
+     "しにん",
+     "よんにん"
+    ],
+    "c": 0,
+    "e": "Com gente, 4 é よ. しにん soa como “morto”."
+   },
+   {
+    "f": "日本の学校は___に始まります。",
+    "pt": "As aulas no Japão começam em abril.",
+    "o": [
+     "よがつ",
+     "よんがつ",
+     "しがつ"
+    ],
+    "c": 2,
+    "e": "No nome do mês, 4 é し: しがつ.",
+    "le": "にほんの学校はしがつに始まります。"
+   },
+   {
+    "f": "夏休みのあと、___に会いましょう。",
+    "pt": "Vamos nos ver em setembro, depois das férias.",
+    "o": [
+     "きゅうがつ",
+     "くがつ"
+    ],
+    "c": 1,
+    "e": "No nome do mês, 9 é く: くがつ."
+   },
+   {
+    "f": "このパンは___円です。",
+    "pt": "Este pão custa quatrocentos ienes.",
+    "o": [
+     "よひゃく",
+     "しひゃく",
+     "よんひゃく"
+    ],
+    "c": 2,
+    "e": "Com centenas, 4 é よん."
+   },
+   {
+    "f": "お弁当は___円です。",
+    "pt": "A marmita custa novecentos ienes.",
+    "o": [
+     "ここのひゃく",
+     "きゅうひゃく",
+     "くひゃく"
+    ],
+    "c": 1,
+    "e": "Com centenas, 9 é きゅう."
+   }
+  ]
+ },
+ {
+  "id": "yo-ne",
+  "nivel": "A1",
+  "titulo": "よ e ね no fim da frase",
+  "regra": "よ conta ao outro algo que ele não sabe. ね pede que ele concorde.",
+  "contraste": [
+   "「いい天気ですよ。」「ええ、本当に。」",
+   "「いい天気ですね。」「ええ、本当に。」"
+  ],
+  "itens": [
+   {
+    "f": "「いい天気です___。」「ええ、本当に。」",
+    "pt": "“Que tempo bom, né?” “É mesmo.”",
+    "o": [
+     "ね",
+     "よ"
+    ],
+    "c": 0,
+    "e": "Os dois veem o mesmo céu: ね convida a concordar."
+   },
+   {
+    "f": "あっ、財布が落ちました___！",
+    "pt": "Ei, a sua carteira caiu!",
+    "o": [
+     "よ",
+     "か",
+     "ね"
+    ],
+    "c": 0,
+    "e": "A pessoa ainda não percebeu: よ avisa."
+   },
+   {
+    "f": "「この漢字は何ですか。」「『みず』です___。」",
+    "pt": "“Que kanji é este?” “É ‘mizu’.”",
+    "o": [
+     "ね",
+     "よ",
+     "か"
+    ],
+    "c": 1,
+    "e": "Quem perguntou não sabe: よ traz a informação.",
+    "le": "「この漢字はなんですか。」「『みず』ですよ。」"
+   },
+   {
+    "f": "それは砂糖じゃないです___。塩です。",
+    "pt": "Isso não é açúcar, viu? É sal.",
+    "o": [
+     "か",
+     "よ"
+    ],
+    "c": 1,
+    "e": "É um aviso para quem ia se enganar: よ."
+   },
+   {
+    "f": "林さん、誕生日は今日です___。おめでとうございます。",
+    "pt": "Hayashi, o seu aniversário é hoje, né? Parabéns!",
+    "o": [
+     "ね",
+     "よ"
+    ],
+    "c": 0,
+    "e": "Ela já sabe o próprio aniversário: ね só confirma.",
+    "le": "林さん、たんじょうびはきょうですね。おめでとうございます。"
+   },
+   {
+    "f": "そこ、あぶないです___！",
+    "pt": "Cuidado, aí é perigoso!",
+    "o": [
+     "よ",
+     "か",
+     "ね"
+    ],
+    "c": 0,
+    "e": "É um alerta para quem não viu o perigo: よ."
+   },
+   {
+    "f": "毎日10時まで仕事ですか。大変です___。",
+    "pt": "Trabalha até as dez todo dia? Que puxado, né?",
+    "o": [
+     "よ",
+     "ね"
+    ],
+    "c": 1,
+    "e": "Mostra que você sente junto com a pessoa: ね.",
+    "le": "毎日じゅうじまで仕事ですか。大変ですね。"
+   },
+   {
+    "f": "「すみません、駅はどこですか。」「あそこです___。」",
+    "pt": "“Com licença, onde fica a estação?” “É ali.”",
+    "o": [
+     "よ",
+     "か",
+     "ね"
+    ],
+    "c": 0,
+    "e": "Informação nova para quem perguntou: よ."
+   }
+  ]
+ },
+ {
+  "id": "anata",
+  "nivel": "A1",
+  "titulo": "Evitar あなた",
+  "regra": "Com quem se conhece, o nome + さん, o cargo, ou nada. あなた soa distante ou íntimo demais.",
+  "contraste": [
+   "田中さん、あなたは学生ですか。",
+   "田中さんは学生ですか。"
+  ],
+  "itens": [
+   {
+    "f": "岸さん、___お仕事は何ですか。",
+    "pt": "Kishi, qual é o seu trabalho?",
+    "o": [
+     "君の",
+     "—",
+     "あなたの"
+    ],
+    "c": 1,
+    "e": "Você já disse o nome: não precisa de “seu”.",
+    "le": "岸さん、お仕事はなんですか。"
+   },
+   {
+    "f": "清水さん、こんにちは。私は渋谷に住んでいます。___はどちらですか。",
+    "pt": "Oi, Shimizu. Eu moro em Shibuya. E você, mora onde?",
+    "o": [
+     "君",
+     "あなた",
+     "清水さん"
+    ],
+    "c": 2,
+    "e": "“Você” para quem se conhece é o nome + さん.",
+    "le": "清水さん、こんにちは。わたしは渋谷に住んでいます。清水さんはどちらですか。"
+   },
+   {
+    "f": "先生、これは___の本ですか。",
+    "pt": "Professora, este livro é da senhora?",
+    "o": [
+     "君",
+     "あなた",
+     "先生"
+    ],
+    "c": 2,
+    "e": "Professor se chama de 先生, mesmo falando com ele."
+   },
+   {
+    "f": "すみません、___ハンカチが落ちましたよ。",
+    "pt": "Com licença, o seu lenço caiu.",
+    "o": [
+     "君は",
+     "—",
+     "あなたは"
+    ],
+    "c": 1,
+    "e": "すみません já chama a pessoa; “seu” fica subentendido."
+   },
+   {
+    "f": "清水さん、お久しぶりです。___もお元気ですか。",
+    "pt": "Shimizu, quanto tempo! A sua família também vai bem?",
+    "o": [
+     "ご家族",
+     "あなたの家族"
+    ],
+    "c": 0,
+    "e": "O ご já diz que é a família do outro."
+   },
+   {
+    "f": "___、こちらへどうぞ。",
+    "pt": "Senhor, por aqui, por favor.",
+    "o": [
+     "あなた",
+     "君",
+     "お客様"
+    ],
+    "c": 2,
+    "e": "Na loja, o cliente é お客様."
+   },
+   {
+    "f": "はじめまして。アナです。___お名前は？",
+    "pt": "Muito prazer, eu sou a Ana. Qual é o seu nome?",
+    "o": [
+     "あなたの",
+     "—"
+    ],
+    "c": 1,
+    "e": "O お já mostra que o nome é do outro."
+   },
+   {
+    "f": "お母さん、それは___のコーヒー？",
+    "pt": "Mãe, esse café é seu?",
+    "o": [
+     "お母さん",
+     "あなた"
+    ],
+    "c": 0,
+    "e": "Com a mãe se repete お母さん, no lugar de “você”."
+   }
+  ]
+ },
+ {
+  "id": "relativa",
+  "nivel": "B1",
+  "titulo": "A explicação vem antes do nome",
+  "regra": "“O livro que comprei”: a frase inteira vem antes do livro, na forma simples e sem “que”.",
+  "contraste": [
+   "本、昨日買った",
+   "昨日買った本"
+  ],
+  "itens": [
+   {
+    "f": "これは___本です。",
+    "pt": "Este é o livro que comprei ontem.",
+    "o": [
+     "昨日買った",
+     "昨日買いました",
+     "昨日買ったの"
+    ],
+    "c": 0,
+    "e": "買った cola direto no livro, sem の e sem ます.",
+    "le": "これはきのう買った本です。"
+   },
+   {
+    "f": "___は友だちです。",
+    "pt": "A pessoa que está sentada ali é minha amiga.",
+    "o": [
+     "あそこに座っている人",
+     "人あそこに座っている",
+     "あそこに座っているの人"
+    ],
+    "c": 0,
+    "e": "A explicação vem antes de 人, sem nada no meio."
+   },
+   {
+    "f": "私が___レストランに行きませんか。",
+    "pt": "Vamos ao restaurante de que eu gosto?",
+    "o": [
+     "好きの",
+     "好きだ",
+     "好きな"
+    ],
+    "c": 2,
+    "e": "Antes do nome, 好きだ vira 好きな.",
+    "le": "わたしが好きなレストランに行きませんか。"
+   },
+   {
+    "f": "兄___作ったカレーはおいしいです。",
+    "pt": "O curry que o meu irmão faz é uma delícia.",
+    "o": [
+     "は",
+     "が",
+     "を"
+    ],
+    "c": 1,
+    "e": "Dentro da explicação, quem faz leva が, não は."
+   },
+   {
+    "f": "先週___映画、おもしろかった？",
+    "pt": "O filme que você viu semana passada foi legal?",
+    "o": [
+     "見ました",
+     "見た",
+     "見たの"
+    ],
+    "c": 1,
+    "e": "Antes do nome, o verbo fica na forma simples: 見た."
+   },
+   {
+    "f": "日本語が___人を探しています。",
+    "pt": "Procuro alguém que fale japonês.",
+    "o": [
+     "話せる",
+     "話せるの",
+     "話せます"
+    ],
+    "c": 0,
+    "e": "Antes de 人 não entra ます.",
+    "le": "にほんごが話せる人を探しています。"
+   },
+   {
+    "f": "これは京都で___写真です。",
+    "pt": "Esta é uma foto que tirei em Quioto.",
+    "o": [
+     "撮りましたの",
+     "撮った"
+    ],
+    "c": 1,
+    "e": "Forma simples colada na foto, sem の."
+   },
+   {
+    "f": "昨日の会議に___人はだれですか。",
+    "pt": "Quem não veio à reunião de ontem?",
+    "o": [
+     "来ませんでした",
+     "来なかった"
+    ],
+    "c": 1,
+    "e": "O “não veio” também vai na forma simples: 来なかった.",
+    "le": "きのうの会議に来なかった人はだれですか。"
+   }
+  ]
+ },
+ {
+  "id": "to-omou",
+  "nivel": "B1",
+  "titulo": "と思います",
+  "regra": "Forma simples + と思います. Com nome e palavra do grupo do な, entra だ.",
+  "contraste": [
+   "いいです思います。",
+   "いいと思います。"
+  ],
+  "itens": [
+   {
+    "f": "それはいい___思います。",
+    "pt": "Acho isso bom.",
+    "o": [
+     "だと",
+     "と",
+     "を"
+    ],
+    "c": 1,
+    "e": "いい acaba em い: não leva だ."
+   },
+   {
+    "f": "明日は雨___思います。",
+    "pt": "Acho que amanhã vai chover.",
+    "o": [
+     "だ",
+     "だと",
+     "ですと"
+    ],
+    "c": 1,
+    "e": "雨 é nome: entra だ, e depois と.",
+    "le": "あしたは雨だと思います。"
+   },
+   {
+    "f": "この町は便利___思います。",
+    "pt": "Acho esta cidade prática.",
+    "o": [
+     "なと",
+     "いと",
+     "だと"
+    ],
+    "c": 2,
+    "e": "便利 leva だ antes de と; な é só antes de nome."
+   },
+   {
+    "f": "石田さんは___と思います。",
+    "pt": "Acho que a Ishida não vem.",
+    "o": [
+     "来ない",
+     "来ません",
+     "来ないだ"
+    ],
+    "c": 0,
+    "e": "Antes de と vai a forma simples: 来ない."
+   },
+   {
+    "f": "映画は___と思いました。",
+    "pt": "Achei o filme interessante.",
+    "o": [
+     "おもしろかっただ",
+     "おもしろかったです",
+     "おもしろかった"
+    ],
+    "c": 2,
+    "e": "です não entra antes de と; o fim já é polido."
+   },
+   {
+    "f": "来年、引っ越そう___思っています。",
+    "pt": "Estou pensando em me mudar no ano que vem.",
+    "o": [
+     "と",
+     "を"
+    ],
+    "c": 0,
+    "e": "O que se pensa vem com と, não com を."
+   },
+   {
+    "f": "石田さんはもう___と思います。",
+    "pt": "Acho que a Ishida já foi embora.",
+    "o": [
+     "帰りました",
+     "帰った"
+    ],
+    "c": 1,
+    "e": "O passado também fica na forma simples: 帰った."
+   },
+   {
+    "f": "日本語はそんなに難しくない___思います。",
+    "pt": "Não acho o japonês tão difícil assim.",
+    "o": [
+     "と",
+     "だと"
+    ],
+    "c": 0,
+    "e": "ない termina como 高い: vai direto com と.",
+    "le": "にほんごはそんなに難しくないと思います。"
+   }
+  ]
+ },
+ {
+  "id": "condicionais",
+  "nivel": "B1",
+  "titulo": "たら, と, ば, なら",
+  "regra": "と: o que acontece de qualquer jeito, sem pedido depois. Para pedido e plano, たら. Para conselho sobre um plano, なら.",
+  "contraste": [
+   "家に帰ると、電話してください。",
+   "家に帰ったら、電話してください。"
+  ],
+  "itens": [
+   {
+    "f": "駅に___、電話してください。",
+    "pt": "Quando chegar à estação, me ligue.",
+    "o": [
+     "着けば",
+     "着いたら",
+     "着くと"
+    ],
+    "c": 1,
+    "e": "Depois vem um pedido: たら."
+   },
+   {
+    "f": "このボタンを___、お茶が出ます。",
+    "pt": "Apertando este botão, sai chá.",
+    "o": [
+     "押すと",
+     "押すなら",
+     "押してと"
+    ],
+    "c": 0,
+    "e": "Apertou, sai: resultado automático pede と."
+   },
+   {
+    "f": "日本に行く___、秋がいいですよ。",
+    "pt": "Se você vai ao Japão, o outono é uma boa época.",
+    "o": [
+     "と",
+     "なら",
+     "ば"
+    ],
+    "c": 1,
+    "e": "Conselho sobre o plano que a pessoa contou: なら.",
+    "le": "にほんに行くなら、秋がいいですよ。"
+   },
+   {
+    "f": "明日、雨が___、行きません。",
+    "pt": "Se chover amanhã, eu não vou.",
+    "o": [
+     "降るたら",
+     "降ったと",
+     "降ったら"
+    ],
+    "c": 2,
+    "e": "たら nasce do passado: 降った + ら.",
+    "le": "あした、雨が降ったら、行きません。"
+   },
+   {
+    "f": "春に___、桜が咲きます。",
+    "pt": "Quando chega a primavera, as cerejeiras florescem.",
+    "o": [
+     "なると",
+     "なったと",
+     "なるなら"
+    ],
+    "c": 0,
+    "e": "Acontece todo ano, sem decisão de ninguém: と."
+   },
+   {
+    "f": "もう少し___、買います。",
+    "pt": "Se fosse um pouco mais barato, eu comprava.",
+    "o": [
+     "安いば",
+     "安くば",
+     "安ければ"
+    ],
+    "c": 2,
+    "e": "安い troca o い por ければ."
+   },
+   {
+    "f": "お金が___、世界を旅行したいです。",
+    "pt": "Se eu tivesse dinheiro, queria viajar pelo mundo.",
+    "o": [
+     "あったら",
+     "あると",
+     "あるたら"
+    ],
+    "c": 0,
+    "e": "Depois vem uma vontade: たら, e não と."
+   },
+   {
+    "f": "うちに___、だれもいませんでした。",
+    "pt": "Quando cheguei em casa, não tinha ninguém.",
+    "o": [
+     "帰れば",
+     "帰ったら",
+     "帰るなら"
+    ],
+    "c": 1,
+    "e": "É uma descoberta no passado: たら."
+   }
+  ]
+ },
+ {
+  "id": "potencial-ga",
+  "nivel": "A1",
+  "titulo": "わかる e できる levam が",
+  "regra": "O que se entende, se sabe fazer, se vê ou se ouve de longe vem com が.",
+  "contraste": [
+   "日本語をわかります。",
+   "日本語がわかります。"
+  ],
+  "itens": [
+   {
+    "f": "私は日本語___わかります。",
+    "pt": "Eu entendo japonês.",
+    "o": [
+     "を",
+     "に",
+     "が"
+    ],
+    "c": 2,
+    "e": "O que se entende vem com が.",
+    "le": "わたしはにほんごがわかります。"
+   },
+   {
+    "f": "弟は料理___できます。",
+    "pt": "O meu irmão sabe cozinhar.",
+    "o": [
+     "を",
+     "が",
+     "で"
+    ],
+    "c": 1,
+    "e": "O que se sabe fazer vem com が."
+   },
+   {
+    "f": "この漢字___わかりません。",
+    "pt": "Não entendo este kanji.",
+    "o": [
+     "を",
+     "が"
+    ],
+    "c": 1,
+    "e": "Na negativa a marca é a mesma: が."
+   },
+   {
+    "f": "窓から海___見えます。",
+    "pt": "Da janela se vê o mar.",
+    "o": [
+     "に",
+     "を",
+     "が"
+    ],
+    "c": 2,
+    "e": "O mar aparece sozinho na vista: が com 見えます."
+   },
+   {
+    "f": "隣の部屋から音楽___聞こえます。",
+    "pt": "Dá para ouvir música vindo do quarto ao lado.",
+    "o": [
+     "が",
+     "を"
+    ],
+    "c": 0,
+    "e": "O som chega até você: が com 聞こえます."
+   },
+   {
+    "f": "スポーツは何___できますか。",
+    "pt": "Que esporte você sabe praticar?",
+    "o": [
+     "が",
+     "は",
+     "を"
+    ],
+    "c": 0,
+    "e": "“O quê” é o que se sabe fazer: 何が.",
+    "le": "スポーツはなにができますか。"
+   },
+   {
+    "f": "私は車の運転が___。",
+    "pt": "Eu sei dirigir.",
+    "o": [
+     "できます",
+     "します",
+     "知ります"
+    ],
+    "c": 0,
+    "e": "Saber fazer é できます; o が já avisa.",
+    "le": "わたしは車の運転ができます。"
+   },
+   {
+    "f": "スペイン語が少し___。",
+    "pt": "Eu entendo um pouco de espanhol.",
+    "o": [
+     "わかるです",
+     "聞きます",
+     "わかります"
+    ],
+    "c": 2,
+    "e": "が pede わかります, que já vem com ます."
+   }
+  ]
+ },
+ {
+  "id": "passiva",
+  "nivel": "B1",
+  "titulo": "Quando a pessoa sofre a ação",
+  "regra": "Quem sofreu é o assunto; quem fez leva に; a coisa fica com を.",
+  "contraste": [
+   "私の財布が盗みました。",
+   "私は財布を盗まれました。"
+  ],
+  "itens": [
+   {
+    "f": "電車でだれかに財布を___。",
+    "pt": "Alguém roubou a minha carteira no trem.",
+    "o": [
+     "盗みました",
+     "盗まられました",
+     "盗まれました"
+    ],
+    "c": 2,
+    "e": "だれかに mostra quem fez; eu sofri: 盗まれる."
+   },
+   {
+    "f": "私は先生に___。",
+    "pt": "O professor me elogiou.",
+    "o": [
+     "ほめました",
+     "ほめられました",
+     "ほめられしました"
+    ],
+    "c": 1,
+    "e": "先生に é quem elogiou; eu recebi: ほめられる.",
+    "le": "わたしは先生にほめられました。"
+   },
+   {
+    "f": "帰り道、雨___降られて、ぬれてしまいました。",
+    "pt": "Peguei chuva na volta e acabei me molhando.",
+    "o": [
+     "を",
+     "に",
+     "が"
+    ],
+    "c": 1,
+    "e": "Quem atrapalhou foi a chuva: に."
+   },
+   {
+    "f": "私は妹___ケーキを食べられました。",
+    "pt": "A minha irmã comeu o meu bolo.",
+    "o": [
+     "に",
+     "を"
+    ],
+    "c": 0,
+    "e": "Quem comeu leva に; o bolo já está com を.",
+    "le": "わたしは妹にケーキを食べられました。"
+   },
+   {
+    "f": "このお寺は有名な大工によって___。",
+    "pt": "Este templo foi construído por um carpinteiro famoso.",
+    "o": [
+     "建てました",
+     "建てられました"
+    ],
+    "c": 1,
+    "e": "によって diz quem fez; o templo recebeu a ação."
+   },
+   {
+    "f": "隣の人に足を___。",
+    "pt": "A pessoa ao lado pisou no meu pé.",
+    "o": [
+     "踏まれました",
+     "踏みました",
+     "踏まられました"
+    ],
+    "c": 0,
+    "e": "踏む vira 踏まれる: ま + れる."
+   },
+   {
+    "f": "この歌は世界中の人___愛されています。",
+    "pt": "Esta canção é amada por gente do mundo inteiro.",
+    "o": [
+     "に",
+     "が",
+     "を"
+    ],
+    "c": 0,
+    "e": "Quem ama leva に; a canção é o assunto.",
+    "le": "この歌はせかいじゅうの人に愛されています。"
+   },
+   {
+    "f": "夜中に赤ちゃんに___、眠れませんでした。",
+    "pt": "O bebê chorou de madrugada e não consegui dormir.",
+    "o": [
+     "泣いて",
+     "泣かれて",
+     "泣かれた"
+    ],
+    "c": 1,
+    "e": "赤ちゃんに pede 泣かれる: o choro me atrapalhou."
+   }
+  ]
+ },
+ {
+  "id": "jidoshi",
+  "nivel": "A2",
+  "titulo": "開く × 開ける",
+  "regra": "A coisa muda sozinha: が + 開く. Alguém faz: を + 開ける.",
+  "contraste": [
+   "ドアが開けました。",
+   "ドアが開きました。"
+  ],
+  "itens": [
+   {
+    "f": "ドアが___。",
+    "pt": "A porta se abriu.",
+    "o": [
+     "開きました",
+     "開けました"
+    ],
+    "c": 0,
+    "e": "ドアが: a porta abriu sem dizer quem fez.",
+    "le": "ドアがあきました。"
+   },
+   {
+    "f": "暗いから、電気を___ください。",
+    "pt": "Está escuro, acenda a luz, por favor.",
+    "o": [
+     "つけて",
+     "ついて",
+     "つけって"
+    ],
+    "c": 0,
+    "e": "Alguém vai acender: を + つける."
+   },
+   {
+    "f": "あっ、コップが___！",
+    "pt": "Ih, o copo quebrou!",
+    "o": [
+     "割りました",
+     "割れました"
+    ],
+    "c": 1,
+    "e": "コップが: o copo quebrou, sem culpado na frase."
+   },
+   {
+    "f": "もうすぐ授業が___。",
+    "pt": "A aula já vai começar.",
+    "o": [
+     "始めます",
+     "始まるです",
+     "始まります"
+    ],
+    "c": 2,
+    "e": "授業が: a aula começa, 始まる."
+   },
+   {
+    "f": "すみません、あの店の前で車を___ください。",
+    "pt": "Por favor, pare o carro em frente àquela loja.",
+    "o": [
+     "止めって",
+     "止めて",
+     "止まって"
+    ],
+    "c": 1,
+    "e": "車を: o motorista é que para o carro, 止める."
+   },
+   {
+    "f": "エアコンが___います。",
+    "pt": "O ar-condicionado está quebrado.",
+    "o": [
+     "壊って",
+     "壊して",
+     "壊れて"
+    ],
+    "c": 2,
+    "e": "エアコンが: ele quebrou e está assim, 壊れる."
+   },
+   {
+    "f": "このかばん、小さくて___ません。",
+    "pt": "Esta bolsa é pequena e não fecha.",
+    "o": [
+     "閉まれ",
+     "閉まり"
+    ],
+    "c": 1,
+    "e": "A bolsa é que não fecha: 閉まる vira 閉まります."
+   },
+   {
+    "f": "昨日、道で財布を___しまいました。",
+    "pt": "Ontem deixei cair a carteira na rua.",
+    "o": [
+     "落として",
+     "落って",
+     "落ちて"
+    ],
+    "c": 0,
+    "e": "財布を: eu deixei cair, 落とす.",
+    "le": "きのう、道で財布を落としてしまいました。"
+   }
+  ]
+ },
+ {
+  "id": "gairaigo",
+  "nivel": "A2",
+  "titulo": "Palavras emprestadas que enganam",
+  "regra": "マンション é apartamento; コンセント, tomada; バイキング, bufê; スマート, magro e elegante.",
+  "contraste": [
+   "携帯をアウトレットで充電します。",
+   "携帯をコンセントで充電します。"
+  ],
+  "itens": [
+   {
+    "f": "携帯を充電したいんですが、___はありますか。",
+    "pt": "Queria carregar o celular; tem tomada?",
+    "o": [
+     "アウトレット",
+     "コンセント",
+     "サイン"
+    ],
+    "c": 1,
+    "e": "Tomada é コンセント; アウトレット é loja de desconto."
+   },
+   {
+    "f": "駅前の___の三階に住んでいます。",
+    "pt": "Moro no terceiro andar de um prédio perto da estação.",
+    "o": [
+     "マンション",
+     "コンセント",
+     "レシート"
+    ],
+    "c": 0,
+    "e": "マンション é prédio de apartamentos, sem nada de mansão.",
+    "le": "駅前のマンションのさんがいに住んでいます。"
+   },
+   {
+    "f": "朝ごはんは___です。好きなものを自分で取ってください。",
+    "pt": "O café da manhã é bufê. Sirva-se do que quiser.",
+    "o": [
+     "レシピ",
+     "バイク",
+     "バイキング"
+    ],
+    "c": 2,
+    "e": "Cada um se serve: é bufê, バイキング."
+   },
+   {
+    "f": "兄は毎日走っているから、___です。",
+    "pt": "O meu irmão corre todo dia, por isso é magro e elegante.",
+    "o": [
+     "スマート",
+     "マイペース"
+    ],
+    "c": 0,
+    "e": "Fala do corpo: スマート é magro, não inteligente."
+   },
+   {
+    "f": "ここに___をお願いします。名前だけでいいです。",
+    "pt": "Assine aqui, por favor. Só o nome basta.",
+    "o": [
+     "サイト",
+     "サイン",
+     "シール"
+    ],
+    "c": 1,
+    "e": "Assinatura é サイン; シール é adesivo."
+   },
+   {
+    "f": "学生のとき、カフェで___をしました。",
+    "pt": "Na faculdade, fiz bico num café.",
+    "o": [
+     "ジョブ",
+     "アルバイト"
+    ],
+    "c": 1,
+    "e": "Bico ou meio período é アルバイト, que veio do alemão."
+   },
+   {
+    "f": "暑いですね。___をつけてもいいですか。",
+    "pt": "Que calor. Posso ligar o ar-condicionado?",
+    "o": [
+     "エアコン",
+     "コンディショナー"
+    ],
+    "c": 0,
+    "e": "コンディショナー é creme de cabelo; o aparelho é エアコン."
+   },
+   {
+    "f": "運転中は、___から手を離さないでください。",
+    "pt": "Ao dirigir, não tire as mãos do volante.",
+    "o": [
+     "コンセント",
+     "ホイール",
+     "ハンドル"
+    ],
+    "c": 2,
+    "e": "Volante é ハンドル; ホイール é a roda.",
+    "le": "うんてんちゅうは、ハンドルから手を離さないでください。"
+   }
+  ]
+ }
+]

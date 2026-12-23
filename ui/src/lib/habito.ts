@@ -1,6 +1,6 @@
 // Ritfer: o hábito sem culpa. Uma meta mínima do dia (pequena de propósito: num dia ruim, ela
-// basta para o dia contar), o plano por data (uma prova ou entrevista) e o lembrete do app no
-// Windows. A meta e o plano vão com a coleção (sincronizam); o lembrete é deste aparelho.
+// basta para o dia contar) e o lembrete do app no
+// Windows. A meta vai com a coleção (sincroniza); o lembrete é deste aparelho.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
@@ -9,7 +9,7 @@ import { nucleo } from "./nucleo";
 export interface Habito {
   /** cartões respondidos que já fazem o dia contar */
   meta: number;
-  /** prova, entrevista ou viagem: data (AAAA-MM-DD), o que é e o baralho a terminar */
+  /** o antigo plano por data: hoje é a prova da matéria (lib/prova), que traz daqui a data que já existia */
   data: { quando: string; oque: string; baralho: string } | null;
   /** "por que estou estudando", nas palavras da pessoa (aparece no Hoje) */
   porque?: string;
@@ -58,26 +58,6 @@ export async function gravarHabito(h: Habito): Promise<void> {
  *  das 21h, já seria amanhã). */
 export function dataLocal(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
-/** Quantos dias faltam até a data (0 = hoje), pelo relógio deste aparelho. */
-export function diasAte(quando: string): number {
-  const [a, m, d] = quando.split("-").map(Number);
-  const alvo = new Date(a, m - 1, d).getTime();
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  return Math.round((alvo - hoje.getTime()) / 86400000);
-}
-
-/** O que o plano por data pede: quantos novos faltam no baralho e quantos por dia. */
-export async function contaDoPlano(h: Habito): Promise<{ dias: number; novos: number; porDia: number } | null> {
-  if (!h.data) return null;
-  const dias = diasAte(h.data.quando);
-  if (dias < 0) return null;
-  const busca = h.data.baralho ? `deck:"${h.data.baralho.replace(/"/g, '\\"')}" is:new -is:suspended` : "is:new -is:suspended";
-  const novos = (await nucleo.buscar(busca, 1)).total;
-  // deixa os últimos dias para revisar: os novos terminam 3 dias antes (ou na véspera, se faltar pouco)
-  const util = Math.max(1, dias - (dias > 10 ? 3 : 1));
-  return { dias, novos, porDia: Math.ceil(novos / util) };
 }
 
 // ------------------------------------------------------------------ lembrete (app Windows)

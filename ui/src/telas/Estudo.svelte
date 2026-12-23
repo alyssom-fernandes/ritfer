@@ -13,7 +13,7 @@
   No toque, um toque no cartão (fora de links e controles) mostra a resposta.
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { dur, fly, fade } from "../lib/movimento.svelte";
   import { cubicInOut } from "svelte/easing";
   import Fecho from "../lib/Fecho.svelte";
@@ -54,7 +54,11 @@
   import { somRetorno } from "../lib/sons";
   import { atualizarLembrete } from "../lib/lembrete";
 
-  let { meta, baralho, origem, onsair, onbaralhos, onouvir, proximo, antes = 0, tempo, materia, parte, virado = false }: {
+  let { meta, baralho, origem, onsair, onbaralhos, onouvir, proximo, antes = 0, tempo, materia, parte, virado = false, volta, aquecer = false }: {
+    /** aberto na tela da prova: ao sair, volta para ela */
+    volta?: "prova";
+    /** no dia da prova: uns poucos cartões, só para esquentar */
+    aquecer?: boolean;
     /** no fim da fila: o que vem depois (outro baralho da mesma matéria, outra matéria ou nada) */
     proximo?: () => Promise<DepoisDaqui>;
     /** a matéria em estudo (lib/materias.ts) e o baralho dela que está na fila */
@@ -69,7 +73,8 @@
      *  que já foi estudado hoje quando a sessão abriu */
     tempo?: { meta: number; antes: number };
     baralho: string;
-    origem: "plano" | "baralho";
+    /** "prova": a revisão final, em que responder não muda data nenhuma */
+    origem: "plano" | "baralho" | "prova";
     onsair: () => void;
     onbaralhos?: () => void;
     /** ouvir os cartões respondidos hoje (a escuta, que não conta como revisão) */
@@ -117,6 +122,11 @@
     const data = d.getFullYear() === new Date().getFullYear() ? diaLongo.format(d) : diaComAno.format(d);
     return `em ${falado}, ${data}`;
   }
+  /** na revisão final, lembrar tira o cartão da sessão e mais nada: o Anki escreve "(fim)" */
+  const PRONTO = "pronto";
+  const intervalo = (c: Cartao, i: number) => (origem === "prova" && /^\(|^$/.test(c.rotulos[i] ?? "") ? PRONTO : c.rotulos[i] ?? "");
+  const idDoDia = untrack(() => (origem === "prova" ? `prova-${parte}` : materia ?? origem));
+  const paraOnde = $derived(volta ? "Voltar à prova" : "Voltar para Hoje");
   const cartao = $derived(fila?.cartao ?? null);
   // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
   let digitado = $state("");
@@ -157,10 +167,10 @@
     && (tempo ? tempo.antes + msSessao >= tempo.meta : meta > 0 && batidas.length >= meta));
   const acabou = $derived(!!fila && !cartao);
   // sem cota (no baralho; no plano, depois de "Continuar estudando"), o trilho diz o que falta
-  const semCota = $derived(origem === "baralho" || continuar);
+  const semCota = $derived(origem !== "plano" || continuar);
   // ---- o que falta: na matéria inteira (os outros baralhos dela vêm em seguida) ou na cota do plano
   const daMateria = $derived(materias.achar(materia));
-  const nosOutros = $derived(daMateria?.partes.reduce((s, p) => s + (p.id === parte ? 0 : p.n), 0) ?? 0);
+  const nosOutros = $derived(origem === "prova" || volta ? 0 : daMateria?.partes.reduce((s, p) => s + (p.id === parte ? 0 : p.n), 0) ?? 0);
   const faltam = $derived.by(() => (semCota || tempo ? restam + nosOutros : Math.max(0, meta - batidas.length)));
   const resta = $derived.by(() => {
     if (tempo && !continuar) return { n: `${Math.max(1, Math.ceil((tempo.meta - tempo.antes - msSessao) / 60_000))} min`, o: "" };
@@ -209,11 +219,11 @@
   });
   const noFim = $derived(metaFeita || (acabou && !!depois));
   // ---- o fim: a pausa entre matérias, o dia completo ou só esta sessão
-  const forma = $derived<"pausa" | "dia" | "sessao">(seguinte ? "pausa" : acabou && origem === "baralho" && depois && !depois.maisTarde && depois.feitasHoje > 0 ? "dia" : "sessao");
+  const forma = $derived<"pausa" | "dia" | "sessao">(seguinte ? "pausa" : acabou && origem !== "plano" && !volta && !aquecer && depois && !depois.maisTarde && depois.feitasHoje > 0 ? "dia" : "sessao");
   const listar = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} e ${l.at(-1)}` : l[0] ?? "");
   const tituloFim = $derived.by(() =>
-    fimDia?.marco ? `${nDias(fimDia.dias)}.` : forma === "pausa" ? `${baralho} em dia.` : forma === "dia" ? "Dia completo."
-      : metaFeita && origem === "plano" ? "Feito por hoje." : batidas.length ? "Sessão concluída." : "Nada mais para hoje.");
+    fimDia?.marco ? `${nDias(fimDia.dias)}.` : forma === "pausa" && origem !== "prova" ? `${baralho} em dia.` : forma === "dia" ? "Dia completo."
+      : origem === "prova" ? (aquecer ? "Aquecimento feito." : "Revisão final feita.") : metaFeita && origem === "plano" ? "Feito por hoje." : batidas.length ? "Sessão concluída." : "Nada mais para hoje.");
   const minutos = (ms: number) => Math.max(1, Math.round(ms / 60_000));
   const subFim = $derived.by(() => {
     if (forma === "pausa") {
@@ -221,6 +231,7 @@
       return `${o.length === 1 ? "Falta" : "Faltam"} ${listar(nomes)}: ${n.toLocaleString("pt-BR")} ${n === 1 ? "cartão" : "cartões"}.`;
     }
     if (forma === "dia") return `${depois!.feitasHoje.toLocaleString("pt-BR")} ${depois!.feitasHoje === 1 ? "resposta" : "respostas"} em ${minutos(depois!.msHoje)} min.`;
+    if (origem === "prova") return aquecer ? "Boa prova." : "Nenhuma data mudou.";
     return depois?.maisTarde ? `${depois.maisTarde === 1 ? "1 cartão volta" : `${depois.maisTarde} cartões voltam`} ainda hoje.` : "";
   });
   const blocosFim = $derived(!noFim || !batidas.length ? [] : forma === "dia" ? respostasDe(ultimoDia()) : [{ id: "s", nome: baralho, notas: batidas }]);
@@ -372,8 +383,10 @@
       `z-index: 3; transform: translate3d(${-u * 86}%, ${u * 10}px, 0) rotate(${-u * 9}deg); opacity: ${Math.min(1, t * 3)}` };
   }
 
-  function novoCartao(f: Fila, volta = false) {
-    voltando = volta;
+  function novoCartao(f: Fila, deVolta = false) {
+    // a revisão final se guardou no meio da sessão (outra aba, uma sincronização): acaba aqui, sem responder cartão com data
+    if (origem === "prova" && f.cartao && !f.prova) f = { ...f, cartao: null };
+    voltando = deVolta;
     semProximo = "";
     if (f.cartao) { depois = null; pedido = false; }
     serie++;
@@ -685,12 +698,12 @@
       // daqui em diante ela está gravada, aconteça o que acontecer com o próximo cartão
       if (nota === 1) erradas.add(c.id);
       if (!somDoEstudo.mudo) tique(nota, 0);
-      anuncio = `${NOMES[nota - 1]}. Volta ${quandoVolta(c.rotulos[nota - 1] ?? "", resposta.volta_ms)}.`;
+      anuncio = `${NOMES[nota - 1]}. ${intervalo(c, nota - 1) === PRONTO ? "Pronto, sem mudar a data" : `Volta ${quandoVolta(c.rotulos[nota - 1] ?? "", resposta.volta_ms)}`}.`;
       ultimaNota = nota;
       feitos.push("resposta");
       vistos = [...vistos, { id: c.id, nota, lapsos: c.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? c.verso), cartao: $state.snapshot(c) as Cartao }];
       batidas = [...batidas, nota];
-      guardarResposta(ultimoDia(), { id: materia ?? origem, nome: baralho }, nota);
+      guardarResposta(ultimoDia(), { id: idDoDia, nome: baralho }, nota);
       tempos = [...tempos, Math.min(ms, 60_000)];
       try {
         novoCartao(resposta.proximo ?? await nucleo.fila());
@@ -776,7 +789,7 @@
         if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender" || ultimo === "excluir") await carregar(true);
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
-          tirarResposta(ultimoDia(), materia ?? origem);
+          tirarResposta(ultimoDia(), idDoDia);
           tempos = tempos.slice(0, -1);
           vistos = vistos.slice(0, -1);
           voltamAmanha = null;
@@ -872,7 +885,7 @@
   <!-- o dia completo é a tela inteira: a volta e o desfazer ficam nos botões de baixo -->
   {#if !(noFim && forma === "dia" && batidas.length && !revendo)}
   <header class="cab">
-    <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)" title="Voltar para Hoje (Esc)"><Icone nome="voltar" tamanho={20} /><span>Hoje</span></button>
+    <button class="voltar" onclick={sair} aria-label="{paraOnde} (Esc)" title="{paraOnde} (Esc)"><Icone nome="voltar" tamanho={20} /><span>{volta ? "Prova" : "Hoje"}</span></button>
     <div class="onde">
       <span class="par"><strong>{baralho}</strong>{#if !noFim && cartao}<b class="resta" title="{contagens.novos} {contagens.novos === 1 ? "novo" : "novos"}, {contagens.aprendizado} aprendendo e {contagens.revisao} para rever">{resta.n}</b>{/if}</span>
       {#if !noFim && cartao}{#if resta.o}<i class="oque">{resta.o}</i>{/if}
@@ -913,9 +926,9 @@
         {@render recado()}
         {#if seguinte}
           <button class="primario" onclick={() => seguinte?.ir()}>Estudar {seguinte.nome} ({seguinte.faltam.toLocaleString("pt-BR")}) <kbd>Enter</kbd></button>
-          <button class="v-quieto" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"}</button>
+          <button class="v-quieto" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : paraOnde}</button>
         {:else}
-          <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+          <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : paraOnde} <kbd>Enter</kbd></button>
         {/if}
         {#if adiados}<button class="v-quieto" onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
         {#if onbaralhos}<button class="v-quieto" onclick={onbaralhos}>Escolher outra matéria</button>{/if}
@@ -961,7 +974,7 @@
         {#if seguinte}
           <button class="primario" onclick={() => seguinte?.ir()}>Continuar <kbd>Enter</kbd></button>
         {:else}
-          <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
+          <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : paraOnde} <kbd>Enter</kbd></button>
         {/if}
         <!-- uma ação cheia só; as outras são elos, numa linha (rodada 13) -->
         {#if seguinte || errados.length || (metaFeita && (!acabou || atrasadosNoFim)) || (acabou && adiados) || (onouvir && batidas.length)}
@@ -986,7 +999,7 @@
       <p>{semProximo}</p>
       <div class="acoes-vazia">
         <button class="primario" onclick={tentarProximo} disabled={ocupado}>Tentar de novo <kbd>Enter</kbd></button>
-        <button class="v-quieto" onclick={sair} disabled={saindo}>Voltar para Hoje</button>
+        <button class="v-quieto" onclick={sair} disabled={saindo}>{paraOnde}</button>
       </div>
     </section>
   {:else}
@@ -1102,10 +1115,10 @@
                   style:--cor="var(--nota-{notasVisiveis.length === 2 ? (i > 1 ? 3 : 1) : i + 1})"
                   disabled={ocupado}
                   onclick={() => responder((i + 1) as 1 | 2 | 3 | 4)}
-                  title="{SIGNIFICA[i]}. Volta em {cartao.rotulos[i] ?? ''}."
+                  title="{SIGNIFICA[i]}. {intervalo(cartao, i) === PRONTO ? 'A data não muda' : `Volta em ${cartao.rotulos[i] ?? ''}`}."
                 >
                   <span class="nome">{notasVisiveis.length === 2 ? (i > 1 ? "Lembrei" : "Não lembrei") : nome}</span>
-                  <span class="intervalo">{cartao.rotulos[i] ?? ""}</span>
+                  <span class="intervalo">{intervalo(cartao, i)}</span>
                   <kbd>{i + 1}</kbd>
                 </button>
               {/each}
@@ -1272,6 +1285,7 @@
   .info dt { color: var(--grafite); }
   .info dd { margin: 0; text-align: right; font-weight: 620; }
   .bandeiras { display: flex; justify-content: space-between; padding: 8px 0 4px; }
+  @media (max-width: 22.5em) { .bandeiras { margin-inline: -16px; } }
   .bandeiras button { min-width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
   .bandeiras i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #171a2c; font: 700 14px/1 inherit; font-style: normal; }
   .bandeiras [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
