@@ -256,5 +256,5 @@
   .fora { outline: 2.5px dashed var(--quase); outline-offset: 2px; }
   .fixo { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 12px 22px calc(6px + env(safe-area-inset-bottom)); display: grid; gap: 2px; background: var(--papel); }
   .fazer { display: grid; gap: 4px; }
-  .modelo { margin: 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 22px; line-height: 1.3; font-weight: 640; }
+  .modelo { margin: 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 1.375rem; line-height: 1.3; font-weight: 640; }
 </style>

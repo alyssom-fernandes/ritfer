@@ -35,7 +35,7 @@
   .atras .pe { opacity: 0; }
   .virado { background: var(--verso); color: var(--verso-texto); }
   .virado::after { background: var(--lombada); }
-  strong { font-size: var(--letra, 27px); line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
-  .pe { font-size: 14.5px; line-height: 1.35; font-weight: 600; color: color-mix(in srgb, var(--frente-texto) 86%, var(--frente)); }
+  strong { font-size: var(--letra, 1.6875rem); line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  .pe { font-size: 0.90625rem; line-height: 1.35; font-weight: 600; color: color-mix(in srgb, var(--frente-texto) 86%, var(--frente)); }
   .virado .pe { color: var(--verso-sec); }
 </style>

@@ -22,7 +22,7 @@
   .v-ops.v-ops.v-ops { max-width: none; }
   .v-ops.fila { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .v-ops.fila > button { padding-inline: 8px; }
-  .v-ops.tres > button { font-size: 20px; padding-block: 8px; }
+  .v-ops.tres > button { font-size: 1.25rem; padding-block: 8px; }
   /* os quatro contadores: dois a dois no celular, numa fileira só no computador */
   .v-ops.lado.lado.lado.lado.lado { grid-template-columns: 1fr 1fr; }
   .v-ops.lado.lado.lado.lado.lado > button { border-radius: 6px; }
@@ -41,8 +41,8 @@
   .v-ops.fila kbd { top: 12px; left: 12px; }
   @media (max-height: 38.75em), (max-width: 22.5em) {
     .v-ops.fila > button { min-height: 76px; }
-    .v-ops.tres > button { min-height: 52px; font-size: 18px; }
+    .v-ops.tres > button { min-height: 52px; font-size: 1.125rem; }
     .v-ops.frases { gap: 6px; }
-    .v-ops.frases > button { min-height: 50px; padding: 8px 14px; font-size: 16px; }
+    .v-ops.frases > button { min-height: 50px; padding: 8px 14px; font-size: 1rem; }
   }
 </style>

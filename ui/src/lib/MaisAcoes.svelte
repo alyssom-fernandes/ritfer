@@ -170,15 +170,15 @@
 <style>
   .prazos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .mais > :global(li:last-child > button) { border-bottom: 0; }
-  .marca { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; font-weight: 560; cursor: pointer; }
+  .marca { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1rem; font-weight: 560; cursor: pointer; }
   .marca input { flex: none; width: 21px; height: 21px; accent-color: var(--marca); }
-  .marca em { display: block; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+  .marca em { display: block; font-style: normal; font-size: 0.875rem; font-weight: 500; color: var(--grafite); }
   .mapa { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
-  .mapa legend { margin-bottom: 10px; padding: 0; font-size: 15px; font-weight: 640; }
+  .mapa legend { margin-bottom: 10px; padding: 0; font-size: 0.9375rem; font-weight: 640; }
   .mapa .par { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); align-items: center; gap: 12px; margin: 0 0 8px; }
   .mapa .par > span { margin: 0; font-weight: 560; overflow-wrap: anywhere; }
   .bandeiras { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
-  .bandeiras button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
+  .bandeiras button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 1rem; font-weight: 620; cursor: pointer; }
   .bandeiras i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--campo); }
   .bandeiras i[style] { border-color: transparent; }
 </style>

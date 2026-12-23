@@ -30,15 +30,15 @@
 
 <style>
   .quatro.quatro.quatro { grid-template-columns: 1fr 1fr; max-width: none; }
-  .quatro > button { min-width: 0; min-height: 72px; padding: 8px 10px; font-size: 21px; line-height: 1.15; hyphens: auto; }
-  .quatro.grandes > button { font-size: 32px; }
-  .quatro.compridas > button { font-size: 17px; }
+  .quatro > button { min-width: 0; min-height: 72px; padding: 8px 10px; font-size: 1.3125rem; line-height: 1.15; hyphens: auto; }
+  .quatro.grandes > button { font-size: min(2rem, 10vw); }
+  .quatro.compridas > button { font-size: 1.0625rem; }
   .quatro > button:nth-child(1) { border-radius: 20px 6px 6px 6px; }
   .quatro > button:nth-child(2) { border-radius: 6px 20px 6px 6px; }
   .quatro > button:nth-child(3) { border-radius: 6px 6px 6px 20px; }
   .quatro > button:nth-child(4) { border-radius: 6px 6px 20px 6px; }
   .quatro span { min-width: 0; }
-  .quatro small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.2; font-weight: 600; letter-spacing: 0; }
+  .quatro small { display: block; margin-top: 2px; font-size: 0.875rem; line-height: 1.2; font-weight: 600; letter-spacing: 0; }
   .quatro > .foi { background: none; box-shadow: inset 0 0 0 1px var(--linha); color: var(--grafite); cursor: default; }
   .quatro > .foi:active { transform: none; }
   .quatro kbd { position: absolute; top: 10px; left: 10px; }
@@ -48,5 +48,5 @@
     .quatro > button:nth-child(2), .quatro > button:nth-child(3) { border-radius: 6px; }
     .quatro > button:nth-child(4) { border-radius: 6px 20px 20px 6px; }
   }
-  @media (max-height: 38.75em), (max-width: 22.5em) { .quatro > button { min-height: 60px; font-size: 19px; } .quatro.grandes > button { font-size: 27px; } .quatro.compridas > button { font-size: 16px; } .quatro small { font-size: 13px; } }
+  @media (max-height: 38.75em), (max-width: 22.5em) { .quatro > button { min-height: 60px; font-size: 1.1875rem; } .quatro.grandes > button { font-size: min(1.6875rem, 8.44vw); } .quatro.compridas > button { font-size: 1rem; } .quatro small { font-size: 0.8125rem; } }
 </style>

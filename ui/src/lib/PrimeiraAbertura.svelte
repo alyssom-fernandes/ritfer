@@ -49,10 +49,10 @@
 
 <style>
   .primeira { max-width: var(--coluna); margin: 34px auto 0; padding: 0 22px 28px; }
-  h2 { margin: 0 0 14px; font-size: 21px; line-height: 1.2; font-weight: 720; letter-spacing: -0.014em; text-wrap: balance; }
+  h2 { margin: 0 0 14px; font-size: 1.3125rem; line-height: 1.2; font-weight: 720; letter-spacing: -0.014em; text-wrap: balance; }
   h2:focus { outline: none; }
   .fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-  .fichas button { flex: 1 0 auto; min-width: 58px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 660; cursor: pointer; transition: background-color 90ms; }
+  .fichas button { flex: 1 0 auto; min-width: 58px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 1rem; font-weight: 660; cursor: pointer; transition: background-color 90ms; }
   .fichas button:hover { background: var(--frente); color: var(--frente-texto); }
   @media (min-width: 60em) { .primeira { max-width: 1440px; margin: 0; padding: 0 clamp(32px, 3.6vw, 56px) 48px; } .fichas { max-width: 560px; } .fichas button { flex: 0 1 auto; } }
   /* onde o Hoje se centra */

@@ -85,16 +85,16 @@
   .mesinha > :global(.palco) { height: 100%; }
   .grupo { padding: 8px 6px 0; }
   .grupo :global(.monte) { --e: 5px; --v: 3px; --fio: var(--peca); }
-  .grupo p { margin: 20px 0 0; font-size: 34px; line-height: 1.05; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
-  .quando { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 18px 0 0; font-size: 16px; font-weight: 640; }
+  .grupo p { margin: 20px 0 0; font-size: min(2.125rem, 10.63vw); line-height: 1.05; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
+  .quando { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 18px 0 0; font-size: 1rem; font-weight: 640; }
   .quando span { font-weight: 500; color: var(--grafite); }
   .ultimas { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; }
   .ultimas li { display: grid; justify-items: start; }
   .ultimas i { width: 12px; height: 17px; margin: 2px 0 8px 2px; border-radius: 3px; }
-  .ultimas b { font-size: 14px; font-weight: 640; }
-  .ultimas small { font-size: 13px; color: var(--grafite); }
+  .ultimas b { font-size: 0.875rem; font-weight: 640; }
+  .ultimas small { font-size: 0.8125rem; color: var(--grafite); }
   .acoes { display: grid; gap: 1px; margin: 18px -10px 0; }
-  .acoes button { min-height: 38px; display: flex; align-items: center; gap: 11px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 580; text-align: left; cursor: pointer; }
+  .acoes button { min-height: 38px; display: flex; align-items: center; gap: 11px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 580; text-align: left; cursor: pointer; }
   .acoes button > :global(.icone) { color: var(--grafite); }
   .acoes button:hover { background: var(--ritmo-suave); }
   .acoes button:active { background: var(--superficie-2); }

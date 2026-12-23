@@ -77,18 +77,18 @@
 
 <style>
   .fontes { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; gap: 1px; padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 16px; line-height: 1.4; }
+  li { display: grid; gap: 1px; padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 1rem; line-height: 1.4; }
   li:last-child { border-bottom: 0; }
   li a, li strong { justify-self: start; color: inherit; font-weight: 640; text-decoration-color: var(--campo); text-underline-offset: 3px; overflow-wrap: anywhere; }
-  li span { font-size: 15px; text-wrap: pretty; overflow-wrap: anywhere; }
-  li small { font-size: 14px; color: var(--grafite); }
-  .miudas li { padding: 8px 0; font-size: 15px; }
+  li span { font-size: 0.9375rem; text-wrap: pretty; overflow-wrap: anywhere; }
+  li small { font-size: 0.875rem; color: var(--grafite); }
+  .miudas li { padding: 8px 0; font-size: 0.9375rem; }
   details { border-bottom: 1px solid var(--linha); }
   details:last-child { border-bottom: 0; }
-  summary { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; font-weight: 640; cursor: pointer; list-style: none; }
+  summary { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1rem; font-weight: 640; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -5px 4px 0 0; border: solid var(--grafite); border-width: 0 2px 2px 0; transform: rotate(45deg); }
   details[open] summary::after { margin-top: 5px; transform: rotate(-135deg); }
   details > :last-child { margin-bottom: 16px; }
-  h3 { margin: 14px 0 2px; font-size: 15px; font-weight: 680; }
+  h3 { margin: 14px 0 2px; font-size: 0.9375rem; font-weight: 680; }
 </style>

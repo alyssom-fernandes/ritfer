@@ -174,6 +174,6 @@
   .texto { display: grid; gap: 22px; }
   .texto[hidden] { display: none; }
   .filtros { display: grid; gap: 6px; }
-  .pt { margin: 0; white-space: pre-line; font-size: 16.5px; line-height: 1.6; color: var(--grafite); }
+  .pt { margin: 0; white-space: pre-line; font-size: 1.03125rem; line-height: 1.6; color: var(--grafite); }
   @media (min-width: 45em) { .filtros { grid-template-columns: auto 280px; align-items: center; justify-content: space-between; } }
 </style>

@@ -10,6 +10,7 @@
 -->
 <script lang="ts">
   import Consultar from "../lib/Consultar.svelte";
+  import { caber } from "../lib/caber";
   import OpcoesBaralho from "../lib/OpcoesBaralho.svelte";
   import Folha from "../lib/Folha.svelte";
   import Dialogo from "../lib/Dialogo.svelte";
@@ -859,7 +860,7 @@
   {@const b = daProva}
   <div class="v-pagina da-prova" class:embutido>
     {#if embutido}<button class="v-voltar" onclick={() => (naProva = null)}><Icone nome="voltar" tamanho={20} />Cartões</button><h2 class="v-titulo">{nomeCurto(b.nome)}</h2>
-    {:else}<h1 tabindex="-1">{atual.nome}</h1>{@render abas()}{/if}
+    {:else}<h1 tabindex="-1" use:caber>{atual.nome}</h1>{@render abas()}{/if}
     <div id="painel-materia" role={embutido ? undefined : "tabpanel"} aria-labelledby={embutido ? undefined : "aba-materia-prova"}>
       <Prova baralho={b.id} paraHoje={b.novos + b.aprendizado + b.revisao} assuntos={b.filhos.map((x) => ({ id: x.id, nome: nomeCurto(x.nome) }))} onassunto={verAssunto} abrindo={abrindo !== null} {mudou} onestudar={() => void estudar(b, "prova")} onrever={(r) => onprova?.({ materia: atual!.id, baralho: b.id, ...r })} />
     </div>
@@ -867,7 +868,7 @@
 {:else if mesa}
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="mesa" class:dentro={embutido} use:ateOFim onkeydown={teclaDaMesa}>
-    {#if !embutido}<h1 tabindex="-1">{assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "Buscar"}</h1>{/if}
+    {#if !embutido}<h1 tabindex="-1" use:caber>{assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "Buscar"}</h1>{/if}
     {#if comAbas}{@render abas()}{/if}
     <div class="barra" role="search">
       <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos cartões, com a sintaxe do Anki"
@@ -1008,7 +1009,7 @@
   </div>
 {:else}
   <div class="v-pagina baralhos" class:embutido class:raiz={!materia}>
-    {#if !embutido}<h1 tabindex="-1">{materia ? atual?.nome ?? "" : "Matérias"}</h1>{/if}
+    {#if !embutido}<h1 tabindex="-1" use:caber>{materia ? atual?.nome ?? "" : "Matérias"}</h1>{/if}
     {#if comAbas}{@render abas()}{/if}
     {#if atual?.partes.length}
       <div class="comeco">
@@ -1035,7 +1036,7 @@
             <li><button class="baralho" class:quieta={!m.n} data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} onclick={() => onmateria?.(m)}>
               <!-- a matéria é um cartão com o que ela tem para hoje; quanto mais torto, mais atraso -->
               <span class="macinho" class:vazio-hoje={!m.n} aria-hidden="true"><i></i><i style:transform="rotate({giroDa(m)}deg)">{m.n || ""}</i></span>
-              <span class="nome">{m.nome}<em>{comoVai(m)}{#if quandoProva(m)}<i>{quandoProva(m)}</i>{/if}</em></span><Icone nome="seta" tamanho={18} />
+              <span class="nome" use:caber={17}>{m.nome}<em>{comoVai(m)}{#if quandoProva(m)}<i>{quandoProva(m)}</i>{/if}</em></span><Icone nome="seta" tamanho={18} />
             </button></li>
           {/each}
         </ul>
@@ -1238,7 +1239,7 @@
      sem isto, escaparia do recorte e alargaria a página) */
   .fita { position: relative; display: flex; gap: 8px; margin: 0 -22px 14px; padding: 2px 22px; overflow-x: auto; scrollbar-width: none; scroll-padding: 22px; }
   .fita::-webkit-scrollbar { display: none; }
-  .fita button { flex: none; min-height: 44px; padding: 0 15px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
+  .fita button { flex: none; min-height: 44px; padding: 0 15px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
   .fita em { font-style: normal; font-weight: 560; color: var(--grafite); font-variant-numeric: tabular-nums; }
   .fita [aria-pressed="true"] { border-color: var(--marca); background: var(--marca); color: var(--marca-tinta); }
   .fita [aria-pressed="true"] em { color: inherit; }
@@ -1249,11 +1250,11 @@
   .mais-materia { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); cursor: pointer; }
   .mais-materia:active { transform: scale(0.97); }
   .embutido { padding-top: 22px; }
-  .baralho { flex: 1; min-width: 0; min-height: 92px; padding: 12px 0; display: flex; align-items: center; gap: 20px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
-  .nome { flex: 1; min-width: 0; font-size: 19px; line-height: 1.25; font-weight: 680; font-stretch: 104%; letter-spacing: -0.008em; overflow-wrap: anywhere; }
-  .nome em { display: block; margin-top: 4px; font-style: normal; font-size: 14.5px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .baralho { flex: 1; min-width: 0; min-height: 92px; padding: 12px 0; display: flex; align-items: center; gap: 20px; border: 0; background: none; color: var(--tinta); font-size: 1rem; text-align: left; cursor: pointer; }
+  .nome { flex: 1; min-width: 0; font-size: 1.1875rem; line-height: 1.25; font-weight: 680; font-stretch: 104%; letter-spacing: -0.008em; overflow-wrap: anywhere; }
+  .nome em { display: block; margin-top: 4px; font-style: normal; font-size: 0.90625rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
   .macinho { position: relative; flex: none; width: 50px; height: 66px; }
-  .macinho i { position: absolute; inset: 2px; display: grid; place-items: center; padding-right: 7px; border: 2px solid var(--papel); border-radius: 9px; background: linear-gradient(var(--dobra), var(--dobra)) 100% 0 / 7px 100% no-repeat, var(--frente); color: var(--frente-texto); font-size: 17px; font-style: normal; font-weight: 740; font-stretch: 100%; letter-spacing: -0.03em; }
+  .macinho i { position: absolute; inset: 2px; display: grid; place-items: center; padding-right: 7px; border: 2px solid var(--papel); border-radius: 9px; background: linear-gradient(var(--dobra), var(--dobra)) 100% 0 / 7px 100% no-repeat, var(--frente); color: var(--frente-texto); font-size: 1.0625rem; font-style: normal; font-weight: 740; font-stretch: 100%; letter-spacing: -0.03em; }
   .macinho i:first-child { background: var(--lombada); }
   /* nada para hoje: a peça vazada */
   .vazio-hoje i { border-color: var(--campo); background: var(--papel); }
@@ -1262,11 +1263,11 @@
   .pe { display: grid; }
   .pe :global(.acao) { justify-content: space-between; font-weight: 640; }
   .pe .v-contorno { margin-bottom: 8px; }
-  .pe :global(.acao em) { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--grafite); }
+  .pe :global(.acao em) { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--grafite); }
   .pe :global(.acao .icone) { flex: none; color: var(--grafite); }
   .carregando { height: 40vh; }
   .intro-folha + .v-grande { margin-bottom: 8px; }
-  .intro-folha { margin: 0 0 16px; color: var(--grafite); font-size: 16px; }
+  .intro-folha { margin: 0 0 16px; color: var(--grafite); font-size: 1rem; }
 
   /* a busca: o campo preso no alto, a barra de ações embaixo */
   .busca-tela { max-width: var(--coluna); min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
@@ -1275,36 +1276,36 @@
   .topo-busca .v-busca { flex: 1; min-width: 0; min-height: 48px; }
   .topo-busca .v-busca::-webkit-search-cancel-button { display: none; }
   .achados { flex: 1; padding: 6px 22px 32px; }
-  .contagem { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin: 0 0 2px; font-size: 15px; color: var(--grafite); }
+  .contagem { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; min-height: 44px; margin: 0 0 2px; font-size: 0.9375rem; color: var(--grafite); }
   .elos { display: flex; gap: 18px; }
-  .ordem { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 15px; color: var(--grafite); }
-  .ordem select { min-height: 44px; padding: 0 8px; border: 1.5px solid var(--campo); border-radius: 11px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 620; }
+  .ordem { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 0.9375rem; color: var(--grafite); }
+  .ordem select { min-width: 0; min-height: 44px; padding: 0 8px; border: 1.5px solid var(--campo); border-radius: 11px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 620; }
   .lista { list-style: none; margin: 0 0 12px; padding: 0; }
   .lista li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--linha); }
-  .achado { flex: 1; min-width: 0; min-height: 72px; padding: 11px 0; display: flex; align-items: center; gap: 16px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
+  .achado { flex: 1; min-width: 0; min-height: 72px; padding: 11px 0; display: flex; align-items: center; gap: 16px; border: 0; background: none; color: var(--tinta); font-size: 1rem; text-align: left; cursor: pointer; }
   .dentro { flex: 1; min-width: 0; }
   .achado b, .achado em { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .achado b { font-weight: 640; }
-  .achado em { flex: 1; min-width: 0; font-style: normal; font-size: 15px; }
+  .achado em { flex: 1; min-width: 0; font-style: normal; font-size: 0.9375rem; }
   .baixo { display: flex; align-items: baseline; gap: 14px; margin-top: 2px; }
   .achado .baixo small { flex: none; margin: 0; }
-  .achado small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--grafite); }
+  .achado small { display: block; margin-top: 3px; font-size: 0.875rem; line-height: 1.4; color: var(--grafite); }
   mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
   @media (hover: hover) { .achado:hover { background: var(--ritmo-suave); } }
   .bandeira { display: inline-block; width: 9px; height: 12px; margin-right: 7px; border-radius: 2.5px; vertical-align: -1px; }
   small .bandeira { margin: 0 0 0 7px; }
   .lote { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
-  .lote button { min-width: 0; letter-spacing: -0.01em; min-height: 56px; padding: 0; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; background: none; color: var(--tinta); font-size: 14px; font-weight: 620; cursor: pointer; }
+  .lote button { min-width: 0; letter-spacing: -0.01em; min-height: 56px; padding: 0; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; background: none; color: var(--tinta); font-size: min(0.875rem, 4.375vw); font-weight: 620; cursor: pointer; }
   .lote button:disabled { color: var(--nevoa); cursor: default; }
   .lote :global(.icone) { color: var(--ritmo); }
   .lote button:disabled :global(.icone) { color: inherit; }
-  @media (max-width: 21.9em) { .lote { padding-inline: 6px; gap: 0; } .lote button { font-size: 13px; } }
+  @media (max-width: 21.9em) { .lote { padding-inline: 6px; gap: 0; } .lote button { font-size: min(0.8125rem, 4.06vw); } }
   .vazio { padding: 26px 0; }
-  .vazio strong { display: block; margin-bottom: 8px; font-size: 22px; line-height: 1.2; font-weight: 740; font-stretch: 108%; overflow-wrap: anywhere; }
+  .vazio strong { display: block; margin-bottom: 8px; font-size: 1.375rem; line-height: 1.2; font-weight: 740; font-stretch: 108%; overflow-wrap: anywhere; }
   .vazio p { margin: 0 0 20px; color: var(--grafite); }
   code { padding: 2px 6px; border-radius: 6px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 0.94em; font-weight: 600; }
   .exemplos { list-style: none; margin: 4px 0 0; padding: 0; }
-  .exemplos button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--grafite); font-size: 15px; text-align: left; cursor: pointer; }
+  .exemplos button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--grafite); font-size: 0.9375rem; text-align: left; cursor: pointer; }
   .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .par .v-contorno { min-height: 62px; }
 
@@ -1312,22 +1313,22 @@
   .mesa { display: flex; flex-direction: column; max-width: 2200px; padding: 40px var(--margem) 0; }
   .mesa.dentro { padding-top: 20px; }
   .mesa .abas-materia { flex: none; margin: -10px 0 18px; }
-  .mesa h1 { margin: 0 0 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 38px; line-height: 1.1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.024em; }
+  .mesa h1 { margin: 0 0 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: min(2.375rem, 11.88vw); line-height: 1.1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.024em; }
   .barra { flex: none; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
   .barra .v-busca { flex: 1 1 auto; max-width: 460px; height: 44px; min-height: 44px; margin: 0; padding-block: 0; }
   .barra .v-busca::-webkit-search-cancel-button { display: none; }
-  .quantos { flex: 1; min-width: max-content; color: var(--grafite); font-size: 15px; font-variant-numeric: tabular-nums; }
-  .barra .v-grande { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 22px; font-size: 16px; }
+  .quantos { flex: 1; min-width: max-content; color: var(--grafite); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .barra .v-grande { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 22px; font-size: 1rem; }
   .barra .mais-materia { width: 44px; height: 44px; border-radius: 11px; }
   .duas { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 600px); gap: clamp(28px, 2.6vw, 60px); }
   .tabela { min-height: 0; overflow-y: auto; margin-left: -12px; padding-bottom: 24px; }
   .titulos, .fila { display: grid; grid-template-columns: var(--colunas); align-items: center; gap: 18px; padding: 0 12px; }
   .titulos { position: sticky; top: 0; z-index: 2; background: var(--papel); border-bottom: 1px solid var(--linha-forte); }
-  .titulos button { min-height: 36px; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .titulos button { min-height: 36px; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
   .titulos button:hover, .titulos [aria-sort="ascending"] button, .titulos [aria-sort="descending"] button { color: var(--tinta); }
   .sentido { display: grid; transform: rotate(-90deg); }
   .sentido.desce { transform: rotate(90deg); }
-  .fila { min-height: 44px; border-bottom: 1px solid var(--linha); scroll-margin: 40px 0 8px; font-size: 15px; cursor: default; content-visibility: auto; contain-intrinsic-size: auto 45px; }
+  .fila { min-height: 44px; border-bottom: 1px solid var(--linha); scroll-margin: 40px 0 8px; font-size: 0.9375rem; cursor: default; content-visibility: auto; contain-intrinsic-size: auto 45px; }
   .fila > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fila b { font-weight: 620; }
   .fila span { color: var(--grafite); }
@@ -1354,8 +1355,8 @@
     .raiz .quieta { background: none; box-shadow: inset 0 0 0 2px var(--campo); color: var(--tinta); }
     .raiz .quieta::after { background: var(--superficie-2); }
     .raiz .baralho > :is(.macinho, :global(.icone)) { display: none; }
-    .raiz .nome { display: flex; flex-direction: column; font-size: 27px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
-    .raiz .nome em { margin-top: auto; padding-top: 20px; font-size: 15.5px; line-height: 1.35; color: inherit; }
+    .raiz .nome { display: flex; flex-direction: column; font-size: 1.6875rem; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+    .raiz .nome em { margin-top: auto; padding-top: 20px; font-size: 0.96875rem; line-height: 1.35; color: inherit; }
     .raiz .quieta em { color: var(--grafite); }
     @media (hover: hover) { .raiz .baralho:hover { background: var(--frente); } .raiz .quieta:hover { background: none; } .raiz .baralho:hover::after { transform: scaleX(1.5); } }
     .baralhos > :global(*) { grid-column: 1; max-width: none; }

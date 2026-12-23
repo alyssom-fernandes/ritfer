@@ -162,8 +162,8 @@
 </Exercicio>
 
 <style>
-  .grande { font-size: clamp(34px, 11vw, 44px); line-height: 1.04; }
-  .pede { margin: 0; font-size: 17px; font-weight: 700; color: var(--dobra); }
-  .porque { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 560; }
+  .grande { font-size: clamp(min(2.125rem, 10.63vw), 11vw, 2.75rem); line-height: 1.04; }
+  .pede { margin: 0; font-size: 1.0625rem; font-weight: 700; color: var(--dobra); }
+  .porque { margin: 0; font-size: 1.0625rem; line-height: 1.45; font-weight: 560; }
   .v-traducao b { color: var(--tinta); }
 </style>

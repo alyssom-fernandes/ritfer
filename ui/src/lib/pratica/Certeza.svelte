@@ -17,6 +17,6 @@
   title="Marque antes de responder quando tiver certeza (tecla C). Errar com certeza mostra o que mais vale rever."><i class="v-marca"></i>Tenho certeza</button>
 
 <style>
-  .certeza { justify-self: center; min-height: 48px; padding: 0 14px; display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 640; cursor: pointer; }
+  .certeza { justify-self: center; min-height: 48px; padding: 0 14px; display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 1rem; font-weight: 640; cursor: pointer; }
   .certeza[aria-checked="true"] { color: var(--tinta); }
 </style>

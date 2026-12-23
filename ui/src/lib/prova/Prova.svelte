@@ -213,32 +213,32 @@
   .quando { display: grid; gap: 14px; }
   .cartao { position: relative; display: grid; align-content: center; gap: 22px; min-height: 264px; padding: 28px 54px 28px 24px; overflow: hidden; border-radius: 20px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 38px) 0, 100% 0, 100% 100%, calc(100% - 20px) 100%); pointer-events: none; }
-  .cartao label { font-size: 36px; line-height: 1.08; font-weight: 730; font-stretch: 108%; letter-spacing: -0.024em; text-wrap: balance; }
-  .cartao input { width: 100%; max-width: 300px; min-height: 58px; padding: 0 16px; border: 2px solid color-mix(in srgb, currentColor 50%, transparent); border-radius: 14px; background: color-mix(in srgb, #000 18%, var(--frente)); color: inherit; font: inherit; font-size: 20px; font-weight: 640; color-scheme: dark; }
+  .cartao label { font-size: min(2.25rem, 11.25vw); line-height: 1.08; font-weight: 730; font-stretch: 108%; letter-spacing: -0.024em; text-wrap: balance; }
+  .cartao input { width: 100%; max-width: 300px; min-height: 58px; padding: 0 16px; border: 2px solid color-mix(in srgb, currentColor 50%, transparent); border-radius: 14px; background: color-mix(in srgb, #000 18%, var(--frente)); color: inherit; font: inherit; font-size: 1.25rem; font-weight: 640; color-scheme: dark; }
   .cartao input:focus-visible { outline: 3px solid var(--dobra); outline-offset: 2px; }
   .quando .v-apoio, .quando .v-erro, .previa p { margin: 0; }
   .previa { display: grid; gap: 10px; padding-top: 12px; }
-  .previa p { font-size: 16px; line-height: 1.4; }
+  .previa p { font-size: 1rem; line-height: 1.4; }
 
   .prova { display: grid; gap: 30px; }
   .esq { min-width: 0; display: grid; gap: 26px; align-content: start; }
-  header h2 { margin: 0; font-size: clamp(50px, 15vw, 64px); line-height: 0.98; font-weight: 760; font-stretch: 112%; letter-spacing: -0.035em; outline: 0; }
-  header p { margin: 10px 0 0; font-size: 18px; line-height: 1.35; font-weight: 560; }
+  header h2 { margin: 0; font-size: clamp(min(3.125rem, 15.63vw), 15vw, 4rem); line-height: 0.98; font-weight: 760; font-stretch: 112%; letter-spacing: -0.035em; outline: 0; }
+  header p { margin: 10px 0 0; font-size: 1.125rem; line-height: 1.35; font-weight: 560; }
   .elos { display: flex; gap: 22px; margin-top: 2px; }
   .acoes { display: grid; gap: 8px; }
   .acoes .v-grande { margin: 0; }
-  .feito { margin: 0; font-size: 18px; font-weight: 640; }
+  .feito { margin: 0; font-size: 1.125rem; font-weight: 640; }
   .dir { display: grid; gap: 22px; align-content: start; }
   .fatos { margin: 0; border-top: 1px solid var(--linha); }
   .fatos div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 52px; padding: 13px 0; border-bottom: 1px solid var(--linha); }
-  .fatos dt { font-size: 16px; font-weight: 580; }
-  .fatos small, .ritmo small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--grafite); }
-  .fatos dd { margin: 0; font-size: 24px; line-height: 1; font-weight: 720; font-stretch: 106%; letter-spacing: -0.02em; }
+  .fatos dt { font-size: 1rem; font-weight: 580; }
+  .fatos small, .ritmo small { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 500; color: var(--grafite); }
+  .fatos dd { margin: 0; font-size: 1.5rem; line-height: 1; font-weight: 720; font-stretch: 106%; letter-spacing: -0.02em; }
   .ritmo { display: grid; gap: 12px; }
-  .ritmo p, .depois, .final p { margin: 0; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+  .ritmo p, .depois, .final p { margin: 0; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
   .depois { color: var(--grafite); }
   .depois + .depois { margin-top: -12px; }
-  .final b { font-size: 30px; line-height: 1; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
+  .final b { font-size: min(1.875rem, 9.38vw); line-height: 1; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
   .fio { position: relative; display: block; height: 7px; margin-top: 12px; border-radius: 4px; background: var(--linha); overflow: hidden; }
   .fio i { position: absolute; inset: 0; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
 
@@ -248,28 +248,29 @@
      toque em qualquer ponto abre os cartões dele */
   .prova { --visto: color-mix(in srgb, var(--marca) 38%, var(--linha)); }
   .assuntos { min-width: 0; --colunas: minmax(0, 1fr) repeat(3, auto); --larga: 58px; }
-  .assuntos h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; text-wrap: balance; }
+  .assuntos h3 { margin: 0 0 6px; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; text-wrap: balance; }
   .colunas, .assuntos li { display: grid; grid-template-columns: var(--colunas); align-items: center; }
   .colunas span, .assuntos li > b, .total { min-width: var(--larga); text-align: right; white-space: nowrap; }
   .colunas span:first-child { grid-column: -4; }
-  .colunas { min-height: 30px; font-size: 14px; color: var(--grafite); }
+  .colunas { min-height: 30px; font-size: 0.875rem; color: var(--grafite); }
   .colunas .firme::before, .colunas .visto::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: var(--marca); }
   .colunas .visto::before { background: var(--visto); }
   .assuntos ul { margin: 0; padding: 0; list-style: none; }
   .assuntos li { position: relative; min-height: 56px; }
-  .assuntos button { min-height: 44px; padding: 10px 12px 12px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 1.3; font-weight: 600; text-align: left; cursor: pointer; }
+  .assuntos button { min-height: 44px; padding: 10px 12px 12px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; line-height: 1.3; font-weight: 600; text-align: left; cursor: pointer; }
   .assuntos button::after { content: ""; position: absolute; inset: 0; }
   .assuntos button:focus-visible { outline: 0; }
   .assuntos button:focus-visible::after { outline: 2.5px solid var(--foco); outline-offset: 2px; border-radius: 8px; }
-  .assuntos b, .total { font-size: 16px; font-weight: 680; }
+  .assuntos b, .total { font-size: 1rem; font-weight: 680; }
   .total { font-weight: 500; color: var(--grafite); }
   .assuntos .fio { position: absolute; inset: auto 0 0; height: 4px; margin: 0; border-radius: 2px; }
   @media (hover: hover) { .assuntos li:hover { background: var(--superficie-2); } }
   /* 320 px: os números se apertam para "fundamentais" caber inteira no nome */
   @media (max-width: 21.875em) {
     .assuntos { --larga: 50px; }
-    .assuntos button { padding-right: 8px; font-size: 15px; }
-    .colunas { font-size: 13px; }
+    .assuntos button { padding-right: 8px; font-size: min(0.9375rem, 4.69vw); }
+    .colunas { font-size: min(0.8125rem, 4.06vw); }
+    .assuntos b, .total { font-size: min(1rem, 5vw); }
     .colunas .firme::before, .colunas .visto::before { width: 7px; height: 7px; margin-right: 4px; }
   }
 
@@ -288,11 +289,11 @@
     .quando .v-quieto, .acoes .v-quieto { justify-self: start; width: auto; }
     .cartao { min-height: 340px; padding: 40px 84px 40px 44px; }
     .cartao::after { clip-path: polygon(calc(100% - 52px) 0, 100% 0, 100% 100%, calc(100% - 28px) 100%); }
-    .cartao label { font-size: 50px; }
+    .cartao label { font-size: 3.125rem; }
     .prova { grid-template-columns: minmax(0, 1fr) clamp(300px, 25vw, 460px); gap: 0 clamp(40px, 5vw, 110px); align-items: start; }
     .esq { gap: 34px; }
     header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 0 26px; }
-    header h2 { grid-row: 1 / 3; font-size: clamp(72px, 6.4vw, 124px); }
+    header h2 { grid-row: 1 / 3; font-size: clamp(4.5rem, 6.4vw, 7.75rem); }
     header p { margin: 0; align-self: end; }
     .elos { align-self: start; margin-bottom: 6px; }
     .dir { padding-top: 6px; }

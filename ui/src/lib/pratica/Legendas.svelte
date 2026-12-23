@@ -207,15 +207,15 @@
   .falas { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; }
   .falas li { display: grid; grid-template-columns: 52px 1fr; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--linha); align-items: start; }
   .falas li.agora { font-weight: 680; }
-  .tempo { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  .tempo { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 0.875rem; text-align: left; cursor: pointer; }
   .tempo:disabled { cursor: default; }
-  .txt { display: grid; gap: 2px; padding: 9px 0; font-size: 18px; line-height: 1.45; }
+  .txt { display: grid; gap: 2px; padding: 9px 0; font-size: 1.125rem; line-height: 1.45; }
   .w { cursor: pointer; }
   .w:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .pt { color: var(--grafite); font-size: 15px; font-weight: 500; }
+  .pt { color: var(--grafite); font-size: 0.9375rem; font-weight: 500; }
   .oculta { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0; }
-  .palavra { font-size: 26px; }
-  small { font-size: 15px; font-weight: 500; color: var(--grafite); }
-  .sentido { margin: 0; font-size: 17px; font-weight: 600; }
+  .palavra { font-size: min(1.625rem, 8.13vw); }
+  small { font-size: 0.9375rem; font-weight: 500; color: var(--grafite); }
+  .sentido { margin: 0; font-size: 1.0625rem; font-weight: 600; }
   @media (min-width: 68.75em) { .v-secao:first-child { padding-top: 0; border: 0; } }
 </style>

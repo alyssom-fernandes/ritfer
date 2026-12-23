@@ -184,7 +184,7 @@
 </Exercicio>
 
 <style>
-  .degraus { margin: 0; display: flex; align-items: flex-end; gap: 4px; font-size: 16px; font-weight: 660; color: var(--grafite); }
+  .degraus { margin: 0; display: flex; align-items: flex-end; gap: 4px; font-size: 1rem; font-weight: 660; color: var(--grafite); }
   .degraus i { width: 13px; height: var(--h); border: 2px solid var(--campo); border-radius: 4px; }
   .degraus .feito, .degraus .agora { background: var(--dobra); border-color: var(--dobra); }
   .degraus span { margin-left: 8px; line-height: 1; }

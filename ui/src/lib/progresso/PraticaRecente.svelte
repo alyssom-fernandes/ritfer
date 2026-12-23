@@ -26,10 +26,10 @@
 
 <style>
   section + section { margin-top: 22px; }
-  .total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 10px 0 0; font-size: 15px; color: var(--grafite); }
-  .total b { color: var(--tinta); font-size: 17px; font-weight: 660; }
+  .total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 10px 0 0; font-size: 0.9375rem; color: var(--grafite); }
+  .total b { color: var(--tinta); font-size: 1.0625rem; font-weight: 660; }
   ul { list-style: none; margin: 8px 0 0; padding: 0; }
-  li { display: grid; grid-template-columns: minmax(0, 1fr) 40% 44px; align-items: center; gap: 14px; min-height: 36px; font-size: 15px; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) 40% 44px; align-items: center; gap: 14px; min-height: 36px; font-size: 0.9375rem; }
   li > i { height: 6px; border-radius: 2px; background: var(--superficie-2); overflow: hidden; }
   li > i > i { display: block; height: 100%; border-radius: 2px; background: var(--peca); }
   li b { font-weight: 660; text-align: right; }

@@ -74,10 +74,10 @@ for (const [w, h] of LARGURAS) {
   }
   const larga = (p) => p.evaluate(() => {
     const d = document.documentElement, o = [];
-    if (d.scrollWidth > innerWidth + 1) o.push(`página larga: ${d.scrollWidth} em ${innerWidth}`);
+    if (d.scrollWidth > document.documentElement.clientWidth + 1) o.push(`página larga: ${d.scrollWidth} em ${document.documentElement.clientWidth}`);
     for (const b of document.querySelectorAll("main button, main input, main select, main summary")) {
       const r = b.getBoundingClientRect(); if (!r.width || getComputedStyle(b).visibility === "hidden") continue;
-      if (r.right > innerWidth + 1 || r.left < -1) o.push(`fora da tela: "${(b.textContent || b.getAttribute("aria-label") || b.type).trim().slice(0, 30)}"`);
+      if (r.right > document.documentElement.clientWidth + 1 || r.left < -1) o.push(`fora da tela: "${(b.textContent || b.getAttribute("aria-label") || b.type).trim().slice(0, 30)}"`);
       // alvo de toque: a altura do botão (um texto corrido com botão no meio tem a linha inteira como alvo)
       if (matchMedia("(pointer: coarse)").matches && r.height < 43.5 && !b.closest(".dica, p") && !/checkbox|radio|file|range/.test(b.type) && b.tagName !== "INPUT") o.push(`alvo de ${Math.round(r.height)} px: "${b.textContent.trim().slice(0, 30)}"`);
     }

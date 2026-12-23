@@ -60,14 +60,14 @@ const respostas = () => p.evaluate(() => window.respostas);
 /** o que passa da tela, o que é pequeno demais para o dedo, o texto cortado */
 const medir = (toque) => p.evaluate((toque) => {
   const de = document.documentElement, out = [];
-  if (de.scrollWidth > innerWidth) out.push(`largura ${de.scrollWidth} > ${innerWidth}`);
+  if (de.scrollWidth > document.documentElement.clientWidth) out.push(`largura ${de.scrollWidth} > ${document.documentElement.clientWidth}`);
   if (de.scrollHeight > innerHeight + 1) out.push(`altura ${de.scrollHeight} > ${innerHeight}`);
   for (const b of document.querySelectorAll(".v-ex button")) {
     if (b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue;
     const r = b.getBoundingClientRect();
     if (!r.width) continue;
     if (toque && (r.width < 43.9 || r.height < 43.9) && !b.closest(".dica") && !b.className.includes("dica")) out.push(`alvo ${Math.round(r.width)}×${Math.round(r.height)} "${b.textContent.trim().slice(0, 20)}"`);
-    if (r.left < -0.5 || r.right > innerWidth + 0.5) out.push(`fora da tela "${b.textContent.trim().slice(0, 20)}"`);
+    if (r.left < -0.5 || r.right > document.documentElement.clientWidth + 0.5) out.push(`fora da tela "${b.textContent.trim().slice(0, 20)}"`);
     if (!b.closest(".cab") && b.scrollWidth > b.clientWidth + 1) out.push(`texto passa do botão "${b.textContent.trim().slice(0, 30)}"`);
   }
   return out;

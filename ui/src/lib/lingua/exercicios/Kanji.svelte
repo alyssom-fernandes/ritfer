@@ -88,20 +88,20 @@
 <style>
   .meio { justify-items: center; }
   .frase { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
-  .frase button { position: relative; min-height: 60px; min-width: 52px; padding: 8px 14px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 25px; font-weight: 640; line-height: 1.2; cursor: pointer; }
+  .frase button { position: relative; min-height: 60px; min-width: 52px; padding: 8px 14px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 1.5625rem; font-weight: 640; line-height: 1.2; cursor: pointer; }
   .frase button:active { transform: scale(0.98); }
   .frase .foi { background: none; box-shadow: inset 0 0 0 1px var(--linha); color: var(--grafite); }
   @media (hover: hover) { .frase button:not(.foi):hover { background: color-mix(in srgb, var(--tinta) 24%, var(--frente)); } }
   .frase kbd { margin-right: 8px; color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
   @media (pointer: coarse), (max-width: 45em) { .frase kbd { display: none; } }
   .cabeca, .uso { display: grid; gap: 2px; }
-  .px :global(.px-palavra.kj.kj.kj) { font-size: clamp(36px, calc(var(--alto, 100dvh) * 0.065), 56px); line-height: 1.7; }
-  .px-frente :global(.px-palavra.px-palavra.px-palavra.px-palavra) { font-size: clamp(40px, calc(var(--alto, 100dvh) * 0.075), 60px); }
-  .fala { margin: 0; font-size: 22px; font-weight: 640; }
-  .outra { margin: 0; font-size: 16px; color: var(--grafite); }
-  .outra span { color: var(--tinta); font-size: 19px; font-weight: 660; }
+  .px :global(.px-palavra.kj.kj.kj) { font-size: clamp(min(2.25rem, 11.25vw), calc(var(--alto, 100dvh) * 0.065), 3.5rem); line-height: 1.7; }
+  .px-frente :global(.px-palavra.px-palavra.px-palavra.px-palavra) { font-size: clamp(min(2.5rem, 12.5vw), calc(var(--alto, 100dvh) * 0.075), 3.75rem); }
+  .fala { margin: 0; font-size: 1.375rem; font-weight: 640; }
+  .outra { margin: 0; font-size: 1rem; color: var(--grafite); }
+  .outra span { color: var(--tinta); font-size: 1.1875rem; font-weight: 660; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .dois > button { padding-inline: 8px; }
   .escreva { width: auto; min-height: 62px; }
-  @media (max-height: 38.75em), (max-width: 22.5em) { .fala { font-size: 19px; } .outra { font-size: 15px; } .outra span { font-size: 17px; } .frase button { min-height: 52px; font-size: 21px; padding-inline: 11px; } }
+  @media (max-height: 38.75em), (max-width: 22.5em) { .fala { font-size: 1.1875rem; } .outra { font-size: 0.9375rem; } .outra span { font-size: 1.0625rem; } .frase button { min-height: 52px; font-size: 1.3125rem; padding-inline: 11px; } }
 </style>

@@ -109,11 +109,11 @@
 <style>
   .v-ex { max-width: 560px; min-height: var(--alto, 100dvh); margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
   .cab { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); gap: 4px; align-items: center; padding: 8px 10px 0; }
-  .cab button { min-width: 44px; height: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
+  .cab button { min-width: 44px; height: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 1rem; font-weight: 620; cursor: pointer; }
   @media (hover: hover) { .cab button:hover { color: var(--tinta); background: var(--ritmo-suave); } }
   .cab .volta { justify-self: start; white-space: nowrap; }
   .cab .som { justify-self: end; }
-  h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 15px; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
+  h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 0.9375rem; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px 22px 0; }
   .pecas { flex: 0 1 auto; min-width: 0; display: flex; gap: 7px; }
   .pecas .peca { flex: 0 1 11px; min-width: 0; }
@@ -122,8 +122,8 @@
   .peca.feita { transform: none; }
   .fio { flex: 1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
-  .n { margin-left: auto; padding-left: 8px; font-size: 14px; color: var(--grafite); white-space: nowrap; }
-  .sem-som { margin: 12px 22px 0; padding: 10px 16px 2px; border-radius: 13px; background: var(--superficie); font-size: 16px; line-height: 1.4; }
+  .n { margin-left: auto; padding-left: 8px; font-size: 0.875rem; color: var(--grafite); white-space: nowrap; }
+  .sem-som { margin: 12px 22px 0; padding: 10px 16px 2px; border-radius: 13px; background: var(--superficie); font-size: 1rem; line-height: 1.4; }
   .sem-som p { margin: 0; }
   .sem-som div { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .corpo-ex { flex: 1; padding: 26px 22px 0; }
@@ -141,13 +141,13 @@
     .trilho { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 60px; right: 104px; min-height: 44px; padding: 0; }
     .pecas { gap: 4px; }
     .corpo-ex:has(> :global(.mesa)) { padding-top: 8px; }
-    .sem-som { margin-top: 6px; padding: 6px 14px 0; font-size: 15px; line-height: 1.3; }
+    .sem-som { margin-top: 6px; padding: 6px 14px 0; font-size: 0.9375rem; line-height: 1.3; }
   }
   /* no computador, a tela inteira é do exercício: o topo vai de ponta a ponta, com o andamento à direita */
   @media (min-width: 68.75em) {
     .v-ex { position: relative; max-width: none; min-height: 100dvh; padding: 0 0 32px; }
     .cab { grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px; padding: 14px 32px 0; }
-    h1 { justify-content: flex-start; padding-right: 480px; font-size: 16px; font-weight: 700; text-align: left; }
+    h1 { justify-content: flex-start; padding-right: 480px; font-size: 1rem; font-weight: 700; text-align: left; }
     .trilho { position: absolute; top: 14px; right: 88px; min-height: 44px; padding: 0; }
     .muitas .peca { flex: none; width: 11px; height: 16px; }
     .fio { flex: none; width: 200px; }

@@ -285,7 +285,7 @@
   /* os sete dias numa linha a partir de 375 px, com alvo de 44 px; no celular menor, duas linhas.
      São as fichas de Praticar (Sem som, Sem microfone): cinza cheio, sem contorno; a marcada enche */
   .dias-semana { display: flex; flex-wrap: wrap; gap: 4px; max-width: 460px; }
-  .dia { flex: 1 0 44px; max-width: 64px; min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
+  .dia { flex: 1 0 44px; max-width: 64px; min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
   .dia[aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
   .dia:disabled { cursor: progress; opacity: 0.7; }
 </style>

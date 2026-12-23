@@ -161,9 +161,9 @@
   .do-anki { position: absolute; top: -40px; right: 22px; }
   summary { min-height: 44px; display: flex; align-items: center; list-style: none; font-weight: 660; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
-  h1 { margin: 0; font-size: 31px; line-height: 1.08; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
+  h1 { margin: 0; font-size: min(1.9375rem, 9.69vw); line-height: 1.08; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
   h1:focus { outline: none; }
-  header p { margin: 7px 0 0; font-size: 16px; color: var(--grafite); }
+  header p { margin: 7px 0 0; font-size: 1rem; color: var(--grafite); }
   .mesa { --alto: clamp(150px, 23dvh, 230px); padding: 4px 8px 12px; }
   form { flex: 1; display: flex; flex-direction: column; gap: 12px; }
   ul { list-style: none; margin: 0; padding: 0; }
@@ -174,32 +174,32 @@
   .peca { flex: none; width: 20px; height: 28px; border: 2px solid var(--campo); border-radius: 5px; transition: background-color 140ms, border-color 140ms, rotate 220ms var(--mola); }
   .linha input:checked + .peca { border-color: var(--marca); background: var(--marca); rotate: 5deg; }
   .linha input:focus-visible + .peca { outline: 2px solid var(--foco); outline-offset: 3px; }
-  .nome { flex: 1; font-size: 18px; font-weight: 640; }
-  .lado { font-size: 14.5px; color: var(--grafite); }
-  .qual { scroll-margin-bottom: 150px; width: 100%; min-height: 54px; margin: 2px 0 12px; padding: 12px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 16px; }
+  .nome { flex: 1; font-size: 1.125rem; font-weight: 640; }
+  .lado { font-size: 0.90625rem; color: var(--grafite); }
+  .qual { scroll-margin-bottom: 150px; width: 100%; min-height: 54px; margin: 2px 0 12px; padding: 12px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 1rem; }
   .qual:focus-visible { outline: 2px solid var(--foco); border-color: var(--foco); }
   .qual::placeholder { color: var(--grafite); opacity: 1; }
   .v-erro { margin: 0; }
   /* o botão fica no polegar, com a lista rolando por trás */
   .pe { position: sticky; bottom: 0; z-index: 2; margin: auto -22px 0; padding: 10px 22px calc(10px + env(safe-area-inset-bottom)); background: var(--papel); }
-  .vindo { min-height: 62px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; font-size: 15px; color: var(--grafite); }
+  .vindo { min-height: 62px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; font-size: 0.9375rem; color: var(--grafite); }
   .vindo progress { grid-column: 1 / -1; width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--superficie-2); }
   .vindo progress::-webkit-progress-bar { background: var(--superficie-2); }
   .vindo progress::-webkit-progress-value { background: var(--marca); transition: width 140ms linear; }
   .vindo progress::-moz-progress-bar { background: var(--marca); }
   .caminhos { display: grid; gap: 10px; }
   .caminhos .v-erro { margin-top: 6px; }
-  @media (max-width: 56.24em) and (max-height: 40em) { .mesa { --alto: 128px; --letra: 21px; } .boas-vindas { gap: 14px; } }
+  @media (max-width: 56.24em) and (max-height: 40em) { .mesa { --alto: 128px; --letra: 1.3125rem; } .boas-vindas { gap: 14px; } }
   @media (min-width: 56.25em) {
     .boas-vindas { max-width: 1240px; min-height: calc(100dvh - 90px); padding: 0 var(--margem) 40px; display: grid; grid-template: "titulo mesa" auto "lista mesa" auto / minmax(0, 430px) minmax(0, 1fr); align-content: center; gap: 30px clamp(56px, 7vw, 120px); }
     .do-anki { position: fixed; top: 13px; right: 22px; }
     header { grid-area: titulo; align-self: end; }
-    h1 { font-size: clamp(38px, 3.4vw, 54px); }
-    header p { font-size: 18px; margin-top: 12px; }
+    h1 { font-size: clamp(2.375rem, 3.4vw, 3.375rem); }
+    header p { font-size: 1.125rem; margin-top: 12px; }
     form, .caminhos { grid-area: lista; align-self: start; }
-    .mesa { grid-area: mesa; align-self: center; --alto: clamp(300px, 52dvh, 560px); --letra: clamp(38px, 3.6vw, 60px); padding: 20px 24px 28px 0; }
+    .mesa { grid-area: mesa; align-self: center; --alto: clamp(300px, 52dvh, 560px); --letra: clamp(2.375rem, 3.6vw, 3.75rem); padding: 20px 24px 28px 0; }
     .mesa :global(.folha) { padding: 38px 84px 30px 38px; border-radius: 24px; }
-    .mesa :global(.pe) { font-size: 17px; }
+    .mesa :global(.pe) { font-size: 1.0625rem; }
     .linha { min-height: 54px; }
     .linha:hover .peca { border-color: var(--tinta); }
     .linha:hover input:checked + .peca { border-color: var(--marca); }

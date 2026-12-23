@@ -122,7 +122,7 @@
 <style>
   /* o título da área e as abas; o conteúdo começa logo abaixo */
   .faixa { max-width: var(--coluna); margin: 0 auto; padding: 14px 22px 0; }
-  .faixa h1 { margin: 6px 0 8px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
+  .faixa h1 { margin: 6px 0 8px; font-size: min(1.9375rem, 9.69vw); line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
   .faixa h1 span { font-weight: 420; color: var(--grafite); }
   .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
   /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */
@@ -131,6 +131,6 @@
   .sem-aba p { margin: 0; }
   @media (min-width: 68.75em) {
     .faixa { max-width: none; margin: 0; padding: 40px var(--margem) 0; }
-    .faixa h1 { font-size: 38px; }
+    .faixa h1 { font-size: 2.375rem; }
   }
 </style>

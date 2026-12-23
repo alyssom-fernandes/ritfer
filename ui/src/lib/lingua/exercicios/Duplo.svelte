@@ -92,16 +92,16 @@
   .passo { display: grid; min-height: 194px; }
   .passo :global(.v-ops) { max-width: none; }
   .passo.dois :global(.v-ops) { grid-template-columns: 1fr; }
-  .passo.dois :global(.v-ops > button) { min-height: 62px; font-size: 20px; }
+  .passo.dois :global(.v-ops > button) { min-height: 62px; font-size: 1.25rem; }
   .segunda { display: grid; gap: 6px; outline: none; }
-  .porque { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 740; font-stretch: 107%; }
-  .lema { display: inline-block; margin-right: 4px; padding: 3px 10px; border-radius: 9px; background: var(--superficie-2); font-size: 19px; white-space: nowrap; }
+  .porque { margin: 0; font-size: 1.375rem; line-height: 1.2; font-weight: 740; font-stretch: 107%; }
+  .lema { display: inline-block; margin-right: 4px; padding: 3px 10px; border-radius: 9px; background: var(--superficie-2); font-size: 1.1875rem; white-space: nowrap; }
   .motivo { margin: 0; }
-  .motivo span { display: inline-block; padding: 5px 11px; border-radius: 9px; background: var(--superficie-2); font-size: 16px; line-height: 1.3; font-weight: 700; }
+  .motivo span { display: inline-block; padding: 5px 11px; border-radius: 9px; background: var(--superficie-2); font-size: 1rem; line-height: 1.3; font-weight: 700; }
   @media (prefers-reduced-motion: no-preference) {
     .segunda, .passo.segundo > :global(*) { animation: px-entra 240ms var(--curva-entrada); }
     @keyframes px-entra { from { opacity: 0; transform: translateY(8px); } }
   }
-  @media (max-height: 43.75em) { .passo { min-height: 176px; } .passo.dois :global(.v-ops > button) { min-height: 56px; } .papel > :global(.v-frase.v-frase) { --maior: 27px; } }
-  @media (max-height: 38.75em), (max-width: 22.5em) { .passo { min-height: 164px; } .passo.dois :global(.v-ops > button) { min-height: 52px; font-size: 18px; } }
+  @media (max-height: 43.75em) { .passo { min-height: 176px; } .passo.dois :global(.v-ops > button) { min-height: 56px; } .papel > :global(.v-frase.v-frase) { --maior: min(1.6875rem, 8.44vw); } }
+  @media (max-height: 38.75em), (max-width: 22.5em) { .passo { min-height: 164px; } .passo.dois :global(.v-ops > button) { min-height: 52px; font-size: 1.125rem; } }
 </style>

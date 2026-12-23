@@ -83,18 +83,18 @@
 
 <style>
   /* quem pergunta fala mais baixo que a resposta, que é onde a pessoa trabalha */
-  .conversa { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--grafite); text-wrap: balance; }
-  .px .conversa { margin-bottom: -6px; font-size: 17px; }
-  @media (min-width: 68.75em) { .conversa { font-size: 26px; } .px .conversa { font-size: 21px; } }
+  .conversa { margin: 0; font-size: 1.25rem; line-height: 1.3; font-weight: 600; color: var(--grafite); text-wrap: balance; }
+  .px .conversa { margin-bottom: -6px; font-size: 1.0625rem; }
+  @media (min-width: 68.75em) { .conversa { font-size: 1.625rem; } .px .conversa { font-size: 1.3125rem; } }
   .px-par { width: 100%; padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; border: 0; border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
   .px-par > span { min-width: 0; display: grid; gap: 1px; }
   .px-par :global(.icone) { flex: none; margin-top: 1px; color: var(--grafite); }
-  .px-par small { font-size: 14px; line-height: 1.35; color: var(--grafite); }
-  .px-par b { font-size: 18px; line-height: 1.3; font-weight: 740; font-stretch: 105%; }
-  .exemplo { font-size: 15px; line-height: 1.35; }
+  .px-par small { font-size: 0.875rem; line-height: 1.35; color: var(--grafite); }
+  .px-par b { font-size: 1.125rem; line-height: 1.3; font-weight: 740; font-stretch: 105%; }
+  .exemplo { font-size: 0.9375rem; line-height: 1.35; }
   @media (hover: hover) { .px-par:hover { background: var(--superficie-2); } }
   .v-traducao b { color: var(--tinta); font-weight: 720; }
   /* iPhone SE: com a segunda palavra no verso, ou pergunta e frase na frente, a letra cede espaço para caber sem rolar */
-  @media (max-height: 43.75em) { .px:has(.px-par) > :global(.px-frase.v-frase) { --maior: 30px; } .px-frente.duas > :global(.v-frase.v-frase) { --maior: 27px; } .px-par { padding: 9px 12px; } }
-  @media (max-height: 38.75em), (max-width: 22.5em) { .conversa { font-size: 18px; } .px .conversa { font-size: 16px; } .px-par { padding: 8px 10px; gap: 8px; } .px-par b { font-size: 16px; } .px-par small { font-size: 13px; } .exemplo { font-size: 14px; } }
+  @media (max-height: 43.75em) { .px:has(.px-par) > :global(.px-frase.v-frase) { --maior: min(1.875rem, 9.38vw); } .px-frente.duas > :global(.v-frase.v-frase) { --maior: min(1.6875rem, 8.44vw); } .px-par { padding: 9px 12px; } }
+  @media (max-height: 38.75em), (max-width: 22.5em) { .conversa { font-size: 1.125rem; } .px .conversa { font-size: 1rem; } .px-par { padding: 8px 10px; gap: 8px; } .px-par b { font-size: 1rem; } .px-par small { font-size: 0.8125rem; } .exemplo { font-size: 0.875rem; } }
 </style>

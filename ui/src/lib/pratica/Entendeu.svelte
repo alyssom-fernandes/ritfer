@@ -112,8 +112,8 @@
 
 <style>
   .titulo { font-weight: 680; }
-  .v-ia .v-credito { font-size: 14.5px; }
-  .v-ia .dita { font-size: 19px; line-height: 1.5; font-weight: 600; }
+  .v-ia .v-credito { font-size: 0.90625rem; }
+  .v-ia .dita { font-size: 1.1875rem; line-height: 1.5; font-weight: 600; }
   .perdida { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .v-ia > .botao { justify-self: start; }
 </style>

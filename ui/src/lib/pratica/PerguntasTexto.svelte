@@ -99,7 +99,7 @@
   .perguntas :global(.cartao) { min-height: max(260px, calc(var(--alto, 100dvh) - 480px)); }
   .lacuna { display: inline-block; min-width: 3em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
   .v-frase b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-  .montadas { margin: 0; padding: 0 0 0 1.4em; font-size: 18px; line-height: 1.4; font-weight: 580; }
+  .montadas { margin: 0; padding: 0 0 0 1.4em; font-size: 1.125rem; line-height: 1.4; font-weight: 580; }
   .montadas li { padding: 7px 0 7px 4px; }
   .montadas button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .montadas li::marker { color: var(--grafite); }

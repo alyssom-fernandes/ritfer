@@ -59,17 +59,17 @@
     .retas .feita { animation: enche 200ms var(--mola) calc(120ms + var(--k) * 60ms) backwards; }
     @keyframes enche { from { background: transparent; border-color: var(--campo); transform: scale(0.92); } }
   }
-  h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; font-stretch: 107%; letter-spacing: -0.012em; text-wrap: balance; }
-  strong { display: block; margin-bottom: 6px; font-size: clamp(64px, 20vw, 88px); line-height: 0.95; font-weight: 760; font-stretch: 112%; letter-spacing: -0.045em; }
+  h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-stretch: 107%; letter-spacing: -0.012em; text-wrap: balance; }
+  strong { display: block; margin-bottom: 6px; font-size: clamp(min(4rem, 20vw), 20vw, 5.5rem); line-height: 0.95; font-weight: 760; font-stretch: 112%; letter-spacing: -0.045em; }
   /* o verso das que escaparam: a mesma cor da resposta */
   .rever { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 4px; }
-  .rever li { padding: 12px 16px; border-radius: 6px; background: var(--verso); color: var(--verso-texto); font-size: 17px; line-height: 1.35; font-weight: 600; box-shadow: 0 0 0 1px var(--linha); }
+  .rever li { padding: 12px 16px; border-radius: 6px; background: var(--verso); color: var(--verso-texto); font-size: 1.0625rem; line-height: 1.35; font-weight: 600; box-shadow: 0 0 0 1px var(--linha); }
   .rever li:first-child { border-radius: 16px 16px 6px 6px; }
   .rever li:last-child { border-radius: 6px 6px 16px 16px; }
   .rever li:only-child { border-radius: 16px; }
-  .mais { margin: 8px 0 0; font-size: 15px; color: var(--grafite); }
+  .mais { margin: 8px 0 0; font-size: 0.9375rem; color: var(--grafite); }
   .texto { display: grid; gap: 10px; margin-top: 14px; }
-  .texto :global(p) { margin: 0; font-size: 16.5px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
+  .texto :global(p) { margin: 0; font-size: 1.03125rem; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
   .acoes-fim { display: grid; gap: 4px; }
   @media (min-width: 45em) { .fim { min-height: 0; max-width: 620px; width: 100%; margin: 0 auto; } .meio { padding: 30px 0 10px; } }
 </style>

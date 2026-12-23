@@ -112,6 +112,6 @@
   .en { font-size: var(--t1); }
   .pt, .nota, .credito { color: var(--grafite); font-size: var(--t-1); }
   .linha { display: flex; gap: var(--e2); flex-wrap: wrap; align-items: center; }
-  .mini { min-height: 44px; font: inherit; font-size: 15px; font-weight: 640; border: 0; background: none; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; padding: 0 6px; }
+  .mini { min-height: 44px; font: inherit; font-size: 0.9375rem; font-weight: 640; border: 0; background: none; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; padding: 0 6px; }
   .mini-b { min-height: 44px; font: inherit; font-weight: 640; border: 1.5px solid var(--campo); background: none; color: var(--tinta); border-radius: var(--r-controle); padding: 0 14px; cursor: pointer; }
 </style>

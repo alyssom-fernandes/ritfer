@@ -57,9 +57,9 @@ for (const [w, h] of LARGURAS) {
   /** o que não cabe: a página larga, o botão fora da tela, a mesa que rola */
   const medir = (rola) => p.evaluate((rola) => {
     const d = document.documentElement, o = [];
-    if (d.scrollWidth > innerWidth + 1) o.push(`página larga: ${d.scrollWidth}`);
+    if (d.scrollWidth > document.documentElement.clientWidth + 1) o.push(`página larga: ${d.scrollWidth}`);
     if (!rola && d.scrollHeight > innerHeight + 1) o.push(`a tela rola: ${d.scrollHeight} em ${innerHeight} (${[".cab", ".trilho", ".mesa", ".cartao", ".lado.frente > *", ".v-montada", ".pe", ".depois"].map((s) => { const e = document.querySelector(`.v-ex ${s}`); return e ? `${s} ${Math.round(e.getBoundingClientRect().top)}+${Math.round(e.getBoundingClientRect().height)}` : ""; }).filter(Boolean).join(", ")})`);
-    for (const b of document.querySelectorAll(".v-ex button")) { const r = b.getBoundingClientRect(); if (!r.width || b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue; if (r.right > innerWidth + 1 || r.left < -1) o.push(`fora da tela "${b.textContent.trim().slice(0, 24)}"`); if (!rola && b.matches(".v-grande") && r.bottom > innerHeight + 1) o.push(`botão abaixo da tela "${b.textContent.trim().slice(0, 24)}"`); }
+    for (const b of document.querySelectorAll(".v-ex button")) { const r = b.getBoundingClientRect(); if (!r.width || b.closest("[inert], [aria-hidden=true]") || getComputedStyle(b).visibility === "hidden") continue; if (r.right > document.documentElement.clientWidth + 1 || r.left < -1) o.push(`fora da tela "${b.textContent.trim().slice(0, 24)}"`); if (!rola && b.matches(".v-grande") && r.bottom > innerHeight + 1) o.push(`botão abaixo da tela "${b.textContent.trim().slice(0, 24)}"`); }
     return o;
   }, rola);
 
@@ -204,7 +204,7 @@ for (const [w, h] of LARGURAS) {
     if (!celular) { await p.keyboard.press("ArrowDown"); if (!(await p.evaluate(() => document.activeElement?.matches(".linha")))) return "a seta não desce do cartão para a linha seguinte"; }
     if (celular) { await clicar(p.locator(".escolher summary")); if (!(await p.locator(".escolher .passos button").count())) return "sem os exercícios da capacidade"; }
     else if (!(await p.locator("aside .passos button").count()) || !(await p.locator("aside .texto").count())) return "sem os exercícios e o texto ao lado";
-    return (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) ? "a página ficou larga" : "";
+    return (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)) ? "a página ficou larga" : "";
   });
   await ctx?.close();
 }

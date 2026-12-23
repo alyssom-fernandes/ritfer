@@ -669,11 +669,11 @@
   .convite { position: relative; overflow: hidden; margin: 0 0 28px; padding: 22px 52px 22px 24px; border-radius: 22px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); --marca: var(--ir); --marca-tinta: var(--ir-texto); --tinta: var(--frente-texto); }
   .convite::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
   .convite .acoes { display: flex; align-items: center; gap: 8px 18px; }
-  .convite .acoes > * { width: auto; min-height: 46px; padding: 0 4px; font-size: 16px; white-space: nowrap; }
+  .convite .acoes > * { width: auto; min-height: 46px; padding: 0 4px; font-size: 1rem; white-space: nowrap; }
   .convite .acoes .v-grande { padding: 0 20px; border-radius: 13px; font-weight: 720; }
   @media (max-width: 21.9em) { .convite { padding-inline: 20px 40px; } .convite .acoes { flex-wrap: wrap; } }
   @media (min-width: 45em) { .convite { padding: 28px 80px 28px 32px; } }
-  .convite strong { display: block; font-size: 29px; line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
+  .convite strong { display: block; font-size: min(1.8125rem, 9.06vw); line-height: 1.08; font-weight: 760; font-stretch: 111%; letter-spacing: -0.02em; text-wrap: balance; }
   .convite p { margin: 10px 0 18px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .resultado { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 18px; margin: 0 0 18px; color: var(--grafite); }
   .resultado span { flex: 1 1 16em; }
@@ -683,16 +683,16 @@
   .dois .v-campo { margin: 0; }
   .dois select { min-height: 48px; padding-block: 8px; }
   .textos { margin-bottom: 6px; }
-  .conhece { margin: -4px 0 18px; font-size: 15px; }
+  .conhece { margin: -4px 0 18px; font-size: 0.9375rem; }
   .conhece b { color: var(--tinta); }
 
   /* o leitor: o texto, e embaixo o tocador ou a palavra tocada */
   .mesa-leitura { max-width: var(--coluna); min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
   .cab { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 12px 4px; background: var(--papel); }
-  .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
-  .cab .aa { font-size: 19px; font-weight: 680; }
+  .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: none; color: var(--grafite); font-size: 1rem; font-weight: 620; cursor: pointer; }
+  .cab .aa { font-size: 1.1875rem; font-weight: 680; }
   .leitor { flex: 1; padding: 8px 22px 32px; }
-  .leitor h1 { margin: 0 0 10px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; text-wrap: balance; }
+  .leitor h1 { margin: 0 0 10px; font-size: min(1.9375rem, 9.69vw); line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; text-wrap: balance; }
   .sobre { margin-bottom: 22px; }
   .ex-nova { text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .ex-estudo { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -712,11 +712,11 @@
   .corpo.serifa { font-family: Georgia, "Times New Roman", serif; }
   .frase-l { border-radius: 6px; transition: background-color 150ms; }
   .frase-l.agora { background: var(--superficie-2); box-shadow: 0 0 0 4px var(--superficie-2); }
-  .traducao { margin: 10px 0 18px; font-size: 16.5px; line-height: 1.6; color: var(--grafite); }
+  .traducao { margin: 10px 0 18px; font-size: 1.03125rem; line-height: 1.6; color: var(--grafite); }
   .traducao p { margin: 0 0 1em; }
   .terminei { margin-top: 10px; }
   .depois { margin: 18px 0 10px; }
-  .creditos { margin: 14px 0 0; font-size: 14px; color: var(--grafite); }
+  .creditos { margin: 14px 0 0; font-size: 0.875rem; color: var(--grafite); }
   .ler a { color: var(--tinta); text-decoration-color: var(--ritmo); text-underline-offset: 3px; }
 
   .lado { position: sticky; bottom: 0; z-index: 5; }
@@ -725,12 +725,12 @@
   .palavra-painel { max-height: 48dvh; overflow: auto; overscroll-behavior: contain; padding: 18px 22px; border-top: 1px solid var(--campo); border-radius: 22px 22px 0 0; background: var(--folha); }
   @media (prefers-reduced-motion: no-preference) { .palavra-painel { animation: sobe 220ms var(--mola); } @keyframes sobe { from { transform: translateY(40px); opacity: 0; } } }
   .cab-palavra { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
-  .cab-palavra strong { font-size: 29px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .cab-palavra strong { font-size: min(1.8125rem, 9.06vw); line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.02em; overflow-wrap: anywhere; }
   .ipa { color: var(--grafite); }
   .quadro, .fechar { width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 13px; background: none; color: var(--tinta); cursor: pointer; }
   .quadro { border: 1.5px solid var(--campo); }
   .fechar { margin: 0 -10px 0 auto; color: var(--grafite); }
-  .sentido { margin: 12px 0 2px; font-size: 20px; line-height: 1.3; font-weight: 660; }
+  .sentido { margin: 12px 0 2px; font-size: 1.25rem; line-height: 1.3; font-weight: 660; }
   .estado-palavra { margin: 8px 0 16px; }
   .feito { margin: 0 0 8px; color: var(--certo-texto); font-weight: 690; }
   .par { display: flex; gap: 8px; margin-top: 4px; }
@@ -745,7 +745,7 @@
     .mesa-leitura { max-width: none; margin: 0; }
     .cab { padding: 24px clamp(30px, 4vw, 70px) 4px; }
     .leitor { width: 100%; max-width: 760px; margin: 0 auto; padding: 20px 40px 40px; }
-    .leitor h1 { font-size: 38px; }
+    .leitor h1 { font-size: 2.375rem; }
     /* o lugar do painel existe sempre: tocar numa palavra não empurra o texto */
     .mesa-leitura { padding-right: 400px; }
     .lado { position: fixed; inset: 0 0 0 auto; width: 400px; display: flex; flex-direction: column; border-left: 1px solid var(--linha); background: var(--folha); }

@@ -137,5 +137,5 @@
   /* dois "faltou" seguidos, embaixo de palavras curtas, não se encostam */
   .faltou { display: inline-block; min-width: 48px; }
   .faltou b { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; }
-  .resp small { padding-top: 5px; font-size: 14px; line-height: 1.1; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .resp small { padding-top: 5px; font-size: 0.875rem; line-height: 1.1; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
 </style>

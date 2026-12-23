@@ -24,6 +24,6 @@
   @keyframes chega { from { transform: scale(0.96); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
   .dentro { padding: 26px 24px 20px; }
-  h2 { margin: 0 0 10px; font-size: 23px; line-height: 1.15; font-weight: 750; font-stretch: 110%; letter-spacing: -0.015em; text-wrap: balance; }
+  h2 { margin: 0 0 10px; font-size: 1.4375rem; line-height: 1.15; font-weight: 750; font-stretch: 110%; letter-spacing: -0.015em; text-wrap: balance; }
   .dentro :global(p) { margin: 0 0 22px; color: var(--grafite); text-wrap: pretty; }
 </style>

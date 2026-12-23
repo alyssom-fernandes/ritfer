@@ -129,9 +129,9 @@
 </Exercicio>
 
 <style>
-  .relogio { margin: 10px 0 0; font-size: clamp(84px, 27vw, 116px); font-weight: 760; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.9; }
+  .relogio { margin: 10px 0 0; font-size: clamp(min(5.25rem, 26.25vw), 27vw, 7.25rem); font-weight: 760; font-stretch: 112%; letter-spacing: -0.05em; line-height: 0.9; }
   .parado { opacity: 0.55; }
-  .tempos { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 18px; font-size: 16px; font-weight: 600; color: var(--grafite); }
+  .tempos { list-style: none; margin: 6px 0 0; padding: 0; display: flex; gap: 18px; font-size: 1rem; font-weight: 600; color: var(--grafite); }
   .tempos li { display: flex; align-items: center; gap: 7px; }
   .tempos .agora { color: var(--tinta); font-weight: 760; }
   .tempos .peca { border-color: var(--campo); }

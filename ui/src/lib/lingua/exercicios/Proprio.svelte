@@ -143,26 +143,26 @@
 
 <style>
   /* O que as cinco telas têm em comum. O cartão e o pé são da casa (Mesa.svelte); aqui só o que é destas telas. */
-  :global(.px-como) { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 660; font-stretch: 103%; text-wrap: balance; }
+  :global(.px-como) { margin: 0; font-size: 1.0625rem; line-height: 1.3; font-weight: 660; font-stretch: 103%; text-wrap: balance; }
   :global(.px-frente) { display: grid; gap: 16px; justify-items: start; outline: none; --px-grifo: var(--dobra); }
   :global(.px-frente > :is(.mesa-frase, .partes)) { width: 100%; }
   :global(.px) { display: grid; gap: 12px; }
-  :global(.px-porque) { margin: 0; font-size: 17px; line-height: 1.42; font-weight: 560; text-wrap: pretty; }
-  :global(.v-ex .cartao .px-palavra) { font-size: clamp(38px, 12vw, 60px); line-height: 1.12; font-weight: 760; font-stretch: 110%; letter-spacing: -0.03em; }
-  :global(.v-ex .cartao .px-palavra.media) { font-size: 28px; line-height: 1.3; }
+  :global(.px-porque) { margin: 0; font-size: 1.0625rem; line-height: 1.42; font-weight: 560; text-wrap: pretty; }
+  :global(.v-ex .cartao .px-palavra) { font-size: clamp(min(2.375rem, 11.88vw), 12vw, 3.75rem); line-height: 1.12; font-weight: 760; font-stretch: 110%; letter-spacing: -0.03em; }
+  :global(.v-ex .cartao .px-palavra.media) { font-size: min(1.75rem, 8.75vw); line-height: 1.3; }
   /* a leitura do japonês precisa do vão de cima */
   :global(.px-ja), :global(.v-ex .cartao .v-frase.px-ja) { line-height: 1.9; letter-spacing: 0; }
   /* no celular, a linha alta do japonês pede letra um pouco menor para caber sem rolar */
-  @media (max-width: 44.99em) { :global(.v-ex .cartao .v-frase.px-frase.px-ja:not(.px-palavra)) { --maior: 32px; } }
-  @media (max-width: 44.99em) and (max-height: 43.75em) { :global(.v-ex .cartao .v-frase.px-frase.px-ja:not(.px-palavra)) { --maior: 27px; } }
-  :global(.px-ouve) { min-height: 46px; margin-left: -2px; padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 680; cursor: pointer; }
+  @media (max-width: 44.99em) { :global(.v-ex .cartao .v-frase.px-frase.px-ja:not(.px-palavra)) { --maior: min(2rem, 10vw); } }
+  @media (max-width: 44.99em) and (max-height: 43.75em) { :global(.v-ex .cartao .v-frase.px-frase.px-ja:not(.px-palavra)) { --maior: min(1.6875rem, 8.44vw); } }
+  :global(.px-ouve) { min-height: 46px; margin-left: -2px; padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 1rem; font-weight: 680; cursor: pointer; }
   @media (hover: hover) { :global(.px-ouve:hover) { background: color-mix(in srgb, var(--tinta) 24%, var(--frente)); } }
   :global(.px .px-ja) { padding-top: 0.2em; }
   /* ouvir de novo e seguir adiante, lado a lado no polegar */
   :global(.mesa .pe:has(> .extra .px-som)) { grid-template-columns: auto minmax(0, 1fr); }
   .px-rever { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
-  .px-rever li { padding: 11px 16px; display: grid; gap: 1px; border-radius: 6px; background: var(--verso); color: var(--verso-texto); font-size: 17px; line-height: 1.35; font-weight: 640; box-shadow: 0 0 0 1px var(--linha); }
-  .px-rever small { font-size: 14.5px; font-weight: 500; color: var(--verso-sec); }
+  .px-rever li { padding: 11px 16px; display: grid; gap: 1px; border-radius: 6px; background: var(--verso); color: var(--verso-texto); font-size: 1.0625rem; line-height: 1.35; font-weight: 640; box-shadow: 0 0 0 1px var(--linha); }
+  .px-rever small { font-size: 0.90625rem; font-weight: 500; color: var(--verso-sec); }
   .px-rever li:first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
   .px-rever li:last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
   /* janela baixa: as oito peças numa fileira só, e o cartão cede ao pé */
@@ -178,18 +178,18 @@
     :global(.v-ex .mesa:has(.px-frente) .v-ops > button), :global(.v-ex .mesa:has(.px-frente) .pe .v-grande) { min-height: 54px; }
     :global(.mesa .verso:has(.px)) { padding-block: 16px; gap: 11px; }
     :global(.px) { gap: 10px; }
-    :global(.px-porque) { font-size: 16px; }
+    :global(.px-porque) { font-size: 1rem; }
   }
   /* celular pequeno: tudo cabe sem rolar */
   @media (max-height: 38.75em), (max-width: 22.5em) {
     :global(.mesa .frente:has(.px-frente)) { padding: 14px 12px 14px 18px; }
     :global(.mesa .verso:has(.px)) { padding: 14px 26px 14px 38px; gap: 8px; }
-    :global(.mesa .verso:has(.px) .titulo) { font-size: 16px; }
+    :global(.mesa .verso:has(.px) .titulo) { font-size: 1rem; }
     :global(.px-frente) { gap: 10px; }
     :global(.px) { gap: 8px; }
-    :global(.v-ex .cartao .px-frase), :global(.v-ex .cartao .px-frente .v-frase) { font-size: 21px; }
-    :global(.v-ex .cartao .px .v-traducao), :global(.px-porque) { font-size: 15px; line-height: 1.36; }
-    :global(.px-como) { font-size: 16px; }
+    :global(.v-ex .cartao .px-frase), :global(.v-ex .cartao .px-frente .v-frase) { font-size: 1.3125rem; }
+    :global(.v-ex .cartao .px .v-traducao), :global(.px-porque) { font-size: 0.9375rem; line-height: 1.36; }
+    :global(.px-como) { font-size: 1rem; }
     :global(.px .px-ja) { padding-top: 0; line-height: 1.75; }
     /* o que a pessoa montou fica; as outras respostas aceitas só aparecem onde há altura */
     :global(.px .v-credito ~ .v-credito) { display: none; }

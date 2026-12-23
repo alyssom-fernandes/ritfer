@@ -160,8 +160,8 @@
 </Exercicio>
 
 <style>
-  .palavra { margin: 0; font-size: clamp(46px, 15vw, 66px); line-height: 0.98; font-weight: 770; font-stretch: 112%; letter-spacing: -0.035em; overflow-wrap: anywhere; }
-  .sig { margin: -4px 0 0; font-size: 19px; line-height: 1.3; font-weight: 640; }
-  .en { margin: 18px 0 0; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 21px; line-height: 1.35; font-weight: 580; }
+  .palavra { margin: 0; font-size: clamp(min(2.875rem, 14.38vw), 15vw, 4.125rem); line-height: 0.98; font-weight: 770; font-stretch: 112%; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+  .sig { margin: -4px 0 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 640; }
+  .en { margin: 18px 0 0; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 1.3125rem; line-height: 1.35; font-weight: 580; }
   .en :global(b) { font-weight: 800; text-decoration: underline; text-decoration-color: var(--dobra); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 </style>

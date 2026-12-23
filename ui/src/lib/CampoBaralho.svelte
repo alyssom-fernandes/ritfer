@@ -71,17 +71,17 @@
 </div>
 
 <style>
-  label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 640; }
+  label { display: block; margin-bottom: 7px; font-size: 0.9375rem; font-weight: 640; }
   .combo { position: relative; }
   .combo input { padding-right: 40px; text-overflow: ellipsis; }
   .combo input::-webkit-calendar-picker-indicator { display: none !important; }
   .seta { position: absolute; right: 17px; top: 50%; width: 9px; height: 9px; border: solid var(--grafite); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; transition: transform 140ms; }
   .seta.aberta { transform: translateY(-25%) rotate(-135deg); }
   ul { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; max-height: min(320px, 40dvh); margin: 0; padding: 6px; overflow: auto; overscroll-behavior: contain; list-style: none; border: 0; border-radius: 13px; background: var(--superficie); color: var(--tinta); box-shadow: 0 0 0 1px var(--linha-forte), 0 12px 32px rgb(0 0 0 / 0.28); }
-  li { min-height: 44px; padding: 7px 10px 7px calc(10px + var(--nivel, 0) * 18px); display: flex; align-items: center; gap: 10px; border-radius: 8px; font-size: 16px; font-weight: 600; line-height: 1.25; cursor: pointer; }
+  li { min-height: 44px; padding: 7px 10px 7px calc(10px + var(--nivel, 0) * 18px); display: flex; align-items: center; gap: 10px; border-radius: 8px; font-size: 1rem; font-weight: 600; line-height: 1.25; cursor: pointer; }
   li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  li em { display: block; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+  li em { display: block; font-style: normal; font-size: 0.875rem; font-weight: 500; color: var(--grafite); }
   li.em, li:not(.nova):hover { background: var(--superficie-2); }
-  .nova { color: var(--grafite); font-size: 15px; cursor: default; }
+  .nova { color: var(--grafite); font-size: 0.9375rem; cursor: default; }
   @media (hover: hover) and (pointer: fine) { li { min-height: 38px; } }
 </style>

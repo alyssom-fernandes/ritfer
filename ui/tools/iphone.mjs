@@ -1,7 +1,7 @@
 // Ritfer: o app no Safari do simulador do iPhone (só em macOS), pelo safaridriver.
 //   node ui/tools/iphone.mjs [URL] [PASTA das fotos] [nome do aparelho]
 // Abre o app do zero, faz a primeira sessão pelo toque, abre as áreas e o teclado, e mede: rolagem
-// lateral, alvo de toque menor que 44 px e campo escondido pelo teclado. Uma linha por item.
+// lateral, alvo de toque menor que 44 px, campo escondido pelo teclado e o "Tamanho do Texto" do aparelho.
 // O Safari não deixa testar por aqui microfone, notificação e app instalado: isso é no aparelho.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
@@ -60,7 +60,7 @@ try {
     if (sel) throw new Error(`segurar "${t}" seleciona o texto`);
     await js((el) => el.click(), e); await esperar(900);
   };
-  const medir = () => js(() => { const r = []; if (document.documentElement.scrollWidth > innerWidth + 1) r.push(`página larga ${document.documentElement.scrollWidth} em ${innerWidth}`); for (const e of document.querySelectorAll("button,input:not([type=checkbox],[type=radio],[type=range]),select,summary")) { const b = e.getBoundingClientRect(); if (!b.width || !b.height || b.bottom < 0 || b.top > innerHeight || !e.checkVisibility?.() || getComputedStyle(e).display.startsWith("inline") && e.matches(".palavra,.frase,.tok")) continue; const a = getComputedStyle(e, "::after"); const x = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0; if (b.width + x < 43.5 || b.height + x < 43.5) r.push(`alvo "${(e.getAttribute("aria-label") || e.innerText || e.id).trim().slice(0, 24)}" ${Math.round(b.width)}x${Math.round(b.height)}`); } return r; });
+  const medir = () => js(() => { const r = []; if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) r.push(`página larga ${document.documentElement.scrollWidth} em ${document.documentElement.clientWidth}`); for (const e of document.querySelectorAll("button,input:not([type=checkbox],[type=radio],[type=range]),select,summary")) { const b = e.getBoundingClientRect(); if (!b.width || !b.height || b.bottom < 0 || b.top > innerHeight || !e.checkVisibility?.() || getComputedStyle(e).display.startsWith("inline") && e.matches(".palavra,.frase,.tok")) continue; const a = getComputedStyle(e, "::after"); const x = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0; if (b.width + x < 43.5 || b.height + x < 43.5) r.push(`alvo "${(e.getAttribute("aria-label") || e.innerText || e.id).trim().slice(0, 24)}" ${Math.round(b.width)}x${Math.round(b.height)}`); } return r; });
   const conferir = async (nome) => { foto(nome); const r = await medir(); if (r.length) throw new Error(r.slice(0, 6).join("; ")); };
   await req("POST", `${S}/timeouts`, { pageLoad: 120000, script: 60000, implicit: 0 });
   await item("abre do zero", async () => { await req("POST", `${S}/url`, { url: URL0 }); await achar("Começar do zero", 90); await conferir("01-boas-vindas"); });
@@ -68,6 +68,28 @@ try {
   for (const [t, n] of [["inicio", "03-hoje"], ["baralhos", "05-materias"], ["relatorios", "06-progresso"]]) await item(`tela ${t}`, async () => { await tocar(t); await esperar(1500); await conferir(n); });
   // quem começa do zero ainda não tem língua: ela se escolhe em "Nova matéria"
   await item("nova matéria", async () => { await tocar("baralhos"); await tocar("Nova matéria"); await esperar(800); await conferir("04-nova-materia"); await tocar("Fechar"); });
+  // o "Tamanho do Texto" dos Ajustes do iPhone: o app acompanha na hora, sem recarregar (lib/letra.svelte.ts)
+  const tamanhoDoTexto = (v) => execFileSync("xcrun", ["simctl", "ui", ap.udid, "content_size", v], { stdio: "ignore", timeout: 60000 });
+  const raiz = () => js(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  await item("letra do sistema maior: o app acompanha", async () => {
+    await tocar("inicio"); const normal = await raiz();
+    if (normal !== 16) throw new Error(`no tamanho normal a raiz é ${normal}`);
+    const lidos = [];
+    try {
+      // a letra de texto do iPhone: 17 px no normal, 23 no maior tamanho comum, 33 num dos de acessibilidade
+      for (const [v, px] of [["extra-extra-extra-large", 23], ["accessibility-large", 33]]) {
+        tamanhoDoTexto(v);
+        const quer = (16 * px) / 17; let r = 0;
+        for (let k = 0; k < 20 && Math.abs((r = await raiz()) - quer) > 0.5; k++) await esperar(500);
+        lidos.push(`${v} ${Math.round(r * 10) / 10}`);
+        for (const [t, n] of [["inicio", "hoje"], ["baralhos", "materias"]]) { await tocar(t); await conferir(`08-letra-${px}-${n}`); }
+        if (Math.abs(r - quer) > 0.5) throw new Error(`a raiz ficou em ${r}, e não em ${quer.toFixed(1)}`);
+      }
+    } finally { tamanhoDoTexto("large"); }
+    for (let k = 0; k < 20 && (await raiz()) !== 16; k++) await esperar(500);
+    if ((await raiz()) !== 16) throw new Error("de volta ao tamanho normal, a raiz não voltou a 16");
+    return lidos.join(", ");
+  });
   await item("teclado aberto não esconde o campo", async () => {
     await tocar("Criar cartão"); await esperar(800);
     const e = await js(() => document.querySelector("dialog[open] textarea, dialog[open] [contenteditable=true], textarea, [contenteditable=true]"));

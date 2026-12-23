@@ -99,14 +99,14 @@
   /* a fala que ainda não foi dita guarda o lugar: nada pula quando ela chega */
   .conversa .falta { opacity: 0; }
   .conversa .quieta:not(.falta) { opacity: 0.5; }
-  small { font-size: 14px; font-weight: 600; color: var(--grafite); }
+  small { font-size: 0.875rem; font-weight: 600; color: var(--grafite); }
   /* a fala tem a altura do dedo: tocar nela é ouvir de novo */
-  li button { min-height: 44px; margin: 0; padding: 8px 0; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 20px; line-height: 1.32; font-weight: 640; font-stretch: 104%; letter-spacing: -0.008em; text-align: left; text-wrap: pretty; cursor: pointer; }
+  li button { min-height: 44px; margin: 0; padding: 8px 0; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 1.25rem; line-height: 1.32; font-weight: 640; font-stretch: 104%; letter-spacing: -0.008em; text-align: left; text-wrap: pretty; cursor: pointer; }
   li small + button { padding-top: 4px; }
   li button + span { margin-top: -6px; padding-bottom: 6px; }
-  @media (min-width: 68.75em) { .conversa { gap: 4px; } li button { font-size: 24px; } }
-  li span { font-size: 15.5px; line-height: 1.38; color: var(--grafite); }
+  @media (min-width: 68.75em) { .conversa { gap: 4px; } li button { font-size: 1.5rem; } }
+  li span { font-size: 0.96875rem; line-height: 1.38; color: var(--grafite); }
   @media (hover: hover) { li button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--grifo); } }
-  @media (max-width: 22.5em) { li button { font-size: 18px; } }
+  @media (max-width: 22.5em) { li button { font-size: 1.125rem; } }
   @media (prefers-reduced-motion: reduce) { .conversa li { transition: none; } }
 </style>

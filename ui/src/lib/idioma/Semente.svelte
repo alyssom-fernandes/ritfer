@@ -123,13 +123,13 @@
 
 <style>
   .v-fichas { padding-bottom: 14px; }
-  .v-fichas button { min-height: 48px; font-size: 17px; }
+  .v-fichas button { min-height: 48px; font-size: 1.0625rem; }
   .pe { position: sticky; bottom: 0; margin: 0 -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: var(--papel); }
   .verso { position: relative; overflow: hidden; min-height: min(340px, 44dvh); margin: 6px 0 18px; padding: 28px 28px 28px 50px; display: flex; flex-direction: column; justify-content: center; border-radius: 22px; background: var(--verso); color: var(--verso-texto); box-shadow: var(--sombra-cartao); }
   .verso::after { content: ""; position: absolute; inset: 0; background: var(--lombada); clip-path: polygon(0 0, 8px 0, 17px 100%, 0 100%); }
-  .verso h1 { margin: 0 0 12px; font-size: 33px; line-height: 1.06; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
-  .verso small { display: block; font-size: 20px; font-weight: 640; letter-spacing: 0; }
-  .semente .n { display: block; margin-bottom: 8px; font-size: clamp(64px, 20vw, 96px); line-height: 0.95; letter-spacing: -0.04em; }
-  .diz { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 640; text-wrap: balance; }
+  .verso h1 { margin: 0 0 12px; font-size: min(2.0625rem, 10.31vw); line-height: 1.06; font-weight: 760; font-stretch: 112%; letter-spacing: -0.024em; text-wrap: balance; }
+  .verso small { display: block; font-size: 1.25rem; font-weight: 640; letter-spacing: 0; }
+  .semente .n { display: block; margin-bottom: 8px; font-size: clamp(min(4rem, 20vw), 20vw, 6rem); line-height: 0.95; letter-spacing: -0.04em; }
+  .diz { margin: 0; font-size: 1.25rem; line-height: 1.35; font-weight: 640; text-wrap: balance; }
   .acoes { display: grid; gap: 4px; margin-top: 22px; }
 </style>

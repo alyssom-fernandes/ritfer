@@ -230,7 +230,7 @@
   .camada .m { fill: rgb(107 45 92 / 0.86); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
   .camada .m.nova { fill: rgb(107 45 92 / 0.42); stroke: #6b2d5c; stroke-dasharray: 4 3; }
   .camada .m.aberta { fill: none; stroke: #6b2d5c; stroke-width: 2.5px; }
-  .numero { position: absolute; transform: translate(4px, 2px); font-size: 13px; font-weight: 750; color: #fff; pointer-events: none; }
+  .numero { position: absolute; transform: translate(4px, 2px); font-size: 0.8125rem; font-weight: 750; color: #fff; pointer-events: none; }
   .ponto { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #6b2d5c; border: 1.5px solid #fff; pointer-events: none; }
   .ponto.primeiro { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; border: 3px solid #6b2d5c; }
   .camada .m.escolhida { fill: rgb(107 45 92 / 0.6); stroke: #6b2d5c; stroke-width: 3px; }

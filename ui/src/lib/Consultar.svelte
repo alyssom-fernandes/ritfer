@@ -73,7 +73,7 @@
 </div>
 
 <style>
-  .anda { display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--grafite); }
+  .anda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 0.9375rem; color: var(--grafite); }
   .mesa { height: clamp(260px, calc(100dvh - 480px), 460px); margin: 6px 0 18px; }
   /* por cima da sombra do cartão */
   .mesa ~ * { position: relative; z-index: 1; }

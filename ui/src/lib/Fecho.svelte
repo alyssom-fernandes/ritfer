@@ -70,8 +70,8 @@
 <style>
   .fim { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
   .corpo-fim { padding: 26px 20px 8px; }
-  h1 { margin: 0; font-size: clamp(46px, 14.6vw, 62px); line-height: 0.98; font-weight: 740; font-stretch: 112%; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: anywhere; }
-  .sub { margin: 14px 0 0; font-size: 18px; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
+  h1 { margin: 0; font-size: clamp(min(2.875rem, 14.38vw), 14.6vw, 3.875rem); line-height: 0.98; font-weight: 740; font-stretch: 112%; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: anywhere; }
+  .sub { margin: 14px 0 0; font-size: 1.125rem; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
   .acoes { position: relative; flex: none; display: grid; gap: 4px; margin-top: auto; padding: 14px 20px 20px; }
 
   /* o monte do dia: do alto da tela, de borda a borda */
@@ -87,13 +87,13 @@
   .chao > div > :global(.monte) { align-self: end; }
   .chao :global(.monte) { --e: clamp(3px, 0.62dvh, 6px); --v: 2.5px; --jog: 4px; margin-bottom: 14px; }
   .chao .seguinte :global(.monte) { --fio: var(--grafite); }
-  .chao b { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 16.5px; line-height: 1.15; font-weight: 680; font-stretch: 88%; -webkit-hyphens: auto; hyphens: auto; }
+  .chao b { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 1.03125rem; line-height: 1.15; font-weight: 680; font-stretch: 88%; -webkit-hyphens: auto; hyphens: auto; }
   .chao span { margin-top: 3px; }
-  .chao span { color: var(--grafite); font-size: 14px; }
+  .chao span { color: var(--grafite); font-size: 0.875rem; }
 
   .amanha { margin-top: 26px; }
-  .amanha p { margin: 0 0 8px; font-size: 15px; color: var(--grafite); }
-  .vazado { position: relative; overflow: hidden; min-height: 96px; padding: 17px 42px 17px 20px; border: 1.75px solid var(--campo); border-radius: 16px; font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: anywhere; transform: rotate(-1.2deg); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+  .amanha p { margin: 0 0 8px; font-size: 0.9375rem; color: var(--grafite); }
+  .vazado { position: relative; overflow: hidden; min-height: 96px; padding: 17px 42px 17px 20px; border: 1.75px solid var(--campo); border-radius: 16px; font-size: 1.375rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: anywhere; transform: rotate(-1.2deg); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
   .vazado::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-3.4deg); }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -104,20 +104,20 @@
     @keyframes bate { from { transform: translateX(calc(var(--j) * 16px)); background: var(--campo); } }
   }
   /* tela baixa: a imagem cede antes do texto e do botão */
-  @media (max-height: 41em) and (max-width: 59.99em) { .o-dia { flex-basis: 22dvh; } .corpo-fim { padding-top: 16px; } h1 { font-size: 42px; } .vazado { min-height: 0; -webkit-line-clamp: 2; line-clamp: 2; } }
+  @media (max-height: 41em) and (max-width: 59.99em) { .o-dia { flex-basis: 22dvh; } .corpo-fim { padding-top: 16px; } h1 { font-size: min(2.625rem, 13.13vw); } .vazado { min-height: 0; -webkit-line-clamp: 2; line-clamp: 2; } }
 
   @media (min-width: 60em) {
     .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 30px; margin-top: 0; padding: 0; }
     .pausa, .sessao { width: 100%; max-width: 1240px; margin: 0 auto; padding: 5vh clamp(40px, 4.4vw, 72px) 5vh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0; }
     .corpo-fim { padding: 0; }
-    h1 { font-size: clamp(56px, min(6.4vw, 12vh), 104px); }
-    .sub { margin-top: 20px; font-size: 21px; }
+    h1 { font-size: clamp(3.5rem, min(6.4vw, 12vh), 6.5rem); }
+    .sub { margin-top: 20px; font-size: 1.3125rem; }
     .pausa .acoes, .sessao .acoes { grid-row: 2; margin-top: 30px; }
     .chao { grid-row: 3; gap: 0 56px; padding: 32px 0 0; }
     .chao :global(.monte) { --e: clamp(3px, 0.8vh, 9px); --v: 3px; --jog: 9px; margin-bottom: 16px; }
-    .chao b { font-size: 20px; font-stretch: 100%; }
-    .chao span { font-size: 15px; }
-    .vazado { min-height: 110px; padding: 22px 50px 26px 26px; font-size: 25px; }
+    .chao b { font-size: 1.25rem; font-stretch: 100%; }
+    .chao span { font-size: 0.9375rem; }
+    .vazado { min-height: 110px; padding: 22px 50px 26px 26px; font-size: 1.5625rem; }
     .amanha { max-width: 440px; margin-top: 44px; }
     /* o dia ocupa a metade direita da tela, de cima a baixo */
     .dia, .sessao { max-width: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: 1fr auto; column-gap: clamp(40px, 4.4vw, 72px); }
@@ -126,6 +126,6 @@
     .poucas .leva i { max-height: 34px; }
     .dia .corpo-fim, .sessao .corpo-fim { grid-area: 1 / 1; align-self: center; padding: 24px 0 24px clamp(40px, 4.4vw, 72px); }
     .dia .acoes, .sessao .acoes { grid-area: 2 / 1; margin: 0; padding: 0 0 56px clamp(40px, 4.4vw, 72px); }
-    .dia h1, .sessao h1 { font-size: clamp(60px, 7.2vw, 120px); }
+    .dia h1, .sessao h1 { font-size: clamp(3.75rem, 7.2vw, 7.5rem); }
   }
 </style>

@@ -158,8 +158,8 @@
   .molde { visibility: hidden; }
   .molde i { font-style: normal; display: inline-flex; align-items: center; }
   .linha .v-palavra { background: var(--marca); color: var(--marca-tinta); }
-  .inicio { min-height: 48px; display: inline-flex; align-items: center; font-size: 19px; font-weight: 640; }
-  .verbo { margin: -6px 0 0; padding: 4px 11px; border-radius: 9px; background: var(--superficie-2); font-size: 18px; line-height: 1.3; font-weight: 700; }
+  .inicio { min-height: 48px; display: inline-flex; align-items: center; font-size: 1.1875rem; font-weight: 640; }
+  .verbo { margin: -6px 0 0; padding: 4px 11px; border-radius: 9px; background: var(--superficie-2); font-size: 1.125rem; line-height: 1.3; font-weight: 700; }
   /* o pronome colado: encosta na peça de antes, como na escrita */
   .linha .cola { margin-left: -8px; padding-left: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
   .linha :global(.v-palavra:has(+ .cola)) { padding-right: 1px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
@@ -172,14 +172,14 @@
   .banco .v-palavra:disabled :global(.leitura) { color: transparent; }
   /* o iPhone SE e os menores: a peça tem a altura do dedo, e não mais */
   @media (max-height: 43.75em), (max-width: 22.5em) {
-    .mesa-frase .v-palavra, .banco .v-palavra { min-height: 44px; min-width: 44px; padding: 4px 11px; font-size: 17px; }
+    .mesa-frase .v-palavra, .banco .v-palavra { min-height: 44px; min-width: 44px; padding: 4px 11px; font-size: 1.0625rem; }
     .mesa-frase > *, .banco { gap: 6px; }
     .mesa-frase { padding-bottom: 8px; }
     .molde .sobra { display: none; }
     .linha .cola { margin-left: -6px; padding-left: 2px; }
     .lugar { height: 44px; }
-    .inicio { min-height: 44px; font-size: 17px; }
-    .verbo { margin-top: -4px; padding: 2px 9px; font-size: 16px; }
+    .inicio { min-height: 44px; font-size: 1.0625rem; }
+    .verbo { margin-top: -4px; padding: 2px 9px; font-size: 1rem; }
   }
   /* tela baixa: a frase ocupa duas linhas de peças, no máximo, e rola por dentro; a folga de 4px é do anel da casa */
   @media (max-height: 38.75em) {

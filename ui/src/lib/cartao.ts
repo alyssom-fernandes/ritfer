@@ -401,8 +401,8 @@ code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
 .typeBad{background:#ffd3cd;color:#3d0b05;border-radius:3px}
 .typeMissed{background:#dfe0e8;color:#171a2c;border-radius:3px}
 #typearrow{opacity:.6}
-.ritfer-certo,.ritfer-detalhe{display:block;font:700 max(17px,.8em)/1.4 Mona,system-ui,sans-serif;text-decoration:none}
-.ritfer-detalhe{font-weight:520;font-size:15px;margin-top:6px;color:${c.suave}}
+.ritfer-certo,.ritfer-detalhe{display:block;font:700 max(${letra ? px(17) : 17}px,.8em)/1.4 Mona,system-ui,sans-serif;text-decoration:none}
+.ritfer-detalhe{font-weight:520;font-size:${letra ? px(15) : 15}px;margin-top:6px;color:${c.suave}}
 .ritfer-pt,.ritfer-palavra,.ritfer-def{display:block}.ritfer-def{margin-top:.2em}
 /* fórmulas: o desenho segue a cor e o tamanho do texto; larga demais, encolhe até caber */
 .ritfer-formula{display:inline-block;max-width:100%;vertical-align:baseline;line-height:0}
@@ -428,7 +428,7 @@ video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;marg
 /* frente que revela com um toque (o app marca html.revelar-toque): o iPhone só entrega o
    toque a um elemento "clicável", e o cursor de mão diz isso a ele */
 html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ritfer-aviso{font-size:15px;opacity:.75}
+.ritfer-aviso{font-size:${letra ? px(15) : 15}px;opacity:.75}
 hr#answer{border:0;height:${letra ? 0 : 1}px;background:${c.fio};margin:${letra ? "12px 0 0" : "22px 0"}}</style>
 <style>${cssComMidia(css)}</style><style>${tema}</style>
 </head><body class="${classesDoCorpo(v)}${comPartes ? " com-partes" : ""}"><div class="ritfer-zoom">${corpo}</div></body></html>`;

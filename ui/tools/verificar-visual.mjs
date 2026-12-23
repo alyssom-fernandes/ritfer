@@ -38,16 +38,17 @@ function examina(toque) {
   }
   // tela que ainda carrega passaria por boa: só as abas e o título não bastam
   if (!modal && (document.querySelector("main") ?? M).innerText.trim().length < 40) o.push("tela quase vazia: ainda carregando?");
-  if (document.documentElement.scrollWidth > innerWidth + 1) o.push(`página larga: ${document.documentElement.scrollWidth}`);
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) o.push(`página larga: ${document.documentElement.scrollWidth}`);
   for (const e of M.querySelectorAll("*")) {
     if (!vis(e)) continue;
     const q = e.getBoundingClientRect();
     if (e.matches("button, h1, h2, h3") && e.scrollWidth > e.clientWidth + 2 && !e.matches(".interroga, .com-dica, :has(> .dica)") && getComputedStyle(e).overflowX !== "hidden") o.push(`vaza "${nome(e)}"`);
-    // um painel alto que rola de lado esconde o fim das linhas (a fita de assuntos, baixa, rola de propósito)
-    if (e.clientHeight > 200 && e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX) && !e.matches("textarea, pre, .tela-anki *")) o.push(`painel rola de lado <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}: ${e.scrollWidth} em ${e.clientWidth}`);
+    // um painel alto que rola de lado esconde o fim das linhas (a fita de assuntos, baixa, e a estante de cartões, que
+    // encaixa um a um, rolam de propósito)
+    if (e.clientHeight > 200 && e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX) && !/^x/.test(getComputedStyle(e).scrollSnapType) && !e.matches("textarea, pre, .tela-anki *")) o.push(`painel rola de lado <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}: ${e.scrollWidth} em ${e.clientWidth}`);
     let rola = false;
     for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) { rola = true; break; }
-    if (!rola && (q.right > innerWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
+    if (!rola && (q.right > document.documentElement.clientWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
   }
   // texto por cima de texto: linhas de dois blocos diferentes que se cruzam (o que é preso à tela passa por cima de propósito)
   {
@@ -57,7 +58,7 @@ function examina(toque) {
     for (let n; (n = w.nextNode()); ) {
       const e = n.parentElement;
       if (!n.textContent.trim() || !vis(e) || +getComputedStyle(e).opacity < 0.1 || e.closest(".so-leitor, option, [aria-hidden=true], style, script, .medida, svg, .monte")) continue;
-      let corte = [0, 0, innerWidth, innerHeight * 6];
+      let corte = [0, 0, document.documentElement.clientWidth, innerHeight * 6];
       for (let a = e; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowY)) { const q = a.getBoundingClientRect(); corte = [Math.max(corte[0], q.left), Math.max(corte[1], q.top), Math.min(corte[2], q.right), Math.min(corte[3], q.bottom)]; }
       faixa.selectNodeContents(n);
       // a caixa da letra é mais alta que a letra: fica só o miolo, para título de entrelinha apertada não contar

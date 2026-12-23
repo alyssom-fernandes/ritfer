@@ -308,16 +308,16 @@
 
 <style>
   .ajudas { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .corpo { margin: 0; font-size: 20px; line-height: 1.65; white-space: pre-line; }
-  .modelo b { display: block; margin-top: 4px; font-size: 19px; line-height: 1.35; }
+  .corpo { margin: 0; font-size: 1.25rem; line-height: 1.65; white-space: pre-line; }
+  .modelo b { display: block; margin-top: 4px; font-size: 1.1875rem; line-height: 1.35; }
   .foto { width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px; }
   .usei [aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
   .v-secoes { border-top: 1px solid var(--linha); }
   .escrita { display: grid; gap: 10px; padding: 4px 0 18px; }
   .marcas { list-style: none; margin: 0; padding: 0; }
   .marcas li { padding: 12px 0; border-top: 1px solid var(--linha); }
-  .marcas p { margin: 0; font-size: 17px; }
-  .marcas p + p { margin-top: 4px; font-size: 15.5px; }
+  .marcas p { margin: 0; font-size: 1.0625rem; }
+  .marcas p + p { margin-top: 4px; font-size: 0.96875rem; }
   s { color: var(--grafite); }
   b { color: var(--tinta); font-weight: 680; }
   .pre { white-space: pre-wrap; }

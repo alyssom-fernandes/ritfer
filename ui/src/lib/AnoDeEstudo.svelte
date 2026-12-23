@@ -79,14 +79,14 @@
 <style>
   .ano { margin-bottom: var(--e6); }
   .cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e3); margin-bottom: var(--e3); }
-  h2 { margin: 0; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
+  h2 { margin: 0; font-size: 1.1875rem; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
   .vistas { display: inline-flex; gap: 4px; padding: 4px; border-radius: 15px; background: var(--superficie-2); }
-  .vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 11px; background: none; font-size: 14px; font-weight: 620; color: var(--grafite); cursor: pointer; }
+  .vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 11px; background: none; font-size: 0.875rem; font-weight: 620; color: var(--grafite); cursor: pointer; }
   .vistas [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   @media (pointer: coarse) { .vistas button { min-height: 44px; } }
   /* cada número com o nome em cima, lado a lado: cinco linhas empilhadas empurravam o resto da tela */
-  .numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 16px; margin: var(--e4) 0 0; font-size: 15.5px; }
-  .numeros dt { min-height: 24px; font-size: 14px; color: var(--grafite); }
+  .numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 16px; margin: var(--e4) 0 0; font-size: 0.96875rem; }
+  .numeros dt { min-height: 24px; font-size: 0.875rem; color: var(--grafite); }
   .numeros dd { margin: 0; color: var(--tinta); text-wrap: pretty; }
   .numeros strong { font-weight: 680; }
   .numeros .com-chama { display: flex; align-items: center; gap: 5px; }

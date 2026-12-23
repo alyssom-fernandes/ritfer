@@ -335,8 +335,8 @@
   .novo { display: flex; gap: 8px; }
   .tipos .novo input[aria-label] { flex: 1; width: 0; }
   .tipos .novo .criar { flex: none; width: auto; min-height: 52px; }
-  .codigo { display: grid; gap: 7px; font-size: 15px; font-weight: 640; }
-  .tipos .codigo textarea { max-width: none; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 16px; font-weight: 450; line-height: 1.5; tab-size: 2; overflow-wrap: anywhere; }
+  .codigo { display: grid; gap: 7px; font-size: 0.9375rem; font-weight: 640; }
+  .tipos .codigo textarea { max-width: none; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; font-size: 1rem; font-weight: 450; line-height: 1.5; tab-size: 2; overflow-wrap: anywhere; }
   .quais { display: grid; gap: 4px; }
   .v-fichas { margin: 0; }
   .por button { min-height: 44px; }

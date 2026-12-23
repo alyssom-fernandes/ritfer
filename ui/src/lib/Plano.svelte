@@ -86,10 +86,10 @@
   .seg button { min-height: 44px; padding: 4px 6px; border: 0; border-radius: 11px; background: none; color: var(--grafite); font-weight: 620; line-height: 1.2; cursor: pointer; }
   .seg [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   .livre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 0; font-weight: 620; }
-  .livre input { width: 96px; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 17px; font-weight: 650; }
+  .livre input { width: 96px; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 1.0625rem; font-weight: 650; }
   .livre input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: var(--foco); }
-  .conta { margin: 18px 0 4px; font-size: 16px; }
+  .conta { margin: 18px 0 4px; font-size: 1rem; }
   .conta b { font-weight: 720; }
-  .apoio { margin: 0; font-size: 14px; color: var(--grafite); }
-  .grande { min-height: 58px; border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; }
+  .apoio { margin: 0; font-size: 0.875rem; color: var(--grafite); }
+  .grande { min-height: 58px; border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 1.125rem; font-weight: 730; cursor: pointer; }
 </style>

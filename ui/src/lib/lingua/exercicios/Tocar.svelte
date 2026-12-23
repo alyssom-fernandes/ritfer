@@ -99,7 +99,7 @@
 <style>
   .partes { display: flex; flex-wrap: wrap; gap: 4px; }
   /* a palavra cortada: as partes encostam, e só as pontas são redondas, como as opções do pé */
-  .partes button { flex: 1 1 auto; max-width: 128px; min-width: 44px; min-height: 88px; padding: 6px 9px; display: grid; place-content: center; justify-items: center; gap: 4px; border: 0; border-radius: 6px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 36px; line-height: 1.1; font-weight: 720; font-stretch: 108%; letter-spacing: -0.02em; cursor: pointer; transition: transform 90ms, background var(--d-toque), color var(--d-toque); }
+  .partes button { flex: 1 1 auto; max-width: 128px; min-width: 44px; min-height: 88px; padding: 6px 9px; display: grid; place-content: center; justify-items: center; gap: 4px; border: 0; border-radius: 6px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: min(2.25rem, 11.25vw); line-height: 1.1; font-weight: 720; font-stretch: 108%; letter-spacing: -0.02em; cursor: pointer; transition: transform 90ms, background var(--d-toque), color var(--d-toque); }
   /* letras soltas podem ocupar duas linhas: ficam todas do mesmo tamanho */
   .soltas button { flex-grow: 0; }
   .partes button:first-child { border-top-left-radius: 20px; border-bottom-left-radius: 20px; }
@@ -108,12 +108,12 @@
   .partes [aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
   .partes [aria-pressed="true"] kbd { color: inherit; border-color: currentColor; }
   .partes .espaco { margin-left: 8px; }
-  .longa button { flex-grow: 0; max-width: none; min-height: 56px; font-size: 24px; }
+  .longa button { flex-grow: 0; max-width: none; min-height: 56px; font-size: 1.5rem; }
   @media (hover: hover) { .partes button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--tinta) 24%, var(--frente)); } }
   .partes kbd { letter-spacing: 0; font-stretch: 100%; color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
   @media (pointer: coarse), (max-width: 45em) { .partes kbd { display: none; } }
   /* os vãos: a palavra é texto, e o que se toca é a peça entre duas */
-  .fala { width: 100%; display: flex; flex-wrap: wrap; row-gap: 4px; font-size: 30px; line-height: 1.15; font-weight: 700; font-stretch: 104%; letter-spacing: -0.02em; }
+  .fala { width: 100%; display: flex; flex-wrap: wrap; row-gap: 4px; font-size: min(1.875rem, 9.38vw); line-height: 1.15; font-weight: 700; font-stretch: 104%; letter-spacing: -0.02em; }
   .trecho { display: inline-flex; align-items: center; max-width: 100%; }
   .palavra { min-width: 14px; text-align: center; white-space: nowrap; }
   .vao { position: relative; flex: none; width: 44px; min-height: 52px; margin-inline: -2px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: var(--tinta); font: inherit; letter-spacing: 0; cursor: pointer; }
@@ -122,7 +122,7 @@
   .vao[aria-pressed="true"] i { background: var(--marca); color: var(--marca-tinta); }
   @media (hover: hover) { .vao:not([aria-pressed="true"]):hover i { background: color-mix(in srgb, var(--tinta) 24%, var(--frente)); } }
   .vao i:has(.corte) { padding-bottom: 0; place-items: center; }
-  .vao kbd { position: absolute; top: 9px; min-width: 0; padding: 0; border: 0; font-size: 13px; line-height: 1; color: inherit; }
+  .vao kbd { position: absolute; top: 9px; min-width: 0; padding: 0; border: 0; font-size: 0.8125rem; line-height: 1; color: inherit; }
   .vao[aria-pressed="true"] kbd { color: var(--marca-tinta); }
   @media (pointer: coarse), (max-width: 45em) { .vao kbd { display: none; } }
   svg { display: block; width: 24px; height: 11px; overflow: visible; }
@@ -142,17 +142,17 @@
   .elo.sobra { color: var(--quase-texto); }
   .elo.sobra .cheio { stroke-dasharray: 0.3 0.4 0.3 1; }
   .v-frase.dita.dita { line-height: 1.5; padding-bottom: 0.15em; }
-  .legenda { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; line-height: 1.4; color: var(--grafite); }
+  .legenda { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 0.875rem; line-height: 1.4; color: var(--grafite); }
   .legenda .elo { width: 24px; margin-right: 7px; }
   .legenda .elo svg { bottom: 0; width: 24px; height: 11px; }
   .legenda .elo:has(.corte) { width: 8px; margin-right: 6px; }
   .legenda .elo svg.corte { bottom: -4px; width: 7px; height: 20px; }
   .forte { font-weight: 850; border-bottom: 4px solid var(--grifo); }
   .px-palavra span:not(.forte, .so-leitor, [aria-hidden]) { color: var(--grafite); }
-  .exemplo { width: 100%; min-height: 48px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 620; line-height: 1.35; text-align: left; cursor: pointer; }
+  .exemplo { width: 100%; min-height: 48px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 13px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 1rem; font-weight: 620; line-height: 1.35; text-align: left; cursor: pointer; }
   .exemplo :global(.icone) { flex: none; color: var(--grafite); }
   @media (hover: hover) { .exemplo:hover { background: var(--superficie-2); } }
-  @media (min-width: 68.75em) { .fala { font-size: 40px; row-gap: 8px; } .vao { min-height: 66px; } .vao i { height: 60px; padding-bottom: 12px; } .vao i:has(.corte) { padding-bottom: 6px; place-items: end center; } }
-  @media (max-width: 25.9375em) { .fala { font-size: 27px; } .partes button { padding-inline: 6px; font-size: 32px; } .longa button { font-size: 22px; } }
-  @media (max-width: 22.5em) { .fala { font-size: 22px; row-gap: 2px; } .vao { min-height: 44px; margin-inline: -4px; } .vao i { height: 40px; } .partes button { padding-inline: 4px; font-size: 27px; min-height: 68px; } .longa button { font-size: 20px; min-height: 48px; } }
+  @media (min-width: 68.75em) { .fala { font-size: 2.5rem; row-gap: 8px; } .vao { min-height: 66px; } .vao i { height: 60px; padding-bottom: 12px; } .vao i:has(.corte) { padding-bottom: 6px; place-items: end center; } }
+  @media (max-width: 25.9375em) { .fala { font-size: min(1.6875rem, 8.44vw); } .partes button { padding-inline: 6px; font-size: min(2rem, 10vw); } .longa button { font-size: 1.375rem; } }
+  @media (max-width: 22.5em) { .fala { font-size: 1.375rem; row-gap: 2px; } .vao { min-height: 44px; margin-inline: -4px; } .vao i { height: 40px; } .partes button { padding-inline: 4px; font-size: min(1.6875rem, 8.44vw); min-height: 68px; } .longa button { font-size: 1.25rem; min-height: 48px; } }
 </style>

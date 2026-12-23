@@ -1202,12 +1202,12 @@
 
   /* de onde é e quanto falta, ao lado do voltar; o que se pode fazer, à direita */
   .cab { position: relative; z-index: 5; flex: none; display: flex; align-items: center; min-height: 44px; padding: 4px 6px 0; }
-  .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
+  .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 1rem; font-weight: 620; cursor: pointer; }
   .cab button:disabled { opacity: 0.4; cursor: default; }
   @media (hover: hover) { .cab button:hover:not(:disabled) { color: var(--tinta); background: var(--ritmo-suave); } }
   .voltar span { display: none; }
   /* uma linha só: com o nome comprido e a tela estreita, a palavra "cartões" cai para a de baixo, que não aparece */
-  .onde { flex: 1; min-width: 0; height: 1.35em; overflow: hidden; display: flex; flex-wrap: wrap; column-gap: 0.28em; line-height: 1.35; padding-left: 2px; font-size: 15px; }
+  .onde { flex: 1; min-width: 0; height: 1.35em; overflow: hidden; display: flex; flex-wrap: wrap; column-gap: 0.28em; line-height: 1.35; padding-left: 2px; font-size: 0.9375rem; }
   .par { max-width: 100%; min-width: 0; display: flex; gap: 9px; }
   .onde strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 660; }
   .onde :is(.resta, .oque) { flex: none; color: var(--grafite); font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1235,21 +1235,21 @@
   }
 
   :global(.app.foco) { overflow-x: clip; }
-  .controles { position: relative; flex: none; display: grid; gap: 8px; align-content: end; min-height: 96px; padding: 12px 16px 20px; }
+  .controles { container-type: inline-size; position: relative; flex: none; display: grid; gap: 8px; align-content: end; min-height: 96px; padding: 12px 16px 20px; }
   .nova-dica { display: flex; gap: var(--e2); }
   .nova-dica input { flex: 1; min-width: 0; min-height: 44px; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: var(--r-controle); padding: 8px 12px; }
   .nova-dica button, .pedir-dica { min-height: 44px; font: inherit; font-weight: 640; border: 0; background: none; color: var(--tinta); padding: 0 12px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .pedir-dica { justify-self: center; font-size: 14px; }
+  .pedir-dica { justify-self: center; font-size: 0.875rem; }
   .clinica { display: grid; justify-items: center; text-align: center; }
-  .clinica p { margin: 0; color: var(--grafite); font-size: 14px; font-weight: 560; }
+  .clinica p { margin: 0; color: var(--grafite); font-size: 0.875rem; font-weight: 560; }
   .clinica-acoes { display: flex; flex-wrap: wrap; justify-content: center; }
-  .explicacao { margin: 0; max-width: none; padding: 10px 14px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); font-size: 15px; }
+  .explicacao { margin: 0; max-width: none; padding: 10px 14px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); font-size: 0.9375rem; }
   .digitar { display: grid; }
-  .digitar input { width: 100%; min-height: 54px; padding: 12px 16px; font: inherit; font-size: 18px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: 13px; }
+  .digitar input { width: 100%; min-height: 54px; padding: 12px 16px; font: inherit; font-size: 1.125rem; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: 13px; }
   .digitar input::placeholder { color: var(--grafite); }
   .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
 
-  .mostrar, .primario { width: 100%; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); padding: 0 20px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 720; cursor: pointer; transition: transform 90ms; }
+  .mostrar, .primario { width: 100%; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); padding: 0 20px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 1.125rem; font-weight: 720; cursor: pointer; transition: transform 90ms; }
   .mostrar { min-height: 64px; }
   .mostrar:active, .primario:active { transform: scale(0.98); }
   .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
@@ -1260,12 +1260,14 @@
      qualquer que seja a nota escolhida em Ajustes */
   .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .notas.duas { grid-template-columns: 1fr 1fr; }
-  .nota { position: relative; min-width: 0; height: 64px; padding: 0 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; border-radius: 11px; background: color-mix(in srgb, var(--cor) 15%, var(--papel)); color: var(--tinta); cursor: pointer; transition: background-color 90ms, transform 90ms; }
+  /* com a letra do aparelho maior, quatro nomes não cabem na linha: duas de duas */
+  @container (max-width: 16.6rem) { .notas { grid-template-columns: 1fr 1fr; } }
+  .nota { position: relative; min-width: 0; min-height: 64px; padding: 8px 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; border-radius: 11px; background: color-mix(in srgb, var(--cor) 15%, var(--papel)); color: var(--tinta); cursor: pointer; transition: background-color 90ms, transform 90ms; }
   .nota:active, .nota.pressionado { background: color-mix(in srgb, var(--cor) 36%, var(--papel)); transform: scale(0.97); }
   .nota:disabled { cursor: progress; }
-  .nome { font-size: 16px; font-weight: 720; line-height: 1.1; white-space: nowrap; color: color-mix(in srgb, var(--cor) 74%, var(--tinta)); }
-  .duas .nome { font-size: 17px; }
-  .intervalo { font-size: 13px; font-weight: 560; line-height: 1.1; white-space: nowrap; }
+  .nome { font-size: 1rem; font-weight: 720; line-height: 1.1; white-space: nowrap; color: color-mix(in srgb, var(--cor) 74%, var(--tinta)); }
+  .duas .nome { font-size: 1.0625rem; }
+  .intervalo { font-size: 0.8125rem; font-weight: 560; line-height: 1.1; white-space: nowrap; }
   .nota kbd { display: none; }
 
   .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; padding: var(--e4) var(--e5); }
@@ -1274,22 +1276,22 @@
 
   /* o fim (a forma é de lib/Fecho.svelte): o número grande e o rótulo embaixo, lado a lado */
   .placar { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 22px 0 0; }
-  .placar > span { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 6px; font-size: 14px; line-height: 1.2; color: var(--grafite); }
-  .placar b { display: flex; align-items: center; gap: 3px; color: var(--tinta); font-size: 25px; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .placar > span { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 6px; font-size: 0.875rem; line-height: 1.2; color: var(--grafite); }
+  .placar b { display: flex; align-items: center; gap: 3px; color: var(--tinta); font-size: 1.5625rem; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   /* o foguinho aceso antes dos dias seguidos: o dia contou */
   .placar .com-chama :global(.chama) { width: 0.85em; height: 0.85em; }
-  .extra { margin: 20px 0 0; font-size: 17px; color: var(--grafite); }
+  .extra { margin: 20px 0 0; font-size: 1.0625rem; color: var(--grafite); }
   .extra b { color: var(--tinta); font-weight: 680; }
   .elos-fim { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin: 0; }
-  .elos-fim .v-elo { font-size: 15.5px; }
-  .gravacao { margin: 14px 0 0; font-size: 14px; color: var(--grafite); }
-  .lembranca { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 15px; line-height: 1.4; color: var(--grafite); }
-  .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 19px; line-height: 1.3; font-weight: 640; }
+  .elos-fim .v-elo { font-size: 0.96875rem; }
+  .gravacao { margin: 14px 0 0; font-size: 0.875rem; color: var(--grafite); }
+  .lembranca { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 0.9375rem; line-height: 1.4; color: var(--grafite); }
+  .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 1.1875rem; line-height: 1.3; font-weight: 640; }
   /* a lista do que errou só onde sobra tela; no celular, "Rever" mostra os mesmos cartões */
   .errados { display: none; }
   .vazia { width: 100%; max-width: 520px; margin: auto; padding: 24px 20px; }
-  .vazia h1 { margin: 0; font-size: clamp(34px, 10vw, 46px); line-height: 1.04; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
-  .vazia p { margin: 14px 0 0; font-size: 17px; color: var(--grafite); }
+  .vazia h1 { margin: 0; font-size: clamp(min(2.125rem, 10.63vw), 10vw, 2.875rem); line-height: 1.04; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
+  .vazia p { margin: 14px 0 0; font-size: 1.0625rem; color: var(--grafite); }
   .acoes-vazia { position: relative; display: grid; gap: 4px; margin-top: 34px; }
   .info { margin: 0 0 12px; }
   .info div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
@@ -1298,7 +1300,7 @@
   .bandeiras { display: flex; justify-content: space-between; padding: 8px 0 4px; }
   @media (max-width: 22.5em) { .bandeiras { margin-inline: -16px; } }
   .bandeiras button { min-width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-  .bandeiras i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #171a2c; font: 700 14px/1 inherit; font-style: normal; }
+  .bandeiras i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #171a2c; font: 700 min(0.875rem, 5vw)/1 inherit; font-style: normal; }
   .bandeiras [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
 
   .cartao-falhou { height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--e3); padding: var(--e5); text-align: center; background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; }
@@ -1307,16 +1309,16 @@
 
   /* preso ao topo dos botões, e não ao pé da janela: no computador os botões ficam no meio da tela, e o
      aviso caía em cima de Difícil e Bom */
-  .aviso { position: absolute; z-index: 20; inset-inline: 16px; bottom: calc(100% + 6px); margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); pointer-events: none; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
+  .aviso { position: absolute; z-index: 20; inset-inline: 16px; bottom: calc(100% + 6px); margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); pointer-events: none; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 0.875rem; font-weight: 620; text-align: center; }
 
   /* no computador, o número da tecla no canto, sem moldura */
   @media (min-width: 45em) and (hover: hover) {
-    .nota kbd { position: absolute; top: 7px; right: 9px; display: block; min-width: 0; padding: 0; border: 0; line-height: 1; font-size: 13px; color: inherit; opacity: 0.85; }
+    .nota kbd { position: absolute; top: 7px; right: 9px; display: block; min-width: 0; padding: 0; border: 0; line-height: 1; font-size: 0.8125rem; color: inherit; opacity: 0.85; }
     .nota:hover:not(:active) { background: color-mix(in srgb, var(--cor) 23%, var(--papel)); }
   }
   @media (pointer: coarse), (max-width: 45em) { .mostrar kbd, .primario kbd { display: none; } }
   /* tela muito estreita (ou letra do sistema ampliada) */
-  @media (max-width: 21.9em) { .nome { font-size: 15px; } .cena { margin-inline: 12px; } .embaixo { margin-inline: 18px; } .controles { padding-inline: 12px; } }
+  @media (max-width: 21.9em) { .nome { font-size: 0.9375rem; } .cena { margin-inline: 12px; } .embaixo { margin-inline: 18px; } .controles { padding-inline: 12px; } }
   /* celular deitado, zoom de 200%: a página rola em vez de espremer o cartão */
   @media (max-height: 34em) {
     .estudo { height: auto; min-height: 100dvh; }
@@ -1333,7 +1335,7 @@
     .controles { min-height: 100px; align-content: start; padding-top: 14px; }
     .mostrar { justify-self: center; width: auto; min-width: 300px; min-height: 56px; }
     .nota { height: 60px; border-radius: 12px; }
-    .nome { font-size: 16.5px; }
+    .nome { font-size: 1.03125rem; }
   }
   /* computador: três colunas. À esquerda, de onde é o cartão e o que fazer com ele; à direita, o que vem depois */
   @media (min-width: 60em) {
@@ -1348,24 +1350,24 @@
     .embaixo { grid-area: 2 / 2; margin: -2px 12px 0; --jog: 6px; }
     .controles { grid-area: 3 / 2; padding: 14px 0 0; }
     .do-cartao { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0 6px; text-align: right; }
-    .do-cartao p { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+    .do-cartao p { margin: 0; font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; }
     .do-cartao ul { list-style: none; margin: auto 0 0; padding: 0; }
-    .do-cartao button { width: 100%; min-height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 4px 0 0; border: 0; border-radius: 7px; background: none; color: var(--grafite); font-size: 14.5px; font-weight: 560; white-space: nowrap; cursor: pointer; }
+    .do-cartao button { width: 100%; min-height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 4px 0 0; border: 0; border-radius: 7px; background: none; color: var(--grafite); font-size: 0.90625rem; font-weight: 560; white-space: nowrap; cursor: pointer; }
     .do-cartao button:hover:not(:disabled) { color: var(--tinta); }
     .do-cartao kbd { min-width: 24px; text-align: center; }
     .adiante { grid-area: 1 / 3 / 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding-bottom: 6px; --fio: var(--campo); }
-    .adiante div { display: grid; font-size: 14.5px; }
+    .adiante div { display: grid; font-size: 0.90625rem; }
     .adiante :global(.monte) { width: min(150px, 100%); margin-bottom: 10px; }
     .adiante b { font-weight: 640; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .adiante span { color: var(--grafite); }
     .errados { display: block; margin-top: 26px; max-width: 560px; }
-    .errados h2 { margin: 0 0 6px; font-size: 16px; font-weight: 680; }
+    .errados h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 680; }
     .errados ul { list-style: none; margin: 0; padding: 0; }
-    .errados li { display: flex; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--linha); font-size: 15px; line-height: 1.35; }
+    .errados li { display: flex; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--linha); font-size: 0.9375rem; line-height: 1.35; }
     .errados li b, .errados li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .errados li b { font-weight: 600; }
     .errados li span { color: var(--grafite); }
-    .errados p { margin: 6px 0 0; font-size: 14px; color: var(--grafite); }
+    .errados p { margin: 6px 0 0; font-size: 0.875rem; color: var(--grafite); }
     .primario { width: auto; min-width: 220px; }
     .elos-fim { justify-content: flex-start; gap: 0 28px; }
     /* entre duas matérias, o que errou fica no elo: a tela é dos montes */

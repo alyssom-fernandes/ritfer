@@ -121,7 +121,7 @@
 <style>
   .v-numero input { width: 66px; min-height: 46px; padding: 0; border: 1.5px solid var(--campo); border-radius: 10px; background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 700; text-align: center; appearance: textfield; -moz-appearance: textfield; }
   .v-numero input::-webkit-inner-spin-button { display: none; }
-  .v-numero .normal { width: auto; padding: 0 12px; font-size: 14.5px; }
+  .v-numero .normal { width: auto; padding: 0 12px; font-size: 0.90625rem; }
   .diz { margin-top: 14px; }
   .diz b { color: var(--tinta); font-weight: 680; }
   .resto { margin: 26px 0 14px; }

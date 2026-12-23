@@ -165,11 +165,11 @@
 
 <style>
   .origem { margin: 0 0 22px; }
-  .aviso { margin: 0 0 18px; font-size: 16px; font-weight: 660; }
+  .aviso { margin: 0 0 18px; font-size: 1rem; font-weight: 660; }
   .frases { list-style: none; margin: 16px 0 6px; padding: 0; }
   .frases li { padding: 18px 0; border-bottom: 1px solid var(--linha); }
   .frases .botao { min-height: 48px; margin-top: 14px; }
-  .en { margin: 4px 0; font-size: 19px; line-height: 1.4; font-weight: 560; }
+  .en { margin: 4px 0; font-size: 1.1875rem; line-height: 1.4; font-weight: 560; }
   .en b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
   .nada { margin-top: 18px; }
   .falta { margin: -4px 0 10px; }

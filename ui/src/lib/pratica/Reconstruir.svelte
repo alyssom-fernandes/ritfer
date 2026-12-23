@@ -163,16 +163,16 @@
 </Exercicio>
 
 <style>
-  .escutas { margin: 6px 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 16px; color: var(--grafite); }
+  .escutas { margin: 6px 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1rem; color: var(--grafite); }
   .escutas .peca { width: 15px; height: 21px; border-width: 2px; border-radius: 4px; border-color: var(--campo); }
   .escutas .feita { background: var(--dobra); border-color: var(--dobra); transform: none; }
   .escutas span { margin-left: 6px; }
   .folha { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-  .folha span { font-size: 15px; font-weight: 640; color: var(--grafite); }
-  .folha textarea { flex: 1; width: 100%; min-height: 170px; padding: 16px 16px 14px; border: 1.5px solid var(--campo); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: 620 23px/1.35 var(--fonte); letter-spacing: -0.01em; resize: none; caret-color: currentColor; }
+  .folha span { font-size: 0.9375rem; font-weight: 640; color: var(--grafite); }
+  .folha textarea { flex: 1; width: 100%; min-height: 170px; padding: 16px 16px 14px; border: 1.5px solid var(--campo); border-radius: 15px; background: var(--superficie); color: var(--tinta); font: 620 1.4375rem/1.35 var(--fonte); letter-spacing: -0.01em; resize: none; caret-color: currentColor; }
   .folha textarea::placeholder { color: var(--grafite); opacity: 1; font-weight: 500; }
   .folha textarea:focus-visible { outline: 0; border-color: var(--ir); }
-  .diff { max-width: none; margin: 0; font-size: 20px; line-height: 1.75; font-weight: 500; }
+  .diff { max-width: none; margin: 0; font-size: 1.25rem; line-height: 1.75; font-weight: 500; }
   b { color: var(--tinta); font-weight: 680; }
   .troca { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
   .falta { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; text-underline-offset: 5px; }

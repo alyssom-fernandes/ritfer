@@ -150,10 +150,10 @@
   /* o que se verificou de um lado, o que se achou do outro */
   .resultados > li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 14px; padding: 6px 0; border-top: 1px solid var(--linha); }
   .resultados > li > div { grid-column: 2; }
-  .resultados strong { padding: 11px 0; font-size: 16px; font-weight: 680; line-height: 1.4; }
-  .resultados span { display: inline-block; margin-right: 18px; padding: 11px 0; font-size: 16px; line-height: 1.4; color: var(--grafite); }
+  .resultados strong { padding: 11px 0; font-size: 1rem; font-weight: 680; line-height: 1.4; }
+  .resultados span { display: inline-block; margin-right: 18px; padding: 11px 0; font-size: 1rem; line-height: 1.4; color: var(--grafite); }
   .botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: -6px 0 4px -2px; }
-  details { margin-left: 2px; font-size: 15px; color: var(--grafite); }
+  details { margin-left: 2px; font-size: 0.9375rem; color: var(--grafite); }
   details[open] { flex-basis: 100%; order: 9; }
   summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta); font-weight: 620; text-decoration: underline; text-decoration-color: var(--ritmo); text-underline-offset: 4px; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }

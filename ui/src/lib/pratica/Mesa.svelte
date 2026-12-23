@@ -124,14 +124,14 @@
   .lombada { position: absolute; inset: 0 auto 0 0; width: 31px; background: var(--lombada); clip-path: polygon(0 0, 20px 0, 30px 100%, 0 100%); }
   .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); transform-origin: 0 100%; transition: transform 1s linear; }
   .virado .dobra { opacity: 0; transition: opacity 180ms linear 40ms; }
-  .titulo { margin: 0; display: flex; align-items: flex-start; gap: 9px; font-size: 17px; line-height: 1.35; font-weight: 700; }
+  .titulo { margin: 0; display: flex; align-items: flex-start; gap: 9px; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; }
   .titulo :global(.icone) { flex: none; }
   .titulo.certo { color: var(--certo-texto); }
   .titulo.quase { color: var(--quase-texto); }
   /* por cima da sombra do cartão */
   .pe { position: relative; z-index: 1; display: grid; gap: 10px; }
   .extra { display: flex; gap: 8px; }
-  .extra :global(.botao) { flex: 1 1 0; min-width: 0; padding-inline: 8px; font-size: 15px; }
+  .extra :global(.botao) { flex: 1 1 0; min-width: 0; padding-inline: 8px; font-size: 0.9375rem; }
   .depois { display: grid; gap: 14px; padding-top: 4px; }
   @media (min-width: 45em) {
     .mesa { max-width: 620px; width: 100%; margin: 0 auto; }

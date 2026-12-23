@@ -384,16 +384,16 @@
 {/if}
 
 <style>
-  .arquivo { margin: 0 0 18px; color: var(--grafite); font-size: 16px; overflow-wrap: anywhere; }
-  .maior { margin-bottom: 14px; font-size: 16px; }
-  .andamento { display: flex; align-items: center; gap: 13px; margin: 20px 0; font-size: 17px; font-weight: 620; }
+  .arquivo { margin: 0 0 18px; color: var(--grafite); font-size: 1rem; overflow-wrap: anywhere; }
+  .maior { margin-bottom: 14px; font-size: 1rem; }
+  .andamento { display: flex; align-items: center; gap: 13px; margin: 20px 0; font-size: 1.0625rem; font-weight: 620; }
   .previa { margin-bottom: 4px; }
   .previa .fixo { white-space: pre-line; }
   .quantas { margin: 0 0 4px; font-weight: 640; }
   .quantas + .v-op { margin-bottom: 18px; }
   .sobram { margin: 0 0 18px; padding: 0; border: 0; }
-  .sobram legend { padding: 0; font-size: 15px; font-weight: 640; }
-  .anda { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 15px; color: var(--grafite); }
+  .sobram legend { padding: 0; font-size: 0.9375rem; font-weight: 640; }
+  .anda { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 0.9375rem; color: var(--grafite); }
   .anda button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--tinta); cursor: pointer; }
   .anda button:disabled { color: var(--linha-forte); cursor: default; }
   .troca { margin: -8px 0 12px; }
@@ -402,7 +402,7 @@
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ""; width: 9px; height: 9px; margin-right: 6px; border: solid var(--grafite); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 160ms; }
   details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
-  .grande-numero { margin: 6px 0 10px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
+  .grande-numero { margin: 6px 0 10px; font-size: min(1.9375rem, 9.69vw); line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
   .exemplos { list-style: none; margin: 0; padding: 0; }
   .exemplos li { padding: 12px 0; border-top: 1px solid var(--linha); font-weight: 620; overflow-wrap: anywhere; }
 </style>

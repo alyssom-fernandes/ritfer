@@ -99,20 +99,20 @@
   .meio { justify-items: center; }
   /* no computador, o som fica ao lado do quadro */
   @media (min-width: 68.75em) { .meio:has(:global(.escrever)) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; } }
-  .letra { margin: 0; font-size: clamp(88px, calc(var(--alto, 100dvh) * 0.17), 150px); line-height: 1.1; font-weight: 600; }
-  .letra.palavra { font-size: clamp(56px, calc(var(--alto, 100dvh) * 0.1), 92px); }
-  .pedido { margin: 0; font-size: 18px; font-weight: 560; text-align: center; }
-  .pedido b { font-size: 28px; line-height: 1.1; font-weight: 760; }
-  .pedido small { display: block; font-size: 14px; color: var(--grafite); }
-  .px-ouve b { font-size: 22px; }
+  .letra { margin: 0; font-size: clamp(min(5.5rem, 27.5vw), calc(var(--alto, 100dvh) * 0.17), 9.375rem); line-height: 1.1; font-weight: 600; }
+  .letra.palavra { font-size: clamp(min(3.5rem, 17.5vw), calc(var(--alto, 100dvh) * 0.1), 5.75rem); }
+  .pedido { margin: 0; font-size: 1.125rem; font-weight: 560; text-align: center; }
+  .pedido b { font-size: min(1.75rem, 8.75vw); line-height: 1.1; font-weight: 760; }
+  .pedido small { display: block; font-size: 0.875rem; color: var(--grafite); }
+  .px-ouve b { font-size: 1.375rem; }
   .juntas { display: flex; align-items: baseline; gap: 14px; }
-  .juntas .letra { font-size: clamp(56px, calc(var(--alto, 100dvh) * 0.11), 104px); }
-  .som { margin: 0; font-size: 30px; font-weight: 720; }
-  .exemplo { margin: 0; font-size: 30px; line-height: 1.3; font-weight: 600; }
+  .juntas .letra { font-size: clamp(min(3.5rem, 17.5vw), calc(var(--alto, 100dvh) * 0.11), 6.5rem); }
+  .som { margin: 0; font-size: min(1.875rem, 9.38vw); font-weight: 720; }
+  .exemplo { margin: 0; font-size: min(1.875rem, 9.38vw); line-height: 1.3; font-weight: 600; }
   .exemplo b { font-weight: 800; border-bottom: 3px solid var(--grifo); }
   .exemplo + .v-traducao { margin-top: -8px; }
   .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .dois > button { padding-inline: 8px; }
   .escreva { width: auto; min-height: 62px; }
-  @media (max-height: 38.75em), (max-width: 22.5em) { .som, .exemplo { font-size: 25px; } .pedido b { font-size: 24px; } }
+  @media (max-height: 38.75em), (max-width: 22.5em) { .som, .exemplo { font-size: 1.5625rem; } .pedido b { font-size: 1.5rem; } }
 </style>

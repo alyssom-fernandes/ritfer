@@ -64,7 +64,7 @@
 
 <style>
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; }
-  .n { margin-left: auto; padding-left: 8px; font-size: 14px; color: var(--grafite); white-space: nowrap; }
+  .n { margin-left: auto; padding-left: 8px; font-size: 0.875rem; color: var(--grafite); white-space: nowrap; }
   .fio { flex: 1; min-width: 36px; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; border-radius: 3px; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
   .peca { transition: transform var(--d-media) var(--mola); }

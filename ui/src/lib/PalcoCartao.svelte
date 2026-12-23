@@ -109,10 +109,10 @@
   .palco.proprio::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linha); pointer-events: none; }
 
   .frente { position: absolute; inset: 0 19px 0 0; display: grid; grid-template-rows: minmax(0, 1fr); }
-  .pe { position: absolute; left: 25px; right: 20px; bottom: 16px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.3; color: var(--dobra); pointer-events: none; }
+  .pe { position: absolute; left: 25px; right: 20px; bottom: 16px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; line-height: 1.3; color: var(--dobra); pointer-events: none; }
   .coberto { visibility: hidden; }
   /* a mesma medida do quadro da frente (cartao.ts): a margem segue a largura do cartão, não a da janela */
-  @container (min-width: 579px) { .pe { left: 42px; bottom: 22px; font-size: 15px; } }
+  @container (min-width: 579px) { .pe { left: 42px; bottom: 22px; font-size: 0.9375rem; } }
   /* a frente só some depois de coberta */
   .virado .frente { visibility: hidden; transition: visibility 0s var(--vira); }
 

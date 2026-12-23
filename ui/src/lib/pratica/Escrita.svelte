@@ -197,14 +197,14 @@
 <style>
   .temas { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
   .v-campo .folha { min-height: 220px; }
-  .texto-marcas { margin: 0; white-space: pre-wrap; font-size: 18px; line-height: 1.75; }
+  .texto-marcas { margin: 0; white-space: pre-wrap; font-size: 1.125rem; line-height: 1.75; }
   mark { background: none; color: inherit; text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2px; text-underline-offset: 5px; }
   mark.dica { text-decoration-style: dotted; }
   .fazer { display: grid; gap: 8px; }
   .marcas { list-style: none; margin: 0; padding: 0; }
   .marcas li { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--linha); }
   .marcas li:first-child { padding-top: 0; border: 0; }
-  .troca { margin: 0; font-size: 18px; font-weight: 640; overflow-wrap: anywhere; }
+  .troca { margin: 0; font-size: 1.125rem; font-weight: 640; overflow-wrap: anywhere; }
   s { color: var(--grafite); font-weight: 500; }
   .par { display: flex; gap: 8px; margin-top: 4px; }
   .diff { line-height: 1.7; }

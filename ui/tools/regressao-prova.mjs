@@ -63,13 +63,13 @@ for (const [w, h] of LARGURAS) {
   };
   const largo = (p) => p.evaluate(() => {
     const o = [], d = document.documentElement;
-    if (d.scrollWidth > innerWidth + 1) o.push(`página larga: ${d.scrollWidth} em ${innerWidth}`);
+    if (d.scrollWidth > document.documentElement.clientWidth + 1) o.push(`página larga: ${d.scrollWidth} em ${document.documentElement.clientWidth}`);
     for (const b of document.querySelectorAll("main button, main input")) {
       const r = b.getBoundingClientRect(); if (!r.width || getComputedStyle(b).visibility === "hidden") continue;
       // a fita dos assuntos rola de lado por desenho: o que passa ali se alcança com o dedo
       let rola = b.parentElement; while (rola && !/auto|scroll/.test(getComputedStyle(rola).overflowX)) rola = rola.parentElement;
-      if (rola && rola !== d && rola !== document.body && rola.getBoundingClientRect().right <= innerWidth + 1) continue;
-      if (r.right > innerWidth + 1 || r.left < -1) o.push(`fora da tela: "${(b.textContent || b.id).trim().slice(0, 30)}"`);
+      if (rola && rola !== d && rola !== document.body && rola.getBoundingClientRect().right <= document.documentElement.clientWidth + 1) continue;
+      if (r.right > document.documentElement.clientWidth + 1 || r.left < -1) o.push(`fora da tela: "${(b.textContent || b.id).trim().slice(0, 30)}"`);
       if (matchMedia("(pointer: coarse)").matches && r.height < 43.5) o.push(`alvo de ${Math.round(r.height)} px: "${(b.textContent || b.id).trim().slice(0, 30)}"`);
     }
     return o.slice(0, 4).join("; ");

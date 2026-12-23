@@ -42,12 +42,12 @@
   .prontas::-webkit-scrollbar { display: none; }
   li { flex: 0 0 164px; scroll-snap-align: start; }
   button { width: 100%; display: grid; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .cartao { position: relative; height: 124px; margin-bottom: 8px; padding: 13px 28px 12px 14px; overflow: hidden; border-radius: 14px; background: var(--frente); color: var(--frente-texto); font-size: 16px; font-weight: 640; line-height: 1.2; font-stretch: 104%; letter-spacing: -0.012em; text-wrap: pretty; overflow-wrap: break-word; transition: transform var(--d-toque, 90ms) var(--mola); }
+  .cartao { position: relative; height: 124px; margin-bottom: 8px; padding: 13px 28px 12px 14px; overflow: hidden; border-radius: 14px; background: var(--frente); color: var(--frente-texto); font-size: 1rem; font-weight: 640; line-height: 1.2; font-stretch: 104%; letter-spacing: -0.012em; text-wrap: pretty; overflow-wrap: break-word; transition: transform var(--d-toque, 90ms) var(--mola); }
   .cartao::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 17px; background: var(--dobra); clip-path: polygon(48% 0, 100% 0, 100% 100%, 76% 100%); transform-origin: 100% 50%; transition: transform var(--d-rapida) var(--mola); }
   .figura { display: grid; place-items: center; padding: 10px 26px 10px 12px; }
   .figura img { max-width: 100%; max-height: 104px; border-radius: 4px; }
-  .nome { font-size: 15.5px; font-weight: 680; line-height: 1.25; text-wrap: balance; }
-  small { font-size: 14px; line-height: 1.35; color: var(--grafite); }
+  .nome { font-size: 0.96875rem; font-weight: 680; line-height: 1.25; text-wrap: balance; }
+  small { font-size: 0.875rem; line-height: 1.35; color: var(--grafite); }
   .espera .cartao { display: block; background: var(--superficie-2); }
   .espera .cartao::after { display: none; }
   .espera i { display: block; width: 72%; height: 13px; margin: 3px 0 8px; border-radius: 4px; background: var(--superficie-2); }

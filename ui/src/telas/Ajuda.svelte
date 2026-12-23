@@ -37,7 +37,8 @@
       { p: "Como trago uma planilha ou um baralho de outra pessoa?", chaves: "importar planilha csv excel apkg colpkg arquivo lista", r: "Em Dados e backups, Importar. A planilha mostra uma prévia antes de entrar.", ir: ajuste("Abrir Dados e backups", "dados") },
       { p: "Como mando cartões para alguém?", chaves: "exportar compartilhar enviar apkg txt baralho colega", r: "Em Matérias, toque no assunto e em Exportar. O arquivo abre no Anki e no Ritfer.", ir: MATERIAS },
       { p: "Dá para renomear, mover ou excluir um assunto?", chaves: "renomear nome mover apagar excluir baralho organizar", r: "Dá. Em Matérias, toque no assunto. Excluir leva os cartões junto, e Desfazer traz de volta.", ir: MATERIAS },
-      { p: "Posso mudar o tipo de nota, os campos ou o modelo?", chaves: "tipo de nota modelo campo campos html css template", r: "Ainda não aqui. Mude no Anki do computador e sincronize." },
+      { p: "Posso mudar o tipo de nota, os campos ou o modelo?", chaves: "tipo de nota modelo campo campos html css template", r: "Sim: campos, frente, verso e estilo, com um cartão seu ao lado. Para trocar o tipo de um cartão, escolha-o em Matérias e abra Mais ações.", ir: ajuste("Abrir Tipos de cartão", "tipos") },
+      { p: "Um cartão ficou sem imagem ou sem som. O que faço?", chaves: "consertar erro defeito corrompido banco mídia faltando verificar coleção", r: "Verifique a coleção: o app mostra o que falta ou está com defeito e conserta o que dá.", ir: ajuste("Verificar a coleção", "dados") },
       { p: "O que é o FSRS e como ligo?", chaves: "retenção algoritmo agendamento otimizar opções avançadas", r: "Ele marca o dia de cada cartão pelas suas respostas. Em Matérias, toque num assunto, Opções, Todas as opções do Anki, FSRS.", ir: MATERIAS },
     ] },
     { tema: "Línguas", itens: [
@@ -53,6 +54,7 @@
       { p: "Os exercícios de língua sincronizam?", chaves: "prática palavras levar exportar", r: "Só os dias praticados. Para levar o resto, use Exportar toda a prática, em Progresso.", ir: PROGRESSO },
       { p: "Se eu voltar para o Anki, perco o histórico?", chaves: "levar exportar colpkg", r: "Não. Levar para o Anki gera um arquivo com os cartões, as revisões e a mídia.", ir: ajuste("Abrir Dados e backups", "dados") },
       { p: "Funciona sem internet?", chaves: "offline avião", r: "Funciona, e as revisões sobem depois. O áudio de cada língua se baixa à parte.", ir: ajuste("Ver as línguas baixadas", "linguas") },
+      { p: "Como aumento a letra?", chaves: "fonte tamanho maior enxergar acessibilidade texto grande zoom", r: "O app acompanha a letra do seu aparelho. Nos cartões, dá para aumentar mais em Aparência.", ir: ajuste("Abrir Aparência", "aparencia") },
       { p: "Como instalo no iPhone?", chaves: "tela de início safari app", r: "No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Instalado, o Safari não apaga os seus dados por falta de uso." },
       { p: "Onde ficam os meus dados?", chaves: "privacidade servidor", r: "Neste aparelho. Só sai o que você manda, como ao sincronizar.", ir: ajuste("Ver Privacidade", "privacidade") },
     ] },
@@ -110,11 +112,11 @@
 <style>
   .v-busca { max-width: 460px; }
   .grupos { display: grid; gap: 32px; margin-top: 28px; }
-  .ajuda h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.2; font-weight: 720; letter-spacing: -0.014em; }
+  .ajuda h2 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.2; font-weight: 720; letter-spacing: -0.014em; }
   details { padding: 0; }
   summary { text-wrap: balance; }
-  details p { margin: 0 0 14px; max-width: 58ch; font-size: 16px; line-height: 1.5; color: var(--grafite); text-wrap: pretty; }
-  .ir { min-height: 44px; margin: -6px 0 12px; padding: 0; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 15.5px; font-weight: 660; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
+  details p { margin: 0 0 14px; max-width: 58ch; font-size: 1rem; line-height: 1.5; color: var(--grafite); text-wrap: pretty; }
+  .ir { min-height: 44px; margin: -6px 0 12px; padding: 0; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 0.96875rem; font-weight: 660; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; cursor: pointer; }
   .teclas { margin-bottom: 18px; }
   /* no toque as teclas somem do app todo (tokens.css); aqui a pessoa pediu por elas */
   .teclas :global(kbd) { display: inline-block !important; }

@@ -101,8 +101,8 @@
   .mostra { stroke: var(--dobra); stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; animation: tracar 400ms linear forwards; }
   .risco { stroke: var(--dobra); }
   .inicio { fill: var(--dobra); stroke: var(--superficie); stroke-width: 1.6; }
-  .numero { fill: var(--dobra); font-size: 11px; font-weight: 760; }
-  .recado { margin: 0; min-height: 1.3em; font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--grafite); text-align: center; }
+  .numero { fill: var(--dobra); font-size: 0.6875rem; font-weight: 760; }
+  .recado { margin: 0; min-height: 1.3em; font-size: 1rem; line-height: 1.3; font-weight: 600; color: var(--grafite); text-align: center; }
   .recado.fora { color: var(--tinta); }
   @keyframes tracar { 0% { opacity: 1; stroke-dashoffset: 1; } 100% { opacity: 1; stroke-dashoffset: 0; } }
   /* no computador o cartão tem altura certa (Mesa.svelte): o quadro fica dentro dela, com o recado */

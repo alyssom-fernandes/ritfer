@@ -154,11 +154,11 @@
   .controles button { min-width: 44px; height: 44px; display: grid; place-items: center; padding: 0 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font: inherit; font-weight: 640; cursor: pointer; }
   .controles button:disabled { color: var(--linha-forte); cursor: default; }
   .controles .play { width: 52px; height: 52px; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); }
-  .onde { flex: 1; padding-left: 6px; font-size: 15px; color: var(--grafite); }
+  .onde { flex: 1; padding-left: 6px; font-size: 0.9375rem; color: var(--grafite); }
   .aviso { color: var(--grafite); margin: 0; font-size: var(--t-1); }
   .texto { font-size: var(--t1); line-height: 1.75; max-width: 70ch; }
   .texto p { margin: 0 0 var(--e3); }
-  .sentido { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; margin: 0 0 var(--e3); padding: 6px 16px; border-radius: 13px; background: var(--superficie); font-size: 17px; line-height: 1.4; }
+  .sentido { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; margin: 0 0 var(--e3); padding: 6px 16px; border-radius: 13px; background: var(--superficie); font-size: 1.0625rem; line-height: 1.4; }
   .frase { font: inherit; color: inherit; background: none; border: 0; padding: 1px 2px; margin: 0 -2px; border-radius: 4px; cursor: pointer; text-align: left; display: inline; }
   .frase:hover { background: var(--ritmo-suave); }
   .frase.agora { background: var(--marca-suave); box-shadow: 0 0 0 2px var(--marca-suave); }

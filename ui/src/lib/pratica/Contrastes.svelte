@@ -140,7 +140,7 @@
 <style>
   .lacuna { display: inline-block; min-width: 3em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
   .v-frase b { font-weight: 800; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-  .porque { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 560; }
+  .porque { margin: 0; font-size: 1.0625rem; line-height: 1.45; font-weight: 560; }
   .contraste { list-style: none; margin: 0; padding: 0; }
-  .contraste li { padding: 9px 0; border-top: 1px solid var(--linha); font-size: 16px; font-weight: 620; }
+  .contraste li { padding: 9px 0; border-top: 1px solid var(--linha); font-size: 1rem; font-weight: 620; }
 </style>

@@ -253,7 +253,7 @@
 <style>
   .excluir { margin-top: 14px; }
   .ao-lado header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 14px; background: var(--papel); }
-  .ao-lado .v-grande { width: auto; min-height: 44px; margin: 0; padding: 0 16px; font-size: 16px; }
+  .ao-lado .v-grande { width: auto; min-height: 44px; margin: 0; padding: 0 16px; font-size: 1rem; }
   .ao-lado .imagem { --alto-imagem: 34dvh; }
   .imagem { --alto-imagem: 46dvh; margin-bottom: 18px; }
 </style>

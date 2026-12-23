@@ -32,7 +32,7 @@
 
 <style>
   .abas { display: flex; gap: 14px; border-bottom: 1px solid var(--linha); }
-  button { min-width: 44px; min-height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--grafite); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
+  button { min-width: 44px; min-height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--grafite); font: inherit; font-size: min(1rem, 5vw); font-weight: 620; cursor: pointer; }
   button:hover { color: var(--tinta); }
   button[aria-selected="true"] { color: var(--tinta); border-color: var(--marca); font-weight: 720; }
 </style>

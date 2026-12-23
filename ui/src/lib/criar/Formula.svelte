@@ -60,13 +60,13 @@
 
 <style>
   .moldes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 4px 0 12px; }
-  .moldes button { min-height: 44px; border: 0; border-radius: 10px; background: var(--superficie-2); color: var(--tinta); font-size: 17px; font-weight: 620; cursor: pointer; }
+  .moldes button { min-height: 44px; border: 0; border-radius: 10px; background: var(--superficie-2); color: var(--tinta); font-size: 1.0625rem; font-weight: 620; cursor: pointer; }
   @media (hover: hover) { .moldes button:hover { background: color-mix(in srgb, var(--tinta) 14%, var(--superficie-2)); } }
-  textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: 500 16px/1.45 ui-monospace, Consolas, monospace; resize: none; }
+  textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); color: var(--tinta); font: 500 1rem/1.45 ui-monospace, Consolas, monospace; resize: none; }
   textarea:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; }
-  .desenho { min-height: 76px; display: grid; place-items: center; overflow: auto; padding: 12px 0; font-size: 23px; transition: opacity 140ms; }
+  .desenho { min-height: 76px; display: grid; place-items: center; overflow: auto; padding: 12px 0; font-size: 1.4375rem; transition: opacity 140ms; }
   .desenho :global(svg) { max-width: 100%; }
   .ruim { opacity: 0.35; }
-  .falta { margin: -4px 0 8px !important; font-size: 14.5px; text-align: center; }
+  .falta { margin: -4px 0 8px !important; font-size: 0.90625rem; text-align: center; }
   .v-op { margin-bottom: 14px; }
 </style>

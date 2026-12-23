@@ -76,9 +76,9 @@
 <style>
   .v-secoes { border-top: 1px solid var(--linha); }
   .dentro { display: grid; gap: 14px; padding-bottom: 20px; }
-  .regra { margin: 0; font-size: 16.5px; line-height: 1.5; }
+  .regra { margin: 0; font-size: 1.03125rem; line-height: 1.5; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 10px 0; display: grid; gap: 2px; border-top: 1px solid var(--linha); font-size: 17px; line-height: 1.4; }
+  li { padding: 10px 0; display: grid; gap: 2px; border-top: 1px solid var(--linha); font-size: 1.0625rem; line-height: 1.4; }
   s { color: var(--grafite); }
   b { font-weight: 660; }
 </style>

@@ -46,7 +46,7 @@
 <style>
   .fora { position: fixed; inset: 0; z-index: 60; }
   .menu { position: fixed; z-index: 61; min-width: 216px; padding: 6px; border-radius: 12px; background: var(--superficie); box-shadow: 0 0 0 1px var(--linha-forte), 0 12px 32px rgb(0 0 0 / 0.28); outline: none; }
-  button { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 11px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 580; text-align: left; cursor: pointer; }
+  button { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 11px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 580; text-align: left; cursor: pointer; }
   button > :global(.icone) { color: var(--grafite); }
   button:hover, button:focus-visible { background: var(--superficie-2); outline: none; }
   .perigo { margin-top: 6px; }

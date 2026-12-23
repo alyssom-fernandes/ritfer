@@ -10,6 +10,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import type { DiaHistorico } from "./nucleo";
+  import { letra } from "./letra.svelte";
 
   let { dias, diasSemEstudar }: { dias: DiaHistorico[]; diasSemEstudar: number | null } = $props();
 
@@ -35,8 +36,10 @@
 
   const CEL = 12; // lado do dia
   const PASSO = 15; // dia + vão
-  const ESQ = 30; // rótulos dos dias da semana
-  const TOPO = 20; // rótulos dos meses
+  // o rótulo acompanha a letra do aparelho até onde o quadrado comporta
+  const maior = $derived(Math.min(1.4, Math.max(1, letra.aparelho)));
+  const ESQ = $derived(30 * maior); // rótulos dos dias da semana
+  const TOPO = $derived(20 * maior); // rótulos dos meses
 
   const formatoDia = new Intl.DateTimeFormat("pt-BR", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
   const formatoMes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
@@ -111,7 +114,7 @@
     const i = Math.floor(x / PASSO) * 7 + Math.min(6, Math.floor(y / PASSO));
     foco = i < celulas.length ? i : null;
   }
-  // os rótulos ficam em 11 px de tela, qualquer que seja a largura da grade
+  // os rótulos ficam em 11 px de tela (vezes a letra do aparelho), qualquer que seja a largura da grade
   /** com poucas semanas, o quadrado não cresce além do que tem no ano inteiro */
   const cheio = $derived((ESQ + semanas * PASSO) * 1.25);
   const escala = $derived((ESQ + semanas * PASSO) / Math.max(1, Math.min(largura, cheio)));
@@ -136,11 +139,11 @@
       bind:this={svg}
       onpointermove={mover}
       onpointerleave={() => (foco = null)}
-      style:--rotulo="{11 * escala}px"
+      style:--rotulo="{11 * maior * escala}px"
       style:max-width="{cheio}px"
     >
       {#each meses as m (m.col)}
-        <text class="rotulo" x={ESQ + m.col * PASSO} y="13">{m.rotulo}</text>
+        <text class="rotulo" x={ESQ + m.col * PASSO} y={13 * maior}>{m.rotulo}</text>
       {/each}
       {#each DIAS_SEMANA as d, i (i)}
         {#if d}<text class="rotulo" x="0" y={TOPO + i * PASSO + CEL - 2}>{d}</text>{/if}

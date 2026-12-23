@@ -25,7 +25,7 @@
   .bola:active { transform: scale(0.96); }
   .bola :global(.v-vira) { width: 26px; height: 38px; border-radius: 6px; }
   .lado { display: grid; justify-items: center; gap: 2px; }
-  .rotulo { font-size: 17px; font-weight: 660; }
+  .rotulo { font-size: 1.0625rem; font-weight: 660; }
   .pequeno { grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; }
   .pequeno .bola { width: 60px; height: 60px; }
   .pequeno .bola :global(.v-vira) { width: 15px; height: 22px; border-radius: 4px; }

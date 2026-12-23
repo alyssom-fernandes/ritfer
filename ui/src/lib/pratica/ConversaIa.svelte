@@ -174,15 +174,15 @@
   .chat { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   .chat li { display: grid; gap: 6px; justify-items: start; max-width: 88%; }
   .chat .eu { justify-self: end; justify-items: end; }
-  .nota { padding: 11px 16px 12px; border-radius: 15px; background: var(--superficie); font-size: 15.5px; line-height: 1.45; text-align: left; }
+  .nota { padding: 11px 16px 12px; border-radius: 15px; background: var(--superficie); font-size: 0.96875rem; line-height: 1.45; text-align: left; }
   .fazer { display: grid; gap: 4px; }
   .v-campo .curto { min-height: 84px; }
   .pre { white-space: pre-wrap; }
   .dl { list-style: none; padding: 0; margin: 0; }
   .dl li { padding: 12px 0; display: grid; grid-template-columns: 22px 1fr auto; gap: 3px 8px; align-items: baseline; border-bottom: 1px solid var(--linha); }
-  .quem { font-size: 15px; font-weight: 700; color: var(--grafite); }
-  .dito { font-size: 18.5px; line-height: 1.5; font-weight: 560; }
-  .pt { grid-column: 2; font-size: 15px; color: var(--grafite); }
+  .quem { font-size: 0.9375rem; font-weight: 700; color: var(--grafite); }
+  .dito { font-size: 1.15625rem; line-height: 1.5; font-weight: 560; }
+  .pt { grid-column: 2; font-size: 0.9375rem; color: var(--grafite); }
   .ouve { width: 44px; height: 44px; display: grid; place-items: center; align-self: start; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   .dito :global(.guardada) { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 </style>

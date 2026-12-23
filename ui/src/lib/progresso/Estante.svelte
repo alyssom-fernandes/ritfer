@@ -44,13 +44,13 @@
   .estante { list-style: none; margin: 10px 0 0; padding: 0; }
   button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; gap: 8px 10px; padding: 12px 0 0; border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
   button:disabled { cursor: default; }
-  .nome { font-size: 17px; font-weight: 660; overflow-wrap: anywhere; }
-  .conta { font-size: 15px; color: var(--grafite); }
+  .nome { font-size: 1.0625rem; font-weight: 660; overflow-wrap: anywhere; }
+  .conta { font-size: 0.9375rem; color: var(--grafite); }
   button :global(.icone) { align-self: center; color: var(--grafite); }
   .fila { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 4px; height: 32px; border-bottom: 1.5px solid var(--linha-forte); overflow: hidden; }
   i { flex: none; width: 3px; height: 13px; border-radius: 1px 1px 0 0; background: var(--campo); }
   .firme { height: 30px; background: var(--peca); }
   @media (hover: hover) { button:not(:disabled):hover .fila { border-color: var(--grafite); } }
   .estante + p { margin-top: 12px; }
-  @media (min-width: 68.75em) { li + li { margin-top: 8px; } .nome { font-size: 18px; } .fila { height: 40px; } i { height: 16px; } .firme { height: 38px; } }
+  @media (min-width: 68.75em) { li + li { margin-top: 8px; } .nome { font-size: 1.125rem; } .fila { height: 40px; } i { height: 16px; } .firme { height: 38px; } }
 </style>

@@ -149,6 +149,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { margin: 0; height: 100%; }
+/* a letra do aparelho bem maior (lib/letra.svelte.ts): a palavra que não cabe na linha parte na sílaba, e a página
+   nunca passa da largura da tela */
+:root[data-letra-grande] body { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 
 body {
   background: var(--papel);
@@ -314,7 +317,7 @@ kbd {
 @media (max-width: 44.9375em) {
   .pagina { padding: var(--e5) var(--e4) var(--e6); }
   .pagina-cabeca { margin-bottom: var(--e4); }
-  .pagina-cabeca h1 { font-size: clamp(1.75rem, 8vw, var(--t4)); line-height: 1.06; }
+  .pagina-cabeca h1 { font-size: clamp(min(1.75rem, 8.75vw), 8vw, var(--t4)); line-height: 1.06; }
   .pagina-cabeca .sub { font-size: var(--t0); }
 }
 
@@ -400,7 +403,7 @@ button.errada::after { content: "✕"; color: var(--quase-texto); }
 .peca.agora { background: var(--marca); border-color: var(--marca); }
 
 /* o que acompanha o mouse ao arrastar cartões da tabela (telas/Baralhos.svelte) */
-.arrastado { position: fixed; top: -200px; left: 0; padding: 11px 18px; border-radius: 10px; background: var(--marca); color: var(--marca-tinta); font-size: 15px; font-weight: 680; }
+.arrastado { position: fixed; top: -200px; left: 0; padding: 11px 18px; border-radius: 10px; background: var(--marca); color: var(--marca-tinta); font-size: 0.9375rem; font-weight: 680; }
 
 /* o voo do cartão entre duas telas (lib/voo.ts): só ele viaja; o resto troca num piscar */
 .voando .cartao-que-voa { view-transition-name: cartao; }

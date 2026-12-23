@@ -48,7 +48,7 @@
 
 <style>
   .rever { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 22px 14px; }
-  .falta { margin: 12px 0; font-size: 14px; color: var(--grafite); text-align: center; }
+  .falta { margin: 12px 0; font-size: 0.875rem; color: var(--grafite); text-align: center; }
   .lugar { flex: 1; min-height: 240px; display: grid; }
   .lugar > :global(*) { min-width: 0; }
   .pe { flex: none; padding-top: 18px; display: grid; gap: 4px; }

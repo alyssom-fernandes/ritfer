@@ -273,15 +273,15 @@
 
 <style>
   .fabrica > .v-rot { margin-bottom: 4px; }
-  h1 small { font-size: 18px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
-  .en { font-size: 18px; line-height: 1.4; }
+  h1 small { font-size: 1.125rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  .en { font-size: 1.125rem; line-height: 1.4; }
   .en :global(b), .fixo :global(b) { font-weight: 800; }
   .melhor { display: flex; align-items: center; gap: 9px; margin: 2px 0 6px; }
   .fixo { max-width: none; margin: 0; }
   .fixo.pt { line-height: 1.5; }
   .tok { min-height: 44px; margin: -8px 0; padding: 0 1px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
   .tok.negrito { font-weight: 820; text-decoration: underline; text-decoration-color: var(--grifo); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
-  .def { max-width: none; margin: 4px 0 0; font-size: 17px; line-height: 1.4; color: var(--verso-sec); }
+  .def { max-width: none; margin: 4px 0 0; font-size: 1.0625rem; line-height: 1.4; color: var(--verso-sec); }
   .dica-tok { margin: -10px 0 22px; }
   .formato { margin: 0 0 22px; }
   .v-secoes { margin: 18px 0 16px; border-top: 1px solid var(--linha); }

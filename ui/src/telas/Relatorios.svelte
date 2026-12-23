@@ -581,12 +581,13 @@
 
 <style>
   .progresso header { max-width: none; }
-  .progresso header h1 { margin: 0; font-size: clamp(38px, 11.4vw, 46px); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
+  .progresso header h1 { margin: 0; font-size: clamp(min(2.375rem, 11.88vw), 11.4vw, 2.875rem); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
   .quanto { white-space: nowrap; }
-  .sub { margin: 10px 0 0; font-size: 16px; line-height: 1.4; color: var(--grafite); text-wrap: pretty; }
-  .colunas { max-width: none; display: grid; gap: 40px; }
+  :global(:root[data-apertada]) .quanto { white-space: normal; }
+  .sub { margin: 10px 0 0; font-size: 1rem; line-height: 1.4; color: var(--grafite); text-wrap: pretty; }
+  .colunas { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .progresso header { margin-bottom: -6px; }
-  .um, .dois, .tres { min-width: 0; display: grid; align-content: start; gap: 40px; }
+  .um, .dois, .tres { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 40px; }
   .tres { gap: 0; }
   .elos { max-width: none; display: flex; flex-wrap: wrap; gap: 0 24px; margin: 4px 0 0; }
   h2:focus { outline: none; }
@@ -595,47 +596,47 @@
 
   .secoes { margin-top: 6px; }
   .secoes > details { border-bottom: 1px solid var(--linha); }
-  .secoes > details > summary { min-height: 68px; padding: 10px 0; display: flex; align-items: center; gap: 14px; list-style: none; cursor: pointer; font-size: 16px; font-weight: 620; }
+  .secoes > details > summary { min-height: 68px; padding: 10px 0; display: flex; align-items: center; gap: 14px; list-style: none; cursor: pointer; font-size: 1rem; font-weight: 620; }
   .secoes > details > summary::-webkit-details-marker { display: none; }
   .secoes > details > summary > span { flex: 1; min-width: 0; }
-  .secoes > details > summary em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+  .secoes > details > summary em { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; color: var(--grafite); }
   .secoes > details > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--grafite); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform 160ms; }
   .secoes > details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
   .secoes > details[open] { padding-bottom: 22px; }
-  .secoes p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--grafite); text-wrap: pretty; }
+  .secoes p { margin: 10px 0 0; font-size: 0.96875rem; line-height: 1.5; color: var(--grafite); text-wrap: pretty; }
   .secoes p b, figcaption b { color: var(--tinta); font-weight: 690; }
-  .secoes .v-apoio { font-size: 14px; }
-  .secoes b.destaque { font-size: 24px; font-weight: 750; font-stretch: 110%; }
-  .secoes h3 { margin: 24px 0 12px; font-size: 16px; font-weight: 690; }
+  .secoes .v-apoio { font-size: 0.875rem; }
+  .secoes b.destaque { font-size: 1.5rem; font-weight: 750; font-stretch: 110%; }
+  .secoes h3 { margin: 24px 0 12px; font-size: 1rem; font-weight: 690; }
 
   .barras { display: flex; align-items: flex-end; gap: 3px; height: 96px; margin-top: 8px; border-bottom: 1px solid var(--linha-forte); }
   .barras span { flex: 1; min-width: 0; min-height: 1px; border-radius: 2px 2px 0 0; background: var(--peca); }
   .barras .hoje { background: var(--marca); }
   .barras .pouco { background: none; border: 1.5px solid var(--campo); border-bottom: 0; }
-  .secoes .eixo { max-width: none; display: flex; justify-content: space-between; margin: 5px 0 0; font-size: 13px; }
+  .secoes .eixo { max-width: none; display: flex; justify-content: space-between; margin: 5px 0 0; font-size: 0.8125rem; }
   .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 12px; }
   .campos + .barras { margin-top: 0; }
   .secoes .v-contorno { margin-top: 14px; }
   .fatias { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; }
-  .secoes .legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14.5px; }
+  .secoes .legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.90625rem; }
   .legenda span { display: inline-flex; align-items: center; gap: 7px; }
   .legenda i { width: 9px; height: 13px; border-radius: 2.5px; }
   .funil { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; }
   .funil li { display: grid; gap: 5px; }
   .funil b { font-weight: 720; }
   .funil i { height: 7px; border-radius: 2px; background: var(--peca); }
-  .funil em { font-style: normal; font-size: 14px; color: var(--grafite); }
+  .funil em { font-style: normal; font-size: 0.875rem; color: var(--grafite); }
   .linha-grafico { margin: 22px 0 0; }
   .linha-grafico svg { display: block; width: 100%; height: 90px; border-bottom: 1px solid var(--linha-forte); }
-  figcaption { margin-top: 8px; font-size: 14.5px; color: var(--grafite); }
+  figcaption { margin-top: 8px; font-size: 0.90625rem; color: var(--grafite); }
   .marcos { list-style: none; margin: 0; padding: 0; }
-  .marcos li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 15.5px; }
-  .marcos time { flex: none; font-size: 14px; color: var(--grafite); }
+  .marcos li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--linha); font-size: 0.96875rem; }
+  .marcos time { flex: none; font-size: 0.875rem; color: var(--grafite); }
   @media (min-width: 68.75em) {
     .secoes:has(> .larga[open]) { max-width: none; }
     .secoes > details:not(.larga) { max-width: 760px; }
-    .progresso header h1 { font-size: clamp(46px, 4.1vw, 62px); max-width: 18ch; }
-    .sub { margin-top: 16px; font-size: 17px; }
+    .progresso header h1 { font-size: clamp(2.875rem, 4.1vw, 3.875rem); max-width: 18ch; }
+    .sub { margin-top: 16px; font-size: 1.0625rem; }
     /* o que cresce fica à esquerda, embaixo do número; à direita, desde o alto, o que pede ação */
     .colunas { max-width: 1320px; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); grid-template-rows: auto auto 1fr; gap: 48px clamp(40px, 5vw, 80px); align-items: start; }
     .progresso header { grid-area: 1 / 1; margin: 0; }
@@ -650,8 +651,8 @@
   /* monitor grande: o ano ganha a própria coluna, e nenhum gráfico estica */
   @media (min-width: 118em) {
     .progresso { padding-top: 56px; }
-    .progresso header h1 { font-size: clamp(60px, 3.3vw, 82px); }
-    .sub { font-size: 19px; }
+    .progresso header h1 { font-size: clamp(3.75rem, 3.3vw, 5.125rem); }
+    .sub { font-size: 1.1875rem; }
     .colunas { max-width: 1960px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
     .dois { grid-area: 1 / 2 / 3 / 3; }
     .tres { grid-area: 1 / 3 / 3 / 4; padding-top: 6px; }

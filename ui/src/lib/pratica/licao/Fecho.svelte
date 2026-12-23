@@ -71,9 +71,9 @@
   .levar li:last-child { border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
   .levar button { border: 0; background: none; color: var(--tinta); font: inherit; cursor: pointer; }
   .frase { flex: 1; min-width: 0; min-height: 56px; padding: 9px 0 10px 16px; display: grid; align-content: center; gap: 1px; text-align: left; }
-  .frase b { font-size: 16.5px; line-height: 1.28; font-weight: 660; text-wrap: pretty; }
-  .frase small { font-size: 14px; line-height: 1.3; color: var(--grafite); }
-  .guardar { flex: none; min-height: 48px; padding: 0 14px 0 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 660; }
+  .frase b { font-size: 1.03125rem; line-height: 1.28; font-weight: 660; text-wrap: pretty; }
+  .frase small { font-size: 0.875rem; line-height: 1.3; color: var(--grafite); }
+  .guardar { flex: none; min-height: 48px; padding: 0 14px 0 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9375rem; font-weight: 660; }
   .guardar[aria-pressed="true"] { color: var(--certo-texto); }
   .fecho-acoes { display: grid; gap: 4px; }
   @media (min-width: 45em) { .fecho-acoes { display: flex; justify-content: center; gap: 10px; margin-top: 6px; } .fecho-acoes :global(button) { width: auto; min-width: 180px; } .fecho-acoes :global(.v-grande) { min-width: 300px; } }

@@ -44,10 +44,10 @@
 <style>
   .linha { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 18px; }
   .linha .v-campo { width: 190px; margin: 0; }
-  label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 640; }
+  label { display: block; margin-bottom: 7px; font-size: 0.9375rem; font-weight: 640; }
   .v-elo { min-height: 54px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 16px 14px; }
-  li button { width: 100%; padding: 0; display: grid; gap: 6px; justify-items: center; border: 0; background: none; color: var(--grafite); font-size: 15px; cursor: pointer; }
+  li button { width: 100%; padding: 0; display: grid; gap: 6px; justify-items: center; border: 0; background: none; color: var(--grafite); font-size: 0.9375rem; cursor: pointer; }
   li b { font-weight: 660; }
   .folha-pdf { display: block; width: 100%; aspect-ratio: 0.707; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--linha); opacity: 0.72; }
   .folha-pdf :global(canvas) { display: block; width: 100%; height: auto; }

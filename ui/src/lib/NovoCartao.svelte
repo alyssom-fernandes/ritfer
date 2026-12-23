@@ -491,15 +491,15 @@
 {/if}
 
 <style>
-  h2 { margin: 0; font-size: 19px; font-weight: 730; line-height: 1.2; }
+  h2 { margin: 0; font-size: 1.1875rem; font-weight: 730; line-height: 1.2; }
   .texto { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   .texto:hover { color: var(--tinta); }
-  .acima { min-height: 46px; padding: 0 16px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 16px; font-weight: 720; white-space: nowrap; cursor: pointer; }
+  .acima { min-height: 46px; padding: 0 16px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 1rem; font-weight: 720; white-space: nowrap; cursor: pointer; }
   .acima:disabled { background: var(--superficie-2); color: var(--nevoa); cursor: default; }
   .abas { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: var(--superficie-2); }
-  .abas button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 15.5px; font-weight: 640; white-space: nowrap; cursor: pointer; }
+  .abas button { min-height: 44px; padding: 0 13px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 0.96875rem; font-weight: 640; white-space: nowrap; cursor: pointer; }
   .abas [aria-selected="true"] { background: var(--folha); color: var(--tinta); font-weight: 700; }
-  @media (max-width: 23em) { .abas button { padding: 0 8px; font-size: 14.5px; } .acima { padding: 0 12px; font-size: 15px; } .texto { width: 44px; margin-left: -6px; } }
+  @media (max-width: 23em) { .abas button { padding: 0 8px; font-size: 0.90625rem; } .acima { padding: 0 12px; font-size: 0.9375rem; } .texto { width: 44px; margin-left: -6px; } }
   .so { padding: 20px 22px; }
   .um, .lote { flex: 1; min-height: 0; }
   .um[hidden], .lote[hidden] { display: none; }
@@ -509,31 +509,31 @@
 
   .formas { display: flex; gap: 6px; margin: 0 -22px 14px; padding: 0 22px; overflow-x: auto; scrollbar-width: none; }
   .formas::-webkit-scrollbar { display: none; }
-  .formas > :is(button, label) { flex: none; min-height: 44px; padding: 0 14px; display: flex; align-items: center; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font-size: 15px; font-weight: 640; cursor: pointer; }
+  .formas > :is(button, label) { flex: none; min-height: 44px; padding: 0 14px; display: flex; align-items: center; border: 0; border-radius: 12px; background: var(--superficie-2); color: var(--tinta); font-size: 0.9375rem; font-weight: 640; cursor: pointer; }
   .formas > [aria-pressed="true"], .formas > .ligado { background: var(--marca); color: var(--marca-tinta); }
   .mais { position: relative; padding-right: 32px !important; }
   .mais span { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mais::after { content: ""; position: absolute; right: 15px; top: 50%; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); }
-  .mais select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+  .mais select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
   .mais select option { color: var(--tinta); background: var(--folha); }
   .mais:has(select:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
 
   .escondido { display: none; }
   .previa-aqui { height: min(420px, 54dvh); display: grid; }
   .v-escreve { margin-bottom: 6px; }
-  .ver { min-height: 44px; margin: 0 0 10px -4px; padding: 0 4px; display: flex; align-items: center; gap: 9px; border: 0; background: none; color: var(--tinta); font-size: 15.5px; font-weight: 660; cursor: pointer; }
-  .criado { margin: 0 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 15px; color: var(--grafite); overflow-wrap: anywhere; }
+  .ver { min-height: 44px; margin: 0 0 10px -4px; padding: 0 4px; display: flex; align-items: center; gap: 9px; border: 0; background: none; color: var(--tinta); font-size: 0.96875rem; font-weight: 660; cursor: pointer; }
+  .criado { margin: 0 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.9375rem; color: var(--grafite); overflow-wrap: anywhere; }
   .criado b { color: var(--certo-texto); font-weight: 690; }
-  .avisos { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.4; color: var(--quase-texto); }
+  .avisos { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.90625rem; line-height: 1.4; color: var(--quase-texto); }
   .aviso { margin-bottom: 14px; }
   .v-op { margin-bottom: 18px; }
-  .v-campo > label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 640; }
+  .v-campo > label { display: block; margin-bottom: 7px; font-size: 0.9375rem; font-weight: 640; }
   .a-mais .v-rotulo { margin-bottom: 4px; }
   .partes { --alto-imagem: 46dvh; }
   .trocar { margin: 6px 0 12px; }
   .solta { min-height: 250px; margin-bottom: 18px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1.5px dashed var(--campo); border-radius: 18px; text-align: center; cursor: pointer; }
-  .solta b { margin-top: 6px; font-size: 18px; font-weight: 720; }
-  .solta span { font-size: 15px; color: var(--grafite); }
+  .solta b { margin-top: 6px; font-size: 1.125rem; font-weight: 720; }
+  .solta span { font-size: 0.9375rem; color: var(--grafite); }
   .solta input { height: 100%; }
 
   @media (min-width: 68.75em) {
@@ -552,14 +552,14 @@
     .v-escreve > .face, .v-escreve > .face + .face { padding: 0; background: none; color: var(--tinta); box-shadow: none; border-radius: 0; }
     .v-escreve > .face + .face { margin-top: 18px; }
     .v-escreve > .face::after, .v-escreve > .face + .face::after { content: none; }
-    .v-escreve .rotulo { font-size: 15px; font-weight: 640; }
-    .v-escreve :global(.rico) { flex: 1 0 96px; max-height: 38dvh; overflow: auto; padding: 13px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); font-size: 19px; line-height: 1.35; font-weight: 560; font-stretch: 100%; letter-spacing: -0.005em; }
+    .v-escreve .rotulo { font-size: 0.9375rem; font-weight: 640; }
+    .v-escreve :global(.rico) { flex: 1 0 96px; max-height: 38dvh; overflow: auto; padding: 13px 15px; border: 1.5px solid var(--campo); border-radius: 13px; background: var(--superficie); font-size: 1.1875rem; line-height: 1.35; font-weight: 560; font-stretch: 100%; letter-spacing: -0.005em; }
     .v-escreve :global(.rico:focus-visible) { outline: 2px solid var(--foco); outline-offset: 0; border-color: var(--foco); }
     .v-escreve > .face:focus-within, .v-escreve > .face + .face:focus-within { box-shadow: none; }
     .onde { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
     .onde :global(.v-campo) { margin-bottom: 0; }
     .barra { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; padding: 10px 26px; border-top: 1px solid var(--linha); }
-    .barra .criado { flex: 1; min-width: 0; margin: 0; justify-content: flex-start; font-size: 15.5px; }
+    .barra .criado { flex: 1; min-width: 0; margin: 0; justify-content: flex-start; font-size: 0.96875rem; }
     .barra .criado span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .barra .acima { min-width: 190px; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 12px; }
     .barra kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }

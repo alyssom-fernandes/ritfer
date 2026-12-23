@@ -71,11 +71,11 @@
   .mesa { height: clamp(220px, 38dvh, 330px); }
   .mexe { display: flex; justify-content: space-between; margin-top: 6px; }
   .dentro { display: grid; gap: 10px; align-content: start; }
-  .resumo { margin: 0; font-size: 18px; font-weight: 640; line-height: 1.3; text-wrap: pretty; }
+  .resumo { margin: 0; font-size: 1.125rem; font-weight: 640; line-height: 1.3; text-wrap: pretty; }
   .ritmo { margin-top: 6px; }
-  h3 { margin: 0; font-size: 16px; font-weight: 680; }
-  details { margin-top: 4px; font-size: 14px; }
-  summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--grafite); font-size: 15px; font-weight: 640; cursor: pointer; list-style: none; }
+  h3 { margin: 0; font-size: 1rem; font-weight: 680; }
+  details { margin-top: 4px; font-size: 0.875rem; }
+  summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--grafite); font-size: 0.9375rem; font-weight: 640; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   details[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }

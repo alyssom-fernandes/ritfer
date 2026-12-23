@@ -86,12 +86,12 @@
 </div>
 
 <style>
-  .fonte { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 26px 26px; font-size: 17px; line-height: 1.75; cursor: pointer; outline-offset: -3px; }
+  .fonte { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 4px 26px 26px; font-size: 1.0625rem; line-height: 1.75; cursor: pointer; outline-offset: -3px; }
   p { margin: 0; content-visibility: auto; contain-intrinsic-size: auto 60px; overflow-wrap: anywhere; white-space: pre-wrap; tab-size: 6; color: var(--grafite); }
   br { display: block; content: ""; height: 14px; }
   .usado { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--linha-forte); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
   .atual { text-decoration-color: var(--ritmo); text-decoration-thickness: 2.5px; }
   .lac { padding: 1px 0; border-radius: 4px; background: var(--marca-suave); box-shadow: 0 0 0 1.5px var(--marca-suave); color: var(--tinta); text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .cursor { outline: 2px solid var(--foco); outline-offset: 1px; border-radius: 4px; }
-  .esconder { position: absolute; z-index: 3; min-height: 44px; padding: 0 14px; border: 0; border-radius: 11px; background: var(--marca); color: var(--marca-tinta); font: 700 15px/1 var(--fonte); white-space: nowrap; box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); cursor: pointer; }
+  .esconder { position: absolute; z-index: 3; min-height: 44px; padding: 0 14px; border: 0; border-radius: 11px; background: var(--marca); color: var(--marca-tinta); font: 700 0.9375rem/1 var(--fonte); white-space: nowrap; box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); cursor: pointer; }
 </style>

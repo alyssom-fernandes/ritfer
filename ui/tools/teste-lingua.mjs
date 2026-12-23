@@ -105,7 +105,7 @@ try {
   }
   for (const largura of [320, 1280]) {
     await p.setViewportSize({ width: largura, height: 800 });
-    certo(`nada passa da largura em ${largura}`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    certo(`nada passa da largura em ${largura}`, await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   }
   await cx.close(); await abrirNavegador();
   await p.locator("#texto .par").first().waitFor({ timeout: 20000 });

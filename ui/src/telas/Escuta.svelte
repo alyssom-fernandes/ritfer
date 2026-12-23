@@ -274,8 +274,8 @@
   .escuta { max-width: 560px; min-height: 100dvh; margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
   .cab { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 22px 0 16px; }
   .cab .v-voltar { margin: 0; justify-self: start; }
-  .cab h1 { margin: 0; display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 640; font-stretch: 100%; }
-  .n { justify-self: end; font-size: 14px; color: var(--grafite); }
+  .cab h1 { margin: 0; display: flex; align-items: center; gap: 2px; font-size: 0.9375rem; font-weight: 640; font-stretch: 100%; }
+  .n { justify-self: end; font-size: 0.875rem; color: var(--grafite); }
   .corpo { flex: 1; padding: 12px 22px 0; display: flex; flex-direction: column; gap: 14px; }
   .corpo :global(> .mesa) { flex: 1; min-height: 0; }
   .corpo :global(> .mesa > .cartao) { min-height: max(300px, calc(100dvh - 440px)); }

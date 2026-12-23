@@ -617,30 +617,30 @@
   .agora { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(168px, 1fr) auto auto; }
   .com-cartoes .agora { min-height: calc(100dvh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .dia { grid-area: 1 / 1; padding-top: 14px; }
-  h1 { margin: 0; font-size: clamp(38px, 11.4vw, 46px); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
-  .sub { margin: 10px 0 0; font-size: 16px; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
-  .recado { margin: 8px 0 0; font-size: 16px; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
-  .faixa { max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 0 14px; padding: 2px 14px; border: 1.5px solid var(--campo); border-radius: 12px; font-size: 15px; line-height: 1.35; }
+  h1 { margin: 0; font-size: clamp(min(2.375rem, 11.88vw), 11.4vw, 2.875rem); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
+  .sub { margin: 10px 0 0; font-size: 1rem; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
+  .recado { margin: 8px 0 0; font-size: 1rem; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
+  .faixa { max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 0 14px; padding: 2px 14px; border: 1.5px solid var(--campo); border-radius: 12px; font-size: 0.9375rem; line-height: 1.35; }
   .elo { min-height: 44px; margin-block: -12px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 680; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
   .mesa { grid-area: 2 / 1; position: relative; display: grid; margin: 22px 0 0; min-height: 168px; z-index: 2; }
   .torto { grid-area: 1 / 1; min-width: 0; min-height: 0; transform: rotate(-2.2deg); transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
   .liso { position: relative; height: 100%; overflow: hidden; border-radius: 16px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .liso::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 19px) 0, 100% 0, 100% 100%, calc(100% - 9px) 100%); }
-  .liso p { margin: 0; padding: 26px 48px 0 24px; font-size: 32px; line-height: 1.1; font-weight: 620; letter-spacing: -0.018em; text-wrap: balance; }
+  .liso p { margin: 0; padding: 26px 48px 0 24px; font-size: min(2rem, 10vw); line-height: 1.1; font-weight: 620; letter-spacing: -0.018em; text-wrap: balance; }
   .tocar { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: 16px; background: none; cursor: pointer; }
   .mesa:has(.tocar:active) .torto { transform: rotate(-1deg); transition-duration: 90ms; }
   .vira-ja { display: none; }
 
   .montes { grid-area: 3 / 1; list-style: none; margin: 0; padding: 0; }
-  .linha { --fio: var(--campo); width: 100%; min-height: 44px; margin-top: 12px; padding: 0; display: flex; flex-direction: column; border: 0; background: none; color: var(--tinta); font-size: 15px; text-align: left; }
+  .linha { --fio: var(--campo); width: 100%; min-height: 44px; margin-top: 12px; padding: 0; display: flex; flex-direction: column; border: 0; background: none; color: var(--tinta); font-size: 0.9375rem; text-align: left; }
   .junto { margin-top: -2px; }
   button.linha { cursor: pointer; }
   .linha :global(.monte) { padding: 0 9px; }
   button.linha:active :global(.monte) { --fio: var(--grafite); }
   @media (hover: hover) { button.linha:hover :global(.monte) { --fio: var(--linha-forte); } }
   .txt { display: flex; align-items: center; gap: 4px; min-height: 38px; }
-  .txt b { min-width: 0; margin-right: auto; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 680; }
+  .txt b { min-width: 0; margin-right: auto; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.0625rem; font-weight: 680; }
   .txt > span { flex: none; color: var(--grafite); }
   .txt > span i, .txt > span em { font-style: normal; }
   /* no celular, o monte já diz quantos são: com prova marcada, a linha fica para o nome e o dia dela */
@@ -650,7 +650,7 @@
 
   /* preso acima da barra enquanto houver o que rolar; o fundo liso cobre o que passa por baixo */
   .ir { grid-area: 4 / 1; position: sticky; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 4; margin: 2px calc(var(--lado) * -1) 0; padding: 8px var(--lado) 10px; background: var(--papel); }
-  .comecar { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 720; cursor: pointer; transition: transform 90ms; }
+  .comecar { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 1.125rem; font-weight: 720; cursor: pointer; transition: transform 90ms; }
   .comecar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .comecar:active { transform: scale(0.98); }
   .comecar:disabled { cursor: progress; opacity: 0.8; }
@@ -659,15 +659,15 @@
 
   /* nada mais para hoje: um cartão vazado, com o que volta amanhã */
   .amanha { grid-area: 2 / 1; margin: 26px 0 10px; }
-  .amanha p { margin: 0 0 10px; font-size: 15px; color: var(--grafite); }
-  .vazado { position: relative; overflow: hidden; min-height: 112px; padding: 20px 46px 20px 22px; border: 1.75px solid var(--campo); border-radius: 16px; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: anywhere; transform: rotate(-1.2deg); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
+  .amanha p { margin: 0 0 10px; font-size: 0.9375rem; color: var(--grafite); }
+  .vazado { position: relative; overflow: hidden; min-height: 112px; padding: 20px 46px 20px 22px; border: 1.75px solid var(--campo); border-radius: 16px; font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: anywhere; transform: rotate(-1.2deg); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
   .vazado::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-3.4deg); }
 
   /* a semana: no celular, sete peças ao lado do tempo; os nomes ficam para o leitor de tela e o computador */
   .ritmo { grid-area: 1 / 1; justify-self: end; align-self: end; }
   .semana-linha { display: flex; align-items: center; gap: 10px; }
   .semana { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
-  .semana li { display: grid; place-items: center; min-height: 22px; font-size: 13px; color: var(--grafite); }
+  .semana li { display: grid; place-items: center; min-height: 22px; font-size: 0.8125rem; color: var(--grafite); }
   .semana .peca { width: 11px; height: 15px; border-radius: 2.5px; border: 1.5px solid var(--campo); }
   .semana .cheia { background: var(--peca); border-color: var(--peca); }
   .semana .e-hoje { color: var(--tinta); font-weight: 700; }
@@ -677,7 +677,7 @@
   .semana .descanso .peca { width: 6px; }
   .semana .guardada { background: linear-gradient(to top, var(--peca) 50%, transparent 50%); border-color: var(--peca); }
   .seguidos { margin: 0; line-height: 1; }
-  .seguidos b { display: flex; align-items: center; gap: 2px; font-size: 18px; line-height: 22px; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .seguidos b { display: flex; align-items: center; gap: 2px; font-size: 1.125rem; line-height: 22px; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
   .seguidos :global(.chama) { width: 0.95em; height: 0.95em; }
   @media (max-width: 59.99em) {
     .qual, .seguidos > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -686,21 +686,23 @@
   /* o tempo e a semana dividem a mesma linha: o texto não passa por baixo das peças */
   .sub { padding-right: 180px; }
   .sub:has(.elo) { padding-right: 0; padding-bottom: 34px; }
+  /* com a letra do aparelho bem maior, o tempo ocupa a linha toda e as peças descem para a de baixo */
+  @media (max-width: 44.99em) { .dia { container-type: inline-size; } @container (max-width: 14rem) { .sub { padding-right: 0; padding-bottom: 34px; } } }
 
   .depois { margin-top: 26px; }
-  .atraso { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; margin-bottom: 18px; font-size: 15px; color: var(--grafite); }
+  .atraso { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; margin-bottom: 18px; font-size: 0.9375rem; color: var(--grafite); }
   .atraso b { color: var(--tinta); font-weight: 650; white-space: nowrap; }
-  h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 4px; font-size: 1.1875rem; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
   .linhas { list-style: none; margin: 0 0 26px; padding: 0; }
-  .linhas button { width: 100%; min-height: 58px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
+  .linhas button { width: 100%; min-height: 58px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font-size: 1rem; text-align: left; cursor: pointer; }
   .linhas button > span:first-child { flex: 1; min-width: 0; font-weight: 620; overflow-wrap: anywhere; }
-  .linhas em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
-  .linhas small { font-size: 14px; color: var(--grafite); text-align: right; }
+  .linhas em { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; color: var(--grafite); }
+  .linhas small { font-size: 0.875rem; color: var(--grafite); text-align: right; }
   .linhas :global(.icone) { color: var(--grafite); }
   @media (hover: hover) { .linhas button:hover { background: var(--ritmo-suave); box-shadow: -8px 0 0 var(--ritmo-suave), 8px 0 0 var(--ritmo-suave); } }
-  .conselho { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); font-size: 14.5px; line-height: 1.45; color: var(--grafite); }
-  .conselho strong { display: block; margin-bottom: 4px; color: var(--tinta); font-size: 16px; }
-  .so-aqui { margin: 0; font-size: 14.5px; color: var(--grafite); }
+  .conselho { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); font-size: 0.90625rem; line-height: 1.45; color: var(--grafite); }
+  .conselho strong { display: block; margin-bottom: 4px; color: var(--tinta); font-size: 1rem; }
+  .so-aqui { margin: 0; font-size: 0.90625rem; color: var(--grafite); }
   .so-largo { display: none; }
 
   /* uma tela com um assunto só: coleção vazia, falha */
@@ -708,14 +710,14 @@
   .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 1.75px solid var(--campo); border-radius: 16px; overflow: hidden; }
   .em-branco::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-1.4deg); }
   .em-branco + .pe { margin-top: 18px; }
-  .inteira h1 { font-size: 35px; line-height: 1.05; }
-  .inteira p { margin: 14px 0 0; font-size: 17px; color: var(--grafite); text-wrap: pretty; }
+  .inteira h1 { font-size: min(2.1875rem, 10.94vw); line-height: 1.05; }
+  .inteira p { margin: 14px 0 0; font-size: 1.0625rem; color: var(--grafite); text-wrap: pretty; }
   .pe { display: grid; gap: 4px; margin-top: 34px; }
-  .grande { min-height: 56px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; }
-  .quieto { min-height: 52px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; }
+  .grande { min-height: 56px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 1.125rem; font-weight: 730; cursor: pointer; }
+  .quieto { min-height: 52px; border: 0; background: none; color: var(--tinta); font-size: 1rem; font-weight: 660; cursor: pointer; }
   .detalhe { margin-top: 16px; }
-  .detalhe summary { cursor: pointer; color: var(--grafite); font-size: 14px; }
-  .detalhe p { font-size: 14px; overflow-wrap: anywhere; }
+  .detalhe summary { cursor: pointer; color: var(--grafite); font-size: 0.875rem; }
+  .detalhe p { font-size: 0.875rem; overflow-wrap: anywhere; }
   .carregando { height: 60vh; }
   /* feito, sem nenhuma pergunta para amanhã: os montes sobem para junto do título */
   .livre .agora:not(:has(.amanha)) { grid-template-rows: auto 0 auto; min-height: 0; }
@@ -735,11 +737,11 @@
     /* sobra um pedaço embaixo de propósito: o começo do que vem depois avisa que há mais */
     .com-cartoes .agora { min-height: min(calc(100dvh - 128px), 940px); }
     .dia { padding-top: 0; }
-    h1 { font-size: clamp(42px, 4.1vw, 62px); }
-    .sub, .sub:has(.elo) { margin-top: 16px; padding: 0; font-size: 17px; line-height: 1.5; }
+    h1 { font-size: clamp(2.625rem, 4.1vw, 3.875rem); }
+    .sub, .sub:has(.elo) { margin-top: 16px; padding: 0; font-size: 1.0625rem; line-height: 1.5; }
     .mesa { grid-area: 1 / 2 / 5 / 3; min-height: 292px; margin: 8px 6px 0 10px; }
     .torto { transform: rotate(-1.4deg); }
-    .vira-ja { position: absolute; right: 56px; bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; transform: rotate(-1.4deg); color: var(--frente-texto); font-weight: 600; pointer-events: none; }
+    .vira-ja { position: absolute; right: 56px; bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 0.9375rem; transform: rotate(-1.4deg); color: var(--frente-texto); font-weight: 600; pointer-events: none; }
     .vira-ja kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
     .ir { grid-area: 4 / 1; position: static; margin: 0; padding: 0 0 22px; background: none; }
     .ritmo { grid-area: 3 / 1; justify-self: start; margin-bottom: 26px; }
@@ -751,9 +753,9 @@
     .semana li { gap: 7px; }
     .semana .peca { width: 14px; height: 19px; border-radius: 3px; }
     .seguidos { display: grid; justify-items: center; gap: 5px; }
-    .seguidos b { font-size: 21px; line-height: 19px; }
-    .seguidos > span { font-size: 13px; line-height: 1.2; color: var(--grafite); }
-    .semana-diz { margin: 12px 0 0; font-size: 14.5px; color: var(--grafite); }
+    .seguidos b { font-size: 1.3125rem; line-height: 19px; }
+    .seguidos > span { font-size: 0.8125rem; line-height: 1.2; color: var(--grafite); }
+    .semana-diz { margin: 12px 0 0; font-size: 0.90625rem; color: var(--grafite); }
     .semana-diz b { color: var(--tinta); font-weight: 650; }
     .montes { grid-area: 5 / 1 / 6 / -1; display: grid; grid-template-columns: subgrid; }
     .montes li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
@@ -761,14 +763,14 @@
     .junto { margin-top: 0; }
     .linha :global(.monte) { --jog: 6px; grid-area: 1 / 2; padding: 0 20px; }
     .txt { grid-area: 1 / 1; min-height: 46px; flex-wrap: wrap; align-content: start; gap: 2px 12px; }
-    .txt b { width: 100%; font-size: 19px; line-height: 1.25; }
+    .txt b { width: 100%; font-size: 1.1875rem; line-height: 1.25; }
     .txt :global(.icone) { display: none; }
     .junto .txt { padding-top: 10px; }
     .muitas .linha { margin-top: 8px; }
     .muitas .txt { min-height: 26px; flex-wrap: nowrap; }
-    .muitas .txt b { width: auto; font-size: 17px; }
+    .muitas .txt b { width: auto; font-size: 1.0625rem; }
     .amanha { grid-area: 1 / 2 / 5 / 3; align-self: start; margin: 8px 0 0; }
-    .vazado { min-height: 200px; padding: 32px 64px 32px 36px; font-size: 36px; }
+    .vazado { min-height: 200px; padding: 32px 64px 32px 36px; font-size: 2.25rem; }
     .depois { display: grid; grid-template-columns: minmax(0, 620px) minmax(280px, 420px); gap: 0 clamp(40px, 6vw, 96px); margin-top: 40px; align-items: start; }
     .livre .agora { min-height: 0; }
   }
@@ -778,15 +780,15 @@
     .hoje { max-width: 1840px; margin: 0 auto; padding-top: 56px; }
     .agora { grid-template-columns: clamp(400px, 23vw, 580px) minmax(0, 1fr); }
     .com-cartoes .agora { min-height: min(calc(100dvh - 160px), 1180px); }
-    h1 { font-size: clamp(64px, 3.9vw, 96px); }
-    .sub, .sub:has(.elo) { font-size: 20px; }
-    .txt b { font-size: 22px; }
-    .txt > span { font-size: 17px; }
+    h1 { font-size: clamp(4rem, 3.9vw, 6rem); }
+    .sub, .sub:has(.elo) { font-size: 1.25rem; }
+    .txt b { font-size: 1.375rem; }
+    .txt > span { font-size: 1.0625rem; }
     .linha { margin-top: 20px; }
-    .comecar { min-height: 64px; font-size: 20px; }
+    .comecar { min-height: 64px; font-size: 1.25rem; }
     .ritmo { margin-bottom: 32px; }
     .depois { grid-template-columns: minmax(0, 760px) minmax(320px, 620px); }
   }
   /* janela baixa: o título cede para o cartão e as matérias */
-  @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 22px; } h1 { font-size: 40px; } .ritmo { margin-bottom: 14px; } }
+  @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 22px; } h1 { font-size: 2.5rem; } .ritmo { margin-bottom: 14px; } }
 </style>

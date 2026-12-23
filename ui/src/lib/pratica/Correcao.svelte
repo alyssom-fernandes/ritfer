@@ -20,10 +20,10 @@
 </p>
 
 <style>
-  .correcao { max-width: none; display: flex; flex-wrap: wrap; gap: 16px 10px; margin: 8px 0; font-size: 25px; line-height: 1.2; font-weight: 640; font-stretch: 107%; letter-spacing: -0.012em; }
+  .correcao { max-width: none; display: flex; flex-wrap: wrap; gap: 16px 10px; margin: 8px 0; font-size: 1.5625rem; line-height: 1.2; font-weight: 640; font-stretch: 107%; letter-spacing: -0.012em; }
   span { display: grid; justify-items: start; align-content: start; }
   b { font-weight: 640; }
-  small { margin-top: 12px; font-size: 15px; line-height: 1.25; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
+  small { margin-top: 12px; font-size: 0.9375rem; line-height: 1.25; font-weight: 560; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }
   .escuta { text-decoration: underline wavy; text-decoration-color: var(--quase); text-decoration-thickness: 2.5px; text-underline-offset: 7px; }
   .grafia { text-decoration: underline; text-decoration-color: var(--certo); text-decoration-thickness: 2.5px; text-underline-offset: 6px; }
   .sobra { color: var(--grafite); text-decoration: line-through; }

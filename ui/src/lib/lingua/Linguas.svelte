@@ -124,19 +124,19 @@
   .linha { display: flex; align-items: center; gap: 4px; }
   .qual { flex: 1; min-width: 0; min-height: 66px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .qual:disabled { cursor: default; }
-  .nome { flex: 1; min-width: 0; font-size: 17px; font-weight: 660; }
-  .nome em { display: block; margin-top: 2px; font-style: normal; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--grafite); }
-  .qual small { font-size: 14px; color: var(--grafite); white-space: nowrap; }
+  .nome { flex: 1; min-width: 0; font-size: 1.0625rem; font-weight: 660; }
+  .nome em { display: block; margin-top: 2px; font-style: normal; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--grafite); }
+  .qual small { font-size: 0.875rem; color: var(--grafite); white-space: nowrap; }
   .qual[aria-current] { color: var(--ritmo-tinta, inherit); }
   .mais { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 12px; background: none; color: var(--grafite); cursor: pointer; }
-  .vindo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding: 0 0 14px; font-size: 14px; color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .vindo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px; padding: 0 0 14px; font-size: 0.875rem; color: var(--grafite); font-variant-numeric: tabular-nums; }
   .vindo progress { grid-column: 1 / -1; width: 100%; height: 6px; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: var(--superficie-2); }
   .vindo progress::-webkit-progress-bar { background: var(--superficie-2); }
   .vindo progress::-webkit-progress-value { background: var(--marca); }
   .vindo progress::-moz-progress-bar { background: var(--marca); }
   .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; padding: 0 0 12px; }
   .acoes .v-apoio { flex-basis: 100%; padding-top: 6px; }
-  .acao { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 640; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--linha); cursor: pointer; }
+  .acao { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; font-weight: 640; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--linha); cursor: pointer; }
   .acao:disabled { color: var(--nevoa); cursor: default; }
   .acao.perigo { color: var(--erro); }
   @media (hover: hover) { .qual:hover:not(:disabled) .nome { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--linha); } .mais:hover { background: var(--ritmo-suave); } }

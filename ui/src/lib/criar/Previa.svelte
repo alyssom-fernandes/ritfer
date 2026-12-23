@@ -96,11 +96,11 @@
   .lugar { position: absolute; inset: 0; }
   .lugar.fora { opacity: 0; pointer-events: none; }
   .pe-da-mesa { min-height: 44px; display: flex; align-items: center; gap: 8px; }
-  p { margin: 0; font-size: 14.5px; color: var(--grafite); }
+  p { margin: 0; font-size: 0.90625rem; color: var(--grafite); }
   .quais { display: flex; gap: 4px; min-width: 0; overflow: auto; scrollbar-width: none; }
-  .quais button { flex: none; min-width: 40px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--superficie-2); color: var(--tinta); font-size: 15px; font-weight: 640; cursor: pointer; }
+  .quais button { flex: none; min-width: 40px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--superficie-2); color: var(--tinta); font-size: 0.9375rem; font-weight: 640; cursor: pointer; }
   .quais [aria-pressed="true"] { background: var(--marca); color: var(--marca-tinta); }
-  .vira { flex: none; min-height: 44px; display: flex; align-items: center; gap: 7px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 15px; font-weight: 640; cursor: pointer; }
+  .vira { flex: none; min-height: 44px; display: flex; align-items: center; gap: 7px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 0.9375rem; font-weight: 640; cursor: pointer; }
   .vira:last-child { margin-left: auto; }
   .vira:hover { color: var(--tinta); }
   @media (pointer: coarse) { .quais button { min-width: 44px; min-height: 44px; } }

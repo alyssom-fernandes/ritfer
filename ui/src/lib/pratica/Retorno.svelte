@@ -60,7 +60,7 @@
   .erro, .quase { --cor-texto: var(--quase-texto); }
   .cabeca { display: flex; align-items: center; gap: 10px; }
   .icone { color: var(--cor-texto); display: grid; }
-  .titulo { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 740; font-stretch: 108%; letter-spacing: -0.012em; text-wrap: balance; }
+  .titulo { margin: 0; font-size: 1.375rem; line-height: 1.15; font-weight: 740; font-stretch: 108%; letter-spacing: -0.012em; text-wrap: balance; }
   .corpo { display: grid; gap: 10px; }
   .corpo :global(p) { margin: 0; }
   .rodape { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }

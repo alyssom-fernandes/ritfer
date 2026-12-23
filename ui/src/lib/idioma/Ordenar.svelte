@@ -91,7 +91,7 @@
 <style>
   .ordenar .v-seg { margin: 0 0 20px; }
   .previa { list-style: none; margin: 6px 0 0; padding: 0; }
-  .previa li { padding: 13px 0; border-bottom: 1px solid var(--linha); font-size: 17px; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
-  .previa em { display: block; margin-top: 2px; font-size: 14px; font-style: normal; font-weight: 500; color: var(--grafite); }
-  .feito { margin: 0; font-size: 16px; font-weight: 660; }
+  .previa li { padding: 13px 0; border-bottom: 1px solid var(--linha); font-size: 1.0625rem; line-height: 1.4; font-weight: 600; overflow-wrap: anywhere; }
+  .previa em { display: block; margin-top: 2px; font-size: 0.875rem; font-style: normal; font-weight: 500; color: var(--grafite); }
+  .feito { margin: 0; font-size: 1rem; font-weight: 660; }
 </style>

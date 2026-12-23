@@ -132,10 +132,10 @@
   .escolher::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
   @media (min-width: 45em) { .escolher { max-width: 560px; padding: 34px 74px 34px 40px; } }
   .escolher .v-grande { max-width: none; margin-top: 14px; }
-  .tipos { font-size: 14.5px; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
+  .tipos { font-size: 0.90625rem; color: color-mix(in srgb, var(--frente-texto) 84%, var(--frente)); }
   .escolher input { height: 100%; }
   .amostra { align-self: center; width: 100%; height: auto; }
-  .amostra text { fill: var(--frente-texto); font: 640 16px var(--fonte); }
+  .amostra text { fill: var(--frente-texto); font: 640 1rem var(--fonte); }
   .traco { fill: none; stroke: var(--frente-texto); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
   .fio { fill: none; stroke: var(--dobra); stroke-width: 2; stroke-linecap: round; }
   .coberta { fill: var(--dobra); }

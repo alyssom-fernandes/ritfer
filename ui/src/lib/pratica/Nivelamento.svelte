@@ -165,6 +165,6 @@
 
 <style>
   .linha-nivel { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-  .linha-nivel strong { font-size: 38px; line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.03em; }
+  .linha-nivel strong { font-size: min(2.375rem, 11.88vw); line-height: 1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.03em; }
   .lacuna { display: inline-block; min-width: 3.2em; min-height: 1.1em; border-bottom: 3px solid var(--dobra); vertical-align: bottom; }
 </style>

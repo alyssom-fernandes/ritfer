@@ -29,6 +29,30 @@ const limpar = (o) => (MOTOR === "webkit" ? (({ args, ...resto }) => resto)(o) :
 // O perfil dos testes é o de quem já estudava inglês: o conteúdo dele vem sozinho, como vem para essa pessoa.
 // Quem testa a primeira escolha de língua abre com { semLingua: true }.
 const JA_ESTUDAVA = () => { try { if (localStorage.getItem("ritfer-ingles-aba") === null) localStorage.setItem("ritfer-ingles-aba", "ler"); } catch { /* página sem armazenamento */ } };
+// RITFER_LETRA=130 ou 200: a letra maior escolhida no aparelho, em qualquer teste. No Chromium é o tamanho padrão do
+// navegador, que mexe no rem e no em das @media, como o texto maior do Android e do Windows; no WebKit é a raiz da
+// página, como lib/letra.svelte.ts faz no iPhone.
+export const LETRA = Number(process.env.RITFER_LETRA ?? 100) / 100;
+const RAIZ_MAIOR = (v) => {
+  if (window !== top) return;
+  const por = () => { document.documentElement.style.fontSize = v; };
+  if (document.documentElement) por(); else new MutationObserver((_, o) => { if (document.documentElement) { por(); o.disconnect(); } }).observe(document, { childList: true });
+};
+async function comLetra(p) {
+  if (LETRA === 1) return p;
+  if (MOTOR === "webkit") { await p.addInitScript(RAIZ_MAIOR, `${LETRA * 100}%`); return p; }
+  const s = await p.context().newCDPSession(p);
+  await s.send("Page.enable");
+  await s.send("Page.setFontSizes", { fontSizes: { standard: Math.round(16 * LETRA), fixed: Math.round(13 * LETRA) } });
+  return p;
+}
+/** toda página aberta por este contexto (ou navegador) já nasce com a letra pedida */
+function paginasComLetra(de) {
+  if (LETRA === 1) return de;
+  const nova = de.newPage.bind(de);
+  de.newPage = async (...x) => comLetra(await nova(...x));
+  return de;
+}
 /** O WebKit só guarda o cache (onde moram os pacotes das línguas) num perfil em disco: num de memória, recarregar a
  *  página perde a língua, o que no iPhone não acontece. Aqui cada contexto é um perfil próprio, apagado ao fechar. */
 function emDisco(semLingua) {
@@ -42,7 +66,7 @@ function emDisco(semLingua) {
     // o perfil já nasce com uma aba: a primeira página pedida é ela
     const nova = c.newPage.bind(c); let primeira = c.pages()[0] ?? null;
     c.newPage = async () => { const p = primeira; primeira = null; return p ?? nova(); };
-    return c;
+    return paginasComLetra(c);
   };
   return {
     newContext,
@@ -56,12 +80,14 @@ export const motor = {
     if (MOTOR === "webkit") return emDisco(semLingua);
     const b = await base.launch({ ...extra, ...limpar(o) });
     if (!semLingua) for (const n of ["newContext", "newPage"]) { const novo = b[n].bind(b); b[n] = async (...x) => { const c = await novo(...x); await c.addInitScript(JA_ESTUDAVA); return c; }; }
-    return b;
+    if (LETRA !== 1) { const novo = b.newContext.bind(b); b.newContext = async (...x) => paginasComLetra(await novo(...x)); }
+    return paginasComLetra(b);
   },
   async launchPersistentContext(pasta, { semLingua, ...o } = {}) {
     const c = await base.launchPersistentContext(pasta, { ...extra, ...limpar(o) });
     if (!semLingua) await c.addInitScript(JA_ESTUDAVA);
-    return c;
+    for (const p of c.pages()) await comLetra(p);
+    return paginasComLetra(c);
   },
 };
 

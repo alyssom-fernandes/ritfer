@@ -88,22 +88,22 @@
   .volta { margin: 0 -4px 0 -14px; }
   .fecha { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
   /* o topo dos formulários: três partes, o título no meio */
-  .cabeca :global(.texto), .cabeca :global(.acima) { min-height: 44px; border: 0; font: inherit; font-size: 16px; cursor: pointer; }
+  .cabeca :global(.texto), .cabeca :global(.acima) { min-height: 44px; border: 0; font: inherit; font-size: 1rem; cursor: pointer; }
   .cabeca :global(.texto) { padding: 0 8px 0 0; background: none; color: var(--grafite); font-weight: 620; }
   .cabeca :global(.acima) { margin-right: 14px; padding: 0 16px; border-radius: 12px; background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   .cabeca :global(.acima:disabled) { background: var(--superficie-2); color: var(--nevoa); cursor: default; }
-  .cabeca :global(h2) { flex: 1; margin: 0; font-size: 20px; font-weight: 730; line-height: 1.2; }
-  .cabeca :global(.texto + h2) { text-align: center; font-size: 18px; }
+  .cabeca :global(h2) { flex: 1; margin: 0; font-size: 1.25rem; font-weight: 730; line-height: 1.2; }
+  .cabeca :global(.texto + h2) { text-align: center; font-size: 1.125rem; }
   .miolo { flex: 1; min-height: 0; overflow: auto; padding: 4px 22px 22px; overscroll-behavior: contain; }
   .miolo:last-child { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
   .rodape { flex: none; display: grid; gap: 4px; padding: 12px 22px calc(16px + env(safe-area-inset-bottom)); }
   /* a lista de ações dentro da folha */
   .miolo :global(.acoes-lista) { list-style: none; margin: 0; padding: 0; }
-  .miolo :global(.acoes-lista button) { width: 100%; min-height: 62px; display: flex; align-items: center; gap: 16px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font-size: 16px; font-weight: 620; text-align: left; cursor: pointer; }
+  .miolo :global(.acoes-lista button) { width: 100%; min-height: 62px; display: flex; align-items: center; gap: 16px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font-size: 1rem; font-weight: 620; text-align: left; cursor: pointer; }
   .miolo :global(.acoes-lista li:last-child button) { border: 0; }
   .miolo :global(.acoes-lista button:disabled) { color: var(--nevoa); cursor: default; }
   .miolo :global(.acoes-lista .icone) { color: var(--grafite); }
-  .miolo :global(.acoes-lista em) { display: block; font-style: normal; font-weight: 500; font-size: 14px; color: var(--grafite); }
+  .miolo :global(.acoes-lista em) { display: block; font-style: normal; font-weight: 500; font-size: 0.875rem; color: var(--grafite); }
   .miolo :global(.acoes-lista kbd) { margin-left: auto; }
   .miolo :global(.acoes-lista .perigo), .miolo :global(.acoes-lista .perigo .icone) { color: var(--erro); }
   @media (min-width: 45em) {

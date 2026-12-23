@@ -376,7 +376,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
       const n = f.nextSibling; if (!n) return "sem pontuação";
       const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1);
       const c = r.getBoundingClientRect(), d = f.getBoundingClientRect();
-      return c.left >= d.right - 2 && c.right <= innerWidth + 1 ? "" : `"${n.textContent[0]}" em ${Math.round(c.left)}, fórmula até ${Math.round(d.right)}`;
+      return c.left >= d.right - 2 && c.right <= document.documentElement.clientWidth + 1 ? "" : `"${n.textContent[0]}" em ${Math.round(c.left)}, fórmula até ${Math.round(d.right)}`;
     }));
     return r.length !== 2 ? `${r.length} fórmulas` : r.filter(Boolean).join("; ");
   });

@@ -256,8 +256,8 @@
 <style>
   .fazer { display: grid; gap: 4px; }
   .previa { margin-top: 18px; display: grid; gap: 4px; }
-  .previa h3 { margin: 0 0 6px; font-size: 17px; }
+  .previa h3 { margin: 0 0 6px; font-size: 1.0625rem; }
   .previa ul { list-style: none; margin: 0 0 12px; padding: 0; }
   .previa li { padding: 10px 0; border-bottom: 1px solid var(--linha); line-height: 1.4; }
-  .previa em { display: block; font-style: normal; font-size: 15px; color: var(--grafite); }
+  .previa em { display: block; font-style: normal; font-size: 0.9375rem; color: var(--grafite); }
 </style>

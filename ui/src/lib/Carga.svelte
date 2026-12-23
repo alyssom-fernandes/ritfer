@@ -15,9 +15,10 @@
 </ul>
 
 <style>
-  .carga { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; min-height: 122px; margin: 16px 0 14px; padding: 0; list-style: none; }
-  .carga li { display: grid; justify-items: center; gap: 5px; font-size: 13px; color: var(--grafite); }
-  .carga b { color: var(--tinta); font-size: 14px; font-weight: 680; }
+  /* sete colunas sempre: com a letra do aparelho muito maior, a do gráfico para onde "hoje" ainda cabe na dele */
+  .carga { container-type: inline-size; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; min-height: 122px; margin: 16px 0 14px; padding: 0; list-style: none; }
+  .carga li { display: grid; justify-items: center; gap: 5px; font-size: min(0.8125rem, 5cqi); color: var(--grafite); }
+  .carga b { color: var(--tinta); font-size: min(0.875rem, 5.4cqi); font-weight: 680; }
   .monte { width: clamp(24px, 46%, 46px); border-radius: 2px; background: var(--peca); }
   .carga li:first-child .monte { background: var(--tinta); }
   .carga li:first-child > span:last-child { color: var(--tinta); font-weight: 660; }

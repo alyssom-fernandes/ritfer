@@ -359,13 +359,13 @@
 <style>
   .rico[data-dica]::before { content: attr(data-dica); float: left; height: 0; opacity: 0.8; font-weight: 520; pointer-events: none; }
   .rico :global(:is(ul, ol)) { margin: 0; padding-left: 1.2em; white-space: normal; }
-  .rico :global(.codigo) { margin: 6px 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, currentColor 11%, transparent); font: 500 15px/1.5 ui-monospace, Consolas, monospace; letter-spacing: 0; white-space: pre-wrap; tab-size: 4; }
+  .rico :global(.codigo) { margin: 6px 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, currentColor 11%, transparent); font: 500 0.9375rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: 0; white-space: pre-wrap; tab-size: 4; }
   .rico :global(.imagem img) { display: inline-block; max-width: 100%; max-height: 170px; margin: 4px 0; border-radius: 10px; vertical-align: bottom; }
   .rico :global(.formula) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; padding: 1px 5px; border-radius: 6px; background: color-mix(in srgb, currentColor 10%, transparent); cursor: pointer; }
   /* sem max-width: dentro de duas caixas que se ajustam ao conteúdo, a porcentagem zera a largura do desenho */
   .rico :global(.formula svg) { display: block; }
   .rico :global(.ritfer-formula.bloco) { display: block; padding: 6px 0; }
-  .rico :global(.som button) { min-height: 34px; padding: 0 12px 0 30px; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 9px; background: none; position: relative; color: inherit; font: 640 14px/1 var(--fonte); letter-spacing: 0; cursor: pointer; vertical-align: middle; }
+  .rico :global(.som button) { min-height: 34px; padding: 0 12px 0 30px; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 9px; background: none; position: relative; color: inherit; font: 640 0.875rem/1 var(--fonte); letter-spacing: 0; cursor: pointer; vertical-align: middle; }
   .rico :global(.som button::before) { content: ""; position: absolute; left: 12px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 10px solid currentColor; border-right: 0; }
   .rico :global(.lacuna) { padding: 0 3px; border-radius: 5px; background: color-mix(in srgb, currentColor 16%, transparent); box-shadow: inset 0 -2.5px 0 currentColor; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .rico :global(.lacuna::after) { content: attr(data-c); margin-left: 3px; font-size: 0.6em; font-weight: 750; vertical-align: super; line-height: 0; }

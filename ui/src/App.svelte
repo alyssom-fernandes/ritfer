@@ -729,8 +729,8 @@
   .backups-falha .tamanho, .falha-dados .nota { color: var(--grafite); font-size: var(--t-1); }
   .erro-falha { color: var(--tinta) !important; }
   .recibo li { display: flex; justify-content: space-between; align-items: center; min-height: 52px; }
-  .recibo b { font-size: 20px; font-weight: 740; }
-  .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--folha); color: var(--grafite); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
+  .recibo b { font-size: 1.25rem; font-weight: 740; }
+  .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--folha); color: var(--grafite); font: inherit; font-size: 0.9375rem; cursor: pointer; white-space: nowrap; }
   .aviso-versao strong { color: var(--tinta); margin-left: 4px; }
   main :global(h1:focus) { outline: none; }
 
@@ -740,15 +740,15 @@
   .acoes-topo { display: flex; }
   .acoes-topo button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); cursor: pointer; }
   .acoes-topo button.ativo { color: var(--tinta); }
-  .de-volta { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -10px; padding: 0 12px 0 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 15px; font-weight: 620; cursor: pointer; }
+  .de-volta { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -10px; padding: 0 12px 0 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 0.9375rem; font-weight: 620; cursor: pointer; }
   @media (hover: hover) { .acoes-topo button:hover { color: var(--tinta); background: var(--ritmo-suave); } }
   .topo-simples { padding: calc(20px + env(safe-area-inset-top)) 22px 0; color: var(--tinta); }
-  .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(92vw, 34rem); min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--campo); border-radius: 12px; background: var(--folha); color: var(--tinta); font: inherit; font-size: 15px; cursor: pointer; }
+  .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(92vw, 34rem); min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--campo); border-radius: 12px; background: var(--folha); color: var(--tinta); font: inherit; font-size: 0.9375rem; cursor: pointer; }
 
   .app.com-navegacao { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   /* a barra de baixo é só palavras, com o pingo da marca sobre a área acesa; criar fica no canto do polegar */
   .abas-celular { position: fixed; inset: auto 0 0 0; z-index: 6; display: flex; align-items: center; gap: 2px; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 max(16px, (100% - var(--coluna)) / 2 + 16px) env(safe-area-inset-bottom) max(8px, (100% - var(--coluna)) / 2 + 8px); border-top: 1px solid var(--linha); background: var(--papel); }
-  .abas-celular button { position: relative; min-height: 52px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .abas-celular button { position: relative; min-height: 52px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: min(0.9375rem, 4.75vw); font-weight: 600; cursor: pointer; }
   .abas-celular button.ativo { color: var(--tinta); font-weight: 720; }
   .abas-celular button.ativo::before { content: ""; position: absolute; left: 15px; top: 6px; width: 8px; height: 7px; border-radius: 1.5px; background: var(--pingo); transform: rotate(-14deg); }
   @media (prefers-reduced-motion: no-preference) { .abas-celular button.ativo::before { animation: pinga 220ms cubic-bezier(0.2, 0, 0, 1); } @keyframes pinga { from { transform: translateY(-7px) rotate(24deg); opacity: 0; } } }

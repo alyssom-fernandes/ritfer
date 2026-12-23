@@ -132,7 +132,7 @@
       ritfer,
       // a letra e o tamanho escolhidos em Ajustes > Aparência
       letra: letra.ritfer,
-      escala: letra.tamanho / 100,
+      escala: letra.escala,
       largura,
       // uma imagem nunca passa de 40% da tela: a pergunta e os botões continuam à vista
       imagemMax: Math.round(innerHeight * 0.4),
@@ -191,8 +191,9 @@
     const alto = raiz.clientHeight - parseFloat(cs.paddingTop) - Math.max(rodape, parseFloat(cs.paddingBottom));
     const largo = raiz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     if (alto < 60 || largo < 80) return;
-    const escala = letra.tamanho / 100;
-    const min = Math.round(20 * escala), max = Math.round((teto || (largo >= 760 ? 80 : largo >= 460 ? 60 : 46)) * escala);
+    const escala = letra.escala;
+    // com `teto` é a amostra do Hoje, que não rola: com a letra do aparelho no máximo, ela ainda cabe inteira
+    const min = Math.round(20 * (teto ? Math.min(escala, 1) : escala)), max = Math.round((teto || (largo >= 760 ? 80 : largo >= 460 ? 60 : 46)) * escala);
     // durante a medida a palavra não parte: se não cabe na linha, a letra diminui
     corpo.style.overflowWrap = "normal";
     const cabe = (px: number) => {
@@ -417,7 +418,7 @@
     right: 10px;
     z-index: 2;
     pointer-events: none;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 620;
     line-height: 1;
     padding: 6px 9px;

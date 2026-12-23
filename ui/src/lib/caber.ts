@@ -1,11 +1,10 @@
 // O título que leva um nome escolhido pela pessoa ("Direito Constitucional em dia."): a letra encolhe até a
-// maior palavra caber na linha, em vez de a palavra partir no meio. Uso: <h1 use:caber>…</h1>
+// maior palavra caber na linha, em vez de a palavra partir no meio. Uso: <h1 use:caber>…</h1>; numa lista,
+// <span use:caber={17}>, com a menor letra que ainda vale.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
-const MENOR = 26;
-
-export function caber(el: HTMLElement) {
+export function caber(el: HTMLElement, menor = 26) {
   let largura = 0;
   const ajustar = () => {
     el.style.fontSize = "";
@@ -13,7 +12,7 @@ export function caber(el: HTMLElement) {
     el.style.overflowWrap = "normal";
     const cs = getComputedStyle(el), folga = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
     const largo = el.clientWidth - folga, texto = el.scrollWidth - folga;
-    if (largo > 0 && texto > largo + 1) el.style.fontSize = `${Math.max(MENOR, Math.floor((parseFloat(cs.fontSize) * largo) / texto))}px`;
+    if (largo > 0 && texto > largo + 1) el.style.fontSize = `${Math.max(menor, Math.floor((parseFloat(cs.fontSize) * largo) / texto))}px`;
     el.style.overflowWrap = "";
     largura = el.clientWidth;
   };

@@ -7,6 +7,7 @@ import "./lib/tema.svelte";
 import { mount, unmount } from "svelte";
 import App from "./App.svelte";
 import OutraJanela from "./lib/OutraJanela.svelte";
+import { acompanharLetra } from "./lib/letra.svelte";
 import { emPwa } from "./lib/nucleo";
 import { guardarComposicao } from "./lib/lingua/ime";
 import { instalarToqueDuplo } from "./lib/toqueDuplo";
@@ -34,6 +35,7 @@ function iniciar() {
   // antes de todos: o Enter que só confirma os kanji não chega a tela nenhuma
   guardarComposicao();
   instalarToqueDuplo();
+  acompanharLetra();
   const montar = () => { alvo.replaceChildren(); mount(App, { target: alvo }); };
   if (!emPwa) { montar(); return; }
   // no PWA, uma janela por vez: a interface só monta na que tem a coleção (em geral, na hora);

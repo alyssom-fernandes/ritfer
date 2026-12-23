@@ -101,7 +101,7 @@
 
 <style>
   .topo { display: grid; gap: 6px; justify-items: start; }
-  .v-linhas .frase { font-size: 16px; color: var(--tinta); }
+  .v-linhas .frase { font-size: 1rem; color: var(--tinta); }
   b { font-weight: 740; }
   .lote { position: sticky; bottom: 0; z-index: 2; margin: 0 -22px; padding: 12px 22px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
   .tres { display: grid; grid-template-columns: repeat(3, 1fr); }

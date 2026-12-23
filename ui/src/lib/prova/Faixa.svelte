@@ -88,8 +88,8 @@
 <style>
   .faixa { position: relative; margin: 0; }
   /* com poucos dias os montes ficam largos e juntos, e a prova vem logo depois do último */
-  .faixa { --cabe: calc(var(--n) * 132px); --prova: 68px; }
-  figcaption { max-width: calc(var(--cabe) + var(--prova)); display: flex; align-items: baseline; justify-content: space-between; gap: 18px; min-height: 41px; margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--grafite); }
+  .faixa { --cabe: calc(var(--n) * 132px); --prova: 4.25rem; }
+  figcaption { max-width: calc(var(--cabe) + var(--prova)); display: flex; align-items: baseline; justify-content: space-between; gap: 18px; min-height: 41px; margin-top: 8px; font-size: 0.875rem; line-height: 1.45; color: var(--grafite); }
   .diz { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 16px; text-align: right; }
   .diz b { margin-right: -9px; color: var(--tinta); font-weight: 680; }
   /* a legenda é um montinho de três traços ao lado do nome */
@@ -104,15 +104,15 @@
   .dia i { flex: none; width: 100%; max-width: 104px; height: calc(var(--k) * 6px - 4px); background: repeating-linear-gradient(to top, var(--cor) 0 2px, transparent 2px 6px); }
   .dia.foco { background: var(--ritmo-suave); }
   .reta { grid-row: 1; align-self: end; height: 3.5px; margin-bottom: -2.5px; border-radius: 2px; background: var(--marca); }
-  .chegada { position: relative; width: 58px; height: 76px; display: grid; align-content: center; justify-items: start; padding-left: 11px; margin-bottom: -2px; overflow: hidden; border-radius: 9px; background: var(--frente); color: var(--frente-texto); font-size: 13px; line-height: 1.2; font-weight: 620; transform: rotate(1.5deg); transform-origin: 50% 100%; }
+  .chegada { position: relative; width: 3.625rem; height: 4.75rem; display: grid; align-content: center; justify-items: start; padding-left: 11px; margin-bottom: -2px; overflow: hidden; border-radius: 9px; background: var(--frente); color: var(--frente-texto); font-size: 0.8125rem; line-height: 1.2; font-weight: 620; transform: rotate(1.5deg); transform-origin: 50% 100%; }
   .chegada::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 12px) 0, 100% 0, 100% 100%, calc(100% - 6px) 100%); }
-  .chegada b { font-size: 25px; line-height: 1; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
+  .chegada b { font-size: 1.5625rem; line-height: 1; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
   @media (min-width: 68.75em) {
-    figcaption { min-height: 21px; font-size: 14.5px; }
-    .faixa { --prova: 98px; }
+    figcaption { min-height: 21px; font-size: 0.90625rem; }
+    .faixa { --prova: 6.125rem; }
     .linha { gap: 16px; }
-    .chegada { width: 82px; height: 108px; padding-left: 16px; border-radius: 12px; font-size: 15px; }
-    .chegada b { font-size: 37px; }
+    .chegada { width: 5.125rem; height: 6.75rem; padding-left: 16px; border-radius: 12px; font-size: 0.9375rem; }
+    .chegada b { font-size: 2.3125rem; }
     .chegada::after { clip-path: polygon(calc(100% - 17px) 0, 100% 0, 100% 100%, calc(100% - 9px) 100%); }
   }
   @media (prefers-reduced-motion: no-preference) {

@@ -49,17 +49,17 @@
   /* a amostra: o cartão do estudo, pequeno, com a letra e o tamanho escolhidos */
   .amostra { position: relative; isolation: isolate; overflow: hidden; max-width: 460px; min-height: 142px; margin-bottom: 8px; padding: 24px 50px 26px 24px; display: flex; align-items: center; border-radius: 16px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
   .amostra::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); }
-  .amostra p { margin: 0; font: 620 calc(27px * var(--escala, 1))/1.18 var(--fonte); letter-spacing: -0.018em; text-wrap: balance; }
+  .amostra p { margin: 0; font: 620 calc(1.6875rem * var(--escala, 1))/1.18 var(--fonte); letter-spacing: -0.018em; text-wrap: balance; }
   .amostra b { font-weight: 800; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 48%, transparent); text-decoration-thickness: 3px; text-underline-offset: 0.17em; text-decoration-skip-ink: none; }
   /* sem a letra do Ritfer: a do modelo padrão do Anki */
   .amostra.modelo { justify-content: center; }
-  .amostra.modelo p { font: 400 calc(20px * var(--escala, 1))/1.5 Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: center; }
+  .amostra.modelo p { font: 400 calc(1.25rem * var(--escala, 1))/1.5 Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: center; }
   .amostra.modelo b { font-weight: 700; text-decoration: none; }
   @media (min-width: 68.75em) {
     .aparencia { grid-template-columns: minmax(0, 400px) minmax(0, 1fr) !important; gap: clamp(36px, 4vw, 64px) !important; }
     .escolhas { grid-area: 1 / 1; gap: 34px; }
     .amostra { grid-area: 1 / 2; position: sticky; top: 40px; align-self: start; max-width: 620px; min-height: clamp(250px, 26vw, 400px); margin: 4px 8px 0 0; padding: 36px 76px 36px 36px; align-items: flex-start; rotate: -1.4deg; }
-    .amostra p { font-size: calc(36px * var(--escala, 1)); }
+    .amostra p { font-size: calc(2.25rem * var(--escala, 1)); }
     .amostra.modelo { align-items: center; }
   }
 </style>
