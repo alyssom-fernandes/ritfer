@@ -1,0 +1,87 @@
+[
+  {
+    "id": "apresentacao-b2-01", "nivel": "B2", "tema": "trabalho", "capacidade": "apresentacao", "genero": "dialogo",
+    "titulo": "玄関の雪は誰のもの", "titulo_pt": "De quem é a neve da porta?", "lugar": "札幌", "nomes": ["朱里"],
+    "vozes": { "朱里": "f", "部長": "m", "社員": "m" },
+    "paragrafos": [
+      { "q": "朱里", "f": [["お忙しいところ、お時間をいただき、ありがとうございます。", "Obrigada por arrumarem um tempo no meio da correria."], ["本日は「会社の玄関の雪かき」について発表いたします。", "Hoje vou apresentar um estudo sobre quem tira a neve da porta da firma."], ["まず、こちらの表をご覧ください。", "Primeiro, vejam esta tabela."]] },
+      { "q": "朱里", "f": [["去年の12月から3月まで、誰が何回雪をかいたかを記録しました。", "Anotei quem tirou a neve, e quantas vezes, de dezembro a março."], ["社員は12人いますが、全部で86回のうち、61回は同じ2人でした。", "Somos 12, mas, das 86 vezes, 61 foram as mesmas duas pessoas."], ["ちなみに、その1人は私です。", "Aliás, uma delas sou eu."]] },
+      { "q": "朱里", "f": [["もう1人は、掃除の会社の方です。", "A outra é a moça da empresa de limpeza."], ["この方の仕事は建物の中だけで、雪かきは契約に入っていません。", "O serviço dela é só dentro do prédio; tirar neve não está no contrato."], ["つまり、私たちは半年近く、ただで手伝ってもらっていたことになります。", "Ou seja, por quase meio ano tivemos ajuda de graça."]] },
+      { "q": "朱里", "f": [["そこで、当番表を作ることを提案いたします。", "Por isso, proponho uma escala."], ["1人が週に1回、15分だけ早く来れば済みます。", "Basta cada um chegar 15 minutos mais cedo uma vez por semana."], ["以上です。", "Era isso."], ["ご質問はありますか。", "Alguma pergunta?"]] },
+      { "q": "社員", "f": [["雪が降らない日も、早く来なければいけませんか。", "Nos dias sem neve também temos que chegar cedo?"]] },
+      { "q": "朱里", "f": [["前の晩の予報を見て決めていただければと思います。", "A ideia é cada um decidir olhando a previsão na noite anterior."], ["ただし、札幌の冬に「降らないだろう」と考えるのは、かなり勇気が要ります。", "Só que, no inverno de Sapporo, apostar que “não vai nevar” exige muita coragem."]] },
+      { "q": "部長", "f": [["趣旨はよくわかりました。", "Entendi bem o propósito."], ["ところで、当番には管理職も含まれるんですか。", "Agora, a escala inclui a chefia?"], ["私は腰のこともありますし、朝は電話も多いので。", "É que eu tenho a questão das costas, e de manhã o telefone não para."]] },
+      { "q": "朱里", "f": [["ご心配はもっともです。", "A preocupação é muito justa."], ["ですから、部長には、雪がいちばん少ない傾向にある曜日をお願いしようと考えました。", "Por isso pensei em pedir ao senhor o dia da semana em que costuma nevar menos."]] },
+      { "q": "部長", "f": [["それは助かります。何曜日ですか。", "Aí ajuda. Que dia é?"]] },
+      { "q": "朱里", "f": [["去年の記録では、月曜日でした。", "Pelo registro do ano passado, segunda-feira."], ["ただし、日曜日は会社が休みですので、月曜の朝には2日分が積もっております。", "Só que domingo a firma não abre, então segunda de manhã há neve de dois dias acumulada."], ["では、当番表をお配りします。", "Vou distribuir a escala."]] }
+    ],
+    "palavras": [{ "t": "雪かき", "pt": "tirar neve" }, { "t": "契約", "pt": "contrato" }, { "t": "当番表", "pt": "escala" }, { "t": "趣旨", "pt": "propósito" }, { "t": "傾向", "pt": "tendência" }, { "t": "積もって", "pt": "acumulada" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "朱里さんは何を提案していますか。", "o": ["掃除の会社との契約をやめること", "雪かきの当番を決めること", "冬の始業時間を遅くすること"], "c": 1, "onde": 9 },
+      { "tipo": "detalhe", "q": "記録で分かったことはどれですか。", "o": ["社員全員が同じ回数かいていた", "部長が月曜日に一番多くかいていた", "ほとんどが決まった2人の作業だった"], "c": 2, "onde": 4 },
+      { "tipo": "conclusao", "q": "部長の希望はどのように扱われましたか。", "o": ["聞き入れられたようで、実は量の多い曜日になった", "そのまま認められて、当番から外された", "腰が悪いので、電話の当番に変わった"], "c": 0, "onde": 23 }
+    ]
+  },
+  {
+    "id": "apresentacao-b2-02", "nivel": "B2", "tema": "trabalho", "capacidade": "apresentacao", "genero": "relato",
+    "titulo": "消えたスライド", "titulo_pt": "Os slides que sumiram", "lugar": "岡山", "nomes": ["雅人"],
+    "vozes": { "雅人": "m" },
+    "paragrafos": [
+      { "f": [["雅人は桃の農家を回って集めた数字を、40枚のスライドにまとめた。", "Masato juntou em 40 slides os números que colheu de roça em roça entre os produtores de pêssego."], ["相手は、大きいスーパーの仕入れの担当者たちである。", "A plateia eram os compradores de um grande supermercado."], ["ここで失敗すれば、来年の夏、農家の桃は行き先を失うかもしれない。", "Se desse errado, no verão seguinte os pêssegos dos produtores poderiam ficar sem destino."]] },
+      { "q": "雅人", "f": [["皆様、本日はお集まりいただき、誠にありがとうございます。", "Senhoras e senhores, muito obrigado pela presença."], ["岡山の桃の現状について、ご説明させていただきます。", "Vou apresentar a situação atual do pêssego de Okayama."]] },
+      { "f": [["そう言ってボタンを押した瞬間、機械が小さく鳴って、画面が真っ白になった。", "Foi só dizer isso e apertar o botão: o projetor deu um estalinho e a tela ficou toda branca."], ["焦げたようなにおいもする。", "Veio até um cheiro de queimado."], ["若い担当者は時計を見た。", "Um dos compradores, o mais novo, olhou o relógio."]] },
+      { "f": [["雅人は少し考えてから、壁の白い板の前に立ち、ペンで坂を一本描いた。", "Masato pensou um instante, foi até o quadro branco e desenhou uma ladeira com a caneta."], ["それは、この20年で農家の数がどう変わったかを示す線だった。", "Era a linha que mostrava como o número de produtores tinha mudado em vinte anos."], ["線の先に、彼は小さい丸を7つ付けた。", "Na ponta da linha, fez sete bolinhas."]] },
+      { "q": "雅人", "f": [["これは、私が先週会った方々です。", "Estes são os que eu visitei na semana passada."], ["7人のうち、後を継ぐ人がいるのは1人だけです。", "Dos sete, só um tem quem continue o trabalho."], ["値段の問題だと思われがちですが、必ずしもそうではありません。", "Muita gente acha que é questão de preço, mas não é bem assim."], ["いつ、いくつ買ってもらえるかが分からないので、子どもに「継いでくれ」と言えないのです。", "Como não sabem quando nem quanto vão vender, não têm como pedir aos filhos que assumam."]] },
+      { "f": [["質問の時間になると、一番厳しそうな女性が手を挙げた。", "Na hora das perguntas, a mulher de cara mais dura levantou a mão."], ["資料の正確さを問われるのだろうと、雅人は身構えた。", "Masato se preparou: ela ia questionar a exatidão dos dados."]] },
+      { "f": [["ところが、彼女の頼みは意外なものだった。", "Só que o pedido dela foi outro."], ["「スライドは送らなくて結構です。その板を、写真に撮らせてください」。", "“Não precisa mandar os slides. Deixe-me fotografar esse quadro.”"]] },
+      { "f": [["帰りの車の中で、雅人は40枚を作るのにかけた3週間を思った。", "No carro, voltando, Masato pensou nas três semanas que gastara nos 40 slides."], ["無駄だったわけではない。", "Não foi tempo perdido."], ["あれを作っていなければ、何も見ずに坂は描けなかっただろう。", "Sem tê-los feito, não teria desenhado aquela ladeira de cabeça."], ["それでも次からは、ペンを3本持っていくことにしている。", "Mesmo assim, agora ele leva sempre três canetas."]] }
+    ],
+    "palavras": [{ "t": "仕入れ", "pt": "compras" }, { "t": "焦げた", "pt": "queimado" }, { "t": "後を継ぐ", "pt": "dar continuidade" }, { "t": "身構えた", "pt": "se preparou" }, { "t": "無駄", "pt": "perdido" }, { "t": "正確さ", "pt": "exatidão" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "雅人さんは何を伝えようとしましたか。", "o": ["新しい機械の便利な使い方", "桃を作る農家が抱える問題", "スーパーの値段の決め方"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "線の先の7つの丸は何を表していますか。", "o": ["桃を売る7つの店", "スライドの中の7つの表", "先週会った7人の農家"], "c": 2, "onde": 11 },
+      { "tipo": "conclusao", "q": "雅人さんは準備した時間をどう考えていますか。", "o": ["画面には出なかったが、手書きの説明を支えた", "機械が壊れた以上、まったく意味がなかった", "次も同じ枚数を用意すれば安心できる"], "c": 0, "onde": 21 }
+    ]
+  },
+  {
+    "id": "email-formal-b2-01", "nivel": "B2", "tema": "trabalho", "capacidade": "email-formal", "genero": "carta",
+    "titulo": "落花生の納品が遅れます", "titulo_pt": "A entrega do amendoim vai atrasar", "lugar": "千葉", "nomes": ["詩織"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["青葉菓子店、仕入れご担当者様", "Aos cuidados do setor de compras da Confeitaria Aoba."]] },
+      { "f": [["いつも大変お世話になっております。", "Agradecemos imensamente a parceria de sempre."], ["小林豆店の詩織と申します。", "Meu nome é Shiori, da casa de amendoins Kobayashi."]] },
+      { "f": [["このたびは、ご注文いただいた落花生30キロの納品が、3日ほど遅れる見込みとなりましたので、ご連絡いたします。", "Escrevo para avisar que a entrega dos 30 quilos de amendoim encomendados deve atrasar uns três dias."], ["ご迷惑をおかけし、誠に申し訳ございません。", "Peço sinceras desculpas pelo transtorno."], ["秋の限定のお菓子にお使いになると伺っておりましたので、大変心苦しく存じます。", "Sabendo que ele vai para o doce de outono, de edição limitada, lamento ainda mais."]] },
+      { "f": [["遅れの原因は、天気でも機械でもございません。", "A causa não é o tempo nem a máquina."], ["弊社の社長が、今年の豆は特に出来がよいので、もう一度自分の手で煎り直したいと申しているためです。", "É que o nosso patrão acha a safra deste ano tão boa que quer torrar tudo de novo com as próprias mãos."], ["社員一同、止めようといたしましたが、力が及びませんでした。", "Toda a equipe tentou impedir, sem sucesso."]] },
+      { "f": [["つきましては、お急ぎの分として、煎り終わった5キロを明日お届けすることも可能でございます。", "Sendo assim, caso haja urgência, podemos entregar amanhã os 5 quilos já torrados."], ["ご希望の有無を、今週中にお知らせいただけますと幸いです。", "Ficaríamos gratos se nos informasse até o fim desta semana se deseja."]] },
+      { "f": [["なお、お詫びのしるしに、試しに煎ったものを一袋同封いたします。", "Como pedido de desculpas, segue junto um saquinho de uma torra de teste."], ["色が少々濃いのは、社長が話に夢中になった分でございます。", "A cor um pouco escura é da parte em que o patrão se empolgou conversando."], ["恐れ入りますが、そちらは返品なさらないようお願い申し上げます。", "Com todo o respeito, pedimos que esse não seja devolvido."]] },
+      { "f": [["朝晩は冷えてまいりましたので、皆様どうぞご自愛ください。", "As manhãs e noites andam frias: cuidem-se bem."]] },
+      { "f": [["今後とも、どうぞよろしくお願い申し上げます。", "Contamos com a continuidade da sua confiança."], ["小林豆店の詩織", "Shiori, casa de amendoins Kobayashi"]] }
+    ],
+    "palavras": [{ "t": "納品", "pt": "entrega" }, { "t": "見込み", "pt": "previsão" }, { "t": "煎り直したい", "pt": "torrar de novo" }, { "t": "つきましては", "pt": "sendo assim" }, { "t": "同封", "pt": "envio junto" }, { "t": "返品", "pt": "devolução" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "この手紙は何を知らせるためのものですか。", "o": ["落花生の値段が上がること", "品物が予定より遅く届くこと", "注文の量を間違えたこと"], "c": 1, "onde": 3 },
+      { "tipo": "detalhe", "q": "急ぐ場合、相手はどうできますか。", "o": ["30キロ全部を今日受け取れます", "別の店の豆を紹介してもらえます", "5キロだけを先に受け取れます"], "c": 2, "onde": 9 },
+      { "tipo": "conclusao", "q": "同封された一袋は、どんなものだと考えられますか。", "o": ["社長が煎りすぎた、失敗ぎみの豆", "今年一番高く売るつもりの豆", "去年から残っていた古い豆"], "c": 0, "onde": 12 }
+    ]
+  },
+  {
+    "id": "email-formal-b2-02", "nivel": "B2", "tema": "trabalho", "capacidade": "email-formal", "genero": "mensagem",
+    "titulo": "短いメールのご提案", "titulo_pt": "Proposta: e-mails curtos", "lugar": "宇都宮", "nomes": ["良太"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["社長へ。", "Ao senhor presidente."], ["お疲れさまです。営業部の良太です。", "Bom trabalho. Aqui é o Ryota, do comercial."]] },
+      { "f": [["社内のメールの書き方について、ご提案がございます。", "Tenho uma proposta sobre como escrevemos e-mails dentro da empresa."], ["結論から申し上げますと、社内に限り、あいさつを一行にすることを認めていただきたいのです。", "Indo direto à conclusão: queria que, só entre nós, a saudação pudesse ter uma única linha."]] },
+      { "f": [["先週、私が受け取った社内メールは112通ありました。", "Na semana passada recebi 112 e-mails internos."], ["そのほとんどが、天気の話と、日ごろの感謝と、体への気づかいで始まっていました。", "Quase todos começavam falando do tempo, agradecendo a colaboração de sempre e desejando saúde."], ["用件にたどり着くまでに、何度も画面を下げなければなりません。", "Para chegar ao assunto, é preciso rolar a tela várias vezes."]] },
+      { "f": [["もちろん、丁寧な言葉が不要だというわけではありません。", "Não digo, claro, que a cortesia seja dispensável."], ["お客様に対しては、これまでどおり、きちんと書くべきです。", "Com os clientes, devemos continuar escrevendo como manda o figurino."], ["しかし、毎日隣の席でお菓子を分け合っている相手に「ますますご清栄のことと存じます」と書く必要があるでしょうか。", "Mas é preciso escrever “desejamos que sua prosperidade seja cada vez maior” a quem divide biscoito comigo na mesa ao lado todo dia?"]] },
+      { "f": [["雷が鳴れば、倉庫の窓を閉めろという連絡は一秒でも早く届くべきです。", "Quando troveja, o aviso para fechar as janelas do armazém tem de chegar o quanto antes."], ["先月は、その連絡の3行目で雨が降り始めました。", "No mês passado, a chuva começou quando o leitor ainda estava na terceira linha desse aviso."]] },
+      { "f": [["まずは1か月、試させていただけないでしょうか。", "Poderíamos testar por um mês?"], ["ご検討のほど、何とぞよろしくお願い申し上げます。", "Rogo encarecidamente que se digne a considerar."], ["末筆ながら、社長のご健康と一層のご活躍を心よりお祈りいたします。", "Por fim, faço votos sinceros de saúde e de êxito cada vez maior ao senhor."]] },
+      { "f": [["（社長の返信）", "Resposta do presidente:"], ["賛成です。", "De acordo."], ["ただし、君の今のメールは、結びだけで3行ありました。", "Só que neste seu e-mail a despedida sozinha ocupou três linhas."], ["実施の前に、総務部と相談して「一行のあいさつの手引き」を作ってください。", "Antes de implantar, prepare com a administração um “Manual da saudação de uma linha”."], ["20ページ以内でお願いします。", "Em até 20 páginas, por favor."]] }
+    ],
+    "palavras": [{ "t": "結論", "pt": "conclusão" }, { "t": "用件", "pt": "o assunto" }, { "t": "気づかい", "pt": "atenção" }, { "t": "ご検討", "pt": "consideração" }, { "t": "手引き", "pt": "manual" }, { "t": "結び", "pt": "despedida" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "良太さんが認めてほしいことは何ですか。", "o": ["客へのメールをやめること", "社内のあいさつを短くすること", "社内のメールの数を数えること"], "c": 1, "onde": 3 },
+      { "tipo": "detalhe", "q": "先週、社内のメールは何通ありましたか。", "o": ["20通", "102通", "112通"], "c": 2, "onde": 4 },
+      { "tipo": "conclusao", "q": "社長の返事の皮肉な点は何ですか。", "o": ["短くするために、長い資料が必要になったこと", "反対なのに、賛成だと書いてしまったこと", "自分のメールだけが一行になっていること"], "c": 0, "onde": 18 }
+    ]
+  }
+]
