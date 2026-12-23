@@ -217,24 +217,39 @@ export function appConhece(k: Conhecimento): boolean {
 /** letra sozinha (I, a, y) e partícula de um kana não são vocabulário a medir */
 const miuda = (w: string) => /^(?:\p{Script=Latin}|[\p{Script=Hiragana}\p{Script=Katakana}ー])$/u.test(w);
 export interface Cobertura { total: number; conhecidas: number; estudando: number; novas: number; pct: number; novasLista: string[]; novasVezes: number[] }
-/** Quanto de um texto a pessoa conhece (palavras repetidas contam cada vez). */
-export function cobertura(texto: string, k: Conhecimento): Cobertura {
-  const ws = comLema(k.ap, texto);
-  let conhecidas = 0, estudando = 0;
+/** As palavras de um texto já cortadas e contadas: a parte cara da cobertura, que não muda com o que a pessoa aprende. */
+interface Contado { total: number; miudas: number; vezes: Map<string, number> }
+function contar(texto: string, ap: ApoioLingua): Contado {
+  const ws = comLema(ap, texto), vezes = new Map<string, number>();
+  let miudas = 0;
+  for (const w of ws) if (miuda(w.t)) miudas++; else vezes.set(w.lema, (vezes.get(w.lema) ?? 0) + 1);
+  return { total: ws.length, miudas, vezes };
+}
+function medir(c: Contado, k: Conhecimento): Cobertura {
+  let conhecidas = c.miudas, estudando = 0;
   const novas = new Map<string, number>();
-  for (const w of ws) {
-    const e = k.estados.get(w.lema) ?? "nova";
-    if (CONHECIDOS.includes(e) || miuda(w.t)) conhecidas++;
-    else if (e === "estudando") estudando++;
-    else novas.set(w.lema, (novas.get(w.lema) ?? 0) + 1);
+  for (const [lema, n] of c.vezes) {
+    const e = k.estados.get(lema) ?? "nova";
+    if (CONHECIDOS.includes(e)) conhecidas += n;
+    else if (e === "estudando") estudando += n;
+    else novas.set(lema, n);
   }
-  const total = ws.length || 1;
+  const total = c.total || 1;
   return {
-    total: ws.length, conhecidas, estudando, novas: ws.length - conhecidas - estudando,
+    total: c.total, conhecidas, estudando, novas: c.total - conhecidas - estudando,
     pct: Math.round(((conhecidas + estudando) / total) * 1000) / 10,
     novasLista: [...novas.entries()].sort((a, b) => b[1] - a[1]).map(([l]) => l),
     novasVezes: [...novas.values()].sort((a, b) => b - a),
   };
+}
+/** Quanto de um texto a pessoa conhece (palavras repetidas contam cada vez). */
+export const cobertura = (texto: string, k: Conhecimento): Cobertura => medir(contar(texto, k.ap), k);
+const contados = new WeakMap<object, Contado>();
+/** A de um texto da biblioteca, que não muda: as palavras dele se contam uma vez só. */
+export function coberturaFixa(t: object, texto: () => string, k: Conhecimento): Cobertura {
+  let c = contados.get(t);
+  if (!c) contados.set(t, (c = contar(texto(), k.ap)));
+  return medir(c, k);
 }
 /** Os lemas do texto (ou das palavras dele, já cortadas) que a pessoa ainda não conhece, fora os de `menos`. */
 export const novasDe = (texto: string | ReturnType<typeof comLema>, k: Conhecimento, menos: string[] = []): string[] =>

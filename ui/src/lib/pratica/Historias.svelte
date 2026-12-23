@@ -23,14 +23,14 @@
 
   let { filtro, radio = false, onvoltar, onrecontar }: { filtro?: string; radio?: boolean; onvoltar: () => void; onrecontar?: (textoId: string) => void } = $props();
 
-  let todos = $state<Texto[]>([]);
+  let todos = $state.raw<Texto[]>([]);
   let lidos = $state(new Map<string, boolean>());
   // da trilha vem o id de um texto; de outros lugares, "tema|nível"
   const pedido = untrack(() => filtro ?? ""), [temaF, nivelF] = pedido.includes("|") ? pedido.split("|") : ["", ""];
   let nivel = $state(nivelF || "A1");
   let tema = $state(temaF || "todos");
-  let t = $state<Texto | null>(null);
-  let frases = $state<FraseTexto[]>([]);
+  let t = $state.raw<Texto | null>(null);
+  let frases = $state.raw<FraseTexto[]>([]);
   let atual = $state(-1);
   let mostrarPt = $state(false);
   let revendo = $state(false);

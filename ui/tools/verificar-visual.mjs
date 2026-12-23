@@ -211,12 +211,30 @@ if (!SO || "matéria".includes(SO)) {
 const b = await motor.launch();
 let ruins = 0, vistas = 0;
 const erros = new Set();
+
+// Tela travada: enquanto um pedaço de código roda, nada responde ao toque. As palavras do dia passavam 10 s
+// assim e o teste só via "abriu". O limite é folgado de propósito: a medida varia com a máquina.
+const TRAVA = 1500;
+const travas = [];
+const vigiar = (p) => p.addInitScript(() => {
+  window.__travas = [];
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__travas.push(e.duration); }).observe({ type: "longtask" }); } catch { /* o WebKit não mede */ }
+});
+async function verTravas(p, onde) {
+  // o que travou desde a tela anterior conta aqui: uma conta que só começa depois de a tela aparecer também vale
+  const ms = Math.round(await p.evaluate(() => Math.max(0, ...(window.__travas ?? []).splice(0))));
+  travas.push([ms, onde]);
+  if (ms > TRAVA) { ruins++; console.log(onde, `TRAVOU por ${ms} ms ao abrir`); }
+}
+const maisLentas = () => travas.sort((a, b) => b[0] - a[0]).slice(0, 5).map(([ms, onde]) => `${onde} ${ms} ms`).join("; ");
+
 async function largura(tam) { for (const g of GRUPOS.slice(G0, (G1 ?? G0) + 1)) await grupo(tam, g); }
 async function grupo([w, h], telas) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: "reduce", hasTouch: w < 720, isMobile: w < 720, colorScheme: "dark" });
   p.setDefaultTimeout(8000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
+  await vigiar(p);
   await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
   for (const [nome, ir] of telas) {
@@ -224,6 +242,7 @@ async function grupo([w, h], telas) {
     try {
       if ((await ir(p)) === false) continue;
       await p.waitForTimeout(450);
+      await verTravas(p, onde);
       for (const tema of ["dark", "light"]) {
         await p.emulateMedia({ colorScheme: tema });
         await p.waitForTimeout(nome === "frente" || nome === "verso" ? 450 : 120);
@@ -249,6 +268,7 @@ async function exercicios([w, h]) {
   p.setDefaultTimeout(12000);
   let onde = "";
   p.on("pageerror", (e) => erros.add(`${onde}: ${e.message}`));
+  await vigiar(p);
   await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
   await p.waitForSelector("[data-tela=inicio]:visible", { timeout: 40000 });
   await aba("Praticar")(p);
@@ -275,6 +295,7 @@ async function exercicios([w, h]) {
       await p.locator(".praticar .ex").nth(i).click();
       await p.waitForSelector(".v-ex");
       await p.waitForTimeout(400);
+      await verTravas(p, onde);
       await ver(nomes[i]);
       const dentro = p.locator(".v-ex .corpo-ex").locator("button:visible:enabled").first();
       if (await dentro.count()) { await dentro.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(500); if (await p.locator(".v-ex").count()) await ver(`${nomes[i]}, passo 2`); }
@@ -289,6 +310,7 @@ if (SO === "exercicios") {
   await Promise.all([[390, 844], [1280, 800]].filter(quer).map(exercicios));
   // o iPhone menor em uso (SE): largura de 375 e pouca altura
   await Promise.all([[375, 667]].filter(quer).map(exercicios));
+  console.log(`as que mais travam: ${maisLentas()}`);
   console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
   await b.close();
   process.exit(ruins || erros.size ? 1 : 0);
@@ -300,6 +322,7 @@ await Promise.all([[375, 667], [1536, 864]].filter(quer).map(largura));
 await Promise.all([[1920, 1080]].filter(quer).map(largura));
 await Promise.all([[2560, 1440]].filter(quer).map(largura));
 if (daProva) await pedir({ m: "baralho_excluir", deck_ids: [daProva] });
+console.log(`as que mais travam: ${maisLentas()}`);
 console.log(`${vistas} telas medidas, problemas: ${ruins}, erros de script:`, [...erros]);
 await b.close();
 process.exit(ruins || erros.size ? 1 : 0);

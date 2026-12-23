@@ -20,7 +20,8 @@
   import Folha from "../lib/Folha.svelte";
   import { imersao } from "../lib/imersao.svelte";
   import Dica from "../lib/Dica.svelte";
-  import { appConhece, CONHECIDOS, cobertura, conhecimento, lema, marcar, recalcular, testeFeito, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
+  import { fatias } from "../lib/fatias";
+  import { appConhece, CONHECIDOS, cobertura, coberturaFixa, conhecimento, lema, marcar, recalcular, testeFeito, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
   import { dicionario, formas, frequencia, textos, type Texto, type Verbete } from "../lib/idioma/pacote";
   import { apoioDaTela } from "../lib/lingua/apoio.svelte";
   import { nomeDaClasse } from "../lib/lingua/classes";
@@ -52,8 +53,8 @@
   } = $props();
   type Vista = { nome: "biblioteca" } | { nome: "leitor"; texto: Texto } | { nome: "colar" } | { nome: "fabrica"; alvos: string[]; de?: "palavras" } | { nome: "semente" } | { nome: "producao" } | { nome: "ordenar" } | { nome: "palavras" };
   let vista = $state<Vista>({ nome: "biblioteca" });
-  let k = $state<Conhecimento | null>(null);
-  let lista = $state<Texto[]>([]);
+  let k = $state.raw<Conhecimento | null>(null);
+  let lista = $state.raw<Texto[]>([]);
   let erro = $state("");
   /** os textos e o que a pessoa sabe já chegaram: a biblioteca aparece inteira, de uma vez */
   let carregado = $state(false);
@@ -92,13 +93,28 @@
   /** só os tipos que a língua tem */
   const tipos = $derived(Object.entries(FONTES).filter(([, f]) => lista.some(f.e)));
   let ordem = $state<"facil" | "nivel">("facil");
-  // a cobertura de cada texto, calculada uma vez por conhecimento (para ordenar e mostrar)
-  const coberturas = $derived(k ? new Map(lista.map((t) => [t.id, cobertura(corridoDe(t), k!).pct])) : new Map<string, number>());
   const NIVEIS = ["A1", "A2", "B1", "B2"];
   const nivelDito = (n: string) => (NOME_NIVEL[n] ? `${n} (${NOME_NIVEL[n]})` : n);
   /** sem o teste e sem cartões que bastem, "17% conhecido" fala do app, não da pessoa: vale o nível */
   const conhece = $derived(!!k && appConhece(k));
   const teste = $derived(k ? testeFeito(k) : null);
+  /** a cobertura de cada texto, para ordenar e mostrar. São centenas de textos: a primeira conta vai em fatias,
+   *  sem travar a tela, e só para quem vê a porcentagem. A de antes vale até a nova chegar. */
+  let coberturas = $state.raw<Map<string, number>>(new Map());
+  $effect(() => {
+    const quem = k, ls = lista;
+    if (!quem || !conhece || !ls.length) return;
+    let vale = true;
+    void (async () => {
+      const folga = fatias(), m = new Map<string, number>();
+      for (const t of ls) {
+        const p = folga(); if (p) { await p; if (!vale) return; }
+        m.set(t.id, coberturaFixa(t, () => corridoDe(t), quem).pct);
+      }
+      coberturas = m;
+    })();
+    return () => { vale = false; };
+  });
   /** o nível mais alto em que ao menos metade dos textos tem 90% das palavras conhecidas */
   const combina = $derived.by(() => {
     if (!teste) return null;
@@ -149,9 +165,9 @@
     vista = { nome: "biblioteca" };
     void tick().then(() => scrollTo({ top: alturaLista, behavior: "instant" }));
   }
-  /** nenhum texto passa de 90% de cobertura e o teste nunca foi feito: a tela começa por ele */
+  /** o app ainda não sabe o bastante desta pessoa, ou nenhum texto passa de 90%, e o teste nunca foi feito: a tela começa por ele */
   let avisoDispensado = $state((() => { try { return !!localStorage.getItem("ritfer:aviso-nivel"); } catch { return false; } })());
-  const nadaAlcancavel = $derived(!avisoDispensado && !!k && !teste && coberturas.size > 0 && Math.max(...coberturas.values()) < 90);
+  const nadaAlcancavel = $derived(!avisoDispensado && !!k && !teste && (!conhece || (coberturas.size > 0 && Math.max(...coberturas.values()) < 90)));
   function dispensarAviso() {
     avisoDispensado = true;
     try { localStorage.setItem("ritfer:aviso-nivel", "1"); } catch { /* vale só agora */ }
@@ -173,7 +189,7 @@
   let guardadas = $state(new Set<string>());
   let mostrarTraducao = $state(false);
   /** as frases do texto aberto, com o áudio gravado de cada uma quando existe */
-  let frasesLeitor = $state<FraseTexto[]>([]);
+  let frasesLeitor = $state.raw<FraseTexto[]>([]);
   let fraseAtual = $state(-1);
   const paragrafosLeitor = $derived.by(() => {
     const ps: { f: FraseTexto; n: number }[][] = [];
@@ -328,7 +344,7 @@
     const marca = setTimeout(() => {
       marcarLido(id);
       // marcos reais: o primeiro texto lido com 95% ou mais das palavras conhecidas; uma série completa
-      const c = k ? cobertura(corridoDe(texto), k) : null;
+      const c = k ? coberturaFixa(texto, () => corridoDe(texto), k) : null;
       if (c && c.pct >= 95) registrarMarco("texto-95", `Primeiro texto lido com 95% das palavras conhecidas: ${texto.titulo}`);
       const sr = serie(texto);
       if (sr && sr.lidos >= sr.total) registrarMarco(`serie:${texto.tema}`, `Série completa: ${texto.tema}`);
@@ -441,7 +457,7 @@
     <p class="v-erro" role="alert">{erro}</p>
   {:else if vista.nome === "biblioteca"}
     <h2 class="so-leitor">Ler em {lingua.nome}</h2>
-    {#if !carregado}<p class="v-apoio" aria-busy="true">Carregando os textos…</p>{:else}
+    {#if !carregado || (conhece && !coberturas.size)}<p class="v-apoio" aria-busy="true">Carregando os textos…</p>{:else}
     {#if teste}
       <!-- o resultado do teste fica: quantas palavras, que texto combina e como refazer -->
       <p class="resultado"><span>{teste.faixa ? `Você conhece cerca de ${teste.faixa.toLocaleString("pt-BR")} palavras em ${lingua.nome}.` : "Você está começando."} Textos {combina} combinam com você.</span>
@@ -507,7 +523,7 @@
 
   {:else if vista.nome === "leitor"}
     {@const t = vista.texto}
-    {@const c = k ? cobertura(corridoDe(t), k) : null}
+    {@const c = k ? coberturaFixa(t, () => corridoDe(t), k) : null}
     <div class="mesa-leitura">
       <header class="cab">
         <button onclick={sairDaVista}><Icone nome="voltar" tamanho={20} />Ler</button>

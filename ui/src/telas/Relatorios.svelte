@@ -45,7 +45,7 @@
   /** o cartão que escapa, tocado na lista */
   let problema = $state<Relatorios["problemas"][number] | null>(null);
   let r = $state<Relatorios | null>(null);
-  let k = $state<Conhecimento | null>(null);
+  let k = $state.raw<Conhecimento | null>(null);
   /** a conta de hoje, a mesma do Hoje (lib/hoje.ts): novos, aprendendo e para rever */
   let hoje = $state<Hoje | null>(null);
   /** a tela só aparece com todas as contas feitas: nenhum número muda na frente da pessoa */

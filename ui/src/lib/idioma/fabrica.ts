@@ -13,6 +13,7 @@
 // cujo modelo a desenha, e em <ruby> na nota Básica.
 // Cada nota leva a etiqueta da fonte (tatoeba::<id da frase>), que a licença CC BY pede.
 
+import { fatias } from "../fatias";
 import { lingua } from "../lingua/atual.svelte";
 import { apoioDaTela } from "../lingua/apoio.svelte";
 import { achar, tokensDe } from "../lingua/conteudo";
@@ -34,7 +35,9 @@ export interface Candidata { frase: Frase; forma: string; novas: string[]; taman
 export async function candidatas(alvo: string, k: Conhecimento): Promise<Candidata[]> {
   const l = lema(alvo, k.l);
   const out: Candidata[] = [];
+  const folga = fatias();
   for (const f of await comAPalavra(l, k)) {
+    const p = folga(); if (p) await p;
     const ws = comLema(k.ap, f.t), forma = ws.find((w) => w.lema === l)?.t;
     if (forma) out.push({ frase: f, forma, novas: novasDe(ws, k, [l]), tamanho: ws.length });
   }

@@ -30,7 +30,7 @@
   let dominio = $state<Awaited<ReturnType<typeof dominioPorHabilidade>>>([]);
   let erros = $state<ErroPadrao[]>([]);
   let transf = $state<{ ok: number; total: number }>({ ok: 0, total: 0 });
-  let k = $state<Conhecimento | null>(null);
+  let k = $state.raw<Conhecimento | null>(null);
   let exp = $state<{ grupo: string; cartoes: number; vistos: number; errados: number }[] | null>(null);
 
   /** os números que vêm do armazém da prática (relidos depois de importar) */

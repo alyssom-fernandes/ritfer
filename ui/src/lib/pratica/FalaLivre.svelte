@@ -47,7 +47,7 @@
   let lista = $state<Pergunta[]>([]);
   let feitas = new Set<string>();
   let p = $state<Pergunta | null>(null);
-  let texto = $state<Texto | null>(null);
+  let texto = $state.raw<Texto | null>(null);
   let foto = $state<string | null>(null);
   const mic = microfone();
   let rec = $state<Gravacao | null>(null);

@@ -32,7 +32,8 @@
     onmudou: (k: Conhecimento) => void;
   } = $props();
 
-  interface Item { p: PalavraDoDia; v: Verbete | null; frase: Candidata | null; feito: "" | "cartao" | "sei"; ocupado: boolean; erro: string }
+  /** `frase`: nula quando o acervo não tem nenhuma; sem valor enquanto se procura */
+  interface Item { p: PalavraDoDia; v: Verbete | null; frase?: Candidata | null; feito: "" | "cartao" | "sei"; ocupado: boolean; erro: string }
   let itens = $state<Item[]>([]);
   let carregando = $state(true);
   let erro = $state("");
@@ -47,9 +48,14 @@
 
   async function montar(ps: PalavraDoDia[]) {
     const ja = new Map(itens.map((i) => [i.p.lema, i]));
-    itens = await Promise.all(ps.map(async (p): Promise<Item> => ja.get(p.lema) ?? {
-      p, v: await verbete(p.lema), frase: await melhorFrase(p.lema, k0), feito: feitoDe(p.lema), ocupado: false, erro: "",
-    }));
+    itens = await Promise.all(ps.map(async (p): Promise<Item> => ja.get(p.lema) ?? { p, v: await verbete(p.lema), feito: feitoDe(p.lema), ocupado: false, erro: "" }));
+    // a palavra e o significado já dão o que ler; as frases chegam logo depois, uma por vez
+    void (async () => {
+      for (const it of itens) if (it.frase === undefined) {
+        try { it.frase = await melhorFrase(it.p.lema, k0); }
+        catch (e) { it.frase = null; erro = `Não consegui ler as frases: ${(e as Error).message}`; }
+      }
+    })();
   }
   onMount(async () => {
     try { await montar(await palavrasDeHoje(k0)); }
@@ -138,12 +144,13 @@
         {#if atual.frase}
           <p class="en" lang={lingua.id}>{@html comNegrito(atual.frase.frase.t, atual.frase.forma)}</p>
           {#if atual.frase.frase.pt}<p class="v-traducao">{atual.frase.frase.pt}</p>{/if}
+        {:else if atual.frase === undefined}<p class="en procura" role="status">Procurando uma frase…</p>
         {:else}<p class="v-traducao">Nenhuma frase do acervo tem esta palavra.</p>{/if}
       {/snippet}
       {#snippet pe()}
         {#if atual.erro}<p class="v-erro" role="alert">{atual.erro}</p>{/if}
-        {#if atual.frase}<button class="v-grande" onclick={() => criar(atual)} disabled={atual.ocupado}>{#if atual.ocupado}<i class="v-vira"></i>Criando…{:else}Criar o cartão{/if}</button>{/if}
-        <div class="v-par"><button class="v-contorno" onclick={() => jaSei(atual)} disabled={atual.ocupado}>Já sei</button><button class="v-contorno" onclick={() => onfabrica(atual.p.lema)} disabled={atual.ocupado}>{atual.frase ? "Outra frase" : "Procurar"}</button></div>
+        {#if atual.frase !== null}<button class="v-grande" onclick={() => criar(atual)} disabled={atual.ocupado || !atual.frase}>{#if atual.ocupado}<i class="v-vira"></i>Criando…{:else}Criar o cartão{/if}</button>{/if}
+        <div class="v-par"><button class="v-contorno" onclick={() => jaSei(atual)} disabled={atual.ocupado}>Já sei</button><button class="v-contorno" onclick={() => onfabrica(atual.p.lema)} disabled={atual.ocupado}>{atual.frase === null ? "Procurar" : "Outra frase"}</button></div>
         {#if !k0.semente}<button class="v-quieto" onclick={onteste}>Já sei a maioria: fazer o teste</button>{/if}
       {/snippet}
     </Mesa>
@@ -163,5 +170,8 @@
   .palavra { margin: 0; font-size: clamp(min(2.875rem, 14.38vw), 15vw, 4.125rem); line-height: 0.98; font-weight: 770; font-stretch: 112%; letter-spacing: -0.035em; overflow-wrap: anywhere; }
   .sig { margin: -4px 0 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 640; }
   .en { margin: 18px 0 0; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 1.3125rem; line-height: 1.35; font-weight: 580; }
+  /* quase sempre a frase chega antes de o aviso aparecer */
+  .procura { min-height: 5.6rem; color: var(--grafite); animation: aparece 160ms 500ms both; }
+  @keyframes aparece { from { opacity: 0; } }
   .en :global(b) { font-weight: 800; text-decoration: underline; text-decoration-color: var(--dobra); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 </style>

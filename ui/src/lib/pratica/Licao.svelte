@@ -36,12 +36,12 @@
   let partes = $state<Parte[]>([]);
   let parte = $state<Parte | null>(null);
   let erro = $state("");
-  let k = $state<Conhecimento | null>(null);
+  let k = $state.raw<Conhecimento | null>(null);
   let cob = $state<Cobertura | null>(null);
   let novas = $state<{ lema: string; forma: string; frase: string; posto: number }[]>([]);
   let escolhidas = $state(new Set<string>());
   let guardadas = $state(new Set<string>());
-  let frases = $state<FraseTexto[]>([]);
+  let frases = $state.raw<FraseTexto[]>([]);
   let perguntas = $state<Pergunta[] | null>(null);
   let resultado = $state<{ acertos: number; total: number } | null>(null);
   /** os cartões prontos, para conferir antes de criar */

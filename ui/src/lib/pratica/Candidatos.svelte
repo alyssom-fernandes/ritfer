@@ -19,7 +19,7 @@
   let lista = $state<Candidato[]>([]);
   let verArquivo = $state(false);
   let escolhidas = $state(new Set<string>());
-  let k = $state<Conhecimento | null>(null);
+  let k = $state.raw<Conhecimento | null>(null);
   let fabrica = $state<string[] | null>(null);
 
   async function carregar() { lista = (await candidatos(true)).sort((a, b) => (b.vezes ?? 1) - (a.vezes ?? 1) || b.em - a.em); }

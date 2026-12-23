@@ -27,7 +27,7 @@
 
   // ---------------------------------------------------------------- do acervo
   let verbo = $state("");
-  let lista = $state<Candidata[]>([]);
+  let lista = $state.raw<Candidata[]>([]);
   let pagina = $state(0);
   let buscando = $state(false);
   let buscou = $state(false);

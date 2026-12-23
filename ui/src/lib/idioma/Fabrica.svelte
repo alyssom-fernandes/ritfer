@@ -31,9 +31,9 @@
   } = $props();
 
   let i = $state(0);
-  let lista = $state<Candidata[]>([]);
+  let lista = $state.raw<Candidata[]>([]);
   let pagina = $state(0);
-  let v = $state<Verbete | null>(null);
+  let v = $state.raw<Verbete | null>(null);
   let carregando = $state(true);
   let rascunho = $state<Rascunho | null>(null);
   let baralhos = $state<string[]>([]);
