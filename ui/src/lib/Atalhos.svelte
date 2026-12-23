@@ -7,7 +7,7 @@
   let { so }: { so?: string } = $props();
   const GRUPOS: { tela: string; itens: [string, string][] }[] = [
     { tela: "Em qualquer tela", itens: [["N ou A", "Criar cartão"], ["B ou Ctrl F", "Buscar cartões"], ["D", "Matérias"], ["S", "Estudar"], ["T", "Progresso"], ["/ ou Ctrl K", "Todas as ações"],
-      ["Ctrl Z", "Desfazer a última ação"], ["?", "Mostrar esta lista"], ["Alt 1 a Alt 4", "Hoje, Matérias, Progresso, Ajustes"], ["Esc", "Fechar a janela aberta"]] },
+      ["Ctrl Z", "Desfazer a última ação"], ["?", "Mostrar esta lista"], ["Alt 1 a Alt 4", "Hoje, Matérias, Progresso, Ajustes"], ["Esc", "Voltar ou fechar o que está aberto"]] },
     { tela: "Lista de cartões", itens: [["↓ ↑", "Andar na lista"], ["Espaço", "Virar o cartão ao lado"], ["Enter ou E", "Editar"], ["M", "Mover para outro baralho"], ["T", "Pôr etiqueta"], ["S", "Suspender ou reativar"], ["Delete", "Excluir"],
       ["Shift ↓ ou Shift clique", "Escolher até aqui"], ["Ctrl clique", "Somar mais um"], ["Ctrl A", "Escolher todos"], ["Botão direito", "O que fazer com o cartão"], ["Esc", "Voltar a um só ou limpar a busca"]] },
     { tela: "Escrever um cartão", itens: [["Ctrl Enter", "Criar ou salvar"], ["Ctrl B", "Negrito"], ["Ctrl I", "Itálico"], ["Ctrl Shift C", "Lacuna nova"], ["Ctrl Shift Alt C", "Lacuna junto da última"]] },

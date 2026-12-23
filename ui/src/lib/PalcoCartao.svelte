@@ -44,7 +44,7 @@
     const verso = comResposta?.id === cartao.id ? comResposta.verso : cartao.verso;
     return { ...cartao, frente: cartao.frente.replace(MARCA, ""), verso: verso.replace(MARCA, "") };
   });
-  let ampliada = $state<string | null>(null);
+  let ampliada = $state.raw<{ html: string; largura: number } | null>(null);
 
   const ritfer = $derived(visualDeFabrica(cartao.css));
   /** as cores de cada face, lidas de tokens.css */
@@ -72,20 +72,20 @@
 
 <div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura}px" bind:clientHeight={alto}>
   <div class="face frente">
-    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado && !soFrente} encaixar={cheio} {teto} rodape={comPe ? Math.max(rodape, 50) : rodape} bind:altura={alturaFrente} {ontocar} onampliar={(h) => (ampliada = h)} />
+    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado && !soFrente} encaixar={cheio} {teto} rodape={comPe ? Math.max(rodape, 50) : rodape} bind:altura={alturaFrente} {ontocar} onampliar={(html, largura) => (ampliada = { html, largura })} />
     {#if comPe}<p class="pe" class:coberto={alturaFrente > alto - 14}>{pe}</p>{/if}
   </div>
   <div class="verso">
     <div class="folha-verso">
       {#if montarVerso}
-        <FaceCartao cartao={visto} lado="verso" {ritfer} cores={cores.verso} ativo={virado} encaixar={cheio} bind:altura={alturaVerso} onampliar={(h) => (ampliada = h)} onpronto={() => (versoPronto = true)} />
+        <FaceCartao cartao={visto} lado="verso" {ritfer} cores={cores.verso} ativo={virado} encaixar={cheio} bind:altura={alturaVerso} onampliar={(html, largura) => (ampliada = { html, largura })} onpronto={() => (versoPronto = true)} />
       {/if}
     </div>
     <i class="lombada" aria-hidden="true"></i>
     <i class="dobra" aria-hidden="true"></i>
   </div>
 </div>
-{#if ampliada !== null}<AmpliarImagem html={ampliada} onfechar={() => (ampliada = null)} />{/if}
+{#if ampliada}<AmpliarImagem {...ampliada} onfechar={() => (ampliada = null)} />{/if}
 
 <style>
   .palco {
@@ -95,6 +95,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    container-type: inline-size;
     border-radius: 16px;
     background: var(--cor-frente);
     box-shadow: var(--sombra-cartao);
@@ -110,7 +111,8 @@
   .frente { position: absolute; inset: 0 19px 0 0; display: grid; grid-template-rows: minmax(0, 1fr); }
   .pe { position: absolute; left: 25px; right: 20px; bottom: 16px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.3; color: var(--dobra); pointer-events: none; }
   .coberto { visibility: hidden; }
-  @media (min-width: 45em) { .pe { left: 42px; bottom: 22px; font-size: 15px; } }
+  /* a mesma medida do quadro da frente (cartao.ts): a margem segue a largura do cartão, não a da janela */
+  @container (min-width: 579px) { .pe { left: 42px; bottom: 22px; font-size: 15px; } }
   /* a frente só some depois de coberta */
   .virado .frente { visibility: hidden; transition: visibility 0s var(--vira); }
 

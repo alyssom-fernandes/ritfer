@@ -103,7 +103,7 @@
         <button aria-pressed={sei.has(it.w)} onclick={() => alternar(it.w)}>{it.w}</button>
       {/each}
     </div>
-    <div class="pe"><button class="v-grande" onclick={calcular} disabled={!itens.length}>{sei.size ? `Pronto, conheço ${sei.size}` : "Não conheço nenhuma"}</button></div>
+    <div class="pe"><button class="v-grande" onclick={calcular} disabled={!itens.length}>{sei.size ? `Conheço ${sei.size} ${sei.size === 1 ? "palavra" : "palavras"}` : "Não conheço nenhuma"}</button></div>
   {:else}
     <!-- a resposta do teste é um verso, como em todo o app -->
     <section class="verso">

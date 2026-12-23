@@ -134,6 +134,18 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (await p.locator(".notas").count()) return "o segundo toque revelou o cartão seguinte";
     return (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total === 1 ? "" : "respondeu mais de um cartão";
   });
+  await item("sair e voltar não apaga o desfazer", async () => {
+    await abrir();
+    const nome = await estudar([["Um", "1"], ["Dois", "2"]]);
+    await revelar(); await p.click(".nota[data-nota='4']"); await espera(700);
+    await p.click(".estudo .cab .voltar"); await p.waitForSelector(".hoje h1, .inteira h1"); await espera(500);
+    await entrar(nome); await espera(500);
+    const volta = p.locator(".acoes-cab button[aria-label^='Desfazer']").first();
+    if (await volta.isDisabled()) return "o botão está apagado";
+    await volta.click(); await espera(800);
+    if (!(await p.locator(".notas").count())) return "a resposta desfeita não voltou à vista";
+    return (await pedir({ m: "buscar", busca: `deck:"${nome}" -is:new`, limite: 1 })).total ? "a resposta continua gravada" : "";
+  });
   await item("tecla segurada mostra a resposta e não responde", async () => {
     await abrir();
     const nome = await estudar([["Um", "1"], ["Dois", "2"]]);
@@ -294,9 +306,19 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   });
   await item("imagem com partes: a perguntada tem ?, usa a largura e amplia", async () => {
     await abrir();
-    const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; // dois dígitos: "1" com "3 novos" casava com "13" nomesCriados.push(nome);
-    await pedir({ m: "oclusao_criar", nome: `t-${marca}.svg`, dados: SVG_IMG, mascaras: [{ left: 0.16, top: 0.22, width: 0.3, height: 0.4 }, { forma: "polygon", left: 0.6, top: 0.53, width: 0.25, height: 0.24, pontos: [[0.6, 0.53], [0.85, 0.53], [0.85, 0.77], [0.6, 0.77]] }], cabecalho: "", extra: "", baralho: nome, etiquetas: [] });
+    const nome = `Estudo ${marca} ${w} ${String(++n).padStart(2, "0")}`; // dois dígitos: "1" com "3 novos" casava com "13"
+    nomesCriados.push(nome);
+    await pedir({ m: "oclusao_criar", nome: `t-${marca}.svg`, dados: SVG_IMG, mascaras: [{ left: 0.16, top: 0.22, width: 0.3, height: 0.4, nome: "Roda: a da frente" }, { forma: "polygon", left: 0.6, top: 0.53, width: 0.25, height: 0.24, pontos: [[0.6, 0.53], [0.85, 0.53], [0.85, 0.77], [0.6, 0.77]] }], cabecalho: "As partes da bicicleta", extra: "", baralho: nome, etiquetas: [] });
     await entrar(nome); await espera(600);
+    /** a imagem inteira dentro do quadro, sem rolar, e nenhuma das cores que o Anki põe nas partes */
+    const confere = (lado) => quadro(lado).locator(".ritfer-io").evaluate((e) => {
+      const d = e.ownerDocument, r = e.getBoundingClientRect(), raiz = d.documentElement;
+      if (r.top < 0 || r.bottom > raiz.clientHeight + 1) return `a imagem vai de ${Math.round(r.top)} a ${Math.round(r.bottom)} num quadro de ${raiz.clientHeight}`;
+      const cores = [...d.querySelectorAll(".ritfer-m, .ritfer-m *")].map((x) => { const c = d.defaultView.getComputedStyle(x); return `${c.backgroundColor} ${c.stroke} ${c.fill}`; }).join(" ");
+      return /255, 142, 142|255, 235, 162|211, 18, 43/.test(cores) ? "a parte está com a cor do Anki" : "";
+    });
+    { const e = await confere("frente"); if (e) return `na frente, ${e}`; }
+    if (await quadro("frente").locator(".ritfer-io-nome").count()) return "a pergunta já mostra o nome da parte";
     const f = quadro("frente");
     if ((await f.locator(".ritfer-q").count()) !== 1) return `há ${await f.locator(".ritfer-q").count()} partes com "?"`;
     const m = await f.locator(".ritfer-io").evaluate((e) => ({ l: e.getBoundingClientRect().width, i: e.querySelector("img").getBoundingClientRect().width, t: e.ownerDocument.documentElement.clientWidth }));
@@ -307,10 +329,15 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await espera(500);
     const g = await p.frameLocator("dialog iframe").locator(".ritfer-io").evaluate((e) => e.getBoundingClientRect().width);
     if (g < m.l * 1.5) return `ampliada, tem ${Math.round(g)} px`;
+    const meio = await p.frameLocator("dialog iframe").locator(".ritfer-m.ativa").first().evaluate((e) => { const r = e.getBoundingClientRect(), d = e.ownerDocument.documentElement; return r.left >= 0 && r.top >= 0 && r.right <= d.clientWidth + 1 && r.bottom <= d.clientHeight + 1; });
+    if (!meio) return "ampliada, a parte perguntada fica fora da vista";
     await p.keyboard.press("Escape"); await espera(400);
     if (await p.locator("dialog[open]").count()) return "o Esc não fechou";
     await revelar();
-    return (await quadro("verso").locator(".ritfer-m.destaque").count()) === 1 ? "" : "a resposta não destaca a parte";
+    if ((await quadro("verso").locator(".ritfer-m.destaque").count()) !== 1) return "a resposta não destaca a parte";
+    { const e = await confere("verso"); if (e) return `na resposta, ${e}`; }
+    const dito = await quadro("verso").locator(".ritfer-io-nome").evaluate((e) => ({ t: e.textContent, px: parseFloat(e.ownerDocument.defaultView.getComputedStyle(e).fontSize) })).catch(() => null);
+    return !dito ? "a resposta não diz o nome da parte" : dito.t !== "Roda: a da frente" ? `o nome saiu "${dito.t}"` : dito.px < 24 ? `o nome tem ${dito.px} px` : "";
   });
   await item("tradução primeiro no cartão de palavra", async () => {
     await abrir();

@@ -12,6 +12,8 @@ export interface Parte {
   n: number;
   left: number; top: number; width: number; height: number;
   pontos?: [number, number][];
+  /** o nome da parte, que aparece na resposta (a propriedade `text`, que o Anki guarda e não desenha nestas formas) */
+  nome?: string;
   /** o que veio do Anki e não se mexe aqui, na ordem em que veio */
   resto?: [string, string][];
 }
@@ -34,6 +36,7 @@ export function lerPartes(campo: string): Parte[] | null {
       v.delete("points");
       Object.assign(p, caixaDosPontos(p.pontos));
     } else if (forma !== "text") return "?";
+    if (forma !== "text" && v.has("text")) { p.nome = v.get("text")!.replace(/\\([\\:])/g, "$1"); v.delete("text"); }
     p.resto = [...v];
     partes.push(p);
     return "";
@@ -47,6 +50,8 @@ export function caixaDosPontos(pts: [number, number][]) {
   return { left, top, width: Math.max(...xs) - left, height: Math.max(...ys) - top };
 }
 
+/** o nome como o editor do Anki grava um texto: barra e dois-pontos escapados, sem o que quebraria o campo */
+const gravado = (nome: string) => nome.replace(/[{}<>\n]+/g, " ").trim().replace(/[\\:]/g, "\\$&");
 const f = (x: number) => String(Math.round(Math.min(1, Math.max(0, x)) * 10_000) / 10_000);
 export function escreverPartes(partes: Parte[]): string {
   return partes.map((p) => {
@@ -55,7 +60,8 @@ export function escreverPartes(partes: Parte[]): string {
       : p.forma === "ellipse" ? `:rx=${f(p.width / 2)}:ry=${f(p.height / 2)}`
         : p.forma === "polygon" ? `:points=${p.pontos!.map(([x, y]) => `${f(x)},${f(y)}`).join(" ")}` : "";
     const resto = (p.resto ?? [["oi", "1"]]).map(([k, v]) => `:${k}=${v}`).join("");
-    return `{{c${p.n}::image-occlusion:${p.forma}:${base}${medidas}${resto}}}`;
+    const nome = p.nome && gravado(p.nome) ? `:text=${gravado(p.nome)}` : "";
+    return `{{c${p.n}::image-occlusion:${p.forma}:${base}${medidas}${resto}${nome}}}`;
   }).join("<br>");
 }
 

@@ -97,6 +97,11 @@ igual(lerPartes(`${campo}<br>uma anotação`), null, "o que não conhece não se
 igual(escreverPartes([mover(pt[0], 5, 0)]).includes("left=0.8:top=0.0871"), true, "mover não sai da imagem");
 igual(redimensionar(pt[0], 2, 0.5812, 0.2871).width.toFixed(2), "0.40", "redimensionar pelo canto");
 igual(mover(pt[2], 0.1, 0).pontos!.map((p) => p[0].toFixed(1)), ["0.2", "0.4", "0.3"], "o polígono anda inteiro");
+const comNome = escreverPartes([{ ...pt[0], nome: "Aorta: arco \\ ramo" }]);
+igual(comNome.endsWith(":oi=1:text=Aorta\\: arco \\\\ ramo}}"), true, "o nome da parte vai escapado, como no editor do Anki");
+igual(lerPartes(comNome)![0].nome, "Aorta: arco \\ ramo", "e volta como foi escrito");
+igual(lerPartes(comNome)![0].resto, [["oi", "1"]], "sem ficar também no que não se conhece");
+igual(lerPartes("{{c0::image-occlusion:text:left=0.1:top=0.1:text=oi}}")![0].nome, undefined, "o texto solto do Anki não é nome de parte");
 igual(proximoNumero([pt[0]], [1, 2, 3]), 4, "parte nova não herda o histórico de uma apagada");
 
 // a sequência que acabou, dita na volta

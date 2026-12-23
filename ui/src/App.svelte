@@ -418,8 +418,20 @@
   }
   /** As teclas de qualquer tela com a barra, iguais às do Anki. A tela que usa uma delas para outra
    *  coisa trata antes e chama preventDefault; num exercício ou no leitor (imersão), as letras são dele. */
+  /** Esc volta um nível, como o botão Voltar da página. O que está aberto dentro dela (`data-esc`) fecha antes; e,
+   *  com o cursor num campo, a primeira vez só o tira dali */
+  function voltarComEsc(e: KeyboardEvent) {
+    if (e.repeat || e.isComposing) return;
+    const volta = ["[data-esc]", ".v-voltar, .v-ex > .cab > .volta"].flatMap((s) => [...document.querySelectorAll<HTMLElement>(s)]).find((b) => b.offsetParent);
+    if (!volta) return;
+    e.preventDefault();
+    const campo = (e.target as HTMLElement | null)?.closest?.<HTMLElement>("input:not([type=range], [type=checkbox], [type=radio]), textarea, select, [contenteditable]");
+    if (campo) campo.blur(); else volta.click();
+  }
   function tecla(e: KeyboardEvent) {
-    if (e.defaultPrevented || !comNavegacao || document.querySelector("dialog[open]")) return;
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
+    if (e.key === "Escape") return voltarComEsc(e);
+    if (!comNavegacao) return;
     const k = e.key.toLowerCase();
     // Alt+1..3 trocam de área e Alt+4 abre os Ajustes; Alt+N, o Novo cartão
     if (e.altKey && !e.ctrlKey && !e.metaKey) {

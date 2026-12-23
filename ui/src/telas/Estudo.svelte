@@ -332,6 +332,10 @@
   let editando = $state(false);
   let abertoEm = 0;
   // o baralho já abriu sem nada para hoje (nenhuma resposta nesta sessão)
+  /** a última ação do Anki é uma resposta de antes de abrir esta sessão: quem saiu e voltou ainda a desfaz */
+  let deAntes = $state(false);
+  const haVolta = $derived(feitos.length > 0 || deAntes);
+  const verAntes = () => nucleo.desfazerEstado().then((d) => (deAntes = d.acao === "Responder"), () => (deAntes = false));
   const vazioDesdeOInicio = $derived(acabou && batidas.length === 0 && feitos.length === 0);
   let amanha = $state<number | null>(null);
   $effect(() => {
@@ -778,12 +782,13 @@
   }
 
   async function desfazer() {
-    if (ocupado || !feitos.length) return;
+    if (ocupado || !haVolta) return;
     ocupado = true;
     try {
       const r = await nucleo.desfazer();
       if (r.ok) {
-        const ultimo = feitos.pop();
+        const ultimo = feitos.pop() ?? "resposta";
+        if (!feitos.length) void verAntes();
         ultimaNota = null;
         fimSessao = 0;
         if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender" || ultimo === "excluir") await carregar(true);
@@ -808,6 +813,7 @@
       } else {
         // a pilha do Anki foi limpa (uma sincronização, a virada do dia): não há como voltar
         feitos = [];
+        deAntes = false;
         ultimaNota = null;
         aviso = "Não há mais o que desfazer.";
       }
@@ -862,6 +868,7 @@
   onMount(() => {
     prepararLetra();
     carregar();
+    void verAntes();
     lerBotoes().then((p) => (botoes = p));
     prepararLemas();
     nucleo.marcasLer().then((ms) => {
@@ -898,7 +905,7 @@
         <button onclick={desfazer} disabled={ocupado} title="Desfazer a última resposta (Ctrl Z)"
           aria-label={feitos[feitos.length - 1] === "resposta" ? "Desfazer a última resposta" : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
       {:else if !noFim}
-        <button onclick={desfazer} disabled={!feitos.length || ocupado}
+        <button onclick={desfazer} disabled={!haVolta || ocupado}
           title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação (Ctrl Z)"}
           aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
         {#if gravacao}

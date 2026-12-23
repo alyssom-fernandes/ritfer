@@ -65,7 +65,7 @@
     erro = "";
     try {
       const nome = arquivo.name.replace(/[^\w.-]+/g, "-").replace(/^\.+/, "") || "imagem.png";
-      const mascaras = partes.map((p) => ({ forma: p.forma as "rect" | "ellipse" | "polygon", left: p.left, top: p.top, width: p.width, height: p.height, pontos: p.pontos }));
+      const mascaras = partes.map((p) => ({ forma: p.forma as "rect" | "ellipse" | "polygon", left: p.left, top: p.top, width: p.width, height: p.height, pontos: p.pontos, nome: p.nome }));
       const r = await nucleo.oclusaoCriar({ nome, dados: await base64(arquivo), mascaras, cabecalho, extra, baralho: baralho.trim(), etiquetas: ["ritfer-oclusao"] });
       lembrarBaralho(baralho.trim());
       if (!nomes.includes(baralho.trim())) nomes = [...nomes, baralho.trim()];

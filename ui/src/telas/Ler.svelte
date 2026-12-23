@@ -567,7 +567,7 @@
               <strong lang={lingua.id}><NaLingua t={escolhida.lema} /></strong>
               {#if escolhida.verbete?.ipa}<span class="ipa">{escolhida.verbete.ipa}</span>{/if}
               <button class="quadro" onclick={() => ouvir(escolhida!.lema)} aria-label="Ouvir {escolhida.lema}"><Icone nome="som" tamanho={22} /></button>
-              <button class="fechar" onclick={() => (escolhida = null)} aria-label="Fechar"><Icone nome="fechar" tamanho={22} /></button>
+              <button class="fechar" data-esc onclick={() => (escolhida = null)} aria-label="Fechar"><Icone nome="fechar" tamanho={22} /></button>
             </div>
             {#if escolhida.verbete}
               {@const sentidos = escolhida.verbete.sentidos}

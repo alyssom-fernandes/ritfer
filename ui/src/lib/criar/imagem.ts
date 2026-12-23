@@ -19,6 +19,6 @@ export function emDados(b: Blob): Promise<string> {
 }
 export async function criarDaImagem(o: { nome: string; dados: string; partes: Parte[]; cabecalho: string; extra: string; baralho: string; etiquetas: string[] }) {
   const nome = o.nome.replace(/[^\w.-]+/g, "-").replace(/^\.+/, "") || "imagem.png";
-  const mascaras = o.partes.map((p) => ({ forma: p.forma as "rect" | "ellipse" | "polygon", left: p.left, top: p.top, width: p.width, height: p.height, pontos: p.pontos }));
+  const mascaras = o.partes.map((p) => ({ forma: p.forma as "rect" | "ellipse" | "polygon", left: p.left, top: p.top, width: p.width, height: p.height, pontos: p.pontos, nome: p.nome }));
   return nucleo.oclusaoCriar({ nome, dados: o.dados.replace(/^data:[^,]*,/, ""), mascaras, cabecalho: o.cabecalho, extra: o.extra, baralho: o.baralho, etiquetas: o.etiquetas });
 }

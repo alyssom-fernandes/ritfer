@@ -137,6 +137,12 @@
       partes[escolhida] = mover(partes[escolhida], e.key === "ArrowLeft" ? -d : e.key === "ArrowRight" ? d : 0, e.key === "ArrowUp" ? -d : e.key === "ArrowDown" ? d : 0);
     }
   }
+  /** Enter num nome vai para o próximo, em vez de criar os cartões */
+  function proxima(e: KeyboardEvent & { currentTarget: HTMLInputElement }) {
+    if (e.key !== "Enter" || e.isComposing) return;
+    e.preventDefault();
+    e.currentTarget.closest("li")?.nextElementSibling?.querySelector("input")?.focus();
+  }
   const pts = (p: [number, number][]) => p.map(([x, y]) => `${x * 100},${y * 100 * proporcao}`).join(" ");
 </script>
 
@@ -191,7 +197,14 @@
   </p>
   {#if partes.length}
     <ul class="mascaras" aria-label="Partes cobertas">
-      {#each partes as p, i (i)}<li><button type="button" class:e-esta={i === escolhida} onfocus={() => (escolhida = i)} onclick={() => apagar(i)} aria-label="Apagar a parte {numero(p, i)}">{numero(p, i)}<Icone nome="fechar" tamanho={16} /></button></li>{/each}
+      {#each partes as p, i (i)}
+        <li class:e-esta={i === escolhida}>
+          <span aria-hidden="true">{numero(p, i)}</span>
+          <input value={p.nome ?? ""} placeholder="Nome, para a resposta" aria-label="Nome da parte {numero(p, i)}" autocomplete="off" enterkeyhint="next"
+            onfocus={() => (escolhida = i)} oninput={(e) => (partes[i].nome = e.currentTarget.value)} onkeydown={proxima} />
+          <button type="button" onclick={() => apagar(i)} aria-label="Apagar a parte {numero(p, i)}"><Icone nome="fechar" tamanho={16} /></button>
+        </li>
+      {/each}
     </ul>
   {/if}
 </div>
@@ -201,22 +214,28 @@
   .area .v-seg { margin: 0; }
   .so-toque { display: none; }
   @media (pointer: coarse) { .so-toque { display: block; } }
-  .mascaras { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .mascaras button { min-width: 62px; min-height: 46px; padding: 0 10px 0 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; border-radius: 12px; background: var(--frente); color: var(--frente-texto); font: inherit; font-weight: 720; cursor: pointer; }
-  .mascaras .e-esta { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--marca); }
+  .mascaras { list-style: none; margin: 0 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px; }
+  .mascaras li { display: grid; grid-template-columns: 34px minmax(0, 1fr) 44px; align-items: center; min-height: 46px; border-radius: 12px; background: var(--superficie-2); }
+  .mascaras span { text-align: center; font-weight: 740; color: var(--grafite); }
+  .mascaras input { width: 100%; min-height: 46px; padding: 0; border: 0; outline: 0; background: none; color: var(--tinta); font: inherit; font-weight: 600; }
+  .mascaras input::placeholder { color: var(--grafite); font-weight: 520; opacity: 1; }
+  .mascaras button { min-height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--grafite); cursor: pointer; }
+  @media (hover: hover) { .mascaras button:hover { color: var(--tinta); } }
+  .mascaras .e-esta { box-shadow: 0 0 0 2px var(--marca); }
+  .mascaras .e-esta span { color: var(--tinta); }
   .caixa.mover { touch-action: auto; cursor: default; }
   .caixa { position: relative; display: block; max-width: 100%; margin: 0 auto; touch-action: none; cursor: crosshair; user-select: none; border-radius: 10px; overflow: hidden; }
   .caixa img { display: block; width: 100%; height: auto; }
   .camada { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .camada .m { fill: rgb(255 142 142 / 0.88); stroke: #212121; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-  .camada .m.nova { fill: rgb(255 142 142 / 0.45); stroke-dasharray: 4 3; }
-  .camada .m.aberta { fill: none; stroke: #ff3d3d; stroke-width: 2px; }
-  .numero { position: absolute; transform: translate(4px, 2px); font-size: 13px; font-weight: 750; color: #212121; pointer-events: none; }
-  .ponto { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #ff3d3d; border: 1.5px solid #fff; pointer-events: none; }
-  .ponto.primeiro { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; border: 3px solid #ff3d3d; }
-  .camada .m.escolhida { fill: rgb(255 142 142 / 0.6); stroke: #000; stroke-width: 2.5px; }
+  .camada .m { fill: rgb(107 45 92 / 0.86); stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .camada .m.nova { fill: rgb(107 45 92 / 0.42); stroke: #6b2d5c; stroke-dasharray: 4 3; }
+  .camada .m.aberta { fill: none; stroke: #6b2d5c; stroke-width: 2.5px; }
+  .numero { position: absolute; transform: translate(4px, 2px); font-size: 13px; font-weight: 750; color: #fff; pointer-events: none; }
+  .ponto { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #6b2d5c; border: 1.5px solid #fff; pointer-events: none; }
+  .ponto.primeiro { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; border: 3px solid #6b2d5c; }
+  .camada .m.escolhida { fill: rgb(107 45 92 / 0.6); stroke: #6b2d5c; stroke-width: 3px; }
   /* o canto: pequeno à vista, com 32 px para o dedo */
   .canto { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; display: grid; place-items: center; }
   @media (pointer: fine) { .canto { width: 20px; height: 20px; margin: -10px 0 0 -10px; } }
-  .canto::after { content: ""; width: 12px; height: 12px; border: 2px solid #212121; border-radius: 3px; background: #fff; pointer-events: none; }
+  .canto::after { content: ""; width: 12px; height: 12px; border: 2px solid #6b2d5c; border-radius: 3px; background: #fff; pointer-events: none; }
 </style>

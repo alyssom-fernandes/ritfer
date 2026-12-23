@@ -367,13 +367,15 @@
     ordenar = id;
     try { localStorage.setItem("ritfer:busca-ordem", id); } catch { /* vale só agora */ }
   }
-  /** nos cartões de imagem, qual parte cada um pergunta: a frente de todos é a mesma imagem */
-  let parteDe = $state<Record<number, number>>({});
+  /** o texto da linha sem o nome do arquivo da imagem ou do som, que o Anki põe na tabela dele: ali ele não diz nada */
+  const semArquivo = (t: string) => t.replace(/\S+\.(?:webp|png|jpe?g|gif|svg|avif|bmp|mp3|ogg|opus|m4a|wav|mp4|webm)(?=\s|$)/gi, "").replace(/\s+/g, " ").trim();
+  /** nos cartões de imagem, qual parte cada um pergunta (a frente de todos é a mesma imagem) e o nome dela */
+  let parteDe = $state<Record<number, { n: number; nome: string } | null>>({});
   async function verPartes(b: Busca) {
     const ids = b.itens.map((i) => i.id).filter((id) => !(id in parteDe));
     if (b.por !== "cartao" || !ids.length) return;
     const l = await nucleo.linhas(ids.slice(0, 500));
-    parteDe = { ...parteDe, ...Object.fromEntries(l.map((x) => [x.id, x.oclusao ? x.ord + 1 : 0])) };
+    parteDe = { ...parteDe, ...Object.fromEntries(l.map((x) => [x.id, x.oclusao ? { n: x.ord + 1, nome: x.parte } : null])) };
   }
   /** a busca com os baralhos da matéria na frente */
   const inteira = (q: string) => (escopo ? (q ? `${escopo} (${q})` : escopo) : q);
@@ -892,8 +894,8 @@
             <div class="fila" role="row" data-id={i.id} tabindex={emFoco === i.id ? 0 : -1} aria-selected={selecionados.has(i.id)} class:foco={emFoco === i.id} class:fora={i.estado === "suspenso"} draggable="true"
               onclick={(e) => naLinha(e, i.id)} ondblclick={editarEmFoco} oncontextmenu={(e) => menuDaLinha(e, i.id)} ondragstart={(e) => arrastar(e, i.id)}>
               {#each COLUNAS as c (c.id)}
-                {#if c.id === "p"}<b role="gridcell">{#each partes(i.pergunta || (parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]}{/if}</b>
-                {:else if c.id === "r"}<span role="gridcell">{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</span>
+                {#if c.id === "p"}<b role="gridcell">{#each partes(semArquivo(i.pergunta) || (i.pergunta || parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]?.n}{/if}</b>
+                {:else if c.id === "r"}<span role="gridcell">{#each partes(parteDe[i.id] ? parteDe[i.id]!.nome : semArquivo(i.resposta)) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</span>
                 {:else if c.id === "a"}<span role="gridcell">{nomeCurto(i.baralho)}</span>
                 {:else if c.id === "v"}<span role="gridcell">{voltaCurta(i)}</span>
                 {:else}<span role="gridcell" class="numero">{i.lapsos && i.lapsos !== "0" ? i.lapsos : ""}</span>{/if}
@@ -1056,8 +1058,8 @@
           onclick={(e) => clicar(e, i.id)}>
           {#if selecionando}<span class="v-marca" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 6.300 2.700 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{/if}
           <span class="dentro">
-            <b>{#each partes(i.pergunta || (parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]}{/if}</b>
-            <span class="baixo"><em>{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
+            <b>{#each partes(semArquivo(i.pergunta) || (i.pergunta || parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]?.n}{/if}</b>
+            <span class="baixo"><em>{#each partes(parteDe[i.id] ? parteDe[i.id]!.nome : semArquivo(i.resposta)) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
               <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}</small></span>
             {#if maisColunas && busca?.por === "cartao"}<small>{extras(i)}</small>{/if}
           </span>

@@ -140,6 +140,8 @@ const DE_FABRICA: Record<string, RegExp> = {
   ".frase": /^font-size:1\.1em$/,
   ".pista": /^(opacity:\.75|font-size:\.85em|margin-top:\.6em)$/,
   ".sig,.exemplo": /^font-size:\.9em$/,
+  // o tipo de imagem com partes escondidas do Anki
+  "#image-occlusion-canvas": /^--(inactive-shape-color:#ffeba2|active-shape-color:#ff8e8e|(in)?active-shape-border:1px #212121|highlight-shape-color:#ff8e8e00|highlight-shape-border:1px #ff8e8e)$/,
 };
 export function visualDeFabrica(css: string): boolean {
   const limpo = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").toLowerCase().trim();
@@ -199,16 +201,19 @@ function emPixel(d: HTMLElement): boolean {
  * Oclusão de imagem do Anki sem script: o Anki desenha as máscaras num <canvas> com um
  * script (anki.imageOcclusion.setup), que não roda no iframe isolado. Aqui as máscaras
  * (divs .cloze/.cloze-inactive/.cloze-highlight com os atributos data-* da forma) viram
- * blocos posicionados por CSS sobre a imagem, com as cores padrão do Anki:
+ * blocos posicionados por CSS sobre a imagem, nas cores do Ritfer no cartão de fábrica (`nosso`)
+ * e nas do Anki no personalizado:
  * - retângulo: left, top, width, height;
  * - elipse: left, top e os raios rx, ry (as notas da 23.10 trazem também width e height);
  * - polígono: os pontos, por clip-path;
  * - o ângulo (em passos de 1/10000 de volta) gira a forma em torno do canto de cima à
  *   esquerda, como no fabric.js do Anki (origem left/top);
  * - coordenadas antigas em pixels viram frações pelo tamanho natural da imagem, medido
- *   antes por medirImagens(); sem a medida, a máscara não é desenhada.
+ *   antes por medirImagens(); sem a medida, a máscara não é desenhada;
+ * - o nome da parte (a propriedade `text` da forma, que o Anki guarda e não mostra) vai para cima
+ *   da imagem no verso: o rótulo dentro do desenho sai pequeno demais num celular.
  */
-export function oclusaoEmCss(html: string): string {
+export function oclusaoEmCss(html: string, nosso = false): string {
   if (!html.includes("image-occlusion-container")) return html;
   const doc = new DOMParser().parseFromString(`<!DOCTYPE html><body>${html}</body>`, "text/html");
   const cont = doc.getElementById("image-occlusion-container");
@@ -219,6 +224,21 @@ export function oclusaoEmCss(html: string): string {
   // o botão "Toggle Masks" do modelo depende de script; sem script ele não faz nada
   doc.querySelectorAll("button").forEach((e) => e.remove());
   cont.classList.add("ritfer-io");
+  if (nosso) cont.classList.add("nosso");
+  const irmaos = [...doc.body.children].filter((e): e is HTMLElement => e instanceof (doc.defaultView ?? window).HTMLElement && e !== cont && e.style.display !== "none" && !!e.textContent?.trim());
+  for (const e of irmaos) e.classList.add(e.compareDocumentPosition(cont) & Node.DOCUMENT_POSITION_FOLLOWING ? "ritfer-io-titulo" : "ritfer-io-extra");
+  const nomes = [...new Set([...doc.querySelectorAll(".cloze-highlight[data-text]:not([data-shape=text])")].map((e) => e.getAttribute("data-text")!.trim()))].filter(Boolean);
+  if (nomes.length) {
+    const d = doc.createElement("div");
+    d.className = `ritfer-io-nome${nomes.join(", ").length > 34 ? " comprido" : ""}`;
+    d.textContent = nomes.join(", ");
+    cont.before(d);
+  }
+  // a janela por onde se vê a imagem quando ela fica mais larga que o cartão (FaceCartao.svelte)
+  const janela = doc.createElement("div");
+  janela.className = "ritfer-io-janela";
+  cont.replaceWith(janela);
+  janela.append(cont);
   const nomeImg = cont.querySelector("img")?.getAttribute("src");
   const tam = nomeImg ? tamanhos.get(decod(nomeImg)) : undefined;
   for (const d of doc.querySelectorAll<HTMLElement>("[data-shape]")) {
@@ -251,8 +271,8 @@ export function oclusaoEmCss(html: string): string {
         // recortar uma caixa com borda não desenha o contorno do polígono
         m.setAttribute("style", "inset:0;border:0;box-shadow:none");
         const p = pts.map(([x, y]) => `${x * fx},${y * fy}`).join(" ");
-        const linha = (cor: string, w: number) => `<polygon points="${p}" fill="none" stroke="${cor}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
-        m.innerHTML = `<svg viewBox="0 0 1 1" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${linha("#fff", 7)}${linha("#d3122b", 3)}</svg>`;
+        const linha = (cor: string, w: number) => `<polygon points="${p}" fill="none" style="stroke:${cor}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
+        m.innerHTML = `<svg viewBox="0 0 1 1" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">${linha("#fff", 7)}${linha("var(--io-linha)", 3)}</svg>`;
       } else {
         m.setAttribute("style", `inset:0;clip-path:polygon(${pts.map(([x, y]) => `${pct(x * fx)} ${pct(y * fy)}`).join(",")})`);
         if (tipo === "ativa") solta = marca((pts.reduce((s, p) => s + p[0] * fx, 0) / pts.length) * 100, (pts.reduce((s, p) => s + p[1] * fy, 0) / pts.length) * 100);
@@ -273,10 +293,15 @@ export function oclusaoEmCss(html: string): string {
   doc.body.prepend(estilo);
   return doc.body.innerHTML;
 }
-const ESTILO_IO = `.ritfer-io{position:relative;display:inline-block;max-width:100%}.ritfer-io img{display:block}
-.ritfer-m{position:absolute;box-sizing:border-box}.ritfer-m.ativa{background:#ff8e8e;border:1px solid #212121}
-.ritfer-m.inativa{background:#ffeba2;border:1px solid #212121}.ritfer-m.destaque{border:3px solid #d3122b;background:transparent;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
-.ritfer-q{position:absolute;transform:translate(-50%,-50%);font:800 16px/1 system-ui,sans-serif;color:#212121}
+const ESTILO_IO = `.ritfer-io{--io-ativa:#ff8e8e;--io-marca:#212121;--io-inativa:#ffeba2;--io-fio:#212121;--io-linha:#d3122b;position:relative;display:block;max-width:100%}
+.ritfer-io.nosso{--io-ativa:#6b2d5c;--io-marca:#fff;--io-inativa:#eae1e8;--io-fio:#b9a5b5;--io-linha:#8f3d7c}
+.ritfer-io img{display:block}.ritfer-m{position:absolute;box-sizing:border-box}
+.ritfer-m.ativa{background:var(--io-ativa);border:1px solid var(--io-fio)}.ritfer-m.inativa{background:var(--io-inativa);border:1px solid var(--io-fio)}
+.ritfer-m.destaque{background:transparent;box-shadow:0 0 0 1px #fff,0 0 0 3.5px var(--io-linha),0 0 0 4.5px #fff}
+.ritfer-m.ativa,.ritfer-m.destaque{z-index:1}
+.nosso .ritfer-m.ativa{border:0;box-shadow:0 0 0 1.5px #fff}
+.ritfer-q{position:absolute;z-index:2;transform:translate(-50%,-50%);font:800 16px/1 system-ui,sans-serif;color:var(--io-marca)}
+.nosso .ritfer-q{box-sizing:border-box;min-width:24px;padding:4px 5px;border-radius:7px;background:var(--io-ativa);box-shadow:0 0 0 1.5px #fff;text-align:center}
 .ritfer-io,.ritfer-ampliavel{cursor:zoom-in}`;
 
 /** A imagem sozinha (com as máscaras, se houver), para a tela cheia: AmpliarImagem.svelte. */
@@ -309,7 +334,8 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // a letra do Ritfer: só no cartão de fábrica, e se não foi desligada nos ajustes
   const letra = v.ritfer && (v.letra ?? true);
   if (lado === "verso" && v.ritfer) html = traducaoPrimeiro(html);
-  let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html))));
+  let corpo = midiaAbsoluta(semSons(semFalas(oclusaoEmCss(html, v.ritfer))));
+  const comPartes = corpo.includes("ritfer-io-janela");
   const parte = lado === "verso" ? html.slice((html.match(/<hr id=["']?answer["']?\s*\/?>/i)?.index ?? -1) + 1).replace(/^hr[^>]*>/, "") : html;
   const pt = /<span class="ritfer-pt">([\s\S]*?)<\/span>/.exec(parte)?.[1];
   const frase = letra ? corpoDaFrase(pt ?? parte, v.largura, escala) : 0;
@@ -382,8 +408,22 @@ code#typeans{white-space:pre-wrap;font-variant-ligatures:none;font-size:.95em}
 .ritfer-formula{display:inline-block;max-width:100%;vertical-align:baseline;line-height:0}
 .ritfer-formula svg{max-width:100%;overflow:visible}.ritfer-cola{white-space:nowrap}.ritfer-cola .ritfer-formula{max-width:calc(100% - .4em)}.ritfer-formula.bloco{display:block;margin:.5em 0;text-align:center}
 .ritfer-formula-crua{white-space:pre-wrap}
-/* a imagem com partes usa a largura toda do cartão (FaceCartao.svelte põe o tamanho) */
-.ritfer-io{margin-inline:calc(-1*var(--ph) + 6px);max-width:none!important}.ritfer-io img{max-width:none;max-height:none;width:100%;margin:0}
+/* a imagem com partes: o título pequeno, o nome da parte grande, e a imagem inteira no que sobra, sem a margem dos
+   lados (FaceCartao.svelte põe o tamanho) */
+body.com-partes{--pv:${letra ? 20 : 24}px;padding-bottom:14px}
+.ritfer-io-janela{display:grid;align-content:safe center;margin-inline:calc(-1*var(--ph));overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}.ritfer-io-janela::-webkit-scrollbar{display:none}
+.ritfer-io{margin-inline:auto;max-width:none!important}.ritfer-io img{max-width:none;max-height:none;width:100%;margin:0}
+.ritfer-io-titulo{margin-bottom:12px}.ritfer-io-nome{margin-bottom:14px;text-wrap:balance}.ritfer-io-extra{margin-top:12px}
+${letra ? `.ritfer-io-titulo{font-size:${px(v.largura >= 560 ? 24 : 20)}px;line-height:1.2;font-weight:660}
+.ritfer-io-titulo:has(~ .ritfer-io-nome){margin-bottom:4px;font-size:${px(v.largura >= 560 ? 18 : 16)}px;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
+.ritfer-io-nome{font-size:${px(v.largura >= 560 ? 38 : 30)}px;line-height:1.08;font-weight:700}.ritfer-io-nome.comprido{font-size:${px(v.largura >= 560 ? 28 : 22)}px;line-height:1.16}
+.ritfer-io-extra{font-size:${px(v.largura >= 560 ? 19 : 17)}px;line-height:1.35;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}` : ".ritfer-io-nome{font-size:1.4em;font-weight:700}"}
+/* prancha em pé num cartão deitado: o texto de um lado, a imagem do outro na altura toda (html.com-lado, do app) */
+html.com-lado body.card{padding:0;align-content:start}
+html.com-lado .ritfer-zoom{display:grid;grid-template:auto auto 1fr/minmax(0,1fr) 58%;height:100vh}
+html.com-lado .ritfer-zoom>*{grid-column:1;margin-inline:var(--ph) 22px}
+html.com-lado .ritfer-io-titulo{margin-top:34px;text-wrap:balance}
+html.com-lado .ritfer-io-janela{grid-area:1/2/-1/3;height:100vh;box-sizing:border-box;margin:0;padding:12px 12px 12px 0;display:grid;align-content:safe center;overflow:hidden auto;overscroll-behavior:contain}
 video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;margin:8px auto}
 /* frente que revela com um toque (o app marca html.revelar-toque): o iPhone só entrega o
    toque a um elemento "clicável", e o cursor de mão diz isso a ele */
@@ -391,5 +431,5 @@ html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-
 .ritfer-aviso{font-size:15px;opacity:.75}
 hr#answer{border:0;height:${letra ? 0 : 1}px;background:${c.fio};margin:${letra ? "12px 0 0" : "22px 0"}}</style>
 <style>${cssComMidia(css)}</style><style>${tema}</style>
-</head><body class="${classesDoCorpo(v)}"><div class="ritfer-zoom">${corpo}</div></body></html>`;
+</head><body class="${classesDoCorpo(v)}${comPartes ? " com-partes" : ""}"><div class="ritfer-zoom">${corpo}</div></body></html>`;
 }

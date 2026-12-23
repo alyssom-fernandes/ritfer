@@ -33,7 +33,8 @@
     /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
     ontocar?: () => void;
     /** toque na imagem com partes (nas duas faces) ou em qualquer imagem do verso: o HTML dela */
-    onampliar?: (html: string) => void;
+    /** a imagem tocada e a largura que ela tem no cartão */
+    onampliar?: (html: string, largura: number) => void;
   } = $props();
 
   const revelado = $derived(lado === "verso");
@@ -81,7 +82,7 @@
     if (imagem && onampliar) {
       const copia = imagem.cloneNode(true) as HTMLElement;
       copia.removeAttribute("style");
-      onampliar(copia.matches("img") ? `<div class="so-imagem">${copia.outerHTML}</div>` : copia.outerHTML);
+      onampliar(copia.matches("img") ? `<div class="so-imagem">${copia.outerHTML}</div>` : copia.outerHTML, imagem.getBoundingClientRect().width);
       return;
     }
     if (revelado || !ontocar || el?.closest(INTERATIVO)) return;
@@ -120,8 +121,11 @@
   const esperaFormula = $derived(temFormula(cru) && desenhado?.de !== cru);
   const conteudo = $derived(esperaFormula ? "" : desenhado?.de === cru ? desenhado.html : cru);
 
+  /** a largura do cartão: medida antes do primeiro desenho */
+  let largura = $state(0);
   const html = $derived.by(() => {
     void medidas;
+    if (!largura) return "";
     return documento(conteudo, cartao.css, revelado ? "verso" : "frente", {
       escuro: tema.escuro,
       cores,
@@ -143,7 +147,7 @@
   let serie = 0;
   const nova = $derived({ n: ++serie, html });
   let vista = $state.raw<{ n: number; html: string } | null>(null);
-  const folhas = $derived(vista && vista.n !== nova.n ? [vista, nova] : [nova]);
+  const folhas = $derived(!largura ? [] : vista && vista.n !== nova.n ? [vista, nova] : [nova]);
   /** o quadro mais novo, e a caixa dos dois */
   let quadro: HTMLIFrameElement | undefined, doQuadro: { n: number; html: string } | null = null;
   let caixa: HTMLDivElement;
@@ -152,17 +156,21 @@
     return { destroy() { if (quadro === el) quadro = undefined; } };
   }
   let aparece = $state(false), trocou = $state(false);
-  // só na montagem e quando a largura muda de faixa: redesenhar a cada pixel recarregaria o quadro
-  let largura = $state(360);
+  // com um palpite no lugar da medida, o cartão do computador era desenhado duas vezes. De novo, só quando a
+  // largura muda de faixa: redesenhar a cada pixel recarregaria o quadro. E tudo no quadro de tela seguinte:
+  // mudar tamanhos dentro do aviso de tamanho dá erro no Safari
   $effect(() => {
+    largura = caixa.clientWidth || 360;
     let alturaVista = caixa.clientHeight;
     const ro = new ResizeObserver(() => {
       const w = caixa.clientWidth;
-      if (w && Math.abs(w - largura) > 24) largura = w;
+      if (w && Math.abs(w - largura) > 24) requestAnimationFrame(() => (largura = w));
       // o cartão ficou mais alto ou mais baixo (a janela, o teclado): a frase se ajusta de novo
       const h = caixa.clientHeight;
       const doc = quadro?.contentDocument;
-      if (Math.abs(h - alturaVista) > 8 && doc && mostrados.has(doc)) { alturaVista = h; encaixarFrase(doc); ajustarImagem(doc); }
+      if (Math.abs(h - alturaVista) <= 8 || !doc || !mostrados.has(doc)) return;
+      alturaVista = h;
+      requestAnimationFrame(() => { if (doc === quadro?.contentDocument) { encaixarFrase(doc); ajustarImagem(doc); } });
     });
     ro.observe(caixa);
     return () => ro.disconnect();
@@ -210,15 +218,37 @@
     // coube com até 1 px de sobra: a quebra fica desligada, senão a última letra (ou o "?") cai sozinha na linha de baixo
     corpo.style.overflowWrap = cabe(melhor.px) ? "normal" : "";
   }
-  /** A imagem com partes no maior tamanho em que cabe inteira no cartão: a largura toda no celular.
-   *  A caixa e a imagem têm sempre a mesma medida, senão as partes tapadas saem do lugar. */
+  /** A imagem com partes inteira no que o título e o nome deixam livre. Num cartão deitado, a prancha em pé vai para
+   *  o lado do texto, na altura toda. Onde ela ainda ficaria miúda, cresce até o dobro com a parte perguntada no
+   *  meio, e o dedo ou a roda do mouse corre o resto. A caixa e a imagem têm sempre a mesma medida, senão as partes
+   *  tapadas saem do lugar. */
   function ajustarImagem(doc: Document) {
-    const caixa = doc.querySelector<HTMLElement>(".ritfer-io"), img = caixa?.querySelector("img"), raiz = doc.documentElement;
-    const zoom = doc.querySelector<HTMLElement>(".ritfer-zoom");
-    if (!caixa || !img?.naturalWidth || !raiz || !zoom) return;
-    const z = Number(doc.defaultView?.getComputedStyle(zoom).zoom) || 1;
-    const largo = (raiz.clientWidth - 12) / z, alto = Math.max(160, raiz.clientHeight - 56) / z;
-    caixa.style.width = `${Math.floor(Math.min(largo, img.naturalWidth * Math.min(alto / img.naturalHeight, 3)))}px`;
+    const caixa = doc.querySelector<HTMLElement>(".ritfer-io"), janela = caixa?.parentElement, img = caixa?.querySelector("img"), raiz = doc.documentElement;
+    const zoom = doc.querySelector<HTMLElement>(".ritfer-zoom"), jan = doc.defaultView;
+    if (!caixa || !janela || !img?.naturalWidth || !raiz || !zoom || !jan) return;
+    const cs = jan.getComputedStyle(doc.body), z = Number(jan.getComputedStyle(zoom).zoom) || 1;
+    const proporcao = img.naturalWidth / img.naturalHeight, maximo = img.naturalWidth * 3;
+    const aoLado = encaixar && raiz.clientWidth >= 560 && proporcao < 1.25 && !!doc.querySelector(".ritfer-io-titulo");
+    raiz.classList.toggle("com-lado", aoLado);
+    let largo: number;
+    janela.style.minHeight = "";
+    if (aoLado) largo = Math.min((janela.clientWidth - 12) / z, ((raiz.clientHeight - 24) / z) * proporcao * 1.9, maximo);
+    else {
+      janela.style.display = "none";
+      const outros = zoom.getBoundingClientRect().height;
+      janela.style.display = "";
+      const livre = encaixar ? raiz.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - outros : innerHeight * 0.45;
+      const alto = Math.max(160, livre) / z;
+      largo = Math.min((raiz.clientWidth - 12) / z, alto * proporcao, maximo);
+      if (raiz.clientWidth < 480 && alto * proporcao > largo * 1.35) largo = Math.min(alto * proporcao, largo * 1.9);
+      // o que sobra na altura se divide em cima e embaixo da imagem
+      if (encaixar) janela.style.minHeight = `${Math.floor(livre / z)}px`;
+    }
+    caixa.style.width = `${Math.floor(largo)}px`;
+    const parte = caixa.querySelector<HTMLElement>(".ritfer-m.ativa, .ritfer-m.destaque")?.getBoundingClientRect();
+    if (!parte) return;
+    if (aoLado) janela.scrollTop += parte.top + parte.height / 2 - raiz.clientHeight / 2;
+    else janela.scrollLeft += parte.left + parte.width / 2 - raiz.clientWidth / 2;
   }
   // quando o cartão é maior que o palco, ele rola por dentro; o degradê embaixo avisa
   let temMais = $state(false);
@@ -292,7 +322,7 @@
     });
     if (!revelado && ontocar) doc.documentElement?.classList.add("revelar-toque");
     observador?.disconnect();
-    observador = new ResizeObserver(medir);
+    observador = new ResizeObserver(() => requestAnimationFrame(medir));
     if (doc.body) observador.observe(doc.body);
     // o conteúdo também: o corpo tem pelo menos a altura do quadro, e a letra que chega depois
     // muda só o tamanho do texto
@@ -300,7 +330,7 @@
     if (zoom) observador.observe(zoom);
     quadro?.contentWindow?.addEventListener("scroll", conferirRolagem, { passive: true });
     // a letra do Ritfer que chega depois muda a largura do texto: a frase se ajusta de novo
-    void doc.fonts?.ready.then(() => { if (mostrados.has(doc)) encaixarFrase(doc); });
+    void doc.fonts?.ready.then(() => requestAnimationFrame(() => { if (mostrados.has(doc)) encaixarFrase(doc); }));
   }
 
   /** a face aparece uma vez por documento, já medida */

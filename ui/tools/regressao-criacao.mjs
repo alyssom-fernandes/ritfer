@@ -8,7 +8,7 @@
 // uma marca própria e os apaga no fim.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { buscarCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irParaMaterias, LINHA, MARCADA, naMesa, SALVAR, sairDaBusca } from "./ir.mjs";
+import { buscarCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irParaMaterias, LINHA, MARCADA, naMesa, SALVAR, sairDaBusca, irPara } from "./ir.mjs";
 import { join } from "node:path";
 import { motor } from "./motor.mjs";
 
@@ -275,6 +275,20 @@ try {
       const ex = igual(await quantos(`"deck:${D1}::${outro}"`), 0, "cartões depois de excluir"); if (ex) return ex;
       await p.click(".v-aviso button:has-text('Desfazer')"); await espera(900);
       return igual(await quantos(`"deck:${D1}::${outro}"`), 2, "cartões depois de desfazer");
+    });
+    await item("Esc volta um nível, e num campo só tira o cursor", async () => {
+      await id(D1); await criar(D1, `Volta ${m}`, "Um nível.");
+      await folhaDe(D1); await p.click("dialog button:has-text('Opções')");
+      const campo = p.locator("[aria-label='Cartões novos por dia']"); await campo.waitFor(); await espera(400);
+      await campo.focus(); await p.keyboard.press("Escape"); await espera(300);
+      if (!(await campo.count())) return "com o cursor num campo, o Esc saiu da tela";
+      if (await campo.evaluate((e) => e === document.activeElement)) return "o cursor ficou no campo";
+      await p.keyboard.press("Escape"); await espera(600);
+      if (await campo.count()) return "o Esc não saiu das opções";
+      if ((await h1()) !== D1 && (await h1()) !== "Matérias") return `das opções foi para ${await h1()}`;
+      await irPara(p, "dados"); await espera(300);
+      if (w < 720) { await p.locator("main [data-secao]:visible").first().click(); await espera(500); await p.keyboard.press("Escape"); await espera(500); if ((await h1()) !== "Ajustes") return `da seção dos Ajustes foi para ${await h1()}`; }
+      return "";
     });
     await item("novos por dia digitável, e só hoje", async () => {
       const did = await id(D1), antes = await pedir({ m: "opcoes_ler", deck_id: did });

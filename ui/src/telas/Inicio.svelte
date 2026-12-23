@@ -176,7 +176,8 @@
   }
   onMount(async () => {
     try {
-      const [l, r, d] = await Promise.all([licaoDeAgora().catch(() => null), recomendacaoAgora(!temChaveIa()), destaquesVencidos()]);
+      // quem não estuda língua nenhuma não recebe exercício de língua
+      const [l, r, d] = await Promise.all([licaoDeAgora().catch(() => null), lingua.escolhida ? recomendacaoAgora(!temChaveIa()) : null, destaquesVencidos()]);
       licao = l;
       recomendada = r ? { ex: r.c.ex, titulo: r.c.titulo, min: r.c.min, motivo: r.motivo } : null;
       destaquesHoje = d.length;
