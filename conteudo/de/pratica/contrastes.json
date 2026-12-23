@@ -1437,22 +1437,21 @@
     "f": "Mein Bruder liest ___ Krimis.",
     "pt": "O meu irmão gosta de ler romances policiais.",
     "o": [
-     "zu gern von",
      "gern",
      "mag"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Liest já é o verbo; basta gern."
    },
    {
     "f": "Was machst du ___ am Wochenende?",
     "pt": "O que você gosta de fazer no fim de semana?",
     "o": [
-     "magst",
      "mögen",
-     "gern"
+     "gern",
+     "magst"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Gostar de fazer: machst + gern."
    },
    {
@@ -1482,33 +1481,33 @@
     "f": "Herr Müller, ___ mir bitte helfen?",
     "pt": "Seu Müller, o senhor pode me ajudar, por favor?",
     "o": [
+     "kannst du",
      "kann Sie",
-     "können Sie",
-     "kannst du"
+     "können Sie"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Com Herr e sobrenome: Sie, e o verbo é können."
    },
    {
     "f": "Mama, wie geht es ___ heute?",
     "pt": "Mãe, como você está hoje?",
     "o": [
-     "Ihnen",
      "du",
-     "dir"
+     "dir",
+     "Ihnen"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Com a mãe se usa du; aqui ele vira dir."
    },
    {
     "f": "Frau Doktor Weiß, haben ___ kurz Zeit?",
     "pt": "Doutora Weiß, a senhora tem um minuto?",
     "o": [
-     "Sie",
      "du",
-     "ihr"
+     "ihr",
+     "Sie"
     ],
-    "c": 0,
+    "c": 2,
     "e": "Médica, com título e sobrenome: Sie."
    },
    {
@@ -1516,8 +1515,8 @@
     "pt": "Vó, você quer mais café?",
     "o": [
      "möchtest du",
-     "möchte du",
-     "möchten Sie"
+     "möchten Sie",
+     "möchte du"
     ],
     "c": 0,
     "e": "Avó é família: du, e o verbo é möchtest."
@@ -1526,32 +1525,32 @@
     "f": "Guten Tag, Frau Lorenz. Ist das ___ Auto?",
     "pt": "Bom dia, dona Lorenz. Este carro é da senhora?",
     "o": [
-     "Sie",
      "Ihr",
+     "Sie",
      "dein"
     ],
-    "c": 1,
+    "c": 0,
     "e": "“Da senhora” é Ihr, com maiúscula."
    },
    {
     "f": "Kinder, ___ schon Hunger?",
     "pt": "Crianças, vocês já estão com fome?",
     "o": [
-     "haben Sie",
      "hast du",
-     "habt ihr"
+     "habt ihr",
+     "haben Sie"
     ],
-    "c": 2,
+    "c": 1,
     "e": "São várias crianças: ihr habt."
    },
    {
     "f": "Papa, ist das ___ Brille?",
     "pt": "Pai, estes óculos são seus?",
     "o": [
-     "deine",
-     "Ihre"
+     "Ihre",
+     "deine"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Com o pai se usa du: deine Brille."
    },
    {
@@ -1580,11 +1579,11 @@
     "f": "___ ich ein Kind war, wohnten wir in Köln.",
     "pt": "Quando eu era criança, a gente morava em Colônia.",
     "o": [
+     "Wann",
      "Wenn",
-     "Als",
-     "Wann"
+     "Als"
     ],
-    "c": 1,
+    "c": 2,
     "e": "A infância é uma época só, no passado: als."
    },
    {
@@ -1592,75 +1591,75 @@
     "pt": "Quando sai o próximo trem?",
     "o": [
      "Wenn",
-     "Als",
-     "Wann"
+     "Wann",
+     "Als"
     ],
-    "c": 2,
+    "c": 1,
     "e": "É pergunta de verdade, pela hora: wann."
    },
    {
     "f": "Ich rufe dich an, ___ ich zu Hause bin.",
     "pt": "Eu te ligo quando estiver em casa.",
     "o": [
-     "wenn",
+     "wann",
      "als",
-     "wann"
+     "wenn"
     ],
-    "c": 0,
+    "c": 2,
     "e": "Ainda vai acontecer: wenn."
    },
    {
     "f": "Immer ___ es regnete, spielten wir Karten.",
     "pt": "Toda vez que chovia, a gente jogava cartas.",
     "o": [
-     "wann",
      "wenn",
+     "wann",
      "als"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Immer mostra que se repetia: wenn."
    },
    {
     "f": "Weißt du, ___ der Film anfängt?",
     "pt": "Você sabe a que horas o filme começa?",
     "o": [
-     "wenn",
      "als",
-     "wann"
+     "wann",
+     "wenn"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Dentro da frase há uma pergunta pela hora: wann."
    },
    {
     "f": "___ ich gestern nach Hause kam, war das Licht an.",
     "pt": "Quando cheguei em casa ontem, a luz estava acesa.",
     "o": [
-     "Als",
+     "Wenn",
      "Wann",
-     "Wenn"
+     "Als"
     ],
-    "c": 0,
+    "c": 2,
     "e": "Foi ontem, uma vez só: als."
    },
    {
     "f": "Sie war zwanzig, ___ sie nach Deutschland kam.",
     "pt": "Ela tinha vinte anos quando veio para a Alemanha.",
     "o": [
-     "wenn",
-     "als"
+     "als",
+     "wenn"
     ],
-    "c": 1,
+    "c": 0,
     "e": "A chegada aconteceu uma vez no passado: als."
    },
    {
     "f": "___ ich Urlaub habe, schlafe ich lange.",
     "pt": "Quando estou de férias, durmo até tarde.",
     "o": [
-     "Wann",
      "Wenn",
+     "Wann",
      "Als"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Acontece em todas as férias: wenn."
    }
   ]
@@ -1679,19 +1678,19 @@
     "f": "Ich wohne ___ zwei Jahren hier.",
     "pt": "Moro aqui há dois anos.",
     "o": [
-     "für",
      "vor",
-     "seit"
+     "seit",
+     "für"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Ainda moro aqui: “há dois anos” é seit zwei Jahren."
    },
    {
     "f": "Meine Mutter ist ___ einer Woche krank.",
     "pt": "A minha mãe está doente há uma semana.",
     "o": [
-     "vor",
      "für",
+     "vor",
      "seit"
     ],
     "c": 2,
@@ -1701,44 +1700,44 @@
     "f": "Ich bin ___ drei Tagen angekommen.",
     "pt": "Cheguei há três dias.",
     "o": [
-     "vor",
+     "für",
      "seit",
-     "für"
+     "vor"
     ],
-    "c": 0,
+    "c": 2,
     "e": "A chegada já passou: “há três dias” é vor drei Tagen."
    },
    {
     "f": "Er arbeitet seit ___ Monat bei uns.",
     "pt": "Ele trabalha com a gente há um mês.",
     "o": [
-     "einen",
      "einem",
+     "einen",
      "ein"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Der Monat depois de seit: einem Monat."
    },
    {
     "f": "___ Montag habe ich Halsschmerzen.",
     "pt": "Desde segunda estou com dor de garganta.",
     "o": [
+     "Für",
      "Seit",
-     "Von",
-     "Für"
+     "Von"
     ],
-    "c": 0,
+    "c": 1,
     "e": "“Desde” também é seit."
    },
    {
     "f": "Ich warte schon ___ einer halben Stunde.",
     "pt": "Já estou esperando há meia hora.",
     "o": [
-     "vor",
      "seit",
+     "vor",
      "für"
     ],
-    "c": 1,
+    "c": 0,
     "e": "A espera continua: seit."
    },
    {
@@ -1777,11 +1776,11 @@
     "f": "Es ist spät, ich gehe jetzt ___ Hause.",
     "pt": "Está tarde, vou para casa agora.",
     "o": [
+     "zu",
      "nach",
-     "in",
-     "zu"
+     "in"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Ir para casa: nach Hause."
    },
    {
@@ -1789,32 +1788,32 @@
     "pt": "No verão a gente vai para o Brasil.",
     "o": [
      "zu",
-     "nach",
-     "in"
+     "in",
+     "nach"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Brasilien é país sem artigo: nach."
    },
    {
     "f": "Heute bleibe ich ___ Hause.",
     "pt": "Hoje eu fico em casa.",
     "o": [
+     "zu",
      "in",
-     "nach",
-     "zu"
+     "nach"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Ficar ou estar em casa: zu Hause."
    },
    {
     "f": "Mein Zahn tut weh. Ich muss ___ Zahnarzt.",
     "pt": "Estou com dor de dente. Preciso ir ao dentista.",
     "o": [
-     "zum",
      "nach",
+     "zum",
      "im"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Dentista é pessoa: zu + dem, zum."
    },
    {
@@ -1832,29 +1831,29 @@
     "f": "Kommst du heute Abend ___ mir?",
     "pt": "Você vem à minha casa hoje à noite?",
     "o": [
-     "zu",
-     "in"
+     "in",
+     "zu"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Ir à casa de alguém: zu + a pessoa."
    },
    {
     "f": "Fährt dieser Zug ___ Dresden?",
     "pt": "Este trem vai para Dresden?",
     "o": [
-     "zu",
-     "nach"
+     "nach",
+     "zu"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Dresden é cidade: nach."
    },
    {
     "f": "Am Freitag gehen wir ___ Theater.",
     "pt": "Na sexta a gente vai ao teatro.",
     "o": [
-     "zu",
+     "nach",
      "ins",
-     "nach"
+     "zu"
     ],
     "c": 1,
     "e": "Entrar num lugar para ficar lá: in + das, ins."
@@ -1875,11 +1874,11 @@
     "f": "___ Montag arbeite ich nicht.",
     "pt": "Na segunda eu não trabalho.",
     "o": [
-     "Im",
+     "Am",
      "In",
-     "Am"
+     "Im"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Dia da semana leva am."
    },
    {
@@ -1897,22 +1896,22 @@
     "f": "___ Winter ist es hier sehr kalt.",
     "pt": "No inverno faz muito frio aqui.",
     "o": [
-     "Im",
+     "Am",
      "In",
-     "Am"
+     "Im"
     ],
-    "c": 0,
+    "c": 2,
     "e": "Estação do ano leva im."
    },
    {
     "f": "Ich habe ___ Mai Geburtstag.",
     "pt": "Faço aniversário em maio.",
     "o": [
-     "am",
      "im",
-     "in"
+     "in",
+     "am"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Mês leva im, mesmo que o português diga só “em”."
    },
    {
@@ -1930,22 +1929,22 @@
     "f": "___ Nacht ist es hier ruhig.",
     "pt": "De madrugada aqui é tranquilo.",
     "o": [
+     "Am",
      "In der",
-     "Im",
-     "Am"
+     "Im"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Nacht é a exceção entre as partes do dia: in der Nacht."
    },
    {
     "f": "Hast du ___ Wochenende Zeit?",
     "pt": "Você tem tempo no fim de semana?",
     "o": [
-     "in",
      "am",
+     "in",
      "im"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Fim de semana conta como dia: am."
    },
    {
@@ -1953,10 +1952,10 @@
     "pt": "A festa é no dia três de maio.",
     "o": [
      "um",
-     "im",
-     "am"
+     "am",
+     "im"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Tem mês, mas a data é um dia: am."
    }
   ]
@@ -1975,11 +1974,11 @@
     "f": "Das ist Maria, und das ist ___ Bruder.",
     "pt": "Esta é a Maria, e este é o irmão dela.",
     "o": [
-     "ihr",
      "ihre",
-     "sein"
+     "sein",
+     "ihr"
     ],
-    "c": 0,
+    "c": 2,
     "e": "O irmão é dela: ihr. “Seu” engana quem fala português."
    },
    {
@@ -1987,8 +1986,8 @@
     "pt": "A dona Kern vem mais tarde. O carro dela quebrou.",
     "o": [
      "Ihr",
-     "Sein",
-     "Ihre"
+     "Ihre",
+     "Sein"
     ],
     "c": 0,
     "e": "O carro é dela, e Auto é neutro: ihr Auto."
@@ -1997,11 +1996,11 @@
     "f": "Das ist Herr Sommer, und das ist ___ Frau.",
     "pt": "Este é o seu Sommer, e esta é a esposa dele.",
     "o": [
-     "sein",
+     "seine",
      "ihre",
-     "seine"
+     "sein"
     ],
-    "c": 2,
+    "c": 0,
     "e": "A esposa é dele: sein, com -e porque Frau é feminina."
    },
    {
@@ -2019,10 +2018,10 @@
     "pt": "A minha tia mora sozinha. Os filhos dela moram em Viena.",
     "o": [
      "Ihr",
-     "Ihre",
-     "Seine"
+     "Seine",
+     "Ihre"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Os filhos são dela, e são vários: ihre."
    },
    {
@@ -2030,32 +2029,32 @@
     "pt": "Os nossos vizinhos estão de férias. O cachorro deles está com a gente.",
     "o": [
      "Ihre",
-     "Sein",
-     "Ihr"
+     "Ihr",
+     "Sein"
     ],
-    "c": 2,
+    "c": 1,
     "e": "“Deles” também é ihr, e Hund é masculino."
    },
    {
     "f": "Das Restaurant ist bekannt für ___ Suppen.",
     "pt": "O restaurante é conhecido pelas sopas dele.",
     "o": [
-     "seine",
      "sein",
-     "ihre"
+     "ihre",
+     "seine"
     ],
-    "c": 0,
+    "c": 2,
     "e": "O dono das sopas é das Restaurant: sein, com -e no plural."
    },
    {
     "f": "Opa sucht ___ Brille. Ohne sie sieht er nichts.",
     "pt": "O vovô está procurando os óculos dele. Sem eles, não vê nada.",
     "o": [
+     "seine",
      "sein",
-     "seinen",
-     "seine"
+     "seinen"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Óculos é die Brille, uma palavra feminina: seine."
    }
   ]
@@ -2075,62 +2074,62 @@
     "pt": "Este é um café bom.",
     "o": [
      "gutes",
-     "guter",
-     "gut"
+     "gut",
+     "guter"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Ein não mostra que Kaffee é der: o -er mostra."
    },
    {
     "f": "Dieser Kaffee ist ___.",
     "pt": "Este café é bom.",
     "o": [
-     "gut",
      "guten",
+     "gut",
      "guter"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Depois de ist, o adjetivo fica sem terminação."
    },
    {
     "f": "Ich suche eine ___ Wohnung.",
     "pt": "Procuro um apartamento pequeno.",
     "o": [
-     "kleinen",
      "kleine",
+     "kleinen",
      "klein"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Depois de eine, o adjetivo termina em -e."
    },
    {
     "f": "Sie trägt heute den ___ Mantel.",
     "pt": "Hoje ela está com o casaco novo.",
     "o": [
-     "neuen",
      "neuer",
+     "neuen",
      "neue"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Depois de den, o adjetivo termina em -en."
    },
    {
     "f": "Wir haben ein ___ Zimmer bekommen.",
     "pt": "A gente ficou com um quarto silencioso.",
     "o": [
-     "ruhig",
+     "ruhiges",
      "ruhige",
-     "ruhiges"
+     "ruhig"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Zimmer é das, e ein não mostra: o -es mostra."
    },
    {
     "f": "Mit ___ Brot schmeckt die Suppe besser.",
     "pt": "Com pão fresco a sopa fica melhor.",
     "o": [
-     "frisches",
      "frisch",
+     "frisches",
      "frischem"
     ],
     "c": 2,
@@ -2141,19 +2140,19 @@
     "pt": "As casas antigas ficam na praça do mercado.",
     "o": [
      "alt",
-     "alten",
-     "alte"
+     "alte",
+     "alten"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Plural depois de die: -en."
    },
    {
     "f": "Ich trinke gern ___ Tee.",
     "pt": "Eu gosto de tomar chá verde.",
     "o": [
-     "grüner",
+     "grün",
      "grünen",
-     "grün"
+     "grüner"
     ],
     "c": 1,
     "e": "Sem artigo, o adjetivo faz o papel de den: grünen."
@@ -2174,11 +2173,11 @@
     "f": "Ich interessiere ___ für Musik.",
     "pt": "Eu me interesso por música.",
     "o": [
+     "—",
      "mich",
-     "sich",
-     "—"
+     "sich"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Quem se interessa sou eu: mich não pode faltar."
    },
    {
@@ -2186,8 +2185,8 @@
     "pt": "Você se lembra da nossa viagem?",
     "o": [
      "dich",
-     "—",
-     "sich"
+     "sich",
+     "—"
     ],
     "c": 0,
     "e": "Lembrar-se é sich erinnern; com du, dich."
@@ -2196,11 +2195,11 @@
     "f": "Wir müssen ___ beeilen, der Bus kommt gleich.",
     "pt": "Temos que correr, o ônibus já vem.",
     "o": [
-     "sich",
+     "uns",
      "—",
-     "uns"
+     "sich"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Apressar-se é sich beeilen; com wir, uns."
    },
    {
@@ -2218,32 +2217,32 @@
     "f": "Ich wasche ___ die Hände.",
     "pt": "Vou lavar as mãos.",
     "o": [
-     "mir",
+     "sich",
      "mich",
-     "sich"
+     "mir"
     ],
-    "c": 0,
+    "c": 2,
     "e": "O que se lava são as mãos; a pessoa vira mir."
    },
    {
     "f": "Ich kann ___ Namen nicht gut merken.",
     "pt": "Não consigo guardar nomes.",
     "o": [
-     "mich",
      "mir",
+     "mich",
      "sich"
     ],
-    "c": 1,
+    "c": 0,
     "e": "O que se guarda são os nomes; a pessoa vira mir."
    },
    {
     "f": "Habt ihr ___ schon angemeldet?",
     "pt": "Vocês já se inscreveram?",
     "o": [
-     "euch",
-     "sich"
+     "sich",
+     "euch"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Com ihr, o “se” vira euch."
    },
    {
@@ -2273,11 +2272,11 @@
     "f": "Ich warte ___ den Bus.",
     "pt": "Estou esperando o ônibus.",
     "o": [
-     "an",
      "für",
-     "auf"
+     "auf",
+     "an"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Esperar alguma coisa: warten auf."
    },
    {
@@ -2285,8 +2284,8 @@
     "pt": "Penso muito nos meus avós.",
     "o": [
      "an",
-     "in",
-     "mit"
+     "mit",
+     "in"
     ],
     "c": 0,
     "e": "“Pensar em” é denken an."
@@ -2296,21 +2295,21 @@
     "pt": "Ela sonha com um café só dela.",
     "o": [
      "an",
-     "mit",
-     "von"
+     "von",
+     "mit"
     ],
-    "c": 2,
+    "c": 1,
     "e": "“Sonhar com” é träumen von."
    },
    {
     "f": "Mein Sohn interessiert sich nur ___ Autos.",
     "pt": "O meu filho só se interessa por carros.",
     "o": [
+     "von",
      "für",
-     "in",
-     "von"
+     "in"
     ],
-    "c": 0,
+    "c": 1,
     "e": "“Interessar-se por” é sich interessieren für."
    },
    {
@@ -2318,21 +2317,21 @@
     "pt": "A gente pode falar sobre o problema?",
     "o": [
      "auf",
-     "über",
-     "von"
+     "von",
+     "über"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Antes de das, “sobre” é über; von pediria dem."
    },
    {
     "f": "Das hängt ___ Wetter ab.",
     "pt": "Isso depende do tempo.",
     "o": [
+     "zum",
      "am",
-     "vom",
-     "zum"
+     "vom"
     ],
-    "c": 1,
+    "c": 2,
     "e": "“Depender de” é abhängen von: von + dem, vom."
    },
    {
@@ -2340,8 +2339,8 @@
     "pt": "Você já está animada para o fim de semana?",
     "o": [
      "auf",
-     "mit",
-     "für"
+     "für",
+     "mit"
     ],
     "c": 0,
     "e": "O fim de semana ainda vai chegar: sich freuen auf."
@@ -2350,11 +2349,11 @@
     "f": "Ich kümmere mich ___ die Getränke.",
     "pt": "Eu cuido das bebidas.",
     "o": [
-     "für",
+     "um",
      "von",
-     "um"
+     "für"
     ],
-    "c": 2,
+    "c": 0,
     "e": "“Cuidar de” é sich kümmern um."
    }
   ]
@@ -2373,30 +2372,30 @@
     "f": "Ich habe drei ___.",
     "pt": "Tenho três livros.",
     "o": [
+     "Bücher",
      "Buche",
-     "Buchs",
-     "Bücher"
+     "Buchs"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Buch ganha trema e -er: Bücher."
    },
    {
     "f": "Im Schrank stehen acht ___.",
     "pt": "Tem oito copos no armário.",
     "o": [
-     "Glase",
-     "Gläser"
+     "Gläser",
+     "Glase"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Glas ganha trema e -er: Gläser."
    },
    {
     "f": "Frau Wirth hat zwei ___.",
     "pt": "A dona Wirth tem dois filhos.",
     "o": [
-     "Kinds",
+     "Kinden",
      "Kinder",
-     "Kinden"
+     "Kinds"
     ],
     "c": 1,
     "e": "Kind ganha -er: Kinder."
@@ -2406,31 +2405,31 @@
     "pt": "O hotel tem cinquenta quartos.",
     "o": [
      "Zimmers",
-     "Zimmer",
-     "Zimmeren"
+     "Zimmeren",
+     "Zimmer"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Zimmer não muda no plural."
    },
    {
     "f": "Wir brauchen vier ___ für den Kaffee.",
     "pt": "Precisamos de quatro xícaras para o café.",
     "o": [
-     "Tassen",
      "Tasses",
+     "Tassen",
      "Tasse"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Tasse termina em -e e ganha -n: Tassen."
    },
    {
     "f": "In der Stadt gibt es viele ___.",
     "pt": "Na cidade tem muitos carros.",
     "o": [
-     "Autos",
-     "Auten"
+     "Auten",
+     "Autos"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Auto é das poucas com -s, como em português."
    },
    {
@@ -2449,10 +2448,10 @@
     "pt": "Os meus dois irmãos moram em Mainz.",
     "o": [
      "Bruders",
-     "Brüder",
-     "Bruder"
+     "Bruder",
+     "Brüder"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Bruder ganha só o trema: Brüder."
    }
   ]
@@ -2471,22 +2470,22 @@
     "f": "Ich ___ schwimmen.",
     "pt": "Eu sei nadar.",
     "o": [
-     "kann",
      "weiß",
+     "kann",
      "kenne"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Saber fazer uma coisa: können."
    },
    {
     "f": "___ du, wo der Schlüssel ist?",
     "pt": "Você sabe onde está a chave?",
     "o": [
-     "Kennst",
      "Weißt",
+     "Kennst",
      "Kannst"
     ],
-    "c": 1,
+    "c": 0,
     "e": "É uma informação, onde está: wissen."
    },
    {
@@ -2494,21 +2493,21 @@
     "pt": "Eu não conheço o seu irmão.",
     "o": [
      "weiß",
-     "kann",
-     "kenne"
+     "kenne",
+     "kann"
     ],
-    "c": 2,
+    "c": 1,
     "e": "Conhecer uma pessoa: kennen."
    },
    {
     "f": "___ ihr euch schon lange?",
     "pt": "Vocês se conhecem há muito tempo?",
     "o": [
-     "Kennt",
+     "Wisst",
      "Könnt",
-     "Wisst"
+     "Kennt"
     ],
-    "c": 0,
+    "c": 2,
     "e": "São pessoas que se conhecem: kennen."
    },
    {
@@ -2526,11 +2525,11 @@
     "f": "Ich ___ nicht, wann der Zug kommt.",
     "pt": "Não sei quando o trem chega.",
     "o": [
-     "kenne",
+     "weiß",
      "kann",
-     "weiß"
+     "kenne"
     ],
-    "c": 2,
+    "c": 0,
     "e": "A hora do trem é uma informação: wissen."
    },
    {
@@ -2547,10 +2546,10 @@
     "f": "Mein Nachbar ___ alles über Autos.",
     "pt": "O meu vizinho sabe tudo sobre carros.",
     "o": [
-     "kennt",
-     "weiß"
+     "weiß",
+     "kennt"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Ter informação sobre um assunto: wissen über."
    }
   ]
@@ -2569,77 +2568,77 @@
     "f": "Wenn ich mehr Zeit ___, würde ich mehr reisen.",
     "pt": "Se eu tivesse mais tempo, viajaria mais.",
     "o": [
+     "hatte",
      "habe",
-     "hätte",
-     "hatte"
+     "hätte"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Eu não tenho o tempo, só imagino: hätte, com trema."
    },
    {
     "f": "An deiner Stelle ___ ich zum Arzt gehen.",
     "pt": "No seu lugar, eu iria ao médico.",
     "o": [
-     "würde",
      "werde",
+     "würde",
      "wäre"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Conselho imaginado: würde + gehen."
    },
    {
     "f": "Wenn das Zimmer billiger ___, würden wir es nehmen.",
     "pt": "Se o quarto fosse mais barato, a gente ficaria com ele.",
     "o": [
-     "war",
+     "wäre",
      "ist",
-     "wäre"
+     "war"
     ],
-    "c": 2,
+    "c": 0,
     "e": "O quarto não é mais barato: wäre."
    },
    {
     "f": "Ich ___ so gern ein Haus am Meer!",
     "pt": "Eu queria tanto ter uma casa na praia!",
     "o": [
+     "wäre",
      "würde",
-     "hätte",
-     "wäre"
+     "hätte"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Desejo de ter uma coisa: hätte gern."
    },
    {
     "f": "Es ___ schön, wenn du mitkommen könntest.",
     "pt": "Seria bom se você pudesse vir junto.",
     "o": [
-     "hätte",
      "würde",
-     "wäre"
+     "wäre",
+     "hätte"
     ],
-    "c": 2,
+    "c": 1,
     "e": "“Seria” é wäre."
    },
    {
     "f": "Wenn ich nicht arbeiten müsste, ___ ich länger schlafen.",
     "pt": "Se eu não precisasse trabalhar, dormiria mais.",
     "o": [
+     "würde",
      "hätte",
-     "wäre",
-     "würde"
+     "wäre"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Com schlafen no fim, entra würde."
    },
    {
     "f": "Wenn er Deutsch ___, würde er die Stelle bekommen.",
     "pt": "Se ele soubesse alemão, conseguiria a vaga.",
     "o": [
-     "könnte",
+     "kann",
      "konnte",
-     "kann"
+     "könnte"
     ],
-    "c": 0,
+    "c": 2,
     "e": "Ele não sabe; é hipótese: könnte, com trema."
    },
    {
@@ -2669,22 +2668,22 @@
     "f": "Ich lerne Deutsch, um in Berlin ___.",
     "pt": "Estudo alemão para trabalhar em Berlim.",
     "o": [
-     "arbeiten",
      "zu arbeiten",
-     "arbeite"
+     "arbeite",
+     "arbeiten"
     ],
-    "c": 1,
+    "c": 0,
     "e": "Quem abre com um fecha com zu e o verbo."
    },
    {
     "f": "Ich spreche langsam, ___ du mich verstehst.",
     "pt": "Falo devagar para você me entender.",
     "o": [
+     "um",
      "damit",
-     "für",
-     "um"
+     "für"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Eu falo, você entende: duas pessoas, damit."
    },
    {
@@ -2702,44 +2701,44 @@
     "f": "Wir stellen drei Wecker, ___ niemand den Zug verpasst.",
     "pt": "Pusemos três despertadores para ninguém perder o trem.",
     "o": [
+     "für",
      "damit",
-     "um",
-     "für"
+     "um"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Na segunda parte quem age é niemand: damit."
    },
    {
     "f": "Er geht in die Stadt, um ___.",
     "pt": "Ele vai ao centro para fazer compras.",
     "o": [
-     "einkaufen",
      "einzukaufen",
+     "einkaufen",
      "zu einkaufen"
     ],
-    "c": 1,
+    "c": 0,
     "e": "No verbo que se separa, o zu fica no meio: einzukaufen."
    },
    {
     "f": "Ich brauche eine Brille ___ Lesen.",
     "pt": "Preciso de óculos para ler.",
     "o": [
+     "zum",
      "um",
-     "für",
-     "zum"
+     "für"
     ],
-    "c": 2,
+    "c": 0,
     "e": "“Para” antes de um verbo com maiúscula: zum Lesen."
    },
    {
     "f": "Dieses Paket ist ___ meine Nachbarin.",
     "pt": "Este pacote é para a minha vizinha.",
     "o": [
+     "um",
      "für",
-     "damit",
-     "um"
+     "damit"
     ],
-    "c": 0,
+    "c": 1,
     "e": "“Para” uma pessoa receber: für."
    },
    {
@@ -2747,10 +2746,10 @@
     "pt": "Para continuar com saúde, ele anda muito a pé.",
     "o": [
      "Damit",
-     "Um",
-     "Für"
+     "Für",
+     "Um"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Há zu bleiben, e a pessoa é a mesma: um."
    }
   ]
@@ -2769,22 +2768,22 @@
     "f": "Das Haus ___ 1990 von meinem Opa gebaut.",
     "pt": "A casa foi construída em 1990 pelo meu avô.",
     "o": [
-     "wurde",
      "hat",
-     "war"
+     "war",
+     "wurde"
     ],
-    "c": 0,
+    "c": 2,
     "e": "Conta a obra acontecendo em 1990: wurde."
    },
    {
     "f": "Hier ___ jeden Morgen frisches Brot gebacken.",
     "pt": "Aqui se faz pão fresco toda manhã.",
     "o": [
-     "wird",
      "ist",
+     "wird",
      "hat"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Acontece toda manhã: wird gebacken."
    },
    {
@@ -2802,22 +2801,22 @@
     "f": "Die Rechnung ist schon ___.",
     "pt": "A conta já está paga.",
     "o": [
+     "bezahlt",
      "bezahlen",
-     "gebezahlt",
-     "bezahlt"
+     "gebezahlt"
     ],
-    "c": 2,
+    "c": 0,
     "e": "É o resultado: ist + bezahlt, sem ge- por causa do be-."
    },
    {
     "f": "Das Fahrrad muss ___ werden.",
     "pt": "A bicicleta precisa ser consertada.",
     "o": [
+     "gerepariert",
      "reparieren",
-     "repariert",
-     "gerepariert"
+     "repariert"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Antes de werden vem repariert; -ieren não leva ge-."
    },
    {
@@ -2835,19 +2834,19 @@
     "f": "Die Briefe ___ heute noch verschickt.",
     "pt": "As cartas serão enviadas ainda hoje.",
     "o": [
-     "wird",
      "werden",
+     "wird",
      "haben"
     ],
-    "c": 1,
+    "c": 0,
     "e": "São várias cartas: werden."
    },
    {
     "f": "Deutsch ___ auch in Österreich gesprochen.",
     "pt": "Também se fala alemão na Áustria.",
     "o": [
-     "ist",
      "hat",
+     "ist",
      "wird"
     ],
     "c": 2,
@@ -2911,11 +2910,11 @@
     "f": "Möchtest du noch eine ___ Kaffee?",
     "pt": "Você quer mais uma xícara de café?",
     "o": [
+     "Torte",
      "Tasse",
-     "Mappe",
-     "Torte"
+     "Mappe"
     ],
-    "c": 0,
+    "c": 1,
     "e": "Tasse é xícara; taça é Glas."
    },
    {
@@ -2923,8 +2922,8 @@
     "pt": "O meu colega está de folga hoje, por isso faço o trabalho dele.",
     "o": [
      "Kollege",
-     "College",
-     "Gymnasium"
+     "Gymnasium",
+     "College"
     ],
     "c": 0,
     "e": "Kollege é o colega de trabalho, e não “colégio”."
@@ -2933,22 +2932,22 @@
     "f": "Keine Angst, der Hund ist ganz ___.",
     "pt": "Não tenha medo, o cachorro é bem comportado.",
     "o": [
-     "böse",
+     "brav",
      "wütend",
-     "brav"
+     "böse"
     ],
-    "c": 2,
+    "c": 0,
     "e": "Brav é comportado; bravo é böse ou wütend."
    },
    {
     "f": "Hast du schon die gute ___ gehört? Tim heiratet!",
     "pt": "Já ouviu a boa notícia? O Tim vai casar!",
     "o": [
+     "Notiz",
      "Note",
-     "Nachricht",
-     "Notiz"
+     "Nachricht"
     ],
-    "c": 1,
+    "c": 2,
     "e": "Notícia é Nachricht; Notiz é uma anotação."
    }
   ]

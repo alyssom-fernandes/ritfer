@@ -1,0 +1,2016 @@
+{
+ "transformar": [
+  {
+   "id": "t-genus-1",
+   "nivel": "A1",
+   "f": "Der Stuhl ist neu.",
+   "pede": "Troque Stuhl por Lampe",
+   "r": [
+    "Die Lampe ist neu."
+   ],
+   "padrao": "genus"
+  },
+  {
+   "id": "t-genus-2",
+   "nivel": "A1",
+   "f": "Die Tasche ist schwarz.",
+   "pede": "Troque Tasche por Hemd",
+   "r": [
+    "Das Hemd ist schwarz."
+   ],
+   "padrao": "genus"
+  },
+  {
+   "id": "t-akkusativ-1",
+   "nivel": "A1",
+   "f": "Ich habe eine Katze.",
+   "pede": "Troque Katze por Hund",
+   "r": [
+    "Ich habe einen Hund."
+   ],
+   "padrao": "akkusativ"
+  },
+  {
+   "id": "t-akkusativ-2",
+   "nivel": "A1",
+   "f": "Ich suche die Kasse.",
+   "pede": "Troque Kasse por Ausgang",
+   "r": [
+    "Ich suche den Ausgang."
+   ],
+   "padrao": "akkusativ"
+  },
+  {
+   "id": "t-akkusativ-3",
+   "nivel": "A1",
+   "f": "Der Kuchen ist gut.",
+   "pede": "Diga que vai querer esse bolo. Comece com Ich nehme",
+   "r": [
+    "Ich nehme den Kuchen.",
+    "Ich nehme den Kuchen, bitte.",
+    "Ich nehme diesen Kuchen.",
+    "Ich nehme diesen Kuchen, bitte.",
+    "Ich nehme ihn.",
+    "Ich nehme ihn, bitte."
+   ],
+   "padrao": "akkusativ"
+  },
+  {
+   "id": "t-dativ-praep-1",
+   "nivel": "A2",
+   "f": "Ich fahre mit dem Auto.",
+   "pede": "Troque Auto por Straßenbahn",
+   "r": [
+    "Ich fahre mit der Straßenbahn."
+   ],
+   "padrao": "dativ-praep"
+  },
+  {
+   "id": "t-dativ-praep-2",
+   "nivel": "A2",
+   "f": "Er wohnt bei seiner Tante.",
+   "pede": "Troque Tante por Onkel",
+   "r": [
+    "Er wohnt bei seinem Onkel."
+   ],
+   "padrao": "dativ-praep"
+  },
+  {
+   "id": "t-dativ-praep-3",
+   "nivel": "A2",
+   "f": "Das Geschenk ist von der Chefin.",
+   "pede": "Troque Chefin por Chef",
+   "r": [
+    "Das Geschenk ist vom Chef.",
+    "Das Geschenk ist von dem Chef."
+   ],
+   "padrao": "dativ-praep"
+  },
+  {
+   "id": "t-wechselpraep-1",
+   "nivel": "A2",
+   "f": "Das Buch liegt auf dem Tisch.",
+   "pede": "Conte como ele foi parar lá. Comece com Ich lege",
+   "r": [
+    "Ich lege das Buch auf den Tisch.",
+    "Ich lege es auf den Tisch."
+   ],
+   "padrao": "wechselpraep"
+  },
+  {
+   "id": "t-wechselpraep-2",
+   "nivel": "A2",
+   "f": "Wir gehen in den Park.",
+   "pede": "Troque gehen por sitzen",
+   "r": [
+    "Wir sitzen im Park.",
+    "Wir sitzen in dem Park."
+   ],
+   "padrao": "wechselpraep"
+  },
+  {
+   "id": "t-wechselpraep-3",
+   "nivel": "A2",
+   "f": "Ich hänge das Bild an die Wand.",
+   "pede": "Diga onde ele está agora. Comece com Das Bild hängt",
+   "r": [
+    "Das Bild hängt jetzt an der Wand.",
+    "Das Bild hängt an der Wand."
+   ],
+   "padrao": "wechselpraep"
+  },
+  {
+   "id": "t-v2-1",
+   "nivel": "A1",
+   "f": "Ich arbeite heute.",
+   "pede": "Comece com Heute",
+   "r": [
+    "Heute arbeite ich."
+   ],
+   "padrao": "v2"
+  },
+  {
+   "id": "t-v2-2",
+   "nivel": "A1",
+   "f": "Wir essen am Sonntag Fisch.",
+   "pede": "Comece com Am Sonntag",
+   "r": [
+    "Am Sonntag essen wir Fisch."
+   ],
+   "padrao": "v2"
+  },
+  {
+   "id": "t-v2-3",
+   "nivel": "A1",
+   "f": "Du wohnst in Bonn.",
+   "pede": "Pergunte a cidade. Comece com Wo",
+   "r": [
+    "Wo wohnst du?"
+   ],
+   "padrao": "v2"
+  },
+  {
+   "id": "t-nebensatz-1",
+   "nivel": "A2",
+   "f": "Ich bleibe zu Hause. Ich bin müde.",
+   "pede": "Junte com weil. Comece com Ich bleibe",
+   "r": [
+    "Ich bleibe zu Hause, weil ich müde bin."
+   ],
+   "padrao": "nebensatz"
+  },
+  {
+   "id": "t-nebensatz-2",
+   "nivel": "A2",
+   "f": "Er kommt morgen.",
+   "pede": "Comece com Ich glaube, dass",
+   "r": [
+    "Ich glaube, dass er morgen kommt."
+   ],
+   "padrao": "nebensatz"
+  },
+  {
+   "id": "t-nebensatz-3",
+   "nivel": "A2",
+   "f": "Vielleicht habe ich Zeit. Dann rufe ich dich an.",
+   "pede": "Junte as duas. Comece com Wenn",
+   "r": [
+    "Wenn ich Zeit habe, rufe ich dich an.",
+    "Wenn ich Zeit habe, dann rufe ich dich an."
+   ],
+   "padrao": "nebensatz"
+  },
+  {
+   "id": "t-satzklammer-1",
+   "nivel": "A1",
+   "f": "Ich lerne Deutsch.",
+   "pede": "Diga que é preciso, com müssen",
+   "r": [
+    "Ich muss Deutsch lernen."
+   ],
+   "padrao": "satzklammer"
+  },
+  {
+   "id": "t-satzklammer-2",
+   "nivel": "A1",
+   "f": "Wir gehen ins Kino.",
+   "pede": "Diga que é a vontade de vocês, com wollen",
+   "r": [
+    "Wir wollen ins Kino gehen."
+   ],
+   "padrao": "satzklammer"
+  },
+  {
+   "id": "t-satzklammer-3",
+   "nivel": "A1",
+   "f": "Hilfst du mir?",
+   "pede": "Use können",
+   "r": [
+    "Kannst du mir helfen?",
+    "Kannst du mir bitte helfen?"
+   ],
+   "padrao": "satzklammer"
+  },
+  {
+   "id": "t-trennbar-1",
+   "nivel": "A1",
+   "f": "Ich muss um sechs aufstehen.",
+   "pede": "Diga o mesmo sem muss",
+   "r": [
+    "Ich stehe um sechs auf."
+   ],
+   "padrao": "trennbar"
+  },
+  {
+   "id": "t-trennbar-2",
+   "nivel": "A1",
+   "f": "Er kauft am Samstag ein.",
+   "pede": "Use möchte. Comece com Er",
+   "r": [
+    "Er möchte am Samstag einkaufen."
+   ],
+   "padrao": "trennbar"
+  },
+  {
+   "id": "t-trennbar-3",
+   "nivel": "A1",
+   "f": "Ich möchte dich morgen anrufen.",
+   "pede": "Diga o mesmo sem möchte. Comece com Ich",
+   "r": [
+    "Ich rufe dich morgen an."
+   ],
+   "padrao": "trennbar"
+  },
+  {
+   "id": "t-perfekt-aux-1",
+   "nivel": "A2",
+   "f": "Ich fahre nach Köln.",
+   "pede": "Passe para o passado, com haben ou sein",
+   "r": [
+    "Ich bin nach Köln gefahren."
+   ],
+   "padrao": "perfekt-aux"
+  },
+  {
+   "id": "t-perfekt-aux-2",
+   "nivel": "A2",
+   "f": "Wir essen Pizza.",
+   "pede": "Passe para o passado, com haben ou sein",
+   "r": [
+    "Wir haben Pizza gegessen."
+   ],
+   "padrao": "perfekt-aux"
+  },
+  {
+   "id": "t-perfekt-aux-3",
+   "nivel": "A2",
+   "f": "Er bleibt zu Hause.",
+   "pede": "Passe para o passado, com haben ou sein",
+   "r": [
+    "Er ist zu Hause geblieben."
+   ],
+   "padrao": "perfekt-aux"
+  },
+  {
+   "id": "t-partizip-1",
+   "nivel": "A2",
+   "f": "Ich verstehe dich nicht.",
+   "pede": "Passe para o passado, com haben ou sein",
+   "r": [
+    "Ich habe dich nicht verstanden."
+   ],
+   "padrao": "partizip"
+  },
+  {
+   "id": "t-partizip-2",
+   "nivel": "A2",
+   "f": "Der Film fängt um acht an.",
+   "pede": "Passe para o passado, com haben ou sein",
+   "r": [
+    "Der Film hat um acht angefangen."
+   ],
+   "padrao": "partizip"
+  },
+  {
+   "id": "t-partizip-3",
+   "nivel": "A2",
+   "f": "Wir telefonieren lange.",
+   "pede": "Passe para o passado, com haben ou sein",
+   "r": [
+    "Wir haben lange telefoniert."
+   ],
+   "padrao": "partizip"
+  },
+  {
+   "id": "t-negation-1",
+   "nivel": "A1",
+   "f": "Ich habe Zeit.",
+   "pede": "Passe para a negativa",
+   "r": [
+    "Ich habe keine Zeit."
+   ],
+   "padrao": "negation"
+  },
+  {
+   "id": "t-negation-2",
+   "nivel": "A1",
+   "f": "Das ist mein Auto.",
+   "pede": "Passe para a negativa",
+   "r": [
+    "Das ist nicht mein Auto."
+   ],
+   "padrao": "negation"
+  },
+  {
+   "id": "t-negation-3",
+   "nivel": "A1",
+   "f": "Ich trinke Kaffee.",
+   "pede": "Passe para a negativa",
+   "r": [
+    "Ich trinke keinen Kaffee."
+   ],
+   "padrao": "negation"
+  },
+  {
+   "id": "t-komparativ-1",
+   "nivel": "A2",
+   "f": "Das Hotel kostet 80 Euro, die Pension 50 Euro.",
+   "pede": "Compare. Comece com Die Pension ist",
+   "r": [
+    "Die Pension ist billiger als das Hotel.",
+    "Die Pension ist günstiger als das Hotel.",
+    "Die Pension ist preiswerter als das Hotel.",
+    "Die Pension ist nicht so teuer wie das Hotel."
+   ],
+   "padrao": "komparativ"
+  },
+  {
+   "id": "t-komparativ-2",
+   "nivel": "A2",
+   "f": "Ich bin dreißig, mein Bruder ist vierzig.",
+   "pede": "Compare. Comece com Mein Bruder ist",
+   "r": [
+    "Mein Bruder ist älter als ich.",
+    "Mein Bruder ist zehn Jahre älter als ich."
+   ],
+   "padrao": "komparativ"
+  },
+  {
+   "id": "t-komparativ-3",
+   "nivel": "A2",
+   "f": "Ich trinke gern Kaffee, aber Tee mag ich mehr.",
+   "pede": "Diga numa frase só. Comece com Ich trinke",
+   "r": [
+    "Ich trinke lieber Tee als Kaffee.",
+    "Ich trinke Tee lieber als Kaffee.",
+    "Ich trinke lieber Tee."
+   ],
+   "padrao": "komparativ"
+  },
+  {
+   "id": "t-es-subjekt-1",
+   "nivel": "A1",
+   "f": "Es regnet hier viel im Winter.",
+   "pede": "Comece com Im Winter",
+   "r": [
+    "Im Winter regnet es hier viel.",
+    "Im Winter regnet es viel hier."
+   ],
+   "padrao": "es-subjekt"
+  },
+  {
+   "id": "t-es-subjekt-2",
+   "nivel": "A1",
+   "f": "Es ist sehr warm im Zimmer.",
+   "pede": "Comece com Im Zimmer",
+   "r": [
+    "Im Zimmer ist es sehr warm."
+   ],
+   "padrao": "es-subjekt"
+  },
+  {
+   "id": "t-es-gibt-1",
+   "nivel": "A1",
+   "f": "Das Hotel hat ein Restaurant.",
+   "pede": "Comece com Im Hotel",
+   "r": [
+    "Im Hotel gibt es ein Restaurant.",
+    "Im Hotel ist ein Restaurant."
+   ],
+   "padrao": "es-gibt"
+  },
+  {
+   "id": "t-es-gibt-2",
+   "nivel": "A1",
+   "f": "In der Stadt gibt es eine Post.",
+   "pede": "Troque Post por Bahnhof",
+   "r": [
+    "In der Stadt gibt es einen Bahnhof."
+   ],
+   "padrao": "es-gibt"
+  },
+  {
+   "id": "t-es-gibt-3",
+   "nivel": "A1",
+   "f": "Hier gibt es einen Park.",
+   "pede": "Diga que são dois",
+   "r": [
+    "Hier gibt es zwei Parks."
+   ],
+   "padrao": "es-gibt"
+  },
+  {
+   "id": "t-gern-1",
+   "nivel": "A1",
+   "f": "Ich mag Tennis.",
+   "pede": "Diga que gosta de jogar. Use spielen e gern",
+   "r": [
+    "Ich spiele gern Tennis.",
+    "Ich spiele gerne Tennis.",
+    "Ich spiele Tennis gern.",
+    "Ich spiele Tennis gerne."
+   ],
+   "padrao": "gern"
+  },
+  {
+   "id": "t-gern-2",
+   "nivel": "A1",
+   "f": "Mein Hobby ist Kochen.",
+   "pede": "Comece com Ich koche",
+   "r": [
+    "Ich koche gern.",
+    "Ich koche gerne.",
+    "Ich koche sehr gern.",
+    "Ich koche sehr gerne."
+   ],
+   "padrao": "gern"
+  },
+  {
+   "id": "t-du-sie-1",
+   "nivel": "A1",
+   "f": "Kannst du mir helfen?",
+   "pede": "Pergunte o mesmo a um desconhecido",
+   "r": [
+    "Können Sie mir helfen?",
+    "Können Sie mir bitte helfen?"
+   ],
+   "padrao": "du-sie"
+  },
+  {
+   "id": "t-du-sie-2",
+   "nivel": "A1",
+   "f": "Wie heißt du?",
+   "pede": "Pergunte o mesmo a uma senhora desconhecida",
+   "r": [
+    "Wie heißen Sie?"
+   ],
+   "padrao": "du-sie"
+  },
+  {
+   "id": "t-du-sie-3",
+   "nivel": "A1",
+   "f": "Haben Sie Zeit?",
+   "pede": "Pergunte o mesmo a um amigo",
+   "r": [
+    "Hast du Zeit?"
+   ],
+   "padrao": "du-sie"
+  },
+  {
+   "id": "t-wann-wenn-als-1",
+   "nivel": "B1",
+   "f": "Ich war zehn. Da habe ich einen Hund bekommen.",
+   "pede": "Junte as duas. Comece com Als",
+   "r": [
+    "Als ich zehn war, habe ich einen Hund bekommen.",
+    "Als ich zehn war, bekam ich einen Hund."
+   ],
+   "padrao": "wann-wenn-als"
+  },
+  {
+   "id": "t-wann-wenn-als-2",
+   "nivel": "B1",
+   "f": "Um wie viel Uhr beginnt der Kurs?",
+   "pede": "Comece com Weißt du, wann",
+   "r": [
+    "Weißt du, wann der Kurs beginnt?"
+   ],
+   "padrao": "wann-wenn-als"
+  },
+  {
+   "id": "t-wann-wenn-als-3",
+   "nivel": "B1",
+   "f": "Bei Regen bleibe ich zu Hause.",
+   "pede": "Use es regnet. Comece com Wenn",
+   "r": [
+    "Wenn es regnet, bleibe ich zu Hause.",
+    "Wenn es regnet, dann bleibe ich zu Hause."
+   ],
+   "padrao": "wann-wenn-als"
+  },
+  {
+   "id": "t-seit-1",
+   "nivel": "A2",
+   "f": "Ich bin 2020 nach Bonn gekommen, und ich wohne immer noch hier.",
+   "pede": "Diga desde quando. Comece com Ich wohne",
+   "r": [
+    "Ich wohne seit 2020 hier.",
+    "Ich wohne seit 2020 in Bonn.",
+    "Ich wohne seit 2020 hier in Bonn.",
+    "Ich wohne schon seit 2020 hier.",
+    "Ich wohne schon seit 2020 in Bonn.",
+    "Ich wohne schon seit 2020 hier in Bonn.",
+    "Ich wohne hier seit 2020.",
+    "Ich wohne hier schon seit 2020.",
+    "Ich wohne in Bonn seit 2020.",
+    "Ich wohne in Bonn schon seit 2020.",
+    "Ich wohne hier in Bonn seit 2020.",
+    "Ich wohne hier in Bonn schon seit 2020."
+   ],
+   "padrao": "seit"
+  },
+  {
+   "id": "t-seit-2",
+   "nivel": "A2",
+   "f": "Er ist vor einer Woche krank geworden und ist es immer noch.",
+   "pede": "Diga há quanto tempo. Comece com Er ist",
+   "r": [
+    "Er ist seit einer Woche krank.",
+    "Er ist schon seit einer Woche krank."
+   ],
+   "padrao": "seit"
+  },
+  {
+   "id": "t-seit-3",
+   "nivel": "A2",
+   "f": "Ich habe vor einem Jahr mit Deutsch angefangen und lerne weiter.",
+   "pede": "Use lernen. Comece com Seit",
+   "r": [
+    "Seit einem Jahr lerne ich Deutsch."
+   ],
+   "padrao": "seit"
+  },
+  {
+   "id": "t-nach-zu-in-1",
+   "nivel": "A2",
+   "f": "Wir fliegen nach Portugal.",
+   "pede": "Troque Portugal por Türkei",
+   "r": [
+    "Wir fliegen in die Türkei."
+   ],
+   "padrao": "nach-zu-in"
+  },
+  {
+   "id": "t-nach-zu-in-2",
+   "nivel": "A2",
+   "f": "Ich bin zu Hause.",
+   "pede": "Troque bin por gehe",
+   "r": [
+    "Ich gehe nach Hause."
+   ],
+   "padrao": "nach-zu-in"
+  },
+  {
+   "id": "t-zeit-praep-1",
+   "nivel": "A1",
+   "f": "Der Kurs ist am Montag.",
+   "pede": "Troque Montag por Mai",
+   "r": [
+    "Der Kurs ist im Mai."
+   ],
+   "padrao": "zeit-praep"
+  },
+  {
+   "id": "t-zeit-praep-2",
+   "nivel": "A1",
+   "f": "Ich arbeite am Nachmittag.",
+   "pede": "Troque Nachmittag por Nacht",
+   "r": [
+    "Ich arbeite in der Nacht.",
+    "Ich arbeite nachts."
+   ],
+   "padrao": "zeit-praep"
+  },
+  {
+   "id": "t-possessiv-1",
+   "nivel": "A2",
+   "f": "Das ist der Hund von Martina.",
+   "pede": "Troque von Martina por sein ou ihr",
+   "r": [
+    "Das ist ihr Hund."
+   ],
+   "padrao": "possessiv"
+  },
+  {
+   "id": "t-possessiv-2",
+   "nivel": "A2",
+   "f": "Das ist die Firma von Herrn Kolb.",
+   "pede": "Troque von Herrn Kolb por sein ou ihr",
+   "r": [
+    "Das ist seine Firma."
+   ],
+   "padrao": "possessiv"
+  },
+  {
+   "id": "t-adjektivendung-1",
+   "nivel": "B1",
+   "f": "Der Käse ist frisch.",
+   "pede": "Diga numa expressão só. Comece com Das ist ein",
+   "r": [
+    "Das ist ein frischer Käse."
+   ],
+   "padrao": "adjektivendung"
+  },
+  {
+   "id": "t-adjektivendung-2",
+   "nivel": "B1",
+   "f": "Das Zimmer soll ruhig sein.",
+   "pede": "Comece com Ich möchte ein",
+   "r": [
+    "Ich möchte ein ruhiges Zimmer.",
+    "Ich möchte ein ruhiges Zimmer, bitte.",
+    "Ich möchte ein ruhiges Zimmer haben."
+   ],
+   "padrao": "adjektivendung"
+  },
+  {
+   "id": "t-adjektivendung-3",
+   "nivel": "B1",
+   "f": "Die Jacke ist blau. Ich nehme sie.",
+   "pede": "Diga numa frase só. Comece com Ich nehme die",
+   "r": [
+    "Ich nehme die blaue Jacke."
+   ],
+   "padrao": "adjektivendung"
+  },
+  {
+   "id": "t-reflexiv-1",
+   "nivel": "B1",
+   "f": "Musik ist für mich interessant.",
+   "pede": "Comece com Ich interessiere",
+   "r": [
+    "Ich interessiere mich für Musik.",
+    "Ich interessiere mich sehr für Musik."
+   ],
+   "padrao": "reflexiv"
+  },
+  {
+   "id": "t-reflexiv-2",
+   "nivel": "B1",
+   "f": "Wir müssen schnell machen.",
+   "pede": "Use sich beeilen",
+   "r": [
+    "Wir müssen uns beeilen."
+   ],
+   "padrao": "reflexiv"
+  },
+  {
+   "id": "t-verb-praep-1",
+   "nivel": "B1",
+   "f": "Bald ist Sommer, und ich finde das toll.",
+   "pede": "Comece com Ich freue mich",
+   "r": [
+    "Ich freue mich auf den Sommer.",
+    "Ich freue mich schon auf den Sommer.",
+    "Ich freue mich sehr auf den Sommer."
+   ],
+   "padrao": "verb-praep"
+  },
+  {
+   "id": "t-verb-praep-2",
+   "nivel": "B1",
+   "f": "Wann kommt denn mein Bus? Ich stehe schon lange hier.",
+   "pede": "Diga o que você está fazendo. Comece com Ich warte",
+   "r": [
+    "Ich warte auf meinen Bus.",
+    "Ich warte auf den Bus.",
+    "Ich warte schon lange auf meinen Bus.",
+    "Ich warte schon lange auf den Bus.",
+    "Ich warte hier auf meinen Bus.",
+    "Ich warte hier auf den Bus.",
+    "Ich warte hier schon lange auf meinen Bus.",
+    "Ich warte hier schon lange auf den Bus."
+   ],
+   "padrao": "verb-praep"
+  },
+  {
+   "id": "t-plural-1",
+   "nivel": "A1",
+   "f": "Ich kaufe ein Buch.",
+   "pede": "Diga que são três",
+   "r": [
+    "Ich kaufe drei Bücher."
+   ],
+   "padrao": "plural"
+  },
+  {
+   "id": "t-plural-2",
+   "nivel": "A1",
+   "f": "Das Kind spielt im Garten.",
+   "pede": "Passe para o plural",
+   "r": [
+    "Die Kinder spielen im Garten."
+   ],
+   "padrao": "plural"
+  },
+  {
+   "id": "t-plural-3",
+   "nivel": "A1",
+   "f": "Im Zimmer ist ein Stuhl.",
+   "pede": "Diga que são quatro",
+   "r": [
+    "Im Zimmer sind vier Stühle."
+   ],
+   "padrao": "plural"
+  },
+  {
+   "id": "t-wissen-kennen-koennen-1",
+   "nivel": "A2",
+   "f": "Lübeck? Da bin ich oft.",
+   "pede": "Diga que conhece a cidade. Comece com Ich kenne",
+   "r": [
+    "Ich kenne Lübeck.",
+    "Ich kenne Lübeck gut.",
+    "Ich kenne Lübeck sehr gut.",
+    "Ich kenne die Stadt.",
+    "Ich kenne die Stadt gut.",
+    "Ich kenne die Stadt sehr gut."
+   ],
+   "padrao": "wissen-kennen-koennen"
+  },
+  {
+   "id": "t-wissen-kennen-koennen-2",
+   "nivel": "A2",
+   "f": "Wo ist der Schlüssel?",
+   "pede": "Comece com Weißt du,",
+   "r": [
+    "Weißt du, wo der Schlüssel ist?"
+   ],
+   "padrao": "wissen-kennen-koennen"
+  },
+  {
+   "id": "t-konjunktiv2-1",
+   "nivel": "B1",
+   "f": "Ich habe kein Geld, also kaufe ich das Haus nicht.",
+   "pede": "Imagine o contrário. Comece com Wenn ich Geld",
+   "r": [
+    "Wenn ich Geld hätte, würde ich das Haus kaufen.",
+    "Wenn ich Geld hätte, dann würde ich das Haus kaufen."
+   ],
+   "padrao": "konjunktiv2"
+  },
+  {
+   "id": "t-konjunktiv2-2",
+   "nivel": "B1",
+   "f": "Geh zum Arzt!",
+   "pede": "Dê o mesmo conselho. Comece com An deiner Stelle",
+   "r": [
+    "An deiner Stelle würde ich zum Arzt gehen.",
+    "An deiner Stelle ginge ich zum Arzt."
+   ],
+   "padrao": "konjunktiv2"
+  },
+  {
+   "id": "t-konjunktiv2-3",
+   "nivel": "B1",
+   "f": "Kannst du mir helfen?",
+   "pede": "Deixe mais gentil, com könnte",
+   "r": [
+    "Könntest du mir helfen?",
+    "Könntest du mir bitte helfen?"
+   ],
+   "padrao": "konjunktiv2"
+  },
+  {
+   "id": "t-um-zu-1",
+   "nivel": "B1",
+   "f": "Ich spare Geld. Ich will nach Japan reisen.",
+   "pede": "Junte com um... zu. Comece com Ich spare",
+   "r": [
+    "Ich spare Geld, um nach Japan zu reisen."
+   ],
+   "padrao": "um-zu"
+  },
+  {
+   "id": "t-um-zu-2",
+   "nivel": "B1",
+   "f": "Er lernt viel. Er will die Prüfung bestehen.",
+   "pede": "Junte com um... zu. Comece com Er lernt",
+   "r": [
+    "Er lernt viel, um die Prüfung zu bestehen."
+   ],
+   "padrao": "um-zu"
+  },
+  {
+   "id": "t-um-zu-3",
+   "nivel": "B1",
+   "f": "Ich rede leise. Das Baby soll schlafen.",
+   "pede": "Junte com damit. Comece com Ich rede",
+   "r": [
+    "Ich rede leise, damit das Baby schläft.",
+    "Ich rede leise, damit das Baby schlafen kann."
+   ],
+   "padrao": "um-zu"
+  },
+  {
+   "id": "t-passiv-1",
+   "nivel": "B1",
+   "f": "Hier spricht man Deutsch.",
+   "pede": "Passe para a passiva. Comece com Hier",
+   "r": [
+    "Hier wird Deutsch gesprochen."
+   ],
+   "padrao": "passiv"
+  },
+  {
+   "id": "t-passiv-2",
+   "nivel": "B1",
+   "f": "Mein Opa hat das Haus gebaut.",
+   "pede": "Comece com Das Haus wurde",
+   "r": [
+    "Das Haus wurde von meinem Opa gebaut."
+   ],
+   "padrao": "passiv"
+  },
+  {
+   "id": "t-passiv-3",
+   "nivel": "B1",
+   "f": "Man muss das Auto reparieren.",
+   "pede": "Comece com Das Auto",
+   "r": [
+    "Das Auto muss repariert werden."
+   ],
+   "padrao": "passiv"
+  },
+  {
+   "id": "t-falsche-freunde-1",
+   "nivel": "B1",
+   "f": "Mein Vater ist siebzig und arbeitet nicht mehr.",
+   "pede": "Diga que ele é aposentado. Comece com Mein Vater ist in",
+   "r": [
+    "Mein Vater ist in Rente."
+   ],
+   "padrao": "falsche-freunde"
+  },
+  {
+   "id": "t-falsche-freunde-2",
+   "nivel": "B1",
+   "f": "Um zehn muss ich beim Zahnarzt sein.",
+   "pede": "Diga que tem hora marcada. Comece com Um zehn habe ich",
+   "r": [
+    "Um zehn habe ich einen Termin beim Zahnarzt.",
+    "Um zehn habe ich einen Zahnarzttermin.",
+    "Um zehn habe ich beim Zahnarzt einen Termin."
+   ],
+   "padrao": "falsche-freunde"
+  }
+ ],
+ "corrigir": [
+  {
+   "id": "c-genus-1",
+   "nivel": "A1",
+   "f": "Die Mädchen ist nett.",
+   "r": [
+    "Das Mädchen ist nett.",
+    "Die Mädchen sind nett."
+   ],
+   "padrao": "genus",
+   "e": "É uma menina só: das Mädchen, por causa do -chen."
+  },
+  {
+   "id": "c-genus-2",
+   "nivel": "A1",
+   "f": "Die Wohnung ist schön, aber der Küche ist klein.",
+   "r": [
+    "Die Wohnung ist schön, aber die Küche ist klein."
+   ],
+   "padrao": "genus",
+   "e": "Cozinha é feminina também em alemão: die Küche."
+  },
+  {
+   "id": "c-genus-3",
+   "nivel": "A1",
+   "f": "Der Sonne scheint heute.",
+   "r": [
+    "Die Sonne scheint heute.",
+    "Heute scheint die Sonne."
+   ],
+   "padrao": "genus",
+   "e": "Sol é feminino em alemão: die Sonne."
+  },
+  {
+   "id": "c-akkusativ-1",
+   "nivel": "A1",
+   "f": "Ich habe ein Bruder.",
+   "r": [
+    "Ich habe einen Bruder."
+   ],
+   "padrao": "akkusativ",
+   "e": "Bruder é masculino e é quem eu tenho: einen."
+  },
+  {
+   "id": "c-akkusativ-2",
+   "nivel": "A1",
+   "f": "Wir suchen der Bahnhof.",
+   "r": [
+    "Wir suchen den Bahnhof."
+   ],
+   "padrao": "akkusativ",
+   "e": "A estação é o que se procura: der vira den."
+  },
+  {
+   "id": "c-dativ-praep-1",
+   "nivel": "A2",
+   "f": "Ich fahre mit der Zug zur Arbeit.",
+   "r": [
+    "Ich fahre mit dem Zug zur Arbeit."
+   ],
+   "padrao": "dativ-praep",
+   "e": "Der Zug depois de mit: dem Zug."
+  },
+  {
+   "id": "c-dativ-praep-2",
+   "nivel": "A2",
+   "f": "Sie wohnt noch bei ihre Eltern.",
+   "r": [
+    "Sie wohnt noch bei ihren Eltern."
+   ],
+   "padrao": "dativ-praep",
+   "e": "Depois de bei, o plural ihre vira ihren."
+  },
+  {
+   "id": "c-wechselpraep-1",
+   "nivel": "A2",
+   "f": "Die Kinder gehen jeden Tag in der Schule.",
+   "r": [
+    "Die Kinder gehen jeden Tag in die Schule.",
+    "Die Kinder gehen jeden Tag zur Schule."
+   ],
+   "padrao": "wechselpraep",
+   "e": "É para onde elas vão: in die Schule."
+  },
+  {
+   "id": "c-wechselpraep-2",
+   "nivel": "A2",
+   "f": "Der Schlüssel liegt auf den Tisch.",
+   "r": [
+    "Der Schlüssel liegt auf dem Tisch."
+   ],
+   "padrao": "wechselpraep",
+   "e": "A chave já está lá, parada: auf dem Tisch."
+  },
+  {
+   "id": "c-v2-1",
+   "nivel": "A1",
+   "f": "Morgen ich fahre nach Hamburg.",
+   "r": [
+    "Morgen fahre ich nach Hamburg.",
+    "Ich fahre morgen nach Hamburg."
+   ],
+   "padrao": "v2",
+   "e": "Morgen abriu a frase: o verbo vem logo depois."
+  },
+  {
+   "id": "c-v2-2",
+   "nivel": "A1",
+   "f": "Warum du lernst Deutsch?",
+   "r": [
+    "Warum lernst du Deutsch?"
+   ],
+   "padrao": "v2",
+   "e": "Depois de warum vem o verbo, e só então du."
+  },
+  {
+   "id": "c-nebensatz-1",
+   "nivel": "A2",
+   "f": "Ich komme nicht, weil ich bin krank.",
+   "r": [
+    "Ich komme nicht, weil ich krank bin.",
+    "Ich komme nicht, denn ich bin krank."
+   ],
+   "padrao": "nebensatz",
+   "e": "Com weil, bin vai para o fim."
+  },
+  {
+   "id": "c-nebensatz-2",
+   "nivel": "A2",
+   "f": "Er sagt, dass er hat keine Zeit.",
+   "r": [
+    "Er sagt, dass er keine Zeit hat.",
+    "Er sagt, er hat keine Zeit."
+   ],
+   "padrao": "nebensatz",
+   "e": "Com dass, hat vai para o fim."
+  },
+  {
+   "id": "c-satzklammer-1",
+   "nivel": "A1",
+   "f": "Ich möchte trinken einen Kaffee.",
+   "r": [
+    "Ich möchte einen Kaffee trinken."
+   ],
+   "padrao": "satzklammer",
+   "e": "Com möchte, trinken vai para o fim."
+  },
+  {
+   "id": "c-satzklammer-2",
+   "nivel": "A1",
+   "f": "Kannst du sprechen lauter?",
+   "r": [
+    "Kannst du lauter sprechen?",
+    "Kannst du bitte lauter sprechen?"
+   ],
+   "padrao": "satzklammer",
+   "e": "Com kannst, sprechen vai para o fim."
+  },
+  {
+   "id": "c-trennbar-1",
+   "nivel": "A1",
+   "f": "Ich aufstehe um sieben.",
+   "r": [
+    "Ich stehe um sieben auf."
+   ],
+   "padrao": "trennbar",
+   "e": "Aufstehen se parte: stehe no meio, auf no fim."
+  },
+  {
+   "id": "c-trennbar-2",
+   "nivel": "A1",
+   "f": "Wann anfängt der Film?",
+   "r": [
+    "Wann fängt der Film an?"
+   ],
+   "padrao": "trennbar",
+   "e": "Anfangen se parte: fängt depois de wann, an no fim."
+  },
+  {
+   "id": "c-perfekt-aux-1",
+   "nivel": "A2",
+   "f": "Ich habe nach Hause gegangen.",
+   "r": [
+    "Ich bin nach Hause gegangen."
+   ],
+   "padrao": "perfekt-aux",
+   "e": "Ir de um lugar a outro pede sein: bin."
+  },
+  {
+   "id": "c-perfekt-aux-2",
+   "nivel": "A2",
+   "f": "Was hat passiert?",
+   "r": [
+    "Was ist passiert?"
+   ],
+   "padrao": "perfekt-aux",
+   "e": "Passieren leva sein: ist passiert."
+  },
+  {
+   "id": "c-partizip-1",
+   "nivel": "A2",
+   "f": "Ich habe in Recife gestudiert.",
+   "r": [
+    "Ich habe in Recife studiert."
+   ],
+   "padrao": "partizip",
+   "e": "Verbo em -ieren não leva ge-."
+  },
+  {
+   "id": "c-partizip-2",
+   "nivel": "A2",
+   "f": "Er hat mir eine E-Mail geschreibt.",
+   "r": [
+    "Er hat mir eine E-Mail geschrieben."
+   ],
+   "padrao": "partizip",
+   "e": "Schreiben muda por dentro: geschrieben."
+  },
+  {
+   "id": "c-negation-1",
+   "nivel": "A1",
+   "f": "Ich habe nicht Geschwister.",
+   "r": [
+    "Ich habe keine Geschwister."
+   ],
+   "padrao": "negation",
+   "e": "Geschwister vem sem artigo: nega-se com keine."
+  },
+  {
+   "id": "c-negation-2",
+   "nivel": "A1",
+   "f": "Ich nicht verstehe das.",
+   "r": [
+    "Ich verstehe das nicht.",
+    "Das verstehe ich nicht."
+   ],
+   "padrao": "negation",
+   "e": "O nicht vem depois do verbo."
+  },
+  {
+   "id": "c-komparativ-1",
+   "nivel": "A2",
+   "f": "Mein Handy ist mehr neu als dein Handy.",
+   "r": [
+    "Mein Handy ist neuer als dein Handy.",
+    "Mein Handy ist neuer als deins."
+   ],
+   "padrao": "komparativ",
+   "e": "“Mais novo” é uma palavra só: neuer."
+  },
+  {
+   "id": "c-komparativ-2",
+   "nivel": "A2",
+   "f": "Dieses Brot ist mehr gut als das andere.",
+   "r": [
+    "Dieses Brot ist besser als das andere."
+   ],
+   "padrao": "komparativ",
+   "e": "Gut é irregular: besser."
+  },
+  {
+   "id": "c-es-subjekt-1",
+   "nivel": "A1",
+   "f": "Heute ist sehr heiß.",
+   "r": [
+    "Heute ist es sehr heiß.",
+    "Es ist heute sehr heiß."
+   ],
+   "padrao": "es-subjekt",
+   "e": "Falta o sujeito: es."
+  },
+  {
+   "id": "c-es-subjekt-2",
+   "nivel": "A1",
+   "f": "Macht kalt hier.",
+   "r": [
+    "Es ist kalt hier.",
+    "Hier ist es kalt.",
+    "Es ist hier kalt."
+   ],
+   "padrao": "es-subjekt",
+   "e": "“Faz frio” é es ist kalt."
+  },
+  {
+   "id": "c-es-subjekt-3",
+   "nivel": "A1",
+   "f": "Im Winter schneit hier viel.",
+   "r": [
+    "Im Winter schneit es hier viel."
+   ],
+   "padrao": "es-subjekt",
+   "e": "Nevar leva es: schneit es."
+  },
+  {
+   "id": "c-es-gibt-1",
+   "nivel": "A1",
+   "f": "Hier hat ein Supermarkt.",
+   "r": [
+    "Hier gibt es einen Supermarkt.",
+    "Hier ist ein Supermarkt."
+   ],
+   "padrao": "es-gibt",
+   "e": "“Tem” de existir é es gibt, e Supermarkt vira einen."
+  },
+  {
+   "id": "c-es-gibt-2",
+   "nivel": "A1",
+   "f": "In Berlin haben viele Parks.",
+   "r": [
+    "In Berlin gibt es viele Parks.",
+    "Berlin hat viele Parks."
+   ],
+   "padrao": "es-gibt",
+   "e": "“Em Berlim tem” é in Berlin gibt es."
+  },
+  {
+   "id": "c-gern-1",
+   "nivel": "A1",
+   "f": "Ich mag zu schwimmen.",
+   "r": [
+    "Ich schwimme gern.",
+    "Ich schwimme gerne.",
+    "Ich mag Schwimmen.",
+    "Ich mag es, zu schwimmen."
+   ],
+   "padrao": "gern",
+   "e": "Gostar de fazer: o verbo + gern."
+  },
+  {
+   "id": "c-gern-2",
+   "nivel": "A1",
+   "f": "Ich gern höre Musik.",
+   "r": [
+    "Ich höre gern Musik.",
+    "Ich höre gerne Musik.",
+    "Ich höre Musik gern.",
+    "Ich höre Musik gerne."
+   ],
+   "padrao": "gern",
+   "e": "Gern vem depois do verbo."
+  },
+  {
+   "id": "c-gern-3",
+   "nivel": "A1",
+   "f": "Ich mag von Pizza.",
+   "r": [
+    "Ich mag Pizza.",
+    "Ich esse gern Pizza.",
+    "Ich esse gerne Pizza."
+   ],
+   "padrao": "gern",
+   "e": "O “de” de “gostar de” não existe com mögen."
+  },
+  {
+   "id": "c-du-sie-1",
+   "nivel": "A1",
+   "f": "Herr Müller, kannst du bitte kommen?",
+   "r": [
+    "Herr Müller, können Sie bitte kommen?"
+   ],
+   "padrao": "du-sie",
+   "e": "Com Herr e sobrenome: Sie."
+  },
+  {
+   "id": "c-du-sie-2",
+   "nivel": "A1",
+   "f": "Guten Tag, Frau Wolf. Ist das dein Koffer?",
+   "r": [
+    "Guten Tag, Frau Wolf. Ist das Ihr Koffer?"
+   ],
+   "padrao": "du-sie",
+   "e": "Com Frau e sobrenome: Ihr Koffer."
+  },
+  {
+   "id": "c-wann-wenn-als-1",
+   "nivel": "B1",
+   "f": "Wenn ich ein Kind war, wohnte ich in Köln.",
+   "r": [
+    "Als ich ein Kind war, wohnte ich in Köln.",
+    "Als ich ein Kind war, habe ich in Köln gewohnt."
+   ],
+   "padrao": "wann-wenn-als",
+   "e": "A infância é uma época só, no passado: als."
+  },
+  {
+   "id": "c-wann-wenn-als-2",
+   "nivel": "B1",
+   "f": "Ich weiß nicht, wenn der Zug ankommt.",
+   "r": [
+    "Ich weiß nicht, wann der Zug ankommt.",
+    "Ich weiß nicht, ob der Zug ankommt."
+   ],
+   "padrao": "wann-wenn-als",
+   "e": "Há uma pergunta pela hora dentro da frase: wann."
+  },
+  {
+   "id": "c-seit-1",
+   "nivel": "A2",
+   "f": "Ich arbeite hier schon für drei Jahre.",
+   "r": [
+    "Ich arbeite hier schon seit drei Jahren.",
+    "Ich arbeite hier schon drei Jahre.",
+    "Ich arbeite schon drei Jahre hier.",
+    "Ich arbeite seit drei Jahren hier.",
+    "Ich arbeite schon seit drei Jahren hier.",
+    "Ich arbeite hier seit drei Jahren."
+   ],
+   "padrao": "seit",
+   "e": "O trabalho continua: seit, com Jahren."
+  },
+  {
+   "id": "c-seit-2",
+   "nivel": "A2",
+   "f": "Ich lerne Deutsch seit ein Jahr.",
+   "r": [
+    "Ich lerne seit einem Jahr Deutsch.",
+    "Ich lerne schon seit einem Jahr Deutsch.",
+    "Ich lerne Deutsch seit einem Jahr.",
+    "Ich lerne Deutsch schon seit einem Jahr."
+   ],
+   "padrao": "seit",
+   "e": "Das Jahr depois de seit: einem Jahr."
+  },
+  {
+   "id": "c-nach-zu-in-1",
+   "nivel": "A2",
+   "f": "Es ist spät, ich gehe jetzt zu Hause.",
+   "r": [
+    "Es ist spät, ich gehe jetzt nach Hause."
+   ],
+   "padrao": "nach-zu-in",
+   "e": "Ir para casa é nach Hause; zu Hause é estar em casa."
+  },
+  {
+   "id": "c-nach-zu-in-2",
+   "nivel": "A2",
+   "f": "Im Sommer fahren wir für Portugal.",
+   "r": [
+    "Im Sommer fahren wir nach Portugal."
+   ],
+   "padrao": "nach-zu-in",
+   "e": "“Para” um país sem artigo é nach, e não für."
+  },
+  {
+   "id": "c-nach-zu-in-3",
+   "nivel": "A2",
+   "f": "Ich muss heute nach Arzt gehen.",
+   "r": [
+    "Ich muss heute zum Arzt gehen.",
+    "Ich muss heute zum Arzt.",
+    "Ich muss heute zu einem Arzt gehen.",
+    "Ich muss heute zu einem Arzt."
+   ],
+   "padrao": "nach-zu-in",
+   "e": "Arzt é pessoa: zum Arzt."
+  },
+  {
+   "id": "c-zeit-praep-1",
+   "nivel": "A1",
+   "f": "In Montag habe ich frei.",
+   "r": [
+    "Am Montag habe ich frei.",
+    "Ich habe am Montag frei."
+   ],
+   "padrao": "zeit-praep",
+   "e": "Dia da semana leva am."
+  },
+  {
+   "id": "c-zeit-praep-2",
+   "nivel": "A1",
+   "f": "Der Film beginnt am acht Uhr.",
+   "r": [
+    "Der Film beginnt um acht Uhr.",
+    "Der Film beginnt um acht."
+   ],
+   "padrao": "zeit-praep",
+   "e": "Hora leva um."
+  },
+  {
+   "id": "c-zeit-praep-3",
+   "nivel": "A1",
+   "f": "Ich habe in Juli Geburtstag.",
+   "r": [
+    "Ich habe im Juli Geburtstag.",
+    "Im Juli habe ich Geburtstag."
+   ],
+   "padrao": "zeit-praep",
+   "e": "Mês leva im."
+  },
+  {
+   "id": "c-possessiv-1",
+   "nivel": "A2",
+   "f": "Meine Schwester und sein Mann kommen morgen.",
+   "r": [
+    "Meine Schwester und ihr Mann kommen morgen."
+   ],
+   "padrao": "possessiv",
+   "e": "O marido é dela: ihr."
+  },
+  {
+   "id": "c-possessiv-2",
+   "nivel": "A2",
+   "f": "Mein Vater sucht ihre Brille, weil er ohne sie nichts sieht.",
+   "r": [
+    "Mein Vater sucht seine Brille, weil er ohne sie nichts sieht."
+   ],
+   "padrao": "possessiv",
+   "e": "Os óculos são dele: seine."
+  },
+  {
+   "id": "c-possessiv-3",
+   "nivel": "A2",
+   "f": "Frau Peters wohnt allein. Sein Sohn lebt in Kanada.",
+   "r": [
+    "Frau Peters wohnt allein. Ihr Sohn lebt in Kanada."
+   ],
+   "padrao": "possessiv",
+   "e": "O filho é dela: ihr."
+  },
+  {
+   "id": "c-adjektivendung-1",
+   "nivel": "B1",
+   "f": "Das ist ein gut Kaffee.",
+   "r": [
+    "Das ist ein guter Kaffee."
+   ],
+   "padrao": "adjektivendung",
+   "e": "Kaffee é masculino, e ein não mostra: guter."
+  },
+  {
+   "id": "c-adjektivendung-2",
+   "nivel": "B1",
+   "f": "Ich habe eine neu Wohnung.",
+   "r": [
+    "Ich habe eine neue Wohnung."
+   ],
+   "padrao": "adjektivendung",
+   "e": "Antes do nome, o adjetivo ganha terminação: neue."
+  },
+  {
+   "id": "c-reflexiv-1",
+   "nivel": "B1",
+   "f": "Ich interessiere für Kunst.",
+   "r": [
+    "Ich interessiere mich für Kunst."
+   ],
+   "padrao": "reflexiv",
+   "e": "Quem se interessa sou eu: falta mich."
+  },
+  {
+   "id": "c-reflexiv-2",
+   "nivel": "B1",
+   "f": "Wir freuen auf die Ferien.",
+   "r": [
+    "Wir freuen uns auf die Ferien."
+   ],
+   "padrao": "reflexiv",
+   "e": "Sich freuen, com wir: uns."
+  },
+  {
+   "id": "c-reflexiv-3",
+   "nivel": "B1",
+   "f": "Ich erinnere nicht an seinen Namen.",
+   "r": [
+    "Ich erinnere mich nicht an seinen Namen."
+   ],
+   "padrao": "reflexiv",
+   "e": "Lembrar-se é sich erinnern: falta mich."
+  },
+  {
+   "id": "c-verb-praep-1",
+   "nivel": "B1",
+   "f": "Ich warte für meine Freundin.",
+   "r": [
+    "Ich warte auf meine Freundin."
+   ],
+   "padrao": "verb-praep",
+   "e": "Esperar alguém é warten auf."
+  },
+  {
+   "id": "c-verb-praep-2",
+   "nivel": "B1",
+   "f": "Sie träumt mit einem Haus am Meer.",
+   "r": [
+    "Sie träumt von einem Haus am Meer."
+   ],
+   "padrao": "verb-praep",
+   "e": "“Sonhar com” é träumen von."
+  },
+  {
+   "id": "c-verb-praep-3",
+   "nivel": "B1",
+   "f": "Ich denke oft in dich.",
+   "r": [
+    "Ich denke oft an dich."
+   ],
+   "padrao": "verb-praep",
+   "e": "“Pensar em” é denken an."
+  },
+  {
+   "id": "c-plural-1",
+   "nivel": "A1",
+   "f": "Ich habe zwei Bruders.",
+   "r": [
+    "Ich habe zwei Brüder."
+   ],
+   "padrao": "plural",
+   "e": "Bruder ganha só o trema no plural: Brüder."
+  },
+  {
+   "id": "c-plural-2",
+   "nivel": "A1",
+   "f": "Wir brauchen noch drei Stuhl.",
+   "r": [
+    "Wir brauchen noch drei Stühle."
+   ],
+   "padrao": "plural",
+   "e": "Stuhl ganha trema e -e: Stühle."
+  },
+  {
+   "id": "c-wissen-kennen-koennen-1",
+   "nivel": "A2",
+   "f": "Ich weiß schwimmen.",
+   "r": [
+    "Ich kann schwimmen."
+   ],
+   "padrao": "wissen-kennen-koennen",
+   "e": "Saber fazer é können."
+  },
+  {
+   "id": "c-wissen-kennen-koennen-2",
+   "nivel": "A2",
+   "f": "Kennst du, wo Peter wohnt?",
+   "r": [
+    "Weißt du, wo Peter wohnt?"
+   ],
+   "padrao": "wissen-kennen-koennen",
+   "e": "Onde ele mora é uma informação: wissen."
+  },
+  {
+   "id": "c-wissen-kennen-koennen-3",
+   "nivel": "A2",
+   "f": "Ich weiß deine Schwester nicht.",
+   "r": [
+    "Ich kenne deine Schwester nicht."
+   ],
+   "padrao": "wissen-kennen-koennen",
+   "e": "Conhecer uma pessoa é kennen."
+  },
+  {
+   "id": "c-konjunktiv2-1",
+   "nivel": "B1",
+   "f": "Wenn ich mehr Geld habe, würde ich viel reisen.",
+   "r": [
+    "Wenn ich mehr Geld hätte, würde ich viel reisen."
+   ],
+   "padrao": "konjunktiv2",
+   "e": "Eu não tenho o dinheiro, só imagino: hätte."
+  },
+  {
+   "id": "c-konjunktiv2-2",
+   "nivel": "B1",
+   "f": "Das würde sein sehr schön!",
+   "r": [
+    "Das wäre sehr schön!"
+   ],
+   "padrao": "konjunktiv2",
+   "e": "“Seria” é wäre."
+  },
+  {
+   "id": "c-um-zu-1",
+   "nivel": "B1",
+   "f": "Ich lerne Deutsch für in Berlin arbeiten.",
+   "r": [
+    "Ich lerne Deutsch, um in Berlin zu arbeiten."
+   ],
+   "padrao": "um-zu",
+   "e": "“Para” + verbo, com a mesma pessoa: um... zu."
+  },
+  {
+   "id": "c-um-zu-2",
+   "nivel": "B1",
+   "f": "Ich gehe zum Markt, für Obst zu kaufen.",
+   "r": [
+    "Ich gehe zum Markt, um Obst zu kaufen."
+   ],
+   "padrao": "um-zu",
+   "e": "Antes de zu kaufen entra um, e não für."
+  },
+  {
+   "id": "c-passiv-1",
+   "nivel": "B1",
+   "f": "Das Haus war 1990 von meinem Opa gebaut.",
+   "r": [
+    "Das Haus wurde 1990 von meinem Opa gebaut.",
+    "Das Haus ist 1990 von meinem Opa gebaut worden."
+   ],
+   "padrao": "passiv",
+   "e": "“Foi construída”, contando a obra: wurde gebaut."
+  },
+  {
+   "id": "c-passiv-2",
+   "nivel": "B1",
+   "f": "Hier ist jeden Morgen frisches Brot gebacken.",
+   "r": [
+    "Hier wird jeden Morgen frisches Brot gebacken."
+   ],
+   "padrao": "passiv",
+   "e": "Acontece toda manhã: wird gebacken."
+  },
+  {
+   "id": "c-falsche-freunde-1",
+   "nivel": "B1",
+   "f": "Ich habe heute um drei einen Kompromiss beim Arzt.",
+   "r": [
+    "Ich habe heute um drei einen Termin beim Arzt.",
+    "Ich habe heute um drei einen Arzttermin."
+   ],
+   "padrao": "falsche-freunde",
+   "e": "Hora marcada é Termin; Kompromiss é acordo."
+  },
+  {
+   "id": "c-falsche-freunde-2",
+   "nivel": "B1",
+   "f": "Ich bezahle jeden Monat sechshundert Euro Rente für meine Wohnung.",
+   "r": [
+    "Ich bezahle jeden Monat sechshundert Euro Miete für meine Wohnung.",
+    "Ich zahle jeden Monat sechshundert Euro Miete für meine Wohnung."
+   ],
+   "padrao": "falsche-freunde",
+   "e": "Rente é aposentadoria; aluguel é Miete."
+  },
+  {
+   "id": "c-falsche-freunde-3",
+   "nivel": "B1",
+   "f": "Ich finde die Straße nicht. Hast du eine Mappe von der Stadt?",
+   "r": [
+    "Ich finde die Straße nicht. Hast du eine Karte von der Stadt?",
+    "Ich finde die Straße nicht. Hast du einen Plan von der Stadt?",
+    "Ich finde die Straße nicht. Hast du einen Stadtplan?",
+    "Ich finde die Straße nicht. Hast du einen Stadtplan von der Stadt?"
+   ],
+   "padrao": "falsche-freunde",
+   "e": "Mappe é pasta; mapa é Karte ou Stadtplan."
+  }
+ ],
+ "natural": [
+  {
+   "id": "n-01",
+   "nivel": "A1",
+   "a": "Ich bin zwanzig Jahre alt.",
+   "b": "Ich habe zwanzig Jahre.",
+   "c": "a",
+   "e": "Idade se diz com sein, e não com haben."
+  },
+  {
+   "id": "n-02",
+   "nivel": "A1",
+   "a": "Welche Stunde ist es?",
+   "b": "Wie spät ist es?",
+   "c": "b",
+   "e": "Para saber a hora: wie spät ist es? ou wie viel Uhr ist es?"
+  },
+  {
+   "id": "n-03",
+   "nivel": "A1",
+   "a": "Wie sagt man “caneta” auf Deutsch?",
+   "b": "Wie spricht man “caneta” auf Deutsch?",
+   "c": "a",
+   "e": "Dizer é sagen; sprechen é falar."
+  },
+  {
+   "id": "n-04",
+   "nivel": "A1",
+   "a": "Ich bin mit Hunger.",
+   "b": "Ich habe Hunger.",
+   "c": "b",
+   "e": "Fome se “tem”, e não se “está com”."
+  },
+  {
+   "id": "n-05",
+   "nivel": "A1",
+   "a": "Wir sind zu viert.",
+   "b": "Wir sind in vier.",
+   "c": "a",
+   "e": "“Somos em quatro” é wir sind zu viert."
+  },
+  {
+   "id": "n-06",
+   "nivel": "A1",
+   "a": "Ich fange den Bus.",
+   "b": "Ich nehme den Bus.",
+   "c": "b",
+   "e": "Pegar ônibus é nehmen; fangen é agarrar o que foge."
+  },
+  {
+   "id": "n-07",
+   "nivel": "A1",
+   "a": "Danke, mir geht es gut.",
+   "b": "Danke, ich bin gut.",
+   "c": "a",
+   "e": "Para dizer como você está: mir geht es gut."
+  },
+  {
+   "id": "n-08",
+   "nivel": "A1",
+   "a": "Viel Vergnügen, ich bin Ana.",
+   "b": "Freut mich, ich bin Ana.",
+   "c": "b",
+   "e": "Ao conhecer alguém: freut mich. Viel Vergnügen é “divirta-se”."
+  },
+  {
+   "id": "n-09",
+   "nivel": "A1",
+   "a": "Ich mache Sport.",
+   "b": "Ich praktiziere Sport.",
+   "c": "a",
+   "e": "“Praticar esporte” é Sport machen."
+  },
+  {
+   "id": "n-10",
+   "nivel": "A1",
+   "a": "Heute macht es Sonne.",
+   "b": "Heute scheint die Sonne.",
+   "c": "b",
+   "e": "“Faz sol” é die Sonne scheint."
+  },
+  {
+   "id": "n-11",
+   "nivel": "A1",
+   "a": "Ich spreche ein bisschen Deutsch.",
+   "b": "Ich spreche ein bisschen von Deutsch.",
+   "c": "a",
+   "e": "“Um pouco de” perde o “de”: ein bisschen Deutsch."
+  },
+  {
+   "id": "n-12",
+   "nivel": "A1",
+   "a": "Bis mehr!",
+   "b": "Bis später!",
+   "c": "b",
+   "e": "“Até mais” não se traduz palavra por palavra: bis später."
+  },
+  {
+   "id": "n-13",
+   "nivel": "A1",
+   "a": "Ich frühstücke um sieben.",
+   "b": "Ich nehme Kaffee um sieben.",
+   "c": "a",
+   "e": "“Tomar café da manhã” é um verbo só: frühstücken."
+  },
+  {
+   "id": "n-14",
+   "nivel": "A1",
+   "a": "Ich nehme Bad am Morgen.",
+   "b": "Ich dusche am Morgen.",
+   "c": "b",
+   "e": "“Tomar banho” de chuveiro é duschen."
+  },
+  {
+   "id": "n-15",
+   "nivel": "A2",
+   "a": "Darf ich eine Frage stellen?",
+   "b": "Darf ich eine Frage machen?",
+   "c": "a",
+   "e": "Pergunta em alemão se “põe”: eine Frage stellen."
+  },
+  {
+   "id": "n-16",
+   "nivel": "A2",
+   "a": "Ich habe ein Foto gezogen.",
+   "b": "Ich habe ein Foto gemacht.",
+   "c": "b",
+   "e": "“Tirar foto” é ein Foto machen."
+  },
+  {
+   "id": "n-17",
+   "nivel": "A2",
+   "a": "Ich werde morgen dreißig.",
+   "b": "Ich mache morgen dreißig Jahre.",
+   "c": "a",
+   "e": "“Fazer trinta anos” é dreißig werden."
+  },
+  {
+   "id": "n-18",
+   "nivel": "A2",
+   "a": "Ich bin mit Kopfschmerzen.",
+   "b": "Ich habe Kopfschmerzen.",
+   "c": "b",
+   "e": "Dor se “tem”: ich habe."
+  },
+  {
+   "id": "n-19",
+   "nivel": "A2",
+   "a": "Er ist eins achtzig groß.",
+   "b": "Er hat eins achtzig Höhe.",
+   "c": "a",
+   "e": "Altura de gente se diz com groß."
+  },
+  {
+   "id": "n-20",
+   "nivel": "A2",
+   "a": "Mein Akku ist beendet.",
+   "b": "Mein Akku ist leer.",
+   "c": "b",
+   "e": "Bateria que acabou está “vazia”: leer."
+  },
+  {
+   "id": "n-21",
+   "nivel": "A2",
+   "a": "Ich drücke dir die Daumen!",
+   "b": "Ich drehe für dich!",
+   "c": "a",
+   "e": "“Torcer por alguém” é apertar os polegares: die Daumen drücken."
+  },
+  {
+   "id": "n-22",
+   "nivel": "A2",
+   "a": "Das hat kein Problem.",
+   "b": "Das macht nichts.",
+   "c": "b",
+   "e": "“Não tem problema” é das macht nichts ou kein Problem."
+  },
+  {
+   "id": "n-23",
+   "nivel": "A2",
+   "a": "Ich habe es eilig.",
+   "b": "Ich bin mit Eile.",
+   "c": "a",
+   "e": "“Estar com pressa” é es eilig haben."
+  },
+  {
+   "id": "n-24",
+   "nivel": "A2",
+   "a": "Ich habe den Zug verloren.",
+   "b": "Ich habe den Zug verpasst.",
+   "c": "b",
+   "e": "Perder o trem é verpassen; verlieren é perder um objeto."
+  },
+  {
+   "id": "n-25",
+   "nivel": "A2",
+   "a": "Ich mache einen Spaziergang.",
+   "b": "Ich gebe einen Spaziergang.",
+   "c": "a",
+   "e": "“Dar um passeio” é einen Spaziergang machen."
+  },
+  {
+   "id": "n-26",
+   "nivel": "A2",
+   "a": "Ich gebe dir einen Anruf.",
+   "b": "Ich rufe dich an.",
+   "c": "b",
+   "e": "“Dar uma ligada” é anrufen."
+  },
+  {
+   "id": "n-27",
+   "nivel": "A2",
+   "a": "Du bist krank? Gute Besserung!",
+   "b": "Du bist krank? Bessere dich!",
+   "c": "a",
+   "e": "“Melhoras!” é gute Besserung; bessere dich manda a pessoa se comportar."
+  },
+  {
+   "id": "n-28",
+   "nivel": "A2",
+   "a": "Es hat richtig gegeben!",
+   "b": "Es hat geklappt!",
+   "c": "b",
+   "e": "“Deu certo” é es hat geklappt."
+  },
+  {
+   "id": "n-29",
+   "nivel": "B1",
+   "a": "Ich habe eine Entscheidung getroffen.",
+   "b": "Ich habe eine Entscheidung genommen.",
+   "c": "a",
+   "e": "“Tomar uma decisão” é eine Entscheidung treffen."
+  },
+  {
+   "id": "n-30",
+   "nivel": "B1",
+   "a": "Das hat keine Richtung.",
+   "b": "Das ergibt keinen Sinn.",
+   "c": "b",
+   "e": "“Sentido” de lógica é Sinn; Richtung é direção."
+  },
+  {
+   "id": "n-31",
+   "nivel": "B1",
+   "a": "Ich habe mich daran gewöhnt.",
+   "b": "Ich habe mich damit gewöhnt.",
+   "c": "a",
+   "e": "“Acostumar-se com” é sich gewöhnen an."
+  },
+  {
+   "id": "n-32",
+   "nivel": "B1",
+   "a": "Das hängt.",
+   "b": "Das kommt darauf an.",
+   "c": "b",
+   "e": "“Depende”, sozinho, é das kommt darauf an."
+  },
+  {
+   "id": "n-33",
+   "nivel": "B1",
+   "a": "Ich habe die Prüfung bestanden.",
+   "b": "Ich bin in der Prüfung passiert.",
+   "c": "a",
+   "e": "“Passar na prova” é die Prüfung bestehen."
+  },
+  {
+   "id": "n-34",
+   "nivel": "B1",
+   "a": "Sie haben geendet.",
+   "b": "Sie haben sich getrennt.",
+   "c": "b",
+   "e": "Casal que terminou: sich trennen."
+  },
+  {
+   "id": "n-35",
+   "nivel": "B1",
+   "a": "Ich habe keine Lust.",
+   "b": "Ich bin ohne Wille.",
+   "c": "a",
+   "e": "“Estar sem vontade” é keine Lust haben."
+  },
+  {
+   "id": "n-36",
+   "nivel": "B1",
+   "a": "Ich habe Sehnsucht von zu Hause.",
+   "b": "Ich habe Heimweh.",
+   "c": "b",
+   "e": "Saudade de casa tem palavra própria: Heimweh."
+  },
+  {
+   "id": "n-37",
+   "nivel": "B1",
+   "a": "Der Flug dauert zwei Stunden.",
+   "b": "Der Flug verspätet zwei Stunden.",
+   "c": "a",
+   "e": "“Demorar” no sentido de durar é dauern."
+  },
+  {
+   "id": "n-38",
+   "nivel": "B1",
+   "a": "Kannst du mir das Salz passieren?",
+   "b": "Kannst du mir das Salz geben?",
+   "c": "b",
+   "e": "“Passar o sal” é das Salz geben."
+  },
+  {
+   "id": "n-39",
+   "nivel": "B1",
+   "a": "Ich habe gute Laune.",
+   "b": "Ich bin von gutem Humor.",
+   "c": "a",
+   "e": "“Estar de bom humor” é gute Laune haben."
+  },
+  {
+   "id": "n-40",
+   "nivel": "B1",
+   "a": "Er hat mich in der Hand gelassen.",
+   "b": "Er hat mich im Stich gelassen.",
+   "c": "b",
+   "e": "“Deixar na mão” é im Stich lassen."
+  },
+  {
+   "id": "n-41",
+   "nivel": "B1",
+   "a": "Lass dir Zeit!",
+   "b": "Geh mit Ruhe!",
+   "c": "a",
+   "e": "“Vai com calma” é lass dir Zeit."
+  },
+  {
+   "id": "n-42",
+   "nivel": "B1",
+   "a": "Das gilt die Strafe.",
+   "b": "Das lohnt sich.",
+   "c": "b",
+   "e": "“Vale a pena” é das lohnt sich; Strafe é castigo."
+  },
+  {
+   "id": "n-43",
+   "nivel": "B2",
+   "a": "Das geht zu weit.",
+   "b": "Das passiert die Grenzen.",
+   "c": "a",
+   "e": "“Passar dos limites” é zu weit gehen."
+  },
+  {
+   "id": "n-44",
+   "nivel": "B2",
+   "a": "Du hast in der Fliege getroffen.",
+   "b": "Du hast den Nagel auf den Kopf getroffen.",
+   "c": "b",
+   "e": "“Acertar na mosca” é acertar o prego na cabeça."
+  },
+  {
+   "id": "n-45",
+   "nivel": "B2",
+   "a": "Sie nimmt kein Blatt vor den Mund.",
+   "b": "Sie hat keinen Brei auf der Zunge.",
+   "c": "a",
+   "e": "“Não ter papas na língua” é não pôr folha na frente da boca."
+  },
+  {
+   "id": "n-46",
+   "nivel": "B2",
+   "a": "Das Projekt ist im Kühlschrank.",
+   "b": "Das Projekt liegt auf Eis.",
+   "c": "b",
+   "e": "Projeto “na geladeira”, em alemão, fica no gelo: auf Eis."
+  },
+  {
+   "id": "n-47",
+   "nivel": "B2",
+   "a": "Erzähl, ich bin ganz Ohr.",
+   "b": "Erzähl, ich bin alle Ohren.",
+   "c": "a",
+   "e": "“Sou todo ouvidos” vai no singular: ganz Ohr."
+  },
+  {
+   "id": "n-48",
+   "nivel": "B2",
+   "a": "Das hat die Augen vom Gesicht gekostet.",
+   "b": "Das hat ein Vermögen gekostet.",
+   "c": "b",
+   "e": "“Custar os olhos da cara” é ein Vermögen kosten."
+  },
+  {
+   "id": "n-49",
+   "nivel": "B2",
+   "a": "Damit habe ich nicht gerechnet.",
+   "b": "Mit dem habe ich nicht gezählt.",
+   "c": "a",
+   "e": "“Contar com”, no sentido de esperar, é rechnen mit."
+  },
+  {
+   "id": "n-50",
+   "nivel": "B2",
+   "a": "Tut mir leid, ich bin auf den Ball getreten.",
+   "b": "Tut mir leid, ich habe Mist gebaut.",
+   "c": "b",
+   "e": "“Pisar na bola” é Mist bauen, em conversa informal."
+  }
+ ]
+}

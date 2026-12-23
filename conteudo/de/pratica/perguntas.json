@@ -1,0 +1,542 @@
+[
+ {
+  "id": "f01",
+  "nivel": "A1",
+  "capacidade": "saudar",
+  "t": "Sie treffen am Morgen eine Nachbarin. Was sagen Sie?",
+  "pt": "Você encontra uma vizinha de manhã. O que você diz?",
+  "ajuda": "Guten Morgen... Wie geht es...? Schönen Tag...",
+  "modelo": "Guten Morgen, Frau Berg! Wie geht es Ihnen? Mir geht es gut, danke. Schönen Tag noch!"
+ },
+ {
+  "id": "f02",
+  "nivel": "A1",
+  "capacidade": "apresentar",
+  "t": "Wie heißt du, und woher kommst du?",
+  "pt": "Como você se chama e de onde você é?",
+  "ajuda": "Ich heiße... Ich komme aus... Ich wohne in...",
+  "modelo": "Ich heiße Dani und komme aus Belém. Das ist im Norden von Brasilien. Jetzt wohne ich in Curitiba und arbeite im Büro."
+ },
+ {
+  "id": "f03",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "t": "Jemand spricht sehr schnell, und du verstehst nichts. Was sagst du?",
+  "pt": "Alguém fala muito rápido e você não entende nada. O que você diz?",
+  "ajuda": "Entschuldigung... Können Sie...? Was ist...?",
+  "modelo": "Entschuldigung, ich verstehe nicht. Können Sie bitte langsamer sprechen? Was ist ein “Ausweis”?"
+ },
+ {
+  "id": "f04",
+  "nivel": "A1",
+  "capacidade": "numeros",
+  "t": "Wann isst du zu Mittag, und wann gehst du ins Bett?",
+  "pt": "A que horas você almoça e a que horas vai para a cama?",
+  "ajuda": "Ich esse um... Am Sonntag... Ich gehe um...",
+  "modelo": "Ich esse um halb eins. Am Sonntag esse ich später, um zwei. Ich gehe um elf ins Bett."
+ },
+ {
+  "id": "f05",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "t": "Wie groß ist deine Familie?",
+  "pt": "De que tamanho é a sua família?",
+  "ajuda": "Wir sind... Ich habe... Meine Mutter heißt...",
+  "modelo": "Wir sind zu viert: meine Eltern, mein Bruder und ich. Mein Bruder heißt Davi und ist fünfzehn. Wir haben auch eine Katze."
+ },
+ {
+  "id": "f06",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "t": "Was machst du am Morgen?",
+  "pt": "O que você faz de manhã?",
+  "ajuda": "Ich stehe um... auf. Dann... Um acht...",
+  "modelo": "Ich stehe um sechs auf und trinke einen Kaffee. Dann dusche ich. Um sieben fahre ich mit dem Bus zur Arbeit."
+ },
+ {
+  "id": "f07",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "t": "Was gibt es in deinem Viertel?",
+  "pt": "O que tem no seu bairro?",
+  "ajuda": "Es gibt... Es gibt kein... Die Bäckerei ist...",
+  "modelo": "In meinem Viertel gibt es einen Park und zwei Supermärkte. Es gibt keine U-Bahn. Die Bäckerei ist gleich um die Ecke."
+ },
+ {
+  "id": "f08",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "t": "Was machst du gern in deiner Freizeit?",
+  "pt": "O que você gosta de fazer no tempo livre?",
+  "ajuda": "Ich... gern. Ich mag... Ich... nicht gern.",
+  "modelo": "Ich koche gern und höre gern Musik. Ich mag auch Filme. Aber ich gehe nicht gern joggen."
+ },
+ {
+  "id": "f09",
+  "nivel": "A1",
+  "capacidade": "descrever-pessoa",
+  "t": "Wie ist deine beste Freundin oder dein bester Freund?",
+  "pt": "Como é a sua melhor amiga ou o seu melhor amigo?",
+  "ajuda": "Sie ist... Er hat... Haare. Sie trägt gern...",
+  "modelo": "Meine beste Freundin heißt Bia. Sie ist klein und hat lange Haare. Sie ist sehr lustig und trägt gern bunte Kleidung."
+ },
+ {
+  "id": "f10",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "t": "Sie sind im Café. Was bestellen Sie?",
+  "pt": "Você está num café. O que você pede?",
+  "ajuda": "Ich möchte... Haben Sie...? Was macht das?",
+  "modelo": "Guten Tag! Ich möchte einen Orangensaft und ein Käsebrötchen, bitte. Haben Sie auch Kuchen? Was macht das zusammen?"
+ },
+ {
+  "id": "f11",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "t": "Sie brauchen ein Hemd. Was sagen Sie im Geschäft?",
+  "pt": "Você precisa de uma camisa. O que você diz na loja?",
+  "ajuda": "Ich suche... Haben Sie das in...? Was kostet...?",
+  "modelo": "Hallo, ich suche ein Hemd. Haben Sie das auch in Blau? Und was kostet es?"
+ },
+ {
+  "id": "f12",
+  "nivel": "A1",
+  "capacidade": "clima-planos",
+  "t": "Wie ist das Wetter heute, und was machst du?",
+  "pt": "Como está o tempo hoje e o que você vai fazer?",
+  "ajuda": "Heute ist es... Es regnet... Am Abend...",
+  "modelo": "Heute ist es sehr warm. Am Nachmittag gehe ich in den Park. Am Abend sehe ich zu Hause einen Film."
+ },
+ {
+  "id": "f13",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "t": "Was machst du am Sonntag?",
+  "pt": "O que você faz no domingo?",
+  "ajuda": "Am Sonntag... Am Nachmittag... Ich muss nicht...",
+  "modelo": "Am Sonntag stehe ich spät auf. Ich esse mit meiner Familie, und am Nachmittag gehe ich spazieren. Ich muss nicht arbeiten!"
+ },
+ {
+  "id": "f14",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "t": "Hast du ein Haustier? Wie ist es?",
+  "pt": "Você tem bicho de estimação? Como ele é?",
+  "ajuda": "Ich habe... Er heißt... Er ist...",
+  "modelo": "Ja, ich habe einen Hund. Er heißt Pipoca und ist klein und schwarz. Er isst viel und schläft gern."
+ },
+ {
+  "id": "f15",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "t": "Was isst du gern, und was magst du nicht?",
+  "pt": "O que você gosta de comer e de que não gosta?",
+  "ajuda": "Ich esse gern... Ich mag... Ich mag kein...",
+  "modelo": "Ich esse sehr gern Pizza. Ich mag auch Obst. Aber ich mag keinen Fisch."
+ },
+ {
+  "id": "f16",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "t": "Wie ist deine Wohnung?",
+  "pt": "Como é o seu apartamento?",
+  "ajuda": "Meine Wohnung ist... Sie hat... Ich mag...",
+  "modelo": "Meine Wohnung ist klein, aber schön. Sie hat zwei Zimmer, eine Küche und ein Bad. Ich mag die Küche sehr."
+ },
+ {
+  "id": "f17",
+  "nivel": "A2",
+  "capacidade": "direcoes",
+  "t": "Wie komme ich von deiner Wohnung zum Supermarkt?",
+  "pt": "Como eu chego da sua casa ao supermercado?",
+  "ajuda": "Du gehst... Dann links... Neben der...",
+  "modelo": "Du gehst aus dem Haus und dann nach rechts. Geh geradeaus bis zur Ampel. Der Supermarkt ist auf der linken Seite, neben der Bank."
+ },
+ {
+  "id": "f18",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "Was hast du gestern gemacht?",
+  "pt": "O que você fez ontem?",
+  "ajuda": "Gestern habe ich... Danach bin ich... Am Abend...",
+  "modelo": "Gestern habe ich bis fünf gearbeitet. Danach bin ich zum Sport gegangen und habe Brot gekauft. Am Abend habe ich mit meiner Schwester gekocht."
+ },
+ {
+  "id": "f19",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "t": "Sie kommen im Hotel an. Was sagen Sie an der Rezeption?",
+  "pt": "Você chega ao hotel. O que diz na recepção?",
+  "ajuda": "Ich habe... reserviert. Wann gibt es...? Gibt es...?",
+  "modelo": "Guten Abend. Ich habe ein Zimmer für zwei Nächte reserviert, auf den Namen Souza. Wann gibt es Frühstück? Und gibt es einen Aufzug?"
+ },
+ {
+  "id": "f20",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "t": "Du bist krank und rufst beim Arzt an. Was sagst du?",
+  "pt": "Você está doente e liga para o médico. O que diz?",
+  "ajuda": "Ich habe... Seit... Kann ich heute...?",
+  "modelo": "Guten Morgen, ich habe seit zwei Tagen Husten und Fieber. Mir tut auch der Hals weh. Kann ich heute noch kommen?"
+ },
+ {
+  "id": "f21",
+  "nivel": "A2",
+  "capacidade": "fim-de-semana",
+  "t": "Wie war dein letztes Wochenende?",
+  "pt": "Como foi o seu último fim de semana?",
+  "ajuda": "Am Samstag... Wir haben... Es war...",
+  "modelo": "Am Samstag war ich mit Freunden am See. Wir haben gegrillt und viel gelacht. Am Sonntag bin ich zu Hause geblieben, weil es geregnet hat."
+ },
+ {
+  "id": "f22",
+  "nivel": "A2",
+  "capacidade": "agenda",
+  "t": "Du kannst morgen nicht zum Termin kommen. Was sagst du?",
+  "pt": "Amanhã você não pode ir ao compromisso. O que você diz?",
+  "ajuda": "Leider kann ich... Geht es auch...? Passt Ihnen...?",
+  "modelo": "Guten Tag, leider kann ich morgen nicht kommen, weil ich arbeiten muss. Geht es auch am Donnerstag? Am Nachmittag habe ich immer Zeit."
+ },
+ {
+  "id": "f23",
+  "nivel": "A2",
+  "capacidade": "telefone",
+  "t": "Du rufst an, aber deine Freundin ist nicht da. Was sagst du auf die Mailbox?",
+  "pt": "Você liga, mas a sua amiga não atende. Que recado deixa?",
+  "ajuda": "Hallo, hier ist... Ich wollte... Ruf mich...",
+  "modelo": "Hallo Clara, hier ist Dani. Ich wollte fragen, ob du am Samstag Zeit hast. Ruf mich bitte zurück, ich bin bis zehn wach."
+ },
+ {
+  "id": "f24",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "t": "Wie kommst du zur Arbeit oder zum Kurs?",
+  "pt": "Como você vai para o trabalho ou para o curso?",
+  "ajuda": "Ich fahre mit... Es dauert... Manchmal...",
+  "modelo": "Ich fahre meistens mit der U-Bahn. Es dauert vierzig Minuten, und ich muss einmal umsteigen. Wenn das Wetter schön ist, nehme ich das Fahrrad."
+ },
+ {
+  "id": "f25",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "t": "Lade eine Freundin zum Essen ein.",
+  "pt": "Convide uma amiga para comer.",
+  "ajuda": "Hast du Lust...? Ich koche... Du kannst...",
+  "modelo": "Hast du am Freitag Zeit? Ich koche etwas Brasilianisches. Komm doch um sieben zu mir! Du kannst auch deine Schwester mitbringen."
+ },
+ {
+  "id": "f26",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "t": "Was ist besser: in der Stadt oder auf dem Land wohnen?",
+  "pt": "O que é melhor: morar na cidade ou no campo?",
+  "ajuda": "In der Stadt ist es... Auf dem Land... Ich finde...",
+  "modelo": "In der Stadt ist alles näher, aber die Wohnungen sind teurer. Auf dem Land ist es ruhiger. Ich wohne lieber in der Stadt, weil ich kein Auto habe."
+ },
+ {
+  "id": "f27",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "t": "In deiner Wohnung ist etwas kaputt. Was sagst du am Telefon?",
+  "pt": "Alguma coisa quebrou na sua casa. O que você diz ao telefone?",
+  "ajuda": "Mein... ist kaputt. Seit gestern... Wann können Sie...?",
+  "modelo": "Guten Tag, meine Waschmaschine ist kaputt. Seit gestern läuft Wasser auf den Boden. Wann können Sie kommen? Ich bin ab vier zu Hause."
+ },
+ {
+  "id": "f28",
+  "nivel": "A2",
+  "capacidade": "favor",
+  "t": "Bitte einen Nachbarn um Hilfe.",
+  "pt": "Peça ajuda a um vizinho.",
+  "ajuda": "Kannst du mir...? Ich muss... Vielen Dank...",
+  "modelo": "Hallo Jan, kannst du mir kurz helfen? Ich muss einen Schrank in den zweiten Stock tragen. Er ist sehr schwer. Danach mache ich uns einen Kaffee!"
+ },
+ {
+  "id": "f29",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "Was hast du heute schon gemacht?",
+  "pt": "O que você já fez hoje?",
+  "ajuda": "Heute Morgen... Dann habe ich... Ich habe noch nicht...",
+  "modelo": "Heute Morgen bin ich früh aufgestanden. Dann habe ich gefrühstückt und E-Mails geschrieben. Ich habe noch nicht eingekauft."
+ },
+ {
+  "id": "f30",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "t": "Wohin bist du zuletzt gereist, und wie war es?",
+  "pt": "Para onde foi a sua última viagem e como foi?",
+  "ajuda": "Ich bin nach... Wir haben... Am besten...",
+  "modelo": "Ich bin mit meiner Familie nach Salvador geflogen. Wir sind eine Woche geblieben und haben sehr gut gegessen. Am besten war der Strand."
+ },
+ {
+  "id": "f31",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "t": "Trinkst du lieber Kaffee oder Tee? Warum?",
+  "pt": "Você prefere café ou chá? Por quê?",
+  "ajuda": "Ich trinke lieber... Kaffee ist... Am Abend...",
+  "modelo": "Ich trinke lieber Kaffee, weil ich am Morgen immer müde bin. Tee schmeckt mir auch, aber nur am Abend. Dann schlafe ich besser."
+ },
+ {
+  "id": "f32",
+  "nivel": "A2",
+  "capacidade": "fim-de-semana",
+  "t": "Was möchtest du am nächsten Wochenende machen?",
+  "pt": "O que você quer fazer no próximo fim de semana?",
+  "ajuda": "Am Samstag möchte ich... Wenn es... Am Sonntag...",
+  "modelo": "Am Samstag möchte ich auf den Markt gehen. Wenn es nicht regnet, fahre ich danach Rad. Am Sonntag besuche ich meine Oma."
+ },
+ {
+  "id": "f33",
+  "nivel": "B1",
+  "capacidade": "problema",
+  "t": "Erzähl von einem Problem mit einem Gerät. Wie hast du es gelöst?",
+  "pt": "Conte um problema com um aparelho. Como você resolveu?",
+  "ajuda": "Plötzlich... Zuerst habe ich... Am Ende...",
+  "modelo": "Letzte Woche ging mein Laptop plötzlich nicht mehr an. Zuerst habe ich das Kabel gewechselt, aber das hat nichts gebracht. Am Ende war nur die Steckdose kaputt."
+ },
+ {
+  "id": "f34",
+  "nivel": "B1",
+  "capacidade": "reunioes",
+  "t": "Du hast in einer Besprechung etwas nicht verstanden. Was sagst du?",
+  "pt": "Você não entendeu uma coisa numa reunião. O que diz?",
+  "ajuda": "Darf ich kurz...? Habe ich richtig verstanden, dass...? Heißt das...?",
+  "modelo": "Entschuldigung, darf ich kurz nachfragen? Habe ich richtig verstanden, dass wir erst im Mai anfangen? Und wer kümmert sich bis dahin um die Kunden?"
+ },
+ {
+  "id": "f35",
+  "nivel": "B1",
+  "capacidade": "entrevista",
+  "t": "Welche Erfahrung hast du, und warum möchtest du diese Stelle?",
+  "pt": "Que experiência você tem e por que quer esta vaga?",
+  "ajuda": "Ich arbeite seit... Dabei habe ich gelernt... Ich möchte...",
+  "modelo": "Ich arbeite seit fünf Jahren im Verkauf. Dabei habe ich gelernt, ruhig zu bleiben, auch wenn viel los ist. Jetzt möchte ich in einem größeren Team arbeiten."
+ },
+ {
+  "id": "f36",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "t": "Du möchtest etwas zurückgeben. Was sagst du im Geschäft?",
+  "pt": "Você quer devolver alguma coisa. O que diz na loja?",
+  "ajuda": "Ich habe... gekauft. Leider... Ich hätte gern...",
+  "modelo": "Guten Tag, ich habe diese Schuhe am Montag gekauft. Leider ist die Sohle schon kaputt. Hier ist der Kassenbon. Ich hätte gern mein Geld zurück."
+ },
+ {
+  "id": "f37",
+  "nivel": "B1",
+  "capacidade": "experiencias",
+  "t": "Was hast du noch nie gemacht, möchtest es aber gern machen?",
+  "pt": "O que você nunca fez, mas gostaria de fazer?",
+  "ajuda": "Ich habe noch nie... Ich würde gern... Als ich...",
+  "modelo": "Ich habe noch nie Schnee gesehen. Als ich klein war, habe ich immer davon geträumt. Ich würde gern im Winter nach Österreich fahren und einen Schneemann bauen."
+ },
+ {
+  "id": "f38",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "t": "Sollten Kinder in der Schule ein Handy benutzen dürfen?",
+  "pt": "As crianças deveriam poder usar celular na escola?",
+  "ajuda": "Ich finde, dass... Einerseits... Trotzdem...",
+  "modelo": "Ich finde, dass Handys im Unterricht stören. Viele Kinder hören nicht mehr zu, wenn das Handy auf dem Tisch liegt. Trotzdem sollten sie es in der Pause benutzen dürfen."
+ },
+ {
+  "id": "f39",
+  "nivel": "B1",
+  "capacidade": "instrucoes",
+  "t": "Erkläre, wie man dein Lieblingsessen kocht.",
+  "pt": "Explique como se faz a sua comida preferida.",
+  "ajuda": "Zuerst... Danach... Zum Schluss...",
+  "modelo": "Zuerst schneidet man Zwiebeln und Knoblauch klein und brät sie an. Danach gibt man die Bohnen und etwas Wasser dazu. Zum Schluss kommt Salz dazu, und man isst alles mit Reis."
+ },
+ {
+  "id": "f40",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "t": "Erzähl von einem Tag, an dem alles schiefging.",
+  "pt": "Conte um dia em que deu tudo errado.",
+  "ajuda": "Als ich... Dann... Zum Glück...",
+  "modelo": "Als ich an dem Morgen aufwachte, war es schon neun. Ich rannte zum Bus und vergaß meinen Schlüssel. Zum Glück hatte meine Nachbarin noch einen."
+ },
+ {
+  "id": "f41",
+  "nivel": "B1",
+  "capacidade": "conselhos",
+  "t": "Ein Freund schläft schlecht. Was rätst du ihm?",
+  "pt": "Um amigo está dormindo mal. O que você aconselha?",
+  "ajuda": "An deiner Stelle... Du solltest... Versuch mal...",
+  "modelo": "An deiner Stelle würde ich abends kein Handy mehr benutzen. Du solltest auch jeden Tag um die gleiche Zeit ins Bett gehen. Und versuch mal, nachmittags keinen Kaffee zu trinken."
+ },
+ {
+  "id": "f42",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "t": "Was willst du machen, wenn du gut Deutsch sprichst?",
+  "pt": "O que você quer fazer quando falar bem alemão?",
+  "ajuda": "Wenn ich... Ich möchte... um... zu...",
+  "modelo": "Wenn ich gut Deutsch spreche, möchte ich ein paar Monate in Wien wohnen. Ich lerne jeden Tag, um dort arbeiten zu können. Vielleicht bleibe ich dann länger."
+ },
+ {
+  "id": "f43",
+  "nivel": "B1",
+  "capacidade": "noticias",
+  "t": "Was hast du zuletzt in den Nachrichten gelesen oder gehört?",
+  "pt": "O que você leu ou ouviu nas notícias ultimamente?",
+  "ajuda": "Ich habe gelesen, dass... Es wurde... Ich finde das...",
+  "modelo": "Ich habe gelesen, dass in unserer Stadt ein neuer Park gebaut wird. Dafür wurde ein alter Parkplatz geschlossen. Ich finde das gut, weil es hier zu wenig Grün gibt."
+ },
+ {
+  "id": "f44",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "t": "Du möchtest eine Wohnung mieten. Was fragst du?",
+  "pt": "Você quer alugar um apartamento. O que pergunta?",
+  "ajuda": "Wie hoch ist...? Sind... dabei? Ab wann...?",
+  "modelo": "Wie hoch ist die Miete, und sind die Nebenkosten schon dabei? Welche Unterlagen brauchen Sie? Ab wann ist die Wohnung frei?"
+ },
+ {
+  "id": "f45",
+  "nivel": "B1",
+  "capacidade": "experiencias",
+  "t": "Welche Reise hast du nie vergessen?",
+  "pt": "Que viagem você nunca esqueceu?",
+  "ajuda": "Vor ein paar Jahren... Als wir... Ich erinnere mich...",
+  "modelo": "Vor ein paar Jahren bin ich mit dem Bus durch den Süden von Brasilien gefahren. Als wir oben in den Bergen ankamen, war alles weiß vom Frost. Ich erinnere mich noch genau an die Stille."
+ },
+ {
+  "id": "f46",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "t": "Kochst du lieber selbst, oder isst du lieber im Restaurant? Warum?",
+  "pt": "Você prefere cozinhar ou comer em restaurante? Por quê?",
+  "ajuda": "Ich koche lieber... Außerdem... Obwohl...",
+  "modelo": "Ich koche lieber selbst, obwohl es mehr Zeit kostet. Dabei kann ich mich gut entspannen. Außerdem weiß ich dann, was im Essen ist."
+ },
+ {
+  "id": "f47",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "t": "Wie hast du deinen besten Freund oder deine beste Freundin kennengelernt?",
+  "pt": "Como você conheceu o seu melhor amigo ou a sua melhor amiga?",
+  "ajuda": "Als ich... Wir haben uns... Seitdem...",
+  "modelo": "Als ich in die neue Schule kam, kannte ich niemanden. In der Pause hat mir Rafa sein Brötchen angeboten. Seitdem sehen wir uns fast jede Woche."
+ },
+ {
+  "id": "f48",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "t": "Was würdest du machen, wenn du ein Jahr frei hättest?",
+  "pt": "O que você faria se tivesse um ano livre?",
+  "ajuda": "Wenn ich... hätte... Ich würde... Danach...",
+  "modelo": "Wenn ich ein Jahr frei hätte, würde ich mit dem Zug durch Europa reisen. Ich würde in jeder Stadt ein Gericht kochen lernen. Danach könnte ich vielleicht ein kleines Restaurant eröffnen."
+ },
+ {
+  "id": "f49",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "Sollte der Nahverkehr für alle kostenlos sein?",
+  "pt": "O transporte público deveria ser gratuito para todos?",
+  "ajuda": "Einerseits... Andererseits... Meiner Meinung nach...",
+  "modelo": "Einerseits würden dann mehr Leute das Auto stehen lassen. Andererseits müsste das Geld irgendwo anders herkommen. Meiner Meinung nach wäre es sinnvoller, zuerst mehr Busse einzusetzen, denn ein kostenloser Bus, der nie kommt, hilft niemandem."
+ },
+ {
+  "id": "f50",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "t": "Ein Kunde möchte zwanzig Prozent Rabatt. Wie reagierst du?",
+  "pt": "Um cliente quer vinte por cento de desconto. Como você reage?",
+  "ajuda": "Ich verstehe, dass... Ich könnte... vorausgesetzt...",
+  "modelo": "Ich verstehe, dass Sie auf den Preis achten müssen. Zwanzig Prozent sind leider nicht möglich. Ich könnte Ihnen aber zehn anbieten, vorausgesetzt, Sie bestellen noch in diesem Monat."
+ },
+ {
+  "id": "f51",
+  "nivel": "B2",
+  "capacidade": "apresentacao",
+  "t": "Du stellst ein Projekt vor. Wie fängst du an?",
+  "pt": "Você vai apresentar um projeto. Como começa?",
+  "ajuda": "Ich freue mich... Zuerst zeige ich... Danach...",
+  "modelo": "Guten Morgen, schön, dass Sie alle da sind. Ich möchte Ihnen heute unser neues Buchungssystem vorstellen. Zuerst zeige ich, was sich ändert, und danach die ersten Ergebnisse. Fragen können Sie jederzeit stellen."
+ },
+ {
+  "id": "f52",
+  "nivel": "B2",
+  "capacidade": "hipoteses",
+  "t": "Was hättest du in deinem Leben gern anders gemacht?",
+  "pt": "O que você gostaria de ter feito diferente na vida?",
+  "ajuda": "Wenn ich damals... hätte... Dann wäre... Trotzdem...",
+  "modelo": "Wenn ich damals mehr Mut gehabt hätte, wäre ich nach der Schule ins Ausland gegangen. Dann hätte ich früher gelernt, allein zurechtzukommen. Trotzdem bin ich zufrieden, denn sonst hätte ich meine besten Freunde nicht kennengelernt."
+ },
+ {
+  "id": "f53",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "t": "Dein Internet funktioniert seit zwei Wochen nicht. Was sagst du dem Anbieter?",
+  "pt": "A sua internet não funciona há duas semanas. O que você diz à operadora?",
+  "ajuda": "Ich habe bereits... Ich erwarte... Andernfalls...",
+  "modelo": "Mein Internet funktioniert seit zwei Wochen nicht, und ich habe bereits dreimal angerufen. Ich erwarte, dass bis Freitag ein Techniker kommt. Außerdem möchte ich für diese Zeit nichts bezahlen. Andernfalls kündige ich den Vertrag."
+ },
+ {
+  "id": "f54",
+  "nivel": "B2",
+  "capacidade": "email-formal",
+  "t": "Du möchtest Informationen über einen Kurs. Was schreibst du?",
+  "pt": "Você quer informações sobre um curso. O que escreve?",
+  "ajuda": "Sehr geehrte... Ich interessiere mich für... Für eine kurze Antwort...",
+  "modelo": "Sehr geehrte Damen und Herren, ich interessiere mich für Ihren Fotokurs im März. Könnten Sie mir bitte mitteilen, ob noch Plätze frei sind und wie hoch die Gebühr ist? Für eine kurze Antwort wäre ich Ihnen dankbar. Mit freundlichen Grüßen"
+ },
+ {
+  "id": "f55",
+  "nivel": "B2",
+  "capacidade": "relatar",
+  "t": "Welchen Rat hat dir jemand gegeben, den du nie vergessen hast?",
+  "pt": "Que conselho lhe deram que você nunca esqueceu?",
+  "ajuda": "... hat mir gesagt, dass... Ich solle... Heute...",
+  "modelo": "Meine Lehrerin hat mir einmal gesagt, ich solle keine Angst vor Fehlern haben. Sie meinte, wer nichts falsch macht, habe wahrscheinlich nichts ausprobiert. Heute verstehe ich, wie recht sie hatte."
+ },
+ {
+  "id": "f56",
+  "nivel": "B2",
+  "capacidade": "registro",
+  "t": "Bitte einen Freund und dann deine Chefin, zehn Minuten zu warten.",
+  "pt": "Peça a um amigo, e depois à sua chefe, que esperem dez minutos.",
+  "ajuda": "Hey, wartest du...? Entschuldigen Sie... Wäre es möglich...?",
+  "modelo": "Zu meinem Freund: Hey, wart mal kurz auf mich, ich bin in zehn Minuten da. Zu meiner Chefin: Entschuldigen Sie bitte, ich verspäte mich leider etwas. Wäre es möglich, zehn Minuten später anzufangen?"
+ },
+ {
+  "id": "f57",
+  "nivel": "B2",
+  "capacidade": "texto-longo",
+  "t": "Fasse etwas zusammen, das du gelesen hast. Stimmst du dem Autor zu?",
+  "pt": "Resuma alguma coisa que você leu. Você concorda com o autor?",
+  "ajuda": "In dem Artikel geht es um... Der Autor behauptet... Ich bin nicht sicher...",
+  "modelo": "In dem Artikel geht es um den Schlaf. Der Autor behauptet, dass wir vor allem wegen der Bildschirme schlechter schlafen. Im Großen und Ganzen stimme ich ihm zu. Allerdings spielt der Lärm in der Stadt meiner Meinung nach eine genauso große Rolle."
+ },
+ {
+  "id": "f58",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "Ist es besser, eine Sache sehr gut zu können oder vieles ein bisschen?",
+  "pt": "É melhor saber muito bem uma coisa ou um pouco de tudo?",
+  "ajuda": "Das hängt davon ab... Am Anfang... Je... desto...",
+  "modelo": "Das hängt davon ab, wo man im Leben steht. Am Anfang lohnt es sich, vieles auszuprobieren. Je länger man arbeitet, desto wichtiger wird es jedoch, eine Sache wirklich zu beherrschen."
+ },
+ {
+  "id": "f59",
+  "nivel": "B2",
+  "capacidade": "hipoteses",
+  "t": "Wie wäre dein Leben, wenn es kein Internet gäbe?",
+  "pt": "Como seria a sua vida se não existisse internet?",
+  "ajuda": "Wenn es... gäbe... Ich hätte nie... Wahrscheinlich...",
+  "modelo": "Wenn es kein Internet gäbe, würde ich wahrscheinlich mehr lesen und früher schlafen gehen. Ich hätte allerdings nie angefangen, Deutsch zu lernen. Und ohne Karte auf dem Handy käme ich nirgends pünktlich an."
+ },
+ {
+  "id": "f60",
+  "nivel": "B2",
+  "capacidade": "relatar",
+  "t": "Erzähl von einem Gespräch, das dich überrascht hat. Was wurde gesagt?",
+  "pt": "Conte uma conversa que surpreendeu você. O que foi dito?",
+  "ajuda": "Neulich hat mir... erzählt... Er meinte... Damit hatte ich...",
+  "modelo": "Neulich hat mir mein Nachbar erzählt, er sei früher Zirkusclown gewesen. Er meinte, das sei die schönste Zeit seines Lebens gewesen. Damit hatte ich überhaupt nicht gerechnet, denn sonst ist er immer so ernst."
+ }
+]
