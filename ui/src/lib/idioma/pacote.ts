@@ -7,7 +7,8 @@ import * as C from "../lingua/conteudo";
 import type { IdLingua } from "../lingua/linguas";
 import { palavras as cortar } from "../lingua/texto";
 
-export type { Exemplo as Frase, Sentido, Texto, Verbete } from "../lingua/conteudo";
+export type { Sentido, Texto, Verbete } from "../lingua/conteudo";
+export type { Exemplo as Frase } from "../lingua/frases";
 /** Palavras em ordem de frequência; o posto começa em 1. */
 export const frequencia = (l: IdLingua = lingua.id) => C.posicoes(l);
 export const formas = (l: IdLingua = lingua.id) => C.formas(l);

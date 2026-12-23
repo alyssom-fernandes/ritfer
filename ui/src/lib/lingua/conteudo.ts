@@ -8,6 +8,7 @@
 import type { IdLingua } from "./linguas";
 import { abrir, instalado } from "./pacotes";
 import { leituraNoContexto } from "./contexto";
+import { Frases } from "./frases";
 import { buscas, tokens, type Token } from "./texto";
 
 export type Nivel = "A1" | "A2" | "B1" | "B2";
@@ -77,11 +78,7 @@ export const posicoes = (l: IdLingua) => abrir<Map<string, number>>(l, "frequenc
 /** As frases do japonês já cortadas e com a leitura; nulo nas línguas que separam as palavras. */
 export const cortes = async (l: IdLingua): Promise<Record<string, string> | null> => ((await instalado(l))?.arquivos.leituras ? abrir<Record<string, string>>(l, "leituras") : null);
 
-export interface Exemplo { t: string; pt: string; id: string; autor: string; ptId: string; ptAutor: string; nativo: boolean }
-export const frases = (l: IdLingua) => abrir<Exemplo[]>(l, "frases", (s) => s.split("\n").slice(1).filter(Boolean).map((x) => {
-  const [t, pt, id, autor, ptId, ptAutor, nativo] = x.split("\t");
-  return { t, pt, id, autor, ptId, ptAutor, nativo: nativo === "1" };
-}));
+export const frases = (l: IdLingua) => abrir<Frases>(l, "frases", (s) => new Frases(l, s));
 
 /** O que é preciso para mostrar e corrigir um texto da língua: os cortes e a leitura pelo dicionário. */
 export interface ApoioLingua { l: IdLingua; cortes: Record<string, string> | null; leituraDe: (w: string) => string | undefined; /** só o que é nome e também verbo: "talla" */ formas?: Record<string, string | string[]> }

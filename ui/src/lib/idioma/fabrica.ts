@@ -18,30 +18,25 @@ import { apoioDaTela } from "../lingua/apoio.svelte";
 import { achar, tokensDe } from "../lingua/conteudo";
 import type { IdLingua } from "../lingua/linguas";
 import { semSinais, type Token } from "../lingua/texto";
-import { comLema, lema, novasDe, type Conhecimento } from "./conhecidas";
+import { comLema, grafias, lema, novasDe, type Conhecimento } from "./conhecidas";
 import { dicionario, formas, frases, palavras, type Frase, type Verbete } from "./pacote";
 
-const indices = new Map<IdLingua, Map<string, number[]>>();
-async function indicePorLema(k: Conhecimento): Promise<{ lista: Frase[]; idx: Map<string, number[]> }> {
-  const lista = await frases(k.l);
-  let idx = indices.get(k.l);
-  if (!idx) {
-    indices.set(k.l, (idx = new Map()));
-    for (const [i, f] of lista.entries()) for (const l of new Set(comLema(k.ap, f.t).map((w) => w.lema))) (idx.get(l) ?? idx.set(l, []).get(l)!).push(i);
-  }
-  return { lista, idx };
+/** As frases que podem ter o lema. O japonês, de poucas frases e sem espaço entre as palavras, já vem cortado no
+ *  pacote; nas outras línguas, a procura é pelas grafias da palavra. */
+async function comAPalavra(l: string, k: Conhecimento): Promise<Frase[]> {
+  const todas = await frases(k.l);
+  return k.ap.cortes ? todas.todas() : todas.com(await grafias(l, k.l));
 }
 
 export interface Candidata { frase: Frase; forma: string; novas: string[]; tamanho: number }
 
 /** As frases com o lema, das mais fáceis para as mais difíceis (todas; a tela pagina de 5 em 5). */
 export async function candidatas(alvo: string, k: Conhecimento): Promise<Candidata[]> {
-  const { lista, idx } = await indicePorLema(k);
   const l = lema(alvo, k.l);
   const out: Candidata[] = [];
-  for (const i of idx.get(l) ?? []) {
-    const f = lista[i], ws = comLema(k.ap, f.t), forma = ws.find((w) => w.lema === l)?.t;
-    if (forma) out.push({ frase: f, forma, novas: novasDe(f.t, k, [l]), tamanho: ws.length });
+  for (const f of await comAPalavra(l, k)) {
+    const ws = comLema(k.ap, f.t), forma = ws.find((w) => w.lema === l)?.t;
+    if (forma) out.push({ frase: f, forma, novas: novasDe(ws, k, [l]), tamanho: ws.length });
   }
   const distancia = (n: number) => (n < 6 ? 6 - n : n > 12 ? n - 12 : 0);
   return out.sort((a, b) => a.novas.length - b.novas.length || distancia(a.tamanho) - distancia(b.tamanho) || Number(b.frase.nativo) - Number(a.frase.nativo) || a.tamanho - b.tamanho);

@@ -17,6 +17,7 @@
 import { lingua } from "../lingua/atual.svelte";
 import { linguasDosBaralhos, type DeQue } from "../lingua/baralhos";
 import { apoio, tokensDe, type ApoioLingua } from "../lingua/conteudo";
+import { baseDe, grafiasPorBase, type Formas } from "../lingua/lemas";
 import type { IdLingua } from "../lingua/linguas";
 import { nucleo, type Marca, type NotasEstudo } from "../nucleo";
 import { formas, frequencia } from "./pacote";
@@ -43,9 +44,9 @@ export function aparelho(): string {
 
 /** o que vem dos cartões: uma marca nova não precisa reler a coleção */
 interface DosCartoes { estados: Map<string, EstadoPalavra>; alvos: Map<string, number> }
-interface Guardado { formas: Record<string, string | string[]>; atual: Promise<Conhecimento> | null; cartoes: DosCartoes | null }
+interface Guardado { formas: Formas; volta: Map<string, string[]>; voltaDe: Formas | null; atual: Promise<Conhecimento> | null; cartoes: DosCartoes | null }
 const POR = new Map<IdLingua, Guardado>();
-const de = (l: IdLingua): Guardado => POR.get(l) ?? POR.set(l, { formas: {}, atual: null, cartoes: null }).get(l)!;
+const de = (l: IdLingua): Guardado => POR.get(l) ?? POR.set(l, { formas: {}, volta: new Map(), voltaDe: null, atual: null, cartoes: null }).get(l)!;
 
 /** Carrega só a tabela de formas (para o lema funcionar sem calcular o conhecimento). */
 export async function prepararLemas(l: IdLingua = lingua.id): Promise<void> {
@@ -53,12 +54,13 @@ export async function prepararLemas(l: IdLingua = lingua.id): Promise<void> {
   if (!Object.keys(g.formas).length) g.formas = await formas(l).catch(() => ({}));
 }
 /** O lema de uma forma: "built" -> "build", "children" -> "child", "corrió" -> "correr". */
-export function lema(w: string, l: IdLingua = lingua.id): string {
-  const p = w.normalize("NFC").toLowerCase().replace(/[’‘]/g, "'").replace(l === "en" ? /'s$/ : /$^/, "");
-  const f = de(l).formas[p];
-  if (f) return Array.isArray(f) ? f[0] : f;
-  if (l === "en" && p.endsWith("n't")) return lema(p.slice(0, -3), l);
-  return p;
+export const lema = (w: string, l: IdLingua = lingua.id): string => baseDe(l, de(l).formas, w);
+/** Todas as grafias de um lema, com ele na frente: "build" -> build, builds, built, building. */
+export async function grafias(base: string, l: IdLingua = lingua.id): Promise<string[]> {
+  await prepararLemas(l);
+  const g = de(l);
+  if (g.voltaDe !== g.formas) { g.volta = grafiasPorBase(g.formas); g.voltaDe = g.formas; }
+  return [...new Set([base, ...(g.volta.get(base) ?? [])])];
 }
 /** As palavras de um texto com o lema de cada uma. */
 export const comLema = (ap: ApoioLingua, texto: string): { t: string; lema: string }[] =>
@@ -234,9 +236,9 @@ export function cobertura(texto: string, k: Conhecimento): Cobertura {
     novasVezes: [...novas.values()].sort((a, b) => b - a),
   };
 }
-/** Os lemas do texto que a pessoa ainda não conhece, fora os de `menos`. */
-export const novasDe = (texto: string, k: Conhecimento, menos: string[] = []): string[] =>
-  [...new Set(comLema(k.ap, texto).filter((w) => !menos.includes(w.lema) && !miuda(w.t) && !CONHECIDOS.includes(k.estados.get(w.lema) ?? "nova")).map((w) => w.lema))];
+/** Os lemas do texto (ou das palavras dele, já cortadas) que a pessoa ainda não conhece, fora os de `menos`. */
+export const novasDe = (texto: string | ReturnType<typeof comLema>, k: Conhecimento, menos: string[] = []): string[] =>
+  [...new Set((typeof texto === "string" ? comLema(k.ap, texto) : texto).filter((w) => !menos.includes(w.lema) && !miuda(w.t) && !CONHECIDOS.includes(k.estados.get(w.lema) ?? "nova")).map((w) => w.lema))];
 /** Quantas palavras novas (as mais repetidas no texto primeiro) faltam para a cobertura chegar a `alvo`%. */
 export function faltamPara(c: Cobertura, alvo: number): number {
   let cobertas = c.total - c.novas;

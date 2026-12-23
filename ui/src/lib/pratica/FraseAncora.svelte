@@ -20,7 +20,8 @@
 
 <script lang="ts">
   import { untrack } from "svelte";
-  import { formas, frases, type Frase } from "../idioma/pacote";
+  import { grafias } from "../idioma/conhecidas";
+  import { frases, type Frase } from "../idioma/pacote";
   import { registrar } from "./armazem";
   import { falarEm } from "./audio";
   import { LINGUAS, type IdLingua } from "../lingua/linguas";
@@ -46,26 +47,14 @@
   let respondeu = $state<boolean | null>(null);
 
   const cru = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  let indice: Map<string, string[]> | null = null;
-  async function formasDe(p: string): Promise<string[]> {
-    if (!indice) {
-      indice = new Map();
-      for (const [forma, bases] of Object.entries(await formas(l))) for (const base of [bases].flat()) (indice.get(base) ?? indice.set(base, []).get(base)!).push(forma);
-    }
-    return [p, ...(indice.get(p) ?? [])];
-  }
   async function buscar() {
     if (!alvo) return;
     if (!(await instalado(l).catch(() => null))) { const d = (await disponiveis()).find((x) => x.lingua === l); falta = d ? d.bytes.base + d.bytes.frases : 0; return; }
-    const fs = await formasDe(alvo);
-    const re = new RegExp(l === "ja" ? `(${fs.map(cru).join("|")})` : `(?<![\\p{L}\\p{M}])(${fs.map(cru).join("|")})(?![\\p{L}\\p{M}])`, "iu");
     const doCartao = (textoDoCampo(frente) + " " + textoDoCampo(verso)).toLowerCase();
-    const achadas: Frase[] = [];
-    for (const f of await frases(l)) {
+    const achadas = (await frases(l)).com(await grafias(alvo, l), (f) => {
       const n = l === "ja" ? f.t.length / 2.5 : f.t.split(" ").length;
-      if (n >= 4 && n <= 14 && re.test(f.t) && !doCartao.includes(f.t.toLowerCase().slice(0, 30))) achadas.push(f);
-      if (achadas.length >= 40) break;
-    }
+      return n >= 4 && n <= 14 && !doCartao.includes(f.t.toLowerCase().slice(0, 30));
+    }, 40);
     frase = achadas.length ? achadas[Math.floor(Math.random() * achadas.length)] : null;
   }
   $effect(() => { if (abrir) untrack(() => { if (frase === undefined && falta === null) void buscar(); }); });
