@@ -11,6 +11,7 @@
 // tipo das notas marcam o esquema: a próxima sincronização tem de ser completa. Isso só acontece
 // com `aceita_completa`.
 
+use anki_proto::collection::OpChangesWithId;
 use anki_proto::generic::Json;
 use anki_proto::notes::Note;
 use anki_proto::notes::NoteId;
@@ -19,12 +20,14 @@ use anki_proto::notetypes::notetype::config::Kind;
 use anki_proto::notetypes::ChangeNotetypeInfo;
 use anki_proto::notetypes::GetChangeNotetypeInfoRequest;
 use anki_proto::notetypes::Notetype;
+use anki_proto::notetypes::NotetypeNames;
 use anki_proto::notetypes::NotetypeId;
 use anki_proto::notetypes::UpdateNotetypeLegacyRequest;
 
 use super::cartoes::NOTES;
 use super::cartoes::NOTETYPES;
 use super::paridade::ids;
+use super::paridade::lista_ids;
 use super::paridade::ORIGEM_OCLUSAO;
 use super::*;
 
@@ -42,10 +45,42 @@ impl Nucleo {
         Ok(serde_json::from_slice(&j.json)?)
     }
 
-    /// `{"m": "tipo_ler", "tipo_id"}`.
+    /// `{"m": "tipos_ler"}`: `{tipos: [{id, nome, cloze, oclusao, notas, cartoes, campos}]}`, em ordem de
+    /// nome. `campos` e os modelos vêm só em número: a lista não precisa do resto.
+    pub(crate) fn tipos_ler(&self) -> Result<Value> {
+        let linhas = self.ponte.consultar(
+            "select n.mid, count(distinct n.id), count(c.id) from notes n left join cards c on c.nid = n.id group by n.mid",
+            json!([]),
+        )?;
+        let usos: HashMap<i64, (Value, Value)> =
+            linhas.into_iter().filter_map(|l| Some((l[0].as_i64()?, (l[1].clone(), l[2].clone())))).collect();
+        let nomes: NotetypeNames = self.ponte.chamar(NOTETYPES, "get_notetype_names", &Empty {})?;
+        let mut tipos = Vec::new();
+        for e in nomes.entries {
+            let t = self.tipo(e.id)?;
+            let config = t.config.unwrap_or_default();
+            let (notas, cartoes) = usos.get(&e.id).cloned().unwrap_or((json!(0), json!(0)));
+            tipos.push(json!({
+                "id": e.id,
+                "nome": t.name,
+                "cloze": config.kind == Kind::Cloze as i32,
+                "oclusao": config.original_stock_kind == ORIGEM_OCLUSAO,
+                "notas": notas,
+                "cartoes": cartoes,
+                "campos": t.fields.len(),
+                "modelos": t.templates.len(),
+            }));
+        }
+        Ok(json!({ "tipos": tipos }))
+    }
+
+    /// `{"m": "tipo_ler", "tipo_id"}`. `exemplos`: até 20 notas deste tipo, para a prévia mostrar um cartão
+    /// de verdade.
     pub(crate) fn tipo_ler(&self, p: &Value) -> Result<Value> {
         let t = self.tipo(id_do_tipo(p)?)?;
         let notas = self.ponte.consultar("select count() from notes where mid = ?", json!([t.id]))?;
+        let cartoes = self.ponte.consultar("select count() from cards where nid in (select id from notes where mid = ?)", json!([t.id]))?;
+        let exemplos = self.ponte.consultar("select id from notes where mid = ? order by id limit 20", json!([t.id]))?;
         let config = t.config.unwrap_or_default();
         let campos: Vec<Value> = t.fields.iter().enumerate().map(|(i, f)| json!({ "ord": i, "nome": f.name })).collect();
         let modelos: Vec<Value> = t
@@ -64,6 +99,8 @@ impl Nucleo {
             "oclusao": config.original_stock_kind == ORIGEM_OCLUSAO,
             "css": config.css,
             "notas": notas.first().map(|l| l[0].clone()).unwrap_or(json!(0)),
+            "cartoes": cartoes.first().map(|l| l[0].clone()).unwrap_or(json!(0)),
+            "exemplos": exemplos.iter().map(|l| l[0].clone()).collect::<Vec<_>>(),
             "campo_ordem": config.sort_field_idx,
             "campos": campos,
             "modelos": modelos,
@@ -143,6 +180,36 @@ impl Nucleo {
         Ok(json!({ "ok": true, "pede_completa": estrutura, "tipo": self.tipo_ler(p)? }))
     }
 
+    /// `{"m": "tipo_copiar", "tipo_id", "nome"}`: um tipo novo, igual a este. `{ok, tipo}`. Tipo novo não
+    /// muda a estrutura do que existe: a sincronização continua normal.
+    pub(crate) fn tipo_copiar(&self, p: &Value) -> Result<Value> {
+        let mut t = self.tipo_json(id_do_tipo(p)?)?;
+        let nome = texto(p, "nome")?.trim().to_string();
+        if nome.is_empty() {
+            bail!("escreva um nome");
+        }
+        t["id"] = json!(0);
+        t["name"] = json!(nome);
+        let r: OpChangesWithId =
+            self.ponte.chamar(NOTETYPES, "add_notetype_legacy", &Json { json: serde_json::to_vec(&t)? })?;
+        Ok(json!({ "ok": true, "tipo": self.tipo_ler(&json!({ "tipo_id": r.id }))? }))
+    }
+
+    /// `{"m": "tipo_excluir", "tipo_id", "aceita_completa"}`: `{ok, pede_completa}`. No Anki, as notas do
+    /// tipo vão junto; aqui só sai um tipo que nenhuma nota usa.
+    pub(crate) fn tipo_excluir(&self, p: &Value) -> Result<Value> {
+        let ntid = id_do_tipo(p)?;
+        let tem = self.ponte.consultar("select count() from notes where mid = ?", json!([ntid]))?;
+        if tem.first().and_then(|l| l[0].as_i64()).unwrap_or(0) > 0 {
+            bail!("ainda há cartões deste tipo");
+        }
+        if p["aceita_completa"].as_bool() != Some(true) {
+            return Ok(json!({ "ok": false, "pede_completa": true }));
+        }
+        let _: OpChanges = self.ponte.chamar(NOTETYPES, "remove_notetype", &NotetypeId { ntid })?;
+        Ok(json!({ "ok": true, "pede_completa": true }))
+    }
+
     /// `{"m": "tipo_previa", "tipo_id", "ord", "frente", "verso", "css", "note_id"?}`.
     pub(crate) fn tipo_previa(&self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
@@ -200,7 +267,14 @@ impl Nucleo {
     }
 
     fn info_da_troca(&self, p: &Value) -> Result<(Vec<i64>, i64, i64, ChangeNotetypeInfo)> {
-        let notas = ids(p, "note_ids").filter(|n| !n.is_empty()).ok_or_else(|| anyhow!("falta note_ids"))?;
+        let notas = match ids(p, "note_ids").filter(|n| !n.is_empty()) {
+            Some(notas) => notas,
+            None => {
+                let cartoes = ids(p, "card_ids").filter(|n| !n.is_empty()).ok_or_else(|| anyhow!("falta note_ids"))?;
+                let sql = format!("select distinct nid from cards where id in ({})", lista_ids(&cartoes));
+                self.ponte.consultar(&sql, json!([]))?.iter().filter_map(|l| l[0].as_i64()).collect()
+            }
+        };
         let para = p["para"].as_i64().ok_or_else(|| anyhow!("falta para"))?;
         let de: NotetypeId = self
             .ponte
@@ -214,7 +288,7 @@ impl Nucleo {
         Ok((notas, de.ntid, para, info))
     }
 
-    /// `{"m": "tipo_troca_ler", "note_ids", "para"}`: o mapa que o Anki sugere.
+    /// `{"m": "tipo_troca_ler", "note_ids" | "card_ids", "para"}`: o mapa que o Anki sugere.
     pub(crate) fn tipo_troca_ler(&self, p: &Value) -> Result<Value> {
         let (_, de, para, info) = self.info_da_troca(p)?;
         let mapa = info.input.unwrap_or_default();
@@ -227,7 +301,7 @@ impl Nucleo {
         }))
     }
 
-    /// `{"m": "tipo_trocar", "note_ids", "para", "campos", "modelos"}`: `{ok, notas}`.
+    /// `{"m": "tipo_trocar", "note_ids" | "card_ids", "para", "campos", "modelos"}`: `{ok, notas}`.
     pub(crate) fn tipo_trocar(&self, p: &Value) -> Result<Value> {
         let (notas, de, para, info) = self.info_da_troca(p)?;
         if de == para {

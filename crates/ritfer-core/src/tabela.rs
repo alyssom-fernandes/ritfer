@@ -245,11 +245,15 @@ impl Nucleo {
         Ok(json!({ "ok": true, "cartoes": cartoes }))
     }
 
-    /// `{"m": "cartao_info", "card_id"}`: as "Informações do cartão" do Anki (`card_stats`).
+    /// `{"m": "cartao_info", "card_id"}`: as "Informações do cartão" do Anki (`card_stats`). Ao mostrar um
+    /// cartão sem o horário da última revisão, o Anki grava o que acha no histórico; sem histórico, grava 1970,
+    /// e o próximo intervalo com o FSRS sai como se o cartão estivesse parado desde lá. Olhar não muda nada.
     pub(crate) fn cartao_info(&self, p: &Value) -> Result<Value> {
         let cid = p["card_id"].as_i64().ok_or_else(|| anyhow!("falta card_id"))?;
-        let r: CardStatsResponse = self.ponte.chamar("BackendStatsService", "card_stats", &CardId { cid })?;
         let card: anki_proto::cards::Card = self.ponte.chamar(CARDS, "get_card", &CardId { cid })?;
+        let ver = |p: &Ponte| p.chamar::<CardStatsResponse>("BackendStatsService", "card_stats", &CardId { cid });
+        let r = if card.last_review_time_secs.is_some() { ver(&self.ponte)? } else { self.ponte.sem_gravar(ver)? };
+        let revisado = card.last_review_time_secs.is_some_and(|s| s > 0) || r.latest_review.is_some();
         let ms = |s: Option<i64>| s.map(|s| s * 1000);
         let mut revlog: Vec<_> = r.revlog.iter().collect();
         revlog.sort_by_key(|e| std::cmp::Reverse(e.time));
@@ -279,7 +283,7 @@ impl Nucleo {
             json!({
                 "estabilidade": m.stability,
                 "dificuldade": dificuldade(m.difficulty as f64),
-                "lembranca": r.fsrs_retrievability.map(|x| (x as f64 * 1000.0).round() / 10.0),
+                "lembranca": r.fsrs_retrievability.filter(|_| revisado).map(|x| (x as f64 * 1000.0).round() / 10.0),
             })
         });
         Ok(json!({

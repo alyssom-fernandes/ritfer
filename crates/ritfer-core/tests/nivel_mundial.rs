@@ -430,6 +430,56 @@ fn nada_do_que_a_tela_le_apaga_o_desfazer() {
     assert_eq!(desfazer(&mut n), "Responder");
 }
 
+/// Copiar um tipo é o jeito de mexer sem estragar o que já se usa; a cópia nasce sem cartões e sincroniza sem
+/// pergunta. Um tipo em uso não sai, e um vazio só com a sincronização completa aceita.
+#[test]
+fn copia_um_tipo_e_so_exclui_o_que_ninguem_usa() {
+    let pasta = Pasta::nova("tipo-copia");
+    let mut n = nucleo(&pasta);
+    encher(&mut n, "Tipos", 1);
+    let id = tipo(&mut n, 0);
+    let antes = (ok(&mut n, json!({ "m": "tipo_ler", "tipo_id": id })), esquema(&n));
+    let r = ok(&mut n, json!({ "m": "tipo_copiar", "tipo_id": id, "nome": " Meu tipo " }));
+    let copia = &r["tipo"];
+    assert_eq!((&copia["nome"], &copia["notas"]), (&json!("Meu tipo"), &json!(0)));
+    for igual in ["campos", "modelos", "css", "cloze"] {
+        assert_eq!(copia[igual], antes.0[igual], "{igual}");
+    }
+    assert_ne!(copia["id"], json!(id));
+    assert_eq!(esquema(&n), antes.1);
+    let lista = ok(&mut n, json!({ "m": "tipos_ler" }))["tipos"].clone();
+    let uso = |t: i64| lista.as_array().unwrap().iter().find(|x| x["id"] == t).map(|x| (x["cartoes"].clone(), x["campos"].clone())).unwrap();
+    assert_eq!((uso(id), uso(copia["id"].as_i64().unwrap())), ((json!(1), json!(2)), (json!(0), json!(2))));
+    assert!(erro(&mut n, json!({ "m": "tipo_copiar", "tipo_id": id, "nome": " " })).contains("nome"));
+
+    assert!(erro(&mut n, json!({ "m": "tipo_excluir", "tipo_id": id, "aceita_completa": true })).contains("cartões"));
+    let pede = ok(&mut n, json!({ "m": "tipo_excluir", "tipo_id": copia["id"] }));
+    assert_eq!((&pede["ok"], &pede["pede_completa"]), (&json!(false), &json!(true)));
+    assert_eq!(ok(&mut n, json!({ "m": "tipo_excluir", "tipo_id": copia["id"], "aceita_completa": true }))["ok"], true);
+    assert!(n.atender(&json!({ "m": "tipo_ler", "tipo_id": copia["id"] })).is_err());
+    assert_eq!(desfazer(&mut n), "Excluir tipo de cartão");
+    assert_eq!(ok(&mut n, json!({ "m": "tipo_ler", "tipo_id": copia["id"] }))["nome"], "Meu tipo");
+}
+
+/// O Anki grava "última revisão em 1970" ao mostrar um cartão nunca respondido: o banco acusava um conserto (que
+/// obriga a sincronizar tudo de novo) e, com o FSRS, o próximo intervalo saía de quem estava parado há 57 anos.
+#[test]
+fn olhar_um_cartao_nao_muda_o_cartao() {
+    let pasta = Pasta::nova("olhar");
+    let mut n = nucleo(&pasta);
+    encher(&mut n, "Olhar", 2);
+    let ids = achados(&mut n, "deck:Olhar");
+    ok(&mut n, json!({ "m": "lote", "card_ids": [ids[0]], "acao": "vencimento", "dias": "3" }));
+    let dados = |n: &Nucleo| n.ponte().consultar("select id, data, mod, usn from cards order by id", json!([])).unwrap();
+    let antes = (dados(&n), acao(&mut n));
+    for id in &ids {
+        let i = ok(&mut n, json!({ "m": "cartao_info", "card_id": id }));
+        assert_eq!(i["baralho"], "Olhar");
+    }
+    assert_eq!((dados(&n), acao(&mut n)), antes);
+    assert_eq!(ok(&mut n, json!({ "m": "verificar_banco" }))["problemas"], json!([]));
+}
+
 /// O Hoje dizia 133 e, montado o plano, 153: os atrasados emprestados deixavam de ocupar o limite de
 /// revisões, e os novos que eles seguravam voltavam a caber. O previsto tem de ser o que aparece.
 #[test]
@@ -834,6 +884,9 @@ fn previa_e_troca_de_tipo() {
 
     let m = ok(&mut n, json!({ "m": "tipo_troca_ler", "note_ids": [nid], "para": invertido }));
     assert_eq!((&m["campos"], m["modelos"].as_array().unwrap().len()), (&json!([0, 1]), 2), "{m}");
+    let cartoes = achados(&mut n, "");
+    let pelos_cartoes = ok(&mut n, json!({ "m": "tipo_troca_ler", "card_ids": cartoes, "para": invertido }));
+    assert_eq!((&pelos_cartoes["de"], &pelos_cartoes["campos"]), (&m["de"], &m["campos"]));
     assert!(erro(&mut n, json!({ "m": "tipo_trocar", "note_ids": [nid], "para": invertido, "campos": [0], "modelos": [0, -1] })).contains("mapa"));
     let r = ok(&mut n, json!({ "m": "tipo_trocar", "note_ids": [nid], "para": invertido, "campos": [1, 0], "modelos": [0, -1] }));
     assert_eq!(r["notas"], 1);

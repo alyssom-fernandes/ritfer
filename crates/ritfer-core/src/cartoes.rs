@@ -236,6 +236,7 @@ impl Nucleo {
         Ok(json!({
             "note_id": nid,
             "tipo": tipo.name,
+            "tipo_id": nota.notetype_id,
             "campos": campos,
             "etiquetas": nota.tags,
             "cartoes": cartoes.first().and_then(|l| l.first()).cloned().unwrap_or(json!(1)),

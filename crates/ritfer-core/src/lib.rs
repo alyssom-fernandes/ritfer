@@ -119,14 +119,24 @@ impl Ponte {
     pub fn consultar(&self, sql: &str, args: Value) -> Result<Vec<Vec<Value>>> {
         let com_with = sql.split_whitespace().next().is_some_and(|p| p.eq_ignore_ascii_case("with"));
         let sql = if com_with { &format!("select * from ({sql})") } else { sql };
-        let pedido = json!({ "kind": "query", "sql": sql, "args": args, "first_row_only": false });
-        match self.backend.run_db_command_bytes(pedido.to_string().as_bytes()) {
-            Ok(saida) => Ok(serde_json::from_slice(&saida)?),
-            Err(erro) => {
-                let erro = BackendError::decode(erro.as_slice())?;
-                bail!("{}", erro.message)
-            }
-        }
+        let saida = self.banco(json!({ "kind": "query", "sql": sql, "args": args, "first_row_only": false }))?;
+        Ok(serde_json::from_slice(&saida)?)
+    }
+
+    fn banco(&self, pedido: Value) -> Result<Vec<u8>> {
+        self.backend.run_db_command_bytes(pedido.to_string().as_bytes()).or_else(|erro| {
+            let erro = BackendError::decode(erro.as_slice())?;
+            bail!("{}", erro.message)
+        })
+    }
+
+    /// Roda um comando do Anki que só devia ler, e desfaz o que ele gravar no caminho. O voltar atrás do
+    /// rslib só limpa dois caches de leitura: o desfazer e a fila do estudo continuam.
+    pub fn sem_gravar<T>(&self, ler: impl FnOnce(&Self) -> Result<T>) -> Result<T> {
+        self.banco(json!({ "kind": "begin" }))?;
+        let lido = ler(self);
+        self.banco(json!({ "kind": "rollback" }))?;
+        lido
     }
 }
 
@@ -613,8 +623,11 @@ impl Nucleo {
             "midia_lixeira_restaurar" => self.lixeira("restore_trash"),
             "cartoes_vazios" => self.cartoes_vazios(),
             "cartoes_vazios_excluir" => self.cartoes_vazios_excluir(p),
+            "tipos_ler" => self.tipos_ler(),
             "tipo_ler" => self.tipo_ler(p),
             "tipo_gravar" => self.tipo_gravar(p),
+            "tipo_copiar" => self.tipo_copiar(p),
+            "tipo_excluir" => self.tipo_excluir(p),
             "tipo_previa" => self.tipo_previa(p),
             "tipo_troca_ler" => self.tipo_troca_ler(p),
             "tipo_trocar" => self.tipo_trocar(p),
