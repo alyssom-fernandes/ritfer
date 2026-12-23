@@ -1,0 +1,2067 @@
+[
+ {
+  "id": "rp-nao-entendi",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "titulo": "Não entendi a atendente",
+  "voz": "f",
+  "papel": "Você está na recepção de uma escola de espanhol em Bogotá, e a atendente fala rápido demais.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "¡Hola, bienvenido! ¿Ya se inscribió o viene a pedir información?",
+    "pt": "Oi, seja bem-vindo! Já fez a inscrição ou veio pedir informação?",
+    "opcoes": [
+     {
+      "t": "Perdón, no entiendo. ¿Puede repetir, por favor?",
+      "pt": "Desculpe, não entendi. Pode repetir, por favor?",
+      "vai": "b"
+     },
+     {
+      "t": "No entendo. Repite.",
+      "pt": "Não entendo. Repete.",
+      "vai": "b",
+      "quase": "No entiendo. ¿Puede repetir, por favor?",
+      "motivo": "Em espanhol é entiendo; e, sem por favor, repite soa como ordem."
+     },
+     {
+      "t": "¿Puede hablar más despacio, por favor?",
+      "pt": "Pode falar mais devagar, por favor?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Claro que sí. ¿Quiere tomar clases aquí?",
+    "pt": "Claro que sim. Quer fazer aulas aqui?",
+    "opcoes": [
+     {
+      "t": "Sí, quiero estudiar español.",
+      "pt": "Quero, quero estudar espanhol.",
+      "vai": "c"
+     },
+     {
+      "t": "Sí, yo gusto de español.",
+      "pt": "Quero, eu gosto de espanhol.",
+      "vai": "c",
+      "quase": "Sí, me gusta el español.",
+      "motivo": "“Eu gosto de” é me gusta, sem de."
+     },
+     {
+      "t": "Sí, clases de español, por favor.",
+      "pt": "Quero, aulas de espanhol, por favor.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Muy bien. Entonces llene esta planilla, por favor.",
+    "pt": "Muito bem. Então preencha esta ficha, por favor.",
+    "livre": {
+     "pede": "Pergunte o que quer dizer “planilla”.",
+     "aceita": [
+      "qué es",
+      "qué significa",
+      "qué quiere decir",
+      "no entiendo"
+     ],
+     "recusa": [],
+     "modelo": "¿Qué significa “planilla”?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Es esta hoja. Aquí va su nombre y aquí su teléfono.",
+    "pt": "É esta folha. Aqui vai o seu nome e aqui o seu telefone.",
+    "opcoes": [
+     {
+      "t": "Ah, ya entiendo. ¿Tiene un lapicero?",
+      "pt": "Ah, entendi. Tem uma caneta?",
+      "vai": "e"
+     },
+     {
+      "t": "Ah, ya. ¿El mi nombre aquí?",
+      "pt": "Ah, tá. O meu nome aqui?",
+      "vai": "e",
+      "quase": "Ah, ya. ¿Mi nombre aquí?",
+      "motivo": "Antes de mi não entra el."
+     },
+     {
+      "t": "Ah, ya. Mi nombre aquí y mi teléfono aquí.",
+      "pt": "Ah, tá. O meu nome aqui e o meu telefone aqui.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Exacto. Las clases empiezan el lunes.",
+    "pt": "Isso. As aulas começam na segunda.",
+    "opcoes": [
+     {
+      "t": "¿El lunes? Perfecto, gracias.",
+      "pt": "Na segunda? Perfeito, obrigado.",
+      "vai": "f"
+     },
+     {
+      "t": "¿En el lunes? Gracias.",
+      "pt": "Na segunda? Obrigado.",
+      "vai": "f",
+      "quase": "¿El lunes? Gracias.",
+      "motivo": "“Na segunda” é el lunes, sem en."
+     },
+     {
+      "t": "¿El lunes a qué hora?",
+      "pt": "Na segunda a que horas?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "El lunes, a las nueve de la mañana. ¡Nos vemos!",
+    "pt": "Na segunda, às nove da manhã. Até lá!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-cafe",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "titulo": "Pedir o café da manhã",
+  "voz": "m",
+  "papel": "Você está numa cafeteria de Lima, de manhã, com fome.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Buenos días. ¿Qué va a pedir?",
+    "pt": "Bom dia. O que vai pedir?",
+    "opcoes": [
+     {
+      "t": "Quiero un café con leche, por favor.",
+      "pt": "Quero um café com leite, por favor.",
+      "vai": "b"
+     },
+     {
+      "t": "Quiero un café con leite.",
+      "pt": "Quero um café com leite.",
+      "vai": "b",
+      "quase": "Quiero un café con leche, por favor.",
+      "motivo": "Leite é leche; e o por favor deixa o pedido gentil."
+     },
+     {
+      "t": "Buenos días. Un café con leche, por favor.",
+      "pt": "Bom dia. Um café com leite, por favor.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Muy bien. ¿Y para comer?",
+    "pt": "Muito bem. E para comer?",
+    "livre": {
+     "pede": "Pergunte o que tem para comer.",
+     "aceita": [
+      "qué hay",
+      "qué tiene",
+      "qué tienen",
+      "qué sándwiches",
+      "qué me recomienda",
+      "de comer",
+      "para comer",
+      "la carta",
+      "el menú"
+     ],
+     "recusa": [
+      "no quiero"
+     ],
+     "modelo": "¿Qué hay para comer?",
+     "vai": "c"
+    }
+   },
+   "c": {
+    "t": "Hay pan con palta, pan con pollo y keke de plátano.",
+    "pt": "Tem pão com abacate, pão com frango e bolo de banana.",
+    "opcoes": [
+     {
+      "t": "El pan con pollo es muy mejor, ¿no?",
+      "pt": "O pão com frango é muito melhor, não é?",
+      "vai": "d",
+      "quase": "El pan con pollo es mucho mejor, ¿no?",
+      "motivo": "Antes de mejor, mucho."
+     },
+     {
+      "t": "¿Qué es “palta”?",
+      "pt": "O que é “palta”?",
+      "vai": "c2"
+     },
+     {
+      "t": "Un pan con palta, por favor.",
+      "pt": "Um pão com abacate, por favor.",
+      "vai": "d"
+     }
+    ]
+   },
+   "c2": {
+    "t": "Es aguacate. Aquí le decimos palta. Está muy rico.",
+    "pt": "É abacate. Aqui a gente chama de palta. Está uma delícia.",
+    "opcoes": [
+     {
+      "t": "Entonces quiero uno pan con palta.",
+      "pt": "Então quero um pão com abacate.",
+      "vai": "d",
+      "quase": "Entonces quiero un pan con palta.",
+      "motivo": "Antes da palavra é un; uno vem sozinho."
+     },
+     {
+      "t": "Ah, entonces quiero uno.",
+      "pt": "Ah, então quero um.",
+      "vai": "d"
+     },
+     {
+      "t": "Bueno, un pan con palta, por favor.",
+      "pt": "Tá bom, um pão com abacate, por favor.",
+      "vai": "d"
+     }
+    ]
+   },
+   "d": {
+    "t": "Perfecto. ¿Algo más?",
+    "pt": "Perfeito. Mais alguma coisa?",
+    "opcoes": [
+     {
+      "t": "No, obrigado. ¿Cuánto es?",
+      "pt": "Não, obrigado. Quanto é?",
+      "vai": "e",
+      "quase": "No, gracias. ¿Cuánto es?",
+      "motivo": "Obrigado é gracias, para homem e para mulher."
+     },
+     {
+      "t": "No, gracias. ¿Cuánto es?",
+      "pt": "Não, obrigado. Quanto é?",
+      "vai": "e"
+     },
+     {
+      "t": "Nada más, gracias. La cuenta, por favor.",
+      "pt": "Só isso, obrigado. A conta, por favor.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Son dieciocho soles. ¿Efectivo o tarjeta?",
+    "pt": "São dezoito soles. Dinheiro ou cartão?",
+    "opcoes": [
+     {
+      "t": "En la tarjeta.",
+      "pt": "No cartão.",
+      "vai": "f",
+      "quase": "Con tarjeta, por favor.",
+      "motivo": "Paga-se con tarjeta; e o por favor deixa o pedido gentil."
+     },
+     {
+      "t": "En efectivo. Aquí tiene.",
+      "pt": "Em dinheiro. Aqui está.",
+      "vai": "f"
+     },
+     {
+      "t": "Con tarjeta, por favor.",
+      "pt": "No cartão, por favor.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Gracias. Ya le llevo su pedido.",
+    "pt": "Obrigado. Já levo o seu pedido.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-loja",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "titulo": "A calça não serviu",
+  "voz": "f",
+  "papel": "Você está no provador de uma loja na Cidade do México, e a calça ficou grande.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "¿Cómo le queda el pantalón?",
+    "pt": "Como ficou a calça?",
+    "opcoes": [
+     {
+      "t": "Está muy grande. ¿Hay uno más pequeño?",
+      "pt": "Está muito grande. Tem uma menor?",
+      "vai": "b"
+     },
+     {
+      "t": "Es mucho grande.",
+      "pt": "É muito grande.",
+      "vai": "b",
+      "quase": "Me queda muy grande.",
+      "motivo": "Antes de grande, muy; e roupa no corpo é me queda."
+     },
+     {
+      "t": "Me queda grande. ¿Tiene una talla más chica?",
+      "pt": "Ficou grande. Tem um tamanho menor?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Sí, aquí tiene una talla veintiocho.",
+    "pt": "Tenho, aqui está um tamanho vinte e oito.",
+    "opcoes": [
+     {
+      "t": "Ahora sí. Me gusta mucho.",
+      "pt": "Agora sim. Gostei muito.",
+      "vai": "c"
+     },
+     {
+      "t": "Esta pantalón me gusta.",
+      "pt": "Gostei desta calça.",
+      "vai": "c",
+      "quase": "Este pantalón me gusta.",
+      "motivo": "Pantalón é masculino: este."
+     },
+     {
+      "t": "Este me queda muy bien.",
+      "pt": "Esta ficou muito boa.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "¡Qué bueno! También lo tenemos en negro.",
+    "pt": "Que bom! Também temos em preto.",
+    "livre": {
+     "pede": "Pergunte quanto custa a calça.",
+     "aceita": [
+      "cuánto cuesta",
+      "cuánto es",
+      "cuánto vale",
+      "cuánto sale",
+      "precio"
+     ],
+     "recusa": [
+      "cuántos"
+     ],
+     "modelo": "¿Cuánto cuesta?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Cuatrocientos pesos. Y si lleva dos, setecientos.",
+    "pt": "Quatrocentos pesos. E se levar duas, setecentos.",
+    "opcoes": [
+     {
+      "t": "Solo uno, gracias.",
+      "pt": "Só uma, obrigado.",
+      "vai": "e"
+     },
+     {
+      "t": "Me llevo los dos, el azul y el negro.",
+      "pt": "Vou levar as duas, a azul e a preta.",
+      "vai": "e"
+     },
+     {
+      "t": "Voy llevar uno.",
+      "pt": "Vou levar uma.",
+      "vai": "e",
+      "quase": "Voy a llevar uno.",
+      "motivo": "Entre voy e llevar entra a."
+     }
+    ]
+   },
+   "e": {
+    "t": "Muy bien. Pase a la caja, por favor.",
+    "pt": "Muito bem. Pode passar no caixa, por favor.",
+    "opcoes": [
+     {
+      "t": "¿Dónde es la caja?",
+      "pt": "Onde é o caixa?",
+      "vai": "f",
+      "quase": "¿Dónde está la caja?",
+      "motivo": "Lugar de uma coisa pede está."
+     },
+     {
+      "t": "¿Dónde está la caja?",
+      "pt": "Onde fica o caixa?",
+      "vai": "f"
+     },
+     {
+      "t": "Gracias. ¿Aceptan tarjeta?",
+      "pt": "Obrigado. Aceitam cartão?",
+      "vai": "g"
+     }
+    ]
+   },
+   "f": {
+    "t": "Al fondo, a la derecha. ¡Gracias por su compra!",
+    "pt": "No fundo, à direita. Obrigada pela compra!",
+    "fim": true
+   },
+   "g": {
+    "t": "Sí, claro, todas. ¡Gracias por su compra!",
+    "pt": "Sim, claro, todos. Obrigada pela compra!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-hotel",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "titulo": "O quarto tem um problema",
+  "voz": "m",
+  "papel": "Você chegou ao hotel em Cartagena, subiu para o quarto e o ar-condicionado não liga. Você liga para a recepção.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Recepción, buenas noches.",
+    "pt": "Recepção, boa noite.",
+    "opcoes": [
+     {
+      "t": "Buenas noches. Llamo de la habitación 210. El aire acondicionado no funciona.",
+      "pt": "Boa noite. Estou ligando do quarto 210. O ar-condicionado não funciona.",
+      "vai": "b"
+     },
+     {
+      "t": "El aire no funciona.",
+      "pt": "O ar não funciona.",
+      "vai": "b",
+      "quase": "Buenas noches. El aire de la 210 no funciona.",
+      "motivo": "No telefone, cumprimente e diga o quarto: sem isso soa seco."
+     },
+     {
+      "t": "Hola, tengo un problema con el aire acondicionado de la 210.",
+      "pt": "Oi, estou com um problema no ar-condicionado do 210.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Qué pena con usted. ¿No prende o no enfría?",
+    "pt": "Mil desculpas. Não liga ou não esfria?",
+    "opcoes": [
+     {
+      "t": "No prende, y hace muy calor.",
+      "pt": "Não liga, e está muito calor.",
+      "vai": "c",
+      "quase": "No prende, y hace mucho calor.",
+      "motivo": "Antes de calor, mucho."
+     },
+     {
+      "t": "No prende. Ya probé dos veces.",
+      "pt": "Não liga. Já tentei duas vezes.",
+      "vai": "c"
+     },
+     {
+      "t": "No prende, y hace mucho calor aquí.",
+      "pt": "Não liga, e está muito calor aqui.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Le puedo mandar un técnico en una hora, o cambiarlo de habitación.",
+    "pt": "Posso mandar um técnico em uma hora ou trocar o seu quarto.",
+    "livre": {
+     "pede": "Diga que você prefere trocar de quarto.",
+     "aceita": [
+      "cambiar",
+      "cambiarme",
+      "cambio",
+      "cámbieme",
+      "otra habitación",
+      "otro cuarto",
+      "cuarto nuevo",
+      "habitación nueva",
+      "la segunda"
+     ],
+     "recusa": [
+      "no quiero cambiar",
+      "no quiero otra",
+      "no me cambie",
+      "prefiero el técnico"
+     ],
+     "modelo": "Prefiero cambiar de habitación, por favor.",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Con gusto. Tengo una libre en el quinto piso, con balcón.",
+    "pt": "Com prazer. Tenho um livre no quinto andar, com varanda.",
+    "opcoes": [
+     {
+      "t": "Perfecto. ¿Tengo que pagar algo más?",
+      "pt": "Perfeito. Preciso pagar mais alguma coisa?",
+      "vai": "e"
+     },
+     {
+      "t": "¡Qué bueno! ¿Cuesta lo mismo?",
+      "pt": "Que bom! Custa a mesma coisa?",
+      "vai": "e"
+     },
+     {
+      "t": "¿Cuesta el mismo?",
+      "pt": "Custa o mesmo?",
+      "vai": "e",
+      "quase": "¿Cuesta lo mismo?",
+      "motivo": "“A mesma coisa” é lo mismo."
+     }
+    ]
+   },
+   "e": {
+    "t": "Lo mismo, no se preocupe. ¿Lo ayudo con las maletas?",
+    "pt": "A mesma coisa, não se preocupe. Ajudo com as malas?",
+    "opcoes": [
+     {
+      "t": "No, gracias, solo tengo una.",
+      "pt": "Não, obrigado, só tenho uma.",
+      "vai": "f"
+     },
+     {
+      "t": "Sí, por favor. Muchas gracias.",
+      "pt": "Ajude, por favor. Muito obrigado.",
+      "vai": "f"
+     },
+     {
+      "t": "No, solo tiene una.",
+      "pt": "Não, só tem uma.",
+      "vai": "f",
+      "quase": "No, gracias, solo tengo una.",
+      "motivo": "Quem tem a mala é você: tengo."
+     }
+    ]
+   },
+   "f": {
+    "t": "Listo. En cinco minutos le llevo la llave nueva.",
+    "pt": "Pronto. Em cinco minutos levo a chave nova.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-farmacia",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "titulo": "Dor de barriga",
+  "voz": "f",
+  "papel": "Você comeu alguma coisa que fez mal e entra numa farmácia em Quito.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Buenas tardes. ¿En qué le ayudo?",
+    "pt": "Boa tarde. Em que posso ajudar?",
+    "opcoes": [
+     {
+      "t": "Buenas tardes. Me duele el estómago.",
+      "pt": "Boa tarde. Estou com dor de estômago.",
+      "vai": "b"
+     },
+     {
+      "t": "Hola. Me siento mal del estómago.",
+      "pt": "Oi. Estou mal do estômago.",
+      "vai": "b"
+     },
+     {
+      "t": "Estoy con dolor en mi estómago.",
+      "pt": "Estou com dor no meu estômago.",
+      "vai": "b",
+      "quase": "Me duele el estómago.",
+      "motivo": "“Estou com dor de” é me duele + el, la."
+     }
+    ]
+   },
+   "b": {
+    "t": "¿Desde cuándo le duele?",
+    "pt": "Desde quando está doendo?",
+    "opcoes": [
+     {
+      "t": "Desde ayer por la noche.",
+      "pt": "Desde ontem à noite.",
+      "vai": "c"
+     },
+     {
+      "t": "Desde dos días.",
+      "pt": "Há dois dias.",
+      "vai": "c",
+      "quase": "Desde hace dos días.",
+      "motivo": "“Há dois dias”, e ainda dói: desde hace."
+     },
+     {
+      "t": "Desde anoche, después de cenar.",
+      "pt": "Desde ontem à noite, depois do jantar.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "¿Qué comió?",
+    "pt": "O que você comeu?",
+    "opcoes": [
+     {
+      "t": "Creo que fue el pescado de anoche.",
+      "pt": "Acho que foi o peixe de ontem à noite.",
+      "vai": "d"
+     },
+     {
+      "t": "Comí pescado en el mercado.",
+      "pt": "Comi peixe no mercado.",
+      "vai": "d"
+     },
+     {
+      "t": "Tengo comido mucho pescado.",
+      "pt": "Tenho comido muito peixe.",
+      "vai": "d",
+      "quase": "Comí mucho pescado.",
+      "motivo": "O que aconteceu ontem é comí; e tengo nunca vai com comido."
+     }
+    ]
+   },
+   "d": {
+    "t": "Ya veo. ¿Tiene alergia a algún medicamento?",
+    "pt": "Entendi. Tem alergia a algum remédio?",
+    "livre": {
+     "pede": "Diga que você não tem alergia a nada.",
+     "aceita": [
+      "no soy alérgico",
+      "no soy alérgica",
+      "no tengo alergia",
+      "no tengo alergias",
+      "no tengo ninguna alergia",
+      "a nada",
+      "ninguno",
+      "ninguna"
+     ],
+     "recusa": [
+      "sí soy",
+      "sí tengo"
+     ],
+     "modelo": "No, no tengo alergia a nada.",
+     "vai": "e"
+    }
+   },
+   "e": {
+    "t": "Bien. Este sobre es para no perder líquidos: va con agua. Y hoy, comida suave.",
+    "pt": "Certo. Este sachê é para não perder líquido: vai com água. E hoje, comida leve.",
+    "opcoes": [
+     {
+      "t": "¿Yo puedo comer lo arroz?",
+      "pt": "Posso comer o arroz?",
+      "vai": "f",
+      "quase": "¿Puedo comer arroz?",
+      "motivo": "Arroz não leva lo; e o yo aqui sobra."
+     },
+     {
+      "t": "Entendido. ¿Cuánto cuesta?",
+      "pt": "Entendi. Quanto custa?",
+      "vai": "g"
+     },
+     {
+      "t": "¿Puedo comer arroz?",
+      "pt": "Posso comer arroz?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Sí, arroz y pollo sin grasa. Si mañana sigue mal, vaya al médico.",
+    "pt": "Pode, arroz e frango sem gordura. Se amanhã continuar mal, vá ao médico.",
+    "fim": true
+   },
+   "g": {
+    "t": "Dos dólares. Si mañana sigue mal, vaya al médico.",
+    "pt": "Dois dólares. Se amanhã continuar mal, vá ao médico.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-trem",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "titulo": "Ônibus para outra cidade",
+  "voz": "m",
+  "papel": "Você está na rodoviária de Oaxaca e quer ir a Puebla ainda hoje.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Buenas tardes, ¿a dónde viaja?",
+    "pt": "Boa tarde, para onde vai viajar?",
+    "opcoes": [
+     {
+      "t": "Un pasaje en Puebla, hoy.",
+      "pt": "Uma passagem para Puebla, hoje.",
+      "vai": "b",
+      "quase": "Un boleto a Puebla para hoy, por favor.",
+      "motivo": "Destino leva a. E, no México, passagem é boleto."
+     },
+     {
+      "t": "Un boleto a Puebla para hoy, por favor.",
+      "pt": "Uma passagem para Puebla para hoje, por favor.",
+      "vai": "b"
+     },
+     {
+      "t": "A Puebla, hoy. ¿A qué hora sale el próximo?",
+      "pt": "Para Puebla, hoje. A que horas sai o próximo?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Hay uno a las cuatro y otro a las seis y media.",
+    "pt": "Tem um às quatro e outro às seis e meia.",
+    "opcoes": [
+     {
+      "t": "El de las cuatro, por favor.",
+      "pt": "O das quatro, por favor.",
+      "vai": "c"
+     },
+     {
+      "t": "El de cuatro horas.",
+      "pt": "O de quatro horas.",
+      "vai": "c",
+      "quase": "El de las cuatro, por favor.",
+      "motivo": "Hora do relógio leva las; “de cuatro horas” é quanto dura."
+     },
+     {
+      "t": "¿Cuál es más rápido?",
+      "pt": "Qual é mais rápido?",
+      "vai": "b2"
+     }
+    ]
+   },
+   "b2": {
+    "t": "El de las cuatro. Llega una hora antes porque es directo.",
+    "pt": "O das quatro. Chega uma hora antes porque é direto.",
+    "opcoes": [
+     {
+      "t": "Entonces ese, por favor.",
+      "pt": "Então esse, por favor.",
+      "vai": "c"
+     },
+     {
+      "t": "Perfecto, quiero ese.",
+      "pt": "Perfeito, quero esse.",
+      "vai": "c"
+     },
+     {
+      "t": "Entonces es más rápido do que el otro. Ese.",
+      "pt": "Então é mais rápido do que o outro. Esse.",
+      "vai": "c",
+      "quase": "Entonces es más rápido que el otro. Ese.",
+      "motivo": "“Do que” é só que."
+     }
+    ]
+   },
+   "c": {
+    "t": "¿Solo ida o redondo?",
+    "pt": "Só ida ou ida e volta?",
+    "livre": {
+     "pede": "Peça só a ida.",
+     "aceita": [
+      "ida",
+      "sencillo"
+     ],
+     "recusa": [
+      "ida y vuelta",
+      "redondo",
+      "no quiero solo"
+     ],
+     "modelo": "Solo ida, por favor.",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Son quinientos veinte pesos. ¿Ventana o pasillo?",
+    "pt": "São quinhentos e vinte pesos. Janela ou corredor?",
+    "opcoes": [
+     {
+      "t": "Ventana, por favor.",
+      "pt": "Janela, por favor.",
+      "vai": "e"
+     },
+     {
+      "t": "Pasillo, si se puede.",
+      "pt": "Corredor, se der.",
+      "vai": "e"
+     },
+     {
+      "t": "Janela, por favor.",
+      "pt": "Janela, por favor.",
+      "vai": "e",
+      "quase": "Ventana, por favor.",
+      "motivo": "A palavra “janela” não existe em espanhol: é ventana."
+     }
+    ]
+   },
+   "e": {
+    "t": "Listo, asiento catorce. Sale del andén tres.",
+    "pt": "Pronto, lugar catorze. Sai da plataforma três.",
+    "opcoes": [
+     {
+      "t": "¿El andén tres está aquí abajo?",
+      "pt": "A plataforma três fica aqui embaixo?",
+      "vai": "f"
+     },
+     {
+      "t": "¿Dónde tiene el andén tres?",
+      "pt": "Onde tem a plataforma três?",
+      "vai": "f",
+      "quase": "¿Dónde está el andén tres?",
+      "motivo": "Para achar uma certa plataforma: dónde está."
+     },
+     {
+      "t": "Gracias. ¿Dónde está el andén tres?",
+      "pt": "Obrigado. Onde fica a plataforma três?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Aquí a la izquierda, pasando la cafetería. ¡Buen viaje!",
+    "pt": "Aqui à esquerda, depois da lanchonete. Boa viagem!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-convite",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "titulo": "Recusar sem magoar",
+  "voz": "f",
+  "papel": "Uma colega do trabalho, em Santiago, convida você para jantar, mas nesse dia você não pode.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "¡Hola! El jueves hago una cena en mi casa. ¿Quieres venir?",
+    "pt": "Oi! Na quinta vou fazer um jantar na minha casa. Quer vir?",
+    "opcoes": [
+     {
+      "t": "¡Ay, gracias! Pero el jueves no puedo.",
+      "pt": "Ai, obrigado! Mas na quinta eu não posso.",
+      "vai": "b"
+     },
+     {
+      "t": "No puedo.",
+      "pt": "Não posso.",
+      "vai": "b",
+      "quase": "¡Ay, gracias! Pero el jueves no puedo.",
+      "motivo": "Só “no puedo” soa seco: agradeça o convite antes."
+     },
+     {
+      "t": "Me encantaría, pero el jueves tengo clase.",
+      "pt": "Eu adoraria, mas na quinta eu tenho aula.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "¡Qué pena! ¿Y el sábado? Puedo cambiar el día.",
+    "pt": "Que pena! E no sábado? Posso mudar o dia.",
+    "opcoes": [
+     {
+      "t": "El sábado me queda perfecto.",
+      "pt": "Sábado para mim é perfeito.",
+      "vai": "c"
+     },
+     {
+      "t": "En el sábado puedo.",
+      "pt": "No sábado eu posso.",
+      "vai": "c",
+      "quase": "El sábado sí puedo.",
+      "motivo": "“No sábado” é el sábado, sem en."
+     },
+     {
+      "t": "¿De verdad? El sábado sí puedo.",
+      "pt": "Sério? No sábado eu posso.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "¡Genial! El sábado a las ocho, entonces.",
+    "pt": "Ótimo! No sábado às oito, então.",
+    "livre": {
+     "pede": "Pergunte o que você pode levar.",
+     "aceita": [
+      "llevo",
+      "llevar",
+      "lleve",
+      "qué te llevo",
+      "qué compro",
+      "necesitas algo",
+      "hace falta algo"
+     ],
+     "recusa": [
+      "no quiero llevar",
+      "no voy a llevar",
+      "no puedo llevar"
+     ],
+     "modelo": "¿Qué puedo llevar?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "No, nada... Bueno, un postre, si quieres.",
+    "pt": "Não, nada... Bom, uma sobremesa, se você quiser.",
+    "opcoes": [
+     {
+      "t": "¿Ustedes gustan de chocolate?",
+      "pt": "Vocês gostam de chocolate?",
+      "vai": "e2",
+      "quase": "¿Les gusta el chocolate?",
+      "motivo": "Quem agrada é o chocolate: les gusta el."
+     },
+     {
+      "t": "Perfecto. Llevo una torta de chocolate.",
+      "pt": "Perfeito. Levo um bolo de chocolate.",
+      "vai": "e"
+     },
+     {
+      "t": "Claro. ¿Les gusta el chocolate?",
+      "pt": "Claro. Vocês gostam de chocolate?",
+      "vai": "e2"
+     }
+    ]
+   },
+   "e": {
+    "t": "¡Qué rico! ¿Sabes cómo llegar?",
+    "pt": "Que delícia! Você sabe chegar?",
+    "opcoes": [
+     {
+      "t": "No. ¿Tú me manda la dirección?",
+      "pt": "Não. Você me manda o endereço?",
+      "vai": "f",
+      "quase": "No. ¿Me mandas la dirección?",
+      "motivo": "Com tú, o verbo termina em -s: mandas."
+     },
+     {
+      "t": "Más o menos. ¿Está cerca del metro?",
+      "pt": "Mais ou menos. Fica perto do metrô?",
+      "vai": "f"
+     },
+     {
+      "t": "No. ¿Me mandas la dirección?",
+      "pt": "Não. Você me manda o endereço?",
+      "vai": "f"
+     }
+    ]
+   },
+   "e2": {
+    "t": "¡Nos encanta! ¿Sabes cómo llegar?",
+    "pt": "A gente adora! Você sabe chegar?",
+    "opcoes": [
+     {
+      "t": "No. ¿Me mandas la dirección?",
+      "pt": "Não. Você me manda o endereço?",
+      "vai": "f"
+     },
+     {
+      "t": "¿Es cerca del metro?",
+      "pt": "É perto do metrô?",
+      "vai": "f",
+      "quase": "¿Está cerca del metro?",
+      "motivo": "Lugar da casa pede está."
+     },
+     {
+      "t": "¿Está cerca del metro?",
+      "pt": "Fica perto do metrô?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Está al lado de la estación Baquedano. Te mando el mapa. ¡Nos vemos!",
+    "pt": "Fica do lado da estação Baquedano. Te mando o mapa. Até lá!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-conserto",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "titulo": "O chuveiro sem água quente",
+  "voz": "m",
+  "papel": "Você mora num apartamento alugado em Quito, está sem água quente e liga para o dono.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "¿Aló?",
+    "pt": "Alô?",
+    "opcoes": [
+     {
+      "t": "Buenos días, don Jorge. Soy del apartamento 3B.",
+      "pt": "Bom dia, seu Jorge. Aqui é do apartamento 3B.",
+      "vai": "b"
+     },
+     {
+      "t": "Aquí es del 3B.",
+      "pt": "Aqui é do 3B.",
+      "vai": "b",
+      "quase": "Buenos días, soy del 3B.",
+      "motivo": "No telefone, quem fala diz soy."
+     },
+     {
+      "t": "Buenos días. ¿Hablo con don Jorge? Llamo del 3B.",
+      "pt": "Bom dia. É o seu Jorge? Estou ligando do 3B.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Ah, sí, buenos días. ¿Pasó algo?",
+    "pt": "Ah, sim, bom dia. Aconteceu alguma coisa?",
+    "opcoes": [
+     {
+      "t": "Sí, no tiene agua caliente.",
+      "pt": "Aconteceu, não tem água quente.",
+      "vai": "c",
+      "quase": "Sí, no hay agua caliente.",
+      "motivo": "“Não tem”, de existir, é no hay."
+     },
+     {
+      "t": "Sí, no hay agua caliente desde ayer.",
+      "pt": "Aconteceu, estou sem água quente desde ontem.",
+      "vai": "c"
+     },
+     {
+      "t": "Sí, la ducha no calienta.",
+      "pt": "Aconteceu, o chuveiro não esquenta.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "¿Y en la cocina? ¿Ahí sale caliente?",
+    "pt": "E na cozinha? Lá sai quente?",
+    "opcoes": [
+     {
+      "t": "No, también no.",
+      "pt": "Não, também não.",
+      "vai": "d",
+      "quase": "No, tampoco.",
+      "motivo": "“Também não” é uma palavra só: tampoco."
+     },
+     {
+      "t": "No, tampoco.",
+      "pt": "Não, também não.",
+      "vai": "d"
+     },
+     {
+      "t": "En la cocina tampoco hay.",
+      "pt": "Na cozinha também não tem.",
+      "vai": "d"
+     }
+    ]
+   },
+   "d": {
+    "t": "Entonces es el calentador. Puedo mandar a alguien.",
+    "pt": "Então é o aquecedor. Posso mandar alguém.",
+    "livre": {
+     "pede": "Pergunte se a pessoa pode vir hoje.",
+     "aceita": [
+      "hoy"
+     ],
+     "recusa": [
+      "hoy no puedo"
+     ],
+     "modelo": "¿Puede venir hoy?",
+     "vai": "e"
+    }
+   },
+   "e": {
+    "t": "Hoy, a las cinco. ¿Va a estar en casa?",
+    "pt": "Hoje, às cinco. Vai estar em casa?",
+    "opcoes": [
+     {
+      "t": "Sí, a esa hora estoy.",
+      "pt": "Vou, a essa hora eu estou.",
+      "vai": "f"
+     },
+     {
+      "t": "Llego en casa a las cinco y media.",
+      "pt": "Chego em casa às cinco e meia.",
+      "vai": "g",
+      "quase": "Llego a casa a las cinco y media.",
+      "motivo": "Llegar leva a: llegar a casa."
+     },
+     {
+      "t": "Llego a casa a las cinco y media. ¿Puede ser a las seis?",
+      "pt": "Chego em casa às cinco e meia. Pode ser às seis?",
+      "vai": "g"
+     }
+    ]
+   },
+   "f": {
+    "t": "Perfecto. A las cinco está el técnico ahí. Gracias por avisar.",
+    "pt": "Perfeito. Às cinco o técnico está aí. Obrigado por avisar.",
+    "fim": true
+   },
+   "g": {
+    "t": "A las seis, entonces. Yo le aviso al técnico. Gracias.",
+    "pt": "Às seis, então. Eu aviso o técnico. Obrigado.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-atraso",
+  "nivel": "B1",
+  "capacidade": "problema",
+  "titulo": "Você vai chegar atrasado",
+  "voz": "f",
+  "papel": "O metrô parou na Cidade do México, você tem uma reunião às nove e liga para a sua chefe.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "¿Bueno? ¿Ya vienes? La reunión empieza en diez minutos.",
+    "pt": "Alô? Você já está vindo? A reunião começa em dez minutos.",
+    "opcoes": [
+     {
+      "t": "Todavía estoy en el metro. Lleva veinte minutos parado.",
+      "pt": "Ainda estou no metrô. Está parado há vinte minutos.",
+      "vai": "b"
+     },
+     {
+      "t": "Perdón, voy a llegar tarde. Se paró el metro.",
+      "pt": "Desculpe, vou chegar atrasado. O metrô parou.",
+      "vai": "b"
+     },
+     {
+      "t": "Estoy en el metro desde veinte minutos.",
+      "pt": "Estou no metrô há vinte minutos.",
+      "vai": "b",
+      "quase": "Estoy en el metro desde hace veinte minutos.",
+      "motivo": "Duração pede desde hace."
+     }
+    ]
+   },
+   "b": {
+    "t": "Ay, no. ¿Y cuánto crees que te vas a tardar?",
+    "pt": "Ai, não. E quanto você acha que vai demorar?",
+    "opcoes": [
+     {
+      "t": "Si vuelve a funcionar pronto, media hora.",
+      "pt": "Se voltar a funcionar logo, meia hora.",
+      "vai": "c"
+     },
+     {
+      "t": "No sé. Cuando salga del metro, te aviso.",
+      "pt": "Não sei. Quando eu sair do metrô, te aviso.",
+      "vai": "c"
+     },
+     {
+      "t": "Cuando salir del metro, te aviso.",
+      "pt": "Quando eu sair do metrô, te aviso.",
+      "vai": "c",
+      "quase": "Cuando salga del metro, te aviso.",
+      "motivo": "“Quando eu sair” é cuando salga."
+     }
+    ]
+   },
+   "c": {
+    "t": "Bueno. El cliente ya llegó. ¿Qué hacemos?",
+    "pt": "Certo. O cliente já chegou. O que a gente faz?",
+    "livre": {
+     "pede": "Sugira começar sem você.",
+     "aceita": [
+      "empiecen",
+      "empieza",
+      "empezar",
+      "comiencen",
+      "comienza",
+      "comenzar",
+      "sin mí"
+     ],
+     "recusa": [
+      "no empiecen",
+      "no empieces",
+      "no comiencen",
+      "no empezar"
+     ],
+     "modelo": "Empiecen sin mí, por favor.",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Está bien. ¿Y la presentación? La tienes tú.",
+    "pt": "Está bem. E a apresentação? Está com você.",
+    "opcoes": [
+     {
+      "t": "Te la mando ahora mismo por correo.",
+      "pt": "Te mando agora mesmo por e-mail.",
+      "vai": "e"
+     },
+     {
+      "t": "Ya le la mandé a Luis.",
+      "pt": "Já mandei para o Luis.",
+      "vai": "e",
+      "quase": "Ya se la mandé a Luis.",
+      "motivo": "Le + la vira se la."
+     },
+     {
+      "t": "Está en la carpeta del proyecto. Ya se la mandé a Luis también.",
+      "pt": "Está na pasta do projeto. Já mandei para o Luis também.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Ya la vi. Perfecto, empiezo yo y tú sigues cuando llegues.",
+    "pt": "Já vi. Perfeito, eu começo e você continua quando chegar.",
+    "opcoes": [
+     {
+      "t": "Gracias, te debo una.",
+      "pt": "Obrigado, te devo uma.",
+      "vai": "f"
+     },
+     {
+      "t": "Gracias para tu ayuda.",
+      "pt": "Obrigado pela sua ajuda.",
+      "vai": "f",
+      "quase": "Gracias por tu ayuda.",
+      "motivo": "O motivo do obrigado leva por."
+     },
+     {
+      "t": "Mil gracias. Perdón por el problema.",
+      "pt": "Muito obrigado. Desculpe o transtorno.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "No te preocupes, a todos nos pasa. ¡Suerte con el metro!",
+    "pt": "Não se preocupe, acontece com todo mundo. Boa sorte com o metrô!",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-entrevista",
+  "nivel": "B1",
+  "capacidade": "entrevista",
+  "titulo": "Entrevista numa loja",
+  "voz": "m",
+  "papel": "Você está numa entrevista de emprego para uma livraria em Buenos Aires. O gerente trata você por usted.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Gracias por venir. Cuénteme, ¿a qué se dedica ahora?",
+    "pt": "Obrigado por vir. Conte: o que você faz hoje?",
+    "opcoes": [
+     {
+      "t": "Trabajo en una tienda de ropa desde hace dos años.",
+      "pt": "Trabalho numa loja de roupas há dois anos.",
+      "vai": "b"
+     },
+     {
+      "t": "Atiendo al público en una tienda, y también manejo la caja.",
+      "pt": "Atendo o público numa loja e também cuido do caixa.",
+      "vai": "b"
+     },
+     {
+      "t": "Trabajo en una tienda desde dos años.",
+      "pt": "Trabalho numa loja há dois anos.",
+      "vai": "b",
+      "quase": "Trabajo en una tienda desde hace dos años.",
+      "motivo": "Duração até agora: desde hace."
+     }
+    ]
+   },
+   "b": {
+    "t": "Bien. ¿Y por qué una librería?",
+    "pt": "Certo. E por que uma livraria?",
+    "opcoes": [
+     {
+      "t": "Porque me gusta el trato con la gente, y los libros más todavía.",
+      "pt": "Porque gosto de lidar com gente, e de livros mais ainda.",
+      "vai": "c"
+     },
+     {
+      "t": "Porque leo mucho y me gusta recomendar libros.",
+      "pt": "Porque leio muito e gosto de recomendar livros.",
+      "vai": "c"
+     },
+     {
+      "t": "Porque yo gusto mucho de leer.",
+      "pt": "Porque gosto muito de ler.",
+      "vai": "c",
+      "quase": "Porque me gusta mucho leer.",
+      "motivo": "“Gosto de ler” é me gusta leer."
+     }
+    ]
+   },
+   "c": {
+    "t": "¿Ha tenido que atender a un cliente enojado?",
+    "pt": "Você já teve que atender um cliente bravo?",
+    "opcoes": [
+     {
+      "t": "Sí, varias veces. Primero lo escucho, y después busco una solución.",
+      "pt": "Já, várias vezes. Primeiro eu escuto, e depois procuro uma solução.",
+      "vai": "d"
+     },
+     {
+      "t": "Sí. Una vez una señora quería cambiar un vestido sin el ticket, y lo resolvimos.",
+      "pt": "Já. Uma vez uma senhora queria trocar um vestido sem a nota, e a gente resolveu.",
+      "vai": "d"
+     },
+     {
+      "t": "Sí, escuché él y resolví.",
+      "pt": "Já, escutei ele e resolvi.",
+      "vai": "d",
+      "quase": "Sí, lo escuché y lo resolví.",
+      "motivo": "“Escutei ele” é lo escuché."
+     }
+    ]
+   },
+   "d": {
+    "t": "Me parece muy bien. ¿Puede trabajar los sábados?",
+    "pt": "Acho ótimo. Pode trabalhar aos sábados?",
+    "opcoes": [
+     {
+      "t": "Sí, puedo trabajar en los sábados.",
+      "pt": "Posso trabalhar aos sábados.",
+      "vai": "e",
+      "quase": "Sí, puedo trabajar los sábados.",
+      "motivo": "“Aos sábados” é los sábados, sem en."
+     },
+     {
+      "t": "Sí, los sábados no tengo problema.",
+      "pt": "Posso, aos sábados não tem problema.",
+      "vai": "e"
+     },
+     {
+      "t": "Sí, siempre que tenga libre otro día.",
+      "pt": "Posso, desde que eu tenha folga em outro dia.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Perfecto. ¿Tiene alguna pregunta?",
+    "pt": "Perfeito. Tem alguma pergunta?",
+    "livre": {
+     "pede": "Pergunte quando vão dar a resposta.",
+     "aceita": [
+      "cuándo",
+      "para cuándo",
+      "qué día",
+      "en cuánto",
+      "en cuántos",
+      "cuánto tarda",
+      "cuánto demora"
+     ],
+     "recusa": [
+      "no tengo"
+     ],
+     "modelo": "Sí. ¿Cuándo van a dar una respuesta?",
+     "vai": "f"
+    }
+   },
+   "f": {
+    "t": "La semana que viene lo llamamos. Gracias por su tiempo.",
+    "pt": "Na semana que vem a gente liga. Obrigado pelo seu tempo.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-devolucao",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "titulo": "Devolver um presente",
+  "voz": "f",
+  "papel": "Você ganhou uma jaqueta que não serviu e vai trocar na loja, em Montevidéu.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Buenas tardes. ¿En qué puedo ayudar?",
+    "pt": "Boa tarde. Em que posso ajudar?",
+    "opcoes": [
+     {
+      "t": "Buenas. Quisiera cambiar esta campera por una talla más grande.",
+      "pt": "Boa tarde. Eu gostaria de trocar esta jaqueta por um tamanho maior.",
+      "vai": "b"
+     },
+     {
+      "t": "Quiero trocar esta campera.",
+      "pt": "Quero trocar esta jaqueta.",
+      "vai": "b",
+      "quase": "Quisiera cambiar esta campera, por favor.",
+      "motivo": "Trocar uma compra é cambiar; quisiera deixa o pedido mais gentil."
+     },
+     {
+      "t": "Hola. Me regalaron esta campera y me queda chica. ¿La puedo cambiar?",
+      "pt": "Oi. Ganhei esta jaqueta de presente e ficou pequena. Posso trocar?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Claro. ¿Tiene la boleta?",
+    "pt": "Claro. Está com a nota?",
+    "opcoes": [
+     {
+      "t": "No, es un regalo. Pero tiene la etiqueta.",
+      "pt": "Não, foi presente. Mas está com a etiqueta.",
+      "vai": "c"
+     },
+     {
+      "t": "No, pero ella tiene la etiqueta todavía.",
+      "pt": "Não, mas ela ainda tem a etiqueta.",
+      "vai": "c",
+      "quase": "No, pero todavía tiene la etiqueta.",
+      "motivo": "Coisa não vira ella no começo da frase: basta o verbo."
+     },
+     {
+      "t": "Tengo una foto de la boleta en el celular.",
+      "pt": "Tenho uma foto da nota no celular.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Con eso alcanza. Pero esa campera no la tengo en grande.",
+    "pt": "Isso basta. Mas essa jaqueta eu não tenho em tamanho grande.",
+    "livre": {
+     "pede": "Pergunte se podem devolver o dinheiro.",
+     "aceita": [
+      "dinero",
+      "plata",
+      "reembolso",
+      "devuelve",
+      "devuelven",
+      "devolver",
+      "devolución"
+     ],
+     "recusa": [
+      "no quiero el dinero",
+      "no quiero la plata",
+      "no quiero dinero"
+     ],
+     "modelo": "¿Me pueden devolver el dinero?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "El dinero no, porque es un regalo. Le puedo dar un vale por el mismo valor.",
+    "pt": "O dinheiro não, porque é presente. Posso dar um vale no mesmo valor.",
+    "opcoes": [
+     {
+      "t": "Está bien. ¿Hasta cuándo lo puedo usar?",
+      "pt": "Está bem. Até quando posso usar?",
+      "vai": "e"
+     },
+     {
+      "t": "Está bien. ¿Hasta cuándo puedo usar él?",
+      "pt": "Está bem. Até quando posso usar ele?",
+      "vai": "e",
+      "quase": "Está bien. ¿Hasta cuándo puedo usarlo?",
+      "motivo": "“Usar ele” é usarlo."
+     },
+     {
+      "t": "De acuerdo. ¿Y sirve para cualquier cosa de la tienda?",
+      "pt": "Tudo bem. E serve para qualquer coisa da loja?",
+      "vai": "e2"
+     }
+    ]
+   },
+   "e": {
+    "t": "Tiene seis meses. ¿Se lo hago a su nombre?",
+    "pt": "Vale por seis meses. Faço no seu nome?",
+    "opcoes": [
+     {
+      "t": "Sí, a mi nombre, por favor.",
+      "pt": "Faça, no meu nome, por favor.",
+      "vai": "f"
+     },
+     {
+      "t": "Sí, en el mi nombre.",
+      "pt": "Faça, no meu nome.",
+      "vai": "f",
+      "quase": "Sí, a mi nombre.",
+      "motivo": "Documento é feito a mi nombre, sem el."
+     },
+     {
+      "t": "Sí, por favor. Aquí está mi documento.",
+      "pt": "Faça, por favor. Aqui está o meu documento.",
+      "vai": "f"
+     }
+    ]
+   },
+   "e2": {
+    "t": "Sí, para todo, y dura seis meses. ¿Se lo hago a su nombre?",
+    "pt": "Serve, para tudo, e vale por seis meses. Faço no seu nome?",
+    "opcoes": [
+     {
+      "t": "Perfecto, a mi nombre.",
+      "pt": "Perfeito, no meu nome.",
+      "vai": "f"
+     },
+     {
+      "t": "Sí, en mi nombre.",
+      "pt": "Faça, no meu nome.",
+      "vai": "f",
+      "quase": "Sí, a mi nombre.",
+      "motivo": "Documento se faz a mi nombre, e não en."
+     },
+     {
+      "t": "Sí, a mi nombre, por favor.",
+      "pt": "Faça, no meu nome, por favor.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Aquí tiene. No lo pierda, que no hacemos copia.",
+    "pt": "Aqui está. Não perca, que não fazemos segunda via.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-opiniao",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "titulo": "Discordar com jeito",
+  "voz": "m",
+  "papel": "Um amigo de Medellín acha que a viagem de fim de ano tem que ser de carro. Você prefere ir de avião.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Yo digo que vayamos en carro. Es más barato, ¿no?",
+    "pt": "Eu acho que a gente devia ir de carro. É mais barato, não é?",
+    "opcoes": [
+     {
+      "t": "No estoy tan seguro. ¿Y la gasolina y los peajes?",
+      "pt": "Não tenho tanta certeza. E a gasolina e os pedágios?",
+      "vai": "b"
+     },
+     {
+      "t": "No estoy de acuerdo.",
+      "pt": "Não concordo.",
+      "vai": "b",
+      "quase": "Puede ser, pero yo lo veo distinto.",
+      "motivo": "Entre amigos, “no estoy de acuerdo” sozinho soa duro: reconheça um ponto antes."
+     },
+     {
+      "t": "Puede ser, pero son catorce horas.",
+      "pt": "Pode ser, mas são catorze horas.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "Bueno, pero manejamos entre los dos. Y paramos donde queramos.",
+    "pt": "Bom, mas a gente se reveza no volante. E a gente para onde quiser.",
+    "opcoes": [
+     {
+      "t": "Tienes razón en eso. Pero vamos a llegar muertos de cansancio.",
+      "pt": "Nisso você tem razão. Mas a gente vai chegar morto de cansaço.",
+      "vai": "c"
+     },
+     {
+      "t": "Eso sí, lo bueno del carro es la libertad.",
+      "pt": "Isso é verdade, o bom do carro é a liberdade.",
+      "vai": "c"
+     },
+     {
+      "t": "El bueno del carro es la libertad.",
+      "pt": "O bom do carro é a liberdade.",
+      "vai": "c",
+      "quase": "Lo bueno del carro es la libertad.",
+      "motivo": "“A parte boa” é lo bueno."
+     }
+    ]
+   },
+   "c": {
+    "t": "¿Entonces qué propones?",
+    "pt": "Então o que você propõe?",
+    "livre": {
+     "pede": "Sugira ir de avião.",
+     "aceita": [
+      "avión",
+      "volar",
+      "volamos",
+      "volemos",
+      "volando",
+      "vuelo",
+      "vuelos"
+     ],
+     "recusa": [
+      "no en avión",
+      "avión no",
+      "no vayamos en avión"
+     ],
+     "modelo": "¿Y si vamos en avión?",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "¿En avión? En diciembre los pasajes están carísimos.",
+    "pt": "De avião? Em dezembro as passagens estão caríssimas.",
+    "opcoes": [
+     {
+      "t": "Si compramos ahora, no son tan caros.",
+      "pt": "Se a gente comprar agora, não são tão caras.",
+      "vai": "e"
+     },
+     {
+      "t": "Ya miré: hay uno barato si salimos el martes.",
+      "pt": "Já olhei: tem uma barata se a gente sair na terça.",
+      "vai": "e"
+     },
+     {
+      "t": "Si comprarmos ahora, no son caros.",
+      "pt": "Se comprarmos agora, não são caras.",
+      "vai": "e",
+      "quase": "Si compramos ahora, no son caros.",
+      "motivo": "Depois de si, presente: compramos."
+     }
+    ]
+   },
+   "e": {
+    "t": "Mmm. ¿Y allá cómo nos movemos?",
+    "pt": "Hum. E lá como a gente se vira?",
+    "opcoes": [
+     {
+      "t": "No necesitamos carro, pero buenos zapatos.",
+      "pt": "Não precisamos de carro, e sim de bons sapatos.",
+      "vai": "f",
+      "quase": "No necesitamos carro, sino buenos zapatos.",
+      "motivo": "Aqui se corrige o “não”: sino."
+     },
+     {
+      "t": "Alquilamos un carro solo dos días.",
+      "pt": "A gente aluga um carro só por dois dias.",
+      "vai": "f"
+     },
+     {
+      "t": "No hace falta carro, sino ganas de caminar.",
+      "pt": "Não precisa de carro, e sim de vontade de andar.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Bueno, me convenciste. Pero la música la pongo yo.",
+    "pt": "Tá bom, você me convenceu. Mas a música quem põe sou eu.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-aluguel",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "titulo": "Alugar um quarto",
+  "voz": "f",
+  "papel": "Você foi ver um quarto para alugar em Guadalajara e conversa com a dona.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Este es el cuarto. La renta es de cuatro mil pesos al mes.",
+    "pt": "Este é o quarto. O aluguel é de quatro mil pesos por mês.",
+    "opcoes": [
+     {
+      "t": "Es bonito. ¿Qué incluye la renta?",
+      "pt": "É bonito. O que o aluguel inclui?",
+      "vai": "b"
+     },
+     {
+      "t": "¿Tiene internet incluso?",
+      "pt": "Tem internet inclusa?",
+      "vai": "b",
+      "quase": "¿El internet está incluido?",
+      "motivo": "Incluso em espanhol é “até mesmo”; o que vem junto é incluido."
+     },
+     {
+      "t": "Me gusta. ¿La luz y el internet están incluidos?",
+      "pt": "Gostei. A luz e a internet estão incluídas?",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "El internet sí. La luz se divide entre las tres personas.",
+    "pt": "A internet, sim. A luz se divide entre as três pessoas.",
+    "livre": {
+     "pede": "Pergunte se precisa pagar depósito.",
+     "aceita": [
+      "depósito",
+      "garantía",
+      "fianza",
+      "por adelantado"
+     ],
+     "recusa": [
+      "no voy a pagar",
+      "no pago"
+     ],
+     "modelo": "¿Hay que pagar un depósito?",
+     "vai": "c"
+    }
+   },
+   "c": {
+    "t": "Sí, un mes. Se lo devuelvo cuando se vaya, si todo está bien.",
+    "pt": "Sim, um mês. Devolvo quando você for embora, se estiver tudo certo.",
+    "opcoes": [
+     {
+      "t": "De acuerdo. ¿Por cuánto tiempo es el contrato?",
+      "pt": "Tudo bem. De quanto tempo é o contrato?",
+      "vai": "d"
+     },
+     {
+      "t": "¿Eso queda por escrito en el contrato?",
+      "pt": "Isso fica por escrito no contrato?",
+      "vai": "d"
+     },
+     {
+      "t": "¿Usted va a me devolver todo?",
+      "pt": "A senhora vai me devolver tudo?",
+      "vai": "d",
+      "quase": "¿Usted me va a devolver todo?",
+      "motivo": "O me vem antes de va ou colado: devolverme."
+     }
+    ]
+   },
+   "d": {
+    "t": "Todo está en el contrato: seis meses y el depósito. ¿Para cuándo lo necesita?",
+    "pt": "Está tudo no contrato: seis meses e o depósito. Para quando você precisa?",
+    "opcoes": [
+     {
+      "t": "Lo antes posible. Estoy en un hotel.",
+      "pt": "O quanto antes. Estou num hotel.",
+      "vai": "e"
+     },
+     {
+      "t": "Para el primero de marzo.",
+      "pt": "Para primeiro de março.",
+      "vai": "e"
+     },
+     {
+      "t": "Por el primero de marzo.",
+      "pt": "Para primeiro de março.",
+      "vai": "e",
+      "quase": "Para el primero de marzo.",
+      "motivo": "Prazo leva para."
+     }
+    ]
+   },
+   "e": {
+    "t": "Perfecto. Necesito una identificación y un comprobante de ingresos.",
+    "pt": "Perfeito. Preciso de um documento e de um comprovante de renda.",
+    "opcoes": [
+     {
+      "t": "Le los mando hoy.",
+      "pt": "Mando hoje para a senhora.",
+      "vai": "f",
+      "quase": "Se los mando hoy.",
+      "motivo": "Le + los vira se los."
+     },
+     {
+      "t": "Tengo mi pasaporte y mi contrato de trabajo. ¿Sirven?",
+      "pt": "Tenho o passaporte e o contrato de trabalho. Servem?",
+      "vai": "f"
+     },
+     {
+      "t": "Se los mando hoy por correo.",
+      "pt": "Mando hoje para a senhora por e-mail.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Muy bien. Cuando los reciba, firmamos.",
+    "pt": "Muito bem. Quando eu receber, a gente assina.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-negociar",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "titulo": "Negociar um prazo",
+  "voz": "m",
+  "papel": "Você faz sites por conta própria, e um cliente de Lima quer tudo em duas semanas. Você precisa de quatro.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Necesitamos la página lista en dos semanas. ¿Se puede?",
+    "pt": "Precisamos da página pronta em duas semanas. Dá?",
+    "opcoes": [
+     {
+      "t": "Es muy justo. ¿Por qué necesita que esté en dos semanas?",
+      "pt": "É muito apertado. Por que precisa que esteja pronta em duas semanas?",
+      "vai": "b2"
+     },
+     {
+      "t": "Imposible.",
+      "pt": "Impossível.",
+      "vai": "b",
+      "quase": "En dos semanas es difícil, pero le propongo algo.",
+      "motivo": "Um “impossível” seco fecha a conversa: ofereça uma saída."
+     },
+     {
+      "t": "Completa, no. En dos semanas podría entregarle la primera parte.",
+      "pt": "Completa, não. Em duas semanas eu poderia entregar a primeira parte.",
+      "vai": "b"
+     }
+    ]
+   },
+   "b": {
+    "t": "¿Qué incluiría esa primera parte?",
+    "pt": "O que essa primeira parte incluiria?",
+    "opcoes": [
+     {
+      "t": "La portada, los productos y el contacto.",
+      "pt": "A página inicial, os produtos e o contato.",
+      "vai": "c"
+     },
+     {
+      "t": "Lo más importante: que los clientes puedan ver los precios y escribirles.",
+      "pt": "O mais importante: que os clientes possam ver os preços e escrever para vocês.",
+      "vai": "c"
+     },
+     {
+      "t": "El más importante: los productos y el contacto.",
+      "pt": "O mais importante: os produtos e o contato.",
+      "vai": "c",
+      "quase": "Lo más importante: los productos y el contacto.",
+      "motivo": "“A parte mais importante” é lo más importante."
+     }
+    ]
+   },
+   "b2": {
+    "t": "Porque tenemos una feria el día veinte y queremos mostrarla.",
+    "pt": "Porque temos uma feira no dia vinte e queremos mostrar.",
+    "opcoes": [
+     {
+      "t": "Si es para la feria, podría tener lista una versión corta.",
+      "pt": "Se é para a feira, eu poderia deixar pronta uma versão curta.",
+      "vai": "c"
+     },
+     {
+      "t": "Si sería para la feria, haría una parte.",
+      "pt": "Se fosse para a feira, eu faria uma parte.",
+      "vai": "c",
+      "quase": "Si fuera para la feria, haría una parte.",
+      "motivo": "Depois de si nunca vem sería: fuera."
+     },
+     {
+      "t": "Entonces preparemos para la feria solo la portada y los productos.",
+      "pt": "Então vamos preparar para a feira só a página inicial e os produtos.",
+      "vai": "c"
+     }
+    ]
+   },
+   "c": {
+    "t": "Me interesa. ¿Y el resto?",
+    "pt": "Me interessa. E o resto?",
+    "livre": {
+     "pede": "Diga que o resto fica pronto em quatro semanas.",
+     "aceita": [
+      "cuatro semanas",
+      "4 semanas",
+      "dos semanas más",
+      "dos semanas después",
+      "un mes"
+     ],
+     "recusa": [
+      "no en cuatro",
+      "no va a estar"
+     ],
+     "modelo": "El resto estaría listo en cuatro semanas.",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "De acuerdo, pero si se demora tanto, esperaría un descuento.",
+    "pt": "Tudo bem, mas se demora tanto, eu esperaria um desconto.",
+    "opcoes": [
+     {
+      "t": "El precio ya es ajustado. Pero podría incluirle un mes de soporte.",
+      "pt": "O preço já é justo. Mas eu poderia incluir um mês de suporte.",
+      "vai": "e"
+     },
+     {
+      "t": "Si me pagar la mitad ahora, le hago un descuento.",
+      "pt": "Se me pagar a metade agora, faço um desconto.",
+      "vai": "e",
+      "quase": "Si me paga la mitad ahora, le hago un descuento.",
+      "motivo": "“Se me pagar” é si me paga, no presente."
+     },
+     {
+      "t": "Si me paga la mitad por adelantado, le hago un cinco por ciento.",
+      "pt": "Se me pagar a metade adiantado, faço cinco por cento.",
+      "vai": "e"
+     }
+    ]
+   },
+   "e": {
+    "t": "Eso me parece razonable. ¿Me lo manda por escrito?",
+    "pt": "Isso me parece razoável. Me manda por escrito?",
+    "opcoes": [
+     {
+      "t": "Claro. En cuanto lo aprobar, empiezo.",
+      "pt": "Claro. Assim que o senhor aprovar, eu começo.",
+      "vai": "f",
+      "quase": "Claro. En cuanto lo apruebe, empiezo.",
+      "motivo": "O que ainda vai acontecer, com en cuanto: apruebe."
+     },
+     {
+      "t": "Claro. Se lo mando esta tarde con las fechas.",
+      "pt": "Claro. Mando hoje à tarde com as datas.",
+      "vai": "f"
+     },
+     {
+      "t": "Por supuesto. En cuanto lo apruebe, empiezo.",
+      "pt": "Com certeza. Assim que o senhor aprovar, eu começo.",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Quedo a la espera, entonces. Un gusto hacer negocios con usted.",
+    "pt": "Fico no aguardo, então. É um prazer fazer negócio com você.",
+    "fim": true
+   }
+  }
+ },
+ {
+  "id": "rp-voo",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "titulo": "A mala não chegou",
+  "voz": "f",
+  "papel": "Você desembarcou em Bogotá, a sua mala não apareceu na esteira e você vai ao balcão da companhia.",
+  "inicio": "a",
+  "nos": {
+   "a": {
+    "t": "Buenas tardes. ¿En qué le puedo colaborar?",
+    "pt": "Boa tarde. Em que posso ajudar?",
+    "opcoes": [
+     {
+      "t": "Mi maleta no llegó. Vengo en el vuelo de São Paulo.",
+      "pt": "A minha mala não chegou. Vim no voo de São Paulo.",
+      "vai": "b"
+     },
+     {
+      "t": "Llevo una hora esperando y mi maleta no aparece.",
+      "pt": "Estou esperando há uma hora e a minha mala não aparece.",
+      "vai": "b"
+     },
+     {
+      "t": "Perdieron mi maleta. ¡Quiero ella ahora!",
+      "pt": "Perderam a minha mala. Quero ela agora!",
+      "vai": "b",
+      "quase": "Mi maleta no llegó y la necesito.",
+      "motivo": "“Quero ela” é la quiero; e contar o fato rende mais que acusar."
+     }
+    ]
+   },
+   "b": {
+    "t": "Lamento mucho lo ocurrido. ¿Me permite el comprobante del equipaje?",
+    "pt": "Lamento muito o ocorrido. Pode me passar o comprovante da bagagem?",
+    "opcoes": [
+     {
+      "t": "Sí, es este. La maleta es azul y tiene una cinta roja.",
+      "pt": "Claro, é este. A mala é azul e tem uma fita vermelha.",
+      "vai": "c"
+     },
+     {
+      "t": "Aquí lo tiene. Es una maleta azul, mediana.",
+      "pt": "Aqui está. É uma mala azul, média.",
+      "vai": "c"
+     },
+     {
+      "t": "Aquí está él.",
+      "pt": "Aqui está ele.",
+      "vai": "c",
+      "quase": "Aquí está.",
+      "motivo": "Coisa não vira él: basta aquí está."
+     }
+    ]
+   },
+   "c": {
+    "t": "Gracias. Según el sistema, se quedó en São Paulo. Llegaría mañana.",
+    "pt": "Obrigada. Segundo o sistema, ela ficou em São Paulo. Chegaria amanhã.",
+    "livre": {
+     "pede": "Peça que entreguem a mala no seu hotel.",
+     "aceita": [
+      "hotel"
+     ],
+     "recusa": [
+      "no la lleven",
+      "no me la lleven",
+      "no al hotel"
+     ],
+     "modelo": "Necesito que me la lleven al hotel, por favor.",
+     "vai": "d"
+    }
+   },
+   "d": {
+    "t": "Por supuesto, sin costo. ¿En qué hotel se hospeda?",
+    "pt": "Com certeza, sem custo. Em que hotel você está?",
+    "opcoes": [
+     {
+      "t": "En el hotel San Jorge, en la calle 19. ¿A qué hora llegaría?",
+      "pt": "No hotel San Jorge, na rua 19. A que horas chegaria?",
+      "vai": "e"
+     },
+     {
+      "t": "Se lo anoto con mi teléfono, para que me avisen.",
+      "pt": "Vou anotar para a senhora com o meu telefone, para me avisarem.",
+      "vai": "e"
+     },
+     {
+      "t": "Lo anoto con mi teléfono para ustedes me avisaren.",
+      "pt": "Vou anotar com o meu telefone para vocês me avisarem.",
+      "vai": "e",
+      "quase": "Lo anoto con mi teléfono para que me avisen.",
+      "motivo": "“Para vocês avisarem” é para que avisen."
+     }
+    ]
+   },
+   "e": {
+    "t": "Mañana antes del mediodía. ¿Algo más?",
+    "pt": "Amanhã antes do meio-dia. Mais alguma coisa?",
+    "opcoes": [
+     {
+      "t": "Sí, quisiera una copia del reclamo, por favor.",
+      "pt": "Sim, eu gostaria de uma cópia da reclamação, por favor.",
+      "vai": "g"
+     },
+     {
+      "t": "Si hubieran avisado antes, yo no esperaba una hora.",
+      "pt": "Se tivessem avisado antes, eu não esperava uma hora.",
+      "vai": "g",
+      "quase": "Si hubieran avisado antes, no habría esperado una hora.",
+      "motivo": "O que não aconteceu: si hubieran..., habría esperado."
+     },
+     {
+      "t": "Sí. No tengo ropa para esta noche. ¿Qué gastos me cubren?",
+      "pt": "Sim. Não tenho roupa para hoje à noite. Que gastos vocês cobrem?",
+      "vai": "f"
+     }
+    ]
+   },
+   "f": {
+    "t": "Le cubrimos lo básico si guarda los recibos. Aquí está el formulario.",
+    "pt": "Cobrimos o básico se você guardar os recibos. Aqui está o formulário.",
+    "fim": true
+   },
+   "g": {
+    "t": "Claro, y le pido disculpas. Aquí está la copia del reclamo, con el número.",
+    "pt": "Claro, e peço desculpas. Aqui está a cópia da reclamação, com o número.",
+    "fim": true
+   }
+  }
+ }
+]

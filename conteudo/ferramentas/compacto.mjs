@@ -42,7 +42,7 @@ const mistura = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--
 const vez = {};
 const sorteia = (o) => { const n = o.length; if (!vez[n]?.length) vez[n] = mistura([...Array(n).keys(), ...Array(n).keys()]); const c = vez[n].pop(), r = mistura(o.slice(1)); r.splice(c, 0, o[0]); return { o: r, c }; };
 const INGLES = { "'m": "'m| am", "'s": "'s| is", "'re": "'re| are", "'ve": "'ve| have", "'ll": "'ll| will", "'d": "'d| would" };
-const formas = (r) => { const m = /\{([^{}]*)\}/.exec(r); return m ? (INGLES[m[1]] ?? m[1]).split("|").flatMap((x) => formas(r.replace(m[0], () => x))) : [r.replace(/ {2,}/g, " ").replace(/ ([.,?!])/g, "$1").trim()]; };
+const formas = (r) => { const m = /\{([^{}]*)\}/.exec(r); return m ? (INGLES[m[1]] ?? m[1]).split("|").flatMap((x) => formas(r.replace(m[0], () => x))) : [r.replace(/ {2,}/g, " ").replace(/ ([.,?!])/g, "$1").replace(/([¿¡]) +/g, "$1").trim().replace(/^([¿¡]*)(\p{Ll})/u, (_, x, y) => x + y.toUpperCase())]; };
 const respostas = (l) => [...new Set(l.flatMap(formas))];
 const grava = (onde, n, v) => {
   const p = join(CONTEUDO, lingua, onde); mkdirSync(p, { recursive: true });

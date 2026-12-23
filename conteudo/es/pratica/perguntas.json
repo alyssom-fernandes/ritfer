@@ -1,0 +1,542 @@
+[
+ {
+  "id": "f01",
+  "nivel": "A1",
+  "capacidade": "saudar",
+  "t": "Entras al elevador y hay una vecina. ¿Qué le dices?",
+  "pt": "Você entra no elevador e tem uma vizinha. O que você diz para ela?",
+  "ajuda": "Buenos días... ¿Cómo está? Que le vaya bien...",
+  "modelo": "Buenos días, señora. ¿Cómo está usted? Yo bien, gracias. ¡Hasta luego!"
+ },
+ {
+  "id": "f02",
+  "nivel": "A1",
+  "capacidade": "apresentar",
+  "t": "¿Cómo te llamas y de dónde eres?",
+  "pt": "Como você se chama e de onde você é?",
+  "ajuda": "Me llamo... Soy de... Vivo en...",
+  "modelo": "Me llamo Dani. Soy de Belém, en el norte de Brasil. Ahora vivo en Curitiba y trabajo en un banco."
+ },
+ {
+  "id": "f03",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "t": "Una persona habla muy rápido y no entiendes. ¿Qué le dices?",
+  "pt": "Uma pessoa fala muito rápido e você não entende. O que você diz para ela?",
+  "ajuda": "Perdón... ¿Puede...? ¿Qué significa...?",
+  "modelo": "Perdón, no entiendo. ¿Puede hablar más despacio, por favor? ¿Qué significa “cuadra”?"
+ },
+ {
+  "id": "f04",
+  "nivel": "A1",
+  "capacidade": "numeros",
+  "t": "¿A qué hora comes y a qué hora te duermes?",
+  "pt": "A que horas você almoça e a que horas você dorme?",
+  "ajuda": "Como a las... Los domingos... Me duermo a las...",
+  "modelo": "Como a las doce y media. Los domingos como más tarde, a las dos. Me duermo a las once."
+ },
+ {
+  "id": "f05",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "t": "¿Cómo es tu familia?",
+  "pt": "Como é a sua família?",
+  "ajuda": "Somos... Tengo... Mi mamá se llama...",
+  "modelo": "Somos cuatro: mis papás, mi hermano y yo. Mi hermano se llama Davi y tiene quince años. También tenemos un gato."
+ },
+ {
+  "id": "f06",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "t": "¿Qué haces por la mañana?",
+  "pt": "O que você faz de manhã?",
+  "ajuda": "Me levanto a las... Después... Salgo de casa...",
+  "modelo": "Me levanto a las seis y tomo un café. Después me ducho. Salgo de casa a las siete y voy al trabajo en bus."
+ },
+ {
+  "id": "f07",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "t": "¿Qué hay cerca de tu casa?",
+  "pt": "O que tem perto da sua casa?",
+  "ajuda": "Cerca de mi casa hay... No hay... Está en...",
+  "modelo": "Cerca de mi casa hay un parque y dos supermercados. No hay metro. La panadería está en la esquina."
+ },
+ {
+  "id": "f08",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "t": "¿Qué te gusta hacer en tu tiempo libre?",
+  "pt": "O que você gosta de fazer no tempo livre?",
+  "ajuda": "Me gusta... Me gustan... No me gusta...",
+  "modelo": "Me gusta cocinar y escuchar música. Me gustan mucho las películas de terror. No me gusta correr."
+ },
+ {
+  "id": "f09",
+  "nivel": "A1",
+  "capacidade": "descrever-pessoa",
+  "t": "¿Cómo es tu mejor amigo o tu mejor amiga?",
+  "pt": "Como é o seu melhor amigo ou a sua melhor amiga?",
+  "ajuda": "Es... Tiene el pelo... Lleva...",
+  "modelo": "Mi mejor amiga se llama Bia. Es baja y tiene el pelo largo. Es muy divertida y siempre lleva ropa de colores."
+ },
+ {
+  "id": "f10",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "t": "Estás en un café. ¿Qué pides?",
+  "pt": "Você está num café. O que você pede?",
+  "ajuda": "Quiero... ¿Qué hay de...? ¿Cuánto es?",
+  "modelo": "Buenas tardes. Quiero un jugo de naranja y un sándwich de queso, por favor. ¿Cuánto es?"
+ },
+ {
+  "id": "f11",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "t": "Quieres comprar una camisa. ¿Qué le dices al vendedor?",
+  "pt": "Você quer comprar uma camisa. O que você diz ao vendedor?",
+  "ajuda": "Busco... ¿Tiene...? ¿Cuánto cuesta?",
+  "modelo": "Hola, busco una camisa azul. ¿Tiene una talla más grande? ¿Cuánto cuesta?"
+ },
+ {
+  "id": "f12",
+  "nivel": "A1",
+  "capacidade": "clima-planos",
+  "t": "¿Qué tiempo hace hoy y qué vas a hacer?",
+  "pt": "Como está o tempo hoje e o que você vai fazer?",
+  "ajuda": "Hoy hace... Va a... Voy a...",
+  "modelo": "Hoy hace mucho calor. Por la tarde va a llover. Voy a estudiar en casa y por la noche voy a ver una película."
+ },
+ {
+  "id": "f13",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "t": "¿Qué haces los domingos?",
+  "pt": "O que você faz aos domingos?",
+  "ajuda": "Los domingos... Por la tarde... Nunca...",
+  "modelo": "Los domingos me levanto tarde. Como con mis papás y por la tarde voy al parque. Nunca trabajo los domingos."
+ },
+ {
+  "id": "f14",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "t": "¿Tienes mascota? ¿Cómo es?",
+  "pt": "Você tem bicho de estimação? Como ele é?",
+  "ajuda": "Tengo... Se llama... Es...",
+  "modelo": "Tengo una perra. Se llama Pipoca y es pequeña y negra. Come mucho y duerme en mi cama."
+ },
+ {
+  "id": "f15",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "t": "¿Qué comida te gusta y qué comida no te gusta?",
+  "pt": "De que comida você gosta e de que comida não gosta?",
+  "ajuda": "Me encanta... Me gustan... No me gusta nada...",
+  "modelo": "Me encanta la pizza. También me gustan las frutas. No me gusta nada el pescado."
+ },
+ {
+  "id": "f16",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "t": "¿Cómo es tu casa?",
+  "pt": "Como é a sua casa?",
+  "ajuda": "Vivo en... Tiene... Mi lugar favorito es...",
+  "modelo": "Vivo en un apartamento pequeño. Tiene dos cuartos, una cocina y un baño. Mi lugar favorito es la sala."
+ },
+ {
+  "id": "f17",
+  "nivel": "A2",
+  "capacidade": "direcoes",
+  "t": "¿Cómo llego de tu casa al supermercado?",
+  "pt": "Como eu chego da sua casa ao supermercado?",
+  "ajuda": "Sales y... Sigues derecho... Doblas a la...",
+  "modelo": "Sales de mi casa y doblas a la derecha. Sigues derecho dos cuadras, hasta el semáforo. El supermercado está ahí, al lado del banco."
+ },
+ {
+  "id": "f18",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "¿Qué hiciste ayer?",
+  "pt": "O que você fez ontem?",
+  "ajuda": "Ayer... Después... Por la noche...",
+  "modelo": "Ayer trabajé hasta las cinco. Después fui al gimnasio y compré pan. Por la noche cené con mi hermana."
+ },
+ {
+  "id": "f19",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "t": "Llegas a un hotel con reserva. ¿Qué dices en la recepción?",
+  "pt": "Você chega a um hotel com reserva. O que diz na recepção?",
+  "ajuda": "Tengo una reserva... ¿A qué hora...? ¿Hay...?",
+  "modelo": "Buenas noches. Tengo una reserva a nombre de Souza, para dos noches. ¿A qué hora es el desayuno? ¿Y hay wifi en la habitación?"
+ },
+ {
+  "id": "f20",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "t": "Estás en la farmacia y te sientes mal. ¿Qué le dices al farmacéutico?",
+  "pt": "Você está na farmácia e se sente mal. O que diz ao farmacêutico?",
+  "ajuda": "Me duele... Desde... ¿Tiene algo para...?",
+  "modelo": "Buenas tardes. Me duele mucho la cabeza desde ayer. No tengo fiebre. ¿Tiene algo para el dolor?"
+ },
+ {
+  "id": "f21",
+  "nivel": "A2",
+  "capacidade": "fim-de-semana",
+  "t": "¿Qué tal tu fin de semana?",
+  "pt": "Como foi o seu fim de semana?",
+  "ajuda": "Estuvo... El sábado... El domingo...",
+  "modelo": "Estuvo muy tranquilo. El sábado limpié la casa y vi una serie. El domingo visité a mis abuelos y comimos juntos."
+ },
+ {
+  "id": "f22",
+  "nivel": "A2",
+  "capacidade": "agenda",
+  "t": "Tienes que cambiar una cita del jueves. ¿Qué dices?",
+  "pt": "Você precisa mudar um compromisso de quinta. O que você diz?",
+  "ajuda": "Tengo una cita... No puedo... ¿Puede ser...?",
+  "modelo": "Buenos días. Tengo una cita el jueves a las diez, pero no puedo ir. ¿Puede ser el viernes por la tarde?"
+ },
+ {
+  "id": "f23",
+  "nivel": "A2",
+  "capacidade": "telefone",
+  "t": "Llamas a una amiga y no contesta. ¿Qué mensaje le dejas?",
+  "pt": "Você liga para uma amiga e ela não atende. Que recado você deixa?",
+  "ajuda": "Hola, soy... Te llamo porque... Llámame...",
+  "modelo": "Hola, soy Alex. Te llamo porque tengo dos entradas para el cine. Es el sábado a las siete. Llámame cuando puedas."
+ },
+ {
+  "id": "f24",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "t": "¿Cómo vas al trabajo o a la escuela? ¿Cuánto tardas?",
+  "pt": "Como você vai ao trabalho ou à escola? Quanto tempo leva?",
+  "ajuda": "Voy en... Tardo... A veces...",
+  "modelo": "Voy en metro y después camino diez minutos. Tardo casi una hora. A veces voy en bicicleta, porque es más rápido."
+ },
+ {
+  "id": "f25",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "t": "Un amigo te invita a cenar, pero no puedes. ¿Qué le dices?",
+  "pt": "Um amigo convida você para jantar, mas você não pode. O que você diz?",
+  "ajuda": "Me encantaría, pero... Tengo que... ¿Y si...?",
+  "modelo": "¡Gracias! Me encantaría, pero hoy tengo que trabajar hasta tarde. ¿Y si cenamos el sábado? Yo cocino."
+ },
+ {
+  "id": "f26",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "t": "¿Prefieres vivir en una ciudad grande o en una pequeña? ¿Por qué?",
+  "pt": "Você prefere morar numa cidade grande ou numa pequena? Por quê?",
+  "ajuda": "Prefiero... Es más... que... Lo bueno es...",
+  "modelo": "Prefiero una ciudad pequeña. Es más tranquila que una grande y todo está cerca. Lo malo es que hay menos trabajo."
+ },
+ {
+  "id": "f27",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "t": "Algo no funciona en tu casa. ¿Qué le dices al dueño?",
+  "pt": "Alguma coisa não funciona na sua casa. O que você diz ao dono?",
+  "ajuda": "No funciona... Desde... ¿Puede venir...?",
+  "modelo": "Buenos días. La ducha no funciona desde el lunes. No sale agua caliente. ¿Puede venir alguien esta semana?"
+ },
+ {
+  "id": "f28",
+  "nivel": "A2",
+  "capacidade": "favor",
+  "t": "Necesitas ayuda para mover un sofá. ¿Qué le dices a tu vecino?",
+  "pt": "Você precisa de ajuda para mudar um sofá de lugar. O que você diz ao vizinho?",
+  "ajuda": "¿Me puedes...? Es que... Muchas gracias...",
+  "modelo": "Hola, ¿me puedes ayudar un momento? Es que tengo que mover el sofá y pesa mucho. Son solo cinco minutos. ¡Muchas gracias!"
+ },
+ {
+  "id": "f29",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "t": "¿Cómo era tu casa cuando eras niño o niña?",
+  "pt": "Como era a sua casa quando você era criança?",
+  "ajuda": "Vivía en... Había... Me gustaba...",
+  "modelo": "Vivía en una casa grande, con patio. Había un árbol de mango y dos perros. Me gustaba mucho jugar afuera."
+ },
+ {
+  "id": "f30",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "t": "¿Cuál fue tu último viaje?",
+  "pt": "Qual foi a sua última viagem?",
+  "ajuda": "Fui a... Con... Lo mejor fue...",
+  "modelo": "En enero fui a Salvador con unos amigos. Nos quedamos cinco días y comimos muchísimo. Lo mejor fue la playa."
+ },
+ {
+  "id": "f31",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "t": "¿Qué prefieres: comer en casa o comer fuera?",
+  "pt": "O que você prefere: comer em casa ou comer fora?",
+  "ajuda": "Prefiero... Es más... Pero...",
+  "modelo": "Prefiero comer en casa, porque es más barato. Pero los viernes me gusta comer fuera. La comida de mi barrio es muy buena."
+ },
+ {
+  "id": "f32",
+  "nivel": "A2",
+  "capacidade": "fim-de-semana",
+  "t": "¿Qué vas a hacer el próximo fin de semana?",
+  "pt": "O que você vai fazer no próximo fim de semana?",
+  "ajuda": "El sábado voy a... Si hace sol... Quiero...",
+  "modelo": "El sábado voy a visitar a una amiga. Si hace sol, vamos a la playa. El domingo quiero descansar."
+ },
+ {
+  "id": "f33",
+  "nivel": "B1",
+  "capacidade": "problema",
+  "t": "Cuenta un problema que tuviste con el celular o la computadora.",
+  "pt": "Conte um problema que você teve com o celular ou o computador.",
+  "ajuda": "De repente... Intenté... Al final...",
+  "modelo": "De repente, mi celular dejó de cargar. Intenté con otro cable, pero no era eso. Al final lo llevé a un taller y me cambiaron la batería."
+ },
+ {
+  "id": "f34",
+  "nivel": "B1",
+  "capacidade": "reunioes",
+  "t": "En una reunión no entendiste una decisión. ¿Qué preguntas?",
+  "pt": "Numa reunião você não entendeu uma decisão. O que você pergunta?",
+  "ajuda": "Perdón, no me quedó claro... O sea que... ¿Quién...?",
+  "modelo": "Perdón, no me quedó claro un punto. O sea que entregamos todo el viernes, ¿no? ¿Y quién se lo manda al cliente?"
+ },
+ {
+  "id": "f35",
+  "nivel": "B1",
+  "capacidade": "entrevista",
+  "t": "¿Por qué deberíamos contratarte?",
+  "pt": "Por que deveríamos contratar você?",
+  "ajuda": "Trabajo en... desde hace... Sé... Me gusta...",
+  "modelo": "Trabajo con ventas desde hace cinco años y conozco bien al público brasileño. Aprendo rápido y sé trabajar en equipo. Además, me gusta resolver problemas."
+ },
+ {
+  "id": "f36",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "t": "Compraste algo que llegó dañado. ¿Qué le dices a la tienda?",
+  "pt": "Você comprou uma coisa que chegou com defeito. O que diz à loja?",
+  "ajuda": "Compré... Llegó... Quisiera que...",
+  "modelo": "Hola, compré una lámpara el lunes y llegó rota. Tengo la factura y unas fotos. Quisiera que me la cambien o que me devuelvan el dinero."
+ },
+ {
+  "id": "f37",
+  "nivel": "B1",
+  "capacidade": "experiencias",
+  "t": "¿Qué es lo más raro que has comido?",
+  "pt": "Qual foi a coisa mais estranha que você já comeu?",
+  "ajuda": "Una vez... Nunca había... Me pareció...",
+  "modelo": "Una vez comí hormigas en un mercado de Colombia. Al principio me dio un poco de asco. Pero estaban saladas y crujientes, y me gustaron."
+ },
+ {
+  "id": "f38",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "t": "¿Qué opinas de que los niños usen celular?",
+  "pt": "O que você acha de crianças usarem celular?",
+  "ajuda": "Creo que... No creo que... Por un lado...",
+  "modelo": "Creo que depende de la edad. No creo que un niño de cinco años lo necesite. Pero a los doce puede ser útil, si los papás ponen límites."
+ },
+ {
+  "id": "f39",
+  "nivel": "B1",
+  "capacidade": "instrucoes",
+  "t": "¿Cómo se prepara tu plato favorito?",
+  "pt": "Como se prepara o seu prato favorito?",
+  "ajuda": "Primero... Después... Hasta que...",
+  "modelo": "Es muy fácil. Primero cocinas el arroz y lo dejas enfriar. Después fríes cebolla, huevo y verduras, y lo mezclas todo. Lo dejas en el fuego hasta que esté dorado."
+ },
+ {
+  "id": "f40",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "t": "Cuenta un día en que todo salió mal.",
+  "pt": "Conte um dia em que deu tudo errado.",
+  "ajuda": "Era... Cuando... De pronto...",
+  "modelo": "Era mi primer día de trabajo y no sonó el despertador. Salí corriendo, y cuando llegué al bus, empezó a llover. Llegué tarde y con los zapatos distintos."
+ },
+ {
+  "id": "f41",
+  "nivel": "B1",
+  "capacidade": "conselhos",
+  "t": "Un amigo quiere aprender portugués. ¿Qué le aconsejas?",
+  "pt": "Um amigo quer aprender português. O que você aconselha?",
+  "ajuda": "Te recomiendo que... Lo mejor es... Si...",
+  "modelo": "Te recomiendo que escuches música brasileña todos los días. Lo mejor es hablar desde el principio, aunque te equivoques. Si quieres, practicamos juntos."
+ },
+ {
+  "id": "f42",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "t": "¿Qué vas a hacer cuando hables bien español?",
+  "pt": "O que você vai fazer quando falar bem espanhol?",
+  "ajuda": "Cuando hable... Me gustaría... Si puedo...",
+  "modelo": "Cuando hable bien español, quiero viajar por el sur de Chile. También me gustaría trabajar con gente de otros países. Si puedo, voy el año que viene."
+ },
+ {
+  "id": "f43",
+  "nivel": "B1",
+  "capacidade": "noticias",
+  "t": "¿Qué noticia te llamó la atención esta semana?",
+  "pt": "Que notícia chamou a sua atenção nesta semana?",
+  "ajuda": "Leí que... Según... Lo que más me sorprendió...",
+  "modelo": "Leí que en mi ciudad van a abrir un parque nuevo. Según la noticia, va a tener una pista para bicicletas. Lo que más me sorprendió es que abre en dos meses."
+ },
+ {
+  "id": "f44",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "t": "Quieres alquilar un apartamento. ¿Qué le preguntas al dueño?",
+  "pt": "Você quer alugar um apartamento. O que pergunta ao dono?",
+  "ajuda": "¿Cuánto...? ¿Está incluido...? ¿Hay que...?",
+  "modelo": "¿Cuánto es el alquiler y qué incluye? ¿Hay que pagar un depósito? También quisiera saber si se aceptan mascotas."
+ },
+ {
+  "id": "f45",
+  "nivel": "B1",
+  "capacidade": "experiencias",
+  "t": "¿Qué viaje te gustaría repetir? ¿Por qué?",
+  "pt": "Que viagem você gostaria de repetir? Por quê?",
+  "ajuda": "Fui a... hace... Me gustaría volver...",
+  "modelo": "Fui a Buenos Aires hace cuatro años con mi hermana. Caminamos mucho y comimos muy bien. Me gustaría volver, porque solo tuvimos tres días."
+ },
+ {
+  "id": "f46",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "t": "¿Qué película o serie recomiendas? ¿De qué trata?",
+  "pt": "Que filme ou série você recomenda? É sobre o quê?",
+  "ajuda": "Te recomiendo... Trata de... Lo que más me gusta...",
+  "modelo": "Te recomiendo una serie sobre una familia que abre un restaurante. Trata de los problemas de todos los días, pero es muy divertida. Lo que más me gusta es la abuela."
+ },
+ {
+  "id": "f47",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "t": "Si tienes una semana libre, ¿qué vas a hacer?",
+  "pt": "Se você tiver uma semana livre, o que vai fazer?",
+  "ajuda": "Si tengo... Primero... Cuando...",
+  "modelo": "Si tengo una semana libre, voy a visitar a mi familia. Primero voy a descansar dos días. Cuando vuelva, quiero pintar mi cuarto."
+ },
+ {
+  "id": "f48",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "t": "¿Cómo conociste a un amigo o a una amiga importante?",
+  "pt": "Como você conheceu um amigo ou uma amiga importante?",
+  "ajuda": "Nos conocimos... Estábamos... Desde entonces...",
+  "modelo": "Nos conocimos en la escuela, cuando teníamos once años. Estábamos en la misma clase, pero casi no hablábamos. Un día perdimos el bus juntos, y desde entonces somos amigos."
+ },
+ {
+  "id": "f49",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "¿Deberían las ciudades cerrar el centro a los carros?",
+  "pt": "As cidades deveriam fechar o centro para os carros?",
+  "ajuda": "A mi juicio... Es cierto que... Sin embargo...",
+  "modelo": "A mi juicio, sí, al menos los fines de semana. Es cierto que algunas tiendas temen perder clientes. Sin embargo, la gente que camina se detiene más y compra más. Eso sí: antes hay que mejorar los buses."
+ },
+ {
+  "id": "f50",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "t": "Un cliente te pide un descuento muy grande. ¿Qué le propones?",
+  "pt": "Um cliente pede um desconto muito grande. O que você propõe?",
+  "ajuda": "Entiendo que... Si usted... Siempre que...",
+  "modelo": "Entiendo que el precio es importante para usted. Un treinta por ciento no me es posible, pero podría hacerle un diez, siempre que pague por adelantado. Si firma por un año, le incluyo además el soporte."
+ },
+ {
+  "id": "f51",
+  "nivel": "B2",
+  "capacidade": "apresentacao",
+  "t": "Presenta en un minuto un proyecto que hiciste.",
+  "pt": "Apresente em um minuto um projeto que você fez.",
+  "ajuda": "Hoy les voy a hablar de... Lo principal es... Para terminar...",
+  "modelo": "Hoy les voy a hablar de una huerta que hicimos en mi edificio. Lo principal es que usamos un espacio vacío y casi no gastamos dinero. Para terminar, les muestro unas fotos y con gusto respondo sus preguntas."
+ },
+ {
+  "id": "f52",
+  "nivel": "B2",
+  "capacidade": "hipoteses",
+  "t": "¿Qué habrías hecho si hubieras nacido en otro país?",
+  "pt": "O que você teria feito se tivesse nascido em outro país?",
+  "ajuda": "Si hubiera nacido en... Habría... Quizás...",
+  "modelo": "Si hubiera nacido en Argentina, habría aprendido español desde la cuna. Quizás habría estudiado cine, porque allá hay muy buenas escuelas. Pero habría extrañado la comida de mi abuela."
+ },
+ {
+  "id": "f53",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "t": "Tu pedido lleva dos semanas de retraso. Reclama con firmeza y cortesía.",
+  "pt": "O seu pedido está duas semanas atrasado. Reclame com firmeza e educação.",
+  "ajuda": "Le escribo porque... Me habían dicho que... Les pido que...",
+  "modelo": "Hice un pedido hace un mes y lleva dos semanas de retraso. Me habían dicho que llegaría el día cinco, y nadie me ha avisado nada. Les pido que me den una fecha concreta o que me devuelvan el dinero."
+ },
+ {
+  "id": "f54",
+  "nivel": "B2",
+  "capacidade": "email-formal",
+  "t": "Pides por correo información sobre un curso. ¿Qué escribes?",
+  "pt": "Você pede por e-mail informações sobre um curso. O que você escreve?",
+  "ajuda": "Le escribo para... Quisiera saber... Quedo a la espera...",
+  "modelo": "Buenos días. Le escribo para pedirle información sobre el curso de cocina de marzo. Quisiera saber el precio y si quedan lugares. Quedo a la espera de su respuesta."
+ },
+ {
+  "id": "f55",
+  "nivel": "B2",
+  "capacidade": "relatar",
+  "t": "Cuenta un consejo que te dieron una vez. ¿Qué te dijeron?",
+  "pt": "Conte um conselho que lhe deram uma vez. O que disseram?",
+  "ajuda": "Me dijo que... Me aconsejó que... Con el tiempo...",
+  "modelo": "Una profesora me dijo que no tuviera miedo de equivocarme. Me aconsejó que hablara aunque me faltaran palabras. Con el tiempo entendí que tenía toda la razón."
+ },
+ {
+  "id": "f56",
+  "nivel": "B2",
+  "capacidade": "registro",
+  "t": "Pídele lo mismo a un amigo y a tu jefa: que te esperen diez minutos.",
+  "pt": "Peça a mesma coisa a um amigo e à sua chefe: que esperem você dez minutos.",
+  "ajuda": "Oye... ¿Me esperas...? Disculpe... ¿Sería posible...?",
+  "modelo": "A mi amigo: oye, espérame diez minutos, que ya casi llego. A mi jefa: disculpe, voy con un poco de retraso. ¿Sería posible que me esperara diez minutos?"
+ },
+ {
+  "id": "f57",
+  "nivel": "B2",
+  "capacidade": "texto-longo",
+  "t": "Resume algo que leíste hace poco. ¿Estás de acuerdo con el autor?",
+  "pt": "Resuma alguma coisa que você leu há pouco tempo. Você concorda com o autor?",
+  "ajuda": "El autor sostiene que... Da el ejemplo de... No comparto...",
+  "modelo": "Leí un artículo sobre el sueño. El autor sostiene que dormimos peor por culpa de las pantallas, y da varios ejemplos. En general estoy de acuerdo, pero creo que el ruido de la ciudad influye igual o más."
+ },
+ {
+  "id": "f58",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "t": "¿Es mejor especializarse en una sola cosa o saber un poco de todo?",
+  "pt": "É melhor se especializar numa coisa só ou saber um pouco de tudo?",
+  "ajuda": "Depende de... Por un lado... En cambio...",
+  "modelo": "Depende del momento de la vida. Por un lado, al principio conviene probar de todo para saber qué te gusta. En cambio, después de unos años, lo que te abre puertas es dominar algo."
+ },
+ {
+  "id": "f59",
+  "nivel": "B2",
+  "capacidade": "hipoteses",
+  "t": "¿Hay alguna decisión que tomarías de otra manera hoy?",
+  "pt": "Tem alguma decisão que você tomaria de outro jeito hoje?",
+  "ajuda": "Si pudiera volver... No habría... Ojalá...",
+  "modelo": "Si pudiera volver atrás, no habría dejado las clases de piano. En ese momento prefería jugar en la calle. Ojalá hubiera seguido, porque hoy me encantaría tocar."
+ },
+ {
+  "id": "f60",
+  "nivel": "B2",
+  "capacidade": "relatar",
+  "t": "¿Cuál fue el mejor momento del año pasado y cómo te sentiste?",
+  "pt": "Qual foi o melhor momento do ano passado e como você se sentiu?",
+  "ajuda": "Me puse... Me quedé... Nunca pensé que...",
+  "modelo": "Fue cuando mi hermana me dijo que iba a tener un bebé. Me puse a llorar de la emoción y me quedé sin palabras. Nunca pensé que ser tío o tía me iba a importar tanto."
+ }
+]

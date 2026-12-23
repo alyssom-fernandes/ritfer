@@ -1,0 +1,2316 @@
+{
+ "transformar": [
+  {
+   "id": "t-ser-estar-1",
+   "nivel": "A1",
+   "f": "La fiesta es en el parque.",
+   "pede": "Troque la fiesta por mi carro",
+   "r": [
+    "Mi carro está en el parque."
+   ],
+   "padrao": "ser-estar"
+  },
+  {
+   "id": "t-ser-estar-2",
+   "nivel": "A1",
+   "f": "Mi hermano es de Lima.",
+   "pede": "Diga que ele está em Lima agora",
+   "r": [
+    "Mi hermano está en Lima ahora.",
+    "Mi hermano está en Lima.",
+    "Él está en Lima ahora.",
+    "Él está en Lima.",
+    "Está en Lima ahora.",
+    "Está en Lima.",
+    "Mi hermano ahora está en Lima.",
+    "Él ahora está en Lima.",
+    "Ahora está en Lima.",
+    "Ahora mi hermano está en Lima.",
+    "Ahora él está en Lima.",
+    "Mi hermano está ahora en Lima.",
+    "Él está ahora en Lima.",
+    "Está ahora en Lima."
+   ],
+   "padrao": "ser-estar"
+  },
+  {
+   "id": "t-ser-estar-3",
+   "nivel": "A2",
+   "f": "El lugar del concierto es el teatro.",
+   "pede": "Comece com El concierto",
+   "r": [
+    "El concierto es en el teatro.",
+    "El concierto va a ser en el teatro."
+   ],
+   "padrao": "ser-estar"
+  },
+  {
+   "id": "t-muy-mucho-1",
+   "nivel": "A1",
+   "f": "Hoy hace frío.",
+   "pede": "Reforce com muy ou mucho",
+   "r": [
+    "Hoy hace mucho frío.",
+    "Hace mucho frío hoy."
+   ],
+   "padrao": "muy-mucho"
+  },
+  {
+   "id": "t-muy-mucho-2",
+   "nivel": "A1",
+   "f": "La casa es grande.",
+   "pede": "Reforce com muy ou mucho",
+   "r": [
+    "La casa es muy grande."
+   ],
+   "padrao": "muy-mucho"
+  },
+  {
+   "id": "t-muy-mucho-3",
+   "nivel": "A1",
+   "f": "Tengo sed.",
+   "pede": "Reforce com muy ou mucho",
+   "r": [
+    "Tengo mucha sed.",
+    "Yo tengo mucha sed."
+   ],
+   "padrao": "muy-mucho"
+  },
+  {
+   "id": "t-gustar-1",
+   "nivel": "A1",
+   "f": "Me gusta el café.",
+   "pede": "Troque el café por los dulces",
+   "r": [
+    "Me gustan los dulces.",
+    "A mí me gustan los dulces."
+   ],
+   "padrao": "gustar"
+  },
+  {
+   "id": "t-gustar-2",
+   "nivel": "A1",
+   "f": "Adoro las playas.",
+   "pede": "Troque adoro por encantar",
+   "r": [
+    "Me encantan las playas.",
+    "A mí me encantan las playas.",
+    "Las playas me encantan."
+   ],
+   "padrao": "gustar"
+  },
+  {
+   "id": "t-gustar-3",
+   "nivel": "A1",
+   "f": "A mí me gusta bailar.",
+   "pede": "Diga o mesmo de mi hermana",
+   "r": [
+    "A mi hermana le gusta bailar.",
+    "A mi hermana también le gusta bailar.",
+    "Le gusta bailar a mi hermana."
+   ],
+   "padrao": "gustar"
+  },
+  {
+   "id": "t-articulo-nombre-1",
+   "nivel": "A1",
+   "f": "Esta casa es de mis padres.",
+   "pede": "Comece com Esta es",
+   "r": [
+    "Esta es la casa de mis padres."
+   ],
+   "padrao": "articulo-nombre"
+  },
+  {
+   "id": "t-articulo-nombre-2",
+   "nivel": "A1",
+   "f": "Este carro es mío.",
+   "pede": "Comece com Este es",
+   "r": [
+    "Este es mi carro.",
+    "Este es el carro mío."
+   ],
+   "padrao": "articulo-nombre"
+  },
+  {
+   "id": "t-lo-neutro-1",
+   "nivel": "A2",
+   "f": "La parte difícil es empezar.",
+   "pede": "Troque la parte por lo",
+   "r": [
+    "Lo difícil es empezar."
+   ],
+   "padrao": "lo-neutro"
+  },
+  {
+   "id": "t-lo-neutro-2",
+   "nivel": "B1",
+   "f": "No entiendo las cosas que dices.",
+   "pede": "Troque las cosas por lo",
+   "r": [
+    "No entiendo lo que dices.",
+    "No entiendo lo que tú dices.",
+    "Yo no entiendo lo que dices.",
+    "Yo no entiendo lo que tú dices."
+   ],
+   "padrao": "lo-neutro"
+  },
+  {
+   "id": "t-lo-neutro-3",
+   "nivel": "B1",
+   "f": "La mejor parte del viaje fue la comida.",
+   "pede": "Troque la parte por lo",
+   "r": [
+    "Lo mejor del viaje fue la comida."
+   ],
+   "padrao": "lo-neutro"
+  },
+  {
+   "id": "t-contracciones-1",
+   "nivel": "A1",
+   "f": "Voy a la playa.",
+   "pede": "Troque la playa por el mercado",
+   "r": [
+    "Voy al mercado.",
+    "Yo voy al mercado."
+   ],
+   "padrao": "contracciones"
+  },
+  {
+   "id": "t-contracciones-2",
+   "nivel": "A1",
+   "f": "Es la llave de la casa.",
+   "pede": "Troque la casa por el carro",
+   "r": [
+    "Es la llave del carro."
+   ],
+   "padrao": "contracciones"
+  },
+  {
+   "id": "t-dias-1",
+   "nivel": "A1",
+   "f": "Trabajo todos los sábados.",
+   "pede": "Diga o mesmo sem todos",
+   "r": [
+    "Trabajo los sábados.",
+    "Yo trabajo los sábados.",
+    "Los sábados trabajo.",
+    "Los sábados yo trabajo."
+   ],
+   "padrao": "dias"
+  },
+  {
+   "id": "t-dias-2",
+   "nivel": "A1",
+   "f": "La fiesta es mañana.",
+   "pede": "Diga que é na sexta-feira",
+   "r": [
+    "La fiesta es el viernes.",
+    "La fiesta es este viernes.",
+    "El viernes es la fiesta."
+   ],
+   "padrao": "dias"
+  },
+  {
+   "id": "t-dias-3",
+   "nivel": "A2",
+   "f": "Nos vemos el lunes.",
+   "pede": "Diga que é toda segunda-feira",
+   "r": [
+    "Nos vemos todos los lunes.",
+    "Nos vemos los lunes.",
+    "Todos los lunes nos vemos.",
+    "Los lunes nos vemos.",
+    "Nos vemos cada lunes."
+   ],
+   "padrao": "dias"
+  },
+  {
+   "id": "t-ir-a-1",
+   "nivel": "A1",
+   "f": "Viajo mañana.",
+   "pede": "Use voy a",
+   "r": [
+    "Voy a viajar mañana.",
+    "Yo voy a viajar mañana.",
+    "Mañana voy a viajar.",
+    "Mañana yo voy a viajar."
+   ],
+   "padrao": "ir-a"
+  },
+  {
+   "id": "t-ir-a-2",
+   "nivel": "A1",
+   "f": "Mis papás venden el carro.",
+   "pede": "Use van a",
+   "r": [
+    "Mis papás van a vender el carro."
+   ],
+   "padrao": "ir-a"
+  },
+  {
+   "id": "t-ir-a-3",
+   "nivel": "A1",
+   "f": "¿Qué comemos?",
+   "pede": "Use vamos a",
+   "r": [
+    "¿Qué vamos a comer?"
+   ],
+   "padrao": "ir-a"
+  },
+  {
+   "id": "t-a-personal-1",
+   "nivel": "A2",
+   "f": "Vi la película.",
+   "pede": "Troque la película por mi primo",
+   "r": [
+    "Vi a mi primo.",
+    "Yo vi a mi primo."
+   ],
+   "padrao": "a-personal"
+  },
+  {
+   "id": "t-a-personal-2",
+   "nivel": "A2",
+   "f": "Busco un taxi.",
+   "pede": "Troque un taxi por Daniel",
+   "r": [
+    "Busco a Daniel.",
+    "Yo busco a Daniel."
+   ],
+   "padrao": "a-personal"
+  },
+  {
+   "id": "t-a-personal-3",
+   "nivel": "A2",
+   "f": "Conozco la ciudad.",
+   "pede": "Troque la ciudad por el dueño",
+   "r": [
+    "Conozco al dueño.",
+    "Yo conozco al dueño."
+   ],
+   "padrao": "a-personal"
+  },
+  {
+   "id": "t-pronombre-objeto-1",
+   "nivel": "A2",
+   "f": "Compré las flores.",
+   "pede": "Troque las flores por um pronome",
+   "r": [
+    "Las compré.",
+    "Yo las compré."
+   ],
+   "padrao": "pronombre-objeto"
+  },
+  {
+   "id": "t-pronombre-objeto-2",
+   "nivel": "A2",
+   "f": "Leí el libro.",
+   "pede": "Troque el libro por um pronome",
+   "r": [
+    "Lo leí.",
+    "Yo lo leí."
+   ],
+   "padrao": "pronombre-objeto"
+  },
+  {
+   "id": "t-pronombre-objeto-3",
+   "nivel": "A2",
+   "f": "No conozco a tus primas.",
+   "pede": "Troque a tus primas por um pronome",
+   "r": [
+    "No las conozco.",
+    "Yo no las conozco."
+   ],
+   "padrao": "pronombre-objeto"
+  },
+  {
+   "id": "t-pronombre-lugar-1",
+   "nivel": "A2",
+   "f": "Tengo que comprarlo.",
+   "pede": "Comece com Lo",
+   "r": [
+    "Lo tengo que comprar."
+   ],
+   "padrao": "pronombre-lugar"
+  },
+  {
+   "id": "t-pronombre-lugar-2",
+   "nivel": "A2",
+   "f": "Me estoy duchando.",
+   "pede": "Comece com Estoy",
+   "r": [
+    "Estoy duchándome."
+   ],
+   "padrao": "pronombre-lugar"
+  },
+  {
+   "id": "t-pronombre-lugar-3",
+   "nivel": "A2",
+   "f": "¿Me puedes ayudar?",
+   "pede": "Comece com Puedes",
+   "r": [
+    "¿Puedes ayudarme?",
+    "¿Puedes ayudarme a mí?"
+   ],
+   "padrao": "pronombre-lugar"
+  },
+  {
+   "id": "t-se-lo-1",
+   "nivel": "B1",
+   "f": "Le di el libro.",
+   "pede": "Troque el libro por um pronome",
+   "r": [
+    "Se lo di.",
+    "Se lo di a él.",
+    "Se lo di a ella.",
+    "Yo se lo di.",
+    "Yo se lo di a él.",
+    "Yo se lo di a ella."
+   ],
+   "padrao": "se-lo"
+  },
+  {
+   "id": "t-se-lo-2",
+   "nivel": "B1",
+   "f": "Les mandé las fotos.",
+   "pede": "Troque las fotos por um pronome",
+   "r": [
+    "Se las mandé.",
+    "Se las mandé a ellos.",
+    "Se las mandé a ellas.",
+    "Se las mandé a ustedes.",
+    "Yo se las mandé.",
+    "Yo se las mandé a ellos.",
+    "Yo se las mandé a ellas.",
+    "Yo se las mandé a ustedes."
+   ],
+   "padrao": "se-lo"
+  },
+  {
+   "id": "t-se-lo-3",
+   "nivel": "B1",
+   "f": "Voy a darle la llave a Eva.",
+   "pede": "Troque la llave por um pronome",
+   "r": [
+    "Voy a dársela a Eva.",
+    "Voy a dársela.",
+    "Yo voy a dársela a Eva.",
+    "Yo voy a dársela.",
+    "Se la voy a dar a Eva.",
+    "Se la voy a dar.",
+    "Yo se la voy a dar a Eva.",
+    "Yo se la voy a dar."
+   ],
+   "padrao": "se-lo"
+  },
+  {
+   "id": "t-le-lo-1",
+   "nivel": "A2",
+   "f": "Escribo a mi abuela.",
+   "pede": "Troque a mi abuela por um pronome",
+   "r": [
+    "Le escribo.",
+    "Le escribo a ella.",
+    "Yo le escribo.",
+    "Yo le escribo a ella."
+   ],
+   "padrao": "le-lo"
+  },
+  {
+   "id": "t-le-lo-2",
+   "nivel": "A2",
+   "f": "Pregunté a mis papás.",
+   "pede": "Troque a mis papás por um pronome",
+   "r": [
+    "Les pregunté.",
+    "Les pregunté a ellos.",
+    "Yo les pregunté.",
+    "Yo les pregunté a ellos."
+   ],
+   "padrao": "le-lo"
+  },
+  {
+   "id": "t-para-por-1",
+   "nivel": "A2",
+   "f": "Mi jefa va a recibir este regalo.",
+   "pede": "Comece com Este regalo es",
+   "r": [
+    "Este regalo es para mi jefa.",
+    "Este regalo es para ella."
+   ],
+   "padrao": "para-por"
+  },
+  {
+   "id": "t-para-por-2",
+   "nivel": "A2",
+   "f": "No salimos porque llovía mucho.",
+   "pede": "Troque porque llovía mucho por la lluvia",
+   "r": [
+    "No salimos por la lluvia.",
+    "Nosotros no salimos por la lluvia.",
+    "No salimos por causa de la lluvia.",
+    "Nosotros no salimos por causa de la lluvia.",
+    "No salimos a causa de la lluvia.",
+    "Nosotros no salimos a causa de la lluvia.",
+    "No salimos debido a la lluvia.",
+    "Nosotros no salimos debido a la lluvia.",
+    "No salimos por culpa de la lluvia.",
+    "Nosotros no salimos por culpa de la lluvia."
+   ],
+   "padrao": "para-por"
+  },
+  {
+   "id": "t-para-por-3",
+   "nivel": "A2",
+   "f": "Estudio porque quiero ser médica.",
+   "pede": "Troque porque quiero por para",
+   "r": [
+    "Estudio para ser médica.",
+    "Yo estudio para ser médica."
+   ],
+   "padrao": "para-por"
+  },
+  {
+   "id": "t-haber-tener-1",
+   "nivel": "A2",
+   "f": "Nunca comí ceviche.",
+   "pede": "Use he",
+   "r": [
+    "Nunca he comido ceviche.",
+    "Yo nunca he comido ceviche.",
+    "No he comido ceviche nunca.",
+    "Yo no he comido ceviche nunca.",
+    "No he comido nunca ceviche.",
+    "Yo no he comido nunca ceviche."
+   ],
+   "padrao": "haber-tener"
+  },
+  {
+   "id": "t-haber-tener-2",
+   "nivel": "A2",
+   "f": "¿Viste esta serie?",
+   "pede": "Use has",
+   "r": [
+    "¿Has visto esta serie?",
+    "¿Tú has visto esta serie?",
+    "¿Has visto tú esta serie?",
+    "¿Has visto ya esta serie?"
+   ],
+   "padrao": "haber-tener"
+  },
+  {
+   "id": "t-hay-1",
+   "nivel": "A1",
+   "f": "Mi barrio tiene un parque.",
+   "pede": "Comece com En mi barrio",
+   "r": [
+    "En mi barrio hay un parque."
+   ],
+   "padrao": "hay"
+  },
+  {
+   "id": "t-hay-2",
+   "nivel": "A1",
+   "f": "Hay una silla.",
+   "pede": "Diga que são quatro",
+   "r": [
+    "Hay cuatro sillas.",
+    "Hay cuatro."
+   ],
+   "padrao": "hay"
+  },
+  {
+   "id": "t-hay-3",
+   "nivel": "A1",
+   "f": "El hotel no tiene piscina.",
+   "pede": "Comece com En el hotel",
+   "r": [
+    "En el hotel no hay piscina."
+   ],
+   "padrao": "hay"
+  },
+  {
+   "id": "t-hace-tiempo-1",
+   "nivel": "B1",
+   "f": "Llegué aquí hace dos años y todavía vivo aquí.",
+   "pede": "Comece com Vivo aquí",
+   "r": [
+    "Vivo aquí desde hace dos años.",
+    "Vivo aquí hace dos años."
+   ],
+   "padrao": "hace-tiempo"
+  },
+  {
+   "id": "t-hace-tiempo-2",
+   "nivel": "B1",
+   "f": "Vivo aquí desde hace un mes.",
+   "pede": "Comece com Hace",
+   "r": [
+    "Hace un mes que vivo aquí.",
+    "Hace un mes que yo vivo aquí."
+   ],
+   "padrao": "hace-tiempo"
+  },
+  {
+   "id": "t-hace-tiempo-3",
+   "nivel": "B1",
+   "f": "No como carne desde hace seis meses.",
+   "pede": "Troque hace seis meses por enero",
+   "r": [
+    "No como carne desde enero.",
+    "Yo no como carne desde enero.",
+    "Desde enero no como carne.",
+    "Desde enero yo no como carne."
+   ],
+   "padrao": "hace-tiempo"
+  },
+  {
+   "id": "t-cuando-subj-1",
+   "nivel": "B1",
+   "f": "Voy a llegar a casa y ahí te llamo.",
+   "pede": "Comece com Cuando",
+   "r": [
+    "Cuando llegue a casa, te llamo.",
+    "Cuando llegue a casa, te llamaré.",
+    "Cuando yo llegue a casa, te llamo.",
+    "Cuando yo llegue a casa, te llamaré.",
+    "Cuando llegue a casa, te voy a llamar.",
+    "Cuando yo llegue a casa, te voy a llamar.",
+    "Cuando llegue a casa, voy a llamarte.",
+    "Cuando yo llegue a casa, voy a llamarte."
+   ],
+   "padrao": "cuando-subj"
+  },
+  {
+   "id": "t-cuando-subj-2",
+   "nivel": "B1",
+   "f": "La clase va a terminar y vamos a comer.",
+   "pede": "Comece com Cuando",
+   "r": [
+    "Cuando termine la clase, vamos a comer.",
+    "Cuando termine la clase, comemos.",
+    "Cuando termine la clase, comeremos.",
+    "Cuando la clase termine, vamos a comer.",
+    "Cuando la clase termine, comemos.",
+    "Cuando la clase termine, comeremos."
+   ],
+   "padrao": "cuando-subj"
+  },
+  {
+   "id": "t-cuando-subj-3",
+   "nivel": "B1",
+   "f": "Siempre que voy a Lima, como ceviche.",
+   "pede": "Fale só da próxima viagem. Comece com Cuando",
+   "r": [
+    "Cuando vaya a Lima, voy a comer ceviche.",
+    "Cuando vaya a Lima, como ceviche.",
+    "Cuando vaya a Lima, comeré ceviche.",
+    "Cuando yo vaya a Lima, voy a comer ceviche.",
+    "Cuando yo vaya a Lima, como ceviche.",
+    "Cuando yo vaya a Lima, comeré ceviche."
+   ],
+   "padrao": "cuando-subj"
+  },
+  {
+   "id": "t-si-1",
+   "nivel": "B1",
+   "f": "A lo mejor llueve mañana. En ese caso, no voy.",
+   "pede": "Uma frase só. Comece com Si",
+   "r": [
+    "Si llueve mañana, no voy.",
+    "Si llueve mañana, no voy a ir.",
+    "Si llueve mañana, no iré.",
+    "Si mañana llueve, no voy.",
+    "Si mañana llueve, no voy a ir.",
+    "Si mañana llueve, no iré."
+   ],
+   "padrao": "si"
+  },
+  {
+   "id": "t-si-2",
+   "nivel": "B2",
+   "f": "No voy porque no tengo tiempo.",
+   "pede": "Imagine o contrário. Comece com Si",
+   "r": [
+    "Si tuviera tiempo, iría.",
+    "Si tuviera tiempo, sí iría.",
+    "Si tuviera tiempo, yo iría.",
+    "Si tuviera tiempo, yo sí iría.",
+    "Si tuviese tiempo, iría.",
+    "Si tuviese tiempo, sí iría.",
+    "Si tuviese tiempo, yo iría.",
+    "Si tuviese tiempo, yo sí iría.",
+    "Si yo tuviera tiempo, iría.",
+    "Si yo tuviera tiempo, sí iría.",
+    "Si yo tuviera tiempo, yo iría.",
+    "Si yo tuviera tiempo, yo sí iría.",
+    "Si yo tuviese tiempo, iría.",
+    "Si yo tuviese tiempo, sí iría.",
+    "Si yo tuviese tiempo, yo iría.",
+    "Si yo tuviese tiempo, yo sí iría."
+   ],
+   "padrao": "si"
+  },
+  {
+   "id": "t-si-3",
+   "nivel": "B2",
+   "f": "No fui porque no me avisaste.",
+   "pede": "Imagine o contrário. Comece com Si",
+   "r": [
+    "Si me hubieras avisado, habría ido.",
+    "Si me hubieras avisado, hubiera ido.",
+    "Si me hubieras avisado, yo habría ido.",
+    "Si me hubieras avisado, yo hubiera ido.",
+    "Si me hubieses avisado, habría ido.",
+    "Si me hubieses avisado, hubiera ido.",
+    "Si me hubieses avisado, yo habría ido.",
+    "Si me hubieses avisado, yo hubiera ido.",
+    "Si tú me hubieras avisado, habría ido.",
+    "Si tú me hubieras avisado, hubiera ido.",
+    "Si tú me hubieras avisado, yo habría ido.",
+    "Si tú me hubieras avisado, yo hubiera ido.",
+    "Si tú me hubieses avisado, habría ido.",
+    "Si tú me hubieses avisado, hubiera ido.",
+    "Si tú me hubieses avisado, yo habría ido.",
+    "Si tú me hubieses avisado, yo hubiera ido."
+   ],
+   "padrao": "si"
+  },
+  {
+   "id": "t-infinitivo-personal-1",
+   "nivel": "B1",
+   "f": "Traje pan. Así ustedes desayunan.",
+   "pede": "Uma frase só, com para que",
+   "r": [
+    "Traje pan para que ustedes desayunen.",
+    "Traje pan para que desayunen.",
+    "Yo traje pan para que ustedes desayunen.",
+    "Yo traje pan para que desayunen.",
+    "Traje pan para que ustedes puedan desayunar.",
+    "Traje pan para que puedan desayunar.",
+    "Yo traje pan para que ustedes puedan desayunar.",
+    "Yo traje pan para que puedan desayunar.",
+    "Traje pan para que desayunen ustedes.",
+    "Yo traje pan para que desayunen ustedes."
+   ],
+   "padrao": "infinitivo-personal"
+  },
+  {
+   "id": "t-infinitivo-personal-2",
+   "nivel": "B1",
+   "f": "Tenemos que salir ahora.",
+   "pede": "Comece com Es mejor que",
+   "r": [
+    "Es mejor que salgamos ahora.",
+    "Es mejor que nosotros salgamos ahora.",
+    "Es mejor que ahora salgamos."
+   ],
+   "padrao": "infinitivo-personal"
+  },
+  {
+   "id": "t-infinitivo-personal-3",
+   "nivel": "B1",
+   "f": "Mis papás comieron y después salieron.",
+   "pede": "Comece com Antes de",
+   "r": [
+    "Antes de salir, mis papás comieron.",
+    "Antes de salir, comieron mis papás.",
+    "Antes de salir, comieron."
+   ],
+   "padrao": "infinitivo-personal"
+  },
+  {
+   "id": "t-genero-1",
+   "nivel": "A1",
+   "f": "El queso está frío.",
+   "pede": "Troque queso por leche",
+   "r": [
+    "La leche está fría."
+   ],
+   "padrao": "genero"
+  },
+  {
+   "id": "t-genero-2",
+   "nivel": "A1",
+   "f": "La calle es larga.",
+   "pede": "Troque calle por viaje",
+   "r": [
+    "El viaje es largo."
+   ],
+   "padrao": "genero"
+  },
+  {
+   "id": "t-falsos-amigos-1",
+   "nivel": "A2",
+   "f": "El pelo de Ana es corto.",
+   "pede": "Diga que é comprido",
+   "r": [
+    "El pelo de Ana es largo.",
+    "El pelo de Ana es muy largo.",
+    "Ana tiene el pelo largo.",
+    "Ana tiene el pelo muy largo."
+   ],
+   "padrao": "falsos-amigos"
+  },
+  {
+   "id": "t-falsos-amigos-2",
+   "nivel": "A2",
+   "f": "La cena está muy rica.",
+   "pede": "Troque muy rica por exquisita",
+   "r": [
+    "La cena está exquisita."
+   ],
+   "padrao": "falsos-amigos"
+  },
+  {
+   "id": "t-falsos-amigos-3",
+   "nivel": "A2",
+   "f": "Me llamo Clara Ruiz.",
+   "pede": "Diga só o sobrenome, com apellido",
+   "r": [
+    "Mi apellido es Ruiz."
+   ],
+   "padrao": "falsos-amigos"
+  },
+  {
+   "id": "t-apocope-1",
+   "nivel": "A2",
+   "f": "Es una buena idea.",
+   "pede": "Troque idea por plan",
+   "r": [
+    "Es un buen plan."
+   ],
+   "padrao": "apocope"
+  },
+  {
+   "id": "t-apocope-2",
+   "nivel": "A2",
+   "f": "Vivo en el segundo piso.",
+   "pede": "Diga que é no terceiro",
+   "r": [
+    "Vivo en el tercer piso.",
+    "Yo vivo en el tercer piso.",
+    "Vivo en el tercero.",
+    "Yo vivo en el tercero."
+   ],
+   "padrao": "apocope"
+  },
+  {
+   "id": "t-apocope-3",
+   "nivel": "A2",
+   "f": "Es una ciudad muy importante.",
+   "pede": "Troque muy importante por grande, antes de ciudad",
+   "r": [
+    "Es una gran ciudad."
+   ],
+   "padrao": "apocope"
+  },
+  {
+   "id": "t-y-e-1",
+   "nivel": "A2",
+   "f": "Habla inglés y español.",
+   "pede": "Inverta as duas línguas",
+   "r": [
+    "Habla español e inglés."
+   ],
+   "padrao": "y-e"
+  },
+  {
+   "id": "t-y-e-2",
+   "nivel": "A2",
+   "f": "Hay ocho o siete personas.",
+   "pede": "Inverta os dois números",
+   "r": [
+    "Hay siete u ocho personas."
+   ],
+   "padrao": "y-e"
+  },
+  {
+   "id": "t-comparativos-1",
+   "nivel": "A2",
+   "f": "Mi casa es pequeña. Tu casa es grande.",
+   "pede": "Comece com Tu casa es más",
+   "r": [
+    "Tu casa es más grande que la mía.",
+    "Tu casa es más grande que mi casa."
+   ],
+   "padrao": "comparativos"
+  },
+  {
+   "id": "t-comparativos-2",
+   "nivel": "A2",
+   "f": "Tengo doce primos.",
+   "pede": "Diga que são mais de dez",
+   "r": [
+    "Tengo más de diez primos.",
+    "Tengo más de diez.",
+    "Yo tengo más de diez primos.",
+    "Yo tengo más de diez."
+   ],
+   "padrao": "comparativos"
+  },
+  {
+   "id": "t-comparativos-3",
+   "nivel": "A2",
+   "f": "Ana es alta. Luis también.",
+   "pede": "Comece com Ana es tan",
+   "r": [
+    "Ana es tan alta como Luis."
+   ],
+   "padrao": "comparativos"
+  },
+  {
+   "id": "t-tratamiento-1",
+   "nivel": "A1",
+   "f": "¿Cómo te llamas?",
+   "pede": "Pergunte a uma senhora, com usted",
+   "r": [
+    "¿Cómo se llama usted?",
+    "¿Cómo se llama?",
+    "¿Usted cómo se llama?"
+   ],
+   "padrao": "tratamiento"
+  },
+  {
+   "id": "t-tratamiento-2",
+   "nivel": "A1",
+   "f": "¿Tú hablas portugués?",
+   "pede": "Pergunte a duas pessoas",
+   "r": [
+    "¿Ustedes hablan portugués?",
+    "¿Hablan portugués?",
+    "¿Hablan ustedes portugués?"
+   ],
+   "padrao": "tratamiento"
+  },
+  {
+   "id": "t-tratamiento-3",
+   "nivel": "A1",
+   "f": "¿Quieres tu café?",
+   "pede": "Pergunte ao seu chefe, com usted",
+   "r": [
+    "¿Usted quiere su café?",
+    "¿Quiere su café?",
+    "¿Quiere usted su café?"
+   ],
+   "padrao": "tratamiento"
+  },
+  {
+   "id": "t-pero-sino-1",
+   "nivel": "B1",
+   "f": "No es médica. Es enfermera.",
+   "pede": "Uma frase só, com sino",
+   "r": [
+    "No es médica, sino enfermera.",
+    "Ella no es médica, sino enfermera."
+   ],
+   "padrao": "pero-sino"
+  },
+  {
+   "id": "t-pero-sino-2",
+   "nivel": "B1",
+   "f": "No salió. Se quedó en casa.",
+   "pede": "Uma frase só, com sino",
+   "r": [
+    "No salió, sino que se quedó en casa.",
+    "Él no salió, sino que se quedó en casa.",
+    "Ella no salió, sino que se quedó en casa."
+   ],
+   "padrao": "pero-sino"
+  },
+  {
+   "id": "t-pero-sino-3",
+   "nivel": "B1",
+   "f": "El hotel es caro. Es muy bueno.",
+   "pede": "Uma frase só, com pero",
+   "r": [
+    "El hotel es caro, pero es muy bueno.",
+    "El hotel es caro, pero muy bueno.",
+    "El hotel es muy bueno, pero es caro.",
+    "El hotel es muy bueno, pero caro."
+   ],
+   "padrao": "pero-sino"
+  },
+  {
+   "id": "t-movimiento-1",
+   "nivel": "A1",
+   "f": "Estoy en la playa.",
+   "pede": "Troque estoy por voy",
+   "r": [
+    "Voy a la playa.",
+    "Yo voy a la playa."
+   ],
+   "padrao": "movimiento"
+  },
+  {
+   "id": "t-movimiento-2",
+   "nivel": "A1",
+   "f": "Salgo de la oficina a las seis.",
+   "pede": "Troque salgo por llego",
+   "r": [
+    "Llego a la oficina a las seis.",
+    "Yo llego a la oficina a las seis.",
+    "A las seis llego a la oficina.",
+    "A las seis yo llego a la oficina."
+   ],
+   "padrao": "movimiento"
+  },
+  {
+   "id": "t-verbos-cambio-1",
+   "nivel": "B2",
+   "f": "Estudió mucho y ahora es médica.",
+   "pede": "Troque ahora es por hacerse",
+   "r": [
+    "Estudió mucho y se hizo médica.",
+    "Ella estudió mucho y se hizo médica."
+   ],
+   "padrao": "verbos-cambio"
+  },
+  {
+   "id": "t-verbos-cambio-2",
+   "nivel": "B2",
+   "f": "Con la noticia, sintió una gran tristeza.",
+   "pede": "Use ponerse triste",
+   "r": [
+    "Con la noticia, se puso triste.",
+    "Con la noticia, se puso muy triste.",
+    "Con la noticia, ella se puso triste.",
+    "Con la noticia, ella se puso muy triste.",
+    "Con la noticia, él se puso triste.",
+    "Con la noticia, él se puso muy triste.",
+    "Se puso triste con la noticia.",
+    "Se puso muy triste con la noticia.",
+    "Ella se puso triste con la noticia.",
+    "Ella se puso muy triste con la noticia.",
+    "Él se puso triste con la noticia.",
+    "Él se puso muy triste con la noticia."
+   ],
+   "padrao": "verbos-cambio"
+  },
+  {
+   "id": "t-verbos-cambio-3",
+   "nivel": "B2",
+   "f": "Perdió el trabajo.",
+   "pede": "Use quedarse sin",
+   "r": [
+    "Se quedó sin trabajo.",
+    "Se quedó sin el trabajo.",
+    "Él se quedó sin trabajo.",
+    "Él se quedó sin el trabajo.",
+    "Ella se quedó sin trabajo.",
+    "Ella se quedó sin el trabajo."
+   ],
+   "padrao": "verbos-cambio"
+  }
+ ],
+ "corrigir": [
+  {
+   "id": "c-ser-estar-1",
+   "nivel": "A1",
+   "f": "Mi casa es en el centro.",
+   "r": [
+    "Mi casa está en el centro.",
+    "Mi casa queda en el centro."
+   ],
+   "padrao": "ser-estar",
+   "e": "Casa é coisa que fica num lugar: está."
+  },
+  {
+   "id": "c-ser-estar-2",
+   "nivel": "A1",
+   "f": "¿Dónde es mi teléfono?",
+   "r": [
+    "¿Dónde está mi teléfono?",
+    "¿Mi teléfono dónde está?"
+   ],
+   "padrao": "ser-estar",
+   "e": "Pergunta pelo lugar de um objeto: está."
+  },
+  {
+   "id": "c-muy-mucho-1",
+   "nivel": "A2",
+   "f": "Este hotel es muy mejor.",
+   "r": [
+    "Este hotel es mucho mejor."
+   ],
+   "padrao": "muy-mucho",
+   "e": "Antes de mejor, mucho."
+  },
+  {
+   "id": "c-muy-mucho-2",
+   "nivel": "A1",
+   "f": "Mi mamá trabaja muy.",
+   "r": [
+    "Mi mamá trabaja mucho."
+   ],
+   "padrao": "muy-mucho",
+   "e": "Depois do verbo, mucho."
+  },
+  {
+   "id": "c-gustar-1",
+   "nivel": "A1",
+   "f": "Yo gusto de esta canción.",
+   "r": [
+    "Me gusta esta canción.",
+    "A mí me gusta esta canción.",
+    "Esta canción me gusta."
+   ],
+   "padrao": "gustar",
+   "e": "A canção é que agrada: me gusta, sem de."
+  },
+  {
+   "id": "c-gustar-2",
+   "nivel": "A1",
+   "f": "Me duele los pies.",
+   "r": [
+    "Me duelen los pies.",
+    "A mí me duelen los pies.",
+    "Los pies me duelen.",
+    "Me duele el pie."
+   ],
+   "padrao": "gustar",
+   "e": "São dois pés: duelen."
+  },
+  {
+   "id": "c-articulo-nombre-1",
+   "nivel": "A1",
+   "f": "La mi hermana vive en Quito.",
+   "r": [
+    "Mi hermana vive en Quito."
+   ],
+   "padrao": "articulo-nombre",
+   "e": "Antes de mi não entra la."
+  },
+  {
+   "id": "c-articulo-nombre-2",
+   "nivel": "A1",
+   "f": "¿Dónde está la tu mochila?",
+   "r": [
+    "¿Dónde está tu mochila?",
+    "¿Tu mochila dónde está?"
+   ],
+   "padrao": "articulo-nombre",
+   "e": "Tu já basta, sem la."
+  },
+  {
+   "id": "c-lo-neutro-1",
+   "nivel": "A2",
+   "f": "El importante es participar.",
+   "r": [
+    "Lo importante es participar."
+   ],
+   "padrao": "lo-neutro",
+   "e": "“A coisa importante”, sem dizer qual: lo."
+  },
+  {
+   "id": "c-lo-neutro-2",
+   "nivel": "A2",
+   "f": "Ella siempre hace el mismo.",
+   "r": [
+    "Siempre hace lo mismo.",
+    "Ella siempre hace lo mismo."
+   ],
+   "padrao": "lo-neutro",
+   "e": "“A mesma coisa” é lo mismo."
+  },
+  {
+   "id": "c-contracciones-1",
+   "nivel": "A1",
+   "f": "Voy a el banco.",
+   "r": [
+    "Voy al banco.",
+    "Yo voy al banco."
+   ],
+   "padrao": "contracciones",
+   "e": "A + el sempre se juntam: al."
+  },
+  {
+   "id": "c-contracciones-2",
+   "nivel": "A1",
+   "f": "El libro está na mesa.",
+   "r": [
+    "El libro está en la mesa.",
+    "El libro está sobre la mesa.",
+    "El libro está encima de la mesa."
+   ],
+   "padrao": "contracciones",
+   "e": "“Na” são duas palavras: en la."
+  },
+  {
+   "id": "c-dias-1",
+   "nivel": "A1",
+   "f": "En el domingo no trabajo.",
+   "r": [
+    "El domingo no trabajo.",
+    "El domingo yo no trabajo.",
+    "Los domingos no trabajo.",
+    "Los domingos yo no trabajo.",
+    "No trabajo el domingo.",
+    "No trabajo los domingos.",
+    "Yo no trabajo el domingo.",
+    "Yo no trabajo los domingos."
+   ],
+   "padrao": "dias",
+   "e": "“No domingo” é el domingo, sem en."
+  },
+  {
+   "id": "c-dias-2",
+   "nivel": "A1",
+   "f": "Hoy es el lunes.",
+   "r": [
+    "Hoy es lunes.",
+    "Es lunes hoy."
+   ],
+   "padrao": "dias",
+   "e": "Depois de hoy es, o dia vem sozinho."
+  },
+  {
+   "id": "c-ir-a-1",
+   "nivel": "A1",
+   "f": "Voy comprar pan.",
+   "r": [
+    "Voy a comprar pan.",
+    "Yo voy a comprar pan."
+   ],
+   "padrao": "ir-a",
+   "e": "Entre voy e comprar entra a."
+  },
+  {
+   "id": "c-ir-a-2",
+   "nivel": "A1",
+   "f": "¿Vamos tomar un café?",
+   "r": [
+    "¿Vamos a tomar un café?",
+    "¿Vamos a tomarnos un café?"
+   ],
+   "padrao": "ir-a",
+   "e": "No convite também: vamos a tomar."
+  },
+  {
+   "id": "c-a-personal-1",
+   "nivel": "A2",
+   "f": "Estoy esperando mi hermano.",
+   "r": [
+    "Estoy esperando a mi hermano.",
+    "Yo estoy esperando a mi hermano.",
+    "Espero a mi hermano.",
+    "Yo espero a mi hermano."
+   ],
+   "padrao": "a-personal",
+   "e": "Irmão é pessoa: esperar a."
+  },
+  {
+   "id": "c-a-personal-2",
+   "nivel": "A2",
+   "f": "¿Conoces María?",
+   "r": [
+    "¿Conoces a María?",
+    "¿Tú conoces a María?"
+   ],
+   "padrao": "a-personal",
+   "e": "María é pessoa: conocer a."
+  },
+  {
+   "id": "c-pronombre-objeto-1",
+   "nivel": "A2",
+   "f": "Vi ella ayer.",
+   "r": [
+    "La vi ayer.",
+    "La vi a ella ayer.",
+    "Yo la vi ayer.",
+    "Yo la vi a ella ayer.",
+    "Ayer la vi.",
+    "Ayer la vi a ella.",
+    "Ayer yo la vi.",
+    "Ayer yo la vi a ella."
+   ],
+   "padrao": "pronombre-objeto",
+   "e": "“Vi ela” é la vi."
+  },
+  {
+   "id": "c-pronombre-objeto-2",
+   "nivel": "A2",
+   "f": "Compré pan y puse él en la mesa.",
+   "r": [
+    "Compré pan y lo puse en la mesa.",
+    "Yo compré pan y lo puse en la mesa."
+   ],
+   "padrao": "pronombre-objeto",
+   "e": "Coisa não vira él depois do verbo: lo puse."
+  },
+  {
+   "id": "c-pronombre-objeto-3",
+   "nivel": "A2",
+   "f": "Mis amigos invitaron yo.",
+   "r": [
+    "Mis amigos me invitaron.",
+    "Mis amigos me invitaron a mí.",
+    "Me invitaron mis amigos."
+   ],
+   "padrao": "pronombre-objeto",
+   "e": "“Convidaram eu” é me invitaron."
+  },
+  {
+   "id": "c-pronombre-lugar-1",
+   "nivel": "A2",
+   "f": "Quiero te ver.",
+   "r": [
+    "Quiero verte.",
+    "Yo quiero verte.",
+    "Te quiero ver.",
+    "Yo te quiero ver."
+   ],
+   "padrao": "pronombre-lugar",
+   "e": "Entre os dois verbos não pode: antes de quiero ou depois de ver."
+  },
+  {
+   "id": "c-pronombre-lugar-2",
+   "nivel": "A2",
+   "f": "Me diga su nombre, por favor.",
+   "r": [
+    "Dígame su nombre, por favor.",
+    "Por favor, dígame su nombre.",
+    "Dígame su nombre.",
+    "¿Me dice su nombre, por favor?"
+   ],
+   "padrao": "pronombre-lugar",
+   "e": "Pedido direto: o me cola no fim."
+  },
+  {
+   "id": "c-se-lo-1",
+   "nivel": "B1",
+   "f": "Le lo dije ayer.",
+   "r": [
+    "Se lo dije ayer.",
+    "Yo se lo dije ayer.",
+    "Ayer se lo dije.",
+    "Ayer yo se lo dije."
+   ],
+   "padrao": "se-lo",
+   "e": "Le antes de lo vira se."
+  },
+  {
+   "id": "c-se-lo-2",
+   "nivel": "B1",
+   "f": "Lo me prestó mi tío.",
+   "r": [
+    "Me lo prestó mi tío.",
+    "Mi tío me lo prestó."
+   ],
+   "padrao": "se-lo",
+   "e": "Primeiro a pessoa, depois a coisa: me lo."
+  },
+  {
+   "id": "c-le-lo-1",
+   "nivel": "A2",
+   "f": "Lo dije la verdad a mi papá.",
+   "r": [
+    "Le dije la verdad a mi papá.",
+    "Yo le dije la verdad a mi papá.",
+    "Le dije a mi papá la verdad.",
+    "Yo le dije a mi papá la verdad.",
+    "A mi papá le dije la verdad."
+   ],
+   "padrao": "le-lo",
+   "e": "Para quem se diz: le."
+  },
+  {
+   "id": "c-le-lo-2",
+   "nivel": "A2",
+   "f": "La carta es mía, pero no le leí.",
+   "r": [
+    "La carta es mía, pero no la leí.",
+    "La carta es mía, pero no la he leído.",
+    "La carta es mía, pero yo no la leí.",
+    "La carta es mía, pero yo no la he leído."
+   ],
+   "padrao": "le-lo",
+   "e": "A carta é o que se lê: la."
+  },
+  {
+   "id": "c-para-por-1",
+   "nivel": "A2",
+   "f": "Gracias para la cena.",
+   "r": [
+    "Gracias por la cena.",
+    "Muchas gracias por la cena."
+   ],
+   "padrao": "para-por",
+   "e": "O motivo do obrigado leva por."
+  },
+  {
+   "id": "c-para-por-2",
+   "nivel": "A2",
+   "f": "Necesito esto por mañana.",
+   "r": [
+    "Necesito esto para mañana.",
+    "Yo necesito esto para mañana.",
+    "Para mañana necesito esto.",
+    "Para mañana yo necesito esto."
+   ],
+   "padrao": "para-por",
+   "e": "Mañana é o prazo: para."
+  },
+  {
+   "id": "c-haber-tener-1",
+   "nivel": "A2",
+   "f": "Nunca tengo estado en Chile.",
+   "r": [
+    "Nunca he estado en Chile.",
+    "Yo nunca he estado en Chile.",
+    "No he estado nunca en Chile.",
+    "Yo no he estado nunca en Chile.",
+    "Nunca estuve en Chile.",
+    "Yo nunca estuve en Chile."
+   ],
+   "padrao": "haber-tener",
+   "e": "Antes de estado, he, e nunca tengo."
+  },
+  {
+   "id": "c-haber-tener-2",
+   "nivel": "A2",
+   "f": "Mis tías han llegadas.",
+   "r": [
+    "Mis tías han llegado.",
+    "Mis tías llegaron.",
+    "Han llegado mis tías.",
+    "Llegaron mis tías."
+   ],
+   "padrao": "haber-tener",
+   "e": "Depois de han, termina sempre em -o."
+  },
+  {
+   "id": "c-haber-tener-3",
+   "nivel": "A2",
+   "f": "¿Ya tienes comido?",
+   "r": [
+    "¿Ya has comido?",
+    "¿Ya comiste?",
+    "¿Tú ya has comido?",
+    "¿Tú ya comiste?",
+    "¿Has comido ya?",
+    "¿Comiste ya?"
+   ],
+   "padrao": "haber-tener",
+   "e": "Antes de comido, has."
+  },
+  {
+   "id": "c-hay-1",
+   "nivel": "A1",
+   "f": "En la mesa tiene dos vasos.",
+   "r": [
+    "En la mesa hay dos vasos.",
+    "Hay dos vasos en la mesa."
+   ],
+   "padrao": "hay",
+   "e": "“Tem”, de existir, é hay."
+  },
+  {
+   "id": "c-hay-2",
+   "nivel": "A1",
+   "f": "¿Dónde hay el baño?",
+   "r": [
+    "¿Dónde está el baño?",
+    "¿Dónde queda el baño?",
+    "¿Dónde hay un baño?"
+   ],
+   "padrao": "hay",
+   "e": "El baño é um certo: está. Hay só com un."
+  },
+  {
+   "id": "c-hace-tiempo-1",
+   "nivel": "B1",
+   "f": "Estudio español desde seis meses.",
+   "r": [
+    "Estudio español desde hace seis meses.",
+    "Estudio español hace seis meses.",
+    "Yo estudio español desde hace seis meses.",
+    "Yo estudio español hace seis meses.",
+    "Hace seis meses que estudio español.",
+    "Hace seis meses que yo estudio español.",
+    "Llevo seis meses estudiando español.",
+    "Desde hace seis meses estudio español.",
+    "Desde hace seis meses yo estudio español."
+   ],
+   "padrao": "hace-tiempo",
+   "e": "Seis meses é duração: desde hace."
+  },
+  {
+   "id": "c-hace-tiempo-2",
+   "nivel": "B1",
+   "f": "Llegué hay una semana.",
+   "r": [
+    "Llegué hace una semana.",
+    "Yo llegué hace una semana.",
+    "Hace una semana que llegué.",
+    "Hace una semana que yo llegué.",
+    "Hace una semana llegué.",
+    "Hace una semana yo llegué."
+   ],
+   "padrao": "hace-tiempo",
+   "e": "O “há” do tempo é hace."
+  },
+  {
+   "id": "c-hace-tiempo-3",
+   "nivel": "B1",
+   "f": "Hacen dos años que no lo veo.",
+   "r": [
+    "Hace dos años que no lo veo.",
+    "Hace dos años que yo no lo veo.",
+    "No lo veo desde hace dos años.",
+    "No lo veo hace dos años.",
+    "Yo no lo veo desde hace dos años.",
+    "Yo no lo veo hace dos años."
+   ],
+   "padrao": "hace-tiempo",
+   "e": "Com tempo, hace fica sempre no singular."
+  },
+  {
+   "id": "c-cuando-subj-1",
+   "nivel": "B1",
+   "f": "Cuando yo tener dinero, viajo.",
+   "r": [
+    "Cuando tenga dinero, viajo.",
+    "Cuando tenga dinero, viajaré.",
+    "Cuando tenga dinero, voy a viajar.",
+    "Cuando yo tenga dinero, viajo.",
+    "Cuando yo tenga dinero, viajaré.",
+    "Cuando yo tenga dinero, voy a viajar.",
+    "Viajo cuando tenga dinero.",
+    "Viajo cuando yo tenga dinero.",
+    "Viajaré cuando tenga dinero.",
+    "Viajaré cuando yo tenga dinero.",
+    "Voy a viajar cuando tenga dinero.",
+    "Voy a viajar cuando yo tenga dinero."
+   ],
+   "padrao": "cuando-subj",
+   "e": "“Quando eu tiver” é cuando tenga."
+  },
+  {
+   "id": "c-cuando-subj-2",
+   "nivel": "B1",
+   "f": "Avísame cuando llegares.",
+   "r": [
+    "Avísame cuando llegues.",
+    "Avísame cuando tú llegues.",
+    "Cuando llegues, avísame.",
+    "Cuando tú llegues, avísame."
+   ],
+   "padrao": "cuando-subj",
+   "e": "Ainda vai chegar: cuando llegues."
+  },
+  {
+   "id": "c-cuando-subj-3",
+   "nivel": "B1",
+   "f": "Cuando quiseres, salimos.",
+   "r": [
+    "Cuando quieras, salimos.",
+    "Cuando quieras, vamos a salir.",
+    "Cuando tú quieras, salimos.",
+    "Cuando tú quieras, vamos a salir.",
+    "Salimos cuando quieras.",
+    "Salimos cuando tú quieras."
+   ],
+   "padrao": "cuando-subj",
+   "e": "“Quando quiser” é cuando quieras."
+  },
+  {
+   "id": "c-si-1",
+   "nivel": "B1",
+   "f": "Si tú querer, vamos juntos.",
+   "r": [
+    "Si quieres, vamos juntos.",
+    "Si tú quieres, vamos juntos.",
+    "Vamos juntos si quieres.",
+    "Vamos juntos si tú quieres."
+   ],
+   "padrao": "si",
+   "e": "“Se você quiser” é si quieres, no presente."
+  },
+  {
+   "id": "c-si-2",
+   "nivel": "B2",
+   "f": "Si tendría dinero, viajaría.",
+   "r": [
+    "Si tuviera dinero, viajaría.",
+    "Si tuviera dinero, yo viajaría.",
+    "Si tuviese dinero, viajaría.",
+    "Si tuviese dinero, yo viajaría.",
+    "Si yo tuviera dinero, viajaría.",
+    "Si yo tuviera dinero, yo viajaría.",
+    "Si yo tuviese dinero, viajaría.",
+    "Si yo tuviese dinero, yo viajaría."
+   ],
+   "padrao": "si",
+   "e": "Depois de si nunca vem tendría: tuviera."
+  },
+  {
+   "id": "c-si-3",
+   "nivel": "B1",
+   "f": "Si hacer sol, vamos a la playa.",
+   "r": [
+    "Si hace sol, vamos a la playa.",
+    "Si hace sol, vamos a ir a la playa.",
+    "Si hace sol, iremos a la playa.",
+    "Vamos a la playa si hace sol."
+   ],
+   "padrao": "si",
+   "e": "“Se fizer sol” é si hace sol."
+  },
+  {
+   "id": "c-infinitivo-personal-1",
+   "nivel": "B1",
+   "f": "Es hora de nosotros irmos.",
+   "r": [
+    "Es hora de irnos.",
+    "Es hora de que nos vayamos.",
+    "Es hora de que vayamos.",
+    "Es hora de que nosotros nos vayamos.",
+    "Es hora de que nosotros vayamos.",
+    "Ya es hora de irnos.",
+    "Es hora de ir."
+   ],
+   "padrao": "infinitivo-personal",
+   "e": "Ir não ganha final: de irnos ou de que nos vayamos."
+  },
+  {
+   "id": "c-infinitivo-personal-2",
+   "nivel": "B1",
+   "f": "Traje agua para ustedes tomaren.",
+   "r": [
+    "Traje agua para que ustedes tomen.",
+    "Traje agua para que ustedes beban.",
+    "Traje agua para que tomen.",
+    "Traje agua para que beban.",
+    "Yo traje agua para que ustedes tomen.",
+    "Yo traje agua para que ustedes beban.",
+    "Yo traje agua para que tomen.",
+    "Yo traje agua para que beban.",
+    "Traje agua para que tomen ustedes.",
+    "Traje agua para que beban ustedes.",
+    "Yo traje agua para que tomen ustedes.",
+    "Yo traje agua para que beban ustedes."
+   ],
+   "padrao": "infinitivo-personal",
+   "e": "Um traz e outros tomam: para que tomen."
+  },
+  {
+   "id": "c-genero-1",
+   "nivel": "A1",
+   "f": "La puente es nueva.",
+   "r": [
+    "El puente es nuevo."
+   ],
+   "padrao": "genero",
+   "e": "Puente é masculino, e nuevo acompanha."
+  },
+  {
+   "id": "c-genero-2",
+   "nivel": "A1",
+   "f": "Me duele el nariz.",
+   "r": [
+    "Me duele la nariz.",
+    "A mí me duele la nariz.",
+    "La nariz me duele."
+   ],
+   "padrao": "genero",
+   "e": "Nariz é feminina em espanhol."
+  },
+  {
+   "id": "c-acento-tonico-1",
+   "nivel": "A2",
+   "f": "Necesito tu numero de telefono.",
+   "r": [
+    "Necesito tu número de teléfono.",
+    "Yo necesito tu número de teléfono."
+   ],
+   "padrao": "acento-tonico",
+   "e": "Força em NÚ e em LÉ: as duas levam acento."
+  },
+  {
+   "id": "c-acento-tonico-2",
+   "nivel": "A2",
+   "f": "Alguién llamó a la polícia.",
+   "r": [
+    "Alguien llamó a la policía."
+   ],
+   "padrao": "acento-tonico",
+   "e": "AL-guien, sem acento; po-li-CÍ-a, com acento no segundo i."
+  },
+  {
+   "id": "c-acento-tonico-3",
+   "nivel": "A2",
+   "f": "Mi nível de español es básico.",
+   "r": [
+    "Mi nivel de español es básico."
+   ],
+   "padrao": "acento-tonico",
+   "e": "A força é no fim, ni-VEL, e não se escreve acento."
+  },
+  {
+   "id": "c-falsos-amigos-1",
+   "nivel": "A2",
+   "f": "Quiero un copo de agua.",
+   "r": [
+    "Quiero un vaso de agua.",
+    "Quiero un vaso con agua.",
+    "Yo quiero un vaso de agua.",
+    "Yo quiero un vaso con agua."
+   ],
+   "padrao": "falsos-amigos",
+   "e": "Copo é vaso; em espanhol, copo é floco."
+  },
+  {
+   "id": "c-falsos-amigos-2",
+   "nivel": "A2",
+   "f": "Mi carro no prende. Está en la oficina.",
+   "r": [
+    "Mi carro no prende. Está en el taller."
+   ],
+   "padrao": "falsos-amigos",
+   "e": "Conserto de carro é no taller; oficina é escritório."
+  },
+  {
+   "id": "c-falsos-amigos-3",
+   "nivel": "A2",
+   "f": "Mi nombre es Caio y mi sobrenombre es Silva.",
+   "r": [
+    "Mi nombre es Caio y mi apellido es Silva."
+   ],
+   "padrao": "falsos-amigos",
+   "e": "Nome de família é apellido; sobrenombre é apelido."
+  },
+  {
+   "id": "c-apocope-1",
+   "nivel": "A2",
+   "f": "No hay ninguno problema.",
+   "r": [
+    "No hay ningún problema.",
+    "No hay problema.",
+    "No hay problema ninguno.",
+    "No hay problema alguno."
+   ],
+   "padrao": "apocope",
+   "e": "Antes de problema, ninguno perde o -o."
+  },
+  {
+   "id": "c-apocope-2",
+   "nivel": "A2",
+   "f": "Fue mi primero viaje.",
+   "r": [
+    "Fue mi primer viaje."
+   ],
+   "padrao": "apocope",
+   "e": "Antes de viaje, primero perde o -o."
+  },
+  {
+   "id": "c-y-e-1",
+   "nivel": "A2",
+   "f": "Estudio geografía y historia.",
+   "r": [
+    "Estudio geografía e historia.",
+    "Yo estudio geografía e historia.",
+    "Estudio historia y geografía.",
+    "Yo estudio historia y geografía."
+   ],
+   "padrao": "y-e",
+   "e": "Historia começa com som de i: e."
+  },
+  {
+   "id": "c-y-e-2",
+   "nivel": "A2",
+   "f": "¿Son siete o ocho?",
+   "r": [
+    "¿Son siete u ocho?"
+   ],
+   "padrao": "y-e",
+   "e": "Ocho começa com o: u."
+  },
+  {
+   "id": "c-comparativos-1",
+   "nivel": "A2",
+   "f": "Ella es más joven do que yo.",
+   "r": [
+    "Es más joven que yo.",
+    "Ella es más joven que yo.",
+    "Es menor que yo.",
+    "Ella es menor que yo."
+   ],
+   "padrao": "comparativos",
+   "e": "“Do que” é só que."
+  },
+  {
+   "id": "c-comparativos-2",
+   "nivel": "A2",
+   "f": "Tengo más que veinte años.",
+   "r": [
+    "Tengo más de veinte años.",
+    "Yo tengo más de veinte años."
+   ],
+   "padrao": "comparativos",
+   "e": "Antes de número, más de."
+  },
+  {
+   "id": "c-tratamiento-1",
+   "nivel": "A1",
+   "f": "¿Usted eres brasileño?",
+   "r": [
+    "¿Usted es brasileño?",
+    "¿Es brasileño?",
+    "¿Es usted brasileño?",
+    "¿Eres brasileño?",
+    "¿Tú eres brasileño?"
+   ],
+   "padrao": "tratamiento",
+   "e": "Usted usa o verbo de “ele”: es."
+  },
+  {
+   "id": "c-tratamiento-2",
+   "nivel": "A1",
+   "f": "¿Ustedes tienes hambre?",
+   "r": [
+    "¿Ustedes tienen hambre?",
+    "¿Tienen hambre?",
+    "¿Tienen ustedes hambre?",
+    "¿Tienes hambre?",
+    "¿Tú tienes hambre?"
+   ],
+   "padrao": "tratamiento",
+   "e": "São várias pessoas: tienen."
+  },
+  {
+   "id": "c-pero-sino-1",
+   "nivel": "B1",
+   "f": "No quiero café, pero té.",
+   "r": [
+    "No quiero café, sino té.",
+    "Yo no quiero café, sino té.",
+    "No quiero café, pero sí té.",
+    "Yo no quiero café, pero sí té.",
+    "No quiero café, quiero té.",
+    "Yo no quiero café, quiero té."
+   ],
+   "padrao": "pero-sino",
+   "e": "Chá corrige café: sino."
+  },
+  {
+   "id": "c-pero-sino-2",
+   "nivel": "B1",
+   "f": "No me llamó, sino me escribió.",
+   "r": [
+    "No me llamó, sino que me escribió.",
+    "No me llamó, pero me escribió.",
+    "No me llamó, me escribió."
+   ],
+   "padrao": "pero-sino",
+   "e": "Antes de verbo, sino que."
+  },
+  {
+   "id": "c-pero-sino-3",
+   "nivel": "B1",
+   "f": "El hotel es bonito, más es caro.",
+   "r": [
+    "El hotel es bonito, pero es caro.",
+    "El hotel es bonito, pero caro.",
+    "El hotel es bonito, aunque es caro."
+   ],
+   "padrao": "pero-sino",
+   "e": "“Mas” é pero; más, com acento, é “mais”."
+  },
+  {
+   "id": "c-movimiento-1",
+   "nivel": "A1",
+   "f": "Mañana voy en el médico.",
+   "r": [
+    "Mañana voy al médico.",
+    "Mañana yo voy al médico.",
+    "Voy al médico mañana.",
+    "Yo voy al médico mañana."
+   ],
+   "padrao": "movimiento",
+   "e": "O médico é para onde se vai: al."
+  },
+  {
+   "id": "c-movimiento-2",
+   "nivel": "A1",
+   "f": "Siempre llego en casa tarde.",
+   "r": [
+    "Siempre llego a casa tarde.",
+    "Yo siempre llego a casa tarde.",
+    "Siempre llego tarde a casa.",
+    "Yo siempre llego tarde a casa.",
+    "Llego a casa siempre tarde.",
+    "Llego siempre tarde a casa."
+   ],
+   "padrao": "movimiento",
+   "e": "Llegar pede a: a casa."
+  },
+  {
+   "id": "c-movimiento-3",
+   "nivel": "A1",
+   "f": "Voy al trabajo de bus.",
+   "r": [
+    "Voy al trabajo en bus.",
+    "Voy al trabajo en autobús.",
+    "Voy al trabajo en el bus.",
+    "Voy al trabajo en el autobús.",
+    "Yo voy al trabajo en bus.",
+    "Yo voy al trabajo en autobús.",
+    "Yo voy al trabajo en el bus.",
+    "Yo voy al trabajo en el autobús.",
+    "Voy en bus al trabajo.",
+    "Voy en autobús al trabajo.",
+    "Voy en el bus al trabajo.",
+    "Voy en el autobús al trabajo.",
+    "Yo voy en bus al trabajo.",
+    "Yo voy en autobús al trabajo.",
+    "Yo voy en el bus al trabajo.",
+    "Yo voy en el autobús al trabajo."
+   ],
+   "padrao": "movimiento",
+   "e": "Transporte leva en."
+  },
+  {
+   "id": "c-verbos-cambio-1",
+   "nivel": "B2",
+   "f": "Mi tío volvió millonario.",
+   "r": [
+    "Mi tío se hizo millonario.",
+    "Mi tío se volvió millonario.",
+    "Mi tío se convirtió en millonario."
+   ],
+   "padrao": "verbos-cambio",
+   "e": "“Virou” leva se; sem ele, volvió é “voltou”."
+  },
+  {
+   "id": "c-verbos-cambio-2",
+   "nivel": "B2",
+   "f": "Mi prima se quedó médica.",
+   "r": [
+    "Mi prima se hizo médica.",
+    "Mi prima se convirtió en médica.",
+    "Mi prima se recibió de médica."
+   ],
+   "padrao": "verbos-cambio",
+   "e": "Profissão que se alcança com estudo: hacerse."
+  },
+  {
+   "id": "c-verbos-cambio-3",
+   "nivel": "B2",
+   "f": "Mi hijo se quedó enfermo el lunes.",
+   "r": [
+    "Mi hijo se puso enfermo el lunes.",
+    "Mi hijo se enfermó el lunes.",
+    "El lunes mi hijo se puso enfermo.",
+    "El lunes mi hijo se enfermó.",
+    "El lunes se puso enfermo mi hijo.",
+    "El lunes se enfermó mi hijo."
+   ],
+   "padrao": "verbos-cambio",
+   "e": "Mudança de saúde: ponerse enfermo, ou enfermarse."
+  }
+ ],
+ "natural": [
+  {
+   "id": "n-01",
+   "nivel": "A1",
+   "a": "Tengo veinte años.",
+   "b": "Estoy con veinte años.",
+   "c": "a",
+   "e": "Idade se diz com tener."
+  },
+  {
+   "id": "n-02",
+   "nivel": "A1",
+   "a": "Hago treinta años el sábado.",
+   "b": "Cumplo treinta años el sábado.",
+   "c": "b",
+   "e": "“Fazer anos” é cumplir años."
+  },
+  {
+   "id": "n-03",
+   "nivel": "A1",
+   "a": "¿Qué hora es?",
+   "b": "¿Cuántas horas son?",
+   "c": "a",
+   "e": "Para saber a hora, se pergunta qué hora."
+  },
+  {
+   "id": "n-04",
+   "nivel": "A1",
+   "a": "Mucho placer.",
+   "b": "Mucho gusto.",
+   "c": "b",
+   "e": "Ao conhecer alguém, a frase feita é mucho gusto."
+  },
+  {
+   "id": "n-05",
+   "nivel": "A1",
+   "a": "¿Cómo se dice “caneta” en español?",
+   "b": "¿Cómo se habla “caneta” en español?",
+   "c": "a",
+   "e": "Dizer é decir; hablar é conversar ou falar uma língua."
+  },
+  {
+   "id": "n-06",
+   "nivel": "A1",
+   "a": "Somos en tres en mi casa.",
+   "b": "Somos tres en mi casa.",
+   "c": "b",
+   "e": "“Somos em três” perde o em: somos tres."
+  },
+  {
+   "id": "n-07",
+   "nivel": "A1",
+   "a": "Hasta mañana.",
+   "b": "Hasta la mañana.",
+   "c": "a",
+   "e": "“Até amanhã” é hasta mañana; la mañana é a manhã."
+  },
+  {
+   "id": "n-08",
+   "nivel": "A1",
+   "a": "Es tres y media.",
+   "b": "Son las tres y media.",
+   "c": "b",
+   "e": "A hora leva las e, depois de uma, son."
+  },
+  {
+   "id": "n-09",
+   "nivel": "A1",
+   "a": "Hoy hace sol.",
+   "b": "Hoy tiene sol.",
+   "c": "a",
+   "e": "Sol, calor e frio se dizem com hace."
+  },
+  {
+   "id": "n-10",
+   "nivel": "A1",
+   "a": "¿Consigues nadar?",
+   "b": "¿Sabes nadar?",
+   "c": "b",
+   "e": "O que se aprendeu a fazer é saber; conseguir é obter."
+  },
+  {
+   "id": "n-11",
+   "nivel": "A1",
+   "a": "Tengo que irme.",
+   "b": "Tengo que ir embora.",
+   "c": "a",
+   "e": "“Embora” não existe em espanhol: basta irme."
+  },
+  {
+   "id": "n-12",
+   "nivel": "A1",
+   "a": "Quiero pagar con cartón.",
+   "b": "Quiero pagar con tarjeta.",
+   "c": "b",
+   "e": "Cartão de banco é tarjeta; cartón é papelão."
+  },
+  {
+   "id": "n-13",
+   "nivel": "A1",
+   "a": "¡Felicidades por el bebé!",
+   "b": "¡Parabienes por el bebé!",
+   "c": "a",
+   "e": "“Parabéns” é felicidades."
+  },
+  {
+   "id": "n-14",
+   "nivel": "A1",
+   "a": "Yo no tengo ningunos hermanos.",
+   "b": "No tengo hermanos.",
+   "c": "b",
+   "e": "Para dizer que não há nenhum, basta no tengo hermanos."
+  },
+  {
+   "id": "n-15",
+   "nivel": "A2",
+   "a": "¿Me echas una mano?",
+   "b": "¿Me das una fuerza?",
+   "c": "a",
+   "e": "“Dar uma força” é echar una mano."
+  },
+  {
+   "id": "n-16",
+   "nivel": "A2",
+   "a": "Me esquecí.",
+   "b": "Se me olvidó.",
+   "c": "b",
+   "e": "Esquecer é olvidar: se me olvidó."
+  },
+  {
+   "id": "n-17",
+   "nivel": "A2",
+   "a": "El domingo me quedé en casa.",
+   "b": "El domingo quedé en casa.",
+   "c": "a",
+   "e": "Ficar num lugar é quedarse, sempre com me, te, se."
+  },
+  {
+   "id": "n-18",
+   "nivel": "A2",
+   "a": "Mi cabeza está doliendo.",
+   "b": "Me duele la cabeza.",
+   "c": "b",
+   "e": "Dor no corpo: me duele + la, el."
+  },
+  {
+   "id": "n-19",
+   "nivel": "A2",
+   "a": "Me desperté tarde.",
+   "b": "Acordé tarde.",
+   "c": "a",
+   "e": "Sair do sono é despertarse; acordar é combinar algo."
+  },
+  {
+   "id": "n-20",
+   "nivel": "A2",
+   "a": "Ainda no.",
+   "b": "Todavía no.",
+   "c": "b",
+   "e": "“Ainda” é todavía."
+  },
+  {
+   "id": "n-21",
+   "nivel": "A2",
+   "a": "Estoy de vacaciones.",
+   "b": "Estoy de ferias.",
+   "c": "a",
+   "e": "Férias são vacaciones; feria é feira."
+  },
+  {
+   "id": "n-22",
+   "nivel": "A2",
+   "a": "Yo también no.",
+   "b": "Yo tampoco.",
+   "c": "b",
+   "e": "“Também não” é uma palavra só: tampoco."
+  },
+  {
+   "id": "n-23",
+   "nivel": "A2",
+   "a": "Voy a bañarme.",
+   "b": "Voy a tomar baño.",
+   "c": "a",
+   "e": "“Tomar banho” é bañarse ou ducharse."
+  },
+  {
+   "id": "n-24",
+   "nivel": "A2",
+   "a": "Nos vemos en las ocho.",
+   "b": "Nos vemos a las ocho.",
+   "c": "b",
+   "e": "Hora marcada leva a las, nunca en las."
+  },
+  {
+   "id": "n-25",
+   "nivel": "A2",
+   "a": "¿Me pasas la sal?",
+   "b": "¿Me pasas el sal?",
+   "c": "a",
+   "e": "Sal é feminina em espanhol: la sal."
+  },
+  {
+   "id": "n-26",
+   "nivel": "A2",
+   "a": "Hace mucho que no veo tú.",
+   "b": "Hace mucho que no te veo.",
+   "c": "b",
+   "e": "“Ver você” é te veo, com te antes do verbo."
+  },
+  {
+   "id": "n-27",
+   "nivel": "A2",
+   "a": "Llegué temprano.",
+   "b": "Llegué cedo.",
+   "c": "a",
+   "e": "Cedo é temprano; em espanhol, cedo vem de ceder."
+  },
+  {
+   "id": "n-28",
+   "nivel": "A2",
+   "a": "El sábado fuimos en el cine.",
+   "b": "El sábado fuimos al cine.",
+   "c": "b",
+   "e": "Para onde se foi leva a: al cine."
+  },
+  {
+   "id": "n-29",
+   "nivel": "B1",
+   "a": "Tienes razón.",
+   "b": "Estás con la razón.",
+   "c": "a",
+   "e": "Razão se tem: tienes razón."
+  },
+  {
+   "id": "n-30",
+   "nivel": "B1",
+   "a": "No percibí la hora.",
+   "b": "No me di cuenta de la hora.",
+   "c": "b",
+   "e": "Perceber que algo aconteceu é darse cuenta."
+  },
+  {
+   "id": "n-31",
+   "nivel": "B1",
+   "a": "Te extraño mucho.",
+   "b": "Siento mucha falta de ti.",
+   "c": "a",
+   "e": "“Sentir falta” de alguém é extrañar."
+  },
+  {
+   "id": "n-32",
+   "nivel": "B1",
+   "a": "Encontré tu hermano simpático.",
+   "b": "Tu hermano me cae bien.",
+   "c": "b",
+   "e": "“Achar simpático” é caer bien; encontrar é achar o que se perdeu."
+  },
+  {
+   "id": "n-33",
+   "nivel": "B1",
+   "a": "Por mí, está bien.",
+   "b": "Por mí, todo cierto.",
+   "c": "a",
+   "e": "“Tudo certo” é está bien; cierto é verdadeiro."
+  },
+  {
+   "id": "n-34",
+   "nivel": "B1",
+   "a": "Perdí la hora durmiendo.",
+   "b": "Me quedé dormido.",
+   "c": "b",
+   "e": "“Perder a hora” dormindo é quedarse dormido."
+  },
+  {
+   "id": "n-35",
+   "nivel": "B1",
+   "a": "Tengo ganas de salir.",
+   "b": "Estoy con voluntad de salir.",
+   "c": "a",
+   "e": "Vontade de fazer algo é ganas."
+  },
+  {
+   "id": "n-36",
+   "nivel": "B1",
+   "a": "No vale a pena.",
+   "b": "No vale la pena.",
+   "c": "b",
+   "e": "A expressão leva la: valer la pena."
+  },
+  {
+   "id": "n-37",
+   "nivel": "B1",
+   "a": "¿Qué te pasa?",
+   "b": "¿Lo que pasa contigo?",
+   "c": "a",
+   "e": "“O que”, em pergunta, é qué, e nunca lo que."
+  },
+  {
+   "id": "n-38",
+   "nivel": "B1",
+   "a": "De repente, cayó la luz.",
+   "b": "De repente, se fue la luz.",
+   "c": "b",
+   "e": "Quando falta energia, se va la luz."
+  },
+  {
+   "id": "n-39",
+   "nivel": "B1",
+   "a": "Me equivoqué de calle.",
+   "b": "Erré de calle.",
+   "c": "a",
+   "e": "“Errar de rua” é equivocarse de calle."
+  },
+  {
+   "id": "n-40",
+   "nivel": "B1",
+   "a": "Derrumbé el celular.",
+   "b": "Se me cayó el celular.",
+   "c": "b",
+   "e": "Derrubar sem querer: se me cayó. Derrumbar é demolir."
+  },
+  {
+   "id": "n-41",
+   "nivel": "B1",
+   "a": "Ahora te toca a ti.",
+   "b": "Ahora es tu vez.",
+   "c": "a",
+   "e": "“A sua vez” é te toca a ti."
+  },
+  {
+   "id": "n-42",
+   "nivel": "B2",
+   "a": "Por vía de dudas, llevo paraguas.",
+   "b": "Por si acaso, llevo paraguas.",
+   "c": "b",
+   "e": "“Por via das dúvidas” é por si acaso."
+  },
+  {
+   "id": "n-43",
+   "nivel": "B2",
+   "a": "Me da igual.",
+   "b": "Tanto hace.",
+   "c": "a",
+   "e": "“Tanto faz” é me da igual."
+  },
+  {
+   "id": "n-44",
+   "nivel": "B2",
+   "a": "Hay que llevar el precio en consideración.",
+   "b": "Hay que tener en cuenta el precio.",
+   "c": "b",
+   "e": "“Levar em consideração” é tener en cuenta."
+  },
+  {
+   "id": "n-45",
+   "nivel": "B2",
+   "a": "En realidad, no me convence.",
+   "b": "En la verdad, no me convence.",
+   "c": "a",
+   "e": "“Na verdade” é en realidad ou la verdad."
+  },
+  {
+   "id": "n-46",
+   "nivel": "B2",
+   "a": "No tiene nada a ver.",
+   "b": "No tiene nada que ver.",
+   "c": "b",
+   "e": "A expressão leva que: nada que ver."
+  },
+  {
+   "id": "n-47",
+   "nivel": "B2",
+   "a": "Le escribo para pedirle información.",
+   "b": "Vengo por este pedirle informaciones.",
+   "c": "a",
+   "e": "E-mail formal vai direto: le escribo para."
+  },
+  {
+   "id": "n-48",
+   "nivel": "B2",
+   "a": "Estás tirando sarro de mí.",
+   "b": "Me estás tomando el pelo.",
+   "c": "b",
+   "e": "“Tirar sarro” é tomar el pelo."
+  },
+  {
+   "id": "n-49",
+   "nivel": "B2",
+   "a": "Se me hizo tarde.",
+   "b": "Quedó tarde para mí.",
+   "c": "a",
+   "e": "“Ficou tarde para mim” é se me hizo tarde."
+  },
+  {
+   "id": "n-50",
+   "nivel": "B2",
+   "a": "No es para todo eso.",
+   "b": "No es para tanto.",
+   "c": "b",
+   "e": "“Não é para tanto” se diz igual: no es para tanto."
+  }
+ ]
+}

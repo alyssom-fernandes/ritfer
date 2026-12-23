@@ -1,0 +1,2925 @@
+[
+ {
+  "id": "ser-estar",
+  "nivel": "A1",
+  "titulo": "ser × estar",
+  "regra": "Onde uma coisa fica e como alguém está agora: estar. Onde um evento acontece, origem e profissão: ser.",
+  "contraste": [
+   "La farmacia es en la esquina.",
+   "La farmacia está en la esquina."
+  ],
+  "itens": [
+   {
+    "f": "La farmacia ___ en la esquina.",
+    "pt": "A farmácia é na esquina.",
+    "o": [
+     "está",
+     "es",
+     "hay"
+    ],
+    "c": 0,
+    "e": "Onde uma coisa fica leva estar, mesmo que ela nunca saia do lugar."
+   },
+   {
+    "f": "La fiesta ___ en mi casa, a las ocho.",
+    "pt": "A festa é na minha casa, às oito.",
+    "o": [
+     "hay",
+     "está",
+     "es"
+    ],
+    "c": 2,
+    "e": "Festa é evento: onde acontece leva ser."
+   },
+   {
+    "f": "Las llaves ___ encima de la mesa.",
+    "pt": "As chaves estão em cima da mesa.",
+    "o": [
+     "son",
+     "están",
+     "hay"
+    ],
+    "c": 1,
+    "e": "É o lugar das chaves agora: están."
+   },
+   {
+    "f": "Hoy ___ muy cansada.",
+    "pt": "Hoje estou muito cansada.",
+    "o": [
+     "tengo",
+     "soy",
+     "estoy"
+    ],
+    "c": 2,
+    "e": "É como ela está hoje, e não como ela é."
+   },
+   {
+    "f": "Bogotá ___ en Colombia.",
+    "pt": "Bogotá fica na Colômbia.",
+    "o": [
+     "está",
+     "es"
+    ],
+    "c": 0,
+    "e": "Cidade também é coisa que fica num lugar: está."
+   },
+   {
+    "f": "Yo ___ de Brasil.",
+    "pt": "Eu sou do Brasil.",
+    "o": [
+     "estoy",
+     "soy"
+    ],
+    "c": 1,
+    "e": "De onde a pessoa é: ser, como em português."
+   },
+   {
+    "f": "¿Dónde ___ mis lentes?",
+    "pt": "Onde estão os meus óculos?",
+    "o": [
+     "son",
+     "están",
+     "hay"
+    ],
+    "c": 1,
+    "e": "A pergunta é pelo lugar de um objeto: están."
+   },
+   {
+    "f": "El concierto ___ en el parque, a las siete.",
+    "pt": "O show é no parque, às sete.",
+    "o": [
+     "es",
+     "está"
+    ],
+    "c": 0,
+    "e": "Show acontece: o lugar de um evento leva ser."
+   }
+  ]
+ },
+ {
+  "id": "muy-mucho",
+  "nivel": "A1",
+  "titulo": "muy × mucho",
+  "regra": "Muy vem antes de como a coisa é (muy caro, muy bien). Mucho vai com o verbo, com o nome e antes de mejor, peor, mayor e menor.",
+  "contraste": [
+   "Este es muy mejor.",
+   "Este es mucho mejor."
+  ],
+  "itens": [
+   {
+    "f": "Este café es ___ mejor que el otro.",
+    "pt": "Este café é muito melhor do que o outro.",
+    "o": [
+     "mucho",
+     "muy",
+     "más"
+    ],
+    "c": 0,
+    "e": "Antes de mejor, sempre mucho."
+   },
+   {
+    "f": "La sopa está ___ caliente.",
+    "pt": "A sopa está muito quente.",
+    "o": [
+     "mucho",
+     "muy",
+     "mucha"
+    ],
+    "c": 1,
+    "e": "Caliente diz como a sopa está: muy."
+   },
+   {
+    "f": "Hoy hace ___ calor.",
+    "pt": "Hoje está muito calor.",
+    "o": [
+     "mucha",
+     "muy",
+     "mucho"
+    ],
+    "c": 2,
+    "e": "Calor é o nome de uma coisa, e é masculino: mucho calor."
+   },
+   {
+    "f": "Mi abuela cocina ___ bien.",
+    "pt": "A minha avó cozinha muito bem.",
+    "o": [
+     "mucho",
+     "muy"
+    ],
+    "c": 1,
+    "e": "Antes de bien, sempre muy."
+   },
+   {
+    "f": "Trabajo ___ los lunes.",
+    "pt": "Eu trabalho muito às segundas.",
+    "o": [
+     "mucho",
+     "muy"
+    ],
+    "c": 0,
+    "e": "Aqui se diz quanto a pessoa trabalha: verbo + mucho."
+   },
+   {
+    "f": "Tengo ___ hambre.",
+    "pt": "Estou com muita fome.",
+    "o": [
+     "mucho",
+     "muy",
+     "mucha"
+    ],
+    "c": 2,
+    "e": "Hambre é feminina, como “fome”: mucha hambre."
+   },
+   {
+    "f": "Mi hermano es ___ mayor que yo.",
+    "pt": "O meu irmão é muito mais velho do que eu.",
+    "o": [
+     "muy",
+     "mucho"
+    ],
+    "c": 1,
+    "e": "Mayor já traz o “mais” dentro: pede mucho."
+   },
+   {
+    "f": "Hay ___ gente en la playa.",
+    "pt": "Tem muita gente na praia.",
+    "o": [
+     "muy",
+     "mucha",
+     "muchas"
+    ],
+    "c": 1,
+    "e": "Gente é uma palavra só, no singular: mucha gente."
+   }
+  ]
+ },
+ {
+  "id": "gustar",
+  "nivel": "A1",
+  "titulo": "Me gusta, me gustan",
+  "regra": "O que agrada manda no verbo: me gusta el café, me gustan los perros. Assim também encantar, doler e faltar.",
+  "contraste": [
+   "Yo gusto de café.",
+   "Me gusta el café."
+  ],
+  "itens": [
+   {
+    "f": "A mí me ___ el café sin azúcar.",
+    "pt": "Eu gosto de café sem açúcar.",
+    "o": [
+     "gusta",
+     "gustan",
+     "gusto"
+    ],
+    "c": 0,
+    "e": "Quem agrada é o café, um só: gusta."
+   },
+   {
+    "f": "Me ___ los perros.",
+    "pt": "Eu gosto de cachorros.",
+    "o": [
+     "gustan",
+     "gusto",
+     "gusta"
+    ],
+    "c": 0,
+    "e": "Los perros são vários: gustan."
+   },
+   {
+    "f": "___ gusta mucho bailar.",
+    "pt": "Eu gosto muito de dançar.",
+    "o": [
+     "Yo",
+     "Mi",
+     "Me"
+    ],
+    "c": 2,
+    "e": "Dançar agrada a mim: me gusta, sem yo."
+   },
+   {
+    "f": "A mi papá ___ encanta el fútbol.",
+    "pt": "O meu pai adora futebol.",
+    "o": [
+     "le",
+     "lo",
+     "se"
+    ],
+    "c": 0,
+    "e": "Agrada a ele: le encanta, mesmo com “a mi papá” na frase."
+   },
+   {
+    "f": "Me ___ los pies.",
+    "pt": "Os meus pés estão doendo.",
+    "o": [
+     "duelen",
+     "duele",
+     "duelo"
+    ],
+    "c": 0,
+    "e": "São dois pés: duelen."
+   },
+   {
+    "f": "A nosotros ___ gusta viajar en tren.",
+    "pt": "Nós gostamos de viajar de trem.",
+    "o": [
+     "nos",
+     "se"
+    ],
+    "c": 0,
+    "e": "A nosotros pede nos antes do verbo."
+   },
+   {
+    "f": "Me ___ dos exámenes para terminar.",
+    "pt": "Faltam duas provas para eu terminar.",
+    "o": [
+     "falta",
+     "faltan"
+    ],
+    "c": 1,
+    "e": "São duas provas: faltan."
+   },
+   {
+    "f": "Me gusta ___ música brasileña.",
+    "pt": "Eu gosto de música brasileira.",
+    "o": [
+     "de la",
+     "de",
+     "la"
+    ],
+    "c": 2,
+    "e": "Gustar não leva de; antes do que agrada entra o artigo."
+   }
+  ]
+ },
+ {
+  "id": "articulo-nombre",
+  "nivel": "A1",
+  "titulo": "Sem artigo: mi casa, me llamo Ana",
+  "regra": "Antes de mi, tu, su e do nome da pessoa não entra el nem la.",
+  "contraste": [
+   "El mi hermano se llama Juan.",
+   "Mi hermano se llama Juan."
+  ],
+  "itens": [
+   {
+    "f": "___ hermana vive en Quito.",
+    "pt": "A minha irmã mora em Quito.",
+    "o": [
+     "Mía",
+     "Mi",
+     "La mi"
+    ],
+    "c": 1,
+    "e": "Mi já basta: nada de la antes."
+   },
+   {
+    "f": "Hola, me llamo ___.",
+    "pt": "Oi, eu me chamo Ana.",
+    "o": [
+     "la Ana",
+     "Ana",
+     "a Ana"
+    ],
+    "c": 1,
+    "e": "O nome vem sozinho depois de me llamo."
+   },
+   {
+    "f": "Este es ___ perro.",
+    "pt": "Este é o meu cachorro.",
+    "o": [
+     "el mi",
+     "mío",
+     "mi"
+    ],
+    "c": 2,
+    "e": "Antes da coisa se usa mi, sem el."
+   },
+   {
+    "f": "Buenos días, ___ señor Díaz.",
+    "pt": "Bom dia, seu Díaz.",
+    "o": [
+     "—",
+     "el"
+    ],
+    "c": 0,
+    "e": "Falando direto com a pessoa, señor vem sem artigo."
+   },
+   {
+    "f": "¿Dónde están ___ llaves?",
+    "pt": "Onde estão as minhas chaves?",
+    "o": [
+     "mis",
+     "las mis",
+     "mías"
+    ],
+    "c": 0,
+    "e": "São várias chaves: mis, sem las antes."
+   },
+   {
+    "f": "Laura viene con ___ hijos.",
+    "pt": "A Laura vem com os filhos dela.",
+    "o": [
+     "los sus",
+     "suyos",
+     "sus"
+    ],
+    "c": 2,
+    "e": "“Os filhos dela” é sus hijos, sem los."
+   },
+   {
+    "f": "El museo tiene cuadros ___ Frida Kahlo.",
+    "pt": "O museu tem quadros da Frida Kahlo.",
+    "o": [
+     "de la",
+     "de",
+     "da"
+    ],
+    "c": 1,
+    "e": "Nome de pessoa não leva la: de Frida Kahlo."
+   },
+   {
+    "f": "Vamos a la casa de ___ abuelos.",
+    "pt": "Vamos à casa dos nossos avós.",
+    "o": [
+     "los nuestros",
+     "nuestros"
+    ],
+    "c": 1,
+    "e": "Nuestros vem sem artigo antes da palavra abuelos."
+   }
+  ]
+ },
+ {
+  "id": "lo-neutro",
+  "nivel": "A2",
+  "titulo": "el × lo",
+  "regra": "El acompanha uma palavra masculina (el coche). Lo quer dizer “a parte” ou “aquilo”: lo bueno, lo que dices.",
+  "contraste": [
+   "El bueno es que no llueve.",
+   "Lo bueno es que no llueve."
+  ],
+  "itens": [
+   {
+    "f": "___ bueno es que no llueve.",
+    "pt": "O bom é que não está chovendo.",
+    "o": [
+     "Lo",
+     "La",
+     "El"
+    ],
+    "c": 0,
+    "e": "É “a parte boa”, sem coisa nenhuma ao lado: lo."
+   },
+   {
+    "f": "Esto fue ___ mejor del viaje.",
+    "pt": "Isto foi o melhor da viagem.",
+    "o": [
+     "el",
+     "lo",
+     "la"
+    ],
+    "c": 1,
+    "e": "“A melhor parte”, sem dizer qual coisa: lo mejor."
+   },
+   {
+    "f": "___ carro de mi papá es verde.",
+    "pt": "O carro do meu pai é verde.",
+    "o": [
+     "El",
+     "Lo"
+    ],
+    "c": 0,
+    "e": "Carro é uma palavra masculina: el."
+   },
+   {
+    "f": "¿Sabes ___ que me dijo?",
+    "pt": "Você sabe o que ele me disse?",
+    "o": [
+     "el",
+     "lo"
+    ],
+    "c": 1,
+    "e": "“Aquilo que” é lo que."
+   },
+   {
+    "f": "Mi hermano siempre dice ___ mismo.",
+    "pt": "O meu irmão sempre diz a mesma coisa.",
+    "o": [
+     "la",
+     "el",
+     "lo"
+    ],
+    "c": 2,
+    "e": "“A mesma coisa” é lo mismo."
+   },
+   {
+    "f": "Hoy es ___ primer día de clases.",
+    "pt": "Hoje é o primeiro dia de aula.",
+    "o": [
+     "lo",
+     "el"
+    ],
+    "c": 1,
+    "e": "Día é masculino e está na frase: el primer día."
+   },
+   {
+    "f": "Para mí, ___ más difícil fue la pronunciación.",
+    "pt": "Para mim, o mais difícil foi a pronúncia.",
+    "o": [
+     "lo",
+     "el"
+    ],
+    "c": 0,
+    "e": "“A parte mais difícil”, sem palavra masculina ao lado: lo."
+   },
+   {
+    "f": "Voy a hacer ___ posible por ayudarte.",
+    "pt": "Vou fazer o possível para te ajudar.",
+    "o": [
+     "—",
+     "lo",
+     "el"
+    ],
+    "c": 1,
+    "e": "“Tudo o que dá” é lo posible."
+   }
+  ]
+ },
+ {
+  "id": "contracciones",
+  "nivel": "A1",
+  "titulo": "al, del e só",
+  "regra": "A + el vira al; de + el vira del. As outras não se juntam: en la, en el, por la.",
+  "contraste": [
+   "Vivo na calle Mayor.",
+   "Vivo en la calle Mayor."
+  ],
+  "itens": [
+   {
+    "f": "Voy ___ banco.",
+    "pt": "Vou ao banco.",
+    "o": [
+     "al",
+     "a el",
+     "en el"
+    ],
+    "c": 0,
+    "e": "A + el sempre se juntam: al banco."
+   },
+   {
+    "f": "Vivo ___ calle Mayor.",
+    "pt": "Moro na rua Mayor.",
+    "o": [
+     "en la",
+     "na"
+    ],
+    "c": 0,
+    "e": "“Na” não existe em espanhol: são duas palavras, en la."
+   },
+   {
+    "f": "La puerta ___ baño está abierta.",
+    "pt": "A porta do banheiro está aberta.",
+    "o": [
+     "del",
+     "do",
+     "de el"
+    ],
+    "c": 0,
+    "e": "De + el sempre se juntam: del baño."
+   },
+   {
+    "f": "El gato está ___ cocina.",
+    "pt": "O gato está na cozinha.",
+    "o": [
+     "a la",
+     "na",
+     "en la"
+    ],
+    "c": 2,
+    "e": "Quem está parado num lugar está en la cocina."
+   },
+   {
+    "f": "Tu mochila está ___ carro.",
+    "pt": "A sua mochila está no carro.",
+    "o": [
+     "nel",
+     "en el",
+     "no"
+    ],
+    "c": 1,
+    "e": "En e el ficam separadas; “no” em espanhol é “não”."
+   },
+   {
+    "f": "Caminamos ___ playa.",
+    "pt": "A gente caminha pela praia.",
+    "o": [
+     "pela",
+     "por la"
+    ],
+    "c": 1,
+    "e": "“Pela” são duas palavras: por la."
+   },
+   {
+    "f": "Esta es la casa ___ él.",
+    "pt": "Esta é a casa dele.",
+    "o": [
+     "del",
+     "de"
+    ],
+    "c": 1,
+    "e": "Él com acento é “ele”: aí de não se junta."
+   },
+   {
+    "f": "La clase empieza ___ ocho.",
+    "pt": "A aula começa às oito.",
+    "o": [
+     "às",
+     "las",
+     "a las"
+    ],
+    "c": 2,
+    "e": "Hora leva a las, em duas palavras."
+   }
+  ]
+ },
+ {
+  "id": "dias",
+  "nivel": "A1",
+  "titulo": "el lunes, los lunes",
+  "regra": "Dia da semana e data não levam en: el lunes é “na segunda”; los lunes, “às segundas”.",
+  "contraste": [
+   "En el lunes trabajo.",
+   "El lunes trabajo."
+  ],
+  "itens": [
+   {
+    "f": "___ lunes voy al médico.",
+    "pt": "Na segunda vou ao médico.",
+    "o": [
+     "En el",
+     "El",
+     "Na"
+    ],
+    "c": 1,
+    "e": "“Na segunda” é só el lunes, sem en."
+   },
+   {
+    "f": "___ domingos como con mis abuelos.",
+    "pt": "Aos domingos eu almoço com os meus avós.",
+    "o": [
+     "Los",
+     "En los",
+     "A los"
+    ],
+    "c": 0,
+    "e": "Todo domingo: los domingos, sem en nem a."
+   },
+   {
+    "f": "Hoy es ___ martes.",
+    "pt": "Hoje é terça-feira.",
+    "o": [
+     "—",
+     "en",
+     "el"
+    ],
+    "c": 0,
+    "e": "Depois de hoy es, o dia vem sozinho."
+   },
+   {
+    "f": "El examen es ___ viernes.",
+    "pt": "A prova é na sexta.",
+    "o": [
+     "en el",
+     "el"
+    ],
+    "c": 1,
+    "e": "“Na sexta” é el viernes."
+   },
+   {
+    "f": "Trabajo de lunes ___ viernes.",
+    "pt": "Trabalho de segunda a sexta.",
+    "o": [
+     "a",
+     "al"
+    ],
+    "c": 0,
+    "e": "No par de... a, os dias vêm sem artigo."
+   },
+   {
+    "f": "Mi cumpleaños es ___ 5 de mayo.",
+    "pt": "O meu aniversário é em 5 de maio.",
+    "o": [
+     "en el",
+     "el",
+     "en"
+    ],
+    "c": 1,
+    "e": "Data também leva só el."
+   },
+   {
+    "f": "___ próximo jueves no trabajo.",
+    "pt": "Na próxima quinta eu não trabalho.",
+    "o": [
+     "En el",
+     "En",
+     "El"
+    ],
+    "c": 2,
+    "e": "Mesmo com próximo, o dia leva só el."
+   },
+   {
+    "f": "Todos ___ sábados juego fútbol.",
+    "pt": "Todo sábado eu jogo futebol.",
+    "o": [
+     "los",
+     "—"
+    ],
+    "c": 0,
+    "e": "“Todo sábado” é todos los sábados."
+   }
+  ]
+ },
+ {
+  "id": "ir-a",
+  "nivel": "A1",
+  "titulo": "voy a viajar",
+  "regra": "O que vai acontecer: ir + a + verbo. O a não pode faltar.",
+  "contraste": [
+   "Voy viajar mañana.",
+   "Voy a viajar mañana."
+  ],
+  "itens": [
+   {
+    "f": "Mañana ___ viajar a Lima.",
+    "pt": "Amanhã vou viajar para Lima.",
+    "o": [
+     "voy",
+     "voy de",
+     "voy a"
+    ],
+    "c": 2,
+    "e": "Entre voy e viajar entra a."
+   },
+   {
+    "f": "¿Qué ___ hacer el sábado?",
+    "pt": "O que você vai fazer no sábado?",
+    "o": [
+     "vas a",
+     "vas"
+    ],
+    "c": 0,
+    "e": "Na pergunta também: vas a hacer."
+   },
+   {
+    "f": "___ llover esta tarde.",
+    "pt": "Vai chover hoje à tarde.",
+    "o": [
+     "Va",
+     "Va a"
+    ],
+    "c": 1,
+    "e": "Chuva também leva o a: va a llover."
+   },
+   {
+    "f": "¿Vamos ___ comer algo?",
+    "pt": "Vamos comer alguma coisa?",
+    "o": [
+     "de",
+     "a",
+     "—"
+    ],
+    "c": 1,
+    "e": "No convite, vamos também pede a antes do verbo."
+   },
+   {
+    "f": "Mis papás ___ vender la casa.",
+    "pt": "Os meus pais vão vender a casa.",
+    "o": [
+     "van a",
+     "van",
+     "va a"
+    ],
+    "c": 0,
+    "e": "São duas pessoas: van; e o a continua."
+   },
+   {
+    "f": "Hoy no ___ salir: estoy cansado.",
+    "pt": "Hoje não vou sair: estou cansado.",
+    "o": [
+     "voy a",
+     "voy"
+    ],
+    "c": 0,
+    "e": "Com não na frente, nada muda: no voy a salir."
+   },
+   {
+    "f": "Mi prima ___ estudiar medicina.",
+    "pt": "A minha prima vai estudar medicina.",
+    "o": [
+     "va a",
+     "va",
+     "ir a"
+    ],
+    "c": 0,
+    "e": "Ela: va; antes de estudiar, a."
+   },
+   {
+    "f": "Esta tarde ___ dentista.",
+    "pt": "Hoje à tarde vou ao dentista.",
+    "o": [
+     "voy",
+     "voy a",
+     "voy al"
+    ],
+    "c": 2,
+    "e": "Dentista é lugar de ir, com el: a + el = al."
+   }
+  ]
+ },
+ {
+  "id": "a-personal",
+  "nivel": "A2",
+  "titulo": "Vi a María",
+  "regra": "Quando quem recebe a ação é uma pessoa certa, entra a antes dela. Com coisa, não.",
+  "contraste": [
+   "Vi María en el mercado.",
+   "Vi a María en el mercado."
+  ],
+  "itens": [
+   {
+    "f": "Vi ___ María en el mercado.",
+    "pt": "Vi a María no mercado.",
+    "o": [
+     "—",
+     "a"
+    ],
+    "c": 1,
+    "e": "María é pessoa: ver a alguém."
+   },
+   {
+    "f": "Estoy buscando ___ mi hermana.",
+    "pt": "Estou procurando a minha irmã.",
+    "o": [
+     "por",
+     "a",
+     "—"
+    ],
+    "c": 1,
+    "e": "Procura-se uma pessoa: buscar a, e nunca por."
+   },
+   {
+    "f": "¿Conoces ___ profesor nuevo?",
+    "pt": "Você conhece o professor novo?",
+    "o": [
+     "el",
+     "a",
+     "al"
+    ],
+    "c": 2,
+    "e": "É pessoa e tem el: a + el = al."
+   },
+   {
+    "f": "Quiero ___ un café.",
+    "pt": "Quero um café.",
+    "o": [
+     "—",
+     "a",
+     "de"
+    ],
+    "c": 0,
+    "e": "Café é coisa: não entra nada."
+   },
+   {
+    "f": "Estoy esperando ___ Camilo.",
+    "pt": "Estou esperando o Camilo.",
+    "o": [
+     "—",
+     "a"
+    ],
+    "c": 1,
+    "e": "Espera-se uma pessoa: esperar a Camilo."
+   },
+   {
+    "f": "Los domingos visitamos ___ mis tíos.",
+    "pt": "Aos domingos a gente visita os meus tios.",
+    "o": [
+     "—",
+     "a",
+     "en"
+    ],
+    "c": 1,
+    "e": "Os tios são pessoas: visitar a."
+   },
+   {
+    "f": "¿Viste ___ película nueva?",
+    "pt": "Você viu o filme novo?",
+    "o": [
+     "la",
+     "de la",
+     "a la"
+    ],
+    "c": 0,
+    "e": "Filme é coisa: ver la película, sem a."
+   },
+   {
+    "f": "No veo ___ nadie.",
+    "pt": "Não vejo ninguém.",
+    "o": [
+     "de",
+     "—",
+     "a"
+    ],
+    "c": 2,
+    "e": "Nadie e alguien valem como pessoa: a nadie."
+   }
+  ]
+ },
+ {
+  "id": "pronombre-objeto",
+  "nivel": "A2",
+  "titulo": "Lo vi, la compré",
+  "regra": "Em vez de repetir a pessoa ou a coisa: lo, la, los, las antes do verbo. Nada de él ou ella depois dele.",
+  "contraste": [
+   "Vi él ayer.",
+   "Lo vi ayer."
+  ],
+  "itens": [
+   {
+    "f": "¿Y Pedro? ___ ayer en el banco.",
+    "pt": "E o Pedro? Vi ele ontem no banco.",
+    "o": [
+     "Vi lo",
+     "Lo vi",
+     "Vi él"
+    ],
+    "c": 1,
+    "e": "“Vi ele” é lo vi, com lo antes do verbo."
+   },
+   {
+    "f": "Compré flores y ___ en la mesa.",
+    "pt": "Comprei flores e coloquei em cima da mesa.",
+    "o": [
+     "las puse",
+     "puse ellas",
+     "los puse"
+    ],
+    "c": 0,
+    "e": "Flores é feminino e plural: las, antes do verbo."
+   },
+   {
+    "f": "¿La torta? ___ mi mamá.",
+    "pt": "O bolo? Foi a minha mãe que fez.",
+    "o": [
+     "Lo hizo",
+     "La hizo"
+    ],
+    "c": 1,
+    "e": "Torta é feminina: la hizo."
+   },
+   {
+    "f": "Tengo dos gatos y ___ mucho.",
+    "pt": "Tenho dois gatos e amo muito eles.",
+    "o": [
+     "los quiero",
+     "quiero ellos"
+    ],
+    "c": 0,
+    "e": "“Amo eles” é los quiero."
+   },
+   {
+    "f": "¿Has visto mi celular? No ___ encuentro.",
+    "pt": "Você viu o meu celular? Não estou achando.",
+    "o": [
+     "la",
+     "él",
+     "lo"
+    ],
+    "c": 2,
+    "e": "Celular é masculino: no lo encuentro."
+   },
+   {
+    "f": "Esa canción ya ___ conozco.",
+    "pt": "Essa música eu já conheço.",
+    "o": [
+     "lo",
+     "ella",
+     "la"
+    ],
+    "c": 2,
+    "e": "Canción é feminina: la conozco."
+   },
+   {
+    "f": "Mi hermana ___ al aeropuerto.",
+    "pt": "A minha irmã me levou ao aeroporto.",
+    "o": [
+     "llevó yo",
+     "me llevó",
+     "llevó mí"
+    ],
+    "c": 1,
+    "e": "“Levou eu” não existe: me llevó."
+   },
+   {
+    "f": "Los zapatos me quedan chicos. Voy a ___.",
+    "pt": "Os sapatos ficaram pequenos. Vou trocar.",
+    "o": [
+     "cambiarlo",
+     "cambiarlos",
+     "cambiar ellos"
+    ],
+    "c": 1,
+    "e": "Zapatos é plural: los, colado no fim de cambiar."
+   }
+  ]
+ },
+ {
+  "id": "pronombre-lugar",
+  "nivel": "A2",
+  "titulo": "Quiero verlo, me llama",
+  "regra": "Com o verbo já conjugado, o pronome vem antes: me llama. Com -ar, -er, -ir, -ndo e ordem, vem colado no fim: verlo, siéntate.",
+  "contraste": [
+   "Quiero lo ver.",
+   "Quiero verlo."
+  ],
+  "itens": [
+   {
+    "f": "Ese museo es famoso. Quiero ___ mañana.",
+    "pt": "Esse museu é famoso. Quero ver amanhã.",
+    "o": [
+     "verlo",
+     "ver lo",
+     "lo ver"
+    ],
+    "c": 0,
+    "e": "Depois de quiero, o lo cola no fim de ver."
+   },
+   {
+    "f": "___ la cuenta, por favor.",
+    "pt": "Me traga a conta, por favor.",
+    "o": [
+     "Tráigame",
+     "Me traiga",
+     "Traiga me"
+    ],
+    "c": 0,
+    "e": "Pedido direto: o me vai colado no fim."
+   },
+   {
+    "f": "Mi mamá ___ todos los días.",
+    "pt": "A minha mãe me liga todo dia.",
+    "o": [
+     "me llama",
+     "llama me"
+    ],
+    "c": 0,
+    "e": "Llama está conjugado: me vem antes."
+   },
+   {
+    "f": "No puedo hablar: estoy ___.",
+    "pt": "Não posso falar: estou tomando banho.",
+    "o": [
+     "me bañando",
+     "bañándome",
+     "bañando me"
+    ],
+    "c": 1,
+    "e": "Com -ndo, o me cola no fim."
+   },
+   {
+    "f": "¿___ con esta maleta?",
+    "pt": "Você pode me ajudar com esta mala?",
+    "o": [
+     "Puedes ayudar me",
+     "Puedes me ayudar",
+     "Puedes ayudarme"
+    ],
+    "c": 2,
+    "e": "No meio não pode: ou antes de puedes, ou colado em ayudar."
+   },
+   {
+    "f": "No ___, todo está bien.",
+    "pt": "Não se preocupe, está tudo bem.",
+    "o": [
+     "preocupes te",
+     "preocúpate",
+     "te preocupes"
+    ],
+    "c": 2,
+    "e": "Com no na frente, o te volta para antes do verbo."
+   },
+   {
+    "f": "Los domingos ___ tarde.",
+    "pt": "Aos domingos a gente se levanta tarde.",
+    "o": [
+     "levantamos nos",
+     "nos levantamos"
+    ],
+    "c": 1,
+    "e": "Levantamos está conjugado: nos vem antes."
+   },
+   {
+    "f": "___ aquí, a mi lado.",
+    "pt": "Senta aqui, do meu lado.",
+    "o": [
+     "Siéntate",
+     "Te sienta"
+    ],
+    "c": 0,
+    "e": "Ordem: o te vai colado no fim."
+   }
+  ]
+ },
+ {
+  "id": "se-lo",
+  "nivel": "B1",
+  "titulo": "se lo di",
+  "regra": "Le e les viram se antes de lo, la, los e las. Primeiro a pessoa, depois a coisa: se lo, te lo, me la.",
+  "contraste": [
+   "Le lo di ayer.",
+   "Se lo di ayer."
+  ],
+  "itens": [
+   {
+    "f": "—¿Le diste el regalo a Ana? —Sí, ___ di ayer.",
+    "pt": "— Você deu o presente para a Ana? — Dei, ontem.",
+    "o": [
+     "se lo",
+     "lo le",
+     "le lo"
+    ],
+    "c": 0,
+    "e": "Le + lo não existe: o le vira se."
+   },
+   {
+    "f": "Las fotos ya ___ mandé a mi mamá.",
+    "pt": "As fotos eu já mandei para a minha mãe.",
+    "o": [
+     "se los",
+     "se las",
+     "le las"
+    ],
+    "c": 1,
+    "e": "Le vira se; as fotos continuam sendo las."
+   },
+   {
+    "f": "Si Julio necesita el carro, voy a ___.",
+    "pt": "Se o Julio precisar do carro, vou emprestar para ele.",
+    "o": [
+     "prestar se lo",
+     "prestarlelo",
+     "prestárselo"
+    ],
+    "c": 2,
+    "e": "Colados no fim do verbo: se + lo."
+   },
+   {
+    "f": "—¿Les contaste la noticia a tus papás? —Todavía no ___ conté.",
+    "pt": "— Você contou a notícia para os seus pais? — Ainda não contei.",
+    "o": [
+     "se la",
+     "les la",
+     "la les"
+    ],
+    "c": 0,
+    "e": "Les também vira se antes de la."
+   },
+   {
+    "f": "—¿Me prestas tu paraguas? —Claro, ___ presto.",
+    "pt": "— Você me empresta o guarda-chuva? — Claro, empresto.",
+    "o": [
+     "te lo",
+     "lo te"
+    ],
+    "c": 0,
+    "e": "Primeiro a pessoa (te), depois a coisa (lo)."
+   },
+   {
+    "f": "El pasaporte ___ en la recepción.",
+    "pt": "O passaporte me pediram na recepção.",
+    "o": [
+     "me pidieron lo",
+     "me lo pidieron",
+     "lo me pidieron"
+    ],
+    "c": 1,
+    "e": "Pessoa e depois coisa, antes do verbo conjugado."
+   },
+   {
+    "f": "Este libro es para Rosa. ___, por favor.",
+    "pt": "Este livro é para a Rosa. Entregue para ela, por favor.",
+    "o": [
+     "Dalelo",
+     "Dáselo"
+    ],
+    "c": 1,
+    "e": "No pedido, os dois colam no fim, e le vira se."
+   },
+   {
+    "f": "Aquí está su factura, señor. ¿___ envío por correo?",
+    "pt": "Aqui está a sua nota, senhor. Envio por e-mail?",
+    "o": [
+     "Se la",
+     "Se lo",
+     "Le la"
+    ],
+    "c": 0,
+    "e": "Factura é feminina: la; e o le de usted vira se."
+   }
+  ]
+ },
+ {
+  "id": "le-lo",
+  "nivel": "A2",
+  "titulo": "le × lo",
+  "regra": "Le e les: para quem se diz, se dá, se manda. Lo e la: o que se vê, se compra, se lê.",
+  "contraste": [
+   "La dije la verdad a Ana.",
+   "Le dije la verdad a Ana."
+  ],
+  "itens": [
+   {
+    "f": "___ dije la verdad a Ana.",
+    "pt": "Eu disse a verdade para a Ana.",
+    "o": [
+     "Lo",
+     "La",
+     "Le"
+    ],
+    "c": 2,
+    "e": "Disse para ela: le. O que se disse é a verdade."
+   },
+   {
+    "f": "Compré una mochila y ya ___ perdí.",
+    "pt": "Comprei uma mochila e já perdi.",
+    "o": [
+     "lo",
+     "la",
+     "le"
+    ],
+    "c": 1,
+    "e": "A mochila é a coisa perdida, feminina: la."
+   },
+   {
+    "f": "A mi jefe ___ mandé un correo.",
+    "pt": "Mandei um e-mail para o meu chefe.",
+    "o": [
+     "le",
+     "se",
+     "lo"
+    ],
+    "c": 0,
+    "e": "O chefe recebe o e-mail: le."
+   },
+   {
+    "f": "A mis sobrinos ___ compré unos dulces.",
+    "pt": "Comprei uns doces para os meus sobrinhos.",
+    "o": [
+     "les",
+     "los"
+    ],
+    "c": 0,
+    "e": "Os doces são para eles: les."
+   },
+   {
+    "f": "Ese libro ya ___ leí.",
+    "pt": "Esse livro eu já li.",
+    "o": [
+     "lo",
+     "le"
+    ],
+    "c": 0,
+    "e": "O livro é o que se lê: lo."
+   },
+   {
+    "f": "¿La tarea? ___ hago después de cenar.",
+    "pt": "A lição? Faço depois do jantar.",
+    "o": [
+     "Lo",
+     "Le",
+     "La"
+    ],
+    "c": 2,
+    "e": "A tarefa é o que se faz, feminina: la."
+   },
+   {
+    "f": "El vecino ___ pidió ayuda a mi papá.",
+    "pt": "O vizinho pediu ajuda para o meu pai.",
+    "o": [
+     "lo",
+     "le"
+    ],
+    "c": 1,
+    "e": "Pediu a ele: le. O que se pede é a ajuda."
+   },
+   {
+    "f": "¿Qué ___ pasa a tu hermana?",
+    "pt": "O que a sua irmã tem?",
+    "o": [
+     "le",
+     "se",
+     "la"
+    ],
+    "c": 0,
+    "e": "Acontece com ela: le pasa."
+   }
+  ]
+ },
+ {
+  "id": "para-por",
+  "nivel": "A2",
+  "titulo": "para × por",
+  "regra": "Para: objetivo, quem recebe, prazo. Por: causa, meio, troca, caminho.",
+  "contraste": [
+   "Gracias para tu ayuda.",
+   "Gracias por tu ayuda."
+  ],
+  "itens": [
+   {
+    "f": "Gracias ___ tu ayuda.",
+    "pt": "Obrigado pela sua ajuda.",
+    "o": [
+     "de",
+     "por",
+     "para"
+    ],
+    "c": 1,
+    "e": "A ajuda é o motivo do obrigado: por."
+   },
+   {
+    "f": "Este regalo es ___ mi mamá.",
+    "pt": "Este presente é para a minha mãe.",
+    "o": [
+     "por",
+     "para"
+    ],
+    "c": 1,
+    "e": "A mãe é quem recebe: para."
+   },
+   {
+    "f": "Necesito el informe ___ el lunes.",
+    "pt": "Preciso do relatório para segunda.",
+    "o": [
+     "por",
+     "para",
+     "en"
+    ],
+    "c": 1,
+    "e": "Segunda é o prazo: para."
+   },
+   {
+    "f": "Cancelaron el vuelo ___ la lluvia.",
+    "pt": "Cancelaram o voo por causa da chuva.",
+    "o": [
+     "para",
+     "por"
+    ],
+    "c": 1,
+    "e": "A chuva é a causa: por."
+   },
+   {
+    "f": "Estudio español ___ trabajar en Chile.",
+    "pt": "Estudo espanhol para trabalhar no Chile.",
+    "o": [
+     "de",
+     "por",
+     "para"
+    ],
+    "c": 2,
+    "e": "Trabalhar lá é o objetivo: para."
+   },
+   {
+    "f": "Pagué veinte dólares ___ la camisa.",
+    "pt": "Paguei vinte dólares pela camisa.",
+    "o": [
+     "por",
+     "para"
+    ],
+    "c": 0,
+    "e": "Dinheiro em troca da camisa: por."
+   },
+   {
+    "f": "Hablamos ___ teléfono todas las noches.",
+    "pt": "A gente se fala por telefone toda noite.",
+    "o": [
+     "en",
+     "por",
+     "para"
+    ],
+    "c": 1,
+    "e": "O telefone é o meio: por."
+   },
+   {
+    "f": "Este bus no pasa ___ el centro.",
+    "pt": "Este ônibus não passa pelo centro.",
+    "o": [
+     "por",
+     "para",
+     "de"
+    ],
+    "c": 0,
+    "e": "O centro é o caminho: pasar por."
+   }
+  ]
+ },
+ {
+  "id": "haber-tener",
+  "nivel": "A2",
+  "titulo": "he comido, e não tengo comido",
+  "regra": "Com comido, visto, llegado, use he, has, ha, hemos, han. E a segunda palavra não muda: han llegado.",
+  "contraste": [
+   "Tengo comido mucho.",
+   "He comido mucho."
+  ],
+  "itens": [
+   {
+    "f": "___ comido mucho hoy.",
+    "pt": "Comi muito hoje.",
+    "o": [
+     "Tengo",
+     "He",
+     "Soy"
+    ],
+    "c": 1,
+    "e": "Antes de comido, he; tengo é só para o que se tem."
+   },
+   {
+    "f": "¿___ estado en México alguna vez?",
+    "pt": "Você já esteve no México?",
+    "o": [
+     "Tienes",
+     "Eres",
+     "Has"
+    ],
+    "c": 2,
+    "e": "Antes de estado, a forma de tú é has."
+   },
+   {
+    "f": "Nunca ___ visto la nieve.",
+    "pt": "Eu nunca vi a neve.",
+    "o": [
+     "he",
+     "tengo"
+    ],
+    "c": 0,
+    "e": "“Nunca vi” é nunca he visto."
+   },
+   {
+    "f": "Mis hermanas han ___ temprano.",
+    "pt": "As minhas irmãs chegaram cedo.",
+    "o": [
+     "llegadas",
+     "llegando",
+     "llegado"
+    ],
+    "c": 2,
+    "e": "Depois de han, a palavra termina em -o, mesmo com elas."
+   },
+   {
+    "f": "Niños, ¿ya ___ la tarea?",
+    "pt": "Crianças, vocês já fizeram a lição?",
+    "o": [
+     "han hecho",
+     "tienen hecho",
+     "han hecha"
+    ],
+    "c": 0,
+    "e": "Han, e hecho não acompanha tarea."
+   },
+   {
+    "f": "Este año hemos ___ poco.",
+    "pt": "Este ano a gente viajou pouco.",
+    "o": [
+     "viajado",
+     "viajar",
+     "viajados"
+    ],
+    "c": 0,
+    "e": "Depois de hemos, viajado não muda."
+   },
+   {
+    "f": "___ hambre. ¿Comemos algo?",
+    "pt": "Estou com fome. Vamos comer alguma coisa?",
+    "o": [
+     "He",
+     "Estoy",
+     "Tengo"
+    ],
+    "c": 2,
+    "e": "Fome é coisa que se tem: aqui, sim, tengo."
+   },
+   {
+    "f": "Todavía no ___ el bus.",
+    "pt": "O ônibus ainda não chegou.",
+    "o": [
+     "tiene llegado",
+     "ha llegado",
+     "es llegado"
+    ],
+    "c": 1,
+    "e": "Com llegado, sempre ha."
+   }
+  ]
+ },
+ {
+  "id": "hay",
+  "nivel": "A1",
+  "titulo": "“Tem” é hay",
+  "regra": "Para dizer que existe: hay, igual para um ou para muitos. Tiene é só para quem tem.",
+  "contraste": [
+   "Tiene mucha gente aquí.",
+   "Hay mucha gente aquí."
+  ],
+  "itens": [
+   {
+    "f": "Hoy ___ mucho tráfico en el centro.",
+    "pt": "Hoje tem muito trânsito no centro.",
+    "o": [
+     "es",
+     "hay",
+     "tiene"
+    ],
+    "c": 1,
+    "e": "O trânsito existe, ninguém é dono dele: hay."
+   },
+   {
+    "f": "En mi calle ___ dos farmacias.",
+    "pt": "Na minha rua tem duas farmácias.",
+    "o": [
+     "hay",
+     "hayn",
+     "tiene"
+    ],
+    "c": 0,
+    "e": "Hay não muda: uma ou duas farmácias."
+   },
+   {
+    "f": "¿___ un baño aquí cerca?",
+    "pt": "Tem um banheiro aqui perto?",
+    "o": [
+     "Es",
+     "Está",
+     "Hay"
+    ],
+    "c": 2,
+    "e": "Un baño, sem saber qual: hay."
+   },
+   {
+    "f": "El banco ___ al lado del hotel.",
+    "pt": "O banco fica do lado do hotel.",
+    "o": [
+     "está",
+     "tiene",
+     "hay"
+    ],
+    "c": 0,
+    "e": "El banco, um certo: aí é está."
+   },
+   {
+    "f": "No ___ leche en la nevera.",
+    "pt": "Não tem leite na geladeira.",
+    "o": [
+     "hay",
+     "está",
+     "es"
+    ],
+    "c": 0,
+    "e": "O leite não existe ali: no hay."
+   },
+   {
+    "f": "En Brasil ___ playas muy lindas.",
+    "pt": "No Brasil tem praias muito bonitas.",
+    "o": [
+     "tiene",
+     "hay"
+    ],
+    "c": 1,
+    "e": "“No Brasil tem” é en Brasil hay."
+   },
+   {
+    "f": "Mi casa ___ dos cuartos.",
+    "pt": "A minha casa tem dois quartos.",
+    "o": [
+     "está",
+     "hay",
+     "tiene"
+    ],
+    "c": 2,
+    "e": "Aqui a casa é a dona dos quartos: tiene."
+   },
+   {
+    "f": "En este hotel no ___ piscina.",
+    "pt": "Neste hotel não tem piscina.",
+    "o": [
+     "está",
+     "hay"
+    ],
+    "c": 1,
+    "e": "Existe ou não existe piscina: hay."
+   }
+  ]
+ },
+ {
+  "id": "hace-tiempo",
+  "nivel": "B1",
+  "titulo": "hace, desde, desde hace",
+  "regra": "Desde hace dos años: começou e continua. Hace dos años: aconteceu naquele dia. Desde 2021: a data em que começou.",
+  "contraste": [
+   "Vivo aquí desde dos años.",
+   "Vivo aquí desde hace dos años."
+  ],
+  "itens": [
+   {
+    "f": "Vivo aquí desde ___ dos años.",
+    "pt": "Moro aqui há dois anos.",
+    "o": [
+     "—",
+     "hace",
+     "hay"
+    ],
+    "c": 1,
+    "e": "Quantidade de tempo pede hace: desde hace dos años."
+   },
+   {
+    "f": "Llegué a esta ciudad ___ tres meses.",
+    "pt": "Cheguei a esta cidade há três meses.",
+    "o": [
+     "hay",
+     "hace",
+     "desde"
+    ],
+    "c": 1,
+    "e": "“Há três meses”, um dia só: hace."
+   },
+   {
+    "f": "Trabajo en esta empresa ___ 2021.",
+    "pt": "Trabalho nesta empresa desde 2021.",
+    "o": [
+     "desde hace",
+     "hace",
+     "desde"
+    ],
+    "c": 2,
+    "e": "2021 é a data do começo: só desde."
+   },
+   {
+    "f": "¿Cuánto tiempo ___ que estudias español?",
+    "pt": "Há quanto tempo você estuda espanhol?",
+    "o": [
+     "es",
+     "hace",
+     "hay"
+    ],
+    "c": 1,
+    "e": "O “há” do tempo é hace, nunca hay."
+   },
+   {
+    "f": "No como carne ___ enero.",
+    "pt": "Não como carne desde janeiro.",
+    "o": [
+     "desde hace",
+     "hace",
+     "desde"
+    ],
+    "c": 2,
+    "e": "Janeiro marca o começo: desde."
+   },
+   {
+    "f": "___ cinco años que no veo a mi primo.",
+    "pt": "Faz cinco anos que não vejo o meu primo.",
+    "o": [
+     "Hace",
+     "Hay"
+    ],
+    "c": 0,
+    "e": "“Faz cinco anos” é hace, sempre no singular."
+   },
+   {
+    "f": "Nos casamos en Cartagena ___ diez años.",
+    "pt": "A gente se casou em Cartagena há dez anos.",
+    "o": [
+     "hay",
+     "hace",
+     "desde hace"
+    ],
+    "c": 1,
+    "e": "O casamento foi num dia, não continua: só hace."
+   },
+   {
+    "f": "Te estoy esperando ___ media hora.",
+    "pt": "Estou te esperando há meia hora.",
+    "o": [
+     "desde",
+     "desde hace"
+    ],
+    "c": 1,
+    "e": "Ainda espera, e media hora é duração: desde hace."
+   }
+  ]
+ },
+ {
+  "id": "cuando-subj",
+  "nivel": "B1",
+  "titulo": "cuando llegue",
+  "regra": "“Quando eu chegar”, no futuro, é cuando llegue. O que acontece sempre fica no presente comum: cuando llego.",
+  "contraste": [
+   "Cuando llegar, te llamo.",
+   "Cuando llegue, te llamo."
+  ],
+  "itens": [
+   {
+    "f": "Cuando ___ a casa, te llamo.",
+    "pt": "Quando eu chegar em casa, te ligo.",
+    "o": [
+     "llegue",
+     "llegar",
+     "llegaré"
+    ],
+    "c": 0,
+    "e": "Ainda não chegou: cuando llegue."
+   },
+   {
+    "f": "Avísame cuando ___ listo.",
+    "pt": "Me avisa quando você estiver pronto.",
+    "o": [
+     "estés",
+     "estás",
+     "estar"
+    ],
+    "c": 0,
+    "e": "Ele ainda não está pronto: estés."
+   },
+   {
+    "f": "Cuando ___ niño, vivía en Salta.",
+    "pt": "Quando eu era criança, morava em Salta.",
+    "o": [
+     "sea",
+     "ser",
+     "era"
+    ],
+    "c": 2,
+    "e": "É passado, já aconteceu: era."
+   },
+   {
+    "f": "Siempre tomo chocolate cuando ___ frío.",
+    "pt": "Sempre tomo chocolate quando faz frio.",
+    "o": [
+     "hace",
+     "hacer",
+     "haga"
+    ],
+    "c": 0,
+    "e": "É hábito, com siempre: presente comum."
+   },
+   {
+    "f": "En cuanto ___ la respuesta, te escribo.",
+    "pt": "Assim que eu tiver a resposta, te escrevo.",
+    "o": [
+     "tendré",
+     "tener",
+     "tenga"
+    ],
+    "c": 2,
+    "e": "En cuanto funciona como cuando: a resposta ainda vem."
+   },
+   {
+    "f": "Cuando ustedes ___, la comida va a estar lista.",
+    "pt": "Quando vocês chegarem, a comida vai estar pronta.",
+    "o": [
+     "lleguen",
+     "llegan"
+    ],
+    "c": 0,
+    "e": "Vão chegar ainda: lleguen."
+   },
+   {
+    "f": "Vamos a esperar hasta que ___ la lluvia.",
+    "pt": "Vamos esperar até a chuva passar.",
+    "o": [
+     "pase",
+     "pasa",
+     "pasar"
+    ],
+    "c": 0,
+    "e": "A chuva ainda não passou: hasta que pase."
+   },
+   {
+    "f": "¿Qué quieres ser cuando ___ grande?",
+    "pt": "O que você quer ser quando crescer?",
+    "o": [
+     "eres",
+     "seas"
+    ],
+    "c": 1,
+    "e": "Ainda não é grande: seas."
+   }
+  ]
+ },
+ {
+  "id": "si",
+  "nivel": "B1",
+  "titulo": "si tengo tiempo",
+  "regra": "“Se eu tiver” é si tengo, no presente. Para o que é só imaginado: si tuviera, com viajaría do outro lado.",
+  "contraste": [
+   "Si tener tiempo, voy.",
+   "Si tengo tiempo, voy."
+  ],
+  "itens": [
+   {
+    "f": "Si ___ tiempo, voy al gimnasio.",
+    "pt": "Se eu tiver tempo, vou à academia.",
+    "o": [
+     "tenga",
+     "tengo",
+     "tener"
+    ],
+    "c": 1,
+    "e": "Possível de verdade: presente comum depois de si."
+   },
+   {
+    "f": "Si mañana ___, nos quedamos en casa.",
+    "pt": "Se chover amanhã, a gente fica em casa.",
+    "o": [
+     "llover",
+     "llueve",
+     "lloverá"
+    ],
+    "c": 1,
+    "e": "Mesmo sendo amanhã, si pede o presente."
+   },
+   {
+    "f": "Si ___ más dinero, viajaría más.",
+    "pt": "Se eu tivesse mais dinheiro, viajaria mais.",
+    "o": [
+     "tengo",
+     "tener",
+     "tuviera"
+    ],
+    "c": 2,
+    "e": "Viajaría mostra que é só imaginado: tuviera."
+   },
+   {
+    "f": "Si me ___, te ayudo.",
+    "pt": "Se você me ligar, eu te ajudo.",
+    "o": [
+     "llamas",
+     "llames",
+     "llamarás"
+    ],
+    "c": 0,
+    "e": "“Se você ligar” é si llamas, no presente."
+   },
+   {
+    "f": "Si no ___ el bus, vamos a llegar tarde.",
+    "pt": "Se o ônibus não vier, a gente vai chegar atrasado.",
+    "o": [
+     "venga",
+     "venir",
+     "viene"
+    ],
+    "c": 2,
+    "e": "Depois de si, presente: viene."
+   },
+   {
+    "f": "Si ustedes ___ hambre, hay pan en la cocina.",
+    "pt": "Se vocês estiverem com fome, tem pão na cozinha.",
+    "o": [
+     "tengan",
+     "tienen"
+    ],
+    "c": 1,
+    "e": "Si não aceita tengan: fica tienen."
+   },
+   {
+    "f": "Yo, si ___ tú, hablaría con ella.",
+    "pt": "Eu, se fosse você, falaria com ela.",
+    "o": [
+     "ser",
+     "fuera",
+     "soy"
+    ],
+    "c": 1,
+    "e": "Ninguém é o outro, é só imaginado: fuera."
+   },
+   {
+    "f": "Si ya ___, podemos irnos.",
+    "pt": "Se você já terminou, a gente pode ir embora.",
+    "o": [
+     "terminaste",
+     "termines"
+    ],
+    "c": 0,
+    "e": "Já aconteceu ou não: passado comum depois de si."
+   }
+  ]
+ },
+ {
+  "id": "infinitivo-personal",
+  "nivel": "B1",
+  "titulo": "para salir, para que salgamos",
+  "regra": "Salir nunca ganha final (nada de “salirmos”). Mesma pessoa: para salir. Outra pessoa: para que salgamos.",
+  "contraste": [
+   "Es mejor nosotros salirmos.",
+   "Es mejor que salgamos."
+  ],
+  "itens": [
+   {
+    "f": "Es mejor que ___ ahora.",
+    "pt": "É melhor a gente sair agora.",
+    "o": [
+     "salirmos",
+     "salgamos",
+     "salimos"
+    ],
+    "c": 1,
+    "e": "“Nós sairmos” é que salgamos."
+   },
+   {
+    "f": "Compré pan para que ustedes ___.",
+    "pt": "Comprei pão para vocês comerem.",
+    "o": [
+     "comerem",
+     "comer",
+     "coman"
+    ],
+    "c": 2,
+    "e": "Um compra e outros comem: para que coman."
+   },
+   {
+    "f": "Antes de ___, apaguen la luz.",
+    "pt": "Antes de saírem, apaguem a luz.",
+    "o": [
+     "salir",
+     "salirem",
+     "salgan"
+    ],
+    "c": 0,
+    "e": "Depois de antes de, salir não muda."
+   },
+   {
+    "f": "Ahorramos mucho para ___ una casa.",
+    "pt": "A gente economizou muito para comprar uma casa.",
+    "o": [
+     "comprar",
+     "compremos",
+     "comprarmos"
+    ],
+    "c": 0,
+    "e": "As mesmas pessoas economizam e compram: comprar."
+   },
+   {
+    "f": "El jefe quiere que ___ temprano.",
+    "pt": "O chefe quer que a gente chegue cedo.",
+    "o": [
+     "lleguemos",
+     "llegarmos",
+     "llegar"
+    ],
+    "c": 0,
+    "e": "O chefe quer, nós chegamos: que lleguemos."
+   },
+   {
+    "f": "Mis papás fueron al banco a ___ dinero.",
+    "pt": "Os meus pais foram ao banco sacar dinheiro.",
+    "o": [
+     "sacar",
+     "sacarem"
+    ],
+    "c": 0,
+    "e": "Mesmo com duas pessoas, sacar não muda."
+   },
+   {
+    "f": "Al ___ a casa, vimos la puerta abierta.",
+    "pt": "Ao chegarmos em casa, vimos a porta aberta.",
+    "o": [
+     "llegarmos",
+     "llegar"
+    ],
+    "c": 1,
+    "e": "“Ao chegarmos” é só al llegar."
+   },
+   {
+    "f": "Gracias por ___, amigos.",
+    "pt": "Obrigado por virem, amigos.",
+    "o": [
+     "vengan",
+     "venir"
+    ],
+    "c": 1,
+    "e": "Depois de por, venir, para um ou para muitos."
+   }
+  ]
+ },
+ {
+  "id": "genero",
+  "nivel": "A1",
+  "titulo": "el viaje, la leche",
+  "regra": "Algumas palavras trocam de lado: el viaje, el color, el puente, el árbol; la leche, la sal, la nariz, la costumbre, la sangre.",
+  "contraste": [
+   "La viaje es larga.",
+   "El viaje es largo."
+  ],
+  "itens": [
+   {
+    "f": "___ viaje dura seis horas.",
+    "pt": "A viagem dura seis horas.",
+    "o": [
+     "El",
+     "La"
+    ],
+    "c": 0,
+    "e": "Terminou em -aje, é masculino: el viaje."
+   },
+   {
+    "f": "___ leche está en la nevera.",
+    "pt": "O leite está na geladeira.",
+    "o": [
+     "La",
+     "El"
+    ],
+    "c": 0,
+    "e": "Leche é feminina em espanhol."
+   },
+   {
+    "f": "¿Me pasas ___ sal, por favor?",
+    "pt": "Você me passa o sal, por favor?",
+    "o": [
+     "el",
+     "la",
+     "lo"
+    ],
+    "c": 1,
+    "e": "Sal é feminina: la sal."
+   },
+   {
+    "f": "Me gusta ___ color de tu camisa.",
+    "pt": "Gosto da cor da sua camisa.",
+    "o": [
+     "la",
+     "lo",
+     "el"
+    ],
+    "c": 2,
+    "e": "Color é masculino: el color."
+   },
+   {
+    "f": "Me duele ___ nariz.",
+    "pt": "O meu nariz está doendo.",
+    "o": [
+     "lo",
+     "el",
+     "la"
+    ],
+    "c": 2,
+    "e": "Nariz é feminina: la nariz."
+   },
+   {
+    "f": "El puente es muy ___.",
+    "pt": "A ponte é muito comprida.",
+    "o": [
+     "larga",
+     "largo"
+    ],
+    "c": 1,
+    "e": "Puente é masculino: largo."
+   },
+   {
+    "f": "Tengo ___ costumbre: leo antes de dormir.",
+    "pt": "Tenho um costume: leio antes de dormir.",
+    "o": [
+     "un",
+     "una",
+     "uno"
+    ],
+    "c": 1,
+    "e": "Terminou em -umbre, é feminina: una costumbre."
+   },
+   {
+    "f": "___ árbol de mi casa es muy alto.",
+    "pt": "A árvore da minha casa é muito alta.",
+    "o": [
+     "Lo",
+     "La",
+     "El"
+    ],
+    "c": 2,
+    "e": "Árbol é masculino, e por isso alto."
+   }
+  ]
+ },
+ {
+  "id": "acento-tonico",
+  "nivel": "A2",
+  "titulo": "A sílaba forte que muda",
+  "regra": "Palavras quase iguais às nossas, com a força noutro lugar: LÍ-mi-te, ni-VEL, ce-RE-bro, AL-guien, po-li-CÍ-a.",
+  "contraste": [
+   "El limite es cien.",
+   "El límite es cien."
+  ],
+  "itens": [
+   {
+    "f": "El ___ de velocidad es cien.",
+    "pt": "O limite de velocidade é cem.",
+    "o": [
+     "límite",
+     "limíte",
+     "limite"
+    ],
+    "c": 0,
+    "e": "A força está no começo: LÍ-mi-te, com acento."
+   },
+   {
+    "f": "¿Me das tu número de ___?",
+    "pt": "Você me passa o número do seu telefone?",
+    "o": [
+     "telefono",
+     "teléfono",
+     "telefóno"
+    ],
+    "c": 1,
+    "e": "Força em LÉ: te-LÉ-fo-no, com acento."
+   },
+   {
+    "f": "¿Hay ___ en casa?",
+    "pt": "Tem alguém em casa?",
+    "o": [
+     "alguien",
+     "álguien",
+     "alguién"
+    ],
+    "c": 0,
+    "e": "Força em AL, e por isso sem acento escrito."
+   },
+   {
+    "f": "Mi ___ de español es básico.",
+    "pt": "O meu nível de espanhol é básico.",
+    "o": [
+     "nível",
+     "nivel"
+    ],
+    "c": 1,
+    "e": "Força no fim: ni-VEL, sem acento escrito."
+   },
+   {
+    "f": "El ___ necesita descanso.",
+    "pt": "O cérebro precisa de descanso.",
+    "o": [
+     "cerebro",
+     "cérebro"
+    ],
+    "c": 0,
+    "e": "Força no meio: ce-RE-bro, sem acento escrito."
+   },
+   {
+    "f": "Alguien llamó a la ___.",
+    "pt": "Alguém chamou a polícia.",
+    "o": [
+     "policia",
+     "polícia",
+     "policía"
+    ],
+    "c": 2,
+    "e": "Força no í: po-li-CÍ-a."
+   },
+   {
+    "f": "El ___ Pacífico es enorme.",
+    "pt": "O oceano Pacífico é enorme.",
+    "o": [
+     "oceáno",
+     "océano",
+     "oceano"
+    ],
+    "c": 1,
+    "e": "Força em CÉ: o-CÉ-a-no, com acento."
+   },
+   {
+    "f": "Nos contó una ___ muy divertida.",
+    "pt": "Ele nos contou uma anedota muito divertida.",
+    "o": [
+     "anécdota",
+     "anecdota",
+     "anedota"
+    ],
+    "c": 0,
+    "e": "Força em NÉC, e com c no meio: a-NÉC-do-ta."
+   }
+  ]
+ },
+ {
+  "id": "falsos-amigos",
+  "nivel": "A2",
+  "titulo": "Parece, mas não é",
+  "regra": "Largo é comprido; ancho, largo; taller, oficina; oficina, escritório; vaso, copo; apellido, sobrenome; polvo, pó.",
+  "contraste": [
+   "Llevo el carro a la oficina para arreglarlo.",
+   "Llevo el carro al taller para arreglarlo."
+  ],
+  "itens": [
+   {
+    "f": "El carro hace un ruido raro. Voy a llevarlo ___.",
+    "pt": "O carro está fazendo um barulho estranho. Vou levar na oficina.",
+    "o": [
+     "al taller",
+     "a la oficina"
+    ],
+    "c": 0,
+    "e": "Conserto de carro é no taller; oficina é escritório."
+   },
+   {
+    "f": "¿Me da un ___ de agua, por favor?",
+    "pt": "O senhor me dá um copo de água, por favor?",
+    "o": [
+     "vaso",
+     "copo"
+    ],
+    "c": 0,
+    "e": "Copo é vaso; copo em espanhol é floco."
+   },
+   {
+    "f": "Complete el formulario: nombre, Paulo; ___, Oliveira.",
+    "pt": "Preencha o formulário: nome, Paulo; sobrenome, Oliveira.",
+    "o": [
+     "apellido",
+     "apodo",
+     "sobrenombre"
+    ],
+    "c": 0,
+    "e": "O nome de família é apellido; os outros dois são apelido."
+   },
+   {
+    "f": "La comida estaba ___: pedí más.",
+    "pt": "A comida estava deliciosa: pedi mais.",
+    "o": [
+     "rara",
+     "exquisita",
+     "extraña"
+    ],
+    "c": 1,
+    "e": "Pediu mais porque estava ótima: exquisita é deliciosa."
+   },
+   {
+    "f": "Mi hermana tiene el pelo muy ___: le llega a la cintura.",
+    "pt": "A minha irmã tem o cabelo muito comprido: vai até a cintura.",
+    "o": [
+     "ancho",
+     "comprido",
+     "largo"
+    ],
+    "c": 2,
+    "e": "Comprido é largo; a palavra “comprido” não existe em espanhol."
+   },
+   {
+    "f": "Hay mucho ___ en los muebles. Voy a limpiar.",
+    "pt": "Tem muito pó nos móveis. Vou limpar.",
+    "o": [
+     "pó",
+     "pulpo",
+     "polvo"
+    ],
+    "c": 2,
+    "e": "Pó é polvo; o bicho do mar é pulpo."
+   },
+   {
+    "f": "La calle es muy ___: caben cuatro carros, uno al lado del otro.",
+    "pt": "A rua é muito larga: cabem quatro carros, um do lado do outro.",
+    "o": [
+     "larga",
+     "ancha",
+     "comprida"
+    ],
+    "c": 1,
+    "e": "De um lado ao outro é ancha; larga é comprida."
+   },
+   {
+    "f": "Mi prima está ___: el bebé nace en mayo.",
+    "pt": "A minha prima está grávida: o bebê nasce em maio.",
+    "o": [
+     "avergonzada",
+     "embarazada"
+    ],
+    "c": 1,
+    "e": "Embarazada é grávida; com vergonha é avergonzada."
+   }
+  ]
+ },
+ {
+  "id": "apocope",
+  "nivel": "A2",
+  "titulo": "un buen amigo, el primer día",
+  "regra": "Bueno, malo, primero, tercero, alguno e ninguno perdem o -o antes de palavra masculina. Grande vira gran antes de qualquer uma.",
+  "contraste": [
+   "Es un bueno amigo.",
+   "Es un buen amigo."
+  ],
+  "itens": [
+   {
+    "f": "Es un ___ amigo.",
+    "pt": "Ele é um bom amigo.",
+    "o": [
+     "bueno",
+     "buen",
+     "bien"
+    ],
+    "c": 1,
+    "e": "Antes de amigo, bueno perde o -o."
+   },
+   {
+    "f": "Vivo en el ___ piso.",
+    "pt": "Moro no terceiro andar.",
+    "o": [
+     "tercer",
+     "tercera",
+     "tercero"
+    ],
+    "c": 0,
+    "e": "Antes de piso, tercero vira tercer."
+   },
+   {
+    "f": "Hoy hace ___ tiempo: llueve mucho.",
+    "pt": "Hoje o tempo está ruim: chove muito.",
+    "o": [
+     "mal",
+     "malo"
+    ],
+    "c": 0,
+    "e": "Antes de tiempo, malo vira mal."
+   },
+   {
+    "f": "Buenos Aires es una ___ ciudad.",
+    "pt": "Buenos Aires é uma grande cidade.",
+    "o": [
+     "grande",
+     "gran"
+    ],
+    "c": 1,
+    "e": "Antes da palavra, grande vira gran, até no feminino."
+   },
+   {
+    "f": "No tengo ___ problema con eso.",
+    "pt": "Não tenho problema nenhum com isso.",
+    "o": [
+     "ningún",
+     "ninguno",
+     "ninguna"
+    ],
+    "c": 0,
+    "e": "Antes de problema, masculino: ningún."
+   },
+   {
+    "f": "La película es muy ___.",
+    "pt": "O filme é muito bom.",
+    "o": [
+     "buen",
+     "bueno",
+     "buena"
+    ],
+    "c": 2,
+    "e": "Não vem nada depois, e película é feminina: buena."
+   },
+   {
+    "f": "Mi ___ trabajo fue en un hotel.",
+    "pt": "O meu primeiro trabalho foi num hotel.",
+    "o": [
+     "primero",
+     "primera",
+     "primer"
+    ],
+    "c": 2,
+    "e": "Antes de trabajo, primero perde o -o."
+   },
+   {
+    "f": "¿Hay ___ banco por aquí?",
+    "pt": "Tem algum banco por aqui?",
+    "o": [
+     "algún",
+     "alguno"
+    ],
+    "c": 0,
+    "e": "Antes de banco, alguno vira algún."
+   }
+  ]
+ },
+ {
+  "id": "y-e",
+  "nivel": "A2",
+  "titulo": "y vira e, o vira u",
+  "regra": "Antes do som de i, y vira e: padre e hijo. Antes do som de o, o vira u: siete u ocho.",
+  "contraste": [
+   "Padre y hijo trabajan juntos.",
+   "Padre e hijo trabajan juntos."
+  ],
+  "itens": [
+   {
+    "f": "Padre ___ hijo trabajan juntos.",
+    "pt": "Pai e filho trabalham juntos.",
+    "o": [
+     "y",
+     "e"
+    ],
+    "c": 1,
+    "e": "Hijo começa com som de i, porque o h é mudo."
+   },
+   {
+    "f": "Mi vecina habla español ___ inglés.",
+    "pt": "A minha vizinha fala espanhol e inglês.",
+    "o": [
+     "u",
+     "e",
+     "y"
+    ],
+    "c": 1,
+    "e": "Inglés começa com i: e."
+   },
+   {
+    "f": "Somos siete ___ ocho personas.",
+    "pt": "Somos sete ou oito pessoas.",
+    "o": [
+     "o",
+     "u",
+     "y"
+    ],
+    "c": 1,
+    "e": "Ocho começa com o: u."
+   },
+   {
+    "f": "Compré pan ___ huevos.",
+    "pt": "Comprei pão e ovos.",
+    "o": [
+     "e",
+     "u",
+     "y"
+    ],
+    "c": 2,
+    "e": "Huevos começa com som de u, e não de i: y."
+   },
+   {
+    "f": "Hay agua ___ hielo en la mesa.",
+    "pt": "Tem água e gelo na mesa.",
+    "o": [
+     "e",
+     "y"
+    ],
+    "c": 1,
+    "e": "Hie- soa como y de yo: continua y."
+   },
+   {
+    "f": "¿Ese baño es de mujeres ___ hombres?",
+    "pt": "Esse banheiro é de mulheres ou de homens?",
+    "o": [
+     "u",
+     "e",
+     "o"
+    ],
+    "c": 0,
+    "e": "Hombres começa com som de o: u."
+   },
+   {
+    "f": "Vinieron Ana ___ Isabel.",
+    "pt": "Vieram a Ana e a Isabel.",
+    "o": [
+     "e",
+     "y"
+    ],
+    "c": 0,
+    "e": "Vale para nomes também: Isabel começa com i."
+   },
+   {
+    "f": "Es una historia triste ___ interesante.",
+    "pt": "É uma história triste e interessante.",
+    "o": [
+     "y",
+     "e"
+    ],
+    "c": 1,
+    "e": "Interesante começa com i: e."
+   }
+  ]
+ },
+ {
+  "id": "comparativos",
+  "nivel": "A2",
+  "titulo": "más alto que yo",
+  "regra": "Mais do que: más... que, sem “do”. Com número, más de diez. Igual: tan... como.",
+  "contraste": [
+   "Es más alto do que yo.",
+   "Es más alto que yo."
+  ],
+  "itens": [
+   {
+    "f": "Mi hijo es más alto ___ yo.",
+    "pt": "O meu filho é mais alto do que eu.",
+    "o": [
+     "de",
+     "que",
+     "do que"
+    ],
+    "c": 1,
+    "e": "“Do que” é só que."
+   },
+   {
+    "f": "Tengo más ___ diez primos.",
+    "pt": "Tenho mais de dez primos.",
+    "o": [
+     "do que",
+     "que",
+     "de"
+    ],
+    "c": 2,
+    "e": "Antes de número, más de."
+   },
+   {
+    "f": "Este hotel es ___ que el otro.",
+    "pt": "Este hotel é melhor do que o outro.",
+    "o": [
+     "mejor",
+     "más mejor"
+    ],
+    "c": 0,
+    "e": "Mejor já quer dizer “mais bom”: não leva más."
+   },
+   {
+    "f": "Lima es ___ grande que Cusco.",
+    "pt": "Lima é maior do que Cusco.",
+    "o": [
+     "muy",
+     "más"
+    ],
+    "c": 1,
+    "e": "Tem que depois: é comparação, com más."
+   },
+   {
+    "f": "El bus es tan caro ___ el tren.",
+    "pt": "O ônibus é tão caro quanto o trem.",
+    "o": [
+     "como",
+     "cuanto",
+     "que"
+    ],
+    "c": 0,
+    "e": "Tan sempre faz par com como."
+   },
+   {
+    "f": "Gano menos ___ mi hermana.",
+    "pt": "Ganho menos do que a minha irmã.",
+    "o": [
+     "que",
+     "do que",
+     "de"
+    ],
+    "c": 0,
+    "e": "Compara com uma pessoa, e não com número: que."
+   },
+   {
+    "f": "Hoy no hay tanta gente ___ ayer.",
+    "pt": "Hoje não tem tanta gente quanto ontem.",
+    "o": [
+     "como",
+     "cuanto",
+     "que"
+    ],
+    "c": 0,
+    "e": "Tanta também faz par com como."
+   },
+   {
+    "f": "El tráfico está ___ que ayer.",
+    "pt": "O trânsito está pior do que ontem.",
+    "o": [
+     "peor",
+     "más peor"
+    ],
+    "c": 0,
+    "e": "Peor já traz o “mais” dentro."
+   }
+  ]
+ },
+ {
+  "id": "tratamiento",
+  "nivel": "A1",
+  "titulo": "tú, usted, ustedes",
+  "regra": "Tú: amigo, família. Usted: respeito, com verbo e su de “ele”. Ustedes: mais de uma pessoa, sempre. Na Argentina se ouve vos tenés; na Espanha, vosotros tenéis.",
+  "contraste": [
+   "¿Usted hablas inglés?",
+   "¿Usted habla inglés?"
+  ],
+  "itens": [
+   {
+    "f": "¿Usted ___ inglés?",
+    "pt": "O senhor fala inglês?",
+    "o": [
+     "hablas",
+     "habla",
+     "hablan"
+    ],
+    "c": 1,
+    "e": "Usted usa o verbo de “ele”: habla."
+   },
+   {
+    "f": "Usted puede dejar ___ maleta aquí.",
+    "pt": "A senhora pode deixar a sua mala aqui.",
+    "o": [
+     "sus",
+     "tu",
+     "su"
+    ],
+    "c": 2,
+    "e": "Com usted, su; e a mala é uma só."
+   },
+   {
+    "f": "Tú ___ muy joven.",
+    "pt": "Você é muito jovem.",
+    "o": [
+     "son",
+     "eres",
+     "es"
+    ],
+    "c": 1,
+    "e": "Tú tem forma própria: eres."
+   },
+   {
+    "f": "¿Ustedes ___ de Perú?",
+    "pt": "Vocês são do Peru?",
+    "o": [
+     "es",
+     "eres",
+     "son"
+    ],
+    "c": 2,
+    "e": "São várias pessoas: son."
+   },
+   {
+    "f": "Chicos, ¿___ algo de tomar?",
+    "pt": "Pessoal, vocês querem beber alguma coisa?",
+    "o": [
+     "quieres",
+     "quiere",
+     "quieren"
+    ],
+    "c": 2,
+    "e": "Chicos são vários: o verbo é o de ustedes."
+   },
+   {
+    "f": "Don Ramiro, ¿cómo ___ usted?",
+    "pt": "Seu Ramiro, como o senhor está?",
+    "o": [
+     "está",
+     "estás"
+    ],
+    "c": 0,
+    "e": "Usted pede está, sem -s."
+   },
+   {
+    "f": "¿Cómo ___ llamas tú?",
+    "pt": "Como você se chama?",
+    "o": [
+     "se",
+     "le",
+     "te"
+    ],
+    "c": 2,
+    "e": "Tú faz par com te."
+   },
+   {
+    "f": "¿A ___ les gusta el café?",
+    "pt": "Vocês gostam de café?",
+    "o": [
+     "usted",
+     "ustedes",
+     "ti"
+    ],
+    "c": 1,
+    "e": "Les mostra que são vários: ustedes."
+   }
+  ]
+ },
+ {
+  "id": "pero-sino",
+  "nivel": "B1",
+  "titulo": "pero × sino",
+  "regra": "Sino corrige um “não”: não é isto, e sim aquilo. Antes de verbo, sino que. Pero só acrescenta outra informação.",
+  "contraste": [
+   "No es caro, pero barato.",
+   "No es caro, sino barato."
+  ],
+  "itens": [
+   {
+    "f": "No es caro, ___ barato.",
+    "pt": "Não é caro, e sim barato.",
+    "o": [
+     "pero",
+     "sino",
+     "sino que"
+    ],
+    "c": 1,
+    "e": "Barato corrige caro: sino."
+   },
+   {
+    "f": "Es caro, ___ muy bueno.",
+    "pt": "É caro, mas muito bom.",
+    "o": [
+     "pero",
+     "sino",
+     "sino que"
+    ],
+    "c": 0,
+    "e": "Não há “não” para corrigir: pero."
+   },
+   {
+    "f": "No fuimos en carro, ___ en tren.",
+    "pt": "A gente não foi de carro, foi de trem.",
+    "o": [
+     "pero",
+     "sino"
+    ],
+    "c": 1,
+    "e": "De trem corrige de carro: sino."
+   },
+   {
+    "f": "No llamó, ___ mandó un mensaje.",
+    "pt": "Ele não ligou, e sim mandou uma mensagem.",
+    "o": [
+     "sino que",
+     "sino"
+    ],
+    "c": 0,
+    "e": "Depois vem um verbo, mandó: sino que."
+   },
+   {
+    "f": "No lo compré yo, ___ mi papá.",
+    "pt": "Não fui eu que comprei, foi o meu pai.",
+    "o": [
+     "sino",
+     "pero",
+     "sino que"
+    ],
+    "c": 0,
+    "e": "Troca uma pessoa por outra: sino."
+   },
+   {
+    "f": "No habla inglés, ___ lo entiende un poco.",
+    "pt": "Ele não fala inglês, mas entende um pouco.",
+    "o": [
+     "sino que",
+     "sino",
+     "pero"
+    ],
+    "c": 2,
+    "e": "As duas coisas são verdade ao mesmo tempo: pero."
+   },
+   {
+    "f": "No solo canta, ___ también baila.",
+    "pt": "Ela não só canta, como também dança.",
+    "o": [
+     "pero",
+     "sino que"
+    ],
+    "c": 1,
+    "e": "No solo... sino que también andam juntos."
+   },
+   {
+    "f": "Quería ir, ___ estaba enfermo.",
+    "pt": "Eu queria ir, mas estava doente.",
+    "o": [
+     "sino",
+     "pero"
+    ],
+    "c": 1,
+    "e": "Não corrige nada, só conta o problema: pero."
+   }
+  ]
+ },
+ {
+  "id": "movimiento",
+  "nivel": "A1",
+  "titulo": "ir a, llegar a",
+  "regra": "Para onde se vai leva a: voy a la playa, llego a casa. Parado, en. Transporte, en: en bus.",
+  "contraste": [
+   "Llego en casa tarde.",
+   "Llego a casa tarde."
+  ],
+  "itens": [
+   {
+    "f": "Mañana voy ___ la playa.",
+    "pt": "Amanhã vou à praia.",
+    "o": [
+     "en",
+     "—",
+     "a"
+    ],
+    "c": 2,
+    "e": "A praia é para onde se vai: a."
+   },
+   {
+    "f": "Siempre llego ___ casa a las seis.",
+    "pt": "Sempre chego em casa às seis.",
+    "o": [
+     "—",
+     "a",
+     "en"
+    ],
+    "c": 1,
+    "e": "Llegar pede a, mesmo que o português diga “em casa”."
+   },
+   {
+    "f": "¿Vienes ___ mi casa esta noche?",
+    "pt": "Você vem na minha casa hoje à noite?",
+    "o": [
+     "en",
+     "a"
+    ],
+    "c": 1,
+    "e": "Venir também leva a."
+   },
+   {
+    "f": "No puedo salir: estoy ___ casa con mi hijo.",
+    "pt": "Não posso sair: estou em casa com o meu filho.",
+    "o": [
+     "en",
+     "a",
+     "—"
+    ],
+    "c": 0,
+    "e": "Aqui ninguém se move: en casa."
+   },
+   {
+    "f": "Mi hija va ___ la escuela con su papá.",
+    "pt": "A minha filha vai para a escola com o pai.",
+    "o": [
+     "a",
+     "en",
+     "—"
+    ],
+    "c": 0,
+    "e": "A escola é para onde ela vai: a."
+   },
+   {
+    "f": "Voy al trabajo ___ metro.",
+    "pt": "Vou para o trabalho de metrô.",
+    "o": [
+     "a",
+     "en",
+     "de"
+    ],
+    "c": 1,
+    "e": "Transporte leva en, e não de."
+   },
+   {
+    "f": "El bus llega ___ la terminal a las diez.",
+    "pt": "O ônibus chega na rodoviária às dez.",
+    "o": [
+     "a",
+     "en"
+    ],
+    "c": 0,
+    "e": "A rodoviária é onde a viagem termina: llegar a."
+   },
+   {
+    "f": "Voy ___ pie al trabajo.",
+    "pt": "Vou a pé para o trabalho.",
+    "o": [
+     "en",
+     "a",
+     "de"
+    ],
+    "c": 1,
+    "e": "Com os próprios pés: a pie, como em português."
+   }
+  ]
+ },
+ {
+  "id": "verbos-cambio",
+  "nivel": "B2",
+  "titulo": "“Ficar” e “virar”",
+  "regra": "Ponerse: reação que passa. Quedarse: como a pessoa acaba. Volverse: muda o jeito de ser. Hacerse: por escolha, esforço ou dinheiro.",
+  "contraste": [
+   "Cuando hablo en público, quedo rojo.",
+   "Cuando hablo en público, me pongo rojo."
+  ],
+  "itens": [
+   {
+    "f": "Antes de un examen, siempre ___ nerviosa.",
+    "pt": "Antes de uma prova, eu sempre fico nervosa.",
+    "o": [
+     "me convierto",
+     "me hago",
+     "me pongo"
+    ],
+    "c": 2,
+    "e": "Nervoso que depois passa: ponerse."
+   },
+   {
+    "f": "Después de tanto gritar, ___ sin voz.",
+    "pt": "Depois de tanto gritar, ele ficou sem voz.",
+    "o": [
+     "se puso",
+     "se volvió",
+     "se quedó"
+    ],
+    "c": 2,
+    "e": "Perdeu algo e acabou sem ele: quedarse sin."
+   },
+   {
+    "f": "Con los años, mi abuelo ___ más paciente.",
+    "pt": "Com os anos, o meu avô ficou mais paciente.",
+    "o": [
+     "se volvió",
+     "se quedó"
+    ],
+    "c": 0,
+    "e": "Mudou o jeito de ser, aos poucos: volverse."
+   },
+   {
+    "f": "Estudió cinco años y ___ abogada.",
+    "pt": "Ela estudou cinco anos e virou advogada.",
+    "o": [
+     "se quedó",
+     "se hizo",
+     "se puso"
+    ],
+    "c": 1,
+    "e": "Profissão alcançada com esforço: hacerse."
+   },
+   {
+    "f": "Nadie dijo nada: todos ___ callados.",
+    "pt": "Ninguém disse nada: todo mundo ficou calado.",
+    "o": [
+     "se quedaron",
+     "se volvieron",
+     "se hicieron"
+    ],
+    "c": 0,
+    "e": "Continuaram assim naquele momento: quedarse callado."
+   },
+   {
+    "f": "Vendió la empresa y ___ rico.",
+    "pt": "Ele vendeu a empresa e ficou rico.",
+    "o": [
+     "se hizo",
+     "se puso",
+     "se quedó"
+    ],
+    "c": 0,
+    "e": "Dinheiro conquistado: hacerse rico."
+   },
+   {
+    "f": "Cuando me voy de viaje, mi perro ___ triste.",
+    "pt": "Quando eu viajo, o meu cachorro fica triste.",
+    "o": [
+     "se hace",
+     "se pone"
+    ],
+    "c": 1,
+    "e": "Tristeza que passa quando a pessoa volta: ponerse."
+   },
+   {
+    "f": "En la fiesta, el niño ___ enfermo y nos fuimos.",
+    "pt": "Na festa, o menino passou mal e a gente foi embora.",
+    "o": [
+     "se convirtió",
+     "se hizo",
+     "se puso"
+    ],
+    "c": 2,
+    "e": "Mudança rápida de saúde: ponerse enfermo."
+   }
+  ]
+ }
+]
