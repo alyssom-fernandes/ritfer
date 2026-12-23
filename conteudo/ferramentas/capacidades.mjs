@@ -16,6 +16,9 @@ const lingua = process.argv[2], d = ler(lingua);
 const PROPRIO = {
   en: { "": ["pares", "conectada", "fracas", "acento"] },
   es: { tratamiento: "tratamiento", "para-por": "por-para", "pronombre-objeto": "pronombres", "pronombre-lugar": "pronombres", "le-lo": "pronombres", "se-lo": "pronombres", genero: "gemelas", "acento-tonico": "gemelas", "falsos-amigos": "falsos-amigos", "": ["falsos-amigos", "sonidos", "gemelas"] },
+  fr: { genre: "genre", "article-general": "genre", partitif: "genre", "y-en": "y-en", regence: "y-en", "cest-ilest": "homophones", possessifs: "homophones", "pc-auxiliaire": "homophones", sujet: "lettres-muettes", "pc-accord": "lettres-muettes", "quand-futur": "lettres-muettes", elision: "liaison", "tu-vous": "liaison", "adj-place": "liaison", negation: "liaison", "": ["sons", "liaison", "lettres-muettes", "homophones"] },
+  de: { genus: "artikel", possessiv: "artikel", adjektivendung: "artikel", akkusativ: "kasus", "dativ-praep": "kasus", wechselpraep: "kasus", "es-gibt": "kasus", "verb-praep": "kasus", v2: "satzbau", nebensatz: "satzbau", satzklammer: "satzbau", "um-zu": "satzbau", "wann-wenn-als": "satzbau", trennbar: "trennbar", partizip: "trennbar", plural: "komposita", "": ["laute", "komposita", "artikel", "satzbau"] },
+  ja: { "wa-topico": "particulas", "wa-ga": "particulas", "o-objeto": "particulas", "ni-de": "particulas", "ni-tempo": "particulas", no: "particulas", contadores: "contadores", "numeros-leitura": "contadores", "desu-casual": "formalidade", "ageru-kureru": "formalidade", anata: "formalidade", gairaigo: "kana", "": ["kana", "duracao", "kanji", "furigana"] },
 };
 const mapa = PROPRIO[lingua] ?? { "": d.proprios.map((p) => p.ex) };
 const tem = new Set(lingua === "en" ? mapa[""] : d.proprios.map((p) => p.ex));
