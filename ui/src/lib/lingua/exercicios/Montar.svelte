@@ -31,6 +31,8 @@
   const casas = $derived((x.casas ?? []).map((c) => (c < 0 ? pecasDaResposta(x.pecas, x.r[0]) + c : c)));
   /** os lugares ainda vazios que aparecem: até a última casa marcada */
   const vazios = $derived(Array.from({ length: Math.max(0, Math.max(-1, ...casas) + 1 - frase.length) }, (_, k) => k + frase.length));
+  /** O molde guarda o lugar da frase. Na tela baixa ele conta só as peças da resposta, e não as que sobram: as mais estreitas saem. */
+  const sobram = $derived(new Set(x.pecas.map((p, n) => [n, p.length]).sort((a, b) => a[1] - b[1]).slice(0, Math.max(0, x.pecas.length - Math.max(...x.r.map((r) => pecasDaResposta(x.pecas, r))))).map(([n]) => n)));
   // no verso, fica marcado o que a frase de partida não tinha
   const novas = $derived.by((): [number, number][] => {
     if (!veredito) return [];
@@ -117,7 +119,7 @@
       {#if x.verbo}<p class="verbo" lang={tag}><span class="so-leitor" lang="pt-BR">Verbo: </span>{x.verbo}</p>{/if}
       <div class="mesa-frase" class:px-ja={ap.l === "ja"} role="group" aria-label="A sua frase" bind:this={linha} lang={tag}>
         <!-- o molde reserva a altura de todas as peças: nada desce quando a segunda linha começa -->
-        <div class="molde" aria-hidden="true">{#each x.pecas as p, n (n)}<i class="v-palavra">{p}</i>{/each}</div>
+        <div class="molde" aria-hidden="true">{#each x.pecas as p, n (n)}<i class="v-palavra" class:sobra={sobram.has(n)}>{p}</i>{/each}</div>
         <div class="linha">
           {#if base}<span class="inicio"><TextoLingua a={ap} t={x.pecas[presa]} /></span>{/if}
           {#each frase.slice(base) as n, i (n)}
@@ -173,6 +175,7 @@
     .mesa-frase .v-palavra, .banco .v-palavra { min-height: 44px; min-width: 44px; padding: 4px 11px; font-size: 17px; }
     .mesa-frase > *, .banco { gap: 6px; }
     .mesa-frase { padding-bottom: 8px; }
+    .molde .sobra { display: none; }
     .linha .cola { margin-left: -6px; padding-left: 2px; }
     .lugar { height: 44px; }
     .inicio { min-height: 44px; font-size: 17px; }

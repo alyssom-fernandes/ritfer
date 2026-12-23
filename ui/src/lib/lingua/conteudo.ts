@@ -17,7 +17,7 @@ export interface PerguntaLida { tipo?: "assunto" | "detalhe" | "conclusao"; q: s
 export interface Texto {
   id: string; nivel: Nivel; tema: string; capacidade: string; genero: string; titulo: string; titulo_pt: string;
   paragrafos: { q?: string; f: FraseTexto[] }[]; palavras: { t: string; pt: string; /** como aparece no texto, quando `t` é a forma do dicionário */ f?: string }[]; perguntas: PerguntaLida[]; /** quantas palavras (no japonês, letras) */ n: number;
-  /** só nos de fonte livre */ fonte?: string; licenca?: string; creditos?: string[]; url?: string; /** gravação de quem publicou o texto */ audio?: string;
+  /** só nos de fonte livre */ fonte?: string; licenca?: string; creditos?: string[]; url?: string; /** a digitação do original foi corrigida: a licença pede que se diga */ corrigido?: boolean; /** gravação de quem publicou o texto */ audio?: string;
 }
 /** `k`: a chave do histórico do inglês de antes dos pacotes; `pista`: o que a frase pede, em português */
 export interface ItemEscolha { k?: string; pista?: string; nota?: string; id?: string; nivel?: Nivel; f?: string; palavra?: string; pergunta?: string; o: string[]; c: number; pt: string; e: string; par?: { t?: string; pt?: string; f?: string; a?: string }; a?: string }

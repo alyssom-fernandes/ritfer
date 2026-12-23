@@ -173,7 +173,9 @@
   @media (min-width: 45em) and (max-height: 50em) { :global(.v-ex .mesa:has(.px-frente) .cartao) { min-height: clamp(220px, 100dvh - 446px, 340px); } }
   @media (max-height: 43.75em) {
     :global(.mesa:has(.px-frente)) { gap: 10px; }
-    :global(.mesa .frente:has(.px-frente)) { padding-block: 18px; }
+    :global(.mesa .frente:has(.px-frente)) { padding-block: 15px; }
+    /* o iPhone SE com o app instalado perde a barra do relógio: sobram 647 px */
+    :global(.v-ex .mesa:has(.px-frente) .v-ops > button), :global(.v-ex .mesa:has(.px-frente) .pe .v-grande) { min-height: 54px; }
     :global(.mesa .verso:has(.px)) { padding-block: 16px; gap: 11px; }
     :global(.px) { gap: 10px; }
     :global(.px-porque) { font-size: 16px; }

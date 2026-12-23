@@ -553,7 +553,7 @@
         </ul>
         {#if t.fonte}
           <p class="creditos">
-            {t.fonte}{t.creditos?.length ? `: ${t.creditos.join("; ")}` : ""}. {t.licenca}.
+            {t.fonte}{t.creditos?.length ? `: ${t.creditos.join("; ")}` : ""}. {t.licenca}.{t.corrigido ? " Digitação corrigida aqui." : ""}
             {#if t.url}<a href={t.url} target="_blank" rel="noopener noreferrer">Original</a>{/if}
           </p>
         {/if}
