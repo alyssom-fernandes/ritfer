@@ -5,7 +5,8 @@
 //   node conteudo/ferramentas/compacto.mjs es PASTA
 //
 // PASTA tem contrastes.mjs, dialogos.mjs, situacoes.mjs, sistema.mjs, perguntas.mjs e proprios.mjs (os que
-// houver), nas formas abaixo; sai em conteudo/<língua>/pratica e proprios. Serve só para a primeira escrita:
+// houver), nas formas abaixo; sai em conteudo/<língua>/pratica e proprios. Se houver leituras.mjs (o que a voz lê no
+// japonês) ou completar.mjs (campos fora destas formas), eles rodam no fim. Serve só para a primeira escrita:
 // depois de revisados, a fonte são os JSON. Em toda lista de opções a certa vem primeiro, e a posição na
 // tela é sorteada aqui, com semente fixa, sem deixar padrão.
 //
@@ -27,6 +28,7 @@
 //   Um item pode usar outro motor: {motor: "escolha", item: [...]}.
 //
 // Nas respostas, {um|dois} aceita as duas formas, e {um|} também a falta dela. No inglês, {'m} vira 'm e am.
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -42,7 +44,7 @@ const mistura = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--
 const vez = {};
 const sorteia = (o) => { const n = o.length; if (!vez[n]?.length) vez[n] = mistura([...Array(n).keys(), ...Array(n).keys()]); const c = vez[n].pop(), r = mistura(o.slice(1)); r.splice(c, 0, o[0]); return { o: r, c }; };
 const INGLES = { "'m": "'m| am", "'s": "'s| is", "'re": "'re| are", "'ve": "'ve| have", "'ll": "'ll| will", "'d": "'d| would" };
-const formas = (r) => { const m = /\{([^{}]*)\}/.exec(r); return m ? (INGLES[m[1]] ?? m[1]).split("|").flatMap((x) => formas(r.replace(m[0], () => x))) : [r.replace(/ {2,}/g, " ").replace(/ ([.,?!])/g, "$1").replace(/([¿¡]) +/g, "$1").trim().replace(/^([¿¡]*)(\p{Ll})/u, (_, x, y) => x + y.toUpperCase())]; };
+const formas = (r) => { const m = /\{([^{}]*)\}/.exec(r); return m ? (INGLES[m[1]] ?? m[1]).split("|").flatMap((x) => formas(r.replace(m[0], () => x))) : [r.replace(/ {2,}/g, " ").replace(lingua === "fr" ? / ([.,])/g : / ([.,?!])/g, "$1").replace(/([¿¡]) +/g, "$1").trim().replace(/^([¿¡]*)(\p{Ll})/u, (_, x, y) => x + y.toUpperCase())]; };
 const respostas = (l) => [...new Set(l.flatMap(formas))];
 const grava = (onde, n, v) => {
   const p = join(CONTEUDO, lingua, onde); mkdirSync(p, { recursive: true });
@@ -85,3 +87,4 @@ if (m) for (const [ex, p] of Object.entries(m.default)) {
   };
   grava("proprios", ex, { ex, ...ficha, itens: itens.map((x) => (Array.isArray(x) ? item(x, p.motor) : { ...item(x.item, x.motor), motor: x.motor })) });
 }
+for (const depois of ["leituras.mjs", "completar.mjs"]) { const f = resolve(pasta, depois); if (existsSync(f)) spawnSync(process.execPath, [f], { stdio: "inherit" }); }

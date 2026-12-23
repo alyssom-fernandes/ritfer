@@ -756,6 +756,28 @@ fn a_revisao_final_passa_por_tudo_sem_mudar_nenhuma_data() {
 }
 
 #[test]
+fn o_que_vence_hoje_fica_para_o_fim_da_revisao_final() {
+    let pasta = Pasta::nova("prova-vence-hoje");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Direito", 5);
+    let mut ids = achados(&mut n, "deck:Direito");
+    ids.sort_unstable();
+    marcar(&mut n, &ids[..2], "0");
+    marcar(&mut n, &ids[2..], "3");
+    let mut fatia = |cota: i64| {
+        ok(&mut n, json!({ "m": "prova_montar", "deck_id": did, "desde": 1, "cota": cota }));
+        let mut l = achados(&mut n, "deck:filtered");
+        l.sort_unstable();
+        l
+    };
+    // o estudo de sempre já mostra os dois de hoje: a fatia pega primeiro os outros três
+    assert_eq!(fatia(3), ids[2..].to_vec());
+    // sem adiantados que cheguem, entram os de hoje; pedir mais do que há não repete nenhum
+    assert_eq!(fatia(4).len(), 4);
+    assert_eq!(fatia(9), ids);
+}
+
+#[test]
 fn a_fatia_some_ao_escolher_outro_baralho_e_ao_reabrir() {
     let pasta = Pasta::nova("prova-some");
     let mut n = nucleo(&pasta);
@@ -807,4 +829,66 @@ fn novos_por_dia_da_prova_valem_so_no_baralho_e_voltam() {
     assert_eq!(ok(&mut n, json!({ "m": "opcoes_ler", "deck_id": outro }))["novos"], normal, "o outro baralho não muda");
     let r = ok(&mut n, json!({ "m": "prova_ritmo", "deck_id": did, "novos": null }));
     assert_eq!((&r["antes"], &r["novos"]), (&json!(35), &normal), "{r}");
+}
+
+// ---------------------------------------------------------------- baralhos prontos (prontos.rs)
+
+/// Um PNG de 1 × 1, em base64.
+const PONTO: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+fn pronto(cartoes: Value) -> Value {
+    json!({ "m": "baralho_pronto", "id": "teste", "nome": "Teste pronto", "cartoes": cartoes,
+        "midia": { "br.png": { "d": PONTO, "c": "Fulano \"F\", CC BY 4.0" }, "osso.png": { "d": PONTO } } })
+}
+
+#[test]
+fn baralho_pronto_entra_num_passo_e_nao_repete() {
+    let pasta = Pasta::nova("pronto");
+    let mut n = nucleo(&pasta);
+    let tipos = |n: &mut Nucleo| n.ponte().consultar("select count() from notetypes", json!([])).unwrap()[0][0].as_i64().unwrap();
+    let antes = tipos(&mut n);
+    let mut cartoes = vec![
+        json!({ "k": "a", "a": "Um", "tipo": "basico", "frente": "Que país é este?", "verso": "Brasil", "extra": "O maior da América do Sul", "imagem": "br.png" }),
+        json!({ "k": "b", "a": "Um", "tipo": "invertido", "frente": "Peru", "verso": "Lima" }),
+        json!({ "k": "c", "a": "Dois", "tipo": "digitar", "frente": "Símbolo do sódio", "verso": "Na" }),
+        json!({ "k": "d", "a": "Dois", "tipo": "lacuna", "texto": "O prazo é de {{c1::cinco}} dias.", "extra": "Art. 1º" }),
+        json!({ "k": "e", "a": "Dois", "tipo": "imagem", "imagem": "osso.png", "cabecalho": "Perna", "mascaras": [{ "x": 0.1, "y": 0.1, "w": 0.2, "h": 0.1, "r": "fêmur" }, { "x": 0.5, "y": 0.5, "w": 0.2, "h": 0.1, "r": "tíbia" }] }),
+    ];
+    let r = ok(&mut n, pronto(json!(cartoes)));
+    // o invertido e as duas partes da imagem dão um cartão a mais cada
+    assert_eq!((&r["criadas"], &r["cartoes"], &r["ja_tinha"]), (&json!(5), &json!(7), &json!(0)), "{r}");
+    assert_eq!(achados(&mut n, "\"deck:Teste pronto::Um\"").len(), 3);
+    assert_eq!(achados(&mut n, "\"deck:Teste pronto::Dois\"").len(), 4);
+    let campos = n.ponte().consultar("select flds from notes where guid = 'ritfer:teste:a'", json!([])).unwrap();
+    let campos = campos[0][0].as_str().unwrap();
+    assert!(campos.contains("ritfer-teste-br") && campos.contains("title=\"Fulano &quot;F&quot;, CC BY 4.0\""), "{campos}");
+    assert!(campos.ends_with("Brasil<br><small>O maior da América do Sul</small>"), "{campos}");
+
+    // de novo: nada se repete, e nenhum tipo de nota nasce outra vez
+    let com = tipos(&mut n);
+    let r = ok(&mut n, pronto(json!(cartoes)));
+    assert_eq!((&r["criadas"], &r["ja_tinha"]), (&json!(0), &json!(5)), "{r}");
+    // uma versão com um cartão a mais só traz o que falta
+    cartoes.push(json!({ "k": "f", "a": "Um", "tipo": "basico", "frente": "Capital do Chile", "verso": "Santiago" }));
+    let r = ok(&mut n, pronto(json!(cartoes)));
+    assert_eq!((&r["criadas"], &r["cartoes"], &r["ja_tinha"]), (&json!(1), &json!(1), &json!(5)), "{r}");
+    assert_eq!(tipos(&mut n), com);
+
+    // dois passos: o cartão a mais e, antes dele, o baralho inteiro, com os baralhos e os tipos criados
+    ok(&mut n, json!({ "m": "desfazer" }));
+    assert_eq!(achados(&mut n, "\"deck:Teste pronto\"").len(), 7);
+    ok(&mut n, json!({ "m": "desfazer" }));
+    assert!(achados(&mut n, "\"deck:Teste pronto\"").is_empty());
+    assert_eq!(tipos(&mut n), antes);
+}
+
+#[test]
+fn baralho_pronto_com_erro_nao_deixa_nada_pela_metade() {
+    let pasta = Pasta::nova("pronto-erro");
+    let mut n = nucleo(&pasta);
+    let ruim = json!([{ "k": "a", "a": "Um", "tipo": "basico", "frente": "Certo", "verso": "Sim" }, { "k": "b", "a": "Um", "tipo": "imagem", "imagem": "osso.png", "mascaras": [] }]);
+    assert!(erro(&mut n, pronto(ruim)).contains("sem partes"));
+    assert!(achados(&mut n, "\"deck:Teste pronto\"").is_empty());
+    let nomes = ok(&mut n, json!({ "m": "baralhos" }))["baralhos"].to_string();
+    assert!(!nomes.contains("Teste pronto"), "{nomes}");
 }

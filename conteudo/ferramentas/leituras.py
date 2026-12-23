@@ -23,8 +23,32 @@ TROCAS = {
     "何名": "なんめい", "何人": "なんにん", "何時": "なんじ", "何分": "なんぷん", "何曜日": "なんようび", "何月": "なんがつ", "何日": "なんにち", "何歳": "なんさい", "何回": "なんかい",
     "何階": "なんがい", "何番": "なんばん", "何本": "なんぼん", "何枚": "なんまい", "何冊": "なんさつ", "何年": "なんねん", "何円": "なんえん", "何度": "なんど", "何か": "なにか", "何も": "なにも",
     "一杯": "いっぱい", "上手": "じょうず", "下手": "へた", "大人": "おとな", "お母さん": "おかあさん", "お父さん": "おとうさん", "お兄さん": "おにいさん", "お姉さん": "おねえさん",
-    "お婆さん": "おばあさん", "お爺さん": "おじいさん", "家": "いえ", "町": "まち", "十分": "じゅうぶん", "市場": "いちば", "風": "かぜ", "側": "そば", "後": "あと", "中": "なか", "開く": "あく",
+    "お婆さん": "おばあさん", "お爺さん": "おじいさん", "お兄ちゃん": "おにいちゃん", "お姉ちゃん": "おねえちゃん", "母さん": "かあさん", "父さん": "とうさん", "兄さん": "にいさん", "姉さん": "ねえさん", "家": "いえ", "町": "まち", "十分": "じゅうぶん", "市場": "いちば", "風": "かぜ", "側": "そば", "後": "あと", "中": "なか", "開く": "あく",
+    "今日中": "きょうじゅう", "明日中": "あしたじゅう", "一日中": "いちにちじゅう", "中学校": "ちゅうがっこう", "階": "かい", "枚": "まい", "箱": "はこ", "米": "こめ", "歳": "さい", "通": "つう", "扇風機": "せんぷうき", "洗濯物": "せんたくもの", "洗面所": "せんめんじょ",
+    "停留所": "ていりゅうじょ", "休憩所": "きゅうけいじょ", "御社": "おんしゃ", "川沿い": "かわぞい", "鶏肉": "とりにく", "豚汁": "とんじる", "餃子": "ぎょうざ", "一滴": "いってき", "一行": "いちぎょう", "月末": "げつまつ",
+    "大通": "おおどおり", "大船": "おおふな", "三線": "さんしん", "奈良漬": "ならづけ", "雪吊り": "ゆきづり", "九十歳": "きゅうじゅっさい",
+    # nomes de gente dos textos, como o autor os lê
+    "文雄": "ふみお", "麻里": "まり", "綾": "あや", "梓": "あずさ", "楓": "かえで", "浩": "ひろし", "宏": "ひろし", "大谷": "おおたに", "有紀": "ゆき", "勝": "まさる", "朱里": "あかり", "彩": "あや",
 }
+# as que se flexionam: a leitura do analisador trocada no radical (丸い não é まりい, nem 言う é ゆう)
+RADICAIS = {"丸い": ("まり", "まる"), "言う": ("ゆ", "い"), "辛い": ("つら", "から"), "汚す": ("けが", "よご"), "描く": ("えが", "か"), "描ける": ("えが", "か")}
+# 中 depois do nome: o lugar ou o tempo inteiro (世界中 せかいじゅう); no resto, durante (仕事中 しごとちゅう)
+JUU = {"世界", "一日", "1日", "一年", "1年", "一晩", "日本", "町", "街", "家", "国", "今日", "明日", "今年", "体", "部屋", "県", "市", "村", "島", "学校", "店", "会場", "顔", "年"}
+# 人 depois do nome: a pessoa que faz aquilo (案内人 あんないにん); no resto, a gente de um lugar ou de um jeito (ブラジル人 じん)
+NIN = {"案内", "管理", "世話", "保証", "料理", "通行", "見物", "弁護", "使用", "配達", "代理", "差出", "受取", "同居", "支配", "相談", "怪我", "苦労"}
+# 何 antes destas é なに; antes das outras (で, と, の, です) é なん
+NANI = ("を", "が", "も", "に", "へ", "から", "まで", "より", "か")
+
+
+LADOS = "駅海山川北南東西右左上下前奥町店橋島港森空窓門"
+
+
+def sufixo(s, le, antes):
+    if s == "中":
+        return "じゅう" if antes in JUU else "ちゅう"
+    if s == "人":
+        return "にん" if antes in NIN else "じん"
+    return {"後": "ご", "行き": "ゆき"}.get(s, le)
 KANJI = r"\u3400-\u9fff\uf900-\ufaff々〆ヵヶ"
 RE_KANJI = re.compile(f"[{KANJI}0-9０-９]")
 NUM = {"0": "", "1": "いち", "2": "に", "3": "さん", "4": "よん", "5": "ご", "6": "ろく", "7": "なな", "8": "はち", "9": "きゅう"}
@@ -37,7 +61,7 @@ def hira(t):
 
 def valor(s):
     """二十三 ou 23 -> 23; None quando não é número simples."""
-    s = s.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+    s = s.translate(str.maketrans("０１２３４５６７８９", "0123456789", ",，"))
     if s.isdigit():
         return int(s)
     total, atual = 0, 0
@@ -83,11 +107,11 @@ CONT = {
     "週間": ("しゅうかん", {1: ("いっ", "しゅうかん"), 8: ("はっ", "しゅうかん"), 0: ("じゅっ", "しゅうかん")}), "着": ("ちゃく", {1: ("いっ", "ちゃく"), 8: ("はっ", "ちゃく"), 0: ("じゅっ", "ちゃく")}), "頭": ("とう", {1: ("いっ", "とう"), 8: ("はっ", "とう"), 0: ("じゅっ", "とう")}),
     "時": ("じ", {4: ("よ", "じ"), 7: ("しち", "じ"), 9: ("く", "じ")}), "時間": ("じかん", {4: ("よ", "じかん"), 7: ("しち", "じかん"), 9: ("く", "じかん")}), "月": ("がつ", {4: ("し", "がつ"), 7: ("しち", "がつ"), 9: ("く", "がつ")}),
     "年": ("ねん", {4: ("よ", "ねん")}), "円": ("えん", {4: ("よ", "えん")}), "人": ("にん", {4: ("よ", "にん"), 7: ("しち", "にん")}), "名": ("めい", {}), "枚": ("まい", {}), "台": ("だい", {}), "番": ("ばん", {}), "番線": ("ばんせん", {}), "番目": ("ばんめ", {}),
-    "度": ("ど", {}), "倍": ("ばい", {}), "秒": ("びょう", {}), "泊": P("はく", "ぱく", "ぱく"), "号": ("ごう", {}), "号室": ("ごうしつ", {}), "年間": ("ねんかん", {4: ("よ", "ねんかん")}), "日間": ("にちかん", {}), "曲": P("きょく", "きょく"), "通": ("つう", {1: ("いっ", "つう"), 8: ("はっ", "つう"), 0: ("じゅっ", "つう")}),
+    "度": ("ど", {}), "倍": ("ばい", {}), "秒": ("びょう", {}), "人前": ("にんまえ", {4: ("よ", "にんまえ")}), "泊": P("はく", "ぱく", "ぱく"), "号": ("ごう", {}), "号室": ("ごうしつ", {}), "年間": ("ねんかん", {4: ("よ", "ねんかん")}), "日間": ("にちかん", {}), "曲": P("きょく", "きょく"), "通": ("つう", {1: ("いっ", "つう"), 8: ("はっ", "つう"), 0: ("じゅっ", "つう")}),
 }
 DIAS = {1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか", 20: "はつか", 24: "にじゅうよっか"}
 TSU = {1: "ひとつ", 2: "ふたつ", 3: "みっつ", 4: "よっつ", 5: "いつつ", 6: "むっつ", 7: "ななつ", 8: "やっつ", 9: "ここのつ"}
-N = r"[0-9０-９〇一二三四五六七八九十百千万]+"
+N = r"(?:[0-9０-９]+(?:[,，][0-9０-９]{3})+|[0-9０-９〇一二三四五六七八九十百千万]+)"
 RE_CONT = re.compile("(" + N + ")(" + "|".join(sorted([*CONT, "日", "つ"], key=len, reverse=True)) + ")")
 
 
@@ -119,6 +143,9 @@ def alinhar(forma, leitura):
     """友だち + ともだち -> 友[とも]だち; 食べました + たべました -> 食[た]べました."""
     if not RE_KANJI.search(forma) or not leitura:
         return forma
+    # 4,000円: o número e o contador se leem como uma coisa só
+    if re.fullmatch(f"[0-9０-９]+(?:[,，][0-9０-９]+)+[{KANJI}]+", forma):
+        return forma + "{" + leitura + "}"
     partes = re.findall(f"[{KANJI}0-9０-９]+|[^{KANJI}0-9０-９]+", forma)
     padrao = "".join("(.+?)" if RE_KANJI.match(p) else re.escape(hira(p)) for p in partes)
     m = re.fullmatch(padrao, leitura)
@@ -138,10 +165,16 @@ def analisar(frase):
     # 1. números com contador têm leitura própria e formam uma palavra só
     fixos = {}
     for m in RE_CONT.finditer(frase):
-        # 一日中, 十分 (bastante) e palavras maiores ficam com o analisador
-        if m.group(0) in ("十分", "一日") or (m.end() < len(frase) and re.match(f"[{KANJI}]", frase[m.end()]) and frase[m.end()] not in "前後半目位分間"):
+        # 十分 (bastante) e as palavras maiores (三日月) ficam com o analisador: só vale se ele também corta ali
+        if m.group(0) in ("十分", "一日") and not re.match("の[一二三四五六七八九]|[後前間]", frase[m.end():]):
             continue
-        le = TROCAS.get(m.group(0)) or contado(m.group(1), m.group(2))
+        n, depois = valor(m.group(1)), frase[m.end():]
+        if m.group(2) == "分" and re.match("の[0-9０-９一二三四五六七八九十]", depois):
+            le = numero(n) + "ぶん"  # 三分の一
+        elif m.group(2) == "日" and n == 1 and not re.search("月の?$", frase[:m.start()]):
+            le = "いちにち"  # 1日に6回; em 9月1日 e 今月の1日 é ついたち
+        else:
+            le = (m.group(0) != "十分" and TROCAS.get(m.group(0))) or contado(m.group(1), m.group(2))
         if le:
             fixos[m.start()] = (m.end(), le)
     itens, pos = [], 0
@@ -181,8 +214,32 @@ def analisar(frase):
                 i += n
                 break
         else:
-            le = TROCAS.get(s, le) if not cf or cf == "*" else le
             ant = out[-1] if out else None
+            antes = itens[i - 1][1] if i else ""
+            if p1 == "接尾辞":
+                le = sufixo(s, le, ant[0] if ant and ant[3] == "num" else antes)
+            elif s == "何":
+                le = "なに" if i + 1 < len(itens) and itens[i + 1][1] in NANI else "なん"
+            elif s == "方" and p1 == "名詞":
+                # a pessoa (かた); o lado ou a comparação (ほう) têm sinais à volta
+                prox = "".join(x[1] for x in itens[i + 1:i + 2])
+                le = "ほう" if (prox == "が" and "より" in frase) or (prox in ("へ", "に", "から", "を") and re.search(f"[{LADOS}]の$", frase[:ini])) else "かた"
+            elif base in RADICAIS and le.startswith(RADICAIS[base][0]):
+                le = RADICAIS[base][1] + le[len(RADICAIS[base][0]):]
+            elif not cf or cf == "*":
+                le = TROCAS.get(s, le)
+            # 月曜日, 誕生日, 給料日: uma palavra só, e o 日 vira び
+            if s == "日" and p1 == "名詞" and ant and ant[3] == "名詞" and re.search(f"[{KANJI}]$", ant[0]):
+                ant[0] += s
+                ant[1] += "び"
+                i += 1
+                continue
+            # 一、二、三: contar em voz alta
+            if re.fullmatch("[一二三四五六七八九十](?:、[一二三四五六七八九十])+", s):
+                for c in s:
+                    out.append([c, {"一": "いち", "二": "に", "三": "さん", "四": "し", "五": "ご", "六": "ろく", "七": "しち", "八": "はち", "九": "きゅう", "十": "じゅう"}.get(c, c), None, "名詞" if c != "、" else "補助記号"])
+                i += 1
+                continue
             if p1 == "接頭辞" and i + 1 < len(itens):
                 prox = itens[i + 1]
                 out.append([s + prox[1], le + (TROCAS.get(prox[1], prox[2])), prox[5] if prox[5] != prox[1] else None, prox[3]])

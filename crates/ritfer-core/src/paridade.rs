@@ -36,7 +36,7 @@ const TAGS: &str = "BackendTagsService";
 
 /// Os tipos padrão do Anki que o "Novo cartão" oferece (o `StockNotetype.Kind`), com o nome
 /// em inglês, que é o das coleções antigas, sem `original_stock_kind`.
-const ESTOQUE: [(i32, &str); 5] = [
+pub(crate) const ESTOQUE: [(i32, &str); 5] = [
     (0, "Basic"),
     (1, "Basic (and reversed card)"),
     (2, "Basic (optional reversed card)"),

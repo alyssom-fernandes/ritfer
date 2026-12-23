@@ -140,6 +140,7 @@ const IMPEXP: &str = "BackendImportExportService";
 mod cartoes;
 mod dados;
 mod plano;
+mod prontos;
 mod prova;
 mod saude;
 mod sync;
@@ -565,6 +566,7 @@ impl Nucleo {
             "liberar_irmaos" => self.liberar_irmaos(),
             "calibracao" => self.calibracao(p),
             "oclusao_criar" => self.oclusao_criar(p),
+            "baralho_pronto" => self.baralho_pronto(p),
             "tela_anki" => self.tela_anki_json(p),
             // pacote P da rodada 3 (paridade.rs): criar cartão de qualquer tipo de nota e ações
             // do navegador em vários cartões; todas entram no desfazer do Anki
