@@ -121,6 +121,21 @@ try {
       const l = await pedir({ m: "limite_hoje", deck_id: did });
       return igual(l.novos_segurados, 0, "novos segurados depois de liberar");
     });
+    await item("Hoje com plano: abrir o estudo e sair não muda o número", async () => {
+      const numero = async () => Number((await h1()).replace(/\./g, "").match(/\d+/)?.[0]);
+      const novos = (l) => l.baralhos.reduce((s, x) => s + x.novos, 0);
+      try {
+        await pedir({ m: "config_gravar", chave: "ritfer:plano", valor: { modo: "prazo", dias: 1, minutos: 15, inicio_dia: (await pedir({ m: "resumo" })).dia_do_anki } });
+        const soltos = novos(await pedir({ m: "plano_novos", cota: 9999 })) - novos(await pedir({ m: "baralhos" }));
+        if (soltos <= 0) return "a coleção de prova não tem novos segurados pelos atrasados";
+        await abrir(); const antes = await numero();
+        await p.click(".comecar"); await p.waitForSelector(".palco iframe", { timeout: 20000 });
+        await abrir();
+        return igual(await numero(), antes, `o Hoje depois de montar o plano (que solta ${soltos} novos)`);
+      } finally {
+        await pedir({ m: "plano_encerrar" }); await pedir({ m: "config_gravar", chave: "ritfer:plano", valor: null });
+      }
+    });
     await item("Hoje: palavra longa não se parte no título", async () => (await p.locator("main h1").evaluate((e) => getComputedStyle(e).overflowWrap)) === "anywhere" ? "o título parte palavra" : "");
     await item("um toque dado enquanto o app abre vale assim que der", async () => {
       await p.route("**/ritfer", async (r) => { if ((r.request().postData() ?? "").includes('"estado"')) await new Promise((x) => setTimeout(x, 900)); await r.continue().catch(() => {}); });
@@ -204,6 +219,32 @@ try {
       await p.locator("[data-tela=relatorios]:visible").click(); await espera(500);
       await p.keyboard.press("Control+z"); await espera(700);
       return igual(await quantos(`"Mudado ${m}"`), 0, "o texto novo depois do Ctrl+Z");
+    });
+    await item("o aviso é de uma ação só: não tapa o botão principal, sai com outra ação e nunca desfaz outra", async () => {
+      const editar = async (texto) => {
+        await editarCartao(p, p.locator(LINHA).first()); await p.waitForSelector(".v-escreve .rico");
+        await p.locator(".v-escreve .rico").nth(1).fill(`${texto} ${m}`);
+        await p.click(SALVAR); await p.waitForSelector(".v-aviso:has-text('Salvo')"); await espera(700);
+      };
+      await criar(D1, `Aviso ${m}`, "antes"); await abrir();
+      await buscar(`Aviso ${m}`);
+      await editar("Primeira");
+      const tapa = await p.evaluate(() => {
+        const a = document.querySelector(".v-aviso").getBoundingClientRect();
+        return [...document.querySelectorAll("nav.abas-celular, main .v-grande")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.top < a.bottom && r.bottom > a.top && r.left < a.right && r.right > a.left; }).map((e) => e.textContent.trim().slice(0, 30));
+      });
+      if (tapa.length) return `o aviso tapa ${tapa.join(", ")}`;
+      // outra mudança entra sem a tela saber (outra aba): o botão do aviso velho não mexe nela
+      await criar(`Outro ${m}`, `Por cima ${m}`, "1");
+      await p.click(".v-aviso button:has-text('Desfazer')"); await espera(900);
+      if (await quantos(`"Por cima ${m}"`) !== 1) return "o aviso desfez a outra ação";
+      if (await quantos(`"Primeira ${m}"`) !== 1) return "o aviso desfez a edição por baixo da outra";
+      // e, com a outra ação feita na tela, o aviso sai
+      await editar("Segunda");
+      await p.keyboard.press("Alt+n"); await p.waitForSelector("dialog select"); await p.selectOption("dialog select", { label: "Frente e verso" });
+      await p.fill("#campo-0", `Depois do aviso ${m}`); await p.fill("#campo-1", "Sim."); await p.click("dialog .acima"); await p.waitForSelector(".criado");
+      await p.click("dialog .texto"); await espera(900);
+      return await p.locator(".v-aviso:has-text('Salvo')").count() ? "o aviso de antes ficou na tela" : "";
     });
     await item("criar com a busca aberta não perde a busca, a rolagem nem a seleção", async () => {
       await buscar(m); await escolherCartoes(p, 0);

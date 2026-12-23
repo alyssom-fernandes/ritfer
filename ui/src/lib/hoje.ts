@@ -2,7 +2,7 @@
 // Quem mostra "quanto falta hoje" (o Hoje, o Progresso, o ícone do app) chama só isto.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { contaDoDia, mediaPorDia, type Conta, type PlanoDeAtrasados } from "./conta";
+import { contaDoDia, mediaPorDia, type BaralhoDaConta, type Conta, type PlanoDeAtrasados } from "./conta";
 import { nucleo, type Baralho, type DiaHistorico, type Resumo } from "./nucleo";
 
 export interface Hoje {
@@ -73,13 +73,23 @@ export async function quantoHoje(): Promise<Hoje> {
   const comeco = comecoDoDia(resumo.dia_do_anki, atrasados, vencidas);
   // o que o plano tirou dos baralhos e está no meio do aprendizado ainda falta hoje
   const aprendendoLa = montado?.aprendizado ?? 0;
-  const contados = aprendendoLa ? [...baralhos, { id: montado!.id, nome: "Atrasados", novos: 0, aprendizado: aprendendoLa, revisao: 0 }] : baralhos;
+  const contados: BaralhoDaConta[] = aprendendoLa ? [...baralhos, { id: montado!.id, nome: "Atrasados", novos: 0, aprendizado: aprendendoLa, revisao: 0 }] : baralhos;
   const agora = contados.reduce((s, x) => s + x.aprendizado, 0);
-  const conta = contaDoDia({
-    baralhos: contados, atrasados, vencidas, maisTarde: Math.max(0, aprendendo - agora),
+  const contar = (l: BaralhoDaConta[]) => contaDoDia({
+    baralhos: l, atrasados, vencidas, maisTarde: Math.max(0, aprendendo - agora),
     feitasHoje: hoje?.revisoes ?? 0, msHoje: hoje?.ms ?? 0, mediaMs: resumo.media_ms_resposta, mediaPorDia: media,
     plano, diaAnki: resumo.dia_do_anki, atrasadosNoComeco: comeco.atrasados, vencidasNoComeco: comeco.vencidas,
   });
+  let conta = contar(contados);
+  // os atrasados que o plano vai levar seguram os novos no limite do dia; montado o plano, eles voltam
+  // a caber. A conta já diz o número de depois, senão o Hoje mudava de 133 para 153 ao abrir o estudo
+  if (conta.plano && conta.rever && conta.novosSegurados) {
+    const depois = new Map(await nucleo.planoNovos(conta.rever).then((r) => r.baralhos.map((x) => [x.id, x.novos] as const), () => []));
+    conta = contar(contados.map((x) => {
+      const novos = depois.get(x.id) ?? x.novos;
+      return { ...x, novos, novos_segurados: Math.max(0, (x.novos_segurados ?? 0) + x.novos - novos) };
+    }));
+  }
   return { conta, total: conta.total, resumo, dias: h.dias, baralhos, atual: b.atual, plano, feitasHoje: hoje?.revisoes ?? 0, mediaPorDia: media };
 }
 

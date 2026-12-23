@@ -245,6 +245,51 @@ impl Nucleo {
 
     // ------------------------------------------------------------ limite de hoje
 
+    /// `{"m": "liberar_hoje", "deck_id", "oque": "novos" | "revisoes"}`: solta, só por hoje, o que o limite
+    /// do dia segurou no baralho e em todos os assuntos dentro dele, num passo só do desfazer. No Anki o
+    /// limite do assunto e o do baralho de cima valem juntos, e mexer num só não solta tudo.
+    /// `{ok, soltos, segurados}`.
+    pub(crate) fn liberar_hoje(&self, p: &Value) -> Result<Value> {
+        let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
+        let novos = p["oque"] != "revisoes";
+        let presos = |no: &DeckTreeNode| {
+            let (n, r) = segurados(no);
+            if novos { n } else { r }
+        };
+        fn descer<'a>(no: &'a DeckTreeNode, todos: &mut Vec<&'a DeckTreeNode>) {
+            todos.push(no);
+            no.children.iter().for_each(|f| descer(f, todos));
+        }
+        let arvore: DeckTreeNode = self.ponte.chamar(DECKS, "deck_tree", &DeckTreeRequest { now: agora_s() })?;
+        let no = achar_no(&arvore, did).ok_or_else(|| anyhow!("baralho não encontrado"))?;
+        let antes = presos(no);
+        let mut dentro = Vec::new();
+        descer(no, &mut dentro);
+        // quanto cada um sobe: os assuntos, o que cada um prendeu; os de cima, o que se soltou aqui
+        let mut sobe: Vec<(i64, u32)> = dentro.iter().filter(|x| !x.filtered).map(|x| (x.deck_id, presos(x))).collect();
+        let mut todos = Vec::new();
+        descer(&arvore, &mut todos);
+        sobe.extend(todos.iter().filter(|x| x.deck_id != 0 && x.deck_id != did && achar_no(x, did).is_some()).map(|x| (x.deck_id, antes)));
+        if antes > 0 {
+            self.em_um_passo("Liberar hoje", |n| {
+                for (id, mais) in sobe.iter().filter(|(_, mais)| *mais > 0) {
+                    let (limites, normal) = n.limites_do_baralho(*id)?;
+                    let hoje = if novos {
+                        limites.new_today.filter(|_| limites.new_today_active).unwrap_or(limites.new.unwrap_or(normal.0))
+                    } else {
+                        limites.review_today.filter(|_| limites.review_today_active).unwrap_or(limites.review.unwrap_or(normal.1))
+                    };
+                    let novo = Some((hoje + mais).min(9999));
+                    n.gravar_opcoes(*id, |l, _| if novos { l.new_today = novo } else { l.review_today = novo })?;
+                }
+                Ok(())
+            })?;
+        }
+        let arvore: DeckTreeNode = self.ponte.chamar(DECKS, "deck_tree", &DeckTreeRequest { now: agora_s() })?;
+        let depois = achar_no(&arvore, did).map(&presos).unwrap_or_default();
+        Ok(json!({ "ok": true, "soltos": antes.saturating_sub(depois), "segurados": depois }))
+    }
+
     /// `{"m": "limite_hoje", "deck_id", "novos"?, "revisoes"?}`: o "Somente hoje" das opções do
     /// Anki. Nulo volta ao limite normal; o que não vier fica como está.
     pub(crate) fn limite_hoje(&self, p: &Value) -> Result<Value> {

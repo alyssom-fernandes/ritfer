@@ -14,13 +14,21 @@
 // filtrado: "Recuperação" é palavra comum, e um baralho comum com esse nome nunca é
 // reconstruído nem apagado (01-B2). Se o nome estiver ocupado, o Anki cria "Recuperação+".
 
+use std::collections::HashMap;
+
 use anki_proto::collection::OpChanges;
 use anki_proto::collection::OpChangesWithCount;
 use anki_proto::collection::OpChangesWithId;
+use anki_proto::deck_config::DeckConfig;
+use anki_proto::deck_config::DeckConfigId;
 use anki_proto::decks::deck::filtered::search_term::Order;
 use anki_proto::decks::deck::filtered::SearchTerm;
+use anki_proto::decks::deck::normal::DayLimit;
+use anki_proto::decks::deck::Kind;
 use anki_proto::decks::DeckId;
 use anki_proto::decks::DeckIds;
+use anki_proto::decks::DeckTreeNode;
+use anki_proto::decks::DeckTreeRequest;
 use anki_proto::decks::FilteredDeckForUpdate;
 use anki_proto::generic;
 use serde_json::json;
@@ -48,6 +56,41 @@ fn somar_na_origem(lista: &mut [Value], e: &[Value]) -> bool {
         }
     }
     false
+}
+
+/// O que um baralho ainda aceita hoje (o `RemainingLimits` do Anki). `juntos`: os novos também
+/// contam dentro do limite de revisões, que é o padrão.
+#[derive(Clone, Copy)]
+struct Cabe {
+    revisoes: i64,
+    novos: i64,
+    juntos: bool,
+}
+
+/// A soma da árvore do Anki (`sum_counts_and_apply_limits_v3`) com `saem` revisões a menos em cada
+/// baralho. Devolve (novos, revisões, aprendizado de dias) que passam para o baralho de cima.
+fn passam(no: &DeckTreeNode, saem: &HashMap<i64, i64>, cabe: &HashMap<i64, Cabe>, de_cima: Option<Cabe>) -> (i64, i64, i64) {
+    let mut meu = cabe.get(&no.deck_id).copied().unwrap_or(Cabe { revisoes: 9999, novos: 9999, juntos: false });
+    if let Some(c) = de_cima {
+        meu.revisoes = meu.revisoes.min(c.revisoes);
+        meu.novos = meu.novos.min(c.novos);
+    }
+    let saem_daqui = saem.get(&no.deck_id).copied().unwrap_or(0);
+    let (mut novos, mut revisoes, mut dias) =
+        (no.new_uncapped as i64, (no.review_uncapped as i64 - saem_daqui).max(0), no.interday_learning_uncapped as i64);
+    for f in &no.children {
+        let (n, r, d) = passam(f, saem, cabe, de_cima.map(|_| meu));
+        novos += n;
+        revisoes += r;
+        dias += d;
+    }
+    dias = dias.min(meu.revisoes);
+    revisoes = revisoes.min(meu.revisoes - dias);
+    novos = novos.min(meu.novos);
+    if meu.juntos {
+        novos = novos.min(meu.revisoes - dias - revisoes);
+    }
+    (novos, revisoes, dias)
 }
 
 impl Nucleo {
@@ -131,6 +174,99 @@ impl Nucleo {
             "cartoes": no_filtrado,
             "em_outros_filtrados": em_outros,
         }))
+    }
+
+    /// `{"m": "plano_novos", "cota"}`: quantos novos cada baralho do topo tem para hoje depois que a
+    /// cota sai dele. O emprestado não ocupa o limite de revisões do baralho (o Anki conta a resposta
+    /// no filtrado), e os novos que ele segurava voltam a caber: o Hoje dizia 133 e, montado o plano,
+    /// 153. Nada muda na coleção.
+    pub(crate) fn plano_novos(&self, p: &Value) -> Result<Value> {
+        let cota = p["cota"].as_u64().unwrap_or(0).min(9999) as usize;
+        let plano = self.id_recuperacao();
+        let hoje: anki_proto::scheduler::SchedTimingTodayResponse =
+            self.ponte.chamar(crate::SCHED, "sched_timing_today", &generic::Empty {})?;
+        // os que o plano vai pegar, na ordem do filtrado; os que já estão nele voltam antes
+        let achados: anki_proto::search::SearchResponse = self.ponte.chamar(
+            crate::SEARCH,
+            "search_cards",
+            &anki_proto::search::SearchRequest {
+                search: format!("is:due -is:suspended -is:buried (-deck:filtered or did:{plano})"),
+                order: Some(anki_proto::search::SortOrder {
+                    value: Some(anki_proto::search::sort_order::Value::Builtin(anki_proto::search::sort_order::Builtin {
+                        column: "retrievability".into(),
+                        reverse: false,
+                    })),
+                }),
+            },
+        )?;
+        let vao: Vec<String> = achados.ids.iter().take(cota).map(i64::to_string).collect();
+        let linhas = self.ponte.consultar(
+            &format!(
+                "select case when odid != 0 then odid else did end, sum(id in ({})) - sum(did = ?1)
+                 from cards where queue = 2 and (did = ?1 or id in ({0})) group by 1",
+                vao.join(",")
+            ),
+            json!([plano]),
+        )?;
+        let saem: HashMap<i64, i64> =
+            linhas.iter().filter_map(|l| Some((l[0].as_i64()?, l[1].as_i64()?))).collect();
+        let arvore: DeckTreeNode =
+            self.ponte.chamar(DECKS, "deck_tree", &DeckTreeRequest { now: agora_ms() / 1000 })?;
+        let juntos = !self.ler_config("newCardsIgnoreReviewLimit")?.as_bool().unwrap_or(false);
+        let mut cabe = HashMap::new();
+        self.cabe_hoje(&arvore, hoje.days_elapsed, juntos, &mut HashMap::new(), &mut cabe)?;
+        // com os limites valendo de cima para baixo, o topo começa sem teto, como no Anki
+        let de_cima = self.ler_config("applyAllParentLimits")?.as_bool().unwrap_or(false)
+            .then_some(Cabe { revisoes: 9999, novos: 9999, juntos: false });
+        let novos: Vec<Value> = arvore.children.iter()
+            .filter(|b| b.deck_id != plano)
+            .map(|b| json!({ "id": b.deck_id, "novos": passam(b, &saem, &cabe, de_cima).0 }))
+            .collect();
+        Ok(json!({ "ok": true, "baralhos": novos }))
+    }
+
+    /// Os limites de hoje de cada baralho comum da árvore, já sem o que se estudou.
+    fn cabe_hoje(
+        &self,
+        no: &DeckTreeNode,
+        hoje: u32,
+        juntos: bool,
+        padrao: &mut HashMap<i64, (i64, i64)>,
+        cabe: &mut HashMap<i64, Cabe>,
+    ) -> Result<()> {
+        for f in &no.children {
+            self.cabe_hoje(f, hoje, juntos, padrao, cabe)?;
+        }
+        if no.deck_id == 0 || no.filtered {
+            return Ok(());
+        }
+        let b: anki_proto::decks::Deck = self.ponte.chamar(DECKS, "get_deck", &DeckId { did: no.deck_id })?;
+        let Some(Kind::Normal(n)) = b.kind else { return Ok(()) };
+        if !padrao.contains_key(&n.config_id) {
+            let c: DeckConfig =
+                self.ponte.chamar("BackendDeckConfigService", "get_deck_config", &DeckConfigId { dcid: n.config_id })?;
+            let c = c.config.unwrap_or_default();
+            padrao.insert(n.config_id, (c.new_per_day as i64, c.reviews_per_day as i64));
+        }
+        let (novos, revisoes) = padrao[&n.config_id];
+        let so_hoje = |l: Option<DayLimit>| l.filter(|l| l.today == hoje).map(|l| l.limit);
+        let (novos_hoje, revistos_hoje) = b
+            .common
+            .filter(|c| c.last_day_studied == hoje)
+            .map_or((0, 0), |c| (c.new_studied as i64, c.review_studied as i64));
+        let mut c = Cabe {
+            revisoes: so_hoje(n.review_limit_today).or(n.review_limit).map_or(revisoes, i64::from) - revistos_hoje,
+            novos: so_hoje(n.new_limit_today).or(n.new_limit).map_or(novos, i64::from) - novos_hoje,
+            juntos,
+        };
+        if juntos {
+            c.revisoes -= novos_hoje;
+            c.novos = c.novos.min(c.revisoes);
+        }
+        c.revisoes = c.revisoes.max(0);
+        c.novos = c.novos.max(0);
+        cabe.insert(no.deck_id, c);
+        Ok(())
     }
 
     /// Apaga o filtrado (os cartões voltam aos baralhos de origem, como no Anki). Um

@@ -170,6 +170,8 @@ async function comPratica(pedido: Pedido): Promise<Pedido> {
   return pratica ? { ...pedido, pratica } : pedido;
 }
 
+/** Avisados depois de cada pedido: o aviso de "Desfazer" sai quando outra ação passa por cima da dele. */
+export const aoPedir = new Set<() => void>();
 export async function pedir<T>(pedido: Pedido): Promise<T> {
   if (FAZEM_BACKUP.has(pedido.m)) pedido = await comPratica(pedido);
   const resposta = JSON.parse(await transportar(pedido));
@@ -177,6 +179,7 @@ export async function pedir<T>(pedido: Pedido): Promise<T> {
     // as mensagens do Anki em pt-BR vêm com marcas de isolamento (U+2068/U+2069) em volta dos valores
     throw new ErroNucleo(String(resposta.erro).replace(/[\u2068\u2069]/g, ""));
   }
+  if (pedido.m !== "desfazer_estado") for (const f of aoPedir) f();
   return resposta as T;
 }
 
@@ -318,9 +321,10 @@ export const nucleo = {
   /** Desfaz a última ação da coleção, seja qual for (responder, mover, etiquetar, suspender,
    *  excluir, importar, editar, opções...). `acao` é o nome dela em português, do nosso
    *  vocabulário ("Excluir cartões"); `desfeito` é o mesmo texto (nome antigo do campo). */
-  desfazer: () => pedir<{ ok: boolean; acao?: string; desfeito?: string; motivo?: string }>({ m: "desfazer" }),
+  /** Com `passo` (o de `desfazerEstado`), só desfaz se ele ainda for o último; senão `motivo: "outra"`. */
+  desfazer: (passo?: number) => pedir<{ ok: boolean; acao?: string; desfeito?: string; motivo?: string }>({ m: "desfazer", passo }),
   /** o que o próximo `desfazer` desfaria, em português; nulo = nada para desfazer */
-  desfazerEstado: () => pedirNovo<{ acao: string | null }>({ m: "desfazer_estado" }),
+  desfazerEstado: () => pedirNovo<{ acao: string | null; passo?: number | null }>({ m: "desfazer_estado" }),
   historico: (dias: number) => pedir<{ dia_do_anki: number; dias: DiaHistorico[] }>({ m: "historico", dias }),
   resumo: () => pedir<Resumo>({ m: "resumo" }),
   relatorios: () => pedir<Relatorios>({ m: "relatorios" }),
@@ -375,6 +379,8 @@ export const nucleo = {
   limiteHoje: (baralhoId: number, limites: { novos?: number | null; revisoes?: number | null }) =>
     pedirNovo<LimitesHoje>({ m: "limite_hoje", deck_id: baralhoId, ...limites }),
   /** os limites que valem hoje, sem mudar nada */
+  /** Solta, só por hoje, o que o limite segurou no baralho e nos assuntos dele, num desfazer só. */
+  liberarHoje: (baralhoId: number, oque: "novos" | "revisoes") => pedirNovo<{ ok: boolean; soltos: number; segurados: number }>({ m: "liberar_hoje", deck_id: baralhoId, oque }),
   limiteHojeLer: (baralhoId: number) => pedirNovo<LimitesHoje>({ m: "limite_hoje", deck_id: baralhoId }),
   /** Várias notas de uma vez, um só desfazer. As de primeiro campo vazio (ou sem lacuna, num tipo de
    *  lacuna) ficam de fora e vêm em `recusadas`; as repetidas entram e vêm em `repetidas`, a não
@@ -433,6 +439,8 @@ export const nucleo = {
     pedir<{ deck_id?: number; nome?: string; cartoes?: number; em_outros_filtrados?: number; encerrado?: boolean }>(
       { m: "plano_aplicar", cota }),
   planoEncerrar: () => pedir({ m: "plano_encerrar" }),
+  /** quantos novos cada baralho do topo tem para hoje depois que a cota do plano sai dele */
+  planoNovos: (cota: number) => pedir<{ baralhos: { id: number; novos: number }[] }>({ m: "plano_novos", cota }),
   // a prova com data (prova.rs): as contas do baralho, a parte do dia da revisão final, que não muda data nenhuma,
   // e os novos por dia só deste baralho
   provaContas: (baralhoId: number, dias: number, desde: number) =>

@@ -36,7 +36,7 @@
   import { vigiarLembrete } from "./lib/habito";
   import { imersao } from "./lib/imersao.svelte";
   import { anuncio } from "./lib/anuncio.svelte";
-  import { aviso, avisar, desfazer, eDaDigitacao, fecharAviso } from "./lib/desfazer.svelte";
+  import { aviso, avisar, desfazer, eDaDigitacao, fecharAviso, segurarAviso } from "./lib/desfazer.svelte";
   import { quantoHoje } from "./lib/hoje";
   import { camada, ligarVoltar } from "./lib/voltar";
   import Folha from "./lib/Folha.svelte";
@@ -680,10 +680,11 @@
   <Folha titulo="Teclas" onfechar={() => (teclasAbertas = false)}><Atalhos /></Folha>
 {/if}
 {#if aviso.atual}
-  <!-- fica enquanto a tela é a mesma; com a barra da seleção embaixo, sobe para não a cobrir -->
-  <div class="v-aviso geral" role="status">
+  <!-- no celular fica no alto, longe do botão principal; no computador, com a barra da seleção embaixo, sobe -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="v-aviso geral" role="status" onpointerenter={() => segurarAviso(true)} onpointerleave={() => segurarAviso(false)} onfocusin={() => segurarAviso(true)} onfocusout={() => segurarAviso(false)}>
     <span>{aviso.atual.texto}</span>
-    {#if aviso.atual.desfaz}<button onclick={() => void desfazer()}>Desfazer</button>{/if}
+    {#if aviso.atual.acao}<button onclick={() => void desfazer(aviso.atual?.acao ?? undefined)}>Desfazer</button>{/if}
     <button class="fecha" onclick={fecharAviso} aria-label="Fechar o aviso"><Icone nome="fechar" tamanho={18} /></button>
   </div>
 {/if}
@@ -722,8 +723,9 @@
   .erro-falha { color: var(--tinta) !important; }
   .recibo li { display: flex; justify-content: space-between; align-items: center; min-height: 52px; }
   .recibo b { font-size: 20px; font-weight: 740; }
-  .geral .fecha { min-width: 40px; display: grid; place-items: center; text-decoration: none; }
-  .app:has(:global(.lote)) ~ .geral { bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .geral .fecha { min-width: 44px; display: grid; place-items: center; text-decoration: none; }
+  @media (max-width: 68.6875em) { .geral { top: calc(10px + env(safe-area-inset-top)); bottom: auto; } }
+  @media (min-width: 68.75em) { .app:has(:global(.lote)) ~ .geral { bottom: calc(104px + env(safe-area-inset-bottom)); } }
   .aviso-versao { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 21; min-height: 44px; padding: 8px 16px; border: 1px solid var(--linha-forte); border-radius: 12px; background: var(--folha); color: var(--grafite); font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
   .aviso-versao strong { color: var(--tinta); margin-left: 4px; }
   main :global(h1:focus) { outline: none; }

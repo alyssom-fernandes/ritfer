@@ -130,6 +130,41 @@ fn responder_ja_traz_o_proximo_cartao() {
     assert!(r.get("proximo").is_none());
 }
 
+/// O botão do aviso só desfaz a ação do aviso: com outra por cima, ou já desfeita, não mexe em nada.
+#[test]
+fn aviso_velho_nao_desfaz_outra_acao() {
+    let pasta = Pasta::nova("aviso");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Aviso", 3);
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": did }));
+    let responder = |n: &mut Nucleo| {
+        let c = ok(n, json!({ "m": "fila" }))["cartao"]["id"].clone();
+        ok(n, json!({ "m": "responder", "card_id": c, "nota": 4, "tempo_ms": 900 }));
+    };
+    responder(&mut n);
+    let da_primeira = ok(&mut n, json!({ "m": "desfazer_estado" }));
+    assert!(da_primeira["passo"].is_u64(), "{da_primeira}");
+    // escolher um baralho entra por cima na pilha, mas a ação da pessoa continua sendo a mesma
+    let outro = encher_sem_passo(&mut n, did);
+    assert_eq!(ok(&mut n, json!({ "m": "desfazer_estado" })), da_primeira, "a escolha do baralho {outro} não conta");
+    responder(&mut n);
+    let r = ok(&mut n, json!({ "m": "desfazer", "passo": da_primeira["passo"] }));
+    assert_eq!((&r["ok"], &r["motivo"]), (&json!(false), &json!("outra")), "{r}");
+    assert_eq!(acao(&mut n), "Responder", "nada foi desfeito");
+    let da_segunda = ok(&mut n, json!({ "m": "desfazer_estado" }));
+    assert_ne!(da_segunda["passo"], da_primeira["passo"]);
+    assert_eq!(ok(&mut n, json!({ "m": "desfazer", "passo": da_segunda["passo"] }))["ok"], true);
+    assert_eq!(ok(&mut n, json!({ "m": "desfazer", "passo": da_segunda["passo"] }))["motivo"], "outra", "duas vezes não");
+    assert_eq!(ok(&mut n, json!({ "m": "desfazer", "passo": da_primeira["passo"] }))["ok"], true, "a primeira voltou a ser a última");
+}
+
+/// Escolhe outro baralho e volta: passos internos do app.
+fn encher_sem_passo(n: &mut Nucleo, did: i64) -> i64 {
+    ok(n, json!({ "m": "escolher_baralho", "deck_id": 1 }));
+    ok(n, json!({ "m": "escolher_baralho", "deck_id": did }));
+    1
+}
+
 #[test]
 fn preferencia_nao_limpa_o_desfazer() {
     let pasta = Pasta::nova("preferencia");
@@ -270,6 +305,26 @@ fn exportar_o_baralho_e_o_texto() {
     ok(&mut n, json!({ "m": "exportado_apagar", "nome": r["nome"] }));
 }
 
+/// "Liberar hoje" numa matéria com assuntos dentro solta tudo de uma vez, e um desfazer volta tudo.
+#[test]
+fn liberar_hoje_alcanca_os_assuntos() {
+    let pasta = Pasta::nova("liberar");
+    let mut n = nucleo(&pasta);
+    encher(&mut n, "Medicina::Ossos", 45);
+    encher(&mut n, "Medicina::Ossos::Mão", 30);
+    encher(&mut n, "Medicina::Sangue", 25);
+    let b = ok(&mut n, json!({ "m": "baralhos" }));
+    let mae = b["baralhos"].as_array().unwrap().iter().find(|x| x["nome"] == "Medicina").unwrap()["id"].as_i64().unwrap();
+    let novos = |n: &mut Nucleo| (baralho(n, mae)["novos"].as_i64().unwrap(), ok(n, json!({ "m": "limite_hoje", "deck_id": mae }))["novos_segurados"].as_i64().unwrap());
+    let (mostra, presos) = novos(&mut n);
+    assert!(presos > 0 && mostra + presos == 100, "{mostra} + {presos}");
+    let r = ok(&mut n, json!({ "m": "liberar_hoje", "deck_id": mae, "oque": "novos" }));
+    assert_eq!((&r["soltos"], &r["segurados"]), (&json!(presos), &json!(0)), "{r}");
+    assert_eq!(novos(&mut n), (100, 0));
+    assert_eq!(desfazer(&mut n), "Liberar hoje");
+    assert_eq!(novos(&mut n), (mostra, presos), "um desfazer só volta tudo");
+}
+
 #[test]
 fn limite_so_de_hoje_e_quantos_ficam_segurados() {
     let pasta = Pasta::nova("limite");
@@ -318,6 +373,57 @@ fn baralho_do_plano_some_da_lista_e_conta_na_origem() {
     }
     assert_eq!(desfazer(&mut n), "Montar o plano");
     assert!(achados(&mut n, "deck:filtered").is_empty());
+}
+
+/// O Hoje dizia 133 e, montado o plano, 153: os atrasados emprestados deixavam de ocupar o limite de
+/// revisões, e os novos que eles seguravam voltavam a caber. O previsto tem de ser o que aparece.
+#[test]
+fn os_novos_previstos_sao_os_que_o_plano_solta() {
+    let pasta = Pasta::nova("plano-novos");
+    let mut n = nucleo(&pasta);
+    let (a, b) = (encher(&mut n, "Pai::A", 12), encher(&mut n, "Pai::B", 9));
+    let outro = encher(&mut n, "Outro", 10);
+    let topo = ok(&mut n, json!({ "m": "baralhos" }))["baralhos"].clone();
+    let pai = topo.as_array().unwrap().iter().find(|x| no(&x["filhos"], a).is_some()).unwrap()["id"].as_i64().unwrap();
+    // metade de cada um vencida, cada cartão com a sua chance de lembrar (é a ordem do plano); o resto é novo
+    let fsrs = anki_proto::config::SetConfigJsonRequest { key: "fsrs".into(), value_json: b"true".to_vec(), undoable: false };
+    let _: anki_proto::collection::OpChanges = n.ponte().chamar("BackendConfigService", "set_config_json", &fsrs).unwrap();
+    let agora = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();
+    for (k, (did, quantos)) in [("Pai::A", 7), ("Pai::B", 5), ("Outro", 6)].into_iter().enumerate() {
+        let ids = achados(&mut n, &format!("deck:{did}"));
+        let pedido = anki_proto::scheduler::SetDueDateRequest { card_ids: ids[..quantos].to_vec(), days: "0".into(), config_key: None };
+        let _: anki_proto::collection::OpChanges = n.ponte().chamar("BackendSchedulerService", "set_due_date", &pedido).unwrap();
+        for (i, id) in ids[..quantos].iter().enumerate() {
+            // revisto há dez dias: numa coleção criada hoje, sem isto todos empatam e o Anki sorteia
+            let memoria = json!({ "s": 3.0 + (i * 3 + k) as f64, "d": 5.0, "lrt": agora - 864_000 }).to_string();
+            n.ponte().consultar("update cards set ivl = 10, data = ? where id = ?", json!([memoria, id])).unwrap();
+        }
+    }
+    let novos = |lista: &Value| -> Vec<(i64, i64)> {
+        let mut l: Vec<_> = lista.as_array().unwrap().iter().map(|x| (x["id"].as_i64().unwrap(), x["novos"].as_i64().unwrap())).collect();
+        l.sort();
+        l
+    };
+    let mut mudou = 0;
+    for (limite_a, limite_pai, limite_outro) in [(9, 13, 7), (7, 200, 6), (200, 12, 200), (3, 9, 8)] {
+        for (did, revisoes) in [(a, limite_a), (pai, limite_pai), (outro, limite_outro)] {
+            ok(&mut n, json!({ "m": "limite_hoje", "deck_id": did, "revisoes": revisoes }));
+        }
+        ok(&mut n, json!({ "m": "limite_hoje", "deck_id": b, "novos": 2 }));
+        let antes = novos(&ok(&mut n, json!({ "m": "baralhos" }))["baralhos"]);
+        for cota in [1, 4, 9, 13, 18] {
+            let previsto = novos(&ok(&mut n, json!({ "m": "plano_novos", "cota": cota }))["baralhos"]);
+            let r = ok(&mut n, json!({ "m": "plano_aplicar", "cota": cota }));
+            assert_eq!(r["cartoes"], cota, "{r}");
+            let medido = novos(&ok(&mut n, json!({ "m": "baralhos" }))["baralhos"]);
+            assert_eq!(previsto, medido, "cota {cota}, limites {limite_a} {limite_pai} {limite_outro}");
+            // com o plano já montado, a conta é a mesma: ele se refaz do zero
+            assert_eq!(novos(&ok(&mut n, json!({ "m": "plano_novos", "cota": cota }))["baralhos"]), medido, "remontado, cota {cota}");
+            mudou += (medido != antes) as i32;
+            assert_eq!(desfazer(&mut n), "Montar o plano");
+        }
+    }
+    assert!(mudou >= 6, "o teste precisa de casos em que o plano solta novos: {mudou}");
 }
 
 // ---------------------------------------------------------------- a tabela

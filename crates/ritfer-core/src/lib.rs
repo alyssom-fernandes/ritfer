@@ -194,7 +194,7 @@ pub struct Nucleo {
     midia_iniciada: bool,
     midia_erro: Option<Value>,
     /// para cada escolha de baralho na pilha do desfazer, a ação que estava embaixo (desfazer.rs)
-    sob_escolha: Vec<Option<String>>,
+    sob_escolha: Vec<Option<(String, u32)>>,
     /// os arquivos que `exportar` deixou na pasta temporária (gestao.rs)
     exportados: Vec<String>,
     /// a prática de língua deste aparelho, que veio junto do pedido: o backup que o pedido fizer
@@ -442,7 +442,7 @@ impl Nucleo {
                 Ok(json!({ "ok": true, "cartoes": r.count }))
             }
             // qualquer ação, com o nome dela (desfazer.rs)
-            "desfazer" => self.desfazer(),
+            "desfazer" => self.desfazer(p["passo"].as_u64().map(|n| n as u32)),
             "desfazer_estado" => self.desfazer_estado(),
             "historico" => {
                 // revisões por dia do Anki (0 = hoje), para o mapa de calor e a sequência
@@ -541,6 +541,7 @@ impl Nucleo {
             // planejador (plano.rs) e saúde (saude.rs)
             "plano_aplicar" => self.plano_aplicar(p),
             "plano_encerrar" => self.plano_encerrar(),
+            "plano_novos" => self.plano_novos(p),
             // a prova com data (prova.rs): as contas, a fatia do dia da revisão final e os novos por dia
             "prova_contas" => self.prova_contas(p),
             "prova_montar" => self.prova_montar(p),
@@ -593,6 +594,7 @@ impl Nucleo {
             "exportado_ler" => self.exportado_ler(p),
             "exportado_apagar" => self.exportado_apagar(p),
             "limite_hoje" => self.limite_hoje(p),
+            "liberar_hoje" => self.liberar_hoje(p),
             "notas_criar" => self.notas_criar(p),
             "nota_repetida" => self.nota_repetida(p),
             "substituir" => self.substituir(p),

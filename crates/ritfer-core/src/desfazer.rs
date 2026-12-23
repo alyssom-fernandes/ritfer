@@ -131,15 +131,31 @@ impl Nucleo {
             let em_cima = if interno(limpo(&antes.undo)) {
                 self.sob_escolha.last().cloned().flatten()
             } else {
-                Some(antes.undo).filter(|u| !u.is_empty())
+                Some((antes.undo, antes.last_step)).filter(|(u, _)| !u.is_empty())
             };
             self.sob_escolha.push(em_cima);
         }
         Ok(r)
     }
 
-    /// `{"m": "desfazer"}`: `{ok, acao, desfeito}`, ou `{ok: false, motivo}`.
-    pub(crate) fn desfazer(&mut self) -> Result<Value> {
+    /// O que o próximo "Desfazer" desfaria, por baixo dos passos internos: o nome do Anki e o número do passo.
+    fn topo_real(&self) -> Result<Option<(String, u32)>> {
+        let p = self.pilha()?;
+        Ok(match limpo(&p.undo) {
+            "" => None,
+            topo if interno(topo) => self.sob_escolha.last().cloned().flatten(),
+            _ => Some((p.undo, p.last_step)),
+        })
+    }
+
+    /// `{"m": "desfazer", passo?}`: `{ok, acao, desfeito}`, ou `{ok: false, motivo}`. Com `passo` (o de
+    /// `desfazer_estado`), só desfaz se ele ainda for o último: o aviso velho não desfaz outra ação.
+    pub(crate) fn desfazer(&mut self, passo: Option<u32>) -> Result<Value> {
+        if let Some(p) = passo {
+            if self.topo_real()?.map(|t| t.1) != Some(p) {
+                return Ok(json!({ "ok": false, "motivo": "outra" }));
+            }
+        }
         let estudando = self.baralho_atual()?;
         let mut pulou = false;
         let acao = loop {
@@ -168,14 +184,9 @@ impl Nucleo {
         })
     }
 
-    /// `{"m": "desfazer_estado"}`: `{acao}`, o que o próximo desfazer desfaria; nulo = nada.
+    /// `{"m": "desfazer_estado"}`: `{acao, passo}`, o que o próximo desfazer desfaria; nulo = nada.
     pub(crate) fn desfazer_estado(&self) -> Result<Value> {
-        let topo = self.pilha()?.undo;
-        let acao = match limpo(&topo) {
-            "" => None,
-            topo if interno(topo) => self.sob_escolha.last().cloned().flatten(),
-            _ => Some(topo),
-        };
-        Ok(json!({ "acao": acao.map(|a| nome_da_acao(&a)) }))
+        let topo = self.topo_real()?;
+        Ok(json!({ "acao": topo.as_ref().map(|t| nome_da_acao(limpo(&t.0))), "passo": topo.map(|t| t.1) }))
     }
 }

@@ -8,6 +8,7 @@
   import Plano from "../lib/Plano.svelte";
   import { avisaNovosDemais, minutosDe, type PlanoDeAtrasados } from "../lib/conta";
   import { desfazerPlanoSozinho, gravarPlanoDeAtrasados, quantoHoje, type Hoje } from "../lib/hoje";
+  import { avisar } from "../lib/desfazer.svelte";
   import { atualizarEmblema } from "../lib/emblema";
   import Icone from "../lib/Icone.svelte";
   import Chama from "../lib/Chama.svelte";
@@ -328,14 +329,14 @@
     liberando = true;
     avisoPlano = "";
     try {
+      let soltos = 0, passos = 0;
       for (const b of hoje.baralhos) {
-        if (oque === "novos" && b.novos_segurados) await nucleo.novosHoje(b.novos_segurados, b.id);
-        else if (oque === "revisoes" && b.revisoes_seguradas) {
-          const l = await nucleo.limiteHojeLer(b.id);
-          await nucleo.limiteHoje(b.id, { revisoes: l.revisoes + b.revisoes_seguradas });
-        }
+        if (!(oque === "novos" ? b.novos_segurados : b.revisoes_seguradas)) continue;
+        soltos += (await nucleo.liberarHoje(b.id, oque)).soltos;
+        passos++;
       }
       hoje = await quantoHoje();
+      if (soltos) avisar(`Mais ${contar(soltos, "cartão", "cartões")} para hoje.`, true, passos);
     } catch (e) {
       avisoPlano = `Não deu para liberar: ${e instanceof Error ? e.message : e}`;
     } finally {

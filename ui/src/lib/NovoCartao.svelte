@@ -15,7 +15,7 @@
   import AvisoRascunho from "./AvisoRascunho.svelte";
   import CampoBaralho, { lembrarBaralho, porExtenso, ultimoBaralho } from "./CampoBaralho.svelte";
   import CampoRico, { deTexto } from "./CampoRico.svelte";
-  import { desfazer } from "./desfazer.svelte";
+  import { acaoFeita, desfazer, type AcaoFeita } from "./desfazer.svelte";
   import Formato from "./Formato.svelte";
   import Dialogo from "./Dialogo.svelte";
   import Icone from "./Icone.svelte";
@@ -125,8 +125,9 @@
     else void tick().then(() => { if (largo) caixas[0]?.focarFim(); });
   }
 
+  let feita: AcaoFeita | undefined;
   async function desfazerUltimo() {
-    await desfazer();
+    if (!(await desfazer(feita))) return;
     criados = Math.max(0, criados - desfaz);
     desfeito = true;
     desfaz = 0;
@@ -339,7 +340,7 @@
   }
   function criou(n: number, dito: string) {
     lembrarBaralho(baralho.trim());
-    criados += n; desfaz = n; desfeito = false; ultimo = dito;
+    criados += n; desfaz = n; desfeito = false; ultimo = dito; feita = acaoFeita();
   }
   async function criarImagem() {
     if (!imagem) return;

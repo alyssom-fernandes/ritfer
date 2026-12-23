@@ -10,7 +10,7 @@
 <script lang="ts">
   import Folha from "./Folha.svelte";
   import Icone from "./Icone.svelte";
-  import { avisar, desfazer } from "./desfazer.svelte";
+  import { acaoFeita, avisar, desfazer, type AcaoFeita } from "./desfazer.svelte";
   import { importacao, navegador, nucleo, type OpcoesNovoCartao, type Delimitador, type Duplicadas, type EscolhasCsv, type MetadadosCsv, type ResumoImportacao } from "./nucleo";
 
   import { onMount } from "svelte";
@@ -224,7 +224,7 @@
       entraram = Math.max(0, (await nucleo.resumo()).cartoes - antes);
       nome = null;
       etapa = "feito";
-      importou = true;
+      importou = true; feita = acaoFeita();
     } catch (x) {
       erro = `Nada foi importado: ${mensagem(x)}`;
       etapa = arquivo.tipo;
@@ -262,9 +262,9 @@
     }
     onfim?.();
   }
-  let desfez = false;
+  let desfez = false, feita: AcaoFeita | undefined;
   async function voltarAtras() {
-    await desfazer();
+    if (!(await desfazer(feita))) return;
     desfez = true;
     fechar();
   }

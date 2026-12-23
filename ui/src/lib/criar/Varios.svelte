@@ -19,7 +19,7 @@
   import AvisoRascunho from "../AvisoRascunho.svelte";
   import CampoBaralho, { lembrarBaralho, porExtenso } from "../CampoBaralho.svelte";
   import CampoRico from "../CampoRico.svelte";
-  import { avisar, desfazer } from "../desfazer.svelte";
+  import { avisar, desfazer, type AcaoFeita } from "../desfazer.svelte";
   import Icone from "../Icone.svelte";
   import { temChaveIa } from "../idioma/ia";
   import Importar from "../Importar.svelte";
@@ -226,7 +226,7 @@
   }, "A IA não respondeu"); };
 
   // ---- criar
-  let feito = $state.raw<{ n: number; texto: string; antes: { texto: string; origem: string; itens: Item[]; tabela: Tabela | null } } | null>(null);
+  let feito = $state.raw<{ n: number; texto: string; acao: AcaoFeita | null; antes: { texto: string; origem: string; itens: Item[]; tabela: Tabela | null } } | null>(null);
   export async function criar() {
     if (editando && texto.trim()) pronto();
     if (ocupado || !marcados.length || !opcoes) return;
@@ -248,9 +248,10 @@
       lembrarBaralho(nome);
       opcoes = await navegador.opcoesNovoCartao();
       const dito = `${cartoes === 1 ? "1 cartão criado" : `${cartoes} cartões criados`} em ${porExtenso(nome)}.${repetidas ? ` ${repetidas === 1 ? "1 já existia" : `${repetidas} já existiam`}.` : ""}`;
-      if (cartoes) { avisar(dito, true, passos); oncriou(cartoes); }
+      const acao = cartoes ? avisar(dito, true, passos) : null;
+      if (cartoes) oncriou(cartoes);
       const sobra = itens.filter((i) => !iam.includes(i.id));
-      feito = { n: cartoes, texto: dito, antes };
+      feito = { n: cartoes, texto: dito, acao, antes };
       if (sobra.length) itens = sobra; else { const f = feito; recomecar(); feito = f; }
     } catch (x) {
       erro = `Os cartões não foram criados: ${x instanceof Error ? x.message : x}`;
@@ -258,8 +259,7 @@
     } finally { ocupado = false; }
   }
   async function voltarAtras() {
-    if (!feito) return;
-    await desfazer();
+    if (!feito || !(await desfazer(feito.acao ?? undefined))) return;
     ondesfez(feito.n);
     ({ texto, origem, itens, tabela } = feito.antes);
     editando = false; feito = null; lado = "cartoes";
