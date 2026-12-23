@@ -13,6 +13,7 @@
     ocupado?: boolean;
     /** abre a busca de Matérias com esta consulta */
     onver?: (consulta: string) => void;
+    /** algo foi consertado ou excluído: relê os números, sem sair desta tela */
     onmudou?: () => void;
   } = $props();
 

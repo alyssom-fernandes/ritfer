@@ -51,7 +51,7 @@
     | { nome: "boas-vindas" }
     | { nome: "inicio"; comecar?: boolean }
     | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho" | "prova"; antes?: number; tempo?: { meta: number; antes: number }; materia?: string; parte?: number; virado?: boolean; /** veio da tela da prova, e volta para ela */ volta?: "prova"; aquecer?: boolean }
-    | { nome: "dados"; secao?: string }
+    | { nome: "dados"; secao?: string; tipo?: number }
     | { nome: "ler"; ex?: string; aba?: "ler" | "cartoes"; prova?: number }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
@@ -391,8 +391,8 @@
     chegou();
   }
   /** Ajustes já numa seção (a sincronização abre a Conta) */
-  function abrirAjustes(secao?: string) {
-    irPara("dados", secao ? { secao } : {});
+  function abrirAjustes(secao?: string, tipo?: number) {
+    irPara("dados", secao ? { secao, tipo } : {});
   }
   /** a busca de cartões já com uma consulta (um clique numa barra dos gráficos do Anki) */
   function buscarCartoes(consulta: string) {
@@ -467,12 +467,12 @@
   /** a entrada do histórico já era nossa (tem a altura do voltar.ts): não é um endereço novo */
   let peloHistorico = false;
   function receberFragmento() {
-    // o endereço de uma seção dos Ajustes (#ajustes/aparencia), numa aba nova ou colado com o app aberto
-    const ajuste = /^#ajustes\/([a-z]+)$/.exec(location.hash);
+    // o endereço de uma seção dos Ajustes (#ajustes/aparencia, #ajustes/tipos/123), numa aba nova ou colado com o app aberto
+    const ajuste = /^#ajustes\/([a-z]+)(?:\/(\d+))?$/.exec(location.hash);
     if (ajuste) {
       // andar no histórico passa por endereços antigos: quem manda ali é o voltar.ts, e o endereço segue a tela
       if (peloHistorico) { if (tela.nome !== "dados" && tela.nome !== "ajuda") history.replaceState(history.state, "", location.pathname + location.search); }
-      else if (tela.nome === "carregando" || comNavegacao) abrirAjustes(ajuste[1]);
+      else if (tela.nome === "carregando" || comNavegacao) abrirAjustes(ajuste[1], ajuste[2] ? +ajuste[2] : undefined);
       return;
     }
     const r = lerFragmento(location.hash);
@@ -649,7 +649,7 @@
     {:else if tela.nome === "dados" || tela.nome === "ajuda"}
       <!-- (tela: tocar em Ajustes de novo volta ao menu, e um atalho para uma seção abre nela mesmo já estando aqui) -->
       {#key tela}{#key versao}
-        <Dados {estado} secaoInicial={tela.nome === "ajuda" ? "ajuda" : tela.secao} onsecao={(x) => { secaoAjustes = x; if (tela.nome === "dados") tela.secao = x ?? undefined; }} onir={irPara} onbuscar={buscarCartoes} onmudou={colecaoMudou} onestado={atualizarEstado} />
+        <Dados {estado} secaoInicial={tela.nome === "ajuda" ? "ajuda" : tela.secao} tipoInicial={tela.nome === "dados" ? tela.tipo : undefined} onsecao={(x) => { secaoAjustes = x; if (tela.nome === "dados") tela.secao = x ?? undefined; }} onir={irPara} onbuscar={buscarCartoes} onmudou={colecaoMudou} onestado={atualizarEstado} />
       {/key}{/key}
     {/if}
   </main>

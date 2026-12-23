@@ -6,7 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts" module>
-  export type EtapaMais = "" | "data" | "bandeira" | "novo" | "trocar";
+  export type EtapaMais = "" | "data" | "bandeira" | "novo" | "trocar" | "tipo";
   /** as sete do Anki, na ordem dele */
   export const BANDEIRAS = ["Nenhuma", "Vermelha", "Laranja", "Verde", "Azul", "Rosa", "Turquesa", "Roxa"];
   /** as cores das bandeiras: claro e escuro */
@@ -16,7 +16,7 @@
 <script lang="ts">
   import Folha from "./Folha.svelte";
   import Icone from "./Icone.svelte";
-  import { nucleo, type Alvo } from "./nucleo";
+  import { nucleo, type Alvo, type TipoResumo, type TrocaTipo } from "./nucleo";
   import type { Snippet } from "svelte";
 
   let { quantos, exemplo, etapa: primeira = "", onagir, onfechar, antes, depois }: {
@@ -36,7 +36,7 @@
   let etapa = $state<EtapaMais>(primeira);
   const n = new Intl.NumberFormat("pt-BR");
   const conta = (q: number, um: string, varios: string) => `${n.format(q)} ${q === 1 ? um : varios}`;
-  const TITULOS: Record<EtapaMais, string> = { "": "", data: "Mudar a data", bandeira: "Bandeira", novo: "Voltar a ser novo", trocar: "Trocar um texto" };
+  const TITULOS: Record<EtapaMais, string> = { "": "", data: "Mudar a data", bandeira: "Bandeira", novo: "Voltar a ser novo", trocar: "Trocar um texto", tipo: "Mudar o tipo" };
   const titulo = $derived(TITULOS[etapa] || conta(quantos, "cartão escolhido", "cartões escolhidos"));
   function fazer(acao: (cartoes: number[], alvo: Alvo) => Promise<string>) { onagir(acao); onfechar(); }
 
@@ -70,6 +70,30 @@
     const r = await nucleo.substituir({ alvo, procurar, trocar, campo, maiusculas, regex });
     return r.notas ? `Texto trocado em ${conta(r.notas, "nota", "notas")}.` : "Nada mudou: o texto não foi achado.";
   });
+
+  // ---- mudar o tipo: o Anki sugere o que vai em cada campo, e aqui se vê o que ficaria de fora
+  let tipos = $state.raw<TipoResumo[]>([]), para = $state(0), troca = $state.raw<TrocaTipo | null>(null);
+  let doCampo = $state<number[]>([]), doModelo = $state<number[]>([]), sincroniza = $state(false), semTroca = $state("");
+  const deQuem = () => (exemplo.note_id ? { note_ids: [exemplo.note_id] } : { card_ids: [exemplo.card_id!] });
+  $effect(() => {
+    if (etapa !== "tipo" || tipos.length) return;
+    void Promise.all([nucleo.tiposLer(), nucleo.notaLer(exemplo), nucleo.estado()]).then(([l, x, e]) => {
+      sincroniza = !!e.servidor; tipos = l.filter((y) => y.id !== x.tipo_id && !y.oclusao); para = (tipos.find((y) => y.nome.startsWith(x.tipo)) ?? tipos[0])?.id ?? 0;
+      if (!tipos.length) semTroca = "Não há outro tipo. Crie um em Ajustes, em Tipos de cartão.";
+    }, (e) => (semTroca = String(e instanceof Error ? e.message : e)));
+  });
+  $effect(() => {
+    if (!para) return;
+    const vai = para;
+    void nucleo.tipoTrocaLer(deQuem(), vai).then((r) => { if (vai === para) { troca = r; doCampo = [...r.campos]; doModelo = [...r.modelos]; } }, (e) => (semTroca = String(e instanceof Error ? e.message : e)));
+  });
+  const juntar = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} e ${l.at(-1)}`);
+  const camposFora = $derived(troca ? troca.de.campos.filter((_, k) => !doCampo.includes(k)) : []);
+  const modelosFora = $derived(troca && doModelo.length ? troca.de.modelos.filter((_, k) => !doModelo.includes(k)) : []);
+  const mudarTipo = () => fazer(async (c) => {
+    const r = await nucleo.tipoTrocar({ card_ids: c }, para, { campos: $state.snapshot(doCampo), modelos: $state.snapshot(doModelo) });
+    return `${conta(r.notas, "nota mudou", "notas mudaram")} para o tipo ${troca!.para.nome}.`;
+  });
 </script>
 
 <Folha {titulo} {onfechar} onvoltar={etapa && !primeira ? () => (etapa = "") : undefined}>
@@ -101,6 +125,28 @@
       <label class="marca"><input type="checkbox" bind:checked={maiusculas} /><span>Diferenciar maiúsculas</span></label>
       <label class="marca"><input type="checkbox" bind:checked={regex} /><span>Expressão regular</span></label>
     </form>
+  {:else if etapa === "tipo"}
+    {#if semTroca}<p class="v-erro" role="alert">{semTroca}</p>
+    {:else if troca}
+      <label class="v-campo"><span>Tipo novo</span><select bind:value={para} data-foco>{#each tipos as x (x.id)}<option value={x.id}>{x.nome}</option>{/each}</select></label>
+      <fieldset class="mapa">
+        <legend>O que vai em cada campo</legend>
+        {#each troca.para.campos as nome, i (nome)}
+          <label class="v-campo par"><span>{nome}</span><select bind:value={doCampo[i]}><option value={-1}>Fica vazio</option>{#each troca.de.campos as c, k (c)}<option value={k}>{c}</option>{/each}</select></label>
+        {/each}
+      </fieldset>
+      {#if doModelo.length && (troca.de.modelos.length > 1 || troca.para.modelos.length > 1)}
+        <fieldset class="mapa">
+          <legend>De onde vem cada cartão</legend>
+          {#each troca.para.modelos as nome, i (nome)}
+            <label class="v-campo par"><span>{nome}</span><select bind:value={doModelo[i]}><option value={-1}>Cartão novo</option>{#each troca.de.modelos as c, k (c)}<option value={k}>{c}</option>{/each}</select></label>
+          {/each}
+        </fieldset>
+      {/if}
+      {#if camposFora.length}<p class="v-apoio">O que está em {juntar(camposFora)} fica de fora e some.</p>{/if}
+      {#if modelosFora.length}<p class="v-apoio">Os cartões de {juntar(modelosFora)} são excluídos.</p>{/if}
+      {#if sincroniza}<p class="v-apoio">Na próxima sincronização, você escolhe qual lado vale: este aparelho ou o AnkiWeb.</p>{/if}
+    {:else}<p class="v-apoio" aria-busy="true">Vendo os tipos…</p>{/if}
   {:else}
     <ul class="v-linhas mais">
       {@render antes?.()}
@@ -108,6 +154,7 @@
       <li><button onclick={adiar}><Icone nome="amanha" tamanho={22} /><span>Adiar para amanhã</span></button></li>
       <li><button onclick={() => (etapa = "bandeira")}><Icone nome="bandeira" tamanho={22} /><span>Bandeira</span></button></li>
       <li><button onclick={() => (etapa = "trocar")}><Icone nome="trocar" tamanho={22} /><span>Trocar um texto<em>Localizar e substituir</em></span></button></li>
+      <li><button onclick={() => (etapa = "tipo")}><Icone nome="lista" tamanho={22} /><span>Mudar o tipo<em>Outros campos e aparência</em></span></button></li>
       <li><button onclick={() => (etapa = "novo")}><Icone nome="historico" tamanho={22} /><span>Voltar a ser novo<em>Esquece o agendamento</em></span></button></li>
       {@render depois?.()}
     </ul>
@@ -115,6 +162,7 @@
   {#snippet rodape()}
     {#if etapa === "data"}<button class="v-grande" type="submit" form="form-mais" disabled={!prazoValido}>Mudar a data</button>
     {:else if etapa === "novo"}<button class="v-grande" onclick={zerar} data-foco>Voltar a ser novo</button>
+    {:else if etapa === "tipo" && troca && !semTroca}<button class="v-grande" onclick={mudarTipo} disabled={doCampo.every((x) => x < 0)}>Mudar o tipo</button>
     {:else if etapa === "trocar"}<button class="v-grande" type="submit" form="form-mais" disabled={!procurar}>Trocar</button>{/if}
   {/snippet}
 </Folha>
@@ -125,6 +173,10 @@
   .marca { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; font-weight: 560; cursor: pointer; }
   .marca input { flex: none; width: 21px; height: 21px; accent-color: var(--marca); }
   .marca em { display: block; font-style: normal; font-size: 14px; font-weight: 500; color: var(--grafite); }
+  .mapa { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+  .mapa legend { margin-bottom: 10px; padding: 0; font-size: 15px; font-weight: 640; }
+  .mapa .par { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); align-items: center; gap: 12px; margin: 0 0 8px; }
+  .mapa .par > span { margin: 0; font-weight: 560; overflow-wrap: anywhere; }
   .bandeiras { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
   .bandeiras button { display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 620; cursor: pointer; }
   .bandeiras i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--campo); }

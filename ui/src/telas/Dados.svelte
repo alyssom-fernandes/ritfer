@@ -8,6 +8,7 @@
 <script lang="ts">
   import { onMount, tick, untrack } from "svelte";
   import Dica from "../lib/Dica.svelte";
+  import Tipos from "../lib/ajustes/Tipos.svelte";
   import Verificar from "../lib/ajustes/Verificar.svelte";
   import Icone from "../lib/Icone.svelte";
   import { fly } from "../lib/movimento.svelte";
@@ -41,10 +42,12 @@
   import Ajuda from "./Ajuda.svelte";
 
   type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
-  let { estado, onmudou, onestado, onir, onbuscar, onsecao, secaoInicial }: {
+  let { estado, onmudou, onestado, onir, onbuscar, onsecao, secaoInicial, tipoInicial }: {
     estado: Estado | null;
     /** abrir direto numa seção (o aviso de sincronização abre a Conta; a lateral, a Ajuda) */
     secaoInicial?: string;
+    /** o tipo de cartão a abrir (#ajustes/tipos/123) */
+    tipoInicial?: number;
     onmudou: () => void;
     onestado: () => Promise<Estado | null>;
     onir?: (area: Area) => void;
@@ -339,6 +342,8 @@
   let largo = $state(matchMedia("(min-width: 45em)").matches);
   onMount(() => { const m = matchMedia("(min-width: 45em)"), f = () => (largo = m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); });
   let titulo = $state<HTMLElement>();
+  /** um nível dentro da seção (um tipo de cartão aberto): o título e o voltar são os dele */
+  let nivel = $state.raw<{ titulo: string; voltar: () => void } | null>(null);
   let lista = $state<HTMLElement>();
   /** a seção acesa na lista: a Voz do Google abre a partir de Voz e áudio */
   const acesa = $derived(SECOES[secao].dentro ?? secao);
@@ -384,6 +389,7 @@
       conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
       dados: { texto: backups[0] ? `Último backup ${haQuanto(backups[0].quando_ms)}` : "Nenhum backup ainda" },
       privacidade: { texto: "O que sai deste aparelho" },
+      tipos: { texto: "Campos, frente, verso e estilo" },
       ia: { texto: temChaveIa() ? "Ligada, com a sua chave" : "Desligada" },
       ajuda: { texto: "Dúvidas comuns e gestos" },
     };
@@ -439,14 +445,15 @@
     if (largo && conhecida(alvo?.dataset.secao)) void abrir(alvo.dataset.secao, { focar: false });
   }
   function teclaNaSecao(e: KeyboardEvent) {
-    if (e.key !== "Escape" || e.defaultPrevented || !largo || (e.target as HTMLElement).matches("select, input[type=search]")) return;
+    // com um nível aberto dentro da seção, o Esc é do botão de voltar (App.svelte)
+    if (e.key !== "Escape" || e.defaultPrevented || !largo || nivel || (e.target as HTMLElement).matches("select, input[type=search]")) return;
     e.preventDefault();
     lista?.querySelector<HTMLElement>(`[data-secao="${acesa}"]`)?.focus();
   }
 </script>
 
 <div class="v-pagina v-ajustes dados">
-  <div class="ajustes" class:aberto={secaoAberta}>
+  <div class="ajustes" class:aberto={secaoAberta} class:com-nivel={!!nivel}>
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <nav class="menu" aria-label="Seções dos ajustes" bind:this={lista} onkeydown={teclaNaLista}>
     <h1 tabindex="-1">Ajustes</h1>
@@ -475,8 +482,8 @@
   </nav>
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div class="conteudo" onkeydown={teclaNaSecao}>
-  <button class="v-voltar" class:so-celular={!SECOES[secao].dentro} onclick={subir}><Icone nome="voltar" tamanho={20} />{SECOES[secao].dentro ? SECOES[SECOES[secao].dentro!].rotulo : "Ajustes"}</button>
-  <svelte:element this={largo && secao !== "ajuda" ? "h2" : "h1"} class="titulo-secao" tabindex="-1" bind:this={titulo}>{SECOES[secao].rotulo}</svelte:element>
+  <button class="v-voltar" class:so-celular={!SECOES[secao].dentro && !nivel} onclick={() => (nivel ? nivel.voltar() : subir())}><Icone nome="voltar" tamanho={20} />{nivel ? SECOES[secao].rotulo : SECOES[secao].dentro ? SECOES[SECOES[secao].dentro!].rotulo : "Ajustes"}</button>
+  <svelte:element this={largo && secao !== "ajuda" ? "h2" : "h1"} class="titulo-secao" tabindex="-1" bind:this={titulo}>{nivel?.titulo ?? SECOES[secao].rotulo}</svelte:element>
   <!-- o resultado de uma ação fica junto da seção em que ela aconteceu -->
   {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
   {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
@@ -722,7 +729,7 @@
     </div>
   </section>
   {/if}
-  <Verificar ocupado={!!ocupado || !estado?.aberta} onver={onbuscar} onmudou={() => { onmudou?.(); void recarregar(); }} />
+  <Verificar ocupado={!!ocupado || !estado?.aberta} onver={onbuscar} onmudou={() => { void onestado(); void recarregar(); }} />
   {/if}
   {#if secao === "estudo"}<Estudo onmaterias={onir ? () => onir("baralhos") : undefined} />
   {:else if secao === "objetivo"}
@@ -741,6 +748,7 @@
   {:else if secao === "privacidade"}<Privacidade />
   {:else if secao === "fontes"}<Fontes />
   {:else if secao === "ia"}<ChaveIa />
+  {:else if secao === "tipos"}<Tipos servidor={!!estado?.servidor} abrirJa={tipoInicial} bind:nivel onver={onbuscar} />
   {:else if secao === "ajuda"}<Ajuda inicial={duvida} onir={(a, x) => (a === "dados" ? conhecida(x) && void abrir(x, { focar: true }) : onir?.(a))} />{/if}
   </div>
   </div>
@@ -845,6 +853,9 @@
     .menu li button.ativa .rotulo { font-weight: 720; }
     .titulo-secao { margin: 5px 0 26px; font-size: 28px; }
     .secoes > :global(*) { max-width: 660px; }
+    .secoes > :global(.tipos) { max-width: none; }
+    /* um tipo de cartão aberto pede largura para o cartão ao lado: a lista sai, e o voltar no alto a traz */
+    @media (max-width: 94.99em) { .dados > .ajustes.com-nivel { grid-template-columns: minmax(0, 1fr); } .ajustes.com-nivel .menu { display: none; } }
     .conteudo > :is(.aviso, .erro) { max-width: 660px; }
     .login button { justify-self: start; min-width: 190px; }
     .lista li { grid-template-columns: 11em 1fr auto; }
@@ -856,7 +867,7 @@
     .dados { max-width: none; }
     .dados > .ajustes { max-width: 1320px; grid-template-columns: 264px minmax(0, 1fr); gap: 0 clamp(48px, 5vw, 96px); }
     .menu { top: 40px; max-height: calc(100dvh - 80px); }
-    /* a tela de um notebook (1536 × 864): as quinze seções à vista, sem rolar */
+    /* a tela de um notebook (1536 × 864): todas as seções à vista, sem rolar */
     @media (max-height: 940px) and (pointer: fine) {
       .menu { top: 28px; max-height: calc(100dvh - 44px); }
       .grupo { margin-top: 12px !important; }

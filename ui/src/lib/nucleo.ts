@@ -35,7 +35,7 @@ export interface Cartao {
 
 export interface Nota {
   note_id: number;
-  tipo: string;
+  tipo: string; tipo_id: number;
   campos: { nome: string; valor: string }[];
   etiquetas: string[];
   cartoes: number;
@@ -413,7 +413,13 @@ export const nucleo = {
   cartoesVazios: () => pedirNovo<{ cartoes: number; notas: { note_id: number; card_ids: number[]; apaga_nota: boolean; texto: string }[] }>({ m: "cartoes_vazios" }),
   cartoesVaziosExcluir: (card_ids: number[]) => pedirNovo<{ ok: boolean; cartoes: number }>({ m: "cartoes_vazios_excluir", card_ids }),
   // tipos de nota
+  tiposLer: async () => (await pedirNovo<{ tipos: TipoResumo[] }>({ m: "tipos_ler" })).tipos,
   tipoLer: (id: number) => pedirNovo<TipoCompleto>({ m: "tipo_ler", tipo_id: id }),
+  /** Um tipo novo igual a este: não muda a estrutura do que existe. */
+  tipoCopiar: async (id: number, nome: string) => (await pedirNovo<{ tipo: TipoCompleto }>({ m: "tipo_copiar", tipo_id: id, nome })).tipo,
+  /** Só um tipo que nenhum cartão usa; também pede a sincronização completa. */
+  tipoExcluir: (id: number, opcoes: { aceitaCompleta?: boolean } = {}) =>
+    pedirNovo<{ ok: boolean; pede_completa: boolean }>({ m: "tipo_excluir", tipo_id: id, aceita_completa: !!opcoes.aceitaCompleta }),
   /** Grava só o que vier. Mexer em nome, CSS e no texto dos modelos não muda a estrutura. Criar,
    *  tirar ou reordenar campo ou modelo (e trocar `campo_ordem`) obriga a próxima sincronização a
    *  ser completa: sem `aceitaCompleta`, nada é gravado e volta `{ ok: false, pede_completa: true }`. */
@@ -424,10 +430,10 @@ export const nucleo = {
     pedirNovo<{ frente: string; verso: string; css: string }>({ m: "tipo_previa", tipo_id: id, ...modelo }),
   /** Trocar o tipo das notas: o mapa que o Anki sugere (para cada campo e modelo novo, a posição do
    *  antigo; -1 = vazio). Todas as notas têm de ser do mesmo tipo. */
-  tipoTrocaLer: (note_ids: number[], para: number) => pedirNovo<TrocaTipo>({ m: "tipo_troca_ler", note_ids, para }),
+  tipoTrocaLer: (quais: { note_ids: number[] } | { card_ids: number[] }, para: number) => pedirNovo<TrocaTipo>({ m: "tipo_troca_ler", ...quais, para }),
   /** Obriga a próxima sincronização a ser completa. */
-  tipoTrocar: (note_ids: number[], para: number, mapa: { campos: number[]; modelos: number[] }) =>
-    pedirNovo<{ ok: boolean; notas: number }>({ m: "tipo_trocar", note_ids, para, ...mapa }),
+  tipoTrocar: (quais: { note_ids: number[] } | { card_ids: number[] }, para: number, mapa: { campos: number[]; modelos: number[] }) =>
+    pedirNovo<{ ok: boolean; notas: number }>({ m: "tipo_trocar", ...quais, para, ...mapa }),
   // ------- fim do bloco C1
   ordenarNovos: (card_ids: number[]) => pedir<{ ok: boolean; mudou: number }>({ m: "ordenar_novos", card_ids }),
   marcasLer: async () => (await pedir<{ linhas: Marca[] }>({ m: "marcas_ler" })).linhas,
@@ -598,10 +604,12 @@ export interface RelatorioMidia {
   tem_lixeira: boolean;
 }
 
+/** Uma linha da lista de tipos: `campos` e `modelos` só em número. */
+export interface TipoResumo { id: number; nome: string; cloze: boolean; oclusao: boolean; notas: number; cartoes: number; campos: number; modelos: number }
 export interface TipoCompleto {
   id: number; nome: string; cloze: boolean; oclusao: boolean; css: string;
-  /** quantas notas usam este tipo */
-  notas: number;
+  /** quantas notas e cartões usam este tipo, e até 20 notas dele */
+  notas: number; cartoes: number; exemplos: number[];
   /** o campo pelo qual o navegador ordena (e que não pode sair) */
   campo_ordem: number;
   campos: { ord: number; nome: string }[];

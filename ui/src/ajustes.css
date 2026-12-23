@@ -66,11 +66,12 @@
 .app .v-ajustes .opcao:has(input:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
 .app .v-ajustes legend { margin-bottom: 12px; font-size: 19px; font-weight: 710; }
 
+/* o quadro do cartão (FaceCartao) tem o mesmo nome de classe da caixa de recado: dentro do palco, estas não valem */
 /* recados: caixa fina, com a palavra dizendo o que é; sem barra colorida */
-.app .v-ajustes :is(.aviso, .erro, .quadro, .aviso-nota) { margin: 0; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); box-shadow: none; font-size: 15px; line-height: 1.45; color: var(--tinta); display: grid; gap: 6px; }
-.app .v-ajustes :is(.erro, .quadro.ruim) { border: 1.5px solid var(--erro); }
-.app .v-ajustes .quadro strong { font-size: 16.5px; }
-.app .v-ajustes .quadro p { margin: 0; color: var(--grafite); }
+.app .v-ajustes :is(.aviso, .erro, .quadro:not(:where(.palco *)), .aviso-nota) { margin: 0; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); box-shadow: none; font-size: 15px; line-height: 1.45; color: var(--tinta); display: grid; gap: 6px; }
+.app .v-ajustes :is(.erro, .quadro:not(:where(.palco *)).ruim) { border: 1.5px solid var(--erro); }
+.app .v-ajustes .quadro:not(:where(.palco *)) strong { font-size: 16.5px; }
+.app .v-ajustes .quadro:not(:where(.palco *)) p { margin: 0; color: var(--grafite); }
 .app .v-ajustes .certo { margin: 0; color: var(--certo-texto); font-weight: 660; }
 .app .v-ajustes summary { min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 640; cursor: pointer; list-style: none; }
 .app .v-ajustes summary::-webkit-details-marker { display: none; }

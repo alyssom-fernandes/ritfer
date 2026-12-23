@@ -3,20 +3,20 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
-export type Secao = "estudo" | "objetivo" | "metas" | "lembretes" | "aparencia" | "voz" | "google" | "linguas" | "conta" | "dados" | "privacidade" | "ia" | "ajuda" | "fontes";
+export type Secao = "estudo" | "objetivo" | "metas" | "lembretes" | "aparencia" | "voz" | "google" | "linguas" | "conta" | "dados" | "privacidade" | "tipos" | "ia" | "ajuda" | "fontes";
 
 /** `dentro`: abre a partir de outra seção, e o voltar do celular leva a ela */
 export const SECOES: Record<Secao, { rotulo: string; dentro?: Secao }> = {
   estudo: { rotulo: "Estudo" }, objetivo: { rotulo: "Objetivo" }, metas: { rotulo: "Metas e sequência" }, lembretes: { rotulo: "Lembretes" },
   aparencia: { rotulo: "Aparência" }, voz: { rotulo: "Voz e áudio" }, google: { rotulo: "Voz do Google", dentro: "voz" }, linguas: { rotulo: "Línguas neste aparelho" },
   conta: { rotulo: "Conta e sincronização" }, dados: { rotulo: "Dados e backups" }, privacidade: { rotulo: "Privacidade" },
-  ia: { rotulo: "Inteligência artificial" }, ajuda: { rotulo: "Ajuda" }, fontes: { rotulo: "Fontes e licenças" },
+  tipos: { rotulo: "Tipos de cartão" }, ia: { rotulo: "Inteligência artificial" }, ajuda: { rotulo: "Ajuda" }, fontes: { rotulo: "Fontes e licenças" },
 };
 export const GRUPOS: { nome: string; secoes: Secao[] }[] = [
   { nome: "Estudar", secoes: ["estudo", "objetivo", "metas", "lembretes"] },
   { nome: "Ver e ouvir", secoes: ["aparencia", "voz", "linguas"] },
   { nome: "Guardar", secoes: ["conta", "dados", "privacidade"] },
-  { nome: "Mais", secoes: ["ia", "ajuda", "fontes"] },
+  { nome: "Mais", secoes: ["tipos", "ia", "ajuda", "fontes"] },
 ];
 
 /** `em`: o id do lugar dentro da seção; `chaves`: outras palavras com que se procura isto */
@@ -53,6 +53,7 @@ export const AJUSTES: Ajuste[] = [
   { nome: "Levar para o Anki", secao: "dados", em: "aj-levar", chaves: "exportar colpkg baixar colecao computador" },
   { nome: "O que sai deste aparelho", secao: "privacidade", chaves: "privacidade dados rastreador" },
   { nome: "Envio da gravação", secao: "privacidade", em: "aj-envio", chaves: "whisper maquina entendeu fala desligar" },
+  { nome: "Campos e aparência de um tipo de cartão", secao: "tipos", chaves: "tipo de nota modelo frente verso css html estilo template campo renomear novo" },
   { nome: "Chave da IA", secao: "ia", chaves: "groq inteligencia artificial explicar conversa corrigir" },
   { nome: "Dúvidas comuns", secao: "ajuda", chaves: "ajuda pergunta como prova concurso data marcada" },
   { nome: "Atalhos de teclado", secao: "ajuda", em: "t-atalhos", chaves: "ajuda teclas tecla" },

@@ -2,7 +2,7 @@
      vira junto com o campo em que a pessoa está. O cartão novo é desenhado por baixo e só então troca, sem piscar.
      Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, type Snippet } from "svelte";
   import { sons, ehVideo } from "../cartao";
   import Icone from "../Icone.svelte";
   import type { Cartao } from "../nucleo";
@@ -10,12 +10,14 @@
   import { urlDaMidia } from "./midia";
   import type { CartaoPrevia } from "./previa";
 
-  let { cartoes, css, revelado = $bindable(false), pe = "", nomes, vazio }: {
+  let { cartoes, css, revelado = $bindable(false), pe = "", nomes, vazio, acao }: {
     cartoes: CartaoPrevia[]; css: string; revelado?: boolean; pe?: string;
     /** como chamar cada cartão, quando são vários */
     nomes?: (c: CartaoPrevia, i: number) => string;
     /** o que dizer num lado ainda em branco */
     vazio: { frente: string; verso: string };
+    /** mais um botão, na linha de "Ver a resposta" */
+    acao?: Snippet;
   } = $props();
 
   let qual = $state(0);
@@ -77,6 +79,7 @@
     {/each}
   </div>
   <div class="pe-da-mesa">
+    {@render acao?.()}
     {#if cartoes.length > 1}
       <div class="quais" role="group" aria-label="Cartões que vão nascer">
         {#each cartoes as x, k (x.ord)}<button type="button" aria-pressed={k === i} onclick={() => (qual = k)}>{nomes?.(x, k) ?? k + 1}</button>{/each}

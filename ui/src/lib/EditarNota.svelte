@@ -32,6 +32,8 @@
   } = $props();
 
   let corpo = $state<HTMLFormElement>();
+  /** no estudo não se sai para os Ajustes: o caminho até o tipo só aparece com a navegação à vista */
+  const podeSair = !!document.querySelector(".app.com-navegacao");
   let nota = $state<Nota | null>(null);
   let campos = $state<string[]>([]);
   /** quais campos se escrevem como aparecem; decidido ao abrir, para não trocar no meio */
@@ -231,6 +233,7 @@
       {/key}
       <label class="v-campo"><span>Etiquetas</span>
         <input bind:value={etiquetas} placeholder="Separadas por espaço" autocomplete="off" autocapitalize="off" spellcheck="false" /></label>
+      {#if podeSair && !partes}<p class="v-apoio">Tipo {nota.tipo}. <a href="#ajustes/tipos/{nota.tipo_id}">Mudar campos e aparência</a></p>{/if}
       <p class="v-apoio">Editar não muda a data da revisão.{#if nota.cartoes > 1}{" "}A mudança vale para os {nota.cartoes} cartões feitos deste texto.{/if}{#if comHtml}{" "}O texto entre &lt; e &gt; é formatação: &lt;b&gt; é negrito, &lt;br&gt; quebra a linha.{/if}</p>
       {#if onexcluir}<button type="button" class="v-quieto v-perigo excluir" onclick={() => { const id = nota!.note_id; onfechar(); onexcluir(id); }}>{nota.cartoes > 1 ? `Excluir os ${nota.cartoes} cartões` : "Excluir cartão"}</button>{/if}
     {:else if !erro}
