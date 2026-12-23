@@ -798,7 +798,9 @@
         if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender" || ultimo === "excluir") await carregar(true);
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
-          tirarResposta(ultimoDia(), donoDaResposta(vistos.at(-1)!.cartao).id);
+          // quem saiu e voltou não viu nenhum cartão nesta visita: a resposta desfeita é a do que acaba de voltar
+          const desfeito = vistos.at(-1)?.cartao ?? cartao;
+          if (desfeito) tirarResposta(ultimoDia(), donoDaResposta(desfeito).id);
           tempos = tempos.slice(0, -1);
           vistos = vistos.slice(0, -1);
           voltamAmanha = null;
