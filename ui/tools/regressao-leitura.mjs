@@ -6,6 +6,7 @@
 // não deixa nada nos dados e o resultado não depende de quem mais estiver usando o servidor.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { irPara } from "./ir.mjs";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,10 +53,10 @@ for (const [w, h] of LARGURAS) {
       return rota.continue();
     });
     await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
-    await p.waitForSelector("[data-tela=ler]:visible", { timeout: 40000 });
+    await p.waitForSelector("[data-tela=baralhos]:visible", { timeout: 40000 });
     return { ctx, p, erros, marcas, pedidos };
   }
-  const irLer = async (p) => { await p.click("[data-tela=ler]:visible"); await p.getByRole("tab", { name: "Ler" }).click(); };
+  const irLer = async (p) => { await irPara(p, "ler"); await p.getByRole("tab", { name: "Ler" }).click(); };
   const irProgresso = (p) => p.click("[data-tela=relatorios]:visible");
   const pronto = (p) => p.waitForSelector(".textos .texto");
   const corpo = async (p) => (await p.locator("main").first().innerText()).replace(/\s+/g, " ");
@@ -157,7 +158,7 @@ for (const [w, h] of LARGURAS) {
   await item("X3 o texto colado volta depois de sair", async (p) => {
     await irLer(p); await pronto(p); await p.getByRole("button", { name: /Colar e ler/ }).click();
     const campo = p.locator("textarea"); await campo.waitFor(); await campo.fill("The cat sat near the old lamp."); await p.waitForTimeout(400);
-    await p.reload(); await p.waitForSelector("[data-tela=ler]:visible"); await irLer(p); await pronto(p); await p.getByRole("button", { name: /Colar e ler/ }).click(); await campo.waitFor();
+    await p.reload(); await p.waitForSelector("[data-tela=baralhos]:visible"); await irLer(p); await pronto(p); await p.getByRole("button", { name: /Colar e ler/ }).click(); await campo.waitFor();
     if ((await campo.inputValue()) !== "The cat sat near the old lamp.") return "o texto se perdeu";
     await p.getByRole("button", { name: "Descartar" }).click(); return (await campo.inputValue()) ? "não descartou" : "";
   }, NOVA);
@@ -180,7 +181,7 @@ for (const [w, h] of LARGURAS) {
     await p.getByRole("button", { name: "Usar este resultado" }).click(); await pronto(p); await p.waitForTimeout(300);
     const olhar = async () => { const t = await corpo(p); return /Fazer o teste/.test(t) ? "voltou ao convite" : !/cerca de [\d.]+ palavras/.test(t) ? "não diz quantas palavras" : !/Textos (A1|A2|B1|B2\+) combinam/.test(t) ? "não diz o nível de texto" : !/Refazer/.test(t) ? "sem Refazer" : ""; };
     const r = await olhar(); if (r) return r;
-    await p.reload(); await p.waitForSelector("[data-tela=ler]:visible"); await irLer(p); await pronto(p); const r2 = await olhar(); if (r2) return `depois de reabrir: ${r2}`;
+    await p.reload(); await p.waitForSelector("[data-tela=baralhos]:visible"); await irLer(p); await pronto(p); const r2 = await olhar(); if (r2) return `depois de reabrir: ${r2}`;
     // o texto do convite é do nível que a própria tela disse combinar
     const nivel = (await corpo(p)).match(/Textos (A1|A2|B1|B2\+) combinam/)[1];
     await p.locator(".v-destaque").click(); await p.waitForSelector(".leitor .palavra");
@@ -284,7 +285,7 @@ for (const [w, h] of LARGURAS) {
     return (await p.locator("section[aria-labelledby=t-ia] a[href*='console.groq.com']").count()) === 1 ? "" : "sem o link para criar a chave";
   }, NOVA);
   await item("P20 o exercício que pede a chave abre os Ajustes na seção dela", async (p) => {
-    await p.click("[data-tela=ler]:visible"); await p.getByRole("tab", { name: "Praticar" }).click();
+    await irPara(p, "ler"); await p.getByRole("tab", { name: "Praticar" }).click();
     const gaveta = p.locator(".v-secoes details", { hasText: "Conversar com a IA" }); await gaveta.waitFor();
     if (!(await gaveta.evaluate((d) => d.open))) { await gaveta.locator("summary").click(); await p.waitForTimeout(400); }
     await p.locator("button.ex", { hasText: "Conversar com a IA" }).first().click(); await p.waitForTimeout(400);

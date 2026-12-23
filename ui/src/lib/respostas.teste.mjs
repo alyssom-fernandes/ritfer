@@ -1,0 +1,20 @@
+// Ritfer: o teste das respostas do dia (respostas.ts). node ui/src/lib/respostas.teste.mjs
+import assert from "node:assert/strict";
+const banco = new Map();
+globalThis.localStorage = { getItem: (k) => banco.get(k) ?? null, setItem: (k, v) => void banco.set(k, String(v)) };
+const { respostasDe, guardarResposta, tirarResposta } = await import("./respostas.ts");
+const en = { id: "en", nome: "Inglês" }, dir = { id: "b7", nome: "Direito" };
+guardarResposta(100, en, 3); guardarResposta(100, en, 1); guardarResposta(100, dir, 4); guardarResposta(100, en, 3);
+assert.deepEqual(respostasDe(100), [{ ...en, notas: [3, 1, 3] }, { ...dir, notas: [4] }], "por matéria, na ordem");
+tirarResposta(100, "en");
+assert.deepEqual(respostasDe(100)[0].notas, [3, 1], "a desfeita sai");
+tirarResposta(100, "b7"); tirarResposta(100, "b7");
+assert.equal(respostasDe(100).length, 1, "matéria sem resposta não ocupa lugar");
+assert.deepEqual(respostasDe(101), [], "outro dia começa vazio");
+guardarResposta(101, dir, 2);
+assert.deepEqual(respostasDe(100), [], "e o de ontem não volta");
+for (let i = 0; i < 700; i++) guardarResposta(101, dir, 3);
+assert.equal(respostasDe(101)[0].notas.length, 600, "com teto");
+banco.set("ritfer:respostas-do-dia", "{quebrado");
+assert.deepEqual(respostasDe(101), [], "guardado estragado não derruba");
+console.log("respostas: 7 casos, tudo certo");

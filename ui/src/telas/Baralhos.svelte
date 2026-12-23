@@ -21,11 +21,19 @@
   import Icone from "../lib/Icone.svelte";
   import { avisar } from "../lib/desfazer.svelte";
   import { quantoHoje } from "../lib/hoje";
+  import { lerMaterias, materias } from "../lib/materias.svelte";
+  import { buscaDaMateria, type Materia } from "../lib/materias";
   import { camada } from "../lib/voltar";
   import { entregarArquivo, exportarArquivo, navegador, nucleo, type Alvo, type Baralho, type Busca, type Ordem } from "../lib/nucleo";
 
-  let { onestudar, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
-    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho") => void;
+  let { onestudar, materia = null, embutido = false, onmateria, onnovamateria, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
+    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: undefined, mais?: { materia?: string; parte?: number }) => void;
+    /** a matéria aberta: só os baralhos dela, e a busca só nos cartões dela. Sem ela, a lista das matérias */
+    materia?: string | null;
+    /** dentro da página da língua: o título é o dela */
+    embutido?: boolean;
+    onmateria?: (m: Materia) => void;
+    onnovamateria?: () => void;
     /** cresce quando algo muda por fora (cartão criado, sincronização, desfazer): relê no lugar */
     mudou?: number;
     focarBusca?: boolean;
@@ -38,6 +46,8 @@
   } = $props();
 
   let baralhos = $state<Baralho[]>([]);
+  const atual = $derived(materias.achar(materia));
+  const escopo = $derived(atual?.partes.length ? buscaDaMateria(atual) : "");
   /** daqui a quantos dias volta o próximo cartão de cada baralho sem nada para hoje */
   let voltas = $state<Record<string, number>>({});
   let recolhidos = $state(new Set<number>());
@@ -60,6 +70,7 @@
     const b = await nucleo.baralhos();
     baralhos = b.baralhos;
     voltas = b.voltas ?? {};
+    await lerMaterias(b.baralhos);
     // com o plano de atrasados, o dia é menor que a soma dos baralhos: a tela diz o mesmo do Hoje
     void quantoHoje().then((h) => (peloPlano = h.conta.plano ? h.total : null)).catch(() => {});
   }
@@ -115,6 +126,9 @@
     void lerBaralhos().catch(() => {});
   }
 
+  const no = (id: number, l: Baralho[]): Baralho | undefined => { for (const b of l) { if (b.id === id) return b; const f = no(id, b.filhos); if (f) return f; } };
+  /** a matéria que é um baralho só: as linhas são os de dentro, e o que se faz com ela fica em Opções, ao lado do título */
+  const raiz = $derived(atual?.partes.length === 1 && (!atual.lingua || atual.partes[0].nome === atual.nome) ? no(atual.partes[0].id, baralhos) : undefined);
   /** A árvore em linhas, com a profundidade; os filhos de um baralho recolhido não aparecem. */
   const linhas = $derived.by(() => {
     const saida: { b: Baralho; nivel: number }[] = [];
@@ -124,9 +138,11 @@
         if (b.filhos.length && !recolhidos.has(b.id)) andar(b.filhos, nivel + 1);
       }
     };
-    andar(baralhos, 0);
+    andar(raiz ? raiz.filhos : atual ? atual.partes.flatMap((p) => no(p.id, baralhos) ?? []) : [], 0);
     return saida;
   });
+  /** os cartões direto na matéria, fora dos baralhos de dentro */
+  const soltos = $derived(raiz?.filhos.length ? raiz.total - raiz.filhos.reduce((s, b) => s + b.total, 0) : 0);
 
   function alternar(id: number) {
     const r = new Set(recolhidos);
@@ -152,7 +168,8 @@
     erroEstudo = "";
     try {
       await nucleo.escolherBaralho(b.id);
-      onestudar(b.novos + b.aprendizado + b.revisao, b.nome, "baralho");
+      const m = materias.lista.find((x) => x.partes.some((p) => idsDe(p.baralho).includes(b.id)));
+      onestudar(b.novos + b.aprendizado + b.revisao, m && m.partes.length > 1 ? `${m.nome}, ${nomeCurto(b.nome)}` : nomeCurto(b.nome), "baralho", 0, undefined, { materia: m?.id, parte: m?.partes.find((p) => idsDe(p.baralho).includes(b.id))?.id });
     } catch (e) {
       erroEstudo = `${b.nome} não abriu: ${e instanceof Error ? e.message : e}`;
     } finally {
@@ -189,6 +206,16 @@
     const v = proximaVolta(b);
     return v === null ? "Nada marcado" : `Volta ${emQuanto(v)}`;
   }
+  /** o mesmo, para a matéria inteira */
+  function comoVai(m: Materia): string {
+    // o baralho de uma língua pode ter outro nome ("Frases"): quem o procura acha por ele
+    const nomes = m.lingua ? m.partes.map((p) => p.nome).filter((x) => x !== m.nome) : [], de = nomes.length ? `${nomes.slice(0, 2).join(", ")}${nomes.length > 2 ? ` e mais ${nomes.length - 2}` : ""}: ` : "";
+    if (m.n) return `${de}${plural(m.n, "cartão", "cartões")} para hoje`;
+    if (!m.total) return m.lingua ? "Trilha, textos e exercícios" : "Sem cartões ainda";
+    const v = m.partes.map((p) => proximaVolta(p.baralho)).filter((x): x is number => x !== null);
+    return v.length ? `Volta ${emQuanto(Math.min(...v))}` : "Nada marcado";
+  }
+  const giroDa = (m: Materia) => (m.partes.length ? Math.max(...m.partes.map((p) => giro(p.baralho))) : 0);
   /** a inclinação do macinho: quanto mais perto a volta, mais torto */
   const giro = (b: Baralho) => { if (paraHoje(b)) return 16; const v = proximaVolta(b); return v === null ? 0 : v <= 3 ? 9 : v <= 14 ? 4 : 0; };
 
@@ -309,8 +336,8 @@
     // outra busca, outra seleção
     selecionando = false;
     selecionados = new Set();
-    if (!q) { busca = null; erroBusca = ""; return; }
-    espera = setTimeout(() => buscar(q), 280);
+    if (!q && !escopo) { busca = null; erroBusca = ""; return; }
+    if (naBusca) espera = setTimeout(() => buscar(q), q ? 280 : 0);
   });
 
   /** quantas linhas cada página traz */
@@ -339,16 +366,18 @@
     const l = await nucleo.linhas(ids.slice(0, 500));
     parteDe = { ...parteDe, ...Object.fromEntries(l.map((x) => [x.id, x.oclusao ? x.ord + 1 : 0])) };
   }
+  /** a busca com os baralhos da matéria na frente */
+  const inteira = (q: string) => (escopo ? (q ? `${escopo} (${q})` : escopo) : q);
   /** Roda a busca do começo. Depois de uma ação, `manter` recarrega as linhas que já estavam na
    *  tela (até 500), para a lista não encolher para a primeira página. */
   async function buscar(q = consulta.trim(), manter = false) {
-    if (!q) return;
+    if (!q && !escopo) return;
     clearTimeout(espera);
     const meu = ++pedido;
     buscando = true;
     try {
       const quantas = manter && busca ? Math.min(500, Math.max(PAGINA, busca.itens.length)) : PAGINA;
-      const r = await navegador.buscarPagina(q, 0, quantas, ordem);
+      const r = await navegador.buscarPagina(inteira(q), 0, quantas, ordem);
       if (meu !== pedido) return;
       busca = r;
       void verPartes(r).catch(() => {});
@@ -376,7 +405,7 @@
     carregandoMais = true;
     erroMais = "";
     try {
-      const r = await navegador.buscarPagina(q, busca.itens.length, PAGINA, ordem);
+      const r = await navegador.buscarPagina(inteira(q), busca.itens.length, PAGINA, ordem);
       // um núcleo sem paginação devolveria a primeira página de novo
       if ((r as { inicio?: number }).inicio === undefined) throw new Error("o núcleo em uso é anterior à paginação. Reinicie o núcleo ou atualize o app.");
       if (meu !== pedido || !busca) return;
@@ -650,13 +679,13 @@
 {:else if naBusca}
   <div class="busca-tela">
     <form class="topo-busca" role="search" onsubmit={(e) => { e.preventDefault(); buscar(); }}>
-      <button type="button" class="volta" onclick={sairDaBusca} aria-label="Voltar para Baralhos"><Icone nome="voltar" tamanho={22} /></button>
-      <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos seus cartões, com a sintaxe do Anki" placeholder="Buscar nos seus cartões"
+      <button type="button" class="volta" onclick={sairDaBusca} aria-label="Voltar para {atual?.nome ?? "Matérias"}"><Icone nome="voltar" tamanho={22} /></button>
+      <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos seus cartões, com a sintaxe do Anki" placeholder={atual ? `Buscar em ${atual.nome}` : "Buscar nos seus cartões"}
         autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" onkeydown={teclaBusca} />
     </form>
 
     <section class="achados" class:selecionando aria-label="Resultados da busca" aria-busy={buscando}>
-      {#if !consulta.trim()}
+      {#if !consulta.trim() && !escopo}
         {#if ATENCAO.some((a) => atencao[a.q])}
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
           <ul class="v-linhas" onkeydown={teclaResultados}>
@@ -682,8 +711,8 @@
       {:else if busca}
         {#if busca.total === 0}
           <div class="vazio" role="status">
-            <strong>Nenhum cartão com “{consulta.trim()}”</strong>
-            <p>Confira a escrita ou crie o cartão agora.</p>
+            <strong>{consulta.trim() ? `Nenhum cartão com “${consulta.trim()}”` : "Nenhum cartão ainda"}</strong>
+            <p>{consulta.trim() ? "Confira a escrita ou crie o cartão agora." : "Crie o primeiro agora."}</p>
             {#if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}
           </div>
         {:else}
@@ -748,14 +777,25 @@
     {/if}
   </div>
 {:else}
-  <div class="v-pagina baralhos">
-    <h1 tabindex="-1">Baralhos</h1>
-    <button class="v-busca falsa" onclick={() => abrirBusca()}>Buscar nos seus cartões <kbd>B</kbd></button>
+  <div class="v-pagina baralhos" class:embutido class:raiz={!materia}>
+    {#if !embutido}<h1 tabindex="-1">{materia ? atual?.nome ?? "" : "Matérias"}</h1>{/if}
+    {#if raiz || atual?.n}<div class="comeco">{#if atual?.n}<button class="v-grande estudar" disabled={abrindo !== null} onclick={() => { const p = atual.partes.find((x) => x.n > 0); if (p) void estudar(p.baralho); }}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(atual.n)}`}</button>{:else}<p class="v-apoio">Nada para hoje.</p>{/if}{#if raiz}<button class="mais-materia" onclick={() => (aberto = raiz!)} aria-haspopup="dialog" aria-label="Opções de {atual!.nome}" title="Renomear, exportar, novos por dia"><Icone nome="pontos" tamanho={22} /></button>{/if}</div>{/if}
+    <button class="v-busca falsa" onclick={() => abrirBusca()}>{atual ? "Ver e buscar os cartões" : "Buscar nos seus cartões"} <kbd>B</kbd></button>
     {#if peloPlano !== null}<p class="v-apoio">Pelo seu plano de atrasados, hoje são {plural(peloPlano, "cartão", "cartões")}.</p>{/if}
     {#if erroBaralhos}
       <p class="v-erro" role="alert"><strong>Os baralhos não abriram</strong> {erroBaralhos}</p>
     {:else if carregado}
       {#if erroEstudo}<p class="v-erro" role="alert">{erroEstudo}</p>{/if}
+      {#if !materia}
+        <ul class="arvore">
+          {#each materias.lista as m (m.id)}
+            <li><button class="baralho" data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} onclick={() => onmateria?.(m)}>
+              <span class="macinho" class:vazio-hoje={!m.n} aria-hidden="true"><i></i><i style:transform="rotate({giroDa(m)}deg)">{m.n || ""}</i></span>
+              <span class="nome">{m.nome}<em>{comoVai(m)}</em></span><Icone nome="seta" tamanho={18} />
+            </button></li>
+          {/each}
+        </ul>
+      {/if}
       <ul class="arvore">
         {#each linhas as { b, nivel } (b.id)}
           <li style:--nivel={nivel}>
@@ -770,9 +810,16 @@
             {/if}
           </li>
         {/each}
+        {#if soltos > 0}
+          <li><button class="baralho" onclick={() => abrirBusca(`deck:"${atual!.partes[0].caminho}" -deck:"${atual!.partes[0].caminho}::*"`)}>
+            <span class="macinho vazio-hoje" aria-hidden="true"><i></i><i></i></span>
+            <span class="nome">Outros<em>{plural(soltos, "cartão", "cartões")} fora destes baralhos</em></span><Icone nome="seta" tamanho={18} />
+          </button></li>
+        {/if}
       </ul>
       <div class="pe">
-        <button class="v-contorno" onclick={() => { criando = true; erroNovo = ""; dentroDe = ""; }}>Novo baralho</button>
+        {#if materia}<button class="v-contorno" onclick={() => { criando = true; erroNovo = ""; dentroDe = atual?.partes[0]?.caminho ?? ""; }}>Novo baralho</button>
+        {:else if onnovamateria}<button class="v-contorno" onclick={onnovamateria}>Nova matéria</button>{/if}
         <Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); contarAtalhos(); }} />
         {#if onoclusao}<button class="v-linha acao" onclick={onoclusao}><span>Cartão com imagem<em>Esconda partes de um mapa, um esquema, uma foto</em></span><Icone nome="seta" tamanho={18} /></button>{/if}
       </div>
@@ -909,6 +956,13 @@
 
   .arvore { list-style: none; margin: 0 0 26px; padding: 0; }
   .arvore li { display: flex; align-items: center; padding-left: calc(var(--nivel) * 26px); border-bottom: 1px solid var(--linha); }
+  .baralho > :global(.icone) { flex: none; color: var(--grafite); }
+  .comeco { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .comeco .v-apoio { flex: 1; margin: 0; }
+  .estudar { flex: 1; margin: 0; }
+  .mais-materia { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); cursor: pointer; }
+  .mais-materia:active { transform: scale(0.97); }
+  .embutido { padding-top: 22px; }
   .baralho { flex: 1; min-width: 0; min-height: 92px; padding: 12px 0; display: flex; align-items: center; gap: 20px; border: 0; background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
   .nome { flex: 1; min-width: 0; font-size: 19px; line-height: 1.25; font-weight: 680; font-stretch: 104%; letter-spacing: -0.008em; overflow-wrap: anywhere; }
   .nome em { display: block; margin-top: 4px; font-style: normal; font-size: 14.5px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--grafite); }

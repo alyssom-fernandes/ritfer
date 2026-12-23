@@ -1,6 +1,7 @@
 // Teste do editor de oclusão: desenha retângulo, elipse e polígono numa imagem, cria a nota e
 // estuda o baralho, capturando o editor e a frente de cada cartão. Restaura a coleção no fim.
 // Uso: node tools/testar-oclusao.mjs PASTA IMAGEM [URL]
+import { folhaDoBaralho, irParaMaterias } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
 const [saida, imagem, url = "http://127.0.0.1:5173/"] = process.argv.slice(2);
@@ -13,7 +14,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 try {
   await pg.goto(url + "#sem-guia");
   await pg.evaluate(() => localStorage.setItem("ritfer:guia-visto", "1"));
-  await pg.click("[data-tela=baralhos]");
+  await irParaMaterias(pg);
   await pg.click("button:has-text('Cartão com imagem')");
   await pg.setInputFiles(".escolher input", imagem);
   await pg.waitForSelector(".caixa img");
@@ -38,9 +39,7 @@ try {
   await pg.waitForSelector(".v-aviso.geral");
   console.log(await pg.textContent(".v-aviso.geral"));
   // estudar o baralho novo
-  await pg.click("[data-tela=baralhos]");
-  await pg.waitForSelector(".baralho");
-  await pg.click(".baralho:has-text('Teste de oclusão')"); await pg.click("dialog button:has-text('Estudar agora')");
+  await folhaDoBaralho(pg, "Teste de oclusão"); await pg.click("dialog button:has-text('Estudar agora')");
   for (let i = 0; i < 3; i++) {
     await pg.waitForSelector(".palco iframe");
     await espera(900);

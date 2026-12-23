@@ -8,6 +8,7 @@
 // uma marca própria e os apaga no fim.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { folhaDoBaralho, irParaMaterias } from "./ir.mjs";
 import { join } from "node:path";
 import { motor } from "./motor.mjs";
 
@@ -70,8 +71,8 @@ try {
     };
     const id = async (nome) => (await pedir({ m: "baralho_criar", nome })).id;
     const criar = (baralho, frente, verso, etiquetas = [m]) => pedir({ m: "nota_criar", baralho, frente, verso, etiquetas });
-    const baralhos = async () => { await p.click("[data-tela=baralhos]:visible"); await p.waitForSelector(".arvore"); await espera(200); };
-    const folhaDe = async (nome) => { await baralhos(); const mostrar = p.getByRole("button", { name: `Mostrar os baralhos dentro de ${D1}` }); if (await mostrar.count()) await mostrar.click(); await p.locator(".baralho", { hasText: nome }).first().click(); await p.waitForSelector("dialog[open]"); await espera(400); };
+    const baralhos = async () => { await irParaMaterias(p); await espera(200); };
+    const folhaDe = (nome, dentro) => folhaDoBaralho(p, nome, dentro);
     const buscar = async (q) => { await baralhos(); await p.click(".falsa"); await p.fill(".v-busca", q); await p.waitForSelector(".achado"); await espera(400); };
     const novo = async (tipo = "Frente e verso") => { await p.click("[data-acao=novo]:visible"); await p.waitForSelector("dialog select"); await p.selectOption("dialog select", { label: tipo }); await espera(100); };
     const h1 = () => p.innerText("main h1");
@@ -87,7 +88,7 @@ try {
       const soma = arvore.reduce((s, x) => s + x.novos + x.aprendizado + x.revisao, 0);
       const dito = Number((await h1()).replace(/\./g, "").match(/\d+/)?.[0]);
       if (!(await config("ritfer:plano")) && dito !== soma) return igual(dito, soma, "o título");
-      if (!(await p.locator(".cartao .onde").count())) return "não diz quanto é de cada baralho";
+      if (!(await p.locator(".montes [data-materia]").count())) return "não diz quanto é de cada baralho";
       await p.click(".comecar"); await p.waitForSelector(".estudo, .palco");
       if (await config("ritfer:recuperacao").then((v) => v?.did)) return "montou o baralho do plano sem ninguém escolher";
       return did ? "" : "sem baralho";
@@ -107,7 +108,7 @@ try {
       await p.waitForSelector("[data-tela=baralhos]:visible"); await p.locator("[data-tela=baralhos]:visible").click({ force: true });
       await p.waitForSelector("main h1"); await espera(600);
       await p.unroute("**/ritfer");
-      return igual(await h1(), "Baralhos", "a tela");
+      return igual(await h1(), "Matérias", "a tela");
     });
     await item("a sequência que acabou é dita uma vez, sem culpa", async () => {
       // o histórico da demonstração não tem 100 dias seguidos: a resposta do núcleo é que muda
@@ -144,7 +145,7 @@ try {
     if (w < 720) await item("celular deitado: a barra não tapa o botão de estudar", async () => {
       await p.setViewportSize({ width: 667, height: 375 }); await espera(300);
       const r = await p.locator(".comecar").evaluate((e) => { e.scrollIntoView({ block: "end" }); const c = e.getBoundingClientRect(); const t = document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2); return e.contains(t); });
-      const nome = await p.locator("[data-tela=ler]:visible span").first().evaluate((e) => e.getBoundingClientRect().width);
+      const nome = await p.locator("[data-tela=baralhos]:visible").first().evaluate((e) => e.getBoundingClientRect().width);
       await p.setViewportSize({ width: w, height: h });
       return !r ? "outro elemento cobre o botão" : nome < 10 ? "a barra perdeu os nomes" : "";
     });
@@ -197,14 +198,14 @@ try {
       const nome = `Mudar ${m}`, outro = `Mudado de nome ${m}`;
       await id(D1); await id(nome); await criar(nome, `Um ${m}`, "1"); await criar(nome, `Dois ${m}`, "2"); await abrir();
       await folhaDe(nome); await p.click("dialog button:has-text('Renomear')");
-      await p.fill("dialog input", outro); await p.keyboard.press("Enter"); await p.waitForSelector(`.baralho:has-text("${outro}")`);
+      await p.fill("dialog input", outro); await p.keyboard.press("Enter"); await p.waitForSelector(`main :is(h1, .baralho):has-text("${outro}")`);
       await folhaDe(outro); await p.locator("dialog").getByRole("button", { name: /^Mover/ }).click(); await espera(400); await p.locator("dialog li button", { hasText: D1 }).click(); await espera(900);
       const den = igual(await quantos(`"deck:${D1}::${outro}"`), 2, "cartões no lugar novo"); if (den) return den;
-      await folhaDe(outro); await p.click("dialog button:has-text('Exportar')"); await p.click("dialog button:has-text('Preparar o arquivo')");
+      await folhaDe(outro, D1); await p.click("dialog button:has-text('Exportar')"); await p.click("dialog button:has-text('Preparar o arquivo')");
       await p.waitForSelector("dialog button:has-text('Salvar o arquivo (2 cartões)')", { timeout: 20000 });
       const [baixado] = await Promise.all([p.waitForEvent("download"), p.click("dialog button:has-text('Salvar o arquivo')")]);
       if (!baixado.suggestedFilename().endsWith(".apkg")) return `baixou ${baixado.suggestedFilename()}`;
-      await espera(400); await folhaDe(outro); await p.click("dialog button.perigo"); await p.waitForSelector("dialog .v-perigo");
+      await espera(400); await folhaDe(outro, D1); await p.click("dialog button.perigo"); await p.waitForSelector("dialog .v-perigo");
       if (!(await p.innerText("dialog")).includes("2 cartões")) return "não diz quantos cartões vão junto";
       if (await p.evaluate(() => document.activeElement.classList.contains("v-perigo"))) return "o foco começa em Excluir";
       await p.click("dialog .v-perigo"); await espera(900);

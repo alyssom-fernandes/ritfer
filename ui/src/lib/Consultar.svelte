@@ -12,7 +12,7 @@
   import PalcoCartao from "./PalcoCartao.svelte";
   import { nucleo, type Cartao } from "./nucleo";
 
-  let { baralho = "", dids = [], busca = "", titulo = "", voltar = "Baralhos", onsair }: {
+  let { baralho = "", dids = [], busca = "", titulo = "", voltar = "Matérias", onsair }: {
     baralho?: string;
     /** os ids do baralho e dos que estão dentro dele: um subbaralho ("Frases::Casa") não se acha
      *  pelo nome curto, e o nome pode ter * ou _, que a busca do Anki lê como curinga */

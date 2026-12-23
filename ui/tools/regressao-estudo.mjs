@@ -5,6 +5,7 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro cria baralhos e responde cartões.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { folhaDoBaralho, irPara } from "./ir.mjs";
 import { join } from "node:path";
 import { motor, MOTOR } from "./motor.mjs";
 import { pacote } from "./pacote-no-teste.mjs";
@@ -58,7 +59,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.addInitScript(falaDoSistema, MOTOR === "webkit");
     if (antes) await p.addInitScript(antes);
     await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
-    await p.waitForSelector(".comecar, .em-dia", { timeout: 40000 });
+    await p.waitForSelector(".hoje h1, .inteira h1", { timeout: 40000 });
   };
   const espera = (ms) => p.waitForTimeout(ms);
   const item = async (nome, fn) => {
@@ -86,12 +87,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await entrar(nome);
     return nome;
   };
-  const noBaralho = async (nome) => {
-    await p.click("[data-tela=baralhos]:visible");
-    await p.locator(".baralho", { hasText: nome }).click();
-    // a folha abre debaixo do dedo: um clique imediato no mesmo lugar é o segundo toque, e é engolido
-    await espera(400);
-  };
+  const noBaralho = (nome) => folhaDoBaralho(p, nome);
   const entrar = async (nome) => { await noBaralho(nome); await p.click("dialog button:has-text('Estudar agora')"); await p.waitForSelector(".mostrar, .digitar"); await verso(); };
   /** o quadro com o texto da face à vista */
   const quadro = (lado) => p.frameLocator(`.cartao:last-of-type iframe[title="${lado === "verso" ? "Resposta" : "Pergunta"} do cartão"]`).last();
@@ -103,7 +99,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await toque(); await espera(ms); await toque();
   };
   const praticar = async (nome) => {
-    await p.click("[data-tela=ler]:visible");
+    await irPara(p, "ler");
     await p.locator("[role=radio], [role=tab], button", { hasText: /^Praticar$/ }).first().click();
     await p.waitForSelector("details .ex, .ex");
     const ex = p.locator(".ex", { hasText: nome }).first();
@@ -171,22 +167,25 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     return v === 2 ? "" : `contou ${v}`;
   });
 
-  await item("o que falta: três números, sem total que cresce, e a barra não volta", async () => {
+  // o trilho do alto virou o número da matéria e o monte embaixo do cartão (navegação de três áreas, 23/12/2026):
+  // o que se mede é o mesmo, que o que falta nunca cresce e que os três números continuam ao alcance
+  await item("o que falta: um número que não cresce, os três ao alcance e um traço por cartão no monte", async () => {
     await abrir();
     await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);
-    const ler = () => p.evaluate(() => ({ t: document.querySelector(".trilho .n").textContent, f: Number(/scaleX\(([\d.e-]+)\)/.exec(document.querySelector(".trilho .fio i")?.style.transform ?? "")?.[1] ?? NaN), v: document.querySelector(".trilho").getAttribute("aria-valuetext") }));
+    const ler = () => p.evaluate(() => ({ t: document.querySelector(".resta").textContent.trim(), tres: document.querySelector(".resta").title, fala: document.querySelector(".onde .so-leitor").textContent, tracos: document.querySelectorAll(".embaixo .monte i").length }));
     let antes = await ler();
-    if (antes.t !== "3 novos") return `no começo diz "${antes.t}"`;
+    if (antes.t !== "3 cartões" || antes.tres !== "3 novos, 0 aprendendo e 0 para rever") return `no começo diz "${antes.t}" (${antes.tres})`;
+    if (antes.tracos !== 2) return `o monte tem ${antes.tracos} traços, com 2 cartões embaixo deste`;
     for (const nota of [1, 1, 3, 1, 3]) {
       await revelar(); await p.click(`.nota[data-nota="${nota}"]`); await espera(700);
-      if (!(await p.locator(".trilho").count())) break;
-      const a = await ler();
-      if (/\d+ de \d+/.test(a.t)) return `diz "${a.t}"`;
-      if (!(a.f >= antes.f)) return `a barra voltou de ${antes.f} para ${a.f}`;
-      if (!/^Faltam? .*(novo|aprendendo|rever)/.test(a.v)) return `o leitor de tela ouve "${a.v}"`;
+      if (!(await p.locator(".resta").count())) break;
+      const a = await ler(), n = parseInt(a.t), soma = (a.tres.match(/\d+/g) ?? []).reduce((s, x) => s + Number(x), 0);
+      if (n > parseInt(antes.t)) return `cresceu de "${antes.t}" para "${a.t}"`;
+      if (n !== soma) return `diz "${a.t}", e os três somam ${soma}`;
+      if (a.tracos !== n - 1) return `${a.tracos} traços no monte para "${a.t}"`;
+      if (!/Restam \d+ novos, \d+ aprendendo e \d+ para revisar/.test(a.fala)) return `o leitor de tela ouve "${a.fala}"`;
       antes = a;
     }
-    return antes.f > 0 ? "" : "a barra não andou";
   });
   await item("aviso não tapa as notas", async () => {
     await abrir();
@@ -242,7 +241,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     if (!/^Capital da .+\n+(Paris|Roma)$/.test(lista[0].trim())) return `a lista não diz a pergunta e a resposta: ${lista[0]}`;
     const rev = async () => (await pedir({ m: "historico", dias: 1 })).dias.reduce((s, d) => s + d.revisoes, 0);
     const antes = await rev();
-    await p.click("button:has-text('Rever agora')"); await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
+    await p.click(".fim button:has-text('Rever o que errei')"); await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
     await p.click(".rever button:has-text('Ainda não')"); await espera(500);
     await p.click(".rever button:has-text('Mostrar resposta')"); await espera(500);
     await p.click(".rever button:has-text('Lembrei')"); await espera(400);
@@ -362,7 +361,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     return /[1-9]/.test(a) ? `em Reduzido ainda há atraso: ${a}` : "";
   });
 
-  const abrirOutro = async (nome) => { await p.reload(); await p.waitForSelector(".comecar, .em-dia"); await praticar(nome); };
+  const abrirOutro = async (nome) => { await p.reload(); await p.waitForSelector(".hoje h1, .inteira h1"); await praticar(nome); };
   await item("sem internet, o nivelamento de ouvir espera e não grava", async () => {
     await abrir();
     await praticar("Nivelamento");
@@ -518,7 +517,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   });
   await item("trilha volta aberta onde estava", async () => {
     await abrir();
-    await p.click("[data-tela=ler]:visible"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
+    await irPara(p, "ler"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
     await p.waitForSelector(".cap .cabeca"); await p.locator(".cap .cabeca").nth(6).click(); await espera(300);
     const titulo = await p.locator(".cap .cabeca[aria-expanded=true] b").innerText();
     await p.locator(".passo").nth(1).scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
@@ -615,7 +614,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   });
   await item("fim do exercício oferece o próximo passo", async () => {
     await abrir();
-    await p.click("[data-tela=ler]:visible"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
+    await irPara(p, "ler"); await p.locator("[role=radio], [role=tab], button", { hasText: /^Trilha$/ }).first().click();
     // o passo de falar tem uma pergunta só: "Consegui" já leva ao fim
     await p.waitForSelector(".cap"); await espera(400);
     if (!(await p.locator(".passo").count())) { await p.locator(".cabeca").first().click(); await espera(400); }

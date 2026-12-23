@@ -8,6 +8,7 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { folhaDoBaralho, irPara, irParaMaterias } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
 
@@ -86,8 +87,8 @@ function examina(toque) {
   return [...new Set(o)];
 }
 
-const area = (id) => async (p) => { await p.keyboard.press("Escape"); await p.click(`[data-tela=${id}]:visible`); };
-const aba = (nome) => async (p) => { await p.click("[data-tela=ler]:visible"); await p.getByRole("tab", { name: nome }).click(); };
+const area = (id) => async (p) => { await p.keyboard.press("Escape"); await irPara(p, id); };
+const aba = (nome) => async (p) => { await irPara(p, "ler"); await p.getByRole("tab", { name: nome }).click(); };
 const TELAS = [
   ["hoje", async (p) => { await p.click("[data-tela=inicio]:visible"); await p.waitForSelector(".comecar"); await p.waitForTimeout(500); }],
   ["ritmo", async (p) => { const b = p.locator(".atraso .elo"); if (await b.count()) await b.click(); else return false; }],
@@ -99,8 +100,9 @@ const TELAS = [
   ["progresso", async (p) => { await p.keyboard.press("Escape"); await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".mais-numeros"); await p.waitForTimeout(500); }],
   ["progresso, mais números", async (p) => { await p.click(".mais-numeros button"); await p.waitForSelector(".secoes"); await p.waitForTimeout(400); }],
   ["progresso, tudo aberto", async (p) => { await p.evaluate(() => document.querySelectorAll(".secoes > details:not(.larga)").forEach((d) => (d.open = true))); await p.waitForTimeout(1500); }],
-  ["baralhos", async (p) => { await p.click("[data-tela=baralhos]:visible"); await p.waitForSelector(".baralho"); }],
-  ["ações do baralho", async (p) => { await p.locator(".baralho", { hasText: "Frases" }).first().click(); }],
+  ["baralhos", async (p) => { await irParaMaterias(p); await p.waitForSelector(".baralho"); }],
+  ["nova matéria", async (p) => { await p.click(".baralhos button:has-text('Nova matéria')"); await p.waitForSelector("dialog .linguas"); }],
+  ["ações do baralho", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); await folhaDoBaralho(p, "Frases"); }],
   ["opções do baralho", async (p) => { await p.click("dialog button:has-text('Opções')"); await p.waitForSelector(".v-numero"); }],
   ["novo baralho", async (p) => { await p.click(".v-voltar"); await p.click("button:has-text('Novo baralho')"); }],
   ["busca vazia", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".falsa"); }],
@@ -112,7 +114,7 @@ const TELAS = [
   ["excluir", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Mais')"); await p.click("dialog button:has-text('Excluir')"); await p.waitForSelector("dialog .v-perigo"); }],
   ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".v-elo:has-text('Pronto')"); await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve .rico"); }],
   ["busca sem resultado", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.fill(".v-busca", "xyzabc"); await p.waitForSelector(".vazio"); }],
-  ["consultar", async (p) => { await p.click(".volta"); await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
+  ["consultar", async (p) => { await p.click(".volta"); await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
   ["ler", async (p) => { await p.locator(".v-voltar:visible").first().click({ timeout: 600 }).catch(() => {}); await aba("Ler")(p); }],
   ["leitor", async (p) => { await p.locator(".texto").first().click(); await p.waitForSelector(".corpo .palavra"); await p.waitForTimeout(600); }],
   ["palavra tocada", async (p) => { await p.locator(".corpo .palavra").nth(4).click(); await p.waitForSelector(".palavra-painel"); await p.click(".mais-palavra"); }],
@@ -142,7 +144,7 @@ const TELAS = [
   ["ajustes, ia", async (p) => { await p.locator(".v-voltar.so-celular:visible").click({ timeout: 800 }).catch(() => {}); await p.click(".menu button:has-text('Inteligência')"); }],
   ["ajuda", area("ajuda")],
   ["ouvir as revisões", async (p) => { await p.click("[data-tela=inicio]:visible"); await p.locator("button:has-text('Ouvir')").first().click(); await p.waitForSelector(".escuta"); await p.waitForTimeout(500); }],
-  ["cartão com imagem", async (p) => { await p.locator(".escuta .v-voltar").first().click(); await p.click("[data-tela=baralhos]:visible"); await p.locator("button:has-text('Cartão com imagem')").first().click(); await p.waitForSelector(".oclusao"); }],
+  ["cartão com imagem", async (p) => { await p.locator(".escuta .v-voltar").first().click(); await irParaMaterias(p); await p.locator("button:has-text('Cartão com imagem')").first().click(); await p.waitForSelector(".oclusao"); }],
 ];
 
 // cada grupo começa pelo Hoje, numa página nova: dá para rodar um só (RITFER_GRUPO=1-2)

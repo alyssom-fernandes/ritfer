@@ -4,6 +4,7 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro muda os cartões dela.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { folhaDoBaralho, irPara, irParaMaterias } from "./ir.mjs";
 import { join } from "node:path";
 import { motor } from "./motor.mjs";
 
@@ -49,19 +50,20 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   };
   const igual = (tem, quer, oque) => (tem === quer ? "" : `${oque}: ${tem}, esperava ${quer}`);
   const buscar = async (q) => {
-    if (!(await p.locator(".topo-busca").count())) { await p.click("[data-tela=baralhos]:visible"); await p.click(".falsa"); }
+    if (!(await p.locator(".topo-busca").count())) { await irParaMaterias(p); await p.click(".falsa"); }
     await p.fill(".v-busca", ""); await p.fill(".v-busca", q); await espera(900);
   };
   const desfazer = async () => { await p.click(".v-aviso button"); await espera(700); };
 
   await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
-  await p.waitForSelector(".comecar, .em-dia", { timeout: 40000 });
+  await p.waitForSelector(".hoje h1, .inteira h1", { timeout: 40000 });
 
   await item("novo baralho vazio aparece na lista", async () => {
-    await p.click("[data-tela=baralhos]:visible");
-    await p.click("button:has-text('Novo baralho')");
+    await irParaMaterias(p);
+    await p.locator(".baralhos button:has-text('Nova matéria')").click();
     await p.fill("dialog input", DA);
-    await p.click("dialog button:has-text('Criar baralho')");
+    await p.click("dialog button:has-text('Criar matéria')");
+    await p.waitForSelector(`main h1:has-text("${DA}")`); await espera(400); await irParaMaterias(p);
     await p.waitForSelector(`.baralho:has-text("${DA}")`);
     return (await p.locator(`.baralho:has-text("${DA}")`).innerText()).includes("Sem cartões ainda") ? "" : "não diz que está sem cartões";
   });
@@ -166,11 +168,11 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     return igual(await quantos(palavra), 3, "depois de desfazer");
   });
   await item("consultar e ver a lista de um baralho", async () => {
-    await p.click("[data-tela=baralhos]:visible").catch(() => p.click(".topo-busca .volta"));
-    await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Consultar')");
+    if (await p.locator(".topo-busca .volta").count()) await p.click(".topo-busca .volta");
+    await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Consultar')");
     await p.waitForSelector(".palco .aparece"); await p.click("button:has-text('Mostrar resposta')"); await p.waitForSelector(".palco.virado");
     await p.click(".v-voltar");
-    await p.locator(".baralho", { hasText: "Frases" }).first().click(); await p.click("dialog button:has-text('Ver a lista')");
+    await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Ver a lista')");
     await p.waitForSelector(".achado"); await p.click(".topo-busca .volta");
   });
   await item("Progresso: ver e editar um cartão que escapa", async () => {
@@ -182,8 +184,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const did = (await pedir({ m: "baralho_criar", nome: DA })).id;
     const antes = await pedir({ m: "opcoes_ler", deck_id: did });
     if (await p.locator(".topo-busca .volta").count()) await p.click(".topo-busca .volta");
-    await p.click("[data-tela=baralhos]:visible");
-    await p.locator(`.baralho:has-text("${DA}")`).click(); await p.click("dialog button:has-text('Opções')");
+    await folhaDoBaralho(p, DA); await p.click("dialog button:has-text('Opções')");
     await p.click("[aria-label='Mais cartões novos']"); await p.click("[aria-label='Mais cartões novos']"); await espera(1200);
     const r = await pedir({ m: "opcoes_ler", deck_id: did });
     const certo = igual(r.novos, (Math.floor(antes.novos / 5) + 2) * 5, "novos por dia") || igual(r.revisoes, antes.revisoes, "revisões por dia") || igual(r.retencao, antes.retencao, "retenção");

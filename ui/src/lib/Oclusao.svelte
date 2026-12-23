@@ -80,7 +80,7 @@
 </script>
 
 <div class="v-pagina oclusao">
-  <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Baralhos</button>
+  <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Matérias</button>
   <h1 tabindex="-1" class="com-dica">Cartão com imagem <Dica rotulo="Como funciona" texto="Esconda partes de uma imagem (um mapa, um esquema, uma foto). Cada parte vira um cartão: você vê a imagem com ela coberta e tenta lembrar o que está embaixo. Funciona igual no Anki do computador." /></h1>
   {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
 

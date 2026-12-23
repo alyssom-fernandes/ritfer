@@ -16,11 +16,16 @@
 
   // A linha "Já voltou N vezes" saiu do pé do cartão (22/12/2026, pedido do dono: tirava o foco
   // da frase). O cartão fica só com a pergunta e a resposta.
-  let { cartao, revelado, cheio = false, ontocar }: {
+  let { cartao, revelado, cheio = false, soFrente = false, teto = 0, rodape = 0, pe = "", ontocar }: {
     cartao: Cartao;
     revelado: boolean;
     /** ocupa a altura que o lugar der (o estudo): a frase da frente se ajusta ao tamanho do cartão */
     cheio?: boolean;
+    /** só a pergunta, parada: o cartão do Hoje, que é um convite e não uma resposta */
+    soFrente?: boolean;
+    teto?: number; rodape?: number;
+    /** no pé da pergunta, de onde é o cartão ("Administração pública"); some se a pergunta chega até lá */
+    pe?: string;
     /** toque no cartão fora de links, botões, campos e controles de mídia, ainda na pergunta */
     ontocar?: () => void;
   } = $props();
@@ -55,23 +60,25 @@
     };
   });
 
-  let alturaFrente = $state(200), alturaVerso = $state(200);
+  let alturaFrente = $state(200), alturaVerso = $state(200), alto = $state(0);
+  const comPe = $derived(!!pe && ritfer);
   let versoPronto = $state(false);
   // as duas faces juntas: esperar a frente deixava os botões de nota na tela antes da resposta
-  const montarVerso = $derived(revelado || !cartao.digitar);
+  const montarVerso = $derived(!soFrente && (revelado || !cartao.digitar));
   $effect(() => { if (!montarVerso) versoPronto = false; });
   const virado = $derived(revelado && versoPronto);
   const altura = $derived(virado ? alturaVerso : alturaFrente);
 </script>
 
-<div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura}px">
+<div class="palco" class:virado class:cheio class:proprio={!ritfer} style:--altura="{altura}px" bind:clientHeight={alto}>
   <div class="face frente">
-    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado} encaixar={cheio} bind:altura={alturaFrente} {ontocar} onampliar={(h) => (ampliada = h)} />
+    <FaceCartao cartao={visto} lado="frente" {ritfer} cores={cores.frente} ativo={!virado && !soFrente} encaixar={cheio} {teto} rodape={comPe ? Math.max(rodape, 50) : rodape} bind:altura={alturaFrente} {ontocar} onampliar={(h) => (ampliada = h)} />
+    {#if comPe}<p class="pe" class:coberto={alturaFrente > alto - 14}>{pe}</p>{/if}
   </div>
   <div class="verso">
     <div class="folha-verso">
       {#if montarVerso}
-        <FaceCartao cartao={visto} lado="verso" {ritfer} cores={cores.verso} ativo={virado} bind:altura={alturaVerso} onampliar={(h) => (ampliada = h)} onpronto={() => (versoPronto = true)} />
+        <FaceCartao cartao={visto} lado="verso" {ritfer} cores={cores.verso} ativo={virado} encaixar={cheio} bind:altura={alturaVerso} onampliar={(h) => (ampliada = h)} onpronto={() => (versoPronto = true)} />
       {/if}
     </div>
     <i class="lombada" aria-hidden="true"></i>
@@ -84,11 +91,11 @@
   .palco {
     --cor-frente: var(--frente);
     --cor-verso: var(--verso);
-    --vira: 420ms;
+    --vira: 320ms;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 16px;
     background: var(--cor-frente);
     box-shadow: var(--sombra-cartao);
     height: min(var(--altura), max(260px, calc(100dvh - 330px)));
@@ -100,17 +107,20 @@
   .palco.proprio { --cor-frente: var(--superficie); --cor-verso: var(--superficie); }
   .palco.proprio::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--linha); pointer-events: none; }
 
-  .frente { position: absolute; inset: 0 26px 0 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .frente { position: absolute; inset: 0 19px 0 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .pe { position: absolute; left: 25px; right: 20px; bottom: 16px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.3; color: var(--dobra); pointer-events: none; }
+  .coberto { visibility: hidden; }
+  @media (min-width: 45em) { .pe { left: 42px; bottom: 22px; font-size: 15px; } }
   /* a frente só some depois de coberta */
   .virado .frente { visibility: hidden; transition: visibility 0s var(--vira); }
 
-  /* a folha é 13 px mais larga que o cartão: a borda diagonal dela passa da esquerda no fim */
-  .verso { position: absolute; z-index: 2; top: -1px; bottom: -1px; left: 0; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); will-change: transform; pointer-events: none; }
-  .virado .verso { transform: translate3d(-13px, 0, 0); transition: transform var(--vira) cubic-bezier(0.32, 0.72, 0, 1); pointer-events: auto; }
-  .folha-verso { position: absolute; inset: 0; padding: 1px 1px 1px 31px; background: var(--cor-verso); }
-  .lombada { position: absolute; inset: 0 auto 0 0; width: 31px; background: var(--lombada); clip-path: polygon(0 0, 20px 0, 30px 100%, 0 100%); }
+  /* a folha é 10 px mais larga que o cartão: a borda diagonal dela passa da esquerda no fim */
+  .verso { position: absolute; z-index: 2; top: -1px; bottom: -1px; left: 0; width: calc(100% + 10px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%); transform: translate3d(calc(100% - 29px), 0, 0); will-change: transform; pointer-events: none; }
+  .virado .verso { transform: translate3d(-10px, 0, 0); transition: transform var(--vira) cubic-bezier(0.32, 0.72, 0, 1); pointer-events: auto; }
+  .folha-verso { position: absolute; inset: 0; padding: 1px 1px 1px 24px; background: var(--cor-verso); }
+  .lombada { position: absolute; inset: 0 auto 0 0; width: 24px; background: var(--lombada); clip-path: polygon(0 0, 15px 0, 23px 100%, 0 100%); }
   /* só o pedaço que aparece na pergunta: a folha inteira rosa seria um clarão à noite */
-  .dobra { position: absolute; inset: 0 auto 0 0; width: 28px; background: var(--dobra); will-change: opacity; }
+  .dobra { position: absolute; inset: 0 auto 0 0; width: 21px; background: var(--dobra); will-change: opacity; }
   .virado .dobra { opacity: 0; transition: opacity 200ms linear 40ms; }
 
   @media (prefers-reduced-motion: reduce) { .palco { --vira: 0ms; } .palco, .virado .dobra { transition: none; } }

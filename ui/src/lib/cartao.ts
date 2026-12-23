@@ -161,7 +161,7 @@ export function corpoDaFrase(html: string, largura: number, escala = 1): number 
   const base = n > 220 ? 18 : n > 130 ? 21 : n > 75 ? 24 : n > 44 ? 29 : 34;
   const maior = Math.max(1, ...texto.split(" ").map((p) => p.length));
   const amplo = largura >= 560;
-  const util = largura - (amplo ? 100 : 44);
+  const util = largura - (amplo ? 84 : 50);
   return Math.max(Math.round(16 * Math.min(1, escala)), Math.floor(Math.min(base * (amplo ? 1.36 : 1) * escala, util / (maior * 0.6))));
 }
 
@@ -335,12 +335,13 @@ export function documento(html: string, css: string, lado: "frente" | "verso", v
   // escolhido (`escala`) vale para todos: na letra do Ritfer muda o corpo; nos outros, o zoom.
   const tema = letra
     ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}
-body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:108%;letter-spacing:-.018em;text-align:left;text-wrap:pretty;align-content:${lado === "frente" ? "center" : "start"}}
+body.card{font:620 ${frase}px/1.18 Mona,system-ui,sans-serif;font-stretch:106%;letter-spacing:-.018em;text-align:left;text-wrap:balance;align-content:start}
+.ritfer-resposta{font-weight:680}
 b,strong,.cloze{color:inherit!important;font-weight:800;font-stretch:112%;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-decoration-thickness:3px;text-underline-offset:.17em;text-decoration-skip-ink:none}
-.ritfer-pergunta{font-size:${px(v.largura >= 560 ? 20 : 17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}
+.ritfer-pergunta{font-size:${px(v.largura >= 560 ? 20 : 17)}px;line-height:1.35;font-weight:520;font-stretch:100%;letter-spacing:0;text-wrap:pretty;color:${c.suave}}
 .ritfer-pergunta b,.ritfer-pergunta strong{font-weight:700;font-stretch:100%;text-decoration-thickness:2px}
 img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.pista,.sig,.exemplo{font-size:max(${px(15)}px,.62em);line-height:1.4;font-weight:520;letter-spacing:0;font-stretch:100%;opacity:1;color:${c.suave}}
-.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(${px(20)}px,.8em)}.ritfer-pt{font-size:${frase}px;line-height:1.18;font-weight:620;color:${c.texto}}.ritfer-palavra{margin-top:20px}.ritfer-palavra,.ritfer-def{font-size:${px(17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}`
+.ritfer-digitado,#typeans{text-align:left}code#typeans{display:block;font-size:max(${px(20)}px,.8em)}.ritfer-pt{font-size:1em;line-height:1.14;color:${c.texto}}.ritfer-palavra{margin-top:20px}.ritfer-palavra,.ritfer-def{font-size:${px(17)}px;line-height:1.4;font-weight:520;font-stretch:100%;letter-spacing:0;color:${c.suave}}`
     : v.ritfer
       ? `.card{background:transparent!important;color:${c.texto}!important}a{color:inherit}b,strong,.cloze{color:inherit!important}.ritfer-pergunta{color:${c.suave}}`
       : v.escuro
@@ -355,12 +356,12 @@ img,video.ritfer-video{border-radius:10px;margin:.35em 0}.frase{font-size:1em}.p
 ${letra ? `@font-face{font-family:Mona;src:url(${new URL(monaEstendida, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F}
 @font-face{font-family:Mona;src:url(${new URL(monaLatina, location.href).href}) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 ` : ""}html,body{margin:0;padding:0;background:transparent}
-body.card{--pv:${letra ? (lado === "frente" ? "32px" : "clamp(30px,12vh,90px)") : "28px"};--ph:24px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
+body.card{--pv:${letra ? 26 : 28}px;--ph:${letra ? 25 : 24}px;padding:var(--pv) var(--ph) 24px;overflow-wrap:anywhere;box-sizing:border-box;min-height:100vh;display:grid;align-content:center;margin:0}
 img{max-width:100%;height:auto;max-height:${v.imagemMax}px;object-fit:contain}
 ${!letra && escala !== 1 ? zoom(escala) : ""}
-@media (min-width:560px){body.card{--ph:${letra ? 50 : 36}px;${letra ? "" : "--pv:40px;"}padding-bottom:32px}${letra ? "" : zoom(1.2 * escala)}}
+@media (min-width:560px){body.card{--ph:${letra ? 42 : 36}px;--pv:${letra ? 38 : 40}px;padding-bottom:32px}${letra ? "" : zoom(1.2 * escala)}}
 /* cartão longo (o app marca html.longo): a pergunta fica no topo, recolhida em 2 linhas */
-html.longo body.card{--pv:28px}
+html.longo body.card{--pv:26px}
 html.longo .ritfer-pergunta{position:sticky;top:calc(-1*var(--pv));z-index:1;margin:calc(-1*var(--pv)) calc(-1*var(--ph)) 0;padding:var(--pv) var(--ph) 10px;
   background:${c.fundo};max-height:calc(2 * 1.5em + 10px + var(--pv));overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent);
@@ -388,7 +389,7 @@ video.ritfer-video{display:block;max-width:100%;max-height:${v.imagemMax}px;marg
    toque a um elemento "clicável", e o cursor de mão diz isso a ele */
 html.revelar-toque,html.revelar-toque body{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ritfer-aviso{font-size:15px;opacity:.75}
-hr#answer{border:0;height:1px;background:${c.fio};margin:22px 0}</style>
+hr#answer{border:0;height:${letra ? 0 : 1}px;background:${c.fio};margin:${letra ? "12px 0 0" : "22px 0"}}</style>
 <style>${cssComMidia(css)}</style><style>${tema}</style>
 </head><body class="${classesDoCorpo(v)}"><div class="ritfer-zoom">${corpo}</div></body></html>`;
 }

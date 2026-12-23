@@ -1,18 +1,20 @@
 <!--
-  Ritfer: a área da língua que a pessoa estuda, com três abas: Ler (a biblioteca e o leitor), Praticar (os exercícios
-  de ouvir, gramática, escrita e fala) e Trilha (capacidades em ordem, com domínio medido).
-  A aba escolhida fica guardada neste aparelho.
+  Ritfer: a área da língua que a pessoa estuda, com quatro abas: Trilha (capacidades em ordem, com domínio medido), Ler (a biblioteca e o leitor), Praticar (os exercícios
+  de ouvir, gramática, escrita e fala) e Cartões (os baralhos dela). Os cartões não dependem do pacote da língua:
+  sem ele no aparelho, a página abre neles, e as outras abas oferecem baixar.
+  A aba escolhida fica guardada neste aparelho, uma por língua.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { onMount, untrack } from "svelte";
+  import { untrack } from "svelte";
   import Ler from "./Ler.svelte";
-  import Folha from "../lib/Folha.svelte";
-  import Linguas from "../lib/lingua/Linguas.svelte";
+  import Baralhos from "./Baralhos.svelte";
   import Preparar from "../lib/lingua/Preparar.svelte";
   import { lingua } from "../lib/lingua/atual.svelte";
-  import { disponiveis } from "../lib/lingua/pacotes";
+  import { lerMaterias, materias } from "../lib/materias.svelte";
+  import { disponiveis, instalado } from "../lib/lingua/pacotes";
+  import { jaEstudava } from "../lib/lingua/migracao";
   import { parar } from "../lib/pratica/audio";
   import { aplicarVersaoNova, recarregarParaAtualizar } from "../lib/wasm";
   import type { TextoDeFora } from "../lib/idioma/textoDeFora";
@@ -27,23 +29,37 @@
   const carregarPraticar = sobDemanda(() => import("../lib/pratica/Praticar.svelte"));
   const carregarTrilha = sobDemanda(() => import("../lib/pratica/Trilha.svelte"));
 
-  type Aba = "ler" | "praticar" | "trilha";
+  type Aba = "ler" | "praticar" | "trilha" | "cartoes";
   const ABAS: { id: Aba; rotulo: string }[] = [
-    { id: "ler", rotulo: "Ler" }, { id: "praticar", rotulo: "Praticar" }, { id: "trilha", rotulo: "Trilha" },
+    { id: "trilha", rotulo: "Trilha" }, { id: "ler", rotulo: "Ler" }, { id: "praticar", rotulo: "Praticar" }, { id: "cartoes", rotulo: "Cartões" },
   ];
-  const CHAVE = "ritfer-ingles-aba";
-  let { abaInicial = null, exercicio = null, deFora = null, onrecebido }: {
+  // a primeira chave é de quando só havia inglês, e ainda diz que a pessoa já estudava (lib/lingua/migracao.ts)
+  const chave = () => `ritfer:aba:${lingua.id}`;
+  const lerAba = () => { try { return (localStorage.getItem(chave()) ?? (lingua.id === "en" ? localStorage.getItem("ritfer-ingles-aba") : null)) as Aba | null; } catch { return null; } };
+  let { abaInicial = null, exercicio = null, deFora = null, onrecebido, onestudar, onnovo, onoclusao, mudou = 0 }: {
     abaInicial?: Aba | null; exercicio?: string | null;
     /** um texto que chegou de fora (#ler=): abre direto no leitor */
     deFora?: TextoDeFora | null; onrecebido?: () => void;
+    onestudar: import("svelte").ComponentProps<typeof Baralhos>["onestudar"]; onnovo?: () => void; onoclusao?: () => void; mudou?: number;
   } = $props();
-  // com uma língua só pronta, não há o que trocar
-  let haOutras = $state(false);
-  let trocando = $state(false);
   let escolhendo = $state(false);
-  onMount(() => { void disponiveis().then((d) => (haOutras = d.some((x) => x.lingua !== lingua.id))); });
-  const guardada = (() => { try { return localStorage.getItem(CHAVE) as Aba | null; } catch { return null; } })();
-  let aba = $state<Aba>(untrack(() => (deFora ? "ler" : exercicio ? "praticar" : abaInicial)) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
+  // a língua recém-escolhida entra na lista das matérias
+  $effect(() => { if (!escolhendo) void lerMaterias().catch(() => {}); });
+  const guardada = lerAba();
+  let aba = $state<Aba>(untrack(() => (deFora ? "ler" : exercicio ? "praticar" : abaInicial)) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "trilha"));
+  /** o pacote da língua: no aparelho (ou já vindo), por baixar, ou ainda não existe para esta língua */
+  let pacote = $state<"vendo" | "aqui" | "falta" | "nenhum">("vendo");
+  $effect(() => {
+    const l = lingua.id;
+    void (async () => {
+      const aqui = !!(await instalado(l).catch(() => null)) || (await jaEstudava(l));
+      const ha = aqui || (await disponiveis()).some((d) => d.lingua === l);
+      if (l !== lingua.id) return;
+      const tem = aqui ? "aqui" : ha ? "falta" : "nenhum";
+      pacote = tem;
+      if (tem !== "aqui" && !exercicio && !deFora && !abaInicial && !guardada && (tem === "nenhum" || materias.achar(l)?.total)) aba = "cartoes";
+    })();
+  });
   /** pedido de abrir um exercício (da trilha ou de outra tela) */
   // um exercício pedido de fora (a sessão do dia, no Hoje) abre direto na aba Praticar
   const pedidoFora = untrack(() => exercicio);
@@ -54,7 +70,7 @@
   function escolher(a: Aba) {
     parar();
     aba = a;
-    try { localStorage.setItem(CHAVE, a); } catch { /* vale só agora */ }
+    try { localStorage.setItem(chave(), a); } catch { /* vale só agora */ }
   }
   function tecla(e: KeyboardEvent) {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -80,11 +96,8 @@
 
 <div class="ingles">
   <header class="faixa">
-    <div class="titulo">
-      <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}</h1>
-      {#if haOutras && !escolhendo}<button class="trocar" aria-haspopup="dialog" onclick={() => (trocando = true)}>Trocar de língua</button>{/if}
-    </div>
-    {#if !escolhendo}<div class="abas" role="tablist" aria-label={lingua.titulo}>
+    <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}</h1>
+    {#if !escolhendo && pacote !== "nenhum"}<div class="abas" role="tablist" aria-label={lingua.titulo}>
       {#each ABAS as a (a.id)}
         <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
           onclick={() => { textoDoLer = null; escolher(a.id); }} onkeydown={tecla}>{a.rotulo}</button>
@@ -92,6 +105,9 @@
     </div>{/if}
   </header>
   <div id="painel-ingles" role={escolhendo ? undefined : "tabpanel"} aria-labelledby={escolhendo ? undefined : `aba-ingles-${aba}`}>
+    {#if aba === "cartoes"}
+      <Baralhos materia={lingua.id} embutido {onestudar} {mudou} {onnovo} {onoclusao} />
+    {:else}
     <Preparar bind:escolhendo>
     {#if aba === "ler"}
       <Ler abrirTexto={textoDoLer} {deFora} {onrecebido} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
@@ -103,19 +119,13 @@
       {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{:catch}{@render semAba()}{/await}
     {/if}
     </Preparar>
+    {/if}
   </div>
 </div>
-{#if trocando}
-  <Folha titulo="Trocar de língua" onfechar={() => (trocando = false)}>
-    <Linguas onescolher={() => { parar(); pedido = null; textoDoLer = null; trocando = false; }} />
-  </Folha>
-{/if}
 
 <style>
   /* o título da área e as abas; o conteúdo começa logo abaixo */
   .faixa { max-width: 480px; margin: 0 auto; padding: 14px 22px 0; }
-  .titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-  .trocar { min-height: 44px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--linha); }
   .faixa h1 { margin: 6px 0 8px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
   .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
   /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */

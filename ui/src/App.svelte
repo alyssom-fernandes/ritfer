@@ -1,16 +1,20 @@
 <!--
-  Ritfer: casca da interface. No computador, uma barra lateral fixa com as quatro áreas (e Ajustes na engrenagem) (cada uma
-  só com o nome), o atalho para estudar e o de criar um cartão; a área da
-  direita usa a largura inteira. Rótulos curtos, sem texto miúdo explicando; o que precisa de
-  explicação tem um "?" (lib/Dica.svelte). Entre 720 e 1099 px a barra vira um trilho de ícones com rótulo;
-  no celular, uma barra embaixo, ao alcance do polegar. O estudo é modo de foco, sem a barra.
+  Ritfer: casca da interface. Três áreas: Hoje, Matérias e Progresso. Uma matéria é uma língua (com trilha, textos,
+  exercícios e cartões) ou outro assunto (os cartões dele). Buscar, criar e Ajustes ficam à mão em qualquer tela: no
+  computador, na lateral (lib/Lateral.svelte), com as matérias; no celular, buscar e Ajustes no alto e o + na barra de
+  baixo, ao alcance do polegar. O estudo é modo de foco, sem barra nenhuma.
   Sem coleção aberta, a primeira abertura oferece importar um backup do Anki ou começar do zero.
   Ctrl+K (ou "/" fora de um campo de texto) abre a paleta de ações (lib/Paleta.svelte), que começa pela busca de cartões.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
   import Marca from "./lib/Marca.svelte";
-  import Icone, { type NomeIcone } from "./lib/Icone.svelte";
+  import Icone from "./lib/Icone.svelte";
+  import Lateral from "./lib/Lateral.svelte";
+  import NovaMateria from "./lib/NovaMateria.svelte";
+  import { lerMaterias, materias } from "./lib/materias.svelte";
+  import type { DepoisDaqui, Materia, Parte, ProximoPasso } from "./lib/materias";
+  import { comVoo } from "./lib/voo";
   import Inicio from "./telas/Inicio.svelte";
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
@@ -38,20 +42,21 @@
   import Atalhos from "./lib/Atalhos.svelte";
   import { lerFragmento, limparFragmento, type TextoDeFora } from "./lib/idioma/textoDeFora";
 
-  type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
+  type Destino = "inicio" | "ler" | "baralhos" | "relatorios" | "dados" | "escuta" | "oclusao" | "ajuda";
   type Tela =
     | { nome: "carregando" }
     | { nome: "falha" }
     | { nome: "boas-vindas" }
     | { nome: "inicio"; comecar?: boolean }
-    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number; tempo?: { meta: number; antes: number } }
+    | { nome: "estudo"; meta: number; baralho: string; origem: "plano" | "baralho"; antes?: number; tempo?: { meta: number; antes: number }; materia?: string; parte?: number; virado?: boolean }
     | { nome: "dados"; secao?: string }
-    | { nome: "ler"; ex?: string; aba?: "ler" }
+    | { nome: "ler"; ex?: string; aba?: "ler" | "cartoes" }
     | { nome: "escuta"; modo?: "vencidos" | "hoje" }
     | { nome: "relatorios" }
     | { nome: "ajuda" }
     | { nome: "oclusao" }
-    | { nome: "baralhos"; buscar?: boolean; consulta?: string; opcoes?: number };
+    /** sem matéria: a lista delas; `buscar`: a busca em todos os cartões */
+    | { nome: "baralhos"; materia?: string; buscar?: boolean; consulta?: string; opcoes?: number };
   let tela = $state<Tela>({ nome: "carregando" });
   let versao = $state(0); // força recarregar a tela ao voltar a ela
   /** algo mudou por fora (um cartão criado, uma sincronização, um desfazer): a tela relê os dados
@@ -64,13 +69,14 @@
   let anteriores: Passo[] = [];
   /** Troca de tela e guarda a de antes para o voltar. O Hoje é o começo; ir a uma tela que já estava
    *  no caminho encurta o caminho; de uma sessão de estudo não se volta para dentro dela. */
+  const qual = (t: Tela) => (t.nome === "baralhos" ? `baralhos:${t.materia ?? ""}` : t.nome);
   function mostrar(nova: Tela) {
     const antes = $state.snapshot(tela) as Tela;
     const cortar = (n: number) => { for (const a of anteriores.splice(n)) a.soltar(); };
     fecharAviso();
     if (nova.nome === "inicio" || nova.nome === "boas-vindas" || nova.nome === "falha") cortar(0);
-    else if (nova.nome !== antes.nome) {
-      const ja = anteriores.findIndex((a) => a.tela.nome === nova.nome);
+    else if (qual(nova) !== qual(antes)) {
+      const ja = anteriores.findIndex((a) => qual(a.tela) === qual(nova));
       if (ja >= 0) cortar(ja);
       else if (antes.nome !== "carregando" && antes.nome !== "estudo") {
         const passo: Passo = { tela: antes, soltar: () => {} };
@@ -195,8 +201,9 @@
     { id: "novo", rotulo: "Novo cartão", grupo: "Cartões", fazer: () => (novoAberto = true) },
     { id: "escuta", rotulo: "Ouvir as revisões em voz alta", grupo: "Hoje", fazer: () => irPara("escuta") },
     { id: "hoje", rotulo: "Hoje", grupo: "Ir para", fazer: () => irPara("inicio") },
-    { id: "ingles", rotulo: `${lingua.area}: ler, praticar e trilha`, grupo: "Ir para", fazer: () => irPara("ler") },
-    { id: "baralhos", rotulo: "Baralhos e opções de cada baralho", grupo: "Ir para", fazer: () => irPara("baralhos") },
+    ...materias.lista.map((m) => ({ id: `materia:${m.id}`, rotulo: m.lingua ? `${m.nome}: trilha, ler, praticar e cartões` : m.nome, grupo: "Matérias", fazer: () => abrirMateria(m) })),
+    { id: "baralhos", rotulo: "Matérias e baralhos", grupo: "Ir para", fazer: () => irPara("baralhos") },
+    { id: "nova-materia", rotulo: "Nova matéria ou nova língua", grupo: "Matérias", fazer: () => (materiaNova = true) },
     { id: "oclusao", rotulo: "Cartão de imagem (oclusão)", grupo: "Cartões", fazer: () => irPara("oclusao") },
     { id: "relatorios", rotulo: "Progresso: quanto você lembra, próximos dias e números", grupo: "Ir para", fazer: () => irPara("relatorios") },
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
@@ -254,20 +261,32 @@
     return () => { removeEventListener("online", ligar); removeEventListener("offline", desligar); };
   });
 
-  const AREAS: { id: Area; rotulo: string; icone: NomeIcone }[] = $derived([
-    { id: "inicio", rotulo: "Hoje", icone: "hoje" },
-    { id: "ler", rotulo: lingua.area, icone: "ler" },
-    { id: "baralhos", rotulo: "Baralhos", icone: "baralhos" },
-    { id: "relatorios", rotulo: "Progresso", icone: "relatorios" },
-    { id: "dados", rotulo: "Ajustes", icone: "ajustes" },
-  ]);
-  // Ajustes saiu da cápsula e da barra de baixo: fica na engrenagem do topo (Alt+5 continua)
-  const NAVEGACAO = $derived(AREAS.filter((a) => a.id !== "dados"));
-  /** a área da navegação acesa em cada tela (a escuta é do Hoje; a oclusão, dos Baralhos) */
-  const area = $derived<Area | null>(
-    tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" ? "baralhos"
-      : (["inicio", "ler", "baralhos", "relatorios", "dados"] as string[]).includes(tela.nome) ? (tela.nome as Area) : null,
+  const AREAS = [{ id: "inicio", rotulo: "Hoje" }, { id: "baralhos", rotulo: "Matérias" }, { id: "relatorios", rotulo: "Progresso" }] as const;
+  /** a área acesa em cada tela (a escuta é do Hoje; a língua e o cartão com imagem, das Matérias) */
+  const area = $derived(
+    tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" || tela.nome === "ler" ? "baralhos"
+      : ["inicio", "baralhos", "relatorios", "dados", "ajuda"].includes(tela.nome) ? tela.nome : null,
   );
+  const materiaAberta = $derived(tela.nome === "ler" ? lingua.id : tela.nome === "baralhos" ? tela.materia ?? null : null);
+  let materiaNova = $state(false);
+  // a barra de baixo volta à matéria em que a pessoa estava, como as abas do iPhone; outro toque mostra a lista
+  const ULTIMA = "ritfer:ultima-materia";
+  const guardarUltima = (id: string) => { try { localStorage.setItem(ULTIMA, id); } catch { /* vale só agora */ } };
+  function abrirMateria(m: Pick<Materia, "id" | "lingua">, extra: Record<string, unknown> = {}) {
+    guardarUltima(m.id);
+    if (!m.lingua) { irPara("baralhos", { materia: m.id, ...extra }); return; }
+    if (m.lingua !== lingua.id || !lingua.escolhida) lingua.trocar(m.lingua);
+    irPara("ler", extra);
+  }
+  function tocarArea(id: (typeof AREAS)[number]["id"]) {
+    if (id !== "baralhos") { irPara(id); return; }
+    let ultima: string | null = null;
+    try { ultima = localStorage.getItem(ULTIMA); } catch { /* a lista */ }
+    const m = area === "baralhos" ? null : materias.achar(ultima) ?? (materias.lista.length === 1 ? materias.lista[0] : null);
+    if (m) abrirMateria(m); else { guardarUltima(""); irPara("baralhos"); }
+  }
+  // a lateral e a lista seguem o que muda por fora; o Hoje lê junto com a conta do dia
+  $effect(() => { void mexeu; void versao; if (estado?.aberta && tela.nome !== "inicio" && tela.nome !== "estudo") void lerMaterias().catch(() => {}); });
   const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando" && tela.nome !== "falha");
   // enquanto o núcleo abre, as barras já aparecem: a tela não fica vazia e nada pula de lugar quando
   // o Hoje chega. Um toque nelas antes disso vale assim que der (`cedo`)
@@ -323,10 +342,20 @@
   });
 
   // tempo: o plano por tempo (a cota é o tempo estudado hoje, em ms)
-  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }) {
-    mostrar({ nome: "estudo", meta, baralho, origem, antes, tempo });
+  function estudar(meta: number, baralho: string, origem: "plano" | "baralho", antes = 0, tempo?: { meta: number; antes: number }, mais: { materia?: string; parte?: number; virado?: boolean } = {}) {
+    aoEstudo({ nome: "estudo", meta, baralho, origem, antes, tempo, ...mais });
   }
-  function irPara(nome: Area | "escuta" | "oclusao" | "ajuda", extra: Record<string, unknown> = {}) {
+  /** Do Hoje, o cartão que já está na mesa voa até o lugar dele no estudo (lib/voo.ts). */
+  function aoEstudo(nova: Tela) {
+    const ir = () => { mostrar(nova); versao++; };
+    if (tela.nome === "inicio" && document.querySelector(".cartao-que-voa")) comVoo(ir, () => !!document.querySelector(".estudo .cartao")); else ir();
+  }
+  /** Um baralho, dentro da matéria dele. */
+  function estudarParte(m: Materia, p: Parte, virado = false) {
+    void nucleo.escolherBaralho(p.id).then(() => aoEstudo({ nome: "estudo", meta: p.n, baralho: m.nome, origem: "baralho", materia: m.id, parte: p.id, virado }))
+      .catch((e) => avisar(`${m.nome} não abriu: ${mensagem(e)}`, false));
+  }
+  function irPara(nome: Destino, extra: Record<string, unknown> = {}) {
     if (tela.nome === "carregando") { cedo = () => irPara(nome, extra); return; }
     mostrar({ nome, ...extra } as Tela);
     chegou();
@@ -344,25 +373,26 @@
     mostrar({ nome: "inicio", comecar: true });
     versao++;
   }
-  /** no fim da sessão de um baralho: o próximo que ainda tem cartões para hoje */
-  async function proximoBaralho(): Promise<{ nome: string; faltam: number; ir: () => void } | null> {
-    const { conta } = await quantoHoje();
-    const b = conta.baralhos[0];
-    if (!b || conta.plano) return null;
-    return { nome: b.nome, faltam: b.n, ir: () => {
-      void nucleo.escolherBaralho(b.id).then(() => { mostrar({ nome: "estudo", meta: b.n, baralho: b.nome, origem: "baralho" }); versao++; })
-        .catch((e) => avisar(`${b.nome} não abriu: ${mensagem(e)}`, false));
-    } };
+  /** No fim de um baralho, o que vem depois: outro da mesma matéria, que segue direto, ou a matéria seguinte, na
+   *  ordem da lista e a partir da que acabou, com a pausa antes. */
+  async function proximoPasso(): Promise<DepoisDaqui> {
+    const h = await quantoHoje(), l = await lerMaterias(h.baralhos), id = tela.nome === "estudo" ? tela.materia : undefined;
+    const nada = { passo: null as ProximoPasso | null, maisTarde: h.conta.maisTarde, feitasHoje: h.feitasHoje, msHoje: h.dias.find((d) => d.dias_atras === 0)?.ms ?? 0 };
+    if (h.conta.plano) return nada;
+    const i = l.findIndex((m) => m.id === id), daVez = l[i]?.partes.find((p) => p.n > 0);
+    if (daVez) return { ...nada, passo: { mesma: true, nome: l[i].nome, faltam: daVez.n, outras: [], ir: () => estudarParte(l[i], daVez) } };
+    const outras = [...l.slice(i + 1), ...l.slice(0, i + 1)].filter((m) => m.partes.some((p) => p.n > 0)), m = outras[0];
+    return m ? { ...nada, passo: { mesma: false, nome: m.nome, faltam: m.n, outras: outras.map((x) => ({ id: x.id, nome: x.nome, n: x.n })), ir: () => estudarParte(m, m.partes.find((p) => p.n > 0)!) } } : nada;
   }
   /** As teclas de qualquer tela com a barra, iguais às do Anki. A tela que usa uma delas para outra
    *  coisa trata antes e chama preventDefault; num exercício ou no leitor (imersão), as letras são dele. */
   function tecla(e: KeyboardEvent) {
     if (e.defaultPrevented || !comNavegacao || document.querySelector("dialog[open]")) return;
     const k = e.key.toLowerCase();
-    // Alt+1..5 trocam de área; Alt+N abre o Novo cartão
+    // Alt+1..3 trocam de área e Alt+4 abre os Ajustes; Alt+N, o Novo cartão
     if (e.altKey && !e.ctrlKey && !e.metaKey) {
       const n = Number(e.key);
-      if (n >= 1 && n <= AREAS.length) { e.preventDefault(); irPara(AREAS[n - 1].id); }
+      if (n >= 1 && n <= 4) { e.preventDefault(); if (n === 4) irPara("dados"); else tocarArea(AREAS[n - 1].id); }
       else if (k === "n") { e.preventDefault(); novoAberto = true; }
       return;
     }
@@ -378,7 +408,7 @@
     if (e.key === "/") { e.preventDefault(); paletaAberta = true; return; }
     if (e.key === "?") { e.preventDefault(); teclasAbertas = true; return; }
     if ((imersao.ativa && tela.nome !== "baralhos") || e.shiftKey) return;
-    const acao = ({ a: () => (novoAberto = true), b: () => irPara("baralhos", { buscar: true }), d: () => irPara("baralhos"),
+    const acao = ({ a: () => (novoAberto = true), n: () => (novoAberto = true), b: () => irPara("baralhos", { buscar: true }), d: () => irPara("baralhos"),
       s: () => estudarAgora(), t: () => irPara("relatorios") } as Record<string, () => void>)[k];
     if (acao) { e.preventDefault(); acao(); }
   }
@@ -429,25 +459,15 @@
 
 <div class="app" class:com-navegacao={comBarras} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comBarras}
-    <!-- no computador, uma coluna à esquerda: a marca, criar, as áreas e, no pé, ajuda e ajustes.
-         No celular e no tablet, a marca e as ações em cima e as áreas embaixo, no polegar. -->
-    <nav class="coluna" aria-label="Áreas" inert={!comBarras}>
-      <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>
-      <button class="novo" onclick={() => (novoAberto = true)} data-acao="novo">Novo cartão</button>
-      {#each NAVEGACAO as a (a.id)}
-        <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined} onclick={() => irPara(a.id)}>
-          <Icone nome={a.icone} tamanho={24} />{a.rotulo}
-        </button>
-      {/each}
-      <button class="empurra" class:ativo={tela.nome === "ajuda"} data-tela="ajuda" onclick={() => irPara("ajuda")} aria-current={tela.nome === "ajuda" ? "page" : undefined}><Icone nome="ajuda" tamanho={24} />Ajuda</button>
-      <button class:ativo={area === "dados"} data-tela="dados" onclick={() => irPara("dados")} aria-current={area === "dados" ? "page" : undefined}><Icone nome="ajustes" tamanho={24} />Ajustes</button>
-    </nav>
+    <Lateral {area} materia={materiaAberta} inerte={!comBarras} onir={irPara} onmateria={abrirMateria} onnovamateria={() => (materiaNova = true)}
+      onbuscar={() => (paletaAberta = true)} onnovo={() => (novoAberto = true)} />
     <header class="topo" inert={!comBarras}>
-      <button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>
+      {#if materiaAberta !== null || tela.nome === "ajuda"}
+        <button class="de-volta" onclick={() => { if (tela.nome === "ajuda") irPara("dados"); else { guardarUltima(""); irPara("baralhos"); } }}><Icone nome="voltar" tamanho={20} />{tela.nome === "ajuda" ? "Ajustes" : "Matérias"}</button>
+      {:else}<button class="marca" onclick={() => irPara("inicio")} aria-label="Ritfer, ir para Hoje"><Marca altura={30} /></button>{/if}
       <div class="acoes-topo">
-        <button onclick={() => (novoAberto = true)} data-acao="novo" aria-label="Novo cartão" title="Novo cartão"><Icone nome="mais" tamanho={24} /></button>
-        <button data-tela="ajuda" class:ativo={tela.nome === "ajuda"} onclick={() => irPara("ajuda")} aria-label="Ajuda" title="Dúvidas comuns e atalhos" aria-current={tela.nome === "ajuda" ? "page" : undefined}><Icone nome="ajuda" tamanho={24} /></button>
-        <button data-tela="dados" class:ativo={area === "dados"} onclick={() => irPara("dados")} aria-label="Ajustes" title="Ajustes" aria-current={area === "dados" ? "page" : undefined}><Icone nome="ajustes" tamanho={24} /></button>
+        <button data-acao="buscar" onclick={() => (paletaAberta = true)} aria-label="Buscar" title="Buscar"><Icone nome="buscar" tamanho={23} /></button>
+        <button data-tela="dados" class:ativo={area === "dados"} onclick={() => irPara("dados")} aria-label="Ajustes" title="Ajustes" aria-current={area === "dados" ? "page" : undefined}><Icone nome="ajustes" tamanho={23} /></button>
       </div>
     </header>
   {:else if tela.nome === "boas-vindas" || tela.nome === "falha"}
@@ -530,7 +550,7 @@
     {:else if tela.nome === "inicio"}
       {#key versao}
         <Inicio onestudar={estudar} onbaralhos={() => irPara("baralhos")} ondados={() => abrirAjustes("conta")} onbackups={() => abrirAjustes("dados")}
-          onouvir={() => irPara("escuta")} onler={() => irPara("ler", { aba: "ler" })} onbuscar={buscarCartoes} mudou={mexeu} onnovo={() => (novoAberto = true)}
+          onouvir={() => irPara("escuta")} onler={() => (lingua.escolhida ? irPara("ler", { aba: "ler" }) : (materiaNova = true))} onbuscar={buscarCartoes} mudou={mexeu} onnovo={() => (novoAberto = true)}
           onpraticar={(ex) => irPara("ler", { ex })}
           sincroniza={!!estado?.servidor} {online}
           comecarJa={tela.comecar} />
@@ -538,11 +558,11 @@
     {:else if tela.nome === "estudo"}
       {#key versao}
         <Estudo meta={tela.meta} baralho={tela.baralho} origem={tela.origem} antes={tela.antes ?? 0} tempo={tela.tempo} onsair={() => { irPara("inicio"); sincronizarDepois(); }}
-          onbaralhos={() => irPara("baralhos")} onouvir={() => irPara("escuta", { modo: "hoje" })} proximo={proximoBaralho} />
+          onbaralhos={() => irPara("baralhos")} onouvir={() => irPara("escuta", { modo: "hoje" })} proximo={proximoPasso} materia={tela.materia} parte={tela.parte} virado={tela.virado} />
       {/key}
     {:else if tela.nome === "baralhos"}
       {#key versao}
-        <Baralhos onestudar={estudar} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
+        <Baralhos onestudar={estudar} materia={tela.materia} onmateria={abrirMateria} onnovamateria={() => (materiaNova = true)} mudou={mexeu} focarBusca={tela.buscar} consultaInicial={tela.consulta} opcoesDe={tela.opcoes} onoclusao={() => irPara("oclusao")}
           onnovo={() => (novoAberto = true)} />
       {/key}
     {:else if tela.nome === "oclusao"}
@@ -555,7 +575,7 @@
       <Escuta modoInicial={tela.modo} onsair={() => irPara("inicio")} />
     {:else if tela.nome === "ler"}
       {#key versao}
-        <Ingles exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} />
+        <Ingles exercicio={tela.ex ?? null} abaInicial={tela.aba ?? null} deFora={lerDeFora} onrecebido={() => (lerDeFora = null)} onestudar={estudar} mudou={mexeu} onnovo={() => (novoAberto = true)} onoclusao={() => irPara("oclusao")} />
       {/key}
     {:else if tela.nome === "ajuda"}
       <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
@@ -568,13 +588,10 @@
 
   {#if comBarras}
     <nav class="abas-celular" aria-label="Áreas" inert={!comBarras}>
-      {#each NAVEGACAO as a (a.id)}
-        <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined}
-          onclick={() => irPara(a.id)}>
-          <Icone nome={a.icone} tamanho={24} />
-          <span>{a.rotulo}</span>
-        </button>
+      {#each AREAS as a (a.id)}
+        <button data-tela={a.id} class:ativo={area === a.id} aria-current={area === a.id ? "page" : undefined} onclick={() => tocarArea(a.id)}>{a.rotulo}</button>
       {/each}
+      <button class="criar" data-acao="novo" onclick={() => (novoAberto = true)} aria-label="Criar cartão"><Icone nome="mais" tamanho={22} /></button>
     </nav>
   {/if}
   <!-- dentro do .app: as peças dela são as mesmas dos Ajustes (ajustes.css) -->
@@ -596,6 +613,7 @@
     onbuscar={(t) => (t ? buscarCartoes(t) : irPara("baralhos", { buscar: true }))}
     onexercicio={(ex) => irPara("ler", { ex })} />
 {/if}
+{#if materiaNova}<NovaMateria onfechar={() => (materiaNova = false)} onpronta={(m) => abrirMateria(m)} />{/if}
 {#if novoAberto}
   <NovoCartao onfechar={(criou) => { novoAberto = false; if (criou) mudancas++; }} />
 {/if}
@@ -665,15 +683,22 @@
   .acoes-topo { display: flex; }
   .acoes-topo button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); cursor: pointer; }
   .acoes-topo button.ativo { color: var(--tinta); }
+  .de-volta { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -10px; padding: 0 12px 0 4px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 15px; font-weight: 620; cursor: pointer; }
   @media (hover: hover) { .acoes-topo button:hover { color: var(--tinta); background: var(--ritmo-suave); } }
   .topo-simples { padding: calc(20px + env(safe-area-inset-top)) 22px 0; color: var(--tinta); }
   .aviso-sync { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; width: max-content; max-width: min(92vw, 34rem); min-height: 44px; padding: 10px 16px; border: 1.5px solid var(--campo); border-radius: 12px; background: var(--folha); color: var(--tinta); font: inherit; font-size: 15px; cursor: pointer; }
 
-  .app.com-navegacao { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
-  .abas-celular { position: fixed; inset: auto 0 0 0; z-index: 6; display: grid; grid-template-columns: repeat(4, minmax(0, 140px)); justify-content: center; padding: 7px 8px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); background: var(--papel); }
-  .abas-celular button { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 52px; padding: 0; border: 0; background: none; color: var(--grafite); font-size: 13px; cursor: pointer; }
-  .abas-celular button.ativo { color: var(--tinta); font-weight: 700; }
-  .coluna { display: none; }
+  .app.com-navegacao { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  /* a barra de baixo é só palavras, com o pingo da marca sobre a área acesa; criar fica no canto do polegar */
+  .abas-celular { position: fixed; inset: auto 0 0 0; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 2px; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 16px env(safe-area-inset-bottom) 8px; border-top: 1px solid var(--linha); background: var(--papel); }
+  .abas-celular button { position: relative; min-height: 52px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: var(--grafite); font-size: 15px; font-weight: 600; cursor: pointer; }
+  .abas-celular button.ativo { color: var(--tinta); font-weight: 720; }
+  .abas-celular button.ativo::before { content: ""; position: absolute; left: 15px; top: 6px; width: 8px; height: 7px; border-radius: 1.5px; background: var(--pingo); transform: rotate(-14deg); }
+  @media (prefers-reduced-motion: no-preference) { .abas-celular button.ativo::before { animation: pinga 220ms cubic-bezier(0.2, 0, 0, 1); } @keyframes pinga { from { transform: translateY(-7px) rotate(24deg); opacity: 0; } } }
+  .abas-celular .criar { width: 48px; min-height: 44px; margin-left: auto; padding: 0; display: grid; place-items: center; background: var(--superficie-2); color: var(--tinta); }
+  .abas-celular .criar:active { transform: scale(0.95); }
+  @media (min-width: 37.5em) { .abas-celular .criar { margin-left: 24px; } }
+  @media (max-width: 21.9em) { .abas-celular button { padding: 0 10px; } .abas-celular button.ativo::before { left: 11px; } }
   /* exercício aberto: a barra sai e o espaço dela volta para o exercício */
   .app.imersivo .abas-celular { display: none; }
   @media (max-width: 68.6875em) { .app.imersivo > .topo { display: none; } }
@@ -682,22 +707,15 @@
 
   /* celular deitado: a barra vai para o lado, com os nomes, e a altura toda fica para o conteúdo */
   @media (max-width: 68.6875em) and (max-height: 28em) and (min-width: 30em) {
-    .app.com-navegacao:not(.imersivo) { padding: 0 0 0 calc(84px + env(safe-area-inset-left)); }
-    .abas-celular { inset: 0 auto 0 0; grid-template-columns: 76px; align-content: center; gap: 4px; padding: 4px 4px 4px calc(4px + env(safe-area-inset-left)); border-top: 0; border-right: 1px solid var(--linha); }
+    .app.com-navegacao:not(.imersivo) { padding: 0 0 0 calc(104px + env(safe-area-inset-left)); }
+    .abas-celular { inset: 0 auto 0 0; flex-direction: column; align-items: stretch; width: calc(104px + env(safe-area-inset-left)); height: auto; padding: 4px 4px 4px calc(4px + env(safe-area-inset-left)); border-top: 0; border-right: 1px solid var(--linha); }
+    .abas-celular button { text-align: left; } .abas-celular .criar { margin: 6px 14px 0; }
     .aviso-sync, .aviso-versao { bottom: calc(12px + env(safe-area-inset-bottom)); }
   }
 
   /* ---------------------------------------------------------------- computador: a coluna */
   @media (min-width: 68.75em) {
     .topo, .abas-celular { display: none; }
-    .app.com-navegacao, .app.com-navegacao.imersivo { padding: 0 0 0 244px; }
-    .coluna { position: fixed; inset: 0 auto 0 0; z-index: 6; width: 244px; display: flex; flex-direction: column; gap: 4px; padding: 26px 16px 20px; overflow: auto; border-right: 1px solid var(--linha); }
-    .coluna button:not(.marca) { flex: none; min-height: 50px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--grafite); font-size: 16px; text-align: left; cursor: pointer; }
-    .coluna button:not(.marca):hover { background: var(--superficie); }
-    .coluna button.ativo:not(.marca) { background: var(--superficie-2); color: var(--tinta); font-weight: 700; }
-    .coluna .marca { padding: 0 12px; margin-bottom: 14px; }
-    .coluna button.novo:not(.marca) { margin-bottom: 14px; background: var(--superficie-2); color: var(--tinta); font-weight: 660; }
-    .coluna .empurra { margin-top: auto; }
-    @media (max-height: 37.5em) { .coluna { padding-block: 14px 10px; gap: 0; } .coluna button:not(.marca) { min-height: 44px; } .coluna .marca, .coluna button.novo:not(.marca) { margin-bottom: 8px; } }
+    .app.com-navegacao, .app.com-navegacao.imersivo { padding: 0 0 0 236px; }
   }
 </style>

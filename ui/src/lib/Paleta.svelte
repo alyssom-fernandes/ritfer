@@ -35,7 +35,7 @@
   const lista = $derived.by(() => {
     const q = sem(texto.trim());
     const todas = [...acoes, ...exercicios].filter((a) => !q || sem(`${a.rotulo} ${a.grupo}`).includes(q));
-    const buscar: Acao = { id: "buscar", rotulo: q ? `Buscar cartões: “${texto.trim()}”` : "Buscar cartões", grupo: "Baralhos", fazer: () => onbuscar(texto.trim()) };
+    const buscar: Acao = { id: "buscar", rotulo: q ? `Buscar cartões: “${texto.trim()}”` : "Buscar cartões", grupo: "Cartões", fazer: () => onbuscar(texto.trim()) };
     return [buscar, ...todas].slice(0, 12);
   });
   $effect(() => { void texto; escolhida = 0; });

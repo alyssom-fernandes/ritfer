@@ -3,6 +3,7 @@
 // texto mais longa (em caracteres) e uma captura. Grava medidas.json e as capturas na PASTA.
 // Uso: node tools/medir.mjs PASTA [URL] [tema: dark|light]
 // Precisa do Vite e do servidor_dev com a coleção de demonstração (restaura um backup no fim).
+import { irPara } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -95,7 +96,7 @@ for (const f of formatos) {
   /** vai a uma tela pela navegação (data-tela no desenho novo; o texto do botão no antigo) */
   const ir = async (tela, texto) => {
     const novo = await pg.$(`[data-tela="${tela}"]:visible`);
-    if (novo) await novo.click();
+    if (novo || tela === "ler") await irPara(pg, tela);
     else await pg.click(`nav button:has-text('${texto}')`);
     await espera(500);
   };

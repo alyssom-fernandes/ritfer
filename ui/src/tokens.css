@@ -392,3 +392,10 @@ button.errada::after { content: "✕"; color: var(--quase-texto); }
 .peca.feita { background: var(--grafite); transform: rotate(var(--g, 0deg)); }
 .peca.k1 { background: var(--nota-1); border-color: var(--nota-1); }
 .peca.agora { background: var(--marca); border-color: var(--marca); }
+
+/* o voo do cartão entre duas telas (lib/voo.ts): só ele viaja; o resto troca num piscar */
+.voando .cartao-que-voa { view-transition-name: cartao; }
+::view-transition { pointer-events: none; }
+::view-transition-group(cartao) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition-old(cartao), ::view-transition-new(cartao) { height: 100%; object-fit: cover; object-position: 0 0; border-radius: 16px; overflow: clip; animation-duration: 180ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }

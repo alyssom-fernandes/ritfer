@@ -1,8 +1,7 @@
-<!-- Hoje: um cartão com tudo o que há para hoje (lib/conta.ts: novos no limite, aprendendo e para
-     rever, no total e em cada baralho), o que o limite segurou, com como liberar, e, só para quem
-     escolheu, a cota do plano de atrasados. Depois, a semana com a sequência pequena embaixo e o que vem
-     depois das revisões. O ano de estudo, o recorde e o total ficam em Progresso; a árvore
-     inteira, com a busca, em Baralhos. -->
+<!-- Hoje: o que há para estudar, numa tela. O título diz quantos cartões e quanto tempo; o cartão torto é a
+     primeira pergunta de verdade, e tocar nele começa; embaixo, um monte por matéria (lib/materias.ts), com o que
+     ela tem para hoje. A conta é a de lib/conta.ts. Rolando: o que o limite segurou, o que vem depois dos cartões e
+     os próximos dias. O ano de estudo, o recorde e o total ficam em Progresso; os baralhos, em Matérias. -->
 <script lang="ts">
   import { lingua } from "../lib/lingua/atual.svelte";
   import { onMount, tick, untrack } from "svelte";
@@ -13,7 +12,12 @@
   import Icone from "../lib/Icone.svelte";
   import Chama from "../lib/Chama.svelte";
   import Carga from "../lib/Carga.svelte";
-  import { nucleo, type Saude } from "../lib/nucleo";
+  import Monte from "../lib/Monte.svelte";
+  import PalcoCartao from "../lib/PalcoCartao.svelte";
+  import { lerMaterias, materias } from "../lib/materias.svelte";
+  import { buscaDaMateria, type Materia } from "../lib/materias";
+  import { textoDaPergunta } from "../lib/textoDoCartao";
+  import { navegador, nucleo, type Baralho, type Cartao, type Saude } from "../lib/nucleo";
   import { contaDoPlano, lerHabito, HABITO_PADRAO, type Habito } from "../lib/habito";
   import { recomendacaoAgora } from "../lib/pratica/catalogo";
   import { vencidos as destaquesVencidos } from "../lib/pratica/destaques";
@@ -24,7 +28,7 @@
   import { atualizarLembrete } from "../lib/lembrete";
 
   let { onestudar, onbaralhos, ondados, onbackups, onouvir, onler, onpraticar, onnovo, onbuscar, mudou = 0, comecarJa = false, sincroniza = false, online = true }: {
-    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: { meta: number; antes: number }) => void;
+    onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: { meta: number; antes: number }, mais?: { materia?: string; parte?: number; virado?: boolean }) => void;
     onbaralhos: () => void;
     ondados: () => void;
     /** abre Ajustes, Dados e backups (a saída quando a coleção não abre) */
@@ -61,8 +65,8 @@
     ["Como funciona um cartão?", "Você lê a pergunta, tenta lembrar, mostra a resposta e diz como foi."],
     ["O que fazer quando não lembro a resposta?", "Aperte De novo: o cartão volta daqui a pouco, até ficar firme."],
     ["Quando um cartão volta?", "Perto do dia em que você o esqueceria. Quanto mais você acerta, mais longe fica a próxima revisão."],
-    ["Como crio um cartão?", "No + do topo (Novo cartão): a pergunta na frente e a resposta no verso."],
-    [`Como transformo palavras em ${lingua.nome} em cartões?`, `Em ${lingua.titulo}, abra um texto na aba Ler, toque na palavra e em Criar o cartão.`],
+    ["Como crio um cartão?", "No +: a pergunta na frente e a resposta no verso."],
+    [`Como transformo palavras em ${lingua.nome} em cartões?`, `Em Matérias, ${lingua.titulo}, abra um texto em Ler, toque na palavra e em Criar o cartão.`],
     ["Como estudo também no celular?", "Em Ajustes, entre com uma conta do AnkiWeb. A mesma conta serve para o Anki e o AnkiDroid."],
   ];
 
@@ -183,8 +187,12 @@
       if (l.plano && !l.conta.plano) await gravarPlanoDeAtrasados({ ...l.plano, modo: "tudo" }).catch(() => {}); // acabaram os atrasados
       else if (l.plano && l.plano.inicio_dia === undefined) await gravarPlanoDeAtrasados({ ...l.plano, inicio_dia: l.resumo.dia_do_anki }).catch(() => {});
       void liberar.then(async (x) => { if (x?.liberados) hoje = await quantoHoje(); }).catch(() => {});
+      const ms = await lerMaterias(l.baralhos).catch(() => [] as Materia[]);
       hoje = l;
       const r = l.resumo;
+      void verPrimeiro().catch(() => {});
+      if (l.feitasHoje) void Promise.all(ms.filter((m) => !m.n && m.total).map(async (m) => [m.id, (await nucleo.buscar(`rated:1 ${buscaDaMateria(m)}`, 1)).total] as const))
+        .then((x) => (feitosDe = Object.fromEntries(x))).catch(() => {});
       void verProximos().catch(() => {});
       nucleo.saude().then((x) => (saude = x)).catch(() => {});
       lerHabito().then(async (x) => { habito = x; contaData = await contaDoPlano(x).catch(() => null); }).catch(() => {});
@@ -222,17 +230,55 @@
   let nome = $state(lerObjetivo()?.nome ?? "");
   $effect(() => { if (conta) atualizarEmblema(conta.total); });
 
-  const folha = (b: { nome: string }) => b.nome.split("::").at(-1)!;
-  /** o baralho por onde a sessão começa: o atual, se tem algo para hoje, ou o que tem mais */
-  const primeiro = $derived(conta?.baralhos.find((b) => b.id === hoje!.atual) ?? conta?.baralhos[0] ?? null);
+  // ---- as matérias de hoje, na ordem em que a sessão passa por elas
+  const contem = (b: Baralho, id: number): boolean => b.id === id || b.filhos.some((f) => contem(f, id));
+  /** a matéria da vez: no começo do dia, a primeira da lista; depois, a que ficou pela metade ou a seguinte */
+  const ordem = $derived.by((): Materia[] => {
+    const l = materias.lista, com = l.filter((m) => m.n > 0);
+    if (conta?.plano || !hoje || !com.length) return [];
+    const i = feitasHoje ? l.findIndex((m) => m.partes.some((p) => contem(p.baralho, hoje!.atual))) : -1;
+    if (i < 0) return com;
+    return [...l.slice(i), ...l.slice(0, i)].filter((m) => m.n > 0);
+  });
+  const daVez = $derived(ordem[0] ?? null);
+  const parteDe = (m: Materia) => m.partes.find((p) => p.n > 0 && hoje && contem(p.baralho, hoje.atual)) ?? m.partes.find((p) => p.n > 0) ?? null;
+  let feitosDe = $state<Record<string, number>>({});
+  /** o que já acabou hoje continua à vista, com o monte batido */
+  const feitas = $derived(conta?.plano ? [] : materias.lista.filter((m) => !m.n && feitosDe[m.id]).map((m) => ({ id: m.id, nome: m.nome, feitos: feitosDe[m.id] })));
+  /** quantos traços cada monte desenha: com muitas matérias, a lista fica mais baixa */
+  const tracos = $derived([8, 8, 6, 5][ordem.length + feitas.length] ?? (ordem.length + feitas.length > 6 ? 2 : 3));
+
+  /** o cartão que abre a sessão: a primeira pergunta da fila de verdade */
+  let primeiroCartao = $state.raw<Cartao | null>(null);
+  let assunto = $state("");
+  /** a tela larga, em que o cartão fica ao lado do dia e mostra a tecla que vira */
+  let largo = $state(false);
+  $effect(() => { const m = matchMedia("(min-width: 60em)"), ver = () => (largo = m.matches); ver(); m.addEventListener("change", ver); return () => m.removeEventListener("change", ver); });
+  let vez = 0;
+  async function verPrimeiro() {
+    const minha = ++vez, m = daVez, p = m && parteDe(m);
+    if (!m || !p || conta?.plano) { primeiroCartao = null; assunto = ""; return; }
+    if (hoje!.atual !== p.id) await nucleo.escolherBaralho(p.id);
+    const c = (await nucleo.fila()).cartao;
+    if (minha !== vez) return;
+    const nomeDe = (b: Baralho, id: number): string | null => { if (b.id === id) return b.nome.split("::").at(-1)!; for (const f of b.filhos) { const n = nomeDe(f, id); if (n) return n; } return null; };
+    const n = c?.baralho ? nomeDe(p.baralho, c.baralho) : null;
+    assunto = n && n !== m.nome ? n : "";
+    primeiroCartao = c;
+  }
+  /** a pergunta de um dos cartões que voltam amanhã, quando hoje já acabou */
+  let deAmanha = $state("");
+  $effect(() => {
+    if (!conta?.feito || deAmanha) return;
+    navegador.buscarPagina("prop:due=1 -is:suspended", 0, 6, { coluna: "vencimento" }).then((r) => {
+      deAmanha = r.itens.map((i) => textoDaPergunta(i.pergunta)).find((t) => t.length > 3) ?? "";
+    }).catch(() => {});
+  });
   const contar = (n: number, s1: string, sn: string) => `${numero.format(n)} ${n === 1 ? s1 : sn}`;
-  const juntar = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} e ${l.at(-1)}` : l[0] ?? "");
-  type Dia = { titulo: string; sub: string; onde?: string; botao?: string; meta: number; tempo?: { meta: number; antes: number } };
+  type Dia = { titulo: string; sub: string; botao?: string; meta: number; tempo?: { meta: number; antes: number } };
   /** o cartão do dia: o que ele diz e o que o botão faz */
   const dia = $derived.by((): Dia | null => {
     if (!conta || !hoje) return null;
-    const partes = juntar([conta.rever && `${numero.format(conta.rever)} para rever`, conta.aprendendo && `${numero.format(conta.aprendendo)} aprendendo`,
-      conta.novos && contar(conta.novos, "novo", "novos")].filter(Boolean) as string[]);
     // Plano por tempo: a cota é o tempo estudado hoje, contado enquanto se estuda; o baralho do
     // plano leva cartões de sobra para o tempo (1,5 vez o que cabe no seu ritmo), e a sessão fecha
     // pelo relógio.
@@ -243,17 +289,12 @@
         ? { titulo: `${contar(hoje.plano!.minutos, "minuto", "minutos")} para hoje`, sub: "O tempo conta enquanto você estuda.", botao: "Estudar", meta: lote, tempo: { meta, antes } }
         : { titulo: m === 1 ? "Falta 1 minuto" : `Faltam ${m} minutos`, sub: `Você já estudou ${contar(Math.floor(antes / 60_000), "minuto", "minutos")} hoje.`, botao: "Continuar", meta: lote, tempo: { meta, antes } };
     }
-    if (conta.total) {
-      const varios = !conta.plano && conta.baralhos.length > 1;
-      const l = conta.baralhos, resto = l.length > 4 ? l.slice(3).reduce((s, b) => s + b.n, 0) : 0;
-      return {
-        titulo: !feitasHoje ? `${contar(conta.total, "cartão", "cartões")} para hoje` : conta.total === 1 ? "Falta 1 cartão" : `Faltam ${numero.format(conta.total)} cartões`,
-        sub: `${partes}. Cerca de ${conta.minutos} min.`,
-        onde: varios ? `${juntar([...l.slice(0, resto ? 3 : 4).map((b) => `${numero.format(b.n)} em ${folha(b)}`), ...(resto ? [`${numero.format(resto)} em outros ${l.length - 3}`] : [])])}.` : undefined,
-        botao: varios ? `Começar por ${folha(primeiro!)}` : feitasHoje ? "Continuar" : "Estudar",
-        meta: conta.plano && conta.rever ? conta.rever : primeiro?.n ?? conta.total,
-      };
-    }
+    if (conta.total) return {
+      titulo: !feitasHoje ? `${contar(conta.total, "cartão", "cartões")} para hoje` : conta.total === 1 ? "Falta 1 cartão" : `Faltam ${numero.format(conta.total)} cartões`,
+      sub: `Cerca de ${conta.minutos} min.`,
+      botao: feitasHoje ? "Continuar" : "Começar",
+      meta: conta.plano && conta.rever ? conta.rever : daVez?.n ?? conta.total,
+    };
     // o que está aprendendo ainda volta: o dia não acabou
     if (conta.maisTarde) return { titulo: "Feito por agora", sub: `${contar(conta.maisTarde, "cartão volta", "cartões voltam")} ainda hoje.`, meta: 0 };
     // com plano, o resto dos atrasados está à mão para quem quer seguir
@@ -320,12 +361,28 @@
     }
   }
 
+  /** a matéria inteira: o baralho da vez, e os outros dela em seguida, sem pausa */
+  async function estudarMateria(m: Materia, virado = false) {
+    const p = parteDe(m);
+    if (!p || comecando) return;
+    comecando = true;
+    avisoPlano = "";
+    try {
+      await nucleo.escolherBaralho(p.id);
+      onestudar(m.n, m.nome, "baralho", 0, undefined, { materia: m.id, parte: p.id, virado });
+    } catch (e) {
+      avisoPlano = `${m.nome} não abriu: ${e instanceof Error ? e.message : e}`;
+    } finally {
+      comecando = false;
+    }
+  }
+
   // sem plano, a sessão é a de um baralho, com tudo o que ele tem para hoje; com o plano, um baralho
   // filtrado com a cota que falta (escopo 17.2)
   async function comecar(meta: number, tempo?: { meta: number; antes: number }) {
     if (comecando || !conta) return;
     if (!conta.plano || (!tempo && conta.total && !conta.rever)) {
-      if (primeiro) await estudarBaralho(primeiro, primeiro.n);
+      if (daVez) await estudarMateria(daVez);
       return;
     }
     comecando = true;
@@ -334,7 +391,7 @@
       const r = await nucleo.planoAplicar(meta);
       if (r.encerrado) {
         comecando = false;
-        if (primeiro) return await estudarBaralho(primeiro, primeiro.n);
+        if (daVez) return await estudarMateria(daVez);
         avisoPlano = "Nada vencido agora. As próximas revisões aparecem amanhã.";
         return;
       }
@@ -349,11 +406,12 @@
     }
   }
 
+  // Enter começa; Espaço começa já com a resposta, porque a pergunta está à vista. O foco no título (onde
+  // ele fica ao chegar na tela) também conta como nenhum botão em foco
   function tecla(e: KeyboardEvent) {
-    if (e.key === "Enter" && !e.repeat && document.activeElement === document.body) {
-      e.preventDefault();
-      (document.querySelector(".comecar") as HTMLButtonElement | null)?.click();
-    }
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || (document.activeElement !== document.body && document.activeElement?.tagName !== "H1")) return;
+    if (e.key === "Enter") { e.preventDefault(); (document.querySelector(".comecar") as HTMLButtonElement | null)?.click(); }
+    else if (e.key === " " && daVez && primeiroCartao && !ritmoAberto) { e.preventDefault(); void estudarMateria(daVez, true); }
   }
 </script>
 
@@ -387,104 +445,128 @@
     </div>
   </div>
 {:else if resumo}
-  <div class="hoje">
-    <div class="agora">
-      <!-- só o que pede atenção: sem internet é uso normal, e "sincronizado" fica em Ajustes -->
-      {#if sincroniza && !online}
-        <p class="faixa">Sem internet. Pode estudar; sincroniza depois.</p>
-      {:else if sincroniza && falhou}
-        <p class="faixa">A última sincronização não terminou. <button class="elo" onclick={ondados}>Ver</button></p>
-      {:else if sincroniza && ultimaSync === null}
-        <p class="faixa">Ainda não sincronizou neste aparelho. <button class="elo" onclick={ondados}>Ver</button></p>
-      {/if}
-      {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
-        <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if conta && conta.total > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
-      {:else if habito.porque}
-        <p class="recado">{habito.porque}</p>
-      {/if}
+  <div class="hoje" class:com-cartoes={!!daVez || !!conta?.plano} class:livre={!dia?.botao}>
+    <div class="agora" class:muitas={ordem.length > 3}>
+      <div class="dia">
+        <!-- só o que pede atenção: sem internet é uso normal, e "sincronizado" fica em Ajustes -->
+        {#if sincroniza && !online}
+          <p class="faixa">Sem internet. Pode estudar; sincroniza depois.</p>
+        {:else if sincroniza && falhou}
+          <p class="faixa">A última sincronização não terminou. <button class="elo" onclick={ondados}>Ver</button></p>
+        {:else if sincroniza && ultimaSync === null}
+          <p class="faixa">Ainda não sincronizou neste aparelho. <button class="elo" onclick={ondados}>Ver</button></p>
+        {/if}
+        <h1 tabindex="-1">{dia?.titulo ?? "Tudo em dia"}</h1>
+        <p class="sub">{#if dia}{dia.sub}{:else if voltamAmanha === 0}Amanhã também está livre.{:else if voltamAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} {contar(voltamAmanha, "cartão", "cartões")}.{/if}
+          {#if dia && !dia.botao && voltamAmanha && conta?.feito && !deAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} {contar(voltamAmanha, "cartão", "cartões")}.{/if}
+          {#if conta?.oferecePlano}{numero.format(conta.atrasados)} estão atrasados. <button class="elo" onclick={() => (ritmoAberto = true)}>Fazer aos poucos</button>{/if}</p>
+        {#if (resumo.dias_sem_estudar ?? 0) >= 3 && feitasHoje === 0}
+          <p class="recado">Bom te ver de volta{nome ? `, ${nome}` : ""}.{#if conta && conta.total > habito.meta}{" "}Se hoje estiver corrido, {habito.meta} {habito.meta === 1 ? "cartão já vale a pena" : "cartões já valem a pena"}.{/if}</p>
+        {:else if habito.porque}
+          <p class="recado">{habito.porque}</p>
+        {/if}
+        {#if avisoPlano}<p class="recado" role="status">{avisoPlano}</p>{/if}
+      </div>
 
-      {#if dia}
-        <div class="heroi">
-          <i class="monte" aria-hidden="true"></i><i class="monte perto" aria-hidden="true"></i>
-          <div class="cartao">
-            <h1 tabindex="-1">{dia.titulo}</h1>
-            <p>{dia.sub}{#if dia.onde}<span class="onde">{dia.onde}</span>{/if}</p>
-            {#if dia.botao}<button class="comecar" disabled={comecando} aria-busy={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}><span>{comecando ? "Abrindo…" : dia.botao}</span> <kbd>Enter</kbd></button>
-            {:else if voltamAmanha && conta?.feito}<p class="amanha">Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} {contar(voltamAmanha, "cartão", "cartões")}.</p>{/if}
-          </div>
+      <!-- a semana e, na mesma linha, os dias seguidos. Com a sequência em zero, nada aparece (a quebra
+           não se destaca); o recorde, as folgas e o total ficam em Progresso. No celular, só as peças -->
+      <div class="ritmo">
+        <div class="semana-linha">
+          <ul class="semana" aria-label="Sua semana">
+            {#each semana as d (d.dia)}
+              <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
+                <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span><span class="qual">{d.nome}</span><span class="so-leitor">{rotuloDia[d.estado]}</span>
+              </li>
+            {/each}
+          </ul>
+          {#if mostrarSeq && seq && seq.dias > 0}
+            <p class="seguidos"><b><Chama acesa={seq.hojeFeito} />{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}{seq.hojeFeito ? "" : ", hoje ainda sem estudo"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
+          {/if}
         </div>
-      {:else}
-        <div class="em-dia">
-          <h1 tabindex="-1">Tudo em dia</h1>
-          {#if voltamAmanha !== null}<p>{#if voltamAmanha}Amanhã {voltamAmanha === 1 ? "volta" : "voltam"} <b>{numero.format(voltamAmanha)} {voltamAmanha === 1 ? "cartão" : "cartões"}</b>.{:else}Amanhã também está livre.{/if}</p>{/if}
-        </div>
-      {/if}
-      {#if avisoPlano}<p class="recado" role="status">{avisoPlano}</p>{/if}
-      {#if conta?.novosSegurados}
-        <div class="atraso"><span>{conta.novosSegurados === 1 ? "Mais 1 novo espera" : `Mais ${numero.format(conta.novosSegurados)} novos esperam`}</span><button class="elo" disabled={liberando} onclick={() => liberarHoje("novos")}>Liberar hoje</button></div>
-      {/if}
-      {#if conta?.revisoesSeguradas}
-        <div class="atraso"><span>{conta.revisoesSeguradas === 1 ? "Mais 1 para rever espera" : `Mais ${numero.format(conta.revisoesSeguradas)} para rever esperam`}</span><button class="elo" disabled={liberando} onclick={() => liberarHoje("revisoes")}>Liberar hoje</button></div>
-      {/if}
-      {#if conta?.plano}
-        <div class="atraso"><span>{#if conta.plano.diasRestantes}Sem atrasados por volta de <b>{quando(conta.plano.diasRestantes)}</b>{:else}Neste ritmo os atrasados não diminuem{/if}</span><button class="elo" onclick={() => (ritmoAberto = true)}>Ajustar</button></div>
-      {:else if conta?.oferecePlano}
-        <div class="atraso"><span>{numero.format(conta.atrasados)} atrasados: tudo hoje são cerca de {minutosDe(conta.atrasados, resumo.media_ms_resposta)} min</span><button class="elo" onclick={() => (ritmoAberto = true)}>Fazer aos poucos</button></div>
-      {/if}
-
-      <!-- a semana e, na mesma linha, os dias seguidos: um número com o rótulo na altura dos dias,
-           sem frase. Com a sequência em zero, nada aparece (a quebra não se destaca); o recorde, as
-           folgas e o total ficam em Progresso. -->
-      <div class="semana-linha">
-        <ul class="semana" aria-label="Sua semana">
-          {#each semana as d (d.dia)}
-            <li class:e-hoje={d.hoje} class:parada={d.estado === "parado" || d.estado === "espera"} class:descanso={d.estado === "descanso"}>
-              <span class="peca" class:cheia={d.estado === "estudado"} class:guardada={d.estado === "folga" || d.estado === "volta"}></span>{d.nome}<span class="so-leitor">{rotuloDia[d.estado]}</span>
-            </li>
-          {/each}
-        </ul>
-        {#if mostrarSeq && seq && seq.dias > 0}
-          <p class="seguidos"><b><Chama acesa={seq.hojeFeito} />{seq.dias.toLocaleString("pt-BR")}<span class="so-leitor"> {seq.dias === 1 ? "dia" : "dias"}{seq.hojeFeito ? "" : ", hoje ainda sem estudo"}</span></b><span>{seq.dias === 1 ? "seguido" : "seguidos"}</span></p>
+        <!-- o que pede algo hoje (a sequência à espera) ou a meta da semana, que as peças não dizem -->
+        <p class="semana-diz" class:pede={!!(esperaTexto || daVolta)}>{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
+        {#if contaData && habito.data}
+          <p class="semana-diz data">{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia` : ""}.</p>
         {/if}
       </div>
-      <!-- embaixo da semana, uma linha curta: o que pede algo hoje (a sequência à espera) ou a meta
-           da semana, que as peças não dizem. A data do plano, quando há, vem numa linha própria. -->
-      <p class="semana-diz">{#if esperaTexto || daVolta}{esperaTexto || daVolta}{:else if diasSemana >= metaSemana}Meta da semana feita.{:else}Meta da semana: <b>{diasSemana} de {metaSemana} dias</b>.{/if}</p>
-      {#if contaData && habito.data}
-        <p class="semana-diz data">{habito.data.oque || "A data"} {contaData.dias === 0 ? "é hoje" : `em ${contaData.dias} ${contaData.dias === 1 ? "dia" : "dias"}`}{contaData.novos ? `: ${contaData.porDia} novos por dia` : ""}.</p>
+
+      <!-- a mesa: o cartão que abre a sessão, torto porque está para sair do monte -->
+      {#if dia?.botao}
+        <div class="mesa">
+          <div class="torto cartao-que-voa">
+            {#if primeiroCartao}<PalcoCartao cartao={primeiroCartao} revelado={false} cheio soFrente teto={largo ? 54 : 38} rodape={largo ? 52 : 26} pe={assunto} />
+            {:else}<div class="liso"><p>{conta?.plano ? "Os atrasados, um pouco por dia" : ""}</p></div>{/if}
+          </div>
+          <button class="tocar" tabindex="-1" aria-hidden="true" disabled={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}></button>
+          {#if primeiroCartao && !conta?.plano}<p class="vira-ja" aria-hidden="true">Mostrar resposta <kbd>Espaço</kbd></p>{/if}
+        </div>
+      {:else if deAmanha}
+        <div class="amanha"><p>{(voltamAmanha ?? 0) > 1 ? `Amanhã voltam ${numero.format(voltamAmanha!)}. Um deles:` : "Volta amanhã"}</p><div class="vazado">{deAmanha}</div></div>
+      {/if}
+
+      {#if ordem.length || feitas.length}
+        <ul class="montes" aria-label="Matérias de hoje">
+          {#each ordem as m, i (m.id)}
+            <li><button class="linha" class:junto={!i && !!dia?.botao} data-materia={m.id} disabled={comecando} onclick={() => estudarMateria(m)}>
+              <Monte n={m.n} max={tracos} semente={i + 1} />
+              <span class="txt"><b>{m.nome}</b>{#if ordem.length > 1 || feitas.length}<span>{contar(m.n, "cartão", "cartões")}<i>, {minutosDe(m.n, resumo.media_ms_resposta)} min</i></span><Icone nome="seta" tamanho={16} />{/if}</span>
+            </button></li>
+          {/each}
+          {#each feitas as m, i (m.id)}
+            <li><div class="linha feita">
+              <Monte n={m.feitos} max={tracos} semente={i + 20} feito />
+              <span class="txt"><b>{m.nome}</b><span>{contar(m.feitos, "feito", "feitos")}</span></span>
+            </div></li>
+          {/each}
+        </ul>
+      {/if}
+
+      {#if dia?.botao}
+        <div class="ir"><button class="comecar" disabled={comecando} aria-busy={comecando} onclick={() => comecar(dia!.meta, dia!.tempo)}><span>{comecando ? "Abrindo…" : dia.botao}</span> <kbd>Enter</kbd></button></div>
       {/if}
     </div>
 
     <div class="depois">
-      {#if novosRapido}
-        <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
-          Você começou {numero.format(novosRapido.novos)} novos em 7 dias. Se o tempo for curto, diminua os novos por dia.</aside>
-      {:else if saude?.aviso}
-        <aside class="conselho"><strong>O “Difícil” parece fazer o papel do “De novo”</strong>
-          Depois de um “Difícil”, a revisão seguinte passou em {pct(saude.passou_depois_dificil)}; depois de um “Bom”, em {pct(saude.passou_depois_bom)}. Se não lembrou, use “De novo”.</aside>
-      {/if}
-      <h2>Depois dos cartões</h2>
-      <ul class="linhas">
-        {#if erradosHoje && onbuscar}
-          <li><button onclick={() => onbuscar("rated:1:1 -is:suspended")}><span>{erradosHoje === 1 ? "Repassar o que você errou hoje" : `Repassar os ${erradosHoje} que você errou hoje`}</span><Icone nome="seta" tamanho={18} /></button></li>
+      <div class="coluna-1">
+        {#if conta?.novosSegurados}
+          <div class="atraso"><span>{conta.novosSegurados === 1 ? "Mais 1 novo espera" : `Mais ${numero.format(conta.novosSegurados)} novos esperam`}</span><button class="elo" disabled={liberando} onclick={() => liberarHoje("novos")}>Liberar hoje</button></div>
         {/if}
-        {#if recomendada && onpraticar}
-          <li><button onclick={() => onpraticar(recomendada!.ex)}><span>{recomendada.titulo}<em>{recomendada.motivo}</em></span><small>{recomendada.min} min</small></button></li>
+        {#if conta?.revisoesSeguradas}
+          <div class="atraso"><span>{conta.revisoesSeguradas === 1 ? "Mais 1 para rever espera" : `Mais ${numero.format(conta.revisoesSeguradas)} para rever esperam`}</span><button class="elo" disabled={liberando} onclick={() => liberarHoje("revisoes")}>Liberar hoje</button></div>
         {/if}
-        {#if destaquesHoje && onpraticar}
-          <li><button onclick={() => onpraticar("destaques")}><span>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</span><Icone nome="seta" tamanho={18} /></button></li>
+        {#if conta?.plano}
+          <div class="atraso"><span>{#if conta.plano.diasRestantes}Sem atrasados por volta de <b>{quando(conta.plano.diasRestantes)}</b>{:else}Neste ritmo os atrasados não diminuem{/if}</span><button class="elo" onclick={() => (ritmoAberto = true)}>Ajustar</button></div>
         {/if}
-        {#if onouvir}<li><button onclick={onouvir}><span>Ouvir as revisões em voz alta</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
-        {#if onler}<li><button onclick={onler}><span>{lingua.escolhida ? `Ler um texto em ${lingua.nome}` : "Estudar uma língua"}</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
-      </ul>
+        {#if novosRapido}
+          <aside class="conselho"><strong>Muitos cartões novos nesta semana</strong>
+            Você começou {numero.format(novosRapido.novos)} novos em 7 dias. Se o tempo for curto, diminua os novos por dia.</aside>
+        {:else if saude?.aviso}
+          <aside class="conselho"><strong>O “Difícil” parece fazer o papel do “De novo”</strong>
+            Depois de um “Difícil”, a revisão seguinte passou em {pct(saude.passou_depois_dificil)}; depois de um “Bom”, em {pct(saude.passou_depois_bom)}. Se não lembrou, use “De novo”.</aside>
+        {/if}
+        <h2>Depois dos cartões</h2>
+        <ul class="linhas">
+          {#if erradosHoje && onbuscar}
+            <li><button onclick={() => onbuscar("rated:1:1 -is:suspended")}><span>{erradosHoje === 1 ? "Repassar o que você errou hoje" : `Repassar os ${erradosHoje} que você errou hoje`}</span><Icone nome="seta" tamanho={18} /></button></li>
+          {/if}
+          {#if recomendada && onpraticar}
+            <li><button onclick={() => onpraticar(recomendada!.ex)}><span>{recomendada.titulo}<em>{recomendada.motivo}</em></span><small>{recomendada.min} min</small></button></li>
+          {/if}
+          {#if destaquesHoje && onpraticar}
+            <li><button onclick={() => onpraticar("destaques")}><span>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</span><Icone nome="seta" tamanho={18} /></button></li>
+          {/if}
+          {#if onouvir}<li><button onclick={onouvir}><span>Ouvir as revisões em voz alta</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
+          {#if onler}<li><button onclick={onler}><span>{lingua.escolhida ? `Ler um texto em ${lingua.nome}` : "Estudar uma língua"}</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
+        </ul>
+        {#if !sincroniza}
+          <p class="so-aqui">Os cartões estão só neste aparelho. <button class="elo" onclick={ondados}>Ligar a sincronização</button></p>
+        {/if}
+      </div>
       {#if proximos.length}
         <div class="so-largo">
           <h2>Próximos sete dias</h2>
           <Carga dias={proximos} />
         </div>
-      {/if}
-      {#if !sincroniza}
-        <p class="so-aqui">Os cartões estão só neste aparelho. <button class="elo" onclick={ondados}>Ligar a sincronização</button></p>
       {/if}
     </div>
   </div>
@@ -496,70 +578,84 @@
 {/if}
 
 <style>
-  .hoje { max-width: 480px; margin: 0 auto; padding: 14px 22px 26px; }
-  .recado { margin: 0 0 18px; font-size: 16px; color: var(--grafite); text-wrap: pretty; }
+  .hoje { --lado: 20px; max-width: 480px; margin: 0 auto; padding: 0 var(--lado) 28px; }
+  /* a primeira tela inteira: o cartão ocupa o que sobra entre o título e as matérias */
+  .agora { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(168px, 1fr) auto auto; }
+  .com-cartoes .agora { min-height: calc(100dvh - 124px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .dia { grid-area: 1 / 1; padding-top: 14px; }
+  h1 { margin: 0; font-size: clamp(38px, 11.4vw, 46px); line-height: 1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
+  .sub { margin: 10px 0 0; font-size: 16px; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
+  .recado { margin: 8px 0 0; font-size: 16px; line-height: 1.35; color: var(--grafite); text-wrap: pretty; }
+  .faixa { max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 0 14px; padding: 2px 14px; border: 1.5px solid var(--campo); border-radius: 12px; font-size: 15px; line-height: 1.35; }
+  .elo { min-height: 44px; margin-block: -12px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 680; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-  /* o cartão do dia: o mesmo do estudo, com a dobra à direita */
-  .heroi { position: relative; display: grid; margin: 10px 0 34px; }
-  .monte { grid-area: 1 / 1; border-radius: 20px; border: 1px solid var(--linha); background: var(--superficie); transform: translateY(9px) rotate(5deg); }
-  .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-3.5deg); }
-  .cartao { grid-area: 1 / 1; position: relative; overflow: hidden; padding: 26px 48px 22px 24px; border-radius: 20px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
-  .cartao::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
-  h1 { margin: 0; font-size: clamp(34px, 11vw, 43px); line-height: 1.02; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; }
-  .cartao p { margin: 12px 0 26px; font-size: 16px; }
-  .comecar { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 13px; background: var(--ir); color: var(--ir-texto); font-size: 18px; font-weight: 720; cursor: pointer; transition: transform 90ms; }
+  .mesa { grid-area: 2 / 1; position: relative; display: grid; margin: 22px 0 0; min-height: 168px; z-index: 2; }
+  .torto { grid-area: 1 / 1; min-width: 0; min-height: 0; transform: rotate(-2.2deg); transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+  .liso { position: relative; height: 100%; overflow: hidden; border-radius: 16px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
+  .liso::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 19px) 0, 100% 0, 100% 100%, calc(100% - 9px) 100%); }
+  .liso p { margin: 0; padding: 26px 48px 0 24px; font-size: 32px; line-height: 1.1; font-weight: 620; letter-spacing: -0.018em; text-wrap: balance; }
+  .tocar { position: absolute; inset: 0; z-index: 3; border: 0; border-radius: 16px; background: none; cursor: pointer; }
+  .mesa:has(.tocar:active) .torto { transform: rotate(-1deg); transition-duration: 90ms; }
+  .vira-ja { display: none; }
+
+  .montes { grid-area: 3 / 1; list-style: none; margin: 0; padding: 0; }
+  .linha { --fio: var(--campo); width: 100%; min-height: 44px; margin-top: 12px; padding: 0; display: flex; flex-direction: column; border: 0; background: none; color: var(--tinta); font-size: 15px; text-align: left; }
+  .junto { margin-top: -2px; }
+  button.linha { cursor: pointer; }
+  .linha :global(.monte) { padding: 0 9px; }
+  button.linha:active :global(.monte) { --fio: var(--grafite); }
+  @media (hover: hover) { button.linha:hover :global(.monte) { --fio: var(--linha-forte); } }
+  .txt { display: flex; align-items: center; gap: 4px; min-height: 38px; }
+  .txt b { min-width: 0; margin-right: auto; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 680; }
+  .txt > span { flex: none; color: var(--grafite); }
+  .txt > span i { font-style: normal; }
+  .txt :global(.icone) { flex: none; color: var(--grafite); }
+  .muitas .linha { margin-top: 6px; }
+
+  /* preso acima da barra enquanto houver o que rolar; o fundo liso cobre o que passa por baixo */
+  .ir { grid-area: 4 / 1; position: sticky; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 4; margin: 2px calc(var(--lado) * -1) 0; padding: 8px var(--lado) 10px; background: var(--papel); }
+  .comecar { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 720; cursor: pointer; transition: transform 90ms; }
   .comecar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cartao .onde { display: block; margin-top: 4px; overflow-wrap: break-word; }
-  .cartao .amanha { margin: -14px 0 4px; }
-  .comecar:focus-visible { outline-color: var(--frente-texto); }
   .comecar:active { transform: scale(0.98); }
   .comecar:disabled { cursor: progress; opacity: 0.8; }
   .comecar kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
   @media (pointer: coarse), (max-width: 45em) { .comecar kbd { display: none; } }
-  .em-dia { margin: 20px 2px 34px; }
-  .em-dia p { margin: 14px 0 0; font-size: 17px; color: var(--grafite); }
-  .em-dia b { color: var(--tinta); font-weight: 680; }
 
-  .atraso { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 26px; font-size: 15px; color: var(--grafite); }
-  .atraso b { color: var(--tinta); font-weight: 650; white-space: nowrap; }
-  .elo { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 680; white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .faixa { max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; margin: 0 0 18px; padding: 4px 14px; border: 1.5px solid var(--campo); border-radius: 14px; font-size: 15px; line-height: 1.35; }
+  /* nada mais para hoje: um cartão vazado, com o que volta amanhã */
+  .amanha { grid-area: 2 / 1; margin: 26px 0 10px; }
+  .amanha p { margin: 0 0 10px; font-size: 15px; color: var(--grafite); }
+  .vazado { position: relative; overflow: hidden; min-height: 112px; padding: 20px 46px 20px 22px; border: 1.75px solid var(--campo); border-radius: 16px; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: anywhere; transform: rotate(-1.2deg); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
+  .vazado::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-3.4deg); }
 
-  .semana { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 0 14px; padding: 0; list-style: none; }
-  .semana li { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 9px; font-size: 13px; color: var(--grafite); }
-  .semana .peca { align-self: center; width: 22px; height: 30px; border-radius: 5px; border: 2px solid var(--linha-forte); }
+  /* a semana: no celular, sete peças ao lado do tempo; os nomes ficam para o leitor de tela e o computador */
+  .ritmo { grid-area: 1 / 1; justify-self: end; align-self: end; }
+  .semana-linha { display: flex; align-items: center; gap: 10px; }
+  .semana { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .semana li { display: grid; place-items: center; min-height: 22px; font-size: 13px; color: var(--grafite); }
+  .semana .peca { width: 11px; height: 15px; border-radius: 2.5px; border: 1.5px solid var(--campo); }
   .semana .cheia { background: var(--peca); border-color: var(--peca); }
   .semana .e-hoje { color: var(--tinta); font-weight: 700; }
-  .semana .e-hoje .peca { border-color: var(--marca); }
-  /* o contorno claro quer dizer "falta hoje": feito, hoje fica só cheio, com o nome em negrito */
-  .semana .e-hoje .cheia { border-color: var(--peca); }
-  /* dia sem estudo é um traço, sem cobrança */
-  .semana .parada .peca { height: 4px; border: 0; border-radius: 2px; background: var(--campo); }
-  .semana-diz { margin: 0 0 32px; font-size: 14.5px; color: var(--grafite); }
-  .semana-diz:has(+ .data) { margin-bottom: 6px; }
-  .semana-diz b { color: var(--tinta); font-weight: 650; }
-  /* o dia que conta sem estudo (folga ou volta): a peça meio cheia, a metade de baixo */
+  /* o contorno claro quer dizer "falta hoje": feito, hoje fica só cheio */
+  .semana .e-hoje .peca:not(.cheia) { border-color: var(--marca); }
+  .semana .parada .peca, .semana .descanso .peca { height: 3px; border: 0; border-radius: 1.5px; background: var(--campo); }
+  .semana .descanso .peca { width: 6px; }
   .semana .guardada { background: linear-gradient(to top, var(--peca) 50%, transparent 50%); border-color: var(--peca); }
-  /* o descanso planejado: um traço curto, para não se confundir com o dia que faltou */
-  .semana .descanso .peca { width: 14px; height: 4px; border: 0; border-radius: 2px; background: var(--campo); }
-  /* a semana e os dias seguidos na mesma linha: o número na altura da peça, o rótulo na dos dias */
-  .semana-linha { display: flex; align-items: flex-start; margin: 0 0 14px; }
-  .semana-linha .semana { flex: 1; margin: 0; }
-  .seguidos { display: grid; grid-template-rows: 30px auto; justify-items: center; align-items: center; gap: 9px; margin: 0 0 0 8px; padding-left: 12px; border-left: 1px solid var(--linha); }
-  .seguidos b { display: flex; align-items: center; gap: 3px; font-size: 22px; line-height: 1; font-weight: 730; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--tinta); }
-  .seguidos > span { font-size: 13px; color: var(--grafite); white-space: nowrap; }
-  /* o foguinho acompanha o número: apagado até estudar hoje, aceso depois */
-  .seguidos :global(.chama) { width: 0.9em; height: 0.9em; }
-  /* celular estreito (320 px): peças, nomes e número menores, para os oito caberem com folga */
-  @media (max-width: 22.4375em) {
-    .semana li { font-size: 12px; gap: 8px; }
-    .semana .peca { width: 19px; height: 27px; }
-    .semana .descanso .peca { width: 12px; }
-    .seguidos { grid-template-rows: 27px auto; gap: 8px; margin-left: 4px; padding-left: 8px; }
-    .seguidos b { font-size: 20px; }
-    .seguidos > span { font-size: 12px; }
+  .seguidos { margin: 0; line-height: 1; }
+  .seguidos b { display: flex; align-items: center; gap: 2px; font-size: 18px; line-height: 22px; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .seguidos :global(.chama) { width: 0.95em; height: 0.95em; }
+  @media (max-width: 59.99em) {
+    .qual, .seguidos > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .semana-diz { display: none; }
+    /* só o que pede algo hoje desce para uma linha própria, embaixo do tempo */
+    .ritmo:has(.pede) { align-self: start; padding-top: 14px; }
   }
+  /* o tempo e a semana dividem a mesma linha: o texto não passa por baixo das peças */
+  .sub { padding-right: 180px; }
+  .sub:has(.elo) { padding-right: 0; padding-bottom: 34px; }
 
+  .depois { margin-top: 26px; }
+  .atraso { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; margin-bottom: 18px; font-size: 15px; color: var(--grafite); }
+  .atraso b { color: var(--tinta); font-weight: 650; white-space: nowrap; }
   h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; }
   .linhas { list-style: none; margin: 0 0 26px; padding: 0; }
   .linhas button { width: 100%; min-height: 58px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font-size: 16px; text-align: left; cursor: pointer; }
@@ -571,41 +667,78 @@
   .conselho { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--superficie); font-size: 14.5px; line-height: 1.45; color: var(--grafite); }
   .conselho strong { display: block; margin-bottom: 4px; color: var(--tinta); font-size: 16px; }
   .so-aqui { margin: 0; font-size: 14.5px; color: var(--grafite); }
-
   .so-largo { display: none; }
+
   /* uma tela com um assunto só: coleção vazia, falha */
   .inteira { max-width: 480px; min-height: calc(100dvh - 160px); margin: 0 auto; padding: 14px 22px 24px; display: flex; flex-direction: column; justify-content: center; }
-  .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 2px solid var(--campo); border-radius: 22px; overflow: hidden; }
-  .em-branco::after { content: ""; position: absolute; inset: 0; background: var(--superficie-2); clip-path: polygon(calc(100% - 30px) 0, 100% 0, 100% 100%, calc(100% - 15px) 100%); }
+  .em-branco { flex: 1; max-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 56px 30px 24px; border: 1.75px solid var(--campo); border-radius: 16px; overflow: hidden; }
+  .em-branco::after { content: ""; position: absolute; top: -4px; bottom: -4px; right: 14px; width: 1.75px; background: var(--campo); transform: rotate(-1.4deg); }
   .em-branco + .pe { margin-top: 18px; }
   .inteira h1 { font-size: 35px; line-height: 1.05; }
   .inteira p { margin: 14px 0 0; font-size: 17px; color: var(--grafite); text-wrap: pretty; }
   .pe { display: grid; gap: 4px; margin-top: 34px; }
-  .grande { min-height: 62px; border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; }
+  .grande { min-height: 56px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; }
   .quieto { min-height: 52px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; }
   .detalhe { margin-top: 16px; }
   .detalhe summary { cursor: pointer; color: var(--grafite); font-size: 14px; }
   .detalhe p { font-size: 14px; overflow-wrap: anywhere; }
   .carregando { height: 60vh; }
+  /* feito, sem nenhuma pergunta para amanhã: os montes sobem para junto do título */
+  .livre .agora:not(:has(.amanha)) { grid-template-rows: auto 0 auto; min-height: 0; }
+  .livre .montes { margin-top: 18px; }
 
-  @media (max-width: 21.9em) { .atraso { flex-wrap: wrap; } }
-  /* computador: o que fazer agora à esquerda, o que vem depois à direita */
+  @media (max-width: 22.4375em) {
+    .hoje { --lado: 16px; }
+    .sub { padding-right: 168px; }
+    .txt > span i { display: none; }
+  }
+
+  /* computador: o dia à esquerda, o cartão à direita; embaixo, cada matéria com o nome sob o dia e o monte sob o cartão */
   @media (min-width: 60em) {
-    .hoje { max-width: none; margin: 0; padding: 46px clamp(32px, 4vw, 80px) 60px; display: grid; grid-template-columns: minmax(380px, 640px) minmax(280px, 420px); gap: 0 clamp(36px, 5vw, 72px); align-content: start; }
-    .cartao { padding: 46px 84px 40px 44px; }
-    h1 { font-size: clamp(44px, 4.6vw, 62px); }
-    .comecar { width: fit-content; min-width: 260px; padding-inline: 24px; }
-    .heroi { margin-bottom: 40px; }
-    .atraso { font-size: 16px; }
-    .semana-linha { margin: 34px 0 16px; }
-    .semana-linha .semana { margin: 0; }
-    .seguidos { grid-template-rows: 46px auto; gap: 11px; margin-left: 12px; padding-left: 16px; }
-    .seguidos b { font-size: 34px; }
-    .seguidos > span { font-size: 15px; }
-    .semana li { font-size: 15px; gap: 11px; }
-    .semana .peca { width: 34px; height: 46px; border-radius: 8px; }
-    .semana .descanso .peca { width: 20px; }
+    .hoje { --lado: clamp(32px, 3.6vw, 56px); max-width: 1440px; margin: 0; padding: 40px var(--lado) 56px; }
+    .agora { grid-template-columns: clamp(250px, 24.7vw, 400px) minmax(0, 1fr); grid-template-rows: minmax(300px, 1fr) auto; column-gap: clamp(32px, 3.6vw, 56px); }
+    /* sobra um pedaço embaixo de propósito: o começo do que vem depois avisa que há mais */
+    .com-cartoes .agora { min-height: min(calc(100dvh - 128px), 940px); }
+    .dia { padding-top: 0; }
+    h1 { font-size: clamp(42px, 4.1vw, 62px); }
+    .sub, .sub:has(.elo) { margin-top: 16px; padding: 0; font-size: 17px; line-height: 1.5; }
+    .mesa { grid-area: 1 / 2; margin: 8px 6px 0 10px; }
+    .torto { transform: rotate(-1.4deg); }
+    .vira-ja { position: absolute; right: 56px; bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; transform: rotate(-1.4deg); color: var(--frente-texto); font-weight: 600; pointer-events: none; }
+    .vira-ja kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
+    .ir { grid-area: 1 / 1; position: static; align-self: end; margin: 0; padding: 0 0 22px; background: none; }
+    .ritmo { grid-area: 1 / 1; justify-self: start; align-self: end; margin-bottom: 104px; }
+    /* feito: sem o botão, a semana desce até o pé da coluna, e o título guarda o lugar dela */
+    .livre .agora, .livre .agora:not(:has(.amanha)) { grid-template-rows: auto auto; }
+    .livre .dia { padding-bottom: 118px; }
+    .livre .ritmo { margin-bottom: 0; }
+    .semana-linha { gap: 22px; }
+    .semana { gap: 14px; }
+    .semana li { gap: 7px; }
+    .semana .peca { width: 14px; height: 19px; border-radius: 3px; }
+    .seguidos { display: grid; justify-items: center; gap: 5px; }
+    .seguidos b { font-size: 21px; line-height: 19px; }
+    .seguidos > span { font-size: 13px; line-height: 1.2; color: var(--grafite); }
+    .semana-diz { margin: 12px 0 0; font-size: 14.5px; color: var(--grafite); }
+    .semana-diz b { color: var(--tinta); font-weight: 650; }
+    .montes { grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: subgrid; }
+    .montes li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+    .linha { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; margin-top: 14px; border-radius: 8px; }
+    .junto { margin-top: 0; }
+    .linha :global(.monte) { --jog: 6px; grid-area: 1 / 2; padding: 0 20px; }
+    .txt { grid-area: 1 / 1; min-height: 46px; flex-wrap: wrap; align-content: start; gap: 2px 12px; }
+    .txt b { width: 100%; font-size: 19px; line-height: 1.25; }
+    .txt :global(.icone) { display: none; }
+    .junto .txt { padding-top: 10px; }
+    .muitas .linha { margin-top: 8px; }
+    .muitas .txt { min-height: 26px; flex-wrap: nowrap; }
+    .muitas .txt b { width: auto; font-size: 17px; }
+    .amanha { grid-area: 1 / 2; align-self: start; margin: 8px 0 0; max-width: 560px; }
+    .vazado { min-height: 180px; padding: 30px 60px 30px 32px; font-size: 32px; }
+    .depois { display: grid; grid-template-columns: minmax(0, 620px) minmax(280px, 420px); gap: 0 clamp(40px, 6vw, 96px); margin-top: 40px; align-items: start; }
+    .livre .agora { min-height: 0; }
   }
   @media (min-width: 68.75em) { .so-largo { display: block; } }
-  @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 26px; } .cartao { padding-block: 30px 28px; } h1 { font-size: 42px; } }
+  /* janela baixa: o título cede para o cartão e as matérias */
+  @media (max-height: 41.25em) and (min-width: 60em) { .hoje { padding-top: 22px; } h1 { font-size: 40px; } .ritmo { margin-bottom: 90px; } }
 </style>

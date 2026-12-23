@@ -23,6 +23,7 @@
 // Parte 2, interface no app de desenvolvimento, em 390×844 e 1440×900.
 // Os seletores são os estáveis (data-tela, papéis ARIA, títulos); se um quebrar por mudança de
 // interface, o item vem marcado "seletor" para não se confundir com defeito de dados.
+import { irPara } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { pacote } from "./pacote-no-teste.mjs";
 import { DatabaseSync } from "node:sqlite";
@@ -614,7 +615,7 @@ async function fluxosInterface(largura, altura) {
     localStorage.setItem("ritfer:objetivo", obj);
   }, OBJETIVO);
 
-  const area = (id) => pg.click(`[data-tela=${id}]:visible`, { timeout: 10000 });
+  const area = (id) => irPara(pg, id);
   const rolagem = async () => {
     const r = await pg.evaluate(() => ({ cw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth, bw: document.body.scrollWidth }));
     return Math.max(r.sw, r.bw) > r.cw + 1 ? `rolagem lateral (${Math.max(r.sw, r.bw)} px numa janela de ${r.cw} px)` : "";

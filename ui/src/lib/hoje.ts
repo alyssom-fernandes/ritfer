@@ -19,6 +19,10 @@ export interface Hoje {
   mediaPorDia: number;
 }
 
+/** o dia do Anki da última conta: o estudo guarda as respostas do dia por ele (lib/respostas.ts) */
+let dia = 0;
+export const ultimoDia = () => dia;
+
 const FORA = "-is:suspended -is:buried";
 const quantos = async (busca: string) => {
   const r = await nucleo.buscar(busca, 1);
@@ -38,6 +42,12 @@ function comecoDoDia(dia: number, atrasados: number, vencidas: number) {
   return c;
 }
 
+/** O baralho que o plano de atrasados monta não é matéria de ninguém: sai de toda lista. */
+export async function semOPlano(baralhos: Baralho[]): Promise<Baralho[]> {
+  const id = await nucleo.lerConfig("ritfer:recuperacao").then((v) => Number((v as { did?: unknown } | null)?.did) || 0).catch(() => 0);
+  return baralhos.filter((x) => !(x.filtrado && (id ? x.id === id : x.nome === "Recuperação")));
+}
+
 export async function lerPlanoDeAtrasados(): Promise<PlanoDeAtrasados | null> {
   const v = (await nucleo.lerConfig("ritfer:plano")) as Partial<PlanoDeAtrasados> | null;
   // só existe quando a pessoa escolheu; o padrão antigo (14 dias, sozinho) nunca foi gravado
@@ -54,6 +64,7 @@ export async function quantoHoje(): Promise<Hoje> {
     quantos(`is:review -is:learn prop:due<=0 ${FORA}`),
     quantos(`is:learn -prop:due>0 ${FORA}`),
   ]);
+  dia = resumo.dia_do_anki;
   const doPlano = (x: Baralho) => x.filtrado && (idPlano ? x.id === idPlano : x.nome === "Recuperação");
   const montado = b.baralhos.find(doPlano);
   const baralhos = b.baralhos.filter((x) => !doPlano(x));

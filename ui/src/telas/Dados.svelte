@@ -873,7 +873,7 @@
         </select>
       </label>
     </div>
-    <p class="nota">Quantos cartões por dia e quanto você quer lembrar ficam em Baralhos, nas Opções de cada um.</p>
+    <p class="nota">Quantos cartões por dia e quanto você quer lembrar ficam em Matérias, nas Opções de cada baralho.</p>
 
   </section>
   {/if}

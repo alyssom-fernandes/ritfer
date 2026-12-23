@@ -1,6 +1,8 @@
 <!--
   Estudo: denso, rápido e previsível (escopo 1 e 17.6). É um modo de foco: a barra
-  do app some, e o topo tem só o caminho de volta, o baralho e o que falta.
+  do app some, e o topo tem só o caminho de volta, a matéria e o que falta. Embaixo do cartão, o monte
+  (lib/Monte.svelte) perde um traço por resposta. No computador, as ações do cartão ficam à esquerda e as
+  matérias que vêm depois, à direita. O fim (a pausa entre matérias, o dia completo) é de lib/Fecho.svelte.
   Teclas: Espaço/Enter mostram a resposta; depois, 1–4 respondem (Espaço = Bom);
   Ctrl+Z desfaz; R toca o áudio e a voz de novo; G grava a sua voz e toca o modelo em seguida
   (se o gravador estiver ligado em Dados > Preferências); "-" adia o cartão para amanhã; S suspende;
@@ -14,7 +16,13 @@
   import { onMount } from "svelte";
   import { dur, fly, fade } from "../lib/movimento.svelte";
   import { cubicInOut } from "svelte/easing";
-  import Compasso from "../lib/Compasso.svelte";
+  import Fecho from "../lib/Fecho.svelte";
+  import Monte from "../lib/Monte.svelte";
+  import { materias, nomeDoBaralho } from "../lib/materias.svelte";
+  import type { DepoisDaqui, ProximoPasso } from "../lib/materias";
+  import { guardarResposta, respostasDe, tirarResposta } from "../lib/respostas";
+  import { ultimoDia } from "../lib/hoje";
+  import { textoDaPergunta, textoDaResposta } from "../lib/textoDoCartao";
   import PalcoCartao from "../lib/PalcoCartao.svelte";
   import FraseAncora, { palavraDoCartao } from "../lib/pratica/FraseAncora.svelte";
   import Atalhos from "../lib/Atalhos.svelte";
@@ -23,9 +31,7 @@
   import Dialogo from "../lib/Dialogo.svelte";
   import ReverErrados from "../lib/ReverErrados.svelte";
   import { versoConferido } from "../lib/digitada";
-  import { semFormulas } from "../lib/formulas";
   import Icone from "../lib/Icone.svelte";
-  import { GIRO } from "../lib/giro";
   import { prepararLetra, sequenciaDeAudio, sons, type ItemAudio } from "../lib/cartao";
   import { tique } from "../lib/som";
   import { alternarSomDoEstudo, somDoEstudo } from "../lib/somDoEstudo.svelte";
@@ -48,9 +54,14 @@
   import { somRetorno } from "../lib/sons";
   import { atualizarLembrete } from "../lib/lembrete";
 
-  let { meta, baralho, origem, onsair, onbaralhos, onouvir, proximo, antes = 0, tempo }: {
-    /** no fim da sessão de um baralho: o próximo que ainda tem cartões para hoje */
-    proximo?: () => Promise<{ nome: string; faltam: number; ir: () => void } | null>;
+  let { meta, baralho, origem, onsair, onbaralhos, onouvir, proximo, antes = 0, tempo, materia, parte, virado = false }: {
+    /** no fim da fila: o que vem depois (outro baralho da mesma matéria, outra matéria ou nada) */
+    proximo?: () => Promise<DepoisDaqui>;
+    /** a matéria em estudo (lib/materias.ts) e o baralho dela que está na fila */
+    materia?: string;
+    parte?: number;
+    /** veio do Hoje pela tecla Espaço, com a pergunta já lida: abre com a resposta */
+    virado?: boolean;
     meta: number;
     /** revisões da mesma sessão do plano já feitas hoje (o placar continua de onde parou) */
     antes?: number;
@@ -106,20 +117,6 @@
     const data = d.getFullYear() === new Date().getFullYear() ? diaLongo.format(d) : diaComAno.format(d);
     return `em ${falado}, ${data}`;
   }
-  /** O texto da resposta (depois da linha), sem HTML, para o leitor de tela. */
-  function textoDaResposta(html: string): string {
-    const i = html.search(/<hr id=["']?answer["']?\s*\/?>/i);
-    const doc = new DOMParser().parseFromString(semFormulas(i >= 0 ? html.slice(i) : html), "text/html");
-    doc.querySelectorAll("style, script, .ritfer-q").forEach((e) => e.remove());
-    const t = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim();
-    return t.length > 400 ? `${t.slice(0, 400)}…` : t;
-  }
-  /** A pergunta em uma linha, para a lista do que a pessoa errou. */
-  function textoDaPergunta(html: string): string {
-    const doc = new DOMParser().parseFromString(semFormulas(html).replace(/\[\[type:[^\]]*\]\]|\[sound:[^\]]*\]/g, ""), "text/html");
-    doc.querySelectorAll("style, script, .ritfer-q").forEach((e) => e.remove());
-    return (doc.body.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
-  }
   const cartao = $derived(fila?.cartao ?? null);
   // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
   let digitado = $state("");
@@ -161,6 +158,21 @@
   const acabou = $derived(!!fila && !cartao);
   // sem cota (no baralho; no plano, depois de "Continuar estudando"), o trilho diz o que falta
   const semCota = $derived(origem === "baralho" || continuar);
+  // ---- o que falta: na matéria inteira (os outros baralhos dela vêm em seguida) ou na cota do plano
+  const daMateria = $derived(materias.achar(materia));
+  const nosOutros = $derived(daMateria?.partes.reduce((s, p) => s + (p.id === parte ? 0 : p.n), 0) ?? 0);
+  const faltam = $derived.by(() => (semCota || tempo ? restam + nosOutros : Math.max(0, meta - batidas.length)));
+  const resta = $derived.by(() => {
+    if (tempo && !continuar) { const m = Math.max(1, Math.ceil((tempo.meta - tempo.antes - msSessao) / 60_000)); return m === 1 ? "falta 1 minuto" : `faltam ${m} minutos`; }
+    return faltam === 1 ? "1 cartão" : `${faltam.toLocaleString("pt-BR")} cartões`;
+  });
+  /** as matérias que vêm depois desta, na ordem da lista */
+  const depoisDesta = $derived.by(() => {
+    const l = materias.lista, i = l.findIndex((m) => m.id === materia);
+    return i < 0 ? [] : [...l.slice(i + 1), ...l.slice(0, i)].filter((m) => m.n > 0).slice(0, 3);
+  });
+  /** de que parte da matéria é o cartão, quando ela tem mais de uma */
+  const assunto = $derived.by(() => { const n = cartao?.baralho ? nomeDoBaralho(cartao.baralho) : null; return n && n !== baralho ? n : ""; });
   const tipo = $derived(
     cartao ? { novo: "Novo", aprendizado: "Aprendendo", revisao: "Revisão" }[cartao.fila] : "",
   );
@@ -179,14 +191,46 @@
   const errados = $derived([...new Map(vistos.filter((v) => v.nota === 1).map((v) => [v.id, v])).values()]);
   let revendo = $state(false);
   let revistos = $state(false);
-  let seguinte = $state<{ nome: string; faltam: number; ir: () => void } | null>(null);
+  /** o que vem depois: nulo enquanto não se sabe; até lá, a mesa fica vazia em vez de um fim que pisca */
+  let depois = $state.raw<DepoisDaqui | null>(null);
+  const seguinte = $derived<ProximoPasso | null>(depois?.passo ?? null);
   let pedido = false;
   $effect(() => {
-    if (!acabou || !proximo || pedido) return;
+    if (!acabou || pedido) return;
     pedido = true;
-    proximo().then((p) => { if (vivo) seguinte = p; }).catch(() => {});
+    const nada: DepoisDaqui = { passo: null, maisTarde: 0, feitasHoje: 0, msHoje: 0 };
+    if (!proximo) { depois = nada; return; }
+    proximo().then((p) => {
+      if (!vivo) return;
+      // outro baralho da mesma matéria: segue sem parar
+      if (p.passo?.mesma) p.passo.ir(); else depois = p;
+    }).catch(() => (depois = nada));
   });
-  const deNovo = $derived(batidas.filter((b) => b === 1).length);
+  const noFim = $derived(metaFeita || (acabou && !!depois));
+  // ---- o fim: a pausa entre matérias, o dia completo ou só esta sessão
+  const forma = $derived<"pausa" | "dia" | "sessao">(seguinte ? "pausa" : acabou && origem === "baralho" && depois && !depois.maisTarde && depois.feitasHoje > 0 ? "dia" : "sessao");
+  const listar = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} e ${l.at(-1)}` : l[0] ?? "");
+  const tituloFim = $derived.by(() =>
+    fimDia?.marco ? `${nDias(fimDia.dias)}.` : forma === "pausa" ? `${baralho} em dia.` : forma === "dia" ? "Dia completo."
+      : metaFeita && origem === "plano" ? "Feito por hoje." : batidas.length ? "Sessão concluída." : "Nada mais para hoje.");
+  const minutos = (ms: number) => Math.max(1, Math.round(ms / 60_000));
+  const subFim = $derived.by(() => {
+    if (forma === "pausa") {
+      const o = seguinte!.outras, n = o.reduce((s, m) => s + m.n, 0), nomes = o.length > 3 ? [...o.slice(0, 2).map((m) => m.nome), `outras ${o.length - 2}`] : o.map((m) => m.nome);
+      return `${o.length === 1 ? "Falta" : "Faltam"} ${listar(nomes)}: ${n.toLocaleString("pt-BR")} ${n === 1 ? "cartão" : "cartões"}.`;
+    }
+    if (forma === "dia") return `${depois!.feitasHoje.toLocaleString("pt-BR")} ${depois!.feitasHoje === 1 ? "resposta" : "respostas"} em ${minutos(depois!.msHoje)} min.`;
+    return depois?.maisTarde ? `${depois.maisTarde === 1 ? "1 cartão volta" : `${depois.maisTarde} cartões voltam`} ainda hoje.` : "";
+  });
+  const blocosFim = $derived(!noFim || !batidas.length ? [] : forma === "dia" ? respostasDe(ultimoDia()) : [{ id: "s", nome: baralho, notas: batidas }]);
+  const feitosAqui = $derived(new Set(vistos.map((v) => v.id)).size);
+  /** a pergunta de um dos cartões que voltam amanhã, sem a resposta */
+  let perguntaAmanha = $state("");
+  $effect(() => {
+    if (forma !== "dia" || !noFim || perguntaAmanha) return;
+    navegador.buscarPagina("prop:due=1 -is:suspended", 0, 6, { coluna: "vencimento" })
+      .then((r) => (perguntaAmanha = r.itens.map((i) => textoDaPergunta(i.pergunta)).find((t) => t.length > 3) ?? "")).catch(() => {});
+  });
   /** a frase que já foi esquecida 2 vezes ou mais e hoje saiu na primeira tentativa */
   const venceu = $derived.by(() => {
     const errados = new Set(vistos.filter((v) => v.nota === 1).map((v) => v.id));
@@ -204,6 +248,9 @@
   // titulo: o título que o recorde ganhou nesta sessão (Faísca, Chama...), se ganhou
   let fimDia = $state<{ dias: number; marco: boolean; volta: "ontem" | "antes" | null; titulo: string | null } | null>(null);
   let fimDiaPedido = false;
+  /** quantos dias seguidos, com o de hoje: na pausa, só quando foi esta sessão que fez o dia contar */
+  let sequencia = $state(0);
+  const seguidos = $derived(fimDia?.marco || sequencia < 2 || (forma === "pausa" && !fimDia) ? 0 : sequencia);
   $effect(() => {
     if (!(metaFeita || acabou) || fimDiaPedido || batidas.length === 0) return;
     fimDiaPedido = true;
@@ -216,6 +263,7 @@
       // o lembrete da noite fica sabendo que hoje já teve estudo
       void atualizarLembrete({ dias: d, seq: depois, habito: h });
       if (h.sequencia === false || !depois.hojeFeito) return;
+      sequencia = depois.dias;
       // antes desta sessão, o dia já contava? (respostas de antes ou prática)
       if ((d.cartoes.get(d.hoje) ?? 0) - respostas > 0 || d.pratica.has(d.hoje)) return;
       const semHoje = new Set(d.estudados);
@@ -326,6 +374,7 @@
   function novoCartao(f: Fila, volta = false) {
     voltando = volta;
     semProximo = "";
+    if (f.cartao) { depois = null; pedido = false; }
     serie++;
     fila = f;
     revelado = false;
@@ -367,6 +416,7 @@
 
   async function carregar(volta = false) {
     novoCartao(await nucleo.fila(), volta);
+    if (virado && serie === 1) void revelar();
   }
 
   /**
@@ -639,6 +689,7 @@
       feitos.push("resposta");
       vistos = [...vistos, { id: c.id, nota, lapsos: c.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? c.verso), cartao: $state.snapshot(c) as Cartao }];
       batidas = [...batidas, nota];
+      guardarResposta(ultimoDia(), { id: materia ?? origem, nome: baralho }, nota);
       tempos = [...tempos, Math.min(ms, 60_000)];
       try {
         novoCartao(resposta.proximo ?? await nucleo.fila());
@@ -724,6 +775,7 @@
         if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender" || ultimo === "excluir") await carregar(true);
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
+          tirarResposta(ultimoDia(), materia ?? origem);
           tempos = tempos.slice(0, -1);
           vistos = vistos.slice(0, -1);
           voltamAmanha = null;
@@ -764,7 +816,8 @@
     }
     if (e.key === "?") { e.preventDefault(); atalhosAbertos = !atalhosAbertos; return; }
     if (e.key === "Escape") { if (atalhosAbertos) { atalhosAbertos = false; return; } sair(); return; }
-    if (metaFeita || acabou) {
+    if (acabou && !noFim) return;
+    if (noFim) {
       // com o foco num botão, o Enter é dele
       if (e.key === "Enter" && !(e.target as HTMLElement | null)?.closest?.("button, a")) { e.preventDefault(); if (seguinte) seguinte.ir(); else sair(); }
       return;
@@ -814,20 +867,23 @@
   {/if}
 {/snippet}
 
-<div class="estudo">
+<div class="estudo" class:acabou={noFim}>
+  <!-- o dia completo é a tela inteira: a volta e o desfazer ficam nos botões de baixo -->
+  {#if !(noFim && forma === "dia" && batidas.length && !revendo)}
   <header class="cab">
-    <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)"><Icone nome="voltar" tamanho={20} /><span>Hoje</span></button>
+    <button class="voltar" onclick={sair} aria-label="Voltar para Hoje (Esc)" title="Voltar para Hoje (Esc)"><Icone nome="voltar" tamanho={20} /><span>Hoje</span></button>
     <div class="onde">
       <strong>{baralho}</strong>
-      {#if tipo && !metaFeita && !acabou}<span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
+      {#if !noFim && cartao}<span class="resta" title="{contagens.novos} {contagens.novos === 1 ? "novo" : "novos"}, {contagens.aprendizado} aprendendo e {contagens.revisao} para rever">{resta}</span>
+        <span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
     </div>
     <div class="acoes-cab">
-      {#if (metaFeita || acabou) && feitos.length}
+      {#if noFim && feitos.length}
         <!-- no fim, o desfazer fica onde estava no estudo (no celular não há Ctrl+Z): um toque errado
              no último cartão ainda tem volta, sem uma quarta linha de botão embaixo -->
         <button onclick={desfazer} disabled={ocupado} title="Desfazer a última resposta (Ctrl Z)"
           aria-label={feitos[feitos.length - 1] === "resposta" ? "Desfazer a última resposta" : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
-      {:else if !(metaFeita || acabou)}
+      {:else if !noFim}
         <button onclick={desfazer} disabled={!feitos.length || ocupado}
           title={ultimaNota ? `Desfazer a resposta anterior (${NOMES[ultimaNota - 1]})` : "Desfazer a última ação (Ctrl Z)"}
           aria-label={ultimaNota ? `Desfazer a resposta anterior, ${NOMES[ultimaNota - 1]}` : "Desfazer"}><Icone nome="desfazer" tamanho={22} /></button>
@@ -842,126 +898,119 @@
       {/if}
     </div>
   </header>
-
-  {#if !(metaFeita || acabou)}
-    <Compasso {meta} {batidas} {antes} faltam={semCota ? contagens : undefined} tempo={tempo && !continuar ? { meta: tempo.meta, feito: tempo.antes + msSessao } : undefined} />
   {/if}
 
   {#if revendo}
     <ReverErrados cartoes={errados.map((v) => v.cartao)} onfim={() => { revendo = false; revistos = true; }} />
-  {:else if metaFeita || acabou}
-    {#if vazioDesdeOInicio}
-    <section class="fim">
-      <div class="corpo-fim">
-      <h1>Este baralho não tem nada para hoje.</h1>
+  {:else if noFim && vazioDesdeOInicio}
+    <section class="vazia">
+      <h1 tabindex="-1">Nada para hoje em {baralho}.</h1>
       {#if amanha !== null}
-        <p>{#if amanha}Amanhã {amanha === 1 ? "vence 1 cartão" : `vencem ${amanha} cartões`} deste baralho.{:else}Amanhã também não vence nenhum.{/if}</p>
+        <p>{#if amanha}Amanhã {amanha === 1 ? "volta 1 cartão" : `voltam ${amanha} cartões`}.{:else}Amanhã também não volta nenhum.{/if}</p>
       {/if}
-      </div>
-      <div class="acoes">
+      <div class="acoes-vazia">
         {@render recado()}
         {#if seguinte}
           <button class="primario" onclick={() => seguinte?.ir()}>Estudar {seguinte.nome} ({seguinte.faltam.toLocaleString("pt-BR")}) <kbd>Enter</kbd></button>
-          <button onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"}</button>
+          <button class="v-quieto" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"}</button>
         {:else}
           <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
         {/if}
-        {#if adiados}<button onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
-        {#if onbaralhos}<button onclick={onbaralhos}>Escolher outro baralho</button>{/if}
+        {#if adiados}<button class="v-quieto" onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
+        {#if onbaralhos}<button class="v-quieto" onclick={onbaralhos}>Escolher outra matéria</button>{/if}
       </div>
     </section>
-    {:else}
-    <section class="fim">
-      <div class="corpo-fim">
-        {#if batidas.length}
-          <div class="registro" class:muitos={batidas.length > 16} role="img" aria-label="As {batidas.length} respostas desta sessão, na ordem; {deNovo} com De novo">
-            {#each batidas.slice(-120) as n, k (k)}<span class="peca feita" class:k1={n === 1} style:--g="{GIRO[n]}deg" style:--k={k}></span>{/each}
-          </div>
-        {/if}
-        <h1>
-          {#if fimDia?.marco}{nDias(fimDia.dias)}.
-          {:else if metaFeita && origem === "plano"}Feito por hoje.
-          {:else if batidas.length}Sessão concluída.
-          {:else}Nada mais para hoje neste baralho.{/if}
-        </h1>
-        <!-- o placar: cada fato é um número com o rótulo embaixo, como os dias seguidos do Hoje, no
-             lugar do parágrafo de quatro frases (rodada 12, 22/12/2026). No dia de marco, os dias
-             seguidos já são o título. -->
-        {#if batidas.length}
-          <p class="placar">
+  {:else if noFim}
+    <Fecho {forma} titulo={tituloFim} sub={subFim} blocos={blocosFim} amanha={forma === "dia" ? perguntaAmanha : ""}
+      amanhaDiz={(voltamAmanha ?? 0) > 1 ? `Amanhã voltam ${voltamAmanha!.toLocaleString("pt-BR")}. Um deles:` : "Volta amanhã"}
+      montes={forma === "pausa" ? [{ id: "feita", nome: baralho, n: feitosAqui, feito: true }, ...(seguinte?.outras ?? []).slice(0, 2).map((m) => ({ ...m, feito: false }))] : []}>
+      <!-- o placar: cada fato é um número com o rótulo embaixo, como os dias seguidos do Hoje. No dia de
+           marco, os dias seguidos já são o título -->
+      {#if batidas.length && (forma === "sessao" || seguidos)}
+        <p class="placar">
+          {#if forma === "sessao"}
             <span><b>{batidas.length.toLocaleString("pt-BR")}</b> {batidas.length === 1 ? "resposta" : "respostas"}</span>
             <span><b>{duracao}</b> de estudo</span>
-            {#if voltamAmanha !== null}<span><b>{voltamAmanha.toLocaleString("pt-BR")}</b> {voltamAmanha === 1 ? "volta amanhã" : "voltam amanhã"}</span>{/if}
-            {#if fimDia && !fimDia.marco}<span><b class="com-chama"><Chama acesa />{fimDia.dias.toLocaleString("pt-BR")}</b> {fimDia.dias === 1 ? "seguido" : "seguidos"}</span>{/if}
-          </p>
-        {/if}
-        <!-- uma coisa a mais, no máximo: o título novo, que é raro, ou a frase que hoje saiu de primeira.
-             O dia salvo pelo estudo de hoje não ganha frase à vista: o número dos seguidos já diz -->
-        {#if fimDia?.volta}<p class="so-leitor">{fimDia.volta === "ontem" ? "Ontem não quebrou a sequência." : "O dia que faltou não quebrou a sequência."}</p>{/if}
-        {#if fimDia?.titulo}
-          <p class="extra">Novo título: <b>{fimDia.titulo}</b></p>
-        {:else if venceu}
-          <p class="lembranca">Você esqueceu {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
-        {/if}
-        {#if errados.length}
-          <div class="errados">
-            <h2>{errados.length === 1 ? "O que você errou" : `Os ${errados.length} que você errou`}</h2>
-            <ul>{#each errados.slice(0, 4) as v (v.id)}{@const pergunta = textoDaPergunta(v.cartao.frente)}<li><b>{pergunta || v.texto || "Cartão só com imagem ou som"}</b>{#if pergunta && v.texto && v.texto !== pergunta}<span>{v.texto}</span>{/if}</li>{/each}</ul>
-            {#if errados.length > 4}<p>e mais {errados.length - 4}</p>{/if}
-            <button class="v-elo" onclick={() => (revendo = true)}>{revistos ? "Rever outra vez" : "Rever agora"}</button>
-          </div>
-        {/if}
-        {#if emPwa && feitos.length}
-          <!-- à vista só enquanto grava; depois, só o leitor de tela ouve que salvou -->
-          <p class="gravacao" class:so-leitor={!gravando} role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
-        {/if}
-      </div>
-      <div class="acoes">
+          {/if}
+          {#if seguidos}<span><b class="com-chama"><Chama acesa />{seguidos.toLocaleString("pt-BR")}</b> dias seguidos</span>{/if}
+          {#if forma === "sessao" && voltamAmanha}<span><b>{voltamAmanha.toLocaleString("pt-BR")}</b> {voltamAmanha === 1 ? "volta amanhã" : "voltam amanhã"}</span>{/if}
+        </p>
+      {/if}
+      <!-- uma coisa a mais, no máximo: o título novo, que é raro, ou a frase que hoje saiu de primeira.
+           O dia salvo pelo estudo de hoje não ganha frase à vista: o número dos seguidos já diz -->
+      {#if fimDia?.volta}<p class="so-leitor">{fimDia.volta === "ontem" ? "Ontem não quebrou a sequência." : "O dia que faltou não quebrou a sequência."}</p>{/if}
+      {#if fimDia?.titulo}
+        <p class="extra">Novo título: <b>{fimDia.titulo}</b></p>
+      {:else if venceu}
+        <p class="lembranca">Você esqueceu {venceu.lapsos} vezes. Hoje saiu de primeira.<q>{venceu.texto}</q></p>
+      {/if}
+      {#if errados.length}
+        <div class="errados">
+          <h2>{errados.length === 1 ? "O que você errou" : `Os ${errados.length} que você errou`}</h2>
+          <ul>{#each errados.slice(0, 4) as v (v.id)}{@const pergunta = textoDaPergunta(v.cartao.frente)}<li><b>{pergunta || v.texto || "Cartão só com imagem ou som"}</b>{#if pergunta && v.texto && v.texto !== pergunta}<span>{v.texto}</span>{/if}</li>{/each}</ul>
+          {#if errados.length > 4}<p>e mais {errados.length - 4}</p>{/if}
+        </div>
+      {/if}
+      {#if emPwa && feitos.length}
+        <!-- à vista só enquanto grava; depois, só o leitor de tela ouve que salvou -->
+        <p class="gravacao" class:so-leitor={!gravando} role="status">{gravando ? "Salvando…" : "Salvo no aparelho."}</p>
+      {/if}
+      {#snippet botoes()}
         {@render recado()}
         {#if seguinte}
-          <button class="primario" onclick={() => seguinte?.ir()}>Continuar em {seguinte.nome} ({seguinte.faltam.toLocaleString("pt-BR")}) <kbd>Enter</kbd></button>
-          <button onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"}</button>
+          <button class="primario" onclick={() => seguinte?.ir()}>Continuar <kbd>Enter</kbd></button>
         {:else}
           <button class="primario" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Voltar para Hoje"} <kbd>Enter</kbd></button>
         {/if}
         <!-- uma ação cheia só; as outras são elos, numa linha (rodada 13) -->
-        {#if (metaFeita && (!acabou || atrasadosNoFim)) || (acabou && adiados) || (onouvir && batidas.length)}
+        {#if seguinte || errados.length || (metaFeita && (!acabou || atrasadosNoFim)) || (acabou && adiados) || (onouvir && batidas.length)}
           <p class="elos-fim">
+            {#if seguinte}<button class="v-elo" onclick={sair} disabled={saindo}>{saindo ? "Salvando…" : "Parar por hoje"}</button>{/if}
+            {#if errados.length}<button class="v-elo rever" onclick={() => (revendo = true)}>{revistos ? "Rever outra vez" : errados.length === 1 ? "Rever o que errei" : `Rever os ${errados.length} que errei`}</button>{/if}
             {#if metaFeita && !acabou}
               <button class="v-elo" onclick={() => { continuar = true; fimSessao = 0; }}>Continuar estudando</button>
             {:else if metaFeita && acabou && atrasadosNoFim}
               <button class="v-elo" onclick={maisUmPouco} disabled={ocupado}>Estudar mais um pouco</button>
             {/if}
             {#if acabou && adiados}<button class="v-elo" onclick={trazerAdiados} disabled={ocupado}>Trazer os adiados de volta ({adiados})</button>{/if}
-            {#if onouvir && batidas.length}<button class="v-elo" onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
+            {#if onouvir && batidas.length && !seguinte && !errados.length}<button class="v-elo" onclick={onouvir}>Ouvir os cartões de hoje</button>{/if}
+            {#if forma === "dia" && feitos.length}<button class="v-elo" onclick={desfazer} disabled={ocupado}>Desfazer a última</button>{/if}
           </p>
         {/if}
-      </div>
-    </section>
-    {/if}
+      {/snippet}
+    </Fecho>
   {:else if semProximo}
-    <section class="fim" role="alert">
-      <div class="corpo-fim">
-        <h1>A resposta foi gravada. O próximo cartão não abriu.</h1>
-        <p>{semProximo}</p>
-      </div>
-      <div class="acoes">
+    <section class="vazia" role="alert">
+      <h1 tabindex="-1">A resposta foi gravada. O próximo cartão não abriu.</h1>
+      <p>{semProximo}</p>
+      <div class="acoes-vazia">
         <button class="primario" onclick={tentarProximo} disabled={ocupado}>Tentar de novo <kbd>Enter</kbd></button>
-        <button onclick={sair} disabled={saindo}>Voltar para Hoje</button>
+        <button class="v-quieto" onclick={sair} disabled={saindo}>Voltar para Hoje</button>
       </div>
     </section>
   {:else}
     <div class="miolo">
+      <!-- no computador: de onde é o cartão e o que dá para fazer com ele, à mão, sem abrir menu -->
+      <aside class="do-cartao">
+        {#if assunto}<p>{assunto}</p>{/if}
+        {#if cartao}
+          <ul>
+            {#if temAudio}<li><button onclick={() => tocar(ladoAtual(), true)}>Ouvir de novo <kbd>R</kbd></button></li>{/if}
+            <li><button onclick={editar} disabled={ocupado}>Editar <kbd>E</kbd></button></li>
+            <li><button onclick={() => tirar("adiar")} disabled={ocupado}>Adiar para amanhã <kbd>-</kbd></button></li>
+            <li><button onclick={() => tirar("suspender")} disabled={ocupado}>Suspender <kbd>S</kbd></button></li>
+            <li><button onclick={verInfo} disabled={ocupado}>Informações <kbd>I</kbd></button></li>
+          </ul>
+        {/if}
+      </aside>
       <div class="cena">
-        {#if restam > 2}<i class="monte" aria-hidden="true"></i>{/if}
-        {#if restam > 1}<i class="monte perto" aria-hidden="true"></i>{/if}
         {#if cartao}
           {#key serie}
-            <div class="cartao" class:volta={voltando} out:sai>
+            <div class="cartao" class:cartao-que-voa={serie === 1} class:volta={voltando} out:sai>
               <!-- um cartão que quebra ao montar (HTML estranho de um deck antigo) não trava a
                    sessão: aparece um aviso no lugar dele, e os botões continuam valendo -->
               <svelte:boundary onerror={(e, refazer) => { console.error("cartão não abriu", e); refazerPalco = refazer; }}>
-                <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} cheio
+                <PalcoCartao cartao={cartaoVisto ?? cartao} {revelado} cheio pe={assunto}
                   ontocar={comCampo ? undefined : () => { if (!revelado) revelar(); }} />
                 {#snippet failed()}
                   <div class="cartao-falhou" role="alert">
@@ -977,6 +1026,14 @@
           {/key}
         {/if}
       </div>
+      <!-- o que ainda falta nesta matéria, visto de lado: cada resposta leva um traço -->
+      <div class="embaixo"><Monte n={Math.max(0, faltam - 1)} /></div>
+      <!-- no computador: as matérias que vêm depois -->
+      {#if depoisDesta.length}
+        <aside class="adiante" aria-label="Depois desta matéria">
+          {#each depoisDesta as m, i (m.id)}<div><Monte n={m.n} max={6} semente={i + 5} /><b>{m.nome}</b><span>{m.n.toLocaleString("pt-BR")} {m.n === 1 ? "cartão" : "cartões"}</span></div>{/each}
+        </aside>
+      {/if}
 
       {#if cartao}
         <!-- o cartão difícil ganha uma linha a mais no verso: o lugar dela já fica reservado na frente,
@@ -1005,7 +1062,7 @@
             </label>
           {/if}
           {#if !revelado}
-            <button class="mostrar" onclick={revelar} in:fade={{ duration: 120 }}>
+            <button class="mostrar" onclick={revelar}>
               {comCampo ? "Conferir resposta" : "Mostrar resposta"} <kbd>{comCampo ? "Enter" : "Espaço"}</kbd>
             </button>
           {:else}
@@ -1026,7 +1083,7 @@
                   <div class="clinica-acoes">
                     <button class="pedir-dica" onclick={editar} title="Uma pergunta só, mais contexto, ou dividir em dois cartões">Reescrever <kbd>E</kbd></button>
                     <button class="pedir-dica" onclick={() => (escrevendoDica = true)}>Criar uma dica</button>
-                    <button class="pedir-dica" onclick={() => tirar("suspender")} title="Sai das revisões até você reativar (Baralhos, Suspensos)">Deixar de lado</button>
+                    <button class="pedir-dica" onclick={() => tirar("suspender")} title="Sai das revisões até você reativar (Matérias, Suspensos)">Deixar de lado</button>
                   </div>
                 </div>
               {:else}
@@ -1117,40 +1174,41 @@
     display: flex;
     flex-direction: column;
   }
-  .estudo > :global(.trilho) { flex: none; padding: 8px 22px 0; }
 
-  .cab { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 8px 10px 0; }
+  /* de onde é e quanto falta, ao lado do voltar; o que se pode fazer, à direita */
+  .cab { position: relative; z-index: 5; flex: none; display: flex; align-items: center; min-height: 44px; padding: 4px 6px 0; }
   .cab button { min-width: 44px; height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font-size: 16px; font-weight: 620; cursor: pointer; }
   .cab button:disabled { opacity: 0.4; cursor: default; }
   @media (hover: hover) { .cab button:hover:not(:disabled) { color: var(--tinta); background: var(--ritmo-suave); } }
-  .voltar { justify-self: start; }
-  .onde { min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .onde strong { font-weight: 620; font-size: 15px; }
-  .acoes-cab { justify-self: end; display: flex; }
+  .voltar span { display: none; }
+  .onde { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 9px; padding-left: 2px; font-size: 15px; }
+  .onde strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 660; }
+  .resta { flex: none; color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .acoes-cab { flex: none; display: flex; }
   .acoes-cab button { padding: 0; }
+  .acabou .onde { visibility: hidden; }
   .rec { width: 14px; height: 14px; border-radius: 50%; background: var(--erro); }
   @media (prefers-reduced-motion: no-preference) { .rec { animation: rec 1s ease-in-out infinite alternate; } }
   @keyframes rec { to { opacity: 0.35; } }
 
-  /* a mesa: o cartão ocupa o que sobra entre o trilho e os botões */
+  /* a mesa: o cartão ocupa o que sobra entre o alto e os botões; o monte fica embaixo dele */
   .miolo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .cena { position: relative; flex: 1; min-height: 200px; margin: 22px 22px 20px; display: grid; }
+  .cena { position: relative; flex: 1; min-height: 200px; margin: 8px 16px 0; display: grid; z-index: 2; }
   .cartao { grid-area: 1 / 1; min-width: 0; z-index: 2; }
-  /* o monte atrás: só enquanto ainda há cartão na fila */
-  .monte { grid-area: 1 / 1; border-radius: 20px; border: 1px solid var(--linha); background: var(--superficie); transform: translateY(7px) rotate(2deg); }
-  .monte.perto { background: color-mix(in srgb, var(--frente) 42%, var(--superficie)); transform: translateY(5px) rotate(-1.6deg); }
-  /* cartão largo: o mesmo ângulo desceria até as notas */
-  @media (min-width: 45em) { .monte { transform: translateY(5px) rotate(0.9deg); } .monte.perto { transform: translateY(4px) rotate(-0.7deg); } }
+  /* a altura do monte é sempre a do monte cheio: o cartão não muda de tamanho quando ele baixa */
+  .embaixo { flex: none; height: 48px; margin: -2px 24px 0; --fio: var(--campo); }
+  .do-cartao, .adiante { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .cartao { animation: sobe 380ms 40ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
-    .cartao.volta { z-index: 3; animation: volta 380ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
-    /* do lugar do monte de trás, com a cor dele, até a frente */
-    @keyframes sobe { from { transform: translate3d(0, 5px, 0) rotate(-1.6deg) scale(0.97); opacity: 0.42; } }
+    .cartao { animation: sobe 260ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+    .cartao.volta { z-index: 3; animation: volta 300ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+    /* do alto do monte até a frente */
+    @keyframes sobe { from { transform: translate3d(0, 14px, 0) scale(0.975); opacity: 0.35; } }
     @keyframes volta { from { transform: translate3d(-86%, 10px, 0) rotate(-9deg); opacity: 0; } 40% { opacity: 1; } }
+    :global(.voando) .cartao { animation: none; }
   }
 
   :global(.app.foco) { overflow-x: clip; }
-  .controles { flex: none; display: grid; gap: var(--e2); align-content: end; min-height: 138px; padding: 0 22px 22px; }
+  .controles { position: relative; flex: none; display: grid; gap: 8px; align-content: end; min-height: 96px; padding: 12px 16px 20px; }
   .nova-dica { display: flex; gap: var(--e2); }
   .nova-dica input { flex: 1; min-width: 0; min-height: 44px; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: var(--r-controle); padding: 8px 12px; }
   .nova-dica button, .pedir-dica { min-height: 44px; font: inherit; font-weight: 640; border: 0; background: none; color: var(--tinta); padding: 0 12px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -1160,70 +1218,52 @@
   .clinica-acoes { display: flex; flex-wrap: wrap; justify-content: center; }
   .explicacao { margin: 0; max-width: none; padding: 10px 14px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--r-controle); font-size: 15px; }
   .digitar { display: grid; }
-  .digitar input { width: 100%; min-height: 54px; padding: 12px 16px; font: inherit; font-size: 18px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: 15px; }
+  .digitar input { width: 100%; min-height: 54px; padding: 12px 16px; font: inherit; font-size: 18px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--campo); border-radius: 13px; }
   .digitar input::placeholder { color: var(--grafite); }
   .digitar input:focus-visible { outline: 2px solid var(--foco); outline-offset: 0; border-color: transparent; }
 
-  .mostrar, .primario { width: 100%; min-height: 68px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); border: 0; border-radius: 15px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 730; cursor: pointer; transition: transform 90ms; }
+  .mostrar, .primario { width: 100%; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); padding: 0 20px; border: 0; border-radius: 13px; background: var(--marca); color: var(--marca-tinta); font-size: 18px; font-weight: 720; cursor: pointer; transition: transform 90ms; }
+  .mostrar { min-height: 64px; }
   .mostrar:active, .primario:active { transform: scale(0.98); }
   .mostrar kbd, .primario kbd { color: inherit; border-color: color-mix(in srgb, currentColor 40%, transparent); }
 
-  .controles.dificil { min-height: 190px; }
-  .controles.clinico { min-height: 212px; }
-  /* uma barra só; a cor da nota no fundo, bem baixa, separa as partes. Com dois botões, vermelho
-     é "Não lembrei" e verde é "Lembrei", qualquer que seja a nota escolhida em Ajustes */
-  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-radius: 15px; overflow: hidden; }
+  .controles.dificil { min-height: 148px; }
+  .controles.clinico { min-height: 170px; }
+  /* quatro botões separados: o dedo erra menos. Com dois, vermelho é "Não lembrei" e verde é "Lembrei",
+     qualquer que seja a nota escolhida em Ajustes */
+  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .notas.duas { grid-template-columns: 1fr 1fr; }
-  .nota { position: relative; min-width: 0; height: 68px; padding: 0 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; background: color-mix(in srgb, var(--cor) 15%, var(--papel)); color: var(--tinta); cursor: pointer; transition: background-color 120ms; }
-  .nota:active, .nota.pressionado { background: color-mix(in srgb, var(--cor) 32%, var(--papel)); }
+  .nota { position: relative; min-width: 0; height: 64px; padding: 0 2px; display: grid; justify-items: center; align-content: center; gap: 4px; border: 0; border-radius: 11px; background: color-mix(in srgb, var(--cor) 15%, var(--papel)); color: var(--tinta); cursor: pointer; transition: background-color 90ms, transform 90ms; }
+  .nota:active, .nota.pressionado { background: color-mix(in srgb, var(--cor) 36%, var(--papel)); transform: scale(0.97); }
   .nota:disabled { cursor: progress; }
-  /* o contorno do foco cabe dentro: a barra corta o que passa dela */
-  .nota:focus-visible { outline-offset: -4px; border-radius: 15px; }
   .nome { font-size: 16px; font-weight: 720; line-height: 1.1; white-space: nowrap; color: color-mix(in srgb, var(--cor) 74%, var(--tinta)); }
   .duas .nome { font-size: 17px; }
-  .intervalo { font-size: 13.5px; font-weight: 560; line-height: 1.1; white-space: nowrap; }
+  .intervalo { font-size: 13px; font-weight: 560; line-height: 1.1; white-space: nowrap; }
   .nota kbd { display: none; }
 
   .atalhos-caixa { position: fixed; right: var(--e5); bottom: var(--e5); z-index: 30; width: min(460px, calc(100vw - 2 * var(--e4))); max-height: 80vh; overflow: auto; background: var(--folha); border: 1px solid var(--linha); border-radius: 22px; padding: var(--e4) var(--e5); }
   .atalhos-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--e3); }
   .atalhos-cab button { font: inherit; border: 0; background: none; color: var(--grafite); cursor: pointer; }
 
-  /* o fim: as peças da sessão, na ordem em que foram respondidas */
-  .fim { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
-  .corpo-fim { margin: auto 0 0; padding: 24px 26px 30px; }
-  .registro { display: flex; flex-wrap: wrap; gap: 12px 11px; margin: 0 0 30px; padding: 4px; }
-  .registro .peca { width: 27px; height: 38px; border: 0; border-radius: 6px; background: var(--peca); }
-  .registro .peca.k1 { background: var(--nota-1); }
-  .registro.muitos { gap: 9px 8px; }
-  .registro.muitos .peca { width: 16px; height: 23px; border-radius: 4px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .registro .peca { animation: assenta 300ms calc(min(var(--k), 60) * 14ms) var(--mola) both; }
-    @keyframes assenta { from { translate: 0 -14px; opacity: 0; } }
-  }
-  .fim h1 { margin: 0; font-size: clamp(32px, 10.2vw, 40px); line-height: 1.04; font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
-  .fim p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: var(--grafite); text-wrap: pretty; }
-  .fim p b { color: var(--tinta); font-weight: 680; }
-  /* o placar: o número grande e o rótulo embaixo, lado a lado, como os dias seguidos do Hoje */
-  /* quatro colunas no celular comum; no de 320 px, a quarta desce para uma segunda linha */
-  .fim p.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 16px 12px; margin-top: 26px; }
+  /* o fim (a forma é de lib/Fecho.svelte): o número grande e o rótulo embaixo, lado a lado */
+  .placar { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 22px 0 0; }
   .placar > span { min-width: 0; display: grid; align-content: start; justify-items: start; gap: 6px; font-size: 14px; line-height: 1.2; color: var(--grafite); }
-  .fim .placar b { display: flex; align-items: center; gap: 3px; font-size: 26px; line-height: 1; font-weight: 730; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .placar b { display: flex; align-items: center; gap: 3px; color: var(--tinta); font-size: 25px; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   /* o foguinho aceso antes dos dias seguidos: o dia contou */
   .placar .com-chama :global(.chama) { width: 0.85em; height: 0.85em; }
-  .fim p.extra { margin-top: 22px; color: var(--grafite); }
-  .fim .elos-fim { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 24px; margin: 6px 0 0; }
-  .fim .elos-fim .v-elo { font-size: 15.5px; }
-  .fim p.gravacao { font-size: 14px; }
-  .fim p.lembranca { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--linha); }
-  .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 20px; line-height: 1.3; font-weight: 640; font-stretch: 106%; }
-  .errados { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--linha); }
-  .errados h2 { margin: 0 0 8px; font-size: 17px; font-weight: 680; }
-  .errados ul { list-style: none; margin: 0; padding: 0; }
-  .errados li { padding: 5px 0; font-size: 16px; line-height: 1.35; }
-  .errados li b, .errados li span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .errados li b { font-weight: 600; }
-  .errados li span { color: var(--grafite); }
-  .fim .errados p { margin: 4px 0 0; font-size: 14px; }
+  .extra { margin: 20px 0 0; font-size: 17px; color: var(--grafite); }
+  .extra b { color: var(--tinta); font-weight: 680; }
+  .elos-fim { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin: 0; }
+  .elos-fim .v-elo { font-size: 15.5px; }
+  .gravacao { margin: 14px 0 0; font-size: 14px; color: var(--grafite); }
+  .lembranca { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--linha); font-size: 15px; line-height: 1.4; color: var(--grafite); }
+  .lembranca q { display: block; margin-top: 4px; quotes: none; color: var(--tinta); font-size: 19px; line-height: 1.3; font-weight: 640; }
+  /* a lista do que errou só onde sobra tela; no celular, "Rever" mostra os mesmos cartões */
+  .errados { display: none; }
+  .vazia { width: 100%; max-width: 520px; margin: auto; padding: 24px 20px; }
+  .vazia h1 { margin: 0; font-size: clamp(34px, 10vw, 46px); line-height: 1.04; font-weight: 740; font-stretch: 112%; letter-spacing: -0.025em; text-wrap: balance; }
+  .vazia p { margin: 14px 0 0; font-size: 17px; color: var(--grafite); }
+  .acoes-vazia { position: relative; display: grid; gap: 4px; margin-top: 34px; }
   .info { margin: 0 0 12px; }
   .info div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
   .info dt { color: var(--grafite); }
@@ -1232,44 +1272,76 @@
   .bandeiras button { min-width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
   .bandeiras i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #171a2c; font: 700 14px/1 inherit; font-style: normal; }
   .bandeiras [aria-pressed=true] i { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
-  .acoes { flex: none; display: grid; gap: 4px; padding: 0 22px 22px; }
-  .acoes > button:not(.primario) { min-height: 48px; border: 0; background: none; color: var(--tinta); font-size: 16px; font-weight: 660; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--e3); }
 
-  .cartao-falhou { height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--e3); padding: var(--e5); text-align: center; background: var(--superficie); border: 1px solid var(--linha); border-radius: 20px; }
+  .cartao-falhou { height: 100%; display: grid; align-content: center; justify-items: center; gap: var(--e3); padding: var(--e5); text-align: center; background: var(--superficie); border: 1px solid var(--linha); border-radius: 16px; }
   .cartao-falhou p { margin: 0; color: var(--grafite); max-width: 40ch; }
   .cartao-falhou strong { color: var(--tinta); }
 
   /* preso ao topo dos botões, e não ao pé da janela: no computador os botões ficam no meio da tela, e o
      aviso caía em cima de Difícil e Bom */
-  .controles, .acoes { position: relative; }
-  .aviso { position: absolute; z-index: 20; inset-inline: 22px; bottom: calc(100% + 6px); margin-inline: auto; width: fit-content; max-width: calc(100% - 44px); pointer-events: none; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
+  .aviso { position: absolute; z-index: 20; inset-inline: 16px; bottom: calc(100% + 6px); margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); pointer-events: none; padding: 11px 16px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-size: 14px; font-weight: 620; text-align: center; }
 
   /* no computador, o número da tecla no canto, sem moldura */
   @media (min-width: 45em) and (hover: hover) {
-    .nota kbd { position: absolute; top: 8px; right: 10px; display: block; min-width: 0; padding: 0; border: 0; line-height: 1; font-size: 13px; color: inherit; opacity: 0.85; }
+    .nota kbd { position: absolute; top: 7px; right: 9px; display: block; min-width: 0; padding: 0; border: 0; line-height: 1; font-size: 13px; color: inherit; opacity: 0.85; }
     .nota:hover:not(:active) { background: color-mix(in srgb, var(--cor) 23%, var(--papel)); }
   }
-  @media (pointer: coarse), (max-width: 45em) { .mostrar kbd, .primario kbd, .acoes kbd { display: none; } }
-  /* tela muito estreita (ou letra do sistema ampliada): as notas em duas linhas */
-  @media (max-width: 21.9em) {
-    .nome { font-size: 15px; }
-  }
+  @media (pointer: coarse), (max-width: 45em) { .mostrar kbd, .primario kbd { display: none; } }
+  /* tela muito estreita (ou letra do sistema ampliada) */
+  @media (max-width: 21.9em) { .nome { font-size: 15px; } .cena { margin-inline: 12px; } .embaixo { margin-inline: 18px; } .controles { padding-inline: 12px; } }
   /* celular deitado, zoom de 200%: a página rola em vez de espremer o cartão */
   @media (max-height: 34em) {
     .estudo { height: auto; min-height: 100dvh; }
-    .cena { margin-block: 12px; }
+    .embaixo { height: 24px; overflow: hidden; }
     .controles { min-height: 0; padding-bottom: 12px; }
     .nota { height: 56px; }
+    .mostrar { min-height: 56px; }
   }
   @media (min-width: 45em) {
-    .estudo { max-width: 844px; }
-    .cab { padding: 16px 12px 0; }
-    .miolo { flex: none; margin-bottom: auto; }
-    .estudo > :global(.trilho) { margin-top: auto; }
-    .cena { flex: none; height: min(clamp(430px, 54dvh, 560px), calc(100dvh - 290px)); }
-    .controles { min-height: 140px; align-content: start; }
-    .nota { height: 76px; }
-    .nome { font-size: 17px; }
-    .fim { width: 100%; max-width: 640px; margin: 0 auto; }
+    .estudo { max-width: 752px; }
+    .cab { padding: 12px 10px 0; }
+    .miolo { flex: none; margin-block: auto; }
+    .cena { flex: none; height: min(clamp(400px, 56dvh, 620px), calc(100dvh - 250px)); }
+    .controles { min-height: 100px; align-content: start; padding-top: 14px; }
+    .mostrar { justify-self: center; width: auto; min-width: 300px; min-height: 56px; }
+    .nota { height: 60px; border-radius: 12px; }
+    .nome { font-size: 16.5px; }
   }
+  /* computador: três colunas. À esquerda, de onde é o cartão e o que fazer com ele; à direita, o que vem depois */
+  @media (min-width: 60em) {
+    .estudo { max-width: none; }
+    .cab { padding: 14px clamp(14px, 1.8vw, 28px) 0; }
+    .voltar span { display: inline; }
+    .onde { padding-left: 10px; }
+    .miolo { width: 100%; display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 720px) minmax(140px, 220px); grid-template-rows: auto auto auto; column-gap: clamp(20px, 2.6vw, 44px); justify-content: center; padding: 0 clamp(14px, 1.8vw, 28px) 2vh; }
+    .cena { grid-area: 1 / 2; margin: 0; }
+    /* aqui o assunto está na coluna da esquerda */
+    .cena :global(.pe) { display: none; }
+    .embaixo { grid-area: 2 / 2; margin: -2px 12px 0; --jog: 6px; }
+    .controles { grid-area: 3 / 2; padding: 14px 0 0; }
+    .do-cartao { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; padding: 26px 0 6px; text-align: right; }
+    .do-cartao p { margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+    .do-cartao ul { list-style: none; margin: auto 0 0; padding: 0; }
+    .do-cartao button { width: 100%; min-height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 4px 0 0; border: 0; border-radius: 7px; background: none; color: var(--grafite); font-size: 14.5px; font-weight: 560; white-space: nowrap; cursor: pointer; }
+    .do-cartao button:hover:not(:disabled) { color: var(--tinta); }
+    .do-cartao kbd { min-width: 24px; text-align: center; }
+    .adiante { grid-area: 1 / 3 / 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; padding-bottom: 6px; --fio: var(--campo); }
+    .adiante div { display: grid; font-size: 14.5px; }
+    .adiante :global(.monte) { width: min(150px, 100%); margin-bottom: 10px; }
+    .adiante b { font-weight: 640; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .adiante span { color: var(--grafite); }
+    .errados { display: block; margin-top: 26px; max-width: 560px; }
+    .errados h2 { margin: 0 0 6px; font-size: 16px; font-weight: 680; }
+    .errados ul { list-style: none; margin: 0; padding: 0; }
+    .errados li { display: flex; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--linha); font-size: 15px; line-height: 1.35; }
+    .errados li b, .errados li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .errados li b { font-weight: 600; }
+    .errados li span { color: var(--grafite); }
+    .errados p { margin: 6px 0 0; font-size: 14px; color: var(--grafite); }
+    .primario { width: auto; min-width: 220px; }
+    .elos-fim { justify-content: flex-start; gap: 0 28px; }
+    /* entre duas matérias, o que errou fica no elo: a tela é dos montes */
+    :global(.fim.pausa) .errados { display: none; }
+  }
+  @media (min-width: 60em) and (max-height: 41.25em) { .errados { display: none; } .cena { height: calc(100dvh - 214px); } }
 </style>

@@ -84,7 +84,7 @@
   </div>
 {:else}
   <div class="v-pagina">
-    <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Baralhos</button>
+    <button class="v-voltar" onclick={sair}><Icone nome="voltar" tamanho={20} />Matérias</button>
     <h1 tabindex="-1">Opções de {nome}</h1>
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     {#if o}

@@ -62,7 +62,7 @@ async function comPagina(fn) {
     // uma página do mesmo endereço, sem o app: é nela que a versão antiga grava primeiro
     await p.goto(URL0 + "/creditos.txt").catch(() => p.goto(URL0 + "/manifest.webmanifest"));
     await p.evaluate(ANTIGA);
-    const abrirApp = async () => { await p.goto(URL0 + "/#sem-guia", { timeout: 60000 }); await p.waitForSelector(".comecar, .em-dia, .v-boas-vindas", { timeout: 60000 }); await p.evaluate(ANTIGA); await p.evaluate(async () => { window.arm = await import("/src/lib/pratica/armazem.ts"); window.ling = (await import("/src/lib/lingua/atual.svelte.ts")).lingua; }); };
+    const abrirApp = async () => { await p.goto(URL0 + "/#sem-guia", { timeout: 60000 }); await p.waitForSelector(".hoje h1, .inteira h1", { timeout: 60000 }); await p.evaluate(ANTIGA); await p.evaluate(async () => { window.arm = await import("/src/lib/pratica/armazem.ts"); window.ling = (await import("/src/lib/lingua/atual.svelte.ts")).lingua; }); };
     const r = await fn(p, abrirApp);
     return r || (erros.length ? "erro de script: " + erros[0] : "");
   } finally { await fechar(); }
@@ -124,7 +124,7 @@ await item("exportar e importar: o inglês na raiz, as outras à parte, sem repe
   // outro aparelho, vazio
   const { c, fechar } = await contexto(), q = await c.newPage();
   try {
-    await q.goto(URL0 + "/#sem-guia"); await q.waitForSelector(".comecar, .em-dia, .v-boas-vindas", { timeout: 60000 });
+    await q.goto(URL0 + "/#sem-guia"); await q.waitForSelector(".hoje h1, .inteira h1", { timeout: 60000 });
     const v = await q.evaluate(async (t) => { const arm = await import("/src/lib/pratica/armazem.ts"); const n = await arm.importarPratica(t); return [n.eventos, n.candidatos, (await arm.eventos()).length, (await arm.eventos({}, "es")).map((e) => e.item), (await arm.candidatos(false, "es")).map((x) => x.lema)]; }, texto);
     return igual(v, [41, 2, 40, ["pero-perro"], ["niño"]], "num aparelho vazio");
   } finally { await fechar(); }

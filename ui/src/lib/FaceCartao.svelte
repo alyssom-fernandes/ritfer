@@ -14,7 +14,7 @@
   import { letra } from "./letra.svelte";
   import { somDoEstudo } from "./somDoEstudo.svelte";
 
-  let { cartao, lado, ritfer, cores, ativo = true, encaixar = false, altura = $bindable(200), ontocar, onpronto, onampliar }: {
+  let { cartao, lado, ritfer, cores, ativo = true, encaixar = false, teto = 0, rodape = 0, altura = $bindable(200), ontocar, onpronto, onampliar }: {
     cartao: Cartao;
     lado: "frente" | "verso";
     /** a letra do Ritfer, no cartão com o visual de fábrica */
@@ -22,8 +22,10 @@
     cores: Cores;
     /** a face à vista: a outra sai do leitor de tela e do teclado */
     ativo?: boolean;
-    /** a frase da frente no tamanho do cartão (o palco cheio do estudo e da consulta) */
+    /** o texto no tamanho do cartão (o palco cheio do estudo e da consulta) */
     encaixar?: boolean;
+    /** a maior letra (0 = 46 px no celular e 60 no computador) e o espaço que o pé do cartão usa */
+    teto?: number; rodape?: number;
     /** a altura do conteúdo, em px */
     altura?: number;
     /** o cartão desenhado, com a letra já carregada */
@@ -153,34 +155,46 @@
     return () => ro.disconnect();
   });
 
-  /** A frase da frente no tamanho do cartão: a maior letra em que ela cabe inteira, sem partir
-   *  palavra, entre 20 e 46 px no celular (64 no computador), vezes o tamanho escolhido em Aparência.
-   *  Curta, fica grande; comprida, diminui. Só no texto com a letra do Ritfer: com imagem, vídeo,
-   *  campo ou tabela, o cartão fica como o modelo pede. O verso não muda: o foco ali é a resposta. */
+  /** O texto no tamanho do cartão: a maior letra em que ele cabe inteiro, sem partir palavra, entre 20 e
+   *  46 px no celular (60 no computador), vezes o tamanho escolhido em Aparência. Curto, vira cartaz;
+   *  comprido, diminui, e a letra se estreita antes de ficar pequena. Nos dois lados: no verso, a pergunta
+   *  repetida fica como está e quem cresce é a resposta. Só no texto com a letra do Ritfer: com imagem,
+   *  vídeo, campo, tabela ou a comparação do que foi digitado, o cartão fica como o modelo pede. */
   function encaixarFrase(doc: Document) {
-    if (!encaixar || revelado || !ritfer || !letra.ritfer) return;
+    if (!encaixar || !ritfer || !letra.ritfer) return;
     const corpo = doc.body, raiz = doc.documentElement;
     const conteudo = doc.querySelector<HTMLElement>(".ritfer-zoom");
-    if (!corpo || !raiz || !conteudo || conteudo.querySelector("img, video, input, textarea, select, table")) return;
+    if (!corpo || !raiz || !conteudo || conteudo.querySelector("img, video, input, textarea, select, table, #typeans, .ritfer-digitado")) return;
     const cs = doc.defaultView?.getComputedStyle(corpo);
     if (!cs) return;
-    const alto = raiz.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const alto = raiz.clientHeight - parseFloat(cs.paddingTop) - Math.max(rodape, parseFloat(cs.paddingBottom));
     const largo = raiz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    if (alto < 80 || largo < 80) return;
+    if (alto < 60 || largo < 80) return;
     const escala = letra.tamanho / 100;
-    const min = Math.round(20 * escala), max = Math.round((largo >= 460 ? 64 : 46) * escala);
+    const min = Math.round(20 * escala), max = Math.round((teto || (largo >= 460 ? 60 : 46)) * escala);
     // durante a medida a palavra não parte: se não cabe na linha, a letra diminui
     corpo.style.overflowWrap = "normal";
     const cabe = (px: number) => {
       corpo.style.fontSize = `${px}px`;
-      return conteudo.scrollHeight <= alto && conteudo.scrollWidth <= conteudo.clientWidth + 1;
+      // contra a largura do cartão, e não a do conteúdo: ele cresce junto com a palavra que não coube
+      return conteudo.scrollHeight <= alto && conteudo.scrollWidth <= largo + 1;
     };
-    if (!cabe(max)) {
+    const maior = () => {
+      if (cabe(max)) return max;
       // busca binária: `baixo` sempre cabe (ou é o mínimo), `cima` não cabe
       let baixo = min, cima = max;
       while (cima - baixo > 1) { const m = (baixo + cima) >> 1; if (cabe(m)) baixo = m; else cima = m; }
-      cabe(baixo);
+      return baixo;
+    };
+    let melhor = { px: 0, largura: 106 };
+    for (const largura of [106, 98, 90]) {
+      corpo.style.fontStretch = `${largura}%`;
+      const px = maior();
+      if (px > melhor.px * 1.05) melhor = { px, largura };
+      if (px >= max * 0.86) break;
     }
+    corpo.style.fontStretch = `${melhor.largura}%`;
+    corpo.style.fontSize = `${melhor.px}px`;
     corpo.style.overflowWrap = "";
   }
   /** A imagem com partes no maior tamanho em que cabe inteira no cartão: a largura toda no celular.

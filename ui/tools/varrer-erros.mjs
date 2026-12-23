@@ -6,6 +6,7 @@
 //      node tools/varrer-erros.mjs cdp:9333        (o app, já aberto com uma CÓPIA da coleção)
 //      RITFER_IMPORTAR=copia.colpkg node tools/varrer-erros.mjs http://localhost:8443/   (o PWA, perfil limpo)
 // Sai com código 1 se achar algum erro.
+import { irPara, irParaMaterias } from "./ir.mjs";
 import { chromium } from "playwright-core";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
@@ -61,7 +62,7 @@ const passo = async (nome, fn) => {
   }
   await espera(700);
 };
-const area = (id) => pg.click(`[data-tela=${id}]:visible`);
+const area = (id) => irPara(pg, id);
 // visual Virada: a busca de cartões é uma tela própria, aberta pelo campo falso de Baralhos
 const BUSCA = "input[aria-label^='Buscar nos seus cartões']";
 // sai de subpáginas (leitor, busca, exercício) até `alvo` aparecer; as barras somem dentro delas
@@ -173,7 +174,8 @@ await passo("baralhos", async () => {
 await passo("consultar", async () => {
   await voltarAte("button.baralho");
   // Consultar fica na folha de cada baralho
-  await pg.click("button.baralho >> nth=0");
+  await irParaMaterias(pg); await pg.click("button.baralho >> nth=0"); await pg.waitForSelector(".baralhos:not(.raiz)"); await espera(500);
+  await pg.click(".mais-materia, .baralhos:not(.raiz) button.baralho >> nth=0");
   await pg.click("dialog.folha[open] button:has-text('Consultar os cartões')");
   await pg.waitForSelector(".consultar .palco iframe", { timeout: 15000 });
   await pg.keyboard.press("Space");

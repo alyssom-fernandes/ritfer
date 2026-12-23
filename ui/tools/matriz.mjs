@@ -5,6 +5,7 @@
 // Uso: node tools/matriz.mjs [URL]   (precisa do Vite e do servidor_dev com uma CÓPIA da demo)
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
+import { irPara } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
 
@@ -25,10 +26,10 @@ const MATRIZ = [
 ];
 const TELAS = [
   { nome: "Hoje", ir: (pg) => pg.click("[data-tela=inicio]:visible") },
-  { nome: "Inglês: Ler", ir: async (pg) => { await pg.click("[data-tela=ler]:visible"); await pg.click("#aba-ingles-ler"); } },
-  { nome: "Inglês: Praticar", ir: async (pg) => { await pg.click("[data-tela=ler]:visible"); await pg.click("#aba-ingles-praticar"); } },
-  { nome: "Inglês: Trilha", ir: async (pg) => { await pg.click("[data-tela=ler]:visible"); await pg.click("#aba-ingles-trilha"); } },
-  { nome: "Baralhos", ir: (pg) => pg.click("[data-tela=baralhos]:visible") },
+  { nome: "Inglês: Ler", ir: async (pg) => { await irPara(pg, "ler"); await pg.click("#aba-ingles-ler"); } },
+  { nome: "Inglês: Praticar", ir: async (pg) => { await irPara(pg, "ler"); await pg.click("#aba-ingles-praticar"); } },
+  { nome: "Inglês: Trilha", ir: async (pg) => { await irPara(pg, "ler"); await pg.click("#aba-ingles-trilha"); } },
+  { nome: "Baralhos", ir: (pg) => irPara(pg, "baralhos") },
   { nome: "Relatórios", ir: (pg) => pg.click("[data-tela=relatorios]:visible") },
   { nome: "Ajustes", ir: (pg) => pg.click("[data-tela=dados]:visible") },
 ];
