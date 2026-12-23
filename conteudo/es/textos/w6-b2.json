@@ -1,0 +1,772 @@
+[
+ {
+  "id": "texto-longo-b2-01",
+  "nivel": "B2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "texto-longo",
+  "genero": "carta",
+  "titulo": "Donde fue el palo de mango",
+  "titulo_pt": "Onde ficava o pé de manga",
+  "lugar": "Managua",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Señora directora:",
+      "Senhora diretora:"
+     ],
+     [
+      "Leí en su periódico que alguien propone poner fin a nuestra manera de dar direcciones.",
+      "Li no seu jornal que alguém propõe acabar com o nosso jeito de dar endereço."
+     ],
+     [
+      "El lector explica que, en una ciudad moderna, nadie debería decir “de donde fue el palo de mango, dos cuadras al lago”.",
+      "O leitor explica que, numa cidade moderna, ninguém deveria dizer “de onde ficava o pé de manga, duas quadras para o lago”."
+     ],
+     [
+      "Pide nombres en cada esquina y números en cada puerta.",
+      "Ele pede nomes em cada esquina e números em cada porta."
+     ],
+     [
+      "No me opongo a los números; me opongo a creer que lo otro no sirve.",
+      "Não sou contra os números; sou contra achar que o outro jeito não serve."
+     ],
+     [
+      "Una dirección como la nuestra tiene un defecto evidente: el recién llegado se pierde.",
+      "Um endereço como o nosso tem um defeito evidente: quem acaba de chegar se perde."
+     ],
+     [
+      "Sin embargo, al perderse tiene que preguntar, y al preguntar conoce a alguien.",
+      "Só que, ao se perder, ele precisa perguntar, e ao perguntar conhece alguém."
+     ],
+     [
+      "Cuando yo llegué al barrio, necesité tres personas para encontrar mi propio cuarto.",
+      "Quando cheguei ao bairro, precisei de três pessoas para achar o meu próprio quarto."
+     ],
+     [
+      "Una me acompañó, otra me ofreció agua y la tercera resultó ser mi casera.",
+      "Uma me acompanhou, outra me ofereceu água e a terceira acabou sendo a dona da casa."
+     ],
+     [
+      "Además, nuestras referencias guardan cosas que ya no están.",
+      "Além disso, as nossas referências guardam coisas que já não existem."
+     ],
+     [
+      "El árbol se cayó hace años, pero todavía ordena las calles.",
+      "A árvore caiu faz anos, mas continua organizando as ruas."
+     ],
+     [
+      "Se dirá que eso es nostalgia y que una ambulancia no puede buscar árboles que no existen.",
+      "Vão dizer que isso é saudosismo e que uma ambulância não pode procurar árvores que não existem."
+     ],
+     [
+      "La objeción es seria.",
+      "A objeção é séria."
+     ],
+     [
+      "Por eso propongo que se pongan los números, y que nadie quite lo demás.",
+      "Por isso proponho que coloquem os números, e que ninguém tire o resto."
+     ],
+     [
+      "Las dos cosas caben en la misma pared.",
+      "As duas coisas cabem na mesma parede."
+     ],
+     [
+      "La semana pasada vi a un repartidor con un mapa en el teléfono, detenido frente a mi puerta.",
+      "Semana passada vi um entregador com um mapa no celular, parado na frente da minha porta."
+     ],
+     [
+      "El aparato decía que había llegado.",
+      "O aparelho dizia que ele tinha chegado."
+     ],
+     [
+      "Él, por si acaso, le preguntó a la vecina.",
+      "Ele, por via das dúvidas, perguntou à vizinha."
+     ],
+     [
+      "Atentamente, un vecino de donde fue la farmacia.",
+      "Atenciosamente, um vizinho de onde ficava a farmácia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "recién llegado",
+    "pt": "quem acaba de chegar"
+   },
+   {
+    "t": "casera",
+    "pt": "dona da casa"
+   },
+   {
+    "t": "por si acaso",
+    "pt": "por via das dúvidas"
+   },
+   {
+    "t": "detenido",
+    "pt": "parado"
+   },
+   {
+    "t": "repartidor",
+    "pt": "entregador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende el autor de la carta?",
+    "o": [
+     "Que se conserven las referencias aunque se pongan números",
+     "Que no se numere ninguna puerta de la ciudad",
+     "Que se reemplacen las referencias por mapas en el teléfono"
+    ],
+    "c": 0,
+    "onde": 13
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué le pasó al autor cuando llegó al barrio?",
+    "o": [
+     "Lo llevó una ambulancia hasta su casa",
+     "Necesitó ayuda para encontrar su cuarto",
+     "Sembró un árbol frente a su puerta"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué sugiere la escena del repartidor?",
+    "o": [
+     "Que el mapa del teléfono siempre se equivoca de calle",
+     "Que la vecina no conoce bien las direcciones",
+     "Que la tecnología no basta para sentirse seguro de haber llegado"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "texto-longo-b2-02",
+  "nivel": "B2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "texto-longo",
+  "genero": "entrevista",
+  "titulo": "La piedra que no encaja",
+  "titulo_pt": "A pedra que não encaixa",
+  "lugar": "Cusco",
+  "nomes": [
+   "Belén"
+  ],
+  "vozes": {
+   "periodista": "m",
+   "Belén": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Belén Quispe arregla muros antiguos en el centro del Cusco desde hace veintiséis años.",
+      "Belén Quispe conserta muros antigos no centro de Cusco há vinte e seis anos."
+     ],
+     [
+      "¿Cómo se aprende este oficio?",
+      "Como se aprende esse ofício?"
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "Mirando mucho y callando un poco.",
+      "Olhando muito e falando pouco."
+     ],
+     [
+      "Mi primer maestro me tuvo un mes sin tocar una piedra.",
+      "Meu primeiro mestre me deixou um mês sem encostar numa pedra."
+     ],
+     [
+      "Yo pensaba que no me quería enseñar porque era mujer.",
+      "Eu achava que ele não queria me ensinar porque eu era mulher."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Y era por eso?",
+      "E era por isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "En parte, creo.",
+      "Em parte, acho."
+     ],
+     [
+      "Pero también era porque, antes de mover algo, hay que entender qué está sosteniendo.",
+      "Mas também era porque, antes de mexer em alguma coisa, é preciso entender o que ela está sustentando."
+     ],
+     [
+      "Una piedra que parece floja puede estar cargando las otras.",
+      "Uma pedra que parece solta pode estar carregando as outras."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "La gente suele decir que hoy ya no sabemos construir así.",
+      "As pessoas costumam dizer que hoje já não sabemos construir assim."
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "No me gusta esa frase.",
+      "Não gosto dessa frase."
+     ],
+     [
+      "Parece un elogio y es una excusa.",
+      "Parece um elogio e é uma desculpa."
+     ],
+     [
+      "Saber, se puede saber.",
+      "Saber, dá para saber."
+     ],
+     [
+      "Lo que no hay es paciencia para pagar tres días por una sola piedra.",
+      "O que não há é paciência para pagar três dias por uma única pedra."
+     ],
+     [
+      "Si a mí me dieran el tiempo que tenían ellos, muchas cosas saldrían bastante bien.",
+      "Se me dessem o tempo que eles tinham, muita coisa sairia bem boa."
+     ],
+     [
+      "No igual, pero bien.",
+      "Não igual, mas boa."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Le molestan los turistas que tocan los muros?",
+      "A senhora se incomoda com os turistas que encostam nos muros?"
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "Uno que toca, no.",
+      "Um que encosta, não."
+     ],
+     [
+      "El problema es que son miles, y la piedra se va oscureciendo.",
+      "O problema é que são milhares, e a pedra vai escurecendo."
+     ],
+     [
+      "Me gusta que quieran tocarla.",
+      "Gosto que queiram encostar."
+     ],
+     [
+      "Les diría que miren con la misma gana.",
+      "Eu diria para olharem com a mesma vontade."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Tiene un muro preferido?",
+      "A senhora tem um muro preferido?"
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "Uno que nadie fotografía, detrás de una tienda de fotocopias.",
+      "Um que ninguém fotografa, atrás de uma copiadora."
+     ],
+     [
+      "Hay una piedra que yo coloqué hace quince años y que no quedó del todo bien.",
+      "Tem uma pedra que eu coloquei há quinze anos e que não ficou totalmente boa."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Se nota?",
+      "Dá para perceber?"
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "Solo lo noto yo.",
+      "Só eu percebo."
+     ],
+     [
+      "Cada vez que paso, la saludo de mala gana.",
+      "Toda vez que passo, cumprimento de má vontade."
+     ],
+     [
+      "Ya pedí permiso para sacarla el mes que viene.",
+      "Já pedi licença para tirá-la no mês que vem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "suele",
+    "pt": "costuma"
+   },
+   {
+    "t": "floja",
+    "pt": "solta"
+   },
+   {
+    "t": "sosteniendo",
+    "pt": "sustentando"
+   },
+   {
+    "t": "excusa",
+    "pt": "desculpa"
+   },
+   {
+    "t": "permiso",
+    "pt": "licença"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué trata la entrevista?",
+    "o": [
+     "De una guía que acompaña turistas por los templos",
+     "De un proyecto para cerrar el centro del Cusco",
+     "Del trabajo de una mujer que restaura muros antiguos"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hizo su primer maestro?",
+    "o": [
+     "La tuvo un mes sin tocar una piedra",
+     "Le pidió que fotografiara todos los muros",
+     "Le encargó una piedra el primer día"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué dice de Belén la historia de su piedra mal puesta?",
+    "o": [
+     "Que prefiere que los turistas no descubran su muro",
+     "Que es exigente consigo misma incluso cuando nadie lo ve",
+     "Que ya no tiene ganas de seguir trabajando"
+    ],
+    "c": 1,
+    "onde": 27
+   }
+  ]
+ },
+ {
+  "id": "texto-longo-b2-03",
+  "nivel": "B2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "texto-longo",
+  "genero": "relato",
+  "titulo": "El tercer escalón",
+  "titulo_pt": "O terceiro degrau",
+  "lugar": "Iquique",
+  "nomes": [
+   "Ángela"
+  ],
+  "vozes": {
+   "visitante": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La oficina salitrera queda a menos de una hora de Iquique, en plena pampa.",
+      "A antiga vila do salitre fica a menos de uma hora de Iquique, em pleno deserto."
+     ],
+     [
+      "Allí se sacaba salitre, y hubo escuela, teatro, piscina y miles de habitantes.",
+      "Ali se extraía salitre, e houve escola, teatro, piscina e milhares de moradores."
+     ],
+     [
+      "Hoy quedan paredes, planchas de metal que golpean con el viento y un silencio difícil de describir.",
+      "Hoje sobram paredes, chapas de metal que batem com o vento e um silêncio difícil de descrever."
+     ],
+     [
+      "Ángela trabaja como guía desde marzo.",
+      "A Ángela trabalha como guia desde março."
+     ],
+     [
+      "Se sabe las fechas, las cifras y el orden en que conviene mostrar las cosas.",
+      "Sabe de cor as datas, os números e a ordem em que é melhor mostrar as coisas."
+     ],
+     [
+      "Lo que no suele contar es que su abuela nació en una de esas casas.",
+      "O que ela não costuma contar é que a avó nasceu numa daquelas casas."
+     ],
+     [
+      "La abuela nunca quiso volver.",
+      "A avó nunca quis voltar."
+     ],
+     [
+      "Decía que prefería recordar el lugar con ruido.",
+      "Dizia que preferia lembrar do lugar com barulho."
+     ],
+     [
+      "Sin embargo, antes de que Ángela empezara el trabajo, le pidió una cosa: que buscara una casa con tres escalones.",
+      "Só que, antes de a Ángela começar no trabalho, pediu uma coisa: que procurasse uma casa com três degraus."
+     ],
+     [
+      "En el último, su padre había hecho una marca con un clavo cada vez que ella cumplía años.",
+      "No último, o pai dela fazia uma marca com um prego a cada aniversário."
+     ],
+     [
+      "Durante meses, Ángela revisó escalones entre un grupo y otro.",
+      "Durante meses, a Ángela examinou degraus entre um grupo e outro."
+     ],
+     [
+      "Casi todas las casas tenían dos, o ninguno.",
+      "Quase todas as casas tinham dois, ou nenhum."
+     ],
+     [
+      "Un sábado, un visitante mayor se apartó del recorrido para atarse un zapato.",
+      "Um sábado, um visitante idoso se afastou do passeio para amarrar o sapato."
+     ]
+    ]
+   },
+   {
+    "q": "visitante",
+    "f": [
+     [
+      "Señorita, aquí alguien estuvo contando algo.",
+      "Moça, alguém andou contando alguma coisa aqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Eran siete rayas, cortas y torcidas, casi borradas por la arena.",
+      "Eram sete riscos, curtos e tortos, quase apagados pela areia."
+     ],
+     [
+      "Ángela se quedó tanto rato callada que el grupo pensó que era parte de la visita.",
+      "A Ángela ficou tanto tempo calada que o grupo achou que fazia parte da visita."
+     ],
+     [
+      "Después sacó una foto y siguió con las cifras, aunque se equivocó en dos.",
+      "Depois tirou uma foto e continuou com os números, mas errou dois."
+     ],
+     [
+      "Por la noche le mostró la imagen a su abuela, que la agrandó con dos dedos.",
+      "À noite mostrou a imagem à avó, que a ampliou com dois dedos."
+     ],
+     [
+      "La anciana miró un buen rato y luego dijo que faltaba una.",
+      "A velhinha olhou um bom tempo e depois disse que faltava uma."
+     ],
+     [
+      "Había cumplido ocho en esa casa.",
+      "Ela tinha feito oito anos naquela casa."
+     ],
+     [
+      "Ángela le explicó que la piedra estaba gastada y que quizá no se veía.",
+      "A Ángela explicou que a pedra estava gasta e que talvez não desse para ver."
+     ],
+     [
+      "La abuela negó con la cabeza, buscó su sombrero y preguntó a qué hora salía el primer grupo.",
+      "A avó fez que não com a cabeça, procurou o chapéu e perguntou a que horas saía o primeiro grupo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cifras",
+    "pt": "números"
+   },
+   {
+    "t": "pampa",
+    "pt": "deserto"
+   },
+   {
+    "t": "escalones",
+    "pt": "degraus"
+   },
+   {
+    "t": "clavo",
+    "pt": "prego"
+   },
+   {
+    "t": "rayas",
+    "pt": "riscos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué busca Ángela entre las ruinas?",
+    "o": [
+     "Un tesoro escondido por los antiguos dueños",
+     "Las marcas que dejaron en la casa de su abuela",
+     "Documentos para completar las cifras de la visita"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Quién encuentra las marcas?",
+    "o": [
+     "Un visitante que se había apartado del grupo",
+     "La abuela durante la primera visita",
+     "Ángela mientras explicaba las fechas"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué la abuela pregunta por el primer grupo?",
+    "o": [
+     "Quiere trabajar como guía con su nieta",
+     "Quiere comprobar que Ángela cuenta bien las cifras",
+     "Quiere ir a buscar ella misma la marca que falta"
+    ],
+    "c": 2,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "texto-longo-b2-04",
+  "nivel": "B2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "texto-longo",
+  "genero": "diario",
+  "titulo": "Cinco días de barro",
+  "titulo_pt": "Cinco dias de barro",
+  "lugar": "Puebla",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lunes por la noche.",
+      "Segunda à noite."
+     ],
+     [
+      "Me inscribí en el taller de talavera porque tenía una semana libre y ganas de no mirar pantallas.",
+      "Me inscrevi na oficina de talavera porque tinha uma semana livre e vontade de não olhar telas."
+     ],
+     [
+      "Pensé que el viernes volvería a casa con una vajilla.",
+      "Achei que na sexta voltaria para casa com um jogo de louça."
+     ],
+     [
+      "El maestro, don Chema, escuchó mi plan sin reírse, lo cual le agradezco.",
+      "O mestre, seu Chema, ouviu o meu plano sem rir, o que eu agradeço."
+     ],
+     [
+      "Me dijo que primero íbamos a amasar.",
+      "Disse que primeiro a gente ia amassar o barro."
+     ],
+     [
+      "Martes.",
+      "Terça."
+     ],
+     [
+      "Seguimos amasando.",
+      "Continuamos amassando."
+     ],
+     [
+      "Si queda una burbuja de aire, la pieza puede romperse en el horno y llevarse otras consigo.",
+      "Se sobrar uma bolha de ar, a peça pode quebrar no forno e levar outras junto."
+     ],
+     [
+      "Por lo tanto, mi descuido no sería solo mío.",
+      "Portanto, o meu descuido não seria só meu."
+     ],
+     [
+      "Miércoles.",
+      "Quarta."
+     ],
+     [
+      "Por fin hice un plato.",
+      "Finalmente fiz um prato."
+     ],
+     [
+      "Es redondo si se mira con cariño.",
+      "É redondo, se a gente olhar com carinho."
+     ],
+     [
+      "Una señora de la mesa de al lado, que lleva dos años viniendo, hizo seis mientras yo hacía el mío.",
+      "Uma senhora da mesa ao lado, que vem há dois anos, fez seis enquanto eu fazia o meu."
+     ],
+     [
+      "No presume.",
+      "Ela não se gaba."
+     ],
+     [
+      "Ni siquiera los mira.",
+      "Nem olha para eles."
+     ],
+     [
+      "Jueves.",
+      "Quinta."
+     ],
+     [
+      "El plato salió del primer horno entero.",
+      "O prato saiu inteiro do primeiro forno."
+     ],
+     [
+      "Lo bañamos en esmalte blanco y aprendí a pintar las flores azules.",
+      "Banhamos o prato no esmalte branco e aprendi a pintar as flores azuis."
+     ],
+     [
+      "El pincel es de pelo de mula y hace lo que quiere.",
+      "O pincel é de pelo de mula e faz o que quer."
+     ],
+     [
+      "Don Chema afirma que no se puede corregir: el color entra enseguida y ahí se queda.",
+      "O seu Chema afirma que não dá para corrigir: a cor entra na hora e ali fica."
+     ],
+     [
+      "Se me escapó una línea hasta el borde.",
+      "Uma linha me escapou até a borda."
+     ],
+     [
+      "Quise llorar un poco.",
+      "Quis chorar um pouco."
+     ],
+     [
+      "Él la miró y dijo que ahora el plato tenía camino.",
+      "Ele olhou para a linha e disse que agora o prato tinha um caminho."
+     ],
+     [
+      "Viernes.",
+      "Sexta."
+     ],
+     [
+      "Las piezas grandes salen dentro de tres semanas, así que me fui sin vajilla.",
+      "As peças grandes saem daqui a três semanas, então fui embora sem jogo de louça."
+     ],
+     [
+      "En cambio, me entregaron el plato de práctica.",
+      "Em compensação, me entregaram o prato de treino."
+     ],
+     [
+      "Se tambalea sobre la mesa y la flor parece una araña.",
+      "Ele balança na mesa e a flor parece uma aranha."
+     ],
+     [
+      "En el autobús lo llevé sobre las rodillas durante dos horas.",
+      "No ônibus levei o prato no colo por duas horas."
+     ],
+     [
+      "Un pasajero preguntó si era antiguo.",
+      "Um passageiro perguntou se era antigo."
+     ],
+     [
+      "Le dije que sí, de ayer.",
+      "Falei que sim, de ontem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "amasar",
+    "pt": "amassar"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   },
+   {
+    "t": "vajilla",
+    "pt": "jogo de louça"
+   },
+   {
+    "t": "enseguida",
+    "pt": "na hora"
+   },
+   {
+    "t": "tambalea",
+    "pt": "balança"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué cuenta el diario?",
+    "o": [
+     "Una semana aprendiendo a hacer cerámica",
+     "La compra de una vajilla antigua",
+     "La apertura de un taller propio"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué hay que sacar el aire del barro?",
+    "o": [
+     "Porque el color no se fija bien",
+     "Porque el plato pesa demasiado",
+     "Porque la pieza puede romperse en el horno"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué cambió en la autora durante la semana?",
+    "o": [
+     "Decidió que la cerámica no es para ella",
+     "Aprendió a apreciar una pieza imperfecta",
+     "Logró hacer platos tan rápido como su vecina"
+    ],
+    "c": 1,
+    "onde": 27
+   }
+  ]
+ }
+]

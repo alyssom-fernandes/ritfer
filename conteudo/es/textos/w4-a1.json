@@ -1,0 +1,2557 @@
+[
+ {
+  "id": "apresentar-a1-01",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "La bicicleta del jefe",
+  "titulo_pt": "A bicicleta do chefe",
+  "lugar": "Bogotá",
+  "nomes": [
+   "Diana",
+   "Omar"
+  ],
+  "vozes": {
+   "Diana": "f",
+   "Omar": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Diana entra en un taller de bicicletas.",
+      "Diana entra numa oficina de bicicletas."
+     ],
+     [
+      "Trae un casco rojo y una caja de herramientas.",
+      "Ela traz um capacete vermelho e uma caixa de ferramentas."
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Buenos días.",
+      "Bom dia."
+     ],
+     [
+      "¿Viene a recoger una bicicleta?",
+      "Veio buscar uma bicicleta?"
+     ]
+    ]
+   },
+   {
+    "q": "Diana",
+    "f": [
+     [
+      "No, señor.",
+      "Não, senhor."
+     ],
+     [
+      "Me llamo Diana y soy de Tunja.",
+      "Meu nome é Diana e sou de Tunja."
+     ],
+     [
+      "Soy la nueva mecánica.",
+      "Sou a nova mecânica."
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "¿La mecánica?",
+      "A mecânica?"
+     ],
+     [
+      "Yo soy Omar, el dueño.",
+      "Eu sou o Omar, o dono."
+     ]
+    ]
+   },
+   {
+    "q": "Diana",
+    "f": [
+     [
+      "Mucho gusto.",
+      "Muito prazer."
+     ],
+     [
+      "¿Por dónde empiezo?",
+      "Por onde eu começo?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Por esa verde, la de la llanta baja.",
+      "Por aquela verde, a do pneu murcho."
+     ]
+    ]
+   },
+   {
+    "q": "Diana",
+    "f": [
+     [
+      "¿De quién es?",
+      "De quem é?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Mía.",
+      "Minha."
+     ],
+     [
+      "Por eso hoy llego tarde a todo.",
+      "Por isso hoje chego atrasado em tudo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "casco",
+    "pt": "capacete"
+   },
+   {
+    "t": "herramientas",
+    "pt": "ferramentas"
+   },
+   {
+    "t": "dueño",
+    "pt": "dono"
+   },
+   {
+    "t": "llanta",
+    "pt": "pneu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que está acontecendo?",
+    "o": [
+     "Uma moça vai buscar a bicicleta consertada",
+     "Uma moça começa a trabalhar numa oficina",
+     "Um dono de oficina procura um capacete"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde é Diana?",
+    "o": [
+     "De Tunja",
+     "De Bogotá",
+     "De Cali"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Omar quer a bicicleta verde pronta?",
+    "o": [
+     "Ela é de um cliente que está atrasado",
+     "Ela é de Diana, que mora longe",
+     "Ela é dele e está com o pneu murcho"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-02",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "Hasta dentro de un rato",
+  "titulo_pt": "Até daqui a pouco",
+  "lugar": "Buenos Aires",
+  "nomes": [
+   "Baltasar",
+   "Brenda"
+  ],
+  "vozes": {
+   "Baltasar": "m",
+   "Brenda": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Son las once de la noche en una panadería.",
+      "São onze da noite numa padaria."
+     ]
+    ]
+   },
+   {
+    "q": "Brenda",
+    "f": [
+     [
+      "Hola, ¿vos quién sos?",
+      "Oi, quem é você?"
+     ]
+    ]
+   },
+   {
+    "q": "Baltasar",
+    "f": [
+     [
+      "Soy Baltasar, el panadero nuevo.",
+      "Sou o Baltasar, o padeiro novo."
+     ]
+    ]
+   },
+   {
+    "q": "Brenda",
+    "f": [
+     [
+      "Yo soy Brenda.",
+      "Eu sou a Brenda."
+     ],
+     [
+      "¿De dónde sos?",
+      "De onde você é?"
+     ]
+    ]
+   },
+   {
+    "q": "Baltasar",
+    "f": [
+     [
+      "De Salta.",
+      "De Salta."
+     ],
+     [
+      "En Salta hago pan en la casa de mi tío.",
+      "Em Salta eu faço pão na casa do meu tio."
+     ]
+    ]
+   },
+   {
+    "q": "Brenda",
+    "f": [
+     [
+      "Acá hacés quinientas medialunas por día.",
+      "Aqui você faz quinhentas medialunas por dia."
+     ]
+    ]
+   },
+   {
+    "q": "Baltasar",
+    "f": [
+     [
+      "¿Quinientas?",
+      "Quinhentas?"
+     ],
+     [
+      "¿Y a qué hora empiezo?",
+      "E que horas eu começo?"
+     ]
+    ]
+   },
+   {
+    "q": "Brenda",
+    "f": [
+     [
+      "A las tres de la mañana.",
+      "Às três da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Baltasar",
+    "f": [
+     [
+      "Entonces no me voy a dormir.",
+      "Então não vou dormir."
+     ]
+    ]
+   },
+   {
+    "q": "Brenda",
+    "f": [
+     [
+      "Buena idea.",
+      "Boa ideia."
+     ],
+     [
+      "Ahí está tu delantal.",
+      "Ali está o seu avental."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "panadería",
+    "pt": "padaria"
+   },
+   {
+    "t": "panadero",
+    "pt": "padeiro"
+   },
+   {
+    "t": "medialunas",
+    "pt": "pãezinhos folhados"
+   },
+   {
+    "t": "delantal",
+    "pt": "avental"
+   },
+   {
+    "t": "acá",
+    "pt": "aqui"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem é Baltasar?",
+    "o": [
+     "O tio de Brenda que visita a padaria",
+     "O cliente que chega tarde da noite",
+     "O padeiro que acabou de chegar"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde é Baltasar?",
+    "o": [
+     "De Buenos Aires",
+     "De Salta",
+     "De Mendoza"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Baltasar pensa em não dormir?",
+    "o": [
+     "O turno começa daqui a poucas horas",
+     "Ele vai voltar a Salta de madrugada",
+     "A casa do tio fica muito longe"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-03",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "El señor soy yo",
+  "titulo_pt": "O senhor sou eu",
+  "lugar": "Ciudad de Panamá",
+  "nomes": [
+   "Yolanda"
+  ],
+  "vozes": {
+   "Yolanda": "f",
+   "portero": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "portero",
+    "f": [
+     [
+      "Disculpe, señora, el edificio está cerrado.",
+      "Desculpe, senhora, o prédio está fechado."
+     ]
+    ]
+   },
+   {
+    "q": "Yolanda",
+    "f": [
+     [
+      "Yo trabajo aquí hoy.",
+      "Eu trabalho aqui hoje."
+     ],
+     [
+      "Me llamo Yolanda Ríos.",
+      "Meu nome é Yolanda Ríos."
+     ]
+    ]
+   },
+   {
+    "q": "portero",
+    "f": [
+     [
+      "Hoy solo espero a un señor.",
+      "Hoje eu só estou esperando um senhor."
+     ],
+     [
+      "Es el electricista.",
+      "É o eletricista."
+     ]
+    ]
+   },
+   {
+    "q": "Yolanda",
+    "f": [
+     [
+      "Pues el señor soy yo.",
+      "Pois o senhor sou eu."
+     ],
+     [
+      "Soy electricista y soy de Colón.",
+      "Sou eletricista e sou de Colón."
+     ]
+    ]
+   },
+   {
+    "q": "portero",
+    "f": [
+     [
+      "¿Usted?",
+      "A senhora?"
+     ]
+    ]
+   },
+   {
+    "q": "Yolanda",
+    "f": [
+     [
+      "Treinta años de cables, mijo.",
+      "Trinta anos de fios, meu filho."
+     ]
+    ]
+   },
+   {
+    "q": "portero",
+    "f": [
+     [
+      "Perdone. Pase, pase.",
+      "Me desculpe. Entre, entre."
+     ],
+     [
+      "Hay un problema en el piso diez.",
+      "Tem um problema no décimo andar."
+     ]
+    ]
+   },
+   {
+    "q": "Yolanda",
+    "f": [
+     [
+      "¿Y esta luz de la entrada?",
+      "E essa luz da entrada?"
+     ],
+     [
+      "La entrada está muy oscura.",
+      "A entrada está muito escura."
+     ]
+    ]
+   },
+   {
+    "q": "portero",
+    "f": [
+     [
+      "Esa nunca funciona.",
+      "Essa nunca funciona."
+     ]
+    ]
+   },
+   {
+    "q": "Yolanda",
+    "f": [
+     [
+      "Entonces empiezo por la suya.",
+      "Então eu começo pela sua."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "oscura",
+    "pt": "escura"
+   },
+   {
+    "t": "electricista",
+    "pt": "eletricista"
+   },
+   {
+    "t": "cables",
+    "pt": "fios"
+   },
+   {
+    "t": "mijo",
+    "pt": "meu filho"
+   },
+   {
+    "t": "piso",
+    "pt": "andar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde acontece a conversa?",
+    "o": [
+     "Na entrada de um prédio",
+     "Numa loja de materiais",
+     "Na casa de Yolanda"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem o porteiro estava esperando?",
+    "o": [
+     "Uma senhora da limpeza",
+     "Um morador do décimo andar",
+     "Um senhor eletricista"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual vai ser o primeiro serviço de Yolanda?",
+    "o": [
+     "O problema do décimo andar do prédio",
+     "A luz da portaria, onde fica o porteiro",
+     "Os cabos velhos da casa dela em Colón"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-04",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "cena",
+  "titulo": "El número tres",
+  "titulo_pt": "O número três",
+  "lugar": "Monterrey",
+  "nomes": [
+   "Javier"
+  ],
+  "vozes": {
+   "jefa": "f",
+   "Javier": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hace mucho calor en la obra.",
+      "Faz muito calor na obra."
+     ],
+     [
+      "Un muchacho con casco amarillo busca a la jefa.",
+      "Um rapaz de capacete amarelo procura a chefe."
+     ]
+    ]
+   },
+   {
+    "q": "Javier",
+    "f": [
+     [
+      "Buenos días.",
+      "Bom dia."
+     ],
+     [
+      "Me llamo Javier y soy de Saltillo.",
+      "Meu nome é Javier e sou de Saltillo."
+     ],
+     [
+      "Soy el nuevo albañil.",
+      "Sou o novo pedreiro."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "¿Javier?",
+      "Javier?"
+     ],
+     [
+      "No puede ser.",
+      "Não pode ser."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En la obra ya hay dos.",
+      "Na obra já existem dois."
+     ],
+     [
+      "Uno es Javier el grande.",
+      "Um é o Javier grande."
+     ],
+     [
+      "El otro es Javier el del radio.",
+      "O outro é o Javier do rádio."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Usted va a ser Tres.",
+      "Você vai ser o Três."
+     ]
+    ]
+   },
+   {
+    "q": "Javier",
+    "f": [
+     [
+      "¿Tres?",
+      "Três?"
+     ],
+     [
+      "Mi mamá me dice Javi.",
+      "Minha mãe me chama de Javi."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Su mamá no trabaja aquí.",
+      "A sua mãe não trabalha aqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A la una, alguien grita: “¡Tres, los tacos!”.",
+      "À uma, alguém grita: “Três, os tacos!”."
+     ],
+     [
+      "Javier levanta la mano sin pensar.",
+      "Javier levanta a mão sem pensar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "me dice",
+    "pt": "me chama de"
+   },
+   {
+    "t": "casco",
+    "pt": "capacete"
+   },
+   {
+    "t": "albañil",
+    "pt": "pedreiro"
+   },
+   {
+    "t": "muchacho",
+    "pt": "rapaz"
+   },
+   {
+    "t": "jefa",
+    "pt": "chefe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o rapaz foi fazer na obra?",
+    "o": [
+     "Entregar tacos aos operários",
+     "Visitar a mãe, que é a chefe",
+     "Começar a trabalhar como pedreiro"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde é o rapaz novo?",
+    "o": [
+     "De Saltillo",
+     "De Monterrey",
+     "De Guadalajara"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mostra o final?",
+    "o": [
+     "Ele ainda quer ser chamado de Javi",
+     "Ele já se acostumou com o apelido",
+     "Ele vai trocar de obra por causa do nome"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-05",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "relato",
+  "titulo": "El loro sí sabe",
+  "titulo_pt": "O papagaio sabe",
+  "lugar": "Guayaquil",
+  "nomes": [
+   "Isaac",
+   "Flor"
+  ],
+  "vozes": {
+   "Isaac": "m",
+   "Flor": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hoy es el primer lunes de Isaac en la clínica.",
+      "Hoje é a primeira segunda de Isaac na clínica."
+     ],
+     [
+      "Es veterinario y es de Loja.",
+      "Ele é veterinário e é de Loja."
+     ],
+     [
+      "La jefa, la doctora Flor, está muy ocupada.",
+      "A chefe, a doutora Flor, está muito ocupada."
+     ],
+     [
+      "Ella le dice “Ignacio”, “Iván” y “joven”.",
+      "Ela o chama de “Ignacio”, “Iván” e “moço”."
+     ],
+     [
+      "El primer paciente es un loro verde.",
+      "O primeiro paciente é um papagaio verde."
+     ]
+    ]
+   },
+   {
+    "q": "Isaac",
+    "f": [
+     [
+      "Hola, me llamo Isaac.",
+      "Oi, meu nome é Isaac."
+     ],
+     [
+      "Soy tu doctor.",
+      "Sou o seu doutor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El loro lo mira muy serio.",
+      "O papagaio olha para ele muito sério."
+     ],
+     [
+      "Después grita: “¡Isaac, Isaac!”.",
+      "Depois grita: “Isaac, Isaac!”."
+     ],
+     [
+      "La doctora entra con un café.",
+      "A doutora entra com um café."
+     ]
+    ]
+   },
+   {
+    "q": "Flor",
+    "f": [
+     [
+      "¿Quién es Isaac?",
+      "Quem é Isaac?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El loro repite el nombre tres veces.",
+      "O papagaio repete o nome três vezes."
+     ],
+     [
+      "Isaac solo levanta los hombros.",
+      "Isaac só levanta os ombros."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "loro",
+    "pt": "papagaio"
+   },
+   {
+    "t": "nombre",
+    "pt": "nome"
+   },
+   {
+    "t": "jefa",
+    "pt": "chefe"
+   },
+   {
+    "t": "joven",
+    "pt": "moço"
+   },
+   {
+    "t": "hombros",
+    "pt": "ombros"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que fala o texto?",
+    "o": [
+     "De um papagaio que foge de uma clínica",
+     "Do começo de Isaac numa clínica de animais",
+     "De uma doutora que procura um assistente"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem aprende o nome de Isaac primeiro?",
+    "o": [
+     "O papagaio",
+     "A doutora Flor",
+     "O dono do papagaio"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a doutora pergunta quem é Isaac?",
+    "o": [
+     "Ela pensa que o papagaio tem outro dono",
+     "Ela procura um paciente que não chegou",
+     "Ela ainda não sabe o nome do novo veterinário"
+    ],
+    "c": 2,
+    "onde": 3
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-06",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "mensagem",
+  "titulo": "Una pregunta importante",
+  "titulo_pt": "Uma pergunta importante",
+  "lugar": "Santiago",
+  "nomes": [
+   "Paulina"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hola a todos.",
+      "Oi, pessoal."
+     ],
+     [
+      "Me llamo Paulina Soto.",
+      "Meu nome é Paulina Soto."
+     ],
+     [
+      "Desde hoy trabajo con ustedes.",
+      "A partir de hoje trabalho com vocês."
+     ],
+     [
+      "Soy contadora y soy de Concepción.",
+      "Sou contadora e sou de Concepción."
+     ],
+     [
+      "Mi puesto es la mesa junto a la ventana.",
+      "Minha mesa é a do lado da janela."
+     ],
+     [
+      "Me gusta llegar temprano y hacer café.",
+      "Gosto de chegar cedo e fazer café."
+     ],
+     [
+      "También me gusta el fútbol, pero sin peleas.",
+      "Também gosto de futebol, mas sem briga."
+     ],
+     [
+      "Si tienen dudas con las cuentas, aquí estoy.",
+      "Se tiverem dúvida com as contas, estou aqui."
+     ],
+     [
+      "Y ahora, una pregunta urgente.",
+      "E agora, uma pergunta urgente."
+     ],
+     [
+      "¿Dónde está el microondas?",
+      "Onde fica o micro-ondas?"
+     ],
+     [
+      "Traigo porotos y ya son las dos.",
+      "Trouxe feijão e já são duas horas."
+     ],
+     [
+      "Gracias y saludos.",
+      "Obrigada e um abraço."
+     ],
+     [
+      "Paulina",
+      "Paulina"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "temprano",
+    "pt": "cedo"
+   },
+   {
+    "t": "puesto",
+    "pt": "lugar"
+   },
+   {
+    "t": "peleas",
+    "pt": "brigas"
+   },
+   {
+    "t": "porotos",
+    "pt": "feijão"
+   },
+   {
+    "t": "saludos",
+    "pt": "abraços"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Paulina escreve?",
+    "o": [
+     "Para pedir ajuda com as contas",
+     "Para convidar a equipe para um jogo",
+     "Para se apresentar à equipe nova"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o trabalho dela?",
+    "o": [
+     "Cozinheira",
+     "Contadora",
+     "Secretária"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a pergunta sobre o micro-ondas é urgente?",
+    "o": [
+     "Ela trouxe almoço e ainda não comeu",
+     "Ela quer fazer café bem cedo",
+     "Ela precisa limpar antes de sair"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-07",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "aviso",
+  "titulo": "Atención, no confundir",
+  "titulo_pt": "Atenção, não confundir",
+  "lugar": "San Salvador",
+  "nomes": [
+   "Lorenzo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Aviso para todo el taller.",
+      "Aviso para toda a oficina."
+     ],
+     [
+      "Desde este lunes tenemos un compañero nuevo.",
+      "A partir desta segunda temos um colega novo."
+     ],
+     [
+      "Se llama Lorenzo Cruz y es de Santa Tecla.",
+      "Ele se chama Lorenzo Cruz e é de Santa Tecla."
+     ],
+     [
+      "Es técnico de máquinas de coser.",
+      "É técnico de máquinas de costura."
+     ],
+     [
+      "Trabaja de siete a tres.",
+      "Trabalha das sete às três."
+     ],
+     [
+      "Si una máquina hace ruido, hablen con él.",
+      "Se uma máquina fizer barulho, falem com ele."
+     ],
+     [
+      "Le gusta trabajar con la puerta cerrada.",
+      "Ele gosta de trabalhar de porta fechada."
+     ],
+     [
+      "También le gusta el silencio.",
+      "Também gosta de silêncio."
+     ],
+     [
+      "Atención: en la oficina hay otro Lorenzo.",
+      "Atenção: no escritório tem outro Lorenzo."
+     ],
+     [
+      "El otro Lorenzo trabaja en contabilidad.",
+      "O outro Lorenzo trabalha na contabilidade."
+     ],
+     [
+      "Por favor, no le lleven máquinas.",
+      "Por favor, não levem máquinas para ele."
+     ],
+     [
+      "Él no puede arreglar nada.",
+      "Ele não sabe consertar nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "compañero",
+    "pt": "colega"
+   },
+   {
+    "t": "coser",
+    "pt": "costurar"
+   },
+   {
+    "t": "ruido",
+    "pt": "barulho"
+   },
+   {
+    "t": "arreglar",
+    "pt": "consertar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "A chegada de um técnico novo",
+     "A compra de máquinas de costura",
+     "A mudança de horário do escritório"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Até que horas Lorenzo Cruz trabalha?",
+    "o": [
+     "Até as sete",
+     "Até as cinco",
+     "Até as três"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aviso fala do outro Lorenzo?",
+    "o": [
+     "Para pedir silêncio aos dois técnicos",
+     "Para ninguém levar máquina à pessoa errada",
+     "Para avisar que ele vai sair da firma"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-08",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "entrevista",
+  "titulo": "Norma reparte",
+  "titulo_pt": "Norma entrega",
+  "lugar": "Un pueblo de la costa",
+  "nomes": [
+   "Norma"
+  ],
+  "vozes": {
+   "locutor": "m",
+   "Norma": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "Buenos días, pueblo.",
+      "Bom dia, povo."
+     ],
+     [
+      "Hoy está aquí la nueva cartera.",
+      "Hoje está aqui a nova carteira."
+     ],
+     [
+      "¿Cómo se llama?",
+      "Como é o seu nome?"
+     ]
+    ]
+   },
+   {
+    "q": "Norma",
+    "f": [
+     [
+      "Me llamo Norma y soy de Manta.",
+      "Meu nome é Norma e sou de Manta."
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "¿Y por qué este pueblo?",
+      "E por que este povoado?"
+     ]
+    ]
+   },
+   {
+    "q": "Norma",
+    "f": [
+     [
+      "Mi hermana vive aquí.",
+      "Minha irmã mora aqui."
+     ],
+     [
+      "Además, me gusta caminar.",
+      "Além disso, gosto de andar."
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "¿Ya conoce todas las calles?",
+      "Já conhece todas as ruas?"
+     ]
+    ]
+   },
+   {
+    "q": "Norma",
+    "f": [
+     [
+      "Son siete.",
+      "São sete."
+     ],
+     [
+      "Conozco las siete y también a los perros.",
+      "Conheço as sete e também os cachorros."
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "Una pregunta personal.",
+      "Uma pergunta pessoal."
+     ],
+     [
+      "Espero una caja desde hace un mes.",
+      "Estou esperando uma caixa faz um mês."
+     ]
+    ]
+   },
+   {
+    "q": "Norma",
+    "f": [
+     [
+      "¿Usted es el señor Vera?",
+      "O senhor é o seu Vera?"
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "Sí, soy yo.",
+      "Sim, sou eu."
+     ]
+    ]
+   },
+   {
+    "q": "Norma",
+    "f": [
+     [
+      "La tengo aquí, en la bolsa.",
+      "Está aqui comigo, na bolsa."
+     ],
+     [
+      "Firme, por favor.",
+      "Assine, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cartera",
+    "pt": "carteira"
+   },
+   {
+    "t": "perros",
+    "pt": "cachorros"
+   },
+   {
+    "t": "caja",
+    "pt": "caixa"
+   },
+   {
+    "t": "calles",
+    "pt": "ruas"
+   },
+   {
+    "t": "firme",
+    "pt": "assine"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem é Norma?",
+    "o": [
+     "A irmã do locutor da rádio",
+     "A dona de uma loja de caixas",
+     "A nova carteira do povoado"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde é Norma?",
+    "o": [
+     "De Manta",
+     "De um povoado vizinho",
+     "De Guayaquil"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o locutor recebe no fim?",
+    "o": [
+     "Uma carta da irmã de Norma",
+     "A caixa que ele esperava havia um mês",
+     "Um convite para caminhar pelas ruas"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-01",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "Desayuno de noche",
+  "titulo_pt": "Café da manhã à noite",
+  "lugar": "Monterrey",
+  "nomes": [
+   "Héctor",
+   "Julia"
+  ],
+  "vozes": {
+   "Julia": "f",
+   "Héctor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Son las siete de la noche.",
+      "São sete da noite."
+     ],
+     [
+      "En la panadería, Julia ve a su vecino Héctor.",
+      "Na padaria, Julia vê o vizinho Héctor."
+     ]
+    ]
+   },
+   {
+    "q": "Julia",
+    "f": [
+     [
+      "¿Pan dulce a esta hora?",
+      "Pão doce a essa hora?"
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "Es mi desayuno.",
+      "É o meu café da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Julia",
+    "f": [
+     [
+      "¿Desayuno?",
+      "Café da manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "Soy velador en una fábrica.",
+      "Sou vigia numa fábrica."
+     ],
+     [
+      "Trabajo de ocho a seis de la mañana.",
+      "Trabalho das oito às seis da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Julia",
+    "f": [
+     [
+      "¿Todos los días?",
+      "Todo dia?"
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "De lunes a viernes.",
+      "De segunda a sexta."
+     ],
+     [
+      "Me duermo a las nueve de la mañana.",
+      "Durmo às nove da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Julia",
+    "f": [
+     [
+      "Mi perro siempre ladra a las diez.",
+      "Meu cachorro sempre late às dez."
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "Ya lo sé, vecina.",
+      "Eu sei, vizinha."
+     ],
+     [
+      "Lo conozco muy bien.",
+      "Conheço ele muito bem."
+     ]
+    ]
+   },
+   {
+    "q": "Julia",
+    "f": [
+     [
+      "Ay, perdón.",
+      "Ai, desculpa."
+     ],
+     [
+      "Le pago el pan.",
+      "Eu pago o seu pão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "velador",
+    "pt": "vigia"
+   },
+   {
+    "t": "desayuno",
+    "pt": "café da manhã"
+   },
+   {
+    "t": "ladra",
+    "pt": "late"
+   },
+   {
+    "t": "pan dulce",
+    "pt": "pão doce"
+   },
+   {
+    "t": "vecino",
+    "pt": "vizinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os dois conversam?",
+    "o": [
+     "Sobre o preço do pão doce",
+     "Sobre os horários de Héctor",
+     "Sobre a fábrica nova do bairro"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas Héctor começa a trabalhar?",
+    "o": [
+     "Às oito da noite",
+     "Às sete da noite",
+     "Às seis da manhã"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Julia pede desculpa?",
+    "o": [
+     "O cachorro dela comeu o pão doce de Héctor",
+     "Ela fala alto de manhã na porta da fábrica",
+     "O cachorro dela late quando Héctor está dormindo"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-02",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "A la una no",
+  "titulo_pt": "À uma não",
+  "lugar": "Santiago",
+  "nomes": [
+   "Claudio",
+   "Silvia"
+  ],
+  "vozes": {
+   "Silvia": "f",
+   "Claudio": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Silvia",
+    "f": [
+     [
+      "Claudio, ¿almorzamos a la una?",
+      "Claudio, a gente almoça à uma?"
+     ]
+    ]
+   },
+   {
+    "q": "Claudio",
+    "f": [
+     [
+      "No puedo.",
+      "Não posso."
+     ],
+     [
+      "Yo siempre almuerzo a las doce.",
+      "Eu sempre almoço ao meio-dia."
+     ]
+    ]
+   },
+   {
+    "q": "Silvia",
+    "f": [
+     [
+      "¿Siempre?",
+      "Sempre?"
+     ]
+    ]
+   },
+   {
+    "q": "Claudio",
+    "f": [
+     [
+      "A las doce en punto.",
+      "Ao meio-dia em ponto."
+     ]
+    ]
+   },
+   {
+    "q": "Silvia",
+    "f": [
+     [
+      "Hoy hay cazuela en la esquina.",
+      "Hoje tem cozido na esquina."
+     ],
+     [
+      "La sirven desde la una.",
+      "É servido a partir da uma."
+     ]
+    ]
+   },
+   {
+    "q": "Claudio",
+    "f": [
+     [
+      "A la una tengo otra cosa.",
+      "À uma eu tenho outra coisa."
+     ]
+    ]
+   },
+   {
+    "q": "Silvia",
+    "f": [
+     [
+      "¿Una reunión?",
+      "Uma reunião?"
+     ]
+    ]
+   },
+   {
+    "q": "Claudio",
+    "f": [
+     [
+      "No, una siesta.",
+      "Não, um cochilo."
+     ],
+     [
+      "Duermo veinte minutos en el auto.",
+      "Durmo vinte minutos no carro."
+     ]
+    ]
+   },
+   {
+    "q": "Silvia",
+    "f": [
+     [
+      "¿Todos los días?",
+      "Todo dia?"
+     ]
+    ]
+   },
+   {
+    "q": "Claudio",
+    "f": [
+     [
+      "Todos. Con la radio prendida.",
+      "Todo dia. Com o rádio ligado."
+     ]
+    ]
+   },
+   {
+    "q": "Silvia",
+    "f": [
+     [
+      "Ahora entiendo tu buen humor.",
+      "Agora entendo o seu bom humor."
+     ],
+     [
+      "¿Hay lugar en el auto?",
+      "Tem lugar no carro?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "almuerzo",
+    "pt": "almoço"
+   },
+   {
+    "t": "cazuela",
+    "pt": "cozido"
+   },
+   {
+    "t": "en punto",
+    "pt": "em ponto"
+   },
+   {
+    "t": "siesta",
+    "pt": "cochilo"
+   },
+   {
+    "t": "auto",
+    "pt": "carro"
+   },
+   {
+    "t": "prendida",
+    "pt": "ligado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Silvia propõe?",
+    "o": [
+     "Fazer uma reunião ao meio-dia",
+     "Voltar para casa de carro",
+     "Almoçar juntos à uma hora"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Claudio faz à uma?",
+    "o": [
+     "Vai a uma reunião",
+     "Dorme um pouco no carro",
+     "Almoça na esquina"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Silvia quer no fim?",
+    "o": [
+     "Experimentar o cochilo de Claudio",
+     "Convencer Claudio a comer mais tarde",
+     "Pedir uma carona até a casa dela"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-03",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "Pupusas a las cinco",
+  "titulo_pt": "Pupusas às cinco",
+  "lugar": "San Salvador",
+  "nomes": [
+   "Gabriela"
+  ],
+  "vozes": {
+   "cliente": "m",
+   "Gabriela": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "cliente",
+    "f": [
+     [
+      "Buenas, niña Gabriela.",
+      "Bom dia, dona Gabriela."
+     ],
+     [
+      "¿Ya están las pupusas?",
+      "As pupusas já saíram?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabriela",
+    "f": [
+     [
+      "Desde las cinco.",
+      "Desde as cinco."
+     ],
+     [
+      "¿Vos querés de queso?",
+      "Você quer de queijo?"
+     ]
+    ]
+   },
+   {
+    "q": "cliente",
+    "f": [
+     [
+      "Dos, por favor.",
+      "Duas, por favor."
+     ],
+     [
+      "¿A qué hora se levanta?",
+      "Que horas a senhora levanta?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabriela",
+    "f": [
+     [
+      "A las tres.",
+      "Às três."
+     ],
+     [
+      "Muelo el maíz y prendo el fuego.",
+      "Moo o milho e acendo o fogo."
+     ]
+    ]
+   },
+   {
+    "q": "cliente",
+    "f": [
+     [
+      "¿Y a qué hora cierra?",
+      "E que horas a senhora fecha?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabriela",
+    "f": [
+     [
+      "A las nueve de la noche.",
+      "Às nove da noite."
+     ],
+     [
+      "Después lavo todo.",
+      "Depois lavo tudo."
+     ]
+    ]
+   },
+   {
+    "q": "cliente",
+    "f": [
+     [
+      "¿Y los domingos?",
+      "E aos domingos?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabriela",
+    "f": [
+     [
+      "Los domingos vendo el doble.",
+      "Aos domingos vendo o dobro."
+     ]
+    ]
+   },
+   {
+    "q": "cliente",
+    "f": [
+     [
+      "Pero entonces, ¿cuándo duerme?",
+      "Mas então, quando a senhora dorme?"
+     ]
+    ]
+   },
+   {
+    "q": "Gabriela",
+    "f": [
+     [
+      "Los lunes.",
+      "Às segundas."
+     ],
+     [
+      "Todo el lunes, sin teléfono.",
+      "A segunda inteira, sem telefone."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pupusas",
+    "pt": "tortinhas de milho recheadas"
+   },
+   {
+    "t": "muelo",
+    "pt": "moo"
+   },
+   {
+    "t": "maíz",
+    "pt": "milho"
+   },
+   {
+    "t": "prendo",
+    "pt": "acendo"
+   },
+   {
+    "t": "cierra",
+    "pt": "fecha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Gabriela faz da vida?",
+    "o": [
+     "Vende pupusas desde cedo",
+     "Planta milho para os vizinhos",
+     "Trabalha à noite numa fábrica"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ela se levanta?",
+    "o": [
+     "Às cinco",
+     "Às nove",
+     "Às três"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quando Gabriela descansa de verdade?",
+    "o": [
+     "No domingo, depois de vender tudo",
+     "Na segunda, sem atender telefone",
+     "Todo dia, depois das nove da noite"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-04",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "cena",
+  "titulo": "Solo de la cintura para arriba",
+  "titulo_pt": "Só da cintura para cima",
+  "lugar": "Bogotá",
+  "nomes": [
+   "Rodrigo"
+  ],
+  "vozes": {
+   "jefa": "f",
+   "Rodrigo": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Rodrigo trabaja en casa.",
+      "Rodrigo trabalha em casa."
+     ],
+     [
+      "Todos los días se levanta a las siete y media.",
+      "Todo dia ele levanta às sete e meia."
+     ],
+     [
+      "A las ocho tiene reunión por video.",
+      "Às oito tem reunião por vídeo."
+     ],
+     [
+      "Siempre se pone una camisa muy elegante.",
+      "Ele sempre veste uma camisa muito elegante."
+     ],
+     [
+      "Abajo lleva una pijama de ovejas.",
+      "Embaixo usa um pijama de ovelhinhas."
+     ],
+     [
+      "Nadie lo sabe.",
+      "Ninguém sabe."
+     ],
+     [
+      "Hoy la jefa está de buen humor.",
+      "Hoje a chefe está de bom humor."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Hoy vamos a hacer algo distinto.",
+      "Hoje vamos fazer uma coisa diferente."
+     ],
+     [
+      "Todos de pie, a estirar la espalda.",
+      "Todo mundo de pé, para alongar as costas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Los compañeros se levantan uno por uno.",
+      "Os colegas se levantam um por um."
+     ],
+     [
+      "Rodrigo no se mueve.",
+      "Rodrigo não se mexe."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "¿Rodrigo?",
+      "Rodrigo?"
+     ]
+    ]
+   },
+   {
+    "q": "Rodrigo",
+    "f": [
+     [
+      "Creo que mi cámara se va a dañar.",
+      "Acho que a minha câmera vai estragar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "de pie",
+    "pt": "em pé"
+   },
+   {
+    "t": "ovejas",
+    "pt": "ovelhas"
+   },
+   {
+    "t": "estirar",
+    "pt": "alongar"
+   },
+   {
+    "t": "espalda",
+    "pt": "costas"
+   },
+   {
+    "t": "dañar",
+    "pt": "estragar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como Rodrigo trabalha?",
+    "o": [
+     "Num escritório perto de casa",
+     "Numa loja de camisas",
+     "De casa, com reuniões por vídeo"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele usa da cintura para baixo?",
+    "o": [
+     "Um pijama de ovelhinhas",
+     "Uma calça elegante",
+     "Uma bermuda de ginástica"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não quer se levantar?",
+    "o": [
+     "As costas dele estão doendo",
+     "Os colegas veriam o pijama",
+     "A câmera dele está quebrada"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-05",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "relato",
+  "titulo": "El pasajero dormido",
+  "titulo_pt": "O passageiro dorminhoco",
+  "lugar": "Buenos Aires",
+  "nomes": [
+   "Alicia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Alicia es chofer de colectivo.",
+      "Alicia é motorista de ônibus."
+     ],
+     [
+      "Su primera vuelta sale a las cinco.",
+      "A primeira viagem dela sai às cinco."
+     ],
+     [
+      "Todos los días sube el mismo señor.",
+      "Todo dia sobe o mesmo senhor."
+     ],
+     [
+      "Saluda, se sienta atrás y se duerme.",
+      "Ele cumprimenta, senta atrás e dorme."
+     ],
+     [
+      "Él trabaja en un hospital, lejos del centro.",
+      "Ele trabalha num hospital, longe do centro."
+     ],
+     [
+      "En la parada del hospital, Alicia toca bocina.",
+      "No ponto do hospital, Alicia buzina."
+     ],
+     [
+      "Dos toques cortos, nunca tres.",
+      "Dois toques curtos, nunca três."
+     ],
+     [
+      "El señor abre los ojos y baja.",
+      "O senhor abre os olhos e desce."
+     ],
+     [
+      "Los demás pasajeros ya conocen la señal.",
+      "Os outros passageiros já conhecem o sinal."
+     ],
+     [
+      "A veces uno nuevo se asusta.",
+      "Às vezes um novato se assusta."
+     ],
+     [
+      "Alicia no cobra por el servicio.",
+      "Alicia não cobra pelo serviço."
+     ],
+     [
+      "Pero los viernes el señor trae facturas.",
+      "Mas às sextas o senhor traz pãezinhos doces."
+     ],
+     [
+      "Son para ella y para nadie más.",
+      "São para ela e para mais ninguém."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chofer",
+    "pt": "motorista"
+   },
+   {
+    "t": "colectivo",
+    "pt": "ônibus"
+   },
+   {
+    "t": "parada",
+    "pt": "ponto"
+   },
+   {
+    "t": "bocina",
+    "pt": "buzina"
+   },
+   {
+    "t": "facturas",
+    "pt": "pãezinhos doces"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Alicia faz pelo passageiro?",
+    "o": [
+     "Guarda o lugar dele na frente",
+     "Acorda o senhor no ponto certo",
+     "Leva o senhor até a porta de casa"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como ela avisa o senhor?",
+    "o": [
+     "Com dois toques de buzina",
+     "Com um toque no ombro dele",
+     "Gritando o nome do hospital"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o senhor faz para agradecer?",
+    "o": [
+     "Paga a passagem em dobro",
+     "Ajuda a acordar os outros passageiros",
+     "Leva pãezinhos para ela às sextas"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-06",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "mensagem",
+  "titulo": "El gato miente",
+  "titulo_pt": "O gato mente",
+  "lugar": "Guayaquil",
+  "nomes": [
+   "Víctor"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Pedrito, desde mañana tengo turno de noche.",
+      "Pedrito, a partir de amanhã pego o turno da noite."
+     ],
+     [
+      "Salgo a las seis de la tarde.",
+      "Saio às seis da tarde."
+     ],
+     [
+      "Vuelvo a las siete de la mañana.",
+      "Volto às sete da manhã."
+     ],
+     [
+      "Por favor, no pongas música temprano.",
+      "Por favor, não ponha música cedo."
+     ],
+     [
+      "Yo duermo hasta la una.",
+      "Eu durmo até a uma."
+     ],
+     [
+      "El gato come a las seis y media.",
+      "O gato come às seis e meia."
+     ],
+     [
+      "Siempre le doy media taza.",
+      "Sempre dou meia xícara."
+     ],
+     [
+      "Ojo: él siempre tiene cara de hambre.",
+      "Cuidado: ele sempre faz cara de fome."
+     ],
+     [
+      "A las ocho va a llorar otra vez.",
+      "Às oito ele vai miar de novo."
+     ],
+     [
+      "Va a decir que nadie le da comida.",
+      "Vai dizer que ninguém dá comida para ele."
+     ],
+     [
+      "No es verdad.",
+      "Não é verdade."
+     ],
+     [
+      "Los martes y jueves hay agua solo de noche.",
+      "Às terças e quintas só tem água à noite."
+     ],
+     [
+      "Gracias, hermano.",
+      "Valeu, irmão."
+     ],
+     [
+      "Víctor",
+      "Víctor"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vuelvo",
+    "pt": "volto"
+   },
+   {
+    "t": "taza",
+    "pt": "xícara"
+   },
+   {
+    "t": "ojo",
+    "pt": "cuidado"
+   },
+   {
+    "t": "hambre",
+    "pt": "fome"
+   },
+   {
+    "t": "jueves",
+    "pt": "quinta-feira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Víctor escreve ao colega de casa?",
+    "o": [
+     "Para avisar que vai mudar de casa",
+     "Para pedir dinheiro para o gato",
+     "Para explicar os horários do turno novo"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Até que horas Víctor dorme?",
+    "o": [
+     "Até as sete",
+     "Até a uma",
+     "Até as seis"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o colega deve fazer quando o gato miar às oito?",
+    "o": [
+     "Não dar mais comida, porque ele já comeu",
+     "Dar meia xícara, porque ele está sem comer",
+     "Acordar Víctor para resolver o caso"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-07",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "aviso",
+  "titulo": "Turnos de la cocina",
+  "titulo_pt": "Escala da cozinha",
+  "lugar": "Ciudad de Panamá",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Cocina de la oficina: turnos de la semana.",
+      "Cozinha do escritório: escala da semana."
+     ],
+     [
+      "El café siempre está listo a las ocho.",
+      "O café sempre fica pronto às oito."
+     ],
+     [
+      "Lunes y martes lo prepara Recepción.",
+      "Segunda e terça quem prepara é a Recepção."
+     ],
+     [
+      "Miércoles y jueves, Ventas.",
+      "Quarta e quinta, Vendas."
+     ],
+     [
+      "La nevera se limpia todos los viernes.",
+      "A geladeira é limpa toda sexta."
+     ],
+     [
+      "La comida sin nombre va a la basura.",
+      "Comida sem nome vai para o lixo."
+     ],
+     [
+      "Si usa la última taza de café, prepare más.",
+      "Se você usar a última xícara de café, faça mais."
+     ],
+     [
+      "El microondas no es para calentar pescado.",
+      "O micro-ondas não é para esquentar peixe."
+     ],
+     [
+      "Nunca. Ni un poquito.",
+      "Nunca. Nem um pouquinho."
+     ],
+     [
+      "Este viernes limpia el jefe.",
+      "Nesta sexta quem limpa é o chefe."
+     ],
+     [
+      "Sí, es verdad.",
+      "Sim, é verdade."
+     ],
+     [
+      "Hay guantes debajo del fregadero.",
+      "Tem luvas embaixo da pia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "nevera",
+    "pt": "geladeira"
+   },
+   {
+    "t": "basura",
+    "pt": "lixo"
+   },
+   {
+    "t": "guantes",
+    "pt": "luvas"
+   },
+   {
+    "t": "fregadero",
+    "pt": "pia"
+   },
+   {
+    "t": "taza",
+    "pt": "xícara"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o aviso?",
+    "o": [
+     "Para organizar o uso da cozinha",
+     "Para anunciar um almoço do chefe",
+     "Para vender café aos funcionários"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando a geladeira é limpa?",
+    "o": [
+     "Toda segunda",
+     "Toda quarta",
+     "Toda sexta"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem vai limpar a geladeira desta vez na sexta?",
+    "o": [
+     "A equipe de Vendas",
+     "O chefe",
+     "A Recepção"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-08",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "diario",
+  "titulo": "La directora ya sabe",
+  "titulo_pt": "A diretora já sabe",
+  "lugar": "Un pueblo de la sierra",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Soy maestra en una escuela pequeña.",
+      "Sou professora numa escola pequena."
+     ],
+     [
+      "Me levanto a las cinco.",
+      "Levanto às cinco."
+     ],
+     [
+      "Tomo café con arepa y salgo en moto.",
+      "Tomo café com arepa e saio de moto."
+     ],
+     [
+      "El camino dura cuarenta minutos.",
+      "O caminho leva quarenta minutos."
+     ],
+     [
+      "A las siete abro el salón.",
+      "Às sete abro a sala."
+     ],
+     [
+      "Primero cantamos, después contamos.",
+      "Primeiro a gente canta, depois conta."
+     ],
+     [
+      "Al mediodía los niños comen sopa.",
+      "Ao meio-dia as crianças tomam sopa."
+     ],
+     [
+      "Yo reviso cuadernos y como de pie.",
+      "Eu corrijo cadernos e como em pé."
+     ],
+     [
+      "Los jueves llueve, siempre los jueves.",
+      "Às quintas chove, sempre às quintas."
+     ],
+     [
+      "Y a veces hay vacas en el camino.",
+      "E às vezes tem vaca no caminho."
+     ],
+     [
+      "Las vacas no tienen horario.",
+      "As vacas não têm horário."
+     ],
+     [
+      "Entonces llego tarde y la directora no pregunta.",
+      "Aí chego atrasada e a diretora não pergunta."
+     ],
+     [
+      "Solo mira mis botas.",
+      "Ela só olha as minhas botas."
+     ],
+     [
+      "Ya sabe.",
+      "Já sabe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "maestra",
+    "pt": "professora"
+   },
+   {
+    "t": "arepa",
+    "pt": "bolinho de milho"
+   },
+   {
+    "t": "salón",
+    "pt": "sala"
+   },
+   {
+    "t": "cuadernos",
+    "pt": "cadernos"
+   },
+   {
+    "t": "llueve",
+    "pt": "chove"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o diário?",
+    "o": [
+     "A vida de uma cozinheira de sopa",
+     "O trabalho de uma criadora de vacas",
+     "A rotina de uma professora de escola pequena"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo leva o caminho até a escola?",
+    "o": [
+     "Quarenta minutos",
+     "Uma hora",
+     "Vinte minutos"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a diretora não pergunta nada?",
+    "o": [
+     "Ela não liga para o horário das aulas",
+     "Ela já imagina que as vacas atrapalharam",
+     "Ela também chega tarde por causa da chuva"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ }
+]

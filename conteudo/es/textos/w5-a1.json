@@ -1,0 +1,2279 @@
+[
+ {
+  "id": "numeros-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "El número del plomero",
+  "titulo_pt": "O número do encanador",
+  "lugar": "Quito",
+  "nomes": [
+   "Blanca",
+   "Adolfo"
+  ],
+  "vozes": {
+   "Blanca": "f",
+   "Adolfo": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Son las siete de la noche en Quito.",
+      "São sete da noite em Quito."
+     ],
+     [
+      "Blanca tiene agua en toda la cocina.",
+      "Blanca está com água pela cozinha inteira."
+     ]
+    ]
+   },
+   {
+    "q": "Blanca",
+    "f": [
+     [
+      "Don Adolfo, ¿tiene el número de un plomero?",
+      "Seu Adolfo, o senhor tem o número de um encanador?"
+     ]
+    ]
+   },
+   {
+    "q": "Adolfo",
+    "f": [
+     [
+      "Claro.",
+      "Claro."
+     ],
+     [
+      "Es el cero, nueve, ocho, cuatro, cuatro, dos.",
+      "É zero, nove, oito, quatro, quatro, dois."
+     ]
+    ]
+   },
+   {
+    "q": "Blanca",
+    "f": [
+     [
+      "¿Y cuánto cobra?",
+      "E quanto ele cobra?"
+     ]
+    ]
+   },
+   {
+    "q": "Adolfo",
+    "f": [
+     [
+      "A las vecinas, diez dólares.",
+      "Das vizinhas, dez dólares."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Blanca marca el número.",
+      "Blanca disca o número."
+     ],
+     [
+      "En el bolsillo de don Adolfo suena un teléfono.",
+      "No bolso do seu Adolfo toca um telefone."
+     ]
+    ]
+   },
+   {
+    "q": "Adolfo",
+    "f": [
+     [
+      "Aló, plomería Adolfo.",
+      "Alô, encanamentos Adolfo."
+     ],
+     [
+      "¿En qué piso vive usted?",
+      "Em que andar a senhora mora?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "plomero",
+    "pt": "encanador"
+   },
+   {
+    "t": "marca",
+    "pt": "disca"
+   },
+   {
+    "t": "bolsillo",
+    "pt": "bolso"
+   },
+   {
+    "t": "suena",
+    "pt": "toca"
+   },
+   {
+    "t": "piso",
+    "pt": "andar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema da Blanca?",
+    "o": [
+     "O telefone não funciona",
+     "A cozinha está alagada",
+     "Ela não acha o apartamento"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que número Adolfo dita primeiro?",
+    "o": [
+     "Nove",
+     "Quatro",
+     "Zero"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o encanador?",
+    "o": [
+     "O próprio Adolfo",
+     "Um amigo do Adolfo",
+     "Um vizinho de outro andar"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "El reloj de la plaza",
+  "titulo_pt": "O relógio da praça",
+  "lugar": "Guadalajara",
+  "nomes": [
+   "Gerardo",
+   "Lidia"
+  ],
+  "vozes": {
+   "Gerardo": "m",
+   "Lidia": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Gerardo corre por una plaza de Guadalajara.",
+      "Gerardo corre por uma praça de Guadalajara."
+     ],
+     [
+      "El reloj grande dice que son las nueve.",
+      "O relógio grande diz que são nove horas."
+     ]
+    ]
+   },
+   {
+    "q": "Gerardo",
+    "f": [
+     [
+      "¡Ay, no!",
+      "Ai, não!"
+     ],
+     [
+      "Tengo una entrevista a las nueve.",
+      "Tenho uma entrevista às nove."
+     ]
+    ]
+   },
+   {
+    "q": "Lidia",
+    "f": [
+     [
+      "Tranquilo, joven.",
+      "Calma, rapaz."
+     ],
+     [
+      "Ese reloj va una hora adelantado.",
+      "Esse relógio está uma hora adiantado."
+     ]
+    ]
+   },
+   {
+    "q": "Gerardo",
+    "f": [
+     [
+      "¿Entonces son las ocho?",
+      "Então são oito?"
+     ]
+    ]
+   },
+   {
+    "q": "Lidia",
+    "f": [
+     [
+      "Las ocho y cinco.",
+      "Oito e cinco."
+     ],
+     [
+      "Vendo tortas ahogadas aquí todos los días.",
+      "Vendo tortas ahogadas aqui todo dia."
+     ]
+    ]
+   },
+   {
+    "q": "Gerardo",
+    "f": [
+     [
+      "¿Y cuánto cuesta una?",
+      "E quanto custa uma?"
+     ]
+    ]
+   },
+   {
+    "q": "Lidia",
+    "f": [
+     [
+      "Cuarenta pesos.",
+      "Quarenta pesos."
+     ],
+     [
+      "Con esa camisa blanca, tiene que comer despacio.",
+      "Com essa camisa branca, você tem que comer devagar."
+     ]
+    ]
+   },
+   {
+    "q": "Gerardo",
+    "f": [
+     [
+      "Tengo tiempo.",
+      "Tenho tempo."
+     ],
+     [
+      "Deme una, y muchas servilletas.",
+      "Me vê uma, e muitos guardanapos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "adelantado",
+    "pt": "adiantado"
+   },
+   {
+    "t": "tranquilo",
+    "pt": "calma"
+   },
+   {
+    "t": "tortas",
+    "pt": "sanduíches"
+   },
+   {
+    "t": "despacio",
+    "pt": "devagar"
+   },
+   {
+    "t": "servilletas",
+    "pt": "guardanapos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Gerardo está correndo?",
+    "o": [
+     "Quer pegar o último ônibus",
+     "Precisa abrir a banca de tortas",
+     "Acha que já é a hora da entrevista"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que horas são de verdade?",
+    "o": [
+     "Oito e cinco",
+     "Nove e cinco",
+     "Oito em ponto"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pede muitos guardanapos?",
+    "o": [
+     "Vai levar tortas para a entrevista",
+     "Não quer sujar a camisa branca",
+     "A torta custa só quarenta pesos"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Precio de sábado",
+  "titulo_pt": "Preço de sábado",
+  "lugar": "La Paz",
+  "nomes": [
+   "Nora"
+  ],
+  "vozes": {
+   "Nora": "f",
+   "vendedora": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hace frío en una calle de La Paz.",
+      "Faz frio numa rua de La Paz."
+     ],
+     [
+      "Nora mira una chompa roja.",
+      "Nora olha um suéter vermelho."
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Buenas, ¿cuánto cuesta?",
+      "Oi, quanto custa?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "Ochenta bolivianos, señorita.",
+      "Oitenta bolivianos, moça."
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Solo tengo setenta.",
+      "Só tenho setenta."
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "Mmm, ¿qué día es hoy?",
+      "Hum, que dia é hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Sábado.",
+      "Sábado."
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "Los sábados cuesta setenta.",
+      "Aos sábados custa setenta."
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "¡Qué bien!",
+      "Que bom!"
+     ],
+     [
+      "¿Y los domingos?",
+      "E aos domingos?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "Los domingos no vengo.",
+      "Aos domingos eu não venho."
+     ],
+     [
+      "Pruebe la chompa, que es de alpaca.",
+      "Experimente o suéter, é de alpaca."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chompa",
+    "pt": "suéter"
+   },
+   {
+    "t": "señorita",
+    "pt": "moça"
+   },
+   {
+    "t": "vengo",
+    "pt": "venho"
+   },
+   {
+    "t": "pruebe",
+    "pt": "experimente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Nora quer comprar?",
+    "o": [
+     "Um suéter",
+     "Um gorro",
+     "Um cachecol"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto dinheiro ela tem?",
+    "o": [
+     "Oitenta bolivianos",
+     "Setenta bolivianos",
+     "Sessenta bolivianos"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela consegue comprar?",
+    "o": [
+     "Nora volta no domingo",
+     "O suéter vermelho já custava setenta",
+     "A vendedora baixa o preço naquele dia"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "cena",
+  "titulo": "El turno al revés",
+  "titulo_pt": "A senha de cabeça para baixo",
+  "lugar": "Cartagena",
+  "nomes": [
+   "Fausto"
+  ],
+  "vozes": {
+   "empleada": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Fausto está en una oficina de Cartagena.",
+      "Fausto está num escritório de atendimento em Cartagena."
+     ],
+     [
+      "Quiere pagar el recibo de la luz.",
+      "Ele quer pagar a conta de luz."
+     ],
+     [
+      "En la mano tiene un papel pequeño.",
+      "Na mão tem um papelzinho."
+     ],
+     [
+      "Él lee noventa y seis.",
+      "Ele lê noventa e seis."
+     ],
+     [
+      "La pantalla dice sesenta y nueve.",
+      "A tela mostra sessenta e nove."
+     ],
+     [
+      "Fausto espera y mira el ventilador.",
+      "Fausto espera e olha o ventilador."
+     ],
+     [
+      "Espera una hora entera.",
+      "Espera uma hora inteira."
+     ],
+     [
+      "La pantalla llega al noventa y seis.",
+      "A tela chega ao noventa e seis."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Señor, este es el sesenta y nueve.",
+      "Senhor, esta é a sessenta e nove."
+     ],
+     [
+      "Usted tiene el papel al revés.",
+      "O senhor está com o papel de cabeça para baixo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Fausto recibe otro turno: el noventa y ocho.",
+      "Fausto recebe outra senha: a noventa e oito."
+     ],
+     [
+      "Esta vez pone el dedo debajo del número.",
+      "Desta vez ele põe o dedo embaixo do número."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "turno",
+    "pt": "senha"
+   },
+   {
+    "t": "pantalla",
+    "pt": "tela"
+   },
+   {
+    "t": "al revés",
+    "pt": "ao contrário"
+   },
+   {
+    "t": "debajo",
+    "pt": "embaixo"
+   },
+   {
+    "t": "recibo",
+    "pt": "conta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Fausto quer fazer?",
+    "o": [
+     "Comprar um ventilador",
+     "Pedir um emprego",
+     "Pagar uma conta"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que número ele pensa que tem?",
+    "o": [
+     "Sessenta e nove",
+     "Noventa e seis",
+     "Noventa e oito"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele esperou tanto?",
+    "o": [
+     "Leu o número ao contrário",
+     "A tela estava quebrada",
+     "A funcionária saiu para almoçar"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "relato",
+  "titulo": "Empanadas por teléfono",
+  "titulo_pt": "Empanadas por telefone",
+  "lugar": "Salta",
+  "nomes": [
+   "Estela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El teléfono de Estela suena todo el domingo.",
+      "O telefone da Estela toca o domingo inteiro."
+     ],
+     [
+      "Todos quieren empanadas.",
+      "Todo mundo quer empanadas."
+     ],
+     [
+      "La casa de empanadas de la esquina tiene casi su número.",
+      "A casa de empanadas da esquina tem quase o número dela."
+     ],
+     [
+      "Termina en treinta y uno.",
+      "Termina em trinta e um."
+     ],
+     [
+      "El de Estela termina en treinta y dos.",
+      "O da Estela termina em trinta e dois."
+     ],
+     [
+      "A las doce, Estela ya no explica nada.",
+      "Ao meio-dia, Estela já não explica nada."
+     ],
+     [
+      "Toma un papel y escribe los pedidos.",
+      "Pega um papel e anota os pedidos."
+     ],
+     [
+      "Dos docenas de carne, una de queso.",
+      "Duas dúzias de carne, uma de queijo."
+     ],
+     [
+      "A la una, camina hasta la esquina.",
+      "À uma, ela vai andando até a esquina."
+     ],
+     [
+      "Le muestra la lista al dueño.",
+      "Mostra a lista ao dono."
+     ],
+     [
+      "Son cinco docenas.",
+      "São cinco dúzias."
+     ],
+     [
+      "Estela quiere su comisión: seis empanadas de carne.",
+      "Estela quer a comissão dela: seis empanadas de carne."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "suena",
+    "pt": "toca"
+   },
+   {
+    "t": "muestra",
+    "pt": "mostra"
+   },
+   {
+    "t": "docenas",
+    "pt": "dúzias"
+   },
+   {
+    "t": "dueño",
+    "pt": "dono"
+   },
+   {
+    "t": "casi",
+    "pt": "quase"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o telefone toca tanto?",
+    "o": [
+     "As pessoas confundem o número",
+     "Estela vende empanadas em casa",
+     "O dono liga para pedir ajuda"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que número termina o telefone dela?",
+    "o": [
+     "Trinta e um",
+     "Doze",
+     "Trinta e dois"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Estela faz com os pedidos?",
+    "o": [
+     "Cozinha tudo sozinha em casa",
+     "Leva à loja e cobra em comida",
+     "Joga o papel fora e desliga o telefone"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "mensagem",
+  "titulo": "Sábado en Angelmó",
+  "titulo_pt": "Sábado em Angelmó",
+  "lugar": "Puerto Montt",
+  "nomes": [
+   "Pamela",
+   "Ismael"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hola, Ismael:",
+      "Oi, Ismael:"
+     ],
+     [
+      "El sábado vamos a comer mariscos en Angelmó.",
+      "No sábado vamos comer frutos do mar em Angelmó."
+     ],
+     [
+      "¿Vienes?",
+      "Você vem?"
+     ],
+     [
+      "Yo llego a las doce y media.",
+      "Eu chego meio-dia e meia."
+     ],
+     [
+      "El bus número cinco te deja cerca.",
+      "O ônibus número cinco te deixa perto."
+     ],
+     [
+      "El plato cuesta ocho mil pesos.",
+      "O prato custa oito mil pesos."
+     ],
+     [
+      "El pan es gratis.",
+      "O pão é de graça."
+     ],
+     [
+      "Mi teléfono tiene mala batería.",
+      "A bateria do meu celular não está boa."
+     ],
+     [
+      "Si no me ves, busca la fila más larga.",
+      "Se não me vir, procure a fila mais comprida."
+     ],
+     [
+      "Allí está la mejor cocinera, y allí estoy yo.",
+      "É lá que está a melhor cozinheira, e é lá que eu estou."
+     ],
+     [
+      "Un abrazo, Pamela.",
+      "Um abraço, Pamela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "mariscos",
+    "pt": "frutos do mar"
+   },
+   {
+    "t": "cerca",
+    "pt": "perto"
+   },
+   {
+    "t": "gratis",
+    "pt": "de graça"
+   },
+   {
+    "t": "larga",
+    "pt": "comprida"
+   },
+   {
+    "t": "cocinera",
+    "pt": "cozinheira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a mensagem?",
+    "o": [
+     "Uma aula de cozinha",
+     "Um almoço no sábado",
+     "Um passeio de barco"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas Pamela chega?",
+    "o": [
+     "Cinco em ponto",
+     "Oito e meia",
+     "Meio-dia e meia"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Onde Ismael deve procurar Pamela?",
+    "o": [
+     "Onde houver mais gente esperando",
+     "No ponto do ônibus cinco",
+     "Na mesa onde dão o pão"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "aviso",
+  "titulo": "El agua del edificio",
+  "titulo_pt": "A água do prédio",
+  "lugar": "Maracaibo",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Atención, vecinos:",
+      "Atenção, moradores:"
+     ],
+     [
+      "Hay agua solo tres días por semana.",
+      "Só tem água três dias por semana."
+     ],
+     [
+      "Lunes, miércoles y viernes, de seis a ocho.",
+      "Segunda, quarta e sexta, das seis às oito."
+     ],
+     [
+      "En Maracaibo hace mucho calor.",
+      "Em Maracaibo faz muito calor."
+     ],
+     [
+      "Todos quieren una ducha larga.",
+      "Todo mundo quer um banho demorado."
+     ],
+     [
+      "Pero hay doce apartamentos y un solo tanque.",
+      "Mas são doze apartamentos e uma caixa-d'água só."
+     ],
+     [
+      "Cinco minutos por persona, por favor.",
+      "Cinco minutos por pessoa, por favor."
+     ],
+     [
+      "Si hay un problema, llamen a la señora del 2B.",
+      "Se houver algum problema, liguem para a senhora do 2B."
+     ],
+     [
+      "La señora del 4A canta muy bonito.",
+      "A senhora do 4A canta muito bem."
+     ],
+     [
+      "Pero sus canciones duran media hora.",
+      "Mas as músicas dela duram meia hora."
+     ],
+     [
+      "Gracias, y canten rápido.",
+      "Obrigado, e cantem depressa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vecinos",
+    "pt": "moradores"
+   },
+   {
+    "t": "ducha",
+    "pt": "banho"
+   },
+   {
+    "t": "tanque",
+    "pt": "caixa-d'água"
+   },
+   {
+    "t": "duran",
+    "pt": "duram"
+   },
+   {
+    "t": "rápido",
+    "pt": "depressa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso organiza?",
+    "o": [
+     "As festas dos moradores",
+     "O conserto dos apartamentos",
+     "O uso da água no prédio"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que dias há água?",
+    "o": [
+     "Segunda, quarta e sexta",
+     "Terça, quinta e sábado",
+     "Todos os dias úteis"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se pede à senhora do 4A, sem dizer direto?",
+    "o": [
+     "Que pare de cantar para sempre",
+     "Que tome banhos mais curtos",
+     "Que cuide da caixa-d'água"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "anuncio",
+  "titulo": "Peluquería Don Pascual",
+  "titulo_pt": "Barbearia do Seu Pascual",
+  "lugar": "Quito",
+  "nomes": [
+   "Pascual"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Don Pascual corta el pelo en Quito desde las ocho.",
+      "Seu Pascual corta cabelo em Quito a partir das oito."
+     ],
+     [
+      "Está frente al mercado, puerta número quince.",
+      "Fica em frente ao mercado, porta número quinze."
+     ],
+     [
+      "Corte para adultos: cuatro dólares.",
+      "Corte para adultos: quatro dólares."
+     ],
+     [
+      "Niños: tres dólares.",
+      "Crianças: três dólares."
+     ],
+     [
+      "Barba: dos dólares más.",
+      "Barba: mais dois dólares."
+     ],
+     [
+      "Los martes, los abuelos pagan la mitad.",
+      "Às terças, os idosos pagam metade."
+     ],
+     [
+      "Hay una silla, un espejo y una radio.",
+      "Tem uma cadeira, um espelho e um rádio."
+     ],
+     [
+      "No hay cita: hay banca y conversación.",
+      "Não tem hora marcada: tem banco e conversa."
+     ],
+     [
+      "Cierra a las siete de la noche.",
+      "Fecha às sete da noite."
+     ],
+     [
+      "Los días de fútbol, la radio está muy alta.",
+      "Em dia de futebol, o rádio fica muito alto."
+     ],
+     [
+      "Esos días, toquen la puerta muy fuerte.",
+      "Nesses dias, batam na porta com bastante força."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "frente",
+    "pt": "em frente"
+   },
+   {
+    "t": "mitad",
+    "pt": "metade"
+   },
+   {
+    "t": "espejo",
+    "pt": "espelho"
+   },
+   {
+    "t": "cita",
+    "pt": "hora marcada"
+   },
+   {
+    "t": "toquen",
+    "pt": "batam"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio oferece?",
+    "o": [
+     "Cortes de cabelo",
+     "Aulas de futebol",
+     "Conserto de rádios"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o corte de um adulto?",
+    "o": [
+     "Três dólares",
+     "Quatro dólares",
+     "Dois dólares"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que bater forte em dia de jogo?",
+    "o": [
+     "A porta número quinze está emperrada",
+     "Há muita gente conversando no mercado",
+     "Pascual pode não ouvir com o rádio"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "A las seis, mejor",
+  "titulo_pt": "Às seis é melhor",
+  "lugar": "Cartagena",
+  "nomes": [
+   "Trinidad",
+   "Humberto"
+  ],
+  "vozes": {
+   "Trinidad": "f",
+   "Humberto": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Trinidad",
+    "f": [
+     [
+      "¿Vamos a caminar por la muralla a las cinco?",
+      "Vamos andar na muralha às cinco?"
+     ]
+    ]
+   },
+   {
+    "q": "Humberto",
+    "f": [
+     [
+      "¿A las cinco?",
+      "Às cinco?"
+     ],
+     [
+      "Hace mucho calor, me voy a derretir.",
+      "Está muito calor, eu vou derreter."
+     ]
+    ]
+   },
+   {
+    "q": "Trinidad",
+    "f": [
+     [
+      "A las seis, entonces.",
+      "Às seis, então."
+     ],
+     [
+      "Hay brisa y se ve el sol en el mar.",
+      "Tem brisa e dá para ver o sol no mar."
+     ]
+    ]
+   },
+   {
+    "q": "Humberto",
+    "f": [
+     [
+      "Perfecto.",
+      "Perfeito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A las seis, la muralla está llena.",
+      "Às seis, a muralha está lotada."
+     ],
+     [
+      "Hay parejas, turistas y vendedores de agua.",
+      "Tem casais, turistas e vendedores de água."
+     ]
+    ]
+   },
+   {
+    "q": "Humberto",
+    "f": [
+     [
+      "No veo el mar.",
+      "Não vejo o mar."
+     ],
+     [
+      "Veo cien cabezas.",
+      "Vejo cem cabeças."
+     ]
+    ]
+   },
+   {
+    "q": "Trinidad",
+    "f": [
+     [
+      "Todos esperan la brisa, como tú.",
+      "Todo mundo espera a brisa, como você."
+     ]
+    ]
+   },
+   {
+    "q": "Humberto",
+    "f": [
+     [
+      "Mañana venimos a las cinco.",
+      "Amanhã a gente vem às cinco."
+     ],
+     [
+      "Con sombrero.",
+      "De chapéu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "muralla",
+    "pt": "muralha"
+   },
+   {
+    "t": "parejas",
+    "pt": "casais"
+   },
+   {
+    "t": "cabezas",
+    "pt": "cabeças"
+   },
+   {
+    "t": "llena",
+    "pt": "lotada"
+   },
+   {
+    "t": "sombrero",
+    "pt": "chapéu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois combinam?",
+    "o": [
+     "Um banho de mar",
+     "Uma ida ao mercado",
+     "Um passeio a pé"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Humberto não quer ir às cinco?",
+    "o": [
+     "Ele ainda está trabalhando",
+     "Faz calor demais",
+     "A muralha está fechada"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele muda de ideia sobre as cinco?",
+    "o": [
+     "Prefere o calor à multidão",
+     "Quer comprar água mais barata",
+     "Trinidad não pode ir às seis"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Sin abrigo",
+  "titulo_pt": "Sem casaco",
+  "lugar": "La Paz",
+  "nomes": [
+   "Sebastián",
+   "Antonia"
+  ],
+  "vozes": {
+   "Sebastián": "m",
+   "Antonia": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Antonia",
+    "f": [
+     [
+      "Sebastián, ¿y tu abrigo?",
+      "Sebastián, cadê o seu casaco?"
+     ]
+    ]
+   },
+   {
+    "q": "Sebastián",
+    "f": [
+     [
+      "No quiero abrigo.",
+      "Não quero casaco."
+     ],
+     [
+      "Mira qué sol hay.",
+      "Olha o sol que está fazendo."
+     ]
+    ]
+   },
+   {
+    "q": "Antonia",
+    "f": [
+     [
+      "Estamos en La Paz.",
+      "A gente está em La Paz."
+     ],
+     [
+      "Aquí el día tiene cuatro estaciones.",
+      "Aqui o dia tem quatro estações."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastián",
+    "f": [
+     [
+      "Vamos a la feria y volvemos temprano.",
+      "A gente vai à feira e volta cedo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En la feria hay juguetes, ollas y libros.",
+      "Na feira tem brinquedos, panelas e livros."
+     ],
+     [
+      "Hay mucho que mirar.",
+      "Tem muita coisa para olhar."
+     ],
+     [
+      "A las seis, el sol ya no está.",
+      "Às seis, o sol já foi embora."
+     ],
+     [
+      "Sebastián camina con las manos en los bolsillos.",
+      "Sebastián anda com as mãos nos bolsos."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastián",
+    "f": [
+     [
+      "Antonia, ¿tienes calor?",
+      "Antonia, você está com calor?"
+     ]
+    ]
+   },
+   {
+    "q": "Antonia",
+    "f": [
+     [
+      "No.",
+      "Não."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastián",
+    "f": [
+     [
+      "¿Ni un poco?",
+      "Nem um pouquinho?"
+     ],
+     [
+      "¿No me prestas tu bufanda?",
+      "Não me empresta o seu cachecol?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "abrigo",
+    "pt": "casaco"
+   },
+   {
+    "t": "estaciones",
+    "pt": "estações"
+   },
+   {
+    "t": "ollas",
+    "pt": "panelas"
+   },
+   {
+    "t": "prestas",
+    "pt": "empresta"
+   },
+   {
+    "t": "bufanda",
+    "pt": "cachecol"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Aonde os dois vão?",
+    "o": [
+     "A uma feira",
+     "A uma estação de trem",
+     "A uma loja de casacos"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Sebastián sai sem casaco?",
+    "o": [
+     "O casaco está molhado",
+     "Antonia leva o casaco dele",
+     "Está fazendo sol"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece com Sebastián no fim?",
+    "o": [
+     "Sente calor e tira a camisa",
+     "Sente frio e quer o cachecol dela",
+     "Compra um casaco na feira"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Pícnic en la sala",
+  "titulo_pt": "Piquenique na sala",
+  "lugar": "Guadalajara",
+  "nomes": [
+   "Jazmín",
+   "Roberto"
+  ],
+  "vozes": {
+   "Jazmín": "f",
+   "Roberto": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Roberto",
+    "f": [
+     [
+      "El domingo vamos al parque, ¿verdad?",
+      "No domingo a gente vai ao parque, né?"
+     ]
+    ]
+   },
+   {
+    "q": "Jazmín",
+    "f": [
+     [
+      "No sé.",
+      "Não sei."
+     ],
+     [
+      "Va a llover todo el día.",
+      "Vai chover o dia inteiro."
+     ]
+    ]
+   },
+   {
+    "q": "Roberto",
+    "f": [
+     [
+      "¡Pero ya tengo las tortas y la fruta!",
+      "Mas eu já tenho os sanduíches e a fruta!"
+     ]
+    ]
+   },
+   {
+    "q": "Jazmín",
+    "f": [
+     [
+      "Vamos a hacer el pícnic en la sala.",
+      "A gente faz o piquenique na sala."
+     ]
+    ]
+   },
+   {
+    "q": "Roberto",
+    "f": [
+     [
+      "¿En la sala?",
+      "Na sala?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El domingo llueve mucho en Guadalajara.",
+      "No domingo chove muito em Guadalajara."
+     ],
+     [
+      "Jazmín pone una manta en el piso.",
+      "Jazmín estende uma manta no chão."
+     ],
+     [
+      "Roberto abre la ventana: huele a tierra mojada.",
+      "Roberto abre a janela: cheiro de terra molhada."
+     ]
+    ]
+   },
+   {
+    "q": "Roberto",
+    "f": [
+     [
+      "Está bien.",
+      "Até que está bom."
+     ],
+     [
+      "Solo faltan las hormigas.",
+      "Só faltam as formigas."
+     ]
+    ]
+   },
+   {
+    "q": "Jazmín",
+    "f": [
+     [
+      "No faltan.",
+      "Não faltam, não."
+     ],
+     [
+      "Mira tu plato.",
+      "Olha o seu prato."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "llover",
+    "pt": "chover"
+   },
+   {
+    "t": "piso",
+    "pt": "chão"
+   },
+   {
+    "t": "mojada",
+    "pt": "molhada"
+   },
+   {
+    "t": "hormigas",
+    "pt": "formigas"
+   },
+   {
+    "t": "faltan",
+    "pt": "faltam"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que muda no plano deles?",
+    "o": [
+     "O passeio fica para outro mês",
+     "O piquenique passa para dentro de casa",
+     "Eles vão comer num restaurante"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que não vão ao parque?",
+    "o": [
+     "Por causa do calor",
+     "Porque o parque fecha no domingo",
+     "Por causa da chuva"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que há no prato de Roberto?",
+    "o": [
+     "Formigas",
+     "Terra molhada",
+     "Água da chuva"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "cena",
+  "titulo": "La cuarta sopaipilla",
+  "titulo_pt": "A quarta sopaipilla",
+  "lugar": "Puerto Montt",
+  "nomes": [
+   "Ingrid"
+  ],
+  "vozes": {
+   "Ingrid": "f",
+   "lanchero": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ingrid quiere cruzar en lancha a la isla Tenglo.",
+      "Ingrid quer atravessar de lancha até a ilha Tenglo."
+     ],
+     [
+      "En Puerto Montt hay mucho viento.",
+      "Em Puerto Montt está ventando muito."
+     ]
+    ]
+   },
+   {
+    "q": "lanchero",
+    "f": [
+     [
+      "Con este viento no salgo, señora.",
+      "Com este vento eu não saio, senhora."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "¿Y más tarde?",
+      "E mais tarde?"
+     ]
+    ]
+   },
+   {
+    "q": "lanchero",
+    "f": [
+     [
+      "Quizás en una hora.",
+      "Talvez daqui a uma hora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Al lado, una mujer vende sopaipillas calientes.",
+      "Do lado, uma mulher vende sopaipillas quentinhas."
+     ],
+     [
+      "Ingrid come una para esperar.",
+      "Ingrid come uma para esperar."
+     ],
+     [
+      "Después come otra, con ají.",
+      "Depois come outra, com pimenta."
+     ],
+     [
+      "El lanchero se sienta y come también.",
+      "O barqueiro senta e come também."
+     ],
+     [
+      "Hablan del frío y de la lluvia.",
+      "Falam do frio e da chuva."
+     ],
+     [
+      "Ya no hay viento.",
+      "O vento já parou."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "¿Vamos?",
+      "Vamos?"
+     ]
+    ]
+   },
+   {
+    "q": "lanchero",
+    "f": [
+     [
+      "Sí, vamos.",
+      "Vamos, sim."
+     ],
+     [
+      "Después de la cuarta.",
+      "Depois da quarta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cruzar",
+    "pt": "atravessar"
+   },
+   {
+    "t": "viento",
+    "pt": "vento"
+   },
+   {
+    "t": "quizás",
+    "pt": "talvez"
+   },
+   {
+    "t": "calientes",
+    "pt": "quentes"
+   },
+   {
+    "t": "ají",
+    "pt": "pimenta"
+   },
+   {
+    "t": "sopaipillas",
+    "pt": "massinhas fritas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Ingrid quer fazer?",
+    "o": [
+     "Vender comida no porto",
+     "Voltar para casa antes da chuva",
+     "Atravessar até uma ilha"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela come enquanto espera?",
+    "o": [
+     "Sopaipillas",
+     "Mariscos",
+     "Empanadas"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem está atrasando a saída no fim?",
+    "o": [
+     "O vento, que continua forte",
+     "O barqueiro, que ainda quer comer",
+     "Ingrid, que tem medo da água"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "relato",
+  "titulo": "Una nube",
+  "titulo_pt": "Uma nuvem",
+  "lugar": "Maracaibo",
+  "nomes": [
+   "Elías"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Son las tres de la tarde en Maracaibo.",
+      "São três da tarde em Maracaibo."
+     ],
+     [
+      "Hace treinta y ocho grados.",
+      "Faz trinta e oito graus."
+     ],
+     [
+      "El ventilador de Elías no funciona.",
+      "O ventilador do Elías não funciona."
+     ],
+     [
+      "Elías saca una silla a la calle.",
+      "Elías leva uma cadeira para a calçada."
+     ],
+     [
+      "La vecina saca otra.",
+      "A vizinha leva outra."
+     ],
+     [
+      "Pronto hay siete sillas y una mesa.",
+      "Logo são sete cadeiras e uma mesa."
+     ],
+     [
+      "Van a jugar dominó hasta la noche.",
+      "Vão jogar dominó até de noite."
+     ],
+     [
+      "Alguien trae un termo con jugo frío.",
+      "Alguém traz uma térmica com suco gelado."
+     ],
+     [
+      "Nadie quiere hablar del calor.",
+      "Ninguém quer falar do calor."
+     ],
+     [
+      "Todos hablan del calor.",
+      "Todo mundo fala do calor."
+     ],
+     [
+      "De repente, una nube tapa el sol.",
+      "De repente, uma nuvem cobre o sol."
+     ],
+     [
+      "La calle entera aplaude.",
+      "A rua inteira bate palmas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "grados",
+    "pt": "graus"
+   },
+   {
+    "t": "saca",
+    "pt": "leva para fora"
+   },
+   {
+    "t": "jugo",
+    "pt": "suco"
+   },
+   {
+    "t": "nube",
+    "pt": "nuvem"
+   },
+   {
+    "t": "tapa",
+    "pt": "cobre"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os vizinhos fazem por causa do calor?",
+    "o": [
+     "Vão para a calçada",
+     "Vão nadar no lago",
+     "Consertam o ventilador"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que eles vão jogar?",
+    "o": [
+     "Cartas",
+     "Dominó",
+     "Bola"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a rua aplaude?",
+    "o": [
+     "Elías ganha a partida de dominó",
+     "Começa a chover muito forte",
+     "Uma nuvem traz um pouco de sombra"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "mensagem",
+  "titulo": "Plan con queso",
+  "titulo_pt": "Plano com queijo",
+  "lugar": "Salta",
+  "nomes": [
+   "Viviana",
+   "Nahuel"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hola, Nahuel:",
+      "Oi, Nahuel:"
+     ],
+     [
+      "Mañana va a llover en Salta.",
+      "Amanhã vai chover em Salta."
+     ],
+     [
+      "No vamos a subir al cerro.",
+      "Não vamos subir o morro."
+     ],
+     [
+      "Con barro, el camino es muy malo.",
+      "Com barro, o caminho fica muito ruim."
+     ],
+     [
+      "Tengo otro plan.",
+      "Tenho outro plano."
+     ],
+     [
+      "¿Venís a mi casa a las ocho?",
+      "Você vem lá em casa às oito?"
+     ],
+     [
+      "Vamos a hacer empanadas y ver una película.",
+      "A gente faz empanadas e vê um filme."
+     ],
+     [
+      "Vos tenés que traer la carne.",
+      "Você tem que trazer a carne."
+     ],
+     [
+      "Yo tengo cebolla, huevos y mucho queso.",
+      "Eu tenho cebola, ovos e muito queijo."
+     ],
+     [
+      "Y si hay sol, igual no salgo.",
+      "E se fizer sol, eu não saio do mesmo jeito."
+     ],
+     [
+      "Ya tengo el queso.",
+      "Já estou com o queijo."
+     ],
+     [
+      "Un beso, Viviana.",
+      "Um beijo, Viviana."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cerro",
+    "pt": "morro"
+   },
+   {
+    "t": "traer",
+    "pt": "trazer"
+   },
+   {
+    "t": "venís",
+    "pt": "você vem"
+   },
+   {
+    "t": "igual",
+    "pt": "mesmo assim"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Viviana propõe?",
+    "o": [
+     "Subir o morro mais cedo",
+     "Jantar num restaurante",
+     "Ficar em casa cozinhando"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Nahuel tem que levar?",
+    "o": [
+     "O queijo",
+     "A carne",
+     "O filme"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mostra o fim da mensagem?",
+    "o": [
+     "Ela prefere o novo plano ao morro",
+     "Ela quer ir ao morro se o tempo abrir",
+     "Ela não tem comida em casa"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "aviso",
+  "titulo": "Feria del sábado",
+  "titulo_pt": "Feira de sábado",
+  "lugar": "Quito",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vecinos de La Floresta:",
+      "Moradores de La Floresta:"
+     ],
+     [
+      "El sábado hay feria en el parque.",
+      "Sábado tem feira no parque."
+     ],
+     [
+      "Empieza a las nueve de la mañana.",
+      "Começa às nove da manhã."
+     ],
+     [
+      "Hay comida, plantas y ropa usada.",
+      "Tem comida, plantas e roupa usada."
+     ],
+     [
+      "En Quito el sol engaña mucho.",
+      "Em Quito o sol engana muito."
+     ],
+     [
+      "Por la mañana hace calor.",
+      "De manhã faz calor."
+     ],
+     [
+      "Por la tarde casi siempre llueve.",
+      "De tarde quase sempre chove."
+     ],
+     [
+      "Si llueve, la feria pasa al coliseo del barrio.",
+      "Se chover, a feira vai para o ginásio do bairro."
+     ],
+     [
+      "El coliseo está a dos cuadras.",
+      "O ginásio fica a duas quadras."
+     ],
+     [
+      "A las cinco vamos a recoger las mesas.",
+      "Às cinco vamos recolher as mesas."
+     ],
+     [
+      "Los vendedores tienen que llegar a las ocho.",
+      "Os vendedores têm que chegar às oito."
+     ],
+     [
+      "Todos: traigan bolsa y chompa.",
+      "Pessoal: tragam sacola e agasalho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "coliseo",
+    "pt": "ginásio"
+   },
+   {
+    "t": "cuadras",
+    "pt": "quadras"
+   },
+   {
+    "t": "recoger",
+    "pt": "recolher"
+   },
+   {
+    "t": "chompa",
+    "pt": "agasalho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "Uma feira no bairro",
+     "Um jogo no ginásio",
+     "A limpeza do parque"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para onde a feira vai se chover?",
+    "o": [
+     "Para a escola",
+     "Para o mercado",
+     "Para o ginásio"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "A que horas um vendedor precisa estar lá?",
+    "o": [
+     "Na mesma hora do público",
+     "Uma hora antes da abertura",
+     "Às cinco da tarde"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "descricao",
+  "titulo": "La lluvia de las cuatro",
+  "titulo_pt": "A chuva das quatro",
+  "lugar": "cidade pequena",
+  "nomes": [
+   "Mercedes"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En este pueblo llueve todos los días a las cuatro.",
+      "Nesta cidadezinha chove todo dia às quatro."
+     ],
+     [
+      "No a las tres ni a las cinco.",
+      "Nem às três nem às cinco."
+     ],
+     [
+      "Mercedes vende mangos en la plaza.",
+      "Mercedes vende mangas na praça."
+     ],
+     [
+      "A las cuatro menos diez, guarda la fruta.",
+      "Às dez para as quatro, ela guarda as frutas."
+     ],
+     [
+      "El cartero entra en la panadería.",
+      "O carteiro entra na padaria."
+     ],
+     [
+      "Los niños quieren jugar en los charcos.",
+      "As crianças querem brincar nas poças."
+     ],
+     [
+      "Las citas son “antes de la lluvia” o “después”.",
+      "Os encontros são “antes da chuva” ou “depois”."
+     ],
+     [
+      "Hoy son las cinco y no llueve.",
+      "Hoje são cinco horas e não chove."
+     ],
+     [
+      "Mercedes mira el cielo.",
+      "Mercedes olha o céu."
+     ],
+     [
+      "El cartero mira a Mercedes.",
+      "O carteiro olha para Mercedes."
+     ],
+     [
+      "Nadie sabe qué hacer.",
+      "Ninguém sabe o que fazer."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pueblo",
+    "pt": "cidadezinha"
+   },
+   {
+    "t": "charcos",
+    "pt": "poças"
+   },
+   {
+    "t": "cartero",
+    "pt": "carteiro"
+   },
+   {
+    "t": "cielo",
+    "pt": "céu"
+   },
+   {
+    "t": "citas",
+    "pt": "encontros"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o texto conta sobre a cidadezinha?",
+    "o": [
+     "Quase nunca chove por lá",
+     "A vida segue o horário da chuva",
+     "A praça fecha todas as tardes"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Mercedes vende?",
+    "o": [
+     "Pães",
+     "Guarda-chuvas",
+     "Mangas"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ninguém sabe o que fazer hoje?",
+    "o": [
+     "A chuva de sempre não veio",
+     "A padaria não abriu",
+     "Choveu antes das três"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ }
+]

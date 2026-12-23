@@ -1,0 +1,684 @@
+[
+ {
+  "id": "relatar-b2-01",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "dialogo",
+  "titulo": "Lo que dijo el administrador",
+  "titulo_pt": "O que o síndico disse",
+  "lugar": "Medellín",
+  "nomes": [
+   "Dolores",
+   "César"
+  ],
+  "vozes": {
+   "Dolores": "f",
+   "César": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "César, ¿ya supo? Van a prohibir los gatos en el edificio.",
+      "César, já ficou sabendo? Vão proibir gatos no prédio."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "¿Quién le dijo eso?",
+      "Quem disse isso à senhora?"
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "La señora del quinto. Dice que el administrador lo anunció ayer en la portería.",
+      "A senhora do quinto. Ela diz que o síndico anunciou ontem na portaria."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "¿Ella lo oyó?",
+      "Ela ouviu?"
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "No exactamente. Me contó que el portero le había comentado que el administrador estaba furioso y que había dicho que “esos animales” se tenían que ir.",
+      "Não exatamente. Ela me contou que o porteiro tinha comentado que o síndico estava furioso e que tinha dito que “esses bichos” tinham que sair."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "¿Y dijo “gatos”?",
+      "E ele disse “gatos”?"
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "Según ella, no hacía falta. ¿Qué otros animales hay?",
+      "Segundo ela, nem precisava. Que outros bichos existem aqui?"
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "Las palomas del sexto, el perro del segundo y mis peces.",
+      "Os pombos do sexto, o cachorro do segundo e os meus peixes."
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "Yo no pienso entregar a Manchas. Si es necesario, me mudo.",
+      "Eu não vou entregar o Manchas. Se for preciso, eu me mudo."
+     ],
+     [
+      "Ya le escribí a mi hija para preguntarle si tiene un cuarto libre, y me contestó que lo iba a pensar.",
+      "Já escrevi para minha filha perguntando se ela tem um quarto sobrando, e ela respondeu que ia pensar."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "Antes de empacar, acompáñeme abajo. Hay un papel pegado junto al ascensor.",
+      "Antes de fazer as malas, desça comigo. Tem um papel colado ao lado do elevador."
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "Léamelo usted, que dejé las gafas.",
+      "Leia o senhor, que eu deixei os óculos lá em cima."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "Dice que las materas de los balcones representan un peligro y que, por lo tanto, deben retirarse de las barandas antes del viernes.",
+      "Diz que os vasos das sacadas representam um perigo e que, portanto, devem ser retirados dos parapeitos até sexta."
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "¿Materas?",
+      "Vasos?"
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "Materas. “Esos animales”, según parece, eran unos geranios.",
+      "Vasos. “Esses bichos”, pelo visto, eram uns gerânios."
+     ],
+     [
+      "Ayer se cayó una casi encima del administrador.",
+      "Ontem um quase caiu em cima do síndico."
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "¡Ay, Dios! ¿De qué piso?",
+      "Ai, meu Deus! De que andar?"
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "El papel no lo dice, pero menciona que era de barro, amarilla y con una flor roja.",
+      "O papel não diz, mas menciona que era de barro, amarelo e com uma flor vermelha."
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "Mire, César, si alguien le pregunta, yo le he dicho siempre que a mí lo que me gusta son los gatos.",
+      "Olhe, César, se alguém perguntar, eu sempre disse ao senhor que o que eu gosto mesmo é de gatos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "portería",
+    "pt": "portaria"
+   },
+   {
+    "t": "palomas",
+    "pt": "pombos"
+   },
+   {
+    "t": "empacar",
+    "pt": "fazer as malas"
+   },
+   {
+    "t": "materas",
+    "pt": "vasos"
+   },
+   {
+    "t": "barandas",
+    "pt": "parapeitos"
+   },
+   {
+    "t": "gafas",
+    "pt": "óculos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué conversan los vecinos?",
+    "o": [
+     "Sobre la elección de un nuevo administrador del edificio",
+     "Sobre el ruido que hacen las mascotas por la noche",
+     "Sobre un rumor acerca de una prohibición en el edificio"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué decía realmente el papel junto al ascensor?",
+    "o": [
+     "Que los gatos debían salir antes del viernes",
+     "Que había que quitar las plantas de las barandas",
+     "Que los perros no podían usar el ascensor"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué Dolores cambia de tema al final?",
+    "o": [
+     "Teme que César denuncie a su gato ante el administrador",
+     "Quiere que César crea que ella nunca pensó en mudarse",
+     "Sospecha que la planta que casi cayó sobre el hombre era suya"
+    ],
+    "c": 2,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "relatar-b2-02",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "noticia",
+  "titulo": "Un cliente que no paga",
+  "titulo_pt": "Um freguês que não paga",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Patricio"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Desde hace once días, un lobo marino de unos doscientos kilos duerme la siesta entre los puestos de la caleta Portales.",
+      "Há onze dias, um lobo-marinho de uns duzentos quilos tira a soneca entre as bancas da caleta Portales."
+     ],
+     [
+      "Según los vendedores, llega alrededor de las diez, sube por la rampa sin mirar a nadie y se acomoda frente al puesto de don Patricio Araya.",
+      "Segundo os vendedores, ele chega por volta das dez, sobe a rampa sem olhar para ninguém e se acomoda em frente à banca do seu Patricio Araya."
+     ],
+     [
+      "El afectado asegura que sus ventas han caído a la mitad.",
+      "O prejudicado garante que suas vendas caíram pela metade."
+     ],
+     [
+      "“La gente viene, saca fotos y se va sin comprar ni un limón”, declaró.",
+      "“O povo vem, tira foto e vai embora sem comprar nem um limão”, declarou."
+     ],
+     [
+      "Su vecina de puesto, en cambio, afirma que nunca había vendido tantas empanadas.",
+      "A vizinha de banca, ao contrário, afirma que nunca tinha vendido tantas empanadas."
+     ],
+     [
+      "Consultada sobre el origen del problema, una bióloga explicó que el animal probablemente había encontrado comida fácil en el lugar y que volvería mientras alguien se la diera.",
+      "Consultada sobre a origem do problema, uma bióloga explicou que o animal provavelmente tinha encontrado comida fácil no lugar e que voltaria enquanto alguém desse."
+     ],
+     [
+      "Pidió que no se le arrojaran restos de pescado y que se respetara una distancia de diez metros.",
+      "Ela pediu que não se jogassem restos de peixe para ele e que se respeitasse uma distância de dez metros."
+     ],
+     [
+      "Don Patricio respondió que él jamás le había dado nada.",
+      "O seu Patricio respondeu que jamais tinha dado nada a ele."
+     ],
+     [
+      "Sin embargo, dos testigos, que pidieron no ser identificados, sostienen que cada mañana le guarda una cabeza de merluza “para que no se enoje”.",
+      "No entanto, duas testemunhas, que pediram para não ser identificadas, sustentam que toda manhã ele guarda para o bicho uma cabeça de merluza “para ele não se zangar”."
+     ],
+     [
+      "El vendedor calificó la versión de “copucha” y añadió que, en todo caso, habían sido cabezas chicas.",
+      "O vendedor chamou a versão de “fofoca” e acrescentou que, em todo caso, tinham sido cabeças pequenas."
+     ],
+     [
+      "La municipalidad informó que estudia instalar una baranda.",
+      "A prefeitura informou que estuda instalar uma grade."
+     ],
+     [
+      "El lobo marino, por su parte, no quiso hacer declaraciones.",
+      "O lobo-marinho, por sua vez, não quis dar declarações."
+     ],
+     [
+      "Se le vio bostezar.",
+      "Foi visto bocejando."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "siesta",
+    "pt": "soneca"
+   },
+   {
+    "t": "puestos",
+    "pt": "bancas"
+   },
+   {
+    "t": "arrojaran",
+    "pt": "jogassem"
+   },
+   {
+    "t": "testigos",
+    "pt": "testemunhas"
+   },
+   {
+    "t": "bostezar",
+    "pt": "bocejar"
+   },
+   {
+    "t": "copucha",
+    "pt": "fofoca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Cuál es el asunto de la noticia?",
+    "o": [
+     "Un animal marino que se ha instalado entre los puestos de pescado",
+     "La prohibición de vender pescado y empanadas en la caleta",
+     "La llegada de una bióloga que quiere llevarse animales al zoológico"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué recomendó la bióloga?",
+    "o": [
+     "Sacarle fotos solo desde la rampa del lugar",
+     "No tirarle pescado y mantenerse a diez metros",
+     "Cerrar los puestos a partir de las diez"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se puede concluir sobre don Patricio?",
+    "o": [
+     "Él mismo ha contribuido a que el animal regrese",
+     "Es quien más dinero gana gracias a las visitas",
+     "Nunca ha estado cerca del animal por miedo"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "relatar-b2-03",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "mensagem",
+  "titulo": "Palabra por palabra",
+  "titulo_pt": "Palavra por palavra",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Valentina",
+   "Tomás"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tomás:",
+      "Tomás:"
+     ],
+     [
+      "Me pediste que te contara qué dijo mamá anoche sobre tu viaje, y lo voy a hacer con una condición: te paso sus palabras, no las mías.",
+      "Você pediu que eu contasse o que a mamãe disse ontem à noite sobre a sua viagem, e vou fazer isso com uma condição: passo as palavras dela, não as minhas."
+     ],
+     [
+      "Ya sabés cómo funciona esta familia.",
+      "Você sabe como esta família funciona."
+     ],
+     [
+      "Papá dice “puede ser”, la tía entiende “sí” y el domingo todos aseguran que prometió pagar el asado.",
+      "O papai diz “pode ser”, a tia entende “sim” e no domingo todos juram que ele prometeu pagar o churrasco."
+     ],
+     [
+      "Esto fue lo que pasó.",
+      "Foi isto o que aconteceu."
+     ],
+     [
+      "Primero preguntó si hacía frío en el sur.",
+      "Primeiro ela perguntou se fazia frio no sul."
+     ],
+     [
+      "Después dijo que un año era mucho tiempo.",
+      "Depois disse que um ano era muito tempo."
+     ],
+     [
+      "Se quedó callada, lavó una taza que ya estaba limpia y me preguntó si ibas a comer bien.",
+      "Ficou calada, lavou uma xícara que já estava limpa e me perguntou se você ia comer direito."
+     ],
+     [
+      "Al final comentó que ella, a tu edad, también había querido irse, y que no la habían dejado.",
+      "No fim comentou que ela, na sua idade, também tinha querido ir embora, e que não deixaram."
+     ],
+     [
+      "Nada más.",
+      "Só isso."
+     ],
+     [
+      "No dijo que estuviera enojada.",
+      "Ela não disse que estava brava."
+     ],
+     [
+      "Tampoco dijo que le pareciera bien.",
+      "Também não disse que achava bom."
+     ],
+     [
+      "Sé que vas a querer que yo te lo traduzca, y justamente eso es lo que no pienso hacer.",
+      "Sei que você vai querer que eu traduza, e é justamente isso que não vou fazer."
+     ],
+     [
+      "Cada vez que alguien “interpreta” a otro en esta casa, le agrega lo que tiene miedo de oír o lo que quiere que pase.",
+      "Toda vez que alguém “interpreta” outra pessoa nesta casa, acrescenta o que tem medo de ouvir ou o que quer que aconteça."
+     ],
+     [
+      "Si yo te escribiera que está triste, vos te sentirías culpable.",
+      "Se eu escrevesse que ela está triste, você se sentiria culpado."
+     ],
+     [
+      "Si te escribiera que está contenta, no la llamarías.",
+      "Se eu escrevesse que está contente, você não ligaria para ela."
+     ],
+     [
+      "Así que llamala.",
+      "Então ligue para ela."
+     ],
+     [
+      "Preguntale por cuando ella quiso irse, porque a mí nunca me lo había contado.",
+      "Pergunte sobre a época em que ela quis ir embora, porque para mim ela nunca tinha contado."
+     ],
+     [
+      "Creo que te lo dijo a vos, aunque me estuviera mirando a mí.",
+      "Acho que ela disse isso para você, mesmo olhando para mim."
+     ],
+     [
+      "Un abrazo,",
+      "Um abraço,"
+     ],
+     [
+      "Valentina",
+      "Valentina"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "anoche",
+    "pt": "ontem à noite"
+   },
+   {
+    "t": "asado",
+    "pt": "churrasco"
+   },
+   {
+    "t": "taza",
+    "pt": "xícara"
+   },
+   {
+    "t": "agrega",
+    "pt": "acrescenta"
+   },
+   {
+    "t": "culpable",
+    "pt": "culpado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende Valentina en su mensaje?",
+    "o": [
+     "Que Tomás debe suspender el viaje hasta el año que viene",
+     "Que es mejor repetir lo dicho sin interpretarlo por otros",
+     "Que la familia debería hablar menos durante los asados"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hizo la madre después de quedarse callada?",
+    "o": [
+     "Llamó por teléfono a la tía",
+     "Preguntó cuánto costaba el pasaje",
+     "Lavó una taza que no estaba sucia"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué espera Valentina que consiga la llamada?",
+    "o": [
+     "Que Tomás conozca una parte de la vida de su madre",
+     "Que la madre le dé permiso para no viajar solo",
+     "Que Tomás confirme que la madre está enojada"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "relatar-b2-04",
+  "nivel": "B2",
+  "tema": "gente",
+  "capacidade": "relatar",
+  "genero": "relato",
+  "titulo": "¿Quién lo dijo?",
+  "titulo_pt": "Quem disse?",
+  "lugar": "San José",
+  "nomes": [
+   "Vicente"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El sábado, mientras escogía culantro, la señora del puesto me avisó que la feria del agricultor se acababa.",
+      "No sábado, enquanto eu escolhia coentro, a mulher da banca me avisou que a feira dos agricultores ia acabar."
+     ],
+     [
+      "Lo dijo bajito y añadió que en ese terreno iban a construir un parqueo.",
+      "Falou baixinho e acrescentou que naquele terreno iam construir um estacionamento."
+     ],
+     [
+      "Antes de llegar a la salida, yo ya había oído tres versiones más.",
+      "Antes de chegar à saída, eu já tinha ouvido mais três versões."
+     ],
+     [
+      "El de los quesos aseguraba que sería un supermercado; un cliente, que el permiso había vencido; mi propio hijo, por mensaje, que lo habían dicho en la radio.",
+      "O dos queijos garantia que seria um supermercado; um cliente, que a licença tinha vencido; meu próprio filho, por mensagem, que tinha dado no rádio."
+     ],
+     [
+      "Me indigné de inmediato. Redacté una carta furiosa y junté seis firmas en el bus.",
+      "Fiquei indignado na hora. Redigi uma carta furiosa e juntei seis assinaturas no ônibus."
+     ],
+     [
+      "Fue don Vicente, un vecino que trabajó toda la vida en un juzgado, quien me detuvo con la pregunta de siempre: “¿Y eso quién lo dijo?”.",
+      "Foi o seu Vicente, um vizinho que trabalhou a vida inteira num fórum, quem me parou com a pergunta de sempre: “E quem disse isso?”."
+     ],
+     [
+      "No me preguntó si yo lo creía ni cuántos lo repetían.",
+      "Ele não me perguntou se eu acreditava nem quantos estavam repetindo."
+     ],
+     [
+      "Quería un nombre, una fecha y las palabras exactas.",
+      "Queria um nome, uma data e as palavras exatas."
+     ],
+     [
+      "Fuimos juntos a la municipalidad.",
+      "Fomos juntos à prefeitura."
+     ],
+     [
+      "El funcionario explicó que el sábado 14 no habría feria porque iban a arreglar las cañerías.",
+      "O funcionário explicou que no sábado 14 não haveria feira porque iam consertar o encanamento."
+     ],
+     [
+      "Un solo sábado.",
+      "Um sábado só."
+     ],
+     [
+      "Desde entonces sostengo que preguntar quién lo dijo no es desconfiar de la gente.",
+      "Desde então eu defendo que perguntar quem disse não é desconfiar das pessoas."
+     ],
+     [
+      "La señora del culantro no mintió: repitió lo que oyó y, como todos, le puso un poco más para que se entendiera.",
+      "A mulher do coentro não mentiu: repetiu o que ouviu e, como todo mundo, pôs um pouquinho a mais para ficar claro."
+     ],
+     [
+      "El problema es que cada poquito se suma.",
+      "O problema é que cada pouquinho vai somando."
+     ],
+     [
+      "Si hubiera entregado mi carta, hoy seríamos la versión número seis.",
+      "Se eu tivesse entregado a minha carta, hoje nós seríamos a versão número seis."
+     ],
+     [
+      "Todavía la guardo, por vergüenza y por las firmas.",
+      "Ainda guardo a carta, por vergonha e por causa das assinaturas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "culantro",
+    "pt": "coentro"
+   },
+   {
+    "t": "parqueo",
+    "pt": "estacionamento"
+   },
+   {
+    "t": "escogía",
+    "pt": "escolhia"
+   },
+   {
+    "t": "juzgado",
+    "pt": "fórum"
+   },
+   {
+    "t": "firmas",
+    "pt": "assinaturas"
+   },
+   {
+    "t": "cañerías",
+    "pt": "encanamento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué idea defiende quien escribe?",
+    "o": [
+     "Que conviene averiguar la fuente antes de repetir o actuar",
+     "Que las ferias deben protegerse con cartas y firmas",
+     "Que los vendedores inventan noticias para vender más"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hizo el narrador al oír los rumores?",
+    "o": [
+     "Llamó a la radio para confirmar la noticia",
+     "Escribió una carta y reunió firmas en el bus",
+     "Fue solo a la municipalidad esa misma tarde"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué pasaba en realidad con la feria?",
+    "o": [
+     "Se mudaba a un parqueo al lado de la municipalidad",
+     "Iba a cerrar porque el permiso estaba vencido",
+     "Solo se suspendía un sábado por unas obras"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ }
+]

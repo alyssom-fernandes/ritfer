@@ -1,0 +1,700 @@
+[
+ {
+  "id": "apresentacao-b2-01",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "apresentacao",
+  "genero": "relato",
+  "titulo": "La ventana del octavo piso",
+  "titulo_pt": "A janela do oitavo andar",
+  "lugar": "Santiago",
+  "nomes": [
+   "Paulina"
+  ],
+  "vozes": {
+   "Paulina": "f",
+   "director": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Paulina llevaba tres semanas preparando la presentación sobre los horarios de almuerzo.",
+      "Paulina estava havia três semanas preparando a apresentação sobre os horários de almoço."
+     ],
+     [
+      "Había encuestado a ciento veinte personas, armado gráficos de colores y ensayado el comienzo hasta saberlo de memoria.",
+      "Ela tinha entrevistado cento e vinte pessoas, montado gráficos coloridos e ensaiado a abertura até saber de cor."
+     ],
+     [
+      "A las diez en punto, cuando entraron los directores, el proyector encendió una luz azul y se apagó para siempre.",
+      "Às dez em ponto, quando os diretores entraram, o projetor acendeu uma luz azul e apagou para sempre."
+     ],
+     [
+      "Alguien propuso reprogramar para el mes siguiente.",
+      "Alguém propôs remarcar para o mês seguinte."
+     ],
+     [
+      "Ella miró la sala, encontró un plumón y caminó hacia el ventanal.",
+      "Ela olhou a sala, achou um pincel atômico e foi até o janelão."
+     ]
+    ]
+   },
+   {
+    "q": "Paulina",
+    "f": [
+     [
+      "Buenos días. Lo que ven detrás de mi dibujo es la fila del casino, a la una.",
+      "Bom dia. O que vocês veem atrás do meu desenho é a fila do refeitório, à uma."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Desde el octavo piso, la fila daba la vuelta al patio.",
+      "Do oitavo andar, a fila dava a volta no pátio."
+     ],
+     [
+      "Sobre el vidrio trazó dos barras: cuarenta minutos para almorzar y veintisiete de espera.",
+      "No vidro, ela traçou duas barras: quarenta minutos para almoçar e vinte e sete de espera."
+     ],
+     [
+      "No hizo falta explicar la resta.",
+      "Não precisou explicar a subtração."
+     ],
+     [
+      "Después pidió que miraran abajo y contaran cuántos comían de pie.",
+      "Depois pediu que olhassem para baixo e contassem quantos comiam em pé."
+     ],
+     [
+      "El director de finanzas, que nunca preguntaba nada, se acercó a la ventana.",
+      "O diretor financeiro, que nunca perguntava nada, chegou perto da janela."
+     ]
+    ]
+   },
+   {
+    "q": "director",
+    "f": [
+     [
+      "¿Y cuánto nos costaría abrir a las doce?",
+      "E quanto nos custaria abrir ao meio-dia?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Paulina no tenía la cifra exacta y lo dijo sin rodeos.",
+      "Paulina não tinha o número exato e disse isso sem rodeios."
+     ],
+     [
+      "Prometió entregarla el viernes, con dos alternativas.",
+      "Prometeu entregar na sexta, com duas alternativas."
+     ],
+     [
+      "La reunión, prevista para quince minutos, duró cincuenta, casi todos de pie junto al vidrio.",
+      "A reunião, prevista para quinze minutos, durou cinquenta, quase todos em pé junto ao vidro."
+     ],
+     [
+      "Al salir, el director le pidió al personal de limpieza que no tocara la ventana hasta nuevo aviso.",
+      "Ao sair, o diretor pediu ao pessoal da limpeza que não tocasse na janela até segunda ordem."
+     ],
+     [
+      "Allí sigue, con la fila real moviéndose detrás de la dibujada.",
+      "Ela continua lá, com a fila de verdade andando atrás da desenhada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "encuestado",
+    "pt": "entrevistado"
+   },
+   {
+    "t": "plumón",
+    "pt": "pincel atômico"
+   },
+   {
+    "t": "casino",
+    "pt": "refeitório"
+   },
+   {
+    "t": "trazó",
+    "pt": "traçou"
+   },
+   {
+    "t": "resta",
+    "pt": "subtração"
+   },
+   {
+    "t": "rodeos",
+    "pt": "rodeios"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Cómo resolvió Paulina el problema del proyector?",
+    "o": [
+     "Dibujó sus datos en el vidrio de la sala",
+     "Repartió copias impresas a los directores",
+     "Cambió la fecha para el mes siguiente"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cuánto se esperaba en la fila?",
+    "o": [
+     "Cuarenta minutos",
+     "Quince minutos",
+     "Veintisiete minutos"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué el director no quiere que limpien la ventana?",
+    "o": [
+     "Cree que los productos pueden rayar el vidrio",
+     "El dibujo le sigue sirviendo para pensar en el asunto",
+     "Quiere que la fila del patio no se vea"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "apresentacao-b2-02",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "apresentacao",
+  "genero": "dialogo",
+  "titulo": "Las rutas las elige quien maneja",
+  "titulo_pt": "Quem dirige escolhe a rota",
+  "lugar": "Monterrey",
+  "nomes": [
+   "Héctor",
+   "Liliana"
+  ],
+  "vozes": {
+   "Héctor": "m",
+   "Liliana": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "Gracias por quedarse, sé que ya es tarde.",
+      "Obrigado por ficarem, sei que já é tarde."
+     ],
+     [
+      "Vengo a defender una idea sencilla: que cada repartidor ordene su propia ruta.",
+      "Vim defender uma ideia simples: que cada entregador organize a própria rota."
+     ],
+     [
+      "Hoy la decide el programa, y el programa no sabe que en la calle Juárez hay mercado rodante los jueves.",
+      "Hoje quem decide é o programa, e o programa não sabe que na rua Juárez tem feira às quintas."
+     ],
+     [
+      "Comparé dos meses.",
+      "Comparei dois meses."
+     ],
+     [
+      "Cuando seguimos la ruta automática, entregamos en promedio cuarenta y un paquetes por turno.",
+      "Quando seguimos a rota automática, entregamos em média quarenta e um pacotes por turno."
+     ],
+     [
+      "Los días en que se la cambió, casi siempre sin permiso, fueron cuarenta y ocho.",
+      "Nos dias em que ela foi mudada, quase sempre sem permissão, foram quarenta e oito."
+     ]
+    ]
+   },
+   {
+    "q": "Liliana",
+    "f": [
+     [
+      "Perdón, ¿sin permiso de quién?",
+      "Desculpe, sem permissão de quem?"
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "De usted, licenciada. Por eso hoy lo digo en voz alta.",
+      "Da senhora, doutora. Por isso hoje estou dizendo em voz alta."
+     ]
+    ]
+   },
+   {
+    "q": "Liliana",
+    "f": [
+     [
+      "Aprecio la sinceridad.",
+      "Agradeço a sinceridade."
+     ],
+     [
+      "Pero si cada quien va por donde quiere, ¿cómo le aviso al cliente la hora de llegada?",
+      "Mas se cada um for por onde quiser, como eu aviso ao cliente o horário de chegada?"
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "No propongo que desaparezca el programa.",
+      "Não estou propondo que o programa desapareça."
+     ],
+     [
+      "Propongo que él sugiera y que el chofer pueda mover el orden antes de salir.",
+      "Proponho que ele sugira e que o motorista possa mudar a ordem antes de sair."
+     ],
+     [
+      "El aviso al cliente se manda después, no antes.",
+      "O aviso ao cliente é enviado depois, não antes."
+     ]
+    ]
+   },
+   {
+    "q": "Liliana",
+    "f": [
+     [
+      "¿Y los nuevos, que no conocen la ciudad?",
+      "E os novatos, que não conhecem a cidade?"
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "Para ellos el programa es una bendición.",
+      "Para eles o programa é uma bênção."
+     ],
+     [
+      "Podrían usarlo tal cual hasta que se sientan seguros.",
+      "Poderiam usar do jeito que vem até se sentirem seguros."
+     ]
+    ]
+   },
+   {
+    "q": "Liliana",
+    "f": [
+     [
+      "¿Y si los números fueron casualidad? Dos meses es poco.",
+      "E se os números foram coincidência? Dois meses é pouco."
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "Puede ser. Yo tampoco apostaría mi sueldo con tan poco.",
+      "Pode ser. Eu também não apostaria o meu salário com tão pouco."
+     ]
+    ]
+   },
+   {
+    "q": "Liliana",
+    "f": [
+     [
+      "Entonces probemos un mes en la zona norte, con registro diario.",
+      "Então vamos testar um mês na zona norte, com registro diário."
+     ],
+     [
+      "Si no mejora, volvemos a lo de antes sin reproches.",
+      "Se não melhorar, a gente volta ao que era antes, sem cobranças."
+     ]
+    ]
+   },
+   {
+    "q": "Héctor",
+    "f": [
+     [
+      "La zona norte es la mía.",
+      "A zona norte é a minha."
+     ]
+    ]
+   },
+   {
+    "q": "Liliana",
+    "f": [
+     [
+      "Exactamente. Así, si sale mal, ya sé a quién preguntarle.",
+      "Exatamente. Assim, se der errado, já sei a quem perguntar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "repartidor",
+    "pt": "entregador"
+   },
+   {
+    "t": "mercado rodante",
+    "pt": "feira"
+   },
+   {
+    "t": "promedio",
+    "pt": "média"
+   },
+   {
+    "t": "licenciada",
+    "pt": "doutora"
+   },
+   {
+    "t": "reproches",
+    "pt": "cobranças"
+   },
+   {
+    "t": "sencilla",
+    "pt": "simples"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende Héctor?",
+    "o": [
+     "Que la empresa deje de avisar a los clientes",
+     "Que los choferes nuevos trabajen en otra zona",
+     "Que los repartidores puedan ajustar el orden de su ruta"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué muestran sus números?",
+    "o": [
+     "Se entregó más cuando se cambió la ruta",
+     "El programa acertó mejor los jueves",
+     "Los nuevos repartieron más paquetes"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué significa la última frase de Liliana?",
+    "o": [
+     "Liliana sabe que la prueba va a salir mal",
+     "Héctor tendrá que responder por los resultados de su idea",
+     "Héctor será el encargado de avisar a los clientes"
+    ],
+    "c": 1,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "email-formal-b2-01",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "email-formal",
+  "genero": "carta",
+  "titulo": "Salir a las tres",
+  "titulo_pt": "Sair às três",
+  "lugar": "Ciudad de Panamá",
+  "nomes": [
+   "Mónica"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Estimado ingeniero Barría:",
+      "Prezado engenheiro Barría:"
+     ],
+     [
+      "Me dirijo a usted para solicitar un cambio en el horario del área de diseño.",
+      "Escrevo ao senhor para solicitar uma mudança no horário do setor de design."
+     ],
+     [
+      "Actualmente trabajamos de ocho a cinco, con una hora para almorzar.",
+      "Atualmente trabalhamos das oito às cinco, com uma hora de almoço."
+     ],
+     [
+      "Propongo una jornada corrida de siete a tres, con treinta minutos de pausa.",
+      "Proponho um expediente corrido das sete às três, com trinta minutos de intervalo."
+     ],
+     [
+      "Sé que la primera impresión puede ser que pedimos trabajar menos.",
+      "Sei que a primeira impressão pode ser a de que estamos pedindo para trabalhar menos."
+     ],
+     [
+      "En realidad, hablamos de media hora de diferencia al día, que puede compensarse los viernes si usted lo considera necesario.",
+      "Na verdade, falamos de meia hora de diferença por dia, que pode ser compensada às sextas se o senhor achar necessário."
+     ],
+     [
+      "La razón principal está en la calle.",
+      "A principal razão está na rua."
+     ],
+     [
+      "Quienes vivimos en Arraiján o La Chorrera pasamos el puente en la peor hora, tanto de ida como de vuelta.",
+      "Nós que moramos em Arraiján ou La Chorrera atravessamos a ponte no pior horário, na ida e na volta."
+     ],
+     [
+      "Si saliéramos a las tres, cada persona recuperaría cerca de una hora diaria que hoy se pierde en el tranque.",
+      "Se saíssemos às três, cada pessoa recuperaria perto de uma hora por dia que hoje se perde no engarrafamento."
+     ],
+     [
+      "Además, las primeras horas de la mañana, sin llamadas, son las que mejor aprovechamos para diseñar.",
+      "Além disso, as primeiras horas da manhã, sem ligações, são as que melhor aproveitamos para criar."
+     ],
+     [
+      "Entiendo que algunos clientes llaman después de las tres.",
+      "Entendo que alguns clientes ligam depois das três."
+     ],
+     [
+      "Por ello, dos personas se turnarían cada semana para atenderlos hasta las cinco.",
+      "Por isso, duas pessoas se revezariam a cada semana para atendê-los até as cinco."
+     ],
+     [
+      "No le pido una decisión definitiva.",
+      "Não peço ao senhor uma decisão definitiva."
+     ],
+     [
+      "Sugiero probarlo durante tres meses, medir los plazos de entrega y, si empeoran, regresar al horario actual sin discusión.",
+      "Sugiero testar por três meses, medir os prazos de entrega e, se piorarem, voltar ao horário atual sem discussão."
+     ],
+     [
+      "Quedo a su disposición para presentarle los detalles cuando le convenga, preferiblemente antes de las tres.",
+      "Fico à disposição para apresentar os detalhes quando lhe for conveniente, de preferência antes das três."
+     ],
+     [
+      "Atentamente,",
+      "Atenciosamente,"
+     ],
+     [
+      "Mónica Saldaña",
+      "Mónica Saldaña"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "jornada",
+    "pt": "expediente"
+   },
+   {
+    "t": "corrida",
+    "pt": "corrido"
+   },
+   {
+    "t": "tranque",
+    "pt": "engarrafamento"
+   },
+   {
+    "t": "turnarían",
+    "pt": "revezariam"
+   },
+   {
+    "t": "plazos",
+    "pt": "prazos"
+   },
+   {
+    "t": "empeoran",
+    "pt": "piorarem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué solicita Mónica?",
+    "o": [
+     "Trabajar desde casa en Arraiján",
+     "Un horario continuo que termine más temprano",
+     "Contratar a dos personas para atender clientes"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Quién atendería las llamadas de la tarde?",
+    "o": [
+     "Dos personas del área, por turnos semanales",
+     "El ingeniero, desde su oficina",
+     "Un contestador hasta el día siguiente"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué salir a las tres ahorraría tiempo de viaje?",
+    "o": [
+     "Habría más autobuses hacia el centro",
+     "La oficina quedaría más cerca de La Chorrera",
+     "Evitaría cruzar el puente cuando hay más tráfico"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "email-formal-b2-02",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "email-formal",
+  "genero": "mensagem",
+  "titulo": "Referencia, horno incluido",
+  "titulo_pt": "Referência, com forno e tudo",
+  "lugar": "Buenos Aires",
+  "nomes": [
+   "Guillermo",
+   "Elena"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Estimada señora Elena Quiroga:",
+      "Prezada senhora Elena Quiroga:"
+     ],
+     [
+      "Espero que se encuentre bien y que la rotisería siga teniendo fila los domingos.",
+      "Espero que a senhora esteja bem e que a rotisseria continue com fila aos domingos."
+     ],
+     [
+      "Le escribe Guillermo Paz, quien trabajó con usted entre 2021 y 2024.",
+      "Aqui é Guillermo Paz, que trabalhou com a senhora entre 2021 e 2024."
+     ],
+     [
+      "Me dirijo a usted para pedirle, si no le resulta una molestia, una carta de referencia.",
+      "Escrevo para lhe pedir, se não for incômodo, uma carta de referência."
+     ],
+     [
+      "Me postulé como encargado de cocina en una escuela de Caballito, y la piden antes del día treinta.",
+      "Eu me candidatei a responsável pela cozinha numa escola de Caballito, e pedem a carta antes do dia trinta."
+     ],
+     [
+      "La escuela da de comer a trescientos chicos, así que valoran sobre todo el orden y el manejo de un equipo.",
+      "A escola dá comida a trezentas crianças, então valorizam sobretudo a organização e a condução de uma equipe."
+     ],
+     [
+      "Si le parece, podría mencionar que armé la planilla de turnos y que capacité a cuatro ayudantes.",
+      "Se a senhora concordar, poderia mencionar que montei a planilha de turnos e que treinei quatro ajudantes."
+     ],
+     [
+      "Para ahorrarle tiempo, le adjunto las fechas exactas y la descripción del puesto.",
+      "Para poupar o seu tempo, envio em anexo as datas exatas e a descrição da vaga."
+     ],
+     [
+      "Aprendí mucho con usted, incluso a no discutir con los proveedores antes del primer café.",
+      "Aprendi muito com a senhora, inclusive a não discutir com os fornecedores antes do primeiro café."
+     ],
+     [
+      "Sé que me fui en una época complicada, con las fiestas encima, y que usted habría preferido más aviso.",
+      "Sei que saí numa época complicada, com as festas em cima, e que a senhora teria preferido um aviso com mais antecedência."
+     ],
+     [
+      "Lo lamento sinceramente.",
+      "Lamento sinceramente."
+     ],
+     [
+      "Comprendería que prefiriera no escribirla, y en ese caso le agradecería que me lo dijera para buscar otra referencia.",
+      "Eu entenderia se a senhora preferisse não escrever, e nesse caso agradeceria que me avisasse para eu buscar outra referência."
+     ],
+     [
+      "Quedo a la espera de su respuesta.",
+      "Fico no aguardo da sua resposta."
+     ],
+     [
+      "Desde ya, muchas gracias.",
+      "Desde já, muito obrigado."
+     ],
+     [
+      "Cordialmente,",
+      "Cordialmente,"
+     ],
+     [
+      "Guillermo Paz",
+      "Guillermo Paz"
+     ],
+     [
+      "P. D.: Si menciona el incendio del horno, le ruego que aclare que quien lo apagó fui yo.",
+      "P.S.: Se a senhora mencionar o incêndio do forno, peço que esclareça que quem apagou fui eu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "rotisería",
+    "pt": "rotisseria"
+   },
+   {
+    "t": "postulé",
+    "pt": "candidatei"
+   },
+   {
+    "t": "planilla",
+    "pt": "planilha"
+   },
+   {
+    "t": "capacité",
+    "pt": "treinei"
+   },
+   {
+    "t": "adjunto",
+    "pt": "envio em anexo"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué escribe Guillermo?",
+    "o": [
+     "Para solicitar que lo vuelvan a contratar",
+     "Para reclamar un pago que quedó pendiente",
+     "Para pedir una carta que apoye su candidatura"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué reconoce Guillermo sobre su salida?",
+    "o": [
+     "Que se fue sin despedirse de los ayudantes",
+     "Que avisó con poca anticipación en un mal momento",
+     "Que dejó la planilla de turnos sin terminar"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué revela la posdata?",
+    "o": [
+     "Hubo un incidente en la cocina y él quiere que se cuente su parte",
+     "Guillermo causó el incendio y quiere ocultarlo",
+     "La rotisería tuvo que cerrar por un fuego"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ }
+]

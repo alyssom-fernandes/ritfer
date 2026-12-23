@@ -1,0 +1,2489 @@
+[
+ {
+  "id": "direcoes-a2-01",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "Las gradas",
+  "titulo_pt": "A escadaria",
+  "lugar": "Quito",
+  "nomes": [
+   "Débora"
+  ],
+  "vozes": {
+   "Débora": "f",
+   "señor": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Disculpe, ¿sabe dónde está el correo?",
+      "Com licença, o senhor sabe onde fica o correio?"
+     ]
+    ]
+   },
+   {
+    "q": "señor",
+    "f": [
+     [
+      "Claro, mija.",
+      "Claro, minha filha."
+     ],
+     [
+      "Siga derecho dos cuadras, hasta la tienda amarilla.",
+      "Siga em frente duas quadras, até a loja amarela."
+     ],
+     [
+      "Después suba las gradas y doble a la izquierda.",
+      "Depois suba a escadaria e vire à esquerda."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "A ver: dos cuadras, las gradas y a la izquierda.",
+      "Deixa eu ver: duas quadras, a escadaria e à esquerda."
+     ],
+     [
+      "¿Son muchas gradas?",
+      "São muitos degraus?"
+     ]
+    ]
+   },
+   {
+    "q": "señor",
+    "f": [
+     [
+      "Ciento ochenta.",
+      "Cento e oitenta."
+     ],
+     [
+      "Yo las conté cuando era joven, y había menos.",
+      "Eu contei quando era moço, e tinha menos."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "¿Y no hay un bus?",
+      "E não tem ônibus?"
+     ]
+    ]
+   },
+   {
+    "q": "señor",
+    "f": [
+     [
+      "Sí hay, pero da la vuelta por todo el cerro.",
+      "Ter, tem, mas ele dá a volta no morro inteiro."
+     ],
+     [
+      "Tarda más que usted a pie.",
+      "Demora mais que a senhorita a pé."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Bueno, subo.",
+      "Tá bom, vou subir."
+     ],
+     [
+      "Muchas gracias.",
+      "Muito obrigada."
+     ]
+    ]
+   },
+   {
+    "q": "señor",
+    "f": [
+     [
+      "Espere, yo también voy para arriba.",
+      "Espere, eu também vou lá para cima."
+     ],
+     [
+      "La acompaño y le muestro la puerta.",
+      "Eu acompanho a senhorita e mostro a porta."
+     ],
+     [
+      "Usted nomás lléveme esta bolsa de papas.",
+      "A senhorita só me leva este saco de batatas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "derecho",
+    "pt": "em frente"
+   },
+   {
+    "t": "gradas",
+    "pt": "escadaria"
+   },
+   {
+    "t": "doble",
+    "pt": "vire"
+   },
+   {
+    "t": "tarda",
+    "pt": "demora"
+   },
+   {
+    "t": "nomás",
+    "pt": "só"
+   },
+   {
+    "t": "papas",
+    "pt": "batatas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Débora procura?",
+    "o": [
+     "Uma loja amarela",
+     "O ponto de ônibus",
+     "O correio"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela precisa fazer depois da loja amarela?",
+    "o": [
+     "Subir e virar à esquerda",
+     "Descer e virar à direita",
+     "Pegar um ônibus e dar a volta"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o senhor ganha indo com ela?",
+    "o": [
+     "Uma carona de ônibus até o morro",
+     "Alguém para carregar o peso dele",
+     "A chance de contar os degraus"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-02",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "Donde estaba el cine",
+  "titulo_pt": "Onde ficava o cinema",
+  "lugar": "Guadalajara",
+  "nomes": [
+   "Leandro",
+   "Rebeca"
+  ],
+  "vozes": {
+   "Leandro": "m",
+   "Rebeca": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Leandro",
+    "f": [
+     [
+      "Perdón, señora, busco la calle Hidalgo, número veinte.",
+      "Desculpe, senhora, estou procurando a rua Hidalgo, número vinte."
+     ]
+    ]
+   },
+   {
+    "q": "Rebeca",
+    "f": [
+     [
+      "Ah, es muy fácil.",
+      "Ah, é muito fácil."
+     ],
+     [
+      "Camine hasta donde estaba el cine.",
+      "Vá até onde ficava o cinema."
+     ]
+    ]
+   },
+   {
+    "q": "Leandro",
+    "f": [
+     [
+      "¿Y qué hay ahora?",
+      "E o que tem lá agora?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebeca",
+    "f": [
+     [
+      "Una farmacia.",
+      "Uma farmácia."
+     ],
+     [
+      "O un banco, no me acuerdo.",
+      "Ou um banco, não lembro."
+     ],
+     [
+      "En la esquina del árbol grande, dé vuelta.",
+      "Na esquina da árvore grande, vire."
+     ]
+    ]
+   },
+   {
+    "q": "Leandro",
+    "f": [
+     [
+      "¿El árbol todavía está?",
+      "A árvore ainda está lá?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebeca",
+    "f": [
+     [
+      "No, lo cortaron el año pasado.",
+      "Não, cortaram no ano passado."
+     ]
+    ]
+   },
+   {
+    "q": "Leandro",
+    "f": [
+     [
+      "Señora, soy de Monterrey.",
+      "Senhora, eu sou de Monterrey."
+     ],
+     [
+      "Nunca vi ni el cine ni el árbol.",
+      "Nunca vi nem o cinema nem a árvore."
+     ]
+    ]
+   },
+   {
+    "q": "Rebeca",
+    "f": [
+     [
+      "Entonces cuente: tres calles para allá y dos a la derecha.",
+      "Então conte: três ruas para lá e duas à direita."
+     ]
+    ]
+   },
+   {
+    "q": "Leandro",
+    "f": [
+     [
+      "Tres para allá, dos a la derecha.",
+      "Três para lá, duas à direita."
+     ],
+     [
+      "¿Correcto?",
+      "Certo?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebeca",
+    "f": [
+     [
+      "Correcto.",
+      "Certo."
+     ],
+     [
+      "Y si ve la tienda de mi hermana, salúdela de mi parte.",
+      "E se vir a loja da minha irmã, mande um abraço meu."
+     ],
+     [
+      "Esa sí existe.",
+      "Essa existe mesmo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "todavía",
+    "pt": "ainda"
+   },
+   {
+    "t": "acuerdo",
+    "pt": "lembro"
+   },
+   {
+    "t": "dé vuelta",
+    "pt": "vire"
+   },
+   {
+    "t": "calles",
+    "pt": "ruas"
+   },
+   {
+    "t": "salúdela",
+    "pt": "cumprimente-a"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que os dois falam?",
+    "o": [
+     "Do caminho até um endereço",
+     "De um filme em cartaz",
+     "De uma loja que vai fechar"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que as primeiras indicações não ajudam Leandro?",
+    "o": [
+     "A senhora fala rápido demais",
+     "Ele é de fora e não conhece o que sumiu",
+     "Ele confunde a direita com a esquerda"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Rebeca quer dizer com “essa existe mesmo”?",
+    "o": [
+     "A irmã dela mora em Monterrey",
+     "A farmácia na verdade é um banco",
+     "A loja ainda está lá, ao contrário do resto"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-03",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "Mi derecha, su derecha",
+  "titulo_pt": "A minha direita, a sua direita",
+  "lugar": "Salta",
+  "nomes": [
+   "Catalina"
+  ],
+  "vozes": {
+   "Catalina": "f",
+   "vecino": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Catalina",
+    "f": [
+     [
+      "Buenos días, ¿cómo llego al teleférico?",
+      "Bom dia, como eu chego ao teleférico?"
+     ]
+    ]
+   },
+   {
+    "q": "vecino",
+    "f": [
+     [
+      "Mire, va por esta calle hasta el parque.",
+      "Olhe, a senhora vai por esta rua até o parque."
+     ],
+     [
+      "En la segunda esquina dobla a la derecha.",
+      "Na segunda esquina, vira à direita."
+     ],
+     [
+      "Y ya lo ve.",
+      "E já dá para ver."
+     ]
+    ]
+   },
+   {
+    "q": "Catalina",
+    "f": [
+     [
+      "¿A la derecha?",
+      "À direita?"
+     ],
+     [
+      "Pero usted está señalando la izquierda.",
+      "Mas o senhor está apontando para a esquerda."
+     ]
+    ]
+   },
+   {
+    "q": "vecino",
+    "f": [
+     [
+      "No, señorita.",
+      "Não, moça."
+     ],
+     [
+      "Esta es mi derecha.",
+      "Esta é a minha direita."
+     ]
+    ]
+   },
+   {
+    "q": "Catalina",
+    "f": [
+     [
+      "Claro, pero estamos de frente.",
+      "Claro, mas nós estamos um de frente para o outro."
+     ],
+     [
+      "Su derecha es mi izquierda.",
+      "A sua direita é a minha esquerda."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El hombre se quedó pensando un momento.",
+      "O homem ficou pensando um momento."
+     ],
+     [
+      "Después se puso al lado de Catalina, mirando hacia el parque.",
+      "Depois se pôs ao lado de Catalina, olhando para o parque."
+     ],
+     [
+      "Levantó una mano, después la otra.",
+      "Levantou uma mão, depois a outra."
+     ]
+    ]
+   },
+   {
+    "q": "vecino",
+    "f": [
+     [
+      "Cincuenta años indicando así.",
+      "Cinquenta anos explicando assim."
+     ],
+     [
+      "¿Cuánta gente mandé al otro lado?",
+      "Quanta gente eu mandei para o lado errado?"
+     ]
+    ]
+   },
+   {
+    "q": "Catalina",
+    "f": [
+     [
+      "No se preocupe.",
+      "Não se preocupe."
+     ],
+     [
+      "Usted señale, y yo sigo la mano.",
+      "O senhor aponta, e eu sigo a mão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "dobla",
+    "pt": "vira"
+   },
+   {
+    "t": "señalando",
+    "pt": "apontando"
+   },
+   {
+    "t": "mandé",
+    "pt": "mandei"
+   },
+   {
+    "t": "hacia",
+    "pt": "em direção a"
+   },
+   {
+    "t": "indicando",
+    "pt": "explicando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a confusão?",
+    "o": [
+     "Onde fica o parque",
+     "O horário do teleférico",
+     "Para que lado fica a direita"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Aonde Catalina quer ir?",
+    "o": [
+     "A um museu",
+     "Ao teleférico",
+     "À rodoviária"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o senhor descobre?",
+    "o": [
+     "Pode ter explicado errado muitas vezes",
+     "O teleférico mudou de lugar",
+     "Catalina já conhecia o caminho"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-04",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "cena",
+  "titulo": "Siga el olor",
+  "titulo_pt": "Siga o cheiro",
+  "lugar": "Cartagena",
+  "nomes": [
+   "Braulio"
+  ],
+  "vozes": {
+   "Braulio": "m",
+   "muchacho": "m",
+   "señora": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Braulio salió temprano a buscar pan en un barrio nuevo.",
+      "Braulio saiu cedo para procurar pão num bairro novo."
+     ],
+     [
+      "Le preguntó a un muchacho con una bicicleta.",
+      "Perguntou a um rapaz de bicicleta."
+     ]
+    ]
+   },
+   {
+    "q": "muchacho",
+    "f": [
+     [
+      "¿La panadería?",
+      "A padaria?"
+     ],
+     [
+      "Fácil: siga el olor.",
+      "Fácil: siga o cheiro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Braulio caminó con la nariz en el aire.",
+      "Braulio andou com o nariz empinado."
+     ],
+     [
+      "Pasó la iglesia vieja, cruzó la calle y llegó a una puerta abierta.",
+      "Passou pela igreja antiga, atravessou a rua e chegou a uma porta aberta."
+     ],
+     [
+      "Adentro olía muy bien.",
+      "Lá dentro o cheiro era ótimo."
+     ],
+     [
+      "Entró y se puso en la fila, detrás de una niña.",
+      "Entrou e ficou na fila, atrás de uma menina."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "¿Y usted quién es?",
+      "E o senhor, quem é?"
+     ]
+    ]
+   },
+   {
+    "q": "Braulio",
+    "f": [
+     [
+      "Buenos días, quiero seis panes.",
+      "Bom dia, quero seis pães."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "Señor, esta es mi casa.",
+      "Senhor, esta é a minha casa."
+     ],
+     [
+      "Estoy haciendo pan para mis nietos.",
+      "Estou fazendo pão para os meus netos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Braulio se puso rojo y pidió perdón.",
+      "Braulio ficou vermelho e pediu desculpas."
+     ],
+     [
+      "La señora lo miró, miró el horno y pensó un poco.",
+      "A senhora olhou para ele, olhou para o forno e pensou um pouco."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "Son mil pesos cada uno.",
+      "São mil pesos cada um."
+     ],
+     [
+      "Y avise en el barrio que mañana abro a las siete.",
+      "E avise no bairro que amanhã eu abro às sete."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "olor",
+    "pt": "cheiro"
+   },
+   {
+    "t": "se puso rojo",
+    "pt": "ficou vermelho"
+   },
+   {
+    "t": "nietos",
+    "pt": "netos"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Braulio foi fazer?",
+    "o": [
+     "Comprar pão",
+     "Visitar os netos",
+     "Consertar uma bicicleta"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como o rapaz explica o caminho?",
+    "o": [
+     "Desenha um mapa da rua",
+     "Leva Braulio na bicicleta",
+     "Manda seguir o cheiro"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a senhora decide no fim?",
+    "o": [
+     "Dar o pão de graça",
+     "Começar a vender pão",
+     "Mudar a padaria de rua"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-05",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "relato",
+  "titulo": "La línea amarilla",
+  "titulo_pt": "A linha amarela",
+  "lugar": "La Paz",
+  "nomes": [
+   "Araceli"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Araceli quería arreglar su licuadora, porque le faltaba una pieza.",
+      "Araceli queria consertar o liquidificador, porque faltava uma peça."
+     ],
+     [
+      "Iba a una tienda del centro, pero se equivocó en el teleférico.",
+      "Ia a uma loja do centro, mas errou no teleférico."
+     ],
+     [
+      "Tomó la línea amarilla en vez de la roja.",
+      "Pegou a linha amarela em vez da vermelha."
+     ],
+     [
+      "La cabina subió y subió, y las casas se hicieron pequeñas.",
+      "A cabine subiu e subiu, e as casas ficaram pequenas."
+     ],
+     [
+      "Cuando bajó, estaba en una feria enorme de El Alto.",
+      "Quando desceu, estava numa feira enorme de El Alto."
+     ],
+     [
+      "Hacía frío y había puestos hasta donde llegaba la vista.",
+      "Fazia frio e tinha barracas até onde a vista alcançava."
+     ],
+     [
+      "Le preguntó a una señora con sombrero dónde estaba la salida.",
+      "Perguntou a uma senhora de chapéu onde era a saída."
+     ],
+     [
+      "La señora vio la licuadora en la bolsa.",
+      "A senhora viu o liquidificador na sacola."
+     ],
+     [
+      "“¿Busca esa pieza? Siga derecho, después de las llantas”, le dijo.",
+      "“Está procurando essa peça? Siga em frente, depois dos pneus”, ela disse."
+     ],
+     [
+      "Araceli confirmó: “¿Después de las llantas, a la izquierda?”",
+      "Araceli confirmou: “Depois dos pneus, à esquerda?”"
+     ],
+     [
+      "“Eso”, dijo la señora.",
+      "“Isso”, disse a senhora."
+     ],
+     [
+      "La pieza costó ocho bolivianos; en el centro costaba treinta.",
+      "A peça custou oito bolivianos; no centro custava trinta."
+     ],
+     [
+      "Desde ese día, Araceli se equivoca de línea a propósito.",
+      "Desde aquele dia, Araceli erra de linha de propósito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "arreglar",
+    "pt": "consertar"
+   },
+   {
+    "t": "pieza",
+    "pt": "peça"
+   },
+   {
+    "t": "se equivocó",
+    "pt": "errou"
+   },
+   {
+    "t": "puestos",
+    "pt": "barracas"
+   },
+   {
+    "t": "llantas",
+    "pt": "pneus"
+   },
+   {
+    "t": "a propósito",
+    "pt": "de propósito"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu com Araceli?",
+    "o": [
+     "Perdeu o liquidificador no teleférico",
+     "Foi parar em outro lugar e se deu bem",
+     "Comprou um liquidificador novo no centro"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que linha ela pegou?",
+    "o": [
+     "A vermelha",
+     "A verde",
+     "A amarela"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela passou a errar de propósito?",
+    "o": [
+     "A feira de cima é bem mais barata",
+     "A loja do centro fechou",
+     "A linha vermelha é mais demorada"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-06",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "mensagem",
+  "titulo": "Mi casa nueva",
+  "titulo_pt": "Minha casa nova",
+  "lugar": "Puerto Montt",
+  "nomes": [
+   "Sofía",
+   "Tadeo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tadeo, ya me cambié de casa.",
+      "Tadeo, já me mudei."
+     ],
+     [
+      "El sábado te espero a almorzar.",
+      "Sábado eu te espero para almoçar."
+     ],
+     [
+      "Toma la micro número diez en el terminal y bájate en el puente.",
+      "Pegue o ônibus número dez no terminal e desça na ponte."
+     ],
+     [
+      "Cruza el puente y sube por la calle de la escuela.",
+      "Atravesse a ponte e suba pela rua da escola."
+     ],
+     [
+      "Mi casa es de madera, con la puerta roja.",
+      "Minha casa é de madeira, com a porta vermelha."
+     ],
+     [
+      "Hay tres casas parecidas, pero solo una tiene un bote en el patio.",
+      "Tem três casas parecidas, mas só uma tem um barco no quintal."
+     ],
+     [
+      "El bote no es mío.",
+      "O barco não é meu."
+     ],
+     [
+      "Estaba ahí cuando llegué y nadie vino a buscarlo.",
+      "Estava lá quando cheguei e ninguém veio buscar."
+     ],
+     [
+      "Si ves el mar muy cerca, te pasaste.",
+      "Se você vir o mar muito perto, passou do ponto."
+     ],
+     [
+      "Con lluvia, no subas por las escaleras: resbalan.",
+      "Com chuva, não suba pelas escadas: escorregam."
+     ],
+     [
+      "Y si te pierdes, no me llames, porque nunca escucho el teléfono.",
+      "E se você se perder, não ligue para mim, porque nunca escuto o telefone."
+     ],
+     [
+      "Llama a mi vecina, que ve todo desde su ventana.",
+      "Ligue para a minha vizinha, que vê tudo da janela dela."
+     ],
+     [
+      "Un abrazo, Sofía.",
+      "Um abraço, Sofía."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "me cambié",
+    "pt": "me mudei"
+   },
+   {
+    "t": "puente",
+    "pt": "ponte"
+   },
+   {
+    "t": "madera",
+    "pt": "madeira"
+   },
+   {
+    "t": "bote",
+    "pt": "barco"
+   },
+   {
+    "t": "resbalan",
+    "pt": "escorregam"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Sofía escreve?",
+    "o": [
+     "Para pedir ajuda com a mudança",
+     "Para vender um barco",
+     "Para explicar o caminho até a casa"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é a porta da casa?",
+    "o": [
+     "Vermelha",
+     "De madeira clara",
+     "Azul"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ligar para a vizinha?",
+    "o": [
+     "Ela é a dona do barco no quintal",
+     "Ela percebe quem está perdido na rua",
+     "Ela vai preparar o almoço de sábado"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-07",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "instrucoes",
+  "titulo": "A la cascada",
+  "titulo_pt": "Para a cachoeira",
+  "lugar": "cidade pequena",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Para llegar a la cascada desde la plaza, camine hacia la iglesia.",
+      "Para chegar à cachoeira saindo da praça, ande em direção à igreja."
+     ],
+     [
+      "No entre: pase por la derecha.",
+      "Não entre: passe pela direita."
+     ],
+     [
+      "Siga hasta el árbol de mango y doble en el camino de tierra.",
+      "Siga até a mangueira e vire no caminho de terra."
+     ],
+     [
+      "Después de la escuela hay un puente de madera.",
+      "Depois da escola tem uma ponte de madeira."
+     ],
+     [
+      "Crúcelo despacio, porque se mueve un poco.",
+      "Atravesse devagar, porque ela balança um pouco."
+     ],
+     [
+      "Del otro lado vive doña Ramona, que vende agua de coco.",
+      "Do outro lado mora dona Ramona, que vende água de coco."
+     ],
+     [
+      "Si ella está en la puerta, usted va bien.",
+      "Se ela estiver na porta, você está no caminho certo."
+     ],
+     [
+      "Desde su casa faltan veinte minutos a pie.",
+      "Da casa dela faltam vinte minutos a pé."
+     ],
+     [
+      "Va a escuchar el agua antes de verla.",
+      "Você vai ouvir a água antes de ver."
+     ],
+     [
+      "Lleve zapatos viejos y una bolsa para su basura.",
+      "Leve sapatos velhos e um saco para o seu lixo."
+     ],
+     [
+      "En la plaza, un señor ofrece mapas.",
+      "Na praça, um senhor oferece mapas."
+     ],
+     [
+      "No los compre.",
+      "Não compre."
+     ],
+     [
+      "El camino es uno solo.",
+      "O caminho é um só."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cascada",
+    "pt": "cachoeira"
+   },
+   {
+    "t": "crúcelo",
+    "pt": "atravesse-a"
+   },
+   {
+    "t": "se mueve",
+    "pt": "balança"
+   },
+   {
+    "t": "basura",
+    "pt": "lixo"
+   },
+   {
+    "t": "ofrece",
+    "pt": "oferece"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o texto?",
+    "o": [
+     "Ensinar o caminho até uma cachoeira",
+     "Vender mapas para turistas",
+     "Contar a história de uma ponte"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o sinal de que a pessoa vai bem?",
+    "o": [
+     "Encontrar o senhor dos mapas",
+     "Ver dona Ramona na porta",
+     "Passar por dentro da igreja"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que não vale a pena comprar o mapa?",
+    "o": [
+     "O mapa está desenhado ao contrário",
+     "Dona Ramona entrega um de graça",
+     "Não há como errar entre vários caminhos"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-08",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "noticia",
+  "titulo": "Las flechas de la calle 72",
+  "titulo_pt": "As setas da rua 72",
+  "lugar": "Maracaibo",
+  "nomes": [
+   "Lidia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vecinos pintan flechas para orientar a los repartidores.",
+      "Moradores pintam setas para orientar os entregadores."
+     ],
+     [
+      "En un barrio de Maracaibo, los repartidores no encontraban las casas.",
+      "Num bairro de Maracaibo, os entregadores não encontravam as casas."
+     ],
+     [
+      "Muchas puertas no tienen número y tres calles se llaman casi igual.",
+      "Muitas portas não têm número e três ruas têm quase o mesmo nome."
+     ],
+     [
+      "La comida llegaba fría, o llegaba a otra familia.",
+      "A comida chegava fria, ou chegava a outra família."
+     ],
+     [
+      "El domingo pasado, los vecinos pintaron flechas de colores en las paredes.",
+      "No domingo passado, os moradores pintaram setas coloridas nos muros."
+     ],
+     [
+      "La azul va a los edificios, y la verde, a la escuela.",
+      "A azul leva aos prédios, e a verde, à escola."
+     ],
+     [
+      "“Ahora pregunto menos y llego antes”, cuenta un muchacho que reparte en moto.",
+      "“Agora eu pergunto menos e chego antes”, conta um rapaz que faz entregas de moto."
+     ],
+     [
+      "Pero hay una flecha que nadie pidió.",
+      "Mas tem uma seta que ninguém pediu."
+     ],
+     [
+      "Es roja, es más grande que las otras y la pintó la señora Lidia.",
+      "É vermelha, é maior que as outras e foi pintada pela senhora Lidia."
+     ],
+     [
+      "Termina en la ventana donde ella vende cepillados.",
+      "Termina na janela onde ela vende cepillados."
+     ],
+     [
+      "“Con este calor, también es una dirección importante”, dice Lidia.",
+      "“Com este calor, também é um endereço importante”, diz Lidia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "flechas",
+    "pt": "setas"
+   },
+   {
+    "t": "repartidores",
+    "pt": "entregadores"
+   },
+   {
+    "t": "paredes",
+    "pt": "muros"
+   },
+   {
+    "t": "reparte",
+    "pt": "faz entregas"
+   },
+   {
+    "t": "cepillados",
+    "pt": "raspadinhas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a notícia?",
+    "o": [
+     "Um entregador abriu uma venda",
+     "A prefeitura numerou todas as casas",
+     "Um bairro marcou os caminhos nos muros"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que era difícil entregar?",
+    "o": [
+     "Os moradores não abriam a porta",
+     "Faltavam números e os nomes se pareciam",
+     "As motos não passavam nas ruas"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que serve a seta vermelha?",
+    "o": [
+     "Levar clientes até a venda de Lidia",
+     "Indicar o caminho da escola",
+     "Avisar que a rua está fechada"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-01",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "El colectivo a Cafayate",
+  "titulo_pt": "O ônibus para Cafayate",
+  "lugar": "Salta",
+  "nomes": [
+   "Julián"
+  ],
+  "vozes": {
+   "Julián": "m",
+   "empleada": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Julián",
+    "f": [
+     [
+      "Hola, ¿de qué plataforma sale el colectivo a Cafayate?",
+      "Oi, de que plataforma sai o ônibus para Cafayate?"
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "De la cuatro.",
+      "Da quatro."
+     ],
+     [
+      "Sale a la una.",
+      "Sai à uma."
+     ]
+    ]
+   },
+   {
+    "q": "Julián",
+    "f": [
+     [
+      "Pero ya es la una y media.",
+      "Mas já é uma e meia."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Entonces salía a la una.",
+      "Então saía à uma."
+     ],
+     [
+      "Hoy va con atraso.",
+      "Hoje está atrasado."
+     ]
+    ]
+   },
+   {
+    "q": "Julián",
+    "f": [
+     [
+      "¿Cuánto atraso?",
+      "Quanto atraso?"
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "¿Ya tenés el pasaje?",
+      "Você já tem a passagem?"
+     ]
+    ]
+   },
+   {
+    "q": "Julián",
+    "f": [
+     [
+      "Sí, lo compré ayer.",
+      "Tenho, comprei ontem."
+     ],
+     [
+      "Asiento doce.",
+      "Poltrona doze."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Sentate, que en cinco minutos te digo.",
+      "Senta aí, que em cinco minutos eu te digo."
+     ]
+    ]
+   },
+   {
+    "q": "Julián",
+    "f": [
+     [
+      "¿Va a llamar al chofer?",
+      "Você vai ligar para o motorista?"
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "No hace falta.",
+      "Nem precisa."
+     ],
+     [
+      "El chofer es mi marido y está almorzando en mi cocina.",
+      "O motorista é meu marido e está almoçando na minha cozinha."
+     ],
+     [
+      "Me mandó una foto recién.",
+      "Ele acabou de me mandar uma foto."
+     ]
+    ]
+   },
+   {
+    "q": "Julián",
+    "f": [
+     [
+      "¿Y qué está comiendo?",
+      "E o que ele está comendo?"
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Ya va por el postre.",
+      "Já está na sobremesa."
+     ],
+     [
+      "Quedate tranquilo.",
+      "Fica tranquilo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "colectivo",
+    "pt": "ônibus"
+   },
+   {
+    "t": "almorzando",
+    "pt": "almoçando"
+   },
+   {
+    "t": "pasaje",
+    "pt": "passagem"
+   },
+   {
+    "t": "asiento",
+    "pt": "poltrona"
+   },
+   {
+    "t": "recién",
+    "pt": "agora mesmo"
+   },
+   {
+    "t": "postre",
+    "pt": "sobremesa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde os dois conversam?",
+    "o": [
+     "Num terminal de ônibus",
+     "Numa cozinha de restaurante",
+     "Num aeroporto"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando Julián comprou a passagem?",
+    "o": [
+     "À uma hora",
+     "Hoje de manhã",
+     "Ontem"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pode ficar tranquilo?",
+    "o": [
+     "Há outro ônibus na plataforma quatro",
+     "O motorista já está terminando de almoçar",
+     "A funcionária vai dirigir o ônibus"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-02",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "El boleto de ayer",
+  "titulo_pt": "A passagem de ontem",
+  "lugar": "Quito",
+  "nomes": [
+   "Guadalupe"
+  ],
+  "vozes": {
+   "Guadalupe": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Guadalupe",
+    "f": [
+     [
+      "Señor, este boleto a Baños está mal.",
+      "Moço, esta passagem para Baños está errada."
+     ],
+     [
+      "Tiene la fecha de ayer.",
+      "Está com a data de ontem."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "A ver.",
+      "Deixa eu ver."
+     ],
+     [
+      "¿Dónde lo compró?",
+      "Onde a senhora comprou?"
+     ]
+    ]
+   },
+   {
+    "q": "Guadalupe",
+    "f": [
+     [
+      "Aquí, con usted, hace diez minutos.",
+      "Aqui, com o senhor, faz dez minutos."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "El cambio de fecha cuesta dos dólares.",
+      "A troca de data custa dois dólares."
+     ]
+    ]
+   },
+   {
+    "q": "Guadalupe",
+    "f": [
+     [
+      "¿Dos dólares por su error?",
+      "Dois dólares por um erro seu?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Usted tenía que leerlo.",
+      "A senhora tinha que ler."
+     ],
+     [
+      "Aquí lo dice: revise su boleto.",
+      "Está escrito aqui: confira sua passagem."
+     ]
+    ]
+   },
+   {
+    "q": "Guadalupe",
+    "f": [
+     [
+      "¿Y usted no tiene calendario?",
+      "E o senhor não tem calendário?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El hombre miró la pared.",
+      "O homem olhou para a parede."
+     ],
+     [
+      "El calendario también estaba en el día de ayer.",
+      "O calendário também estava no dia de ontem."
+     ],
+     [
+      "Arrancó la hoja sin decir nada.",
+      "Arrancou a folha sem dizer nada."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Plataforma seis, asiento uno, junto a la ventana.",
+      "Plataforma seis, poltrona um, na janela."
+     ],
+     [
+      "Y no le cobro nada.",
+      "E não vou cobrar nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "boleto",
+    "pt": "passagem"
+   },
+   {
+    "t": "fecha",
+    "pt": "data"
+   },
+   {
+    "t": "revise",
+    "pt": "confira"
+   },
+   {
+    "t": "arrancó",
+    "pt": "arrancou"
+   },
+   {
+    "t": "junto a",
+    "pt": "ao lado de"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema?",
+    "o": [
+     "O ônibus para Baños foi cancelado",
+     "A passagem saiu com o dia errado",
+     "Guadalupe não tem dinheiro"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto o vendedor quer cobrar primeiro?",
+    "o": [
+     "Seis dólares",
+     "Dez dólares",
+     "Dois dólares"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o vendedor desiste de cobrar?",
+    "o": [
+     "Vê que o erro nasceu do calendário dele",
+     "A passageira chama o gerente",
+     "Descobre que o ônibus já saiu"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-03",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "El vuelo y el pescado",
+  "titulo_pt": "O voo e o peixe",
+  "lugar": "Cartagena",
+  "nomes": [
+   "Manuel"
+  ],
+  "vozes": {
+   "Manuel": "m",
+   "agente": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "Señorita, mi vuelo a Medellín no aparece en la pantalla.",
+      "Moça, meu voo para Medellín não aparece na tela."
+     ]
+    ]
+   },
+   {
+    "q": "agente",
+    "f": [
+     [
+      "Está atrasado, señor.",
+      "Está atrasado, senhor."
+     ],
+     [
+      "Sale a las tres.",
+      "Sai às três."
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "¡En tres horas!",
+      "Só daqui a três horas!"
+     ],
+     [
+      "¿Qué pasó?",
+      "O que aconteceu?"
+     ]
+    ]
+   },
+   {
+    "q": "agente",
+    "f": [
+     [
+      "En Medellín está lloviendo mucho.",
+      "Está chovendo muito em Medellín."
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "¿Hay otro vuelo antes?",
+      "Tem outro voo antes?"
+     ]
+    ]
+   },
+   {
+    "q": "agente",
+    "f": [
+     [
+      "Había uno, pero ya está lleno.",
+      "Tinha um, mas já lotou."
+     ],
+     [
+      "Le doy este vale para almorzar.",
+      "Vou dar este vale para o senhor almoçar."
+     ],
+     [
+      "Vuelva a las dos y media.",
+      "Volte às duas e meia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Manuel buscó un restaurante y pidió pescado frito con arroz de coco.",
+      "Manuel procurou um restaurante e pediu peixe frito com arroz de coco."
+     ],
+     [
+      "El pescado tardó mucho.",
+      "O peixe demorou muito."
+     ],
+     [
+      "Cuando por fin llegó a la mesa, sonó el anuncio.",
+      "Quando finalmente chegou à mesa, veio o anúncio."
+     ],
+     [
+      "El avión salía ya, desde la puerta cinco.",
+      "O avião já ia sair, pelo portão cinco."
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "¿Ahora?",
+      "Agora?"
+     ],
+     [
+      "Mesero, ¿tiene una caja?",
+      "Garçom, o senhor tem uma caixa?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vuelo",
+    "pt": "voo"
+   },
+   {
+    "t": "pantalla",
+    "pt": "tela"
+   },
+   {
+    "t": "lleno",
+    "pt": "lotado"
+   },
+   {
+    "t": "tardó",
+    "pt": "demorou"
+   },
+   {
+    "t": "caja",
+    "pt": "caixa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde Manuel está?",
+    "o": [
+     "Na rodoviária",
+     "Num porto",
+     "No aeroporto"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o voo atrasou?",
+    "o": [
+     "Pela chuva na cidade de destino",
+     "Porque o avião estava lotado",
+     "Por um problema no portão cinco"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que ele quer uma caixa?",
+    "o": [
+     "Para despachar a mala de mão",
+     "Para levar o almoço que ainda não comeu",
+     "Para guardar o vale do restaurante"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-04",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "cena",
+  "titulo": "El último asiento",
+  "titulo_pt": "O último lugar",
+  "lugar": "La Paz",
+  "nomes": [
+   "Rebeca"
+  ],
+  "vozes": {
+   "voceador": "m",
+   "pasajera": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El minibús estaba parado en la esquina, con la puerta abierta.",
+      "O micro-ônibus estava parado na esquina, com a porta aberta."
+     ]
+    ]
+   },
+   {
+    "q": "voceador",
+    "f": [
+     [
+      "¡Sopocachi, Sopocachi, dos bolivianos!",
+      "Sopocachi, Sopocachi, dois bolivianos!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Rebeca subió rápido porque tenía una reunión a las nueve.",
+      "Rebeca subiu depressa porque tinha uma reunião às nove."
+     ],
+     [
+      "Se sentó y esperó.",
+      "Sentou e esperou."
+     ],
+     [
+      "Pasaron cinco minutos, después diez.",
+      "Passaram cinco minutos, depois dez."
+     ],
+     [
+      "El muchacho seguía gritando en la puerta.",
+      "O rapaz continuava gritando na porta."
+     ],
+     [
+      "“¿Cuándo salimos?”, preguntó ella.",
+      "“Quando a gente sai?”, ela perguntou."
+     ],
+     [
+      "“Cuando esté lleno”, respondió una señora sin mirarla.",
+      "“Quando encher”, respondeu uma senhora sem olhar para ela."
+     ],
+     [
+      "Faltaba un solo pasajero.",
+      "Faltava um passageiro só."
+     ],
+     [
+      "Por fin apareció una mujer con un saco enorme de papas.",
+      "Finalmente apareceu uma mulher com um saco enorme de batatas."
+     ],
+     [
+      "La mujer miró el asiento libre, miró el saco y miró a Rebeca.",
+      "A mulher olhou para o lugar livre, olhou para o saco e olhou para Rebeca."
+     ]
+    ]
+   },
+   {
+    "q": "pasajera",
+    "f": [
+     [
+      "Usted que no lleva nada, ¿me lo tiene?",
+      "A senhora, que não está levando nada, segura para mim?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El minibús arrancó con Rebeca debajo de veinte kilos de papas.",
+      "O micro-ônibus partiu com Rebeca embaixo de vinte quilos de batatas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "seguía",
+    "pt": "continuava"
+   },
+   {
+    "t": "reunión",
+    "pt": "reunião"
+   },
+   {
+    "t": "lleno",
+    "pt": "cheio"
+   },
+   {
+    "t": "papas",
+    "pt": "batatas"
+   },
+   {
+    "t": "arrancó",
+    "pt": "partiu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o texto conta?",
+    "o": [
+     "Uma espera até o veículo lotar",
+     "Uma compra de batatas na feira",
+     "Um atraso por causa de um pneu"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o micro-ônibus costuma sair?",
+    "o": [
+     "Às nove em ponto",
+     "Quando todos os lugares estão ocupados",
+     "De cinco em cinco minutos"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Rebeca faz a viagem?",
+    "o": [
+     "De pé, ao lado do rapaz",
+     "Sozinha no banco de trás",
+     "Com a carga de outra pessoa no colo"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-05",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "relato",
+  "titulo": "Despertó en el agua",
+  "titulo_pt": "Acordou na água",
+  "lugar": "Puerto Montt",
+  "nomes": [
+   "Osvaldo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Osvaldo tenía que estar en su oficina de Osorno a las ocho.",
+      "Osvaldo tinha que estar no escritório em Osorno às oito."
+     ],
+     [
+      "Llegó al terminal medio dormido, con el pasaje en la mano.",
+      "Chegou ao terminal meio dormindo, com a passagem na mão."
+     ],
+     [
+      "Había dos buses en el andén, y subió al primero.",
+      "Havia dois ônibus na plataforma, e ele subiu no primeiro."
+     ],
+     [
+      "El ayudante no miró bien su boleto.",
+      "O ajudante não olhou direito o bilhete."
+     ],
+     [
+      "Osvaldo se sentó, cerró los ojos y se durmió.",
+      "Osvaldo sentou, fechou os olhos e dormiu."
+     ],
+     [
+      "Cuando despertó, el bus se movía de una manera rara.",
+      "Quando acordou, o ônibus balançava de um jeito estranho."
+     ],
+     [
+      "Miró por la ventana y vio agua por todos lados.",
+      "Olhou pela janela e viu água por todos os lados."
+     ],
+     [
+      "Estaban en el ferry, camino a la isla de Chiloé.",
+      "Estavam na balsa, a caminho da ilha de Chiloé."
+     ],
+     [
+      "El chofer le explicó que el otro ferry de vuelta salía tarde.",
+      "O motorista explicou que a outra balsa, a da volta, saía tarde."
+     ],
+     [
+      "Osvaldo llamó a la oficina.",
+      "Osvaldo ligou para o escritório."
+     ],
+     [
+      "“Jefa, hoy no llego. Es largo de explicar”, dijo.",
+      "“Chefe, hoje eu não vou. É uma longa história”, disse."
+     ],
+     [
+      "Después preguntó dónde vendían el mejor curanto.",
+      "Depois perguntou onde vendiam o melhor curanto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "andén",
+    "pt": "plataforma"
+   },
+   {
+    "t": "ferry",
+    "pt": "balsa"
+   },
+   {
+    "t": "despertó",
+    "pt": "acordou"
+   },
+   {
+    "t": "rara",
+    "pt": "estranha"
+   },
+   {
+    "t": "jefa",
+    "pt": "chefe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu com Osvaldo?",
+    "o": [
+     "Perdeu o último ônibus",
+     "Esqueceu a passagem em casa",
+     "Pegou o ônibus errado"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde ele está quando olha pela janela?",
+    "o": [
+     "Numa ponte",
+     "Numa balsa",
+     "No terminal de Osorno"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ele reage no fim?",
+    "o": [
+     "Aceita o dia perdido e vai comer bem",
+     "Volta a dormir até chegar ao trabalho",
+     "Pede o dinheiro de volta ao motorista"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-06",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "mensagem",
+  "titulo": "Voy en tren",
+  "titulo_pt": "Estou indo de trem",
+  "lugar": "Guadalajara",
+  "nomes": [
+   "Guadalupe",
+   "Nora"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Nora, perdón, voy a llegar tarde.",
+      "Nora, desculpa, vou chegar atrasada."
+     ],
+     [
+      "Estuve media hora esperando el camión y no pasó.",
+      "Fiquei meia hora esperando o ônibus e ele não passou."
+     ],
+     [
+      "Un señor de la parada me dijo que había una fiesta en la avenida.",
+      "Um senhor no ponto me disse que tinha uma festa na avenida."
+     ],
+     [
+      "Cerraron la calle desde temprano.",
+      "Fecharam a rua desde cedo."
+     ],
+     [
+      "Caminé diez cuadras hasta el tren ligero.",
+      "Andei dez quadras até o trem leve."
+     ],
+     [
+      "Compré el boleto equivocado y tuve que hacer otra fila.",
+      "Comprei o bilhete errado e tive que enfrentar outra fila."
+     ],
+     [
+      "Ahora estoy en el vagón, de pie, al lado de un señor con un pastel.",
+      "Agora estou no vagão, em pé, ao lado de um senhor com um bolo."
+     ],
+     [
+      "Lo estoy cuidando más que a mi bolsa.",
+      "Estou cuidando do bolo mais que da minha bolsa."
+     ],
+     [
+      "No pidan la comida todavía.",
+      "Não peçam a comida ainda."
+     ],
+     [
+      "O sí, pidan, pero guarden mi plato.",
+      "Ou melhor, peçam, mas guardem meu prato."
+     ],
+     [
+      "Y si mi mamá pregunta, estoy a dos estaciones.",
+      "E se a minha mãe perguntar, estou a duas estações."
+     ],
+     [
+      "La verdad, son nueve.",
+      "Na verdade, são nove."
+     ],
+     [
+      "Guadalupe.",
+      "Guadalupe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "camión",
+    "pt": "ônibus"
+   },
+   {
+    "t": "parada",
+    "pt": "ponto"
+   },
+   {
+    "t": "equivocado",
+    "pt": "errado"
+   },
+   {
+    "t": "pastel",
+    "pt": "bolo"
+   },
+   {
+    "t": "de pie",
+    "pt": "em pé"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a mensagem?",
+    "o": [
+     "Um atraso no caminho",
+     "Um convite para uma festa de rua",
+     "Um bolo encomendado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o ônibus não passou?",
+    "o": [
+     "O motorista estava almoçando",
+     "Guadalupe foi ao ponto errado",
+     "A avenida estava fechada"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que ela pede que a mãe acredite?",
+    "o": [
+     "Que vai jantar no trem",
+     "Que está bem mais perto do que está",
+     "Que o ônibus chegou na hora"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-07",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "aviso",
+  "titulo": "Aviso en el terminal",
+  "titulo_pt": "Aviso no terminal",
+  "lugar": "Maracaibo",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Señores pasajeros:",
+      "Senhores passageiros:"
+     ],
+     [
+      "Por la lluvia de esta mañana, hay cambios en el terminal.",
+      "Por causa da chuva de hoje de manhã, houve mudanças no terminal."
+     ],
+     [
+      "El andén dos está lleno de agua.",
+      "A plataforma dois está cheia de água."
+     ],
+     [
+      "Los carros a Coro salen ahora del andén siete.",
+      "Os carros para Coro agora saem da plataforma sete."
+     ],
+     [
+      "Los buses a Valencia tienen dos horas de atraso.",
+      "Os ônibus para Valencia estão com duas horas de atraso."
+     ],
+     [
+      "Si ya compró su pasaje, no tiene que pagar otra vez.",
+      "Se já comprou a passagem, não precisa pagar de novo."
+     ],
+     [
+      "Guarde su boleto y escuche los anuncios.",
+      "Guarde o bilhete e ouça os anúncios."
+     ],
+     [
+      "El baño de la entrada está cerrado; use el del fondo.",
+      "O banheiro da entrada está fechado; use o dos fundos."
+     ],
+     [
+      "El café sigue abierto y está dando agua gratis.",
+      "O café continua aberto e está dando água de graça."
+     ],
+     [
+      "Al señor del acordeón: varias personas preguntaron por usted.",
+      "Ao senhor do acordeão: várias pessoas perguntaram pelo senhor."
+     ],
+     [
+      "Puede seguir tocando en el andén siete.",
+      "Pode continuar tocando na plataforma sete."
+     ],
+     [
+      "Gracias por su paciencia.",
+      "Obrigado pela paciência."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "andén",
+    "pt": "plataforma"
+   },
+   {
+    "t": "lluvia",
+    "pt": "chuva"
+   },
+   {
+    "t": "gratis",
+    "pt": "de graça"
+   },
+   {
+    "t": "fondo",
+    "pt": "fundos"
+   },
+   {
+    "t": "pasaje",
+    "pt": "passagem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata o aviso?",
+    "o": [
+     "Um show de música na plataforma",
+     "Mudanças no terminal depois da chuva",
+     "Um aumento no preço das passagens"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde saem agora os carros para Coro?",
+    "o": [
+     "Da plataforma dois",
+     "Da entrada do café",
+     "Da plataforma sete"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se entende sobre o músico?",
+    "o": [
+     "As pessoas gostam de ouvi-lo",
+     "Ele foi mandado embora",
+     "Ele vende água no café"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-08",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "diario",
+  "titulo": "El único bus",
+  "titulo_pt": "O único ônibus",
+  "lugar": "cidade pequena",
+  "nomes": [
+   "Cornelio"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lunes, otra vez en la parada.",
+      "Segunda, outra vez no ponto."
+     ],
+     [
+      "El bus del pueblo pasa a las siete.",
+      "O ônibus do povoado passa às sete."
+     ],
+     [
+      "Hoy pasó a las siete y veinte.",
+      "Hoje passou às sete e vinte."
+     ],
+     [
+      "Esperé sentado en una piedra y llegué tarde al taller.",
+      "Esperei sentado numa pedra e cheguei atrasado na oficina."
+     ],
+     [
+      "Martes.",
+      "Terça."
+     ],
+     [
+      "Pasó a las ocho menos diez.",
+      "Passou às dez para as oito."
+     ],
+     [
+      "El chofer me dijo que una vaca estaba en el camino.",
+      "O motorista me disse que tinha uma vaca na estrada."
+     ],
+     [
+      "Miércoles.",
+      "Quarta."
+     ],
+     [
+      "No pasó.",
+      "Não passou."
+     ],
+     [
+      "Fui en el camión del lechero, entre los tarros.",
+      "Fui no caminhão do leiteiro, no meio dos latões."
+     ],
+     [
+      "Jueves.",
+      "Quinta."
+     ],
+     [
+      "Aprendí: ahora salgo de casa a las siete y cuarto.",
+      "Aprendi: agora saio de casa às sete e quinze."
+     ],
+     [
+      "Tomé mi café sin correr y me puse la camisa despacio.",
+      "Tomei meu café sem correr e vesti a camisa com calma."
+     ],
+     [
+      "Cuando llegué a la parada, vi solo el polvo.",
+      "Quando cheguei ao ponto, só vi a poeira."
+     ],
+     [
+      "Hoy el bus llegó a las siete en punto.",
+      "Hoje o ônibus chegou às sete em ponto."
+     ],
+     [
+      "Yo, Cornelio, no.",
+      "Eu, Cornelio, não."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "piedra",
+    "pt": "pedra"
+   },
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "lechero",
+    "pt": "leiteiro"
+   },
+   {
+    "t": "tarros",
+    "pt": "latões"
+   },
+   {
+    "t": "polvo",
+    "pt": "poeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Cornelio anota no diário?",
+    "o": [
+     "O que consertou na oficina",
+     "Os preços do leite no povoado",
+     "Os horários do ônibus a cada dia"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ele passa a sair de casa?",
+    "o": [
+     "Sete e quinze",
+     "Sete em ponto",
+     "Sete e vinte"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele perde o ônibus na quinta?",
+    "o": [
+     "Uma vaca fechou a estrada",
+     "O ônibus foi pontual e ele contava com atraso",
+     "Ele foi no caminhão do leiteiro"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ }
+]

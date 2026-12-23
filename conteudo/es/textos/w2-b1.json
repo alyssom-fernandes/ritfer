@@ -1,0 +1,2372 @@
+[
+ {
+  "id": "historia-b1-01",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "dialogo",
+  "titulo": "La cabra y las tarjetas",
+  "titulo_pt": "A cabra e os cartões",
+  "lugar": "",
+  "nomes": [
+   "Ernesto",
+   "Magdalena"
+  ],
+  "vozes": {
+   "Magdalena": "f",
+   "Ernesto": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "Abuelo, ¿por qué en tu pueblo nadie expulsa a nadie en el fútbol?",
+      "Vô, por que na sua cidade ninguém expulsa ninguém no futebol?"
+     ]
+    ]
+   },
+   {
+    "q": "Ernesto",
+    "f": [
+     [
+      "Por culpa de Canela.",
+      "Por culpa da Canela."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿Quién era Canela?",
+      "Quem era Canela?"
+     ]
+    ]
+   },
+   {
+    "q": "Ernesto",
+    "f": [
+     [
+      "La cabra del equipo.",
+      "A cabra do time."
+     ],
+     [
+      "La llevábamos a todos los partidos, con un pañuelo azul en el cuello.",
+      "A gente levava ela a todos os jogos, com um lenço azul no pescoço."
+     ],
+     [
+      "Un domingo jugábamos la final contra los del otro lado del río.",
+      "Um domingo a gente jogava a final contra o pessoal do outro lado do rio."
+     ],
+     [
+      "Hacía un calor terrible y el árbitro dejó su camisa colgada en una silla.",
+      "Fazia um calor terrível e o juiz deixou a camisa pendurada numa cadeira."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿Se la comió?",
+      "Ela comeu a camisa?"
+     ]
+    ]
+   },
+   {
+    "q": "Ernesto",
+    "f": [
+     [
+      "Solo el bolsillo, con las tarjetas adentro.",
+      "Só o bolso, com os cartões dentro."
+     ],
+     [
+      "En el segundo tiempo, un defensor de ellos me dio una patada enorme.",
+      "No segundo tempo, um zagueiro deles me deu um chute enorme."
+     ],
+     [
+      "El árbitro corrió, muy serio, metió la mano y no encontró nada.",
+      "O juiz correu, muito sério, enfiou a mão e não achou nada."
+     ],
+     [
+      "Entonces levantó el dedo y dijo: “Pórtese bien”.",
+      "Aí levantou o dedo e disse: “Comporte-se”."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿Y funcionó?",
+      "E funcionou?"
+     ]
+    ]
+   },
+   {
+    "q": "Ernesto",
+    "f": [
+     [
+      "El hombre me pidió perdón y me ayudó a levantarme.",
+      "O homem me pediu desculpa e me ajudou a levantar."
+     ],
+     [
+      "Desde entonces, en el pueblo los árbitros entran a la cancha sin tarjetas.",
+      "Desde então, na cidade, os juízes entram em campo sem cartões."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿Y la cabra?",
+      "E a cabra?"
+     ]
+    ]
+   },
+   {
+    "q": "Ernesto",
+    "f": [
+     [
+      "La nombramos presidenta del club.",
+      "A gente nomeou ela presidente do clube."
+     ],
+     [
+      "Cumplió su cargo mejor que los tres anteriores.",
+      "Ela exerceu o cargo melhor que os três anteriores."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pañuelo",
+    "pt": "lenço"
+   },
+   {
+    "t": "árbitro",
+    "pt": "juiz"
+   },
+   {
+    "t": "bolsillo",
+    "pt": "bolso"
+   },
+   {
+    "t": "tarjetas",
+    "pt": "cartões"
+   },
+   {
+    "t": "patada",
+    "pt": "chute"
+   },
+   {
+    "t": "cancha",
+    "pt": "campo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué explica el abuelo en esta historia?",
+    "o": [
+     "La forma en que ganaron la única final del club",
+     "El origen de una costumbre del fútbol de su pueblo",
+     "El motivo por el que dejó de jugar al fútbol"
+    ],
+    "c": 1,
+    "onde": 14
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué se comió la cabra?",
+    "o": [
+     "El bolsillo de la camisa del árbitro",
+     "El pañuelo azul que llevaba puesto",
+     "La camisa de un defensor del otro equipo"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué opina Ernesto de la cabra como presidenta?",
+    "o": [
+     "Que causó más problemas en el club que en la final",
+     "Que no hizo nada porque solo pensaba en comer",
+     "Que fue mejor que las personas que tuvieron antes el cargo"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-02",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "dialogo",
+  "titulo": "El piso equivocado",
+  "titulo_pt": "O andar errado",
+  "lugar": "Medellín",
+  "nomes": [
+   "Úrsula",
+   "Joaquín"
+  ],
+  "vozes": {
+   "Joaquín": "m",
+   "Úrsula": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Joaquín",
+    "f": [
+     [
+      "Úrsula, ¿es verdad que usted no vino aquí para ser recepcionista?",
+      "Úrsula, é verdade que você não veio para cá para ser recepcionista?"
+     ]
+    ]
+   },
+   {
+    "q": "Úrsula",
+    "f": [
+     [
+      "Es verdad.",
+      "É verdade."
+     ],
+     [
+      "Yo venía a una entrevista en una oficina de seguros, en el piso nueve.",
+      "Eu vinha para uma entrevista numa seguradora, no nono andar."
+     ]
+    ]
+   },
+   {
+    "q": "Joaquín",
+    "f": [
+     [
+      "Pero esto es el piso seis.",
+      "Mas aqui é o sexto andar."
+     ]
+    ]
+   },
+   {
+    "q": "Úrsula",
+    "f": [
+     [
+      "El ascensor olía a empanada, me distraje y me bajé antes.",
+      "O elevador cheirava a empanada, eu me distraí e desci antes."
+     ],
+     [
+      "La puerta estaba abierta y el teléfono sonaba sin parar.",
+      "A porta estava aberta e o telefone tocava sem parar."
+     ],
+     [
+      "No había nadie, así que contesté.",
+      "Não tinha ninguém, então atendi."
+     ]
+    ]
+   },
+   {
+    "q": "Joaquín",
+    "f": [
+     [
+      "¿Y qué dijo?",
+      "E o que você disse?"
+     ]
+    ]
+   },
+   {
+    "q": "Úrsula",
+    "f": [
+     [
+      "“Buenos días, un momento, por favor”.",
+      "“Bom dia, um momento, por favor”."
+     ],
+     [
+      "Anoté cinco mensajes en una servilleta.",
+      "Anotei cinco recados num guardanapo."
+     ],
+     [
+      "Después llegó un señor con una caja y le firmé la entrega.",
+      "Depois chegou um senhor com uma caixa e eu assinei a entrega."
+     ],
+     [
+      "Cuando salió la doctora Ramírez, me miró y preguntó quién era yo.",
+      "Quando a doutora Ramírez saiu, olhou para mim e perguntou quem eu era."
+     ]
+    ]
+   },
+   {
+    "q": "Joaquín",
+    "f": [
+     [
+      "¡Qué pena!",
+      "Que vergonha!"
+     ]
+    ]
+   },
+   {
+    "q": "Úrsula",
+    "f": [
+     [
+      "Le expliqué todo y le entregué la servilleta.",
+      "Expliquei tudo e entreguei o guardanapo."
+     ],
+     [
+      "Ella la leyó despacio y me preguntó si podía volver el lunes.",
+      "Ela leu devagar e perguntou se eu podia voltar na segunda."
+     ]
+    ]
+   },
+   {
+    "q": "Joaquín",
+    "f": [
+     [
+      "¿Y la entrevista del piso nueve?",
+      "E a entrevista do nono andar?"
+     ]
+    ]
+   },
+   {
+    "q": "Úrsula",
+    "f": [
+     [
+      "Nunca subí.",
+      "Nunca subi."
+     ],
+     [
+      "Lo gracioso es que allá buscaban una contadora y aquí también esperaban una ese día.",
+      "O engraçado é que lá procuravam uma contadora, e aqui também esperavam uma naquele dia."
+     ],
+     [
+      "La de aquí todavía no aparece.",
+      "A daqui não apareceu até hoje."
+     ],
+     [
+      "Si llega, le diré “un momento, por favor”.",
+      "Se ela chegar, vou dizer “um momento, por favor”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "contesté",
+    "pt": "atendi"
+   },
+   {
+    "t": "distraje",
+    "pt": "distraí"
+   },
+   {
+    "t": "servilleta",
+    "pt": "guardanapo"
+   },
+   {
+    "t": "firmé",
+    "pt": "assinei"
+   },
+   {
+    "t": "gracioso",
+    "pt": "engraçado"
+   },
+   {
+    "t": "olía",
+    "pt": "cheirava"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué hablan los dos compañeros?",
+    "o": [
+     "De la manera en que Úrsula consiguió su trabajo",
+     "De los problemas del ascensor del edificio",
+     "De una entrevista que Joaquín tiene el lunes"
+    ],
+    "c": 0,
+    "onde": 14
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cuándo descubrió la doctora a la desconocida?",
+    "o": [
+     "Al salir y verla trabajando en la recepción",
+     "Cuando leyó su nombre en una lista de citas",
+     "En el momento en que sonó el primer teléfono"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué pasó con la contadora que esperaban en esa oficina?",
+    "o": [
+     "No llegó, y el puesto que ocupó Úrsula fue otro",
+     "Llegó tarde y ahora trabaja en la recepción",
+     "Era la propia Úrsula, que cambió de opinión"
+    ],
+    "c": 0,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-03",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "relato",
+  "titulo": "La casa celeste",
+  "titulo_pt": "A casa azul-clara",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Néstor"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mi padre, Néstor, pintó casas en Valparaíso durante treinta años y casi nunca se equivocó.",
+      "Meu pai, Néstor, pintou casas em Valparaíso durante trinta anos e quase nunca errou."
+     ],
+     [
+      "La excepción fue un lunes de niebla.",
+      "A exceção foi uma segunda-feira de neblina."
+     ],
+     [
+      "Una clienta le pidió pintar de celeste la casa número 45 del pasaje Gálvez.",
+      "Uma cliente pediu que ele pintasse de azul-claro a casa número 45 da travessa Gálvez."
+     ],
+     [
+      "Ella se iba al sur por una semana y le dejó el dinero.",
+      "Ela ia para o sul por uma semana e deixou o dinheiro com ele."
+     ],
+     [
+      "En ese cerro los números no siguen ningún orden.",
+      "Naquele morro os números não seguem ordem nenhuma."
+     ],
+     [
+      "Mi padre encontró un 45, puso la escalera y trabajó cuatro días.",
+      "Meu pai achou um 45, encostou a escada e trabalhou quatro dias."
+     ],
+     [
+      "El viernes salió de la casa una señora mayor en bata, que no oía bien.",
+      "Na sexta saiu da casa uma senhora idosa de roupão, que não ouvia bem."
+     ],
+     [
+      "Miró las paredes, se puso a llorar y lo abrazó.",
+      "Ela olhou as paredes, começou a chorar e o abraçou."
+     ],
+     [
+      "Ese era el color de la casa cuando se casó.",
+      "Aquela era a cor da casa quando ela se casou."
+     ],
+     [
+      "Entonces llegó la clienta y vio su casa, la verdadera, tan gris como antes.",
+      "Aí a cliente chegou e viu a casa dela, a verdadeira, tão cinza quanto antes."
+     ],
+     [
+      "Mi padre no discutió: pintó la segunda casa gratis y pagó la pintura.",
+      "Meu pai não discutiu: pintou a segunda casa de graça e pagou a tinta."
+     ],
+     [
+      "Perdió dos semanas de trabajo.",
+      "Perdeu duas semanas de trabalho."
+     ],
+     [
+      "Pero los vecinos miraron las dos casas nuevas y las suyas les parecieron muy feas.",
+      "Mas os vizinhos olharam as duas casas novas e acharam as deles muito feias."
+     ],
+     [
+      "Ese verano mi padre pintó todo el pasaje.",
+      "Naquele verão meu pai pintou a travessa inteira."
+     ],
+     [
+      "La señora de la bata le llevaba once cada tarde y nunca preguntó cuánto le debía.",
+      "A senhora do roupão levava um lanche para ele toda tarde e nunca perguntou quanto devia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "niebla",
+    "pt": "neblina"
+   },
+   {
+    "t": "celeste",
+    "pt": "azul-claro"
+   },
+   {
+    "t": "cerro",
+    "pt": "morro"
+   },
+   {
+    "t": "bata",
+    "pt": "roupão"
+   },
+   {
+    "t": "pasaje",
+    "pt": "travessa"
+   },
+   {
+    "t": "once",
+    "pt": "lanche"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Cuál fue el error del pintor?",
+    "o": [
+     "Usó un color distinto del que pidió la clienta",
+     "Cobró dos veces por el mismo trabajo en el cerro",
+     "Pintó una casa que tenía el mismo número que otra"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo era la señora que salió el viernes?",
+    "o": [
+     "Joven, apurada y muy enojada",
+     "Vecina de la clienta que volvió del sur",
+     "Mayor, en bata y con problemas de oído"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué al final el error le dio más trabajo?",
+    "o": [
+     "La clienta lo obligó a pintar todo el cerro como castigo",
+     "La señora mayor pagó para que pintara las otras casas",
+     "Las dos casas pintadas hicieron que los vecinos quisieran lo mismo"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-04",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "relato",
+  "titulo": "La última página",
+  "titulo_pt": "A última página",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Rafael"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Rafael entró en la librería de usados a las siete y media, para escapar de la lluvia.",
+      "O Rafael entrou no sebo às sete e meia, para fugir da chuva."
+     ],
+     [
+      "Encontró una novela policial, se sentó en el suelo, detrás de los diccionarios, y empezó a leer.",
+      "Achou um romance policial, sentou no chão, atrás dos dicionários, e começou a ler."
+     ],
+     [
+      "A las ocho el dueño, que era medio sordo, apagó las luces y bajó la persiana.",
+      "Às oito o dono, que era meio surdo, apagou as luzes e baixou a porta de ferro."
+     ],
+     [
+      "Rafael ni se enteró, porque leía con la linterna del celular.",
+      "O Rafael nem percebeu, porque lia com a lanterna do celular."
+     ],
+     [
+      "Cuando levantó la cabeza, eran las dos de la mañana.",
+      "Quando levantou a cabeça, eram duas da manhã."
+     ],
+     [
+      "Podía llamar a alguien, pero solo le quedaban cinco páginas.",
+      "Podia ligar para alguém, mas só faltavam cinco páginas."
+     ],
+     [
+      "Pasó una, pasó otra y descubrió que al libro le faltaba la última hoja.",
+      "Virou uma, virou outra e descobriu que faltava a última folha do livro."
+     ],
+     [
+      "Buscó otro ejemplar en todos los estantes, sin suerte.",
+      "Procurou outro exemplar em todas as estantes, sem sorte."
+     ],
+     [
+      "A las nueve, el dueño abrió y lo encontró dormido sobre una enciclopedia.",
+      "Às nove, o dono abriu e o encontrou dormindo em cima de uma enciclopédia."
+     ],
+     [
+      "“¿Vos pensás pagar el alojamiento?”, le preguntó.",
+      "“Você pretende pagar a hospedagem?”, perguntou."
+     ],
+     [
+      "Rafael pagó el libro y le pidió el final.",
+      "O Rafael pagou o livro e pediu o final."
+     ],
+     [
+      "El viejo lo pensó un rato y contestó que lo había leído en 1987 y que no se acordaba.",
+      "O velho pensou um pouco e respondeu que tinha lido em 1987 e que não lembrava."
+     ],
+     [
+      "Desde entonces Rafael pasa cada sábado a preguntar si entró otro ejemplar.",
+      "Desde então o Rafael passa todo sábado para perguntar se chegou outro exemplar."
+     ],
+     [
+      "Todavía no sabe quién fue.",
+      "Ele ainda não sabe quem foi."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sordo",
+    "pt": "surdo"
+   },
+   {
+    "t": "persiana",
+    "pt": "porta de ferro"
+   },
+   {
+    "t": "linterna",
+    "pt": "lanterna"
+   },
+   {
+    "t": "hoja",
+    "pt": "folha"
+   },
+   {
+    "t": "ejemplar",
+    "pt": "exemplar"
+   },
+   {
+    "t": "alojamiento",
+    "pt": "hospedagem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué le pasó a Rafael en la librería?",
+    "o": [
+     "Se quedó encerrado mientras leía una novela",
+     "Perdió un libro que acababa de comprar",
+     "Discutió con el dueño por el precio"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué problema tenía la novela?",
+    "o": [
+     "Tenía las páginas en otro idioma",
+     "No tenía la última hoja",
+     "Estaba mojada por la lluvia"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué sigue volviendo a la librería?",
+    "o": [
+     "Todavía está pagando la noche que durmió allí",
+     "Quiere encontrar el final que nunca pudo leer",
+     "El dueño le prometió contarle el final cada sábado"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-05",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "mensagem",
+  "titulo": "La gallina del lavarropas",
+  "titulo_pt": "A galinha da máquina de lavar",
+  "lugar": "Asunción",
+  "nomes": [
+   "Tatiana",
+   "Perla"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Perla, hermana:",
+      "Perla, mana:"
+     ],
+     [
+      "Me preguntaste por qué no lavo la ropa en casa desde hace un mes.",
+      "Você me perguntou por que faz um mês que não lavo roupa em casa."
+     ],
+     [
+      "Te cuento.",
+      "Vou contar."
+     ],
+     [
+      "Un martes abrí el lavarropas del balcón y encontré una gallina colorada, sentada en mis toallas.",
+      "Uma terça abri a máquina de lavar da sacada e achei uma galinha ruiva sentada nas minhas toalhas."
+     ],
+     [
+      "Me miró muy ofendida y cerré la tapa despacito, sin trabarla.",
+      "Ela me olhou muito ofendida e fechei a tampa devagarinho, sem travar."
+     ],
+     [
+      "Era de don Cirilo, el vecino de al lado, que cruzaba por una rama del mango.",
+      "Era do seu Cirilo, o vizinho do lado, e ela passava por um galho da mangueira."
+     ],
+     [
+      "Fui a avisarle y me dijo que ella siempre elige sola dónde poner.",
+      "Fui avisar e ele disse que ela sempre escolhe sozinha onde botar."
+     ],
+     [
+      "Quise sacarla y me picó dos veces.",
+      "Tentei tirar e ela me bicou duas vezes."
+     ],
+     [
+      "Al final hicimos un trato.",
+      "No fim, fizemos um trato."
+     ],
+     [
+      "Ella se queda con el lavarropas, yo llevo mi ropa a lo de doña Ramona y don Cirilo paga el lavado.",
+      "Ela fica com a máquina, eu levo minha roupa na dona Ramona e o seu Cirilo paga a lavagem."
+     ],
+     [
+      "Además, los huevos son míos.",
+      "Além disso, os ovos são meus."
+     ],
+     [
+      "Ya tengo veintiséis en la heladera y ya no puedo ni verlos.",
+      "Já tenho vinte e seis na geladeira e não aguento nem olhar para eles."
+     ],
+     [
+      "Si venís el domingo, hay tortilla.",
+      "Se você vier no domingo, tem tortilha."
+     ],
+     [
+      "Y si querés llevarte la gallina, mejor todavía.",
+      "E se quiser levar a galinha, melhor ainda."
+     ],
+     [
+      "Te abrazo,",
+      "Um abraço,"
+     ],
+     [
+      "Tatiana",
+      "Tatiana"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lavarropas",
+    "pt": "máquina de lavar"
+   },
+   {
+    "t": "colorada",
+    "pt": "ruiva"
+   },
+   {
+    "t": "rama",
+    "pt": "galho"
+   },
+   {
+    "t": "picó",
+    "pt": "bicou"
+   },
+   {
+    "t": "toallas",
+    "pt": "toalhas"
+   },
+   {
+    "t": "heladera",
+    "pt": "geladeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué escribe Tatiana a su hermana?",
+    "o": [
+     "Para explicar por qué ya no lava la ropa en casa",
+     "Para pedirle prestada una máquina de lavar",
+     "Para quejarse de doña Ramona y de sus precios"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo llegaba la gallina al balcón?",
+    "o": [
+     "Por una rama de un árbol",
+     "Por la puerta de la cocina",
+     "En los brazos de su dueño"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se entiende de la invitación del domingo?",
+    "o": [
+     "Don Cirilo va a cocinar para pagar el lavado",
+     "La gallina va a terminar en la olla ese día",
+     "Tatiana necesita gastar los huevos que ya le sobran"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-06",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "aviso",
+  "titulo": "Se busca la mesa siete",
+  "titulo_pt": "Procura-se a mesa sete",
+  "lugar": "San José",
+  "nomes": [
+   "Olga"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Café La Ventanita.",
+      "Café La Ventanita."
+     ],
+     [
+      "Muchos clientes preguntan por qué pasamos de la mesa seis a la ocho, así que aquí está la historia.",
+      "Muitos clientes perguntam por que pulamos da mesa seis para a oito, então aqui vai a história."
+     ],
+     [
+      "En marzo, doña Olga, la de la floristería, nos pidió una mesa prestada para la boda de su sobrino.",
+      "Em março, a dona Olga, da floricultura, pediu uma mesa emprestada para o casamento do sobrinho."
+     ],
+     [
+      "Le dimos la siete, que es verde y cojea un poco.",
+      "Demos a ela a sete, que é verde e manca um pouco."
+     ],
+     [
+      "Después de la boda, la mesa viajó a un turno de la iglesia de Desamparados.",
+      "Depois do casamento, a mesa foi parar numa quermesse da igreja de Desamparados."
+     ],
+     [
+      "De ahí pasó a una venta de garaje y, según un taxista, ahora vive en Cartago.",
+      "De lá passou para um bazar de garagem e, segundo um taxista, agora mora em Cartago."
+     ],
+     [
+      "Doña Olga está muy apenada y quiere comprarnos otra.",
+      "A dona Olga está muito sem graça e quer comprar outra para nós."
+     ],
+     [
+      "No la queremos.",
+      "Não queremos."
+     ],
+     [
+      "Tampoco queremos recuperar la siete, porque alguien seguramente la necesita más.",
+      "Também não queremos a sete de volta, porque com certeza alguém precisa mais dela."
+     ],
+     [
+      "Solo nos gustaría saber si está bien.",
+      "Só gostaríamos de saber se ela está bem."
+     ],
+     [
+      "Si usted la ve, póngale un cartón doblado debajo de la pata izquierda.",
+      "Se você a vir, ponha um papelão dobrado debaixo do pé esquerdo."
+     ],
+     [
+      "Y mándenos una foto.",
+      "E mande uma foto para a gente."
+     ],
+     [
+      "La primera persona que lo haga se ganará un café con tamal.",
+      "A primeira pessoa que fizer isso vai ganhar um café com tamal."
+     ],
+     [
+      "Gracias. La gerencia.",
+      "Obrigado. A gerência."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cojea",
+    "pt": "manca"
+   },
+   {
+    "t": "turno",
+    "pt": "quermesse"
+   },
+   {
+    "t": "apenada",
+    "pt": "sem graça"
+   },
+   {
+    "t": "pata",
+    "pt": "pé"
+   },
+   {
+    "t": "cartón",
+    "pt": "papelão"
+   },
+   {
+    "t": "doblado",
+    "pt": "dobrado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué quiere explicar el café con este aviso?",
+    "o": [
+     "Por qué falta una mesa en la numeración",
+     "Por qué se cancelan las reservas para bodas",
+     "Por qué subió el precio del café con tamal"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo se puede reconocer la mesa?",
+    "o": [
+     "Tiene el número ocho pintado",
+     "Es verde y cojea un poco",
+     "Lleva flores de la floristería"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué espera realmente el café de los clientes?",
+    "o": [
+     "Que la devuelvan antes de que se rompa la pata",
+     "Que ayuden a doña Olga a pagar una mesa nueva",
+     "Noticias de la mesa, sin necesidad de traerla de vuelta"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-07",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "noticia",
+  "titulo": "El sofá de la calle Cinco",
+  "titulo_pt": "O sofá da rua Cinco",
+  "lugar": "Tegucigalpa",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Un sofá marrón de tres plazas apareció hace seis semanas en una esquina de la calle Cinco.",
+      "Um sofá marrom de três lugares apareceu há seis semanas numa esquina da rua Cinco."
+     ],
+     [
+      "Nadie sabe quién lo dejó.",
+      "Ninguém sabe quem o deixou."
+     ],
+     [
+      "Los primeros días los vecinos se quejaron a la alcaldía.",
+      "Nos primeiros dias os moradores reclamaram na prefeitura."
+     ],
+     [
+      "Sin embargo, mientras esperaban respuesta, empezaron a usarlo.",
+      "Mas, enquanto esperavam resposta, começaram a usá-lo."
+     ],
+     [
+      "Por la mañana se sientan los que esperan el bus.",
+      "De manhã sentam os que esperam o ônibus."
+     ],
+     [
+      "Al mediodía lo ocupa una vendedora de mangos, y por la tarde dos señores juegan damas en él.",
+      "Ao meio-dia uma vendedora de mangas toma conta, e à tarde dois senhores jogam dama nele."
+     ],
+     [
+      "Alguien le puso un plástico para la lluvia.",
+      "Alguém pôs um plástico nele por causa da chuva."
+     ],
+     [
+      "“Aquí conocí a la señora que vive enfrente de mi casa desde hace doce años”, cuenta una maestra.",
+      "“Aqui conheci a senhora que mora em frente à minha casa há doze anos”, conta uma professora."
+     ],
+     [
+      "El martes, por fin, llegó el camión municipal.",
+      "Na terça, enfim, chegou o caminhão da prefeitura."
+     ],
+     [
+      "Había cinco personas sentadas y ninguna quiso levantarse.",
+      "Tinha cinco pessoas sentadas e nenhuma quis se levantar."
+     ],
+     [
+      "El chofer explicó que tenía una orden, escuchó las protestas y llamó a su jefe.",
+      "O motorista explicou que tinha uma ordem, ouviu os protestos e ligou para o chefe."
+     ],
+     [
+      "Como el jefe no contestaba, aceptó un café.",
+      "Como o chefe não atendia, aceitou um café."
+     ],
+     [
+      "Veinte minutos después estaba sentado en el brazo del sofá, opinando sobre la partida de damas.",
+      "Vinte minutos depois estava sentado no braço do sofá, dando palpite na partida de dama."
+     ],
+     [
+      "El camión volvió a la alcaldía vacío y con una hora de retraso.",
+      "O caminhão voltou para a prefeitura vazio e com uma hora de atraso."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "alcaldía",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "quejaron",
+    "pt": "reclamaram"
+   },
+   {
+    "t": "damas",
+    "pt": "dama"
+   },
+   {
+    "t": "enfrente",
+    "pt": "em frente"
+   },
+   {
+    "t": "chofer",
+    "pt": "motorista"
+   },
+   {
+    "t": "retraso",
+    "pt": "atraso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué trata la noticia?",
+    "o": [
+     "De una nueva parada de bus construida por la alcaldía",
+     "De un mueble abandonado que se volvió lugar de encuentro",
+     "De una protesta de vendedores contra los camiones"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué pasó el martes?",
+    "o": [
+     "Los vecinos llevaron el sofá a otra calle",
+     "Empezó a llover y todos lo abandonaron",
+     "La alcaldía mandó un camión a retirarlo"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué indica la conducta del chofer al final?",
+    "o": [
+     "Se enojó porque su jefe no quiso ayudarlo",
+     "Acabó sumándose a las personas que debía levantar",
+     "Decidió volver más tarde con otros empleados"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-01",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "dialogo",
+  "titulo": "Voluntaria para las tortugas",
+  "titulo_pt": "Voluntária para as tartarugas",
+  "lugar": "San José",
+  "nomes": [
+   "Renata",
+   "Orlando"
+  ],
+  "vozes": {
+   "Orlando": "m",
+   "Renata": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Muy bien, doña Renata.",
+      "Muito bem, dona Renata."
+     ],
+     [
+      "Para cuidar tortugas en Ostional necesitamos saber un par de cosas.",
+      "Para cuidar de tartarugas em Ostional precisamos saber umas coisas."
+     ],
+     [
+      "¿Alguna vez ha trabajado de noche?",
+      "A senhora já trabalhou à noite?"
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "Veinte años, en una panadería.",
+      "Vinte anos, numa padaria."
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Excelente. ¿Ha caminado mucho sobre arena?",
+      "Excelente. Já andou muito na areia?"
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "Sobre harina sí.",
+      "Na farinha, sim."
+     ],
+     [
+      "En arena, no.",
+      "Na areia, não."
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "¿Ha tocado alguna vez un animal grande?",
+      "Já tocou alguma vez num animal grande?"
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "Una vaca, cuando tenía siete años.",
+      "Uma vaca, quando eu tinha sete anos."
+     ],
+     [
+      "Me dio miedo, pero ella no se dio cuenta.",
+      "Tive medo, mas ela não percebeu."
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "¿Y en el mar, se siente segura?",
+      "E no mar, a senhora se sente segura?"
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "No sé.",
+      "Não sei."
+     ],
+     [
+      "Nunca he visto el mar.",
+      "Nunca vi o mar."
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "¿Nunca? ¿En Costa Rica, con dos océanos?",
+      "Nunca? Na Costa Rica, com dois oceanos?"
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "Siempre había pan en el horno.",
+      "Sempre tinha pão no forno."
+     ],
+     [
+      "En diciembre cerré la panadería y ahora tengo todas las noches libres.",
+      "Em dezembro fechei a padaria e agora tenho todas as noites livres."
+     ],
+     [
+      "¿Eso es un problema?",
+      "Isso é um problema?"
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Al contrario.",
+      "Pelo contrário."
+     ],
+     [
+      "El primer día no va a trabajar.",
+      "No primeiro dia a senhora não vai trabalhar."
+     ],
+     [
+      "Va a sentarse en la playa y a mirar todo el tiempo que quiera.",
+      "Vai sentar na praia e olhar o tempo que quiser."
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "¿Y si lloro?",
+      "E se eu chorar?"
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Las tortugas también.",
+      "As tartarugas também choram."
+     ],
+     [
+      "Nadie le va a preguntar nada.",
+      "Ninguém vai perguntar nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tortugas",
+    "pt": "tartarugas"
+   },
+   {
+    "t": "arena",
+    "pt": "areia"
+   },
+   {
+    "t": "harina",
+    "pt": "farinha"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   },
+   {
+    "t": "se dio cuenta",
+    "pt": "percebeu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué es esta entrevista?",
+    "o": [
+     "Para conseguir trabajo en una panadería",
+     "Para entrar como voluntaria en una playa",
+     "Para participar en un viaje en barco"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué no ha hecho nunca Renata?",
+    "o": [
+     "Trabajar de noche",
+     "Ver el mar",
+     "Tocar una vaca"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo reacciona Orlando a la falta de experiencia?",
+    "o": [
+     "La rechaza porque el trabajo es muy peligroso",
+     "La acepta y le da tiempo para conocer el mar",
+     "Le pide que vuelva después de un curso de natación"
+    ],
+    "c": 1,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-02",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "dialogo",
+  "titulo": "Yo salí en la tele",
+  "titulo_pt": "Eu apareci na TV",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Álvaro",
+   "Nayeli"
+  ],
+  "vozes": {
+   "Nayeli": "f",
+   "Álvaro": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Álvaro, pregunta seria: ¿has salido alguna vez en la televisión?",
+      "Álvaro, pergunta séria: você já apareceu na televisão?"
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Claro. ¿Tú no?",
+      "Claro. Você não?"
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Nunca. Una vez me entrevistaron en la feria sobre el precio de la palta y no lo pasaron.",
+      "Nunca. Uma vez me entrevistaram na feira sobre o preço do abacate e não passaram."
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Qué pena. A mí me vio todo el país.",
+      "Que pena. A mim o país inteiro viu."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "¿Cuándo fue eso?",
+      "Quando foi isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Hace ocho años, para el Año Nuevo, con los fuegos artificiales.",
+      "Faz oito anos, no Ano-Novo, com os fogos de artifício."
+     ],
+     [
+      "El canal transmitía desde el muelle.",
+      "O canal transmitia do cais."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "¿Y qué dijiste?",
+      "E o que você disse?"
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Decir, decir, no dije nada.",
+      "Dizer, dizer, não disse nada."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "¿Saludaste?",
+      "Deu um tchauzinho?"
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Tampoco. Estaba comprando un anticucho.",
+      "Também não. Estava comprando um espetinho."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Entonces saliste de espaldas.",
+      "Então você apareceu de costas."
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Tres segundos enteros.",
+      "Três segundos inteiros."
+     ],
+     [
+      "Se me reconocía perfectamente por la chaqueta.",
+      "Dava para me reconhecer perfeitamente pela jaqueta."
+     ],
+     [
+      "Era roja, con una franja amarilla, y no había otra igual en todo el muelle.",
+      "Era vermelha, com uma faixa amarela, e não tinha outra igual no cais inteiro."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Ah, bueno. ¿Y todavía tienes esa chaqueta?",
+      "Ah, bom. E você ainda tem essa jaqueta?"
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "La guardo para las ocasiones importantes.",
+      "Guardo para as ocasiões importantes."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "¿Quién te reconoció?",
+      "Quem reconheceu você?"
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "Mi mamá. Lo grabó, y todavía se lo muestra a las visitas.",
+      "Minha mãe. Ela gravou e até hoje mostra para as visitas."
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "La próxima vez que vaya a tu casa, quiero verlo.",
+      "Da próxima vez que eu for à sua casa, quero ver."
+     ]
+    ]
+   },
+   {
+    "q": "Álvaro",
+    "f": [
+     [
+      "No necesitas pedirlo. Te lo va a poner dos veces.",
+      "Nem precisa pedir. Ela vai passar duas vezes para você."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "palta",
+    "pt": "abacate"
+   },
+   {
+    "t": "muelle",
+    "pt": "cais"
+   },
+   {
+    "t": "anticucho",
+    "pt": "espetinho"
+   },
+   {
+    "t": "espaldas",
+    "pt": "costas"
+   },
+   {
+    "t": "grabó",
+    "pt": "gravou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué experiencia presume Álvaro?",
+    "o": [
+     "De haber trabajado en un canal",
+     "De haber encendido los fuegos artificiales",
+     "De haber aparecido en televisión"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿En qué ocasión pasó eso?",
+    "o": [
+     "En una entrevista en la feria",
+     "En el cumpleaños de su mamá",
+     "En una fiesta de Año Nuevo"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué su historia resulta menos importante de lo que parece?",
+    "o": [
+     "El canal nunca llegó a transmitir las imágenes",
+     "La persona de la chaqueta era otro hombre",
+     "Apenas se le vio la espalda unos segundos"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-03",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "relato",
+  "titulo": "Clases el domingo",
+  "titulo_pt": "Aula no domingo",
+  "lugar": "Medellín",
+  "nomes": [
+   "Sergio"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Me llamo Sergio y tengo sesenta años.",
+      "Meu nome é Sergio e tenho sessenta anos."
+     ],
+     [
+      "He manejado buses, he puesto techos y he criado a tres hijos.",
+      "Já dirigi ônibus, já instalei telhados e criei três filhos."
+     ],
+     [
+      "Lo que nunca he hecho es montar en bicicleta.",
+      "O que nunca fiz foi andar de bicicleta."
+     ],
+     [
+      "De niño no había plata y de grande me daba pena.",
+      "Quando criança não tinha dinheiro e depois de grande eu tinha vergonha."
+     ],
+     [
+      "El domingo pasado fui a la ciclovía con una bicicleta prestada.",
+      "No domingo passado fui à ciclovia com uma bicicleta emprestada."
+     ],
+     [
+      "Pensé que a las siete no habría nadie.",
+      "Achei que às sete não haveria ninguém."
+     ],
+     [
+      "Estaba medio Medellín.",
+      "Metade de Medellín estava lá."
+     ],
+     [
+      "Me caí dos veces antes de avanzar un metro.",
+      "Caí duas vezes antes de avançar um metro."
+     ],
+     [
+      "Una niña con casco rosado me miraba mientras comía un helado.",
+      "Uma menina de capacete rosa me olhava enquanto tomava um sorvete."
+     ],
+     [
+      "“Usted mira la rueda”, me dijo. “Mire el árbol”.",
+      "“O senhor olha a roda”, ela disse. “Olhe a árvore”."
+     ],
+     [
+      "Se llama Sara y tiene siete años.",
+      "Ela se chama Sara e tem sete anos."
+     ],
+     [
+      "Me hizo bajar el asiento, quitar un pedal y empujar con los pies durante media hora.",
+      "Ela me fez baixar o banco, tirar um pedal e empurrar com os pés durante meia hora."
+     ],
+     [
+      "Cuando protesté, me contestó que así aprendió ella, el año pasado.",
+      "Quando reclamei, respondeu que foi assim que ela aprendeu, no ano passado."
+     ],
+     [
+      "A las diez anduve veinte metros seguidos, mirando un árbol.",
+      "Às dez andei vinte metros seguidos, olhando uma árvore."
+     ],
+     [
+      "No sé frenar todavía.",
+      "Ainda não sei frear."
+     ],
+     [
+      "El árbol me ayudó.",
+      "A árvore ajudou."
+     ],
+     [
+      "El domingo que viene tengo clase a las diez.",
+      "No domingo que vem tenho aula às dez."
+     ],
+     [
+      "La profesora dice que no espera a los que llegan tarde.",
+      "A professora diz que não espera quem chega atrasado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "manejado",
+    "pt": "dirigido"
+   },
+   {
+    "t": "casco",
+    "pt": "capacete"
+   },
+   {
+    "t": "asiento",
+    "pt": "banco"
+   },
+   {
+    "t": "frenar",
+    "pt": "frear"
+   },
+   {
+    "t": "prestada",
+    "pt": "emprestada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué experiencia cuenta el narrador?",
+    "o": [
+     "Su último día como conductor de buses",
+     "La primera vez que intentó andar en bicicleta",
+     "La tarde en que enseñó a una niña a pedalear"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué consejo le dio la niña?",
+    "o": [
+     "Mirar un árbol en vez de la rueda",
+     "Mirar los pedales todo el tiempo",
+     "Empezar con el asiento muy alto"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo se sabe que él piensa seguir aprendiendo?",
+    "o": [
+     "Compró una bicicleta nueva después de caerse",
+     "Prometió a sus hijos que volvería con ellos",
+     "Ya tiene otra clase con la niña la semana siguiente"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-04",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "relato",
+  "titulo": "Veinte pesos y un consejo",
+  "titulo_pt": "Vinte pesos e um conselho",
+  "lugar": "Oaxaca",
+  "nomes": [
+   "Soledad"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Me llamo Soledad, tengo cincuenta y dos años y trabajo en una tintorería.",
+      "Meu nome é Soledad, tenho cinquenta e dois anos e trabalho numa lavanderia."
+     ],
+     [
+      "He cantado toda mi vida, pero siempre detrás de la plancha.",
+      "Cantei a vida toda, mas sempre atrás do ferro de passar."
+     ],
+     [
+      "Nunca nadie me ha escuchado, aparte de las camisas.",
+      "Ninguém nunca me ouviu, a não ser as camisas."
+     ],
+     [
+      "En octubre hice una lista de cosas que quiero probar.",
+      "Em outubro fiz uma lista de coisas que quero experimentar."
+     ],
+     [
+      "Ya he comido helado de mezcal y he subido sola a Monte Albán.",
+      "Já tomei sorvete de mezcal e já subi sozinha a Monte Albán."
+     ],
+     [
+      "Faltaba lo difícil.",
+      "Faltava o difícil."
+     ],
+     [
+      "El sábado me puse aretes grandes y me paré junto al quiosco del zócalo.",
+      "No sábado pus brincos grandes e parei ao lado do coreto da praça."
+     ],
+     [
+      "Abrí la boca y no salió nada.",
+      "Abri a boca e não saiu nada."
+     ],
+     [
+      "Un globero me miraba, esperando.",
+      "Um vendedor de balões me olhava, esperando."
+     ],
+     [
+      "Cerré los ojos, imaginé que tenía enfrente una pila de ropa y empecé.",
+      "Fechei os olhos, imaginei uma pilha de roupa na minha frente e comecei."
+     ],
+     [
+      "Canté tres canciones seguidas.",
+      "Cantei três músicas seguidas."
+     ],
+     [
+      "Cuando abrí los ojos, había una familia, dos turistas y un perro dormido.",
+      "Quando abri os olhos, tinha uma família, dois turistas e um cachorro dormindo."
+     ],
+     [
+      "Un señor muy elegante puso una moneda de veinte pesos en mi mano.",
+      "Um senhor muito elegante pôs uma moeda de vinte pesos na minha mão."
+     ],
+     [
+      "“Tiene usted una voz muy bonita”, me dijo, “pero no necesita gritar”.",
+      "“A senhora tem uma voz muito bonita”, ele disse, “mas não precisa gritar”."
+     ],
+     [
+      "Guardé la moneda en un frasco.",
+      "Guardei a moeda num pote."
+     ],
+     [
+      "El sábado voy otra vez, un poco más bajito.",
+      "No sábado vou de novo, um pouco mais baixo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tintorería",
+    "pt": "lavanderia"
+   },
+   {
+    "t": "plancha",
+    "pt": "ferro de passar"
+   },
+   {
+    "t": "aretes",
+    "pt": "brincos"
+   },
+   {
+    "t": "zócalo",
+    "pt": "praça"
+   },
+   {
+    "t": "globero",
+    "pt": "vendedor de balões"
+   },
+   {
+    "t": "frasco",
+    "pt": "pote"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué hizo Soledad por primera vez?",
+    "o": [
+     "Comer helado de mezcal",
+     "Trabajar en una tintorería",
+     "Cantar delante de desconocidos"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo venció el miedo en la plaza?",
+    "o": [
+     "Pidió a una familia que cantara con ella",
+     "Cerró los ojos y se imaginó en su trabajo",
+     "Esperó hasta que no quedara nadie cerca"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué hizo ella con el consejo del señor?",
+    "o": [
+     "Se ofendió y decidió no regresar más",
+     "Le devolvió la moneda y siguió gritando",
+     "Piensa seguirlo cuando vuelva a cantar"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-05",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "mensagem",
+  "titulo": "Nunca he acampado",
+  "titulo_pt": "Nunca acampei",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Ximena",
+   "Gonzalo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hola, Gonzalo:",
+      "Oi, Gonzalo:"
+     ],
+     [
+      "Vi el cartel del grupo de caminatas en la verdulería y quiero anotarme para las sierras.",
+      "Vi o cartaz do grupo de caminhadas na quitanda e quero me inscrever para as serras."
+     ],
+     [
+      "Como piden experiencia, te cuento la verdad.",
+      "Como vocês pedem experiência, vou contar a verdade."
+     ],
+     [
+      "Nunca he acampado.",
+      "Nunca acampei."
+     ],
+     [
+      "Jamás he armado una carpa ni he prendido un fuego sin cocina.",
+      "Nunca montei uma barraca nem acendi fogo sem fogão."
+     ],
+     [
+      "Pero he dormido dos noches en la terminal de Retiro, sobre mi bolso, y sobreviví muy bien.",
+      "Mas já dormi duas noites na rodoviária de Retiro, em cima da minha bolsa, e sobrevivi muito bem."
+     ],
+     [
+      "Camino bastante: soy cartera desde hace siete años y conozco a todos los perros de mi recorrido.",
+      "Ando bastante: sou carteira há sete anos e conheço todos os cachorros do meu trajeto."
+     ],
+     [
+      "También he cargado paquetes de veinte kilos por escaleras sin ascensor.",
+      "Também já carreguei pacotes de vinte quilos por escadas sem elevador."
+     ],
+     [
+      "Sé leer un mapa mejor que un celular.",
+      "Sei ler um mapa melhor do que um celular."
+     ],
+     [
+      "Lo que no sé es qué se come allá arriba, ni qué hace una cuando necesita un baño.",
+      "O que não sei é o que se come lá em cima, nem o que a gente faz quando precisa de um banheiro."
+     ],
+     [
+      "Si todavía me aceptás, puedo llevar criollitos para todos.",
+      "Se mesmo assim você me aceitar, posso levar criollitos para todo mundo."
+     ],
+     [
+      "Los hace mi vecino y aguantan bien el viaje.",
+      "Meu vizinho faz, e eles aguentam bem a viagem."
+     ],
+     [
+      "Una última pregunta: ¿la carpa la llevo yo o me la prestan?",
+      "Uma última pergunta: a barraca sou eu que levo ou vocês me emprestam?"
+     ],
+     [
+      "Saludos,",
+      "Um abraço,"
+     ],
+     [
+      "Ximena",
+      "Ximena"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "caminatas",
+    "pt": "caminhadas"
+   },
+   {
+    "t": "carpa",
+    "pt": "barraca"
+   },
+   {
+    "t": "prendido",
+    "pt": "acendido"
+   },
+   {
+    "t": "recorrido",
+    "pt": "trajeto"
+   },
+   {
+    "t": "criollitos",
+    "pt": "pãezinhos folhados"
+   },
+   {
+    "t": "prestan",
+    "pt": "emprestam"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué pide Ximena en el mensaje?",
+    "o": [
+     "Entrar en una salida del grupo de caminatas",
+     "Un puesto de trabajo en una verdulería",
+     "Información sobre los buses a las sierras"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Dónde pasó dos noches?",
+    "o": [
+     "En una terminal de buses",
+     "En una carpa en las sierras",
+     "En la casa de su vecino"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se deduce de su última pregunta?",
+    "o": [
+     "Ya compró todo el equipo que hace falta",
+     "No tiene carpa propia para el viaje",
+     "Prefiere dormir al aire libre sobre su bolso"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-06",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "anuncio",
+  "titulo": "¿Alguna vez has…?",
+  "titulo_pt": "Alguma vez você já…?",
+  "lugar": "Asunción",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Trueque de experiencias en la plaza del barrio Sajonia.",
+      "Troca de experiências na praça do bairro Sajonia."
+     ],
+     [
+      "¿Has cambiado alguna vez una rueda? ¿Nunca has bailado una polca?",
+      "Você já trocou um pneu alguma vez? Nunca dançou uma polca?"
+     ],
+     [
+      "El primer sábado de cada mes nos juntamos para enseñar lo que sabemos y probar lo que no.",
+      "No primeiro sábado de cada mês a gente se junta para ensinar o que sabe e experimentar o que não sabe."
+     ],
+     [
+      "No se cobra ni se paga.",
+      "Não se cobra nem se paga."
+     ],
+     [
+      "Cada persona se anota en dos listas: “Ya lo hice” y “Nunca lo hice”.",
+      "Cada pessoa escreve o nome em duas listas: “Já fiz” e “Nunca fiz”."
+     ],
+     [
+      "El mes pasado, una señora de setenta años manejó una moto por primera vez.",
+      "No mês passado, uma senhora de setenta anos pilotou uma moto pela primeira vez."
+     ],
+     [
+      "Un muchacho de veinte descubrió que nunca pegó un botón.",
+      "Um rapaz de vinte descobriu que nunca pregou um botão."
+     ],
+     [
+      "Ya lo sabe hacer, más o menos.",
+      "Agora já sabe, mais ou menos."
+     ],
+     [
+      "Para esta vez tenemos quien enseña a hacer sopa paraguaya, a injertar limoneros y a nadar.",
+      "Para esta edição temos quem ensine a fazer sopa paraguaia, a enxertar limoeiros e a nadar."
+     ],
+     [
+      "Lo de nadar es solo teoría, porque en la plaza no hay agua.",
+      "A natação é só teoria, porque na praça não tem água."
+     ],
+     [
+      "También se inscribió un señor que sabe silbar como doce pájaros distintos.",
+      "Também se inscreveu um senhor que sabe assobiar como doze pássaros diferentes."
+     ],
+     [
+      "Todavía no hay nadie que quiera aprender.",
+      "Ainda não tem ninguém que queira aprender."
+     ],
+     [
+      "Si alguna vez quisiste hacerlo, o si te da lástima, vení.",
+      "Se alguma vez você quis fazer isso, ou se ficou com dó, venha."
+     ],
+     [
+      "Traé tu silla y tu guampa de tereré.",
+      "Traga sua cadeira e sua guampa de tereré."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "trueque",
+    "pt": "troca"
+   },
+   {
+    "t": "rueda",
+    "pt": "pneu"
+   },
+   {
+    "t": "injertar",
+    "pt": "enxertar"
+   },
+   {
+    "t": "silbar",
+    "pt": "assobiar"
+   },
+   {
+    "t": "lástima",
+    "pt": "dó"
+   },
+   {
+    "t": "guampa",
+    "pt": "cuia de chifre"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué propone este anuncio?",
+    "o": [
+     "Clases pagadas de baile y cocina en un salón",
+     "Una feria para cambiar objetos usados del barrio",
+     "Reuniones para enseñar y aprender cosas sin dinero"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué debe hacer cada participante?",
+    "o": [
+     "Pagar una pequeña cuota al mes",
+     "Anotarse en dos listas distintas",
+     "Llevar una moto o una bicicleta"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué pide el anuncio que vaya gente, hacia el final?",
+    "o": [
+     "Para que haya alguien que enseñe a nadar en el agua",
+     "Para que el señor de los pájaros tenga algún alumno",
+     "Para reunir sillas para las personas mayores"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-07",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "entrevista",
+  "titulo": "Diez años en los vidrios",
+  "titulo_pt": "Dez anos nas vidraças",
+  "lugar": "Tegucigalpa",
+  "nomes": [
+   "Mauricio"
+  ],
+  "vozes": {
+   "periodista": "f",
+   "Mauricio": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Don Mauricio, usted limpia vidrios en edificios altos desde hace diez años.",
+      "Seu Mauricio, o senhor limpa vidros em prédios altos há dez anos."
+     ],
+     [
+      "¿Qué es lo más raro que ha visto?",
+      "Qual foi a coisa mais estranha que o senhor já viu?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "He visto de todo.",
+      "Já vi de tudo."
+     ],
+     [
+      "Gente que practica discursos, gente que baila sola y un gerente que dormía debajo del escritorio.",
+      "Gente ensaiando discurso, gente dançando sozinha e um gerente que dormia debaixo da mesa."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Alguna vez ha tenido miedo?",
+      "O senhor já sentiu medo alguma vez?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Una vez, con mucho viento, en el piso doce. La plataforma se movía como una hamaca.",
+      "Uma vez, com muito vento, no décimo segundo andar. A plataforma balançava como uma rede."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Y las personas de adentro lo saludan?",
+      "E as pessoas lá dentro cumprimentam o senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Casi nunca. Pero una señora me pegó en el vidrio un papel que decía: “¿Está lloviendo?”.",
+      "Quase nunca. Mas uma senhora grudou no vidro um papel que dizia: “Está chovendo?”."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Y estaba lloviendo?",
+      "E estava chovendo?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Era mi agua. Ella cerró la computadora y se fue sin paraguas, muy contenta.",
+      "Era a minha água. Ela fechou o computador e foi embora sem guarda-chuva, toda contente."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Qué es lo que nunca ha hecho en este trabajo?",
+      "O que o senhor nunca fez neste trabalho?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Nunca he contado lo que veo, con nombres. Los vidrios son para mirar, no para hablar.",
+      "Nunca contei o que vejo dando nomes. Vidro é para olhar, não para sair falando."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Última: ¿en su casa quién limpa las ventanas?",
+      "A última: na sua casa quem limpa as janelas?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Mi hijo.",
+      "Meu filho."
+     ],
+     [
+      "Yo jamás las he tocado.",
+      "Eu nunca encostei nelas."
+     ],
+     [
+      "Me cobra treinta lempiras y siempre deja una mancha.",
+      "Ele me cobra trinta lempiras e sempre deixa uma mancha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vidrios",
+    "pt": "vidros"
+   },
+   {
+    "t": "pegó",
+    "pt": "grudou"
+   },
+   {
+    "t": "escritorio",
+    "pt": "mesa"
+   },
+   {
+    "t": "hamaca",
+    "pt": "rede"
+   },
+   {
+    "t": "paraguas",
+    "pt": "guarda-chuva"
+   },
+   {
+    "t": "jamás",
+    "pt": "nunca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué es la entrevista?",
+    "o": [
+     "Sobre las experiencias de un hombre en su oficio",
+     "Sobre los accidentes en los edificios de la ciudad",
+     "Sobre la manera correcta de limpiar ventanas en casa"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué preguntó la señora con el papel?",
+    "o": [
+     "Si estaba lloviendo afuera",
+     "Si él tenía miedo al viento",
+     "Si podía limpiar su casa"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se entiende sobre las ventanas de su casa?",
+    "o": [
+     "Paga a su hijo para no hacer allí su propio trabajo",
+     "Las limpia él mismo mejor que las de las oficinas",
+     "Nadie las limpia porque su hijo se niega a hacerlo"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ }
+]

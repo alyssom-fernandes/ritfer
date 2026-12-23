@@ -1,0 +1,2914 @@
+[
+ {
+  "id": "viagem-a2-01",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "Tres bananas",
+  "titulo_pt": "Três bananas",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [
+   "Ximeno"
+  ],
+  "vozes": {
+   "Ximeno": "m",
+   "funcionaria": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ximeno llegó a Colonia en el barco de la mañana.",
+      "O Ximeno chegou a Colonia no barco da manhã."
+     ],
+     [
+      "En la aduana, la fila avanzaba despacio.",
+      "Na alfândega, a fila andava devagar."
+     ]
+    ]
+   },
+   {
+    "q": "funcionaria",
+    "f": [
+     [
+      "Documento, por favor.",
+      "Documento, por favor."
+     ],
+     [
+      "¿Trae comida?",
+      "Está trazendo comida?"
+     ]
+    ]
+   },
+   {
+    "q": "Ximeno",
+    "f": [
+     [
+      "No.",
+      "Não."
+     ],
+     [
+      "Bueno, tres bananas.",
+      "Quer dizer, três bananas."
+     ]
+    ]
+   },
+   {
+    "q": "funcionaria",
+    "f": [
+     [
+      "La fruta no puede pasar.",
+      "Fruta não pode entrar."
+     ]
+    ]
+   },
+   {
+    "q": "Ximeno",
+    "f": [
+     [
+      "Las compré hace una hora.",
+      "Comprei faz uma hora."
+     ],
+     [
+      "Están perfectas.",
+      "Estão perfeitas."
+     ]
+    ]
+   },
+   {
+    "q": "funcionaria",
+    "f": [
+     [
+      "No lo dudo.",
+      "Não duvido."
+     ],
+     [
+      "Pero no pueden entrar.",
+      "Mas não podem entrar."
+     ]
+    ]
+   },
+   {
+    "q": "Ximeno",
+    "f": [
+     [
+      "¿Y qué hago con ellas?",
+      "E o que eu faço com elas?"
+     ]
+    ]
+   },
+   {
+    "q": "funcionaria",
+    "f": [
+     [
+      "Las deja en ese tacho o las come acá.",
+      "Você joga naquela lixeira ou come aqui."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ximeno miró el tacho y después las bananas.",
+      "O Ximeno olhou a lixeira e depois as bananas."
+     ],
+     [
+      "Desayunó mal y le daba pena tirarlas.",
+      "Ele tinha tomado um café da manhã fraco e tinha dó de jogar fora."
+     ],
+     [
+      "Peló la primera al lado de la ventanilla.",
+      "Descascou a primeira do lado do guichê."
+     ],
+     [
+      "La gente de atrás lo miraba.",
+      "O pessoal de trás olhava para ele."
+     ]
+    ]
+   },
+   {
+    "q": "funcionaria",
+    "f": [
+     [
+      "Despacio, que no tenemos apuro.",
+      "Com calma, que a gente não está com pressa."
+     ]
+    ]
+   },
+   {
+    "q": "Ximeno",
+    "f": [
+     [
+      "¿Quiere una?",
+      "Quer uma?"
+     ]
+    ]
+   },
+   {
+    "q": "funcionaria",
+    "f": [
+     [
+      "La verdad, sí.",
+      "Para falar a verdade, quero."
+     ],
+     [
+      "Todavía no desayuné.",
+      "Ainda não tomei café."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "aduana",
+    "pt": "alfândega"
+   },
+   {
+    "t": "tacho",
+    "pt": "lixeira"
+   },
+   {
+    "t": "tirarlas",
+    "pt": "jogá-las fora"
+   },
+   {
+    "t": "ventanilla",
+    "pt": "guichê"
+   },
+   {
+    "t": "apuro",
+    "pt": "pressa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema do Ximeno?",
+    "o": [
+     "Não pode entrar com fruta",
+     "Perdeu o documento no barco",
+     "Chegou atrasado ao porto"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele pode fazer com as bananas?",
+    "o": [
+     "Guardar na mochila",
+     "Jogar fora ou comer ali",
+     "Deixar para buscar na volta"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a funcionária aceita a banana?",
+    "o": [
+     "Ela quer provar fruta estrangeira",
+     "Ela não pode deixar fruta no lixo",
+     "Ela ainda não comeu de manhã"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-02",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "El mes equivocado",
+  "titulo_pt": "O mês errado",
+  "lugar": "Puebla",
+  "nomes": [
+   "Carlos"
+  ],
+  "vozes": {
+   "Carlos": "m",
+   "recepcionista": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Carlos",
+    "f": [
+     [
+      "Buenas noches, señorita.",
+      "Boa noite, moça."
+     ],
+     [
+      "Tengo una reservación a nombre de Carlos Ruiz.",
+      "Tenho uma reserva no nome de Carlos Ruiz."
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Sí, aquí está.",
+      "Sim, está aqui."
+     ],
+     [
+      "Es para el doce de abril.",
+      "É para o dia doze de abril."
+     ]
+    ]
+   },
+   {
+    "q": "Carlos",
+    "f": [
+     [
+      "Perfecto.",
+      "Perfeito."
+     ],
+     [
+      "Hoy es doce.",
+      "Hoje é doze."
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Hoy es doce de marzo, señor.",
+      "Hoje é doze de março, senhor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Carlos revisó su teléfono y se quedó callado.",
+      "O Carlos conferiu o celular e ficou calado."
+     ],
+     [
+      "Viajó nueve horas en autobús para llegar.",
+      "Ele tinha viajado nove horas de ônibus."
+     ]
+    ]
+   },
+   {
+    "q": "Carlos",
+    "f": [
+     [
+      "¿Y no tiene nada para esta noche?",
+      "E não tem nada para hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Estamos llenos.",
+      "Estamos lotados."
+     ],
+     [
+      "Hay una feria en la ciudad.",
+      "Tem uma feira na cidade."
+     ]
+    ]
+   },
+   {
+    "q": "Carlos",
+    "f": [
+     [
+      "¿Ni un sofá?",
+      "Nem um sofá?"
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Hay un cuartito en la azotea.",
+      "Tem um quartinho na laje."
+     ],
+     [
+      "No tiene televisión y el baño está afuera.",
+      "Não tem televisão e o banheiro é do lado de fora."
+     ]
+    ]
+   },
+   {
+    "q": "Carlos",
+    "f": [
+     [
+      "Lo tomo.",
+      "Fico com ele."
+     ],
+     [
+      "¿Cuánto es?",
+      "Quanto é?"
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Trescientos pesos, con café de olla.",
+      "Trezentos pesos, com café de olla."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A las seis de la mañana, Carlos abrió la puerta.",
+      "Às seis da manhã, o Carlos abriu a porta."
+     ],
+     [
+      "Enfrente estaba el volcán, con nieve y humo.",
+      "Na frente estava o vulcão, com neve e fumaça."
+     ],
+     [
+      "Bajó a la recepción en pijama.",
+      "Desceu de pijama até a recepção."
+     ]
+    ]
+   },
+   {
+    "q": "Carlos",
+    "f": [
+     [
+      "Señorita, en abril quiero ese mismo cuartito.",
+      "Moça, em abril quero esse mesmo quartinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "reservación",
+    "pt": "reserva"
+   },
+   {
+    "t": "azotea",
+    "pt": "laje"
+   },
+   {
+    "t": "afuera",
+    "pt": "do lado de fora"
+   },
+   {
+    "t": "volcán",
+    "pt": "vulcão"
+   },
+   {
+    "t": "humo",
+    "pt": "fumaça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que deu errado para o Carlos?",
+    "o": [
+     "Esqueceu de pagar a reserva",
+     "Entrou no hotel errado",
+     "Reservou para o mês seguinte"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o hotel está lotado?",
+    "o": [
+     "Há uma feira na cidade",
+     "É fim de semana de Páscoa",
+     "Chegou um ônibus de turistas"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pede o quartinho para abril?",
+    "o": [
+     "O quartinho tem banheiro melhor",
+     "Gostou da vista do vulcão",
+     "Os outros quartos custam o dobro"
+    ],
+    "c": 1,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-03",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "dialogo",
+  "titulo": "El sillón",
+  "titulo_pt": "A cadeira de balanço",
+  "lugar": "La Habana",
+  "nomes": [
+   "Rosaura"
+  ],
+  "vozes": {
+   "Rosaura": "f",
+   "dueña": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Rosaura llegó a la casa a las seis de la mañana.",
+      "A Rosaura chegou à casa às seis da manhã."
+     ],
+     [
+      "El vuelo fue largo y no durmió nada.",
+      "O voo foi longo e ela não dormiu nada."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "¡Mi niña, qué temprano!",
+      "Minha menina, que cedo!"
+     ],
+     [
+      "El cuarto está listo a las dos.",
+      "O quarto fica pronto às duas."
+     ]
+    ]
+   },
+   {
+    "q": "Rosaura",
+    "f": [
+     [
+      "¿A las dos?",
+      "Às duas?"
+     ],
+     [
+      "¿No hay otra cama?",
+      "Não tem outra cama?"
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "Hay un señor roncando en la suya.",
+      "Tem um senhor roncando na sua."
+     ],
+     [
+      "Se va a las doce.",
+      "Ele sai ao meio-dia."
+     ]
+    ]
+   },
+   {
+    "q": "Rosaura",
+    "f": [
+     [
+      "Bueno, voy a caminar.",
+      "Tudo bem, vou dar uma volta."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "¿Con esa cara?",
+      "Com essa cara?"
+     ],
+     [
+      "Primero desayune.",
+      "Primeiro toma café."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La dueña puso en la mesa mango, pan y café.",
+      "A dona da casa pôs na mesa manga, pão e café."
+     ],
+     [
+      "Después sacó dos sillones al balcón.",
+      "Depois levou duas cadeiras de balanço para a sacada."
+     ],
+     [
+      "Desde allí se veía un pedacito del Malecón.",
+      "De lá dava para ver um pedacinho do Malecón."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "Siéntese un momentico mientras lavo los platos.",
+      "Sente um minutinho enquanto eu lavo a louça."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cuando la señora volvió, Rosaura estaba dormida con la taza.",
+      "Quando a senhora voltou, a Rosaura estava dormindo com a xícara."
+     ],
+     [
+      "El señor salió a las doce y saludó.",
+      "O senhor saiu ao meio-dia e cumprimentou."
+     ],
+     [
+      "Ella abrió los ojos a las cinco de la tarde.",
+      "Ela abriu os olhos às cinco da tarde."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sillones",
+    "pt": "cadeiras de balanço"
+   },
+   {
+    "t": "listo",
+    "pt": "pronto"
+   },
+   {
+    "t": "momentico",
+    "pt": "minutinho"
+   },
+   {
+    "t": "desayune",
+    "pt": "tome café"
+   },
+   {
+    "t": "taza",
+    "pt": "xícara"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a situação da Rosaura?",
+    "o": [
+     "Perdeu o voo de volta",
+     "Chegou antes de o quarto ficar pronto",
+     "Não tem como pagar o quarto"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem está na cama dela?",
+    "o": [
+     "Um senhor que sai ao meio-dia",
+     "A filha da dona",
+     "Outra turista que chegou cedo"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acabou acontecendo com o passeio?",
+    "o": [
+     "Ela foi ao Malecón com o senhor",
+     "Ela voltou às duas para o quarto",
+     "Ela dormiu e não passeou"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-04",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "cena",
+  "titulo": "Del árbol grande",
+  "titulo_pt": "Da árvore grande",
+  "lugar": "Managua",
+  "nomes": [
+   "Patricia"
+  ],
+  "vozes": {
+   "Patricia": "f",
+   "oficial": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Patricia estaba en el control de migración del aeropuerto.",
+      "A Patricia estava na imigração do aeroporto."
+     ],
+     [
+      "El oficial leyó el formulario y levantó las cejas.",
+      "O agente leu o formulário e levantou as sobrancelhas."
+     ]
+    ]
+   },
+   {
+    "q": "oficial",
+    "f": [
+     [
+      "¿Esta es la dirección donde se va a quedar?",
+      "Esse é o endereço onde você vai ficar?"
+     ]
+    ]
+   },
+   {
+    "q": "Patricia",
+    "f": [
+     [
+      "Sí.",
+      "É."
+     ],
+     [
+      "Es la casa de mi suegra.",
+      "É a casa da minha sogra."
+     ]
+    ]
+   },
+   {
+    "q": "oficial",
+    "f": [
+     [
+      "“Del árbol grande, dos cuadras abajo, casa verde”.",
+      "“Da árvore grande, duas quadras abaixo, casa verde.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Patricia se puso nerviosa.",
+      "A Patricia ficou nervosa."
+     ],
+     [
+      "Pensó: aquí van a creer que es un invento.",
+      "Pensou: aqui vão achar que é invenção."
+     ]
+    ]
+   },
+   {
+    "q": "Patricia",
+    "f": [
+     [
+      "Puedo llamar a mi suegra.",
+      "Posso ligar para a minha sogra."
+     ],
+     [
+      "Tengo su número.",
+      "Tenho o número dela."
+     ]
+    ]
+   },
+   {
+    "q": "oficial",
+    "f": [
+     [
+      "No hace falta.",
+      "Não precisa."
+     ],
+     [
+      "¿Su suegra es la señora que vende quesillos?",
+      "A sua sogra é a senhora que vende quesillo?"
+     ]
+    ]
+   },
+   {
+    "q": "Patricia",
+    "f": [
+     [
+      "Sí, ¿la conoce?",
+      "É, o senhor conhece?"
+     ]
+    ]
+   },
+   {
+    "q": "oficial",
+    "f": [
+     [
+      "Yo viví tres años en esa calle.",
+      "Morei três anos nessa rua."
+     ],
+     [
+      "El árbol ya no está, lo cortaron.",
+      "A árvore não existe mais, cortaram."
+     ]
+    ]
+   },
+   {
+    "q": "Patricia",
+    "f": [
+     [
+      "¿Y la dirección todavía sirve?",
+      "E o endereço ainda serve?"
+     ]
+    ]
+   },
+   {
+    "q": "oficial",
+    "f": [
+     [
+      "Claro.",
+      "Claro."
+     ],
+     [
+      "Todo el mundo sabe dónde estaba.",
+      "Todo mundo sabe onde ela ficava."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Él puso el sello en el pasaporte.",
+      "Ele carimbou o passaporte."
+     ],
+     [
+      "Antes de devolverlo, escribió algo en un papelito.",
+      "Antes de devolver, escreveu alguma coisa num papelzinho."
+     ]
+    ]
+   },
+   {
+    "q": "oficial",
+    "f": [
+     [
+      "Dele esto.",
+      "Entregue isso a ela."
+     ],
+     [
+      "El sábado paso por dos quesillos.",
+      "Sábado passo para pegar dois quesillos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "migración",
+    "pt": "imigração"
+   },
+   {
+    "t": "cejas",
+    "pt": "sobrancelhas"
+   },
+   {
+    "t": "suegra",
+    "pt": "sogra"
+   },
+   {
+    "t": "sello",
+    "pt": "carimbo"
+   },
+   {
+    "t": "quesillos",
+    "pt": "tortilhas com queijo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde acontece a conversa?",
+    "o": [
+     "Na imigração do aeroporto",
+     "Na casa da sogra",
+     "Numa banca de queijo"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aconteceu com a árvore?",
+    "o": [
+     "Cresceu muito",
+     "Foi pintada de verde",
+     "Foi cortada"
+    ],
+    "c": 2,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o agente aceita o endereço?",
+    "o": [
+     "Ele ligou para confirmar",
+     "Ele conhece a rua e a sogra",
+     "O endereço tem número e nome"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-05",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "relato",
+  "titulo": "El último piso",
+  "titulo_pt": "O último andar",
+  "lugar": "Cusco",
+  "nomes": [
+   "Gael"
+  ],
+  "vozes": {
+   "Gael": "m",
+   "recepcionista": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Gael reservó una habitación en un hostal de Cusco.",
+      "O Gael reservou um quarto num albergue em Cusco."
+     ],
+     [
+      "Pidió el último piso porque quería ver los techos rojos.",
+      "Pediu o último andar porque queria ver os telhados vermelhos."
+     ],
+     [
+      "La recepcionista le preguntó dos veces si estaba seguro.",
+      "A recepcionista perguntou duas vezes se ele tinha certeza."
+     ],
+     [
+      "Gael es de la costa y subió con su mochila.",
+      "O Gael é do litoral e subiu com a mochila."
+     ],
+     [
+      "Eran sesenta escalones.",
+      "Eram sessenta degraus."
+     ],
+     [
+      "En el escalón veinte, se sentó.",
+      "No degrau vinte, sentou."
+     ],
+     [
+      "En el cuarenta, ya no hablaba.",
+      "No quarenta, já não falava."
+     ],
+     [
+      "La vista era preciosa, con las montañas y las tejas.",
+      "A vista era linda, com as montanhas e as telhas."
+     ],
+     [
+      "La miró durante un minuto.",
+      "Ele olhou por um minuto."
+     ],
+     [
+      "Después se acordó de que tenía hambre.",
+      "Depois lembrou que estava com fome."
+     ],
+     [
+      "La cocina estaba abajo.",
+      "A cozinha ficava lá embaixo."
+     ],
+     [
+      "Bajó, comió una sopa de quinua y miró la escalera.",
+      "Desceu, tomou uma sopa de quinoa e olhou a escada."
+     ]
+    ]
+   },
+   {
+    "q": "Gael",
+    "f": [
+     [
+      "Señora, ¿tiene algo en el primer piso?",
+      "Senhora, a senhora tem alguma coisa no primeiro andar?"
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Hay un cuarto al lado de la cocina.",
+      "Tem um quarto ao lado da cozinha."
+     ],
+     [
+      "No tiene vista, solo una ventanita al patio.",
+      "Não tem vista, só uma janelinha para o pátio."
+     ]
+    ]
+   },
+   {
+    "q": "Gael",
+    "f": [
+     [
+      "¿Y se huele la sopa?",
+      "E dá para sentir o cheiro da sopa?"
+     ]
+    ]
+   },
+   {
+    "q": "recepcionista",
+    "f": [
+     [
+      "Todo el día.",
+      "O dia inteiro."
+     ]
+    ]
+   },
+   {
+    "q": "Gael",
+    "f": [
+     [
+      "Es la mejor vista de Cusco.",
+      "É a melhor vista de Cusco."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "hostal",
+    "pt": "albergue"
+   },
+   {
+    "t": "escalones",
+    "pt": "degraus"
+   },
+   {
+    "t": "tejas",
+    "pt": "telhas"
+   },
+   {
+    "t": "escalera",
+    "pt": "escada"
+   },
+   {
+    "t": "huele",
+    "pt": "cheira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Gael resolve fazer?",
+    "o": [
+     "Mudar para outro albergue",
+     "Ficar sem comer até de noite",
+     "Trocar para um quarto sem vista"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos degraus havia até o quarto?",
+    "o": [
+     "Quarenta",
+     "Sessenta",
+     "Vinte"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a vista deixou de importar?",
+    "o": [
+     "Subir e descer a escada cansa muito",
+     "As montanhas ficaram cobertas",
+     "A janela do quarto não abria"
+    ],
+    "c": 0,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-06",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "carta",
+  "titulo": "Llego mañana",
+  "titulo_pt": "Chego amanhã",
+  "lugar": "Iquique",
+  "nomes": [
+   "Sandra"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Estimados señores del hotel Las Dunas:",
+      "Prezados senhores do hotel Las Dunas:"
+     ],
+     [
+      "Me llamo Sandra Pizarro y tengo una reserva para hoy.",
+      "Meu nome é Sandra Pizarro e tenho uma reserva para hoje."
+     ],
+     [
+      "Esta mañana cancelaron mi vuelo.",
+      "Hoje de manhã cancelaram o meu voo."
+     ],
+     [
+      "Por eso voy a llegar mañana, cerca de las tres.",
+      "Por isso vou chegar amanhã, por volta das três."
+     ],
+     [
+      "¿Pueden guardar mi habitación, por favor?",
+      "Vocês podem guardar o meu quarto, por favor?"
+     ],
+     [
+      "Ya pagué la primera noche y no quiero perder la segunda.",
+      "Já paguei a primeira noite e não quero perder a segunda."
+     ],
+     [
+      "Tengo también una pregunta.",
+      "Também tenho uma pergunta."
+     ],
+     [
+      "¿Mi ventana da al mar o a la avenida?",
+      "A minha janela dá para o mar ou para a avenida?"
+     ],
+     [
+      "El año pasado dormí frente a la avenida.",
+      "No ano passado dormi de frente para a avenida."
+     ],
+     [
+      "Los camiones pasaban toda la noche y la cama temblaba.",
+      "Os caminhões passavam a noite toda e a cama tremia."
+     ],
+     [
+      "Me gustaría escuchar olas, no motores.",
+      "Eu gostaria de ouvir ondas, não motores."
+     ],
+     [
+      "Puedo pagar un poco más, pero no mucho.",
+      "Posso pagar um pouco mais, mas não muito."
+     ],
+     [
+      "Si no hay nada, voy a llevar tapones.",
+      "Se não tiver nada, vou levar protetores de ouvido."
+     ],
+     [
+      "Muchas gracias.",
+      "Muito obrigada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "temblaba",
+    "pt": "tremia"
+   },
+   {
+    "t": "habitación",
+    "pt": "quarto"
+   },
+   {
+    "t": "camiones",
+    "pt": "caminhões"
+   },
+   {
+    "t": "olas",
+    "pt": "ondas"
+   },
+   {
+    "t": "tapones",
+    "pt": "protetores de ouvido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Sandra escreve ao hotel?",
+    "o": [
+     "Quer cancelar a viagem",
+     "Vai chegar um dia depois",
+     "Quer reclamar de um preço"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a incomodou no ano passado?",
+    "o": [
+     "O cheiro do mar",
+     "A cama muito dura",
+     "O barulho dos caminhões"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que ela quer evitar desta vez?",
+    "o": [
+     "Um quarto virado para a avenida",
+     "Um quarto com vista para o mar",
+     "Um quarto no mesmo hotel"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-07",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "aviso",
+  "titulo": "Para los huéspedes",
+  "titulo_pt": "Para os hóspedes",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bienvenidos a la posada del Faro.",
+      "Bem-vindos à pousada do Farol."
+     ],
+     [
+      "El desayuno es de ocho a diez, en el patio.",
+      "O café da manhã é das oito às dez, no pátio."
+     ],
+     [
+      "Si llueve, está en la cocina, con nosotros.",
+      "Se chover, é na cozinha, com a gente."
+     ],
+     [
+      "Las bicicletas de la entrada son gratis para los huéspedes.",
+      "As bicicletas da entrada são de graça para os hóspedes."
+     ],
+     [
+      "En el barrio histórico las calles son de piedra grande y vieja.",
+      "No centro histórico as ruas são de pedra grande e antiga."
+     ],
+     [
+      "Allí es mejor caminar y empujar la bici.",
+      "Ali é melhor andar a pé e empurrar a bicicleta."
+     ],
+     [
+      "El año pasado, un señor perdió los lentes, el sombrero y la paciencia.",
+      "No ano passado, um senhor perdeu os óculos, o chapéu e a paciência."
+     ],
+     [
+      "La llave abre el portón y también su habitación.",
+      "A chave abre o portão e também o seu quarto."
+     ],
+     [
+      "Después de las once, cierre el portón con dos vueltas.",
+      "Depois das onze, tranque o portão com duas voltas."
+     ],
+     [
+      "El gato del patio se llama Ministro.",
+      "O gato do pátio se chama Ministro."
+     ],
+     [
+      "No tiene permiso para dormir en las camas, pero él no lo sabe.",
+      "Ele não tem permissão para dormir nas camas, mas não sabe disso."
+     ],
+     [
+      "Las bicicletas no suben al segundo piso.",
+      "Bicicletas não sobem para o segundo andar."
+     ],
+     [
+      "Ya lo probamos.",
+      "Já tentamos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "huéspedes",
+    "pt": "hóspedes"
+   },
+   {
+    "t": "empujar",
+    "pt": "empurrar"
+   },
+   {
+    "t": "lentes",
+    "pt": "óculos"
+   },
+   {
+    "t": "portón",
+    "pt": "portão"
+   },
+   {
+    "t": "llave",
+    "pt": "chave"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para quem é o aviso?",
+    "o": [
+     "Para quem se hospeda na pousada",
+     "Para quem vende bicicletas",
+     "Para quem mora no centro histórico"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde é o café da manhã quando chove?",
+    "o": [
+     "No pátio",
+     "Na cozinha",
+     "No segundo andar"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é melhor empurrar a bicicleta no centro?",
+    "o": [
+     "É proibido pedalar depois das onze",
+     "As bicicletas são emprestadas do gato",
+     "As pedras da rua são irregulares e grandes"
+    ],
+    "c": 2,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "viagem-a2-08",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "viagem",
+  "genero": "instrucoes",
+  "titulo": "Del aeropuerto a la casa",
+  "titulo_pt": "Do aeroporto até a casa",
+  "lugar": "Cusco",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Para llegar a nuestra casa desde el aeropuerto, siga estos pasos.",
+      "Para chegar à nossa casa saindo do aeroporto, siga estes passos."
+     ],
+     [
+      "Primero, salga por la puerta principal y no hable con el primer taxista.",
+      "Primeiro, saia pela porta principal e não fale com o primeiro taxista."
+     ],
+     [
+      "Los taxis de la calle cuestan menos que los de adentro.",
+      "Os táxis da rua custam menos que os de dentro."
+     ],
+     [
+      "Pregunte el precio antes de subir: unos quince soles.",
+      "Pergunte o preço antes de entrar: uns quinze soles."
+     ],
+     [
+      "Diga al chofer: “Cuesta de San Blas, al lado de la panadería”.",
+      "Diga ao motorista: “Cuesta de San Blas, ao lado da padaria”."
+     ],
+     [
+      "El carro no puede subir hasta la puerta.",
+      "O carro não consegue subir até a porta."
+     ],
+     [
+      "Baje en la plazuela y camine las últimas dos cuadras.",
+      "Desça na pracinha e ande as duas últimas quadras."
+     ],
+     [
+      "Camine despacio, porque acá el aire es diferente.",
+      "Ande devagar, porque aqui o ar é diferente."
+     ],
+     [
+      "La casa tiene una puerta azul con una mano de bronce.",
+      "A casa tem uma porta azul com uma mão de bronze."
+     ],
+     [
+      "Toque dos veces y espere.",
+      "Bata duas vezes e espere."
+     ],
+     [
+      "La señora Juana está en la cocina y no oye la primera.",
+      "A dona Juana está na cozinha e não ouve a primeira."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chofer",
+    "pt": "motorista"
+   },
+   {
+    "t": "plazuela",
+    "pt": "pracinha"
+   },
+   {
+    "t": "cuadras",
+    "pt": "quadras"
+   },
+   {
+    "t": "oye",
+    "pt": "ouve"
+   },
+   {
+    "t": "toque",
+    "pt": "bata"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que essas instruções ensinam?",
+    "o": [
+     "Como alugar um carro em Cusco",
+     "Como fazer pão em San Blas",
+     "Como ir do aeroporto até a hospedagem"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o preço aproximado do táxi?",
+    "o": [
+     "Uns quinze soles",
+     "Uns cinquenta soles",
+     "Uns dois soles"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é preciso bater duas vezes?",
+    "o": [
+     "A porta é muito pesada",
+     "A dona não ouve a primeira",
+     "A campainha está quebrada"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-01",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "Mañana subes",
+  "titulo_pt": "Amanhã você sobe",
+  "lugar": "Cusco",
+  "nomes": [
+   "Mateo"
+  ],
+  "vozes": {
+   "Mateo": "m",
+   "dueña": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Mateo",
+    "f": [
+     [
+      "Buenos días, señora.",
+      "Bom dia, senhora."
+     ],
+     [
+      "¿A qué hora sale el bus a las ruinas?",
+      "A que horas sai o ônibus para as ruínas?"
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "A las ocho.",
+      "Às oito."
+     ],
+     [
+      "Pero tú estás medio verde.",
+      "Mas você está meio verde."
+     ]
+    ]
+   },
+   {
+    "q": "Mateo",
+    "f": [
+     [
+      "Me duele la cabeza desde anoche.",
+      "Estou com dor de cabeça desde ontem à noite."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "¿Dormiste bien?",
+      "Dormiu bem?"
+     ]
+    ]
+   },
+   {
+    "q": "Mateo",
+    "f": [
+     [
+      "No.",
+      "Não."
+     ],
+     [
+      "Me desperté cuatro veces.",
+      "Acordei quatro vezes."
+     ],
+     [
+      "Sentía que me faltaba el aire.",
+      "Eu sentia que faltava ar."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "¿Tienes náuseas?",
+      "Está com enjoo?"
+     ]
+    ]
+   },
+   {
+    "q": "Mateo",
+    "f": [
+     [
+      "Un poco.",
+      "Um pouco."
+     ],
+     [
+      "No pude comer el pan.",
+      "Não consegui comer o pão."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "Es el soroche, hijito.",
+      "É o soroche, filho."
+     ],
+     [
+      "Aquí pasa mucho.",
+      "Aqui acontece muito."
+     ],
+     [
+      "Hoy no subes a ningún lado.",
+      "Hoje você não sobe em lugar nenhum."
+     ]
+    ]
+   },
+   {
+    "q": "Mateo",
+    "f": [
+     [
+      "Pero ya pagué el boleto.",
+      "Mas eu já paguei a passagem."
+     ]
+    ]
+   },
+   {
+    "q": "dueña",
+    "f": [
+     [
+      "El boleto se cambia.",
+      "A passagem se troca."
+     ],
+     [
+      "La cabeza no.",
+      "A cabeça não."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La señora trajo un mate de coca caliente.",
+      "A senhora trouxe um chá de coca quente."
+     ],
+     [
+      "También le dio un caldo y una manta.",
+      "Também deu um caldo e uma manta."
+     ],
+     [
+      "Mateo se quedó en el patio, sin moverse.",
+      "O Mateo ficou no pátio, sem se mexer."
+     ],
+     [
+      "Desde allí vio salir el bus de las ocho.",
+      "De lá ele viu o ônibus das oito sair."
+     ]
+    ]
+   },
+   {
+    "q": "Mateo",
+    "f": [
+     [
+      "Señora, ¿hay más caldo?",
+      "Senhora, tem mais caldo?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "duele",
+    "pt": "dói"
+   },
+   {
+    "t": "náuseas",
+    "pt": "enjoo"
+   },
+   {
+    "t": "soroche",
+    "pt": "mal de altitude"
+   },
+   {
+    "t": "boleto",
+    "pt": "passagem"
+   },
+   {
+    "t": "trajo",
+    "pt": "trouxe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como o Mateo está se sentindo?",
+    "o": [
+     "Resfriado por causa do frio",
+     "Mal por causa da altura",
+     "Cansado de subir as ruínas"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Desde quando dói a cabeça dele?",
+    "o": [
+     "Desde ontem à noite",
+     "Desde hoje de manhã",
+     "Há três dias"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele fica no pátio?",
+    "o": [
+     "O ônibus saiu sem avisar",
+     "Não conseguiu pagar o passeio",
+     "Precisa descansar antes de passear"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-02",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "Los cuatro chiles",
+  "titulo_pt": "Os quatro chiles",
+  "lugar": "Puebla",
+  "nomes": [
+   "Valentín"
+  ],
+  "vozes": {
+   "Valentín": "m",
+   "doctora": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "¿Qué le pasa, joven?",
+      "O que houve, rapaz?"
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Me duele el estómago desde el domingo.",
+      "Estou com dor de estômago desde domingo."
+     ]
+    ]
+   },
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "¿Fiebre?",
+      "Febre?"
+     ],
+     [
+      "¿Vómitos?",
+      "Vômito?"
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Fiebre no.",
+      "Febre não."
+     ],
+     [
+      "Vomité una vez, anoche.",
+      "Vomitei uma vez, ontem à noite."
+     ]
+    ]
+   },
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "¿Qué comió el domingo?",
+      "O que você comeu no domingo?"
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Fui a comer a casa de mi tía.",
+      "Fui almoçar na casa da minha tia."
+     ],
+     [
+      "Hizo chiles en nogada.",
+      "Ela fez chiles en nogada."
+     ]
+    ]
+   },
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "Qué rico.",
+      "Que delícia."
+     ],
+     [
+      "¿Cuántos?",
+      "Quantos?"
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Uno.",
+      "Um."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La doctora lo miró y esperó.",
+      "A médica olhou para ele e esperou."
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Uno en la mesa.",
+      "Um na mesa."
+     ],
+     [
+      "Después otro, porque ella me miraba.",
+      "Depois outro, porque ela ficava me olhando."
+     ]
+    ]
+   },
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "¿Y los otros dos?",
+      "E os outros dois?"
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Los comí de noche, de pie, frente al refrigerador.",
+      "Comi de noite, em pé, na frente da geladeira."
+     ]
+    ]
+   },
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "Cuatro en un día es mucho para cualquiera.",
+      "Quatro num dia é muito para qualquer um."
+     ],
+     [
+      "Hoy y mañana: arroz, caldo y mucha agua.",
+      "Hoje e amanhã: arroz, caldo e muita água."
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "¿Mañana también?",
+      "Amanhã também?"
+     ]
+    ]
+   },
+   {
+    "q": "doctora",
+    "f": [
+     [
+      "También.",
+      "Também."
+     ],
+     [
+      "¿Por qué?",
+      "Por quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Valentín",
+    "f": [
+     [
+      "Mañana mi tía hace mole.",
+      "Amanhã minha tia vai fazer mole."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vomité",
+    "pt": "vomitei"
+   },
+   {
+    "t": "rico",
+    "pt": "delícia"
+   },
+   {
+    "t": "de pie",
+    "pt": "em pé"
+   },
+   {
+    "t": "refrigerador",
+    "pt": "geladeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Valentín foi à médica?",
+    "o": [
+     "Está com dor de estômago",
+     "Está com febre alta",
+     "Quebrou um dente comendo"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos chiles ele comeu no domingo?",
+    "o": [
+     "Dois",
+     "Um",
+     "Quatro"
+    ],
+    "c": 2,
+    "onde": 17
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é o problema do conselho da médica?",
+    "o": [
+     "A tia não sabe fazer arroz",
+     "A tia vai cozinhar um prato pesado amanhã",
+     "Ele não gosta de beber água"
+    ],
+    "c": 1,
+    "onde": 22
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-03",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "dialogo",
+  "titulo": "Sin voz",
+  "titulo_pt": "Sem voz",
+  "lugar": "Bucaramanga",
+  "nomes": [
+   "Aníbal"
+  ],
+  "vozes": {
+   "Aníbal": "m",
+   "jefa": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "¿Aló?",
+      "Alô?"
+     ],
+     [
+      "¿Quién habla?",
+      "Quem fala?"
+     ]
+    ]
+   },
+   {
+    "q": "Aníbal",
+    "f": [
+     [
+      "Soy yo, Aníbal.",
+      "Sou eu, o Aníbal."
+     ],
+     [
+      "Estoy muy mal.",
+      "Estou muito mal."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "No le escucho nada.",
+      "Não estou ouvindo nada."
+     ],
+     [
+      "¿Qué tiene?",
+      "O que você tem?"
+     ]
+    ]
+   },
+   {
+    "q": "Aníbal",
+    "f": [
+     [
+      "Me duele la garganta.",
+      "Estou com dor de garganta."
+     ],
+     [
+      "Perdí la voz.",
+      "Perdi a voz."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "¿Desde cuándo está así?",
+      "Desde quando você está assim?"
+     ]
+    ]
+   },
+   {
+    "q": "Aníbal",
+    "f": [
+     [
+      "Desde hoy.",
+      "Desde hoje."
+     ],
+     [
+      "Me desperté así.",
+      "Acordei assim."
+     ],
+     [
+      "No sé qué pasó.",
+      "Não sei o que aconteceu."
+     ],
+     [
+      "Creo que fue el aire acondicionado.",
+      "Acho que foi o ar-condicionado."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "El aire.",
+      "O ar."
+     ],
+     [
+      "Claro.",
+      "Claro."
+     ],
+     [
+      "¿Y tiene fiebre?",
+      "E está com febre?"
+     ]
+    ]
+   },
+   {
+    "q": "Aníbal",
+    "f": [
+     [
+      "No, fiebre no.",
+      "Não, febre não."
+     ],
+     [
+      "Solo la voz.",
+      "Só a voz."
+     ],
+     [
+      "Hoy no puedo atender a los clientes.",
+      "Hoje não consigo atender os clientes."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Está bien, quédese en casa.",
+      "Tudo bem, fique em casa."
+     ],
+     [
+      "Tome agua y no hable.",
+      "Beba água e não fale."
+     ]
+    ]
+   },
+   {
+    "q": "Aníbal",
+    "f": [
+     [
+      "Gracias, jefa.",
+      "Obrigado, chefe."
+     ],
+     [
+      "Muy amable.",
+      "Muito gentil."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Aníbal, una cosita.",
+      "Aníbal, só uma coisinha."
+     ]
+    ]
+   },
+   {
+    "q": "Aníbal",
+    "f": [
+     [
+      "¿Sí?",
+      "Sim?"
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Anoche yo estaba en el estadio, dos filas atrás de usted.",
+      "Ontem à noite eu estava no estádio, duas fileiras atrás de você."
+     ],
+     [
+      "Gritaba muy bien.",
+      "Você gritava muito bem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Aníbal no dijo nada.",
+      "O Aníbal não disse nada."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Mañana a las siete.",
+      "Amanhã às sete."
+     ],
+     [
+      "Y me cuenta el segundo gol.",
+      "E me conte o segundo gol."
+     ],
+     [
+      "No lo vi, fui por un jugo.",
+      "Não vi, fui buscar um suco."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "me desperté",
+    "pt": "acordei"
+   },
+   {
+    "t": "fiebre",
+    "pt": "febre"
+   },
+   {
+    "t": "anoche",
+    "pt": "ontem à noite"
+   },
+   {
+    "t": "filas",
+    "pt": "fileiras"
+   },
+   {
+    "t": "gritaba",
+    "pt": "gritava"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que o Aníbal liga?",
+    "o": [
+     "Para pedir um dia de férias na semana que vem",
+     "Para contar o resultado do jogo",
+     "Para avisar que não vai trabalhar"
+    ],
+    "c": 2,
+    "onde": 18
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que dói no Aníbal?",
+    "o": [
+     "A cabeça",
+     "A garganta",
+     "O estômago"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a chefe desconfia do ar-condicionado?",
+    "o": [
+     "Viu o Aníbal gritando no jogo",
+     "O escritório não tem ar-condicionado",
+     "Ele sempre liga na segunda-feira"
+    ],
+    "c": 0,
+    "onde": 26
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-04",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "cena",
+  "titulo": "Un día nublado",
+  "titulo_pt": "Um dia nublado",
+  "lugar": "Iquique",
+  "nomes": [
+   "Frida"
+  ],
+  "vozes": {
+   "Frida": "f",
+   "farmacéutico": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Frida pasó toda la mañana en la playa.",
+      "A Frida passou a manhã inteira na praia."
+     ],
+     [
+      "El cielo estaba gris y hacía fresco.",
+      "O céu estava cinza e fazia um friozinho."
+     ],
+     [
+      "Por eso no usó protector.",
+      "Por isso não usou protetor."
+     ],
+     [
+      "A las cuatro, la cara le ardía.",
+      "Às quatro, o rosto dela ardia."
+     ],
+     [
+      "Entró en una farmacia con los brazos separados del cuerpo.",
+      "Entrou numa farmácia com os braços afastados do corpo."
+     ]
+    ]
+   },
+   {
+    "q": "farmacéutico",
+    "f": [
+     [
+      "No me diga nada.",
+      "Nem precisa dizer."
+     ],
+     [
+      "Usted no es de acá.",
+      "Você não é daqui."
+     ]
+    ]
+   },
+   {
+    "q": "Frida",
+    "f": [
+     [
+      "¿Cómo sabe?",
+      "Como o senhor sabe?"
+     ]
+    ]
+   },
+   {
+    "q": "farmacéutico",
+    "f": [
+     [
+      "La gente de Iquique le tiene respeto a la nube.",
+      "O povo de Iquique respeita a nuvem."
+     ],
+     [
+      "Se llama camanchaca y el sol pasa igual.",
+      "Ela se chama camanchaca, e o sol passa do mesmo jeito."
+     ],
+     [
+      "¿Le duele mucho?",
+      "Está doendo muito?"
+     ]
+    ]
+   },
+   {
+    "q": "Frida",
+    "f": [
+     [
+      "La espalda más que la cara.",
+      "As costas mais que o rosto."
+     ],
+     [
+      "Y tengo un poco de frío.",
+      "E estou com um pouco de frio."
+     ]
+    ]
+   },
+   {
+    "q": "farmacéutico",
+    "f": [
+     [
+      "Ponga esta crema tres veces al día.",
+      "Passe este creme três vezes por dia."
+     ],
+     [
+      "Tome mucha agua.",
+      "Beba muita água."
+     ],
+     [
+      "Si tiene fiebre, vaya al médico.",
+      "Se tiver febre, vá ao médico."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Frida pagó la crema.",
+      "A Frida pagou o creme."
+     ],
+     [
+      "Después vio los sombreros al lado de la caja.",
+      "Depois viu os chapéus ao lado do caixa."
+     ],
+     [
+      "Compró el más grande y salió con él puesto.",
+      "Comprou o maior e já saiu com ele na cabeça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gris",
+    "pt": "cinza"
+   },
+   {
+    "t": "nube",
+    "pt": "nuvem"
+   },
+   {
+    "t": "camanchaca",
+    "pt": "neblina do mar"
+   },
+   {
+    "t": "crema",
+    "pt": "creme"
+   },
+   {
+    "t": "espalda",
+    "pt": "costas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu com a Frida?",
+    "o": [
+     "Pegou um resfriado nadando",
+     "Queimou-se de sol na praia",
+     "Torceu o braço na areia"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que é a camanchaca?",
+    "o": [
+     "Um creme para a pele",
+     "Um chapéu grande",
+     "Uma nuvem da região"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela não usou protetor?",
+    "o": [
+     "Pensou que, sem sol à vista, não queimava",
+     "Esqueceu o protetor no hotel",
+     "O protetor da farmácia era caro"
+    ],
+    "c": 0,
+    "onde": 1
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-05",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "relato",
+  "titulo": "No me duele nada",
+  "titulo_pt": "Não está doendo nada",
+  "lugar": "La Habana",
+  "nomes": [
+   "Donato"
+  ],
+  "vozes": {
+   "Donato": "m",
+   "hija": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Donato tiene setenta y ocho años.",
+      "O Donato tem setenta e oito anos."
+     ],
+     [
+      "Para él, ir al médico es perder la mañana.",
+      "Para ele, ir ao médico é perder a manhã."
+     ],
+     [
+      "El viernes, su hija le notó algo raro.",
+      "Na sexta, a filha notou alguma coisa estranha."
+     ],
+     [
+      "Caminaba despacio y apoyaba solo un lado del pie.",
+      "Ele andava devagar e pisava só com um lado do pé."
+     ]
+    ]
+   },
+   {
+    "q": "hija",
+    "f": [
+     [
+      "Papá, ¿qué te pasa en los pies?",
+      "Pai, o que está acontecendo com os seus pés?"
+     ]
+    ]
+   },
+   {
+    "q": "Donato",
+    "f": [
+     [
+      "Nada.",
+      "Nada."
+     ],
+     [
+      "No me duele nada.",
+      "Não está doendo nada."
+     ]
+    ]
+   },
+   {
+    "q": "hija",
+    "f": [
+     [
+      "Entonces vamos caminando hasta la esquina.",
+      "Então vamos andando até a esquina."
+     ]
+    ]
+   },
+   {
+    "q": "Donato",
+    "f": [
+     [
+      "Hoy no quiero ir a la esquina.",
+      "Hoje não quero ir à esquina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La hija miró los zapatos.",
+      "A filha olhou os sapatos."
+     ],
+     [
+      "Eran nuevos, blancos y muy brillantes.",
+      "Eram novos, brancos e muito brilhantes."
+     ],
+     [
+      "Donato los compró para el baile del sábado.",
+      "O Donato comprou para o baile de sábado."
+     ],
+     [
+      "Eran un número más chico, el único que había.",
+      "Eram um número menor, o único que tinha."
+     ],
+     [
+      "Tenía los dos talones rojos.",
+      "Os dois calcanhares estavam vermelhos."
+     ],
+     [
+      "Metió los pies en agua con sal y no se quejó, bueno, casi.",
+      "Pôs os pés em água com sal e não reclamou, quer dizer, quase."
+     ],
+     [
+      "El sábado fue al baile.",
+      "No sábado foi ao baile."
+     ],
+     [
+      "Entró con los zapatos blancos, para las fotos.",
+      "Entrou com os sapatos brancos, para as fotos."
+     ],
+     [
+      "Diez minutos después, bailaba con las chancletas de su hija.",
+      "Dez minutos depois, dançava com os chinelos da filha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "zapatos",
+    "pt": "sapatos"
+   },
+   {
+    "t": "talones",
+    "pt": "calcanhares"
+   },
+   {
+    "t": "quejó",
+    "pt": "reclamou"
+   },
+   {
+    "t": "chancletas",
+    "pt": "chinelos"
+   },
+   {
+    "t": "raro",
+    "pt": "estranha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o segredo do Donato?",
+    "o": [
+     "Os sapatos novos machucam",
+     "Ele não sabe dançar",
+     "Ele está com medo do médico"
+    ],
+    "c": 0,
+    "onde": 13
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para que ele comprou os sapatos?",
+    "o": [
+     "Para ir ao médico",
+     "Para o baile de sábado",
+     "Para caminhar até a esquina"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele dança de chinelo?",
+    "o": [
+     "A filha pediu os sapatos emprestados",
+     "Os chinelos são mais bonitos nas fotos",
+     "Os sapatos novos são pequenos demais"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-06",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "mensagem",
+  "titulo": "El ventilador",
+  "titulo_pt": "O ventilador",
+  "lugar": "Managua",
+  "nomes": [
+   "Julieta",
+   "Tamara"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tamara, no voy a ir al cine hoy.",
+      "Tamara, não vou ao cinema hoje."
+     ],
+     [
+      "Me siento muy mal.",
+      "Estou me sentindo muito mal."
+     ],
+     [
+      "Anoche hacía un calor terrible y dormí pegada al ventilador.",
+      "Ontem à noite fazia um calor terrível e dormi colada no ventilador."
+     ],
+     [
+      "Me desperté con la nariz tapada y el cuello duro.",
+      "Acordei com o nariz entupido e o pescoço duro."
+     ],
+     [
+      "No puedo mirar a la izquierda.",
+      "Não consigo olhar para a esquerda."
+     ],
+     [
+      "Mi mamá dice que ya me avisó mil veces.",
+      "Minha mãe diz que já me avisou mil vezes."
+     ],
+     [
+      "Ya me puso un trapo caliente en el cuello.",
+      "Já pôs um pano quente no meu pescoço."
+     ],
+     [
+      "También quiere ponerme cebolla en los pies.",
+      "Também quer colocar cebola nos meus pés."
+     ],
+     [
+      "Le dije que no.",
+      "Falei que não."
+     ],
+     [
+      "¿Me traés un poco de sopa de la señora de la esquina?",
+      "Você me traz um pouco de sopa da senhora da esquina?"
+     ],
+     [
+      "Y contame la película, pero sin el final.",
+      "E me conta o filme, mas sem o final."
+     ],
+     [
+      "Entrá por la puerta de atrás, mi mamá tiene la cebolla en la mano.",
+      "Entra pela porta dos fundos, minha mãe está com a cebola na mão."
+     ],
+     [
+      "Julieta.",
+      "Julieta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "película",
+    "pt": "filme"
+   },
+   {
+    "t": "me desperté",
+    "pt": "acordei"
+   },
+   {
+    "t": "tapada",
+    "pt": "entupido"
+   },
+   {
+    "t": "cuello",
+    "pt": "pescoço"
+   },
+   {
+    "t": "trapo",
+    "pt": "pano"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Julieta não vai ao cinema?",
+    "o": [
+     "Está sem dinheiro para o ingresso",
+     "Está cuidando da mãe",
+     "Está resfriada e com o pescoço duro"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a mãe quer colocar nos pés dela?",
+    "o": [
+     "Cebola",
+     "Um pano quente",
+     "Um ventilador"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a amiga deve entrar pelos fundos?",
+    "o": [
+     "A porta da frente está quebrada",
+     "Para escapar da cebola da mãe",
+     "A senhora da sopa fica lá atrás"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-07",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "aviso",
+  "titulo": "Días de mucho calor",
+  "titulo_pt": "Dias de muito calor",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La policlínica del barrio informa: esta semana hace mucho calor.",
+      "O posto de saúde do bairro informa: esta semana faz muito calor."
+     ],
+     [
+      "Ayer vinieron seis personas mareadas.",
+      "Ontem vieram seis pessoas com tontura."
+     ],
+     [
+      "Si siente dolor de cabeza, mareo o mucho cansancio, pare.",
+      "Se sentir dor de cabeça, tontura ou muito cansaço, pare."
+     ],
+     [
+      "Busque sombra y tome agua, de a poco.",
+      "Procure uma sombra e beba água, aos poucos."
+     ],
+     [
+      "El mate es muy nuestro, pero el agua caliente no ayuda.",
+      "O mate é muito nosso, mas água quente não ajuda."
+     ],
+     [
+      "Puede tomar tereré, con agua fría.",
+      "Você pode tomar tereré, com água gelada."
+     ],
+     [
+      "No salga a caminar entre las doce y las cuatro.",
+      "Não saia para caminhar entre o meio-dia e as quatro."
+     ],
+     [
+      "Visite a sus vecinos mayores que viven solos.",
+      "Visite os vizinhos idosos que moram sozinhos."
+     ],
+     [
+      "Pregunte si ya tomaron agua hoy.",
+      "Pergunte se já beberam água hoje."
+     ],
+     [
+      "Estamos abiertos hasta las veinte horas.",
+      "Ficamos abertos até as vinte horas."
+     ],
+     [
+      "En la sala de espera hay agua fresca para todos.",
+      "Na sala de espera tem água fresca para todo mundo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "policlínica",
+    "pt": "posto de saúde"
+   },
+   {
+    "t": "mareadas",
+    "pt": "com tontura"
+   },
+   {
+    "t": "de a poco",
+    "pt": "aos poucos"
+   },
+   {
+    "t": "solos",
+    "pt": "sozinhos"
+   },
+   {
+    "t": "mayores",
+    "pt": "idosos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o aviso?",
+    "o": [
+     "Um novo horário de vacinas",
+     "Cuidados em dias de calor",
+     "Uma festa do bairro"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se deve fazer entre meio-dia e quatro?",
+    "o": [
+     "Não sair para caminhar",
+     "Tomar mate quente",
+     "Ir à sala de espera"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aviso fala do mate?",
+    "o": [
+     "O posto vende mate frio",
+     "O mate causa dor de dente",
+     "Muita gente toma mate quente mesmo no calor"
+    ],
+    "c": 2,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "saude-a2-08",
+  "nivel": "A2",
+  "tema": "viagem-e-cultura",
+  "capacidade": "saude",
+  "genero": "diario",
+  "titulo": "La muela",
+  "titulo_pt": "O dente",
+  "lugar": "Puebla",
+  "nomes": [
+   "Jorge"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lunes, de noche.",
+      "Segunda, à noite."
+     ],
+     [
+      "Hace tres días que me duele una muela.",
+      "Faz três dias que um dente do fundo está doendo."
+     ],
+     [
+      "No pude morder ni una tortilla.",
+      "Não consegui morder nem uma tortilla."
+     ],
+     [
+      "Mi esposa me hizo la cita sin preguntarme.",
+      "Minha mulher marcou a consulta sem me perguntar."
+     ],
+     [
+      "Tengo cuarenta y seis años y le tengo miedo al dentista.",
+      "Tenho quarenta e seis anos e tenho medo de dentista."
+     ],
+     [
+      "En el camino pensé en escapar.",
+      "No caminho pensei em fugir."
+     ],
+     [
+      "En la sala de espera sonaba música muy suave, demasiado suave.",
+      "Na sala de espera tocava uma música muito suave, suave demais."
+     ],
+     [
+      "El dentista salió con la mascarilla puesta.",
+      "O dentista saiu de máscara."
+     ],
+     [
+      "Me miró un rato largo.",
+      "Ele me olhou um bom tempo."
+     ],
+     [
+      "“¿Jorge?",
+      "“Jorge?"
+     ],
+     [
+      "¿Tú no estabas en la primaria Juárez?",
+      "Você não estudava na escola Juárez?"
+     ],
+     [
+      "Eras el que lloraba con las vacunas”.",
+      "Era o que chorava com as vacinas.”"
+     ],
+     [
+      "Era Beto, el niño que comía pegamento.",
+      "Era o Beto, o menino que comia cola."
+     ],
+     [
+      "Ahora tiene consultorio y un diploma en la pared.",
+      "Agora ele tem consultório e um diploma na parede."
+     ],
+     [
+      "No lloré.",
+      "Não chorei."
+     ],
+     [
+      "Bueno, él no lo vio, porque cerré los ojos.",
+      "Quer dizer, ele não viu, porque fechei os olhos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "muela",
+    "pt": "dente do fundo"
+   },
+   {
+    "t": "cita",
+    "pt": "consulta"
+   },
+   {
+    "t": "mascarilla",
+    "pt": "máscara"
+   },
+   {
+    "t": "vacunas",
+    "pt": "vacinas"
+   },
+   {
+    "t": "pegamento",
+    "pt": "cola"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que o Jorge tem medo?",
+    "o": [
+     "De ir ao dentista",
+     "De tomar vacina hoje",
+     "De encontrar a esposa"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem marcou a consulta?",
+    "o": [
+     "O Beto",
+     "O próprio Jorge",
+     "A esposa"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o dentista?",
+    "o": [
+     "Um primo da esposa",
+     "Um colega da escola primária",
+     "Um vizinho da mesma rua"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ }
+]

@@ -1,0 +1,2659 @@
+[
+ {
+  "id": "nao-entendi-a1-01",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "dialogo",
+  "titulo": "Al lago y arriba",
+  "titulo_pt": "Para o lago e para cima",
+  "lugar": "Managua",
+  "nomes": [
+   "Clara"
+  ],
+  "vozes": {
+   "Clara": "f",
+   "vendedora": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Clara busca una panadería en Managua.",
+      "A Clara procura uma padaria em Manágua."
+     ],
+     [
+      "No hay nombres en las calles.",
+      "As ruas não têm nome."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Disculpe, ¿dónde está la panadería?",
+      "Com licença, onde fica a padaria?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "De la gasolinera, dos cuadras al lago.",
+      "Do posto de gasolina, duas quadras para o lago."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Perdón, no entiendo.",
+      "Desculpe, não entendi."
+     ],
+     [
+      "¿Hay un lago aquí?",
+      "Tem um lago aqui?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "Al lago es al norte, mi amor.",
+      "Para o lago é para o norte, meu bem."
+     ],
+     [
+      "Y después, una cuadra arriba.",
+      "E depois, uma quadra para cima."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "¿Arriba?",
+      "Para cima?"
+     ],
+     [
+      "¿En un segundo piso?",
+      "No segundo andar?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "No, no.",
+      "Não, não."
+     ],
+     [
+      "Arriba es donde sale el sol.",
+      "Para cima é onde o sol nasce."
+     ]
+    ]
+   },
+   {
+    "q": "Clara",
+    "f": [
+     [
+      "Más despacio, por favor.",
+      "Mais devagar, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Clara saca un bolígrafo.",
+      "A Clara pega uma caneta."
+     ],
+     [
+      "Después dibuja el sol en la mano.",
+      "Depois desenha o sol na mão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cuadras",
+    "pt": "quadras"
+   },
+   {
+    "t": "gasolinera",
+    "pt": "posto"
+   },
+   {
+    "t": "despacio",
+    "pt": "devagar"
+   },
+   {
+    "t": "bolígrafo",
+    "pt": "caneta"
+   },
+   {
+    "t": "dibuja",
+    "pt": "desenha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Clara quer?",
+    "o": [
+     "Comprar gasolina",
+     "Chegar a uma padaria",
+     "Nadar no lago"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que quer dizer “arriba” nessa conversa?",
+    "o": [
+     "O lado onde o sol nasce",
+     "O segundo andar",
+     "O lado do lago"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Clara desenha na mão?",
+    "o": [
+     "Para mostrar o desenho à vendedora",
+     "Para escrever o nome da rua",
+     "Para não esquecer as direções"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-02",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "dialogo",
+  "titulo": "El último",
+  "titulo_pt": "O último da fila",
+  "lugar": "La Habana",
+  "nomes": [
+   "Andrés"
+  ],
+  "vozes": {
+   "Andrés": "m",
+   "señora": "f",
+   "muchacho": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hay una cola larga para el helado.",
+      "Tem uma fila comprida para o sorvete."
+     ],
+     [
+      "Andrés llega con mucho calor.",
+      "O Andrés chega morrendo de calor."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "¿Quién es el último?",
+      "Quem é o último?"
+     ]
+    ]
+   },
+   {
+    "q": "Andrés",
+    "f": [
+     [
+      "¿Cómo?",
+      "Como?"
+     ],
+     [
+      "¿Puede repetir?",
+      "Pode repetir?"
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "El último, mi vida.",
+      "O último, meu querido."
+     ],
+     [
+      "¿Quién es?",
+      "Quem é?"
+     ]
+    ]
+   },
+   {
+    "q": "Andrés",
+    "f": [
+     [
+      "No entiendo.",
+      "Não entendi."
+     ],
+     [
+      "La cola está ahí.",
+      "A fila está ali."
+     ]
+    ]
+   },
+   {
+    "q": "muchacho",
+    "f": [
+     [
+      "Aquí la gente no está en fila.",
+      "Aqui as pessoas não ficam uma atrás da outra."
+     ],
+     [
+      "Usted pregunta quién es el último.",
+      "Você pergunta quem é o último."
+     ],
+     [
+      "Después puede sentarse en la sombra.",
+      "Depois pode sentar na sombra."
+     ]
+    ]
+   },
+   {
+    "q": "Andrés",
+    "f": [
+     [
+      "¡Ah!",
+      "Ah!"
+     ],
+     [
+      "¿Y ahora quién es?",
+      "E agora quem é?"
+     ]
+    ]
+   },
+   {
+    "q": "muchacho",
+    "f": [
+     [
+      "Ahora es usted.",
+      "Agora é você."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Llega otra señora y pregunta.",
+      "Chega outra senhora e pergunta."
+     ],
+     [
+      "Andrés levanta la mano y dice: “¡Yo!”.",
+      "O Andrés levanta a mão e diz: “Eu!”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cola",
+    "pt": "fila"
+   },
+   {
+    "t": "helado",
+    "pt": "sorvete"
+   },
+   {
+    "t": "sentarse",
+    "pt": "sentar"
+   },
+   {
+    "t": "ahí",
+    "pt": "ali"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Andrés aprende?",
+    "o": [
+     "Como funciona a fila ali",
+     "Onde o sorvete é mais barato",
+     "Como se pede um sabor"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se pode fazer depois de saber quem é o último?",
+    "o": [
+     "Entrar na frente",
+     "Voltar no dia seguinte",
+     "Sentar na sombra"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Andrés diz “Yo” no fim?",
+    "o": [
+     "Ele quer ser atendido primeiro",
+     "Agora ele é o último da fila",
+     "A senhora chamou o nome dele"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-03",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "dialogo",
+  "titulo": "La voz del teléfono",
+  "titulo_pt": "A voz do telefone",
+  "lugar": "pueblo",
+  "nomes": [
+   "Belén"
+  ],
+  "vozes": {
+   "Belén": "f",
+   "voz": "f",
+   "Lucho": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Belén llama a la empresa de buses.",
+      "A Belén liga para a empresa de ônibus."
+     ],
+     [
+      "Quiere ir a Puno mañana.",
+      "Ela quer ir para Puno amanhã."
+     ]
+    ]
+   },
+   {
+    "q": "voz",
+    "f": [
+     [
+      "Para horarios marque uno, para comprar marque dos.",
+      "Para horários digite um, para comprar digite dois."
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "Perdón, habla muy rápido.",
+      "Desculpa, você fala muito rápido."
+     ]
+    ]
+   },
+   {
+    "q": "voz",
+    "f": [
+     [
+      "Para horarios marque uno, para comprar marque dos.",
+      "Para horários digite um, para comprar digite dois."
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "Señorita, más despacio, por favor.",
+      "Moça, mais devagar, por favor."
+     ],
+     [
+      "No entiendo.",
+      "Não estou entendendo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La voz repite todo, igualito.",
+      "A voz repete tudo, igualzinho."
+     ],
+     [
+      "Su amigo Lucho se ríe en la cocina.",
+      "O amigo dela, Lucho, ri na cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "Lucho",
+    "f": [
+     [
+      "Es una grabación, Belén.",
+      "É uma gravação, Belén."
+     ],
+     [
+      "No te escucha.",
+      "Ela não te ouve."
+     ]
+    ]
+   },
+   {
+    "q": "Belén",
+    "f": [
+     [
+      "¿Y ahora qué hago?",
+      "E agora, o que eu faço?"
+     ]
+    ]
+   },
+   {
+    "q": "Lucho",
+    "f": [
+     [
+      "Escucha el final: para comprar, dos.",
+      "Escuta o final: para comprar, dois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Belén respira y marca el dos.",
+      "A Belén respira e aperta o dois."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "marque",
+    "pt": "digite"
+   },
+   {
+    "t": "marca",
+    "pt": "aperta"
+   },
+   {
+    "t": "se ríe",
+    "pt": "ri"
+   },
+   {
+    "t": "grabación",
+    "pt": "gravação"
+   },
+   {
+    "t": "igualito",
+    "pt": "igualzinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Belén quer fazer?",
+    "o": [
+     "Falar com o amigo que está em Puno",
+     "Trabalhar numa empresa de ônibus",
+     "Ir de ônibus para Puno"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o Lucho está quando ri?",
+    "o": [
+     "No ônibus",
+     "Na cozinha",
+     "Na empresa de ônibus"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a voz não fala mais devagar?",
+    "o": [
+     "Porque é uma gravação",
+     "Porque a moça está com pressa",
+     "Porque o telefone está quebrado"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-04",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "cena",
+  "titulo": "La hoja de la cemita",
+  "titulo_pt": "A folha da cemita",
+  "lugar": "Puebla",
+  "nomes": [
+   "Dalia"
+  ],
+  "vozes": {
+   "Dalia": "f",
+   "cocinero": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dalia quiere una cemita en el mercado.",
+      "A Dalia quer uma cemita no mercado."
+     ]
+    ]
+   },
+   {
+    "q": "cocinero",
+    "f": [
+     [
+      "¿De milanesa, güera?",
+      "De milanesa, moça?"
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "Sí, pero sin chile.",
+      "Sim, mas sem pimenta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La cemita tiene una hoja verde.",
+      "A cemita tem uma folha verde."
+     ],
+     [
+      "El olor es muy fuerte.",
+      "O cheiro é muito forte."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "Disculpe, ¿cómo se llama esta hoja?",
+      "Com licença, como se chama essa folha?"
+     ]
+    ]
+   },
+   {
+    "q": "cocinero",
+    "f": [
+     [
+      "Pápalo.",
+      "Pápalo."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "¿Pá qué?",
+      "Pá o quê?"
+     ],
+     [
+      "¿Cómo se escribe?",
+      "Como se escreve?"
+     ]
+    ]
+   },
+   {
+    "q": "cocinero",
+    "f": [
+     [
+      "Pe, a, pe, a, ele, o.",
+      "Pê, a, pê, a, ele, o."
+     ],
+     [
+      "Sin pápalo no hay cemita.",
+      "Sem pápalo não existe cemita."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "¿Y si no me gusta?",
+      "E se eu não gostar?"
+     ]
+    ]
+   },
+   {
+    "q": "cocinero",
+    "f": [
+     [
+      "Entonces es una torta.",
+      "Então é um sanduíche."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dalia prueba y hace una cara rara.",
+      "A Dalia prova e faz uma cara estranha."
+     ],
+     [
+      "Saca la hoja y la guarda.",
+      "Tira a folha e guarda."
+     ],
+     [
+      "En casa quiere oler otra vez.",
+      "Em casa ela quer cheirar de novo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "güera",
+    "pt": "moça"
+   },
+   {
+    "t": "hoja",
+    "pt": "folha"
+   },
+   {
+    "t": "olor",
+    "pt": "cheiro"
+   },
+   {
+    "t": "torta",
+    "pt": "sanduíche"
+   },
+   {
+    "t": "prueba",
+    "pt": "prova"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Dalia não conhece?",
+    "o": [
+     "O preço da cemita",
+     "O nome de uma folha",
+     "O caminho do mercado"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como a Dalia pede a cemita?",
+    "o": [
+     "Sem milanesa",
+     "Com muita folha",
+     "Sem pimenta"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para o cozinheiro, o que é uma cemita sem pápalo?",
+    "o": [
+     "Não é uma cemita de verdade",
+     "Uma cemita mais cara",
+     "Um prato para estrangeiros"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-05",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "relato",
+  "titulo": "El altavoz",
+  "titulo_pt": "O alto-falante",
+  "lugar": "Bucaramanga",
+  "nomes": [
+   "Nuria"
+  ],
+  "vozes": {
+   "Nuria": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Nuria espera el bus en la terminal.",
+      "A Nuria espera o ônibus na rodoviária."
+     ],
+     [
+      "Hace calor en Bucaramanga.",
+      "Está calor em Bucaramanga."
+     ],
+     [
+      "Por el altavoz, una voz dice algo.",
+      "No alto-falante, uma voz diz alguma coisa."
+     ],
+     [
+      "Nuria no entiende nada.",
+      "A Nuria não entende nada."
+     ],
+     [
+      "Solo oye “plataforma” y un número.",
+      "Só ouve “plataforma” e um número."
+     ]
+    ]
+   },
+   {
+    "q": "Nuria",
+    "f": [
+     [
+      "Señor, ¿qué dice la voz?",
+      "Senhor, o que a voz está dizendo?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "¿Qué voz, mi señora?",
+      "Que voz, minha senhora?"
+     ]
+    ]
+   },
+   {
+    "q": "Nuria",
+    "f": [
+     [
+      "La del altavoz.",
+      "A do alto-falante."
+     ],
+     [
+      "¿Ocho o dieciocho?",
+      "Oito ou dezoito?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El hombre vende obleas y no tiene prisa.",
+      "O homem vende obleas e não tem pressa."
+     ],
+     [
+      "Cierra los ojos y escucha.",
+      "Fecha os olhos e escuta."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Ocho.",
+      "Oito."
+     ],
+     [
+      "Su bus sale a las cinco.",
+      "Seu ônibus sai às cinco."
+     ]
+    ]
+   },
+   {
+    "q": "Nuria",
+    "f": [
+     [
+      "Son las cuatro.",
+      "São quatro horas."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Entonces hay tiempo para otra oblea.",
+      "Então dá tempo de mais uma oblea."
+     ],
+     [
+      "¿Con arequipe o con mora?",
+      "Com doce de leite ou com amora?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "altavoz",
+    "pt": "alto-falante"
+   },
+   {
+    "t": "prisa",
+    "pt": "pressa"
+   },
+   {
+    "t": "obleas",
+    "pt": "folhas finas de massa doce"
+   },
+   {
+    "t": "arequipe",
+    "pt": "doce de leite"
+   },
+   {
+    "t": "mora",
+    "pt": "amora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema da Nuria?",
+    "o": [
+     "Não entende o aviso do ônibus",
+     "Não tem dinheiro para a passagem",
+     "Perde o ônibus das cinco"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a plataforma do ônibus da Nuria?",
+    "o": [
+     "Dezoito",
+     "Oito",
+     "Cinco"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o vendedor oferece outra oblea?",
+    "o": [
+     "A primeira caiu no chão",
+     "A voz anunciou um atraso",
+     "Falta uma hora para o ônibus"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-06",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "mensagem",
+  "titulo": "Los bizcochos",
+  "titulo_pt": "Os bizcochos",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [
+   "Isidora"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Caro, ¡hola desde Colonia!",
+      "Caro, um oi de Colonia!"
+     ],
+     [
+      "Estoy en la panadería de la esquina.",
+      "Estou na padaria da esquina."
+     ],
+     [
+      "Quiero algo para comer con el mate.",
+      "Quero alguma coisa para acompanhar o mate."
+     ],
+     [
+      "Pido “bizcochos”, como mi vecina.",
+      "Peço “bizcochos”, como a minha vizinha."
+     ],
+     [
+      "El señor habla muy rápido.",
+      "O senhor fala muito rápido."
+     ],
+     [
+      "Dice: “¿Salados, dulces, de grasa, de dulce de leche?”.",
+      "Ele diz: “Salgados, doces, de banha, de doce de leite?”."
+     ],
+     [
+      "Yo digo: “¿Cómo?”.",
+      "Eu digo: “Como?”."
+     ],
+     [
+      "Él repite todo, más rápido.",
+      "Ele repete tudo, mais rápido."
+     ],
+     [
+      "Aquí un bizcocho no es un bizcochuelo.",
+      "Aqui um bizcocho não é um bolo."
+     ],
+     [
+      "Es una cosa pequeña, como un cuernito.",
+      "É uma coisa pequena, como um croissantzinho."
+     ],
+     [
+      "Hay muchas formas.",
+      "Tem vários formatos."
+     ],
+     [
+      "¿Qué quiere decir “de grasa”?",
+      "O que quer dizer “de grasa”?"
+     ],
+     [
+      "Mirá la foto y elegí vos.",
+      "Olha a foto e escolhe você."
+     ],
+     [
+      "El señor espera y la cola también.",
+      "O senhor está esperando, e a fila também."
+     ],
+     [
+      "Besos, Isidora.",
+      "Beijos, Isidora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "panadería",
+    "pt": "padaria"
+   },
+   {
+    "t": "salados",
+    "pt": "salgados"
+   },
+   {
+    "t": "grasa",
+    "pt": "banha"
+   },
+   {
+    "t": "cuernito",
+    "pt": "croissantzinho"
+   },
+   {
+    "t": "elegí",
+    "pt": "escolhe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que a Isidora escreve?",
+    "o": [
+     "Uma receita de bolo",
+     "Um passeio pela cidade",
+     "Uma compra na padaria"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o senhor faz quando ela não entende?",
+    "o": [
+     "Repete mais rápido",
+     "Mostra uma foto",
+     "Chama a vizinha"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela manda a foto para a Caro?",
+    "o": [
+     "Quer vender os pãezinhos para ela",
+     "Precisa de ajuda para escolher logo",
+     "Quer saber o caminho da padaria"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-07",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "aviso",
+  "titulo": "Paseo a pie",
+  "titulo_pt": "Passeio a pé",
+  "lugar": "Iquique",
+  "nomes": [
+   "Lucía"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Paseo gratis por la calle Baquedano.",
+      "Passeio de graça pela rua Baquedano."
+     ],
+     [
+      "Salimos a las once, con la guía Lucía.",
+      "Saímos às onze, com a guia Lucía."
+     ],
+     [
+      "Lucía habla español despacio.",
+      "A Lucía fala espanhol devagar."
+     ],
+     [
+      "Si no entiende, levante la mano.",
+      "Se não entender, levante a mão."
+     ],
+     [
+      "Puede decir: “¿Puede repetir, por favor?”.",
+      "Você pode dizer: “Pode repetir, por favor?”."
+     ],
+     [
+      "También puede preguntar: “¿Qué significa?”.",
+      "Também pode perguntar: “O que significa?”."
+     ],
+     [
+      "No hay preguntas tontas.",
+      "Não existe pergunta boba."
+     ],
+     [
+      "Las casas son de madera y muy viejas.",
+      "As casas são de madeira e muito antigas."
+     ],
+     [
+      "Por favor, no toque las puertas.",
+      "Por favor, não toque nas portas."
+     ],
+     [
+      "Traiga agua y gorro.",
+      "Traga água e boné."
+     ],
+     [
+      "Al final, Lucía también pregunta.",
+      "No final, a Lucía também pergunta."
+     ],
+     [
+      "Quiere aprender una palabra de su país.",
+      "Ela quer aprender uma palavra do seu país."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gratis",
+    "pt": "de graça"
+   },
+   {
+    "t": "despacio",
+    "pt": "devagar"
+   },
+   {
+    "t": "madera",
+    "pt": "madeira"
+   },
+   {
+    "t": "tontas",
+    "pt": "bobas"
+   },
+   {
+    "t": "gorro",
+    "pt": "boné"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "Uma aula de espanhol paga",
+     "Um passeio a pé de graça",
+     "Uma venda de casas antigas"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fazer quando não entender?",
+    "o": [
+     "Levantar a mão",
+     "Tocar na porta",
+     "Esperar até o final"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a guia espera dos visitantes no final?",
+    "o": [
+     "Que paguem o passeio",
+     "Que tragam água para ela",
+     "Que ensinem uma palavra"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi-a1-08",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "nao-entendi",
+  "genero": "descricao",
+  "titulo": "El oído de mi tío",
+  "titulo_pt": "O ouvido do meu tio",
+  "lugar": "pueblo",
+  "nomes": [
+   "Tobías"
+  ],
+  "vozes": {
+   "Tobías": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mi tío Tobías vive en un pueblo pequeño.",
+      "Meu tio Tobías mora num povoado pequeno."
+     ],
+     [
+      "Tiene setenta años y un oído especial.",
+      "Tem setenta anos e um ouvido especial."
+     ],
+     [
+      "Mi tía dice: “Hay que lavar los platos”.",
+      "Minha tia diz: “Tem que lavar a louça”."
+     ],
+     [
+      "Él contesta:",
+      "Ele responde:"
+     ]
+    ]
+   },
+   {
+    "q": "Tobías",
+    "f": [
+     [
+      "¿Cómo?",
+      "Como?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ella repite más fuerte.",
+      "Ela repete mais alto."
+     ]
+    ]
+   },
+   {
+    "q": "Tobías",
+    "f": [
+     [
+      "No te entiendo, mi reina.",
+      "Não estou te entendendo, minha rainha."
+     ],
+     [
+      "Habla más despacio.",
+      "Fala mais devagar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Entonces ella lava los platos.",
+      "Então ela lava a louça."
+     ],
+     [
+      "Después él está en el fondo del patio.",
+      "Depois ele está no fundo do quintal."
+     ],
+     [
+      "La radio está fuerte y los perros ladran.",
+      "O rádio está alto e os cachorros latem."
+     ],
+     [
+      "Mi tía dice bajito: “Ya está el almuerzo”.",
+      "Minha tia diz baixinho: “O almoço está pronto”."
+     ],
+     [
+      "Él ya está en la mesa.",
+      "Ele já está na mesa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "oído",
+    "pt": "ouvido"
+   },
+   {
+    "t": "contesta",
+    "pt": "responde"
+   },
+   {
+    "t": "ladran",
+    "pt": "latem"
+   },
+   {
+    "t": "bajito",
+    "pt": "baixinho"
+   },
+   {
+    "t": "almuerzo",
+    "pt": "almoço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como é o ouvido do tio Tobías?",
+    "o": [
+     "Só falha quando convém",
+     "Não funciona nunca",
+     "Só ouve o rádio"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o tio está quando a tia fala baixinho?",
+    "o": [
+     "Na cozinha, com a louça",
+     "Na casa de um vizinho",
+     "No fundo do quintal"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele ouve “almoço”?",
+    "o": [
+     "A tia grita muito alto",
+     "Dessa notícia ele gosta",
+     "O rádio está desligado"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-01",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "dialogo",
+  "titulo": "Jugo especial",
+  "titulo_pt": "Suco especial",
+  "lugar": "Cusco",
+  "nomes": [
+   "Ángela"
+  ],
+  "vozes": {
+   "Ángela": "f",
+   "juguera": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En el mercado de San Pedro hay veinte jugueras.",
+      "No mercado de San Pedro tem vinte barracas de suco."
+     ],
+     [
+      "Todas llaman a Ángela a la vez.",
+      "Todas chamam a Ángela ao mesmo tempo."
+     ]
+    ]
+   },
+   {
+    "q": "juguera",
+    "f": [
+     [
+      "¡Siéntate, reina!",
+      "Senta aqui, rainha!"
+     ],
+     [
+      "¿Qué te gusta?",
+      "Do que você gosta?"
+     ]
+    ]
+   },
+   {
+    "q": "Ángela",
+    "f": [
+     [
+      "Me gusta la fruta, pero no la papaya.",
+      "Gosto de fruta, mas não de mamão."
+     ],
+     [
+      "Detesto la papaya.",
+      "Detesto mamão."
+     ]
+    ]
+   },
+   {
+    "q": "juguera",
+    "f": [
+     [
+      "El especial tiene diez frutas.",
+      "O especial leva dez frutas."
+     ],
+     [
+      "Es el favorito de todos.",
+      "É o preferido de todo mundo."
+     ]
+    ]
+   },
+   {
+    "q": "Ángela",
+    "f": [
+     [
+      "¿Tiene papaya?",
+      "Tem mamão?"
+     ]
+    ]
+   },
+   {
+    "q": "juguera",
+    "f": [
+     [
+      "Un poquito.",
+      "Um pouquinho."
+     ],
+     [
+      "Para el color.",
+      "Só para dar cor."
+     ]
+    ]
+   },
+   {
+    "q": "Ángela",
+    "f": [
+     [
+      "Entonces no, gracias.",
+      "Então não, obrigada."
+     ],
+     [
+      "¿Qué hay sin color?",
+      "O que tem sem cor?"
+     ]
+    ]
+   },
+   {
+    "q": "juguera",
+    "f": [
+     [
+      "Maracuyá.",
+      "Maracujá."
+     ],
+     [
+      "Solo maracuyá.",
+      "Só maracujá."
+     ]
+    ]
+   },
+   {
+    "q": "Ángela",
+    "f": [
+     [
+      "¡Eso me encanta!",
+      "Isso eu adoro!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La señora sirve el vaso y después la yapa.",
+      "A senhora serve o copo e depois o chorinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "papaya",
+    "pt": "mamão"
+   },
+   {
+    "t": "jugueras",
+    "pt": "vendedoras de suco"
+   },
+   {
+    "t": "encanta",
+    "pt": "adoro"
+   },
+   {
+    "t": "vaso",
+    "pt": "copo"
+   },
+   {
+    "t": "yapa",
+    "pt": "chorinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Ángela está fazendo?",
+    "o": [
+     "Vendendo fruta numa barraca",
+     "Cozinhando para a família",
+     "Escolhendo um suco no mercado"
+    ],
+    "c": 2,
+    "onde": 13
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que fruta a Ángela detesta?",
+    "o": [
+     "Maracujá",
+     "Mamão",
+     "Manga"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela recusa o suco especial?",
+    "o": [
+     "Porque leva um pouco de mamão",
+     "Porque é caro demais",
+     "Porque só tem uma fruta"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-02",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "dialogo",
+  "titulo": "Una sola canción",
+  "titulo_pt": "Uma música só",
+  "lugar": "La Habana",
+  "nomes": [
+   "Raúl"
+  ],
+  "vozes": {
+   "Raúl": "m",
+   "pasajera": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Raúl maneja un carro muy viejo por La Habana.",
+      "O Raúl dirige um carro muito velho por Havana."
+     ],
+     [
+      "Suena siempre la misma canción.",
+      "Toca sempre a mesma música."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Le gusta?",
+      "Você gosta?"
+     ]
+    ]
+   },
+   {
+    "q": "pasajera",
+    "f": [
+     [
+      "La primera vez, sí.",
+      "Na primeira vez, sim."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Y ahora?",
+      "E agora?"
+     ]
+    ]
+   },
+   {
+    "q": "pasajera",
+    "f": [
+     [
+      "Ahora la odio un poquito.",
+      "Agora eu odeio um pouquinho."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¡Pero es un bolero precioso!",
+      "Mas é um bolero lindo!"
+     ]
+    ]
+   },
+   {
+    "q": "pasajera",
+    "f": [
+     [
+      "Sí, pero son cuatro veces.",
+      "É, mas já são quatro vezes."
+     ],
+     [
+      "¿No tiene otra?",
+      "Não tem outra?"
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "La radio no funciona.",
+      "O rádio não funciona."
+     ],
+     [
+      "Es la única canción que guarda este carro.",
+      "É a única música que este carro guarda."
+     ],
+     [
+      "¿Prefiere el ruido del motor?",
+      "Prefere o barulho do motor?"
+     ]
+    ]
+   },
+   {
+    "q": "pasajera",
+    "f": [
+     [
+      "Prefiero el motor.",
+      "Prefiro o motor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El motor suena horrible.",
+      "O motor faz um barulho horrível."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Y?",
+      "E aí?"
+     ],
+     [
+      "¿Qué le gusta entonces?",
+      "Do que você gosta, então?"
+     ]
+    ]
+   },
+   {
+    "q": "pasajera",
+    "f": [
+     [
+      "Cantar.",
+      "De cantar."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "Pues cante, compañera.",
+      "Então cante, companheira."
+     ],
+     [
+      "Soy todo oídos.",
+      "Sou todo ouvidos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "maneja",
+    "pt": "dirige"
+   },
+   {
+    "t": "odio",
+    "pt": "odeio"
+   },
+   {
+    "t": "ruido",
+    "pt": "barulho"
+   },
+   {
+    "t": "suena",
+    "pt": "toca"
+   },
+   {
+    "t": "precioso",
+    "pt": "lindo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que os dois falam?",
+    "o": [
+     "Do preço da corrida",
+     "Da música no carro",
+     "De um show no centro"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que só toca uma música?",
+    "o": [
+     "O motorista só gosta de bolero",
+     "A passageira pede sempre a mesma",
+     "O rádio não funciona"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que deve acontecer depois?",
+    "o": [
+     "A passageira vai cantar",
+     "O motorista vai comprar um rádio",
+     "A passageira vai dirigir o carro"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-03",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "dialogo",
+  "titulo": "Mate con azúcar",
+  "titulo_pt": "Mate com açúcar",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [
+   "Marta",
+   "Nelson"
+  ],
+  "vozes": {
+   "Marta": "f",
+   "Nelson": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Marta y Nelson miran el río desde el muelle.",
+      "Marta e Nelson olham o rio do cais."
+     ],
+     [
+      "Ella trae el termo y el mate.",
+      "Ela trouxe a garrafa térmica e a cuia."
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "¿Tenés azúcar?",
+      "Você tem açúcar?"
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "¿Azúcar?",
+      "Açúcar?"
+     ],
+     [
+      "¿Para el mate?",
+      "Para o mate?"
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Sí.",
+      "É."
+     ],
+     [
+      "Me gusta dulce.",
+      "Gosto dele doce."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Nelson, sos uruguayo.",
+      "Nelson, você é uruguaio."
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Soy un uruguayo que prefiere dulce.",
+      "Sou um uruguaio que prefere doce."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "En mi mate, no.",
+      "Na minha cuia, não."
+     ],
+     [
+      "El mate queda con gusto a azúcar.",
+      "A cuia fica com gosto de açúcar."
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "¿Y eso es malo?",
+      "E isso é ruim?"
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Es un crimen.",
+      "É um crime."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Marta busca en su bolso.",
+      "Marta procura na bolsa."
+     ],
+     [
+      "Saca otro mate, más pequeño.",
+      "Tira outra cuia, menor."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Este es el de las visitas raras.",
+      "Essa é a das visitas esquisitas."
+     ],
+     [
+      "Poné tu azúcar ahí.",
+      "Põe seu açúcar aí."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "muelle",
+    "pt": "cais"
+   },
+   {
+    "t": "termo",
+    "pt": "garrafa térmica"
+   },
+   {
+    "t": "sos",
+    "pt": "você é"
+   },
+   {
+    "t": "bolso",
+    "pt": "bolsa"
+   },
+   {
+    "t": "raras",
+    "pt": "esquisitas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que eles discordam?",
+    "o": [
+     "Se o mate leva açúcar",
+     "Onde sentar no cais",
+     "Quem vai esquentar a água"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Marta tira da bolsa?",
+    "o": [
+     "Um pacote de açúcar",
+     "Uma cuia menor",
+     "Outra garrafa"
+    ],
+    "c": 1,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como fica resolvida a discussão?",
+    "o": [
+     "Os dois tomam mate doce",
+     "Nelson desiste do mate",
+     "Cada um toma na sua cuia"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-04",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "cena",
+  "titulo": "La duna",
+  "titulo_pt": "A duna",
+  "lugar": "Iquique",
+  "nomes": [
+   "Salvador",
+   "Eugenia"
+  ],
+  "vozes": {
+   "Salvador": "m",
+   "Eugenia": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Eugenia quiere ir a la playa.",
+      "Eugenia quer ir à praia."
+     ],
+     [
+      "Salvador prefiere los cerros.",
+      "Salvador prefere os morros."
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "No me gusta la arena en la ropa.",
+      "Não gosto de areia na roupa."
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "En el cerro también hay arena.",
+      "No morro também tem areia."
+     ],
+     [
+      "Iquique está entre una duna y el mar.",
+      "Iquique fica entre uma duna e o mar."
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "Entonces vamos arriba.",
+      "Então vamos para cima."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Suben a la duna grande.",
+      "Eles sobem a duna grande."
+     ],
+     [
+      "Hace viento y los zapatos pesan.",
+      "Está ventando e os sapatos pesam."
+     ],
+     [
+      "Salvador respira mal y se sienta.",
+      "Salvador respira com dificuldade e se senta."
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "¿Te gusta?",
+      "Está gostando?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Abajo, el mar es enorme.",
+      "Lá embaixo, o mar é enorme."
+     ],
+     [
+      "El sol cae en el agua.",
+      "O sol vai caindo na água."
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "Me encanta.",
+      "Adoro."
+     ],
+     [
+      "Desde aquí me gusta el mar.",
+      "Daqui eu gosto do mar."
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "Mañana vas a ver el mar de cerca.",
+      "Amanhã você vai ver o mar de perto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cerros",
+    "pt": "morros"
+   },
+   {
+    "t": "arena",
+    "pt": "areia"
+   },
+   {
+    "t": "abajo",
+    "pt": "lá embaixo"
+   },
+   {
+    "t": "zapatos",
+    "pt": "sapatos"
+   },
+   {
+    "t": "viento",
+    "pt": "vento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que separa os dois amigos no começo?",
+    "o": [
+     "Um quer ficar, o outro quer viajar",
+     "Um tem carro, o outro não",
+     "Um quer praia, o outro quer morro"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Do que o Salvador não gosta?",
+    "o": [
+     "De areia na roupa",
+     "Do vento forte",
+     "Do sol na água"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Eugenia planeja para amanhã?",
+    "o": [
+     "Subir a duna outra vez",
+     "Levar o Salvador à praia",
+     "Comprar sapatos novos"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-05",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "relato",
+  "titulo": "La señora de los camotes",
+  "titulo_pt": "A senhora dos camotes",
+  "lugar": "Puebla",
+  "nomes": [
+   "Griselda"
+  ],
+  "vozes": {
+   "Griselda": "f",
+   "turista": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Griselda vende camotes en la calle de los dulces.",
+      "Griselda vende camotes na rua dos doces."
+     ],
+     [
+      "Hay camotes de piña, de fresa y de limón.",
+      "Tem camote de abacaxi, de morango e de limão."
+     ],
+     [
+      "Un turista quiere consejo.",
+      "Um turista quer um conselho."
+     ]
+    ]
+   },
+   {
+    "q": "turista",
+    "f": [
+     [
+      "¿Cuál le gusta más a usted?",
+      "De qual a senhora gosta mais?"
+     ]
+    ]
+   },
+   {
+    "q": "Griselda",
+    "f": [
+     [
+      "Ninguno.",
+      "Nenhum."
+     ]
+    ]
+   },
+   {
+    "q": "turista",
+    "f": [
+     [
+      "¿Cómo que ninguno?",
+      "Como assim, nenhum?"
+     ]
+    ]
+   },
+   {
+    "q": "Griselda",
+    "f": [
+     [
+      "No me gustan los dulces.",
+      "Não gosto de doce."
+     ],
+     [
+      "Hace treinta años que huelo azúcar.",
+      "Faz trinta anos que sinto cheiro de açúcar."
+     ],
+     [
+      "A mi marido le gusta el de piña.",
+      "Meu marido gosta do de abacaxi."
+     ],
+     [
+      "A mis nietos, el de fresa.",
+      "Meus netos, do de morango."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El turista compra una caja de cada uno.",
+      "O turista compra uma caixa de cada."
+     ],
+     [
+      "Después Griselda come en un banco.",
+      "Depois Griselda almoça num banco."
+     ],
+     [
+      "Tiene tres chiles verdes y una tortilla.",
+      "Tem três pimentas verdes e uma tortilla."
+     ],
+     [
+      "Eso sí le gusta.",
+      "Disso, sim, ela gosta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "camotes",
+    "pt": "doces de batata-doce"
+   },
+   {
+    "t": "consejo",
+    "pt": "conselho"
+   },
+   {
+    "t": "huelo",
+    "pt": "sinto cheiro"
+   },
+   {
+    "t": "nietos",
+    "pt": "netos"
+   },
+   {
+    "t": "caja",
+    "pt": "caixa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a história mostra sobre a Griselda?",
+    "o": [
+     "Faz doces para os netos todo dia",
+     "Vende doces, mas não gosta deles",
+     "Quer mudar de emprego"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que camote o marido dela gosta?",
+    "o": [
+     "Do de abacaxi",
+     "Do de morango",
+     "Do de limão"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Do que a Griselda gosta, pelo que se vê?",
+    "o": [
+     "De fruta com açúcar",
+     "De camote de limão",
+     "De comida com pimenta"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-06",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "mensagem",
+  "titulo": "Antes de llegar",
+  "titulo_pt": "Antes de chegar",
+  "lugar": "Bucaramanga",
+  "nomes": [
+   "Luis"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Doña Rosa, buenas noches.",
+      "Dona Rosa, boa noite."
+     ],
+     [
+      "Soy Luis, el huésped del viernes.",
+      "Sou o Luis, o hóspede de sexta."
+     ],
+     [
+      "Usted pregunta qué me gusta comer.",
+      "A senhora pergunta do que eu gosto de comer."
+     ],
+     [
+      "Me gustan las arepas y el plátano maduro.",
+      "Gosto de arepa e de banana-da-terra madura."
+     ],
+     [
+      "Me gusta mucho la sopa, también con calor.",
+      "Gosto muito de sopa, até no calor."
+     ],
+     [
+      "No me gusta el cilantro.",
+      "Não gosto de coentro."
+     ],
+     [
+      "El hígado, menos.",
+      "De fígado, menos ainda."
+     ],
+     [
+      "Prefiero el jugo sin azúcar.",
+      "Prefiro suco sem açúcar."
+     ],
+     [
+      "Y tengo una pregunta.",
+      "E tenho uma pergunta."
+     ],
+     [
+      "Quiero probar las hormigas culonas.",
+      "Quero provar as formigas culonas."
+     ],
+     [
+      "No sé si me gustan.",
+      "Não sei se gosto."
+     ],
+     [
+      "¿Usted tiene un frasco pequeño?",
+      "A senhora tem um potinho?"
+     ],
+     [
+      "Uno grande me da miedo.",
+      "Um grande me dá medo."
+     ],
+     [
+      "¡Hasta el viernes!",
+      "Até sexta!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "huésped",
+    "pt": "hóspede"
+   },
+   {
+    "t": "cilantro",
+    "pt": "coentro"
+   },
+   {
+    "t": "hígado",
+    "pt": "fígado"
+   },
+   {
+    "t": "frasco",
+    "pt": "pote"
+   },
+   {
+    "t": "miedo",
+    "pt": "medo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Luis escreve?",
+    "o": [
+     "Para contar do que gosta de comer",
+     "Para mudar o dia da chegada",
+     "Para pedir uma receita de sopa"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele não gosta?",
+    "o": [
+     "Arepa",
+     "Sopa quente",
+     "Coentro"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pede um pote pequeno?",
+    "o": [
+     "Quer levar formigas de presente",
+     "Não sabe se vai gostar das formigas",
+     "O quarto dele é pequeno"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-07",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "anuncio",
+  "titulo": "Se busca pareja de baile",
+  "titulo_pt": "Procura-se par de dança",
+  "lugar": "Managua",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Busco pareja para bailar los sábados.",
+      "Procuro par para dançar aos sábados."
+     ],
+     [
+      "Tengo cincuenta y ocho años.",
+      "Tenho cinquenta e oito anos."
+     ],
+     [
+      "Me encantan la salsa y la cumbia.",
+      "Adoro salsa e cumbia."
+     ],
+     [
+      "Me gusta el palo de mayo, del Caribe.",
+      "Gosto do palo de mayo, do Caribe."
+     ],
+     [
+      "No me gusta bailar pegado con este calor.",
+      "Não gosto de dançar agarrado com esse calor."
+     ],
+     [
+      "Detesto estar sentado toda la noche.",
+      "Detesto ficar sentado a noite inteira."
+     ],
+     [
+      "El baile es cerca del mercado Huembes.",
+      "O baile é perto do mercado Huembes."
+     ],
+     [
+      "Hay ventiladores grandes y refrescos de cacao.",
+      "Tem ventiladores grandes e refresco de cacau."
+     ],
+     [
+      "No importa si usted baila mal.",
+      "Não importa se você dança mal."
+     ],
+     [
+      "Puede pisar mi pie una vez.",
+      "Pode pisar no meu pé uma vez."
+     ],
+     [
+      "Dos veces también.",
+      "Duas vezes também."
+     ],
+     [
+      "Pregunte por el señor de camisa amarilla.",
+      "Pergunte pelo senhor de camisa amarela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pareja",
+    "pt": "par"
+   },
+   {
+    "t": "pegado",
+    "pt": "agarrado"
+   },
+   {
+    "t": "cerca",
+    "pt": "perto"
+   },
+   {
+    "t": "amarilla",
+    "pt": "amarela"
+   },
+   {
+    "t": "pie",
+    "pt": "pé"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio procura?",
+    "o": [
+     "Um professor de música",
+     "Um garçom para sábado",
+     "Alguém para dançar"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele detesta?",
+    "o": [
+     "Ouvir cumbia",
+     "Passar a noite sentado",
+     "Beber cacau"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que pessoa combina com esse anúncio?",
+    "o": [
+     "Alguém que quer dançar, mesmo mal",
+     "Alguém que só dança muito bem",
+     "Alguém que prefere conversar sentado"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "gostos-a1-08",
+  "nivel": "A1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "gostos",
+  "genero": "diario",
+  "titulo": "Las cuestas",
+  "titulo_pt": "As ladeiras",
+  "lugar": "Cusco",
+  "nomes": [
+   "Azucena"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hoy es martes.",
+      "Hoje é terça."
+     ],
+     [
+      "Vivo en el barrio de San Blas.",
+      "Moro no bairro de San Blas."
+     ],
+     [
+      "Me gusta caminar por las calles de piedra.",
+      "Gosto de andar pelas ruas de pedra."
+     ],
+     [
+      "No me gustan las combis.",
+      "Não gosto das vans de transporte."
+     ],
+     [
+      "Van llenas y la música suena muy fuerte.",
+      "Vão lotadas e a música toca muito alto."
+     ],
+     [
+      "Prefiero mis piernas.",
+      "Prefiro as minhas pernas."
+     ],
+     [
+      "En el camino hay pan caliente y gatos.",
+      "No caminho tem pão quente e gatos."
+     ],
+     [
+      "Me encanta saludar a la señora del pan.",
+      "Adoro cumprimentar a senhora do pão."
+     ],
+     [
+      "Ella me dice: “Azucena, despacito”.",
+      "Ela me diz: “Azucena, devagarinho”."
+     ],
+     [
+      "Ahora son las siete de la noche.",
+      "Agora são sete da noite."
+     ],
+     [
+      "Tengo dos bolsas de papas.",
+      "Tenho duas sacolas de batata."
+     ],
+     [
+      "La cuesta es larga y hace frío.",
+      "A ladeira é comprida e faz frio."
+     ],
+     [
+      "Viene una combi llena, con cumbia.",
+      "Vem uma van lotada, tocando cumbia."
+     ],
+     [
+      "Levanto la mano.",
+      "Levanto a mão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "combis",
+    "pt": "vans"
+   },
+   {
+    "t": "llenas",
+    "pt": "lotadas"
+   },
+   {
+    "t": "piernas",
+    "pt": "pernas"
+   },
+   {
+    "t": "bolsas",
+    "pt": "sacolas"
+   },
+   {
+    "t": "cuesta",
+    "pt": "ladeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Azucena prefere normalmente?",
+    "o": [
+     "Ir de van",
+     "Andar a pé",
+     "Ficar em casa"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Do que ela não gosta nas vans?",
+    "o": [
+     "São caras e demoram",
+     "Não sobem até o bairro",
+     "Vão cheias e com música alta"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela levanta a mão no fim?",
+    "o": [
+     "Cansada e carregada, vai pegar a van",
+     "Quer cumprimentar a senhora do pão",
+     "Quer pedir para baixarem a música"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ }
+]

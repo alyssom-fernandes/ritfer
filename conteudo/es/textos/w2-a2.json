@@ -1,0 +1,2717 @@
+[
+ {
+  "id": "fim-de-semana-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "Las fresas no esperan",
+  "titulo_pt": "Os morangos não esperam",
+  "lugar": "Medellín",
+  "nomes": [
+   "Fabián",
+   "Magdalena"
+  ],
+  "vozes": {
+   "Fabián": "m",
+   "Magdalena": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Fabián",
+    "f": [
+     [
+      "Magdalena, ¿qué hiciste el sábado?",
+      "Magdalena, o que você fez no sábado?"
+     ],
+     [
+      "No contestaste en el grupo.",
+      "Você não respondeu no grupo."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "Nada especial.",
+      "Nada de mais."
+     ],
+     [
+      "Trabajé hasta las dos y dormí toda la tarde.",
+      "Trabalhei até as duas e dormi a tarde toda."
+     ],
+     [
+      "¿Y vos?",
+      "E você?"
+     ]
+    ]
+   },
+   {
+    "q": "Fabián",
+    "f": [
+     [
+      "Fui al estadio con mi tío.",
+      "Fui ao estádio com meu tio."
+     ],
+     [
+      "Perdimos, así que no quiero hablar de eso.",
+      "A gente perdeu, então não quero falar disso."
+     ],
+     [
+      "Mejor hablemos del domingo.",
+      "Melhor a gente falar do domingo."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿Qué pasa el domingo?",
+      "O que tem no domingo?"
+     ]
+    ]
+   },
+   {
+    "q": "Fabián",
+    "f": [
+     [
+      "Voy a subir a Arví en el metrocable.",
+      "Vou subir ao Arví de metrocable."
+     ],
+     [
+      "¿Me acompañás?",
+      "Vem comigo?"
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "No puedo.",
+      "Não posso."
+     ],
+     [
+      "Tengo una montaña de ropa.",
+      "Tenho uma montanha de roupa para lavar."
+     ]
+    ]
+   },
+   {
+    "q": "Fabián",
+    "f": [
+     [
+      "Allá hay un mercado y venden fresas con crema.",
+      "Lá tem uma feira e vendem morangos com creme."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿Fresas grandes?",
+      "Morangos grandes?"
+     ]
+    ]
+   },
+   {
+    "q": "Fabián",
+    "f": [
+     [
+      "Enormes, y más baratas que aquí.",
+      "Enormes, e mais baratos que aqui."
+     ]
+    ]
+   },
+   {
+    "q": "Magdalena",
+    "f": [
+     [
+      "¿A qué hora salimos?",
+      "A que horas a gente sai?"
+     ],
+     [
+      "La ropa puede esperar, las fresas no.",
+      "A roupa pode esperar, os morangos não."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "contestaste",
+    "pt": "respondeu"
+   },
+   {
+    "t": "allá",
+    "pt": "lá"
+   },
+   {
+    "t": "acompañás",
+    "pt": "acompanha"
+   },
+   {
+    "t": "ropa",
+    "pt": "roupa"
+   },
+   {
+    "t": "fresas",
+    "pt": "morangos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os dois conversam?",
+    "o": [
+     "O fim de semana que passou e o próximo",
+     "Uma reunião de trabalho no sábado",
+     "A compra de uma máquina de lavar"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para onde o Fabián convida a Magdalena?",
+    "o": [
+     "Para ir ao estádio",
+     "Para subir a Arví",
+     "Para almoçar na casa do tio"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que faz a Magdalena mudar de ideia?",
+    "o": [
+     "O resultado do jogo do sábado",
+     "Os morangos da feira lá de cima",
+     "A roupa que já está lavada"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "El descanso del panadero",
+  "titulo_pt": "O descanso do padeiro",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Sergio",
+   "Soledad"
+  ],
+  "vozes": {
+   "Soledad": "f",
+   "Sergio": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Soledad",
+    "f": [
+     [
+      "Buenos días, don Sergio.",
+      "Bom dia, seu Sergio."
+     ],
+     [
+      "Tiene una cara terrible.",
+      "O senhor está com uma cara péssima."
+     ],
+     [
+      "¿No descansó el fin de semana?",
+      "Não descansou no fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergio",
+    "f": [
+     [
+      "Ese era el plan.",
+      "Esse era o plano."
+     ],
+     [
+      "El sábado cerré temprano y compré pescado.",
+      "Sábado fechei cedo e comprei peixe."
+     ]
+    ]
+   },
+   {
+    "q": "Soledad",
+    "f": [
+     [
+      "¡Qué rico!",
+      "Que delícia!"
+     ],
+     [
+      "¿Y después?",
+      "E depois?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergio",
+    "f": [
+     [
+      "Después llamó mi suegra.",
+      "Depois minha sogra ligou."
+     ],
+     [
+      "Se estaba cambiando de casa.",
+      "Ela estava se mudando."
+     ]
+    ]
+   },
+   {
+    "q": "Soledad",
+    "f": [
+     [
+      "¿En el cerro Alegre?",
+      "No morro Alegre?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergio",
+    "f": [
+     [
+      "Peor: del cerro Alegre al cerro Cordillera.",
+      "Pior: do morro Alegre para o morro Cordillera."
+     ],
+     [
+      "Bajé cien escalones con un ropero.",
+      "Desci cem degraus com um guarda-roupa."
+     ],
+     [
+      "Y después subí doscientos.",
+      "E depois subi duzentos."
+     ]
+    ]
+   },
+   {
+    "q": "Soledad",
+    "f": [
+     [
+      "¿Y el domingo?",
+      "E o domingo?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergio",
+    "f": [
+     [
+      "El domingo ella quería el ropero en otra pared.",
+      "Domingo ela queria o guarda-roupa em outra parede."
+     ],
+     [
+      "¿Me da los dos panes de siempre?",
+      "Me vê os dois pães de sempre?"
+     ],
+     [
+      "No, perdón, eso lo dice usted.",
+      "Não, desculpa, essa fala é sua."
+     ]
+    ]
+   },
+   {
+    "q": "Soledad",
+    "f": [
+     [
+      "Sí, por favor.",
+      "Quero, por favor."
+     ],
+     [
+      "¿Y este sábado qué va a hacer?",
+      "E neste sábado o que o senhor vai fazer?"
+     ]
+    ]
+   },
+   {
+    "q": "Sergio",
+    "f": [
+     [
+      "Voy a trabajar todo el día.",
+      "Vou trabalhar o dia inteiro."
+     ],
+     [
+      "Es mucho más tranquilo.",
+      "É muito mais tranquilo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "escalones",
+    "pt": "degraus"
+   },
+   {
+    "t": "ropero",
+    "pt": "guarda-roupa"
+   },
+   {
+    "t": "cerro",
+    "pt": "morro"
+   },
+   {
+    "t": "suegra",
+    "pt": "sogra"
+   },
+   {
+    "t": "pared",
+    "pt": "parede"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu com o descanso do Sergio?",
+    "o": [
+     "Ele passou o fim de semana fazendo mudança",
+     "Ele teve que trabalhar na padaria",
+     "Ele ficou doente depois de comer peixe"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem estava mudando de casa?",
+    "o": [
+     "A Soledad",
+     "O próprio Sergio",
+     "A sogra"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele prefere trabalhar no sábado?",
+    "o": [
+     "A padaria paga o dobro no sábado",
+     "A sogra trabalha com ele na padaria",
+     "Na padaria ele se cansa menos que ajudando a família"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "Un gol muy bonito",
+  "titulo_pt": "Um gol muito bonito",
+  "lugar": "Tegucigalpa",
+  "nomes": [
+   "Tatiana"
+  ],
+  "vozes": {
+   "taxista": "m",
+   "Tatiana": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "¿Qué tal el fin de semana?",
+      "E o fim de semana, como foi?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatiana",
+    "f": [
+     [
+      "Regular.",
+      "Mais ou menos."
+     ],
+     [
+      "Jugué la final de fútbol de mi colonia.",
+      "Joguei a final de futebol do meu bairro."
+     ]
+    ]
+   },
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "¡Una final!",
+      "Uma final!"
+     ],
+     [
+      "¿Y metió gol?",
+      "E a senhora fez gol?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatiana",
+    "f": [
+     [
+      "Sí, uno.",
+      "Fiz, um."
+     ],
+     [
+      "Fue el más bonito del partido.",
+      "Foi o mais bonito do jogo."
+     ]
+    ]
+   },
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "Felicidades.",
+      "Parabéns."
+     ],
+     [
+      "Entonces ganaron.",
+      "Então vocês ganharam."
+     ]
+    ]
+   },
+   {
+    "q": "Tatiana",
+    "f": [
+     [
+      "Ellas ganaron.",
+      "Elas ganharam."
+     ]
+    ]
+   },
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "¿Cómo que ellas?",
+      "Como assim, elas?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatiana",
+    "f": [
+     [
+      "Metí el gol en mi propia portería.",
+      "Fiz o gol contra, no nosso próprio gol."
+     ],
+     [
+      "Había mucho sol y yo estaba confundida.",
+      "Fazia muito sol e eu estava confusa."
+     ]
+    ]
+   },
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "Ay, no.",
+      "Ah, não."
+     ],
+     [
+      "¿Sus compañeras están enojadas?",
+      "Suas colegas estão bravas?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatiana",
+    "f": [
+     [
+      "Un poco.",
+      "Um pouco."
+     ],
+     [
+      "La capitana no me habló el domingo.",
+      "A capitã não falou comigo no domingo."
+     ],
+     [
+      "Pero el otro equipo me llamó.",
+      "Mas o outro time me ligou."
+     ]
+    ]
+   },
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "¿Para jugar con ellas?",
+      "Para jogar com elas?"
+     ]
+    ]
+   },
+   {
+    "q": "Tatiana",
+    "f": [
+     [
+      "Para invitarme a comer baleadas.",
+      "Para me convidar para comer baleadas."
+     ],
+     [
+      "Dicen que soy su jugadora favorita.",
+      "Dizem que sou a jogadora favorita delas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "portería",
+    "pt": "gol"
+   },
+   {
+    "t": "compañeras",
+    "pt": "colegas"
+   },
+   {
+    "t": "enojadas",
+    "pt": "bravas"
+   },
+   {
+    "t": "equipo",
+    "pt": "time"
+   },
+   {
+    "t": "colonia",
+    "pt": "bairro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que a passageira conta?",
+    "o": [
+     "Uma final de futebol em que ela jogou",
+     "Um jogo que ela viu pela televisão",
+     "Um almoço com o time do bairro"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde ela marcou o gol?",
+    "o": [
+     "No gol das adversárias",
+     "Num treino de domingo",
+     "No gol do próprio time"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que as adversárias gostam tanto dela?",
+    "o": [
+     "Ela prometeu mudar de time no ano que vem",
+     "O gol dela ajudou o time delas a vencer",
+     "Ela ensinou as outras a fazer baleadas"
+    ],
+    "c": 1,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "cena",
+  "titulo": "El bus de los lunes",
+  "titulo_pt": "O ônibus de segunda",
+  "lugar": "San José",
+  "nomes": [
+   "Gonzalo",
+   "Dolores"
+  ],
+  "vozes": {
+   "Dolores": "f",
+   "Gonzalo": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Era viernes y el bus estaba parado en la presa.",
+      "Era sexta e o ônibus estava parado no engarrafamento."
+     ],
+     [
+      "Dos jubilados miraban la lluvia.",
+      "Dois aposentados olhavam a chuva."
+     ]
+    ]
+   },
+   {
+    "q": "Gonzalo",
+    "f": [
+     [
+      "¿Qué va a hacer este fin de semana?",
+      "O que a senhora vai fazer neste fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "Nada, gracias a Dios.",
+      "Nada, graças a Deus."
+     ],
+     [
+      "Voy a ver tele y acostarme temprano.",
+      "Vou ver televisão e deitar cedo."
+     ]
+    ]
+   },
+   {
+    "q": "Gonzalo",
+    "f": [
+     [
+      "El sábado hay baile en el salón comunal.",
+      "Sábado tem baile no salão comunitário."
+     ]
+    ]
+   },
+   {
+    "q": "Dolores",
+    "f": [
+     [
+      "Yo no bailo desde hace quince años.",
+      "Eu não danço faz quinze anos."
+     ]
+    ]
+   },
+   {
+    "q": "Gonzalo",
+    "f": [
+     [
+      "Entonces vaya a mirar.",
+      "Então vá só para olhar."
+     ],
+     [
+      "Venden tamales.",
+      "Vendem tamales."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El sábado Dolores llegó con zapatos cómodos, solo para mirar.",
+      "No sábado, a Dolores chegou de sapato confortável, só para olhar."
+     ],
+     [
+      "A las ocho comió un tamal.",
+      "Às oito comeu um tamal."
+     ],
+     [
+      "A las ocho y media bailó con Gonzalo.",
+      "Às oito e meia dançou com o Gonzalo."
+     ],
+     [
+      "A las nueve, él ya tenía sueño y se fue.",
+      "Às nove, ele já estava com sono e foi embora."
+     ],
+     [
+      "Ella siguió hasta la medianoche con el señor de los tamales.",
+      "Ela continuou até a meia-noite com o senhor dos tamales."
+     ]
+    ]
+   },
+   {
+    "q": "Gonzalo",
+    "f": [
+     [
+      "Llámeme el lunes.",
+      "Me ligue na segunda."
+     ],
+     [
+      "Quiero saber cómo terminó la fiesta.",
+      "Quero saber como a festa terminou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "presa",
+    "pt": "engarrafamento"
+   },
+   {
+    "t": "jubilados",
+    "pt": "aposentados"
+   },
+   {
+    "t": "zapatos",
+    "pt": "sapatos"
+   },
+   {
+    "t": "sueño",
+    "pt": "sono"
+   },
+   {
+    "t": "medianoche",
+    "pt": "meia-noite"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Gonzalo propõe no ônibus?",
+    "o": [
+     "Que os dois vejam um filme",
+     "Que ela ensine a fazer tamales",
+     "Que Dolores vá a um baile"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ele foi embora?",
+    "o": [
+     "Às oito",
+     "À meia-noite",
+     "Às nove"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem acabou aproveitando mais o baile?",
+    "o": [
+     "A Dolores, que só ia olhar",
+     "O Gonzalo, que fez o convite",
+     "Os dois saíram juntos e cedo"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "relato",
+  "titulo": "El domingo sin luz",
+  "titulo_pt": "O domingo sem luz",
+  "lugar": "Oaxaca",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El domingo a las seis se fue la luz en el edificio.",
+      "No domingo, às seis, acabou a luz no prédio."
+     ],
+     [
+      "Yo estaba viendo una película y faltaba el final.",
+      "Eu estava vendo um filme e faltava o final."
+     ],
+     [
+      "Salí al patio muy enojado.",
+      "Saí para o pátio muito bravo."
+     ],
+     [
+      "Allí estaban todos mis vecinos con velas.",
+      "Estavam ali todos os meus vizinhos com velas."
+     ],
+     [
+      "La señora del dos sacó una lotería vieja.",
+      "A senhora do apartamento dois trouxe um jogo de lotería antigo."
+     ],
+     [
+      "No había fichas y usamos frijoles.",
+      "Não tinha fichas e usamos feijões."
+     ],
+     [
+      "El muchacho del cinco cantaba las cartas como un locutor.",
+      "O rapaz do cinco anunciava as cartas como um locutor."
+     ],
+     [
+      "Alguien trajo pan de yema y otro hizo chocolate.",
+      "Alguém trouxe pão de gema e outro fez chocolate."
+     ],
+     [
+      "Yo gané tres veces y me acusaron de trampa.",
+      "Ganhei três vezes e me acusaram de trapaça."
+     ],
+     [
+      "A las nueve volvió la luz.",
+      "Às nove a luz voltou."
+     ],
+     [
+      "Las televisiones empezaron a sonar en las casas.",
+      "As televisões começaram a fazer barulho nas casas."
+     ],
+     [
+      "Nadie se levantó.",
+      "Ninguém se levantou."
+     ],
+     [
+      "La señora del dos solo dijo: “Otra carta”.",
+      "A senhora do dois só disse: “Outra carta.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "se fue la luz",
+    "pt": "acabou a luz"
+   },
+   {
+    "t": "frijoles",
+    "pt": "feijões"
+   },
+   {
+    "t": "trampa",
+    "pt": "trapaça"
+   },
+   {
+    "t": "volvió",
+    "pt": "voltou"
+   },
+   {
+    "t": "enojado",
+    "pt": "bravo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como foi o domingo de quem conta?",
+    "o": [
+     "Uma falta de luz virou uma noite entre vizinhos",
+     "Uma festa marcada acabou em briga no pátio",
+     "Um filme no prédio reuniu os moradores"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem trouxe o jogo?",
+    "o": [
+     "O rapaz do apartamento cinco",
+     "A senhora do apartamento dois",
+     "Quem está contando a história"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que mostra que os vizinhos estavam gostando?",
+    "o": [
+     "Acenderam mais velas quando a luz voltou",
+     "Marcaram outro jogo para ver o filme",
+     "Continuaram jogando mesmo com a luz de volta"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "mensagem",
+  "titulo": "Venite el sábado",
+  "titulo_pt": "Vem no sábado",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Victoria",
+   "Abril"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "¡Hola, Abril!",
+      "Oi, Abril!"
+     ],
+     [
+      "¿Cómo estuvo tu finde?",
+      "Como foi o seu fim de semana?"
+     ],
+     [
+      "El mío fue aburrido: llovió y limpié el baño.",
+      "O meu foi chato: choveu e limpei o banheiro."
+     ],
+     [
+      "¡Por fin venís el sábado!",
+      "Até que enfim você vem no sábado!"
+     ],
+     [
+      "Ya tengo un plan para las dos.",
+      "Já tenho um plano para nós duas."
+     ],
+     [
+      "El colectivo de la mañana llega a las diez.",
+      "O ônibus da manhã chega às dez."
+     ],
+     [
+      "Te espero en la terminal con el mate.",
+      "Te espero na rodoviária com o mate."
+     ],
+     [
+      "A la tarde podemos caminar por La Cañada.",
+      "À tarde a gente pode caminhar pela La Cañada."
+     ],
+     [
+      "A la noche hay asado en casa de mi primo.",
+      "À noite tem churrasco na casa do meu primo."
+     ],
+     [
+      "Dice que este año cocina mejor.",
+      "Ele diz que este ano está cozinhando melhor."
+     ],
+     [
+      "El domingo, si querés, dormimos hasta tarde.",
+      "No domingo, se você quiser, a gente dorme até tarde."
+     ],
+     [
+      "Ah, una cosa más.",
+      "Ah, mais uma coisa."
+     ],
+     [
+      "Traé ropa vieja.",
+      "Traz roupa velha."
+     ],
+     [
+      "Compré dos tarros de pintura y mi cocina es grande.",
+      "Comprei duas latas de tinta e a minha cozinha é grande."
+     ],
+     [
+      "Un beso, Victoria.",
+      "Um beijo, Victoria."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "finde",
+    "pt": "fim de semana"
+   },
+   {
+    "t": "aburrido",
+    "pt": "chato"
+   },
+   {
+    "t": "colectivo",
+    "pt": "ônibus"
+   },
+   {
+    "t": "asado",
+    "pt": "churrasco"
+   },
+   {
+    "t": "tarros",
+    "pt": "latas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Victoria escreve?",
+    "o": [
+     "Para combinar a visita da amiga",
+     "Para cancelar um churrasco",
+     "Para pedir dinheiro para a tinta"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde vai ser o churrasco?",
+    "o": [
+     "Na cozinha dela",
+     "Na rodoviária",
+     "Na casa do primo"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Abril deve levar roupa velha?",
+    "o": [
+     "Ela vai dormir na casa do primo",
+     "Ela vai ajudar a pintar a cozinha",
+     "Pode chover durante a caminhada"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "anuncio",
+  "titulo": "Fin de semana en la casa azul",
+  "titulo_pt": "Fim de semana na casa azul",
+  "lugar": "Asunción",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Centro cultural La Casa Azul, barrio San Jerónimo.",
+      "Centro cultural La Casa Azul, bairro San Jerónimo."
+     ],
+     [
+      "¿Todavía no tenés plan para el fin de semana?",
+      "Ainda não tem programa para o fim de semana?"
+     ],
+     [
+      "El viernes a las ocho hay cine en el patio.",
+      "Na sexta, às oito, tem cinema no pátio."
+     ],
+     [
+      "Traé tu silla, porque el año pasado faltaron.",
+      "Traga sua cadeira, porque no ano passado faltou."
+     ],
+     [
+      "El sábado a las diez, taller de chipa para chicos y grandes.",
+      "No sábado, às dez, oficina de chipa para crianças e adultos."
+     ],
+     [
+      "La harina y el queso los ponemos nosotros.",
+      "A farinha e o queijo são por nossa conta."
+     ],
+     [
+      "A las cinco hay ronda de tereré y música de arpa.",
+      "Às cinco tem roda de tereré e música de harpa."
+     ],
+     [
+      "La arpista tiene dieciséis años y toca como una maestra.",
+      "A harpista tem dezesseis anos e toca como uma mestra."
+     ],
+     [
+      "A las nueve empieza el baile.",
+      "Às nove começa o baile."
+     ],
+     [
+      "La entrada cuesta diez mil guaraníes.",
+      "A entrada custa dez mil guaranis."
+     ],
+     [
+      "Con la entrada tenés una empanada.",
+      "Com a entrada você ganha uma empanada."
+     ],
+     [
+      "El domingo no hay actividades.",
+      "No domingo não tem atividades."
+     ],
+     [
+      "Nosotros también queremos un fin de semana.",
+      "A gente também quer ter fim de semana."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "silla",
+    "pt": "cadeira"
+   },
+   {
+    "t": "harina",
+    "pt": "farinha"
+   },
+   {
+    "t": "arpa",
+    "pt": "harpa"
+   },
+   {
+    "t": "chipa",
+    "pt": "pão de queijo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que este texto anuncia?",
+    "o": [
+     "A programação de um centro cultural",
+     "A abertura de uma escola de música",
+     "A venda de chipa num mercado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se faz às cinco da tarde de sábado?",
+    "o": [
+     "Oficina de chipa para crianças",
+     "Roda de tereré com música",
+     "Sessão de cinema no pátio"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o centro não abre a programação no domingo?",
+    "o": [
+     "O pátio precisa ser pintado",
+     "Faltam cadeiras para o público",
+     "A equipe quer descansar nesse dia"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "entrevista",
+  "titulo": "Tres planes en la plaza",
+  "titulo_pt": "Três planos na praça",
+  "lugar": "",
+  "nomes": [
+   "Ximena",
+   "César"
+  ],
+  "vozes": {
+   "Ximena": "f",
+   "pescador": "m",
+   "niña": "f",
+   "César": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Ximena",
+    "f": [
+     [
+      "Buenas tardes, soy Ximena, de la radio del pueblo.",
+      "Boa tarde, sou a Ximena, da rádio da cidade."
+     ],
+     [
+      "¿Qué va a hacer este fin de semana?",
+      "O que o senhor vai fazer neste fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "pescador",
+    "f": [
+     [
+      "Voy a arreglar la lancha.",
+      "Vou consertar o barco."
+     ],
+     [
+      "El sábado pasado entró agua y volví nadando.",
+      "Sábado passado entrou água e voltei nadando."
+     ]
+    ]
+   },
+   {
+    "q": "Ximena",
+    "f": [
+     [
+      "¿Y vos?",
+      "E você?"
+     ]
+    ]
+   },
+   {
+    "q": "niña",
+    "f": [
+     [
+      "Yo quería ir al río, pero tengo que visitar a mi tía.",
+      "Eu queria ir ao rio, mas tenho que visitar minha tia."
+     ]
+    ]
+   },
+   {
+    "q": "Ximena",
+    "f": [
+     [
+      "¿No te gusta?",
+      "Você não gosta?"
+     ]
+    ]
+   },
+   {
+    "q": "niña",
+    "f": [
+     [
+      "Ella vive al lado del río.",
+      "Ela mora do lado do rio."
+     ],
+     [
+      "Pero no me deja meterme al agua.",
+      "Mas não me deixa entrar na água."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "¿Puedo preguntar yo también?",
+      "Posso perguntar também?"
+     ],
+     [
+      "Soy César, el heladero.",
+      "Sou o César, o sorveteiro."
+     ],
+     [
+      "¿Y usted qué va a hacer, señorita?",
+      "E a senhorita, o que vai fazer?"
+     ]
+    ]
+   },
+   {
+    "q": "Ximena",
+    "f": [
+     [
+      "¿Yo?",
+      "Eu?"
+     ],
+     [
+      "Nadie me pregunta eso.",
+      "Ninguém me pergunta isso."
+     ],
+     [
+      "El sábado voy a editar esta entrevista.",
+      "Sábado vou editar esta entrevista."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "¿Y el domingo?",
+      "E no domingo?"
+     ]
+    ]
+   },
+   {
+    "q": "Ximena",
+    "f": [
+     [
+      "El domingo la voy a escuchar en la radio, con helado.",
+      "Domingo vou ouvir a entrevista no rádio, com sorvete."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "arreglar",
+    "pt": "consertar"
+   },
+   {
+    "t": "lancha",
+    "pt": "barco"
+   },
+   {
+    "t": "pueblo",
+    "pt": "cidadezinha"
+   },
+   {
+    "t": "heladero",
+    "pt": "sorveteiro"
+   },
+   {
+    "t": "helado",
+    "pt": "sorvete"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Ximena está fazendo na praça?",
+    "o": [
+     "Perguntando às pessoas sobre o fim de semana",
+     "Vendendo sorvete para quem passa",
+     "Procurando alguém para consertar um barco"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aconteceu com o pescador no sábado passado?",
+    "o": [
+     "Ele pescou tanto que o barco afundou",
+     "Ele ficou o dia todo na casa da tia",
+     "Entrou água no barco e ele voltou a nado"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como vai ser o fim de semana da repórter?",
+    "o": [
+     "Ocupado em parte com o trabalho dela",
+     "Inteiro livre, na beira do rio",
+     "Numa viagem de barco com o pescador"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "El método de Patricio",
+  "titulo_pt": "O método do Patricio",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Luciana",
+   "Patricio"
+  ],
+  "vozes": {
+   "Luciana": "f",
+   "Patricio": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Che, Pato, ¿qué hiciste ayer?",
+      "Ei, Pato, o que você fez ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "Patricio",
+    "f": [
+     [
+      "Estudié todo el día.",
+      "Estudei o dia inteiro."
+     ],
+     [
+      "No salí ni a la puerta.",
+      "Não fui nem até a porta."
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "¿Todo el día?",
+      "O dia inteiro?"
+     ],
+     [
+      "Qué raro.",
+      "Que estranho."
+     ],
+     [
+      "La vecina dice que escuchó cuarteto hasta las siete.",
+      "A vizinha diz que ouviu cuarteto até as sete."
+     ]
+    ]
+   },
+   {
+    "q": "Patricio",
+    "f": [
+     [
+      "La vecina exagera.",
+      "A vizinha exagera."
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Dice que alguien cantaba muy mal.",
+      "Ela diz que alguém cantava muito mal."
+     ],
+     [
+      "Y la olla está negra.",
+      "E a panela está preta."
+     ]
+    ]
+   },
+   {
+    "q": "Patricio",
+    "f": [
+     [
+      "Bueno, puse arroz a las doce y me olvidé.",
+      "Tá, coloquei arroz ao meio-dia e esqueci."
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "¿Porque estabas estudiando?",
+      "Porque você estava estudando?"
+     ]
+    ]
+   },
+   {
+    "q": "Patricio",
+    "f": [
+     [
+      "Sí, te lo juro.",
+      "Sim, eu juro."
+     ],
+     [
+      "Puse las fechas de historia en una canción.",
+      "Coloquei as datas de história numa música."
+     ],
+     [
+      "La canté cuarenta veces.",
+      "Cantei quarenta vezes."
+     ],
+     [
+      "Ahora las sé todas.",
+      "Agora sei todas."
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "A ver, ¿en qué año fundaron la ciudad?",
+      "Vamos ver, em que ano fundaram a cidade?"
+     ]
+    ]
+   },
+   {
+    "q": "Patricio",
+    "f": [
+     [
+      "Esperá, empiezo desde el principio.",
+      "Espera, vou começar do começo."
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "¡No, por favor!",
+      "Não, por favor!"
+     ],
+     [
+      "¿Cuándo es el examen?",
+      "Quando é a prova?"
+     ]
+    ]
+   },
+   {
+    "q": "Patricio",
+    "f": [
+     [
+      "Mañana.",
+      "Amanhã."
+     ],
+     [
+      "Así que hoy toca geografía, con bombo.",
+      "Então hoje é geografia, com bumbo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "olla",
+    "pt": "panela"
+   },
+   {
+    "t": "fechas",
+    "pt": "datas"
+   },
+   {
+    "t": "canción",
+    "pt": "música"
+   },
+   {
+    "t": "me olvidé",
+    "pt": "esqueci"
+   },
+   {
+    "t": "bombo",
+    "pt": "bumbo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que os dois falam?",
+    "o": [
+     "De um show que Luciana perdeu",
+     "Do que Patricio fez no dia anterior",
+     "De uma vizinha que canta mal"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem contou sobre a música alta?",
+    "o": [
+     "A professora",
+     "A vizinha",
+     "O próprio Patricio"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como as duas versões se juntam?",
+    "o": [
+     "Ele mentiu e passou o dia numa festa",
+     "Ele ouviu música enquanto a vizinha estudava",
+     "Ele estudou mesmo, mas cantando a matéria"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Dos horas en el ascensor",
+  "titulo_pt": "Duas horas no elevador",
+  "lugar": "Medellín",
+  "nomes": [
+   "Vicente",
+   "Irene"
+  ],
+  "vozes": {
+   "Irene": "f",
+   "Vicente": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "Ayer te llamé cinco veces.",
+      "Ontem te liguei cinco vezes."
+     ],
+     [
+      "¿Dónde estabas?",
+      "Onde você estava?"
+     ]
+    ]
+   },
+   {
+    "q": "Vicente",
+    "f": [
+     [
+      "En el ascensor de mi edificio.",
+      "No elevador do meu prédio."
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "¿Toda la tarde?",
+      "A tarde inteira?"
+     ]
+    ]
+   },
+   {
+    "q": "Vicente",
+    "f": [
+     [
+      "No, dos horas.",
+      "Não, duas horas."
+     ],
+     [
+      "Se paró entre el cuarto y el quinto piso.",
+      "Ele parou entre o quarto e o quinto andar."
+     ],
+     [
+      "Y el celular estaba sin batería.",
+      "E o celular estava sem bateria."
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "¡Qué horror!",
+      "Que horror!"
+     ],
+     [
+      "¿Estabas solo?",
+      "Você estava sozinho?"
+     ]
+    ]
+   },
+   {
+    "q": "Vicente",
+    "f": [
+     [
+      "Peor.",
+      "Pior."
+     ],
+     [
+      "Estaba con el administrador.",
+      "Estava com o síndico."
+     ],
+     [
+      "Yo le debo tres meses de cuota.",
+      "Eu devo três meses de condomínio a ele."
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "No puede ser.",
+      "Não acredito."
+     ],
+     [
+      "¿Y qué te dijo?",
+      "E o que ele te disse?"
+     ]
+    ]
+   },
+   {
+    "q": "Vicente",
+    "f": [
+     [
+      "Al principio, nada.",
+      "No começo, nada."
+     ],
+     [
+      "Yo miraba la puerta y él miraba el techo.",
+      "Eu olhava a porta e ele olhava o teto."
+     ],
+     [
+      "Después sacó una bolsa de buñuelos.",
+      "Depois ele tirou um saco de buñuelos."
+     ],
+     [
+      "Hablamos de su mamá, de fútbol y de ascensores.",
+      "Falamos da mãe dele, de futebol e de elevadores."
+     ]
+    ]
+   },
+   {
+    "q": "Irene",
+    "f": [
+     [
+      "¿Y de la plata?",
+      "E do dinheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Vicente",
+    "f": [
+     [
+      "Ni una palabra.",
+      "Nem uma palavra."
+     ],
+     [
+      "Ahora somos amigos y me da pena.",
+      "Agora somos amigos e fico com vergonha."
+     ],
+     [
+      "Hoy voy a pagar todo.",
+      "Hoje vou pagar tudo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ascensor",
+    "pt": "elevador"
+   },
+   {
+    "t": "cuota",
+    "pt": "condomínio"
+   },
+   {
+    "t": "techo",
+    "pt": "teto"
+   },
+   {
+    "t": "plata",
+    "pt": "dinheiro"
+   },
+   {
+    "t": "pena",
+    "pt": "vergonha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Vicente não atendeu o telefone?",
+    "o": [
+     "Estava numa reunião do condomínio",
+     "Estava fugindo das ligações do síndico",
+     "Estava preso no elevador, sem bateria"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Com quem ele ficou preso?",
+    "o": [
+     "Com a mãe do síndico",
+     "Com um vizinho do quinto andar",
+     "Com o síndico"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele decide pagar a dívida?",
+    "o": [
+     "O síndico ameaçou desligar o elevador",
+     "Ficou sem jeito de dever a alguém que virou amigo",
+     "Irene emprestou o dinheiro por telefone"
+    ],
+    "c": 1,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Tres kilos de chiles",
+  "titulo_pt": "Três quilos de pimenta",
+  "lugar": "Oaxaca",
+  "nomes": [
+   "Consuelo",
+   "Damián"
+  ],
+  "vozes": {
+   "Consuelo": "f",
+   "Damián": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Consuelo",
+    "f": [
+     [
+      "Damián, ayer llegaste muy tarde de la escuela.",
+      "Damián, ontem você chegou muito tarde da escola."
+     ],
+     [
+      "¿Qué hiciste?",
+      "O que você fez?"
+     ]
+    ]
+   },
+   {
+    "q": "Damián",
+    "f": [
+     [
+      "Pasé por el mercado.",
+      "Passei pelo mercado."
+     ],
+     [
+      "Una señora no podía con sus costales.",
+      "Uma senhora não aguentava com os sacos dela."
+     ],
+     [
+      "La ayudé a llevarlos hasta su puesto.",
+      "Ajudei a levá-los até a barraca dela."
+     ]
+    ]
+   },
+   {
+    "q": "Consuelo",
+    "f": [
+     [
+      "Muy bien.",
+      "Muito bem."
+     ],
+     [
+      "¿Y tardaste tres horas?",
+      "E demorou três horas?"
+     ]
+    ]
+   },
+   {
+    "q": "Damián",
+    "f": [
+     [
+      "Eran muchos costales.",
+      "Eram muitos sacos."
+     ],
+     [
+      "Y después ella vendió hasta las siete y yo cobraba.",
+      "E depois ela vendeu até as sete e eu recebia o dinheiro."
+     ]
+    ]
+   },
+   {
+    "q": "Consuelo",
+    "f": [
+     [
+      "¿Te pagó?",
+      "Ela te pagou?"
+     ]
+    ]
+   },
+   {
+    "q": "Damián",
+    "f": [
+     [
+      "Sí.",
+      "Pagou."
+     ],
+     [
+      "Está en la cocina.",
+      "Está na cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "Consuelo",
+    "f": [
+     [
+      "Aquí no hay dinero.",
+      "Aqui não tem dinheiro."
+     ],
+     [
+      "Solo una bolsa enorme.",
+      "Só um saco enorme."
+     ],
+     [
+      "¿Qué es esto?",
+      "O que é isto?"
+     ]
+    ]
+   },
+   {
+    "q": "Damián",
+    "f": [
+     [
+      "Chile de agua.",
+      "Chile de agua."
+     ],
+     [
+      "Tres kilos.",
+      "Três quilos."
+     ]
+    ]
+   },
+   {
+    "q": "Consuelo",
+    "f": [
+     [
+      "¿Y qué vamos a hacer con tanto chile?",
+      "E o que a gente vai fazer com tanta pimenta?"
+     ],
+     [
+      "En esta casa somos dos.",
+      "Nesta casa somos dois."
+     ]
+    ]
+   },
+   {
+    "q": "Damián",
+    "f": [
+     [
+      "Ya lo pensé.",
+      "Já pensei nisso."
+     ],
+     [
+      "Hoy hacemos salsa y mañana la vendo.",
+      "Hoje a gente faz molho e amanhã eu vendo."
+     ],
+     [
+      "La señora me presta su mesa.",
+      "A senhora me empresta a banca dela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "costales",
+    "pt": "sacos"
+   },
+   {
+    "t": "puesto",
+    "pt": "barraca"
+   },
+   {
+    "t": "cobraba",
+    "pt": "recebia"
+   },
+   {
+    "t": "bolsa",
+    "pt": "saco"
+   },
+   {
+    "t": "presta",
+    "pt": "empresta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a mãe quer saber?",
+    "o": [
+     "Quanto custou a pimenta no mercado",
+     "Por que o filho chegou tarde ontem",
+     "Onde o filho guardou o dinheiro"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como a senhora pagou o rapaz?",
+    "o": [
+     "Com três quilos de pimenta",
+     "Com um prato de comida",
+     "Com uma nota de dinheiro"
+    ],
+    "c": 0,
+    "onde": 16
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o Damián pretende fazer com o pagamento?",
+    "o": [
+     "Transformar em molho para ganhar dinheiro",
+     "Devolver na banca para receber em moeda",
+     "Guardar para o almoço da semana toda"
+    ],
+    "c": 0,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "Mi día libre",
+  "titulo_pt": "Meu dia de folga",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Wendy"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ayer era mi día libre en el hospital.",
+      "Ontem era minha folga no hospital."
+     ],
+     [
+      "Tenía un solo plan: dormir.",
+      "Eu tinha um plano só: dormir."
+     ],
+     [
+      "A las nueve golpearon la puerta.",
+      "Às nove bateram na porta."
+     ],
+     [
+      "Era mi vecina Wendy, con una brocha en la mano.",
+      "Era minha vizinha Wendy, com um pincel na mão."
+     ],
+     [
+      "Ayer pintaban todas las casas del pasaje.",
+      "Ontem estavam pintando todas as casas da vielinha."
+     ],
+     [
+      "Yo dije que sí, solo por una hora.",
+      "Eu disse que sim, só por uma hora."
+     ],
+     [
+      "Pinté mi puerta de amarillo.",
+      "Pintei minha porta de amarelo."
+     ],
+     [
+      "Después pinté la pared de don Lucho, porque está mal de la espalda.",
+      "Depois pintei a parede do seu Lucho, porque ele está com as costas ruins."
+     ],
+     [
+      "Al mediodía comimos porotos en la escalera.",
+      "Ao meio-dia comemos feijão na escada."
+     ],
+     [
+      "Por la tarde subí al techo de la última casa.",
+      "À tarde subi no telhado da última casa."
+     ],
+     [
+      "Desde arriba se veían los barcos y el pasaje parecía un dulce.",
+      "Lá de cima dava para ver os barcos e a vielinha parecia um doce."
+     ],
+     [
+      "Me senté un minuto para mirar.",
+      "Sentei um minuto para olhar."
+     ],
+     [
+      "Me despertaron a las siete.",
+      "Me acordaram às sete."
+     ],
+     [
+      "Dormí allí arriba, entre dos tarros de pintura azul.",
+      "Dormi lá em cima, entre duas latas de tinta azul."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "brocha",
+    "pt": "pincel"
+   },
+   {
+    "t": "pasaje",
+    "pt": "vielinha"
+   },
+   {
+    "t": "espalda",
+    "pt": "costas"
+   },
+   {
+    "t": "porotos",
+    "pt": "feijões"
+   },
+   {
+    "t": "techo",
+    "pt": "telhado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu na folga de quem conta?",
+    "o": [
+     "Acabou ajudando os vizinhos a pintar",
+     "Teve que voltar para o hospital",
+     "Passou o dia passeando de barco"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor ficou a porta?",
+    "o": [
+     "Azul",
+     "Amarela",
+     "Verde"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O plano de dormir deu certo?",
+    "o": [
+     "Sim, mas num lugar que ninguém esperava",
+     "Sim, na própria cama a manhã inteira",
+     "Não, a pessoa não dormiu nem um minuto"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "El pedido de las tres",
+  "titulo_pt": "O pedido das três",
+  "lugar": "Tegucigalpa",
+  "nomes": [
+   "Walter"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Trabajo de repartidor en moto.",
+      "Trabalho como entregador de moto."
+     ],
+     [
+      "Ayer llevé una sopa a una casa de la colonia Palmira.",
+      "Ontem levei uma sopa a uma casa do bairro Palmira."
+     ],
+     [
+      "Abrió una señora muy mayor.",
+      "Quem abriu foi uma senhora bem idosa."
+     ],
+     [
+      "Me preguntó mi nombre y le dije Walter.",
+      "Ela perguntou meu nome e eu disse Walter."
+     ],
+     [
+      "A la una pidió tortillas y fui yo otra vez.",
+      "À uma ela pediu tortillas e fui eu de novo."
+     ],
+     [
+      "Me preguntó si hacía calor.",
+      "Ela me perguntou se estava calor."
+     ],
+     [
+      "A las tres pidió un refresco pequeño.",
+      "Às três pediu um refrigerante pequeno."
+     ],
+     [
+      "El envío costaba más que el refresco.",
+      "A entrega custava mais que o refrigerante."
+     ],
+     [
+      "Entonces entendí.",
+      "Aí eu entendi."
+     ],
+     [
+      "Ella no tenía hambre, tenía ganas de conversar.",
+      "Ela não estava com fome, estava com vontade de conversar."
+     ],
+     [
+      "Me quedé diez minutos y me contó su vida en Choluteca.",
+      "Fiquei dez minutos e ela me contou a vida dela em Choluteca."
+     ],
+     [
+      "Antes de salir me preguntó si sabía jugar a las cartas.",
+      "Antes de eu sair, ela perguntou se eu sabia jogar baralho."
+     ],
+     [
+      "Hoy ya pidió un café.",
+      "Hoje ela já pediu um café."
+     ],
+     [
+      "En la mochila llevo mis cartas.",
+      "Na mochila estou levando meu baralho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "repartidor",
+    "pt": "entregador"
+   },
+   {
+    "t": "envío",
+    "pt": "entrega"
+   },
+   {
+    "t": "ganas",
+    "pt": "vontade"
+   },
+   {
+    "t": "refresco",
+    "pt": "refrigerante"
+   },
+   {
+    "t": "cartas",
+    "pt": "baralho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o trabalho de quem conta?",
+    "o": [
+     "Cuidar de idosos em casa",
+     "Entregar comida de moto",
+     "Vender sopa num mercado"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que custava mais caro que o refrigerante?",
+    "o": [
+     "A sopa",
+     "A entrega",
+     "O café"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele leva o baralho hoje?",
+    "o": [
+     "Para jogar com outros entregadores na espera",
+     "Para vender à senhora junto com o café",
+     "Para fazer companhia à senhora, que se sente só"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "mensagem",
+  "titulo": "Llegué temprano",
+  "titulo_pt": "Cheguei cedo",
+  "lugar": "San José",
+  "nomes": [
+   "Fabián",
+   "Pilar"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Doña Pilar, buenos días.",
+      "Dona Pilar, bom dia."
+     ],
+     [
+      "Le quiero explicar lo de ayer.",
+      "Quero explicar o que aconteceu ontem."
+     ],
+     [
+      "Salí de mi casa a las seis, como siempre.",
+      "Saí de casa às seis, como sempre."
+     ],
+     [
+      "El bus se varó antes del puente.",
+      "O ônibus quebrou antes da ponte."
+     ],
+     [
+      "Caminé dos kilómetros bajo un aguacero.",
+      "Andei dois quilômetros debaixo de um temporal."
+     ],
+     [
+      "Un señor me ofreció un plástico, pero era muy pequeño.",
+      "Um senhor me ofereceu um plástico, mas era muito pequeno."
+     ],
+     [
+      "Llegué a las nueve, con los zapatos llenos de agua.",
+      "Cheguei às nove, com os sapatos cheios de água."
+     ],
+     [
+      "Usted estaba en una reunión y no pude hablarle.",
+      "A senhora estava numa reunião e não pude falar com a senhora."
+     ],
+     [
+      "No quiero llegar tarde dos días seguidos.",
+      "Não quero chegar atrasado dois dias seguidos."
+     ],
+     [
+      "Por eso hoy me levanté a las cuatro.",
+      "Por isso hoje levantei às quatro."
+     ],
+     [
+      "Son las seis y media y estoy frente a la puerta.",
+      "São seis e meia e estou na frente da porta."
+     ],
+     [
+      "Está cerrada y no hay nadie.",
+      "Está fechada e não tem ninguém."
+     ],
+     [
+      "El guarda del banco me está mirando y se ríe.",
+      "O vigia do banco está olhando para mim e rindo."
+     ],
+     [
+      "Dice que hoy es feriado.",
+      "Ele diz que hoje é feriado."
+     ],
+     [
+      "Fabián",
+      "Fabián"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "varó",
+    "pt": "quebrou"
+   },
+   {
+    "t": "aguacero",
+    "pt": "temporal"
+   },
+   {
+    "t": "puente",
+    "pt": "ponte"
+   },
+   {
+    "t": "guarda",
+    "pt": "vigia"
+   },
+   {
+    "t": "se ríe",
+    "pt": "ri"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que o Fabián escreve à chefe?",
+    "o": [
+     "Para explicar o atraso de ontem",
+     "Para pedir folga no feriado",
+     "Para reclamar do vigia do banco"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aconteceu com o ônibus?",
+    "o": [
+     "Passou sem parar no ponto",
+     "Saiu uma hora mais tarde",
+     "Quebrou antes da ponte"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que não há ninguém na empresa hoje?",
+    "o": [
+     "É feriado e ele não sabia",
+     "A reunião mudou para o banco",
+     "A chuva alagou o escritório"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "aviso",
+  "titulo": "Sobre el agua de ayer",
+  "titulo_pt": "Sobre a água de ontem",
+  "lugar": "Asunción",
+  "nomes": [
+   "Ulises"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vecinos del edificio:",
+      "Moradores do prédio:"
+     ],
+     [
+      "Ayer muchos preguntaron qué pasó con el agua.",
+      "Ontem muitos perguntaram o que aconteceu com a água."
+     ],
+     [
+      "Aquí va la explicación.",
+      "Aqui vai a explicação."
+     ],
+     [
+      "A las siete se rompió un caño en la entrada.",
+      "Às sete estourou um cano na entrada."
+     ],
+     [
+      "Cerré la llave para no inundar el garaje.",
+      "Fechei o registro para não alagar a garagem."
+     ],
+     [
+      "Llamé al plomero, pero él estaba en Luque.",
+      "Chamei o encanador, mas ele estava em Luque."
+     ],
+     [
+      "Llegó a las tres de la tarde, con su termo de tereré.",
+      "Chegou às três da tarde, com a térmica de tereré."
+     ],
+     [
+      "Terminó a las seis.",
+      "Terminou às seis."
+     ],
+     [
+      "Sé que hacía cuarenta grados.",
+      "Sei que fazia quarenta graus."
+     ],
+     [
+      "Sé que la señora del 4 estaba con champú en el pelo.",
+      "Sei que a senhora do 4 estava com xampu no cabelo."
+     ],
+     [
+      "Perdón.",
+      "Desculpem."
+     ],
+     [
+      "Yo también sufrí: estaba lavando mi camisa del domingo.",
+      "Eu também sofri: estava lavando minha camisa de domingo."
+     ],
+     [
+      "El agua ya volvió.",
+      "A água já voltou."
+     ],
+     [
+      "Mi camisa todavía no se secó.",
+      "Minha camisa ainda não secou."
+     ],
+     [
+      "Ulises, el portero.",
+      "Ulises, o porteiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "llave",
+    "pt": "registro"
+   },
+   {
+    "t": "plomero",
+    "pt": "encanador"
+   },
+   {
+    "t": "grados",
+    "pt": "graus"
+   },
+   {
+    "t": "secó",
+    "pt": "secou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o aviso?",
+    "o": [
+     "Uma reforma na garagem do prédio",
+     "A falta de água do dia anterior",
+     "Uma conta de água atrasada"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas o encanador chegou?",
+    "o": [
+     "Às sete da manhã",
+     "Às três da tarde",
+     "Às seis da tarde"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que dá para saber sobre o dia do porteiro?",
+    "o": [
+     "Ele passou a tarde toda fora, em Luque",
+     "A falta de água também atrapalhou uma tarefa dele",
+     "Ele aproveitou o calor para lavar a garagem"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "diario",
+  "titulo": "La radio de Benito",
+  "titulo_pt": "O rádio do Benito",
+  "lugar": "",
+  "nomes": [
+   "Benito"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Martes.",
+      "Terça-feira."
+     ],
+     [
+      "Ayer abrí la radio vieja con un cuchillo de cocina.",
+      "Ontem abri o rádio velho com uma faca de cozinha."
+     ],
+     [
+      "Adentro había polvo, un botón y una araña muerta.",
+      "Dentro tinha poeira, um botão e uma aranha morta."
+     ],
+     [
+      "Limpié todo y cambié un cable.",
+      "Limpei tudo e troquei um fio."
+     ],
+     [
+      "Yo, Benito, que no sé cambiar ni un foco.",
+      "Logo eu, Benito, que não sei trocar nem uma lâmpada."
+     ],
+     [
+      "La radio empezó a sonar a las once de la noche.",
+      "O rádio começou a tocar às onze da noite."
+     ],
+     [
+      "Estaban pasando una cumbia de cuando yo tenía veinte años.",
+      "Estava passando uma cumbia da época em que eu tinha vinte anos."
+     ],
+     [
+      "No pensé nada.",
+      "Não pensei em nada."
+     ],
+     [
+      "Empecé a bailar en calzoncillos, con la escoba.",
+      "Comecei a dançar de cueca, com a vassoura."
+     ],
+     [
+      "La ventana estaba abierta.",
+      "A janela estava aberta."
+     ],
+     [
+      "Hoy la vecina me esperaba en la puerta.",
+      "Hoje a vizinha me esperava na porta."
+     ],
+     [
+      "Creí que venía a reclamar.",
+      "Achei que ela vinha reclamar."
+     ],
+     [
+      "Me preguntó si doy clases.",
+      "Ela perguntou se eu dou aulas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cuchillo",
+    "pt": "faca"
+   },
+   {
+    "t": "polvo",
+    "pt": "poeira"
+   },
+   {
+    "t": "sonar",
+    "pt": "tocar"
+   },
+   {
+    "t": "foco",
+    "pt": "lâmpada"
+   },
+   {
+    "t": "escoba",
+    "pt": "vassoura"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata esta página de diário?",
+    "o": [
+     "De um conserto que terminou em dança",
+     "De uma briga com a vizinha por barulho",
+     "De um rádio novo comprado ontem"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que tocou quando o rádio funcionou?",
+    "o": [
+     "O jornal da noite",
+     "Um jogo de futebol",
+     "Uma cumbia antiga"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a vizinha achou do que viu?",
+    "o": [
+     "Ficou brava e veio reclamar do volume",
+     "Não viu nada porque estava dormindo",
+     "Gostou tanto que talvez queira aprender"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ }
+]

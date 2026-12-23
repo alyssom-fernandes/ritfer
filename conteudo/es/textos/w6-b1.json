@@ -1,0 +1,2638 @@
+[
+ {
+  "id": "opiniao-b1-01",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "dialogo",
+  "titulo": "La última hormiga",
+  "titulo_pt": "A última formiga",
+  "lugar": "Bucaramanga",
+  "nomes": [
+   "Violeta",
+   "Bautista"
+  ],
+  "vozes": {
+   "Violeta": "f",
+   "Bautista": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En una tienda cerca del parque, Violeta compró una bolsita de hormigas culonas.",
+      "Numa venda perto da praça, a Violeta comprou um saquinho de formigas culonas."
+     ],
+     [
+      "Le costó más que el almuerzo.",
+      "Custou mais caro que o almoço dela."
+     ]
+    ]
+   },
+   {
+    "q": "Bautista",
+    "f": [
+     [
+      "No puedo creer que pagues tanto por unos insectos.",
+      "Não acredito que você pague tanto por uns insetos."
+     ]
+    ]
+   },
+   {
+    "q": "Violeta",
+    "f": [
+     [
+      "No son unos insectos.",
+      "Não são uns insetos."
+     ],
+     [
+      "Son las primeras de la temporada.",
+      "São as primeiras da temporada."
+     ]
+    ]
+   },
+   {
+    "q": "Bautista",
+    "f": [
+     [
+      "Para mí saben a maní quemado.",
+      "Para mim têm gosto de amendoim queimado."
+     ]
+    ]
+   },
+   {
+    "q": "Violeta",
+    "f": [
+     [
+      "¿Cuándo las probaste?",
+      "Quando foi que você provou?"
+     ]
+    ]
+   },
+   {
+    "q": "Bautista",
+    "f": [
+     [
+      "Hace muchos años.",
+      "Faz muitos anos."
+     ],
+     [
+      "No necesito probarlas otra vez.",
+      "Não preciso provar de novo."
+     ]
+    ]
+   },
+   {
+    "q": "Violeta",
+    "f": [
+     [
+      "Creo que eso no es una opinión, es un recuerdo.",
+      "Acho que isso não é uma opinião, é uma lembrança."
+     ],
+     [
+      "Además, hay familias que viven de recogerlas después de la lluvia.",
+      "Além disso, tem famílias que vivem de catar formiga depois da chuva."
+     ]
+    ]
+   },
+   {
+    "q": "Bautista",
+    "f": [
+     [
+      "En eso tienes razón, pero el precio me parece exagerado.",
+      "Nisso você tem razão, mas o preço me parece exagerado."
+     ]
+    ]
+   },
+   {
+    "q": "Violeta",
+    "f": [
+     [
+      "Si las comes una sola vez al año, no es tanto.",
+      "Se você come uma vez só por ano, não é tanto."
+     ],
+     [
+      "Toma una.",
+      "Pega uma."
+     ],
+     [
+      "Si no te gusta, no hablamos más.",
+      "Se não gostar, não se fala mais nisso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bautista la miró por los dos lados antes de ponerla en la boca.",
+      "O Bautista olhou a formiga dos dois lados antes de pôr na boca."
+     ],
+     [
+      "Masticó en silencio y después tomó otra.",
+      "Mastigou em silêncio e depois pegou outra."
+     ]
+    ]
+   },
+   {
+    "q": "Violeta",
+    "f": [
+     [
+      "¿Y entonces?",
+      "E então?"
+     ]
+    ]
+   },
+   {
+    "q": "Bautista",
+    "f": [
+     [
+      "Sigo pensando que son caras.",
+      "Continuo achando que são caras."
+     ]
+    ]
+   },
+   {
+    "q": "Violeta",
+    "f": [
+     [
+      "Esa que tienes en la mano era la última.",
+      "Essa que está na sua mão era a última."
+     ]
+    ]
+   },
+   {
+    "q": "Bautista",
+    "f": [
+     [
+      "Entonces fue muy buena compra, para mí.",
+      "Então foi uma ótima compra, para mim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tienda",
+    "pt": "venda"
+   },
+   {
+    "t": "maní",
+    "pt": "amendoim"
+   },
+   {
+    "t": "recogerlas",
+    "pt": "catá-las"
+   },
+   {
+    "t": "recuerdo",
+    "pt": "lembrança"
+   },
+   {
+    "t": "masticó",
+    "pt": "mastigou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué discuten Violeta y Bautista?",
+    "o": [
+     "Sobre quién va a cocinar el almuerzo",
+     "Sobre la mejor tienda del parque",
+     "Sobre si las hormigas valen lo que cuestan"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Con qué compara Bautista el sabor?",
+    "o": [
+     "Con pan viejo",
+     "Con maní quemado",
+     "Con café amargo"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué muestra lo que hace Bautista al final?",
+    "o": [
+     "Que le gustaron más de lo que admite",
+     "Que sigue sin querer probarlas",
+     "Que prefiere pagar él la próxima vez"
+    ],
+    "c": 0,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-02",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "dialogo",
+  "titulo": "El plan de Fidel",
+  "titulo_pt": "O plano do Fidel",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [
+   "Fidel",
+   "Lucía"
+  ],
+  "vozes": {
+   "Fidel": "m",
+   "Lucía": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Fidel",
+    "f": [
+     [
+      "Según mi plan, el barco a Buenos Aires sale a las siete.",
+      "Pelo meu plano, o barco para Buenos Aires sai às sete."
+     ],
+     [
+      "Tenemos tiempo para el faro, el museo y dos plazas.",
+      "Temos tempo para o farol, o museu e duas praças."
+     ]
+    ]
+   },
+   {
+    "q": "Lucía",
+    "f": [
+     [
+      "¿Y para sentarnos?",
+      "E para sentar?"
+     ],
+     [
+      "Yo creo que viajar así cansa más que trabajar.",
+      "Eu acho que viajar assim cansa mais que trabalhar."
+     ]
+    ]
+   },
+   {
+    "q": "Fidel",
+    "f": [
+     [
+      "No estoy de acuerdo.",
+      "Não concordo."
+     ],
+     [
+      "Sin plan uno pierde el día decidiendo.",
+      "Sem plano a gente perde o dia decidindo."
+     ]
+    ]
+   },
+   {
+    "q": "Lucía",
+    "f": [
+     [
+      "Con plan uno pierde el día mirando la hora.",
+      "Com plano a gente perde o dia olhando o relógio."
+     ],
+     [
+      "Ayer pasamos al lado de una señora que vendía dulce casero y no paraste.",
+      "Ontem passamos ao lado de uma senhora que vendia doce caseiro e você não parou."
+     ]
+    ]
+   },
+   {
+    "q": "Fidel",
+    "f": [
+     [
+      "No estaba en la lista.",
+      "Não estava na lista."
+     ]
+    ]
+   },
+   {
+    "q": "Lucía",
+    "f": [
+     [
+      "Justamente.",
+      "Justamente."
+     ],
+     [
+      "Por eso te lo digo.",
+      "É por isso que estou falando."
+     ]
+    ]
+   },
+   {
+    "q": "Fidel",
+    "f": [
+     [
+      "Está bien.",
+      "Está bem."
+     ],
+     [
+      "Hoy, una hora libre.",
+      "Hoje, uma hora livre."
+     ],
+     [
+      "Pero solo una.",
+      "Mas só uma."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La hora libre empezó en la calle de los Suspiros.",
+      "A hora livre começou na rua dos Suspiros."
+     ],
+     [
+      "Fidel se tiró en el pasto frente al río y se quedó dormido.",
+      "O Fidel se jogou na grama de frente para o rio e pegou no sono."
+     ],
+     [
+      "Lucía fue a comprar el dulce y miró el cartel del puerto.",
+      "A Lucía foi comprar o doce e olhou o painel do porto."
+     ]
+    ]
+   },
+   {
+    "q": "Lucía",
+    "f": [
+     [
+      "Fidel, despertate.",
+      "Fidel, acorda."
+     ],
+     [
+      "Tu barco de las siete sale a las seis.",
+      "Seu barco das sete sai às seis."
+     ]
+    ]
+   },
+   {
+    "q": "Fidel",
+    "f": [
+     [
+      "¡No puede ser!",
+      "Não pode ser!"
+     ],
+     [
+      "¿Qué hora es?",
+      "Que horas são?"
+     ]
+    ]
+   },
+   {
+    "q": "Lucía",
+    "f": [
+     [
+      "Las cinco y media.",
+      "Cinco e meia."
+     ],
+     [
+      "Corremos, pero el dulce no lo suelto.",
+      "A gente corre, mas o doce eu não largo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "faro",
+    "pt": "farol"
+   },
+   {
+    "t": "cartel",
+    "pt": "painel"
+   },
+   {
+    "t": "casero",
+    "pt": "caseiro"
+   },
+   {
+    "t": "pasto",
+    "pt": "grama"
+   },
+   {
+    "t": "suelto",
+    "pt": "largo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿En qué no están de acuerdo?",
+    "o": [
+     "En la ciudad que van a visitar",
+     "En la manera de organizar el viaje",
+     "En el precio del barco"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hace Fidel durante la hora libre?",
+    "o": [
+     "Compra dulce casero",
+     "Visita el museo",
+     "Se queda dormido frente al río"
+    ],
+    "c": 2,
+    "onde": 15
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se puede concluir sobre el plan de Fidel?",
+    "o": [
+     "No era tan seguro como él creía",
+     "Era perfecto hasta que Lucía lo cambió",
+     "No incluía el viaje de vuelta"
+    ],
+    "c": 0,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-03",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "relato",
+  "titulo": "A ciegas",
+  "titulo_pt": "Às cegas",
+  "lugar": "Puebla",
+  "nomes": [
+   "Andrés"
+  ],
+  "vozes": {
+   "abuelo": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En la familia de Andrés nadie discute de fútbol: se discute de cemitas.",
+      "Na família do Andrés ninguém briga por futebol, briga por cemita."
+     ],
+     [
+      "La madre defiende el puesto de doña Lola, en el mercado del Carmen.",
+      "A mãe defende a banca da dona Lola, no mercado do Carmen."
+     ],
+     [
+      "El tío jura que la mejor está junto a la estación.",
+      "O tio jura que a melhor é a que fica ao lado da estação."
+     ],
+     [
+      "El abuelo no quiere ni oír hablar del puesto de la estación.",
+      "O avô não quer nem ouvir falar da banca da estação."
+     ],
+     [
+      "Según él, allí ponen demasiado queso para esconder la carne.",
+      "Segundo ele, lá põem queijo demais para esconder a carne."
+     ],
+     [
+      "Un domingo, Andrés propuso resolver el asunto de una vez.",
+      "Um domingo, o Andrés propôs resolver o assunto de uma vez."
+     ],
+     [
+      "Compró tres cemitas, las cortó y puso números en los platos.",
+      "Comprou três cemitas, cortou e pôs números nos pratos."
+     ],
+     [
+      "Nadie podía ver las bolsas ni oler el papel.",
+      "Ninguém podia ver as sacolas nem cheirar o papel."
+     ],
+     [
+      "Todos probaron en silencio, algo muy raro en esa mesa.",
+      "Todos provaram em silêncio, coisa muito rara naquela mesa."
+     ],
+     [
+      "El abuelo comió la número dos, volvió a comerla y cerró los ojos.",
+      "O avô comeu a número dois, comeu de novo e fechou os olhos."
+     ]
+    ]
+   },
+   {
+    "q": "abuelo",
+    "f": [
+     [
+      "Esta es la de verdad.",
+      "Essa é a de verdade."
+     ],
+     [
+      "Así las hacían cuando yo era joven.",
+      "Era assim que faziam quando eu era moço."
+     ],
+     [
+      "El que no esté de acuerdo, no sabe comer.",
+      "Quem não concordar não sabe comer."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Andrés levantó el plato y leyó el papel.",
+      "O Andrés levantou o prato e leu o papel."
+     ],
+     [
+      "Era la de la estación.",
+      "Era a da estação."
+     ],
+     [
+      "La madre se tapó la boca para no reírse.",
+      "A mãe tapou a boca para não rir."
+     ],
+     [
+      "El abuelo miró el plato durante un buen rato.",
+      "O avô ficou um bom tempo olhando o prato."
+     ]
+    ]
+   },
+   {
+    "q": "abuelo",
+    "f": [
+     [
+      "Ese día les salió bien por casualidad.",
+      "Nesse dia saiu bom por acaso."
+     ],
+     [
+      "Que no se repita.",
+      "Que não se repita."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "puesto",
+    "pt": "banca"
+   },
+   {
+    "t": "oler",
+    "pt": "cheirar"
+   },
+   {
+    "t": "rato",
+    "pt": "tempo"
+   },
+   {
+    "t": "casualidad",
+    "pt": "acaso"
+   },
+   {
+    "t": "tapó",
+    "pt": "tapou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué organiza Andrés la prueba?",
+    "o": [
+     "Para saber cuál cemita es la mejor",
+     "Para aprender a preparar cemitas",
+     "Para celebrar el cumpleaños del abuelo"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué critica el abuelo del puesto de la estación?",
+    "o": [
+     "Que la carne siempre está fría",
+     "Que usan mucho queso para esconder la carne",
+     "Que cobran demasiado caro"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo reacciona el abuelo al saber el resultado?",
+    "o": [
+     "Reconoce que estaba equivocado desde siempre",
+     "Se enoja con la madre y se va de la mesa",
+     "Busca una excusa para no cambiar de opinión"
+    ],
+    "c": 2,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-04",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "relato",
+  "titulo": "Los ángulos",
+  "titulo_pt": "Os ângulos",
+  "lugar": "Cusco",
+  "nomes": [
+   "Julieta"
+  ],
+  "vozes": {
+   "Julieta": "f",
+   "turista": "m",
+   "niño": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Julieta es guía en Cusco y tiene una opinión que no esconde.",
+      "A Julieta é guia em Cusco e tem uma opinião que não esconde."
+     ],
+     [
+      "Para ella, la gente viaja miles de kilómetros para mirar una pantalla.",
+      "Para ela, as pessoas viajam milhares de quilômetros para olhar uma tela."
+     ],
+     [
+      "Cuando su grupo llega a la piedra de los doce ángulos, todos levantan el teléfono.",
+      "Quando o grupo dela chega à pedra dos doze ângulos, todos levantam o celular."
+     ]
+    ]
+   },
+   {
+    "q": "Julieta",
+    "f": [
+     [
+      "Antes de la foto, les pido un minuto.",
+      "Antes da foto, peço um minuto a vocês."
+     ],
+     [
+      "Cuenten los ángulos con el dedo, sin tocar la piedra.",
+      "Contem os ângulos com o dedo, sem encostar na pedra."
+     ]
+    ]
+   },
+   {
+    "q": "turista",
+    "f": [
+     [
+      "Perdón, pero yo pienso que la foto sirve justamente para mirar después.",
+      "Desculpe, mas eu acho que a foto serve justamente para olhar depois."
+     ]
+    ]
+   },
+   {
+    "q": "Julieta",
+    "f": [
+     [
+      "Puede ser.",
+      "Pode ser."
+     ],
+     [
+      "¿Cuántas fotos de su último viaje ha vuelto a mirar?",
+      "Quantas fotos da sua última viagem o senhor voltou a olhar?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El hombre lo pensó y guardó el teléfono.",
+      "O homem pensou e guardou o celular."
+     ],
+     [
+      "El grupo empezó a contar en voz baja.",
+      "O grupo começou a contar em voz baixa."
+     ],
+     [
+      "Una señora llegó a once.",
+      "Uma senhora chegou a onze."
+     ],
+     [
+      "Dos muchachos llegaron a doce.",
+      "Dois rapazes chegaram a doze."
+     ],
+     [
+      "Un niño de ocho años levantó la mano.",
+      "Um menino de oito anos levantou a mão."
+     ]
+    ]
+   },
+   {
+    "q": "niño",
+    "f": [
+     [
+      "Son trece.",
+      "São treze."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Algunos se rieron, pero Julieta no.",
+      "Alguns riram, mas a Julieta não."
+     ],
+     [
+      "Se agachó a la altura del niño y le dijo: “A ver, muéstrame”.",
+      "Ela se abaixou na altura do menino e disse: “Deixa eu ver, me mostra”."
+     ],
+     [
+      "Él marcó cada punta, una por una, y al final tocó el aire junto a una esquina rota.",
+      "Ele marcou cada ponta, uma por uma, e no fim apontou o ar ao lado de um canto quebrado."
+     ],
+     [
+      "Julieta frunció la frente y volvió a empezar desde el primero.",
+      "A Julieta franziu a testa e recomeçou do primeiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pantalla",
+    "pt": "tela"
+   },
+   {
+    "t": "guardó",
+    "pt": "guardou"
+   },
+   {
+    "t": "agachó",
+    "pt": "abaixou"
+   },
+   {
+    "t": "frunció",
+    "pt": "franziu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué quiere Julieta que haga el grupo?",
+    "o": [
+     "Que no viaje tantos kilómetros",
+     "Que toque la piedra con cuidado",
+     "Que mire bien la piedra antes de fotografiarla"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Quién dice que hay trece ángulos?",
+    "o": [
+     "Un niño de ocho años",
+     "Una señora del grupo",
+     "El hombre del teléfono"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué Julieta vuelve a contar?",
+    "o": [
+     "Porque la señora contó mal en voz alta",
+     "Porque el niño la hizo dudar de lo que sabía",
+     "Porque quería ganar tiempo para las fotos"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-05",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "carta",
+  "titulo": "Sobre la pintura de la casa",
+  "titulo_pt": "Sobre a pintura da casa",
+  "lugar": "Iquique",
+  "nomes": [
+   "Hernán"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vecinos:",
+      "Vizinhos:"
+     ],
+     [
+      "El jueves no pude ir a la reunión, así que les dejo mi opinión por escrito.",
+      "Na quinta não pude ir à reunião, então deixo minha opinião por escrito."
+     ],
+     [
+      "Sé que la mayoría quiere pintar la casa de amarillo.",
+      "Sei que a maioria quer pintar a casa de amarelo."
+     ],
+     [
+      "Yo no estoy de acuerdo, y les explico por qué.",
+      "Eu não concordo, e explico por quê."
+     ],
+     [
+      "Nuestra casa es de madera y está en una calle antigua.",
+      "Nossa casa é de madeira e fica numa rua antiga."
+     ],
+     [
+      "Si cada uno elige el color que le gusta, en diez años la calle parecerá una caja de lápices.",
+      "Se cada um escolher a cor de que gosta, em dez anos a rua vai parecer uma caixa de lápis."
+     ],
+     [
+      "Propongo que antes de comprar la pintura busquemos el color original.",
+      "Proponho que, antes de comprar a tinta, a gente procure a cor original."
+     ],
+     [
+      "Para que no digan que solo critico, ayer raspé un pedazo junto a la ventana del segundo piso.",
+      "Para não dizerem que só critico, ontem raspei um pedaço ao lado da janela do segundo andar."
+     ],
+     [
+      "Debajo del blanco había verde.",
+      "Debaixo do branco tinha verde."
+     ],
+     [
+      "Debajo del verde, celeste.",
+      "Debaixo do verde, azul-claro."
+     ],
+     [
+      "Y debajo del celeste, la primera capa: amarillo.",
+      "E debaixo do azul-claro, a primeira camada: amarelo."
+     ],
+     [
+      "Un amarillo bien fuerte, casi como el del señor Rojas del primer piso.",
+      "Um amarelo bem forte, quase como o do seu Rojas, do primeiro andar."
+     ],
+     [
+      "Sigo creyendo que hay que respetar la historia.",
+      "Continuo achando que é preciso respeitar a história."
+     ],
+     [
+      "Solo que la historia, por lo visto, tiene mal gusto.",
+      "Só que a história, pelo visto, tem mau gosto."
+     ],
+     [
+      "Voy a votar que sí.",
+      "Vou votar que sim."
+     ],
+     [
+      "Por favor, no lo comenten en la escalera.",
+      "Por favor, não comentem na escada."
+     ],
+     [
+      "Hernán, departamento 2.",
+      "Hernán, apartamento 2."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "por lo visto",
+    "pt": "pelo visto"
+   },
+   {
+    "t": "madera",
+    "pt": "madeira"
+   },
+   {
+    "t": "raspé",
+    "pt": "raspei"
+   },
+   {
+    "t": "capa",
+    "pt": "camada"
+   },
+   {
+    "t": "celeste",
+    "pt": "azul-claro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué escribe Hernán?",
+    "o": [
+     "Sobre el arreglo de la escalera",
+     "Sobre el color de la casa",
+     "Sobre una ventana rota"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué color había en la primera capa?",
+    "o": [
+     "Amarillo",
+     "Celeste",
+     "Verde"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué Hernán cambia su voto?",
+    "o": [
+     "Porque los vecinos le pidieron que no discutiera",
+     "Porque el amarillo es el color más barato",
+     "Porque el color original es el que él rechazaba"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-06",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "instrucoes",
+  "titulo": "Noche de discusión",
+  "titulo_pt": "Noite de discussão",
+  "lugar": "La Habana",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En este café, los miércoles se discute.",
+      "Neste café, às quartas, se discute."
+     ],
+     [
+      "Las reglas son pocas y están para que mañana sigan saludándose.",
+      "As regras são poucas e existem para vocês continuarem se cumprimentando amanhã."
+     ],
+     [
+      "El tema de hoy: ¿el helado sabe mejor con calor o con fresco?",
+      "O tema de hoje: sorvete é mais gostoso no calor ou no fresquinho?"
+     ],
+     [
+      "Primero, cada persona tiene dos minutos para decir lo que piensa.",
+      "Primeiro, cada pessoa tem dois minutos para dizer o que pensa."
+     ],
+     [
+      "Puede empezar con “yo creo que” o “para mí”.",
+      "Pode começar com “eu acho que” ou “para mim”."
+     ],
+     [
+      "Segundo, antes de contestar, repita con sus palabras lo que dijo el otro.",
+      "Segundo, antes de responder, repita com suas palavras o que o outro disse."
+     ],
+     [
+      "Si él dice que no fue eso, escúchelo de nuevo.",
+      "Se ele disser que não foi isso, escute de novo."
+     ],
+     [
+      "Tercero, se puede decir “no estoy de acuerdo”, pero hay que añadir “porque”.",
+      "Terceiro, pode dizer “não concordo”, mas tem que completar com “porque”."
+     ],
+     [
+      "Gritar no cuenta como argumento.",
+      "Gritar não conta como argumento."
+     ],
+     [
+      "Golpear la mesa tampoco.",
+      "Bater na mesa também não."
+     ],
+     [
+      "Cuarto, cambiar de opinión no es perder.",
+      "Quarto, mudar de opinião não é perder."
+     ],
+     [
+      "Quien cambie de opinión recibe un aplauso.",
+      "Quem mudar de opinião ganha aplausos."
+     ],
+     [
+      "Al final votamos.",
+      "No fim a gente vota."
+     ],
+     [
+      "El grupo que pierda paga los helados, haga el tiempo que haga.",
+      "O grupo que perder paga os sorvetes, faça o tempo que fizer."
+     ],
+     [
+      "Si el café cierra, la discusión sigue en la acera, pero en voz baja.",
+      "Se o café fechar, a discussão continua na calçada, mas em voz baixa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "reglas",
+    "pt": "regras"
+   },
+   {
+    "t": "contestar",
+    "pt": "responder"
+   },
+   {
+    "t": "añadir",
+    "pt": "completar"
+   },
+   {
+    "t": "acera",
+    "pt": "calçada"
+   },
+   {
+    "t": "saludándose",
+    "pt": "se cumprimentando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué sirven estas reglas?",
+    "o": [
+     "Para discutir sin pelearse",
+     "Para vender más café los miércoles",
+     "Para elegir el mejor sabor de helado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hay que hacer antes de contestar?",
+    "o": [
+     "Esperar dos minutos en silencio",
+     "Pedir permiso con la mano",
+     "Repetir lo que dijo la otra persona"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué pasa con quien se deja convencer?",
+    "o": [
+     "Tiene que pagar los helados de todos",
+     "Lo aplauden, porque no se considera derrota",
+     "Queda fuera de la votación final"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "opiniao-b1-07",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "opiniao",
+  "genero": "entrevista",
+  "titulo": "El raspadero",
+  "titulo_pt": "O vendedor de raspado",
+  "lugar": "Managua",
+  "nomes": [
+   "Salvador"
+  ],
+  "vozes": {
+   "periodista": "f",
+   "Salvador": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Don Salvador, usted vende raspado desde hace veinte años.",
+      "Seu Salvador, o senhor vende raspado há vinte anos."
+     ],
+     [
+      "¿Qué piensa del calor?",
+      "O que pensa do calor?"
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "Pienso que es el mejor empleado que tengo.",
+      "Acho que é o melhor funcionário que eu tenho."
+     ],
+     [
+      "Trabaja todos los días y nunca me pide aumento.",
+      "Trabalha todos os dias e nunca me pede aumento."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Mucha gente dice que cada año hace más calor.",
+      "Muita gente diz que a cada ano faz mais calor."
+     ],
+     [
+      "¿Eso es bueno para usted?",
+      "Isso é bom para o senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "No crea.",
+      "Não pense."
+     ],
+     [
+      "Cuando hace demasiado, la gente no sale.",
+      "Quando faz calor demais, o povo não sai."
+     ],
+     [
+      "Para mí, el calor bueno es el que deja caminar.",
+      "Para mim, calor bom é o que deixa a gente caminhar."
+     ],
+     [
+      "Ahí salen los niños de la escuela, los taxistas y la señora del banco.",
+      "Aí aparecem as crianças da escola, os taxistas e a moça do banco."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Qué opina de las tiendas que venden helados con aire acondicionado?",
+      "O que acha das lojas que vendem sorvete com ar-condicionado?"
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "Está bien que existan.",
+      "Que bom que existem."
+     ],
+     [
+      "Pero allí nadie le pregunta por su mamá.",
+      "Mas lá ninguém pergunta pela sua mãe."
+     ],
+     [
+      "Aquí usted pide tamarindo y yo ya sé cómo le gusta.",
+      "Aqui você pede tamarindo e eu já sei como você gosta."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Última pregunta.",
+      "Última pergunta."
+     ],
+     [
+      "¿Cuál es su día preferido?",
+      "Qual é o seu dia preferido?"
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "Uno de lluvia fuerte, desde la mañana.",
+      "Um de chuva forte, desde de manhã."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿De lluvia?",
+      "De chuva?"
+     ],
+     [
+      "¿No pierde dinero?",
+      "O senhor não perde dinheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Salvador",
+    "f": [
+     [
+      "Todo.",
+      "Tudo."
+     ],
+     [
+      "Pero duermo hasta las once, y eso tampoco se vende en ninguna parte.",
+      "Mas durmo até as onze, e isso também não se vende em lugar nenhum."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "raspado",
+    "pt": "raspadinha"
+   },
+   {
+    "t": "empleado",
+    "pt": "funcionário"
+   },
+   {
+    "t": "demasiado",
+    "pt": "demais"
+   },
+   {
+    "t": "en ninguna parte",
+    "pt": "em lugar nenhum"
+   },
+   {
+    "t": "lluvia",
+    "pt": "chuva"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué habla la entrevista?",
+    "o": [
+     "De cómo preparar raspados en casa",
+     "Del cierre de las heladerías con aire acondicionado",
+     "De lo que piensa un vendedor sobre su trabajo y el calor"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué el calor excesivo no le conviene?",
+    "o": [
+     "Porque el hielo se derrite pronto",
+     "Porque la gente se queda en casa",
+     "Porque sube el precio del azúcar"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué valora Salvador además del dinero?",
+    "o": [
+     "El trato cercano y el descanso",
+     "La competencia con las tiendas grandes",
+     "Los días de mucho calor sin clientes"
+    ],
+    "c": 0,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-01",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "noticia",
+  "titulo": "Un pasajero de cien kilos",
+  "titulo_pt": "Um passageiro de cem quilos",
+  "lugar": "Iquique",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Un lobo marino pasó la mañana del martes dormido en un paradero de micros, cerca de Cavancha.",
+      "Um lobo-marinho passou a manhã de terça dormindo num ponto de ônibus, perto de Cavancha."
+     ],
+     [
+      "Según los vecinos, llegó antes de las siete.",
+      "Segundo os vizinhos, chegou antes das sete."
+     ],
+     [
+      "“Pensé que era un saco de ropa, hasta que roncó”, contó la señora del kiosco.",
+      "“Achei que era um saco de roupa, até que ele roncou”, contou a senhora da banca."
+     ],
+     [
+      "El animal ocupaba el banco entero y parte de la vereda.",
+      "O bicho ocupava o banco inteiro e parte da calçada."
+     ],
+     [
+      "La municipalidad informó que no estaba herido.",
+      "A prefeitura informou que ele não estava ferido."
+     ],
+     [
+      "Un funcionario pidió distancia: diez metros como mínimo.",
+      "Um funcionário pediu distância: dez metros no mínimo."
+     ],
+     [
+      "La gente contestó sacando fotos desde donde pudo.",
+      "O povo respondeu tirando fotos de onde dava."
+     ],
+     [
+      "El problema era la micro de la línea tres, que para justo ahí.",
+      "O problema era o ônibus da linha três, que para bem ali."
+     ],
+     [
+      "El chofer decidió detenerse media cuadra antes durante toda la mañana.",
+      "O motorista resolveu parar meia quadra antes a manhã inteira."
+     ],
+     [
+      "Puso un cartel de cartón: “Paradero ocupado”.",
+      "Colocou um cartaz de papelão: “Ponto ocupado”."
+     ],
+     [
+      "Cerca del mediodía, el lobo levantó la cabeza, miró la fila y bostezó.",
+      "Perto do meio-dia, o lobo-marinho levantou a cabeça, olhou a fila e bocejou."
+     ],
+     [
+      "Después cruzó la calle, sin apuro, y volvió al agua.",
+      "Depois atravessou a rua, sem pressa, e voltou para a água."
+     ],
+     [
+      "Los vecinos dicen que no es la primera vez y que probablemente regrese el viernes.",
+      "Os vizinhos dizem que não é a primeira vez e que provavelmente ele volta na sexta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lobo marino",
+    "pt": "lobo-marinho"
+   },
+   {
+    "t": "micros",
+    "pt": "ônibus"
+   },
+   {
+    "t": "vereda",
+    "pt": "calçada"
+   },
+   {
+    "t": "herido",
+    "pt": "ferido"
+   },
+   {
+    "t": "bostezó",
+    "pt": "bocejou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Cuál es la noticia?",
+    "o": [
+     "Un chofer se quedó dormido en su micro",
+     "Un lobo marino ocupó un paradero de micros",
+     "La municipalidad cerró la playa de Cavancha"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hizo el chofer de la línea tres?",
+    "o": [
+     "Llamó a los bomberos",
+     "Tocó la bocina para despertar al animal",
+     "Paró media cuadra antes"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se puede entender sobre el animal?",
+    "o": [
+     "Estaba sano y solo quería descansar",
+     "Estaba lastimado y por eso no se movía",
+     "Buscaba comida en el kiosco"
+    ],
+    "c": 0,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-02",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "dialogo",
+  "titulo": "La calle cerrada",
+  "titulo_pt": "A rua fechada",
+  "lugar": "Managua",
+  "nomes": [
+   "Nelson",
+   "Dalia"
+  ],
+  "vozes": {
+   "Nelson": "m",
+   "Dalia": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Amor, mañana cierran la calle.",
+      "Amor, amanhã vão fechar a rua."
+     ],
+     [
+      "No saqués el carro tarde.",
+      "Não tire o carro tarde."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "¿Quién te dijo?",
+      "Quem te disse?"
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Lo escuché en la radio.",
+      "Ouvi no rádio."
+     ],
+     [
+      "Bueno, mi primo lo escuchó.",
+      "Quer dizer, meu primo ouviu."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "¿Qué calle van a cerrar exactamente?",
+      "Que rua vão fechar, exatamente?"
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "La nuestra, creo.",
+      "A nossa, acho."
+     ],
+     [
+      "Dijo “cerca de la rotonda”.",
+      "Ele disse “perto da rotatória”."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "Hay cuatro rotondas.",
+      "Tem quatro rotatórias."
+     ],
+     [
+      "¿Y para qué la cierran?",
+      "E vão fechar para quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Para cambiar unas tuberías.",
+      "Para trocar uns canos."
+     ],
+     [
+      "O para una feria.",
+      "Ou para uma feira."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "No es lo mismo.",
+      "Não é a mesma coisa."
+     ],
+     [
+      "En la feria se come.",
+      "Na feira se come."
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Ahora mismo le escribo a mi primo.",
+      "Vou escrever agora mesmo para o meu primo."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "Mejor mirá la página de la alcaldía.",
+      "Melhor olhar a página da prefeitura."
+     ],
+     [
+      "Ahí ponen el día y la hora.",
+      "Lá colocam o dia e a hora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Nelson buscó un rato en el teléfono.",
+      "O Nelson procurou um tempo no celular."
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "Dice que habrá trabajos en las tuberías, desde el martes a las seis.",
+      "Diz que vai ter obra nos canos, a partir de terça às seis."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "¿El martes?",
+      "Terça?"
+     ],
+     [
+      "Hoy es lunes.",
+      "Hoje é segunda."
+     ]
+    ]
+   },
+   {
+    "q": "Nelson",
+    "f": [
+     [
+      "El aviso es de la semana pasada.",
+      "O aviso é da semana passada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En ese momento se oyó una máquina enorme.",
+      "Nesse momento se ouviu uma máquina enorme."
+     ],
+     [
+      "Dalia se asomó a la puerta y vio un hueco justo delante del carro.",
+      "A Dalia olhou pela porta e viu um buraco bem na frente do carro."
+     ]
+    ]
+   },
+   {
+    "q": "Dalia",
+    "f": [
+     [
+      "Contale a tu primo que la noticia ya llegó.",
+      "Conta para o seu primo que a notícia já chegou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "rotonda",
+    "pt": "rotatória"
+   },
+   {
+    "t": "tuberías",
+    "pt": "canos"
+   },
+   {
+    "t": "alcaldía",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "asomó",
+    "pt": "olhou pela porta"
+   },
+   {
+    "t": "hueco",
+    "pt": "buraco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué noticia hablan Nelson y Dalia?",
+    "o": [
+     "Sobre el cierre de una calle",
+     "Sobre una feria de comida",
+     "Sobre el precio de la gasolina"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Dónde encuentran la información segura?",
+    "o": [
+     "En un programa de radio",
+     "En la página de la alcaldía",
+     "En un mensaje del primo"
+    ],
+    "c": 1,
+    "onde": 15
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué descubren sobre el día?",
+    "o": [
+     "La obra empieza el martes que viene",
+     "La obra se suspendió por la feria",
+     "El martes del aviso fue la semana pasada y la obra ya empezó"
+    ],
+    "c": 2,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-03",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "dialogo",
+  "titulo": "La llama del banco",
+  "titulo_pt": "A lhama do banco",
+  "lugar": "Cusco",
+  "nomes": [
+   "Eugenia",
+   "Raúl"
+  ],
+  "vozes": {
+   "Eugenia": "f",
+   "Raúl": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "¿Ya te enteraste?",
+      "Já soube?"
+     ],
+     [
+      "Una llama entró en el banco de la plaza.",
+      "Uma lhama entrou no banco da praça."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Una llama?",
+      "Uma lhama?"
+     ],
+     [
+      "¿De dónde sacaste eso?",
+      "De onde você tirou isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "Lo cuenta el diario de hoy, con foto.",
+      "O jornal de hoje conta, com foto."
+     ],
+     [
+      "Fue ayer, a las once.",
+      "Foi ontem, às onze."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Y qué hizo?",
+      "E o que ela fez?"
+     ],
+     [
+      "¿Sacó plata?",
+      "Sacou dinheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "Se paró en la fila de atención preferencial.",
+      "Ficou na fila do atendimento preferencial."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "Qué educada.",
+      "Que educada."
+     ],
+     [
+      "¿De quién era?",
+      "De quem era?"
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "De una señora que cobra por las fotos con turistas.",
+      "De uma senhora que cobra por fotos com turistas."
+     ],
+     [
+      "La dejó afuera, atada, y se soltó.",
+      "Ela deixou a lhama do lado de fora, amarrada, e ela se soltou."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Alguien salió herido?",
+      "Alguém se machucou?"
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "Nadie.",
+      "Ninguém."
+     ],
+     [
+      "El guardia quiso empujarla y ella le escupió.",
+      "O guarda quis empurrar e ela cuspiu nele."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "Eso ya me parece más normal.",
+      "Isso já me parece mais normal."
+     ],
+     [
+      "¿Y cómo la sacaron?",
+      "E como tiraram ela de lá?"
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "La dueña llegó con una bolsa de pasto.",
+      "A dona chegou com um saco de capim."
+     ],
+     [
+      "Según el diario, la llama salió sola, detrás de ella.",
+      "Segundo o jornal, a lhama saiu sozinha, atrás dela."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "¿Cuánto tiempo estuvo adentro?",
+      "Quanto tempo ficou lá dentro?"
+     ]
+    ]
+   },
+   {
+    "q": "Eugenia",
+    "f": [
+     [
+      "Cuarenta minutos.",
+      "Quarenta minutos."
+     ],
+     [
+      "Y esto es lo mejor: un cliente declaró que no se movió nadie de la fila.",
+      "E o melhor é isto: um cliente declarou que ninguém saiu da fila."
+     ]
+    ]
+   },
+   {
+    "q": "Raúl",
+    "f": [
+     [
+      "Claro.",
+      "Claro."
+     ],
+     [
+      "Si me muevo, pierdo el turno.",
+      "Se eu saio, perco a vez."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "llama",
+    "pt": "lhama"
+   },
+   {
+    "t": "plata",
+    "pt": "dinheiro"
+   },
+   {
+    "t": "atada",
+    "pt": "amarrada"
+   },
+   {
+    "t": "escupió",
+    "pt": "cuspiu"
+   },
+   {
+    "t": "turno",
+    "pt": "vez"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué pasó, según el diario?",
+    "o": [
+     "Una turista perdió dinero en la plaza",
+     "Un banco cerró por una pelea",
+     "Una llama entró en un banco"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo salió la llama?",
+    "o": [
+     "Siguiendo a su dueña, que traía pasto",
+     "Empujada por el guardia del banco",
+     "Cargada por varios clientes"
+    ],
+    "c": 0,
+    "onde": 19
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué explica la broma final de Raúl?",
+    "o": [
+     "Que Raúl trabaja en ese mismo banco",
+     "Que la gente no quiso perder su lugar en la fila",
+     "Que la llama fue atendida antes que todos"
+    ],
+    "c": 1,
+    "onde": 22
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-04",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "relato",
+  "titulo": "Las noticias de la mañana",
+  "titulo_pt": "As notícias da manhã",
+  "lugar": "La Habana",
+  "nomes": [
+   "Enrique",
+   "Marta"
+  ],
+  "vozes": {
+   "Enrique": "m",
+   "Marta": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Desde que Marta se operó de la vista, Enrique le lee el periódico en el portal.",
+      "Desde que a Marta operou a vista, o Enrique lê o jornal para ela na varanda."
+     ],
+     [
+      "Él quiere leerlo entero y ella no tiene paciencia.",
+      "Ele quer ler tudo e ela não tem paciência."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "No me leas todo.",
+      "Não me leia tudo."
+     ],
+     [
+      "Dime quién, qué y dónde.",
+      "Me diga quem, o quê e onde."
+     ]
+    ]
+   },
+   {
+    "q": "Enrique",
+    "f": [
+     [
+      "Bien.",
+      "Certo."
+     ],
+     [
+      "Unos estudiantes, un mural, en la escuela de la calle Línea.",
+      "Uns estudantes, um mural, na escola da rua Línea."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "¿Y quién lo dice?",
+      "E quem disse isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Enrique",
+    "f": [
+     [
+      "El director de la escuela.",
+      "O diretor da escola."
+     ],
+     [
+      "Cuenta que van a terminarlo en mayo.",
+      "Ele conta que vão terminar em maio."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Eso sí es una noticia.",
+      "Isso, sim, é notícia."
+     ],
+     [
+      "Otra.",
+      "Outra."
+     ]
+    ]
+   },
+   {
+    "q": "Enrique",
+    "f": [
+     [
+      "La panadería de la esquina va a abrir más tarde, según un cartel.",
+      "A padaria da esquina vai abrir mais tarde, segundo um cartaz."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Eso no es noticia, es un disgusto.",
+      "Isso não é notícia, é um desgosto."
+     ],
+     [
+      "Otra.",
+      "Outra."
+     ]
+    ]
+   },
+   {
+    "q": "Enrique",
+    "f": [
+     [
+      "Aquí hay una.",
+      "Aqui tem uma."
+     ],
+     [
+      "Un pelícano se posó en la ventanilla de una guagua.",
+      "Um pelicano pousou na janela de um ônibus."
+     ],
+     [
+      "Fue en el Malecón.",
+      "Foi no Malecón."
+     ],
+     [
+      "Lo cuenta un pasajero.",
+      "Quem conta é um passageiro."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "¿Y nadie más lo vio?",
+      "E ninguém mais viu?"
+     ],
+     [
+      "Para mí, con un solo testigo no alcanza.",
+      "Para mim, uma testemunha só não basta."
+     ]
+    ]
+   },
+   {
+    "q": "Enrique",
+    "f": [
+     [
+      "Hay foto.",
+      "Tem foto."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Entonces descríbela.",
+      "Então descreva a foto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Enrique acercó el papel a los ojos, se puso los espejuelos y se quedó pensando.",
+      "O Enrique aproximou o jornal dos olhos, pôs os óculos e ficou pensando."
+     ]
+    ]
+   },
+   {
+    "q": "Enrique",
+    "f": [
+     [
+      "Se ve la guagua.",
+      "Dá para ver o ônibus."
+     ],
+     [
+      "El pelícano puede ser esa mancha.",
+      "O pelicano pode ser aquela mancha."
+     ]
+    ]
+   },
+   {
+    "q": "Marta",
+    "f": [
+     [
+      "Mejor léeme la pelota.",
+      "Melhor ler o beisebol para mim."
+     ],
+     [
+      "¿Quién ganó anoche?",
+      "Quem ganhou ontem?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "portal",
+    "pt": "varanda"
+   },
+   {
+    "t": "guagua",
+    "pt": "ônibus"
+   },
+   {
+    "t": "testigo",
+    "pt": "testemunha"
+   },
+   {
+    "t": "espejuelos",
+    "pt": "óculos"
+   },
+   {
+    "t": "pelota",
+    "pt": "beisebol"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué hacen Enrique y Marta?",
+    "o": [
+     "Preparan un mural para la escuela",
+     "Comentan las noticias del periódico",
+     "Esperan una guagua en el Malecón"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Quién cuenta la noticia del mural?",
+    "o": [
+     "El director de la escuela",
+     "Un pasajero de la guagua",
+     "La empresa eléctrica"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se puede pensar de la foto del pelícano?",
+    "o": [
+     "Que es la mejor del periódico",
+     "Que la sacó el director",
+     "Que no prueba gran cosa"
+    ],
+    "c": 2,
+    "onde": 24
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-05",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "relato",
+  "titulo": "La olla que creció",
+  "titulo_pt": "A panela que cresceu",
+  "lugar": "Puebla",
+  "nomes": [
+   "Griselda"
+  ],
+  "vozes": {
+   "Griselda": "f",
+   "vecina": "f",
+   "hija": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La noticia empezó el lunes en la tortillería.",
+      "A notícia começou na segunda, na loja de tortillas."
+     ],
+     [
+      "Griselda contó que en su pueblo habían preparado mole para la fiesta, en una olla grande.",
+      "A Griselda contou que no povoado dela tinham preparado mole para a festa, numa panela grande."
+     ],
+     [
+      "El martes, en el mercado, la olla ya era enorme.",
+      "Na terça, no mercado, a panela já era enorme."
+     ],
+     [
+      "El miércoles, el panadero juraba que revolvían el mole con un remo.",
+      "Na quarta, o padeiro jurava que mexiam o mole com um remo."
+     ],
+     [
+      "El jueves, una vecina llegó corriendo a casa de Griselda.",
+      "Na quinta, uma vizinha chegou correndo à casa da Griselda."
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "¿Sabes lo que dicen?",
+      "Sabe o que estão dizendo?"
+     ],
+     [
+      "Que en un pueblo un señor se cayó dentro del mole.",
+      "Que num povoado um homem caiu dentro do mole."
+     ]
+    ]
+   },
+   {
+    "q": "Griselda",
+    "f": [
+     [
+      "¿En qué pueblo?",
+      "Em que povoado?"
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "No sé.",
+      "Não sei."
+     ],
+     [
+      "Me lo dijo una persona muy seria.",
+      "Quem me contou foi uma pessoa muito séria."
+     ]
+    ]
+   },
+   {
+    "q": "Griselda",
+    "f": [
+     [
+      "¿Y quién se lo dijo a esa persona?",
+      "E quem contou para essa pessoa?"
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "Otra persona seria.",
+      "Outra pessoa séria."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Entonces la hija de Griselda sacó el teléfono.",
+      "Então a filha da Griselda pegou o celular."
+     ]
+    ]
+   },
+   {
+    "q": "hija",
+    "f": [
+     [
+      "Miren, esta es la olla.",
+      "Olhem, esta é a panela."
+     ],
+     [
+      "La foto es mía, del domingo.",
+      "A foto é minha, de domingo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Era una olla grande de barro, sin remo y sin señor.",
+      "Era uma panela grande de barro, sem remo e sem homem nenhum."
+     ],
+     [
+      "La vecina la miró con cara de decepción.",
+      "A vizinha olhou com cara de decepção."
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "Bueno.",
+      "Está bem."
+     ],
+     [
+      "Pero eso no se lo cuentes a nadie.",
+      "Mas não conte isso para ninguém."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "olla",
+    "pt": "panela"
+   },
+   {
+    "t": "revolvían",
+    "pt": "mexiam"
+   },
+   {
+    "t": "pueblo",
+    "pt": "povoado"
+   },
+   {
+    "t": "se cayó",
+    "pt": "caiu"
+   },
+   {
+    "t": "vecina",
+    "pt": "vizinha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué le pasa a la noticia del mole?",
+    "o": [
+     "Cambia cada vez que alguien la repite",
+     "Sale publicada en un periódico",
+     "Se olvida antes del miércoles"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo demuestra la hija lo que pasó?",
+    "o": [
+     "Con una carta del panadero",
+     "Con un video de la televisión",
+     "Con una foto que ella sacó"
+    ],
+    "c": 2,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué la vecina queda decepcionada?",
+    "o": [
+     "No la invitaron a comer el mole",
+     "La verdad es mucho menos divertida que el rumor",
+     "La olla de la foto es de otra familia"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-06",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "mensagem",
+  "titulo": "El faro cierra",
+  "titulo_pt": "O farol fecha",
+  "lugar": "Colonia del Sacramento",
+  "nomes": [
+   "Clara",
+   "Tobías"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tobías, malas noticias para tu visita.",
+      "Tobías, más notícias para a sua visita."
+     ],
+     [
+      "La intendencia avisó hoy que el faro va a cerrar por obras.",
+      "A prefeitura avisou hoje que o farol vai fechar para obras."
+     ],
+     [
+      "Sale en la radio local y también hay un cartel en la puerta.",
+      "Saiu na rádio local e também tem um cartaz na porta."
+     ],
+     [
+      "Cierra del lunes diez al viernes veintiocho, justo cuando vas a estar acá.",
+      "Fecha de segunda, dia dez, até sexta, dia vinte e oito, bem quando você vai estar aqui."
+     ],
+     [
+      "Dicen que la escalera necesita arreglos y que no hay riesgo para las casas de al lado.",
+      "Dizem que a escada precisa de conserto e que não há risco para as casas vizinhas."
+     ],
+     [
+      "Ya sé que venías por la vista desde arriba.",
+      "Sei que você vinha pela vista lá de cima."
+     ],
+     [
+      "Yo también quería subir con vos.",
+      "Eu também queria subir com você."
+     ],
+     [
+      "Pregunté si se puede entrar el domingo nueve y me dijeron que sí, hasta las seis.",
+      "Perguntei se dá para entrar no domingo, dia nove, e disseram que sim, até as seis."
+     ],
+     [
+      "Tu barco llega a las siete.",
+      "O seu barco chega às sete."
+     ],
+     [
+      "Si tomás el de las tres, llegamos corriendo.",
+      "Se você pegar o das três, a gente chega correndo."
+     ],
+     [
+      "Si no podés, no te preocupes: el sol se pone igual desde el muelle.",
+      "Se não puder, não se preocupe: o sol se põe do mesmo jeito visto do cais."
+     ],
+     [
+      "Contestame antes del viernes, así cambio el asado de hora.",
+      "Me responde antes de sexta, que aí eu mudo o horário do churrasco."
+     ],
+     [
+      "Un abrazo, Clara.",
+      "Um abraço, Clara."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "intendencia",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "muelle",
+    "pt": "cais"
+   },
+   {
+    "t": "arreglos",
+    "pt": "conserto"
+   },
+   {
+    "t": "riesgo",
+    "pt": "risco"
+   },
+   {
+    "t": "asado",
+    "pt": "churrasco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué noticia le da Clara a Tobías?",
+    "o": [
+     "Que el barco no va a salir esa semana",
+     "Que la casa de ella está en obras",
+     "Que el faro va a estar cerrado durante su visita"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Hasta qué hora se puede entrar el domingo nueve?",
+    "o": [
+     "Hasta las siete",
+     "Hasta las seis",
+     "Hasta las tres"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué le propone tomar el barco de las tres?",
+    "o": [
+     "Con el de las siete el faro ya estará cerrado",
+     "El de las siete no funciona los domingos",
+     "Quiere que llegue a tiempo para el asado"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "noticias-b1-07",
+  "nivel": "B1",
+  "tema": "viagem-e-cultura",
+  "capacidade": "noticias",
+  "genero": "aviso",
+  "titulo": "Noticias del edificio y del barrio",
+  "titulo_pt": "Notícias do prédio e do bairro",
+  "lugar": "Bucaramanga",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Resumen de la semana, para quien no pudo ir a la junta.",
+      "Resumo da semana, para quem não pôde ir à reunião."
+     ],
+     [
+      "Primero: el parque de la esquina vuelve a abrir el sábado, según informó la alcaldía.",
+      "Primeiro: a praça da esquina reabre no sábado, segundo informou a prefeitura."
+     ],
+     [
+      "Habrá música a las cuatro y obleas de la señora Ana.",
+      "Vai ter música às quatro e obleas da dona Ana."
+     ],
+     [
+      "Segundo: el jueves no habrá agua de ocho a doce en toda la cuadra.",
+      "Segundo: na quinta não vai ter água das oito ao meio-dia na quadra inteira."
+     ],
+     [
+      "Lo confirmó la empresa por teléfono.",
+      "A empresa confirmou por telefone."
+     ],
+     [
+      "Llenen sus baldes el miércoles.",
+      "Encham os baldes na quarta."
+     ],
+     [
+      "Tercero: sobre la iguana del parqueadero, hay dos versiones.",
+      "Terceiro: sobre a iguana da garagem, há duas versões."
+     ],
+     [
+      "El portero dice que ya se fue.",
+      "O porteiro diz que ela já foi embora."
+     ],
+     [
+      "La señora del quinto dice que la vio ayer.",
+      "A senhora do quinto diz que a viu ontem."
+     ],
+     [
+      "Cuarto: necesitamos voluntarios para regar los árboles nuevos.",
+      "Quarto: precisamos de voluntários para regar as árvores novas."
+     ],
+     [
+      "Hasta ahora se ha apuntado una sola persona, y tiene seis años.",
+      "Até agora só uma pessoa se inscreveu, e tem seis anos."
+     ],
+     [
+      "Quien quiera ayudarla, escriba su nombre aquí abajo.",
+      "Quem quiser ajudar, escreva o nome aqui embaixo."
+     ],
+     [
+      "Quinto: los sábados habrá cambio de libros en la portería.",
+      "Quinto: aos sábados vai ter troca de livros na portaria."
+     ],
+     [
+      "Traiga uno que ya haya leído y llévese otro.",
+      "Traga um que você já leu e leve outro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "junta",
+    "pt": "reunião"
+   },
+   {
+    "t": "llenen",
+    "pt": "encham"
+   },
+   {
+    "t": "parqueadero",
+    "pt": "garagem"
+   },
+   {
+    "t": "se ha apuntado",
+    "pt": "se inscreveu"
+   },
+   {
+    "t": "llévese",
+    "pt": "leve"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué es este texto?",
+    "o": [
+     "Una invitación a una fiesta privada",
+     "Un resumen de novedades para los vecinos",
+     "Una queja contra la empresa de agua"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué recomiendan hacer el miércoles?",
+    "o": [
+     "Regar los árboles nuevos",
+     "Ir a la junta del edificio",
+     "Guardar agua en baldes"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se puede saber sobre la iguana?",
+    "o": [
+     "No está claro si sigue en el edificio",
+     "El portero la sacó del parqueadero",
+     "La señora del quinto la cuida en su casa"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ }
+]

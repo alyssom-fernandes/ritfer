@@ -1,0 +1,821 @@
+[
+ {
+  "id": "argumentar-b2-01",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "carta",
+  "titulo": "Los domingos sin autos",
+  "titulo_pt": "Os domingos sem carros",
+  "lugar": "Guadalajara",
+  "nomes": [
+   "Blanca"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "A la junta de vecinos de la colonia:",
+      "À associação de moradores do bairro:"
+     ],
+     [
+      "Sé que en la próxima reunión van a votar si la calle vuelve a abrirse a los autos los domingos.",
+      "Sei que na próxima reunião vão votar se a rua volta a ser aberta aos carros aos domingos."
+     ],
+     [
+      "Antes de que levanten la mano, quiero pedirles que la dejemos cerrada.",
+      "Antes que levantem a mão, quero pedir que a gente a deixe fechada."
+     ],
+     [
+      "No les escribo de memoria.",
+      "Não escrevo de cabeça."
+     ],
+     [
+      "Durante seis domingos me senté en la banqueta con un cuaderno y conté lo que pasaba.",
+      "Durante seis domingos me sentei na calçada com um caderno e contei o que acontecia."
+     ],
+     [
+      "Con la calle cerrada, entre las diez y las dos, anoté en promedio ciento cuarenta personas a pie, en bici o en patines.",
+      "Com a rua fechada, entre dez e duas, anotei em média cento e quarenta pessoas a pé, de bicicleta ou de patins."
+     ],
+     [
+      "El domingo que la abrieron por obras, fueron veintitrés.",
+      "No domingo em que a abriram por causa de obras, foram vinte e três."
+     ],
+     [
+      "También pregunté a los comerciantes.",
+      "Também perguntei aos comerciantes."
+     ],
+     [
+      "La señora de las nieves vende el doble; el de la refaccionaria, en cambio, asegura que vende menos, porque sus clientes no encuentran dónde estacionar.",
+      "A senhora dos sorvetes vende o dobro; o da loja de autopeças, ao contrário, garante que vende menos, porque os clientes não acham onde estacionar."
+     ],
+     [
+      "Tiene razón, y sería deshonesto de mi parte esconderlo.",
+      "Ele tem razão, e seria desonesto da minha parte esconder isso."
+     ],
+     [
+      "Tampoco voy a decir que no hay ruido: hay un señor con bocina que yo misma apagaría con gusto.",
+      "Também não vou dizer que não há barulho: tem um senhor com caixa de som que eu mesma desligaria com prazer."
+     ],
+     [
+      "Sin embargo, esos problemas se arreglan sin devolver la calle a los autos.",
+      "Porém, esses problemas se resolvem sem devolver a rua aos carros."
+     ],
+     [
+      "Se puede reservar la esquina para que carguen los clientes de la refaccionaria y poner un horario a las bocinas.",
+      "Dá para reservar a esquina para os clientes da autopeças carregarem e estabelecer um horário para as caixas de som."
+     ],
+     [
+      "Lo que no se puede arreglar es que un niño de este barrio no tenga otro lugar donde aprender a andar en bicicleta.",
+      "O que não se resolve é uma criança deste bairro não ter outro lugar onde aprender a andar de bicicleta."
+     ],
+     [
+      "El parque más cercano está a cuarenta minutos en camión.",
+      "O parque mais próximo fica a quarenta minutos de ônibus."
+     ],
+     [
+      "Si creen que exagero, vengan el domingo a las once y contamos juntos.",
+      "Se acham que estou exagerando, venham no domingo às onze e a gente conta junto."
+     ],
+     [
+      "Yo pongo las sillas.",
+      "Eu levo as cadeiras."
+     ],
+     [
+      "Atentamente,",
+      "Atenciosamente,"
+     ],
+     [
+      "Blanca, del número 48.",
+      "Blanca, do número 48."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "junta",
+    "pt": "associação"
+   },
+   {
+    "t": "banqueta",
+    "pt": "calçada"
+   },
+   {
+    "t": "promedio",
+    "pt": "média"
+   },
+   {
+    "t": "refaccionaria",
+    "pt": "loja de autopeças"
+   },
+   {
+    "t": "ruido",
+    "pt": "barulho"
+   },
+   {
+    "t": "bocina",
+    "pt": "caixa de som"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende la carta?",
+    "o": [
+     "Que se abra un parque nuevo en la colonia",
+     "Que se prohíban los comercios ruidosos",
+     "Que la calle siga sin autos los domingos"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo consiguió Blanca sus cifras?",
+    "o": [
+     "Contando ella misma durante varias semanas",
+     "Pidiendo un informe a la junta de vecinos",
+     "Revisando las ventas de la refaccionaria"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué postura toma ante las quejas?",
+    "o": [
+     "Las niega porque el comerciante exagera sus pérdidas",
+     "Las reconoce y propone soluciones que no cambian lo principal",
+     "Las acepta y sugiere abrir la calle a ciertas horas"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-02",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "dialogo",
+  "titulo": "Lejos o en el centro",
+  "titulo_pt": "Longe ou no centro",
+  "lugar": "Quito",
+  "nomes": [
+   "Elías",
+   "Débora"
+  ],
+  "vozes": {
+   "Elías": "m",
+   "Débora": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "Sigo sin entender por qué te fuiste a vivir a Calderón.",
+      "Continuo sem entender por que você foi morar em Calderón."
+     ],
+     [
+      "Pasas tres horas al día en el bus.",
+      "Você passa três horas por dia no ônibus."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Dos y media, y sentada, porque subo en la primera parada.",
+      "Duas e meia, e sentada, porque pego no primeiro ponto."
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "Sentada o parada, es tiempo que no vuelve.",
+      "Sentada ou em pé, é um tempo que não volta."
+     ],
+     [
+      "Yo vivo en el centro y llego al trabajo caminando en diez minutos.",
+      "Eu moro no centro e chego ao trabalho andando em dez minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Y vives en un cuarto donde la cama toca la cocina.",
+      "E mora num quarto em que a cama encosta na cozinha."
+     ],
+     [
+      "Con lo mismo que pagas tú, yo tengo dos cuartos, patio y un árbol de limón.",
+      "Com o mesmo que você paga, eu tenho dois quartos, quintal e um limoeiro."
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "¿Y cuándo lo disfrutas?",
+      "E quando você aproveita?"
+     ],
+     [
+      "Sales de noche y regresas de noche.",
+      "Sai de noite e volta de noite."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "De lunes a viernes, poco, te lo reconozco.",
+      "De segunda a sexta, pouco, reconheço."
+     ],
+     [
+      "Pero en el bus he terminado once libros este año.",
+      "Mas no ônibus terminei onze livros este ano."
+     ],
+     [
+      "¿Cuántos llevas tú en tus diez minutos?",
+      "Quantos você leu nos seus dez minutos?"
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "Ese es un golpe bajo.",
+      "Isso é golpe baixo."
+     ],
+     [
+      "Aun así, si hay paro o se daña una vía, tú no llegas.",
+      "Mesmo assim, se houver greve ou der problema na estrada, você não chega."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Eso pasa dos o tres veces al año.",
+      "Isso acontece duas ou três vezes por ano."
+     ],
+     [
+      "En cambio, a ti te despiertan los camiones todas las madrugadas.",
+      "Já você é acordado pelos caminhões toda madrugada."
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "Uno se acostumbra.",
+      "A gente se acostuma."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Las ojeras no dicen lo mismo.",
+      "As olheiras não dizem a mesma coisa."
+     ],
+     [
+      "Mira, no digo que mi forma de vivir sirva para todos.",
+      "Olha, não estou dizendo que o meu jeito de viver sirva para todo mundo."
+     ],
+     [
+      "Si tuviera que cuidar a alguien en el centro, me mudaba mañana mismo.",
+      "Se eu tivesse que cuidar de alguém no centro, me mudava amanhã mesmo."
+     ],
+     [
+      "Digo que la distancia no se mide solo en minutos.",
+      "Digo que distância não se mede só em minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "¿Y en qué se mide, según tú?",
+      "E se mede em quê, segundo você?"
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "En cómo llegas a tu casa: yo abro la puerta y huele a tierra, no a fritura ajena.",
+      "No jeito que você chega em casa: eu abro a porta e sinto cheiro de terra, não da fritura dos outros."
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "Habría que verlo.",
+      "Só vendo."
+     ]
+    ]
+   },
+   {
+    "q": "Débora",
+    "f": [
+     [
+      "Ven el sábado.",
+      "Vem no sábado."
+     ],
+     [
+      "Hay parrillada.",
+      "Tem churrasco."
+     ]
+    ]
+   },
+   {
+    "q": "Elías",
+    "f": [
+     [
+      "Voy, pero salgo al mediodía, cuando no haya tráfico.",
+      "Eu vou, mas saio ao meio-dia, quando não tiver trânsito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "paro",
+    "pt": "paralisação"
+   },
+   {
+    "t": "vía",
+    "pt": "via, estrada"
+   },
+   {
+    "t": "disfrutas",
+    "pt": "aproveita"
+   },
+   {
+    "t": "ojeras",
+    "pt": "olheiras"
+   },
+   {
+    "t": "ajena",
+    "pt": "dos outros"
+   },
+   {
+    "t": "parrillada",
+    "pt": "churrasco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué discuten?",
+    "o": [
+     "Sobre dónde conviene vivir en la ciudad",
+     "Sobre qué transporte es más seguro",
+     "Sobre el precio de un terreno en Calderón"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué argumento usa Débora a favor del viaje largo?",
+    "o": [
+     "Que el bus siempre va vacío y en silencio",
+     "Que en el camino ha leído muchos libros",
+     "Que así gasta menos que caminando"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se ve en la respuesta final de Elías?",
+    "o": [
+     "Decide mudarse a Calderón cuanto antes",
+     "Rechaza la invitación por culpa del tráfico",
+     "Acepta ir, sin dar su brazo a torcer del todo"
+    ],
+    "c": 2,
+    "onde": 26
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-03",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "relato",
+  "titulo": "Cuarenta y dos minutos",
+  "titulo_pt": "Quarenta e dois minutos",
+  "lugar": "La Paz",
+  "nomes": [
+   "Gerardo",
+   "Estela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La discusión empezó en la oficina, con el café, y duró toda la semana.",
+      "A discussão começou no escritório, na hora do café, e durou a semana inteira."
+     ],
+     [
+      "Gerardo sostenía que el teleférico había acabado con la necesidad de subirse a un minibús.",
+      "Gerardo sustentava que o teleférico tinha acabado com a necessidade de entrar num micro-ônibus."
+     ],
+     [
+      "Estela, que vive en Villa Fátima, respondía que quien dice eso tiene una estación al lado de su casa.",
+      "Estela, que mora em Villa Fátima, respondia que quem diz isso tem uma estação do lado de casa."
+     ],
+     [
+      "Como ninguno cedía, acordaron una prueba.",
+      "Como ninguém cedia, combinaram um teste."
+     ],
+     [
+      "El viernes saldrían de la puerta de la oficina a las seis en punto, rumbo a la plaza de Obrajes, él por el aire y ella por la calle.",
+      "Na sexta sairiam da porta do escritório às seis em ponto, rumo à praça de Obrajes, ele pelo ar e ela pela rua."
+     ],
+     [
+      "Cada uno anotaría la hora de llegada y mandaría una foto del reloj.",
+      "Cada um anotaria a hora de chegada e mandaria uma foto do relógio."
+     ],
+     [
+      "Gerardo caminó nueve minutos hasta la estación, hizo una fila de quince y después viajó cómodo, mirando el Illimani teñido de rosado.",
+      "Gerardo andou nove minutos até a estação, pegou uma fila de quinze e depois viajou confortável, olhando o Illimani tingido de rosa."
+     ],
+     [
+      "Llegó a las seis y cuarenta y dos.",
+      "Chegou às seis e quarenta e dois."
+     ],
+     [
+      "Estela encontró el minibús en la puerta, pero en la Camacho la esperaba una fraternidad ensayando su baile para la fiesta.",
+      "Estela achou o micro-ônibus na porta, mas na Camacho esperava por ela uma fraternidade ensaiando a dança para a festa."
+     ],
+     [
+      "El chofer apagó el motor.",
+      "O motorista desligou o motor."
+     ],
+     [
+      "Llegó a las siete y cinco.",
+      "Ela chegou às sete e cinco."
+     ],
+     [
+      "Gerardo la recibió con los brazos abiertos y quiso dar el asunto por cerrado.",
+      "Gerardo a recebeu de braços abertos e quis dar o assunto por encerrado."
+     ],
+     [
+      "Ella aceptó que esa tarde había perdido, pero no que hubiera perdido la discusión.",
+      "Ela aceitou que naquela tarde tinha perdido, mas não que tivesse perdido a discussão."
+     ],
+     [
+      "“Yo vine sentada desde el primer metro”, dijo, “y me dejaron donde quise”.",
+      "“Eu vim sentada desde o primeiro metro”, disse, “e me deixaram onde eu quis.”"
+     ],
+     [
+      "“Tú todavía tienes que volver a buscar las llaves de tu casa, porque dejaste la mochila en la oficina”.",
+      "“Você ainda tem que voltar para buscar as chaves de casa, porque deixou a mochila no escritório.”"
+     ],
+     [
+      "Gerardo se tocó la espalda.",
+      "Gerardo passou a mão nas costas."
+     ],
+     [
+      "No había nada.",
+      "Não tinha nada."
+     ],
+     [
+      "“El teleférico gana en el reloj”, concedió Estela, ya subiendo a otro minibús.",
+      "“O teleférico ganha no relógio”, admitiu Estela, já subindo em outro micro-ônibus."
+     ],
+     [
+      "“Pero el minibús no deja a nadie con la cabeza en las nubes”.",
+      "“Mas o micro-ônibus não deixa ninguém com a cabeça nas nuvens.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sostenía",
+    "pt": "sustentava"
+   },
+   {
+    "t": "acordaron",
+    "pt": "combinaram"
+   },
+   {
+    "t": "apagó",
+    "pt": "desligou"
+   },
+   {
+    "t": "teñido",
+    "pt": "tingido"
+   },
+   {
+    "t": "fraternidad",
+    "pt": "grupo de dança"
+   },
+   {
+    "t": "concedió",
+    "pt": "admitiu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué quieren demostrar los dos compañeros?",
+    "o": [
+     "Quién conoce más calles de la ciudad",
+     "Qué barrio es más agradable para vivir",
+     "Cuál de dos medios de transporte es mejor"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿En qué consistía la prueba?",
+    "o": [
+     "Viajar juntos ida y vuelta un viernes",
+     "Salir a la misma hora y comparar la llegada",
+     "Contar cuántas estaciones hay cerca"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo defiende Estela su posición tras perder?",
+    "o": [
+     "Admite la derrota en tiempo, pero señala otras ventajas",
+     "Dice que el baile fue organizado por Gerardo",
+     "Asegura que su reloj marcaba otra hora"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-04",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "entrevista",
+  "titulo": "La librería que cierra a la siesta",
+  "titulo_pt": "A livraria que fecha na hora da sesta",
+  "lugar": "Salta",
+  "nomes": [
+   "Mercedes"
+  ],
+  "vozes": {
+   "periodista": "m",
+   "Mercedes": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "En el centro, cada vez más locales atienden de corrido.",
+      "No centro, cada vez mais lojas atendem sem fechar no almoço."
+     ],
+     [
+      "Usted, en cambio, sigue bajando la persiana a la una.",
+      "A senhora, ao contrário, continua baixando a porta à uma."
+     ],
+     [
+      "¿No está perdiendo plata?",
+      "Não está perdendo dinheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Mercedes",
+    "f": [
+     [
+      "Algo pierdo, sí, y no voy a negarlo para quedar bien.",
+      "Um pouco eu perco, sim, e não vou negar para fazer bonito."
+     ],
+     [
+      "En enero, cuando llegan los turistas, veo gente pegada a la vidriera a las tres de la tarde.",
+      "Em janeiro, quando chegam os turistas, vejo gente grudada na vitrine às três da tarde."
+     ],
+     [
+      "Me duele.",
+      "Dói."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Entonces por qué no abre?",
+      "Então por que não abre?"
+     ]
+    ]
+   },
+   {
+    "q": "Mercedes",
+    "f": [
+     [
+      "Porque hice la prueba.",
+      "Porque eu testei."
+     ],
+     [
+      "El verano pasado atendí de corrido durante dos meses y anoté cada venta.",
+      "No verão passado atendi direto durante dois meses e anotei cada venda."
+     ],
+     [
+      "Entre la una y las cinco vendí, en total, cuarenta y un libros.",
+      "Entre a uma e as cinco vendi, no total, quarenta e um livros."
+     ],
+     [
+      "Eso no pagaba ni el ventilador, mucho menos a una empleada.",
+      "Isso não pagava nem o ventilador, muito menos uma funcionária."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Quizás la gente todavía no se había enterado.",
+      "Talvez o pessoal ainda não soubesse."
+     ]
+    ]
+   },
+   {
+    "q": "Mercedes",
+    "f": [
+     [
+      "Puede ser, y por eso no digo que mi respuesta valga para una farmacia o para quien está frente a la terminal.",
+      "Pode ser, e por isso não digo que a minha resposta valha para uma farmácia ou para quem está em frente à rodoviária."
+     ],
+     [
+      "Digo que para una librería de barrio no alcanza.",
+      "Digo que para uma livraria de bairro não compensa."
+     ],
+     [
+      "Además, hay algo que no entra en el cuaderno.",
+      "Além disso, há algo que não cabe no caderno."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Qué cosa?",
+      "O quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Mercedes",
+    "f": [
+     [
+      "A las cinco vuelvo descansada, y el cliente que entra a las ocho me encuentra con ganas de hablar.",
+      "Às cinco eu volto descansada, e o freguês que entra às oito me encontra com vontade de conversar."
+     ],
+     [
+      "Si yo estuviera doce horas seguidas acá, vendería igual que una máquina y con la misma cara.",
+      "Se eu ficasse doze horas seguidas aqui, venderia como uma máquina e com a mesma cara."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Hay quien dice que la siesta es puro atraso.",
+      "Há quem diga que a sesta é puro atraso."
+     ]
+    ]
+   },
+   {
+    "q": "Mercedes",
+    "f": [
+     [
+      "Hay quien lo dice a las tres de la tarde, con treinta y cinco grados, debajo de un aire acondicionado.",
+      "Há quem diga isso às três da tarde, com trinta e cinco graus, debaixo de um ar-condicionado."
+     ],
+     [
+      "Yo respeto al que quiera abrir; solo pido que no me traten de vaga por cerrar.",
+      "Eu respeito quem quiser abrir; só peço que não me chamem de preguiçosa por fechar."
+     ],
+     [
+      "Trabajo ocho horas, igual que cualquiera, repartidas de otra manera.",
+      "Trabalho oito horas, como qualquer um, divididas de outro jeito."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Última pregunta: ¿qué les diría a los turistas de la vidriera?",
+      "Última pergunta: o que a senhora diria aos turistas da vitrine?"
+     ]
+    ]
+   },
+   {
+    "q": "Mercedes",
+    "f": [
+     [
+      "Que Salta también se visita durmiendo.",
+      "Que Salta também se conhece dormindo."
+     ],
+     [
+      "Y que vuelvan a las cinco, que los libros no se van a ningún lado.",
+      "E que voltem às cinco, porque os livros não vão fugir."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "de corrido",
+    "pt": "sem intervalo"
+   },
+   {
+    "t": "persiana",
+    "pt": "porta de enrolar"
+   },
+   {
+    "t": "vidriera",
+    "pt": "vitrine"
+   },
+   {
+    "t": "enterado",
+    "pt": "ficado sabendo"
+   },
+   {
+    "t": "alcanza",
+    "pt": "compensa"
+   },
+   {
+    "t": "vaga",
+    "pt": "preguiçosa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende Mercedes?",
+    "o": [
+     "Que le conviene cerrar su local en la siesta",
+     "Que todos los comercios de Salta deberían cerrar",
+     "Que los turistas compran más por la noche"
+    ],
+    "c": 0,
+    "onde": 13
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿En qué se basa su decisión?",
+    "o": [
+     "En una encuesta hecha a los clientes del barrio",
+     "En el consejo de una empleada que tuvo",
+     "En las ventas que registró cuando abrió todo el día"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo responde a quienes critican la siesta?",
+    "o": [
+     "Propone que las farmacias también cierren",
+     "Sin atacar a quien abre, pide respeto por su horario",
+     "Reconoce que cerrar es una forma de atraso"
+    ],
+    "c": 1,
+    "onde": 20
+   }
+  ]
+ }
+]

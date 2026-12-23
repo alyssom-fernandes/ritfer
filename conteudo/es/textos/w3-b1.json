@@ -1,0 +1,2225 @@
+[
+ {
+  "id": "compras-b1-01",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "dialogo",
+  "titulo": "Sin el ticket",
+  "titulo_pt": "Sem a nota",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Ricardo"
+  ],
+  "vozes": {
+   "Ricardo": "m",
+   "empleada": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Buenas tardes. Vengo a devolver esta licuadora.",
+      "Boa tarde. Vim devolver este liquidificador."
+     ],
+     [
+      "La compré el sábado y hoy empezó a salir humo.",
+      "Comprei no sábado e hoje começou a sair fumaça."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Claro. ¿Me permite su ticket?",
+      "Claro. O senhor me mostra a nota?"
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Lo usé para envolver el chicle.",
+      "Usei para embrulhar o chiclete."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Sin ticket no puedo hacer el cambio, señor.",
+      "Sem a nota eu não posso fazer a troca, senhor."
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "¿Aunque la caja esté completa?",
+      "Mesmo com a caixa completa?"
+     ],
+     [
+      "Están el manual, la tapa y hasta el plástico.",
+      "Está aqui o manual, a tampa e até o plástico."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Necesito algo que demuestre la compra.",
+      "Preciso de alguma coisa que comprove a compra."
+     ],
+     [
+      "¿Cómo pagó?",
+      "Como o senhor pagou?"
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Con tarjeta.",
+      "No cartão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La empleada no pidió nada más: señaló el teléfono de Ricardo.",
+      "A atendente não pediu mais nada: apontou para o celular do Ricardo."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Abra la aplicación de su banco y muéstreme el cargo.",
+      "Abra o aplicativo do seu banco e me mostre a cobrança."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ricardo encontró la compra: mil doscientos pesos, sábado, seis de la tarde.",
+      "O Ricardo achou a compra: mil e duzentos pesos, sábado, seis da tarde."
+     ],
+     [
+      "La empleada anotó el número y trajo otra caja.",
+      "A atendente anotou o número e trouxe outra caixa."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "De ese modelo ya no queda.",
+      "Daquele modelo não tem mais."
+     ],
+     [
+      "Este es parecido, pero cuesta cien pesos menos.",
+      "Este é parecido, mas custa cem pesos a menos."
+     ],
+     [
+      "Le devuelvo la diferencia.",
+      "Eu devolvo a diferença para o senhor."
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "¿Y si este también echa humo?",
+      "E se este também soltar fumaça?"
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Entonces busque otro papel para el chicle.",
+      "Aí o senhor arruma outro papel para o chiclete."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ticket",
+    "pt": "nota"
+   },
+   {
+    "t": "envolver",
+    "pt": "embrulhar"
+   },
+   {
+    "t": "tapa",
+    "pt": "tampa"
+   },
+   {
+    "t": "cargo",
+    "pt": "cobrança"
+   },
+   {
+    "t": "humo",
+    "pt": "fumaça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué quiere hacer Ricardo?",
+    "o": [
+     "Cambiar un aparato que falló",
+     "Comprar una licuadora más barata",
+     "Reclamar un cobro del banco"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué le sirve para demostrar la compra?",
+    "o": [
+     "El manual que estaba en la caja",
+     "El cargo en la aplicación del banco",
+     "El plástico que envolvía el aparato"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo termina el cambio?",
+    "o": [
+     "Recibe el mismo modelo y paga más",
+     "Se va con un vale para otro día",
+     "Se lleva otro modelo y recupera algo de dinero"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-02",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "dialogo",
+  "titulo": "El número que no hay",
+  "titulo_pt": "O número que não tem",
+  "lugar": "Lima",
+  "nomes": [
+   "Natalia"
+  ],
+  "vozes": {
+   "Natalia": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Natalia",
+    "f": [
+     [
+      "Hola. Compré estos zapatos ayer y me aprietan muchísimo.",
+      "Oi. Comprei estes sapatos ontem e eles me apertam demais."
+     ],
+     [
+      "Quiero un número más.",
+      "Quero um número acima."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "¿Los usó en la calle, señorita?",
+      "A senhora usou na rua?"
+     ]
+    ]
+   },
+   {
+    "q": "Natalia",
+    "f": [
+     [
+      "Solo en la sala de mi casa, caminando alrededor de la mesa.",
+      "Só na sala de casa, andando em volta da mesa."
+     ],
+     [
+      "Puede ver la suela.",
+      "Pode olhar a sola."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El vendedor miró la suela y entró al depósito.",
+      "O vendedor olhou a sola e foi para o estoque."
+     ],
+     [
+      "Volvió diez minutos después con las manos vacías.",
+      "Voltou dez minutos depois de mãos vazias."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "En treinta y siete no queda ninguno.",
+      "No trinta e sete não sobrou nenhum."
+     ],
+     [
+      "Puedo pedirlo, pero llega en tres semanas.",
+      "Posso encomendar, mas chega em três semanas."
+     ]
+    ]
+   },
+   {
+    "q": "Natalia",
+    "f": [
+     [
+      "Entonces prefiero que me devuelvan el dinero.",
+      "Então prefiro que me devolvam o dinheiro."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "La tienda no devuelve dinero por talla.",
+      "A loja não devolve dinheiro por causa de número."
+     ],
+     [
+      "Le doy un vale por ciento veinte soles.",
+      "Dou um vale de cento e vinte soles."
+     ]
+    ]
+   },
+   {
+    "q": "Natalia",
+    "f": [
+     [
+      "¿Y hasta cuándo dura el vale?",
+      "E o vale vale até quando?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Seis meses.",
+      "Seis meses."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Natalia miró las repisas.",
+      "A Natalia olhou as prateleiras."
+     ],
+     [
+      "Ningún otro zapato le gustó, y las carteras costaban el triple.",
+      "Nenhum outro sapato agradou, e as bolsas custavam o triplo."
+     ],
+     [
+      "Al final vio una canasta junto a la caja.",
+      "Por fim viu um cesto ao lado do caixa."
+     ]
+    ]
+   },
+   {
+    "q": "Natalia",
+    "f": [
+     [
+      "¿Las medias también entran en el vale?",
+      "Meia também entra no vale?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "También. Son doce soles el par.",
+      "Entra. São doze soles o par."
+     ]
+    ]
+   },
+   {
+    "q": "Natalia",
+    "f": [
+     [
+      "Deme diez pares.",
+      "Me dê dez pares."
+     ],
+     [
+      "Mis zapatos viejos todavía tienen mucho que caminar.",
+      "Meus sapatos velhos ainda vão andar muito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "aprietan",
+    "pt": "apertam"
+   },
+   {
+    "t": "suela",
+    "pt": "sola"
+   },
+   {
+    "t": "depósito",
+    "pt": "estoque"
+   },
+   {
+    "t": "alrededor",
+    "pt": "em volta"
+   },
+   {
+    "t": "repisas",
+    "pt": "prateleiras"
+   },
+   {
+    "t": "medias",
+    "pt": "meias"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Cuál es el problema de Natalia?",
+    "o": [
+     "La suela de sus zapatos se rompió",
+     "El vale que tenía ya no sirve",
+     "Sus zapatos nuevos le quedan chicos"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué no le cambian el número enseguida?",
+    "o": [
+     "No hay de su talla en la tienda",
+     "Ya usó los zapatos en la calle",
+     "No guardó el recibo de la compra"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué muestra la última frase?",
+    "o": [
+     "Que piensa volver por unos zapatos nuevos",
+     "Que va a seguir con los zapatos de antes",
+     "Que las medias son para vender"
+    ],
+    "c": 1,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-03",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "relato",
+  "titulo": "El sofá azul",
+  "titulo_pt": "O sofá azul",
+  "lugar": "Cali",
+  "nomes": [
+   "Karina"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Karina estrenó unos jeans oscuros el domingo para ir a almorzar donde su abuela.",
+      "A Karina estreou uma calça jeans escura no domingo para almoçar na casa da avó."
+     ],
+     [
+      "Hacía calor y estuvo tres horas sentada en el sofá claro de la sala.",
+      "Fazia calor e ela ficou três horas sentada no sofá claro da sala."
+     ],
+     [
+      "Cuando se levantó, el sofá tenía dos manchas azules con la forma de sus piernas.",
+      "Quando se levantou, o sofá tinha duas manchas azuis no formato das pernas dela."
+     ],
+     [
+      "Su abuela no dijo nada, pero trajo un trapo y la miró.",
+      "A avó não disse nada, mas trouxe um pano e olhou para ela."
+     ],
+     [
+      "El lunes Karina volvió a la tienda con los jeans en una bolsa y una foto del sofá.",
+      "Na segunda a Karina voltou à loja com a calça numa sacola e uma foto do sofá."
+     ],
+     [
+      "La vendedora le explicó que la tela oscura suelta color y que hay que lavarla antes de usarla.",
+      "A vendedora explicou que o tecido escuro solta tinta e que precisa lavar antes de usar."
+     ],
+     [
+      "Karina le preguntó dónde decía eso.",
+      "A Karina perguntou onde estava escrito isso."
+     ],
+     [
+      "Buscaron juntas en la etiqueta, por un lado y por el otro.",
+      "As duas procuraram na etiqueta, de um lado e do outro."
+     ],
+     [
+      "Solo decía el precio y la palabra “premium”.",
+      "Só tinha o preço e a palavra “premium”."
+     ],
+     [
+      "La encargada salió del fondo, vio la foto y suspiró.",
+      "A gerente saiu lá do fundo, viu a foto e suspirou."
+     ],
+     [
+      "Aceptó la devolución y pagó también la limpieza del sofá.",
+      "Aceitou a devolução e pagou também a limpeza do sofá."
+     ],
+     [
+      "Karina llamó a su abuela para contarle la buena noticia.",
+      "A Karina ligou para a avó para contar a boa notícia."
+     ],
+     [
+      "La abuela contestó que no hacía falta, porque ya había teñido el sofá entero con los jeans de su primo.",
+      "A avó respondeu que não precisava, porque já tinha tingido o sofá inteiro com a calça do primo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "estrenó",
+    "pt": "estreou"
+   },
+   {
+    "t": "tela",
+    "pt": "tecido"
+   },
+   {
+    "t": "trapo",
+    "pt": "pano"
+   },
+   {
+    "t": "suelta",
+    "pt": "solta"
+   },
+   {
+    "t": "encargada",
+    "pt": "gerente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué trata la historia?",
+    "o": [
+     "De un sofá que llegó con defecto",
+     "De una prenda que manchó un mueble",
+     "De una abuela que abre una tienda"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué decía la etiqueta?",
+    "o": [
+     "Que había que lavar antes de usar",
+     "Que no se aceptaban devoluciones",
+     "El precio y una palabra en inglés"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué había hecho la abuela con el sofá?",
+    "o": [
+     "Lo dejó todo del mismo color",
+     "Lo mandó limpiar a una tienda",
+     "Lo regaló a un primo de Karina"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-04",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "relato",
+  "titulo": "La estufa",
+  "titulo_pt": "O aquecedor",
+  "lugar": "Mendoza",
+  "nomes": [
+   "Bernardo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bernardo compró una estufa eléctrica el primer día de frío fuerte.",
+      "O Bernardo comprou um aquecedor elétrico no primeiro dia de frio forte."
+     ],
+     [
+      "La llevó en el colectivo, abrazada como a un chico, y la enchufó al lado de la cama.",
+      "Levou no ônibus, abraçado como se fosse uma criança, e ligou na tomada ao lado da cama."
+     ],
+     [
+      "La estufa hizo mucho ruido y tiró aire helado toda la noche.",
+      "O aquecedor fez muito barulho e soprou ar gelado a noite inteira."
+     ],
+     [
+      "A la mañana siguiente, Bernardo amaneció con dos pulóveres y muy mal humor.",
+      "Na manhã seguinte, o Bernardo acordou com dois blusões e um péssimo humor."
+     ],
+     [
+      "Volvió al negocio antes de la hora de abrir y esperó en la puerta.",
+      "Voltou à loja antes de abrir e esperou na porta."
+     ],
+     [
+      "Cuando el vendedor llegó, Bernardo le dijo que quería la plata y una disculpa.",
+      "Quando o vendedor chegou, o Bernardo disse que queria o dinheiro e um pedido de desculpas."
+     ],
+     [
+      "El vendedor no discutió.",
+      "O vendedor não discutiu."
+     ],
+     [
+      "Solo quiso ver cómo la había usado.",
+      "Só quis ver como ele tinha usado."
+     ],
+     [
+      "Enchufó la estufa sobre el mostrador y le señaló la perilla.",
+      "Ligou o aquecedor em cima do balcão e apontou para o botão."
+     ],
+     [
+      "Tenía dos dibujos: un ventilador y un sol.",
+      "Tinha dois desenhos: um ventilador e um sol."
+     ],
+     [
+      "Bernardo la había dejado en el ventilador, porque el sol le pareció cosa de verano.",
+      "O Bernardo tinha deixado no ventilador, porque achou que o sol era coisa de verão."
+     ],
+     [
+      "El vendedor giró la perilla y en un minuto los dos estaban calentándose las manos.",
+      "O vendedor girou o botão e em um minuto os dois estavam esquentando as mãos."
+     ],
+     [
+      "Bernardo pidió la caja otra vez.",
+      "O Bernardo pediu a caixa de volta."
+     ],
+     [
+      "Después cruzó al bar y volvió con dos cafés con leche.",
+      "Depois atravessou até o bar e voltou com dois cafés com leite."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "estufa",
+    "pt": "aquecedor"
+   },
+   {
+    "t": "colectivo",
+    "pt": "ônibus"
+   },
+   {
+    "t": "pulóveres",
+    "pt": "blusões"
+   },
+   {
+    "t": "perilla",
+    "pt": "botão"
+   },
+   {
+    "t": "enchufó",
+    "pt": "ligou na tomada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Por qué Bernardo vuelve al negocio?",
+    "o": [
+     "Quiere comprar un ventilador",
+     "Olvidó pedir el recibo",
+     "Cree que la estufa no funciona"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué había pasado en realidad?",
+    "o": [
+     "La estufa llegó rota de fábrica",
+     "Había usado la posición equivocada",
+     "El enchufe de su casa no servía"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Para qué trae los cafés?",
+    "o": [
+     "Para compensar al vendedor por el mal rato",
+     "Para convencerlo de devolver la plata",
+     "Para probar el calor de la estufa"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-05",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "carta",
+  "titulo": "Lavadora abollada",
+  "titulo_pt": "Lavadora amassada",
+  "lugar": "Santo Domingo",
+  "nomes": [
+   "Daniela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Señores de la tienda:",
+      "Senhores da loja,"
+     ],
+     [
+      "Les escribo por la lavadora que compré el 3 de este mes, factura número 2718.",
+      "Escrevo por causa da máquina de lavar que comprei no dia 3 deste mês, nota número 2718."
+     ],
+     [
+      "Llegó ayer a mi casa con un golpe grande en el lado derecho.",
+      "Ela chegou ontem à minha casa com um amassado grande do lado direito."
+     ],
+     [
+      "El muchacho del camión me apuró para firmar porque estaba mal estacionado.",
+      "O rapaz do caminhão me apressou para assinar porque estava mal estacionado."
+     ],
+     [
+      "Firmé, pero antes escribí “llegó abollada” al lado de mi nombre.",
+      "Assinei, mas antes escrevi “chegou amassada” ao lado do meu nome."
+     ],
+     [
+      "Les mando tres fotos y la copia de ese papel.",
+      "Envio três fotos e a cópia desse papel."
+     ],
+     [
+      "La lavadora funciona: la probé anoche con dos sábanas.",
+      "A máquina funciona: testei ontem à noite com dois lençóis."
+     ],
+     [
+      "Sin embargo, pagué por una nueva y no quiero que se me oxide dentro de un año.",
+      "Mas paguei por uma nova e não quero que ela enferruje daqui a um ano."
+     ],
+     [
+      "Acepto cualquiera de estas dos soluciones: que me la cambien por otra sin golpes, o que me devuelvan el quince por ciento del precio.",
+      "Aceito qualquer uma destas duas soluções: que troquem por outra sem amassado ou que me devolvam quinze por cento do preço."
+     ],
+     [
+      "Les agradezco una respuesta antes del viernes.",
+      "Agradeço uma resposta antes de sexta."
+     ],
+     [
+      "El sábado me mudo de apartamento y después ya no habrá quien baje la lavadora cuatro pisos.",
+      "No sábado eu me mudo de apartamento e depois não vai ter quem desça a máquina quatro andares."
+     ],
+     [
+      "Atentamente,",
+      "Atenciosamente,"
+     ],
+     [
+      "Daniela",
+      "Daniela"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "abollada",
+    "pt": "amassada"
+   },
+   {
+    "t": "factura",
+    "pt": "nota"
+   },
+   {
+    "t": "apuró",
+    "pt": "apressou"
+   },
+   {
+    "t": "sábanas",
+    "pt": "lençóis"
+   },
+   {
+    "t": "oxide",
+    "pt": "enferruje"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué escribe Daniela?",
+    "o": [
+     "Para que solucionen un daño",
+     "Para pedir otra fecha de entrega",
+     "Para anunciar que vende su lavadora"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hizo antes de firmar la entrega?",
+    "o": [
+     "Probó la máquina con dos sábanas",
+     "Anotó que la máquina venía golpeada",
+     "Pidió la devolución en el acto"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué quiere respuesta antes del viernes?",
+    "o": [
+     "La garantía de la factura termina ese día",
+     "El camión solo pasa por su calle los viernes",
+     "Cambiar la máquina será difícil después de mudarse"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-06",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "aviso",
+  "titulo": "Cambios y reclamos",
+  "titulo_pt": "Trocas e reclamações",
+  "lugar": "Encarnación",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Estimado cliente: queremos que se vaya contento, y también que vuelva.",
+      "Prezado cliente: queremos que você saia satisfeito e também que volte."
+     ],
+     [
+      "Puede cambiar su compra dentro de los quince días, con la boleta y la etiqueta puesta.",
+      "Você pode trocar a compra em até quinze dias, com o recibo e a etiqueta presa."
+     ],
+     [
+      "Si la prenda está lavada, ya no es una prenda nueva.",
+      "Se a peça foi lavada, já não é uma peça nova."
+     ],
+     [
+      "No cambiamos ropa interior ni trajes de baño.",
+      "Não trocamos roupa íntima nem roupa de banho."
+     ],
+     [
+      "En los electrodomésticos, si algo falla en el primer mes, lo revisamos en el taller de al lado.",
+      "Nos eletrodomésticos, se algo falhar no primeiro mês, nós examinamos na oficina ao lado."
+     ],
+     [
+      "El técnico tarda tres días.",
+      "O técnico leva três dias."
+     ],
+     [
+      "Si no puede arreglarlo, usted elige entre otro igual o su dinero.",
+      "Se ele não conseguir consertar, você escolhe entre outro igual ou o seu dinheiro."
+     ],
+     [
+      "No devolvemos dinero porque a su cuñada no le gustó el color.",
+      "Não devolvemos dinheiro porque a sua cunhada não gostou da cor."
+     ],
+     [
+      "Para eso existe el vale, que dura un año.",
+      "Para isso existe o vale, que dura um ano."
+     ],
+     [
+      "Los reclamos de la mañana se atienden en la caja.",
+      "As reclamações de manhã são atendidas no caixa."
+     ],
+     [
+      "Los de la tarde, en el fondo, donde está el ventilador.",
+      "As da tarde, no fundo, onde fica o ventilador."
+     ],
+     [
+      "Allí siempre hay tereré, porque nadie discute igual con algo fresco en la mano.",
+      "Lá sempre tem tereré, porque ninguém discute do mesmo jeito com alguma coisa gelada na mão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "boleta",
+    "pt": "recibo"
+   },
+   {
+    "t": "prenda",
+    "pt": "peça"
+   },
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "cuñada",
+    "pt": "cunhada"
+   },
+   {
+    "t": "reclamos",
+    "pt": "reclamações"
+   },
+   {
+    "t": "arreglarlo",
+    "pt": "consertar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué explica este aviso?",
+    "o": [
+     "Cómo conseguir trabajo en la tienda",
+     "Qué ofertas habrá durante el mes",
+     "Cómo cambiar o reclamar una compra"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué pasa si el técnico no logra reparar un aparato?",
+    "o": [
+     "El cliente escoge otro o el reembolso",
+     "El cliente recibe solo un vale",
+     "La tienda lo manda a la fábrica"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué hay tereré en el fondo?",
+    "o": [
+     "Para venderlo a los clientes de la mañana",
+     "Para que las quejas sean más tranquilas",
+     "Para agradecer a quien compra un ventilador"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-07",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "entrevista",
+  "titulo": "La piña de vuelta",
+  "titulo_pt": "O abacaxi devolvido",
+  "lugar": "Quetzaltenango",
+  "nomes": [
+   "Hilda"
+  ],
+  "vozes": {
+   "periodista": "m",
+   "Hilda": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Doña Hilda, lleva veinte años vendiendo fruta en el mercado.",
+      "Dona Hilda, a senhora vende fruta no mercado há vinte anos."
+     ],
+     [
+      "¿La gente devuelve fruta?",
+      "As pessoas devolvem fruta?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Claro que devuelve.",
+      "Claro que devolvem."
+     ],
+     [
+      "Sandías, sobre todo, porque por fuera todas parecen buenas.",
+      "Principalmente melancia, porque por fora todas parecem boas."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Y usted qué hace?",
+      "E o que a senhora faz?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Si me la traen el mismo día, la cambio sin discutir.",
+      "Se me trazem no mesmo dia, eu troco sem discutir."
+     ],
+     [
+      "Si vienen a la semana, les pregunto dónde la tuvieron.",
+      "Se vêm uma semana depois, eu pergunto onde deixaram."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Cuál fue la devolución más rara?",
+      "Qual foi a devolução mais estranha?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Una piña.",
+      "Um abacaxi."
+     ],
+     [
+      "Un señor me la trajo mordida y dijo que no estaba dulce.",
+      "Um senhor me trouxe o abacaxi mordido e disse que não estava doce."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Mordida? ¿Con cáscara?",
+      "Mordido? Com casca?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Con todo.",
+      "Com tudo."
+     ],
+     [
+      "Yo creo que venía enojado desde antes.",
+      "Acho que ele já vinha bravo de antes."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Cómo sabe si una sandía está buena?",
+      "Como a senhora sabe se uma melancia está boa?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Le doy dos golpes y la escucho.",
+      "Eu dou duas batidas e escuto."
+     ],
+     [
+      "Si suena hueca, está lista; si suena como pared, todavía no.",
+      "Se soar oca, está no ponto; se soar como parede, ainda não."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Y al señor de la piña, ¿se la cambió?",
+      "E o senhor do abacaxi, a senhora trocou?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Se la cambié, y además le enseñé a pelarla.",
+      "Troquei, e ainda ensinei a descascar."
+     ],
+     [
+      "Desde ese día viene todos los lunes.",
+      "Desde aquele dia ele vem toda segunda."
+     ],
+     [
+      "Todavía no le gusta ninguna, pero ya no las muerde.",
+      "Ainda não gosta de nenhuma, mas já não morde."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sandías",
+    "pt": "melancias"
+   },
+   {
+    "t": "piña",
+    "pt": "abacaxi"
+   },
+   {
+    "t": "mordida",
+    "pt": "mordido"
+   },
+   {
+    "t": "cáscara",
+    "pt": "casca"
+   },
+   {
+    "t": "enojado",
+    "pt": "bravo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué es la entrevista?",
+    "o": [
+     "Sobre los precios nuevos del mercado",
+     "Sobre los reclamos en un puesto de fruta",
+     "Sobre una receta con piña y sandía"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué fruta devuelven más?",
+    "o": [
+     "La piña",
+     "El mango",
+     "La sandía"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se sabe del señor de la piña?",
+    "o": [
+     "Se volvió cliente fijo, aunque sigue quejoso",
+     "No volvió después de recibir otra fruta",
+     "Ahora vende piñas en el mismo mercado"
+    ],
+    "c": 0,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-01",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "dialogo",
+  "titulo": "Arroz por teléfono",
+  "titulo_pt": "Arroz por telefone",
+  "lugar": "Cali",
+  "nomes": [
+   "Marcelo",
+   "Gloria"
+  ],
+  "vozes": {
+   "Marcelo": "m",
+   "Gloria": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Marcelo",
+    "f": [
+     [
+      "Gloria, tengo visita a las siete y no sé hacer arroz.",
+      "Gloria, tenho visita às sete e não sei fazer arroz."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "¿Cuarenta años y no sabe hacer arroz?",
+      "Quarenta anos e você não sabe fazer arroz?"
+     ]
+    ]
+   },
+   {
+    "q": "Marcelo",
+    "f": [
+     [
+      "Treinta y nueve. Ayúdeme.",
+      "Trinta e nove. Me ajuda."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Bueno. Ponga una cucharada de aceite en la olla y fría un poco de cebolla.",
+      "Tá. Ponha uma colher de óleo na panela e refogue um pouco de cebola."
+     ],
+     [
+      "Después eche una taza de arroz y revuélvalo un minuto.",
+      "Depois jogue uma xícara de arroz e mexa por um minuto."
+     ]
+    ]
+   },
+   {
+    "q": "Marcelo",
+    "f": [
+     [
+      "¿Y el agua?",
+      "E a água?"
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Dos tazas de agua por una de arroz, y sal.",
+      "Duas xícaras de água para uma de arroz, e sal."
+     ],
+     [
+      "Déjelo destapado hasta que se seque.",
+      "Deixe sem tampa até secar."
+     ],
+     [
+      "Cuando vea huequitos, baje el fuego al mínimo y tápelo.",
+      "Quando você vir uns buraquinhos, abaixe o fogo no mínimo e tampe."
+     ]
+    ]
+   },
+   {
+    "q": "Marcelo",
+    "f": [
+     [
+      "¿Cuánto tiempo?",
+      "Quanto tempo?"
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Veinte minutos. Y por nada del mundo levante la tapa.",
+      "Vinte minutos. E por nada neste mundo levante a tampa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Media hora después, Marcelo llamó otra vez.",
+      "Meia hora depois, o Marcelo ligou de novo."
+     ]
+    ]
+   },
+   {
+    "q": "Marcelo",
+    "f": [
+     [
+      "Se pegó en el fondo. Está dorado y duro.",
+      "Grudou no fundo. Está dourado e duro."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Eso se llama pega, y la gente se pelea por ella.",
+      "Isso se chama pega, e o povo briga por causa dela."
+     ]
+    ]
+   },
+   {
+    "q": "Marcelo",
+    "f": [
+     [
+      "¿En serio? Yo ya iba a botarlo todo y a pedir pollo.",
+      "Sério? Eu já ia jogar tudo fora e pedir frango."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Sírvala en un plato aparte y diga que le costó mucho.",
+      "Sirva num prato separado e diga que deu muito trabalho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cucharada",
+    "pt": "colher"
+   },
+   {
+    "t": "destapado",
+    "pt": "sem tampa"
+   },
+   {
+    "t": "huequitos",
+    "pt": "buraquinhos"
+   },
+   {
+    "t": "tapa",
+    "pt": "tampa"
+   },
+   {
+    "t": "pega",
+    "pt": "raspa do fundo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué le pide Marcelo a Gloria?",
+    "o": [
+     "Que vaya a cenar con su visita",
+     "Que le preste una olla grande",
+     "Que le enseñe a preparar arroz"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cuándo hay que bajar el fuego?",
+    "o": [
+     "Cuando empiece a hervir el agua",
+     "Cuando aparezcan huecos en el arroz",
+     "Cuando pasen veinte minutos"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué le recomienda Gloria al final?",
+    "o": [
+     "Presentar lo pegado como un logro",
+     "Botar lo que quedó en el fondo",
+     "Cocinar otra olla antes de las siete"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-02",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "dialogo",
+  "titulo": "La primera causa",
+  "titulo_pt": "A primeira causa",
+  "lugar": "Lima",
+  "nomes": [
+   "Emilio"
+  ],
+  "vozes": {
+   "Emilio": "m",
+   "cocinera": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "cocinera",
+    "f": [
+     [
+      "Emilio, hoy la causa la haces tú.",
+      "Emilio, hoje quem faz a causa é você."
+     ],
+     [
+      "Yo te voy diciendo.",
+      "Eu vou te dizendo."
+     ]
+    ]
+   },
+   {
+    "q": "Emilio",
+    "f": [
+     [
+      "¿Para cuántos?",
+      "Para quantos?"
+     ]
+    ]
+   },
+   {
+    "q": "cocinera",
+    "f": [
+     [
+      "Para treinta, así que no te distraigas.",
+      "Para trinta, então não se distraia."
+     ],
+     [
+      "Primero se sancocha la papa amarilla y se pela caliente.",
+      "Primeiro se cozinha a batata amarela e se descasca quente."
+     ]
+    ]
+   },
+   {
+    "q": "Emilio",
+    "f": [
+     [
+      "¿Caliente? Me voy a quemar.",
+      "Quente? Vou me queimar."
+     ]
+    ]
+   },
+   {
+    "q": "cocinera",
+    "f": [
+     [
+      "Te vas a quemar un poco, sí.",
+      "Vai se queimar um pouco, vai."
+     ],
+     [
+      "Si la dejas enfriar, la masa queda con grumos.",
+      "Se deixar esfriar, a massa fica com caroços."
+     ],
+     [
+      "Aplástala y mézclala con ají amarillo, aceite, sal y limón.",
+      "Amasse e misture com ají amarelo, óleo, sal e limão."
+     ]
+    ]
+   },
+   {
+    "q": "Emilio",
+    "f": [
+     [
+      "¿Cuánto limón?",
+      "Quanto limão?"
+     ]
+    ]
+   },
+   {
+    "q": "cocinera",
+    "f": [
+     [
+      "El que la causa pida.",
+      "O quanto a causa pedir."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Emilio miró la fuente, pero la causa no pidió nada.",
+      "O Emilio olhou a travessa, mas a causa não pediu nada."
+     ],
+     [
+      "Puso el jugo de seis limones y siguió.",
+      "Pôs o suco de seis limões e continuou."
+     ]
+    ]
+   },
+   {
+    "q": "cocinera",
+    "f": [
+     [
+      "Ahora una capa de masa, encima el pollo con mayonesa, luego palta y otra capa.",
+      "Agora uma camada de massa, por cima o frango com maionese, depois abacate e outra camada."
+     ],
+     [
+      "Presiona suave, para que no se salga por los lados.",
+      "Aperte de leve, para não sair pelos lados."
+     ]
+    ]
+   },
+   {
+    "q": "Emilio",
+    "f": [
+     [
+      "Listo. Quedó bonita, ¿no?",
+      "Pronto. Ficou bonita, né?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La cocinera metió una cucharita por una esquina y probó con los ojos cerrados.",
+      "A cozinheira enfiou uma colherzinha num canto e provou de olhos fechados."
+     ]
+    ]
+   },
+   {
+    "q": "cocinera",
+    "f": [
+     [
+      "Le falta limón.",
+      "Falta limão."
+     ],
+     [
+      "Siempre le falta limón.",
+      "Sempre falta limão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sancocha",
+    "pt": "cozinha na água"
+   },
+   {
+    "t": "grumos",
+    "pt": "caroços"
+   },
+   {
+    "t": "aplástala",
+    "pt": "amasse"
+   },
+   {
+    "t": "capa",
+    "pt": "camada"
+   },
+   {
+    "t": "palta",
+    "pt": "abacate"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué está aprendiendo Emilio?",
+    "o": [
+     "A preparar un plato de papa",
+     "A servir las mesas del local",
+     "A comprar en el mercado"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué hay que pelar la papa caliente?",
+    "o": [
+     "Para que absorba menos aceite",
+     "Para que la masa no tenga grumos",
+     "Para terminar antes del almuerzo"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué se entiende del comentario final?",
+    "o": [
+     "Emilio se olvidó de poner el limón",
+     "La causa se va a repetir otro día",
+     "A la cocinera nunca le parece suficiente"
+    ],
+    "c": 2,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-03",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "relato",
+  "titulo": "Para hoy, para el jueves",
+  "titulo_pt": "Para hoje, para quinta",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Teresa"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El marido de Teresa siempre traía del mercado aguacates duros como piedras.",
+      "O marido da Teresa sempre trazia da feira abacates duros feito pedra."
+     ],
+     [
+      "Un sábado ella decidió explicarle el método antes de la compra.",
+      "Num sábado ela resolveu explicar o método antes da compra."
+     ],
+     [
+      "Primero le advirtió que no basta el color, porque algunos son oscuros y siguen verdes por dentro.",
+      "Primeiro avisou que a cor não basta, porque alguns são escuros e continuam verdes por dentro."
+     ],
+     [
+      "Había que tomarlo en la palma y apretar suave, sin meter los dedos.",
+      "Era preciso pegar na palma da mão e apertar de leve, sem enfiar os dedos."
+     ],
+     [
+      "Si no cede nada, le falta una semana.",
+      "Se não cede nada, falta uma semana."
+     ],
+     [
+      "Si cede un poco, sirve para el mismo día.",
+      "Se cede um pouco, serve para o mesmo dia."
+     ],
+     [
+      "Y si se hunde, ya no sirve para nada.",
+      "E se afunda, já não serve para nada."
+     ],
+     [
+      "También podía quitarle el botoncito de arriba: debajo tiene que verse verde claro, no café.",
+      "Ele também podia tirar o cabinho de cima: embaixo tem que aparecer verde-claro, não marrom."
+     ],
+     [
+      "Su marido anotó todo en el teléfono, muy serio.",
+      "O marido anotou tudo no celular, muito sério."
+     ],
+     [
+      "Volvió una hora después con diez aguacates perfectos, todos maduros.",
+      "Voltou uma hora depois com dez abacates perfeitos, todos maduros."
+     ],
+     [
+      "Teresa miró la bolsa, miró el calendario y preguntó quién iba a comerse diez aguacates en un solo día.",
+      "A Teresa olhou a sacola, olhou o calendário e perguntou quem ia comer dez abacates num dia só."
+     ],
+     [
+      "Él contestó que la lección de elegir para el jueves no la habían visto todavía.",
+      "Ele respondeu que a aula de escolher para quinta eles ainda não tinham tido."
+     ],
+     [
+      "Esa noche hubo guacamole para todo el piso.",
+      "Naquela noite teve guacamole para o andar inteiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "aguacates",
+    "pt": "abacates"
+   },
+   {
+    "t": "apretar",
+    "pt": "apertar"
+   },
+   {
+    "t": "hunde",
+    "pt": "afunda"
+   },
+   {
+    "t": "bolsa",
+    "pt": "sacola"
+   },
+   {
+    "t": "piso",
+    "pt": "andar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué quiere enseñar Teresa?",
+    "o": [
+     "A preparar guacamole en casa",
+     "A anotar la lista de compras",
+     "A escoger bien los aguacates"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué indica un aguacate que cede un poco?",
+    "o": [
+     "Se puede comer ese día",
+     "Le falta una semana",
+     "Ya está echado a perder"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué hubo guacamole para los vecinos?",
+    "o": [
+     "Los vecinos habían pedido probarlo",
+     "Había demasiada fruta madura a la vez",
+     "Era una fiesta del edificio el jueves"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-04",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "relato",
+  "titulo": "El repulgue",
+  "titulo_pt": "O fecho da empanada",
+  "lugar": "Mendoza",
+  "nomes": [
+   "Agustín"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Agustín prometió llevar empanadas hechas por él y el sábado puso un video.",
+      "O Agustín prometeu levar empanadas feitas por ele e no sábado pôs um vídeo."
+     ],
+     [
+      "Una mujer mostraba cómo cerrarlas: primero se moja el borde con un poco de agua.",
+      "Uma mulher mostrava como fechar: primeiro se molha a borda com um pouco de água."
+     ],
+     [
+      "Después se dobla la masa y se aprieta bien, sin dejar aire adentro.",
+      "Depois se dobra a massa e se aperta bem, sem deixar ar lá dentro."
+     ],
+     [
+      "Al final se hace el repulgue, doblando la orilla de a poquito.",
+      "No fim se faz o repulgue, dobrando a beiradinha aos poucos."
+     ],
+     [
+      "En el video tardaba cuatro segundos.",
+      "No vídeo levava quatro segundos."
+     ],
+     [
+      "Agustín tardó cuatro minutos en la primera y le quedó como una media.",
+      "O Agustín levou quatro minutos na primeira, e ela ficou parecendo uma meia."
+     ],
+     [
+      "El error era poner demasiado relleno, pero eso la mujer lo decía al final, y él no llegó tan lejos.",
+      "O erro era pôr recheio demais, mas isso a mulher dizia no final, e ele não chegou até lá."
+     ],
+     [
+      "Metió la primera bandeja al horno.",
+      "Ele pôs a primeira assadeira no forno."
+     ],
+     [
+      "Las seis se abrieron y el jugo se quemó en el fondo.",
+      "As seis abriram e o caldo queimou no fundo."
+     ],
+     [
+      "Atraído por el olor, apareció el vecino, que era mendocino de toda la vida.",
+      "Atraído pelo cheiro, apareceu o vizinho, mendocino a vida toda."
+     ],
+     [
+      "Le mostró que bastaba con una cucharada de relleno y cerró doce mientras hablaba de fútbol.",
+      "Mostrou que bastava uma colher de recheio e fechou doze enquanto falava de futebol."
+     ],
+     [
+      "Esas salieron perfectas.",
+      "Essas saíram perfeitas."
+     ],
+     [
+      "Agustín las envolvió para llevarlas y el vecino se quedó comiendo las abiertas.",
+      "O Agustín embrulhou as boas para levar, e o vizinho ficou comendo as abertas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "repulgue",
+    "pt": "fecho trançado"
+   },
+   {
+    "t": "borde",
+    "pt": "borda"
+   },
+   {
+    "t": "relleno",
+    "pt": "recheio"
+   },
+   {
+    "t": "bandeja",
+    "pt": "assadeira"
+   },
+   {
+    "t": "cucharada",
+    "pt": "colher"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué intenta aprender Agustín?",
+    "o": [
+     "A encender el horno",
+     "A cerrar empanadas",
+     "A grabar un video de cocina"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué se abrieron las primeras?",
+    "o": [
+     "Les faltaba tiempo de horno",
+     "El borde estaba sin agua",
+     "Llevaban demasiado relleno"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Quién resuelve el problema?",
+    "o": [
+     "Un vecino con experiencia",
+     "La mujer del video",
+     "Un amigo que juega al fútbol"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-05",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "mensagem",
+  "titulo": "La cafetera de la tienda",
+  "titulo_pt": "A cafeteira da loja",
+  "lugar": "Quetzaltenango",
+  "nomes": [
+   "Germán",
+   "Roxana"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Roxana, mañana abres tú y la cafetera tiene sus mañas, así que lee esto.",
+      "Roxana, amanhã quem abre é você, e a cafeteira tem as manias dela, então leia isto."
+     ],
+     [
+      "Antes de encenderla, llena el tanque con agua del garrafón, nunca del chorro.",
+      "Antes de ligar, encha o reservatório com água de galão, nunca da torneira."
+     ],
+     [
+      "Enciéndela y espera a que la luz verde deje de parpadear.",
+      "Ligue e espere a luz verde parar de piscar."
+     ],
+     [
+      "Mientras tanto, muele el café; para veinte tazas son siete cucharadas bien llenas.",
+      "Enquanto isso, moa o café; para vinte xícaras são sete colheres bem cheias."
+     ],
+     [
+      "Pon el filtro, echa el café y empareja con el dedo.",
+      "Coloque o filtro, ponha o café e nivele com o dedo."
+     ],
+     [
+      "La jarra tiene que entrar hasta que suene un clic, porque si no, el café se va al piso.",
+      "A jarra tem que entrar até fazer um clique, senão o café vai para o chão."
+     ],
+     [
+      "Lo digo por experiencia.",
+      "Falo por experiência."
+     ],
+     [
+      "No la apagues al mediodía, aunque haga calor, porque los señores de la esquina vienen a las dos.",
+      "Não desligue ao meio-dia, mesmo que faça calor, porque os senhores da esquina vêm às duas."
+     ],
+     [
+      "Ellos toman dos tazas y pagan una; el dueño ya sabe.",
+      "Eles tomam duas xícaras e pagam uma; o dono já sabe."
+     ],
+     [
+      "Al cerrar, tira el filtro y deja la tapa abierta.",
+      "Ao fechar, jogue o filtro fora e deixe a tampa aberta."
+     ],
+     [
+      "Si hace un ruido como de estómago, no te asustes: salúdala y sigue trabajando.",
+      "Se fizer um barulho de barriga roncando, não se assuste: cumprimente a máquina e continue trabalhando."
+     ],
+     [
+      "Cualquier cosa, me llamas después de las diez.",
+      "Qualquer coisa, me ligue depois das dez."
+     ],
+     [
+      "Germán",
+      "Germán"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "mañas",
+    "pt": "manias"
+   },
+   {
+    "t": "garrafón",
+    "pt": "galão"
+   },
+   {
+    "t": "parpadear",
+    "pt": "piscar"
+   },
+   {
+    "t": "muele",
+    "pt": "moa"
+   },
+   {
+    "t": "empareja",
+    "pt": "nivele"
+   },
+   {
+    "t": "chorro",
+    "pt": "torneira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué escribe Germán?",
+    "o": [
+     "Para pedir que compren otra cafetera",
+     "Para cambiar el horario de la tienda",
+     "Para explicar cómo usar un aparato"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué puede pasar si la jarra no entra bien?",
+    "o": [
+     "La luz verde se apaga",
+     "El café cae al suelo",
+     "La máquina hace un ruido"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué no conviene apagarla al mediodía?",
+    "o": [
+     "Hay clientes que llegan más tarde",
+     "La máquina tarda un día en calentar",
+     "El dueño toma café a esa hora"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-06",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "instrucoes",
+  "titulo": "Mangú para cuatro",
+  "titulo_pt": "Mangú para quatro",
+  "lugar": "Santo Domingo",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Para cuatro personas necesita cuatro plátanos verdes, una cebolla roja, vinagre, mantequilla y sal.",
+      "Para quatro pessoas você precisa de quatro bananas-da-terra verdes, uma cebola roxa, vinagre, manteiga e sal."
+     ],
+     [
+      "Antes de pelar los plátanos, úntese un poco de aceite en las manos para que no se le manchen.",
+      "Antes de descascar as bananas, passe um pouco de óleo nas mãos para elas não mancharem."
+     ],
+     [
+      "Córtelos en trozos y póngalos a hervir con sal hasta que el tenedor entre sin esfuerzo.",
+      "Corte em pedaços e ponha para ferver com sal até o garfo entrar sem esforço."
+     ],
+     [
+      "Mientras hierven, corte la cebolla en aros y déjela en vinagre.",
+      "Enquanto fervem, corte a cebola em rodelas e deixe no vinagre."
+     ],
+     [
+      "Saque los plátanos, pero no bote el agua: la va a necesitar.",
+      "Tire as bananas, mas não jogue a água fora: você vai precisar dela."
+     ],
+     [
+      "Májelos de inmediato con la mantequilla.",
+      "Amasse na hora com a manteiga."
+     ],
+     [
+      "Si espera, se ponen duros y ya no hay quien los arregle.",
+      "Se esperar, endurecem e não há quem dê jeito."
+     ],
+     [
+      "Agregue agua de la cocción poco a poco, sin parar de majar, hasta que quede suave como una crema.",
+      "Acrescente a água do cozimento aos poucos, sem parar de amassar, até ficar macio como um creme."
+     ],
+     [
+      "Sofría la cebolla en el mismo sartén donde después va a freír los huevos.",
+      "Refogue a cebola na mesma frigideira em que depois vai fritar os ovos."
+     ],
+     [
+      "Sirva el mangú bien caliente, con la cebolla encima y el queso frito al lado.",
+      "Sirva o mangú bem quente, com a cebola por cima e o queijo frito do lado."
+     ],
+     [
+      "Frío parece otra cosa, y nadie quiere saber cuál.",
+      "Frio ele parece outra coisa, e ninguém quer saber qual."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "úntese",
+    "pt": "passe"
+   },
+   {
+    "t": "trozos",
+    "pt": "pedaços"
+   },
+   {
+    "t": "hervir",
+    "pt": "ferver"
+   },
+   {
+    "t": "bote",
+    "pt": "jogue fora"
+   },
+   {
+    "t": "májelos",
+    "pt": "amasse"
+   },
+   {
+    "t": "sartén",
+    "pt": "frigideira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué enseña el texto?",
+    "o": [
+     "A preparar un puré de plátano",
+     "A freír huevos con queso",
+     "A conservar cebollas en vinagre"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Para qué sirve el aceite en las manos?",
+    "o": [
+     "Para no quemarse con el agua",
+     "Para que el plátano no las manche",
+     "Para que la masa quede suave"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué hay que majar enseguida?",
+    "o": [
+     "Porque el agua se evapora",
+     "Porque la cebolla se quema",
+     "Porque los plátanos se endurecen"
+    ],
+    "c": 2,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-07",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "noticia",
+  "titulo": "Cien chipas antes de la foto",
+  "titulo_pt": "Cem chipas antes da foto",
+  "lugar": "Encarnación",
+  "nomes": [
+   "Petra"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Cuarenta personas aprendieron este sábado a hacer chipa en el mercado municipal de Encarnación.",
+      "Quarenta pessoas aprenderam neste sábado a fazer chipa no mercado municipal de Encarnación."
+     ],
+     [
+      "La clase era para veinte, pero nadie quiso irse.",
+      "A aula era para vinte, mas ninguém quis ir embora."
+     ],
+     [
+      "La encargada del taller, Petra, empezó con una advertencia: el almidón de mandioca no se trata como la harina.",
+      "A responsável pela oficina, Petra, começou com um aviso: o polvilho de mandioca não se trata como farinha."
+     ],
+     [
+      "Primero se mezclan la grasa y los huevos, después el queso y al final el almidón, con muy poca leche.",
+      "Primeiro se misturam a gordura e os ovos, depois o queijo e, por último, o polvilho, com bem pouco leite."
+     ],
+     [
+      "Si la masa se pega a las manos, sobra líquido.",
+      "Se a massa gruda nas mãos, tem líquido demais."
+     ],
+     [
+      "Los alumnos les dieron a las chipas forma de rosca y las llevaron a un horno de barro encendido desde las seis.",
+      "Os alunos moldaram as chipas em forma de rosca e levaram para um forno de barro aceso desde as seis."
+     ],
+     [
+      "Un panadero jubilado discutió la cantidad de anís durante media hora.",
+      "Um padeiro aposentado discutiu a quantidade de anis durante meia hora."
+     ],
+     [
+      "Al final le dieron su propia bandeja para demostrar quién tenía razón.",
+      "No fim deram a ele uma assadeira só dele, para mostrar quem tinha razão."
+     ],
+     [
+      "El municipio anunció que habrá otra clase el mes que viene.",
+      "A prefeitura anunciou que vai haver outra aula no mês que vem."
+     ],
+     [
+      "Los organizadores querían fotografiar las primeras cien chipas, pero desaparecieron antes de la llegada del fotógrafo.",
+      "Os organizadores queriam fotografar as primeiras cem chipas, mas elas sumiram antes da chegada do fotógrafo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "almidón",
+    "pt": "polvilho"
+   },
+   {
+    "t": "grasa",
+    "pt": "gordura"
+   },
+   {
+    "t": "encendido",
+    "pt": "aceso"
+   },
+   {
+    "t": "jubilado",
+    "pt": "aposentado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué pasó en el mercado?",
+    "o": [
+     "Abrió una panadería nueva",
+     "Se eligió la mejor chipa del año",
+     "Hubo una clase para hacer chipa"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué señal da una masa con exceso de líquido?",
+    "o": [
+     "Se pega a las manos",
+     "No toma forma en el horno",
+     "Huele demasiado a anís"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué no hay foto de las primeras cien?",
+    "o": [
+     "El fotógrafo perdió la cámara",
+     "La gente se las comió enseguida",
+     "El horno las quemó todas"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ }
+]

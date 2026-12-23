@@ -1,0 +1,2879 @@
+[
+ {
+  "id": "conserto-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "Entre las nueve y las seis",
+  "titulo_pt": "Entre as nove e as seis",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Graciela"
+  ],
+  "vozes": {
+   "Graciela": "f",
+   "gasfitero": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Graciela llamó temprano a un gasfitero.",
+      "Graciela ligou cedo para um encanador."
+     ]
+    ]
+   },
+   {
+    "q": "Graciela",
+    "f": [
+     [
+      "Buenos días, maestro.",
+      "Bom dia, mestre."
+     ],
+     [
+      "Se malogró mi terma.",
+      "Meu aquecedor pifou."
+     ],
+     [
+      "Ayer salía agua caliente y hoy sale helada.",
+      "Ontem saía água quente e hoje sai gelada."
+     ]
+    ]
+   },
+   {
+    "q": "gasfitero",
+    "f": [
+     [
+      "¿La terma es eléctrica o a gas?",
+      "O aquecedor é elétrico ou a gás?"
+     ]
+    ]
+   },
+   {
+    "q": "Graciela",
+    "f": [
+     [
+      "Eléctrica. La compré hace seis años.",
+      "Elétrico. Comprei faz seis anos."
+     ],
+     [
+      "Además, está goteando por abajo.",
+      "Além disso, está pingando por baixo."
+     ]
+    ]
+   },
+   {
+    "q": "gasfitero",
+    "f": [
+     [
+      "Entonces puede ser la resistencia.",
+      "Então pode ser a resistência."
+     ],
+     [
+      "Paso mañana entre las nueve y las seis.",
+      "Passo amanhã entre as nove e as seis."
+     ]
+    ]
+   },
+   {
+    "q": "Graciela",
+    "f": [
+     [
+      "¿Entre las nueve y las seis?",
+      "Entre as nove e as seis?"
+     ],
+     [
+      "Eso es todo el día, pues.",
+      "Isso é o dia inteiro, né."
+     ],
+     [
+      "Trabajo en el mercado y salgo a las once.",
+      "Trabalho no mercado e saio às onze."
+     ]
+    ]
+   },
+   {
+    "q": "gasfitero",
+    "f": [
+     [
+      "Uy, señora, tengo seis casas.",
+      "Ih, senhora, tenho seis casas."
+     ]
+    ]
+   },
+   {
+    "q": "Graciela",
+    "f": [
+     [
+      "Le pago veinte soles más si viene antes.",
+      "Pago vinte soles a mais se o senhor vier antes."
+     ]
+    ]
+   },
+   {
+    "q": "gasfitero",
+    "f": [
+     [
+      "Abra la puerta.",
+      "Abra a porta."
+     ]
+    ]
+   },
+   {
+    "q": "Graciela",
+    "f": [
+     [
+      "¿Ya?",
+      "Agora?"
+     ]
+    ]
+   },
+   {
+    "q": "gasfitero",
+    "f": [
+     [
+      "Estoy en la casa de al lado.",
+      "Estou na casa do lado."
+     ],
+     [
+      "Su vecina también tiene la terma malograda.",
+      "O aquecedor da sua vizinha também pifou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "se malogró",
+    "pt": "pifou"
+   },
+   {
+    "t": "terma",
+    "pt": "aquecedor"
+   },
+   {
+    "t": "goteando",
+    "pt": "pingando"
+   },
+   {
+    "t": "gasfitero",
+    "pt": "encanador"
+   },
+   {
+    "t": "soles",
+    "pt": "moeda do Peru"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Graciela liga?",
+    "o": [
+     "O fogão está soltando cheiro de gás",
+     "O chuveiro da vizinha está pingando",
+     "O aquecedor parou de esquentar a água"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que mais o aquecedor está fazendo?",
+    "o": [
+     "Pingando por baixo",
+     "Fazendo muito barulho",
+     "Soltando fumaça"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o encanador consegue atender na hora?",
+    "o": [
+     "Ele cancelou as seis casas que tinha no dia",
+     "Ele já está trabalhando ao lado da casa dela",
+     "Ela saiu mais cedo do trabalho no mercado"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "Ruido en el ventilador",
+  "titulo_pt": "Barulho no ventilador",
+  "lugar": "Mérida",
+  "nomes": [
+   "Marisol",
+   "Leonel"
+  ],
+  "vozes": {
+   "Marisol": "f",
+   "Leonel": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En Mérida hacía treinta y ocho grados.",
+      "Em Mérida fazia trinta e oito graus."
+     ],
+     [
+      "El ventilador del techo sonaba raro desde el lunes.",
+      "O ventilador de teto fazia um som estranho desde segunda."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Buenas tardes. ¿Qué le pasó a su ventilador?",
+      "Boa tarde. O que aconteceu com o seu ventilador?"
+     ]
+    ]
+   },
+   {
+    "q": "Marisol",
+    "f": [
+     [
+      "Hace ruido cuando lo prendo.",
+      "Faz barulho quando eu ligo."
+     ],
+     [
+      "Es como un “chac, chac, chac”.",
+      "É um “tchac, tchac, tchac”."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "A lo mejor es una pieza floja.",
+      "Vai ver é uma peça solta."
+     ]
+    ]
+   },
+   {
+    "q": "Marisol",
+    "f": [
+     [
+      "Anoche no dormí nada.",
+      "Ontem à noite não dormi nada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Leonel se subió a una silla y abrió la tapa.",
+      "Leonel subiu numa cadeira e abriu a tampa."
+     ],
+     [
+      "Después empezó a reírse.",
+      "Depois começou a rir."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Ya encontré la pieza.",
+      "Achei a peça."
+     ],
+     [
+      "Tiene cola y ojos.",
+      "Tem rabo e olhos."
+     ]
+    ]
+   },
+   {
+    "q": "Marisol",
+    "f": [
+     [
+      "¡Ay, no! ¿Es una cuija?",
+      "Ai, não! É uma lagartixa?"
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Está muy cómoda ahí arriba.",
+      "Está muito à vontade lá em cima."
+     ]
+    ]
+   },
+   {
+    "q": "Marisol",
+    "f": [
+     [
+      "¿Cuánto le debo por la visita?",
+      "Quanto eu devo pela visita?"
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Nada. Pero la cuija se queda con usted.",
+      "Nada. Mas a lagartixa fica com a senhora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "prendo",
+    "pt": "ligo"
+   },
+   {
+    "t": "floja",
+    "pt": "solta"
+   },
+   {
+    "t": "tapa",
+    "pt": "tampa"
+   },
+   {
+    "t": "cuija",
+    "pt": "lagartixa"
+   },
+   {
+    "t": "se queda",
+    "pt": "fica"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que há de errado na casa de Marisol?",
+    "o": [
+     "O ventilador faz um barulho estranho",
+     "O teto está com uma goteira",
+     "A luz da sala não acende"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Leonel encontra ao abrir a tampa?",
+    "o": [
+     "Uma peça quebrada",
+     "Uma lagartixa",
+     "Um ninho de pássaro"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Leonel não cobra?",
+    "o": [
+     "Ele quer levar o animal para casa",
+     "Marisol pagou antes da visita",
+     "Não havia peça estragada para consertar"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "El botón",
+  "titulo_pt": "O botão",
+  "lugar": "Rosario",
+  "nomes": [
+   "Zulema",
+   "Ramiro"
+  ],
+  "vozes": {
+   "Zulema": "f",
+   "Ramiro": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Zulema",
+    "f": [
+     [
+      "El lavarropas no centrifuga.",
+      "A máquina de lavar não centrifuga."
+     ],
+     [
+      "La ropa sale chorreando.",
+      "A roupa sai escorrendo."
+     ]
+    ]
+   },
+   {
+    "q": "Ramiro",
+    "f": [
+     [
+      "¿Hizo algún ruido antes?",
+      "Fez algum barulho antes?"
+     ]
+    ]
+   },
+   {
+    "q": "Zulema",
+    "f": [
+     [
+      "Sí, un golpe seco, como de una piedrita.",
+      "Fez, uma batida seca, como de uma pedrinha."
+     ]
+    ]
+   },
+   {
+    "q": "Ramiro",
+    "f": [
+     [
+      "Vamos a ver la bomba.",
+      "Vamos ver a bomba."
+     ],
+     [
+      "Si es la bomba, el repuesto tarda una semana.",
+      "Se for a bomba, a peça leva uma semana."
+     ]
+    ]
+   },
+   {
+    "q": "Zulema",
+    "f": [
+     [
+      "¡Una semana!",
+      "Uma semana!"
+     ],
+     [
+      "Tengo tres chicos y dos uniformes.",
+      "Tenho três filhos e dois uniformes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ramiro sacó el filtro y metió dos dedos.",
+      "Ramiro tirou o filtro e enfiou dois dedos."
+     ],
+     [
+      "Salieron una moneda, una pelusa y algo redondo.",
+      "Saíram uma moeda, um fiapo e uma coisa redonda."
+     ]
+    ]
+   },
+   {
+    "q": "Ramiro",
+    "f": [
+     [
+      "Era esto. La bomba está bien.",
+      "Era isto. A bomba está boa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zulema miró el botón, grande y marrón.",
+      "Zulema olhou o botão, grande e marrom."
+     ]
+    ]
+   },
+   {
+    "q": "Zulema",
+    "f": [
+     [
+      "¡Es de mi tapado!",
+      "É do meu casaco!"
+     ],
+     [
+      "Lo busqué todo el invierno.",
+      "Procurei o inverno inteiro."
+     ]
+    ]
+   },
+   {
+    "q": "Ramiro",
+    "f": [
+     [
+      "Bueno, la visita son ocho mil pesos.",
+      "Bom, a visita são oito mil pesos."
+     ],
+     [
+      "El botón es gratis.",
+      "O botão é de graça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lavarropas",
+    "pt": "máquina de lavar"
+   },
+   {
+    "t": "chorreando",
+    "pt": "escorrendo"
+   },
+   {
+    "t": "repuesto",
+    "pt": "peça de reposição"
+   },
+   {
+    "t": "pelusa",
+    "pt": "fiapo"
+   },
+   {
+    "t": "tapado",
+    "pt": "casaco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que problema Zulema tem?",
+    "o": [
+     "A máquina não enche de água",
+     "A máquina não torce a roupa",
+     "A máquina não liga mais"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa a visita?",
+    "o": [
+     "Oito mil pesos",
+     "Uma moeda",
+     "Dois mil pesos"
+    ],
+    "c": 0,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Zulema não vai esperar uma semana?",
+    "o": [
+     "Ramiro já tinha a peça nova no carro",
+     "Ela desistiu e vai lavar tudo à mão",
+     "Era só um botão preso, e a bomba está boa"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "cena",
+  "titulo": "La ventana",
+  "titulo_pt": "A janela",
+  "lugar": "Montevideo",
+  "nomes": [
+   "Abel"
+  ],
+  "vozes": {
+   "Abel": "m",
+   "carpintera": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La ventana de la cocina de Abel no cerraba.",
+      "A janela da cozinha de Abel não fechava."
+     ],
+     [
+      "Entraba un viento frío del río.",
+      "Entrava um vento frio do rio."
+     ],
+     [
+      "Abel puso una toalla vieja en el hueco.",
+      "Abel pôs uma toalha velha na fresta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El lunes llamó a una carpintera.",
+      "Na segunda ele ligou para uma marceneira."
+     ]
+    ]
+   },
+   {
+    "q": "carpintera",
+    "f": [
+     [
+      "Paso el viernes a las tres.",
+      "Passo na sexta às três."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "¿No puede ser antes?",
+      "Não dá pra ser antes?"
+     ]
+    ]
+   },
+   {
+    "q": "carpintera",
+    "f": [
+     [
+      "Antes no tengo lugar.",
+      "Antes não tenho horário."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El martes llovió, el miércoles llovió y el jueves también.",
+      "Na terça choveu, na quarta choveu e na quinta também."
+     ],
+     [
+      "La madera tomó agua toda la semana.",
+      "A madeira pegou água a semana inteira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El viernes, a las tres, llegó la carpintera.",
+      "Na sexta, às três, a marceneira chegou."
+     ],
+     [
+      "Abel sacó la toalla y le mostró la ventana.",
+      "Abel tirou a toalha e mostrou a janela."
+     ],
+     [
+      "La ventana estaba cerrada, perfectamente cerrada.",
+      "A janela estava fechada, perfeitamente fechada."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "No entiendo. El lunes no cerraba.",
+      "Não entendo. Na segunda não fechava."
+     ]
+    ]
+   },
+   {
+    "q": "carpintera",
+    "f": [
+     [
+      "Es la humedad. La madera se hinchó.",
+      "É a umidade. A madeira inchou."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Abel tiró de la manija con las dos manos.",
+      "Abel puxou o trinco com as duas mãos."
+     ],
+     [
+      "No se movió nada.",
+      "Não se mexeu nada."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Bueno, ahora tengo otro problema.",
+      "Bom, agora tenho outro problema."
+     ],
+     [
+      "No abre.",
+      "Não abre."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "hueco",
+    "pt": "fresta"
+   },
+   {
+    "t": "carpintera",
+    "pt": "marceneira"
+   },
+   {
+    "t": "humedad",
+    "pt": "umidade"
+   },
+   {
+    "t": "se hinchó",
+    "pt": "inchou"
+   },
+   {
+    "t": "manija",
+    "pt": "trinco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o primeiro problema de Abel?",
+    "o": [
+     "A porta da cozinha não abre",
+     "O telhado deixa a chuva entrar",
+     "A janela da cozinha não fecha"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando a marceneira vai à casa dele?",
+    "o": [
+     "Na segunda",
+     "Na sexta",
+     "Na quinta"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a janela agora está presa?",
+    "o": [
+     "A chuva da semana fez a madeira inchar",
+     "A toalha velha ficou colada no trinco",
+     "A marceneira fechou com força demais"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "relato",
+  "titulo": "Mañana, sin falta",
+  "titulo_pt": "Amanhã, sem falta",
+  "lugar": "Santa Ana",
+  "nomes": [
+   "Yesenia",
+   "Wilson"
+  ],
+  "vozes": {
+   "Yesenia": "f",
+   "Wilson": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "A Yesenia se le arruinó la bomba del agua un sábado.",
+      "A bomba d’água de Yesenia estragou num sábado."
+     ],
+     [
+      "En su casa no subía ni una gota.",
+      "Na casa dela não subia nem uma gota."
+     ],
+     [
+      "Ella llamó a Wilson, el electricista del barrio.",
+      "Ela ligou para Wilson, o eletricista do bairro."
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Mañana llego, sin falta.",
+      "Amanhã eu vou, sem falta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El domingo no llegó.",
+      "No domingo ele não foi."
+     ],
+     [
+      "El lunes Yesenia lo llamó otra vez.",
+      "Na segunda Yesenia ligou de novo."
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Mañana, mañana. Estoy en un trabajo.",
+      "Amanhã, amanhã. Estou num serviço."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ella compró agua en barriles y esperó.",
+      "Ela comprou água em tambores e esperou."
+     ],
+     [
+      "El martes pasó lo mismo.",
+      "Na terça foi a mesma coisa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El miércoles Yesenia cambió de plan.",
+      "Na quarta Yesenia mudou de plano."
+     ],
+     [
+      "Lo llamó temprano, con la cocina ya caliente.",
+      "Ligou cedo, com o fogão já quente."
+     ]
+    ]
+   },
+   {
+    "q": "Yesenia",
+    "f": [
+     [
+      "Don Wilson, estoy haciendo pupusas de chicharrón.",
+      "Seu Wilson, estou fazendo pupusas de torresmo."
+     ],
+     [
+      "Se enfrían rápido.",
+      "Esfriam rápido."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A los quince minutos él tocaba la puerta, con las herramientas.",
+      "Em quinze minutos ele batia na porta, com as ferramentas."
+     ],
+     [
+      "La bomba tenía un cable quemado.",
+      "A bomba tinha um cabo queimado."
+     ],
+     [
+      "Desde ese día, cuando algo se rompe, Yesenia primero compra queso.",
+      "Desde aquele dia, quando algo quebra, Yesenia primeiro compra queijo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bomba",
+    "pt": "bomba d’água"
+   },
+   {
+    "t": "se le arruinó",
+    "pt": "estragou"
+   },
+   {
+    "t": "barriles",
+    "pt": "tambores"
+   },
+   {
+    "t": "enfrían",
+    "pt": "esfriam"
+   },
+   {
+    "t": "herramientas",
+    "pt": "ferramentas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De que trata a história?",
+    "o": [
+     "De um eletricista que sempre deixa para depois",
+     "De uma receita nova de pupusas do bairro",
+     "De uma vizinha que vende água em tambores"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a bomba tinha?",
+    "o": [
+     "Um cano furado",
+     "Uma peça solta",
+     "Um cabo queimado"
+    ],
+    "c": 2,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que fez Wilson aparecer rápido?",
+    "o": [
+     "O pagamento adiantado pelo serviço",
+     "A vontade de comer as pupusas ainda quentes",
+     "O cheiro de queimado que vinha da casa"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "mensagem",
+  "titulo": "Gotera en el cuarto",
+  "titulo_pt": "Goteira no quarto",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Camila",
+   "Horacio"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Don Horacio, buenas noches.",
+      "Seu Horacio, boa noite."
+     ],
+     [
+      "Perdone la hora.",
+      "Desculpe o horário."
+     ],
+     [
+      "Tenemos una gotera en el cuarto, justo encima de la cama.",
+      "Estamos com uma goteira no quarto, bem em cima da cama."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Empezó el sábado, con el aguacero de la tarde.",
+      "Começou no sábado, com o temporal da tarde."
+     ],
+     [
+      "Al principio caía una gota cada minuto.",
+      "No começo caía uma gota por minuto."
+     ],
+     [
+      "Ahora cae mucho más rápido.",
+      "Agora cai muito mais rápido."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Creo que hay una teja rota.",
+      "Acho que tem uma telha quebrada."
+     ],
+     [
+      "La pared también está manchada.",
+      "A parede também está manchada."
+     ],
+     [
+      "Moví la cama a un lado y puse una olla.",
+      "Puxei a cama para um lado e pus uma panela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "¿Puede venir alguien antes del viernes?",
+      "Alguém pode vir antes de sexta?"
+     ],
+     [
+      "Yo estoy en casa todas las tardes, desde las cuatro.",
+      "Estou em casa todas as tardes, a partir das quatro."
+     ],
+     [
+      "Por las mañanas mi hermano puede abrir la puerta.",
+      "De manhã meu irmão pode abrir a porta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Una cosa más: es la olla de la sopa.",
+      "Mais uma coisa: é a panela da sopa."
+     ],
+     [
+      "Así que estamos un poco apurados.",
+      "Então a gente está com um pouco de pressa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Gracias. Camila, del departamento dos.",
+      "Obrigada. Camila, do apartamento dois."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gotera",
+    "pt": "goteira"
+   },
+   {
+    "t": "aguacero",
+    "pt": "temporal"
+   },
+   {
+    "t": "teja",
+    "pt": "telha"
+   },
+   {
+    "t": "olla",
+    "pt": "panela"
+   },
+   {
+    "t": "apurados",
+    "pt": "com pressa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Camila escreve?",
+    "o": [
+     "Reclamar do barulho da chuva",
+     "Pedir o conserto de uma goteira",
+     "Avisar que vai deixar o apartamento"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o problema começou?",
+    "o": [
+     "Na sexta",
+     "Ontem de manhã",
+     "No sábado"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Camila tem pressa, além da goteira?",
+    "o": [
+     "A panela da sopa está ocupada aparando água",
+     "O irmão dela vai viajar antes de sexta",
+     "A cama ficou molhada e não seca mais"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "aviso",
+  "titulo": "Ascensor fuera de servicio",
+  "titulo_pt": "Elevador parado",
+  "lugar": "Tarija",
+  "nomes": [
+   "Félix"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Señores vecinos, el ascensor está dañado desde ayer.",
+      "Senhores moradores, o elevador está quebrado desde ontem."
+     ],
+     [
+      "Se quedó parado entre el segundo y el tercer piso.",
+      "Parou entre o segundo e o terceiro andar."
+     ],
+     [
+      "Adentro estaba la señora del 4B con sus compras.",
+      "Dentro estava a senhora do 4B com as compras."
+     ],
+     [
+      "Ella ya está bien, y los huevos también.",
+      "Ela está bem, e os ovos também."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El técnico vino esta mañana.",
+      "O técnico veio hoje de manhã."
+     ],
+     [
+      "El motor está quemado.",
+      "O motor queimou."
+     ],
+     [
+      "El repuesto llega de Santa Cruz el jueves.",
+      "A peça chega de Santa Cruz na quinta."
+     ],
+     [
+      "Si no hay bloqueos, el ascensor va a funcionar el viernes.",
+      "Se não houver bloqueios, o elevador vai funcionar na sexta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cada departamento paga ochenta bolivianos.",
+      "Cada apartamento paga oitenta bolivianos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Don Félix, del quinto piso, no puede subir escaleras.",
+      "Seu Félix, do quinto andar, não pode subir escada."
+     ],
+     [
+      "Va a dormir en el 1A, con los Vargas.",
+      "Vai dormir no 1A, com os Vargas."
+     ],
+     [
+      "Los Vargas piden voluntarios para jugar cartas con él.",
+      "Os Vargas pedem voluntários para jogar cartas com ele."
+     ],
+     [
+      "Ya perdieron seis partidas.",
+      "Já perderam seis partidas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La administración.",
+      "A administração."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "dañado",
+    "pt": "quebrado"
+   },
+   {
+    "t": "repuesto",
+    "pt": "peça de reposição"
+   },
+   {
+    "t": "bloqueos",
+    "pt": "bloqueios de estrada"
+   },
+   {
+    "t": "bolivianos",
+    "pt": "moeda da Bolívia"
+   },
+   {
+    "t": "escaleras",
+    "pt": "escadas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso informa?",
+    "o": [
+     "Que o prédio vai trocar de administração",
+     "Que haverá um campeonato de cartas",
+     "Que o elevador quebrou e quando deve voltar"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde vem a peça?",
+    "o": [
+     "De Santa Cruz",
+     "De Tarija",
+     "De La Paz"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que os Vargas querem voluntários?",
+    "o": [
+     "O hóspede deles não sobe escada e precisa de ajuda",
+     "O hóspede deles joga bem e eles não param de perder",
+     "Eles querem dividir o preço do motor novo"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "instrucoes",
+  "titulo": "Para el baño",
+  "titulo_pt": "Para o banheiro",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Noelia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hola, gracias por cuidar mi casa.",
+      "Oi, obrigada por cuidar da minha casa."
+     ],
+     [
+      "Todo funciona bien, menos el baño.",
+      "Tudo funciona bem, menos o banheiro."
+     ],
+     [
+      "Ayer se rompió algo en el tanque y el gasfitero viene el sábado.",
+      "Ontem quebrou uma coisa na caixa e o encanador vem sábado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Mientras tanto, haga esto.",
+      "Enquanto isso, faça o seguinte."
+     ],
+     [
+      "Primero, jale la palanca una sola vez.",
+      "Primeiro, puxe a alavanca uma vez só."
+     ],
+     [
+      "Si el agua sigue corriendo, levante la tapa del tanque.",
+      "Se a água continuar correndo, levante a tampa da caixa."
+     ],
+     [
+      "Adentro hay una pelota negra.",
+      "Dentro tem uma boia preta."
+     ],
+     [
+      "Súbala con la mano y espere diez segundos.",
+      "Levante com a mão e espere dez segundos."
+     ],
+     [
+      "Después ponga la tapa con cuidado, porque pesa.",
+      "Depois ponha a tampa com cuidado, porque é pesada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Por la noche es mejor cerrar la llave de abajo.",
+      "À noite é melhor fechar o registro de baixo."
+     ],
+     [
+      "El agua está cara y el ruido despierta al niño del vecino.",
+      "A água está cara e o barulho acorda o menino do vizinho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si nada funciona, llame a mi hermano.",
+      "Se nada funcionar, ligue para o meu irmão."
+     ],
+     [
+      "No sabe nada de baños, pero vive al lado y tiene balde.",
+      "Não entende nada de banheiro, mas mora ao lado e tem balde."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Noelia.",
+      "Noelia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tanque",
+    "pt": "caixa da descarga"
+   },
+   {
+    "t": "jale",
+    "pt": "puxe"
+   },
+   {
+    "t": "palanca",
+    "pt": "alavanca"
+   },
+   {
+    "t": "llave",
+    "pt": "registro"
+   },
+   {
+    "t": "mientras tanto",
+    "pt": "enquanto isso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que servem essas instruções?",
+    "o": [
+     "Lidar com a descarga até o conserto",
+     "Trocar o registro de água da casa",
+     "Cuidar do menino do vizinho à noite"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fazer se a água continuar correndo?",
+    "o": [
+     "Puxar a alavanca de novo",
+     "Levantar a tampa da caixa",
+     "Ligar para o encanador"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que chamar o irmão pode ajudar um pouco?",
+    "o": [
+     "Ele é encanador e trabalha aos sábados",
+     "Ele tem a chave do registro de água",
+     "Ele está perto e tem um balde, mesmo sem entender"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "La escalera",
+  "titulo_pt": "A escada",
+  "lugar": "Tarija",
+  "nomes": [
+   "Micaela",
+   "Rubén"
+  ],
+  "vozes": {
+   "Micaela": "f",
+   "Rubén": "m",
+   "profesor": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Micaela",
+    "f": [
+     [
+      "Don Rubén, ¿me puede prestar su escalera?",
+      "Seu Rubén, pode me emprestar a sua escada?"
+     ],
+     [
+      "Se quemó el foco del patio.",
+      "Queimou a lâmpada do quintal."
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "Claro, con mucho gusto.",
+      "Claro, com todo prazer."
+     ],
+     [
+      "Pero no la tengo aquí.",
+      "Mas não está aqui comigo."
+     ]
+    ]
+   },
+   {
+    "q": "Micaela",
+    "f": [
+     [
+      "¿Y dónde está?",
+      "E onde está?"
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "La presté la semana pasada.",
+      "Emprestei na semana passada."
+     ],
+     [
+      "La tiene la señora Nélida.",
+      "Está com a dona Nélida."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Micaela fue donde la señora Nélida.",
+      "Micaela foi até a casa de dona Nélida."
+     ],
+     [
+      "La señora Nélida la mandó a la tienda.",
+      "Dona Nélida mandou ela pra venda."
+     ],
+     [
+      "El de la tienda la mandó con el profesor.",
+      "O dono da venda mandou procurar o professor."
+     ]
+    ]
+   },
+   {
+    "q": "profesor",
+    "f": [
+     [
+      "Sí, yo la tenía.",
+      "Sim, estava comigo."
+     ],
+     [
+      "Ayer la devolví.",
+      "Devolvi ontem."
+     ]
+    ]
+   },
+   {
+    "q": "Micaela",
+    "f": [
+     [
+      "¿A don Rubén? Él no la tiene.",
+      "Pro seu Rubén? Não está com ele."
+     ]
+    ]
+   },
+   {
+    "q": "profesor",
+    "f": [
+     [
+      "No, a la dueña.",
+      "Não, pra dona dela."
+     ],
+     [
+      "Él siempre decía que la escalera era de su vecina.",
+      "Ele sempre dizia que a escada era da vizinha."
+     ]
+    ]
+   },
+   {
+    "q": "Micaela",
+    "f": [
+     [
+      "¿De qué vecina?",
+      "De que vizinha?"
+     ]
+    ]
+   },
+   {
+    "q": "profesor",
+    "f": [
+     [
+      "De una tal Micaela.",
+      "De uma tal de Micaela."
+     ],
+     [
+      "La prestó en Navidad y se olvidó.",
+      "Ela emprestou no Natal e esqueceu."
+     ],
+     [
+      "La dejé en su patio.",
+      "Deixei no quintal dela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "prestar",
+    "pt": "emprestar"
+   },
+   {
+    "t": "foco",
+    "pt": "lâmpada"
+   },
+   {
+    "t": "dueña",
+    "pt": "dona"
+   },
+   {
+    "t": "patio",
+    "pt": "quintal"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Micaela quer pedir emprestado?",
+    "o": [
+     "Uma lâmpada",
+     "Uma escada",
+     "Uma chave"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para quem Rubén diz ter emprestado?",
+    "o": [
+     "Para dona Nélida",
+     "Para o professor",
+     "Para o dono da venda"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Micaela descobre no fim?",
+    "o": [
+     "Rubén vendeu a escada para o professor",
+     "O professor nunca chegou a ver a escada",
+     "A escada é dela mesma e já está no quintal"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "Aquí cerquita",
+  "titulo_pt": "Bem pertinho",
+  "lugar": "Mérida",
+  "nomes": [
+   "Cristóbal"
+  ],
+  "vozes": {
+   "Cristóbal": "m",
+   "señora": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La señora salió del mercado con tres bolsas grandes.",
+      "A senhora saiu do mercado com três sacolas grandes."
+     ]
+    ]
+   },
+   {
+    "q": "Cristóbal",
+    "f": [
+     [
+      "Permítame, yo le ayudo.",
+      "Com licença, eu ajudo a senhora."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "No, gracias, joven. No pesan nada.",
+      "Não, obrigada, moço. Não pesam nada."
+     ]
+    ]
+   },
+   {
+    "q": "Cristóbal",
+    "f": [
+     [
+      "Se ve que pesan.",
+      "Dá pra ver que pesam."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "De verdad, no se moleste.",
+      "Sério, não se incomode."
+     ]
+    ]
+   },
+   {
+    "q": "Cristóbal",
+    "f": [
+     [
+      "No es molestia. ¿Vive lejos?",
+      "Não é incômodo. A senhora mora longe?"
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "No, aquí cerquita.",
+      "Não, bem pertinho."
+     ]
+    ]
+   },
+   {
+    "q": "Cristóbal",
+    "f": [
+     [
+      "Entonces la acompaño.",
+      "Então eu acompanho."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "Bueno, ya que insiste.",
+      "Bom, já que insiste."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cristóbal cargó las bolsas.",
+      "Cristóbal carregou as sacolas."
+     ],
+     [
+      "Había dos melones, una piña y un saco de masa.",
+      "Havia dois melões, um abacaxi e um saco de massa."
+     ],
+     [
+      "Caminaron una cuadra, después cinco, después nueve.",
+      "Andaram uma quadra, depois cinco, depois nove."
+     ],
+     [
+      "El sol estaba más fuerte que nunca.",
+      "O sol estava mais forte que nunca."
+     ]
+    ]
+   },
+   {
+    "q": "Cristóbal",
+    "f": [
+     [
+      "Señora, usted dijo que era cerca.",
+      "Senhora, a senhora disse que era perto."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "Y es cerca, mi rey. En camión.",
+      "E é perto, meu filho. De ônibus."
+     ]
+    ]
+   },
+   {
+    "q": "Cristóbal",
+    "f": [
+     [
+      "¿Y por qué no tomamos el camión?",
+      "E por que a gente não pegou o ônibus?"
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "Porque usted quería ayudar.",
+      "Porque você queria ajudar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bolsas",
+    "pt": "sacolas"
+   },
+   {
+    "t": "moleste",
+    "pt": "incomode"
+   },
+   {
+    "t": "cerquita",
+    "pt": "pertinho"
+   },
+   {
+    "t": "piña",
+    "pt": "abacaxi"
+   },
+   {
+    "t": "masa",
+    "pt": "massa de milho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Cristóbal se oferece para fazer?",
+    "o": [
+     "Fazer as compras no mercado",
+     "Pagar a passagem de ônibus dela",
+     "Carregar as sacolas de uma senhora"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que havia nas sacolas?",
+    "o": [
+     "Ovos, leite e pão",
+     "Melões, um abacaxi e massa",
+     "Carne, arroz e laranjas"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o rapaz acaba reclamando?",
+    "o": [
+     "A casa era bem mais longe do que ele imaginou",
+     "A senhora não quis aceitar a ajuda dele",
+     "As sacolas não pesavam nada, como ela disse"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "La refrigeradora",
+  "titulo_pt": "A geladeira",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Ofelia",
+   "Wilson"
+  ],
+  "vozes": {
+   "Ofelia": "f",
+   "Wilson": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Vecino, ¿me hace un favor grande?",
+      "Vizinho, me faz um favor grande?"
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Depende del tamaño.",
+      "Depende do tamanho."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "El jueves llega mi refrigeradora nueva.",
+      "Quinta chega a minha geladeira nova."
+     ],
+     [
+      "Yo estoy en el hospital hasta las siete, trabajando.",
+      "Fico no hospital até as sete, trabalhando."
+     ],
+     [
+      "¿Usted la puede recibir?",
+      "O senhor pode receber?"
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Qué pena, el jueves tengo turno en el bus.",
+      "Que pena, quinta tenho turno no ônibus."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "No se preocupe.",
+      "Não se preocupe."
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Pero está mi mamá. Ella no sale nunca.",
+      "Mas tem a minha mãe. Ela nunca sai."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "¿No es mucha molestia?",
+      "Não é muito incômodo?"
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Le encanta. Déjele la llave.",
+      "Ela adora. Deixe a chave com ela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El jueves a las ocho de la noche, Ofelia tocó la puerta.",
+      "Quinta às oito da noite, Ofelia bateu na porta."
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Su refrigeradora ya está en la sala.",
+      "A sua geladeira já está na sala."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "¿En la sala? Iba en la cocina.",
+      "Na sala? Era pra ir na cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "Mi mamá dice que ahí se ve mejor.",
+      "Minha mãe diz que aí fica mais bonita."
+     ],
+     [
+      "Y ya le puso un mantel y una foto.",
+      "E já pôs uma toalhinha e uma foto."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "¿Una foto de quién?",
+      "Uma foto de quem?"
+     ]
+    ]
+   },
+   {
+    "q": "Wilson",
+    "f": [
+     [
+      "De ella.",
+      "Dela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "refrigeradora",
+    "pt": "geladeira"
+   },
+   {
+    "t": "le encanta",
+    "pt": "adora"
+   },
+   {
+    "t": "molestia",
+    "pt": "incômodo"
+   },
+   {
+    "t": "llave",
+    "pt": "chave"
+   },
+   {
+    "t": "mantel",
+    "pt": "toalha de mesa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que favor Ofelia pede?",
+    "o": [
+     "Que recebam a geladeira dela",
+     "Que consertem a geladeira velha",
+     "Que levem a geladeira ao hospital"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Wilson não pode fazer isso?",
+    "o": [
+     "Vai estar no hospital até tarde",
+     "Vai viajar com a mãe",
+     "Vai estar de turno no ônibus"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual foi o resultado de aceitar a ajuda da mãe?",
+    "o": [
+     "A geladeira não foi entregue e voltou para a loja",
+     "A geladeira foi parar onde a senhora achou melhor",
+     "A geladeira ficou na cozinha com as fotos de Ofelia"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "cena",
+  "titulo": "El sillón en la escalera",
+  "titulo_pt": "O sofá na escada",
+  "lugar": "Rosario",
+  "nomes": [
+   "Matías"
+  ],
+  "vozes": {
+   "Matías": "m",
+   "vecina": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Matías y dos amigos subían un sillón verde al segundo piso.",
+      "Matías e dois amigos subiam um sofá verde para o segundo andar."
+     ],
+     [
+      "En la curva de la escalera el sillón se trabó.",
+      "Na curva da escada o sofá emperrou."
+     ],
+     [
+      "No iba ni para arriba ni para abajo.",
+      "Não ia nem pra cima nem pra baixo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Se abrió una puerta.",
+      "Uma porta se abriu."
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "¿Necesitan una mano, chicos?",
+      "Precisam de uma mão, meninos?"
+     ]
+    ]
+   },
+   {
+    "q": "Matías",
+    "f": [
+     [
+      "No, gracias, doña, ya casi está.",
+      "Não, obrigado, senhora, está quase."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "No estaba casi.",
+      "Não estava quase."
+     ],
+     [
+      "Probaron de costado, de cabeza y sin las patas.",
+      "Tentaram de lado, de cabeça para baixo e sem os pés."
+     ],
+     [
+      "A la media hora, Matías golpeó la puerta.",
+      "Meia hora depois, Matías bateu na porta."
+     ]
+    ]
+   },
+   {
+    "q": "Matías",
+    "f": [
+     [
+      "Doña, ahora sí.",
+      "Senhora, agora sim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La señora miró el sillón, se sentó en él y pensó.",
+      "A senhora olhou o sofá, sentou nele e pensou."
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "Yo siempre me canso en este piso.",
+      "Eu sempre me canso neste andar."
+     ],
+     [
+      "Hace veinte años que quiero una silla acá.",
+      "Faz vinte anos que quero uma cadeira aqui."
+     ]
+    ]
+   },
+   {
+    "q": "Matías",
+    "f": [
+     [
+      "Es un sillón, doña.",
+      "É um sofá, senhora."
+     ]
+    ]
+   },
+   {
+    "q": "vecina",
+    "f": [
+     [
+      "Mejor. Por mí, que se quede.",
+      "Melhor. Por mim, pode ficar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sillón",
+    "pt": "sofá"
+   },
+   {
+    "t": "se trabó",
+    "pt": "emperrou"
+   },
+   {
+    "t": "costado",
+    "pt": "lado"
+   },
+   {
+    "t": "patas",
+    "pt": "pés"
+   },
+   {
+    "t": "acá",
+    "pt": "aqui"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a dificuldade de Matías?",
+    "o": [
+     "O sofá não passa pela porta do prédio",
+     "O sofá ficou preso na curva da escada",
+     "Os amigos foram embora no meio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que eles fizeram para tentar passar?",
+    "o": [
+     "Cortaram o sofá ao meio",
+     "Abriram a porta da vizinha",
+     "Tiraram os pés do sofá"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a vizinha gosta da situação?",
+    "o": [
+     "Ela ganha um lugar para descansar na subida",
+     "Ela quer comprar o sofá por um bom preço",
+     "Ela vai poder ajudar os rapazes a subir"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "relato",
+  "titulo": "El gallo",
+  "titulo_pt": "O galo",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Bruno",
+   "Elvira"
+  ],
+  "vozes": {
+   "Bruno": "m",
+   "Elvira": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bruno era vigilante de noche y dormía de día.",
+      "Bruno era vigia noturno e dormia de dia."
+     ],
+     [
+      "Su vecina Elvira lo sabía, más o menos.",
+      "Sua vizinha Elvira sabia disso, mais ou menos."
+     ],
+     [
+      "Un viernes ella apareció con una caja que se movía.",
+      "Numa sexta ela apareceu com uma caixa que se mexia."
+     ]
+    ]
+   },
+   {
+    "q": "Elvira",
+    "f": [
+     [
+      "Vecino, ¿me cuida a Pancho hasta el domingo?",
+      "Vizinho, cuida do Pancho pra mim até domingo?"
+     ],
+     [
+      "Me voy a Camaná.",
+      "Vou a Camaná."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pancho era un gallo.",
+      "Pancho era um galo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bruno quería decir que no, pero Elvira ya estaba con la maleta.",
+      "Bruno queria dizer não, mas Elvira já estava com a mala."
+     ],
+     [
+      "Y él le debía un favor, por la sopa de la semana anterior.",
+      "E ele devia um favor a ela, pela sopa da semana anterior."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pancho no cantó al amanecer.",
+      "Pancho não cantou ao amanhecer."
+     ],
+     [
+      "Cantó a las diez, a las doce y a las tres.",
+      "Cantou às dez, ao meio-dia e às três."
+     ],
+     [
+      "Bruno le puso una manta encima de la caja.",
+      "Bruno pôs um cobertor em cima da caixa."
+     ],
+     [
+      "Pancho cantó más fuerte.",
+      "Pancho cantou mais alto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El domingo Elvira llegó contenta, con queso de Camaná.",
+      "No domingo Elvira chegou contente, com queijo de Camaná."
+     ]
+    ]
+   },
+   {
+    "q": "Elvira",
+    "f": [
+     [
+      "¿Se portó bien?",
+      "Ele se comportou?"
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "La próxima vez, con mucho gusto, le cuido una planta.",
+      "Da próxima vez, com todo prazer, eu cuido de uma planta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vigilante",
+    "pt": "vigia"
+   },
+   {
+    "t": "gallo",
+    "pt": "galo"
+   },
+   {
+    "t": "maleta",
+    "pt": "mala"
+   },
+   {
+    "t": "manta",
+    "pt": "cobertor"
+   },
+   {
+    "t": "se portó",
+    "pt": "se comportou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que favor Bruno faz?",
+    "o": [
+     "Vigiar a casa dela à noite",
+     "Preparar uma sopa para ela",
+     "Cuidar do galo da vizinha"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para onde Elvira viaja?",
+    "o": [
+     "Para Camaná",
+     "Para Arequipa",
+     "Para Puno"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o fim de semana foi ruim para Bruno?",
+    "o": [
+     "O galo fugiu da caixa enquanto ele trabalhava",
+     "O galo cantou justo nas horas em que ele dorme",
+     "Ele teve que trabalhar de dia e de noite"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "mensagem",
+  "titulo": "El pez",
+  "titulo_pt": "O peixe",
+  "lugar": "Montevideo",
+  "nomes": [
+   "Rocío"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Cami, ¿cómo andás?",
+      "Cami, como você está?"
+     ],
+     [
+      "Te quiero pedir un favor y podés decir que no.",
+      "Quero te pedir um favor, e você pode dizer não."
+     ],
+     [
+      "Me voy cuatro días a Colonia con mi hermana.",
+      "Vou passar quatro dias em Colonia com a minha irmã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "¿Podés darle de comer a Tito?",
+      "Pode dar comida pro Tito?"
+     ],
+     [
+      "Es el pez naranja que vive al lado de la tele.",
+      "É o peixe laranja que mora ao lado da TV."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dejé la llave en la panadería de la esquina.",
+      "Deixei a chave na padaria da esquina."
+     ],
+     [
+      "La señora ya te conoce.",
+      "A dona já te conhece."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La comida está arriba de la heladera.",
+      "A comida está em cima da geladeira."
+     ],
+     [
+      "Una pizca por día, a la mañana o a la noche.",
+      "Uma pitada por dia, de manhã ou à noite."
+     ],
+     [
+      "Una sola, Cami.",
+      "Uma só, Cami."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Tito te va a mirar con cara triste.",
+      "O Tito vai te olhar com cara triste."
+     ],
+     [
+      "Va a subir a la superficie y va a abrir la boca.",
+      "Vai subir até a superfície e abrir a boca."
+     ],
+     [
+      "No hay que creerle.",
+      "Não dá pra acreditar nele."
+     ],
+     [
+      "El mes pasado mi primo le creyó tres veces.",
+      "Mês passado meu primo acreditou três vezes."
+     ],
+     [
+      "Tito casi no podía nadar.",
+      "O Tito quase não conseguia nadar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En la heladera hay milanesas.",
+      "Na geladeira tem milanesas."
+     ],
+     [
+      "Esas sí son para vos: comé todas las que quieras.",
+      "Essas sim são pra você: pode comer quantas quiser."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Gracias, sos lo más. Rocío.",
+      "Obrigada, você é demais. Rocío."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pez",
+    "pt": "peixe"
+   },
+   {
+    "t": "heladera",
+    "pt": "geladeira"
+   },
+   {
+    "t": "pizca",
+    "pt": "pitada"
+   },
+   {
+    "t": "darle de comer",
+    "pt": "dar comida"
+   },
+   {
+    "t": "milanesas",
+    "pt": "bifes à milanesa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Rocío pede à amiga?",
+    "o": [
+     "Que alimente o peixe durante a viagem",
+     "Que compre um peixe novo na esquina",
+     "Que leve comida para a irmã dela"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está a chave?",
+    "o": [
+     "Em cima da geladeira",
+     "Na padaria da esquina",
+     "Ao lado da TV"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Camila não deve se comover com o peixe?",
+    "o": [
+     "Ele só come de manhã e à noite fica quieto",
+     "O primo de Rocío já deu comida para ele hoje",
+     "Comida demais já deixou ele passando mal antes"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "anuncio",
+  "titulo": "Tengo tiempo",
+  "titulo_pt": "Tenho tempo",
+  "lugar": "Santa Ana",
+  "nomes": [
+   "Anselmo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vecinos, soy Anselmo, de la casa amarilla.",
+      "Vizinhos, sou Anselmo, da casa amarela."
+     ],
+     [
+      "En enero me jubilé y ahora tengo demasiado tiempo.",
+      "Em janeiro me aposentei e agora tenho tempo demais."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Me ofrezco para ayudar.",
+      "Eu me ofereço para ajudar."
+     ],
+     [
+      "Puedo esperar al del gas en su casa.",
+      "Posso esperar o rapaz do gás na sua casa."
+     ],
+     [
+      "Puedo recibir paquetes y regar plantas.",
+      "Posso receber pacotes e regar plantas."
+     ],
+     [
+      "Sé cambiar focos y afilar cuchillos.",
+      "Sei trocar lâmpadas e amolar facas."
+     ],
+     [
+      "También puedo acompañar a alguien al banco o a la clínica.",
+      "Também posso acompanhar alguém ao banco ou à clínica."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "No cobro nada.",
+      "Não cobro nada."
+     ],
+     [
+      "Si me ofrecen café, lo acepto.",
+      "Se me oferecerem café, eu aceito."
+     ],
+     [
+      "Si hay pan dulce, mejor.",
+      "Se tiver pão doce, melhor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Lo único que no hago es subir al techo.",
+      "A única coisa que não faço é subir no telhado."
+     ],
+     [
+      "Mi esposa ya me lo prohibió.",
+      "Minha mulher já me proibiu."
+     ],
+     [
+      "La última vez bajé más rápido de lo que subí.",
+      "Da última vez desci mais rápido do que subi."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Toquen la puerta de ocho a cinco.",
+      "Batam na porta das oito às cinco."
+     ],
+     [
+      "Después de las cinco veo el fútbol.",
+      "Depois das cinco vejo futebol."
+     ],
+     [
+      "Gracias.",
+      "Obrigado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "jubilé",
+    "pt": "me aposentei"
+   },
+   {
+    "t": "cuchillos",
+    "pt": "facas"
+   },
+   {
+    "t": "focos",
+    "pt": "lâmpadas"
+   },
+   {
+    "t": "afilar",
+    "pt": "amolar"
+   },
+   {
+    "t": "techo",
+    "pt": "telhado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Anselmo está oferecendo?",
+    "o": [
+     "Um serviço pago de consertos",
+     "Ajuda de graça aos vizinhos",
+     "Café e pão doce em casa"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele não faz?",
+    "o": [
+     "Subir no telhado",
+     "Trocar lâmpadas",
+     "Ir ao banco"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a mulher dele proibiu?",
+    "o": [
+     "Ela quer que ele veja futebol com ela",
+     "Ele cobrava muito caro pelo serviço",
+     "Parece que ele já caiu de lá uma vez"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "diario",
+  "titulo": "Yo puedo sola",
+  "titulo_pt": "Sozinha eu dou conta",
+  "lugar": "Tarija",
+  "nomes": [
+   "Simón"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sábado. Hoy pinté la sala.",
+      "Sábado. Hoje pintei a sala."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A las nueve pasó Simón, el de enfrente.",
+      "Às nove passou Simón, o da frente."
+     ],
+     [
+      "Me ofreció ayuda y una escalera.",
+      "Me ofereceu ajuda e uma escada."
+     ],
+     [
+      "Le dije que no, muchas gracias, que yo puedo sola.",
+      "Falei que não, muito obrigada, que sozinha eu dou conta."
+     ],
+     [
+      "Él miró el techo y me miró a mí.",
+      "Ele olhou o teto e olhou para mim."
+     ],
+     [
+      "Yo mido un metro cincuenta.",
+      "Eu tenho um metro e cinquenta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A las once ya tenía tres paredes verdes.",
+      "Às onze já tinha três paredes verdes."
+     ],
+     [
+      "Puse una silla sobre la mesa.",
+      "Pus uma cadeira em cima da mesa."
+     ],
+     [
+      "La silla se movía más que yo.",
+      "A cadeira mexia mais do que eu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A las doce quedaba una franja blanca arriba, en toda la sala.",
+      "Ao meio-dia sobrava uma faixa branca no alto, na sala inteira."
+     ],
+     [
+      "Pensé en dejarla así, como adorno.",
+      "Pensei em deixar assim, de enfeite."
+     ],
+     [
+      "Mi mamá me llamó, vio la franja por el teléfono y se rio.",
+      "Minha mãe me ligou, viu a faixa pelo telefone e riu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A la una crucé la calle.",
+      "À uma atravessei a rua."
+     ],
+     [
+      "Simón estaba almorzando.",
+      "Simón estava almoçando."
+     ],
+     [
+      "No llegué a decir “vecino, me presta”.",
+      "Nem cheguei a dizer “vizinho, me empresta”."
+     ],
+     [
+      "Él ya tenía la escalera al lado de la puerta.",
+      "Ele já estava com a escada ao lado da porta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "enfrente",
+    "pt": "frente"
+   },
+   {
+    "t": "mido",
+    "pt": "meço"
+   },
+   {
+    "t": "franja",
+    "pt": "faixa"
+   },
+   {
+    "t": "adorno",
+    "pt": "enfeite"
+   },
+   {
+    "t": "presta",
+    "pt": "empresta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é este diário?",
+    "o": [
+     "O dia em que se mudou para a casa da frente",
+     "O dia em que a mãe veio visitar a sala",
+     "O dia em que quis pintar a sala sem ajuda"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que sobrou sem pintar?",
+    "o": [
+     "Uma das quatro paredes",
+     "Uma faixa no alto das paredes",
+     "O teto inteiro da sala"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Simón deixou a escada perto da porta?",
+    "o": [
+     "Ele imaginou que ela ia acabar precisando",
+     "Ele ia pintar a própria sala à tarde",
+     "Ele ia devolver a escada para o dono"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ }
+]

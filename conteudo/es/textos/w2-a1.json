@@ -1,0 +1,2414 @@
+[
+ {
+  "id": "familia-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "El único cuñado",
+  "titulo_pt": "O único cunhado",
+  "lugar": "Medellín",
+  "nomes": [
+   "Renata",
+   "Mauricio"
+  ],
+  "vozes": {
+   "portero": "m",
+   "Mauricio": "m",
+   "Renata": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "portero",
+    "f": [
+     [
+      "Buenas noches.",
+      "Boa noite."
+     ],
+     [
+      "¿A dónde va, señor?",
+      "Aonde o senhor vai?"
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Al apartamento de Renata.",
+      "Ao apartamento da Renata."
+     ],
+     [
+      "Soy su hermano.",
+      "Sou irmão dela."
+     ]
+    ]
+   },
+   {
+    "q": "portero",
+    "f": [
+     [
+      "¿Hermano?",
+      "Irmão?"
+     ],
+     [
+      "Renata solo tiene hermanas.",
+      "A Renata só tem irmãs."
+     ],
+     [
+      "Son tres, y vienen los domingos.",
+      "São três, e vêm aos domingos."
+     ]
+    ]
+   },
+   {
+    "q": "Mauricio",
+    "f": [
+     [
+      "Bueno, soy el esposo de Carolina.",
+      "Está bem, sou o marido da Carolina."
+     ],
+     [
+      "Es la hermana menor.",
+      "É a irmã mais nova."
+     ],
+     [
+      "Para mí, Renata es como una hermana.",
+      "Para mim, a Renata é como uma irmã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El portero llama por el citófono.",
+      "O porteiro chama pelo interfone."
+     ]
+    ]
+   },
+   {
+    "q": "Renata",
+    "f": [
+     [
+      "¡Que suba!",
+      "Manda subir!"
+     ],
+     [
+      "No es mi hermano.",
+      "Meu irmão ele não é."
+     ],
+     [
+      "Es mi cuñado favorito, porque no tengo otro.",
+      "É meu cunhado favorito, porque não tenho outro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cuñado",
+    "pt": "cunhado"
+   },
+   {
+    "t": "menor",
+    "pt": "mais nova"
+   },
+   {
+    "t": "esposo",
+    "pt": "marido"
+   },
+   {
+    "t": "citófono",
+    "pt": "interfone"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema na portaria?",
+    "o": [
+     "A Renata não está no apartamento",
+     "O homem não sabe o número do apartamento",
+     "O porteiro não acredita que o homem seja irmão da Renata"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantas irmãs a Renata tem?",
+    "o": [
+     "Duas",
+     "Uma",
+     "Três"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o Mauricio é da Renata?",
+    "o": [
+     "Marido de uma irmã dela",
+     "Irmão mais novo dela",
+     "Marido dela"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "El plan familiar",
+  "titulo_pt": "O plano família",
+  "lugar": "Asunción",
+  "nomes": [
+   "Orlando"
+  ],
+  "vozes": {
+   "empleada": "f",
+   "Orlando": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Buenos días.",
+      "Bom dia."
+     ],
+     [
+      "Quiero el plan familiar de la piscina.",
+      "Quero o plano família da piscina."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Muy bien.",
+      "Muito bem."
+     ],
+     [
+      "¿Quiénes van en el plan?",
+      "Quem vai entrar no plano?"
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Mi esposa y mis dos hijos.",
+      "Minha esposa e meus dois filhos."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "¿Cuántos años tienen los hijos?",
+      "Quantos anos os filhos têm?"
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Treinta y veintiocho.",
+      "Trinta e vinte e oito."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Ay, señor.",
+      "Ih, senhor."
+     ],
+     [
+      "El plan es para hijos menores de dieciocho.",
+      "O plano é para filhos menores de dezoito."
+     ],
+     [
+      "Pero los mayores de setenta y cinco no pagan.",
+      "Mas quem tem mais de setenta e cinco não paga."
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "¿No pagan nada?",
+      "Não paga nada?"
+     ],
+     [
+      "Mi mamá tiene ochenta y dos.",
+      "Minha mãe tem oitenta e dois."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "¿Y le gusta nadar?",
+      "E ela gosta de nadar?"
+     ]
+    ]
+   },
+   {
+    "q": "Orlando",
+    "f": [
+     [
+      "Todavía no sabe.",
+      "Ela ainda não sabe."
+     ],
+     [
+      "Anote su nombre, por favor.",
+      "Anota o nome dela, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "hijos",
+    "pt": "filhos"
+   },
+   {
+    "t": "le gusta",
+    "pt": "ela gosta de"
+   },
+   {
+    "t": "mayores",
+    "pt": "mais velhos"
+   },
+   {
+    "t": "todavía",
+    "pt": "ainda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Orlando quer?",
+    "o": [
+     "Um emprego no clube",
+     "Um plano de piscina para a família",
+     "Aulas de natação só para os filhos"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos anos têm os filhos dele?",
+    "o": [
+     "30 e 28",
+     "18 e 15",
+     "12 e 8"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem provavelmente vai nadar de graça?",
+    "o": [
+     "A esposa do Orlando",
+     "A mãe do Orlando",
+     "O filho de 28 anos"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "¿Cuántos viven aquí?",
+  "titulo_pt": "Quantos moram aqui?",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Pilar",
+   "Damián"
+  ],
+  "vozes": {
+   "encuestadora": "f",
+   "Pilar": "f",
+   "Damián": "m",
+   "marido": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "encuestadora",
+    "f": [
+     [
+      "Hola, es la encuesta del barrio.",
+      "Oi, é a pesquisa do bairro."
+     ],
+     [
+      "¿Cuántas personas viven en la casa?",
+      "Quantas pessoas moram na casa?"
+     ]
+    ]
+   },
+   {
+    "q": "Pilar",
+    "f": [
+     [
+      "Somos cinco.",
+      "Somos cinco."
+     ],
+     [
+      "Mi marido, mis dos hijas, mi papá y yo.",
+      "Meu marido, minhas duas filhas, meu pai e eu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Un hombre en pijama pasa con un mate.",
+      "Um homem de pijama passa com um mate."
+     ]
+    ]
+   },
+   {
+    "q": "encuestadora",
+    "f": [
+     [
+      "¿Y el señor?",
+      "E o senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Pilar",
+    "f": [
+     [
+      "Es mi hermano Damián.",
+      "É o meu irmão Damián."
+     ],
+     [
+      "Está acá por una semana.",
+      "Ele está aqui só por uma semana."
+     ]
+    ]
+   },
+   {
+    "q": "Damián",
+    "f": [
+     [
+      "Estoy soltero y sin departamento.",
+      "Estou solteiro e sem apartamento."
+     ],
+     [
+      "No tengo apuro.",
+      "Não tenho pressa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El marido grita desde la cocina.",
+      "O marido grita da cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "marido",
+    "f": [
+     [
+      "¡Una semana desde marzo, Pili!",
+      "Uma semana desde março, Pili!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pilar mira a su hermano y suspira.",
+      "Pilar olha para o irmão e suspira."
+     ]
+    ]
+   },
+   {
+    "q": "Pilar",
+    "f": [
+     [
+      "Está bien.",
+      "Está bem."
+     ],
+     [
+      "Anote seis.",
+      "Pode anotar seis."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "encuesta",
+    "pt": "pesquisa"
+   },
+   {
+    "t": "soltero",
+    "pt": "solteiro"
+   },
+   {
+    "t": "departamento",
+    "pt": "apartamento"
+   },
+   {
+    "t": "apuro",
+    "pt": "pressa"
+   },
+   {
+    "t": "hijas",
+    "pt": "filhas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem faz as perguntas à Pilar?",
+    "o": [
+     "Um homem procurando apartamento para alugar",
+     "Uma pessoa fazendo uma pesquisa do bairro",
+     "Uma vizinha pedindo mate"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem Pilar conta primeiro como moradores?",
+    "o": [
+     "Ela, o marido e o irmão",
+     "Ela, os pais e duas irmãs",
+     "Ela, o marido, as filhas e o pai"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que no fim são seis?",
+    "o": [
+     "Vai nascer um bebê na casa",
+     "O irmão já mora lá há meses",
+     "O pai da Pilar vale por dois"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "cena",
+  "titulo": "El primo de la foto",
+  "titulo_pt": "O primo da foto",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Walter",
+   "Benito"
+  ],
+  "vozes": {
+   "taxista": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Walter está en el terminal de buses.",
+      "Walter está na rodoviária."
+     ],
+     [
+      "Espera a su primo Benito.",
+      "Espera o primo Benito."
+     ],
+     [
+      "Solo tiene una foto vieja.",
+      "Só tem uma foto antiga."
+     ],
+     [
+      "En la foto, Benito tiene ocho años.",
+      "Na foto, o Benito tem oito anos."
+     ],
+     [
+      "Ahora tiene cuarenta y es casado.",
+      "Agora tem quarenta e é casado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Walter saluda a un señor con maleta.",
+      "Walter cumprimenta um senhor de mala."
+     ],
+     [
+      "No es él.",
+      "Não é ele."
+     ],
+     [
+      "Saluda a otro con barba.",
+      "Cumprimenta outro de barba."
+     ],
+     [
+      "Tampoco.",
+      "Também não."
+     ],
+     [
+      "A su lado, un taxista come un completo.",
+      "Ao lado dele, um taxista come um completo."
+     ],
+     [
+      "Toca la bocina dos veces.",
+      "Buzina duas vezes."
+     ]
+    ]
+   },
+   {
+    "q": "taxista",
+    "f": [
+     [
+      "Primo, llevo una hora aquí.",
+      "Primo, estou aqui há uma hora."
+     ],
+     [
+      "Tienes la misma cara de niño.",
+      "Você tem a mesma cara de criança."
+     ],
+     [
+      "Sube, que el viaje es gratis.",
+      "Entra, que a corrida é de graça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "llevo",
+    "pt": "estou há"
+   },
+   {
+    "t": "maleta",
+    "pt": "mala"
+   },
+   {
+    "t": "completo",
+    "pt": "cachorro-quente"
+   },
+   {
+    "t": "bocina",
+    "pt": "buzina"
+   },
+   {
+    "t": "gratis",
+    "pt": "de graça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Walter faz na rodoviária?",
+    "o": [
+     "Procura um táxi para ir embora",
+     "Vende cachorro-quente",
+     "Espera um primo"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos anos o Benito tem agora?",
+    "o": [
+     "Quarenta",
+     "Oito",
+     "Trinta"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o taxista?",
+    "o": [
+     "O próprio primo Benito",
+     "Um amigo do primo",
+     "O pai do Walter"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "relato",
+  "titulo": "Cuatro mujeres y Pancho",
+  "titulo_pt": "Quatro mulheres e Pancho",
+  "lugar": "San José",
+  "nomes": [
+   "Dolores",
+   "Irene",
+   "Wendy"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En mi casa somos cuatro mujeres y un baño.",
+      "Na minha casa somos quatro mulheres e um banheiro."
+     ],
+     [
+      "Mi abuela Dolores tiene setenta años.",
+      "Minha avó Dolores tem setenta anos."
+     ],
+     [
+      "Es viuda y canta en la ducha.",
+      "É viúva e canta no chuveiro."
+     ],
+     [
+      "Mi mamá, Irene, está divorciada.",
+      "Minha mãe, Irene, é divorciada."
+     ],
+     [
+      "Entra a las cinco y media.",
+      "Entra às cinco e meia."
+     ],
+     [
+      "Mi hermana Wendy tiene quince años.",
+      "Minha irmã Wendy tem quinze anos."
+     ],
+     [
+      "Necesita una hora para el pelo.",
+      "Precisa de uma hora para o cabelo."
+     ],
+     [
+      "Yo tengo veinte y siempre soy la última.",
+      "Eu tenho vinte e sou sempre a última."
+     ],
+     [
+      "En las mañanas hay gritos y café.",
+      "De manhã tem gritos e café."
+     ],
+     [
+      "También hay un hombre en la casa: Pancho, el gato.",
+      "Também tem um homem na casa: Pancho, o gato."
+     ],
+     [
+      "Él usa el baño primero.",
+      "Ele usa o banheiro primeiro."
+     ],
+     [
+      "Nadie protesta.",
+      "Ninguém reclama."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "viuda",
+    "pt": "viúva"
+   },
+   {
+    "t": "ducha",
+    "pt": "chuveiro"
+   },
+   {
+    "t": "pelo",
+    "pt": "cabelo"
+   },
+   {
+    "t": "gritos",
+    "pt": "gritos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que o texto fala?",
+    "o": [
+     "De uma reforma no banheiro",
+     "De um gato que fugiu de casa",
+     "Da fila para usar o banheiro em casa"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem canta no chuveiro?",
+    "o": [
+     "A mãe",
+     "A avó",
+     "A irmã"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem tem prioridade no banheiro?",
+    "o": [
+     "A irmã de quinze anos",
+     "Quem conta a história",
+     "O gato"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "mensagem",
+  "titulo": "Somos tres y una suegra",
+  "titulo_pt": "Somos três e uma sogra",
+  "lugar": "Tegucigalpa",
+  "nomes": [
+   "Perla"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Doña Marta, buenas tardes.",
+      "Dona Marta, boa tarde."
+     ],
+     [
+      "Soy Perla y quiero alquilar su apartamento.",
+      "Sou a Perla e quero alugar o seu apartamento."
+     ],
+     [
+      "Tengo treinta y dos años y estoy casada.",
+      "Tenho trinta e dois anos e sou casada."
+     ],
+     [
+      "Mi esposo es guardia y trabaja de noche.",
+      "Meu marido é vigia e trabalha à noite."
+     ],
+     [
+      "Tenemos una hija de cinco años.",
+      "Temos uma filha de cinco anos."
+     ],
+     [
+      "Es tranquila, casi siempre.",
+      "É tranquila, quase sempre."
+     ],
+     [
+      "Tengo una pregunta.",
+      "Tenho uma pergunta."
+     ],
+     [
+      "¿Puede vivir mi suegra con nosotros?",
+      "A minha sogra pode morar com a gente?"
+     ],
+     [
+      "Ella es viuda y está sola.",
+      "Ela é viúva e está sozinha."
+     ],
+     [
+      "Cuida a la niña y cocina muy bien.",
+      "Cuida da menina e cozinha muito bem."
+     ],
+     [
+      "Hace las mejores baleadas de la colonia.",
+      "Faz as melhores baleadas do bairro."
+     ],
+     [
+      "Si usted dice que sí, tenemos un trato.",
+      "Se a senhora disser que sim, temos um trato."
+     ],
+     [
+      "Las baleadas del domingo son para usted.",
+      "As baleadas de domingo são suas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "alquilar",
+    "pt": "alugar"
+   },
+   {
+    "t": "guardia",
+    "pt": "vigia"
+   },
+   {
+    "t": "suegra",
+    "pt": "sogra"
+   },
+   {
+    "t": "colonia",
+    "pt": "bairro"
+   },
+   {
+    "t": "baleadas",
+    "pt": "tortilhas recheadas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Perla escreve?",
+    "o": [
+     "Para alugar um apartamento",
+     "Para vender comida no bairro",
+     "Para pedir emprego de vigia"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o marido dela trabalha?",
+    "o": [
+     "À noite",
+     "De manhã",
+     "Só no domingo"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Perla oferece para a sogra ser aceita?",
+    "o": [
+     "Comida feita pela sogra aos domingos",
+     "Um aluguel mais alto todo mês",
+     "Os cuidados da sogra com o prédio"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "aviso",
+  "titulo": "El sábado no abrimos",
+  "titulo_pt": "Sábado não abrimos",
+  "lugar": "",
+  "nomes": [
+   "Consuelo",
+   "Ernesto"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Queridos clientes del comedor Consuelo:",
+      "Queridos clientes do restaurante Consuelo:"
+     ],
+     [
+      "El sábado no vamos a abrir.",
+      "Sábado não vamos abrir."
+     ],
+     [
+      "Mi abuelo Ernesto se casa.",
+      "Meu avô Ernesto vai se casar."
+     ],
+     [
+      "Tiene ochenta y un años y es viudo.",
+      "Tem oitenta e um anos e é viúvo."
+     ],
+     [
+      "La novia tiene setenta y nueve.",
+      "A noiva tem setenta e nove."
+     ],
+     [
+      "Ella es soltera y dice que ya es hora.",
+      "Ela é solteira e diz que já está na hora."
+     ],
+     [
+      "Toda la familia va a ayudar.",
+      "A família inteira vai ajudar."
+     ],
+     [
+      "Mis tíos van a preparar la carne.",
+      "Meus tios vão preparar a carne."
+     ],
+     [
+      "Mis primos van a poner las mesas.",
+      "Meus primos vão arrumar as mesas."
+     ],
+     [
+      "Los novios solo tienen que bailar.",
+      "Os noivos só têm que dançar."
+     ],
+     [
+      "El domingo vamos a descansar.",
+      "Domingo vamos descansar."
+     ],
+     [
+      "El lunes hay almuerzo, porque siempre sobra mucho.",
+      "Segunda tem almoço, porque sempre sobra muito."
+     ],
+     [
+      "Atentamente, la nieta del novio.",
+      "Atenciosamente, a neta do noivo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "comedor",
+    "pt": "restaurante"
+   },
+   {
+    "t": "viudo",
+    "pt": "viúvo"
+   },
+   {
+    "t": "novia",
+    "pt": "noiva"
+   },
+   {
+    "t": "nieta",
+    "pt": "neta"
+   },
+   {
+    "t": "bailar",
+    "pt": "dançar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o restaurante não abre no sábado?",
+    "o": [
+     "O avô da família vai se casar",
+     "A família vai viajar de férias",
+     "A cozinha vai passar por uma reforma"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos anos tem a noiva?",
+    "o": [
+     "81",
+     "70",
+     "79"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o almoço de segunda provavelmente vai ter?",
+    "o": [
+     "Um prato feito pelos noivos",
+     "Comida que sobrou da festa",
+     "Carne comprada na segunda cedo"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "entrevista",
+  "titulo": "La banda de la abuela",
+  "titulo_pt": "A banda da avó",
+  "lugar": "Oaxaca",
+  "nomes": [
+   "Nayeli"
+  ],
+  "vozes": {
+   "locutor": "m",
+   "Nayeli": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "Estamos con la banda Los Parientes.",
+      "Estamos com a banda Los Parientes."
+     ],
+     [
+      "Nayeli, ¿de verdad son todos familia?",
+      "Nayeli, vocês são mesmo todos da família?"
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Todos.",
+      "Todos."
+     ],
+     [
+      "Mi papá toca el tambor.",
+      "Meu pai toca tambor."
+     ],
+     [
+      "Mis dos hermanos tocan la trompeta.",
+      "Meus dois irmãos tocam trompete."
+     ],
+     [
+      "Yo toco el clarinete.",
+      "Eu toco clarinete."
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "¿Y quién toca la tuba?",
+      "E quem toca a tuba?"
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Mi abuela.",
+      "A minha avó."
+     ],
+     [
+      "Tiene sesenta y nueve años y buenos pulmones.",
+      "Tem sessenta e nove anos e muito fôlego."
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "¿Ella está casada?",
+      "Ela é casada?"
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "No, está separada y muy contenta.",
+      "Não, é separada e está muito bem assim."
+     ]
+    ]
+   },
+   {
+    "q": "locutor",
+    "f": [
+     [
+      "¿Y el esposo de su hermana?",
+      "E o marido da sua irmã?"
+     ],
+     [
+      "¿Qué toca él?",
+      "Ele toca o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Nayeli",
+    "f": [
+     [
+      "Nada.",
+      "Nada."
+     ],
+     [
+      "Pero es parte de la banda.",
+      "Mas faz parte da banda."
+     ],
+     [
+      "Él carga la tuba.",
+      "Ele carrega a tuba."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "parientes",
+    "pt": "parentes"
+   },
+   {
+    "t": "esposo",
+    "pt": "marido"
+   },
+   {
+    "t": "pulmones",
+    "pt": "pulmões"
+   },
+   {
+    "t": "carga",
+    "pt": "carrega"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que esta banda tem de especial?",
+    "o": [
+     "Só as mulheres tocam instrumentos",
+     "Todos os integrantes são parentes",
+     "Os músicos aprenderam no rádio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem toca tuba?",
+    "o": [
+     "O pai",
+     "A avó",
+     "A irmã"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que o cunhado serve na banda?",
+    "o": [
+     "Para tocar quando a avó se cansa",
+     "Para levar um instrumento pesado",
+     "Para cuidar do dinheiro dos shows"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "Camisa azul, bigote negro",
+  "titulo_pt": "Camisa azul, bigode preto",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Luciana"
+  ],
+  "vozes": {
+   "Luciana": "f",
+   "jefa": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Jefa, estoy en la terminal.",
+      "Chefe, estou na rodoviária."
+     ],
+     [
+      "¿Cómo es el señor de Mendoza?",
+      "Como é o senhor de Mendoza?"
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Es alto y flaco.",
+      "É alto e magro."
+     ],
+     [
+      "Tiene bigote negro y camisa azul.",
+      "Tem bigode preto e camisa azul."
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Acá hay tres altos con camisa azul.",
+      "Aqui tem três altos de camisa azul."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "¿Con bigote?",
+      "De bigode?"
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Dos.",
+      "Dois."
+     ],
+     [
+      "Uno está comiendo un alfajor con la esposa.",
+      "Um está comendo um alfajor com a esposa."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "Ese no, él viaja solo.",
+      "Esse não, ele viaja sozinho."
+     ],
+     [
+      "¿Y el otro?",
+      "E o outro?"
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Es muy serio y tiene un cartel.",
+      "É muito sério e está com um cartaz."
+     ]
+    ]
+   },
+   {
+    "q": "jefa",
+    "f": [
+     [
+      "¿Qué dice el cartel?",
+      "O que diz o cartaz?"
+     ]
+    ]
+   },
+   {
+    "q": "Luciana",
+    "f": [
+     [
+      "Dice “Luciana”.",
+      "Diz “Luciana”."
+     ],
+     [
+      "Hace media hora que está al lado mío.",
+      "Faz meia hora que ele está do meu lado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "flaco",
+    "pt": "magro"
+   },
+   {
+    "t": "bigote",
+    "pt": "bigode"
+   },
+   {
+    "t": "cartel",
+    "pt": "cartaz"
+   },
+   {
+    "t": "acá",
+    "pt": "aqui"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Luciana está fazendo?",
+    "o": [
+     "Comprando uma passagem para Mendoza",
+     "Procurando um visitante na rodoviária",
+     "Esperando a chefe chegar de viagem"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é o homem que ela procura?",
+    "o": [
+     "Baixo, de barba e camisa branca",
+     "Alto, careca e de óculos",
+     "Alto, magro e de bigode preto"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o homem do cartaz também está fazendo?",
+    "o": [
+     "Vendendo alfajores para os viajantes",
+     "Esperando a esposa dele",
+     "Procurando pela própria Luciana"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "El hombre del libro",
+  "titulo_pt": "O homem do livro",
+  "lugar": "Medellín",
+  "nomes": [
+   "Abril"
+  ],
+  "vozes": {
+   "Abril": "f",
+   "mesera": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Abril",
+    "f": [
+     [
+      "Disculpe, busco a un hombre.",
+      "Com licença, estou procurando um homem."
+     ],
+     [
+      "No lo conozco.",
+      "Eu não o conheço."
+     ]
+    ]
+   },
+   {
+    "q": "mesera",
+    "f": [
+     [
+      "¿Y cómo es?",
+      "E como ele é?"
+     ]
+    ]
+   },
+   {
+    "q": "Abril",
+    "f": [
+     [
+      "Usa gafas, es moreno y tiene un libro.",
+      "Usa óculos, é moreno e está com um livro."
+     ]
+    ]
+   },
+   {
+    "q": "mesera",
+    "f": [
+     [
+      "Mire: hay tres así.",
+      "Olhe: tem três assim."
+     ],
+     [
+      "El de la ventana es calvo.",
+      "O da janela é careca."
+     ]
+    ]
+   },
+   {
+    "q": "Abril",
+    "f": [
+     [
+      "No, el mío tiene pelo crespo.",
+      "Não, o meu tem cabelo crespo."
+     ]
+    ]
+   },
+   {
+    "q": "mesera",
+    "f": [
+     [
+      "Quedan dos.",
+      "Sobram dois."
+     ],
+     [
+      "Los dos tienen pelo crespo y gafas.",
+      "Os dois têm cabelo crespo e óculos."
+     ],
+     [
+      "Uno está muy tranquilo, con su tinto.",
+      "Um está bem tranquilo, com o seu cafezinho."
+     ],
+     [
+      "El otro mueve la pierna sin parar.",
+      "O outro balança a perna sem parar."
+     ]
+    ]
+   },
+   {
+    "q": "Abril",
+    "f": [
+     [
+      "¿Y el libro?",
+      "E o livro?"
+     ]
+    ]
+   },
+   {
+    "q": "mesera",
+    "f": [
+     [
+      "El nervioso lo tiene al revés.",
+      "O nervoso está com ele de cabeça para baixo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Abril sonríe y se arregla el pelo.",
+      "Abril sorri e arruma o cabelo."
+     ]
+    ]
+   },
+   {
+    "q": "Abril",
+    "f": [
+     [
+      "Es ese.",
+      "É aquele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gafas",
+    "pt": "óculos"
+   },
+   {
+    "t": "calvo",
+    "pt": "careca"
+   },
+   {
+    "t": "disculpe",
+    "pt": "com licença"
+   },
+   {
+    "t": "tinto",
+    "pt": "cafezinho"
+   },
+   {
+    "t": "al revés",
+    "pt": "de cabeça para baixo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Abril quer no café?",
+    "o": [
+     "Encontrar um livro que quer ler",
+     "Encontrar o irmão para almoçar",
+     "Encontrar um homem que ela não conhece"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual dos homens é descartado primeiro?",
+    "o": [
+     "O que toma cafezinho",
+     "O que balança a perna",
+     "O careca da janela"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Abril acha que é o nervoso?",
+    "o": [
+     "Ele é o único que usa óculos",
+     "Ele pede um café para ela",
+     "Ele nem consegue ler, de tão ansioso"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "La señora de los mangos",
+  "titulo_pt": "A senhora das mangas",
+  "lugar": "Asunción",
+  "nomes": [
+   "Olga",
+   "Rafael"
+  ],
+  "vozes": {
+   "Rafael": "m",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Buen día.",
+      "Bom dia."
+     ],
+     [
+      "Busco a la señora de los mangos.",
+      "Estou procurando a senhora das mangas."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Aquí hay muchas, amigo.",
+      "Aqui tem várias, amigo."
+     ],
+     [
+      "¿Cómo es?",
+      "Como ela é?"
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Es bajita y tiene el pelo blanco.",
+      "É baixinha e tem cabelo branco."
+     ],
+     [
+      "Lleva un delantal verde.",
+      "Está de avental verde."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Todas tienen delantal verde.",
+      "Todas usam avental verde."
+     ],
+     [
+      "Es el uniforme del mercado.",
+      "É o uniforme do mercado."
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Es gordita y muy simpática.",
+      "É gordinha e muito simpática."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "¡Eso es media feria!",
+      "Isso é metade da feira!"
+     ]
+    ]
+   },
+   {
+    "q": "Rafael",
+    "f": [
+     [
+      "Habla guaraní y grita los precios.",
+      "Fala guarani e grita os preços."
+     ],
+     [
+      "Su voz llega hasta la calle.",
+      "A voz dela chega até a rua."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "¡Ah, doña Olga!",
+      "Ah, a dona Olga!"
+     ],
+     [
+      "Seguí la voz, pasillo cuatro.",
+      "Siga a voz, corredor quatro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bajita",
+    "pt": "baixinha"
+   },
+   {
+    "t": "delantal",
+    "pt": "avental"
+   },
+   {
+    "t": "gordita",
+    "pt": "gordinha"
+   },
+   {
+    "t": "pasillo",
+    "pt": "corredor"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem o Rafael procura no mercado?",
+    "o": [
+     "Uma professora de guarani",
+     "Uma cliente de avental",
+     "Uma vendedora de mangas"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o avental verde não ajuda?",
+    "o": [
+     "Todas as vendedoras usam um igual",
+     "A senhora hoje veio sem ele",
+     "O vendedor não distingue as cores"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que finalmente identifica a dona Olga?",
+    "o": [
+     "O cabelo branco e a baixa estatura",
+     "A voz alta anunciando os preços",
+     "O uniforme diferente das outras"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "cena",
+  "titulo": "El retrato de Néstor",
+  "titulo_pt": "O retrato do Néstor",
+  "lugar": "Oaxaca",
+  "nomes": [
+   "Úrsula",
+   "Néstor"
+  ],
+  "vozes": {
+   "Úrsula": "f",
+   "Néstor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En la plaza, un joven hace retratos.",
+      "Na praça, um rapaz faz retratos."
+     ],
+     [
+      "Úrsula quiere un regalo para su esposo.",
+      "Úrsula quer um presente para o marido."
+     ]
+    ]
+   },
+   {
+    "q": "Úrsula",
+    "f": [
+     [
+      "Él no está aquí.",
+      "Ele não está aqui."
+     ],
+     [
+      "Yo le digo cómo es.",
+      "Eu digo como ele é."
+     ],
+     [
+      "Tiene la cara redonda y la nariz grande.",
+      "Tem o rosto redondo e o nariz grande."
+     ],
+     [
+      "Sus ojos son pequeños y negros.",
+      "Os olhos são pequenos e pretos."
+     ],
+     [
+      "Es fuerte, muy guapo y siempre sonríe.",
+      "É forte, muito bonito e está sempre sorrindo."
+     ],
+     [
+      "Tiene mucho pelo.",
+      "Tem muito cabelo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El joven dibuja durante media hora.",
+      "O rapaz desenha durante meia hora."
+     ],
+     [
+      "En casa, Néstor mira el papel.",
+      "Em casa, Néstor olha o papel."
+     ],
+     [
+      "Él es serio, delgado y casi calvo.",
+      "Ele é sério, magro e quase careca."
+     ]
+    ]
+   },
+   {
+    "q": "Néstor",
+    "f": [
+     [
+      "Está muy bonito, mi amor.",
+      "Está muito bonito, meu amor."
+     ],
+     [
+      "¿Quién es?",
+      "Quem é?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "joven",
+    "pt": "rapaz"
+   },
+   {
+    "t": "regalo",
+    "pt": "presente"
+   },
+   {
+    "t": "sonríe",
+    "pt": "sorri"
+   },
+   {
+    "t": "dibuja",
+    "pt": "desenha"
+   },
+   {
+    "t": "delgado",
+    "pt": "magro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Úrsula encomenda na praça?",
+    "o": [
+     "Um desenho do marido",
+     "Uma foto da família",
+     "Um retrato dela mesma"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que detalhe do rosto ela menciona?",
+    "o": [
+     "Uma barba comprida",
+     "Os olhos verdes",
+     "O nariz grande"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Néstor não se reconhece?",
+    "o": [
+     "O desenhista trocou o papel por outro",
+     "O retrato ficou pequeno demais para ver",
+     "A esposa descreveu um homem bem diferente dele"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "relato",
+  "titulo": "El vecino del cerro",
+  "titulo_pt": "O vizinho do morro",
+  "lugar": "Valparaíso",
+  "nomes": [
+   "Álvaro"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mi vecino Álvaro mide casi dos metros.",
+      "Meu vizinho Álvaro mede quase dois metros."
+     ],
+     [
+      "Trabaja en el puerto.",
+      "Trabalha no porto."
+     ],
+     [
+      "Tiene brazos enormes y muchos tatuajes.",
+      "Tem braços enormes e muitas tatuagens."
+     ],
+     [
+      "Siempre usa botas negras y no sonríe.",
+      "Sempre usa botas pretas e não sorri."
+     ],
+     [
+      "Los niños del cerro cruzan la calle.",
+      "As crianças do morro atravessam a rua."
+     ],
+     [
+      "Pero por la tarde, él cambia un poco.",
+      "Mas à tarde ele muda um pouco."
+     ],
+     [
+      "Se sienta en la escalera con sus lentes.",
+      "Senta na escada com os óculos."
+     ],
+     [
+      "Saca dos agujas y lana de colores.",
+      "Pega duas agulhas e lã colorida."
+     ],
+     [
+      "Álvaro teje.",
+      "Álvaro tricota."
+     ],
+     [
+      "Es paciente y muy delicado.",
+      "É paciente e muito delicado."
+     ],
+     [
+      "Ahora todo el cerro quiere algo.",
+      "Agora o morro inteiro quer alguma coisa."
+     ],
+     [
+      "Yo tengo una bufanda amarilla.",
+      "Eu tenho um cachecol amarelo."
+     ],
+     [
+      "En invierno, mi perro usa un suéter rosado.",
+      "No inverno, meu cachorro usa um suéter rosa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cerro",
+    "pt": "morro"
+   },
+   {
+    "t": "agujas",
+    "pt": "agulhas"
+   },
+   {
+    "t": "lana",
+    "pt": "lã"
+   },
+   {
+    "t": "teje",
+    "pt": "tricota"
+   },
+   {
+    "t": "bufanda",
+    "pt": "cachecol"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a surpresa sobre o vizinho?",
+    "o": [
+     "Um portuário dá aulas para crianças",
+     "Um homem com cara de bravo faz tricô",
+     "Um tatuador mora no morro"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Álvaro calça sempre?",
+    "o": [
+     "Botas pretas",
+     "Sandálias velhas",
+     "Tênis amarelos"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De onde provavelmente veio o suéter do cachorro?",
+    "o": [
+     "Uma loja do porto vendeu",
+     "As crianças do morro deram",
+     "O próprio Álvaro fez"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "mensagem",
+  "titulo": "Recoja a mi mamá",
+  "titulo_pt": "Busque a minha mãe",
+  "lugar": "San José",
+  "nomes": [
+   "Ulises",
+   "Victoria"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Victoria, necesito un favor enorme.",
+      "Victoria, preciso de um favor enorme."
+     ],
+     [
+      "No puedo salir del trabajo.",
+      "Não posso sair do trabalho."
+     ],
+     [
+      "¿Puede recoger a mi mamá en el aeropuerto?",
+      "Você pode buscar minha mãe no aeroporto?"
+     ],
+     [
+      "Llega a las seis.",
+      "Ela chega às seis."
+     ],
+     [
+      "Es bajita, morena y tiene el pelo corto.",
+      "É baixinha, morena e tem cabelo curto."
+     ],
+     [
+      "Lleva un sombrero grande de flores.",
+      "Está com um chapéu grande de flores."
+     ],
+     [
+      "Su maleta es roja y muy vieja.",
+      "A mala dela é vermelha e bem velha."
+     ],
+     [
+      "Lleva los anteojos en la cabeza y los busca.",
+      "Está com os óculos na cabeça e procura por eles."
+     ],
+     [
+      "Es alegre y un poco mandona.",
+      "É alegre e um pouco mandona."
+     ],
+     [
+      "No tiene que preguntar su nombre.",
+      "Você não precisa perguntar o nome dela."
+     ],
+     [
+      "Si una señora le habla primero, es ella.",
+      "Se uma senhora falar com você primeiro, é ela."
+     ],
+     [
+      "Gracias, le debo un almuerzo.",
+      "Obrigado, te devo um almoço."
+     ],
+     [
+      "Ulises",
+      "Ulises"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "maleta",
+    "pt": "mala"
+   },
+   {
+    "t": "sombrero",
+    "pt": "chapéu"
+   },
+   {
+    "t": "anteojos",
+    "pt": "óculos"
+   },
+   {
+    "t": "debo",
+    "pt": "devo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o favor que o Ulises pede?",
+    "o": [
+     "Buscar a mãe dele no aeroporto",
+     "Levar a mala dele ao trabalho",
+     "Comprar um chapéu para a mãe"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é a mala da senhora?",
+    "o": [
+     "Grande e florida",
+     "Vermelha e velha",
+     "Preta e pequena"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que traço da mãe torna difícil ela passar despercebida?",
+    "o": [
+     "Ela é muito mais alta que os outros",
+     "Ela puxa conversa antes de todo mundo",
+     "Ela fica calada esperando num canto"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "aviso",
+  "titulo": "Busque al señor sin pelo",
+  "titulo_pt": "Procure o senhor sem cabelo",
+  "lugar": "",
+  "nomes": [
+   "Joaquín"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Excursión a las cascadas, sábado a las siete.",
+      "Passeio às cachoeiras, sábado às sete."
+     ],
+     [
+      "Punto de encuentro: la puerta del mercado.",
+      "Ponto de encontro: a porta do mercado."
+     ],
+     [
+      "Me llamo Joaquín y soy su guía.",
+      "Meu nome é Joaquín e sou o guia de vocês."
+     ],
+     [
+      "Soy bajo, moreno y completamente calvo.",
+      "Sou baixo, moreno e totalmente careca."
+     ],
+     [
+      "Tengo barba gris.",
+      "Tenho barba grisalha."
+     ],
+     [
+      "Voy a llevar camisa naranja y botas.",
+      "Vou estar de camisa laranja e botas."
+     ],
+     [
+      "También llevo una bandera verde.",
+      "Também levo uma bandeira verde."
+     ],
+     [
+      "Soy alegre y hablo muy fuerte.",
+      "Sou alegre e falo bem alto."
+     ],
+     [
+      "Atención: hay otro guía calvo y con barba.",
+      "Atenção: tem outro guia careca e de barba."
+     ],
+     [
+      "Su bandera es azul.",
+      "A bandeira dele é azul."
+     ],
+     [
+      "Es mi hermano gemelo.",
+      "É meu irmão gêmeo."
+     ],
+     [
+      "Él no va a las cascadas, va a las minas.",
+      "Ele não vai às cachoeiras, vai às minas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cascadas",
+    "pt": "cachoeiras"
+   },
+   {
+    "t": "calvo",
+    "pt": "careca"
+   },
+   {
+    "t": "fuerte",
+    "pt": "alto"
+   },
+   {
+    "t": "bandera",
+    "pt": "bandeira"
+   },
+   {
+    "t": "gemelo",
+    "pt": "gêmeo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve este aviso?",
+    "o": [
+     "Para o grupo reconhecer o guia",
+     "Para contratar um novo guia",
+     "Para vender camisas e bandeiras"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é a bandeira do Joaquín?",
+    "o": [
+     "Azul",
+     "Verde",
+     "Laranja"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que pode acontecer com quem olhar só a careca e a barba?",
+    "o": [
+     "Ir parar nas minas em vez das cachoeiras",
+     "Perder o horário e ficar no mercado",
+     "Pagar o passeio duas vezes seguidas"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "diario",
+  "titulo": "El panadero nuevo",
+  "titulo_pt": "O padeiro novo",
+  "lugar": "Córdoba",
+  "nomes": [
+   "Tomás"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lunes.",
+      "Segunda-feira."
+     ],
+     [
+      "Hay un panadero nuevo en la esquina.",
+      "Tem um padeiro novo na esquina."
+     ],
+     [
+      "Se llama Tomás.",
+      "Ele se chama Tomás."
+     ],
+     [
+      "Es alto, un poco gordo y muy tímido.",
+      "É alto, um pouco gordo e muito tímido."
+     ],
+     [
+      "Tiene las manos grandes.",
+      "Tem as mãos grandes."
+     ],
+     [
+      "Siempre hay harina en sus cejas.",
+      "Sempre tem farinha nas sobrancelhas dele."
+     ],
+     [
+      "Sus ojos son verdes, o marrones.",
+      "Os olhos são verdes, ou castanhos."
+     ],
+     [
+      "Tengo que mirar mejor.",
+      "Tenho que olhar melhor."
+     ],
+     [
+      "Cuando habla, mira el piso.",
+      "Quando fala, olha para o chão."
+     ],
+     [
+      "Cuando sonríe, se ve un diente torcido.",
+      "Quando sorri, aparece um dente torto."
+     ],
+     [
+      "Me gusta ese diente.",
+      "Gosto desse dente."
+     ],
+     [
+      "Mañana voy a comprar pan otra vez.",
+      "Amanhã vou comprar pão de novo."
+     ],
+     [
+      "Hoy ya van cuatro veces.",
+      "Hoje já foram quatro vezes."
+     ],
+     [
+      "Mi casa está llena de pan.",
+      "Minha casa está cheia de pão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "harina",
+    "pt": "farinha"
+   },
+   {
+    "t": "cejas",
+    "pt": "sobrancelhas"
+   },
+   {
+    "t": "torcido",
+    "pt": "torto"
+   },
+   {
+    "t": "piso",
+    "pt": "chão"
+   },
+   {
+    "t": "llena",
+    "pt": "cheia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre quem é esta página de diário?",
+    "o": [
+     "Um vizinho que dá aula de cozinha",
+     "Um padeiro que acabou de chegar",
+     "Um irmão que abriu uma padaria"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há sempre nas sobrancelhas dele?",
+    "o": [
+     "Farinha",
+     "Suor",
+     "Açúcar"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a casa de quem escreve está cheia de pão?",
+    "o": [
+     "É uma desculpa para ver o padeiro",
+     "O padeiro entrega pão de graça lá",
+     "A família é grande e come muito"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ }
+]

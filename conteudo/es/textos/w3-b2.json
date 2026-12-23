@@ -1,0 +1,780 @@
+[
+ {
+  "id": "reclamacao-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "carta",
+  "titulo": "Veintiséis horas sin frío",
+  "titulo_pt": "Vinte e seis horas sem geladeira",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Ignacio"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Señora gerente de atención a clientes:",
+      "Senhora gerente de atendimento ao cliente,"
+     ],
+     [
+      "El lunes 4 compré en su sucursal del centro un refrigerador con entrega garantizada para el miércoles, entre nueve y una.",
+      "Na segunda-feira, dia 4, comprei na sua filial do centro uma geladeira com entrega garantida para quarta, entre nove e uma."
+     ],
+     [
+      "La fecha no era un capricho: mi aparato anterior había dejado de funcionar, y así se lo expliqué al vendedor, que anotó “urgente” en la orden y la subrayó dos veces.",
+      "A data não era capricho: o meu aparelho antigo tinha parado de funcionar, e foi o que expliquei ao vendedor, que anotou “urgente” no pedido e sublinhou duas vezes."
+     ],
+     [
+      "El miércoles pedí el día en mi trabajo y esperé hasta las siete de la noche.",
+      "Na quarta pedi o dia de folga no trabalho e esperei até as sete da noite."
+     ],
+     [
+      "Llamé cuatro veces.",
+      "Liguei quatro vezes."
+     ],
+     [
+      "En tres me aseguraron que el camión estaba “a dos calles”; en la cuarta, que nunca había salido del almacén.",
+      "Em três me garantiram que o caminhão estava “a duas ruas”; na quarta, que ele nunca tinha saído do depósito."
+     ],
+     [
+      "El refrigerador llegó el jueves a las tres de la tarde, veintiséis horas después de lo prometido.",
+      "A geladeira chegou na quinta às três da tarde, vinte e seis horas depois do prometido."
+     ],
+     [
+      "Para entonces, la comida que había guardado en hieleras prestadas se había echado a perder.",
+      "A essa altura, a comida que eu tinha guardado em caixas térmicas emprestadas tinha estragado."
+     ],
+     [
+      "No se trataba solo de mi despensa: vendo comidas corridas a los empleados de una oficina, y tuve que cancelar treinta pedidos.",
+      "Não era só a minha despensa: eu vendo marmitas para os funcionários de um escritório, e tive que cancelar trinta pedidos."
+     ],
+     [
+      "Por lo tanto, solicito tres cosas.",
+      "Por isso, peço três coisas."
+     ],
+     [
+      "Primero, la devolución del costo del envío, que pagué aparte.",
+      "Primeiro, a devolução do valor do frete, que paguei à parte."
+     ],
+     [
+      "Segundo, el reembolso de mil ochocientos cincuenta pesos en ingredientes, según los recibos que adjunto.",
+      "Segundo, o reembolso de mil oitocentos e cinquenta pesos em ingredientes, conforme os recibos que anexo."
+     ],
+     [
+      "Tercero, una respuesta por escrito en un plazo máximo de diez días naturales.",
+      "Terceiro, uma resposta por escrito num prazo máximo de dez dias corridos."
+     ],
+     [
+      "No incluyo las ventas que perdí ni el día sin sueldo, aunque podría hacerlo.",
+      "Não incluo as vendas que perdi nem o dia sem salário, embora pudesse."
+     ],
+     [
+      "Si vencido el plazo no he recibido respuesta, presentaré la queja ante la oficina de protección al consumidor, con las grabaciones de mis llamadas.",
+      "Se o prazo vencer sem que eu tenha recebido resposta, vou registrar a queixa no órgão de defesa do consumidor, com as gravações das minhas ligações."
+     ],
+     [
+      "El refrigerador, debo reconocerlo, enfría muy bien.",
+      "A geladeira, tenho que reconhecer, gela muito bem."
+     ],
+     [
+      "Lástima que no haya podido demostrarlo un día antes.",
+      "Pena que não tenha podido mostrar isso um dia antes."
+     ],
+     [
+      "Atentamente,",
+      "Atenciosamente,"
+     ],
+     [
+      "Ignacio Robles",
+      "Ignacio Robles"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sucursal",
+    "pt": "filial"
+   },
+   {
+    "t": "hieleras",
+    "pt": "caixas térmicas"
+   },
+   {
+    "t": "almacén",
+    "pt": "depósito"
+   },
+   {
+    "t": "adjunto",
+    "pt": "anexo"
+   },
+   {
+    "t": "plazo",
+    "pt": "prazo"
+   },
+   {
+    "t": "grabaciones",
+    "pt": "gravações"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué motiva la carta?",
+    "o": [
+     "Un defecto en el motor del refrigerador",
+     "El atraso en la entrega de un aparato",
+     "Un cobro doble en la sucursal"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué la pérdida de comida afectó su trabajo?",
+    "o": [
+     "La había prometido a sus compañeros de oficina",
+     "La tenía que devolver al almacén",
+     "La usaba para preparar pedidos que vende"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué postura muestra el autor?",
+    "o": [
+     "Pide menos de lo que perdió, pero advierte que insistirá",
+     "Exige que le paguen hasta el sueldo del día",
+     "Quiere devolver el aparato y recuperar todo"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "reclamacao-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "dialogo",
+  "titulo": "Cuarenta sin pollo",
+  "titulo_pt": "Quarenta sem frango",
+  "lugar": "Lima",
+  "nomes": [
+   "Carolina"
+  ],
+  "vozes": {
+   "Carolina": "f",
+   "encargado": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "A las doce y cuarto, Carolina llamó al servicio de comidas desde el local de la junta vecinal.",
+      "Ao meio-dia e quinze, a Carolina ligou para o bufê da sede da associação de moradores."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Buenas tardes. Acaban de entregarnos cuarenta almuerzos y ninguno es lo que pedimos.",
+      "Boa tarde. Acabam de entregar quarenta almoços, e nenhum é o que pedimos."
+     ]
+    ]
+   },
+   {
+    "q": "encargado",
+    "f": [
+     [
+      "A ver, señora, aquí figura arroz con mariscos para cuarenta.",
+      "Vamos ver, senhora, aqui consta arroz com frutos do mar para quarenta."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Pedimos arroz con pollo.",
+      "Pedimos arroz com frango."
+     ],
+     [
+      "Tengo su mensaje del martes, donde usted mismo escribió “pollo, confirmado”.",
+      "Tenho a sua mensagem de terça, em que o senhor mesmo escreveu “frango, confirmado”."
+     ]
+    ]
+   },
+   {
+    "q": "encargado",
+    "f": [
+     [
+      "Habrá habido un error en la cocina.",
+      "Deve ter havido um erro na cozinha."
+     ],
+     [
+      "Pero el marisco es más caro, así que ustedes salen ganando.",
+      "Mas fruto do mar é mais caro, então vocês saem ganhando."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "No salimos ganando nada.",
+      "Não ganhamos coisa nenhuma."
+     ],
+     [
+      "Aquí hay seis personas alérgicas y una reunión que empieza a la una.",
+      "Aqui tem seis pessoas alérgicas e uma reunião que começa à uma."
+     ]
+    ]
+   },
+   {
+    "q": "encargado",
+    "f": [
+     [
+      "Puedo mandarle un descuento del diez por ciento para la próxima.",
+      "Posso mandar um desconto de dez por cento para a próxima."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "No habrá próxima si hoy no comemos.",
+      "Não vai ter próxima se hoje a gente não comer."
+     ],
+     [
+      "Necesito que me diga qué puede tener aquí antes de la una.",
+      "Preciso que o senhor me diga o que consegue pôr aqui antes da uma."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Se oyó al hombre tapar el teléfono y gritar algo sobre las ollas.",
+      "Ouviu-se o homem tapar o telefone e gritar alguma coisa sobre as panelas."
+     ]
+    ]
+   },
+   {
+    "q": "encargado",
+    "f": [
+     [
+      "Pollo para cuarenta no tengo.",
+      "Frango para quarenta eu não tenho."
+     ],
+     [
+      "Tengo para quince, y puedo completar con tallarines de verduras.",
+      "Tenho para quinze, e posso completar com macarrão de legumes."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "De acuerdo, con tres condiciones.",
+      "De acordo, com três condições."
+     ],
+     [
+      "Primero los platos de los seis alérgicos, preparados aparte.",
+      "Primeiro os pratos dos seis alérgicos, preparados separados."
+     ],
+     [
+      "Segundo, usted recoge los mariscos.",
+      "Segundo, o senhor recolhe os frutos do mar."
+     ],
+     [
+      "Tercero, me devuelve la mitad de lo pagado, y me lo confirma por escrito ahora.",
+      "Terceiro, me devolve metade do que foi pago, e me confirma por escrito agora."
+     ]
+    ]
+   },
+   {
+    "q": "encargado",
+    "f": [
+     [
+      "La mitad es mucho.",
+      "Metade é muito."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Mucho es tener cuarenta vecinos con hambre hablando de usted.",
+      "Muito é ter quarenta vizinhos com fome falando do senhor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El mensaje llegó antes de que ella colgara; la moto, a la una menos diez.",
+      "A mensagem chegou antes de ela desligar; a moto, às dez para a uma."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "figura",
+    "pt": "consta"
+   },
+   {
+    "t": "mariscos",
+    "pt": "frutos do mar"
+   },
+   {
+    "t": "recoge",
+    "pt": "recolhe"
+   },
+   {
+    "t": "descuento",
+    "pt": "desconto"
+   },
+   {
+    "t": "tallarines",
+    "pt": "macarrão"
+   },
+   {
+    "t": "colgara",
+    "pt": "desligar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué problema tiene Carolina?",
+    "o": [
+     "Recibió menos almuerzos de los pagados",
+     "La comida llegó después de la reunión",
+     "Recibió un plato distinto al encargado"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué le da fuerza a su reclamo?",
+    "o": [
+     "Un recibo firmado por los vecinos",
+     "Un mensaje escrito por el propio encargado",
+     "Una foto de la cocina del local"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo responde ella a la oferta de descuento?",
+    "o": [
+     "La rechaza porque el problema es el almuerzo de hoy",
+     "La acepta si además le mandan tallarines",
+     "La pide por escrito para la próxima reunión"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "cena",
+  "titulo": "El precio del maracuyá",
+  "titulo_pt": "O preço do maracujá",
+  "lugar": "Cali",
+  "nomes": [
+   "Camilo",
+   "Beatriz"
+  ],
+  "vozes": {
+   "Camilo": "m",
+   "Beatriz": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Camilo llegó al puesto de jugos a las seis, con dos bultos de maracuyá en la camioneta y una mala noticia.",
+      "O Camilo chegou à barraca de sucos às seis, com dois sacos de maracujá na caminhonete e uma má notícia."
+     ],
+     [
+      "Beatriz lo supo por la cara, antes de que él abriera la boca.",
+      "A Beatriz percebeu pela cara dele, antes que abrisse a boca."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "Doña Beatriz, desde el lunes el kilo sube a cinco mil.",
+      "Dona Beatriz, a partir de segunda o quilo sobe para cinco mil."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "¿A cinco mil? Hoy lo pago a tres mil quinientos.",
+      "A cinco mil? Hoje eu pago três mil e quinhentos."
+     ],
+     [
+      "Si le pagara eso, tendría que cobrar el hielo aparte.",
+      "Se eu pagasse isso, ia ter que cobrar o gelo à parte."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "Llovió tres semanas en la finca. La mitad se cayó verde.",
+      "Choveu três semanas no sítio. Metade caiu verde."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Le creo, pero mis clientes no estaban en la finca.",
+      "Acredito, mas os meus fregueses não estavam no sítio."
+     ],
+     [
+      "Le ofrezco cuatro mil.",
+      "Ofereço quatro mil."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "Con cuatro mil no pago ni la gasolina.",
+      "Com quatro mil não pago nem a gasolina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ella exprimió una fruta, la probó y arrugó la nariz.",
+      "Ela espremeu uma fruta, provou e torceu o nariz."
+     ],
+     [
+      "Luego sacó el cuaderno donde apuntaba las ventas.",
+      "Depois pegou o caderno onde anotava as vendas."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Usted viene dos veces por semana y yo le compro veinte kilos.",
+      "O senhor vem duas vezes por semana, e eu compro vinte quilos."
+     ],
+     [
+      "¿Y si le compro cincuenta de una vez, los lunes, y usted se ahorra un viaje?",
+      "E se eu comprar cinquenta de uma vez, às segundas, e o senhor economizar uma viagem?"
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "Cincuenta se le dañan.",
+      "Cinquenta vão estragar na sua mão."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "No, si saco la pulpa y la congelo.",
+      "Não, se eu tirar a polpa e congelar."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "En ese caso, cuatro mil quinientos, pero de contado.",
+      "Nesse caso, quatro mil e quinhentos, mas à vista."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Cuatro mil cuatrocientos, y le pago cada quince días.",
+      "Quatro mil e quatrocentos, e pago a cada quinze dias."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "Cuatro mil cuatrocientos, pero la primera quincena por adelantado.",
+      "Quatro mil e quatrocentos, mas a primeira quinzena adiantada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Beatriz cerró el cuaderno y le extendió la mano.",
+      "A Beatriz fechou o caderno e estendeu a mão."
+     ],
+     [
+      "Después le sirvió un jugo con mucho hielo.",
+      "Depois serviu um suco com bastante gelo."
+     ],
+     [
+      "Camilo se lo tomó de un trago y ya se iba cuando ella señaló el letrero de los precios.",
+      "O Camilo tomou de um gole só e já ia embora quando ela apontou a placa de preços."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Son cuatro mil. ¿O prefiere descontármelos de la fruta?",
+      "São quatro mil. Ou prefere descontar da fruta?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bultos",
+    "pt": "sacos"
+   },
+   {
+    "t": "finca",
+    "pt": "sítio"
+   },
+   {
+    "t": "exprimió",
+    "pt": "espremeu"
+   },
+   {
+    "t": "pulpa",
+    "pt": "polpa"
+   },
+   {
+    "t": "de contado",
+    "pt": "à vista"
+   },
+   {
+    "t": "por adelantado",
+    "pt": "adiantado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué negocian Camilo y Beatriz?",
+    "o": [
+     "El precio y el pago de la fruta",
+     "El alquiler del puesto de jugos",
+     "El arreglo de la camioneta"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué propone ella para bajar el precio?",
+    "o": [
+     "Ir ella misma a la finca a buscar la fruta",
+     "Comprar mucha cantidad en una sola entrega",
+     "Vender el vaso más caro a sus clientes"
+    ],
+    "c": 1,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué revela la última frase?",
+    "o": [
+     "Que Camilo pagó el jugo antes de tomarlo",
+     "Que ella quiere volver a discutir el precio del kilo",
+     "Que Beatriz no regala nada, ni después del acuerdo"
+    ],
+    "c": 2,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "relato",
+  "titulo": "Regatear con respeto",
+  "titulo_pt": "Pechinchar com respeito",
+  "lugar": "Quetzaltenango",
+  "nomes": [
+   "Josefina"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Durante años pensé que regatear en el mercado era una falta de respeto, y por eso pagaba sin abrir la boca lo primero que me pedían.",
+      "Durante anos achei que pechinchar na feira era falta de respeito, e por isso pagava sem abrir a boca o primeiro preço que me pediam."
+     ],
+     [
+      "Me creía muy considerada.",
+      "Eu me achava muito atenciosa."
+     ],
+     [
+      "Quien me sacó del error fue doña Josefina, que vende telas para manteles.",
+      "Quem me tirou do engano foi a dona Josefina, que vende tecido para toalha de mesa."
+     ],
+     [
+      "La primera vez que acepté su precio sin discutir, se quedó mirándome, casi ofendida.",
+      "Da primeira vez que aceitei o preço dela sem discutir, ela ficou me olhando, quase ofendida."
+     ],
+     [
+      "Me explicó que ella pide un poco más porque espera conversar: quién soy, para qué quiero la tela, cuántas varas necesito.",
+      "Ela me explicou que pede um pouco a mais porque espera conversar: quem eu sou, para que quero o tecido, de quantas varas preciso."
+     ],
+     [
+      "El precio final, dice, se arma entre las dos.",
+      "O preço final, ela diz, se monta entre as duas."
+     ],
+     [
+      "Si yo pago y me voy, es como si no la hubiera visto.",
+      "Se eu pago e vou embora, é como se eu não a tivesse visto."
+     ],
+     [
+      "Desde entonces regateo, aunque con reglas.",
+      "Desde então pechincho, mas com regras."
+     ],
+     [
+      "No ofrezco la mitad, porque detrás de cada tela hay semanas de telar.",
+      "Não ofereço a metade, porque por trás de cada tecido há semanas de tear."
+     ],
+     [
+      "No desprecio la pieza para bajarle el valor.",
+      "Não desfaço da peça para baixar o valor."
+     ],
+     [
+      "Y si no pienso comprar, no pregunto dos veces.",
+      "E, se não pretendo comprar, não pergunto duas vezes."
+     ],
+     [
+      "En cambio, sí propongo: llevo tres en vez de dos, pago en efectivo, vuelvo en diciembre con mi hermana.",
+      "Em compensação, faço propostas: levo três em vez de duas, pago em dinheiro, volto em dezembro com a minha irmã."
+     ],
+     [
+      "Habrá quien diga que a quien tiene sueldo fijo no le corresponde pedir rebaja a quien vive de lo que vende cada día.",
+      "Alguém vai dizer que quem tem salário fixo não tem que pedir desconto a quem vive do que vende a cada dia."
+     ],
+     [
+      "Tiene parte de razón, y por eso hay días en que la conversación termina conmigo pagando lo que ella dijo al principio.",
+      "Tem um pouco de razão, e por isso há dias em que a conversa termina comigo pagando o que ela disse no começo."
+     ],
+     [
+      "La semana pasada fue uno de esos.",
+      "Semana passada foi um desses."
+     ],
+     [
+      "Pagué el precio entero por un mantel, y ella, sin que se lo pidiera, se ofreció a hacerle el dobladillo.",
+      "Paguei o preço cheio por uma toalha, e ela, sem eu pedir, se ofereceu para fazer a bainha."
+     ],
+     [
+      "También eso, me aclaró, era parte del trato.",
+      "Isso também, ela deixou claro, fazia parte do trato."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "regatear",
+    "pt": "pechinchar"
+   },
+   {
+    "t": "telas",
+    "pt": "tecidos"
+   },
+   {
+    "t": "telar",
+    "pt": "tear"
+   },
+   {
+    "t": "rebaja",
+    "pt": "desconto"
+   },
+   {
+    "t": "dobladillo",
+    "pt": "bainha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende la narradora?",
+    "o": [
+     "Que siempre hay que pagar el primer precio",
+     "Que los precios del mercado deberían ser fijos",
+     "Que regatear bien puede ser una forma de respeto"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cuál de estas cosas evita ella?",
+    "o": [
+     "Criticar la pieza para que cueste menos",
+     "Pagar en efectivo para pedir rebaja",
+     "Prometer que volverá con su hermana"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué muestra la compra de la semana pasada?",
+    "o": [
+     "Que doña Josefina ya no acepta regateos",
+     "Que el trato incluye más que la cifra pagada",
+     "Que la narradora volvió a sus viejos hábitos"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ }
+]

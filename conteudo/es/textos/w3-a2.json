@@ -1,0 +1,2526 @@
+[
+ {
+  "id": "comparar-a2-01",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "dialogo",
+  "titulo": "Dos licuadoras",
+  "titulo_pt": "Dois liquidificadores",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Adriana",
+   "Nicolás"
+  ],
+  "vozes": {
+   "Adriana": "f",
+   "Nicolás": "m",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Adriana y Nicolás estaban en el pasillo de las licuadoras.",
+      "A Adriana e o Nicolás estavam no corredor dos liquidificadores."
+     ]
+    ]
+   },
+   {
+    "q": "Adriana",
+    "f": [
+     [
+      "Esta cuesta la mitad que la otra.",
+      "Este custa a metade do outro."
+     ],
+     [
+      "Y tiene el vaso más grande.",
+      "E tem o copo maior."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolás",
+    "f": [
+     [
+      "Entonces está decidido.",
+      "Então está decidido."
+     ],
+     [
+      "Nos llevamos la barata.",
+      "A gente leva o barato."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "¿Quieren escucharla primero?",
+      "Vocês querem ouvir o barulho primeiro?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El vendedor la conectó y apretó el botón.",
+      "O vendedor ligou o aparelho na tomada e apertou o botão."
+     ],
+     [
+      "Sonó como un camión sin escape.",
+      "Fez o barulho de um caminhão sem escapamento."
+     ],
+     [
+      "Dos señoras se taparon los oídos.",
+      "Duas senhoras taparam os ouvidos."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolás",
+    "f": [
+     [
+      "¿Y la cara hace menos ruido?",
+      "E o caro faz menos barulho?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Mucho menos.",
+      "Muito menos."
+     ],
+     [
+      "Es más lenta, pero usted puede hablar mientras muele.",
+      "É mais lento, mas dá para conversar enquanto bate."
+     ]
+    ]
+   },
+   {
+    "q": "Adriana",
+    "f": [
+     [
+      "El bebé de la vecina duerme pared con pared.",
+      "O bebê da vizinha dorme colado na nossa parede."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolás",
+    "f": [
+     [
+      "Ese bebé ya llora bastante solo.",
+      "Esse bebê já chora bastante sozinho."
+     ],
+     [
+      "Bueno, la cara.",
+      "Tá bom, o caro."
+     ],
+     [
+      "¿Se puede pagar en tres veces?",
+      "Dá para pagar em três vezes?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "licuadoras",
+    "pt": "liquidificadores"
+   },
+   {
+    "t": "vaso",
+    "pt": "copo"
+   },
+   {
+    "t": "escape",
+    "pt": "escapamento"
+   },
+   {
+    "t": "muele",
+    "pt": "bate"
+   },
+   {
+    "t": "oídos",
+    "pt": "ouvidos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o casal está fazendo?",
+    "o": [
+     "Escolhendo um eletrodoméstico",
+     "Devolvendo um aparelho quebrado",
+     "Comprando um presente para um bebê"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a vantagem do liquidificador barato?",
+    "o": [
+     "É mais silencioso",
+     "Tem o copo maior",
+     "Bate mais devagar"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que eles escolhem o mais caro?",
+    "o": [
+     "Porque o barato não ligou",
+     "Porque o caro é mais rápido",
+     "Para não acordar o filho da vizinha"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-02",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "dialogo",
+  "titulo": "El pescado del día",
+  "titulo_pt": "O peixe do dia",
+  "lugar": "Lima",
+  "nomes": [
+   "Fernanda"
+  ],
+  "vozes": {
+   "Fernanda": "f",
+   "pescadero": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Fernanda",
+    "f": [
+     [
+      "Casero, quiero lenguado para un ceviche.",
+      "Moço, quero linguado para fazer um ceviche."
+     ],
+     [
+      "Vienen mis suegros a almorzar.",
+      "Os meus sogros vêm almoçar."
+     ]
+    ]
+   },
+   {
+    "q": "pescadero",
+    "f": [
+     [
+      "El lenguado está a setenta soles el kilo.",
+      "O linguado está a setenta soles o quilo."
+     ],
+     [
+      "El bonito, a dieciocho.",
+      "O bonito, a dezoito."
+     ]
+    ]
+   },
+   {
+    "q": "Fernanda",
+    "f": [
+     [
+      "Para mis suegros quiero el mejor.",
+      "Para os meus sogros eu quero o melhor."
+     ]
+    ]
+   },
+   {
+    "q": "pescadero",
+    "f": [
+     [
+      "Entonces lleve el bonito.",
+      "Então leve o bonito."
+     ]
+    ]
+   },
+   {
+    "q": "Fernanda",
+    "f": [
+     [
+      "Usted me quiere engañar.",
+      "O senhor está querendo me enganar."
+     ],
+     [
+      "El bonito es pescado de todos los días.",
+      "Bonito é peixe de todo dia."
+     ]
+    ]
+   },
+   {
+    "q": "pescadero",
+    "f": [
+     [
+      "El lenguado llegó ayer.",
+      "O linguado chegou ontem."
+     ],
+     [
+      "El bonito llegó hoy, a las cinco de la mañana.",
+      "O bonito chegou hoje, às cinco da manhã."
+     ],
+     [
+      "Mire los ojos de los dos.",
+      "Olhe os olhos dos dois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Fernanda se acercó al hielo y comparó.",
+      "A Fernanda chegou perto do gelo e comparou."
+     ],
+     [
+      "El bonito tenía los ojos brillantes.",
+      "O bonito tinha os olhos brilhantes."
+     ],
+     [
+      "El lenguado parecía más cansado que ella.",
+      "O linguado parecia mais cansado do que ela."
+     ]
+    ]
+   },
+   {
+    "q": "Fernanda",
+    "f": [
+     [
+      "Deme un kilo y medio de bonito.",
+      "Me dê um quilo e meio de bonito."
+     ],
+     [
+      "Con lo que me sobra, deme más limones.",
+      "Com o que sobrar, me dê mais limões."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lenguado",
+    "pt": "linguado"
+   },
+   {
+    "t": "suegros",
+    "pt": "sogros"
+   },
+   {
+    "t": "se acercó",
+    "pt": "chegou perto"
+   },
+   {
+    "t": "hielo",
+    "pt": "gelo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Fernanda precisa decidir?",
+    "o": [
+     "Onde almoçar com os sogros",
+     "Quantos convidados chamar",
+     "Que peixe usar num almoço"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o vendedor recomenda o bonito?",
+    "o": [
+     "Está mais fresco que o linguado",
+     "É o preferido dos sogros",
+     "O linguado já acabou"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Fernanda faz com o dinheiro que economiza?",
+    "o": [
+     "Leva também o linguado",
+     "Compra mais limões",
+     "Guarda para o ônibus"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-03",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "dialogo",
+  "titulo": "La nevera y la puerta",
+  "titulo_pt": "A geladeira e a porta",
+  "lugar": "Cali",
+  "nomes": [
+   "Petra",
+   "Camilo"
+  ],
+  "vozes": {
+   "Petra": "f",
+   "Camilo": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Petra y su hermano Camilo vieron dos neveras.",
+      "A Petra e o irmão, Camilo, viram duas geladeiras."
+     ],
+     [
+      "La nueva era pequeña y blanca.",
+      "A nova era pequena e branca."
+     ],
+     [
+      "La usada era enorme y costaba menos.",
+      "A usada era enorme e custava menos."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "No hay nada que pensar.",
+      "Não tem o que pensar."
+     ],
+     [
+      "La grande es mejor y más barata.",
+      "A grande é melhor e mais barata."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "¿Mejor?",
+      "Melhor?"
+     ],
+     [
+      "Tiene diez años y suena raro.",
+      "Tem dez anos e faz um barulho esquisito."
+     ]
+    ]
+   },
+   {
+    "q": "Camilo",
+    "f": [
+     [
+      "Usted también suena raro por la noche y nadie la cambia.",
+      "Você também faz barulho esquisito de noite e ninguém te troca."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Compraron la grande.",
+      "Compraram a grande."
+     ],
+     [
+      "El señor del motocarro la dejó frente a la casa.",
+      "O moço do triciclo de carga deixou a geladeira na frente da casa."
+     ],
+     [
+      "La nevera medía ochenta centímetros de ancho.",
+      "A geladeira media oitenta centímetros de largura."
+     ],
+     [
+      "La puerta de la casa, setenta y cinco.",
+      "A porta da casa, setenta e cinco."
+     ],
+     [
+      "Petra midió dos veces y miró a su hermano.",
+      "A Petra mediu duas vezes e olhou para o irmão."
+     ]
+    ]
+   },
+   {
+    "q": "Petra",
+    "f": [
+     [
+      "¿Cuál era la mejor?",
+      "Qual era a melhor mesmo?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Camilo ya estaba buscando un destornillador para quitar la puerta.",
+      "O Camilo já estava procurando uma chave de fenda para tirar a porta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "neveras",
+    "pt": "geladeiras"
+   },
+   {
+    "t": "raro",
+    "pt": "esquisito"
+   },
+   {
+    "t": "ancho",
+    "pt": "largura"
+   },
+   {
+    "t": "destornillador",
+    "pt": "chave de fenda"
+   },
+   {
+    "t": "quitar",
+    "pt": "tirar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os irmãos discordam?",
+    "o": [
+     "Onde pôr a geladeira velha",
+     "Qual geladeira comprar",
+     "Quem vai pagar o transporte"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o problema na entrega?",
+    "o": [
+     "A geladeira chega com defeito",
+     "O moço cobra mais caro",
+     "A geladeira é mais larga que a porta"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o Camilo pretende fazer?",
+    "o": [
+     "Tirar a porta para a geladeira entrar",
+     "Devolver a geladeira grande",
+     "Consertar o barulho do motor"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-04",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "relato",
+  "titulo": "Las diez cuadras",
+  "titulo_pt": "Os dez quarteirões",
+  "lugar": "Mendoza",
+  "nomes": [
+   "Teodoro"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Teodoro compraba medialunas en la panadería de su esquina.",
+      "O Teodoro comprava medialunas na padaria da esquina."
+     ],
+     [
+      "No eran malas.",
+      "Não eram ruins."
+     ],
+     [
+      "Pero un compañero le habló de otra, a diez cuadras.",
+      "Mas um colega falou de outra, a dez quarteirões."
+     ],
+     [
+      "Según él, allá eran más tiernas, más dulces y más grandes.",
+      "Segundo ele, lá elas eram mais macias, mais doces e maiores."
+     ],
+     [
+      "Y también eran más caras.",
+      "E também eram mais caras."
+     ],
+     [
+      "El domingo Teodoro caminó las diez cuadras con frío.",
+      "No domingo o Teodoro andou os dez quarteirões no frio."
+     ],
+     [
+      "Hizo una fila de media hora.",
+      "Enfrentou meia hora de fila."
+     ],
+     [
+      "Probó una en la vereda y cerró los ojos.",
+      "Provou uma na calçada e fechou os olhos."
+     ],
+     [
+      "Era mucho mejor que las de su barrio.",
+      "Era muito melhor do que as do bairro dele."
+     ],
+     [
+      "Estaba tan contento que quería volver todos los domingos.",
+      "Ficou tão contente que queria voltar todo domingo."
+     ],
+     [
+      "El lunes se levantó temprano para ir al trabajo.",
+      "Na segunda ele acordou cedo para ir trabalhar."
+     ],
+     [
+      "Frente a la panadería de su esquina había una camioneta.",
+      "Na frente da padaria da esquina tinha uma caminhonete."
+     ],
+     [
+      "Un muchacho la cargaba con bandejas de medialunas.",
+      "Um rapaz enchia a caminhonete de bandejas de medialunas."
+     ],
+     [
+      "En la puerta de la camioneta estaba el nombre de la otra panadería.",
+      "Na porta da caminhonete estava o nome da outra padaria."
+     ],
+     [
+      "La de las diez cuadras.",
+      "A dos dez quarteirões."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cuadras",
+    "pt": "quarteirões"
+   },
+   {
+    "t": "tiernas",
+    "pt": "macias"
+   },
+   {
+    "t": "vereda",
+    "pt": "calçada"
+   },
+   {
+    "t": "camioneta",
+    "pt": "caminhonete"
+   },
+   {
+    "t": "compañero",
+    "pt": "colega"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Teodoro quer descobrir?",
+    "o": [
+     "Se a padaria dele vai fechar",
+     "Se o colega trabalha numa padaria",
+     "Se existem medialunas melhores"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como eram as medialunas da padaria longe, segundo o colega?",
+    "o": [
+     "Menores e mais baratas",
+     "Maiores e mais caras",
+     "Mais salgadas e secas"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o fim sugere?",
+    "o": [
+     "A padaria longe revende as da esquina",
+     "A padaria da esquina vai mudar de lugar",
+     "O colega é o dono das duas padarias"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-05",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "cena",
+  "titulo": "El abanico",
+  "titulo_pt": "O ventilador",
+  "lugar": "Santo Domingo",
+  "nomes": [
+   "Roxana"
+  ],
+  "vozes": {
+   "Roxana": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Roxana entró a la tienda sudando.",
+      "A Roxana entrou na loja suando."
+     ],
+     [
+      "Había dos abanicos en la vitrina.",
+      "Tinha dois ventiladores na vitrine."
+     ],
+     [
+      "El grande era fuerte y barato.",
+      "O grande era forte e barato."
+     ],
+     [
+      "El pequeño costaba el doble y tenía batería.",
+      "O pequeno custava o dobro e tinha bateria."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "El grande tira más aire, doña.",
+      "O grande venta mais, senhora."
+     ]
+    ]
+   },
+   {
+    "q": "Roxana",
+    "f": [
+     [
+      "¿Y cuando se va la luz?",
+      "E quando falta luz?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Ahí el grande no tira nada.",
+      "Aí o grande não venta nada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En su calle se iba la luz casi todas las noches.",
+      "Na rua dela faltava luz quase toda noite."
+     ],
+     [
+      "Roxana pensó en su mamá, que dormía mal con el calor.",
+      "A Roxana pensou na mãe, que dormia mal por causa do calor."
+     ],
+     [
+      "Pagó el pequeño con el dinero de dos semanas.",
+      "Pagou o pequeno com o dinheiro de duas semanas."
+     ],
+     [
+      "Esa noche lo cargó, lo puso al lado de la cama y esperó.",
+      "Naquela noite carregou o aparelho, pôs do lado da cama e esperou."
+     ],
+     [
+      "Esperó hasta las doce.",
+      "Esperou até a meia-noite."
+     ],
+     [
+      "Por primera vez en un mes, la luz no se fue.",
+      "Pela primeira vez em um mês, a luz não caiu."
+     ]
+    ]
+   },
+   {
+    "q": "Roxana",
+    "f": [
+     [
+      "Ahora que estamos preparadas, no pasa nada.",
+      "Agora que a gente está preparada, não acontece nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "abanicos",
+    "pt": "ventiladores"
+   },
+   {
+    "t": "vitrina",
+    "pt": "vitrine"
+   },
+   {
+    "t": "doble",
+    "pt": "dobro"
+   },
+   {
+    "t": "sudando",
+    "pt": "suando"
+   },
+   {
+    "t": "se iba la luz",
+    "pt": "faltava luz"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Roxana compra?",
+    "o": [
+     "Um ventilador com bateria",
+     "Um ventilador grande e barato",
+     "Uma lâmpada de emergência"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a desvantagem do ventilador grande?",
+    "o": [
+     "Faz muito barulho à noite",
+     "Não funciona sem energia",
+     "Custa o dobro do outro"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a última fala tem graça?",
+    "o": [
+     "O ventilador novo não carregou",
+     "A mãe preferiu o ventilador grande",
+     "A luz não caiu justo quando ela se preparou"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-06",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "mensagem",
+  "titulo": "El mercado o la tienda",
+  "titulo_pt": "A feira ou a vendinha",
+  "lugar": "Quetzaltenango",
+  "nomes": [
+   "Esperanza"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Prima, ya regresé del mercado y no siento los brazos.",
+      "Prima, já voltei do mercado e não sinto os braços."
+     ],
+     [
+      "Me pediste comparar precios y los comparé.",
+      "Você me pediu para comparar os preços e eu comparei."
+     ],
+     [
+      "En el mercado el tomate está mucho más barato que en la tienda de la esquina.",
+      "No mercado o tomate está muito mais barato que na vendinha da esquina."
+     ],
+     [
+      "Los aguacates también, y son más grandes.",
+      "O abacate também, e é maior."
+     ],
+     [
+      "Las cebollas cuestan igual.",
+      "A cebola custa a mesma coisa."
+     ],
+     [
+      "El queso estaba mejor en la tienda, porque en el mercado era muy salado.",
+      "O queijo da vendinha era melhor, porque o do mercado era muito salgado."
+     ],
+     [
+      "En total ahorré veinte quetzales.",
+      "No total, economizei vinte quetzales."
+     ],
+     [
+      "Pero compré el doble, porque todo se veía bonito.",
+      "Mas comprei o dobro, porque tudo parecia bonito."
+     ],
+     [
+      "Gasté más que nunca.",
+      "Gastei mais do que nunca."
+     ],
+     [
+      "Y el bus no paró, así que subí la cuesta a pie con las dos bolsas.",
+      "E o ônibus não parou, então subi a ladeira a pé com as duas sacolas."
+     ],
+     [
+      "La próxima vez vas tú, que eres más fuerte que yo.",
+      "Da próxima vez vai você, que é mais forte do que eu."
+     ],
+     [
+      "Esperanza",
+      "Esperanza"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "regresé",
+    "pt": "voltei"
+   },
+   {
+    "t": "aguacates",
+    "pt": "abacates"
+   },
+   {
+    "t": "ahorré",
+    "pt": "economizei"
+   },
+   {
+    "t": "cuesta",
+    "pt": "ladeira"
+   },
+   {
+    "t": "bolsas",
+    "pt": "sacolas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a mensagem?",
+    "o": [
+     "Uma receita para a prima",
+     "Um problema no ônibus escolar",
+     "Compras comparando dois lugares"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que era melhor na vendinha?",
+    "o": [
+     "O queijo",
+     "O tomate",
+     "O abacate"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Esperanza gastou mais do que nunca?",
+    "o": [
+     "Pagou caro pelo transporte",
+     "Comprou muito mais coisa",
+     "Comprou tudo na vendinha"
+    ],
+    "c": 1,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-07",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "anuncio",
+  "titulo": "¿En grano o molido?",
+  "titulo_pt": "Em grão ou moído?",
+  "lugar": "Un pueblo cafetalero",
+  "nomes": [
+   "Bernardo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En la tienda de don Bernardo ya hay café de la nueva cosecha.",
+      "Na loja do seu Bernardo já tem café da safra nova."
+     ],
+     [
+      "¿Lo quiere en grano o molido?",
+      "Você quer em grão ou moído?"
+     ],
+     [
+      "El molido es más cómodo: usted llega a casa y ya puede prepararlo.",
+      "O moído é mais prático: você chega em casa e já pode preparar."
+     ],
+     [
+      "El grano dura más tiempo con su olor.",
+      "O grão guarda o cheiro por mais tempo."
+     ],
+     [
+      "Pero usted necesita un molino y un poco de paciencia.",
+      "Mas você precisa de um moedor e de um pouco de paciência."
+     ],
+     [
+      "Los dos cuestan lo mismo: cuarenta pesos la libra.",
+      "Os dois custam a mesma coisa: quarenta pesos a libra."
+     ],
+     [
+      "El tostado claro es más ácido.",
+      "A torra clara é mais ácida."
+     ],
+     [
+      "El tostado oscuro es más amargo y va mejor con leche.",
+      "A torra escura é mais amarga e combina mais com leite."
+     ],
+     [
+      "¿Todavía no sabe cuál prefiere?",
+      "Ainda não sabe qual prefere?"
+     ],
+     [
+      "De lunes a viernes hay dos tazas de prueba en el mostrador.",
+      "De segunda a sexta tem duas xícaras para provar no balcão."
+     ],
+     [
+      "Son gratis.",
+      "São de graça."
+     ],
+     [
+      "La silla para quedarse conversando también.",
+      "A cadeira para ficar conversando também."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cosecha",
+    "pt": "safra"
+   },
+   {
+    "t": "molino",
+    "pt": "moedor"
+   },
+   {
+    "t": "tostado",
+    "pt": "torra"
+   },
+   {
+    "t": "olor",
+    "pt": "cheiro"
+   },
+   {
+    "t": "mostrador",
+    "pt": "balcão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio oferece?",
+    "o": [
+     "Um curso para torrar café",
+     "Café de duas maneiras",
+     "Móveis para uma cafeteria"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a vantagem do café em grão?",
+    "o": [
+     "É mais barato por libra",
+     "Fica pronto mais depressa",
+     "Guarda o cheiro por mais tempo"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que pode fazer quem não sabe qual escolher?",
+    "o": [
+     "Provar de graça no balcão",
+     "Levar os dois pela metade",
+     "Esperar a próxima safra"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-08",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "entrevista",
+  "titulo": "La mejor chipa",
+  "titulo_pt": "A melhor chipa",
+  "lugar": "Encarnación",
+  "nomes": [
+   "Miriam"
+  ],
+  "vozes": {
+   "reportera": "f",
+   "Miriam": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Doña Miriam vende chipa en la terminal de ómnibus.",
+      "A dona Miriam vende chipa na rodoviária."
+     ],
+     [
+      "A dos metros, su hermana vende chipa también.",
+      "A dois metros dali, a irmã dela também vende chipa."
+     ]
+    ]
+   },
+   {
+    "q": "reportera",
+    "f": [
+     [
+      "¿Son iguales las dos?",
+      "As duas são iguais?"
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "No, la mía tiene más queso.",
+      "Não, a minha tem mais queijo."
+     ],
+     [
+      "La de ella tiene más anís.",
+      "A dela tem mais anis."
+     ]
+    ]
+   },
+   {
+    "q": "reportera",
+    "f": [
+     [
+      "¿Quién vende más?",
+      "Quem vende mais?"
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "Yo, porque grito más fuerte.",
+      "Eu, porque grito mais alto."
+     ],
+     [
+      "Ella es más tímida que una gallina nueva.",
+      "Ela é mais tímida que galinha nova."
+     ]
+    ]
+   },
+   {
+    "q": "reportera",
+    "f": [
+     [
+      "¿Y cuál es más rica?",
+      "E qual é a mais gostosa?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Doña Miriam miró para los dos lados.",
+      "A dona Miriam olhou para os dois lados."
+     ],
+     [
+      "Su hermana estaba contando monedas.",
+      "A irmã estava contando moedas."
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "La de ella.",
+      "A dela."
+     ],
+     [
+      "Siempre fue mejor, desde que éramos chicas.",
+      "Sempre foi melhor, desde que a gente era menina."
+     ],
+     [
+      "Pero no ponga eso en la radio.",
+      "Mas não ponha isso no rádio."
+     ],
+     [
+      "Ponga que las dos son buenísimas y que la mía está más cerca de la puerta.",
+      "Ponha que as duas são ótimas e que a minha fica mais perto da porta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "terminal",
+    "pt": "rodoviária"
+   },
+   {
+    "t": "más rica",
+    "pt": "mais gostosa"
+   },
+   {
+    "t": "chipa",
+    "pt": "pão de queijo"
+   },
+   {
+    "t": "chicas",
+    "pt": "meninas"
+   },
+   {
+    "t": "buenísimas",
+    "pt": "ótimas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem a repórter entrevista?",
+    "o": [
+     "A dona de uma rádio",
+     "Uma motorista de ônibus",
+     "Uma vendedora de chipa"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a chipa da irmã tem a mais?",
+    "o": [
+     "Queijo",
+     "Anis",
+     "Sal"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a dona Miriam não quer que saibam?",
+    "o": [
+     "Que a chipa da irmã é melhor",
+     "Que ela vende menos que a irmã",
+     "Que a chipa dela não tem queijo"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-01",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "dialogo",
+  "titulo": "Pozole el viernes",
+  "titulo_pt": "Pozole na sexta",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Leticia",
+   "Agustín"
+  ],
+  "vozes": {
+   "Leticia": "f",
+   "Agustín": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Leticia",
+    "f": [
+     [
+      "Agustín, el viernes hago pozole.",
+      "Agustín, sexta eu vou fazer pozole."
+     ],
+     [
+      "¿Vienes a cenar a la casa?",
+      "Quer jantar lá em casa?"
+     ]
+    ]
+   },
+   {
+    "q": "Agustín",
+    "f": [
+     [
+      "Ay, me gustaría, pero no puedo.",
+      "Ai, eu bem que queria, mas não posso."
+     ],
+     [
+      "Este mes estoy trabajando de noche.",
+      "Este mês estou trabalhando à noite."
+     ]
+    ]
+   },
+   {
+    "q": "Leticia",
+    "f": [
+     [
+      "¿Todos los viernes?",
+      "Toda sexta?"
+     ]
+    ]
+   },
+   {
+    "q": "Agustín",
+    "f": [
+     [
+      "De lunes a viernes, de diez a seis.",
+      "De segunda a sexta, das dez às seis."
+     ]
+    ]
+   },
+   {
+    "q": "Leticia",
+    "f": [
+     [
+      "¿Y el sábado?",
+      "E no sábado?"
+     ]
+    ]
+   },
+   {
+    "q": "Agustín",
+    "f": [
+     [
+      "El sábado duermo hasta las dos, pero después estoy libre.",
+      "Sábado eu durmo até as duas, mas depois estou livre."
+     ],
+     [
+      "¿Va a quedar pozole?",
+      "Vai sobrar pozole?"
+     ]
+    ]
+   },
+   {
+    "q": "Leticia",
+    "f": [
+     [
+      "Con mi familia, nunca queda nada.",
+      "Com a minha família, nunca sobra nada."
+     ]
+    ]
+   },
+   {
+    "q": "Agustín",
+    "f": [
+     [
+      "Entonces voy nada más a saludar.",
+      "Então eu vou só para dar um oi."
+     ]
+    ]
+   },
+   {
+    "q": "Leticia",
+    "f": [
+     [
+      "No seas mentiroso.",
+      "Deixa de ser mentiroso."
+     ],
+     [
+      "Te guardo una olla chica, escondida detrás de la leche.",
+      "Eu guardo uma panelinha para você, escondida atrás do leite."
+     ]
+    ]
+   },
+   {
+    "q": "Agustín",
+    "f": [
+     [
+      "El pozole del día siguiente es mejor.",
+      "Pozole do dia seguinte é melhor."
+     ],
+     [
+      "El sábado a las tres estoy ahí, con las tostadas.",
+      "Sábado às três estou aí, com as tostadas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cenar",
+    "pt": "jantar"
+   },
+   {
+    "t": "gustaría",
+    "pt": "gostaria"
+   },
+   {
+    "t": "queda",
+    "pt": "sobra"
+   },
+   {
+    "t": "olla",
+    "pt": "panela"
+   },
+   {
+    "t": "saludar",
+    "pt": "dar um oi"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Leticia faz?",
+    "o": [
+     "Convida um amigo para comer",
+     "Pede ajuda no trabalho",
+     "Marca um cinema no sábado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o Agustín não pode ir na sexta?",
+    "o": [
+     "Vai dormir na casa da família",
+     "Está trabalhando à noite",
+     "Não gosta de pozole"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que os dois combinam?",
+    "o": [
+     "Ela leva a comida ao trabalho dele",
+     "Fazem o jantar na outra sexta",
+     "Ele vai no sábado comer o que ela guardar"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-02",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "dialogo",
+  "titulo": "Un plato más",
+  "titulo_pt": "Mais um prato",
+  "lugar": "Lima",
+  "nomes": [
+   "Diego",
+   "Carolina"
+  ],
+  "vozes": {
+   "Diego": "m",
+   "Carolina": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El domingo Diego tocó la puerta de su vecina.",
+      "No domingo o Diego bateu na porta da vizinha."
+     ],
+     [
+      "Todavía tenía puesto el delantal.",
+      "Ainda estava de avental."
+     ]
+    ]
+   },
+   {
+    "q": "Diego",
+    "f": [
+     [
+      "Carolina, hice demasiado pollo al horno.",
+      "Carolina, fiz frango assado demais."
+     ],
+     [
+      "Venga a almorzar con nosotros.",
+      "Venha almoçar com a gente."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Qué amable, don Diego, pero yo no como carne.",
+      "Que gentileza, seu Diego, mas eu não como carne."
+     ]
+    ]
+   },
+   {
+    "q": "Diego",
+    "f": [
+     [
+      "El pollo no es tan carne.",
+      "Frango nem é tão carne assim."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Para el pollo, sí.",
+      "Para o frango, é."
+     ]
+    ]
+   },
+   {
+    "q": "Diego",
+    "f": [
+     [
+      "Hay arroz.",
+      "Tem arroz."
+     ],
+     [
+      "El arroz lo hice con caldo de pollo, ahora que lo pienso.",
+      "O arroz eu fiz com caldo de frango, pensando bem."
+     ],
+     [
+      "Hay ensalada.",
+      "Tem salada."
+     ],
+     [
+      "La ensalada es para cuatro y somos cinco.",
+      "A salada é para quatro e somos cinco."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Mejor otro día.",
+      "Melhor outro dia."
+     ]
+    ]
+   },
+   {
+    "q": "Diego",
+    "f": [
+     [
+      "No, hoy.",
+      "Não, hoje."
+     ],
+     [
+      "Mi mamá quiere conocer a la señora de las plantas.",
+      "A minha mãe quer conhecer a moça das plantas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Carolina miró su olla de lentejas.",
+      "A Carolina olhou para a panela de lentilha dela."
+     ]
+    ]
+   },
+   {
+    "q": "Carolina",
+    "f": [
+     [
+      "Está bien.",
+      "Está bem."
+     ],
+     [
+      "Yo llevo mi comida y ustedes ponen la conversación.",
+      "Eu levo a minha comida e vocês entram com a conversa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "delantal",
+    "pt": "avental"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   },
+   {
+    "t": "amable",
+    "pt": "gentil"
+   },
+   {
+    "t": "lentejas",
+    "pt": "lentilhas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Diego quer?",
+    "o": [
+     "Uma receita de lentilha",
+     "Ajuda para assar o frango",
+     "Que a vizinha almoce com ele"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Carolina recusa no começo?",
+    "o": [
+     "Ela não come carne",
+     "Já tem outro convite",
+     "Precisa cuidar das plantas"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o problema se resolve?",
+    "o": [
+     "Ele faz um arroz sem caldo",
+     "Ela vai e leva a própria comida",
+     "Os dois marcam outro dia"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-03",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "dialogo",
+  "titulo": "Con el sobrino",
+  "titulo_pt": "Com o sobrinho",
+  "lugar": "Cali",
+  "nomes": [
+   "Ricardo",
+   "Hilda"
+  ],
+  "vozes": {
+   "Ricardo": "m",
+   "Hilda": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Hilda, el sábado hago sancocho en mi casa.",
+      "Hilda, sábado vou fazer sancocho lá em casa."
+     ],
+     [
+      "Van los del taller.",
+      "O pessoal da oficina vai."
+     ],
+     [
+      "¿Se anima?",
+      "Você topa?"
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Qué pesar, no puedo.",
+      "Que pena, não posso."
+     ],
+     [
+      "Mi hermana trabaja el sábado y yo cuido al niño.",
+      "A minha irmã trabalha no sábado e eu fico com o menino."
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Traiga al niño.",
+      "Traga o menino."
+     ],
+     [
+      "Hay patio y hay un balón.",
+      "Tem quintal e tem bola."
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "El niño tiene dieciséis años.",
+      "O menino tem dezesseis anos."
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Ah.",
+      "Ah."
+     ],
+     [
+      "Bueno, también hay balón.",
+      "Bom, bola tem do mesmo jeito."
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "No es el balón, Ricardo.",
+      "A questão não é a bola, Ricardo."
+     ],
+     [
+      "Es que come como tres adultos.",
+      "É que ele come por três adultos."
+     ],
+     [
+      "En mi casa escondemos el pan.",
+      "Lá em casa a gente esconde o pão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ricardo pensó en la olla que tenía.",
+      "O Ricardo pensou na panela que tinha."
+     ],
+     [
+      "Después pensó en la olla de su tía, que era más grande.",
+      "Depois pensou na panela da tia, que era maior."
+     ]
+    ]
+   },
+   {
+    "q": "Ricardo",
+    "f": [
+     [
+      "Traiga al niño igual.",
+      "Traga o menino assim mesmo."
+     ],
+     [
+      "Hago el doble y él me ayuda a cargar la leña.",
+      "Eu faço o dobro e ele me ajuda a carregar a lenha."
+     ]
+    ]
+   },
+   {
+    "q": "Hilda",
+    "f": [
+     [
+      "Listo, pero la leña antes de la comida.",
+      "Fechado, mas a lenha antes da comida."
+     ],
+     [
+      "Después no se mueve.",
+      "Depois ele não se mexe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taller",
+    "pt": "oficina"
+   },
+   {
+    "t": "se anima",
+    "pt": "topa"
+   },
+   {
+    "t": "qué pesar",
+    "pt": "que pena"
+   },
+   {
+    "t": "balón",
+    "pt": "bola"
+   },
+   {
+    "t": "leña",
+    "pt": "lenha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Ricardo organiza?",
+    "o": [
+     "Um jogo de futebol",
+     "Um almoço na casa dele",
+     "Um turno extra na oficina"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Hilda diz que não pode?",
+    "o": [
+     "Vai trabalhar no sábado",
+     "Não gosta de sancocho",
+     "Vai cuidar do sobrinho"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Ricardo decide fazer o dobro?",
+    "o": [
+     "O sobrinho come muito",
+     "A tia também vai",
+     "O pessoal da oficina aumentou"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-04",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "cena",
+  "titulo": "Tres excusas",
+  "titulo_pt": "Três desculpas",
+  "lugar": "Mendoza",
+  "nomes": [
+   "Teresa",
+   "Germán"
+  ],
+  "vozes": {
+   "Teresa": "f",
+   "Germán": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Germán se mudó al barrio en junio.",
+      "O Germán se mudou para o bairro em junho."
+     ],
+     [
+      "El sábado Teresa lo encontró en la vereda.",
+      "No sábado a Teresa encontrou o vizinho na calçada."
+     ]
+    ]
+   },
+   {
+    "q": "Teresa",
+    "f": [
+     [
+      "Mañana hacemos asado en casa.",
+      "Amanhã vai ter churrasco lá em casa."
+     ],
+     [
+      "¿Querés venir?",
+      "Quer vir?"
+     ]
+    ]
+   },
+   {
+    "q": "Germán",
+    "f": [
+     [
+      "Gracias, pero tengo que arreglar una canilla.",
+      "Obrigado, mas tenho que consertar uma torneira."
+     ]
+    ]
+   },
+   {
+    "q": "Teresa",
+    "f": [
+     [
+      "Mi marido te presta la herramienta.",
+      "O meu marido te empresta a ferramenta."
+     ]
+    ]
+   },
+   {
+    "q": "Germán",
+    "f": [
+     [
+      "Además, no tengo nada para llevar.",
+      "Além disso, não tenho nada para levar."
+     ]
+    ]
+   },
+   {
+    "q": "Teresa",
+    "f": [
+     [
+      "Llevá hambre.",
+      "Leva fome."
+     ]
+    ]
+   },
+   {
+    "q": "Germán",
+    "f": [
+     [
+      "Y me acuesto temprano.",
+      "E eu vou dormir cedo."
+     ]
+    ]
+   },
+   {
+    "q": "Teresa",
+    "f": [
+     [
+      "El asado es al mediodía, Germán.",
+      "O churrasco é ao meio-dia, Germán."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Él se quedó callado y miró sus llaves.",
+      "Ele ficou calado e olhou para as chaves."
+     ]
+    ]
+   },
+   {
+    "q": "Germán",
+    "f": [
+     [
+      "La verdad es que no conozco a nadie.",
+      "A verdade é que não conheço ninguém."
+     ],
+     [
+      "No sé de qué hablar.",
+      "Não sei do que falar."
+     ]
+    ]
+   },
+   {
+    "q": "Teresa",
+    "f": [
+     [
+      "Justamente por eso te invito.",
+      "É justamente por isso que estou convidando."
+     ],
+     [
+      "A las doce y media.",
+      "Meio-dia e meia."
+     ],
+     [
+      "Vos te sentás al lado de mi suegro, que habla solo y no necesita ayuda.",
+      "Você senta do lado do meu sogro, que fala sozinho e não precisa de ajuda."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "mudó",
+    "pt": "mudou"
+   },
+   {
+    "t": "canilla",
+    "pt": "torneira"
+   },
+   {
+    "t": "herramienta",
+    "pt": "ferramenta"
+   },
+   {
+    "t": "acuesto",
+    "pt": "deito"
+   },
+   {
+    "t": "suegro",
+    "pt": "sogro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Teresa faz?",
+    "o": [
+     "Pede ao vizinho que conserte algo",
+     "Apresenta o marido ao vizinho",
+     "Convida o vizinho novo para um churrasco"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a primeira desculpa do Germán?",
+    "o": [
+     "Precisa dormir cedo",
+     "Precisa consertar uma torneira",
+     "Precisa visitar o sogro"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual era o motivo verdadeiro?",
+    "o": [
+     "Ele tem vergonha por não conhecer ninguém",
+     "Ele não tem dinheiro para a carne",
+     "Ele não gosta de churrasco"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-05",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "relato",
+  "titulo": "Nadie confirmó",
+  "titulo_pt": "Ninguém confirmou",
+  "lugar": "Santo Domingo",
+  "nomes": [
+   "Federico"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Federico consiguió trabajo después de ocho meses.",
+      "O Federico arrumou emprego depois de oito meses."
+     ],
+     [
+      "Quería celebrar con los vecinos que le fiaron comida.",
+      "Queria comemorar com os vizinhos que tinham lhe vendido comida fiado."
+     ],
+     [
+      "El viernes escribió en el grupo del edificio.",
+      "Na sexta ele escreveu no grupo do prédio."
+     ],
+     [
+      "“El domingo hago sancocho en el patio. Están todos invitados”.",
+      "“Domingo faço sancocho no pátio. Estão todos convidados.”"
+     ],
+     [
+      "Nadie contestó.",
+      "Ninguém respondeu."
+     ],
+     [
+      "El sábado miró el teléfono cada diez minutos.",
+      "No sábado ele olhou o celular de dez em dez minutos."
+     ],
+     [
+      "Solo había una foto de un carro mal parqueado y una queja por el agua.",
+      "Só tinha a foto de um carro mal estacionado e uma reclamação sobre a água."
+     ],
+     [
+      "El domingo encendió el fuego sin muchas ganas.",
+      "No domingo acendeu o fogo sem muita vontade."
+     ],
+     [
+      "Pensó en comer sancocho toda la semana.",
+      "Pensou que ia comer sancocho a semana inteira."
+     ],
+     [
+      "A las doce el olor subió por las escaleras.",
+      "Ao meio-dia o cheiro subiu pela escada."
+     ],
+     [
+      "A las doce y cuarto bajó la señora del segundo con aguacates.",
+      "Meio-dia e quinze, desceu a senhora do segundo andar com abacates."
+     ],
+     [
+      "Detrás venían los gemelos, el portero y una familia entera con sillas.",
+      "Atrás vinham os gêmeos, o porteiro e uma família inteira com cadeiras."
+     ],
+     [
+      "Nadie confirmó, pero nadie faltó.",
+      "Ninguém confirmou, mas ninguém faltou."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "fiaron",
+    "pt": "venderam fiado"
+   },
+   {
+    "t": "queja",
+    "pt": "reclamação"
+   },
+   {
+    "t": "olor",
+    "pt": "cheiro"
+   },
+   {
+    "t": "gemelos",
+    "pt": "gêmeos"
+   },
+   {
+    "t": "aguacates",
+    "pt": "abacates"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Federico faz o convite?",
+    "o": [
+     "Para comemorar um emprego novo",
+     "Para se despedir do prédio",
+     "Para vender comida aos vizinhos"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aparecia no grupo no sábado?",
+    "o": [
+     "Várias respostas ao convite",
+     "Um carro mal estacionado e uma queixa",
+     "Uma lista de quem levaria o quê"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que trouxe os vizinhos?",
+    "o": [
+     "Uma segunda mensagem dele",
+     "O recado do porteiro",
+     "O cheiro da comida"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-06",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "carta",
+  "titulo": "Jueves de paches",
+  "titulo_pt": "Quinta de paches",
+  "lugar": "Quetzaltenango",
+  "nomes": [
+   "Josefina",
+   "Inés"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Querida Inés:",
+      "Querida Inés,"
+     ],
+     [
+      "Hace tres meses que no te veo y eso no puede ser.",
+      "Faz três meses que não te vejo e isso não pode."
+     ],
+     [
+      "Me dijo tu hermano que ya saliste del hospital donde trabajabas y que ahora tienes las tardes libres.",
+      "O seu irmão me disse que você saiu do hospital onde trabalhava e que agora tem as tardes livres."
+     ],
+     [
+      "Entonces ya no tienes excusa.",
+      "Então você não tem mais desculpa."
+     ],
+     [
+      "El jueves voy a hacer paches, con su chile y su pedazo de cerdo.",
+      "Na quinta vou fazer paches, com pimenta e o pedaço de porco."
+     ],
+     [
+      "Ven a las cinco.",
+      "Venha às cinco."
+     ],
+     [
+      "Vamos a tomar café y vas a contarme todo lo de tu trabajo nuevo.",
+      "A gente toma café e você me conta tudo do trabalho novo."
+     ],
+     [
+      "Si el jueves no puedes, está el otro jueves.",
+      "Se quinta você não puder, tem a outra quinta."
+     ],
+     [
+      "Y si tampoco puedes, voy yo a tu casa sin avisar, y tienes que recibirme en pijama.",
+      "E se também não puder, eu vou à sua casa sem avisar, e você vai ter que me receber de pijama."
+     ],
+     [
+      "No compres nada.",
+      "Não compre nada."
+     ],
+     [
+      "Trae solo el hambre y mi olla azul, que está contigo desde marzo.",
+      "Traga só a fome e a minha panela azul, que está com você desde março."
+     ],
+     [
+      "Un abrazo grande,",
+      "Um abraço grande,"
+     ],
+     [
+      "Josefina",
+      "Josefina"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "excusa",
+    "pt": "desculpa"
+   },
+   {
+    "t": "cerdo",
+    "pt": "porco"
+   },
+   {
+    "t": "paches",
+    "pt": "tamales de batata"
+   },
+   {
+    "t": "olla",
+    "pt": "panela"
+   },
+   {
+    "t": "tampoco",
+    "pt": "também não"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Josefina escreve?",
+    "o": [
+     "Para pedir um emprego no hospital",
+     "Para contar que se mudou",
+     "Para convidar a amiga para comer"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece se a Inés não puder nesta quinta?",
+    "o": [
+     "Fica para a quinta seguinte",
+     "A Josefina cancela os paches",
+     "O irmão vai no lugar dela"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que dá para saber sobre a panela azul?",
+    "o": [
+     "É um presente para a Inés",
+     "É da Josefina e está emprestada",
+     "Quebrou faz três meses"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-07",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "aviso",
+  "titulo": "Para todos los vecinos",
+  "titulo_pt": "Para todos os vizinhos",
+  "lugar": "Un puerto pequeño",
+  "nomes": [
+   "Nicolás"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vecinos, soy Nicolás, el de la casa amarilla.",
+      "Vizinhos, sou o Nicolás, da casa amarela."
+     ],
+     [
+      "El domingo voy a hacer mi primer ceviche y necesito opiniones.",
+      "Domingo vou fazer o meu primeiro ceviche e preciso de opiniões."
+     ],
+     [
+      "Los invito a probarlo en mi puerta desde la una.",
+      "Convido vocês a provar na minha porta, a partir da uma."
+     ],
+     [
+      "Mi esposa dice que le pongo demasiado ají.",
+      "A minha esposa diz que eu ponho pimenta demais."
+     ],
+     [
+      "Mi hija dice que le falta sal.",
+      "A minha filha diz que falta sal."
+     ],
+     [
+      "Yo creo que está perfecto, pero todavía no lo he hecho.",
+      "Eu acho que está perfeito, mas ainda não fiz."
+     ],
+     [
+      "Traigan su plato y su cuchara.",
+      "Tragam prato e colher."
+     ],
+     [
+      "Las sillas las pone doña Carmen, que ya dijo que sí.",
+      "As cadeiras ficam por conta da dona Carmen, que já disse que sim."
+     ],
+     [
+      "Si alguien no puede venir a la una, no hay problema.",
+      "Se alguém não puder vir à uma, sem problema."
+     ],
+     [
+      "Guardo un plato en la nevera hasta las tres.",
+      "Guardo um prato na geladeira até as três."
+     ],
+     [
+      "Después de las tres se lo come mi esposa, a pesar del ají.",
+      "Depois das três a minha esposa come, apesar da pimenta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sillas",
+    "pt": "cadeiras"
+   },
+   {
+    "t": "ají",
+    "pt": "pimenta"
+   },
+   {
+    "t": "cuchara",
+    "pt": "colher"
+   },
+   {
+    "t": "nevera",
+    "pt": "geladeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Nicolás quer?",
+    "o": [
+     "Que alguém ensine a fazer ceviche",
+     "Que os vizinhos provem um prato dele",
+     "Vender ceviche na porta de casa"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se deve levar?",
+    "o": [
+     "Cadeira e sal",
+     "Peixe e limão",
+     "Prato e colher"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece com o prato guardado depois das três?",
+    "o": [
+     "A esposa do Nicolás come",
+     "Volta para a casa do vizinho",
+     "A dona Carmen leva embora"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-08",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "diario",
+  "titulo": "Hoy dije que sí",
+  "titulo_pt": "Hoje eu disse sim",
+  "lugar": "Encarnación",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Martes. Los de la farmacia me invitaron otra vez a almorzar.",
+      "Terça. O pessoal da farmácia me chamou de novo para almoçar."
+     ],
+     [
+      "Dije que tenía que ordenar unas cajas.",
+      "Eu disse que tinha que arrumar umas caixas."
+     ],
+     [
+      "No había cajas.",
+      "Não tinha caixa nenhuma."
+     ],
+     [
+      "Yo traigo mi comida en un frasco y me da vergüenza.",
+      "Eu trago a minha comida num pote e fico com vergonha."
+     ],
+     [
+      "Ellos seguro van a un restaurante con manteles.",
+      "Eles com certeza vão a um restaurante com toalha na mesa."
+     ],
+     [
+      "Jueves. Hoy no traje nada porque me quedé dormida.",
+      "Quinta. Hoje não trouxe nada porque perdi a hora."
+     ],
+     [
+      "Tenía veinte mil guaraníes y hambre.",
+      "Eu tinha vinte mil guaranis e fome."
+     ],
+     [
+      "Cuando me invitaron, dije que sí.",
+      "Quando me chamaram, eu disse que sim."
+     ],
+     [
+      "Caminamos dos cuadras hasta la plaza.",
+      "Andamos dois quarteirões até a praça."
+     ],
+     [
+      "Nos sentamos en un banco, debajo de un árbol.",
+      "Sentamos num banco, debaixo de uma árvore."
+     ],
+     [
+      "El farmacéutico sacó un frasco con fideos fríos.",
+      "O farmacêutico tirou um pote com macarrão frio."
+     ],
+     [
+      "La cajera tenía arroz de ayer.",
+      "A moça do caixa tinha arroz de ontem."
+     ],
+     [
+      "Yo compré una empanada y me dieron de todo.",
+      "Comprei uma empanada e me deram de tudo um pouco."
+     ],
+     [
+      "Mañana llevo mi frasco.",
+      "Amanhã eu levo o meu pote."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cajas",
+    "pt": "caixas"
+   },
+   {
+    "t": "vergüenza",
+    "pt": "vergonha"
+   },
+   {
+    "t": "manteles",
+    "pt": "toalhas de mesa"
+   },
+   {
+    "t": "fideos",
+    "pt": "macarrão"
+   },
+   {
+    "t": "cajera",
+    "pt": "moça do caixa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o diário?",
+    "o": [
+     "Um emprego novo num restaurante",
+     "Uma arrumação no estoque",
+     "Um convite para almoçar com colegas"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela recusava o convite?",
+    "o": [
+     "Tinha caixas para arrumar",
+     "Tinha vergonha da marmita",
+     "Não gostava dos colegas"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que ela descobre na praça?",
+    "o": [
+     "Os colegas também levam comida de casa",
+     "O restaurante deles é barato",
+     "O farmacêutico vende empanadas"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ }
+]

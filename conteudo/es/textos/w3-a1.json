@@ -1,0 +1,2360 @@
+[
+ {
+  "id": "pedir-comida-a1-01",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "No pica",
+  "titulo_pt": "Não arde",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Ignacio"
+  ],
+  "vozes": {
+   "Ignacio": "m",
+   "taquero": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Es de noche e Ignacio tiene mucha hambre.",
+      "É de noite e o Ignacio está com muita fome."
+     ],
+     [
+      "Hay un puesto de tacos en la esquina.",
+      "Tem uma barraca de tacos na esquina."
+     ]
+    ]
+   },
+   {
+    "q": "Ignacio",
+    "f": [
+     [
+      "Buenas noches.",
+      "Boa noite."
+     ],
+     [
+      "Quiero tres tacos al pastor, por favor.",
+      "Quero três tacos al pastor, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "taquero",
+    "f": [
+     [
+      "¿Con salsa verde o roja?",
+      "Com molho verde ou vermelho?"
+     ]
+    ]
+   },
+   {
+    "q": "Ignacio",
+    "f": [
+     [
+      "¿Cuál pica menos?",
+      "Qual arde menos?"
+     ]
+    ]
+   },
+   {
+    "q": "taquero",
+    "f": [
+     [
+      "La verde no pica nada, joven.",
+      "O verde não arde nada, moço."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ignacio pone mucha salsa verde y come.",
+      "O Ignacio põe bastante molho verde e come."
+     ],
+     [
+      "Ahora está rojo y no puede hablar.",
+      "Agora ele está vermelho e não consegue falar."
+     ]
+    ]
+   },
+   {
+    "q": "taquero",
+    "f": [
+     [
+      "¿Algo de tomar?",
+      "Alguma coisa para beber?"
+     ]
+    ]
+   },
+   {
+    "q": "Ignacio",
+    "f": [
+     [
+      "Dos aguas de jamaica.",
+      "Duas águas de hibisco."
+     ],
+     [
+      "Grandes, por favor.",
+      "Grandes, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "puesto",
+    "pt": "barraca"
+   },
+   {
+    "t": "pica",
+    "pt": "arde"
+   },
+   {
+    "t": "salsa",
+    "pt": "molho"
+   },
+   {
+    "t": "jamaica",
+    "pt": "hibisco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Ignacio está fazendo?",
+    "o": [
+     "Jantando numa barraca na rua",
+     "Cozinhando para os amigos",
+     "Vendendo água na esquina"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o taqueiro diz do molho verde?",
+    "o": [
+     "Que arde um pouco",
+     "Que não arde nada",
+     "Que já acabou"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Ignacio pede duas águas grandes?",
+    "o": [
+     "Ele veio com um amigo",
+     "A água estava de graça",
+     "O molho ardia muito"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-02",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "El menú de hoy",
+  "titulo_pt": "O prato do dia",
+  "lugar": "Lima",
+  "nomes": [
+   "Beatriz"
+  ],
+  "vozes": {
+   "Beatriz": "f",
+   "mozo": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Disculpe, ¿qué hay en el menú?",
+      "Com licença, o que tem no menu?"
+     ]
+    ]
+   },
+   {
+    "q": "mozo",
+    "f": [
+     [
+      "De entrada, sopa o papa a la huancaína.",
+      "De entrada, sopa ou papa a la huancaína."
+     ],
+     [
+      "De segundo, ají de gallina o ceviche.",
+      "De prato principal, ají de gallina ou ceviche."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Entonces, papa y ceviche.",
+      "Então, a batata e o ceviche."
+     ]
+    ]
+   },
+   {
+    "q": "mozo",
+    "f": [
+     [
+      "Ay, señorita, ya no hay ceviche.",
+      "Ih, moça, o ceviche acabou."
+     ],
+     [
+      "Es la una y media.",
+      "É uma e meia."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Qué pena.",
+      "Que pena."
+     ],
+     [
+      "Bueno, ají de gallina.",
+      "Tá bom, ají de gallina."
+     ],
+     [
+      "¿Cuánto es todo?",
+      "Quanto é tudo?"
+     ]
+    ]
+   },
+   {
+    "q": "mozo",
+    "f": [
+     [
+      "Quince soles, con chicha.",
+      "Quinze soles, com chicha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Beatriz come todo y paga en la caja.",
+      "A Beatriz come tudo e paga no caixa."
+     ]
+    ]
+   },
+   {
+    "q": "Beatriz",
+    "f": [
+     [
+      "Mañana vengo a las doce.",
+      "Amanhã eu venho ao meio-dia."
+     ],
+     [
+      "¡Guárdeme un ceviche!",
+      "Guarde um ceviche para mim!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ya no hay",
+    "pt": "acabou"
+   },
+   {
+    "t": "segundo",
+    "pt": "prato principal"
+   },
+   {
+    "t": "chicha",
+    "pt": "bebida de milho"
+   },
+   {
+    "t": "caja",
+    "pt": "caixa"
+   },
+   {
+    "t": "guárdeme",
+    "pt": "guarde para mim"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a Beatriz está?",
+    "o": [
+     "Numa peixaria, de manhã cedo",
+     "Na cozinha de uma amiga, à noite",
+     "Num restaurante, na hora do almoço"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o almoço dela?",
+    "o": [
+     "Quinze soles, com a bebida",
+     "Doze soles, sem a bebida",
+     "Treze soles, com a sopa"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela quer vir ao meio-dia amanhã?",
+    "o": [
+     "Para não pegar fila no caixa",
+     "Para chegar antes de o ceviche acabar",
+     "Para almoçar antes do garçom"
+    ],
+    "c": 1,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-03",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "La séptima empanada",
+  "titulo_pt": "A sétima empanada",
+  "lugar": "Mendoza",
+  "nomes": [
+   "Pablo"
+  ],
+  "vozes": {
+   "Pablo": "m",
+   "empleada": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Pablo",
+    "f": [
+     [
+      "Hola, quiero media docena de empanadas.",
+      "Oi, quero meia dúzia de empanadas."
+     ],
+     [
+      "Son para la oficina.",
+      "São para o escritório."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "¿De qué las querés?",
+      "De que sabor você quer?"
+     ]
+    ]
+   },
+   {
+    "q": "Pablo",
+    "f": [
+     [
+      "Tres de carne y tres de queso.",
+      "Três de carne e três de queijo."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Hoy es martes.",
+      "Hoje é terça."
+     ],
+     [
+      "Los martes hay una más, gratis.",
+      "Às terças vem uma a mais, de graça."
+     ],
+     [
+      "¿De qué va a ser?",
+      "Vai ser de quê?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pablo mira la lista y piensa mucho.",
+      "O Pablo olha a lista e pensa muito."
+     ],
+     [
+      "En la oficina son seis personas.",
+      "No escritório são seis pessoas."
+     ],
+     [
+      "La séptima es un problema.",
+      "A sétima é um problema."
+     ]
+    ]
+   },
+   {
+    "q": "Pablo",
+    "f": [
+     [
+      "¿Cuál es la más rica?",
+      "Qual é a mais gostosa?"
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "La de jamón y queso.",
+      "A de presunto e queijo."
+     ]
+    ]
+   },
+   {
+    "q": "Pablo",
+    "f": [
+     [
+      "Entonces esa va para mi jefa.",
+      "Então essa vai para a minha chefe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "docena",
+    "pt": "dúzia"
+   },
+   {
+    "t": "gratis",
+    "pt": "de graça"
+   },
+   {
+    "t": "jamón",
+    "pt": "presunto"
+   },
+   {
+    "t": "jefa",
+    "pt": "chefe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Pablo está comprando?",
+    "o": [
+     "Pão para o café da manhã",
+     "Empanadas para os colegas",
+     "O jantar da família"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece às terças?",
+    "o": [
+     "A loja fecha mais cedo",
+     "A empanada de carne acaba",
+     "A loja dá uma empanada a mais"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a sétima empanada é um problema?",
+    "o": [
+     "Sobra uma e são seis pessoas",
+     "Ele não gosta de queijo",
+     "Ela custa mais que as outras"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-04",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "cena",
+  "titulo": "Sin azúcar",
+  "titulo_pt": "Sem açúcar",
+  "lugar": "Cali",
+  "nomes": [
+   "Gloria"
+  ],
+  "vozes": {
+   "Gloria": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En Cali hace mucho calor esta tarde.",
+      "Em Cali faz muito calor esta tarde."
+     ],
+     [
+      "Gloria para en un puesto de jugos.",
+      "A Gloria para numa barraca de sucos."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Una lulada grande, sin azúcar.",
+      "Uma lulada grande, sem açúcar."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "¿Sin nada de azúcar, señora?",
+      "Sem açúcar nenhum, senhora?"
+     ],
+     [
+      "El lulo es muy ácido.",
+      "O lulo é muito azedo."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "No importa.",
+      "Não faz mal."
+     ],
+     [
+      "No quiero tomar dulce.",
+      "Não quero tomar coisa doce."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El vendedor machaca el lulo con hielo y limón.",
+      "O vendedor amassa o lulo com gelo e limão."
+     ],
+     [
+      "Gloria prueba un poco.",
+      "A Gloria prova um pouco."
+     ],
+     [
+      "Cierra los ojos y no dice nada.",
+      "Fecha os olhos e não diz nada."
+     ],
+     [
+      "El vendedor espera con la azucarera en la mano.",
+      "O vendedor espera com o açucareiro na mão."
+     ]
+    ]
+   },
+   {
+    "q": "Gloria",
+    "f": [
+     [
+      "Bueno, dos cucharadas.",
+      "Tá bom, duas colheradas."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Mejor tres.",
+      "Melhor três."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "jugos",
+    "pt": "sucos"
+   },
+   {
+    "t": "lulo",
+    "pt": "fruta azeda"
+   },
+   {
+    "t": "hielo",
+    "pt": "gelo"
+   },
+   {
+    "t": "azucarera",
+    "pt": "açucareiro"
+   },
+   {
+    "t": "cucharadas",
+    "pt": "colheradas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Gloria compra?",
+    "o": [
+     "Um doce gelado",
+     "Um quilo de limão",
+     "Uma bebida de fruta"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o vendedor avisa?",
+    "o": [
+     "Que o gelo acabou",
+     "Que a fruta é muito azeda",
+     "Que o suco demora"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o vendedor está com o açucareiro na mão?",
+    "o": [
+     "Ele sabe que ela vai querer açúcar",
+     "Ele vai adoçar outro suco",
+     "Ela pediu açúcar desde o começo"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-05",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "relato",
+  "titulo": "Faltan cincuenta pesos",
+  "titulo_pt": "Faltam cinquenta pesos",
+  "lugar": "Santo Domingo",
+  "nomes": [
+   "Teodoro"
+  ],
+  "vozes": {
+   "Teodoro": "m",
+   "señora": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Teodoro trabaja en una obra cerca del mar.",
+      "O Teodoro trabalha numa obra perto do mar."
+     ],
+     [
+      "A las doce va al comedor de la esquina.",
+      "Ao meio-dia ele vai ao restaurantezinho da esquina."
+     ],
+     [
+      "El plato del día tiene arroz, habichuelas y pollo.",
+      "O prato do dia tem arroz, feijão e frango."
+     ],
+     [
+      "Cuesta doscientos cincuenta pesos.",
+      "Custa duzentos e cinquenta pesos."
+     ],
+     [
+      "Teodoro cuenta su dinero.",
+      "O Teodoro conta o dinheiro dele."
+     ],
+     [
+      "Solo tiene doscientos.",
+      "Só tem duzentos."
+     ]
+    ]
+   },
+   {
+    "q": "Teodoro",
+    "f": [
+     [
+      "Deme arroz y habichuelas, sin pollo.",
+      "Me dê arroz e feijão, sem frango."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La señora mira el casco y la ropa sucia.",
+      "A senhora olha o capacete e a roupa suja."
+     ],
+     [
+      "Pone también un plátano maduro grande.",
+      "Coloca também uma banana-da-terra madura grande."
+     ]
+    ]
+   },
+   {
+    "q": "Teodoro",
+    "f": [
+     [
+      "No tengo para el plátano.",
+      "Não tenho dinheiro para a banana."
+     ],
+     [
+      "Mañana le pago.",
+      "Amanhã eu pago."
+     ]
+    ]
+   },
+   {
+    "q": "señora",
+    "f": [
+     [
+      "Mañana paga el almuerzo de mañana.",
+      "Amanhã você paga o almoço de amanhã."
+     ],
+     [
+      "El plátano es de hoy.",
+      "A banana é de hoje."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sucia",
+    "pt": "suja"
+   },
+   {
+    "t": "comedor",
+    "pt": "restaurante simples"
+   },
+   {
+    "t": "habichuelas",
+    "pt": "feijão"
+   },
+   {
+    "t": "casco",
+    "pt": "capacete"
+   },
+   {
+    "t": "plátano",
+    "pt": "banana-da-terra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema do Teodoro?",
+    "o": [
+     "O dinheiro não dá para o prato",
+     "O restaurante está fechado",
+     "Ele não gosta de frango"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a senhora põe a mais no prato?",
+    "o": [
+     "Um pedaço de frango",
+     "Uma banana-da-terra",
+     "Um pouco mais de arroz"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a senhora quer dizer no fim?",
+    "o": [
+     "Ele precisa pagar tudo amanhã",
+     "O almoço de amanhã é mais caro",
+     "A banana é um presente"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-06",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "mensagem",
+  "titulo": "¿Con huevo o sin huevo?",
+  "titulo_pt": "Com ovo ou sem ovo?",
+  "lugar": "Encarnación",
+  "nomes": [
+   "Natalia",
+   "Hugo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hugo, estoy en el carrito de lomitos.",
+      "Hugo, estou no carrinho de lomito."
+     ],
+     [
+      "Hay mucha gente y el señor tiene prisa.",
+      "Está cheio de gente e o moço está com pressa."
+     ],
+     [
+      "El lomito simple cuesta veinte mil guaraníes.",
+      "O lomito simples custa vinte mil guaranis."
+     ],
+     [
+      "El completo tiene huevo, queso y jamón.",
+      "O completo tem ovo, queijo e presunto."
+     ],
+     [
+      "¿Vos querés el completo?",
+      "Você quer o completo?"
+     ],
+     [
+      "¿Tomás jugo o gaseosa?",
+      "Vai tomar suco ou refrigerante?"
+     ],
+     [
+      "Tenés que contestar ahora.",
+      "Você tem que responder agora."
+     ],
+     [
+      "Hay cinco personas detrás de mí.",
+      "Tem cinco pessoas atrás de mim."
+     ],
+     [
+      "Ya son cuatro.",
+      "Já são quatro."
+     ],
+     [
+      "Ya son dos.",
+      "Já são duas."
+     ],
+     [
+      "Si no contestás, vas a comer uno sin huevo.",
+      "Se você não responder, vai comer um sem ovo."
+     ],
+     [
+      "Natalia",
+      "Natalia"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "carrito",
+    "pt": "carrinho"
+   },
+   {
+    "t": "prisa",
+    "pt": "pressa"
+   },
+   {
+    "t": "gaseosa",
+    "pt": "refrigerante"
+   },
+   {
+    "t": "contestar",
+    "pt": "responder"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Natalia escreve?",
+    "o": [
+     "Para chamar o Hugo para sair",
+     "Para pedir dinheiro ao Hugo",
+     "Para saber o que o Hugo quer comer"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o lomito completo tem?",
+    "o": [
+     "Ovo, queijo e presunto",
+     "Ovo, tomate e cebola",
+     "Queijo, frango e presunto"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela tem pressa?",
+    "o": [
+     "O carrinho vai fechar",
+     "A vez dela está chegando",
+     "O ônibus dela já vem"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-07",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "aviso",
+  "titulo": "Desayunos",
+  "titulo_pt": "Café da manhã",
+  "lugar": "Quetzaltenango",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Comedor La Esquina.",
+      "Restaurante La Esquina."
+     ],
+     [
+      "Desayunos de siete a diez.",
+      "Café da manhã das sete às dez."
+     ],
+     [
+      "Primero pague en la caja, por favor.",
+      "Primeiro pague no caixa, por favor."
+     ],
+     [
+      "Después entregue su papel en la cocina.",
+      "Depois entregue o seu papel na cozinha."
+     ],
+     [
+      "El desayuno típico cuesta veinticinco quetzales.",
+      "O café da manhã típico custa vinte e cinco quetzales."
+     ],
+     [
+      "Lleva huevos, frijoles, plátano, crema y pan.",
+      "Vem com ovos, feijão, banana-da-terra, creme de leite e pão."
+     ],
+     [
+      "La segunda taza de café es gratis.",
+      "A segunda xícara de café é de graça."
+     ],
+     [
+      "La tercera no.",
+      "A terceira não."
+     ],
+     [
+      "En la mañana hace frío.",
+      "De manhã faz frio."
+     ],
+     [
+      "Puede pedir atol de elote bien caliente.",
+      "Você pode pedir um mingau de milho bem quente."
+     ],
+     [
+      "El pan es del horno de al lado.",
+      "O pão é do forno aqui do lado."
+     ],
+     [
+      "A las nueve ya no hay.",
+      "Às nove já não tem mais."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taza",
+    "pt": "xícara"
+   },
+   {
+    "t": "frijoles",
+    "pt": "feijão"
+   },
+   {
+    "t": "atol",
+    "pt": "mingau"
+   },
+   {
+    "t": "elote",
+    "pt": "milho"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve este aviso?",
+    "o": [
+     "Anunciar um emprego na cozinha",
+     "Explicar como é o café da manhã",
+     "Avisar que o forno quebrou"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se faz primeiro?",
+    "o": [
+     "Escolhe-se a mesa",
+     "Vai-se à cozinha",
+     "Paga-se no caixa"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que deve fazer quem quer pão?",
+    "o": [
+     "Chegar antes das nove",
+     "Ir ao forno ao lado",
+     "Pedir a terceira xícara"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-08",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "descricao",
+  "titulo": "Doña Miriam sabe",
+  "titulo_pt": "A dona Miriam sabe",
+  "lugar": "Un pueblo de la sierra",
+  "nomes": [
+   "Miriam"
+  ],
+  "vozes": {
+   "Miriam": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Doña Miriam tiene una cocina pequeña al lado de la plaza.",
+      "A dona Miriam tem uma cozinha pequena ao lado da praça."
+     ],
+     [
+      "Solo hay tres mesas.",
+      "Só tem três mesas."
+     ],
+     [
+      "Nadie pide nada porque ella ya sabe.",
+      "Ninguém pede nada porque ela já sabe."
+     ],
+     [
+      "El cartero quiere sopa sin cilantro.",
+      "O carteiro quer sopa sem coentro."
+     ],
+     [
+      "La maestra come huevos con mucho chile.",
+      "A professora come ovos com muita pimenta."
+     ],
+     [
+      "El chofer toma café y no paga hasta el viernes.",
+      "O motorista toma café e só paga na sexta."
+     ],
+     [
+      "Hoy entra un muchacho con una mochila grande.",
+      "Hoje entra um rapaz com uma mochila grande."
+     ],
+     [
+      "Nadie sabe quién es.",
+      "Ninguém sabe quem é."
+     ],
+     [
+      "Él busca el menú, pero no hay menú.",
+      "Ele procura o cardápio, mas não tem cardápio."
+     ],
+     [
+      "Doña Miriam mira sus zapatos llenos de tierra.",
+      "A dona Miriam olha os sapatos dele, cheios de terra."
+     ],
+     [
+      "Después mira su cara.",
+      "Depois olha a cara dele."
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "Caldo de gallina y dos tortillas.",
+      "Canja de galinha e duas tortillas."
+     ],
+     [
+      "Si no le gusta, no paga.",
+      "Se não gostar, não paga."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cartero",
+    "pt": "carteiro"
+   },
+   {
+    "t": "cilantro",
+    "pt": "coentro"
+   },
+   {
+    "t": "chofer",
+    "pt": "motorista"
+   },
+   {
+    "t": "muchacho",
+    "pt": "rapaz"
+   },
+   {
+    "t": "caldo",
+    "pt": "canja"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como é a cozinha da dona Miriam?",
+    "o": [
+     "Grande e sempre vazia",
+     "Nova e muito cara",
+     "Pequena e sem cardápio"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem paga só na sexta?",
+    "o": [
+     "O carteiro",
+     "O motorista",
+     "A professora"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como a dona Miriam escolhe o prato do rapaz?",
+    "o": [
+     "Pela aparência dele",
+     "Pelo que ele pede",
+     "Pelo que sobrou ontem"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-01",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "Una talla menos",
+  "titulo_pt": "Um tamanho menor",
+  "lugar": "Ciudad de México",
+  "nomes": [
+   "Karina"
+  ],
+  "vozes": {
+   "Karina": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El sábado Karina pasea por un mercado de artesanías.",
+      "No sábado a Karina passeia por uma feira de artesanato."
+     ],
+     [
+      "Ve una blusa blanca con flores bordadas.",
+      "Ela vê uma blusa branca com flores bordadas."
+     ]
+    ]
+   },
+   {
+    "q": "Karina",
+    "f": [
+     [
+      "¿Cuánto cuesta la blusa?",
+      "Quanto custa a blusa?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Trescientos pesos, güerita.",
+      "Trezentos pesos, moça."
+     ],
+     [
+      "Pásele, hay de todos los colores.",
+      "Pode chegar, tem de todas as cores."
+     ]
+    ]
+   },
+   {
+    "q": "Karina",
+    "f": [
+     [
+      "¿Puedo probarme la blusa?",
+      "Posso experimentar a blusa?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La talla mediana le queda muy grande.",
+      "O tamanho médio fica muito grande nela."
+     ],
+     [
+      "El vendedor busca la talla chica.",
+      "O vendedor procura o tamanho pequeno."
+     ],
+     [
+      "Esa le queda perfecta.",
+      "Essa fica perfeita."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Dos por quinientos.",
+      "Duas por quinhentos."
+     ]
+    ]
+   },
+   {
+    "q": "Karina",
+    "f": [
+     [
+      "Solo necesito una.",
+      "Só preciso de uma."
+     ],
+     [
+      "Bueno, ¿hay una azul?",
+      "Tá, tem uma azul?"
+     ],
+     [
+      "Mi hermana es talla chica también.",
+      "Minha irmã também usa pequeno."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "artesanías",
+    "pt": "artesanato"
+   },
+   {
+    "t": "le queda",
+    "pt": "fica"
+   },
+   {
+    "t": "probarme",
+    "pt": "experimentar"
+   },
+   {
+    "t": "talla",
+    "pt": "tamanho"
+   },
+   {
+    "t": "chica",
+    "pt": "pequeno"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Karina compra?",
+    "o": [
+     "Roupa numa feira",
+     "Flores para casa",
+     "Um presente numa joalheria"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual tamanho fica bom nela?",
+    "o": [
+     "O médio",
+     "O pequeno",
+     "O grande"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "No fim, o que a Karina resolve fazer?",
+    "o": [
+     "Levar só a blusa branca",
+     "Voltar outro dia com a irmã",
+     "Levar duas, uma para a irmã"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-02",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "Zapatos de boda",
+  "titulo_pt": "Sapatos de casamento",
+  "lugar": "Lima",
+  "nomes": [
+   "Jacinto"
+  ],
+  "vozes": {
+   "Jacinto": "m",
+   "vendedora": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Jacinto",
+    "f": [
+     [
+      "Buenas, quiero unos zapatos negros.",
+      "Boa tarde, quero um par de sapatos pretos."
+     ],
+     [
+      "Número cuarenta y dos.",
+      "Número quarenta e dois."
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "¿Para el trabajo, señor?",
+      "Para o trabalho, senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Jacinto",
+    "f": [
+     [
+      "No, para una boda el sábado.",
+      "Não, para um casamento no sábado."
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "En negro solo hay cuarenta.",
+      "Em preto só tem quarenta."
+     ],
+     [
+      "Pero tengo estos en marrón.",
+      "Mas tenho estes em marrom."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Jacinto se prueba los marrones y camina un poco.",
+      "O Jacinto experimenta os marrons e anda um pouco."
+     ],
+     [
+      "Son muy cómodos.",
+      "São muito confortáveis."
+     ]
+    ]
+   },
+   {
+    "q": "Jacinto",
+    "f": [
+     [
+      "Mi traje es azul.",
+      "Meu terno é azul."
+     ],
+     [
+      "¿Queda bien con marrón?",
+      "Combina com marrom?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "Muy bien.",
+      "Combina muito."
+     ],
+     [
+      "Además, todos van a mirar a la novia.",
+      "Além disso, todo mundo vai olhar para a noiva."
+     ]
+    ]
+   },
+   {
+    "q": "Jacinto",
+    "f": [
+     [
+      "La novia es mi hija.",
+      "A noiva é minha filha."
+     ],
+     [
+      "Entonces quiero los marrones.",
+      "Então vou querer os marrons."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "boda",
+    "pt": "casamento"
+   },
+   {
+    "t": "marrón",
+    "pt": "marrom"
+   },
+   {
+    "t": "traje",
+    "pt": "terno"
+   },
+   {
+    "t": "cómodos",
+    "pt": "confortáveis"
+   },
+   {
+    "t": "novia",
+    "pt": "noiva"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que o Jacinto precisa de sapatos?",
+    "o": [
+     "Para um emprego novo",
+     "Para uma festa da loja",
+     "Para um casamento"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ele não leva sapatos pretos?",
+    "o": [
+     "Não tem no número dele",
+     "São muito caros",
+     "Apertam os pés"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é a noiva?",
+    "o": [
+     "A vendedora",
+     "A filha do Jacinto",
+     "Uma vizinha do Jacinto"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-03",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "La bufanda verde",
+  "titulo_pt": "O cachecol verde",
+  "lugar": "Mendoza",
+  "nomes": [
+   "Susana"
+  ],
+  "vozes": {
+   "Susana": "f",
+   "vendedor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hace frío en Mendoza y Susana no tiene bufanda.",
+      "Faz frio em Mendoza e a Susana não tem cachecol."
+     ],
+     [
+      "Entra en una tienda del centro.",
+      "Ela entra numa loja do centro."
+     ]
+    ]
+   },
+   {
+    "q": "Susana",
+    "f": [
+     [
+      "Hola, ¿tenés bufandas de lana?",
+      "Oi, você tem cachecol de lã?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Me queda una sola.",
+      "Só me sobrou um."
+     ],
+     [
+      "Es verde, muy verde.",
+      "É verde, bem verde."
+     ]
+    ]
+   },
+   {
+    "q": "Susana",
+    "f": [
+     [
+      "¿No hay en gris o en negro?",
+      "Não tem cinza nem preto?"
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "El lunes, tal vez.",
+      "Segunda, talvez."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Susana prueba la bufanda frente al espejo.",
+      "A Susana experimenta o cachecol na frente do espelho."
+     ],
+     [
+      "Se mira de un lado y del otro.",
+      "Ela se olha de um lado e do outro."
+     ]
+    ]
+   },
+   {
+    "q": "Susana",
+    "f": [
+     [
+      "Parezco una lechuga.",
+      "Estou parecendo uma alface."
+     ]
+    ]
+   },
+   {
+    "q": "vendedor",
+    "f": [
+     [
+      "Una lechuga muy abrigada.",
+      "Uma alface bem agasalhada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Susana se ríe.",
+      "A Susana ri."
+     ],
+     [
+      "Paga y sale a la calle con la bufanda puesta.",
+      "Ela paga e sai para a rua com o cachecol no pescoço."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bufanda",
+    "pt": "cachecol"
+   },
+   {
+    "t": "lana",
+    "pt": "lã"
+   },
+   {
+    "t": "espejo",
+    "pt": "espelho"
+   },
+   {
+    "t": "lechuga",
+    "pt": "alface"
+   },
+   {
+    "t": "abrigada",
+    "pt": "agasalhada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Susana procura na loja?",
+    "o": [
+     "Uma salada para o almoço",
+     "Algo para se proteger do frio",
+     "Um espelho para a casa"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos cachecóis a loja ainda tem?",
+    "o": [
+     "Dois, um cinza e um verde",
+     "Nenhum até segunda",
+     "Só um, verde"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Susana decide no fim?",
+    "o": [
+     "Levar o cachecol verde",
+     "Voltar na segunda-feira",
+     "Procurar em outra loja"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-04",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "cena",
+  "titulo": "Las mangas",
+  "titulo_pt": "As mangas",
+  "lugar": "Cali",
+  "nomes": [
+   "Octavio"
+  ],
+  "vozes": {
+   "Octavio": "m",
+   "vendedora": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Octavio tiene una entrevista de trabajo mañana.",
+      "O Octavio tem uma entrevista de emprego amanhã."
+     ],
+     [
+      "Busca una camisa en una tienda del barrio.",
+      "Ele procura uma camisa numa loja do bairro."
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "¿Qué talla usa, mi amor?",
+      "Que tamanho você usa, meu bem?"
+     ]
+    ]
+   },
+   {
+    "q": "Octavio",
+    "f": [
+     [
+      "Creo que soy talla grande.",
+      "Acho que sou tamanho grande."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Se prueba una camisa celeste.",
+      "Ele experimenta uma camisa azul-clara."
+     ],
+     [
+      "Está bien de aquí y de aquí.",
+      "Fica boa aqui e aqui."
+     ],
+     [
+      "Pero las mangas son muy largas.",
+      "Mas as mangas são muito compridas."
+     ],
+     [
+      "No se le ven las manos.",
+      "Nem dá para ver as mãos dele."
+     ]
+    ]
+   },
+   {
+    "q": "Octavio",
+    "f": [
+     [
+      "No me sirve.",
+      "Não serve."
+     ],
+     [
+      "Voy a parecer un niño.",
+      "Vou parecer uma criança."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La vendedora dobla las mangas hasta el codo.",
+      "A vendedora dobra as mangas até o cotovelo."
+     ]
+    ]
+   },
+   {
+    "q": "vendedora",
+    "f": [
+     [
+      "En Cali todos llevan las mangas dobladas.",
+      "Em Cali todo mundo usa a manga dobrada."
+     ],
+     [
+      "Mírese ahora.",
+      "Se olhe agora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Octavio se mira y saca la billetera.",
+      "O Octavio se olha e puxa a carteira do bolso."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "billetera",
+    "pt": "carteira"
+   },
+   {
+    "t": "largas",
+    "pt": "compridas"
+   },
+   {
+    "t": "celeste",
+    "pt": "azul-clara"
+   },
+   {
+    "t": "dobla",
+    "pt": "dobra"
+   },
+   {
+    "t": "codo",
+    "pt": "cotovelo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Octavio quer uma camisa?",
+    "o": [
+     "Vai a um casamento",
+     "Começa a trabalhar na loja",
+     "Vai a uma entrevista de emprego"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o defeito da camisa?",
+    "o": [
+     "É grande nos ombros",
+     "As mangas são compridas",
+     "A cor é muito escura"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o Octavio provavelmente faz no fim?",
+    "o": [
+     "Compra a camisa",
+     "Pede outro tamanho",
+     "Vai embora sem nada"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-05",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "relato",
+  "titulo": "El segundo par",
+  "titulo_pt": "O segundo par",
+  "lugar": "Santo Domingo",
+  "nomes": [
+   "Daniela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Daniela necesita unas sandalias para el trabajo.",
+      "A Daniela precisa de umas sandálias para o trabalho."
+     ],
+     [
+      "En la tienda hay un letrero rojo.",
+      "Na loja tem uma placa vermelha."
+     ],
+     [
+      "El segundo par cuesta la mitad.",
+      "O segundo par custa a metade."
+     ],
+     [
+      "Las negras cuestan ochocientos pesos.",
+      "As pretas custam oitocentos pesos."
+     ],
+     [
+      "Las doradas también son muy bonitas.",
+      "As douradas também são muito bonitas."
+     ],
+     [
+      "Daniela no necesita unas sandalias doradas.",
+      "A Daniela não precisa de sandálias douradas."
+     ],
+     [
+      "No tiene fiestas este mes.",
+      "Ela não tem festa este mês."
+     ],
+     [
+      "Pero cuatrocientos pesos es muy poco.",
+      "Mas quatrocentos pesos é muito pouco."
+     ],
+     [
+      "Paga los dos pares y sale contenta.",
+      "Ela paga os dois pares e sai toda contente."
+     ],
+     [
+      "En la parada de la guagua abre su cartera.",
+      "No ponto de ônibus, abre a bolsa."
+     ],
+     [
+      "No queda ni un peso.",
+      "Não sobrou nem um peso."
+     ],
+     [
+      "Daniela se pone las sandalias doradas.",
+      "A Daniela calça as sandálias douradas."
+     ],
+     [
+      "Si tiene que caminar, va a caminar elegante.",
+      "Se tem que andar, vai andar elegante."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "letrero",
+    "pt": "placa"
+   },
+   {
+    "t": "mitad",
+    "pt": "metade"
+   },
+   {
+    "t": "parada",
+    "pt": "ponto"
+   },
+   {
+    "t": "guagua",
+    "pt": "ônibus"
+   },
+   {
+    "t": "cartera",
+    "pt": "bolsa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o texto?",
+    "o": [
+     "Uma compra maior do que o planejado",
+     "Uma festa no trabalho",
+     "Uma troca de sandálias com defeito"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o segundo par?",
+    "o": [
+     "Oitocentos pesos",
+     "Quatrocentos pesos",
+     "Duzentos pesos"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Daniela vai a pé?",
+    "o": [
+     "O ônibus não passa ali",
+     "Quer mostrar a roupa na festa",
+     "Gastou o dinheiro do ônibus"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-06",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "mensagem",
+  "titulo": "La talla de papá",
+  "titulo_pt": "O número do papai",
+  "lugar": "Quetzaltenango",
+  "nomes": [
+   "Inés"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hermana, estoy en la tienda del parque.",
+      "Mana, estou na loja da praça."
+     ],
+     [
+      "Hay pantalones en oferta, a cien quetzales.",
+      "Tem calça em promoção, a cem quetzales."
+     ],
+     [
+      "Quiero comprar uno para papá.",
+      "Quero comprar uma para o papai."
+     ],
+     [
+      "Hay café, gris y azul oscuro.",
+      "Tem marrom, cinza e azul-escuro."
+     ],
+     [
+      "El gris es muy bonito y abriga bien.",
+      "A cinza é muito bonita e esquenta bem."
+     ],
+     [
+      "El problema es la talla.",
+      "O problema é o tamanho."
+     ],
+     [
+      "Papá siempre dice que es talla treinta y dos.",
+      "O papai sempre diz que veste trinta e dois."
+     ],
+     [
+      "Hermana, papá no es talla treinta y dos.",
+      "Mana, o papai não veste trinta e dois."
+     ],
+     [
+      "Desde hace años.",
+      "Faz anos."
+     ],
+     [
+      "¿Puedes preguntarle a mamá?",
+      "Você pode perguntar para a mamãe?"
+     ],
+     [
+      "Ella lava la ropa y sabe la verdad.",
+      "Ela lava a roupa e sabe a verdade."
+     ],
+     [
+      "La tienda cierra a las seis.",
+      "A loja fecha às seis."
+     ],
+     [
+      "Un beso, Inés",
+      "Um beijo, Inés"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "oferta",
+    "pt": "promoção"
+   },
+   {
+    "t": "abriga",
+    "pt": "esquenta"
+   },
+   {
+    "t": "cierra",
+    "pt": "fecha"
+   },
+   {
+    "t": "pantalones",
+    "pt": "calça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Inés quer fazer?",
+    "o": [
+     "Vender roupas na praça",
+     "Lavar a roupa da família",
+     "Comprar uma calça para o pai"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o problema?",
+    "o": [
+     "Ela não sabe o tamanho certo",
+     "A calça cinza acabou",
+     "A promoção já terminou"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela quer perguntar à mãe?",
+    "o": [
+     "A mãe vai pagar a calça",
+     "O pai não diz o tamanho verdadeiro",
+     "O pai não gosta de cinza"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-07",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "anuncio",
+  "titulo": "Gran liquidación",
+  "titulo_pt": "Grande liquidação",
+  "lugar": "Encarnación",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "¡Llega el calor y liquidamos la ropa de invierno!",
+      "O calor está chegando e estamos queimando a roupa de inverno!"
+     ],
+     [
+      "Camperas desde ochenta mil guaraníes.",
+      "Jaquetas a partir de oitenta mil guaranis."
+     ],
+     [
+      "Pantalones y buzos a mitad de precio.",
+      "Calças e moletons pela metade do preço."
+     ],
+     [
+      "De lunes a sábado, de ocho a seis.",
+      "De segunda a sábado, das oito às seis."
+     ],
+     [
+      "Al mediodía cerramos para almorzar.",
+      "Ao meio-dia fechamos para o almoço."
+     ],
+     [
+      "Puede probarse hasta cuatro prendas.",
+      "Você pode experimentar até quatro peças."
+     ],
+     [
+      "El probador está detrás de la cortina verde.",
+      "O provador fica atrás da cortina verde."
+     ],
+     [
+      "Las ofertas no tienen cambio.",
+      "Peças em promoção não têm troca."
+     ],
+     [
+      "Mire bien la talla antes de pagar.",
+      "Olhe bem o tamanho antes de pagar."
+     ],
+     [
+      "Hay un gato durmiendo en las camperas.",
+      "Tem um gato dormindo em cima das jaquetas."
+     ],
+     [
+      "El gato no está en venta.",
+      "O gato não está à venda."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "camperas",
+    "pt": "jaquetas"
+   },
+   {
+    "t": "buzos",
+    "pt": "moletons"
+   },
+   {
+    "t": "prendas",
+    "pt": "peças"
+   },
+   {
+    "t": "probador",
+    "pt": "provador"
+   },
+   {
+    "t": "almorzar",
+    "pt": "almoçar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a loja anuncia?",
+    "o": [
+     "Roupa de verão recém-chegada",
+     "Roupa de inverno mais barata",
+     "Filhotes de gato para vender"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantas peças se podem experimentar?",
+    "o": [
+     "Até duas",
+     "Quantas quiser",
+     "Até quatro"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece se a jaqueta em promoção não servir?",
+    "o": [
+     "Não dá para trocar",
+     "A loja devolve o dinheiro",
+     "Pode trocar no sábado"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-08",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "descricao",
+  "titulo": "Todo a diez",
+  "titulo_pt": "Tudo por dez",
+  "lugar": "Un pueblo cerca del río",
+  "nomes": [
+   "Lázaro"
+  ],
+  "vozes": {
+   "Lázaro": "m",
+   "niña": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La tienda de don Lázaro es muy rara.",
+      "A loja do seu Lázaro é muito esquisita."
+     ],
+     [
+      "Afuera dice en letras grandes: “Todo a diez pesos”.",
+      "Do lado de fora está escrito em letras grandes: “Tudo por dez pesos”."
+     ],
+     [
+      "Adentro hay ollas, peines, velas y sombreros.",
+      "Lá dentro tem panelas, pentes, velas e chapéus."
+     ],
+     [
+      "Hay un zapato solo, sin el otro.",
+      "Tem um sapato sozinho, sem o par."
+     ],
+     [
+      "También cuesta diez.",
+      "Também custa dez."
+     ],
+     [
+      "Don Lázaro está sentado al fondo y casi no habla.",
+      "O seu Lázaro fica sentado no fundo e quase não fala."
+     ],
+     [
+      "La gente entra a mirar y siempre compra algo.",
+      "As pessoas entram para olhar e sempre compram alguma coisa."
+     ],
+     [
+      "Hoy una niña cuenta sus monedas delante de él.",
+      "Hoje uma menina conta as moedas na frente dele."
+     ]
+    ]
+   },
+   {
+    "q": "niña",
+    "f": [
+     [
+      "¿La silla también cuesta diez?",
+      "A cadeira também custa dez?"
+     ]
+    ]
+   },
+   {
+    "q": "Lázaro",
+    "f": [
+     [
+      "La silla sí.",
+      "A cadeira, sim."
+     ],
+     [
+      "Conmigo arriba, no.",
+      "Comigo em cima, não."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "rara",
+    "pt": "esquisita"
+   },
+   {
+    "t": "ollas",
+    "pt": "panelas"
+   },
+   {
+    "t": "peines",
+    "pt": "pentes"
+   },
+   {
+    "t": "silla",
+    "pt": "cadeira"
+   },
+   {
+    "t": "monedas",
+    "pt": "moedas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como é a loja do seu Lázaro?",
+    "o": [
+     "Só vende sapatos e chapéus",
+     "É uma loja cara de móveis",
+     "Tem de tudo pelo mesmo preço"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o seu Lázaro fica?",
+    "o": [
+     "De pé na porta",
+     "Sentado no fundo da loja",
+     "Atrás de uma cortina"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o seu Lázaro quer dizer no fim?",
+    "o": [
+     "Vende a cadeira, mas não vai junto",
+     "A cadeira custa mais de dez",
+     "Não quer vender a cadeira"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ }
+]

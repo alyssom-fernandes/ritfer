@@ -1,0 +1,2537 @@
+[
+ {
+  "id": "burocracia-b1-01",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "dialogo",
+  "titulo": "La cláusula novena",
+  "titulo_pt": "A cláusula nona",
+  "lugar": "Montevideo",
+  "nomes": [
+   "Jimena"
+  ],
+  "vozes": {
+   "Jimena": "f",
+   "propietaria": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Antes de firmar, Jimena pidió leer el contrato entero en la mesa de la cocina.",
+      "Antes de assinar, Jimena pediu para ler o contrato inteiro na mesa da cozinha."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "Es el contrato de siempre: dos años, garantía y un mes adelantado.",
+      "É o contrato de sempre: dois anos, garantia e um mês adiantado."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "La cláusula novena dice que no se admiten animales.",
+      "A cláusula nona diz que não são permitidos animais."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "Claro. El último inquilino tenía dos perros y todavía estoy pintando.",
+      "Claro. O último inquilino tinha dois cachorros e ainda estou pintando."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Es que yo tengo una tortuga.",
+      "É que eu tenho uma tartaruga."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "Ah, no, una tortuga no es un animal.",
+      "Ah, não, tartaruga não é bicho."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Ella no está de acuerdo.",
+      "Ela não concorda."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "Quiero decir que no molesta, no ladra, no rompe nada.",
+      "Quero dizer que não incomoda, não late, não quebra nada."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Entonces no le importará ponerlo por escrito.",
+      "Então a senhora não vai se importar de botar isso por escrito."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "¿No me tenés confianza?",
+      "Você não confia em mim?"
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Le tengo toda la confianza.",
+      "Confio totalmente."
+     ],
+     [
+      "Pero la tortuga vive cincuenta años, y usted puede vender el apartamento.",
+      "Mas a tartaruga vive cinquenta anos, e a senhora pode vender o apartamento."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La dueña suspiró, buscó una lapicera y se puso los lentes.",
+      "A dona suspirou, procurou uma caneta e pôs os óculos."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "A ver, dictame.",
+      "Vamos lá, dita pra mim."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "“Se permite una tortuga”.",
+      "“É permitida uma tartaruga”."
+     ]
+    ]
+   },
+   {
+    "q": "propietaria",
+    "f": [
+     [
+      "¿Con eso alcanza?",
+      "Isso basta?"
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Ponga también el nombre: Pancha.",
+      "Ponha também o nome: Pancha."
+     ],
+     [
+      "No vaya a ser que un día aparezcan otras.",
+      "Vai que um dia aparecem outras."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "adelantado",
+    "pt": "adiantado"
+   },
+   {
+    "t": "firmar",
+    "pt": "assinar"
+   },
+   {
+    "t": "ladra",
+    "pt": "late"
+   },
+   {
+    "t": "lapicera",
+    "pt": "caneta"
+   },
+   {
+    "t": "alcanza",
+    "pt": "basta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Por qué se detiene Jimena antes de firmar?",
+    "o": [
+     "El contrato prohíbe tener animales y ella tiene uno",
+     "El contrato pide dos meses adelantados y no los tiene",
+     "El apartamento todavía está sin pintar"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué hizo el inquilino anterior?",
+    "o": [
+     "Se fue sin pagar el último mes",
+     "Vendió los muebles de la cocina",
+     "Dejó trabajo de pintura por culpa de sus perros"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Para qué quiere Jimena el permiso por escrito y con nombre?",
+    "o": [
+     "Para que la tortuga pueda heredar el apartamento en cincuenta años",
+     "Para protegerse si cambia la dueña, sin abrir la puerta a más animales",
+     "Para pagar menos garantía por tener un animal pequeño"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-02",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "dialogo",
+  "titulo": "El señor de la luz",
+  "titulo_pt": "O senhor da conta de luz",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Efraín"
+  ],
+  "vozes": {
+   "Efraín": "m",
+   "empleada": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Efraín llegó a la municipalidad a las siete y le tocó el número cuarenta.",
+      "Efraín chegou à prefeitura às sete e pegou a senha quarenta."
+     ],
+     [
+      "A las once por fin lo llamaron.",
+      "Às onze finalmente o chamaram."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Buenos días. Necesito un certificado de domicilio para mi trabajo nuevo.",
+      "Bom dia. Preciso de um atestado de residência para o meu trabalho novo."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "DNI y un recibo de luz a su nombre.",
+      "Documento e uma conta de luz no seu nome."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Aquí están.",
+      "Aqui estão."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Este recibo dice Eusebio Quispe.",
+      "Esta conta diz Eusebio Quispe."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Era el antiguo dueño de la casa.",
+      "Era o antigo dono da casa."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Pues que don Eusebio autorice por escrito.",
+      "Então que o seu Eusebio autorize por escrito."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Don Eusebio murió en 1998.",
+      "O seu Eusebio morreu em 1998."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Entonces, para la empresa de luz, todavía vive ahí.",
+      "Então, para a companhia de luz, ele ainda mora lá."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Y paga puntual, porque pago yo.",
+      "E paga em dia, porque quem paga sou eu."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Primero cambie el recibo en la empresa. Demora un mes.",
+      "Primeiro troque o nome na companhia. Demora um mês."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "El trabajo empieza el lunes.",
+      "O trabalho começa segunda."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Hay otra manera: un contrato de alquiler con firma legalizada.",
+      "Tem outro jeito: um contrato de aluguel com firma reconhecida."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Yo no alquilo. La casa es de mi mamá.",
+      "Eu não alugo. A casa é da minha mãe."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "Que ella declare ante notario que usted vive con ella.",
+      "Que ela declare em cartório que o senhor mora com ela."
+     ],
+     [
+      "Con un recibo de luz de la casa, claro.",
+      "Com uma conta de luz da casa, claro."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "¿Y a nombre de quién cree que está?",
+      "E no nome de quem a senhora acha que está?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La empleada volvió a mirar el papel.",
+      "A funcionária olhou o papel de novo."
+     ]
+    ]
+   },
+   {
+    "q": "empleada",
+    "f": [
+     [
+      "De don Eusebio, ¿no?",
+      "Do seu Eusebio, né?"
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Que venga él a hacer la cola.",
+      "Ele que venha pegar a fila."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "municipalidad",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "domicilio",
+    "pt": "residência"
+   },
+   {
+    "t": "recibo",
+    "pt": "conta"
+   },
+   {
+    "t": "notario",
+    "pt": "tabelião"
+   },
+   {
+    "t": "cola",
+    "pt": "fila"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué necesita conseguir Efraín?",
+    "o": [
+     "Un contrato para alquilar la casa de su mamá",
+     "Un certificado de domicilio para un empleo",
+     "Un recibo de luz más barato"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿A nombre de quién está la luz?",
+    "o": [
+     "De la madre de Efraín",
+     "De un vecino llamado Quispe que viajó",
+     "De un antiguo dueño que ya murió"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué tampoco sirve la declaración de la madre?",
+    "o": [
+     "Exige un recibo de la misma casa, que está a nombre del difunto",
+     "Su mamá no puede salir de casa para ir al notario",
+     "Su mamá alquila la casa a otra persona desde hace años"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-03",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "relato",
+  "titulo": "La mancha",
+  "titulo_pt": "A mancha",
+  "lugar": "Rosario",
+  "nomes": [
+   "Noelia"
+  ],
+  "vozes": {
+   "propietario": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Cuando Noelia entregó el departamento, el dueño recorrió cada pieza con las manos atrás.",
+      "Quando Noelia entregou o apartamento, o dono percorreu cada cômodo com as mãos para trás."
+     ],
+     [
+      "Miró los pisos, abrió el horno y probó todas las llaves de luz.",
+      "Olhou os pisos, abriu o forno e testou todos os interruptores."
+     ],
+     [
+      "Al final se paró frente a la pared del dormitorio.",
+      "No fim, parou diante da parede do quarto."
+     ]
+    ]
+   },
+   {
+    "q": "propietario",
+    "f": [
+     [
+      "Esta mancha no estaba.",
+      "Essa mancha não existia."
+     ],
+     [
+      "Te la voy a tener que descontar del depósito.",
+      "Vou ter que descontar do seu depósito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El depósito era un mes entero de alquiler, y Noelia ya contaba con esa plata para la mudanza.",
+      "O depósito era um mês inteiro de aluguel, e Noelia já contava com esse dinheiro para a mudança."
+     ],
+     [
+      "No discutió.",
+      "Ela não discutiu."
+     ],
+     [
+      "Buscó en el teléfono las fotos del primer día, cuando todavía no había ni una silla.",
+      "Procurou no celular as fotos do primeiro dia, quando não havia nem uma cadeira."
+     ],
+     [
+      "En la tercera foto se veía la misma pared, con la misma mancha en forma de bota.",
+      "Na terceira foto aparecia a mesma parede, com a mesma mancha em forma de bota."
+     ],
+     [
+      "La fecha estaba abajo: marzo de hace dos años.",
+      "A data estava embaixo: março de dois anos antes."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El hombre acercó la foto, la alejó y se quedó callado un rato.",
+      "O homem aproximou a foto, afastou e ficou um tempo calado."
+     ]
+    ]
+   },
+   {
+    "q": "propietario",
+    "f": [
+     [
+      "Tenés razón.",
+      "Você tem razão."
+     ],
+     [
+      "Mañana te devuelvo todo.",
+      "Amanhã devolvo tudo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ya en la puerta, él carraspeó.",
+      "Já na porta, ele pigarreou."
+     ]
+    ]
+   },
+   {
+    "q": "propietario",
+    "f": [
+     [
+      "Che, ¿me mandás esas fotos?",
+      "Ei, você me manda essas fotos?"
+     ],
+     [
+      "El que entra el lunes va a preguntar por la bota.",
+      "Quem entra segunda vai perguntar da bota."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pieza",
+    "pt": "cômodo"
+   },
+   {
+    "t": "llaves de luz",
+    "pt": "interruptores"
+   },
+   {
+    "t": "plata",
+    "pt": "dinheiro"
+   },
+   {
+    "t": "mudanza",
+    "pt": "mudança"
+   },
+   {
+    "t": "carraspeó",
+    "pt": "pigarreou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Cuál es el conflicto del relato?",
+    "o": [
+     "Noelia quiere irse sin pagar el último mes",
+     "El nuevo inquilino quiere entrar antes de tiempo",
+     "El dueño quiere quedarse con parte del depósito"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué prueba tiene Noelia?",
+    "o": [
+     "Fotos con fecha del día en que entró",
+     "Un recibo firmado por el dueño",
+     "El testimonio de un vecino de piso"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Para qué pide el dueño las fotos?",
+    "o": [
+     "Para buscar a un pintor que quite la mancha en forma de bota",
+     "Para demostrar al próximo inquilino que la mancha es vieja",
+     "Para denunciar a Noelia por la mancha"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-04",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "relato",
+  "titulo": "El aval",
+  "titulo_pt": "O fiador",
+  "lugar": "Mérida",
+  "nomes": [
+   "Genaro",
+   "Elvira"
+  ],
+  "vozes": {
+   "Elvira": "f",
+   "Genaro": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Genaro encontró la casa que quería en el barrio de Santiago: dos cuartos, un patio con un naranjo y una renta que podía pagar.",
+      "Genaro achou a casa que queria no bairro de Santiago: dois quartos, um quintal com uma laranjeira e um aluguel que dava para pagar."
+     ],
+     [
+      "Solo faltaba el aval.",
+      "Só faltava o fiador."
+     ],
+     [
+      "La dueña pedía a alguien con una propiedad en Mérida, y él venía de Campeche y no conocía a nadie con escrituras.",
+      "A dona exigia alguém com um imóvel em Mérida, e ele vinha de Campeche e não conhecia ninguém com escritura."
+     ],
+     [
+      "Entonces se acordó de su tía Elvira, a quien no visitaba desde hacía tres años.",
+      "Aí se lembrou da tia Elvira, que não visitava fazia três anos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Fue con una caja de dulces y un poco de vergüenza.",
+      "Foi com uma caixa de doces e um pouco de vergonha."
+     ],
+     [
+      "Ella escuchó todo sin interrumpirlo, leyó el contrato dos veces y pidió sus lentes para leerlo una tercera.",
+      "Ela ouviu tudo sem interromper, leu o contrato duas vezes e pediu os óculos para ler uma terceira."
+     ]
+    ]
+   },
+   {
+    "q": "Elvira",
+    "f": [
+     [
+      "Te firmo, pero con una condición.",
+      "Eu assino, mas com uma condição."
+     ],
+     [
+      "Todos los domingos vienes a comer.",
+      "Todo domingo você vem almoçar."
+     ]
+    ]
+   },
+   {
+    "q": "Genaro",
+    "f": [
+     [
+      "¿Todos, tía?",
+      "Todos, tia?"
+     ]
+    ]
+   },
+   {
+    "q": "Elvira",
+    "f": [
+     [
+      "Si fallas uno, llamo a la dueña y le digo que me arrepentí.",
+      "Se faltar um, ligo para a dona e digo que me arrependi."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Genaro sabía que eso no era legalmente posible.",
+      "Genaro sabia que isso não era possível pela lei."
+     ],
+     [
+      "También sabía que no convenía explicárselo.",
+      "Também sabia que não convinha explicar isso a ela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El contrato de renta dura un año.",
+      "O contrato de aluguel dura um ano."
+     ],
+     [
+      "El otro, según parece, no tiene fecha de salida.",
+      "O outro, pelo jeito, não tem data para acabar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "aval",
+    "pt": "fiador"
+   },
+   {
+    "t": "renta",
+    "pt": "aluguel"
+   },
+   {
+    "t": "escrituras",
+    "pt": "escritura"
+   },
+   {
+    "t": "vergüenza",
+    "pt": "vergonha"
+   },
+   {
+    "t": "fallas",
+    "pt": "faltar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué problema tiene Genaro para alquilar la casa?",
+    "o": [
+     "Necesita a alguien con propiedad que responda por él",
+     "No le alcanza el sueldo para pagar la renta",
+     "La dueña no acepta gente de Campeche"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué condición pone la tía?",
+    "o": [
+     "Que le pague una parte de la renta",
+     "Que vaya a comer con ella cada domingo",
+     "Que le deje el patio para sembrar"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué es “el otro contrato” del final?",
+    "o": [
+     "Una segunda copia que leyó la dueña",
+     "El aval que él firmó para un primo",
+     "El acuerdo de los domingos con la tía"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-05",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "carta",
+  "titulo": "Antes de firmar",
+  "titulo_pt": "Antes de assinar",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Graciela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Estimados señores de la inmobiliaria:",
+      "Prezados senhores da imobiliária:"
+     ],
+     [
+      "Les agradezco el envío del contrato del departamento de la calle Larga.",
+      "Agradeço o envio do contrato do apartamento da rua Larga."
+     ],
+     [
+      "Lo leí con atención y, antes de firmarlo, les pido que revisen tres puntos.",
+      "Li com atenção e, antes de assinar, peço que revejam três pontos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Primero, el documento dice que la garantía se devuelve en noventa días.",
+      "Primeiro, o documento diz que a caução é devolvida em noventa dias."
+     ],
+     [
+      "En nuestra reunión del martes hablamos de treinta, y tomé nota delante de ustedes.",
+      "Na nossa reunião de terça falamos em trinta, e anotei na frente de vocês."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Segundo, necesito que quede claro quién paga las reparaciones.",
+      "Segundo, preciso que fique claro quem paga os consertos."
+     ],
+     [
+      "Si se daña una tubería dentro de la pared, no creo que sea mi responsabilidad.",
+      "Se um cano estragar dentro da parede, não acho que seja responsabilidade minha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Tercero, el inventario incluye una lavadora.",
+      "Terceiro, o inventário inclui uma máquina de lavar."
+     ],
+     [
+      "Visité el departamento dos veces y no la vi en ningún lado.",
+      "Visitei o apartamento duas vezes e não a vi em lugar nenhum."
+     ],
+     [
+      "No quiero que dentro de un año alguien me pregunte dónde la dejé.",
+      "Não quero que daqui a um ano alguém me pergunte onde a deixei."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cuando reciba la nueva versión, podré ir a firmar el mismo día y entregarles la copia de mi cédula.",
+      "Quando receber a nova versão, poderei ir assinar no mesmo dia e entregar a cópia da minha identidade."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Quedo atenta a su respuesta.",
+      "Fico no aguardo da resposta."
+     ],
+     [
+      "Si la lavadora aparece, por supuesto, firmo con mucho gusto por las dos.",
+      "Se a máquina aparecer, claro, assino com todo prazer pelas duas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Atentamente, Graciela Ortiz.",
+      "Atenciosamente, Graciela Ortiz."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "inmobiliaria",
+    "pt": "imobiliária"
+   },
+   {
+    "t": "garantía",
+    "pt": "caução"
+   },
+   {
+    "t": "tubería",
+    "pt": "cano"
+   },
+   {
+    "t": "cédula",
+    "pt": "identidade"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué quiere Graciela con este mensaje?",
+    "o": [
+     "Que le devuelvan la garantía del departamento anterior",
+     "Que corrijan el contrato antes de que ella lo firme",
+     "Que le instalen una lavadora nueva esta semana"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué plazo recuerda ella para la garantía?",
+    "o": [
+     "Treinta días",
+     "Noventa días",
+     "Un año"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué le preocupa la lavadora?",
+    "o": [
+     "Está dañada y ella no quiere pagar la reparación",
+     "Es muy vieja y gasta demasiada agua y luz",
+     "Figura en el inventario sin estar, y podrían reclamársela después"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-06",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "aviso",
+  "titulo": "Para alquilar aquí",
+  "titulo_pt": "Para alugar aqui",
+  "lugar": "Santa Ana",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Residencial Los Almendros: requisitos para alquilar una casa.",
+      "Residencial Los Almendros: requisitos para alugar uma casa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Antes de preguntar por el precio, por favor lea hasta el final.",
+      "Antes de perguntar o preço, por favor leia até o fim."
+     ],
+     [
+      "Las casas cuestan doscientos cincuenta dólares al mes, sin agua ni luz.",
+      "As casas custam duzentos e cinquenta dólares por mês, sem água nem luz."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Para presentar la solicitud se necesita: copia del DUI, un recibo de luz reciente, constancia de trabajo y dos referencias personales.",
+      "Para fazer o pedido é preciso: cópia do DUI, uma conta de luz recente, comprovante de trabalho e duas referências pessoais."
+     ],
+     [
+      "Si trabaja por su cuenta, puede traer sus recibos de los últimos tres meses.",
+      "Se trabalha por conta própria, pode trazer os recibos dos últimos três meses."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El depósito es de un mes y se paga el día de la firma.",
+      "O depósito é de um mês e é pago no dia da assinatura."
+     ],
+     [
+      "Se devuelve al salir, siempre que la casa esté como la recibió.",
+      "É devolvido na saída, desde que a casa esteja como foi entregue."
+     ],
+     [
+      "Pintar de otro color sin permiso cuenta como daño.",
+      "Pintar de outra cor sem permissão conta como dano."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El portón se cierra a las diez de la noche.",
+      "O portão fecha às dez da noite."
+     ],
+     [
+      "Quien llegue después deberá mostrar su carné al vigilante, aunque sea el mismo de ayer.",
+      "Quem chegar depois terá de mostrar o crachá ao vigia, mesmo que seja o mesmo de ontem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Los interesados pueden pasar a la casa número uno de lunes a sábado.",
+      "Os interessados podem passar na casa número um de segunda a sábado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Nota: no se aceptan referencias de la mamá del solicitante.",
+      "Atenção: não se aceitam referências da mãe do candidato."
+     ],
+     [
+      "Ya lo intentaron.",
+      "Já tentaram."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "firma",
+    "pt": "assinatura"
+   },
+   {
+    "t": "constancia",
+    "pt": "comprovante"
+   },
+   {
+    "t": "portón",
+    "pt": "portão"
+   },
+   {
+    "t": "vigilante",
+    "pt": "vigia"
+   },
+   {
+    "t": "solicitante",
+    "pt": "candidato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué sirve este aviso?",
+    "o": [
+     "Para anunciar que las casas están en venta",
+     "Para avisar a los vecinos de una pintura general",
+     "Para explicar qué hace falta para alquilar en el lugar"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué puede presentar quien trabaja por su cuenta?",
+    "o": [
+     "Una carta de su mamá",
+     "Los recibos de tres meses",
+     "Dos meses de depósito"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué podría hacer perder el depósito a un inquilino?",
+    "o": [
+     "Cambiar el color de una pared sin pedir permiso",
+     "Llegar después de las diez y mostrar el carné",
+     "Presentar referencias de personas mayores"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "burocracia-b1-07",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "burocracia",
+  "genero": "noticia",
+  "titulo": "Un contrato en la pared",
+  "titulo_pt": "Um contrato na parede",
+  "lugar": "Tarija",
+  "nomes": [
+   "Amparo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Un albañil que reparaba una casa antigua del barrio El Molino encontró el lunes una lata escondida dentro de una pared.",
+      "Um pedreiro que reformava uma casa antiga do bairro El Molino encontrou na segunda uma lata escondida dentro de uma parede."
+     ],
+     [
+      "Adentro había un contrato de alquiler firmado en 1962.",
+      "Dentro havia um contrato de aluguel assinado em 1962."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Lo más curioso es el depósito.",
+      "O mais curioso é o depósito."
+     ],
+     [
+      "El inquilino, un sastre, no tenía dinero y dejó como garantía su máquina de coser.",
+      "O inquilino, um alfaiate, não tinha dinheiro e deixou como garantia a sua máquina de costura."
+     ],
+     [
+      "El documento dice que la dueña se la devolverá cuando él entregue las llaves.",
+      "O documento diz que a dona vai devolvê-la quando ele entregar as chaves."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Según los vecinos, el sastre se fue a la Argentina y nunca volvió a buscarla.",
+      "Segundo os vizinhos, o alfaiate foi para a Argentina e nunca voltou para buscá-la."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La noticia llegó a oídos de su nieta, Amparo Rueda, que vive a pocas cuadras.",
+      "A notícia chegou aos ouvidos da neta dele, Amparo Rueda, que mora a poucas quadras."
+     ],
+     [
+      "“Mi abuelo hablaba siempre de esa máquina”, contó.",
+      "“Meu avô falava sempre dessa máquina”, contou."
+     ],
+     [
+      "“Yo creía que era un cuento”.",
+      "“Eu achava que era história.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El actual propietario confirma que la máquina está en el depósito del fondo y que todavía funciona.",
+      "O atual proprietário confirma que a máquina está no quartinho dos fundos e que ainda funciona."
+     ],
+     [
+      "Asegura que no tiene problema en entregarla, con una sola condición.",
+      "Ele garante que não se opõe a entregar, com uma única condição."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "“Se la doy cuando me muestre que su abuelo pagó el último mes”.",
+      "“Entrego quando ela me mostrar que o avô pagou o último mês.”"
+     ],
+     [
+      "La nieta ya está revisando cajas.",
+      "A neta já está vasculhando caixas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "albañil",
+    "pt": "pedreiro"
+   },
+   {
+    "t": "sastre",
+    "pt": "alfaiate"
+   },
+   {
+    "t": "máquina de coser",
+    "pt": "máquina de costura"
+   },
+   {
+    "t": "nieta",
+    "pt": "neta"
+   },
+   {
+    "t": "fondo",
+    "pt": "fundos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué trata la noticia?",
+    "o": [
+     "Un viejo contrato que revela una garantía nunca devuelta",
+     "Un albañil que halló dinero escondido en una pared",
+     "Una casa antigua que se va a vender en subasta"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué dejó el inquilino como garantía?",
+    "o": [
+     "Una lata con monedas",
+     "Las llaves de su taller",
+     "Su máquina de coser"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué necesita Amparo para recuperar el objeto?",
+    "o": [
+     "Pagar hoy el depósito que su abuelo nunca pagó",
+     "Probar que su abuelo no quedó debiendo el alquiler",
+     "Viajar a la Argentina a buscar la firma del sastre"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-01",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "dialogo",
+  "titulo": "Verde botella",
+  "titulo_pt": "Verde-garrafa",
+  "lugar": "Rosario",
+  "nomes": [
+   "Paloma",
+   "Leonel"
+  ],
+  "vozes": {
+   "Paloma": "f",
+   "Leonel": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Leo, necesito un consejo.",
+      "Leo, preciso de um conselho."
+     ],
+     [
+      "Quiero pintar el living de verde botella.",
+      "Quero pintar a sala de verde-garrafa."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "¿El living entero? ¿Del departamento que alquilás?",
+      "A sala inteira? Do apartamento que você aluga?"
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Vi una foto preciosa en una revista.",
+      "Vi uma foto linda numa revista."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "En la revista no tienen que devolverle la casa a nadie.",
+      "Na revista ninguém precisa devolver a casa pra ninguém."
+     ],
+     [
+      "Yo que vos, primero le preguntaría al dueño.",
+      "Se eu fosse você, primeiro perguntava pro dono."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Si le pregunto, me va a decir que no.",
+      "Se eu perguntar, ele vai dizer que não."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Entonces probá en una sola pared, la de atrás del sillón.",
+      "Então testa numa parede só, a de trás do sofá."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Una sola queda como un remiendo.",
+      "Uma só fica parecendo remendo."
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Puede ser. Pero con poca luz, el verde oscuro te achica todo.",
+      "Pode ser. Mas com pouca luz, o verde escuro encolhe tudo."
+     ],
+     [
+      "Y para taparlo después vas a necesitar tres manos de blanco.",
+      "E pra cobrir depois você vai precisar de três demãos de branco."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "¿Tres?",
+      "Três?"
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Por lo menos. Y eso, con pintura buena.",
+      "No mínimo. E isso com tinta boa."
+     ],
+     [
+      "Pensalo una semana y, si todavía te gusta, lo hablamos.",
+      "Pensa uma semana e, se ainda gostar, a gente conversa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Paloma se quedó mirando el techo y después sus propias uñas, verdes en los bordes.",
+      "Paloma ficou olhando o teto e depois as próprias unhas, verdes nas beiradas."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "¿Y si ya pinté ayer?",
+      "E se eu já pintei ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "Leonel",
+    "f": [
+     [
+      "Entonces el consejo era para anteayer.",
+      "Então o conselho era para anteontem."
+     ],
+     [
+      "Poné la pava, que voy a comprar rodillos.",
+      "Põe a chaleira no fogo, que eu vou comprar rolo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "living",
+    "pt": "sala"
+   },
+   {
+    "t": "remiendo",
+    "pt": "remendo"
+   },
+   {
+    "t": "achica",
+    "pt": "encolhe"
+   },
+   {
+    "t": "manos",
+    "pt": "demãos"
+   },
+   {
+    "t": "pava",
+    "pt": "chaleira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Sobre qué pide consejo Paloma?",
+    "o": [
+     "Sobre comprar un sillón nuevo para la sala",
+     "Sobre pintar de un color oscuro una casa que no es suya",
+     "Sobre mudarse a un departamento con más luz"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué le sugiere Leonel si no quiere preguntar al dueño?",
+    "o": [
+     "Elegir un verde más claro",
+     "Pintar solamente el techo",
+     "Probar el color en una pared"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué el consejo llegó tarde?",
+    "o": [
+     "Ella ya había empezado, como muestran sus uñas",
+     "El dueño ya había dicho que no por teléfono",
+     "La tienda ya había cerrado por una semana"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-02",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "dialogo",
+  "titulo": "Cuarenta dólares",
+  "titulo_pt": "Quarenta dólares",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Bertha",
+   "Esteban"
+  ],
+  "vozes": {
+   "Bertha": "f",
+   "Esteban": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Encontré un departamento cuarenta dólares más barato.",
+      "Achei um apartamento quarenta dólares mais barato."
+     ],
+     [
+      "Mañana doy el anticipo.",
+      "Amanhã dou o sinal."
+     ]
+    ]
+   },
+   {
+    "q": "Bertha",
+    "f": [
+     [
+      "¿Dónde queda?",
+      "Onde fica?"
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Pasando Ricaurte, en la loma.",
+      "Depois de Ricaurte, no alto do morro."
+     ]
+    ]
+   },
+   {
+    "q": "Bertha",
+    "f": [
+     [
+      "Mijo, antes de dar un centavo, haz la cuenta.",
+      "Meu filho, antes de dar um centavo, faça a conta."
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Ya la hice: cuarenta por doce son cuatrocientos ochenta.",
+      "Já fiz: quarenta vezes doze dá quatrocentos e oitenta."
+     ]
+    ]
+   },
+   {
+    "q": "Bertha",
+    "f": [
+     [
+      "Esa es la mitad de la cuenta.",
+      "Isso é metade da conta."
+     ],
+     [
+      "¿Cuánto vas a tardar en el bus?",
+      "Quanto tempo você vai levar de ônibus?"
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Una hora de ida, más o menos.",
+      "Uma hora na ida, mais ou menos."
+     ]
+    ]
+   },
+   {
+    "q": "Bertha",
+    "f": [
+     [
+      "Y una de vuelta. ¿Y ahora cuánto tardas?",
+      "E uma na volta. E hoje, quanto você leva?"
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Voy caminando. Diez minutos.",
+      "Vou a pé. Dez minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Bertha",
+    "f": [
+     [
+      "¿Y el pasaje? ¿Y el almuerzo, que ya no vas a comer en casa?",
+      "E a passagem? E o almoço, que você não vai mais comer em casa?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Esteban sacó el teléfono y empezó a sumar en silencio.",
+      "Esteban pegou o celular e começou a somar em silêncio."
+     ],
+     [
+      "Borró, volvió a empezar y puso cara de quien chupa un limón.",
+      "Apagou, começou de novo e fez cara de quem chupa limão."
+     ]
+    ]
+   },
+   {
+    "q": "Bertha",
+    "f": [
+     [
+      "Yo no digo que no te mudes.",
+      "Não estou dizendo para não se mudar."
+     ],
+     [
+      "Solo te aconsejo que vayas un lunes a las siete y hagas el viaje.",
+      "Só aconselho que você vá numa segunda às sete e faça o trajeto."
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "No hace falta, ya entendí.",
+      "Não precisa, já entendi."
+     ],
+     [
+      "Me quedan dos dólares de ahorro y pierdo casi cuarenta horas al mes.",
+      "Sobram dois dólares de economia e perco quase quarenta horas por mês."
+     ],
+     [
+      "Ni mi jefe me paga tan poco.",
+      "Nem o meu chefe me paga tão pouco."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "anticipo",
+    "pt": "sinal"
+   },
+   {
+    "t": "loma",
+    "pt": "morro"
+   },
+   {
+    "t": "mijo",
+    "pt": "meu filho"
+   },
+   {
+    "t": "tardar",
+    "pt": "demorar"
+   },
+   {
+    "t": "pasaje",
+    "pt": "passagem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué pensaba hacer Esteban?",
+    "o": [
+     "Pedir a su jefe un aumento de sueldo",
+     "Comprar un terreno en las afueras",
+     "Mudarse lejos para pagar menos de alquiler"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo va hoy al trabajo?",
+    "o": [
+     "A pie, en diez minutos",
+     "En bus, en una hora",
+     "En carro con un amigo"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué cambia de idea?",
+    "o": [
+     "Bertha le prohíbe dar el anticipo del departamento",
+     "Los gastos y el tiempo de viaje se comen casi todo el ahorro",
+     "El departamento de la loma ya estaba alquilado"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-03",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "relato",
+  "titulo": "La marimba de arriba",
+  "titulo_pt": "A marimba de cima",
+  "lugar": "Santa Ana",
+  "nomes": [
+   "Micaela",
+   "Iván"
+  ],
+  "vozes": {
+   "Micaela": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Desde hacía un mes, Iván no dormía.",
+      "Fazia um mês que Iván não dormia."
+     ],
+     [
+      "El vecino nuevo de arriba tocaba la marimba todas las noches, siempre la misma canción y siempre mal en el mismo lugar.",
+      "O vizinho novo de cima tocava marimba toda noite, sempre a mesma música e sempre errando no mesmo ponto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Iván pensó en golpear la pared, en escribir a la directiva y hasta en llamar a la policía.",
+      "Iván pensou em bater na parede, escrever para a associação e até chamar a polícia."
+     ],
+     [
+      "Su hermana Micaela escuchó el plan y negó con la cabeza.",
+      "A irmã, Micaela, ouviu o plano e fez que não com a cabeça."
+     ]
+    ]
+   },
+   {
+    "q": "Micaela",
+    "f": [
+     [
+      "Primero subí y hablá con él.",
+      "Primeiro sobe e fala com ele."
+     ],
+     [
+      "Llevale algo de comer.",
+      "Leva alguma coisa pra ele comer."
+     ],
+     [
+      "Nadie pelea con la boca llena.",
+      "Ninguém briga de boca cheia."
+     ],
+     [
+      "Y no le digas que toca mal; pedile un horario.",
+      "E não diga que ele toca mal; peça um horário."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A Iván le pareció ridículo, pero compró quesadilla y subió.",
+      "Iván achou ridículo, mas comprou quesadilla e subiu."
+     ],
+     [
+      "El músico resultó ser un señor de setenta años que practicaba para la fiesta de julio.",
+      "O músico era um senhor de setenta anos que ensaiava para a festa de julho."
+     ],
+     [
+      "Aceptó terminar a las ocho sin ninguna discusión.",
+      "Concordou em parar às oito sem nenhuma discussão."
+     ],
+     [
+      "Mientras comían, Iván le explicó que la nota que fallaba era la cuarta.",
+      "Enquanto comiam, Iván explicou que a nota errada era a quarta."
+     ],
+     [
+      "El señor le puso los dos palillos en las manos y dijo: “A ver, enséñeme”.",
+      "O senhor pôs as duas baquetas nas mãos dele e disse: “Vamos ver, me ensine”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ahora Iván sube los martes y los jueves.",
+      "Agora Iván sobe às terças e quintas."
+     ],
+     [
+      "Los vecinos de abajo ya están pensando en escribir a la directiva.",
+      "Os vizinhos de baixo já estão pensando em escrever para a associação."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pelea",
+    "pt": "briga"
+   },
+   {
+    "t": "directiva",
+    "pt": "associação de moradores"
+   },
+   {
+    "t": "quesadilla",
+    "pt": "bolo de queijo"
+   },
+   {
+    "t": "fallaba",
+    "pt": "errava"
+   },
+   {
+    "t": "palillos",
+    "pt": "baquetas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué le molesta a Iván al principio?",
+    "o": [
+     "La música que toca de noche el vecino de arriba",
+     "La fiesta que hacen los vecinos de abajo",
+     "Las visitas de su hermana a cualquier hora"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué le aconseja Micaela?",
+    "o": [
+     "Escribir a la directiva del edificio",
+     "Ir a hablar con el vecino llevando comida",
+     "Golpear la pared cada vez que suene"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cuál es la ironía del final?",
+    "o": [
+     "El señor dejó de tocar y vendió el instrumento",
+     "Micaela se mudó al piso del músico",
+     "Ahora es Iván quien molesta a otros con la marimba"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-04",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "relato",
+  "titulo": "El techo blanco",
+  "titulo_pt": "O teto branco",
+  "lugar": "Mérida",
+  "nomes": [
+   "Zulema",
+   "Nicanor"
+  ],
+  "vozes": {
+   "Nicanor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En mayo, la casa de Zulema era un horno.",
+      "Em maio, a casa de Zulema era um forno."
+     ],
+     [
+      "A las dos de la tarde no se podía tocar la pared, y el gato dormía dentro del lavadero.",
+      "Às duas da tarde não dava para encostar na parede, e o gato dormia dentro do tanque."
+     ],
+     [
+      "Una noche, sentada en la banqueta, se quejó con don Nicanor, que fue albañil toda su vida.",
+      "Uma noite, sentada na calçada, ela se queixou ao seu Nicanor, que foi pedreiro a vida inteira."
+     ]
+    ]
+   },
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "Pinta la azotea de blanco, mija.",
+      "Pinte a laje de branco, minha filha."
+     ],
+     [
+      "Con cal, como antes.",
+      "Com cal, como antigamente."
+     ],
+     [
+      "El sol rebota y la casa respira.",
+      "O sol bate e volta, e a casa respira."
+     ],
+     [
+      "Pero hazlo temprano, porque a las diez ya te quemas los pies.",
+      "Mas faça cedo, porque às dez você já queima os pés."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zulema dudó, porque la cal costaba menos que un ventilador y eso le daba desconfianza.",
+      "Zulema ficou na dúvida, porque a cal custava menos que um ventilador e isso a deixava desconfiada."
+     ],
+     [
+      "Aun así, el sábado subió a las seis con dos cubetas y una brocha.",
+      "Mesmo assim, no sábado subiu às seis com dois baldes e uma brocha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El efecto se notó esa misma semana.",
+      "O efeito apareceu naquela mesma semana."
+     ],
+     [
+      "La sala amanecía fresca, y el gato volvió al sofá.",
+      "A sala amanhecia fresca, e o gato voltou para o sofá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Desde entonces, don Nicanor toca la puerta todas las tardes a la hora de la siesta.",
+      "Desde então, seu Nicanor bate na porta toda tarde na hora do cochilo."
+     ],
+     [
+      "Se sienta en la mecedora, debajo del techo blanco, y cierra los ojos.",
+      "Senta na cadeira de balanço, debaixo do teto branco, e fecha os olhos."
+     ],
+     [
+      "Su propia azotea sigue negra.",
+      "A laje dele continua preta."
+     ]
+    ]
+   },
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "Es que yo ya no estoy para subir escaleras, mija.",
+      "É que eu já não tenho idade pra subir escada, minha filha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "azotea",
+    "pt": "laje"
+   },
+   {
+    "t": "horno",
+    "pt": "forno"
+   },
+   {
+    "t": "cubetas",
+    "pt": "baldes"
+   },
+   {
+    "t": "banqueta",
+    "pt": "calçada"
+   },
+   {
+    "t": "mecedora",
+    "pt": "cadeira de balanço"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué problema tenía Zulema?",
+    "o": [
+     "Su techo tenía goteras",
+     "Su casa se calentaba demasiado",
+     "Su gato se escapaba a la azotea"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Por qué desconfiaba del consejo?",
+    "o": [
+     "Le parecía una solución demasiado barata",
+     "Don Nicanor nunca había sido albañil",
+     "Tenía miedo de subir a la azotea"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué don Nicanor la visita cada tarde?",
+    "o": [
+     "Quiere cobrar a Zulema por la idea de la cal",
+     "Cuida al gato mientras ella duerme la siesta",
+     "Su casa sigue caliente porque no siguió su propio consejo"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-05",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "mensagem",
+  "titulo": "Ahora que vas a vivir solo",
+  "titulo_pt": "Agora que você vai morar sozinho",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Rocío"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Primo, me contó tu mamá que ya tienes cuarto en Yanahuara.",
+      "Primo, sua mãe me contou que você já tem um quarto em Yanahuara."
+     ],
+     [
+      "¡Felicitaciones!",
+      "Parabéns!"
+     ],
+     [
+      "Yo me fui de la casa hace cuatro años y aprendí todo a golpes, así que te paso unos consejos.",
+      "Saí de casa faz quatro anos e aprendi tudo apanhando, então te passo uns conselhos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Antes de que te entreguen la llave, abre todos los caños y mira si sale agua caliente.",
+      "Antes de te entregarem a chave, abra todas as torneiras e veja se sai água quente."
+     ],
+     [
+      "Si algo está roto, que lo anoten en el contrato.",
+      "Se algo estiver quebrado, que anotem no contrato."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Saluda a los vecinos el primer día.",
+      "Cumprimente os vizinhos no primeiro dia."
+     ],
+     [
+      "Cuando se te acabe el gas a medianoche, no querrás tocar la puerta de un desconocido.",
+      "Quando o gás acabar à meia-noite, você não vai querer bater na porta de um desconhecido."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "No compres todo de una vez.",
+      "Não compre tudo de uma vez."
+     ],
+     [
+      "Vive una semana y anota lo que te falta.",
+      "Viva uma semana e anote o que faltar."
+     ],
+     [
+      "Vas a descubrir que necesitas menos ollas y más colgadores.",
+      "Você vai descobrir que precisa de menos panelas e mais cabides."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Y no invites a todo el mundo el primer sábado, porque después creen que tu cuarto es de ellos.",
+      "E não convide todo mundo no primeiro sábado, porque depois acham que o seu quarto é deles."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Por último: compra un desatorador antes que un cuadro.",
+      "Por último: compre um desentupidor antes de um quadro."
+     ],
+     [
+      "Créeme.",
+      "Vai por mim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Un abrazo, Rocío.",
+      "Um abraço, Rocío."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "a golpes",
+    "pt": "apanhando"
+   },
+   {
+    "t": "caños",
+    "pt": "torneiras"
+   },
+   {
+    "t": "colgadores",
+    "pt": "cabides"
+   },
+   {
+    "t": "desatorador",
+    "pt": "desentupidor"
+   },
+   {
+    "t": "créeme",
+    "pt": "acredite"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Para qué escribe Rocío?",
+    "o": [
+     "Para pedirle a su primo un cuarto por una semana",
+     "Para quejarse de los vecinos de Yanahuara",
+     "Para aconsejar a su primo que empieza a vivir solo"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué recomienda hacer antes de recibir la llave?",
+    "o": [
+     "Comprar ollas y colgadores",
+     "Probar si hay agua caliente",
+     "Invitar a los vecinos"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué da a entender el último consejo?",
+    "o": [
+     "Las urgencias de la casa importan más que la decoración",
+     "Los cuadros son demasiado caros para un estudiante",
+     "El baño de ese cuarto ya estaba tapado ayer"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-06",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "instrucoes",
+  "titulo": "Para el recién llegado",
+  "titulo_pt": "Para quem acabou de chegar",
+  "lugar": "Montevideo",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bienvenido al edificio.",
+      "Bem-vindo ao prédio."
+     ],
+     [
+      "Nadie te va a dar un manual, así que acá van cinco consejos de los que ya sufrimos.",
+      "Ninguém vai te dar um manual, então aqui vão cinco conselhos de quem já sofreu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Uno. La puerta de calle no cierra sola: empujala hasta que haga “clac”.",
+      "Um. A porta da rua não fecha sozinha: empurre até fazer “clac”."
+     ],
+     [
+      "Si no, el viento la abre y después hay reunión.",
+      "Senão o vento abre e depois tem reunião."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Dos. No te bañes a las ocho de la mañana.",
+      "Dois. Não tome banho às oito da manhã."
+     ],
+     [
+      "A esa hora el agua caliente es una leyenda.",
+      "Nessa hora, água quente é lenda."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Tres. En el ascensor entran cuatro personas, o tres si una lleva termo y mate.",
+      "Três. No elevador cabem quatro pessoas, ou três se uma levar garrafa térmica e cuia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cuatro. La azotea es de todos, pero la cuerda de la derecha es de la señora del sexto.",
+      "Quatro. A laje é de todos, mas o varal da direita é da senhora do sexto."
+     ],
+     [
+      "No preguntes por qué.",
+      "Não pergunte por quê."
+     ],
+     [
+      "Solo colgá la ropa a la izquierda.",
+      "Só pendure a roupa à esquerda."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cinco. Los domingos hay feria en la cuadra.",
+      "Cinco. Domingo tem feira na quadra."
+     ],
+     [
+      "Si tenés auto, sacalo el sábado, porque después no salís hasta las tres.",
+      "Se você tiver carro, tire no sábado, porque depois não sai até as três."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si tenés dudas, preguntale a la del tercero.",
+      "Se tiver dúvida, pergunte à do terceiro."
+     ],
+     [
+      "Si no tenés dudas, también: te va a contar todo igual.",
+      "Se não tiver dúvida, também: ela vai te contar tudo do mesmo jeito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "azotea",
+    "pt": "laje"
+   },
+   {
+    "t": "cuerda",
+    "pt": "varal"
+   },
+   {
+    "t": "colgá",
+    "pt": "pendure"
+   },
+   {
+    "t": "feria",
+    "pt": "feira"
+   },
+   {
+    "t": "termo",
+    "pt": "garrafa térmica"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué tipo de texto es?",
+    "o": [
+     "Consejos de vecinos para alguien que acaba de mudarse",
+     "El reglamento oficial para una reunión de propietarios",
+     "La publicidad de un edificio con departamentos libres"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué pasa si la puerta no se empuja bien?",
+    "o": [
+     "Se traba el ascensor",
+     "Suena una alarma",
+     "El viento la abre"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cómo es, probablemente, la vecina del tercero?",
+    "o": [
+     "Es muy reservada y no contesta",
+     "Habla mucho y está al tanto de todo",
+     "Sabe arreglar el agua caliente"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conselhos-b1-07",
+  "nivel": "B1",
+  "tema": "casa",
+  "capacidade": "conselhos",
+  "genero": "entrevista",
+  "titulo": "Treinta años en la portería",
+  "titulo_pt": "Trinta anos na portaria",
+  "lugar": "Tarija",
+  "nomes": [
+   "Ofelia"
+  ],
+  "vozes": {
+   "periodista": "m",
+   "Ofelia": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "Doña Ofelia, usted lleva treinta años cuidando el mismo edificio.",
+      "Dona Ofelia, a senhora cuida do mesmo prédio faz trinta anos."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Treinta y uno en agosto.",
+      "Trinta e um em agosto."
+     ],
+     [
+      "Llegué cuando el ascensor todavía era nuevo.",
+      "Cheguei quando o elevador ainda era novo."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Qué le aconsejaría a alguien que se muda a un edificio?",
+      "O que a senhora aconselharia a quem se muda para um prédio?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Que salude antes de tener problemas.",
+      "Que cumprimente antes de ter problema."
+     ],
+     [
+      "Hay gente que me conoce el día que se queda afuera sin llaves.",
+      "Tem gente que só me conhece no dia em que fica trancada do lado de fora."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Y para evitar peleas entre vecinos?",
+      "E para evitar briga entre vizinhos?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Que no discutan por escrito.",
+      "Que não discutam por escrito."
+     ],
+     [
+      "Un papel pegado en la puerta dura más que el enojo.",
+      "Um bilhete colado na porta dura mais que a raiva."
+     ],
+     [
+      "Si el de arriba hace ruido, suba, toque y hable bajito.",
+      "Se o de cima faz barulho, suba, bata e fale baixinho."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Funciona?",
+      "Funciona?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Casi siempre.",
+      "Quase sempre."
+     ],
+     [
+      "Cuando no funciona, al menos usted ya le conoce la cara al ruido.",
+      "Quando não funciona, pelo menos você já sabe a cara do barulho."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Algún error que se repita?",
+      "Algum erro que se repete?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Prestarle la llave a cualquiera y olvidarse de a quién.",
+      "Emprestar a chave a qualquer um e esquecer para quem."
+     ]
+    ]
+   },
+   {
+    "q": "periodista",
+    "f": [
+     [
+      "¿Un último consejo?",
+      "Um último conselho?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Que saquen la basura a su hora.",
+      "Que tirem o lixo na hora certa."
+     ],
+     [
+      "Lo demás tiene arreglo.",
+      "O resto tem conserto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "llaves",
+    "pt": "chaves"
+   },
+   {
+    "t": "enojo",
+    "pt": "raiva"
+   },
+   {
+    "t": "pegado",
+    "pt": "colado"
+   },
+   {
+    "t": "basura",
+    "pt": "lixo"
+   },
+   {
+    "t": "arreglo",
+    "pt": "conserto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿De qué habla la entrevista?",
+    "o": [
+     "De cómo se construyó un edificio de Tarija hace años",
+     "De cómo convivir mejor, según una portera con experiencia",
+     "De por qué una portera quiere dejar su trabajo"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué recomienda cuando el vecino de arriba hace ruido?",
+    "o": [
+     "Pegar un aviso en su puerta",
+     "Llamar a la portera",
+     "Subir y hablar con calma"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué no conviene discutir con papeles pegados?",
+    "o": [
+     "Lo escrito permanece cuando el enojo ya pasó",
+     "Los papeles se caen y nadie llega a leerlos",
+     "La portera tiene que limpiar la puerta después"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ }
+]

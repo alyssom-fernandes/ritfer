@@ -1,0 +1,777 @@
+[
+ {
+  "id": "registro-b2-01",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "registro",
+  "genero": "dialogo",
+  "titulo": "Versión para la administradora",
+  "titulo_pt": "Versão para a administradora",
+  "lugar": "Rosario",
+  "nomes": [
+   "Yesenia",
+   "Rocío"
+  ],
+  "vozes": {
+   "Yesenia": "f",
+   "Rocío": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hacía cinco días que el departamento de Yesenia y Rocío no tenía gas.",
+      "Fazia cinco dias que o apartamento de Yesenia e Rocío estava sem gás."
+     ],
+     [
+      "Esa noche, después de ducharse con agua helada por quinta vez, Yesenia agarró el teléfono.",
+      "Naquela noite, depois do quinto banho gelado, Yesenia pegou o celular."
+     ]
+    ]
+   },
+   {
+    "q": "Yesenia",
+    "f": [
+     [
+      "Escuchá lo que le escribí a la administradora.",
+      "Escuta o que eu escrevi pra administradora."
+     ],
+     [
+      "“Che, esto es un quilombo, ¿cuándo pensás mandar a alguien o querés que nos bañemos con una olla?”",
+      "“Ei, isso aqui está uma zona, quando você pretende mandar alguém, ou quer que a gente tome banho de panela?”"
+     ]
+    ]
+   },
+   {
+    "q": "Rocío",
+    "f": [
+     [
+      "Precioso. Muy sentido.",
+      "Lindo. Muito sincero."
+     ],
+     [
+      "Si mandás eso, el gasista viene en primavera.",
+      "Se mandar isso, o técnico do gás vem na primavera."
+     ]
+    ]
+   },
+   {
+    "q": "Yesenia",
+    "f": [
+     [
+      "¿Y qué querés que le ponga?",
+      "E o que você quer que eu escreva?"
+     ],
+     [
+      "¿“Estimadísima”?",
+      "“Prezadíssima”?"
+     ]
+    ]
+   },
+   {
+    "q": "Rocío",
+    "f": [
+     [
+      "Con “estimada” alcanza. Dictado: “Estimada señora Ferreyra, me dirijo a usted para informarle que seguimos sin servicio de gas desde el lunes”.",
+      "“Prezada” já basta. Vai ditado: “Prezada senhora Ferreyra, dirijo-me à senhora para informar que continuamos sem fornecimento de gás desde segunda-feira”."
+     ]
+    ]
+   },
+   {
+    "q": "Yesenia",
+    "f": [
+     [
+      "Suena a que se murió alguien.",
+      "Parece que alguém morreu."
+     ]
+    ]
+   },
+   {
+    "q": "Rocío",
+    "f": [
+     [
+      "Seguí. “Le agradecería que nos indicara una fecha de visita”.",
+      "Continua. “Agradeceria se a senhora nos indicasse uma data para a visita.”"
+     ]
+    ]
+   },
+   {
+    "q": "Yesenia",
+    "f": [
+     [
+      "¿Agradecería? ¿Le vamos a agradecer, encima?",
+      "Agradeceria? Ainda por cima a gente vai agradecer?"
+     ]
+    ]
+   },
+   {
+    "q": "Rocío",
+    "f": [
+     [
+      "Es la gracia. Cuanto más educada la carta, más se nota que estás furiosa.",
+      "É essa a graça. Quanto mais educada a carta, mais se nota que você está furiosa."
+     ],
+     [
+      "Y al final: “Caso contrario, nos veremos obligadas a descontar estos días del alquiler”.",
+      "E no final: “Caso contrário, nos veremos obrigadas a descontar esses dias do aluguel”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Yesenia lo leyó dos veces, borró un signo de exclamación que se le había colado y lo envió.",
+      "Yesenia leu duas vezes, apagou um ponto de exclamação que tinha escapado e enviou."
+     ],
+     [
+      "La respuesta llegó en cuatro minutos, a las once de la noche.",
+      "A resposta chegou em quatro minutos, às onze da noite."
+     ],
+     [
+      "Decía: “Uh, chicas, mil disculpas, se me re pasó. Mañana a las 8 les cae el gasista”.",
+      "Dizia: “Ih, meninas, mil desculpas, passou batido total. Amanhã às 8 o cara do gás aparece aí”."
+     ]
+    ]
+   },
+   {
+    "q": "Yesenia",
+    "f": [
+     [
+      "¿Viste? Ella sí puede decir “se me re pasó”.",
+      "Viu? Ela pode falar “passou batido”."
+     ]
+    ]
+   },
+   {
+    "q": "Rocío",
+    "f": [
+     [
+      "Ella no está pidiendo nada.",
+      "Ela não está pedindo nada."
+     ],
+     [
+      "Andá a dormir, que a las ocho tenés que estar vestida y amable.",
+      "Vai dormir, que às oito você tem que estar vestida e simpática."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "quilombo",
+    "pt": "zona"
+   },
+   {
+    "t": "gasista",
+    "pt": "técnico do gás"
+   },
+   {
+    "t": "alcanza",
+    "pt": "basta"
+   },
+   {
+    "t": "encima",
+    "pt": "ainda por cima"
+   },
+   {
+    "t": "se me re pasó",
+    "pt": "passou batido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué hacen las dos amigas?",
+    "o": [
+     "Buscan otro departamento porque no hay gas",
+     "Discuten quién debe pagar al gasista este mes",
+     "Cambian el tono de un reclamo para que dé resultado"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Cómo es el primer mensaje de Yesenia?",
+    "o": [
+     "Directo, con enojo y palabras de la calle",
+     "Largo, respetuoso y lleno de fechas exactas",
+     "Tímido y con muchas disculpas por molestar"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué muestra la respuesta de la administradora?",
+    "o": [
+     "Que ella se ofendió con la carta y por eso escribió sin cuidado",
+     "Que ella puede usar un tono informal porque no depende de ellas",
+     "Que ella piensa descontar esos días del alquiler sin discutir"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "registro-b2-02",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "registro",
+  "genero": "mensagem",
+  "titulo": "El lugar de la sombra",
+  "titulo_pt": "A vaga da sombra",
+  "lugar": "Mérida",
+  "nomes": [
+   "Itzel",
+   "Cristóbal"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lunes.",
+      "Segunda."
+     ],
+     [
+      "“Estimado vecino: Le escribe la habitante del número 14.",
+      "“Prezado vizinho: escreve a moradora do número 14."
+     ],
+     [
+      "Me permito comentarle que su camioneta ha quedado, por tercera vez, frente a mi portón.",
+      "Permito-me comentar que a sua caminhonete ficou, pela terceira vez, em frente ao meu portão."
+     ],
+     [
+      "Sin duda se trata de un descuido.",
+      "Certamente se trata de um descuido."
+     ],
+     [
+      "Agradezco de antemano su comprensión.",
+      "Desde já agradeço a compreensão."
+     ],
+     [
+      "Atentamente, Itzel Canul”.",
+      "Atenciosamente, Itzel Canul.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Miércoles.",
+      "Quarta."
+     ],
+     [
+      "“Vecino: Le recuerdo mi nota del lunes, que supongo leyó, porque ya no está pegada en su parabrisas.",
+      "“Vizinho: lembro o meu bilhete de segunda, que suponho que o senhor leu, porque não está mais no seu para-brisa."
+     ],
+     [
+      "Entiendo que en esta calle la sombra es escasa y que su camioneta también es un ser sensible.",
+      "Entendo que nesta rua a sombra é escassa e que a sua caminhonete também é um ser sensível."
+     ],
+     [
+      "No obstante, yo necesito salir a las siete.",
+      "No entanto, preciso sair às sete."
+     ],
+     [
+      "Saludos”.",
+      "Saudações.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Viernes.",
+      "Sexta."
+     ],
+     [
+      "“Oiga, neta, ¿es en serio?",
+      "“Olha, na boa, é sério isso?"
+     ],
+     [
+      "Hoy tuve que sacar el coche por la banqueta y le pegué a la maceta de doña Lupe.",
+      "Hoje tive que tirar o carro pela calçada e bati no vaso da dona Lupe."
+     ],
+     [
+      "Ya no le voy a hablar de usted a nadie que me tape la puerta.",
+      "Não vou chamar de senhor mais ninguém que tampe a minha porta."
+     ],
+     [
+      "¡Muévala!”",
+      "Tira isso daí!”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Una hora después llegó la respuesta, escrita al reverso de un recibo de la tintorería.",
+      "Uma hora depois chegou a resposta, escrita no verso de um recibo da lavanderia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "“Distinguida señorita Canul: He recibido sus tres amables comunicaciones, que conservo en orden.",
+      "“Distinta senhorita Canul: recebi as suas três amáveis comunicações, que conservo em ordem."
+     ],
+     [
+      "Lamento profundamente los inconvenientes.",
+      "Lamento profundamente os transtornos."
+     ],
+     [
+      "Estuve fuera de la ciudad y presté el vehículo a mi sobrino, quien, según me informan, es un güey de primera.",
+      "Estive fora da cidade e emprestei o veículo ao meu sobrinho, que, segundo me informam, é um tremendo de um mané."
+     ],
+     [
+      "Le ofrezco reponer la maceta y, a partir de mañana, dejar libre su portón.",
+      "Ofereço repor o vaso e, a partir de amanhã, deixar o seu portão livre."
+     ],
+     [
+      "Cuando guste, puede usar la sombra del mío.",
+      "Quando desejar, pode usar a sombra do meu."
+     ],
+     [
+      "Quedo de usted, Cristóbal Ek”.",
+      "Fico à sua disposição, Cristóbal Ek.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "camioneta",
+    "pt": "caminhonete"
+   },
+   {
+    "t": "portón",
+    "pt": "portão"
+   },
+   {
+    "t": "neta",
+    "pt": "na boa"
+   },
+   {
+    "t": "maceta",
+    "pt": "vaso de planta"
+   },
+   {
+    "t": "güey",
+    "pt": "mané"
+   },
+   {
+    "t": "tintorería",
+    "pt": "lavanderia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué historia cuentan las notas?",
+    "o": [
+     "Una queja por un vehículo que tapa una puerta",
+     "Un pedido de ayuda para cuidar unas plantas",
+     "Una invitación para conocer a los vecinos nuevos"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué pasó el viernes por la mañana?",
+    "o": [
+     "El sobrino rompió el parabrisas de la camioneta",
+     "Itzel golpeó una maceta al sacar el coche",
+     "Doña Lupe movió la camioneta a otra calle"
+    ],
+    "c": 1,
+    "onde": 13
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Qué contraste produce la última nota?",
+    "o": [
+     "Un tono agresivo que termina pidiendo dinero por los daños",
+     "Un tono juvenil que se burla del usted de la vecina",
+     "Un tono muy formal que suelta una palabra de la calle sobre el sobrino"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "hipoteses-b2-01",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "hipoteses",
+  "genero": "relato",
+  "titulo": "La casa que no compré",
+  "titulo_pt": "A casa que não comprei",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Abel",
+   "Marisol"
+  ],
+  "vozes": {
+   "Abel": "m",
+   "Marisol": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Durante doce años, Abel repitió la misma frase en cada almuerzo familiar.",
+      "Durante doze anos, Abel repetiu a mesma frase em cada almoço de família."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Si yo hubiera comprado la casa del tío Segundo, otra sería mi vida.",
+      "Se eu tivesse comprado a casa do tio Segundo, a minha vida seria outra."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La historia era conocida.",
+      "A história era conhecida."
+     ],
+     [
+      "El tío se la ofreció a buen precio, a orillas del Yanuncay, y Abel prefirió cambiar de carro.",
+      "O tio a ofereceu por um bom preço, na beira do Yanuncay, e Abel preferiu trocar de carro."
+     ],
+     [
+      "El carro ya no existe.",
+      "O carro já não existe."
+     ],
+     [
+      "La casa sigue ahí.",
+      "A casa continua lá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Un domingo, su mujer, cansada del tema, lo llevó hasta la puerta y tocó el timbre.",
+      "Um domingo, a mulher dele, cansada do assunto, o levou até a porta e tocou a campainha."
+     ],
+     [
+      "Les abrió Marisol, la dueña actual, con un balde en cada mano.",
+      "Quem abriu foi Marisol, a dona atual, com um balde em cada mão."
+     ],
+     [
+      "Cuando supo quiénes eran, los hizo pasar enseguida, con un entusiasmo que debió parecerles sospechoso.",
+      "Quando soube quem eram, mandou entrarem na hora, com um entusiasmo que devia ter parecido suspeito."
+     ]
+    ]
+   },
+   {
+    "q": "Marisol",
+    "f": [
+     [
+      "¡El sobrino!",
+      "O sobrinho!"
+     ],
+     [
+      "Siéntese.",
+      "Sente-se."
+     ],
+     [
+      "No, ahí no, que gotea.",
+      "Não, aí não, que pinga."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En una hora, Abel se enteró de que el río había entrado dos veces a la cocina, de que las tuberías eran de la época del abuelo y de que el techo había costado más que la casa.",
+      "Em uma hora, Abel soube que o rio tinha entrado duas vezes na cozinha, que os canos eram do tempo do avô e que o telhado tinha custado mais que a casa."
+     ],
+     [
+      "Marisol le mostraba cada mancha como quien muestra fotos de los hijos.",
+      "Marisol mostrava cada mancha como quem mostra fotos dos filhos."
+     ]
+    ]
+   },
+   {
+    "q": "Marisol",
+    "f": [
+     [
+      "Si usted se me hubiera adelantado, yo hoy tendría ahorros.",
+      "Se o senhor tivesse chegado antes de mim, hoje eu teria economias."
+     ],
+     [
+      "Y dormiría cuando llueve.",
+      "E dormiria quando chove."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "De regreso, Abel manejó en silencio casi todo el camino.",
+      "Na volta, Abel dirigiu calado quase o caminho todo."
+     ],
+     [
+      "Su mujer esperaba, con cierta esperanza, que por fin se diera por vencido.",
+      "A mulher esperava, com alguma esperança, que ele enfim se desse por vencido."
+     ],
+     [
+      "Al llegar al semáforo del parque, habló.",
+      "No sinal do parque, ele falou."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Claro, porque ella no la supo cuidar.",
+      "Claro, porque ela não soube cuidar."
+     ],
+     [
+      "Si yo la hubiera comprado, ese techo no gotearía.",
+      "Se eu tivesse comprado, aquele telhado não pingaria."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "a orillas del",
+    "pt": "à beira do"
+   },
+   {
+    "t": "gotea",
+    "pt": "pinga"
+   },
+   {
+    "t": "tuberías",
+    "pt": "canos"
+   },
+   {
+    "t": "adelantado",
+    "pt": "chegado antes"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué es lo que Abel lamenta desde hace años?",
+    "o": [
+     "Haber vendido el carro que le dejó su tío",
+     "No haber comprado una casa que le ofrecieron",
+     "Haber discutido con el tío Segundo por dinero"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Qué descubren al visitar la casa?",
+    "o": [
+     "Que tiene muchos problemas de agua y de techo",
+     "Que la dueña la está arreglando para venderla",
+     "Que el tío todavía vive en una de las piezas"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Cambia Abel de opinión?",
+    "o": [
+     "Sí, reconoce que tuvo suerte de cambiar de carro",
+     "Sí, decide comprarla y arreglar el techo él mismo",
+     "No, ahora cree que con él la casa habría estado bien"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "hipoteses-b2-02",
+  "nivel": "B2",
+  "tema": "casa",
+  "capacidade": "hipoteses",
+  "genero": "carta",
+  "titulo": "Carta a los que no saludan",
+  "titulo_pt": "Carta aos que não cumprimentam",
+  "lugar": "Montevideo",
+  "nomes": [
+   "Horacio"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "A los vecinos nuevos del edificio, y también a algunos viejos:",
+      "Aos vizinhos novos do prédio, e também a alguns antigos:"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ya sé lo que van a decir: que cada uno vive en su casa y que nadie tiene obligación de hacer sociales en la escalera.",
+      "Já sei o que vão dizer: que cada um vive na sua casa e que ninguém é obrigado a fazer sala na escada."
+     ],
+     [
+      "Yo pensaba lo mismo.",
+      "Eu pensava igual."
+     ],
+     [
+      "Durante nueve años salí mirando el teléfono para no tener que preguntar cómo andaban.",
+      "Durante nove anos saí olhando o celular para não ter de perguntar como iam."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Una noche de julio se rompió un caño en el segundo piso.",
+      "Numa noite de julho, um cano estourou no segundo andar."
+     ],
+     [
+      "Era el mío, y yo estaba en Colonia.",
+      "Era o meu, e eu estava em Colonia."
+     ],
+     [
+      "La señora del primero, que veía caer agua por su lámpara, no tenía mi número.",
+      "A senhora do primeiro, que via água cair pela luminária, não tinha o meu número."
+     ],
+     [
+      "Nadie lo tenía.",
+      "Ninguém tinha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si el portero no hubiera recordado que mi hermana trabaja en una florería de la avenida, habrían tenido que tirar mi puerta abajo.",
+      "Se o porteiro não tivesse lembrado que a minha irmã trabalha numa floricultura da avenida, teriam precisado arrombar a minha porta."
+     ],
+     [
+      "Y si yo hubiera saludado alguna vez a la señora del primero, me habría llamado a los cinco minutos, no a las tres horas.",
+      "E se eu tivesse cumprimentado alguma vez a senhora do primeiro, ela teria me ligado em cinco minutos, não em três horas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "No les pido amistad.",
+      "Não estou pedindo amizade."
+     ],
+     [
+      "No quiero grupos, asados ni cumpleaños compartidos.",
+      "Não quero grupos, churrascos nem aniversários coletivos."
+     ],
+     [
+      "Sostengo algo más modesto: que conocer al vecino es como tener una llave de repuesto.",
+      "Defendo algo mais modesto: conhecer o vizinho é como ter uma chave reserva."
+     ],
+     [
+      "Uno espera no usarla, pero el día que la necesita ya es tarde para hacer la copia.",
+      "A gente torce para não usar, mas no dia em que precisa já é tarde para fazer a cópia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Por lo tanto, este sábado a las once voy a dejar la puerta del 2 abierta, con café.",
+      "Portanto, neste sábado às onze vou deixar a porta do 2 aberta, com café."
+     ],
+     [
+      "Traigan un número de teléfono.",
+      "Tragam um número de telefone."
+     ],
+     [
+      "No hace falta que traigan nada más, aunque la señora del primero ya avisó que lleva la factura del pintor.",
+      "Não precisa trazer mais nada, embora a senhora do primeiro já tenha avisado que vai levar a conta do pintor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Horacio, apartamento 2.",
+      "Horacio, apartamento 2."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lámpara",
+    "pt": "luminária"
+   },
+   {
+    "t": "florería",
+    "pt": "floricultura"
+   },
+   {
+    "t": "asados",
+    "pt": "churrascos"
+   },
+   {
+    "t": "de repuesto",
+    "pt": "reserva"
+   },
+   {
+    "t": "factura",
+    "pt": "conta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "¿Qué defiende el autor de la carta?",
+    "o": [
+     "Que el edificio debería tener reuniones sociales todos los sábados",
+     "Que cada uno debe vivir en su casa sin molestar al otro",
+     "Que conviene conocer a los vecinos antes de una urgencia"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "detalhe",
+    "q": "¿Quién ayudó a encontrar a alguien de su familia?",
+    "o": [
+     "La señora del primero",
+     "El portero",
+     "Un vecino del segundo"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "¿Por qué la señora del primero llevará una factura?",
+    "o": [
+     "El agua que cayó de su apartamento le dañó el techo",
+     "Ella pintó la escalera para recibir a los vecinos nuevos",
+     "El portero le cobró por haber llamado a la hermana"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ }
+]

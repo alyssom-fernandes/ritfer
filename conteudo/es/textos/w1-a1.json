@@ -1,0 +1,2513 @@
+[
+ {
+  "id": "saudar-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "¿Buenos días?",
+  "titulo_pt": "Bom dia?",
+  "lugar": "Montevideo",
+  "nomes": [
+   "Camila",
+   "Rubén"
+  ],
+  "vozes": {
+   "Camila": "f",
+   "Rubén": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Camila llega a su casa con pan.",
+      "Camila chega em casa com pão."
+     ],
+     [
+      "En la escalera está Rubén, el vecino nuevo.",
+      "Na escada está Rubén, o vizinho novo."
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "¡Buenos días!",
+      "Bom dia!"
+     ]
+    ]
+   },
+   {
+    "q": "Camila",
+    "f": [
+     [
+      "¿Buenos días?",
+      "Bom dia?"
+     ],
+     [
+      "Son las ocho de la noche.",
+      "São oito da noite."
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "Para mí es de mañana.",
+      "Pra mim é de manhã."
+     ],
+     [
+      "Trabajo de noche en una panadería.",
+      "Trabalho de noite numa padaria."
+     ]
+    ]
+   },
+   {
+    "q": "Camila",
+    "f": [
+     [
+      "¡Ah! Entonces este pan es suyo.",
+      "Ah! Então este pão é seu."
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "Puede ser. ¿Quiere uno caliente mañana?",
+      "Pode ser. Quer um quentinho amanhã?"
+     ]
+    ]
+   },
+   {
+    "q": "Camila",
+    "f": [
+     [
+      "¿Su mañana o la mía?",
+      "A sua manhã ou a minha?"
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "La mía. A esta hora.",
+      "A minha. Nesta mesma hora."
+     ]
+    ]
+   },
+   {
+    "q": "Camila",
+    "f": [
+     [
+      "Entonces, buenas noches, vecino.",
+      "Então boa noite, vizinho."
+     ]
+    ]
+   },
+   {
+    "q": "Rubén",
+    "f": [
+     [
+      "¡Buenos días, vecina!",
+      "Bom dia, vizinha!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "escalera",
+    "pt": "escada"
+   },
+   {
+    "t": "vecino",
+    "pt": "vizinho"
+   },
+   {
+    "t": "panadería",
+    "pt": "padaria"
+   },
+   {
+    "t": "caliente",
+    "pt": "quente"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a conversa?",
+    "o": [
+     "Um pão que custa caro",
+     "Um cumprimento que não combina com a hora",
+     "Uma escada que está quebrada"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Rubén trabalha?",
+    "o": [
+     "Numa padaria",
+     "Num hospital",
+     "Num ônibus"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que, para Rubén, é de manhã?",
+    "o": [
+     "Porque o relógio da escada está errado",
+     "Porque Camila acabou de acordar",
+     "Porque o dia de trabalho dele começa agora"
+    ],
+    "c": 2,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "La puerta catorce",
+  "titulo_pt": "A porta catorze",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Ofelia",
+   "Iván",
+   "Abel"
+  ],
+  "vozes": {
+   "Ofelia": "f",
+   "Iván": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Iván toca el timbre con un balón de gas.",
+      "Iván toca a campainha com um botijão de gás."
+     ]
+    ]
+   },
+   {
+    "q": "Iván",
+    "f": [
+     [
+      "Buenas tardes, señora.",
+      "Boa tarde, senhora."
+     ],
+     [
+      "Aquí está su gas.",
+      "Aqui está o seu gás."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Buenas tardes, joven.",
+      "Boa tarde, moço."
+     ],
+     [
+      "Pero yo no quiero gas.",
+      "Mas eu não quero gás."
+     ]
+    ]
+   },
+   {
+    "q": "Iván",
+    "f": [
+     [
+      "¿No es la casa cuarenta y uno?",
+      "Aqui não é a casa quarenta e um?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "No, es la catorce.",
+      "Não, é a catorze."
+     ],
+     [
+      "La cuarenta y uno es de don Abel.",
+      "A quarenta e um é do seu Abel."
+     ]
+    ]
+   },
+   {
+    "q": "Iván",
+    "f": [
+     [
+      "Disculpe la molestia.",
+      "Desculpe o incômodo."
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "No es nada.",
+      "Não foi nada."
+     ],
+     [
+      "Y a don Abel, buenas tardes de mi parte.",
+      "E mande um boa-tarde meu pro seu Abel."
+     ]
+    ]
+   },
+   {
+    "q": "Iván",
+    "f": [
+     [
+      "¿Algo más?",
+      "Mais alguma coisa?"
+     ]
+    ]
+   },
+   {
+    "q": "Ofelia",
+    "f": [
+     [
+      "Sí: tiene mi olla desde el domingo.",
+      "Sim: ele está com a minha panela desde domingo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "timbre",
+    "pt": "campainha"
+   },
+   {
+    "t": "balón",
+    "pt": "botijão"
+   },
+   {
+    "t": "joven",
+    "pt": "moço"
+   },
+   {
+    "t": "olla",
+    "pt": "panela"
+   },
+   {
+    "t": "de mi parte",
+    "pt": "por mim"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que acontece na porta?",
+    "o": [
+     "Uma vizinha compra gás mais caro",
+     "Um senhor devolve uma panela",
+     "Um entregador erra o número da casa"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a casa de Ofelia?",
+    "o": [
+     "A quarenta e um",
+     "A catorze",
+     "A quatro"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que Ofelia manda o cumprimento?",
+    "o": [
+     "Para lembrar Abel de uma coisa que é dela",
+     "Para pedir um botijão a Abel",
+     "Para convidar Abel para domingo"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Adiós no",
+  "titulo_pt": "Adeus, não",
+  "lugar": "Santa Ana",
+  "nomes": [
+   "Amparo",
+   "Nicanor"
+  ],
+  "vozes": {
+   "Amparo": "f",
+   "Nicanor": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "Buenas, doña Amparo.",
+      "Boa tarde, dona Amparo."
+     ]
+    ]
+   },
+   {
+    "q": "Amparo",
+    "f": [
+     [
+      "¡Buenas tardes, Nicanor!",
+      "Boa tarde, Nicanor!"
+     ],
+     [
+      "Pase, pase.",
+      "Entre, entre."
+     ]
+    ]
+   },
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "No, gracias.",
+      "Não, obrigado."
+     ],
+     [
+      "Vengo a decir adiós.",
+      "Vim me despedir."
+     ]
+    ]
+   },
+   {
+    "q": "Amparo",
+    "f": [
+     [
+      "¿Ya se va?",
+      "Já vai embora?"
+     ]
+    ]
+   },
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "Sí, mañana me mudo a San Salvador.",
+      "Vou, amanhã me mudo pra San Salvador."
+     ]
+    ]
+   },
+   {
+    "q": "Amparo",
+    "f": [
+     [
+      "¿Y sus pupusas del domingo?",
+      "E as suas pupusas de domingo?"
+     ],
+     [
+      "¿Quién va a comerlas?",
+      "Quem vai comer?"
+     ]
+    ]
+   },
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "¿Usted las hace este domingo?",
+      "A senhora vai fazer neste domingo?"
+     ]
+    ]
+   },
+   {
+    "q": "Amparo",
+    "f": [
+     [
+      "Claro, de queso con loroco.",
+      "Claro, de queijo com loroco."
+     ]
+    ]
+   },
+   {
+    "q": "Nicanor",
+    "f": [
+     [
+      "Entonces no digo adiós.",
+      "Então não digo adeus."
+     ],
+     [
+      "Digo hasta el domingo.",
+      "Digo até domingo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "me mudo",
+    "pt": "me mudo de casa"
+   },
+   {
+    "t": "pupusas",
+    "pt": "panquecas recheadas"
+   },
+   {
+    "t": "loroco",
+    "pt": "flor comestível"
+   },
+   {
+    "t": "adiós",
+    "pt": "adeus"
+   },
+   {
+    "t": "hasta",
+    "pt": "até"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Nicanor bate na porta?",
+    "o": [
+     "Para se despedir antes da mudança",
+     "Para vender pupusas de queijo",
+     "Para pedir uma casa emprestada"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando ele vai se mudar?",
+    "o": [
+     "Domingo",
+     "Hoje à noite",
+     "Amanhã"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que faz Nicanor trocar o adeus?",
+    "o": [
+     "Ele resolve não se mudar mais",
+     "Ele pretende voltar para comer no domingo",
+     "Dona Amparo vai se mudar com ele"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "cena",
+  "titulo": "El lado bueno",
+  "titulo_pt": "O lado bom",
+  "lugar": "Rosario",
+  "nomes": [
+   "Genaro",
+   "Nélida"
+  ],
+  "vozes": {
+   "Genaro": "m",
+   "Nélida": "f",
+   "portero": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Todas las mañanas, Genaro sube al ascensor.",
+      "Toda manhã, Genaro entra no elevador."
+     ],
+     [
+      "Allí está doña Nélida, del quinto.",
+      "Lá está dona Nélida, do quinto andar."
+     ],
+     [
+      "Genaro siempre dice buen día.",
+      "Genaro sempre dá bom-dia."
+     ],
+     [
+      "Ella nunca contesta.",
+      "Ela nunca responde."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El portero le explica algo.",
+      "O porteiro explica uma coisa pra ele."
+     ]
+    ]
+   },
+   {
+    "q": "portero",
+    "f": [
+     [
+      "Doña Nélida no oye del lado izquierdo.",
+      "Dona Nélida não escuta do lado esquerdo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hoy Genaro se pone a la derecha.",
+      "Hoje Genaro fica do lado direito."
+     ]
+    ]
+   },
+   {
+    "q": "Genaro",
+    "f": [
+     [
+      "Buen día, doña Nélida.",
+      "Bom dia, dona Nélida."
+     ]
+    ]
+   },
+   {
+    "q": "Nélida",
+    "f": [
+     [
+      "¡Buen día!",
+      "Bom dia!"
+     ],
+     [
+      "Por fin me hablás del lado bueno.",
+      "Até que enfim você fala comigo do lado bom."
+     ]
+    ]
+   },
+   {
+    "q": "Genaro",
+    "f": [
+     [
+      "¿Tiene un minuto?",
+      "A senhora tem um minuto?"
+     ]
+    ]
+   },
+   {
+    "q": "Nélida",
+    "f": [
+     [
+      "Tengo cinco pisos.",
+      "Tenho cinco andares."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ascensor",
+    "pt": "elevador"
+   },
+   {
+    "t": "contesta",
+    "pt": "responde"
+   },
+   {
+    "t": "izquierdo",
+    "pt": "esquerdo"
+   },
+   {
+    "t": "pisos",
+    "pt": "andares"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual era o problema no elevador?",
+    "o": [
+     "O porteiro não deixava Genaro subir",
+     "A vizinha parecia não responder ao bom-dia",
+     "O elevador parava no quinto andar"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que lado dona Nélida não escuta?",
+    "o": [
+     "Do direito",
+     "Dos dois",
+     "Do esquerdo"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela responde hoje?",
+    "o": [
+     "Porque desta vez o cumprimento chega ao ouvido bom",
+     "Porque o porteiro fala no lugar de Genaro",
+     "Porque Genaro grita no quinto andar"
+    ],
+    "c": 0,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "relato",
+  "titulo": "Sin audífonos",
+  "titulo_pt": "Sem fones",
+  "lugar": "Mérida",
+  "nomes": [
+   "Itzel",
+   "Efraín"
+  ],
+  "vozes": {
+   "Itzel": "f",
+   "Efraín": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Son las seis y ya hace calor.",
+      "São seis horas e já faz calor."
+     ],
+     [
+      "Itzel sale a trabajar con sus audífonos.",
+      "Itzel sai pra trabalhar de fones."
+     ],
+     [
+      "Don Efraín barre la banqueta.",
+      "Seu Efraín varre a calçada."
+     ],
+     [
+      "Él mueve la boca y la mano.",
+      "Ele mexe a boca e a mão."
+     ],
+     [
+      "Itzel se quita un audífono.",
+      "Itzel tira um dos fones."
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Buenos días, señorita.",
+      "Bom dia, moça."
+     ]
+    ]
+   },
+   {
+    "q": "Itzel",
+    "f": [
+     [
+      "Buenos días, don Efraín.",
+      "Bom dia, seu Efraín."
+     ],
+     [
+      "Tengo prisa, ¿eh?",
+      "Estou com pressa, viu?"
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Sí, pero hoy no pasa el camión.",
+      "Sei, mas hoje o ônibus não passa."
+     ],
+     [
+      "La calle está cerrada.",
+      "A rua está fechada."
+     ]
+    ]
+   },
+   {
+    "q": "Itzel",
+    "f": [
+     [
+      "¿En serio?",
+      "Sério?"
+     ]
+    ]
+   },
+   {
+    "q": "Efraín",
+    "f": [
+     [
+      "Tiene que ir a la otra esquina.",
+      "Tem que ir pra outra esquina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Itzel guarda los audífonos.",
+      "Itzel guarda os fones."
+     ],
+     [
+      "Le da las gracias y corre.",
+      "Agradece e sai correndo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "audífonos",
+    "pt": "fones"
+   },
+   {
+    "t": "banqueta",
+    "pt": "calçada"
+   },
+   {
+    "t": "barre",
+    "pt": "varre"
+   },
+   {
+    "t": "camión",
+    "pt": "ônibus"
+   },
+   {
+    "t": "se quita",
+    "pt": "tira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Efraín quer dizer a Itzel?",
+    "o": [
+     "Que os fones dela caíram na calçada",
+     "Que ela esqueceu de fechar a porta",
+     "Que o ônibus não vai passar ali hoje"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Efraín está fazendo?",
+    "o": [
+     "Varrendo a calçada",
+     "Esperando o ônibus",
+     "Lavando a rua"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que foi bom tirar o fone?",
+    "o": [
+     "Assim ela ouviu a música da rua fechada",
+     "Assim ela soube que precisava mudar de ponto",
+     "Assim ela pôde ajudar a varrer"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "mensagem",
+  "titulo": "Tres días en la costa",
+  "titulo_pt": "Três dias no litoral",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Paloma",
+   "Bertha"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Buenos días, doña Bertha.",
+      "Bom dia, dona Bertha."
+     ],
+     [
+      "¿Cómo está?",
+      "Como a senhora está?"
+     ],
+     [
+      "Mañana voy a Guayaquil a ver a mi papá.",
+      "Amanhã vou a Guayaquil ver meu pai."
+     ],
+     [
+      "Voy a estar allá tres días.",
+      "Vou ficar três dias lá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Por favor, ¿puede cerrar la ventana si llueve?",
+      "Por favor, a senhora pode fechar a janela se chover?"
+     ],
+     [
+      "La llave está con la señora de la tienda.",
+      "A chave está com a dona da mercearia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El viernes llega mi leche.",
+      "Na sexta chega o meu leite."
+     ],
+     [
+      "Es para usted, con mucho gusto.",
+      "É pra senhora, faço questão."
+     ],
+     [
+      "El queso de la refri también.",
+      "O queijo da geladeira também."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Muchas gracias por todo.",
+      "Muito obrigada por tudo."
+     ],
+     [
+      "Hasta el lunes.",
+      "Até segunda."
+     ],
+     [
+      "Paloma, la del cuarto de arriba.",
+      "Paloma, a do quarto de cima."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "llueve",
+    "pt": "chove"
+   },
+   {
+    "t": "llave",
+    "pt": "chave"
+   },
+   {
+    "t": "tienda",
+    "pt": "mercearia"
+   },
+   {
+    "t": "refri",
+    "pt": "geladeira"
+   },
+   {
+    "t": "arriba",
+    "pt": "cima"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Paloma escreve?",
+    "o": [
+     "Para avisar que viaja e pedir um favor",
+     "Para reclamar da janela do quarto",
+     "Para cobrar o leite de sexta"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Com quem está a chave?",
+    "o": [
+     "Com o pai de Paloma",
+     "Com a dona da mercearia",
+     "Com um vizinho do lado"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Paloma deixa o leite para Bertha?",
+    "o": [
+     "Porque Bertha pagou a passagem dela",
+     "Porque o leite já está na geladeira dela",
+     "Porque não vai estar em casa quando ele chegar"
+    ],
+    "c": 2,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "aviso",
+  "titulo": "Portero nuevo",
+  "titulo_pt": "Porteiro novo",
+  "lugar": "Tarija",
+  "nomes": [
+   "Simón"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Estimados vecinos: desde hoy hay portero nuevo.",
+      "Prezados vizinhos: a partir de hoje tem porteiro novo."
+     ],
+     [
+      "Se llama Simón y viene de Villazón.",
+      "Ele se chama Simón e vem de Villazón."
+     ],
+     [
+      "Trabaja de noche, de siete a seis.",
+      "Trabalha à noite, das sete às seis."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Don Simón todavía no conoce a nadie.",
+      "Seu Simón ainda não conhece ninguém."
+     ],
+     [
+      "Por favor, al entrar tienen que saludar.",
+      "Por favor, cumprimentem ao entrar."
+     ],
+     [
+      "Después tienen que decir nombre y departamento.",
+      "Depois, digam o nome e o apartamento."
+     ],
+     [
+      "Sin eso, él no puede abrir la puerta.",
+      "Sem isso, ele não pode abrir a porta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "También las visitas tienen que hacer lo mismo.",
+      "As visitas também têm que fazer o mesmo."
+     ],
+     [
+      "Gracias por su paciencia.",
+      "Obrigado pela paciência."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Un dato más: le gusta el café sin azúcar.",
+      "Mais uma informação: ele gosta de café sem açúcar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vecinos",
+    "pt": "vizinhos"
+   },
+   {
+    "t": "todavía",
+    "pt": "ainda"
+   },
+   {
+    "t": "saludar",
+    "pt": "cumprimentar"
+   },
+   {
+    "t": "departamento",
+    "pt": "apartamento"
+   },
+   {
+    "t": "dato",
+    "pt": "informação"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o assunto do aviso?",
+    "o": [
+     "A troca da porta principal do prédio",
+     "A chegada de um porteiro e o que fazer na entrada",
+     "Uma reunião de vizinhos à noite"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que é preciso dizer na entrada?",
+    "o": [
+     "Nome e apartamento",
+     "A hora de saída",
+     "O nome do porteiro"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que os moradores antigos precisam se identificar?",
+    "o": [
+     "Porque a porta mudou de chave à noite",
+     "Porque as visitas não podem mais entrar",
+     "Porque o porteiro ainda não sabe quem eles são"
+    ],
+    "c": 2,
+    "onde": 3
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "descricao",
+  "titulo": "El loro del almacén",
+  "titulo_pt": "O louro da venda",
+  "lugar": "Montevideo",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "El almacén de la esquina tiene un loro.",
+      "A venda da esquina tem um louro."
+     ],
+     [
+      "El loro es verde y muy serio.",
+      "O louro é verde e muito sério."
+     ],
+     [
+      "No sabe decir hola.",
+      "Não sabe dizer oi."
+     ],
+     [
+      "Solamente dice “chau, gracias”.",
+      "Só diz “tchau, obrigado”."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Una señora entra a comprar yerba.",
+      "Uma senhora entra pra comprar erva-mate."
+     ],
+     [
+      "El loro grita: “¡Chau, gracias!”.",
+      "O louro grita: “Tchau, obrigado!”."
+     ],
+     [
+      "Ella mira al loro y sale, confundida.",
+      "Ela olha pro louro e sai, confusa."
+     ],
+     [
+      "Un chico quiere pan y pasa lo mismo.",
+      "Um rapaz quer pão e acontece a mesma coisa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El almacenero ya pierde muchos clientes.",
+      "O vendeiro já está perdendo muitos fregueses."
+     ],
+     [
+      "Ahora hay un cartel en la puerta.",
+      "Agora tem um cartaz na porta."
+     ],
+     [
+      "El cartel dice: “Pase. El loro miente”.",
+      "O cartaz diz: “Entre. O louro está mentindo”."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "almacén",
+    "pt": "venda"
+   },
+   {
+    "t": "loro",
+    "pt": "papagaio"
+   },
+   {
+    "t": "chau",
+    "pt": "tchau"
+   },
+   {
+    "t": "yerba",
+    "pt": "erva-mate"
+   },
+   {
+    "t": "cartel",
+    "pt": "cartaz"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema da venda?",
+    "o": [
+     "O louro come o pão dos fregueses",
+     "O vendeiro não cumprimenta ninguém",
+     "O louro se despede de quem está chegando"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a senhora vai comprar?",
+    "o": [
+     "Pão",
+     "Erva-mate",
+     "Alpiste"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que serve o cartaz?",
+    "o": [
+     "Para os fregueses não irem embora ao ouvir o louro",
+     "Para avisar que a venda fechou cedo",
+     "Para ensinar o louro a dizer oi"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "Tres puertas azules",
+  "titulo_pt": "Três portas azuis",
+  "lugar": "Cuenca",
+  "nomes": [
+   "Jimena",
+   "Esteban"
+  ],
+  "vozes": {
+   "Jimena": "f",
+   "Esteban": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Esteban llama desde la calle.",
+      "Esteban liga da rua."
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Jimena, ya estoy en tu barrio.",
+      "Jimena, já estou no seu bairro."
+     ],
+     [
+      "¿Dónde está tu casa?",
+      "Cadê a sua casa?"
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "¿Ves el río?",
+      "Está vendo o rio?"
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Sí, y un puente pequeño.",
+      "Estou, e uma ponte pequena."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Cruza el puente.",
+      "Atravessa a ponte."
+     ],
+     [
+      "Vivo al lado de una panadería.",
+      "Moro do lado de uma padaria."
+     ],
+     [
+      "Mi puerta es azul.",
+      "A minha porta é azul."
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Aquí hay tres puertas azules.",
+      "Aqui tem três portas azuis."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "¿Hay una con un gato en la ventana?",
+      "Tem uma com um gato na janela?"
+     ]
+    ]
+   },
+   {
+    "q": "Esteban",
+    "f": [
+     [
+      "Sí, un gato gordo y blanco.",
+      "Tem, um gato gordo e branco."
+     ]
+    ]
+   },
+   {
+    "q": "Jimena",
+    "f": [
+     [
+      "Esa es.",
+      "É essa."
+     ],
+     [
+      "El gato es el número de mi casa.",
+      "O gato é o número da minha casa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "barrio",
+    "pt": "bairro"
+   },
+   {
+    "t": "puente",
+    "pt": "ponte"
+   },
+   {
+    "t": "al lado de",
+    "pt": "ao lado de"
+   },
+   {
+    "t": "ventana",
+    "pt": "janela"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Esteban está tentando fazer?",
+    "o": [
+     "Achar a casa de Jimena",
+     "Comprar pão perto do rio",
+     "Procurar um gato perdido"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fica ao lado da casa?",
+    "o": [
+     "Uma ponte",
+     "Uma farmácia",
+     "Uma padaria"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Esteban reconhece a porta certa?",
+    "o": [
+     "É a única porta azul perto do rio",
+     "É a porta azul que tem o gato na janela",
+     "É a porta com o número escrito em branco"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "La casa de arriba",
+  "titulo_pt": "A casa de cima",
+  "lugar": "Arequipa",
+  "nomes": [
+   "Anselmo",
+   "Bruno"
+  ],
+  "vozes": {
+   "Anselmo": "m",
+   "Bruno": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bruno llega de Puno con una mochila.",
+      "Bruno chega de Puno com uma mochila."
+     ]
+    ]
+   },
+   {
+    "q": "Anselmo",
+    "f": [
+     [
+      "Pasa, primo.",
+      "Entra, primo."
+     ],
+     [
+      "Aquí está la sala.",
+      "Aqui é a sala."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "Es pequeñita.",
+      "É pequenininha."
+     ]
+    ]
+   },
+   {
+    "q": "Anselmo",
+    "f": [
+     [
+      "La cocina está detrás de la cortina.",
+      "A cozinha fica atrás da cortina."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "¿Y el baño?",
+      "E o banheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Anselmo",
+    "f": [
+     [
+      "En el patio, junto al lavadero.",
+      "No quintal, junto do tanque."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "¿Hay un cuarto para mí?",
+      "Tem um quarto pra mim?"
+     ]
+    ]
+   },
+   {
+    "q": "Anselmo",
+    "f": [
+     [
+      "Hay un sofá.",
+      "Tem um sofá."
+     ],
+     [
+      "Y también tenemos azotea.",
+      "E também temos laje."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Suben.",
+      "Os dois sobem."
+     ],
+     [
+      "Desde arriba se ve el Misti con nieve.",
+      "De cima dá pra ver o Misti com neve."
+     ]
+    ]
+   },
+   {
+    "q": "Bruno",
+    "f": [
+     [
+      "No necesito cuarto.",
+      "Não preciso de quarto."
+     ],
+     [
+      "Yo vivo aquí arriba.",
+      "Eu moro aqui em cima."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "patio",
+    "pt": "quintal"
+   },
+   {
+    "t": "lavadero",
+    "pt": "tanque"
+   },
+   {
+    "t": "azotea",
+    "pt": "laje"
+   },
+   {
+    "t": "nieve",
+    "pt": "neve"
+   },
+   {
+    "t": "detrás",
+    "pt": "atrás"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Anselmo está fazendo?",
+    "o": [
+     "Vendendo um sofá usado",
+     "Mostrando a casa ao primo",
+     "Alugando um quarto em Puno"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica o banheiro?",
+    "o": [
+     "Atrás da cortina",
+     "Na laje",
+     "No quintal"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Bruno já não se importa com o quarto?",
+    "o": [
+     "Ele gostou tanto da vista da laje que quer ficar lá",
+     "Anselmo oferece a cama dele ao primo",
+     "A sala é grande e tem dois sofás"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "El mismo edificio",
+  "titulo_pt": "O mesmo prédio",
+  "lugar": "Rosario",
+  "nomes": [
+   "Lorena"
+  ],
+  "vozes": {
+   "Lorena": "f",
+   "chofer": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Llueve y Lorena sube a un taxi.",
+      "Está chovendo e Lorena entra num táxi."
+     ]
+    ]
+   },
+   {
+    "q": "chofer",
+    "f": [
+     [
+      "¿Adónde vamos?",
+      "Pra onde vamos?"
+     ]
+    ]
+   },
+   {
+    "q": "Lorena",
+    "f": [
+     [
+      "A Mitre al dos mil, por favor.",
+      "Pra rua Mitre, altura do dois mil, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "chofer",
+    "f": [
+     [
+      "¿Cerca de la plaza?",
+      "Perto da praça?"
+     ]
+    ]
+   },
+   {
+    "q": "Lorena",
+    "f": [
+     [
+      "Sí, el edificio gris, frente al kiosco.",
+      "Isso, o prédio cinza, em frente à banca."
+     ]
+    ]
+   },
+   {
+    "q": "chofer",
+    "f": [
+     [
+      "¿El que tiene un balcón roto?",
+      "O que tem uma sacada quebrada?"
+     ]
+    ]
+   },
+   {
+    "q": "Lorena",
+    "f": [
+     [
+      "Ese. Yo vivo en el tercero.",
+      "Esse. Eu moro no terceiro."
+     ]
+    ]
+   },
+   {
+    "q": "chofer",
+    "f": [
+     [
+      "¡No puede ser!",
+      "Não acredito!"
+     ],
+     [
+      "Yo vivo en el cuarto.",
+      "Eu moro no quarto andar."
+     ]
+    ]
+   },
+   {
+    "q": "Lorena",
+    "f": [
+     [
+      "¿Vos sos el del piano?",
+      "É você o do piano?"
+     ]
+    ]
+   },
+   {
+    "q": "chofer",
+    "f": [
+     [
+      "No, yo soy el del perro.",
+      "Não, eu sou o do cachorro."
+     ]
+    ]
+   },
+   {
+    "q": "Lorena",
+    "f": [
+     [
+      "Ah.",
+      "Ah."
+     ],
+     [
+      "Entonces tenemos que hablar.",
+      "Então a gente precisa conversar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "edificio",
+    "pt": "prédio"
+   },
+   {
+    "t": "frente al",
+    "pt": "em frente a"
+   },
+   {
+    "t": "kiosco",
+    "pt": "banca"
+   },
+   {
+    "t": "balcón",
+    "pt": "sacada"
+   },
+   {
+    "t": "roto",
+    "pt": "quebrado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois descobrem na corrida?",
+    "o": [
+     "Que os dois tocam piano",
+     "Que a praça fechou por causa da chuva",
+     "Que moram no mesmo prédio"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fica em frente ao prédio?",
+    "o": [
+     "Uma banca",
+     "Uma praça",
+     "Uma padaria"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Lorena quer conversar?",
+    "o": [
+     "O piano dele é bonito e ela quer aulas",
+     "O cachorro dele provavelmente a incomoda",
+     "A corrida saiu mais cara que o normal"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "cena",
+  "titulo": "¿Y la cama?",
+  "titulo_pt": "E a cama?",
+  "lugar": "Mérida",
+  "nomes": [
+   "Aurora",
+   "Noelia"
+  ],
+  "vozes": {
+   "Aurora": "f",
+   "Noelia": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Noelia visita a Aurora en Mérida.",
+      "Noelia visita Aurora em Mérida."
+     ],
+     [
+      "La casa tiene un solo cuarto, muy alto.",
+      "A casa tem um cômodo só, bem alto."
+     ],
+     [
+      "Hay una mesa, dos sillas y un ventilador.",
+      "Tem uma mesa, duas cadeiras e um ventilador."
+     ]
+    ]
+   },
+   {
+    "q": "Noelia",
+    "f": [
+     [
+      "Oye, ¿dónde duermes?",
+      "Ei, onde você dorme?"
+     ]
+    ]
+   },
+   {
+    "q": "Aurora",
+    "f": [
+     [
+      "Aquí mismo.",
+      "Aqui mesmo."
+     ]
+    ]
+   },
+   {
+    "q": "Noelia",
+    "f": [
+     [
+      "Pero no hay cama.",
+      "Mas não tem cama."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Aurora abre un cajón y saca una tela.",
+      "Aurora abre uma gaveta e tira um pano."
+     ],
+     [
+      "Es una hamaca de muchos colores.",
+      "É uma rede de muitas cores."
+     ],
+     [
+      "La cuelga de una pared a otra.",
+      "Ela pendura de uma parede à outra."
+     ]
+    ]
+   },
+   {
+    "q": "Aurora",
+    "f": [
+     [
+      "En la noche es cama.",
+      "De noite é cama."
+     ],
+     [
+      "En el día es espacio.",
+      "De dia é espaço."
+     ]
+    ]
+   },
+   {
+    "q": "Noelia",
+    "f": [
+     [
+      "¿Y yo?",
+      "E eu?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Aurora señala otros dos ganchos.",
+      "Aurora aponta mais dois ganchos."
+     ]
+    ]
+   },
+   {
+    "q": "Aurora",
+    "f": [
+     [
+      "Tengo una hamaca azul para las visitas.",
+      "Tenho uma rede azul pras visitas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cajón",
+    "pt": "gaveta"
+   },
+   {
+    "t": "hamaca",
+    "pt": "rede"
+   },
+   {
+    "t": "cuelga",
+    "pt": "pendura"
+   },
+   {
+    "t": "sillas",
+    "pt": "cadeiras"
+   },
+   {
+    "t": "señala",
+    "pt": "aponta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Noelia estranha na casa?",
+    "o": [
+     "Não ver nenhuma cama",
+     "Não ter mesa para comer",
+     "Não haver ventilador no calor"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Aurora guarda a rede?",
+    "o": [
+     "Num gancho",
+     "Numa gaveta",
+     "Debaixo da mesa"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Noelia vai passar a noite?",
+    "o": [
+     "Numa cama guardada para visitas",
+     "Em duas cadeiras juntas",
+     "Numa rede pendurada como a da amiga"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "relato",
+  "titulo": "Un baño para siete",
+  "titulo_pt": "Um banheiro pra sete",
+  "lugar": "Santa Ana",
+  "nomes": [
+   "Óscar"
+  ],
+  "vozes": {
+   "abuelo": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Óscar vive cerca de la catedral de Santa Ana.",
+      "Óscar mora perto da catedral de Santa Ana."
+     ],
+     [
+      "En su casa hay tres cuartos y un baño.",
+      "Na casa dele há três quartos e um banheiro."
+     ],
+     [
+      "Allí viven siete personas.",
+      "Lá moram sete pessoas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "A las seis siempre hay una fila en el pasillo.",
+      "Às seis sempre tem fila no corredor."
+     ],
+     [
+      "Primero su hermana, después sus sobrinos.",
+      "Primeiro a irmã, depois os sobrinhos."
+     ],
+     [
+      "Óscar llega tarde al trabajo.",
+      "Óscar chega atrasado no trabalho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hoy tiene un plan.",
+      "Hoje ele tem um plano."
+     ],
+     [
+      "Pone el despertador a las cinco.",
+      "Põe o despertador pras cinco."
+     ],
+     [
+      "Camina despacio, sin luz, con su toalla.",
+      "Anda devagar, no escuro, com a toalha."
+     ],
+     [
+      "Toca la puerta del baño.",
+      "Bate na porta do banheiro."
+     ],
+     [
+      "Adentro, su abuelo canta un bolero.",
+      "Lá dentro, o avô está cantando um bolero."
+     ]
+    ]
+   },
+   {
+    "q": "abuelo",
+    "f": [
+     [
+      "¡Me faltan tres canciones!",
+      "Ainda faltam três músicas!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "despacio",
+    "pt": "devagar"
+   },
+   {
+    "t": "pasillo",
+    "pt": "corredor"
+   },
+   {
+    "t": "sobrinos",
+    "pt": "sobrinhos"
+   },
+   {
+    "t": "adentro",
+    "pt": "lá dentro"
+   },
+   {
+    "t": "toalla",
+    "pt": "toalha"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema de Óscar?",
+    "o": [
+     "A casa fica longe do trabalho",
+     "Muita gente usa o único banheiro",
+     "O avô não deixa ninguém dormir"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas toca o despertador hoje?",
+    "o": [
+     "Às cinco",
+     "Às seis",
+     "Às três"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O plano de Óscar dá certo?",
+    "o": [
+     "Sim, ele é o primeiro da fila do dia",
+     "Não, porque o despertador não toca",
+     "Não, o avô chegou antes e vai demorar"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "mensagem",
+  "titulo": "Departamento nuevo",
+  "titulo_pt": "Apartamento novo",
+  "lugar": "Tarija",
+  "nomes": [
+   "Marisol"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hola, mamá.",
+      "Oi, mãe."
+     ],
+     [
+      "Ya estoy en mi departamento de Tarija.",
+      "Já estou no meu apartamento de Tarija."
+     ],
+     [
+      "Es chico, pero me gusta mucho.",
+      "É pequeno, mas gosto muito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La cocina tiene una ventana grande.",
+      "A cozinha tem uma janela grande."
+     ],
+     [
+      "El baño no tiene ninguna.",
+      "O banheiro não tem nenhuma."
+     ],
+     [
+      "Mi cama está al lado de la puerta.",
+      "A minha cama fica ao lado da porta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "El barrio es tranquilo.",
+      "O bairro é sossegado."
+     ],
+     [
+      "Hay un mercado a dos cuadras.",
+      "Tem um mercado a duas quadras."
+     ],
+     [
+      "También hay una farmacia y una plaza.",
+      "Também tem uma farmácia e uma praça."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Solo hay un problema.",
+      "Só tem um problema."
+     ],
+     [
+      "Abajo venden salteñas desde las ocho.",
+      "Lá embaixo vendem salteñas a partir das oito."
+     ],
+     [
+      "El olor sube hasta mi almohada.",
+      "O cheiro sobe até o meu travesseiro."
+     ],
+     [
+      "Ya llevo tres hoy.",
+      "Hoje já foram três."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Un beso, Marisol.",
+      "Um beijo, Marisol."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cuadras",
+    "pt": "quadras"
+   },
+   {
+    "t": "salteñas",
+    "pt": "pastéis assados"
+   },
+   {
+    "t": "olor",
+    "pt": "cheiro"
+   },
+   {
+    "t": "almohada",
+    "pt": "travesseiro"
+   },
+   {
+    "t": "abajo",
+    "pt": "embaixo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que Marisol escreve?",
+    "o": [
+     "Sobre um emprego num mercado",
+     "Sobre a receita de salteñas",
+     "Sobre o lugar onde está morando agora"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual cômodo não tem janela?",
+    "o": [
+     "A cozinha",
+     "O banheiro",
+     "O quarto"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que as salteñas são um problema?",
+    "o": [
+     "O cheiro a faz comer várias",
+     "O barulho da venda não a deixa dormir",
+     "Elas são vendidas longe, a duas quadras"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "anuncio",
+  "titulo": "Se alquila cuarto",
+  "titulo_pt": "Aluga-se quarto",
+  "lugar": "Montevideo",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Alquilo un cuarto en el barrio Cordón.",
+      "Alugo um quarto no bairro Cordón."
+     ],
+     [
+      "Es para una persona tranquila.",
+      "É pra uma pessoa sossegada."
+     ],
+     [
+      "Tiene cama, mesa, estufa y un balcón chico.",
+      "Tem cama, mesa, aquecedor e uma sacada pequena."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La cocina y el baño son compartidos.",
+      "A cozinha e o banheiro são compartilhados."
+     ],
+     [
+      "En la casa somos dos estudiantes.",
+      "Na casa somos dois estudantes."
+     ],
+     [
+      "Cerca hay ómnibus, feria los domingos y almacén.",
+      "Perto tem ônibus, feira aos domingos e mercearia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cuesta nueve mil pesos por mes.",
+      "Custa nove mil pesos por mês."
+     ],
+     [
+      "El agua está incluida.",
+      "A água está incluída."
+     ],
+     [
+      "La luz es aparte.",
+      "A luz é à parte."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "No hay ascensor y son cuatro pisos.",
+      "Não tem elevador e são quatro andares."
+     ],
+     [
+      "Hay un gato gris.",
+      "Tem um gato cinza."
+     ],
+     [
+      "Duerme en todas las camas.",
+      "Dorme em todas as camas."
+     ],
+     [
+      "No paga alquiler.",
+      "Não paga aluguel."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "alquilo",
+    "pt": "alugo"
+   },
+   {
+    "t": "estufa",
+    "pt": "aquecedor"
+   },
+   {
+    "t": "compartidos",
+    "pt": "compartilhados"
+   },
+   {
+    "t": "ómnibus",
+    "pt": "ônibus"
+   },
+   {
+    "t": "aparte",
+    "pt": "à parte"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio oferece?",
+    "o": [
+     "Um quarto numa casa com outras pessoas",
+     "Um apartamento inteiro com elevador",
+     "Um gato para quem mora sozinho"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se paga à parte?",
+    "o": [
+     "A água",
+     "O aquecedor",
+     "A luz"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o futuro morador deve esperar?",
+    "o": [
+     "Morar sozinho e usar um banheiro próprio",
+     "Subir escadas e talvez dividir a cama com o gato",
+     "Pagar menos porque o gato divide o aluguel"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "descricao",
+  "titulo": "Paredes de sillar",
+  "titulo_pt": "Paredes de pedra branca",
+  "lugar": "Arequipa",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vivo en una casa vieja en San Lázaro.",
+      "Moro numa casa antiga em San Lázaro."
+     ],
+     [
+      "Es toda de sillar, una piedra blanca.",
+      "É toda de sillar, uma pedra branca."
+     ],
+     [
+      "Las paredes son muy gruesas.",
+      "As paredes são muito grossas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Tiene un patio con geranios y dos cuartos.",
+      "Tem um pátio com gerânios e dois quartos."
+     ],
+     [
+      "El techo de la sala es curvo.",
+      "O teto da sala é curvo."
+     ],
+     [
+      "Al mediodía hace calor en la calle.",
+      "Ao meio-dia faz calor na rua."
+     ],
+     [
+      "Adentro siempre hace fresco.",
+      "Dentro está sempre fresco."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En la esquina venden queso helado.",
+      "Na esquina vendem queso helado."
+     ],
+     [
+      "Los turistas toman fotos de mi puerta.",
+      "Os turistas tiram fotos da minha porta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Me gusta mucho mi casa.",
+      "Gosto muito da minha casa."
+     ],
+     [
+      "Pero el internet no cruza las paredes.",
+      "Mas a internet não atravessa as paredes."
+     ],
+     [
+      "Para mandar esto, estoy en el patio.",
+      "Pra mandar isto, estou no pátio."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sillar",
+    "pt": "pedra vulcânica branca"
+   },
+   {
+    "t": "gruesas",
+    "pt": "grossas"
+   },
+   {
+    "t": "techo",
+    "pt": "teto"
+   },
+   {
+    "t": "queso helado",
+    "pt": "sorvete de leite"
+   },
+   {
+    "t": "cruza",
+    "pt": "atravessa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o texto descreve?",
+    "o": [
+     "Um passeio de turistas pelo campo",
+     "A casa onde a pessoa mora",
+     "Uma loja de pedras na esquina"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como fica dentro da casa ao meio-dia?",
+    "o": [
+     "Muito quente",
+     "Úmido",
+     "Fresco"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a pessoa está no pátio?",
+    "o": [
+     "Lá a internet funciona, apesar das paredes grossas",
+     "Dentro da casa faz calor demais para escrever",
+     "Os turistas pedem que ela apareça nas fotos"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ }
+]
