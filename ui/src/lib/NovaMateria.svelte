@@ -96,12 +96,10 @@
         <button class="v-grande" type="submit" disabled={!nome.trim() || criando}>Criar matéria</button>
       </form>
       <section class="prontas">
-        {#if prontas}<Vitrine lista={prontas} {tem} procura={nome} onver={ver} />
-        {:else}
+        {#if semProntas}
           <h2 class="v-h2">Ou uma pronta</h2>
-          {#if semProntas}<p class="v-apoio" role="alert">{semProntas}</p><button class="v-elo" onclick={lerProntas}>Tentar de novo</button>
-          {:else}<p class="v-apoio" role="status">Vendo as matérias prontas…</p>{/if}
-        {/if}
+          <p class="v-apoio" role="alert">{semProntas}</p><button class="v-elo" onclick={lerProntas}>Tentar de novo</button>
+        {:else}<Vitrine lista={prontas} {tem} procura={nome} onver={ver} />{/if}
       </section>
       <section class="linguas">
         <h2 class="v-h2">Ou uma língua</h2>

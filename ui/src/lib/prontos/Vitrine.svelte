@@ -8,14 +8,15 @@
   import { achar, type Pronto } from "./prontos";
 
   let { lista, tem, procura = "", onver }: {
-    lista: Pronto[];
+    /** nulo enquanto a lista não chega: o lugar dela já fica guardado, para nada embaixo pular */
+    lista: Pronto[] | null;
     /** as que já estão na coleção */
     tem: Record<string, unknown>;
     procura?: string;
     onver: (p: Pronto) => void;
   } = $props();
-  const achadas = $derived(achar(lista, procura));
-  const mostradas = $derived(achadas.length ? achadas : lista);
+  const achadas = $derived(lista ? achar(lista, procura) : []);
+  const mostradas = $derived(achadas.length ? achadas : (lista ?? []));
   /** a letra enche o cartão: "Na" se lê de longe, uma pergunta comprida cabe inteira e a palavra maior não se parte */
   const letra = (t: string) => {
     const maior = Math.max(...t.split(/\s+/).map((p) => p.length));
@@ -24,7 +25,9 @@
 </script>
 
 <h2 class="v-h2" id="t-prontas">{achadas.length ? "Prontas sobre isso" : "Ou uma pronta"}</h2>
+{#if !lista}<p class="so-leitor" role="status">Vendo as matérias prontas…</p>{/if}
 <ul class="prontas" aria-labelledby="t-prontas">
+  {#if !lista}{#each { length: 12 } as _, i (i)}<li class="espera" aria-hidden="true"><span class="cartao"></span><i></i><i></i></li>{/each}{/if}
   {#each mostradas as p (p.id)}
     <li><button data-pronto={p.id} onclick={() => onver(p)}>
       <span class="cartao" class:figura={!!p.capa} style:font-size={p.capa ? null : `${letra(p.amostra.frente)}px`} aria-hidden="true">{#if p.capa}<img src={p.capa} alt="" />{:else}{p.amostra.frente}{/if}</span>
@@ -45,6 +48,10 @@
   .figura img { max-width: 100%; max-height: 104px; border-radius: 4px; }
   .nome { font-size: 15.5px; font-weight: 680; line-height: 1.25; text-wrap: balance; }
   small { font-size: 14px; line-height: 1.35; color: var(--grafite); }
+  .espera .cartao { display: block; background: var(--superficie-2); }
+  .espera .cartao::after { display: none; }
+  .espera i { display: block; width: 72%; height: 13px; margin: 3px 0 8px; border-radius: 4px; background: var(--superficie-2); }
+  .espera i + i { width: 44%; height: 11px; margin: 0 0 3px; }
   button:active .cartao { transform: scale(0.98); }
   @media (hover: hover) { button:hover .cartao::after { transform: scaleX(1.5); } }
   @media (min-width: 45em) {

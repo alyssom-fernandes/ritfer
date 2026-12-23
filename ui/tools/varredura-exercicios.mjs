@@ -33,6 +33,8 @@ for (const l of linguas) {
     await p.getByRole("button", { name: "Começar do zero" }).click({ timeout: 60000 });
     // quem começa do zero escolhe a língua pelo Hoje (a área Línguas virou uma matéria, 23/12/2026)
     await p.getByRole("button", { name: "Estudar uma língua" }).click();
+    // dois toques em menos de 350 ms no mesmo lugar contam como um (lib/toqueDuplo.ts), e a língua abre onde estava o botão
+    await p.waitForTimeout(450);
     await p.getByRole("button", { name: new RegExp(`^${l.nome}`) }).click();
     await p.getByRole("tab", { name: "Praticar" }).click({ timeout: 90000 });
     await p.locator(".praticar .ex").first().waitFor({ state: "attached", timeout: 30000 });
