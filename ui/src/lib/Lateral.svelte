@@ -75,7 +75,7 @@
   @media (min-width: 68.75em) {
     .coluna { position: fixed; inset: 0 auto 0 0; z-index: 6; width: 236px; display: flex; flex-direction: column; gap: 20px; padding: 24px 12px 14px; overflow: auto; border-right: 1px solid var(--linha); }
     .marca { flex: none; align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 0; background: none; color: var(--tinta); cursor: pointer; }
-    .grupo { display: grid; gap: 1px; }
+    .grupo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; }
     .item { width: 100%; min-height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--grafite); font-size: 15px; font-weight: 560; text-align: left; cursor: pointer; transition: background 140ms, color 140ms; }
     .item > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .item em { margin-left: auto; font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }

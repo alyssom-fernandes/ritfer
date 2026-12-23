@@ -114,7 +114,8 @@
   .verso {
     --tinta: var(--verso-texto); --grafite: var(--verso-sec); --linha: color-mix(in srgb, var(--verso-texto) 18%, var(--verso)); --superficie: color-mix(in srgb, var(--verso-texto) 6%, var(--verso));
     --superficie-2: color-mix(in srgb, var(--verso-texto) 12%, var(--verso));
-    min-height: 100%; padding: 26px 34px 26px 50px; background: var(--verso); color: var(--tinta);
+    /* quem estica é a grade: com altura em porcentagem, o Safari não deixava o cartão encolher */
+    padding: 26px 34px 26px 50px; background: var(--verso); color: var(--tinta);
   }
   .virado .frente { visibility: hidden; transition: visibility 0s 360ms; }
   .folha { display: grid; position: relative; z-index: 2; width: calc(100% + 13px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 100%, 13px 100%); transform: translate3d(calc(100% - 39px), 0, 0); pointer-events: none; }
@@ -140,12 +141,21 @@
   }
   /* no computador, o mesmo palco do estudo: o cartão largo no meio, e tudo cabe sem rolar */
   @media (min-width: 68.75em) {
-    .mesa { max-width: clamp(720px, 37.5vw, 1040px); max-height: calc(100dvh - 118px); }
+    .mesa { max-width: clamp(720px, 37.5vw, 1040px); max-height: calc(100dvh - 118px - var(--aviso, 0px)); }
     .cartao { flex: 0 1 min(clamp(300px, 56dvh, 900px), 620px); min-height: max-content; }
     .lado { min-height: 250px; }
     .frente { margin-right: 40px; padding: 40px 34px 40px 52px; }
     .verso { padding: 40px 56px 40px 78px; }
     .pe, .depois { flex: none; }
+  }
+  @media (min-width: 68.75em) and (max-height: 46em) { .frente, .verso { padding-block: 26px; } .lado { min-height: 220px; } }
+  /* tela baixa: menos ar, e o cartão cede antes de o botão sair da vista */
+  @media (max-height: 38.75em) and (max-width: 44.99em) {
+    .mesa { gap: 8px; }
+    .cartao { min-height: 128px; border-radius: 18px; }
+    .lado { gap: 10px; }
+    .frente { padding: 16px 12px 16px 18px; }
+    .verso { padding: 16px 26px 16px 44px; }
   }
   @media (prefers-reduced-motion: reduce) { .virado .folha, .virado .dobra, .virado .frente, .dobra { transition: none; } }
   :global(.sem-movimento) :is(.folha, .dobra, .frente) { transition: none !important; }

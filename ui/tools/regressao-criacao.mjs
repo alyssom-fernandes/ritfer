@@ -387,6 +387,26 @@ try {
       const t = await p.locator("ul.lista").innerText(); return /81/.test(t) && /oito anos/.test(t) ? "" : `leu: ${t}`;
     });
 
+    await item("vários: a IA só aparece com chave, avisa para onde vai, e o que ela inventa fica de fora", async () => {
+      const texto = `O Senado ${m} tem 81 senadores. O voto é secreto e direto.`;
+      await varios(texto); if (await p.locator("button:has-text('Pedir à IA')").count()) return "aparece sem chave";
+      // chave de mentira e resposta feita aqui: nada sai do computador
+      await p.evaluate(() => localStorage.setItem("ritfer:ia-chave", "de-mentira"));
+      let pedidos = 0;
+      await p.route("https://api.groq.com/**", (r) => { pedidos++; return r.fulfill({ json: { choices: [{ message: { content: JSON.stringify({ cartoes: [{ tipo: "pergunta", frente: "Como é o voto?", verso: "Secreto e direto", trecho: "O voto é secreto e direto." }, { tipo: "pergunta", frente: "Quem inventou o voto?", verso: "Ninguém sabe", trecho: "O voto foi inventado na Grécia." }] }) } }] } }); });
+      try {
+        await abrir(); await varios(texto); await p.click("button:has-text('Pedir à IA')");
+        if (pedidos || !(await p.locator(".antes-da-ia:has-text('Groq')").count())) return "enviou sem avisar";
+        await p.click("button:has-text('Enviar o texto')"); await p.waitForSelector(`${PROPOSTO} .selo`);
+        return igual(await p.locator(`${PROPOSTO} .selo`).count(), 1, "cartões da IA com trecho no texto");
+      } finally { await p.unroute("https://api.groq.com/**"); await p.evaluate(() => localStorage.removeItem("ritfer:ia-chave")); }
+    });
+    await item("vários: a coleção inteira do Anki leva aos Ajustes", async () => {
+      await varios(); await p.setInputFiles(".abrir input[accept*='.apkg']", { name: "colecao.colpkg", mimeType: "application/octet-stream", buffer: Buffer.from("x") });
+      await p.click("button:has-text('Abrir Ajustes')"); await espera(700);
+      return igual(await p.locator("#aba-varios").count(), 0, "a janela de criar ainda aberta");
+    });
+
     // ------------------------------------------------------------------ cartão para qualquer matéria
     const guardou = async (texto, busca, oque) => { await p.fill("dialog input[list]:visible", D2); await p.click("dialog .acima"); await p.waitForSelector(".criado:visible button"); return igual(await quantos(`${busca} ${texto}`), 1, oque); };
     const por = async (nome) => { const direto = p.getByRole("button", { name: nome, exact: true }).last(); if (await direto.isVisible().catch(() => false)) return direto.click(); await p.getByRole("button", { name: /^Pôr lista/ }).last().click(); await p.getByRole("menuitem", { name: nome }).click(); };

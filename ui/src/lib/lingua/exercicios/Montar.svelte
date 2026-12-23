@@ -1,16 +1,17 @@
 <!--
   Montar: a frase se faz com peças. Tocar numa peça leva ao fim da frase; tocar nela na frase devolve, e o lugar
   dela no banco fica guardado. "-lo" cola na peça de antes. Lugares marcados (casas) aparecem vazios até a peça
-  chegar. Vale qualquer das respostas do item.
+  chegar. Vale qualquer das respostas do item. Com `inicio`, essa peça já vem posta e não sai; com `verbo`,
+  o infinitivo aparece embaixo da tradução; `destaca` são as palavras marcadas no verso.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { tick } from "svelte";
+  import { tick, untrack } from "svelte";
   import { flip } from "svelte/animate";
   import Mesa from "../../pratica/Mesa.svelte";
   import { compararVarias } from "../comparar";
-  import { tokensDe } from "../conteudo";
+  import { tokensDe, type ModosMontar } from "../conteudo";
   import { LINGUAS } from "../linguas";
   import TextoLingua from "../TextoLingua.svelte";
   import Frase from "./Frase.svelte";
@@ -18,9 +19,11 @@
   import { erroDeMontar, juntar, pecasDaResposta, trechos, type ItemMontar } from "./rodada";
   import { semMovimento, teclado, type PropsTela } from "./tela";
 
-  let { ap, x, como, rotulo, ouvir, aoResponder, seguir }: PropsTela<ItemMontar> = $props();
+  let { ap, x, como, rotulo, ouvir, aoResponder, seguir }: PropsTela<ItemMontar & ModosMontar> = $props();
+  /** o começo da frase que já vem posto: ocupa o primeiro lugar e não volta ao banco */
+  const presa = untrack(() => (x.inicio ? x.pecas.indexOf(x.inicio) : -1)), base = presa < 0 ? 0 : 1;
   /** as peças na frase, pelo número delas no banco */
-  let frase = $state<number[]>([]), veredito = $state.raw<{ ok: boolean; r: string } | null>(null);
+  let frase = $state<number[]>(base ? [presa] : []), veredito = $state.raw<{ ok: boolean; r: string } | null>(null);
   let banco = $state<HTMLElement>(), linha = $state<HTMLElement>(), conferir = $state<HTMLButtonElement>();
 
   const tag = $derived(LINGUAS[ap.l].tag), partida = $derived(x.f ? trechos(x.f) : null);
@@ -30,7 +33,14 @@
   const vazios = $derived(Array.from({ length: Math.max(0, Math.max(-1, ...casas) + 1 - frase.length) }, (_, k) => k + frase.length));
   // no verso, fica marcado o que a frase de partida não tinha
   const novas = $derived.by((): [number, number][] => {
-    if (!partida || !veredito) return [];
+    if (!veredito) return [];
+    if (x.destaca) {
+      const lugar = new Map<string, [number, number]>();
+      let q = 0;
+      for (const k of tokensDe(ap, veredito.r)) { if (k.palavra) lugar.set(k.t.toLowerCase(), [q, q + k.t.length]); q += k.t.length; }
+      return x.destaca.flatMap((d) => { const l = lugar.get(d.toLowerCase()); return l ? [l] : []; });
+    }
+    if (!partida) return [];
     // a palavra do trecho trocado não conta: em "la película" → "La quiero ver", o la é outro
     let fica = "", de = 0;
     for (const [a, b] of partida.marcas) { fica += partida.t.slice(de, a); de = b; }
@@ -39,6 +49,9 @@
     for (const k of tokensDe(ap, veredito.r)) { if (k.palavra && !antes.has(k.t.toLowerCase())) l.push([p, p + k.t.length]); p += k.t.length; }
     return l;
   });
+  const letras = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+  /** as letras estão certas e na ordem: o que sobrou foi o espaço ("an komme") */
+  const partido = $derived(!!veredito && !veredito.ok && x.r.some((r) => letras(r) === letras(montada)));
   const outras = $derived(veredito ? x.r.filter((r) => r !== veredito!.r) : []);
   const tocar = (sozinho = false) => void ouvir(x.ar?.[Math.max(0, x.r.indexOf(veredito?.r ?? x.r[0]))] ?? (veredito && veredito.r !== x.r[0] ? undefined : x.a), veredito?.r ?? x.r[0], sozinho);
 
@@ -61,7 +74,7 @@
   }
   async function tirar(k: number, teclou = false) {
     const n = frase[k];
-    if (veredito || n === undefined) return;
+    if (veredito || n === undefined || k < base) return;
     const de = naFrase(n)?.getBoundingClientRect();
     frase = frase.filter((_, q) => q !== k);
     await tick();
@@ -69,16 +82,16 @@
     if (teclou) noBanco(n)?.focus();
   }
   function responder() {
-    if (veredito || !frase.length) return;
+    if (veredito || frase.length <= base) return;
     const pecas = frase.map((n) => x.pecas[n]), c = compararVarias(ap.l, x.r, montada, { cortes: ap.cortes, leituraDe: ap.leituraDe });
     veredito = { ok: c.certo, r: c.certo ? c.resposta : x.r[0] };
     aoResponder({ ok: c.certo, escolhida: montada, certa: veredito.r, ...(c.certo ? {} : { detalhe: { erro: erroDeMontar(ap.l, pecas, x.r) } }) });
     tocar(true);
   }
-  const titulo = $derived(!veredito ? "" : veredito.ok ? "Certo" : erroDeMontar(ap.l, frase.map((n) => x.pecas[n]), x.r) === "ordem" ? "A ordem é outra" : "Quase: compare as peças");
+  const titulo = $derived(!veredito ? "" : veredito.ok ? "Certo" : partido ? "Aqui é uma palavra só" : erroDeMontar(ap.l, frase.map((n) => x.pecas[n]), x.r) === "ordem" ? "A ordem é outra" : "Quase: compare as peças");
   function tecla(e: KeyboardEvent) {
     if (veredito) teclado(e, { espaco: () => tocar(), enter: seguir });
-    else teclado(e, { numero: (n) => void por(n), enter: frase.length ? responder : undefined, apagar: () => void tirar(frase.length - 1) });
+    else teclado(e, { numero: (n) => void por(n), enter: frase.length > base ? responder : undefined, apagar: () => void tirar(frase.length - 1) });
   }
 </script>
 
@@ -89,15 +102,18 @@
   {#snippet frente()}
     <div class="px-frente px-monta" tabindex="-1">
       {#if partida}<Frase {ap} f={partida.t} marcas={partida.marcas} />{:else}<p class="v-frase">{x.pt}</p>{/if}
+      {#if x.verbo}<p class="verbo" lang={tag}><span class="so-leitor" lang="pt-BR">Verbo: </span>{x.verbo}</p>{/if}
       <div class="mesa-frase" class:px-ja={ap.l === "ja"} role="group" aria-label="A sua frase" bind:this={linha} lang={tag}>
         <!-- o molde reserva a altura de todas as peças: nada desce quando a segunda linha começa -->
         <div class="molde" aria-hidden="true">{#each x.pecas as p, n (n)}<i class="v-palavra">{p}</i>{/each}</div>
         <div class="linha">
-          {#each frase as n, k (n)}
+          {#if base}<span class="inicio"><TextoLingua a={ap} t={x.pecas[presa]} /></span>{/if}
+          {#each frase.slice(base) as n, i (n)}
+            {@const k = i + base}
             <button class="v-palavra" class:cola={k > 0 && (x.pecas[n].startsWith("-") || x.pecas[frase[k - 1]].endsWith("-"))} class:casa={casas.includes(k)} data-n={n} animate:flip={{ duration: semMovimento() ? 0 : 180 }}
               onclick={(e) => void tirar(k, e.detail === 0)} aria-label="Tirar {x.pecas[n]}"><TextoLingua a={ap} t={x.pecas[n].replace(/^-|-$/g, "")} /></button>
           {/each}
-          {#each vazios as k (k)}<i class="lugar" class:casa={casas.includes(k)}></i>{/each}
+          {#each vazios as k (k)}<i class="lugar" class:casa={casas.includes(k)} animate:flip={{ duration: semMovimento() ? 0 : 180 }}></i>{/each}
         </div>
       </div>
     </div>
@@ -115,9 +131,9 @@
   {/snippet}
   {#snippet pe()}
     <div class="v-palavras banco" class:px-ja={ap.l === "ja"} role="group" aria-label="Peças" lang={tag} bind:this={banco}>
-      {#each x.pecas as p, n (n)}<button class="v-palavra" data-n={n} disabled={frase.includes(n)} onclick={(e) => void por(n, e.detail === 0)}><TextoLingua a={ap} t={p} />{#if n < 9}<kbd>{n + 1}</kbd>{/if}</button>{/each}
+      {#each x.pecas as p, n (n)}{#if n !== presa}<button class="v-palavra" data-n={n} disabled={frase.includes(n)} onclick={(e) => void por(n, e.detail === 0)}><TextoLingua a={ap} t={p} />{#if n < 9}<kbd>{n + 1}</kbd>{/if}</button>{/if}{/each}
     </div>
-    <button class="v-grande" bind:this={conferir} disabled={!frase.length} onclick={responder}>Conferir <kbd>Enter</kbd></button>
+    <button class="v-grande" bind:this={conferir} disabled={frase.length <= base} onclick={responder}>Conferir <kbd>Enter</kbd></button>
   {/snippet}
   {#snippet extra()}<Som ontocar={() => tocar()} rotulo="Ouvir a frase" />{/snippet}
 </Mesa>
@@ -128,6 +144,8 @@
   .molde { visibility: hidden; }
   .molde i { font-style: normal; display: inline-flex; align-items: center; }
   .linha .v-palavra { background: var(--marca); color: var(--marca-tinta); }
+  .inicio { min-height: 48px; display: inline-flex; align-items: center; font-size: 19px; font-weight: 640; }
+  .verbo { margin: -6px 0 0; padding: 4px 11px; border-radius: 9px; background: var(--superficie-2); font-size: 18px; line-height: 1.3; font-weight: 700; }
   /* o pronome colado: encosta na peça de antes, como na escrita */
   .linha .cola { margin-left: -8px; padding-left: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
   .linha :global(.v-palavra:has(+ .cola)) { padding-right: 1px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
@@ -138,17 +156,14 @@
   /* o lugar guardado é vazado, como tudo o que falta; cheio, chamava mais que as peças */
   .banco .v-palavra:disabled { background: none; box-shadow: inset 0 0 0 1.5px var(--linha-forte); }
   .banco .v-palavra:disabled :global(.leitura) { color: transparent; }
-  @media (max-height: 38.75em), (max-width: 22.5em) {
+  /* o iPhone SE e os menores: a peça tem a altura do dedo, e não mais */
+  @media (max-height: 43.75em), (max-width: 22.5em) {
     .mesa-frase .v-palavra, .banco .v-palavra { min-height: 44px; min-width: 44px; padding: 4px 11px; font-size: 17px; }
     .mesa-frase > *, .banco { gap: 6px; }
     .mesa-frase { padding-bottom: 8px; }
     .linha .cola { margin-left: -6px; padding-left: 2px; }
     .lugar { height: 44px; }
-  }
-  /* tela baixa: a peça usada sai do banco e abre lugar para a linha que cresce */
-  @media (max-height: 38.75em) {
-    .molde { display: none; }
-    .linha { min-height: 94px; }
-    .banco .v-palavra:disabled { display: none; }
+    .inicio { min-height: 44px; font-size: 17px; }
+    .verbo { margin-top: -4px; padding: 2px 9px; font-size: 16px; }
   }
 </style>

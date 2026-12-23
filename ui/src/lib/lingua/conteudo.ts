@@ -38,6 +38,10 @@ export interface Proprio { ex: string; titulo: string; /** duas amostras, para a
 export interface VaosTocar { vaos?: boolean; livres?: number[] }
 /** escolha: `ouveAntes` toca a frase ao abrir (homófonos: o som não entrega); `fixas`: as opções ficam na ordem do pacote, igual em todo item (le, la) */
 export interface ModosEscolha { ouveAntes?: boolean; fixas?: boolean }
+/** montar: `inicio` é a peça que já vem posta no começo da frase; `verbo`, o infinitivo à vista; `destaca`, as palavras marcadas no verso */
+export interface ModosMontar { inicio?: string; verbo?: string; destaca?: string[] }
+/** duplo: com `lema` ("der Tisch"), pergunta primeiro o papel da palavra (o2) e depois o artigo (o) */
+export interface ModosDuplo { lema?: string }
 export interface Pratica { contrastes: Contraste[]; dialogos: Dialogo[]; situacoes: Situacao[]; sistema: { transformar: Transformar[]; corrigir: Corrigir[]; natural: Natural[] }; perguntas: Pergunta[]; ditado: FraseDitado[]; capacidades: Capacidade[]; proprios: Proprio[] }
 export interface Sentido { classe: string; genero?: string; pt: string[]; via?: string; defs?: string[]; certo?: 1; /** só no inglês: a tradução com o sentido dela, da tabela do Wiktionary */ trad?: [string, string][] }
 export interface Verbete { t?: string; leitura?: string; ipa: string | null; /** verbete raro com a grafia de uma flexão comum: cede a vez à palavra de origem */ depois?: 1; sentidos: Sentido[] }

@@ -47,8 +47,7 @@
   label { display: block; margin-bottom: 7px; font-size: 15px; font-weight: 640; }
   .v-elo { min-height: 54px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 16px 14px; }
-  button { width: 100%; }
-  li button { padding: 0; display: grid; gap: 6px; justify-items: center; border: 0; background: none; color: var(--grafite); font-size: 15px; cursor: pointer; }
+  li button { width: 100%; padding: 0; display: grid; gap: 6px; justify-items: center; border: 0; background: none; color: var(--grafite); font-size: 15px; cursor: pointer; }
   li b { font-weight: 660; }
   .folha-pdf { display: block; width: 100%; aspect-ratio: 0.707; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--linha); opacity: 0.72; }
   .folha-pdf :global(canvas) { display: block; width: 100%; height: auto; }

@@ -73,7 +73,7 @@
 <div class="v-ex" style:--alto={alto ? `${alto}px` : undefined}>
   <header class="cab">
     <button class="volta" onclick={sair}><Icone nome="voltar" tamanho={20} /><span>{rotuloVoltar}</span></button>
-    <h1 tabindex="-1">{titulo}{#if dica}<Dica rotulo="Sobre {titulo}" texto={dica} />{/if}</h1>
+    <h1 tabindex="-1"><span>{titulo}</span>{#if dica}<Dica rotulo="Sobre {titulo}" texto={dica} />{/if}</h1>
     <button class="som" onclick={trocarSom} title="{ROTULO[som]}. Só os toques de acerto e erro; a voz não muda."
       aria-label="{ROTULO[som]}. Trocar o nível dos sons de acerto e erro"><Icone nome={som === "desligado" ? "sem-som" : "som"} tamanho={22} /></button>
   </header>
@@ -115,14 +115,15 @@
   .cab .som { justify-self: end; }
   h1 { margin: 0; display: flex; align-items: center; gap: 2px; min-width: 0; font-size: 15px; font-weight: 640; font-stretch: 100%; letter-spacing: 0; line-height: 1.2; text-align: center; text-wrap: balance; }
   .trilho { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 8px 22px 0; }
-  .pecas { display: flex; gap: 7px; }
-  .muitas { flex: 1; min-width: 0; gap: 4px; }
-  .muitas .peca { flex: 0 1 11px; width: auto; min-width: 0; height: 14px; }
+  .pecas { flex: 0 1 auto; min-width: 0; display: flex; gap: 7px; }
+  .pecas .peca { flex: 0 1 11px; min-width: 0; }
+  .muitas { flex: 1; gap: 4px; }
+  .muitas .peca { width: auto; height: 14px; }
   .peca.feita { transform: none; }
   .fio { flex: 1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
   .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
   .n { margin-left: auto; padding-left: 8px; font-size: 14px; color: var(--grafite); white-space: nowrap; }
-  .sem-som { margin: 14px 22px 0; padding: 12px 16px 6px; border-radius: 13px; background: var(--superficie); font-size: 16px; line-height: 1.4; }
+  .sem-som { margin: 12px 22px 0; padding: 10px 16px 2px; border-radius: 13px; background: var(--superficie); font-size: 16px; line-height: 1.4; }
   .sem-som p { margin: 0; }
   .sem-som div { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .corpo-ex { flex: 1; padding: 26px 22px 0; }
@@ -130,7 +131,18 @@
   /* a mesa e o fim da rodada ocupam a tela inteira */
   .coluna-ex:has(> :global(:is(.mesa, .fim):only-child)) { align-content: stretch; grid-template-rows: 1fr; }
   .corpo-ex:has(> :global(.mesa)) { padding: 14px 22px 0; }
-  @media (max-width: 22.5em) { .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-inline: 14px; } }
+  @media (max-width: 22.5em) { .corpo-ex, .corpo-ex:has(> :global(.mesa)) { padding-inline: 14px; } .trilho { padding-inline: 14px; } .sem-som { margin-inline: 14px; } }
+  /* tela baixa (celular pequeno, ou com a barra do navegador): o andamento sobe para a linha do alto, no lugar do título */
+  @media (max-height: 38.75em) and (max-width: 44.99em) {
+    .v-ex:has(> .trilho) { position: relative; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+    .v-ex:has(> .trilho) .cab { grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 0; }
+    .v-ex:has(> .trilho) h1 { justify-content: flex-end; }
+    .v-ex:has(> .trilho) :is(.volta, h1) > span, .n { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .trilho { position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 60px; right: 104px; min-height: 44px; padding: 0; }
+    .pecas { gap: 4px; }
+    .corpo-ex:has(> :global(.mesa)) { padding-top: 8px; }
+    .sem-som { margin-top: 6px; padding: 6px 14px 0; font-size: 15px; line-height: 1.3; }
+  }
   /* no computador, a tela inteira é do exercício: o topo vai de ponta a ponta, com o andamento à direita */
   @media (min-width: 68.75em) {
     .v-ex { position: relative; max-width: none; min-height: 100dvh; padding: 0 0 32px; }
@@ -142,6 +154,10 @@
     .corpo-ex { width: 100%; max-width: 764px; margin: 0 auto; padding: 34px 22px 0; }
     .corpo-ex:has(:global(.mesa)) { max-width: clamp(764px, 37.5vw + 44px, 1084px); padding-top: 28px; }
     .com-painel { max-width: 1124px; }
-    .sem-som { width: calc(100% - 44px); max-width: 720px; margin: 14px auto 0; }
+    .sem-som { width: calc(100% - 44px); max-width: clamp(720px, 37.5vw, 1040px); margin: 14px auto 0; padding: 4px 18px; display: flex; align-items: center; gap: 0 26px; }
+    .sem-som p { flex: 1; }
+    .sem-som div { flex-wrap: nowrap; white-space: nowrap; }
+    /* a mesa desconta a linha do aviso da altura dela */
+    .v-ex:has(> .sem-som) { --aviso: 68px; }
   }
 </style>

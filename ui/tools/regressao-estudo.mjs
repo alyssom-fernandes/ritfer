@@ -529,8 +529,10 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     const titulo = await p.locator(".licao h4").innerText();
     if (await p.locator(".escolher > summary").count()) { await p.locator(".escolher > summary").click(); await espera(300); }
     const passo = p.locator(".trilha .passos button").nth(1);
-    await passo.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY);
-    await passo.click(); await p.waitForSelector(".v-ex"); await espera(400);
+    await passo.scrollIntoViewIfNeeded();
+    // a altura na hora do toque: para clicar, o próprio navegador de teste rola e tira o botão de trás da barra
+    await p.evaluate(() => addEventListener("click", () => { window.__y = scrollY; }, { capture: true, once: true }));
+    await passo.click(); const y = await p.evaluate(() => window.__y); await p.waitForSelector(".v-ex"); await espera(400);
     await p.locator(".v-ex header button, .v-ex .v-voltar").first().click(); await p.waitForSelector(".trilha .licao"); await espera(400);
     const t2 = await p.locator(".licao h4").innerText(), y2 = await p.evaluate(() => scrollY);
     return t2 !== titulo ? `voltou em "${t2}"` : Math.abs(y - y2) > 40 ? `a página estava em ${y} e voltou em ${y2}` : "";

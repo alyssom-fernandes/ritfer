@@ -1,6 +1,6 @@
 // Ritfer: prova das telas dos exercícios próprios (src/lib/lingua/exercicios) no navegador. Sobe o próprio Vite
 // na porta 5191 e o encerra no fim. Na raiz do repositório:
-//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|cabe|teclado|frances|fotos] [--lingua fr]
+//   node dados/nivel-mundial/ferramentas/trava.mjs navegador X -- node ui/tools/regressao-proprios.mjs [--fotos PASTA] [--so rodadas|cabe|teclado|frances|alemao|fotos] [--lingua fr]
 // RITFER_MOTOR=webkit roda no motor do iPhone.
 // Copyright (C) 2026 Alyssom Fernandes. Licença: GNU AGPL-3.0-or-later
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -23,6 +23,10 @@ const TELAS = [["celular", 390, 844], ["pequeno", 320, 568], ["computador", 1280
 const PROVAS = [["es", "falsos-amigos"], ["es", "gemelas"], ["es", "por-para"], ["es", "pronombres"], ["es", "tratamiento"], ["ja", "prova"], ["de", "prova"], ["fr", "prova"]];
 PROVAS.push(["fr", "lettres-muettes"], ["fr", "liaison"], ["fr", "genre"], ["fr", "homophones"], ["fr", "y-en"], ["fr", "corte"]);
 const MOTOR_FR = { "lettres-muettes": "tocar", liaison: "tocar", genre: "escolha", homophones: "escolha", "y-en": "escolha", corte: "tocar" };
+for (const ex of ["artikel", "kasus", "satzbau", "trennbar", "komposita"]) PROVAS.push(["de", ex]);
+Object.assign(MOTOR_FR, { artikel: "escolha", kasus: "duplo", satzbau: "montar", trennbar: "montar", komposita: "tocar" });
+/** as duas perguntas do duplo, na ordem em que aparecem: com lema, o papel vem antes */
+const duas = (x) => { const l = [{ o: x.o, c: x.c }, { o: x.o2, c: x.c2 }]; return x.lema ? l.reverse() : l; };
 if (LINGUA) PROVAS.splice(0, PROVAS.length, ...PROVAS.filter(([l]) => l === LINGUA));
 const letras = (s) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
 /** as peças, na ordem, que fazem a primeira resposta */
@@ -32,7 +36,8 @@ function ordem(pecas, r) {
   const todas = []; const anda = (resto, feitas) => { if (!resto) { todas.push(feitas); return; } for (let k = 0; k < pecas.length; k++) { const y = letras(pecas[k]); if (!feitas.includes(k) && resto.startsWith(y)) anda(resto.slice(y.length), [...feitas, k]); } };
   anda(letras(r), []);
   const junta = (l) => l.reduce((s, k) => s + (pecas[k].startsWith("-") || !s ? "" : " ") + pecas[k].replace(/^-/, ""), "");
-  return todas.find((l) => junta(l).toLowerCase() === r.toLowerCase().replace(/[¿?.,]/g, "")) ?? todas[0] ?? usa(letras(r), []);
+  const seca = (s) => s.toLowerCase().replace(/[¿?.,!]/g, "");
+  return todas.find((l) => seca(junta(l)) === seca(r)) ?? todas[0] ?? usa(letras(r), []);
 }
 const nav = await motor.launch();
 let p, cx; const erros = [];
@@ -71,13 +76,13 @@ async function responder(x, motorDoEx, ok, modo) {
   const opcao = async (k) => { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator(".v-ops > button").nth(k).tap(); };
   await espera();
   if (m === "escolha") await opcao(ok ? x.c : (x.c + 1) % x.o.length);
-  else if (m === "duplo") { await opcao(ok ? x.c : (x.c + 1) % x.o.length); await espera(); await opcao(x.c2); }
+  else if (m === "duplo") { const [a, b] = duas(x); await opcao(ok ? a.c : (a.c + 1) % a.o.length); await espera(); await opcao(b.c); }
   else if (m === "tocar") {
     const alvo = ok ? x.certas : [[...x.partes.keys()].find((k) => !x.certas.includes(k))];
     for (const k of alvo) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator("[data-parte]").nth(k).tap(); await espera(); }
     if (x.certas.length > 1 || x.livres) { if (modo === "teclas") await p.keyboard.press("Enter"); else await p.getByRole("button", { name: "Conferir" }).tap(); }
   } else if (m === "montar") {
-    const l = ordem(x.pecas, x.r[0]), feito = ok ? l : [...l].reverse();
+    const l = ordem(x.pecas, x.r[0]).filter((k) => x.pecas[k] !== x.inicio), feito = ok ? l : [...l].reverse();
     for (const k of feito) { if (modo === "teclas") await p.keyboard.press(String(k + 1)); else await p.locator(".banco button").nth(k).tap(); await p.waitForTimeout(30); }
     await espera();
     if (modo === "teclas") await p.keyboard.press("Enter"); else await p.getByRole("button", { name: "Conferir" }).tap();
@@ -118,7 +123,7 @@ try {
     const m = await medir(w < 720); certo(`  ${nome}: fim sem sobra`, !m.length, m.join());
   }
 
-  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["fr", "sons", "an-on"], ["ja", "sons", "longo"]].filter(([l]) => !LINGUA || l === LINGUA)) {
+  if (quer("rodadas")) for (const [tela, w, h] of TELAS) for (const [l, ex, grupo] of [["es", "sonidos", "r-rr"], ["fr", "sons", "an-on"], ["ja", "sons", "longo"], ["de", "laute", "longa-breve"]].filter(([l]) => !LINGUA || l === LINGUA)) {
     const modo = w < 720 ? "toque" : "teclas";
     await abrir(w, h, `l=${l}&ex=${ex}`, "", true);
     const problemas = [];
@@ -149,7 +154,7 @@ try {
       for (const y of await medir(true)) ruim.push(`${x.id} frente: ${y}`);
       const m = x.motor ?? padrao;
       if (m === "montar") { for (const k of x.pecas.keys()) await p.keyboard.press(String(k + 1)); await p.waitForTimeout(10); for (const y of await medir(true)) ruim.push(`${x.id} montada: ${y}`); await p.keyboard.press("Enter"); await virou(); }
-      else { if (m === "duplo") { await p.keyboard.press(String(((x.c + 1) % x.o.length) + 1)); await p.waitForTimeout(20); for (const y of await medir(true)) ruim.push(`${x.id} motivo: ${y}`); } await responder(m === "duplo" ? { ...x, motor: "escolha", o: x.o2, c: x.c2 } : x, padrao, false, "teclas"); }
+      else { if (m === "duplo") { const [a] = duas(x); await p.keyboard.press(String(((a.c + 1) % a.o.length) + 1)); await p.waitForTimeout(20); for (const y of await medir(true)) ruim.push(`${x.id} motivo: ${y}`); } await responder(m === "duplo" ? { ...x, motor: "escolha", ...duas(x)[1] } : x, padrao, false, "teclas"); }
       await p.waitForTimeout(20);
       for (const y of await medir(true)) ruim.push(`${x.id} verso: ${y}`);
     }
@@ -217,13 +222,38 @@ try {
     certo("genre: le e la, un e une, nesta ordem em todo item", [...ordens].sort().join(" ") === "le,la un,une", [...ordens].join(" "));
   }
 
+  if (quer("alemao")) {
+    const monta = async (id, r) => { const x = (await itens()).find((y) => y.id === id); for (const w of r) await p.keyboard.press(String(x.pecas.indexOf(w) + 1)); await p.keyboard.press("Enter"); await virou(); return { ok: (await respostas()).at(-1).ok, titulo: await p.locator(".verso .titulo").innerText(), marcadas: (await p.locator(".verso .px-marca").allInnerTexts()).join() }; };
+    await abrir(1280, 720, "l=de&ex=trennbar&so=t8-01");
+    for (const [nome, id, r, ok, titulo, marcadas] of [
+      ["separado, e as duas partes marcadas", "t8-01", ["ich", "stehe", "um sieben Uhr", "auf"], true, "Certo", "stehe,auf"],
+      ["a outra ordem também vale", "t8-01", ["um sieben Uhr", "stehe", "ich", "auf"], true, "Certo", "stehe,auf"],
+      ["com o verbo inteiro, compara as peças", "t8-01", ["ich", "aufstehe", "um sieben Uhr"], false, "Quase: compare as peças", "stehe,auf"],
+      ["verstehe em dois pedaços é uma palavra só", "t8-03", ["ich", "ver", "stehe", "dich", "gut"], false, "Aqui é uma palavra só", "verstehe"],
+    ]) { await trocar("trennbar", [id]); const v = await monta(id, r); certo(`trennbar: ${nome}`, v.ok === ok && v.titulo === titulo && v.marcadas === marcadas, JSON.stringify(v)); }
+    await trocar("satzbau", ["s7-17"]);
+    certo("satzbau: o começo já está posto e não dá para conferir só com ele", (await p.locator(".inicio").innerText()) === "Ich bleibe zu Hause," && (await p.locator(".pe .v-grande").isDisabled()) && (await p.locator(".lugar.casa").count()) === 1);
+    await p.keyboard.press("1"); await p.keyboard.press("Backspace"); await p.keyboard.press("Backspace"); await p.keyboard.press("5");
+    certo("satzbau: Backspace e o número do começo não mexem nele", (await p.locator(".inicio").count()) === 1 && (await p.locator(".linha .v-palavra").count()) === 0);
+    const v = await monta("s7-17", ["weil", "ich", "krank", "bin"]); certo("satzbau: o verbo no fim", v.ok && v.marcadas === "bin", JSON.stringify(v));
+    // toda ordem aceita se monta e vale
+    const ruim = [];
+    for (const ex of ["satzbau", "trennbar"]) { await abrir(1280, 720, `l=de&ex=${ex}`, "", true); for (const x of await itens()) for (const r of x.r) { await trocar(ex, [x.id]); for (const k of ordem(x.pecas, r)) await p.keyboard.press(String(k + 1)); await p.keyboard.press("Enter"); await virou(); if (!(await respostas()).at(-1).ok) ruim.push(`${x.id} ${r}`); } }
+    certo("satzbau e trennbar: toda ordem aceita vale na tela", !ruim.length, ruim.join(" | "));
+    await abrir(1280, 720, "l=de&ex=kasus&so=k5-01");
+    certo("kasus: primeiro o papel", /Que papel tem der Mann/.test(await p.locator(".frente").innerText()) && (await p.locator(".v-ops").innerText()).includes("quem faz"));
+    await p.keyboard.press("2"); await p.keyboard.press("1"); await virou();
+    certo("kasus: papel certo e artigo errado", (await p.locator(".verso .titulo").innerText()) === "O papel, sim. O artigo é “den”" && !(await respostas()).at(-1).ok && (await respostas()).at(-1).detalhe.motivo, JSON.stringify((await respostas()).at(-1)));
+    await abrir(1280, 720, "l=de&ex=artikel"); const ordens = new Set((await itens()).map((x) => x.o.join())); certo("artikel: der, die, das, nesta ordem em todo item", [...ordens].join(" ") === "der,die,das", [...ordens].join(" "));
+  }
+
   if (FOTOS && quer("fotos")) for (const [tela, w, h] of TELAS) for (const tema of tela === "pequeno" ? ["claro"] : ["claro", "escuro"]) {
     const tira = async (l, ex, id, motorDele, nome, certoOuNao = false) => {
       if (LINGUA && l !== LINGUA) return;
       await abrir(w, h, `l=${l}&ex=${ex}&so=${id}`, tema);
       const x = (await itens()).find((y) => y.id === id), b = `${tela}-${tema}-${nome}`;
       await foto(`${b}-1`);
-      if (motorDele === "duplo") { await p.keyboard.press(String(((x.c + 1) % x.o.length) + 1)); await foto(`${b}-2`); await p.keyboard.press(String(x.c2 + 1)); await virou(); }
+      if (motorDele === "duplo") { const [a, z] = duas(x); await p.keyboard.press(String(((a.c + 1) % a.o.length) + 1)); await foto(`${b}-2`); await p.keyboard.press(String(z.c + 1)); await virou(); }
       else if (motorDele === "montar") { const l1 = ordem(x.pecas, x.r.at(-1)); for (const k of certoOuNao ? l1 : [...l1].reverse()) await p.keyboard.press(String(k + 1)); await foto(`${b}-2`); await p.keyboard.press("Enter"); await virou(); }
       else { if (x.vaos && x.livres) { await p.keyboard.press(String(x.certas[0] + 1)); await foto(`${b}-2`); await p.keyboard.press(String(x.certas[0] + 1)); } await responder(x, motorDele, certoOuNao, "teclas"); }
       await foto(`${b}-3`);
@@ -240,6 +270,7 @@ try {
     await tira("de", "prova", "de-2", "montar", "de-casas");
     await tira("fr", "prova", "fr-1", "tocar", "fr-mudas");
     for (const [ex, id, nome, bem] of [["lettres-muettes", "lm15-17", "fr-lettres", true], ["liaison", "l7-20", "fr-liaison", true], ["liaison", "l7-03", "fr-liaison-erro"], ["genre", "g5-01", "fr-genre"], ["homophones", "h10-27", "fr-homophones"], ["y-en", "ye4-04", "fr-y-en", true], ["corte", "co-1", "fr-corte", true]]) await tira("fr", ex, id, MOTOR_FR[ex], nome, bem);
+    for (const [ex, id, nome, bem, tipo] of [["artikel", "a7-07", "de-artikel"], ["kasus", "k5-21", "de-kasus"], ["satzbau", "s7-01", "de-satzbau", true], ["satzbau", "s7-17", "de-satzbau-fim"], ["trennbar", "t8-01", "de-trennbar", true], ["trennbar", "t8-13", "de-trennbar-modal"], ["komposita", "k9-02", "de-komposita", true], ["komposita", "k9-20", "de-komposita-dois"], ["komposita", "k9-28", "de-komposita-sentido", true, "escolha"]]) await tira("de", ex, id, tipo ?? MOTOR_FR[ex], nome, bem);
     if (LINGUA && LINGUA !== "es") continue;
     await abrir(w, h, "l=es&ex=sonidos", tema); await foto(`${tela}-${tema}-sons-0`);
     await p.locator(".v-linhas button").first().click(); await foto(`${tela}-${tema}-sons-1`); await p.keyboard.press("1"); await virou(); await foto(`${tela}-${tema}-sons-3`);

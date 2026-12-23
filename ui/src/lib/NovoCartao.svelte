@@ -463,7 +463,7 @@
     {#if variosAberto}
       <div class="lote" id="painel-varios" hidden={aba !== "varios"} role="tabpanel" aria-labelledby="aba-varios">
         <Varios bind:this={varios} bind:opcoes bind:baralho bind:etiquetas {largo} aberta={aba === "varios"} bind:quantos={podeVarios}
-          comoTexto={colado ? comoTexto : undefined} onimagem={abrirImagem} oncriou={(n) => (criados += n)} ondesfez={(n) => (criados = Math.max(0, criados - n))} />
+          comoTexto={colado ? comoTexto : undefined} onimagem={abrirImagem} oncriou={(n) => (criados += n)} ondesfez={(n) => (criados = Math.max(0, criados - n))} onsair={() => onfechar(criados > 0)} />
       </div>
     {/if}
   {/if}

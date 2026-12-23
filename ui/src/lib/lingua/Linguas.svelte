@@ -83,7 +83,7 @@
       {@const vindo = indo?.l === l ? indo : null}
       <li>
         <div class="linha">
-          <button class="qual" onclick={() => tocar(x)} aria-current={escolher && aqui && lingua.id === l ? "true" : undefined} aria-expanded={escolher ? undefined : aberta === l} disabled={!!indo}>
+          <button class="qual" data-lingua={l} onclick={() => tocar(x)} aria-current={escolher && aqui && lingua.id === l ? "true" : undefined} aria-expanded={escolher ? undefined : aberta === l} disabled={!!indo}>
             <span class="nome">{titulo(l)}<em><span lang={LINGUAS[l].tag}>{x.d.propria}</span>, {x.d.regiao}</em></span>
             {#if aqui}{#if escolher && lingua.id === l}<Icone nome="certo" />{:else}<small>{mb(x.s.ocupa)} aqui</small>{/if}
             {:else if !vindo}<small>{mb(texto(x.d))}</small>{/if}

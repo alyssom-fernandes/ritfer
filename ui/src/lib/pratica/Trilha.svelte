@@ -26,12 +26,12 @@
   type Texto = Awaited<ReturnType<typeof textos>>[number];
   let caps = $state.raw<Capacidade[]>([]), estados = $state.raw<Map<string, EstadoPasso[]>>(new Map()), nomes = $state.raw<Map<string, string>>(new Map());
   let lista = $state.raw<Texto[]>([]), saber = $state.raw<Conhecimento | null>(null), agora = $state.raw<LicaoDeAgora | null>(null);
-  let aberta = $state<string | null>(null), abertos = $state<Partial<Record<Nivel, boolean>>>({}), erro = $state(""), mudou = $state(false);
+  let aberta = $state<string | null>(null), abertos = $state<Partial<Record<Nivel, boolean>>>({}), erro = $state(""), mudou = $state(false), escolhendo = $state(false);
   const larga = matchMedia("(min-width: 68.75em)");
   let aoLado = $state(larga.matches);
 
   const CHAVE = "ritfer:trilha-onde";
-  function guardada(): { aberta: string; altura: number } | null { try { return JSON.parse(sessionStorage.getItem(CHAVE) ?? "null"); } catch { return null; } }
+  function guardada(): { aberta: string; altura: number; escolhendo?: boolean } | null { try { return JSON.parse(sessionStorage.getItem(CHAVE) ?? "null"); } catch { return null; } }
   onMount(() => {
     const troca = () => (aoLado = larga.matches);
     larga.addEventListener("change", troca);
@@ -47,7 +47,7 @@
       for (const c of cs) if (firme(c)) registrarMarco(`capacidade:${c.id}`, `Capacidade concluída: ${c.titulo}`);
       const qual = cs.find((c) => c.id === g?.aberta) ?? l?.capacidade ?? cs[0];
       aberta = qual?.id ?? null; abertos = qual ? { [qual.nivel]: true } : {};
-      caps = cs;
+      caps = cs; escolhendo = !!g?.escolhendo;
       await tick();
       // de volta de um exercício, a mesma altura; senão, o cartão da lição à vista
       if (g) { sessionStorage.removeItem(CHAVE); scrollTo(0, g.altura); }
@@ -61,13 +61,13 @@
   const niveis = $derived(NIVEIS.map((n) => ({ n, caps: caps.filter((c) => c.nivel === n) })).filter((x) => x.caps.length));
   const escolhida = $derived(caps.find((c) => c.id === aberta) ?? null);
 
-  const guardar = () => { try { sessionStorage.setItem(CHAVE, JSON.stringify({ aberta, altura: scrollY })); } catch { /* volta ao topo */ } };
+  const guardar = () => { try { sessionStorage.setItem(CHAVE, JSON.stringify({ aberta, altura: scrollY, escolhendo })); } catch { /* volta ao topo */ } };
   function comecar(c: Capacidade) { guardar(); onabrir("pronta", c.id); }
   function abrirPasso(p: Passo, c: Capacidade) { guardar(); onabrir(...destinoDoPasso(p, c)); }
   /** O cartão muda de lugar, mas a linha tocada não sai de debaixo do dedo. */
   async function escolher(c: Capacidade, linha: HTMLElement) {
     const antes = linha.getBoundingClientRect().top;
-    mudou = true; aberta = c.id;
+    mudou = true; aberta = c.id; escolhendo = false;
     await tick();
     const e = document.querySelector<HTMLElement>(".licao");
     if (!e) return;
@@ -145,7 +145,7 @@
                       <button class="v-ir" aria-describedby="licao-{c.id}" onclick={() => comecar(c)}>{meia ? "Continuar a lição" : "Começar a lição"} <kbd>Enter</kbd></button>
                     </article>
                     {#if !aoLado}
-                      <details class="escolher"><summary>Escolher um exercício</summary>{@render avulsos(c)}</details>
+                      <details class="escolher" bind:open={escolhendo}><summary>Escolher um exercício</summary>{@render avulsos(c)}</details>
                     {/if}
                   {:else}
                     <button class="linha" class:firme={firme(c)} onclick={(e) => void escolher(c, e.currentTarget)}>

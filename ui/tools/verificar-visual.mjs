@@ -43,6 +43,8 @@ function examina(toque) {
     if (!vis(e)) continue;
     const q = e.getBoundingClientRect();
     if (e.matches("button, h1, h2, h3") && e.scrollWidth > e.clientWidth + 2 && !e.matches(".interroga, .com-dica, :has(> .dica)") && getComputedStyle(e).overflowX !== "hidden") o.push(`vaza "${nome(e)}"`);
+    // um painel alto que rola de lado esconde o fim das linhas (a fita de assuntos, baixa, rola de propósito)
+    if (e.clientHeight > 200 && e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX) && !e.matches("textarea, pre, .tela-anki *")) o.push(`painel rola de lado <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}: ${e.scrollWidth} em ${e.clientWidth}`);
     let rola = false;
     for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) { rola = true; break; }
     if (!rola && (q.right > innerWidth + 1 || q.left < -1) && !e.closest("svg, .monte, .so-leitor, .heroi, .cena")) o.push(`fora da tela <${e.tagName.toLowerCase()}> ${String(e.className).slice(0, 24)}`);
@@ -138,7 +140,7 @@ const TELAS = [
   ["praticar", async (p) => { await aba("Praticar")(p); await p.waitForSelector(".praticar .ex", { state: "attached" }); }],
   ["trilha", async (p) => { await aba("Trilha")(p); await p.waitForSelector(".trilha .licao"); }],
   ["lição", async (p) => { await aba("Trilha")(p); await p.locator(".trilha .licao .v-ir").click(); await p.waitForSelector(".v-ex .cartao"); await p.waitForTimeout(500); }],
-  ["lição: a conversa inteira", async (p) => { await aba("Trilha")(p); await p.locator(".trilha .licao .v-ir").click(); await p.waitForSelector(".v-ex .pe .v-grande"); await p.waitForTimeout(700); await p.locator(".v-ex .pe .v-grande").first().click(); await p.waitForSelector(".cartao.virado"); await p.getByRole("button", { name: "Mostrar tudo" }).click().catch(() => {}); await p.waitForTimeout(500); }],
+  ["lição: a conversa inteira", async (p) => { await p.click(".v-ex .volta"); await p.waitForSelector(".trilha .licao"); await p.waitForTimeout(400); await p.locator(".trilha .licao .v-ir").click(); await p.waitForSelector(".v-ex .pe .v-grande"); await p.waitForTimeout(700); await p.locator(".v-ex .pe .v-grande").first().click(); await p.waitForSelector(".cartao.virado"); await p.getByRole("button", { name: "Mostrar tudo" }).click().catch(() => {}); await p.waitForTimeout(500); }],
   // a tela de antes é uma lição, que esconde as barras: os Ajustes começam de uma página nova
   ["ajustes", async (p) => { await p.reload(); await p.waitForSelector("[data-tela=dados]:visible", { timeout: 20000 }); await area("dados")(p); }],
   ["ajustes, aparência", async (p) => { await p.click(".menu button:has-text('Aparência')"); }],

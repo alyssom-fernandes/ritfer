@@ -36,7 +36,7 @@
   import { DE_ONDE, propor } from "./propor";
   import { lerTabela, nomeDaColuna, type Tabela } from "./tabela";
 
-  let { opcoes = $bindable(), baralho = $bindable(), etiquetas = $bindable(), quantos = $bindable(0), largo, aberta, comoTexto, onimagem, oncriou, ondesfez }: {
+  let { opcoes = $bindable(), baralho = $bindable(), etiquetas = $bindable(), quantos = $bindable(0), largo, aberta, comoTexto, onimagem, oncriou, ondesfez, onsair }: {
     opcoes: OpcoesNovoCartao | null; baralho: string; etiquetas: string;
     /** quantos cartões o botão de criar vai criar */
     quantos?: number;
@@ -46,6 +46,8 @@
     /** a foto vira um cartão com partes escondidas */
     onimagem: (f: File) => void;
     oncriou: (n: number) => void; ondesfez: (n: number) => void;
+    /** fecha a janela: a pessoa vai para outra tela */
+    onsair: () => void;
   } = $props();
 
   let texto = $state(""), origem = $state(""), itens = $state<Item[]>([]);
@@ -215,12 +217,13 @@
 
   // ---- a IA, para quem pôs a chave
   const comIa = temChaveIa();
-  const pedirIa = () => comEspera("A IA está lendo o texto", async () => {
+  let avisoIa = $state(false);
+  const pedirIa = () => { avisoIa = false; return comEspera("A IA está lendo o texto", async () => {
     const novas = (await proporComIa(texto)).map(emItem).filter((n) => !itens.some((i) => i.frente === n.frente));
     if (!novas.length) throw new Error("ela não trouxe nenhum cartão novo do texto");
     itens = [...itens, ...novas].sort((a, b) => a.ini - b.ini);
     nota = `A IA propôs ${novas.length}. Confira antes de criar.`;
-  }, "A IA não respondeu");
+  }, "A IA não respondeu"); };
 
   // ---- criar
   let feito = $state.raw<{ n: number; texto: string; antes: { texto: string; origem: string; itens: Item[]; tabela: Tabela | null } } | null>(null);
@@ -270,7 +273,7 @@
     { nome: "Planilha ou texto", diz: "CSV, TSV ou TXT", icone: "relatorios", aceita: ".csv,.tsv,.txt,.md,text/plain,text/csv" },
     { nome: "Baralho do Anki", diz: "Arquivo .apkg", icone: "baralhos", aceita: ".apkg,.colpkg" },
   ] as const;
-  function irAosBackups() { dispatchEvent(new CustomEvent("ritfer:ajustes", { detail: { secao: "dados" }, cancelable: true })); }
+  function irAosBackups() { onsair(); dispatchEvent(new CustomEvent("ritfer:ajustes", { detail: { secao: "dados" }, cancelable: true })); }
   const vazia = $derived(!pdf && !foto && !itens.length && (editando || !texto.trim()));
   const mostrarTexto = $derived(largo || vazia || lado === "texto");
   // a tela muda de forma: o foco da lista não fica num cartão que saiu
@@ -368,8 +371,9 @@
             <div class="conta">
               <button type="button" class="todos" role="checkbox" aria-checked={todosMarcados} onclick={() => { const m = !todosMarcados; itens = itens.map((i) => ({ ...i, marcado: m })); }}>{@render marca()}<span>{itens.filter((i) => i.marcado).length} de {itens.length}{contar(marcados) > marcados.length ? `, ${contar(marcados)} cartões` : ""}</span></button>
               {#if !tabela && itens.some((i) => i.tipo === "basico")}<button type="button" class="v-elo" onclick={() => (itens = itens.map(trocar))}>Trocar os lados</button>{/if}
-              {#if comIa}<button type="button" class="v-elo" onclick={pedirIa} title={`O texto${texto.length > LIMITE_IA ? " (o começo dele)" : ""} vai para a Groq, com a sua chave`}>Pedir à IA</button>{/if}
+              {#if comIa}<button type="button" class="v-elo" aria-expanded={avisoIa} onclick={() => (avisoIa = !avisoIa)}>Pedir à IA</button>{/if}
             </div>
+            {#if avisoIa}{@render antesDaIa()}{/if}
           {/if}
         </div>
         {#if itens.length}
@@ -389,7 +393,7 @@
         {:else}
           <div class="nada"><p><b>Nenhuma frase virou cartão sozinha.</b></p><p>{largo ? "Clique numa palavra do texto para escondê-la." : "Abra o texto e toque numa palavra para escondê-la."}</p>
             {#if !largo}<button type="button" class="v-contorno" onclick={() => (lado = "texto")}>Ver o texto</button>{/if}
-            {#if comIa}<button type="button" class="v-contorno" onclick={pedirIa}>Pedir à IA</button><p class="v-apoio">O texto vai para a Groq.</p>{/if}</div>
+            {#if comIa}{@render antesDaIa()}{/if}</div>
         {/if}
       </section>
     {/if}
@@ -401,6 +405,7 @@
     <button type="button" class="acima" disabled={!quantos} onclick={criar}>{ocupado ? "Criando…" : quantos ? `Criar ${quantos} ${quantos === 1 ? "cartão" : "cartões"}` : "Criar"}<kbd>Ctrl Enter</kbd></button>
   </div>
 {/if}
+{#snippet antesDaIa()}<div class="antes-da-ia"><p>{texto.length > LIMITE_IA ? "O começo do texto" : "O texto"} vai para a Groq, com a sua chave.</p><button type="button" class="v-contorno" onclick={pedirIa}>Enviar o texto</button></div>{/snippet}
 {#snippet marca()}<i class="v-marca"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6.3 2.7 2.7L10 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></i>{/snippet}
 {#if menu}<MenuContexto x={menu.x} y={menu.y} itens={acoes} rotulo="O que fazer com o cartão" onfechar={() => (menu = null)} />{/if}
 {#if importando}<Importar arquivoInicial={importando} onmudou={() => { importando = null; oncriou(1); }} onfim={() => (importando = null)} />{/if}
@@ -464,6 +469,10 @@
   .de { margin: 4px 0 0; display: flex; align-items: baseline; gap: 7px; font-size: 14px; line-height: 1.4; color: var(--grafite); }
   .de span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .selo { flex: none; padding: 0 6px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--campo); font-weight: 700; color: var(--tinta); }
+  .antes-da-ia { padding: 12px 0 14px; border-bottom: 1px solid var(--linha); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 15px; }
+  .antes-da-ia p { flex: 1; min-width: 200px; margin: 0; }
+  .antes-da-ia .v-contorno { width: auto; margin: 0; }
+  .nada .antes-da-ia { border: 0; justify-content: center; }
   .nada { padding: 34px 22px; text-align: center; color: var(--grafite); }
   .nada p { margin: 0 0 6px; } .nada b { color: var(--tinta); font-size: 17px; }
   .nada .v-contorno { max-width: 260px; margin: 14px auto 6px; }

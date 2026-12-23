@@ -225,7 +225,12 @@ html { -webkit-tap-highlight-color: transparent; }
 /* com as peças para montar no mesmo cartão, a frase cede espaço a elas */
 .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { --maior: 31px; --cede: 0.2px; }
 @media (max-width: 22.5em) { .v-ex .cartao .v-frase { --maior: 34px; } }
-@media (max-height: 38.75em) { .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { font-size: 20px; line-height: 1.2; } .v-ex .pe .v-grande { min-height: 52px; } }
+@media (max-height: 38.75em) { .v-ex .cartao:has(.mesa-frase, .v-montada) .v-frase { font-size: 20px; line-height: 1.2; } }
+/* tela baixa: se as peças passam da tela, o botão fica preso embaixo, sempre ao alcance */
+@media (max-height: 38.75em) and (max-width: 44.99em) {
+  .v-ex .pe .v-grande { min-height: 52px; }
+  .v-ex .mesa .pe > .v-grande:last-child { position: sticky; bottom: 8px; z-index: 2; box-shadow: 0 0 0 8px var(--papel); }
+}
 .v-ex .cartao .v-frase.longa { font-size: 21px; line-height: 1.5; }
 .v-ex .cartao .v-apoio, .v-ex .cartao .v-traducao { font-size: 16px; }
 /* escrever no pé: o campo e o conferir formam um bloco só */

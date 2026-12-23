@@ -40,7 +40,11 @@ for (const [w, h] of LARGURAS) {
   }
   const trilha = async () => {
     if (L === "en") await irPara(p, "ler");
-    else { await irParaMaterias(p); await p.locator(`[data-tela=ler][data-materia=${L}]:visible, .baralho[data-materia=${L}]:visible`).first().click(); }
+    else {
+      // a língua que a pessoa ainda não estuda começa em Nova matéria
+      await irParaMaterias(p); const m = p.locator(`[data-tela=ler][data-materia=${L}]:visible, .baralho[data-materia=${L}]:visible`).first();
+      if (await m.count()) await m.click(); else { await p.getByRole("button", { name: "Nova matéria" }).first().click(); await clicar(p.locator(`[data-lingua=${L}]:visible`).first()); }
+    }
     await p.getByRole("tab", { name: "Trilha" }).click(); await p.waitForSelector(".trilha .licao"); await espera(400);
   };
   const doBanco = (loja, chave) => p.evaluate(([nome, loja, chave]) => new Promise((ok, no) => {
@@ -191,7 +195,8 @@ for (const [w, h] of LARGURAS) {
   });
   await item("escolher outra capacidade põe o cartão no lugar dela", async () => {
     await abrir(); await trilha();
-    const linha = p.locator(".caminho .linha").nth(3), nome = await linha.innerText(), topo = (await linha.boundingBox()).y;
+    const linha = p.locator(".caminho .linha").nth(3), nome = await linha.innerText();
+    await linha.scrollIntoViewIfNeeded(); await espera(120); const topo = (await linha.boundingBox()).y;
     await clicar(linha); await espera(500);
     const h4 = p.locator(".licao h4"); if (await h4.innerText() !== nome) return `o cartão é de "${await h4.innerText()}", e não de "${nome}"`;
     const foco = await p.evaluate(() => document.activeElement?.className ?? ""); if (!/v-ir/.test(foco)) return `o foco ficou em "${foco}"`;
