@@ -115,6 +115,232 @@ voz: s voz
 ambos: det ambos, os dois | pron ambos, os dois
 media: s meia, média | adj meia
 mira: v olha, veja | s mira
+dirección: s endereço, direção, administração
+partir: v partir, sair, quebrar
+x: -
+aun: adv até, mesmo
+cargo: s cargo, cobrança, encargo
+comida: s comida, refeição, almoço
+pena: s pena, vergonha, pesar
+ustedes: pron vocês
+acción: s ação
+plaza: s praça, vaga
+duda: s dúvida
+alta: adj alta | s alta
+acerca: adv sobre, acerca
+acá: adv aqui, cá
+alrededor: adv ao redor, em volta | loc ao redor de
+carrera: s corrida, carreira, curso
+encima: adv em cima, acima
+negro: adj preto, negro | s preto, negro
+blanco: adj branco | s branco, alvo
+carlos: -
+compañía: s companhia, empresa
+mediante: prep por meio de, mediante
+nota: s nota, bilhete | v percebe, nota
+prueba: s prova, teste | v prova, testa
+justo: adj justo | adv justamente, exatamente
+adelante: adv para a frente, adiante | interj entre
+arriba: adv para cima, em cima, acima
+baja: adj baixa | s baixa, queda
+luis: -
+maría: -
+muestra: s amostra, mostra | v mostra
+oro: s ouro
+r: -
+recuerdo: s lembrança, recordação | v lembro
+busca: v procura, busca | s busca
+puta: s prostituta | interj caramba
+siquiera: adv pelo menos, sequer
+construcción: s construção
+corte: s corte, tribunal, corte de cabelo
+cualquiera: pron qualquer, qualquer um | det qualquer | s joão-ninguém
+mitad: s metade, meio
+oficina: s oficina, escritório
+esperar: v esperar, aguardar, ter esperança
+costa: s costa, litoral
+cámara: s câmera, câmara
+brasil: np Brasil
+carta: s carta, cardápio
+china: np China
+rápido: adj rápido, veloz | adv rápido, depressa, rapidamente
+área: s área
+encuentro: s encontro | v encontro
+entrada: s entrada, ingresso, adiantamento
+francisco: -
+pedro: -
+pp: -
+vía: s via, caminho, meio | prep via
+gusto: s gosto, sabor, prazer
+normal: adj normal
+apenas: adv apenas, mal, só | conj assim que
+chica: adj pequena | s garota, menina
+izquierda: adj esquerda | s esquerda
+odio: s ódio | v odeio
+post: s postagem
+re: -
+vino: s vinho | v veio
+derecha: adj direita | s direita
+york: np York
+antonio: -
+marcha: s marcha, andamento | v anda, funciona
+don: s dom, senhor
+ganas: s vontade, desejo
+género: s gênero, tipo, categoria
+muerto: adj morto | s morto, cadáver
+negocio: s negócio
+pablo: -
+cuba: np Cuba
+federal: adj federal
+pago: s pagamento | adj pago | v pago
+santiago: -
+señora: s senhora, dona, dama
+sueño: s sono, sonho
+completo: adj completo
+cuidado: s cuidado | adj cuidadoso | interj cuidado
+deseo: s desejo | v desejo, quero
+detrás: adv atrás, para trás
+directamente: adv diretamente
+manuel: -
+pareja: s parceiro, casal, par
+to: -
+viernes: s sexta-feira
+mexicana: adj mexicana | s mexicana
+rodríguez: -
+diego: -
+extranjero: adj estrangeiro, exterior | s estrangeiro, exterior
+gonzález: -
+alcanzar: v alcançar, atingir, chegar
+notas: s notas
+tuyo: pron seu, teu
+sencillo: adj simples, fácil | s trocado, single
+sevilla: np Sevilha
+hermoso: adj belo, bonito, lindo
+alberto: -
+gracia: s graça
+pasada: adj passada | s passada
+bajar: v baixar, descer, diminuir
+felipe: -
+seguido: adv seguido, frequentemente | adj seguido
+martín: -
+pérez: -
+cola: s fila, cauda, cola
+daniel: -
+fernández: -
+vivienda: s moradia, habitação, casa
+cero: num zero | s zero
+córdoba: np Córdoba
+dale: interj vai, manda ver, tá
+elegido: adj escolhido, eleito | s escolhido
+iglesias: -
+ingreso: s entrada, ingresso, renda
+panamá: np Panamá
+sub: -
+ana: -
+enrique: -
+toque: s toque
+escucha: s escuta | v escuta
+rafael: -
+áfrica: np África
+denuncia: s denúncia, queixa
+israel: np Israel
+jornada: s jornada, dia, expediente
+patrimonio: s patrimônio
+presentado: adj apresentado
+romper: v quebrar, romper, terminar
+actuación: s atuação, apresentação
+ama: s dona, patroa
+cierre: s fechamento, encerramento, zíper
+martínez: -
+minas: s minas
+perspectiva: s perspectiva
+peña: s penha, rocha, grupo
+salido: adj saído, tarado
+xd: -
+co: -
+decidido: adj decidido
+mario: -
+positivo: adj positivo
+suyo: pron seu, dele, dela | det seu
+variedad: s variedade
+agente: s agente, policial
+antiguos: adj antigos
+et: -
+rural: adj rural
+acceder: v concordar, aceitar, acessar
+andar: v andar, ir, caminhar | s andar
+anti: prep anti
+caballero: s cavalheiro, senhor, cavaleiro
+díaz: -
+francesa: adj francesa | s francesa
+mm: -
+primaria: adj primária | s ensino fundamental
+americano: adj americano, estadunidense | s americano, estadunidense
+andrés: -
+eduardo: -
+entendido: adj entendido | interj entendi, entendido | s especialista, perito
+man: -
+saca: s saca, saco
+echar: v jogar, colocar, demitir
+leo: v leio | np Leão
+leído: adj lido, culto
+mata: s planta, arbusto, mata
+posteriormente: adv posteriormente, depois
+regla: s regra, régua
+corea: np Coreia
+funcionamiento: s funcionamento
+huevo: s ovo
+incluido: adj incluído, incluso
+javier: -
+ocurrido: adj ocorrido | s ocorrido
+particularmente: adv particularmente, especialmente
+abuelo: s avô
+extraña: adj estranha | s estranha
+individual: adj individual
+infancia: s infância
+puesta: s pôr, postura | adj posta
+veremos: v veremos
+dirigido: adj dirigido, direcionado
+ja: interj ha
+juro: v juro
+norma: np Norma | s norma
+pleno: adj pleno, cheio
+ricardo: -
+vs: prep contra
+castilla: np Castela
+conseguido: adj conseguido
+cristina: -
+gómez: -
+paseo: s passeio, caminhada
+alejandro: -
+distinto: adj diferente, distinto
+repente: s repente
+súper: adj super | adv super
+véase: v veja-se, veja
+ángeles: -
+am: -
+lucas: -
+nicolás: -
+puto: adj maldito, puto | s puto
+recorrido: s percurso, trajeto, itinerário
+andalucía: np Andaluzia
+chávez: -
+empleado: adj empregado | s empregado, funcionário
+escolar: adj escolar
+irán: np Irã
+ma: s mãe
+paraguay: np Paraguai
+producido: adj produzido
+tercero: adj terceiro | s terceiro
+cuarta: adj quarta | s quarta
+eléctrica: adj elétrica
+pc: -
+plena: adj plena, cheia
+previa: adj prévia | s prévia
+ue: -
+vicente: -
+vueltas: s voltas
+abandonar: v abandonar, deixar
 encargado: s encarregado, responsável | adj encarregado
 financiera: adj financeira | s financeira
 franceses: s franceses | adj franceses
@@ -242,6 +468,91 @@ bravo: adj bravo, valente | interj bravo
 charles: -
 dato: s dado, informação
 efectivamente: adv de fato, realmente, efetivamente
+escucho: v escuto, ouço
+indio: adj índio, indiano | s índio, indiano
+quito: np Quito
+rusa: adj russa | s russa
+acompañado: adj acompanhado
+alimentación: s alimentação
+alonso: -
+cultivo: s cultivo
+césar: -
+gris: adj cinza | s cinza
+jean: s jeans
+pinta: s aspecto, aparência | v pinta
+prioridad: s prioridade
+toledo: np Toledo
+zaragoza: np Zaragoza
+casualidad: s acaso, coincidência
+domicilio: s domicílio, endereço
+lanzado: adj lançado
+pendejo: s idiota, babaca | adj idiota
+quinta: adj quinta | s casa de campo
+sanidad: s saúde pública
+asistir: v assistir, comparecer, atender
+bebe: v bebe, toma | s bebê
+cometido: adj cometido | s missão, encargo
+descarga: s descarga | v descarrega, baixa
+henry: -
+ignacio: -
+kim: -
+onu: -
+oscuridad: s escuridão, trevas
+pop: -
+ahorro: s economia, poupança
+invertir: v investir, inverter
+querida: adj querida | s querida
+raúl: -
+roto: adj quebrado, rasgado
+william: -
+elaboración: s elaboração, produção
+llenar: v encher, preencher, lotar
+lorenzo: -
+naranja: adj laranja | s laranja
+recoger: v pegar, recolher, colher
+ruiz: -
+sebastián: -
+toro: s touro
+vigente: adj vigente, em vigor
+caído: adj caído
+justa: adj justa
+preso: adj preso | s preso
+víctor: -
+we: -
+whatsapp: np WhatsApp
+cancha: s quadra, campo
+construido: adj construído
+correa: s correia, cinto
+difundir: v divulgar, difundir, espalhar
+envío: s envio, remessa
+fifa: -
+jaime: -
+joda: s brincadeira, bagunça
+nombrado: adj nomeado, citado
+pelear: v brigar, lutar
+policial: adj policial | s policial
+rodrigo: -
+santander: np Santander
+tomás: -
+tour: s passeio, excursão
+ca: -
+cd: -
+chilena: adj chilena | s chilena
+convocatoria: s convocação, edital
+diseñado: adj desenhado, projetado
+importe: s valor, quantia
+info: s informação
+mauricio: -
+silva: -
+vargas: -
+wow: -
+agregar: v acrescentar, adicionar, agregar
+bob: -
+canta: v canta
+correos: s correios, e-mails
+disculpa: s desculpa | interj desculpe
+enseña: v ensina
+gustavo: -
 julia: -
 kevin: -
 maldito: adj maldito | s maldito
@@ -349,6 +660,231 @@ antigüedad: s antiguidade, tempo de serviço
 asociado: adj associado | s associado
 decenas: s dezenas
 deportiva: adj esportiva
+full: adv cheio, completamente, muito | adj cheio
+ida: s ida
+juárez: -
+marta: -
+posta: s posta | adv sério, mesmo | adj legal, bom
+suministro: s fornecimento, abastecimento, provisão
+aportar: v contribuir, fornecer, trazer
+arreglo: s conserto, acordo, arranjo
+arturo: -
+autopista: s rodovia, autoestrada
+center: -
+colón: np Colombo | s cólon
+cueva: s caverna, gruta
+exclusiva: s exclusiva, furo | adj exclusiva
+lucía: -
+rubio: adj loiro | s loiro
+salamanca: np Salamanca
+suyos: pron seus, suas
+traslado: s transferência, mudança, transporte
+coste: s custo
+dirigente: s dirigente, líder
+extraordinario: adj extraordinário
+gonzalo: -
+harto: adj farto, cheio | adv muito, bastante
+implementación: s implantação, implementação
+pelotudo: s idiota, babaca | adj idiota, babaca
+press: -
+sexta: adj sexta | s sexta-feira
+trinidad: s trindade
+autora: s autora
+beca: s bolsa de estudos, bolsa
+borrar: v apagar, excluir
+can: s cão, cachorro
+cardenal: s cardeal, hematoma
+denominado: adj chamado, denominado
+descenso: s queda, descida, rebaixamento
+ingresar: v entrar, ingressar, depositar
+mami: s mamãe, mãe
+molesto: adj chateado, incomodado, irritado
+mono: s macaco, macacão | adj fofo, bonitinho
+opuesto: adj oposto, contrário | s oposto
+paris: np Paris
+paula: -
+pibe: s garoto, moleque, cara
+plus: s adicional, bônus, vantagem
+quemar: v queimar
+reparto: s elenco, entrega, divisão
+sara: -
+vera: s beira, margem
+ave: s ave, pássaro
+carolina: -
+compuesta: adj composta
+expediente: s processo, expediente, dossiê
+facil: -
+like: s curtida
+lisa: adj lisa | s tainha
+molina: -
+muera: v morra
+mérida: np Mérida
+ocupada: adj ocupada
+simón: -
+subido: adj subido, elevado, picante
+tomada: adj tomada
+veras: adv verdade
+emilio: -
+enfrentamiento: s confronto, enfrentamento
+enseguida: adv logo, em seguida, imediatamente
+futura: adj futura
+holanda: np Holanda
+identificado: adj identificado
+indicado: adj indicado, apropriado
+iniciado: adj iniciado
+iva: -
+mateo: -
+montar: v montar, andar, armar
+paralelo: adj paralelo | s paralelo
+retirada: s retirada, saída
+señalado: adj assinalado, indicado, marcado
+vidal: -
+baby: -
+bilbao: np Bilbao
+brian: -
+contesta: v responde, atende
+dorado: adj dourado | s dourado
+eta: -
+eu: -
+factura: s fatura, nota fiscal, conta
+fidel: -
+ia: -
+micro: s ônibus, microfone
+neta: adj pura, líquida | adv sério, mesmo | s verdade
+uh: interj ah, uh
+boletín: s boletim, informativo
+cobra: v cobra | s naja, cobra
+corredor: s corredor
+entregado: adj entregue, dedicado
+ficha: s ficha, peça
+jugada: s jogada, lance
+lara: -
+lateral: adj lateral | s lateral
+marcelo: -
+montes: s montes
+muñoz: -
+nobel: np Nobel | s Nobel
+ordenado: adj organizado, ordenado
+pos: adv depois | prep pós
+retirado: adj afastado, isolado, aposentado
+traducido: adj traduzido
+álvarez: -
+andrea: -
+armando: -
+avanzada: adj avançada | s vanguarda
+burgos: -
+calificación: s nota, qualificação
+chiapas: np Chiapas
+comparado: adj comparado
+crecido: adj crescido
+demonios: interj diabos
+digna: adj digna
+engaño: s engano, fraude
+héctor: -
+juana: -
+lol: -
+lord: -
+may: -
+orilla: s beira, margem, praia
+paco: s policial, tira
+reclamar: v exigir, reivindicar, reclamar
+alicia: -
+bestia: s fera, besta | adj bruto
+caña: s cana, vara, chope
+cristóbal: -
+discapacidad: s deficiência
+esteban: -
+fi: -
+impulsar: v impulsionar, incentivar
+jalisco: np Jalisco
+jo: -
+lady: -
+mora: s amora, atraso
+open: -
+plana: adj plana | s página
+prestado: adj emprestado
+ray: -
+recorrer: v percorrer, viajar
+vigencia: s vigência
+abarca: v abrange, abarca
+aguirre: -
+burla: s deboche, zombaria
+conectado: adj conectado
+eventualmente: adv eventualmente, por acaso
+farc: -
+fundamentalmente: adv fundamentalmente
+green: -
+incorporación: s incorporação
+messi: -
+papi: s papai, gato
+pdf: -
+pib: -
+uribe: -
+aparecido: adj aparecido | s fantasma
+bbc: -
+coordinador: s coordenador
+destruido: adj destruído
+enhorabuena: interj parabéns
+ernesto: -
+estrecho: adj estreito | s estreito
+fomento: s fomento, estímulo
+gigantes: np Gigantes | s gigantes
+gobernación: s governo, governadoria
+guinea: np Guiné
+guzmán: -
+inspirado: adj inspirado
+junior: adj júnior, mais novo
+nelson: -
+ortiz: -
+reclamo: s reclamação, apelo, anúncio
+resuelto: adj resolvido, decidido
+rubia: adj loira | s loira
+titulada: adj intitulada, formada
+traído: adj trazido
+uds: pron vocês
+vertical: adj vertical | s vertical
+billete: s nota, passagem, bilhete
+capitalista: adj capitalista | s capitalista
+cuán: adv quão
+estudiado: adj estudado
+expuesto: adj exposto
+fallecimiento: s falecimento, morte
+félix: -
+guadalupe: -
+johnson: -
+ofrecido: adj oferecido
+parroquia: s paróquia
+pe: -
+pepe: -
+samuel: -
+boludo: s babaca, idiota | adj idiota
+cielos: interj céus, credo
+ejecutiva: adj executiva | s executiva
+elizabeth: -
+empiezo: v começo
+jonathan: -
+line: -
+mediterráneo: np Mediterrâneo | adj mediterrâneo
+márquez: -
+normativa: s norma, regulamentação | adj normativa
+off: -
+primarias: s primárias | adj primárias
+trámite: s trâmite, procedimento
+valorar: v avaliar, valorizar
+verme: v me ver
+zamora: -
+ac: adv a.C.
+adoptado: adj adotado
+allende: prep além de
+aumentado: adj aumentado
+barata: adj barata | s barata
+benito: -
+bernardo: -
+bronca: s raiva, bronca, briga
+comisario: s delegado, comissário
+convivencia: s convivência
+cv: -
+hueco: adj oco | s buraco, espaço
 irlanda: np Irlanda
 licenciado: s bacharel | adj licenciado
 ordenar: v ordenar, mandar, arrumar
@@ -447,6 +983,251 @@ cojones: s testículos, saco | interj porra, caramba
 colina: s colina, morro
 corporal: adj corporal
 florencia: np Florença
+finde: s fim de semana
+gastado: adj gasto, batido, usado
+golpeado: adj espancado, agredido, atingido
+imposición: s imposição
+litoral: adj litorâneo, costeiro | s litoral, costa
+méndez: -
+néstor: -
+pack: s pacote, fardo
+pd: -
+prenda: s peça de roupa, roupa
+profe: s professor, professora
+umbral: s limiar, soleira
+was: -
+adelanto: s adiantamento, avanço, prévia
+anderson: -
+automática: adj automática
+bodega: s vinícola, adega, depósito
+cédula: s carteira de identidade, documento, cédula
+delantera: adj dianteira | s dianteira, ataque
+difícilmente: adv dificilmente, mal
+efectuar: v efetuar, realizar
+hdp: s fdp | adj fdp
+homero: -
+inconveniente: adj inconveniente | s inconveniente, desvantagem
+larry: -
+lic: -
+montado: adj montado
+napoleón: np Napoleão
+narices: s narizes, saco
+nomás: adv só, apenas, mesmo
+pal: -
+palermo: np Palermo
+pamplona: np Pamplona
+polaco: adj polonês | s polonês, polonesa
+primario: adj primário
+siembra: s plantio, semeadura
+silvia: -
+sucre: np Sucre
+zapata: -
+abel: -
+acosta: -
+afán: s empenho, esforço, desejo
+ariel: -
+crack: s craque, crack
+cuernos: s chifres
+cálido: adj caloroso, acolhedor, quente
+encabezado: s cabeçalho, título, manchete
+eugenio: -
+fracasado: adj fracassado | s fracassado
+magnífica: adj magnífica
+mandatario: s mandatário, presidente, governante
+maracaibo: np Maracaibo
+martha: -
+negado: adj negado, péssimo
+ponce: -
+precaución: s precaução, cuidado
+quejarse: v reclamar, queixar-se
+recuento: s contagem, apuração, resumo
+segovia: np Segóvia
+stop: -
+tabasco: np Tabasco | s tabasco
+tierno: adj tenro, carinhoso, fofo
+trofeo: s troféu, taça
+vélez: -
+adios: interj tchau, adeus
+atado: adj amarrado, preso | s pacote, maço
+bay: -
+bro: s mano, cara
+cancer: s câncer
+cecilia: -
+cercanía: s proximidade, redondezas, vizinhança
+certamen: s concurso, competição, certame
+chi: -
+cuan: adv quão
+cupo: s vaga, cota, limite
+domínguez: -
+dormida: adj dormindo, adormecida
+gestionar: v gerir, administrar, cuidar de
+indirectamente: adv indiretamente
+jujuy: np Jujuy
+jun: -
+matías: -
+pacheco: -
+pana: s amigo, cara, parça
+pascual: -
+pinochet: np Pinochet
+piola: adj legal, maneiro, tranquilo | s barbante
+productora: s produtora
+pt: -
+puramente: adv puramente, meramente
+salarial: adj salarial
+supresión: s supressão, eliminação, exclusão
+sustento: s sustento, base, fundamento
+valparaíso: np Valparaíso
+barca: s barco, barca
+camilo: -
+comicios: s eleições, pleito
+comprometida: adj comprometida
+defendido: adj defendido
+enano: adj anão, minúsculo | s anão, anã
+fallar: v falhar, errar, julgar
+gallegos: -
+grey: s rebanho, congregação
+lanzada: adj lançada | s lançada
+narco: s traficante, narcotraficante | adj narcotraficante
+ordinario: adj comum, ordinário, vulgar
+proveniente: adj proveniente, oriundo
+res: s gado, boi, rês
+revelado: adj revelado | s revelação
+sms: s SMS
+tito: -
+trasladar: v transferir, levar, mudar
+antioquia: np Antioquia
+cabida: s espaço, lugar, cabimento
+colmo: s cúmulo
+dante: -
+devolución: s devolução, reembolso
+ea: -
+einstein: np Einstein
+envuelto: adj envolvido, embrulhado
+estimación: s estimativa, estimação
+incumplimiento: s descumprimento
+inmobiliaria: s imobiliária | adj imobiliária
+inés: -
+jessica: -
+lío: s confusão, problema, rolo
+mayoritariamente: adv majoritariamente
+mediático: adj midiático
+múltiple: adj múltiplo
+nba: -
+oiga: v ouça
+pito: s apito, pênis
+premier: s premiê, primeiro-ministro
+propiamente: adv propriamente
+rodolfo: -
+trazado: s traçado
+wtf: -
+alvarado: -
+bocas: s bocas
+car: -
+costar: v custar
+cáceres: -
+darío: -
+directivo: s dirigente, diretor | adj diretivo
+gallardo: -
+gilipollas: s babaca, idiota | adj babaca
+joel: -
+parrilla: s churrasqueira, grelha, churrasco
+portátil: adj portátil | s notebook
+probando: v testando, provando
+roque: s roque
+sismo: s terremoto, sismo
+tijuana: np Tijuana
+valdés: -
+vara: s vara
+villanueva: -
+bartolomé: -
+coahuila: np Coahuila
+costera: adj costeira, litorânea
+facciones: s feições, facções
+figueroa: -
+filo: s fio, gume, filo
+germán: -
+insumos: s insumos
+inversa: adj inversa | s inversa
+jordi: -
+land: -
+localizado: adj localizado
+machado: -
+manta: s manta, cobertor
+memorial: s memorial | adj memorial
+montones: s montes, montões
+patricio: -
+porta: s porta
+protagonismo: s protagonismo
+quite: s quite | v tire
+single: -
+sosa: adj sem graça | s soda
+violeta: adj violeta | s violeta
+agarre: s pegada, aderência | v pegue
+bardo: s confusão, briga, bardo
+borrado: adj apagado
+cam: -
+corteza: s casca, crosta
+country: -
+defensiva: adj defensiva | s defensiva
+filial: s filial | adj filial
+hernán: -
+liquidación: s liquidação, queima de estoque
+noel: -
+paralela: adj paralela | s paralela
+pego: v colo, bato
+pica: s pique, irritação
+potosí: np Potosí
+right: -
+rodaje: s filmagem
+román: -
+rubro: s setor, ramo
+sostenido: adj sustentado, contínuo, sustenido
+tranqui: adj tranquilo
+videojuego: s videogame
+alexis: -
+alumnado: s alunado, alunos
+anal: adj anal
+bachelet: -
+blas: -
+casilla: s caixa, casa, quadrinho
+celu: s celular
+champions: -
+cogido: adj pego, fodido
+durango: np Durango
+escondidas: s esconde-esconde | adj escondidas
+estrada: -
+gaza: np Gaza
+graduado: adj graduado, formado | s graduado
+informático: adj de informática | s técnico de informática
+manuela: -
+marín: -
+nómina: s folha de pagamento, lista
+obrador: s padaria, oficina
+office: -
+page: -
+piba: s garota, mina
+pisa: v pisa
+racha: s fase, sequência, rajada
+rené: -
+sport: -
+aa: -
+adicto: s viciado, dependente | adj viciado
+alejandra: -
+arequipa: np Arequipa
+carla: -
+ceo: -
+clasificado: adj classificado | s classificado
+contreras: -
+cu: -
+departamental: adj departamental, estadual
+espinosa: -
+esther: -
+guido: -
+inmediaciones: s arredores, imediações
+investigado: adj investigado | s investigado
+ligado: adj ligado
+limite: s limite | v limite
+lorca: -
 martí: -
 ny: -
 pampa: s pampa
@@ -588,3 +1369,278 @@ ibarra: -
 investidura: s posse, investidura
 iso: -
 macedonia: np Macedônia
+cho: -
+cochabamba: np Cochabamba
+descendencia: s descendência, prole
+duramente: adv duramente
+facundo: -
+ismael: -
+maestre: s mestre
+medicación: s medicação, remédio
+milton: -
+murillo: -
+octavio: -
+operado: adj operado
+osvaldo: -
+parche: s remendo, curativo, patch
+peralta: -
+presto: adj pronto, rápido
+redactor: s redator, jornalista
+reemplazado: adj substituído
+salomón: -
+switch: s interruptor, switch
+tas: -
+telefónico: adj telefônico
+vásquez: -
+íntegramente: adv integralmente, inteiramente
+alteza: s alteza
+aníbal: -
+aplique: s aplique, arandela
+borra: s borracha, borra | v apaga
+castellanos: -
+comento: v comento
+compa: s parceiro, amigo, mano
+conciliación: s conciliação
+conformación: s formação, conformação
+coyuntura: s conjuntura, momento, articulação
+emergente: adj emergente | s emergente
+ene: s ene
+enterar: v informar, inteirar
+euskadi: np País Basco
+fuck: -
+goya: np Goya
+jura: s juramento | v jura
+lorena: -
+lucio: -
+mai: -
+manolo: -
+mauro: -
+menéndez: -
+mix: s mistura, mix
+mouse: s mouse
+necesitado: adj necessitado, carente
+patronato: s fundação, conselho, patronato
+potenciar: v potencializar, impulsionar
+pálido: adj pálido
+quintero: -
+relevo: s revezamento, substituição, relevo
+renault: np Renault
+santana: -
+sena: np Sena
+taco: s salto, taco, palavrão
+temple: s têmpera, temperamento, serenidade
+tumblr: np Tumblr
+valido: adj válido | v valido
+villar: -
+villarreal: -
+activado: adj ativado
+acuña: -
+adquirida: adj adquirida
+anhelo: s anseio, desejo, saudade
+asignatura: s disciplina, matéria
+asta: s mastro, chifre
+bachiller: s ensino médio, bacharel
+celia: -
+chingada: s merda, porra
+cid: np Cid
+colima: np Colima
+colorido: adj colorido | s colorido
+compresión: s compressão
+consecuente: adj consequente, coerente
+copyright: s direitos autorais, copyright
+crespo: adj crespo, cacheado
+criolla: adj crioula, nativa | s crioula
+delicia: s delícia
+diesel: s diesel
+espesor: s espessura
+francisca: -
+gaspar: -
+goleador: s artilheiro, goleador
+gorro: s gorro, touca
+gym: s academia
+hostia: s hóstia | interj porra, caramba
+independentista: adj independentista | s independentista
+matrimonial: adj matrimonial, conjugal
+mensajería: s mensagens, entrega, correio
+miriam: -
+nike: np Nike
+orozco: -
+paypal: np PayPal
+ronaldo: -
+sandoval: -
+titularidad: s titularidade, propriedade
+yes: -
+adjudicación: s concessão, atribuição, adjudicação
+after: -
+alzheimer: s Alzheimer
+artigas: -
+carranza: -
+caudillo: s caudilho, líder
+conducto: s canal, duto, conduto
+demandado: adj processado, demandado | s réu
+dora: -
+elsa: -
+fer: -
+ice: -
+impedido: adj impedido, impossibilitado
+importado: adj importado
+intestino: s intestino
+ka: -
+matanzas: np Matanzas
+neuquén: np Neuquén
+omega: s ômega
+owen: -
+paraje: s lugar, paragem, local
+pegada: adj colada, grudada | s pegada, impacto
+presunción: s presunção, suposição, vaidade
+protectora: adj protetora | s protetora
+quiroga: -
+relajado: adj relaxado, tranquilo, descontraído
+reverendo: adj reverendo | s reverendo
+señoría: s excelência, senhoria
+smart: -
+tac: s tomografia, TC
+tendido: adj estendido, deitado | s rede, fiação
+teruel: np Teruel
+vox: np Vox
+yolanda: -
+beltrán: -
+borda: s amurada, borda
+cancillería: s chancelaria, ministério das relações exteriores
+cardíaco: adj cardíaco
+casting: s seleção, teste, casting
+centavo: s centavo
+cepillo: s escova, escova de dentes
+chingo: s monte, porrada
+enriquecimiento: s enriquecimento
+feb: -
+god: -
+grupal: adj grupal, em grupo
+imán: s ímã
+laptop: s notebook, laptop
+lucir: v exibir, usar, parecer
+management: -
+mazo: s maço, molho, muito
+planificar: v planejar, planificar
+rafa: -
+repudio: s repúdio
+run: -
+server: -
+silvio: -
+televisivo: adj televisivo
+ventura: s sorte, ventura
+acreditado: adj credenciado, acreditado
+albergue: s abrigo, albergue
+apagón: s apagão, blecaute
+apuntado: adj anotado, apontado
+atrapada: adj pega, presa
+aurelio: -
+banquillo: s banco de reservas
+cacho: s pedaço, bocado, chifre
+chubut: np Chubut
+codicia: s cobiça, ganância
+comportarse: v comportar-se
+copiado: adj copiado | interj entendido
+cover: -
+disimular: v disfarçar, dissimular
+elvira: -
+escapado: adj fugido, escapado
+ezequiel: -
+fabio: -
+galardón: s prêmio, galardão
+harvey: -
+indiana: np Indiana
+informante: s informante, delator
+leonor: -
+loreto: -
+malta: np Malta
+manufactura: s manufatura, fabricação
+marcela: -
+notario: s tabelião
+penitenciario: adj penitenciário
+picasso: -
+publicitario: adj publicitário
+puig: -
+saliente: adj saliente
+solano: -
+subdirector: s subdiretor
+tajo: s corte, talho
+yugoslavia: np Iugoslávia
+ángela: -
+alterado: adj alterado
+ami: -
+anaya: -
+angélica: -
+bustamante: -
+chapo: -
+computador: s computador
+confección: s confecção
+contratista: s empreiteiro
+coronado: -
+desnutrición: s desnutrição
+fake: -
+fausto: adj fausto | s fausto
+fichaje: s contratação
+gobernadora: s governadora
+guardería: s creche
+iguala: v iguala
+indie: adj indie | s indie
+intermedia: adj intermediária
+lego: adj leigo | s leigo
+oficialista: adj governista, situacionista | s governista
+patronal: adj patronal | s patronal
+pesas: s pesos, halteres
+rebeldía: s rebeldia
+rocha: -
+seguidamente: adv em seguida, logo depois
+solís: -
+spot: s comercial, spot
+trasfondo: s pano de fundo, fundo
+tributario: adj tributário
+táchira: np Táchira
+urquiza: -
+valentina: -
+vencida: adj vencida, derrotada
+aquino: -
+ayacucho: np Ayacucho
+batido: s vitamina, batida | adj batido
+brenda: -
+bulto: s volume, pacote, vulto
+cala: s enseada, baía | v cala
+cash: -
+castañeda: -
+celo: s zelo, cio | s fita adesiva
+cerco: s cerco, cerca
+concurrencia: s concorrência, público
+contingente: s contingente | adj contingente
+fernanda: -
+fiscalización: s fiscalização
+funes: -
+ganada: adj ganha
+holandesa: adj holandesa | s holandesa
+jacobo: -
+joshua: -
+lidia: -
+manu: -
+maximiliano: -
+mayoritario: adj majoritário
+mohamed: -
+multi: -
+planas: -
+poblada: adj povoada | s revolta
+posadas: np Posadas
+rebaja: s desconto, liquidação
+repuesto: s peça de reposição
+restrepo: -
+revocar: v revogar, anular
+sáenz: -
+ter: -
+vanessa: -
+vehicular: adj veicular
+ventanilla: s janela, guichê
+vísperas: s vésperas
+website: -
+zavala: -
+agro: s agronegócio
+alameda: s alameda
+alien: s alienígena

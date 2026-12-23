@@ -25,6 +25,10 @@ const escolhe = (l, semente) => l[parseInt(sha(semente).slice(0, 8), 16) % l.len
 /** Espaços da tipografia francesa que o escritor digita como espaço comum. */
 const tipografia = (lingua, s) => (lingua === "fr" && typeof s === "string" ? s.replace(/ ([?!;])/g, "\u202f$1").replace(/ :/g, "\u00a0:").replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»") : s);
 
+/** Aspas de cada língua: o escritor digita “ ”, o leitor vê as de lá. Só no que está escrito na língua (t e f). */
+const ASPAS = { fr: ["«\u00a0", "\u00a0»"], de: ["„", "“"], ja: ["「", "」"] };
+const aspas = (lingua, s) => (ASPAS[lingua] && typeof s === "string" ? s.replace(/[“”]/g, (c) => ASPAS[lingua][c === "“" ? 0 : 1]) : s);
+
 /** Põe a chave do áudio em cada item e devolve a lista de falas, na ordem do uso.
  *  `caixa` junta em lotes o que se baixa junto: mudar um texto só refaz o lote da caixa dele. */
 export function falar(d) {
@@ -71,9 +75,9 @@ export function falar(d) {
     if (p.motor === "pares") p.vozes = (p.vozes ?? todas).filter((v) => vozes[v]);
     for (const x of p.itens) {
       const v = escolhe(todas, p.ex + x.id), rap = VELOCIDADE[x.nivel];
-      if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = p.vozes.map((z) => poe("sons " + p.ex, "o:" + x.id, z, w, 0.9)); continue; }
+      if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = (x.vozes ?? p.vozes).filter((z) => vozes[z]).map((z) => poe("sons " + p.ex, "o:" + x.id, z, w, 0.9)); continue; }
       const motor = x.motor ?? p.motor;
-      const f = motor === "montar" ? x.r[0] : motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
+      const f = motor === "lacunas" ? x.f.replace(/[[\]]/g, "") : motor === "montar" ? x.r[0] : motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
       x.a = poe("proprios " + p.ex, null, v, f, rap, x.le);
       // montar aceita mais de uma ordem: cada resposta tem a sua gravação
       if (motor === "montar" && x.r.length > 1) x.ar = x.r.map((r, i) => (i ? poe("proprios " + p.ex, null, v, r, rap) : x.a));
@@ -149,8 +153,8 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   if (erros.length && !parcial) throw new Error(`${erros.length} erros no conteúdo; rode conferir.mjs ${lingua}`);
   if (!d.ficha) throw new Error(`falta conteudo/${lingua}/lingua.json`);
   // tipografia antes das chaves: o texto da tela é o do pacote
-  const passa = (v) => (Array.isArray(v) ? v.map(passa) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k.startsWith("_") || k === "pt" ? x : passa(x)])) : tipografia(lingua, v));
-  if (lingua === "fr") for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
+  const passa = (v, k) => (Array.isArray(v) ? v.map((x) => passa(x, k)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([c, x]) => [c, c.startsWith("_") || c === "pt" ? x : passa(x, c)])) : tipografia(lingua, k === "t" || k === "f" ? aspas(lingua, v) : v));
+  if (ASPAS[lingua]) for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
   const falas = falar(d);
   const fonte = fontesDeAudio(levas, pacote);
   const semAudio = falas.filter((f) => !fonte.tem(f.k));

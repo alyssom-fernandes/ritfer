@@ -8,6 +8,7 @@
 //       junta as candidatas com conteudo/es/ditado-revisao.tsv e grava conteudo/es/pratica/ditado.json, 150 por nível
 //
 // ditado-revisao.tsv tem uma linha por frase que mudou: "id<TAB>fora" ou "id<TAB>tradução nova".
+// Onde o Tatoeba não chega (japonês), quem revisa escreve: "novo<TAB>nível<TAB>frase<TAB>tradução" (fonte Ritfer).
 // O nível sai da palavra mais rara da frase e do tamanho. No inglês, as 60 por nível que já existem ficam.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -78,12 +79,14 @@ if (acao === "candidatas") {
   mkdirSync(join(base, "dados"), { recursive: true });
   writeFileSync(arqCand, linhasFim.join("\n") + "\n");
 } else if (acao === "gravar") {
-  const rev = new Map(readFileSync(arqRev, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).map((l) => { const [i, ...r] = l.split("\t"); return [i.trim(), r.join("\t").trim()]; }));
+  const linhas = readFileSync(arqRev, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+  const novas = linhas.filter((l) => l.startsWith("novo\t")).map((l) => { const [, nivel, t, pt] = l.split("\t").map((x) => x.trim()); if (!NIVEIS.includes(nivel) || !t || !pt) throw new Error("linha nova incompleta: " + l); return { nivel, t, pt, fonte: "Ritfer" }; });
+  const rev = new Map(linhas.filter((l) => !l.startsWith("novo\t")).map((l) => { const [i, ...r] = l.split("\t"); return [i.trim(), r.join("\t").trim()]; }));
   const cand = readFileSync(arqCand, "utf8").split("\n").filter(Boolean).map((l) => l.split("\t"));
   for (const i of rev.keys()) if (!cand.some((c) => c[0] === i)) throw new Error(`a revisão fala de ${i}, que não está nas candidatas`);
   const fim = [], antes = velhas();
   for (const [k, v] of NIVEIS.entries()) {
-    const l = [...antes.filter((x) => x.nivel === v), ...cand.filter((c) => c[1] === v && rev.get(c[0]) !== "fora").map(([i, , t, pt, id, autor, ptId, ptAutor]) => ({ nivel: v, t, pt: rev.get(i) || pt, fonte: "Tatoeba", ids: [+id, +ptId], autores: [autor, ptAutor] }))].slice(0, POR);
+    const l = [...antes.filter((x) => x.nivel === v), ...cand.filter((c) => c[1] === v && rev.get(c[0]) !== "fora").map(([i, , t, pt, id, autor, ptId, ptAutor]) => ({ nivel: v, t, pt: rev.get(i) || pt, fonte: "Tatoeba", ids: [+id, +ptId], autores: [autor, ptAutor] })), ...novas.filter((x) => x.nivel === v)].slice(0, POR);
     if (l.length < POR) console.log(`${v}: só ${l.length} de ${POR}`);
     l.forEach((x, i) => fim.push({ id: `d${k + 1}-${String(i + 1).padStart(2, "0")}`, ...x })); // as antigas trazem o próprio número
   }
