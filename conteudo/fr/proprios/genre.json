@@ -1,0 +1,634 @@
+{
+ "ex": "genre",
+ "titulo": "Le ou la",
+ "exemplo": "le voyage, la mer, un arbre",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "Escolha o artigo que completa a frase.",
+ "itens": [
+  {
+   "id": "g5-01",
+   "nivel": "A1",
+   "f": "___ voyage dure trois heures.",
+   "pt": "A viagem dura três horas.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A viagem vira masculina: le voyage. A terminação -age costuma ser masculina.",
+   "fixas": true
+  },
+  {
+   "id": "g5-02",
+   "nivel": "A1",
+   "f": "___ message est pour toi.",
+   "pt": "A mensagem é para você.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A mensagem vira masculina: le message, com a terminação -age.",
+   "fixas": true
+  },
+  {
+   "id": "g5-03",
+   "nivel": "A1",
+   "f": "___ dent de Léo bouge.",
+   "pt": "O dente do Léo está mole.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O dente vira feminino: la dent. A terminação não ajuda; vale decorar.",
+   "fixas": true
+  },
+  {
+   "id": "g5-04",
+   "nivel": "A1",
+   "f": "___ mer est calme ce matin.",
+   "pt": "O mar está calmo hoje de manhã.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O mar vira feminino: la mer.",
+   "fixas": true
+  },
+  {
+   "id": "g5-05",
+   "nivel": "A1",
+   "f": "___ fin du film est triste.",
+   "pt": "O fim do filme é triste.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O fim vira feminino: la fin.",
+   "fixas": true
+  },
+  {
+   "id": "g5-06",
+   "nivel": "A1",
+   "f": "___ minute coûte dix centimes.",
+   "pt": "O minuto custa dez centavos.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O minuto vira feminino: la minute. La seconde também.",
+   "fixas": true
+  },
+  {
+   "id": "g5-07",
+   "nivel": "A1",
+   "f": "___ tomate est un fruit.",
+   "pt": "O tomate é uma fruta.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O tomate vira feminino: la tomate.",
+   "fixas": true
+  },
+  {
+   "id": "g5-08",
+   "nivel": "A1",
+   "f": "Il y a ___ arbre devant la maison.",
+   "pt": "Tem uma árvore na frente da casa.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 0,
+   "e": "A árvore vira masculina: un arbre.",
+   "fixas": true
+  },
+  {
+   "id": "g5-09",
+   "nivel": "A1",
+   "f": "___ voiture est devant la porte.",
+   "pt": "O carro está na frente da porta.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O carro é la voiture. A terminação -ture é feminina.",
+   "fixas": true
+  },
+  {
+   "id": "g5-10",
+   "nivel": "A1",
+   "f": "___ nuage cache le soleil.",
+   "pt": "A nuvem cobre o sol.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A nuvem vira masculina: le nuage, com a terminação -age.",
+   "fixas": true
+  },
+  {
+   "id": "g5-11",
+   "nivel": "A2",
+   "f": "___ garage ferme à vingt heures.",
+   "pt": "A garagem fecha às oito da noite.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A garagem vira masculina: le garage, com a terminação -age.",
+   "fixas": true
+  },
+  {
+   "id": "g5-12",
+   "nivel": "A2",
+   "f": "___ paysage change après le tunnel.",
+   "pt": "A paisagem muda depois do túnel.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A paisagem vira masculina: le paysage, com a terminação -age.",
+   "fixas": true
+  },
+  {
+   "id": "g5-13",
+   "nivel": "A2",
+   "f": "Il faut trouver ___ courage de partir.",
+   "pt": "É preciso achar a coragem de ir embora.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A coragem vira masculina: le courage, com a terminação -age.",
+   "fixas": true
+  },
+  {
+   "id": "g5-14",
+   "nivel": "A2",
+   "f": "___ planète se réchauffe.",
+   "pt": "O planeta está esquentando.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O planeta vira feminino: la planète. O cometa também: la comète.",
+   "fixas": true
+  },
+  {
+   "id": "g5-15",
+   "nivel": "A2",
+   "f": "___ chaleur me fatigue.",
+   "pt": "O calor me cansa.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O calor vira feminino. Sensação em -eur costuma ser feminina: la douleur, la peur.",
+   "fixas": true
+  },
+  {
+   "id": "g5-16",
+   "nivel": "A2",
+   "f": "J'ai fait ___ erreur.",
+   "pt": "Cometi um erro.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 1,
+   "e": "O erro vira feminino: une erreur.",
+   "fixas": true
+  },
+  {
+   "id": "g5-17",
+   "nivel": "A2",
+   "f": "___ limite est à cinquante ici.",
+   "pt": "O limite aqui é cinquenta.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O limite vira feminino: la limite.",
+   "fixas": true
+  },
+  {
+   "id": "g5-18",
+   "nivel": "A2",
+   "f": "___ méthode marche bien.",
+   "pt": "O método funciona bem.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O método vira feminino: la méthode.",
+   "fixas": true
+  },
+  {
+   "id": "g5-19",
+   "nivel": "A2",
+   "f": "Il s'est fait mal à ___ épaule.",
+   "pt": "Ele machucou um ombro.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 1,
+   "e": "O ombro é feminino em francês: une épaule.",
+   "fixas": true
+  },
+  {
+   "id": "g5-20",
+   "nivel": "A2",
+   "f": "___ rencontre dure une heure.",
+   "pt": "O encontro dura uma hora.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O encontro vira feminino: la rencontre.",
+   "fixas": true
+  },
+  {
+   "id": "g5-21",
+   "nivel": "B1",
+   "f": "___ période des fêtes approche.",
+   "pt": "O período das festas está chegando.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O período vira feminino: la période.",
+   "fixas": true
+  },
+  {
+   "id": "g5-22",
+   "nivel": "B1",
+   "f": "___ valeur de la maison augmente.",
+   "pt": "O valor da casa está subindo.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "O valor vira feminino: la valeur, como la couleur e la chaleur.",
+   "fixas": true
+  },
+  {
+   "id": "g5-23",
+   "nivel": "B1",
+   "f": "Vivre ici présente ___ avantage : le calme.",
+   "pt": "Morar aqui tem uma vantagem: o sossego.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 0,
+   "e": "A vantagem vira masculina: un avantage, com a terminação -age.",
+   "fixas": true
+  },
+  {
+   "id": "g5-24",
+   "nivel": "B2",
+   "f": "___ doute s'installe dans l'équipe.",
+   "pt": "A dúvida se instala na equipe.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A dúvida vira masculina: le doute.",
+   "fixas": true
+  },
+  {
+   "id": "g5-25",
+   "nivel": "A1",
+   "f": "___ pain est sur la table.",
+   "pt": "O pão está na mesa.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "Igual ao português: o pão, le pain.",
+   "fixas": true
+  },
+  {
+   "id": "g5-26",
+   "nivel": "A1",
+   "f": "___ maison a deux étages.",
+   "pt": "A casa tem dois andares.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Igual ao português: a casa, la maison.",
+   "fixas": true
+  },
+  {
+   "id": "g5-27",
+   "nivel": "A1",
+   "f": "___ soleil se lève à six heures.",
+   "pt": "O sol nasce às seis horas.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "Igual ao português: o sol, le soleil.",
+   "fixas": true
+  },
+  {
+   "id": "g5-28",
+   "nivel": "A1",
+   "f": "___ lune éclaire le jardin.",
+   "pt": "A lua ilumina o jardim.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Igual ao português: a lua, la lune.",
+   "fixas": true
+  },
+  {
+   "id": "g5-29",
+   "nivel": "A1",
+   "f": "Je lis ___ livre de ma sœur.",
+   "pt": "Estou lendo o livro da minha irmã.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "O livro é le livre. La livre existe, mas é uma medida de peso.",
+   "fixas": true
+  },
+  {
+   "id": "g5-30",
+   "nivel": "A1",
+   "f": "Il y a ___ école dans ma rue.",
+   "pt": "Tem uma escola na minha rua.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 1,
+   "e": "Igual ao português: a escola, une école.",
+   "fixas": true
+  },
+  {
+   "id": "g5-31",
+   "nivel": "A1",
+   "f": "On cherche ___ hôtel près de la gare.",
+   "pt": "Estamos procurando um hotel perto da estação.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 0,
+   "e": "Igual ao português: o hotel, un hôtel.",
+   "fixas": true
+  },
+  {
+   "id": "g5-32",
+   "nivel": "A1",
+   "f": "___ restaurant ouvre à midi.",
+   "pt": "O restaurante abre ao meio-dia.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "Igual ao português. Nomes em -ant costumam ser masculinos.",
+   "fixas": true
+  },
+  {
+   "id": "g5-33",
+   "nivel": "A1",
+   "f": "___ gare est à dix minutes.",
+   "pt": "A estação fica a dez minutos.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Igual ao português: a estação, la gare.",
+   "fixas": true
+  },
+  {
+   "id": "g5-34",
+   "nivel": "A1",
+   "f": "___ fromage est dans le frigo.",
+   "pt": "O queijo está na geladeira.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "Igual ao português, e a terminação -age confirma: le fromage.",
+   "fixas": true
+  },
+  {
+   "id": "g5-35",
+   "nivel": "A1",
+   "f": "J'adore ___ plage en hiver.",
+   "pt": "Adoro a praia no inverno.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Plage é exceção: termina em -age e é feminina, como page e image.",
+   "fixas": true
+  },
+  {
+   "id": "g5-36",
+   "nivel": "A1",
+   "f": "___ ville dort encore.",
+   "pt": "A cidade ainda dorme.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Igual ao português: a cidade, la ville.",
+   "fixas": true
+  },
+  {
+   "id": "g5-37",
+   "nivel": "A2",
+   "f": "___ boulangerie ferme le lundi.",
+   "pt": "A padaria fecha às segundas.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "A terminação -erie é feminina: la boulangerie, la librairie.",
+   "fixas": true
+  },
+  {
+   "id": "g5-38",
+   "nivel": "A2",
+   "f": "___ gâteau est au chocolat.",
+   "pt": "O bolo é de chocolate.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A terminação -eau costuma ser masculina. Eau e peau são exceções.",
+   "fixas": true
+  },
+  {
+   "id": "g5-39",
+   "nivel": "A2",
+   "f": "On connaît ___ solution.",
+   "pt": "A gente conhece a solução.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "A terminação -tion é feminina, como -ção em português.",
+   "fixas": true
+  },
+  {
+   "id": "g5-40",
+   "nivel": "A2",
+   "f": "Elle cherche ___ appartement en ville.",
+   "pt": "Ela está procurando um apartamento na cidade.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 0,
+   "e": "A terminação -ment costuma ser masculina, como em português.",
+   "fixas": true
+  },
+  {
+   "id": "g5-41",
+   "nivel": "A2",
+   "f": "J'ai ___ idée !",
+   "pt": "Tive uma ideia!",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 1,
+   "e": "Igual ao português. Muitos nomes em -ée são femininos: idée, journée.",
+   "fixas": true
+  },
+  {
+   "id": "g5-42",
+   "nivel": "A2",
+   "f": "___ musée ouvre à dix heures.",
+   "pt": "O museu abre às dez horas.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "Musée termina em -ée, mas é masculino, como lycée.",
+   "fixas": true
+  },
+  {
+   "id": "g5-43",
+   "nivel": "A2",
+   "f": "Il y a ___ ordinateur dans chaque bureau.",
+   "pt": "Tem um computador em cada escritório.",
+   "o": [
+    "un",
+    "une"
+   ],
+   "c": 0,
+   "e": "Máquina em -teur é masculina: un ordinateur, un aspirateur.",
+   "fixas": true
+  },
+  {
+   "id": "g5-44",
+   "nivel": "A2",
+   "f": "___ santé passe avant tout.",
+   "pt": "A saúde vem antes de tudo.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Igual ao português. Muitos nomes abstratos em -té são femininos.",
+   "fixas": true
+  },
+  {
+   "id": "g5-45",
+   "nivel": "B1",
+   "f": "___ tourisme fait vivre la région.",
+   "pt": "O turismo sustenta a região.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "A terminação -isme é masculina, como -ismo em português.",
+   "fixas": true
+  },
+  {
+   "id": "g5-46",
+   "nivel": "B1",
+   "f": "___ vitesse tue sur la route.",
+   "pt": "A velocidade mata nas estradas.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "A terminação -esse é feminina: la vitesse, la jeunesse.",
+   "fixas": true
+  },
+  {
+   "id": "g5-47",
+   "nivel": "B1",
+   "f": "___ silence règne dans la salle.",
+   "pt": "O silêncio reina na sala.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 0,
+   "e": "Silence é exceção: quase todo nome em -ence é feminino.",
+   "fixas": true
+  },
+  {
+   "id": "g5-48",
+   "nivel": "B2",
+   "f": "___ concurrence fait baisser les prix.",
+   "pt": "A concorrência faz os preços caírem.",
+   "o": [
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "A terminação -ence costuma ser feminina, como -ência em português.",
+   "fixas": true
+  }
+ ]
+}

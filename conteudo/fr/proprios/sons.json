@@ -1,0 +1,226 @@
+{
+ "ex": "sons",
+ "titulo": "Sons que mudam a palavra",
+ "exemplo": "vent × vin, tu × tout",
+ "motor": "pares",
+ "frente": "estudar",
+ "como": "Qual das duas você ouviu?",
+ "itens": [
+  {
+   "id": "an-on",
+   "titulo": "an × on",
+   "dica": "Em an a boca fica aberta; em on, os lábios fecham num círculo. Não termine em m nem n.",
+   "pares": [
+    [
+     "sans",
+     "son"
+    ],
+    [
+     "lent",
+     "long"
+    ],
+    [
+     "temps",
+     "ton"
+    ],
+    [
+     "banc",
+     "bon"
+    ],
+    [
+     "blanc",
+     "blond"
+    ],
+    [
+     "vent",
+     "vont"
+    ],
+    [
+     "rang",
+     "rond",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "an-in",
+   "titulo": "an × in",
+   "dica": "Em in os lábios se esticam, como num é pelo nariz. Em an a boca abre, e o som vem de trás.",
+   "pares": [
+    [
+     "vent",
+     "vin"
+    ],
+    [
+     "banc",
+     "bain"
+    ],
+    [
+     "cent",
+     "saint"
+    ],
+    [
+     "temps",
+     "teint"
+    ],
+    [
+     "lent",
+     "lin"
+    ],
+    [
+     "grand",
+     "grain"
+    ],
+    [
+     "plan",
+     "plein",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "oral-nasal",
+   "titulo": "vogal oral × nasal",
+   "dica": "Na nasal, o ar sai também pelo nariz. Na oral, só pela boca, mesmo com n ou m por perto.",
+   "pares": [
+    [
+     "beau",
+     "bon"
+    ],
+    [
+     "mot",
+     "mon"
+    ],
+    [
+     "bas",
+     "banc"
+    ],
+    [
+     "plat",
+     "plan"
+    ],
+    [
+     "lait",
+     "lin"
+    ],
+    [
+     "paix",
+     "pain"
+    ],
+    [
+     "très",
+     "train",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "u-ou",
+   "titulo": "u × ou",
+   "dica": "Diga i e arredonde os lábios sem mexer a língua: é o u francês. Ou é o u do português.",
+   "pares": [
+    [
+     "tu",
+     "tout"
+    ],
+    [
+     "rue",
+     "roue"
+    ],
+    [
+     "vu",
+     "vous"
+    ],
+    [
+     "pur",
+     "pour"
+    ],
+    [
+     "su",
+     "sous"
+    ],
+    [
+     "bu",
+     "boue"
+    ],
+    [
+     "dessus",
+     "dessous",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "eu-e",
+   "titulo": "eu × é",
+   "dica": "Diga ê e arredonde os lábios sem mexer a língua: é o eu de deux. Em é, os lábios se esticam.",
+   "pares": [
+    [
+     "deux",
+     "dé"
+    ],
+    [
+     "bleu",
+     "blé"
+    ],
+    [
+     "feu",
+     "fée"
+    ],
+    [
+     "nœud",
+     "nez"
+    ],
+    [
+     "ceux",
+     "ces"
+    ],
+    [
+     "eux",
+     "et"
+    ],
+    [
+     "lieu",
+     "lié",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "s-z",
+   "titulo": "s × z",
+   "dica": "Ss e ç soam s. Um s só entre vogais soa z, como em casa, e o s da ligação também.",
+   "pares": [
+    [
+     "poisson",
+     "poison"
+    ],
+    [
+     "dessert",
+     "désert"
+    ],
+    [
+     "coussin",
+     "cousin"
+    ],
+    [
+     "douce",
+     "douze"
+    ],
+    [
+     "basse",
+     "base"
+    ],
+    [
+     "ils sont",
+     "ils ont"
+    ],
+    [
+     "russe",
+     "ruse",
+     "controle"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "opiniao-b1-01", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "dialogo",
+    "titulo": "Un banc ou des vélos", "titulo_pt": "Um banco ou bicicletas", "lugar": "Nice", "nomes": ["Eugénie", "Henri"],
+    "vozes": { "Eugénie": "f", "Henri": "m" },
+    "paragrafos": [
+      { "f": [["Dans la cour de l'immeuble, il reste exactement deux mètres libres.", "No pátio do prédio sobram exatamente dois metros livres."], ["Eugénie et Henri habitent là depuis des années et ne sont pas d'accord.", "Eugénie e Henri moram ali há anos e não concordam."]] },
+      { "q": "Eugénie", "f": [["Franchement, je pense qu'il faut mettre un banc.", "Sinceramente, eu acho que tem que pôr um banco."], ["À notre âge, on a besoin de s'asseoir avant de monter.", "Na nossa idade, a gente precisa sentar antes de subir."]] },
+      { "q": "Henri", "f": [["À votre âge, peut-être.", "Na sua idade, talvez."], ["Moi, je dis qu'il nous faut un garage à vélos.", "Eu digo que a gente precisa é de um bicicletário."]] },
+      { "q": "Eugénie", "f": [["Vous n'avez même pas de vélo !", "O senhor nem bicicleta tem!"]] },
+      { "q": "Henri", "f": [["Pas encore. Mais si on construit le garage, j'en achèterai un.", "Ainda não. Mas, se fizerem o bicicletário, eu compro uma."]] },
+      { "q": "Eugénie", "f": [["C'est le raisonnement le plus étrange que j'aie entendu cette année.", "É o raciocínio mais esquisito que ouvi este ano."]] },
+      { "q": "Henri", "f": [["Et qui viendra s'asseoir sur votre banc ? Les touristes ?", "E quem vai sentar no seu banco? Os turistas?"]] },
+      { "q": "Eugénie", "f": [["Tous ceux qui ont des courses à porter.", "Todo mundo que tem compras para carregar."], ["Vous, par exemple.", "O senhor, por exemplo."]] },
+      { "f": [["À ce moment-là, le livreur dépose le banc qu'Eugénie a commandé sans attendre le vote.", "Nessa hora, o entregador chega com o banco que Eugénie encomendou sem esperar a votação."], ["Henri arrive justement du marché, avec deux sacs très lourds.", "Henri está justamente chegando da feira, com duas sacolas muito pesadas."], ["Il les pose, regarde autour de lui et s'assied.", "Ele as põe no chão, olha em volta e senta."]] },
+      { "q": "Henri", "f": [["Ça ne prouve rien.", "Isso não prova nada."]] }
+    ],
+    "palavras": [{ "t": "cour", "pt": "pátio" }, { "t": "immeuble", "pt": "prédio" }, { "t": "raisonnement", "pt": "raciocínio" }, { "t": "courses", "pt": "compras" }, { "t": "livreur", "pt": "entregador" }, { "t": "s'assied", "pt": "se senta" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "De quoi parlent les deux voisins ?", "o": ["De l'usage d'un petit espace", "Du prix d'un vélo neuf", "Des touristes du quartier"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Pourquoi Eugénie veut-elle un banc ?", "o": ["Pour se reposer avant l'escalier", "Pour lire dehors", "Pour recevoir les touristes"], "c": 0, "onde": 3 },
+      { "tipo": "conclusao", "q": "Que montre le geste d'Henri à la fin ?", "o": ["Qu'il va acheter un vélo", "Qu'il refuse de porter ses sacs", "Que le banc lui est utile, même s'il le nie"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "opiniao-b1-02", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "dialogo",
+    "titulo": "La chaise qui parlait", "titulo_pt": "A cadeira que falava", "lugar": "Avignon", "nomes": ["Philippine", "André"],
+    "vozes": { "Philippine": "f", "André": "m" },
+    "paragrafos": [
+      { "f": [["Il est onze heures du soir et le père et la fille sortent d'un spectacle du festival.", "São onze da noite, e pai e filha saem de uma peça do festival."]] },
+      { "q": "Philippine", "f": [["Alors, papa ? Dis-moi la vérité.", "E então, pai? Fala a verdade."]] },
+      { "q": "André", "f": [["J'ai trouvé ça très fort.", "Achei muito forte."]] },
+      { "q": "Philippine", "f": [["Très fort ? Une femme parle à une chaise pendant une heure et demie.", "Muito forte? Uma mulher fala com uma cadeira durante uma hora e meia."], ["À mon avis, c'était long et un peu prétentieux.", "Na minha opinião, foi longo e meio metido a besta."]] },
+      { "q": "André", "f": [["Je ne suis pas d'accord. La chaise représente quelqu'un qui est parti.", "Não concordo. A cadeira representa alguém que foi embora."]] },
+      { "q": "Philippine", "f": [["Ça, c'est le programme qui le dit. Tu l'as lu avant d'entrer.", "Isso quem diz é o programa. Você leu antes de entrar."]] },
+      { "q": "André", "f": [["Pas seulement. Il y a la scène où la chaise répond.", "Não é só isso. Tem a cena em que a cadeira responde."], ["Elle dit : “Arrête de m'attendre.” C'est là que j'ai compris.", "Ela diz: “Pare de me esperar.” Foi aí que entendi."]] },
+      { "f": [["Philippine s'arrête au milieu de la rue.", "Philippine para no meio da rua."]] },
+      { "q": "Philippine", "f": [["La chaise ne répond jamais, papa.", "A cadeira não responde nunca, pai."], ["Tu as dormi vingt minutes, la bouche ouverte.", "Você dormiu vinte minutos de boca aberta."]] },
+      { "f": [["André réfléchit, les mains dans les poches.", "André pensa, com as mãos nos bolsos."]] },
+      { "q": "André", "f": [["Eh bien, il faut que l'auteur ajoute cette réplique.", "Pois o autor precisa acrescentar essa fala."], ["C'est la meilleure de la pièce.", "É a melhor da peça."]] },
+      { "q": "Philippine", "f": [["Là, je suis obligée d'être d'accord.", "Aí eu sou obrigada a concordar."]] }
+    ],
+    "palavras": [{ "t": "prétentieux", "pt": "pretensioso" }, { "t": "s'arrête", "pt": "para" }, { "t": "poches", "pt": "bolsos" }, { "t": "ajoute", "pt": "acrescente" }, { "t": "réplique", "pt": "fala" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sur quoi le père et la fille ne sont-ils pas d'accord ?", "o": ["Sur la qualité de la pièce", "Sur l'heure du retour", "Sur le prix des places"], "c": 0, "onde": 4 },
+      { "tipo": "detalhe", "q": "Que se passe-t-il sur scène pendant une heure et demie ?", "o": ["Une femme attend un bus", "Un auteur lit son programme", "Une femme parle à une chaise"], "c": 2, "onde": 3 },
+      { "tipo": "conclusao", "q": "D'où vient la phrase préférée d'André ?", "o": ["Du programme du festival", "De l'actrice à la sortie", "De son propre rêve"], "c": 2, "onde": 11 }
+    ]
+  },
+  {
+    "id": "opiniao-b1-03", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "relato",
+    "titulo": "Le vote de la télévision", "titulo_pt": "A votação da televisão", "lugar": "Saint-Malo", "nomes": ["Nicole"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Au café du port, Nicole, la patronne, voulait enlever la télévision.", "No café do porto, Nicole, a dona, queria tirar a televisão."], ["Comme elle a peur de perdre des clients, elle a organisé un vote.", "Como tem medo de perder fregueses, ela organizou uma votação."]] },
+      { "f": [["Les pêcheurs à la retraite ont tout de suite protesté.", "Os pescadores aposentados protestaram na hora."], ["Selon eux, un café sans télé, c'est une salle d'attente.", "Para eles, um café sem televisão é uma sala de espera."]] },
+      { "f": [["Les plus jeunes pensaient le contraire : on ne peut plus se parler avec ce bruit.", "Os mais novos achavam o contrário: não dá mais para conversar com aquele barulho."], ["Un étudiant a même dit qu'il viendrait plus souvent si on éteignait l'écran.", "Um estudante até disse que viria mais vezes se desligassem a tela."]] },
+      { "f": [["La discussion a duré trois soirs.", "A discussão durou três noites."], ["On a parlé de football, de météo et de la solitude des gens âgés.", "Falaram de futebol, de previsão do tempo e da solidão dos idosos."], ["Le vieux Loïc a expliqué qu'il regardait la télé ici pour ne pas la regarder seul.", "O velho Loïc explicou que via televisão ali para não ver sozinho."]] },
+      { "f": [["Après ça, personne n'a su quoi répondre.", "Depois disso ninguém soube o que responder."], ["Même l'étudiant a changé d'avis.", "Até o estudante mudou de opinião."]] },
+      { "f": [["Résultat : onze voix pour garder la télé, deux contre.", "Resultado: onze votos para manter a televisão, dois contra."], ["Nicole était contente de la soirée et elle a voulu fêter ça avec un match.", "Nicole ficou satisfeita com a noite e quis comemorar com um jogo."]] },
+      { "f": [["Elle a appuyé sur le bouton, mais l'écran est resté noir.", "Ela apertou o botão, mas a tela continuou preta."], ["L'appareil était en panne depuis une semaine, et aucun des treize votants ne s'en était rendu compte.", "O aparelho estava quebrado havia uma semana, e nenhum dos treze votantes tinha percebido."]] }
+    ],
+    "palavras": [{ "t": "enlever", "pt": "tirar" }, { "t": "pêcheurs", "pt": "pescadores" }, { "t": "éteignait", "pt": "desligasse" }, { "t": "en panne", "pt": "quebrado" }, { "t": "rendu compte", "pt": "percebido" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Pourquoi Nicole organise-t-elle un vote ?", "o": ["Elle veut fermer le café le soir", "Elle hésite à retirer la télévision", "Elle doit choisir un nouvel écran"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "Pourquoi Loïc regarde-t-il la télé au café ?", "o": ["Il n'a pas de télé chez lui", "Il ne veut pas la regarder seul", "Il aime le bruit des autres"], "c": 1, "onde": 8 },
+      { "tipo": "conclusao", "q": "Que révèle la dernière phrase ?", "o": ["Que la télé manquait moins qu'ils ne le disaient", "Que Nicole a triché au vote", "Que les pêcheurs ont cassé l'appareil"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "opiniao-b1-04", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "relato",
+    "titulo": "La chanson moderne", "titulo_pt": "A música moderna", "lugar": "Clermont-Ferrand", "nomes": ["Georges"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["La chorale du quartier chante les mêmes airs depuis vingt-cinq ans.", "O coral do bairro canta as mesmas músicas há vinte e cinco anos."], ["En septembre, la nouvelle directrice a proposé d'ajouter une chanson récente, qui passe à la radio.", "Em setembro, a nova regente sugeriu incluir uma música recente, dessas que tocam no rádio."]] },
+      { "f": [["Georges, soixante-treize ans, a levé la main avant qu'elle ait fini.", "Georges, de setenta e três anos, levantou a mão antes que ela terminasse."], ["Il trouvait l'idée ridicule.", "Ele achou a ideia ridícula."]] },
+      { "f": [["D'après lui, ces chansons-là n'ont que trois notes et une seule phrase.", "Segundo ele, essas músicas só têm três notas e uma frase."], ["On vient à la chorale pour apprendre quelque chose de beau, pas pour répéter ce qu'on entend au supermarché.", "A gente vem ao coral para aprender algo bonito, não para repetir o que ouve no supermercado."]] },
+      { "f": [["La directrice a répondu qu'une chanson simple peut être belle, et qu'on en reparlerait en décembre.", "A regente respondeu que uma música simples pode ser bonita e que voltariam ao assunto em dezembro."], ["La majorité était de son côté.", "A maioria ficou do lado dela."]] },
+      { "f": [["Georges a déclaré qu'il resterait assis pendant ce morceau.", "Georges declarou que ficaria sentado durante essa música."], ["Il a tenu parole à chaque répétition, les bras croisés.", "Cumpriu a palavra em todos os ensaios, de braços cruzados."]] },
+      { "f": [["Mais un matin, dans le bus numéro trois, une voisine l'a entendu.", "Mas uma manhã, no ônibus número três, uma vizinha o ouviu."], ["Les yeux fermés, il chantait le refrain à pleine voix et travaillait la note la plus haute.", "De olhos fechados, ele cantava o refrão a plenos pulmões e treinava a nota mais alta."]] },
+      { "f": [["Le soir même, toute la chorale était au courant.", "Naquela mesma noite o coral inteiro já sabia."], ["Georges maintient que c'était pour prouver à quel point la chanson est mauvaise.", "Georges sustenta que era para provar como a música é ruim."]] }
+    ],
+    "palavras": [{ "t": "chorale", "pt": "coral" }, { "t": "airs", "pt": "melodias" }, { "t": "morceau", "pt": "música" }, { "t": "répétition", "pt": "ensaio" }, { "t": "au courant", "pt": "sabendo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quel est le sujet de la dispute ?", "o": ["Une chanson nouvelle dans le répertoire", "Le départ de l'ancienne directrice", "L'horaire des répétitions"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Que fait Georges pendant les répétitions de ce morceau ?", "o": ["Il chante plus fort", "Il quitte la salle", "Il reste assis, les bras croisés"], "c": 2, "onde": 9 },
+      { "tipo": "conclusao", "q": "Que peut-on penser de Georges à la fin ?", "o": ["Il veut quitter la chorale", "La chanson lui plaît plus qu'il ne l'avoue", "Il déteste toujours le refrain"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "opiniao-b1-05", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "carta",
+    "titulo": "À propos de la Grand-Rue", "titulo_pt": "Sobre a rua principal", "lugar": "Un village", "nomes": ["Marthe"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Monsieur le maire,", "Senhor prefeito,"], ["vous demandez l'avis des habitants sur la fermeture de la Grand-Rue aux voitures, le samedi.", "o senhor pede a opinião dos moradores sobre fechar a rua principal aos carros aos sábados."], ["Voici le mien.", "Esta é a minha."]] },
+      { "f": [["Je suis contre.", "Sou contra."], ["J'ai soixante-dix-neuf ans et ma fille me dépose devant la boulangerie, pas à trois cents mètres.", "Tenho setenta e nove anos, e minha filha me deixa na porta da padaria, não a trezentos metros."], ["Si la rue est fermée, il faudra que je marche, ou que je mange du pain de la veille.", "Se a rua for fechada, vou ter que andar ou comer pão da véspera."]] },
+      { "f": [["On me dit que les enfants pourront jouer.", "Dizem que as crianças vão poder brincar."], ["Je n'ai rien contre les enfants, mais ils ont déjà la place et le stade.", "Não tenho nada contra criança, mas elas já têm a praça e o campo."]] },
+      { "f": [["On me dit aussi que les commerçants vendront davantage.", "Dizem também que os comerciantes vão vender mais."], ["Permettez-moi d'en douter : personne n'achète un sac de pommes de terre pour le porter jusqu'au parking.", "Permita-me duvidar: ninguém compra um saco de batata para carregar até o estacionamento."]] },
+      { "f": [["Il y a pourtant un détail que je dois vous avouer.", "Há, porém, um detalhe que preciso confessar."], ["Samedi dernier, pendant votre essai, je suis venue constater le désastre.", "No sábado passado, durante o seu teste, vim constatar o desastre."], ["J'ai retrouvé une amie que je n'avais pas vue depuis des mois.", "Reencontrei uma amiga que não via fazia meses."]] },
+      { "f": [["Je vous écris d'ailleurs du banc qu'on a installé au milieu de la rue.", "Aliás, escrevo do banco que instalaram no meio da rua."], ["Je reste contre, évidemment.", "Continuo contra, claro."], ["Mais, si vous faites ça, mettez au moins un dossier à ce banc.", "Mas, se o senhor fizer isso, ponha pelo menos um encosto nesse banco."], ["Marthe", "Marthe"]] }
+    ],
+    "palavras": [{ "t": "maire", "pt": "prefeito" }, { "t": "dépose", "pt": "deixa" }, { "t": "la veille", "pt": "véspera" }, { "t": "avouer", "pt": "confessar" }, { "t": "essai", "pt": "teste" }, { "t": "dossier", "pt": "encosto" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Pourquoi Marthe écrit-elle au maire ?", "o": ["Pour donner son avis sur une rue sans voitures", "Pour demander un parking près de chez elle", "Pour se plaindre du prix du pain"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Qui la conduit à la boulangerie ?", "o": ["Une amie", "Un commerçant", "Sa fille"], "c": 2, "onde": 4 },
+      { "tipo": "conclusao", "q": "Que laisse comprendre la fin de la lettre ?", "o": ["Elle va déménager à côté du stade", "Elle commence à aimer la rue fermée", "Elle n'a pas vu l'essai"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "opiniao-b1-06", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "aviso",
+    "titulo": "Les jeudis du débat", "titulo_pt": "As quintas do debate", "lugar": "Ajaccio", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["La bibliothèque vous invite à son débat mensuel, le premier jeudi du mois à dix-huit heures.", "A biblioteca convida para o debate mensal, na primeira quinta do mês, às seis da tarde."]] },
+      { "f": [["Il n'est pas nécessaire d'être expert.", "Não precisa ser especialista."], ["Il suffit d'avoir une opinion, ou d'être prêt à en trouver une sur place.", "Basta ter uma opinião, ou estar disposto a arrumar uma na hora."]] },
+      { "f": [["Nos règles sont simples.", "Nossas regras são simples."], ["Chacun parle deux minutes, sans être coupé.", "Cada um fala dois minutos, sem ser interrompido."], ["Avant de répondre, il faut que vous répétiez l'idée de l'autre avec vos propres mots.", "Antes de responder, é preciso repetir a ideia do outro com as próprias palavras."], ["On a le droit de changer d'avis, et même deux fois dans la soirée.", "É permitido mudar de opinião, até duas vezes na mesma noite."]] },
+      { "f": [["Les phrases « tout le monde le sait » et « c'était mieux avant » coûtent un biscuit, qu'il faudra apporter la fois suivante.", "As frases “todo mundo sabe disso” e “antigamente era melhor” custam um biscoito, a ser trazido na vez seguinte."]] },
+      { "f": [["Thème de ce mois : faut-il lire un livre jusqu'au bout quand il vous ennuie ?", "Tema deste mês: deve-se ler um livro até o fim quando ele entedia?"], ["Deux lectrices défendront le oui et le non.", "Duas leitoras vão defender o sim e o não."]] },
+      { "f": [["Nous rappelons enfin aux participants que le thème du mois dernier, « faut-il toujours finir à l'heure ? », n'est pas encore terminé.", "Lembramos por fim aos participantes que o tema do mês passado, “deve-se sempre terminar na hora?”, ainda não acabou."], ["Les personnes qui veulent le continuer sont priées de le faire sur le trottoir.", "Quem quiser continuar deve fazer isso na calçada."]] }
+    ],
+    "palavras": [{ "t": "mensuel", "pt": "mensal" }, { "t": "coupé", "pt": "interrompido" }, { "t": "ennuie", "pt": "entedia" }, { "t": "priées", "pt": "convidadas" }, { "t": "trottoir", "pt": "calçada" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qu'est-ce que la bibliothèque annonce ?", "o": ["Un concours de recettes de biscuits", "La fermeture de la salle de lecture", "Une soirée de discussion chaque mois"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "Que doit-on faire avant de répondre ?", "o": ["Attendre deux minutes", "Apporter un biscuit", "Redire l'idée de l'autre avec ses mots"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "Que comprend-on sur la dernière séance ?", "o": ["Elle a duré trop longtemps et la dispute continue", "Elle a été annulée", "Personne n'est venu"], "c": 0, "onde": 10 }
+    ]
+  },
+  {
+    "id": "opiniao-b1-07", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "opiniao", "genero": "entrevista",
+    "titulo": "Le coiffeur et le silence", "titulo_pt": "O barbeiro e o silêncio", "lugar": "Nice", "nomes": ["Raoul"],
+    "vozes": { "journaliste": "f", "Raoul": "m" },
+    "paragrafos": [
+      { "f": [["Pour le journal du quartier, nous avons demandé à Raoul, coiffeur depuis trente ans, s'il faut parler aux clients.", "Para o jornal do bairro, perguntamos a Raoul, barbeiro há trinta anos, se se deve conversar com os clientes."]] },
+      { "q": "journaliste", "f": [["Certains salons proposent maintenant un rendez-vous en silence. Qu'en pensez-vous ?", "Alguns salões agora oferecem horário em silêncio. O que o senhor acha disso?"]] },
+      { "q": "Raoul", "f": [["Je comprends l'idée, mais je ne la partage pas.", "Entendo a ideia, mas não concordo com ela."], ["Un homme qui se tait dans un fauteuil, pour moi, c'est un homme qui va mal.", "Um homem calado numa cadeira, para mim, é um homem que não está bem."]] },
+      { "q": "journaliste", "f": [["Il y a des gens fatigués, qui ont parlé toute la journée.", "Há gente cansada, que falou o dia inteiro."]] },
+      { "q": "Raoul", "f": [["C'est vrai. Dans ce cas, je leur parle doucement.", "É verdade. Nesse caso, eu falo com eles baixinho."]] },
+      { "q": "journaliste", "f": [["Mais vous leur parlez quand même.", "Mas continua falando."]] },
+      { "q": "Raoul", "f": [["Il faut bien que quelqu'un commence !", "Alguém tem que começar!"], ["Le secret, c'est d'écouter. Un bon coiffeur pose une question et attend.", "O segredo é ouvir. Um bom barbeiro faz uma pergunta e espera."], ["Il ne raconte jamais sa vie, ses vacances chez sa sœur, ses problèmes de genou.", "Ele nunca conta a própria vida, as férias na casa da irmã, o problema no joelho."]] },
+      { "f": [["Ici, il faut préciser que notre rencontre a duré deux heures et dix minutes.", "Aqui é preciso esclarecer que o nosso encontro durou duas horas e dez minutos."], ["Nous avons appris beaucoup de choses sur la sœur et sur le genou.", "Aprendemos muita coisa sobre a irmã e sobre o joelho."]] },
+      { "q": "journaliste", "f": [["Un dernier mot ?", "Uma última palavra?"]] },
+      { "q": "Raoul", "f": [["Asseyez-vous donc, je n'ai pas fini.", "Sente aí, que eu não terminei."]] }
+    ],
+    "palavras": [{ "t": "coiffeur", "pt": "barbeiro" }, { "t": "se tait", "pt": "se cala" }, { "t": "fauteuil", "pt": "cadeira" }, { "t": "quand même", "pt": "mesmo assim" }, { "t": "genou", "pt": "joelho" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sur quoi porte l'entretien ?", "o": ["La conversation entre coiffeur et client", "Les prix des salons du quartier", "La santé des coiffeurs âgés"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Selon Raoul, quel est le secret ?", "o": ["Raconter des histoires drôles", "Écouter", "Travailler en silence"], "c": 1, "onde": 8 },
+      { "tipo": "conclusao", "q": "Que montre la rencontre avec le journal ?", "o": ["Que Raoul ne suit pas son propre conseil", "Que Raoul préfère le silence", "Que la journaliste parle trop"], "c": 0, "onde": 10 }
+    ]
+  },
+  {
+    "id": "noticias-b1-01", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "noticia",
+    "titulo": "Des chèvres à l'arrêt de bus", "titulo_pt": "Cabras no ponto de ônibus", "lugar": "Clermont-Ferrand", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Clermont-Ferrand : douze chèvres ont quitté mardi matin le terrain qu'elles devaient nettoyer.", "Clermont-Ferrand: doze cabras deixaram na terça de manhã o terreno que deveriam limpar."], ["On les a retrouvées à un arrêt de bus, à cinq cents mètres de là.", "Foram encontradas num ponto de ônibus, a quinhentos metros dali."]] },
+      { "f": [["Selon la mairie, les animaux travaillent depuis le printemps sur une pente où les machines ne peuvent pas passer.", "Segundo a prefeitura, os animais trabalham desde a primavera numa encosta onde as máquinas não passam."], ["Les chèvres mangent l'herbe, ne font pas de bruit et coûtent moins cher qu'une équipe de jardiniers.", "As cabras comem o mato, não fazem barulho e saem mais baratas que uma equipe de jardineiros."]] },
+      { "f": [["D'après un témoin, une branche tombée pendant la nuit aurait ouvert la clôture.", "Segundo uma testemunha, um galho caído durante a noite teria aberto a cerca."], ["Les chèvres sont sorties l'une après l'autre et ont descendu la rue sur le trottoir.", "As cabras saíram uma atrás da outra e desceram a rua pela calçada."]] },
+      { "f": [["“Elles attendaient très calmement”, raconte une lycéenne qui prenait le bus de sept heures et quart.", "“Elas esperavam bem tranquilas”, conta uma estudante que pegava o ônibus das sete e quinze."], ["“Le conducteur a ouvert la porte par habitude, puis il l'a refermée très vite.”", "“O motorista abriu a porta por hábito e depois fechou depressa.”"]] },
+      { "f": [["Le berger est arrivé une demi-heure plus tard avec un seau de pommes.", "O pastor chegou meia hora depois com um balde de maçãs."], ["Aucun dégât n'a été signalé, à part les fleurs devant une pharmacie.", "Nenhum estrago foi registrado, fora as flores em frente a uma farmácia."]] },
+      { "f": [["Interrogée sur un possible nouvel incident, la mairie a assuré que la clôture était réparée.", "Questionada sobre um possível novo incidente, a prefeitura garantiu que a cerca foi consertada."], ["Elle a aussi tenu à préciser que les chèvres n'avaient pas de titre de transport.", "Fez questão ainda de esclarecer que as cabras não tinham passagem."]] }
+    ],
+    "palavras": [{ "t": "pente", "pt": "encosta" }, { "t": "témoin", "pt": "testemunha" }, { "t": "clôture", "pt": "cerca" }, { "t": "berger", "pt": "pastor" }, { "t": "seau", "pt": "balde" }, { "t": "dégât", "pt": "estrago" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quel est le fait principal de cet article ?", "o": ["La mairie achète de nouveaux bus", "Des chèvres se sont échappées de leur terrain", "Une pharmacie vend des fleurs"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Pourquoi les chèvres travaillent-elles sur cette pente ?", "o": ["Pour amuser les lycéens", "Pour garder les fleurs", "Parce que les machines ne peuvent pas y passer"], "c": 2, "onde": 2 },
+      { "tipo": "conclusao", "q": "Comment le berger les a-t-il sans doute ramenées ?", "o": ["En les faisant monter dans le bus", "En les attirant avec de la nourriture", "En réparant d'abord la clôture"], "c": 1, "onde": 8 }
+    ]
+  },
+  {
+    "id": "noticias-b1-02", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "dialogo",
+    "titulo": "La grande marée", "titulo_pt": "A grande maré", "lugar": "Saint-Malo", "nomes": ["Claire", "Yann"],
+    "vozes": { "Claire": "f", "Yann": "m" },
+    "paragrafos": [
+      { "f": [["À la pause, Yann arrive dans le bureau avec son café.", "No intervalo, Yann chega ao escritório com o café."]] },
+      { "q": "Yann", "f": [["Tu as entendu les nouvelles à la radio ?", "Você ouviu as notícias no rádio?"]] },
+      { "q": "Claire", "f": [["Non, je finis ce dossier. Qu'est-ce qui se passe ?", "Não, estou terminando este processo. O que houve?"]] },
+      { "q": "Yann", "f": [["La grande marée de ce soir sera la plus forte de l'année.", "A maré grande de hoje à noite vai ser a mais forte do ano."], ["D'après la préfecture, l'eau pourrait passer par-dessus la digue vers cinq heures.", "Segundo o governo local, a água pode passar por cima do dique lá pelas cinco."]] },
+      { "q": "Claire", "f": [["On dit ça tous les ans.", "Dizem isso todo ano."]] },
+      { "q": "Yann", "f": [["Cette fois, il y a du vent en plus.", "Desta vez ainda tem vento."], ["Ils demandent aux gens de ne pas se promener sur la digue.", "Estão pedindo que ninguém passeie pelo dique."], ["Et les deux parkings près de la plage sont fermés à partir de quatre heures.", "E os dois estacionamentos perto da praia fecham a partir das quatro."]] },
+      { "q": "Claire", "f": [["Fermés, ça veut dire qu'on ne peut plus entrer ?", "Fechados quer dizer que não dá mais para entrar?"]] },
+      { "q": "Yann", "f": [["Qu'on ne peut plus entrer, et qu'on enlève les voitures qui y sont encore.", "Que não dá mais para entrar e que tiram os carros que ainda estiverem lá."]] },
+      { "f": [["Claire lève enfin les yeux de son dossier et regarde l'horloge.", "Claire finalmente tira os olhos do processo e olha o relógio."], ["Il est quatre heures moins cinq.", "São cinco para as quatro."]] },
+      { "q": "Claire", "f": [["Yann, où est-ce que je me suis garée ce matin ?", "Yann, onde foi que eu estacionei hoje cedo?"]] },
+      { "q": "Yann", "f": [["Tu m'as dit : “Juste devant la mer, c'est magnifique.”", "Você me disse: “Bem na frente do mar, uma maravilha.”"]] },
+      { "f": [["Elle est déjà dans l'escalier, sans son manteau.", "Ela já está na escada, sem o casaco."]] }
+    ],
+    "palavras": [{ "t": "marée", "pt": "maré" }, { "t": "préfecture", "pt": "governo local" }, { "t": "digue", "pt": "dique" }, { "t": "garée", "pt": "estacionado" }, { "t": "manteau", "pt": "casaco" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quelle nouvelle Yann résume-t-il ?", "o": ["Une marée très forte attendue le soir", "Une grève dans les parkings", "La fermeture du bureau"], "c": 0, "onde": 3 },
+      { "tipo": "detalhe", "q": "D'où vient l'information sur la digue ?", "o": ["D'un voisin pêcheur", "De la préfecture, entendue à la radio", "D'un panneau sur la plage"], "c": 1, "onde": 4 },
+      { "tipo": "conclusao", "q": "Pourquoi Claire part-elle en courant ?", "o": ["Sa voiture est dans un parking qui va fermer", "Son dossier est en retard", "Elle veut voir les vagues"], "c": 0, "onde": 8 }
+    ]
+  },
+  {
+    "id": "noticias-b1-03", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "dialogo",
+    "titulo": "Théâtre à la laverie", "titulo_pt": "Teatro na lavanderia", "lugar": "Avignon", "nomes": ["Valentin", "Nestor"],
+    "vozes": { "Valentin": "m", "Nestor": "m" },
+    "paragrafos": [
+      { "f": [["Nestor a oublié ses lunettes et demande à son petit-fils de lui lire le journal.", "Nestor esqueceu os óculos e pede ao neto que leia o jornal para ele."]] },
+      { "q": "Nestor", "f": [["Alors, qu'est-ce qu'il y a d'intéressant aujourd'hui ?", "E aí, o que tem de interessante hoje?"]] },
+      { "q": "Valentin", "f": [["Le festival, papi. Une troupe de Lyon cherchait une salle et n'en a pas trouvé.", "O festival, vô. Um grupo de Lyon procurava uma sala e não achou."], ["Alors les acteurs vont jouer dans une laverie.", "Então os atores vão se apresentar numa lavanderia."]] },
+      { "q": "Nestor", "f": [["Dans une laverie ? Avec les machines ?", "Numa lavanderia? Com as máquinas?"]] },
+      { "q": "Valentin", "f": [["Oui. Le journal dit que les machines feront partie du décor.", "Isso. O jornal diz que as máquinas vão fazer parte do cenário."], ["Il y aura quinze places, sur des chaises pliantes, tous les soirs de la semaine sauf le lundi.", "Vão ser quinze lugares, em cadeiras de dobrar, toda noite menos segunda."]] },
+      { "q": "Nestor", "f": [["Et les clients qui viennent laver leurs affaires ?", "E os fregueses que vão lavar roupa?"]] },
+      { "q": "Valentin", "f": [["D'après le directeur de la troupe, ils pourront rester et regarder gratuitement.", "Segundo o diretor do grupo, eles vão poder ficar e assistir de graça."]] },
+      { "q": "Nestor", "f": [["Quelle idée ! C'est dans quelle rue ?", "Que ideia! É em que rua?"]] },
+      { "q": "Valentin", "f": [["Attends… Rue des Teinturiers, à côté du marchand de journaux.", "Espera… Rue des Teinturiers, ao lado da banca."]] },
+      { "f": [["Le grand-père se redresse dans son fauteuil.", "O avô se ajeita na poltrona."]] },
+      { "q": "Nestor", "f": [["Mais c'est ma laverie ! J'y vais tous les jeudis soir.", "Mas é a minha lavanderia! Vou lá toda quinta à noite."], ["Je vais laver mes caleçons devant quinze inconnus ?", "Vou lavar minhas cuecas na frente de quinze desconhecidos?"]] },
+      { "q": "Valentin", "f": [["Tu peux changer de jour.", "Você pode mudar de dia."]] },
+      { "q": "Nestor", "f": [["Certainement pas. Il faut que tu repasses ma belle chemise.", "De jeito nenhum. Você precisa passar minha camisa boa."]] }
+    ],
+    "palavras": [{ "t": "troupe", "pt": "grupo de teatro" }, { "t": "laverie", "pt": "lavanderia" }, { "t": "pliantes", "pt": "dobráveis" }, { "t": "caleçons", "pt": "cuecas" }, { "t": "repasses", "pt": "passe a ferro" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quelle nouvelle Valentin lit-il à son grand-père ?", "o": ["Un spectacle aura lieu dans une laverie", "Une laverie va fermer ses portes", "Un théâtre de Lyon déménage"], "c": 0, "onde": 3 },
+      { "tipo": "detalhe", "q": "Pourquoi la troupe joue-t-elle là ?", "o": ["Elle n'a pas trouvé de salle", "Le directeur habite à côté", "Les machines font de la musique"], "c": 0, "onde": 2 },
+      { "tipo": "conclusao", "q": "Pourquoi Nestor veut-il sa belle chemise ?", "o": ["Pour être présentable devant le public", "Pour aller voir son petit-fils jouer", "Pour chercher une autre laverie"], "c": 0, "onde": 13 }
+    ]
+  },
+  {
+    "id": "noticias-b1-04", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "relato",
+    "titulo": "La nouvelle qui revient", "titulo_pt": "A notícia que volta", "lugar": "Ajaccio", "nomes": ["Sandrine"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Lundi, au marché, Sandrine attendait son tour chez le fromager.", "Na segunda, na feira, Sandrine esperava a vez na banca de queijos."], ["Comme la queue n'avançait pas, elle a plaisanté : bientôt, il faudrait réserver sa place par internet.", "Como a fila não andava, ela brincou que logo seria preciso reservar o lugar pela internet."]] },
+      { "f": [["Mardi, la poissonnière lui a demandé si elle était au courant pour les réservations.", "Na terça, a peixeira perguntou se ela já sabia das reservas."]] },
+      { "f": [["Mercredi, son voisin lui a annoncé que la mairie préparait un système avec des numéros.", "Na quarta, o vizinho contou que a prefeitura preparava um sistema com números."], ["Il le tenait de sa cousine, qui connaît quelqu'un au service des marchés.", "Ele soube pela prima, que conhece alguém no setor de feiras."]] },
+      { "f": [["Jeudi, on parlait déjà d'un prix : deux euros par visite, gratuit pour les habitants de plus de soixante-dix ans.", "Na quinta já se falava num preço: dois euros por visita, de graça para maiores de setenta."], ["Les gens étaient furieux et une pétition circulait entre les étals.", "O povo estava furioso e um abaixo-assinado corria entre as bancas."]] },
+      { "f": [["Sandrine a voulu savoir d'où venait l'information.", "Sandrine quis saber de onde vinha a informação."], ["Elle a remonté la chaîne : la cousine, puis le boucher, puis la poissonnière.", "Foi seguindo a corrente: a prima, depois o açougueiro, depois a peixeira."], ["La poissonnière a réfléchi et lui a répondu qu'une dame l'avait dit lundi, chez le fromager, très sérieusement.", "A peixeira pensou e respondeu que uma senhora tinha dito isso na segunda, na banca de queijos, muito a sério."]] },
+      { "f": [["Sandrine n'a rien ajouté.", "Sandrine não disse mais nada."], ["Elle a pris la pétition des mains de son voisin et elle l'a signée, parce que, finalement, l'idée était vraiment mauvaise.", "Pegou o abaixo-assinado das mãos do vizinho e assinou, porque, no fim das contas, a ideia era péssima mesmo."]] }
+    ],
+    "palavras": [{ "t": "queue", "pt": "fila" }, { "t": "plaisanté", "pt": "brincou" }, { "t": "poissonnière", "pt": "peixeira" }, { "t": "étals", "pt": "bancas" }, { "t": "boucher", "pt": "açougueiro" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qu'est-ce que ce récit raconte ?", "o": ["Comment la mairie ferme un marché", "Comment un fromager change ses prix", "Comment une plaisanterie devient une nouvelle"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "Que raconte-t-on le jeudi ?", "o": ["Qu'une visite coûtera deux euros", "Que le marché change de jour", "Que le fromager prend sa retraite"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "Qui est la dame du lundi ?", "o": ["La cousine du voisin", "Sandrine elle-même", "La poissonnière"], "c": 1, "onde": 9 }
+    ]
+  },
+  {
+    "id": "noticias-b1-05", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "relato",
+    "titulo": "Presque tout est faux", "titulo_pt": "Quase tudo está errado", "lugar": "Nice", "nomes": ["Awa"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Dimanche, Awa a passé l'après-midi à aider un couple de Japonais dont la valise roulait toute seule vers le port.", "No domingo, Awa passou a tarde ajudando um casal de japoneses cuja mala rolava sozinha rumo ao porto."], ["Elle a couru, elle l'a arrêtée juste avant l'eau et elle les a accompagnés à leur hôtel.", "Ela correu, segurou a mala um pouco antes da água e acompanhou os dois até o hotel."]] },
+      { "f": [["Un journaliste qui buvait un café sur le quai a tout vu.", "Um jornalista que tomava café no cais viu tudo."], ["Il lui a posé trois questions et l'a photographiée.", "Fez três perguntas e tirou uma foto dela."]] },
+      { "f": [["Le lendemain, sa collègue lui a montré l'article.", "No dia seguinte, a colega mostrou a matéria."], ["Selon le journal, une jeune pharmacienne de vingt-deux ans avait plongé dans le port pour sauver les bagages d'une famille chinoise.", "Segundo o jornal, uma jovem farmacêutica de vinte e dois anos tinha mergulhado no porto para salvar a bagagem de uma família chinesa."]] },
+      { "f": [["Awa a trente-huit ans, elle répare des téléphones et elle n'a jamais appris à nager.", "Awa tem trinta e oito anos, conserta celulares e nunca aprendeu a nadar."], ["Elle a appelé la rédaction pour qu'ils corrigent.", "Ela ligou para a redação para que corrigissem."]] },
+      { "f": [["On lui a demandé ce qui était faux.", "Perguntaram o que estava errado."], ["Elle a commencé la liste : l'âge, le métier, le plongeon, le nombre de valises, le pays du couple.", "Ela começou a lista: a idade, a profissão, o mergulho, o número de malas, o país do casal."], ["“Et la photo ?”, a demandé la voix. “C'est bien vous ?”", "“E a foto?”, perguntou a voz. “É a senhora mesmo?”"]] },
+      { "f": [["Awa a regardé la page : c'était elle, et pour une fois elle était vraiment très bien.", "Awa olhou a página: era ela, e pela primeira vez tinha saído muito bem."], ["Elle a dit que, finalement, ça pouvait attendre, et elle a acheté cinq exemplaires.", "Disse que, pensando bem, aquilo podia esperar, e comprou cinco exemplares."]] }
+    ],
+    "palavras": [{ "t": "valise", "pt": "mala" }, { "t": "quai", "pt": "cais" }, { "t": "plongé", "pt": "mergulhado" }, { "t": "métier", "pt": "profissão" }, { "t": "exemplaires", "pt": "exemplares" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quel est le problème avec l'article ?", "o": ["Il accuse Awa d'avoir pris une valise", "Il n'a jamais été publié", "Il raconte très mal ce qui s'est passé"], "c": 2, "onde": 5 },
+      { "tipo": "detalhe", "q": "Qu'est-ce qu'Awa fait dans la vie ?", "o": ["Elle vend des médicaments", "Elle répare des téléphones", "Elle travaille dans un hôtel"], "c": 1, "onde": 6 },
+      { "tipo": "conclusao", "q": "Pourquoi Awa n'insiste-t-elle plus ?", "o": ["La photo lui plaît beaucoup", "Le journaliste s'est excusé", "La rédaction refuse de répondre"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "noticias-b1-06", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "mensagem",
+    "titulo": "Le feu du village", "titulo_pt": "O semáforo do vilarejo", "lugar": "Un village", "nomes": ["Louis", "Mamadou"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Salut Mamadou,", "Oi, Mamadou,"], ["depuis que tu es rentré à Dakar, tu me demandes des nouvelles du village.", "desde que você voltou para Dakar, vive pedindo notícias do vilarejo."], ["En général, je n'en ai pas, mais cette fois, il faut que tu t'asseyes.", "Em geral não tenho nenhuma, mas desta vez é melhor você sentar."]] },
+      { "f": [["On va supprimer le feu rouge.", "Vão tirar o semáforo."], ["Oui, le seul, celui qui est devant la boulangerie.", "Sim, o único, aquele em frente à padaria."], ["Le maire l'a annoncé vendredi au conseil et c'est écrit dans la gazette de ce matin.", "O prefeito anunciou na sexta no conselho, e está na gazeta de hoje."]] },
+      { "f": [["D'après lui, il passe trop peu de voitures pour le justifier.", "Segundo ele, passam carros de menos para justificar."], ["À la place, il y aura un passage pour les piétons et un panneau.", "No lugar vai ficar uma faixa de pedestre e uma placa."], ["Les travaux commenceront en mars, si la région donne l'argent.", "A obra começa em março, se o governo da região liberar o dinheiro."]] },
+      { "f": [["Les avis sont partagés.", "As opiniões estão divididas."], ["La boulangère a peur que les clients ne s'arrêtent plus.", "A padeira tem medo de que os fregueses não parem mais."], ["Le facteur, lui, est ravi.", "Já o carteiro está radiante."]] },
+      { "f": [["La gazette a fait un comptage pendant une semaine.", "A gazeta fez uma contagem durante uma semana."], ["Il paraît qu'un seul véhicule s'arrêtait à chaque fois au feu rouge, même à minuit, quand la rue était vide.", "Parece que um único veículo parava todas as vezes no sinal vermelho, até à meia-noite, com a rua vazia."], ["Ils ne disent pas de qui il s'agit.", "Não dizem de quem se trata."], ["Ils précisent seulement que c'est un vélo jaune avec un panier.", "Só esclarecem que é uma bicicleta amarela com cesta."]] },
+      { "f": [["Je te laisse, je vais cacher le mien.", "Vou indo, que vou esconder a minha."], ["Louis", "Louis"]] }
+    ],
+    "palavras": [{ "t": "supprimer", "pt": "eliminar" }, { "t": "feu rouge", "pt": "semáforo" }, { "t": "piétons", "pt": "pedestres" }, { "t": "ravi", "pt": "radiante" }, { "t": "comptage", "pt": "contagem" }, { "t": "panier", "pt": "cesta" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quelle nouvelle Louis donne-t-il à son ami ?", "o": ["Le seul feu du village va disparaître", "La boulangerie va fermer en mars", "Le maire quitte son poste"], "c": 0, "onde": 3 },
+      { "tipo": "detalhe", "q": "Où l'information est-elle écrite ?", "o": ["Sur un panneau devant la mairie", "Dans une lettre aux habitants", "Dans la gazette du matin"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "Qui s'arrêtait toujours au feu ?", "o": ["Le facteur", "Louis, avec son vélo", "La boulangère"], "c": 1, "onde": 16 }
+    ]
+  },
+  {
+    "id": "noticias-b1-07", "nivel": "B1", "tema": "viagem-e-cultura", "capacidade": "noticias", "genero": "aviso",
+    "titulo": "Coupure d'eau : la vérité", "titulo_pt": "Falta de água: a verdade", "lugar": "Ajaccio", "nomes": ["Gaël"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Chers voisins, beaucoup d'entre vous ont lu ce matin que tout le quartier serait privé d'eau jeudi.", "Caros vizinhos, muitos de vocês leram hoje cedo que o bairro inteiro ficaria sem água na quinta."], ["Nous avons vérifié auprès du service des eaux : ce n'est pas exact.", "Conferimos com a companhia de água: não é bem assim."]] },
+      { "f": [["La coupure concerne seulement notre immeuble, parce qu'on doit remplacer un tuyau dans la cave.", "O corte atinge só o nosso prédio, porque é preciso trocar um cano no porão."], ["Elle aura lieu jeudi, de huit heures à quinze heures, et non pendant trois jours.", "Será na quinta, das oito às três da tarde, e não por três dias."], ["La source de cette information est le plombier lui-même, qui passera avant huit heures.", "A fonte dessa informação é o próprio encanador, que vai passar antes das oito."]] },
+      { "f": [["Il faut que chaque appartement ferme bien ses robinets avant de partir.", "É preciso que cada apartamento feche bem as torneiras antes de sair."], ["Si vous voulez, gardez quelques bouteilles pour le café et la toilette.", "Se quiserem, guardem umas garrafas para o café e a higiene."]] },
+      { "f": [["Les personnes qui travaillent de nuit et qui dorment le matin peuvent prévenir Gaël, au deuxième étage.", "Quem trabalha à noite e dorme de manhã pode avisar Gaël, no segundo andar."], ["Il demandera aux ouvriers de ne pas utiliser la perceuse avant onze heures.", "Ele vai pedir aos operários que não usem a furadeira antes das onze."]] },
+      { "f": [["Enfin, merci de ne pas remplir vos baignoires « au cas où ».", "Por fim, por favor não encham as banheiras “por via das dúvidas”."], ["Un habitant du quatrième l'a déjà fait, puis il est descendu lire cet avis en laissant le robinet ouvert.", "Um morador do quarto andar já fez isso e depois desceu para ler este aviso deixando a torneira aberta."], ["Ses voisins du troisième l'attendent sur le palier.", "Os vizinhos do terceiro estão esperando por ele no patamar."]] }
+    ],
+    "palavras": [{ "t": "coupure", "pt": "corte" }, { "t": "tuyau", "pt": "cano" }, { "t": "cave", "pt": "porão" }, { "t": "robinets", "pt": "torneiras" }, { "t": "perceuse", "pt": "furadeira" }, { "t": "palier", "pt": "patamar" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Pourquoi cet avis a-t-il été écrit ?", "o": ["Pour annoncer des travaux dans la rue", "Pour corriger une nouvelle sur l'eau", "Pour présenter un nouveau voisin"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "Combien de temps durera la coupure ?", "o": ["Trois jours", "De huit heures à quinze heures", "Toute la nuit de jeudi"], "c": 1, "onde": 3 },
+      { "tipo": "conclusao", "q": "Que s'est-il sans doute passé au troisième étage ?", "o": ["Le plombier s'est trompé de porte", "La perceuse a réveillé tout le monde", "L'eau de la baignoire a coulé chez eux"], "c": 2, "onde": 11 }
+    ]
+  }
+]

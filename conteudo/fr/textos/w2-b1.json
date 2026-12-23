@@ -1,0 +1,2147 @@
+[
+ {
+  "id": "historia-b1-01",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "dialogo",
+  "titulo": "La nuit de la panne",
+  "titulo_pt": "A noite do apagão",
+  "lugar": "Marseille",
+  "nomes": [
+   "Olivier",
+   "Solène"
+  ],
+  "vozes": {
+   "Solène": "f",
+   "Olivier": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "C’est vrai que dans ta rue, vous éteignez tout une fois par an ?",
+      "É verdade que na sua rua vocês apagam tudo uma vez por ano?"
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "Oui, le 12 août.",
+      "É, no dia 12 de agosto."
+     ],
+     [
+      "Ça a commencé avec une panne, il y a quatre ans.",
+      "Começou com um apagão, faz quatro anos."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Raconte.",
+      "Conta."
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "Il faisait trente-six degrés et, d’un coup, tout le quartier s’est retrouvé dans le noir.",
+      "Fazia trinta e seis graus e, de repente, o bairro inteiro ficou no escuro."
+     ],
+     [
+      "Au bout de trois heures, les congélateurs ont commencé à fondre.",
+      "Depois de três horas, os congeladores começaram a descongelar."
+     ],
+     [
+      "Alors la voisine du rez-de-chaussée a sorti son barbecue et ses sardines.",
+      "Aí a vizinha do térreo botou a churrasqueira e as sardinhas na rua."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Et les autres ont suivi ?",
+      "E os outros foram atrás?"
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "Tous !",
+      "Todos!"
+     ],
+     [
+      "Il y avait des merguez, des glaces à moitié liquides, et même une dinde que quelqu’un gardait pour Noël.",
+      "Tinha linguiça merguez, sorvete meio derretido e até um peru que alguém estava guardando para o Natal."
+     ],
+     [
+      "Moi, je vivais là depuis deux ans et je ne connaissais personne.",
+      "Eu morava ali fazia dois anos e não conhecia ninguém."
+     ],
+     [
+      "Cette nuit-là, j’ai appris que mon voisin de palier jouait de l’accordéon.",
+      "Naquela noite, descobri que o meu vizinho de porta tocava acordeão."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Et le courant est revenu quand ?",
+      "E quando a luz voltou?"
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "Vers une heure du matin.",
+      "Lá pela uma da manhã."
+     ],
+     [
+      "Les lampes se sont rallumées, tout le monde a crié “non !”, et quelqu’un est allé couper le compteur.",
+      "As lâmpadas acenderam, todo mundo gritou “não!”, e alguém foi desligar o relógio de luz."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Vous êtes fous.",
+      "Vocês são doidos."
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "Peut-être.",
+      "Pode ser."
+     ],
+     [
+      "Si tu viens cette année, apporte des bougies et quelque chose à griller.",
+      "Se você vier este ano, traga velas e alguma coisa para assar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "panne",
+    "pt": "apagão"
+   },
+   {
+    "t": "congélateurs",
+    "pt": "congeladores"
+   },
+   {
+    "t": "rez-de-chaussée",
+    "pt": "térreo"
+   },
+   {
+    "t": "courant",
+    "pt": "luz"
+   },
+   {
+    "t": "compteur",
+    "pt": "relógio de luz"
+   },
+   {
+    "t": "bougies",
+    "pt": "velas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parlent Olivier et Solène ?",
+    "o": [
+     "D’un incendie dans le quartier",
+     "D’un concours de cuisine annuel",
+     "D’une coutume née d’une panne"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi la voisine a-t-elle sorti son barbecue ?",
+    "o": [
+     "Elle fêtait son arrivée dans la rue",
+     "La nourriture allait se perdre dans les congélateurs",
+     "Sa cuisinière était cassée depuis longtemps"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu’est-ce qui montre que les voisins ont aimé cette nuit ?",
+    "o": [
+     "Ils ont recoupé le courant quand il est revenu",
+     "Ils ont acheté une dinde pour l’année suivante",
+     "Ils ont appris à jouer de l’accordéon ensemble"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-02",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "dialogo",
+  "titulo": "Le mauvais mariage",
+  "titulo_pt": "O casamento errado",
+  "lugar": "Troyes",
+  "nomes": [
+   "Benoît",
+   "Lucie",
+   "Fabien"
+  ],
+  "vozes": {
+   "Lucie": "f",
+   "Benoît": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Benoît, pourquoi un inconnu t’appelle “tonton” sur ces photos ?",
+      "Benoît, por que um desconhecido te chama de “titio” nessas fotos?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Ah, ça… C’était en juin.",
+      "Ah, isso… Foi em junho."
+     ],
+     [
+      "Mon cousin Fabien se mariait et j’arrivais de Lyon, très en retard.",
+      "Meu primo Fabien ia se casar e eu estava chegando de Lyon, muito atrasado."
+     ],
+     [
+      "J’ai vu des gens bien habillés devant une salle des fêtes et je suis entré.",
+      "Vi gente bem-vestida na frente de um salão de festas e entrei."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Tu n’as pas reconnu ta famille ?",
+      "Você não reconheceu a sua própria família?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Je ne l’avais pas vue depuis dix ans !",
+      "Fazia dez anos que eu não via o pessoal!"
+     ],
+     [
+      "On m’a embrassé, on m’a servi à manger et on m’a mis à côté d’une arrière-grand-mère.",
+      "Me deram beijo, me serviram comida e me colocaram ao lado de uma bisavó."
+     ],
+     [
+      "Elle me trouvait très changé.",
+      "Ela me achou muito mudado."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Et tu n’as rien remarqué ?",
+      "E você não percebeu nada?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Pas avant le dessert.",
+      "Só na hora da sobremesa."
+     ],
+     [
+      "On m’a demandé un petit discours, alors j’ai parlé de nos vacances d’enfants à la mer.",
+      "Me pediram um discursinho, aí falei das nossas férias de infância na praia."
+     ],
+     [
+      "La mariée pleurait.",
+      "A noiva chorava."
+     ],
+     [
+      "Puis le marié m’a demandé à l’oreille qui j’étais.",
+      "Aí o noivo me perguntou no ouvido quem eu era."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Non !",
+      "Mentira!"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Le mariage de mon cousin était dans la rue d’à côté.",
+      "O casamento do meu primo era na rua do lado."
+     ],
+     [
+      "Il est toujours vexé.",
+      "Ele está chateado até hoje."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Et les autres ?",
+      "E os outros?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Ils m’ont téléphoné hier.",
+      "Me ligaram ontem."
+     ],
+     [
+      "Ils baptisent leur fils en mai et ils voudraient que je fasse encore un discours.",
+      "Vão batizar o filho em maio e queriam que eu fizesse outro discurso."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "salle des fêtes",
+    "pt": "salão de festas"
+   },
+   {
+    "t": "arrière-grand-mère",
+    "pt": "bisavó"
+   },
+   {
+    "t": "vexé",
+    "pt": "chateado"
+   },
+   {
+    "t": "marié",
+    "pt": "noivo"
+   },
+   {
+    "t": "baptisent",
+    "pt": "vão batizar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que raconte Benoît ?",
+    "o": [
+     "Comment il a organisé le mariage d’un cousin",
+     "Comment il s’est retrouvé à la mauvaise fête",
+     "Comment il a perdu des photos de vacances"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quand Benoît a-t-il compris son erreur ?",
+    "o": [
+     "Dès qu’il a vu la salle des fêtes",
+     "Quand son cousin lui a téléphoné",
+     "Quand le marié lui a demandé qui il était"
+    ],
+    "c": 2,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que pense la famille inconnue de Benoît, aujourd’hui ?",
+    "o": [
+     "Elle l’apprécie et veut le revoir",
+     "Elle est fâchée et ne lui parle plus",
+     "Elle croit toujours qu’il est un cousin"
+    ],
+    "c": 0,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-03",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "relato",
+  "titulo": "Le gardien et les bocaux",
+  "titulo_pt": "O vigia e os potes",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Alban"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Alban travaillait comme gardien de nuit dans un petit aquarium, près du vieux port de La Rochelle.",
+      "Alban trabalhava como vigia noturno num pequeno aquário perto do porto velho de La Rochelle."
+     ],
+     [
+      "C’était un métier calme : il faisait sa ronde toutes les heures, puis il lisait.",
+      "Era um serviço calmo: ele fazia a ronda de hora em hora e depois lia."
+     ],
+     [
+      "Une nuit de février, pendant qu’il pleuvait très fort, il a entendu un bruit de verre.",
+      "Numa noite de fevereiro, enquanto chovia muito forte, ele ouviu um barulho de vidro."
+     ],
+     [
+      "Il a pensé à un voleur et il a pris sa lampe.",
+      "Pensou num ladrão e pegou a lanterna."
+     ],
+     [
+      "Dans la salle du fond, il n’y avait personne, seulement un couvercle par terre.",
+      "Na sala dos fundos não tinha ninguém, só uma tampa no chão."
+     ],
+     [
+      "La nuit suivante, la même chose est arrivée, et encore la suivante.",
+      "Na noite seguinte aconteceu a mesma coisa, e na outra também."
+     ],
+     [
+      "Le directeur ne le croyait pas : “Vous dormez et vous rêvez”, lui disait-il.",
+      "O diretor não acreditava: “Você dorme e sonha”, dizia a ele."
+     ],
+     [
+      "Alors Alban s’est caché derrière un rideau avec un thermos de café.",
+      "Então Alban se escondeu atrás de uma cortina com uma garrafa térmica de café."
+     ],
+     [
+      "Vers trois heures, un long bras est sorti de l’eau.",
+      "Lá pelas três horas, um braço comprido saiu da água."
+     ],
+     [
+      "Le poulpe ouvrait le bocal de crabes que le soigneur oubliait sur le bord.",
+      "O polvo estava abrindo o pote de caranguejos que o tratador esquecia na beirada."
+     ],
+     [
+      "Il en a mangé un, puis il est retourné sous sa pierre, comme si de rien n’était.",
+      "Comeu um e voltou para debaixo da pedra, como se nada fosse."
+     ],
+     [
+      "Depuis, chaque soir, Alban lui laisse un bocal fermé avec un crabe dedans.",
+      "Desde então, toda noite, Alban deixa para ele um pote fechado com um caranguejo dentro."
+     ],
+     [
+      "Il dit que, dans cette maison, tout employé de nuit mérite son salaire.",
+      "Ele diz que, naquela casa, todo funcionário do turno da noite merece o seu salário."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ronde",
+    "pt": "ronda"
+   },
+   {
+    "t": "couvercle",
+    "pt": "tampa"
+   },
+   {
+    "t": "rideau",
+    "pt": "cortina"
+   },
+   {
+    "t": "poulpe",
+    "pt": "polvo"
+   },
+   {
+    "t": "bocal",
+    "pt": "pote"
+   },
+   {
+    "t": "soigneur",
+    "pt": "tratador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parle ce récit ?",
+    "o": [
+     "D’un bruit mystérieux dans un aquarium",
+     "D’un vol de poissons sur le port",
+     "D’un directeur qui dort au travail"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu’est-ce qu’Alban a fait pour découvrir la vérité ?",
+    "o": [
+     "Il a installé une caméra dans la salle",
+     "Il a appelé le soigneur en pleine nuit",
+     "Il s’est caché derrière un rideau"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que veut dire Alban avec le mot « salaire » ?",
+    "o": [
+     "Le directeur doit payer les réparations",
+     "Le crabe est la paie du poulpe",
+     "Lui-même voudrait gagner davantage"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-04",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "relato",
+  "titulo": "L’autocar de Madeleine",
+  "titulo_pt": "O ônibus de Madeleine",
+  "lugar": "Nancy",
+  "nomes": [
+   "Madeleine",
+   "Nathalie"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Il faut que je vous raconte la journée de Madeleine, ma voisine de quatre-vingt-deux ans.",
+      "Preciso contar para vocês o dia da Madeleine, minha vizinha de oitenta e dois anos."
+     ],
+     [
+      "Mardi matin, elle attendait le bus pour aller chez sa fille Nathalie.",
+      "Terça de manhã, ela esperava o ônibus para ir à casa da filha, Nathalie."
+     ],
+     [
+      "Un grand autocar s’est arrêté, la porte s’est ouverte et elle est montée sans regarder.",
+      "Um ônibus grande de viagem parou, a porta abriu e ela subiu sem olhar."
+     ],
+     [
+      "Elle n’avait pas ses bonnes lunettes.",
+      "Ela estava sem os óculos certos."
+     ],
+     [
+      "À l’intérieur, il y avait quarante enfants de dix ans qui chantaient.",
+      "Lá dentro havia quarenta crianças de dez anos cantando."
+     ],
+     [
+      "La maîtresse a cru que c’était la grand-mère qui devait les accompagner.",
+      "A professora achou que era a avó que ia acompanhar a turma."
+     ],
+     [
+      "Madeleine a compris son erreur à la sortie de la ville, mais elle s’est dit qu’une promenade ne lui ferait pas de mal.",
+      "Madeleine percebeu o engano na saída da cidade, mas pensou que um passeio não lhe faria mal."
+     ],
+     [
+      "Ils sont allés dans un musée des Vosges, où il y avait un jeu de questions sur les métiers d’autrefois.",
+      "Foram a um museu nos Vosges, onde havia um jogo de perguntas sobre as profissões de antigamente."
+     ],
+     [
+      "Elle connaissait toutes les réponses : trois de ces métiers, elle les avait faits elle-même.",
+      "Ela sabia todas as respostas: três daquelas profissões ela mesma tinha exercido."
+     ],
+     [
+      "Son équipe a gagné.",
+      "A equipe dela ganhou."
+     ],
+     [
+      "Pendant ce temps, Nathalie appelait tous les hôpitaux.",
+      "Enquanto isso, Nathalie ligava para todos os hospitais."
+     ],
+     [
+      "Le soir, Madeleine est arrivée avec une couronne en carton et elle a dit : “Ton déjeuner, ça sera pour demain.”",
+      "À noite, Madeleine chegou com uma coroa de papelão e disse: “Aquele seu almoço fica para amanhã.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "autocar",
+    "pt": "ônibus de viagem"
+   },
+   {
+    "t": "maîtresse",
+    "pt": "professora"
+   },
+   {
+    "t": "métiers",
+    "pt": "profissões"
+   },
+   {
+    "t": "autrefois",
+    "pt": "antigamente"
+   },
+   {
+    "t": "couronne",
+    "pt": "coroa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu’est-il arrivé à Madeleine ?",
+    "o": [
+     "Elle s’est perdue à pied dans les Vosges",
+     "Elle a participé par erreur à une sortie scolaire",
+     "Elle a organisé un jeu pour sa fille"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi son équipe a-t-elle gagné ?",
+    "o": [
+     "Elle connaissait bien les anciens métiers",
+     "Les enfants avaient préparé le jeu en classe",
+     "La maîtresse lui a donné les réponses"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Comment Nathalie a-t-elle vécu cette journée ?",
+    "o": [
+     "Elle a attendu tranquillement chez elle",
+     "Elle a accompagné sa mère au musée",
+     "Elle était très inquiète pour sa mère"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-05",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "mensagem",
+  "titulo": "Le cygne de la piste",
+  "titulo_pt": "O cisne da ciclovia",
+  "lugar": "Annecy",
+  "nomes": [
+   "Thomas",
+   "Irène"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Irène,",
+      "Oi, Irène,"
+     ],
+     [
+      "Tu m’as demandé pourquoi j’arrive en retard au boulot depuis une semaine, alors voilà toute l’histoire.",
+      "Você me perguntou por que ando chegando atrasado no trabalho faz uma semana, então aí vai a história toda."
+     ],
+     [
+      "Lundi, je roulais sur la piste au bord du lac quand un cygne s’est planté au milieu.",
+      "Segunda, eu ia pedalando pela ciclovia à beira do lago quando um cisne se plantou bem no meio."
+     ],
+     [
+      "J’ai sonné.",
+      "Toquei a buzina."
+     ],
+     [
+      "Il m’a regardé, il a ouvert les ailes et il a couru vers moi.",
+      "Ele me olhou, abriu as asas e veio correndo para cima de mim."
+     ],
+     [
+      "J’ai fait demi-tour, moi, un homme de quarante ans.",
+      "Dei meia-volta, eu, um homem de quarenta anos."
+     ],
+     [
+      "Mardi, il était encore là.",
+      "Terça, ele estava lá de novo."
+     ],
+     [
+      "J’ai essayé le pain, la politesse et même le chapeau : rien.",
+      "Tentei pão, educação e até o chapéu: nada."
+     ],
+     [
+      "Un vieux monsieur m’a expliqué qu’il y avait un nid tout près et qu’il fallait attendre juin.",
+      "Um senhor me explicou que tinha um ninho ali perto e que era preciso esperar até junho."
+     ],
+     [
+      "Depuis, je passe par la colline, ce qui fait six kilomètres de plus, avec une montée terrible.",
+      "Desde então, vou pelo morro, o que dá seis quilômetros a mais, com uma subida terrível."
+     ],
+     [
+      "Le premier jour, j’ai cru que j’allais mourir.",
+      "No primeiro dia, achei que ia morrer."
+     ],
+     [
+      "Hier, je l’ai montée sans m’arrêter.",
+      "Ontem subi sem parar."
+     ],
+     [
+      "Si ce cygne reste jusqu’à l’été, je ferai peut-être le tour du lac avec toi.",
+      "Se esse cisne ficar até o verão, talvez eu dê a volta no lago com você."
+     ],
+     [
+      "Thomas",
+      "Thomas"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cygne",
+    "pt": "cisne"
+   },
+   {
+    "t": "ailes",
+    "pt": "asas"
+   },
+   {
+    "t": "demi-tour",
+    "pt": "meia-volta"
+   },
+   {
+    "t": "nid",
+    "pt": "ninho"
+   },
+   {
+    "t": "colline",
+    "pt": "morro"
+   },
+   {
+    "t": "montée",
+    "pt": "subida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pourquoi Thomas écrit-il à Irène ?",
+    "o": [
+     "Pour l’inviter à voir des oiseaux",
+     "Pour lui demander de réparer son vélo",
+     "Pour expliquer ses retards au travail"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi le cygne attaque-t-il les passants ?",
+    "o": [
+     "Il veut qu’on lui donne du pain",
+     "Il protège un nid près de la piste",
+     "Il a peur des chapeaux et des sonnettes"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quel effet inattendu le cygne a-t-il eu sur Thomas ?",
+    "o": [
+     "Thomas est devenu plus fort à vélo",
+     "Thomas a arrêté de faire du vélo",
+     "Thomas a trouvé un travail plus proche"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-06",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "aviso",
+  "titulo": "Pourquoi notre horloge ment",
+  "titulo_pt": "Por que o nosso relógio mente",
+  "lugar": "Troyes",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À nos clients qui regardent l’horloge et qui partent en courant :",
+      "Aos clientes que olham para o relógio e saem correndo:"
+     ],
+     [
+      "il n’est pas quatre heures dix.",
+      "não são quatro e dez."
+     ],
+     [
+      "Chez nous, il est toujours quatre heures dix, et voici pourquoi.",
+      "Aqui são sempre quatro e dez, e o motivo é este."
+     ],
+     [
+      "En 1987, le père du patron a ouvert ce café avec une horloge qu’il avait trouvée dans une vieille gare.",
+      "Em 1987, o pai do dono abriu este café com um relógio que tinha achado numa estação velha."
+     ],
+     [
+      "Elle marchait très mal.",
+      "Ele funcionava muito mal."
+     ],
+     [
+      "Un après-midi, elle s’est arrêtée pendant qu’une jeune femme attendait quelqu’un à la table du fond.",
+      "Uma tarde, ele parou enquanto uma moça esperava alguém na mesa do fundo."
+     ],
+     [
+      "Comme elle croyait avoir encore du temps, elle a commandé un deuxième chocolat.",
+      "Como achava que ainda tinha tempo, ela pediu um segundo chocolate."
+     ],
+     [
+      "Le garçon qui devait la retrouver est arrivé avec quarante minutes de retard, et elle était encore là.",
+      "O rapaz que ia se encontrar com ela chegou quarenta minutos atrasado, e ela ainda estava lá."
+     ],
+     [
+      "Aujourd’hui, ce sont les parents du patron.",
+      "Hoje, são os pais do dono."
+     ],
+     [
+      "Sa mère ne veut pas qu’on touche à l’horloge.",
+      "A mãe dele não deixa ninguém mexer no relógio."
+     ],
+     [
+      "Son père dit qu’il aimerait bien la réparer, mais qu’il tient à dormir dans son lit.",
+      "O pai diz que bem que gostaria de consertar, mas que faz questão de dormir na própria cama."
+     ],
+     [
+      "Si un client veut essayer quand même, qu’il sache la règle :",
+      "Se algum cliente quiser tentar mesmo assim, que saiba a regra:"
+     ],
+     [
+      "celui qui la fait marcher paie les croissants à tout le monde.",
+      "quem fizer o relógio andar paga croissant para todo mundo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "horloge",
+    "pt": "relógio"
+   },
+   {
+    "t": "patron",
+    "pt": "dono"
+   },
+   {
+    "t": "commandé",
+    "pt": "pediu"
+   },
+   {
+    "t": "retard",
+    "pt": "atraso"
+   },
+   {
+    "t": "tient",
+    "pt": "faz questão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu’explique ce texte affiché dans le café ?",
+    "o": [
+     "Pourquoi le café ferme à quatre heures",
+     "Pourquoi l’horloge reste arrêtée",
+     "Pourquoi les prix des croissants changent"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu’a fait la jeune femme en croyant avoir du temps ?",
+    "o": [
+     "Elle est allée chercher le garçon",
+     "Elle a essayé de réparer l’horloge",
+     "Elle a commandé un autre chocolat"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi la mère du patron tient-elle à cette horloge arrêtée ?",
+    "o": [
+     "Sans elle, elle n’aurait pas attendu son futur mari",
+     "Elle l’a achetée dans une gare avec son fils",
+     "Elle n’aime pas payer les réparations"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "historia-b1-07",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "historia",
+  "genero": "noticia",
+  "titulo": "Un piano sur le trottoir",
+  "titulo_pt": "Um piano na calçada",
+  "lugar": "Marseille",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Les habitants d’une rue du Panier, à Marseille, ont vécu jeudi un midi peu ordinaire.",
+      "Moradores de uma rua do bairro Le Panier, em Marselha, viveram um meio-dia incomum na quinta."
+     ],
+     [
+      "Vers midi, un piano droit est apparu sur le trottoir, devant la boulangerie.",
+      "Por volta do meio-dia, um piano de armário apareceu na calçada, na frente da padaria."
+     ],
+     [
+      "Il n’y avait ni propriétaire ni explication.",
+      "Não havia dono nem explicação."
+     ],
+     [
+      "Une élève du collège a été la première à soulever le couvercle et à jouer trois notes.",
+      "Uma aluna do colégio foi a primeira a levantar a tampa e tocar três notas."
+     ],
+     [
+      "Ensuite, un facteur à la retraite s’est assis et a enchaîné les valses.",
+      "Depois um carteiro aposentado sentou-se e emendou uma valsa na outra."
+     ],
+     [
+      "En moins d’une heure, une soixantaine de personnes chantaient dans la rue, et la pizzeria avait sorti des chaises.",
+      "Em menos de uma hora, umas sessenta pessoas cantavam na rua, e a pizzaria tinha posto cadeiras para fora."
+     ],
+     [
+      "“Je pensais que c’était la mairie qui l’avait installé”, raconte une voisine, qui a chanté deux fois la même chanson.",
+      "“Achei que era a prefeitura que tinha colocado ali”, conta uma vizinha, que cantou duas vezes a mesma música."
+     ],
+     [
+      "La fête s’est arrêtée à une heure et demie, quand un homme en bleu de travail a traversé la foule.",
+      "A festa parou à uma e meia, quando um homem de macacão atravessou a multidão."
+     ],
+     [
+      "Il s’agissait d’un déménageur, qui avait laissé l’instrument là pour aller manger.",
+      "Era um carregador de mudanças, que tinha deixado o instrumento ali para ir almoçar."
+     ],
+     [
+      "Il a écouté la fin du morceau, puis il a demandé si quelqu’un pouvait l’aider à monter le piano au cinquième étage.",
+      "Ele ouviu o fim da música e depois perguntou se alguém podia ajudar a levar o piano até o quinto andar."
+     ],
+     [
+      "Personne n’a chanté pendant la montée.",
+      "Ninguém cantou durante a subida."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "trottoir",
+    "pt": "calçada"
+   },
+   {
+    "t": "facteur",
+    "pt": "carteiro"
+   },
+   {
+    "t": "déménageur",
+    "pt": "carregador de mudanças"
+   },
+   {
+    "t": "foule",
+    "pt": "multidão"
+   },
+   {
+    "t": "morceau",
+    "pt": "música"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quelle est la nouvelle ?",
+    "o": [
+     "Un piano abandonné un moment a réuni le quartier",
+     "La mairie a offert un piano à une école",
+     "Une pizzeria a organisé un concours de chant"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qui a joué des valses ?",
+    "o": [
+     "Une élève du collège",
+     "Le déménageur en bleu",
+     "Un facteur à la retraite"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi le piano était-il sur le trottoir ?",
+    "o": [
+     "La mairie voulait animer la rue à midi",
+     "Son porteur faisait une pause pour déjeuner",
+     "Personne n’en voulait plus au cinquième étage"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-01",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "dialogo",
+  "titulo": "L’entretien du petit train",
+  "titulo_pt": "A entrevista do trenzinho",
+  "lugar": "Annecy",
+  "nomes": [
+   "Pascale"
+  ],
+  "vozes": {
+   "recruteur": "m",
+   "Pascale": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Je vois que vous avez cinquante-huit ans et un curriculum de trois pages.",
+      "Estou vendo que a senhora tem cinquenta e oito anos e um currículo de três páginas."
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "J’ai essayé pas mal de choses.",
+      "Eu já experimentei um bocado de coisas."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Vous avez déjà travaillé avec des touristes ?",
+      "Já trabalhou com turistas?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "J’ai vendu des crêpes à Saint-Malo et j’ai été guide dans un château pendant deux étés.",
+      "Vendi crepes em Saint-Malo e fui guia num castelo por dois verões."
+     ],
+     [
+      "Une fois, j’y ai même joué le fantôme.",
+      "Uma vez, até fiz o papel de fantasma lá."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Vous parlez anglais ?",
+      "Fala inglês?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "Assez pour dire où sont les toilettes et pourquoi elles sont fermées.",
+      "O bastante para dizer onde fica o banheiro e por que está fechado."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Bien.",
+      "Bom."
+     ],
+     [
+      "Et la question importante : avez-vous déjà conduit un petit train touristique ?",
+      "E a pergunta importante: a senhora já dirigiu um trenzinho turístico?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "Jamais.",
+      "Nunca."
+     ],
+     [
+      "J’ai conduit un tracteur, un bus scolaire et, pendant six ans, un corbillard.",
+      "Já dirigi trator, ônibus escolar e, durante seis anos, carro funerário."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Un corbillard ?",
+      "Carro funerário?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "On apprend à rouler doucement, à prendre les virages sans secousses et à ne jamais klaxonner.",
+      "A gente aprende a andar devagar, a fazer as curvas sem solavanco e a nunca buzinar."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Et vos passagers, ils étaient contents ?",
+      "E os seus passageiros ficavam satisfeitos?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "En six ans, je n’ai pas eu une seule réclamation.",
+      "Em seis anos, não tive uma reclamação sequer."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Vous pourriez commencer lundi ?",
+      "A senhora poderia começar segunda?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "curriculum",
+    "pt": "currículo"
+   },
+   {
+    "t": "corbillard",
+    "pt": "carro funerário"
+   },
+   {
+    "t": "secousses",
+    "pt": "solavanco"
+   },
+   {
+    "t": "klaxonner",
+    "pt": "buzinar"
+   },
+   {
+    "t": "réclamation",
+    "pt": "reclamação"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que se passe-t-il dans cette scène ?",
+    "o": [
+     "Pascale réserve une visite en petit train",
+     "Pascale passe un entretien d’embauche",
+     "Pascale vend des crêpes à un touriste"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu’est-ce que Pascale n’a jamais fait ?",
+    "o": [
+     "Conduire un petit train touristique",
+     "Jouer un fantôme dans un château",
+     "Conduire un bus plein d’élèves"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi le recruteur veut-il qu’elle commence lundi ?",
+    "o": [
+     "Elle parle parfaitement anglais avec les touristes",
+     "Elle a déjà dirigé une entreprise de trains",
+     "Son expérience prouve qu’elle conduit avec douceur"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-02",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "dialogo",
+  "titulo": "Le match par la fenêtre",
+  "titulo_pt": "O jogo pela janela",
+  "lugar": "Marseille",
+  "nomes": [
+   "César",
+   "Victoire"
+  ],
+  "vozes": {
+   "Victoire": "f",
+   "César": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Victoire",
+    "f": [
+     [
+      "César, tu habites à cent mètres du stade et tu n’as jamais vu un match ?",
+      "César, você mora a cem metros do estádio e nunca viu um jogo?"
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "Jamais.",
+      "Nunca."
+     ],
+     [
+      "Ni au stade ni à la télé.",
+      "Nem no estádio nem na televisão."
+     ]
+    ]
+   },
+   {
+    "q": "Victoire",
+    "f": [
+     [
+      "Alors comment tu fais pour gagner les paris au bureau ?",
+      "Então como é que você ganha os bolões do escritório?"
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "J’écoute.",
+      "Eu escuto."
+     ],
+     [
+      "Ça fait quinze ans que je dors la fenêtre ouverte sur la tribune nord.",
+      "Faz quinze anos que durmo com a janela aberta para a arquibancada norte."
+     ],
+     [
+      "Quand la foule crie d’un coup, c’est un but de Marseille.",
+      "Quando a multidão grita de uma vez, é gol do Marselha."
+     ],
+     [
+      "Si elle siffle longtemps, l’arbitre s’est trompé.",
+      "Se vaia por muito tempo, o juiz errou."
+     ],
+     [
+      "Et le silence, c’est le pire : tu peux compter un but contre nous.",
+      "E o silêncio é o pior: pode contar um gol contra a gente."
+     ]
+    ]
+   },
+   {
+    "q": "Victoire",
+    "f": [
+     [
+      "Mais tu ne sais même pas qui joue.",
+      "Mas você nem sabe quem está jogando."
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "J’ai entendu des milliers de noms.",
+      "Já ouvi milhares de nomes."
+     ],
+     [
+      "Il y en a un qu’on chante quand il est en forme et qu’on insulte quand il rate.",
+      "Tem um que cantam quando está bem e xingam quando erra."
+     ],
+     [
+      "En ce moment, on ne le chante plus beaucoup.",
+      "Ultimamente andam cantando pouco."
+     ]
+    ]
+   },
+   {
+    "q": "Victoire",
+    "f": [
+     [
+      "J’ai deux places pour samedi.",
+      "Tenho dois ingressos para sábado."
+     ],
+     [
+      "Tu voudrais venir ?",
+      "Você quer ir?"
+     ]
+    ]
+   },
+   {
+    "q": "César",
+    "f": [
+     [
+      "C’est gentil, mais si je suis dedans, je n’entendrai plus rien.",
+      "Que gentil, mas se eu estiver lá dentro, não vou escutar mais nada."
+     ],
+     [
+      "Je risque de commencer à regarder et de perdre tous mes paris.",
+      "Posso acabar começando a olhar e perder todas as apostas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "paris",
+    "pt": "apostas"
+   },
+   {
+    "t": "tribune",
+    "pt": "arquibancada"
+   },
+   {
+    "t": "siffle",
+    "pt": "vaia"
+   },
+   {
+    "t": "arbitre",
+    "pt": "juiz"
+   },
+   {
+    "t": "rate",
+    "pt": "erra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu’est-ce que César n’a jamais fait ?",
+    "o": [
+     "Habiter près d’un stade",
+     "Parier avec ses collègues",
+     "Regarder un match de football"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que signifie un long sifflet de la foule, selon César ?",
+    "o": [
+     "L’équipe de Marseille a marqué",
+     "L’arbitre a fait une erreur",
+     "Le match vient de se terminer"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi César refuse-t-il l’invitation ?",
+    "o": [
+     "Il préfère continuer à suivre les matchs à l’oreille",
+     "Il a peur de la foule depuis son enfance",
+     "Il doit travailler au bureau ce samedi"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-03",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "relato",
+  "titulo": "Tous les sports sauf un",
+  "titulo_pt": "Todos os esportes menos um",
+  "lugar": "Bayonne",
+  "nomes": [
+   "Perrine"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Je m’appelle Perrine, j’ai quarante-six ans et j’ai à peu près tout essayé.",
+      "Eu me chamo Perrine, tenho quarenta e seis anos e já experimentei quase tudo."
+     ],
+     [
+      "J’ai fait de la natation, mais je n’ai jamais aimé mettre la tête dans l’eau.",
+      "Fiz natação, mas nunca gostei de enfiar a cabeça na água."
+     ],
+     [
+      "J’ai surfé à Anglet : je suis restée debout environ deux secondes, et c’était en 2015.",
+      "Surfei em Anglet: fiquei em pé uns dois segundos, e isso foi em 2015."
+     ],
+     [
+      "J’ai joué à la pelote basque et j’ai reçu la balle dans le dos, lancée par moi-même.",
+      "Joguei pelota basca e levei uma bolada nas costas, lançada por mim mesma."
+     ],
+     [
+      "J’ai couru, j’ai grimpé, j’ai même fait de l’escrime dans le gymnase d’un lycée.",
+      "Já corri, escalei e até fiz esgrima no ginásio de um colégio."
+     ],
+     [
+      "Partout, on me disait la même chose : “Vous connaissez très bien les règles !”",
+      "Em todo lugar me diziam a mesma coisa: “A senhora conhece muito bem as regras!”"
+     ],
+     [
+      "C’est vrai, je les lisais avant de venir, et je corrigeais les autres pendant le cours.",
+      "É verdade, eu lia as regras antes de ir e corrigia os outros durante a aula."
+     ],
+     [
+      "L’année dernière, l’entraîneur de rugby de mon neveu m’a demandé, très fatigué, si je voulais arbitrer les petits.",
+      "No ano passado, o treinador de rúgbi do meu sobrinho, muito cansado, perguntou se eu queria apitar os jogos dos pequenos."
+     ],
+     [
+      "Je n’avais jamais tenu un sifflet.",
+      "Eu nunca tinha segurado um apito."
+     ],
+     [
+      "Depuis, je passe tous mes samedis sur le terrain.",
+      "Desde então, passo todos os sábados no campo."
+     ],
+     [
+      "Je cours moins que les joueurs, je ne reçois aucun ballon et tout le monde doit m’obéir.",
+      "Corro menos que os jogadores, não levo bolada nenhuma e todo mundo tem que me obedecer."
+     ],
+     [
+      "Il a fallu quinze sports pour que je trouve le mien.",
+      "Foram precisos quinze esportes para eu achar o meu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "escrime",
+    "pt": "esgrima"
+   },
+   {
+    "t": "entraîneur",
+    "pt": "treinador"
+   },
+   {
+    "t": "arbitrer",
+    "pt": "apitar"
+   },
+   {
+    "t": "sifflet",
+    "pt": "apito"
+   },
+   {
+    "t": "terrain",
+    "pt": "campo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quel est le sujet de ce texte ?",
+    "o": [
+     "La carrière d’une championne de surf",
+     "La recherche du sport qui convient à l’auteure",
+     "Les règles compliquées de la pelote basque"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que faisait l’auteure pendant les cours ?",
+    "o": [
+     "Elle dormait sur un banc",
+     "Elle filmait les entraîneurs",
+     "Elle corrigeait les autres élèves"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi l’arbitrage lui convient-il ?",
+    "o": [
+     "Elle peut utiliser sa connaissance des règles sans être bonne joueuse",
+     "Elle gagne beaucoup plus d’argent qu’avec son métier",
+     "Elle peut enfin battre son neveu au rugby"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-04",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "relato",
+  "titulo": "La première nuit sous la tente",
+  "titulo_pt": "A primeira noite na barraca",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Ernest",
+   "Gontran"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ernest a soixante-six ans, il a navigué sur trois océans et il n’avait jamais dormi sous une tente.",
+      "Ernest tem sessenta e seis anos, já navegou por três oceanos e nunca tinha dormido numa barraca."
+     ],
+     [
+      "Sur les bateaux, expliquait-il, il avait un lit, une porte et un cuisinier.",
+      "Nos navios, ele explicava, tinha cama, porta e cozinheiro."
+     ],
+     [
+      "Son petit-fils Gontran, huit ans, a décidé que ça ne pouvait pas continuer.",
+      "O neto, Gontran, de oito anos, decidiu que isso não podia continuar."
+     ],
+     [
+      "Ils ont acheté une tente orange et préparé des sandwichs au pâté.",
+      "Compraram uma barraca laranja e fizeram sanduíches de patê."
+     ],
+     [
+      "Le plan était de camper dans le jardin, mais il s’est mis à pleuvoir vers huit heures.",
+      "O plano era acampar no quintal, mas começou a chover lá pelas oito."
+     ],
+     [
+      "Ernest, qui a connu des tempêtes, a proposé de rentrer.",
+      "Ernest, que já enfrentou tempestades, propôs entrar em casa."
+     ],
+     [
+      "Gontran a proposé de monter la tente dans le salon.",
+      "Gontran propôs montar a barraca na sala."
+     ],
+     [
+      "Ils ont poussé la table, attaché les cordes aux pieds du canapé et éteint toutes les lampes.",
+      "Empurraram a mesa, amarraram as cordas nos pés do sofá e apagaram todas as luzes."
+     ],
+     [
+      "Le grand-père a raconté la nuit où il avait vu des dauphins briller dans le noir.",
+      "O avô contou a noite em que tinha visto golfinhos brilharem no escuro."
+     ],
+     [
+      "L’enfant s’est endormi avant la fin, puis il est allé, les yeux à moitié fermés, se coucher dans son lit.",
+      "O menino dormiu antes do fim e depois foi, de olhos meio fechados, se deitar na própria cama."
+     ],
+     [
+      "Le lendemain matin, la grand-mère a trouvé deux pieds qui dépassaient de la tente.",
+      "Na manhã seguinte, a avó encontrou dois pés saindo da barraca."
+     ],
+     [
+      "Ernest dit que, ce week-end, il essaiera la cuisine.",
+      "Ernest diz que neste fim de semana vai experimentar a cozinha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tente",
+    "pt": "barraca"
+   },
+   {
+    "t": "navigué",
+    "pt": "navegou"
+   },
+   {
+    "t": "tempêtes",
+    "pt": "tempestades"
+   },
+   {
+    "t": "cordes",
+    "pt": "cordas"
+   },
+   {
+    "t": "dauphins",
+    "pt": "golfinhos"
+   },
+   {
+    "t": "dépassaient",
+    "pt": "saíam"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quelle expérience nouvelle Ernest fait-il ?",
+    "o": [
+     "Il dort pour la première fois sous une tente",
+     "Il monte pour la première fois sur un bateau",
+     "Il cuisine pour la première fois un pâté"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi ont-ils monté la tente dans le salon ?",
+    "o": [
+     "La grand-mère avait peur du noir",
+     "Le canapé était trop petit pour deux",
+     "Il pleuvait dans le jardin"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que comprend-on de la dernière phrase ?",
+    "o": [
+     "Ernest veut apprendre à faire la cuisine",
+     "Ernest a aimé et veut recommencer ailleurs",
+     "Ernest refuse de dormir encore sous la tente"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-05",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "mensagem",
+  "titulo": "Candidature pour garder la maison",
+  "titulo_pt": "Candidatura para cuidar da casa",
+  "lugar": "Troyes",
+  "nomes": [
+   "Constance"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bonjour madame, bonjour monsieur,",
+      "Bom dia, senhora, bom dia, senhor,"
+     ],
+     [
+      "J’ai lu votre annonce : vous cherchez quelqu’un pour garder votre maison en juillet.",
+      "Li o anúncio de vocês: procuram alguém para cuidar da casa em julho."
+     ],
+     [
+      "Je suis étudiante en comptabilité, j’ai vingt-quatre ans et j’ai déjà gardé cinq maisons.",
+      "Sou estudante de contabilidade, tenho vinte e quatro anos e já cuidei de cinco casas."
+     ],
+     [
+      "J’ai nourri des poules, un lapin très méchant et un vieux serpent qui mangeait une fois par mois.",
+      "Já alimentei galinhas, um coelho muito bravo e uma cobra velha que comia uma vez por mês."
+     ],
+     [
+      "J’ai arrosé des orchidées sans en perdre une seule.",
+      "Reguei orquídeas sem perder nenhuma."
+     ],
+     [
+      "Je sais relancer une chaudière et parler calmement à un voisin inquiet.",
+      "Sei religar uma caldeira e conversar com calma com um vizinho preocupado."
+     ],
+     [
+      "Je n’ai jamais eu de piscine à entretenir, mais j’apprends vite.",
+      "Nunca cuidei de piscina, mas aprendo rápido."
+     ],
+     [
+      "Je dois aussi vous dire qu’une fois, une tortue s’est échappée pendant que j’étais responsable.",
+      "Também preciso contar que uma vez uma tartaruga fugiu quando eu era a responsável."
+     ],
+     [
+      "J’ai collé des affiches, j’ai prévenu la mairie et je l’ai cherchée partout dans le quartier.",
+      "Colei cartazes, avisei a prefeitura e procurei por ela no bairro inteiro."
+     ],
+     [
+      "Je l’ai retrouvée trois jours plus tard, à six mètres de son enclos.",
+      "Encontrei três dias depois, a seis metros do cercado."
+     ],
+     [
+      "Elle avançait toujours.",
+      "Ela continuava avançando."
+     ],
+     [
+      "Vous pouvez appeler ses propriétaires : ils me confient encore leur maison, mais ils ont ajouté une clôture.",
+      "Podem ligar para os donos: eles ainda me confiam a casa, mas puseram uma cerca."
+     ],
+     [
+      "Cordialement,",
+      "Atenciosamente,"
+     ],
+     [
+      "Constance",
+      "Constance"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "comptabilité",
+    "pt": "contabilidade"
+   },
+   {
+    "t": "chaudière",
+    "pt": "caldeira"
+   },
+   {
+    "t": "échappée",
+    "pt": "fugiu"
+   },
+   {
+    "t": "enclos",
+    "pt": "cercado"
+   },
+   {
+    "t": "clôture",
+    "pt": "cerca"
+   },
+   {
+    "t": "lapin",
+    "pt": "coelho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pourquoi Constance écrit-elle ?",
+    "o": [
+     "Pour acheter une tortue et son enclos",
+     "Pour proposer de garder une maison",
+     "Pour se plaindre d’un voisin inquiet"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu’est-ce que Constance n’a jamais fait ?",
+    "o": [
+     "S’occuper d’une piscine",
+     "Nourrir un serpent",
+     "Arroser des orchidées"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que peut-on dire de la fuite de la tortue ?",
+    "o": [
+     "La tortue n’a jamais été retrouvée, et les propriétaires ont changé de gardienne",
+     "La tortue est revenue seule, et Constance n’a rien eu à faire",
+     "L’animal n’était pas allé loin, et les propriétaires font toujours confiance à Constance"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-06",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "anuncio",
+  "titulo": "Le Club des premières fois",
+  "titulo_pt": "O Clube das primeiras vezes",
+  "lugar": "Nancy",
+  "nomes": [
+   "Fabien"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vous n’avez jamais fait de patin à glace ?",
+      "Você nunca andou de patins no gelo?"
+     ],
+     [
+      "Jamais goûté une huître, jamais chanté devant des inconnus, jamais pris un train sans savoir où il allait ?",
+      "Nunca provou uma ostra, nunca cantou na frente de desconhecidos, nunca pegou um trem sem saber para onde ia?"
+     ],
+     [
+      "Alors venez.",
+      "Então venha."
+     ],
+     [
+      "Le Club des premières fois se réunit un samedi sur deux à la maison de quartier.",
+      "O Clube das primeiras vezes se reúne sábado sim, sábado não no centro comunitário."
+     ],
+     [
+      "Le principe est simple : chacun propose une chose qu’il n’a jamais faite, et on la fait ensemble.",
+      "A ideia é simples: cada um propõe uma coisa que nunca fez, e a gente faz junto."
+     ],
+     [
+      "Depuis janvier, nous avons pétri du pain, visité une caserne de pompiers et essayé la langue des signes.",
+      "Desde janeiro, já sovamos pão, visitamos um quartel de bombeiros e experimentamos a língua de sinais."
+     ],
+     [
+      "Une dame de soixante-dix-neuf ans a fait ses premiers ricochets sur la Meurthe.",
+      "Uma senhora de setenta e nove anos fez as primeiras pedrinhas quicarem no rio Meurthe."
+     ],
+     [
+      "L’inscription est gratuite.",
+      "A inscrição é gratuita."
+     ],
+     [
+      "Il faut seulement que vous acceptiez d’être mauvais au début.",
+      "Basta você aceitar ser ruim no começo."
+     ],
+     [
+      "Prochaine séance : apprendre à arriver à l’heure.",
+      "Próximo encontro: aprender a chegar na hora."
+     ],
+     [
+      "C’est notre fondateur, Fabien, qui l’a proposée, car il n’y est encore jamais arrivé.",
+      "Quem propôs foi o nosso fundador, Fabien, porque ele nunca conseguiu."
+     ],
+     [
+      "Si quelqu’un l’a déjà fait, qu’il vienne lui expliquer.",
+      "Se alguém já fez isso, que venha explicar para ele."
+     ],
+     [
+      "Le rendez-vous est à dix heures.",
+      "O encontro é às dez."
+     ],
+     [
+      "Fabien compte sur vous et pense être là vers onze heures.",
+      "Fabien conta com vocês e acha que chega lá pelas onze."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "huître",
+    "pt": "ostra"
+   },
+   {
+    "t": "pétri",
+    "pt": "sovamos"
+   },
+   {
+    "t": "caserne",
+    "pt": "quartel"
+   },
+   {
+    "t": "ricochets",
+    "pt": "pedrinhas quicando"
+   },
+   {
+    "t": "fondateur",
+    "pt": "fundador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que propose ce club ?",
+    "o": [
+     "Apprendre à cuisiner à des débutants",
+     "Voyager en train avec des retraités",
+     "Essayer en groupe des choses jamais faites"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu’est-ce que les membres ont fait depuis janvier ?",
+    "o": [
+     "Ils ont pris un bateau",
+     "Ils ont fait du pain",
+     "Ils ont chanté à la mairie"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu’est-ce qui est amusant à la fin ?",
+    "o": [
+     "Le fondateur annonce déjà qu’il sera en retard",
+     "La séance est annulée faute d’inscrits",
+     "Personne ne sait où aura lieu le rendez-vous"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "experiencias-b1-07",
+  "nivel": "B1",
+  "tema": "gente",
+  "capacidade": "experiencias",
+  "genero": "entrevista",
+  "titulo": "Vingt ans derrière les vitres",
+  "titulo_pt": "Vinte anos atrás das vidraças",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Maurice"
+  ],
+  "vozes": {
+   "journaliste": "f",
+   "Maurice": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Maurice, vous lavez des vitres depuis vingt ans.",
+      "Maurice, você lava vidraças há vinte anos."
+     ],
+     [
+      "Vous avez déjà eu peur ?",
+      "Já teve medo?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Une fois, au huitième étage, quand une mouette a voulu mon sandwich.",
+      "Uma vez, no oitavo andar, quando uma gaivota quis o meu sanduíche."
+     ],
+     [
+      "Le vide, je m’y suis habitué.",
+      "Com a altura eu me acostumei."
+     ],
+     [
+      "La mouette, jamais.",
+      "Com a gaivota, nunca."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Vous avez vu des choses étranges de l’autre côté ?",
+      "Já viu coisas estranhas do outro lado?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "J’ai vu un directeur répéter des excuses devant une plante.",
+      "Já vi um diretor ensaiando um pedido de desculpas na frente de uma planta."
+     ],
+     [
+      "J’ai vu une dame de ménage jouer du piano dans un salon vide.",
+      "Já vi uma faxineira tocando piano numa sala vazia."
+     ],
+     [
+      "Elle jouait très bien.",
+      "Ela tocava muito bem."
+     ],
+     [
+      "Je n’en ai parlé à personne avant aujourd’hui, et je ne dirai pas où.",
+      "Não contei a ninguém até hoje, e não vou dizer onde."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Est-ce qu’on vous a déjà demandé de l’aide par la fenêtre ?",
+      "Já te pediram ajuda pela janela?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Un monsieur enfermé sur son balcon.",
+      "Um senhor trancado na própria varanda."
+     ],
+     [
+      "Il y était depuis le matin, en caleçon, au mois de novembre.",
+      "Estava lá desde de manhã, de cueca, em pleno novembro."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et chez vous, les vitres sont comment ?",
+      "E na sua casa, como são as vidraças?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Je ne les ai jamais lavées.",
+      "Nunca lavei."
+     ],
+     [
+      "Ma femme dit qu’un jour elle appellera un professionnel.",
+      "Minha mulher diz que um dia vai chamar um profissional."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vitres",
+    "pt": "vidraças"
+   },
+   {
+    "t": "mouette",
+    "pt": "gaivota"
+   },
+   {
+    "t": "vide",
+    "pt": "altura"
+   },
+   {
+    "t": "enfermé",
+    "pt": "trancado"
+   },
+   {
+    "t": "caleçon",
+    "pt": "cueca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi Maurice parle-t-il ?",
+    "o": [
+     "De la façon de choisir une maison",
+     "De ce qu’il a vécu dans son métier",
+     "De ses voyages en bateau sur la côte"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qui jouait du piano dans un salon vide ?",
+    "o": [
+     "Un directeur d’entreprise",
+     "L’épouse de Maurice",
+     "Une femme de ménage"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que montre la dernière réponse ?",
+    "o": [
+     "Il ne fait pas chez lui ce qu’il fait toute la journée",
+     "Sa femme travaille aussi comme laveuse de vitres",
+     "Il a peur de laver les fenêtres de sa maison"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ }
+]

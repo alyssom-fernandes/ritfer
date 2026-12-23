@@ -1,0 +1,2481 @@
+[
+ {
+  "id": "familia-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "Mon oncle Alban",
+  "titulo_pt": "Meu tio Alban",
+  "lugar": "Nancy",
+  "nomes": [
+   "Capucine",
+   "Alban"
+  ],
+  "vozes": {
+   "maîtresse": "f",
+   "Capucine": "f",
+   "Alban": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À la sortie de l’école, il pleut un peu.",
+      "Na saída da escola, está chovendo um pouco."
+     ]
+    ]
+   },
+   {
+    "q": "maîtresse",
+    "f": [
+     [
+      "Bonjour, madame.",
+      "Bom dia, moça."
+     ],
+     [
+      "Vous cherchez qui ?",
+      "Está procurando quem?"
+     ]
+    ]
+   },
+   {
+    "q": "Capucine",
+    "f": [
+     [
+      "Je viens chercher mon oncle.",
+      "Vim buscar o meu tio."
+     ]
+    ]
+   },
+   {
+    "q": "maîtresse",
+    "f": [
+     [
+      "Votre oncle ?",
+      "Seu tio?"
+     ],
+     [
+      "C’est un professeur ?",
+      "É um professor?"
+     ]
+    ]
+   },
+   {
+    "q": "Capucine",
+    "f": [
+     [
+      "Non, il a cinq ans.",
+      "Não, ele tem cinco anos."
+     ],
+     [
+      "C’est le petit frère de ma mère.",
+      "É o irmão caçula da minha mãe."
+     ]
+    ]
+   },
+   {
+    "q": "maîtresse",
+    "f": [
+     [
+      "Et vous avez quel âge ?",
+      "E você tem quantos anos?"
+     ]
+    ]
+   },
+   {
+    "q": "Capucine",
+    "f": [
+     [
+      "Vingt-deux ans.",
+      "Vinte e dois."
+     ],
+     [
+      "Ma grand-mère est très en forme.",
+      "Minha avó está em plena forma."
+     ]
+    ]
+   },
+   {
+    "q": "Alban",
+    "f": [
+     [
+      "Capucine !",
+      "Capucine!"
+     ],
+     [
+      "Tu as mon goûter ?",
+      "Trouxe o meu lanche?"
+     ]
+    ]
+   },
+   {
+    "q": "Capucine",
+    "f": [
+     [
+      "Oui, tonton.",
+      "Trouxe, titio."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chercher",
+    "pt": "buscar"
+   },
+   {
+    "t": "oncle",
+    "pt": "tio"
+   },
+   {
+    "t": "goûter",
+    "pt": "lanche"
+   },
+   {
+    "t": "tonton",
+    "pt": "titio"
+   },
+   {
+    "t": "grand-mère",
+    "pt": "avó"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem a Capucine vai buscar?",
+    "o": [
+     "O tio dela",
+     "O filho dela",
+     "O professor dela"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos anos tem o Alban?",
+    "o": [
+     "Vinte e dois",
+     "Oito",
+     "Cinco"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é a mãe do Alban?",
+    "o": [
+     "A mãe da Capucine",
+     "A avó da Capucine",
+     "A professora da escola"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "Marié ou pas ?",
+  "titulo_pt": "Casado ou não?",
+  "lugar": "",
+  "nomes": [
+   "Gontran"
+  ],
+  "vozes": {
+   "employée": "f",
+   "Gontran": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Jeudi matin, dans une petite mairie.",
+      "Quinta de manhã, numa prefeitura pequena."
+     ]
+    ]
+   },
+   {
+    "q": "employée",
+    "f": [
+     [
+      "Votre nom ?",
+      "Seu nome?"
+     ]
+    ]
+   },
+   {
+    "q": "Gontran",
+    "f": [
+     [
+      "Gontran Roux.",
+      "Gontran Roux."
+     ],
+     [
+      "J’ai trente-huit ans.",
+      "Tenho trinta e oito anos."
+     ]
+    ]
+   },
+   {
+    "q": "employée",
+    "f": [
+     [
+      "Vous êtes marié ?",
+      "O senhor é casado?"
+     ]
+    ]
+   },
+   {
+    "q": "Gontran",
+    "f": [
+     [
+      "Oui.",
+      "Sou."
+     ],
+     [
+      "Enfin, samedi.",
+      "Quer dizer, sábado."
+     ]
+    ]
+   },
+   {
+    "q": "employée",
+    "f": [
+     [
+      "Samedi ?",
+      "Sábado?"
+     ]
+    ]
+   },
+   {
+    "q": "Gontran",
+    "f": [
+     [
+      "Je vais me marier samedi.",
+      "Vou me casar no sábado."
+     ]
+    ]
+   },
+   {
+    "q": "employée",
+    "f": [
+     [
+      "Alors aujourd’hui, vous êtes célibataire.",
+      "Então hoje o senhor é solteiro."
+     ]
+    ]
+   },
+   {
+    "q": "Gontran",
+    "f": [
+     [
+      "Mais j’ai déjà la bague !",
+      "Mas já estou com a aliança!"
+     ],
+     [
+      "Et ma future femme a deux enfants.",
+      "E minha futura mulher tem dois filhos."
+     ]
+    ]
+   },
+   {
+    "q": "employée",
+    "f": [
+     [
+      "Très bien.",
+      "Muito bem."
+     ],
+     [
+      "Revenez lundi, monsieur le célibataire.",
+      "Volte na segunda, senhor solteiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "mairie",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "célibataire",
+    "pt": "solteiro"
+   },
+   {
+    "t": "bague",
+    "pt": "aliança"
+   },
+   {
+    "t": "revenez",
+    "pt": "volte"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Gontran faz na prefeitura?",
+    "o": [
+     "Registra o nascimento de um filho",
+     "Responde sobre o seu estado civil",
+     "Paga uma conta atrasada"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando é o casamento dele?",
+    "o": [
+     "No sábado",
+     "Na quinta",
+     "Na segunda"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a funcionária diz que ele é solteiro?",
+    "o": [
+     "Ele não tem uma aliança",
+     "A noiva já tem dois filhos",
+     "O casamento ainda não aconteceu"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "dialogo",
+  "titulo": "Une table pour onze",
+  "titulo_pt": "Uma mesa para onze",
+  "lugar": "Marseille",
+  "nomes": [
+   "Delphine",
+   "Serge"
+  ],
+  "vozes": {
+   "serveur": "m",
+   "Delphine": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Delphine",
+    "f": [
+     [
+      "Bonsoir, je voudrais une table pour dimanche.",
+      "Boa noite, eu queria uma mesa para domingo."
+     ],
+     [
+      "C’est pour toute ma famille.",
+      "É para a minha família inteira."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Vous êtes combien ?",
+      "São quantas pessoas?"
+     ]
+    ]
+   },
+   {
+    "q": "Delphine",
+    "f": [
+     [
+      "Onze.",
+      "Onze."
+     ],
+     [
+      "Ma mère, ses deux sœurs, mes cousins…",
+      "Minha mãe, as duas irmãs dela, meus primos…"
+     ],
+     [
+      "Et mon grand-père de quatre-vingt-dix ans.",
+      "E meu avô de noventa anos."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Il y a des enfants ?",
+      "Tem criança?"
+     ]
+    ]
+   },
+   {
+    "q": "Delphine",
+    "f": [
+     [
+      "Trois.",
+      "Três."
+     ],
+     [
+      "Mon fils et mes deux nièces.",
+      "Meu filho e minhas duas sobrinhas."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Et votre père ?",
+      "E o seu pai?"
+     ],
+     [
+      "Il ne vient pas ?",
+      "Ele não vem?"
+     ]
+    ]
+   },
+   {
+    "q": "Delphine",
+    "f": [
+     [
+      "Si, il est déjà là.",
+      "Vem, sim, ele já está aqui."
+     ],
+     [
+      "C’est votre cuisinier.",
+      "É o cozinheiro de vocês."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Le chef Serge ?",
+      "O chef Serge?"
+     ],
+     [
+      "Alors il va travailler pour sa famille !",
+      "Então ele vai trabalhar para a própria família!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "toute",
+    "pt": "inteira"
+   },
+   {
+    "t": "grand-père",
+    "pt": "avô"
+   },
+   {
+    "t": "nièces",
+    "pt": "sobrinhas"
+   },
+   {
+    "t": "cuisinier",
+    "pt": "cozinheiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Delphine está falando com o garçom?",
+    "o": [
+     "Para pedir emprego",
+     "Para pagar o jantar",
+     "Para reservar uma mesa"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantas crianças vão?",
+    "o": [
+     "Duas",
+     "Três",
+     "Onze"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Onde o pai da Delphine vai estar no domingo?",
+    "o": [
+     "Na cozinha do restaurante",
+     "Em casa com o avô",
+     "Na mesa ao lado das tias"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "cena",
+  "titulo": "Dix sur la photo",
+  "titulo_pt": "Dez na foto",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Madeleine",
+   "Ulysse"
+  ],
+  "vozes": {
+   "Madeleine": "f",
+   "garçon": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sur le port, il y a du vent.",
+      "No porto, está ventando."
+     ],
+     [
+      "Madeleine veut une photo de ses petits-enfants.",
+      "Madeleine quer uma foto dos netos."
+     ],
+     [
+      "Elle a neuf petits-enfants, de trois à seize ans.",
+      "Ela tem nove netos, de três a dezesseis anos."
+     ],
+     [
+      "Tout le monde sourit.",
+      "Todo mundo sorri."
+     ],
+     [
+      "Puis elle regarde la photo et compte.",
+      "Depois ela olha a foto e conta."
+     ],
+     [
+      "Il y a dix enfants.",
+      "Tem dez crianças."
+     ],
+     [
+      "À côté de sa petite-fille, il y a un garçon roux.",
+      "Ao lado da neta dela, tem um menino ruivo."
+     ]
+    ]
+   },
+   {
+    "q": "Madeleine",
+    "f": [
+     [
+      "Et toi, tu es qui ?",
+      "E você, quem é?"
+     ]
+    ]
+   },
+   {
+    "q": "garçon",
+    "f": [
+     [
+      "Je suis Ulysse.",
+      "Eu sou o Ulysse."
+     ],
+     [
+      "Tout le monde sourit, alors je souris aussi.",
+      "Todo mundo está sorrindo, então eu sorrio também."
+     ]
+    ]
+   },
+   {
+    "q": "Madeleine",
+    "f": [
+     [
+      "Ta mère est où ?",
+      "Cadê a sua mãe?"
+     ]
+    ]
+   },
+   {
+    "q": "garçon",
+    "f": [
+     [
+      "Là-bas, avec les glaces.",
+      "Ali, com os sorvetes."
+     ]
+    ]
+   },
+   {
+    "q": "Madeleine",
+    "f": [
+     [
+      "Alors reste sur la photo.",
+      "Então fica na foto."
+     ],
+     [
+      "Et demande à ta mère une glace pour chaque cousin.",
+      "E pede para a sua mãe um sorvete para cada primo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "petits-enfants",
+    "pt": "netos"
+   },
+   {
+    "t": "sourit",
+    "pt": "sorri"
+   },
+   {
+    "t": "roux",
+    "pt": "ruivo"
+   },
+   {
+    "t": "compte",
+    "pt": "conta"
+   },
+   {
+    "t": "glaces",
+    "pt": "sorvetes"
+   },
+   {
+    "t": "là-bas",
+    "pt": "ali"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Madeleine quer fazer?",
+    "o": [
+     "Vender sorvete no porto",
+     "Tirar uma foto dos netos",
+     "Procurar um neto perdido"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos netos ela tem?",
+    "o": [
+     "Dez",
+     "Dezesseis",
+     "Nove"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o Ulysse?",
+    "o": [
+     "Um menino de fora da família",
+     "O neto mais novo dela",
+     "O pai de um dos netos"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "cena",
+  "titulo": "L’aînée paie",
+  "titulo_pt": "A mais velha paga",
+  "lugar": "Bayonne",
+  "nomes": [
+   "Victoire",
+   "Constance"
+  ],
+  "vozes": {
+   "Victoire": "f",
+   "mère": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Victoire et Constance sont jumelles.",
+      "Victoire e Constance são gêmeas."
+     ],
+     [
+      "Elles ont trente ans et habitent à Bayonne.",
+      "Elas têm trinta anos e moram em Bayonne."
+     ],
+     [
+      "Au café, il y a une règle : l’aînée paie.",
+      "No café, tem uma regra: a mais velha paga."
+     ],
+     [
+      "Et l’aînée, c’est Victoire, pour huit minutes.",
+      "E a mais velha é a Victoire, por oito minutos."
+     ],
+     [
+      "Aujourd’hui, leur mère est là.",
+      "Hoje a mãe delas está junto."
+     ],
+     [
+      "Victoire cherche son argent.",
+      "Victoire procura o dinheiro."
+     ]
+    ]
+   },
+   {
+    "q": "mère",
+    "f": [
+     [
+      "Pourquoi toi ?",
+      "Por que você?"
+     ],
+     [
+      "Constance est née avant.",
+      "A Constance nasceu antes."
+     ]
+    ]
+   },
+   {
+    "q": "Victoire",
+    "f": [
+     [
+      "Pardon ?",
+      "Como é?"
+     ]
+    ]
+   },
+   {
+    "q": "mère",
+    "f": [
+     [
+      "Oui, oui, je suis sûre.",
+      "É, sim, tenho certeza."
+     ],
+     [
+      "Constance, puis toi.",
+      "A Constance, depois você."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Constance regarde par la fenêtre.",
+      "Constance olha pela janela."
+     ],
+     [
+      "Victoire range son argent et prend un stylo.",
+      "Victoire guarda o dinheiro e pega uma caneta."
+     ]
+    ]
+   },
+   {
+    "q": "Victoire",
+    "f": [
+     [
+      "Huit ans de cafés, ça fait combien ?",
+      "Oito anos de café dá quanto?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "jumelles",
+    "pt": "gêmeas"
+   },
+   {
+    "t": "aînée",
+    "pt": "mais velha"
+   },
+   {
+    "t": "née",
+    "pt": "nasceu"
+   },
+   {
+    "t": "range",
+    "pt": "guarda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a regra das irmãs no café?",
+    "o": [
+     "A mais velha paga a conta",
+     "Quem chega antes paga",
+     "A mãe sempre paga tudo"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Segundo a mãe, quem nasceu primeiro?",
+    "o": [
+     "A Victoire",
+     "A mãe não lembra",
+     "A Constance"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Victoire pega uma caneta?",
+    "o": [
+     "Quer anotar o pedido da mãe",
+     "Quer calcular o que pagou a mais",
+     "Quer escrever uma carta para a irmã"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "mensagem",
+  "titulo": "Mon père arrive",
+  "titulo_pt": "Meu pai vai chegar",
+  "lugar": "Nancy",
+  "nomes": [
+   "Perrine",
+   "Nathalie"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Coucou Nathalie !",
+      "Oi, Nathalie!"
+     ],
+     [
+      "Mon père arrive samedi à Nancy, pour une semaine.",
+      "Meu pai chega sábado em Nancy, para passar uma semana."
+     ],
+     [
+      "Il a soixante-douze ans et il est veuf.",
+      "Ele tem setenta e dois anos e é viúvo."
+     ],
+     [
+      "Il est très gentil, mais il parle beaucoup.",
+      "Ele é muito querido, mas fala demais."
+     ],
+     [
+      "Dans l’escalier, tu vas le rencontrer.",
+      "Na escada, você vai encontrar com ele."
+     ],
+     [
+      "Il va dire “bonjour” et raconter sa vie.",
+      "Ele vai dizer “bom dia” e contar a vida toda."
+     ],
+     [
+      "Il cherche aussi une femme.",
+      "Ele também está procurando uma mulher."
+     ],
+     [
+      "Attention : ta mère vient souvent chez toi.",
+      "Atenção: a sua mãe vai muito na sua casa."
+     ],
+     [
+      "Ne dis pas qu’elle est divorcée.",
+      "Não diga que ela é divorciada."
+     ],
+     [
+      "Je ne veux pas une belle-mère sur mon palier !",
+      "Não quero uma madrasta no meu andar!"
+     ],
+     [
+      "Bisous, Perrine",
+      "Beijos, Perrine"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "veuf",
+    "pt": "viúvo"
+   },
+   {
+    "t": "escalier",
+    "pt": "escada"
+   },
+   {
+    "t": "belle-mère",
+    "pt": "madrasta"
+   },
+   {
+    "t": "palier",
+    "pt": "andar"
+   },
+   {
+    "t": "souvent",
+    "pt": "muito"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre quem é a mensagem?",
+    "o": [
+     "O marido da Nathalie",
+     "O pai da Perrine",
+     "Um vizinho novo do prédio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é o estado civil do pai?",
+    "o": [
+     "Ele é viúvo",
+     "Ele é divorciado",
+     "Ele é solteiro"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Perrine quer evitar?",
+    "o": [
+     "Que o pai suba as escadas sozinho",
+     "Que a Nathalie viaje no sábado",
+     "Que o pai namore a mãe da Nathalie"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "aviso",
+  "titulo": "Maintenant, nous sommes cinq",
+  "titulo_pt": "Agora somos cinco",
+  "lugar": "Troyes",
+  "nomes": [
+   "César",
+   "Apolline",
+   "Solène"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chers voisins,",
+      "Queridos vizinhos,"
+     ],
+     [
+      "Au troisième étage, la famille Petit change.",
+      "No terceiro andar, a família Petit está mudando."
+     ],
+     [
+      "Avant, nous sommes trois : papa, maman et César.",
+      "Antes, somos três: o pai, a mãe e o César."
+     ],
+     [
+      "Maintenant, il y a aussi Apolline, notre fille.",
+      "Agora tem também a Apolline, nossa filha."
+     ],
+     [
+      "Elle a trois semaines.",
+      "Ela tem três semanas."
+     ],
+     [
+      "Il y a aussi la mère de monsieur Petit.",
+      "Tem também a mãe do senhor Petit."
+     ],
+     [
+      "Elle vient nous aider pendant deux mois.",
+      "Ela vem nos ajudar durante dois meses."
+     ],
+     [
+      "La nuit, vous allez peut-être entendre un bruit.",
+      "À noite, vocês talvez ouçam um barulho."
+     ],
+     [
+      "Ce n’est pas le bébé : Apolline dort très bien.",
+      "Não é o bebê: a Apolline dorme muito bem."
+     ],
+     [
+      "C’est ma belle-mère, elle ronfle.",
+      "É a minha sogra, ela ronca."
+     ],
+     [
+      "Pardon et merci !",
+      "Desculpem e obrigada!"
+     ],
+     [
+      "Solène Petit",
+      "Solène Petit"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "étage",
+    "pt": "andar"
+   },
+   {
+    "t": "semaines",
+    "pt": "semanas"
+   },
+   {
+    "t": "bruit",
+    "pt": "barulho"
+   },
+   {
+    "t": "belle-mère",
+    "pt": "sogra"
+   },
+   {
+    "t": "ronfle",
+    "pt": "ronca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o aviso?",
+    "o": [
+     "Convidar os vizinhos para um jantar",
+     "Pedir ajuda para uma mudança",
+     "Avisar os vizinhos sobre a família que cresceu"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quantos anos ou meses tem a Apolline?",
+    "o": [
+     "Três anos",
+     "Três semanas",
+     "Dois meses"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De quem vem o barulho à noite?",
+    "o": [
+     "Da avó das crianças",
+     "Da bebê recém-nascida",
+     "Do irmão da Apolline"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "familia-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "familia",
+  "genero": "entrevista",
+  "titulo": "La cheffe ne nage pas",
+  "titulo_pt": "A chefe não nada",
+  "lugar": "Annecy",
+  "nomes": [
+   "Valérie"
+  ],
+  "vozes": {
+   "journaliste": "m",
+   "Valérie": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Au bord du lac d’Annecy, vous louez des bateaux.",
+      "Na beira do lago de Annecy, vocês alugam barcos."
+     ],
+     [
+      "Qui travaille ici ?",
+      "Quem trabalha aqui?"
+     ]
+    ]
+   },
+   {
+    "q": "Valérie",
+    "f": [
+     [
+      "Toute la famille.",
+      "A família toda."
+     ],
+     [
+      "Mon mari répare les moteurs.",
+      "Meu marido conserta os motores."
+     ],
+     [
+      "Mes deux fils attendent les clients.",
+      "Meus dois filhos esperam os clientes."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et votre belle-fille ?",
+      "E a sua nora?"
+     ]
+    ]
+   },
+   {
+    "q": "Valérie",
+    "f": [
+     [
+      "Elle fait les comptes.",
+      "Ela cuida das contas."
+     ],
+     [
+      "Elle est la seule à aimer les chiffres.",
+      "Ela é a única que gosta de números."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et le chef, c’est vous ?",
+      "E quem manda é a senhora?"
+     ]
+    ]
+   },
+   {
+    "q": "Valérie",
+    "f": [
+     [
+      "Pas du tout !",
+      "De jeito nenhum!"
+     ],
+     [
+      "La cheffe, c’est ma mère.",
+      "Quem manda é a minha mãe."
+     ],
+     [
+      "Elle a quatre-vingt-huit ans.",
+      "Ela tem oitenta e oito anos."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Elle aime beaucoup le lac ?",
+      "Ela gosta muito do lago?"
+     ]
+    ]
+   },
+   {
+    "q": "Valérie",
+    "f": [
+     [
+      "De sa chaise, oui.",
+      "Da cadeira dela, sim."
+     ],
+     [
+      "Elle ne sait pas nager.",
+      "Ela não sabe nadar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "louez",
+    "pt": "alugam"
+   },
+   {
+    "t": "belle-fille",
+    "pt": "nora"
+   },
+   {
+    "t": "comptes",
+    "pt": "contas"
+   },
+   {
+    "t": "nager",
+    "pt": "nadar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que negócio a família tem?",
+    "o": [
+     "Escola de natação",
+     "Aluguel de barcos",
+     "Oficina de carros"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem cuida das contas?",
+    "o": [
+     "O marido da Valérie",
+     "A mãe da Valérie",
+     "A nora da Valérie"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que é curioso sobre quem manda no negócio?",
+    "o": [
+     "Ela trabalha no lago e não sabe nadar",
+     "Ela é a mais nova da família toda",
+     "Ela não conhece nenhum dos clientes"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-01",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "En blanc et rouge",
+  "titulo_pt": "De branco e vermelho",
+  "lugar": "Bayonne",
+  "nomes": [
+   "Irène",
+   "Patrice"
+  ],
+  "vozes": {
+   "Irène": "f",
+   "Patrice": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "C’est la fête à Bayonne.",
+      "É festa em Bayonne."
+     ],
+     [
+      "Irène cherche Patrice au téléphone.",
+      "Irène procura o Patrice pelo telefone."
+     ]
+    ]
+   },
+   {
+    "q": "Irène",
+    "f": [
+     [
+      "Tu es où ?",
+      "Cadê você?"
+     ],
+     [
+      "Tu portes quoi ?",
+      "Está com que roupa?"
+     ]
+    ]
+   },
+   {
+    "q": "Patrice",
+    "f": [
+     [
+      "Un pantalon blanc, une chemise blanche…",
+      "Calça branca, camisa branca…"
+     ],
+     [
+      "Et un foulard rouge.",
+      "E um lenço vermelho."
+     ]
+    ]
+   },
+   {
+    "q": "Irène",
+    "f": [
+     [
+      "Patrice, tout le monde est comme ça !",
+      "Patrice, todo mundo está assim!"
+     ],
+     [
+      "Tu es grand ou petit, aujourd’hui ?",
+      "Você está alto ou baixo hoje?"
+     ]
+    ]
+   },
+   {
+    "q": "Patrice",
+    "f": [
+     [
+      "Très drôle.",
+      "Muito engraçado."
+     ],
+     [
+      "J’ai les cheveux courts et des lunettes.",
+      "Tenho cabelo curto e uso óculos."
+     ]
+    ]
+   },
+   {
+    "q": "Irène",
+    "f": [
+     [
+      "Il y a cent hommes avec des lunettes.",
+      "Tem cem homens de óculos."
+     ]
+    ]
+   },
+   {
+    "q": "Patrice",
+    "f": [
+     [
+      "Attends.",
+      "Espera."
+     ],
+     [
+      "J’ai aussi une grande casserole sur la tête.",
+      "Também estou com um panelão na cabeça."
+     ]
+    ]
+   },
+   {
+    "q": "Irène",
+    "f": [
+     [
+      "Ah !",
+      "Ah!"
+     ],
+     [
+      "Je te vois.",
+      "Estou te vendo."
+     ],
+     [
+      "Mais je ne veux pas te connaître.",
+      "Mas não quero te conhecer."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "foulard",
+    "pt": "lenço"
+   },
+   {
+    "t": "drôle",
+    "pt": "engraçado"
+   },
+   {
+    "t": "lunettes",
+    "pt": "óculos"
+   },
+   {
+    "t": "casserole",
+    "pt": "panela"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Irène tenta fazer?",
+    "o": [
+     "Achar o Patrice no meio da festa",
+     "Comprar uma roupa para o Patrice",
+     "Convidar o Patrice para jantar"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é o lenço do Patrice?",
+    "o": [
+     "Branco",
+     "Azul",
+     "Vermelho"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Irène finalmente encontra o Patrice?",
+    "o": [
+     "Ele é o único vestido de branco",
+     "Ele está com uma panela na cabeça",
+     "Ele é o único homem de óculos"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-02",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "Le pull jaune",
+  "titulo_pt": "O pulôver amarelo",
+  "lugar": "Marseille",
+  "nomes": [
+   "Maurice"
+  ],
+  "vozes": {
+   "Maurice": "m",
+   "vendeuse": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Au marché, Maurice cherche sa femme.",
+      "Na feira, Maurice procura a mulher dele."
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Pardon, madame.",
+      "Com licença, senhora."
+     ],
+     [
+      "Vous voyez ma femme ?",
+      "Está vendo a minha mulher?"
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Elle est comment ?",
+      "Como ela é?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Petite, les cheveux gris, très courts.",
+      "Baixinha, cabelo grisalho, bem curto."
+     ],
+     [
+      "Elle a les yeux verts.",
+      "Ela tem olhos verdes."
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Et ses vêtements ?",
+      "E a roupa?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Ses vêtements…",
+      "A roupa…"
+     ],
+     [
+      "Une robe ?",
+      "Um vestido?"
+     ],
+     [
+      "Un pantalon ?",
+      "Uma calça?"
+     ],
+     [
+      "Je ne sais pas.",
+      "Não sei."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Une petite dame aux cheveux gris arrive derrière lui.",
+      "Uma senhora baixinha de cabelo grisalho chega atrás dele."
+     ],
+     [
+      "Elle porte un grand pull jaune.",
+      "Ela está com um pulôver amarelo grandão."
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "C’est elle ?",
+      "É ela?"
+     ]
+    ]
+   },
+   {
+    "q": "Maurice",
+    "f": [
+     [
+      "Non, ma femme n’a pas de pull jaune.",
+      "Não, a minha mulher não tem pulôver amarelo."
+     ],
+     [
+      "Ah… c’est mon pull.",
+      "Ah… é o meu pulôver."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vêtements",
+    "pt": "roupa"
+   },
+   {
+    "t": "robe",
+    "pt": "vestido"
+   },
+   {
+    "t": "derrière",
+    "pt": "atrás"
+   },
+   {
+    "t": "porte",
+    "pt": "está com"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem o Maurice está procurando?",
+    "o": [
+     "A vendedora",
+     "A esposa",
+     "A filha"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é o cabelo da mulher dele?",
+    "o": [
+     "Grisalho e curto",
+     "Loiro e comprido",
+     "Verde e curto"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De quem é o pulôver amarelo?",
+    "o": [
+     "Da vendedora da feira",
+     "De uma vizinha deles",
+     "Do próprio Maurice"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-03",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "dialogo",
+  "titulo": "Comme sur la photo",
+  "titulo_pt": "Igual à foto",
+  "lugar": "Annecy",
+  "nomes": [
+   "Olivier"
+  ],
+  "vozes": {
+   "coiffeur": "m",
+   "Olivier": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "coiffeur",
+    "f": [
+     [
+      "Bonjour !",
+      "Bom dia!"
+     ],
+     [
+      "Quelle coupe pour vous ?",
+      "Que corte vai ser?"
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "Comme sur la photo, s’il vous plaît.",
+      "Igual ao da foto, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le coiffeur regarde la photo.",
+      "O cabeleireiro olha a foto."
+     ]
+    ]
+   },
+   {
+    "q": "coiffeur",
+    "f": [
+     [
+      "Qui est ce jeune homme ?",
+      "Quem é esse rapaz?"
+     ],
+     [
+      "Il est mince, il a une veste en cuir…",
+      "Ele é magro, está de jaqueta de couro…"
+     ],
+     [
+      "Et de longs cheveux noirs, très épais.",
+      "E tem cabelo preto comprido, bem cheio."
+     ]
+    ]
+   },
+   {
+    "q": "Olivier",
+    "f": [
+     [
+      "C’est moi.",
+      "Sou eu."
+     ],
+     [
+      "J’ai vingt ans sur la photo.",
+      "Na foto eu tenho vinte anos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le coiffeur regarde la tête d’Olivier.",
+      "O cabeleireiro olha a cabeça do Olivier."
+     ],
+     [
+      "Elle est ronde et elle brille.",
+      "Ela é redonda e brilha."
+     ]
+    ]
+   },
+   {
+    "q": "coiffeur",
+    "f": [
+     [
+      "Monsieur, pour la veste, c’est possible.",
+      "Senhor, quanto à jaqueta, dá-se um jeito."
+     ],
+     [
+      "Pour le ventre, peut-être.",
+      "Quanto à barriga, talvez."
+     ],
+     [
+      "Mais pour les cheveux, je ne peux rien faire.",
+      "Mas quanto ao cabelo, não posso fazer nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "coupe",
+    "pt": "corte"
+   },
+   {
+    "t": "veste",
+    "pt": "jaqueta"
+   },
+   {
+    "t": "épais",
+    "pt": "cheio"
+   },
+   {
+    "t": "brille",
+    "pt": "brilha"
+   },
+   {
+    "t": "ventre",
+    "pt": "barriga"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Olivier pede ao cabeleireiro?",
+    "o": [
+     "Uma foto para o documento",
+     "Uma jaqueta emprestada",
+     "Um corte igual ao de uma foto"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem é o rapaz da foto?",
+    "o": [
+     "O filho do Olivier",
+     "O próprio Olivier",
+     "O cabeleireiro"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o cabeleireiro não pode fazer o corte?",
+    "o": [
+     "O Olivier quase não tem mais cabelo",
+     "O Olivier tem cabelo comprido demais",
+     "A foto está muito escura para ver"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-04",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "cena",
+  "titulo": "Très élégant",
+  "titulo_pt": "Muito elegante",
+  "lugar": "Annecy",
+  "nomes": [
+   "Walter"
+  ],
+  "vozes": {
+   "Walter": "m",
+   "directrice": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Walter a un entretien par vidéo à neuf heures.",
+      "Walter tem uma entrevista por vídeo às nove horas."
+     ],
+     [
+      "Il veut être très élégant.",
+      "Ele quer estar muito elegante."
+     ],
+     [
+      "Il porte une chemise blanche et une cravate bleue.",
+      "Ele veste uma camisa branca e uma gravata azul."
+     ],
+     [
+      "Sa barbe est courte et propre.",
+      "A barba dele está curta e bem-feita."
+     ],
+     [
+      "La directrice est contente.",
+      "A diretora está satisfeita."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Vous avez l’air très sérieux.",
+      "O senhor parece muito sério."
+     ],
+     [
+      "Vous pouvez montrer votre diplôme ?",
+      "Pode mostrar o seu diploma?"
+     ]
+    ]
+   },
+   {
+    "q": "Walter",
+    "f": [
+     [
+      "Bien sûr, un instant.",
+      "Claro, um instante."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Walter se lève.",
+      "Walter se levanta."
+     ],
+     [
+      "La directrice voit un pantalon de pyjama avec des canards.",
+      "A diretora vê uma calça de pijama com patinhos."
+     ],
+     [
+      "Elle voit aussi des chaussons roses.",
+      "Ela vê também umas pantufas cor-de-rosa."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Ils sont à vous, les chaussons ?",
+      "As pantufas são suas?"
+     ]
+    ]
+   },
+   {
+    "q": "Walter",
+    "f": [
+     [
+      "Non, à ma fille.",
+      "Não, da minha filha."
+     ],
+     [
+      "Les canards, oui.",
+      "Os patinhos, sim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "entretien",
+    "pt": "entrevista"
+   },
+   {
+    "t": "cravate",
+    "pt": "gravata"
+   },
+   {
+    "t": "canards",
+    "pt": "patinhos"
+   },
+   {
+    "t": "chaussons",
+    "pt": "pantufas"
+   },
+   {
+    "t": "chemise",
+    "pt": "camisa"
+   },
+   {
+    "t": "pantalon",
+    "pt": "calça"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Walter faz às nove horas?",
+    "o": [
+     "Uma aula de dança",
+     "Uma entrevista por vídeo",
+     "Uma consulta no médico"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que roupa a diretora vê primeiro?",
+    "o": [
+     "Pijama com patinhos",
+     "Pantufas cor-de-rosa",
+     "Camisa branca e gravata azul"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De quem são as pantufas?",
+    "o": [
+     "Da filha do Walter",
+     "Do próprio Walter",
+     "Da diretora"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-05",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "relato",
+  "titulo": "Ma voisine du samedi",
+  "titulo_pt": "Minha vizinha de sábado",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Ursule"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ma voisine s’appelle Ursule.",
+      "Minha vizinha se chama Ursule."
+     ],
+     [
+      "Elle a soixante-quinze ans.",
+      "Ela tem setenta e cinco anos."
+     ],
+     [
+      "Elle est petite, très petite.",
+      "Ela é pequena, bem pequena."
+     ],
+     [
+      "Ses cheveux sont violets et frisés.",
+      "O cabelo dela é roxo e crespo."
+     ],
+     [
+      "Elle porte des lunettes rondes et un gilet rose.",
+      "Ela usa óculos redondos e um colete de tricô rosa."
+     ],
+     [
+      "En semaine, elle marche doucement avec son panier.",
+      "Durante a semana, ela anda devagar com a sua cesta."
+     ],
+     [
+      "Elle dit bonjour à tous les chats.",
+      "Ela cumprimenta todos os gatos."
+     ],
+     [
+      "Mais le samedi, c’est une autre femme.",
+      "Mas no sábado é outra mulher."
+     ],
+     [
+      "Elle met un blouson noir et des bottes.",
+      "Ela coloca uma jaqueta preta e botas."
+     ],
+     [
+      "Elle prend un grand casque.",
+      "Ela pega um capacete grande."
+     ],
+     [
+      "Et elle part à moto, très vite, vers la mer.",
+      "E vai embora de moto, bem rápido, em direção ao mar."
+     ],
+     [
+      "Les chats ne disent rien.",
+      "Os gatos não dizem nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "frisés",
+    "pt": "crespo"
+   },
+   {
+    "t": "gilet",
+    "pt": "colete"
+   },
+   {
+    "t": "panier",
+    "pt": "cesta"
+   },
+   {
+    "t": "blouson",
+    "pt": "jaqueta"
+   },
+   {
+    "t": "casque",
+    "pt": "capacete"
+   },
+   {
+    "t": "bottes",
+    "pt": "botas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quem o texto fala?",
+    "o": [
+     "De uma vizinha idosa",
+     "De uma menina e seu gato",
+     "De uma vendedora de óculos"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que cor é o cabelo dela?",
+    "o": [
+     "Rosa",
+     "Preto",
+     "Roxo"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que muda no sábado?",
+    "o": [
+     "Ela fica em casa com os gatos",
+     "Ela se veste para andar de moto",
+     "Ela vai à feira com a cesta"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-06",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "mensagem",
+  "titulo": "Le gentil, c’est l’autre",
+  "titulo_pt": "O simpático é o outro",
+  "lugar": "Bayonne",
+  "nomes": [
+   "Wassila",
+   "Raphaël"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Wassila !",
+      "Oi, Wassila!"
+     ],
+     [
+      "Ce soir, mon ami Raphaël a tes clés.",
+      "Hoje à noite, meu amigo Raphaël está com as suas chaves."
+     ],
+     [
+      "Il attend devant la gare de Bayonne à sept heures.",
+      "Ele espera em frente à estação de Bayonne às sete horas."
+     ],
+     [
+      "Tu vas voir, il est facile à reconnaître.",
+      "Você vai ver, é fácil de reconhecer."
+     ],
+     [
+      "Il est très grand et un peu rond.",
+      "Ele é muito alto e meio cheinho."
+     ],
+     [
+      "Il a une barbe rousse et un nez rouge.",
+      "Ele tem barba ruiva e nariz vermelho."
+     ],
+     [
+      "Il porte toujours un short, même en hiver.",
+      "Ele usa bermuda o tempo todo, até no inverno."
+     ],
+     [
+      "Il rit fort.",
+      "Ele ri alto."
+     ],
+     [
+      "Attention : il a un frère jumeau.",
+      "Atenção: ele tem um irmão gêmeo."
+     ],
+     [
+      "Même barbe, même nez, même short.",
+      "Mesma barba, mesmo nariz, mesma bermuda."
+     ],
+     [
+      "Comment faire ?",
+      "Como fazer?"
+     ],
+     [
+      "Si l’homme dit bonjour, ce n’est pas Raphaël.",
+      "Se o homem disser bom dia, não é o Raphaël."
+     ],
+     [
+      "Le gentil, c’est le frère.",
+      "O simpático é o irmão."
+     ],
+     [
+      "Bon courage !",
+      "Boa sorte!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "clés",
+    "pt": "chaves"
+   },
+   {
+    "t": "reconnaître",
+    "pt": "reconhecer"
+   },
+   {
+    "t": "nez",
+    "pt": "nariz"
+   },
+   {
+    "t": "jumeau",
+    "pt": "gêmeo"
+   },
+   {
+    "t": "gentil",
+    "pt": "simpático"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Wassila precisa encontrar o Raphaël?",
+    "o": [
+     "Ele vai viajar de trem com ela",
+     "Ele está com as chaves dela",
+     "Ela vai emprestar um short a ele"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é a barba do Raphaël?",
+    "o": [
+     "Ruiva",
+     "Preta",
+     "Grisalha"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Se um homem assim a cumprimentar na estação, quem é?",
+    "o": [
+     "O próprio Raphaël",
+     "O pai do Raphaël",
+     "O irmão do Raphaël"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-07",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "anuncio",
+  "titulo": "On cherche le Père Noël",
+  "titulo_pt": "Procura-se Papai Noel",
+  "lugar": "La Rochelle",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Le petit théâtre du port cherche un Père Noël.",
+      "O teatrinho do porto procura um Papai Noel."
+     ],
+     [
+      "Vous avez un grand sourire ?",
+      "Você tem um sorriso largo?"
+     ],
+     [
+      "Vous avez une voix douce et forte ?",
+      "Tem uma voz doce e forte?"
+     ],
+     [
+      "Vous avez de grosses joues et un ventre rond ?",
+      "Tem bochechas gordas e barriga redonda?"
+     ],
+     [
+      "Très bien !",
+      "Ótimo!"
+     ],
+     [
+      "Vous êtes maigre ?",
+      "É magro?"
+     ],
+     [
+      "Pas de problème, nous avons un coussin.",
+      "Sem problema, temos uma almofada."
+     ],
+     [
+      "La barbe blanche n’est pas nécessaire non plus.",
+      "Barba branca também não é necessária."
+     ],
+     [
+      "Nous avons la barbe, le bonnet et les bottes.",
+      "Temos a barba, o gorro e as botas."
+     ],
+     [
+      "Une seule chose est obligatoire : la patience.",
+      "Só uma coisa é obrigatória: paciência."
+     ],
+     [
+      "Les enfants tirent souvent la barbe.",
+      "As crianças puxam muito a barba."
+     ],
+     [
+      "Femmes et hommes peuvent venir mercredi.",
+      "Mulheres e homens podem vir na quarta."
+     ],
+     [
+      "Notre meilleur Père Noël est une grand-mère.",
+      "O nosso melhor Papai Noel é uma vovó."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "joues",
+    "pt": "bochechas"
+   },
+   {
+    "t": "maigre",
+    "pt": "magro"
+   },
+   {
+    "t": "coussin",
+    "pt": "almofada"
+   },
+   {
+    "t": "bonnet",
+    "pt": "gorro"
+   },
+   {
+    "t": "tirent",
+    "pt": "puxam"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o teatro procura?",
+    "o": [
+     "Uma costureira para as roupas",
+     "Um professor para as crianças",
+     "Uma pessoa para fazer o Papai Noel"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece se a pessoa for magra?",
+    "o": [
+     "A pessoa não pode participar",
+     "O teatro dá uma almofada",
+     "A pessoa precisa engordar um pouco"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Uma mulher magra e sem barba pode se candidatar?",
+    "o": [
+     "Pode, se tiver paciência",
+     "Não, só se tiver barba",
+     "Não, só homens podem vir"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa-a1-08",
+  "nivel": "A1",
+  "tema": "gente",
+  "capacidade": "descrever-pessoa",
+  "genero": "diario",
+  "titulo": "Les yeux de l’hiver",
+  "titulo_pt": "Os olhos do inverno",
+  "lugar": "Québec",
+  "nomes": [
+   "Olga"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lundi soir.",
+      "Segunda à noite."
+     ],
+     [
+      "Il fait moins vingt à Québec.",
+      "Faz vinte graus negativos em Québec."
+     ],
+     [
+      "Dans l’autobus, tout le monde est pareil.",
+      "No ônibus, todo mundo é igual."
+     ],
+     [
+      "Un gros manteau, une tuque, un foulard sur le nez.",
+      "Um casacão, um gorro, um cachecol no nariz."
+     ],
+     [
+      "Je vois seulement les yeux.",
+      "Só vejo os olhos."
+     ],
+     [
+      "La dame à gauche a les yeux bleus et fatigués.",
+      "A senhora à esquerda tem olhos azuis e cansados."
+     ],
+     [
+      "Le jeune homme devant moi a de longs cils.",
+      "O rapaz na minha frente tem cílios compridos."
+     ],
+     [
+      "Ma collègue Olga, je la reconnais… non.",
+      "Minha colega Olga, eu a reconheço… não."
+     ],
+     [
+      "Je reconnais ses mitaines orange.",
+      "Eu reconheço as luvas laranja dela."
+     ],
+     [
+      "Puis un homme monte.",
+      "Aí um homem sobe."
+     ],
+     [
+      "Il a une tuque, un gros manteau et un short.",
+      "Ele está de gorro, casacão e bermuda."
+     ],
+     [
+      "Ses jambes sont rouges, rouges.",
+      "As pernas dele estão vermelhas, vermelhas."
+     ],
+     [
+      "Je ne sais pas la couleur de ses yeux.",
+      "Não sei a cor dos olhos dele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tuque",
+    "pt": "gorro"
+   },
+   {
+    "t": "manteau",
+    "pt": "casaco"
+   },
+   {
+    "t": "cils",
+    "pt": "cílios"
+   },
+   {
+    "t": "mitaines",
+    "pt": "luvas"
+   },
+   {
+    "t": "jambes",
+    "pt": "pernas"
+   },
+   {
+    "t": "foulard",
+    "pt": "cachecol"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a pessoa observa os outros?",
+    "o": [
+     "No trabalho",
+     "No ônibus",
+     "Numa loja de casacos"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como ela reconhece a Olga?",
+    "o": [
+     "Pelos olhos azuis",
+     "Pelo casaco curto",
+     "Pelas luvas laranja"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela não sabe a cor dos olhos do último homem?",
+    "o": [
+     "Só consegue olhar para as pernas dele",
+     "Ele está dormindo no ônibus",
+     "Ele usa óculos escuros no frio"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ }
+]

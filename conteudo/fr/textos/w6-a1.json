@@ -1,0 +1,326 @@
+[
+  {
+    "id": "nao-entendi-a1-01", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "dialogo",
+    "titulo": "Septante, madame", "titulo_pt": "Septante, moça", "lugar": "Bruxelles", "nomes": ["Garance"],
+    "vozes": { "Garance": "f", "vendeur": "m" },
+    "paragrafos": [
+      { "f": [["Garance est devant une friterie à Bruxelles.", "Garance está na frente de uma barraca de batata frita em Bruxelas."]] },
+      { "q": "vendeur", "f": [["Trois euros septante, madame.", "Três euros septante, moça."]] },
+      { "q": "Garance", "f": [["Pardon ?", "Oi?"], ["Vous pouvez répéter, s'il vous plaît ?", "Pode repetir, por favor?"]] },
+      { "q": "vendeur", "f": [["Sep-tan-te.", "Sep-tan-te."], ["Chez vous, c'est soixante-dix.", "Lá na sua terra é soixante-dix."]] },
+      { "q": "Garance", "f": [["Ah ! Et quatre-vingt-dix, ici ?", "Ah! E quatre-vingt-dix aqui?"]] },
+      { "q": "vendeur", "f": [["Nonante.", "Nonante."], ["Vous voulez de la sauce ?", "Quer molho?"]] },
+      { "q": "Garance", "f": [["Oui, mais parlez lentement.", "Quero, mas fale devagar."], ["Il y a beaucoup de sauces !", "Tem um monte de molhos!"]] },
+      { "q": "vendeur", "f": [["D'accord. La leçon deux, c'est demain.", "Tudo bem. A lição dois é amanhã."]] }
+    ],
+    "palavras": [{ "t": "friterie", "pt": "barraca de fritas" }, { "t": "septante", "pt": "setenta" }, { "t": "nonante", "pt": "noventa" }, { "t": "répéter", "pt": "repetir" }, { "t": "lentement", "pt": "devagar" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que a Garance não entende?", "o": ["Um número do preço", "O nome de um molho", "O caminho até a barraca"], "c": 0, "onde": 5 },
+      { "tipo": "detalhe", "q": "Como se diz noventa em Bruxelas?", "o": ["Septante", "Nonante", "Quatre-vingt-dix"], "c": 1, "onde": 7 },
+      { "tipo": "conclusao", "q": "O que o vendedor quer dizer no fim?", "o": ["Que amanhã a barraca fecha", "Que amanhã ele ensina mais", "Que a batata só fica pronta amanhã"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-02", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "dialogo",
+    "titulo": "Six ou dix ?", "titulo_pt": "Seis ou dez?", "lugar": "Nice", "nomes": ["Nestor"],
+    "vozes": { "Nestor": "m", "serveuse": "f" },
+    "paragrafos": [
+      { "f": [["Nestor téléphone à un petit restaurant de Nice.", "Nestor liga para um restaurantezinho de Nice."]] },
+      { "q": "Nestor", "f": [["Bonjour, je voudrais une table ce soir.", "Bom dia, eu queria uma mesa para hoje à noite."], ["Pour dix.", "Para dez."]] },
+      { "q": "serveuse", "f": [["Pour six, très bien.", "Para seis, muito bem."]] },
+      { "q": "Nestor", "f": [["Non, pas six. Dix !", "Não, não é seis. É dez!"]] },
+      { "q": "serveuse", "f": [["Excusez-moi, il y a du bruit.", "Desculpe, tem muito barulho."], ["Vous pouvez parler plus fort ?", "Pode falar mais alto?"]] },
+      { "q": "Nestor", "f": [["DIX ! Comme les doigts des deux mains.", "DEZ! Como os dedos das duas mãos."]] },
+      { "q": "serveuse", "f": [["Ah, dix ! Il y a un problème.", "Ah, dez! Tem um problema."], ["Nous avons seulement huit chaises.", "A gente só tem oito cadeiras."]] },
+      { "f": [["Nestor regarde ses amis.", "Nestor olha para os amigos."]] },
+      { "q": "Nestor", "f": [["Alors deux personnes vont manger debout.", "Então duas pessoas vão comer em pé."]] }
+    ],
+    "palavras": [{ "t": "bruit", "pt": "barulho" }, { "t": "fort", "pt": "alto" }, { "t": "doigts", "pt": "dedos" }, { "t": "chaises", "pt": "cadeiras" }, { "t": "debout", "pt": "em pé" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que Nestor liga?", "o": ["Para pedir comida em casa", "Para reservar uma mesa", "Para procurar um amigo"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "Por que a atendente entende errado?", "o": ["Há barulho", "Nestor fala outra língua", "Ela está comendo"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "Quantas pessoas ficam sem cadeira?", "o": ["Seis", "Oito", "Duas"], "c": 2, "onde": 11 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-03", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "dialogo",
+    "titulo": "Fermier ou laitier ?", "titulo_pt": "De sítio ou de laticínio?", "lugar": "Clermont-Ferrand", "nomes": ["Tamara"],
+    "vozes": { "Tamara": "f", "fromager": "m" },
+    "paragrafos": [
+      { "f": [["Au marché de Clermont, Tamara regarde les fromages.", "Na feira de Clermont, Tamara olha os queijos."]] },
+      { "q": "fromager", "f": [["Fermier ou laitier, le saint-nectaire ?", "Saint-nectaire de sítio ou de laticínio?"]] },
+      { "q": "Tamara", "f": [["Je ne comprends pas.", "Não entendi."], ["Qu'est-ce que ça veut dire, fermier ?", "O que quer dizer fermier?"]] },
+      { "q": "fromager", "f": [["C'est le fromage d'une seule ferme.", "É o queijo de um sítio só."], ["Les vaches sont là, à côté.", "As vacas ficam lá, do lado."]] },
+      { "q": "Tamara", "f": [["Alors je veux le fermier.", "Então quero o de sítio."], ["Et vous, vous êtes fermier ?", "E o senhor, é sitiante?"]] },
+      { "f": [["Le fromager montre ses mains très blanches.", "O queijeiro mostra as mãos muito brancas."]] },
+      { "q": "fromager", "f": [["Moi ? Non, je suis seulement gourmand.", "Eu? Não, só sou guloso."]] }
+    ],
+    "palavras": [{ "t": "fromager", "pt": "queijeiro" }, { "t": "ferme", "pt": "sítio" }, { "t": "vaches", "pt": "vacas" }, { "t": "seulement", "pt": "só" }, { "t": "gourmand", "pt": "guloso" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Tamara aprende?", "o": ["Uma receita com queijo", "Uma palavra sobre queijo", "O preço do leite"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "De onde vem o queijo fermier?", "o": ["De várias cidades", "De um sítio só", "De uma fábrica grande"], "c": 1, "onde": 4 },
+      { "tipo": "conclusao", "q": "O queijeiro cuida de vacas?", "o": ["Não, ele gosta é de comer", "Sim, no sítio dele", "Sim, de manhã cedo"], "c": 0, "onde": 9 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-04", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "cena",
+    "titulo": "Pas de bus aujourd'hui", "titulo_pt": "Hoje não tem ônibus", "lugar": "Ajaccio", "nomes": ["Louis"],
+    "vozes": { "dame": "f", "Louis": "m" },
+    "paragrafos": [
+      { "f": [["Louis attend le bus près d'Ajaccio.", "Louis espera o ônibus perto de Ajaccio."], ["Une vieille dame arrive et parle très vite.", "Uma senhora idosa chega e fala muito depressa."]] },
+      { "q": "Louis", "f": [["Pardon, je ne comprends pas.", "Desculpe, não entendi."], ["Plus lentement, s'il vous plaît.", "Mais devagar, por favor."]] },
+      { "f": [["La dame recommence, un peu moins vite.", "A senhora repete, um pouco menos depressa."]] },
+      { "q": "dame", "f": [["Aujourd'hui, c'est fête. Pas de bus.", "Hoje é feriado. Não tem ônibus."]] },
+      { "q": "Louis", "f": [["Pas de bus ? Mais je dois aller en ville.", "Não tem ônibus? Mas eu preciso ir à cidade."]] },
+      { "f": [["La dame montre une toute petite voiture rouge.", "A senhora aponta um carrinho vermelho minúsculo."], ["Sur le siège, il y a une grosse pastèque.", "No banco tem uma melancia enorme."]] },
+      { "q": "dame", "f": [["Montez ! La pastèque va sur vos genoux.", "Suba! A melancia vai no seu colo."]] }
+    ],
+    "palavras": [{ "t": "vite", "pt": "depressa" }, { "t": "fête", "pt": "feriado" }, { "t": "siège", "pt": "banco" }, { "t": "pastèque", "pt": "melancia" }, { "t": "genoux", "pt": "joelhos" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema de Louis?", "o": ["Ele está sem dinheiro", "Não há ônibus hoje", "Ele não acha o ponto"], "c": 1, "onde": 5 },
+      { "tipo": "detalhe", "q": "O que ele pede à senhora?", "o": ["Que chame um táxi", "Que escreva o nome da rua", "Que fale mais devagar"], "c": 2, "onde": 3 },
+      { "tipo": "conclusao", "q": "Como Louis vai até a cidade?", "o": ["No carro dela, com a melancia no colo", "A pé, com a senhora", "De ônibus, mais tarde"], "c": 0, "onde": 9 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-05", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "relato",
+    "titulo": "La galette mystère", "titulo_pt": "A galette misteriosa", "lugar": "Saint-Malo", "nomes": ["Awa"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Awa travaille dans une crêperie de Saint-Malo.", "Awa trabalha numa creperia de Saint-Malo."], ["C'est sa première semaine.", "É a primeira semana dela."]] },
+      { "f": [["Un client demande : “Une complète, s'il vous plaît.”", "Um cliente pede: “Uma complète, por favor.”"], ["Awa ne comprend pas.", "Awa não entende."], ["Une complète quoi ?", "Uma complète de quê?"]] },
+      { "f": [["Elle demande au cuisinier.", "Ela pergunta ao cozinheiro."], ["Il dit : “Complète, c'est complète !” Très utile.", "Ele responde: “Complète é complète!” Muito útil."]] },
+      { "f": [["Alors Awa retourne à la table.", "Então Awa volta à mesa."], ["“Vous pouvez expliquer, monsieur ?”", "“O senhor pode explicar?”"]] },
+      { "f": [["Le client prend une serviette.", "O cliente pega um guardanapo."], ["Il dessine un œuf, du jambon et du fromage.", "Ele desenha um ovo, presunto e queijo."]] },
+      { "f": [["Awa porte la serviette à la cuisine.", "Awa leva o guardanapo para a cozinha."], ["Le cuisinier met le dessin sur le mur.", "O cozinheiro prega o desenho na parede."]] }
+    ],
+    "palavras": [{ "t": "cuisinier", "pt": "cozinheiro" }, { "t": "serviette", "pt": "guardanapo" }, { "t": "dessine", "pt": "desenha" }, { "t": "œuf", "pt": "ovo" }, { "t": "jambon", "pt": "presunto" }, { "t": "mur", "pt": "parede" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Awa não entende?", "o": ["O endereço da creperia", "A conta de uma mesa", "O pedido de um cliente"], "c": 2, "onde": 2 },
+      { "tipo": "detalhe", "q": "Como o cliente explica?", "o": ["Ele faz um desenho", "Ele vai até a cozinha", "Ele mostra o cardápio"], "c": 0, "onde": 10 },
+      { "tipo": "conclusao", "q": "Para que o cozinheiro guarda o desenho?", "o": ["Para pagar menos ao cliente", "Porque o cliente é pintor", "Para lembrar o que é o prato"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-06", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "mensagem",
+    "titulo": "Porte B ou porte D ?", "titulo_pt": "Porta B ou porta D?", "lugar": "Un village", "nomes": ["Sylvain", "Bénédicte"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Bonjour Bénédicte,", "Oi, Bénédicte,"], ["merci pour ton petit papier sur mon bureau.", "obrigado pelo bilhetinho na minha mesa."]] },
+      { "f": [["Mais je ne comprends pas tout.", "Mas não entendi tudo."], ["Tu écris : “Musée, demain, 9 h, porte B.”", "Você escreve: “Museu, amanhã, 9 h, porta B.”"], ["Ou bien porte D ?", "Ou é porta D?"]] },
+      { "f": [["Ton B ressemble beaucoup à un D.", "O seu B se parece muito com um D."], ["Et après, il y a un mot très long.", "E depois tem uma palavra muito comprida."], ["C'est “parapluie” ou “passeport” ?", "É “parapluie” ou “passeport”?"]] },
+      { "f": [["Tu peux écrire encore une fois, s'il te plaît ?", "Pode escrever de novo, por favor?"], ["En lettres capitales, comme à l'école.", "Em letra de forma, como na escola."]] },
+      { "f": [["Sinon, demain, je vais attendre entre les deux portes.", "Senão, amanhã vou esperar entre as duas portas."], ["Sylvain", "Sylvain"]] }
+    ],
+    "palavras": [{ "t": "bureau", "pt": "mesa de trabalho" }, { "t": "ressemble", "pt": "parece" }, { "t": "encore une fois", "pt": "de novo" }, { "t": "lettres capitales", "pt": "letra de forma" }, { "t": "sinon", "pt": "senão" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema de Sylvain?", "o": ["Não quer ir ao museu", "Não entende a letra do bilhete", "Perdeu a mesa de trabalho"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "O que ele pede à Bénédicte?", "o": ["Que ligue para o museu", "Que escreva de novo", "Que chegue mais cedo"], "c": 1, "onde": 8 },
+      { "tipo": "conclusao", "q": "Por que ele vai esperar entre as duas portas?", "o": ["O museu tem só uma entrada", "Não sabe qual é a porta certa", "Ele quer encontrar outra pessoa"], "c": 1, "onde": 10 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-07", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "aviso",
+    "titulo": "Le carton rouge", "titulo_pt": "O cartão vermelho", "lugar": "Avignon", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Atelier de conversation, le mardi à 18 h.", "Roda de conversa, às terças, às 18 h."], ["Bibliothèque d'Avignon, salle du fond.", "Biblioteca de Avignon, sala dos fundos."]] },
+      { "f": [["Vous ne comprenez pas ? Ce n'est pas grave.", "Não entendeu? Não tem problema."], ["Levez la petite carte rouge.", "Levante o cartãozinho vermelho."]] },
+      { "f": [["La personne doit répéter plus lentement.", "A pessoa tem que repetir mais devagar."], ["Vous ne connaissez pas un mot ?", "Não conhece uma palavra?"], ["Demandez : “Comment on dit, en français ?”", "Pergunte: “Como se diz em francês?”"]] },
+      { "f": [["Il y a du thé et des biscuits.", "Tem chá e biscoitos."], ["On ne rit pas des accents.", "Ninguém ri de sotaque."]] },
+      { "f": [["La professeure a aussi une carte rouge.", "A professora também tem um cartão vermelho."], ["C'est pour vous, quand vous parlez trop vite.", "É para vocês, quando vocês falam depressa demais."]] }
+    ],
+    "palavras": [{ "t": "atelier", "pt": "oficina" }, { "t": "fond", "pt": "fundos" }, { "t": "levez", "pt": "levante" }, { "t": "connaissez", "pt": "conhece" }, { "t": "rit", "pt": "ri" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que este aviso apresenta?", "o": ["Um jogo de futebol com cartões", "Uma festa da biblioteca", "Uma roda de conversa em francês"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que acontece quando alguém levanta o cartão?", "o": ["A pessoa sai da sala", "Todos tomam chá", "Quem fala repete mais devagar"], "c": 2, "onde": 4 },
+      { "tipo": "conclusao", "q": "Quando a professora usa o cartão dela?", "o": ["Quando os alunos correm na fala", "Quando acaba o chá", "Quando alguém ri"], "c": 0, "onde": 10 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-08", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "cena",
+    "titulo": "Un jour de mistral", "titulo_pt": "Um dia de mistral", "lugar": "Avignon", "nomes": ["Yann"],
+    "vozes": { "Yann": "m", "voisine": "f" },
+    "paragrafos": [
+      { "f": [["À Avignon, le mistral souffle très fort.", "Em Avignon, o mistral sopra muito forte."], ["La voisine crie de sa fenêtre.", "A vizinha grita da janela dela."]] },
+      { "q": "voisine", "f": [["Yann ! Votre singe !", "Yann! Seu macaco!"]] },
+      { "q": "Yann", "f": [["Quoi ? Je ne comprends pas !", "O quê? Não entendo!"]] },
+      { "q": "voisine", "f": [["Votre linge ! Là, sur la corde !", "Sua roupa! Ali, no varal!"]] },
+      { "q": "Yann", "f": [["Mon singe ? Je n'ai pas de singe !", "Meu macaco? Eu não tenho macaco!"], ["Parlez plus fort, madame !", "Fale mais alto, senhora!"]] },
+      { "f": [["La voisine ne parle plus.", "A vizinha não fala mais."], ["Elle montre le ciel avec le doigt.", "Ela aponta o céu com o dedo."]] },
+      { "f": [["La chemise bleue de Yann passe au-dessus.", "A camisa azul de Yann passa lá no alto."]] },
+      { "q": "Yann", "f": [["Ah, le linge ! J'arrive, ma chemise !", "Ah, a roupa! Já vou, camisa!"]] }
+    ],
+    "palavras": [{ "t": "souffle", "pt": "sopra" }, { "t": "singe", "pt": "macaco" }, { "t": "linge", "pt": "roupa lavada" }, { "t": "corde", "pt": "varal" }, { "t": "chemise", "pt": "camisa" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Yann não entende a vizinha?", "o": ["O vento faz muito barulho", "Ela fala outra língua", "Ele está dormindo"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que ele acha que ela diz?", "o": ["Que ele tem um macaco", "Que há um ladrão", "Que a janela está aberta"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que a vizinha queria avisar?", "o": ["Que um bicho fugiu", "Que a roupa dele estava voando", "Que ia chover"], "c": 1, "onde": 9 }
+    ]
+  },
+  {
+    "id": "gostos-a1-01", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "dialogo",
+    "titulo": "Le secret de Rose", "titulo_pt": "O segredo de Rose", "lugar": "Clermont-Ferrand", "nomes": ["Valentin", "Rose"],
+    "vozes": { "Valentin": "m", "Rose": "f" },
+    "paragrafos": [
+      { "f": [["Valentin et Rose déjeunent ensemble à Clermont.", "Valentin e Rose almoçam juntos em Clermont."]] },
+      { "q": "Valentin", "f": [["Tu aimes la truffade ?", "Você gosta de truffade?"], ["C'est la spécialité d'ici.", "É o prato típico daqui."]] },
+      { "q": "Rose", "f": [["Il y a du fromage dedans ?", "Tem queijo dentro?"]] },
+      { "q": "Valentin", "f": [["Beaucoup de fromage !", "Muito queijo!"], ["J'adore ça.", "Eu adoro."]] },
+      { "q": "Rose", "f": [["Moi, je déteste le fromage.", "Eu detesto queijo."]] },
+      { "f": [["Valentin regarde à droite et à gauche.", "Valentin olha para um lado e para o outro."]] },
+      { "q": "Valentin", "f": [["Alors qu'est-ce que tu aimes ?", "Então do que você gosta?"]] },
+      { "q": "Rose", "f": [["Les pommes de terre, avec du sel.", "De batata, com sal."]] },
+      { "q": "Valentin", "f": [["D'accord. Mais ici, parle tout bas.", "Tudo bem. Mas aqui, fale baixinho."]] }
+    ],
+    "palavras": [{ "t": "déjeunent", "pt": "almoçam" }, { "t": "dedans", "pt": "dentro" }, { "t": "pommes de terre", "pt": "batatas" }, { "t": "sel", "pt": "sal" }, { "t": "tout bas", "pt": "baixinho" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que eles falam?", "o": ["Sobre o trabalho novo de Rose", "Sobre o preço do almoço", "Sobre o que gostam de comer"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que Rose detesta?", "o": ["Batata", "Sal", "Queijo"], "c": 2, "onde": 6 },
+      { "tipo": "conclusao", "q": "Por que Valentin pede para ela falar baixo?", "o": ["Rose fala muito alto no trabalho", "Ele está com dor de cabeça", "Ali o queijo é o orgulho do lugar"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "gostos-a1-02", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "dialogo",
+    "titulo": "Un bain en janvier", "titulo_pt": "Um banho de mar em janeiro", "lugar": "Saint-Malo", "nomes": ["Gaël", "Julie"],
+    "vozes": { "Gaël": "m", "Julie": "f" },
+    "paragrafos": [
+      { "f": [["C'est janvier, sur la plage de Saint-Malo.", "É janeiro, na praia de Saint-Malo."]] },
+      { "q": "Gaël", "f": [["J'adore nager l'hiver !", "Eu adoro nadar no inverno!"], ["Tu viens ?", "Vem?"]] },
+      { "q": "Julie", "f": [["Non, merci. Je déteste l'eau froide.", "Não, obrigada. Detesto água fria."]] },
+      { "q": "Gaël", "f": [["Alors pourquoi tu es là ?", "Então por que você está aqui?"]] },
+      { "q": "Julie", "f": [["J'aime bien regarder.", "Eu gosto de olhar."], ["Et j'aime ton courage.", "E gosto da sua coragem."]] },
+      { "f": [["Gaël court dans la mer et crie.", "Gaël corre para o mar e grita."], ["Il nage deux minutes.", "Ele nada dois minutos."], ["Puis il revient, tout rouge.", "Depois volta, todo vermelho."]] },
+      { "q": "Gaël", "f": [["Ma serviette, vite !", "Minha toalha, rápido!"]] },
+      { "q": "Julie", "f": [["Attends. J'aime beaucoup ta serviette.", "Espere. Gosto muito da sua toalha."], ["Elle est sur mes épaules.", "Ela está nos meus ombros."]] }
+    ],
+    "palavras": [{ "t": "nager", "pt": "nadar" }, { "t": "court", "pt": "corre" }, { "t": "revient", "pt": "volta" }, { "t": "serviette", "pt": "toalha" }, { "t": "épaules", "pt": "ombros" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Do que Gaël gosta?", "o": ["De correr na areia", "De nadar no inverno", "De pescar no mar"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que Julie detesta?", "o": ["A praia", "O mês de janeiro", "A água fria"], "c": 2, "onde": 3 },
+      { "tipo": "conclusao", "q": "Por que a toalha demora a voltar para Gaël?", "o": ["Julie está usando a toalha", "Ela ficou em casa", "O vento levou a toalha"], "c": 0, "onde": 12 }
+    ]
+  },
+  {
+    "id": "gostos-a1-03", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "dialogo",
+    "titulo": "La valse de monsieur Georges", "titulo_pt": "A valsa do seu Georges", "lugar": "Nice", "nomes": ["Georges"],
+    "vozes": { "professeure": "f", "Georges": "m" },
+    "paragrafos": [
+      { "f": [["Monsieur Georges entre dans une école de musique.", "Seu Georges entra numa escola de música."]] },
+      { "q": "professeure", "f": [["Bonjour ! Vous aimez la guitare ?", "Bom dia! O senhor gosta de violão?"]] },
+      { "q": "Georges", "f": [["Non, pas beaucoup.", "Não, não muito."]] },
+      { "q": "professeure", "f": [["Le violon, alors ?", "E o violino, então?"]] },
+      { "q": "Georges", "f": [["Ah non, je déteste le violon.", "Ah, não, detesto violino."]] },
+      { "q": "professeure", "f": [["La flûte ? Le tambour ?", "A flauta? O tambor?"]] },
+      { "q": "Georges", "f": [["Non et non.", "Não e não."]] },
+      { "q": "professeure", "f": [["Mais qu'est-ce que vous aimez ?", "Mas do que o senhor gosta, então?"]] },
+      { "q": "Georges", "f": [["J'aime ma femme.", "Eu gosto da minha esposa."], ["Et elle adore les valses au piano.", "E ela adora valsa no piano."]] },
+      { "f": [["La professeure ouvre le piano sans un mot.", "A professora abre o piano sem dizer nada."]] }
+    ],
+    "palavras": [{ "t": "violon", "pt": "violino" }, { "t": "tambour", "pt": "tambor" }, { "t": "femme", "pt": "esposa" }, { "t": "valses", "pt": "valsas" }, { "t": "ouvre", "pt": "abre" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde o Georges está?", "o": ["Num show na praça", "Numa loja de discos", "Numa escola de música"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "Que instrumento ele diz que detesta?", "o": ["O violão", "O violino", "O piano"], "c": 1, "onde": 4 },
+      { "tipo": "conclusao", "q": "Por que ele vai tocar piano?", "o": ["Sempre gostou de piano", "Para tocar o que a esposa adora", "A professora só ensina piano"], "c": 1, "onde": 9 }
+    ]
+  },
+  {
+    "id": "gostos-a1-04", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "cena",
+    "titulo": "Devant le poissonnier", "titulo_pt": "Na frente do peixeiro", "lugar": "Ajaccio", "nomes": ["Sandrine", "Hadrien"],
+    "vozes": { "Sandrine": "f", "Hadrien": "m" },
+    "paragrafos": [
+      { "f": [["Sandrine fait le marché à Ajaccio avec son fils.", "Sandrine faz a feira em Ajaccio com o filho."], ["Hadrien a huit ans et déteste le poisson.", "Hadrien tem oito anos e detesta peixe."]] },
+      { "f": [["Mais devant le poissonnier, il ne bouge plus.", "Mas na frente do peixeiro ele não se mexe mais."], ["Il regarde un grand poulpe violet.", "Ele olha um polvo grande e roxo."]] },
+      { "q": "Hadrien", "f": [["Maman, j'aime beaucoup !", "Mãe, gosto muito!"]] },
+      { "q": "Sandrine", "f": [["Tu aimes le poulpe ? Pour manger ?", "Você gosta de polvo? Para comer?"]] },
+      { "q": "Hadrien", "f": [["Non ! Pour regarder.", "Não! Para olhar."], ["Il a des yeux très gentils.", "Ele tem uns olhos muito bonzinhos."]] },
+      { "f": [["Sandrine préfère les anchois et achète un sac.", "Sandrine prefere anchova e compra um saquinho."]] },
+      { "q": "Hadrien", "f": [["Les anchois aussi ont des yeux, maman.", "As anchovas também têm olhos, mãe."]] }
+    ],
+    "palavras": [{ "t": "poissonnier", "pt": "peixeiro" }, { "t": "poulpe", "pt": "polvo" }, { "t": "bouge", "pt": "se mexe" }, { "t": "gentils", "pt": "bonzinhos" }, { "t": "anchois", "pt": "anchovas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde Sandrine e Hadrien estão?", "o": ["Na feira", "No aquário", "No restaurante"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Por que o menino gosta do polvo?", "o": ["Para olhar para ele", "Pelo sabor", "Porque é barato"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "O que Hadrien dá a entender no fim?", "o": ["Que a mãe devia ter pena da anchova", "Que quer provar a anchova", "Que o polvo é mais caro"], "c": 0, "onde": 9 }
+    ]
+  },
+  {
+    "id": "gostos-a1-05", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "cena",
+    "titulo": "Le taxi qui chante", "titulo_pt": "O táxi que canta", "lugar": "Abidjan", "nomes": ["Mamadou"],
+    "vozes": { "chauffeur": "m", "Mamadou": "m" },
+    "paragrafos": [
+      { "f": [["À Abidjan, Mamadou monte dans un woro-woro.", "Em Abidjan, Mamadou entra num woro-woro."], ["C'est un taxi pour plusieurs personnes.", "É um táxi para várias pessoas."]] },
+      { "f": [["Le chauffeur adore les vieilles chansons.", "O motorista adora música antiga."], ["La radio est très forte.", "O rádio está muito alto."]] },
+      { "q": "Mamadou", "f": [["Moi, je préfère le silence, grand frère.", "Eu prefiro silêncio, meu irmão."]] },
+      { "q": "chauffeur", "f": [["Le silence ? Dans mon taxi ?", "Silêncio? No meu táxi?"], ["Tu n'aimes pas cette chanson ?", "Você não gosta dessa música?"]] },
+      { "f": [["Il y a trois femmes à côté.", "Tem três mulheres do lado."], ["Elles chantent avec le chauffeur.", "Elas cantam junto com o motorista."]] },
+      { "f": [["Au Plateau, Mamadou doit descendre.", "No Plateau, Mamadou tem que descer."], ["Il ne descend pas.", "Ele não desce."], ["Il chante le dernier refrain plus fort qu'elles.", "Ele canta o último refrão mais alto que elas."]] }
+    ],
+    "palavras": [{ "t": "chauffeur", "pt": "motorista" }, { "t": "chansons", "pt": "canções" }, { "t": "grand frère", "pt": "meu irmão" }, { "t": "descendre", "pt": "descer" }, { "t": "refrain", "pt": "refrão" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde acontece a cena?", "o": ["Num ônibus de viagem", "Num táxi coletivo", "Num show ao ar livre"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que Mamadou diz que prefere?", "o": ["As músicas antigas", "O silêncio", "O rádio bem alto"], "c": 1, "onde": 4 },
+      { "tipo": "conclusao", "q": "Por que Mamadou não desce no Plateau?", "o": ["O táxi não para lá", "Ele quer terminar de cantar", "O motorista está bravo"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "gostos-a1-06", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "mensagem",
+    "titulo": "Avant ton arrivée", "titulo_pt": "Antes de você chegar", "lugar": "Clermont-Ferrand", "nomes": ["Claire"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Coucou !", "Oi!"], ["Tu vas dormir chez moi vendredi, à Clermont.", "Você vai dormir na minha casa na sexta, em Clermont."]] },
+      { "f": [["J'ai des questions.", "Tenho umas perguntas."], ["Tu aimes la soupe ?", "Você gosta de sopa?"], ["Tu préfères le thé ou le café ?", "Prefere chá ou café?"]] },
+      { "f": [["Moi, j'adore les matins calmes.", "Eu adoro manhãs tranquilas."], ["Je déteste le réveil avant huit heures.", "Detesto despertador antes das oito."]] },
+      { "f": [["Dernière question, très importante.", "Última pergunta, muito importante."], ["Tu aimes les chats ?", "Você gosta de gato?"], ["J'ai trois gros chats.", "Tenho três gatos gordos."]] },
+      { "f": [["Tu détestes les chats ? Alors il y a un problème.", "Você detesta gato? Então temos um problema."], ["Le lit des invités est à eux.", "A cama das visitas é deles."]] },
+      { "f": [["Bisous, Claire", "Beijos, Claire"]] }
+    ],
+    "palavras": [{ "t": "réveil", "pt": "despertador" }, { "t": "gros", "pt": "gordos" }, { "t": "lit", "pt": "cama" }, { "t": "invités", "pt": "visitas" }, { "t": "bisous", "pt": "beijos" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Claire escreve?", "o": ["Para cancelar a visita", "Para vender um gato", "Para saber os gostos da visita"], "c": 2, "onde": 2 },
+      { "tipo": "detalhe", "q": "O que Claire detesta?", "o": ["Acordar cedo com despertador", "Café", "Sopa"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "Qual é o problema para quem não gosta de gato?", "o": ["Os gatos fazem barulho na rua", "Vai ter que dividir a cama com eles", "Claire não vai fazer sopa"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "gostos-a1-07", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "anuncio",
+    "titulo": "Chambre à louer", "titulo_pt": "Quarto para alugar", "lugar": "Un village", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Une chambre est à louer dans notre maison.", "Tem um quarto para alugar na nossa casa."], ["Le prix est de 310 euros par mois.", "O preço é 310 euros por mês."]] },
+      { "f": [["Nous sommes trois : une infirmière, un boulanger et un étudiant.", "Somos três: uma enfermeira, um padeiro e um estudante."]] },
+      { "f": [["Nous aimons le jardin et les grands repas.", "Gostamos do quintal e de refeições demoradas."], ["Nous adorons les jeux de cartes.", "Adoramos jogo de cartas."]] },
+      { "f": [["Nous détestons la télé à minuit.", "Detestamos televisão à meia-noite."]] },
+      { "f": [["Attention : le boulanger commence à trois heures.", "Atenção: o padeiro começa às três da manhã."], ["Il aime chanter sous la douche.", "Ele gosta de cantar no chuveiro."]] },
+      { "f": [["Vous détestez la vaisselle ?", "Você detesta lavar louça?"], ["Nous aussi.", "Nós também."], ["Il y a un calendrier sur le frigo.", "Tem um calendário na geladeira."]] }
+    ],
+    "palavras": [{ "t": "louer", "pt": "alugar" }, { "t": "infirmière", "pt": "enfermeira" }, { "t": "repas", "pt": "refeições" }, { "t": "vaisselle", "pt": "louça" }, { "t": "douche", "pt": "chuveiro" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que serve este texto?", "o": ["Para vender uma casa", "Para alugar um quarto", "Para contratar um padeiro"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que os moradores detestam?", "o": ["O quintal", "Jogo de cartas", "Televisão à meia-noite"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que quer dizer o calendário na geladeira?", "o": ["O aluguel muda todo mês", "Todos se revezam na louça", "O padeiro anota quando canta"], "c": 1, "onde": 10 }
+    ]
+  },
+  {
+    "id": "gostos-a1-08", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "entrevista",
+    "titulo": "L'homme du cinéma", "titulo_pt": "O homem do cinema", "lugar": "Avignon", "nomes": ["Firmin"],
+    "vozes": { "élève": "f", "Firmin": "m" },
+    "paragrafos": [
+      { "f": [["Une élève interroge Firmin, gardien d'un cinéma.", "Uma aluna entrevista Firmin, porteiro de um cinema."]] },
+      { "q": "élève", "f": [["Vous aimez votre travail ?", "O senhor gosta do seu trabalho?"]] },
+      { "q": "Firmin", "f": [["Oui, beaucoup.", "Gosto muito."]] },
+      { "q": "élève", "f": [["Vous préférez les films drôles ou tristes ?", "Prefere filme engraçado ou triste?"]] },
+      { "q": "Firmin", "f": [["Je ne regarde pas les films.", "Eu não vejo os filmes."]] },
+      { "q": "élève", "f": [["Alors qu'est-ce que vous aimez ?", "Então do que o senhor gosta?"]] },
+      { "q": "Firmin", "f": [["J'aime les gens à la sortie.", "Gosto das pessoas na saída."], ["Certains ont les joues mouillées.", "Tem gente de bochecha molhada."], ["Il y a des amis qui discutent.", "Tem amigos que discutem."]] },
+      { "q": "élève", "f": [["Et qu'est-ce que vous détestez ?", "E o que o senhor detesta?"]] },
+      { "q": "Firmin", "f": [["Réveiller le monsieur du dernier rang.", "Acordar o senhor da última fileira."], ["C'est mon ancien professeur.", "Ele foi meu professor."]] }
+    ],
+    "palavras": [{ "t": "gardien", "pt": "porteiro" }, { "t": "sortie", "pt": "saída" }, { "t": "joues", "pt": "bochechas" }, { "t": "mouillées", "pt": "molhadas" }, { "t": "rang", "pt": "fileira" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quem é Firmin?", "o": ["Um ator de cinema", "O porteiro de um cinema", "Um aluno da escola"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Do que ele gosta no trabalho?", "o": ["Dos filmes tristes", "De dormir na última fileira", "De ver as pessoas saindo"], "c": 2, "onde": 6 },
+      { "tipo": "conclusao", "q": "Por que é chato acordar aquele homem?", "o": ["Ele é o dono do cinema", "Ele reclama do preço", "Firmin já foi aluno dele"], "c": 2, "onde": 11 }
+    ]
+  }
+]

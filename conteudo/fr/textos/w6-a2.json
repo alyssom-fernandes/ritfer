@@ -1,0 +1,344 @@
+[
+  {
+    "id": "viagem-a2-01", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "dialogo",
+    "titulo": "L'adresse en photo", "titulo_pt": "O endereço em foto", "lugar": "Nice", "nomes": ["Isadora"],
+    "vozes": { "policier": "m", "Isadora": "f" },
+    "paragrafos": [
+      { "f": [["À l'aéroport de Nice, un policier ouvre le passeport d'Isadora.", "No aeroporto de Nice, um policial abre o passaporte da Isadora."]] },
+      { "q": "policier", "f": [["Vous venez pour le travail ou pour les vacances ?", "Veio a trabalho ou de férias?"]] },
+      { "q": "Isadora", "f": [["Pour les vacances. Je reste trois semaines.", "De férias. Vou ficar três semanas."]] },
+      { "q": "policier", "f": [["Vous avez un billet de retour ?", "A senhora tem passagem de volta?"]] },
+      { "q": "Isadora", "f": [["Oui, le voilà, pour le 22.", "Tenho, está aqui, para o dia 22."]] },
+      { "q": "policier", "f": [["Et vous allez dormir où ?", "E vai dormir onde?"]] },
+      { "q": "Isadora", "f": [["Chez mon amie, mais je n'ai pas son adresse écrite.", "Na casa da minha amiga, mas não tenho o endereço anotado."], ["J'ai seulement une photo de sa porte.", "Só tenho uma foto da porta dela."]] },
+      { "f": [["Sur la photo, il y a une porte bleue et un citronnier.", "Na foto tem uma porta azul e um limoeiro."], ["Le policier la regarde longtemps.", "O policial fica um bom tempo olhando."]] },
+      { "q": "policier", "f": [["Je la connais, cette porte.", "Essa porta eu conheço."], ["C'est en face de chez ma mère, rue Barla.", "É em frente à casa da minha mãe, na rue Barla."]] },
+      { "q": "Isadora", "f": [["Vraiment ? Alors je peux passer ?", "Sério? Então posso passar?"]] },
+      { "q": "policier", "f": [["Oui. Mais dites à votre amie de vider sa boîte aux lettres.", "Pode. Mas fale para a sua amiga esvaziar a caixa de correio."], ["Elle déborde depuis lundi.", "Está transbordando desde segunda."]] }
+    ],
+    "palavras": [{ "t": "billet de retour", "pt": "passagem de volta" }, { "t": "citronnier", "pt": "limoeiro" }, { "t": "en face", "pt": "em frente" }, { "t": "vider", "pt": "esvaziar" }, { "t": "boîte aux lettres", "pt": "caixa de correio" }, { "t": "déborde", "pt": "transborda" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde acontece a conversa?", "o": ["Na recepção de um hotel", "Na porta da casa da amiga", "No controle de passaporte do aeroporto"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que a Isadora tem no lugar do endereço?", "o": ["Uma foto da porta", "O telefone da amiga", "Uma carta antiga"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "Como o policial sabe da caixa de correio?", "o": ["A amiga ligou para o aeroporto", "A caixa aparece na foto", "A mãe dele mora em frente"], "c": 2, "onde": 11 }
+    ]
+  },
+  {
+    "id": "viagem-a2-02", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "dialogo",
+    "titulo": "La chambre sans mer", "titulo_pt": "O quarto sem mar", "lugar": "Saint-Malo", "nomes": ["André"],
+    "vozes": { "André": "m", "réceptionniste": "f" },
+    "paragrafos": [
+      { "f": [["André vient d'arriver dans sa chambre et redescend tout de suite.", "André acaba de chegar ao quarto e desce logo em seguida."]] },
+      { "q": "André", "f": [["Excusez-moi, j'ai réservé une chambre avec vue sur la mer.", "Desculpe, eu reservei um quarto com vista para o mar."]] },
+      { "q": "réceptionniste", "f": [["La 14, oui. C'est notre plus belle vue.", "O 14, sim. É a nossa vista mais bonita."]] },
+      { "q": "André", "f": [["Je vois du sable, des rochers et un tracteur.", "Estou vendo areia, pedras e um trator."], ["Il n'y a pas de mer !", "Não tem mar!"]] },
+      { "q": "réceptionniste", "f": [["Ce matin, elle était là.", "Hoje de manhã ele estava lá."], ["Elle est en train de revenir.", "Está voltando."]] },
+      { "q": "André", "f": [["Et elle revient à quelle heure ?", "E volta a que horas?"]] },
+      { "f": [["La jeune femme consulte un petit livret sur le comptoir.", "A moça consulta um livrinho no balcão."]] },
+      { "q": "réceptionniste", "f": [["À dix-neuf heures vingt, sous votre fenêtre.", "Às sete e vinte da noite, embaixo da sua janela."]] },
+      { "q": "André", "f": [["Très bien. Alors je voudrais changer quelque chose.", "Muito bem. Então eu queria mudar uma coisa."], ["Vous pouvez servir le dîner dans la chambre à sept heures ?", "A senhora pode servir o jantar no quarto às sete?"]] },
+      { "q": "réceptionniste", "f": [["Pour regarder la mer arriver ?", "Para ver o mar chegar?"]] },
+      { "q": "André", "f": [["Bien sûr. Je l'ai payée, je veux la voir entrer.", "Claro. Eu paguei por ele, quero ver a entrada."]] }
+    ],
+    "palavras": [{ "t": "vue", "pt": "vista" }, { "t": "sable", "pt": "areia" }, { "t": "rochers", "pt": "pedras" }, { "t": "livret", "pt": "livrinho" }, { "t": "comptoir", "pt": "balcão" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Do que André reclama?", "o": ["O quarto é pequeno demais", "Não vê o mar do quarto", "O jantar chegou atrasado"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "A que horas o mar volta?", "o": ["Às 7h da manhã", "Às 19h20", "À meia-noite"], "c": 1, "onde": 9 },
+      { "tipo": "conclusao", "q": "Por que ele quer jantar no quarto?", "o": ["O restaurante está fechado", "Está cansado da viagem", "Para assistir à maré subindo"], "c": 2, "onde": 13 }
+    ]
+  },
+  {
+    "id": "viagem-a2-03", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "dialogo",
+    "titulo": "La dernière chambre", "titulo_pt": "O último quarto", "lugar": "Avignon", "nomes": ["Charles"],
+    "vozes": { "patronne": "f", "Charles": "m" },
+    "paragrafos": [
+      { "f": [["C'est juillet, le mois du festival.", "É julho, o mês do festival."], ["Charles appelle son septième hôtel.", "Charles liga para o sétimo hotel."]] },
+      { "q": "Charles", "f": [["Bonjour, je voudrais une chambre pour ce soir.", "Boa tarde, eu queria um quarto para hoje."]] },
+      { "q": "patronne", "f": [["Pour ce soir ? En juillet ?", "Para hoje? Em julho?"]] },
+      { "q": "Charles", "f": [["Je sais. Mais j'ai raté mon train et le dernier bus.", "Eu sei. Mas perdi o trem e o último ônibus."]] },
+      { "q": "patronne", "f": [["J'ai une petite chambre, moins chère que les autres.", "Tenho um quartinho, mais barato que os outros."], ["Quarante euros.", "Quarenta euros."]] },
+      { "q": "Charles", "f": [["Je la prends ! Elle a un problème ?", "Fico com ele! Tem algum problema?"]] },
+      { "q": "patronne", "f": [["Elle est juste au-dessus d'un petit théâtre.", "Fica bem em cima de um teatrinho."], ["Le dernier spectacle finit à minuit et demi.", "A última sessão acaba meia-noite e meia."]] },
+      { "q": "Charles", "f": [["On entend tout ?", "Dá para ouvir tudo?"]] },
+      { "q": "patronne", "f": [["Tout. Et il y a un trou dans le plancher, près du lit.", "Tudo. E tem um buraco no assoalho, perto da cama."]] },
+      { "f": [["Charles ne dit rien pendant quelques secondes.", "Charles fica uns segundos sem dizer nada."]] },
+      { "q": "Charles", "f": [["Il est grand comment, le trou ?", "De que tamanho é o buraco?"], ["Je voudrais voir la pièce sans payer deux fois.", "Eu queria ver a peça sem pagar duas vezes."]] }
+    ],
+    "palavras": [{ "t": "raté", "pt": "perdi" }, { "t": "au-dessus", "pt": "em cima" }, { "t": "spectacle", "pt": "espetáculo" }, { "t": "trou", "pt": "buraco" }, { "t": "plancher", "pt": "assoalho" }, { "t": "pièce", "pt": "peça" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Charles está procurando?", "o": ["Um lugar para dormir", "Um ingresso para o festival", "Um ônibus para a cidade"], "c": 0, "onde": 2 },
+      { "tipo": "detalhe", "q": "Onde fica o quarto oferecido?", "o": ["Ao lado da estação", "Embaixo de um bar", "Em cima de um teatro"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "Como ele pensa em aproveitar o defeito do quarto?", "o": ["Vai pedir um desconto maior", "Vai assistir à peça pelo buraco", "Vai dormir depois da sessão"], "c": 1, "onde": 14 }
+    ]
+  },
+  {
+    "id": "viagem-a2-04", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "relato",
+    "titulo": "Deux hôtels Bellevue", "titulo_pt": "Dois hotéis Bellevue", "lugar": "Ajaccio", "nomes": ["Francine"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Francine est arrivée à Ajaccio par le bateau du soir.", "Francine chegou a Ajaccio no barco da noite."], ["Elle a pris un taxi et elle a dit : “Hôtel Bellevue.”", "Pegou um táxi e disse: “Hotel Bellevue.”"]] },
+      { "f": [["Le chauffeur a roulé quarante minutes dans la montagne.", "O motorista rodou quarenta minutos pela montanha."], ["À l'arrivée, il y avait une maison avec trois chambres et des chèvres.", "Na chegada havia uma casa com três quartos e umas cabras."]] },
+      { "f": [["La patronne a cherché son nom dans un grand cahier.", "A dona procurou o nome dela num cadernão."], ["Il n'était pas là.", "Não estava lá."]] },
+      { "f": [["“Vous avez réservé à l'autre Bellevue, près du port”, a dit la femme.", "“A senhora reservou no outro Bellevue, perto do porto”, disse a mulher."], ["“Il est tard. Vous mangez d'abord, on discute après.”", "“Está tarde. Primeiro a senhora come, depois a gente conversa.”"]] },
+      { "f": [["Francine a mangé une soupe et du pain aux olives.", "Francine tomou uma sopa e comeu pão com azeitona."], ["Sa chambre était plus petite que sur les photos de l'autre hôtel.", "O quarto era menor que o das fotos do outro hotel."], ["Mais, le matin, on voyait toute la vallée.", "Mas de manhã dava para ver o vale inteiro."]] },
+      { "f": [["Elle vient d'appeler l'hôtel du port.", "Ela acaba de ligar para o hotel do porto."], ["Elle a annulé deux nuits sur trois.", "Cancelou duas das três noites."]] }
+    ],
+    "palavras": [{ "t": "roulé", "pt": "rodou" }, { "t": "chèvres", "pt": "cabras" }, { "t": "patronne", "pt": "dona" }, { "t": "cahier", "pt": "caderno" }, { "t": "d'abord", "pt": "primeiro" }, { "t": "vallée", "pt": "vale" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que aconteceu com Francine?", "o": ["Perdeu o barco da noite", "Ficou sem lugar para comer", "Foi parar no hotel errado"], "c": 2, "onde": 6 },
+      { "tipo": "detalhe", "q": "O que havia na casa onde ela chegou?", "o": ["Três quartos e cabras", "Um porto e muitos barcos", "Um restaurante cheio"], "c": 0, "onde": 3 },
+      { "tipo": "conclusao", "q": "Por que ela cancela duas noites no outro hotel?", "o": ["O hotel do porto aumentou o preço", "O táxi não passa na montanha", "Quer ficar mais tempo na montanha"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "viagem-a2-05", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "cena",
+    "titulo": "Le petit train du volcan", "titulo_pt": "O trenzinho do vulcão", "lugar": "Clermont-Ferrand", "nomes": ["Bastien"],
+    "vozes": { "employée": "f", "Bastien": "m" },
+    "paragrafos": [
+      { "f": [["Bastien est devant le petit train qui monte au puy de Dôme.", "Bastien está em frente ao trenzinho que sobe o puy de Dôme."], ["Il montre sa réservation à l'employée.", "Ele mostra a reserva à funcionária."]] },
+      { "q": "employée", "f": [["Monsieur, ce billet est pour demain.", "Senhor, essa passagem é para amanhã."]] },
+      { "q": "Bastien", "f": [["Demain ? Mais demain, je suis à Lyon !", "Amanhã? Mas amanhã eu estou em Lyon!"]] },
+      { "q": "employée", "f": [["Aujourd'hui, le train est complet.", "Hoje o trem está lotado."]] },
+      { "f": [["Il a regardé la montagne, puis ses chaussures de ville.", "Ele olhou a montanha, depois os sapatos sociais."], ["À pied, c'était impossible.", "A pé era impossível."]] },
+      { "q": "Bastien", "f": [["J'ai traversé la moitié de la France pour voir ces volcans.", "Atravessei meia França para ver esses vulcões."], ["Il n'y a vraiment rien ?", "Não tem nada mesmo?"]] },
+      { "f": [["La femme a parlé avec un homme en gilet orange.", "A mulher falou com um homem de colete laranja."], ["L'homme a haussé les épaules et il a fait oui.", "O homem deu de ombros e fez que sim."]] },
+      { "q": "employée", "f": [["Il reste une place, mais elle n'est pas confortable.", "Sobrou um lugar, mas não é confortável."], ["C'est à côté du conducteur.", "É do lado do condutor."]] },
+      { "f": [["Bastien est monté sans attendre la fin de la phrase.", "Bastien subiu sem esperar o fim da frase."], ["Il avait la plus belle vue de tout le train.", "Ele tinha a vista mais bonita do trem inteiro."]] }
+    ],
+    "palavras": [{ "t": "complet", "pt": "lotado" }, { "t": "chaussures de ville", "pt": "sapatos sociais" }, { "t": "gilet", "pt": "colete" }, { "t": "haussé les épaules", "pt": "deu de ombros" }, { "t": "conducteur", "pt": "condutor" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema da reserva?", "o": ["Está no nome de outra pessoa", "Não foi paga", "Está com a data errada"], "c": 2, "onde": 2 },
+      { "tipo": "detalhe", "q": "Por que ele não sobe a pé?", "o": ["O caminho está fechado", "Está de sapato social", "Está começando a nevar"], "c": 1, "onde": 5 },
+      { "tipo": "conclusao", "q": "No fim, o que ele ganha com o erro?", "o": ["A melhor vista do trem", "A passagem de graça", "Um passeio em Lyon"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "viagem-a2-06", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "carta",
+    "titulo": "Votre chambre du mois d'août", "titulo_pt": "Seu quarto de agosto", "lugar": "Un village", "nomes": ["Marthe"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Chère madame Marthe,", "Prezada dona Marthe,"], ["vous avez réservé la chambre 4, comme chaque été.", "a senhora reservou o quarto 4, como todo verão."]] },
+      { "f": [["Malheureusement, le toit a pris l'eau en mai.", "Infelizmente, entrou água pelo telhado em maio."], ["Les ouvriers sont encore en train de le réparer.", "Os operários ainda estão consertando."]] },
+      { "f": [["Je peux vous proposer la chambre 1, au même prix.", "Posso lhe oferecer o quarto 1, pelo mesmo preço."], ["Elle est plus grande et elle a une baignoire.", "É maior e tem banheira."]] },
+      { "f": [["Mais je préfère vous le dire tout de suite.", "Mas prefiro avisar desde já."], ["Elle est juste au-dessus de la boulangerie de mon frère.", "Fica bem em cima da padaria do meu irmão."], ["Il commence à pétrir à quatre heures, avec la radio.", "Ele começa a sovar a massa às quatro, com o rádio ligado."]] },
+      { "f": [["Pour cette raison, votre petit-déjeuner va être gratuit.", "Por isso, o seu café da manhã vai sair de graça."], ["Mon frère vous monte les premiers croissants à cinq heures.", "Meu irmão leva os primeiros croissants para a senhora às cinco."]] },
+      { "f": [["Vous pouvez aussi choisir la chambre 2, calme et sans croissants.", "A senhora também pode escolher o quarto 2, silencioso e sem croissants."], ["Dites-moi avant vendredi.", "Me avise antes de sexta."]] }
+    ],
+    "palavras": [{ "t": "toit", "pt": "telhado" }, { "t": "ouvriers", "pt": "operários" }, { "t": "baignoire", "pt": "banheira" }, { "t": "pétrir", "pt": "sovar" }, { "t": "monte", "pt": "leva para cima" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que o hotel escreve à Marthe?", "o": ["O preço do verão aumentou", "O quarto de sempre está em obra", "A reserva dela foi cancelada"], "c": 1, "onde": 3 },
+      { "tipo": "detalhe", "q": "O que há debaixo do quarto 1?", "o": ["A oficina dos operários", "A padaria do irmão", "A cozinha do hotel"], "c": 1, "onde": 7 },
+      { "tipo": "conclusao", "q": "Por que o café da manhã sairia de graça?", "o": ["Ela é cliente antiga", "A banheira está quebrada", "Para compensar o barulho cedo"], "c": 2, "onde": 9 }
+    ]
+  },
+  {
+    "id": "viagem-a2-07", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "aviso",
+    "titulo": "Auberge des Remparts", "titulo_pt": "Albergue das Muralhas", "lugar": "Saint-Malo", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Bienvenue à l'auberge !", "Bem-vindos ao albergue!"], ["Voici quelques informations pour votre séjour.", "Seguem algumas informações para a sua estadia."]] },
+      { "f": [["L'arrivée est possible à partir de seize heures.", "A entrada é a partir das quatro da tarde."], ["Vous devez libérer la chambre avant onze heures.", "O quarto precisa ser liberado antes das onze."]] },
+      { "f": [["Vous avez réservé sur internet ?", "Reservou pela internet?"], ["Montrez une pièce d'identité à la réception.", "Mostre um documento na recepção."]] },
+      { "f": [["La porte ferme à une heure du matin.", "A porta fecha à uma da manhã."], ["Vous rentrez plus tard ? Demandez le code avant de sortir.", "Vai voltar mais tarde? Peça o código antes de sair."]] },
+      { "f": [["La douche chaude marche mieux le matin que le soir.", "O chuveiro quente funciona melhor de manhã que à noite."], ["Les draps sont compris, les serviettes coûtent deux euros.", "A roupa de cama está incluída, a toalha custa dois euros."]] },
+      { "f": [["Dernière chose.", "Uma última coisa."], ["Le monsieur en pyjama dans la cuisine n'est pas un client perdu.", "O senhor de pijama na cozinha não é um hóspede perdido."], ["C'est le propriétaire.", "É o dono."], ["Il habite ici depuis trente ans et il fait le café.", "Ele mora aqui há trinta anos e faz o café."]] }
+    ],
+    "palavras": [{ "t": "séjour", "pt": "estadia" }, { "t": "libérer", "pt": "desocupar" }, { "t": "pièce d'identité", "pt": "documento" }, { "t": "draps", "pt": "lençóis" }, { "t": "propriétaire", "pt": "dono" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para quem é este aviso?", "o": ["Para os novos funcionários", "Para os moradores da rua", "Para os hóspedes do albergue"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que fazer para chegar depois da uma?", "o": ["Pedir o código antes de sair", "Acordar o dono", "Pagar dois euros"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "Quem faz o café no albergue?", "o": ["Um hóspede antigo", "O próprio dono, de pijama", "A moça da recepção"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "viagem-a2-08", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "viagem", "genero": "diario",
+    "titulo": "Mes oreilles à la frontière", "titulo_pt": "Minhas orelhas na fronteira", "lugar": "Nice", "nomes": ["Louise", "Donatien"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Journal de Louise, neuf ans.", "Diário da Louise, nove anos."], ["Aujourd'hui, la police de l'aéroport a regardé mes oreilles.", "Hoje a polícia do aeroporto olhou as minhas orelhas."]] },
+      { "f": [["Sur mon passeport, j'ai quatre ans et pas beaucoup de cheveux.", "No meu passaporte eu tenho quatro anos e pouco cabelo."], ["Maintenant, je suis beaucoup plus grande, j'ai des lunettes et une dent en moins.", "Agora estou muito maior, de óculos e com um dente a menos."]] },
+      { "f": [["La policière a regardé la photo, puis moi, puis la photo.", "A policial olhou a foto, depois eu, depois a foto."], ["Elle m'a demandé : “C'est bien toi ?”", "Ela me perguntou: “É você mesma?”"], ["J'ai dit que oui, mais plus petite.", "Eu disse que sim, só que menor."]] },
+      { "f": [["Papa était en train de chercher un vieux carnet avec mes photos.", "Papai estava procurando um caderno velho com as minhas fotos."], ["La dame a souri et elle a dit : “Les oreilles sont les mêmes.”", "A moça sorriu e falou: “As orelhas são as mesmas.”"]] },
+      { "f": [["Après, elle a ouvert le passeport de papa, Donatien.", "Depois ela abriu o passaporte do meu pai, Donatien."], ["Sur sa photo, il n'a pas de barbe et il est très mince.", "Na foto ele não tem barba e está bem magro."]] },
+      { "f": [["Avec lui, elle a mis beaucoup plus longtemps.", "Com ele demorou muito mais."]] }
+    ],
+    "palavras": [{ "t": "oreilles", "pt": "orelhas" }, { "t": "cheveux", "pt": "cabelo" }, { "t": "lunettes", "pt": "óculos" }, { "t": "carnet", "pt": "caderneta" }, { "t": "mince", "pt": "magro" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que Louise escreve?", "o": ["O controle de passaporte no aeroporto", "Uma consulta no médico de ouvido", "Uma sessão de fotos com o pai"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que continua igual na foto dela?", "o": ["O cabelo", "As orelhas", "Os óculos"], "c": 1, "onde": 8 },
+      { "tipo": "conclusao", "q": "Quem a policial teve mais dificuldade de reconhecer?", "o": ["A menina", "O pai, que mudou muito", "Os dois igualmente"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "saude-a2-01", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "dialogo",
+    "titulo": "Un soleil caché", "titulo_pt": "Um sol escondido", "lugar": "Saint-Malo", "nomes": ["Tristan"],
+    "vozes": { "pharmacienne": "f", "Tristan": "m" },
+    "paragrafos": [
+      { "f": [["Tristan entre dans une pharmacie, rouge comme une tomate.", "Tristan entra numa farmácia, vermelho como um tomate."]] },
+      { "q": "Tristan", "f": [["Bonjour, j'ai mal au dos et aux épaules.", "Boa tarde, estou com dor nas costas e nos ombros."], ["Ça brûle beaucoup.", "Está ardendo muito."]] },
+      { "q": "pharmacienne", "f": [["Depuis quand ?", "Desde quando?"]] },
+      { "q": "Tristan", "f": [["Depuis hier soir. Mais il n'y avait pas de soleil !", "Desde ontem à noite. Mas não tinha sol!"], ["Le ciel était tout gris.", "O céu estava todo cinza."]] },
+      { "q": "pharmacienne", "f": [["En Bretagne, le soleil se cache, mais il travaille.", "Na Bretanha o sol se esconde, mas trabalha."]] },
+      { "q": "Tristan", "f": [["Je me suis endormi sur la plage pendant deux heures.", "Eu dormi duas horas na praia."]] },
+      { "q": "pharmacienne", "f": [["Vous avez de la fièvre ? Mal à la tête ?", "Está com febre? Dor de cabeça?"]] },
+      { "q": "Tristan", "f": [["Non, seulement la peau.", "Não, é só a pele."]] },
+      { "q": "pharmacienne", "f": [["Prenez cette crème après-soleil, deux fois par jour.", "Leve este creme pós-sol, duas vezes por dia."], ["Et buvez plus d'eau que d'habitude.", "E beba mais água que de costume."]] },
+      { "q": "Tristan", "f": [["Je voudrais aussi un chapeau.", "Eu também queria um chapéu."]] },
+      { "f": [["Il a payé, il a mis le chapeau et il est sorti.", "Ele pagou, pôs o chapéu e saiu."], ["Dehors, il pleuvait.", "Lá fora estava chovendo."]] }
+    ],
+    "palavras": [{ "t": "brûle", "pt": "arde" }, { "t": "se cache", "pt": "se esconde" }, { "t": "endormi", "pt": "adormeci" }, { "t": "peau", "pt": "pele" }, { "t": "d'habitude", "pt": "de costume" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Tristan tem?", "o": ["Uma queimadura de sol", "Uma gripe com febre", "Uma dor de dente"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Desde quando ele está assim?", "o": ["Desde a manhã", "Desde a semana passada", "Desde a noite anterior"], "c": 2, "onde": 4 },
+      { "tipo": "conclusao", "q": "Qual é a ironia do final?", "o": ["Compra chapéu e encontra chuva", "O chapéu não serve", "A farmácia fecha cedo"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "saude-a2-02", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "dialogo",
+    "titulo": "Le chat et le dos", "titulo_pt": "O gato e as costas", "lugar": "Clermont-Ferrand", "nomes": ["Raoul"],
+    "vozes": { "médecin": "f", "Raoul": "m" },
+    "paragrafos": [
+      { "f": [["Raoul marche lentement jusqu'à la chaise du médecin.", "Raoul anda devagar até a cadeira do consultório."]] },
+      { "q": "médecin", "f": [["Qu'est-ce qui vous arrive ?", "O que o senhor está sentindo?"]] },
+      { "q": "Raoul", "f": [["J'ai mal au dos depuis trois jours.", "Estou com dor nas costas há três dias."], ["Le matin, c'est pire.", "De manhã é pior."]] },
+      { "q": "médecin", "f": [["Vous avez porté quelque chose de lourd ?", "O senhor carregou alguma coisa pesada?"]] },
+      { "q": "Raoul", "f": [["Non, rien.", "Não, nada."]] },
+      { "q": "médecin", "f": [["Vous dormez bien ? Votre lit est bon ?", "Tem dormido bem? Sua cama é boa?"]] },
+      { "q": "Raoul", "f": [["Mon lit est très bon, mais je dors sur le canapé.", "Minha cama é ótima, mas estou dormindo no sofá."]] },
+      { "q": "médecin", "f": [["Pourquoi ?", "Por quê?"]] },
+      { "q": "Raoul", "f": [["Ma voisine est en vacances et je garde son chat.", "Minha vizinha está de férias e eu estou cuidando do gato dela."], ["Il a choisi mon lit.", "Ele escolheu a minha cama."]] },
+      { "f": [["La médecin a posé son stylo et elle a regardé Raoul.", "A médica largou a caneta e olhou para Raoul."]] },
+      { "q": "médecin", "f": [["Je ne vais pas vous donner de médicament.", "Não vou lhe dar remédio."], ["Faites de la marche et fermez la porte de la chambre.", "Faça caminhada e feche a porta do quarto."]] },
+      { "q": "Raoul", "f": [["Il sait ouvrir les portes, docteur.", "Ele sabe abrir porta, doutora."]] }
+    ],
+    "palavras": [{ "t": "pire", "pt": "pior" }, { "t": "lourd", "pt": "pesado" }, { "t": "canapé", "pt": "sofá" }, { "t": "garde", "pt": "cuido" }, { "t": "stylo", "pt": "caneta" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Raoul vai ao consultório?", "o": ["Foi arranhado por um gato", "Não consegue andar de manhã", "Está com dor nas costas"], "c": 2, "onde": 2 },
+      { "tipo": "detalhe", "q": "Onde Raoul está dormindo?", "o": ["No sofá", "Na cama da vizinha", "No chão do quarto"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "Por que o conselho da médica talvez não funcione?", "o": ["Raoul não gosta de caminhar", "A vizinha volta amanhã", "O gato consegue abrir portas"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "saude-a2-03", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "dialogo",
+    "titulo": "Chut, patron", "titulo_pt": "Psiu, chefe", "lugar": "Un village", "nomes": ["Violette"],
+    "vozes": { "patron": "m", "Violette": "f" },
+    "paragrafos": [
+      { "f": [["À sept heures, Violette téléphone au directeur du musée du village.", "Às sete, Violette liga para o diretor do museu do vilarejo."]] },
+      { "q": "patron", "f": [["Allô ? Je n'entends rien.", "Alô? Não estou ouvindo nada."]] },
+      { "q": "Violette", "f": [["C'est Violette. Je n'ai plus de voix.", "É a Violette. Estou sem voz."]] },
+      { "q": "patron", "f": [["Qu'est-ce que vous avez ?", "O que a senhora tem?"]] },
+      { "q": "Violette", "f": [["J'ai mal à la gorge depuis hier et je tousse.", "Estou com dor de garganta desde ontem e tossindo."], ["Aujourd'hui, je ne peux pas faire la visite.", "Hoje não consigo fazer a visita guiada."]] },
+      { "f": [["Le directeur a réfléchi un moment.", "O diretor pensou um momento."], ["Il a baissé la voix.", "Ele baixou a voz."]] },
+      { "q": "patron", "f": [["D'accord. Restez au chaud et buvez du miel avec du citron.", "Tudo bem. Fique agasalhada e tome mel com limão."]] },
+      { "q": "Violette", "f": [["Merci. Et le groupe de dix heures ?", "Obrigada. E o grupo das dez?"]] },
+      { "q": "patron", "f": [["Je vais le prendre moi-même.", "Eu mesmo fico com ele."], ["J'ai oublié quelques dates, mais ils sont très jeunes.", "Esqueci algumas datas, mas eles são bem novinhos."]] },
+      { "q": "Violette", "f": [["Monsieur, pourquoi vous parlez tout bas ?", "Por que o senhor está falando baixinho?"]] },
+      { "q": "patron", "f": [["Je ne sais pas. C'est contagieux.", "Não sei. É contagioso."]] }
+    ],
+    "palavras": [{ "t": "voix", "pt": "voz" }, { "t": "gorge", "pt": "garganta" }, { "t": "tousse", "pt": "tusso" }, { "t": "baissé", "pt": "baixou" }, { "t": "miel", "pt": "mel" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Violette liga?", "o": ["Está sem voz e não vai trabalhar", "Vai chegar atrasada ao museu", "Quer mudar a hora da visita"], "c": 0, "onde": 2 },
+      { "tipo": "detalhe", "q": "Quem vai atender o grupo das dez?", "o": ["Uma colega dela", "Ninguém, foi cancelado", "O próprio diretor"], "c": 2, "onde": 10 },
+      { "tipo": "conclusao", "q": "O que o diretor faz sem perceber?", "o": ["Tosse como ela", "Esquece o nome dela", "Imita o sussurro dela"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "saude-a2-04", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "cena",
+    "titulo": "Un ours à la fontaine", "titulo_pt": "Um urso na fonte", "lugar": "Avignon", "nomes": ["Charles"],
+    "vozes": { "infirmière": "f", "Charles": "m" },
+    "paragrafos": [
+      { "f": [["Il faisait trente-six degrés place de l'Horloge.", "Fazia trinta e seis graus na place de l'Horloge."], ["Charles distribuait des programmes, habillé en ours.", "Charles distribuía programas, fantasiado de urso."], ["Il jouait dans une pièce pour enfants.", "Ele atuava numa peça infantil."]] },
+      { "f": [["À midi, il s'est assis par terre, à côté de la fontaine.", "Ao meio-dia, sentou no chão, do lado da fonte."], ["Une infirmière qui attendait une glace est venue.", "Uma enfermeira que esperava um sorvete foi até lá."]] },
+      { "q": "infirmière", "f": [["Ça ne va pas ?", "Não está bem?"]] },
+      { "q": "Charles", "f": [["J'ai la tête qui tourne et les jambes molles.", "Estou com tontura e com as pernas bambas."]] },
+      { "q": "infirmière", "f": [["Depuis combien de temps vous êtes là-dedans ?", "Há quanto tempo você está aí dentro?"]] },
+      { "q": "Charles", "f": [["Depuis neuf heures du matin.", "Desde as nove da manhã."]] },
+      { "f": [["Elle lui a enlevé la tête de l'ours et lui a donné de l'eau.", "Ela tirou a cabeça do urso dele e lhe deu água."], ["Dix minutes après, il allait mieux.", "Dez minutos depois, estava melhor."]] },
+      { "q": "infirmière", "f": [["Restez à l'ombre jusqu'à ce soir.", "Fique na sombra até o fim da tarde."]] },
+      { "q": "Charles", "f": [["Impossible, le spectacle commence à deux heures.", "Impossível, o espetáculo começa às duas."]] },
+      { "f": [["Il a joué son rôle sans la tête.", "Ele fez o papel sem a cabeça."], ["Les enfants ont dit que c'était le meilleur ours du festival.", "As crianças disseram que foi o melhor urso do festival."]] }
+    ],
+    "palavras": [{ "t": "ours", "pt": "urso" }, { "t": "par terre", "pt": "no chão" }, { "t": "molles", "pt": "bambas" }, { "t": "enlevé", "pt": "tirou" }, { "t": "ombre", "pt": "sombra" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que acontece com Charles?", "o": ["Machuca a perna na fonte", "Passa mal por causa do calor", "Perde a hora do espetáculo"], "c": 1, "onde": 6 },
+      { "tipo": "detalhe", "q": "O que a enfermeira faz primeiro?", "o": ["Compra um sorvete para ele", "Chama uma ambulância", "Tira a cabeça do urso e dá água"], "c": 2, "onde": 9 },
+      { "tipo": "conclusao", "q": "Como ele resolve continuar trabalhando?", "o": ["Atua sem a parte mais quente", "Pede a um colega para substituir", "Muda a peça para a noite"], "c": 0, "onde": 13 }
+    ]
+  },
+  {
+    "id": "saude-a2-05", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "relato",
+    "titulo": "Le nez du chef", "titulo_pt": "O nariz do chefe", "lugar": "Ajaccio", "nomes": ["Marius", "Angèle"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Marius a un petit restaurant dans la vieille ville d'Ajaccio.", "Marius tem um restaurantezinho na parte antiga de Ajaccio."], ["Lundi, il s'est réveillé avec le nez bouché.", "Na segunda, acordou com o nariz entupido."]] },
+      { "f": [["Il n'avait pas de fièvre, mais il ne sentait plus rien.", "Não tinha febre, mas não sentia mais cheiro de nada."], ["Ni l'ail, ni le basilic, ni les oignons.", "Nem o alho, nem o manjericão, nem a cebola."]] },
+      { "f": [["Il a essayé la tisane de sa mère et un bol de soupe très chaude.", "Tentou o chá da mãe e uma tigela de sopa bem quente."], ["Rien.", "Nada."]] },
+      { "f": [["Alors il a demandé à Angèle, la jeune apprentie, de goûter à sa place.", "Então pediu à Angèle, a aprendiz novinha, para provar no lugar dele."], ["Angèle mettait moins de sel que lui et plus de citron.", "A Angèle punha menos sal que ele e mais limão."]] },
+      { "f": [["Pendant quatre jours, Marius a fait la cuisine et elle a décidé.", "Durante quatro dias, Marius cozinhou e ela decidiu."], ["Les clients étaient contents.", "Os clientes estavam contentes."], ["L'un d'eux lui a dit : “C'est meilleur que d'habitude, chef !”", "Um deles disse: “Está melhor que de costume, chef!”"]] },
+      { "f": [["Vendredi, son nez allait beaucoup mieux.", "Na sexta, o nariz dele já estava bem melhor."], ["Il n'a rien dit à Angèle : officiellement, il est toujours enrhumé.", "Ele não contou nada à Angèle: oficialmente, continua resfriado."]] }
+    ],
+    "palavras": [{ "t": "bouché", "pt": "entupido" }, { "t": "ail", "pt": "alho" }, { "t": "tisane", "pt": "chá de ervas" }, { "t": "goûter", "pt": "provar" }, { "t": "enrhumé", "pt": "resfriado" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema de Marius?", "o": ["Está com febre alta e não trabalha", "Cortou a mão na cozinha", "Não sente cheiro por causa do resfriado"], "c": 2, "onde": 2 },
+      { "tipo": "detalhe", "q": "Quem passa a provar a comida?", "o": ["A aprendiz", "A mãe dele", "Um cliente"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "Por que ele finge que ainda está doente?", "o": ["Para ela continuar temperando", "Para descansar mais um pouco", "Para não pagar a Angèle"], "c": 0, "onde": 12 }
+    ]
+  },
+  {
+    "id": "saude-a2-06", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "mensagem",
+    "titulo": "Trois parts de fiadone", "titulo_pt": "Três pedaços de fiadone", "lugar": "Ajaccio", "nomes": ["Julie"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Coucou, petite sœur.", "Oi, maninha."], ["Je suis au lit avec mal au ventre depuis ce matin.", "Estou de cama com dor de barriga desde hoje cedo."]] },
+      { "f": [["J'ai aussi un peu envie de vomir, mais je n'ai pas de fièvre.", "Estou um pouco enjoada também, mas sem febre."]] },
+      { "f": [["Hier, à la fête du quartier, il y avait le fiadone au brocciu.", "Ontem, na festa do bairro, tinha fiadone de brocciu."], ["J'ai mangé une part, et après deux autres.", "Comi um pedaço, e depois mais dois."], ["Il faisait très chaud et il était au soleil.", "Fazia muito calor e ele estava no sol."]] },
+      { "f": [["Tu te souviens de la tisane de mamie pour l'estomac ?", "Você lembra o chá da vovó para o estômago?"], ["C'était avec de la menthe ou avec de la verveine ?", "Era com hortelã ou com erva-cidreira?"]] },
+      { "f": [["Réponds-moi vite, je suis en train de tourner dans le lit.", "Me responde logo, estou rolando na cama."]] },
+      { "f": [["Et surtout, ne dis rien à maman.", "E principalmente: não conta nada para a mamãe."], ["C'est elle qui a fait le fiadone.", "Foi ela que fez o fiadone."], ["Julie", "Julie"]] }
+    ],
+    "palavras": [{ "t": "ventre", "pt": "barriga" }, { "t": "envie de vomir", "pt": "enjoo" }, { "t": "part", "pt": "pedaço" }, { "t": "mamie", "pt": "vovó" }, { "t": "verveine", "pt": "erva-cidreira" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Julie escreve à irmã?", "o": ["Quer a receita do fiadone", "Está mal da barriga e quer ajuda", "Vai convidá-la para a festa"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "Quantos pedaços de doce ela comeu?", "o": ["Três", "Um", "Seis"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "Por que a mãe não pode saber?", "o": ["Ela proibiu a festa", "Ela é médica e brigaria", "Ficaria chateada: o doce era dela"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "saude-a2-07", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "aviso",
+    "titulo": "Cabinet ouvert, docteur muet", "titulo_pt": "Consultório aberto, médico mudo", "lugar": "Un village", "nomes": ["Domitille"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Chers patients, le cabinet reste ouvert cette semaine.", "Caros pacientes, o consultório continua aberto esta semana."]] },
+      { "f": [["Mais le docteur a perdu sa voix à la fête du village.", "Mas o doutor perdeu a voz na festa do vilarejo."], ["Il a trop chanté.", "Ele cantou demais."]] },
+      { "f": [["Il peut vous écouter, mais il va répondre par écrit.", "Ele consegue ouvir, mas vai responder por escrito."]] },
+      { "f": [["Avant d'entrer, préparez vos réponses :", "Antes de entrar, preparem as respostas:"], ["Où avez-vous mal ?", "Onde dói?"], ["Depuis quand ?", "Desde quando?"], ["Avez-vous de la fièvre ?", "Está com febre?"], ["Vous prenez déjà un médicament ?", "Já está tomando algum remédio?"]] },
+      { "f": [["Les personnes qui ne lisent pas son écriture peuvent appeler madame Domitille.", "Quem não conseguir ler a letra dele pode chamar a dona Domitille."], ["Elle la comprend depuis vingt ans.", "Há vinte anos ela entende essa letra."]] },
+      { "f": [["Merci de ne pas lui demander de chanter.", "Por favor, não peçam para ele cantar."], ["Il dit oui à chaque fois.", "Ele topa todas as vezes."]] }
+    ],
+    "palavras": [{ "t": "cabinet", "pt": "consultório" }, { "t": "voix", "pt": "voz" }, { "t": "par écrit", "pt": "por escrito" }, { "t": "écriture", "pt": "letra" }, { "t": "à chaque fois", "pt": "toda vez" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que o aviso comunica?", "o": ["O consultório fecha por uma semana", "Haverá uma festa no consultório", "O médico atende, mas sem falar"], "c": 2, "onde": 3 },
+      { "tipo": "detalhe", "q": "Como o médico perdeu a voz?", "o": ["Cantou demais na festa", "Pegou um resfriado forte", "Falou com pacientes demais"], "c": 0, "onde": 2 },
+      { "tipo": "conclusao", "q": "Por que não se deve pedir que ele cante?", "o": ["Ele canta muito mal", "A dona Domitille não gosta", "Ele aceita e piora a voz"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "saude-a2-08", "nivel": "A2", "tema": "viagem-e-cultura", "capacidade": "saude", "genero": "diario",
+    "titulo": "Le hoquet", "titulo_pt": "O soluço", "lugar": "Nice", "nomes": ["Bénédicte"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Journal de Bénédicte, mardi.", "Diário da Bénédicte, terça."], ["J'ai le hoquet depuis huit heures du matin.", "Estou com soluço desde as oito da manhã."]] },
+      { "f": [["Ce n'est pas grave, mais c'est très fatigant.", "Não é grave, mas cansa muito."], ["J'ai bu un grand verre d'eau, la tête en bas.", "Bebi um copo grande de água de cabeça para baixo."], ["J'ai retenu ma respiration jusqu'à devenir violette.", "Prendi a respiração até ficar roxa."]] },
+      { "f": [["La voisine m'a proposé de manger une cuillère de sucre.", "A vizinha sugeriu comer uma colher de açúcar."], ["Le facteur m'a conseillé de penser à sept hommes chauves.", "O carteiro aconselhou pensar em sete carecas."], ["Moi, je connaissais seulement cinq chauves.", "Eu só conhecia cinco carecas."]] },
+      { "f": [["À midi, j'avais mal au ventre et toujours le hoquet.", "Ao meio-dia eu estava com dor na barriga e ainda soluçando."], ["À quatre heures, j'ai voulu appeler un médecin.", "Às quatro eu quis ligar para um médico."]] },
+      { "f": [["Puis j'ai ouvert la lettre de l'électricité.", "Aí abri a carta da companhia de luz."], ["Deux cent quatre-vingts euros pour deux mois !", "Duzentos e oitenta euros por dois meses!"]] },
+      { "f": [["Le hoquet est parti tout de suite.", "O soluço passou na mesma hora."], ["J'ai un autre problème maintenant.", "Agora estou com outro problema."]] }
+    ],
+    "palavras": [{ "t": "hoquet", "pt": "soluço" }, { "t": "retenu", "pt": "prendi" }, { "t": "cuillère", "pt": "colher" }, { "t": "facteur", "pt": "carteiro" }, { "t": "chauves", "pt": "carecas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que é este diário?", "o": ["Um dia inteiro com soluço", "Uma dor de cabeça depois do trabalho", "Uma visita ao consultório"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que o carteiro aconselhou?", "o": ["Comer açúcar", "Beber água de cabeça para baixo", "Pensar em sete carecas"], "c": 2, "onde": 6 },
+      { "tipo": "conclusao", "q": "O que curou o soluço?", "o": ["O remédio do médico", "O susto com a conta de luz", "A colher de açúcar"], "c": 1, "onde": 12 }
+    ]
+  }
+]

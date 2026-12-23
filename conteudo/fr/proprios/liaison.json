@@ -1,0 +1,632 @@
+{
+ "ex": "liaison",
+ "titulo": "Ligar as palavras",
+ "exemplo": "les amis, deux enfants",
+ "motor": "tocar",
+ "frente": "estudar",
+ "como": "Toque onde a letra muda soa e liga as palavras.",
+ "itens": [
+  {
+   "id": "l7-01",
+   "nivel": "A1",
+   "f": "Les amis arrivent.",
+   "partes": [
+    "Les",
+    "amis",
+    "arrivent."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Os amigos estão chegando.",
+   "e": "Artigo e nome se ligam: o s de les soa z.",
+   "vaos": true,
+   "livres": [
+    1
+   ]
+  },
+  {
+   "id": "l7-02",
+   "nivel": "A1",
+   "f": "C'est un enfant.",
+   "partes": [
+    "C'est",
+    "un",
+    "enfant."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "É uma criança.",
+   "e": "Un se liga ao nome: ouve-se um n antes de enfant.",
+   "vaos": true,
+   "livres": [
+    0
+   ]
+  },
+  {
+   "id": "l7-03",
+   "nivel": "A1",
+   "f": "Un enfant et un chat.",
+   "partes": [
+    "Un",
+    "enfant",
+    "et",
+    "un",
+    "chat."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Uma criança e um gato.",
+   "e": "Un se liga a enfant. Aqui nada se liga ao et, nem antes nem depois.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-04",
+   "nivel": "A1",
+   "f": "Nous avons deux chats.",
+   "partes": [
+    "Nous",
+    "avons",
+    "deux",
+    "chats."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Temos dois gatos.",
+   "e": "O s de nous soa z antes de avons.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-05",
+   "nivel": "A1",
+   "f": "Vous habitez ici ?",
+   "partes": [
+    "Vous",
+    "habitez",
+    "ici ?"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Você mora aqui?",
+   "e": "O h de habiter é mudo, e o s de vous soa z.",
+   "vaos": true,
+   "livres": [
+    1
+   ]
+  },
+  {
+   "id": "l7-06",
+   "nivel": "A1",
+   "f": "J'ai deux enfants.",
+   "partes": [
+    "J'ai",
+    "deux",
+    "enfants."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "Tenho dois filhos.",
+   "e": "O x de deux soa z antes de enfants.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-07",
+   "nivel": "A1",
+   "f": "Je suis très occupé.",
+   "partes": [
+    "Je",
+    "suis",
+    "très",
+    "occupé."
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "Estou muito ocupado.",
+   "e": "O s de très soa z antes de occupé.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-08",
+   "nivel": "A1",
+   "f": "Elles ont faim.",
+   "partes": [
+    "Elles",
+    "ont",
+    "faim."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Elas estão com fome.",
+   "e": "A ligação soa z: elles ont. Com som de s, seria elles sont.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-09",
+   "nivel": "A1",
+   "f": "On a un chat.",
+   "partes": [
+    "On",
+    "a",
+    "un",
+    "chat."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "A gente tem um gato.",
+   "e": "On se liga ao verbo: ouve-se um n antes do a.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-10",
+   "nivel": "A1",
+   "f": "J'achète des œufs et du lait.",
+   "partes": [
+    "J'achète",
+    "des",
+    "œufs",
+    "et",
+    "du",
+    "lait."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "Compro ovos e leite.",
+   "e": "O s de des soa z antes de œufs. No plural, o f não soa.",
+   "vaos": true,
+   "livres": [
+    2
+   ]
+  },
+  {
+   "id": "l7-11",
+   "nivel": "A1",
+   "f": "Un hôtel pas cher.",
+   "partes": [
+    "Un",
+    "hôtel",
+    "pas",
+    "cher."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Um hotel barato.",
+   "e": "O h de hôtel é mudo: ouve-se o n de un.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-12",
+   "nivel": "A1",
+   "f": "Ils arrivent à midi.",
+   "partes": [
+    "Ils",
+    "arrivent",
+    "à",
+    "midi."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Eles chegam ao meio-dia.",
+   "e": "O s de ils soa z: só ele mostra que são vários.",
+   "vaos": true,
+   "livres": [
+    1
+   ]
+  },
+  {
+   "id": "l7-13",
+   "nivel": "A1",
+   "f": "Bonjour, comment allez-vous ?",
+   "partes": [
+    "Bonjour,",
+    "comment",
+    "allez-vous ?"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "Bom dia, como vai o senhor?",
+   "e": "Nesta expressão, o t de comment soa antes de allez.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-14",
+   "nivel": "A2",
+   "f": "Je vis dans un petit village.",
+   "partes": [
+    "Je",
+    "vis",
+    "dans",
+    "un",
+    "petit",
+    "village."
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "Moro num vilarejo.",
+   "e": "O s de dans soa z antes de un.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-15",
+   "nivel": "A2",
+   "f": "On dîne chez eux samedi.",
+   "partes": [
+    "On",
+    "dîne",
+    "chez",
+    "eux",
+    "samedi."
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "Jantamos na casa deles no sábado.",
+   "e": "O z de chez, mudo sozinho, soa antes de eux.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-16",
+   "nivel": "A2",
+   "f": "C'est un petit appartement.",
+   "partes": [
+    "C'est",
+    "un",
+    "petit",
+    "appartement."
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "É um apartamento pequeno.",
+   "e": "O adjetivo antes do nome se liga a ele: o t de petit soa.",
+   "vaos": true,
+   "livres": [
+    0
+   ]
+  },
+  {
+   "id": "l7-17",
+   "nivel": "A2",
+   "f": "Un grand arbre devant la maison.",
+   "partes": [
+    "Un",
+    "grand",
+    "arbre",
+    "devant",
+    "la",
+    "maison."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "Uma árvore grande na frente da casa.",
+   "e": "Na ligação, o d de grand soa t.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-18",
+   "nivel": "A2",
+   "f": "Des oignons et des haricots.",
+   "partes": [
+    "Des",
+    "oignons",
+    "et",
+    "des",
+    "haricots."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Cebolas e feijões.",
+   "e": "Des se liga a oignons, mas o h de haricots impede a ligação.",
+   "vaos": true,
+   "livres": [
+    1
+   ]
+  },
+  {
+   "id": "l7-19",
+   "nivel": "A2",
+   "f": "Nous sommes en avril.",
+   "partes": [
+    "Nous",
+    "sommes",
+    "en",
+    "avril."
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "Estamos em abril.",
+   "e": "Ouve-se o n de en antes de avril.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-20",
+   "nivel": "A2",
+   "f": "Mon ami est en Italie.",
+   "partes": [
+    "Mon",
+    "ami",
+    "est",
+    "en",
+    "Italie."
+   ],
+   "certas": [
+    0,
+    3
+   ],
+   "pt": "Meu amigo está na Itália.",
+   "e": "Mon e en se ligam com som de n. Depois de est, tanto faz.",
+   "vaos": true,
+   "livres": [
+    2
+   ]
+  },
+  {
+   "id": "l7-21",
+   "nivel": "A2",
+   "f": "Vous en avez deux.",
+   "partes": [
+    "Vous",
+    "en",
+    "avez",
+    "deux."
+   ],
+   "certas": [
+    0,
+    1
+   ],
+   "pt": "Vocês têm dois.",
+   "e": "Vous se liga a en com z, e en se liga a avez com n.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-22",
+   "nivel": "A2",
+   "f": "Ses anciens amis sont partis.",
+   "partes": [
+    "Ses",
+    "anciens",
+    "amis",
+    "sont",
+    "partis."
+   ],
+   "certas": [
+    0,
+    1
+   ],
+   "pt": "Os antigos amigos dele foram embora.",
+   "e": "Os dois s soam z: o possessivo e o adjetivo se ligam adiante.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-23",
+   "nivel": "A2",
+   "f": "Les étudiants étrangers sont là.",
+   "partes": [
+    "Les",
+    "étudiants",
+    "étrangers",
+    "sont",
+    "là."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Os estudantes estrangeiros estão aqui.",
+   "e": "Artigo e nome se ligam. Entre nome no plural e adjetivo, tanto faz.",
+   "vaos": true,
+   "livres": [
+    1
+   ]
+  },
+  {
+   "id": "l7-24",
+   "nivel": "A2",
+   "f": "Il sera là à six heures.",
+   "partes": [
+    "Il",
+    "sera",
+    "là",
+    "à",
+    "six",
+    "heures."
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "Ele vai chegar às seis horas.",
+   "e": "O x de six soa z antes de heures.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-25",
+   "nivel": "B1",
+   "f": "Les enfants adorent les héros.",
+   "partes": [
+    "Les",
+    "enfants",
+    "adorent",
+    "les",
+    "héros."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "As crianças adoram os heróis.",
+   "e": "Les héros não se liga: com z, soaria como les zéros.",
+   "vaos": true,
+   "livres": [
+    1
+   ]
+  },
+  {
+   "id": "l7-26",
+   "nivel": "B1",
+   "f": "Quand on veut, on peut.",
+   "partes": [
+    "Quand",
+    "on",
+    "veut,",
+    "on",
+    "peut."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Quem quer, consegue.",
+   "e": "Na ligação, o d de quand soa t. A pausa da vírgula separa.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-27",
+   "nivel": "B1",
+   "f": "Un étudiant anglais et sa sœur.",
+   "partes": [
+    "Un",
+    "étudiant",
+    "anglais",
+    "et",
+    "sa",
+    "sœur."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "Um estudante inglês e a irmã dele.",
+   "e": "Un se liga ao nome. Nome no singular não se liga ao adjetivo seguinte.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-28",
+   "nivel": "B1",
+   "f": "Le plus important, c'est d'essayer.",
+   "partes": [
+    "Le",
+    "plus",
+    "important,",
+    "c'est",
+    "d'essayer."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "O mais importante é tentar.",
+   "e": "O s de plus soa z antes de important.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-29",
+   "nivel": "B1",
+   "f": "Ils sont arrivés en avance.",
+   "partes": [
+    "Ils",
+    "sont",
+    "arrivés",
+    "en",
+    "avance."
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "Eles chegaram adiantados.",
+   "e": "Ouve-se o n de en antes de avance. Depois do verbo, tanto faz.",
+   "vaos": true,
+   "livres": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "l7-30",
+   "nivel": "B1",
+   "f": "Tout à coup, il pleut.",
+   "partes": [
+    "Tout",
+    "à",
+    "coup,",
+    "il",
+    "pleut."
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "De repente, começa a chover.",
+   "e": "Tout à coup é expressão fixa: o t de tout soa.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-31",
+   "nivel": "B2",
+   "f": "De temps en temps, on sort.",
+   "partes": [
+    "De",
+    "temps",
+    "en",
+    "temps,",
+    "on",
+    "sort."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "De vez em quando, a gente sai.",
+   "e": "Expressão fixa: o primeiro temps se liga com z, e a vírgula separa.",
+   "vaos": true,
+   "livres": []
+  },
+  {
+   "id": "l7-32",
+   "nivel": "B2",
+   "f": "Nos premiers essais ont échoué.",
+   "partes": [
+    "Nos",
+    "premiers",
+    "essais",
+    "ont",
+    "échoué."
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "Nossas primeiras tentativas falharam.",
+   "e": "O adjetivo antes do nome se liga a ele: o s soa z.",
+   "vaos": true,
+   "livres": [
+    3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,489 @@
+{
+ "ex": "homophones",
+ "titulo": "Soam iguais",
+ "exemplo": "a × à, ou × où",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "Escolha a grafia que o sentido pede.",
+ "itens": [
+  {
+   "id": "h10-01",
+   "nivel": "A1",
+   "f": "Il ___ très fatigué.",
+   "pt": "Ele está muito cansado.",
+   "o": [
+    "est",
+    "et"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por était: é o verbo est.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-02",
+   "nivel": "A1",
+   "f": "Un café ___ un croissant, s'il vous plaît.",
+   "pt": "Um café e um croissant, por favor.",
+   "o": [
+    "est",
+    "et"
+   ],
+   "c": 1,
+   "e": "Não dá para trocar por était: et junta duas coisas.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-03",
+   "nivel": "A1",
+   "f": "Elle va ___ Paris demain.",
+   "pt": "Ela vai a Paris amanhã.",
+   "o": [
+    "a",
+    "à"
+   ],
+   "c": 1,
+   "e": "Não dá para trocar por avait: é a preposição à.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-04",
+   "nivel": "A1",
+   "f": "Il ___ deux enfants.",
+   "pt": "Ele tem dois filhos.",
+   "o": [
+    "a",
+    "à"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por avait: é o verbo a, sem acento.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-05",
+   "nivel": "A1",
+   "f": "Mes parents ___ là.",
+   "pt": "Meus pais estão aqui.",
+   "o": [
+    "son",
+    "sont"
+   ],
+   "c": 1,
+   "e": "Dá para trocar por étaient: é o verbo sont.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-06",
+   "nivel": "A1",
+   "f": "C'est ___ frère.",
+   "pt": "É o irmão dele.",
+   "o": [
+    "son",
+    "sont"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por mon: é o possessivo son.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-07",
+   "nivel": "A1",
+   "f": "___ mange à midi.",
+   "pt": "A gente come ao meio-dia.",
+   "o": [
+    "ont",
+    "on"
+   ],
+   "c": 1,
+   "e": "Dá para trocar por il: é o sujeito on.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-08",
+   "nivel": "A1",
+   "f": "Ils ___ deux chats.",
+   "pt": "Eles têm dois gatos.",
+   "o": [
+    "ont",
+    "on"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por avaient: é o verbo ont.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-09",
+   "nivel": "A1",
+   "f": "___ est la gare ?",
+   "pt": "Onde fica a estação?",
+   "o": [
+    "où",
+    "ou"
+   ],
+   "c": 0,
+   "e": "Pergunta o lugar: où, com acento.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-10",
+   "nivel": "A1",
+   "f": "Tu veux du thé ___ du café ?",
+   "pt": "Você quer chá ou café?",
+   "o": [
+    "où",
+    "ou"
+   ],
+   "c": 1,
+   "e": "Dá para trocar por ou bien: é escolha, sem acento.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-11",
+   "nivel": "A1",
+   "f": "___ va bien, merci.",
+   "pt": "Vai tudo bem, obrigado.",
+   "o": [
+    "sa",
+    "ça"
+   ],
+   "c": 1,
+   "e": "Dá para trocar por cela: é ça.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-12",
+   "nivel": "A1",
+   "f": "Paul cherche ___ clé.",
+   "pt": "Paul está procurando a chave dele.",
+   "o": [
+    "sa",
+    "ça"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por ma: é o possessivo sa.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-13",
+   "nivel": "A1",
+   "f": "Elle est ___, dans le jardin.",
+   "pt": "Ela está ali, no jardim.",
+   "o": [
+    "là",
+    "la",
+    "l'a"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por ici: là indica lugar e leva acento.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-14",
+   "nivel": "A2",
+   "f": "Il cherche ___ clés dans son sac.",
+   "pt": "Ele procura as chaves dele na bolsa.",
+   "o": [
+    "s'est",
+    "c'est",
+    "ses"
+   ],
+   "c": 2,
+   "e": "Dá para trocar por mes: é o possessivo ses.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-15",
+   "nivel": "A2",
+   "f": "___ une bonne idée.",
+   "pt": "É uma boa ideia.",
+   "o": [
+    "s'est",
+    "c'est",
+    "ses"
+   ],
+   "c": 1,
+   "e": "Dá para trocar por cela est: c'est.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-16",
+   "nivel": "A2",
+   "f": "Il ___ levé à sept heures.",
+   "pt": "Ele se levantou às sete horas.",
+   "o": [
+    "ses",
+    "c'est",
+    "s'est"
+   ],
+   "c": 2,
+   "e": "Com je, seria je me suis levé: s'est, do verbo se lever.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-17",
+   "nivel": "A2",
+   "f": "Regarde ___ maisons, là-bas.",
+   "pt": "Olhe aquelas casas, lá longe.",
+   "o": [
+    "ces",
+    "s'est",
+    "c'est"
+   ],
+   "c": 0,
+   "e": "No singular seria cette maison: é o demonstrativo ces.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-18",
+   "nivel": "A2",
+   "f": "Je ne trouve pas ___ livre.",
+   "pt": "Não estou achando este livro.",
+   "o": [
+    "se",
+    "ce"
+   ],
+   "c": 1,
+   "e": "Vem antes de um nome e aponta para ele: ce livre.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-19",
+   "nivel": "A2",
+   "f": "Elle ___ couche tôt.",
+   "pt": "Ela se deita cedo.",
+   "o": [
+    "se",
+    "ce"
+   ],
+   "c": 0,
+   "e": "Com je, seria je me couche: é o pronome se.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-20",
+   "nivel": "A2",
+   "f": "J'aimerais venir, ___ je travaille.",
+   "pt": "Eu gostaria de ir, mas trabalho.",
+   "o": [
+    "mais",
+    "mes"
+   ],
+   "c": 0,
+   "e": "Opõe duas ideias, como mas em português: mais.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-21",
+   "nivel": "A2",
+   "f": "Je parle un ___ français.",
+   "pt": "Falo um pouco de francês.",
+   "o": [
+    "peut",
+    "peu"
+   ],
+   "c": 1,
+   "e": "É quantidade: un peu, um pouco.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-22",
+   "nivel": "A2",
+   "f": "On ne ___ pas entrer.",
+   "pt": "Não dá para entrar.",
+   "o": [
+    "peut",
+    "peu"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por pouvait: é o verbo peut.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-23",
+   "nivel": "A2",
+   "f": "J'ai ___ à ma mère hier.",
+   "pt": "Falei com a minha mãe ontem.",
+   "o": [
+    "parler",
+    "parlé"
+   ],
+   "c": 1,
+   "e": "Com vendre, seria j'ai vendu: aqui vai o particípio, parlé.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-24",
+   "nivel": "A2",
+   "f": "Tu veux ___ avec moi ?",
+   "pt": "Você quer comer comigo?",
+   "o": [
+    "manger",
+    "mangé"
+   ],
+   "c": 0,
+   "e": "Com vendre, seria tu veux vendre: aqui vai o infinitivo, manger.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-25",
+   "nivel": "A2",
+   "f": "Les voisins vendent ___ maison.",
+   "pt": "Os vizinhos estão vendendo a casa deles.",
+   "o": [
+    "leurs",
+    "leur"
+   ],
+   "c": 1,
+   "e": "É uma casa só: leur fica sem s.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-26",
+   "nivel": "A2",
+   "f": "___ heure est-il ?",
+   "pt": "Que horas são?",
+   "o": [
+    "qu'elle",
+    "quelle",
+    "quel"
+   ],
+   "c": 1,
+   "e": "Heure é feminino no singular: quelle.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-27",
+   "nivel": "B1",
+   "f": "Je crois ___ est malade.",
+   "pt": "Acho que ela está doente.",
+   "o": [
+    "qu'elle",
+    "quel",
+    "quelle"
+   ],
+   "c": 0,
+   "e": "Dá para trocar por qu'il: são duas palavras, que e elle.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-28",
+   "nivel": "B1",
+   "f": "Elle ___ vu hier soir.",
+   "pt": "Ela o viu ontem à noite.",
+   "o": [
+    "là",
+    "la",
+    "l'a"
+   ],
+   "c": 2,
+   "e": "Dá para trocar por l'avait: pronome e verbo, l'a.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-29",
+   "nivel": "B1",
+   "f": "Il est parti ___ dire au revoir.",
+   "pt": "Ele foi embora sem se despedir.",
+   "o": [
+    "s'en",
+    "sent",
+    "sans"
+   ],
+   "c": 2,
+   "e": "É o contrário de avec: sans.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-30",
+   "nivel": "B1",
+   "f": "Il ___ va demain matin.",
+   "pt": "Ele vai embora amanhã de manhã.",
+   "o": [
+    "s'en",
+    "sent",
+    "sans"
+   ],
+   "c": 0,
+   "e": "Com je, seria je m'en vais: s'en.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-31",
+   "nivel": "B1",
+   "f": "Le dîner est ___, à table !",
+   "pt": "O jantar está pronto, para a mesa!",
+   "o": [
+    "prêt",
+    "près"
+   ],
+   "c": 0,
+   "e": "Com la table, seria prête: é o adjetivo prêt.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-32",
+   "nivel": "B1",
+   "f": "J'habite ___ de la gare.",
+   "pt": "Moro perto da estação.",
+   "o": [
+    "prêt",
+    "près"
+   ],
+   "c": 1,
+   "e": "Dá para trocar por loin: é distância, près.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-33",
+   "nivel": "B1",
+   "f": "___ tu veux, on sort ce soir.",
+   "pt": "Se você quiser, a gente sai hoje à noite.",
+   "o": [
+    "si",
+    "s'y"
+   ],
+   "c": 0,
+   "e": "É uma condição, como se em português: si.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-34",
+   "nivel": "B2",
+   "f": "Viens ___ demain, le train part à huit heures.",
+   "pt": "Venha mais cedo amanhã, o trem sai às oito.",
+   "o": [
+    "plutôt",
+    "plus tôt"
+   ],
+   "c": 1,
+   "e": "É o contrário de plus tard: plus tôt, em duas palavras.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-35",
+   "nivel": "B2",
+   "f": "Je prends ___ le bus que la voiture.",
+   "pt": "Prefiro pegar o ônibus a ir de carro.",
+   "o": [
+    "plutôt",
+    "plus tôt"
+   ],
+   "c": 0,
+   "e": "Compara duas preferências: plutôt, numa palavra só.",
+   "ouveAntes": true
+  },
+  {
+   "id": "h10-36",
+   "nivel": "B2",
+   "f": "___ à moi, je reste ici.",
+   "pt": "Quanto a mim, eu fico aqui.",
+   "o": [
+    "quand",
+    "quant",
+    "qu'en"
+   ],
+   "c": 1,
+   "e": "Quant à quer dizer quanto a. Quand fala de tempo.",
+   "ouveAntes": true
+  }
+ ]
+}

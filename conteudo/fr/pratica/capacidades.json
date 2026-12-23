@@ -1,0 +1,1418 @@
+[
+ {
+  "id": "saudar",
+  "nivel": "A1",
+  "titulo": "Cumprimentar e me despedir",
+  "consigo": "Consigo cumprimentar e me despedir.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "vizinho"
+   },
+   {
+    "tipo": "contraste",
+    "id": "tu-vous"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "fala",
+    "id": "f01"
+   },
+   {
+    "tipo": "texto",
+    "id": "saudar-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "apresentar",
+  "nivel": "A1",
+  "titulo": "Me apresentar",
+  "consigo": "Consigo me apresentar.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "apresentar"
+   },
+   {
+    "tipo": "contraste",
+    "id": "sujet"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "contraste",
+    "id": "cest-ilest"
+   },
+   {
+    "tipo": "fala",
+    "id": "f02"
+   },
+   {
+    "tipo": "texto",
+    "id": "apresentar-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "nao-entendi",
+  "nivel": "A1",
+  "titulo": "Dizer que não entendi",
+  "consigo": "Consigo dizer que não entendi.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "repetir"
+   },
+   {
+    "tipo": "contraste",
+    "id": "interrogation"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-nao-entendi"
+   },
+   {
+    "tipo": "contraste",
+    "id": "negation"
+   },
+   {
+    "tipo": "fala",
+    "id": "f03"
+   },
+   {
+    "tipo": "texto",
+    "id": "nao-entendi-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "numeros",
+  "nivel": "A1",
+  "titulo": "Usar números, horas e preços",
+  "consigo": "Consigo usar números, horas e preços.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "numero-telefone"
+   },
+   {
+    "tipo": "contraste",
+    "id": "elision"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "fala",
+    "id": "f04"
+   },
+   {
+    "tipo": "texto",
+    "id": "numeros-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "familia",
+  "nivel": "A1",
+  "titulo": "Falar da minha família",
+  "consigo": "Consigo falar da minha família.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "fotos-familia"
+   },
+   {
+    "tipo": "contraste",
+    "id": "possessifs"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "contraste",
+    "id": "genre"
+   },
+   {
+    "tipo": "fala",
+    "id": "f05"
+   },
+   {
+    "tipo": "texto",
+    "id": "familia-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "rotina",
+  "nivel": "A1",
+  "titulo": "Falar da minha rotina",
+  "consigo": "Consigo falar da minha rotina.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "horario"
+   },
+   {
+    "tipo": "contraste",
+    "id": "sujet"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "contraste",
+    "id": "elision"
+   },
+   {
+    "tipo": "fala",
+    "id": "f06"
+   },
+   {
+    "tipo": "texto",
+    "id": "rotina-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "onde-moro",
+  "nivel": "A1",
+  "titulo": "Descrever onde moro",
+  "consigo": "Consigo descrever onde moro.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "meu-bairro"
+   },
+   {
+    "tipo": "contraste",
+    "id": "il-y-a"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pays"
+   },
+   {
+    "tipo": "fala",
+    "id": "f07"
+   },
+   {
+    "tipo": "texto",
+    "id": "onde-moro-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "gostos",
+  "nivel": "A1",
+  "titulo": "Dizer do que gosto",
+  "consigo": "Consigo dizer do que gosto.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "gostos"
+   },
+   {
+    "tipo": "contraste",
+    "id": "article-general"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "fala",
+    "id": "f08"
+   },
+   {
+    "tipo": "texto",
+    "id": "gostos-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "descrever-pessoa",
+  "nivel": "A1",
+  "titulo": "Descrever uma pessoa",
+  "consigo": "Consigo descrever uma pessoa.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "quem-e"
+   },
+   {
+    "tipo": "contraste",
+    "id": "genre"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "contraste",
+    "id": "negation"
+   },
+   {
+    "tipo": "fala",
+    "id": "f09"
+   },
+   {
+    "tipo": "texto",
+    "id": "descrever-pessoa-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida",
+  "nivel": "A1",
+  "titulo": "Pedir comida e bebida",
+  "consigo": "Consigo pedir comida e bebida.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "cafe"
+   },
+   {
+    "tipo": "contraste",
+    "id": "partitif"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-cafe"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pas-de"
+   },
+   {
+    "tipo": "fala",
+    "id": "f10"
+   },
+   {
+    "tipo": "texto",
+    "id": "pedir-comida-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "loja",
+  "nivel": "A1",
+  "titulo": "Comprar numa loja",
+  "consigo": "Consigo comprar numa loja.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "comprar-camiseta"
+   },
+   {
+    "tipo": "contraste",
+    "id": "genre"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-loja"
+   },
+   {
+    "tipo": "contraste",
+    "id": "interrogation"
+   },
+   {
+    "tipo": "fala",
+    "id": "f11"
+   },
+   {
+    "tipo": "texto",
+    "id": "loja-a1-05"
+   }
+  ]
+ },
+ {
+  "id": "clima-planos",
+  "nivel": "A1",
+  "titulo": "Falar do tempo e combinar algo",
+  "consigo": "Consigo falar do tempo e combinar algo.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "clima"
+   },
+   {
+    "tipo": "contraste",
+    "id": "sujet"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "fala",
+    "id": "f12"
+   },
+   {
+    "tipo": "texto",
+    "id": "clima-planos-a1-13"
+   }
+  ]
+ },
+ {
+  "id": "direcoes",
+  "nivel": "A2",
+  "titulo": "Pedir e entender direções",
+  "consigo": "Consigo pedir e entender direções.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "caminho"
+   },
+   {
+    "tipo": "contraste",
+    "id": "chez"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "contraste",
+    "id": "adj-place"
+   },
+   {
+    "tipo": "fala",
+    "id": "f17"
+   },
+   {
+    "tipo": "texto",
+    "id": "direcoes-a2-21"
+   }
+  ]
+ },
+ {
+  "id": "ontem",
+  "nivel": "A2",
+  "titulo": "Contar o que fiz ontem",
+  "consigo": "Consigo contar o que fiz ontem.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "ontem-noite"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-auxiliaire"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-accord"
+   },
+   {
+    "tipo": "fala",
+    "id": "f18"
+   },
+   {
+    "tipo": "texto",
+    "id": "ontem-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "viagem",
+  "nivel": "A2",
+  "titulo": "Resolver as coisas numa viagem",
+  "consigo": "Consigo resolver as coisas numa viagem.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "aeroporto"
+   },
+   {
+    "tipo": "dialogo",
+    "id": "hotel"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pays"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-hotel"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-auxiliaire"
+   },
+   {
+    "tipo": "fala",
+    "id": "f19"
+   },
+   {
+    "tipo": "texto",
+    "id": "viagem-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "saude",
+  "nivel": "A2",
+  "titulo": "Explicar como estou me sentindo",
+  "consigo": "Consigo explicar como estou me sentindo.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "farmacia"
+   },
+   {
+    "tipo": "contraste",
+    "id": "depuis"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-farmacia"
+   },
+   {
+    "tipo": "contraste",
+    "id": "chez"
+   },
+   {
+    "tipo": "fala",
+    "id": "f20"
+   },
+   {
+    "tipo": "texto",
+    "id": "saude-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana",
+  "nivel": "A2",
+  "titulo": "Conversar sobre o fim de semana",
+  "consigo": "Consigo conversar sobre o fim de semana.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "fim-de-semana"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-imparfait"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "fala",
+    "id": "f21"
+   },
+   {
+    "tipo": "texto",
+    "id": "fim-de-semana-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "agenda",
+  "nivel": "A2",
+  "titulo": "Marcar e remarcar compromissos",
+  "consigo": "Consigo marcar e remarcar compromissos.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "reuniao-marcar"
+   },
+   {
+    "tipo": "contraste",
+    "id": "depuis"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "fala",
+    "id": "f22"
+   },
+   {
+    "tipo": "texto",
+    "id": "agenda-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "telefone",
+  "nivel": "A2",
+  "titulo": "Deixar um recado",
+  "consigo": "Consigo deixar um recado.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "recado"
+   },
+   {
+    "tipo": "contraste",
+    "id": "cod"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "fala",
+    "id": "f23"
+   },
+   {
+    "tipo": "texto",
+    "id": "telefone-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "transporte",
+  "nivel": "A2",
+  "titulo": "Pegar trem, ônibus e avião",
+  "consigo": "Consigo pegar trem, ônibus e avião.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "trem"
+   },
+   {
+    "tipo": "contraste",
+    "id": "interrogation"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-trem"
+   },
+   {
+    "tipo": "fala",
+    "id": "f24"
+   },
+   {
+    "tipo": "texto",
+    "id": "transporte-a2-29"
+   }
+  ]
+ },
+ {
+  "id": "convite",
+  "nivel": "A2",
+  "titulo": "Convidar, aceitar e recusar",
+  "consigo": "Consigo convidar, aceitar e recusar.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "convite"
+   },
+   {
+    "tipo": "contraste",
+    "id": "tu-vous"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-convite"
+   },
+   {
+    "tipo": "contraste",
+    "id": "en-train"
+   },
+   {
+    "tipo": "fala",
+    "id": "f25"
+   },
+   {
+    "tipo": "texto",
+    "id": "convite-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "comparar",
+  "nivel": "A2",
+  "titulo": "Comparar e escolher",
+  "consigo": "Consigo comparar e escolher.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "dois-celulares"
+   },
+   {
+    "tipo": "contraste",
+    "id": "comparatifs"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "contraste",
+    "id": "adj-place"
+   },
+   {
+    "tipo": "fala",
+    "id": "f26"
+   },
+   {
+    "tipo": "texto",
+    "id": "comparar-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "conserto",
+  "nivel": "A2",
+  "titulo": "Explicar o que quebrou em casa",
+  "consigo": "Consigo explicar o que quebrou em casa.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "torneira"
+   },
+   {
+    "tipo": "contraste",
+    "id": "en-train"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-conserto"
+   },
+   {
+    "tipo": "contraste",
+    "id": "cod"
+   },
+   {
+    "tipo": "fala",
+    "id": "f27"
+   },
+   {
+    "tipo": "texto",
+    "id": "conserto-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "favor",
+  "nivel": "A2",
+  "titulo": "Pedir e oferecer ajuda",
+  "consigo": "Consigo pedir e oferecer ajuda.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "favor"
+   },
+   {
+    "tipo": "contraste",
+    "id": "cod"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "contraste",
+    "id": "faux-amis"
+   },
+   {
+    "tipo": "fala",
+    "id": "f28"
+   },
+   {
+    "tipo": "texto",
+    "id": "favor-a2-05"
+   }
+  ]
+ },
+ {
+  "id": "problema",
+  "nivel": "B1",
+  "titulo": "Explicar um problema",
+  "consigo": "Consigo explicar um problema.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "problema"
+   },
+   {
+    "tipo": "contraste",
+    "id": "depuis"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-atraso"
+   },
+   {
+    "tipo": "contraste",
+    "id": "y-en"
+   },
+   {
+    "tipo": "fala",
+    "id": "f33"
+   },
+   {
+    "tipo": "texto",
+    "id": "problema-b1-36"
+   }
+  ]
+ },
+ {
+  "id": "reunioes",
+  "nivel": "B1",
+  "titulo": "Acompanhar uma reunião",
+  "consigo": "Consigo acompanhar uma reunião.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "esclarecer"
+   },
+   {
+    "tipo": "contraste",
+    "id": "relatifs"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "fala",
+    "id": "f34"
+   },
+   {
+    "tipo": "texto",
+    "id": "reunioes-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "entrevista",
+  "nivel": "B1",
+  "titulo": "Fazer uma entrevista de emprego",
+  "consigo": "Consigo fazer uma entrevista de emprego.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "entrevista"
+   },
+   {
+    "tipo": "contraste",
+    "id": "depuis"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-entrevista"
+   },
+   {
+    "tipo": "contraste",
+    "id": "faux-amis"
+   },
+   {
+    "tipo": "fala",
+    "id": "f35"
+   },
+   {
+    "tipo": "texto",
+    "id": "entrevista-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "compras",
+  "nivel": "B1",
+  "titulo": "Resolver compras e devoluções",
+  "consigo": "Consigo resolver compras e devoluções.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "devolver"
+   },
+   {
+    "tipo": "contraste",
+    "id": "coi"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-devolucao"
+   },
+   {
+    "tipo": "contraste",
+    "id": "cod"
+   },
+   {
+    "tipo": "fala",
+    "id": "f36"
+   },
+   {
+    "tipo": "texto",
+    "id": "compras-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "experiencias",
+  "nivel": "B1",
+  "titulo": "Contar experiências",
+  "consigo": "Consigo contar experiências.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "ja-esteve"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-imparfait"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "contraste",
+    "id": "faux-amis"
+   },
+   {
+    "tipo": "fala",
+    "id": "f37"
+   },
+   {
+    "tipo": "texto",
+    "id": "experiencias-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "opiniao",
+  "nivel": "B1",
+  "titulo": "Dar a minha opinião",
+  "consigo": "Consigo dar a minha opinião.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "filme"
+   },
+   {
+    "tipo": "contraste",
+    "id": "subjonctif"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-opiniao"
+   },
+   {
+    "tipo": "fala",
+    "id": "f38"
+   },
+   {
+    "tipo": "texto",
+    "id": "opiniao-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "instrucoes",
+  "nivel": "B1",
+  "titulo": "Explicar como se faz",
+  "consigo": "Consigo explicar como se faz.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "receita"
+   },
+   {
+    "tipo": "contraste",
+    "id": "y-en"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "fala",
+    "id": "f39"
+   },
+   {
+    "tipo": "texto",
+    "id": "instrucoes-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "historia",
+  "nivel": "B1",
+  "titulo": "Contar uma história",
+  "consigo": "Consigo contar uma história.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "perdi-o-voo"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-imparfait"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "contraste",
+    "id": "relatifs"
+   },
+   {
+    "tipo": "fala",
+    "id": "f40"
+   },
+   {
+    "tipo": "texto",
+    "id": "historia-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "conselhos",
+  "nivel": "B1",
+  "titulo": "Aconselhar e pedir conselho",
+  "consigo": "Consigo aconselhar e pedir conselho.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "conselho"
+   },
+   {
+    "tipo": "contraste",
+    "id": "subjonctif"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "contraste",
+    "id": "regence"
+   },
+   {
+    "tipo": "fala",
+    "id": "f41"
+   },
+   {
+    "tipo": "texto",
+    "id": "conselhos-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "planos",
+  "nivel": "B1",
+  "titulo": "Falar de planos e condições",
+  "consigo": "Consigo falar de planos e condições.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "mudar-cidade"
+   },
+   {
+    "tipo": "contraste",
+    "id": "si"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "contraste",
+    "id": "quand-futur"
+   },
+   {
+    "tipo": "fala",
+    "id": "f42"
+   },
+   {
+    "tipo": "texto",
+    "id": "planos-b1-43"
+   }
+  ]
+ },
+ {
+  "id": "noticias",
+  "nivel": "B1",
+  "titulo": "Resumir uma notícia",
+  "consigo": "Consigo resumir uma notícia.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "noticia"
+   },
+   {
+    "tipo": "contraste",
+    "id": "relatifs"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "fala",
+    "id": "f43"
+   },
+   {
+    "tipo": "texto",
+    "id": "noticias-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "burocracia",
+  "nivel": "B1",
+  "titulo": "Alugar e tratar de documentos",
+  "consigo": "Consigo alugar e tratar de documentos.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "aluguel"
+   },
+   {
+    "tipo": "contraste",
+    "id": "regence"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-aluguel"
+   },
+   {
+    "tipo": "fala",
+    "id": "f44"
+   },
+   {
+    "tipo": "texto",
+    "id": "burocracia-b1-04"
+   }
+  ]
+ },
+ {
+  "id": "argumentar",
+  "nivel": "B2",
+  "titulo": "Defender um ponto de vista",
+  "consigo": "Consigo defender um ponto de vista.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "trabalho-remoto"
+   },
+   {
+    "tipo": "contraste",
+    "id": "subjonctif"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "fala",
+    "id": "f49"
+   },
+   {
+    "tipo": "texto",
+    "id": "argumentar-b2-49"
+   }
+  ]
+ },
+ {
+  "id": "negociar",
+  "nivel": "B2",
+  "titulo": "Negociar prazo e preço",
+  "consigo": "Consigo negociar prazo e preço.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "prazo-e-preco"
+   },
+   {
+    "tipo": "contraste",
+    "id": "si"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-negociar"
+   },
+   {
+    "tipo": "fala",
+    "id": "f50"
+   },
+   {
+    "tipo": "texto",
+    "id": "negociar-b2-02"
+   }
+  ]
+ },
+ {
+  "id": "apresentacao",
+  "nivel": "B2",
+  "titulo": "Apresentar um trabalho",
+  "consigo": "Consigo apresentar um trabalho.",
+  "passos": [
+   {
+    "tipo": "texto",
+    "id": "apresentacao-b2-02"
+   },
+   {
+    "tipo": "contraste",
+    "id": "comparatifs"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "fala",
+    "id": "f51"
+   }
+  ]
+ },
+ {
+  "id": "hipoteses",
+  "nivel": "B2",
+  "titulo": "Falar do que não aconteceu",
+  "consigo": "Consigo falar do que não aconteceu.",
+  "passos": [
+   {
+    "tipo": "texto",
+    "id": "hipoteses-b2-02"
+   },
+   {
+    "tipo": "contraste",
+    "id": "si"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "liaison"
+   },
+   {
+    "tipo": "contraste",
+    "id": "quand-futur"
+   },
+   {
+    "tipo": "fala",
+    "id": "f52"
+   }
+  ]
+ },
+ {
+  "id": "reclamacao",
+  "nivel": "B2",
+  "titulo": "Reclamar e exigir solução",
+  "consigo": "Consigo reclamar e exigir solução.",
+  "passos": [
+   {
+    "tipo": "dialogo",
+    "id": "voo-cancelado"
+   },
+   {
+    "tipo": "contraste",
+    "id": "coi"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "sons"
+   },
+   {
+    "tipo": "situacao",
+    "id": "rp-voo"
+   },
+   {
+    "tipo": "contraste",
+    "id": "regence"
+   },
+   {
+    "tipo": "fala",
+    "id": "f53"
+   },
+   {
+    "tipo": "texto",
+    "id": "reclamacao-b2-02"
+   }
+  ]
+ },
+ {
+  "id": "email-formal",
+  "nivel": "B2",
+  "titulo": "Escrever um e-mail formal",
+  "consigo": "Consigo escrever um e-mail formal.",
+  "passos": [
+   {
+    "tipo": "texto",
+    "id": "email-formal-b2-02"
+   },
+   {
+    "tipo": "contraste",
+    "id": "coi"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "y-en"
+   },
+   {
+    "tipo": "contraste",
+    "id": "tu-vous"
+   },
+   {
+    "tipo": "fala",
+    "id": "f54"
+   }
+  ]
+ },
+ {
+  "id": "relatar",
+  "nivel": "B2",
+  "titulo": "Relatar o que outros disseram",
+  "consigo": "Consigo relatar o que outros disseram.",
+  "passos": [
+   {
+    "tipo": "texto",
+    "id": "relatar-b2-03"
+   },
+   {
+    "tipo": "contraste",
+    "id": "pc-imparfait"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "genre"
+   },
+   {
+    "tipo": "contraste",
+    "id": "interrogation"
+   },
+   {
+    "tipo": "fala",
+    "id": "f55"
+   }
+  ]
+ },
+ {
+  "id": "registro",
+  "nivel": "B2",
+  "titulo": "Mudar do formal para o informal",
+  "consigo": "Consigo mudar do formal para o informal.",
+  "passos": [
+   {
+    "tipo": "texto",
+    "id": "registro-b2-02"
+   },
+   {
+    "tipo": "contraste",
+    "id": "tu-vous"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "homophones"
+   },
+   {
+    "tipo": "contraste",
+    "id": "negation"
+   },
+   {
+    "tipo": "fala",
+    "id": "f56"
+   }
+  ]
+ },
+ {
+  "id": "texto-longo",
+  "nivel": "B2",
+  "titulo": "Ler um artigo longo",
+  "consigo": "Consigo ler um artigo longo.",
+  "passos": [
+   {
+    "tipo": "texto",
+    "id": "texto-longo-b2-03"
+   },
+   {
+    "tipo": "contraste",
+    "id": "relatifs"
+   },
+   {
+    "tipo": "proprio",
+    "ex": "lettres-muettes"
+   },
+   {
+    "tipo": "contraste",
+    "id": "faux-amis"
+   },
+   {
+    "tipo": "fala",
+    "id": "f57"
+   }
+  ]
+ }
+]

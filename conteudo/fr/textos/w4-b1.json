@@ -1,0 +1,2355 @@
+[
+ {
+  "id": "reunioes-b1-01",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "dialogo",
+  "titulo": "Les nouveaux horaires",
+  "titulo_pt": "Os novos horários",
+  "lugar": "Nantes",
+  "nomes": [
+   "Agathe",
+   "Laurent"
+  ],
+  "vozes": {
+   "directrice": "f",
+   "Agathe": "f",
+   "Laurent": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "La réunion dure depuis vingt minutes quand la directrice tousse.",
+      "A reunião já dura vinte minutos quando a diretora tosse."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Dernier point : à partir de lundi, les horaires changent.",
+      "Último ponto: a partir de segunda, os horários mudam."
+     ],
+     [
+      "Le premier passage sera à sept heures, le dernier à seize heures.",
+      "A primeira passagem vai ser às sete, a última às quatro da tarde."
+     ]
+    ]
+   },
+   {
+    "q": "Agathe",
+    "f": [
+     [
+      "Excusez-moi, je ne suis pas sûre d'avoir bien compris.",
+      "Desculpe, não sei se entendi direito."
+     ],
+     [
+      "Vous voulez dire qu'on commencera tous à sept heures ?",
+      "A senhora quer dizer que todo mundo vai começar às sete?"
+     ]
+    ]
+   },
+   {
+    "q": "Laurent",
+    "f": [
+     [
+      "Moi, je ne peux pas, je dépose mes jumeaux à huit heures.",
+      "Eu não posso, deixo meus gêmeos às oito."
+     ],
+     [
+      "Il faut que quelqu'un m'explique.",
+      "Alguém precisa me explicar."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Vos horaires à vous ne changent pas.",
+      "O horário de vocês não muda."
+     ]
+    ]
+   },
+   {
+    "q": "Agathe",
+    "f": [
+     [
+      "Alors les horaires de qui ?",
+      "Então é o horário de quem?"
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Du technicien qui remplit la machine à café.",
+      "Do técnico que abastece a máquina de café."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il y a un silence, puis tout le monde parle en même temps.",
+      "Faz-se silêncio, depois todo mundo fala ao mesmo tempo."
+     ]
+    ]
+   },
+   {
+    "q": "Laurent",
+    "f": [
+     [
+      "Attendez, c'est beaucoup plus grave.",
+      "Esperem, isso é muito mais grave."
+     ],
+     [
+      "À sept heures, il n'y aura personne pour ouvrir au technicien.",
+      "Às sete, não vai ter ninguém para abrir a porta para o técnico."
+     ]
+    ]
+   },
+   {
+    "q": "Agathe",
+    "f": [
+     [
+      "Et à seize heures, moi, je bois mon café : il sera devant la machine !",
+      "E às quatro eu tomo o meu café: ele vai estar na frente da máquina!"
+     ],
+     [
+      "Est-ce qu'on pourrait voter ?",
+      "Dá para votar?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La directrice regarde sa montre et ajoute vingt minutes à la réunion.",
+      "A diretora olha o relógio e acrescenta vinte minutos à reunião."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tousse",
+    "pt": "tosse"
+   },
+   {
+    "t": "dépose",
+    "pt": "deixo"
+   },
+   {
+    "t": "jumeaux",
+    "pt": "gêmeos"
+   },
+   {
+    "t": "remplit",
+    "pt": "abastece"
+   },
+   {
+    "t": "ajoute",
+    "pt": "acrescenta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sur quoi porte le dernier point ?",
+    "o": [
+     "Sur des horaires qui changent",
+     "Sur une nouvelle directrice",
+     "Sur l'achat d'une voiture"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi Laurent ne peut-il pas commencer à sept heures ?",
+    "o": [
+     "Il habite trop loin",
+     "Il accompagne ses enfants à huit heures",
+     "Il a une autre réunion"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi la réunion devient-elle plus longue ?",
+    "o": [
+     "Agathe n'a toujours rien compris",
+     "La directrice présente un autre projet",
+     "Le café inquiète plus que le reste"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-02",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "dialogo",
+  "titulo": "La guerre des vélos",
+  "titulo_pt": "A guerra das bicicletas",
+  "lugar": "Lille",
+  "nomes": [
+   "Balthazar",
+   "Véronique"
+  ],
+  "vozes": {
+   "chef": "m",
+   "Balthazar": "m",
+   "Véronique": "f",
+   "comptable": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Balthazar est arrivé dans l'entreprise il y a trois jours.",
+      "Balthazar chegou à empresa há três dias."
+     ],
+     [
+      "C'est sa première réunion d'équipe, et le ton monte déjà.",
+      "É a primeira reunião de equipe dele, e o tom já está subindo."
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "Je le répète, les vélos doivent rester dans la cour.",
+      "Repito: as bicicletas têm que ficar no pátio."
+     ]
+    ]
+   },
+   {
+    "q": "comptable",
+    "f": [
+     [
+      "Dans la cour, ils prennent la pluie et ils bloquent les poubelles.",
+      "No pátio, elas pegam chuva e atravancam as lixeiras."
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "Quelles poubelles ?",
+      "Que lixeiras?"
+     ],
+     [
+      "Il n'y en a jamais eu !",
+      "Nunca teve nenhuma!"
+     ]
+    ]
+   },
+   {
+    "q": "comptable",
+    "f": [
+     [
+      "Il y en a six, je les vois de ma fenêtre.",
+      "Tem seis, eu vejo da minha janela."
+     ]
+    ]
+   },
+   {
+    "q": "chef",
+    "f": [
+     [
+      "Quelqu'un d'autre veut donner son avis ?",
+      "Mais alguém quer opinar?"
+     ],
+     [
+      "Balthazar, vous qui êtes nouveau ?",
+      "Balthazar, você que é novo?"
+     ]
+    ]
+   },
+   {
+    "q": "Balthazar",
+    "f": [
+     [
+      "J'ai juste une question, si vous permettez.",
+      "Só tenho uma pergunta, se me permitem."
+     ],
+     [
+      "Quand vous dites “la cour”, c'est laquelle ?",
+      "Quando vocês dizem “o pátio”, é qual?"
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "La cour, celle avec le marronnier.",
+      "O pátio, o do castanheiro-da-índia."
+     ]
+    ]
+   },
+   {
+    "q": "comptable",
+    "f": [
+     [
+      "Le marronnier ?",
+      "Castanheiro?"
+     ],
+     [
+      "Moi, je parle de la cour avec le mur en briques.",
+      "Eu estou falando do pátio do muro de tijolos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Véronique et la comptable se regardent longtemps.",
+      "Véronique e a contadora se olham um bom tempo."
+     ],
+     [
+      "Elles travaillent dans le même bâtiment depuis huit ans.",
+      "As duas trabalham no mesmo prédio há oito anos."
+     ]
+    ]
+   },
+   {
+    "q": "chef",
+    "f": [
+     [
+      "Bien, je propose qu'on passe au point suivant.",
+      "Bom, proponho passar para o próximo ponto."
+     ]
+    ]
+   },
+   {
+    "q": "Balthazar",
+    "f": [
+     [
+      "Pardon, encore une question : il y a un troisième point ?",
+      "Desculpem, mais uma pergunta: tem um terceiro ponto?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cour",
+    "pt": "pátio"
+   },
+   {
+    "t": "poubelles",
+    "pt": "lixeiras"
+   },
+   {
+    "t": "avis",
+    "pt": "opinião"
+   },
+   {
+    "t": "marronnier",
+    "pt": "castanheiro"
+   },
+   {
+    "t": "briques",
+    "pt": "tijolos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parle-t-on à la réunion ?",
+    "o": [
+     "De l'endroit où garer les vélos",
+     "De l'achat de nouvelles poubelles",
+     "De l'arrivée de Balthazar"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce que la comptable voit de sa fenêtre ?",
+    "o": [
+     "Un marronnier",
+     "Six poubelles",
+     "Des vélos sous la pluie"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi les deux femmes n'étaient-elles pas d'accord ?",
+    "o": [
+     "L'une veut supprimer les vélos",
+     "La comptable est nouvelle",
+     "Chacune pensait à une cour différente"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-03",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "relato",
+  "titulo": "Qui fait quoi",
+  "titulo_pt": "Quem faz o quê",
+  "lugar": "Strasbourg",
+  "nomes": [
+   "Yasmine"
+  ],
+  "vozes": {
+   "Yasmine": "f",
+   "responsable": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Yasmine devait seulement prendre des notes.",
+      "Yasmine só tinha que anotar."
+     ],
+     [
+      "Dans la salle, huit personnes parlaient du projet d'accueil depuis une heure.",
+      "Na sala, oito pessoas falavam do projeto de acolhimento havia uma hora."
+     ],
+     [
+      "Elle entendait “avancer ensemble”, “faire un point” et “revenir là-dessus”.",
+      "Ela ouvia “avançar juntos”, “fazer um balanço” e “voltar ao assunto”."
+     ],
+     [
+      "À la fin de la deuxième page, elle n'avait aucun nom et aucune date.",
+      "No fim da segunda página, não tinha nenhum nome e nenhuma data."
+     ],
+     [
+      "Elle a hésité, puis elle a levé la main.",
+      "Ela hesitou, depois levantou a mão."
+     ]
+    ]
+   },
+   {
+    "q": "Yasmine",
+    "f": [
+     [
+      "Désolée, c'est pour le compte rendu.",
+      "Desculpem, é para a ata."
+     ],
+     [
+      "Concrètement, qui fait quoi, et pour quand ?",
+      "Na prática, quem faz o quê, e para quando?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Personne n'a répondu.",
+      "Ninguém respondeu."
+     ],
+     [
+      "Le responsable a regardé le plafond, sa voisine a relu son agenda.",
+      "O responsável olhou para o teto, a vizinha releu a agenda."
+     ]
+    ]
+   },
+   {
+    "q": "responsable",
+    "f": [
+     [
+      "C'est une excellente question.",
+      "Excelente pergunta."
+     ],
+     [
+      "Qui peut s'en occuper ?",
+      "Quem pode cuidar disso?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En cinq minutes, ils ont distribué toutes les tâches.",
+      "Em cinco minutos, distribuíram todas as tarefas."
+     ],
+     [
+      "Puis ils sont sortis plus tôt que d'habitude, très contents.",
+      "Depois saíram mais cedo que de costume, muito satisfeitos."
+     ],
+     [
+      "Dans le couloir, Yasmine a relu sa liste.",
+      "No corredor, Yasmine releu a lista."
+     ],
+     [
+      "À côté de son nom, il y avait un seul mot : “coordonner”.",
+      "Ao lado do nome dela, havia uma única palavra: “coordenar”."
+     ],
+     [
+      "Elle est retournée dans la salle pour demander des précisions, mais la lumière était éteinte.",
+      "Ela voltou à sala para pedir esclarecimentos, mas a luz estava apagada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "compte rendu",
+    "pt": "ata"
+   },
+   {
+    "t": "plafond",
+    "pt": "teto"
+   },
+   {
+    "t": "tâches",
+    "pt": "tarefas"
+   },
+   {
+    "t": "couloir",
+    "pt": "corredor"
+   },
+   {
+    "t": "éteinte",
+    "pt": "apagada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quel était le rôle de Yasmine au départ ?",
+    "o": [
+     "Diriger le projet",
+     "Noter ce qui se disait",
+     "Présenter des chiffres"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce qui manquait dans ses notes ?",
+    "o": [
+     "Des noms et des dates",
+     "Le titre du projet",
+     "La liste des participants"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'est-ce que sa question a provoqué ?",
+    "o": [
+     "La réunion a duré plus longtemps",
+     "Le responsable s'est fâché",
+     "La réunion a fini vite, avec un rôle vague pour elle"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-04",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "relato",
+  "titulo": "Lundi, on ferme",
+  "titulo_pt": "Segunda, a gente fecha",
+  "lugar": "Saint-Étienne",
+  "nomes": [
+   "Martin"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dans l'atelier de Martin, la réunion du vendredi se fait à côté des machines.",
+      "Na oficina de Martin, a reunião de sexta é feita ao lado das máquinas."
+     ],
+     [
+      "On n'entend presque rien, mais personne ne veut arrêter la presse.",
+      "Não se ouve quase nada, mas ninguém quer parar a prensa."
+     ],
+     [
+      "Ce jour-là, la cheffe a crié quelque chose à propos de lundi.",
+      "Naquele dia, a chefe gritou alguma coisa sobre segunda."
+     ],
+     [
+      "Martin a compris : “Lundi, on ferme.”",
+      "Martin entendeu: “Segunda, a gente fecha.”"
+     ],
+     [
+      "Il n'a rien demandé, parce que la nouvelle était trop belle.",
+      "Não perguntou nada, porque a notícia era boa demais."
+     ],
+     [
+      "Le soir, il a préparé ses cannes à pêche et il a prévenu son frère.",
+      "À noite, preparou as varas de pescar e avisou o irmão."
+     ],
+     [
+      "Son frère, qui est prudent, lui a posé une question.",
+      "O irmão, que é prudente, fez uma pergunta."
+     ],
+     [
+      "Est-ce que la cheffe avait dit pourquoi ?",
+      "A chefe tinha dito por quê?"
+     ],
+     [
+      "Martin a donc envoyé un message pour confirmer : “Lundi, c'est bien fermé ?”",
+      "Então Martin mandou uma mensagem para confirmar: “Segunda está fechado mesmo?”"
+     ],
+     [
+      "La réponse est arrivée tout de suite : “Formé, Martin.",
+      "A resposta chegou na hora: “Formação, Martin, não fechamento."
+     ],
+     [
+      "Lundi, on forme les équipes sur la nouvelle presse.",
+      "Segunda, vamos dar treinamento às equipes na prensa nova."
+     ],
+     [
+      "Huit heures, et ne soyez pas en retard.”",
+      "Oito horas, e não se atrase.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Lundi, Martin est arrivé avant tout le monde.",
+      "Na segunda, Martin chegou antes de todo mundo."
+     ],
+     [
+      "Les cannes à pêche étaient encore dans sa voiture, au cas où.",
+      "As varas de pescar continuavam no carro, por via das dúvidas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "presse",
+    "pt": "prensa"
+   },
+   {
+    "t": "cannes à pêche",
+    "pt": "varas de pescar"
+   },
+   {
+    "t": "prévenu",
+    "pt": "avisou"
+   },
+   {
+    "t": "retard",
+    "pt": "atraso"
+   },
+   {
+    "t": "au cas où",
+    "pt": "por via das dúvidas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parle ce récit ?",
+    "o": [
+     "D'une information mal entendue",
+     "D'une panne de machine",
+     "D'une dispute entre frères"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi Martin n'a-t-il rien demandé à la réunion ?",
+    "o": [
+     "La cheffe était déjà partie",
+     "La nouvelle lui plaisait trop",
+     "Son frère l'attendait"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'est-ce qui était prévu pour lundi ?",
+    "o": [
+     "La fermeture de l'atelier",
+     "Une partie de pêche avec l'équipe",
+     "Une journée d'apprentissage sur une machine"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-05",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "mensagem",
+  "titulo": "Ce que tu as manqué",
+  "titulo_pt": "O que você perdeu",
+  "lugar": "Limoges",
+  "nomes": [
+   "Diane",
+   "Sacha"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Sacha,",
+      "Oi, Sacha,"
+     ],
+     [
+      "comme tu étais chez le garagiste ce matin, je te résume la réunion.",
+      "como você estava no mecânico hoje de manhã, faço um resumo da reunião."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Premièrement, le déménagement aura lieu le 3 mai, et non le 13.",
+      "Primeiro: a mudança vai ser no dia 3 de maio, e não no dia 13."
+     ],
+     [
+      "J'ai fait répéter la date deux fois, parce que je n'y croyais pas.",
+      "Pedi para repetirem a data duas vezes, porque não acreditei."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Deuxièmement, chacun emporte ses affaires, ses plantes et sa chaise.",
+      "Segundo: cada um leva suas coisas, suas plantas e sua cadeira."
+     ],
+     [
+      "La grande plante de l'entrée n'appartient à personne, semble-t-il.",
+      "A planta grande da entrada, pelo visto, não é de ninguém."
+     ],
+     [
+      "Elle viendra quand même.",
+      "Ela vai junto assim mesmo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Troisièmement, il fallait un responsable des cartons.",
+      "Terceiro: precisava de um responsável pelas caixas."
+     ],
+     [
+      "Il y a eu un long silence, puis quelqu'un a prononcé ton nom.",
+      "Houve um longo silêncio, e aí alguém disse o seu nome."
+     ],
+     [
+      "Tu n'étais pas là pour te défendre, donc tu as été élu à l'unanimité.",
+      "Você não estava lá para se defender, então foi eleito por unanimidade."
+     ],
+     [
+      "J'ai voté pour toi aussi, avec beaucoup d'émotion.",
+      "Eu também votei em você, muito emocionada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Peux-tu me confirmer que tu as bien reçu ce message ?",
+      "Pode confirmar que recebeu esta mensagem?"
+     ],
+     [
+      "Si tu ne réponds pas avant midi, on considère que tu es ravi.",
+      "Se você não responder até o meio-dia, vamos considerar que está encantado."
+     ],
+     [
+      "Les cartons sont déjà devant ton bureau.",
+      "As caixas já estão na frente da sua mesa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Diane",
+      "Diane"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "résume",
+    "pt": "resumo"
+   },
+   {
+    "t": "déménagement",
+    "pt": "mudança"
+   },
+   {
+    "t": "cartons",
+    "pt": "caixas de papelão"
+   },
+   {
+    "t": "élu",
+    "pt": "eleito"
+   },
+   {
+    "t": "ravi",
+    "pt": "encantado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pourquoi Diane écrit-elle à Sacha ?",
+    "o": [
+     "Pour lui raconter une réunion qu'il a manquée",
+     "Pour l'inviter à un déménagement chez elle",
+     "Pour lui demander le numéro d'un garagiste"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quelle date a-t-elle fait répéter ?",
+    "o": [
+     "Le 13 mai",
+     "Le 3 mai",
+     "Le 3 mars"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Sacha a-t-il été choisi ?",
+    "o": [
+     "Il aime porter des cartons",
+     "Il s'était proposé par écrit",
+     "Son absence l'empêchait de refuser"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-06",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "instrucoes",
+  "titulo": "La réunion debout",
+  "titulo_pt": "A reunião em pé",
+  "lugar": "Limoges",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Règles de notre réunion du lundi, à lire avant de râler.",
+      "Regras da nossa reunião de segunda, para ler antes de reclamar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "On reste debout.",
+      "Fica todo mundo em pé."
+     ],
+     [
+      "Depuis qu'il n'y a plus de chaises, la réunion dure quinze minutes au lieu d'une heure.",
+      "Desde que tiraram as cadeiras, a reunião dura quinze minutos em vez de uma hora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Chacun dit ce qu'il a fait, ce qu'il va faire et ce qui le bloque.",
+      "Cada um diz o que fez, o que vai fazer e o que está travando."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si vous n'avez pas compris, demandez “C'est-à-dire ?”.",
+      "Se você não entendeu, pergunte “Como assim?”."
+     ],
+     [
+      "Ce n'est jamais une question bête, et trois autres personnes attendaient que vous la posiez.",
+      "Nunca é pergunta boba, e outras três pessoas estavam esperando você perguntar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Avant de partir, on confirme à voix haute : qui, quoi, quand.",
+      "Antes de sair, confirmamos em voz alta: quem, o quê, quando."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Les sigles sont interdits sans explication.",
+      "Siglas sem explicação são proibidas."
+     ],
+     [
+      "Celui qui en utilise un paie les croissants la semaine suivante.",
+      "Quem usar uma paga os croissants na semana seguinte."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cette règle vaut pour tout le monde, sans exception.",
+      "A regra vale para todos, sem exceção."
+     ],
+     [
+      "À titre d'information, la directrice a payé les croissants trois fois le mois dernier.",
+      "Para informação: a diretora pagou os croissants três vezes no mês passado."
+     ],
+     [
+      "Elle demande qu'on parle d'autre chose.",
+      "Ela pede que se mude de assunto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "râler",
+    "pt": "reclamar"
+   },
+   {
+    "t": "debout",
+    "pt": "em pé"
+   },
+   {
+    "t": "bête",
+    "pt": "boba"
+   },
+   {
+    "t": "sigles",
+    "pt": "siglas"
+   },
+   {
+    "t": "vaut",
+    "pt": "vale"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Ce texte sert à quoi ?",
+    "o": [
+     "À expliquer comment se passe une réunion",
+     "À commander des croissants",
+     "À annoncer l'achat de chaises"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi la réunion est-elle devenue courte ?",
+    "o": [
+     "La directrice ne vient plus",
+     "On a enlevé les chaises",
+     "On n'a plus le droit de poser des questions"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que comprend-on sur la directrice ?",
+    "o": [
+     "Elle refuse de payer",
+     "Elle arrive toujours en retard",
+     "Elle parle souvent avec des sigles non expliqués"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "reunioes-b1-07",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "reunioes",
+  "genero": "noticia",
+  "titulo": "Des réunions au bord du lac",
+  "titulo_pt": "Reuniões à beira do lago",
+  "lugar": "Genève",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Depuis le printemps, une petite entreprise genevoise tient ses réunions en marchant au bord du lac.",
+      "Desde a primavera, uma pequena empresa de Genebra faz suas reuniões andando à beira do lago."
+     ],
+     [
+      "L'idée est venue d'une employée qui s'endormait après le déjeuner.",
+      "A ideia veio de uma funcionária que cochilava depois do almoço."
+     ],
+     [
+      "Les règles sont simples : quatre personnes au maximum, trente minutes et aucun téléphone.",
+      "As regras são simples: no máximo quatro pessoas, trinta minutos e nenhum telefone."
+     ],
+     [
+      "Pour confirmer une décision, chacun la répète avant de faire demi-tour.",
+      "Para confirmar uma decisão, cada um a repete antes de dar meia-volta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Les premiers résultats ont surpris la direction.",
+      "Os primeiros resultados surpreenderam a diretoria."
+     ],
+     [
+      "Les réunions sont plus courtes et les gens se coupent moins la parole.",
+      "As reuniões ficaram mais curtas e as pessoas se interrompem menos."
+     ],
+     [
+      "En revanche, un comptable a perdu septante pages de chiffres à cause de la bise.",
+      "Em compensação, um contador perdeu setenta páginas de números por causa da bise."
+     ],
+     [
+      "Il n'en a retrouvé que douze.",
+      "Só achou doze."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En novembre, avec le froid, l'équipe a dû revenir à l'intérieur.",
+      "Em novembro, com o frio, a equipe teve de voltar para dentro."
+     ],
+     [
+      "On a alors découvert que personne ne voulait se rasseoir.",
+      "Aí se descobriu que ninguém queria voltar a se sentar."
+     ],
+     [
+      "Désormais, les employés tournent autour de la grande table.",
+      "Agora, os funcionários dão voltas ao redor da mesa grande."
+     ],
+     [
+      "Seul le patron reste assis au milieu, et il dit qu'il a un peu la tête qui tourne.",
+      "Só o patrão fica sentado no meio, e diz que está meio tonto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lac",
+    "pt": "lago"
+   },
+   {
+    "t": "demi-tour",
+    "pt": "meia-volta"
+   },
+   {
+    "t": "bise",
+    "pt": "vento norte frio"
+   },
+   {
+    "t": "rasseoir",
+    "pt": "voltar a sentar"
+   },
+   {
+    "t": "septante",
+    "pt": "setenta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quelle est la nouveauté de cette entreprise ?",
+    "o": [
+     "Elle fait ses réunions en marchant",
+     "Elle a interdit les réunions",
+     "Elle a déménagé sur un bateau"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce que le vent a fait perdre au comptable ?",
+    "o": [
+     "Son téléphone",
+     "Des pages de chiffres",
+     "Son chapeau"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que s'est-il passé avec l'arrivée du froid ?",
+    "o": [
+     "L'équipe est revenue aux anciennes habitudes",
+     "Le patron a décidé de marcher seul",
+     "L'habitude de marcher a continué dans le bureau"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-01",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "dialogo",
+  "titulo": "Le poste de nuit",
+  "titulo_pt": "A vaga da noite",
+  "lugar": "Nantes",
+  "nomes": [
+   "Raphaëlle"
+  ],
+  "vozes": {
+   "directrice": "f",
+   "Raphaëlle": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Qu'est-ce qui vous attire dans un poste de réceptionniste de nuit ?",
+      "O que atrai você numa vaga de recepcionista noturna?"
+     ]
+    ]
+   },
+   {
+    "q": "Raphaëlle",
+    "f": [
+     [
+      "Je dors mal, alors autant être payée.",
+      "Eu durmo mal, então é melhor receber por isso."
+     ],
+     [
+      "Pardon, je voulais dire que j'aime le calme.",
+      "Desculpe, eu quis dizer que gosto de sossego."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "La première réponse me plaisait davantage.",
+      "Gostei mais da primeira resposta."
+     ],
+     [
+      "Vous avez de l'expérience dans l'hôtellerie ?",
+      "Você tem experiência em hotelaria?"
+     ]
+    ]
+   },
+   {
+    "q": "Raphaëlle",
+    "f": [
+     [
+      "J'ai travaillé cinq ans dans une station-service sur l'autoroute.",
+      "Trabalhei cinco anos num posto de estrada."
+     ],
+     [
+      "À trois heures du matin, j'ai tout vu : des mariés perdus, un orchestre affamé, un poney.",
+      "Às três da manhã, já vi de tudo: noivos perdidos, uma orquestra faminta, um pônei."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Que feriez-vous avec un client qui n'a pas de réservation ?",
+      "O que você faria com um cliente sem reserva?"
+     ]
+    ]
+   },
+   {
+    "q": "Raphaëlle",
+    "f": [
+     [
+      "Je lui proposerais un verre d'eau avant de lui dire non.",
+      "Eu ofereceria um copo de água antes de dizer não."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Bien.",
+      "Muito bem."
+     ],
+     [
+      "Vous avez des questions ?",
+      "Tem alguma pergunta?"
+     ]
+    ]
+   },
+   {
+    "q": "Raphaëlle",
+    "f": [
+     [
+      "Une seule : pourquoi est-ce que la personne d'avant est partie ?",
+      "Só uma: por que a pessoa que estava antes saiu?"
+     ],
+     [
+      "Il s'est passé quelque chose la nuit ?",
+      "Aconteceu alguma coisa de noite?"
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Oui, il s'est passé quelque chose.",
+      "Aconteceu, sim."
+     ],
+     [
+      "Elle est devenue directrice.",
+      "Ela virou diretora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Raphaëlle regarde la femme, qui étouffe un grand bâillement.",
+      "Raphaëlle olha para a mulher, que segura um grande bocejo."
+     ]
+    ]
+   },
+   {
+    "q": "directrice",
+    "f": [
+     [
+      "Vous commencez vendredi, et vous me rendez enfin mes nuits.",
+      "Você começa na sexta e finalmente me devolve minhas noites."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "attire",
+    "pt": "atrai"
+   },
+   {
+    "t": "station-service",
+    "pt": "posto de gasolina"
+   },
+   {
+    "t": "affamé",
+    "pt": "faminto"
+   },
+   {
+    "t": "bâillement",
+    "pt": "bocejo"
+   },
+   {
+    "t": "rendez",
+    "pt": "devolve"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pour quel travail Raphaëlle passe-t-elle un entretien ?",
+    "o": [
+     "Réceptionniste de nuit",
+     "Serveuse dans un orchestre",
+     "Vendeuse dans une station-service"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Où a-t-elle travaillé pendant cinq ans ?",
+    "o": [
+     "Dans un grand hôtel",
+     "Dans une station-service",
+     "Dans un centre pour poneys"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qui occupait le poste avant ?",
+    "o": [
+     "Une employée renvoyée",
+     "Un ami de Raphaëlle",
+     "La femme qui fait l'entretien"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-02",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "dialogo",
+  "titulo": "L'omelette et la facture",
+  "titulo_pt": "A omelete e a nota",
+  "lugar": "Strasbourg",
+  "nomes": [
+   "Hector"
+  ],
+  "vozes": {
+   "cheffe": "f",
+   "Hector": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "cheffe",
+    "f": [
+     [
+      "Vingt-six ans de comptabilité, et vous voulez entrer dans une cuisine ?",
+      "Vinte e seis anos de contabilidade, e o senhor quer entrar numa cozinha?"
+     ],
+     [
+      "Pourquoi maintenant ?",
+      "Por que agora?"
+     ]
+    ]
+   },
+   {
+    "q": "Hector",
+    "f": [
+     [
+      "Mon bureau a fermé, et j'ai découvert que ce n'était pas triste.",
+      "Meu escritório fechou, e descobri que não era triste."
+     ],
+     [
+      "Depuis deux ans, je cuisine tous les soirs pour douze voisins.",
+      "Há dois anos, cozinho toda noite para doze vizinhos."
+     ]
+    ]
+   },
+   {
+    "q": "cheffe",
+    "f": [
+     [
+      "Ici, ce sera quatre-vingts couverts, debout, dans la chaleur.",
+      "Aqui vão ser oitenta refeições, em pé, no calor."
+     ],
+     [
+      "Vous tiendrez ?",
+      "O senhor aguenta?"
+     ]
+    ]
+   },
+   {
+    "q": "Hector",
+    "f": [
+     [
+      "Je ne sais pas.",
+      "Não sei."
+     ],
+     [
+      "Laissez-moi une semaine et vous me le direz.",
+      "Me dê uma semana e a senhora me diz."
+     ]
+    ]
+   },
+   {
+    "q": "cheffe",
+    "f": [
+     [
+      "Commencez par une omelette.",
+      "Comece por uma omelete."
+     ],
+     [
+      "Les œufs sont là, sur les factures.",
+      "Os ovos estão ali, em cima das notas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hector casse trois œufs, puis il s'arrête et prend un papier.",
+      "Hector quebra três ovos, depois para e pega um papel."
+     ]
+    ]
+   },
+   {
+    "q": "Hector",
+    "f": [
+     [
+      "Excusez-moi, est-ce que je peux poser une question ?",
+      "Com licença, posso fazer uma pergunta?"
+     ],
+     [
+      "Vous avez vraiment reçu quarante douzaines d'œufs mardi ?",
+      "Vocês receberam mesmo quarenta dúzias de ovos na terça?"
+     ]
+    ]
+   },
+   {
+    "q": "cheffe",
+    "f": [
+     [
+      "Quatorze.",
+      "Catorze."
+     ],
+     [
+      "Pourquoi ?",
+      "Por quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Hector",
+    "f": [
+     [
+      "Parce que vous en avez payé quarante.",
+      "Porque a senhora pagou quarenta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La cheffe lit la facture deux fois, sans parler.",
+      "A chefe lê a nota duas vezes, sem falar."
+     ],
+     [
+      "Pendant ce temps, l'omelette brûle.",
+      "Enquanto isso, a omelete queima."
+     ]
+    ]
+   },
+   {
+    "q": "cheffe",
+    "f": [
+     [
+      "Elle est ratée.",
+      "Ficou um desastre."
+     ],
+     [
+      "Revenez demain, et apportez vos lunettes.",
+      "Volte amanhã, e traga os óculos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "couverts",
+    "pt": "refeições"
+   },
+   {
+    "t": "factures",
+    "pt": "notas"
+   },
+   {
+    "t": "douzaines",
+    "pt": "dúzias"
+   },
+   {
+    "t": "brûle",
+    "pt": "queima"
+   },
+   {
+    "t": "ratée",
+    "pt": "um desastre"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que cherche Hector ?",
+    "o": [
+     "Un travail dans une cuisine",
+     "Un nouveau bureau de comptable",
+     "Des œufs pour ses voisins"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pour combien de personnes cuisine-t-il le soir ?",
+    "o": [
+     "Quatre-vingts",
+     "Douze",
+     "Vingt-six"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi la cheffe veut-elle qu'il revienne ?",
+    "o": [
+     "Son omelette était parfaite",
+     "Il a promis des œufs moins chers",
+     "Son ancien métier lui a évité de perdre de l'argent"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-03",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "relato",
+  "titulo": "La mauvaise porte",
+  "titulo_pt": "A porta errada",
+  "lugar": "Le Havre",
+  "nomes": [
+   "Yasmine"
+  ],
+  "vozes": {
+   "recruteur": "m",
+   "Yasmine": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Yasmine avait un entretien à dix heures, au troisième étage d'un immeuble du port.",
+      "Yasmine tinha uma entrevista às dez, no terceiro andar de um prédio do porto."
+     ],
+     [
+      "Elle a trouvé une porte ouverte et un homme qui l'attendait avec un dossier.",
+      "Encontrou uma porta aberta e um homem que a esperava com uma pasta."
+     ]
+    ]
+   },
+   {
+    "q": "recruteur",
+    "f": [
+     [
+      "Parlez-moi de votre expérience.",
+      "Fale da sua experiência."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Elle a parlé de ses quatre ans dans le transport.",
+      "Ela falou dos seus quatro anos na área de transportes."
+     ],
+     [
+      "Il a demandé pourquoi elle voulait partir, et elle a répondu sans hésiter.",
+      "Ele perguntou por que ela queria sair, e ela respondeu sem hesitar."
+     ],
+     [
+      "Ensuite, il lui a demandé si elle aimait les animaux.",
+      "Depois, perguntou se ela gostava de animais."
+     ],
+     [
+      "Yasmine a pensé que c'était une question pour tester sa réaction.",
+      "Yasmine pensou que era uma pergunta para testar sua reação."
+     ],
+     [
+      "Elle a dit oui, surtout au bureau.",
+      "Disse que sim, principalmente no escritório."
+     ],
+     [
+      "Il semblait ravi.",
+      "Ele parecia encantado."
+     ],
+     [
+      "Au bout de quarante minutes, il lui a proposé le poste : assistante dans une clinique vétérinaire.",
+      "Depois de quarenta minutos, ofereceu a vaga: auxiliar numa clínica veterinária."
+     ],
+     [
+      "Son vrai rendez-vous était au quatrième.",
+      "O compromisso de verdade dela era no quarto andar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Elle a tout expliqué, très rouge.",
+      "Ela explicou tudo, muito vermelha."
+     ],
+     [
+      "L'homme a ri et lui a laissé sa carte, au cas où.",
+      "O homem riu e deixou o cartão dele, por via das dúvidas."
+     ],
+     [
+      "Une heure plus tard, au quatrième étage, on lui a demandé si elle avait des questions.",
+      "Uma hora depois, no quarto andar, perguntaram se ela tinha perguntas."
+     ]
+    ]
+   },
+   {
+    "q": "Yasmine",
+    "f": [
+     [
+      "Oui, est-ce qu'on peut venir avec son chien ?",
+      "Tenho: dá para vir com o cachorro?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "entretien",
+    "pt": "entrevista"
+   },
+   {
+    "t": "immeuble",
+    "pt": "prédio"
+   },
+   {
+    "t": "dossier",
+    "pt": "pasta"
+   },
+   {
+    "t": "poste",
+    "pt": "vaga"
+   },
+   {
+    "t": "ravi",
+    "pt": "encantado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-il arrivé à Yasmine ?",
+    "o": [
+     "Elle a passé un entretien pour un autre poste",
+     "Elle a oublié son rendez-vous",
+     "Elle a perdu son dossier au port"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Dans quel domaine avait-elle travaillé ?",
+    "o": [
+     "Les animaux",
+     "Le transport",
+     "La médecine"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que suggère sa dernière question ?",
+    "o": [
+     "Elle a peur des chiens",
+     "Elle veut quitter le transport pour toujours",
+     "Elle pense encore à la clinique et aux animaux"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-04",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "relato",
+  "titulo": "Le recruteur tremble",
+  "titulo_pt": "O recrutador treme",
+  "lugar": "Limoges",
+  "nomes": [
+   "Alphonse",
+   "Juliette"
+  ],
+  "vozes": {
+   "Alphonse": "m",
+   "Juliette": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "C'était la première fois qu'Alphonse faisait passer un entretien.",
+      "Era a primeira vez que Alphonse conduzia uma entrevista de emprego."
+     ],
+     [
+      "Il avait préparé douze questions sur trois feuilles, avec des couleurs.",
+      "Tinha preparado doze perguntas em três folhas, com cores."
+     ],
+     [
+      "La candidate, Juliette, est entrée dans son bureau avec un quart d'heure d'avance.",
+      "A candidata, Juliette, entrou na sala dele quinze minutos antes."
+     ],
+     [
+      "Alphonse s'est levé trop vite et il a renversé son café sur les trois feuilles.",
+      "Alphonse se levantou rápido demais e derramou o café nas três folhas."
+     ]
+    ]
+   },
+   {
+    "q": "Alphonse",
+    "f": [
+     [
+      "Alors, présentez-moi... enfin, présentez-vous.",
+      "Então, me apresente... quer dizer, se apresente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Elle a raconté ses études, son stage à Brive et ses deux ans dans une imprimerie.",
+      "Ela contou dos estudos, do estágio em Brive e dos dois anos numa gráfica."
+     ],
+     [
+      "Il écoutait en essayant de lire la question suivante sous la tache.",
+      "Ele escutava tentando ler a pergunta seguinte debaixo da mancha."
+     ]
+    ]
+   },
+   {
+    "q": "Alphonse",
+    "f": [
+     [
+      "Où vous voyez-vous dans cinq...",
+      "Onde você se vê daqui a cinco..."
+     ],
+     [
+      "Cinq quoi ?",
+      "Cinco o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Juliette",
+    "f": [
+     [
+      "Ans, je pense.",
+      "Anos, eu acho."
+     ],
+     [
+      "Voulez-vous un verre d'eau ?",
+      "O senhor quer um copo de água?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il a accepté.",
+      "Ele aceitou."
+     ],
+     [
+      "Après ça, c'est surtout elle qui a mené la conversation, avec beaucoup de gentillesse.",
+      "Depois disso, foi ela que conduziu a conversa, com muita gentileza."
+     ],
+     [
+      "Elle a demandé quels étaient les horaires, et s'il se plaisait ici.",
+      "Ela perguntou quais eram os horários e se ele gostava de trabalhar ali."
+     ],
+     [
+      "Alphonse a réfléchi longtemps à la deuxième question.",
+      "Alphonse pensou um bom tempo na segunda pergunta."
+     ],
+     [
+      "Puis il a répondu oui, et il a eu l'air surpris.",
+      "Depois respondeu que sim, e pareceu surpreso."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "renversé",
+    "pt": "derramou"
+   },
+   {
+    "t": "stage",
+    "pt": "estágio"
+   },
+   {
+    "t": "imprimerie",
+    "pt": "gráfica"
+   },
+   {
+    "t": "tache",
+    "pt": "mancha"
+   },
+   {
+    "t": "mené",
+    "pt": "conduziu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qui est le plus nerveux pendant l'entretien ?",
+    "o": [
+     "L'homme qui pose les questions",
+     "La candidate",
+     "Le directeur de l'imprimerie"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce qu'Alphonse a renversé sur ses feuilles ?",
+    "o": [
+     "Un verre d'eau",
+     "Son café",
+     "De l'encre"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Comment l'entretien s'est-il terminé ?",
+    "o": [
+     "Juliette est partie fâchée",
+     "Alphonse a annulé le poste",
+     "Alphonse a découvert qu'il aimait son travail"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-05",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "mensagem",
+  "titulo": "Mon plus grand défaut",
+  "titulo_pt": "Meu maior defeito",
+  "lugar": "Lille",
+  "nomes": [
+   "Arthur"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Coucou Alix,",
+      "Oi, Alix,"
+     ],
+     [
+      "tu voulais savoir comment s'est passé mon entretien à la librairie, alors voilà.",
+      "você queria saber como foi a minha entrevista na livraria, então lá vai."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ils étaient deux, une femme qui souriait et un homme qui écrivait tout.",
+      "Eram dois: uma mulher que sorria e um homem que anotava tudo."
+     ],
+     [
+      "Ils m'ont demandé pourquoi j'avais quitté la restauration.",
+      "Perguntaram por que eu tinha largado o ramo de restaurantes."
+     ],
+     [
+      "J'ai dit que je voulais un métier où on finit avant minuit.",
+      "Respondi que queria uma profissão em que se acaba antes da meia-noite."
+     ],
+     [
+      "Ensuite, ils ont voulu savoir quel livre je conseillerais à une personne qui ne lit jamais.",
+      "Depois quiseram saber que livro eu indicaria a uma pessoa que nunca lê."
+     ],
+     [
+      "Là, j'ai été très bon, je crois.",
+      "Nessa parte fui muito bem, acho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La dernière question, évidemment, c'était : “Quel est votre principal défaut ?”",
+      "A última pergunta, claro, foi: “Qual é o seu principal defeito?”"
+     ],
+     [
+      "J'ai répondu : “Je parle trop.”",
+      "Respondi: “Eu falo demais.”"
+     ],
+     [
+      "Puis j'ai donné des exemples.",
+      "Depois dei exemplos."
+     ],
+     [
+      "J'ai raconté mon enfance, le mariage de mon cousin et le problème de ma chaudière.",
+      "Contei da minha infância, do casamento do meu primo e do problema do meu aquecedor."
+     ],
+     [
+      "Au bout de dix minutes, l'homme a posé son stylo.",
+      "Depois de dez minutos, o homem largou a caneta."
+     ],
+     [
+      "La femme, elle, m'a demandé si la chaudière marchait maintenant.",
+      "Já a mulher me perguntou se o aquecedor estava funcionando agora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ils me rappellent jeudi.",
+      "Vão me ligar na quinta."
+     ],
+     [
+      "Si tu me cherches, je serai à côté du téléphone, en silence, pour m'entraîner.",
+      "Se precisar de mim, vou estar do lado do telefone, calado, treinando."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Arthur",
+      "Arthur"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "librairie",
+    "pt": "livraria"
+   },
+   {
+    "t": "quitté",
+    "pt": "largado"
+   },
+   {
+    "t": "défaut",
+    "pt": "defeito"
+   },
+   {
+    "t": "chaudière",
+    "pt": "aquecedor"
+   },
+   {
+    "t": "entraîner",
+    "pt": "treinar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-ce qu'Arthur raconte à Alix ?",
+    "o": [
+     "Comment s'est passé son entretien",
+     "Le mariage de son cousin",
+     "Le dernier livre qu'il a lu"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi a-t-il quitté la restauration ?",
+    "o": [
+     "Pour gagner plus",
+     "Pour ne plus finir si tard",
+     "Parce qu'il parlait trop aux clients"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'est-ce que sa longue réponse a fait ?",
+    "o": [
+     "Elle a convaincu les deux qu'il se taisait bien",
+     "La femme s'est endormie",
+     "Elle a prouvé le défaut qu'il venait de citer"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-06",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "anuncio",
+  "titulo": "Cherche apprenti boulanger",
+  "titulo_pt": "Procura-se aprendiz de padeiro",
+  "lugar": "Saint-Étienne",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Boulangerie de quartier cherche une personne pour aider au pain, dès le mois de mars.",
+      "Padaria de bairro procura uma pessoa para ajudar com o pão, a partir de março."
+     ],
+     [
+      "Vous n'avez jamais fait ce métier ?",
+      "Você nunca trabalhou nisso?"
+     ],
+     [
+      "Ce n'est pas grave, nous vous apprendrons.",
+      "Não tem problema, a gente ensina."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ce que nous demandons : des bras, de la patience et un réveil qui sonne fort.",
+      "O que pedimos: braços, paciência e um despertador bem alto."
+     ],
+     [
+      "Un CV n'est pas nécessaire.",
+      "Não precisa de currículo."
+     ],
+     [
+      "Si vous en avez un, nous le lirons après la première fournée.",
+      "Se você tiver, lemos depois da primeira fornada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pour l'entretien, il n'y a pas de rendez-vous à prendre.",
+      "Para a entrevista, não precisa marcar."
+     ],
+     [
+      "Venez un mardi ou un vendredi, à quatre heures du matin, par la porte de la cour.",
+      "Venha numa terça ou sexta, às quatro da manhã, pela porta do pátio."
+     ],
+     [
+      "Nous parlerons en travaillant.",
+      "A gente conversa trabalhando."
+     ],
+     [
+      "Nous vous demanderons pourquoi vous voulez faire du pain, et vous aurez le droit de demander pourquoi on fait ça.",
+      "Vamos perguntar por que você quer fazer pão, e você vai ter o direito de perguntar por que alguém faz isso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si vous arrivez à l'heure et réveillé, vous avez déjà la moitié du poste.",
+      "Se você chegar na hora e acordado, já tem metade da vaga."
+     ],
+     [
+      "L'autre moitié, c'est de revenir le lendemain.",
+      "A outra metade é voltar no dia seguinte."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "quartier",
+    "pt": "bairro"
+   },
+   {
+    "t": "réveil",
+    "pt": "despertador"
+   },
+   {
+    "t": "fournée",
+    "pt": "fornada"
+   },
+   {
+    "t": "lendemain",
+    "pt": "dia seguinte"
+   },
+   {
+    "t": "dès",
+    "pt": "a partir de"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que cherche cette boulangerie ?",
+    "o": [
+     "Une personne pour apprendre à faire le pain",
+     "Un comptable pour le matin",
+     "Un livreur avec une voiture"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment obtient-on un entretien ?",
+    "o": [
+     "Il faut envoyer un CV",
+     "Il suffit de venir tôt certains jours",
+     "Il faut téléphoner le mardi"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quel est, d'après l'annonce, le plus difficile dans ce travail ?",
+    "o": [
+     "Écrire un bon CV",
+     "Connaître déjà toutes les recettes",
+     "Supporter les horaires jour après jour"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "entrevista-b1-07",
+  "nivel": "B1",
+  "tema": "trabalho",
+  "capacidade": "entrevista",
+  "genero": "entrevista",
+  "titulo": "Conductrice à cinquante-huit ans",
+  "titulo_pt": "Motorista aos cinquenta e oito",
+  "lugar": "Limoges",
+  "nomes": [
+   "Brigitte"
+  ],
+  "vozes": {
+   "journaliste": "m",
+   "Brigitte": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Brigitte, vous avez été engagée comme conductrice de bus à cinquante-huit ans.",
+      "Brigitte, a senhora foi contratada como motorista de ônibus aos cinquenta e oito anos."
+     ],
+     [
+      "Que faisiez-vous avant ?",
+      "O que fazia antes?"
+     ]
+    ]
+   },
+   {
+    "q": "Brigitte",
+    "f": [
+     [
+      "J'étais secrétaire dans une assurance, pendant vingt-neuf ans.",
+      "Fui secretária numa seguradora por vinte e nove anos."
+     ],
+     [
+      "Un matin, j'ai compris que je regardais les bus par la fenêtre toute la journée.",
+      "Um dia de manhã, percebi que passava o dia olhando os ônibus pela janela."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Comment s'est passé l'entretien ?",
+      "Como foi a entrevista?"
+     ]
+    ]
+   },
+   {
+    "q": "Brigitte",
+    "f": [
+     [
+      "Ils étaient trois, et le plus jeune m'a demandé si je supportais le stress.",
+      "Eram três, e o mais novo me perguntou se eu aguentava estresse."
+     ],
+     [
+      "J'ai répondu que j'avais élevé des triplés.",
+      "Respondi que criei trigêmeos."
+     ],
+     [
+      "Il n'a plus posé de question.",
+      "Ele não perguntou mais nada."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et vous, qu'est-ce que vous avez demandé ?",
+      "E a senhora, o que perguntou?"
+     ]
+    ]
+   },
+   {
+    "q": "Brigitte",
+    "f": [
+     [
+      "S'il y avait des toilettes au terminus.",
+      "Se tinha banheiro no ponto final."
+     ],
+     [
+      "C'est la question la plus importante du métier, et personne n'ose la poser.",
+      "É a pergunta mais importante da profissão, e ninguém tem coragem de fazer."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Votre ancien chef a été surpris ?",
+      "Seu antigo chefe ficou surpreso?"
+     ]
+    ]
+   },
+   {
+    "q": "Brigitte",
+    "f": [
+     [
+      "Il m'a dit que je reviendrais avant Noël.",
+      "Ele disse que eu voltaria antes do Natal."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Vous avez de ses nouvelles ?",
+      "A senhora tem notícias dele?"
+     ]
+    ]
+   },
+   {
+    "q": "Brigitte",
+    "f": [
+     [
+      "Tous les matins, il prend la ligne quatre.",
+      "Toda manhã, ele pega a linha quatro."
+     ],
+     [
+      "Il court, et quand il est en retard, je l'attends presque toujours.",
+      "Ele vem correndo e, quando está atrasado, eu quase sempre espero."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "engagée",
+    "pt": "contratada"
+   },
+   {
+    "t": "assurance",
+    "pt": "seguradora"
+   },
+   {
+    "t": "élevé",
+    "pt": "criei"
+   },
+   {
+    "t": "ose",
+    "pt": "tem coragem de"
+   },
+   {
+    "t": "presque",
+    "pt": "quase"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parle cette interview ?",
+    "o": [
+     "D'un changement de métier tardif",
+     "D'une grève des bus",
+     "D'un départ à la retraite"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce que Brigitte a demandé à l'entretien ?",
+    "o": [
+     "Le salaire",
+     "S'il y avait des toilettes au bout de la ligne",
+     "Si elle devait porter un uniforme"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que sait-on de son ancien chef ?",
+    "o": [
+     "Il l'a reprise avant Noël",
+     "Il conduit la ligne quatre",
+     "Il est devenu un de ses passagers"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ }
+]

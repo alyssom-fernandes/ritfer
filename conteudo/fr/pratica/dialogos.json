@@ -1,0 +1,3812 @@
+[
+ {
+  "id": "vizinho",
+  "nivel": "A1",
+  "capacidade": "saudar",
+  "titulo": "Cumprimentar um vizinho no elevador",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Lívia",
+   "B": "Monsieur Garnier"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonjour, monsieur !",
+    "pt": "Bom dia!"
+   },
+   {
+    "q": "B",
+    "t": "Bonjour, madame. Vous êtes la nouvelle voisine ?",
+    "pt": "Bom dia. A senhora é a vizinha nova?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, je m'appelle Lívia. J'habite au cinquième.",
+    "pt": "Sou, eu me chamo Lívia. Moro no quinto."
+   },
+   {
+    "q": "B",
+    "t": "Enchanté. Moi, c'est Garnier, au deuxième.",
+    "pt": "Prazer. Eu sou o Garnier, do segundo."
+   },
+   {
+    "q": "A",
+    "t": "Enchantée. Vous allez bien ?",
+    "pt": "Prazer. O senhor está bem?"
+   },
+   {
+    "q": "B",
+    "t": "Très bien, merci. Et vous ?",
+    "pt": "Muito bem, obrigado. E a senhora?"
+   },
+   {
+    "q": "A",
+    "t": "Ça va, merci. Un peu fatiguée.",
+    "pt": "Tudo bem, obrigada. Um pouco cansada."
+   },
+   {
+    "q": "B",
+    "t": "Ah, c'est lundi ! Vous allez au travail ?",
+    "pt": "Ah, é segunda! Está indo para o trabalho?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, et je suis en retard. Bonne journée !",
+    "pt": "Estou, e estou atrasada. Tenha um bom dia!"
+   },
+   {
+    "q": "B",
+    "t": "Merci, à vous aussi. Au revoir !",
+    "pt": "Obrigado, a senhora também. Até logo!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Em que andar o senhor Garnier mora?",
+    "o": [
+     "No quinto",
+     "No segundo",
+     "No primeiro"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Lívia não fica conversando?",
+    "o": [
+     "Está atrasada para o trabalho",
+     "Não gosta do vizinho",
+     "Está com fome"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "apresentar",
+  "nivel": "A1",
+  "capacidade": "apresentar",
+  "titulo": "O primeiro dia do curso",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Caio",
+   "B": "Manon"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Salut ! Cette place est libre ?",
+    "pt": "Oi! Este lugar está livre?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, oui. Moi, c'est Caio. Et toi ?",
+    "pt": "Está, sim. Eu sou o Caio. E você?"
+   },
+   {
+    "q": "B",
+    "t": "Manon. Tu viens d'où, Caio ?",
+    "pt": "Manon. De onde você é, Caio?"
+   },
+   {
+    "q": "A",
+    "t": "Du Brésil, de Recife. Et toi, tu es d'ici ?",
+    "pt": "Do Brasil, de Recife. E você, é daqui?"
+   },
+   {
+    "q": "B",
+    "t": "Non, je viens de Brest. Mais je travaille ici, à Lyon.",
+    "pt": "Não, eu sou de Brest. Mas trabalho aqui, em Lyon."
+   },
+   {
+    "q": "A",
+    "t": "Ah bon ? Qu'est-ce que tu fais ?",
+    "pt": "Ah, é? O que você faz?"
+   },
+   {
+    "q": "B",
+    "t": "Je suis infirmière. Et toi ?",
+    "pt": "Sou enfermeira. E você?"
+   },
+   {
+    "q": "A",
+    "t": "Je suis cuisinier, dans un petit restaurant.",
+    "pt": "Sou cozinheiro, num restaurante pequeno."
+   },
+   {
+    "q": "B",
+    "t": "Super ! Et... pourquoi un cours de photo ?",
+    "pt": "Que legal! E... por que um curso de fotografia?"
+   },
+   {
+    "q": "A",
+    "t": "Pour les photos de mes plats. Elles sont horribles !",
+    "pt": "Por causa das fotos dos meus pratos. São horríveis!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "De onde a Manon é?",
+    "o": [
+     "De Lyon",
+     "De Recife",
+     "De Brest"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o Caio faz o curso?",
+    "o": [
+     "Para conhecer gente",
+     "Para fotografar os pratos dele",
+     "Para mudar de profissão"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "repetir",
+  "nivel": "A1",
+  "capacidade": "nao-entendi",
+  "titulo": "Pedir para repetir",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Renan",
+   "B": "La bibliothécaire"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bonjour. Vous avez votre carte de lecteur ?",
+    "pt": "Bom dia. O senhor está com a carteirinha de leitor?"
+   },
+   {
+    "q": "A",
+    "t": "Pardon, je ne comprends pas. Vous pouvez répéter ?",
+    "pt": "Desculpe, não entendo. Pode repetir?"
+   },
+   {
+    "q": "B",
+    "t": "Bien sûr. Est-ce que vous avez une carte ? Pour prendre des livres.",
+    "pt": "Claro. O senhor tem carteirinha? Para pegar livros."
+   },
+   {
+    "q": "A",
+    "t": "Ah ! Non, je n'ai pas de carte.",
+    "pt": "Ah! Não, não tenho carteirinha."
+   },
+   {
+    "q": "B",
+    "t": "Ce n'est pas grave. Il me faut un justificatif de domicile.",
+    "pt": "Não tem problema. Preciso de um comprovante de residência."
+   },
+   {
+    "q": "A",
+    "t": "Un... quoi ? Plus lentement, s'il vous plaît.",
+    "pt": "Um... o quê? Mais devagar, por favor."
+   },
+   {
+    "q": "B",
+    "t": "Un papier avec votre adresse. Une facture, par exemple.",
+    "pt": "Um papel com o seu endereço. Uma conta, por exemplo."
+   },
+   {
+    "q": "A",
+    "t": "D'accord. Sur mon téléphone, c'est possible ?",
+    "pt": "Certo. No meu celular, pode ser?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, très bien. Et c'est gratuit.",
+    "pt": "Pode, está ótimo. E é de graça."
+   },
+   {
+    "q": "A",
+    "t": "Gratuit ? Ça, je comprends ! Merci, madame.",
+    "pt": "De graça? Isso eu entendo! Obrigado, senhora."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que é um “justificatif de domicile”?",
+    "o": [
+     "Um papel com o endereço",
+     "Uma lista de livros",
+     "Um documento com foto"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa a carteirinha?",
+    "o": [
+     "Cinco euros",
+     "Nada",
+     "Quinze euros"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "numero-telefone",
+  "nivel": "A1",
+  "capacidade": "numeros",
+  "titulo": "Trocar telefone e marcar a hora",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Elisa",
+   "B": "Hugo"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Hugo, on travaille ensemble jeudi ?",
+    "pt": "Hugo, vamos estudar juntos na quinta?"
+   },
+   {
+    "q": "B",
+    "t": "D'accord. C'est quoi, ton numéro ?",
+    "pt": "Beleza. Qual é o seu número?"
+   },
+   {
+    "q": "A",
+    "t": "C'est le zéro six, douze, trente, soixante-quinze, vingt.",
+    "pt": "É zero seis, doze, trinta, setenta e cinco, vinte."
+   },
+   {
+    "q": "B",
+    "t": "Attends... zéro six, douze, trente, soixante-cinq...",
+    "pt": "Espera... zero seis, doze, trinta, sessenta e cinco..."
+   },
+   {
+    "q": "A",
+    "t": "Non, soixante-quinze. Sept, cinq.",
+    "pt": "Não, setenta e cinco. Sete, cinco."
+   },
+   {
+    "q": "B",
+    "t": "Ah, pardon. C'est bon. À quelle heure, jeudi ?",
+    "pt": "Ah, desculpa. Pronto. A que horas, na quinta?"
+   },
+   {
+    "q": "A",
+    "t": "À cinq heures ?",
+    "pt": "Às cinco?"
+   },
+   {
+    "q": "B",
+    "t": "Euh... je finis à cinq heures et demie. Six heures ?",
+    "pt": "Hum... eu saio às cinco e meia. Seis horas?"
+   },
+   {
+    "q": "A",
+    "t": "Parfait. Au café de la gare ?",
+    "pt": "Perfeito. No café da estação?"
+   },
+   {
+    "q": "B",
+    "t": "Oh non, le thé coûte cinq euros là-bas ! Viens chez moi.",
+    "pt": "Ah, não, o chá custa cinco euros lá! Vem para a minha casa."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Que número o Hugo anota errado?",
+    "o": [
+     "O trinta",
+     "O doze",
+     "O setenta e cinco"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas eles vão se encontrar?",
+    "o": [
+     "Às cinco e meia",
+     "Às seis",
+     "Às cinco"
+    ],
+    "c": 1,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "fotos-familia",
+  "nivel": "A1",
+  "capacidade": "familia",
+  "titulo": "Mostrar as fotos da família",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Bruno",
+   "B": "Clémence"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "C'est qui, sur la photo ?",
+    "pt": "Quem é, na foto?"
+   },
+   {
+    "q": "A",
+    "t": "C'est ma famille, au Brésil. Là, c'est mon père.",
+    "pt": "É a minha família, no Brasil. Aqui é o meu pai."
+   },
+   {
+    "q": "B",
+    "t": "Il a l'air sympa ! Et la dame avec le chapeau ?",
+    "pt": "Ele parece simpático! E a senhora de chapéu?"
+   },
+   {
+    "q": "A",
+    "t": "C'est ma grand-mère. Elle a quatre-vingt-deux ans.",
+    "pt": "É a minha avó. Ela tem oitenta e dois anos."
+   },
+   {
+    "q": "B",
+    "t": "Oh, elle est belle ! Tu as des frères et sœurs ?",
+    "pt": "Ah, ela é linda! Você tem irmãos?"
+   },
+   {
+    "q": "A",
+    "t": "J'ai une sœur, Bia. Elle est mariée, avec deux enfants.",
+    "pt": "Tenho uma irmã, a Bia. É casada e tem dois filhos."
+   },
+   {
+    "q": "B",
+    "t": "Et le bébé, là, c'est son fils ?",
+    "pt": "E o bebê, aqui, é filho dela?"
+   },
+   {
+    "q": "A",
+    "t": "Non... le bébé, c'est moi ! C'est une vieille photo.",
+    "pt": "Não... o bebê sou eu! É uma foto antiga."
+   },
+   {
+    "q": "B",
+    "t": "Toi ? Non ! Tu es trop mignon !",
+    "pt": "Você? Não acredito! Que fofo!"
+   },
+   {
+    "q": "A",
+    "t": "Merci. Bon, on regarde les photos de ta famille, maintenant ?",
+    "pt": "Obrigado. Bom, vamos ver as fotos da sua família agora?"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quem está de chapéu?",
+    "o": [
+     "A avó do Bruno",
+     "A mãe do Bruno",
+     "A irmã do Bruno"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem é o bebê da foto?",
+    "o": [
+     "O próprio Bruno",
+     "O filho dele",
+     "O sobrinho dele"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "horario",
+  "nivel": "A1",
+  "capacidade": "rotina",
+  "titulo": "Os horários de cada um",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Thaís",
+   "B": "Malik"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Tu te lèves à quelle heure, Malik ?",
+    "pt": "A que horas você se levanta, Malik?"
+   },
+   {
+    "q": "B",
+    "t": "Moi ? À quatre heures.",
+    "pt": "Eu? Às quatro."
+   },
+   {
+    "q": "A",
+    "t": "Quatre heures du matin ? Mais pourquoi ?",
+    "pt": "Quatro da manhã? Mas por quê?"
+   },
+   {
+    "q": "B",
+    "t": "Je suis boulanger. Le pain n'attend pas !",
+    "pt": "Sou padeiro. O pão não espera!"
+   },
+   {
+    "q": "A",
+    "t": "Ah oui... Et tu finis quand ?",
+    "pt": "Ah, é... E você sai que horas?"
+   },
+   {
+    "q": "B",
+    "t": "À midi. Après, je déjeune et je dors un peu. Et toi ?",
+    "pt": "Ao meio-dia. Depois almoço e durmo um pouco. E você?"
+   },
+   {
+    "q": "A",
+    "t": "Je commence à neuf heures et je rentre à sept heures.",
+    "pt": "Eu começo às nove e volto para casa às sete."
+   },
+   {
+    "q": "B",
+    "t": "Du soir ? C'est long !",
+    "pt": "Da noite? É muito tempo!"
+   },
+   {
+    "q": "A",
+    "t": "Oui, mais le vendredi, je travaille à la maison.",
+    "pt": "É, mas na sexta eu trabalho em casa."
+   },
+   {
+    "q": "B",
+    "t": "Alors on dîne ensemble vendredi ? À six heures !",
+    "pt": "Então vamos jantar juntos na sexta? Às seis!"
+   },
+   {
+    "q": "A",
+    "t": "Six heures ? D'accord... c'est l'heure du goûter, pour moi !",
+    "pt": "Seis horas? Tá bom... para mim é hora do lanche!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que o Malik acorda tão cedo?",
+    "o": [
+     "Ele mora longe",
+     "Ele é padeiro",
+     "Ele faz esporte"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Thaís faz na sexta?",
+    "o": [
+     "Sai mais tarde",
+     "Não trabalha",
+     "Trabalha em casa"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "meu-bairro",
+  "nivel": "A1",
+  "capacidade": "onde-moro",
+  "titulo": "Como é o seu bairro?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Otávio",
+   "B": "Jeanne"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Tu habites où, Otávio ?",
+    "pt": "Onde você mora, Otávio?"
+   },
+   {
+    "q": "A",
+    "t": "À Nantes, près de la gare.",
+    "pt": "Em Nantes, perto da estação."
+   },
+   {
+    "q": "B",
+    "t": "C'est bien, comme quartier ?",
+    "pt": "É bom, esse bairro?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, il y a tout : un marché, une piscine, deux boulangeries...",
+    "pt": "É, tem tudo: uma feira, uma piscina, duas padarias..."
+   },
+   {
+    "q": "B",
+    "t": "La chance ! Chez moi, il n'y a pas de boulangerie.",
+    "pt": "Que sorte! Perto da minha casa não tem padaria."
+   },
+   {
+    "q": "A",
+    "t": "Pas de boulangerie ? En France ?",
+    "pt": "Sem padaria? Na França?"
+   },
+   {
+    "q": "B",
+    "t": "Eh oui, j'habite à la campagne. Et ton appartement ?",
+    "pt": "Pois é, eu moro no campo. E o seu apartamento?"
+   },
+   {
+    "q": "A",
+    "t": "Il est petit : une chambre, une cuisine... mais il y a un balcon.",
+    "pt": "É pequeno: um quarto, uma cozinha... mas tem varanda."
+   },
+   {
+    "q": "B",
+    "t": "Et c'est calme ?",
+    "pt": "E é tranquilo?"
+   },
+   {
+    "q": "A",
+    "t": "Euh... il y a un train toutes les dix minutes.",
+    "pt": "Hum... passa um trem a cada dez minutos."
+   },
+   {
+    "q": "B",
+    "t": "Ah. Chez moi, il n'y a pas de pain, mais il n'y a pas de bruit !",
+    "pt": "Ah. Na minha casa não tem pão, mas também não tem barulho!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que falta perto da casa da Jeanne?",
+    "o": [
+     "Uma piscina",
+     "Uma feira",
+     "Uma padaria"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é o problema do apartamento do Otávio?",
+    "o": [
+     "Não tem varanda",
+     "O barulho dos trens",
+     "Fica longe de tudo"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "gostos",
+  "nivel": "A1",
+  "capacidade": "gostos",
+  "titulo": "Do que você gosta?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Helena",
+   "B": "Romain"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Tu aimes le fromage, Helena ?",
+    "pt": "Você gosta de queijo, Helena?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, j'adore ça ! Mais pas le bleu.",
+    "pt": "Gosto, adoro! Mas não do azul."
+   },
+   {
+    "q": "B",
+    "t": "Non ? Le bleu, c'est le meilleur !",
+    "pt": "Não? O azul é o melhor!"
+   },
+   {
+    "q": "A",
+    "t": "Désolée, je déteste l'odeur.",
+    "pt": "Desculpa, eu detesto o cheiro."
+   },
+   {
+    "q": "B",
+    "t": "Bon... Et la musique ? Tu aimes quoi ?",
+    "pt": "Bom... E música? Do que você gosta?"
+   },
+   {
+    "q": "A",
+    "t": "J'aime bien le jazz. Et toi ?",
+    "pt": "Gosto de jazz. E você?"
+   },
+   {
+    "q": "B",
+    "t": "Moi, je préfère le rock. Je joue de la batterie.",
+    "pt": "Eu prefiro rock. Eu toco bateria."
+   },
+   {
+    "q": "A",
+    "t": "Ah bon ? Chez toi ?",
+    "pt": "Ah, é? Em casa?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, le dimanche matin.",
+    "pt": "É, no domingo de manhã."
+   },
+   {
+    "q": "A",
+    "t": "Et tes voisins, ils aiment le rock aussi ?",
+    "pt": "E os seus vizinhos também gostam de rock?"
+   },
+   {
+    "q": "B",
+    "t": "Euh... pas beaucoup, non.",
+    "pt": "Hum... não muito, não."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Helena não come o queijo azul?",
+    "o": [
+     "Por causa do preço",
+     "Por causa do cheiro",
+     "Por causa da cor"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que os vizinhos do Romain acham?",
+    "o": [
+     "Não gostam do barulho",
+     "Gostam muito de rock",
+     "Tocam com ele"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "quem-e",
+  "nivel": "A1",
+  "capacidade": "descrever-pessoa",
+  "titulo": "Quem é aquela pessoa?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Gustavo",
+   "B": "Élodie"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Il y a du monde ! Tu connais tout le monde, ici ?",
+    "pt": "Quanta gente! Você conhece todo mundo aqui?"
+   },
+   {
+    "q": "B",
+    "t": "Presque. C'est l'anniversaire de mon frère.",
+    "pt": "Quase. É aniversário do meu irmão."
+   },
+   {
+    "q": "A",
+    "t": "C'est qui, le grand brun avec les lunettes ?",
+    "pt": "Quem é aquele alto, moreno, de óculos?"
+   },
+   {
+    "q": "B",
+    "t": "C'est mon cousin Arthur. Il est très drôle.",
+    "pt": "É o meu primo Arthur. Ele é muito engraçado."
+   },
+   {
+    "q": "A",
+    "t": "Et la fille en robe verte, à côté de lui ?",
+    "pt": "E a moça de vestido verde, ao lado dele?"
+   },
+   {
+    "q": "B",
+    "t": "C'est sa femme. Elle est prof de danse.",
+    "pt": "É a mulher dele. Ela é professora de dança."
+   },
+   {
+    "q": "A",
+    "t": "Et le petit monsieur aux cheveux blancs ?",
+    "pt": "E aquele senhor baixinho, de cabelo branco?"
+   },
+   {
+    "q": "B",
+    "t": "Où ça ? Près du gâteau ?",
+    "pt": "Onde? Perto do bolo?"
+   },
+   {
+    "q": "A",
+    "t": "Oui. Il mange depuis une heure.",
+    "pt": "É. Está comendo há uma hora."
+   },
+   {
+    "q": "B",
+    "t": "Ah, lui ! C'est le voisin. Il vient pour le bruit... et il reste pour le gâteau !",
+    "pt": "Ah, ele! É o vizinho. Ele vem por causa do barulho... e fica por causa do bolo!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quem está de vestido verde?",
+    "o": [
+     "Uma vizinha",
+     "A irmã da Élodie",
+     "A mulher do Arthur"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem é o senhor de cabelo branco?",
+    "o": [
+     "O avô do Arthur",
+     "O professor de dança",
+     "O vizinho"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "cafe",
+  "nivel": "A1",
+  "capacidade": "pedir-comida",
+  "titulo": "Pedir no café",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Bianca",
+   "B": "Le serveur"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bonjour ! Qu'est-ce que je vous sers ?",
+    "pt": "Bom dia! O que eu trago para a senhora?"
+   },
+   {
+    "q": "A",
+    "t": "Bonjour. Je voudrais un café crème, s'il vous plaît.",
+    "pt": "Bom dia. Eu queria um café com leite, por favor."
+   },
+   {
+    "q": "B",
+    "t": "Un grand ou un petit ?",
+    "pt": "Grande ou pequeno?"
+   },
+   {
+    "q": "A",
+    "t": "Un grand. Et vous avez des croissants ?",
+    "pt": "Grande. E tem croissant?"
+   },
+   {
+    "q": "B",
+    "t": "Ah, désolé, il n'y a plus de croissants. Il reste des tartines.",
+    "pt": "Ah, desculpe, acabou o croissant. Ainda tem pão com manteiga."
+   },
+   {
+    "q": "A",
+    "t": "Une tartine, alors. Avec de la confiture, c'est possible ?",
+    "pt": "Um pão com manteiga, então. Com geleia, pode ser?"
+   },
+   {
+    "q": "B",
+    "t": "Bien sûr. Fraise ou abricot ?",
+    "pt": "Claro. Morango ou damasco?"
+   },
+   {
+    "q": "A",
+    "t": "Abricot, s'il vous plaît.",
+    "pt": "Damasco, por favor."
+   },
+   {
+    "q": "B",
+    "t": "Et voilà, madame.",
+    "pt": "Prontinho, senhora."
+   },
+   {
+    "q": "A",
+    "t": "Merci. C'est combien ?",
+    "pt": "Obrigada. Quanto é?"
+   },
+   {
+    "q": "B",
+    "t": "Six euros cinquante. La confiture, c'est cadeau !",
+    "pt": "Seis euros e cinquenta. A geleia é por conta da casa!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Bianca não come croissant?",
+    "o": [
+     "Acabou",
+     "É caro",
+     "Ela não gosta"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela não paga?",
+    "o": [
+     "O pão",
+     "O café",
+     "A geleia"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "comprar-camiseta",
+  "nivel": "A1",
+  "capacidade": "loja",
+  "titulo": "Comprar uma camiseta",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Murilo",
+   "B": "La vendeuse"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bonjour, je peux vous aider ?",
+    "pt": "Bom dia, posso ajudar?"
+   },
+   {
+    "q": "A",
+    "t": "Bonjour. Je cherche un tee-shirt blanc, en M.",
+    "pt": "Bom dia. Estou procurando uma camiseta branca, tamanho M."
+   },
+   {
+    "q": "B",
+    "t": "Alors... en blanc, il y a seulement du L.",
+    "pt": "Vamos ver... em branco, só tem L."
+   },
+   {
+    "q": "A",
+    "t": "Le L est trop grand pour moi. Et en bleu ?",
+    "pt": "O L é grande demais para mim. E em azul?"
+   },
+   {
+    "q": "B",
+    "t": "En bleu, oui, j'ai un M. Voilà.",
+    "pt": "Em azul tenho, sim, um M. Aqui está."
+   },
+   {
+    "q": "A",
+    "t": "Il est joli. Je peux l'essayer ?",
+    "pt": "É bonita. Posso experimentar?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, les cabines sont au fond.",
+    "pt": "Pode, os provadores ficam no fundo."
+   },
+   {
+    "q": "A",
+    "t": "Il me va bien. Il coûte combien ?",
+    "pt": "Ficou boa em mim. Quanto custa?"
+   },
+   {
+    "q": "B",
+    "t": "Quinze euros. Et le deuxième est à moitié prix.",
+    "pt": "Quinze euros. E a segunda sai pela metade do preço."
+   },
+   {
+    "q": "A",
+    "t": "Hmm... alors je prends le bleu, et le blanc en L.",
+    "pt": "Hum... então vou levar a azul, e a branca em L."
+   },
+   {
+    "q": "B",
+    "t": "En L ? Mais il est trop grand !",
+    "pt": "Em L? Mas é grande demais!"
+   },
+   {
+    "q": "A",
+    "t": "C'est pour dormir !",
+    "pt": "É para dormir!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Que tamanho a loja tem em branco?",
+    "o": [
+     "Só o M",
+     "Só o L",
+     "O M e o L"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para que o Murilo leva a camiseta branca?",
+    "o": [
+     "Para trabalhar",
+     "Para dar de presente",
+     "Para dormir"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "clima",
+  "nivel": "A1",
+  "capacidade": "clima-planos",
+  "titulo": "O tempo e o plano de sábado",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Cecília",
+   "B": "Bastien"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Il fait quel temps, samedi, à Biarritz ?",
+    "pt": "Como vai estar o tempo no sábado, em Biarritz?"
+   },
+   {
+    "q": "B",
+    "t": "Attends, je regarde. Il va pleuvoir le matin.",
+    "pt": "Espera, vou ver. Vai chover de manhã."
+   },
+   {
+    "q": "A",
+    "t": "Oh non ! Et l'après-midi ?",
+    "pt": "Ah, não! E à tarde?"
+   },
+   {
+    "q": "B",
+    "t": "L'après-midi, il y a du vent, mais il ne pleut pas.",
+    "pt": "À tarde tem vento, mas não chove."
+   },
+   {
+    "q": "A",
+    "t": "Alors on va à la plage l'après-midi ?",
+    "pt": "Então vamos à praia à tarde?"
+   },
+   {
+    "q": "B",
+    "t": "Avec le vent ? Il va faire quinze degrés !",
+    "pt": "Com o vento? Vai fazer quinze graus!"
+   },
+   {
+    "q": "A",
+    "t": "Quinze ? Pour moi, c'est l'hiver, ça !",
+    "pt": "Quinze? Para mim, isso é inverno!"
+   },
+   {
+    "q": "B",
+    "t": "On peut aller à l'aquarium. Il ne pleut pas à l'aquarium.",
+    "pt": "A gente pode ir ao aquário. No aquário não chove."
+   },
+   {
+    "q": "A",
+    "t": "Bonne idée. On se retrouve à quelle heure ?",
+    "pt": "Boa ideia. A que horas a gente se encontra?"
+   },
+   {
+    "q": "B",
+    "t": "À dix heures, devant l'entrée. Et prends un parapluie !",
+    "pt": "Às dez, na frente da entrada. E leve um guarda-chuva!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Como vai estar o tempo de manhã?",
+    "o": [
+     "Vai ter só vento",
+     "Vai chover",
+     "Vai fazer sol"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde eles vão no sábado?",
+    "o": [
+     "Ao aquário",
+     "À praia",
+     "Ao cinema"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "caminho",
+  "nivel": "A2",
+  "capacidade": "direcoes",
+  "titulo": "Pedir o caminho na rua",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Henrique",
+   "B": "La dame"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Excusez-moi, madame. Je cherche le musée des Beaux-Arts.",
+    "pt": "Com licença, senhora. Estou procurando o museu de Belas-Artes."
+   },
+   {
+    "q": "B",
+    "t": "Ah, vous êtes à pied ? C'est tout près.",
+    "pt": "Ah, o senhor está a pé? É bem perto."
+   },
+   {
+    "q": "A",
+    "t": "Oui, à pied. C'est par là ?",
+    "pt": "Estou, a pé. É por ali?"
+   },
+   {
+    "q": "B",
+    "t": "Non, de l'autre côté. Vous allez tout droit jusqu'au pont.",
+    "pt": "Não, do outro lado. O senhor vai reto até a ponte."
+   },
+   {
+    "q": "A",
+    "t": "Tout droit jusqu'au pont. Et après ?",
+    "pt": "Reto até a ponte. E depois?"
+   },
+   {
+    "q": "B",
+    "t": "Vous ne traversez pas. Vous prenez à gauche, le long de la rivière.",
+    "pt": "O senhor não atravessa. Vira à esquerda, ao longo do rio."
+   },
+   {
+    "q": "A",
+    "t": "Donc à gauche, avant le pont. C'est loin ?",
+    "pt": "Então à esquerda, antes da ponte. É longe?"
+   },
+   {
+    "q": "B",
+    "t": "Cinq minutes. C'est un grand bâtiment jaune, à côté d'un cinéma.",
+    "pt": "Cinco minutos. É um prédio grande e amarelo, ao lado de um cinema."
+   },
+   {
+    "q": "A",
+    "t": "Merci beaucoup, madame. Bonne journée !",
+    "pt": "Muito obrigado, senhora. Tenha um bom dia!"
+   },
+   {
+    "q": "B",
+    "t": "Attendez ! On est mardi. Le mardi, il est fermé !",
+    "pt": "Espere! Hoje é terça. Às terças ele fecha!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que o Henrique tem que fazer na ponte?",
+    "o": [
+     "Virar à esquerda, sem atravessar",
+     "Virar à direita",
+     "Atravessar e ir reto"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece se ele for agora?",
+    "o": [
+     "Vai chegar bem na hora",
+     "Vai entrar de graça",
+     "Vai achar o museu fechado"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "ontem-noite",
+  "nivel": "A2",
+  "capacidade": "ontem",
+  "titulo": "O que você fez ontem à noite?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Noemi",
+   "B": "Quentin"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Tu as l'air fatiguée, Noemi. Tu as mal dormi ?",
+    "pt": "Você está com cara de cansada, Noemi. Dormiu mal?"
+   },
+   {
+    "q": "A",
+    "t": "J'ai dormi trois heures ! Hier soir, je suis allée à un concert.",
+    "pt": "Dormi três horas! Ontem à noite eu fui a um show."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui ? C'était bien ?",
+    "pt": "Ah, é? Foi bom?"
+   },
+   {
+    "q": "A",
+    "t": "Génial ! Mais on a raté le dernier métro.",
+    "pt": "Ótimo! Mas a gente perdeu o último metrô."
+   },
+   {
+    "q": "B",
+    "t": "Aïe. Et vous avez pris un taxi ?",
+    "pt": "Ai. E vocês pegaram um táxi?"
+   },
+   {
+    "q": "A",
+    "t": "Non, il n'y avait pas de taxis. On est rentrés à pied.",
+    "pt": "Não, não tinha táxi. A gente voltou a pé."
+   },
+   {
+    "q": "B",
+    "t": "À pied ? Jusqu'à chez toi ?",
+    "pt": "A pé? Até a sua casa?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, une heure et demie. Et toi, tu as fait quoi ?",
+    "pt": "É, uma hora e meia. E você, o que fez?"
+   },
+   {
+    "q": "B",
+    "t": "Rien. J'ai mangé une pizza et je me suis couché à neuf heures.",
+    "pt": "Nada. Comi uma pizza e fui dormir às nove."
+   },
+   {
+    "q": "A",
+    "t": "Tu sais quoi ? Je suis un peu jalouse !",
+    "pt": "Sabe de uma coisa? Estou com um pouco de inveja!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Como a Noemi voltou para casa?",
+    "o": [
+     "De táxi",
+     "A pé",
+     "De metrô"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Do que ela tem inveja?",
+    "o": [
+     "Da noite de sono do Quentin",
+     "Da pizza do Quentin",
+     "Do show do Quentin"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "aeroporto",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "titulo": "Na imigração",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Larissa",
+   "B": "L'agent"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bonjour, madame. Votre passeport, s'il vous plaît.",
+    "pt": "Bom dia, senhora. O seu passaporte, por favor."
+   },
+   {
+    "q": "A",
+    "t": "Bonjour. Voilà.",
+    "pt": "Bom dia. Aqui está."
+   },
+   {
+    "q": "B",
+    "t": "Vous venez pour le travail ou pour les vacances ?",
+    "pt": "A senhora vem a trabalho ou de férias?"
+   },
+   {
+    "q": "A",
+    "t": "Pour les vacances. Je vais voir une amie.",
+    "pt": "De férias. Vou visitar uma amiga."
+   },
+   {
+    "q": "B",
+    "t": "Vous restez combien de temps en France ?",
+    "pt": "Quanto tempo a senhora fica na França?"
+   },
+   {
+    "q": "A",
+    "t": "Douze jours. Une semaine à Paris, et après, à Toulouse.",
+    "pt": "Doze dias. Uma semana em Paris e depois em Toulouse."
+   },
+   {
+    "q": "B",
+    "t": "Et vous dormez où, à Paris ?",
+    "pt": "E onde a senhora vai dormir, em Paris?"
+   },
+   {
+    "q": "A",
+    "t": "Chez mon amie. J'ai une lettre avec son adresse.",
+    "pt": "Na casa da minha amiga. Tenho uma carta com o endereço dela."
+   },
+   {
+    "q": "B",
+    "t": "Très bien. Et votre billet de retour ?",
+    "pt": "Muito bem. E a sua passagem de volta?"
+   },
+   {
+    "q": "A",
+    "t": "Il est sur mon téléphone... Oh non, je n'ai plus de batterie !",
+    "pt": "Está no meu celular... Ai, não, acabou a bateria!"
+   },
+   {
+    "q": "B",
+    "t": "Il y a une prise juste là. Prenez votre temps.",
+    "pt": "Tem uma tomada bem ali. Fique à vontade."
+   },
+   {
+    "q": "A",
+    "t": "Merci, vous êtes gentil !",
+    "pt": "Obrigada, o senhor é gentil!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo a Larissa vai ficar na França?",
+    "o": [
+     "Doze dias",
+     "Duas semanas",
+     "Uma semana"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela não mostra a passagem na hora?",
+    "o": [
+     "Ela esqueceu a passagem em casa",
+     "O celular está sem bateria",
+     "Ela não comprou a volta"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "hotel",
+  "nivel": "A2",
+  "capacidade": "viagem",
+  "titulo": "Chegar ao hotel",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Vinícius",
+   "B": "La réceptionniste"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonsoir. J'ai une réservation au nom de Prado.",
+    "pt": "Boa noite. Tenho uma reserva em nome de Prado."
+   },
+   {
+    "q": "B",
+    "t": "Bonsoir, monsieur. Prado... Deux nuits, chambre double ?",
+    "pt": "Boa noite. Prado... Duas noites, quarto de casal?"
+   },
+   {
+    "q": "A",
+    "t": "Trois nuits, je crois. J'ai le mail ici.",
+    "pt": "Três noites, acho. Estou com o e-mail aqui."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui, pardon, trois nuits. Vous avez la chambre 14, au premier étage.",
+    "pt": "Ah, sim, desculpe, três noites. O seu quarto é o 14, no primeiro andar."
+   },
+   {
+    "q": "A",
+    "t": "Est-ce qu'il y a un ascenseur ? Ma valise est très lourde.",
+    "pt": "Tem elevador? A minha mala é muito pesada."
+   },
+   {
+    "q": "B",
+    "t": "Non, mais mon collègue va vous aider.",
+    "pt": "Não, mas o meu colega vai ajudar o senhor."
+   },
+   {
+    "q": "A",
+    "t": "Merci. Le petit déjeuner est à quelle heure ?",
+    "pt": "Obrigado. O café da manhã é a que horas?"
+   },
+   {
+    "q": "B",
+    "t": "De sept heures à dix heures. C'est douze euros.",
+    "pt": "Das sete às dez. São doze euros."
+   },
+   {
+    "q": "A",
+    "t": "Ah, ce n'est pas compris ?",
+    "pt": "Ah, não está incluído?"
+   },
+   {
+    "q": "B",
+    "t": "Non. Mais entre nous, le café d'en face est très bon... et moins cher.",
+    "pt": "Não. Mas cá entre nós, o café da frente é muito bom... e mais barato."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quantas noites o Vinícius vai ficar?",
+    "o": [
+     "Quatro",
+     "Duas",
+     "Três"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a recepcionista aconselha?",
+    "o": [
+     "Tomar o café da manhã em frente",
+     "Acordar antes das sete",
+     "Mudar de quarto"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "farmacia",
+  "nivel": "A2",
+  "capacidade": "saude",
+  "titulo": "Na farmácia",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Jaqueline",
+   "B": "Le pharmacien"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bonjour. C'est à vous, madame.",
+    "pt": "Bom dia. É a sua vez, senhora."
+   },
+   {
+    "q": "A",
+    "t": "Bonjour. J'ai mal à la gorge et je tousse beaucoup.",
+    "pt": "Bom dia. Estou com dor de garganta e tossindo muito."
+   },
+   {
+    "q": "B",
+    "t": "Depuis combien de temps ?",
+    "pt": "Há quanto tempo?"
+   },
+   {
+    "q": "A",
+    "t": "Depuis samedi.",
+    "pt": "Desde sábado."
+   },
+   {
+    "q": "B",
+    "t": "Vous avez de la fièvre ?",
+    "pt": "A senhora está com febre?"
+   },
+   {
+    "q": "A",
+    "t": "Non, mais je dors mal. La nuit, c'est pire.",
+    "pt": "Não, mas durmo mal. De noite é pior."
+   },
+   {
+    "q": "B",
+    "t": "Je vous donne un sirop, et des pastilles pour la gorge.",
+    "pt": "Vou dar um xarope para a senhora, e umas pastilhas para a garganta."
+   },
+   {
+    "q": "A",
+    "t": "Il y a du miel dans le sirop ? Je suis allergique.",
+    "pt": "Tem mel no xarope? Eu sou alérgica."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui, il y en a. Alors prenez plutôt celui-ci.",
+    "pt": "Ah, tem, sim. Então leve este aqui."
+   },
+   {
+    "q": "A",
+    "t": "Merci. Et si ça continue ?",
+    "pt": "Obrigada. E se continuar?"
+   },
+   {
+    "q": "B",
+    "t": "Si ça ne va pas mieux dans trois jours, allez chez le médecin.",
+    "pt": "Se não melhorar em três dias, vá ao médico."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que o farmacêutico troca o xarope?",
+    "o": [
+     "Ela está com febre",
+     "Ela é alérgica a mel",
+     "O primeiro é caro"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando ela deve ir ao médico?",
+    "o": [
+     "Se não melhorar em três dias",
+     "No sábado",
+     "Hoje mesmo"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana",
+  "nivel": "A2",
+  "capacidade": "fim-de-semana",
+  "titulo": "Conversa de segunda-feira",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Sílvia",
+   "B": "Yanis"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Salut, Yanis. Tu as passé un bon week-end ?",
+    "pt": "Oi, Yanis. Passou bem o fim de semana?"
+   },
+   {
+    "q": "B",
+    "t": "Bof. J'ai déménagé.",
+    "pt": "Mais ou menos. Eu me mudei."
+   },
+   {
+    "q": "A",
+    "t": "Ah bon ? Tout seul ?",
+    "pt": "Ah, é? Sozinho?"
+   },
+   {
+    "q": "B",
+    "t": "Non, avec mon frère. Mais l'ascenseur était en panne.",
+    "pt": "Não, com o meu irmão. Mas o elevador estava quebrado."
+   },
+   {
+    "q": "A",
+    "t": "Oh là là ! Tu habites à quel étage ?",
+    "pt": "Nossa! Em que andar você mora?"
+   },
+   {
+    "q": "B",
+    "t": "Au sixième. J'ai mal partout ! Et toi ?",
+    "pt": "No sexto. Estou todo dolorido! E você?"
+   },
+   {
+    "q": "A",
+    "t": "Moi, samedi, je suis restée à la maison. Il pleuvait.",
+    "pt": "Eu fiquei em casa no sábado. Estava chovendo."
+   },
+   {
+    "q": "B",
+    "t": "Et dimanche ?",
+    "pt": "E no domingo?"
+   },
+   {
+    "q": "A",
+    "t": "Dimanche, je suis allée à la mer. J'ai mangé des moules.",
+    "pt": "No domingo eu fui ao mar. Comi mexilhões."
+   },
+   {
+    "q": "B",
+    "t": "La chance ! Le week-end prochain, je viens avec toi.",
+    "pt": "Que sorte! No próximo fim de semana eu vou com você."
+   },
+   {
+    "q": "A",
+    "t": "D'accord, mais c'est toi qui conduis !",
+    "pt": "Tá bom, mas é você que dirige!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que a mudança do Yanis foi difícil?",
+    "o": [
+     "Ele estava sozinho",
+     "Estava chovendo",
+     "O elevador estava quebrado"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Sílvia fez no domingo?",
+    "o": [
+     "Ficou em casa",
+     "Foi ao mar",
+     "Ajudou na mudança"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "reuniao-marcar",
+  "nivel": "A2",
+  "capacidade": "agenda",
+  "titulo": "Remarcar uma reunião",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Amanda",
+   "B": "Monsieur Perrin"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonjour, monsieur Perrin. C'est Amanda Lopes, pour notre rendez-vous de mardi.",
+    "pt": "Bom dia, senhor Perrin. É a Amanda Lopes, sobre a nossa reunião de terça."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui, bonjour. Mardi à dix heures, c'est ça ?",
+    "pt": "Ah, sim, bom dia. Terça às dez, não é?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, mais j'ai un problème : je ne suis pas libre mardi matin.",
+    "pt": "É, mas tenho um problema: não estou livre na terça de manhã."
+   },
+   {
+    "q": "B",
+    "t": "Vous préférez l'après-midi ?",
+    "pt": "A senhora prefere à tarde?"
+   },
+   {
+    "q": "A",
+    "t": "Oui. Est-ce que quinze heures, c'est possible ?",
+    "pt": "Prefiro. Às quinze horas seria possível?"
+   },
+   {
+    "q": "B",
+    "t": "Attendez, je regarde... Non, je suis en réunion jusqu'à seize heures.",
+    "pt": "Espere, vou ver... Não, estou em reunião até as dezesseis."
+   },
+   {
+    "q": "A",
+    "t": "Et mercredi, à la même heure ?",
+    "pt": "E na quarta, no mesmo horário?"
+   },
+   {
+    "q": "B",
+    "t": "Mercredi à quinze heures, c'est parfait.",
+    "pt": "Quarta às quinze está perfeito."
+   },
+   {
+    "q": "A",
+    "t": "Merci beaucoup. On se retrouve dans votre bureau ?",
+    "pt": "Muito obrigada. A gente se encontra na sua sala?"
+   },
+   {
+    "q": "B",
+    "t": "Non, venez plutôt au café en bas. Mon bureau est en travaux !",
+    "pt": "Não, venha ao café lá embaixo. A minha sala está em obras!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quando vai ser a reunião?",
+    "o": [
+     "Terça às dez",
+     "Terça às dezesseis",
+     "Quarta às quinze"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que não vai ser na sala dele?",
+    "o": [
+     "Está ocupada",
+     "É pequena",
+     "Está em obras"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "recado",
+  "nivel": "A2",
+  "capacidade": "telefone",
+  "titulo": "Deixar um recado",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Fábio",
+   "B": "La secrétaire"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Garage Lemoine, bonjour.",
+    "pt": "Oficina Lemoine, bom dia."
+   },
+   {
+    "q": "A",
+    "t": "Bonjour, je voudrais parler à monsieur Lemoine, s'il vous plaît.",
+    "pt": "Bom dia, eu queria falar com o senhor Lemoine, por favor."
+   },
+   {
+    "q": "B",
+    "t": "Il n'est pas là ce matin. C'est de la part de qui ?",
+    "pt": "Ele não está agora de manhã. Quem gostaria?"
+   },
+   {
+    "q": "A",
+    "t": "Fábio Teles. Il a ma voiture depuis lundi.",
+    "pt": "Fábio Teles. Ele está com o meu carro desde segunda."
+   },
+   {
+    "q": "B",
+    "t": "Vous voulez lui laisser un message ?",
+    "pt": "O senhor quer deixar um recado para ele?"
+   },
+   {
+    "q": "A",
+    "t": "Oui. Est-ce qu'il peut me rappeler avant midi ?",
+    "pt": "Quero. Ele pode me ligar de volta antes do meio-dia?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, je lui dis. Votre numéro, s'il vous plaît ?",
+    "pt": "Pode, eu aviso. O seu número, por favor?"
+   },
+   {
+    "q": "A",
+    "t": "Il l'a déjà. Je pars en voyage ce soir, alors c'est urgent.",
+    "pt": "Ele já tem. Eu viajo hoje à noite, então é urgente."
+   },
+   {
+    "q": "B",
+    "t": "Attendez... votre voiture, c'est la petite rouge ?",
+    "pt": "Espere... o seu carro é o vermelho pequeno?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, c'est ça.",
+    "pt": "É, esse mesmo."
+   },
+   {
+    "q": "B",
+    "t": "Elle est prête ! Vous pouvez venir la chercher.",
+    "pt": "Está pronto! O senhor pode vir buscar."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "Por que é urgente?",
+    "o": [
+     "Ele viaja hoje à noite",
+     "Ele precisa vender o carro",
+     "A oficina vai fechar"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a boa notícia?",
+    "o": [
+     "O dono da oficina chegou",
+     "O conserto é de graça",
+     "O carro está pronto"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "trem",
+  "nivel": "A2",
+  "capacidade": "transporte",
+  "titulo": "Comprar passagem de trem",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Sabrina",
+   "B": "L'employé"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonjour. Un billet pour Strasbourg, s'il vous plaît.",
+    "pt": "Bom dia. Uma passagem para Estrasburgo, por favor."
+   },
+   {
+    "q": "B",
+    "t": "Bonjour. Pour aujourd'hui ?",
+    "pt": "Bom dia. Para hoje?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, pour ce matin.",
+    "pt": "É, para agora de manhã."
+   },
+   {
+    "q": "B",
+    "t": "Le prochain part à dix heures dix. Il est complet.",
+    "pt": "O próximo sai às dez e dez. Está lotado."
+   },
+   {
+    "q": "A",
+    "t": "Et après, il y en a un à quelle heure ?",
+    "pt": "E depois, tem um a que horas?"
+   },
+   {
+    "q": "B",
+    "t": "À onze heures quarante, mais il faut changer à Dijon.",
+    "pt": "Às onze e quarenta, mas é preciso trocar de trem em Dijon."
+   },
+   {
+    "q": "A",
+    "t": "J'ai combien de temps pour changer ?",
+    "pt": "Quanto tempo eu tenho para trocar?"
+   },
+   {
+    "q": "B",
+    "t": "Huit minutes.",
+    "pt": "Oito minutos."
+   },
+   {
+    "q": "A",
+    "t": "Oh là là, c'est court ! Il part de quel quai, le deuxième train ?",
+    "pt": "Nossa, é pouco! De que plataforma sai o segundo trem?"
+   },
+   {
+    "q": "B",
+    "t": "Du quai d'en face. Vous n'avez pas besoin de courir.",
+    "pt": "Da plataforma em frente. A senhora não precisa correr."
+   },
+   {
+    "q": "A",
+    "t": "Alors d'accord. C'est combien ?",
+    "pt": "Então está bem. Quanto é?"
+   },
+   {
+    "q": "B",
+    "t": "Trente-neuf euros. Bon voyage !",
+    "pt": "Trinta e nove euros. Boa viagem!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela não pega o trem das dez e dez?",
+    "o": [
+     "Está lotado",
+     "É mais caro",
+     "Já saiu"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a troca em Dijon vai ser fácil?",
+    "o": [
+     "O trem espera por ela",
+     "O outro trem sai da plataforma em frente",
+     "Ela tem quarenta minutos"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "convite",
+  "nivel": "A2",
+  "capacidade": "convite",
+  "titulo": "Convidar e combinar outra data",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Alan",
+   "B": "Pauline"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Pauline, tu es libre samedi soir ? Je fais une feijoada.",
+    "pt": "Pauline, você está livre no sábado à noite? Vou fazer uma feijoada."
+   },
+   {
+    "q": "B",
+    "t": "Une quoi ?",
+    "pt": "Uma o quê?"
+   },
+   {
+    "q": "A",
+    "t": "Une feijoada ! C'est un plat brésilien, avec des haricots noirs.",
+    "pt": "Uma feijoada! É um prato brasileiro, com feijão-preto."
+   },
+   {
+    "q": "B",
+    "t": "Ça a l'air bon ! Mais samedi, je ne peux pas. Je garde mes neveux.",
+    "pt": "Parece bom! Mas no sábado não posso. Vou cuidar dos meus sobrinhos."
+   },
+   {
+    "q": "A",
+    "t": "Dommage. Et dimanche midi ?",
+    "pt": "Que pena. E no domingo, no almoço?"
+   },
+   {
+    "q": "B",
+    "t": "Dimanche, c'est parfait. Il y a de la viande, dans ton plat ?",
+    "pt": "Domingo é perfeito. Tem carne no seu prato?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, beaucoup de porc. Pourquoi ?",
+    "pt": "Tem, bastante porco. Por quê?"
+   },
+   {
+    "q": "B",
+    "t": "Euh... je suis végétarienne.",
+    "pt": "Hum... eu sou vegetariana."
+   },
+   {
+    "q": "A",
+    "t": "Pas de problème ! Je vais faire une petite casserole sans viande, pour toi.",
+    "pt": "Sem problema! Vou fazer uma panelinha sem carne para você."
+   },
+   {
+    "q": "B",
+    "t": "Tu es adorable. J'apporte le dessert !",
+    "pt": "Você é um amor. Eu levo a sobremesa!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Pauline não pode no sábado?",
+    "o": [
+     "Vai viajar",
+     "Vai cuidar dos sobrinhos",
+     "Vai trabalhar"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Alan vai fazer para ela?",
+    "o": [
+     "Um prato sem carne",
+     "Uma sobremesa",
+     "Um prato com peixe"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "dois-celulares",
+  "nivel": "A2",
+  "capacidade": "comparar",
+  "titulo": "Escolher entre dois celulares",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Lucas",
+   "B": "Camille"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Camille, aide-moi. Je prends le noir ou le bleu ?",
+    "pt": "Camille, me ajuda. Levo o preto ou o azul?"
+   },
+   {
+    "q": "B",
+    "t": "C'est quoi, la différence ?",
+    "pt": "Qual é a diferença?"
+   },
+   {
+    "q": "A",
+    "t": "Le noir est plus rapide, mais il est plus cher.",
+    "pt": "O preto é mais rápido, mas é mais caro."
+   },
+   {
+    "q": "B",
+    "t": "Plus cher... de combien ?",
+    "pt": "Mais caro... quanto?"
+   },
+   {
+    "q": "A",
+    "t": "De deux cents euros.",
+    "pt": "Duzentos euros."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui, quand même ! Et les photos ?",
+    "pt": "Nossa, tudo isso! E as fotos?"
+   },
+   {
+    "q": "A",
+    "t": "C'est pareil. Et la batterie du bleu est meilleure.",
+    "pt": "É igual. E a bateria do azul é melhor."
+   },
+   {
+    "q": "B",
+    "t": "Alors c'est facile, non ? Tu fais quoi avec ton téléphone ?",
+    "pt": "Então é fácil, não é? O que você faz com o celular?"
+   },
+   {
+    "q": "A",
+    "t": "J'écoute de la musique, j'écris à ma mère...",
+    "pt": "Escuto música, escrevo para a minha mãe..."
+   },
+   {
+    "q": "B",
+    "t": "Et tu as besoin d'un téléphone plus rapide pour écrire à ta mère ?",
+    "pt": "E você precisa de um celular mais rápido para escrever para a sua mãe?"
+   },
+   {
+    "q": "A",
+    "t": "Bon, d'accord. Je prends le bleu !",
+    "pt": "Tá bom. Vou levar o azul!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Em que o azul é melhor?",
+    "o": [
+     "Nas fotos",
+     "Na bateria",
+     "Na velocidade"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Lucas não leva o preto?",
+    "o": [
+     "As fotos são piores",
+     "A cor é feia",
+     "Ele não precisa de tanta rapidez"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "torneira",
+  "nivel": "A2",
+  "capacidade": "conserto",
+  "titulo": "A torneira está pingando",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Jussara",
+   "B": "Le plombier"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Allô, bonjour. J'ai un problème avec mon robinet.",
+    "pt": "Alô, bom dia. Estou com um problema na minha torneira."
+   },
+   {
+    "q": "B",
+    "t": "Bonjour, madame. Qu'est-ce qui se passe ?",
+    "pt": "Bom dia, senhora. O que está acontecendo?"
+   },
+   {
+    "q": "A",
+    "t": "Il fuit. Il y a de l'eau partout dans la cuisine !",
+    "pt": "Está vazando. Tem água pela cozinha toda!"
+   },
+   {
+    "q": "B",
+    "t": "Vous avez coupé l'eau ?",
+    "pt": "A senhora fechou a água?"
+   },
+   {
+    "q": "A",
+    "t": "Non... Je fais ça où ?",
+    "pt": "Não... Onde eu faço isso?"
+   },
+   {
+    "q": "B",
+    "t": "Regardez sous l'évier. Il y a un petit bouton rouge ?",
+    "pt": "Olhe embaixo da pia. Tem um botãozinho vermelho?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, je le vois. Je le tourne à droite ?",
+    "pt": "Tem, estou vendo. Giro para a direita?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, doucement. Ça marche ?",
+    "pt": "Isso, devagar. Deu certo?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, ça ne coule plus ! Vous pouvez venir aujourd'hui ?",
+    "pt": "Deu, parou de vazar! O senhor pode vir hoje?"
+   },
+   {
+    "q": "B",
+    "t": "Cet après-midi, vers quatre heures. C'est quatre-vingts euros.",
+    "pt": "Hoje à tarde, por volta das quatro. São oitenta euros."
+   },
+   {
+    "q": "A",
+    "t": "D'accord. Et ma vaisselle, je la fais où ?",
+    "pt": "Tá bom. E a louça, eu lavo onde?"
+   },
+   {
+    "q": "B",
+    "t": "Dans la salle de bains, madame !",
+    "pt": "No banheiro, senhora!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "O que a Jussara faz primeiro?",
+    "o": [
+     "Troca a torneira",
+     "Seca a cozinha",
+     "Fecha a água embaixo da pia"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o encanador vem?",
+    "o": [
+     "Hoje, daqui a uma hora",
+     "Hoje, por volta das quatro",
+     "Amanhã de manhã"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "favor",
+  "nivel": "A2",
+  "capacidade": "favor",
+  "titulo": "Pedir um favor à vizinha",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Wilson",
+   "B": "Madame Chevalier"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonsoir, madame Chevalier. Je vous dérange ?",
+    "pt": "Boa noite, dona Chevalier. Estou incomodando?"
+   },
+   {
+    "q": "B",
+    "t": "Mais non, Wilson ! Entrez.",
+    "pt": "Imagina, Wilson! Entre."
+   },
+   {
+    "q": "A",
+    "t": "Je pars une semaine au Brésil. Vous pouvez arroser mes plantes ?",
+    "pt": "Vou passar uma semana no Brasil. A senhora pode regar as minhas plantas?"
+   },
+   {
+    "q": "B",
+    "t": "Avec plaisir. Vous en avez beaucoup ?",
+    "pt": "Com prazer. São muitas?"
+   },
+   {
+    "q": "A",
+    "t": "Trois. Deux dans le salon et une dans la cuisine.",
+    "pt": "Três. Duas na sala e uma na cozinha."
+   },
+   {
+    "q": "B",
+    "t": "D'accord. Et je les arrose tous les jours ?",
+    "pt": "Certo. E eu rego todo dia?"
+   },
+   {
+    "q": "A",
+    "t": "Non, une fois, le mercredi, ça suffit. Voilà ma clé.",
+    "pt": "Não, uma vez, na quarta, já basta. Aqui está a minha chave."
+   },
+   {
+    "q": "B",
+    "t": "Très bien. Et le chat ?",
+    "pt": "Muito bem. E o gato?"
+   },
+   {
+    "q": "A",
+    "t": "Quel chat ? Je n'ai pas de chat !",
+    "pt": "Que gato? Eu não tenho gato!"
+   },
+   {
+    "q": "B",
+    "t": "Ah bon ? Il y en a un sur votre balcon tous les matins !",
+    "pt": "Ah, não? Tem um na sua varanda toda manhã!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quantas vezes ela vai regar as plantas?",
+    "o": [
+     "Uma",
+     "Três",
+     "Sete"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De quem é o gato?",
+    "o": [
+     "É da vizinha",
+     "É do Wilson",
+     "O Wilson não sabe"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "problema",
+  "nivel": "B1",
+  "capacidade": "problema",
+  "titulo": "A internet caiu",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Everton",
+   "B": "La technicienne"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Service technique, bonjour. Je vous écoute.",
+    "pt": "Suporte técnico, bom dia. Pode falar."
+   },
+   {
+    "q": "A",
+    "t": "Bonjour. Je n'ai plus Internet depuis hier soir.",
+    "pt": "Bom dia. Estou sem internet desde ontem à noite."
+   },
+   {
+    "q": "B",
+    "t": "D'accord. Est-ce que la box est allumée ?",
+    "pt": "Certo. O roteador está ligado?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, mais il y a une lumière rouge qui clignote.",
+    "pt": "Está, mas tem uma luz vermelha piscando."
+   },
+   {
+    "q": "B",
+    "t": "Vous avez essayé de la redémarrer ?",
+    "pt": "O senhor tentou reiniciar?"
+   },
+   {
+    "q": "A",
+    "t": "Deux fois. Ça a marché cinq minutes, et puis plus rien.",
+    "pt": "Duas vezes. Funcionou cinco minutos, e depois mais nada."
+   },
+   {
+    "q": "B",
+    "t": "Hmm. Il s'est passé quelque chose hier ? Un orage, des travaux ?",
+    "pt": "Hum. Aconteceu alguma coisa ontem? Um temporal, uma obra?"
+   },
+   {
+    "q": "A",
+    "t": "Non, rien... Ah si ! J'ai déplacé le canapé.",
+    "pt": "Não, nada... Ah, sim! Eu mudei o sofá de lugar."
+   },
+   {
+    "q": "B",
+    "t": "Et le câble, il passe derrière le canapé ?",
+    "pt": "E o cabo passa atrás do sofá?"
+   },
+   {
+    "q": "A",
+    "t": "Attendez, j'y vais... Ah. Le canapé est posé dessus.",
+    "pt": "Espere, estou indo lá... Ah. O sofá está em cima dele."
+   },
+   {
+    "q": "B",
+    "t": "Eh bien voilà ! Je vous envoie un câble neuf. Vous l'aurez demain.",
+    "pt": "Pronto, é isso! Vou mandar um cabo novo. O senhor recebe amanhã."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce qu'Everton a déjà essayé ?",
+    "o": [
+     "De redémarrer la box",
+     "De changer le câble",
+     "D'appeler un voisin"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "D'où vient le problème ?",
+    "o": [
+     "La box est éteinte",
+     "Il y a eu un orage",
+     "Le canapé a abîmé le câble"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "esclarecer",
+  "nivel": "B1",
+  "capacidade": "reunioes",
+  "titulo": "Confirmar o que ficou decidido",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Gilda",
+   "B": "Thibault"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bon, donc on lance le site le quinze. Tout le monde est d'accord ?",
+    "pt": "Bom, então a gente lança o site no dia quinze. Todo mundo de acordo?"
+   },
+   {
+    "q": "A",
+    "t": "Attends, juste pour être sûre : le quinze mars ou le quinze avril ?",
+    "pt": "Espera, só para ter certeza: quinze de março ou quinze de abril?"
+   },
+   {
+    "q": "B",
+    "t": "Avril. En mars, les photos seront pas prêtes.",
+    "pt": "Abril. Em março as fotos não vão estar prontas."
+   },
+   {
+    "q": "A",
+    "t": "OK. Et qui s'occupe des textes ?",
+    "pt": "OK. E quem cuida dos textos?"
+   },
+   {
+    "q": "B",
+    "t": "Ben... toi, non ?",
+    "pt": "Ué... você, não?"
+   },
+   {
+    "q": "A",
+    "t": "Moi, je fais les traductions. Les textes en français, c'était Inès.",
+    "pt": "Eu faço as traduções. Os textos em francês eram com a Inès."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui, c'est vrai. Je lui en parle cet après-midi.",
+    "pt": "Ah, é, verdade. Falo com ela hoje à tarde."
+   },
+   {
+    "q": "A",
+    "t": "Donc si je comprends bien, j'attends ses textes pour commencer ?",
+    "pt": "Então, se entendi bem, eu espero os textos dela para começar?"
+   },
+   {
+    "q": "B",
+    "t": "C'est ça. Tu les auras lundi.",
+    "pt": "Isso. Você recebe na segunda."
+   },
+   {
+    "q": "A",
+    "t": "Lundi prochain ? Parce que la semaine d'après, je suis en congé.",
+    "pt": "Segunda que vem? Porque na semana seguinte eu estou de folga."
+   },
+   {
+    "q": "B",
+    "t": "Ah... Alors disons vendredi !",
+    "pt": "Ah... Então digamos sexta!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi le site ne sort-il pas en mars ?",
+    "o": [
+     "Les photos ne seront pas prêtes",
+     "Les textes sont trop longs",
+     "Gilda est en congé"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Thibault change-t-il la date à la fin ?",
+    "o": [
+     "Inès est malade",
+     "Gilda sera bientôt en congé",
+     "Le site est déjà prêt"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "entrevista",
+  "nivel": "B1",
+  "capacidade": "entrevista",
+  "titulo": "Entrevista para um hotel",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Danilo",
+   "B": "La directrice"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Bonjour, Danilo. Asseyez-vous. Parlez-moi un peu de vous.",
+    "pt": "Bom dia, Danilo. Sente-se. Fale um pouco de você."
+   },
+   {
+    "q": "A",
+    "t": "Alors, j'ai travaillé quatre ans à la réception d'un hôtel, à Fortaleza.",
+    "pt": "Bom, eu trabalhei quatro anos na recepção de um hotel, em Fortaleza."
+   },
+   {
+    "q": "B",
+    "t": "Et vous êtes en France depuis quand ?",
+    "pt": "E você está na França desde quando?"
+   },
+   {
+    "q": "A",
+    "t": "Depuis huit mois. En ce moment, je suis serveur.",
+    "pt": "Há oito meses. No momento sou garçom."
+   },
+   {
+    "q": "B",
+    "t": "Pourquoi est-ce que vous voulez changer ?",
+    "pt": "Por que quer mudar?"
+   },
+   {
+    "q": "A",
+    "t": "J'aime bien le service, mais l'accueil me manque. J'aime aider les gens.",
+    "pt": "Eu gosto de servir, mas sinto falta da recepção. Gosto de ajudar as pessoas."
+   },
+   {
+    "q": "B",
+    "t": "Et si un client se met en colère, vous faites quoi ?",
+    "pt": "E se um cliente fica bravo, o que você faz?"
+   },
+   {
+    "q": "A",
+    "t": "Je l'écoute jusqu'au bout. Souvent, ça suffit pour le calmer.",
+    "pt": "Escuto até o fim. Muitas vezes isso basta para ele se acalmar."
+   },
+   {
+    "q": "B",
+    "t": "Bonne réponse. Vous seriez libre les week-ends ?",
+    "pt": "Boa resposta. Você estaria livre nos fins de semana?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, sauf le premier dimanche du mois. Je joue dans une fanfare.",
+    "pt": "Sim, menos no primeiro domingo do mês. Eu toco numa banda de rua."
+   },
+   {
+    "q": "B",
+    "t": "Une fanfare ? Mon mari aussi ! Vous pouvez commencer lundi ?",
+    "pt": "Uma banda? O meu marido também! Você pode começar na segunda?"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quel est le travail actuel de Danilo ?",
+    "o": [
+     "Réceptionniste",
+     "Serveur",
+     "Musicien"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quand Danilo n'est-il pas libre ?",
+    "o": [
+     "Un dimanche par mois",
+     "Tous les week-ends",
+     "Le lundi"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "devolver",
+  "nivel": "B1",
+  "capacidade": "compras",
+  "titulo": "Devolver um par de sapatos",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Priscila",
+   "B": "Le vendeur"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonjour. J'ai acheté ces chaussures samedi, et la semelle se décolle déjà.",
+    "pt": "Bom dia. Comprei estes sapatos no sábado e a sola já está descolando."
+   },
+   {
+    "q": "B",
+    "t": "Ah oui, en effet. Vous les avez portées souvent ?",
+    "pt": "Ah, é mesmo. A senhora usou muito?"
+   },
+   {
+    "q": "A",
+    "t": "Deux fois. Et sous la pluie, une seule fois.",
+    "pt": "Duas vezes. E na chuva, uma vez só."
+   },
+   {
+    "q": "B",
+    "t": "Vous avez le ticket de caisse ?",
+    "pt": "A senhora tem a nota?"
+   },
+   {
+    "q": "A",
+    "t": "Oui, le voilà. Je préférerais être remboursée.",
+    "pt": "Tenho, aqui está. Eu preferiria o dinheiro de volta."
+   },
+   {
+    "q": "B",
+    "t": "Normalement, on fait un échange ou un avoir.",
+    "pt": "Normalmente a gente troca ou dá um vale."
+   },
+   {
+    "q": "A",
+    "t": "Mais elles ont un défaut. Ce n'est pas que je n'en veux plus.",
+    "pt": "Mas elas têm defeito. Não é que eu tenha desistido delas."
+   },
+   {
+    "q": "B",
+    "t": "Vous avez raison. Je demande à ma responsable, une seconde.",
+    "pt": "A senhora tem razão. Vou perguntar à minha gerente, um segundo."
+   },
+   {
+    "q": "A",
+    "t": "Je vous en prie.",
+    "pt": "Fique à vontade."
+   },
+   {
+    "q": "B",
+    "t": "C'est bon. Je vous rembourse sur votre carte.",
+    "pt": "Tudo certo. Vou devolver no seu cartão."
+   },
+   {
+    "q": "A",
+    "t": "Merci. Et... la même paire, en cuir, elle est à combien ?",
+    "pt": "Obrigada. E... o mesmo par, em couro, quanto custa?"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Quel est le problème avec les chaussures ?",
+    "o": [
+     "La couleur a changé",
+     "Elles sont trop petites",
+     "La semelle se décolle"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que fait Priscila à la fin ?",
+    "o": [
+     "Elle se plaint à la responsable",
+     "Elle s'intéresse à une autre paire",
+     "Elle repart avec un avoir"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "ja-esteve",
+  "nivel": "B1",
+  "capacidade": "experiencias",
+  "titulo": "Você já esteve lá?",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Igor",
+   "B": "Maëlle"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Tu es déjà allée en Corse, Maëlle ?",
+    "pt": "Você já foi à Córsega, Maëlle?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, deux fois. La première fois, j'avais douze ans. Pourquoi ?",
+    "pt": "Já, duas vezes. Na primeira eu tinha doze anos. Por quê?"
+   },
+   {
+    "q": "A",
+    "t": "J'y vais en juin avec des amis. On veut faire de la randonnée.",
+    "pt": "Vou para lá em junho com uns amigos. A gente quer fazer trilha."
+   },
+   {
+    "q": "B",
+    "t": "T'as déjà dormi en montagne ?",
+    "pt": "Você já dormiu na montanha?"
+   },
+   {
+    "q": "A",
+    "t": "Jamais. J'ai jamais dormi sous une tente, en fait.",
+    "pt": "Nunca. Na verdade, nunca dormi em barraca."
+   },
+   {
+    "q": "B",
+    "t": "Ah... Moi, la deuxième fois, j'ai dormi à côté d'une vache.",
+    "pt": "Ah... Eu, na segunda vez, dormi ao lado de uma vaca."
+   },
+   {
+    "q": "A",
+    "t": "Quoi ? Dans une ferme ?",
+    "pt": "O quê? Numa fazenda?"
+   },
+   {
+    "q": "B",
+    "t": "Non, dans ma tente ! Elle cherchait mon pain.",
+    "pt": "Não, na minha barraca! Ela estava atrás do meu pão."
+   },
+   {
+    "q": "A",
+    "t": "Et t'as fait quoi ?",
+    "pt": "E o que você fez?"
+   },
+   {
+    "q": "B",
+    "t": "Je lui ai donné le pain. C'était le plus simple.",
+    "pt": "Dei o pão para ela. Era o mais simples."
+   },
+   {
+    "q": "A",
+    "t": "Bon. Je vais peut-être réserver un hôtel, finalement.",
+    "pt": "Bom. Acho que vou reservar um hotel, no fim das contas."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce qu'Igor n'a jamais fait ?",
+    "o": [
+     "Voyager avec des amis",
+     "Prendre le bateau",
+     "Dormir sous une tente"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que voulait la vache ?",
+    "o": [
+     "De l'eau",
+     "Le pain de Maëlle",
+     "Sortir de la ferme"
+    ],
+    "c": 1,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "filme",
+  "nivel": "B1",
+  "capacidade": "opiniao",
+  "titulo": "Na saída do cinema",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Vanessa",
+   "B": "Florian"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Alors ? T'en as pensé quoi ?",
+    "pt": "E aí? O que você achou?"
+   },
+   {
+    "q": "A",
+    "t": "Franchement, je me suis un peu ennuyée. Et toi ?",
+    "pt": "Sinceramente, achei meio chato. E você?"
+   },
+   {
+    "q": "B",
+    "t": "Moi, j'ai adoré ! Surtout la fin.",
+    "pt": "Eu adorei! Principalmente o final."
+   },
+   {
+    "q": "A",
+    "t": "La fin, oui, d'accord. Mais il faut attendre une heure avant que l'histoire commence.",
+    "pt": "O final, sim, concordo. Mas é preciso esperar uma hora até a história começar."
+   },
+   {
+    "q": "B",
+    "t": "C'est lent, mais c'est voulu. On sent que le temps passe.",
+    "pt": "É lento, mas é de propósito. A gente sente o tempo passar."
+   },
+   {
+    "q": "A",
+    "t": "Ça, pour le sentir, je l'ai senti ! Et pourquoi elle retourne au village ?",
+    "pt": "Ah, isso eu senti mesmo! E por que ela volta para o vilarejo?"
+   },
+   {
+    "q": "B",
+    "t": "Ben, à cause de la lettre de son père.",
+    "pt": "Ué, por causa da carta do pai dela."
+   },
+   {
+    "q": "A",
+    "t": "Quelle lettre ?",
+    "pt": "Que carta?"
+   },
+   {
+    "q": "B",
+    "t": "Celle qu'elle trouve dans le piano. Vanessa... t'as dormi ?",
+    "pt": "A que ela acha dentro do piano. Vanessa... você dormiu?"
+   },
+   {
+    "q": "A",
+    "t": "Dix minutes, pas plus !",
+    "pt": "Dez minutos, não mais que isso!"
+   },
+   {
+    "q": "B",
+    "t": "C'était la scène la plus importante du film !",
+    "pt": "Era a cena mais importante do filme!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce que Vanessa reproche au film ?",
+    "o": [
+     "L'histoire commence trop tard",
+     "La musique est trop forte",
+     "La fin est ratée"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi n'a-t-elle pas vu la lettre ?",
+    "o": [
+     "Elle dormait",
+     "Elle était sortie",
+     "Elle est arrivée en retard"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "receita",
+  "nivel": "B1",
+  "capacidade": "instrucoes",
+  "titulo": "Como se faz crepe",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Tainá",
+   "B": "Erwan"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Erwan, tu m'apprends à faire des crêpes ?",
+    "pt": "Erwan, você me ensina a fazer crepe?"
+   },
+   {
+    "q": "B",
+    "t": "Bien sûr. Prends de la farine, trois œufs et du lait.",
+    "pt": "Claro. Pegue farinha, três ovos e leite."
+   },
+   {
+    "q": "A",
+    "t": "Je mets tout en même temps ?",
+    "pt": "Ponho tudo ao mesmo tempo?"
+   },
+   {
+    "q": "B",
+    "t": "Surtout pas ! D'abord la farine et les œufs, et le lait petit à petit.",
+    "pt": "De jeito nenhum! Primeiro a farinha e os ovos, e o leite aos poucos."
+   },
+   {
+    "q": "A",
+    "t": "Sinon, ça fait des boules, c'est ça ?",
+    "pt": "Senão empelota, é isso?"
+   },
+   {
+    "q": "B",
+    "t": "Voilà. Après, il faut que la pâte repose une heure.",
+    "pt": "Isso. Depois a massa precisa descansar uma hora."
+   },
+   {
+    "q": "A",
+    "t": "Une heure ? Mais j'ai faim !",
+    "pt": "Uma hora? Mas eu estou com fome!"
+   },
+   {
+    "q": "B",
+    "t": "Une demi-heure, alors. Ensuite, tu fais chauffer la poêle avec un peu de beurre.",
+    "pt": "Meia hora, então. Depois você esquenta a frigideira com um pouco de manteiga."
+   },
+   {
+    "q": "A",
+    "t": "Et comment je sais que je peux la retourner ?",
+    "pt": "E como eu sei que já posso virar?"
+   },
+   {
+    "q": "B",
+    "t": "Quand les bords se décollent. Vas-y, d'un coup sec !",
+    "pt": "Quando as bordas soltarem. Vai, de uma vez só!"
+   },
+   {
+    "q": "A",
+    "t": "Oups. Elle est... sur la lampe.",
+    "pt": "Opa. Foi parar... na lâmpada."
+   },
+   {
+    "q": "B",
+    "t": "La première, on la rate toujours !",
+    "pt": "A primeira a gente sempre erra!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi verser le lait petit à petit ?",
+    "o": [
+     "Pour en utiliser moins",
+     "Pour éviter les boules",
+     "Pour refroidir la pâte"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Où finit la première crêpe ?",
+    "o": [
+     "Par terre",
+     "Dans l'assiette",
+     "Sur la lampe"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "perdi-o-voo",
+  "nivel": "B1",
+  "capacidade": "historia",
+  "titulo": "O dia em que perdi o voo",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Jonas",
+   "B": "Louise"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Alors, ton voyage à Rome ?",
+    "pt": "E aí, a sua viagem a Roma?"
+   },
+   {
+    "q": "A",
+    "t": "Quel voyage ? J'ai raté l'avion !",
+    "pt": "Que viagem? Eu perdi o avião!"
+   },
+   {
+    "q": "B",
+    "t": "Non ! Qu'est-ce qui s'est passé ?",
+    "pt": "Não acredito! O que aconteceu?"
+   },
+   {
+    "q": "A",
+    "t": "J'étais à l'aéroport deux heures avant. Tout allait bien.",
+    "pt": "Eu estava no aeroporto duas horas antes. Estava tudo bem."
+   },
+   {
+    "q": "B",
+    "t": "Et alors ?",
+    "pt": "E aí?"
+   },
+   {
+    "q": "A",
+    "t": "Je me suis assis pour lire, et j'ai mis mes écouteurs.",
+    "pt": "Eu me sentei para ler e coloquei os fones."
+   },
+   {
+    "q": "B",
+    "t": "Et t'as pas entendu l'annonce...",
+    "pt": "E você não ouviu o aviso..."
+   },
+   {
+    "q": "A",
+    "t": "Voilà. Ils ont changé de porte pendant que je lisais.",
+    "pt": "Isso. Mudaram o portão enquanto eu lia."
+   },
+   {
+    "q": "B",
+    "t": "Mon pauvre ! Et t'as fait quoi, après ?",
+    "pt": "Coitado! E o que você fez depois?"
+   },
+   {
+    "q": "A",
+    "t": "Il n'y avait plus de vol. Alors j'ai pris un train, pour Annecy.",
+    "pt": "Não tinha mais voo. Então peguei um trem, para Annecy."
+   },
+   {
+    "q": "B",
+    "t": "Annecy ? C'est pas vraiment Rome !",
+    "pt": "Annecy? Não é bem Roma!"
+   },
+   {
+    "q": "A",
+    "t": "Non, mais j'ai fini mon livre au bord du lac. C'était parfait.",
+    "pt": "Não, mas terminei o meu livro na beira do lago. Foi perfeito."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Jonas a-t-il raté l'avion ?",
+    "o": [
+     "Il n'a pas entendu l'annonce",
+     "Il est arrivé trop tard",
+     "Il a oublié son passeport"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Où a-t-il fini son livre ?",
+    "o": [
+     "Dans l'avion",
+     "À Rome",
+     "Au bord d'un lac"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "conselho",
+  "nivel": "B1",
+  "capacidade": "conselhos",
+  "titulo": "O que você faria no meu lugar?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Mirela",
+   "B": "Gilles"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Gilles, je peux te demander un conseil ?",
+    "pt": "Gilles, posso pedir um conselho?"
+   },
+   {
+    "q": "B",
+    "t": "Vas-y. Qu'est-ce qu'il y a ?",
+    "pt": "Pode. O que foi?"
+   },
+   {
+    "q": "A",
+    "t": "C'est mon voisin. Il fait des claquettes à onze heures du soir.",
+    "pt": "É o meu vizinho. Ele sapateia às onze da noite."
+   },
+   {
+    "q": "B",
+    "t": "Des claquettes ? Tous les soirs ?",
+    "pt": "Sapateado? Toda noite?"
+   },
+   {
+    "q": "A",
+    "t": "Presque. À ma place, tu ferais quoi ?",
+    "pt": "Quase. No meu lugar, o que você faria?"
+   },
+   {
+    "q": "B",
+    "t": "Tu lui en as déjà parlé ?",
+    "pt": "Você já falou com ele?"
+   },
+   {
+    "q": "A",
+    "t": "Non, j'ose pas. J'ai peur qu'il le prenne mal.",
+    "pt": "Não, não tenho coragem. Tenho medo de que ele leve a mal."
+   },
+   {
+    "q": "B",
+    "t": "À ta place, j'irais le voir en journée, avec un gâteau.",
+    "pt": "No seu lugar, eu iria falar com ele de dia, com um bolo."
+   },
+   {
+    "q": "A",
+    "t": "Un gâteau ? C'est lui qui fait du bruit, et c'est moi qui cuisine ?",
+    "pt": "Um bolo? É ele que faz barulho e sou eu que cozinho?"
+   },
+   {
+    "q": "B",
+    "t": "Crois-moi, ça marche. Il vaut mieux que ça reste sympa.",
+    "pt": "Acredite, funciona. É melhor que continue tudo amigável."
+   },
+   {
+    "q": "A",
+    "t": "Bon. Chocolat ou citron ?",
+    "pt": "Tá bom. Chocolate ou limão?"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi Mirela n'a-t-elle rien dit au voisin ?",
+    "o": [
+     "Elle aime les claquettes",
+     "Elle a peur de sa réaction",
+     "Elle ne l'a jamais croisé"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que va faire Mirela ?",
+    "o": [
+     "Suivre le conseil de Gilles",
+     "Écrire au propriétaire",
+     "Déménager"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "mudar-cidade",
+  "nivel": "B1",
+  "capacidade": "planos",
+  "titulo": "Mudar de cidade",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Ariel",
+   "B": "Nadia"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Ça y est, je quitte Paris !",
+    "pt": "Pronto, vou embora de Paris!"
+   },
+   {
+    "q": "B",
+    "t": "Sérieux ? Tu pars quand ?",
+    "pt": "Sério? Quando você vai?"
+   },
+   {
+    "q": "A",
+    "t": "En septembre, si je trouve un appartement à Rennes.",
+    "pt": "Em setembro, se eu achar um apartamento em Rennes."
+   },
+   {
+    "q": "B",
+    "t": "Et ton travail ?",
+    "pt": "E o seu trabalho?"
+   },
+   {
+    "q": "A",
+    "t": "Je continuerai à distance. Ma cheffe est d'accord.",
+    "pt": "Vou continuar à distância. A minha chefe concordou."
+   },
+   {
+    "q": "B",
+    "t": "Et si ça te plaît pas ?",
+    "pt": "E se você não gostar?"
+   },
+   {
+    "q": "A",
+    "t": "Si ça me plaît pas, je reviendrai. Mais j'ai envie d'essayer.",
+    "pt": "Se eu não gostar, volto. Mas estou com vontade de tentar."
+   },
+   {
+    "q": "B",
+    "t": "Tu vas me manquer, quand même.",
+    "pt": "Vou sentir a sua falta, viu?"
+   },
+   {
+    "q": "A",
+    "t": "Quand je serai installé, tu viendras me voir. C'est qu'à une heure et demie de train.",
+    "pt": "Quando eu estiver instalado, você vai me visitar. É só uma hora e meia de trem."
+   },
+   {
+    "q": "B",
+    "t": "Promis. Et tes meubles, tu les emportes tous ?",
+    "pt": "Prometo. E os móveis, você leva todos?"
+   },
+   {
+    "q": "A",
+    "t": "Pas le canapé. Tu le veux ?",
+    "pt": "O sofá, não. Você quer?"
+   },
+   {
+    "q": "B",
+    "t": "Ah, là, tu me manques déjà moins !",
+    "pt": "Ah, agora já sinto menos a sua falta!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Que fera Ariel pour son travail ?",
+    "o": [
+     "Il travaillera à distance",
+     "Il fera l'aller-retour tous les jours",
+     "Il cherchera un nouveau poste"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Nadia est-elle contente à la fin ?",
+    "o": [
+     "Elle déménage aussi",
+     "Elle va avoir le canapé",
+     "Ariel ne part plus"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "noticia",
+  "nivel": "B1",
+  "capacidade": "noticias",
+  "titulo": "Você viu a notícia?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Regina",
+   "B": "Étienne"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "T'as vu l'histoire du perroquet, dans le journal ?",
+    "pt": "Você viu a história do papagaio no jornal?"
+   },
+   {
+    "q": "B",
+    "t": "Non, c'est quoi ?",
+    "pt": "Não, o que é?"
+   },
+   {
+    "q": "A",
+    "t": "À Dijon, un perroquet a réveillé tout un immeuble en imitant une alarme.",
+    "pt": "Em Dijon, um papagaio acordou um prédio inteiro imitando um alarme."
+   },
+   {
+    "q": "B",
+    "t": "C'est vrai, ça ? T'as lu ça où ?",
+    "pt": "É verdade isso? Onde você leu?"
+   },
+   {
+    "q": "A",
+    "t": "Dans le journal du coin. D'après l'article, les pompiers sont même venus.",
+    "pt": "No jornal da região. Segundo a matéria, até os bombeiros foram."
+   },
+   {
+    "q": "B",
+    "t": "Et il n'y avait pas de feu ?",
+    "pt": "E não tinha fogo?"
+   },
+   {
+    "q": "A",
+    "t": "Si, justement ! Un petit feu, dans une cuisine au rez-de-chaussée.",
+    "pt": "Tinha, justamente! Um foguinho, numa cozinha do térreo."
+   },
+   {
+    "q": "B",
+    "t": "Alors le perroquet avait raison ?",
+    "pt": "Então o papagaio tinha razão?"
+   },
+   {
+    "q": "A",
+    "t": "Personne ne sait. Il fait le même bruit tous les jours, selon sa propriétaire.",
+    "pt": "Ninguém sabe. Segundo a dona, ele faz o mesmo barulho todo dia."
+   },
+   {
+    "q": "B",
+    "t": "Et il y a eu des blessés ?",
+    "pt": "E alguém se machucou?"
+   },
+   {
+    "q": "A",
+    "t": "Aucun. Et maintenant, les voisins lui apportent des fruits.",
+    "pt": "Ninguém. E agora os vizinhos levam frutas para ele."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce que le perroquet a imité ?",
+    "o": [
+     "Sa propriétaire",
+     "Un chien",
+     "Une alarme"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi les voisins lui apportent-ils des fruits ?",
+    "o": [
+     "Pour le faire taire",
+     "Pour le remercier",
+     "Parce que sa propriétaire est partie"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "aluguel",
+  "nivel": "B1",
+  "capacidade": "burocracia",
+  "titulo": "Alugar um apartamento",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Camila Reis",
+   "B": "Le propriétaire"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonjour, je vous appelle pour le studio, rue des Lilas. Il est toujours libre ?",
+    "pt": "Bom dia, estou ligando por causa do studio na rua des Lilas. Ainda está livre?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, mais j'ai plusieurs visites cette semaine.",
+    "pt": "Está, mas tenho várias visitas esta semana."
+   },
+   {
+    "q": "A",
+    "t": "Le loyer, c'est bien six cent vingt euros ? Les charges sont comprises ?",
+    "pt": "O aluguel é seiscentos e vinte euros, certo? O condomínio está incluído?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, avec l'eau et le chauffage. L'électricité est à part.",
+    "pt": "Está, com a água e o aquecimento. A luz é à parte."
+   },
+   {
+    "q": "A",
+    "t": "Et il faut verser une caution ?",
+    "pt": "E é preciso pagar caução?"
+   },
+   {
+    "q": "B",
+    "t": "Un mois de loyer. Vous avez un garant ?",
+    "pt": "Um mês de aluguel. A senhora tem fiador?"
+   },
+   {
+    "q": "A",
+    "t": "Pas en France. Mais j'ai un CDI et mes trois dernières fiches de paie.",
+    "pt": "Na França, não. Mas tenho contrato fixo e os meus três últimos holerites."
+   },
+   {
+    "q": "B",
+    "t": "Un CDI, c'est déjà bien. Vous pouvez passer demain à dix-huit heures ?",
+    "pt": "Contrato fixo já é bom. A senhora pode vir amanhã às dezoito?"
+   },
+   {
+    "q": "A",
+    "t": "Oui. J'apporte mon dossier ?",
+    "pt": "Posso. Levo a minha documentação?"
+   },
+   {
+    "q": "B",
+    "t": "Oui, et des chaussures confortables. C'est au septième, sans ascenseur !",
+    "pt": "Leve, e sapatos confortáveis. É no sétimo, sem elevador!"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce qui n'est pas compris dans le loyer ?",
+    "o": [
+     "Le chauffage",
+     "L'eau",
+     "L'électricité"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi faut-il de bonnes chaussures ?",
+    "o": [
+     "Il y a sept étages à monter",
+     "L'immeuble est loin de tout",
+     "L'appartement est en travaux"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "trabalho-remoto",
+  "nivel": "B2",
+  "capacidade": "argumentar",
+  "titulo": "Casa ou escritório?",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Jéssica",
+   "B": "Antoine"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "Ils veulent qu'on revienne au bureau cinq jours sur cinq. Honnêtement, je les comprends.",
+    "pt": "Eles querem que a gente volte ao escritório cinco dias por semana. Sinceramente, eu entendo."
+   },
+   {
+    "q": "A",
+    "t": "Ah bon ? Moi, je trouve que c'est un retour en arrière.",
+    "pt": "Ah, é? Eu acho que é um retrocesso."
+   },
+   {
+    "q": "B",
+    "t": "Avoue quand même qu'on se parle moins depuis qu'on est chacun chez soi.",
+    "pt": "Admita, pelo menos, que a gente conversa menos desde que cada um fica na sua casa."
+   },
+   {
+    "q": "A",
+    "t": "C'est vrai. Mais deux jours par semaine suffiraient pour ça.",
+    "pt": "É verdade. Mas para isso bastariam dois dias por semana."
+   },
+   {
+    "q": "B",
+    "t": "Et les nouveaux ? Comment tu veux qu'ils apprennent, tout seuls derrière un écran ?",
+    "pt": "E os novatos? Como você quer que eles aprendam, sozinhos atrás de uma tela?"
+   },
+   {
+    "q": "A",
+    "t": "Là, tu marques un point. N'empêche que je perds deux heures par jour dans les transports.",
+    "pt": "Nisso você tem razão. Mesmo assim, eu perco duas horas por dia no transporte."
+   },
+   {
+    "q": "B",
+    "t": "Moi, ces deux heures, je les passais à lire. Ça me manque.",
+    "pt": "Eu passava essas duas horas lendo. Sinto falta disso."
+   },
+   {
+    "q": "A",
+    "t": "Rien ne t'empêche de lire chez toi !",
+    "pt": "Nada impede você de ler em casa!"
+   },
+   {
+    "q": "B",
+    "t": "Avec trois enfants ? Tu plaisantes !",
+    "pt": "Com três filhos? Você está brincando!"
+   },
+   {
+    "q": "A",
+    "t": "Ah, on y vient ! C'est pas le bureau que tu veux, c'est le silence.",
+    "pt": "Ah, agora chegamos lá! Não é o escritório que você quer, é o silêncio."
+   },
+   {
+    "q": "B",
+    "t": "J'avoue. Mais ne le répète pas à la direction.",
+    "pt": "Confesso. Mas não conte para a diretoria."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Sur quel point Jéssica donne-t-elle raison à Antoine ?",
+    "o": [
+     "Le prix des transports",
+     "La formation des nouveaux",
+     "Le retour cinq jours sur cinq"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Antoine préfère-t-il le bureau, au fond ?",
+    "o": [
+     "Il y est au calme",
+     "Il veut plaire à la direction",
+     "Il habite juste à côté"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "prazo-e-preco",
+  "nivel": "B2",
+  "capacidade": "negociar",
+  "titulo": "Negociar prazo e preço",
+  "vozes": {
+   "A": "m",
+   "B": "f"
+  },
+  "nomes": {
+   "A": "Rogério",
+   "B": "La cliente"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "B",
+    "t": "J'ai bien reçu votre devis. C'est au-dessus de ce qu'on avait prévu.",
+    "pt": "Recebi o seu orçamento. Está acima do que a gente tinha previsto."
+   },
+   {
+    "q": "A",
+    "t": "Je comprends. Quel était votre budget, à peu près ?",
+    "pt": "Entendo. Qual era o seu orçamento, mais ou menos?"
+   },
+   {
+    "q": "B",
+    "t": "Quatre mille euros. Vous êtes à cinq mille deux cents.",
+    "pt": "Quatro mil euros. O senhor está em cinco mil e duzentos."
+   },
+   {
+    "q": "A",
+    "t": "À quatre mille, il faudrait retirer quelque chose. Les vidéos, par exemple.",
+    "pt": "Por quatro mil, seria preciso tirar alguma coisa. Os vídeos, por exemplo."
+   },
+   {
+    "q": "B",
+    "t": "Ah non, les vidéos, on y tient. Par contre, on n'est pas pressés.",
+    "pt": "Ah, não, dos vídeos a gente não abre mão. Por outro lado, não temos pressa."
+   },
+   {
+    "q": "A",
+    "t": "Ça change tout. Si vous me laissiez jusqu'à fin juin, je pourrais descendre à quatre mille six cents.",
+    "pt": "Isso muda tudo. Se a senhora me desse até o fim de junho, eu poderia baixar para quatro mil e seiscentos."
+   },
+   {
+    "q": "B",
+    "t": "Quatre mille quatre cents, et je signe aujourd'hui.",
+    "pt": "Quatro mil e quatrocentos, e eu assino hoje."
+   },
+   {
+    "q": "A",
+    "t": "Quatre mille quatre cents, à condition que la moitié soit versée à la commande.",
+    "pt": "Quatro mil e quatrocentos, com a condição de que a metade seja paga na encomenda."
+   },
+   {
+    "q": "B",
+    "t": "Un tiers.",
+    "pt": "Um terço."
+   },
+   {
+    "q": "A",
+    "t": "Un tiers, et vous nous prêtez votre salle pour le tournage.",
+    "pt": "Um terço, e a senhora nos empresta a sua sala para a filmagem."
+   },
+   {
+    "q": "B",
+    "t": "Vous êtes dur en affaires ! C'est d'accord.",
+    "pt": "O senhor é duro na negociação! Fechado."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce que la cliente refuse de supprimer ?",
+    "o": [
+     "Le devis",
+     "La salle",
+     "Les vidéos"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quel acompte sera versé à la commande ?",
+    "o": [
+     "La totalité",
+     "Un tiers du prix",
+     "La moitié du prix"
+    ],
+    "c": 1,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "voo-cancelado",
+  "nivel": "B2",
+  "capacidade": "reclamacao",
+  "titulo": "O voo foi cancelado",
+  "vozes": {
+   "A": "f",
+   "B": "m"
+  },
+  "nomes": {
+   "A": "Simone",
+   "B": "L'agent d'escale"
+  },
+  "eu": "A",
+  "falas": [
+   {
+    "q": "A",
+    "t": "Bonsoir. On vient d'annuler le vol pour São Paulo et personne ne nous explique rien.",
+    "pt": "Boa noite. Acabaram de cancelar o voo para São Paulo e ninguém nos explica nada."
+   },
+   {
+    "q": "B",
+    "t": "Je suis désolé, madame. C'est un problème technique sur l'appareil.",
+    "pt": "Sinto muito, senhora. É um problema técnico no avião."
+   },
+   {
+    "q": "A",
+    "t": "J'entends bien. Qu'est-ce que vous me proposez, concrètement ?",
+    "pt": "Entendo. O que o senhor me oferece, concretamente?"
+   },
+   {
+    "q": "B",
+    "t": "Une place sur le vol de jeudi.",
+    "pt": "Um lugar no voo de quinta."
+   },
+   {
+    "q": "A",
+    "t": "Dans deux jours ? C'est impossible, je travaille demain soir.",
+    "pt": "Daqui a dois dias? Impossível, eu trabalho amanhã à noite."
+   },
+   {
+    "q": "B",
+    "t": "C'est le premier vol direct qui ne soit pas complet.",
+    "pt": "É o primeiro voo direto que não está lotado."
+   },
+   {
+    "q": "A",
+    "t": "Et avec une escale ? Si on nous avait prévenus à midi, j'aurais déjà trouvé autre chose.",
+    "pt": "E com escala? Se tivessem nos avisado ao meio-dia, eu já teria achado outra coisa."
+   },
+   {
+    "q": "B",
+    "t": "Voyons... Il y a un vol par Lisbonne, demain à six heures du matin.",
+    "pt": "Vejamos... Tem um voo por Lisboa, amanhã às seis da manhã."
+   },
+   {
+    "q": "A",
+    "t": "Je le prends. Et pour cette nuit ? Je ne vais pas dormir sur une chaise.",
+    "pt": "Esse eu pego. E esta noite? Não vou dormir numa cadeira."
+   },
+   {
+    "q": "B",
+    "t": "L'hôtel et le dîner sont pris en charge. Voici vos bons.",
+    "pt": "O hotel e o jantar são por nossa conta. Aqui estão os seus vales."
+   },
+   {
+    "q": "A",
+    "t": "Merci. Il me faudrait aussi une attestation d'annulation, par écrit.",
+    "pt": "Obrigada. Eu também precisaria de uma declaração do cancelamento, por escrito."
+   },
+   {
+    "q": "B",
+    "t": "Bien sûr. Je vous l'imprime tout de suite.",
+    "pt": "Claro. Imprimo agora mesmo."
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Simone refuse-t-elle le vol de jeudi ?",
+    "o": [
+     "Il coûte plus cher",
+     "Il y a une escale",
+     "Elle travaille le lendemain"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que demande-t-elle à la fin ?",
+    "o": [
+     "Un vol direct",
+     "Un deuxième repas",
+     "Un document écrit"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ }
+]

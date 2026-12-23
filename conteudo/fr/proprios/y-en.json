@@ -1,0 +1,522 @@
+{
+ "ex": "y-en",
+ "titulo": "Y ou en",
+ "exemplo": "on y va, on en prend",
+ "motor": "escolha",
+ "frente": "produzir",
+ "como": "Complete a resposta.",
+ "itens": [
+  {
+   "id": "ye4-01",
+   "nivel": "A1",
+   "pergunta": "On prend du pain ?",
+   "f": "Oui, on ___ prend.",
+   "pt": "Vamos levar pão? Vamos, sim.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 1,
+   "e": "Du pain é uma quantidade sem número: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-02",
+   "nivel": "A1",
+   "pergunta": "Vous allez au marché ?",
+   "f": "Oui, on ___ va.",
+   "pt": "Vocês vão à feira? Vamos, sim.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 0,
+   "e": "Au marché é o lugar aonde se vai: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-03",
+   "nivel": "A1",
+   "pergunta": "Tu connais Marie ?",
+   "f": "Oui, je ___ connais bien.",
+   "pt": "Você conhece a Marie? Conheço bem.",
+   "o": [
+    "en",
+    "le",
+    "la"
+   ],
+   "c": 2,
+   "e": "Connaître não pede preposição, e Marie é feminino: la.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-04",
+   "nivel": "A1",
+   "pergunta": "Tu prends le bus ?",
+   "f": "Oui, je ___ prends tous les jours.",
+   "pt": "Você pega o ônibus? Pego todos os dias.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 2,
+   "e": "Le bus é um só, já conhecido, sem preposição: le.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-05",
+   "nivel": "A1",
+   "pergunta": "Ils regardent les photos ?",
+   "f": "Oui, ils ___ regardent.",
+   "pt": "Eles estão vendo as fotos? Estão, sim.",
+   "o": [
+    "en",
+    "la",
+    "les"
+   ],
+   "c": 2,
+   "e": "Les photos está no plural, com artigo definido: les.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-06",
+   "nivel": "A1",
+   "pergunta": "Elle a des frères ?",
+   "f": "Oui, elle ___ a deux.",
+   "pt": "Ela tem irmãos? Tem dois.",
+   "o": [
+    "y",
+    "en",
+    "les"
+   ],
+   "c": 1,
+   "e": "O número ficou sem o nome: en faz o lugar de frères.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-07",
+   "nivel": "A2",
+   "pergunta": "Il habite à Lyon ?",
+   "f": "Oui, il ___ habite depuis un an.",
+   "pt": "Ele mora em Lyon? Mora, faz um ano.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 0,
+   "e": "À Lyon é o lugar onde ele mora: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-08",
+   "nivel": "A2",
+   "pergunta": "Il reste du lait ?",
+   "f": "Oui, il ___ reste un peu.",
+   "pt": "Ainda tem leite? Tem um pouco.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 1,
+   "e": "Un peu de quê? Du lait: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-09",
+   "nivel": "A2",
+   "pergunta": "Elle mange de la viande ?",
+   "f": "Oui, elle ___ mange parfois.",
+   "pt": "Ela come carne? Come às vezes.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 1,
+   "e": "De la viande é carne em geral, sem medida: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-10",
+   "nivel": "A2",
+   "pergunta": "Elle va chez le médecin ?",
+   "f": "Oui, elle ___ va demain.",
+   "pt": "Ela vai ao médico? Vai amanhã.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 0,
+   "e": "Chez le médecin também é lugar: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-11",
+   "nivel": "A2",
+   "pergunta": "Vous connaissez ce restaurant ?",
+   "f": "Oui, nous ___ connaissons.",
+   "pt": "Vocês conhecem este restaurante? Conhecemos.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 2,
+   "e": "Aqui o restaurante é o que se conhece, sem preposição: le.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-12",
+   "nivel": "A2",
+   "pergunta": "Tu fermes la fenêtre ?",
+   "f": "Oui, je ___ ferme tout de suite.",
+   "pt": "Você fecha a janela? Fecho agora mesmo.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 2,
+   "e": "La fenêtre, uma só e sem preposição: la.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-13",
+   "nivel": "A2",
+   "pergunta": "Il achète des pommes ?",
+   "f": "Oui, il ___ achète un kilo.",
+   "pt": "Ele vai comprar maçãs? Vai comprar um quilo.",
+   "o": [
+    "en",
+    "la",
+    "les"
+   ],
+   "c": 0,
+   "e": "Un kilo de quê? Des pommes: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-14",
+   "nivel": "A2",
+   "pergunta": "Ils viennent de Nice ?",
+   "f": "Oui, ils ___ viennent.",
+   "pt": "Eles vêm de Nice? Vêm, sim.",
+   "o": [
+    "y",
+    "en",
+    "les"
+   ],
+   "c": 1,
+   "e": "Venir de: o lugar de onde se vem pede en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-15",
+   "nivel": "A2",
+   "pergunta": "Tu lis le journal ?",
+   "f": "Oui, je ___ lis le matin.",
+   "pt": "Você lê o jornal? Leio de manhã.",
+   "o": [
+    "en",
+    "le",
+    "la"
+   ],
+   "c": 1,
+   "e": "Le journal é masculino, sem preposição: le.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-16",
+   "nivel": "A2",
+   "pergunta": "On reste à la maison ?",
+   "f": "Oui, on ___ reste ce soir.",
+   "pt": "Vamos ficar em casa? Vamos, hoje à noite.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 0,
+   "e": "À la maison é o lugar onde se fica: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-17",
+   "nivel": "A2",
+   "pergunta": "Elle a mes clés ?",
+   "f": "Oui, elle ___ a dans son sac.",
+   "pt": "Ela está com as minhas chaves? Está, na bolsa.",
+   "o": [
+    "y",
+    "en",
+    "les"
+   ],
+   "c": 2,
+   "e": "Mes clés são chaves definidas, no plural: les.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-18",
+   "nivel": "A2",
+   "pergunta": "Vous allez à la plage cet été ?",
+   "f": "Oui, nous ___ allons en août.",
+   "pt": "Vocês vão à praia neste verão? Vamos em agosto.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 0,
+   "e": "À la plage é o lugar aonde se vai: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-19",
+   "nivel": "A2",
+   "pergunta": "Vous prenez combien de tomates ?",
+   "f": "On ___ prend six.",
+   "pt": "Quantos tomates vocês vão levar? Seis.",
+   "o": [
+    "y",
+    "en",
+    "les"
+   ],
+   "c": 1,
+   "e": "Six ficou sem o nome: en faz o lugar de tomates.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-20",
+   "nivel": "A2",
+   "pergunta": "Tu vois la tour ?",
+   "f": "Oui, je ___ vois d'ici.",
+   "pt": "Você está vendo a torre? Estou, daqui.",
+   "o": [
+    "en",
+    "le",
+    "la"
+   ],
+   "c": 2,
+   "e": "La tour, a torre, é feminino e sem preposição: la.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-21",
+   "nivel": "B1",
+   "pergunta": "Elle parle souvent de son travail ?",
+   "f": "Oui, elle ___ parle souvent.",
+   "pt": "Ela fala muito do trabalho? Fala, sim.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 1,
+   "e": "Parler de: o assunto vira en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-22",
+   "nivel": "B1",
+   "pergunta": "Vous pensez à vos vacances ?",
+   "f": "Oui, nous ___ pensons déjà.",
+   "pt": "Vocês já pensam nas férias? Já, sim.",
+   "o": [
+    "y",
+    "en",
+    "les"
+   ],
+   "c": 0,
+   "e": "Penser à, com uma coisa: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-23",
+   "nivel": "B1",
+   "pergunta": "Il joue du piano ?",
+   "f": "Oui, il ___ joue très bien.",
+   "pt": "Ele toca piano? Toca muito bem.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 1,
+   "e": "Instrumento pede jouer de: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-24",
+   "nivel": "B1",
+   "pergunta": "Ils jouent au tennis ?",
+   "f": "Oui, ils ___ jouent le dimanche.",
+   "pt": "Eles jogam tênis? Jogam aos domingos.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 0,
+   "e": "Esporte pede jouer à: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-25",
+   "nivel": "B1",
+   "pergunta": "Elle a besoin de la voiture ?",
+   "f": "Oui, elle ___ a besoin ce soir.",
+   "pt": "Ela precisa do carro? Precisa, hoje à noite.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 1,
+   "e": "Avoir besoin de: en, mesmo sendo um carro definido.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-26",
+   "nivel": "B1",
+   "pergunta": "Vous participez au projet ?",
+   "f": "Oui, nous ___ participons.",
+   "pt": "Vocês participam do projeto? Participamos.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 0,
+   "e": "Em francês é participer à, e não de: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-27",
+   "nivel": "B1",
+   "pergunta": "Il rêve de ce voyage ?",
+   "f": "Oui, il ___ rêve la nuit.",
+   "pt": "Ele sonha com essa viagem? Sonha à noite.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 1,
+   "e": "Em francês é rêver de, e não com: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-28",
+   "nivel": "B1",
+   "pergunta": "Vous avez répondu au message ?",
+   "f": "Oui, nous ___ avons répondu.",
+   "pt": "Vocês responderam à mensagem? Respondemos.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 0,
+   "e": "Répondre à, com uma coisa: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-29",
+   "nivel": "B1",
+   "pergunta": "Vous cherchez la gare ?",
+   "f": "Oui, nous ___ cherchons.",
+   "pt": "Vocês estão procurando a estação? Estamos.",
+   "o": [
+    "y",
+    "en",
+    "la"
+   ],
+   "c": 2,
+   "e": "A estação é um lugar, mas chercher não pede preposição: la.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-30",
+   "nivel": "B2",
+   "pergunta": "Vous tenez à ces photos ?",
+   "f": "Oui, nous ___ tenons beaucoup.",
+   "pt": "Vocês têm carinho por essas fotos? Muito.",
+   "o": [
+    "y",
+    "en",
+    "les"
+   ],
+   "c": 0,
+   "e": "Tenir à, ter apego a uma coisa: y.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-31",
+   "nivel": "B2",
+   "pergunta": "Elle est fière de son travail ?",
+   "f": "Oui, elle ___ est très fière.",
+   "pt": "Ela tem orgulho do trabalho dela? Tem muito.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 1,
+   "e": "Être fier de: en.",
+   "fixas": true,
+   "emPt": false
+  },
+  {
+   "id": "ye4-32",
+   "nivel": "B2",
+   "pergunta": "Ils renoncent à ce projet ?",
+   "f": "Oui, ils ___ renoncent.",
+   "pt": "Eles vão desistir desse projeto? Vão, sim.",
+   "o": [
+    "y",
+    "en",
+    "le"
+   ],
+   "c": 0,
+   "e": "Em francês é renoncer à, e não de: y.",
+   "fixas": true,
+   "emPt": false
+  }
+ ]
+}

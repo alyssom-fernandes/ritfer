@@ -1,0 +1,2621 @@
+[
+ {
+  "id": "apresentar-a1-01",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "Quatre heures au fournil",
+  "titulo_pt": "Quatro da manhã na padaria",
+  "lugar": "Nantes",
+  "nomes": [
+   "Agathe",
+   "Victor"
+  ],
+  "vozes": {
+   "Agathe": "f",
+   "Victor": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Il est quatre heures du matin.",
+      "São quatro da manhã."
+     ],
+     [
+      "Une femme frappe à la porte de la boulangerie.",
+      "Uma mulher bate na porta da padaria."
+     ]
+    ]
+   },
+   {
+    "q": "Victor",
+    "f": [
+     [
+      "Bonjour.",
+      "Bom dia."
+     ],
+     [
+      "Vous livrez la farine ?",
+      "Veio entregar a farinha?"
+     ]
+    ]
+   },
+   {
+    "q": "Agathe",
+    "f": [
+     [
+      "Non, je suis Agathe, la nouvelle apprentie.",
+      "Não, sou a Agathe, a nova aprendiz."
+     ]
+    ]
+   },
+   {
+    "q": "Victor",
+    "f": [
+     [
+      "Ah, oui !",
+      "Ah, é mesmo!"
+     ],
+     [
+      "Moi, c'est Victor.",
+      "Eu sou o Victor."
+     ],
+     [
+      "Vous venez d'où ?",
+      "De onde você é?"
+     ]
+    ]
+   },
+   {
+    "q": "Agathe",
+    "f": [
+     [
+      "De Rezé, juste à côté.",
+      "De Rezé, aqui do lado."
+     ]
+    ]
+   },
+   {
+    "q": "Victor",
+    "f": [
+     [
+      "Et vous faites quoi, avant le pain ?",
+      "E você faz o quê, antes do pão?"
+     ]
+    ]
+   },
+   {
+    "q": "Agathe",
+    "f": [
+     [
+      "Avant, c'est simple : je suis plombière.",
+      "Antes, é simples: sou encanadora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Victor regarde le vieil évier.",
+      "Victor olha para a pia velha."
+     ],
+     [
+      "L'eau tombe, goutte après goutte.",
+      "A água cai, gota a gota."
+     ]
+    ]
+   },
+   {
+    "q": "Victor",
+    "f": [
+     [
+      "Entrez vite !",
+      "Entre, rápido!"
+     ],
+     [
+      "Le pain peut attendre cinq minutes.",
+      "O pão pode esperar cinco minutos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "farine",
+    "pt": "farinha"
+   },
+   {
+    "t": "apprentie",
+    "pt": "aprendiz"
+   },
+   {
+    "t": "plombière",
+    "pt": "encanadora"
+   },
+   {
+    "t": "évier",
+    "pt": "pia"
+   },
+   {
+    "t": "goutte",
+    "pt": "gota"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde eles estão?",
+    "o": [
+     "Numa padaria",
+     "Numa loja de material de construção",
+     "Num restaurante"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Agathe fazia antes?",
+    "o": [
+     "Entregava farinha",
+     "Trabalhava como encanadora",
+     "Vendia pão"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Victor manda ela entrar rápido?",
+    "o": [
+     "Porque o pão está queimando",
+     "Porque faz frio na rua",
+     "Porque a pia está vazando"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-02",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "Le facteur de la rue des Arts",
+  "titulo_pt": "O carteiro da rue des Arts",
+  "lugar": "Lille",
+  "nomes": [
+   "Omar",
+   "Monique"
+  ],
+  "vozes": {
+   "Monique": "f",
+   "Omar": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "Vous cherchez quelqu'un ?",
+      "Está procurando alguém?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Je suis le nouveau facteur, Omar.",
+      "Sou o carteiro novo, o Omar."
+     ]
+    ]
+   },
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "Enchantée.",
+      "Prazer."
+     ],
+     [
+      "Moi, je suis Monique, la gardienne.",
+      "Eu sou a Monique, a zeladora."
+     ],
+     [
+      "Vous êtes d'ici ?",
+      "Você é daqui?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Non, j'habite à Roubaix.",
+      "Não, moro em Roubaix."
+     ]
+    ]
+   },
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "Moi, je viens de Roubaix !",
+      "Eu sou de Roubaix!"
+     ],
+     [
+      "Quelle rue ?",
+      "Que rua?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "La rue du Moulin, au numéro douze.",
+      "A rue du Moulin, número doze."
+     ]
+    ]
+   },
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "Au deuxième étage ?",
+      "No segundo andar?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Oui...",
+      "É..."
+     ],
+     [
+      "Comment vous savez ça ?",
+      "Como é que a senhora sabe?"
+     ]
+    ]
+   },
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "C'est mon ancien appartement.",
+      "É o meu antigo apartamento."
+     ],
+     [
+      "Il y a encore le papier avec les citrons, dans la cuisine ?",
+      "Ainda tem aquele papel de parede de limões na cozinha?"
+     ]
+    ]
+   },
+   {
+    "q": "Omar",
+    "f": [
+     [
+      "Il y a des citrons partout, madame.",
+      "Tem limão por todo lado, senhora."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "facteur",
+    "pt": "carteiro"
+   },
+   {
+    "t": "gardienne",
+    "pt": "zeladora"
+   },
+   {
+    "t": "étage",
+    "pt": "andar"
+   },
+   {
+    "t": "citrons",
+    "pt": "limões"
+   },
+   {
+    "t": "partout",
+    "pt": "por todo lado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem é o Omar?",
+    "o": [
+     "Um morador novo do prédio",
+     "O carteiro novo",
+     "O zelador do prédio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De onde a Monique vem?",
+    "o": [
+     "De Roubaix",
+     "Da rue des Arts",
+     "De um sítio"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que os dois descobrem?",
+    "o": [
+     "Que são parentes",
+     "Que trabalharam juntos",
+     "Que ele mora onde ela morava"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-03",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "dialogo",
+  "titulo": "Le chat et le cuisinier",
+  "titulo_pt": "O gato e o cozinheiro",
+  "lugar": "Strasbourg",
+  "nomes": [
+   "Balthazar"
+  ],
+  "vozes": {
+   "patronne": "f",
+   "Balthazar": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "patronne",
+    "f": [
+     [
+      "Bonjour, vous êtes le nouveau cuisinier ?",
+      "Bom dia, você é o novo cozinheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Balthazar",
+    "f": [
+     [
+      "Oui, je m'appelle Balthazar.",
+      "Sou, meu nome é Balthazar."
+     ]
+    ]
+   },
+   {
+    "q": "patronne",
+    "f": [
+     [
+      "Ce n'est pas possible.",
+      "Não é possível."
+     ]
+    ]
+   },
+   {
+    "q": "Balthazar",
+    "f": [
+     [
+      "Si.",
+      "É, sim."
+     ],
+     [
+      "Je viens de Colmar et je fais la choucroute.",
+      "Sou de Colmar e faço chucrute."
+     ]
+    ]
+   },
+   {
+    "q": "patronne",
+    "f": [
+     [
+      "La choucroute, c'est très bien.",
+      "Chucrute, ótimo."
+     ],
+     [
+      "Mais Balthazar, c'est déjà le chat du restaurant.",
+      "Mas Balthazar já é o gato do restaurante."
+     ]
+    ]
+   },
+   {
+    "q": "Balthazar",
+    "f": [
+     [
+      "Alors appelez-moi Balt.",
+      "Então me chame de Balt."
+     ]
+    ]
+   },
+   {
+    "q": "patronne",
+    "f": [
+     [
+      "D'accord, Balt.",
+      "Combinado, Balt."
+     ],
+     [
+      "Les tabliers sont là, derrière la porte.",
+      "Os aventais estão ali, atrás da porta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "À midi, la salle est pleine.",
+      "Ao meio-dia, o salão está cheio."
+     ],
+     [
+      "La patronne crie : “Balthazar, à table !”",
+      "A dona grita: “Balthazar, vem comer!”"
+     ],
+     [
+      "Le chat arrive.",
+      "O gato aparece."
+     ],
+     [
+      "Le cuisinier aussi.",
+      "O cozinheiro também."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cuisinier",
+    "pt": "cozinheiro"
+   },
+   {
+    "t": "choucroute",
+    "pt": "chucrute"
+   },
+   {
+    "t": "tabliers",
+    "pt": "aventais"
+   },
+   {
+    "t": "crie",
+    "pt": "grita"
+   },
+   {
+    "t": "patronne",
+    "pt": "dona"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema com o nome do novo cozinheiro?",
+    "o": [
+     "É difícil de pronunciar",
+     "A dona não lembra dele",
+     "É o mesmo nome do gato"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele diz que sabe fazer?",
+    "o": [
+     "Chucrute",
+     "Pão",
+     "Sobremesas"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que acontece quando a dona chama no almoço?",
+    "o": [
+     "Só o gato atende",
+     "Os dois atendem",
+     "Ninguém atende"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-04",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "cena",
+  "titulo": "La liste à l'entrée du port",
+  "titulo_pt": "A lista na entrada do porto",
+  "lugar": "Le Havre",
+  "nomes": [
+   "Laurence"
+  ],
+  "vozes": {
+   "agent": "m",
+   "Laurence": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Au port, il y a du vent.",
+      "No porto, venta."
+     ],
+     [
+      "À l'entrée, un agent regarde sa liste.",
+      "Na entrada, um segurança olha a lista dele."
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Votre nom, s'il vous plaît ?",
+      "Seu nome, por favor?"
+     ]
+    ]
+   },
+   {
+    "q": "Laurence",
+    "f": [
+     [
+      "Laurence Petit.",
+      "Laurence Petit."
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "J'ai un Laurent Petit, grutier.",
+      "Tenho aqui um Laurent Petit, operador de guindaste."
+     ]
+    ]
+   },
+   {
+    "q": "Laurence",
+    "f": [
+     [
+      "C'est moi, avec un e à la fin.",
+      "Sou eu, com um e no final."
+     ],
+     [
+      "Je suis grutière.",
+      "Sou operadora de guindaste."
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Vous êtes d'ici ?",
+      "Você é daqui?"
+     ]
+    ]
+   },
+   {
+    "q": "Laurence",
+    "f": [
+     [
+      "Je suis de Fécamp.",
+      "Sou de Fécamp."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "L'agent prend son stylo et corrige la liste.",
+      "O segurança pega a caneta e corrige a lista."
+     ],
+     [
+      "Laurence met son casque jaune.",
+      "Laurence coloca o capacete amarelo."
+     ],
+     [
+      "Dix minutes après, elle est à quarante mètres du sol.",
+      "Dez minutos depois, ela está a quarenta metros do chão."
+     ],
+     [
+      "Elle fait bonjour de la main.",
+      "Ela dá tchau com a mão."
+     ],
+     [
+      "En bas, l'agent répond avec sa liste.",
+      "Lá embaixo, o segurança responde com a lista."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "grutière",
+    "pt": "operadora de guindaste"
+   },
+   {
+    "t": "stylo",
+    "pt": "caneta"
+   },
+   {
+    "t": "casque",
+    "pt": "capacete"
+   },
+   {
+    "t": "sol",
+    "pt": "chão"
+   },
+   {
+    "t": "vent",
+    "pt": "vento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a cena acontece?",
+    "o": [
+     "Na entrada de um porto",
+     "Na portaria de uma escola",
+     "Numa estação de trem"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que está errado na lista?",
+    "o": [
+     "O sobrenome",
+     "A cidade",
+     "O primeiro nome"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é o trabalho da Laurence?",
+    "o": [
+     "Ela vigia a entrada do porto",
+     "Ela opera um guindaste",
+     "Ela organiza listas"
+    ],
+    "c": 1,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-05",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "relato",
+  "titulo": "Les grandes mains",
+  "titulo_pt": "As mãos grandes",
+  "lugar": "Limoges",
+  "nomes": [
+   "Denis"
+  ],
+  "vozes": {
+   "patronne": "f",
+   "Denis": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Denis arrive à l'atelier de porcelaine.",
+      "Denis chega ao ateliê de porcelana."
+     ],
+     [
+      "Il a cinquante ans et des mains énormes.",
+      "Ele tem cinquenta anos e mãos enormes."
+     ],
+     [
+      "La patronne regarde les mains, puis les petites tasses.",
+      "A dona olha as mãos, depois as xicrinhas."
+     ]
+    ]
+   },
+   {
+    "q": "patronne",
+    "f": [
+     [
+      "Vous faites quel métier ?",
+      "Qual é a sua profissão?"
+     ]
+    ]
+   },
+   {
+    "q": "Denis",
+    "f": [
+     [
+      "Je suis boxeur.",
+      "Sou boxeador."
+     ],
+     [
+      "Enfin, ancien boxeur.",
+      "Quer dizer, ex-boxeador."
+     ],
+     [
+      "Je viens de Brive et je peins depuis toujours.",
+      "Sou de Brive e pinto desde sempre."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La patronne n'est pas tranquille.",
+      "A dona não fica sossegada."
+     ],
+     [
+      "Elle donne à Denis une tasse blanche et un pinceau.",
+      "Ela dá a Denis uma xícara branca e um pincel."
+     ],
+     [
+      "Denis ne parle pas.",
+      "Denis não fala."
+     ],
+     [
+      "Il peint une fleur bleue, très petite, parfaite.",
+      "Ele pinta uma flor azul, bem pequena, perfeita."
+     ]
+    ]
+   },
+   {
+    "q": "Denis",
+    "f": [
+     [
+      "C'est pour la boutique ?",
+      "É para a loja?"
+     ]
+    ]
+   },
+   {
+    "q": "patronne",
+    "f": [
+     [
+      "Non.",
+      "Não."
+     ],
+     [
+      "C'est pour mon café.",
+      "É para o meu café."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "atelier",
+    "pt": "ateliê"
+   },
+   {
+    "t": "mains",
+    "pt": "mãos"
+   },
+   {
+    "t": "métier",
+    "pt": "profissão"
+   },
+   {
+    "t": "pinceau",
+    "pt": "pincel"
+   },
+   {
+    "t": "boutique",
+    "pt": "loja"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde o Denis chega?",
+    "o": [
+     "Numa academia de boxe",
+     "Num ateliê de porcelana",
+     "Numa cafeteria"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a dona dá a ele?",
+    "o": [
+     "Uma flor azul",
+     "Um par de luvas",
+     "Uma xícara e um pincel"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a dona acha da flor no fim?",
+    "o": [
+     "Gosta tanto que fica com a xícara",
+     "Acha grande demais para a loja",
+     "Prefere uma flor branca"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-06",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "mensagem",
+  "titulo": "Bonjour à toute l'équipe",
+  "titulo_pt": "Oi para a equipe toda",
+  "lugar": "Saint-Étienne",
+  "nomes": [
+   "Gabrielle",
+   "Claude"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bonjour à toutes et à tous !",
+      "Oi, pessoal!"
+     ],
+     [
+      "Je m'appelle Gabrielle.",
+      "Meu nome é Gabrielle."
+     ],
+     [
+      "Je suis la nouvelle comptable.",
+      "Sou a nova contadora."
+     ],
+     [
+      "Je viens de Clermont, mais j'habite ici, près de la gare.",
+      "Sou de Clermont, mas moro aqui, perto da estação."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Lundi, à neuf heures, je suis au bureau trois.",
+      "Na segunda, às nove, vou estar na sala três."
+     ],
+     [
+      "J'ai des lunettes rouges.",
+      "Uso óculos vermelhos."
+     ],
+     [
+      "Venez dire bonjour.",
+      "Passem lá para dar um oi."
+     ],
+     [
+      "Je ne connais pas encore les prénoms.",
+      "Ainda não sei o nome de ninguém."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Une question : la chaise près de la fenêtre, c'est à qui ?",
+      "Uma pergunta: a cadeira perto da janela é de quem?"
+     ],
+     [
+      "Il y a un gros coussin avec le nom Claude.",
+      "Tem uma almofada grande com o nome Claude."
+     ],
+     [
+      "Je suis sur ce coussin depuis ce matin.",
+      "Estou nessa almofada desde hoje de manhã."
+     ],
+     [
+      "Claude, c'est qui ?",
+      "Quem é Claude?"
+     ],
+     [
+      "Et est-ce que c'est grave ?",
+      "E isso é grave?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "comptable",
+    "pt": "contadora"
+   },
+   {
+    "t": "gare",
+    "pt": "estação"
+   },
+   {
+    "t": "lunettes",
+    "pt": "óculos"
+   },
+   {
+    "t": "chaise",
+    "pt": "cadeira"
+   },
+   {
+    "t": "coussin",
+    "pt": "almofada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Gabrielle escreve?",
+    "o": [
+     "Para pedir uma cadeira nova",
+     "Para se apresentar à equipe",
+     "Para marcar uma reunião com o chefe"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como vão reconhecê-la?",
+    "o": [
+     "Pelos óculos vermelhos",
+     "Pela bolsa verde",
+     "Pela almofada que ela trouxe"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela está preocupada no fim?",
+    "o": [
+     "Ela chegou atrasada",
+     "Ela não achou a sala três",
+     "Ela talvez esteja no lugar de outra pessoa"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-07",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "aviso",
+  "titulo": "Un nouveau gardien au 8",
+  "titulo_pt": "Um novo zelador no número 8",
+  "lugar": "Nantes",
+  "nomes": [
+   "Pierre"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chers habitants du 8, rue Crébillon :",
+      "Caros moradores do número 8 da rue Crébillon:"
+     ],
+     [
+      "voici notre nouveau gardien, Pierre Le Gall.",
+      "este é o nosso novo zelador, Pierre Le Gall."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il vient de Vannes, en Bretagne.",
+      "Ele vem de Vannes, na Bretanha."
+     ],
+     [
+      "Il est dans sa loge de huit heures à midi.",
+      "Ele fica na portaria das oito ao meio-dia."
+     ],
+     [
+      "L'après-midi, il s'occupe de la cour et des poubelles.",
+      "À tarde, cuida do pátio e das lixeiras."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pierre prend les colis des voisins absents.",
+      "Pierre recebe as encomendas dos vizinhos que não estão."
+     ],
+     [
+      "Il peut aussi changer les ampoules de l'escalier.",
+      "Ele também pode trocar as lâmpadas da escada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Attention : avant, Pierre est informaticien à Paris.",
+      "Atenção: antes daqui, Pierre é informático em Paris."
+     ],
+     [
+      "Maintenant, il est gardien.",
+      "Agora, ele é zelador."
+     ],
+     [
+      "Alors, s'il vous plaît : ne montez pas vos ordinateurs à la loge.",
+      "Então, por favor: não levem seus computadores para a portaria."
+     ],
+     [
+      "Ni les imprimantes.",
+      "Nem as impressoras."
+     ],
+     [
+      "Surtout pas les imprimantes.",
+      "Principalmente as impressoras, não."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gardien",
+    "pt": "zelador"
+   },
+   {
+    "t": "loge",
+    "pt": "portaria"
+   },
+   {
+    "t": "poubelles",
+    "pt": "lixeiras"
+   },
+   {
+    "t": "colis",
+    "pt": "encomendas"
+   },
+   {
+    "t": "ampoules",
+    "pt": "lâmpadas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso apresenta?",
+    "o": [
+     "Um técnico de informática",
+     "O novo zelador do prédio",
+     "Um novo horário do lixo"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Pierre faz de manhã?",
+    "o": [
+     "Fica na portaria",
+     "Cuida do pátio",
+     "Conserta impressoras"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aviso fala de computadores?",
+    "o": [
+     "O prédio vende computadores",
+     "Pierre precisa de um computador",
+     "Para ninguém pedir conserto a ele"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "apresentar-a1-08",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "apresentar",
+  "genero": "descricao",
+  "titulo": "Patricia et les montres",
+  "titulo_pt": "Patricia e os relógios",
+  "lugar": "Genève",
+  "nomes": [
+   "Patricia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Voici Patricia, la doyenne de notre atelier.",
+      "Esta é a Patricia, a mais velha do nosso ateliê."
+     ],
+     [
+      "Elle a septante ans.",
+      "Ela tem setenta anos."
+     ],
+     [
+      "Elle vient de Porrentruy, dans le Jura.",
+      "Ela é de Porrentruy, no Jura."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Son métier : horlogère.",
+      "A profissão dela: relojoeira."
+     ],
+     [
+      "Elle répare les montres anciennes, les montres difficiles.",
+      "Ela conserta relógios antigos, os relógios difíceis."
+     ],
+     [
+      "Au travail, elle parle aux montres.",
+      "No trabalho, ela conversa com os relógios."
+     ],
+     [
+      "Aux clients, beaucoup moins.",
+      "Com os clientes, bem menos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sa spécialité, ce sont les montres en retard.",
+      "A especialidade dela são os relógios atrasados."
+     ],
+     [
+      "Trois minutes par jour ?",
+      "Três minutos por dia?"
+     ],
+     [
+      "Pour elle, c'est facile.",
+      "Para ela, é fácil."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Une dernière chose : Patricia arrive toujours à huit heures cinq.",
+      "Uma última coisa: Patricia chega sempre às oito e cinco."
+     ],
+     [
+      "L'atelier ouvre à huit heures.",
+      "O ateliê abre às oito."
+     ],
+     [
+      "Personne ne peut régler Patricia.",
+      "Ninguém consegue acertar os ponteiros da Patricia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "doyenne",
+    "pt": "a mais velha"
+   },
+   {
+    "t": "septante",
+    "pt": "setenta"
+   },
+   {
+    "t": "horlogère",
+    "pt": "relojoeira"
+   },
+   {
+    "t": "montres",
+    "pt": "relógios"
+   },
+   {
+    "t": "retard",
+    "pt": "atraso"
+   },
+   {
+    "t": "régler",
+    "pt": "acertar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quem o texto fala?",
+    "o": [
+     "De uma cliente antiga",
+     "De uma loja nova",
+     "De uma relojoeira do ateliê"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Com quem ela conversa mais?",
+    "o": [
+     "Com os relógios",
+     "Com os clientes",
+     "Com os aprendizes"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é a ironia no fim?",
+    "o": [
+     "Ela não gosta de relógios",
+     "Ela conserta atrasos, mas chega atrasada",
+     "Ela abre o ateliê cedo demais"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-01",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "La soupe de dix heures",
+  "titulo_pt": "A sopa das dez",
+  "lugar": "Lille",
+  "nomes": [
+   "Sylvie",
+   "Rodolphe"
+  ],
+  "vozes": {
+   "Sylvie": "f",
+   "Rodolphe": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Au marché de gros, il est dix heures du matin.",
+      "No mercado atacadista, são dez da manhã."
+     ]
+    ]
+   },
+   {
+    "q": "Sylvie",
+    "f": [
+     [
+      "Tu manges de la soupe maintenant ?",
+      "Você está tomando sopa agora?"
+     ]
+    ]
+   },
+   {
+    "q": "Rodolphe",
+    "f": [
+     [
+      "Tous les jours.",
+      "Todo dia."
+     ],
+     [
+      "C'est mon déjeuner.",
+      "É o meu almoço."
+     ]
+    ]
+   },
+   {
+    "q": "Sylvie",
+    "f": [
+     [
+      "À dix heures ?",
+      "Às dez?"
+     ]
+    ]
+   },
+   {
+    "q": "Rodolphe",
+    "f": [
+     [
+      "Je commence à trois heures.",
+      "Eu começo às três."
+     ],
+     [
+      "À quatre heures, je décharge les camions.",
+      "Às quatro, descarrego os caminhões."
+     ],
+     [
+      "À sept heures, je vends les poireaux.",
+      "Às sete, vendo os alhos-porós."
+     ]
+    ]
+   },
+   {
+    "q": "Sylvie",
+    "f": [
+     [
+      "Et après la soupe, tu fais quoi ?",
+      "E depois da sopa, você faz o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Rodolphe",
+    "f": [
+     [
+      "Je rentre et je dors.",
+      "Vou para casa e durmo."
+     ]
+    ]
+   },
+   {
+    "q": "Sylvie",
+    "f": [
+     [
+      "Et tu dînes quand ?",
+      "E você janta quando?"
+     ]
+    ]
+   },
+   {
+    "q": "Rodolphe",
+    "f": [
+     [
+      "Je ne dîne pas.",
+      "Não janto."
+     ],
+     [
+      "Je prends mon petit déjeuner à dix-huit heures.",
+      "Tomo o café da manhã às seis da tarde."
+     ]
+    ]
+   },
+   {
+    "q": "Sylvie",
+    "f": [
+     [
+      "Ta vie est à l'envers !",
+      "Sua vida está de cabeça para baixo!"
+     ]
+    ]
+   },
+   {
+    "q": "Rodolphe",
+    "f": [
+     [
+      "Non, ma vie est à l'heure.",
+      "Não, minha vida está no horário."
+     ],
+     [
+      "Bonne nuit, Sylvie.",
+      "Boa noite, Sylvie."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "décharge",
+    "pt": "descarrego"
+   },
+   {
+    "t": "camions",
+    "pt": "caminhões"
+   },
+   {
+    "t": "poireaux",
+    "pt": "alhos-porós"
+   },
+   {
+    "t": "déjeuner",
+    "pt": "almoço"
+   },
+   {
+    "t": "envers",
+    "pt": "avesso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que os dois falam?",
+    "o": [
+     "Dos horários do Rodolphe",
+     "Da receita de uma sopa",
+     "Do preço das verduras"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Rodolphe faz às quatro?",
+    "o": [
+     "Vende alho-poró",
+     "Descarrega caminhões",
+     "Toma café da manhã"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele diz “boa noite” de manhã?",
+    "o": [
+     "Ele está brincando que o mercado fechou",
+     "A Sylvie trabalha à noite",
+     "Para ele, está na hora de dormir"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-02",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "Le jour de congé",
+  "titulo_pt": "O dia de folga",
+  "lugar": "Saint-Étienne",
+  "nomes": [
+   "Véronique"
+  ],
+  "vozes": {
+   "serveur": "m",
+   "Véronique": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Il est six heures dix, près du tramway.",
+      "São seis e dez, perto do bonde."
+     ],
+     [
+      "Véronique entre dans le petit café.",
+      "Véronique entra no cafezinho."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Comme d'habitude ?",
+      "O de sempre?"
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "Comme d'habitude.",
+      "O de sempre."
+     ],
+     [
+      "Un café et une tartine.",
+      "Um café e um pão com manteiga."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Vous n'avez pas votre uniforme.",
+      "A senhora está sem o uniforme."
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "Non, aujourd'hui, je ne travaille pas.",
+      "É, hoje não trabalho."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Alors pourquoi vous êtes debout ?",
+      "Então por que está de pé?"
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "D'habitude, je me lève à cinq heures.",
+      "Normalmente, levanto às cinco."
+     ],
+     [
+      "Ma tête sait que c'est mercredi, mon jour libre.",
+      "Minha cabeça sabe que é quarta, minha folga."
+     ],
+     [
+      "Mon corps ne sait pas.",
+      "Meu corpo não sabe."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Et vous allez faire quoi ?",
+      "E vai fazer o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Véronique",
+    "f": [
+     [
+      "Je vais prendre le tram.",
+      "Vou pegar o bonde."
+     ],
+     [
+      "Derrière, pour une fois.",
+      "Lá atrás, para variar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tartine",
+    "pt": "pão com manteiga"
+   },
+   {
+    "t": "debout",
+    "pt": "de pé"
+   },
+   {
+    "t": "lève",
+    "pt": "levanto"
+   },
+   {
+    "t": "corps",
+    "pt": "corpo"
+   },
+   {
+    "t": "habitude",
+    "pt": "costume"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que há de diferente hoje?",
+    "o": [
+     "O café mudou de horário",
+     "A Véronique está de folga",
+     "O bonde não passa"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ela costuma levantar?",
+    "o": [
+     "Às seis e dez",
+     "Às sete",
+     "Às cinco"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é, provavelmente, o trabalho dela?",
+    "o": [
+     "Motorista de bonde",
+     "Garçonete do café",
+     "Vendedora de uniformes"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-03",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "dialogo",
+  "titulo": "Le mardi de Martin",
+  "titulo_pt": "A terça do Martin",
+  "lugar": "Le Havre",
+  "nomes": [
+   "Martin",
+   "Flore"
+  ],
+  "vozes": {
+   "Flore": "f",
+   "Martin": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Tu viens à la cantine ?",
+      "Vem almoçar no refeitório?"
+     ]
+    ]
+   },
+   {
+    "q": "Martin",
+    "f": [
+     [
+      "Pas le mardi.",
+      "Terça, não."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "C'est vrai, tu n'es jamais là le mardi.",
+      "É verdade, você nunca está às terças."
+     ],
+     [
+      "Tu vas où ?",
+      "Aonde você vai?"
+     ]
+    ]
+   },
+   {
+    "q": "Martin",
+    "f": [
+     [
+      "Je vais nager.",
+      "Vou nadar."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "À la piscine ?",
+      "Na piscina?"
+     ]
+    ]
+   },
+   {
+    "q": "Martin",
+    "f": [
+     [
+      "Non, à la plage.",
+      "Não, na praia."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "En février ?",
+      "Em fevereiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Martin",
+    "f": [
+     [
+      "Toute l'année.",
+      "O ano inteiro."
+     ],
+     [
+      "Je nage dix minutes, je mets deux pulls et je mange mon sandwich.",
+      "Nado dez minutos, visto dois blusões e como meu sanduíche."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "L'eau est à combien ?",
+      "A água está a quantos graus?"
+     ]
+    ]
+   },
+   {
+    "q": "Martin",
+    "f": [
+     [
+      "À huit degrés.",
+      "Oito."
+     ],
+     [
+      "Le mardi, l'après-midi, je travaille très vite.",
+      "Na terça à tarde, eu trabalho bem rápido."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "C'est pour avoir chaud !",
+      "É para esquentar!"
+     ],
+     [
+      "Demain, je viens avec toi.",
+      "Amanhã eu vou com você."
+     ]
+    ]
+   },
+   {
+    "q": "Martin",
+    "f": [
+     [
+      "Pour nager ?",
+      "Para nadar?"
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Pour regarder.",
+      "Para olhar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cantine",
+    "pt": "refeitório"
+   },
+   {
+    "t": "nager",
+    "pt": "nadar"
+   },
+   {
+    "t": "plage",
+    "pt": "praia"
+   },
+   {
+    "t": "pulls",
+    "pt": "blusões"
+   },
+   {
+    "t": "vite",
+    "pt": "rápido"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Martin faz no almoço de terça?",
+    "o": [
+     "Come no refeitório",
+     "Corre na praia",
+     "Nada no mar"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A quantos graus está a água?",
+    "o": [
+     "Oito",
+     "Dez",
+     "Dois"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Flore pretende fazer?",
+    "o": [
+     "Nadar com ele todo dia",
+     "Acompanhar sem entrar na água",
+     "Ir à piscina em vez da praia"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-04",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "cena",
+  "titulo": "Fromage contre café",
+  "titulo_pt": "Queijo por café",
+  "lugar": "Nantes",
+  "nomes": [
+   "Xavier",
+   "Yvonne"
+  ],
+  "vozes": {
+   "Xavier": "m",
+   "Yvonne": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Au marché de Talensac, Yvonne vend du fromage.",
+      "No mercado de Talensac, Yvonne vende queijo."
+     ],
+     [
+      "Chaque matin, à sept heures, son voisin Xavier arrive.",
+      "Toda manhã, às sete, o vizinho de banca, Xavier, aparece."
+     ],
+     [
+      "Il donne un café à Yvonne.",
+      "Ele dá um café a Yvonne."
+     ],
+     [
+      "Elle donne un petit chèvre à Xavier.",
+      "Ela dá um queijinho de cabra a Xavier."
+     ],
+     [
+      "Ils ne parlent pas d'argent.",
+      "Eles não falam de dinheiro."
+     ],
+     [
+      "Depuis douze ans, c'est comme ça.",
+      "Há doze anos é assim."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ce matin, Xavier arrive avec un gobelet.",
+      "Hoje de manhã, Xavier chega com um copinho."
+     ]
+    ]
+   },
+   {
+    "q": "Xavier",
+    "f": [
+     [
+      "La machine ne marche pas.",
+      "A máquina não está funcionando."
+     ],
+     [
+      "C'est du thé.",
+      "É chá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Yvonne regarde le gobelet.",
+      "Yvonne olha para o copo."
+     ],
+     [
+      "Elle regarde Xavier.",
+      "Olha para Xavier."
+     ],
+     [
+      "Puis elle prend son grand couteau.",
+      "Depois pega a faca grande."
+     ],
+     [
+      "Elle coupe le chèvre et donne seulement la moitié.",
+      "Corta o queijo de cabra e dá só a metade."
+     ]
+    ]
+   },
+   {
+    "q": "Yvonne",
+    "f": [
+     [
+      "Demain, avec du café, le fromage est entier.",
+      "Amanhã, com café, o queijo vem inteiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "voisin",
+    "pt": "vizinho"
+   },
+   {
+    "t": "chèvre",
+    "pt": "queijo de cabra"
+   },
+   {
+    "t": "gobelet",
+    "pt": "copinho"
+   },
+   {
+    "t": "couteau",
+    "pt": "faca"
+   },
+   {
+    "t": "moitié",
+    "pt": "metade"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois fazem toda manhã?",
+    "o": [
+     "Dividem o dinheiro das vendas",
+     "Trocam café por queijo",
+     "Abrem a banca juntos"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Há quanto tempo é assim?",
+    "o": [
+     "Há sete anos",
+     "Há dois anos",
+     "Há doze anos"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Yvonne corta o queijo?",
+    "o": [
+     "Porque recebeu chá, e não café",
+     "Porque o queijo é grande demais",
+     "Porque o Xavier pediu"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-05",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "relato",
+  "titulo": "Le chemin du bureau",
+  "titulo_pt": "O caminho do escritório",
+  "lugar": "Limoges",
+  "nomes": [
+   "Noëlle"
+  ],
+  "vozes": {
+   "voisin": "m",
+   "Noëlle": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Noëlle travaille chez elle, dans sa cuisine.",
+      "Noëlle trabalha em casa, na cozinha."
+     ],
+     [
+      "Elle traduit des modes d'emploi.",
+      "Ela traduz manuais de instruções."
+     ],
+     [
+      "Chaque jour, à huit heures et demie, elle met son manteau.",
+      "Todo dia, às oito e meia, ela veste o casaco."
+     ],
+     [
+      "Elle ferme la porte à clé et elle descend.",
+      "Tranca a porta e desce."
+     ],
+     [
+      "Elle fait le tour du pâté de maisons.",
+      "Dá a volta no quarteirão."
+     ],
+     [
+      "Elle achète un pain.",
+      "Compra um pão."
+     ],
+     [
+      "Puis elle remonte, ouvre la porte et dit : “Bonjour, le bureau.”",
+      "Depois sobe de novo, abre a porta e diz: “Bom dia, escritório.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Son voisin ne comprend pas.",
+      "O vizinho não entende."
+     ]
+    ]
+   },
+   {
+    "q": "voisin",
+    "f": [
+     [
+      "Vous oubliez quelque chose, tous les matins ?",
+      "A senhora esquece alguma coisa toda manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "Noëlle",
+    "f": [
+     [
+      "Non, je vais au travail.",
+      "Não, estou indo para o trabalho."
+     ]
+    ]
+   },
+   {
+    "q": "voisin",
+    "f": [
+     [
+      "Et le soir ?",
+      "E no fim do dia?"
+     ]
+    ]
+   },
+   {
+    "q": "Noëlle",
+    "f": [
+     [
+      "Le soir, je fais le même tour et je rentre chez moi.",
+      "No fim do dia, dou a mesma volta e venho para casa."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "traduit",
+    "pt": "traduz"
+   },
+   {
+    "t": "manteau",
+    "pt": "casaco"
+   },
+   {
+    "t": "clé",
+    "pt": "chave"
+   },
+   {
+    "t": "descend",
+    "pt": "desce"
+   },
+   {
+    "t": "remonte",
+    "pt": "sobe de novo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a Noëlle trabalha?",
+    "o": [
+     "Na própria cozinha",
+     "Num escritório do bairro",
+     "Numa padaria"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela compra na volta que dá?",
+    "o": [
+     "Um jornal",
+     "Um pão",
+     "Um café"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela sai de casa toda manhã?",
+    "o": [
+     "Para buscar os manuais",
+     "Porque esquece sempre a chave",
+     "Para sentir que está indo trabalhar"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-06",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "mensagem",
+  "titulo": "La boutique, le matin",
+  "titulo_pt": "A loja, de manhã",
+  "lugar": "Strasbourg",
+  "nomes": [
+   "Raphaëlle"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut !",
+      "Oi!"
+     ],
+     [
+      "Pour demain, voici la routine de la boutique.",
+      "Para amanhã, aqui vai a rotina da loja."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "À neuf heures moins le quart, tu allumes la radio.",
+      "Às quinze para as nove, você liga o rádio."
+     ],
+     [
+      "Après, tu peux lever le rideau.",
+      "Depois, pode levantar a porta de ferro."
+     ],
+     [
+      "Jamais avant la radio : le rideau fait trop peur dans le silence.",
+      "Nunca antes do rádio: no silêncio, a porta de ferro faz um barulho que assusta."
+     ],
+     [
+      "À neuf heures, tu ouvres.",
+      "Às nove, você abre."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le matin, il n'y a pas beaucoup de clients.",
+      "De manhã, não tem muito cliente."
+     ],
+     [
+      "Tu peux ranger les cartes postales.",
+      "Pode arrumar os cartões-postais."
+     ],
+     [
+      "À midi, le facteur entre.",
+      "Ao meio-dia, o carteiro entra."
+     ],
+     [
+      "Donne un grand verre d'eau au facteur.",
+      "Dê um copo grande de água ao carteiro."
+     ],
+     [
+      "Il boit, il pose le verre et il part.",
+      "Ele bebe, põe o copo no balcão e vai embora."
+     ],
+     [
+      "Il ne parle pas.",
+      "Ele não fala."
+     ],
+     [
+      "C'est normal, depuis six ans.",
+      "É normal, há seis anos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bon courage, Raphaëlle.",
+      "Boa sorte, Raphaëlle."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "allumes",
+    "pt": "liga"
+   },
+   {
+    "t": "rideau",
+    "pt": "porta de ferro"
+   },
+   {
+    "t": "ranger",
+    "pt": "arrumar"
+   },
+   {
+    "t": "facteur",
+    "pt": "carteiro"
+   },
+   {
+    "t": "verre",
+    "pt": "copo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve a mensagem?",
+    "o": [
+     "Explicar a rotina da loja a quem vai cuidar dela",
+     "Avisar que a loja vai fechar",
+     "Pedir um rádio novo"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que se faz antes de levantar a porta de ferro?",
+    "o": [
+     "Arrumar os cartões",
+     "Ligar o rádio",
+     "Encher um copo de água"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o novo atendente deve fazer se o carteiro ficar calado?",
+    "o": [
+     "Perguntar se está tudo bem",
+     "Ligar para a Raphaëlle",
+     "Nada, porque ele é sempre assim"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-07",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "aviso",
+  "titulo": "Les horaires de Brigitte",
+  "titulo_pt": "Os horários da Brigitte",
+  "lugar": "Saint-Étienne",
+  "nomes": [
+   "Brigitte"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salon Brigitte : mes horaires.",
+      "Salão da Brigitte: meus horários."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le lundi, c'est fermé.",
+      "Segunda, fechado."
+     ],
+     [
+      "Je dors et je fais mes comptes.",
+      "Durmo e faço minhas contas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le mardi et le jeudi, je coupe de neuf heures à dix-neuf heures.",
+      "Terça e quinta, corto cabelo das nove às sete da noite."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le mercredi, je ne suis pas au salon.",
+      "Quarta não estou no salão."
+     ],
+     [
+      "Je vais chez les clients très âgés.",
+      "Vou à casa dos clientes bem idosos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le vendredi, je reste ouverte jusqu'à vingt et une heures, pour les gens pressés.",
+      "Sexta fico aberta até as nove da noite, para quem tem pressa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le samedi, sur rendez-vous seulement.",
+      "Sábado, só com hora marcada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le dimanche, je ne coupe pas les cheveux.",
+      "Domingo eu não corto cabelo."
+     ],
+     [
+      "Même pas les cheveux de ma mère.",
+      "Nem o da minha mãe."
+     ],
+     [
+      "Maman, s'il te plaît, arrête de demander.",
+      "Mãe, por favor, para de pedir."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "comptes",
+    "pt": "contas"
+   },
+   {
+    "t": "coupe",
+    "pt": "corto"
+   },
+   {
+    "t": "pressés",
+    "pt": "com pressa"
+   },
+   {
+    "t": "âgés",
+    "pt": "idosos"
+   },
+   {
+    "t": "arrête",
+    "pt": "para"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que aviso é este?",
+    "o": [
+     "Os horários de um salão",
+     "Uma lista de preços",
+     "Um convite de casamento"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Brigitte faz na quarta?",
+    "o": [
+     "Fica aberta até tarde",
+     "Atende em domicílio",
+     "Faz as contas"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem parece insistir em ser atendida no domingo?",
+    "o": [
+     "Um cliente de sábado",
+     "Um cliente com pressa",
+     "A mãe da Brigitte"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "rotina-a1-08",
+  "nivel": "A1",
+  "tema": "trabalho",
+  "capacidade": "rotina",
+  "genero": "diario",
+  "titulo": "Le registre de la nuit",
+  "titulo_pt": "O livro da noite",
+  "lugar": "Le Havre",
+  "nomes": [
+   "Alix"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Alix est gardienne de nuit dans un entrepôt, près du port.",
+      "Alix é vigia noturna num armazém perto do porto."
+     ],
+     [
+      "Voici son registre.",
+      "Este é o livro de registro dela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Vingt-deux heures : je commence, comme chaque soir.",
+      "Dez da noite: começo, como todo dia."
+     ],
+     [
+      "Je fais le tour des portes.",
+      "Faço a ronda das portas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Vingt-trois heures : café.",
+      "Onze: café."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Minuit : il y a une mouette devant la porte deux.",
+      "Meia-noite: tem uma gaivota na frente da porta dois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Deux heures : la mouette est toujours là.",
+      "Duas: a gaivota continua lá."
+     ],
+     [
+      "Elle regarde mon sandwich.",
+      "Ela está olhando meu sanduíche."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Quatre heures : je fais le deuxième tour.",
+      "Quatro: faço a segunda ronda."
+     ],
+     [
+      "La mouette fait le tour avec moi.",
+      "A gaivota faz a ronda comigo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Six heures : je termine.",
+      "Seis: termino."
+     ],
+     [
+      "La mouette reste.",
+      "A gaivota fica."
+     ],
+     [
+      "Demain, elle doit signer le registre aussi.",
+      "Amanhã, ela também vai ter de assinar o livro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "entrepôt",
+    "pt": "armazém"
+   },
+   {
+    "t": "mouette",
+    "pt": "gaivota"
+   },
+   {
+    "t": "toujours",
+    "pt": "ainda"
+   },
+   {
+    "t": "tour",
+    "pt": "ronda"
+   },
+   {
+    "t": "reste",
+    "pt": "fica"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o trabalho da Alix?",
+    "o": [
+     "Vigiar um armazém à noite",
+     "Cuidar de aves no porto",
+     "Vender sanduíches"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ela vê a gaivota pela primeira vez?",
+    "o": [
+     "Às onze da noite",
+     "À meia-noite",
+     "Às duas da manhã"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela fala que a gaivota vai assinar o livro?",
+    "o": [
+     "Ela rasgou uma página",
+     "O chefe proibiu animais",
+     "Ela já age como uma colega de ronda"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ }
+]

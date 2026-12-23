@@ -1,0 +1,810 @@
+[
+ {
+  "id": "apresentacao-b2-01",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "apresentacao",
+  "genero": "relato",
+  "titulo": "La nappe en papier",
+  "titulo_pt": "A toalha de papel",
+  "lugar": "Lille",
+  "nomes": [
+   "Monique"
+  ],
+  "vozes": {
+   "Monique": "f",
+   "directeur": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Pendant six semaines, Monique avait compté ce qui revenait sur les plateaux de la cantine.",
+      "Durante seis semanas, Monique tinha contado o que voltava nas bandejas do refeitório."
+     ],
+     [
+      "Elle n'est ni cheffe ni diététicienne : elle fait la plonge depuis onze ans, et elle en avait assez de jeter.",
+      "Ela não é chefe nem nutricionista: lava louça há onze anos e estava cansada de jogar comida fora."
+     ],
+     [
+      "Le jour de la présentation, devant la direction, le projecteur s'est éteint à la deuxième image.",
+      "No dia da apresentação, diante da diretoria, o projetor apagou na segunda imagem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Un technicien a été appelé.",
+      "Chamaram um técnico."
+     ],
+     [
+      "Il n'est jamais venu.",
+      "Ele nunca apareceu."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Monique a regardé la salle, puis la table du buffet, couverte d'une grande nappe en papier.",
+      "Monique olhou para a sala e depois para a mesa do bufê, coberta por uma grande toalha de papel."
+     ],
+     [
+      "Elle a repoussé les jus de fruits, sorti un feutre et commencé à dessiner.",
+      "Ela empurrou os sucos para o lado, pegou uma caneta hidrocor e começou a desenhar."
+     ]
+    ]
+   },
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "Bonjour à tous.",
+      "Bom dia a todos."
+     ],
+     [
+      "Je vais vous parler de quatre cents kilos de nourriture par mois.",
+      "Vou falar de quatrocentos quilos de comida por mês."
+     ],
+     [
+      "Ça, c'est le pain : un quart du total, parce qu'on le sert avant que les gens sachent s'ils ont faim.",
+      "Isto é o pão: um quarto do total, porque a gente serve antes de as pessoas saberem se estão com fome."
+     ],
+     [
+      "Ça, ce sont les haricots verts du jeudi.",
+      "Isto é a vagem da quinta-feira."
+     ],
+     [
+      "Je n'ai rien contre eux, mais personne ne les mange.",
+      "Não tenho nada contra ela, mas ninguém come."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Autour de la table, les costumes-cravates se sont levés pour mieux voir.",
+      "Em volta da mesa, o pessoal de terno se levantou para ver melhor."
+     ],
+     [
+      "Le directeur a demandé si ces chiffres étaient vraiment fiables.",
+      "O diretor perguntou se aqueles números eram mesmo confiáveis."
+     ],
+     [
+      "Monique a répondu qu'elle avait tout pesé elle-même, avec la balance du service, et qu'il pouvait venir vérifier à quatorze heures, avec des gants.",
+      "Monique respondeu que ela mesma tinha pesado tudo, na balança do setor, e que ele podia vir conferir às duas, de luvas."
+     ]
+    ]
+   },
+   {
+    "q": "directeur",
+    "f": [
+     [
+      "Et qu'est-ce que vous proposez, concrètement ?",
+      "E o que você propõe, na prática?"
+     ]
+    ]
+   },
+   {
+    "q": "Monique",
+    "f": [
+     [
+      "Le pain au bout de la chaîne, et les haricots, à la demande.",
+      "O pão no fim da fila, e a vagem, só para quem pedir."
+     ],
+     [
+      "Ça ne coûte pas un centime.",
+      "Não custa um centavo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La réunion devait durer un quart d'heure ; elle en a pris cinquante.",
+      "A reunião era para durar quinze minutos; durou cinquenta."
+     ],
+     [
+      "Le projecteur a fini par se rallumer, et personne ne l'a regardé.",
+      "O projetor acabou voltando a funcionar, e ninguém olhou para ele."
+     ],
+     [
+      "La nappe est maintenant punaisée dans le couloir, avec une tache d'orange au milieu des haricots.",
+      "A toalha agora está pregada no corredor, com uma mancha de laranja no meio da vagem."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "plateaux",
+    "pt": "bandejas"
+   },
+   {
+    "t": "plonge",
+    "pt": "lavagem de louça"
+   },
+   {
+    "t": "nappe",
+    "pt": "toalha"
+   },
+   {
+    "t": "feutre",
+    "pt": "caneta hidrocor"
+   },
+   {
+    "t": "balance",
+    "pt": "balança"
+   },
+   {
+    "t": "punaisée",
+    "pt": "pregada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que présente Monique à la direction ?",
+    "o": [
+     "Une étude sur la nourriture gaspillée à la cantine",
+     "Un projet pour acheter un nouveau projecteur",
+     "Le menu du buffet de la semaine"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment a-t-elle obtenu ses chiffres ?",
+    "o": [
+     "Elle a interrogé une diététicienne",
+     "Elle a pesé elle-même les restes",
+     "Elle a lu les factures de la cuisine"
+    ],
+    "c": 1,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi la panne n'a-t-elle pas gâché la présentation ?",
+    "o": [
+     "Le technicien est arrivé très vite",
+     "Le directeur connaissait déjà les résultats",
+     "Le dessin a attiré l'attention mieux que les images"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "apresentacao-b2-02",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "apresentacao",
+  "genero": "dialogo",
+  "titulo": "Deux cent douze livres par nuit",
+  "titulo_pt": "Duzentos e doze livros por noite",
+  "lugar": "Strasbourg",
+  "nomes": [
+   "Flore",
+   "Édouard"
+  ],
+  "vozes": {
+   "Flore": "f",
+   "Édouard": "m",
+   "élue": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Flore avait dix minutes pour sauver le comptoir du soir de la médiathèque, que la mairie voulait remplacer par une boîte à livres.",
+      "Flore tinha dez minutos para salvar o balcão noturno da biblioteca, que a prefeitura queria trocar por uma caixa de devolução."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Avant de commencer, une devinette : combien de personnes passent ici entre dix-huit et vingt-deux heures ?",
+      "Antes de começar, uma adivinha: quantas pessoas passam aqui entre as seis e as dez da noite?"
+     ]
+    ]
+   },
+   {
+    "q": "élue",
+    "f": [
+     [
+      "Une vingtaine ?",
+      "Umas vinte?"
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Cent quarante en moyenne, et deux cent douze livres rendus.",
+      "Cento e quarenta em média, e duzentos e doze livros devolvidos."
+     ],
+     [
+      "Mais ce n'est pas le chiffre qui m'intéresse le plus.",
+      "Mas não é esse o número que mais me interessa."
+     ],
+     [
+      "Une personne sur trois reste plus d'une heure sans rien emprunter.",
+      "Uma em cada três fica mais de uma hora sem pegar nada emprestado."
+     ]
+    ]
+   },
+   {
+    "q": "Édouard",
+    "f": [
+     [
+      "Excusez-moi, je suis contrôleur de gestion, et c'est mon métier de gâcher la fête.",
+      "Com licença, sou analista de custos, e meu trabalho é estragar a festa."
+     ],
+     [
+      "Des gens qui restent sans rien emprunter, ce n'est pas exactement une bibliothèque.",
+      "Gente que fica sem pegar nada não é exatamente uma biblioteca."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Ce sont des élèves qui n'ont pas de table chez eux, des aides-soignantes qui attendent le premier bus de nuit, un monsieur qui apprend le code de la route.",
+      "São alunos que não têm mesa em casa, auxiliares de enfermagem que esperam o primeiro ônibus noturno, um senhor que estuda para a prova de direção."
+     ],
+     [
+      "Si on ferme, ils n'iront pas lire devant la boîte.",
+      "Se fecharmos, eles não vão ler na frente da caixa."
+     ]
+    ]
+   },
+   {
+    "q": "Édouard",
+    "f": [
+     [
+      "D'accord, mais le poste coûte vingt-six mille euros par an, et la ville n'a pas trouvé d'argent pour le toit du gymnase.",
+      "Certo, mas o posto custa vinte e seis mil euros por ano, e a cidade não achou dinheiro nem para o telhado do ginásio."
+     ],
+     [
+      "Où est-ce que vous les prenez ?",
+      "De onde vai sair?"
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Je n'ai pas toute la réponse, et je préfère le dire.",
+      "Não tenho a resposta inteira, e prefiro dizer isso."
+     ],
+     [
+      "J'ai seize mille euros avec une aide du département.",
+      "Tenho dezesseis mil com um auxílio do département."
+     ],
+     [
+      "Pour le reste, il me faudrait des bénévoles capables de faire des comptes.",
+      "Para o resto, eu precisaria de voluntários que saibam fazer contas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il y a eu quelques rires, puis tous les regards se sont tournés vers la même chaise.",
+      "Houve algumas risadas, e todos os olhares se voltaram para a mesma cadeira."
+     ]
+    ]
+   },
+   {
+    "q": "Édouard",
+    "f": [
+     [
+      "Le jeudi, je ne peux pas avant sept heures.",
+      "Quinta eu não posso antes das sete."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Ça tombe bien, c'est le soir où personne ne veut venir.",
+      "Que ótimo, é a noite em que ninguém quer vir."
+     ]
+    ]
+   },
+   {
+    "q": "Édouard",
+    "f": [
+     [
+      "Je n'ai pas encore dit oui.",
+      "Eu ainda não disse que sim."
+     ]
+    ]
+   },
+   {
+    "q": "Flore",
+    "f": [
+     [
+      "Vous avez dit “avant sept heures”.",
+      "O senhor disse “antes das sete”."
+     ],
+     [
+      "Question suivante ?",
+      "Próxima pergunta?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "comptoir",
+    "pt": "balcão"
+   },
+   {
+    "t": "devinette",
+    "pt": "adivinha"
+   },
+   {
+    "t": "emprunter",
+    "pt": "pegar emprestado"
+   },
+   {
+    "t": "gâcher",
+    "pt": "estragar"
+   },
+   {
+    "t": "aides-soignantes",
+    "pt": "auxiliares de enfermagem"
+   },
+   {
+    "t": "bénévoles",
+    "pt": "voluntários"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-ce que Flore essaie d'obtenir ?",
+    "o": [
+     "Le maintien d'un service de soirée à la médiathèque",
+     "La réparation du toit du gymnase",
+     "L'achat d'une boîte à livres pour la mairie"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Combien de livres sont rendus chaque soir en moyenne ?",
+    "o": [
+     "Cent quarante",
+     "Deux cent douze",
+     "Une vingtaine"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'arrive-t-il à l'homme qui posait la question difficile ?",
+    "o": [
+     "Il quitte la réunion, vexé",
+     "Il propose de payer le reste lui-même",
+     "Il se retrouve presque recruté comme bénévole"
+    ],
+    "c": 2,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "email-formal-b2-01",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "email-formal",
+  "genero": "carta",
+  "titulo": "La semaine de quatre jours",
+  "titulo_pt": "A semana de quatro dias",
+  "lugar": "Strasbourg",
+  "nomes": [
+   "Cécile",
+   "Guillaume"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Objet : proposition d'essai de la semaine de quatre jours",
+      "Assunto: proposta de teste da semana de quatro dias"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Monsieur le Directeur,",
+      "Senhor diretor,"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Au nom de l'équipe des expéditions, je me permets de vous soumettre une proposition.",
+      "Em nome da equipe de expedição, tomo a liberdade de lhe apresentar uma proposta."
+     ],
+     [
+      "Nous souhaiterions travailler trente-cinq heures sur quatre jours, à titre d'essai, de septembre à décembre.",
+      "Gostaríamos de trabalhar trinta e cinco horas em quatro dias, a título de teste, de setembro a dezembro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Je sais ce que vous allez penser : les camions, eux, roulent le vendredi.",
+      "Sei o que o senhor vai pensar: os caminhões rodam na sexta."
+     ],
+     [
+      "C'est pourquoi la moitié de l'équipe serait absente le lundi et l'autre moitié le vendredi, de sorte que le quai ne fermerait jamais.",
+      "Por isso metade da equipe folgaria na segunda e a outra metade na sexta, de modo que a doca nunca fecharia."
+     ],
+     [
+      "Les journées commenceraient à sept heures, avant les embouteillages du pont, et les chauffeurs pourraient être chargés plus tôt.",
+      "Os dias começariam às sete, antes dos engarrafamentos da ponte, e os motoristas poderiam ser carregados mais cedo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Je ne prétends pas que tout sera facile.",
+      "Não digo que tudo vai ser fácil."
+     ],
+     [
+      "Les journées seront longues, surtout pour les collègues qui ont de jeunes enfants, et deux d'entre eux préfèrent garder leurs horaires actuels.",
+      "Os dias vão ser longos, principalmente para quem tem filhos pequenos, e duas dessas pessoas preferem manter o horário atual."
+     ],
+     [
+      "Nous demandons donc que la formule reste un choix.",
+      "Por isso pedimos que o modelo seja opcional."
+     ],
+     [
+      "En revanche, je reste convaincue qu'une personne reposée se trompe moins d'adresse qu'une personne épuisée.",
+      "Em compensação, continuo convencida de que uma pessoa descansada erra menos endereço que uma pessoa exausta."
+     ],
+     [
+      "L'an dernier, soixante-deux colis sont partis au mauvais endroit, et quarante avaient été préparés un vendredi après-midi.",
+      "No ano passado, sessenta e duas encomendas foram para o lugar errado, e quarenta tinham sido preparadas numa sexta à tarde."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si, à la fin de l'année, les retards ont augmenté, nous reviendrons à l'ancien système sans discuter.",
+      "Se no fim do ano os atrasos tiverem aumentado, voltamos ao sistema antigo sem discussão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Je me tiens à votre disposition pour vous présenter le planning détaillé.",
+      "Fico à disposição para apresentar a escala detalhada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Veuillez agréer, Monsieur le Directeur, l'expression de mes salutations distinguées.",
+      "Atenciosamente, senhor diretor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cécile Hamm, cheffe d'équipe",
+      "Cécile Hamm, líder de equipe"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Réponse reçue le soir même, à vingt-trois heures douze :",
+      "Resposta recebida na mesma noite, às onze e doze:"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "“Cécile, on essaie.",
+      "“Cécile, vamos testar."
+     ],
+     [
+      "Pouvez-vous me dire comment je m'inscris ?",
+      "Pode me dizer como eu me inscrevo?"
+     ],
+     [
+      "Guillaume”",
+      "Guillaume”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "soumettre",
+    "pt": "apresentar"
+   },
+   {
+    "t": "quai",
+    "pt": "doca"
+   },
+   {
+    "t": "embouteillages",
+    "pt": "engarrafamentos"
+   },
+   {
+    "t": "épuisée",
+    "pt": "exausta"
+   },
+   {
+    "t": "colis",
+    "pt": "encomendas"
+   },
+   {
+    "t": "agréer",
+    "pt": "aceitar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que propose Cécile dans sa lettre ?",
+    "o": [
+     "D'essayer pendant quelques mois de travailler quatre jours",
+     "De fermer le quai tous les vendredis",
+     "D'embaucher de nouveaux chauffeurs"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quel argument chiffré avance-t-elle ?",
+    "o": [
+     "Le nombre de camions en retard sur le pont",
+     "Le nombre de paquets mal envoyés, surtout le vendredi",
+     "Le coût des heures supplémentaires"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que laisse entendre la réponse du directeur ?",
+    "o": [
+     "Il refuse poliment la proposition",
+     "Il veut consulter les chauffeurs d'abord",
+     "Il aimerait profiter lui aussi de la formule"
+    ],
+    "c": 2,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "email-formal-b2-02",
+  "nivel": "B2",
+  "tema": "trabalho",
+  "capacidade": "email-formal",
+  "genero": "mensagem",
+  "titulo": "Onze signatures",
+  "titulo_pt": "Onze assinaturas",
+  "lugar": "Le Havre",
+  "nomes": [
+   "Claude",
+   "Patricia"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Claude, voici le message que j'ai envoyé ce matin, pour que tu me dises s'il était trop sec.",
+      "Claude, segue a mensagem que mandei hoje de manhã, para você me dizer se ficou seca demais."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "“Madame Lenoir,",
+      "“Senhora Lenoir,"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Je me permets de revenir vers vous au sujet du chauffage de l'entrepôt, en panne depuis le 6 janvier.",
+      "Volto a procurá-la a respeito do aquecimento do armazém, quebrado desde 6 de janeiro."
+     ],
+     [
+      "Ce matin, le thermomètre du bureau affichait neuf degrés, et nous avons dû faire les étiquettes avec des gants.",
+      "Hoje de manhã o termômetro da sala marcava nove graus, e tivemos de fazer as etiquetas de luvas."
+     ],
+     [
+      "Pourriez-vous nous indiquer à quelle date la réparation est prévue ?",
+      "A senhora poderia nos informar para quando está previsto o conserto?"
+     ],
+     [
+      "À défaut, serait-il possible de nous fournir des appareils d'appoint ?",
+      "Se não houver data, seria possível nos fornecer aquecedores portáteis?"
+     ],
+     [
+      "Je vous remercie par avance et vous prie de recevoir mes salutations les meilleures.",
+      "Agradeço desde já e envio meus melhores cumprimentos."
+     ],
+     [
+      "Patricia Duval”",
+      "Patricia Duval”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ça, c'est ce que je voulais envoyer à une seule personne.",
+      "Isso é o que eu queria mandar para uma pessoa só."
+     ],
+     [
+      "En réalité, j'ai cliqué sur “Lenoir” dans la liste, et c'était “Le Noir et Blanc”, le nom que la comptabilité a donné au groupe de toute l'entreprise, à cause du logo.",
+      "Na verdade, cliquei em “Lenoir” na lista, e era “Le Noir et Blanc”, o nome que a contabilidade deu ao grupo da empresa inteira, por causa do logotipo."
+     ],
+     [
+      "Deux cent trente destinataires, dont le président, qui est en vacances à la Réunion.",
+      "Duzentos e trinta destinatários, entre eles o presidente, que está de férias na ilha da Reunião."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pendant une heure, je n'ai pas osé ouvrir ma boîte.",
+      "Durante uma hora, não tive coragem de abrir minha caixa de entrada."
+     ],
+     [
+      "Je préparais déjà mes excuses, en trois versions, de la plus digne à la plus pitoyable.",
+      "Eu já preparava minhas desculpas, em três versões, da mais digna à mais lamentável."
+     ],
+     [
+      "Quand j'ai enfin regardé, il y avait onze réponses.",
+      "Quando finalmente olhei, havia onze respostas."
+     ],
+     [
+      "Onze personnes demandaient à ajouter leur nom au bas de la lettre, y compris la dame de l'accueil, qui a douze degrés et un chat sur les genoux.",
+      "Onze pessoas pediam para acrescentar o nome no fim da carta, inclusive a moça da recepção, que está com doze graus e um gato no colo."
+     ],
+     [
+      "Le service juridique proposait une formule plus ferme.",
+      "O jurídico propôs uma redação mais firme."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Madame Lenoir a répondu la dernière : les techniciens passent demain à huit heures.",
+      "A senhora Lenoir respondeu por último: os técnicos vêm amanhã às oito."
+     ],
+     [
+      "Elle précise qu'elle aurait préféré l'apprendre seule.",
+      "Ela esclarece que teria preferido saber disso sozinha."
+     ],
+     [
+      "Alors, trop sec ?",
+      "E então, seca demais?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chauffage",
+    "pt": "aquecimento"
+   },
+   {
+    "t": "entrepôt",
+    "pt": "armazém"
+   },
+   {
+    "t": "étiquettes",
+    "pt": "etiquetas"
+   },
+   {
+    "t": "d'appoint",
+    "pt": "portáteis"
+   },
+   {
+    "t": "destinataires",
+    "pt": "destinatários"
+   },
+   {
+    "t": "osé",
+    "pt": "tive coragem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi Patricia parle-t-elle à Claude ?",
+    "o": [
+     "D'un e-mail formel arrivé chez beaucoup plus de gens que prévu",
+     "D'une lettre de démission envoyée au président",
+     "D'une commande d'étiquettes et de gants"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quelle température faisait-il dans son bureau ?",
+    "o": [
+     "Douze degrés",
+     "Six degrés",
+     "Neuf degrés"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quel a été l'effet de son erreur ?",
+    "o": [
+     "Elle a été convoquée par le service juridique",
+     "Le président est rentré de vacances",
+     "Sa demande a gagné des soutiens et obtenu une date"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ }
+]

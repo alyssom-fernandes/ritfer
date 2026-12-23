@@ -1,0 +1,2911 @@
+[
+ {
+  "id": "genre",
+  "nivel": "A1",
+  "titulo": "O gênero que muda",
+  "regra": "Masculinas em francês: le voyage, le message, un arbre, le lait. Femininas: la dent, la mer, la fin, la voiture, la minute.",
+  "contraste": [
+   "La voyage est longue.",
+   "Le voyage est long."
+  ],
+  "itens": [
+   {
+    "f": "___ voyage est long.",
+    "pt": "A viagem é longa.",
+    "o": [
+     "Le",
+     "La",
+     "Les"
+    ],
+    "c": 0,
+    "e": "“Viagem” é feminina; voyage é masculino, como quase tudo que acaba em -age."
+   },
+   {
+    "f": "Le bébé a déjà ___ dent.",
+    "pt": "O bebê já tem um dente.",
+    "o": [
+     "un",
+     "une"
+    ],
+    "c": 1,
+    "e": "Dente é masculino aqui, mas dent é feminina."
+   },
+   {
+    "f": "Notre hôtel est loin de ___ mer.",
+    "pt": "O nosso hotel é longe do mar.",
+    "o": [
+     "l'",
+     "le",
+     "la"
+    ],
+    "c": 2,
+    "e": "O mar vira feminino em francês: la mer."
+   },
+   {
+    "f": "Tu as ___ message de Paul.",
+    "pt": "Você tem uma mensagem do Paul.",
+    "o": [
+     "une",
+     "un"
+    ],
+    "c": 1,
+    "e": "Message acaba em -age e é masculino: un."
+   },
+   {
+    "f": "Il y a ___ grand arbre devant la maison.",
+    "pt": "Tem uma árvore grande na frente da casa.",
+    "o": [
+     "un",
+     "une"
+    ],
+    "c": 0,
+    "e": "Árvore é feminina; arbre é masculino. Por isso também grand, sem e."
+   },
+   {
+    "f": "On mange à ___ fin du film ?",
+    "pt": "Vamos comer no fim do filme?",
+    "o": [
+     "le",
+     "la",
+     "l'"
+    ],
+    "c": 1,
+    "e": "O fim é la fin, no feminino."
+   },
+   {
+    "f": "___ lait est sur la table.",
+    "pt": "O leite está em cima da mesa.",
+    "o": [
+     "Le",
+     "La"
+    ],
+    "c": 0,
+    "e": "Este não muda: leite e lait são os dois masculinos."
+   },
+   {
+    "f": "___ voiture de Marc est rouge.",
+    "pt": "O carro do Marc é vermelho.",
+    "o": [
+     "Le",
+     "L'",
+     "La"
+    ],
+    "c": 2,
+    "e": "Carro é masculino, mas voiture é feminina: la."
+   }
+  ]
+ },
+ {
+  "id": "partitif",
+  "nivel": "A1",
+  "titulo": "du, de la, de l', des",
+  "regra": "Uma quantidade que não se conta leva du, de la ou de l'; várias coisas, des. Em português não entra nada.",
+  "contraste": [
+   "Je bois café.",
+   "Je bois du café."
+  ],
+  "itens": [
+   {
+    "f": "Le matin, je bois ___ café.",
+    "pt": "De manhã eu tomo café.",
+    "o": [
+     "—",
+     "du",
+     "de"
+    ],
+    "c": 1,
+    "e": "É um pouco de café, sem contar: du."
+   },
+   {
+    "f": "Ma sœur mange ___ viande le midi.",
+    "pt": "A minha irmã come carne no almoço.",
+    "o": [
+     "de la",
+     "—",
+     "du"
+    ],
+    "c": 0,
+    "e": "Viande é feminina e não se conta: de la."
+   },
+   {
+    "f": "Vous avez ___, s'il vous plaît ?",
+    "pt": "O senhor tem água, por favor?",
+    "o": [
+     "de la eau",
+     "de l'eau",
+     "eau"
+    ],
+    "c": 1,
+    "e": "Eau começa por vogal: de l'."
+   },
+   {
+    "f": "On achète ___ pommes au marché.",
+    "pt": "A gente compra maçãs na feira.",
+    "o": [
+     "du",
+     "de",
+     "des"
+    ],
+    "c": 2,
+    "e": "São várias maçãs: des."
+   },
+   {
+    "f": "Il y a encore ___ fromage dans le frigo.",
+    "pt": "Ainda tem queijo na geladeira.",
+    "o": [
+     "—",
+     "de la",
+     "du"
+    ],
+    "c": 2,
+    "e": "Fromage é masculino, e não se diz quanto tem: du."
+   },
+   {
+    "f": "Le soir, mon fils écoute ___ musique.",
+    "pt": "À noite, o meu filho escuta música.",
+    "o": [
+     "—",
+     "de la"
+    ],
+    "c": 1,
+    "e": "“Escutar música” pede de la em francês."
+   },
+   {
+    "f": "Tu as ___ chance !",
+    "pt": "Você tem sorte!",
+    "o": [
+     "—",
+     "de la"
+    ],
+    "c": 1,
+    "e": "Sorte também não se conta: de la chance."
+   },
+   {
+    "f": "Pour parler en public, il faut ___ courage.",
+    "pt": "Para falar em público, é preciso coragem.",
+    "o": [
+     "de la",
+     "du",
+     "—"
+    ],
+    "c": 1,
+    "e": "Coragem é feminina, mas courage é masculino: du."
+   }
+  ]
+ },
+ {
+  "id": "pas-de",
+  "nivel": "A1",
+  "titulo": "pas de",
+  "regra": "Depois de pas ou plus, un, une, du, de la e des viram de ou d'. Com être, ficam como estão.",
+  "contraste": [
+   "Je n'ai pas un frère.",
+   "Je n'ai pas de frère."
+  ],
+  "itens": [
+   {
+    "f": "Désolé, je n'ai pas ___ stylo.",
+    "pt": "Desculpa, não tenho caneta.",
+    "o": [
+     "de",
+     "—",
+     "un"
+    ],
+    "c": 0,
+    "e": "Depois de pas, un vira de."
+   },
+   {
+    "f": "Il n'y a pas ___ lait dans le frigo.",
+    "pt": "Não tem leite na geladeira.",
+    "o": [
+     "de",
+     "—",
+     "du"
+    ],
+    "c": 0,
+    "e": "Na frase afirmativa seria du lait; com pas, fica de lait."
+   },
+   {
+    "f": "Ma fille ne mange pas ___ viande.",
+    "pt": "A minha filha não come carne.",
+    "o": [
+     "de la",
+     "—",
+     "de"
+    ],
+    "c": 2,
+    "e": "Com pas, de la também encolhe para de."
+   },
+   {
+    "f": "Ce n'est pas ___ problème.",
+    "pt": "Não é um problema.",
+    "o": [
+     "un",
+     "—",
+     "de"
+    ],
+    "c": 0,
+    "e": "O verbo aqui é être: un fica."
+   },
+   {
+    "f": "Mes voisins n'ont pas ___.",
+    "pt": "Os meus vizinhos não têm filhos.",
+    "o": [
+     "d'enfants",
+     "des enfants",
+     "de les enfants"
+    ],
+    "c": 0,
+    "e": "Des vira de, e antes de vogal, d'."
+   },
+   {
+    "f": "Je ne mets pas ___ sucre dans mon café.",
+    "pt": "Eu não ponho açúcar no café.",
+    "o": [
+     "de",
+     "du"
+    ],
+    "c": 0,
+    "e": "Quantidade zero de açúcar: pas de."
+   },
+   {
+    "f": "Merci, je ne veux plus ___ pain.",
+    "pt": "Obrigado, não quero mais pão.",
+    "o": [
+     "de",
+     "du"
+    ],
+    "c": 0,
+    "e": "Ne... plus funciona como ne... pas: de."
+   },
+   {
+    "f": "Ce ne sont pas ___ touristes : ils habitent ici.",
+    "pt": "Eles não são turistas: moram aqui.",
+    "o": [
+     "des",
+     "de"
+    ],
+    "c": 0,
+    "e": "Ce sont é o verbo être: des não muda."
+   }
+  ]
+ },
+ {
+  "id": "sujet",
+  "nivel": "A1",
+  "titulo": "O sujeito não some",
+  "regra": "Em português dá para dizer “chove” ou “moro aqui”. Em francês, o verbo pede il, je, on na frente.",
+  "contraste": [
+   "Est tard.",
+   "Il est tard."
+  ],
+  "itens": [
+   {
+    "f": "___ tard. On rentre ?",
+    "pt": "Está tarde. Vamos para casa?",
+    "o": [
+     "Est",
+     "Il",
+     "Il est"
+    ],
+    "c": 2,
+    "e": "“Está tarde” não tem sujeito em português; em francês entra il."
+   },
+   {
+    "f": "Aujourd'hui, ___ pleut.",
+    "pt": "Hoje está chovendo.",
+    "o": [
+     "elle",
+     "il",
+     "—"
+    ],
+    "c": 1,
+    "e": "Ninguém chove, mas o il é obrigatório."
+   },
+   {
+    "f": "Et Paula ? ___ est à la maison.",
+    "pt": "E a Paula? Está em casa.",
+    "o": [
+     "—",
+     "Elle",
+     "Il"
+    ],
+    "c": 1,
+    "e": "Mesmo com Paula já dita, repete-se elle antes do verbo."
+   },
+   {
+    "f": "Le soir, ___ suis très fatiguée.",
+    "pt": "À noite, estou muito cansada.",
+    "o": [
+     "je",
+     "moi",
+     "—"
+    ],
+    "c": 0,
+    "e": "“Estou” já diz quem é; em francês, je tem de aparecer."
+   },
+   {
+    "f": "Ton sac ? ___ est sur la chaise.",
+    "pt": "A sua bolsa? Está na cadeira.",
+    "o": [
+     "Elle",
+     "Il",
+     "—"
+    ],
+    "c": 1,
+    "e": "Sac é masculino: il, também para coisa."
+   },
+   {
+    "f": "En été, ___ très chaud ici.",
+    "pt": "No verão faz muito calor aqui.",
+    "o": [
+     "fait",
+     "il fait"
+    ],
+    "c": 1,
+    "e": "“Faz calor” vira il fait chaud, com il."
+   },
+   {
+    "f": "Désolée, ___ ne peux pas venir.",
+    "pt": "Desculpa, não posso ir.",
+    "o": [
+     "—",
+     "je"
+    ],
+    "c": 1,
+    "e": "Na negativa o sujeito também fica: je ne peux pas."
+   },
+   {
+    "f": "Lucas et moi, ___ habitons à Lyon.",
+    "pt": "O Lucas e eu moramos em Lyon.",
+    "o": [
+     "on",
+     "—",
+     "nous"
+    ],
+    "c": 2,
+    "e": "Com habitons, só combina nous; on pediria habite."
+   }
+  ]
+ },
+ {
+  "id": "il-y-a",
+  "nivel": "A1",
+  "titulo": "“Tem” é il y a",
+  "regra": "O “tem” que quer dizer “existe” é il y a, para uma coisa ou para muitas.",
+  "contraste": [
+   "A beaucoup de monde ici.",
+   "Il y a beaucoup de monde ici."
+  ],
+  "itens": [
+   {
+    "f": "___ beaucoup de monde ici.",
+    "pt": "Tem muita gente aqui.",
+    "o": [
+     "Il y a",
+     "A",
+     "Il est"
+    ],
+    "c": 0,
+    "e": "É “existe muita gente”: il y a."
+   },
+   {
+    "f": "___ deux chats dans le jardin.",
+    "pt": "Tem dois gatos no jardim.",
+    "o": [
+     "Sont",
+     "Il y ont",
+     "Il y a"
+    ],
+    "c": 2,
+    "e": "São dois gatos, mas il y a não vai para o plural."
+   },
+   {
+    "f": "Est-ce qu'___ une pharmacie près d'ici ?",
+    "pt": "Tem uma farmácia aqui perto?",
+    "o": [
+     "a",
+     "il y a",
+     "est"
+    ],
+    "c": 1,
+    "e": "Na pergunta, il y a continua inteiro depois de est-ce que."
+   },
+   {
+    "f": "Dans mon quartier, ___ un grand parc.",
+    "pt": "No meu bairro tem um parque grande.",
+    "o": [
+     "il y a",
+     "a"
+    ],
+    "c": 0,
+    "e": "O bairro não é o dono do verbo: entra il y a."
+   },
+   {
+    "f": "Dans ma rue, ___ de supermarché.",
+    "pt": "Na minha rua não tem supermercado.",
+    "o": [
+     "n'y a pas",
+     "n'a pas",
+     "il n'y a pas"
+    ],
+    "c": 2,
+    "e": "“Não tem” é il n'y a pas."
+   },
+   {
+    "f": "Qu'est-ce qu'___ dans cette boîte ?",
+    "pt": "O que tem nesta caixa?",
+    "o": [
+     "a",
+     "il y a"
+    ],
+    "c": 1,
+    "e": "Pergunta-se o que existe dentro dela: il y a."
+   },
+   {
+    "f": "Combien de personnes ___ dans ta classe ?",
+    "pt": "Quantas pessoas tem na sua turma?",
+    "o": [
+     "sont-elles y a",
+     "est-ce qu'il y a",
+     "ont"
+    ],
+    "c": 1,
+    "e": "Muitas pessoas ou uma só: il y a não muda."
+   },
+   {
+    "f": "Demain, ___ un concert sur la place.",
+    "pt": "Amanhã tem show na praça.",
+    "o": [
+     "il y a",
+     "a"
+    ],
+    "c": 0,
+    "e": "Evento marcado também é il y a."
+   }
+  ]
+ },
+ {
+  "id": "cest-ilest",
+  "nivel": "A1",
+  "titulo": "c'est × il est",
+  "regra": "C'est vai antes de un, une, mon, ou de um nome. Il est e elle est vão antes de como a pessoa é, ou da profissão sozinha.",
+  "contraste": [
+   "Il est un médecin.",
+   "C'est un médecin."
+  ],
+  "itens": [
+   {
+    "f": "Tu vois cet homme ? ___ un médecin de l'hôpital.",
+    "pt": "Está vendo aquele homem? É um médico do hospital.",
+    "o": [
+     "C'est",
+     "Il est",
+     "Est"
+    ],
+    "c": 0,
+    "e": "Antes de un vem c'est."
+   },
+   {
+    "f": "Mon père ? ___ médecin.",
+    "pt": "O meu pai? É médico.",
+    "o": [
+     "Il est",
+     "Est",
+     "C'est"
+    ],
+    "c": 0,
+    "e": "Profissão sozinha, sem un: il est."
+   },
+   {
+    "f": "J'adore cette ville : ___ très belle.",
+    "pt": "Adoro esta cidade: é muito bonita.",
+    "o": [
+     "est",
+     "il est",
+     "elle est"
+    ],
+    "c": 2,
+    "e": "Diz como a cidade é, e ville é feminina: elle est."
+   },
+   {
+    "f": "Regarde, ___ Sophie !",
+    "pt": "Olha, é a Sophie!",
+    "o": [
+     "c'est",
+     "elle est"
+    ],
+    "c": 0,
+    "e": "Antes de um nome de pessoa: c'est."
+   },
+   {
+    "f": "Sur cette photo, ___ mes parents.",
+    "pt": "Nesta foto são os meus pais.",
+    "o": [
+     "ils sont",
+     "ce sont"
+    ],
+    "c": 1,
+    "e": "Antes de mes entra ce; e são dois: ce sont."
+   },
+   {
+    "f": "Voilà Karim. ___ grand et brun.",
+    "pt": "Aí está o Karim. É alto e moreno.",
+    "o": [
+     "Est",
+     "Il est",
+     "C'est"
+    ],
+    "c": 1,
+    "e": "Diz como o Karim é: il est."
+   },
+   {
+    "f": "Écoute : ___ une chanson brésilienne.",
+    "pt": "Escuta: é uma música brasileira.",
+    "o": [
+     "elle est",
+     "c'est"
+    ],
+    "c": 1,
+    "e": "Chanson é feminina, mas antes de une vai c'est."
+   },
+   {
+    "f": "Non, ___ pas mon sac.",
+    "pt": "Não, não é a minha bolsa.",
+    "o": [
+     "il n'est",
+     "ce n'est"
+    ],
+    "c": 1,
+    "e": "Antes de mon, c'est; com a negativa, ce n'est pas."
+   }
+  ]
+ },
+ {
+  "id": "pc-auxiliaire",
+  "nivel": "A2",
+  "titulo": "Je suis allé, j'ai mangé",
+  "regra": "Aller, venir, partir, arriver, entrer, sortir, naître, rester e tomber fazem o passado com être; os verbos com se também. Quase todos os outros, com avoir.",
+  "contraste": [
+   "J'ai allé au marché.",
+   "Je suis allé au marché."
+  ],
+  "itens": [
+   {
+    "f": "Samedi, je ___ allé au marché.",
+    "pt": "No sábado eu fui à feira.",
+    "o": [
+     "vais",
+     "ai",
+     "suis"
+    ],
+    "c": 2,
+    "e": "Aller faz o passado com être: je suis allé."
+   },
+   {
+    "f": "Ma sœur ___ née en mars.",
+    "pt": "A minha irmã nasceu em março.",
+    "o": [
+     "est",
+     "a"
+    ],
+    "c": 0,
+    "e": "Nascer, naître, leva être."
+   },
+   {
+    "f": "Hier, on ___ mangé au restaurant.",
+    "pt": "Ontem a gente comeu no restaurante.",
+    "o": [
+     "a",
+     "est"
+    ],
+    "c": 0,
+    "e": "Manger não está na lista de être: on a mangé."
+   },
+   {
+    "f": "Mes parents ___ arrivés à midi.",
+    "pt": "Os meus pais chegaram ao meio-dia.",
+    "o": [
+     "ont",
+     "sont",
+     "vont"
+    ],
+    "c": 1,
+    "e": "Arriver leva être, e são dois: sont."
+   },
+   {
+    "f": "Je ___ levé tard ce matin.",
+    "pt": "Eu me levantei tarde hoje.",
+    "o": [
+     "me suis",
+     "m'ai",
+     "me"
+    ],
+    "c": 0,
+    "e": "Verbo com me, te, se leva être: je me suis levé."
+   },
+   {
+    "f": "Elle ___ restée à la maison.",
+    "pt": "Ela ficou em casa.",
+    "o": [
+     "est",
+     "a"
+    ],
+    "c": 0,
+    "e": "Ninguém saiu do lugar, mas rester também leva être."
+   },
+   {
+    "f": "Nous ___ pris le train de huit heures.",
+    "pt": "Nós pegamos o trem das oito.",
+    "o": [
+     "avons",
+     "sommes"
+    ],
+    "c": 0,
+    "e": "Prendre leva avoir, mesmo falando de viagem."
+   },
+   {
+    "f": "Attention, ton téléphone ___ tombé !",
+    "pt": "Cuidado, o seu telefone caiu!",
+    "o": [
+     "est",
+     "s'est",
+     "a"
+    ],
+    "c": 0,
+    "e": "Tomber leva être, sem se: est tombé."
+   }
+  ]
+ },
+ {
+  "id": "pc-accord",
+  "nivel": "A2",
+  "titulo": "Elle est partie",
+  "regra": "Depois de être, a palavra acompanha quem fez: -e no feminino, -s no plural. Depois de avoir, não acompanha quem fez.",
+  "contraste": [
+   "Elle est parti hier.",
+   "Elle est partie hier."
+  ],
+  "itens": [
+   {
+    "f": "Léa n'est pas là, elle est ___ hier.",
+    "pt": "A Léa não está, ela foi embora ontem.",
+    "o": [
+     "parti",
+     "partie",
+     "partis"
+    ],
+    "c": 1,
+    "e": "Foi ela, uma mulher só: partie."
+   },
+   {
+    "f": "Mes deux frères sont ___ à Nice.",
+    "pt": "Os meus dois irmãos ficaram em Nice.",
+    "o": [
+     "restée",
+     "resté",
+     "restés"
+    ],
+    "c": 2,
+    "e": "São dois homens: -s."
+   },
+   {
+    "f": "Ma mère a ___ un gâteau.",
+    "pt": "A minha mãe fez um bolo.",
+    "o": [
+     "faite",
+     "fait"
+    ],
+    "c": 1,
+    "e": "Com a, de avoir, a palavra não acompanha ma mère."
+   },
+   {
+    "f": "Marie et Chloé sont ___ ensemble.",
+    "pt": "A Marie e a Chloé vieram juntas.",
+    "o": [
+     "venue",
+     "venues",
+     "venus"
+    ],
+    "c": 1,
+    "e": "São duas mulheres: -e e -s."
+   },
+   {
+    "f": "Samedi, ils ont ___ au foot.",
+    "pt": "No sábado eles jogaram futebol.",
+    "o": [
+     "joués",
+     "joué"
+    ],
+    "c": 1,
+    "e": "Com ont, o -s do plural não entra."
+   },
+   {
+    "f": "Ma fille est ___ en 2019.",
+    "pt": "A minha filha nasceu em 2019.",
+    "o": [
+     "née",
+     "nées",
+     "né"
+    ],
+    "c": 0,
+    "e": "Fille é feminina e é uma só: née."
+   },
+   {
+    "f": "Et Paul, à quelle heure est-il ___ ?",
+    "pt": "E o Paul, que horas ele voltou?",
+    "o": [
+     "rentré",
+     "rentrée"
+    ],
+    "c": 0,
+    "e": "Paul é um homem só: nada se acrescenta."
+   },
+   {
+    "f": "Hier soir, elles ont ___ un film.",
+    "pt": "Ontem à noite elas viram um filme.",
+    "o": [
+     "regardé",
+     "regardée",
+     "regardées"
+    ],
+    "c": 0,
+    "e": "Com ont, não importa que sejam elas: regardé."
+   }
+  ]
+ },
+ {
+  "id": "pc-imparfait",
+  "nivel": "A2",
+  "titulo": "j'étais × j'ai été",
+  "regra": "O que aconteceu e acabou: j'ai pris, il a sonné. O cenário, a idade e o costume: j'étais, il faisait.",
+  "contraste": [
+   "Quand j'ai été petit, j'habitais à Lyon.",
+   "Quand j'étais petit, j'habitais à Lyon."
+  ],
+  "itens": [
+   {
+    "f": "Quand ___ petit, j'habitais à Lyon.",
+    "pt": "Quando eu era pequeno, morava em Lyon.",
+    "o": [
+     "j'ai été",
+     "je suis",
+     "j'étais"
+    ],
+    "c": 2,
+    "e": "É a idade, o pano de fundo: j'étais."
+   },
+   {
+    "f": "Hier, on ___ un taxi, puis on est rentrés.",
+    "pt": "Ontem a gente pegou um táxi e depois foi para casa.",
+    "o": [
+     "prenait",
+     "a pris"
+    ],
+    "c": 1,
+    "e": "Um fato depois do outro: on a pris."
+   },
+   {
+    "f": "Avant, ma grand-mère ___ du pain tous les dimanches.",
+    "pt": "Antes, a minha avó fazia pão todo domingo.",
+    "o": [
+     "a fait",
+     "fait",
+     "faisait"
+    ],
+    "c": 2,
+    "e": "Era um costume, todo domingo: faisait."
+   },
+   {
+    "f": "Il ___ froid quand je suis sorti.",
+    "pt": "Estava frio quando eu saí.",
+    "o": [
+     "est",
+     "faisait",
+     "a fait"
+    ],
+    "c": 1,
+    "e": "O frio é o cenário da saída: faisait."
+   },
+   {
+    "f": "Je dormais, et soudain le téléphone ___.",
+    "pt": "Eu estava dormindo, e de repente o telefone tocou.",
+    "o": [
+     "a sonné",
+     "sonnait"
+    ],
+    "c": 0,
+    "e": "De repente acontece uma coisa: a sonné."
+   },
+   {
+    "f": "À dix ans, ___ déjà nager.",
+    "pt": "Com dez anos eu já sabia nadar.",
+    "o": [
+     "j'ai su",
+     "je savais"
+    ],
+    "c": 1,
+    "e": "Já sabia, era assim naquela idade: je savais."
+   },
+   {
+    "f": "On ___ à table quand Paul est arrivé.",
+    "pt": "A gente estava à mesa quando o Paul chegou.",
+    "o": [
+     "était",
+     "a été",
+     "est"
+    ],
+    "c": 0,
+    "e": "Estar à mesa já durava quando ele chegou: était."
+   },
+   {
+    "f": "Ce matin, ___ mes clés dans le bus.",
+    "pt": "Hoje de manhã perdi as minhas chaves no ônibus.",
+    "o": [
+     "j'ai perdu",
+     "je perdais"
+    ],
+    "c": 0,
+    "e": "Aconteceu uma vez e acabou: j'ai perdu."
+   }
+  ]
+ },
+ {
+  "id": "depuis",
+  "nivel": "A2",
+  "titulo": "depuis, il y a, dans, en",
+  "regra": "Dura até agora: depuis. Quando foi: il y a. Daqui a: dans. Quanto tempo se gastou: en.",
+  "contraste": [
+   "J'habite ici il y a deux ans.",
+   "J'habite ici depuis deux ans."
+  ],
+  "itens": [
+   {
+    "f": "J'habite ici ___ deux ans.",
+    "pt": "Moro aqui há dois anos.",
+    "o": [
+     "en",
+     "il y a",
+     "depuis"
+    ],
+    "c": 2,
+    "e": "Ainda mora: começou lá atrás e continua, depuis."
+   },
+   {
+    "f": "J'ai acheté ce vélo ___ un mois.",
+    "pt": "Comprei esta bicicleta há um mês.",
+    "o": [
+     "il y a",
+     "dans",
+     "depuis"
+    ],
+    "c": 0,
+    "e": "A compra foi num dia e acabou: il y a."
+   },
+   {
+    "f": "Le film commence ___ dix minutes.",
+    "pt": "O filme começa em dez minutos.",
+    "o": [
+     "en",
+     "dans",
+     "il y a"
+    ],
+    "c": 1,
+    "e": "“Daqui a dez minutos” é dans."
+   },
+   {
+    "f": "J'ai fait tout le ménage ___ une heure.",
+    "pt": "Fiz a faxina toda em uma hora.",
+    "o": [
+     "dans",
+     "en",
+     "depuis"
+    ],
+    "c": 1,
+    "e": "É o tempo que a faxina levou: en."
+   },
+   {
+    "f": "On se connaît ___ l'école.",
+    "pt": "A gente se conhece desde a escola.",
+    "o": [
+     "il y a",
+     "depuis"
+    ],
+    "c": 1,
+    "e": "“Desde” também é depuis."
+   },
+   {
+    "f": "___ cinq ans, j'habitais encore au Brésil.",
+    "pt": "Há cinco anos, eu ainda morava no Brasil.",
+    "o": [
+     "Depuis",
+     "Dans",
+     "Il y a"
+    ],
+    "c": 2,
+    "e": "Aponta um momento no passado: il y a."
+   },
+   {
+    "f": "Elle ___ ici depuis 2020.",
+    "pt": "Ela trabalha aqui desde 2020.",
+    "o": [
+     "travaille",
+     "a travaillé"
+    ],
+    "c": 0,
+    "e": "Ela ainda trabalha: com depuis, o verbo fica no presente."
+   },
+   {
+    "f": "J'attends le bus ___ vingt minutes !",
+    "pt": "Estou esperando o ônibus há vinte minutos!",
+    "o": [
+     "il y a",
+     "depuis"
+    ],
+    "c": 1,
+    "e": "A espera ainda não acabou: depuis."
+   }
+  ]
+ },
+ {
+  "id": "cod",
+  "nivel": "A2",
+  "titulo": "le, la, les antes do verbo",
+  "regra": "“Vi ele” e “conheço ela” viram le, la, l' e les, e entram antes do verbo.",
+  "contraste": [
+   "J'ai vu lui hier.",
+   "Je l'ai vu hier."
+  ],
+  "itens": [
+   {
+    "f": "Paul ? Je ___ hier.",
+    "pt": "O Paul? Vi ele ontem.",
+    "o": [
+     "ai vu lui",
+     "lui ai vu",
+     "l'ai vu"
+    ],
+    "c": 2,
+    "e": "“Vi ele” é je l'ai vu: o l' vem antes de ai."
+   },
+   {
+    "f": "Cette chanson, je ___ connais bien.",
+    "pt": "Esta música, eu conheço bem.",
+    "o": [
+     "lui",
+     "la",
+     "elle"
+    ],
+    "c": 1,
+    "e": "Chanson é feminina: la, antes de connais."
+   },
+   {
+    "f": "Tes clés ? Je ___ cherche aussi.",
+    "pt": "As suas chaves? Também estou procurando.",
+    "o": [
+     "les",
+     "leur",
+     "elles"
+    ],
+    "c": 0,
+    "e": "Em português some; em francês, les tem de aparecer."
+   },
+   {
+    "f": "Ce pull te va bien. ___ !",
+    "pt": "Este suéter fica bem em você. Leve!",
+    "o": [
+     "Le prends",
+     "Prends-le",
+     "Prends il"
+    ],
+    "c": 1,
+    "e": "Num pedido direto, le vem depois, com traço."
+   },
+   {
+    "f": "Demain, je vais ___.",
+    "pt": "Amanhã vou ligar para ela.",
+    "o": [
+     "appeler elle",
+     "lui appeler",
+     "l'appeler"
+    ],
+    "c": 2,
+    "e": "Appeler vem sem à: l'appeler, colado ao segundo verbo."
+   },
+   {
+    "f": "Cette dame ? Je ne ___ pas.",
+    "pt": "Aquela senhora? Não conheço.",
+    "o": [
+     "la connais",
+     "connais elle",
+     "lui connais"
+    ],
+    "c": 0,
+    "e": "É a senhora que não conheço: la, entre ne e o verbo."
+   },
+   {
+    "f": "Mon frère ___ tous les dimanches.",
+    "pt": "O meu irmão me liga todo domingo.",
+    "o": [
+     "appelle moi",
+     "m'appelle"
+    ],
+    "c": 1,
+    "e": "“Me” vem antes do verbo: m'appelle."
+   },
+   {
+    "f": "Merci pour les fleurs ! Je ___ mets dans un vase.",
+    "pt": "Obrigada pelas flores! Vou colocar num vaso.",
+    "o": [
+     "les",
+     "—"
+    ],
+    "c": 0,
+    "e": "“Colocar” o quê? As flores: les não pode faltar."
+   }
+  ]
+ },
+ {
+  "id": "coi",
+  "nivel": "B1",
+  "titulo": "lui e leur",
+  "regra": "Falar, telefonar, dizer, responder e dar a alguém: lui para uma pessoa, leur para várias, antes do verbo.",
+  "contraste": [
+   "Je téléphone à elle.",
+   "Je lui téléphone."
+  ],
+  "itens": [
+   {
+    "f": "C'est l'anniversaire de ma mère : je ___ téléphone ce soir.",
+    "pt": "É aniversário da minha mãe: vou ligar para ela à noite.",
+    "o": [
+     "leur",
+     "la",
+     "lui"
+    ],
+    "c": 2,
+    "e": "Téléphoner à quelqu'un: uma pessoa só, lui."
+   },
+   {
+    "f": "Les enfants dorment. Ne ___ parle pas maintenant.",
+    "pt": "As crianças estão dormindo. Não fale com elas agora.",
+    "o": [
+     "lui",
+     "les",
+     "leur"
+    ],
+    "c": 2,
+    "e": "Parler à, e são várias crianças: leur."
+   },
+   {
+    "f": "J'ai vu Marc et je ___ tout raconté.",
+    "pt": "Vi o Marc e contei tudo para ele.",
+    "o": [
+     "ai lui",
+     "lui ai",
+     "l'ai"
+    ],
+    "c": 1,
+    "e": "Raconter à quelqu'un: lui, antes de ai."
+   },
+   {
+    "f": "Et tes parents, qu'est-ce que tu vas ___ à Noël ?",
+    "pt": "E os seus pais, o que você vai dar para eles no Natal?",
+    "o": [
+     "les offrir",
+     "leur offrir",
+     "offrir à eux"
+    ],
+    "c": 1,
+    "e": "Offrir à, para duas pessoas: leur, antes de offrir."
+   },
+   {
+    "f": "Regarde Inès : le rouge ___ va très bien.",
+    "pt": "Olha a Inès: o vermelho fica muito bem nela.",
+    "o": [
+     "la",
+     "lui"
+    ],
+    "c": 1,
+    "e": "Roupa e cor “vão” a alguém: aller à, lui."
+   },
+   {
+    "f": "Mes voisins sont adorables, je ___ invite souvent.",
+    "pt": "Os meus vizinhos são uns amores, convido eles sempre.",
+    "o": [
+     "les",
+     "leur"
+    ],
+    "c": 0,
+    "e": "Inviter não tem à: les, e não leur."
+   },
+   {
+    "f": "Paul attend ta réponse. ___ vite !",
+    "pt": "O Paul está esperando a sua resposta. Responda logo para ele!",
+    "o": [
+     "Réponds-lui",
+     "Réponds-le",
+     "Lui réponds"
+    ],
+    "c": 0,
+    "e": "Répondre à, num pedido direto: lui depois, com traço."
+   },
+   {
+    "f": "Les clients attendent. Qui va ___ ouvrir la porte ?",
+    "pt": "Os clientes estão esperando. Quem vai abrir a porta para eles?",
+    "o": [
+     "les",
+     "leur"
+    ],
+    "c": 1,
+    "e": "Abre-se a porta a eles: leur."
+   }
+  ]
+ },
+ {
+  "id": "y-en",
+  "nivel": "B1",
+  "titulo": "y e en",
+  "regra": "Y fica no lugar de à + coisa ou de um lugar. En, no lugar de de + coisa ou de uma quantidade. Em português, os dois costumam sumir.",
+  "contraste": [
+   "Du pain ? Non, j'ai déjà.",
+   "Du pain ? Non, j'en ai déjà."
+  ],
+  "itens": [
+   {
+    "f": "Du pain ? Non merci, ___ déjà.",
+    "pt": "Pão? Não, obrigado, já tenho.",
+    "o": [
+     "j'en ai",
+     "j'y ai",
+     "j'ai"
+    ],
+    "c": 0,
+    "e": "Du pain é quantidade: en."
+   },
+   {
+    "f": "La piscine ? Oui, ___ tous les lundis.",
+    "pt": "A piscina? Sim, vou toda segunda.",
+    "o": [
+     "j'en vais",
+     "j'y vais",
+     "je vais"
+    ],
+    "c": 1,
+    "e": "Vou aonde? À piscina: y não pode faltar."
+   },
+   {
+    "f": "Des cousins ? Elle ___ a trois.",
+    "pt": "Primos? Ela tem três.",
+    "o": [
+     "les",
+     "en",
+     "y"
+    ],
+    "c": 1,
+    "e": "Com o número sozinho, en segura o lugar de cousins."
+   },
+   {
+    "f": "Ton examen, tu ___ penses souvent ?",
+    "pt": "A sua prova, você pensa muito nela?",
+    "o": [
+     "y",
+     "en",
+     "le"
+    ],
+    "c": 0,
+    "e": "Penser à alguma coisa: y."
+   },
+   {
+    "f": "Ses vacances ? Il ___ parle tout le temps.",
+    "pt": "As férias dele? Ele fala delas o tempo todo.",
+    "o": [
+     "en",
+     "les"
+    ],
+    "c": 0,
+    "e": "Parler de: en."
+   },
+   {
+    "f": "Va dans ce restaurant, on ___ mange très bien.",
+    "pt": "Vá a esse restaurante, come-se muito bem lá.",
+    "o": [
+     "y",
+     "en"
+    ],
+    "c": 0,
+    "e": "“Lá”, no restaurante: y."
+   },
+   {
+    "f": "Ce vélo est génial, je ne peux plus m'___ passer.",
+    "pt": "Esta bicicleta é ótima, não vivo mais sem ela.",
+    "o": [
+     "y",
+     "en"
+    ],
+    "c": 1,
+    "e": "Se passer de alguma coisa: en."
+   },
+   {
+    "f": "Au marché ? D'accord, ___ !",
+    "pt": "À feira? Beleza, vamos!",
+    "o": [
+     "on va",
+     "on y va"
+    ],
+    "c": 1,
+    "e": "“Vamos!” sozinho, em francês, leva y."
+   }
+  ]
+ },
+ {
+  "id": "negation",
+  "nivel": "A1",
+  "titulo": "ne... pas, ne... rien, ne... personne",
+  "regra": "A negativa abraça o verbo: ne antes, pas depois. Rien, jamais e personne entram no lugar de pas.",
+  "contraste": [
+   "Je ne connais pas personne.",
+   "Je ne connais personne."
+  ],
+  "itens": [
+   {
+    "f": "Je ne parle ___ espagnol.",
+    "pt": "Eu não falo espanhol.",
+    "o": [
+     "pas",
+     "non"
+    ],
+    "c": 0,
+    "e": "Depois do verbo, a segunda parte é pas."
+   },
+   {
+    "f": "Il n'y a ___ dans le frigo.",
+    "pt": "Não tem nada na geladeira.",
+    "o": [
+     "rien",
+     "pas",
+     "pas rien"
+    ],
+    "c": 0,
+    "e": "“Nada” é rien, e ele tira o pas."
+   },
+   {
+    "f": "Je suis nouveau, je ne connais ___ ici.",
+    "pt": "Sou novo aqui, não conheço ninguém.",
+    "o": [
+     "pas personne",
+     "aucun",
+     "personne"
+    ],
+    "c": 2,
+    "e": "“Ninguém” é personne, sem pas."
+   },
+   {
+    "f": "Mon père ne mange ___ de poisson.",
+    "pt": "O meu pai nunca come peixe.",
+    "o": [
+     "jamais",
+     "pas jamais"
+    ],
+    "c": 0,
+    "e": "“Nunca” é jamais, no lugar de pas."
+   },
+   {
+    "f": "Tu ___ viens pas avec nous ?",
+    "pt": "Você não vem com a gente?",
+    "o": [
+     "non",
+     "ne"
+    ],
+    "c": 1,
+    "e": "Antes do verbo vai ne; non é a resposta “não”."
+   },
+   {
+    "f": "___ ne parle portugais ici.",
+    "pt": "Ninguém fala português aqui.",
+    "o": [
+     "Rien",
+     "Pas personne",
+     "Personne"
+    ],
+    "c": 2,
+    "e": "Personne também abre a frase, e o ne continua."
+   },
+   {
+    "f": "Nous ___ le dimanche.",
+    "pt": "Nós não trabalhamos aos domingos.",
+    "o": [
+     "pas travaillons",
+     "ne travaillons pas",
+     "ne pas travaillons"
+    ],
+    "c": 1,
+    "e": "Ne e pas ficam um de cada lado do verbo."
+   },
+   {
+    "f": "Merci, je ___ pas faim.",
+    "pt": "Obrigado, não estou com fome.",
+    "o": [
+     "non ai",
+     "ne ai",
+     "n'ai"
+    ],
+    "c": 2,
+    "e": "Antes de vogal, ne vira n'."
+   }
+  ]
+ },
+ {
+  "id": "possessifs",
+  "nivel": "A1",
+  "titulo": "mon amie, son école",
+  "regra": "Mon, ma, mes acompanham a coisa, e não o dono. Antes de palavra feminina que começa por vogal, mon, ton, son. O artigo não entra.",
+  "contraste": [
+   "Ma amie habite ici.",
+   "Mon amie habite ici."
+  ],
+  "itens": [
+   {
+    "f": "___ amie Clara habite ici.",
+    "pt": "A minha amiga Clara mora aqui.",
+    "o": [
+     "La mon",
+     "Mon",
+     "Ma"
+    ],
+    "c": 1,
+    "e": "Amie é feminina, mas começa por vogal: mon."
+   },
+   {
+    "f": "Julie cherche ___ frère.",
+    "pt": "A Julie está procurando o irmão dela.",
+    "o": [
+     "son",
+     "ses",
+     "sa"
+    ],
+    "c": 0,
+    "e": "Acompanha frère, e não Julie: son."
+   },
+   {
+    "f": "Paul déjeune avec ___ mère.",
+    "pt": "O Paul almoça com a mãe dele.",
+    "o": [
+     "sa",
+     "son"
+    ],
+    "c": 0,
+    "e": "Mère é feminina: sa, mesmo que o filho seja homem."
+   },
+   {
+    "f": "C'est ___ école ?",
+    "pt": "É a sua escola?",
+    "o": [
+     "ta",
+     "tes",
+     "ton"
+    ],
+    "c": 2,
+    "e": "École é feminina e começa por vogal: ton."
+   },
+   {
+    "f": "Mes voisins jouent avec ___ enfants.",
+    "pt": "Os meus vizinhos brincam com os filhos.",
+    "o": [
+     "leur",
+     "leurs"
+    ],
+    "c": 1,
+    "e": "Vários donos e vários filhos: leurs, com s."
+   },
+   {
+    "f": "___ parents habitent à Recife.",
+    "pt": "Os meus pais moram em Recife.",
+    "o": [
+     "Mes",
+     "Mon",
+     "Les mes"
+    ],
+    "c": 0,
+    "e": "São dois: mes, sem les antes."
+   },
+   {
+    "f": "J'aime beaucoup ___ idée, madame.",
+    "pt": "Gosto muito da sua ideia, senhora.",
+    "o": [
+     "vos",
+     "votre"
+    ],
+    "c": 1,
+    "e": "É uma ideia só: votre."
+   },
+   {
+    "f": "Mon téléphone est dans ___ voiture.",
+    "pt": "O meu telefone está no meu carro.",
+    "o": [
+     "ma",
+     "mon",
+     "la ma"
+    ],
+    "c": 0,
+    "e": "Voiture é feminina e começa por consoante: ma."
+   }
+  ]
+ },
+ {
+  "id": "pays",
+  "nivel": "A1",
+  "titulo": "en France, au Brésil, à Paris",
+  "regra": "Cidade: à. País feminino, ou que começa por vogal: en. Masculino: au. No plural: aux. Para dizer de onde: du Brésil, de France.",
+  "contraste": [
+   "J'habite en Brésil.",
+   "J'habite au Brésil."
+  ],
+  "itens": [
+   {
+    "f": "Mes parents habitent ___ Brésil.",
+    "pt": "Os meus pais moram no Brasil.",
+    "o": [
+     "en",
+     "à",
+     "au"
+    ],
+    "c": 2,
+    "e": "Le Brésil é masculino: au."
+   },
+   {
+    "f": "Elle travaille ___ France.",
+    "pt": "Ela trabalha na França.",
+    "o": [
+     "à la",
+     "au",
+     "en"
+    ],
+    "c": 2,
+    "e": "La France é feminina: en, sem la."
+   },
+   {
+    "f": "Ce week-end, on va ___ Lyon.",
+    "pt": "Neste fim de semana a gente vai a Lyon.",
+    "o": [
+     "en",
+     "à",
+     "au"
+    ],
+    "c": 1,
+    "e": "Lyon é cidade: à."
+   },
+   {
+    "f": "Mon cousin étudie ___ États-Unis.",
+    "pt": "O meu primo estuda nos Estados Unidos.",
+    "o": [
+     "au",
+     "aux",
+     "en"
+    ],
+    "c": 1,
+    "e": "Les États-Unis é plural: aux."
+   },
+   {
+    "f": "Je viens ___ Brésil, de Salvador.",
+    "pt": "Sou do Brasil, de Salvador.",
+    "o": [
+     "du",
+     "de la",
+     "de"
+    ],
+    "c": 0,
+    "e": "De onde se vem, com país masculino: du."
+   },
+   {
+    "f": "En juillet, on part ___ Portugal.",
+    "pt": "Em julho a gente vai para Portugal.",
+    "o": [
+     "au",
+     "en"
+    ],
+    "c": 0,
+    "e": "Em português vai sem artigo, mas é le Portugal: au."
+   },
+   {
+    "f": "Ma sœur est ___ Italie.",
+    "pt": "A minha irmã está na Itália.",
+    "o": [
+     "en",
+     "à l'"
+    ],
+    "c": 0,
+    "e": "L'Italie é feminina: en."
+   },
+   {
+    "f": "Il fait chaud ___ Salvador.",
+    "pt": "Faz calor em Salvador.",
+    "o": [
+     "en",
+     "à"
+    ],
+    "c": 1,
+    "e": "Em cidade se usa à, e não en."
+   }
+  ]
+ },
+ {
+  "id": "chez",
+  "nivel": "A2",
+  "titulo": "chez",
+  "regra": "Na casa de alguém, ou onde essa pessoa atende: chez. Com o nome do lugar: à, au, à la.",
+  "contraste": [
+   "Je vais au médecin.",
+   "Je vais chez le médecin."
+  ],
+  "itens": [
+   {
+    "f": "Je suis malade, je vais ___ médecin.",
+    "pt": "Estou doente, vou ao médico.",
+    "o": [
+     "au",
+     "chez le",
+     "chez"
+    ],
+    "c": 1,
+    "e": "Médico é pessoa: chez le médecin."
+   },
+   {
+    "f": "Ce soir, on dîne ___ Paul.",
+    "pt": "Hoje à noite a gente janta na casa do Paul.",
+    "o": [
+     "en",
+     "à",
+     "chez"
+    ],
+    "c": 2,
+    "e": "“Na casa do Paul” é só chez Paul."
+   },
+   {
+    "f": "Elle achète son pain ___ boulangerie.",
+    "pt": "Ela compra o pão na padaria.",
+    "o": [
+     "au",
+     "chez la",
+     "à la"
+    ],
+    "c": 2,
+    "e": "Boulangerie é o lugar, e não a pessoa: à la."
+   },
+   {
+    "f": "Tu viens ___ moi après le travail ?",
+    "pt": "Você vem à minha casa depois do trabalho?",
+    "o": [
+     "chez",
+     "à la maison de"
+    ],
+    "c": 0,
+    "e": "“À minha casa” é chez moi."
+   },
+   {
+    "f": "J'ai rendez-vous ___ dentiste à trois heures.",
+    "pt": "Tenho consulta no dentista às três.",
+    "o": [
+     "chez le",
+     "à la",
+     "chez"
+    ],
+    "c": 0,
+    "e": "Dentista é pessoa: chez, e o le continua."
+   },
+   {
+    "f": "Samedi, on va ___ cinéma.",
+    "pt": "No sábado a gente vai ao cinema.",
+    "o": [
+     "chez le",
+     "au"
+    ],
+    "c": 1,
+    "e": "Cinema é lugar, não é pessoa: au."
+   },
+   {
+    "f": "J'ai oublié mon manteau ___ toi.",
+    "pt": "Esqueci o meu casaco na sua casa.",
+    "o": [
+     "chez",
+     "à la maison de"
+    ],
+    "c": 0,
+    "e": "“Na sua casa” é chez toi."
+   },
+   {
+    "f": "Il rentre ___ lui à six heures.",
+    "pt": "Ele volta para casa às seis.",
+    "o": [
+     "à",
+     "chez"
+    ],
+    "c": 1,
+    "e": "A casa é dele: chez lui."
+   }
+  ]
+ },
+ {
+  "id": "tu-vous",
+  "nivel": "A1",
+  "titulo": "tu × vous",
+  "regra": "Amigo, família e criança: tu. Desconhecido, cliente, médico, ou mais de uma pessoa: vous, com o verbo de vous.",
+  "contraste": [
+   "S'il te plaît, monsieur.",
+   "S'il vous plaît, monsieur."
+  ],
+  "itens": [
+   {
+    "f": "Bonjour, monsieur. Comment allez-___ ?",
+    "pt": "Bom dia. Como vai o senhor?",
+    "o": [
+     "tu",
+     "vous",
+     "toi"
+    ],
+    "c": 1,
+    "e": "Monsieur pede vous, e allez já é a forma de vous."
+   },
+   {
+    "f": "S'il ___ plaît, madame !",
+    "pt": "Por favor, senhora!",
+    "o": [
+     "vous",
+     "te",
+     "tu"
+    ],
+    "c": 0,
+    "e": "Com madame, o “por favor” é s'il vous plaît."
+   },
+   {
+    "f": "Salut, Léo ! Tu ___ bien ?",
+    "pt": "Oi, Léo! Você está bem?",
+    "o": [
+     "vas",
+     "va",
+     "allez"
+    ],
+    "c": 0,
+    "e": "Com tu, o verbo é vas."
+   },
+   {
+    "f": "Excusez-moi, monsieur, ___ l'heure ?",
+    "pt": "Com licença, o senhor tem horas?",
+    "o": [
+     "tu as",
+     "vous avez",
+     "vous as"
+    ],
+    "c": 1,
+    "e": "Desconhecido na rua: vous, e o verbo acompanha."
+   },
+   {
+    "f": "Maman, ___ où ?",
+    "pt": "Mãe, onde você está?",
+    "o": [
+     "tu es",
+     "vous es"
+    ],
+    "c": 0,
+    "e": "Com a mãe, tu."
+   },
+   {
+    "f": "Les enfants, ___ vos manteaux !",
+    "pt": "Crianças, ponham os casacos!",
+    "o": [
+     "mets",
+     "mettez"
+    ],
+    "c": 1,
+    "e": "São várias crianças: vous, mesmo com intimidade."
+   },
+   {
+    "f": "Docteur, est-ce que ___ libre demain ?",
+    "pt": "Doutor, o senhor está livre amanhã?",
+    "o": [
+     "tu es",
+     "vous êtes"
+    ],
+    "c": 1,
+    "e": "Com o médico, vous."
+   },
+   {
+    "f": "Tu viens avec ___ sœur, Chloé ?",
+    "pt": "Você vem com a sua irmã, Chloé?",
+    "o": [
+     "ta",
+     "votre"
+    ],
+    "c": 0,
+    "e": "A frase já está em tu: ta sœur."
+   }
+  ]
+ },
+ {
+  "id": "adj-place",
+  "nivel": "A2",
+  "titulo": "Une belle voiture",
+  "regra": "Beau, joli, bon, mauvais, grand, petit, jeune, vieux e nouveau vêm antes. Cor e a maioria dos outros, depois.",
+  "contraste": [
+   "Une voiture belle.",
+   "Une belle voiture."
+  ],
+  "itens": [
+   {
+    "f": "Ton père a une ___.",
+    "pt": "O seu pai tem um carro bonito.",
+    "o": [
+     "belle voiture",
+     "voiture belle",
+     "beau voiture"
+    ],
+    "c": 0,
+    "e": "Beau vem antes, e voiture é feminina: belle."
+   },
+   {
+    "f": "On a dîné dans un ___.",
+    "pt": "A gente jantou num restaurante pequeno.",
+    "o": [
+     "petit restaurant",
+     "restaurant petit"
+    ],
+    "c": 0,
+    "e": "Petit é dos que vêm antes."
+   },
+   {
+    "f": "Elle porte une ___.",
+    "pt": "Ela está de vestido vermelho.",
+    "o": [
+     "rouge robe",
+     "robe rouge"
+    ],
+    "c": 1,
+    "e": "Cor vem depois, como em português."
+   },
+   {
+    "f": "J'ai une ___ pour toi !",
+    "pt": "Tenho uma notícia boa para você!",
+    "o": [
+     "nouvelle bonne",
+     "bonne nouvelle",
+     "bon nouvelle"
+    ],
+    "c": 1,
+    "e": "Bon vem antes, e nouvelle é feminina: bonne."
+   },
+   {
+    "f": "Il habite dans un ___ immeuble.",
+    "pt": "Ele mora num prédio velho.",
+    "o": [
+     "vieux",
+     "vieille",
+     "vieil"
+    ],
+    "c": 2,
+    "e": "Immeuble é masculino e começa por vogal: vieil."
+   },
+   {
+    "f": "C'est un ___.",
+    "pt": "É um filme interessante.",
+    "o": [
+     "film intéressant",
+     "intéressant film"
+    ],
+    "c": 0,
+    "e": "Intéressant não é da lista curta: vem depois."
+   },
+   {
+    "f": "Mes parents cherchent une ___.",
+    "pt": "Os meus pais estão procurando uma casa grande.",
+    "o": [
+     "grand maison",
+     "maison grande",
+     "grande maison"
+    ],
+    "c": 2,
+    "e": "Grand vem antes, com o e do feminino."
+   },
+   {
+    "f": "Quel ___ hôtel !",
+    "pt": "Que hotel bonito!",
+    "o": [
+     "belle",
+     "bel",
+     "beau"
+    ],
+    "c": 1,
+    "e": "Hôtel é masculino e soa com vogal no começo: bel."
+   }
+  ]
+ },
+ {
+  "id": "si",
+  "nivel": "B1",
+  "titulo": "si j'ai, si j'avais",
+  "regra": "Se eu tiver: si j'ai. Se eu tivesse: si j'avais. Numa condição, depois de si não entra futuro nem a forma em -rais.",
+  "contraste": [
+   "Si j'aurai le temps, je viendrai.",
+   "Si j'ai le temps, je viendrai."
+  ],
+  "itens": [
+   {
+    "f": "Si ___ le temps, je viendrai.",
+    "pt": "Se eu tiver tempo, eu vou.",
+    "o": [
+     "j'aurai",
+     "j'aurais",
+     "j'ai"
+    ],
+    "c": 2,
+    "e": "“Se eu tiver” é si + presente."
+   },
+   {
+    "f": "Si j'avais plus d'argent, je ___ moins.",
+    "pt": "Se eu tivesse mais dinheiro, trabalharia menos.",
+    "o": [
+     "travaille",
+     "travaillerais",
+     "travaillerai"
+    ],
+    "c": 1,
+    "e": "Na parte sem si é que entra a forma em -rais."
+   },
+   {
+    "f": "S'il ___ demain, on restera à la maison.",
+    "pt": "Se chover amanhã, a gente fica em casa.",
+    "o": [
+     "pleut",
+     "pleuvra",
+     "pleuve"
+    ],
+    "c": 0,
+    "e": "A chuva é amanhã, mas depois de si vai o presente."
+   },
+   {
+    "f": "On ira à la plage samedi s'il ___ beau.",
+    "pt": "A gente vai à praia no sábado se o tempo estiver bom.",
+    "o": [
+     "fera",
+     "ferait",
+     "fait"
+    ],
+    "c": 2,
+    "e": "O si no meio da frase pede o mesmo: presente."
+   },
+   {
+    "f": "Si tu ___ riche, tu ferais quoi ?",
+    "pt": "Se você fosse rico, o que faria?",
+    "o": [
+     "étais",
+     "sois",
+     "serais"
+    ],
+    "c": 0,
+    "e": "“Se você fosse” é si tu étais."
+   },
+   {
+    "f": "Je ne sais pas si elle ___ demain.",
+    "pt": "Não sei se ela vem amanhã.",
+    "o": [
+     "vienne",
+     "viendra"
+    ],
+    "c": 1,
+    "e": "Aqui si é dúvida, e não condição: o futuro pode."
+   },
+   {
+    "f": "Si tu ___ Léa, dis-lui bonjour.",
+    "pt": "Se você vir a Léa, mande um oi.",
+    "o": [
+     "verras",
+     "vois"
+    ],
+    "c": 1,
+    "e": "“Se você vir” é si tu vois."
+   },
+   {
+    "f": "J'achèterais cette maison si elle ___ moins chère.",
+    "pt": "Eu compraria esta casa se ela fosse mais barata.",
+    "o": [
+     "était",
+     "serait"
+    ],
+    "c": 0,
+    "e": "A forma em -rais já está em achèterais; com si, était."
+   }
+  ]
+ },
+ {
+  "id": "quand-futur",
+  "nivel": "B1",
+  "titulo": "quand + futuro",
+  "regra": "Quando eu chegar: quand j'arriverai. Se ainda vai acontecer, quand e dès que levam o futuro. No que se repete, o presente.",
+  "contraste": [
+   "Quand j'arrive demain, je t'appellerai.",
+   "Quand j'arriverai demain, je t'appellerai."
+  ],
+  "itens": [
+   {
+    "f": "Quand ___ demain, je t'appellerai.",
+    "pt": "Quando eu chegar amanhã, ligo para você.",
+    "o": [
+     "j'arriverai",
+     "j'arriverais",
+     "j'arrive"
+    ],
+    "c": 0,
+    "e": "A chegada é amanhã: futuro nos dois verbos."
+   },
+   {
+    "f": "Dès qu'elle ___, on commencera.",
+    "pt": "Assim que ela chegar, a gente começa.",
+    "o": [
+     "arriverait",
+     "arrivait",
+     "arrivera"
+    ],
+    "c": 2,
+    "e": "“Assim que” funciona como quand: futuro."
+   },
+   {
+    "f": "Quand je ___ le bus, je lis toujours un peu.",
+    "pt": "Quando pego o ônibus, sempre leio um pouco.",
+    "o": [
+     "prendrai",
+     "prends",
+     "prendrais"
+    ],
+    "c": 1,
+    "e": "É um costume, e não uma coisa por vir: presente."
+   },
+   {
+    "f": "Appelle-moi quand tu ___ prêt.",
+    "pt": "Me ligue quando você estiver pronto.",
+    "o": [
+     "seras",
+     "étais",
+     "sois"
+    ],
+    "c": 0,
+    "e": "“Quando você estiver” é quand tu seras."
+   },
+   {
+    "f": "Quand les enfants ___ grands, on voyagera plus.",
+    "pt": "Quando as crianças forem grandes, vamos viajar mais.",
+    "o": [
+     "sont",
+     "soient",
+     "seront"
+    ],
+    "c": 2,
+    "e": "Elas ainda não são grandes: seront."
+   },
+   {
+    "f": "Quand je serai à la retraite, ___ à la campagne.",
+    "pt": "Quando eu me aposentar, vou morar no campo.",
+    "o": [
+     "j'habiterai",
+     "j'habitais"
+    ],
+    "c": 0,
+    "e": "Depois de quand je serai, a outra parte também é futuro."
+   },
+   {
+    "f": "Qu'est-ce que tu ___ quand tu auras ton diplôme ?",
+    "pt": "O que você vai fazer quando tiver o diploma?",
+    "o": [
+     "feras",
+     "faisais"
+    ],
+    "c": 0,
+    "e": "Auras mostra que ainda vai acontecer: feras."
+   },
+   {
+    "f": "Tu me montreras tes photos quand tu ___ ?",
+    "pt": "Você me mostra as suas fotos quando voltar?",
+    "o": [
+     "reviennes",
+     "reviendras"
+    ],
+    "c": 1,
+    "e": "A volta ainda não aconteceu: reviendras."
+   }
+  ]
+ },
+ {
+  "id": "subjonctif",
+  "nivel": "B1",
+  "titulo": "il faut que tu viennes",
+  "regra": "Depois de il faut que, vouloir que, pour que e bien que, o verbo muda: viennes, soit. Com espérer que e penser que, não.",
+  "contraste": [
+   "Il faut que tu viens.",
+   "Il faut que tu viennes."
+  ],
+  "itens": [
+   {
+    "f": "Il faut que tu ___ avec nous.",
+    "pt": "Você precisa vir com a gente.",
+    "o": [
+     "viens",
+     "viennes",
+     "viendras"
+    ],
+    "c": 1,
+    "e": "Il faut que pede viennes."
+   },
+   {
+    "f": "Je veux qu'il ___ content.",
+    "pt": "Quero que ele fique contente.",
+    "o": [
+     "soit",
+     "est",
+     "sera"
+    ],
+    "c": 0,
+    "e": "Querer que alguém seja: soit."
+   },
+   {
+    "f": "J'espère que tu ___ bien.",
+    "pt": "Espero que você esteja bem.",
+    "o": [
+     "ailles",
+     "vas"
+    ],
+    "c": 1,
+    "e": "Em português muda, mas espérer que fica com vas."
+   },
+   {
+    "f": "Je pense qu'elle ___ raison.",
+    "pt": "Acho que ela tem razão.",
+    "o": [
+     "a",
+     "ait"
+    ],
+    "c": 0,
+    "e": "Penser que, sem negativa, não muda o verbo."
+   },
+   {
+    "f": "Bien qu'il ___ tard, il travaille encore.",
+    "pt": "Embora seja tarde, ele ainda está trabalhando.",
+    "o": [
+     "est",
+     "sera",
+     "soit"
+    ],
+    "c": 2,
+    "e": "“Embora seja” é bien qu'il soit."
+   },
+   {
+    "f": "Je t'explique, pour que tu ___.",
+    "pt": "Eu explico, para você entender.",
+    "o": [
+     "comprends",
+     "comprennes",
+     "comprendre"
+    ],
+    "c": 1,
+    "e": "“Para você entender” é pour que tu comprennes."
+   },
+   {
+    "f": "Demain, il faut ___ plus tôt.",
+    "pt": "Amanhã é preciso sair mais cedo.",
+    "o": [
+     "partons",
+     "partir",
+     "partions"
+    ],
+    "c": 1,
+    "e": "Sem que e sem pessoa, o verbo fica inteiro: partir."
+   },
+   {
+    "f": "Je suis content que vous ___ là.",
+    "pt": "Estou contente que vocês estejam aqui.",
+    "o": [
+     "serez",
+     "soyez"
+    ],
+    "c": 1,
+    "e": "O que se sente sobre algo, com que: soyez."
+   }
+  ]
+ },
+ {
+  "id": "en-train",
+  "nivel": "A2",
+  "titulo": "Estar fazendo",
+  "regra": "“Estou comendo” é o presente, je mange, ou je suis en train de manger. A forma em -ant não vem depois de je suis.",
+  "contraste": [
+   "Je suis mangeant.",
+   "Je suis en train de manger."
+  ],
+  "itens": [
+   {
+    "f": "Chut, le bébé ___.",
+    "pt": "Psiu, o bebê está dormindo.",
+    "o": [
+     "dort",
+     "est dormant",
+     "est dormir"
+    ],
+    "c": 0,
+    "e": "“Está dormindo” cabe no presente: dort."
+   },
+   {
+    "f": "Attends, je suis ___.",
+    "pt": "Espera, estou comendo.",
+    "o": [
+     "manger",
+     "mangeant",
+     "en train de manger"
+    ],
+    "c": 2,
+    "e": "Depois de je suis, só com en train de."
+   },
+   {
+    "f": "Qu'est-ce que tu ___ en ce moment ?",
+    "pt": "O que você está fazendo agora?",
+    "o": [
+     "fais",
+     "es faire",
+     "es faisant"
+    ],
+    "c": 0,
+    "e": "O presente já diz “está fazendo”: tu fais."
+   },
+   {
+    "f": "Désolée, elle est ___ travailler.",
+    "pt": "Desculpa, ela está trabalhando.",
+    "o": [
+     "en train",
+     "en",
+     "en train de"
+    ],
+    "c": 2,
+    "e": "A expressão inteira termina em de."
+   },
+   {
+    "f": "Regarde, il ___ !",
+    "pt": "Olha, está nevando!",
+    "o": [
+     "neige",
+     "est neigeant"
+    ],
+    "c": 0,
+    "e": "Tempo que faz agora: basta o presente."
+   },
+   {
+    "f": "J'étais en train ___ dormir quand tu as appelé.",
+    "pt": "Eu estava dormindo quando você ligou.",
+    "o": [
+     "—",
+     "de",
+     "à"
+    ],
+    "c": 1,
+    "e": "No passado também: en train de."
+   },
+   {
+    "f": "On ___ le bus depuis dix minutes.",
+    "pt": "A gente está esperando o ônibus há dez minutos.",
+    "o": [
+     "est attendant",
+     "attend"
+    ],
+    "c": 1,
+    "e": "“Está esperando” é attend, no presente."
+   },
+   {
+    "f": "Une minute, je suis en train de ___ un message.",
+    "pt": "Um minuto, estou lendo uma mensagem.",
+    "o": [
+     "lire",
+     "lisant",
+     "lis"
+    ],
+    "c": 0,
+    "e": "Depois de de, o verbo fica inteiro: lire."
+   }
+  ]
+ },
+ {
+  "id": "faux-amis",
+  "nivel": "A2",
+  "titulo": "Falsos cognatos",
+  "regra": "Rester é ficar; sortir é sair e salir é sujar; monter é subir; attendre é esperar e entendre é ouvir; sale é sujo.",
+  "contraste": [
+   "Je vais salir de la maison.",
+   "Je vais sortir de la maison."
+  ],
+  "itens": [
+   {
+    "f": "Demain, je vais ___ de la maison à huit heures.",
+    "pt": "Amanhã vou sair de casa às oito.",
+    "o": [
+     "salir",
+     "sortir"
+    ],
+    "c": 1,
+    "e": "Salir é sujar; sair é sortir."
+   },
+   {
+    "f": "Il pleut, je ___ à la maison.",
+    "pt": "Está chovendo, vou ficar em casa.",
+    "o": [
+     "laisse",
+     "quitte",
+     "reste"
+    ],
+    "c": 2,
+    "e": "Ficar num lugar é rester."
+   },
+   {
+    "f": "J'___ le bus depuis vingt minutes.",
+    "pt": "Estou esperando o ônibus há vinte minutos.",
+    "o": [
+     "attends",
+     "espère"
+    ],
+    "c": 0,
+    "e": "Espérer é ter esperança; esperar o ônibus é attendre."
+   },
+   {
+    "f": "Tu ___ ce bruit ? C'est chez le voisin.",
+    "pt": "Está ouvindo esse barulho? É no vizinho.",
+    "o": [
+     "attends",
+     "entends"
+    ],
+    "c": 1,
+    "e": "Entendre parece “entender”, mas é ouvir."
+   },
+   {
+    "f": "Ne mets pas cette chemise, elle est ___.",
+    "pt": "Não ponha essa camisa, está suja.",
+    "o": [
+     "salée",
+     "sale",
+     "salle"
+    ],
+    "c": 1,
+    "e": "Sale é sujo."
+   },
+   {
+    "f": "Le chat ___ sur la table.",
+    "pt": "O gato sobe na mesa.",
+    "o": [
+     "sube",
+     "subit",
+     "monte"
+    ],
+    "c": 2,
+    "e": "Subir algo ruim é subir em francês; ir para cima é monter."
+   },
+   {
+    "f": "La soupe est trop ___ : j'ai mis trop de sel.",
+    "pt": "A sopa está salgada demais: pus sal demais.",
+    "o": [
+     "salade",
+     "salée",
+     "sale"
+    ],
+    "c": 1,
+    "e": "Com sal é salée; sale é suja."
+   },
+   {
+    "f": "J'emprunte des livres à la ___.",
+    "pt": "Pego livros emprestados na biblioteca.",
+    "o": [
+     "bibliothèque",
+     "livrerie",
+     "librairie"
+    ],
+    "c": 0,
+    "e": "Librairie é livraria: lá se compra."
+   }
+  ]
+ },
+ {
+  "id": "regence",
+  "nivel": "B1",
+  "titulo": "Verbo e preposição",
+  "regra": "Attendre e chercher vão direto. Penser à, ressembler à, aider à. Jouer au foot, jouer du piano. Demander à alguém de fazer.",
+  "contraste": [
+   "Je pense en toi.",
+   "Je pense à toi."
+  ],
+  "itens": [
+   {
+    "f": "J'attends ___ depuis une heure.",
+    "pt": "Estou esperando a Marie há uma hora.",
+    "o": [
+     "Marie",
+     "pour Marie",
+     "à Marie"
+    ],
+    "c": 0,
+    "e": "Attendre vai direto à pessoa, sem nada no meio."
+   },
+   {
+    "f": "Je pense souvent ___ toi.",
+    "pt": "Penso muito em você.",
+    "o": [
+     "en",
+     "sur",
+     "à"
+    ],
+    "c": 2,
+    "e": "“Pensar em” é penser à."
+   },
+   {
+    "f": "Elle joue ___ guitare dans un groupe.",
+    "pt": "Ela toca guitarra numa banda.",
+    "o": [
+     "à la",
+     "de la",
+     "—"
+    ],
+    "c": 1,
+    "e": "Instrumento: jouer de."
+   },
+   {
+    "f": "Les enfants jouent ___ foot dans la cour.",
+    "pt": "As crianças jogam futebol no pátio.",
+    "o": [
+     "au",
+     "—",
+     "du"
+    ],
+    "c": 0,
+    "e": "Esporte: jouer à, que aqui vira au."
+   },
+   {
+    "f": "J'ai demandé à Paul ___ fermer la porte.",
+    "pt": "Pedi ao Paul para fechar a porta.",
+    "o": [
+     "de",
+     "à",
+     "—"
+    ],
+    "c": 0,
+    "e": "Pedir a alguém para fazer: demander à... de."
+   },
+   {
+    "f": "Tu peux m'aider ___ porter ce carton ?",
+    "pt": "Você pode me ajudar a carregar esta caixa?",
+    "o": [
+     "de",
+     "—",
+     "à"
+    ],
+    "c": 2,
+    "e": "Aider leva à antes do outro verbo."
+   },
+   {
+    "f": "Elle ressemble beaucoup ___ sa mère.",
+    "pt": "Ela se parece muito com a mãe.",
+    "o": [
+     "à",
+     "avec"
+    ],
+    "c": 0,
+    "e": "“Parecer-se com” é ressembler à."
+   },
+   {
+    "f": "Chut, j'essaie ___ dormir.",
+    "pt": "Psiu, estou tentando dormir.",
+    "o": [
+     "à",
+     "de",
+     "—"
+    ],
+    "c": 1,
+    "e": "“Tentar” vai direto; essayer leva de."
+   }
+  ]
+ },
+ {
+  "id": "comparatifs",
+  "nivel": "A2",
+  "titulo": "meilleur × mieux",
+  "regra": "Bon vira meilleur; bien vira mieux. Mais e menos: plus... que, moins... que. Tão: aussi... que.",
+  "contraste": [
+   "Ce vin est plus bon.",
+   "Ce vin est meilleur."
+  ],
+  "itens": [
+   {
+    "f": "Ce fromage est ___ que l'autre.",
+    "pt": "Este queijo é melhor do que o outro.",
+    "o": [
+     "meilleure",
+     "meilleur",
+     "plus bon"
+    ],
+    "c": 1,
+    "e": "Mais bom é meilleur, e fromage é masculino."
+   },
+   {
+    "f": "Elle chante ___ que moi.",
+    "pt": "Ela canta melhor do que eu.",
+    "o": [
+     "plus bien",
+     "meilleure",
+     "mieux"
+    ],
+    "c": 2,
+    "e": "Diz como ela canta: mieux."
+   },
+   {
+    "f": "Mon frère est plus grand ___ moi.",
+    "pt": "O meu irmão é mais alto do que eu.",
+    "o": [
+     "de",
+     "que",
+     "comme"
+    ],
+    "c": 1,
+    "e": "“Do que” é só que."
+   },
+   {
+    "f": "Ce matin, il y a ___ monde qu'hier.",
+    "pt": "Hoje de manhã tem menos gente do que ontem.",
+    "o": [
+     "moins",
+     "moins de"
+    ],
+    "c": 1,
+    "e": "Antes de uma coisa ou de gente, moins pede de."
+   },
+   {
+    "f": "Il est aussi grand ___ son père.",
+    "pt": "Ele é tão alto quanto o pai.",
+    "o": [
+     "quand",
+     "que",
+     "comme"
+    ],
+    "c": 1,
+    "e": "“Tão... quanto” é aussi... que."
+   },
+   {
+    "f": "C'est ___ pizza du quartier.",
+    "pt": "É a melhor pizza do bairro.",
+    "o": [
+     "la plus bonne",
+     "la mieux",
+     "la meilleure"
+    ],
+    "c": 2,
+    "e": "Pizza é uma coisa boa, e feminina: la meilleure."
+   },
+   {
+    "f": "J'ai autant ___ travail que toi.",
+    "pt": "Tenho tanto trabalho quanto você.",
+    "o": [
+     "du",
+     "de"
+    ],
+    "c": 1,
+    "e": "Autant de fica com de, sem o artigo."
+   },
+   {
+    "f": "Aujourd'hui, je vais ___, merci.",
+    "pt": "Hoje estou melhor, obrigado.",
+    "o": [
+     "mieux",
+     "meilleur"
+    ],
+    "c": 0,
+    "e": "Je vais bien vira je vais mieux."
+   }
+  ]
+ },
+ {
+  "id": "relatifs",
+  "nivel": "B1",
+  "titulo": "qui, que, dont, où",
+  "regra": "Qui faz a ação; que recebe a ação. Dont vai com o que pede de: avoir besoin de, parler de. Où: lugar e momento.",
+  "contraste": [
+   "Le livre que j'ai besoin.",
+   "Le livre dont j'ai besoin."
+  ],
+  "itens": [
+   {
+    "f": "Le livre ___ j'ai besoin est à la bibliothèque.",
+    "pt": "O livro de que eu preciso está na biblioteca.",
+    "o": [
+     "dont",
+     "de que",
+     "que"
+    ],
+    "c": 0,
+    "e": "Avoir besoin de: o de está dentro de dont."
+   },
+   {
+    "f": "C'est la voisine ___ habite au-dessus.",
+    "pt": "É a vizinha que mora em cima.",
+    "o": [
+     "que",
+     "dont",
+     "qui"
+    ],
+    "c": 2,
+    "e": "É ela quem mora: qui."
+   },
+   {
+    "f": "Le film ___ j'ai vu hier était drôle.",
+    "pt": "O filme que eu vi ontem era engraçado.",
+    "o": [
+     "que",
+     "dont",
+     "qui"
+    ],
+    "c": 0,
+    "e": "Quem viu fui eu; o filme foi visto: que."
+   },
+   {
+    "f": "La ville ___ je suis né est toute petite.",
+    "pt": "A cidade onde eu nasci é bem pequena.",
+    "o": [
+     "où",
+     "que",
+     "dont"
+    ],
+    "c": 0,
+    "e": "Nasce-se num lugar: où."
+   },
+   {
+    "f": "Je me souviens du jour ___ on s'est rencontrés.",
+    "pt": "Eu me lembro do dia em que a gente se conheceu.",
+    "o": [
+     "où",
+     "quand"
+    ],
+    "c": 0,
+    "e": "“O dia em que” também é où."
+   },
+   {
+    "f": "Le collègue ___ je t'ai parlé arrive lundi.",
+    "pt": "O colega de quem eu falei chega na segunda.",
+    "o": [
+     "que",
+     "qui",
+     "dont"
+    ],
+    "c": 2,
+    "e": "Parler de alguém: dont."
+   },
+   {
+    "f": "Prends ce ___ tu veux.",
+    "pt": "Pegue o que você quiser.",
+    "o": [
+     "que",
+     "qui"
+    ],
+    "c": 0,
+    "e": "Tu já faz a ação; o que você quer é ce que."
+   },
+   {
+    "f": "J'ai un ami ___ le père est pilote.",
+    "pt": "Tenho um amigo cujo pai é piloto.",
+    "o": [
+     "que",
+     "dont"
+    ],
+    "c": 1,
+    "e": "O pai dele, “cujo pai”: dont le père."
+   }
+  ]
+ },
+ {
+  "id": "interrogation",
+  "nivel": "A1",
+  "titulo": "est-ce que, qu'est-ce que",
+  "regra": "“O que” no começo é qu'est-ce que; no fim, quoi. Pergunta de sim ou não: est-ce que. As outras: où, quand, comment + est-ce que.",
+  "contraste": [
+   "Quoi tu fais ?",
+   "Qu'est-ce que tu fais ?"
+  ],
+  "itens": [
+   {
+    "f": "___ tu fais ce soir ?",
+    "pt": "O que você vai fazer hoje à noite?",
+    "o": [
+     "Que",
+     "Quoi",
+     "Qu'est-ce que"
+    ],
+    "c": 2,
+    "e": "“O que” no começo, com tu logo depois: qu'est-ce que."
+   },
+   {
+    "f": "___ vous parlez français ?",
+    "pt": "O senhor fala francês?",
+    "o": [
+     "Que",
+     "Est-ce que",
+     "Quoi"
+    ],
+    "c": 1,
+    "e": "A resposta é sim ou não: est-ce que."
+   },
+   {
+    "f": "___ est-ce que tu habites ?",
+    "pt": "Onde você mora?",
+    "o": [
+     "Où",
+     "Que",
+     "Quoi"
+    ],
+    "c": 0,
+    "e": "Pergunta pelo lugar: où."
+   },
+   {
+    "f": "C'est ___ ?",
+    "pt": "O que é isso?",
+    "o": [
+     "qu'est-ce que",
+     "quoi",
+     "que"
+    ],
+    "c": 1,
+    "e": "No fim da frase, “o que” é quoi."
+   },
+   {
+    "f": "___ est ton numéro de téléphone ?",
+    "pt": "Qual é o seu telefone?",
+    "o": [
+     "Quel",
+     "Quoi",
+     "Qu'est-ce que"
+    ],
+    "c": 0,
+    "e": "“Qual” é quel; numéro é masculino."
+   },
+   {
+    "f": "___ est-ce que tu ris ?",
+    "pt": "Por que você está rindo?",
+    "o": [
+     "Parce que",
+     "Pourquoi"
+    ],
+    "c": 1,
+    "e": "Na pergunta é pourquoi; parce que é da resposta."
+   },
+   {
+    "f": "Ça coûte ___ ?",
+    "pt": "Quanto custa?",
+    "o": [
+     "combien",
+     "quanto"
+    ],
+    "c": 0,
+    "e": "“Quanto” é combien, e pode vir no fim."
+   },
+   {
+    "f": "___ est-ce que le train part ?",
+    "pt": "Que horas o trem sai?",
+    "o": [
+     "Que heure",
+     "À quelle heure"
+    ],
+    "c": 1,
+    "e": "Para marcar a hora: à quelle heure, com à."
+   }
+  ]
+ },
+ {
+  "id": "article-general",
+  "nivel": "A1",
+  "titulo": "J'aime le café",
+  "regra": "Aimer, adorer, détester e préférer levam le, la ou les antes da coisa, mesmo quando o português não põe nada.",
+  "contraste": [
+   "J'aime café.",
+   "J'aime le café."
+  ],
+  "itens": [
+   {
+    "f": "J'aime beaucoup ___ café.",
+    "pt": "Eu gosto muito de café.",
+    "o": [
+     "—",
+     "du",
+     "le"
+    ],
+    "c": 2,
+    "e": "É café em geral: le, sem de nenhum."
+   },
+   {
+    "f": "Mon chat déteste ___ pluie.",
+    "pt": "O meu gato detesta chuva.",
+    "o": [
+     "—",
+     "la",
+     "de la"
+    ],
+    "c": 1,
+    "e": "Toda chuva, em geral: la."
+   },
+   {
+    "f": "Ma fille adore ___ animaux.",
+    "pt": "A minha filha adora animais.",
+    "o": [
+     "—",
+     "des",
+     "les"
+    ],
+    "c": 2,
+    "e": "Os animais em geral: les."
+   },
+   {
+    "f": "Elle n'aime pas ___ fromage.",
+    "pt": "Ela não gosta de queijo.",
+    "o": [
+     "de",
+     "le",
+     "du"
+    ],
+    "c": 1,
+    "e": "Com aimer, le fica até na negativa."
+   },
+   {
+    "f": "Vous préférez ___ thé ou le café ?",
+    "pt": "A senhora prefere chá ou café?",
+    "o": [
+     "le",
+     "du",
+     "—"
+    ],
+    "c": 0,
+    "e": "Os dois levam artigo: le thé ou le café."
+   },
+   {
+    "f": "J'apprends ___ français.",
+    "pt": "Estou aprendendo francês.",
+    "o": [
+     "—",
+     "le"
+    ],
+    "c": 1,
+    "e": "Nome de língua também leva le depois de apprendre."
+   },
+   {
+    "f": "En général, ___ enfants aiment jouer.",
+    "pt": "Em geral, crianças gostam de brincar.",
+    "o": [
+     "les",
+     "—"
+    ],
+    "c": 0,
+    "e": "Falando de todas as crianças: les."
+   },
+   {
+    "f": "J'aime ___ danser.",
+    "pt": "Eu gosto de dançar.",
+    "o": [
+     "—",
+     "le",
+     "de"
+    ],
+    "c": 0,
+    "e": "Antes de um verbo não entra nada: j'aime danser."
+   }
+  ]
+ },
+ {
+  "id": "elision",
+  "nivel": "A1",
+  "titulo": "j'aime, l'école, au, du",
+  "regra": "Je, le, la, ne, que e de perdem a vogal antes de outra vogal ou de h mudo. À + le vira au; de + le vira du; de + les, des.",
+  "contraste": [
+   "Je aime la mer.",
+   "J'aime la mer."
+  ],
+  "itens": [
+   {
+    "f": "___ beaucoup la mer.",
+    "pt": "Eu gosto muito do mar.",
+    "o": [
+     "Je aime",
+     "Moi aime",
+     "J'aime"
+    ],
+    "c": 2,
+    "e": "Je antes de vogal vira j'."
+   },
+   {
+    "f": "Je vais ___ marché avec ma mère.",
+    "pt": "Vou à feira com a minha mãe.",
+    "o": [
+     "à le",
+     "au",
+     "à"
+    ],
+    "c": 1,
+    "e": "À + le se juntam: au."
+   },
+   {
+    "f": "___ est fermée aujourd'hui.",
+    "pt": "A escola está fechada hoje.",
+    "o": [
+     "L'école",
+     "La école",
+     "Le école"
+    ],
+    "c": 0,
+    "e": "La antes de vogal vira l'."
+   },
+   {
+    "f": "C'est le sac ___ professeur de maths.",
+    "pt": "É a bolsa do professor de matemática.",
+    "o": [
+     "du",
+     "de le"
+    ],
+    "c": 0,
+    "e": "De + le se juntam: du."
+   },
+   {
+    "f": "Mon frère ___ pas ici.",
+    "pt": "O meu irmão não está aqui.",
+    "o": [
+     "n'est",
+     "ne est"
+    ],
+    "c": 0,
+    "e": "Ne antes de vogal vira n'."
+   },
+   {
+    "f": "Qu'est-ce ___ dit ?",
+    "pt": "O que ele está dizendo?",
+    "o": [
+     "qu'il",
+     "que il"
+    ],
+    "c": 0,
+    "e": "Que antes de il perde o e: qu'il."
+   },
+   {
+    "f": "Vous parlez ___ vacances ?",
+    "pt": "Vocês estão falando das férias?",
+    "o": [
+     "de les",
+     "des"
+    ],
+    "c": 1,
+    "e": "De + les se juntam: des."
+   },
+   {
+    "f": "Ce soir, nous dormons ___.",
+    "pt": "Hoje nós dormimos no hotel.",
+    "o": [
+     "à hôtel",
+     "au hôtel",
+     "à l'hôtel"
+    ],
+    "c": 2,
+    "e": "O h de hôtel não soa: l', como antes de vogal."
+   }
+  ]
+ }
+]

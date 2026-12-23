@@ -1,0 +1,647 @@
+{
+ "ex": "lettres-muettes",
+ "titulo": "Letras mudas",
+ "exemplo": "petit, temps, ils parlent",
+ "motor": "tocar",
+ "frente": "estudar",
+ "como": "Toque nas letras que não se ouvem.",
+ "itens": [
+  {
+   "id": "lm15-01",
+   "nivel": "A1",
+   "palavra": "petit",
+   "f": "Un petit café, merci.",
+   "partes": [
+    "pe",
+    "t",
+    "i",
+    "t"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "pequeno",
+   "e": "O t final não soa. Em petite, ele soa por causa do e."
+  },
+  {
+   "id": "lm15-02",
+   "nivel": "A1",
+   "palavra": "temps",
+   "f": "Je n'ai pas le temps.",
+   "partes": [
+    "t",
+    "em",
+    "p",
+    "s"
+   ],
+   "certas": [
+    2,
+    3
+   ],
+   "pt": "tempo",
+   "e": "Em é uma vogal nasal. Depois dela, o p e o s não soam."
+  },
+  {
+   "id": "lm15-03",
+   "nivel": "A1",
+   "palavra": "grand",
+   "f": "Un grand café, s'il vous plaît.",
+   "partes": [
+    "g",
+    "r",
+    "an",
+    "d"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "grande",
+   "e": "O d final não soa em grand, mas soa em grande."
+  },
+  {
+   "id": "lm15-04",
+   "nivel": "A1",
+   "palavra": "nuit",
+   "f": "Bonne nuit !",
+   "partes": [
+    "n",
+    "ui",
+    "t"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "noite",
+   "e": "O t final não soa, como em lait e petit."
+  },
+  {
+   "id": "lm15-05",
+   "nivel": "A1",
+   "palavra": "trop",
+   "f": "C'est trop cher.",
+   "partes": [
+    "t",
+    "r",
+    "o",
+    "p"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "demais",
+   "e": "O p final não soa, como em beaucoup."
+  },
+  {
+   "id": "lm15-06",
+   "nivel": "A1",
+   "palavra": "beaucoup",
+   "f": "Merci beaucoup !",
+   "partes": [
+    "b",
+    "eau",
+    "c",
+    "ou",
+    "p"
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "muito",
+   "e": "Eau é um som só, ô. O p do fim não soa."
+  },
+  {
+   "id": "lm15-07",
+   "nivel": "A1",
+   "palavra": "froid",
+   "f": "J'ai froid.",
+   "partes": [
+    "f",
+    "r",
+    "oi",
+    "d"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "frio",
+   "e": "Oi soa uá, e o d não soa. No feminino froide, ele aparece."
+  },
+  {
+   "id": "lm15-08",
+   "nivel": "A1",
+   "palavra": "nez",
+   "f": "J'ai le nez rouge.",
+   "partes": [
+    "n",
+    "e",
+    "z"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "nariz",
+   "e": "O z não soa: ele só mostra que o e se diz ê."
+  },
+  {
+   "id": "lm15-09",
+   "nivel": "A1",
+   "palavra": "parler",
+   "f": "Je veux parler français.",
+   "partes": [
+    "par",
+    "l",
+    "e",
+    "r"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "falar",
+   "e": "Nos verbos em -er, o r final não soa e o e se diz ê."
+  },
+  {
+   "id": "lm15-10",
+   "nivel": "A1",
+   "palavra": "vous",
+   "f": "Merci, et vous ?",
+   "partes": [
+    "v",
+    "ou",
+    "s"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "você, vocês",
+   "e": "Aqui o s não soa. Em vous avez, ele aparece com som de z."
+  },
+  {
+   "id": "lm15-11",
+   "nivel": "A1",
+   "palavra": "deux",
+   "f": "Un café pour deux.",
+   "partes": [
+    "d",
+    "eu",
+    "x"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "dois",
+   "e": "O x final não soa. Em deux amis, ele aparece com som de z."
+  },
+  {
+   "id": "lm15-12",
+   "nivel": "A1",
+   "palavra": "vert",
+   "f": "Un thé vert, s'il vous plaît.",
+   "partes": [
+    "v",
+    "e",
+    "r",
+    "t"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "verde",
+   "e": "O r se ouve; o t depois dele, não. Em verte, o t soa."
+  },
+  {
+   "id": "lm15-13",
+   "nivel": "A1",
+   "palavra": "amie",
+   "f": "C'est mon amie Julie.",
+   "partes": [
+    "a",
+    "m",
+    "i",
+    "e"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "amiga",
+   "e": "O e do feminino não se ouve: ami e amie soam iguais."
+  },
+  {
+   "id": "lm15-14",
+   "nivel": "A1",
+   "palavra": "porte",
+   "f": "Ferme la porte.",
+   "partes": [
+    "p",
+    "o",
+    "r",
+    "t",
+    "e"
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "porta",
+   "e": "O e final não soa, mas é por causa dele que o t se ouve."
+  },
+  {
+   "id": "lm15-15",
+   "nivel": "A1",
+   "palavra": "prix",
+   "f": "C'est un bon prix.",
+   "partes": [
+    "p",
+    "r",
+    "i",
+    "x"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "preço",
+   "e": "O x final não soa: prix termina no som de i."
+  },
+  {
+   "id": "lm15-16",
+   "nivel": "A1",
+   "palavra": "blanc",
+   "f": "Un verre de vin blanc.",
+   "partes": [
+    "b",
+    "l",
+    "an",
+    "c"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "branco",
+   "e": "O c não soa depois desta vogal nasal. No feminino, blanche termina em ch."
+  },
+  {
+   "id": "lm15-17",
+   "nivel": "A2",
+   "palavra": "parlent",
+   "f": "Ils parlent français.",
+   "partes": [
+    "par",
+    "l",
+    "e",
+    "n",
+    "t"
+   ],
+   "certas": [
+    2,
+    3,
+    4
+   ],
+   "pt": "falam",
+   "e": "Terminação de verbo: -ent não soa. Parle e parlent são iguais no ouvido."
+  },
+  {
+   "id": "lm15-18",
+   "nivel": "A2",
+   "palavra": "content",
+   "f": "Je suis très content.",
+   "partes": [
+    "c",
+    "on",
+    "t",
+    "en",
+    "t"
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "contente",
+   "e": "Aqui não é verbo: en é vogal nasal, e só o t não soa."
+  },
+  {
+   "id": "lm15-19",
+   "nivel": "A2",
+   "palavra": "doigt",
+   "f": "J'ai mal au doigt.",
+   "partes": [
+    "d",
+    "oi",
+    "g",
+    "t"
+   ],
+   "certas": [
+    2,
+    3
+   ],
+   "pt": "dedo",
+   "e": "Nem o g nem o t se ouvem: soa duá."
+  },
+  {
+   "id": "lm15-20",
+   "nivel": "A2",
+   "palavra": "vingt",
+   "f": "J'ai vingt jours de vacances.",
+   "partes": [
+    "v",
+    "in",
+    "g",
+    "t"
+   ],
+   "certas": [
+    2,
+    3
+   ],
+   "pt": "vinte",
+   "e": "Aqui o g e o t não soam. Em vingt-deux, o t volta."
+  },
+  {
+   "id": "lm15-21",
+   "nivel": "A2",
+   "palavra": "sept",
+   "f": "Il est sept heures.",
+   "partes": [
+    "s",
+    "e",
+    "p",
+    "t"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "sete",
+   "e": "O p não soa, mas o t final se ouve: soa sét."
+  },
+  {
+   "id": "lm15-22",
+   "nivel": "A2",
+   "palavra": "gentil",
+   "f": "C'est très gentil.",
+   "partes": [
+    "g",
+    "en",
+    "t",
+    "i",
+    "l"
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "gentil",
+   "e": "O l final não soa. O feminino, gentille, termina como fille."
+  },
+  {
+   "id": "lm15-23",
+   "nivel": "A2",
+   "palavra": "pied",
+   "f": "On y va à pied.",
+   "partes": [
+    "p",
+    "i",
+    "e",
+    "d"
+   ],
+   "certas": [
+    3
+   ],
+   "pt": "pé",
+   "e": "O d final não soa, e o e se diz ê."
+  },
+  {
+   "id": "lm15-24",
+   "nivel": "A2",
+   "palavra": "premier",
+   "f": "C'est mon premier jour.",
+   "partes": [
+    "pre",
+    "m",
+    "i",
+    "e",
+    "r"
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "primeiro",
+   "e": "O r não soa em premier, mas soa em première."
+  },
+  {
+   "id": "lm15-25",
+   "nivel": "A2",
+   "palavra": "corps",
+   "f": "Le sport fait du bien au corps.",
+   "partes": [
+    "c",
+    "o",
+    "r",
+    "p",
+    "s"
+   ],
+   "certas": [
+    3,
+    4
+   ],
+   "pt": "corpo",
+   "e": "O r se ouve. Depois dele, o p e o s não soam."
+  },
+  {
+   "id": "lm15-26",
+   "nivel": "A2",
+   "palavra": "mangent",
+   "f": "Les enfants mangent du pain.",
+   "partes": [
+    "man",
+    "g",
+    "e",
+    "n",
+    "t"
+   ],
+   "certas": [
+    2,
+    3,
+    4
+   ],
+   "pt": "comem",
+   "e": "A terminação não soa, mas o e dá ao g o som de j."
+  },
+  {
+   "id": "lm15-27",
+   "nivel": "A2",
+   "palavra": "vertes",
+   "f": "J'adore les pommes vertes.",
+   "partes": [
+    "ver",
+    "t",
+    "e",
+    "s"
+   ],
+   "certas": [
+    2,
+    3
+   ],
+   "pt": "verdes",
+   "e": "O e e o s não soam, mas o e faz o t aparecer."
+  },
+  {
+   "id": "lm15-28",
+   "nivel": "A2",
+   "palavra": "tabac",
+   "f": "Il achète le journal au tabac.",
+   "partes": [
+    "t",
+    "a",
+    "b",
+    "a",
+    "c"
+   ],
+   "certas": [
+    4
+   ],
+   "pt": "tabaco, tabacaria",
+   "e": "O c final não soa aqui, mas soa em sac e avec."
+  },
+  {
+   "id": "lm15-29",
+   "nivel": "B1",
+   "palavra": "compter",
+   "f": "Il sait compter jusqu'à cent.",
+   "partes": [
+    "com",
+    "p",
+    "t",
+    "e",
+    "r"
+   ],
+   "certas": [
+    1,
+    4
+   ],
+   "pt": "contar",
+   "e": "O p do meio também não soa: compter e conter são iguais no ouvido."
+  },
+  {
+   "id": "lm15-30",
+   "nivel": "B1",
+   "palavra": "champ",
+   "f": "Il y a des vaches dans le champ.",
+   "partes": [
+    "ch",
+    "am",
+    "p"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "campo",
+   "e": "O p não soa depois da vogal nasal: champ e chant soam iguais."
+  },
+  {
+   "id": "lm15-31",
+   "nivel": "B1",
+   "palavra": "fils",
+   "f": "Mon fils a dix ans.",
+   "partes": [
+    "f",
+    "i",
+    "l",
+    "s"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "filho",
+   "e": "O contrário do comum: aqui o s final se ouve, e o l não."
+  },
+  {
+   "id": "lm15-32",
+   "nivel": "B1",
+   "palavra": "respect",
+   "f": "Il parle avec respect.",
+   "partes": [
+    "res",
+    "p",
+    "e",
+    "c",
+    "t"
+   ],
+   "certas": [
+    3,
+    4
+   ],
+   "pt": "respeito",
+   "e": "O c e o t não soam. Em direct, os dois se ouvem."
+  },
+  {
+   "id": "lm15-33",
+   "nivel": "B1",
+   "palavra": "étaient",
+   "f": "Ils étaient fatigués.",
+   "partes": [
+    "ét",
+    "ai",
+    "e",
+    "n",
+    "t"
+   ],
+   "certas": [
+    2,
+    3,
+    4
+   ],
+   "pt": "estavam",
+   "e": "A terminação -aient soa como -ait: était e étaient são iguais no ouvido."
+  },
+  {
+   "id": "lm15-34",
+   "nivel": "B2",
+   "palavra": "automne",
+   "f": "J'aime les couleurs de l'automne.",
+   "partes": [
+    "auto",
+    "m",
+    "n",
+    "e"
+   ],
+   "certas": [
+    1,
+    3
+   ],
+   "pt": "outono",
+   "e": "O m não soa antes do n, e o e do fim também não."
+  },
+  {
+   "id": "lm15-35",
+   "nivel": "B2",
+   "palavra": "instinct",
+   "f": "Il suit son instinct.",
+   "partes": [
+    "ins",
+    "t",
+    "in",
+    "c",
+    "t"
+   ],
+   "certas": [
+    3,
+    4
+   ],
+   "pt": "instinto",
+   "e": "O c e o t não soam: a palavra termina com o som de vin."
+  },
+  {
+   "id": "lm15-36",
+   "nivel": "B2",
+   "palavra": "sculpture",
+   "f": "Elle expose une sculpture en bois.",
+   "partes": [
+    "scul",
+    "p",
+    "t",
+    "ur",
+    "e"
+   ],
+   "certas": [
+    1,
+    4
+   ],
+   "pt": "escultura",
+   "e": "O p do meio não soa, nem o e do fim."
+  }
+ ]
+}

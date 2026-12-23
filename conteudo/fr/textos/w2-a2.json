@@ -1,0 +1,2648 @@
+[
+ {
+  "id": "fim-de-semana-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "Un week-end tranquille",
+  "titulo_pt": "Um fim de semana tranquilo",
+  "lugar": "Nancy",
+  "nomes": [
+   "Pascale",
+   "Vincent"
+  ],
+  "vozes": {
+   "Vincent": "m",
+   "Pascale": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lundi matin, devant la machine à café.",
+      "Segunda de manhã, na frente da máquina de café."
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Salut Pascale !",
+      "Oi, Pascale!"
+     ],
+     [
+      "Alors, ce week-end ?",
+      "E aí, como foi o fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "Rien de spécial.",
+      "Nada de mais."
+     ],
+     [
+      "Samedi, j’ai fait deux lessives.",
+      "No sábado, lavei duas levas de roupa."
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Et dimanche, tu es sortie un peu ?",
+      "E domingo, você saiu um pouco?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "J’ai dormi jusqu’à midi.",
+      "Dormi até meio-dia."
+     ],
+     [
+      "Et toi ?",
+      "E você?"
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Nous, on est allés à la Pépinière avec les enfants.",
+      "A gente foi ao parque da Pépinière com as crianças."
+     ],
+     [
+      "Il y avait un monde fou près de la mairie.",
+      "Tinha uma multidão perto da prefeitura."
+     ],
+     [
+      "Un mariage, je crois.",
+      "Um casamento, eu acho."
+     ],
+     [
+      "La mariée avait des baskets jaunes.",
+      "A noiva estava de tênis amarelo."
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "Elles sont confortables.",
+      "É que são confortáveis."
+     ]
+    ]
+   },
+   {
+    "q": "Vincent",
+    "f": [
+     [
+      "Comment tu le sais ?",
+      "Como você sabe?"
+     ]
+    ]
+   },
+   {
+    "q": "Pascale",
+    "f": [
+     [
+      "Je les ai aux pieds.",
+      "Estou com eles no pé."
+     ],
+     [
+      "C’était samedi, entre les deux lessives.",
+      "Foi no sábado, entre uma leva de roupa e a outra."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "lessives",
+    "pt": "levas de roupa"
+   },
+   {
+    "t": "monde fou",
+    "pt": "multidão"
+   },
+   {
+    "t": "mariée",
+    "pt": "noiva"
+   },
+   {
+    "t": "baskets",
+    "pt": "tênis"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os colegas conversam?",
+    "o": [
+     "Sobre o trabalho que começa na segunda",
+     "Sobre a máquina de café quebrada",
+     "Sobre o que cada um fez no fim de semana"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a noiva usava nos pés?",
+    "o": [
+     "Sapatos brancos",
+     "Tênis amarelos",
+     "Botas pretas"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem era a noiva?",
+    "o": [
+     "A própria Pascale",
+     "A mulher do Vincent",
+     "Uma filha da Pascale"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "La traversée",
+  "titulo_pt": "A travessia",
+  "lugar": "Annecy",
+  "nomes": [
+   "Benoît",
+   "Solène"
+  ],
+  "vozes": {
+   "Benoît": "m",
+   "Solène": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Samedi, j’ai traversé le lac !",
+      "Sábado eu atravessei o lago!"
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Le lac d’Annecy ?",
+      "O lago de Annecy?"
+     ],
+     [
+      "Tout le lac ?",
+      "O lago inteiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "D’un bout à l’autre.",
+      "De ponta a ponta."
+     ],
+     [
+      "Je suis parti à neuf heures.",
+      "Saí às nove horas."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Mais l’eau était à quatorze degrés !",
+      "Mas a água estava a quatorze graus!"
+     ],
+     [
+      "Tu n’as pas eu froid ?",
+      "Você não passou frio?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Un peu, à cause du vent.",
+      "Um pouco, por causa do vento."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Moi, je nage depuis dix ans et je n’ai jamais fait ça.",
+      "Eu nado há dez anos e nunca fiz isso."
+     ],
+     [
+      "Tu t’es entraîné comment ?",
+      "Como você treinou?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Je n’ai pas nagé.",
+      "Eu não nadei."
+     ],
+     [
+      "J’ai pris le bateau avec ma tante.",
+      "Peguei o barco com a minha tia."
+     ]
+    ]
+   },
+   {
+    "q": "Solène",
+    "f": [
+     [
+      "Ah, d’accord.",
+      "Ah, tá."
+     ],
+     [
+      "Et c’était joli, au moins ?",
+      "E foi bonito, pelo menos?"
+     ]
+    ]
+   },
+   {
+    "q": "Benoît",
+    "f": [
+     [
+      "Je ne sais pas.",
+      "Não sei."
+     ],
+     [
+      "J’ai vomi pendant toute la traversée.",
+      "Vomitei a travessia inteira."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "traversé",
+    "pt": "atravessei"
+   },
+   {
+    "t": "bout",
+    "pt": "ponta"
+   },
+   {
+    "t": "entraîné",
+    "pt": "treinou"
+   },
+   {
+    "t": "vomi",
+    "pt": "vomitei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Benoît conta para a Solène?",
+    "o": [
+     "Que aprendeu a nadar com a tia",
+     "Que atravessou o lago no sábado",
+     "Que vendeu um barco no domingo"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como o Benoît atravessou o lago?",
+    "o": [
+     "Nadando sozinho",
+     "De bicicleta, pela margem",
+     "De barco, com a tia"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não sabe se o passeio foi bonito?",
+    "o": [
+     "Passou mal o tempo todo",
+     "Estava de noite quando saiu",
+     "Ficou dormindo no barco"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "La musique de samedi",
+  "titulo_pt": "A música de sábado",
+  "lugar": "Marseille",
+  "nomes": [
+   "Raphaël"
+  ],
+  "vozes": {
+   "Raphaël": "m",
+   "voisine": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Raphaël attend sa voisine dans l’escalier.",
+      "Raphaël espera a vizinha na escada."
+     ],
+     [
+      "Cette fois, il veut lui parler du bruit.",
+      "Desta vez, ele quer falar com ela sobre o barulho."
+     ]
+    ]
+   },
+   {
+    "q": "Raphaël",
+    "f": [
+     [
+      "Bonjour.",
+      "Bom dia."
+     ],
+     [
+      "Vous avez passé un bon week-end ?",
+      "A senhora teve um bom fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "voisine",
+    "f": [
+     [
+      "Excellent, merci !",
+      "Excelente, obrigada!"
+     ],
+     [
+      "Et vous ?",
+      "E o senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Raphaël",
+    "f": [
+     [
+      "Pas très bon.",
+      "Não muito bom."
+     ],
+     [
+      "Il y avait de la musique samedi, jusqu’à deux heures.",
+      "Teve música no sábado, até as duas horas."
+     ]
+    ]
+   },
+   {
+    "q": "voisine",
+    "f": [
+     [
+      "Vous avez entendu ?",
+      "O senhor ouviu?"
+     ],
+     [
+      "C’était chez moi !",
+      "Foi na minha casa!"
+     ],
+     [
+      "J’ai fêté ma retraite.",
+      "Comemorei a minha aposentadoria."
+     ]
+    ]
+   },
+   {
+    "q": "Raphaël",
+    "f": [
+     [
+      "Ah.",
+      "Ah."
+     ],
+     [
+      "Félicitations…",
+      "Parabéns…"
+     ]
+    ]
+   },
+   {
+    "q": "voisine",
+    "f": [
+     [
+      "Mais pourquoi vous n’êtes pas venu ?",
+      "Mas por que o senhor não veio?"
+     ],
+     [
+      "Je vous ai invité.",
+      "Eu convidei o senhor."
+     ]
+    ]
+   },
+   {
+    "q": "Raphaël",
+    "f": [
+     [
+      "Moi ?",
+      "Eu?"
+     ],
+     [
+      "Quand ça ?",
+      "Quando foi isso?"
+     ]
+    ]
+   },
+   {
+    "q": "voisine",
+    "f": [
+     [
+      "Il y a une semaine.",
+      "Faz uma semana."
+     ],
+     [
+      "J’ai mis un mot dans votre boîte aux lettres.",
+      "Deixei um bilhete na sua caixa de correio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Raphaël regarde sa boîte.",
+      "Raphaël olha a caixa dele."
+     ],
+     [
+      "Elle est tellement pleine qu’elle ne ferme plus.",
+      "Está tão cheia que nem fecha mais."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bruit",
+    "pt": "barulho"
+   },
+   {
+    "t": "retraite",
+    "pt": "aposentadoria"
+   },
+   {
+    "t": "mot",
+    "pt": "bilhete"
+   },
+   {
+    "t": "boîte aux lettres",
+    "pt": "caixa de correio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Raphaël espera a vizinha?",
+    "o": [
+     "Quer reclamar do barulho",
+     "Quer convidá-la para uma festa",
+     "Quer pedir uma carta emprestada"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a vizinha comemorou?",
+    "o": [
+     "O aniversário de casamento",
+     "Um emprego novo",
+     "A aposentadoria dela"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Raphaël não sabia da festa?",
+    "o": [
+     "A vizinha esqueceu de convidá-lo",
+     "Ele não abre a caixa de correio",
+     "Ele estava viajando no sábado"
+    ],
+    "c": 1,
+    "onde": 20
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "cena",
+  "titulo": "La partie",
+  "titulo_pt": "A partida",
+  "lugar": "Troyes",
+  "nomes": [
+   "Damien"
+  ],
+  "vozes": {
+   "Damien": "m",
+   "collègue": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Damien boit un café avec une nouvelle collègue.",
+      "Damien toma um café com uma colega nova."
+     ],
+     [
+      "Il essaie de faire la conversation.",
+      "Ele tenta puxar conversa."
+     ]
+    ]
+   },
+   {
+    "q": "Damien",
+    "f": [
+     [
+      "Vous avez passé un bon week-end ?",
+      "Você teve um bom fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "collègue",
+    "f": [
+     [
+      "Oui.",
+      "Sim."
+     ]
+    ]
+   },
+   {
+    "q": "Damien",
+    "f": [
+     [
+      "Vous êtes restée à Troyes ?",
+      "Ficou em Troyes?"
+     ]
+    ]
+   },
+   {
+    "q": "collègue",
+    "f": [
+     [
+      "Non.",
+      "Não."
+     ]
+    ]
+   },
+   {
+    "q": "Damien",
+    "f": [
+     [
+      "Il a fait beau, hein ?",
+      "Fez um tempo bom, né?"
+     ]
+    ]
+   },
+   {
+    "q": "collègue",
+    "f": [
+     [
+      "Ça va.",
+      "Mais ou menos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Damien regarde sa tasse.",
+      "Damien olha para a xícara."
+     ],
+     [
+      "Puis il voit une boule en métal sur le porte-clés de la femme.",
+      "Aí ele vê uma bolinha de metal no chaveiro dela."
+     ]
+    ]
+   },
+   {
+    "q": "Damien",
+    "f": [
+     [
+      "Vous jouez à la pétanque ?",
+      "Você joga petanca?"
+     ]
+    ]
+   },
+   {
+    "q": "collègue",
+    "f": [
+     [
+      "Depuis que j’ai six ans !",
+      "Desde os seis anos!"
+     ],
+     [
+      "Dimanche, j’ai gagné le tournoi de Sainte-Savine contre douze hommes.",
+      "Domingo ganhei o torneio de Sainte-Savine contra doze homens."
+     ],
+     [
+      "Le dernier était furieux.",
+      "O último ficou furioso."
+     ],
+     [
+      "Il voulait recommencer !",
+      "Queria começar tudo de novo!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Elle parle pendant vingt minutes.",
+      "Ela fala durante vinte minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Damien",
+    "f": [
+     [
+      "Euh… vous voulez jouer samedi ?",
+      "Hum… você quer jogar no sábado?"
+     ]
+    ]
+   },
+   {
+    "q": "collègue",
+    "f": [
+     [
+      "D’accord.",
+      "Fechado."
+     ],
+     [
+      "Apportez de l’argent.",
+      "Leve dinheiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "boule",
+    "pt": "bolinha"
+   },
+   {
+    "t": "porte-clés",
+    "pt": "chaveiro"
+   },
+   {
+    "t": "pétanque",
+    "pt": "petanca"
+   },
+   {
+    "t": "tournoi",
+    "pt": "torneio"
+   },
+   {
+    "t": "apportez",
+    "pt": "leve"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Damien tenta fazer no começo?",
+    "o": [
+     "Vender um chaveiro para ela",
+     "Puxar conversa com a colega",
+     "Marcar uma reunião de trabalho"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Há quanto tempo a colega joga petanca?",
+    "o": [
+     "Desde os seis anos",
+     "Há doze anos",
+     "Desde o ano passado"
+    ],
+    "c": 0,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela manda o Damien levar dinheiro?",
+    "o": [
+     "O café de sábado é muito caro",
+     "O torneio cobra para assistir",
+     "Ela acha que vai ganhar dele"
+    ],
+    "c": 2,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "relato",
+  "titulo": "Vingt kilomètres",
+  "titulo_pt": "Vinte quilômetros",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Thérèse",
+   "Serge"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ce week-end, Serge et moi, on a voulu être sportifs.",
+      "Neste fim de semana, o Serge e eu quisemos ser esportistas."
+     ],
+     [
+      "Samedi matin, on a pris les vélos pour l’île de Ré.",
+      "Sábado de manhã, pegamos as bicicletas para a ilha de Ré."
+     ],
+     [
+      "Le pont est magnifique, mais il monte beaucoup.",
+      "A ponte é linda, mas sobe muito."
+     ],
+     [
+      "Et le vent venait de face.",
+      "E o vento vinha de frente."
+     ],
+     [
+      "Serge chantait au début.",
+      "O Serge cantava no começo."
+     ],
+     [
+      "Au milieu du pont, il ne chantait plus.",
+      "No meio da ponte, ele já não cantava."
+     ],
+     [
+      "À Saint-Martin, on a mangé des huîtres en regardant les bateaux.",
+      "Em Saint-Martin, comemos ostras olhando os barcos."
+     ],
+     [
+      "Puis Serge a dit qu’il avait mal aux jambes.",
+      "Depois o Serge disse que estava com dor nas pernas."
+     ],
+     [
+      "Il est rentré en bus avec son vélo.",
+      "Ele voltou de ônibus com a bicicleta."
+     ],
+     [
+      "Moi, j’ai dit : “Je rentre à vélo, évidemment.”",
+      "Eu disse: “Eu volto de bicicleta, é claro.”"
+     ],
+     [
+      "Je suis arrivée à la maison une heure après lui.",
+      "Cheguei em casa uma hora depois dele."
+     ],
+     [
+      "Il a dit : “Thérèse, tu es une championne” et il a préparé le dîner.",
+      "Ele disse: “Thérèse, você é uma campeã” e fez o jantar."
+     ],
+     [
+      "Il ne sait pas que j’ai pris le bus suivant.",
+      "Ele não sabe que eu peguei o ônibus seguinte."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vent",
+    "pt": "vento"
+   },
+   {
+    "t": "huîtres",
+    "pt": "ostras"
+   },
+   {
+    "t": "jambes",
+    "pt": "pernas"
+   },
+   {
+    "t": "évidemment",
+    "pt": "é claro"
+   },
+   {
+    "t": "suivant",
+    "pt": "seguinte"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o casal fez no fim de semana?",
+    "o": [
+     "Uma viagem de barco a outro país",
+     "Uma corrida a pé na cidade",
+     "Um passeio de bicicleta até uma ilha"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que eles comeram em Saint-Martin?",
+    "o": [
+     "Sardinhas",
+     "Ostras",
+     "Crepes"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é o segredo de quem conta a história?",
+    "o": [
+     "Ela também voltou de ônibus",
+     "Ela não sabe andar de bicicleta",
+     "Foi ela que preparou o jantar"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "mensagem",
+  "titulo": "Maman mène",
+  "titulo_pt": "A mãe conduz",
+  "lugar": "Bayonne",
+  "nomes": [
+   "Fabien",
+   "Apolline"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Coucou Apolline !",
+      "Oi, Apolline!"
+     ],
+     [
+      "Tu m’as demandé des nouvelles des parents.",
+      "Você me perguntou como vão os pais."
+     ],
+     [
+      "Je viens de passer le week-end chez eux, à Bayonne.",
+      "Acabei de passar o fim de semana na casa deles, em Bayonne."
+     ],
+     [
+      "Samedi, papa a mis une chemise neuve à cinq heures.",
+      "No sábado, o pai vestiu uma camisa nova às cinco horas."
+     ],
+     [
+      "Maman cherchait ses chaussures rouges.",
+      "A mãe procurava os sapatos vermelhos."
+     ],
+     [
+      "J’ai demandé où ils allaient.",
+      "Perguntei aonde eles iam."
+     ],
+     [
+      "Ils ont répondu : “Chercher du pain.”",
+      "Responderam: “Comprar pão.”"
+     ],
+     [
+      "En chaussures rouges !",
+      "De sapato vermelho!"
+     ],
+     [
+      "Alors je les ai suivis.",
+      "Então fui atrás deles."
+     ],
+     [
+      "Ils prennent des cours de tango près de la cathédrale !",
+      "Eles fazem aula de tango perto da catedral!"
+     ],
+     [
+      "J’ai regardé par la fenêtre.",
+      "Fiquei olhando pela janela."
+     ],
+     [
+      "Papa compte à voix haute et il regarde ses pieds.",
+      "O pai conta em voz alta e olha para os pés."
+     ],
+     [
+      "C’est maman qui mène.",
+      "Quem conduz é a mãe."
+     ],
+     [
+      "Ne dis rien, ils croient que personne ne sait.",
+      "Não fale nada, eles acham que ninguém sabe."
+     ],
+     [
+      "Bises, Fabien",
+      "Beijos, Fabien"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chaussures",
+    "pt": "sapatos"
+   },
+   {
+    "t": "suivis",
+    "pt": "fui atrás"
+   },
+   {
+    "t": "pieds",
+    "pt": "pés"
+   },
+   {
+    "t": "mène",
+    "pt": "conduz"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De que a mensagem trata?",
+    "o": [
+     "De um curso que Fabien vai fazer",
+     "Do fim de semana com os pais",
+     "De uma compra de sapatos"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que os pais disseram que iam fazer?",
+    "o": [
+     "Ir à catedral",
+     "Visitar a Apolline",
+     "Comprar pão"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Fabien desconfiou da resposta deles?",
+    "o": [
+     "Estavam arrumados demais para aquilo",
+     "A padaria já estava fechada",
+     "O pai não gosta de pão"
+    ],
+    "c": 0,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "aviso",
+  "titulo": "Règle du lundi",
+  "titulo_pt": "Regra de segunda-feira",
+  "lugar": "Nancy",
+  "nomes": [
+   "Ernest"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À tous les collègues :",
+      "A todos os colegas:"
+     ],
+     [
+      "Lundi dernier, notre ami Ernest a raconté sa randonnée dans les Vosges.",
+      "Na segunda passada, nosso amigo Ernest contou a caminhada dele nos Vosges."
+     ],
+     [
+      "L’histoire a duré quarante-cinq minutes.",
+      "A história durou quarenta e cinco minutos."
+     ],
+     [
+      "Il y avait la route, le parking, le sandwich et la météo.",
+      "Teve a estrada, o estacionamento, o sanduíche e a previsão do tempo."
+     ],
+     [
+      "Deux personnes ont raté une réunion.",
+      "Duas pessoas perderam uma reunião."
+     ],
+     [
+      "Le café était froid.",
+      "O café esfriou."
+     ],
+     [
+      "À partir d’aujourd’hui, pour parler du week-end :",
+      "A partir de hoje, para falar do fim de semana:"
+     ],
+     [
+      "1. Trois phrases au maximum.",
+      "1. Três frases no máximo."
+     ],
+     [
+      "2. Pas de photos de routes.",
+      "2. Nada de foto de estrada."
+     ],
+     [
+      "3. On a le droit de répondre “bien, et toi ?”.",
+      "3. É permitido responder “tudo bem, e o seu?”."
+     ],
+     [
+      "Merci pour votre compréhension.",
+      "Obrigado pela compreensão."
+     ],
+     [
+      "La machine à café",
+      "A máquina de café"
+     ],
+     [
+      "P.S. : Ernest, qu’est-ce qu’elle a fait, la chèvre ?",
+      "P.S.: Ernest, o que foi que a cabra fez?"
+     ],
+     [
+      "Tu t’es arrêté là.",
+      "Você parou bem aí."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "randonnée",
+    "pt": "caminhada"
+   },
+   {
+    "t": "raté",
+    "pt": "perderam"
+   },
+   {
+    "t": "météo",
+    "pt": "previsão do tempo"
+   },
+   {
+    "t": "chèvre",
+    "pt": "cabra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o aviso?",
+    "o": [
+     "Limitar as histórias de segunda-feira",
+     "Organizar uma caminhada em grupo",
+     "Trocar a máquina de café"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto durou a história do Ernest?",
+    "o": [
+     "Três minutos",
+     "Um fim de semana inteiro",
+     "Quarenta e cinco minutos"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o final mostra?",
+    "o": [
+     "Ninguém prestou atenção no Ernest",
+     "Alguém queria ouvir o resto da história",
+     "Ernest nunca fez a caminhada"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "fim-de-semana-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "fim-de-semana",
+  "genero": "dialogo",
+  "titulo": "À la cabane à sucre",
+  "titulo_pt": "Na cabana de açúcar",
+  "lugar": "Québec",
+  "nomes": [
+   "Olga",
+   "Ulysse"
+  ],
+  "vozes": {
+   "Olga": "f",
+   "Ulysse": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Olga",
+    "f": [
+     [
+      "Salut Ulysse !",
+      "Oi, Ulysse!"
+     ],
+     [
+      "T’as passé une belle fin de semaine ?",
+      "Passou um bom fim de semana?"
+     ]
+    ]
+   },
+   {
+    "q": "Ulysse",
+    "f": [
+     [
+      "Tranquille.",
+      "Tranquilo."
+     ],
+     [
+      "Je suis allé à la cabane à sucre avec mes beaux-parents.",
+      "Fui à cabana de açúcar com meus sogros."
+     ],
+     [
+      "J’ai mangé, j’ai souri, je suis rentré.",
+      "Comi, sorri, voltei."
+     ]
+    ]
+   },
+   {
+    "q": "Olga",
+    "f": [
+     [
+      "Quelle cabane ?",
+      "Qual cabana?"
+     ]
+    ]
+   },
+   {
+    "q": "Ulysse",
+    "f": [
+     [
+      "Celle de l’île d’Orléans, samedi midi.",
+      "A da ilha de Orléans, sábado ao meio-dia."
+     ]
+    ]
+   },
+   {
+    "q": "Olga",
+    "f": [
+     [
+      "Moi aussi, j’étais là !",
+      "Eu também estava lá!"
+     ],
+     [
+      "Il y avait tellement de monde.",
+      "Tinha tanta gente."
+     ],
+     [
+      "Est-ce que tu as vu le gars qui dansait ?",
+      "Você viu o cara que estava dançando?"
+     ]
+    ]
+   },
+   {
+    "q": "Ulysse",
+    "f": [
+     [
+      "Quel gars ?",
+      "Que cara?"
+     ]
+    ]
+   },
+   {
+    "q": "Olga",
+    "f": [
+     [
+      "Il était debout sur une table, avec un violoneux à côté.",
+      "Ele estava em pé numa mesa, com um rabequeiro do lado."
+     ],
+     [
+      "Il avait une cuillère dans chaque main.",
+      "Tinha uma colher em cada mão."
+     ],
+     [
+      "Sa belle-mère applaudissait plus fort que tout le monde.",
+      "A sogra dele batia palma mais forte que todo mundo."
+     ]
+    ]
+   },
+   {
+    "q": "Ulysse",
+    "f": [
+     [
+      "Tu as filmé ?",
+      "Você filmou?"
+     ]
+    ]
+   },
+   {
+    "q": "Olga",
+    "f": [
+     [
+      "Seulement deux minutes.",
+      "Só dois minutos."
+     ],
+     [
+      "Pourquoi, tu le connais ?",
+      "Por quê, você conhece ele?"
+     ]
+    ]
+   },
+   {
+    "q": "Ulysse",
+    "f": [
+     [
+      "Un peu.",
+      "Um pouco."
+     ],
+     [
+      "Je t’offre le café pendant un mois si tu effaces.",
+      "Te pago café por um mês se você apagar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cabane à sucre",
+    "pt": "cabana de açúcar"
+   },
+   {
+    "t": "beaux-parents",
+    "pt": "sogros"
+   },
+   {
+    "t": "gars",
+    "pt": "cara"
+   },
+   {
+    "t": "violoneux",
+    "pt": "rabequeiro"
+   },
+   {
+    "t": "effaces",
+    "pt": "apagar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que Olga e Ulysse conversam?",
+    "o": [
+     "Sobre um curso de dança no trabalho",
+     "Sobre o que fizeram no fim de semana",
+     "Sobre a compra de uma cabana"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o homem que dançava tinha nas mãos?",
+    "o": [
+     "Uma colher em cada uma",
+     "Um violino e um copo",
+     "O celular da sogra"
+    ],
+    "c": 0,
+    "onde": 12
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Ulysse quer que a Olga apague o vídeo?",
+    "o": [
+     "A sogra dele não gosta de fotos",
+     "Ele não podia ir à cabana",
+     "O homem que dançava era ele"
+    ],
+    "c": 2,
+    "onde": 18
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-01",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Le film d’hier",
+  "titulo_pt": "O filme de ontem",
+  "lugar": "Marseille",
+  "nomes": [
+   "Norbert"
+  ],
+  "vozes": {
+   "femme": "f",
+   "Norbert": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "femme",
+    "f": [
+     [
+      "Tu es rentré tard, hier soir.",
+      "Você voltou tarde ontem à noite."
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Oui, j’ai travaillé jusqu’à dix heures.",
+      "Pois é, trabalhei até as dez."
+     ],
+     [
+      "On avait un gros problème au garage.",
+      "A gente estava com um problemão na oficina."
+     ]
+    ]
+   },
+   {
+    "q": "femme",
+    "f": [
+     [
+      "Pauvre toi.",
+      "Coitado de você."
+     ],
+     [
+      "Et ton ticket de cinéma, il travaillait aussi ?",
+      "E o seu ingresso de cinema, também estava trabalhando?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Elle pose le ticket sur la table.",
+      "Ela põe o ingresso na mesa."
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Bon… je suis allé au cinéma.",
+      "Tá… eu fui ao cinema."
+     ]
+    ]
+   },
+   {
+    "q": "femme",
+    "f": [
+     [
+      "Voir quoi ?",
+      "Ver o quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Le film italien.",
+      "O filme italiano."
+     ]
+    ]
+   },
+   {
+    "q": "femme",
+    "f": [
+     [
+      "Notre film ?",
+      "O nosso filme?"
+     ],
+     [
+      "Celui qu’on attendait depuis trois mois ?",
+      "Aquele que a gente estava esperando há três meses?"
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Je passais devant, la séance commençait…",
+      "Eu ia passando na frente, a sessão estava começando…"
+     ],
+     [
+      "Mais je te jure, je n’ai rien vu.",
+      "Mas eu juro, não vi nada."
+     ]
+    ]
+   },
+   {
+    "q": "femme",
+    "f": [
+     [
+      "Comment ça, rien ?",
+      "Como assim, nada?"
+     ]
+    ]
+   },
+   {
+    "q": "Norbert",
+    "f": [
+     [
+      "Je me suis endormi dès le générique.",
+      "Peguei no sono já nos créditos de abertura."
+     ],
+     [
+      "C’est le monsieur du ménage qui m’a réveillé.",
+      "Quem me acordou foi o moço da limpeza."
+     ]
+    ]
+   },
+   {
+    "q": "femme",
+    "f": [
+     [
+      "Alors ce soir, tu viens avec moi.",
+      "Então hoje você vai comigo."
+     ],
+     [
+      "Et tu payes les deux places.",
+      "E paga os dois ingressos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "garage",
+    "pt": "oficina"
+   },
+   {
+    "t": "séance",
+    "pt": "sessão"
+   },
+   {
+    "t": "générique",
+    "pt": "créditos"
+   },
+   {
+    "t": "ménage",
+    "pt": "limpeza"
+   },
+   {
+    "t": "places",
+    "pt": "ingressos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que o casal conversa?",
+    "o": [
+     "O carro que quebrou na rua",
+     "Um filme que eles viram juntos",
+     "O que o Norbert fez ontem à noite"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a mulher põe na mesa?",
+    "o": [
+     "A conta da oficina",
+     "Um ingresso de cinema",
+     "Uma foto da oficina"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Norbert não sabe como é o filme?",
+    "o": [
+     "Dormiu logo no começo",
+     "Saiu antes para trabalhar",
+     "Entrou na sala errada"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-02",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Le fromage",
+  "titulo_pt": "O queijo",
+  "lugar": "Troyes",
+  "nomes": [
+   "Lucie",
+   "Alban"
+  ],
+  "vozes": {
+   "Lucie": "f",
+   "Alban": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Alban, qui a mangé le chaource ?",
+      "Alban, quem comeu o queijo chaource?"
+     ],
+     [
+      "Il était entier hier matin.",
+      "Ontem de manhã ele estava inteiro."
+     ]
+    ]
+   },
+   {
+    "q": "Alban",
+    "f": [
+     [
+      "Pas moi !",
+      "Eu não!"
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Qu’est-ce que tu as fait hier ?",
+      "O que você fez ontem?"
+     ]
+    ]
+   },
+   {
+    "q": "Alban",
+    "f": [
+     [
+      "J’ai eu cours jusqu’à midi.",
+      "Tive aula até meio-dia."
+     ],
+     [
+      "Après, j’ai mangé une soupe à la fac.",
+      "Depois tomei uma sopa na faculdade."
+     ],
+     [
+      "L’après-midi, j’étais à la bibliothèque.",
+      "À tarde eu estava na biblioteca."
+     ],
+     [
+      "Et toi ?",
+      "E você?"
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Moi, j’ai travaillé à la pharmacie toute la journée.",
+      "Eu trabalhei na farmácia o dia inteiro."
+     ],
+     [
+      "Je suis rentrée à huit heures.",
+      "Cheguei às oito."
+     ]
+    ]
+   },
+   {
+    "q": "Alban",
+    "f": [
+     [
+      "Alors c’est Norbert.",
+      "Então foi o Norbert."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Norbert est chez ses parents depuis lundi.",
+      "O Norbert está na casa dos pais desde segunda."
+     ]
+    ]
+   },
+   {
+    "q": "Alban",
+    "f": [
+     [
+      "Attends…",
+      "Espera…"
+     ],
+     [
+      "Hier, il y avait quelqu’un à la maison.",
+      "Ontem tinha alguém em casa."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "Le plombier !",
+      "O encanador!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sous l’évier, qui ne coule plus, il y a un papier.",
+      "Embaixo da pia, que já não vaza, tem um papel."
+     ],
+     [
+      "Lucie le lit à voix haute.",
+      "Lucie lê em voz alta."
+     ]
+    ]
+   },
+   {
+    "q": "Lucie",
+    "f": [
+     [
+      "“Fuite réparée. Très bon, le fromage.”",
+      "“Vazamento consertado. Muito bom, o queijo.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "entier",
+    "pt": "inteiro"
+   },
+   {
+    "t": "évier",
+    "pt": "pia"
+   },
+   {
+    "t": "coule",
+    "pt": "vaza"
+   },
+   {
+    "t": "fuite",
+    "pt": "vazamento"
+   },
+   {
+    "t": "plombier",
+    "pt": "encanador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Lucie quer descobrir?",
+    "o": [
+     "Quem quebrou a pia",
+     "Quem comeu o queijo",
+     "Onde está o Norbert"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o Alban passou a tarde de ontem?",
+    "o": [
+     "Na farmácia",
+     "Na casa dos pais",
+     "Na biblioteca"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem comeu o queijo?",
+    "o": [
+     "O encanador",
+     "O Norbert",
+     "A própria Lucie"
+    ],
+    "c": 0,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-03",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "dialogo",
+  "titulo": "Jusqu’au bout de la ligne",
+  "titulo_pt": "Até o fim da linha",
+  "lugar": "Nancy",
+  "nomes": [
+   "Joachim",
+   "Apolline"
+  ],
+  "vozes": {
+   "Apolline": "f",
+   "Joachim": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Apolline",
+    "f": [
+     [
+      "Papy, tu as fait quoi hier ?",
+      "Vô, o que você fez ontem?"
+     ],
+     [
+      "J’ai sonné deux fois chez toi.",
+      "Toquei a campainha da sua casa duas vezes."
+     ]
+    ]
+   },
+   {
+    "q": "Joachim",
+    "f": [
+     [
+      "J’ai pris le bus jusqu’au bout de la ligne.",
+      "Peguei o ônibus até o fim da linha."
+     ]
+    ]
+   },
+   {
+    "q": "Apolline",
+    "f": [
+     [
+      "Pour aller où ?",
+      "Para ir aonde?"
+     ]
+    ]
+   },
+   {
+    "q": "Joachim",
+    "f": [
+     [
+      "Nulle part.",
+      "Lugar nenhum."
+     ],
+     [
+      "J’habite à Nancy depuis cinquante ans et je n’ai jamais vu le terminus.",
+      "Moro em Nancy há cinquenta anos e nunca tinha visto o ponto final."
+     ]
+    ]
+   },
+   {
+    "q": "Apolline",
+    "f": [
+     [
+      "Et c’était comment ?",
+      "E como era?"
+     ]
+    ]
+   },
+   {
+    "q": "Joachim",
+    "f": [
+     [
+      "Il y avait un parking et une boulangerie fermée.",
+      "Tinha um estacionamento e uma padaria fechada."
+     ]
+    ]
+   },
+   {
+    "q": "Apolline",
+    "f": [
+     [
+      "Super…",
+      "Que maravilha…"
+     ],
+     [
+      "Tu es rentré tout de suite ?",
+      "Você voltou em seguida?"
+     ]
+    ]
+   },
+   {
+    "q": "Joachim",
+    "f": [
+     [
+      "Non.",
+      "Não."
+     ],
+     [
+      "Une dame attendait sur le banc.",
+      "Uma senhora estava esperando no banco."
+     ],
+     [
+      "Elle aussi, elle venait voir le terminus.",
+      "Ela também tinha ido ver o ponto final."
+     ],
+     [
+      "On a parlé, on a partagé sa pomme.",
+      "A gente conversou, dividiu a maçã dela."
+     ],
+     [
+      "Le bus est passé trois fois.",
+      "O ônibus passou três vezes."
+     ]
+    ]
+   },
+   {
+    "q": "Apolline",
+    "f": [
+     [
+      "Et vous allez vous revoir ?",
+      "E vocês vão se ver de novo?"
+     ]
+    ]
+   },
+   {
+    "q": "Joachim",
+    "f": [
+     [
+      "Demain, on prend l’autre ligne.",
+      "Amanhã a gente pega a outra linha."
+     ],
+     [
+      "Jusqu’au bout.",
+      "Até o fim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "papy",
+    "pt": "vô"
+   },
+   {
+    "t": "sonné",
+    "pt": "toquei a campainha"
+   },
+   {
+    "t": "nulle part",
+    "pt": "lugar nenhum"
+   },
+   {
+    "t": "banc",
+    "pt": "banco"
+   },
+   {
+    "t": "partagé",
+    "pt": "dividiu"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o avô conta para a Apolline?",
+    "o": [
+     "Um passeio de ônibus sem destino",
+     "Uma ida à padaria do bairro",
+     "Uma visita a um hospital"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que tinha no fim da linha?",
+    "o": [
+     "Um parque cheio de gente",
+     "Uma feira de maçãs",
+     "Um estacionamento e uma padaria fechada"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o passeio trouxe para o Joachim?",
+    "o": [
+     "Um emprego de motorista",
+     "Uma nova companhia para passear",
+     "Uma casa perto do terminal"
+    ],
+    "c": 1,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-04",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "Le dernier bateau",
+  "titulo_pt": "O último barco",
+  "lugar": "La Rochelle",
+  "nomes": [
+   "Valérie"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Désolée, je n’ai pas répondu à vos messages hier.",
+      "Desculpem, não respondi às mensagens de vocês ontem."
+     ],
+     [
+      "Je vous explique.",
+      "Vou explicar."
+     ],
+     [
+      "Après le déjeuner, j’ai pris le bateau pour l’île d’Aix.",
+      "Depois do almoço, peguei o barco para a ilha de Aix."
+     ],
+     [
+      "Je voulais marcher une heure, pas plus.",
+      "Eu queria caminhar uma hora, não mais que isso."
+     ],
+     [
+      "L’île est petite et il n’y a pas de voitures.",
+      "A ilha é pequena e não tem carro."
+     ],
+     [
+      "J’ai fait le tour, puis j’ai dormi sur la plage.",
+      "Dei a volta nela e depois dormi na praia."
+     ],
+     [
+      "Quand je me suis réveillée, il n’y avait plus de bateau.",
+      "Quando acordei, não tinha mais barco."
+     ],
+     [
+      "Mon téléphone n’avait plus de batterie.",
+      "Meu celular estava sem bateria."
+     ],
+     [
+      "La femme qui vend les billets fermait son guichet.",
+      "A mulher que vende as passagens estava fechando o guichê."
+     ],
+     [
+      "Elle m’a regardée et elle a dit : “Encore une !”",
+      "Ela olhou para mim e disse: “Mais uma!”"
+     ],
+     [
+      "J’ai dormi chez elle, sur le canapé.",
+      "Dormi na casa dela, no sofá."
+     ],
+     [
+      "On a mangé des moules et joué aux cartes.",
+      "A gente comeu mexilhão e jogou baralho."
+     ],
+     [
+      "Elle triche et elle ronfle.",
+      "Ela trapaceia e ronca."
+     ],
+     [
+      "J’y retourne en juin.",
+      "Vou voltar lá em junho."
+     ],
+     [
+      "Signé : Valérie, du bureau 12",
+      "Assinado: Valérie, da sala 12"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "guichet",
+    "pt": "guichê"
+   },
+   {
+    "t": "moules",
+    "pt": "mexilhão"
+   },
+   {
+    "t": "canapé",
+    "pt": "sofá"
+   },
+   {
+    "t": "triche",
+    "pt": "trapaceia"
+   },
+   {
+    "t": "ronfle",
+    "pt": "ronca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Valérie explica aos colegas?",
+    "o": [
+     "Por que vai tirar férias",
+     "Por que não respondeu ontem",
+     "Por que mudou de sala"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde a Valérie dormiu à noite?",
+    "o": [
+     "No sofá da vendedora de passagens",
+     "Na praia, até o outro dia",
+     "Num hotel perto do porto"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a Valérie pensa de ter perdido o barco?",
+    "o": [
+     "Ficou brava com a vendedora",
+     "Nunca mais quer ver a ilha",
+     "Gostou e quer voltar à ilha"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-05",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "relato",
+  "titulo": "Une seule boîte",
+  "titulo_pt": "Uma caixa só",
+  "lugar": "Bayonne",
+  "nomes": [
+   "Renée"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hier, ma belle-mère venait dîner.",
+      "Ontem minha sogra vinha jantar."
+     ],
+     [
+      "Elle adore le chocolat de Bayonne.",
+      "Ela adora o chocolate de Bayonne."
+     ],
+     [
+      "À quatre heures, je suis allée en acheter une belle boîte.",
+      "Às quatro horas, fui comprar uma caixa bonita."
+     ],
+     [
+      "Dans le bus, je l’ai ouverte pour vérifier.",
+      "No ônibus, abri para conferir."
+     ],
+     [
+      "Le premier chocolat était au piment d’Espelette.",
+      "O primeiro chocolate era de pimenta de Espelette."
+     ],
+     [
+      "Très bon.",
+      "Muito bom."
+     ],
+     [
+      "Au troisième arrêt, la boîte était vide.",
+      "No terceiro ponto, a caixa estava vazia."
+     ],
+     [
+      "Je suis descendue et je suis retournée au magasin.",
+      "Desci e voltei à loja."
+     ],
+     [
+      "La vendeuse n’a rien dit.",
+      "A vendedora não disse nada."
+     ],
+     [
+      "La deuxième boîte a tenu jusqu’à la rivière.",
+      "A segunda caixa durou até o rio."
+     ],
+     [
+      "La troisième fois, la vendeuse a mis la boîte dans un sac et l’a fermé avec du scotch.",
+      "Na terceira vez, a vendedora pôs a caixa numa sacola e fechou com fita adesiva."
+     ],
+     [
+      "Le soir, j’ai offert la boîte à ma belle-mère.",
+      "À noite, dei a caixa para a minha sogra."
+     ],
+     [
+      "Elle a dit : “Une seule ? D’habitude, Renée, tu es plus généreuse.”",
+      "Ela disse: “Uma só? Você costuma ser mais generosa, Renée.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "piment",
+    "pt": "pimenta"
+   },
+   {
+    "t": "arrêt",
+    "pt": "ponto"
+   },
+   {
+    "t": "vide",
+    "pt": "vazia"
+   },
+   {
+    "t": "scotch",
+    "pt": "fita adesiva"
+   },
+   {
+    "t": "belle-mère",
+    "pt": "sogra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu ontem com a narradora?",
+    "o": [
+     "Perdeu o presente no ônibus",
+     "Esqueceu de comprar o presente",
+     "Comeu o presente antes de entregar"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como a vendedora fechou a sacola na terceira vez?",
+    "o": [
+     "Com um laço vermelho",
+     "Com fita adesiva",
+     "Com um cadeado"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o comentário da sogra é engraçado?",
+    "o": [
+     "A narradora já tinha comprado três caixas",
+     "A sogra não gosta nada de chocolate",
+     "A caixa era a maior da loja"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-06",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "mensagem",
+  "titulo": "Ton chat va bien",
+  "titulo_pt": "Seu gato está bem",
+  "lugar": "Marseille",
+  "nomes": [
+   "Capucine",
+   "Olivier"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Olivier !",
+      "Oi, Olivier!"
+     ],
+     [
+      "Hier, tout s’est bien passé avec le chat.",
+      "Ontem correu tudo bem com o gato."
+     ],
+     [
+      "Je suis montée chez toi vers sept heures.",
+      "Subi na sua casa lá pelas sete."
+     ],
+     [
+      "Il attendait sur le balcon, devant la porte vitrée.",
+      "Ele estava esperando na varanda, na frente da porta de vidro."
+     ],
+     [
+      "J’ai ouvert et il est entré tout de suite.",
+      "Abri e ele entrou na mesma hora."
+     ],
+     [
+      "Il a mangé deux boîtes de thon.",
+      "Comeu duas latas de atum."
+     ],
+     [
+      "Il mourait de faim !",
+      "Estava morrendo de fome!"
+     ],
+     [
+      "Puis il a dormi sur ton lit, sur ton oreiller.",
+      "Depois dormiu na sua cama, em cima do seu travesseiro."
+     ],
+     [
+      "Il a l’air très à l’aise chez toi.",
+      "Ele parece muito à vontade aí."
+     ],
+     [
+      "J’ai entendu des miaulements dans le placard, mais c’est sûrement le voisin.",
+      "Ouvi miados dentro do armário, mas com certeza é do vizinho."
+     ],
+     [
+      "Une petite question, comme ça :",
+      "Uma perguntinha, só por curiosidade:"
+     ],
+     [
+      "ton chat est bien noir, avec une oreille abîmée ?",
+      "o seu gato é preto mesmo, com uma orelha machucada?"
+     ],
+     [
+      "Réponds vite.",
+      "Responda logo."
+     ],
+     [
+      "Capucine",
+      "Capucine"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "oreiller",
+    "pt": "travesseiro"
+   },
+   {
+    "t": "à l’aise",
+    "pt": "à vontade"
+   },
+   {
+    "t": "placard",
+    "pt": "armário"
+   },
+   {
+    "t": "abîmée",
+    "pt": "machucada"
+   },
+   {
+    "t": "thon",
+    "pt": "atum"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que tarefa a Capucine tinha ontem?",
+    "o": [
+     "Consertar a porta da varanda",
+     "Cuidar do gato do Olivier",
+     "Comprar um gato para o Olivier"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o gato comeu?",
+    "o": [
+     "O jantar do vizinho",
+     "Uma caixa de ração",
+     "Duas latas de atum"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que provavelmente aconteceu?",
+    "o": [
+     "Ela alimentou o gato errado",
+     "O gato do Olivier fugiu pela rua",
+     "O vizinho levou o armário"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-07",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "aviso",
+  "titulo": "Ascenseur réparé",
+  "titulo_pt": "Elevador consertado",
+  "lugar": "Troyes",
+  "nomes": [
+   "César"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Information aux habitants du 4, rue des Tanneurs.",
+      "Informação aos moradores do número 4 da rua des Tanneurs."
+     ],
+     [
+      "Hier à dix heures, le technicien est venu réparer l’ascenseur.",
+      "Ontem às dez horas, o técnico veio consertar o elevador."
+     ],
+     [
+      "Il a travaillé jusqu’à midi, puis il est parti déjeuner.",
+      "Trabalhou até meio-dia e depois saiu para almoçar."
+     ],
+     [
+      "Il n’a pas vu monsieur César, du cinquième.",
+      "Ele não viu o senhor César, do quinto andar."
+     ],
+     [
+      "Monsieur César venait d’entrer avec ses courses.",
+      "O senhor César tinha acabado de entrar com as compras."
+     ],
+     [
+      "Il est resté entre deux étages pendant deux heures.",
+      "Ele ficou parado entre dois andares durante duas horas."
+     ],
+     [
+      "Nous lui présentons nos excuses.",
+      "Pedimos desculpas a ele."
+     ],
+     [
+      "Il nous demande de préciser qu’il va bien.",
+      "Ele pede que a gente informe que está bem."
+     ],
+     [
+      "Il avait une baguette, du jambon et un journal.",
+      "Ele estava com uma baguete, presunto e um jornal."
+     ],
+     [
+      "Il dit que c’était son meilleur déjeuner de la semaine.",
+      "Ele diz que foi o melhor almoço da semana."
+     ],
+     [
+      "L’ascenseur fonctionne à nouveau.",
+      "O elevador voltou a funcionar."
+     ],
+     [
+      "Le bouton d’alarme aussi :",
+      "O botão de alarme também:"
+     ],
+     [
+      "monsieur César, vous pouviez appuyer.",
+      "senhor César, o senhor podia ter apertado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ascenseur",
+    "pt": "elevador"
+   },
+   {
+    "t": "courses",
+    "pt": "compras"
+   },
+   {
+    "t": "étages",
+    "pt": "andares"
+   },
+   {
+    "t": "jambon",
+    "pt": "presunto"
+   },
+   {
+    "t": "appuyer",
+    "pt": "ter apertado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que aconteceu ontem no prédio?",
+    "o": [
+     "Um morador ficou preso no elevador",
+     "Um técnico levou as compras de alguém",
+     "O prédio ficou sem luz à tarde"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o senhor César tinha com ele?",
+    "o": [
+     "Uma sopa e um livro",
+     "Só as chaves de casa",
+     "Pão, presunto e um jornal"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a última frase dá a entender?",
+    "o": [
+     "O alarme também está quebrado",
+     "Ele não se apressou para sair",
+     "Ele não mora naquele prédio"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "ontem-a2-08",
+  "nivel": "A2",
+  "tema": "gente",
+  "capacidade": "ontem",
+  "genero": "diario",
+  "titulo": "Journée de repos",
+  "titulo_pt": "Dia de descanso",
+  "lugar": "Annecy",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mardi soir.",
+      "Terça à noite."
+     ],
+     [
+      "Hier, j’ai décidé de ne rien faire aujourd’hui.",
+      "Ontem decidi não fazer nada hoje."
+     ],
+     [
+      "Je suis à la retraite depuis lundi, il faut apprendre.",
+      "Estou aposentado desde segunda, preciso aprender."
+     ],
+     [
+      "Ce matin, je suis resté au lit jusqu’à six heures et quart.",
+      "Hoje de manhã fiquei na cama até as seis e quinze."
+     ],
+     [
+      "Après, j’ai seulement réparé la chaise.",
+      "Depois só consertei a cadeira."
+     ],
+     [
+      "Puis j’ai lavé les rideaux, parce qu’ils étaient là.",
+      "Aí lavei as cortinas, porque elas estavam ali."
+     ],
+     [
+      "À midi, je me suis assis devant le lac.",
+      "Ao meio-dia, sentei de frente para o lago."
+     ],
+     [
+      "C’était très calme.",
+      "Estava muito calmo."
+     ],
+     [
+      "J’ai tenu sept minutes.",
+      "Aguentei sete minutos."
+     ],
+     [
+      "Ensuite, j’ai aidé un voisin à porter un frigo.",
+      "Em seguida ajudei um vizinho a carregar uma geladeira."
+     ],
+     [
+      "J’ai classé les vis par taille.",
+      "Separei os parafusos por tamanho."
+     ],
+     [
+      "Ma femme est rentrée et elle a demandé : “Tu as passé une bonne journée ?”",
+      "Minha mulher chegou e perguntou: “Teve um bom dia?”"
+     ],
+     [
+      "J’ai dit : “Très reposante.”",
+      "Eu disse: “Muito relaxante.”"
+     ],
+     [
+      "Demain, je recommence à ne rien faire, mais dès cinq heures.",
+      "Amanhã recomeço a não fazer nada, mas a partir das cinco."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "retraite",
+    "pt": "aposentadoria"
+   },
+   {
+    "t": "rideaux",
+    "pt": "cortinas"
+   },
+   {
+    "t": "tenu",
+    "pt": "aguentei"
+   },
+   {
+    "t": "vis",
+    "pt": "parafusos"
+   },
+   {
+    "t": "frigo",
+    "pt": "geladeira"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o narrador queria fazer hoje?",
+    "o": [
+     "Procurar um emprego novo",
+     "Ficar sem fazer nada",
+     "Viajar com a mulher"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo ele ficou parado diante do lago?",
+    "o": [
+     "Sete minutos",
+     "Seis horas",
+     "A tarde toda"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como foi na verdade o dia dele?",
+    "o": [
+     "De muito sono",
+     "Calmo do começo ao fim",
+     "Cheio de tarefas"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ }
+]
