@@ -19,6 +19,11 @@ export const materias = {
   /** já foi lida uma vez: antes disso, a lista vazia não quer dizer "nenhuma" */
   get pronto() { return pronto; },
   achar: (id: string | null | undefined): Materia | null => lista.find((m) => m.id === id) ?? null,
+  /** a matéria em que este baralho está, em qualquer altura */
+  doBaralho: (id: number | null | undefined): Materia | null => {
+    const tem = (b: Baralho): boolean => b.id === id || b.filhos.some(tem);
+    return (id && lista.find((m) => m.partes.some((p) => p.id === id || tem(p.baralho)))) || null;
+  },
 };
 
 /** O nome curto de um baralho, pelo número. */
@@ -28,10 +33,10 @@ export function nomeDoBaralho(id: number): string | null {
   return null;
 }
 
-/** A matéria em que este baralho está, em qualquer altura. */
+/** O mesmo, para um baralho que pode ter acabado de nascer: lê de novo antes. */
 export async function materiaDoBaralho(id: number): Promise<Materia | null> {
-  const tem = (b: Baralho): boolean => b.id === id || b.filhos.some(tem);
-  return (await lerMaterias()).find((m) => m.partes.some((p) => p.id === id || tem(p.baralho))) ?? null;
+  await lerMaterias();
+  return materias.doBaralho(id);
 }
 
 /** Lê de novo. `arvore`: os baralhos, para quem acabou de pedi-los ao núcleo. */

@@ -42,12 +42,15 @@
   }
   $effect(() => localStorage.setItem(PREF, JSON.stringify($state.snapshot(pref))));
 
+  /** os novos do dia, que o Hoje conta e a escuta não: a tela diz por que o número é menor */
+  let novosFora = $state(0);
   async function carregar() {
     carregando = true;
     terminou = false;
     i = 0;
     // "De hoje" é a mesma conta do Hoje (lib/conta.ts), sem os novos, que ainda não foram vistos
-    const limite = modo !== "vencidos" ? 80 : await quantoHoje().then(({ conta }) => Math.max(1, conta.total - conta.novos)).catch(() => 80);
+    novosFora = 0;
+    const limite = modo !== "vencidos" ? 80 : await quantoHoje().then(({ conta }) => { novosFora = conta.novos; return Math.max(1, conta.total - conta.novos); }).catch(() => 80);
     const vieram = (await nucleo.filaEscuta(modo, limite).catch(() => ({ cartoes: [] as Item[] }))).cartoes;
     donos = await linguaDe(vieram.flatMap((x) => (x.baralho === undefined ? [] : [x.baralho]))).catch(() => new Map());
     itens = vieram;
@@ -216,13 +219,14 @@
         {#if modo !== "revisados"}<button class="v-contorno" onclick={() => { modo = "revisados"; carregar(); }}>Ouvir os estudados</button>{/if}
       </div>
     {:else}
+      {#if novosFora && modo === "vencidos" && !tocando && !i}<p class="v-apoio">{novosFora === 1 ? "O cartão novo entra" : `Os ${novosFora} novos entram`} depois da primeira resposta.</p>{/if}
       {#if semVoz.length}<p class="v-apoio" role="alert">Este aparelho não tem voz para {semVoz.join(", ")}. {ondeInstalarVoz()}</p>{/if}
       <!-- a frase é a frente; na resposta o verso desliza por cima, no tempo da voz -->
       <Mesa outro={fase === "resposta" && !terminou} tempo={fase === "pausa" ? 0 : 1}>
         {#snippet frente()}
           {#if terminou}
             <p class="v-frase">Fim da fila</p>
-            <p class="v-traducao">{esquecidos.length ? `${esquecidos.length} ${esquecidos.length === 1 ? "cartão ganhou" : "cartões ganharam"} a bandeira vermelha, para você rever em Baralhos.` : "Nenhum cartão marcado para rever."}</p>
+            <p class="v-traducao">{esquecidos.length ? `${esquecidos.length} ${esquecidos.length === 1 ? "cartão ganhou" : "cartões ganharam"} a bandeira vermelha, para você rever em Matérias.` : "Nenhum cartão marcado para rever."}</p>
           {:else}
             <p class="v-rot">{fase === "pausa" ? (pref.ordem === "pt-en" ? `Diga ${nomeDaVez ? `em ${nomeDaVez}` : "a resposta"}` : "Lembre e repita") : fase === "frase" ? "Ouça" : "Frase"}</p>
             <p class="v-frase" aria-live="polite" lang={marcaDe(ladosAtuais[0])}>{textoFalado(ladosAtuais[0])}</p>

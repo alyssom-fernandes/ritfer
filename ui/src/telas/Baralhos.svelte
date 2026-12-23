@@ -120,6 +120,8 @@
     void quantoHoje().then((h) => (peloPlano = h.conta.plano ? h.total : null)).catch(() => {});
   }
   let peloPlano = $state<number | null>(null);
+  /** com o plano, o dia é menor que o que há aqui: o botão diz de onde é o número dele */
+  const rotuloEstudar = $derived.by(() => abrindo !== null ? "Abrindo…" : `Estudar ${peloPlano !== null && paraEstudar > 1 ? `os ${numero.format(paraEstudar)} daqui` : numero.format(paraEstudar)}`);
   // a árvore e os resultados se atualizam sem perder a rolagem, a busca nem a seleção
   let visto = untrack(() => mudou);
   $effect(() => {
@@ -871,10 +873,10 @@
       <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos cartões, com a sintaxe do Anki"
         placeholder="Buscar em {assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "todos os cartões"}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown={teclaBusca} />
       <span class="quantos" role="status">{!busca ? "" : selecionados.size > 1 ? `${numero.format(selecionados.size)} de ${numero.format(busca.total)}` : plural(busca.total, busca.por === "nota" ? "nota" : "cartão", busca.por === "nota" ? "notas" : "cartões")}</span>
-      {#if paraEstudar}<button class="v-grande" disabled={abrindo !== null} onclick={estudarDaqui}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(paraEstudar)}`}</button>{/if}
+      {#if paraEstudar}<button class="v-grande" disabled={abrindo !== null} onclick={estudarDaqui}>{rotuloEstudar}</button>{/if}
       {#if atual}<button class="mais-materia" onclick={abrirMais} aria-haspopup="dialog" aria-label="Opções de {aqui}"><Icone nome="pontos" tamanho={22} /></button>{/if}
     </div>
-    {#if peloPlano !== null}<p class="v-apoio">Pelo seu plano de atrasados, hoje são {plural(peloPlano, "cartão", "cartões")}.</p>{/if}
+    {#if peloPlano !== null}<p class="v-apoio">O plano de hoje pede {plural(peloPlano, "cartão", "cartões")}, somando as matérias.</p>{/if}
     {#if erroEstudo || erroAcao || erroMais}<p class="v-erro" role="alert">{erroEstudo || erroAcao || erroMais}</p>{/if}
     {#if incompleta}
       <div class="vazio"><strong>Falta completar <code>{incompleta}</code></strong><p>Depois dos dois pontos vem o nome, sem espaço.</p></div>
@@ -1010,7 +1012,7 @@
     {#if comAbas}{@render abas()}{/if}
     {#if atual?.partes.length}
       <div class="comeco">
-        {#if paraEstudar}<button class="v-grande estudar" disabled={abrindo !== null} onclick={estudarDaqui}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(paraEstudar)}`}</button>
+        {#if paraEstudar}<button class="v-grande estudar" disabled={abrindo !== null} onclick={estudarDaqui}>{rotuloEstudar}</button>
         {:else}<p class="v-apoio">{assunto ? comoEsta(assunto) : comoVai(atual)}</p>{/if}
         <button class="mais-materia" onclick={abrirMais} aria-haspopup="dialog" aria-label="Opções de {aqui}"><Icone nome="pontos" tamanho={22} /></button>
       </div>
@@ -1022,7 +1024,7 @@
       {/if}
     {/if}
     {#if !materia || atual?.partes.length}<button class="v-busca falsa" onclick={() => abrirBusca()}>{aqui ? `Buscar em ${aqui}` : "Buscar nos seus cartões"} <kbd>B</kbd></button>{/if}
-    {#if peloPlano !== null}<p class="v-apoio">Pelo seu plano de atrasados, hoje são {plural(peloPlano, "cartão", "cartões")}.</p>{/if}
+    {#if peloPlano !== null}<p class="v-apoio">O plano de hoje pede {plural(peloPlano, "cartão", "cartões")}, somando as matérias.</p>{/if}
     {#if erroBaralhos}
       <p class="v-erro" role="alert"><strong>Os baralhos não abriram</strong> {erroBaralhos}</p>
     {:else if carregado}

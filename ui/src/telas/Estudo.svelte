@@ -126,6 +126,8 @@
   const PRONTO = "pronto";
   const intervalo = (c: Cartao, i: number) => (origem === "prova" && /^\(|^$/.test(c.rotulos[i] ?? "") ? PRONTO : c.rotulos[i] ?? "");
   const idDoDia = untrack(() => (origem === "prova" ? `prova-${parte}` : materia ?? origem));
+  /** onde a resposta entra no desenho do dia. O plano junta as matérias: cada cartão conta na dele */
+  const donoDaResposta = (c: Cartao) => { const m = origem === "plano" ? materias.doBaralho(c.baralho) : null; return m ? { id: m.id, nome: m.nome } : { id: idDoDia, nome: baralho }; };
   const paraOnde = $derived(volta ? "Voltar à prova" : "Voltar para Hoje");
   const cartao = $derived(fila?.cartao ?? null);
   // resposta digitada: o texto e o verso com a comparação do Anki no lugar da marca
@@ -170,6 +172,8 @@
   const semCota = $derived(origem !== "plano" || continuar);
   // ---- o que falta: na matéria inteira (os outros baralhos dela vêm em seguida) ou na cota do plano
   const daMateria = $derived(materias.achar(materia));
+  /** o nome no alto: a matéria em estudo e, no plano, que junta todas, a do cartão à vista */
+  const deOnde = $derived.by(() => (origem === "plano" && cartao && !noFim ? materias.doBaralho(cartao.baralho)?.nome : null) ?? baralho);
   const nosOutros = $derived(origem === "prova" || volta ? 0 : daMateria?.partes.reduce((s, p) => s + (p.id === parte ? 0 : p.n), 0) ?? 0);
   const faltam = $derived.by(() => (semCota || tempo ? restam + nosOutros : Math.max(0, meta - batidas.length)));
   const resta = $derived.by(() => {
@@ -182,7 +186,7 @@
     return i < 0 ? [] : [...l.slice(i + 1), ...l.slice(0, i)].filter((m) => m.n > 0).slice(0, 3);
   });
   /** de que parte da matéria é o cartão, quando ela tem mais de uma */
-  const assunto = $derived.by(() => { const n = cartao?.baralho ? nomeDoBaralho(cartao.baralho) : null; return n && n !== baralho ? n : ""; });
+  const assunto = $derived.by(() => { const n = cartao?.baralho ? nomeDoBaralho(cartao.baralho) : null; return n && n !== deOnde ? n : ""; });
   const tipo = $derived(
     cartao ? { novo: "Novo", aprendizado: "Aprendendo", revisao: "Revisão" }[cartao.fila] : "",
   );
@@ -707,7 +711,7 @@
       feitos.push("resposta");
       vistos = [...vistos, { id: c.id, nota, lapsos: c.lapsos ?? 0, texto: textoDaResposta(cartaoVisto?.verso ?? c.verso), cartao: $state.snapshot(c) as Cartao }];
       batidas = [...batidas, nota];
-      guardarResposta(ultimoDia(), { id: idDoDia, nome: baralho }, nota);
+      guardarResposta(ultimoDia(), donoDaResposta(c), nota);
       tempos = [...tempos, Math.min(ms, 60_000)];
       try {
         novoCartao(resposta.proximo ?? await nucleo.fila());
@@ -794,7 +798,7 @@
         if (ultimo === "resposta" || ultimo === "adiar" || ultimo === "suspender" || ultimo === "excluir") await carregar(true);
         if (ultimo === "resposta") {
           batidas = batidas.slice(0, -1);
-          tirarResposta(ultimoDia(), idDoDia);
+          tirarResposta(ultimoDia(), donoDaResposta(vistos.at(-1)!.cartao).id);
           tempos = tempos.slice(0, -1);
           vistos = vistos.slice(0, -1);
           voltamAmanha = null;
@@ -894,7 +898,7 @@
   <header class="cab">
     <button class="voltar" onclick={sair} aria-label="{paraOnde} (Esc)" title="{paraOnde} (Esc)"><Icone nome="voltar" tamanho={20} /><span>{volta ? "Prova" : "Hoje"}</span></button>
     <div class="onde">
-      <span class="par"><strong>{baralho}</strong>{#if !noFim && cartao}<b class="resta" title="{contagens.novos} {contagens.novos === 1 ? "novo" : "novos"}, {contagens.aprendizado} aprendendo e {contagens.revisao} para rever">{resta.n}</b>{/if}</span>
+      <span class="par"><strong>{deOnde}</strong>{#if !noFim && cartao}<b class="resta" title="{contagens.novos} {contagens.novos === 1 ? "novo" : "novos"}, {contagens.aprendizado} aprendendo e {contagens.revisao} para rever">{resta.n}</b>{/if}</span>
       {#if !noFim && cartao}{#if resta.o}<i class="oque">{resta.o}</i>{/if}
         <span class="so-leitor">{tipo}. Restam {contagens.novos} novos, {contagens.aprendizado} aprendendo e {contagens.revisao} para revisar.</span>{/if}
     </div>

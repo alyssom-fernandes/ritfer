@@ -418,7 +418,7 @@
       if (r.em_outros_filtrados) {
         avisoPlano = `${r.em_outros_filtrados} cartões vencidos estão noutros baralhos filtrados e ficaram fora do plano.`;
       }
-      onestudar(Math.min(meta, r.cartoes ?? meta), r.nome ?? "Recuperação", "plano", feitasHoje, tempo);
+      onestudar(Math.min(meta, r.cartoes ?? meta), "Revisões de hoje", "plano", feitasHoje, tempo);
     } catch (e) {
       avisoPlano = `A sessão não abriu: ${e instanceof Error ? e.message : e}`;
     } finally {
