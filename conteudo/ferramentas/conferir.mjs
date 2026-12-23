@@ -277,7 +277,9 @@ export function conferir(d, filtro = "") {
     if (p.motor !== "pares" && p.itens.length < 24) A(arq, p.ex, `${p.itens.length} itens (pelo menos 24: três rodadas de 8)`);
     for (const x of p.itens) {
       id(arq, x, p.ex);
-      if (p.motor === "pares") {
+      const motor = x.motor ?? p.motor; // um item pode usar outra tela
+      if (!MOTORES.includes(motor)) E(arq, x.id, `motor "${motor}"`);
+      if (motor === "pares") {
         P(arq, x.id, x.dica, "dica"); if (!x.titulo) E(arq, x.id, "sem titulo");
         const treino = (x.pares ?? []).filter((y) => y[2] !== "controle");
         if (treino.length < 4) E(arq, x.id, `${treino.length} pares de treino (pelo menos 4)`);
@@ -285,24 +287,24 @@ export function conferir(d, filtro = "") {
         for (const y of x.pares ?? []) { T(arq, x.id, y[0], "par"); T(arq, x.id, y[1], "par"); if (y[0] === y[1]) E(arq, x.id, `par igual: ${y[0]}`); }
         continue;
       }
-      if (p.motor === "escrita") { if (!x.sinal || !x.som) E(arq, x.id, "falta sinal ou som"); continue; }
+      if (motor === "escrita") { if (!x.sinal || !x.som) E(arq, x.id, "falta sinal ou som"); continue; }
       nivel(arq, x); P(arq, x.id, x.pt); explica(arq, x.id, x.e);
-      if (p.motor === "escolha" || p.motor === "duplo") {
+      if (motor === "escolha" || motor === "duplo") {
         if (!x.f && !x.pergunta) E(arq, x.id, "falta f ou pergunta");
         if (x.pergunta) P(arq, x.id, x.pergunta, "pergunta");
         opcoes(arq, x.id, x.o, x.c, 2, 4);
-        if (p.motor === "duplo") opcoes(arq, x.id, x.o2, x.c2, 2, 4);
+        if (motor === "duplo") opcoes(arq, x.id, x.o2, x.c2, 2, 4);
         if (x.f) { const s = /___/.test(x.f) ? completar(x.f, x.o?.[x.c] ?? "") : x.f; T(arq, x.id, s, "frase"); if (x.palavra && !x.f.toLowerCase().includes(String(x.palavra).toLowerCase())) E(arq, x.id, `"${x.palavra}" não está em "${x.f}"`); }
         else (x.o ?? []).forEach((o) => T(arq, x.id, o, "opção"));
         if (x.par) { P(arq, x.id, x.par.pt, "par.pt"); T(arq, x.id, x.par.t, "par.t"); if (x.par.f) T(arq, x.id, x.par.f, "par.f"); }
       }
-      if (p.motor === "tocar") {
-        const alvo = x.f ?? x.palavra; T(arq, x.id, alvo, x.f ? "f" : "palavra");
+      if (motor === "tocar") {
+        const alvo = x.palavra ?? x.f; T(arq, x.id, alvo, x.palavra ? "palavra" : "f"); if (x.palavra && x.f) T(arq, x.id, x.f, "f");
         const lim = (s) => String(s).replace(/\s/g, "");
         if (lim((x.partes ?? []).join("")) !== lim(alvo)) E(arq, x.id, `as partes não formam "${alvo}": ${(x.partes ?? []).join("|")}`);
         if (!x.certas?.length || x.certas.some((c) => !(c in (x.partes ?? [])))) E(arq, x.id, "certas: índices das partes a tocar");
       }
-      if (p.motor === "montar") {
+      if (motor === "montar") {
         const lim = (s) => String(s).toLowerCase().replace(/[\s\p{P}]/gu, "");
         for (const r of x.r ?? []) {
           T(arq, x.id, r, "resposta");

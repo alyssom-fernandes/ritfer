@@ -1,0 +1,9002 @@
+[
+ {
+  "id": "d1-01",
+  "nivel": "A1",
+  "t": "I have to study.",
+  "pt": "Eu tenho que estudar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   261647,
+   1174813
+  ],
+  "autores": [
+   "CK",
+   "paula_guisard"
+  ]
+ },
+ {
+  "id": "d1-02",
+  "nivel": "A1",
+  "t": "The day's already over.",
+  "pt": "O dia já terminou.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10078641,
+   8062626
+  ],
+  "autores": [
+   "DJ_Saidez",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-03",
+  "nivel": "A1",
+  "t": "Wait here for me.",
+  "pt": "Espere por mim aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3360543,
+   3708320
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d1-04",
+  "nivel": "A1",
+  "t": "If only I could speak English!",
+  "pt": "Se pelo menos eu soubesse falar inglês!",
+  "fonte": "Tatoeba",
+  "ids": [
+   26381,
+   3778042
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-05",
+  "nivel": "A1",
+  "t": "I can't speak French very well.",
+  "pt": "Eu não sei falar francês muito bem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2713052,
+   2504751
+  ],
+  "autores": [
+   "CK",
+   "marcospcruz"
+  ]
+ },
+ {
+  "id": "d1-06",
+  "nivel": "A1",
+  "t": "They'll be here soon enough.",
+  "pt": "Eles estarão aqui muito em breve.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2643697,
+   5985576
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-07",
+  "nivel": "A1",
+  "t": "I just want a job.",
+  "pt": "Eu só quero um emprego.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5859505,
+   5885193
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-08",
+  "nivel": "A1",
+  "t": "That's what I saw.",
+  "pt": "Foi isso o que eu vi.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3565819,
+   4992048
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-09",
+  "nivel": "A1",
+  "t": "I can't give up.",
+  "pt": "Não posso desistir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1654039,
+   6452393
+  ],
+  "autores": [
+   "Spamster",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-10",
+  "nivel": "A1",
+  "t": "We already did that.",
+  "pt": "Nós já fizemos isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3055497,
+   5046442
+  ],
+  "autores": [
+   "CM",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-11",
+  "nivel": "A1",
+  "t": "Make sure you do that today.",
+  "pt": "Faça isso hoje, sem falta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6264158,
+   7944775
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-12",
+  "nivel": "A1",
+  "t": "I hope you know what you're doing.",
+  "pt": "Espero que saiba o que está fazendo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2360976,
+   5933486
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-13",
+  "nivel": "A1",
+  "t": "Did we have it?",
+  "pt": "A gente tinha isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2649169,
+   4942716
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d1-14",
+  "nivel": "A1",
+  "t": "I happened to be right.",
+  "pt": "Por acaso eu estava certo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3129445,
+   5619140
+  ],
+  "autores": [
+   "CK",
+   "Solid_Rock"
+  ]
+ },
+ {
+  "id": "d1-15",
+  "nivel": "A1",
+  "t": "I'm not a good person.",
+  "pt": "Eu não sou uma pessoa boa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2712399,
+   3280504
+  ],
+  "autores": [
+   "CK",
+   "panglossa"
+  ]
+ },
+ {
+  "id": "d1-16",
+  "nivel": "A1",
+  "t": "I'll never go back there.",
+  "pt": "Eu nunca mais volto para lá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5938793,
+   6473993
+  ],
+  "autores": [
+   "CK",
+   "heo598"
+  ]
+ },
+ {
+  "id": "d1-17",
+  "nivel": "A1",
+  "t": "I really hope not.",
+  "pt": "Eu realmente espero que não.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2390842,
+   6813868
+  ],
+  "autores": [
+   "CK",
+   "heo598"
+  ]
+ },
+ {
+  "id": "d1-18",
+  "nivel": "A1",
+  "t": "Who was not here?",
+  "pt": "Quem não estava aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   871694,
+   871696
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-19",
+  "nivel": "A1",
+  "t": "They are very old.",
+  "pt": "Eles são muito velhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1568819,
+   1608971
+  ],
+  "autores": [
+   "Sharaf78",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-20",
+  "nivel": "A1",
+  "t": "Were you at home last night?",
+  "pt": "Você estava em casa ontem à noite?",
+  "fonte": "Tatoeba",
+  "ids": [
+   244748,
+   1174805
+  ],
+  "autores": [
+   "CK",
+   "paula_guisard"
+  ]
+ },
+ {
+  "id": "d1-21",
+  "nivel": "A1",
+  "t": "I've also done that.",
+  "pt": "Eu também fiz isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6767175,
+   6769567
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-22",
+  "nivel": "A1",
+  "t": "You should know better.",
+  "pt": "Você deveria ter pensado nisso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   16354,
+   770606
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-23",
+  "nivel": "A1",
+  "t": "I do anything I feel like.",
+  "pt": "Eu faço o que me der na telha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   619053,
+   1639302
+  ],
+  "autores": [
+   "darinmex",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-24",
+  "nivel": "A1",
+  "t": "I have to leave the car here.",
+  "pt": "Tenho que deixar o carro aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1744850,
+   10530136
+  ],
+  "autores": [
+   "Amastan",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-25",
+  "nivel": "A1",
+  "t": "What can you do now?",
+  "pt": "O que você pode fazer agora?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2892499,
+   9972448
+  ],
+  "autores": [
+   "CK",
+   "Silfarle"
+  ]
+ },
+ {
+  "id": "d1-26",
+  "nivel": "A1",
+  "t": "I really like this book.",
+  "pt": "Eu gosto muito deste livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5146693,
+   5146019
+  ],
+  "autores": [
+   "CarpeLanam",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-27",
+  "nivel": "A1",
+  "t": "What made you do that?",
+  "pt": "O que te levou a fazer isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6080757,
+   5914231
+  ],
+  "autores": [
+   "CK",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d1-28",
+  "nivel": "A1",
+  "t": "Now that's a problem.",
+  "pt": "Isso agora é um problema.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3821385,
+   5876735
+  ],
+  "autores": [
+   "CK",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d1-29",
+  "nivel": "A1",
+  "t": "Can't you help me?",
+  "pt": "Você não pode me ajudar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3737827,
+   3752485
+  ],
+  "autores": [
+   "CK",
+   "Luciosp"
+  ]
+ },
+ {
+  "id": "d1-30",
+  "nivel": "A1",
+  "t": "I hope you understand that.",
+  "pt": "Eu espero que você entenda isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2650860,
+   2651468
+  ],
+  "autores": [
+   "meerkat",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-31",
+  "nivel": "A1",
+  "t": "You must believe me.",
+  "pt": "Você tem que acreditar em mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2944362,
+   3183292
+  ],
+  "autores": [
+   "Hybrid",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-32",
+  "nivel": "A1",
+  "t": "I'm going to wait in the car.",
+  "pt": "Vou esperar no carro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2542979,
+   6089669
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-33",
+  "nivel": "A1",
+  "t": "Was that your idea?",
+  "pt": "Isso foi ideia sua?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2647842,
+   4980019
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-34",
+  "nivel": "A1",
+  "t": "I did what I could.",
+  "pt": "Eu fiz o que pude.",
+  "fonte": "Tatoeba",
+  "ids": [
+   660429,
+   1299766
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-35",
+  "nivel": "A1",
+  "t": "Look what I found.",
+  "pt": "Olha o que eu encontrei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3359960,
+   4218854
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d1-36",
+  "nivel": "A1",
+  "t": "I wanted to ask you about something.",
+  "pt": "Queria lhe perguntar sobre algo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2712814,
+   6139519
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-37",
+  "nivel": "A1",
+  "t": "Find out what they're doing here.",
+  "pt": "Descubra o que eles estão fazendo aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2951853,
+   4490177
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-38",
+  "nivel": "A1",
+  "t": "Can all of your children speak French?",
+  "pt": "Todos os seus filhos falam francês?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6863315,
+   7289496
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-39",
+  "nivel": "A1",
+  "t": "Please open the door.",
+  "pt": "Por favor, abra a porta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   39008,
+   2780984
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-40",
+  "nivel": "A1",
+  "t": "You can't keep us here.",
+  "pt": "Você não pode nos manter aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1952043,
+   4761252
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-41",
+  "nivel": "A1",
+  "t": "No one wanted to talk.",
+  "pt": "Ninguém queria falar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9058890,
+   9102412
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d1-42",
+  "nivel": "A1",
+  "t": "What should be done?",
+  "pt": "O que deveria ser feito?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1795965,
+   1874755
+  ],
+  "autores": [
+   "ifethereal",
+   "gleydin"
+  ]
+ },
+ {
+  "id": "d1-43",
+  "nivel": "A1",
+  "t": "I hope that you found everything.",
+  "pt": "Espero que você tenha encontrado tudo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8227342,
+   8332241
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d1-44",
+  "nivel": "A1",
+  "t": "I wanted to tell you first.",
+  "pt": "Queria te contar primeiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3357783,
+   10951594
+  ],
+  "autores": [
+   "Hybrid",
+   "GabrielPires"
+  ]
+ },
+ {
+  "id": "d1-45",
+  "nivel": "A1",
+  "t": "I think you should come down here.",
+  "pt": "Eu acho que você deveria descer aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2458487,
+   2462982
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-46",
+  "nivel": "A1",
+  "t": "Do you really need a car?",
+  "pt": "Você precisa mesmo de um carro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1673240,
+   1675842
+  ],
+  "autores": [
+   "Amastan",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-47",
+  "nivel": "A1",
+  "t": "I saw you do it.",
+  "pt": "Eu vi você fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8190137,
+   13703459
+  ],
+  "autores": [
+   "PWRWR",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d1-48",
+  "nivel": "A1",
+  "t": "I'm not used to this.",
+  "pt": "Eu não estou acostumado a isto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2063977,
+   2064168
+  ],
+  "autores": [
+   "Tamy",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-49",
+  "nivel": "A1",
+  "t": "Where do you come from?",
+  "pt": "Você é de onde?",
+  "fonte": "Tatoeba",
+  "ids": [
+   17150,
+   397641
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-50",
+  "nivel": "A1",
+  "t": "Try to eat a little more.",
+  "pt": "Tente comer mais um pouco.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3154687,
+   5515372
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-51",
+  "nivel": "A1",
+  "t": "I have got to go now.",
+  "pt": "Eu tenho que sair agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   31381,
+   8289028
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d1-52",
+  "nivel": "A1",
+  "t": "Who knows you best?",
+  "pt": "Quem te conhece melhor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9805909,
+   9805986
+  ],
+  "autores": [
+   "Igider",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-53",
+  "nivel": "A1",
+  "t": "While there's life, there's hope.",
+  "pt": "Enquanto há vida, há esperança.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3501307,
+   1195710
+  ],
+  "autores": [
+   "CK",
+   "POLIGLOTA"
+  ]
+ },
+ {
+  "id": "d1-54",
+  "nivel": "A1",
+  "t": "He never saw his father again.",
+  "pt": "Ele nunca mais viu o pai.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2276584,
+   5090598
+  ],
+  "autores": [
+   "Hybrid",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-55",
+  "nivel": "A1",
+  "t": "I know why you came.",
+  "pt": "Eu sei por que você veio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8257612,
+   8301239
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d1-56",
+  "nivel": "A1",
+  "t": "How is it going with your family?",
+  "pt": "Como está indo a sua família?",
+  "fonte": "Tatoeba",
+  "ids": [
+   64242,
+   6781514
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-57",
+  "nivel": "A1",
+  "t": "That's the car I told you about.",
+  "pt": "Esse é o carro de que te falei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5444963,
+   5445586
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-58",
+  "nivel": "A1",
+  "t": "I'm not always right.",
+  "pt": "Eu não estou sempre certo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4963992,
+   4986511
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d1-59",
+  "nivel": "A1",
+  "t": "I'll tell you if I find anything.",
+  "pt": "Eu te direi, se encontrar algo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2540988,
+   2623437
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-60",
+  "nivel": "A1",
+  "t": "Who knows what it was?",
+  "pt": "Quem sabe o que era?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5011414,
+   5012974
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-61",
+  "nivel": "A1",
+  "t": "I think we can do it.",
+  "pt": "Eu acho que conseguimos fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2408407,
+   4850685
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-62",
+  "nivel": "A1",
+  "t": "You're the love of my life.",
+  "pt": "Você é o amor da minha vida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   508620,
+   994504
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-63",
+  "nivel": "A1",
+  "t": "This one's on me.",
+  "pt": "Esta é por minha conta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1849888,
+   6781416
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-64",
+  "nivel": "A1",
+  "t": "I'll see you the day after tomorrow.",
+  "pt": "Até depois de amanhã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2264298,
+   2772444
+  ],
+  "autores": [
+   "sharptoothed",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-65",
+  "nivel": "A1",
+  "t": "I can't find what I'm looking for.",
+  "pt": "Não consigo encontrar o que estou procurando.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2777780,
+   2804235
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-66",
+  "nivel": "A1",
+  "t": "I'll go get it for you.",
+  "pt": "Vou buscar para você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2878233,
+   8057688
+  ],
+  "autores": [
+   "CK",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-67",
+  "nivel": "A1",
+  "t": "I just wanted to talk.",
+  "pt": "Eu só queria conversar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2011656,
+   1934995
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-68",
+  "nivel": "A1",
+  "t": "Let's speak in French.",
+  "pt": "Vamos falar em francês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2451659,
+   2499044
+  ],
+  "autores": [
+   "CK",
+   "marcospcruz"
+  ]
+ },
+ {
+  "id": "d1-69",
+  "nivel": "A1",
+  "t": "Say it in English.",
+  "pt": "Fale isso em inglês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   26377,
+   390846
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-70",
+  "nivel": "A1",
+  "t": "It's time to go home.",
+  "pt": "Está na hora de ir para casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   697418,
+   2624809
+  ],
+  "autores": [
+   "Eldad",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-71",
+  "nivel": "A1",
+  "t": "I have no idea what that was.",
+  "pt": "Não faço ideia do que foi aquilo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6103726,
+   6158764
+  ],
+  "autores": [
+   "OsoHombre",
+   "User75171"
+  ]
+ },
+ {
+  "id": "d1-72",
+  "nivel": "A1",
+  "t": "This is your book.",
+  "pt": "Este é o seu livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   55976,
+   949004
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-73",
+  "nivel": "A1",
+  "t": "I'm not doing anything tomorrow night.",
+  "pt": "Não vou fazer nada amanhã à noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2539197,
+   13668322
+  ],
+  "autores": [
+   "CK",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d1-74",
+  "nivel": "A1",
+  "t": "What is it that you need?",
+  "pt": "Do que é que você precisa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2644689,
+   7188882
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-75",
+  "nivel": "A1",
+  "t": "You can't give up now.",
+  "pt": "Você não pode desistir agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1654041,
+   5919522
+  ],
+  "autores": [
+   "Spamster",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-76",
+  "nivel": "A1",
+  "t": "I'll take you to school.",
+  "pt": "Vou te levar para a escola.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3662976,
+   3662981
+  ],
+  "autores": [
+   "Luciosp",
+   "Luciosp"
+  ]
+ },
+ {
+  "id": "d1-77",
+  "nivel": "A1",
+  "t": "She told him that she loved him.",
+  "pt": "Ela disse a ele que o amava.",
+  "fonte": "Tatoeba",
+  "ids": [
+   887454,
+   889448
+  ],
+  "autores": [
+   "CH",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-78",
+  "nivel": "A1",
+  "t": "I'd like to stay for one night.",
+  "pt": "Eu gostaria de ficar por uma noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1660,
+   893344
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-79",
+  "nivel": "A1",
+  "t": "I think that's not the biggest problem.",
+  "pt": "Acho que esse não é o maior problema.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10159190,
+   10159179
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-80",
+  "nivel": "A1",
+  "t": "What if someone finds out?",
+  "pt": "E se alguém descobrir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3690823,
+   5595367
+  ],
+  "autores": [
+   "Hybrid",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-81",
+  "nivel": "A1",
+  "t": "What is it you want to buy?",
+  "pt": "O que você quer comprar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3150495,
+   1052811
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-82",
+  "nivel": "A1",
+  "t": "I feel so much better now.",
+  "pt": "Estou me sentindo muito melhor agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4014134,
+   1140356
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-83",
+  "nivel": "A1",
+  "t": "I love working in Australia.",
+  "pt": "Eu adoro trabalhar na Austrália.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7164198,
+   8491541
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-84",
+  "nivel": "A1",
+  "t": "It must be there.",
+  "pt": "Deve estar lá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3178595,
+   3416586
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-85",
+  "nivel": "A1",
+  "t": "How long have you been waiting?",
+  "pt": "Há quanto tempo você está esperando?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3360949,
+   7088725
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-86",
+  "nivel": "A1",
+  "t": "I can't understand this.",
+  "pt": "Não consigo entender isto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2303641,
+   2610821
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-87",
+  "nivel": "A1",
+  "t": "Is it different this time?",
+  "pt": "É diferente desta vez?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5740794,
+   11932223
+  ],
+  "autores": [
+   "CM",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d1-88",
+  "nivel": "A1",
+  "t": "That's all I have to do.",
+  "pt": "É só o que tenho que fazer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3070944,
+   8057255
+  ],
+  "autores": [
+   "CK",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-89",
+  "nivel": "A1",
+  "t": "It's not something I'm very good at.",
+  "pt": "Não é algo em que eu seja muito bom.",
+  "fonte": "Tatoeba",
+  "ids": [
+   42405,
+   5189968
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-90",
+  "nivel": "A1",
+  "t": "I was home all night.",
+  "pt": "Fiquei em casa a noite toda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2547922,
+   3489603
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-91",
+  "nivel": "A1",
+  "t": "I have two children.",
+  "pt": "Eu tenho dois filhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1431363,
+   1235324
+  ],
+  "autores": [
+   "marcelostockle",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-92",
+  "nivel": "A1",
+  "t": "When was he here before?",
+  "pt": "Quando ele esteve aqui antes?",
+  "fonte": "Tatoeba",
+  "ids": [
+   871718,
+   871720
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-93",
+  "nivel": "A1",
+  "t": "How old are your children now?",
+  "pt": "Os seus filhos estão com quantos anos?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3977411,
+   3978083
+  ],
+  "autores": [
+   "Hybrid",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-94",
+  "nivel": "A1",
+  "t": "I hope you feel better soon.",
+  "pt": "Espero que você se sinta melhor logo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5250540,
+   5251448
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-95",
+  "nivel": "A1",
+  "t": "Why are you still here?",
+  "pt": "Por que você ainda está aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1453755,
+   1455385
+  ],
+  "autores": [
+   "Spamster",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-96",
+  "nivel": "A1",
+  "t": "You go to school, right?",
+  "pt": "Você vai à escola, não vai?",
+  "fonte": "Tatoeba",
+  "ids": [
+   724110,
+   721003
+  ],
+  "autores": [
+   "mindy",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-97",
+  "nivel": "A1",
+  "t": "We have to wait for him.",
+  "pt": "Temos que esperar por ele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   263242,
+   8243724
+  ],
+  "autores": [
+   "CK",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d1-98",
+  "nivel": "A1",
+  "t": "No one said anything like that.",
+  "pt": "Ninguém disse nada assim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2091205,
+   2091776
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d1-99",
+  "nivel": "A1",
+  "t": "You can stop now.",
+  "pt": "Você pode parar agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3330996,
+   3388174
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-100",
+  "nivel": "A1",
+  "t": "What is going on here?",
+  "pt": "O que está acontecendo aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1886729,
+   944182
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-101",
+  "nivel": "A1",
+  "t": "This is taking us too long.",
+  "pt": "Isto está demorando demais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6531479,
+   7882010
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-102",
+  "nivel": "A1",
+  "t": "This car is used by my father.",
+  "pt": "Esse carro é usado pelo meu pai.",
+  "fonte": "Tatoeba",
+  "ids": [
+   58699,
+   11140139
+  ],
+  "autores": [
+   "CK",
+   "jvlopes91"
+  ]
+ },
+ {
+  "id": "d1-103",
+  "nivel": "A1",
+  "t": "We're not going to do that again.",
+  "pt": "Não vamos fazer isso de novo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3310930,
+   4916461
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-104",
+  "nivel": "A1",
+  "t": "She will be a teacher.",
+  "pt": "Ela será professora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   313255,
+   4976898
+  ],
+  "autores": [
+   "CK",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d1-105",
+  "nivel": "A1",
+  "t": "She is not here yet.",
+  "pt": "Ela não está aqui ainda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   312221,
+   8472703
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-106",
+  "nivel": "A1",
+  "t": "You're old enough now.",
+  "pt": "Você já tem idade suficiente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2743561,
+   6098377
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-107",
+  "nivel": "A1",
+  "t": "Are you saying it's over?",
+  "pt": "Você está dizendo que acabou?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3821662,
+   6474026
+  ],
+  "autores": [
+   "CK",
+   "heo598"
+  ]
+ },
+ {
+  "id": "d1-108",
+  "nivel": "A1",
+  "t": "You're the best man for the job.",
+  "pt": "Você é o melhor homem para esse trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   17693,
+   1491391
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-109",
+  "nivel": "A1",
+  "t": "There was a problem.",
+  "pt": "Havia um problema.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2548160,
+   3490235
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d1-110",
+  "nivel": "A1",
+  "t": "Someone is waiting for me.",
+  "pt": "Alguém está me esperando.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2167360,
+   2166977
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-111",
+  "nivel": "A1",
+  "t": "We have no time to study.",
+  "pt": "Não temos tempo para estudar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10938109,
+   10938112
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-112",
+  "nivel": "A1",
+  "t": "Do you need anything?",
+  "pt": "Você precisa de alguma coisa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1886071,
+   2914984
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-113",
+  "nivel": "A1",
+  "t": "Where do they live?",
+  "pt": "Onde eles moram?",
+  "fonte": "Tatoeba",
+  "ids": [
+   687608,
+   897353
+  ],
+  "autores": [
+   "lukaszpp",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-114",
+  "nivel": "A1",
+  "t": "Is it in there?",
+  "pt": "Está aí dentro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2649142,
+   6774447
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-115",
+  "nivel": "A1",
+  "t": "It's a really old book.",
+  "pt": "É um livro muito antigo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5325978,
+   5327653
+  ],
+  "autores": [
+   "mailohilohi",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-116",
+  "nivel": "A1",
+  "t": "There are many houses here.",
+  "pt": "Há muitas casas aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9701387,
+   9701388
+  ],
+  "autores": [
+   "Ricardo14",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-117",
+  "nivel": "A1",
+  "t": "They're just trying to help.",
+  "pt": "Eles só estão tentando ajudar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3735377,
+   10602755
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-118",
+  "nivel": "A1",
+  "t": "Your father was right.",
+  "pt": "Seu pai estava certo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3821139,
+   4488887
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-119",
+  "nivel": "A1",
+  "t": "What is your house like?",
+  "pt": "Como é sua casa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1295333,
+   8199754
+  ],
+  "autores": [
+   "crnel727",
+   "josivangoncalves"
+  ]
+ },
+ {
+  "id": "d1-120",
+  "nivel": "A1",
+  "t": "How have things changed?",
+  "pt": "Como as coisas mudaram?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4666673,
+   4810497
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-121",
+  "nivel": "A1",
+  "t": "There's a time for everything.",
+  "pt": "Há uma hora para tudo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2713098,
+   3337250
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-122",
+  "nivel": "A1",
+  "t": "What can't you do?",
+  "pt": "O que você não consegue fazer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1955146,
+   8055893
+  ],
+  "autores": [
+   "CK",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-123",
+  "nivel": "A1",
+  "t": "How do you know where I live?",
+  "pt": "Como você sabe onde eu moro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3592220,
+   4727079
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-124",
+  "nivel": "A1",
+  "t": "What's there to eat?",
+  "pt": "O que tem para comer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5191511,
+   5192714
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-125",
+  "nivel": "A1",
+  "t": "I've done this all my life.",
+  "pt": "Fiz isto a vida toda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5204203,
+   6199826
+  ],
+  "autores": [
+   "CK",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d1-126",
+  "nivel": "A1",
+  "t": "Can we help you?",
+  "pt": "Podemos te ajudar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2766139,
+   2766548
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-127",
+  "nivel": "A1",
+  "t": "All my friends can speak French.",
+  "pt": "Todos os meus amigos sabem falar francês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2541586,
+   4899703
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-128",
+  "nivel": "A1",
+  "t": "What do you do for a living?",
+  "pt": "O que você faz da vida?",
+  "fonte": "Tatoeba",
+  "ids": [
+   410785,
+   1641692
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-129",
+  "nivel": "A1",
+  "t": "They left me alone.",
+  "pt": "Eles me deixaram sozinho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2208369,
+   4351207
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d1-130",
+  "nivel": "A1",
+  "t": "We use a lot of water.",
+  "pt": "Usamos muita água.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2726731,
+   4819104
+  ],
+  "autores": [
+   "WestofEden",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-131",
+  "nivel": "A1",
+  "t": "When can I go there?",
+  "pt": "Quando eu posso ir aí?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9221014,
+   8551927
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-132",
+  "nivel": "A1",
+  "t": "There is no place like home.",
+  "pt": "Não há lugar como o nosso lar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   24038,
+   1571803
+  ],
+  "autores": [
+   "Eldad",
+   "paula_guisard"
+  ]
+ },
+ {
+  "id": "d1-133",
+  "nivel": "A1",
+  "t": "Do you want to go right now?",
+  "pt": "Você quer ir agora?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3350131,
+   5046424
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-134",
+  "nivel": "A1",
+  "t": "Do you know what's in here?",
+  "pt": "Você sabe o que tem aqui dentro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3350146,
+   8057507
+  ],
+  "autores": [
+   "CK",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d1-135",
+  "nivel": "A1",
+  "t": "This could be your year.",
+  "pt": "Este poderia ser o seu ano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5746053,
+   7589428
+  ],
+  "autores": [
+   "CM",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-136",
+  "nivel": "A1",
+  "t": "We live in a big city.",
+  "pt": "Moramos numa cidade grande.",
+  "fonte": "Tatoeba",
+  "ids": [
+   249049,
+   1656913
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-137",
+  "nivel": "A1",
+  "t": "When was the last time you ate?",
+  "pt": "Quando foi a última vez que você comeu?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3826495,
+   5389294
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d1-138",
+  "nivel": "A1",
+  "t": "I'd like to talk to you.",
+  "pt": "Eu gostaria de falar com você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1841648,
+   3535088
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-139",
+  "nivel": "A1",
+  "t": "Do you know this man?",
+  "pt": "Você conhece este homem?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3071804,
+   3072543
+  ],
+  "autores": [
+   "sharptoothed",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d1-140",
+  "nivel": "A1",
+  "t": "Do you ever think of me?",
+  "pt": "Você pensa em mim de vez em quando?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3822572,
+   8540889
+  ],
+  "autores": [
+   "CK",
+   "Capistrano"
+  ]
+ },
+ {
+  "id": "d1-141",
+  "nivel": "A1",
+  "t": "Did you know that before?",
+  "pt": "Você sabia disso antes?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3962735,
+   4491728
+  ],
+  "autores": [
+   "JSakuragi",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-142",
+  "nivel": "A1",
+  "t": "She isn't at home now.",
+  "pt": "Ela não está em casa agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   388866,
+   7460971
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d1-143",
+  "nivel": "A1",
+  "t": "Do you have any better ideas?",
+  "pt": "Você tem alguma ideia melhor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3512038,
+   3967873
+  ],
+  "autores": [
+   "CK",
+   "muriloricci"
+  ]
+ },
+ {
+  "id": "d1-144",
+  "nivel": "A1",
+  "t": "Has he come yet?",
+  "pt": "Ele já chegou?",
+  "fonte": "Tatoeba",
+  "ids": [
+   293048,
+   1250742
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-145",
+  "nivel": "A1",
+  "t": "This time I'm not going with you.",
+  "pt": "Desta vez eu não vou com você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8581878,
+   10032332
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d1-146",
+  "nivel": "A1",
+  "t": "He is no longer here.",
+  "pt": "Ele não está mais aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   288065,
+   1015085
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d1-147",
+  "nivel": "A1",
+  "t": "What a big dog that is!",
+  "pt": "Que cachorro grande aquele!",
+  "fonte": "Tatoeba",
+  "ids": [
+   36009,
+   1928908
+  ],
+  "autores": [
+   "CM",
+   "gleydin"
+  ]
+ },
+ {
+  "id": "d1-148",
+  "nivel": "A1",
+  "t": "Days are getting longer.",
+  "pt": "Os dias estão ficando mais longos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   515772,
+   576927
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d1-149",
+  "nivel": "A1",
+  "t": "Where will that be?",
+  "pt": "Onde vai ser isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5756700,
+   10711401
+  ],
+  "autores": [
+   "CM",
+   "MrJuice"
+  ]
+ },
+ {
+  "id": "d1-150",
+  "nivel": "A1",
+  "t": "I'm very happy now.",
+  "pt": "Estou muito feliz agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   241700,
+   1311448
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-01",
+  "nivel": "A2",
+  "t": "What on earth are we going to do?",
+  "pt": "Que diabos a gente vai fazer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4016183,
+   4034866
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-02",
+  "nivel": "A2",
+  "t": "When are you two getting married?",
+  "pt": "Quando vocês dois vão se casar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   10339514,
+   11047262
+  ],
+  "autores": [
+   "sundown",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d2-03",
+  "nivel": "A2",
+  "t": "Are you OK to drive?",
+  "pt": "Você está bem para dirigir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6083004,
+   6083005
+  ],
+  "autores": [
+   "CM",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-04",
+  "nivel": "A2",
+  "t": "I have to take a test tomorrow.",
+  "pt": "Eu tenho de fazer uma prova amanhã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4736882,
+   4748784
+  ],
+  "autores": [
+   "paper1n0",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-05",
+  "nivel": "A2",
+  "t": "May I turn down the TV?",
+  "pt": "Posso baixar a televisão?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1186755,
+   1312013
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-06",
+  "nivel": "A2",
+  "t": "Some think it is a bad idea.",
+  "pt": "Alguns acham que é uma má ideia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   28640,
+   1207043
+  ],
+  "autores": [
+   "CM",
+   "alicup"
+  ]
+ },
+ {
+  "id": "d2-07",
+  "nivel": "A2",
+  "t": "I'm tired. Let's go home.",
+  "pt": "Estou cansado. Vamos para casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3733172,
+   5122217
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-08",
+  "nivel": "A2",
+  "t": "The kids are already here.",
+  "pt": "As crianças já estão aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5077898,
+   5077997
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-09",
+  "nivel": "A2",
+  "t": "Please take more care in the future.",
+  "pt": "Por favor, tenha mais cuidado no futuro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   267493,
+   1075599
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-10",
+  "nivel": "A2",
+  "t": "I want you to listen.",
+  "pt": "Eu quero que você ouça.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2011574,
+   5476649
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-11",
+  "nivel": "A2",
+  "t": "I had met him once before.",
+  "pt": "Eu o tinha encontrado uma vez antes.",
+  "fonte": "Tatoeba",
+  "ids": [
+   28350,
+   3389322
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d2-12",
+  "nivel": "A2",
+  "t": "He went to bed early.",
+  "pt": "Ele foi para a cama cedo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   300829,
+   6949448
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-13",
+  "nivel": "A2",
+  "t": "I wish I could speak French like you.",
+  "pt": "Eu gostaria de falar francês como você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2451338,
+   7289466
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-14",
+  "nivel": "A2",
+  "t": "What are you planning to do next?",
+  "pt": "O que planejam fazer em seguida?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6646065,
+   8458708
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-15",
+  "nivel": "A2",
+  "t": "It's going to be easy.",
+  "pt": "Será fácil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2891574,
+   2550611
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-16",
+  "nivel": "A2",
+  "t": "I am taking tomorrow off.",
+  "pt": "Vou tirar uma folga amanhã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2068059,
+   2309625
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-17",
+  "nivel": "A2",
+  "t": "I had an early lunch.",
+  "pt": "Almocei cedo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2331645,
+   4505305
+  ],
+  "autores": [
+   "CK",
+   "KimiP"
+  ]
+ },
+ {
+  "id": "d2-18",
+  "nivel": "A2",
+  "t": "I will write to you next week.",
+  "pt": "Vou te escrever na semana que vem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2039871,
+   1146204
+  ],
+  "autores": [
+   "MarlonX19",
+   "tulio"
+  ]
+ },
+ {
+  "id": "d2-19",
+  "nivel": "A2",
+  "t": "What kind of books do you read?",
+  "pt": "Que tipo de livros você lê?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2954142,
+   5460237
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-20",
+  "nivel": "A2",
+  "t": "He always says the same thing.",
+  "pt": "Ele sempre diz a mesma coisa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   289193,
+   882250
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-21",
+  "nivel": "A2",
+  "t": "I want to learn to speak French.",
+  "pt": "Eu quero aprender a falar francês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6256907,
+   4437448
+  ],
+  "autores": [
+   "CK",
+   "Jeve"
+  ]
+ },
+ {
+  "id": "d2-22",
+  "nivel": "A2",
+  "t": "I'm not going to sing today.",
+  "pt": "Não vou cantar hoje.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5834877,
+   9438200
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-23",
+  "nivel": "A2",
+  "t": "I'm so sorry, but I forgot your name.",
+  "pt": "Sinto muito, mas esqueci o seu nome.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3384684,
+   1783013
+  ],
+  "autores": [
+   "Ricardo14",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-24",
+  "nivel": "A2",
+  "t": "The sun is already up.",
+  "pt": "O sol já nasceu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6108797,
+   6310395
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-25",
+  "nivel": "A2",
+  "t": "We just want you to tell the truth.",
+  "pt": "Queremos apenas que você diga a verdade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2016975,
+   4626573
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-26",
+  "nivel": "A2",
+  "t": "All he thinks about is himself.",
+  "pt": "Ele só pensa em si mesmo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   792905,
+   3098860
+  ],
+  "autores": [
+   "FeuDRenais",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-27",
+  "nivel": "A2",
+  "t": "We met at a party.",
+  "pt": "Nós nos conhecemos numa festa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2980250,
+   5410239
+  ],
+  "autores": [
+   "Hybrid",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-28",
+  "nivel": "A2",
+  "t": "He looks like a good boy.",
+  "pt": "Ele parece ser um bom menino.",
+  "fonte": "Tatoeba",
+  "ids": [
+   304752,
+   5104418
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-29",
+  "nivel": "A2",
+  "t": "It might happen to you.",
+  "pt": "Pode acontecer com você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3736919,
+   6940358
+  ],
+  "autores": [
+   "CK",
+   "Mecamute"
+  ]
+ },
+ {
+  "id": "d2-30",
+  "nivel": "A2",
+  "t": "That's the one thing I'm sure of.",
+  "pt": "Essa é a única coisa de que tenho certeza.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3591765,
+   7827906
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-31",
+  "nivel": "A2",
+  "t": "Are you having a good time?",
+  "pt": "Você está se divertindo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   21285,
+   3663143
+  ],
+  "autores": [
+   "CK",
+   "Luciosp"
+  ]
+ },
+ {
+  "id": "d2-32",
+  "nivel": "A2",
+  "t": "This is Tom's favorite book.",
+  "pt": "Este é o livro favorito de Tom.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5116602,
+   5138834
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-33",
+  "nivel": "A2",
+  "t": "This is against the law.",
+  "pt": "Isto é contra a lei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   582225,
+   4922502
+  ],
+  "autores": [
+   "CM",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-34",
+  "nivel": "A2",
+  "t": "We're getting ready to start the meeting.",
+  "pt": "Estamos nos preparando para começar a reunião.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6108571,
+   6110070
+  ],
+  "autores": [
+   "CK",
+   "Wagner1994"
+  ]
+ },
+ {
+  "id": "d2-35",
+  "nivel": "A2",
+  "t": "We closed the office early today.",
+  "pt": "Fechamos o escritório mais cedo hoje.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4664527,
+   5944123
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-36",
+  "nivel": "A2",
+  "t": "I'm planning on going to Tom's party tonight.",
+  "pt": "Estou planejando ir à festa de Tom hoje à noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7873871,
+   7897524
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d2-37",
+  "nivel": "A2",
+  "t": "The accident almost cost him his life.",
+  "pt": "O acidente quase lhe custou a vida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   47201,
+   918149
+  ],
+  "autores": [
+   "kebukebu",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-38",
+  "nivel": "A2",
+  "t": "Please tell me how to get to the station.",
+  "pt": "Por favor, me diga como chegar até a estação.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8388928,
+   8395351
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d2-39",
+  "nivel": "A2",
+  "t": "I think there's something wrong here.",
+  "pt": "Eu acho que há alguma coisa errada aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4135190,
+   10198108
+  ],
+  "autores": [
+   "CK",
+   "BranTheOliver"
+  ]
+ },
+ {
+  "id": "d2-40",
+  "nivel": "A2",
+  "t": "Let's wait for our turn.",
+  "pt": "Vamos esperar a nossa vez.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2507551,
+   2507731
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-41",
+  "nivel": "A2",
+  "t": "What you said surprised me.",
+  "pt": "O que você disse me surpreendeu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   17871,
+   4980008
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-42",
+  "nivel": "A2",
+  "t": "Can I still return this?",
+  "pt": "Ainda posso devolver isto?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4971281,
+   4971527
+  ],
+  "autores": [
+   "CK",
+   "tresoldi"
+  ]
+ },
+ {
+  "id": "d2-43",
+  "nivel": "A2",
+  "t": "Where are you taking me?",
+  "pt": "Para onde você está me levando?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2647285,
+   4886450
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-44",
+  "nivel": "A2",
+  "t": "The cat is under the table.",
+  "pt": "O gato está embaixo da mesa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   801731,
+   1587225
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-45",
+  "nivel": "A2",
+  "t": "You're not as tall as I am, are you?",
+  "pt": "Você não é tão alto quanto eu, é?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6898214,
+   7709692
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-46",
+  "nivel": "A2",
+  "t": "I have a lot of history books.",
+  "pt": "Tenho muitos livros de história.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6664875,
+   8111653
+  ],
+  "autores": [
+   "CK",
+   "MacGyver"
+  ]
+ },
+ {
+  "id": "d2-47",
+  "nivel": "A2",
+  "t": "You should write a book.",
+  "pt": "Você deveria escrever um livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3354953,
+   4793169
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-48",
+  "nivel": "A2",
+  "t": "Do you have a computer?",
+  "pt": "Você tem um computador?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5961963,
+   2775001
+  ],
+  "autores": [
+   "stagos",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-49",
+  "nivel": "A2",
+  "t": "I think everything's fine now.",
+  "pt": "Eu acho que está tudo bem agora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6808818,
+   6809229
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-50",
+  "nivel": "A2",
+  "t": "You never told me anything about the accident.",
+  "pt": "Você nunca me contou nada sobre o acidente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5936520,
+   12527392
+  ],
+  "autores": [
+   "CK",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d2-51",
+  "nivel": "A2",
+  "t": "You have no reason to be sad.",
+  "pt": "Você não tem nenhuma razão para estar triste.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10748039,
+   6174077
+  ],
+  "autores": [
+   "ddnktr",
+   "User75171"
+  ]
+ },
+ {
+  "id": "d2-52",
+  "nivel": "A2",
+  "t": "Which one of you arrived first?",
+  "pt": "Qual de vocês chegou primeiro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9205101,
+   9076772
+  ],
+  "autores": [
+   "bill",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-53",
+  "nivel": "A2",
+  "t": "She brought his lunch today.",
+  "pt": "Ela trouxe o almoço dele hoje.",
+  "fonte": "Tatoeba",
+  "ids": [
+   313720,
+   5067757
+  ],
+  "autores": [
+   "CK",
+   "hiroy"
+  ]
+ },
+ {
+  "id": "d2-54",
+  "nivel": "A2",
+  "t": "We found out where he lives.",
+  "pt": "Nós descobrimos onde ele mora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   247782,
+   5112135
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-55",
+  "nivel": "A2",
+  "t": "When do you want to start?",
+  "pt": "Quando você quer começar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2012553,
+   2084099
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d2-56",
+  "nivel": "A2",
+  "t": "I go to the beach almost every day.",
+  "pt": "Eu vou à praia quase todos os dias.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1740277,
+   6115359
+  ],
+  "autores": [
+   "Amastan",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-57",
+  "nivel": "A2",
+  "t": "I thought they were wrong.",
+  "pt": "Eu pensei que eles estavam errados.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5640467,
+   6583314
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-58",
+  "nivel": "A2",
+  "t": "Do you want me to call the police?",
+  "pt": "Você quer que eu chame a polícia?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1992153,
+   9469302
+  ],
+  "autores": [
+   "Spamster",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-59",
+  "nivel": "A2",
+  "t": "I won't let you down.",
+  "pt": "Eu não vou te decepcionar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   812519,
+   2603626
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-60",
+  "nivel": "A2",
+  "t": "How about going out for a walk after dinner?",
+  "pt": "Que tal sairmos para dar uma caminhada após o jantar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   324648,
+   2847303
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d2-61",
+  "nivel": "A2",
+  "t": "I love both of you with all my heart.",
+  "pt": "Amo vocês dois de todo o coração.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4829414,
+   4829882
+  ],
+  "autores": [
+   "Hybrid",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-62",
+  "nivel": "A2",
+  "t": "Can I say one thing?",
+  "pt": "Posso falar uma coisa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3168283,
+   390843
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-63",
+  "nivel": "A2",
+  "t": "You sure have a beautiful garden!",
+  "pt": "Que jardim lindo você tem!",
+  "fonte": "Tatoeba",
+  "ids": [
+   954815,
+   1571695
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-64",
+  "nivel": "A2",
+  "t": "Nobody wanted to talk about what happened.",
+  "pt": "Ninguém queria falar sobre o que aconteceu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9050369,
+   9082070
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d2-65",
+  "nivel": "A2",
+  "t": "I hope that nobody finds out what we did.",
+  "pt": "Espero que ninguém descubra o que fizemos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9810895,
+   12540009
+  ],
+  "autores": [
+   "CK",
+   "laetitiamg"
+  ]
+ },
+ {
+  "id": "d2-66",
+  "nivel": "A2",
+  "t": "She began to talk to the dog.",
+  "pt": "Ela começou a falar com o cachorro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   311202,
+   404859
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-67",
+  "nivel": "A2",
+  "t": "That happened in late October.",
+  "pt": "Isso aconteceu no fim de outubro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7737303,
+   8714265
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-68",
+  "nivel": "A2",
+  "t": "I've never seen anyone like you.",
+  "pt": "Nunca vi ninguém como você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6843088,
+   4896241
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-69",
+  "nivel": "A2",
+  "t": "It's nice to meet you.",
+  "pt": "É um prazer te conhecer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   64723,
+   1546699
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-70",
+  "nivel": "A2",
+  "t": "Why is taking pictures of trains so interesting?",
+  "pt": "Por que é tão interessante tirar foto de trens?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4923345,
+   5055543
+  ],
+  "autores": [
+   "gustonrankin",
+   "hiroy"
+  ]
+ },
+ {
+  "id": "d2-71",
+  "nivel": "A2",
+  "t": "She was afraid of the dog.",
+  "pt": "Ela estava com medo do cachorro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   311203,
+   5098438
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-72",
+  "nivel": "A2",
+  "t": "This is an apple tree.",
+  "pt": "Esta é uma macieira.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3049807,
+   6167526
+  ],
+  "autores": [
+   "jeedrek",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-73",
+  "nivel": "A2",
+  "t": "He was a good king.",
+  "pt": "Foi um bom rei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1356323,
+   1357421
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-74",
+  "nivel": "A2",
+  "t": "He is better than anyone else.",
+  "pt": "Ele é melhor que todos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   301063,
+   389272
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-75",
+  "nivel": "A2",
+  "t": "The bed was too hard.",
+  "pt": "A cama estava muito dura.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4494725,
+   6984634
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-76",
+  "nivel": "A2",
+  "t": "I just wanted to ask you a question.",
+  "pt": "Eu só queria te fazer uma pergunta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2374082,
+   10779772
+  ],
+  "autores": [
+   "CK",
+   "DavidDias"
+  ]
+ },
+ {
+  "id": "d2-77",
+  "nivel": "A2",
+  "t": "Nothing can stand in our way.",
+  "pt": "Nada pode ficar no nosso caminho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8597491,
+   8642473
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d2-78",
+  "nivel": "A2",
+  "t": "It's not easy to understand his ideas.",
+  "pt": "Não é fácil entender as ideias dele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1409191,
+   6956469
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-79",
+  "nivel": "A2",
+  "t": "I ran into your father yesterday.",
+  "pt": "Encontrei o seu pai por acaso ontem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   852869,
+   937223
+  ],
+  "autores": [
+   "piksea",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-80",
+  "nivel": "A2",
+  "t": "You're going to miss the train.",
+  "pt": "Você vai perder o trem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8933097,
+   1456056
+  ],
+  "autores": [
+   "sundown",
+   "roger_rf"
+  ]
+ },
+ {
+  "id": "d2-81",
+  "nivel": "A2",
+  "t": "He gave me money and advice.",
+  "pt": "Ele me deu dinheiro e conselhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   427716,
+   12894260
+  ],
+  "autores": [
+   "witbrock",
+   "lucasfr"
+  ]
+ },
+ {
+  "id": "d2-82",
+  "nivel": "A2",
+  "t": "Could this be the start of something big?",
+  "pt": "Isto poderia ser o começo de algo grande?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1191603,
+   1674250
+  ],
+  "autores": [
+   "sysko",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-83",
+  "nivel": "A2",
+  "t": "I will go to the doctor this afternoon.",
+  "pt": "Vou ao médico hoje à tarde.",
+  "fonte": "Tatoeba",
+  "ids": [
+   242550,
+   4256693
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d2-84",
+  "nivel": "A2",
+  "t": "I'll make you a drink.",
+  "pt": "Eu vou te preparar uma bebida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2878241,
+   5037360
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-85",
+  "nivel": "A2",
+  "t": "I love to take pictures.",
+  "pt": "Adoro tirar fotos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5490076,
+   2697289
+  ],
+  "autores": [
+   "Mar1L",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-86",
+  "nivel": "A2",
+  "t": "I ran to my mother.",
+  "pt": "Eu corri para minha mãe.",
+  "fonte": "Tatoeba",
+  "ids": [
+   261682,
+   8133203
+  ],
+  "autores": [
+   "CK",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d2-87",
+  "nivel": "A2",
+  "t": "The movie's about to end.",
+  "pt": "O filme já vai acabar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9249128,
+   9197729
+  ],
+  "autores": [
+   "DJ_Saidez",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d2-88",
+  "nivel": "A2",
+  "t": "I waited for ten minutes.",
+  "pt": "Esperei por dez minutos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   252418,
+   1323002
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-89",
+  "nivel": "A2",
+  "t": "I think he won't come.",
+  "pt": "Eu acho que ele não virá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   399185,
+   405305
+  ],
+  "autores": [
+   "blay_paul",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-90",
+  "nivel": "A2",
+  "t": "The book you brought is not mine.",
+  "pt": "O livro que você trouxe não é meu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1687660,
+   1687577
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-91",
+  "nivel": "A2",
+  "t": "I felt tired after having worked for hours.",
+  "pt": "Eu me senti cansado depois de trabalhar por horas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   867601,
+   2679184
+  ],
+  "autores": [
+   "CM",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-92",
+  "nivel": "A2",
+  "t": "You are free to say what you think.",
+  "pt": "Você tem a liberdade de dizer o que pensa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1681422,
+   2574190
+  ],
+  "autores": [
+   "ivanpellegrin",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-93",
+  "nivel": "A2",
+  "t": "Wait for a few seconds.",
+  "pt": "Espere alguns segundos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4687837,
+   4810297
+  ],
+  "autores": [
+   "Josefwintzent",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-94",
+  "nivel": "A2",
+  "t": "He has a kind heart.",
+  "pt": "Ele tem bom coração.",
+  "fonte": "Tatoeba",
+  "ids": [
+   304330,
+   1206524
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-95",
+  "nivel": "A2",
+  "t": "Is her father a doctor?",
+  "pt": "O pai dela é médico?",
+  "fonte": "Tatoeba",
+  "ids": [
+   609039,
+   4490809
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-96",
+  "nivel": "A2",
+  "t": "I work at a language school.",
+  "pt": "Eu trabalho em uma escola de idiomas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3667392,
+   3665226
+  ],
+  "autores": [
+   "_undertoad",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-97",
+  "nivel": "A2",
+  "t": "If that were true, what would you do?",
+  "pt": "Se isso fosse verdade, o que você faria?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1446104,
+   1446699
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-98",
+  "nivel": "A2",
+  "t": "How did you like the movie?",
+  "pt": "O que você achou do filme?",
+  "fonte": "Tatoeba",
+  "ids": [
+   11049744,
+   720865
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-99",
+  "nivel": "A2",
+  "t": "Are you two planning to get married?",
+  "pt": "Vocês dois pretendem se casar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1886290,
+   1917527
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-100",
+  "nivel": "A2",
+  "t": "I like that kind of thing.",
+  "pt": "Eu gosto desse tipo de coisa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5217966,
+   5550418
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-101",
+  "nivel": "A2",
+  "t": "Tell me the meaning of life.",
+  "pt": "Me diga qual é o sentido da vida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   327766,
+   3712191
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d2-102",
+  "nivel": "A2",
+  "t": "It only takes thirty minutes by car.",
+  "pt": "Leva só trinta minutos de carro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   265453,
+   957203
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d2-103",
+  "nivel": "A2",
+  "t": "This coffee is quite strong.",
+  "pt": "Este café está bem forte.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2276333,
+   5906035
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-104",
+  "nivel": "A2",
+  "t": "A cat was on the table.",
+  "pt": "Um gato estava em cima da mesa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1078093,
+   1632202
+  ],
+  "autores": [
+   "keira_n",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-105",
+  "nivel": "A2",
+  "t": "You said it would never happen.",
+  "pt": "Você disse que isso nunca aconteceria.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2835671,
+   3428215
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d2-106",
+  "nivel": "A2",
+  "t": "The sun gives us light and heat.",
+  "pt": "O sol nos dá luz e calor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   275126,
+   1072552
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-107",
+  "nivel": "A2",
+  "t": "It's a very big apple.",
+  "pt": "É uma maçã muito grande.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2420169,
+   2421520
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-108",
+  "nivel": "A2",
+  "t": "Maybe I can do it again.",
+  "pt": "Talvez eu possa fazer isso novamente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3826883,
+   5445755
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d2-109",
+  "nivel": "A2",
+  "t": "We've got to be ready for that.",
+  "pt": "Precisamos estar prontos para isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5544754,
+   5544793
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-110",
+  "nivel": "A2",
+  "t": "Can your mother drive a car?",
+  "pt": "A sua mãe sabe dirigir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   70944,
+   1394509
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-111",
+  "nivel": "A2",
+  "t": "Why can't you come to my party?",
+  "pt": "Por que você não pode vir à minha festa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   6789933,
+   6800545
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-112",
+  "nivel": "A2",
+  "t": "How's your project coming along?",
+  "pt": "Como vai o seu projeto?",
+  "fonte": "Tatoeba",
+  "ids": [
+   34058,
+   1926536
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-113",
+  "nivel": "A2",
+  "t": "I've learned some interesting things from this book.",
+  "pt": "Aprendi algumas coisas interessantes com este livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4496107,
+   7714775
+  ],
+  "autores": [
+   "CK",
+   "pedrolima"
+  ]
+ },
+ {
+  "id": "d2-114",
+  "nivel": "A2",
+  "t": "Even a child can understand it.",
+  "pt": "Até uma criança entende.",
+  "fonte": "Tatoeba",
+  "ids": [
+   245808,
+   3455539
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d2-115",
+  "nivel": "A2",
+  "t": "We spent the whole day at the beach.",
+  "pt": "Passamos o dia inteiro na praia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6142111,
+   6142081
+  ],
+  "autores": [
+   "carlosalberto",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-116",
+  "nivel": "A2",
+  "t": "You can't bring your cat to school.",
+  "pt": "Você não pode trazer o seu gato para a escola.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1572996,
+   1597508
+  ],
+  "autores": [
+   "fanty",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-117",
+  "nivel": "A2",
+  "t": "I'll never forget what you did tonight.",
+  "pt": "Nunca vou esquecer o que você fez hoje à noite.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6122896,
+   6776126
+  ],
+  "autores": [
+   "CK",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d2-118",
+  "nivel": "A2",
+  "t": "What's your younger sister's name?",
+  "pt": "Qual é o nome da sua irmã mais nova?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9483535,
+   10839536
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-119",
+  "nivel": "A2",
+  "t": "How much is this going to cost?",
+  "pt": "Quanto isto vai custar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5848859,
+   2712005
+  ],
+  "autores": [
+   "CK",
+   "Sitko"
+  ]
+ },
+ {
+  "id": "d2-120",
+  "nivel": "A2",
+  "t": "There's a thirty percent chance of rain.",
+  "pt": "Há trinta por cento de chance de chuva.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8233235,
+   8330101
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d2-121",
+  "nivel": "A2",
+  "t": "We have to pay attention and listen.",
+  "pt": "Nós temos que prestar atenção e escutar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5762727,
+   9621004
+  ],
+  "autores": [
+   "BHO",
+   "oneberto"
+  ]
+ },
+ {
+  "id": "d2-122",
+  "nivel": "A2",
+  "t": "I've already seen this movie.",
+  "pt": "Eu já vi este filme.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4499655,
+   5829542
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-123",
+  "nivel": "A2",
+  "t": "That's why this is never going to happen again.",
+  "pt": "É por isso que isto nunca mais vai acontecer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3135715,
+   5373969
+  ],
+  "autores": [
+   "CK",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d2-124",
+  "nivel": "A2",
+  "t": "Who are your closest friends?",
+  "pt": "Quem são os seus amigos mais próximos?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1747578,
+   1480879
+  ],
+  "autores": [
+   "belgavox",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-125",
+  "nivel": "A2",
+  "t": "I've been waiting for almost half an hour.",
+  "pt": "Estou esperando há quase meia hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2894659,
+   11136580
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-126",
+  "nivel": "A2",
+  "t": "She cut the cake in two.",
+  "pt": "Ela cortou o bolo em dois.",
+  "fonte": "Tatoeba",
+  "ids": [
+   505940,
+   1322789
+  ],
+  "autores": [
+   "blay_paul",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-127",
+  "nivel": "A2",
+  "t": "People your age often have this problem.",
+  "pt": "Pessoas da sua idade costumam ter este problema.",
+  "fonte": "Tatoeba",
+  "ids": [
+   71273,
+   921880
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-128",
+  "nivel": "A2",
+  "t": "You look just like your older brother.",
+  "pt": "Você é igualzinho ao seu irmão mais velho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1396428,
+   1488025
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-129",
+  "nivel": "A2",
+  "t": "Why's it so hot in here?",
+  "pt": "Por que está tão quente aqui?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3823895,
+   4986377
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-130",
+  "nivel": "A2",
+  "t": "They come from the same country.",
+  "pt": "Eles vêm do mesmo país.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1699202,
+   1701039
+  ],
+  "autores": [
+   "Spamster",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-131",
+  "nivel": "A2",
+  "t": "How long have you been able to drive?",
+  "pt": "Há quanto tempo você sabe dirigir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4730865,
+   4730864
+  ],
+  "autores": [
+   "markpalmer",
+   "markpalmer"
+  ]
+ },
+ {
+  "id": "d2-132",
+  "nivel": "A2",
+  "t": "Do you think the weather will be good?",
+  "pt": "Você acha que o tempo vai estar bom?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9693071,
+   3586331
+  ],
+  "autores": [
+   "Nylez",
+   "WeissL"
+  ]
+ },
+ {
+  "id": "d2-133",
+  "nivel": "A2",
+  "t": "I'd like to tell you the truth.",
+  "pt": "Eu gostaria de te dizer a verdade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4986457,
+   5006193
+  ],
+  "autores": [
+   "Airvian",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-134",
+  "nivel": "A2",
+  "t": "He works in a call center.",
+  "pt": "Ele trabalha num call center.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1777409,
+   2780258
+  ],
+  "autores": [
+   "Spamster",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-135",
+  "nivel": "A2",
+  "t": "Do we have classes tomorrow?",
+  "pt": "Temos aulas amanhã?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8272409,
+   8292218
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d2-136",
+  "nivel": "A2",
+  "t": "The game has already started.",
+  "pt": "O jogo já começou.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4502286,
+   8538714
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-137",
+  "nivel": "A2",
+  "t": "Nobody wants him to come.",
+  "pt": "Ninguém quer que ele venha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   914059,
+   4006843
+  ],
+  "autores": [
+   "Jane_Austen",
+   "Laudemilson"
+  ]
+ },
+ {
+  "id": "d2-138",
+  "nivel": "A2",
+  "t": "You have to follow the rules.",
+  "pt": "Você tem que seguir as regras.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3783117,
+   3779400
+  ],
+  "autores": [
+   "CK",
+   "victorhugosilvaspbr"
+  ]
+ },
+ {
+  "id": "d2-139",
+  "nivel": "A2",
+  "t": "I'm going to be in my office all afternoon.",
+  "pt": "Eu vou estar no meu escritório a tarde toda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6658409,
+   7414292
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-140",
+  "nivel": "A2",
+  "t": "This train stops at every station.",
+  "pt": "Este trem para em todas as estações.",
+  "fonte": "Tatoeba",
+  "ids": [
+   56480,
+   756769
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d2-141",
+  "nivel": "A2",
+  "t": "This is the girl that came yesterday.",
+  "pt": "Esta é a menina que veio ontem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   58519,
+   997969
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-142",
+  "nivel": "A2",
+  "t": "It was harder than I expected.",
+  "pt": "Foi mais difícil do que eu esperava.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2769054,
+   8458746
+  ],
+  "autores": [
+   "Hybrid",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-143",
+  "nivel": "A2",
+  "t": "Wait for your turn, please.",
+  "pt": "Espere a sua vez, por favor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   266984,
+   2342791
+  ],
+  "autores": [
+   "CK",
+   "Matheus"
+  ]
+ },
+ {
+  "id": "d2-144",
+  "nivel": "A2",
+  "t": "You won't be needing that.",
+  "pt": "Você não vai precisar disso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1895645,
+   5590661
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d2-145",
+  "nivel": "A2",
+  "t": "Your daughter isn't a girl anymore.",
+  "pt": "Sua filha já não é mais uma menina.",
+  "fonte": "Tatoeba",
+  "ids": [
+   703141,
+   950878
+  ],
+  "autores": [
+   "papabear",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-146",
+  "nivel": "A2",
+  "t": "I'll stay with you until Monday.",
+  "pt": "Eu vou ficar com você até segunda.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8810475,
+   8967531
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d2-147",
+  "nivel": "A2",
+  "t": "OK, I'll see you tomorrow.",
+  "pt": "OK, até amanhã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9423297,
+   10621913
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d2-148",
+  "nivel": "A2",
+  "t": "Who else might've done it?",
+  "pt": "Quem mais poderia ter feito isso?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4015026,
+   4170928
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d2-149",
+  "nivel": "A2",
+  "t": "She has to pay for the book.",
+  "pt": "Ela tem que pagar pelo livro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   311414,
+   3463185
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d2-150",
+  "nivel": "A2",
+  "t": "Can you tell right from wrong?",
+  "pt": "Você consegue distinguir o que é certo do que é errado?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1180849,
+   1571322
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-01",
+  "nivel": "B1",
+  "t": "You're not allowed to speak French here.",
+  "pt": "Você não pode falar em francês aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6962884,
+   6969469
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-02",
+  "nivel": "B1",
+  "t": "She stood up to answer the phone.",
+  "pt": "Ela se levantou para atender o telefone.",
+  "fonte": "Tatoeba",
+  "ids": [
+   315943,
+   9850596
+  ],
+  "autores": [
+   "CK",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d3-03",
+  "nivel": "B1",
+  "t": "They had accepted what was necessary to win.",
+  "pt": "Eles tinham aceitado o que era necessário para vencer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   802568,
+   8913568
+  ],
+  "autores": [
+   "Source_VOA",
+   "tresoldi"
+  ]
+ },
+ {
+  "id": "d3-04",
+  "nivel": "B1",
+  "t": "I helped my brother move his desk.",
+  "pt": "Ajudei meu irmão a mover sua escrivaninha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   259571,
+   1608022
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-05",
+  "nivel": "B1",
+  "t": "My book has to be somewhere in the room.",
+  "pt": "Meu livro tem de estar em algum lugar no quarto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   660398,
+   1467529
+  ],
+  "autores": [
+   "CS",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-06",
+  "nivel": "B1",
+  "t": "I spoke loudly so that everyone could hear me.",
+  "pt": "Eu falei alto para que todo mundo pudesse me ouvir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   32138,
+   1394359
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-07",
+  "nivel": "B1",
+  "t": "Children should keep away from the river. It's dangerous.",
+  "pt": "Crianças não devem chegar perto do rio. É perigoso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   245915,
+   5087393
+  ],
+  "autores": [
+   "CM",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d3-08",
+  "nivel": "B1",
+  "t": "I prefer traveling on my own.",
+  "pt": "Prefiro viajar sozinho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1560366,
+   1564645
+  ],
+  "autores": [
+   "Grim_fandango",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-09",
+  "nivel": "B1",
+  "t": "The library is on the 4th floor.",
+  "pt": "A biblioteca fica no quarto andar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   270708,
+   9838983
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-10",
+  "nivel": "B1",
+  "t": "The job looked quite simple, but it took me a week.",
+  "pt": "O trabalho parecia bastante simples mas me custou uma semana.",
+  "fonte": "Tatoeba",
+  "ids": [
+   47614,
+   948898
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d3-11",
+  "nivel": "B1",
+  "t": "The fact was brought to light.",
+  "pt": "O fato veio à tona.",
+  "fonte": "Tatoeba",
+  "ids": [
+   46059,
+   2456346
+  ],
+  "autores": [
+   "CM",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d3-12",
+  "nivel": "B1",
+  "t": "You are running low on fuel.",
+  "pt": "Seu combustível está acabando.",
+  "fonte": "Tatoeba",
+  "ids": [
+   681402,
+   12142420
+  ],
+  "autores": [
+   "Source_VOA",
+   "azcor"
+  ]
+ },
+ {
+  "id": "d3-13",
+  "nivel": "B1",
+  "t": "Her father passed away last week.",
+  "pt": "Seu pai morreu na semana passada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   308975,
+   1306661
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-14",
+  "nivel": "B1",
+  "t": "I have nothing further to say.",
+  "pt": "Eu não tenho mais nada para dizer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   30336,
+   1194239
+  ],
+  "autores": [
+   "CK",
+   "lazymoose"
+  ]
+ },
+ {
+  "id": "d3-15",
+  "nivel": "B1",
+  "t": "I'd like to join your group.",
+  "pt": "Gostaria de me juntar ao seu grupo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   71562,
+   1396663
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-16",
+  "nivel": "B1",
+  "t": "I can't sleep on the floor.",
+  "pt": "Não consigo dormir no chão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7791683,
+   2105966
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-17",
+  "nivel": "B1",
+  "t": "Do you have any brothers or sisters?",
+  "pt": "Você tem irmãos?",
+  "fonte": "Tatoeba",
+  "ids": [
+   953192,
+   958682
+  ],
+  "autores": [
+   "CK",
+   "bufo"
+  ]
+ },
+ {
+  "id": "d3-18",
+  "nivel": "B1",
+  "t": "Let's go to a concert together.",
+  "pt": "Vamos a um show juntos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1039535,
+   4866841
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-19",
+  "nivel": "B1",
+  "t": "Our company makes use of the Internet.",
+  "pt": "Nossa empresa utiliza a internet.",
+  "fonte": "Tatoeba",
+  "ids": [
+   23446,
+   951473
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d3-20",
+  "nivel": "B1",
+  "t": "She brought a cup of tea to me.",
+  "pt": "Ela me trouxe uma xícara de chá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   314142,
+   1312018
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-21",
+  "nivel": "B1",
+  "t": "I'm going to take a shower.",
+  "pt": "Eu vou tomar um banho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   706889,
+   418113
+  ],
+  "autores": [
+   "papabear",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-22",
+  "nivel": "B1",
+  "t": "I'm in love with Tom's girlfriend.",
+  "pt": "Estou apaixonado pela namorada de Tom.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2540513,
+   5515397
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-23",
+  "nivel": "B1",
+  "t": "At least I'm honest and I say I'm not perfect.",
+  "pt": "Pelo menos eu sou honesto e digo que não sou perfeito.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1155625,
+   1470090
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-24",
+  "nivel": "B1",
+  "t": "Tell me your story. I am all ears.",
+  "pt": "Me conte sua história. Sou todo ouvidos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   70319,
+   10836452
+  ],
+  "autores": [
+   "CM",
+   "DavidDias"
+  ]
+ },
+ {
+  "id": "d3-25",
+  "nivel": "B1",
+  "t": "Do you have one that is a little smaller?",
+  "pt": "Você tem um menorzinho?",
+  "fonte": "Tatoeba",
+  "ids": [
+   774715,
+   1701216
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-26",
+  "nivel": "B1",
+  "t": "I'd rather go hungry than eat this.",
+  "pt": "Prefiro passar fome a comer isto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1495757,
+   5559513
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-27",
+  "nivel": "B1",
+  "t": "He hid himself behind the door.",
+  "pt": "Ele se escondeu atrás da porta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   296149,
+   381677
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-28",
+  "nivel": "B1",
+  "t": "Can I get a glass of water?",
+  "pt": "Posso pegar um copo de água?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3328451,
+   11169978
+  ],
+  "autores": [
+   "CK",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d3-29",
+  "nivel": "B1",
+  "t": "We moved to New York last fall.",
+  "pt": "Nós nos mudamos para Nova York no outono passado.",
+  "fonte": "Tatoeba",
+  "ids": [
+   19431,
+   7289381
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-30",
+  "nivel": "B1",
+  "t": "Could you help me fill out this form?",
+  "pt": "Você poderia me ajudar a preencher este formulário?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8206198,
+   8192220
+  ],
+  "autores": [
+   "josivangoncalves",
+   "josivangoncalves"
+  ]
+ },
+ {
+  "id": "d3-31",
+  "nivel": "B1",
+  "t": "My opinion is the same as yours.",
+  "pt": "Minha opinião é a mesma que a sua.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4724161,
+   3983141
+  ],
+  "autores": [
+   "panamicua",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-32",
+  "nivel": "B1",
+  "t": "I made myself a cup of hot chocolate.",
+  "pt": "Eu fiz uma xícara de chocolate quente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4296322,
+   6994898
+  ],
+  "autores": [
+   "mervert1",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-33",
+  "nivel": "B1",
+  "t": "I have to book a hotel room.",
+  "pt": "Tenho que reservar um quarto de hotel.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1744970,
+   6969790
+  ],
+  "autores": [
+   "Amastan",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-34",
+  "nivel": "B1",
+  "t": "She went to the museum by taxi.",
+  "pt": "Ela foi ao museu de táxi.",
+  "fonte": "Tatoeba",
+  "ids": [
+   388676,
+   1357372
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-35",
+  "nivel": "B1",
+  "t": "He got dressed and went outside.",
+  "pt": "Ele se vestiu e saiu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   938198,
+   2852416
+  ],
+  "autores": [
+   "FeuDRenais",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d3-36",
+  "nivel": "B1",
+  "t": "I'm proud of what they've done.",
+  "pt": "Estou orgulhoso do que eles fizeram.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7737097,
+   10723639
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d3-37",
+  "nivel": "B1",
+  "t": "Anywhere with a bed will do.",
+  "pt": "Qualquer lugar com uma cama serve.",
+  "fonte": "Tatoeba",
+  "ids": [
+   33954,
+   2149392
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-38",
+  "nivel": "B1",
+  "t": "You can say whatever you want.",
+  "pt": "Você pode dizer o que quiser.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2014061,
+   2634511
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-39",
+  "nivel": "B1",
+  "t": "I go to church by car.",
+  "pt": "Vou à igreja de carro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   258388,
+   1447630
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-40",
+  "nivel": "B1",
+  "t": "I've agreed not to do that.",
+  "pt": "Eu concordei em não fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6765557,
+   7235216
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-41",
+  "nivel": "B1",
+  "t": "I always enjoy hearing you sing.",
+  "pt": "Eu sempre gosto de ouvir você cantar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3532130,
+   3654952
+  ],
+  "autores": [
+   "CK",
+   "Luciosp"
+  ]
+ },
+ {
+  "id": "d3-42",
+  "nivel": "B1",
+  "t": "I prefer traveling by train to flying.",
+  "pt": "Prefiro viajar de trem a viajar de avião.",
+  "fonte": "Tatoeba",
+  "ids": [
+   28935,
+   1462014
+  ],
+  "autores": [
+   "CK",
+   "sugoi"
+  ]
+ },
+ {
+  "id": "d3-43",
+  "nivel": "B1",
+  "t": "I'll never forget my first kiss.",
+  "pt": "Eu nunca esquecerei meu primeiro beijo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2869113,
+   5611053
+  ],
+  "autores": [
+   "Hybrid",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-44",
+  "nivel": "B1",
+  "t": "I found the key that I was looking for.",
+  "pt": "Eu encontrei a chave que estava procurando.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1225682,
+   5571750
+  ],
+  "autores": [
+   "tsayng",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-45",
+  "nivel": "B1",
+  "t": "I did not notice how she was dressed.",
+  "pt": "Não reparei como ela estava vestida.",
+  "fonte": "Tatoeba",
+  "ids": [
+   261015,
+   1456223
+  ],
+  "autores": [
+   "CS",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-46",
+  "nivel": "B1",
+  "t": "Won't you go shopping with me?",
+  "pt": "Você não vem fazer compras comigo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   27676,
+   4485673
+  ],
+  "autores": [
+   "CK",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d3-47",
+  "nivel": "B1",
+  "t": "Could you please wait a minute?",
+  "pt": "Você poderia esperar um minuto?",
+  "fonte": "Tatoeba",
+  "ids": [
+   681489,
+   5187269
+  ],
+  "autores": [
+   "Source_VOA",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-48",
+  "nivel": "B1",
+  "t": "I know it's not a joke.",
+  "pt": "Eu sei que não é uma piada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2376066,
+   10196487
+  ],
+  "autores": [
+   "CK",
+   "BranTheOliver"
+  ]
+ },
+ {
+  "id": "d3-49",
+  "nivel": "B1",
+  "t": "I want this to be yours.",
+  "pt": "Quero que isso seja seu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2011895,
+   6781781
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-50",
+  "nivel": "B1",
+  "t": "I knew I'd seen you somewhere before.",
+  "pt": "Sabia que já tinha te visto em algum lugar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8579760,
+   8579761
+  ],
+  "autores": [
+   "bill",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-51",
+  "nivel": "B1",
+  "t": "That statement is only half true.",
+  "pt": "Essa afirmação é apenas meia verdade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8341521,
+   8343097
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-52",
+  "nivel": "B1",
+  "t": "Would you like to go fishing with me?",
+  "pt": "Quer ir pescar comigo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   938887,
+   5205533
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-53",
+  "nivel": "B1",
+  "t": "He told a very funny joke.",
+  "pt": "Ele contou uma piada muito engraçada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2258475,
+   3687790
+  ],
+  "autores": [
+   "_undertoad",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-54",
+  "nivel": "B1",
+  "t": "How can I ever forgive myself?",
+  "pt": "Como vou poder me perdoar algum dia?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1000480,
+   1001787
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-55",
+  "nivel": "B1",
+  "t": "I went to the zoo with my sister.",
+  "pt": "Fui ao jardim zoológico com minha irmã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   257947,
+   1799859
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-56",
+  "nivel": "B1",
+  "t": "The train will arrive on time.",
+  "pt": "O trem chegará na hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2747695,
+   2750086
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-57",
+  "nivel": "B1",
+  "t": "I promise I'll be there in an hour.",
+  "pt": "Eu prometo que estarei aí em uma hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6194943,
+   6198625
+  ],
+  "autores": [
+   "sundown",
+   "User75171"
+  ]
+ },
+ {
+  "id": "d3-58",
+  "nivel": "B1",
+  "t": "That's what we were supposed to do.",
+  "pt": "Isso é o que nós deveríamos fazer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6003811,
+   6287880
+  ],
+  "autores": [
+   "CK",
+   "heo598"
+  ]
+ },
+ {
+  "id": "d3-59",
+  "nivel": "B1",
+  "t": "Does she still have a temperature?",
+  "pt": "Ela ainda tem febre?",
+  "fonte": "Tatoeba",
+  "ids": [
+   531879,
+   3867849
+  ],
+  "autores": [
+   "CM",
+   "Wolgoon"
+  ]
+ },
+ {
+  "id": "d3-60",
+  "nivel": "B1",
+  "t": "China is the largest country in Asia.",
+  "pt": "A China é o maior país da Ásia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   277495,
+   405629
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-61",
+  "nivel": "B1",
+  "t": "When did you notice that your wallet was missing?",
+  "pt": "Quando você percebeu que a sua carteira tinha sumido?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8238952,
+   8329930
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-62",
+  "nivel": "B1",
+  "t": "Speaking foreign languages is not easy.",
+  "pt": "Falar idiomas estrangeiros não é fácil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   21893,
+   972224
+  ],
+  "autores": [
+   "Swift",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d3-63",
+  "nivel": "B1",
+  "t": "The doctor advised me not to eat too much.",
+  "pt": "O médico me aconselhou a não comer demais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   27961,
+   924825
+  ],
+  "autores": [
+   "CK",
+   "Covered"
+  ]
+ },
+ {
+  "id": "d3-64",
+  "nivel": "B1",
+  "t": "He knows a lot about wild animals.",
+  "pt": "Ele sabe muito sobre animais selvagens.",
+  "fonte": "Tatoeba",
+  "ids": [
+   302038,
+   1483150
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-65",
+  "nivel": "B1",
+  "t": "Let's see if there's any damage.",
+  "pt": "Vamos ver se há algum dano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3392600,
+   7826545
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-66",
+  "nivel": "B1",
+  "t": "I passed the information on to him.",
+  "pt": "Eu passei a informação para ele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   254512,
+   2855905
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d3-67",
+  "nivel": "B1",
+  "t": "I heard it on the radio.",
+  "pt": "Ouvi no rádio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   255910,
+   1417427
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-68",
+  "nivel": "B1",
+  "t": "You may always use my dictionary.",
+  "pt": "Você pode usar o meu dicionário sempre que quiser.",
+  "fonte": "Tatoeba",
+  "ids": [
+   66187,
+   658044
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-69",
+  "nivel": "B1",
+  "t": "I think it's necessary for you to see him.",
+  "pt": "Acho que você precisa ir vê-lo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1456150,
+   1457012
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-70",
+  "nivel": "B1",
+  "t": "You should learn how to use your dictionary.",
+  "pt": "Você deveria aprender a usar seu dicionário.",
+  "fonte": "Tatoeba",
+  "ids": [
+   16030,
+   1236426
+  ],
+  "autores": [
+   "Swift",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-71",
+  "nivel": "B1",
+  "t": "We won't be allowed to do that here.",
+  "pt": "Não teremos permissão para fazer isso aqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8406032,
+   8415635
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-72",
+  "nivel": "B1",
+  "t": "I know that I'm going to regret this.",
+  "pt": "Sei que vou me arrepender disto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7517211,
+   8510232
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-73",
+  "nivel": "B1",
+  "t": "What you're saying isn't making any sense.",
+  "pt": "Isso que você está dizendo não faz o menor sentido.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10123907,
+   7822153
+  ],
+  "autores": [
+   "DJ_Saidez",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-74",
+  "nivel": "B1",
+  "t": "Please put a lot of cream in my coffee.",
+  "pt": "Por favor, coloque bastante creme no meu café.",
+  "fonte": "Tatoeba",
+  "ids": [
+   62242,
+   9960662
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-75",
+  "nivel": "B1",
+  "t": "The bad weather prevented us from leaving.",
+  "pt": "O mau tempo nos impediu de sair.",
+  "fonte": "Tatoeba",
+  "ids": [
+   28547,
+   4997914
+  ],
+  "autores": [
+   "Dejo",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d3-76",
+  "nivel": "B1",
+  "t": "Please take a message for me.",
+  "pt": "Por favor, anote um recado para mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   456629,
+   5431866
+  ],
+  "autores": [
+   "lukaszpp",
+   "amico1"
+  ]
+ },
+ {
+  "id": "d3-77",
+  "nivel": "B1",
+  "t": "He hid behind the black car.",
+  "pt": "Ele se escondeu atrás do carro preto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1580158,
+   1584190
+  ],
+  "autores": [
+   "fanty",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-78",
+  "nivel": "B1",
+  "t": "I'm going to my sister's wedding this weekend.",
+  "pt": "Vou ao casamento da minha irmã neste fim de semana.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7892544,
+   7897373
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d3-79",
+  "nivel": "B1",
+  "t": "That should work in my favor.",
+  "pt": "Isso deve funcionar a meu favor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9041924,
+   9065834
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-80",
+  "nivel": "B1",
+  "t": "It stopped snowing an hour ago.",
+  "pt": "Parou de nevar há uma hora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   27747,
+   785075
+  ],
+  "autores": [
+   "CK",
+   "alvren"
+  ]
+ },
+ {
+  "id": "d3-81",
+  "nivel": "B1",
+  "t": "Not all the students were present.",
+  "pt": "Nem todos os estudantes estavam presentes.",
+  "fonte": "Tatoeba",
+  "ids": [
+   51763,
+   3433994
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d3-82",
+  "nivel": "B1",
+  "t": "Why are you in the bathroom?",
+  "pt": "Por que você está no banheiro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   687776,
+   869250
+  ],
+  "autores": [
+   "lukaszpp",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-83",
+  "nivel": "B1",
+  "t": "I doubt that there's anyone following me.",
+  "pt": "Eu duvido que haja alguém me seguindo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7184146,
+   7372459
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-84",
+  "nivel": "B1",
+  "t": "He wrote down all the details.",
+  "pt": "Ele anotou todos os detalhes.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1096489,
+   7682152
+  ],
+  "autores": [
+   "CK",
+   "jjoao"
+  ]
+ },
+ {
+  "id": "d3-85",
+  "nivel": "B1",
+  "t": "She has worn the same hat for a month.",
+  "pt": "Ela usa o mesmo chapéu há um mês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   312537,
+   1558984
+  ],
+  "autores": [
+   "CK",
+   "roger_rf"
+  ]
+ },
+ {
+  "id": "d3-86",
+  "nivel": "B1",
+  "t": "Could you just get straight to the point?",
+  "pt": "Você poderia ir direto ao ponto?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1064124,
+   11145409
+  ],
+  "autores": [
+   "CM",
+   "MrJuice"
+  ]
+ },
+ {
+  "id": "d3-87",
+  "nivel": "B1",
+  "t": "What are you trying to hide?",
+  "pt": "O que você está tentando esconder?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1740923,
+   4532596
+  ],
+  "autores": [
+   "Spamster",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d3-88",
+  "nivel": "B1",
+  "t": "Is swimming allowed in this lake?",
+  "pt": "É permitido nadar neste lago?",
+  "fonte": "Tatoeba",
+  "ids": [
+   7937202,
+   5089632
+  ],
+  "autores": [
+   "adiante19",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-89",
+  "nivel": "B1",
+  "t": "It is nothing but a joke.",
+  "pt": "É só uma brincadeira.",
+  "fonte": "Tatoeba",
+  "ids": [
+   33038,
+   1846930
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-90",
+  "nivel": "B1",
+  "t": "He knows how to drive a truck.",
+  "pt": "Ele sabe dirigir caminhão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1751596,
+   6037481
+  ],
+  "autores": [
+   "Amastan",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d3-91",
+  "nivel": "B1",
+  "t": "I think he makes money by selling fish.",
+  "pt": "Acho que ele ganha dinheiro vendendo peixe.",
+  "fonte": "Tatoeba",
+  "ids": [
+   295274,
+   6765424
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-92",
+  "nivel": "B1",
+  "t": "He stood up and took a deep breath.",
+  "pt": "Ele se levantou e respirou fundo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   304652,
+   4424260
+  ],
+  "autores": [
+   "CK",
+   "KimiP"
+  ]
+ },
+ {
+  "id": "d3-93",
+  "nivel": "B1",
+  "t": "Can I talk to the manager?",
+  "pt": "Posso falar com o gerente?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3181458,
+   4368414
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d3-94",
+  "nivel": "B1",
+  "t": "No one is above the law.",
+  "pt": "Ninguém está acima da lei.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1989640,
+   4899686
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-95",
+  "nivel": "B1",
+  "t": "Where are they going in such a hurry?",
+  "pt": "Para onde eles estão indo com tanta pressa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   4015217,
+   9698623
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-96",
+  "nivel": "B1",
+  "t": "He has holes in his clothes.",
+  "pt": "Ele tem buracos nas roupas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1637154,
+   1637611
+  ],
+  "autores": [
+   "Spamster",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-97",
+  "nivel": "B1",
+  "t": "I thought you were a better chess player than me.",
+  "pt": "Achei que você jogasse xadrez melhor do que eu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4062870,
+   4064588
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-98",
+  "nivel": "B1",
+  "t": "I'm going to fix it myself.",
+  "pt": "Eu mesmo vou consertar isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5257329,
+   7284455
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-99",
+  "nivel": "B1",
+  "t": "I was in a lot of pain.",
+  "pt": "Eu estava com muita dor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3301013,
+   4821957
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-100",
+  "nivel": "B1",
+  "t": "I suggest we stay home and watch television.",
+  "pt": "Sugiro que a gente fique em casa e veja televisão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1420360,
+   1421465
+  ],
+  "autores": [
+   "etoile",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-101",
+  "nivel": "B1",
+  "t": "Have you ever lied to your mother?",
+  "pt": "Você já mentiu para a sua mãe?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1717375,
+   1718535
+  ],
+  "autores": [
+   "Amastan",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-102",
+  "nivel": "B1",
+  "t": "Are you trying to make me mad?",
+  "pt": "Você está tentando me irritar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3373052,
+   4769492
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-103",
+  "nivel": "B1",
+  "t": "She warmed herself by the fire.",
+  "pt": "Ela se esquentou perto do fogo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   312900,
+   404258
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-104",
+  "nivel": "B1",
+  "t": "The clouds were driven away by the wind.",
+  "pt": "O vento levou as nuvens embora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   26514,
+   5158205
+  ],
+  "autores": [
+   "Dejo",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-105",
+  "nivel": "B1",
+  "t": "I think we need to take a little break.",
+  "pt": "Eu acho que precisamos fazer uma pequena pausa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2986799,
+   6137838
+  ],
+  "autores": [
+   "CK",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d3-106",
+  "nivel": "B1",
+  "t": "Do you want to say goodbye?",
+  "pt": "Você quer se despedir?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2042941,
+   6802960
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-107",
+  "nivel": "B1",
+  "t": "Our country produces a lot of sugar.",
+  "pt": "Nosso país produz muito açúcar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   262586,
+   921940
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-108",
+  "nivel": "B1",
+  "t": "It is too difficult a problem for me to solve.",
+  "pt": "É um problema muito difícil para eu resolver.",
+  "fonte": "Tatoeba",
+  "ids": [
+   42677,
+   658089
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-109",
+  "nivel": "B1",
+  "t": "I can't picture her playing the piano.",
+  "pt": "Não consigo imaginá-la tocando piano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   261018,
+   6481621
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-110",
+  "nivel": "B1",
+  "t": "His father approved of his plan.",
+  "pt": "O pai aprovou o plano dele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   287441,
+   902420
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-111",
+  "nivel": "B1",
+  "t": "Even though I can speak Chinese, I can't read it.",
+  "pt": "Embora eu saiba falar chinês, não consigo ler.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7594642,
+   7816685
+  ],
+  "autores": [
+   "feudalism",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-112",
+  "nivel": "B1",
+  "t": "I need to wash my face.",
+  "pt": "Preciso lavar o rosto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6271659,
+   8442289
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-113",
+  "nivel": "B1",
+  "t": "Dinner will be ready when you arrive.",
+  "pt": "O jantar estará pronto quando você chegar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   881450,
+   881451
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-114",
+  "nivel": "B1",
+  "t": "That is the same umbrella that I found on the bus.",
+  "pt": "Esse é o mesmo guarda-chuva que eu encontrei no ônibus.",
+  "fonte": "Tatoeba",
+  "ids": [
+   42656,
+   2427542
+  ],
+  "autores": [
+   "CK",
+   "marcospcruz"
+  ]
+ },
+ {
+  "id": "d3-115",
+  "nivel": "B1",
+  "t": "You used to be able to see the church from here.",
+  "pt": "Antes dava para ver a igreja daqui.",
+  "fonte": "Tatoeba",
+  "ids": [
+   63677,
+   2660195
+  ],
+  "autores": [
+   "CK",
+   "Welton"
+  ]
+ },
+ {
+  "id": "d3-116",
+  "nivel": "B1",
+  "t": "She has a bag under her arm.",
+  "pt": "Ela tem uma bolsa embaixo do braço.",
+  "fonte": "Tatoeba",
+  "ids": [
+   317528,
+   1248922
+  ],
+  "autores": [
+   "CK",
+   "Welton"
+  ]
+ },
+ {
+  "id": "d3-117",
+  "nivel": "B1",
+  "t": "Leave a message and I'll call you.",
+  "pt": "Deixe uma mensagem e eu ligo para você.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1860648,
+   7345469
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-118",
+  "nivel": "B1",
+  "t": "That's something that we're prepared to do.",
+  "pt": "Isso é algo que estamos preparados para fazer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7136426,
+   13245711
+  ],
+  "autores": [
+   "CK",
+   "LucasDePaula"
+  ]
+ },
+ {
+  "id": "d3-119",
+  "nivel": "B1",
+  "t": "After the storm, the sea was calm.",
+  "pt": "Depois da tempestade, o mar ficou calmo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   325290,
+   6150147
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-120",
+  "nivel": "B1",
+  "t": "This gift is for my friend.",
+  "pt": "Este presente é para o meu amigo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2667920,
+   2669051
+  ],
+  "autores": [
+   "CM",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-121",
+  "nivel": "B1",
+  "t": "If I knew her address, I would write to her.",
+  "pt": "Se eu soubesse o endereço dela, escreveria para ela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   30638,
+   1554838
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-122",
+  "nivel": "B1",
+  "t": "It's important to protect our forests.",
+  "pt": "É importante proteger nossas florestas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8285313,
+   8288144
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-123",
+  "nivel": "B1",
+  "t": "There are over seven thousand languages in the world.",
+  "pt": "Há mais de sete mil línguas no mundo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   703294,
+   10786944
+  ],
+  "autores": [
+   "papabear",
+   "DavidDias"
+  ]
+ },
+ {
+  "id": "d3-124",
+  "nivel": "B1",
+  "t": "My little brother was injured in the accident.",
+  "pt": "Meu irmão mais novo se feriu no acidente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   251530,
+   1082781
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-125",
+  "nivel": "B1",
+  "t": "Give me a glass of water.",
+  "pt": "Me dá um copo d'água.",
+  "fonte": "Tatoeba",
+  "ids": [
+   249660,
+   2812032
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-126",
+  "nivel": "B1",
+  "t": "Who's the owner of this house?",
+  "pt": "Quem é o dono desta casa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8023851,
+   1292702
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-127",
+  "nivel": "B1",
+  "t": "They marched quickly toward the capital.",
+  "pt": "Eles marcharam depressa em direção à capital.",
+  "fonte": "Tatoeba",
+  "ids": [
+   802431,
+   4804052
+  ],
+  "autores": [
+   "Source_VOA",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-128",
+  "nivel": "B1",
+  "t": "She advised him not to smoke.",
+  "pt": "Ela o aconselhou a não fumar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   886862,
+   2166785
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-129",
+  "nivel": "B1",
+  "t": "I'm going back to the hotel.",
+  "pt": "Eu vou voltar para o hotel.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9668266,
+   9668269
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-130",
+  "nivel": "B1",
+  "t": "If you call me ahead of time, I'll be ready.",
+  "pt": "Se você me ligar com antecedência, estarei pronto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9069467,
+   9113011
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d3-131",
+  "nivel": "B1",
+  "t": "The parking lot was almost empty.",
+  "pt": "O estacionamento estava quase vazio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2540844,
+   5305077
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-132",
+  "nivel": "B1",
+  "t": "Your book is on the desk.",
+  "pt": "O seu livro está na escrivaninha.",
+  "fonte": "Tatoeba",
+  "ids": [
+   16908,
+   5184739
+  ],
+  "autores": [
+   "CK",
+   "KimiP"
+  ]
+ },
+ {
+  "id": "d3-133",
+  "nivel": "B1",
+  "t": "There are a lot of big cities in Brazil.",
+  "pt": "Há muitas cidades grandes no Brasil.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3932822,
+   3932824
+  ],
+  "autores": [
+   "muriloricci",
+   "muriloricci"
+  ]
+ },
+ {
+  "id": "d3-134",
+  "nivel": "B1",
+  "t": "My doctor advised me to give up smoking.",
+  "pt": "Meu médico me aconselhou a parar de fumar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   28002,
+   987647
+  ],
+  "autores": [
+   "jakov",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-135",
+  "nivel": "B1",
+  "t": "There is one apple on the desk.",
+  "pt": "Tem uma maçã em cima da mesa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   20567,
+   404812
+  ],
+  "autores": [
+   "blay_paul",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-136",
+  "nivel": "B1",
+  "t": "He knows how to teach languages.",
+  "pt": "Ele sabe ensinar idiomas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1752051,
+   8632461
+  ],
+  "autores": [
+   "Amastan",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-137",
+  "nivel": "B1",
+  "t": "What's the most unusual thing you've ever eaten?",
+  "pt": "Qual é a coisa mais incomum que você já comeu?",
+  "fonte": "Tatoeba",
+  "ids": [
+   9805868,
+   9805974
+  ],
+  "autores": [
+   "Igider",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d3-138",
+  "nivel": "B1",
+  "t": "She parted from her friend in tears.",
+  "pt": "Ela se despediu da amiga em lágrimas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   317468,
+   6977939
+  ],
+  "autores": [
+   "CM",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d3-139",
+  "nivel": "B1",
+  "t": "Hold the ball with both hands.",
+  "pt": "Segure a bola com as duas mãos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1394814,
+   1488047
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-140",
+  "nivel": "B1",
+  "t": "There are many cultures on Earth.",
+  "pt": "Existem muitas culturas na Terra.",
+  "fonte": "Tatoeba",
+  "ids": [
+   277159,
+   10079483
+  ],
+  "autores": [
+   "CM",
+   "mers"
+  ]
+ },
+ {
+  "id": "d3-141",
+  "nivel": "B1",
+  "t": "My car cost more than yours did.",
+  "pt": "Meu carro custou mais que o seu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1898315,
+   1900228
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d3-142",
+  "nivel": "B1",
+  "t": "The higher we climb, the colder it becomes.",
+  "pt": "Quanto mais alto subimos, mais frio fica.",
+  "fonte": "Tatoeba",
+  "ids": [
+   241236,
+   2466358
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d3-143",
+  "nivel": "B1",
+  "t": "You need to learn to protect yourself.",
+  "pt": "Você precisa aprender a se proteger.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4500555,
+   5015403
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-144",
+  "nivel": "B1",
+  "t": "Could you do me a favor?",
+  "pt": "Você poderia me fazer um favor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   485496,
+   981332
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d3-145",
+  "nivel": "B1",
+  "t": "My school is three kilometers from my home.",
+  "pt": "Minha escola fica a três quilômetros de casa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   10326149,
+   10624090
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-146",
+  "nivel": "B1",
+  "t": "We have some business to discuss.",
+  "pt": "Temos alguns negócios a tratar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1893838,
+   8656997
+  ],
+  "autores": [
+   "CK",
+   "Brasiliense"
+  ]
+ },
+ {
+  "id": "d3-147",
+  "nivel": "B1",
+  "t": "Would you mind speaking more slowly?",
+  "pt": "Você se importaria de falar mais devagar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   31293,
+   421867
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-148",
+  "nivel": "B1",
+  "t": "I'd like to borrow about three hundred thousand dollars.",
+  "pt": "Eu gostaria de pegar uns trezentos mil dólares emprestados.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1936519,
+   4812891
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d3-149",
+  "nivel": "B1",
+  "t": "My uncle works in this office.",
+  "pt": "Meu tio trabalha neste escritório.",
+  "fonte": "Tatoeba",
+  "ids": [
+   250248,
+   384826
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d3-150",
+  "nivel": "B1",
+  "t": "Where did you buy that umbrella?",
+  "pt": "Onde você comprou esse guarda-chuva?",
+  "fonte": "Tatoeba",
+  "ids": [
+   7736788,
+   10701765
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d4-01",
+  "nivel": "B2",
+  "t": "We're expecting a good harvest this year.",
+  "pt": "Estamos esperando uma boa colheita este ano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   243138,
+   1563608
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-02",
+  "nivel": "B2",
+  "t": "We should weigh the options carefully before making a decision.",
+  "pt": "Deveríamos ponderar as opções com cuidado antes de tomar uma decisão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   739165,
+   902702
+  ],
+  "autores": [
+   "darinmex",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-03",
+  "nivel": "B2",
+  "t": "There was no one in the mine when it blew up.",
+  "pt": "Não havia ninguém na mina quando ela explodiu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   244172,
+   8559411
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-04",
+  "nivel": "B2",
+  "t": "Can you recommend a hotel near the airport?",
+  "pt": "Você pode recomendar um hotel perto do aeroporto?",
+  "fonte": "Tatoeba",
+  "ids": [
+   3854772,
+   3900530
+  ],
+  "autores": [
+   "CK",
+   "Luciosp"
+  ]
+ },
+ {
+  "id": "d4-05",
+  "nivel": "B2",
+  "t": "It's a pleasure to see you again.",
+  "pt": "É um prazer vê-lo novamente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3096121,
+   5184623
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-06",
+  "nivel": "B2",
+  "t": "Last month our twenty-year-old daughter gave birth to a baby girl.",
+  "pt": "Mês passado, nossa filha de vinte anos deu à luz uma menina.",
+  "fonte": "Tatoeba",
+  "ids": [
+   272681,
+   1249419
+  ],
+  "autores": [
+   "CK",
+   "Welton"
+  ]
+ },
+ {
+  "id": "d4-07",
+  "nivel": "B2",
+  "t": "We had three centimeters of rain in thirty minutes.",
+  "pt": "Tivemos três centímetros de chuva em trinta minutos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11497813,
+   11814203
+  ],
+  "autores": [
+   "CK",
+   "ajdavidl"
+  ]
+ },
+ {
+  "id": "d4-08",
+  "nivel": "B2",
+  "t": "In the middle of the table stood a vase of roses.",
+  "pt": "Havia um vaso de rosas no centro da mesa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5413655,
+   9164844
+  ],
+  "autores": [
+   "AlanF_US",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-09",
+  "nivel": "B2",
+  "t": "At last, you've hit the nail on the head!",
+  "pt": "Enfim, você acertou na mosca!",
+  "fonte": "Tatoeba",
+  "ids": [
+   2264703,
+   3703726
+  ],
+  "autores": [
+   "_undertoad",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-10",
+  "nivel": "B2",
+  "t": "It's difficult to make up for wasted time.",
+  "pt": "É difícil recuperar o tempo perdido.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9699092,
+   9713718
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-11",
+  "nivel": "B2",
+  "t": "I got a fish bone stuck in my throat.",
+  "pt": "Fiquei com uma espinha entalada na garganta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   19356,
+   8098621
+  ],
+  "autores": [
+   "CK",
+   "iT4LL"
+  ]
+ },
+ {
+  "id": "d4-12",
+  "nivel": "B2",
+  "t": "I expect everything will go according to plan.",
+  "pt": "Eu estou contando com que tudo ande de acordo com o plano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2325777,
+   2445285
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d4-13",
+  "nivel": "B2",
+  "t": "We depend on foreign nations for our natural resources.",
+  "pt": "Dependemos de nações estrangeiras para nossos recursos naturais.",
+  "fonte": "Tatoeba",
+  "ids": [
+   29173,
+   904119
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-14",
+  "nivel": "B2",
+  "t": "I felt their pain, and suffered with them.",
+  "pt": "Senti a dor deles, e sofri com eles.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1440842,
+   1441660
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-15",
+  "nivel": "B2",
+  "t": "I have a pretty tight schedule today.",
+  "pt": "Tenho uma agenda muito apertada hoje.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1838186,
+   3188817
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-16",
+  "nivel": "B2",
+  "t": "We watched the sun setting behind the mountains.",
+  "pt": "Contemplamos o pôr do sol atrás das montanhas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   22831,
+   7576308
+  ],
+  "autores": [
+   "CK",
+   "jjoao"
+  ]
+ },
+ {
+  "id": "d4-17",
+  "nivel": "B2",
+  "t": "The guitar is so expensive that I can't afford it.",
+  "pt": "O violão é tão caro que eu não posso me dar ao luxo de comprá-lo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1586722,
+   1586896
+  ],
+  "autores": [
+   "Gulliver",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-18",
+  "nivel": "B2",
+  "t": "I like volleyball as well as basketball.",
+  "pt": "Gosto de vôlei tanto quanto de basquete.",
+  "fonte": "Tatoeba",
+  "ids": [
+   255394,
+   10711670
+  ],
+  "autores": [
+   "CK",
+   "MrJuice"
+  ]
+ },
+ {
+  "id": "d4-19",
+  "nivel": "B2",
+  "t": "I'd like to introduce some friends of mine.",
+  "pt": "Gostaria de apresentar alguns amigos meus.",
+  "fonte": "Tatoeba",
+  "ids": [
+   455847,
+   1396723
+  ],
+  "autores": [
+   "lukaszpp",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-20",
+  "nivel": "B2",
+  "t": "The train was delayed because of snow.",
+  "pt": "O trem atrasou por causa da neve.",
+  "fonte": "Tatoeba",
+  "ids": [
+   326241,
+   11143982
+  ],
+  "autores": [
+   "CK",
+   "MrJuice"
+  ]
+ },
+ {
+  "id": "d4-21",
+  "nivel": "B2",
+  "t": "We gained access to the house through the window.",
+  "pt": "Obtivemos acesso à casa por meio da janela.",
+  "fonte": "Tatoeba",
+  "ids": [
+   38411,
+   2165299
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-22",
+  "nivel": "B2",
+  "t": "We saw a castle ahead of us.",
+  "pt": "Nós vimos um castelo na nossa frente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   247626,
+   375125
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-23",
+  "nivel": "B2",
+  "t": "I broke a bone in my foot while exercising.",
+  "pt": "Quebrei um osso do pé enquanto me exercitava.",
+  "fonte": "Tatoeba",
+  "ids": [
+   256149,
+   1066682
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-24",
+  "nivel": "B2",
+  "t": "This looks like a good spot to set up camp.",
+  "pt": "Parece um bom lugar para armar a barraca.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4828361,
+   6875682
+  ],
+  "autores": [
+   "Hybrid",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d4-25",
+  "nivel": "B2",
+  "t": "What do you think the audience wants?",
+  "pt": "O que você acha que o público quer?",
+  "fonte": "Tatoeba",
+  "ids": [
+   954519,
+   1318791
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-26",
+  "nivel": "B2",
+  "t": "This is still too good to be thrown away.",
+  "pt": "Isto ainda está bom demais para jogar fora.",
+  "fonte": "Tatoeba",
+  "ids": [
+   55833,
+   1503037
+  ],
+  "autores": [
+   "CK",
+   "roger_rf"
+  ]
+ },
+ {
+  "id": "d4-27",
+  "nivel": "B2",
+  "t": "Is eating more than eight oranges a day bad for you?",
+  "pt": "Comer mais de oito laranjas por dia faz mal?",
+  "fonte": "Tatoeba",
+  "ids": [
+   953995,
+   2597869
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-28",
+  "nivel": "B2",
+  "t": "We'll just have to agree to disagree on this point.",
+  "pt": "Teremos que concordar em discordar neste ponto.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7732631,
+   11053331
+  ],
+  "autores": [
+   "CK",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d4-29",
+  "nivel": "B2",
+  "t": "Look up the definition of 'guy' in your dictionary.",
+  "pt": "Olhe a definição de \"cara\" no seu dicionário.",
+  "fonte": "Tatoeba",
+  "ids": [
+   17097,
+   897225
+  ],
+  "autores": [
+   "Eldad",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-30",
+  "nivel": "B2",
+  "t": "I used to go skiing in the winter.",
+  "pt": "Eu costumava esquiar no inverno.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3316853,
+   11028444
+  ],
+  "autores": [
+   "CK",
+   "omniglotman"
+  ]
+ },
+ {
+  "id": "d4-31",
+  "nivel": "B2",
+  "t": "He often walks with his hand in his pocket.",
+  "pt": "Ele costuma andar com a mão no bolso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   293310,
+   7995689
+  ],
+  "autores": [
+   "CM",
+   "lucasmg123"
+  ]
+ },
+ {
+  "id": "d4-32",
+  "nivel": "B2",
+  "t": "Father translated the French document into Japanese.",
+  "pt": "O pai traduziu o documento francês em japonês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   319048,
+   2470570
+  ],
+  "autores": [
+   "CM",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d4-33",
+  "nivel": "B2",
+  "t": "You have no authority to do that.",
+  "pt": "Você não tem autoridade para fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3356313,
+   4897089
+  ],
+  "autores": [
+   "CK",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d4-34",
+  "nivel": "B2",
+  "t": "I have no more than three thousand yen.",
+  "pt": "Não tenho mais que três mil ienes.",
+  "fonte": "Tatoeba",
+  "ids": [
+   254955,
+   1542846
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-35",
+  "nivel": "B2",
+  "t": "How many passengers are on this plane?",
+  "pt": "Quantos passageiros há neste avião?",
+  "fonte": "Tatoeba",
+  "ids": [
+   5851991,
+   8460751
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-36",
+  "nivel": "B2",
+  "t": "Do you keep all the promises that you make?",
+  "pt": "Você mantém todas as promessas que faz?",
+  "fonte": "Tatoeba",
+  "ids": [
+   7199630,
+   3492320
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d4-37",
+  "nivel": "B2",
+  "t": "I've never heard you complain about anything.",
+  "pt": "Eu nunca ouvi você reclamar de nada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5859849,
+   6936761
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-38",
+  "nivel": "B2",
+  "t": "That book had a lot of pages.",
+  "pt": "Esse livro tinha muitas páginas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   43926,
+   879807
+  ],
+  "autores": [
+   "Eldad",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-39",
+  "nivel": "B2",
+  "t": "What did he draw on the blackboard?",
+  "pt": "O que ele desenhou no quadro?",
+  "fonte": "Tatoeba",
+  "ids": [
+   241499,
+   1175210
+  ],
+  "autores": [
+   "CK",
+   "lazymoose"
+  ]
+ },
+ {
+  "id": "d4-40",
+  "nivel": "B2",
+  "t": "Could you please tell me what your cell phone number is?",
+  "pt": "Você poderia me dizer qual é o número do seu celular, por favor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   515002,
+   1143617
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-41",
+  "nivel": "B2",
+  "t": "Everything would be easier if we could float.",
+  "pt": "Tudo seria mais fácil se pudéssemos flutuar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1809546,
+   1810299
+  ],
+  "autores": [
+   "marcelostockle",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-42",
+  "nivel": "B2",
+  "t": "There is an exception to every rule.",
+  "pt": "Há uma exceção para toda regra.",
+  "fonte": "Tatoeba",
+  "ids": [
+   37529,
+   1396385
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-43",
+  "nivel": "B2",
+  "t": "Would it be OK if I came to the ceremony?",
+  "pt": "Teria algum problema se eu viesse à cerimônia?",
+  "fonte": "Tatoeba",
+  "ids": [
+   8363998,
+   8364308
+  ],
+  "autores": [
+   "CK",
+   "Mecamute"
+  ]
+ },
+ {
+  "id": "d4-44",
+  "nivel": "B2",
+  "t": "He has the bad habit of chewing his pencil.",
+  "pt": "Ele tem o péssimo hábito de morder seu lápis.",
+  "fonte": "Tatoeba",
+  "ids": [
+   843965,
+   844885
+  ],
+  "autores": [
+   "J_S",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-45",
+  "nivel": "B2",
+  "t": "A fool that considers himself smart is worse than any other fool.",
+  "pt": "Um idiota que se acha inteligente é pior que um simples idiota.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2963337,
+   1279657
+  ],
+  "autores": [
+   "PygmyAlpaca",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-46",
+  "nivel": "B2",
+  "t": "What do you think of the original plan?",
+  "pt": "O que você acha do plano original?",
+  "fonte": "Tatoeba",
+  "ids": [
+   48194,
+   972785
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-47",
+  "nivel": "B2",
+  "t": "If you want it fixed, fix it yourself.",
+  "pt": "Se você quiser consertar, conserte você mesmo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9055092,
+   9092678
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d4-48",
+  "nivel": "B2",
+  "t": "He gave me an orange in exchange for a piece of cake.",
+  "pt": "Ele me deu uma laranja em troca de um pedaço de bolo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   289779,
+   1010036
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d4-49",
+  "nivel": "B2",
+  "t": "I think it's time for me to buy a decent car.",
+  "pt": "Eu acho que é hora de eu comprar um carro decente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   903810,
+   904671
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-50",
+  "nivel": "B2",
+  "t": "She divided the cake into five pieces.",
+  "pt": "Ela dividiu o bolo em cinco pedaços.",
+  "fonte": "Tatoeba",
+  "ids": [
+   310784,
+   1247070
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-51",
+  "nivel": "B2",
+  "t": "From now on, I promise to be punctual.",
+  "pt": "De agora em diante, prometo ser pontual.",
+  "fonte": "Tatoeba",
+  "ids": [
+   56285,
+   4876050
+  ],
+  "autores": [
+   "CM",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-52",
+  "nivel": "B2",
+  "t": "Have you ever thought of becoming a nurse?",
+  "pt": "Você já pensou em virar enfermeira?",
+  "fonte": "Tatoeba",
+  "ids": [
+   20981,
+   913687
+  ],
+  "autores": [
+   "kebukebu",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-53",
+  "nivel": "B2",
+  "t": "That reminds me of something I heard yesterday.",
+  "pt": "Isso me faz lembrar de algo que ouvi ontem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3272457,
+   6321655
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-54",
+  "nivel": "B2",
+  "t": "The horse broke its neck when it fell.",
+  "pt": "O cavalo quebrou o pescoço quando caiu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   44518,
+   1175077
+  ],
+  "autores": [
+   "CK",
+   "lazymoose"
+  ]
+ },
+ {
+  "id": "d4-55",
+  "nivel": "B2",
+  "t": "The Japanese take their shoes off before entering their homes.",
+  "pt": "Os japoneses tiram os sapatos antes de entrar em suas casas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6383625,
+   6399742
+  ],
+  "autores": [
+   "Hybrid",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-56",
+  "nivel": "B2",
+  "t": "He was absent because of the storm.",
+  "pt": "Ele faltou por causa da tempestade.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2301986,
+   4796706
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-57",
+  "nivel": "B2",
+  "t": "When I was a kid, I often read comic books.",
+  "pt": "Quando eu era criança, costumava ler histórias em quadrinhos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9041138,
+   9066544
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d4-58",
+  "nivel": "B2",
+  "t": "Come and see me anytime you want to.",
+  "pt": "Venha me ver a qualquer hora que quiser.",
+  "fonte": "Tatoeba",
+  "ids": [
+   48802,
+   8877726
+  ],
+  "autores": [
+   "CK",
+   "heo598"
+  ]
+ },
+ {
+  "id": "d4-59",
+  "nivel": "B2",
+  "t": "Do you take me for a fool?",
+  "pt": "Você acha que eu sou idiota?",
+  "fonte": "Tatoeba",
+  "ids": [
+   16075,
+   1531494
+  ],
+  "autores": [
+   "Swift",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-60",
+  "nivel": "B2",
+  "t": "Robots have taken the place of men in this factory.",
+  "pt": "Os robôs tomaram o lugar dos homens nessa fábrica.",
+  "fonte": "Tatoeba",
+  "ids": [
+   59311,
+   1245229
+  ],
+  "autores": [
+   "CM",
+   "Welton"
+  ]
+ },
+ {
+  "id": "d4-61",
+  "nivel": "B2",
+  "t": "I want to know why you were absent yesterday.",
+  "pt": "Quero saber por que você faltou ontem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3737188,
+   7441554
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-62",
+  "nivel": "B2",
+  "t": "I'd advise you to do the same.",
+  "pt": "Eu aconselharia você a fazer o mesmo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2542552,
+   3433081
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d4-63",
+  "nivel": "B2",
+  "t": "Is there any particular color that you are interested in?",
+  "pt": "Tem alguma cor específica que te interesse?",
+  "fonte": "Tatoeba",
+  "ids": [
+   280518,
+   957833
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-64",
+  "nivel": "B2",
+  "t": "It is not known when he came up to London.",
+  "pt": "Não se sabe quando ele veio para Londres.",
+  "fonte": "Tatoeba",
+  "ids": [
+   282930,
+   1457059
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-65",
+  "nivel": "B2",
+  "t": "Let's pretend none of this ever happened.",
+  "pt": "Vamos fingir que nada disso aconteceu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3131636,
+   7367769
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-66",
+  "nivel": "B2",
+  "t": "I almost dropped my cellphone into the pool.",
+  "pt": "Eu quase derrubei o meu celular na piscina.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2291613,
+   5168123
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-67",
+  "nivel": "B2",
+  "t": "I was young when my parents got divorced.",
+  "pt": "Eu era jovem quando meus pais se divorciaram.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2783444,
+   13077835
+  ],
+  "autores": [
+   "CK",
+   "Castro5432"
+  ]
+ },
+ {
+  "id": "d4-68",
+  "nivel": "B2",
+  "t": "The moon came out from behind the cloud.",
+  "pt": "A lua saiu de trás da nuvem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   238780,
+   4677252
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-69",
+  "nivel": "B2",
+  "t": "A rope was thrown into the water.",
+  "pt": "Uma corda foi jogada na água.",
+  "fonte": "Tatoeba",
+  "ids": [
+   29443,
+   977304
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-70",
+  "nivel": "B2",
+  "t": "At any rate, he was satisfied with the results.",
+  "pt": "De qualquer forma, ele estava satisfeito com os resultados.",
+  "fonte": "Tatoeba",
+  "ids": [
+   66468,
+   2885796
+  ],
+  "autores": [
+   "CM",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d4-71",
+  "nivel": "B2",
+  "t": "The old woman studied the visitor carefully.",
+  "pt": "A velha observou o visitante com atenção.",
+  "fonte": "Tatoeba",
+  "ids": [
+   326401,
+   972186
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d4-72",
+  "nivel": "B2",
+  "t": "She nodded in response to my question.",
+  "pt": "Ela acenou com a cabeça em resposta à minha pergunta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   314342,
+   12456011
+  ],
+  "autores": [
+   "CK",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d4-73",
+  "nivel": "B2",
+  "t": "The police were on the scene of the accident.",
+  "pt": "A polícia estava no local do acidente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   238071,
+   11112800
+  ],
+  "autores": [
+   "CM",
+   "MrJuice"
+  ]
+ },
+ {
+  "id": "d4-74",
+  "nivel": "B2",
+  "t": "He invested all his capital in that business.",
+  "pt": "Ele investiu todo o capital dele nesse negócio.",
+  "fonte": "Tatoeba",
+  "ids": [
+   434914,
+   4809791
+  ],
+  "autores": [
+   "lukaszpp",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-75",
+  "nivel": "B2",
+  "t": "I had no intention of doing so.",
+  "pt": "Eu não tinha a intenção de fazer isso.",
+  "fonte": "Tatoeba",
+  "ids": [
+   2331696,
+   1058089
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-76",
+  "nivel": "B2",
+  "t": "They were able to live as they wanted in Massachusetts.",
+  "pt": "Eles podiam viver como queriam em Massachusetts.",
+  "fonte": "Tatoeba",
+  "ids": [
+   802719,
+   950945
+  ],
+  "autores": [
+   "Source_VOA",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d4-77",
+  "nivel": "B2",
+  "t": "I think that you're pulling my leg.",
+  "pt": "Acho que você está brincando comigo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8277164,
+   8290468
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d4-78",
+  "nivel": "B2",
+  "t": "I had to buy a new pair of boots.",
+  "pt": "Tive que comprar um par de botas novo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5807287,
+   11137493
+  ],
+  "autores": [
+   "CK",
+   "MrJuice"
+  ]
+ },
+ {
+  "id": "d4-79",
+  "nivel": "B2",
+  "t": "Did you hear someone ring the doorbell?",
+  "pt": "Você ouviu alguém tocar a campainha?",
+  "fonte": "Tatoeba",
+  "ids": [
+   276142,
+   5104389
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-80",
+  "nivel": "B2",
+  "t": "Translating is not nearly as easy as many people might think.",
+  "pt": "Traduzir não é tão fácil quanto muita gente pode pensar.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3304861,
+   6137997
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-81",
+  "nivel": "B2",
+  "t": "I knew it was wrong, but I did it anyway.",
+  "pt": "Eu sabia que era errado, mas fiz mesmo assim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1324338,
+   1326692
+  ],
+  "autores": [
+   "Scott",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-82",
+  "nivel": "B2",
+  "t": "These grapes are too sour to eat.",
+  "pt": "Estas uvas estão azedas demais para comer.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3380541,
+   4770454
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-83",
+  "nivel": "B2",
+  "t": "I am going to Spain in the fall.",
+  "pt": "Vou à Espanha no outono.",
+  "fonte": "Tatoeba",
+  "ids": [
+   875831,
+   875868
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-84",
+  "nivel": "B2",
+  "t": "The old houses were torn down to make room for a supermarket.",
+  "pt": "As casas antigas foram demolidas para dar espaço a um supermercado.",
+  "fonte": "Tatoeba",
+  "ids": [
+   52353,
+   715073
+  ],
+  "autores": [
+   "Swift",
+   "marcusps"
+  ]
+ },
+ {
+  "id": "d4-85",
+  "nivel": "B2",
+  "t": "What changes the world is communication, not information.",
+  "pt": "O que modifica o mundo é comunicação, não informação.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1741,
+   389294
+  ],
+  "autores": [
+   "Swift",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-86",
+  "nivel": "B2",
+  "t": "Mother divided the cake into eight pieces.",
+  "pt": "A mãe dividiu o bolo em oito pedaços.",
+  "fonte": "Tatoeba",
+  "ids": [
+   320638,
+   1322764
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-87",
+  "nivel": "B2",
+  "t": "I think it's unlikely that I'll be able to pass my driving test.",
+  "pt": "Acho improvável que eu passe na prova de direção.",
+  "fonte": "Tatoeba",
+  "ids": [
+   953644,
+   974718
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-88",
+  "nivel": "B2",
+  "t": "I lost my cell phone and I can't find it.",
+  "pt": "Eu perdi o meu celular e não consigo encontrá-lo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5112086,
+   5106664
+  ],
+  "autores": [
+   "CarpeLanam",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-89",
+  "nivel": "B2",
+  "t": "If you need a hand tomorrow, text me.",
+  "pt": "Se precisar de ajuda amanhã, me mande uma mensagem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9075034,
+   9116933
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d4-90",
+  "nivel": "B2",
+  "t": "You'd better avoid discussion of religion and politics.",
+  "pt": "É melhor evitar discussões sobre religião e política.",
+  "fonte": "Tatoeba",
+  "ids": [
+   266304,
+   4917574
+  ],
+  "autores": [
+   "CK",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-91",
+  "nivel": "B2",
+  "t": "Could you translate some sentences for me?",
+  "pt": "Você poderia traduzir algumas frases para mim?",
+  "fonte": "Tatoeba",
+  "ids": [
+   2371800,
+   2371803
+  ],
+  "autores": [
+   "CS",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-92",
+  "nivel": "B2",
+  "t": "It's a quarter after nine in the morning.",
+  "pt": "São nove e quinze da manhã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1113237,
+   1113238
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-93",
+  "nivel": "B2",
+  "t": "The President is usually accompanied by his wife when he goes abroad.",
+  "pt": "O presidente costuma ir ao exterior acompanhado da esposa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   275879,
+   902239
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-94",
+  "nivel": "B2",
+  "t": "Did you reserve a room at the hotel?",
+  "pt": "Você reservou um quarto no hotel?",
+  "fonte": "Tatoeba",
+  "ids": [
+   33363,
+   1143908
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-95",
+  "nivel": "B2",
+  "t": "The number of visitors to Singapore has increased year by year.",
+  "pt": "O número de visitantes em Cingapura vem aumentando ano a ano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   52469,
+   7447147
+  ],
+  "autores": [
+   "CM",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-96",
+  "nivel": "B2",
+  "t": "He said the treaty must be approved as written.",
+  "pt": "Ele disse que o tratado deve ser aprovado do jeito que está escrito.",
+  "fonte": "Tatoeba",
+  "ids": [
+   803280,
+   902463
+  ],
+  "autores": [
+   "Source_VOA",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-97",
+  "nivel": "B2",
+  "t": "If he keeps threatening you, then you should go to the police.",
+  "pt": "Se ele continuar te ameaçando, você deve ir à polícia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1488263,
+   1481064
+  ],
+  "autores": [
+   "arnxy20",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-98",
+  "nivel": "B2",
+  "t": "I go to bed at eleven every night.",
+  "pt": "Eu me deito às onze todas as noites.",
+  "fonte": "Tatoeba",
+  "ids": [
+   261865,
+   374979
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-99",
+  "nivel": "B2",
+  "t": "This is the best horse in the stable.",
+  "pt": "Este é o melhor cavalo do estábulo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3732906,
+   4228828
+  ],
+  "autores": [
+   "CK",
+   "carloseperola"
+  ]
+ },
+ {
+  "id": "d4-100",
+  "nivel": "B2",
+  "t": "What could've caused the house to burn down?",
+  "pt": "O que pode ter causado o incêndio que destruiu a casa?",
+  "fonte": "Tatoeba",
+  "ids": [
+   12381128,
+   12383513
+  ],
+  "autores": [
+   "CK",
+   "piterkeo"
+  ]
+ },
+ {
+  "id": "d4-101",
+  "nivel": "B2",
+  "t": "They arrived from England a week ago.",
+  "pt": "Eles chegaram da Inglaterra há uma semana.",
+  "fonte": "Tatoeba",
+  "ids": [
+   571939,
+   5191861
+  ],
+  "autores": [
+   "darinmex",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-102",
+  "nivel": "B2",
+  "t": "It’s a huge pleasure for me to be here with all of you.",
+  "pt": "É um prazer imenso para mim estar aqui com todos vocês.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8864016,
+   8864019
+  ],
+  "autores": [
+   "Ricardo14",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-103",
+  "nivel": "B2",
+  "t": "I do think that it's a pity.",
+  "pt": "Eu acho mesmo que é uma pena.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8226911,
+   8333855
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d4-104",
+  "nivel": "B2",
+  "t": "The company suffered a loss of one billion yen last year.",
+  "pt": "A empresa teve um prejuízo de um bilhão de ienes no ano passado.",
+  "fonte": "Tatoeba",
+  "ids": [
+   49092,
+   1810573
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-105",
+  "nivel": "B2",
+  "t": "The revolution has brought about many changes.",
+  "pt": "A revolução trouxe muitas mudanças.",
+  "fonte": "Tatoeba",
+  "ids": [
+   21659,
+   947170
+  ],
+  "autores": [
+   "CK",
+   "une_monica"
+  ]
+ },
+ {
+  "id": "d4-106",
+  "nivel": "B2",
+  "t": "We always have to obey the rules.",
+  "pt": "Sempre temos que obedecer às regras.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1044955,
+   1825805
+  ],
+  "autores": [
+   "CK",
+   "gleydin"
+  ]
+ },
+ {
+  "id": "d4-107",
+  "nivel": "B2",
+  "t": "The cat knocked the vase off the table.",
+  "pt": "O gato derrubou o vaso da mesa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   11201193,
+   11202687
+  ],
+  "autores": [
+   "shekitten",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-108",
+  "nivel": "B2",
+  "t": "Take this box down to the basement.",
+  "pt": "Leve esta caixa para o porão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5398367,
+   5398384
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-109",
+  "nivel": "B2",
+  "t": "We heard the sound of a distant bell.",
+  "pt": "Ouvimos o som de um sino distante.",
+  "fonte": "Tatoeba",
+  "ids": [
+   9419748,
+   4849815
+  ],
+  "autores": [
+   "Nylez",
+   "ianna"
+  ]
+ },
+ {
+  "id": "d4-110",
+  "nivel": "B2",
+  "t": "Maybe it's best not to add pepper.",
+  "pt": "Talvez seja melhor não pôr pimenta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4717639,
+   4810122
+  ],
+  "autores": [
+   "xorgy",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-111",
+  "nivel": "B2",
+  "t": "A coin dropped out of his pocket.",
+  "pt": "Caiu uma moeda do bolso dele.",
+  "fonte": "Tatoeba",
+  "ids": [
+   240956,
+   1952831
+  ],
+  "autores": [
+   "CK",
+   "Matheus"
+  ]
+ },
+ {
+  "id": "d4-112",
+  "nivel": "B2",
+  "t": "I'm going to use the new hammer that you gave me.",
+  "pt": "Vou usar o martelo novo que você me deu.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8819156,
+   8819187
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-113",
+  "nivel": "B2",
+  "t": "Thousands of homes were destroyed by the flood.",
+  "pt": "Milhares de casas foram destruídas pela enchente.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4870323,
+   10786663
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-114",
+  "nivel": "B2",
+  "t": "Judging from his expression, he is in a bad mood.",
+  "pt": "A julgar pela expressão, ele está de mau humor.",
+  "fonte": "Tatoeba",
+  "ids": [
+   287373,
+   3453369
+  ],
+  "autores": [
+   "Dejo",
+   "carlosalberto"
+  ]
+ },
+ {
+  "id": "d4-115",
+  "nivel": "B2",
+  "t": "Someday I'll buy a cotton candy machine.",
+  "pt": "Um dia eu vou comprar uma máquina de algodão-doce.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7003194,
+   417834
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-116",
+  "nivel": "B2",
+  "t": "Do you want to use my sunscreen?",
+  "pt": "Quer usar o meu protetor solar?",
+  "fonte": "Tatoeba",
+  "ids": [
+   10115992,
+   11053887
+  ],
+  "autores": [
+   "ddnktr",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-117",
+  "nivel": "B2",
+  "t": "My wife was pregnant at the time.",
+  "pt": "Minha esposa estava grávida na época.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5436430,
+   5475372
+  ],
+  "autores": [
+   "Hybrid",
+   "ToinhoAlam"
+  ]
+ },
+ {
+  "id": "d4-118",
+  "nivel": "B2",
+  "t": "How may I help you today, sir?",
+  "pt": "Em que posso ajudá-lo hoje, senhor?",
+  "fonte": "Tatoeba",
+  "ids": [
+   698749,
+   1141549
+  ],
+  "autores": [
+   "papabear",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-119",
+  "nivel": "B2",
+  "t": "How many galaxies are there in the universe?",
+  "pt": "Quantas galáxias existem no Universo?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1488134,
+   1487914
+  ],
+  "autores": [
+   "arnxy20",
+   "sugoi"
+  ]
+ },
+ {
+  "id": "d4-120",
+  "nivel": "B2",
+  "t": "The measure of success is not necessarily money.",
+  "pt": "A medida do sucesso não é necessariamente o dinheiro.",
+  "fonte": "Tatoeba",
+  "ids": [
+   5909541,
+   5909370
+  ],
+  "autores": [
+   "mailohilohi",
+   "sergiomelo"
+  ]
+ },
+ {
+  "id": "d4-121",
+  "nivel": "B2",
+  "t": "We must cancel our trip to Japan.",
+  "pt": "Temos que cancelar a nossa viagem ao Japão.",
+  "fonte": "Tatoeba",
+  "ids": [
+   281801,
+   1321140
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-122",
+  "nivel": "B2",
+  "t": "It is a pity that he should miss such a chance.",
+  "pt": "É uma pena ele perder uma chance dessas.",
+  "fonte": "Tatoeba",
+  "ids": [
+   282988,
+   7365126
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-123",
+  "nivel": "B2",
+  "t": "All of a sudden, a dog began barking.",
+  "pt": "De repente, um cachorro começou a latir.",
+  "fonte": "Tatoeba",
+  "ids": [
+   280701,
+   9866964
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-124",
+  "nivel": "B2",
+  "t": "There are two motorcycles at the gate of the park.",
+  "pt": "Há duas motos no portão do parque.",
+  "fonte": "Tatoeba",
+  "ids": [
+   882768,
+   882769
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-125",
+  "nivel": "B2",
+  "t": "You're the only person that can persuade him.",
+  "pt": "Você é a única pessoa que consegue convencê-lo.",
+  "fonte": "Tatoeba",
+  "ids": [
+   307873,
+   10668027
+  ],
+  "autores": [
+   "CK",
+   "Advanced"
+  ]
+ },
+ {
+  "id": "d4-126",
+  "nivel": "B2",
+  "t": "The movie was so boring I fell asleep.",
+  "pt": "O filme era tão chato que caí no sono.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8577778,
+   8591572
+  ],
+  "autores": [
+   "CK",
+   "bill"
+  ]
+ },
+ {
+  "id": "d4-127",
+  "nivel": "B2",
+  "t": "We have had plenty of snow this year.",
+  "pt": "Tivemos bastante neve este ano.",
+  "fonte": "Tatoeba",
+  "ids": [
+   243168,
+   1469665
+  ],
+  "autores": [
+   "CK",
+   "roger_rf"
+  ]
+ },
+ {
+  "id": "d4-128",
+  "nivel": "B2",
+  "t": "The root of a flower is as weak as a baby's finger.",
+  "pt": "A raiz de uma flor é tão fraca quanto o dedo de um bebê.",
+  "fonte": "Tatoeba",
+  "ids": [
+   274279,
+   2499169
+  ],
+  "autores": [
+   "CK",
+   "MarlonX19"
+  ]
+ },
+ {
+  "id": "d4-129",
+  "nivel": "B2",
+  "t": "Would you be willing to help me clean the garage?",
+  "pt": "Você estaria disposto a me ajudar a limpar a garagem?",
+  "fonte": "Tatoeba",
+  "ids": [
+   1140026,
+   1501411
+  ],
+  "autores": [
+   "CK",
+   "roger_rf"
+  ]
+ },
+ {
+  "id": "d4-130",
+  "nivel": "B2",
+  "t": "Look what I found under the sofa.",
+  "pt": "Olha o que eu encontrei debaixo do sofá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3820723,
+   13080535
+  ],
+  "autores": [
+   "CK",
+   "Castro5432"
+  ]
+ },
+ {
+  "id": "d4-131",
+  "nivel": "B2",
+  "t": "You won't be in time unless you run.",
+  "pt": "Você não vai chegar a tempo se não correr.",
+  "fonte": "Tatoeba",
+  "ids": [
+   274286,
+   999864
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-132",
+  "nivel": "B2",
+  "t": "I'm grateful for everything you've done for me.",
+  "pt": "Sou grato por tudo o que você fez por mim.",
+  "fonte": "Tatoeba",
+  "ids": [
+   6884810,
+   8138545
+  ],
+  "autores": [
+   "CK",
+   "lucasdcs"
+  ]
+ },
+ {
+  "id": "d4-133",
+  "nivel": "B2",
+  "t": "It has already been sixty years since our school was founded.",
+  "pt": "Já faz sessenta anos que a nossa escola foi fundada.",
+  "fonte": "Tatoeba",
+  "ids": [
+   262567,
+   4581912
+  ],
+  "autores": [
+   "CM",
+   "KimiP"
+  ]
+ },
+ {
+  "id": "d4-134",
+  "nivel": "B2",
+  "t": "Turtles lay their eggs in the sand.",
+  "pt": "As tartarugas põem seus ovos na areia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   7079778,
+   7077358
+  ],
+  "autores": [
+   "verymuchso",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-135",
+  "nivel": "B2",
+  "t": "Please help yourself to the apple pie.",
+  "pt": "Sirva-se da torta de maçã.",
+  "fonte": "Tatoeba",
+  "ids": [
+   54455,
+   920033
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-136",
+  "nivel": "B2",
+  "t": "He goes to a school for the deaf.",
+  "pt": "Ele estuda numa escola para surdos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1671823,
+   1672182
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-137",
+  "nivel": "B2",
+  "t": "Brazil supplies us with much of our coffee.",
+  "pt": "O Brasil nos fornece boa parte do nosso café.",
+  "fonte": "Tatoeba",
+  "ids": [
+   34220,
+   389324
+  ],
+  "autores": [
+   "CM",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-138",
+  "nivel": "B2",
+  "t": "He writes articles for the local newspaper.",
+  "pt": "Ele escreve artigos para o jornal local.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1429535,
+   1143321
+  ],
+  "autores": [
+   "azjani",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-139",
+  "nivel": "B2",
+  "t": "All of them agreed to the proposal.",
+  "pt": "Todos concordaram com a proposta.",
+  "fonte": "Tatoeba",
+  "ids": [
+   306054,
+   7589960
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-140",
+  "nivel": "B2",
+  "t": "It's fair if they get equal pay for the same job.",
+  "pt": "É justo eles receberem o mesmo pelo mesmo trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   680935,
+   1503546
+  ],
+  "autores": [
+   "Source_VOA",
+   "roger_rf"
+  ]
+ },
+ {
+  "id": "d4-141",
+  "nivel": "B2",
+  "t": "Everything is much more complicated than you think.",
+  "pt": "Tudo é muito mais complicado do que você pensa.",
+  "fonte": "Tatoeba",
+  "ids": [
+   8893253,
+   8914763
+  ],
+  "autores": [
+   "CK",
+   "JGEN"
+  ]
+ },
+ {
+  "id": "d4-142",
+  "nivel": "B2",
+  "t": "He turned off all the lights at eleven.",
+  "pt": "Ele apagou todas as luzes às onze.",
+  "fonte": "Tatoeba",
+  "ids": [
+   288383,
+   3276037
+  ],
+  "autores": [
+   "CK",
+   "Ricardo14"
+  ]
+ },
+ {
+  "id": "d4-143",
+  "nivel": "B2",
+  "t": "I'd suggest you order beef instead of chicken.",
+  "pt": "Eu recomendo que você peça carne em vez de frango.",
+  "fonte": "Tatoeba",
+  "ids": [
+   3144550,
+   7346838
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-144",
+  "nivel": "B2",
+  "t": "A bunch of people told me not to eat there.",
+  "pt": "Um monte de gente me disse para não comer lá.",
+  "fonte": "Tatoeba",
+  "ids": [
+   953068,
+   957494
+  ],
+  "autores": [
+   "CK",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-145",
+  "nivel": "B2",
+  "t": "This book will be printed next year.",
+  "pt": "Este livro será impresso no ano que vem.",
+  "fonte": "Tatoeba",
+  "ids": [
+   56853,
+   1338851
+  ],
+  "autores": [
+   "CK",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-146",
+  "nivel": "B2",
+  "t": "It is rude to talk when your mouth is full.",
+  "pt": "É falta de educação falar de boca cheia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   240515,
+   390797
+  ],
+  "autores": [
+   "CM",
+   "brauliobezerra"
+  ]
+ },
+ {
+  "id": "d4-147",
+  "nivel": "B2",
+  "t": "She needed the entire afternoon to complete the work.",
+  "pt": "Ela precisou da tarde inteira para completar o trabalho.",
+  "fonte": "Tatoeba",
+  "ids": [
+   1412516,
+   1413069
+  ],
+  "autores": [
+   "CS",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-148",
+  "nivel": "B2",
+  "t": "Yesterday I had a horrible accident on the highway.",
+  "pt": "Ontem eu sofri um acidente horrível na rodovia.",
+  "fonte": "Tatoeba",
+  "ids": [
+   4799075,
+   4800764
+  ],
+  "autores": [
+   "Fr_G",
+   "Luciosp"
+  ]
+ },
+ {
+  "id": "d4-149",
+  "nivel": "B2",
+  "t": "When in Rome, do as the Romans do.",
+  "pt": "Em Roma, faça como os romanos.",
+  "fonte": "Tatoeba",
+  "ids": [
+   353189,
+   1271998
+  ],
+  "autores": [
+   "zipangu",
+   "alexmarcelo"
+  ]
+ },
+ {
+  "id": "d4-150",
+  "nivel": "B2",
+  "t": "I'm preparing to interview my favorite group.",
+  "pt": "Estou me preparando para entrevistar meu grupo favorito.",
+  "fonte": "Tatoeba",
+  "ids": [
+   886172,
+   886173
+  ],
+  "autores": [
+   "CM",
+   "alexmarcelo"
+  ]
+ }
+]

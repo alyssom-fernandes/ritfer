@@ -72,10 +72,11 @@ export function falar(d) {
     for (const x of p.itens) {
       const v = escolhe(todas, p.ex + x.id), rap = VELOCIDADE[x.nivel];
       if (p.motor === "pares") { x.sons = {}; for (const w of x.pares.flatMap((y) => y.slice(0, 2))) x.sons[w] = p.vozes.map((z) => poe("sons " + p.ex, "o:" + x.id, z, w, 0.9)); continue; }
-      const f = p.motor === "montar" ? x.r[0] : p.motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
+      const motor = x.motor ?? p.motor;
+      const f = motor === "montar" ? x.r[0] : motor === "escrita" ? (x.palavra?.t ?? x.som_t ?? x.sinal) : /___/.test(x.f ?? "") ? completar(x.f, x.o[x.c]) : (x.f ?? x.palavra ?? x.o[x.c]);
       x.a = poe("proprios " + p.ex, null, v, f, rap, x.le);
       if (x.par?.f) x.par.a = poe("proprios " + p.ex, null, v, x.par.f, rap);
-      if (p.motor === "tocar" && x.f && x.palavra && x.palavra !== x.f) x.ap = poe("proprios " + p.ex, null, v, x.palavra, 0.9);
+      if (motor === "tocar" && x.f && x.palavra && x.palavra !== x.f) x.ap = poe("proprios " + p.ex, null, v, x.palavra, 0.9);
     }
   }
   return [...falas.values()];

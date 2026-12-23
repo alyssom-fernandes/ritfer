@@ -20,7 +20,7 @@
           ] },
         "c": { "en": "Anything to eat?", "pt": "Algo para comer?",
           "livre": { "pede": "Peça um croissant (escreva a frase).", "aceita": ["croissant"], "modelo": "Yes, can I also have a croissant?", "vai": "d" } },
-        "d": { "en": "Here you go: one medium latte and a croissant.", "pt": "Aqui está: um café com leite médio e um croissant.",
+        "d": { "en": "Here you go: one medium oat milk latte and a croissant.", "pt": "Aqui está: um latte médio com leite de aveia e um croissant.", "semAudio": true,
           "opcoes": [
             { "en": "Sorry, I asked for regular milk, not oat milk.", "vai": "e" },
             { "en": "Sorry, I asked regular milk, not oat milk.", "vai": "e", "quase": "Sorry, I asked for regular milk, not oat milk.", "motivo": "Pedir algo é ask for (asked for)." }
@@ -45,7 +45,7 @@
             { "en": "Yes, I have tried yesterday.", "vai": "c", "quase": "Yes, I tried it a few minutes ago.", "motivo": "Com um momento passado (yesterday, ago), use o passado simples, não o present perfect." }
           ] },
         "c": { "en": "I can send someone up in about twenty minutes, or I can move you to another room.", "pt": "Posso mandar alguém em uns vinte minutos, ou posso trocar você de quarto.",
-          "livre": { "pede": "Diga que prefere trocar de quarto.", "aceita": ["another room", "change room", "move", "different room", "switch"], "modelo": "I'd prefer to move to another room, please.", "vai": "d" } },
+          "livre": { "pede": "Diga que prefere trocar de quarto.", "aceita": ["another room", "change room", "move", "different room", "switch"], "recusa": ["don't want", "do not want", "don't need", "don't have to", "don't move", "not to move", "rather not", "wouldn't like", "stay in this room", "stay here", "keep this room"], "modelo": "I'd prefer to move to another room, please.", "vai": "d" } },
         "d": { "en": "No problem. Room 604 is ready. I'll send someone with a new key.", "pt": "Sem problema. O quarto 604 está pronto. Vou mandar alguém com a chave nova.",
           "opcoes": [
             { "en": "Thank you, I really appreciate it.", "vai": "e" },
@@ -66,7 +66,7 @@
             { "en": "Currently, I need two more days.", "vai": "b", "quase": "Actually, I need two more days.", "motivo": "Currently = atualmente. Para \"na verdade\", actually." }
           ] },
         "b": { "en": "Two more days? What happened?", "pt": "Mais dois dias? O que aconteceu?",
-          "livre": { "pede": "Explique que os dados de vendas chegaram atrasados.", "aceita": ["data", "late", "sales", "numbers", "arrived", "delay"], "modelo": "The sales data arrived late, so I couldn't finish the analysis.", "vai": "c" } },
+          "livre": { "pede": "Explique que os dados de vendas chegaram atrasados.", "aceita": ["data", "late", "sales", "numbers", "arrived", "delay"], "recusa": ["not late", "wasn't late", "weren't late", "didn't arrive late", "not arrive late", "no delay", "arrived early"], "modelo": "The sales data arrived late, so I couldn't finish the analysis.", "vai": "c" } },
         "c": { "en": "I see. Can you send me a first version tomorrow anyway?", "pt": "Entendi. Você consegue me mandar uma primeira versão amanhã mesmo assim?",
           "opcoes": [
             { "en": "Yes, I can send you a draft with the main points by noon.", "vai": "d" },

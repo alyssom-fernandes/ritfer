@@ -1,5 +1,5 @@
 {
- "licenca": "Frases do Tatoeba (CC BY 2.0 FR), com o id e o autor de cada uma; áudio gerado com Kokoro-82M (Apache-2.0)",
+ "licenca": "Frases do Tatoeba (CC BY 2.0 FR), com o id e o autor de cada uma; áudio gerado com Kokoro-82M (Apache-2.0); \"adaptada\": o Ritfer corrigiu a frase ou a tradução",
  "niveis": {
   "1": "300 palavras mais comuns",
   "2": "até 800",
@@ -32,13 +32,14 @@
   {
    "id": "d1-03",
    "nivel": 1,
-   "en": "You people wait here.",
-   "pt": "Vocês esperam aqui.",
-   "enId": "3342850",
+   "en": "Wait here for me.",
+   "pt": "Espere por mim aqui.",
+   "enId": "3360543",
    "enAutor": "CK",
-   "ptId": "8975286",
-   "ptAutor": "Richom",
-   "voz": "bf_emma"
+   "ptId": "3708320",
+   "ptAutor": "ajdavidl",
+   "voz": "bf_emma",
+   "audio": false
   },
   {
    "id": "d1-04",
@@ -143,12 +144,13 @@
    "id": "d1-13",
    "nivel": 1,
    "en": "Did we have it?",
-   "pt": "Nós o tivemos?",
+   "pt": "A gente tinha isso?",
    "enId": "2649169",
    "enAutor": "CK",
    "ptId": "4942716",
    "ptAutor": "ajdavidl",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d1-14",
@@ -473,12 +475,13 @@
    "id": "d1-43",
    "nivel": 1,
    "en": "I hope that you found everything.",
-   "pt": "Eu espero que você encontre tudo.",
+   "pt": "Espero que você tenha encontrado tudo.",
    "enId": "8227342",
    "enAutor": "CK",
    "ptId": "8332241",
    "ptAutor": "JGEN",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d1-44",
@@ -571,13 +574,15 @@
   {
    "id": "d1-52",
    "nivel": 1,
-   "en": "Who knows you the best?",
+   "en": "Who knows you best?",
    "pt": "Quem te conhece melhor?",
    "enId": "9805909",
    "enAutor": "Igider",
    "ptId": "9805986",
    "ptAutor": "Ricardo14",
-   "voz": "am_adam"
+   "voz": "am_adam",
+   "adaptada": true,
+   "audio": false
   },
   {
    "id": "d1-53",
@@ -594,23 +599,25 @@
    "id": "d1-54",
    "nivel": 1,
    "en": "He never saw his father again.",
-   "pt": "Ele nunca mais viu o pai dele novamente.",
+   "pt": "Ele nunca mais viu o pai.",
    "enId": "2276584",
    "enAutor": "Hybrid",
    "ptId": "5090598",
    "ptAutor": "Ricardo14",
-   "voz": "bm_george"
+   "voz": "bm_george",
+   "adaptada": true
   },
   {
    "id": "d1-55",
    "nivel": 1,
    "en": "I know why you came.",
-   "pt": "Eu sei porque você veio.",
+   "pt": "Eu sei por que você veio.",
    "enId": "8257612",
    "enAutor": "CK",
    "ptId": "8301239",
    "ptAutor": "JGEN",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d1-56",
@@ -671,12 +678,13 @@
    "id": "d2-01",
    "nivel": 2,
    "en": "What on earth are we going to do?",
-   "pt": "Que diabos você vai fazer?",
+   "pt": "Que diabos a gente vai fazer?",
    "enId": "4016183",
    "enAutor": "CK",
    "ptId": "4034866",
    "ptAutor": "alexmarcelo",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d2-02",
@@ -858,12 +866,13 @@
    "id": "d2-18",
    "nivel": 2,
    "en": "I will write to you next week.",
-   "pt": "Escrever-lhe-ei na semana vindoura.",
+   "pt": "Vou te escrever na semana que vem.",
    "enId": "2039871",
    "enAutor": "MarlonX19",
    "ptId": "1146204",
    "ptAutor": "tulio",
-   "voz": "bm_george"
+   "voz": "bm_george",
+   "adaptada": true
   },
   {
    "id": "d2-19",
@@ -1034,12 +1043,13 @@
    "id": "d2-34",
    "nivel": 2,
    "en": "We're getting ready to start the meeting.",
-   "pt": "Estamos prontos para começar a reunião.",
+   "pt": "Estamos nos preparando para começar a reunião.",
    "enId": "6108571",
    "enAutor": "CK",
    "ptId": "6110070",
    "ptAutor": "Wagner1994",
-   "voz": "am_adam"
+   "voz": "am_adam",
+   "adaptada": true
   },
   {
    "id": "d2-35",
@@ -1067,12 +1077,13 @@
    "id": "d2-37",
    "nivel": 2,
    "en": "The accident almost cost him his life.",
-   "pt": "Este acidente quase custou-lhe a vida.",
+   "pt": "O acidente quase lhe custou a vida.",
    "enId": "47201",
    "enAutor": "kebukebu",
    "ptId": "918149",
    "ptAutor": "alexmarcelo",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d2-38",
@@ -1100,12 +1111,13 @@
    "id": "d2-40",
    "nivel": 2,
    "en": "Let's wait for our turn.",
-   "pt": "Esperemos a nossa vez.",
+   "pt": "Vamos esperar a nossa vez.",
    "enId": "2507551",
    "enAutor": "CM",
    "ptId": "2507731",
    "ptAutor": "alexmarcelo",
-   "voz": "am_adam"
+   "voz": "am_adam",
+   "adaptada": true
   },
   {
    "id": "d2-41",
@@ -1221,12 +1233,13 @@
    "id": "d2-51",
    "nivel": 2,
    "en": "You have no reason to be sad.",
-   "pt": "Tu não tens nenhuma razão para estar triste.",
+   "pt": "Você não tem nenhuma razão para estar triste.",
    "enId": "10748039",
    "enAutor": "ddnktr",
    "ptId": "6174077",
    "ptAutor": "User75171",
-   "voz": "bf_emma"
+   "voz": "bf_emma",
+   "adaptada": true
   },
   {
    "id": "d2-52",
@@ -1298,12 +1311,13 @@
    "id": "d2-58",
    "nivel": 2,
    "en": "Do you want me to call the police?",
-   "pt": "Você quer eu chame a polícia?",
+   "pt": "Você quer que eu chame a polícia?",
    "enId": "1992153",
    "enAutor": "Spamster",
    "ptId": "9469302",
    "ptAutor": "Ricardo14",
-   "voz": "am_adam"
+   "voz": "am_adam",
+   "adaptada": true
   },
   {
    "id": "d2-59",
@@ -1353,12 +1367,13 @@
    "id": "d3-03",
    "nivel": 3,
    "en": "They had accepted what was necessary to win.",
-   "pt": "Eles aceitaram o que era necessário para vencer.",
+   "pt": "Eles tinham aceitado o que era necessário para vencer.",
    "enId": "802568",
    "enAutor": "Source_VOA",
    "ptId": "8913568",
    "ptAutor": "tresoldi",
-   "voz": "bf_emma"
+   "voz": "bf_emma",
+   "adaptada": true
   },
   {
    "id": "d3-04",
@@ -1424,7 +1439,8 @@
    "enAutor": "CK",
    "ptId": "9838983",
    "ptAutor": "bill",
-   "voz": "bf_emma"
+   "voz": "bf_emma",
+   "nota": "Nos EUA, o first floor é o térreo: o 4th floor de lá é o nosso terceiro andar."
   },
   {
    "id": "d3-10",
@@ -1441,12 +1457,13 @@
    "id": "d3-11",
    "nivel": 3,
    "en": "The fact was brought to light.",
-   "pt": "O fato foi esclarecido.",
+   "pt": "O fato veio à tona.",
    "enId": "46059",
    "enAutor": "CM",
    "ptId": "2456346",
    "ptAutor": "MarlonX19",
-   "voz": "af_sarah"
+   "voz": "af_sarah",
+   "adaptada": true
   },
   {
    "id": "d3-12",
@@ -1496,12 +1513,13 @@
    "id": "d3-16",
    "nivel": 3,
    "en": "I can't sleep on the floor.",
-   "pt": "Não posso dormir no chão.",
+   "pt": "Não consigo dormir no chão.",
    "enId": "7791683",
    "enAutor": "CK",
    "ptId": "2105966",
    "ptAutor": "alexmarcelo",
-   "voz": "am_adam"
+   "voz": "am_adam",
+   "adaptada": true
   },
   {
    "id": "d3-17",
@@ -1606,12 +1624,13 @@
    "id": "d3-26",
    "nivel": 3,
    "en": "I'd rather go hungry than eat this.",
-   "pt": "Eu prefiro passar fome do que comer isto.",
+   "pt": "Prefiro passar fome a comer isto.",
    "enId": "1495757",
    "enAutor": "CK",
    "ptId": "5559513",
    "ptAutor": "bill",
-   "voz": "am_michael"
+   "voz": "am_michael",
+   "adaptada": true
   },
   {
    "id": "d3-27",
@@ -1682,13 +1701,15 @@
   {
    "id": "d3-33",
    "nivel": 3,
-   "en": "She had a cow when she heard the news.",
-   "pt": "Ela pirou quando ouviu a notícia.",
-   "enId": "452000",
-   "enAutor": "sacredceltic",
-   "ptId": "5708480",
+   "en": "I have to book a hotel room.",
+   "pt": "Tenho que reservar um quarto de hotel.",
+   "enId": "1744970",
+   "enAutor": "Amastan",
+   "ptId": "6969790",
    "ptAutor": "Ricardo14",
-   "voz": "bf_emma"
+   "voz": "bf_emma",
+   "audio": false,
+   "adaptada": true
   },
   {
    "id": "d3-34",
@@ -1727,12 +1748,13 @@
    "id": "d3-37",
    "nivel": 3,
    "en": "Anywhere with a bed will do.",
-   "pt": "Qualquer lugar com uma cama convirá.",
+   "pt": "Qualquer lugar com uma cama serve.",
    "enId": "33954",
    "enAutor": "CK",
    "ptId": "2149392",
    "ptAutor": "alexmarcelo",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d3-38",
@@ -1782,12 +1804,13 @@
    "id": "d3-42",
    "nivel": 3,
    "en": "I prefer traveling by train to flying.",
-   "pt": "Gosto mais de viajar de comboio que de avião.",
+   "pt": "Prefiro viajar de trem a viajar de avião.",
    "enId": "28935",
    "enAutor": "CK",
    "ptId": "1462014",
    "ptAutor": "sugoi",
-   "voz": "bm_george"
+   "voz": "bm_george",
+   "adaptada": true
   },
   {
    "id": "d3-43",
@@ -1914,12 +1937,13 @@
    "id": "d3-54",
    "nivel": 3,
    "en": "How can I ever forgive myself?",
-   "pt": "Como eu posso me perdoar?",
+   "pt": "Como vou poder me perdoar algum dia?",
    "enId": "1000480",
    "enAutor": "CM",
    "ptId": "1001787",
    "ptAutor": "alexmarcelo",
-   "voz": "bm_george"
+   "voz": "bm_george",
+   "adaptada": true
   },
   {
    "id": "d3-55",
@@ -1935,13 +1959,14 @@
   {
    "id": "d3-56",
    "nivel": 3,
-   "en": "The cat came near being run over by a truck.",
-   "pt": "O gato quase foi esmagado pelo caminhão.",
-   "enId": "44563",
-   "enAutor": "CM",
-   "ptId": "1592774",
-   "ptAutor": "alexmarcelo",
-   "voz": "am_michael"
+   "en": "The train will arrive on time.",
+   "pt": "O trem chegará na hora.",
+   "enId": "2747695",
+   "enAutor": "CK",
+   "ptId": "2750086",
+   "ptAutor": "Ricardo14",
+   "voz": "am_michael",
+   "audio": false
   },
   {
    "id": "d3-57",
@@ -2144,24 +2169,26 @@
   {
    "id": "d4-15",
    "nivel": 4,
-   "en": "Do you know which book sells well now?",
-   "pt": "Você sabe que livro vende bem atualmente?",
-   "enId": "36576",
-   "enAutor": "SPENSER",
-   "ptId": "374955",
-   "ptAutor": "brauliobezerra",
-   "voz": "bf_emma"
+   "en": "I have a pretty tight schedule today.",
+   "pt": "Tenho uma agenda muito apertada hoje.",
+   "enId": "1838186",
+   "enAutor": "CK",
+   "ptId": "3188817",
+   "ptAutor": "Ricardo14",
+   "voz": "bf_emma",
+   "audio": false
   },
   {
    "id": "d4-16",
    "nivel": 4,
    "en": "We watched the sun setting behind the mountains.",
-   "pt": "Contemplámos o sol a pôr-se atrás da montanha.",
+   "pt": "Contemplamos o pôr do sol atrás das montanhas.",
    "enId": "22831",
    "enAutor": "CK",
    "ptId": "7576308",
    "ptAutor": "jjoao",
-   "voz": "am_adam"
+   "voz": "am_adam",
+   "adaptada": true
   },
   {
    "id": "d4-17",
@@ -2178,12 +2205,13 @@
    "id": "d4-18",
    "nivel": 4,
    "en": "I like volleyball as well as basketball.",
-   "pt": "Eu gosto de vôlei como eu gosto de basquete.",
+   "pt": "Gosto de vôlei tanto quanto de basquete.",
    "enId": "255394",
    "enAutor": "CK",
    "ptId": "10711670",
    "ptAutor": "MrJuice",
-   "voz": "bm_george"
+   "voz": "bm_george",
+   "adaptada": true
   },
   {
    "id": "d4-19",
@@ -2199,13 +2227,15 @@
   {
    "id": "d4-20",
    "nivel": 4,
-   "en": "Do you think you would ever consider suicide?",
-   "pt": "Você pensa que você chegaria um dia a considerar o suicídio?",
-   "enId": "953242",
+   "en": "The train was delayed because of snow.",
+   "pt": "O trem atrasou por causa da neve.",
+   "enId": "326241",
    "enAutor": "CK",
-   "ptId": "957539",
-   "ptAutor": "brauliobezerra",
-   "voz": "am_michael"
+   "ptId": "11143982",
+   "ptAutor": "MrJuice",
+   "voz": "am_michael",
+   "audio": false,
+   "adaptada": true
   },
   {
    "id": "d4-21",
@@ -2266,12 +2296,13 @@
    "id": "d4-26",
    "nivel": 4,
    "en": "This is still too good to be thrown away.",
-   "pt": "Isso ainda está muito bom para jogar fora.",
+   "pt": "Isto ainda está bom demais para jogar fora.",
    "enId": "55833",
    "enAutor": "CK",
    "ptId": "1503037",
    "ptAutor": "roger_rf",
-   "voz": "am_michael"
+   "voz": "am_michael",
+   "adaptada": true
   },
   {
    "id": "d4-27",
@@ -2321,12 +2352,13 @@
    "id": "d4-31",
    "nivel": 4,
    "en": "He often walks with his hand in his pocket.",
-   "pt": "Ele caminha frequentemente com as mãos nos bolsos.",
+   "pt": "Ele costuma andar com a mão no bolso.",
    "enId": "293310",
    "enAutor": "CM",
    "ptId": "7995689",
    "ptAutor": "lucasmg123",
-   "voz": "af_heart"
+   "voz": "af_heart",
+   "adaptada": true
   },
   {
    "id": "d4-32",
@@ -2431,12 +2463,13 @@
    "id": "d4-41",
    "nivel": 4,
    "en": "Everything would be easier if we could float.",
-   "pt": "Tudo seria mais fácil se pudéssemos boiar.",
+   "pt": "Tudo seria mais fácil se pudéssemos flutuar.",
    "enId": "1809546",
    "enAutor": "marcelostockle",
    "ptId": "1810299",
    "ptAutor": "alexmarcelo",
-   "voz": "af_sarah"
+   "voz": "af_sarah",
+   "adaptada": true
   },
   {
    "id": "d4-42",

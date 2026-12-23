@@ -9,7 +9,7 @@
         { "q": "B", "en": "Nice to meet you, Ana. I'm Lucas. I just started this week.", "pt": "Prazer, Ana. Eu sou o Lucas. Comecei esta semana." },
         { "q": "A", "en": "Welcome! Which team are you on?", "pt": "Bem-vindo! Em qual equipe você está?" },
         { "q": "B", "en": "I'm on the sales team. What about you?", "pt": "Estou na equipe de vendas. E você?" },
-        { "q": "A", "en": "I work in finance, on the second floor.", "pt": "Eu trabalho no financeiro, no segundo andar." },
+        { "q": "A", "en": "I work in finance, on the second floor.", "pt": "Eu trabalho no financeiro, no segundo andar.", "nota": "Nos EUA, o first floor é o térreo: o second floor de lá é o nosso primeiro andar." },
         { "q": "B", "en": "Great. Maybe we can have lunch together sometime.", "pt": "Ótimo. Talvez a gente possa almoçar junto um dia desses." },
         { "q": "A", "en": "Sure. Let me know if you need anything.", "pt": "Claro. Me avise se precisar de alguma coisa." }
       ]
@@ -25,7 +25,7 @@
         { "q": "A", "en": "Is that for here or to go?", "pt": "É para comer aqui ou para levar?" },
         { "q": "B", "en": "To go, please. How much is it?", "pt": "Para levar, por favor. Quanto fica?" },
         { "q": "A", "en": "That's eight fifty.", "pt": "Fica oito e cinquenta." },
-        { "q": "B", "en": "Here you go. Thanks!", "pt": "Aqui está. Obrigado!" }
+        { "q": "B", "en": "Here you go. Thanks!", "pt": "Aqui está. Obrigada!" }
       ]
     },
     {
@@ -50,7 +50,7 @@
         { "q": "B", "en": "Yes, it's under the name Silva.", "pt": "Sim, está no nome de Silva." },
         { "q": "A", "en": "Let me check. Yes, a double room for three nights.", "pt": "Deixa eu ver. Sim, um quarto duplo por três noites." },
         { "q": "B", "en": "That's right. What time is breakfast?", "pt": "Isso. Que horas é o café da manhã?" },
-        { "q": "A", "en": "From seven to ten, on the first floor.", "pt": "Das sete às dez, no primeiro andar." },
+        { "q": "A", "en": "From seven to ten, on the first floor.", "pt": "Das sete às dez, no térreo.", "nota": "Nos EUA, o first floor é o térreo." },
         { "q": "B", "en": "And what's the Wi-Fi password?", "pt": "E qual é a senha do Wi-Fi?" },
         { "q": "A", "en": "It's on the card with your key. Enjoy your stay!", "pt": "Está no cartão junto com a sua chave. Boa estadia!" }
       ]
@@ -86,7 +86,7 @@
       "vozes": { "A": "af_sarah", "B": "am_michael" },
       "falas": [
         { "q": "A", "en": "IT support, how can I help you?", "pt": "Suporte de TI, como posso ajudar?" },
-        { "q": "B", "en": "Hi, I can't log in to the system since this morning.", "pt": "Oi, não consigo entrar no sistema desde hoje de manhã." },
+        { "q": "B", "en": "Hi, I haven't been able to log in to the system since this morning.", "pt": "Oi, não consigo entrar no sistema desde hoje de manhã.", "semAudio": true },
         { "q": "A", "en": "What happens when you try?", "pt": "O que acontece quando você tenta?" },
         { "q": "B", "en": "I get an error message that says my password has expired.", "pt": "Aparece uma mensagem de erro dizendo que a minha senha expirou." },
         { "q": "A", "en": "Have you tried resetting it?", "pt": "Você já tentou redefinir?" },

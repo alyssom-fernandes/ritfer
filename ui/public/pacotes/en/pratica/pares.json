@@ -16,7 +16,7 @@
       "pares": [["bad", "bed"], ["man", "men"], ["pan", "pen"], ["sad", "said"], ["had", "head"], ["bag", "beg"], ["sat", "set"], ["gas", "guess", "controle"]] },
     { "id": "th-s", "titulo": "th × s (think × sink)", "dica": "No th, a ponta da língua encosta nos dentes de cima e o ar passa por ali.", "prioridade": 2,
       "pares": [["think", "sink"], ["thick", "sick"], ["thing", "sing"], ["mouth", "mouse"], ["thumb", "sum"], ["faith", "face", "controle"]] },
-    { "id": "th-t", "titulo": "th × t (three × tree)", "dica": "th é um sopro contínuo com a língua nos dentes; t é um estalo.", "prioridade": 2,
+    { "id": "th-t", "vozes": "a", "titulo": "th × t (three × tree)", "dica": "th é um sopro contínuo com a língua nos dentes; t é um estalo.", "prioridade": 2,
       "pares": [["three", "tree"], ["thin", "tin"], ["thank", "tank"], ["thought", "taught"], ["bath", "bat"], ["both", "boat", "controle"]] },
     { "id": "th-f", "titulo": "th × f (three × free)", "dica": "No f, o lábio de baixo toca os dentes; no th, é a língua.", "prioridade": 3,
       "pares": [["three", "free"], ["thought", "fought"], ["thin", "fin"], ["thirst", "first", "controle"]] },
@@ -28,7 +28,7 @@
       "pares": [["sing", "sin"], ["thing", "thin"], ["wing", "win"], ["rang", "ran"], ["sung", "sun", "controle"]] },
     { "id": "u-uu", "titulo": "/ʊ/ × /uː/ (full × fool)", "dica": "full é um u curto e relaxado; fool é longo e com os lábios arredondados.", "prioridade": 3,
       "pares": [["full", "fool"], ["pull", "pool"], ["look", "Luke"], ["soot", "suit", "controle"]] },
-    { "id": "a-o", "titulo": "/ʌ/ × /ɑ/ (cut × cot)", "dica": "cut tem uma vogal curta e central, parecida com um \"â\"; cot (americano) é um \"á\" aberto.", "prioridade": 3,
+    { "id": "a-o", "vozes": "a", "titulo": "/ʌ/ × /ɑ/ (cut × cot)", "dica": "cut tem uma vogal curta e central, parecida com um \"â\"; cot (americano) é um \"á\" aberto.", "prioridade": 3,
       "pares": [["cut", "cot"], ["luck", "lock"], ["cup", "cop"], ["duck", "dock"], ["nut", "not"], ["hut", "hot", "controle"]] },
     { "id": "v-w", "titulo": "v × w (vest × west)", "dica": "No v, o lábio de baixo encosta nos dentes; no w, os dois lábios se arredondam, como em \"u\".", "prioridade": 3,
       "pares": [["vest", "west"], ["vine", "wine"], ["vet", "wet"], ["verse", "worse"], ["veil", "whale", "controle"]] }
