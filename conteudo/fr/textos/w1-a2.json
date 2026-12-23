@@ -1,315 +1,2568 @@
 [
-  {
-    "id": "conserto-a2-01", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "dialogo",
-    "titulo": "L'eau froide", "titulo_pt": "A água fria", "lugar": "Lyon", "nomes": ["Yvette", "Rémi"],
-    "vozes": { "Yvette": "f", "Rémi": "m" },
-    "paragrafos": [
-      { "q": "Rémi", "f": [["Allô, plomberie Rémi, bonjour !", "Alô, encanamentos Rémi, bom dia!"]] },
-      { "q": "Yvette", "f": [["Bonjour, je n'ai plus d'eau chaude depuis ce matin.", "Bom dia, estou sem água quente desde hoje cedo."]] },
-      { "q": "Rémi", "f": [["Qu'est-ce qui s'est passé exactement ?", "O que foi que aconteceu exatamente?"]] },
-      { "q": "Yvette", "f": [["J'ai ouvert la douche et l'eau est restée glacée.", "Abri o chuveiro e a água continuou gelada."], ["Le chauffe-eau fait un petit bruit bizarre.", "O aquecedor está fazendo um barulhinho esquisito."]] },
-      { "q": "Rémi", "f": [["Je peux passer vendredi, en fin de journée.", "Posso passar na sexta, no fim do dia."]] },
-      { "q": "Yvette", "f": [["Vendredi ? Je chante dans une chorale vendredi soir.", "Sexta? Sexta à noite eu canto num coral."], ["Je ne peux pas y aller sans me laver !", "Não posso ir sem tomar banho!"]] },
-      { "q": "Rémi", "f": [["Vous habitez où, exactement ?", "Onde a senhora mora, exatamente?"]] },
-      { "q": "Yvette", "f": [["Douze, rue des Tanneurs, troisième étage.", "Rue des Tanneurs, doze, terceiro andar."]] },
-      { "q": "Rémi", "f": [["Attendez... C'est vous qui chantez sous la douche ?", "Espera aí... É a senhora que canta no chuveiro?"]] },
-      { "q": "Yvette", "f": [["Comment vous le savez ?", "Como o senhor sabe disso?"]] },
-      { "q": "Rémi", "f": [["J'habite au deuxième, juste en dessous.", "Eu moro no segundo, bem embaixo."], ["Ce matin, j'ai remarqué le silence.", "Hoje cedo eu reparei no silêncio."], ["J'arrive dans cinq minutes.", "Chego em cinco minutos."]] }
-    ],
-    "palavras": [{ "t": "chauffe-eau", "pt": "aquecedor de água" }, { "t": "glacée", "pt": "gelada" }, { "t": "chorale", "pt": "coral" }, { "t": "en dessous", "pt": "embaixo" }, { "t": "plomberie", "pt": "serviço de encanador" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que a Yvette telefona?", "o": ["O chuveiro só dá água fria", "O cano da cozinha está vazando", "Ela quer aulas de canto"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ela tem na sexta à noite?", "o": ["Um jantar no vizinho", "Uma apresentação de coral", "Uma viagem de trabalho"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que o Rémi pode ir já?", "o": ["Ele cancelou outro cliente", "Ele adora o coral dela", "Ele é o vizinho de baixo"], "c": 2, "onde": 12 }
-    ]
+ {
+  "id": "conserto-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "L'eau froide",
+  "titulo_pt": "A água fria",
+  "lugar": "Lyon",
+  "nomes": [
+   "Yvette",
+   "Rémi"
+  ],
+  "vozes": {
+   "Yvette": "f",
+   "Rémi": "m"
   },
-  {
-    "id": "conserto-a2-02", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "dialogo",
-    "titulo": "La chaussette rose", "titulo_pt": "A meia cor-de-rosa", "lugar": "Rennes", "nomes": ["Christophe", "Michèle"],
-    "vozes": { "Christophe": "m", "Michèle": "f" },
-    "paragrafos": [
-      { "q": "Christophe", "f": [["Madame Michèle, la machine à laver est cassée.", "Dona Michèle, a máquina de lavar quebrou."], ["Il y a de l'eau dans toute la cuisine !", "Tem água na cozinha inteira!"]] },
-      { "q": "Michèle", "f": [["Vous avez arrêté l'eau ?", "Você fechou o registro?"]] },
-      { "q": "Christophe", "f": [["Oui, et je viens de mettre trois serviettes par terre.", "Fechei, e acabei de botar três toalhas no chão."]] },
-      { "q": "Michèle", "f": [["Regardez le petit filtre, en bas à droite.", "Olhe o filtrinho, embaixo à direita."], ["Il se bouche souvent.", "Ele entope muito."]] },
-      { "f": [["Christophe ouvre le filtre avec une cuillère.", "O Christophe abre o filtro com uma colher."], ["Il trouve deux pièces, un bouton et quelque chose de mou.", "Ele acha duas moedas, um botão e uma coisa mole."]] },
-      { "q": "Christophe", "f": [["C'est une chaussette.", "É uma meia."], ["Une chaussette rose avec des petits canards.", "Uma meia rosa com uns patinhos."]] },
-      { "q": "Michèle", "f": [["Elle est à vous ?", "É sua?"]] },
-      { "q": "Christophe", "f": [["Ah non, je n'ai rien de rose.", "Ah, não, eu não tenho nada rosa."], ["Et j'habite ici depuis septembre seulement.", "E eu só moro aqui desde setembro."]] },
-      { "q": "Michèle", "f": [["Gardez-la, s'il vous plaît, je passe ce soir.", "Guarde, por favor, que eu passo hoje à noite."], ["Mon mari la cherche depuis le mois de mars.", "Meu marido está atrás dela desde março."]] }
-    ],
-    "palavras": [{ "t": "serviettes", "pt": "toalhas" }, { "t": "se bouche", "pt": "entope" }, { "t": "mou", "pt": "mole" }, { "t": "chaussette", "pt": "meia" }, { "t": "canards", "pt": "patos" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o problema na casa do Christophe?", "o": ["O chuveiro não esquenta", "A máquina de lavar alagou a cozinha", "A geladeira parou de funcionar"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Com o que ele abre o filtro?", "o": ["Com uma moeda", "Com uma faca", "Com uma colher"], "c": 2, "onde": 6 },
-      { "tipo": "conclusao", "q": "De quem é a meia?", "o": ["Do marido da dona", "Do próprio Christophe", "De um inquilino de setembro"], "c": 0, "onde": 14 }
+  "paragrafos": [
+   {
+    "q": "Rémi",
+    "f": [
+     [
+      "Allô, plomberie Rémi, bonjour !",
+      "Alô, Rémi Encanador, bom dia!"
+     ]
     ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Bonjour, je n'ai plus d'eau chaude depuis ce matin.",
+      "Bom dia, estou sem água quente desde hoje cedo."
+     ]
+    ]
+   },
+   {
+    "q": "Rémi",
+    "f": [
+     [
+      "Qu'est-ce qui s'est passé ?",
+      "O que foi que aconteceu?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "J'ai ouvert la douche et l'eau est restée glacée.",
+      "Abri o chuveiro e a água continuou gelada."
+     ],
+     [
+      "Le chauffe-eau fait un petit bruit bizarre.",
+      "O aquecedor está fazendo um barulhinho esquisito."
+     ]
+    ]
+   },
+   {
+    "q": "Rémi",
+    "f": [
+     [
+      "Je peux passer vendredi, en fin de journée.",
+      "Posso passar na sexta, no fim do dia."
+     ]
+    ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Vendredi ? Je chante dans une chorale vendredi soir.",
+      "Sexta? Sexta à noite eu canto num coral."
+     ],
+     [
+      "Je ne peux pas y aller sans me laver !",
+      "Não posso ir sem tomar banho!"
+     ]
+    ]
+   },
+   {
+    "q": "Rémi",
+    "f": [
+     [
+      "Vous habitez où, exactement ?",
+      "Onde a senhora mora, exatamente?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Douze, rue des Tanneurs, troisième étage.",
+      "Rue des Tanneurs, doze, terceiro andar."
+     ]
+    ]
+   },
+   {
+    "q": "Rémi",
+    "f": [
+     [
+      "Attendez... C'est vous qui chantez sous la douche ?",
+      "Espera aí... É a senhora que canta no chuveiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Comment vous le savez ?",
+      "Como o senhor sabe disso?"
+     ]
+    ]
+   },
+   {
+    "q": "Rémi",
+    "f": [
+     [
+      "J'habite au deuxième, juste en dessous.",
+      "Eu moro no segundo, bem embaixo."
+     ],
+     [
+      "Ce matin, j'ai remarqué le silence.",
+      "Hoje cedo eu reparei no silêncio."
+     ],
+     [
+      "J'arrive dans cinq minutes.",
+      "Chego em cinco minutos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chauffe-eau",
+    "pt": "aquecedor de água"
+   },
+   {
+    "t": "glacée",
+    "pt": "gelada"
+   },
+   {
+    "t": "chorale",
+    "pt": "coral"
+   },
+   {
+    "t": "en dessous",
+    "pt": "embaixo"
+   },
+   {
+    "t": "plomberie",
+    "pt": "serviço de encanador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Yvette telefona?",
+    "o": [
+     "O chuveiro só dá água fria",
+     "O cano da cozinha está vazando",
+     "Ela quer aulas de canto"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela tem na sexta à noite?",
+    "o": [
+     "Um jantar no vizinho",
+     "Uma apresentação de coral",
+     "Uma viagem de trabalho"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Rémi pode ir já?",
+    "o": [
+     "Ele cancelou outro cliente",
+     "Ele adora o coral dela",
+     "Ele é o vizinho de baixo"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "La chaussette rose",
+  "titulo_pt": "A meia cor-de-rosa",
+  "lugar": "Rennes",
+  "nomes": [
+   "Christophe",
+   "Michèle"
+  ],
+  "vozes": {
+   "Christophe": "m",
+   "Michèle": "f"
   },
-  {
-    "id": "conserto-a2-03", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "dialogo",
-    "titulo": "Thé ou tartines", "titulo_pt": "Chá ou torrada", "lugar": "Liège", "nomes": ["Aurore", "Nicaise"],
-    "vozes": { "Aurore": "f", "Nicaise": "m" },
-    "paragrafos": [
-      { "q": "Aurore", "f": [["Qu'est-ce qui ne va pas, monsieur ?", "O que está acontecendo, senhor?"]] },
-      { "q": "Nicaise", "f": [["La lumière saute tous les matins à sept heures.", "A luz cai todo dia às sete da manhã."], ["Hier, j'étais dans le noir avec ma tartine.", "Ontem fiquei no escuro com a minha torrada na mão."]] },
-      { "q": "Aurore", "f": [["Qu'est-ce que vous faites à sept heures ?", "O que o senhor faz às sete?"]] },
-      { "q": "Nicaise", "f": [["Le café, les toasts et la bouilloire pour le thé de ma femme.", "Café, torrada e a chaleira pro chá da minha mulher."]] },
-      { "f": [["Aurore allume tout en même temps.", "A Aurore liga tudo ao mesmo tempo."], ["Toute la maison devient noire.", "A casa inteira fica no escuro."]] },
-      { "q": "Aurore", "f": [["Voilà. La vieille prise ne supporte pas les deux.", "Pronto. A tomada velha não aguenta os dois."]] },
-      { "q": "Nicaise", "f": [["Donc je dois choisir entre le thé et les toasts ?", "Então eu tenho que escolher entre o chá e a torrada?"]] },
-      { "q": "Aurore", "f": [["Non, je vais changer la prise mardi.", "Não, eu vou trocar a tomada na terça."], ["Avant mardi, faites le thé d'abord.", "Até terça, faça o chá primeiro."]] },
-      { "q": "Nicaise", "f": [["Et aujourd'hui, ça fait combien ?", "E hoje, quanto fica?"]] },
-      { "q": "Aurore", "f": [["Septante euros pour la visite.", "Septante euros pela visita."]] },
-      { "q": "Nicaise", "f": [["Septante euros ! Ma femme va boire du café.", "Septante euros! Minha mulher vai é tomar café."]] }
-    ],
-    "palavras": [{ "t": "saute", "pt": "cai" }, { "t": "bouilloire", "pt": "chaleira" }, { "t": "prise", "pt": "tomada" }, { "t": "tartine", "pt": "pão com manteiga" }, { "t": "Septante", "pt": "setenta" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que o Nicaise chamou a Aurore?", "o": ["A chaleira parou de esquentar", "A luz cai toda manhã", "A torradeira pegou fogo"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que a Aurore vai fazer na terça?", "o": ["Trocar a tomada", "Trazer uma chaleira nova", "Cobrar a segunda visita"], "c": 0, "onde": 9 },
-      { "tipo": "conclusao", "q": "O que o preço leva o Nicaise a dizer?", "o": ["Que vai pagar só na terça", "Que vai aprender a fazer o conserto", "Que a mulher vai ter que abrir mão do chá"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "q": "Christophe",
+    "f": [
+     [
+      "Madame Michèle, la machine à laver est cassée.",
+      "Dona Michèle, a máquina de lavar quebrou."
+     ],
+     [
+      "Il y a de l'eau dans toute la cuisine !",
+      "Tem água na cozinha inteira!"
+     ]
     ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Vous avez coupé l'eau ?",
+      "Você fechou o registro?"
+     ]
+    ]
+   },
+   {
+    "q": "Christophe",
+    "f": [
+     [
+      "Oui, et je viens de mettre trois serviettes par terre.",
+      "Fechei, e acabei de botar três toalhas no chão."
+     ]
+    ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Regardez le petit filtre, en bas à droite.",
+      "Olhe o filtrinho, embaixo à direita."
+     ],
+     [
+      "Il se bouche souvent.",
+      "Ele entope muito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Christophe ouvre le filtre avec une cuillère.",
+      "O Christophe abre o filtro com uma colher."
+     ],
+     [
+      "Il trouve deux pièces, un bouton et quelque chose de mou.",
+      "Ele acha duas moedas, um botão e uma coisa mole."
+     ]
+    ]
+   },
+   {
+    "q": "Christophe",
+    "f": [
+     [
+      "C'est une chaussette.",
+      "É uma meia."
+     ],
+     [
+      "Une chaussette rose avec des petits canards.",
+      "Uma meia rosa com uns patinhos."
+     ]
+    ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Elle est à vous ?",
+      "É sua?"
+     ]
+    ]
+   },
+   {
+    "q": "Christophe",
+    "f": [
+     [
+      "Ah non, je n'ai rien de rose.",
+      "Ah, não, eu não tenho nada rosa."
+     ],
+     [
+      "Et j'habite ici depuis septembre seulement.",
+      "E eu só moro aqui desde setembro."
+     ]
+    ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Gardez-la, s'il vous plaît, je passe ce soir.",
+      "Guarde, por favor, que eu passo hoje à noite."
+     ],
+     [
+      "Mon mari la cherche depuis le mois de mars.",
+      "Meu marido está atrás dela desde março."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "serviettes",
+    "pt": "toalhas"
+   },
+   {
+    "t": "se bouche",
+    "pt": "entope"
+   },
+   {
+    "t": "mou",
+    "pt": "mole"
+   },
+   {
+    "t": "chaussette",
+    "pt": "meia"
+   },
+   {
+    "t": "canards",
+    "pt": "patos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema na casa do Christophe?",
+    "o": [
+     "O chuveiro não esquenta",
+     "A máquina de lavar alagou a cozinha",
+     "A geladeira parou de funcionar"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Com o que ele abre o filtro?",
+    "o": [
+     "Com uma moeda",
+     "Com uma faca",
+     "Com uma colher"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "De quem é a meia?",
+    "o": [
+     "Do marido da dona",
+     "Do próprio Christophe",
+     "De um inquilino de setembro"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "dialogo",
+  "titulo": "Thé ou tartines",
+  "titulo_pt": "Chá ou torrada",
+  "lugar": "Liège",
+  "nomes": [
+   "Aurore",
+   "Nicaise"
+  ],
+  "vozes": {
+   "Aurore": "f",
+   "Nicaise": "m"
   },
-  {
-    "id": "conserto-a2-04", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "cena",
-    "titulo": "Les coups dans le radiateur", "titulo_pt": "As batidas no aquecedor", "lugar": "Besançon", "nomes": ["Gérard", "Noémie"],
-    "vozes": { "Noémie": "f", "chauffagiste": "m" },
-    "paragrafos": [
-      { "f": [["Depuis une semaine, Gérard entend des coups la nuit.", "Há uma semana o Gérard escuta batidas de noite."], ["Toc, toc, toc, dans le radiateur de la chambre.", "Toc, toc, toc, no aquecedor do quarto."], ["“C'est la voisine du dessous”, pense-t-il.", "“É a vizinha de baixo”, ele pensa."], ["Alors il répond avec une chaussure : toc, toc !", "Então ele responde com um sapato: toc, toc!"]] },
-      { "f": [["Le chauffagiste vient lundi et touche le radiateur.", "O técnico do aquecimento vem na segunda e mexe no aparelho."]] },
-      { "q": "chauffagiste", "f": [["Il y a de l'air à l'intérieur, c'est tout.", "Tem ar dentro dele, só isso."], ["Ça fait du bruit quand l'eau passe.", "Faz barulho quando a água passa."]] },
-      { "f": [["Il tourne une petite vis et l'air sort.", "Ele gira um parafusinho e o ar sai."], ["Le soir, la chambre est enfin tranquille.", "À noite, o quarto finalmente fica quieto."], ["À dix heures, quelqu'un sonne à la porte.", "Às dez, alguém toca a campainha."], ["C'est Noémie, la voisine du dessous.", "É a Noémie, a vizinha de baixo."]] },
-      { "q": "Noémie", "f": [["Bonsoir, tout va bien chez vous ?", "Boa noite, está tudo bem aí?"], ["Vous ne me répondez plus.", "O senhor não me responde mais."], ["Vous êtes fâché ?", "Está bravo comigo?"]] }
-    ],
-    "palavras": [{ "t": "coups", "pt": "batidas" }, { "t": "chaussure", "pt": "sapato" }, { "t": "vis", "pt": "parafuso" }, { "t": "sonne", "pt": "toca a campainha" }, { "t": "chauffagiste", "pt": "técnico de aquecimento" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que tira o sossego do Gérard?", "o": ["Um sapato que sumiu", "Batidas no aquecedor", "A campainha quebrada"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que causava o barulho?", "o": ["Ar dentro do aquecedor", "Um parafuso solto", "Um vazamento no andar de baixo"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que a visita da Noémie revela?", "o": ["Ela também chamou o técnico", "Ela quer reclamar do sapato", "Ela batia de volta para ele"], "c": 2, "onde": 12 }
+  "paragrafos": [
+   {
+    "q": "Aurore",
+    "f": [
+     [
+      "Qu'est-ce qui ne va pas, monsieur ?",
+      "O que está acontecendo, senhor?"
+     ]
     ]
+   },
+   {
+    "q": "Nicaise",
+    "f": [
+     [
+      "Le courant saute tous les matins à sept heures.",
+      "A luz cai todo dia às sete da manhã."
+     ],
+     [
+      "Hier, j'étais dans le noir avec ma tartine.",
+      "Ontem fiquei no escuro com a minha torrada na mão."
+     ]
+    ]
+   },
+   {
+    "q": "Aurore",
+    "f": [
+     [
+      "Qu'est-ce que vous faites à sept heures ?",
+      "O que o senhor faz às sete?"
+     ]
+    ]
+   },
+   {
+    "q": "Nicaise",
+    "f": [
+     [
+      "Le café, les toasts et la bouilloire pour le thé de ma femme.",
+      "Café, torrada e a chaleira pro chá da minha mulher."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Aurore allume tout en même temps.",
+      "A Aurore liga tudo ao mesmo tempo."
+     ],
+     [
+      "Toute la maison devient noire.",
+      "A casa inteira fica no escuro."
+     ]
+    ]
+   },
+   {
+    "q": "Aurore",
+    "f": [
+     [
+      "Voilà. La vieille prise ne supporte pas les deux.",
+      "Pronto. A tomada velha não aguenta os dois."
+     ]
+    ]
+   },
+   {
+    "q": "Nicaise",
+    "f": [
+     [
+      "Donc je dois choisir entre le thé et les toasts ?",
+      "Então eu tenho que escolher entre o chá e a torrada?"
+     ]
+    ]
+   },
+   {
+    "q": "Aurore",
+    "f": [
+     [
+      "Non, je vais changer la prise mardi.",
+      "Não, eu vou trocar a tomada na terça."
+     ],
+     [
+      "Avant mardi, faites le thé d'abord.",
+      "Até terça, faça o chá primeiro."
+     ]
+    ]
+   },
+   {
+    "q": "Nicaise",
+    "f": [
+     [
+      "Et aujourd'hui, ça fait combien ?",
+      "E hoje, quanto fica?"
+     ]
+    ]
+   },
+   {
+    "q": "Aurore",
+    "f": [
+     [
+      "Septante euros pour la visite.",
+      "Setenta euros pela visita."
+     ]
+    ]
+   },
+   {
+    "q": "Nicaise",
+    "f": [
+     [
+      "Septante euros ! Ma femme va boire du café.",
+      "Setenta euros! Minha mulher vai é tomar café."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "saute",
+    "pt": "cai"
+   },
+   {
+    "t": "bouilloire",
+    "pt": "chaleira"
+   },
+   {
+    "t": "prise",
+    "pt": "tomada"
+   },
+   {
+    "t": "tartine",
+    "pt": "pão com manteiga"
+   },
+   {
+    "t": "Septante",
+    "pt": "setenta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Nicaise chamou a Aurore?",
+    "o": [
+     "A chaleira parou de esquentar",
+     "A luz cai toda manhã",
+     "A torradeira pegou fogo"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Aurore vai fazer na terça?",
+    "o": [
+     "Trocar a tomada",
+     "Trazer uma chaleira nova",
+     "Cobrar a segunda visita"
+    ],
+    "c": 0,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o preço leva o Nicaise a dizer?",
+    "o": [
+     "Que vai pagar só na terça",
+     "Que vai aprender a fazer o conserto",
+     "Que a mulher vai ter que abrir mão do chá"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "cena",
+  "titulo": "Les coups dans le radiateur",
+  "titulo_pt": "As batidas no aquecedor",
+  "lugar": "Besançon",
+  "nomes": [
+   "Gérard",
+   "Noémie"
+  ],
+  "vozes": {
+   "Noémie": "f",
+   "chauffagiste": "m"
   },
-  {
-    "id": "conserto-a2-05", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "relato",
-    "titulo": "Neuf degrés", "titulo_pt": "Nove graus", "lugar": "Aurillac", "nomes": ["Camille"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["En novembre, la fenêtre de ma chambre ne fermait plus.", "Em novembro, a janela do meu quarto parou de fechar."], ["Je m'appelle Camille et à Aurillac, l'hiver n'est pas une blague.", "Eu me chamo Camille, e em Aurillac o inverno não é brincadeira."]] },
-      { "f": [["J'ai appelé le propriétaire.", "Liguei pro proprietário."], ["Il a dit : “Je passe la semaine prochaine.”", "Ele disse: “Passo aí semana que vem.”"], ["La semaine suivante, il a dit la même chose.", "Na semana seguinte, ele disse a mesma coisa."], ["En décembre, j'ai collé du ruban autour de la fenêtre.", "Em dezembro, colei fita em volta da janela."], ["Ça n'a pas vraiment marché.", "Não adiantou muito."]] },
-      { "f": [["En janvier, j'ai essayé autre chose.", "Em janeiro, tentei outra coisa."], ["J'ai pris une photo du thermomètre : neuf degrés.", "Tirei uma foto do termômetro: nove graus."], ["Sur la photo, j'étais en pyjama, avec un bonnet et des gants.", "Na foto eu estava de pijama, com gorro e luvas."], ["Je lui ai envoyé la photo sans un mot.", "Mandei a foto pra ele sem escrever nada."]] },
-      { "f": [["Le lendemain à huit heures, il était devant ma porte avec un menuisier.", "No dia seguinte, às oito, ele estava na minha porta com um marceneiro."], ["Il a regardé mon bonnet et il n'a rien dit non plus.", "Ele olhou pro meu gorro e também não disse nada."]] }
-    ],
-    "palavras": [{ "t": "blague", "pt": "brincadeira" }, { "t": "ruban", "pt": "fita adesiva" }, { "t": "bonnet", "pt": "gorro" }, { "t": "gants", "pt": "luvas" }, { "t": "menuisier", "pt": "marceneiro" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que problema a Camille conta?", "o": ["Um aquecedor que não liga", "Uma janela que não fecha", "Um teto com goteira"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que ela tentou em dezembro?", "o": ["Passar fita em volta", "Pendurar um cobertor", "Chamar outro técnico"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "O que fez o dono finalmente aparecer?", "o": ["Uma carta do advogado", "A chegada do verão", "Uma foto que dizia tudo"], "c": 2, "onde": 10 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Depuis une semaine, Gérard entend des coups la nuit.",
+      "Há uma semana o Gérard escuta batidas de noite."
+     ],
+     [
+      "Toc, toc, toc, dans le radiateur de la chambre.",
+      "Toc, toc, toc, no aquecedor do quarto."
+     ],
+     [
+      "“C'est la voisine du dessous”, pense-t-il.",
+      "“É a vizinha de baixo”, ele pensa."
+     ],
+     [
+      "Alors il répond avec une chaussure : toc, toc !",
+      "Então ele responde com um sapato: toc, toc!"
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "Le chauffagiste vient lundi et touche le radiateur.",
+      "O técnico do aquecimento vem na segunda e mexe no aparelho."
+     ]
+    ]
+   },
+   {
+    "q": "chauffagiste",
+    "f": [
+     [
+      "Il y a de l'air à l'intérieur, c'est tout.",
+      "Tem ar dentro dele, só isso."
+     ],
+     [
+      "Ça fait du bruit quand l'eau passe.",
+      "Faz barulho quando a água passa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il tourne une petite vis et l'air sort.",
+      "Ele gira um parafusinho e o ar sai."
+     ],
+     [
+      "Le soir, la chambre est enfin tranquille.",
+      "À noite, o quarto finalmente fica quieto."
+     ],
+     [
+      "À dix heures, quelqu'un sonne à la porte.",
+      "Às dez, alguém toca a campainha."
+     ],
+     [
+      "C'est Noémie, la voisine du dessous.",
+      "É a Noémie, a vizinha de baixo."
+     ]
+    ]
+   },
+   {
+    "q": "Noémie",
+    "f": [
+     [
+      "Bonsoir, tout va bien chez vous ?",
+      "Boa noite, está tudo bem aí?"
+     ],
+     [
+      "Vous ne me répondez plus.",
+      "O senhor não me responde mais."
+     ],
+     [
+      "Vous êtes fâché ?",
+      "Está bravo comigo?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "coups",
+    "pt": "batidas"
+   },
+   {
+    "t": "chaussure",
+    "pt": "sapato"
+   },
+   {
+    "t": "vis",
+    "pt": "parafuso"
+   },
+   {
+    "t": "sonne",
+    "pt": "toca a campainha"
+   },
+   {
+    "t": "chauffagiste",
+    "pt": "técnico de aquecimento"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que tira o sossego do Gérard?",
+    "o": [
+     "Um sapato que sumiu",
+     "Batidas no aquecedor",
+     "A campainha quebrada"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que causava o barulho?",
+    "o": [
+     "Ar dentro do aquecedor",
+     "Um parafuso solto",
+     "Um vazamento no andar de baixo"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a visita da Noémie revela?",
+    "o": [
+     "Ela também chamou o técnico",
+     "Ela quer reclamar do sapato",
+     "Ela batia de volta para ele"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "relato",
+  "titulo": "Neuf degrés",
+  "titulo_pt": "Nove graus",
+  "lugar": "Aurillac",
+  "nomes": [
+   "Camille"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "En novembre, la fenêtre de ma chambre ne fermait plus.",
+      "Em novembro, a janela do meu quarto parou de fechar."
+     ],
+     [
+      "Je m'appelle Camille et à Aurillac, l'hiver n'est pas une blague.",
+      "Eu me chamo Camille, e em Aurillac o inverno não é brincadeira."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "J'ai appelé le propriétaire.",
+      "Liguei pro proprietário."
+     ],
+     [
+      "Il a dit : “Je passe la semaine prochaine.”",
+      "Ele disse: “Passo aí semana que vem.”"
+     ],
+     [
+      "La semaine suivante, il a dit la même chose.",
+      "Na semana seguinte, ele disse a mesma coisa."
+     ],
+     [
+      "En décembre, j'ai collé du ruban adhésif autour de la fenêtre.",
+      "Em dezembro, colei fita em volta da janela."
+     ],
+     [
+      "Ça n'a pas vraiment marché.",
+      "Não adiantou muito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En janvier, j'ai essayé autre chose.",
+      "Em janeiro, tentei outra coisa."
+     ],
+     [
+      "J'ai pris une photo du thermomètre : neuf degrés.",
+      "Tirei uma foto do termômetro: nove graus."
+     ],
+     [
+      "Sur la photo, j'étais en pyjama, avec un bonnet et des gants.",
+      "Na foto eu estava de pijama, com gorro e luvas."
+     ],
+     [
+      "Je lui ai envoyé la photo sans un mot.",
+      "Mandei a foto pra ele sem escrever nada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le lendemain à huit heures, il était devant ma porte avec un menuisier.",
+      "No dia seguinte, às oito, ele estava na minha porta com um marceneiro."
+     ],
+     [
+      "Il a regardé mon bonnet et il n'a rien dit non plus.",
+      "Ele olhou pro meu gorro e também não disse nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "blague",
+    "pt": "brincadeira"
+   },
+   {
+    "t": "ruban",
+    "pt": "fita adesiva"
+   },
+   {
+    "t": "bonnet",
+    "pt": "gorro"
+   },
+   {
+    "t": "gants",
+    "pt": "luvas"
+   },
+   {
+    "t": "menuisier",
+    "pt": "marceneiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que problema a Camille conta?",
+    "o": [
+     "Um aquecedor que não liga",
+     "Uma janela que não fecha",
+     "Um teto com goteira"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela tentou em dezembro?",
+    "o": [
+     "Passar fita em volta",
+     "Pendurar um cobertor",
+     "Chamar outro técnico"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que fez o dono finalmente aparecer?",
+    "o": [
+     "Uma carta do advogado",
+     "A chegada do verão",
+     "Uma foto que dizia tudo"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "mensagem",
+  "titulo": "L'interphone muet",
+  "titulo_pt": "O interfone mudo",
+  "lugar": "Pau",
+  "nomes": [
+   "Pauline"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Madame, monsieur,",
+      "Prezados,"
+     ],
+     [
+      "Je vous écris au sujet de l'interphone de l'immeuble.",
+      "Escrevo sobre o interfone do prédio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il est en panne depuis trois semaines.",
+      "Ele está quebrado há três semanas."
+     ],
+     [
+      "On sonne, mais je n'entends rien chez moi.",
+      "Tocam, mas eu não escuto nada em casa."
+     ],
+     [
+      "Alors les livreurs restent dehors et crient mon nom.",
+      "Aí os entregadores ficam lá fora gritando meu nome."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hier, un jeune homme a crié : “Pauline ! Votre couscous !”",
+      "Ontem um rapaz gritou: “Pauline! Seu cuscuz!”"
+     ],
+     [
+      "Le boulanger m'a demandé si c'était bon.",
+      "O padeiro me perguntou se estava bom."
+     ],
+     [
+      "La pharmacienne connaît maintenant mon jour de pizza.",
+      "A farmacêutica agora sabe qual é o meu dia de pizza."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Pouvez-vous envoyer un technicien cette semaine ?",
+      "Vocês podem mandar um técnico esta semana?"
+     ],
+     [
+      "Je suis à la maison mercredi après-midi.",
+      "Estou em casa na quarta à tarde."
+     ],
+     [
+      "Pour me prévenir, il peut crier. Tout le quartier a l'habitude.",
+      "Para me avisar, ele pode gritar. O bairro inteiro já está acostumado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Cordialement,",
+      "Atenciosamente,"
+     ],
+     [
+      "Pauline, appartement douze",
+      "Pauline, apartamento doze"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "en panne",
+    "pt": "quebrado"
+   },
+   {
+    "t": "livreurs",
+    "pt": "entregadores"
+   },
+   {
+    "t": "crient",
+    "pt": "gritam"
+   },
+   {
+    "t": "prévenir",
+    "pt": "avisar"
+   },
+   {
+    "t": "l'habitude",
+    "pt": "o costume"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que a Pauline escreve?",
+    "o": [
+     "Sobre o interfone quebrado",
+     "Sobre o barulho da padaria",
+     "Sobre uma entrega que não chegou"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Há quanto tempo dura o problema?",
+    "o": [
+     "Há três dias",
+     "Há três semanas",
+     "Há três meses"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que os vizinhos sabem tanto da vida dela?",
+    "o": [
+     "Ela conta tudo na padaria",
+     "O técnico espalha as notícias",
+     "Os entregadores gritam na rua"
+    ],
+    "c": 2,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "aviso",
+  "titulo": "Coupure d'eau chaude",
+  "titulo_pt": "Corte de água quente",
+  "lugar": "Lyon",
+  "nomes": [
+   "Rémi"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "AVIS AUX RÉSIDENTS",
+      "AVISO AOS MORADORES"
+     ],
+     [
+      "Mardi, de neuf heures à dix-sept heures, il n'y a pas d'eau chaude.",
+      "Na terça, das nove às cinco, não tem água quente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La chaudière de l'immeuble fuit depuis dimanche.",
+      "A caldeira do prédio está vazando desde domingo."
+     ],
+     [
+      "Une flaque grandit tous les jours dans la cave.",
+      "Uma poça no porão aumenta a cada dia."
+     ],
+     [
+      "Une entreprise vient la réparer mardi matin.",
+      "Uma empresa vem consertar na terça de manhã."
+     ],
+     [
+      "Laissez l'accès à la cave libre, s'il vous plaît.",
+      "Por favor, deixem o caminho do porão livre."
+     ],
+     [
+      "Les vélos doivent monter dans la cour.",
+      "As bicicletas têm que ir para o pátio."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si l'eau reste froide mercredi, appelez le syndic.",
+      "Se a água continuar fria na quarta, liguem para a administradora."
+     ],
+     [
+      "N'appelez pas monsieur Rémi, du troisième.",
+      "Não chamem o senhor Rémi, do terceiro."
+     ],
+     [
+      "Il est plombier, mais le soir, il est seulement votre voisin.",
+      "Ele é encanador, mas à noite é só o vizinho de vocês."
+     ],
+     [
+      "Il a déjà reçu onze visites en pantoufles.",
+      "Ele já recebeu onze visitas de gente de pantufa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Merci de votre patience.",
+      "Agradecemos a paciência."
+     ],
+     [
+      "Le syndic",
+      "A administradora"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chaudière",
+    "pt": "caldeira"
+   },
+   {
+    "t": "fuit",
+    "pt": "vaza"
+   },
+   {
+    "t": "flaque",
+    "pt": "poça"
+   },
+   {
+    "t": "cave",
+    "pt": "porão"
+   },
+   {
+    "t": "syndic",
+    "pt": "administradora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "Uma reunião no porão",
+     "Um corte de água quente",
+     "A troca do elevador"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para onde as bicicletas têm que ir?",
+    "o": [
+     "Para o pátio",
+     "Para a calçada",
+     "Para o terceiro andar"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aviso cita o senhor Rémi?",
+    "o": [
+     "Ele vai consertar a caldeira do prédio",
+     "Ele reclamou das bicicletas no porão",
+     "Para os vizinhos não o incomodarem"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "conserto-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "conserto",
+  "genero": "instrucoes",
+  "titulo": "Mode d'emploi de la maison",
+  "titulo_pt": "Manual de instruções da casa",
+  "lugar": "Dunkerque",
+  "nomes": [
+   "Zoé"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chère Zoé, merci de garder la maison !",
+      "Querida Zoé, obrigado por cuidar da casa!"
+     ],
+     [
+      "Voici ce qui ne marche pas.",
+      "Aqui vai o que não funciona."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La poignée de la salle de bains reste parfois dans la main.",
+      "A maçaneta do banheiro às vezes sai na mão."
+     ],
+     [
+      "Remets-la doucement et tourne vers le haut.",
+      "Encaixe de volta com calma e gire para cima."
+     ],
+     [
+      "La chasse d'eau coule trop longtemps.",
+      "A descarga fica correndo demais."
+     ],
+     [
+      "Appuie deux fois, et elle s'arrête.",
+      "Aperte duas vezes que ela para."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le volet du salon est coincé depuis Pâques.",
+      "A veneziana da sala está emperrada desde a Páscoa."
+     ],
+     [
+      "Ne le force pas : la dernière personne a cassé la sangle.",
+      "Não force: a última pessoa arrebentou a correia."
+     ],
+     [
+      "La dernière personne, c'était moi.",
+      "A última pessoa fui eu."
+     ],
+     [
+      "Le four chauffe plus fort à gauche qu'à droite.",
+      "O forno esquenta mais do lado esquerdo que do direito."
+     ],
+     [
+      "Tourne le gâteau à mi-cuisson.",
+      "Vire o bolo na metade do tempo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si quelque chose d'autre casse, envoie-moi une photo.",
+      "Se quebrar mais alguma coisa, me manda uma foto."
+     ],
+     [
+      "Si tout marche, sors vite : tu n'es pas dans la bonne maison.",
+      "Se tudo funcionar, saia correndo: você está na casa errada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "poignée",
+    "pt": "maçaneta"
+   },
+   {
+    "t": "chasse d'eau",
+    "pt": "descarga"
+   },
+   {
+    "t": "volet",
+    "pt": "veneziana"
+   },
+   {
+    "t": "coincé",
+    "pt": "emperrado"
+   },
+   {
+    "t": "sangle",
+    "pt": "correia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve o texto?",
+    "o": [
+     "Explicar os defeitos da casa",
+     "Vender os móveis antigos",
+     "Pedir o conserto ao dono"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que fazer quando a descarga não para?",
+    "o": [
+     "Fechar o registro",
+     "Apertar duas vezes",
+     "Puxar a maçaneta"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem arrebentou a correia da veneziana?",
+    "o": [
+     "A própria Zoé",
+     "O técnico da Páscoa",
+     "Quem escreveu o bilhete"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-01",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "La perceuse",
+  "titulo_pt": "A furadeira",
+  "lugar": "Pau",
+  "nomes": [
+   "Robin",
+   "Michèle"
+  ],
+  "vozes": {
+   "Robin": "m",
+   "Michèle": "f"
   },
-  {
-    "id": "conserto-a2-06", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "mensagem",
-    "titulo": "L'interphone muet", "titulo_pt": "O interfone mudo", "lugar": "Pau", "nomes": ["Pauline"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Madame, monsieur,", "Prezados,"], ["Je vous écris au sujet de l'interphone de l'immeuble.", "Escrevo sobre o interfone do prédio."]] },
-      { "f": [["Il est en panne depuis trois semaines.", "Ele está quebrado há três semanas."], ["On sonne, mais je n'entends rien chez moi.", "Tocam, mas eu não escuto nada em casa."], ["Alors les livreurs restent dehors et crient mon nom.", "Aí os entregadores ficam lá fora gritando meu nome."]] },
-      { "f": [["Hier, un jeune homme a crié : “Pauline ! Votre couscous !”", "Ontem um rapaz gritou: “Pauline! Seu cuscuz!”"], ["Le boulanger m'a demandé si c'était bon.", "O padeiro me perguntou se estava bom."], ["La pharmacienne connaît maintenant mon jour de pizza.", "A farmacêutica agora sabe qual é o meu dia de pizza."]] },
-      { "f": [["Pouvez-vous envoyer un technicien cette semaine ?", "Vocês podem mandar um técnico esta semana?"], ["Je suis à la maison mercredi après-midi.", "Estou em casa na quarta à tarde."], ["Pour me prévenir, il peut crier. Tout le quartier a l'habitude.", "Para me avisar, ele pode gritar. O bairro inteiro já está acostumado."]] },
-      { "f": [["Cordialement,", "Atenciosamente,"], ["Pauline, appartement douze", "Pauline, apartamento doze"]] }
-    ],
-    "palavras": [{ "t": "en panne", "pt": "quebrado" }, { "t": "livreurs", "pt": "entregadores" }, { "t": "crient", "pt": "gritam" }, { "t": "prévenir", "pt": "avisar" }, { "t": "l'habitude", "pt": "o costume" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que a Pauline escreve?", "o": ["Sobre o interfone quebrado", "Sobre o barulho da padaria", "Sobre uma entrega que não chegou"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "Há quanto tempo dura o problema?", "o": ["Há três dias", "Há três semanas", "Há três meses"], "c": 1, "onde": 2 },
-      { "tipo": "conclusao", "q": "Por que os vizinhos sabem tanto da vida dela?", "o": ["Ela conta tudo na padaria", "O técnico espalha as notícias", "Os entregadores gritam na rua"], "c": 2, "onde": 4 }
+  "paragrafos": [
+   {
+    "q": "Robin",
+    "f": [
+     [
+      "Bonjour, Michèle ! Je peux vous demander un service ?",
+      "Bom dia, Michèle! Posso pedir um favor?"
+     ],
+     [
+      "Vous pouvez me prêter votre perceuse ?",
+      "A senhora me empresta a furadeira?"
+     ]
     ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Désolée, je ne la prête jamais.",
+      "Desculpe, eu não empresto nunca."
+     ],
+     [
+      "La dernière fois, elle est revenue sans son câble.",
+      "Da última vez, ela voltou sem o fio."
+     ]
+    ]
+   },
+   {
+    "q": "Robin",
+    "f": [
+     [
+      "Je comprends, ce n'est pas grave.",
+      "Entendo, não tem problema."
+     ]
+    ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Attendez. Je ne la prête pas, mais je peux venir.",
+      "Espere. Emprestar não empresto, mas posso ir junto."
+     ],
+     [
+      "C'est pour quoi, ce trou ?",
+      "Pra que é o buraco?"
+     ]
+    ]
+   },
+   {
+    "q": "Robin",
+    "f": [
+     [
+      "Pour accrocher un tableau avant ce soir.",
+      "Pra pendurar um quadro antes de hoje à noite."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Chez Robin, elle fait un trou parfait en une minute.",
+      "Na casa do Robin, ela faz um furo perfeito em um minuto."
+     ],
+     [
+      "Puis elle regarde le tableau longtemps.",
+      "Depois fica um tempão olhando o quadro."
+     ]
+    ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Il est vraiment très laid, ce cheval.",
+      "É feio de doer, esse cavalo."
+     ]
+    ]
+   },
+   {
+    "q": "Robin",
+    "f": [
+     [
+      "C'est un chien.",
+      "É um cachorro."
+     ],
+     [
+      "Ma mère l'a peint et elle vient dîner ce soir.",
+      "Foi minha mãe que pintou, e ela vem jantar hoje."
+     ]
+    ]
+   },
+   {
+    "q": "Michèle",
+    "f": [
+     [
+      "Alors il faut le mettre plus haut, là, bien au milieu !",
+      "Então tem que ficar mais alto, ali, bem no meio!"
+     ],
+     [
+      "Je fais un deuxième trou.",
+      "Vou fazer outro furo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "perceuse",
+    "pt": "furadeira"
+   },
+   {
+    "t": "prêter",
+    "pt": "emprestar"
+   },
+   {
+    "t": "accrocher",
+    "pt": "pendurar"
+   },
+   {
+    "t": "trou",
+    "pt": "furo"
+   },
+   {
+    "t": "laid",
+    "pt": "feio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Robin pede à vizinha?",
+    "o": [
+     "Uma escada",
+     "A furadeira",
+     "Um quadro"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela não empresta?",
+    "o": [
+     "Da outra vez faltou o fio",
+     "Ela vai usar hoje à noite",
+     "A furadeira está quebrada"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Michèle faz outro furo?",
+    "o": [
+     "O primeiro saiu torto",
+     "Ela quer pendurar um quadro dela",
+     "A mãe dele precisa ver bem o quadro"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-02",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "Le canapé et les frites",
+  "titulo_pt": "O sofá e as fritas",
+  "lugar": "Dunkerque",
+  "nomes": [
+   "Ophélie",
+   "Yvan"
+  ],
+  "vozes": {
+   "Ophélie": "f",
+   "Yvan": "m"
   },
-  {
-    "id": "conserto-a2-07", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "aviso",
-    "titulo": "Coupure d'eau chaude", "titulo_pt": "Corte de água quente", "lugar": "Lyon", "nomes": ["Rémi"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["AVIS AUX HABITANTS", "AVISO AOS MORADORES"], ["Mardi, de neuf heures à dix-sept heures, il n'y a pas d'eau chaude.", "Na terça, das nove às cinco, não tem água quente."]] },
-      { "f": [["La chaudière de l'immeuble fuit depuis dimanche.", "A caldeira do prédio está vazando desde domingo."], ["Une flaque grandit tous les jours dans la cave.", "Uma poça no porão aumenta a cada dia."], ["Une entreprise vient la réparer mardi matin.", "Uma empresa vem consertá-la na terça de manhã."], ["Laissez l'accès à la cave libre, s'il vous plaît.", "Por favor, deixem o caminho do porão livre."], ["Les vélos doivent monter dans la cour.", "As bicicletas têm que ir para o pátio."]] },
-      { "f": [["Si l'eau reste froide mercredi, appelez le syndic.", "Se a água continuar fria na quarta, liguem para a administradora."], ["N'appelez pas monsieur Rémi, du troisième.", "Não chamem o senhor Rémi, do terceiro."], ["Il est plombier, mais le soir, il est seulement votre voisin.", "Ele é encanador, mas à noite é só o vizinho de vocês."], ["Il a déjà reçu onze visites en pantoufles.", "Ele já recebeu onze visitas de gente de pantufa."]] },
-      { "f": [["Merci de votre patience.", "Agradecemos a paciência."], ["Le syndic", "A administradora"]] }
-    ],
-    "palavras": [{ "t": "chaudière", "pt": "caldeira" }, { "t": "fuit", "pt": "vaza" }, { "t": "flaque", "pt": "poça" }, { "t": "cave", "pt": "porão" }, { "t": "syndic", "pt": "administradora" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o aviso anuncia?", "o": ["Uma reunião no porão", "Um corte de água quente", "A troca do elevador"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Para onde as bicicletas têm que ir?", "o": ["Para o pátio", "Para a calçada", "Para o terceiro andar"], "c": 0, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que o aviso cita o senhor Rémi?", "o": ["Ele vai consertar a caldeira do prédio", "Ele reclamou das bicicletas no porão", "Para os vizinhos não o incomodarem"], "c": 2, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "Ophélie",
+    "f": [
+     [
+      "Yvan, tu peux m'aider à monter mon canapé samedi ?",
+      "Yvan, você me ajuda a subir meu sofá no sábado?"
+     ]
     ]
+   },
+   {
+    "q": "Yvan",
+    "f": [
+     [
+      "Oh, j'aimerais beaucoup, mais mon dos...",
+      "Ah, eu queria muito, mas as minhas costas..."
+     ],
+     [
+      "J'ai très mal depuis lundi.",
+      "Estão doendo demais desde segunda."
+     ]
+    ]
+   },
+   {
+    "q": "Ophélie",
+    "f": [
+     [
+      "Pas de problème, repose-toi bien.",
+      "Sem problema, descansa bastante."
+     ],
+     [
+      "Je vais demander au voisin.",
+      "Vou pedir pro vizinho."
+     ],
+     [
+      "Dommage, j'allais commander des frites.",
+      "Pena, eu ia pedir umas fritas."
+     ]
+    ]
+   },
+   {
+    "q": "Yvan",
+    "f": [
+     [
+      "Des frites de la baraque sur la place ?",
+      "Fritas da barraca da praça?"
+     ]
+    ]
+   },
+   {
+    "q": "Ophélie",
+    "f": [
+     [
+      "Avec la sauce andalouse.",
+      "Com molho andalouse."
+     ]
+    ]
+   },
+   {
+    "q": "Yvan",
+    "f": [
+     [
+      "Tu sais, mon dos va déjà mieux.",
+      "Sabe que minhas costas já melhoraram?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Samedi, ils portent le canapé jusqu'au premier étage.",
+      "No sábado, eles carregam o sofá até o primeiro andar."
+     ],
+     [
+      "Là, il reste bloqué entre le mur et la rampe.",
+      "Ali ele fica entalado entre a parede e o corrimão."
+     ],
+     [
+      "Il ne monte plus et il ne descend plus.",
+      "Não sobe nem desce mais."
+     ]
+    ]
+   },
+   {
+    "q": "Ophélie",
+    "f": [
+     [
+      "Qu'est-ce qu'on fait maintenant ?",
+      "E agora, o que a gente faz?"
+     ]
+    ]
+   },
+   {
+    "q": "Yvan",
+    "f": [
+     [
+      "On s'assoit dessus et on mange les frites.",
+      "A gente senta nele e come as fritas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "dos",
+    "pt": "costas"
+   },
+   {
+    "t": "baraque",
+    "pt": "barraca"
+   },
+   {
+    "t": "rampe",
+    "pt": "corrimão"
+   },
+   {
+    "t": "Dommage",
+    "pt": "que pena"
+   },
+   {
+    "t": "dessus",
+    "pt": "em cima"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que ajuda a Ophélie pede?",
+    "o": [
+     "Para pintar o apartamento",
+     "Para subir um sofá",
+     "Para consertar o corrimão"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que desculpa o Yvan dá no começo?",
+    "o": [
+     "Dor nas costas",
+     "Trabalho no sábado",
+     "Uma viagem na segunda"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que realmente fez o Yvan mudar de ideia?",
+    "o": [
+     "A ajuda do vizinho",
+     "Um remédio para as costas",
+     "A promessa de comida"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-03",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "dialogo",
+  "titulo": "Donnant, donnant",
+  "titulo_pt": "Uma mão lava a outra",
+  "lugar": "Lyon",
+  "nomes": [
+   "Zoé",
+   "Abel"
+  ],
+  "vozes": {
+   "Zoé": "f",
+   "Abel": "m"
   },
-  {
-    "id": "conserto-a2-08", "nivel": "A2", "tema": "casa", "capacidade": "conserto", "genero": "instrucoes",
-    "titulo": "Mode d'emploi de la maison", "titulo_pt": "Manual de instruções da casa", "lugar": "Dunkerque", "nomes": ["Zoé"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Chère Zoé, merci de garder la maison !", "Querida Zoé, obrigado por cuidar da casa!"], ["Voici ce qui ne marche pas.", "Aqui vai o que não funciona."]] },
-      { "f": [["La poignée de la salle de bains reste parfois dans la main.", "A maçaneta do banheiro às vezes sai na mão."], ["Remets-la doucement et tourne vers le haut.", "Encaixe de volta com calma e gire para cima."], ["La chasse d'eau coule trop longtemps.", "A descarga fica correndo demais."], ["Appuie deux fois, et elle s'arrête.", "Aperte duas vezes que ela para."]] },
-      { "f": [["Le volet du salon est coincé depuis Pâques.", "A veneziana da sala está emperrada desde a Páscoa."], ["Ne le force pas : la dernière personne a cassé la sangle.", "Não force: a última pessoa arrebentou a correia."], ["La dernière personne, c'était moi.", "A última pessoa fui eu."], ["Le four chauffe plus fort à gauche qu'à droite.", "O forno esquenta mais do lado esquerdo que do direito."], ["Tourne le gâteau au milieu de la cuisson.", "Vire o bolo na metade do tempo."]] },
-      { "f": [["Si quelque chose d'autre casse, envoie-moi une photo.", "Se quebrar mais alguma coisa, me manda uma foto."], ["Si tout marche, sors vite : tu n'es pas dans la bonne maison.", "Se tudo funcionar, saia correndo: você está na casa errada."]] }
-    ],
-    "palavras": [{ "t": "poignée", "pt": "maçaneta" }, { "t": "chasse d'eau", "pt": "descarga" }, { "t": "volet", "pt": "veneziana" }, { "t": "coincé", "pt": "emperrado" }, { "t": "sangle", "pt": "correia" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que serve o texto?", "o": ["Explicar os defeitos da casa", "Vender os móveis antigos", "Pedir o conserto ao dono"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que fazer quando a descarga não para?", "o": ["Fechar o registro", "Apertar duas vezes", "Puxar a maçaneta"], "c": 1, "onde": 5 },
-      { "tipo": "conclusao", "q": "Quem arrebentou a correia da veneziana?", "o": ["A própria Zoé", "O técnico da Páscoa", "Quem escreveu o bilhete"], "c": 2, "onde": 8 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dans l'escalier, monsieur Abel monte avec deux gros sacs.",
+      "Na escada, o seu Abel sobe com duas sacolas pesadas."
+     ],
+     [
+      "Il s'arrête à chaque étage.",
+      "Ele para em cada andar."
+     ]
     ]
+   },
+   {
+    "q": "Zoé",
+    "f": [
+     [
+      "Bonjour ! Je peux vous aider ?",
+      "Bom dia! Posso ajudar o senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Non, merci, mademoiselle, ça va très bien.",
+      "Não, obrigado, moça, estou muito bem."
+     ]
+    ]
+   },
+   {
+    "q": "Zoé",
+    "f": [
+     [
+      "Vous êtes tout blanc.",
+      "O senhor está branco que nem papel."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "C'est ma couleur naturelle.",
+      "É a minha cor natural."
+     ],
+     [
+      "Je ne demande rien à personne.",
+      "Eu não peço nada a ninguém."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zoé regarde son propre manteau : il manque un bouton.",
+      "A Zoé olha pro próprio casaco: está faltando um botão."
+     ]
+    ]
+   },
+   {
+    "q": "Zoé",
+    "f": [
+     [
+      "Alors c'est moi qui ai un service à vous demander.",
+      "Então sou eu que tenho um favor pra pedir."
+     ],
+     [
+      "Vous savez coudre un bouton ?",
+      "O senhor sabe pregar botão?"
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "J'ai été tailleur pendant trente ans !",
+      "Fui alfaiate trinta anos!"
+     ]
+    ]
+   },
+   {
+    "q": "Zoé",
+    "f": [
+     [
+      "Vraiment ? Moi, je ne sais même pas tenir une aiguille.",
+      "Sério? Eu não sei nem segurar uma agulha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Monsieur Abel pose ses sacs par terre.",
+      "O seu Abel põe as sacolas no chão."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Donnez-moi ce manteau.",
+      "Me dê esse casaco."
+     ],
+     [
+      "Et prenez les sacs, puisque vous insistez.",
+      "E pegue as sacolas, já que a senhorita insiste."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "coudre",
+    "pt": "costurar"
+   },
+   {
+    "t": "tailleur",
+    "pt": "alfaiate"
+   },
+   {
+    "t": "aiguille",
+    "pt": "agulha"
+   },
+   {
+    "t": "puisque",
+    "pt": "já que"
+   },
+   {
+    "t": "manque",
+    "pt": "falta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Zoé tenta fazer no começo?",
+    "o": [
+     "Vender um casaco",
+     "Ajudar com as sacolas",
+     "Aprender a costurar"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual era a profissão do Abel?",
+    "o": [
+     "Alfaiate",
+     "Feirante",
+     "Porteiro"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Abel acaba aceitando a ajuda?",
+    "o": [
+     "Ele desmaia na escada",
+     "A Zoé paga pelas compras",
+     "Agora a ajuda virou uma troca"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-04",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "cena",
+  "titulo": "Un œuf",
+  "titulo_pt": "Um ovo",
+  "lugar": "Aurillac",
+  "nomes": [
+   "Inès"
+  ],
+  "vozes": {
+   "Inès": "f",
+   "voisin du premier": "m",
+   "voisine du deuxième": "f"
   },
-  {
-    "id": "favor-a2-01", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "dialogo",
-    "titulo": "La perceuse", "titulo_pt": "A furadeira", "lugar": "Pau", "nomes": ["Robin", "Michèle"],
-    "vozes": { "Robin": "m", "Michèle": "f" },
-    "paragrafos": [
-      { "q": "Robin", "f": [["Bonjour, Michèle ! Je peux vous demander un service ?", "Bom dia, Michèle! Posso te pedir um favor?"], ["Vous pouvez me prêter votre perceuse ?", "A senhora me empresta a furadeira?"]] },
-      { "q": "Michèle", "f": [["Désolée, je ne la prête jamais.", "Desculpe, eu não empresto nunca."], ["La dernière fois, elle est revenue sans son câble.", "Da última vez, ela voltou sem o fio."]] },
-      { "q": "Robin", "f": [["Je comprends, ce n'est pas grave.", "Entendo, não tem problema."]] },
-      { "q": "Michèle", "f": [["Attendez. Je ne la prête pas, mais je peux venir.", "Espere. Emprestar não empresto, mas posso ir junto."], ["C'est pour quoi, ce trou ?", "Pra que é o buraco?"]] },
-      { "q": "Robin", "f": [["Pour accrocher un tableau avant ce soir.", "Pra pendurar um quadro antes de hoje à noite."]] },
-      { "f": [["Chez Robin, elle fait un trou parfait en une minute.", "Na casa do Robin, ela faz um furo perfeito em um minuto."], ["Puis elle regarde le tableau longtemps.", "Depois fica um tempão olhando o quadro."]] },
-      { "q": "Michèle", "f": [["Il est vraiment très laid, ce cheval.", "É feio de doer, esse cavalo."]] },
-      { "q": "Robin", "f": [["C'est un chien.", "É um cachorro."], ["Ma mère l'a peint et elle vient dîner ce soir.", "Foi minha mãe que pintou, e ela vem jantar hoje."]] },
-      { "q": "Michèle", "f": [["Alors il faut le mettre plus haut, là, bien au milieu !", "Então tem que ficar mais alto, ali, bem no meio!"], ["Je fais un deuxième trou.", "Vou fazer outro furo."]] }
-    ],
-    "palavras": [{ "t": "perceuse", "pt": "furadeira" }, { "t": "prêter", "pt": "emprestar" }, { "t": "accrocher", "pt": "pendurar" }, { "t": "trou", "pt": "furo" }, { "t": "laid", "pt": "feio" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o Robin pede à vizinha?", "o": ["Uma escada", "A furadeira", "Um quadro"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Por que ela não empresta?", "o": ["Da outra vez faltou o fio", "Ela vai usar hoje à noite", "A furadeira está quebrada"], "c": 0, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que a Michèle faz outro furo?", "o": ["O primeiro saiu torto", "Ela quer pendurar um quadro dela", "A mãe dele precisa ver bem o quadro"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dimanche soir, Inès prépare une omelette.",
+      "Domingo à noite, a Inès está fazendo uma omelete."
+     ],
+     [
+      "Elle n'a qu'un seul œuf et le magasin est fermé.",
+      "Ela só tem um ovo, e o mercado está fechado."
+     ],
+     [
+      "Alors elle sonne chez le voisin du premier.",
+      "Então toca a campainha do vizinho do primeiro andar."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-02", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "dialogo",
-    "titulo": "Le canapé et les frites", "titulo_pt": "O sofá e as fritas", "lugar": "Dunkerque", "nomes": ["Ophélie", "Yvan"],
-    "vozes": { "Ophélie": "f", "Yvan": "m" },
-    "paragrafos": [
-      { "q": "Ophélie", "f": [["Yvan, tu peux m'aider à monter mon canapé samedi ?", "Yvan, você me ajuda a subir meu sofá no sábado?"]] },
-      { "q": "Yvan", "f": [["Oh, j'aimerais beaucoup, mais mon dos...", "Ah, eu queria muito, mas as minhas costas..."], ["J'ai très mal depuis lundi.", "Estão doendo demais desde segunda."]] },
-      { "q": "Ophélie", "f": [["Pas de problème, repose-toi bien.", "Sem problema, descansa bastante."], ["Je vais demander au voisin.", "Vou pedir pro vizinho."], ["Dommage, j'allais commander des frites.", "Pena, eu ia pedir umas fritas."]] },
-      { "q": "Yvan", "f": [["Des frites de la baraque sur la place ?", "Fritas da barraca da praça?"]] },
-      { "q": "Ophélie", "f": [["Avec la sauce andalouse.", "Com molho andalouse."]] },
-      { "q": "Yvan", "f": [["Tu sais, mon dos va déjà mieux.", "Sabe que minhas costas já melhoraram?"]] },
-      { "f": [["Samedi, ils portent le canapé jusqu'au premier étage.", "No sábado, eles carregam o sofá até o primeiro andar."], ["Là, il reste bloqué entre le mur et la rampe.", "Ali ele fica entalado entre a parede e o corrimão."], ["Il ne monte plus et il ne descend plus.", "Não sobe nem desce mais."]] },
-      { "q": "Ophélie", "f": [["Qu'est-ce qu'on fait maintenant ?", "E agora, o que a gente faz?"]] },
-      { "q": "Yvan", "f": [["On s'assoit dessus et on mange les frites.", "A gente senta nele e come as fritas."]] }
-    ],
-    "palavras": [{ "t": "dos", "pt": "costas" }, { "t": "baraque", "pt": "barraca" }, { "t": "rampe", "pt": "corrimão" }, { "t": "Dommage", "pt": "que pena" }, { "t": "dessus", "pt": "em cima" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que ajuda a Ophélie pede?", "o": ["Para pintar o apartamento", "Para subir um sofá", "Para consertar o corrimão"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Que desculpa o Yvan dá no começo?", "o": ["Dor nas costas", "Trabalho no sábado", "Uma viagem na segunda"], "c": 0, "onde": 1 },
-      { "tipo": "conclusao", "q": "O que realmente fez o Yvan mudar de ideia?", "o": ["A ajuda do vizinho", "Um remédio para as costas", "A promessa de comida"], "c": 2, "onde": 8 }
+   },
+   {
+    "q": "Inès",
+    "f": [
+     [
+      "Excusez-moi, vous pouvez me dépanner d'un œuf ?",
+      "Desculpa, o senhor me arruma um ovo?"
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-03", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "dialogo",
-    "titulo": "Donnant, donnant", "titulo_pt": "Uma mão lava a outra", "lugar": "Lyon", "nomes": ["Zoé", "Abel"],
-    "vozes": { "Zoé": "f", "Abel": "m" },
-    "paragrafos": [
-      { "f": [["Dans l'escalier, monsieur Abel monte avec deux gros sacs.", "Na escada, o seu Abel sobe com duas sacolas pesadas."], ["Il s'arrête à chaque étage.", "Ele para em cada andar."]] },
-      { "q": "Zoé", "f": [["Bonjour ! Je peux vous aider ?", "Bom dia! Posso ajudar o senhor?"]] },
-      { "q": "Abel", "f": [["Non, merci, mademoiselle, ça va très bien.", "Não, obrigado, moça, estou muito bem."]] },
-      { "q": "Zoé", "f": [["Vous êtes tout blanc.", "O senhor está branco que nem papel."]] },
-      { "q": "Abel", "f": [["C'est ma couleur naturelle.", "É a minha cor natural."], ["Je ne demande rien à personne.", "Eu não peço nada a ninguém."]] },
-      { "f": [["Zoé regarde son propre manteau : il manque un bouton.", "A Zoé olha pro próprio casaco: está faltando um botão."]] },
-      { "q": "Zoé", "f": [["Alors c'est moi qui ai un service à vous demander.", "Então sou eu que tenho um favor pra pedir."], ["Vous savez coudre un bouton ?", "O senhor sabe pregar botão?"]] },
-      { "q": "Abel", "f": [["J'ai été tailleur pendant trente ans !", "Fui alfaiate trinta anos!"]] },
-      { "q": "Zoé", "f": [["Vraiment ? Moi, je ne sais même pas tenir une aiguille.", "Sério? Eu não sei nem segurar uma agulha."]] },
-      { "f": [["Monsieur Abel pose ses sacs par terre.", "O seu Abel põe as sacolas no chão."]] },
-      { "q": "Abel", "f": [["Donnez-moi ce manteau.", "Me dê esse casaco."], ["Et prenez les sacs, puisque vous insistez.", "E pegue as sacolas, já que a senhorita insiste."]] }
-    ],
-    "palavras": [{ "t": "coudre", "pt": "costurar" }, { "t": "tailleur", "pt": "alfaiate" }, { "t": "aiguille", "pt": "agulha" }, { "t": "puisque", "pt": "já que" }, { "t": "manque", "pt": "falta" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a Zoé tenta fazer no começo?", "o": ["Vender um casaco", "Ajudar com as sacolas", "Aprender a costurar"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "Qual era a profissão do Abel?", "o": ["Alfaiate", "Feirante", "Porteiro"], "c": 0, "onde": 10 },
-      { "tipo": "conclusao", "q": "Por que o Abel acaba aceitando a ajuda?", "o": ["Ele desmaia na escada", "A Zoé paga pelas compras", "Agora a ajuda virou uma troca"], "c": 2, "onde": 14 }
+   },
+   {
+    "q": "voisin du premier",
+    "f": [
+     [
+      "Je n'ai pas d'œufs, mais prenez du fromage.",
+      "Ovo eu não tenho, mas leve um pedaço de queijo."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-04", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "cena",
-    "titulo": "Un œuf", "titulo_pt": "Um ovo", "lugar": "Aurillac", "nomes": ["Inès"],
-    "vozes": { "Inès": "f", "voisin du premier": "m", "voisine du deuxième": "f" },
-    "paragrafos": [
-      { "f": [["Dimanche soir, Inès prépare une omelette.", "Domingo à noite, a Inès está fazendo uma omelete."], ["Elle n'a qu'un seul œuf et le magasin est fermé.", "Ela só tem um ovo, e o mercado está fechado."], ["Alors elle sonne chez le voisin du premier.", "Então toca a campainha do vizinho do primeiro andar."]] },
-      { "q": "Inès", "f": [["Excusez-moi, vous pouvez me dépanner d'un œuf ?", "Desculpa, o senhor me arruma um ovo?"]] },
-      { "q": "voisin du premier", "f": [["Je n'ai pas d'œufs, mais prenez du fromage.", "Ovo eu não tenho, mas leve um pedaço de queijo."]] },
-      { "f": [["Au deuxième, la voisine ouvre avec son bébé dans les bras.", "No segundo, a vizinha abre com o bebê no colo."]] },
-      { "q": "voisine du deuxième", "f": [["Des œufs, non. Mais voilà des oignons et du persil.", "Ovo, não. Mas tome cebola e salsinha."]] },
-      { "f": [["Au troisième, un étudiant lui donne une demi-baguette.", "No terceiro, um estudante dá meia baguete pra ela."], ["Une vieille dame a enfin six œufs.", "Uma senhora finalmente tem seis ovos."], ["Inès redescend les bras pleins.", "A Inès desce de braços cheios."], ["Sept œufs, c'est beaucoup trop pour une seule personne.", "Sete ovos é coisa demais para uma pessoa só."], ["Elle remonte l'escalier et sonne à toutes les portes.", "Ela sobe a escada de novo e toca em todas as portas."]] },
-      { "q": "Inès", "f": [["À table dans dix minutes ! Apportez des chaises.", "Na mesa em dez minutos! Tragam cadeiras."]] }
-    ],
-    "palavras": [{ "t": "dépanner", "pt": "quebrar um galho" }, { "t": "oignons", "pt": "cebolas" }, { "t": "persil", "pt": "salsinha" }, { "t": "seul", "pt": "único" }, { "t": "remonte", "pt": "sobe de novo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que a Inès bate nas portas?", "o": ["Falta ovo para a omelete", "Ela esqueceu a chave", "Ela procura uma frigideira"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ela ganha no segundo andar?", "o": ["Um pedaço de queijo", "Cebola e salsinha", "Metade de uma baguete"], "c": 1, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que ela convida o prédio para jantar?", "o": ["Era o aniversário dela", "O fogão dela não funciona", "Juntou comida demais para uma só"], "c": 2, "onde": 10 }
+   },
+   {
+    "f": [
+     [
+      "Au deuxième, la voisine ouvre avec son bébé dans les bras.",
+      "No segundo, a vizinha abre com o bebê no colo."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-05", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "relato",
-    "titulo": "Un tout petit service", "titulo_pt": "Um favorzinho de nada", "lugar": "Besançon", "nomes": ["Mathieu", "Berthe"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Je m'appelle Mathieu et je travaille tard.", "Eu me chamo Mathieu e trabalho até tarde."], ["Lundi, j'ai demandé un tout petit service à ma voisine, Berthe.", "Na segunda, pedi um favorzinho à minha vizinha, a Berthe."], ["Elle devait prendre un colis pour moi.", "Era só receber um pacote pra mim."]] },
-      { "f": [["“Avec plaisir”, m'a-t-elle dit.", "“Com o maior prazer”, ela me disse."], ["Je n'ai pas parlé de la taille du colis.", "Eu não falei nada do tamanho do pacote."], ["C'était un matelas pour deux personnes.", "Era um colchão de casal."]] },
-      { "f": [["Le soir, j'ai sonné chez elle avec une boîte de chocolats.", "À noite, toquei a campainha dela com uma caixa de bombons."], ["Le matelas était au milieu du salon, sans son plastique.", "O colchão estava no meio da sala, já sem o plástico."], ["Son fils, qui était de passage, dormait dessus, avec une couverture.", "O filho dela, que estava de visita, dormia em cima, coberto."]] },
-      { "f": [["Berthe a mis un doigt sur sa bouche.", "A Berthe pôs o dedo na boca."], ["Nous avons mangé les chocolats dans la cuisine, sans faire de bruit.", "Comemos os bombons na cozinha, sem fazer barulho."], ["À minuit, le fils s'est réveillé.", "À meia-noite, o filho acordou."], ["Il m'a seulement demandé où j'ai acheté ce matelas.", "Ele só me perguntou onde eu comprei aquele colchão."]] }
-    ],
-    "palavras": [{ "t": "taille", "pt": "tamanho" }, { "t": "matelas", "pt": "colchão" }, { "t": "de passage", "pt": "de visita" }, { "t": "couverture", "pt": "coberta" }, { "t": "doigt", "pt": "dedo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Que favor o Mathieu pede?", "o": ["Hospedar um parente", "Receber um pacote", "Guardar uma caixa de bombons"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que havia no pacote?", "o": ["Um colchão", "Um sofá", "Uma coberta"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que eles comem em silêncio na cozinha?", "o": ["A Berthe está brava com o Mathieu", "Os vizinhos reclamam à noite", "Tem gente dormindo no colchão novo"], "c": 2, "onde": 8 }
+   },
+   {
+    "q": "voisine du deuxième",
+    "f": [
+     [
+      "Des œufs, non. Mais voilà des oignons et du persil.",
+      "Ovo, não. Mas tome cebola e salsinha."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-06", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "mensagem",
-    "titulo": "Le chat ment", "titulo_pt": "O gato mente", "lugar": "Rennes", "nomes": ["Inès", "Simon"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Coucou Simon !", "Oi, Simon!"], ["Merci encore de t'occuper de Biscotte ce week-end.", "Obrigada de novo por cuidar da Biscotte no fim de semana."], ["Tu me sauves la vie.", "Você salvou a minha vida."]] },
-      { "f": [["La clé est chez la voisine d'en face.", "A chave está com a vizinha da frente."], ["Ses croquettes sont sous l'évier, dans la boîte verte.", "A ração fica embaixo da pia, no pote verde."], ["Une petite tasse le matin, une autre le soir.", "Uma xicrinha de manhã, outra à noite."], ["Change aussi son eau, s'il te plaît.", "Troca a água também, por favor."]] },
-      { "f": [["Attention, c'est très important.", "Atenção, que isso é muito importante."], ["Quand tu arrives, elle va pleurer devant sa gamelle vide.", "Quando você chegar, ela vai miar chorando na frente do pote vazio."], ["Elle va te regarder comme si elle mourait de faim.", "Vai te olhar como se estivesse morrendo de fome."], ["Ne la crois pas.", "Não acredite."], ["La voisine lui donne du jambon à midi et elle n'avoue jamais.", "A vizinha dá presunto pra ela ao meio-dia, e ela nunca confessa."]] },
-      { "f": [["Si tu veux quelque chose en échange, demande !", "Se quiser alguma coisa em troca, é só pedir!"], ["Des crêpes dimanche soir, ça te va ?", "Crepe no domingo à noite, pode ser?"], ["Bisous, Inès", "Beijos, Inès"]] }
-    ],
-    "palavras": [{ "t": "croquettes", "pt": "ração seca" }, { "t": "évier", "pt": "pia da cozinha" }, { "t": "gamelle", "pt": "comedouro" }, { "t": "avoue", "pt": "confessa" }, { "t": "en échange", "pt": "em troca" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o Simon vai fazer no fim de semana?", "o": ["Cuidar da gata da Inès", "Consertar a pia", "Cozinhar para a vizinha"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "Onde está a chave?", "o": ["Embaixo da pia", "Com a vizinha da frente", "Dentro do pote verde"], "c": 1, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que não acreditar na fome da gata?", "o": ["Ela está doente e não pode comer", "A ração dela acabou ontem", "Alguém já dá comida a ela de dia"], "c": 2, "onde": 11 }
+   },
+   {
+    "f": [
+     [
+      "Au troisième, un étudiant lui donne une demi-baguette.",
+      "No terceiro, um estudante dá meia baguete pra ela."
+     ],
+     [
+      "Une vieille dame a enfin six œufs.",
+      "Uma senhora finalmente tem seis ovos."
+     ],
+     [
+      "Inès redescend les bras pleins.",
+      "A Inès desce de braços cheios."
+     ],
+     [
+      "Sept œufs, c'est beaucoup trop pour une seule personne.",
+      "Sete ovos é coisa demais para uma pessoa só."
+     ],
+     [
+      "Elle remonte l'escalier et sonne à toutes les portes.",
+      "Ela sobe a escada de novo e toca em todas as portas."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-07", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "anuncio",
-    "titulo": "Courses contre repassage", "titulo_pt": "Compras em troca de ferro de passar", "lugar": "Liège", "nomes": ["Wilfried"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["CHERS VOISINS, J'AI BESOIN D'UN COUP DE MAIN", "QUERIDOS VIZINHOS, PRECISO DE UMA MÃOZINHA"], ["Je m'appelle Wilfried et j'habite au rez-de-chaussée.", "Eu me chamo Wilfried e moro no térreo."]] },
-      { "f": [["Ce que je propose : monter vos courses et vos bouteilles d'eau.", "O que ofereço: subir as compras e os galões de vocês."], ["Je peux aussi descendre les poubelles et promener un petit chien.", "Também posso descer o lixo e passear com um cachorro pequeno."]] },
-      { "f": [["Ce que je demande : quelqu'un pour m'apprendre à repasser une chemise.", "O que peço: alguém que me ensine a passar uma camisa."], ["J'ai déjà essayé seul.", "Já tentei sozinho."], ["J'ai maintenant une chemise avec la forme du fer dans le dos.", "Agora tenho uma camisa com o formato do ferro nas costas."]] },
-      { "f": [["C'est assez urgent : j'ai un entretien d'embauche vendredi.", "É meio urgente: tenho uma entrevista de emprego na sexta."], ["Il me reste une seule chemise blanche.", "Só me sobrou uma camisa branca."], ["Merci de frapper à la porte verte, à partir de dix-huit heures.", "Batam na porta verde, a partir das seis da tarde."], ["S'il vous plaît, venez avant jeudi soir.", "Por favor, venham antes de quinta à noite."]] }
-    ],
-    "palavras": [{ "t": "coup de main", "pt": "mãozinha" }, { "t": "courses", "pt": "compras" }, { "t": "repasser", "pt": "passar roupa" }, { "t": "fer", "pt": "ferro" }, { "t": "entretien d'embauche", "pt": "entrevista de emprego" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o Wilfried propõe?", "o": ["Passar roupa por dinheiro", "Trocar ajuda com os vizinhos", "Vender camisas brancas"], "c": 1, "onde": 2 },
-      { "tipo": "detalhe", "q": "O que aconteceu quando ele tentou sozinho?", "o": ["O ferro marcou a camisa", "O ferro parou de esquentar", "A camisa encolheu na máquina"], "c": 0, "onde": 6 },
-      { "tipo": "conclusao", "q": "Por que ele tem pressa?", "o": ["Vai se mudar de prédio na sexta", "Os galões de água estão acabando", "Tem uma entrevista de emprego"], "c": 2, "onde": 7 }
+   },
+   {
+    "q": "Inès",
+    "f": [
+     [
+      "À table dans dix minutes ! Apportez des chaises.",
+      "Na mesa em dez minutos! Tragam cadeiras."
+     ]
     ]
-  },
-  {
-    "id": "favor-a2-08", "nivel": "A2", "tema": "casa", "capacidade": "favor", "genero": "carta",
-    "titulo": "Le linge sous la pluie", "titulo_pt": "A roupa na chuva", "lugar": "Aurillac", "nomes": ["Félix", "Odile"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Chère madame Odile,", "Querida dona Odile,"], ["Hier, j'étais au travail quand l'orage a commencé.", "Ontem eu estava no trabalho quando o temporal começou."], ["J'ai pensé à mon linge dans la cour et j'ai presque pleuré.", "Pensei na minha roupa no quintal e quase chorei."]] },
-      { "f": [["À mon retour, j'ai trouvé un panier devant ma porte.", "Quando cheguei, achei um cesto na minha porta."], ["Tout était sec et plié.", "Tudo seco e dobrado."], ["Même les chaussettes étaient par deux, et ça, chez moi, c'est nouveau.", "Até as meias estavam em pares, coisa que lá em casa é novidade."], ["Vous avez même plié mes caleçons.", "A senhora dobrou até as minhas cuecas."], ["Je préfère ne pas y penser.", "Prefiro nem pensar nisso."]] },
-      { "f": [["Merci du fond du cœur.", "Muito obrigado, do fundo do coração."], ["Maintenant, c'est à mon tour de vous aider.", "Agora é a minha vez de ajudar a senhora."], ["J'ai vu la peinture de votre portail : elle tombe partout.", "Vi a pintura do seu portão: está descascando toda."], ["Je peux le repeindre samedi matin.", "Posso pintar no sábado de manhã."], ["Ne dites pas non, s'il vous plaît : j'ai déjà acheté la peinture.", "Não diga não, por favor: já comprei a tinta."]] },
-      { "f": [["Votre voisin reconnaissant,", "Seu vizinho agradecido,"], ["Félix", "Félix"]] }
+   }
+  ],
+  "palavras": [
+   {
+    "t": "dépanner",
+    "pt": "quebrar um galho"
+   },
+   {
+    "t": "oignons",
+    "pt": "cebolas"
+   },
+   {
+    "t": "persil",
+    "pt": "salsinha"
+   },
+   {
+    "t": "seul",
+    "pt": "único"
+   },
+   {
+    "t": "remonte",
+    "pt": "sobe de novo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Inès bate nas portas?",
+    "o": [
+     "Falta ovo para a omelete",
+     "Ela esqueceu a chave",
+     "Ela procura uma frigideira"
     ],
-    "palavras": [{ "t": "orage", "pt": "temporal" }, { "t": "linge", "pt": "roupa lavada" }, { "t": "panier", "pt": "cesto" }, { "t": "caleçons", "pt": "cuecas" }, { "t": "portail", "pt": "portão" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que o Félix escreve?", "o": ["Para pedir um cesto emprestado", "Para agradecer e retribuir um favor", "Para reclamar da chuva no quintal"], "c": 1, "onde": 8 },
-      { "tipo": "detalhe", "q": "O que era novidade para ele?", "o": ["Meias em pares", "Roupa no quintal", "Um portão pintado"], "c": 0, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que fica difícil a Odile recusar?", "o": ["Ele vai embora no domingo", "O portão já está pintado", "Ele já gastou com a tinta"], "c": 2, "onde": 12 }
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela ganha no segundo andar?",
+    "o": [
+     "Um pedaço de queijo",
+     "Cebola e salsinha",
+     "Metade de uma baguete"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela convida o prédio para jantar?",
+    "o": [
+     "Era o aniversário dela",
+     "O fogão dela não funciona",
+     "Juntou comida demais para uma só"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-05",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "relato",
+  "titulo": "Un tout petit service",
+  "titulo_pt": "Um favorzinho de nada",
+  "lugar": "Besançon",
+  "nomes": [
+   "Mathieu",
+   "Berthe"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Je m'appelle Mathieu et je travaille tard.",
+      "Eu me chamo Mathieu e trabalho até tarde."
+     ],
+     [
+      "Lundi, j'ai demandé un tout petit service à ma voisine, Berthe.",
+      "Na segunda, pedi um favorzinho à minha vizinha, a Berthe."
+     ],
+     [
+      "Elle devait prendre un colis pour moi.",
+      "Era só receber um pacote pra mim."
+     ]
     ]
-  }
+   },
+   {
+    "f": [
+     [
+      "“Avec plaisir”, m'a-t-elle dit.",
+      "“Com o maior prazer”, ela me disse."
+     ],
+     [
+      "Je n'ai pas parlé de la taille du colis.",
+      "Eu não falei nada do tamanho do pacote."
+     ],
+     [
+      "C'était un matelas pour deux personnes.",
+      "Era um colchão de casal."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le soir, j'ai sonné chez elle avec une boîte de chocolats.",
+      "À noite, toquei a campainha dela com uma caixa de bombons."
+     ],
+     [
+      "Le matelas était au milieu du salon, sans son plastique.",
+      "O colchão estava no meio da sala, já sem o plástico."
+     ],
+     [
+      "Son fils, qui était de passage, dormait dessus, avec une couverture.",
+      "O filho dela, que estava de visita, dormia em cima, coberto."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Berthe a mis un doigt sur sa bouche.",
+      "A Berthe pôs o dedo na boca."
+     ],
+     [
+      "Nous avons mangé les chocolats dans la cuisine, sans faire de bruit.",
+      "Comemos os bombons na cozinha, sem fazer barulho."
+     ],
+     [
+      "À minuit, le fils s'est réveillé.",
+      "À meia-noite, o filho acordou."
+     ],
+     [
+      "Il m'a seulement demandé le prix du matelas.",
+      "Ele só me perguntou o preço do colchão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "taille",
+    "pt": "tamanho"
+   },
+   {
+    "t": "matelas",
+    "pt": "colchão"
+   },
+   {
+    "t": "de passage",
+    "pt": "de visita"
+   },
+   {
+    "t": "couverture",
+    "pt": "coberta"
+   },
+   {
+    "t": "doigt",
+    "pt": "dedo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que favor o Mathieu pede?",
+    "o": [
+     "Hospedar um parente",
+     "Receber um pacote",
+     "Guardar uma caixa de bombons"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que havia no pacote?",
+    "o": [
+     "Um colchão",
+     "Um sofá",
+     "Uma coberta"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que eles comem em silêncio na cozinha?",
+    "o": [
+     "A Berthe está brava com o Mathieu",
+     "Os vizinhos reclamam à noite",
+     "Tem gente dormindo no colchão novo"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-06",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "mensagem",
+  "titulo": "Le chat ment",
+  "titulo_pt": "O gato mente",
+  "lugar": "Rennes",
+  "nomes": [
+   "Inès",
+   "Simon"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Coucou Simon !",
+      "Oi, Simon!"
+     ],
+     [
+      "Merci encore de t'occuper de Biscotte ce week-end.",
+      "Obrigada de novo por cuidar da Biscotte no fim de semana."
+     ],
+     [
+      "Tu me sauves la vie.",
+      "Você salvou a minha vida."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La clé est chez la voisine d'en face.",
+      "A chave está com a vizinha da frente."
+     ],
+     [
+      "Ses croquettes sont sous l'évier, dans la boîte verte.",
+      "A ração fica embaixo da pia, no pote verde."
+     ],
+     [
+      "Une petite tasse le matin, une autre le soir.",
+      "Uma xicrinha de manhã, outra à noite."
+     ],
+     [
+      "Change aussi son eau, s'il te plaît.",
+      "Troca a água também, por favor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Attention, c'est très important.",
+      "Atenção, que isso é muito importante."
+     ],
+     [
+      "Quand tu arrives, elle va pleurer devant sa gamelle vide.",
+      "Quando você chegar, ela vai miar chorando na frente do pote vazio."
+     ],
+     [
+      "Elle va te regarder comme si elle mourait de faim.",
+      "Vai te olhar como se estivesse morrendo de fome."
+     ],
+     [
+      "Ne la crois pas.",
+      "Não acredite."
+     ],
+     [
+      "La voisine lui donne du jambon à midi et elle n'avoue jamais.",
+      "A vizinha dá presunto pra ela ao meio-dia, e ela nunca confessa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Si tu veux quelque chose en échange, demande !",
+      "Se quiser alguma coisa em troca, é só pedir!"
+     ],
+     [
+      "Des crêpes dimanche soir, ça te va ?",
+      "Crepe no domingo à noite, pode ser?"
+     ],
+     [
+      "Bisous, Inès",
+      "Beijos, Inès"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "croquettes",
+    "pt": "ração seca"
+   },
+   {
+    "t": "évier",
+    "pt": "pia da cozinha"
+   },
+   {
+    "t": "gamelle",
+    "pt": "comedouro"
+   },
+   {
+    "t": "avoue",
+    "pt": "confessa"
+   },
+   {
+    "t": "en échange",
+    "pt": "em troca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Simon vai fazer no fim de semana?",
+    "o": [
+     "Cuidar da gata da Inès",
+     "Consertar a pia",
+     "Cozinhar para a vizinha"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está a chave?",
+    "o": [
+     "Embaixo da pia",
+     "Com a vizinha da frente",
+     "Dentro do pote verde"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que não acreditar na fome da gata?",
+    "o": [
+     "Ela está doente e não pode comer",
+     "A ração dela acabou ontem",
+     "Alguém já dá comida a ela de dia"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-07",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "anuncio",
+  "titulo": "Courses contre repassage",
+  "titulo_pt": "Compras em troca de ferro de passar",
+  "lugar": "Liège",
+  "nomes": [
+   "Wilfried"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "CHERS VOISINS, J'AI BESOIN D'UN COUP DE MAIN",
+      "QUERIDOS VIZINHOS, PRECISO DE UMA MÃOZINHA"
+     ],
+     [
+      "Je m'appelle Wilfried et j'habite au rez-de-chaussée.",
+      "Eu me chamo Wilfried e moro no térreo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ce que je propose : monter vos courses et vos bouteilles d'eau.",
+      "O que ofereço: subir as compras e as garrafas de água de vocês."
+     ],
+     [
+      "Je peux aussi descendre les poubelles et promener un petit chien.",
+      "Também posso descer o lixo e passear com um cachorro pequeno."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ce que je demande : quelqu'un pour m'apprendre à repasser une chemise.",
+      "O que peço: alguém que me ensine a passar uma camisa."
+     ],
+     [
+      "J'ai déjà essayé seul.",
+      "Já tentei sozinho."
+     ],
+     [
+      "J'ai maintenant une chemise avec la forme du fer dans le dos.",
+      "Agora tenho uma camisa com o formato do ferro nas costas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "C'est assez urgent : j'ai un entretien d'embauche vendredi.",
+      "É meio urgente: tenho uma entrevista de emprego na sexta."
+     ],
+     [
+      "Il me reste une seule chemise blanche.",
+      "Só me sobrou uma camisa branca."
+     ],
+     [
+      "Merci de frapper à la porte verte, à partir de dix-huit heures.",
+      "Batam na porta verde, a partir das seis da tarde."
+     ],
+     [
+      "S'il vous plaît, venez avant jeudi soir.",
+      "Por favor, venham antes de quinta à noite."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "coup de main",
+    "pt": "mãozinha"
+   },
+   {
+    "t": "courses",
+    "pt": "compras"
+   },
+   {
+    "t": "repasser",
+    "pt": "passar roupa"
+   },
+   {
+    "t": "fer",
+    "pt": "ferro"
+   },
+   {
+    "t": "entretien d'embauche",
+    "pt": "entrevista de emprego"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Wilfried propõe?",
+    "o": [
+     "Passar roupa por dinheiro",
+     "Trocar ajuda com os vizinhos",
+     "Vender camisas brancas"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aconteceu quando ele tentou sozinho?",
+    "o": [
+     "O ferro marcou a camisa",
+     "O ferro parou de esquentar",
+     "A camisa encolheu na máquina"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele tem pressa?",
+    "o": [
+     "Vai se mudar de prédio na sexta",
+     "As garrafas de água estão acabando",
+     "Tem uma entrevista de emprego"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "favor-a2-08",
+  "nivel": "A2",
+  "tema": "casa",
+  "capacidade": "favor",
+  "genero": "carta",
+  "titulo": "Le linge sous la pluie",
+  "titulo_pt": "A roupa na chuva",
+  "lugar": "Aurillac",
+  "nomes": [
+   "Félix",
+   "Odile"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chère madame Odile,",
+      "Querida dona Odile,"
+     ],
+     [
+      "Hier, j'étais au travail quand l'orage a commencé.",
+      "Ontem eu estava no trabalho quando o temporal começou."
+     ],
+     [
+      "J'ai pensé à mon linge dans la cour et j'ai presque pleuré.",
+      "Pensei na minha roupa no quintal e quase chorei."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "À mon retour, j'ai trouvé un panier devant ma porte.",
+      "Quando cheguei, achei um cesto na minha porta."
+     ],
+     [
+      "Tout était sec et plié.",
+      "Tudo seco e dobrado."
+     ],
+     [
+      "Même les chaussettes étaient par deux, et ça, chez moi, c'est nouveau.",
+      "Até as meias estavam em pares, coisa que lá em casa é novidade."
+     ],
+     [
+      "Vous avez même plié mes caleçons.",
+      "A senhora dobrou até as minhas cuecas."
+     ],
+     [
+      "Je préfère ne pas y penser.",
+      "Prefiro nem pensar nisso."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Merci du fond du cœur.",
+      "Muito obrigado, do fundo do coração."
+     ],
+     [
+      "Maintenant, c'est à mon tour de vous aider.",
+      "Agora é a minha vez de ajudar a senhora."
+     ],
+     [
+      "J'ai vu la peinture de votre portail : elle part en morceaux.",
+      "Vi a pintura do seu portão: está descascando toda."
+     ],
+     [
+      "Je peux le repeindre samedi matin.",
+      "Posso pintar no sábado de manhã."
+     ],
+     [
+      "Ne dites pas non, s'il vous plaît : j'ai déjà acheté la peinture.",
+      "Não diga não, por favor: já comprei a tinta."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Votre voisin reconnaissant,",
+      "Seu vizinho agradecido,"
+     ],
+     [
+      "Félix",
+      "Félix"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "orage",
+    "pt": "temporal"
+   },
+   {
+    "t": "linge",
+    "pt": "roupa lavada"
+   },
+   {
+    "t": "panier",
+    "pt": "cesto"
+   },
+   {
+    "t": "caleçons",
+    "pt": "cuecas"
+   },
+   {
+    "t": "portail",
+    "pt": "portão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Félix escreve?",
+    "o": [
+     "Para pedir um cesto emprestado",
+     "Para agradecer e retribuir um favor",
+     "Para reclamar da chuva no quintal"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que era novidade para ele?",
+    "o": [
+     "Meias em pares",
+     "Roupa no quintal",
+     "Um portão pintado"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que fica difícil a Odile recusar?",
+    "o": [
+     "Ele vai embora no domingo",
+     "O portão já está pintado",
+     "Ele já gastou com a tinta"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ }
 ]

@@ -1,0 +1,910 @@
+{
+ "ex": "artikel",
+ "titulo": "Der, die, das",
+ "exemplo": "die Sonne, der Mond, das Mädchen",
+ "motor": "escolha",
+ "frente": "estudar",
+ "como": "Escolha o artigo que completa a frase.",
+ "itens": [
+  {
+   "id": "a7-01",
+   "nivel": "A1",
+   "palavra": "Tisch",
+   "f": "___ Tisch steht in der Küche.",
+   "pt": "A mesa fica na cozinha.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A mesa vira masculina: der Tisch. Plural: die Tische.",
+   "fixas": true
+  },
+  {
+   "id": "a7-02",
+   "nivel": "A1",
+   "palavra": "Stuhl",
+   "f": "___ Stuhl ist kaputt.",
+   "pt": "A cadeira está quebrada.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A cadeira vira masculina: der Stuhl. Plural: die Stühle.",
+   "fixas": true
+  },
+  {
+   "id": "a7-03",
+   "nivel": "A1",
+   "palavra": "Löffel",
+   "f": "___ Löffel liegt neben der Tasse.",
+   "pt": "A colher está ao lado da xícara.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A colher vira masculina: der Löffel. No plural, só muda o artigo: die Löffel.",
+   "fixas": true
+  },
+  {
+   "id": "a7-04",
+   "nivel": "A1",
+   "palavra": "Schlüssel",
+   "f": "___ Schlüssel ist in der Tasche.",
+   "pt": "A chave está na bolsa.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A chave vira masculina: der Schlüssel. No plural, só muda o artigo: die Schlüssel.",
+   "fixas": true
+  },
+  {
+   "id": "a7-05",
+   "nivel": "A1",
+   "palavra": "Apfel",
+   "f": "___ Apfel schmeckt gut.",
+   "pt": "A maçã está gostosa.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A maçã vira masculina: der Apfel. Plural: die Äpfel.",
+   "fixas": true
+  },
+  {
+   "id": "a7-06",
+   "nivel": "A1",
+   "palavra": "Bahnhof",
+   "f": "___ Bahnhof ist nicht weit.",
+   "pt": "A estação não fica longe.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Vale a última parte: der Hof, o pátio. Por isso, der Bahnhof.",
+   "fixas": true
+  },
+  {
+   "id": "a7-07",
+   "nivel": "A1",
+   "palavra": "Zeitung",
+   "f": "___ Zeitung liegt auf dem Tisch.",
+   "pt": "O jornal está em cima da mesa.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -ung é feminina: die Zeitung. Plural: die Zeitungen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-08",
+   "nivel": "A1",
+   "palavra": "Gabel",
+   "f": "___ Gabel liegt links.",
+   "pt": "O garfo fica à esquerda.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "O garfo vira feminino: die Gabel. Plural: die Gabeln.",
+   "fixas": true
+  },
+  {
+   "id": "a7-09",
+   "nivel": "A1",
+   "palavra": "Milch",
+   "f": "___ Milch ist im Kühlschrank.",
+   "pt": "O leite está na geladeira.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "O leite vira feminino: die Milch. A palavra não tem plural de uso comum.",
+   "fixas": true
+  },
+  {
+   "id": "a7-10",
+   "nivel": "A1",
+   "palavra": "Sonne",
+   "f": "___ Sonne scheint heute.",
+   "pt": "O sol está brilhando hoje.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "O sol vira feminino: die Sonne. Muitas palavras em -e são femininas.",
+   "fixas": true
+  },
+  {
+   "id": "a7-11",
+   "nivel": "A1",
+   "palavra": "Uhr",
+   "f": "___ Uhr geht nicht mehr.",
+   "pt": "O relógio parou de funcionar.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "O relógio vira feminino: die Uhr. Plural: die Uhren.",
+   "fixas": true
+  },
+  {
+   "id": "a7-12",
+   "nivel": "A1",
+   "palavra": "Nase",
+   "f": "___ Nase läuft.",
+   "pt": "O nariz está escorrendo.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "O nariz vira feminino: die Nase, como muitas palavras em -e.",
+   "fixas": true
+  },
+  {
+   "id": "a7-13",
+   "nivel": "A1",
+   "palavra": "Wohnung",
+   "f": "___ Wohnung hat zwei Zimmer.",
+   "pt": "O apartamento tem dois cômodos.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -ung é feminina: die Wohnung. Plural: die Wohnungen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-14",
+   "nivel": "A1",
+   "palavra": "Mädchen",
+   "f": "___ Mädchen spielt im Garten.",
+   "pt": "A menina está brincando no jardim.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "O diminutivo -chen é neutro, mesmo para pessoa: das Mädchen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-15",
+   "nivel": "A1",
+   "palavra": "Haus",
+   "f": "___ Haus hat einen Garten.",
+   "pt": "A casa tem um jardim.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A casa vira neutra: das Haus. Plural: die Häuser.",
+   "fixas": true
+  },
+  {
+   "id": "a7-16",
+   "nivel": "A1",
+   "palavra": "Wasser",
+   "f": "___ Wasser ist kalt.",
+   "pt": "A água está fria.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A água vira neutra: das Wasser. Não há pista na terminação.",
+   "fixas": true
+  },
+  {
+   "id": "a7-17",
+   "nivel": "A1",
+   "palavra": "Messer",
+   "f": "___ Messer ist scharf.",
+   "pt": "A faca está afiada.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A faca é neutra, apesar do -er: das Messer. Plural: die Messer.",
+   "fixas": true
+  },
+  {
+   "id": "a7-18",
+   "nivel": "A1",
+   "palavra": "Fenster",
+   "f": "___ Fenster ist offen.",
+   "pt": "A janela está aberta.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A janela é neutra, apesar do -er: das Fenster. Plural: die Fenster.",
+   "fixas": true
+  },
+  {
+   "id": "a7-19",
+   "nivel": "A1",
+   "palavra": "Bett",
+   "f": "___ Bett ist sehr bequem.",
+   "pt": "A cama é muito confortável.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A cama vira neutra: das Bett. Plural: die Betten.",
+   "fixas": true
+  },
+  {
+   "id": "a7-20",
+   "nivel": "A1",
+   "palavra": "Bier",
+   "f": "___ Bier ist kalt.",
+   "pt": "A cerveja está gelada.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A cerveja vira neutra: das Bier. Plural: die Biere.",
+   "fixas": true
+  },
+  {
+   "id": "a7-21",
+   "nivel": "A1",
+   "palavra": "Kaffee",
+   "f": "___ Kaffee ist noch heiß.",
+   "pt": "O café ainda está quente.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Masculino nas duas línguas: der Kaffee. Quase todas as bebidas quentes são der.",
+   "fixas": true
+  },
+  {
+   "id": "a7-22",
+   "nivel": "A1",
+   "palavra": "Hund",
+   "f": "___ Hund schläft auf dem Sofa.",
+   "pt": "O cachorro dorme no sofá.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Masculino nas duas línguas: der Hund. Plural: die Hunde.",
+   "fixas": true
+  },
+  {
+   "id": "a7-23",
+   "nivel": "A1",
+   "palavra": "Käse",
+   "f": "___ Käse kommt aus Holland.",
+   "pt": "O queijo vem da Holanda.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Exceção: termina em -e, mas é masculino, como em português.",
+   "fixas": true
+  },
+  {
+   "id": "a7-24",
+   "nivel": "A1",
+   "palavra": "Sommer",
+   "f": "___ Sommer ist hier kurz.",
+   "pt": "O verão é curto aqui.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "As quatro estações do ano são masculinas: der Sommer, der Winter.",
+   "fixas": true
+  },
+  {
+   "id": "a7-25",
+   "nivel": "A1",
+   "palavra": "Blume",
+   "f": "___ Blume ist rot.",
+   "pt": "A flor é vermelha.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "Muitas palavras em -e são femininas: die Blume. Plural: die Blumen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-26",
+   "nivel": "A1",
+   "palavra": "Schule",
+   "f": "___ Schule beginnt um acht Uhr.",
+   "pt": "A escola começa às oito.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "Muitas palavras em -e são femininas: die Schule. Plural: die Schulen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-27",
+   "nivel": "A1",
+   "palavra": "Tür",
+   "f": "___ Tür ist zu.",
+   "pt": "A porta está fechada.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "Feminino nas duas línguas: die Tür. Plural: die Türen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-28",
+   "nivel": "A1",
+   "palavra": "Auto",
+   "f": "___ Auto ist neu.",
+   "pt": "O carro é novo.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "Muitas palavras curtas em -o são neutras: das Auto. Plural: die Autos.",
+   "fixas": true
+  },
+  {
+   "id": "a7-29",
+   "nivel": "A1",
+   "palavra": "Buch",
+   "f": "___ Buch ist spannend.",
+   "pt": "O livro prende a atenção.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "O livro é neutro: das Buch. Plural: die Bücher.",
+   "fixas": true
+  },
+  {
+   "id": "a7-30",
+   "nivel": "A1",
+   "palavra": "Brot",
+   "f": "___ Brot ist frisch.",
+   "pt": "O pão está fresco.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "O pão é neutro: das Brot. Plural: die Brote.",
+   "fixas": true
+  },
+  {
+   "id": "a7-31",
+   "nivel": "A2",
+   "palavra": "Koffer",
+   "f": "___ Koffer ist zu schwer.",
+   "pt": "A mala está pesada demais.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A mala vira masculina: der Koffer. No plural, só muda o artigo: die Koffer.",
+   "fixas": true
+  },
+  {
+   "id": "a7-32",
+   "nivel": "A2",
+   "palavra": "Strand",
+   "f": "___ Strand ist heute leer.",
+   "pt": "A praia está vazia hoje.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A praia vira masculina: der Strand. Plural: die Strände.",
+   "fixas": true
+  },
+  {
+   "id": "a7-33",
+   "nivel": "A2",
+   "palavra": "Kopf",
+   "f": "___ Kopf tut mir weh.",
+   "pt": "Estou com dor de cabeça.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A cabeça vira masculina: der Kopf. Plural: die Köpfe.",
+   "fixas": true
+  },
+  {
+   "id": "a7-34",
+   "nivel": "A2",
+   "palavra": "Baum",
+   "f": "___ Baum ist sehr alt.",
+   "pt": "A árvore é muito antiga.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A árvore vira masculina: der Baum. Plural: die Bäume.",
+   "fixas": true
+  },
+  {
+   "id": "a7-35",
+   "nivel": "A2",
+   "palavra": "Mond",
+   "f": "___ Mond ist heute voll.",
+   "pt": "A lua está cheia hoje.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A lua vira masculina, e o sol, feminino: der Mond, die Sonne.",
+   "fixas": true
+  },
+  {
+   "id": "a7-36",
+   "nivel": "A2",
+   "palavra": "Regen",
+   "f": "___ Regen hört bald auf.",
+   "pt": "A chuva vai parar logo.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Chuva e neve são masculinas: der Regen, der Schnee.",
+   "fixas": true
+  },
+  {
+   "id": "a7-37",
+   "nivel": "A2",
+   "palavra": "Brief",
+   "f": "___ Brief kommt aus Wien.",
+   "pt": "A carta vem de Viena.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "A carta vira masculina: der Brief. Plural: die Briefe.",
+   "fixas": true
+  },
+  {
+   "id": "a7-38",
+   "nivel": "A2",
+   "palavra": "Mannschaft",
+   "f": "___ Mannschaft spielt gut.",
+   "pt": "O time está jogando bem.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -schaft é feminina: die Mannschaft. Plural: die Mannschaften.",
+   "fixas": true
+  },
+  {
+   "id": "a7-39",
+   "nivel": "A2",
+   "palavra": "Regal",
+   "f": "___ Regal steht an der Wand.",
+   "pt": "A estante fica encostada na parede.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A estante vira neutra: das Regal. Plural: die Regale.",
+   "fixas": true
+  },
+  {
+   "id": "a7-40",
+   "nivel": "A2",
+   "palavra": "Schrank",
+   "f": "___ Schrank ist voll.",
+   "pt": "O armário está cheio.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Masculino nas duas línguas: der Schrank. Plural: die Schränke.",
+   "fixas": true
+  },
+  {
+   "id": "a7-41",
+   "nivel": "A2",
+   "palavra": "Rechnung",
+   "f": "___ Rechnung ist falsch.",
+   "pt": "A conta está errada.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -ung é feminina: die Rechnung. Plural: die Rechnungen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-42",
+   "nivel": "A2",
+   "palavra": "Reise",
+   "f": "___ Reise war schön.",
+   "pt": "A viagem foi bonita.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "Muitas palavras em -e são femininas: die Reise. Plural: die Reisen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-43",
+   "nivel": "A2",
+   "palavra": "Bäckerei",
+   "f": "___ Bäckerei macht um sechs auf.",
+   "pt": "A padaria abre às seis.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -ei, de loja e ofício, é feminina: die Bäckerei.",
+   "fixas": true
+  },
+  {
+   "id": "a7-44",
+   "nivel": "A2",
+   "palavra": "Gesundheit",
+   "f": "___ Gesundheit ist wichtig.",
+   "pt": "A saúde é importante.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -heit é feminina: die Gesundheit.",
+   "fixas": true
+  },
+  {
+   "id": "a7-45",
+   "nivel": "A2",
+   "palavra": "Universität",
+   "f": "___ Universität liegt im Zentrum.",
+   "pt": "A universidade fica no centro.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -tät é feminina, como -dade: die Universität.",
+   "fixas": true
+  },
+  {
+   "id": "a7-46",
+   "nivel": "A2",
+   "palavra": "Name",
+   "f": "___ Name steht auf der Liste.",
+   "pt": "O nome está na lista.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Exceção: termina em -e, mas é masculino. Plural: die Namen.",
+   "fixas": true
+  },
+  {
+   "id": "a7-47",
+   "nivel": "A2",
+   "palavra": "Geschenk",
+   "f": "___ Geschenk ist für dich.",
+   "pt": "O presente é para você.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "Muitas palavras com Ge- são neutras: das Geschenk. Plural: die Geschenke.",
+   "fixas": true
+  },
+  {
+   "id": "a7-48",
+   "nivel": "A2",
+   "palavra": "Ende",
+   "f": "___ Ende ist traurig.",
+   "pt": "O fim é triste.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "Exceção: termina em -e, mas é neutro: das Ende.",
+   "fixas": true
+  },
+  {
+   "id": "a7-49",
+   "nivel": "B1",
+   "palavra": "Umwelt",
+   "f": "___ Umwelt braucht unseren Schutz.",
+   "pt": "O meio ambiente precisa da nossa proteção.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "Vale a última parte: die Welt, o mundo. Por isso, die Umwelt.",
+   "fixas": true
+  },
+  {
+   "id": "a7-50",
+   "nivel": "B1",
+   "palavra": "Freundschaft",
+   "f": "___ Freundschaft hält schon lange.",
+   "pt": "A amizade já dura muito tempo.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -schaft é feminina: die Freundschaft. Plural: die Freundschaften.",
+   "fixas": true
+  },
+  {
+   "id": "a7-51",
+   "nivel": "B1",
+   "palavra": "Möglichkeit",
+   "f": "___ Möglichkeit besteht noch.",
+   "pt": "A possibilidade ainda existe.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "A terminação -keit é feminina: die Möglichkeit. Plural: die Möglichkeiten.",
+   "fixas": true
+  },
+  {
+   "id": "a7-52",
+   "nivel": "B1",
+   "palavra": "Vertrag",
+   "f": "___ Vertrag gilt ab Mai.",
+   "pt": "O contrato vale a partir de maio.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Masculino nas duas línguas: der Vertrag. Plural: die Verträge.",
+   "fixas": true
+  },
+  {
+   "id": "a7-53",
+   "nivel": "B1",
+   "palavra": "Ergebnis",
+   "f": "___ Ergebnis überrascht alle.",
+   "pt": "O resultado surpreende todo mundo.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A maioria das palavras em -nis é neutra: das Ergebnis. Plural: die Ergebnisse.",
+   "fixas": true
+  },
+  {
+   "id": "a7-54",
+   "nivel": "B1",
+   "palavra": "Gedanke",
+   "f": "___ Gedanke macht mir Angst.",
+   "pt": "A ideia me dá medo.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Exceção: termina em -e, mas é masculino. Plural: die Gedanken.",
+   "fixas": true
+  },
+  {
+   "id": "a7-55",
+   "nivel": "B1",
+   "palavra": "Reichtum",
+   "f": "___ Reichtum macht nicht jeden glücklich.",
+   "pt": "A riqueza não faz todo mundo feliz.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Exceção: quase todas em -tum são neutras, mas é der Reichtum.",
+   "fixas": true
+  },
+  {
+   "id": "a7-56",
+   "nivel": "B1",
+   "palavra": "Wachstum",
+   "f": "___ Wachstum ist schwach.",
+   "pt": "O crescimento está fraco.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "Quase todas as palavras em -tum são neutras: das Wachstum.",
+   "fixas": true
+  },
+  {
+   "id": "a7-57",
+   "nivel": "B2",
+   "palavra": "Verhältnis",
+   "f": "___ Verhältnis ist angespannt.",
+   "pt": "A relação está tensa.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 2,
+   "e": "A maioria das palavras em -nis é neutra: das Verhältnis.",
+   "fixas": true
+  },
+  {
+   "id": "a7-58",
+   "nivel": "B2",
+   "palavra": "Erlaubnis",
+   "f": "___ Erlaubnis fehlt noch.",
+   "pt": "A permissão ainda está faltando.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 1,
+   "e": "Exceção: muitas em -nis são neutras, mas é die Erlaubnis.",
+   "fixas": true
+  },
+  {
+   "id": "a7-59",
+   "nivel": "B2",
+   "palavra": "Widerspruch",
+   "f": "___ Widerspruch fällt sofort auf.",
+   "pt": "A contradição chama a atenção na hora.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Vale a última parte: der Spruch. Por isso, der Widerspruch.",
+   "fixas": true
+  },
+  {
+   "id": "a7-60",
+   "nivel": "B2",
+   "palavra": "Irrtum",
+   "f": "___ Irrtum ist schnell erklärt.",
+   "pt": "O engano se explica rápido.",
+   "o": [
+    "der",
+    "die",
+    "das"
+   ],
+   "c": 0,
+   "e": "Exceção: quase todas em -tum são neutras, mas é der Irrtum.",
+   "fixas": true
+  }
+ ]
+}

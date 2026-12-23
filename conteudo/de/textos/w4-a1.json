@@ -1,0 +1,291 @@
+[
+  {
+    "id": "apresentar-a1-01", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "dialogo",
+    "titulo": "Der Neue um vier Uhr", "titulo_pt": "O novato das quatro da manhã", "lugar": "Hamburg", "nomes": ["Yasemin", "Rolf"],
+    "vozes": { "Yasemin": "f", "Rolf": "m" },
+    "paragrafos": [
+      { "f": [["Es ist vier Uhr morgens.", "São quatro da manhã."], ["Vor der Bäckerei steht ein Mann mit grauen Haaren.", "Na frente da padaria tem um senhor grisalho."]] },
+      { "q": "Yasemin", "f": [["Guten Morgen, wir machen erst um sechs auf.", "Bom dia, a gente só abre às seis."]] },
+      { "q": "Rolf", "f": [["Ich weiß.", "Eu sei."], ["Ich heiße Rolf und komme aus Kiel.", "Eu me chamo Rolf e sou de Kiel."]] },
+      { "q": "Yasemin", "f": [["Freut mich, ich bin Yasemin.", "Prazer, eu sou a Yasemin."], ["Möchten Sie etwas bestellen?", "O senhor quer encomendar alguma coisa?"]] },
+      { "q": "Rolf", "f": [["Nein, ich arbeite jetzt hier.", "Não, eu trabalho aqui agora."], ["Ich bin der neue Azubi.", "Eu sou o novo aprendiz."]] },
+      { "q": "Yasemin", "f": [["Sie? Wie alt sind Sie denn?", "O senhor? Mas quantos anos o senhor tem?"]] },
+      { "q": "Rolf", "f": [["Achtundfünfzig.", "Cinquenta e oito."], ["Zeigen Sie mir bitte die Brötchen, Chefin.", "Me mostre os pãezinhos, por favor, chefe."]] }
+    ],
+    "palavras": [{ "t": "Bäckerei", "pt": "padaria" }, { "t": "erst", "pt": "só" }, { "t": "Azubi", "pt": "aprendiz" }, { "t": "Brötchen", "pt": "pãezinhos" }, { "t": "Chefin", "pt": "chefe" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Rolf faz na padaria?", "o": ["Compra pão para a família", "Começa a trabalhar lá", "Entrega a farinha"], "c": 1, "onde": 8 },
+      { "tipo": "detalhe", "q": "De onde Rolf é?", "o": ["De Kiel", "De Hamburg", "De Berlim"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "Por que Yasemin se espanta?", "o": ["A padaria já está aberta", "Rolf não sabe o nome dela", "O aprendiz tem quase sessenta anos"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-02", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "dialogo",
+    "titulo": "Zweimal Nora Becker", "titulo_pt": "Duas Noras Becker", "lugar": "Bielefeld", "nomes": ["Nora", "Clemens"],
+    "vozes": { "Nora": "f", "Clemens": "m" },
+    "paragrafos": [
+      { "q": "Nora", "f": [["Hallo, ich bin Nora Becker.", "Oi, eu sou a Nora Becker."], ["Ich arbeite ab heute in der Buchhaltung.", "A partir de hoje eu trabalho na contabilidade."]] },
+      { "q": "Clemens", "f": [["Nora Becker? Das geht nicht.", "Nora Becker? Não dá."]] },
+      { "q": "Nora", "f": [["Warum nicht?", "Por que não?"]] },
+      { "q": "Clemens", "f": [["Wir haben schon eine Nora Becker.", "A gente já tem uma Nora Becker."], ["Sie sitzt am Fenster.", "Ela senta perto da janela."]] },
+      { "q": "Nora", "f": [["Dann bin ich eben Nora zwei.", "Então eu sou a Nora dois, ué."]] },
+      { "q": "Clemens", "f": [["Nein, das ist nicht schön.", "Não, isso é feio."], ["Woher kommen Sie?", "De onde você é?"]] },
+      { "q": "Nora", "f": [["Aus Chemnitz.", "De Chemnitz."]] },
+      { "f": [["Clemens nimmt einen Stift.", "Clemens pega uma caneta."], ["Auf das Schild schreibt er: Nora aus Chemnitz.", "Na plaquinha ele escreve: Nora de Chemnitz."], ["Nora findet das gut.", "Nora gosta."]] }
+    ],
+    "palavras": [{ "t": "Buchhaltung", "pt": "contabilidade" }, { "t": "Fenster", "pt": "janela" }, { "t": "Woher", "pt": "de onde" }, { "t": "Stift", "pt": "caneta" }, { "t": "Schild", "pt": "plaquinha" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema de Nora?", "o": ["Ela não tem mesa", "Ela chegou no dia errado", "Outra colega tem o mesmo nome"], "c": 2, "onde": 4 },
+      { "tipo": "detalhe", "q": "Onde Nora vai trabalhar?", "o": ["Na recepção", "Na contabilidade", "Na cozinha"], "c": 1, "onde": 1 },
+      { "tipo": "conclusao", "q": "Como resolvem a confusão?", "o": ["Juntam ao nome a cidade dela", "Chamam Nora de número dois", "A outra colega muda de mesa"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-03", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "dialogo",
+    "titulo": "Der Mann im Anzug", "titulo_pt": "O homem de terno", "lugar": "Chemnitz", "nomes": ["Orhan", "Lilli"],
+    "vozes": { "Orhan": "m", "Lilli": "f" },
+    "paragrafos": [
+      { "f": [["Ein Mann im Anzug kommt ins Büro.", "Um homem de terno entra no escritório."]] },
+      { "q": "Orhan", "f": [["Guten Tag, mein Name ist Orhan Demir.", "Boa tarde, meu nome é Orhan Demir."]] },
+      { "q": "Lilli", "f": [["Oh, willkommen! Ich bin Lilli vom Empfang.", "Ah, seja bem-vindo! Eu sou a Lilli, da recepção."], ["Hier ist Ihr großes Büro.", "Aqui é a sua sala, bem grande."]] },
+      { "q": "Orhan", "f": [["Mein Büro?", "Minha sala?"]] },
+      { "q": "Lilli", "f": [["Ja, und dort sitzt Ihr Team.", "É, e ali fica a sua equipe."], ["Sie sind doch der neue Direktor!", "O senhor é o novo diretor, né!"]] },
+      { "q": "Orhan", "f": [["Nein, ich bin Techniker.", "Não, eu sou técnico."], ["Ich komme wegen der Kaffeemaschine.", "Eu vim por causa da cafeteira."]] },
+      { "q": "Lilli", "f": [["Und der Anzug?", "E esse terno?"]] },
+      { "q": "Orhan", "f": [["Um drei Uhr habe ich eine Hochzeit.", "Às três eu tenho um casamento."]] },
+      { "q": "Lilli", "f": [["Dann kommen Sie schnell in die Küche.", "Então venha rápido para a cozinha."], ["Ohne Sie gibt es keinen Kaffee.", "Sem o senhor não tem café."]] }
+    ],
+    "palavras": [{ "t": "Anzug", "pt": "terno" }, { "t": "Empfang", "pt": "recepção" }, { "t": "wegen", "pt": "por causa de" }, { "t": "Hochzeit", "pt": "casamento" }, { "t": "Ohne", "pt": "sem" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Lilli pensa no começo?", "o": ["Que Orhan é o novo diretor", "Que Orhan é um cliente atrasado", "Que Orhan é o noivo de uma colega"], "c": 0, "onde": 6 },
+      { "tipo": "detalhe", "q": "O que Orhan vem consertar?", "o": ["O computador", "A porta da sala", "A cafeteira"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "Por que ele está de terno?", "o": ["Vai fazer uma entrevista", "Vai a um casamento mais tarde", "É o uniforme dos técnicos"], "c": 1, "onde": 10 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-04", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "cena",
+    "titulo": "Die Weste", "titulo_pt": "O colete", "lugar": "Hannover", "nomes": ["Dirk", "Ronja", "Monika", "Peter"],
+    "vozes": { "Dirk": "m", "Ronja": "f" },
+    "paragrafos": [
+      { "f": [["Dirk arbeitet seit heute im Lager.", "Desde hoje Dirk trabalha no depósito."], ["Alle tragen eine Weste mit Namen.", "Todo mundo usa um colete com nome."], ["Für Dirk gibt es nur eine alte Weste.", "Para o Dirk só tem um colete velho."], ["Darauf steht: Monika.", "Nele está escrito: Monika."], ["Der Fahrer ruft: „Monika, die Kisten!“", "O motorista grita: “Monika, as caixas!”"], ["Die Chefin sagt: „Monika, komm mal!“", "A chefe diz: “Monika, vem cá!”"], ["In der Pause sitzt Dirk neben einer Frau.", "No intervalo, Dirk senta do lado de uma mulher."], ["Auf ihrer Weste steht „Peter“.", "No colete dela está escrito “Peter”."]] },
+      { "q": "Dirk", "f": [["Hallo Peter, ich heiße nicht Monika.", "Oi, Peter, eu não me chamo Monika."], ["Ich bin Dirk und komme aus Celle.", "Eu sou o Dirk, de Celle."]] },
+      { "q": "Ronja", "f": [["Sehr gut, Dirk.", "Muito bem, Dirk."], ["Ich bin Ronja.", "Eu sou a Ronja."], ["Seit drei Jahren sagen hier alle Peter.", "Faz três anos que todo mundo aqui me chama de Peter."]] }
+    ],
+    "palavras": [{ "t": "Lager", "pt": "depósito" }, { "t": "Weste", "pt": "colete" }, { "t": "Kisten", "pt": "caixas" }, { "t": "Pause", "pt": "intervalo" }, { "t": "neben", "pt": "ao lado de" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que chamam Dirk de Monika?", "o": ["Ele se apresenta com esse nome", "É o nome escrito no colete", "A chefe confunde as fichas"], "c": 1, "onde": 3 },
+      { "tipo": "detalhe", "q": "De onde Dirk vem?", "o": ["De Hannover", "De Peine", "De Celle"], "c": 2, "onde": 9 },
+      { "tipo": "conclusao", "q": "O que se descobre sobre Peter?", "o": ["É Ronja, chamada assim há três anos", "É o motorista que grita com Dirk", "É o antigo dono do colete de Dirk"], "c": 0, "onde": 12 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-05", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "relato",
+    "titulo": "Im Aufzug um neun", "titulo_pt": "No elevador, às nove", "lugar": "Frankfurt", "nomes": ["Cornelia", "Balthasar"],
+    "vozes": { "Cornelia": "f", "Balthasar": "m" },
+    "paragrafos": [
+      { "f": [["Cornelia putzt abends die Büros im Hochhaus.", "À noite, Cornelia limpa os escritórios do arranha-céu."], ["Um neun Uhr trifft sie immer einen Mann.", "Às nove ela sempre encontra um homem."], ["Er sagt „n’Abend“, sie sagt „n’Abend“.", "Ele diz “’noite”, ela diz “’noite”."], ["Mehr sagen sie nie.", "Nunca dizem mais que isso."], ["Heute bleibt der Aufzug stehen.", "Hoje o elevador para."]] },
+      { "q": "Balthasar", "f": [["Na, dann haben wir Zeit.", "Bom, então a gente tem tempo."], ["Ich heiße Balthasar.", "Eu me chamo Balthasar."], ["Ich arbeite bei der Versicherung im zehnten Stock.", "Trabalho na seguradora do décimo andar."]] },
+      { "q": "Cornelia", "f": [["Cornelia. Ich komme aus Fulda.", "Cornelia. Eu sou de Fulda."]] },
+      { "q": "Balthasar", "f": [["Aus Fulda? Ich auch!", "De Fulda? Eu também!"], ["Kennen Sie die kleine Bäckerei am Dom?", "Você conhece aquela padaria pequena perto da catedral?"]] },
+      { "q": "Cornelia", "f": [["Die gehört meiner Mutter.", "É da minha mãe."]] },
+      { "f": [["Der Aufzug fährt wieder.", "O elevador volta a andar."], ["Balthasar steigt nicht aus.", "Balthasar não desce."]] },
+      { "q": "Balthasar", "f": [["Fahren Sie am Freitag hin?", "Você vai para lá na sexta?"], ["Dann möchte ich einen Käsekuchen bestellen.", "Então eu quero encomendar uma torta de queijo."]] }
+    ],
+    "palavras": [{ "t": "putzt", "pt": "limpa" }, { "t": "Aufzug", "pt": "elevador" }, { "t": "Versicherung", "pt": "seguradora" }, { "t": "Stock", "pt": "andar" }, { "t": "gehört", "pt": "pertence" }, { "t": "Käsekuchen", "pt": "torta de queijo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quando os dois conversam de verdade?", "o": ["Quando Cornelia limpa a sala dele", "Quando saem do prédio", "Quando o elevador para"], "c": 2, "onde": 4 },
+      { "tipo": "detalhe", "q": "Onde Balthasar trabalha?", "o": ["Numa seguradora", "Numa padaria", "Na catedral"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "Por que ele não desce do elevador?", "o": ["Ele ainda está com medo", "Quer encomendar da padaria da mãe dela", "Esqueceu o andar dele"], "c": 1, "onde": 15 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-06", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "mensagem",
+    "titulo": "Der neue Koch", "titulo_pt": "O novo cozinheiro", "lugar": "Mannheim", "nomes": ["Lorenz"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Hallo zusammen!", "Oi, pessoal!"], ["Ich heiße Lorenz und bin der neue Koch.", "Eu me chamo Lorenz e sou o novo cozinheiro."], ["Ich komme aus Freiburg.", "Sou de Freiburg."], ["Jetzt wohne ich in Mannheim, direkt am Hafen.", "Agora moro em Mannheim, bem no porto."]] },
+      { "f": [["In der Kantine koche ich von Montag bis Freitag.", "Na cantina eu cozinho de segunda a sexta."], ["Ich mache gern Suppen, Nudeln und Apfelkuchen.", "Gosto de fazer sopas, massas e torta de maçã."], ["Haben Sie Wünsche?", "Vocês têm algum pedido?"], ["Schreiben Sie mir!", "Me escrevam!"], ["Ich koche fast alles.", "Eu cozinho quase tudo."], ["Nur Rosenkohl koche ich nie.", "Só couve-de-bruxelas eu não faço nunca."], ["Bitte fragen Sie nicht.", "Por favor, não peçam."]] },
+      { "f": [["Viele Grüße, bis bald in der Kantine!", "Um abraço, até logo na cantina!"], ["PS: Am Montag gibt es Rosenkohl.", "PS: Segunda tem couve-de-bruxelas."], ["Die Chefin will das.", "Ordem da chefe."]] }
+    ],
+    "palavras": [{ "t": "Koch", "pt": "cozinheiro" }, { "t": "Hafen", "pt": "porto" }, { "t": "Wünsche", "pt": "pedidos" }, { "t": "fast", "pt": "quase" }, { "t": "Rosenkohl", "pt": "couve-de-bruxelas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que Lorenz escreve?", "o": ["Para se apresentar aos colegas", "Para pedir um emprego", "Para avisar que a cantina vai fechar"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "De onde ele é?", "o": ["De Mannheim", "De Freiburg", "De Hamburg"], "c": 1, "onde": 2 },
+      { "tipo": "conclusao", "q": "O que acontece com a regra dele?", "o": ["Os colegas concordam com ela", "Ele só faz a verdura às sextas", "Cai já na segunda, por ordem da chefe"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-07", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "aviso",
+    "titulo": "Ihr neuer Hausmeister", "titulo_pt": "Seu novo zelador", "lugar": "Hamburg", "nomes": ["Alfons"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Liebe Mieterinnen und Mieter!", "Queridas moradoras e moradores!"], ["Ich bin Alfons Petersen, Ihr neuer Hausmeister.", "Sou Alfons Petersen, o novo zelador de vocês."], ["Ich komme aus Husum an der Nordsee.", "Sou de Husum, no Mar do Norte."], ["Früher war ich Elektriker.", "Antes eu era eletricista."]] },
+      { "f": [["Mein Büro ist im Keller, neben den Fahrrädern.", "Minha sala fica no porão, do lado das bicicletas."], ["Ich bin von sieben bis zwölf Uhr da.", "Fico lá das sete ao meio-dia."], ["Klopfen Sie bitte laut.", "Batam forte, por favor."], ["Auf dem linken Ohr höre ich nicht gut.", "Do ouvido esquerdo eu não escuto bem."]] },
+      { "f": [["Ist die Heizung kalt?", "O aquecimento está frio?"], ["Tropft der Wasserhahn?", "A torneira está pingando?"], ["Dann kommen Sie einfach zu mir.", "Então é só me procurar."], ["Nur die Klingel im Keller ist kaputt.", "Só a campainha do porão está quebrada."], ["Die repariere ich zuletzt.", "Essa eu conserto por último."]] }
+    ],
+    "palavras": [{ "t": "Mieter", "pt": "moradores" }, { "t": "Hausmeister", "pt": "zelador" }, { "t": "Keller", "pt": "porão" }, { "t": "Klopfen", "pt": "bater" }, { "t": "Heizung", "pt": "aquecimento" }, { "t": "zuletzt", "pt": "por último" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quem escreveu o aviso?", "o": ["Um eletricista que faz visitas", "O dono das bicicletas", "O novo zelador do prédio"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "Onde fica a sala dele?", "o": ["No porão, junto das bicicletas", "No térreo, ao lado da porta", "No primeiro andar"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "Como é melhor chamar o zelador?", "o": ["Tocando a campainha do porão", "Batendo forte na porta de manhã", "Ligando depois do meio-dia"], "c": 1, "onde": 6 }
+    ]
+  },
+  {
+    "id": "apresentar-a1-08", "nivel": "A1", "tema": "trabalho", "capacidade": "apresentar", "genero": "diario",
+    "titulo": "Frau Silke", "titulo_pt": "Dona Silke", "lugar": "Wien", "nomes": ["Silke"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["3. Jänner.", "3 de janeiro."], ["Ich arbeite jetzt in einem Kaffeehaus in Wien.", "Agora trabalho num café em Viena."], ["Ich komme aus Bremen, und man hört das.", "Sou de Bremen, e dá para ouvir."]] },
+      { "f": [["Hier sagen sie „Jänner“ und nicht „Januar“.", "Aqui falam “Jänner” e não “Januar”."], ["Eine Tüte ist ein „Sackerl“.", "Um saquinho é um “Sackerl”."], ["Ich sage jedem Gast: „Ich heiße Silke, ich bin neu.“", "Digo a cada cliente: “Eu me chamo Silke, sou nova aqui.”"], ["Die Gäste lächeln und bestellen eine Melange.", "Os clientes sorriem e pedem uma Melange."]] },
+      { "f": [["Der alte Kellner heißt Herr Pokorny.", "O garçom antigo é o senhor Pokorny."], ["Er arbeitet hier schon dreißig Jahre.", "Ele trabalha aqui há trinta anos."], ["Heute sagt er vor allen Leuten: „Frau Silke, Tisch vier!“", "Hoje ele diz na frente de todo mundo: “Dona Silke, mesa quatro!”"], ["Jetzt bin ich also Frau Silke.", "Então agora eu sou a dona Silke."], ["Nur meine Mutter sagt noch Silke.", "Só minha mãe ainda me chama de Silke."]] }
+    ],
+    "palavras": [{ "t": "Kaffeehaus", "pt": "café" }, { "t": "Tüte", "pt": "saquinho" }, { "t": "Gast", "pt": "cliente" }, { "t": "lächeln", "pt": "sorriem" }, { "t": "Kellner", "pt": "garçom" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que Silke escreve?", "o": ["Sobre as férias em Bremen", "Sobre o trabalho novo em Viena", "Sobre um curso de garçonete"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que é um “Sackerl”?", "o": ["Um saquinho", "Um tipo de café", "O mês de janeiro"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "O que muda hoje para ela?", "o": ["Ela passa a chefiar os garçons", "A mãe começa a trabalhar no café", "O colega antigo lhe dá um nome de casa"], "c": 2, "onde": 9 }
+    ]
+  },
+  {
+    "id": "rotina-a1-01", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "dialogo",
+    "titulo": "Licht um zwei", "titulo_pt": "Luz às duas", "lugar": "Hamburg", "nomes": ["Günter"],
+    "vozes": { "Nachbarin": "f", "Günter": "m" },
+    "paragrafos": [
+      { "q": "Nachbarin", "f": [["Herr Günter, Ihr Licht ist nachts immer an.", "Seu Günter, a sua luz vive acesa de madrugada."], ["Schlafen Sie schlecht?", "O senhor dorme mal?"]] },
+      { "q": "Günter", "f": [["Nein, ich schlafe sehr gut.", "Não, durmo muito bem."], ["Ich stehe um zwei Uhr auf.", "Eu levanto às duas."]] },
+      { "q": "Nachbarin", "f": [["Um zwei! Warum denn?", "Às duas! Mas por quê?"]] },
+      { "q": "Günter", "f": [["Ich verkaufe Fisch auf dem Markt.", "Eu vendo peixe na feira."], ["Um drei Uhr kommt die Ware.", "Às três chega a mercadoria."], ["Um zehn habe ich Feierabend.", "Às dez eu encerro o expediente."]] },
+      { "q": "Nachbarin", "f": [["Und wann gehen Sie ins Bett?", "E a que horas o senhor vai dormir?"]] },
+      { "q": "Günter", "f": [["Jeden Tag um sechs Uhr abends.", "Todo dia às seis da tarde."]] },
+      { "q": "Nachbarin", "f": [["Schade.", "Que pena."], ["Am Samstag mache ich eine kleine Party.", "No sábado vou fazer uma festinha."], ["Sie fängt um acht an.", "Começa às oito."]] },
+      { "q": "Günter", "f": [["Da träume ich schon.", "A essa hora eu já estou sonhando."]] },
+      { "q": "Nachbarin", "f": [["Dann fängt sie um vier an.", "Então começa às quatro."], ["Und Sie bringen den Fisch mit.", "E o senhor leva o peixe."]] }
+    ],
+    "palavras": [{ "t": "Licht", "pt": "luz" }, { "t": "Ware", "pt": "mercadoria" }, { "t": "Feierabend", "pt": "fim do expediente" }, { "t": "Schade", "pt": "que pena" }, { "t": "träume", "pt": "sonho" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Günter acende a luz tão cedo?", "o": ["Ele não consegue dormir", "Ele prepara uma festa", "Ele trabalha de madrugada na feira"], "c": 2, "onde": 6 },
+      { "tipo": "detalhe", "q": "A que horas ele vai dormir?", "o": ["Às dez da manhã", "Às seis da tarde", "Às oito da noite"], "c": 1, "onde": 10 },
+      { "tipo": "conclusao", "q": "O que a vizinha decide fazer?", "o": ["Começar mais cedo para ele ir", "Cancelar a festa de sábado", "Levar a festa para a feira"], "c": 0, "onde": 15 }
+    ]
+  },
+  {
+    "id": "rotina-a1-02", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "dialogo",
+    "titulo": "Mittag um halb elf", "titulo_pt": "Almoço às dez e meia", "lugar": "Hannover", "nomes": ["Alina"],
+    "vozes": { "Kollege": "m", "Alina": "f" },
+    "paragrafos": [
+      { "q": "Kollege", "f": [["Alina, was isst du da?", "Alina, o que você está comendo aí?"], ["Es ist erst halb elf!", "Ainda são dez e meia!"]] },
+      { "q": "Alina", "f": [["Kartoffelsalat mit Würstchen.", "Salada de batata com salsicha."], ["Das ist mein Mittagessen.", "É o meu almoço."]] },
+      { "q": "Kollege", "f": [["Jetzt schon?", "Já?"]] },
+      { "q": "Alina", "f": [["Ich fange jeden Tag um fünf an.", "Eu começo todo dia às cinco."], ["Um halb fünf stehe ich am Bus.", "Às quatro e meia já estou no ponto."]] },
+      { "q": "Kollege", "f": [["Und wann frühstückst du?", "E quando você toma café da manhã?"]] },
+      { "q": "Alina", "f": [["Um sechs, hier am Schreibtisch.", "Às seis, aqui na mesa."], ["Um eins gehe ich nach Hause.", "À uma eu vou para casa."]] },
+      { "q": "Kollege", "f": [["Dann hast du um zwölf keinen Hunger.", "Então ao meio-dia você não tem fome."]] },
+      { "q": "Alina", "f": [["Doch, natürlich.", "Tenho, claro."]] },
+      { "q": "Kollege", "f": [["Und was gibt es dann?", "E aí o que você come?"]] },
+      { "q": "Alina", "f": [["Um zwölf gibt es Kuchen.", "Ao meio-dia tem bolo."], ["Immer.", "Sempre."]] }
+    ],
+    "palavras": [{ "t": "erst", "pt": "ainda" }, { "t": "Würstchen", "pt": "salsicha" }, { "t": "frühstückst", "pt": "toma café" }, { "t": "Schreibtisch", "pt": "mesa de trabalho" }, { "t": "Doch", "pt": "tenho, sim" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Do que os dois falam?", "o": ["Dos horários de Alina", "De um restaurante novo", "De um bolo para o chefe"], "c": 0, "onde": 5 },
+      { "tipo": "detalhe", "q": "A que horas ela começa a trabalhar?", "o": ["Às quatro e meia", "Às seis", "Às cinco"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que Alina faz ao meio-dia?", "o": ["Vai para casa descansar", "Come bolo, mesmo já tendo almoçado", "Almoça salada de batata"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "rotina-a1-03", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "cena",
+    "titulo": "Die Brezel um sechs", "titulo_pt": "A brezel das seis", "lugar": "Frankfurt", "nomes": ["Isaak", "Birgit"],
+    "vozes": { "Isaak": "m", "Birgit": "f" },
+    "paragrafos": [
+      { "f": [["Isaak arbeitet nachts an der Pforte.", "Isaak trabalha de noite na portaria."], ["Um sechs Uhr kommt Birgit vom Tagdienst.", "Às seis chega Birgit, do turno do dia."], ["Sie sprechen nur fünf Minuten.", "Eles só conversam cinco minutos."], ["Jeden Morgen liegt eine Brezel auf dem Tisch.", "Toda manhã tem uma brezel em cima da mesa."], ["Isaak isst sie im Zug.", "Isaak a come no trem."], ["Heute sieht er sehr glücklich aus.", "Hoje ele está com uma cara ótima."]] },
+      { "q": "Isaak", "f": [["Der Chef ist wirklich nett.", "O chefe é muito gente boa."], ["Er denkt immer an mich.", "Ele sempre lembra de mim."]] },
+      { "q": "Birgit", "f": [["Der Chef? Der kommt nie vor neun.", "O chefe? Ele nunca chega antes das nove."]] },
+      { "q": "Isaak", "f": [["Aber die Brezel?", "Mas e a brezel?"]] },
+      { "q": "Birgit", "f": [["Ich gehe um halb sechs zum Bäcker.", "Eu passo na padaria às cinco e meia."], ["Die Brezel ist immer von mir.", "A brezel sempre foi minha."]] },
+      { "f": [["Isaak sagt lange nichts.", "Isaak fica um tempão sem dizer nada."], ["Dann fragt er: „Magst du eigentlich Kaffee?“", "Depois pergunta: “Você gosta de café?”"]] }
+    ],
+    "palavras": [{ "t": "Pforte", "pt": "portaria" }, { "t": "Tagdienst", "pt": "turno do dia" }, { "t": "Zug", "pt": "trem" }, { "t": "glücklich", "pt": "feliz" }, { "t": "eigentlich", "pt": "afinal" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que aparece toda manhã na mesa?", "o": ["Um bilhete do chefe", "Uma brezel", "Uma passagem de trem"], "c": 1, "onde": 3 },
+      { "tipo": "detalhe", "q": "A que horas o chefe chega?", "o": ["Às seis em ponto", "Às cinco e meia", "Nunca antes das nove"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "O que Isaak entende no fim?", "o": ["Que era Birgit quem lembrava dele", "Que o chefe não gosta dele", "Que Birgit quer trocar de turno"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "rotina-a1-04", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "cena",
+    "titulo": "Sieben Uhr zwölf", "titulo_pt": "Sete e doze", "lugar": "Mannheim", "nomes": ["Vera"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Vera nimmt jeden Morgen die Bahn um 7:12 Uhr.", "Toda manhã Vera pega o bonde das 7:12."], ["Sie steht um halb sieben auf.", "Ela levanta às seis e meia."], ["Dann sucht sie lange den Schlüssel.", "Aí passa um tempão procurando a chave."], ["Das ist kein Problem, denn der Fahrer kennt sie.", "Não tem problema, porque o motorneiro a conhece."], ["Er sieht Vera laufen und wartet.", "Ele vê Vera correndo e espera."]] },
+      { "f": [["Am Montag sitzt ein neuer Fahrer vorne.", "Na segunda tem um motorneiro novo lá na frente."], ["Vera läuft und winkt.", "Vera corre e acena."], ["Die Tür geht zu, die Bahn fährt ab.", "A porta fecha e o bonde vai embora."], ["Vera kommt zwanzig Minuten zu spät ins Büro.", "Vera chega vinte minutos atrasada ao escritório."]] },
+      { "f": [["Am Dienstag steht sie schon um sieben Uhr da.", "Na terça, às sete ela já está lá."], ["Die Bahn kommt, und vorne sitzt der alte Fahrer.", "O bonde chega, e na frente está o motorneiro antigo."], ["Er schaut auf die Uhr und dann zu Vera.", "Ele olha o relógio e depois olha para Vera."], ["„Sind Sie krank?“, fragt er.", "“Você está doente?”, pergunta."]] }
+    ],
+    "palavras": [{ "t": "Bahn", "pt": "bonde" }, { "t": "Schlüssel", "pt": "chave" }, { "t": "Fahrer", "pt": "motorneiro" }, { "t": "winkt", "pt": "acena" }, { "t": "krank", "pt": "doente" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que o atraso de Vera não era problema?", "o": ["O escritório abre tarde", "Ela ia de carro com um colega", "O motorneiro esperava por ela"], "c": 2, "onde": 4 },
+      { "tipo": "detalhe", "q": "O que acontece na segunda-feira?", "o": ["O bonde vai embora sem ela", "Vera perde a chave", "O bonde não passa"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "Por que o motorneiro antigo estranha?", "o": ["Vera está com uma cara pálida", "Vera nunca chegou tão cedo", "Vera está no ponto errado"], "c": 1, "onde": 12 }
+    ]
+  },
+  {
+    "id": "rotina-a1-05", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "relato",
+    "titulo": "Oben Hemd, unten Schlafanzug", "titulo_pt": "Camisa em cima, pijama embaixo", "lugar": "Bielefeld", "nomes": ["Martin"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Martin arbeitet dreimal pro Woche zu Hause.", "Martin trabalha em casa três vezes por semana."], ["Er steht erst um acht Uhr auf.", "Ele só levanta às oito."], ["Dann macht er Kaffee und öffnet den Computer.", "Aí faz café e abre o computador."], ["Um neun hat er immer eine Videokonferenz.", "Às nove ele sempre tem uma videochamada."], ["Dafür zieht er ein weißes Hemd an.", "Para isso ele veste uma camisa branca."], ["Die Hose vom Schlafanzug zieht er nicht aus.", "A calça do pijama ele não tira."], ["Sie ist blau und hat kleine Enten.", "Ela é azul e tem uns patinhos."]] },
+      { "f": [["Die Kollegen sehen nur das Hemd.", "Os colegas só veem a camisa."], ["Heute fragt die Chefin nach einem Ordner.", "Hoje a chefe pergunta por uma pasta."], ["Er liegt hinten im Regal.", "Ela está lá atrás, na estante."], ["Martin denkt nicht nach und steht auf.", "Martin não pensa e se levanta."], ["Am Bildschirm ist es plötzlich ganz still.", "De repente fica um silêncio total na tela."], ["Dann sagt die Chefin: „Schöne Enten, Herr Kruse.“", "Aí a chefe diz: “Lindos patinhos, senhor Kruse.”"]] }
+    ],
+    "palavras": [{ "t": "Hemd", "pt": "camisa" }, { "t": "Schlafanzug", "pt": "pijama" }, { "t": "Enten", "pt": "patos" }, { "t": "Ordner", "pt": "pasta de arquivo" }, { "t": "Regal", "pt": "estante" }, { "t": "Bildschirm", "pt": "tela" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Como Martin trabalha em casa?", "o": ["De camisa e calça de pijama", "De terno, como no escritório", "Sem ligar a câmera"], "c": 0, "onde": 5 },
+      { "tipo": "detalhe", "q": "O que a chefe pede?", "o": ["Um café", "Uma pasta da estante", "A agenda da semana"], "c": 1, "onde": 8 },
+      { "tipo": "conclusao", "q": "Por que o segredo dele aparece?", "o": ["A câmera cai no chão", "A chefe vai visitá-lo", "Ele se levanta para pegar o que ela pede"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "rotina-a1-06", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "mensagem",
+    "titulo": "Nachtdienst und Katze", "titulo_pt": "Plantão noturno e gata", "lugar": "Chemnitz", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Hallo mein Schatz!", "Oi, meu bem!"], ["Diese Woche habe ich Nachtdienst im Krankenhaus.", "Esta semana eu estou de plantão noturno no hospital."], ["Ich fange um neun Uhr abends an.", "Começo às nove da noite."], ["Um sieben Uhr morgens komme ich nach Hause.", "Às sete da manhã chego em casa."], ["Dann schlafe ich bis zwei.", "Aí durmo até as duas."], ["Bitte mach am Vormittag keine Musik.", "Por favor, nada de música de manhã."]] },
+      { "f": [["Die Brötchen liegen in der Küche.", "Os pãezinhos estão na cozinha."], ["Um drei Uhr können wir zusammen essen.", "Às três a gente pode comer junto."]] },
+      { "f": [["Noch etwas: Die Katze frühstückt immer um sechs.", "Mais uma coisa: a gata toma café sempre às seis."], ["Ich füttere sie vor dem Schlafen.", "Eu dou comida para ela antes de dormir."], ["Dann kommt sie zu dir und miaut traurig.", "Depois ela vai até você e mia toda triste."], ["Sie hat angeblich großen Hunger.", "Segundo ela, está morrendo de fome."], ["Glaub ihr kein Wort.", "Não acredite numa palavra."], ["Kuss, Mama.", "Beijo, mamãe."]] }
+    ],
+    "palavras": [{ "t": "Nachtdienst", "pt": "plantão noturno" }, { "t": "Krankenhaus", "pt": "hospital" }, { "t": "Vormittag", "pt": "manhã" }, { "t": "füttere", "pt": "dou comida" }, { "t": "angeblich", "pt": "supostamente" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que a mãe escreve?", "o": ["Sobre uma viagem a trabalho", "Sobre uma consulta no hospital", "Sobre a semana de plantão à noite"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "Até que horas ela dorme?", "o": ["Até as duas da tarde", "Até as sete", "Até as nove da noite"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "Por que não acreditar na gata?", "o": ["Ela não gosta de pãezinhos", "Ela já comeu antes de pedir de novo", "Ela come só à noite"], "c": 1, "onde": 9 }
+    ]
+  },
+  {
+    "id": "rotina-a1-07", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "aviso",
+    "titulo": "Der Kaffeeplan", "titulo_pt": "A escala do café", "lugar": "Bielefeld", "nomes": ["Franz"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Kaffeeplan für das zweite Büro.", "Escala do café da sala dois."], ["Wir beginnen jeden Tag um acht Uhr.", "A gente começa todo dia às oito."], ["Wer macht wann den Kaffee?", "Quem faz o café em cada dia?"]] },
+      { "f": [["Montags kommt Frau Seidel immer zuerst.", "Às segundas, a dona Seidel sempre chega primeiro."], ["Sie macht zwei volle Kannen.", "Ela faz duas garrafas cheias."], ["Dienstags und mittwochs ist Herr Franz dran.", "Terças e quartas é a vez do senhor Franz."], ["Bitte nicht so stark, Herr Franz!", "Não tão forte, por favor, senhor Franz!"], ["Donnerstags kochen die Azubis.", "Às quintas quem faz são os aprendizes."], ["Manchmal vergessen sie das Wasser.", "Às vezes eles esquecem a água."]] },
+      { "f": [["Jeden Tag um vier spülen wir die Tassen.", "Todo dia às quatro a gente lava as xícaras."], ["Jeder spült seine eigene Tasse.", "Cada um lava a própria."], ["Und freitags?", "E sexta?"], ["Freitags macht niemand Kaffee.", "Sexta ninguém faz café."], ["Da reinigt Herr Franz die Maschine drei Stunden lang.", "É quando o senhor Franz limpa a máquina por três horas."], ["Sprechen Sie ihn dabei nicht an.", "Não puxem conversa com ele nessa hora."]] }
+    ],
+    "palavras": [{ "t": "Kannen", "pt": "garrafas térmicas" }, { "t": "dran", "pt": "na vez" }, { "t": "vergessen", "pt": "esquecem" }, { "t": "spülen", "pt": "lavamos" }, { "t": "reinigt", "pt": "limpa" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que serve o aviso?", "o": ["Avisar que a máquina foi trocada", "Dizer quem faz o café em cada dia", "Mudar o horário do escritório"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "Quem faz o café na quinta?", "o": ["Os aprendizes", "A dona Seidel", "O senhor Franz"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "Por que não há café na sexta?", "o": ["Os aprendizes esquecem a água", "O escritório fecha mais cedo", "A máquina passa por uma longa limpeza"], "c": 2, "onde": 13 }
+    ]
+  },
+  {
+    "id": "rotina-a1-08", "nivel": "A1", "tema": "trabalho", "capacidade": "rotina", "genero": "descricao",
+    "titulo": "Die Runde im Museum", "titulo_pt": "A ronda no museu", "lugar": "Frankfurt", "nomes": ["Eduard"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Eduard ist Wachmann in einem Museum am Main.", "Eduard é vigia num museu à beira do Meno."], ["Er arbeitet immer von zehn bis sechs.", "Ele trabalha sempre das dez às seis."], ["Jede Stunde macht er eine Runde.", "A cada hora ele faz uma ronda."], ["Er prüft die Fenster und die Türen.", "Confere as janelas e as portas."], ["Um zwei Uhr isst er ein Käsebrot.", "Às duas come um pão com queijo."], ["Um vier trinkt er starken Tee.", "Às quatro toma um chá forte."]] },
+      { "f": [["Im dritten Saal steht eine Frau aus Stein.", "Na terceira sala tem uma mulher de pedra."], ["Sie hat keine Arme.", "Ela não tem braços."], ["Eduard sagt bei jeder Runde: „Guten Abend, gnädige Frau.“", "Em cada ronda Eduard diz: “Boa noite, minha senhora.”"], ["Manchmal erzählt er ihr vom Fußball.", "Às vezes ele conta a ela do futebol."], ["Um sechs sagt er: „Bis morgen.“", "Às seis ele diz: “Até amanhã.”"], ["Sie antwortet nie.", "Ela nunca responde."], ["Zum Glück, sagt Eduard.", "Ainda bem, diz Eduard."]] }
+    ],
+    "palavras": [{ "t": "Wachmann", "pt": "vigia" }, { "t": "Runde", "pt": "ronda" }, { "t": "prüft", "pt": "confere" }, { "t": "Saal", "pt": "sala" }, { "t": "Stein", "pt": "pedra" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que o texto conta?", "o": ["A visita de uma senhora ao museu", "A compra de uma estátua", "As noites de um vigia de museu"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que ele faz às duas?", "o": ["Toma chá", "Come pão com queijo", "Vai para casa"], "c": 1, "onde": 4 },
+      { "tipo": "conclusao", "q": "Quem é a “senhora” que Eduard cumprimenta?", "o": ["Uma estátua da terceira sala", "A diretora do museu", "Uma visitante que fica até tarde"], "c": 0, "onde": 6 }
+    ]
+  }
+]

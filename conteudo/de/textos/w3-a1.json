@@ -1,0 +1,2473 @@
+[
+ {
+  "id": "pedir-comida-a1-01",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "Mit oder ohne",
+  "titulo_pt": "Com ou sem",
+  "lugar": "Berlin",
+  "nomes": [
+   "Jakob"
+  ],
+  "vozes": {
+   "Jakob": "m",
+   "Verkäuferin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Jakob steht vor einem Imbiss in Berlin.",
+      "Jakob está na frente de um quiosque em Berlim."
+     ]
+    ]
+   },
+   {
+    "q": "Jakob",
+    "f": [
+     [
+      "Eine Currywurst, bitte.",
+      "Uma Currywurst, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Mit oder ohne Darm?",
+      "Com ou sem tripa?"
+     ]
+    ]
+   },
+   {
+    "q": "Jakob",
+    "f": [
+     [
+      "Was ist besser?",
+      "Qual é melhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Mein Mann isst sie mit, ich esse sie ohne.",
+      "Meu marido come com, eu como sem."
+     ]
+    ]
+   },
+   {
+    "q": "Jakob",
+    "f": [
+     [
+      "Dann nehme ich eine mit und eine ohne.",
+      "Então vou levar uma com e uma sem."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Das macht acht Euro.",
+      "Dá oito euros."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er isst beide Würste am kleinen Tisch.",
+      "Ele come as duas salsichas na mesinha."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Und?",
+      "E aí?"
+     ],
+     [
+      "Wer hat recht?",
+      "Quem tem razão?"
+     ]
+    ]
+   },
+   {
+    "q": "Jakob",
+    "f": [
+     [
+      "Ihr Mann.",
+      "Seu marido."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Bitte sagen Sie ihm das nicht!",
+      "Por favor, não diga isso a ele!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Imbiss",
+    "pt": "quiosque"
+   },
+   {
+    "t": "Darm",
+    "pt": "tripa"
+   },
+   {
+    "t": "beide",
+    "pt": "as duas"
+   },
+   {
+    "t": "recht",
+    "pt": "razão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde o Jakob está?",
+    "o": [
+     "Num quiosque de rua",
+     "Num restaurante com garçom",
+     "Na cozinha de casa"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele pede no fim das contas?",
+    "o": [
+     "Só a salsicha sem tripa",
+     "Duas salsichas com tripa",
+     "Uma salsicha de cada tipo"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a vendedora pede segredo?",
+    "o": [
+     "O marido não sabe que ela vende salsicha",
+     "Ela não quer que o marido ganhe a discussão",
+     "Jakob pagou menos do que devia"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-02",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "Nur eine Printe",
+  "titulo_pt": "Uma Printe só",
+  "lugar": "Aachen",
+  "nomes": [
+   "Hilde"
+  ],
+  "vozes": {
+   "Hilde": "f",
+   "Bäcker": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Guten Tag, ich möchte eine Printe.",
+      "Boa tarde, eu queria uma Printe."
+     ]
+    ]
+   },
+   {
+    "q": "Bäcker",
+    "f": [
+     [
+      "Eine?",
+      "Uma?"
+     ],
+     [
+      "Wir haben nur Tüten mit zwanzig Stück.",
+      "Só temos sacos com vinte unidades."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Zwanzig sind zu viel für mich.",
+      "Vinte é muito para mim."
+     ],
+     [
+      "Kann ich eine probieren?",
+      "Posso provar uma?"
+     ]
+    ]
+   },
+   {
+    "q": "Bäcker",
+    "f": [
+     [
+      "Natürlich, hier ist ein Stück.",
+      "Claro, aqui vai um pedaço."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Oh, die ist sehr gut.",
+      "Nossa, é muito boa."
+     ],
+     [
+      "Was kostet eine Tüte?",
+      "Quanto custa um saco?"
+     ]
+    ]
+   },
+   {
+    "q": "Bäcker",
+    "f": [
+     [
+      "Neun Euro.",
+      "Nove euros."
+     ],
+     [
+      "Aber es gibt auch Bruch.",
+      "Mas também tem as quebradas."
+     ],
+     [
+      "Das sind kaputte Printen für vier Euro.",
+      "São Printen partidas, por quatro euros."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Schmecken sie anders?",
+      "O gosto é diferente?"
+     ]
+    ]
+   },
+   {
+    "q": "Bäcker",
+    "f": [
+     [
+      "Nein, sie sehen nur anders aus.",
+      "Não, só a aparência é diferente."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Dann nehme ich den Bruch.",
+      "Então vou levar as quebradas."
+     ],
+     [
+      "Zu Hause zählt niemand die Stücke.",
+      "Em casa ninguém conta os pedaços."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Printe",
+    "pt": "biscoito de especiarias"
+   },
+   {
+    "t": "Tüten",
+    "pt": "sacos"
+   },
+   {
+    "t": "probieren",
+    "pt": "provar"
+   },
+   {
+    "t": "Bruch",
+    "pt": "quebradas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Hilde quer no começo?",
+    "o": [
+     "Um saco para presente",
+     "Um único biscoito",
+     "Um café com biscoito"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como os biscoitos são vendidos inteiros?",
+    "o": [
+     "Em sacos de vinte",
+     "Um a um no balcão",
+     "Em latas de quatro"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela leva os quebrados?",
+    "o": [
+     "São os únicos que ela pode provar",
+     "O padeiro já vendeu todos os sacos",
+     "Têm o mesmo gosto e custam menos"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-03",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "dialogo",
+  "titulo": "Zwanzig Minuten",
+  "titulo_pt": "Vinte minutos",
+  "lugar": "Salzburg",
+  "nomes": [
+   "Emil"
+  ],
+  "vozes": {
+   "Emil": "m",
+   "Kellnerin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Es ist Jänner und Emil hat kalte Hände.",
+      "É janeiro e Emil está com as mãos geladas."
+     ],
+     [
+      "Er sitzt in einem Kaffeehaus in Salzburg.",
+      "Ele está sentado num café de Salzburgo."
+     ]
+    ]
+   },
+   {
+    "q": "Emil",
+    "f": [
+     [
+      "Einen Kaffee, bitte.",
+      "Um café, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Kellnerin",
+    "f": [
+     [
+      "Eine Melange oder einen Verlängerten?",
+      "Uma Melange ou um Verlängerter?"
+     ]
+    ]
+   },
+   {
+    "q": "Emil",
+    "f": [
+     [
+      "Eine Melange.",
+      "Uma Melange."
+     ],
+     [
+      "Und ich möchte Salzburger Nockerl.",
+      "E eu queria Salzburger Nockerl."
+     ]
+    ]
+   },
+   {
+    "q": "Kellnerin",
+    "f": [
+     [
+      "Die Nockerl brauchen dreißig Minuten.",
+      "Os Nockerl levam trinta minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Emil",
+    "f": [
+     [
+      "Oh, mein Zug fährt in zwanzig Minuten!",
+      "Ih, meu trem sai em vinte minutos!"
+     ]
+    ]
+   },
+   {
+    "q": "Kellnerin",
+    "f": [
+     [
+      "Dann nehmen Sie den Apfelstrudel.",
+      "Então peça o Apfelstrudel."
+     ],
+     [
+      "Der ist schon fertig.",
+      "Esse já está pronto."
+     ]
+    ]
+   },
+   {
+    "q": "Emil",
+    "f": [
+     [
+      "Gut.",
+      "Certo."
+     ],
+     [
+      "Kann ich ihn mitnehmen?",
+      "Posso levar?"
+     ]
+    ]
+   },
+   {
+    "q": "Kellnerin",
+    "f": [
+     [
+      "Sicher, ich gebe Ihnen ein Sackerl.",
+      "Claro, vou lhe dar um saquinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Jänner",
+    "pt": "janeiro"
+   },
+   {
+    "t": "Kaffeehaus",
+    "pt": "café"
+   },
+   {
+    "t": "brauchen",
+    "pt": "levam"
+   },
+   {
+    "t": "Zug",
+    "pt": "trem"
+   },
+   {
+    "t": "Sackerl",
+    "pt": "saquinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde o Emil está?",
+    "o": [
+     "Numa estação de trem",
+     "Numa padaria em casa",
+     "Num café em Salzburgo"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto tempo leva a primeira sobremesa que ele pede?",
+    "o": [
+     "Vinte minutos",
+     "Trinta minutos",
+     "Dez minutos"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele acaba levando o strudel?",
+    "o": [
+     "Está pronto e o trem não espera",
+     "É mais barato que o café",
+     "A garçonete não tem mais Melange"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-04",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "cena",
+  "titulo": "Der Stammgast",
+  "titulo_pt": "O freguês de sempre",
+  "lugar": "Flensburg",
+  "nomes": [
+   "Nina"
+  ],
+  "vozes": {
+   "Verkäufer": "m",
+   "Nina": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Nina kauft am Hafen ein Fischbrötchen.",
+      "Nina compra um sanduíche de peixe no porto."
+     ],
+     [
+      "Sie bezahlt fünf Euro und geht zum Wasser.",
+      "Ela paga cinco euros e vai até a água."
+     ],
+     [
+      "Da kommt eine große Möwe.",
+      "Aí chega uma gaivota enorme."
+     ],
+     [
+      "Plötzlich ist der Fisch weg!",
+      "De repente o peixe sumiu!"
+     ],
+     [
+      "Nina hat nur noch das Brot und die Zwiebeln.",
+      "Nina só fica com o pão e a cebola."
+     ],
+     [
+      "Der Verkäufer lacht nicht.",
+      "O vendedor não ri."
+     ],
+     [
+      "Er kennt das schon.",
+      "Ele já conhece a história."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Das ist Kurt.",
+      "Esse é o Kurt."
+     ],
+     [
+      "Er kommt jeden Tag und er zahlt nie.",
+      "Ele vem todo dia e nunca paga."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er macht ein neues Brötchen für Nina.",
+      "Ele faz um sanduíche novo para Nina."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Aber essen Sie es bitte hier unter dem Dach.",
+      "Mas coma aqui embaixo do toldo, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Nina",
+    "f": [
+     [
+      "Und Kurt?",
+      "E o Kurt?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Kurt wartet.",
+      "O Kurt espera."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Fischbrötchen",
+    "pt": "sanduíche de peixe"
+   },
+   {
+    "t": "Möwe",
+    "pt": "gaivota"
+   },
+   {
+    "t": "Zwiebeln",
+    "pt": "cebola"
+   },
+   {
+    "t": "Dach",
+    "pt": "toldo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a Nina compra o lanche?",
+    "o": [
+     "Na estação",
+     "No porto",
+     "Num mercado fechado"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a gaivota leva?",
+    "o": [
+     "O pão inteiro",
+     "O dinheiro dela",
+     "Só o peixe"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o Kurt?",
+    "o": [
+     "A gaivota que sempre rouba comida",
+     "O dono da barraca de peixe",
+     "Um freguês que paga depois"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-05",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "relato",
+  "titulo": "Nur mit Senf",
+  "titulo_pt": "Só com mostarda",
+  "lugar": "Weimar",
+  "nomes": [
+   "Otto"
+  ],
+  "vozes": {
+   "Verkäufer": "m",
+   "Otto": "m",
+   "Tochter": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Samstag steht Otto auf dem Markt in Weimar.",
+      "No sábado Otto está na feira de Weimar."
+     ],
+     [
+      "Seine Tochter ist seit Montag Vegetarierin.",
+      "A filha dele é vegetariana desde segunda."
+     ],
+     [
+      "Die Schlange vor dem Bratwurststand ist lang.",
+      "A fila na barraca de salsicha é comprida."
+     ],
+     [
+      "Nach zehn Minuten ist Otto endlich dran.",
+      "Depois de dez minutos, finalmente é a vez de Otto."
+     ]
+    ]
+   },
+   {
+    "q": "Otto",
+    "f": [
+     [
+      "Eine Rostbratwurst und ein Brötchen nur mit Senf, bitte.",
+      "Uma salsicha assada e um pãozinho só com mostarda, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Nur Senf?",
+      "Só mostarda?"
+     ],
+     [
+      "Der Senf kostet nichts, das Brötchen fünfzig Cent.",
+      "A mostarda é de graça, o pãozinho custa cinquenta centavos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Vater und Tochter setzen sich auf eine Bank.",
+      "Pai e filha se sentam num banco."
+     ],
+     [
+      "Sie sieht ihr Brötchen lange an.",
+      "Ela olha um tempão para o pãozinho."
+     ],
+     [
+      "Dann sieht sie seine Wurst an.",
+      "Depois olha para a salsicha dele."
+     ],
+     [
+      "Sie nimmt die Wurst und beißt hinein.",
+      "Ela pega a salsicha e dá uma mordida."
+     ]
+    ]
+   },
+   {
+    "q": "Tochter",
+    "f": [
+     [
+      "Ich fange am Montag wieder an.",
+      "Segunda eu começo de novo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Otto isst das Brötchen mit Senf.",
+      "Otto come o pãozinho com mostarda."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schlange",
+    "pt": "fila"
+   },
+   {
+    "t": "dran",
+    "pt": "a vez"
+   },
+   {
+    "t": "Senf",
+    "pt": "mostarda"
+   },
+   {
+    "t": "beißt",
+    "pt": "morde"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Otto está fazendo?",
+    "o": [
+     "Comprando lanche numa barraca",
+     "Vendendo salsicha na feira",
+     "Cozinhando para a filha em casa"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ele pede para a filha?",
+    "o": [
+     "Uma salsicha sem pão",
+     "Um pão com queijo",
+     "Pão só com mostarda"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem acaba comendo o pão com mostarda?",
+    "o": [
+     "A filha, porque é vegetariana",
+     "O pai, porque ela pegou a salsicha",
+     "O vendedor, porque era de graça"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-06",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "mensagem",
+  "titulo": "Mittagessen am Freitag",
+  "titulo_pt": "Almoço de sexta",
+  "lugar": "Stuttgart",
+  "nomes": [
+   "Tanja"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo zusammen, am Freitag bestelle ich das Mittagessen.",
+      "Oi, pessoal, na sexta eu vou pedir o almoço."
+     ],
+     [
+      "Es gibt Maultaschen vom Gasthaus an der Ecke.",
+      "Tem Maultaschen do restaurante da esquina."
+     ],
+     [
+      "Ihr könnt sie in der Brühe oder gebraten haben.",
+      "Dá para pedir no caldo ou fritas."
+     ],
+     [
+      "Mit Salat kosten sie zwölf Euro, ohne Salat neun.",
+      "Com salada custam doze euros, sem salada, nove."
+     ],
+     [
+      "Es gibt sie auch ohne Fleisch, mit Spinat und Käse.",
+      "Também tem sem carne, com espinafre e queijo."
+     ],
+     [
+      "Schreibt mir bitte bis Donnerstag um zehn Uhr.",
+      "Me escrevam até quinta às dez horas, por favor."
+     ],
+     [
+      "Jonas, du musst noch dein Essen von letzter Woche bezahlen.",
+      "Jonas, você ainda precisa pagar a sua comida da semana passada."
+     ],
+     [
+      "Der Chef möchte beides: in der Brühe und gebraten.",
+      "O chefe quer as duas: no caldo e fritas."
+     ],
+     [
+      "Dann bezahlt er diesmal für alle.",
+      "Então desta vez ele paga para todo mundo."
+     ],
+     [
+      "Er weiß es noch nicht.",
+      "Ele ainda não sabe."
+     ],
+     [
+      "Liebe Grüße, Tanja",
+      "Abraços, Tanja"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Brühe",
+    "pt": "caldo"
+   },
+   {
+    "t": "gebraten",
+    "pt": "fritas"
+   },
+   {
+    "t": "Gasthaus",
+    "pt": "restaurante"
+   },
+   {
+    "t": "beides",
+    "pt": "as duas coisas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que é a mensagem?",
+    "o": [
+     "Convidar para jantar no restaurante",
+     "Juntar os pedidos de um almoço",
+     "Avisar que o restaurante fechou"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "De que jeitos dá para pedir o prato?",
+    "o": [
+     "No caldo ou frito",
+     "Só com salada",
+     "Assado ou cru"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o chefe ainda não sabe?",
+    "o": [
+     "Que o almoço será na sexta",
+     "Que o restaurante fica na esquina",
+     "Que vai pagar a conta de todos"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-07",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "aviso",
+  "titulo": "Selbstbedienung im Biergarten",
+  "titulo_pt": "Autosserviço no Biergarten",
+  "lugar": "Passau",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Willkommen in unserem Biergarten an der Donau!",
+      "Bem-vindos ao nosso Biergarten à beira do Danúbio!"
+     ],
+     [
+      "Hier holen Sie alles selbst an der Theke.",
+      "Aqui cada um busca tudo no balcão."
+     ],
+     [
+      "Sie dürfen Ihr Essen auch mitbringen.",
+      "Vocês também podem trazer a própria comida."
+     ],
+     [
+      "Die Getränke kaufen Sie aber bitte bei uns.",
+      "Mas as bebidas, por favor, comprem aqui."
+     ],
+     [
+      "Tische mit Tischdecke sind nur für Gäste mit Bedienung.",
+      "Mesas com toalha são só para quem é servido pelo garçom."
+     ],
+     [
+      "Die anderen Tische sind für alle.",
+      "As outras mesas são de todos."
+     ],
+     [
+      "Für jedes Glas gibt es zwei Euro Pfand.",
+      "Cada copo tem um depósito de dois euros."
+     ],
+     [
+      "Bringen Sie das Glas zurück, dann haben Sie Ihr Geld wieder.",
+      "Devolva o copo e o dinheiro volta para você."
+     ],
+     [
+      "Und bitte bestellen Sie keine Pizza an den Tisch.",
+      "E, por favor, não peçam pizza para entregar na mesa."
+     ],
+     [
+      "Der Herr von Tisch vier weiß, warum.",
+      "O senhor da mesa quatro sabe por quê."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Theke",
+    "pt": "balcão"
+   },
+   {
+    "t": "mitbringen",
+    "pt": "trazer"
+   },
+   {
+    "t": "Pfand",
+    "pt": "depósito"
+   },
+   {
+    "t": "Tischdecke",
+    "pt": "toalha de mesa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que lugar é esse aviso?",
+    "o": [
+     "Uma pizzaria com entrega",
+     "Um restaurante só com garçons",
+     "Um Biergarten com autosserviço"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o cliente pode trazer de casa?",
+    "o": [
+     "As bebidas",
+     "A comida",
+     "Os copos"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que dá para entender sobre o senhor da mesa quatro?",
+    "o": [
+     "Ele já pediu pizza para entregar ali",
+     "Ele é o único atendido por garçom",
+     "Ele não devolve o copo que usa"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "pedir-comida-a1-08",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "pedir-comida",
+  "genero": "relato",
+  "titulo": "Wie immer",
+  "titulo_pt": "O de sempre",
+  "lugar": "Berlin",
+  "nomes": [
+   "Edith"
+  ],
+  "vozes": {
+   "Mann": "m",
+   "Edith": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Edith kauft jeden Dienstag einen Döner.",
+      "Edith compra um döner toda terça."
+     ],
+     [
+      "Der Mann im Laden kennt sie gut.",
+      "O homem da lanchonete a conhece bem."
+     ],
+     [
+      "Heute möchte sie etwas anderes: eine Linsensuppe.",
+      "Hoje ela quer outra coisa: uma sopa de lentilha."
+     ],
+     [
+      "Sie macht die Tür auf.",
+      "Ela abre a porta."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Hallo!",
+      "Oi!"
+     ],
+     [
+      "Ohne Zwiebeln, viel scharfe Soße, wie immer!",
+      "Sem cebola, bastante molho picante, como sempre!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Das Brot ist schon warm.",
+      "O pão já está quente."
+     ],
+     [
+      "Er schneidet das Fleisch und lächelt.",
+      "Ele corta a carne e sorri."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Sie müssen gar nichts sagen.",
+      "A senhora não precisa dizer nada."
+     ]
+    ]
+   },
+   {
+    "q": "Edith",
+    "f": [
+     [
+      "Danke, das ist sehr nett.",
+      "Obrigada, muito gentil."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sie bezahlt sieben Euro und nimmt den Döner.",
+      "Ela paga sete euros e pega o döner."
+     ],
+     [
+      "Draußen sieht sie die Suppe im Fenster an.",
+      "Lá fora, ela olha a sopa pela vitrine."
+     ],
+     [
+      "Nächsten Dienstag sagt sie es ihm.",
+      "Na próxima terça ela fala para ele."
+     ],
+     [
+      "Vielleicht.",
+      "Talvez."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Linsensuppe",
+    "pt": "sopa de lentilha"
+   },
+   {
+    "t": "Zwiebeln",
+    "pt": "cebola"
+   },
+   {
+    "t": "scharfe",
+    "pt": "picante"
+   },
+   {
+    "t": "schneidet",
+    "pt": "corta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Aonde a Edith vai toda terça?",
+    "o": [
+     "A um restaurante de sopas",
+     "A uma lanchonete de döner",
+     "A uma padaria do bairro"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela queria pedir hoje?",
+    "o": [
+     "Döner sem cebola",
+     "Pão com carne",
+     "Sopa de lentilha"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela sai com o döner?",
+    "o": [
+     "Não quis desfazer a gentileza dele",
+     "A sopa da lanchonete tinha acabado",
+     "O döner custava menos que a sopa"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-01",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "Rot nur noch in L",
+  "titulo_pt": "Vermelha só em G",
+  "lugar": "Stuttgart",
+  "nomes": [
+   "Paul"
+  ],
+  "vozes": {
+   "Paul": "m",
+   "Verkäuferin": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Paul",
+    "f": [
+     [
+      "Entschuldigung, haben Sie diese Jacke in M?",
+      "Com licença, vocês têm esta jaqueta em M?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Ja, in Schwarz und in Grau.",
+      "Temos, em preto e em cinza."
+     ]
+    ]
+   },
+   {
+    "q": "Paul",
+    "f": [
+     [
+      "Ich möchte aber die rote.",
+      "Mas eu quero a vermelha."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Rot gibt es nur noch in L.",
+      "Vermelha, só sobrou em G."
+     ],
+     [
+      "Probieren Sie sie doch an.",
+      "Experimente, vai."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Paul zieht die rote Jacke an.",
+      "Paul veste a jaqueta vermelha."
+     ],
+     [
+      "Die Ärmel sind sehr lang.",
+      "As mangas estão bem compridas."
+     ]
+    ]
+   },
+   {
+    "q": "Paul",
+    "f": [
+     [
+      "Ist sie nicht zu groß?",
+      "Não está grande demais?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Ein bisschen.",
+      "Um pouco."
+     ],
+     [
+      "Die schwarze in M passt perfekt.",
+      "A preta em M fica perfeita."
+     ]
+    ]
+   },
+   {
+    "q": "Paul",
+    "f": [
+     [
+      "Aber in Schwarz sehe ich traurig aus.",
+      "Mas de preto eu fico com cara de triste."
+     ],
+     [
+      "Was kostet die rote?",
+      "Quanto custa a vermelha?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Siebzig Euro, heute nur fünfzig.",
+      "Setenta euros, hoje só cinquenta."
+     ]
+    ]
+   },
+   {
+    "q": "Paul",
+    "f": [
+     [
+      "Dann nehme ich sie.",
+      "Então vou levar."
+     ],
+     [
+      "Ich esse einfach mehr Spätzle.",
+      "É só eu comer mais Spätzle."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Ärmel",
+    "pt": "mangas"
+   },
+   {
+    "t": "passt",
+    "pt": "serve"
+   },
+   {
+    "t": "zieht",
+    "pt": "veste"
+   },
+   {
+    "t": "traurig",
+    "pt": "triste"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Paul está comprando?",
+    "o": [
+     "Uma jaqueta",
+     "Uma calça",
+     "Um par de sapatos"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que tamanho há a jaqueta vermelha?",
+    "o": [
+     "Em P e M",
+     "Só em M",
+     "Só em G"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ele pretende resolver o tamanho?",
+    "o": [
+     "Cortando as mangas",
+     "Engordando um pouco",
+     "Voltando outro dia"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-02",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "Gelbe Gummistiefel",
+  "titulo_pt": "Galochas amarelas",
+  "lugar": "Flensburg",
+  "nomes": [
+   "Roswitha"
+  ],
+  "vozes": {
+   "Roswitha": "f",
+   "Verkäufer": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In Flensburg regnet es seit drei Tagen.",
+      "Em Flensburg chove há três dias."
+     ]
+    ]
+   },
+   {
+    "q": "Roswitha",
+    "f": [
+     [
+      "Ich suche gelbe Gummistiefel in Größe neununddreißig.",
+      "Estou procurando galochas amarelas, número trinta e nove."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Für Damen haben wir nur grüne und blaue.",
+      "Femininas, só temos verdes e azuis."
+     ]
+    ]
+   },
+   {
+    "q": "Roswitha",
+    "f": [
+     [
+      "Schade.",
+      "Que pena."
+     ],
+     [
+      "Grün mag ich nicht.",
+      "Não gosto de verde."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Moment, die Kinderstiefel gehen bis neununddreißig.",
+      "Um momento, as infantis vão até o trinta e nove."
+     ],
+     [
+      "Dort gibt es Gelb.",
+      "Lá tem amarela."
+     ]
+    ]
+   },
+   {
+    "q": "Roswitha",
+    "f": [
+     [
+      "Wirklich?",
+      "Sério?"
+     ],
+     [
+      "Kann ich sie anprobieren?",
+      "Posso experimentar?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Klar, hier bitte.",
+      "Claro, aqui está."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Stiefel passen sehr gut.",
+      "As galochas servem muito bem."
+     ],
+     [
+      "Vorne ist ein kleines Entengesicht.",
+      "Na ponta tem uma carinha de pato."
+     ]
+    ]
+   },
+   {
+    "q": "Roswitha",
+    "f": [
+     [
+      "Was kosten die?",
+      "Quanto custam?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Nur fünfzehn Euro.",
+      "Só quinze euros."
+     ],
+     [
+      "Die für Damen kosten vierzig.",
+      "As femininas custam quarenta."
+     ]
+    ]
+   },
+   {
+    "q": "Roswitha",
+    "f": [
+     [
+      "Dann bin ich heute ein Kind.",
+      "Então hoje eu sou criança."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Gummistiefel",
+    "pt": "galochas"
+   },
+   {
+    "t": "Größe",
+    "pt": "número"
+   },
+   {
+    "t": "anprobieren",
+    "pt": "experimentar"
+   },
+   {
+    "t": "Entengesicht",
+    "pt": "carinha de pato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Roswitha procura?",
+    "o": [
+     "Uma capa de chuva",
+     "Galochas amarelas",
+     "Sapatos para uma criança"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde há galochas amarelas no número dela?",
+    "o": [
+     "Na parte infantil",
+     "Na parte feminina",
+     "Em outra loja"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que vantagem ela tem ao levar o modelo infantil?",
+    "o": [
+     "Ganha um segundo par de brinde",
+     "Pode escolher entre verde e azul",
+     "Tem a cor que quer e paga bem menos"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-03",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "dialogo",
+  "titulo": "Die Lampe vom Flohmarkt",
+  "titulo_pt": "A luminária da feira de usados",
+  "lugar": "Berlin",
+  "nomes": [
+   "Samuel"
+  ],
+  "vozes": {
+   "Samuel": "m",
+   "Händlerin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sonntag auf dem Flohmarkt in Berlin.",
+      "Domingo na feira de usados em Berlim."
+     ]
+    ]
+   },
+   {
+    "q": "Samuel",
+    "f": [
+     [
+      "Was kostet die alte Lampe?",
+      "Quanto custa a luminária antiga?"
+     ]
+    ]
+   },
+   {
+    "q": "Händlerin",
+    "f": [
+     [
+      "Zwanzig Euro.",
+      "Vinte euros."
+     ],
+     [
+      "Sie ist von neunzehnhundertsechzig.",
+      "Ela é de mil novecentos e sessenta."
+     ]
+    ]
+   },
+   {
+    "q": "Samuel",
+    "f": [
+     [
+      "Funktioniert sie auch?",
+      "E funciona?"
+     ]
+    ]
+   },
+   {
+    "q": "Händlerin",
+    "f": [
+     [
+      "Natürlich funktioniert sie.",
+      "Claro que funciona."
+     ]
+    ]
+   },
+   {
+    "q": "Samuel",
+    "f": [
+     [
+      "Aber da ist keine Birne drin.",
+      "Mas não tem lâmpada."
+     ]
+    ]
+   },
+   {
+    "q": "Händlerin",
+    "f": [
+     [
+      "Eine Birne kostet fünf Euro extra.",
+      "A lâmpada custa cinco euros à parte."
+     ]
+    ]
+   },
+   {
+    "q": "Samuel",
+    "f": [
+     [
+      "Dann zahle ich fünfzehn für die Lampe ohne Birne.",
+      "Então eu pago quinze pela luminária sem lâmpada."
+     ]
+    ]
+   },
+   {
+    "q": "Händlerin",
+    "f": [
+     [
+      "Achtzehn.",
+      "Dezoito."
+     ],
+     [
+      "Das ist mein letzter Preis.",
+      "É o meu último preço."
+     ]
+    ]
+   },
+   {
+    "q": "Samuel",
+    "f": [
+     [
+      "Sechzehn, und ich trage sie gleich weg.",
+      "Dezesseis, e já levo embora."
+     ]
+    ]
+   },
+   {
+    "q": "Händlerin",
+    "f": [
+     [
+      "Na gut.",
+      "Tá bom."
+     ],
+     [
+      "Und die Birne?",
+      "E a lâmpada?"
+     ]
+    ]
+   },
+   {
+    "q": "Samuel",
+    "f": [
+     [
+      "Nein, danke.",
+      "Não, obrigado."
+     ],
+     [
+      "Zu Hause habe ich eine ganze Schublade voll.",
+      "Em casa tenho uma gaveta cheia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Flohmarkt",
+    "pt": "feira de usados"
+   },
+   {
+    "t": "Birne",
+    "pt": "lâmpada"
+   },
+   {
+    "t": "trage",
+    "pt": "levo"
+   },
+   {
+    "t": "Schublade",
+    "pt": "gaveta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde acontece a conversa?",
+    "o": [
+     "Numa loja de móveis",
+     "Na casa de Samuel",
+     "Numa feira de usados"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que falta na luminária?",
+    "o": [
+     "O fio",
+     "A lâmpada",
+     "O preço"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Samuel recusa a oferta final da vendedora?",
+    "o": [
+     "Ele já tem várias lâmpadas em casa",
+     "A lâmpada custa mais que a luminária",
+     "A luminária não funciona com lâmpada nova"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-04",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "cena",
+  "titulo": "Der Hut am Spiegel",
+  "titulo_pt": "O chapéu ao lado do espelho",
+  "lugar": "Aachen",
+  "nomes": [
+   "Leni"
+  ],
+  "vozes": {
+   "Leni": "f",
+   "Frau": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Leni ist in einem kleinen Hutladen in Aachen.",
+      "Leni está numa pequena chapelaria em Aachen."
+     ],
+     [
+      "Neben dem Spiegel liegt ein grüner Hut.",
+      "Ao lado do espelho há um chapéu verde."
+     ],
+     [
+      "Er hat ein schmales braunes Band.",
+      "Ele tem uma fita marrom estreita."
+     ],
+     [
+      "Leni setzt ihn auf.",
+      "Leni o põe na cabeça."
+     ],
+     [
+      "Er passt wunderbar.",
+      "Fica uma maravilha."
+     ],
+     [
+      "Sie sieht sich von links und von rechts an.",
+      "Ela se olha pela esquerda e pela direita."
+     ],
+     [
+      "Einen Preis findet sie nicht.",
+      "Preço ela não encontra."
+     ]
+    ]
+   },
+   {
+    "q": "Leni",
+    "f": [
+     [
+      "Entschuldigung, was kostet dieser Hut?",
+      "Com licença, quanto custa este chapéu?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Eine ältere Frau dreht sich um.",
+      "Uma senhora se vira."
+     ],
+     [
+      "Sie hat einen roten Hut auf dem Kopf.",
+      "Ela está com um chapéu vermelho na cabeça."
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Der ist nicht zu verkaufen.",
+      "Esse não está à venda."
+     ],
+     [
+      "Das ist meiner.",
+      "É o meu."
+     ],
+     [
+      "Ich probiere nur den roten an.",
+      "Só estou experimentando o vermelho."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Leni wird rot wie der andere Hut.",
+      "Leni fica vermelha como o outro chapéu."
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Aber er steht Ihnen besser als mir.",
+      "Mas fica melhor em você do que em mim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Spiegel",
+    "pt": "espelho"
+   },
+   {
+    "t": "Band",
+    "pt": "fita"
+   },
+   {
+    "t": "setzt",
+    "pt": "põe"
+   },
+   {
+    "t": "steht",
+    "pt": "fica bem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que tipo de loja é essa?",
+    "o": [
+     "Uma loja de espelhos",
+     "Uma loja de chapéus",
+     "Um brechó de sapatos"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a Leni não encontra no chapéu verde?",
+    "o": [
+     "A fita",
+     "O tamanho",
+     "O preço"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que não há preço no chapéu verde?",
+    "o": [
+     "Ele é de outra cliente, não da loja",
+     "A loja está dando o chapéu de brinde",
+     "A senhora ainda vai marcar o valor"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-05",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "relato",
+  "titulo": "Die Lederhose",
+  "titulo_pt": "A calça de couro",
+  "lugar": "Passau",
+  "nomes": [
+   "Nikolaus"
+  ],
+  "vozes": {
+   "Verkäuferin": "f",
+   "Nikolaus": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Nikolaus braucht eine Lederhose für eine Hochzeit.",
+      "Nikolaus precisa de uma calça de couro para um casamento."
+     ],
+     [
+      "Im Geschäft in Passau kostet eine neue dreihundert Euro.",
+      "Na loja em Passau, uma nova custa trezentos euros."
+     ],
+     [
+      "Das ist viel Geld für einen Tag.",
+      "É muito dinheiro para um dia só."
+     ]
+    ]
+   },
+   {
+    "q": "Nikolaus",
+    "f": [
+     [
+      "Haben Sie etwas Billigeres?",
+      "Tem alguma coisa mais barata?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Verkäuferin geht nach hinten.",
+      "A vendedora vai lá para o fundo."
+     ],
+     [
+      "Sie bringt eine gebrauchte Hose für achtzig Euro.",
+      "Ela traz uma calça usada por oitenta euros."
+     ],
+     [
+      "Die Hose ist weich und dunkel.",
+      "A calça é macia e escura."
+     ],
+     [
+      "Nikolaus zieht sie an.",
+      "Nikolaus a veste."
+     ],
+     [
+      "Sie ist viel zu weit und fällt sofort.",
+      "Está larga demais e cai na mesma hora."
+     ]
+    ]
+   },
+   {
+    "q": "Nikolaus",
+    "f": [
+     [
+      "In der Kirche muss ich oft aufstehen!",
+      "Na igreja eu vou ter que me levantar várias vezes!"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäuferin",
+    "f": [
+     [
+      "Dann nehmen Sie Hosenträger dazu.",
+      "Então leve também um suspensório."
+     ],
+     [
+      "Die kosten nur zwölf Euro.",
+      "Custa só doze euros."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er kauft beides und geht zufrieden zum Bus.",
+      "Ele compra os dois e vai satisfeito para o ônibus."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Lederhose",
+    "pt": "calça de couro"
+   },
+   {
+    "t": "gebrauchte",
+    "pt": "usada"
+   },
+   {
+    "t": "weit",
+    "pt": "larga"
+   },
+   {
+    "t": "Hosenträger",
+    "pt": "suspensório"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que o Nikolaus quer a calça?",
+    "o": [
+     "Para um casamento",
+     "Para trabalhar na loja",
+     "Para uma festa de cerveja"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa a calça usada?",
+    "o": [
+     "Trezentos euros",
+     "Doze euros",
+     "Oitenta euros"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ele resolve o problema da calça larga?",
+    "o": [
+     "Compra a calça nova, mais cara",
+     "Leva um suspensório junto",
+     "Manda apertar na própria loja"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-06",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "mensagem",
+  "titulo": "Blau oder braun?",
+  "titulo_pt": "Azul ou marrom?",
+  "lugar": "Weimar",
+  "nomes": [
+   "Karin",
+   "Lars"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Lars, ich brauche deine Hilfe!",
+      "Lars, preciso da sua ajuda!"
+     ],
+     [
+      "Ich bin im Schuhladen in Weimar.",
+      "Estou na sapataria, em Weimar."
+     ],
+     [
+      "Es gibt zwei Paar Schuhe für mich.",
+      "Há dois pares de sapato para mim."
+     ],
+     [
+      "Die blauen kosten sechzig Euro und sind sehr bequem.",
+      "Os azuis custam sessenta euros e são muito confortáveis."
+     ],
+     [
+      "Die braunen kosten fünfundsiebzig.",
+      "Os marrons custam setenta e cinco."
+     ],
+     [
+      "Sie drücken ein bisschen, aber sie sehen toll aus.",
+      "Apertam um pouco, mas são lindos."
+     ],
+     [
+      "Ich laufe mit einem blauen und einem braunen Schuh durch den Laden.",
+      "Estou andando pela loja com um sapato azul e um marrom."
+     ],
+     [
+      "Antworte bitte schnell, der Laden macht um sechs zu.",
+      "Responda rápido, por favor, a loja fecha às seis."
+     ],
+     [
+      "Es ist fünf vor sechs.",
+      "São cinco para as seis."
+     ],
+     [
+      "Lars?",
+      "Lars?"
+     ],
+     [
+      "Hallo?",
+      "Alô?"
+     ],
+     [
+      "Gut, dann nehme ich beide Paare.",
+      "Tá bom, então vou levar os dois pares."
+     ],
+     [
+      "Du bezahlst das Abendessen.",
+      "O jantar é você que paga."
+     ],
+     [
+      "Deine Karin",
+      "Sua Karin"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "bequem",
+    "pt": "confortáveis"
+   },
+   {
+    "t": "drücken",
+    "pt": "apertam"
+   },
+   {
+    "t": "Paar",
+    "pt": "par"
+   },
+   {
+    "t": "macht um sechs zu",
+    "pt": "fecha às seis"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é a mensagem?",
+    "o": [
+     "Um convite para jantar fora",
+     "Uma dúvida na hora de comprar sapatos",
+     "Um sapato que veio com defeito"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quais sapatos são mais confortáveis?",
+    "o": [
+     "Os azuis",
+     "Os marrons",
+     "Os dois iguais"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Karin leva os dois pares?",
+    "o": [
+     "Lars manda uma mensagem pedindo os dois",
+     "O segundo par sai de graça às seis",
+     "A loja vai fechar e Lars não responde"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-07",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "aviso",
+  "titulo": "Jeans nach Gewicht",
+  "titulo_pt": "Jeans por peso",
+  "lugar": "Berlin",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bei uns kaufen Sie Jeans nach Gewicht.",
+      "Aqui você compra jeans por peso."
+     ],
+     [
+      "Ein Kilo kostet fünfundzwanzig Euro.",
+      "O quilo custa vinte e cinco euros."
+     ],
+     [
+      "Suchen Sie in den Kisten nach Ihrer Größe.",
+      "Procure o seu número nas caixas."
+     ],
+     [
+      "Blau ist links, Schwarz ist rechts.",
+      "Azul fica à esquerda, preto à direita."
+     ],
+     [
+      "Sie können alles anprobieren.",
+      "Pode experimentar tudo."
+     ],
+     [
+      "Die Kabinen sind hinter dem grünen Vorhang.",
+      "Os provadores ficam atrás da cortina verde."
+     ],
+     [
+      "Legen Sie die Hose dann auf die Waage an der Kasse.",
+      "Depois coloque a calça na balança do caixa."
+     ],
+     [
+      "Bitte wiegen Sie die Hose ohne Handy und Schlüssel.",
+      "Por favor, pese a calça sem celular nem chaves."
+     ],
+     [
+      "Sie bezahlen sonst auch für Ihre Schlüssel!",
+      "Senão você paga também pelas chaves!"
+     ],
+     [
+      "Und bitte ziehen Sie vorher Ihre eigene Hose wieder an.",
+      "E, antes disso, vista de novo a sua própria calça, por favor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Gewicht",
+    "pt": "peso"
+   },
+   {
+    "t": "Waage",
+    "pt": "balança"
+   },
+   {
+    "t": "Vorhang",
+    "pt": "cortina"
+   },
+   {
+    "t": "Kisten",
+    "pt": "caixas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como as calças são vendidas nessa loja?",
+    "o": [
+     "Por tamanho",
+     "Em pares",
+     "Por quilo"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa um quilo?",
+    "o": [
+     "Quinze euros",
+     "Vinte e cinco euros",
+     "Trinta e cinco euros"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que se deve tirar o celular antes de pesar?",
+    "o": [
+     "O peso a mais aumenta o preço",
+     "A balança quebra com aparelhos",
+     "Os provadores não têm cortina"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "loja-a1-08",
+  "nivel": "A1",
+  "tema": "comida-e-compras",
+  "capacidade": "loja",
+  "genero": "descricao",
+  "titulo": "Tausend Knöpfe",
+  "titulo_pt": "Mil botões",
+  "lugar": "Flensburg",
+  "nomes": [
+   "Adelheid"
+  ],
+  "vozes": {
+   "Kundin": "f",
+   "Adelheid": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In einer engen Straße in Flensburg ist ein winziger Laden.",
+      "Numa rua estreita de Flensburg há uma lojinha minúscula."
+     ],
+     [
+      "Frau Adelheid verkauft hier nur Knöpfe.",
+      "A dona Adelheid só vende botões aqui."
+     ],
+     [
+      "Sie liegen in hundert kleinen Schubladen.",
+      "Eles ficam em cem gavetinhas."
+     ],
+     [
+      "Es gibt runde, eckige, goldene und welche aus Holz.",
+      "Há redondos, quadrados, dourados e alguns de madeira."
+     ],
+     [
+      "Eine Kundin kommt mit einem blauen Mantel.",
+      "Uma cliente chega com um casaco azul."
+     ],
+     [
+      "Ein Knopf fehlt.",
+      "Falta um botão."
+     ],
+     [
+      "Adelheid setzt ihre Brille auf und sucht.",
+      "Adelheid põe os óculos e procura."
+     ],
+     [
+      "Sie öffnet acht Schubladen.",
+      "Ela abre oito gavetas."
+     ],
+     [
+      "In der neunten liegt genau der richtige.",
+      "Na nona está exatamente o certo."
+     ]
+    ]
+   },
+   {
+    "q": "Kundin",
+    "f": [
+     [
+      "Was bekommen Sie von mir?",
+      "Quanto lhe devo?"
+     ]
+    ]
+   },
+   {
+    "q": "Adelheid",
+    "f": [
+     [
+      "Ein einziger Knopf kostet nichts.",
+      "Um botão só não custa nada."
+     ],
+     [
+      "Aber Sie trinken noch einen Kaffee mit mir.",
+      "Mas você toma um café comigo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Kundin sieht auf die Uhr und setzt sich dann doch.",
+      "A cliente olha o relógio e acaba se sentando."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Knöpfe",
+    "pt": "botões"
+   },
+   {
+    "t": "Schubladen",
+    "pt": "gavetas"
+   },
+   {
+    "t": "Mantel",
+    "pt": "casaco"
+   },
+   {
+    "t": "fehlt",
+    "pt": "falta"
+   },
+   {
+    "t": "eckige",
+    "pt": "quadrados"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que tipo de loja é essa?",
+    "o": [
+     "Um ateliê que faz casacos",
+     "Uma loja que só vende botões",
+     "Um café com gavetas antigas"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o problema da cliente?",
+    "o": [
+     "Ela perdeu os óculos",
+     "O casaco ficou grande",
+     "O casaco está sem um botão"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Adelheid quer em troca do botão?",
+    "o": [
+     "Um pouco de companhia",
+     "Uma moeda dourada",
+     "Outro botão de madeira"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ }
+]

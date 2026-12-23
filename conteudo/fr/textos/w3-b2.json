@@ -1,6 +1,763 @@
 [
- {"id":"reclamacao-b2-01","nivel":"B2","tema":"comida-e-compras","capacidade":"reclamacao","genero":"carta","titulo":"Livraison au mauvais étage","titulo_pt":"Entrega no andar errado","lugar":"Paris","nomes":["Adèle"],"vozes":{},"paragrafos":[{"f":[["Monsieur le responsable,","Senhor responsável,"],["le mardi 4 mars, vos livreurs devaient m’apporter un réfrigérateur, commandé et payé trois semaines plus tôt.","na terça-feira, 4 de março, seus entregadores deviam me trazer uma geladeira, encomendada e paga três semanas antes."],["La livraison était prévue entre huit heures et midi, et j’avais pris une demi-journée de congé.","A entrega estava marcada entre oito e meio-dia, e eu tinha tirado meio dia de folga."],["Personne n’a sonné.","Ninguém tocou a campainha."],["À dix-huit heures, en descendant les poubelles, j’ai découvert que l’appareil avait été livré au deuxième étage, chez monsieur Petit, alors que j’habite au cinquième.","Às seis da tarde, ao descer com o lixo, descobri que o aparelho tinha sido entregue no segundo andar, na casa do seu Petit, sendo que eu moro no quinto."],["Monsieur Petit, qui ne l’avait pas commandé, a signé le bon sans le lire.","O seu Petit, que não tinha encomendado nada, assinou o recibo sem ler."],["La porte du réfrigérateur est par ailleurs enfoncée sur une bonne vingtaine de centimètres.","A porta da geladeira, além disso, está amassada numa extensão de uns bons vinte centímetros."],["J’ai appelé votre service client trois fois.","Liguei três vezes para o atendimento de vocês."],["On m’a d’abord répondu que, selon l’ordinateur, j’avais bien reçu ma commande, puis on m’a proposé de la monter moi-même.","Primeiro me responderam que, segundo o computador, eu tinha recebido o pedido; depois sugeriram que eu mesma o levasse para cima."],["Il n’y a pas d’ascenseur dans l’immeuble, et je ne compte pas porter soixante kilos dans un escalier.","O prédio não tem elevador, e não pretendo carregar sessenta quilos escada acima."],["Je vous demande donc le remplacement de l’appareil abîmé par un neuf, livré à mon étage, avant le vendredi 14 mars.","Peço, portanto, a troca do aparelho danificado por um novo, entregue no meu andar, até sexta-feira, 14 de março."],["Je demande également le remboursement des frais de livraison, soit trente-neuf euros, puisque le service payé n’a pas été rendu.","Peço também o reembolso do frete, ou seja, trinta e nove euros, já que o serviço pago não foi prestado."],["Passé ce délai, j’annulerai la commande et je saisirai le médiateur de la consommation.","Vencido esse prazo, vou cancelar o pedido e acionar o mediador de consumo."],["Il y a une dernière raison d’agir vite.","Há um último motivo para agir depressa."],["Monsieur Petit trouve que ce réfrigérateur, même cabossé, est bien meilleur que le sien.","O seu Petit acha que essa geladeira, mesmo amassada, é bem melhor que a dele."],["Hier soir, il y avait déjà rangé son beurre, deux yaourts et un poulet.","Ontem à noite, já tinha guardado nela a manteiga, dois iogurtes e um frango."],["S’il y met aussi le contenu de son congélateur, je crains que nous ne puissions plus le faire sortir.","Se ele puser lá também o que tem no congelador, temo que não consigamos mais tirá-la de lá."],["Veuillez agréer, Monsieur, l’expression de mes salutations distinguées.","Atenciosamente, com os meus cumprimentos."],["Adèle Marchand","Adèle Marchand"]]}],"palavras":[{"t":"livreurs","pt":"entregadores"},{"t":"enfoncée","pt":"amassada"},{"t":"remplacement","pt":"troca"},{"t":"frais de livraison","pt":"frete"},{"t":"délai","pt":"prazo"},{"t":"cabossé","pt":"amassado"}],"perguntas":[{"tipo":"assunto","q":"Pourquoi Adèle écrit-elle ?","o":["Une livraison s’est très mal passée","Son voisin refuse de payer son loyer","Elle veut annuler un abonnement d’électricité"],"c":0,"onde":1},{"tipo":"detalhe","q":"Qu’exige-t-elle, entre autres ?","o":["Qu’on lui prête un ascenseur","Un appareil neuf livré chez elle avant une date précise","Un bon d’achat de soixante euros"],"c":1,"onde":10},{"tipo":"conclusao","q":"Pourquoi la fin ajoute-t-elle de l’urgence ?","o":["Le voisin menace de porter plainte","La porte du réfrigérateur ne ferme plus","Le voisin commence à s’approprier l’appareil"],"c":2,"onde":16}]},
- {"id":"reclamacao-b2-02","nivel":"B2","tema":"comida-e-compras","capacidade":"reclamacao","genero":"dialogo","titulo":"Quarante couverts","titulo_pt":"Quarenta pratos","lugar":"Toulouse","nomes":["Danielle"],"vozes":{"Danielle":"f","traiteur":"m"},"paragrafos":[{"q":"Danielle","f":[["Monsieur, je viens au sujet du déjeuner de samedi, pour les quarante ans de l’association.","Senhor, vim por causa do almoço de sábado, dos quarenta anos da associação."]]},{"q":"traiteur","f":[["Ah, madame ! Tout s’est bien passé, j’espère ?","Ah, minha senhora! Correu tudo bem, espero?"]]},{"q":"Danielle","f":[["J’avais commandé quarante cassoulets.","Eu tinha encomendado quarenta cassoulets."],["Vous avez livré quarante gratins de courgettes.","O senhor entregou quarenta gratinados de abobrinha."]]},{"q":"traiteur","f":[["Il y a eu une confusion avec un club de yoga.","Houve uma troca com um clube de ioga."]]},{"q":"Danielle","f":[["Je m’en doute, parce que le club de yoga a appelé notre président pour se plaindre du canard.","Imagino, porque o clube de ioga ligou para o nosso presidente para reclamar do pato."]]},{"q":"traiteur","f":[["Vous avez tout de même mangé ?","Mas os senhores comeram, pelo menos?"]]},{"q":"Danielle","f":[["Nos membres ont entre soixante et quatre-vingt-dix ans et viennent presque tous de Castelnaudary.","Nossos sócios têm entre sessenta e noventa anos e quase todos são de Castelnaudary."],["Certains ont cru à une plaisanterie et ont attendu le vrai plat jusqu’à quinze heures.","Alguns acharam que era brincadeira e esperaram o prato de verdade até as três da tarde."]]},{"q":"traiteur","f":[["Je suis sincèrement désolé.","Sinto muitíssimo."],["Je peux vous offrir un bon de cent euros sur la prochaine commande.","Posso oferecer um vale de cem euros no próximo pedido."]]},{"q":"Danielle","f":[["Il n’y aura pas de prochaine commande si celle-ci n’est pas réglée.","Não vai haver próximo pedido se este não for resolvido."],["Je veux le remboursement des quarante repas, et par virement avant la fin du mois.","Quero o reembolso das quarenta refeições, por transferência, antes do fim do mês."]]},{"q":"traiteur","f":[["Les quarante ? Vos membres ont pourtant mangé les gratins, non ?","Das quarenta? Mas os sócios comeram os gratinados, não?"]]},{"q":"Danielle","f":[["Vingt-six. Les quatorze autres sont encore dans notre frigo.","Vinte e seis. Os outros catorze ainda estão na nossa geladeira."]]},{"q":"traiteur","f":[["Alors je rembourse tout et, pour me faire pardonner, je vous prépare un cassoulet dimanche, gratuitement.","Então devolvo tudo e, para me redimir, preparo um cassoulet no domingo, de graça."]]},{"q":"Danielle","f":[["Et les quatorze gratins ?","E os catorze gratinados?"]]},{"q":"traiteur","f":[["Je ne les reprends pas, la chaîne du froid, vous comprenez.","Não posso levar de volta, a cadeia de frio, a senhora entende."]]},{"q":"Danielle","f":[["Dans ce cas, j’accepte le remboursement et le cassoulet, et vous, vous venez dîner ce soir.","Nesse caso, aceito o reembolso e o cassoulet, e o senhor vem jantar hoje à noite."],["Il y en a quatorze, on commence à huit heures.","São catorze, começamos às oito."]]}],"palavras":[{"t":"gratins","pt":"gratinados"},{"t":"courgettes","pt":"abobrinhas"},{"t":"canard","pt":"pato"},{"t":"plaisanterie","pt":"brincadeira"},{"t":"virement","pt":"transferência"},{"t":"pardonner","pt":"perdoar"}],"perguntas":[{"tipo":"assunto","q":"De quoi se plaint Danielle ?","o":["Le mauvais plat a été livré à son association","Le repas est arrivé à quinze heures","Le prix a doublé sans prévenir"],"c":0,"onde":3},{"tipo":"detalhe","q":"Quelle solution refuse-t-elle au départ ?","o":["Un repas gratuit le dimanche","Une réduction sur une future commande","Un virement avant la fin du mois"],"c":1,"onde":11},{"tipo":"conclusao","q":"Pourquoi invite-t-elle le traiteur ce soir ?","o":["Pour fêter les quarante ans avec lui","Pour qu’il lui apprenne le cassoulet","Pour lui faire manger les plats qui restent"],"c":2,"onde":19}]},
- {"id":"negociar-b2-01","nivel":"B2","tema":"comida-e-compras","capacidade":"negociar","genero":"relato","titulo":"Le fauteuil vert","titulo_pt":"A poltrona verde","lugar":"Dijon","nomes":["Ignace"],"vozes":{},"paragrafos":[{"f":[["Le vide-greniers du boulevard fermait à six heures, et Ignace le savait : c’est à cinq heures et demie qu’on obtient les meilleurs prix.","O brechó de rua da avenida fechava às seis, e Ignace sabia: é às cinco e meia que se conseguem os melhores preços."],["Il avait repéré dès le matin un fauteuil vert, profond, affiché à soixante euros.","Desde manhã ele estava de olho numa poltrona verde, funda, com o preço de sessenta euros."],["La vendeuse, une dame d’environ soixante-dix ans, buvait son thé sans regarder personne.","A vendedora, uma senhora de uns setenta anos, tomava o seu chá sem olhar para ninguém."],["« Vingt euros », a-t-il proposé d’un air détaché, comme s’il lui rendait service.","“Vinte euros”, propôs ele com ar desinteressado, como quem faz um favor."],["« Soixante-dix », a-t-elle répondu.","“Setenta”, respondeu ela."],["Ignace a cru qu’elle avait mal entendu et a répété son chiffre plus fort.","Ignace achou que ela tinha ouvido mal e repetiu o valor mais alto."],["« J’avais très bien compris. Vous m’avez vexée, alors il monte. »","“Eu entendi muito bem. O senhor me ofendeu, então o preço sobe.”"],["Il a changé de stratégie.","Ele mudou de estratégia."],["Il a admiré le tissu, a parlé de son dos et a proposé quarante euros, avec un air sincèrement malheureux.","Elogiou o tecido, falou das costas e ofereceu quarenta euros, com um ar sinceramente sofrido."],["La dame a réfléchi en remuant son thé.","A senhora pensou enquanto mexia o chá."],["Ce fauteuil avait été celui de son mari, puis du chat, puis de personne.","Aquela poltrona tinha sido do marido dela, depois do gato, depois de ninguém."],["Elle ne voulait pas le remonter chez elle, mais elle ne voulait pas non plus le brader.","Ela não queria levá-la de volta para casa, mas também não queria entregá-la por qualquer preço."],["« Cinquante, et vous le prenez tout de suite. »","“Cinquenta, e o senhor leva agora.”"],["Ignace n’avait ni voiture ni remorque, et il habitait à vingt minutes à pied.","Ignace não tinha carro nem reboque e morava a vinte minutos a pé."],["Il a proposé cinquante-cinq euros si le petit-fils de la dame, qui pliait des tables à côté, l’aidait à le porter.","Ele ofereceu cinquenta e cinco euros se o neto da senhora, que dobrava mesas ali ao lado, ajudasse a carregar."],["« Soixante, et il le porte. Et vous restez déjeuner dimanche, parce que je voudrais bien savoir ce que mon fauteuil devient. »","“Sessenta, e ele carrega. E o senhor vem almoçar no domingo, porque quero saber que fim levou a minha poltrona.”"],["Il a payé soixante euros, c’est-à-dire le prix affiché le matin, et il est reparti en se demandant qui, au juste, avait gagné.","Ele pagou sessenta euros, ou seja, o preço marcado de manhã, e foi embora se perguntando quem, afinal, tinha ganhado."]]}],"palavras":[{"t":"vide-greniers","pt":"brechó de rua"},{"t":"repéré","pt":"ficado de olho"},{"t":"brader","pt":"vender barato demais"},{"t":"remorque","pt":"reboque"},{"t":"pliait","pt":"dobrava"},{"t":"fauteuil","pt":"poltrona"}],"perguntas":[{"tipo":"assunto","q":"Qu’est-ce qu’Ignace cherche à obtenir ?","o":["Un meuble à un prix plus bas","Un emploi au marché","Une table pliante pour dimanche"],"c":0,"onde":1},{"tipo":"detalhe","q":"Comment la vendeuse réagit-elle à la première offre ?","o":["Elle accepte sans lever les yeux","Elle demande davantage qu’au départ","Elle s’en va boire son thé ailleurs"],"c":1,"onde":4},{"tipo":"conclusao","q":"Qui a vraiment gagné, d’après le texte ?","o":["Ignace, qui a payé moitié prix","Le petit-fils, payé pour porter","Plutôt la dame, qui a obtenu son prix de départ et plus encore"],"c":2,"onde":15}]},
- {"id":"negociar-b2-02","nivel":"B2","tema":"comida-e-compras","capacidade":"negociar","genero":"entrevista","titulo":"Négocier le temps","titulo_pt":"Negociar o tempo","lugar":"Quimper","nomes":["Fanny"],"vozes":{"journaliste":"m","Fanny":"f"},"paragrafos":[{"q":"journaliste","f":[["Fanny, vous vendez du fromage sur les marchés de Quimper depuis quinze ans, et vous dites qu’il ne faut jamais marchander. Vraiment ?","Fanny, você vende queijo nas feiras de Quimper há quinze anos e diz que não se deve pechinchar nunca. É sério?"]]},{"q":"Fanny","f":[["Je dis qu’il ne faut pas marchander le prix d’un petit producteur.","Eu digo que não se deve pechinchar o preço de um pequeno produtor."],["Le délai, c’est autre chose.","O prazo é outra coisa."]]},{"q":"journaliste","f":[["Quelle différence ?","Qual é a diferença?"]]},{"q":"Fanny","f":[["Si je baisse mon prix de deux euros, ces deux euros sortent de la poche de la fermière et ils ne reviennent pas.","Se eu baixar o preço em dois euros, esses dois euros saem do bolso da produtora e não voltam."],["Si un restaurateur me demande de le payer dans quinze jours, je perds seulement un peu de sommeil.","Se o dono de um restaurante me pede para pagar em quinze dias, eu perco só um pouco de sono."]]},{"q":"journaliste","f":[["Vous n’avez jamais été trompée ?","Você nunca levou calote?"]]},{"q":"Fanny","f":[["Une fois, par un hôtel qui a fermé.","Uma vez, de um hotel que fechou."],["Depuis, je propose un accord : la moitié à la livraison, le reste à la fin du mois.","Desde então, proponho um acordo: metade na entrega, o resto no fim do mês."],["La plupart des gens acceptent, parce qu’un refus serait presque un aveu.","A maioria aceita, porque recusar seria quase uma confissão."]]},{"q":"journaliste","f":[["Et les clients qui n’osent rien demander ?","E os clientes que não têm coragem de pedir nada?"]]},{"q":"Fanny","f":[["Ce sont eux qui m’inquiètent.","São esses que me preocupam."],["Ils achètent moins, puis ils ne viennent plus, sans me dire pourquoi.","Compram menos, depois somem, sem me dizer por quê."],["Négocier, ce n’est pas être radin, c’est dire la vérité sur ce qu’on peut faire.","Negociar não é ser pão-duro, é dizer a verdade sobre o que se pode fazer."],["Quand on me dit : « Je peux vous payer vendredi », je sais à quoi m’attendre.","Quando me dizem: “Posso pagar na sexta”, sei o que esperar."],["Quand on se tait, je ne sais rien.","Quando se calam, não sei nada."]]},{"q":"journaliste","f":[["Dans ce cas, je vais suivre votre conseil : cette tomme, je peux vous la payer le mois prochain ?","Nesse caso, vou seguir o seu conselho: posso lhe pagar essa tomme no mês que vem?"]]},{"q":"Fanny","f":[["Pour vingt-quatre euros ? Avec votre carte de presse ?","Vinte e quatro euros? Com a sua credencial de imprensa?"]]},{"q":"journaliste","f":[["Vous venez de dire qu’il fallait oser.","Você acabou de dizer que é preciso ter coragem."]]},{"q":"Fanny","f":[["Oser, oui. Obtenir, ça se discute : douze aujourd’hui, douze vendredi, et vous écrivez mon nom sans faute.","Coragem, sim. Conseguir é outra conversa: doze hoje, doze na sexta, e você escreve o meu nome sem erro."]]}],"palavras":[{"t":"marchander","pt":"pechinchar"},{"t":"fermière","pt":"produtora rural"},{"t":"délai","pt":"prazo"},{"t":"aveu","pt":"confissão"},{"t":"radin","pt":"pão-duro"},{"t":"oser","pt":"ter coragem"}],"perguntas":[{"tipo":"assunto","q":"Quelle idée Fanny défend-elle ?","o":["Mieux vaut négocier la date que le prix","Il faut toujours payer comptant","Les journalistes paient moins cher"],"c":0,"onde":1},{"tipo":"detalhe","q":"Que fait-elle depuis l’affaire de l’hôtel ?","o":["Elle refuse de livrer les restaurants","Elle demande une partie de la somme dès la livraison","Elle baisse ses prix de deux euros"],"c":1,"onde":8},{"tipo":"conclusao","q":"Comment l’entretien finit-il ?","o":["Elle offre la tomme au journaliste","Elle refuse toute forme de crédit","Elle accepte un paiement en deux fois, avec ses conditions"],"c":2,"onde":19}]}
+ {
+  "id": "reclamacao-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "carta",
+  "titulo": "Livraison au mauvais étage",
+  "titulo_pt": "Entrega no andar errado",
+  "lugar": "Paris",
+  "nomes": [
+   "Adèle"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Monsieur le responsable,",
+      "Prezado responsável,"
+     ],
+     [
+      "le mardi 4 mars, vos livreurs devaient m'apporter un réfrigérateur, commandé et payé trois semaines plus tôt.",
+      "na terça-feira, 4 de março, seus entregadores deviam me trazer uma geladeira, encomendada e paga três semanas antes."
+     ],
+     [
+      "La livraison était prévue entre huit heures et midi, et j'avais pris une demi-journée de congé.",
+      "A entrega estava marcada entre oito e meio-dia, e eu tinha tirado meio dia de folga."
+     ],
+     [
+      "Personne n'a sonné.",
+      "Ninguém tocou a campainha."
+     ],
+     [
+      "À dix-huit heures, en descendant les poubelles, j'ai découvert que l'appareil avait été livré au deuxième étage, chez monsieur Petit, alors que j'habite au cinquième.",
+      "Às seis da tarde, ao descer com o lixo, descobri que o aparelho tinha sido entregue no segundo andar, na casa do seu Petit, sendo que eu moro no quinto."
+     ],
+     [
+      "Monsieur Petit, qui ne l'avait pas commandé, a signé le bon sans le lire.",
+      "O seu Petit, que não tinha encomendado nada, assinou o recibo sem ler."
+     ],
+     [
+      "La porte du réfrigérateur est par ailleurs enfoncée sur une bonne vingtaine de centimètres.",
+      "A porta da geladeira, além disso, está amassada numa extensão de uns bons vinte centímetros."
+     ],
+     [
+      "J'ai appelé votre service client trois fois.",
+      "Liguei três vezes para o atendimento de vocês."
+     ],
+     [
+      "On m'a d'abord répondu que, selon l'ordinateur, j'avais bien reçu ma commande, puis on m'a proposé de la monter moi-même.",
+      "Primeiro me responderam que, segundo o computador, eu tinha recebido o pedido; depois sugeriram que eu mesma o levasse para cima."
+     ],
+     [
+      "Il n'y a pas d'ascenseur dans l'immeuble, et je ne compte pas porter soixante kilos dans un escalier.",
+      "O prédio não tem elevador, e não pretendo carregar sessenta quilos escada acima."
+     ],
+     [
+      "Je vous demande donc le remplacement de l'appareil abîmé par un neuf, livré à mon étage, avant le vendredi 14 mars.",
+      "Peço, portanto, a troca do aparelho danificado por um novo, entregue no meu andar, até sexta-feira, 14 de março."
+     ],
+     [
+      "Je demande également le remboursement des frais de livraison, soit trente-neuf euros, puisque le service payé n'a pas été rendu.",
+      "Peço também o reembolso do frete, ou seja, trinta e nove euros, já que o serviço pago não foi prestado."
+     ],
+     [
+      "Passé ce délai, j'annulerai la commande et je saisirai le médiateur de la consommation.",
+      "Vencido esse prazo, vou cancelar o pedido e acionar o mediador de consumo."
+     ],
+     [
+      "Il y a une dernière raison d'agir vite.",
+      "Há um último motivo para agir depressa."
+     ],
+     [
+      "Monsieur Petit trouve que ce réfrigérateur, même cabossé, est bien meilleur que le sien.",
+      "O seu Petit acha que essa geladeira, mesmo amassada, é bem melhor que a dele."
+     ],
+     [
+      "Hier soir, il y avait déjà rangé son beurre, deux yaourts et un poulet.",
+      "Ontem à noite, já tinha guardado nela a manteiga, dois iogurtes e um frango."
+     ],
+     [
+      "S'il y met aussi le contenu de son congélateur, je crains que nous ne puissions plus le faire sortir.",
+      "Se ele puser lá também o que tem no congelador, temo que não consigamos mais tirá-la de lá."
+     ],
+     [
+      "Veuillez agréer, Monsieur, l'expression de mes salutations distinguées.",
+      "Atenciosamente,"
+     ],
+     [
+      "Adèle Marchand",
+      "Adèle Marchand"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "livreurs",
+    "pt": "entregadores"
+   },
+   {
+    "t": "enfoncée",
+    "pt": "amassada"
+   },
+   {
+    "t": "remplacement",
+    "pt": "troca"
+   },
+   {
+    "t": "frais de livraison",
+    "pt": "frete"
+   },
+   {
+    "t": "délai",
+    "pt": "prazo"
+   },
+   {
+    "t": "cabossé",
+    "pt": "amassado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pourquoi Adèle écrit-elle ?",
+    "o": [
+     "Une livraison s'est très mal passée",
+     "Son voisin refuse de payer son loyer",
+     "Elle veut annuler un abonnement d'électricité"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'exige-t-elle, entre autres ?",
+    "o": [
+     "Qu'on lui prête un ascenseur",
+     "Un appareil neuf livré chez elle avant une date précise",
+     "Un bon d'achat de soixante euros"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi la fin ajoute-t-elle de l'urgence ?",
+    "o": [
+     "Le voisin menace de porter plainte",
+     "La porte du réfrigérateur ne ferme plus",
+     "Le voisin commence à s'approprier l'appareil"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "reclamacao-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "dialogo",
+  "titulo": "Quarante couverts",
+  "titulo_pt": "Quarenta pratos",
+  "lugar": "Toulouse",
+  "nomes": [
+   "Danielle"
+  ],
+  "vozes": {
+   "Danielle": "f",
+   "traiteur": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Monsieur, je viens au sujet du déjeuner de samedi, pour les quarante ans de l'association.",
+      "Senhor, vim por causa do almoço de sábado, dos quarenta anos da associação."
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Ah, madame ! Tout s'est bien passé, j'espère ?",
+      "Ah, senhora! Correu tudo bem, espero?"
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "J'avais commandé quarante cassoulets.",
+      "Eu tinha encomendado quarenta cassoulets."
+     ],
+     [
+      "Vous avez livré quarante gratins de courgettes.",
+      "O senhor entregou quarenta gratinados de abobrinha."
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Il y a eu une confusion avec un club de yoga.",
+      "Houve uma troca com um clube de ioga."
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Je m'en doute, parce que le club de yoga a appelé notre président pour se plaindre du canard.",
+      "Imagino, porque o clube de ioga ligou para o nosso presidente para reclamar do pato."
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Vous avez tout de même mangé ?",
+      "Mas vocês comeram, pelo menos?"
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Nos membres ont entre soixante et quatre-vingt-dix ans et viennent presque tous de Castelnaudary.",
+      "Nossos sócios têm entre sessenta e noventa anos e quase todos são de Castelnaudary."
+     ],
+     [
+      "Certains ont cru à une plaisanterie et ont attendu le vrai plat jusqu'à quinze heures.",
+      "Alguns acharam que era brincadeira e esperaram o prato de verdade até as três da tarde."
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Je suis sincèrement désolé.",
+      "Sinto muitíssimo."
+     ],
+     [
+      "Je peux vous offrir un bon de cent euros sur la prochaine commande.",
+      "Posso oferecer um vale de cem euros no próximo pedido."
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Il n'y aura pas de prochaine commande si celle-ci n'est pas réglée.",
+      "Não vai haver próximo pedido se este não for resolvido."
+     ],
+     [
+      "Je veux le remboursement des quarante repas, et par virement avant la fin du mois.",
+      "Quero o reembolso das quarenta refeições, por transferência, antes do fim do mês."
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Les quarante ? Vos membres ont pourtant mangé les gratins, non ?",
+      "Das quarenta? Mas os sócios comeram os gratinados, não?"
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Vingt-six. Les quatorze autres sont encore dans notre frigo.",
+      "Vinte e seis. Os outros catorze ainda estão na nossa geladeira."
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Alors je rembourse tout et, pour me faire pardonner, je vous prépare un cassoulet dimanche, gratuitement.",
+      "Então devolvo tudo e, para me redimir, preparo um cassoulet no domingo, de graça."
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Et les quatorze gratins ?",
+      "E os catorze gratinados?"
+     ]
+    ]
+   },
+   {
+    "q": "traiteur",
+    "f": [
+     [
+      "Je ne les reprends pas, la chaîne du froid, vous comprenez.",
+      "Não posso levar de volta, a cadeia de frio, a senhora entende."
+     ]
+    ]
+   },
+   {
+    "q": "Danielle",
+    "f": [
+     [
+      "Dans ce cas, j'accepte le remboursement et le cassoulet, et vous, vous venez dîner ce soir.",
+      "Nesse caso, aceito o reembolso e o cassoulet, e o senhor vem jantar hoje à noite."
+     ],
+     [
+      "Il y en a quatorze, on commence à huit heures.",
+      "São catorze, começamos às oito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gratins",
+    "pt": "gratinados"
+   },
+   {
+    "t": "courgettes",
+    "pt": "abobrinhas"
+   },
+   {
+    "t": "canard",
+    "pt": "pato"
+   },
+   {
+    "t": "plaisanterie",
+    "pt": "brincadeira"
+   },
+   {
+    "t": "virement",
+    "pt": "transferência"
+   },
+   {
+    "t": "me faire pardonner",
+    "pt": "me redimir"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi se plaint Danielle ?",
+    "o": [
+     "Le mauvais plat a été livré à son association",
+     "Le repas est arrivé à quinze heures",
+     "Le prix a doublé sans prévenir"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quelle solution refuse-t-elle au départ ?",
+    "o": [
+     "Un repas gratuit le dimanche",
+     "Une réduction sur une future commande",
+     "Un virement avant la fin du mois"
+    ],
+    "c": 1,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi invite-t-elle le traiteur ce soir ?",
+    "o": [
+     "Pour fêter les quarante ans avec lui",
+     "Pour qu'il lui apprenne le cassoulet",
+     "Pour lui faire manger les plats qui restent"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "relato",
+  "titulo": "Le fauteuil vert",
+  "titulo_pt": "A poltrona verde",
+  "lugar": "Dijon",
+  "nomes": [
+   "Ignace"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Le vide-greniers du boulevard fermait à six heures, et Ignace le savait : c'est à cinq heures et demie qu'on obtient les meilleurs prix.",
+      "O brechó de rua da avenida fechava às seis, e Ignace sabia: é às cinco e meia que se conseguem os melhores preços."
+     ],
+     [
+      "Il avait repéré dès le matin un fauteuil vert, profond, affiché à soixante euros.",
+      "Desde manhã ele estava de olho numa poltrona verde, funda, com o preço de sessenta euros."
+     ],
+     [
+      "La vendeuse, une dame d'environ soixante-dix ans, buvait son thé sans regarder personne.",
+      "A vendedora, uma senhora de uns setenta anos, tomava o seu chá sem olhar para ninguém."
+     ],
+     [
+      "“Vingt euros”, a-t-il proposé d'un air détaché, comme s'il lui rendait service.",
+      "“Vinte euros”, propôs ele com ar desinteressado, como quem faz um favor."
+     ],
+     [
+      "“Soixante-dix”, a-t-elle répondu.",
+      "“Setenta”, respondeu ela."
+     ],
+     [
+      "Ignace a cru qu'elle avait mal entendu et a répété son chiffre plus fort.",
+      "Ignace achou que ela tinha ouvido mal e repetiu o valor mais alto."
+     ],
+     [
+      "“J'avais très bien compris. Vous m'avez vexée, alors il monte.”",
+      "“Eu entendi muito bem. O senhor me ofendeu, então o preço sobe.”"
+     ],
+     [
+      "Il a changé de stratégie.",
+      "Ele mudou de estratégia."
+     ],
+     [
+      "Il a admiré le tissu, a parlé de son dos et a proposé quarante euros, avec un air sincèrement malheureux.",
+      "Elogiou o tecido, falou das costas e ofereceu quarenta euros, com um ar sinceramente sofrido."
+     ],
+     [
+      "La dame a réfléchi en remuant son thé.",
+      "A senhora pensou enquanto mexia o chá."
+     ],
+     [
+      "Ce fauteuil avait été celui de son mari, puis du chat, puis de personne.",
+      "Aquela poltrona tinha sido do marido dela, depois do gato, depois de ninguém."
+     ],
+     [
+      "Elle ne voulait pas le remonter chez elle, mais elle ne voulait pas non plus le brader.",
+      "Ela não queria levá-la de volta para casa, mas também não queria entregá-la por qualquer preço."
+     ],
+     [
+      "“Cinquante, et vous le prenez tout de suite.”",
+      "“Cinquenta, e o senhor leva agora.”"
+     ],
+     [
+      "Ignace n'avait ni voiture ni remorque, et il habitait à vingt minutes à pied.",
+      "Ignace não tinha carro nem reboque e morava a vinte minutos a pé."
+     ],
+     [
+      "Il a proposé cinquante-cinq euros si le petit-fils de la dame, qui pliait des tables à côté, l'aidait à le porter.",
+      "Ele ofereceu cinquenta e cinco euros se o neto da senhora, que dobrava mesas ali ao lado, ajudasse a carregar."
+     ],
+     [
+      "“Soixante, et il le porte. Et vous restez déjeuner dimanche, parce que je voudrais bien savoir ce que mon fauteuil devient.”",
+      "“Sessenta, e ele carrega. E o senhor vem almoçar no domingo, porque quero saber que fim levou a minha poltrona.”"
+     ],
+     [
+      "Il a payé soixante euros, c'est-à-dire le prix affiché le matin, et il est reparti en se demandant qui, au juste, avait gagné.",
+      "Ele pagou sessenta euros, ou seja, o preço marcado de manhã, e foi embora se perguntando quem, afinal, tinha ganhado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vide-greniers",
+    "pt": "brechó de rua"
+   },
+   {
+    "t": "repéré",
+    "pt": "notado"
+   },
+   {
+    "t": "brader",
+    "pt": "vender barato demais"
+   },
+   {
+    "t": "remorque",
+    "pt": "reboque"
+   },
+   {
+    "t": "pliait",
+    "pt": "dobrava"
+   },
+   {
+    "t": "fauteuil",
+    "pt": "poltrona"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-ce qu'Ignace cherche à obtenir ?",
+    "o": [
+     "Un meuble à un prix plus bas",
+     "Un emploi au marché",
+     "Une table pliante pour dimanche"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment la vendeuse réagit-elle à la première offre ?",
+    "o": [
+     "Elle accepte sans lever les yeux",
+     "Elle demande davantage qu'au départ",
+     "Elle s'en va boire son thé ailleurs"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qui a vraiment gagné, d'après le texte ?",
+    "o": [
+     "Ignace, qui a payé moitié prix",
+     "Le petit-fils, payé pour porter",
+     "Plutôt la dame, qui a obtenu son prix de départ et plus encore"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "entrevista",
+  "titulo": "Négocier le temps",
+  "titulo_pt": "Negociar o tempo",
+  "lugar": "Quimper",
+  "nomes": [
+   "Fanny"
+  ],
+  "vozes": {
+   "journaliste": "m",
+   "Fanny": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Fanny, vous vendez du fromage sur les marchés de Quimper depuis quinze ans, et vous dites qu'il ne faut jamais marchander. Vraiment ?",
+      "Fanny, você vende queijo nas feiras de Quimper há quinze anos e diz que não se deve pechinchar nunca. É sério?"
+     ]
+    ]
+   },
+   {
+    "q": "Fanny",
+    "f": [
+     [
+      "Je dis qu'il ne faut pas marchander le prix d'un petit producteur.",
+      "Eu digo que não se deve pechinchar o preço de um pequeno produtor."
+     ],
+     [
+      "Le délai, c'est autre chose.",
+      "O prazo é outra coisa."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Quelle différence ?",
+      "Qual é a diferença?"
+     ]
+    ]
+   },
+   {
+    "q": "Fanny",
+    "f": [
+     [
+      "Si je baisse mon prix de deux euros, ces deux euros sortent de la poche de la fermière et ils ne reviennent pas.",
+      "Se eu baixar o preço em dois euros, esses dois euros saem do bolso da produtora e não voltam."
+     ],
+     [
+      "Si un restaurateur me demande de le payer dans quinze jours, je perds seulement un peu de sommeil.",
+      "Se o dono de um restaurante me pede para pagar em quinze dias, eu perco só um pouco de sono."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Vous n'avez jamais été trompée ?",
+      "Você nunca levou calote?"
+     ]
+    ]
+   },
+   {
+    "q": "Fanny",
+    "f": [
+     [
+      "Une fois, par un hôtel qui a fermé.",
+      "Uma vez, de um hotel que fechou."
+     ],
+     [
+      "Depuis, je propose un accord : la moitié à la livraison, le reste à la fin du mois.",
+      "Desde então, proponho um acordo: metade na entrega, o resto no fim do mês."
+     ],
+     [
+      "La plupart des gens acceptent, parce qu'un refus serait presque un aveu.",
+      "A maioria aceita, porque recusar seria quase uma confissão."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et les clients qui n'osent rien demander ?",
+      "E os clientes que não têm coragem de pedir nada?"
+     ]
+    ]
+   },
+   {
+    "q": "Fanny",
+    "f": [
+     [
+      "Ce sont eux qui m'inquiètent.",
+      "São esses que me preocupam."
+     ],
+     [
+      "Ils achètent moins, puis ils ne viennent plus, sans me dire pourquoi.",
+      "Compram menos, depois somem, sem me dizer por quê."
+     ],
+     [
+      "Négocier, ce n'est pas être radin, c'est dire la vérité sur ce qu'on peut faire.",
+      "Negociar não é ser pão-duro, é dizer a verdade sobre o que se pode fazer."
+     ],
+     [
+      "Quand on me dit : “Je peux vous payer vendredi”, je sais à quoi m'attendre.",
+      "Quando me dizem: “Posso pagar na sexta”, sei o que esperar."
+     ],
+     [
+      "Quand on se tait, je ne sais rien.",
+      "Quando se calam, não sei nada."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Dans ce cas, je vais suivre votre conseil : cette tomme, je peux vous la payer le mois prochain ?",
+      "Nesse caso, vou seguir o seu conselho: posso lhe pagar essa tomme no mês que vem?"
+     ]
+    ]
+   },
+   {
+    "q": "Fanny",
+    "f": [
+     [
+      "Pour vingt-quatre euros ? Avec votre carte de presse ?",
+      "Vinte e quatro euros? Com a sua credencial de imprensa?"
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Vous venez de dire qu'il fallait oser.",
+      "Você acabou de dizer que é preciso ter coragem."
+     ]
+    ]
+   },
+   {
+    "q": "Fanny",
+    "f": [
+     [
+      "Oser, oui. Obtenir, ça se discute : douze aujourd'hui, douze vendredi, et vous écrivez mon nom sans faute.",
+      "Coragem, sim. Conseguir é outra conversa: doze hoje, doze na sexta, e você escreve o meu nome sem erro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "marchander",
+    "pt": "pechinchar"
+   },
+   {
+    "t": "fermière",
+    "pt": "produtora rural"
+   },
+   {
+    "t": "délai",
+    "pt": "prazo"
+   },
+   {
+    "t": "aveu",
+    "pt": "confissão"
+   },
+   {
+    "t": "radin",
+    "pt": "pão-duro"
+   },
+   {
+    "t": "oser",
+    "pt": "ter coragem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quelle idée Fanny défend-elle ?",
+    "o": [
+     "Mieux vaut négocier la date que le prix",
+     "Il faut toujours payer comptant",
+     "Les journalistes paient moins cher"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que fait-elle depuis l'affaire de l'hôtel ?",
+    "o": [
+     "Elle refuse de livrer les restaurants",
+     "Elle demande une partie de la somme dès la livraison",
+     "Elle baisse ses prix de deux euros"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Comment l'entretien finit-il ?",
+    "o": [
+     "Elle offre la tomme au journaliste",
+     "Elle refuse toute forme de crédit",
+     "Elle accepte un paiement en deux fois, avec ses conditions"
+    ],
+    "c": 2,
+    "onde": 19
+   }
+  ]
+ }
 ]

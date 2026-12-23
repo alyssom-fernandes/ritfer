@@ -1,0 +1,708 @@
+[
+ {
+  "id": "argumentar-b2-01",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "carta",
+  "titulo": "Eine Bank ist kein Luxus",
+  "titulo_pt": "Um banco não é luxo",
+  "lugar": "Münster",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "An die Redaktion, zu Ihrem Bericht über den neuen Vorplatz am Supermarkt.",
+      "À redação, sobre a reportagem a respeito da nova área na frente do supermercado."
+     ],
+     [
+      "Sie schreiben, die alte Bank solle weichen, damit zwölf zusätzliche Fahrradbügel Platz finden.",
+      "Vocês escrevem que o banco antigo vai sair para dar lugar a doze suportes de bicicleta a mais."
+     ],
+     [
+      "Ich halte das für einen Fehler, und ich sage das als jemand, der jeden Tag mit dem Rad einkauft.",
+      "Acho isso um erro, e digo como alguém que vai às compras de bicicleta todo dia."
+     ],
+     [
+      "Ihr Bericht nennt die Bank „kaum genutzt“.",
+      "A reportagem diz que o banco é “pouco usado”."
+     ],
+     [
+      "Ich habe deshalb an drei Vormittagen nachgezählt: Zwischen neun und zwölf saßen dort im Schnitt siebzehn Menschen.",
+      "Por isso fui contar em três manhãs: entre nove e meio-dia, sentaram ali em média dezessete pessoas."
+     ],
+     [
+      "Darunter waren ein Mann, der auf halbem Weg verschnaufen muss, eine Mutter mit Zwillingen und zwei Schüler, die dort Vokabeln lernten.",
+      "Entre elas havia um homem que precisa recuperar o fôlego no meio do caminho, uma mãe com gêmeos e dois alunos estudando vocabulário."
+     ],
+     [
+      "Keiner von ihnen hat die Bank länger als eine Viertelstunde gebraucht.",
+      "Nenhum deles precisou do banco por mais de quinze minutos."
+     ],
+     [
+      "Ohne diese Viertelstunde aber kämen manche gar nicht erst bis zum Laden.",
+      "Mas, sem esses quinze minutos, alguns nem chegariam até a loja."
+     ],
+     [
+      "Natürlich fehlen Stellplätze, das will ich nicht bestreiten.",
+      "É claro que faltam vagas, isso eu não vou negar."
+     ],
+     [
+      "Samstags lehnen die Räder an jedem Laternenpfahl, und wer einen Kinderwagen schiebt, muss Slalom laufen.",
+      "No sábado há bicicleta encostada em tudo que é poste, e quem empurra um carrinho de bebê precisa fazer zigue-zague."
+     ],
+     [
+      "Nur muss die Lösung nicht ausgerechnet dort liegen, wo die Bank steht.",
+      "Só que a solução não precisa estar justamente onde está o banco."
+     ],
+     [
+      "Neben dem Lieferanteneingang gibt es eine Fläche, auf der seit Jahren ein leerer Werbeaufsteller verstaubt.",
+      "Do lado da entrada de cargas há um espaço onde um cavalete de propaganda vazio pega poeira faz anos."
+     ],
+     [
+      "Nach meiner Messung passen dort mindestens zehn Bügel hin.",
+      "Pelas minhas medidas, cabem ali pelo menos dez suportes."
+     ],
+     [
+      "Zwei weniger als geplant, gewiss, doch dafür müsste niemand im Stehen verschnaufen.",
+      "São dois a menos que o previsto, é verdade, mas em compensação ninguém teria que descansar em pé."
+     ],
+     [
+      "Wer mir nicht glaubt, kann sich am Dienstag um zehn dazusetzen.",
+      "Quem não acredita em mim pode vir se sentar comigo na terça às dez."
+     ],
+     [
+      "Ich rücke.",
+      "Eu chego para o lado."
+     ],
+     [
+      "Mit freundlichen Grüßen, eine Leserin aus dem Kreuzviertel",
+      "Atenciosamente, uma leitora do Kreuzviertel"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "weichen",
+    "pt": "sair"
+   },
+   {
+    "t": "Fahrradbügel",
+    "pt": "suportes de bicicleta"
+   },
+   {
+    "t": "nachgezählt",
+    "pt": "fui contar"
+   },
+   {
+    "t": "verschnaufen",
+    "pt": "recuperar o fôlego"
+   },
+   {
+    "t": "bestreiten",
+    "pt": "negar"
+   },
+   {
+    "t": "Lieferanteneingang",
+    "pt": "entrada de cargas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist die Meinung der Leserin?",
+    "o": [
+     "Der Supermarkt braucht keine Fahrradbügel",
+     "Die Bank soll bleiben, und die Bügel sollen woanders hin",
+     "Die Bushaltestelle soll verlegt werden"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Womit widerlegt sie, dass die Bank kaum genutzt wird?",
+    "o": [
+     "Mit einer Umfrage der Zeitung",
+     "Mit Aussagen des Ladenbesitzers",
+     "Mit eigenen Zählungen an drei Vormittagen"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was gesteht sie den Befürwortern zu?",
+    "o": [
+     "Dass es tatsächlich zu wenig Platz für Räder gibt",
+     "Dass die Bank kaputt ist",
+     "Dass zehn Bügel mehr sind als zwölf"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-02",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "dialogo",
+  "titulo": "Schuhe aus?",
+  "titulo_pt": "Tira o sapato?",
+  "lugar": "München",
+  "nomes": [
+   "Greta",
+   "Florian"
+  ],
+  "vozes": {
+   "Greta": "f",
+   "Florian": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Bevor die Gäste kommen: Ich stelle den Korb mit den Filzpantoffeln in den Flur.",
+      "Antes que os convidados cheguem: vou pôr o cesto de pantufas de feltro no corredor."
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Bitte nicht.",
+      "Ah, não."
+     ],
+     [
+      "Wir laden Leute zum Essen ein, nicht in ein Museum.",
+      "A gente está chamando o pessoal para jantar, não para visitar um museu."
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Weißt du, was an so einer Sohle alles klebt?",
+      "Você sabe quanta coisa vem grudada numa sola?"
+     ],
+     [
+      "Draußen ist Matsch, und der Teppich war teuer.",
+      "Lá fora está um lamaçal, e o tapete custou caro."
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Dann rollen wir eben den Teppich ein.",
+      "Então a gente enrola o tapete."
+     ],
+     [
+      "Stell dir vor, jemand hat sich extra schick gemacht und steht dann in grauen Pantoffeln da.",
+      "Imagina alguém que se arrumou todo e de repente está ali de pantufa cinza."
+     ],
+     [
+      "Das ganze Outfit ist im Eimer.",
+      "O visual inteiro vai por água abaixo."
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "In Japan käme niemand auf die Idee, mit Straßenschuhen ins Wohnzimmer zu laufen.",
+      "No Japão, ninguém pensaria em entrar na sala de sapato de rua."
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Wir sind aber in Giesing.",
+      "Só que a gente está em Giesing."
+     ],
+     [
+      "Und du musst zugeben, dass du selbst beleidigt warst, als Tante Uschi dich um deine Stiefel gebeten hat.",
+      "E admita que você mesma ficou ofendida quando a tia Uschi pediu para você tirar as botas."
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Weil sie mich vorher nicht gewarnt hatte!",
+      "Porque ela não tinha me avisado!"
+     ],
+     [
+      "Hätte sie es gesagt, hätte ich andere Socken angezogen.",
+      "Se tivesse falado, eu teria posto outra meia."
+     ],
+     [
+      "Genau deshalb steht es diesmal in der Einladung.",
+      "É justamente por isso que desta vez está no convite."
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Du hast das in die Einladung geschrieben?",
+      "Você escreveu isso no convite?"
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Ganz unten.",
+      "Bem no final."
+     ],
+     [
+      "„Bringt gern eure eigenen Hausschuhe mit.“",
+      "“Se quiserem, tragam seus próprios chinelos.”"
+     ],
+     [
+      "So kann jeder selbst entscheiden, wie er aussieht.",
+      "Assim cada um decide a própria aparência."
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Na gut, das ist gar nicht so schlecht.",
+      "Tá bom, até que não é má ideia."
+     ],
+     [
+      "Freiwillig oder gar nicht, darauf könnte ich mich einlassen.",
+      "Ou é opcional ou nada; assim eu até topo."
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Freiwillig.",
+      "Opcional."
+     ],
+     [
+      "Ich werde auch niemanden schief ansehen.",
+      "E não vou olhar torto para ninguém."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Um sieben klingelt es.",
+      "Às sete toca a campainha."
+     ],
+     [
+      "Vor der Tür steht Florians Chef, zieht unaufgefordert die Schuhe aus und zeigt zwei große Löcher in den Socken.",
+      "Na porta está o chefe de Florian, que tira os sapatos sem ninguém pedir e exibe dois buracos enormes nas meias."
+     ],
+     [
+      "Er wirkt ausgesprochen zufrieden.",
+      "Ele parece extremamente satisfeito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Filzpantoffeln",
+    "pt": "pantufas de feltro"
+   },
+   {
+    "t": "Matsch",
+    "pt": "lamaçal"
+   },
+   {
+    "t": "einlassen",
+    "pt": "topo"
+   },
+   {
+    "t": "Hausschuhe",
+    "pt": "chinelos"
+   },
+   {
+    "t": "unaufgefordert",
+    "pt": "sem ninguém pedir"
+   },
+   {
+    "t": "Löcher",
+    "pt": "buracos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber streiten Greta und Florian?",
+    "o": [
+     "Ob sie überhaupt Gäste einladen sollen",
+     "Ob Gäste die Schuhe ausziehen sollen",
+     "Ob sie einen neuen Teppich kaufen sollen"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum war Greta damals bei der Tante verärgert?",
+    "o": [
+     "Die Pantoffeln waren zu klein",
+     "Ihre Stiefel wurden schmutzig",
+     "Niemand hatte ihr vorher Bescheid gesagt"
+    ],
+    "c": 2,
+    "onde": 11
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was zeigt der Auftritt des Chefs?",
+    "o": [
+     "Nicht allen ist es peinlich, ohne Schuhe dazustehen",
+     "Der Chef hat die Einladung nicht bekommen",
+     "Der Chef lehnt Gretas Regel ab"
+    ],
+    "c": 0,
+    "onde": 23
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-03",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "relato",
+  "titulo": "Ohne Kopfhörer am Gleis",
+  "titulo_pt": "Sem fone na plataforma",
+  "lugar": "Dortmund",
+  "nomes": [],
+  "vozes": {
+   "Mann": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Seit einem Jahr warte ich ohne Kopfhörer auf meinen Zug, und ich möchte das zur Nachahmung empfehlen.",
+      "Faz um ano que espero o trem sem fone de ouvido, e quero recomendar que me imitem."
+     ],
+     [
+      "Angefangen hat es unfreiwillig: Mein Akku war leer, und die S-Bahn in Dortmund hatte zwanzig Minuten Verspätung.",
+      "Começou sem querer: minha bateria tinha acabado, e o trem urbano em Dortmund estava vinte minutos atrasado."
+     ],
+     [
+      "Zuerst habe ich mich gelangweilt, dann habe ich angefangen zuzuhören.",
+      "Primeiro me entediei, depois comecei a escutar."
+     ],
+     [
+      "Ein Junge erklärte seinem Großvater sehr geduldig, warum man ein Foto nicht „ausschneiden“ muss, um es zu verschicken.",
+      "Um menino explicava ao avô, com toda a paciência, por que não é preciso “recortar” uma foto para mandá-la."
+     ],
+     [
+      "Zwei Frauen in Arbeitskleidung stritten darüber, ob man Kartoffelsalat mit Brühe oder mit Mayonnaise macht.",
+      "Duas mulheres de uniforme discutiam se salada de batata leva caldo ou maionese."
+     ],
+     [
+      "Ich behaupte nicht, dass das Weltliteratur war.",
+      "Não vou dizer que era literatura universal."
+     ],
+     [
+      "Aber nach solchen zehn Minuten weiß ich wieder, dass die Leute um mich herum mehr sind als Hindernisse vor der Zugtür.",
+      "Mas, depois de dez minutos assim, eu lembro que as pessoas em volta são mais do que obstáculos na frente da porta do trem."
+     ],
+     [
+      "Man kann mir entgegenhalten, dass Bahnsteige laut sind und manche Gespräche unerträglich.",
+      "Alguém pode retrucar que as plataformas são barulhentas e certas conversas, insuportáveis."
+     ],
+     [
+      "Das stimmt.",
+      "É verdade."
+     ],
+     [
+      "Wer nach einer Nachtschicht Ruhe braucht, soll sich um Himmels willen die Musik auf die Ohren setzen.",
+      "Quem sai de um turno da noite e precisa de sossego que ponha a música no ouvido, pelo amor de Deus."
+     ],
+     [
+      "Mein Vorschlag ist auch bescheidener: ein Tag in der Woche, nur an der Haltestelle.",
+      "Minha proposta, aliás, é mais modesta: um dia por semana, só no ponto."
+     ],
+     [
+      "Je länger ich das mache, desto seltener schaue ich übrigens auf die Uhr.",
+      "E quanto mais eu faço isso, menos olho o relógio."
+     ],
+     [
+      "Am Dienstag stand ein älterer Herr neben mir und hatte Kopfhörer auf, so große wie Untertassen.",
+      "Na terça, um senhor de idade estava do meu lado, com fones do tamanho de pires."
+     ],
+     [
+      "Als er meinen Blick bemerkte, nahm er sie ab.",
+      "Quando notou meu olhar, ele os tirou."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Entschuldigen Sie, ich sehe Sie hier jeden Dienstag.",
+      "Com licença, vejo a senhora aqui toda terça."
+     ],
+     [
+      "Was hören Sie eigentlich, wenn Sie so dastehen?",
+      "O que a senhora fica ouvindo, parada desse jeito?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ich sagte: „Alles.“",
+      "Respondi: “Tudo.”"
+     ],
+     [
+      "Er überlegte kurz und steckte die Kopfhörer in seine Manteltasche.",
+      "Ele pensou um instante e guardou os fones no bolso do casaco."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Nachahmung",
+    "pt": "imitação"
+   },
+   {
+    "t": "Akku",
+    "pt": "bateria"
+   },
+   {
+    "t": "behaupte",
+    "pt": "afirmo"
+   },
+   {
+    "t": "entgegenhalten",
+    "pt": "retrucar"
+   },
+   {
+    "t": "Untertassen",
+    "pt": "pires"
+   },
+   {
+    "t": "Manteltasche",
+    "pt": "bolso do casaco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wofür wirbt der Text?",
+    "o": [
+     "Dafür, beim Warten auch einmal ohne Kopfhörer zu sein",
+     "Dafür, an Bahnsteigen Musik zu verbieten",
+     "Dafür, häufiger mit dem Auto zu fahren"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Welches Gegenargument wird anerkannt?",
+    "o": [
+     "Ohne Musik verpasst man leichter den Zug",
+     "Fremden zuzuhören ist verboten",
+     "Manche Menschen brauchen beim Warten wirklich Ruhe"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was bewirkt die Antwort „Alles“ offenbar?",
+    "o": [
+     "Der Mann fühlt sich beleidigt",
+     "Der Mann will es selbst einmal versuchen",
+     "Der Mann merkt, dass sein Akku leer ist"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ },
+ {
+  "id": "argumentar-b2-04",
+  "nivel": "B2",
+  "tema": "cidade",
+  "capacidade": "argumentar",
+  "genero": "carta",
+  "titulo": "Die Tafel muss bleiben",
+  "titulo_pt": "O quadro tem que ficar",
+  "lugar": "Kiel",
+  "nomes": [
+   "Manfred"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Kegelschwestern und Kegelbrüder,",
+      "Queridas companheiras e queridos companheiros de boliche,"
+     ],
+     [
+      "am Freitag sollen wir darüber abstimmen, ob unsere Kreidetafel einer elektronischen Anzeige weichen muss.",
+      "na sexta vamos votar se o nosso quadro de giz vai dar lugar a um placar eletrônico."
+     ],
+     [
+      "Ich bitte euch, mit Nein zu stimmen, und zwar nicht nur aus Sentimentalität.",
+      "Peço que votem não, e não é só por saudosismo."
+     ],
+     [
+      "Die Befürworter haben ein starkes Argument, das gebe ich offen zu.",
+      "Quem quer a troca tem um argumento forte, admito abertamente."
+     ],
+     [
+      "Wir verrechnen uns.",
+      "A gente erra nas contas."
+     ],
+     [
+      "Im März wurde Gisela zur Königin gekrönt, obwohl ihr, wie sich später herausstellte, acht Holz fehlten.",
+      "Em março, a Gisela foi coroada rainha, embora depois se tenha descoberto que lhe faltavam oito pontos."
+     ],
+     [
+      "Mit einem Automaten wäre das nicht passiert.",
+      "Com uma máquina isso não teria acontecido."
+     ],
+     [
+      "Allerdings hätten wir dann auch nicht den ganzen Abend darüber gelacht.",
+      "Só que aí também não teríamos passado a noite inteira rindo disso."
+     ],
+     [
+      "Wer schreibt, muss aufpassen, wer geworfen hat, und wer geworfen hat, muss dem Schreiber auf die Finger schauen.",
+      "Quem anota precisa prestar atenção em quem jogou, e quem jogou precisa ficar de olho na mão de quem anota."
+     ],
+     [
+      "Man redet also miteinander, selbst mit denen, neben denen man nie freiwillig sitzen würde.",
+      "Ou seja, a gente conversa, até com aqueles do lado de quem nunca se sentaria por vontade própria."
+     ],
+     [
+      "In der Bahn nebenan hängt seit zwei Jahren ein Bildschirm.",
+      "Na pista ao lado há uma tela faz dois anos."
+     ],
+     [
+      "Schaut beim nächsten Mal hinüber: Alle starren nach oben, und wenn er ausfällt, gehen sie nach Hause.",
+      "Da próxima vez, deem uma espiada: todo mundo olha para cima, e, quando ela apaga, vão para casa."
+     ],
+     [
+      "Unsere Tafel ist noch nie ausgefallen.",
+      "O nosso quadro nunca saiu do ar."
+     ],
+     [
+      "Einmal hat sie jemand versehentlich abgewischt, aber das war eher ein technisches Problem von Manfred.",
+      "Uma vez alguém apagou sem querer, mas aquilo foi mais um problema técnico do Manfred."
+     ],
+     [
+      "Um die Rechenfehler zu begrenzen, schlage ich vor, dass künftig zwei Personen addieren, jede für sich.",
+      "Para limitar os erros de conta, proponho que daqui em diante duas pessoas somem, cada uma por si."
+     ],
+     [
+      "Das kostet uns nichts außer einem zweiten Stück Kreide.",
+      "Isso não nos custa nada além de mais um pedaço de giz."
+     ],
+     [
+      "Zur Vorbereitung dieses Briefs habe ich übrigens alte Fotos der Tafel nachgerechnet.",
+      "Aliás, para preparar esta carta, refiz as contas em fotos antigas do quadro."
+     ],
+     [
+      "Dabei musste ich feststellen, dass ich 1998 gar nicht Vereinsmeister war.",
+      "E tive que constatar que em 1998 eu não fui campeão do clube coisa nenhuma."
+     ],
+     [
+      "Stimmt trotzdem mit Nein.",
+      "Votem não mesmo assim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "abstimmen",
+    "pt": "votar"
+   },
+   {
+    "t": "Befürworter",
+    "pt": "quem é a favor"
+   },
+   {
+    "t": "verrechnen",
+    "pt": "erra nas contas"
+   },
+   {
+    "t": "Holz",
+    "pt": "pontos"
+   },
+   {
+    "t": "abgewischt",
+    "pt": "apagou"
+   },
+   {
+    "t": "nachgerechnet",
+    "pt": "refiz as contas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was will der Verfasser erreichen?",
+    "o": [
+     "Einen neuen Bildschirm für den Verein",
+     "Eine neue Wahl des Vereinsmeisters",
+     "Dass die Kreidetafel nicht ersetzt wird"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Welchen Nachteil der Tafel gibt er zu?",
+    "o": [
+     "Beim Rechnen passieren Fehler",
+     "Die Kreide ist zu teuer",
+     "Man kann die Zahlen nicht lesen"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist die Entdeckung am Ende für ihn peinlich und komisch zugleich?",
+    "o": [
+     "Sie zeigt, dass die Fotos gefälscht sind",
+     "Ein Fehler an der Tafel hatte ihm selbst einen Titel beschert",
+     "Sie beweist, dass Gisela immer gewonnen hat"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ }
+]

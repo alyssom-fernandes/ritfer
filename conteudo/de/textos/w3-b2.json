@@ -1,0 +1,762 @@
+[
+ {
+  "id": "reclamacao-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "mensagem",
+  "titulo": "Acht Wochen Badewanne",
+  "titulo_pt": "Oito semanas de banheira",
+  "lugar": "Aachen",
+  "nomes": [
+   "Carolin"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sehr geehrter Herr Geschäftsführer,",
+      "Prezado senhor diretor,"
+     ],
+     [
+      "ich wende mich direkt an Sie, weil drei Anrufe und zwei E-Mails an Ihren Kundendienst ohne Ergebnis geblieben sind.",
+      "escrevo diretamente ao senhor porque três telefonemas e dois e-mails ao seu atendimento não deram em nada."
+     ],
+     [
+      "Am 4. September haben wir in Ihrem Studio in Aachen eine Küche bestellt und 3.000 Euro angezahlt.",
+      "No dia 4 de setembro encomendamos uma cozinha na sua loja de Aachen e demos 3.000 euros de sinal."
+     ],
+     [
+      "Als verbindlicher Liefertermin steht im Vertrag die erste Oktoberwoche.",
+      "No contrato consta, como prazo de entrega firme, a primeira semana de outubro."
+     ],
+     [
+      "Unsere alte Küche haben wir im Vertrauen darauf am 30. September abbauen lassen.",
+      "Confiando nisso, mandamos desmontar a cozinha antiga no dia 30 de setembro."
+     ],
+     [
+      "Seitdem sind acht Wochen vergangen.",
+      "De lá para cá se passaram oito semanas."
+     ],
+     [
+      "Geliefert wurden bisher eine Arbeitsplatte, die zwanzig Zentimeter zu kurz ist, und ein Karton mit Griffen.",
+      "Até agora entregaram um tampo vinte centímetros curto demais e uma caixa de puxadores."
+     ],
+     [
+      "Wir kochen auf einer einzelnen Platte im Flur und spülen das Geschirr in der Badewanne.",
+      "Cozinhamos numa única boca elétrica no corredor e lavamos a louça na banheira."
+     ],
+     [
+      "Meine Tochter fragt inzwischen, ob Nudeln immer nach Badezusatz schmecken.",
+      "Minha filha já anda perguntando se macarrão sempre tem gosto de sais de banho."
+     ],
+     [
+      "Hätte man uns die Verzögerung rechtzeitig mitgeteilt, wäre die alte Küche selbstverständlich noch an ihrem Platz.",
+      "Se tivessem nos avisado do atraso a tempo, a cozinha antiga evidentemente ainda estaria no lugar."
+     ],
+     [
+      "Ich fordere Sie daher auf, die vollständige Küche bis zum 15. Dezember zu liefern und fachgerecht einzubauen.",
+      "Exijo, portanto, que a cozinha completa seja entregue e devidamente instalada até 15 de dezembro."
+     ],
+     [
+      "Außerdem erwarte ich, dass Sie uns für die vergangenen Wochen einen Nachlass von zehn Prozent gewähren.",
+      "Espero também que nos concedam um desconto de dez por cento pelas semanas que passaram."
+     ],
+     [
+      "Sollte die Frist verstreichen, werde ich vom Vertrag zurücktreten und die Anzahlung zurückverlangen.",
+      "Caso o prazo vença, vou rescindir o contrato e exigir o sinal de volta."
+     ],
+     [
+      "Bitte bestätigen Sie mir den Termin schriftlich bis Ende dieser Woche.",
+      "Peço que confirme a data por escrito até o fim desta semana."
+     ],
+     [
+      "Falls Ihnen das zu knapp erscheint, sind Sie herzlich zum Abendessen bei uns eingeladen.",
+      "Se isso lhe parecer apertado demais, está cordialmente convidado a jantar conosco."
+     ],
+     [
+      "Gespült wird anschließend von den Gästen.",
+      "Depois, a louça fica por conta das visitas."
+     ],
+     [
+      "Die Badewanne ist vorbereitet, und eine Schürze leihe ich Ihnen gern.",
+      "A banheira está preparada, e o avental eu empresto com prazer."
+     ],
+     [
+      "Mit freundlichen Grüßen",
+      "Atenciosamente,"
+     ],
+     [
+      "Carolin Brandt",
+      "Carolin Brandt"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "angezahlt",
+    "pt": "demos de sinal"
+   },
+   {
+    "t": "verbindlicher",
+    "pt": "firme"
+   },
+   {
+    "t": "Nachlass",
+    "pt": "desconto"
+   },
+   {
+    "t": "verstreichen",
+    "pt": "vencer"
+   },
+   {
+    "t": "zurücktreten",
+    "pt": "rescindir"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Warum schreibt Carolin diesmal direkt an den Geschäftsführer?",
+    "o": [
+     "Sie möchte eine zweite Küche für ihre Tochter bestellen",
+     "Der Kundendienst hat auf mehrere Versuche nicht geholfen",
+     "Der Verkäufer im Studio hat sie an ihn verwiesen"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wann hätte die Küche laut Vertrag kommen sollen?",
+    "o": [
+     "In der ersten Woche im Oktober",
+     "Am letzten Tag im September",
+     "Spätestens am 15. Dezember"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was will sie mit der Einladung zum Essen erreichen?",
+    "o": [
+     "Er soll bei einem Essen über einen höheren Preis verhandeln",
+     "Er soll die Küche an diesem Abend selbst einbauen",
+     "Er soll sich vorstellen, wie ihr Alltag ohne Küche aussieht"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "reclamacao-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "reclamacao",
+  "genero": "dialogo",
+  "titulo": "Frikadellen für Vegetarier",
+  "titulo_pt": "Almôndegas para vegetarianos",
+  "lugar": "Berlin",
+  "nomes": [
+   "Jutta"
+  ],
+  "vozes": {
+   "Jutta": "f",
+   "Chef": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Um halb fünf, anderthalb Stunden vor der Feier, ruft Jutta beim Partyservice in Berlin an.",
+      "Às quatro e meia, uma hora e meia antes da festa, Jutta liga para o bufê em Berlim."
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Guten Tag, ich habe bei Ihnen ein vegetarisches Buffet für vierzig Personen bestellt.",
+      "Boa tarde, encomendei com vocês um bufê vegetariano para quarenta pessoas."
+     ],
+     [
+      "Vor mir stehen achtzig Frikadellen.",
+      "Estou olhando para oitenta almôndegas."
+     ]
+    ]
+   },
+   {
+    "q": "Chef",
+    "f": [
+     [
+      "Sind Sie sicher, dass das keine Bratlinge aus Linsen sind?",
+      "A senhora tem certeza de que não são hambúrgueres de lentilha?"
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Eine Kollegin hat probiert, und sie isst seit Jahren kein Fleisch.",
+      "Uma colega provou, e ela não come carne há anos."
+     ],
+     [
+      "Sie sitzt jetzt draußen auf der Treppe.",
+      "Agora ela está sentada lá fora na escada."
+     ]
+    ]
+   },
+   {
+    "q": "Chef",
+    "f": [
+     [
+      "Oh.",
+      "Ih."
+     ],
+     [
+      "Dann wurden wohl zwei Lieferungen vertauscht.",
+      "Então pelo jeito trocaram duas entregas."
+     ],
+     [
+      "Irgendwo in Spandau wundert sich gerade eine Fußballmannschaft.",
+      "Em algum canto de Spandau, um time de futebol deve estar estranhando."
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Das tut mir für die Mannschaft leid, aber um sechs kommen unsere Gäste.",
+      "Sinto muito pelo time, mas às seis chegam os nossos convidados."
+     ],
+     [
+      "Was können Sie bis dahin liefern?",
+      "O que vocês conseguem entregar até lá?"
+     ]
+    ]
+   },
+   {
+    "q": "Chef",
+    "f": [
+     [
+      "Bis sechs schaffe ich nur die kalten Sachen.",
+      "Até as seis só dou conta dos frios."
+     ],
+     [
+      "Die warmen Gerichte könnten frühestens um halb acht da sein.",
+      "Os pratos quentes chegariam, no mínimo, às sete e meia."
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Halb acht ist zu spät, um sieben werden die Reden gehalten, und danach haben alle Hunger.",
+      "Sete e meia é tarde: às sete são os discursos, e depois todo mundo está com fome."
+     ],
+     [
+      "Ich erwarte die kalten Platten bis Viertel vor sechs und wenigstens zwei warme Gerichte bis sieben.",
+      "Espero as travessas frias até quinze para as seis e pelo menos dois pratos quentes até as sete."
+     ]
+    ]
+   },
+   {
+    "q": "Chef",
+    "f": [
+     [
+      "Zwei bekomme ich hin, wenn ich selbst fahre.",
+      "Dois eu consigo, se eu mesmo for levar."
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Gut.",
+      "Ótimo."
+     ],
+     [
+      "Außerdem gehe ich davon aus, dass wir für dieses Durcheinander nicht den vollen Preis bezahlen.",
+      "Além disso, parto do princípio de que não vamos pagar o preço cheio por essa confusão."
+     ]
+    ]
+   },
+   {
+    "q": "Chef",
+    "f": [
+     [
+      "Ich ziehe Ihnen dreißig Prozent ab, und den Nachtisch schenke ich Ihnen.",
+      "Dou trinta por cento de desconto, e a sobremesa é presente."
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Schicken Sie mir das bitte sofort schriftlich.",
+      "Me mande isso por escrito agora mesmo, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Chef",
+    "f": [
+     [
+      "Mache ich.",
+      "Pode deixar."
+     ],
+     [
+      "Und die Frikadellen hole ich nachher wieder ab.",
+      "E as almôndegas eu busco depois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Jutta dreht sich um und sieht ihre Kollegen mit vollen Backen am Tisch stehen.",
+      "Jutta se vira e vê os colegas em volta da mesa, de bochechas cheias."
+     ],
+     [
+      "Von den achtzig Stück sind vielleicht noch zwölf übrig.",
+      "Das oitenta, restam talvez umas doze."
+     ]
+    ]
+   },
+   {
+    "q": "Jutta",
+    "f": [
+     [
+      "Die brauchen Sie nicht abzuholen.",
+      "Não precisa vir buscar."
+     ],
+     [
+      "Schreiben Sie sie lieber auf die Rechnung.",
+      "Melhor pôr na conta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Frikadellen",
+    "pt": "almôndegas"
+   },
+   {
+    "t": "vertauscht",
+    "pt": "trocaram"
+   },
+   {
+    "t": "Platten",
+    "pt": "travessas"
+   },
+   {
+    "t": "Durcheinander",
+    "pt": "confusão"
+   },
+   {
+    "t": "Backen",
+    "pt": "bochechas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist bei der Lieferung schiefgegangen?",
+    "o": [
+     "Das Buffet wurde anderthalb Stunden zu früh gebracht",
+     "Die bestellten Gerichte reichen nur für zwölf Personen",
+     "Statt fleischlosem Essen ist eine große Menge Fleisch angekommen"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was verlangt Jutta vom Chef?",
+    "o": [
+     "Alle warmen Gerichte erst nach den Reden um halb acht",
+     "Kalte Platten vor sechs und etwas Warmes bis sieben",
+     "Die Rückgabe des ganzen Geldes noch am selben Abend"
+    ],
+    "c": 1,
+    "onde": 14
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Weshalb muss der Chef die Frikadellen nicht abholen?",
+    "o": [
+     "Die Kollegen haben inzwischen fast alle gegessen",
+     "Die Fußballmannschaft holt sie selbst ab",
+     "Jutta hat sie ins Treppenhaus gestellt"
+    ],
+    "c": 0,
+    "onde": 23
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-01",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "relato",
+  "titulo": "Drei Raten und ein Schaufenster",
+  "titulo_pt": "Três parcelas e uma vitrine",
+  "lugar": "Flensburg",
+  "nomes": [
+   "Hilde"
+  ],
+  "vozes": {
+   "Hilde": "f",
+   "Röster": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Im Januar kommen in Hildes kleines Café in Flensburg so wenige Gäste, dass sie die Stühle zählen könnte.",
+      "Em janeiro aparece tão pouca gente no pequeno café de Hilde, em Flensburg, que daria para contar as cadeiras."
+     ],
+     [
+      "Genau dann wird die Rechnung ihres Kaffeerösters fällig: 1.200 Euro.",
+      "É justo aí que vence a conta do torrefador de café dela: 1.200 euros."
+     ],
+     [
+      "Sie hätte einfach schweigen und auf eine Mahnung warten können.",
+      "Ela poderia simplesmente ter ficado calada e esperado a cobrança."
+     ],
+     [
+      "Stattdessen schloss sie am Montag früher ab und fuhr zu ihm in die Halle am Hafen.",
+      "Em vez disso, na segunda fechou mais cedo e foi até o galpão dele, no porto."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Ich kann im Moment nicht alles auf einmal bezahlen.",
+      "No momento não consigo pagar tudo de uma vez."
+     ],
+     [
+      "Wären drei Raten bis Ende März möglich?",
+      "Seriam possíveis três parcelas até o fim de março?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der Röster wog in aller Ruhe seine Bohnen ab, bevor er antwortete.",
+      "O torrefador pesou seus grãos com toda a calma antes de responder."
+     ]
+    ]
+   },
+   {
+    "q": "Röster",
+    "f": [
+     [
+      "Drei Raten sind mir zu lang, denn ich muss meine eigenen Lieferanten im Februar bezahlen.",
+      "Três parcelas é tempo demais para mim, porque tenho que pagar meus fornecedores em fevereiro."
+     ],
+     [
+      "Zwei, und die erste sofort.",
+      "Duas, e a primeira já."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Sofort kann ich höchstens zweihundert.",
+      "Já, no máximo duzentos."
+     ],
+     [
+      "Aber vielleicht habe ich etwas, das Ihnen mehr nützt als eine schnelle Überweisung.",
+      "Mas talvez eu tenha uma coisa mais útil para o senhor que uma transferência rápida."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ihr Café liegt direkt an der Straße, durch die im Sommer alle Touristen zum Wasser gehen.",
+      "O café dela fica bem na rua por onde, no verão, todos os turistas descem até a água."
+     ],
+     [
+      "Sie schlug vor, seine Kaffeetüten ein halbes Jahr lang in ihrem Schaufenster auszustellen und zu verkaufen, ohne etwas daran zu verdienen.",
+      "Ela propôs expor e vender os pacotes de café dele na vitrine por seis meses, sem ganhar nada com isso."
+     ],
+     [
+      "Der Röster strich sich lange über den Bart.",
+      "O torrefador ficou um bom tempo alisando a barba."
+     ]
+    ]
+   },
+   {
+    "q": "Röster",
+    "f": [
+     [
+      "Ein ganzes Jahr, und auf der Karte steht mein Name.",
+      "Um ano inteiro, e o meu nome vai no cardápio."
+     ]
+    ]
+   },
+   {
+    "q": "Hilde",
+    "f": [
+     [
+      "Dann aber drei Raten.",
+      "Mas então são três parcelas."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Er seufzte, gab ihr die Hand und sagte, sie verhandle härter als sein Bankberater.",
+      "Ele suspirou, apertou a mão dela e disse que ela negociava mais duro que o gerente do banco dele."
+     ],
+     [
+      "Seitdem heißt der teuerste Kaffee auf ihrer Karte „Ratenzahlung“.",
+      "Desde então, o café mais caro do cardápio dela se chama “Ratenzahlung”, pagamento parcelado."
+     ],
+     [
+      "Der Röster findet das überhaupt nicht komisch, bestellt ihn aber jedes Mal, wenn er vorbeikommt.",
+      "O torrefador não acha a menor graça, mas pede esse café toda vez que passa por lá."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Raten",
+    "pt": "parcelas"
+   },
+   {
+    "t": "fällig",
+    "pt": "vence"
+   },
+   {
+    "t": "Mahnung",
+    "pt": "cobrança"
+   },
+   {
+    "t": "Schaufenster",
+    "pt": "vitrine"
+   },
+   {
+    "t": "verhandle",
+    "pt": "negocia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Warum sucht Hilde das Gespräch mit dem Röster?",
+    "o": [
+     "Sie will in Zukunft weniger Bohnen bei ihm bestellen",
+     "Sie kann die fällige Rechnung nicht auf einmal bezahlen",
+     "Er hat ihr eine Mahnung ins Café geschickt"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was schlägt Hilde zuerst vor?",
+    "o": [
+     "Die Hälfte sofort und den Rest im Februar zu zahlen",
+     "Seine Bohnen ein Jahr lang ohne Gewinn zu verkaufen",
+     "Den Betrag in drei Teilen bis Ende März zu zahlen"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wie sieht die Einigung am Ende aus?",
+    "o": [
+     "Sie bekommt ihre drei Raten und wirbt dafür länger für ihn",
+     "Er bekommt zwei Raten und muss nichts im Fenster zeigen",
+     "Sie zahlt weniger, weil er jeden Tag umsonst Kaffee trinkt"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "negociar-b2-02",
+  "nivel": "B2",
+  "tema": "comida-e-compras",
+  "capacidade": "negociar",
+  "genero": "carta",
+  "titulo": "Handeln Sie, aber richtig",
+  "titulo_pt": "Pechinche, mas do jeito certo",
+  "lugar": "Weimar",
+  "nomes": [
+   "Gisela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Redaktion,",
+      "Cara redação,"
+     ],
+     [
+      "in Ihrer letzten Ausgabe schrieb ein Leser, Feilschen auf dem Wochenmarkt sei unanständig.",
+      "na última edição, um leitor escreveu que pechinchar na feira é falta de educação."
+     ],
+     [
+      "Ich stehe seit neunzehn Jahren mit Obst und Gemüse auf dem Markt in Weimar und sehe das anders.",
+      "Trabalho há dezenove anos com frutas e verduras na feira de Weimar e penso diferente."
+     ],
+     [
+      "Unanständig ist nicht das Handeln, sondern das schlechte Handeln.",
+      "O que é falta de educação não é negociar, é negociar mal."
+     ],
+     [
+      "Wer um neun Uhr morgens für die schönsten Kirschen die Hälfte bietet, sagt mir im Grunde, meine Arbeit sei nichts wert.",
+      "Quem às nove da manhã oferece metade do preço pelas cerejas mais bonitas está me dizendo, no fundo, que o meu trabalho não vale nada."
+     ],
+     [
+      "Um halb zwei sieht die Sache jedoch ganz anders aus.",
+      "À uma e meia, porém, a coisa muda completamente de figura."
+     ],
+     [
+      "Was ich dann nicht verkaufe, muss ich wieder einladen, und am nächsten Tag ist es weich.",
+      "O que eu não vender até lá tenho que carregar de volta, e no dia seguinte já está mole."
+     ],
+     [
+      "In diesem Moment tut mir ein Angebot einen Gefallen.",
+      "Nessa hora, uma proposta é um favor para mim."
+     ],
+     [
+      "Je später der Kunde kommt und je mehr er nimmt, desto lieber rechne ich neu.",
+      "Quanto mais tarde o freguês chega e quanto mais ele leva, com mais gosto eu refaço a conta."
+     ],
+     [
+      "Ein guter Vorschlag klingt zum Beispiel so: „Wenn ich beide Kisten nehme, was machen Sie mir dann für einen Preis?“",
+      "Uma boa proposta soa assim, por exemplo: “Se eu levar as duas caixas, por quanto você faz?”"
+     ],
+     [
+      "Darauf kann ich antworten, ich kann ein Gegenangebot machen, und am Ende gehen beide zufrieden nach Hause.",
+      "A isso eu posso responder, posso fazer uma contraproposta, e no fim os dois vão para casa satisfeitos."
+     ],
+     [
+      "Ein schlechter Vorschlag beginnt dagegen mit den Worten: „Im Supermarkt kostet das aber weniger.“",
+      "Já uma proposta ruim começa com as palavras: “Mas no supermercado é mais barato”."
+     ],
+     [
+      "Dann wünsche ich freundlich viel Vergnügen im Supermarkt.",
+      "Aí desejo, com toda a simpatia, um bom proveito no supermercado."
+     ],
+     [
+      "Übrigens handeln auch wir Händler untereinander.",
+      "Aliás, nós feirantes também negociamos entre nós."
+     ],
+     [
+      "Seit Jahren tausche ich kurz vor Schluss Äpfel gegen Käse, und wir streiten jedes Mal darüber, wie viele Äpfel ein Stück Bergkäse wert ist.",
+      "Há anos, pouco antes de fechar, troco maçãs por queijo, e toda vez discutimos quantas maçãs vale um pedaço de queijo."
+     ],
+     [
+      "Keiner von uns hat sich deswegen je beleidigt gefühlt.",
+      "Nenhum de nós jamais se ofendeu por causa disso."
+     ],
+     [
+      "Mein Rat an den Leser lautet also: Probieren Sie es, aber kommen Sie spät, bringen Sie einen großen Korb mit und fragen Sie zuerst, wie der Tag war.",
+      "Meu conselho ao leitor, portanto: experimente, mas chegue tarde, traga uma cesta grande e pergunte primeiro como foi o dia."
+     ],
+     [
+      "Wer das tut, bekommt bei mir um fünf vor zwei mehr Kirschen, als er tragen kann.",
+      "Quem fizer isso leva de mim, às cinco para as duas, mais cerejas do que consegue carregar."
+     ],
+     [
+      "Ob er sie dann noch essen will, bevor sie weich werden, ist allerdings sein Problem.",
+      "Se vai dar conta de comer tudo antes que amoleça, aí já é problema dele."
+     ],
+     [
+      "Mit herzlichem Gruß vom dritten Stand neben dem Brunnen",
+      "Um abraço da terceira barraca ao lado da fonte,"
+     ],
+     [
+      "Gisela",
+      "Gisela"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Feilschen",
+    "pt": "pechinchar"
+   },
+   {
+    "t": "unanständig",
+    "pt": "falta de educação"
+   },
+   {
+    "t": "Gegenangebot",
+    "pt": "contraproposta"
+   },
+   {
+    "t": "einladen",
+    "pt": "carregar"
+   },
+   {
+    "t": "Stand",
+    "pt": "barraca"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Welche Meinung vertritt Gisela in ihrem Brief?",
+    "o": [
+     "Handeln ist in Ordnung, wenn man es mit Respekt und zur rechten Zeit tut",
+     "Handeln ist unhöflich, weil es die Arbeit auf dem Markt abwertet",
+     "Handeln lohnt sich nur zwischen Händlern, die sich lange kennen"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum verhandelt sie am frühen Nachmittag lieber als am Morgen?",
+    "o": [
+     "Dann sind weniger Kunden da, die zuhören könnten",
+     "Am Morgen gelten die Preise vom Vortag",
+     "Die Ware, die übrig bleibt, hält sich nicht bis morgen"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Welcher Kunde hätte nach ihrem Rat die besten Chancen?",
+    "o": [
+     "Einer, der früh kommt und die Preise im Supermarkt nennt",
+     "Einer, der gegen Schluss viel nimmt und freundlich beginnt",
+     "Einer, der morgens für wenig Obst die Hälfte bietet"
+    ],
+    "c": 1,
+    "onde": 17
+   }
+  ]
+ }
+]

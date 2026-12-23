@@ -1,0 +1,325 @@
+[
+  {
+    "id": "agenda-a2-01", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "dialogo",
+    "titulo": "Halb sieben oder gar nicht", "titulo_pt": "Seis e meia ou nada", "lugar": "Hamburg", "nomes": ["Viktor"],
+    "vozes": { "Viktor": "m", "Kundin": "f" },
+    "paragrafos": [
+      { "q": "Viktor", "f": [["Guten Tag, hier ist Viktor, der Maler.", "Boa tarde, aqui é o Viktor, o pintor."], ["Wir wollten einen Termin für Ihre Küche machen.", "A gente ia marcar um horário para a sua cozinha."]] },
+      { "q": "Kundin", "f": [["Ja, gern. Passt Ihnen Donnerstag um zehn?", "Claro. Quinta às dez está bom para o senhor?"]] },
+      { "q": "Viktor", "f": [["Da kann ich leider nicht.", "Aí infelizmente eu não posso."], ["Ich bin den ganzen Tag auf einer Baustelle.", "Vou passar o dia inteiro numa obra."]] },
+      { "q": "Kundin", "f": [["Und Freitag am Nachmittag?", "E sexta à tarde?"]] },
+      { "q": "Viktor", "f": [["Freitag arbeite ich nur bis zwölf.", "Sexta eu só trabalho até o meio-dia."], ["Ich habe aber am Montag um halb sieben Zeit.", "Mas tenho horário na segunda às seis e meia."]] },
+      { "q": "Kundin", "f": [["Halb sieben am Morgen? Da schlafe ich noch.", "Seis e meia da manhã? A essa hora eu ainda estou dormindo."], ["Ich habe bis Mitternacht Dienst im Kino.", "Meu turno no cinema vai até meia-noite."]] },
+      { "q": "Viktor", "f": [["Sie müssen nicht mit mir reden.", "A senhora não precisa conversar comigo."], ["Geben Sie mir einfach am Sonntag den Schlüssel.", "É só me dar a chave no domingo."]] },
+      { "q": "Kundin", "f": [["Und ich kann wirklich im Bett bleiben?", "E eu posso mesmo ficar na cama?"]] },
+      { "q": "Viktor", "f": [["Natürlich. Ich male ganz leise.", "Claro. Eu pinto bem quietinho."]] },
+      { "q": "Kundin", "f": [["Gut, das passt. Aber bitte ohne Radio!", "Então fechado. Mas sem rádio, por favor!"]] }
+    ],
+    "palavras": [{ "t": "Maler", "pt": "pintor" }, { "t": "Baustelle", "pt": "obra" }, { "t": "Dienst", "pt": "turno" }, { "t": "Schlüssel", "pt": "chave" }, { "t": "leise", "pt": "baixinho" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que os dois tentam combinar?", "o": ["Um horário para pintar a cozinha", "Uma sessão no cinema", "A visita a uma obra"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Por que ela dorme até tarde?", "o": ["Está de férias", "Está gripada", "Trabalha no cinema até meia-noite"], "c": 2, "onde": 9 },
+      { "tipo": "conclusao", "q": "Como resolvem o horário cedo?", "o": ["Ele começa só na sexta", "Ele pinta enquanto ela dorme", "Ela troca de turno"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "agenda-a2-02", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "dialogo",
+    "titulo": "Wann hast du Zeit?", "titulo_pt": "Quando você tem tempo?", "lugar": "Bielefeld", "nomes": ["Julia", "Jannik"],
+    "vozes": { "Julia": "f", "Jannik": "m" },
+    "paragrafos": [
+      { "q": "Julia", "f": [["Jannik, wir müssen über den neuen Dienstplan sprechen.", "Jannik, a gente precisa falar sobre a escala nova."], ["Hast du morgen um neun Zeit?", "Amanhã às nove você pode?"]] },
+      { "q": "Jannik", "f": [["Morgen um neun habe ich eine Schulung.", "Amanhã às nove eu tenho um treinamento."], ["Vielleicht am … nein, warte.", "Quem sabe no… não, espera."], ["Passt es um elf?", "Às onze dá?"]] },
+      { "q": "Julia", "f": [["Um elf bin ich beim Kunden.", "Às onze eu estou no cliente."], ["Und am Mittwoch?", "E na quarta?"]] },
+      { "q": "Jannik", "f": [["Am Mittwoch habe ich frei, weil meine Tochter Geburtstag hat.", "Quarta eu estou de folga, porque é aniversário da minha filha."]] },
+      { "q": "Julia", "f": [["Donnerstag kann ich nicht. Freitag auch nicht.", "Quinta eu não posso. Sexta também não."], ["Vielleicht in der nächsten Woche?", "Quem sabe na semana que vem?"]] },
+      { "q": "Jannik", "f": [["Nächste Woche bist du im Urlaub.", "Semana que vem você está de férias."], ["Das hast du mir gestern erzählt.", "Você me contou isso ontem."]] },
+      { "f": [["Die beiden sehen sich über den Schreibtisch an.", "Os dois se olham por cima da mesa."], ["Sie sitzen seit zwanzig Minuten so da.", "Faz vinte minutos que estão assim."]] },
+      { "q": "Julia", "f": [["Sag mal, was machst du eigentlich jetzt?", "Me diz uma coisa, o que você está fazendo agora?"]] },
+      { "q": "Jannik", "f": [["Jetzt? Nichts Wichtiges.", "Agora? Nada importante."]] },
+      { "q": "Julia", "f": [["Gut. Dann trage ich das ein: Termin jetzt.", "Ótimo. Então vou anotar: reunião agora."]] }
+    ],
+    "palavras": [{ "t": "Dienstplan", "pt": "escala de trabalho" }, { "t": "Schulung", "pt": "treinamento" }, { "t": "frei", "pt": "de folga" }, { "t": "Urlaub", "pt": "férias" }, { "t": "trage", "pt": "anoto" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que eles precisam conversar?", "o": ["Sobre um cliente", "Sobre a nova escala", "Sobre as férias de Jannik"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Por que Jannik não pode na quarta?", "o": ["Tem um treinamento", "Vai visitar um cliente", "É aniversário da filha"], "c": 2, "onde": 7 },
+      { "tipo": "conclusao", "q": "Quando a reunião acontece, no fim?", "o": ["Na mesma hora em que falam", "Na semana que vem", "Na sexta, às onze"], "c": 0, "onde": 16 }
+    ]
+  },
+  {
+    "id": "agenda-a2-03", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "dialogo",
+    "titulo": "Das Foto", "titulo_pt": "A foto", "lugar": "Mannheim", "nomes": ["Sascha", "Patrizia"],
+    "vozes": { "Sascha": "m", "Patrizia": "f" },
+    "paragrafos": [
+      { "q": "Patrizia", "f": [["Sascha, für die Webseite fehlt nur noch dein Foto.", "Sascha, para o site só falta a sua foto."], ["Passt es dir am Dienstag?", "Terça está bom para você?"]] },
+      { "q": "Sascha", "f": [["Dienstag geht nicht. Ich war noch nicht beim Friseur.", "Terça não dá. Ainda não fui cortar o cabelo."]] },
+      { "q": "Patrizia", "f": [["Gut, dann verschieben wir es auf Freitag.", "Tá, então a gente passa para sexta."]] },
+      { "f": [["Am Freitag kommt Sascha mit einer Mütze ins Büro.", "Na sexta, Sascha chega ao escritório de gorro."]] },
+      { "q": "Sascha", "f": [["Der Friseur hat mir viel zu viel abgeschnitten.", "O cabeleireiro cortou demais."], ["Können wir den Termin noch einmal verschieben?", "A gente pode remarcar de novo?"]] },
+      { "q": "Patrizia", "f": [["Bis wann?", "Para quando?"]] },
+      { "q": "Sascha", "f": [["Bis Juni. Dann sind die Haare wieder normal.", "Para junho. Aí o cabelo já voltou ao normal."]] },
+      { "q": "Patrizia", "f": [["Die Webseite ist am Montag fertig.", "O site fica pronto na segunda."], ["Nimm bitte die Mütze ab.", "Tira o gorro, por favor."]] },
+      { "q": "Sascha", "f": [["Dann sehen mich alle!", "Aí todo mundo vai me ver!"]] },
+      { "q": "Patrizia", "f": [["Dein Foto ist zwei Zentimeter groß.", "A sua foto tem dois centímetros."], ["Lächeln, bitte.", "Sorria, por favor."]] }
+    ],
+    "palavras": [{ "t": "fehlt", "pt": "falta" }, { "t": "Friseur", "pt": "cabeleireiro" }, { "t": "verschieben", "pt": "remarcar" }, { "t": "Mütze", "pt": "gorro" }, { "t": "abgeschnitten", "pt": "cortou" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Patrizia precisa de Sascha?", "o": ["Um texto para o site", "O telefone do cabeleireiro", "Uma foto para o site"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "Por que Sascha usa gorro na sexta?", "o": ["O corte ficou curto demais", "Faz frio no escritório", "Ele não lavou o cabelo"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "Por que Patrizia não espera até junho?", "o": ["Sascha vai sair da firma", "O site sai antes e a foto é minúscula", "O fotógrafo só vem na sexta"], "c": 1, "onde": 12 }
+    ]
+  },
+  {
+    "id": "agenda-a2-04", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "cena",
+    "titulo": "Freitags um fünf", "titulo_pt": "Sexta às cinco", "lugar": "Chemnitz", "nomes": ["Alina"],
+    "vozes": { "Alina": "f", "Chef": "m" },
+    "paragrafos": [
+      { "f": [["Herr Lange trägt den neuen Termin selbst in den Kalender ein.", "O senhor Lange anota pessoalmente a reunião nova no calendário."], ["Teambesprechung, jeden Freitag um 17 Uhr.", "Reunião de equipe, toda sexta às 17h."], ["Alina sieht das und steht sofort auf.", "Alina vê aquilo e se levanta na hora."], ["Sie ist erst seit drei Wochen in der Firma.", "Ela está na firma há só três semanas."]] },
+      { "q": "Alina", "f": [["Entschuldigung, freitags um fünf kann ich leider nicht.", "Desculpe, sexta às cinco eu infelizmente não posso."]] },
+      { "q": "Chef", "f": [["Und warum nicht?", "E por que não?"]] },
+      { "q": "Alina", "f": [["Ich leite einen Chor. Wir proben um halb sechs.", "Eu rejo um coral. A gente ensaia às cinco e meia."]] },
+      { "f": [["Herr Lange sagt lange nichts.", "O senhor Lange passa um tempo sem dizer nada."], ["Alina denkt, dass sie jetzt Ärger bekommt.", "Alina acha que agora vai ter problema."], ["Dann macht er die Tür zu.", "Aí ele fecha a porta."]] },
+      { "q": "Chef", "f": [["Ein Chor? Hier in Chemnitz?", "Um coral? Aqui em Chemnitz?"], ["Wir verschieben die Besprechung auf Donnerstag.", "A gente passa a reunião para quinta."]] },
+      { "q": "Alina", "f": [["Wirklich? Vielen Dank!", "Sério? Muito obrigada!"]] },
+      { "q": "Chef", "f": [["Ich habe früher im Chor gesungen, als zweiter Bass.", "Eu já cantei em coral, de segundo baixo."], ["Suchen Sie noch Männer?", "Vocês ainda procuram homens?"]] },
+      { "q": "Alina", "f": [["Immer. Aber Sie müssen vorsingen.", "Sempre. Mas o senhor tem que fazer um teste cantando."]] },
+      { "f": [["Er wird rot und schreibt: Freitag, 17 Uhr, Probe.", "Ele fica vermelho e anota: sexta, 17h, ensaio."]] }
+    ],
+    "palavras": [{ "t": "Besprechung", "pt": "reunião" }, { "t": "leite", "pt": "rejo" }, { "t": "proben", "pt": "ensaiamos" }, { "t": "Ärger", "pt": "problema" }, { "t": "vorsingen", "pt": "cantar no teste" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema de Alina?", "o": ["A reunião cai na hora do ensaio", "Ela não sabe usar o calendário", "O chefe quer que ela cante"], "c": 0, "onde": 6 },
+      { "tipo": "detalhe", "q": "Para que dia a reunião passa?", "o": ["Sexta", "Quinta", "Sábado"], "c": 1, "onde": 11 },
+      { "tipo": "conclusao", "q": "O que o chefe pretende fazer na sexta?", "o": ["Marcar outra reunião", "Ficar até tarde no escritório", "Ir ao ensaio do coral"], "c": 2, "onde": 16 }
+    ]
+  },
+  {
+    "id": "agenda-a2-05", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "relato",
+    "titulo": "Vor der Tür", "titulo_pt": "Do lado de fora", "lugar": "Wien", "nomes": ["Franz"],
+    "vozes": { "Franz": "m", "Beamtin": "f" },
+    "paragrafos": [
+      { "f": [["Franz braucht für seinen Imbissstand eine neue Genehmigung.", "Franz precisa de uma licença nova para a sua barraca de lanches."], ["Sein Termin im Amt ist am 14. Jänner um 7:45 Uhr.", "O horário dele na repartição é 14 de janeiro, às 7h45."], ["An diesem Tag kommt aber seine Lieferung.", "Só que nesse dia chega a mercadoria dele."], ["Also ruft er an und wartet eine halbe Stunde.", "Então ele liga e espera meia hora."]] },
+      { "q": "Franz", "f": [["Grüß Gott, ich muss meinen Termin verschieben.", "Bom dia, eu preciso remarcar o meu horário."]] },
+      { "q": "Beamtin", "f": [["Der nächste freie Termin ist am 3. April.", "O próximo horário livre é 3 de abril."]] },
+      { "q": "Franz", "f": [["April? Da bin ich schon pleite!", "Abril? Até lá eu já fali!"], ["Haben Sie wirklich nichts früher?", "Não tem mesmo nada antes?"]] },
+      { "f": [["Die Frau tippt lange auf ihrem Computer.", "A mulher digita um bom tempo no computador."]] },
+      { "q": "Beamtin", "f": [["Gerade hat jemand abgesagt.", "Alguém acabou de desmarcar."], ["Der Termin ist jetzt, in zehn Minuten.", "O horário é agora, daqui a dez minutos."]] },
+      { "q": "Franz", "f": [["Jetzt passt mir sehr gut!", "Agora está ótimo!"]] },
+      { "q": "Beamtin", "f": [["Wo sind Sie denn?", "Mas onde o senhor está?"]] },
+      { "q": "Franz", "f": [["Vor Ihrer Tür, mit einem Sackerl voll Papiere.", "Na sua porta, com um Sackerl cheio de papéis."], ["Ich warte lieber hier als am Telefon.", "Prefiro esperar aqui a esperar no telefone."]] }
+    ],
+    "palavras": [{ "t": "Genehmigung", "pt": "licença" }, { "t": "Amt", "pt": "repartição" }, { "t": "Lieferung", "pt": "entrega" }, { "t": "pleite", "pt": "falido" }, { "t": "abgesagt", "pt": "desmarcou" }, { "t": "tippt", "pt": "digita" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Franz quer fazer?", "o": ["Cancelar uma entrega", "Fechar a barraca", "Mudar o dia do atendimento"], "c": 2, "onde": 4 },
+      { "tipo": "detalhe", "q": "Por que o dia 14 é ruim para ele?", "o": ["A mercadoria chega nesse dia", "Ele vai viajar", "A repartição está fechada"], "c": 0, "onde": 2 },
+      { "tipo": "conclusao", "q": "Por que ele consegue usar a vaga de agora?", "o": ["A repartição fica ao lado da barraca", "Ele já está parado na porta dela", "A funcionária atende pelo telefone"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "agenda-a2-06", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "mensagem",
+    "titulo": "Das Klavier muss warten", "titulo_pt": "O piano vai ter que esperar", "lugar": "Frankfurt", "nomes": ["Hendrik"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Liebe Frau Sommer,", "Cara senhora Sommer,"]] },
+      { "f": [["leider muss ich unseren Termin am Mittwoch verschieben.", "infelizmente preciso remarcar o nosso horário de quarta."], ["Mein Auto ist seit gestern in der Werkstatt.", "Meu carro está na oficina desde ontem."], ["Der Mechaniker hat gesagt, dass er ein Teil bestellen muss.", "O mecânico disse que precisa encomendar uma peça."], ["Das dauert mindestens eine Woche.", "Isso leva pelo menos uma semana."]] },
+      { "f": [["Ich kann Ihnen zwei neue Termine anbieten.", "Posso lhe oferecer dois novos horários."], ["Am Donnerstag um neun Uhr komme ich mit dem Fahrrad.", "Na quinta, às nove, eu vou de bicicleta."], ["Am Freitag in einer Woche habe ich das Auto wieder.", "Na sexta da semana que vem já estou com o carro."], ["Dann passt mir jede Uhrzeit.", "Aí qualquer hora me serve."], ["Welcher Tag ist Ihnen lieber?", "Que dia a senhora prefere?"]] },
+      { "f": [["Ich weiß, dass Ihre Schülerin bald ein Konzert hat.", "Sei que a sua aluna tem um concerto em breve."], ["Sagen Sie mir bitte, wann das ist.", "Me diga, por favor, quando é."]] },
+      { "f": [["Und noch eine wichtige Frage für Donnerstag.", "E mais uma pergunta importante sobre quinta."], ["Wohnen Sie wirklich ganz oben auf dem Berg?", "A senhora mora mesmo lá no alto do morro?"], ["Dann nehmen wir doch lieber den Freitag.", "Se for, é melhor a gente ficar com a sexta."]] },
+      { "f": [["Viele Grüße", "Um abraço,"], ["Hendrik Albers, Klavierstimmer", "Hendrik Albers, afinador de pianos"]] }
+    ],
+    "palavras": [{ "t": "Werkstatt", "pt": "oficina" }, { "t": "mindestens", "pt": "pelo menos" }, { "t": "anbieten", "pt": "oferecer" }, { "t": "lieber", "pt": "melhor" }, { "t": "Klavierstimmer", "pt": "afinador de pianos" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Hendrik escreve?", "o": ["Para cobrar uma aula de música", "Para remarcar a afinação do piano", "Para convidar para um concerto"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que aconteceu com ele?", "o": ["O carro está na oficina", "Ficou doente", "Perdeu uma peça do piano"], "c": 0, "onde": 2 },
+      { "tipo": "conclusao", "q": "Por que ele pode preferir a sexta?", "o": ["Na quinta ele já tem concerto", "A aluna só está em casa na sexta", "Subir o morro de bicicleta é pesado"], "c": 2, "onde": 13 }
+    ]
+  },
+  {
+    "id": "agenda-a2-07", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "aviso",
+    "titulo": "Der Ausflug ist verschoben", "titulo_pt": "O passeio foi remarcado", "lugar": "Hannover", "nomes": ["Gabi"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["An alle in der Werkstatt und im Büro!", "Para todo mundo da oficina e do escritório!"], ["Unser Betriebsausflug am Freitag fällt aus.", "O nosso passeio da firma de sexta está cancelado."], ["Der Wetterbericht hat für den ganzen Tag Sturm gemeldet.", "A previsão anunciou temporal para o dia inteiro."], ["Bei Sturm fährt auf dem See kein Schiff.", "Com temporal não sai barco no lago."]] },
+      { "f": [["Der neue Termin ist am Freitag, dem 12. Juni.", "A nova data é sexta, 12 de junho."], ["Wir treffen uns wieder um neun Uhr am Bahnhof.", "A gente se encontra de novo às nove na estação."], ["Wer an diesem Tag nicht kann, sagt bitte Gabi Bescheid.", "Quem não puder nesse dia, por favor avise a Gabi."], ["Sie sitzt bis Mittwoch am Empfang.", "Ela fica na recepção até quarta."], ["Danach ist sie selbst im Urlaub.", "Depois disso ela mesma sai de férias."]] },
+      { "f": [["Am Freitag arbeiten wir also ganz normal.", "Então sexta a gente trabalha normalmente."], ["Das Schiff haben wir noch nicht bezahlt, das war Glück.", "O barco a gente ainda não tinha pago, foi sorte."], ["Den Kuchen haben wir aber schon gestern bekommen.", "Mas o bolo já chegou ontem."], ["Er steht in der Küche, drei große Bleche.", "Está na cozinha, três assadeiras grandes."], ["Den Kuchen verschieben wir nicht.", "O bolo a gente não vai remarcar."]] }
+    ],
+    "palavras": [{ "t": "Betriebsausflug", "pt": "passeio da firma" }, { "t": "Sturm", "pt": "temporal" }, { "t": "Bescheid", "pt": "aviso" }, { "t": "Empfang", "pt": "recepção" }, { "t": "Bleche", "pt": "assadeiras" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que o aviso comunica?", "o": ["A oficina vai fechar na sexta", "A recepção tem uma funcionária nova", "O passeio da firma mudou de data"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que fazer se não puder ir em junho?", "o": ["Pagar o barco", "Avisar a Gabi até quarta", "Ligar para a estação"], "c": 1, "onde": 6 },
+      { "tipo": "conclusao", "q": "O que vai acontecer com o bolo?", "o": ["Vai ser comido no trabalho agora", "Vai ser devolvido à padaria", "Vai no barco em junho"], "c": 0, "onde": 13 }
+    ]
+  },
+  {
+    "id": "agenda-a2-08", "nivel": "A2", "tema": "trabalho", "capacidade": "agenda", "genero": "diario",
+    "titulo": "Vielleicht", "titulo_pt": "Talvez", "lugar": "Hamburg", "nomes": ["Monika"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Ich wollte mit dem Chef über mehr Geld reden.", "Eu queria falar com o chefe sobre aumento."], ["Vor zwei Monaten habe ich um einen Termin gebeten.", "Há dois meses pedi um horário."], ["Zuerst hat er gesagt: „Montag passt, Monika.“", "Primeiro ele disse: “Segunda está bom, Monika.”"], ["Am Montag hatte er Zahnschmerzen.", "Na segunda ele estava com dor de dente."], ["Dann musste er zur Messe, danach zu seiner Mutter.", "Depois teve que ir a uma feira, depois à casa da mãe."], ["Einmal hat er sich sogar im Lager versteckt.", "Uma vez ele até se escondeu no depósito."]] },
+      { "f": [["Gestern hat er endlich selbst einen Termin vorgeschlagen: heute um drei.", "Ontem, enfim, ele mesmo propôs um horário: hoje às três."], ["Aber heute um drei hatte ich keine Zeit.", "Mas hoje às três eu não podia."], ["Ich musste das Auto aus der Werkstatt holen.", "Eu tinha que buscar o carro na oficina."], ["Also habe ich geschrieben: „Können wir das verschieben?“", "Então escrevi: “A gente pode remarcar?”"]] },
+      { "f": [["Fünf Minuten später war er an meinem Tisch.", "Cinco minutos depois ele estava na minha mesa."], ["Er war richtig beleidigt.", "Estava ofendido de verdade."], ["Seitdem hat er zweimal gefragt, ob ich morgen Zeit habe.", "Desde então já perguntou duas vezes se posso amanhã."], ["Ich habe ganz ruhig geantwortet: „Vielleicht.“", "Respondi com toda a calma: “Talvez.”"]] }
+    ],
+    "palavras": [{ "t": "gebeten", "pt": "pedi" }, { "t": "Zahnschmerzen", "pt": "dor de dente" }, { "t": "Messe", "pt": "feira comercial" }, { "t": "vorgeschlagen", "pt": "propôs" }, { "t": "beleidigt", "pt": "ofendido" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que Monika quer falar com o chefe?", "o": ["Sobre um aumento", "Sobre as férias", "Sobre a oficina"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Por que ela não pode hoje às três?", "o": ["Está com dor de dente", "Vai visitar a mãe", "Precisa buscar o carro"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "O que mudou entre os dois?", "o": ["Ela desistiu do aumento", "Agora é ele quem corre atrás do horário", "O chefe passou a evitá-la mais"], "c": 1, "onde": 12 }
+    ]
+  },
+  {
+    "id": "telefone-a2-01", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "dialogo",
+    "titulo": "Ein Anruf für Balthasar", "titulo_pt": "Uma ligação para o Balthasar", "lugar": "Frankfurt", "nomes": ["Balthasar"],
+    "vozes": { "Kollege": "m", "Anruferin": "f" },
+    "paragrafos": [
+      { "q": "Kollege", "f": [["Firma Dachbau Roth, guten Tag.", "Telhados Roth, boa tarde."]] },
+      { "q": "Anruferin", "f": [["Guten Tag, ich möchte bitte mit Balthasar sprechen.", "Boa tarde, eu queria falar com o Balthasar, por favor."]] },
+      { "q": "Kollege", "f": [["Er ist gerade auf dem Dach.", "Ele está no telhado agora."], ["Kann ich ihm etwas ausrichten?", "Quer deixar um recado para ele?"]] },
+      { "q": "Anruferin", "f": [["Ja. Sagen Sie ihm, dass seine Mutter angerufen hat.", "Quero. Diga a ele que a mãe dele ligou."]] },
+      { "q": "Kollege", "f": [["Gern. Ist etwas passiert?", "Pode deixar. Aconteceu alguma coisa?"]] },
+      { "q": "Anruferin", "f": [["Nein. Er hat seit drei Wochen nicht angerufen.", "Não. Faz três semanas que ele não liga."], ["Das ist passiert.", "Foi isso que aconteceu."]] },
+      { "q": "Kollege", "f": [["Oh. Soll er Sie heute zurückrufen?", "Ah. É para ele retornar hoje?"]] },
+      { "q": "Anruferin", "f": [["Wenn er Zeit hat, ja.", "Se tiver tempo, sim."], ["Wenn er keine Zeit hat, auch.", "Se não tiver, também."]] },
+      { "q": "Kollege", "f": [["Alles klar. Hat er Ihre Nummer?", "Certo. Ele tem o seu número?"]] },
+      { "q": "Anruferin", "f": [["Er hat meine Nummer, junger Mann.", "Ele tem o meu número, rapaz."], ["Er benutzt sie nur nicht.", "Só não usa."]] },
+      { "f": [["Nach dem Gespräch ruft der Kollege selbst seine Mutter an.", "Depois da conversa, o colega liga para a própria mãe."]] }
+    ],
+    "palavras": [{ "t": "ausrichten", "pt": "dar um recado" }, { "t": "passiert", "pt": "aconteceu" }, { "t": "zurückrufen", "pt": "retornar a ligação" }, { "t": "benutzt", "pt": "usa" }, { "t": "Gespräch", "pt": "conversa" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Quem liga para Balthasar?", "o": ["Uma cliente com o telhado furado", "A mãe dele", "Uma colega da firma"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "Onde Balthasar está?", "o": ["No almoço", "De férias", "No telhado"], "c": 2, "onde": 2 },
+      { "tipo": "conclusao", "q": "Por que o colega liga para a mãe dele?", "o": ["A bronca da senhora mexeu com ele", "A senhora pediu esse favor", "Ele precisa do número de Balthasar"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "telefone-a2-02", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "dialogo",
+    "titulo": "Kein Licht in der Küche", "titulo_pt": "Cozinha no escuro", "lugar": "Chemnitz", "nomes": ["Artur", "Ingeborg"],
+    "vozes": { "Artur": "m", "Ingeborg": "f" },
+    "paragrafos": [
+      { "q": "Artur", "f": [["Elektro Winkler, Artur am Apparat.", "Elétrica Winkler, Artur falando."]] },
+      { "q": "Ingeborg", "f": [["Hier ist Ingeborg Haase aus der Gartenstraße.", "Aqui é Ingeborg Haase, da Gartenstraße."], ["Ich möchte den Chef sprechen.", "Eu queria falar com o chefe."]] },
+      { "q": "Artur", "f": [["Der Chef ist nicht da. Ich notiere alles.", "O chefe não está. Eu anoto tudo."], ["Wie ist Ihre Nummer?", "Qual é o seu número?"]] },
+      { "q": "Ingeborg", "f": [["Null, drei, sieben, eins, dann vierzig, zweiundachtzig.", "Zero, três, sete, um, depois quarenta, oitenta e dois."]] },
+      { "q": "Artur", "f": [["Vierzig, achtundzwanzig. Habe ich.", "Quarenta, vinte e oito. Anotado."]] },
+      { "q": "Ingeborg", "f": [["Nein, zweiundachtzig! Erst die Zwei, dann die Achtzig.", "Não, oitenta e dois! Primeiro o dois, depois o oitenta."]] },
+      { "q": "Artur", "f": [["Entschuldigung, ich bin erst im ersten Lehrjahr.", "Desculpe, estou no primeiro ano de aprendiz."], ["Und was soll ich dem Chef ausrichten?", "E qual é o recado para o chefe?"]] },
+      { "q": "Ingeborg", "f": [["Dass er gestern bei mir war.", "Que ele esteve na minha casa ontem."], ["Seitdem geht in der Küche kein Licht mehr.", "Desde então a luz da cozinha não acende mais."], ["Ich koche mit einer Taschenlampe im Mund.", "Estou cozinhando com uma lanterna na boca."]] },
+      { "q": "Artur", "f": [["Oh. Dann ist morgen wohl zu spät.", "Ih. Então amanhã é tarde demais, né."]] },
+      { "q": "Ingeborg", "f": [["Allerdings.", "Pois é."]] },
+      { "q": "Artur", "f": [["Er ist auf dem Dach gegenüber. Ich winke ihm.", "Ele está no telhado aqui em frente. Vou acenar para ele."]] }
+    ],
+    "palavras": [{ "t": "Apparat", "pt": "telefone" }, { "t": "Lehrjahr", "pt": "ano de aprendizado" }, { "t": "Taschenlampe", "pt": "lanterna" }, { "t": "gegenüber", "pt": "em frente" }, { "t": "winke", "pt": "aceno" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o problema de Ingeborg?", "o": ["O telefone dela quebrou", "O chefe cobrou errado", "A cozinha ficou sem luz"], "c": 2, "onde": 11 },
+      { "tipo": "detalhe", "q": "O que Artur anota errado?", "o": ["O fim do número", "O nome da rua", "O dia da visita"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "O que Artur decide fazer?", "o": ["Pedir que ela ligue amanhã", "Chamar o chefe na mesma hora", "Ir sozinho consertar a luz"], "c": 1, "onde": 15 }
+    ]
+  },
+  {
+    "id": "telefone-a2-03", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "dialogo",
+    "titulo": "Der ehrliche Praktikant", "titulo_pt": "O estagiário sincero", "lugar": "Mannheim", "nomes": ["Ingeborg"],
+    "vozes": { "Anrufer": "m", "Praktikant": "m" },
+    "paragrafos": [
+      { "q": "Praktikant", "f": [["Steuerbüro Keller, guten Tag.", "Escritório de contabilidade Keller, boa tarde."]] },
+      { "q": "Anrufer", "f": [["Brandt, guten Tag. Könnte ich bitte Frau Ingeborg Keller sprechen?", "Aqui é Brandt, boa tarde. Eu poderia falar com a dona Ingeborg Keller?"]] },
+      { "q": "Praktikant", "f": [["Sie ist leider in der Mittagspause.", "Ela infelizmente está no horário de almoço."]] },
+      { "q": "Anrufer", "f": [["Wann kommt sie zurück?", "A que horas ela volta?"]] },
+      { "q": "Praktikant", "f": [["Um zwei. Aber sie hat mir etwas gesagt.", "Às duas. Mas ela me disse uma coisa."], ["Wenn Sie anrufen, ist sie in einer Besprechung.", "Se o senhor ligar, ela está em reunião."]] },
+      { "q": "Anrufer", "f": [["Aha. In einer Besprechung, also.", "Ah, é. Em reunião, então."]] },
+      { "q": "Praktikant", "f": [["Ja. Mit einem Teller Nudeln, beim Italiener.", "É. Com um prato de macarrão, no italiano."]] },
+      { "q": "Anrufer", "f": [["Sind Sie neu da?", "Você é novo aí?"]] },
+      { "q": "Praktikant", "f": [["Seit Montag. Merkt man das?", "Desde segunda. Dá para perceber?"]] },
+      { "q": "Anrufer", "f": [["Ein bisschen. Können Sie ihr eine Nachricht geben?", "Um pouco. Você pode passar um recado para ela?"]] },
+      { "q": "Praktikant", "f": [["Natürlich. Ich habe schon einen Stift in der Hand.", "Claro. Já estou com a caneta na mão."]] },
+      { "q": "Anrufer", "f": [["Ich rufe um zwei noch einmal an.", "Eu ligo de novo às duas."], ["Dann möchte ich wissen, wie die Nudeln waren.", "Aí eu quero saber como estava o macarrão."]] }
+    ],
+    "palavras": [{ "t": "Mittagspause", "pt": "horário de almoço" }, { "t": "Teller", "pt": "prato" }, { "t": "Merkt", "pt": "percebe" }, { "t": "Nachricht", "pt": "recado" }, { "t": "Stift", "pt": "caneta" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que o senhor Brandt não consegue falar com ela?", "o": ["Ela saiu para almoçar", "Ela está de férias", "Ela está com outro cliente"], "c": 0, "onde": 2 },
+      { "tipo": "detalhe", "q": "O que ela mandou o estagiário dizer?", "o": ["Que volta amanhã", "Que está em reunião", "Que saiu com um italiano"], "c": 1, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que o senhor Brandt ficou sabendo?", "o": ["Que o escritório vai fechar", "Que o estagiário não tem caneta", "Que a desculpa da reunião era mentira"], "c": 2, "onde": 7 }
+    ]
+  },
+  {
+    "id": "telefone-a2-04", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "cena",
+    "titulo": "Nach dem Ton", "titulo_pt": "Depois do sinal", "lugar": "Hamburg", "nomes": ["Jannik"],
+    "vozes": { "Jannik": "m" },
+    "paragrafos": [
+      { "f": [["Jannik muss eine Kundin anrufen, weil ihr Sofa später kommt.", "Jannik precisa ligar para uma cliente porque o sofá dela vai atrasar."], ["Er telefoniert nicht gern.", "Ele não gosta de falar ao telefone."], ["Deshalb hat er alles auf einen Zettel geschrieben.", "Por isso escreveu tudo num papel."], ["Er übt den Text dreimal vor dem Spiegel im Lager.", "Ensaia o texto três vezes na frente do espelho do depósito."], ["Dann wählt er die Nummer.", "Aí disca o número."], ["Zum Glück ist nur der Anrufbeantworter dran.", "Por sorte só atende a secretária eletrônica."]] },
+      { "q": "Jannik", "f": [["Guten Tag, hier ist äh … das Möbelhaus.", "Boa tarde, aqui é, hã… a loja de móveis."], ["Ihr Sofa kommt nicht am Dienstag, sondern am Freitag.", "O seu sofá não chega na terça, e sim na sexta."], ["Es tut uns sehr leid.", "Nós sentimos muito."], ["Bitte rufen Sie mich zurück. Auf Wiederhören!", "Por favor, me retorne. Até logo!"]] },
+      { "f": [["Jannik legt auf und ist stolz.", "Jannik desliga, orgulhoso."], ["Er hat nur zwei Mal „äh“ gesagt.", "Só disse “hã” duas vezes."], ["Dann liest er den Zettel noch einmal.", "Aí lê o papel mais uma vez."], ["Ganz oben steht in großen Buchstaben: NAMEN SAGEN!", "Bem no alto está escrito em letras grandes: DIZER O NOME!"], ["Er wählt die Nummer noch einmal.", "Ele disca o número de novo."]] },
+      { "q": "Jannik", "f": [["Ich bin’s noch einmal.", "Sou eu de novo."], ["Der von eben.", "O de agora há pouco."]] }
+    ],
+    "palavras": [{ "t": "Zettel", "pt": "papel" }, { "t": "übt", "pt": "ensaia" }, { "t": "Anrufbeantworter", "pt": "secretária eletrônica" }, { "t": "stolz", "pt": "orgulhoso" }, { "t": "eben", "pt": "agora há pouco" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Jannik liga para a cliente?", "o": ["Ela não pagou o sofá", "O sofá chegou quebrado", "O sofá dela vai atrasar"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que ele esquece de dizer?", "o": ["O próprio nome", "O novo dia", "Que sente muito"], "c": 0, "onde": 13 },
+      { "tipo": "conclusao", "q": "Por que a segunda ligação é engraçada?", "o": ["Ele ensaia de novo na frente do espelho", "Ele volta a ligar e continua sem dizer quem é", "A cliente atende e não o reconhece"], "c": 1, "onde": 16 }
+    ]
+  },
+  {
+    "id": "telefone-a2-05", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "relato",
+    "titulo": "Bitte zurückrufen", "titulo_pt": "Favor retornar", "lugar": "Bielefeld", "nomes": ["Elisabeth"],
+    "vozes": { "Elisabeth": "f", "Herr": "m" },
+    "paragrafos": [
+      { "f": [["Elisabeth hat die Stelle in der Hausverwaltung gerade erst übernommen.", "Elisabeth acabou de assumir a vaga na administradora de prédios."], ["Unter dem Telefon findet sie einen alten Zettel.", "Embaixo do telefone ela acha um papel velho."], ["„Herrn Wolf wegen Parkplatz zurückrufen!“", "“Retornar ao senhor Wolf sobre vaga de garagem!”"], ["Das Datum ist der 4. März, jetzt ist Oktober.", "A data é 4 de março, e agora é outubro."], ["Niemand im Büro kennt einen Herrn Wolf.", "Ninguém no escritório conhece um senhor Wolf."], ["Trotzdem wählt sie die Nummer.", "Mesmo assim, ela disca o número."]] },
+      { "q": "Elisabeth", "f": [["Guten Tag, hier ist Elisabeth Kranz von der Hausverwaltung.", "Boa tarde, aqui é Elisabeth Kranz, da administradora."], ["Sie haben angerufen, weil Sie einen Parkplatz suchen.", "O senhor ligou porque está procurando uma vaga."]] },
+      { "q": "Herr", "f": [["Ja, das war im März!", "Liguei, sim, foi em março!"]] },
+      { "q": "Elisabeth", "f": [["Ich weiß. Es tut mir wirklich leid.", "Eu sei. Peço desculpas de verdade."], ["Jetzt ist ein Platz frei.", "Agora tem uma vaga livre."]] },
+      { "f": [["Am anderen Ende ist es kurz still.", "Do outro lado fica um silêncio rápido."]] },
+      { "q": "Herr", "f": [["Ich brauche keinen Parkplatz mehr.", "Não preciso mais de vaga."], ["Im Juni habe ich mein Auto verkauft.", "Em junho eu vendi o carro."], ["Ich habe zu lange gewartet.", "Esperei demais."], ["Aber ich freue mich, dass Sie anrufen.", "Mas fico contente com a sua ligação."], ["Haben Sie auch einen Platz für ein Lastenrad?", "Vocês também têm lugar para uma bicicleta de carga?"]] }
+    ],
+    "palavras": [{ "t": "Stelle", "pt": "vaga de emprego" }, { "t": "Hausverwaltung", "pt": "administradora" }, { "t": "übernommen", "pt": "assumiu" }, { "t": "Trotzdem", "pt": "mesmo assim" }, { "t": "Lastenrad", "pt": "bicicleta de carga" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Elisabeth faz no texto?", "o": ["Procura uma vaga para o carro dela", "Retorna uma ligação muito antiga", "Vende um carro para um cliente"], "c": 1, "onde": 5 },
+      { "tipo": "detalhe", "q": "Quando o senhor Wolf tinha ligado?", "o": ["Em março", "Em junho", "Em outubro"], "c": 0, "onde": 3 },
+      { "tipo": "conclusao", "q": "Por que ele não quer mais a vaga?", "o": ["Mudou de cidade", "Achou a vaga cara demais", "Já não tem carro"], "c": 2, "onde": 13 }
+    ]
+  },
+  {
+    "id": "telefone-a2-06", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "mensagem",
+    "titulo": "Die Serviette", "titulo_pt": "O guardanapo", "lugar": "Hannover", "nomes": ["Orhan", "Diana", "Silke"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Hallo Orhan,", "Oi, Orhan,"]] },
+      { "f": [["um eins hat eine Frau Diana Richter für dich angerufen.", "à uma hora uma tal de Diana Richter ligou para você."], ["Du warst gerade beim Zahnarzt.", "Você estava no dentista."], ["Sie hat gesagt, dass es um das Fest am Samstag geht.", "Ela disse que é sobre a festa de sábado."], ["Sie braucht nicht zwanzig Stühle, sondern zweihundert.", "Ela não precisa de vinte cadeiras, e sim de duzentas."], ["Du sollst sie unbedingt vor fünf zurückrufen.", "Você precisa retornar para ela antes das cinco, sem falta."], ["Wenn du nicht anrufst, bestellt sie bei der Konkurrenz.", "Se você não ligar, ela fecha com a concorrência."]] },
+      { "f": [["Ich hatte kein Papier, deshalb steht die Nummer auf einer Serviette.", "Eu não tinha papel, por isso o número está num guardanapo."], ["Die Serviette war dann leider unter meiner Suppe.", "Depois o guardanapo infelizmente ficou embaixo da minha sopa."], ["Man kann noch fast alles lesen.", "Ainda dá para ler quase tudo."], ["Nur die letzte Zahl ist eine Sieben oder eine Eins.", "O último número pode ser um 7 ou um 1."], ["Probier zuerst die Sieben.", "Tenta primeiro o sete."], ["Die Eins sieht mir mehr nach Tomate aus.", "O 1 está me parecendo mais molho de tomate."]] },
+      { "f": [["Liebe Grüße", "Beijo,"], ["Silke", "Silke"]] }
+    ],
+    "palavras": [{ "t": "Zahnarzt", "pt": "dentista" }, { "t": "unbedingt", "pt": "sem falta" }, { "t": "Konkurrenz", "pt": "concorrência" }, { "t": "Serviette", "pt": "guardanapo" }, { "t": "Zahl", "pt": "número" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que é a mensagem?", "o": ["Convidar Orhan para uma festa", "Marcar um almoço com Orhan", "Passar um recado de uma cliente"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "Quantas cadeiras a cliente quer?", "o": ["Vinte", "Duzentas", "Setenta"], "c": 1, "onde": 4 },
+      { "tipo": "conclusao", "q": "Por que o último número é duvidoso?", "o": ["A sopa manchou o guardanapo", "A cliente falou muito rápido", "Orhan apagou o fim sem querer"], "c": 0, "onde": 8 }
+    ]
+  },
+  {
+    "id": "telefone-a2-07", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "anuncio",
+    "titulo": "Schneiderei im Urlaub", "titulo_pt": "Ateliê de férias", "lugar": "Frankfurt", "nomes": ["Vera", "Lilli"],
+    "vozes": { "Vera": "f" },
+    "paragrafos": [
+      { "q": "Vera", "f": [["Guten Tag, hier ist die Schneiderei von Vera Aslan.", "Olá, aqui é o ateliê de costura de Vera Aslan."], ["Leider kann ich Ihren Anruf nicht annehmen.", "Infelizmente não posso atender a sua ligação."], ["Vom 2. bis zum 23. August bin ich im Urlaub.", "De 2 a 23 de agosto estou de férias."]] },
+      { "q": "Vera", "f": [["Wenn Sie eine Hose abholen möchten, warten Sie bitte.", "Se você quer retirar uma calça, por favor espere."], ["Hosen warten bei mir sehr gern.", "Calça não se importa de esperar aqui."], ["Wenn Sie einen neuen Termin brauchen, sprechen Sie nach dem Ton.", "Se precisar marcar um horário, fale depois do sinal."], ["Sagen Sie mir Ihren Namen und Ihre Nummer.", "Me diga o seu nome e o seu número."], ["Bitte sprechen Sie langsam und nennen Sie die Nummer zweimal.", "Fale devagar, por favor, e repita o número."], ["Ich rufe Sie dann ab dem 24. zurück.", "Eu retorno a partir do dia 24."]] },
+      { "q": "Vera", "f": [["Und jetzt noch etwas für eine junge Frau aus Höchst.", "E agora um aviso para uma moça de Höchst."], ["Wenn Ihre Hochzeit vor dem 24. August ist: keine Panik!", "Se o seu casamento for antes de 24 de agosto: sem pânico!"], ["Das Kleid ist fertig.", "O vestido está pronto."], ["Es hängt bei meiner Nachbarin Lilli im Schlafzimmer.", "Está pendurado no quarto da minha vizinha Lilli."], ["Sie wohnt links neben dem Laden.", "Ela mora à esquerda da loja."], ["Bringen Sie ihr bitte keine Blumen, sie hat Heuschnupfen.", "Por favor, não leve flores para ela: tem alergia a pólen."]] }
+    ],
+    "palavras": [{ "t": "Schneiderei", "pt": "ateliê de costura" }, { "t": "annehmen", "pt": "atender" }, { "t": "abholen", "pt": "retirar" }, { "t": "nennen", "pt": "digam" }, { "t": "Kleid", "pt": "vestido" }, { "t": "Heuschnupfen", "pt": "alergia a pólen" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que é este texto?", "o": ["A gravação de um ateliê em férias", "A propaganda de uma loja de noivas", "O recado de uma cliente atrasada"], "c": 0, "onde": 2 },
+      { "tipo": "detalhe", "q": "A partir de quando Vera retorna?", "o": ["De 2 de agosto", "De 23 de setembro", "De 24 de agosto"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "Como a noiva consegue o vestido a tempo?", "o": ["Espera Vera voltar de viagem", "Pega na casa da vizinha", "Recebe em casa pelo correio"], "c": 1, "onde": 12 }
+    ]
+  },
+  {
+    "id": "telefone-a2-08", "nivel": "A2", "tema": "trabalho", "capacidade": "telefone", "genero": "diario",
+    "titulo": "Herr Seifert ruft an", "titulo_pt": "O senhor Seifert liga", "lugar": "Chemnitz", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Seit drei Wochen sitze ich in der Zentrale.", "Faz três semanas que estou na central telefônica."], ["Jeden Tag um zehn ruft Herr Seifert an.", "Todo dia às dez o senhor Seifert liga."], ["Er will immer Herrn Neumann sprechen.", "Ele sempre quer falar com o senhor Neumann."], ["Herr Neumann ist aber seit zwei Jahren in Rente.", "Só que o senhor Neumann se aposentou há dois anos."], ["„Dann sagen Sie ihm, dass ich angerufen habe“, sagt Herr Seifert.", "“Então diga a ele que eu liguei”, diz o senhor Seifert."], ["Die Kollegen sagen nur „ja, ja“ und legen auf.", "Os colegas só dizem “sei, sei” e desligam."]] },
+      { "f": [["Gestern habe ich die alte Nummer von Herrn Neumann gefunden.", "Ontem achei o número antigo do senhor Neumann."], ["Ich habe ihn angerufen und ihm alles erzählt.", "Liguei para ele e contei tudo."], ["Er war lange still.", "Ele ficou um bom tempo calado."], ["Die beiden haben früher zusammen an der Kasse gearbeitet.", "Os dois trabalhavam juntos no caixa antigamente."], ["Am Abend hat er Herrn Seifert zurückgerufen.", "À noite ele retornou para o senhor Seifert."]] },
+      { "f": [["Heute um zehn hat mein Telefon wieder geklingelt.", "Hoje às dez o meu telefone tocou de novo."], ["Ich habe gedacht: Das kann nicht sein.", "Pensei: não é possível."], ["„Hier Seifert“, hat er gesagt.", "“Aqui é o Seifert”, ele disse."], ["„Bitte richten Sie Herrn Neumann aus, dass er mich angerufen hat.“", "“Por favor, diga ao senhor Neumann que ele me ligou.”"]] }
+    ],
+    "palavras": [{ "t": "Zentrale", "pt": "central telefônica" }, { "t": "Rente", "pt": "aposentadoria" }, { "t": "legen auf", "pt": "desligam" }, { "t": "Kasse", "pt": "caixa" }, { "t": "geklingelt", "pt": "tocou" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é o caso que a autora conta?", "o": ["Um aposentado quer o emprego de volta", "Um homem liga todo dia para um aposentado", "Um colega nunca atende o telefone"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que os dois homens têm em comum?", "o": ["São da mesma família", "Moram na mesma rua", "Trabalharam juntos no caixa"], "c": 2, "onde": 9 },
+      { "tipo": "conclusao", "q": "Por que o senhor Seifert liga hoje?", "o": ["Para contar, feliz, que o amigo ligou", "O colega não retornou a ligação", "Ele esqueceu a conversa de ontem"], "c": 0, "onde": 14 }
+    ]
+  }
+]

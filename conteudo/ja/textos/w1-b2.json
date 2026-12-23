@@ -1,0 +1,100 @@
+[
+  {
+    "id": "registro-b2-01", "nivel": "B2", "tema": "casa", "capacidade": "registro", "genero": "cena",
+    "titulo": "在宅勤務の三つの声", "titulo_pt": "As três vozes do trabalho em casa", "lugar": "横浜", "nomes": ["由香"],
+    "vozes": { "由香": "f", "取引先": "m" },
+    "paragrafos": [
+      { "f": [["在宅勤務の日の由香さんには、声が三つある。", "Nos dias em que trabalha em casa, Yuka tem três vozes."], ["息子用と、近所用と、取引先用だ。", "Uma para o filho, uma para os vizinhos e uma para os clientes."]] },
+      { "f": [["三つとも、言いたいことはたいてい同じである。", "Nas três, o que ela quer dizer costuma ser a mesma coisa."], ["つまり、「静かにして」だ。", "Ou seja: “fica quieto”."]] },
+      { "q": "由香", "f": [["ちょっと、ドア閉めて！", "Ô, fecha essa porta!"], ["今から会議なんだってば。", "Já falei que vou entrar em reunião."]] },
+      { "f": [["五分後、今度は隣の家の庭から芝刈り機の音がしてきた。", "Cinco minutos depois, veio do quintal ao lado o barulho de um cortador de grama."], ["由香さんは窓から顔を出し、にっこり笑った。", "Yuka pôs a cabeça para fora da janela e abriu um sorriso."]] },
+      { "q": "由香", "f": [["いつもお世話になってます。", "Oi, tudo bem com o senhor?"], ["すみません、30分ほど音を控えていただけると助かるんですが……。", "Desculpe, mas se desse para segurar o barulho uma meia horinha, me ajudava muito…"]] },
+      { "f": [["隣のご主人は快く機械を止めてくれた。", "O vizinho desligou a máquina de bom grado."], ["ところが会議が始まると、取引先の部長の後ろで犬がほえ出した。", "Só que, começada a reunião, um cachorro desandou a latir atrás do gerente do cliente."], ["相手は大事なお客様だから、「黙らせてください」などとは、口が裂けても言えない。", "E é um cliente importante: dizer “cale esse bicho” é coisa que ela não diria nem morta."]] },
+      { "q": "由香", "f": [["恐れ入りますが、お声が少々遠いようでございまして。", "Peço mil desculpas, mas parece que a sua voz está chegando um pouco distante."], ["もしよろしければ、お部屋を移っていただくことは可能でしょうか。", "Caso não seja incômodo, seria possível o senhor passar para outro cômodo?"]] },
+      { "q": "取引先", "f": [["いやあ、これは失礼いたしました。", "Ih, peço desculpas."]] },
+      { "f": [["ここまでは完璧だった。", "Até aqui, tudo perfeito."], ["問題は昼の12時に起きた。", "O problema veio ao meio-dia."], ["会議が長引く中、息子が台所で食べ物をそのままにして、ゲームを始めたのが見えたのだ。", "Com a reunião se arrastando, ela viu o filho largar a comida na cozinha e começar um jogo."], ["由香さんはマイクを切ったつもりで、大声を出した。", "Achando que tinha desligado o microfone, Yuka berrou:"]] },
+      { "q": "由香", "f": [["冷めるでしょ！", "Vai esfriar!"], ["さっさと食べなさい！", "Come isso de uma vez!"]] },
+      { "f": [["画面の中で、部長の動きが止まった。", "Na tela, o gerente congelou."], ["マイクは、切れていなかった。", "O microfone não estava desligado."]] },
+      { "q": "取引先", "f": [["……はい。", "… Sim, senhora."], ["実は朝から何も食べておりませんで。", "Na verdade, não comi nada desde cedo."], ["お言葉に甘えて、いただいてまいります。", "Já que a senhora insiste, vou lá comer."]] },
+      { "f": [["そう言うと、部長は本当に画面から消えた。", "Dito isso, o gerente sumiu mesmo da tela."], ["息子はまだゲームをしていた。", "O filho continuava jogando."]] }
+    ],
+    "palavras": [{ "t": "在宅勤務", "pt": "trabalho em casa" }, { "t": "取引先", "pt": "cliente" }, { "t": "芝刈り機", "pt": "cortador de grama" }, { "t": "控えて", "pt": "segurar" }, { "t": "恐れ入ります", "pt": "peço desculpas" }, { "t": "長引く", "pt": "se arrastar" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "この話の中心は何ですか。", "o": ["隣の家との長年のけんか", "相手によって変わる話し方", "息子のゲームの成績"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "由香さんは部長に何を頼みましたか。", "o": ["犬を外に出すこと", "会議を早く終えること", "別の部屋へ移ること"], "c": 2, "onde": 14 },
+      { "tipo": "conclusao", "q": "部長が画面から消えたのはなぜですか。", "o": ["息子への言葉を自分に言われたことにして食事に行ったから", "怒って会議をやめてしまったから", "マイクが急に切れてしまったから"], "c": 0, "onde": 26 }
+    ]
+  },
+  {
+    "id": "registro-b2-02", "nivel": "B2", "tema": "casa", "capacidade": "registro", "genero": "carta",
+    "titulo": "貼り紙の敬語を減らしませんか", "titulo_pt": "Vamos cortar o excesso de cerimônia nos avisos", "lugar": "川越", "nomes": ["浩"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["町内会長様", "Ao presidente da associação de moradores,"]] },
+      { "f": [["いつも町のためにご尽力いただき、ありがとうございます。", "Obrigado por todo o seu empenho em favor do bairro."], ["今日は、ゴミ置き場の貼り紙について提案があり、筆を取りました。", "Escrevo hoje para fazer uma proposta sobre o cartaz do ponto do lixo."]] },
+      { "f": [["現在の貼り紙には、こう書かれています。", "O cartaz atual diz o seguinte:"], ["「収集日以外のゴミ出しは、何卒ご遠慮くださいますようお願い申し上げます」", "“Rogamos a vossa gentileza de abster-se de depositar resíduos fora dos dias de coleta.”"]] },
+      { "f": [["丁寧な文であることは間違いありません。", "É um texto educado, sem a menor dúvida."], ["しかし、この町には外国から来た方も、小学生も住んでいます。", "Só que neste bairro moram também pessoas vindas de outros países e crianças do primário."], ["先日、隣の小学生に意味を聞かれ、私は「出すなってことだよ」と答えました。", "Outro dia a criança do vizinho me perguntou o que aquilo queria dizer, e eu respondi: “Quer dizer pra não botar”."], ["すると、「じゃあ、そう書けばいいのに」と言われてしまいました。", "E ouvi de volta: “Então por que não escrevem isso?”."]] },
+      { "f": [["もちろん、「出すな」と書けと言いたいわけではありません。", "Claro, não estou dizendo que se escreva “Não bote”."], ["命令されて気分がいい人はいないでしょう。", "Ninguém gosta de receber ordem."], ["私が提案したいのは、その中間です。", "O que proponho é o meio-termo:"], ["「ゴミは決まった日の朝に出してください」", "“Coloque o lixo na manhã do dia marcado, por favor.”"]] },
+      { "f": [["敬語は、相手を大切に思う気持ちを伝えるためのものです。", "A linguagem de respeito existe para mostrar consideração pelo outro."], ["とはいえ、相手に伝わらなければ、その気持ちも届きません。", "Mas, se o outro não entende, a consideração também não chega."], ["分かる言葉で書くことこそ、本当の丁寧さではないでしょうか。", "Escrever de um jeito que se entenda não seria a verdadeira gentileza?"]] },
+      { "f": [["ご検討いただければ幸いです。", "Ficarei grato se o senhor puder considerar."], ["3丁目の浩", "Hiroshi, quadra 3"]] },
+      { "f": [["【町内会長からの返事】", "RESPOSTA DO PRESIDENTE"]] },
+      { "f": [["このたびは貴重なご意見を賜り、誠にありがたく拝読いたしました。", "Foi com sincera gratidão que li a valiosíssima opinião que V. Sa. houve por bem me conceder."], ["つきましては、次回の役員会におきまして、慎重に検討させていただく所存でございます。", "Destarte, é meu propósito submetê-la a criteriosa apreciação na próxima reunião da diretoria."]] },
+      { "f": [["追伸。", "P.S."], ["つまり、次の会で話し合うってことです。", "Quer dizer: a gente conversa sobre isso na próxima reunião."]] }
+    ],
+    "palavras": [{ "t": "貼り紙", "pt": "cartaz" }, { "t": "ご遠慮", "pt": "abster-se" }, { "t": "提案", "pt": "proposta" }, { "t": "検討", "pt": "análise" }, { "t": "役員会", "pt": "reunião da diretoria" }, { "t": "追伸", "pt": "P.S." }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "浩さんが手紙で提案していることは何ですか。", "o": ["ゴミを集める日を増やすこと", "貼り紙を分かりやすい言葉にすること", "外国の言葉の貼り紙を作ること"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "浩さんが勧める文はどれですか。", "o": ["ゴミを出すな", "ゴミ出しはご遠慮申し上げます", "決まった日の朝に出してください"], "c": 2, "onde": 12 },
+      { "tipo": "conclusao", "q": "会長の追伸にはどんな面白さがありますか。", "o": ["難しく書いた後で、自分も簡単な言葉に言い直している", "提案をはっきり断っている", "小学生が返事を書いたことが分かる"], "c": 0, "onde": 22 }
+    ]
+  },
+  {
+    "id": "hipoteses-b2-01", "nivel": "B2", "tema": "casa", "capacidade": "hipoteses", "genero": "dialogo",
+    "titulo": "買わなかった家のパン", "titulo_pt": "O pão da casa que não compramos", "lugar": "松本", "nomes": ["哲也", "直美"],
+    "vozes": { "哲也": "m", "直美": "f", "店の人": "f" },
+    "paragrafos": [
+      { "f": [["日曜日の朝、哲也さんと直美さんは、5年ぶりにあの通りを歩いていた。", "Num domingo de manhã, Tetsuya e Naomi passavam por aquela rua pela primeira vez em cinco anos."]] },
+      { "q": "哲也", "f": [["ほら、あの家。", "Olha, a casa."], ["青い屋根の。", "A do telhado azul."]] },
+      { "q": "直美", "f": [["うそ、パン屋になってる。", "Não acredito, virou padaria."]] },
+      { "f": [["二人が最後まで迷って、結局買わなかった家だ。", "Era a casa sobre a qual os dois hesitaram até o fim e que acabaram não comprando."], ["庭には行列ができていた。", "No quintal havia fila."]] },
+      { "q": "哲也", "f": [["あのとき買っていれば、今ごろ庭でコーヒーを飲んでたのになあ。", "Se a gente tivesse comprado naquela época, a esta hora eu estaria tomando café no quintal."]] },
+      { "q": "直美", "f": [["反対したの、あなたでしょう。", "Quem foi contra foi você."], ["駅から遠いって。", "Disse que era longe da estação."]] },
+      { "q": "哲也", "f": [["言ったけどさ。", "Disse, né."], ["もっと強く言ってくれればよかったのに。", "Mas você bem que podia ter insistido mais."]] },
+      { "q": "直美", "f": [["三回言いました。", "Insisti três vezes."], ["三回目には、あなた、寝たふりをしてた。", "Na terceira, você fingiu que estava dormindo."]] },
+      { "f": [["列に並びながら、哲也さんは窓から中をのぞいた。", "Na fila, Tetsuya espiou pela janela."], ["居間だった所に、大きなかまがある。", "Onde era a sala há um forno enorme."], ["自分が本棚を置こうと思っていた壁には、焼きたてのパンが並んでいた。", "Na parede onde ele pensava em pôr a estante, enfileiravam-se pães saídos do forno."]] },
+      { "q": "直美", "f": [["でもね、もし私たちが買っていたら、このパン屋はなかったのよ。", "Mas olha: se nós tivéssemos comprado, esta padaria não existiria."]] },
+      { "q": "哲也", "f": [["それはそうだけど。", "Isso é verdade, mas…"]] },
+      { "f": [["順番が来て、二人はクルミのパンを一つ買った。", "Chegou a vez e os dois compraram um pão de nozes."], ["庭のベンチで半分に分ける。", "Dividiram ao meio num banco do quintal."], ["一口食べた哲也さんは、しばらく何も言わなかった。", "Depois da primeira mordida, Tetsuya ficou um tempo sem dizer nada."]] },
+      { "q": "哲也", "f": [["……この家、買わなくてよかったかもしれない。", "… Talvez tenha sido bom não comprar esta casa."]] },
+      { "q": "店の人", "f": [["ありがとうございます。", "Obrigada."], ["実は来月で、こちらの店は閉めて、駅前に移るんです。", "Na verdade, mês que vem a gente fecha aqui e se muda para a frente da estação."], ["この家も、また売りに出すんですよ。", "E a casa vai ser posta à venda de novo."], ["前より少し安くなるそうです。", "Dizem que vai sair um pouco mais barata que antes."]] },
+      { "f": [["哲也さんと直美さんは、顔を見合わせた。", "Tetsuya e Naomi se entreolharam."]] },
+      { "q": "直美", "f": [["今度は、寝たふりしないでね。", "Desta vez não vá fingir que está dormindo, viu."]] }
+    ],
+    "palavras": [{ "t": "迷って", "pt": "hesitar" }, { "t": "行列", "pt": "fila" }, { "t": "のぞいた", "pt": "espiou" }, { "t": "かま", "pt": "forno de padaria" }, { "t": "焼きたて", "pt": "recém-assado" }, { "t": "顔を見合わせた", "pt": "se entreolharam" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "二人は何を思い出していますか。", "o": ["新婚旅行で食べたパン", "買うのをやめた家のこと", "昔働いていた店のこと"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "5年前、哲也さんが反対した理由は何でしたか。", "o": ["値段が高すぎたから", "庭が狭かったから", "駅から遠かったから"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "直美さんの最後の言葉はどんな意味ですか。", "o": ["今度売りに出る家は、まじめに考えてほしい", "パンを食べた後は寝ないでほしい", "駅前の新しい店には行かないでほしい"], "c": 0, "onde": 27 }
+    ]
+  },
+  {
+    "id": "hipoteses-b2-02", "nivel": "B2", "tema": "casa", "capacidade": "hipoteses", "genero": "diario",
+    "titulo": "かぎを忘れた夜から一年", "titulo_pt": "Um ano desde a noite sem chave", "lugar": "函館", "nomes": ["和子"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["2月9日、雪。", "9 de fevereiro, neve."]] },
+      { "f": [["あれから、ちょうど一年になる。", "Faz exatamente um ano."], ["去年の今日、私は会社にかぎを置いたまま帰ってきた。", "Neste dia, no ano passado, voltei para casa deixando a chave na empresa."], ["終電はもう行ってしまい、外はマイナス8度だった。", "O último trem já tinha passado e fazia oito graus abaixo de zero."]] },
+      { "f": [["廊下でしゃがんでいると、隣のドアが開いた。", "Eu estava agachada no corredor quando a porta ao lado se abriu."], ["それが和子さんだった。", "Era a dona Kazuko."], ["三年も隣に住んでいたのに、顔をまともに見たのは初めてだったと思う。", "Morávamos lado a lado havia três anos, e acho que foi a primeira vez que olhei direito para o rosto dela."]] },
+      { "f": [["「そんな所にいたら死んじゃうよ。入りなさい」", "“Ficando aí você morre. Entre.”"], ["断る元気もなく、こたつに入れてもらい、残り物の豚汁をごちそうになった。", "Sem forças para recusar, fui para debaixo do kotatsu dela e ganhei a sopa de porco que tinha sobrado."], ["あんなにおいしい残り物を、私はほかに知らない。", "Nunca conheci sobra tão boa quanto aquela."]] },
+      { "f": [["もしあの夜、かぎを忘れていなかったら、どうなっていただろう。", "Se naquela noite eu não tivesse esquecido a chave, o que teria acontecido?"], ["たぶん今も、朝に会えば軽く頭を下げるだけの関係だったはずだ。", "Provavelmente até hoje seríamos duas pessoas que só se cumprimentam de cabeça pela manhã."], ["インフルエンザで寝込んだとき、おかゆを運んでくれる人もいなかった。", "Quando caí de cama com gripe, eu não teria tido ninguém que me levasse mingau de arroz."], ["和子さんが階段で転んだ朝、すぐに気がつく人もいなかったかもしれない。", "E, na manhã em que a dona Kazuko caiu na escada, talvez ninguém percebesse logo."]] },
+      { "f": [["そう考えると、忘れ物も悪いことばかりではない。", "Pensando assim, esquecer as coisas não é só desgraça."], ["かといって、もっと早く声をかけておけばよかった、とも思う。", "Por outro lado, penso que eu bem podia ter puxado conversa antes."], ["三年分の夕飯を損した気分だ。", "Fico com a sensação de ter perdido três anos de jantares."]] },
+      { "f": [["今では、水曜日の夜はどちらかの部屋で一緒に食べることになっている。", "Hoje ficou combinado: quarta à noite a gente janta junto, na casa de uma ou de outra."], ["ところが先週、和子さんが「今週は娘が来るから」と言った。", "Só que na semana passada a dona Kazuko disse: “Esta semana minha filha vem”."], ["今日はその水曜日である。", "E hoje é essa quarta."], ["娘さんが来るのに邪魔をしてはいけないのは、よく分かっている。", "Sei muito bem que não devo atrapalhar a visita da filha."], ["分かってはいるのだが、廊下には豚汁のにおいがしている。", "Saber eu sei, mas o corredor está cheirando a sopa de porco."], ["かぎは、かばんの一番上に入っている。", "A chave está bem em cima, dentro da bolsa."], ["見えなかったことにして、インターホンを押してみようか。", "E se eu fingir que não vi e tocar o interfone?"]] }
+    ],
+    "palavras": [{ "t": "終電", "pt": "último trem" }, { "t": "しゃがんで", "pt": "agachada" }, { "t": "豚汁", "pt": "sopa de porco" }, { "t": "寝込んだ", "pt": "caí de cama" }, { "t": "邪魔", "pt": "atrapalhar" }, { "t": "インターホン", "pt": "interfone" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "この日記で書き手が考えていることは何ですか。", "o": ["仕事を変えるかどうか", "一つの失敗から生まれた隣との縁", "料理を習いたいという希望"], "c": 1, "onde": 10 },
+      { "tipo": "detalhe", "q": "一年前の夜、和子さんは何を出してくれましたか。", "o": ["おかゆ", "鍋料理", "豚汁"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "最後に書き手は何をしようか迷っていますか。", "o": ["かぎを忘れたふりをして隣を訪ねること", "かぎを和子さんに預けること", "娘さんのために夕飯を作ること"], "c": 0, "onde": 23 }
+    ]
+  }
+]

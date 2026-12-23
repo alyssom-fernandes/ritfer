@@ -1,18 +1,2275 @@
 [
-  {"id":"numeros-a1-01","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"dialogo","titulo":"Le tarif du mercredi","titulo_pt":"O preço de quarta","lugar":"Rouen","nomes":["Nora"],"vozes":{"Nora":"f","caissier":"m"},"paragrafos":[{"f":[["Nora est devant la caisse du cinéma.","Nora está na frente da bilheteria do cinema."]]},{"q":"Nora","f":[["Bonsoir, une place, s'il vous plaît.","Boa noite, um ingresso, por favor."],["C'est combien ?","Quanto é?"]]},{"q":"caissier","f":[["C'est onze euros.","São onze euros."],["Six euros pour les moins de vingt-six ans.","Seis euros para quem tem menos de vinte e seis anos."]]},{"q":"Nora","f":[["J'ai vingt-sept ans.","Eu tenho vinte e sete anos."]]},{"q":"caissier","f":[["Depuis quand ?","Desde quando?"]]},{"q":"Nora","f":[["Depuis hier.","Desde ontem."]]},{"q":"caissier","f":[["Ce n'est pas grave.","Não tem problema."],["Aujourd'hui, c'est mercredi.","Hoje é quarta-feira."],["Le mercredi, tout le monde paie six euros.","Às quartas, todo mundo paga seis euros."]]},{"q":"Nora","f":[["Alors je prends aussi un pop-corn !","Então vou levar uma pipoca também!"]]}],"palavras":[{"t":"place","pt":"ingresso, lugar"},{"t":"devant","pt":"na frente de"},{"t":"depuis","pt":"desde"},{"t":"hier","pt":"ontem"},{"t":"tout le monde","pt":"todo mundo"}],"perguntas":[{"tipo":"assunto","q":"Onde a Nora está?","o":["No teatro da escola","No cinema","Na estação de trem"],"c":1,"onde":1},{"tipo":"detalhe","q":"Desde quando a Nora tem 27 anos?","o":["Desde quarta passada","Desde janeiro","Desde ontem"],"c":2,"onde":7},{"tipo":"conclusao","q":"Quanto a Nora paga pelo ingresso?","o":["Seis euros, por causa do dia","Onze euros, por causa da idade","Nada, por causa do aniversário"],"c":0,"onde":10}]},
-  {"id":"numeros-a1-02","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"dialogo","titulo":"Soixante-dix ou dix-sept ?","titulo_pt":"Setenta ou dezessete?","lugar":"Metz","nomes":["Viviane"],"vozes":{"Viviane":"f","voisin":"m"},"paragrafos":[{"q":"Viviane","f":[["Bonjour, je vous appelle pour le vélo.","Bom dia, estou ligando por causa da bicicleta."]]},{"q":"voisin","f":[["Quel vélo ?","Que bicicleta?"]]},{"q":"Viviane","f":[["Le vélo à quatre-vingts euros.","A bicicleta de oitenta euros."],["C'est bien le 06 12 45 33 70 ?","É mesmo o 06 12 45 33 70?"]]},{"q":"voisin","f":[["Oui, c'est mon numéro.","É, esse é o meu número."],["Mais je n'ai pas de vélo.","Mas eu não tenho bicicleta."],["Le bon numéro finit par dix-sept.","O número certo termina em dezessete."],["Pas par soixante-dix.","Não em setenta."]]},{"q":"Viviane","f":[["Oh, pardon !","Ai, desculpe!"]]},{"q":"voisin","f":[["Attendez, ne raccrochez pas.","Espere, não desligue."],["Le vendeur, c'est mon voisin.","O vendedor é meu vizinho."],["Je frappe à sa porte.","Vou bater na porta dele."]]}],"palavras":[{"t":"vélo","pt":"bicicleta"},{"t":"finit","pt":"termina"},{"t":"raccrochez","pt":"desligue"},{"t":"vendeur","pt":"vendedor"},{"t":"frappe","pt":"bato"}],"perguntas":[{"tipo":"assunto","q":"Por que a Viviane liga?","o":["Por causa de um apartamento","Por causa de uma entrega","Por causa de uma bicicleta"],"c":2,"onde":0},{"tipo":"detalhe","q":"Como termina o número certo?","o":["Em dezessete","Em setenta","Em oitenta"],"c":0,"onde":6},{"tipo":"conclusao","q":"Como o homem vai ajudar?","o":["Vendendo a própria bicicleta a ela","Chamando o vizinho, que é o vendedor","Procurando o anúncio na internet"],"c":1,"onde":10}]},
-  {"id":"numeros-a1-03","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"dialogo","titulo":"Cinq minutes","titulo_pt":"Cinco minutos","lugar":"Toulon","nomes":["Fatima"],"vozes":{"Fatima":"f","marchand":"m"},"paragrafos":[{"f":[["Au marché de Toulon, il fait chaud.","No mercado de Toulon, faz calor."]]},{"q":"Fatima","f":[["Les figues, c'est combien ?","Os figos, quanto é?"]]},{"q":"marchand","f":[["Huit euros le kilo, madame.","Oito euros o quilo, senhora."]]},{"q":"Fatima","f":[["Huit euros !","Oito euros!"],["C'est cher.","É caro."]]},{"q":"marchand","f":[["Maintenant, oui.","Agora, sim."],["Mais à une heure moins le quart, c'est moitié prix.","Mas à uma menos quinze, é metade do preço."]]},{"q":"Fatima","f":[["Il est quelle heure ?","Que horas são?"]]},{"q":"marchand","f":[["Il est midi quarante.","É meio-dia e quarante."]]},{"f":[["Fatima regarde les figues, puis sa montre.","Fatima olha os figos, depois o relógio."]]},{"q":"Fatima","f":[["Alors je reste ici.","Então eu fico aqui."],["Cinq minutes, ce n'est pas long.","Cinco minutos não é muito."]]}],"palavras":[{"t":"figues","pt":"figos"},{"t":"cher","pt":"caro"},{"t":"moitié","pt":"metade"},{"t":"montre","pt":"relógio de pulso"},{"t":"reste","pt":"fico"}],"perguntas":[{"tipo":"assunto","q":"O que a Fatima quer comprar?","o":["Figos","Queijo","Peixe"],"c":0,"onde":1},{"tipo":"detalhe","q":"O que acontece à uma menos quinze?","o":["O mercado fecha","Os figos custam a metade","O vendedor vai almoçar"],"c":1,"onde":6},{"tipo":"conclusao","q":"Quanto a Fatima quer pagar pelo quilo?","o":["Oito euros","Cinco euros","Quatro euros"],"c":2,"onde":10}]},
-  {"id":"numeros-a1-04","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"cena","titulo":"Le ticket à l'envers","titulo_pt":"A senha de cabeça para baixo","lugar":"Poitiers","nomes":["Guy"],"vozes":{"employée":"f"},"paragrafos":[{"f":[["À la poste, Guy prend un ticket.","No correio, Guy pega uma senha."],["Il lit le numéro : quatre-vingt-six.","Ele lê o número: oitenta e seis."],["L'écran affiche trente et un.","O painel mostra trinta e um."],["Guy s'assoit avec son journal.","Guy se senta com o jornal dele."],["Une heure passe.","Passa uma hora."],["L'écran affiche quatre-vingt-six.","O painel mostra oitenta e seis."],["Il va au guichet avec son paquet.","Ele vai ao balcão com o pacote dele."]]},{"q":"employée","f":[["Monsieur, ce n'est pas votre tour.","Senhor, não é a sua vez."],["Votre numéro, c'est le quatre-vingt-dix-huit.","O seu número é o noventa e oito."]]},{"f":[["Guy regarde encore son ticket.","Guy olha de novo a senha."],["Il tient le papier à l'envers.","Ele está segurando o papel de cabeça para baixo."],["Il dit merci et cherche sa chaise.","Ele agradece e procura a cadeira dele."]]}],"palavras":[{"t":"écran","pt":"painel, tela"},{"t":"guichet","pt":"balcão de atendimento"},{"t":"tour","pt":"vez"},{"t":"à l'envers","pt":"de cabeça para baixo"},{"t":"tient","pt":"segura"}],"perguntas":[{"tipo":"assunto","q":"Onde o Guy está?","o":["No banco","Na prefeitura","No correio"],"c":2,"onde":0},{"tipo":"detalhe","q":"Qual é o número certo dele?","o":["Noventa e oito","Oitenta e seis","Trinta e um"],"c":0,"onde":8},{"tipo":"conclusao","q":"Por que ele leu o número errado?","o":["O painel estava quebrado","O papel estava virado","Ele estava sem óculos"],"c":1,"onde":10}]},
-  {"id":"numeros-a1-05","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"cena","titulo":"Huit heures, vraiment ?","titulo_pt":"Oito horas mesmo?","lugar":"Grenoble","nomes":["Blandine"],"vozes":{"Blandine":"f","boulanger":"m"},"paragrafos":[{"f":[["C'est dimanche, à Grenoble.","É domingo, em Grenoble."],["Blandine travaille à l'hôpital à huit heures.","Blandine trabalha no hospital às oito."],["Son vieux réveil affiche huit heures moins dix.","O despertador velho dela marca dez para as oito."],["Elle court dans la rue sans café.","Ela corre pela rua sem tomar café."],["La boulangerie ouvre.","A padaria está abrindo."]]},{"q":"boulanger","f":[["Vous êtes en avance aujourd'hui !","A senhora chegou cedo hoje!"]]},{"q":"Blandine","f":[["En avance ?","Cedo?"],["Il est huit heures !","São oito horas!"]]},{"q":"boulanger","f":[["Non, il est sept heures.","Não, são sete."],["C'est le dernier dimanche d'octobre.","É o último domingo de outubro."]]},{"f":[["Blandine rit et regarde la vitrine.","Blandine ri e olha a vitrine."]]},{"q":"Blandine","f":[["Alors un café et deux pains au chocolat.","Então um café e dois pains au chocolat."]]}],"palavras":[{"t":"réveil","pt":"despertador"},{"t":"en avance","pt":"adiantada, cedo"},{"t":"boulangerie","pt":"padaria"},{"t":"vitrine","pt":"vitrine do balcão"},{"t":"dernier","pt":"último"}],"perguntas":[{"tipo":"assunto","q":"Para onde a Blandine vai?","o":["Para o mercado","Para o trabalho no hospital","Para a escola do filho"],"c":1,"onde":1},{"tipo":"detalhe","q":"Que horas são de verdade na padaria?","o":["Oito horas","Dez para as oito","Sete horas"],"c":2,"onde":8},{"tipo":"conclusao","q":"Por que o despertador está errado?","o":["O horário mudou e ela não acertou","A pilha acabou de noite","O padeiro abriu mais cedo"],"c":0,"onde":9}]},
-  {"id":"numeros-a1-06","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"mensagem","titulo":"Mardi, huit heures et demie","titulo_pt":"Terça, oito e meia","lugar":"Bordeaux","nomes":["Éloi","Robert"],"vozes":{},"paragrafos":[{"f":[["Salut, coloc !","Oi, colega de casa!"],["Le plombier vient mardi à huit heures et demie.","O encanador vem terça às oito e meia."],["Moi, je travaille et je ne peux pas rester.","Eu trabalho e não posso ficar."],["Il coûte soixante euros.","Ele cobra sessenta euros."],["L'argent est sur le frigo, sous le citron.","O dinheiro está em cima da geladeira, debaixo do limão."],["Il s'appelle Robert.","Ele se chama Robert."],["Son numéro est le 06 24 18 75 02.","O número dele é 06 24 18 75 02."],["C'est aussi le voisin du premier étage.","Ele também é o vizinho do primeiro andar."],["Il vient peut-être en pantoufles : ouvre quand même.","Ele pode aparecer de pantufas: abra assim mesmo."],["Bisous,","Beijos,"],["Éloi","Éloi"]]}],"palavras":[{"t":"plombier","pt":"encanador"},{"t":"frigo","pt":"geladeira"},{"t":"sous","pt":"debaixo de"},{"t":"étage","pt":"andar"},{"t":"pantoufles","pt":"pantufas"}],"perguntas":[{"tipo":"assunto","q":"Para que serve a mensagem?","o":["Avisar da visita do encanador","Convidar para um jantar","Pedir dinheiro emprestado"],"c":0,"onde":1},{"tipo":"detalhe","q":"Quanto custa o serviço?","o":["Oito euros e meio","Sessenta euros","Setenta e cinco euros"],"c":1,"onde":3},{"tipo":"conclusao","q":"Por que o encanador pode aparecer de pantufas?","o":["Ele está doente em casa","Ele acorda sempre tarde","Ele mora no mesmo prédio"],"c":2,"onde":7}]},
-  {"id":"numeros-a1-07","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"aviso","titulo":"Nouveaux horaires","titulo_pt":"Novos horários","lugar":"une petite ville","nomes":[],"vozes":{},"paragrafos":[{"f":[["Bibliothèque municipale : nouveaux horaires à partir de lundi.","Biblioteca municipal: novos horários a partir de segunda."],["Le mardi et le vendredi : de 14 h à 19 h.","Terça e sexta: das 14h às 19h."],["Le mercredi : de 10 h à 18 h.","Quarta: das 10h às 18h."],["Le samedi : de 9 h à 13 h.","Sábado: das 9h às 13h."],["Le lundi, le jeudi et le dimanche, c'est fermé.","Segunda, quinta e domingo, fechado."],["La boîte des retours est ouverte jour et nuit.","A caixa de devolução fica aberta dia e noite."],["Elle est à gauche de la porte.","Ela fica à esquerda da porta."],["Mettez seulement des livres dans la boîte.","Coloquem só livros na caixa."],["Pas de sandwichs, s'il vous plaît.","Sanduíches, não, por favor."],["Questions : 02 37 41 16 80.","Dúvidas: 02 37 41 16 80."]]}],"palavras":[{"t":"horaires","pt":"horários"},{"t":"à partir de","pt":"a partir de"},{"t":"fermé","pt":"fechado"},{"t":"boîte","pt":"caixa"},{"t":"retours","pt":"devoluções"}],"perguntas":[{"tipo":"assunto","q":"O que o aviso anuncia?","o":["A venda de livros usados","Os novos horários da biblioteca","O fechamento do correio"],"c":1,"onde":0},{"tipo":"detalhe","q":"Até que horas a biblioteca abre no sábado?","o":["Até as 13h","Até as 18h","Até as 19h"],"c":0,"onde":3},{"tipo":"conclusao","q":"É domingo à noite e você quer devolver um livro. O que fazer?","o":["Esperar até segunda de manhã","Ligar para alguém abrir a porta","Deixar na caixa ao lado da porta"],"c":2,"onde":5}]},
-  {"id":"numeros-a1-08","nivel":"A1","tema":"cidade","capacidade":"numeros","genero":"descricao","titulo":"La journée de Pascal","titulo_pt":"O dia do Pascal","lugar":"Poitiers","nomes":["Pascal"],"vozes":{},"paragrafos":[{"f":[["Pascal est boulanger à Poitiers.","Pascal é padeiro em Poitiers."],["Il se lève à deux heures du matin.","Ele se levanta às duas da manhã."],["À trois heures, il prépare les croissants.","Às três, ele prepara os croissants."],["La boutique ouvre à sept heures.","A loja abre às sete."],["À midi, il vend des sandwichs à cinq euros.","Ao meio-dia, ele vende sanduíches de cinco euros."],["À quatorze heures, il mange enfin.","Às duas da tarde, ele finalmente come."],["Il dort à dix-huit heures.","Ele dorme às seis da tarde."],["À dix-neuf heures, sa fille appelle de Lyon.","Às sete da noite, a filha liga de Lyon."],["Le téléphone sonne dix fois.","O telefone toca dez vezes."],["Pascal ne bouge pas.","Pascal nem se mexe."]]}],"palavras":[{"t":"se lève","pt":"se levanta"},{"t":"boutique","pt":"loja"},{"t":"enfin","pt":"finalmente"},{"t":"sonne","pt":"toca"},{"t":"bouge","pt":"se mexe"}],"perguntas":[{"tipo":"assunto","q":"Qual é o trabalho do Pascal?","o":["Motorista","Professor","Padeiro"],"c":2,"onde":0},{"tipo":"detalhe","q":"A que horas ele se levanta?","o":["Às três da manhã","Às duas da manhã","Às sete da manhã"],"c":1,"onde":1},{"tipo":"conclusao","q":"Por que ele não atende a filha?","o":["Já está dormindo","Está atendendo clientes","Está fazendo os croissants"],"c":0,"onde":6}]},
-  {"id":"clima-planos-a1-09","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"dialogo","titulo":"Trente-six degrés","titulo_pt":"Trinta e seis graus","lugar":"Bordeaux","nomes":["Estelle","Noé"],"vozes":{"Estelle":"f","Noé":"m"},"paragrafos":[{"q":"Estelle","f":[["Demain, on fait un pique-nique sur les quais ?","Amanhã a gente faz um piquenique no cais?"]]},{"q":"Noé","f":[["Demain, il va faire trente-six degrés.","Amanhã vai fazer trinta e seis graus."]]},{"q":"Estelle","f":[["On peut chercher de l'ombre.","A gente pode procurar uma sombra."]]},{"q":"Noé","f":[["À midi, il n'y a pas d'ombre là-bas.","Ao meio-dia, não tem sombra lá."],["Le fromage va couler comme une soupe.","O queijo vai escorrer que nem sopa."]]},{"q":"Estelle","f":[["Alors on va manger à huit heures.","Então a gente vai comer às oito."]]},{"q":"Noé","f":[["Un pique-nique à huit heures du matin ?","Um piquenique às oito da manhã?"]]},{"q":"Estelle","f":[["Oui, avec du pain, de la confiture et du café.","É, com pão, geleia e café."]]},{"q":"Noé","f":[["Et le fromage ?","E o queijo?"]]},{"q":"Estelle","f":[["Le fromage reste au frigo.","O queijo fica na geladeira."]]}],"palavras":[{"t":"quais","pt":"cais, beira do rio"},{"t":"ombre","pt":"sombra"},{"t":"couler","pt":"escorrer"},{"t":"confiture","pt":"geleia"}],"perguntas":[{"tipo":"assunto","q":"O que a Estelle quer fazer?","o":["Um piquenique à beira do rio","Um almoço num restaurante","Um passeio de barco"],"c":0,"onde":0},{"tipo":"detalhe","q":"Qual é o problema de amanhã?","o":["A chuva","O vento","O calor"],"c":2,"onde":1},{"tipo":"conclusao","q":"O que eles decidem?","o":["Ficar em casa o dia todo","Fazer o piquenique de manhã cedo","Esperar o fim de semana"],"c":1,"onde":5}]},
-  {"id":"clima-planos-a1-10","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"dialogo","titulo":"Pas de neige","titulo_pt":"Sem neve","lugar":"Grenoble","nomes":["Tanguy","Mathilde"],"vozes":{"Tanguy":"m","Mathilde":"f"},"paragrafos":[{"q":"Tanguy","f":[["Samedi, je vais faire du ski.","Sábado eu vou esquiar."],["Tu viens ?","Você vem?"]]},{"q":"Mathilde","f":[["Du ski ?","Esquiar?"],["Regarde la météo : quinze degrés et pas de neige.","Olha a previsão: quinze graus e nada de neve."]]},{"q":"Tanguy","f":[["Alors qu'est-ce qu'on fait ?","Então o que a gente faz?"]]},{"q":"Mathilde","f":[["On va monter à la Bastille.","Vamos subir na Bastille."],["Il va faire beau, la vue va être belle.","Vai fazer tempo bom, a vista vai ficar linda."]]},{"q":"Tanguy","f":[["Avec les bulles ?","De bondinho?"],["Ah non, j'ai peur.","Ah, não, eu tenho medo."]]},{"q":"Mathilde","f":[["Alors tu montes à pied et moi, je prends les bulles.","Então você sobe a pé e eu vou de bondinho."]]},{"q":"Tanguy","f":[["Et on mange en haut ?","E a gente come lá em cima?"]]},{"q":"Mathilde","f":[["Oui, avec le repas sur ton dos.","Sim, com a comida nas suas costas."]]}],"palavras":[{"t":"neige","pt":"neve"},{"t":"météo","pt":"previsão do tempo"},{"t":"bulles","pt":"bondinhos redondos"},{"t":"peur","pt":"medo"},{"t":"dos","pt":"costas"}],"perguntas":[{"tipo":"assunto","q":"Por que não vai ter esqui?","o":["Vai chover muito","Não há neve","A estação fecha no sábado"],"c":1,"onde":3},{"tipo":"detalhe","q":"Do que o Tanguy tem medo?","o":["Da neve","De andar sozinho","Dos bondinhos"],"c":2,"onde":8},{"tipo":"conclusao","q":"Como eles vão subir?","o":["Ele a pé, ela de bondinho","Os dois de bondinho","Os dois a pé"],"c":0,"onde":9}]},
-  {"id":"clima-planos-a1-11","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"dialogo","titulo":"Dix minutes de soleil","titulo_pt":"Dez minutos de sol","lugar":"Rouen","nomes":["Lydie","Adrien"],"vozes":{"Lydie":"f","Adrien":"m"},"paragrafos":[{"q":"Lydie","f":[["Demain, on va au marché à vélo ?","Amanhã a gente vai à feira de bicicleta?"]]},{"q":"Adrien","f":[["Demain, il va pleuvoir.","Amanhã vai chover."],["Et maintenant, il pleut aussi.","E agora também está chovendo."]]},{"q":"Lydie","f":[["Ce n'est pas de la pluie, c'est de la bruine.","Isso não é chuva, é garoa."]]},{"q":"Adrien","f":[["La bruine, ça mouille.","Garoa molha."],["On va plutôt au cinéma.","Vamos ao cinema, melhor."]]},{"q":"Lydie","f":[["Attends, regarde par la fenêtre !","Espera, olha pela janela!"]]},{"q":"Adrien","f":[["Du soleil ?","Sol?"],["À Rouen ?","Em Rouen?"]]},{"q":"Lydie","f":[["Oui, et il ne va pas rester longtemps.","É, e não vai durar muito."]]},{"q":"Adrien","f":[["Vite, les vélos !","Rápido, as bicicletas!"],["Le cinéma, c'est pour dans dix minutes.","O cinema fica para daqui a dez minutos."]]}],"palavras":[{"t":"pleuvoir","pt":"chover"},{"t":"bruine","pt":"garoa"},{"t":"mouille","pt":"molha"},{"t":"plutôt","pt":"em vez disso"},{"t":"longtemps","pt":"muito tempo"}],"perguntas":[{"tipo":"assunto","q":"Como está o tempo no começo?","o":["Nevando","Muito quente","Garoando"],"c":2,"onde":3},{"tipo":"detalhe","q":"O que o Adrien propõe por causa do tempo?","o":["Ir ao cinema","Ir de ônibus à feira","Ficar lendo em casa"],"c":0,"onde":5},{"tipo":"conclusao","q":"Por que ele pede pressa no fim?","o":["O filme começa em dez minutos","Quer aproveitar o sol antes que acabe","A feira já está fechando"],"c":1,"onde":10}]},
-  {"id":"clima-planos-a1-12","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"cena","titulo":"Deux bonnets","titulo_pt":"Dois gorros","lugar":"Metz","nomes":["Déborah","Fernand"],"vozes":{"Déborah":"f"},"paragrafos":[{"f":[["Il neige sur Metz depuis midi.","Neva em Metz desde o meio-dia."],["Le grand-père de Déborah veut sortir.","O avô da Déborah quer sair."],["Il veut voir le marché de Noël.","Ele quer ver o mercado de Natal."]]},{"q":"Déborah","f":[["Papi, il fait moins cinq !","Vô, está fazendo cinco abaixo de zero!"],["On va y aller demain.","A gente vai lá amanhã."]]},{"f":[["Fernand ne répond pas.","Fernand não responde."],["Déborah cherche dans la cuisine.","Déborah procura na cozinha."],["Elle cherche aussi dans la chambre.","Procura também no quarto."],["Personne.","Ninguém."],["Elle regarde par la fenêtre.","Ela olha pela janela."],["Fernand attend déjà à l'arrêt de bus.","Fernand já está esperando no ponto de ônibus."],["Il porte deux bonnets et trois écharpes.","Ele está com dois gorros e três cachecóis."],["Il montre sa montre à Déborah.","Ele mostra o relógio para a Déborah."]]}],"palavras":[{"t":"neige","pt":"neva"},{"t":"bonnets","pt":"gorros"},{"t":"écharpes","pt":"cachecóis"},{"t":"arrêt","pt":"ponto"},{"t":"chambre","pt":"quarto"}],"perguntas":[{"tipo":"assunto","q":"O que o avô quer fazer?","o":["Ir ao mercado de Natal","Fazer um boneco de neve","Comprar um casaco"],"c":0,"onde":1},{"tipo":"detalhe","q":"Por que a Déborah quer esperar?","o":["O mercado está fechado","Está frio demais","O ônibus não passa"],"c":1,"onde":3},{"tipo":"conclusao","q":"O que o Fernand já decidiu?","o":["Vai dormir até amanhã","Vai cozinhar em casa","Vai hoje, com frio e tudo"],"c":2,"onde":10}]},
-  {"id":"clima-planos-a1-13","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"cena","titulo":"Le mistral","titulo_pt":"O mistral","lugar":"Toulon","nomes":["Robert"],"vozes":{"serveur":"m","Robert":"m"},"paragrafos":[{"f":[["Robert veut manger dehors, près du port.","Robert quer comer do lado de fora, perto do porto."],["Aujourd'hui, il y a du mistral.","Hoje está soprando o mistral."],["La serviette de Robert vole vers un bateau.","O guardanapo do Robert voa na direção de um barco."],["Puis le menu aussi.","Depois o cardápio também."]]},{"q":"serveur","f":[["Monsieur, il y a une table à l'intérieur.","Senhor, tem uma mesa lá dentro."]]},{"q":"Robert","f":[["Non, merci.","Não, obrigado."],["Je viens de Lille, je veux le soleil.","Eu sou de Lille, quero sol."]]},{"q":"serveur","f":[["Demain, il n'y a pas de vent.","Amanhã não tem vento."],["Vous pouvez revenir demain.","O senhor pode voltar amanhã."]]},{"q":"Robert","f":[["Demain, je rentre à Lille.","Amanhã eu volto para Lille."]]},{"f":[["La pizza arrive.","A pizza chega."],["Robert tient l'assiette avec les deux mains.","Robert segura o prato com as duas mãos."]]}],"palavras":[{"t":"dehors","pt":"do lado de fora"},{"t":"serviette","pt":"guardanapo"},{"t":"vole","pt":"voa"},{"t":"intérieur","pt":"parte de dentro"},{"t":"assiette","pt":"prato"}],"perguntas":[{"tipo":"assunto","q":"Onde o Robert quer comer?","o":["Dentro do restaurante","Ao ar livre, perto do porto","No barco de um amigo"],"c":1,"onde":0},{"tipo":"detalhe","q":"O que atrapalha a refeição?","o":["O vento forte","A chuva fina","O garçom demorado"],"c":0,"onde":1},{"tipo":"conclusao","q":"Por que ele não deixa para comer fora amanhã?","o":["Amanhã o restaurante não abre","Amanhã vai ventar mais","Amanhã já não estará na cidade"],"c":2,"onde":9}]},
-  {"id":"clima-planos-a1-14","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"mensagem","titulo":"Apporte ta tuque","titulo_pt":"Traga sua touca","lugar":"Montréal","nomes":["Aïcha","Julien"],"vozes":{},"paragrafos":[{"f":[["Salut Julien !","Oi, Julien!"],["Bienvenue à Montréal !","Bem-vindo a Montreal!"],["Demain, il va faire moins vingt.","Amanhã vai fazer vinte abaixo de zero."],["On va patiner au parc à dix heures, d'accord ?","A gente vai patinar no parque às dez, pode ser?"],["Après, on mange une poutine bien chaude.","Depois a gente come uma poutine bem quente."],["Apporte ta tuque et de grosses mitaines.","Traga sua touca e umas luvas bem grossas."],["Ton manteau de Bordeaux n'est pas un manteau.","O seu casaco de Bordeaux não é um casaco."],["C'est une chemise avec des boutons.","É uma camisa com botões."],["Alors je vais prêter le manteau de mon frère.","Então vou emprestar o casaco do meu irmão."],["Il est rose, mais il est chaud.","É rosa, mas esquenta."],["À demain !","Até amanhã!"],["Aïcha","Aïcha"]]}],"palavras":[{"t":"patiner","pt":"patinar"},{"t":"poutine","pt":"batata frita com queijo e molho"},{"t":"tuque","pt":"touca"},{"t":"mitaines","pt":"luvas"},{"t":"prêter","pt":"emprestar"}],"perguntas":[{"tipo":"assunto","q":"O que a Aïcha propõe para amanhã?","o":["Fazer compras no centro","Ir ao cinema à noite","Patinar e depois comer"],"c":2,"onde":2},{"tipo":"detalhe","q":"A que horas é o programa?","o":["Às doze","Às dez","Às vinte"],"c":1,"onde":3},{"tipo":"conclusao","q":"Por que ela vai emprestar um casaco ao Julien?","o":["O dele é fino demais para o frio de lá","Ele esqueceu a mala no avião","O dele está sujo de comida"],"c":0,"onde":6}]},
-  {"id":"clima-planos-a1-15","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"aviso","titulo":"Cinéma sous les étoiles","titulo_pt":"Cinema sob as estrelas","lugar":"une petite ville","nomes":[],"vozes":{},"paragrafos":[{"f":[["Vendredi soir : cinéma en plein air sur la place.","Sexta à noite: cinema ao ar livre na praça."],["Le film commence à 21 h 30.","O filme começa às 21h30."],["C'est gratuit pour tout le monde.","É de graça para todo mundo."],["La météo annonce un ciel clair et dix-huit degrés.","A previsão é de céu limpo e dezoito graus."],["Prenez un pull pour la fin du film.","Tragam um agasalho para o fim do filme."],["En cas de pluie, rendez-vous à la salle des fêtes.","Em caso de chuva, o encontro é no salão de festas."],["En cas de grosse chaleur aussi : là-bas, il fait frais.","Se fizer muito calor também: lá é fresquinho."],["Apportez votre chaise.","Tragam a sua cadeira."],["La mairie a seulement douze chaises.","A prefeitura só tem doze cadeiras."],["Et le maire veut déjà deux.","E o prefeito já quer duas."]]}],"palavras":[{"t":"en plein air","pt":"ao ar livre"},{"t":"gratuit","pt":"de graça"},{"t":"pull","pt":"blusa de frio"},{"t":"pluie","pt":"chuva"},{"t":"mairie","pt":"prefeitura"}],"perguntas":[{"tipo":"assunto","q":"Que evento o aviso anuncia?","o":["Um filme na praça","Um baile no salão","Uma feira de cadeiras"],"c":0,"onde":0},{"tipo":"detalhe","q":"Se chover, para onde vai o evento?","o":["Para a prefeitura","Para outra praça na semana seguinte","Para o salão de festas"],"c":2,"onde":5},{"tipo":"conclusao","q":"Por que é melhor levar cadeira?","o":["O chão da praça fica molhado","Há pouquíssimas cadeiras lá","O salão não tem lugar para sentar"],"c":1,"onde":8}]},
-  {"id":"clima-planos-a1-16","nivel":"A1","tema":"cidade","capacidade":"clima-planos","genero":"diario","titulo":"Une seule corde","titulo_pt":"Um único varal","lugar":"Poitiers","nomes":["Ismaël"],"vozes":{},"paragrafos":[{"f":[["Cette semaine, Ismaël note le temps.","Esta semana, Ismaël anota o tempo."],["Lundi : il pleut.","Segunda: chove."],["Mardi : il pleut encore.","Terça: chove de novo."],["Mes draps sont sales et ma fenêtre pleure.","Meus lençóis estão sujos e minha janela chora."],["Vendredi : la radio annonce du soleil pour demain.","Sexta: o rádio avisa que vai ter sol amanhã."],["Je vais laver tous mes draps.","Vou lavar todos os meus lençóis."],["Samedi : grand soleil !","Sábado: um solão!"],["La voisine veut aussi laver ses draps.","A vizinha também quer lavar os dela."],["Dans la cour, il y a une seule corde.","No pátio, tem um varal só."],["Elle prend la gauche, je prends la droite.","Ela fica com a esquerda, eu com a direita."],["Dimanche, on va manger ensemble dans la cour.","Domingo, vamos comer juntos no pátio."],["Elle apporte la soupe, et moi, une deuxième corde.","Ela leva a sopa, e eu, um segundo varal."]]}],"palavras":[{"t":"draps","pt":"lençóis"},{"t":"laver","pt":"lavar"},{"t":"cour","pt":"pátio"},{"t":"corde","pt":"varal, corda"},{"t":"ensemble","pt":"juntos"}],"perguntas":[{"tipo":"assunto","q":"O que Ismaël espera a semana toda?","o":["A visita de um parente","Um dia de sol para lavar roupa","A entrega de uma máquina"],"c":1,"onde":4},{"tipo":"detalhe","q":"Quem mais quer usar o varal?","o":["A vizinha","A irmã dele","A dona do prédio"],"c":0,"onde":7},{"tipo":"conclusao","q":"Como termina a disputa pelo varal?","o":["Em briga e silêncio","Em roupa secando dentro de casa","Em almoço juntos e um varal novo"],"c":2,"onde":10}]}
+ {
+  "id": "numeros-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Le tarif du mercredi",
+  "titulo_pt": "O preço de quarta",
+  "lugar": "Rouen",
+  "nomes": [
+   "Nora"
+  ],
+  "vozes": {
+   "Nora": "f",
+   "caissier": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Nora est devant la caisse du cinéma.",
+      "Nora está na frente da bilheteria do cinema."
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Bonsoir, une place, s'il vous plaît.",
+      "Boa noite, um ingresso, por favor."
+     ],
+     [
+      "C'est combien ?",
+      "Quanto é?"
+     ]
+    ]
+   },
+   {
+    "q": "caissier",
+    "f": [
+     [
+      "C'est onze euros.",
+      "São onze euros."
+     ],
+     [
+      "Six euros pour les moins de vingt-six ans.",
+      "Seis euros para quem tem menos de vinte e seis anos."
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "J'ai vingt-sept ans.",
+      "Eu tenho vinte e sete anos."
+     ]
+    ]
+   },
+   {
+    "q": "caissier",
+    "f": [
+     [
+      "Depuis quand ?",
+      "Desde quando?"
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Depuis hier.",
+      "Desde ontem."
+     ]
+    ]
+   },
+   {
+    "q": "caissier",
+    "f": [
+     [
+      "Ce n'est pas grave.",
+      "Não tem problema."
+     ],
+     [
+      "Aujourd'hui, c'est mercredi.",
+      "Hoje é quarta-feira."
+     ],
+     [
+      "Le mercredi, tout le monde paie six euros.",
+      "Às quartas, todo mundo paga seis euros."
+     ]
+    ]
+   },
+   {
+    "q": "Nora",
+    "f": [
+     [
+      "Alors je prends aussi un pop-corn !",
+      "Então vou levar uma pipoca também!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "place",
+    "pt": "ingresso, lugar"
+   },
+   {
+    "t": "devant",
+    "pt": "na frente de"
+   },
+   {
+    "t": "depuis",
+    "pt": "desde"
+   },
+   {
+    "t": "hier",
+    "pt": "ontem"
+   },
+   {
+    "t": "tout le monde",
+    "pt": "todo mundo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a Nora está?",
+    "o": [
+     "No teatro da escola",
+     "No cinema",
+     "Na estação de trem"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Desde quando a Nora tem 27 anos?",
+    "o": [
+     "Desde quarta passada",
+     "Desde janeiro",
+     "Desde ontem"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quanto a Nora paga pelo ingresso?",
+    "o": [
+     "Seis euros, por causa do dia",
+     "Onze euros, por causa da idade",
+     "Nada, por causa do aniversário"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Soixante-dix ou dix-sept ?",
+  "titulo_pt": "Setenta ou dezessete?",
+  "lugar": "Metz",
+  "nomes": [
+   "Viviane"
+  ],
+  "vozes": {
+   "Viviane": "f",
+   "voisin": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Bonjour, je vous appelle pour le vélo.",
+      "Bom dia, estou ligando por causa da bicicleta."
+     ]
+    ]
+   },
+   {
+    "q": "voisin",
+    "f": [
+     [
+      "Quel vélo ?",
+      "Que bicicleta?"
+     ]
+    ]
+   },
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Le vélo à quatre-vingts euros.",
+      "A bicicleta de oitenta euros."
+     ],
+     [
+      "C'est bien le 06 12 45 33 70 ?",
+      "É mesmo o 06 12 45 33 70?"
+     ]
+    ]
+   },
+   {
+    "q": "voisin",
+    "f": [
+     [
+      "Oui, c'est mon numéro.",
+      "É, esse é o meu número."
+     ],
+     [
+      "Mais je n'ai pas de vélo.",
+      "Mas eu não tenho bicicleta."
+     ],
+     [
+      "Le bon numéro finit par dix-sept.",
+      "O número certo termina em dezessete."
+     ],
+     [
+      "Pas par soixante-dix.",
+      "Não em setenta."
+     ]
+    ]
+   },
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Oh, pardon !",
+      "Ai, desculpe!"
+     ]
+    ]
+   },
+   {
+    "q": "voisin",
+    "f": [
+     [
+      "Attendez, ne raccrochez pas.",
+      "Espere, não desligue."
+     ],
+     [
+      "Le vendeur, c'est mon voisin.",
+      "O vendedor é meu vizinho."
+     ],
+     [
+      "Je frappe à sa porte.",
+      "Vou bater na porta dele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "vélo",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "finit",
+    "pt": "termina"
+   },
+   {
+    "t": "raccrochez",
+    "pt": "desligue"
+   },
+   {
+    "t": "vendeur",
+    "pt": "vendedor"
+   },
+   {
+    "t": "frappe",
+    "pt": "bato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a Viviane liga?",
+    "o": [
+     "Por causa de um apartamento",
+     "Por causa de uma entrega",
+     "Por causa de uma bicicleta"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como termina o número certo?",
+    "o": [
+     "Em dezessete",
+     "Em setenta",
+     "Em oitenta"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o homem vai ajudar?",
+    "o": [
+     "Vendendo a própria bicicleta a ela",
+     "Chamando o vizinho, que é o vendedor",
+     "Procurando o anúncio na internet"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Cinq minutes",
+  "titulo_pt": "Cinco minutos",
+  "lugar": "Toulon",
+  "nomes": [
+   "Fatima"
+  ],
+  "vozes": {
+   "Fatima": "f",
+   "marchand": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Au marché de Toulon, il fait chaud.",
+      "No mercado de Toulon, faz calor."
+     ]
+    ]
+   },
+   {
+    "q": "Fatima",
+    "f": [
+     [
+      "Les figues, c'est combien ?",
+      "Os figos, quanto é?"
+     ]
+    ]
+   },
+   {
+    "q": "marchand",
+    "f": [
+     [
+      "Huit euros le kilo, madame.",
+      "Oito euros o quilo, senhora."
+     ]
+    ]
+   },
+   {
+    "q": "Fatima",
+    "f": [
+     [
+      "Huit euros !",
+      "Oito euros!"
+     ],
+     [
+      "C'est cher.",
+      "É caro."
+     ]
+    ]
+   },
+   {
+    "q": "marchand",
+    "f": [
+     [
+      "Maintenant, oui.",
+      "Agora, sim."
+     ],
+     [
+      "Mais à une heure moins le quart, c'est moitié prix.",
+      "Mas às quinze para a uma, é metade do preço."
+     ]
+    ]
+   },
+   {
+    "q": "Fatima",
+    "f": [
+     [
+      "Il est quelle heure ?",
+      "Que horas são?"
+     ]
+    ]
+   },
+   {
+    "q": "marchand",
+    "f": [
+     [
+      "Il est midi quarante.",
+      "É meio-dia e quarante."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Fatima regarde les figues, puis sa montre.",
+      "Fatima olha os figos, depois o relógio."
+     ]
+    ]
+   },
+   {
+    "q": "Fatima",
+    "f": [
+     [
+      "Alors je reste ici.",
+      "Então eu fico aqui."
+     ],
+     [
+      "Cinq minutes, ce n'est pas long.",
+      "Cinco minutos não é muito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "figues",
+    "pt": "figos"
+   },
+   {
+    "t": "cher",
+    "pt": "caro"
+   },
+   {
+    "t": "moitié",
+    "pt": "metade"
+   },
+   {
+    "t": "montre",
+    "pt": "relógio de pulso"
+   },
+   {
+    "t": "reste",
+    "pt": "fico"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Fatima quer comprar?",
+    "o": [
+     "Figos",
+     "Queijo",
+     "Peixe"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece às quinze para a uma?",
+    "o": [
+     "O mercado fecha",
+     "Os figos custam a metade",
+     "O vendedor vai almoçar"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quanto a Fatima quer pagar pelo quilo?",
+    "o": [
+     "Oito euros",
+     "Cinco euros",
+     "Quatro euros"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "cena",
+  "titulo": "Le ticket à l'envers",
+  "titulo_pt": "A senha de cabeça para baixo",
+  "lugar": "Poitiers",
+  "nomes": [
+   "Guy"
+  ],
+  "vozes": {
+   "employée": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À la poste, Guy prend un ticket.",
+      "No correio, Guy pega uma senha."
+     ],
+     [
+      "Il lit le numéro : quatre-vingt-six.",
+      "Ele lê o número: oitenta e seis."
+     ],
+     [
+      "L'écran affiche trente et un.",
+      "O painel mostra trinta e um."
+     ],
+     [
+      "Guy s'assoit avec son journal.",
+      "Guy se senta com o jornal dele."
+     ],
+     [
+      "Une heure passe.",
+      "Passa uma hora."
+     ],
+     [
+      "L'écran affiche quatre-vingt-six.",
+      "O painel mostra oitenta e seis."
+     ],
+     [
+      "Il va au guichet avec son paquet.",
+      "Ele vai ao balcão com o pacote dele."
+     ]
+    ]
+   },
+   {
+    "q": "employée",
+    "f": [
+     [
+      "Monsieur, ce n'est pas votre tour.",
+      "Senhor, não é a sua vez."
+     ],
+     [
+      "Votre numéro, c'est le quatre-vingt-dix-huit.",
+      "O seu número é o noventa e oito."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Guy regarde encore son ticket.",
+      "Guy olha de novo a senha."
+     ],
+     [
+      "Il tient le papier à l'envers.",
+      "Ele está segurando o papel de cabeça para baixo."
+     ],
+     [
+      "Il dit merci et cherche sa chaise.",
+      "Ele agradece e procura a cadeira dele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "écran",
+    "pt": "painel, tela"
+   },
+   {
+    "t": "guichet",
+    "pt": "balcão de atendimento"
+   },
+   {
+    "t": "tour",
+    "pt": "vez"
+   },
+   {
+    "t": "à l'envers",
+    "pt": "de cabeça para baixo"
+   },
+   {
+    "t": "tient",
+    "pt": "segura"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde o Guy está?",
+    "o": [
+     "No banco",
+     "Na prefeitura",
+     "No correio"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o número certo dele?",
+    "o": [
+     "Noventa e oito",
+     "Oitenta e seis",
+     "Trinta e um"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele leu o número errado?",
+    "o": [
+     "O painel estava quebrado",
+     "O papel estava virado",
+     "Ele estava sem óculos"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "cena",
+  "titulo": "Huit heures, vraiment ?",
+  "titulo_pt": "Oito horas mesmo?",
+  "lugar": "Grenoble",
+  "nomes": [
+   "Blandine"
+  ],
+  "vozes": {
+   "Blandine": "f",
+   "boulanger": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "C'est dimanche, à Grenoble.",
+      "É domingo, em Grenoble."
+     ],
+     [
+      "Blandine travaille à l'hôpital à huit heures.",
+      "Blandine trabalha no hospital às oito."
+     ],
+     [
+      "Son vieux réveil affiche huit heures moins dix.",
+      "O despertador velho dela marca dez para as oito."
+     ],
+     [
+      "Elle court dans la rue sans café.",
+      "Ela corre pela rua sem tomar café."
+     ],
+     [
+      "La boulangerie ouvre.",
+      "A padaria está abrindo."
+     ]
+    ]
+   },
+   {
+    "q": "boulanger",
+    "f": [
+     [
+      "Vous êtes en avance aujourd'hui !",
+      "A senhora chegou cedo hoje!"
+     ]
+    ]
+   },
+   {
+    "q": "Blandine",
+    "f": [
+     [
+      "En avance ?",
+      "Cedo?"
+     ],
+     [
+      "Il est huit heures !",
+      "São oito horas!"
+     ]
+    ]
+   },
+   {
+    "q": "boulanger",
+    "f": [
+     [
+      "Non, il est sept heures.",
+      "Não, são sete."
+     ],
+     [
+      "C'est le dernier dimanche d'octobre.",
+      "É o último domingo de outubro."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Blandine rit et regarde la vitrine.",
+      "Blandine ri e olha a vitrine."
+     ]
+    ]
+   },
+   {
+    "q": "Blandine",
+    "f": [
+     [
+      "Alors un café et deux pains au chocolat.",
+      "Então um café e dois pains au chocolat."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "réveil",
+    "pt": "despertador"
+   },
+   {
+    "t": "en avance",
+    "pt": "adiantada, cedo"
+   },
+   {
+    "t": "boulangerie",
+    "pt": "padaria"
+   },
+   {
+    "t": "vitrine",
+    "pt": "vitrine do balcão"
+   },
+   {
+    "t": "dernier",
+    "pt": "último"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para onde a Blandine vai?",
+    "o": [
+     "Para o mercado",
+     "Para o trabalho no hospital",
+     "Para a escola do filho"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que horas são de verdade na padaria?",
+    "o": [
+     "Oito horas",
+     "Dez para as oito",
+     "Sete horas"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o despertador está errado?",
+    "o": [
+     "O horário mudou e ela não acertou",
+     "A pilha acabou de noite",
+     "O padeiro abriu mais cedo"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "mensagem",
+  "titulo": "Mardi, huit heures et demie",
+  "titulo_pt": "Terça, oito e meia",
+  "lugar": "Bordeaux",
+  "nomes": [
+   "Éloi",
+   "Robert"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut, coloc !",
+      "Oi, colega de casa!"
+     ],
+     [
+      "Le plombier vient mardi à huit heures et demie.",
+      "O encanador vem terça às oito e meia."
+     ],
+     [
+      "Moi, je travaille et je ne peux pas rester.",
+      "Eu trabalho e não posso ficar."
+     ],
+     [
+      "Il coûte soixante euros.",
+      "Ele cobra sessenta euros."
+     ],
+     [
+      "L'argent est sur le frigo, sous le citron.",
+      "O dinheiro está em cima da geladeira, debaixo do limão."
+     ],
+     [
+      "Il s'appelle Robert.",
+      "Ele se chama Robert."
+     ],
+     [
+      "Son numéro est le 06 24 18 75 02.",
+      "O número dele é 06 24 18 75 02."
+     ],
+     [
+      "C'est aussi le voisin du premier étage.",
+      "Ele também é o vizinho do primeiro andar."
+     ],
+     [
+      "Il vient peut-être en pantoufles : ouvre quand même.",
+      "Ele pode aparecer de pantufas: abra assim mesmo."
+     ],
+     [
+      "Bisous,",
+      "Beijos,"
+     ],
+     [
+      "Éloi",
+      "Éloi"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "plombier",
+    "pt": "encanador"
+   },
+   {
+    "t": "frigo",
+    "pt": "geladeira"
+   },
+   {
+    "t": "sous",
+    "pt": "debaixo de"
+   },
+   {
+    "t": "étage",
+    "pt": "andar"
+   },
+   {
+    "t": "pantoufles",
+    "pt": "pantufas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que serve a mensagem?",
+    "o": [
+     "Avisar da visita do encanador",
+     "Convidar para um jantar",
+     "Pedir dinheiro emprestado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa o serviço?",
+    "o": [
+     "Oito euros e meio",
+     "Sessenta euros",
+     "Setenta e cinco euros"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o encanador pode aparecer de pantufas?",
+    "o": [
+     "Ele está doente em casa",
+     "Ele acorda sempre tarde",
+     "Ele mora no mesmo prédio"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "aviso",
+  "titulo": "Nouveaux horaires",
+  "titulo_pt": "Novos horários",
+  "lugar": "une petite ville",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bibliothèque municipale : nouveaux horaires à partir de lundi.",
+      "Biblioteca municipal: novos horários a partir de segunda."
+     ],
+     [
+      "Le mardi et le vendredi : de 14 h à 19 h.",
+      "Terça e sexta: das 14h às 19h."
+     ],
+     [
+      "Le mercredi : de 10 h à 18 h.",
+      "Quarta: das 10h às 18h."
+     ],
+     [
+      "Le samedi : de 9 h à 13 h.",
+      "Sábado: das 9h às 13h."
+     ],
+     [
+      "Le lundi, le jeudi et le dimanche, c'est fermé.",
+      "Segunda, quinta e domingo, fechado."
+     ],
+     [
+      "La boîte des retours est ouverte jour et nuit.",
+      "A caixa de devolução fica aberta dia e noite."
+     ],
+     [
+      "Elle est à gauche de la porte.",
+      "Ela fica à esquerda da porta."
+     ],
+     [
+      "Mettez seulement des livres dans la boîte.",
+      "Coloquem só livros na caixa."
+     ],
+     [
+      "Pas de sandwichs, s'il vous plaît.",
+      "Sanduíches, não, por favor."
+     ],
+     [
+      "Questions : 02 37 41 16 80.",
+      "Dúvidas: 02 37 41 16 80."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "horaires",
+    "pt": "horários"
+   },
+   {
+    "t": "à partir de",
+    "pt": "a partir de"
+   },
+   {
+    "t": "fermé",
+    "pt": "fechado"
+   },
+   {
+    "t": "boîte",
+    "pt": "caixa"
+   },
+   {
+    "t": "retours",
+    "pt": "devoluções"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "A venda de livros usados",
+     "Os novos horários da biblioteca",
+     "O fechamento do correio"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Até que horas a biblioteca abre no sábado?",
+    "o": [
+     "Até as 13h",
+     "Até as 18h",
+     "Até as 19h"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "É domingo à noite e você quer devolver um livro. O que fazer?",
+    "o": [
+     "Esperar até segunda de manhã",
+     "Ligar para alguém abrir a porta",
+     "Deixar na caixa ao lado da porta"
+    ],
+    "c": 2,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "descricao",
+  "titulo": "La journée de Pascal",
+  "titulo_pt": "O dia do Pascal",
+  "lugar": "Poitiers",
+  "nomes": [
+   "Pascal"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Pascal est boulanger à Poitiers.",
+      "Pascal é padeiro em Poitiers."
+     ],
+     [
+      "Il se lève à deux heures du matin.",
+      "Ele se levanta às duas da manhã."
+     ],
+     [
+      "À trois heures, il prépare les croissants.",
+      "Às três, ele prepara os croissants."
+     ],
+     [
+      "La boutique ouvre à sept heures.",
+      "A loja abre às sete."
+     ],
+     [
+      "À midi, il vend des sandwichs à cinq euros.",
+      "Ao meio-dia, ele vende sanduíches de cinco euros."
+     ],
+     [
+      "À quatorze heures, il mange enfin.",
+      "Às duas da tarde, ele finalmente come."
+     ],
+     [
+      "Il dort à dix-huit heures.",
+      "Ele dorme às seis da tarde."
+     ],
+     [
+      "À dix-neuf heures, sa fille appelle de Lyon.",
+      "Às sete da noite, a filha liga de Lyon."
+     ],
+     [
+      "Le téléphone sonne dix fois.",
+      "O telefone toca dez vezes."
+     ],
+     [
+      "Pascal ne bouge pas.",
+      "Pascal nem se mexe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "se lève",
+    "pt": "se levanta"
+   },
+   {
+    "t": "boutique",
+    "pt": "loja"
+   },
+   {
+    "t": "enfin",
+    "pt": "finalmente"
+   },
+   {
+    "t": "sonne",
+    "pt": "toca"
+   },
+   {
+    "t": "bouge",
+    "pt": "se mexe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o trabalho do Pascal?",
+    "o": [
+     "Motorista",
+     "Professor",
+     "Padeiro"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas ele se levanta?",
+    "o": [
+     "Às três da manhã",
+     "Às duas da manhã",
+     "Às sete da manhã"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não atende a filha?",
+    "o": [
+     "Já está dormindo",
+     "Está atendendo clientes",
+     "Está fazendo os croissants"
+    ],
+    "c": 0,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-09",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Trente-six degrés",
+  "titulo_pt": "Trinta e seis graus",
+  "lugar": "Bordeaux",
+  "nomes": [
+   "Estelle",
+   "Noé"
+  ],
+  "vozes": {
+   "Estelle": "f",
+   "Noé": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Estelle",
+    "f": [
+     [
+      "Demain, on fait un pique-nique sur les quais ?",
+      "Amanhã a gente faz um piquenique no cais?"
+     ]
+    ]
+   },
+   {
+    "q": "Noé",
+    "f": [
+     [
+      "Demain, il va faire trente-six degrés.",
+      "Amanhã vai fazer trinta e seis graus."
+     ]
+    ]
+   },
+   {
+    "q": "Estelle",
+    "f": [
+     [
+      "On peut chercher de l'ombre.",
+      "A gente pode procurar uma sombra."
+     ]
+    ]
+   },
+   {
+    "q": "Noé",
+    "f": [
+     [
+      "À midi, il n'y a pas d'ombre là-bas.",
+      "Ao meio-dia, não tem sombra lá."
+     ],
+     [
+      "Le fromage va couler comme une soupe.",
+      "O queijo vai escorrer que nem sopa."
+     ]
+    ]
+   },
+   {
+    "q": "Estelle",
+    "f": [
+     [
+      "Alors on va manger à huit heures.",
+      "Então a gente vai comer às oito."
+     ]
+    ]
+   },
+   {
+    "q": "Noé",
+    "f": [
+     [
+      "Un pique-nique à huit heures du matin ?",
+      "Um piquenique às oito da manhã?"
+     ]
+    ]
+   },
+   {
+    "q": "Estelle",
+    "f": [
+     [
+      "Oui, avec du pain, de la confiture et du café.",
+      "É, com pão, geleia e café."
+     ]
+    ]
+   },
+   {
+    "q": "Noé",
+    "f": [
+     [
+      "Et le fromage ?",
+      "E o queijo?"
+     ]
+    ]
+   },
+   {
+    "q": "Estelle",
+    "f": [
+     [
+      "Le fromage reste au frigo.",
+      "O queijo fica na geladeira."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "quais",
+    "pt": "cais, beira do rio"
+   },
+   {
+    "t": "ombre",
+    "pt": "sombra"
+   },
+   {
+    "t": "couler",
+    "pt": "escorrer"
+   },
+   {
+    "t": "confiture",
+    "pt": "geleia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Estelle quer fazer?",
+    "o": [
+     "Um piquenique à beira do rio",
+     "Um almoço num restaurante",
+     "Um passeio de barco"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é o problema de amanhã?",
+    "o": [
+     "A chuva",
+     "O vento",
+     "O calor"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que eles decidem?",
+    "o": [
+     "Ficar em casa o dia todo",
+     "Fazer o piquenique de manhã cedo",
+     "Esperar o fim de semana"
+    ],
+    "c": 1,
+    "onde": 5
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-10",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Pas de neige",
+  "titulo_pt": "Sem neve",
+  "lugar": "Grenoble",
+  "nomes": [
+   "Tanguy",
+   "Mathilde"
+  ],
+  "vozes": {
+   "Tanguy": "m",
+   "Mathilde": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Tanguy",
+    "f": [
+     [
+      "Samedi, je vais faire du ski.",
+      "Sábado eu vou esquiar."
+     ],
+     [
+      "Tu viens ?",
+      "Você vem?"
+     ]
+    ]
+   },
+   {
+    "q": "Mathilde",
+    "f": [
+     [
+      "Du ski ?",
+      "Esquiar?"
+     ],
+     [
+      "Regarde la météo : quinze degrés et pas de neige.",
+      "Olha a previsão: quinze graus e nada de neve."
+     ]
+    ]
+   },
+   {
+    "q": "Tanguy",
+    "f": [
+     [
+      "Alors qu'est-ce qu'on fait ?",
+      "Então o que a gente faz?"
+     ]
+    ]
+   },
+   {
+    "q": "Mathilde",
+    "f": [
+     [
+      "On va monter à la Bastille.",
+      "Vamos subir na Bastille."
+     ],
+     [
+      "Il va faire beau, la vue va être belle.",
+      "Vai fazer tempo bom, a vista vai ficar linda."
+     ]
+    ]
+   },
+   {
+    "q": "Tanguy",
+    "f": [
+     [
+      "Avec les bulles ?",
+      "De bondinho?"
+     ],
+     [
+      "Ah non, j'ai peur.",
+      "Ah, não, eu tenho medo."
+     ]
+    ]
+   },
+   {
+    "q": "Mathilde",
+    "f": [
+     [
+      "Alors tu montes à pied et moi, je prends les bulles.",
+      "Então você sobe a pé e eu vou de bondinho."
+     ]
+    ]
+   },
+   {
+    "q": "Tanguy",
+    "f": [
+     [
+      "Et on mange en haut ?",
+      "E a gente come lá em cima?"
+     ]
+    ]
+   },
+   {
+    "q": "Mathilde",
+    "f": [
+     [
+      "Oui, avec le repas sur ton dos.",
+      "Sim, com a comida nas suas costas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "neige",
+    "pt": "neve"
+   },
+   {
+    "t": "météo",
+    "pt": "previsão do tempo"
+   },
+   {
+    "t": "bulles",
+    "pt": "bondinhos redondos"
+   },
+   {
+    "t": "peur",
+    "pt": "medo"
+   },
+   {
+    "t": "dos",
+    "pt": "costas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que não vai ter esqui?",
+    "o": [
+     "Vai chover muito",
+     "Não há neve",
+     "A estação fecha no sábado"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Do que o Tanguy tem medo?",
+    "o": [
+     "Da neve",
+     "De andar sozinho",
+     "Dos bondinhos"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como eles vão subir?",
+    "o": [
+     "Ele a pé, ela de bondinho",
+     "Os dois de bondinho",
+     "Os dois a pé"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-11",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Dix minutes de soleil",
+  "titulo_pt": "Dez minutos de sol",
+  "lugar": "Rouen",
+  "nomes": [
+   "Lydie",
+   "Adrien"
+  ],
+  "vozes": {
+   "Lydie": "f",
+   "Adrien": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Lydie",
+    "f": [
+     [
+      "Demain, on va au marché à vélo ?",
+      "Amanhã a gente vai à feira de bicicleta?"
+     ]
+    ]
+   },
+   {
+    "q": "Adrien",
+    "f": [
+     [
+      "Demain, il va pleuvoir.",
+      "Amanhã vai chover."
+     ],
+     [
+      "Et maintenant, il pleut aussi.",
+      "E agora também está chovendo."
+     ]
+    ]
+   },
+   {
+    "q": "Lydie",
+    "f": [
+     [
+      "Ce n'est pas de la pluie, c'est de la bruine.",
+      "Isso não é chuva, é garoa."
+     ]
+    ]
+   },
+   {
+    "q": "Adrien",
+    "f": [
+     [
+      "La bruine, ça mouille.",
+      "Garoa molha."
+     ],
+     [
+      "On va plutôt au cinéma.",
+      "Vamos ao cinema, melhor."
+     ]
+    ]
+   },
+   {
+    "q": "Lydie",
+    "f": [
+     [
+      "Attends, regarde par la fenêtre !",
+      "Espera, olha pela janela!"
+     ]
+    ]
+   },
+   {
+    "q": "Adrien",
+    "f": [
+     [
+      "Du soleil ?",
+      "Sol?"
+     ],
+     [
+      "À Rouen ?",
+      "Em Rouen?"
+     ]
+    ]
+   },
+   {
+    "q": "Lydie",
+    "f": [
+     [
+      "Oui, et il ne va pas rester longtemps.",
+      "É, e não vai durar muito."
+     ]
+    ]
+   },
+   {
+    "q": "Adrien",
+    "f": [
+     [
+      "Vite, les vélos !",
+      "Rápido, as bicicletas!"
+     ],
+     [
+      "Le cinéma, c'est pour dans dix minutes.",
+      "O cinema fica para daqui a dez minutos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "pleuvoir",
+    "pt": "chover"
+   },
+   {
+    "t": "bruine",
+    "pt": "garoa"
+   },
+   {
+    "t": "mouille",
+    "pt": "molha"
+   },
+   {
+    "t": "plutôt",
+    "pt": "em vez disso"
+   },
+   {
+    "t": "longtemps",
+    "pt": "muito tempo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Como está o tempo no começo?",
+    "o": [
+     "Nevando",
+     "Muito quente",
+     "Garoando"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Adrien propõe por causa do tempo?",
+    "o": [
+     "Ir ao cinema",
+     "Ir de ônibus à feira",
+     "Ficar lendo em casa"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele pede pressa no fim?",
+    "o": [
+     "O filme começa em dez minutos",
+     "Quer aproveitar o sol antes que acabe",
+     "A feira já está fechando"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-12",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "cena",
+  "titulo": "Deux bonnets",
+  "titulo_pt": "Dois gorros",
+  "lugar": "Metz",
+  "nomes": [
+   "Déborah",
+   "Fernand"
+  ],
+  "vozes": {
+   "Déborah": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Il neige sur Metz depuis midi.",
+      "Neva em Metz desde o meio-dia."
+     ],
+     [
+      "Le grand-père de Déborah veut sortir.",
+      "O avô da Déborah quer sair."
+     ],
+     [
+      "Il veut voir le marché de Noël.",
+      "Ele quer ver o mercado de Natal."
+     ]
+    ]
+   },
+   {
+    "q": "Déborah",
+    "f": [
+     [
+      "Papi, il fait moins cinq !",
+      "Vô, está fazendo cinco abaixo de zero!"
+     ],
+     [
+      "On va y aller demain.",
+      "A gente vai lá amanhã."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Fernand ne répond pas.",
+      "Fernand não responde."
+     ],
+     [
+      "Déborah cherche dans la cuisine.",
+      "Déborah procura na cozinha."
+     ],
+     [
+      "Elle cherche aussi dans la chambre.",
+      "Procura também no quarto."
+     ],
+     [
+      "Personne.",
+      "Ninguém."
+     ],
+     [
+      "Elle regarde par la fenêtre.",
+      "Ela olha pela janela."
+     ],
+     [
+      "Fernand attend déjà à l'arrêt de bus.",
+      "Fernand já está esperando no ponto de ônibus."
+     ],
+     [
+      "Il porte deux bonnets et trois écharpes.",
+      "Ele está com dois gorros e três cachecóis."
+     ],
+     [
+      "Il montre sa montre à Déborah.",
+      "Ele mostra o relógio para a Déborah."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "neige",
+    "pt": "neva"
+   },
+   {
+    "t": "bonnets",
+    "pt": "gorros"
+   },
+   {
+    "t": "écharpes",
+    "pt": "cachecóis"
+   },
+   {
+    "t": "arrêt",
+    "pt": "ponto"
+   },
+   {
+    "t": "chambre",
+    "pt": "quarto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o avô quer fazer?",
+    "o": [
+     "Ir ao mercado de Natal",
+     "Fazer um boneco de neve",
+     "Comprar um casaco"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a Déborah quer esperar?",
+    "o": [
+     "O mercado está fechado",
+     "Está frio demais",
+     "O ônibus não passa"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o Fernand já decidiu?",
+    "o": [
+     "Vai dormir até amanhã",
+     "Vai cozinhar em casa",
+     "Vai hoje, com frio e tudo"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-13",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "cena",
+  "titulo": "Le mistral",
+  "titulo_pt": "O mistral",
+  "lugar": "Toulon",
+  "nomes": [
+   "Robert"
+  ],
+  "vozes": {
+   "serveur": "m",
+   "Robert": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Robert veut manger dehors, près du port.",
+      "Robert quer comer do lado de fora, perto do porto."
+     ],
+     [
+      "Aujourd'hui, il y a du mistral.",
+      "Hoje está soprando o mistral."
+     ],
+     [
+      "La serviette de Robert vole vers un bateau.",
+      "O guardanapo do Robert voa na direção de um barco."
+     ],
+     [
+      "Puis le menu aussi.",
+      "Depois o cardápio também."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Monsieur, il y a une table à l'intérieur.",
+      "Senhor, tem uma mesa lá dentro."
+     ]
+    ]
+   },
+   {
+    "q": "Robert",
+    "f": [
+     [
+      "Non, merci.",
+      "Não, obrigado."
+     ],
+     [
+      "Je viens de Lille, je veux le soleil.",
+      "Eu sou de Lille, quero sol."
+     ]
+    ]
+   },
+   {
+    "q": "serveur",
+    "f": [
+     [
+      "Demain, il n'y a pas de vent.",
+      "Amanhã não tem vento."
+     ],
+     [
+      "Vous pouvez revenir demain.",
+      "O senhor pode voltar amanhã."
+     ]
+    ]
+   },
+   {
+    "q": "Robert",
+    "f": [
+     [
+      "Demain, je rentre à Lille.",
+      "Amanhã eu volto para Lille."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La pizza arrive.",
+      "A pizza chega."
+     ],
+     [
+      "Robert tient l'assiette avec les deux mains.",
+      "Robert segura o prato com as duas mãos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "dehors",
+    "pt": "do lado de fora"
+   },
+   {
+    "t": "serviette",
+    "pt": "guardanapo"
+   },
+   {
+    "t": "vole",
+    "pt": "voa"
+   },
+   {
+    "t": "intérieur",
+    "pt": "parte de dentro"
+   },
+   {
+    "t": "assiette",
+    "pt": "prato"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde o Robert quer comer?",
+    "o": [
+     "Dentro do restaurante",
+     "Ao ar livre, perto do porto",
+     "No barco de um amigo"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que atrapalha a refeição?",
+    "o": [
+     "O vento forte",
+     "A chuva fina",
+     "O garçom demorado"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele não deixa para comer fora amanhã?",
+    "o": [
+     "Amanhã o restaurante não abre",
+     "Amanhã vai ventar mais",
+     "Amanhã já não estará na cidade"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-14",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "mensagem",
+  "titulo": "Apporte ta tuque",
+  "titulo_pt": "Traga sua touca",
+  "lugar": "Montréal",
+  "nomes": [
+   "Aïcha",
+   "Julien"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Julien !",
+      "Oi, Julien!"
+     ],
+     [
+      "Bienvenue à Montréal !",
+      "Bem-vindo a Montreal!"
+     ],
+     [
+      "Demain, il va faire moins vingt.",
+      "Amanhã vai fazer vinte abaixo de zero."
+     ],
+     [
+      "On va patiner au parc à dix heures, d'accord ?",
+      "A gente vai patinar no parque às dez, pode ser?"
+     ],
+     [
+      "Après, on mange une poutine bien chaude.",
+      "Depois a gente come uma poutine bem quente."
+     ],
+     [
+      "Apporte ta tuque et de grosses mitaines.",
+      "Traga sua touca e umas luvas bem grossas."
+     ],
+     [
+      "Ton manteau de Bordeaux n'est pas un manteau.",
+      "O seu casaco de Bordeaux não é um casaco."
+     ],
+     [
+      "C'est une chemise avec des boutons.",
+      "É uma camisa com botões."
+     ],
+     [
+      "Alors je vais te prêter le manteau de mon frère.",
+      "Então vou te emprestar o casaco do meu irmão."
+     ],
+     [
+      "Il est rose, mais il est chaud.",
+      "É rosa, mas esquenta."
+     ],
+     [
+      "À demain !",
+      "Até amanhã!"
+     ],
+     [
+      "Aïcha",
+      "Aïcha"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "patiner",
+    "pt": "patinar"
+   },
+   {
+    "t": "poutine",
+    "pt": "batata frita com queijo e molho"
+   },
+   {
+    "t": "tuque",
+    "pt": "touca"
+   },
+   {
+    "t": "mitaines",
+    "pt": "luvas"
+   },
+   {
+    "t": "prêter",
+    "pt": "emprestar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Aïcha propõe para amanhã?",
+    "o": [
+     "Fazer compras no centro",
+     "Ir ao cinema à noite",
+     "Patinar e depois comer"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas é o programa?",
+    "o": [
+     "Às doze",
+     "Às dez",
+     "Às vinte"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela vai emprestar um casaco ao Julien?",
+    "o": [
+     "O dele é fino demais para o frio de lá",
+     "Ele esqueceu a mala no avião",
+     "O dele está sujo de comida"
+    ],
+    "c": 0,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-15",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "aviso",
+  "titulo": "Cinéma sous les étoiles",
+  "titulo_pt": "Cinema sob as estrelas",
+  "lugar": "une petite ville",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Vendredi soir : cinéma en plein air sur la place.",
+      "Sexta à noite: cinema ao ar livre na praça."
+     ],
+     [
+      "Le film commence à 21 h 30.",
+      "O filme começa às 21h30."
+     ],
+     [
+      "C'est gratuit pour tout le monde.",
+      "É de graça para todo mundo."
+     ],
+     [
+      "La météo annonce un ciel clair et dix-huit degrés.",
+      "A previsão é de céu limpo e dezoito graus."
+     ],
+     [
+      "Prenez un pull pour la fin du film.",
+      "Tragam um agasalho para o fim do filme."
+     ],
+     [
+      "En cas de pluie, rendez-vous à la salle des fêtes.",
+      "Em caso de chuva, o encontro é no salão de festas."
+     ],
+     [
+      "En cas de grosse chaleur aussi : là-bas, il fait frais.",
+      "Se fizer muito calor também: lá é fresquinho."
+     ],
+     [
+      "Apportez votre chaise.",
+      "Tragam a sua cadeira."
+     ],
+     [
+      "La mairie a seulement douze chaises.",
+      "A prefeitura só tem doze cadeiras."
+     ],
+     [
+      "Et deux chaises sont pour le maire.",
+      "E duas delas são para o prefeito."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "en plein air",
+    "pt": "ao ar livre"
+   },
+   {
+    "t": "gratuit",
+    "pt": "de graça"
+   },
+   {
+    "t": "pull",
+    "pt": "blusa de frio"
+   },
+   {
+    "t": "pluie",
+    "pt": "chuva"
+   },
+   {
+    "t": "mairie",
+    "pt": "prefeitura"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que evento o aviso anuncia?",
+    "o": [
+     "Um filme na praça",
+     "Um baile no salão",
+     "Uma feira de cadeiras"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Se chover, para onde vai o evento?",
+    "o": [
+     "Para a prefeitura",
+     "Para outra praça na semana seguinte",
+     "Para o salão de festas"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que é melhor levar cadeira?",
+    "o": [
+     "O chão da praça fica molhado",
+     "Há pouquíssimas cadeiras lá",
+     "O salão não tem lugar para sentar"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-16",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "diario",
+  "titulo": "Une seule corde",
+  "titulo_pt": "Um único varal",
+  "lugar": "Poitiers",
+  "nomes": [
+   "Ismaël"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Cette semaine, Ismaël note le temps.",
+      "Esta semana, Ismaël anota o tempo."
+     ],
+     [
+      "Lundi : il pleut.",
+      "Segunda: chove."
+     ],
+     [
+      "Mardi : il pleut encore.",
+      "Terça: chove de novo."
+     ],
+     [
+      "Mes draps sont sales et ma fenêtre pleure.",
+      "Meus lençóis estão sujos e minha janela chora."
+     ],
+     [
+      "Vendredi : la radio annonce du soleil pour demain.",
+      "Sexta: o rádio avisa que vai ter sol amanhã."
+     ],
+     [
+      "Je vais laver tous mes draps.",
+      "Vou lavar todos os meus lençóis."
+     ],
+     [
+      "Samedi : grand soleil !",
+      "Sábado: um solão!"
+     ],
+     [
+      "La voisine veut aussi laver ses draps.",
+      "A vizinha também quer lavar os dela."
+     ],
+     [
+      "Dans la cour, il y a une seule corde.",
+      "No pátio, tem um varal só."
+     ],
+     [
+      "Elle prend la gauche, je prends la droite.",
+      "Ela fica com a esquerda, eu com a direita."
+     ],
+     [
+      "Dimanche, on va manger ensemble dans la cour.",
+      "Domingo, vamos comer juntos no pátio."
+     ],
+     [
+      "Elle apporte la soupe, et moi, une deuxième corde.",
+      "Ela leva a sopa, e eu, um segundo varal."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "draps",
+    "pt": "lençóis"
+   },
+   {
+    "t": "laver",
+    "pt": "lavar"
+   },
+   {
+    "t": "cour",
+    "pt": "pátio"
+   },
+   {
+    "t": "corde",
+    "pt": "varal, corda"
+   },
+   {
+    "t": "ensemble",
+    "pt": "juntos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Ismaël espera a semana toda?",
+    "o": [
+     "A visita de um parente",
+     "Um dia de sol para lavar roupa",
+     "A entrega de uma máquina"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem mais quer usar o varal?",
+    "o": [
+     "A vizinha",
+     "A irmã dele",
+     "A dona do prédio"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como termina a disputa pelo varal?",
+    "o": [
+     "Em briga e silêncio",
+     "Em roupa secando dentro de casa",
+     "Em almoço juntos e um varal novo"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ }
 ]

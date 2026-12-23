@@ -1,0 +1,2488 @@
+[
+ {
+  "id": "problema-b1-01",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "dialogo",
+  "titulo": "Jeden Abend um acht",
+  "titulo_pt": "Toda noite às oito",
+  "lugar": "Dortmund",
+  "nomes": [
+   "Rebekka"
+  ],
+  "vozes": {
+   "Rebekka": "f",
+   "Berater": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Guten Tag, womit kann ich Ihnen helfen?",
+      "Boa tarde, em que posso ajudar?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Mein WLAN fällt aus, und zwar jeden Abend um Punkt acht.",
+      "Meu wi-fi cai, e é toda noite, às oito em ponto."
+     ],
+     [
+      "Nach ein paar Minuten ist es wieder da.",
+      "Depois de uns minutos, volta."
+     ]
+    ]
+   },
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Haben Sie das Gerät schon neu gestartet?",
+      "A senhora já reiniciou o aparelho?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Mindestens zwanzig Mal.",
+      "Umas vinte vezes, no mínimo."
+     ],
+     [
+      "Ich habe auch die Kabel geprüft und das Gerät auf einen Stuhl gestellt.",
+      "Também conferi os cabos e botei o aparelho em cima de uma cadeira."
+     ]
+    ]
+   },
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Auf einen Stuhl?",
+      "Em cima de uma cadeira?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Mein Nachbar meinte, das hilft.",
+      "Meu vizinho disse que ajuda."
+     ],
+     [
+      "Es hat aber nichts gebracht.",
+      "Mas não adiantou nada."
+     ]
+    ]
+   },
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Was passiert denn um acht bei Ihnen?",
+      "O que acontece na sua casa às oito?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Bei mir nichts.",
+      "Na minha, nada."
+     ],
+     [
+      "Ich sitze auf dem Sofa und will meine Serie sehen.",
+      "Eu sento no sofá e quero ver a minha série."
+     ]
+    ]
+   },
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Und nebenan?",
+      "E do lado?"
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Nebenan wohnt der mit dem Stuhl.",
+      "Do lado mora o da cadeira."
+     ],
+     [
+      "Warten Sie, die Wand ist dünn.",
+      "Espera, a parede é fina."
+     ],
+     [
+      "Ich höre jetzt etwas.",
+      "Estou ouvindo uma coisa agora."
+     ],
+     [
+      "Es brummt, und dann knallt es ganz oft.",
+      "É um zumbido, e depois uma porção de estalos."
+     ]
+    ]
+   },
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Popcorn in der Mikrowelle.",
+      "Pipoca no micro-ondas."
+     ],
+     [
+      "Das stört manche WLAN-Netze tatsächlich.",
+      "Isso atrapalha mesmo algumas redes wi-fi."
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Dann muss ich ihm das sagen?",
+      "Então eu tenho que falar isso para ele?"
+     ]
+    ]
+   },
+   {
+    "q": "Berater",
+    "f": [
+     [
+      "Sie könnten auch einfach den Kanal wechseln.",
+      "A senhora também pode simplesmente trocar o canal."
+     ],
+     [
+      "Ich erkläre Ihnen, wie das geht.",
+      "Eu explico como se faz."
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Erklären Sie es mir, aber rübergehen werde ich trotzdem.",
+      "Explica, mas eu vou lá do lado assim mesmo."
+     ],
+     [
+      "Seit drei Monaten rieche ich sein Popcorn und habe nie etwas abbekommen.",
+      "Faz três meses que sinto o cheiro da pipoca dele e nunca ganhei nem um grão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "fällt aus",
+    "pt": "cai"
+   },
+   {
+    "t": "Gerät",
+    "pt": "aparelho"
+   },
+   {
+    "t": "nebenan",
+    "pt": "do lado"
+   },
+   {
+    "t": "brummt",
+    "pt": "zumbe"
+   },
+   {
+    "t": "wechseln",
+    "pt": "trocar"
+   },
+   {
+    "t": "abbekommen",
+    "pt": "ganhado um pouco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es im Gespräch?",
+    "o": [
+     "Um ein Internet, das regelmäßig ausfällt",
+     "Um eine kaputte Mikrowelle",
+     "Um einen Umzug in eine neue Wohnung"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was ist offenbar die Ursache?",
+    "o": [
+     "Ein kaputtes Kabel",
+     "Das Popcorn des Nachbarn",
+     "Der falsche Platz auf dem Stuhl"
+    ],
+    "c": 1,
+    "onde": 17
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum will Rebekka trotzdem zum Nachbarn gehen?",
+    "o": [
+     "Um sich laut zu beschweren",
+     "Um den Stuhl zurückzubringen",
+     "Um endlich Popcorn zu bekommen"
+    ],
+    "c": 2,
+    "onde": 22
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-02",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "dialogo",
+  "titulo": "Der Gast unter der Haube",
+  "titulo_pt": "O hóspede debaixo do capô",
+  "lugar": "Kleinstadt",
+  "nomes": [
+   "Konrad"
+  ],
+  "vozes": {
+   "Konrad": "m",
+   "Mechanikerin": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Na, was macht Ihr Auto?",
+      "E aí, o que o seu carro está aprontando?"
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Nichts, und genau das ist das Problem.",
+      "Nada, e o problema é justamente esse."
+     ],
+     [
+      "Gestern ist es noch gefahren, heute springt es nicht mehr an.",
+      "Ontem andou, hoje não pega mais."
+     ]
+    ]
+   },
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Haben Sie vielleicht das Licht angelassen?",
+      "Será que o senhor deixou o farol aceso?"
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Nein, das habe ich sofort geprüft.",
+      "Não, isso eu olhei na hora."
+     ],
+     [
+      "Ich habe auch die Batterie geladen, aber es hat nichts geändert.",
+      "Também carreguei a bateria, mas não mudou nada."
+     ]
+    ]
+   },
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Dann machen wir mal die Haube auf.",
+      "Então vamos abrir esse capô."
+     ],
+     [
+      "Ach, schauen Sie, die Kabel sind durchgebissen.",
+      "Olha só, os cabos estão roídos."
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Durchgebissen?",
+      "Roídos?"
+     ],
+     [
+      "Von wem denn?",
+      "Por quem?"
+     ]
+    ]
+   },
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Von einem Marder.",
+      "Por uma marta."
+     ],
+     [
+      "Die lieben warme Motoren.",
+      "Elas adoram motor quentinho."
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Was kann man dagegen tun?",
+      "O que dá para fazer contra isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Manche legen ein Gitter unter das Auto, andere schwören auf Hundehaare.",
+      "Uns põem uma grade debaixo do carro, outros juram que pelo de cachorro resolve."
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Ich habe keinen Hund.",
+      "Eu não tenho cachorro."
+     ],
+     [
+      "Aber meine Schwester hat eine Katze, die ich mir leihen könnte.",
+      "Mas minha irmã tem uma gata que eu poderia pegar emprestada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zwei Wochen später kommt er wieder in die Werkstatt.",
+      "Duas semanas depois, ele volta à oficina."
+     ]
+    ]
+   },
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Und, ist der Marder weg?",
+      "E aí, a marta foi embora?"
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Der Marder ist weg.",
+      "A marta foi."
+     ],
+     [
+      "Er war schon nach der ersten Nacht nicht mehr da.",
+      "Depois da primeira noite ela já tinha sumido."
+     ]
+    ]
+   },
+   {
+    "q": "Mechanikerin",
+    "f": [
+     [
+      "Na, sehen Sie!",
+      "Está vendo?"
+     ]
+    ]
+   },
+   {
+    "q": "Konrad",
+    "f": [
+     [
+      "Aber jetzt schläft die Katze auf meinem Motor und will nicht mehr nach Hause.",
+      "Só que agora a gata dorme em cima do meu motor e não quer voltar para casa."
+     ],
+     [
+      "Meine Schwester sagt, ich hätte sie gestohlen.",
+      "Minha irmã diz que eu roubei a gata."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Haube",
+    "pt": "capô"
+   },
+   {
+    "t": "springt",
+    "pt": "pega"
+   },
+   {
+    "t": "durchgebissen",
+    "pt": "roídos"
+   },
+   {
+    "t": "Marder",
+    "pt": "marta"
+   },
+   {
+    "t": "Gitter",
+    "pt": "grade"
+   },
+   {
+    "t": "Werkstatt",
+    "pt": "oficina"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist das Problem am Anfang?",
+    "o": [
+     "Das Auto startet nicht",
+     "Das Licht am Auto ist kaputt",
+     "Konrad findet seine Katze nicht"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was hat den Schaden verursacht?",
+    "o": [
+     "Eine Katze",
+     "Ein Marder",
+     "Eine leere Batterie"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist die Schwester verärgert?",
+    "o": [
+     "Konrad hat ihr Auto benutzt",
+     "Der Marder wohnt jetzt bei ihr",
+     "Die Katze bleibt jetzt bei Konrad"
+    ],
+    "c": 2,
+    "onde": 21
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-03",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "relato",
+  "titulo": "Der Geruch",
+  "titulo_pt": "O cheiro",
+  "lugar": "Münster",
+  "nomes": [
+   "Astrid"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Seit Montag roch es im Büro von Astrid sehr seltsam.",
+      "Desde segunda-feira havia um cheiro muito esquisito no escritório de Astrid."
+     ],
+     [
+      "Zuerst dachte sie an den Mülleimer und leerte ihn sofort.",
+      "Primeiro ela pensou na lixeira e a esvaziou na hora."
+     ],
+     [
+      "Am Dienstag war der Geruch noch stärker.",
+      "Na terça o cheiro estava ainda mais forte."
+     ],
+     [
+      "Also putzte sie in der Mittagspause den ganzen Kühlschrank, obwohl sie gar nicht dran war.",
+      "Então limpou a geladeira inteira no almoço, mesmo sem ser a vez dela."
+     ],
+     [
+      "Es half nichts.",
+      "Não adiantou."
+     ],
+     [
+      "Am Mittwoch hatte sie einen Verdacht.",
+      "Na quarta ela já tinha um suspeito."
+     ],
+     [
+      "Ihr Kollege Herr Brinkmann kam immer mit dem Rad und wechselte im Büro die Schuhe.",
+      "O colega, o senhor Brinkmann, vinha sempre de bicicleta e trocava de sapato no escritório."
+     ],
+     [
+      "Sie stellte ihm freundlich ein Raumspray auf den Tisch.",
+      "Ela pôs gentilmente um aromatizador de ambiente na mesa dele."
+     ],
+     [
+      "Er sah sie lange an, sagte aber nichts.",
+      "Ele ficou olhando para ela um bom tempo, mas não disse nada."
+     ],
+     [
+      "Am Donnerstag zog Herr Brinkmann mit seinem Laptop in die Küche um.",
+      "Na quinta, o senhor Brinkmann se mudou com o notebook para a cozinha."
+     ],
+     [
+      "Der Geruch blieb, wo Astrid war.",
+      "O cheiro continuou onde Astrid estava."
+     ],
+     [
+      "Am Freitag suchte sie in ihrer Tasche nach einem Stift.",
+      "Na sexta ela procurava uma caneta na bolsa."
+     ],
+     [
+      "Ganz unten lag ein kleiner Käse vom Wochenmarkt, den sie vor zwölf Tagen gekauft hatte.",
+      "Lá no fundo estava um queijinho da feira, comprado doze dias antes."
+     ],
+     [
+      "Sie hatte ihn völlig vergessen.",
+      "Ela tinha esquecido completamente."
+     ],
+     [
+      "Am Montag danach brachte sie einen großen Butterkuchen mit und stellte ihn Herrn Brinkmann hin.",
+      "Na segunda seguinte, ela levou um bolo de manteiga enorme e o pôs diante do senhor Brinkmann."
+     ],
+     [
+      "Er roch erst vorsichtig daran.",
+      "Primeiro ele cheirou, desconfiado."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Geruch",
+    "pt": "cheiro"
+   },
+   {
+    "t": "Mülleimer",
+    "pt": "lixeira"
+   },
+   {
+    "t": "Kühlschrank",
+    "pt": "geladeira"
+   },
+   {
+    "t": "Verdacht",
+    "pt": "suspeita"
+   },
+   {
+    "t": "Raumspray",
+    "pt": "aromatizador"
+   },
+   {
+    "t": "Butterkuchen",
+    "pt": "bolo de manteiga"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es in dem Text?",
+    "o": [
+     "Um eine neue Küche im Büro",
+     "Um einen Kollegen, der zu spät kommt",
+     "Um die Suche nach der Ursache eines Geruchs"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was hat Astrid gegen den Geruch zuerst getan?",
+    "o": [
+     "Sie hat den Mülleimer geleert",
+     "Sie hat die Fenster geöffnet",
+     "Sie hat ihre Tasche gewaschen"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum bringt Astrid Herrn Brinkmann Kuchen?",
+    "o": [
+     "Weil er Geburtstag in der Küche feiert",
+     "Weil sie ihn zu Unrecht verdächtigt hat",
+     "Weil er ihren Käse gefunden hat"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-04",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "relato",
+  "titulo": "Post für M. Vogel",
+  "titulo_pt": "Correspondência para M. Vogel",
+  "lugar": "Dresden",
+  "nomes": [
+   "Mechthild"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mechthild Vogel wohnt seit dem Frühjahr in der Görlitzer Straße in Dresden.",
+      "Mechthild Vogel mora desde a primavera na Görlitzer Straße, em Dresden."
+     ],
+     [
+      "Schon in der ersten Woche fand sie Briefe, die nicht für sie waren.",
+      "Logo na primeira semana, encontrou cartas que não eram para ela."
+     ],
+     [
+      "Auf allen stand „M. Vogel“, aber sie bestellte weder Angelzeitschriften noch Saatgut.",
+      "Em todas estava “M. Vogel”, mas ela não assinava revista de pesca nem encomendava sementes."
+     ],
+     [
+      "Zuerst schrieb sie „Empfänger unbekannt“ auf die Umschläge und warf sie wieder in den Briefkasten.",
+      "Primeiro escrevia “destinatário desconhecido” nos envelopes e punha de volta na caixa do correio."
+     ],
+     [
+      "Eine Woche später lagen sie wieder bei ihr.",
+      "Uma semana depois, estavam de novo com ela."
+     ],
+     [
+      "Dann klebte sie einen Zettel an ihre Tür, doch auch das änderte nichts.",
+      "Aí colou um bilhete na porta, mas também não mudou nada."
+     ],
+     [
+      "Die Ursache entdeckte sie zufällig beim Bäcker.",
+      "A causa ela descobriu por acaso, na padaria."
+     ],
+     [
+      "Als die Verkäuferin „Herr Vogel“ rief, griffen zwei Hände nach derselben Tüte.",
+      "Quando a atendente chamou “senhor Vogel”, duas mãos foram no mesmo saco de pão."
+     ],
+     [
+      "Ein Mann namens Martin Vogel wohnte drei Häuser weiter, in derselben Straße.",
+      "Um homem chamado Martin Vogel morava três prédios adiante, na mesma rua."
+     ],
+     [
+      "Der neue Zusteller hatte die Hausnummern verwechselt.",
+      "O carteiro novo tinha trocado os números."
+     ],
+     [
+      "Herr Vogel lachte und holte eine dicke Mappe aus seiner Wohnung.",
+      "O senhor Vogel riu e foi buscar uma pasta grossa em casa."
+     ],
+     [
+      "Darin lagen alle Briefe für Mechthild, ordentlich nach Datum sortiert.",
+      "Dentro estavam todas as cartas de Mechthild, arrumadinhas por data."
+     ],
+     [
+      "Ganz oben lag ein Strafzettel vom März.",
+      "Em cima de todas havia uma multa de março."
+     ],
+     [
+      "„Den habe ich nicht bezahlt“, sagte er, „ich wollte Ihnen die Freude nicht nehmen.“",
+      "“Essa eu não paguei”, disse ele, “não quis tirar a sua alegria.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Umschläge",
+    "pt": "envelopes"
+   },
+   {
+    "t": "Ursache",
+    "pt": "causa"
+   },
+   {
+    "t": "zufällig",
+    "pt": "por acaso"
+   },
+   {
+    "t": "Zusteller",
+    "pt": "carteiro"
+   },
+   {
+    "t": "Mappe",
+    "pt": "pasta"
+   },
+   {
+    "t": "Strafzettel",
+    "pt": "multa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist Mechthilds Problem?",
+    "o": [
+     "Ihre Briefe verschwinden im Treppenhaus",
+     "Sie bekommt keine Zeitschrift mehr",
+     "Sie bekommt Post, die nicht für sie ist"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Warum kommt die Post falsch an?",
+    "o": [
+     "Zwei Leute mit ähnlichem Namen wohnen in einer Straße",
+     "Mechthild hat eine falsche Adresse angegeben",
+     "Der Nachbar nimmt die Briefe absichtlich"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was sagt der Schluss über den Strafzettel?",
+    "o": [
+     "Herr Vogel hat ihn für sie bezahlt",
+     "Mechthild muss ihn noch selbst bezahlen",
+     "Er war für Herrn Vogel bestimmt"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-05",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "mensagem",
+  "titulo": "Die Klingel, die niemand drückt",
+  "titulo_pt": "A campainha que ninguém toca",
+  "lugar": "Ulm",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Sehr geehrte Frau Aydin,",
+      "Prezada senhora Aydin,"
+     ],
+     [
+      "ich schreibe Ihnen, weil meine Türklingel seit zwei Wochen ein Eigenleben führt.",
+      "escrevo porque há duas semanas a minha campainha tem vida própria."
+     ],
+     [
+      "Sie klingelt von selbst, meistens zwischen drei und vier Uhr nachts.",
+      "Ela toca sozinha, quase sempre entre três e quatro da madrugada."
+     ],
+     [
+      "Am Anfang dachte ich an Jugendliche, die von der Kneipe nach Hause gehen.",
+      "No começo, pensei em uns jovens voltando do bar para casa."
+     ],
+     [
+      "Also habe ich eine Nacht lang am Fenster gewartet.",
+      "Então passei uma noite inteira esperando na janela."
+     ],
+     [
+      "Es stand niemand vor der Tür, aber es hat trotzdem geklingelt.",
+      "Não havia ninguém na porta, e mesmo assim tocou."
+     ],
+     [
+      "Danach habe ich den Knopf mit Klebeband abgeklebt, leider ohne Erfolg.",
+      "Depois tapei o botão com fita adesiva, infelizmente sem resultado."
+     ],
+     [
+      "Inzwischen habe ich eine Vermutung.",
+      "Agora eu tenho uma hipótese."
+     ],
+     [
+      "Die Klingel geht nur los, wenn es regnet.",
+      "A campainha só dispara quando chove."
+     ],
+     [
+      "Wahrscheinlich läuft Wasser in das Gehäuse, das seit dem letzten Sturm einen Riss hat.",
+      "Provavelmente entra água na caixa, que está rachada desde o último temporal."
+     ],
+     [
+      "Könnten Sie bitte einen Elektriker schicken?",
+      "A senhora poderia mandar um eletricista?"
+     ],
+     [
+      "Es wäre schön, wenn er käme, bevor der Herbst anfängt.",
+      "Seria ótimo se ele viesse antes de o outono começar."
+     ],
+     [
+      "Sie wissen ja, wie oft es dann regnet.",
+      "A senhora sabe quanto chove nessa época."
+     ],
+     [
+      "Falls Sie mir nicht glauben, dürfen Sie gern bei mir übernachten.",
+      "Se não acredita em mim, pode vir dormir aqui."
+     ],
+     [
+      "Ich habe ein bequemes Sofa und sehr guten Tee.",
+      "Tenho um sofá confortável e um chá muito bom."
+     ],
+     [
+      "Mit freundlichen Grüßen",
+      "Atenciosamente,"
+     ],
+     [
+      "Ihr Mieter aus dem zweiten Stock",
+      "seu inquilino do segundo andar"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Eigenleben",
+    "pt": "vida própria"
+   },
+   {
+    "t": "Klebeband",
+    "pt": "fita adesiva"
+   },
+   {
+    "t": "Vermutung",
+    "pt": "hipótese"
+   },
+   {
+    "t": "Gehäuse",
+    "pt": "caixa"
+   },
+   {
+    "t": "Riss",
+    "pt": "rachadura"
+   },
+   {
+    "t": "Mieter",
+    "pt": "inquilino"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Warum schreibt der Mieter?",
+    "o": [
+     "Weil Jugendliche nachts laut sind",
+     "Weil die Klingel von allein klingelt",
+     "Weil das Fenster undicht ist"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wann geht die Klingel los?",
+    "o": [
+     "Bei Regen",
+     "Bei starkem Wind",
+     "Jeden Abend um acht"
+    ],
+    "c": 0,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum soll der Elektriker vor dem Herbst kommen?",
+    "o": [
+     "Weil der Mieter dann auszieht",
+     "Weil es dann nachts früher dunkel wird",
+     "Weil es sonst noch öfter klingeln wird"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-06",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "instrucoes",
+  "titulo": "Wenn die Kaffeemaschine streikt",
+  "titulo_pt": "Quando a cafeteira entra em greve",
+  "lugar": "München",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebes Team, unsere Kaffeemaschine macht wieder Probleme.",
+      "Pessoal, a nossa cafeteira está dando problema de novo."
+     ],
+     [
+      "Bevor jemand den Kundendienst anruft, probiert bitte Folgendes.",
+      "Antes que alguém ligue para a assistência, tentem o seguinte, por favor."
+     ],
+     [
+      "Schritt eins: Schaut nach, ob Wasser im Tank ist.",
+      "Passo um: vejam se tem água no reservatório."
+     ],
+     [
+      "In sieben von zehn Fällen war er bisher leer.",
+      "Em sete de cada dez casos, até hoje, estava vazio."
+     ],
+     [
+      "Schritt zwei: Leert die Schublade mit dem alten Kaffeesatz.",
+      "Passo dois: esvaziem a gaveta da borra."
+     ],
+     [
+      "Die Maschine zeigt das nicht an, sie hört einfach auf zu arbeiten.",
+      "A máquina não avisa, ela simplesmente para de trabalhar."
+     ],
+     [
+      "Schritt drei: Zieht den Stecker, zählt bis dreißig und steckt ihn wieder ein.",
+      "Passo três: tirem da tomada, contem até trinta e liguem de novo."
+     ],
+     [
+      "Zählt wirklich bis dreißig, denn bei zehn merkt sie das.",
+      "Contem até trinta mesmo, porque no dez ela percebe."
+     ],
+     [
+      "Schritt vier: Wenn das rote Licht trotzdem blinkt, ist meistens der Filter schuld.",
+      "Passo quatro: se a luz vermelha continuar piscando, em geral a culpa é do filtro."
+     ],
+     [
+      "Neue Filter liegen im Schrank über der Spüle, hinter dem Zimt.",
+      "Os filtros novos estão no armário em cima da pia, atrás da canela."
+     ],
+     [
+      "Bitte schlagt die Maschine nicht.",
+      "Por favor, não batam na máquina."
+     ],
+     [
+      "Das wurde im Januar versucht, und danach kam drei Tage lang nur Dampf.",
+      "Tentaram isso em janeiro, e depois passaram três dias saindo só vapor."
+     ],
+     [
+      "Schritt fünf: Wenn gar nichts hilft, lobt sie.",
+      "Passo cinco: se nada der certo, elogiem a máquina."
+     ],
+     [
+      "Sagt ihr, dass ihr Espresso der beste im ganzen Haus ist.",
+      "Digam que o espresso dela é o melhor do prédio inteiro."
+     ],
+     [
+      "Niemand kann erklären, warum, aber das hat schon zweimal funktioniert.",
+      "Ninguém sabe explicar por quê, mas já funcionou duas vezes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kundendienst",
+    "pt": "assistência técnica"
+   },
+   {
+    "t": "Kaffeesatz",
+    "pt": "borra"
+   },
+   {
+    "t": "Stecker",
+    "pt": "plugue"
+   },
+   {
+    "t": "Spüle",
+    "pt": "pia"
+   },
+   {
+    "t": "Dampf",
+    "pt": "vapor"
+   },
+   {
+    "t": "lobt",
+    "pt": "elogiem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Wofür ist diese Anleitung?",
+    "o": [
+     "Um eine Kaffeemaschine wieder zum Laufen zu bringen",
+     "Um einen neuen Filter zu bestellen",
+     "Um die Küche im Büro zu putzen"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wo liegen die neuen Filter?",
+    "o": [
+     "Unter der Spüle neben dem Tank",
+     "Im Schrank über der Spüle",
+     "In der Schublade der Maschine"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wie ist der letzte Schritt gemeint?",
+    "o": [
+     "Als Befehl vom Kundendienst",
+     "Als technische Erklärung des Herstellers",
+     "Als Scherz, obwohl er schon geholfen hat"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "problema-b1-07",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "problema",
+  "genero": "noticia",
+  "titulo": "Möwen gegen Falke",
+  "titulo_pt": "Gaivotas contra falcão",
+  "lugar": "Kiel",
+  "nomes": [],
+  "vozes": {
+   "Verkäufer": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "An der Kiellinie haben die Möwen in diesem Sommer eine neue Gewohnheit entwickelt.",
+      "Na orla de Kiel, as gaivotas ganharam um novo hábito neste verão."
+     ],
+     [
+      "Sie stehlen Fischbrötchen direkt aus der Hand.",
+      "Elas roubam sanduíches de peixe direto da mão das pessoas."
+     ],
+     [
+      "Die Imbisse beschwerten sich, denn viele Kunden wollten nicht mehr draußen essen.",
+      "As lanchonetes reclamaram, porque muitos clientes já não queriam comer do lado de fora."
+     ],
+     [
+      "Zuerst stellte man Schilder auf, auf denen „Bitte nicht füttern“ stand.",
+      "Primeiro puseram placas com os dizeres “Favor não alimentar”."
+     ],
+     [
+      "Das half kaum, weil niemand die Möwen freiwillig fütterte.",
+      "Quase não adiantou, já que ninguém alimentava as gaivotas por vontade própria."
+     ],
+     [
+      "Dann versuchte ein Verkäufer, sie mit einer Eule aus Plastik zu vertreiben.",
+      "Depois um vendedor tentou espantá-las com uma coruja de plástico."
+     ],
+     [
+      "Nach zwei Tagen saß eine Möwe auf dem Kopf der Eule.",
+      "Dois dias depois, havia uma gaivota sentada na cabeça da coruja."
+     ],
+     [
+      "Seit Juli kommt nun dreimal pro Woche eine Falknerin mit ihrem Falken.",
+      "Desde julho, uma falcoeira vem três vezes por semana com o falcão dela."
+     ],
+     [
+      "Das Ergebnis ist eindeutig: Sobald der Vogel auftaucht, sind die Möwen verschwunden.",
+      "O resultado é claro: assim que a ave aparece, as gaivotas somem."
+     ],
+     [
+      "Weg sind sie allerdings nicht ganz.",
+      "Mas não somem de vez."
+     ],
+     [
+      "Sie sind nur dreihundert Meter weitergezogen, zu einem Eisstand.",
+      "Só se mudaram trezentos metros adiante, para uma barraca de sorvete."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Ich habe nie so viele Waffeln verloren wie in diesem August.",
+      "Nunca perdi tantas casquinhas como neste agosto."
+     ],
+     [
+      "Wann kommt der Falke endlich zu mir?",
+      "Quando é que o falcão vem para cá?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Möwen",
+    "pt": "gaivotas"
+   },
+   {
+    "t": "stehlen",
+    "pt": "roubam"
+   },
+   {
+    "t": "Eule",
+    "pt": "coruja"
+   },
+   {
+    "t": "vertreiben",
+    "pt": "espantar"
+   },
+   {
+    "t": "Falknerin",
+    "pt": "falcoeira"
+   },
+   {
+    "t": "Eisstand",
+    "pt": "barraca de sorvete"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was ist das Thema der Meldung?",
+    "o": [
+     "Maßnahmen gegen diebische Möwen",
+     "Ein neuer Imbiss am Wasser",
+     "Eine Ausstellung über Vögel"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was passierte mit der Plastikeule?",
+    "o": [
+     "Sie wurde gestohlen",
+     "Eine Möwe setzte sich darauf",
+     "Sie verscheuchte auch die Kunden"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist das Problem nicht wirklich gelöst?",
+    "o": [
+     "Der Falke kommt nicht mehr",
+     "Die Möwen haben keine Angst vor ihm",
+     "Die Möwen sind nur an einen anderen Ort gezogen"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-01",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "dialogo",
+  "titulo": "Nächsten Sommer am See",
+  "titulo_pt": "No próximo verão, no lago",
+  "lugar": "München",
+  "nomes": [
+   "Paloma",
+   "Timo"
+  ],
+  "vozes": {
+   "Paloma": "f",
+   "Timo": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Ich habe einen Plan, aber du darfst nicht lachen.",
+      "Tenho um plano, mas você não pode rir."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Das hängt vom Plan ab.",
+      "Depende do plano."
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Ich höre im Büro auf und werde Rettungsschwimmer.",
+      "Vou largar o escritório e virar salva-vidas."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Du?",
+      "Você?"
+     ],
+     [
+      "Und wann soll das passieren?",
+      "E quando vai ser isso?"
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Nächsten Sommer, wenn alles klappt.",
+      "No próximo verão, se tudo der certo."
+     ],
+     [
+      "Am Starnberger See suchen sie Leute.",
+      "No lago de Starnberg estão procurando gente."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Und wovon willst du bis dahin leben?",
+      "E até lá você vai viver de quê?"
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Ich bleibe noch im Büro, bis ich den Schein habe.",
+      "Continuo no escritório até tirar o certificado."
+     ],
+     [
+      "Danach kündige ich.",
+      "Depois peço demissão."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Und wenn es im Sommer nur regnet?",
+      "E se no verão só chover?"
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Dann rette ich eben weniger Leute und lese mehr.",
+      "Aí eu salvo menos gente e leio mais."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Klingt gar nicht so dumm.",
+      "Não parece tão sem pé nem cabeça."
+     ],
+     [
+      "Was braucht man für den Schein?",
+      "O que precisa para o certificado?"
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Man muss tauchen, lange schwimmen und eine Person ans Ufer ziehen können.",
+      "Tem que saber mergulhar, nadar bastante e puxar uma pessoa até a margem."
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Timo, du schwimmst wie ein Stein.",
+      "Timo, você nada feito uma pedra."
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Noch!",
+      "Por enquanto!"
+     ],
+     [
+      "Ab Montag gehe ich ins Hallenbad, falls ich einen Kurs finde.",
+      "A partir de segunda vou à piscina coberta, se achar um curso."
+     ],
+     [
+      "Würdest du am ersten Abend mitkommen?",
+      "Você iria comigo na primeira noite?"
+     ]
+    ]
+   },
+   {
+    "q": "Paloma",
+    "f": [
+     [
+      "Um dich zu retten?",
+      "Para salvar você?"
+     ]
+    ]
+   },
+   {
+    "q": "Timo",
+    "f": [
+     [
+      "Nur, bis ich es selbst kann.",
+      "Só até eu saber fazer isso sozinho."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "klappt",
+    "pt": "der certo"
+   },
+   {
+    "t": "Schein",
+    "pt": "certificado"
+   },
+   {
+    "t": "kündige",
+    "pt": "peço demissão"
+   },
+   {
+    "t": "tauchen",
+    "pt": "mergulhar"
+   },
+   {
+    "t": "Ufer",
+    "pt": "margem"
+   },
+   {
+    "t": "Hallenbad",
+    "pt": "piscina coberta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worüber sprechen die beiden?",
+    "o": [
+     "Über einen Urlaub am Meer",
+     "Über Timos Plan für einen neuen Beruf",
+     "Über Palomas Kündigung im Büro"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was will Timo machen, bis er den Schein hat?",
+    "o": [
+     "Er will sofort kündigen",
+     "Er will am See wohnen",
+     "Er will weiter im Büro arbeiten"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist sein Plan noch weit entfernt?",
+    "o": [
+     "Er schwimmt selbst noch sehr schlecht",
+     "Am See sucht niemand Leute",
+     "Es regnet dort jeden Sommer"
+    ],
+    "c": 0,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-02",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "dialogo",
+  "titulo": "Bis er etwas findet",
+  "titulo_pt": "Até ele achar alguma coisa",
+  "lugar": "Dortmund",
+  "nomes": [
+   "Ingrid",
+   "Detlef"
+  ],
+  "vozes": {
+   "Ingrid": "f",
+   "Detlef": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Mama, ich wollte etwas mit dir besprechen.",
+      "Mãe, queria conversar uma coisa com você."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Setz dich, der Kaffee ist noch warm.",
+      "Senta, o café ainda está quente."
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Ich werde ausziehen.",
+      "Vou sair de casa."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Ach!",
+      "Olha só!"
+     ],
+     [
+      "Und wann?",
+      "E quando?"
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Sobald ich eine Wohnung finde, die ich bezahlen kann.",
+      "Assim que eu achar um apartamento que eu possa pagar."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "In Dortmund?",
+      "Em Dortmund?"
+     ],
+     [
+      "Das kann dauern.",
+      "Isso pode demorar."
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Eben.",
+      "Pois é."
+     ],
+     [
+      "Deshalb wollte ich fragen, ob ich bis dahin mein Zimmer behalten darf.",
+      "Por isso queria perguntar se posso ficar com o meu quarto até lá."
+     ],
+     [
+      "Vielleicht ein halbes Jahr, höchstens ein ganzes.",
+      "Uns seis meses, talvez, no máximo um ano."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Und wenn du nach einem Jahr immer noch hier bist?",
+      "E se daqui a um ano você ainda estiver aqui?"
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Dann reden wir noch einmal.",
+      "Aí a gente conversa de novo."
+     ],
+     [
+      "Ich würde auch Miete zahlen, wenn du möchtest.",
+      "Eu pagaria aluguel, se você quiser."
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Wie viel hattest du dir vorgestellt?",
+      "Quanto você tinha pensado?"
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Hundert Euro?",
+      "Cem euros?"
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Frau Kaya von gegenüber bekommt für ihr Zimmer dreihundertfünfzig.",
+      "A senhora Kaya, da frente, cobra trezentos e cinquenta pelo quarto dela."
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Mama, du hast ja schon alles ausgerechnet.",
+      "Mãe, você já fez todas as contas."
+     ],
+     [
+      "Seit wann denkst du darüber nach?",
+      "Desde quando você pensa nisso?"
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Seit du gesagt hast, dass du einen Balkon suchst.",
+      "Desde que você disse que procurava um com varanda."
+     ],
+     [
+      "Das war vor drei Wochen am Telefon, mit deinem Freund.",
+      "Foi há três semanas, no telefone, com o seu amigo."
+     ]
+    ]
+   },
+   {
+    "q": "Detlef",
+    "f": [
+     [
+      "Und bis wann kann ich bleiben?",
+      "E até quando eu posso ficar?"
+     ]
+    ]
+   },
+   {
+    "q": "Ingrid",
+    "f": [
+     [
+      "Bis Sonntag in deinem Zimmer, ab Montag auf dem Sofa.",
+      "No seu quarto até domingo, a partir de segunda no sofá."
+     ],
+     [
+      "Montag kommt eine Studentin, und die zahlt vierhundert.",
+      "Na segunda chega uma estudante, e ela paga quatrocentos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ausziehen",
+    "pt": "sair de casa"
+   },
+   {
+    "t": "behalten",
+    "pt": "ficar com"
+   },
+   {
+    "t": "höchstens",
+    "pt": "no máximo"
+   },
+   {
+    "t": "Miete",
+    "pt": "aluguel"
+   },
+   {
+    "t": "gegenüber",
+    "pt": "em frente"
+   },
+   {
+    "t": "ausgerechnet",
+    "pt": "calculado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was hat Detlef vor?",
+    "o": [
+     "Er will in eine eigene Wohnung ziehen",
+     "Er will in Dortmund studieren",
+     "Er will sein Zimmer vermieten"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Bis wann möchte er sein Zimmer behalten?",
+    "o": [
+     "Bis Montag nächster Woche",
+     "Bis er eine passende Wohnung hat",
+     "Bis die Studentin ihr Studium beendet"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was zeigt Ingrids letzte Antwort?",
+    "o": [
+     "Sie will, dass Detlef nie auszieht",
+     "Sie nimmt das Angebot von hundert Euro an",
+     "Sie hat das Zimmer schon an jemand anderen vergeben"
+    ],
+    "c": 2,
+    "onde": 22
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-03",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "relato",
+  "titulo": "Sobald das Wetter passt",
+  "titulo_pt": "Assim que o tempo ajudar",
+  "lugar": "Dresden",
+  "nomes": [
+   "Robert"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Robert wollte mit dem Rad von Dresden bis nach Hamburg fahren, immer an der Elbe entlang.",
+      "Robert queria ir de bicicleta de Dresden até Hamburgo, sempre beirando o Elba."
+     ],
+     [
+      "Das erzählte er zum ersten Mal vor drei Jahren.",
+      "Contou isso pela primeira vez há três anos."
+     ],
+     [
+      "Er würde losfahren, sobald das Wetter passte, sagte er damals.",
+      "Partiria assim que o tempo ajudasse, disse na época."
+     ],
+     [
+      "Im ersten Jahr war der Mai zu kalt.",
+      "No primeiro ano, maio foi frio demais."
+     ],
+     [
+      "Er kaufte sich eine bessere Jacke.",
+      "Ele comprou um casaco melhor."
+     ],
+     [
+      "Im zweiten Jahr war der Juli zu heiß, und außerdem fehlten ihm gute Taschen.",
+      "No segundo ano, julho foi quente demais, e além disso faltavam bons alforjes."
+     ],
+     [
+      "Also kaufte er Taschen, eine Karte und ein sehr kleines Zelt.",
+      "Então comprou alforjes, um mapa e uma barraca bem pequena."
+     ],
+     [
+      "Seine Frau hörte geduldig zu und fragte manchmal nach dem Datum.",
+      "A mulher dele ouvia com paciência e às vezes perguntava a data."
+     ],
+     [
+      "„Wenn der Sattel eingefahren ist“, antwortete er dann.",
+      "“Quando o selim tiver amaciado”, respondia ele."
+     ],
+     [
+      "Im dritten Jahr studierte er abends die Fähren und die Campingplätze.",
+      "No terceiro ano, passava as noites estudando as balsas e os campings."
+     ],
+     [
+      "Er sagte, dass er im September fahren wird, falls sein Chef ihm frei gibt.",
+      "Disse que iria em setembro, caso o chefe lhe desse folga."
+     ],
+     [
+      "Der Chef gab ihm frei, aber dann kam Wind aus Nordwest.",
+      "O chefe deu, mas aí veio vento de noroeste."
+     ],
+     [
+      "Am zweiten Septembermorgen stand das Rad nicht mehr im Keller.",
+      "Na segunda manhã de setembro, a bicicleta não estava mais no porão."
+     ],
+     [
+      "Auf dem Küchentisch lag ein Zettel.",
+      "Na mesa da cozinha havia um bilhete."
+     ],
+     [
+      "„Das Wetter passt“, stand darauf.",
+      "“O tempo está ajudando”, dizia."
+     ],
+     [
+      "„Ich rufe dich aus Meißen an.“",
+      "“Eu te ligo de Meißen.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Elbe",
+    "pt": "Elba"
+   },
+   {
+    "t": "losfahren",
+    "pt": "partir"
+   },
+   {
+    "t": "Zelt",
+    "pt": "barraca"
+   },
+   {
+    "t": "Sattel",
+    "pt": "selim"
+   },
+   {
+    "t": "eingefahren",
+    "pt": "amaciado"
+   },
+   {
+    "t": "Zettel",
+    "pt": "bilhete"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Worum geht es?",
+    "o": [
+     "Um eine Radtour, die immer wieder verschoben wird",
+     "Um eine Reise mit dem Schiff nach Hamburg",
+     "Um den Kauf eines neuen Fahrrads für die Arbeit"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was hat Robert im zweiten Jahr gekauft?",
+    "o": [
+     "Eine bessere Jacke",
+     "Taschen, eine Karte und ein Zelt",
+     "Ein neues Rad und einen Sattel"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wer hat den Zettel wahrscheinlich geschrieben?",
+    "o": [
+     "Sein Chef, der ihm freigibt",
+     "Robert selbst, als Erinnerung",
+     "Seine Frau, die mit dem Rad losgefahren ist"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-04",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "relato",
+  "titulo": "Ein Biergarten im Hinterhof",
+  "titulo_pt": "Um biergarten no quintal",
+  "lugar": "Dresden",
+  "nomes": [
+   "Tabea"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tabea und ihre zwei Mitbewohner hatten im April eine Idee.",
+      "Em abril, Tabea e os dois colegas de apartamento tiveram uma ideia."
+     ],
+     [
+      "Der Hinterhof war grau, voller alter Räder und eigentlich nur für die Mülltonnen da.",
+      "O quintal do prédio era cinza, cheio de bicicletas velhas, e só servia mesmo para as latas de lixo."
+     ],
+     [
+      "Sie wollten daraus einen kleinen Biergarten für das ganze Haus machen.",
+      "Eles queriam transformá-lo num pequeno biergarten para o prédio inteiro."
+     ],
+     [
+      "Dafür brauchten sie die Erlaubnis des Vermieters, Herrn Pohl.",
+      "Para isso precisavam da permissão do dono, o senhor Pohl."
+     ],
+     [
+      "Er war bekannt dafür, dass er zu allem Nein sagte.",
+      "Ele tinha fama de dizer não a tudo."
+     ],
+     [
+      "Tabea schrieb ihm trotzdem und lud ihn auf einen Kaffee ein.",
+      "Mesmo assim, Tabea escreveu para ele e o convidou para um café."
+     ],
+     [
+      "Herr Pohl kam, sah sich den Hof an und machte sich Notizen.",
+      "O senhor Pohl veio, olhou o quintal e fez anotações."
+     ],
+     [
+      "„Von mir aus“, sagte er schließlich, „aber nur unter Bedingungen.“",
+      "“Por mim tudo bem”, disse ele afinal, “mas com condições.”"
+     ],
+     [
+      "„Um zehn Uhr abends ist Ruhe.“",
+      "“Às dez da noite, silêncio.”"
+     ],
+     [
+      "„Die Bänke stehen nicht vor der Kellertür.“",
+      "“Os bancos não ficam na frente da porta do porão.”"
+     ],
+     [
+      "„Und falls sich ein Nachbar beschwert, ist sofort Schluss.“",
+      "“E, se algum vizinho reclamar, acabou na hora.”"
+     ],
+     [
+      "Die drei stimmten allem zu, ohne zu handeln.",
+      "Os três concordaram com tudo, sem negociar."
+     ],
+     [
+      "Sie strichen Paletten, hängten Lichter auf und luden alle ein.",
+      "Pintaram paletes, penduraram luzinhas e convidaram todo mundo."
+     ],
+     [
+      "Am ersten Abend waren siebzehn Leute da.",
+      "Na primeira noite apareceram dezessete pessoas."
+     ],
+     [
+      "Um halb acht kam auch Herr Pohl, mit einer eigenen Brezel.",
+      "Às sete e meia chegou o senhor Pohl também, com o próprio pretzel."
+     ],
+     [
+      "Er setzte sich an den besten Tisch und legte ein Schild darauf: „Reserviert für den Vermieter.“",
+      "Sentou-se na melhor mesa e pôs em cima uma plaquinha: “Reservada para o proprietário.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Hinterhof",
+    "pt": "quintal"
+   },
+   {
+    "t": "Erlaubnis",
+    "pt": "permissão"
+   },
+   {
+    "t": "Vermieters",
+    "pt": "proprietário"
+   },
+   {
+    "t": "Bedingungen",
+    "pt": "condições"
+   },
+   {
+    "t": "Schluss",
+    "pt": "fim"
+   },
+   {
+    "t": "strichen",
+    "pt": "pintaram"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was planen Tabea und ihre Mitbewohner?",
+    "o": [
+     "Einen Parkplatz für Räder",
+     "Einen Biergarten im Hof",
+     "Eine Party in der Wohnung von Herrn Pohl"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was passiert, falls sich ein Nachbar beschwert?",
+    "o": [
+     "Alles wird sofort beendet",
+     "Die Miete wird erhöht",
+     "Die Bänke kommen in den Keller"
+    ],
+    "c": 0,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was verrät das Ende über Herrn Pohl?",
+    "o": [
+     "Er will die Nachbarn kontrollieren",
+     "Er findet den Hof zu laut",
+     "Ihm gefällt der Biergarten selbst sehr"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-05",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "mensagem",
+  "titulo": "Drei Monate auf See",
+  "titulo_pt": "Três meses no mar",
+  "lugar": "Kiel",
+  "nomes": [
+   "Elias",
+   "Adrian"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Moin Adrian,",
+      "Oi, Adrian,"
+     ],
+     [
+      "ich habe eine große Neuigkeit, und eine kleine Bitte gleich dazu.",
+      "tenho uma grande novidade, e já junto um pedidinho."
+     ],
+     [
+      "Ab Februar arbeite ich drei Monate als Koch auf einem Forschungsschiff.",
+      "A partir de fevereiro, vou trabalhar três meses como cozinheiro num navio de pesquisa."
+     ],
+     [
+      "Wir fahren in den Norden, bis dahin, wo nur noch Eis ist.",
+      "Vamos para o norte, até onde só tem gelo."
+     ],
+     [
+      "Wenn alles gut geht, sind wir Anfang Mai wieder in Kiel.",
+      "Se tudo der certo, no começo de maio estamos de volta a Kiel."
+     ],
+     [
+      "Falls das Wetter schlecht ist, kann es auch Juni werden.",
+      "Se o tempo estiver ruim, pode ficar para junho."
+     ],
+     [
+      "Ich weiß, du wolltest im März nach Portugal.",
+      "Eu sei que você queria ir a Portugal em março."
+     ],
+     [
+      "Aber bevor du Nein sagst, hör dir erst die Bedingungen an.",
+      "Mas antes de dizer não, escuta as condições."
+     ],
+     [
+      "Ich brauche jemanden, der sich um meinen Fisch kümmert, bis ich zurück bin.",
+      "Preciso de alguém que cuide do meu peixe até eu voltar."
+     ],
+     [
+      "Er frisst einmal am Tag, und mehr darf er auf keinen Fall bekommen.",
+      "Ele come uma vez por dia e não pode, de jeito nenhum, ganhar mais que isso."
+     ],
+     [
+      "Er wird so tun, als hätte er seit Wochen nichts gehabt.",
+      "Ele vai fingir que não come há semanas."
+     ],
+     [
+      "Glaub ihm nicht.",
+      "Não acredite."
+     ],
+     [
+      "Dafür kannst du in meiner Wohnung wohnen, solange du willst, und die Heizung geht endlich.",
+      "Em troca, pode morar no meu apartamento o tempo que quiser, e o aquecedor finalmente funciona."
+     ],
+     [
+      "Sag mir bis Sonntag Bescheid.",
+      "Me dá uma resposta até domingo."
+     ],
+     [
+      "Ach, noch etwas: Der Fisch heißt Adrian.",
+      "Ah, mais uma coisa: o peixe se chama Adrian."
+     ],
+     [
+      "Das war Zufall, jedenfalls fast.",
+      "Foi coincidência, quer dizer, quase."
+     ],
+     [
+      "Elias",
+      "Elias"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Forschungsschiff",
+    "pt": "navio de pesquisa"
+   },
+   {
+    "t": "Bedingungen",
+    "pt": "condições"
+   },
+   {
+    "t": "kümmert",
+    "pt": "cuide"
+   },
+   {
+    "t": "frisst",
+    "pt": "come"
+   },
+   {
+    "t": "Bescheid",
+    "pt": "resposta"
+   },
+   {
+    "t": "Zufall",
+    "pt": "coincidência"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Warum schreibt Elias?",
+    "o": [
+     "Um Adrian zu einer Schiffsreise einzuladen",
+     "Um Adrian um Hilfe während seiner Abwesenheit zu bitten",
+     "Um eine Reise nach Portugal zu planen"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Wann ist Elias spätestens zurück, wenn das Wetter schlecht ist?",
+    "o": [
+     "Anfang Februar",
+     "Im März",
+     "Vielleicht erst im Juni"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Was ist an dem Namen des Fisches witzig?",
+    "o": [
+     "Er heißt genauso wie der Freund",
+     "Elias hat ihn gerade erst erfunden",
+     "Er ist der Name des Schiffs"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-06",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "anuncio",
+  "titulo": "Wohnung gegen Wohnung",
+  "titulo_pt": "Apartamento por apartamento",
+  "lugar": "Ulm",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tausche im August meine Wohnung in Ulm gegen eine Wohnung am Meer.",
+      "Troco em agosto meu apartamento em Ulm por um apartamento na praia."
+     ],
+     [
+      "Ich biete zwei Zimmer in der Altstadt, mit Blick auf die Spitze des Münsters.",
+      "Ofereço dois cômodos no centro antigo, com vista para a ponta da torre da catedral."
+     ],
+     [
+      "Um den ganzen Turm zu sehen, muss man sich allerdings aus dem Küchenfenster lehnen.",
+      "Para ver a torre inteira, é verdade, tem que se debruçar na janela da cozinha."
+     ],
+     [
+      "Zur Donau sind es fünf Minuten, ein Rad steht im Hof.",
+      "O Danúbio fica a cinco minutos, e tem uma bicicleta no pátio."
+     ],
+     [
+      "Ich suche etwas Kleines an der Nordsee oder an der Ostsee.",
+      "Procuro algo pequeno no Mar do Norte ou no Mar Báltico."
+     ],
+     [
+      "Luxus brauche ich nicht, aber ich möchte morgens das Wasser hören.",
+      "Luxo eu não preciso, mas quero ouvir a água de manhã."
+     ],
+     [
+      "Falls wir uns einig werden, gelten diese Regeln für beide.",
+      "Se chegarmos a um acordo, valem estas regras para os dois."
+     ],
+     [
+      "Jeder gießt die Pflanzen des anderen.",
+      "Cada um rega as plantas do outro."
+     ],
+     [
+      "Die Betten werden frisch bezogen.",
+      "As camas ficam com lençóis limpos."
+     ],
+     [
+      "Wenn etwas kaputtgeht, sagt man es, statt es zu kleben.",
+      "Se alguma coisa quebrar, avisa, em vez de colar."
+     ],
+     [
+      "Und falls meine Nachbarin mit Maultaschen klingelt, nehmen Sie sie bitte an.",
+      "E se a minha vizinha tocar a campainha com maultaschen, aceite, por favor."
+     ],
+     [
+      "Sie ist sonst beleidigt, und das bleibt dann an mir hängen.",
+      "Senão ela fica ofendida, e quem paga o pato sou eu."
+     ],
+     [
+      "Der Tausch läuft vom ersten bis zum einunddreißigsten August.",
+      "A troca vai de primeiro a trinta e um de agosto."
+     ],
+     [
+      "Sollten Sie am Ende bleiben wollen, reden wir darüber.",
+      "Se no fim você quiser ficar, a gente conversa."
+     ],
+     [
+      "Ich will nämlich vielleicht auch bleiben.",
+      "É que talvez eu também queira ficar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Tausche",
+    "pt": "troco"
+   },
+   {
+    "t": "Altstadt",
+    "pt": "centro antigo"
+   },
+   {
+    "t": "lehnen",
+    "pt": "debruçar"
+   },
+   {
+    "t": "gießt",
+    "pt": "rega"
+   },
+   {
+    "t": "Maultaschen",
+    "pt": "massa recheada"
+   },
+   {
+    "t": "beleidigt",
+    "pt": "ofendida"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was wird angeboten?",
+    "o": [
+     "Eine Wohnung zum Kauf an der Ostsee",
+     "Ein Wohnungstausch für einen Monat",
+     "Ein Zimmer für Studenten in der Altstadt"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was soll man tun, wenn die Nachbarin mit Essen kommt?",
+    "o": [
+     "Sie höflich wegschicken",
+     "Die Wohnung vorher aufräumen",
+     "Das Essen annehmen"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Warum ist der letzte Satz überraschend?",
+    "o": [
+     "Die Person könnte selbst nicht zurückkommen wollen",
+     "Die Person will die Wohnung verkaufen",
+     "Die Person mag das Meer eigentlich nicht"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "planos-b1-07",
+  "nivel": "B1",
+  "tema": "cidade",
+  "capacidade": "planos",
+  "genero": "entrevista",
+  "titulo": "Mit 71 aufs Motorrad",
+  "titulo_pt": "Aos 71, de moto",
+  "lugar": "Münster",
+  "nomes": [
+   "Bärbel"
+  ],
+  "vozes": {
+   "Reporterin": "f",
+   "Bärbel": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Reporterin",
+    "f": [
+     [
+      "Bärbel, Sie sind einundsiebzig und machen gerade den Motorradführerschein.",
+      "Bärbel, a senhora tem setenta e um anos e está tirando carteira de moto."
+     ],
+     [
+      "Warum jetzt?",
+      "Por que agora?"
+     ]
+    ]
+   },
+   {
+    "q": "Bärbel",
+    "f": [
+     [
+      "Weil ich früher nie Zeit hatte und später vielleicht keine mehr habe.",
+      "Porque antes eu nunca tinha tempo e depois talvez não tenha mais."
+     ]
+    ]
+   },
+   {
+    "q": "Reporterin",
+    "f": [
+     [
+      "Wie läuft es denn bisher?",
+      "E como está indo até agora?"
+     ]
+    ]
+   },
+   {
+    "q": "Bärbel",
+    "f": [
+     [
+      "Die Theorie habe ich beim ersten Mal bestanden.",
+      "Passei na prova teórica de primeira."
+     ],
+     [
+      "Mit den Kurven tue ich mich noch schwer.",
+      "Com as curvas ainda apanho."
+     ]
+    ]
+   },
+   {
+    "q": "Reporterin",
+    "f": [
+     [
+      "Und was passiert, wenn Sie die Prüfung schaffen?",
+      "E o que acontece se a senhora passar na prova?"
+     ]
+    ]
+   },
+   {
+    "q": "Bärbel",
+    "f": [
+     [
+      "Dann kaufe ich eine alte Maschine mit Beiwagen.",
+      "Aí eu compro uma moto antiga com sidecar."
+     ],
+     [
+      "Im Oktober will ich damit bis zum Bodensee fahren.",
+      "Em outubro quero ir com ela até o lago de Constança."
+     ]
+    ]
+   },
+   {
+    "q": "Reporterin",
+    "f": [
+     [
+      "Allein?",
+      "Sozinha?"
+     ]
+    ]
+   },
+   {
+    "q": "Bärbel",
+    "f": [
+     [
+      "Das hängt von meinem Mann ab.",
+      "Depende do meu marido."
+     ],
+     [
+      "Er sagt, er steigt erst ein, wenn ich ein Jahr ohne Sturz gefahren bin.",
+      "Ele diz que só sobe depois que eu rodar um ano sem cair."
+     ]
+    ]
+   },
+   {
+    "q": "Reporterin",
+    "f": [
+     [
+      "Dann wird es mit dem Bodensee wohl schwierig.",
+      "Então essa do lago vai ficar difícil."
+     ]
+    ]
+   },
+   {
+    "q": "Bärbel",
+    "f": [
+     [
+      "Überhaupt nicht.",
+      "Nem um pouco."
+     ],
+     [
+      "Ich würde auch ohne ihn fahren.",
+      "Eu iria sem ele mesmo."
+     ]
+    ]
+   },
+   {
+    "q": "Reporterin",
+    "f": [
+     [
+      "Wofür ist denn dann der Beiwagen?",
+      "Então para que o sidecar?"
+     ]
+    ]
+   },
+   {
+    "q": "Bärbel",
+    "f": [
+     [
+      "Für den Hund.",
+      "Para o cachorro."
+     ],
+     [
+      "Er hat keine Bedingungen gestellt, und eine Brille habe ich ihm schon gekauft.",
+      "Ele não impôs condição nenhuma, e eu já comprei uns óculos para ele."
+     ],
+     [
+      "Mein Mann darf gern fragen, ob später noch ein Platz frei ist.",
+      "Meu marido que fique à vontade para perguntar depois se sobrou lugar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Motorradführerschein",
+    "pt": "carteira de moto"
+   },
+   {
+    "t": "Beiwagen",
+    "pt": "sidecar"
+   },
+   {
+    "t": "Sturz",
+    "pt": "queda"
+   },
+   {
+    "t": "Bedingungen",
+    "pt": "condições"
+   },
+   {
+    "t": "Brille",
+    "pt": "óculos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Was macht Bärbel gerade?",
+    "o": [
+     "Sie verkauft ein altes Motorrad",
+     "Sie lernt Motorrad fahren",
+     "Sie plant eine Zugreise zum Bodensee"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Was plant sie für den Oktober?",
+    "o": [
+     "Noch einmal die Prüfung zu machen",
+     "Einen Hund zu kaufen",
+     "Zum Bodensee zu fahren"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Wer soll im Beiwagen mitfahren?",
+    "o": [
+     "Der Hund",
+     "Ihr Mann, sofort",
+     "Die Reporterin"
+    ],
+    "c": 0,
+    "onde": 16
+   }
+  ]
+ }
+]

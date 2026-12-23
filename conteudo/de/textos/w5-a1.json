@@ -1,0 +1,2379 @@
+[
+ {
+  "id": "numeros-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Die Nummer im Bürgerbüro",
+  "titulo_pt": "A senha no cartório da prefeitura",
+  "lugar": "Dortmund",
+  "nomes": [
+   "Elias"
+  ],
+  "vozes": {
+   "Elias": "m",
+   "Frau": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Das Bürgerbüro in Dortmund ist voll.",
+      "O posto de atendimento da prefeitura de Dortmund está lotado."
+     ],
+     [
+      "Elias hat einen kleinen Zettel.",
+      "Elias tem um papelzinho."
+     ]
+    ]
+   },
+   {
+    "q": "Elias",
+    "f": [
+     [
+      "Entschuldigung, ich habe die Sechsundsechzig.",
+      "Com licença, eu estou com a sessenta e seis."
+     ],
+     [
+      "Auf der Anzeige steht schon die Achtzig!",
+      "No painel já está a oitenta!"
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Zeigen Sie mal.",
+      "Deixa eu ver."
+     ],
+     [
+      "Sie halten den Zettel falsch herum.",
+      "Você está segurando o papel de cabeça para baixo."
+     ],
+     [
+      "Das ist die Neunundneunzig.",
+      "É a noventa e nove."
+     ]
+    ]
+   },
+   {
+    "q": "Elias",
+    "f": [
+     [
+      "Oh.",
+      "Ah."
+     ],
+     [
+      "Wann bin ich dann dran?",
+      "E quando é a minha vez?"
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "So um halb vier.",
+      "Lá pelas três e meia."
+     ],
+     [
+      "Jetzt ist es halb eins.",
+      "Agora é meio-dia e meia."
+     ]
+    ]
+   },
+   {
+    "q": "Elias",
+    "f": [
+     [
+      "Drei Stunden!",
+      "Três horas!"
+     ],
+     [
+      "Gut, ich esse erst eine Bratwurst.",
+      "Tá, primeiro vou comer uma salsicha."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Zettel",
+    "pt": "papelzinho"
+   },
+   {
+    "t": "Anzeige",
+    "pt": "painel"
+   },
+   {
+    "t": "falsch herum",
+    "pt": "de cabeça para baixo"
+   },
+   {
+    "t": "dran",
+    "pt": "na vez"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o problema de Elias?",
+    "o": [
+     "Ele perdeu a senha",
+     "Ele leu errado o número da senha",
+     "Ele chegou depois do horário"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que número já aparece no painel?",
+    "o": [
+     "Sessenta e seis",
+     "Noventa e nove",
+     "Oitenta"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Elias vai comer antes?",
+    "o": [
+     "Ainda faltam umas três horas",
+     "O posto fecha ao meio-dia",
+     "A mulher convida para almoçar"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Die falsche Nummer",
+  "titulo_pt": "O número errado",
+  "lugar": "Kiel",
+  "nomes": [
+   "Tabea"
+  ],
+  "vozes": {
+   "Tabea": "f",
+   "Mann": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Tabea möchte ein Sofa kaufen.",
+      "Tabea quer comprar um sofá."
+     ],
+     [
+      "Sie ruft eine Nummer an.",
+      "Ela liga para um número."
+     ]
+    ]
+   },
+   {
+    "q": "Tabea",
+    "f": [
+     [
+      "Guten Abend, ist das Sofa noch da?",
+      "Boa noite, o sofá ainda está disponível?"
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Welches Sofa?",
+      "Que sofá?"
+     ]
+    ]
+   },
+   {
+    "q": "Tabea",
+    "f": [
+     [
+      "Das grüne Sofa aus der Anzeige.",
+      "O sofá verde do anúncio."
+     ],
+     [
+      "Ist das nicht die 0431 73 25?",
+      "Não é o 0431 73 25?"
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Nein, hier ist die 37 25.",
+      "Não, aqui é o 37 25."
+     ]
+    ]
+   },
+   {
+    "q": "Tabea",
+    "f": [
+     [
+      "Oh, Entschuldigung!",
+      "Ah, desculpa!"
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Moment, nicht auflegen.",
+      "Espera, não desliga."
+     ],
+     [
+      "Ich habe auch ein Sofa.",
+      "Eu também tenho um sofá."
+     ],
+     [
+      "Es ist blau und kostet dreißig Euro.",
+      "Ele é azul e custa trinta euros."
+     ]
+    ]
+   },
+   {
+    "q": "Tabea",
+    "f": [
+     [
+      "Das grüne kostet neunzig.",
+      "O verde custa noventa."
+     ],
+     [
+      "Wo wohnen Sie denn?",
+      "E onde você mora?"
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "In der Holtenauer Straße, Nummer acht.",
+      "Na Holtenauer Straße, número oito."
+     ]
+    ]
+   },
+   {
+    "q": "Tabea",
+    "f": [
+     [
+      "Ich komme um sechs.",
+      "Passo aí às seis."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Anzeige",
+    "pt": "anúncio"
+   },
+   {
+    "t": "auflegen",
+    "pt": "desligar o telefone"
+   },
+   {
+    "t": "kostet",
+    "pt": "custa"
+   },
+   {
+    "t": "wohnen",
+    "pt": "mora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Tabea está ligando?",
+    "o": [
+     "Para vender um sofá",
+     "Para chamar um táxi",
+     "Para comprar um sofá"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Tabea errou?",
+    "o": [
+     "Ela inverteu dois algarismos",
+     "Ela ligou tarde demais",
+     "Ela trocou o nome da rua"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela vai à casa do homem?",
+    "o": [
+     "Para ver o sofá verde",
+     "O sofá dele é bem mais barato",
+     "Ele é vizinho dela"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "dialogo",
+  "titulo": "Ein Monat für neun Euro",
+  "titulo_pt": "Um mês por nove euros",
+  "lugar": "Münster",
+  "nomes": [
+   "Adrian"
+  ],
+  "vozes": {
+   "Adrian": "m",
+   "Frau": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Bahnhof in Münster stehen sehr viele Räder.",
+      "Na estação de Münster tem muitíssimas bicicletas."
+     ],
+     [
+      "Adrian fragt im Fahrradparkhaus nach dem Preis.",
+      "Adrian pergunta o preço no bicicletário."
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Ein Tag kostet einen Euro.",
+      "Um dia custa um euro."
+     ],
+     [
+      "Ein Monat kostet neun Euro.",
+      "Um mês custa nove euros."
+     ]
+    ]
+   },
+   {
+    "q": "Adrian",
+    "f": [
+     [
+      "Ich komme oft, fast jeden Tag.",
+      "Eu venho muito, quase todo dia."
+     ],
+     [
+      "Dann nehme ich den Monat.",
+      "Então vou levar o mês."
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Welchen Monat denn?",
+      "Mas que mês?"
+     ],
+     [
+      "Heute ist der dreißigste April.",
+      "Hoje é trinta de abril."
+     ],
+     [
+      "Der April ist um Mitternacht zu Ende.",
+      "Abril acaba à meia-noite."
+     ]
+    ]
+   },
+   {
+    "q": "Adrian",
+    "f": [
+     [
+      "Stimmt.",
+      "É verdade."
+     ],
+     [
+      "Was mache ich jetzt?",
+      "E agora, o que eu faço?"
+     ]
+    ]
+   },
+   {
+    "q": "Frau",
+    "f": [
+     [
+      "Heute zahlen Sie einen Euro.",
+      "Hoje você paga um euro."
+     ],
+     [
+      "Morgen kommen Sie um sieben wieder.",
+      "Amanhã você volta às sete."
+     ]
+    ]
+   },
+   {
+    "q": "Adrian",
+    "f": [
+     [
+      "Um acht.",
+      "Às oito."
+     ],
+     [
+      "Morgen ist Feiertag!",
+      "Amanhã é feriado!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Räder",
+    "pt": "bicicletas"
+   },
+   {
+    "t": "Fahrradparkhaus",
+    "pt": "bicicletário"
+   },
+   {
+    "t": "Mitternacht",
+    "pt": "meia-noite"
+   },
+   {
+    "t": "zahlen",
+    "pt": "paga"
+   },
+   {
+    "t": "Feiertag",
+    "pt": "feriado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde se passa a conversa?",
+    "o": [
+     "Num estacionamento de bicicletas",
+     "Numa loja de bicicletas",
+     "Num ponto de ônibus"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa um mês?",
+    "o": [
+     "Um euro",
+     "Nove euros",
+     "Trinta euros"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que não vale a pena comprar o mês hoje?",
+    "o": [
+     "Adrian quase nunca vem",
+     "O dia custa mais caro",
+     "O mês acaba hoje mesmo"
+    ],
+    "c": 2,
+    "onde": 7
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "cena",
+  "titulo": "Die Stufen im Turm",
+  "titulo_pt": "Os degraus da torre",
+  "lugar": "Ulm",
+  "nomes": [
+   "Greta"
+  ],
+  "vozes": {
+   "Greta": "f",
+   "Mann": "m",
+   "Freundin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Der Turm vom Ulmer Münster ist sehr hoch.",
+      "A torre da catedral de Ulm é altíssima."
+     ],
+     [
+      "Greta steigt hinauf und zählt die Stufen.",
+      "Greta sobe contando os degraus."
+     ],
+     [
+      "Bei zweihundert kommt ein Mann von oben.",
+      "No duzentos, vem um homem descendo."
+     ]
+    ]
+   },
+   {
+    "q": "Mann",
+    "f": [
+     [
+      "Wie spät ist es, bitte?",
+      "Que horas são, por favor?"
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Vier Uhr zweiundfünfzig.",
+      "Quatro e cinquenta e dois."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Der Mann geht weiter.",
+      "O homem segue caminho."
+     ],
+     [
+      "Greta zählt auch weiter: dreiundfünfzig, vierundfünfzig.",
+      "Greta também segue contando: cinquenta e três, cinquenta e quatro."
+     ],
+     [
+      "Ganz oben ist sie müde und glücklich.",
+      "Lá no alto ela está cansada e feliz."
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Sechshundertzwanzig Stufen!",
+      "Seiscentos e vinte degraus!"
+     ]
+    ]
+   },
+   {
+    "q": "Freundin",
+    "f": [
+     [
+      "Auf dem Schild steht aber siebenhundertachtundsechzig.",
+      "Mas na placa diz setecentos e sessenta e oito."
+     ]
+    ]
+   },
+   {
+    "q": "Greta",
+    "f": [
+     [
+      "Dann ist das Schild falsch.",
+      "Então a placa está errada."
+     ],
+     [
+      "Oder der Mann mit der Uhrzeit!",
+      "Ou o homem da hora!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Turm",
+    "pt": "torre"
+   },
+   {
+    "t": "Stufen",
+    "pt": "degraus"
+   },
+   {
+    "t": "zählt",
+    "pt": "conta"
+   },
+   {
+    "t": "Wie spät ist es",
+    "pt": "que horas são"
+   },
+   {
+    "t": "Schild",
+    "pt": "placa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Greta faz na torre?",
+    "o": [
+     "Ela procura uma amiga",
+     "Ela conta os degraus",
+     "Ela conserta um relógio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece depois que ela responde a hora?",
+    "o": [
+     "Ela para de contar",
+     "Ela desce com o homem",
+     "Ela continua a conta a partir dos minutos"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o total dela não bate com a placa?",
+    "o": [
+     "Ela misturou a hora com a contagem",
+     "Ela não subiu até o alto",
+     "A torre ganhou degraus novos"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "relato",
+  "titulo": "Sieben Minuten",
+  "titulo_pt": "Sete minutos",
+  "lugar": "Dresden",
+  "nomes": [
+   "Oswald"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Die Uhr von Herrn Oswald geht sieben Minuten vor.",
+      "O relógio do seu Oswald está sete minutos adiantado."
+     ],
+     [
+      "Er weiß das und findet es gut.",
+      "Ele sabe disso e acha ótimo."
+     ],
+     [
+      "Die Straßenbahn Nummer elf fährt um 8.10 Uhr.",
+      "O bonde número onze passa às 8h10."
+     ],
+     [
+      "Oswald geht immer um 8.00 Uhr los, nach seiner Uhr.",
+      "Oswald sempre sai às 8h00, pelo relógio dele."
+     ],
+     [
+      "So hat er viel Zeit.",
+      "Assim ele tem tempo de sobra."
+     ],
+     [
+      "Am Freitag schenkt ihm seine Tochter eine neue Uhr.",
+      "Na sexta, a filha lhe dá um relógio novo."
+     ],
+     [
+      "Die neue Uhr geht ganz genau.",
+      "O relógio novo é certinho."
+     ],
+     [
+      "Am Montag ist es acht, und Oswald denkt: Ach, noch Zeit.",
+      "Na segunda são oito horas, e Oswald pensa: ah, ainda dá tempo."
+     ],
+     [
+      "Er trinkt noch einen Kaffee.",
+      "Ele toma mais um café."
+     ],
+     [
+      "An der Haltestelle sieht er nur noch die Straßenbahn von hinten.",
+      "No ponto, ele só vê a traseira do bonde."
+     ],
+     [
+      "Am Abend stellt er die neue Uhr sieben Minuten vor.",
+      "À noite, ele adianta o relógio novo em sete minutos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Uhr",
+    "pt": "relógio"
+   },
+   {
+    "t": "geht sieben Minuten vor",
+    "pt": "está sete minutos adiantado"
+   },
+   {
+    "t": "Straßenbahn",
+    "pt": "bonde"
+   },
+   {
+    "t": "genau",
+    "pt": "certinho"
+   },
+   {
+    "t": "Haltestelle",
+    "pt": "ponto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que fala o texto?",
+    "o": [
+     "De uma filha que pega o bonde",
+     "De um conserto de relógio",
+     "De um homem e seu relógio adiantado"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a filha dá a Oswald?",
+    "o": [
+     "Um passe de bonde",
+     "Um relógio novo",
+     "Um pacote de café"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ele adianta o relógio novo?",
+    "o": [
+     "O adiantamento fazia ele chegar a tempo",
+     "A filha pede isso",
+     "O bonde mudou de horário"
+    ],
+    "c": 0,
+    "onde": 4
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "mensagem",
+  "titulo": "Die Lampe vom Petersplatz",
+  "titulo_pt": "O abajur da Petersplatz",
+  "lugar": "Basel",
+  "nomes": [
+   "Fatma",
+   "Lennard"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo Lennard,",
+      "Oi, Lennard,"
+     ],
+     [
+      "ich bin auf dem Flohmarkt am Petersplatz.",
+      "estou no mercado de pulgas da Petersplatz."
+     ],
+     [
+      "Hier gibt es eine tolle Lampe für dein Zimmer.",
+      "Aqui tem um abajur lindo para o seu quarto."
+     ],
+     [
+      "Jetzt kostet sie vierzig Franken.",
+      "Agora custa quarenta francos."
+     ],
+     [
+      "Aber der Verkäufer sagt: Ab vier Uhr kostet alles die Hälfte.",
+      "Mas o vendedor diz: a partir das quatro, tudo sai pela metade."
+     ],
+     [
+      "Komm also um vier.",
+      "Então vem às quatro."
+     ],
+     [
+      "Nicht früher!",
+      "Não antes!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Es ist Viertel nach drei.",
+      "São três e quinze."
+     ],
+     [
+      "Eine Frau mit einem grossen Hut schaut die Lampe an.",
+      "Uma mulher de chapéu grande está olhando o abajur."
+     ],
+     [
+      "Sie fragt nach dem Preis.",
+      "Ela pergunta o preço."
+     ],
+     [
+      "Ich halte die Lampe jetzt fest.",
+      "Agora estou agarrada no abajur."
+     ],
+     [
+      "Komm sofort!",
+      "Vem já!"
+     ],
+     [
+      "Das Tram Nummer drei fährt alle acht Minuten.",
+      "O bonde número três passa de oito em oito minutos."
+     ],
+     [
+      "Liebe Grüsse, Fatma",
+      "Beijos, Fatma"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Flohmarkt",
+    "pt": "mercado de pulgas"
+   },
+   {
+    "t": "Verkäufer",
+    "pt": "vendedor"
+   },
+   {
+    "t": "Hälfte",
+    "pt": "metade"
+   },
+   {
+    "t": "Hut",
+    "pt": "chapéu"
+   },
+   {
+    "t": "fest",
+    "pt": "com força"
+   },
+   {
+    "t": "Tram",
+    "pt": "bonde"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Fatma escreve?",
+    "o": [
+     "Para Lennard vir buscar um bom negócio",
+     "Para pedir um abajur emprestado",
+     "Para marcar um café"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto o abajur vai custar depois das quatro?",
+    "o": [
+     "Quarenta francos",
+     "Vinte francos",
+     "Oito francos"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela muda o pedido e chama Lennard já?",
+    "o": [
+     "O mercado fecha às três",
+     "O vendedor subiu o preço",
+     "Outra pessoa se interessou pelo abajur"
+    ],
+    "c": 2,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "aviso",
+  "titulo": "Aufzug kaputt",
+  "titulo_pt": "Elevador quebrado",
+  "lugar": "München",
+  "nomes": [
+   "Bärbel",
+   "Timo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Nachbarn!",
+      "Caros vizinhos!"
+     ],
+     [
+      "Am Dienstag fährt der Aufzug von 8 bis 12 Uhr nicht.",
+      "Na terça o elevador fica parado das 8h às 12h."
+     ],
+     [
+      "Die Firma kommt um Viertel nach acht.",
+      "A empresa chega às oito e quinze."
+     ],
+     [
+      "Bitte nehmen Sie die Treppe.",
+      "Por favor, usem a escada."
+     ],
+     [
+      "Die Hausverwaltung, Telefon 089 44 12 90",
+      "A administração, telefone 089 44 12 90"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ich habe am Dienstag um neun Uhr Orchesterprobe.",
+      "Tenho ensaio da orquestra na terça, às nove."
+     ],
+     [
+      "Ich wohne im fünften Stock.",
+      "Moro no quinto andar."
+     ],
+     [
+      "Wer trägt mein Cello?",
+      "Quem carrega meu violoncelo?"
+     ],
+     [
+      "Bärbel",
+      "Bärbel"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Ich, um halb neun.",
+      "Eu, às oito e meia."
+     ],
+     [
+      "Ich wohne im dritten Stock.",
+      "Moro no terceiro andar."
+     ],
+     [
+      "Ich möchte dafür ein Stück Kuchen.",
+      "Quero em troca um pedaço de bolo."
+     ],
+     [
+      "Timo",
+      "Timo"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Zwei Stück, Timo.",
+      "Dois pedaços, Timo."
+     ],
+     [
+      "Das Cello ist schwer!",
+      "O violoncelo é pesado!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Aufzug",
+    "pt": "elevador"
+   },
+   {
+    "t": "Treppe",
+    "pt": "escada"
+   },
+   {
+    "t": "Orchesterprobe",
+    "pt": "ensaio da orquestra"
+   },
+   {
+    "t": "Stock",
+    "pt": "andar"
+   },
+   {
+    "t": "trägt",
+    "pt": "carrega"
+   },
+   {
+    "t": "schwer",
+    "pt": "pesado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o aviso?",
+    "o": [
+     "Um elevador que vai ficar parado",
+     "Uma obra na escada",
+     "Um concerto no prédio"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Bärbel precisa de ajuda?",
+    "o": [
+     "Ela vai se mudar",
+     "Ela tem de descer com o violoncelo",
+     "Ela machucou o braço"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que Bärbel faz com o pedido de Timo?",
+    "o": [
+     "Diz que não tem bolo",
+     "Pede para ele vir mais cedo",
+     "Oferece o dobro do que ele pediu"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "numeros-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "numeros",
+  "genero": "anuncio",
+  "titulo": "Die Bude an der Ecke",
+  "titulo_pt": "A banquinha da esquina",
+  "lugar": "Dortmund",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Neu in der Nordstadt: die Bude an der Ecke!",
+      "Novidade na Nordstadt: a banquinha da esquina!"
+     ],
+     [
+      "Brötchen, Zeitung, Eis und gemischte Tüten.",
+      "Pãezinhos, jornal, sorvete e saquinhos de bala sortida."
+     ],
+     [
+      "Eine gemischte Tüte kostet nur einen Euro.",
+      "Um saquinho sortido custa só um euro."
+     ],
+     [
+      "Montag bis Freitag: 6 bis 22 Uhr.",
+      "De segunda a sexta: das 6h às 22h."
+     ],
+     [
+      "Samstag: 8 bis 24 Uhr.",
+      "Sábado: das 8h à meia-noite."
+     ],
+     [
+      "Sonntag: Ich schlafe erst einmal.",
+      "Domingo: primeiro eu durmo."
+     ],
+     [
+      "Meistens öffne ich so gegen zehn.",
+      "Quase sempre abro lá pelas dez."
+     ],
+     [
+      "Telefon: 0231 58 58 7.",
+      "Telefone: 0231 58 58 7."
+     ],
+     [
+      "Am Sonntag ist die Tür zu?",
+      "A porta está fechada no domingo?"
+     ],
+     [
+      "Dann klingeln Sie bitte zweimal.",
+      "Então toque duas vezes, por favor."
+     ],
+     [
+      "Einmal klingeln ist für die Post.",
+      "Um toque só é o do carteiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Bude",
+    "pt": "banquinha"
+   },
+   {
+    "t": "Ecke",
+    "pt": "esquina"
+   },
+   {
+    "t": "Tüten",
+    "pt": "saquinhos"
+   },
+   {
+    "t": "Zeitung",
+    "pt": "jornal"
+   },
+   {
+    "t": "klingeln",
+    "pt": "toque"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o anúncio apresenta?",
+    "o": [
+     "Uma padaria que só abre de manhã",
+     "Uma lojinha de esquina",
+     "Uma agência dos correios"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quanto custa um saquinho sortido?",
+    "o": [
+     "Um euro",
+     "Dois euros",
+     "Dez euros"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o cliente de domingo deve tocar duas vezes?",
+    "o": [
+     "A campainha está quebrada",
+     "A loja cobra por toque",
+     "Para não ser confundido com o carteiro"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-01",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Föhn über München",
+  "titulo_pt": "Föhn em Munique",
+  "lugar": "München",
+  "nomes": [
+   "Julian",
+   "Nadja"
+  ],
+  "vozes": {
+   "Julian": "m",
+   "Nadja": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Julian",
+    "f": [
+     [
+      "Schau mal, man sieht die Berge!",
+      "Olha, dá para ver as montanhas!"
+     ]
+    ]
+   },
+   {
+    "q": "Nadja",
+    "f": [
+     [
+      "Ich weiß.",
+      "Eu sei."
+     ],
+     [
+      "Das ist der Föhn, und ich habe Kopfweh.",
+      "É o föhn, e eu estou com dor de cabeça."
+     ]
+    ]
+   },
+   {
+    "q": "Julian",
+    "f": [
+     [
+      "Aber es sind zweiundzwanzig Grad!",
+      "Mas está fazendo vinte e dois graus!"
+     ],
+     [
+      "Wollen wir heute an der Isar grillen?",
+      "Vamos fazer um churrasco hoje na beira do Isar?"
+     ]
+    ]
+   },
+   {
+    "q": "Nadja",
+    "f": [
+     [
+      "Heute nicht.",
+      "Hoje não."
+     ],
+     [
+      "Heute möchte ich ein dunkles Zimmer.",
+      "Hoje eu quero um quarto escuro."
+     ]
+    ]
+   },
+   {
+    "q": "Julian",
+    "f": [
+     [
+      "Und morgen?",
+      "E amanhã?"
+     ],
+     [
+      "Morgen regnet es.",
+      "Amanhã vai chover."
+     ]
+    ]
+   },
+   {
+    "q": "Nadja",
+    "f": [
+     [
+      "Sehr gut.",
+      "Ótimo."
+     ],
+     [
+      "Dann ist mein Kopf wieder normal.",
+      "Aí a minha cabeça volta ao normal."
+     ]
+    ]
+   },
+   {
+    "q": "Julian",
+    "f": [
+     [
+      "Du willst im Regen grillen?",
+      "Você quer fazer churrasco na chuva?"
+     ]
+    ]
+   },
+   {
+    "q": "Nadja",
+    "f": [
+     [
+      "Unter der Brücke regnet es nicht.",
+      "Embaixo da ponte não chove."
+     ],
+     [
+      "Du bringst die Würstchen mit.",
+      "Você leva as salsichas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Berge",
+    "pt": "montanhas"
+   },
+   {
+    "t": "Kopfweh",
+    "pt": "dor de cabeça"
+   },
+   {
+    "t": "grillen",
+    "pt": "fazer churrasco"
+   },
+   {
+    "t": "Brücke",
+    "pt": "ponte"
+   },
+   {
+    "t": "Würstchen",
+    "pt": "salsichas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que os dois tentam fazer?",
+    "o": [
+     "Planejar uma viagem à montanha",
+     "Combinar um churrasco",
+     "Escolher um filme"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Nadja não quer ir hoje?",
+    "o": [
+     "O vento lhe dá dor de cabeça",
+     "Está frio demais",
+     "Ela vai trabalhar"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como fica combinado?",
+    "o": [
+     "Hoje, dentro de casa",
+     "Domingo, na montanha",
+     "Amanhã, na chuva, embaixo da ponte"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-02",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Vierzehn Grad",
+  "titulo_pt": "Catorze graus",
+  "lugar": "Kiel",
+  "nomes": [
+   "Sebastian",
+   "Vivian"
+  ],
+  "vozes": {
+   "Sebastian": "m",
+   "Vivian": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Es ist Juni in Kiel.",
+      "É junho em Kiel."
+     ],
+     [
+      "Vivian will zum Strand.",
+      "Vivian quer ir à praia."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastian",
+    "f": [
+     [
+      "Zum Strand?",
+      "À praia?"
+     ],
+     [
+      "Es sind vierzehn Grad!",
+      "Está fazendo catorze graus!"
+     ]
+    ]
+   },
+   {
+    "q": "Vivian",
+    "f": [
+     [
+      "Vierzehn Grad und kein Regen.",
+      "Catorze graus e sem chuva."
+     ],
+     [
+      "Das ist Sommer.",
+      "Isso é verão."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastian",
+    "f": [
+     [
+      "Und der Wind?",
+      "E o vento?"
+     ]
+    ]
+   },
+   {
+    "q": "Vivian",
+    "f": [
+     [
+      "Der Wind ist immer da.",
+      "O vento está sempre aí."
+     ],
+     [
+      "Komm, der Bus fährt gleich.",
+      "Vem, o ônibus já vai passar."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastian",
+    "f": [
+     [
+      "Gut, aber ich nehme zwei Jacken mit.",
+      "Tá, mas vou levar dois casacos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Am Strand geht Vivian sofort ins Wasser.",
+      "Na praia, Vivian entra direto na água."
+     ],
+     [
+      "Sebastian sitzt im Sand mit beiden Jacken.",
+      "Sebastian fica sentado na areia com os dois casacos."
+     ],
+     [
+      "Er hält auch ihr Handtuch.",
+      "Ele também segura a toalha dela."
+     ],
+     [
+      "Nach einer Stunde ruft er laut.",
+      "Depois de uma hora, ele grita."
+     ]
+    ]
+   },
+   {
+    "q": "Sebastian",
+    "f": [
+     [
+      "Vivian, komm bitte raus!",
+      "Vivian, sai daí, por favor!"
+     ],
+     [
+      "Ich friere!",
+      "Estou congelando!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Strand",
+    "pt": "praia"
+   },
+   {
+    "t": "Jacken",
+    "pt": "casacos"
+   },
+   {
+    "t": "Handtuch",
+    "pt": "toalha"
+   },
+   {
+    "t": "friere",
+    "pt": "estou congelando"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Aonde Vivian quer ir?",
+    "o": [
+     "À praia",
+     "Ao porto ver navios",
+     "Ao parque"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Sebastian leva?",
+    "o": [
+     "Um guarda-sol",
+     "Dois casacos",
+     "Uma garrafa de chá"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que há de engraçado no fim?",
+    "o": [
+     "Vivian sente frio e quer ir embora",
+     "Começa a chover na praia",
+     "Quem sente frio é quem ficou fora da água"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-03",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "dialogo",
+  "titulo": "Regen in Münster",
+  "titulo_pt": "Chuva em Münster",
+  "lugar": "Münster",
+  "nomes": [
+   "Rebekka",
+   "Florian"
+  ],
+  "vozes": {
+   "Rebekka": "f",
+   "Florian": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Es regnet schon wieder.",
+      "Está chovendo de novo."
+     ],
+     [
+      "Wie kommen wir jetzt zum Kino?",
+      "Como a gente vai até o cinema agora?"
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Mit dem Rad, wie immer.",
+      "De bicicleta, como sempre."
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Bei dem Wetter?",
+      "Com esse tempo?"
+     ],
+     [
+      "Ich nehme den Bus.",
+      "Eu vou de ônibus."
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Der Bus ist jetzt ganz voll.",
+      "O ônibus está lotado agora."
+     ],
+     [
+      "Alle haben deine Idee.",
+      "Todo mundo teve a sua ideia."
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Hast du einen Schirm?",
+      "Você tem guarda-chuva?"
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Ich habe etwas Besseres.",
+      "Tenho coisa melhor."
+     ],
+     [
+      "Schau, mein neues Regencape!",
+      "Olha, minha capa de chuva nova!"
+     ]
+    ]
+   },
+   {
+    "q": "Rebekka",
+    "f": [
+     [
+      "Toll, das ist ja riesig.",
+      "Que ótimo, é gigante."
+     ],
+     [
+      "Ist das für zwei Personen?",
+      "É para duas pessoas?"
+     ]
+    ]
+   },
+   {
+    "q": "Florian",
+    "f": [
+     [
+      "Nein, für mich und mein Rad.",
+      "Não, para mim e minha bicicleta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Rad",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "voll",
+    "pt": "lotado"
+   },
+   {
+    "t": "Schirm",
+    "pt": "guarda-chuva"
+   },
+   {
+    "t": "Regencape",
+    "pt": "capa de chuva"
+   },
+   {
+    "t": "riesig",
+    "pt": "gigante"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o assunto da conversa?",
+    "o": [
+     "Que filme ver",
+     "Onde comprar um casaco",
+     "Como chegar ao cinema com chuva"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o ônibus não é boa ideia, segundo Florian?",
+    "o": [
+     "Está lotado",
+     "Passa só amanhã",
+     "Não vai até o cinema"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Rebekka pode se abrigar na capa?",
+    "o": [
+     "Pode, cabem dois",
+     "Não, a capa é dele e da bicicleta",
+     "Pode, se ela pedalar"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-04",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "cena",
+  "titulo": "Die Schwalben",
+  "titulo_pt": "As andorinhas",
+  "lugar": "Dresden",
+  "nomes": [
+   "Detlef"
+  ],
+  "vozes": {
+   "Nachbarin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Heute Abend gibt es Kino an der Elbe.",
+      "Hoje à noite tem cinema na beira do Elba."
+     ],
+     [
+      "Detlef schaut auf sein Handy.",
+      "Detlef olha o celular."
+     ],
+     [
+      "Er hat drei Wetter-Apps.",
+      "Ele tem três aplicativos de previsão do tempo."
+     ],
+     [
+      "Die erste sagt Sonne, die zweite sagt Regen.",
+      "O primeiro diz sol, o segundo diz chuva."
+     ],
+     [
+      "Die dritte sagt Schnee, im Juli!",
+      "O terceiro diz neve, em julho!"
+     ],
+     [
+      "Seine Nachbarin sitzt schon mit einer Decke am Fenster.",
+      "A vizinha já está à janela, com um cobertor."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbarin",
+    "f": [
+     [
+      "Gehen Sie ruhig.",
+      "Pode ir tranquilo."
+     ],
+     [
+      "Die Schwalben fliegen hoch.",
+      "As andorinhas estão voando alto."
+     ],
+     [
+      "Das heißt: Es bleibt trocken.",
+      "Isso quer dizer: não vai chover."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Detlef glaubt ihr und geht ohne Jacke.",
+      "Detlef acredita nela e vai sem casaco."
+     ],
+     [
+      "Um elf Uhr kommt ein Gewitter.",
+      "Às onze cai um temporal."
+     ],
+     [
+      "Er läuft nass nach Hause.",
+      "Ele volta para casa correndo, encharcado."
+     ],
+     [
+      "Die Nachbarin ist noch wach.",
+      "A vizinha ainda está acordada."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbarin",
+    "f": [
+     [
+      "Um elf schlafen die Schwalben.",
+      "Às onze as andorinhas estão dormindo."
+     ],
+     [
+      "Da weiß ich nichts.",
+      "Aí eu já não sei de nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schwalben",
+    "pt": "andorinhas"
+   },
+   {
+    "t": "Decke",
+    "pt": "cobertor"
+   },
+   {
+    "t": "trocken",
+    "pt": "seco"
+   },
+   {
+    "t": "Gewitter",
+    "pt": "temporal"
+   },
+   {
+    "t": "nass",
+    "pt": "encharcado"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Detlef quer saber?",
+    "o": [
+     "Se vai chover durante o cinema",
+     "A que horas começa o filme",
+     "Onde fica o cinema"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Em que a vizinha baseia a previsão?",
+    "o": [
+     "Num aplicativo",
+     "No jornal",
+     "No voo das andorinhas"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como a vizinha se explica?",
+    "o": [
+     "Os aplicativos erraram o dia",
+     "A previsão dela só vale enquanto as aves voam",
+     "Detlef saiu tarde demais"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-05",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "relato",
+  "titulo": "Das Boot auf dem Balkon",
+  "titulo_pt": "O bote na varanda",
+  "lugar": "Ulm",
+  "nomes": [
+   "Gregor"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Montag ist in Ulm ein großes Fest auf der Donau.",
+      "Na segunda tem uma grande festa no Danúbio, em Ulm."
+     ],
+     [
+      "Alle fahren mit Booten auf dem Fluss.",
+      "Todo mundo desce o rio de barco."
+     ],
+     [
+      "Das Wetter ist perfekt: dreißig Grad und Sonne.",
+      "O tempo está perfeito: trinta graus e sol."
+     ],
+     [
+      "Gregor hat ein neues Schlauchboot für vier Personen.",
+      "Gregor tem um bote inflável novo para quatro pessoas."
+     ],
+     [
+      "Er ist sehr stolz.",
+      "Ele está todo orgulhoso."
+     ],
+     [
+      "Schon am Sonntagabend pumpt er es auf.",
+      "Já no domingo à noite ele enche o bote."
+     ],
+     [
+      "Er arbeitet eine Stunde auf dem Balkon.",
+      "Ele passa uma hora trabalhando na varanda."
+     ],
+     [
+      "Dann ist das Boot fertig.",
+      "Aí o bote fica pronto."
+     ],
+     [
+      "Seine Freunde kommen am Montag um zehn.",
+      "Os amigos chegam na segunda, às dez."
+     ],
+     [
+      "Sie wollen das Boot zum Fluss tragen.",
+      "Eles querem carregar o bote até o rio."
+     ],
+     [
+      "Aber das Boot ist viel zu groß für die Balkontür.",
+      "Mas o bote é grande demais para a porta da varanda."
+     ],
+     [
+      "Jetzt muss die Luft wieder raus.",
+      "Agora o ar tem de sair de novo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Fluss",
+    "pt": "rio"
+   },
+   {
+    "t": "Schlauchboot",
+    "pt": "bote inflável"
+   },
+   {
+    "t": "stolz",
+    "pt": "orgulhoso"
+   },
+   {
+    "t": "pumpt",
+    "pt": "enche"
+   },
+   {
+    "t": "Balkontür",
+    "pt": "porta da varanda"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata o texto?",
+    "o": [
+     "De uma viagem de navio",
+     "De um prédio perto do rio",
+     "De um bote preparado para uma festa no rio"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como está o tempo?",
+    "o": [
+     "Quente e ensolarado",
+     "Chuvoso",
+     "Com muito vento"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Gregor tem de esvaziar o bote?",
+    "o": [
+     "O bote está furado",
+     "Cheio, ele não passa pela porta",
+     "Os amigos não vieram"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-06",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "mensagem",
+  "titulo": "Dreiunddreißig Grad",
+  "titulo_pt": "Trinta e três graus",
+  "lugar": "Dortmund",
+  "nomes": [
+   "Jasmin",
+   "Philipp"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hi Philipp!",
+      "Oi, Philipp!"
+     ],
+     [
+      "Puh, es sind dreiunddreißig Grad in meiner Wohnung.",
+      "Ufa, está fazendo trinta e três graus no meu apartamento."
+     ],
+     [
+      "Morgen wird es noch heißer.",
+      "Amanhã vai esquentar mais ainda."
+     ],
+     [
+      "Das Freibad ist schon um neun Uhr voll.",
+      "A piscina pública já lota às nove."
+     ],
+     [
+      "Aber ich habe eine Lösung.",
+      "Mas eu tenho uma solução."
+     ],
+     [
+      "Auf meinem Balkon steht jetzt ein Planschbecken.",
+      "Agora tem uma piscininha de plástico na minha varanda."
+     ],
+     [
+      "Es ist rosa und hat kleine Fische.",
+      "É cor-de-rosa e tem peixinhos."
+     ],
+     [
+      "Kommst du morgen um drei?",
+      "Você vem amanhã às três?"
+     ],
+     [
+      "Bring bitte Eis mit, am liebsten Zitrone.",
+      "Traz sorvete, de preferência de limão."
+     ],
+     [
+      "Und zieh keine Badehose an.",
+      "E não precisa vir de sunga."
+     ],
+     [
+      "Nur die Füße passen hinein.",
+      "Só cabem os pés."
+     ],
+     [
+      "Bis morgen, Jasmin",
+      "Até amanhã, Jasmin"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Freibad",
+    "pt": "piscina pública"
+   },
+   {
+    "t": "Planschbecken",
+    "pt": "piscininha de plástico"
+   },
+   {
+    "t": "Zitrone",
+    "pt": "limão"
+   },
+   {
+    "t": "Badehose",
+    "pt": "sunga"
+   },
+   {
+    "t": "passen",
+    "pt": "cabem"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Jasmin escreve?",
+    "o": [
+     "Para pedir um ventilador",
+     "Para convidar Philipp a se refrescar na casa dela",
+     "Para marcar uma ida à piscina pública"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela pede que ele leve?",
+    "o": [
+     "Toalhas",
+     "Uma sunga",
+     "Sorvete"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a sunga não é necessária?",
+    "o": [
+     "A piscininha só dá para os pés",
+     "Vai esfriar amanhã",
+     "Eles vão ao cinema"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-07",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "aviso",
+  "titulo": "Boule am Sonntag",
+  "titulo_pt": "Bocha no domingo",
+  "lugar": "Kleinstadt",
+  "nomes": [
+   "Hubert"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Boule-Freunde!",
+      "Caros amigos da bocha!"
+     ],
+     [
+      "Am Sonntag um zehn Uhr spielen wir wieder auf dem Marktplatz.",
+      "No domingo às dez jogamos de novo na praça do mercado."
+     ],
+     [
+      "Das Wetter ist noch nicht klar.",
+      "O tempo ainda é uma incógnita."
+     ],
+     [
+      "Darum hier der Plan.",
+      "Por isso, aqui vai o plano."
+     ],
+     [
+      "Bei Sonne: Boule.",
+      "Com sol: bocha."
+     ],
+     [
+      "Bringt bitte Hüte und Wasser mit.",
+      "Tragam chapéu e água."
+     ],
+     [
+      "Bei Regen: Karten in der Garage von Hubert.",
+      "Com chuva: baralho na garagem do Hubert."
+     ],
+     [
+      "Die Garage ist klein, also kommt pünktlich.",
+      "A garagem é pequena, então cheguem na hora."
+     ],
+     [
+      "Bei Wind: auch Boule, die Kugeln sind schwer.",
+      "Com vento: bocha também, as bolas são pesadas."
+     ],
+     [
+      "Bei Schnee: auch Boule.",
+      "Com neve: bocha também."
+     ],
+     [
+      "Wir haben jetzt rote Kugeln.",
+      "Agora temos bolas vermelhas."
+     ],
+     [
+      "Euer Vorstand",
+      "A diretoria"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Marktplatz",
+    "pt": "praça do mercado"
+   },
+   {
+    "t": "Hüte",
+    "pt": "chapéus"
+   },
+   {
+    "t": "pünktlich",
+    "pt": "na hora"
+   },
+   {
+    "t": "Kugeln",
+    "pt": "bolas"
+   },
+   {
+    "t": "Vorstand",
+    "pt": "diretoria"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Do que trata o aviso?",
+    "o": [
+     "De uma feira na praça",
+     "Do que o clube fará no domingo conforme o tempo",
+     "De uma mudança de garagem"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece se chover?",
+    "o": [
+     "O encontro é cancelado",
+     "O clube joga mais cedo",
+     "Todos jogam cartas numa garagem"
+    ],
+    "c": 2,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para que servem as bolas vermelhas?",
+    "o": [
+     "Para serem vistas na neve",
+     "Para não voarem com o vento",
+     "Para o jogo de cartas"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "clima-planos-a1-08",
+  "nivel": "A1",
+  "tema": "cidade",
+  "capacidade": "clima-planos",
+  "genero": "diario",
+  "titulo": "April",
+  "titulo_pt": "Abril",
+  "lugar": "Kleinstadt",
+  "nomes": [
+   "Astrid"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Aus Astrids Heft:",
+      "Do caderno de Astrid:"
+     ],
+     [
+      "Montag: Es schneit.",
+      "Segunda: está nevando."
+     ],
+     [
+      "Ich suche meine Handschuhe im Keller.",
+      "Vou procurar minhas luvas no porão."
+     ],
+     [
+      "Dienstag: zweiundzwanzig Grad.",
+      "Terça: vinte e dois graus."
+     ],
+     [
+      "Alle essen Eis, ich habe die Winterjacke an.",
+      "Todo mundo tomando sorvete, e eu de casaco de inverno."
+     ],
+     [
+      "Mittwoch: Hagel.",
+      "Quarta: granizo."
+     ],
+     [
+      "Die Körner sind groß wie Erbsen.",
+      "As pedrinhas são do tamanho de ervilhas."
+     ],
+     [
+      "Donnerstag: Ich will mit meiner Freundin spazieren gehen, aber es stürmt.",
+      "Quinta: quero passear com a minha amiga, mas cai uma ventania."
+     ],
+     [
+      "Wir trinken Tee am Fenster.",
+      "A gente toma chá na janela."
+     ],
+     [
+      "Freitag: Sonne bis Mittag, dann Regen.",
+      "Sexta: sol até o meio-dia, depois chuva."
+     ],
+     [
+      "Samstag: Ich wasche mein Sommerkleid und meinen Schal.",
+      "Sábado: lavo meu vestido de verão e meu cachecol."
+     ],
+     [
+      "Man weiß ja nie.",
+      "Nunca se sabe."
+     ],
+     [
+      "Sonntag: Ich bleibe im Bett.",
+      "Domingo: fico na cama."
+     ],
+     [
+      "Dort sind es immer zwanzig Grad.",
+      "Lá faz sempre vinte graus."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Handschuhe",
+    "pt": "luvas"
+   },
+   {
+    "t": "Hagel",
+    "pt": "granizo"
+   },
+   {
+    "t": "Erbsen",
+    "pt": "ervilhas"
+   },
+   {
+    "t": "stürmt",
+    "pt": "cai uma ventania"
+   },
+   {
+    "t": "Schal",
+    "pt": "cachecol"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o diário mostra?",
+    "o": [
+     "Uma viagem de uma semana",
+     "Um mês em que o tempo muda todo dia",
+     "Uma faxina de primavera"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que atrapalha o passeio de quinta?",
+    "o": [
+     "A ventania",
+     "O granizo",
+     "A neve"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Astrid fica na cama no domingo?",
+    "o": [
+     "Ela está doente",
+     "Ela trabalhou a noite toda",
+     "Lá a temperatura não muda"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ }
+]

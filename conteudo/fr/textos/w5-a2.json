@@ -1,18 +1,2670 @@
 [
-  {"id":"direcoes-a2-17","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"dialogo","titulo":"La plus longue rue","titulo_pt":"A rua mais comprida","lugar":"Bordeaux","nomes":["Antoinette"],"vozes":{"Antoinette":"f","passant":"m"},"paragrafos":[{"q":"Antoinette","f":[["Pardon, monsieur, je cherche la rue Sainte-Catherine.","Com licença, senhor, estou procurando a rue Sainte-Catherine."]]},{"q":"passant","f":[["La rue Sainte-Catherine ?","A rue Sainte-Catherine?"],["Vous êtes dedans.","A senhora está nela."]]},{"q":"Antoinette","f":[["Ah bon ?","Ah, é?"],["Alors le numéro 200, c'est où ?","Então o número 200 fica onde?"]]},{"q":"passant","f":[["Aïe.","Ih."],["Ici, c'est le numéro 8.","Aqui é o número 8."],["La rue fait plus d'un kilomètre.","A rua tem mais de um quilômetro."]]},{"q":"Antoinette","f":[["Je dois continuer dans quel sens ?","Tenho que seguir para que lado?"]]},{"q":"passant","f":[["Tournez le dos au théâtre et marchez tout droit.","Vire as costas para o teatro e siga reto."],["Au bout, il y a la place de la Victoire.","No fim tem a place de la Victoire."],["Votre numéro est juste avant.","O seu número é logo antes."]]},{"q":"Antoinette","f":[["Donc je garde le théâtre derrière moi et je ne tourne jamais ?","Então deixo o teatro atrás de mim e não viro nunca?"]]},{"q":"passant","f":[["Exactement.","Exatamente."],["Et ne regardez pas trop les vitrines.","E não olhe muito para as vitrines."],["Ma femme est partie chercher du pain hier.","Minha mulher saiu ontem para comprar pão."],["Elle est rentrée avec trois pulls.","Voltou com três blusas."]]}],"palavras":[{"t":"dedans","pt":"dentro"},{"t":"sens","pt":"sentido, lado"},{"t":"dos","pt":"costas"},{"t":"tout droit","pt":"reto"},{"t":"au bout","pt":"no fim"},{"t":"vitrines","pt":"vitrines"}],"perguntas":[{"tipo":"assunto","q":"O que a Antoinette está procurando?","o":["Um número numa rua comprida","A entrada de um teatro","Uma padaria perto da praça"],"c":0,"onde":0},{"tipo":"detalhe","q":"Para chegar lá, como ela deve andar?","o":["Na direção do teatro, virando à esquerda","Pela praça, voltando pela mesma rua","Com o teatro atrás, sempre reto"],"c":2,"onde":9},{"tipo":"conclusao","q":"Por que o homem diz “Aïe” quando ouve o número?","o":["A loja desse número fechou","Ela ainda tem muito que andar","Ela passou do lugar faz tempo"],"c":1,"onde":6}]},
-  {"id":"direcoes-a2-18","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"dialogo","titulo":"Trois pharmacies","titulo_pt":"Três farmácias","lugar":"Rouen","nomes":[],"vozes":{"jeune homme":"m","dame":"f"},"paragrafos":[{"q":"jeune homme","f":[["Excusez-moi, la poste, c'est loin ?","Com licença, o correio fica longe?"]]},{"q":"dame","f":[["Non, à cinq minutes.","Não, a cinco minutos."],["Vous prenez la rue à gauche, puis vous passez devant la pharmacie.","Pegue a rua à esquerda e passe em frente à farmácia."],["Après la pharmacie, c'est à droite.","Depois da farmácia, é à direita."]]},{"q":"jeune homme","f":[["D'accord : à gauche, la pharmacie, à droite.","Certo: à esquerda, farmácia, à direita."],["Mais il y a une pharmacie juste ici.","Mas tem uma farmácia bem aqui."]]},{"q":"dame","f":[["Pas celle-ci.","Essa não."]]},{"q":"jeune homme","f":[["Et là-bas, la croix verte, c'est une autre ?","E lá adiante, aquela cruz verde, é outra?"]]},{"q":"dame","f":[["Ah oui, il y a trois pharmacies dans le quartier.","Ah, é, tem três farmácias no bairro."],["La bonne, c'est la petite, avec une porte bleue.","A certa é a pequena, de porta azul."]]},{"q":"jeune homme","f":[["J'ai un colis à envoyer avant midi.","Tenho um pacote para mandar antes do meio-dia."],["Il est déjà onze heures et demie.","Já são onze e meia."]]},{"q":"dame","f":[["Alors suivez-moi.","Então venha comigo."]]},{"q":"jeune homme","f":[["Vous allez aussi à la poste ?","A senhora também vai ao correio?"]]},{"q":"dame","f":[["Je travaille à la poste.","Eu trabalho no correio."],["Je viens de finir ma pause, et c'est moi avec le tampon.","Acabei minha pausa, e quem carimba sou eu."]]}],"palavras":[{"t":"loin","pt":"longe"},{"t":"quartier","pt":"bairro"},{"t":"colis","pt":"pacote"},{"t":"suivez","pt":"sigam, venha com"},{"t":"tampon","pt":"carimbo"}],"perguntas":[{"tipo":"assunto","q":"O que o rapaz precisa fazer?","o":["Comprar um remédio na farmácia","Mandar um pacote pelo correio","Encontrar a parada do ônibus"],"c":1,"onde":0},{"tipo":"detalhe","q":"Por que o caminho confunde o rapaz?","o":["As ruas estão sem placa","A mulher troca esquerda e direita","Há várias farmácias por perto"],"c":2,"onde":7},{"tipo":"conclusao","q":"Por que a mulher manda segui-la?","o":["O trabalho dela é lá","Ela também tem um pacote","Ela mora ao lado do correio"],"c":0,"onde":14}]},
-  {"id":"direcoes-a2-19","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"dialogo","titulo":"Passez par en dessous","titulo_pt":"Vá por baixo","lugar":"Montréal","nomes":["Géraldine"],"vozes":{"Géraldine":"f","commis":"m"},"paragrafos":[{"q":"Géraldine","f":[["Bonjour, le métro, c'est par où ?","Bom dia, o metrô é para que lado?"]]},{"q":"commis","f":[["C'est à deux coins de rue, madame.","É a duas esquinas, senhora."],["Vous allez où ?","A senhora vai aonde?"]]},{"q":"Géraldine","f":[["Au musée, près de la station Peel.","Ao museu, perto da estação Peel."],["J'ai regardé la carte, mais mon téléphone est mort de froid.","Olhei o mapa, mas meu celular morreu de frio."]]},{"q":"commis","f":[["Normal, il fait moins vingt-cinq.","Normal, está fazendo vinte e cinco abaixo de zero."],["Ne sortez pas tout de suite.","Não saia agora."],["À côté du dépanneur, il y a une porte grise.","Do lado do mercadinho tem uma porta cinza."],["Elle donne sur le couloir souterrain.","Ela dá para o corredor subterrâneo."]]},{"q":"Géraldine","f":[["Sous la rue ?","Por baixo da rua?"]]},{"q":"commis","f":[["Oui. Vous descendez, vous tournez à droite et vous suivez les panneaux orange.","É. A senhora desce, vira à direita e segue as placas laranja."]]},{"q":"Géraldine","f":[["Je descends, à droite, les panneaux orange.","Desço, à direita, placas laranja."],["Et le métro est au bout ?","E o metrô fica no fim?"]]},{"q":"commis","f":[["Oui, sans un seul pas dehors.","Fica, sem dar um passo na rua."],["L'hiver, je connais des gens avec un manteau très léger.","No inverno, conheço gente com um casaco bem fininho."],["Ils habitent en haut et ils travaillent en bas.","Eles moram em cima e trabalham embaixo."]]}],"palavras":[{"t":"coins de rue","pt":"esquinas"},{"t":"dépanneur","pt":"mercadinho"},{"t":"souterrain","pt":"subterrâneo"},{"t":"panneaux","pt":"placas"},{"t":"dehors","pt":"do lado de fora"}],"perguntas":[{"tipo":"assunto","q":"O que a Géraldine quer saber?","o":["Como chegar ao metrô","Onde consertar o celular","A que horas abre o museu"],"c":0,"onde":0},{"tipo":"detalhe","q":"Por onde o atendente manda ela ir?","o":["Pela calçada até a segunda esquina","Por uma porta ao lado do mercadinho","Por um ônibus em frente ao museu"],"c":1,"onde":7},{"tipo":"conclusao","q":"Por que algumas pessoas usam casaco leve no inverno?","o":["Já se acostumaram com o frio","Só saem de casa no verão","Quase não precisam ir para a rua"],"c":2,"onde":15}]},
-  {"id":"direcoes-a2-20","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"relato","titulo":"Cherche l'accordéon","titulo_pt":"Procure o acordeão","lugar":"Grenoble","nomes":["Oswald","Julien"],"vozes":{"Julien":"m"},"paragrafos":[{"f":[["Mon ami Julien habite à Grenoble, dans un grand quartier neuf.","Meu amigo Julien mora em Grenoble, num bairro novo e grande."],["Samedi, je suis allé chez lui pour la première fois.","Sábado fui à casa dele pela primeira vez."],["Tous les immeubles étaient blancs, avec les mêmes balcons.","Todos os prédios eram brancos, com as mesmas sacadas."],["Je lui ai téléphoné : “Je suis en bas, mais en bas de quoi ?”","Liguei para ele: “Estou aqui embaixo, mas embaixo de quê?”"]]},{"q":"Julien","f":[["C'est facile, Oswald : je vois la montagne de ma fenêtre.","É fácil, Oswald: da minha janela eu vejo a montanha."]]},{"f":[["À Grenoble, il y a une montagne au bout de chaque rue.","Em Grenoble tem uma montanha no fim de cada rua."],["J'ai tourné à gauche, puis à droite, puis encore à gauche.","Virei à esquerda, depois à direita, depois à esquerda de novo."],["J'ai vu la boulangerie trois fois.","Vi a padaria três vezes."],["La troisième fois, la vendeuse m'a fait un signe de la main.","Na terceira, a vendedora me deu um tchauzinho."],["Julien a changé de méthode.","Julien mudou de método."],["Il a ouvert la fenêtre et il a pris son accordéon.","Abriu a janela e pegou o acordeão."],["J'ai suivi la valse jusqu'au bâtiment F.","Segui a valsa até o bloco F."],["Au troisième étage, un voisin criait très fort.","No terceiro andar, um vizinho gritava muito alto."],["Au quatrième, mon ami jouait toujours.","No quarto, meu amigo continuava tocando."]]}],"palavras":[{"t":"immeubles","pt":"prédios"},{"t":"chaque","pt":"cada"},{"t":"vendeuse","pt":"vendedora"},{"t":"signe","pt":"aceno"},{"t":"suivi","pt":"segui"},{"t":"bâtiment","pt":"prédio, bloco"}],"perguntas":[{"tipo":"assunto","q":"Aonde Oswald foi no sábado?","o":["A uma padaria nova","A um concerto no parque","À casa de um amigo"],"c":2,"onde":1},{"tipo":"detalhe","q":"Por que a dica da montanha não ajuda?","o":["Vê-se montanha de toda parte","Está nublado nesse dia","A janela dá para os fundos"],"c":0,"onde":5},{"tipo":"conclusao","q":"Como Oswald acha o prédio no fim?","o":["Perguntando à vendedora","Seguindo a música do amigo","Contando as sacadas brancas"],"c":1,"onde":10}]},
-  {"id":"direcoes-a2-21","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"relato","titulo":"Tout droit jusqu'à la mer","titulo_pt":"Sempre reto até o mar","lugar":"Toulon","nomes":["Sébastien"],"vozes":{"dame":"f","marin":"m","Sébastien":"m"},"paragrafos":[{"f":[["À Toulon, Sébastien voulait voir la mer avant son train.","Em Toulon, Sébastien queria ver o mar antes do trem dele."],["Il a demandé le chemin à une dame avec un cabas plein de poireaux.","Ele perguntou o caminho a uma senhora com uma sacola cheia de alho-poró."]]},{"q":"dame","f":[["La mer ? Tout droit, toujours tout droit.","O mar? Reto, sempre reto."],["Vous ne pouvez pas vous tromper.","Não tem como errar."]]},{"f":[["Il a marché tout droit.","Ele andou reto."],["Il a traversé le marché et deux avenues.","Atravessou a feira e duas avenidas."],["Il sentait déjà le sel.","Já sentia o cheiro de sal."],["Au bout de la rue, il a trouvé une grande porte avec une barrière.","No fim da rua, encontrou um portão enorme com uma cancela."],["Un marin en uniforme lui a souri.","Um marinheiro de uniforme sorriu para ele."]]},{"q":"marin","f":[["C'est la base navale, monsieur.","Aqui é a base naval, senhor."],["La mer est derrière, mais elle n'est pas pour vous.","O mar fica atrás, mas não é para o senhor."]]},{"q":"Sébastien","f":[["Une dame m'a dit tout droit.","Uma senhora me disse para ir reto."]]},{"q":"marin","f":[["Avec des poireaux ?","Uma com alho-poró?"],["C'est ma tante.","É minha tia."],["Elle oublie toujours la base.","Ela sempre esquece a base."],["Tournez à droite, le port est à trois cents mètres.","Vire à direita, o porto fica a trezentos metros."]]}],"palavras":[{"t":"chemin","pt":"caminho"},{"t":"cabas","pt":"sacola"},{"t":"poireaux","pt":"alho-poró"},{"t":"tromper","pt":"errar"},{"t":"barrière","pt":"cancela"},{"t":"marin","pt":"marinheiro"}],"perguntas":[{"tipo":"assunto","q":"O que Sébastien queria fazer antes do trem?","o":["Ver o mar","Comprar verduras","Visitar um parente"],"c":0,"onde":0},{"tipo":"detalhe","q":"Onde o caminho reto termina?","o":["Numa estação de trem","Numa banca da feira","Num portão da marinha"],"c":2,"onde":7},{"tipo":"conclusao","q":"Como o marinheiro sabe quem deu a informação?","o":["Ela passou por ali antes","Ela é parente dele","Ele viu os dois conversando"],"c":1,"onde":14}]},
-  {"id":"direcoes-a2-22","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"mensagem","titulo":"La porte bleue","titulo_pt":"A porta azul","lugar":"Metz","nomes":["Catherine","Léandre"],"vozes":{},"paragrafos":[{"f":[["Salut Léandre,","Oi, Léandre,"],["Tu arrives à six heures, c'est bien ça ?","Você chega às seis, é isso?"],["Voici le chemin pour venir chez moi.","Aqui vai o caminho até a minha casa."],["Sors de la gare et ne regarde pas la tour trop longtemps.","Saia da estação e não fique olhando a torre por muito tempo."],["Elle est belle, mais il pleut.","Ela é bonita, mas está chovendo."],["Traverse la place et prends la grande rue en face.","Atravesse a praça e pegue a rua grande em frente."],["Marche dix minutes.","Ande dez minutos."],["Après la librairie, tourne à gauche.","Depois da livraria, vire à esquerda."],["Mon immeuble est à côté d'une boulangerie, avec une porte bleue.","Meu prédio fica ao lado de uma padaria e tem a porta azul."],["Le code est 4821 et j'habite au deuxième.","O código é 4821 e eu moro no segundo andar."],["La sonnette ne marche pas, frappe fort.","A campainha não funciona, bata com força."],["Bisous,","Beijos,"],["Catherine","Catherine"],["P.-S. : je viens de descendre.","P.S.: acabei de descer."],["La porte est verte depuis ce matin.","A porta está verde desde hoje cedo."],["Les peintres ne m'ont rien dit.","Os pintores não me avisaram nada."]]}],"palavras":[{"t":"tour","pt":"torre"},{"t":"librairie","pt":"livraria"},{"t":"à côté","pt":"ao lado"},{"t":"sonnette","pt":"campainha"},{"t":"frappe","pt":"bata"},{"t":"peintres","pt":"pintores"}],"perguntas":[{"tipo":"assunto","q":"Para que Catherine escreve?","o":["Para marcar um passeio pela torre","Para explicar como chegar à casa dela","Para pedir que ele compre pão"],"c":1,"onde":2},{"tipo":"detalhe","q":"Onde Léandre deve virar à esquerda?","o":["Depois da livraria","Antes da praça","Em frente à estação"],"c":0,"onde":7},{"tipo":"conclusao","q":"Que referência da mensagem já não vale?","o":["O código de entrada","O andar do apartamento","A cor da porta"],"c":2,"onde":14}]},
-  {"id":"direcoes-a2-23","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"instrucoes","titulo":"Pour venir à notre mariage","titulo_pt":"Para vir ao nosso casamento","lugar":"Poitiers","nomes":[],"vozes":{},"paragrafos":[{"f":[["Chers amis,","Queridos amigos,"],["La fête est samedi à la ferme des Tilleuls, près de Poitiers.","A festa é sábado na fazenda das Tílias, perto de Poitiers."],["Sortez de la ville par la route de Limoges.","Saiam da cidade pela estrada de Limoges."],["Après douze kilomètres, il y a un grand château d'eau.","Depois de doze quilômetros, tem uma caixa-d'água grande."],["Tournez à droite juste après.","Virem à direita logo depois."],["Continuez jusqu'à une petite église.","Sigam até uma igrejinha."],["Là, prenez le chemin de gauche, celui avec les ballons blancs.","Ali, peguem o caminho da esquerda, o dos balões brancos."],["La ferme est au bout, derrière les arbres.","A fazenda fica no fim, atrás das árvores."],["Vous pouvez laisser la voiture dans le pré.","Podem deixar o carro no pasto."],["Important : ne suivez pas votre téléphone après l'église.","Importante: não sigam o celular depois da igreja."],["Il montre un raccourci, mais c'est un champ.","Ele mostra um atalho, mas é um terreno de plantação."],["L'année dernière, le photographe de ma sœur l'a pris.","No ano passado, o fotógrafo da minha irmã pegou o tal atalho."],["Il a passé une heure avec les vaches.","Ele passou uma hora com as vacas."],["Les photos sont très réussies, mais il manque la mariée.","As fotos ficaram ótimas, só falta a noiva."]]}],"palavras":[{"t":"ferme","pt":"fazenda, sítio"},{"t":"château d'eau","pt":"caixa-d'água"},{"t":"pré","pt":"pasto"},{"t":"raccourci","pt":"atalho"},{"t":"champ","pt":"lavoura"},{"t":"mariée","pt":"noiva"}],"perguntas":[{"tipo":"assunto","q":"Para que servem estas instruções?","o":["Para visitar uma fazenda de leite","Para fotografar uma igreja antiga","Para chegar a uma festa de casamento"],"c":2,"onde":1},{"tipo":"detalhe","q":"Onde se deve virar à direita?","o":["Antes da igrejinha","Depois da caixa-d'água","No caminho dos balões"],"c":1,"onde":4},{"tipo":"conclusao","q":"Por que não se deve confiar no celular no fim?","o":["Ele manda para um campo errado","Ele fica sem sinal na igreja","Ele mostra a estrada de Limoges"],"c":0,"onde":12}]},
-  {"id":"direcoes-a2-24","nivel":"A2","tema":"cidade","capacidade":"direcoes","genero":"entrevista","titulo":"Le facteur et les adresses","titulo_pt":"O carteiro e os endereços","lugar":"Rouen","nomes":["Manuel"],"vozes":{"journaliste":"f","Manuel":"m"},"paragrafos":[{"f":[["Manuel est facteur à Rouen depuis vingt-deux ans.","Manuel é carteiro em Rouen há vinte e dois anos."]]},{"q":"journaliste","f":[["Les gens vous demandent souvent le chemin ?","As pessoas pedem muita informação para o senhor?"]]},{"q":"Manuel","f":[["Dix fois par jour.","Dez vezes por dia."],["Et ils expliquent aussi, c'est ça le problème.","E elas também explicam, esse é o problema."]]},{"q":"journaliste","f":[["Comment ça ?","Como assim?"]]},{"q":"Manuel","f":[["Hier, une dame m'a parlé d'une rue “après l'ancien cinéma”.","Ontem uma senhora me falou de uma rua “depois do antigo cinema”."],["Ce cinéma a fermé avant ma naissance.","Esse cinema fechou antes de eu nascer."],["Un autre m'a dit : “Tournez où il y avait le gros marronnier.”","Outro me disse: “Vire onde ficava o castanheiro grandão.”"]]},{"q":"journaliste","f":[["Et vous comprenez ?","E o senhor entende?"]]},{"q":"Manuel","f":[["Maintenant, oui.","Agora, sim."],["Au début, je répétais tout : à droite, puis en face, puis le pont ?","No começo eu repetia tudo: à direita, depois em frente, depois a ponte?"]]},{"q":"journaliste","f":[["Quel est votre conseil ?","Qual é o seu conselho?"]]},{"q":"Manuel","f":[["Donnez le nom de la rue et le numéro, c'est tout.","Diga o nome da rua e o número, só isso."]]},{"q":"journaliste","f":[["Très bien. Et pour aller à votre bureau de poste ?","Muito bem. E para ir à sua agência?"]]},{"q":"Manuel","f":[["Facile : vous tournez où dormait le gros chat roux.","Fácil: a senhora vira onde dormia o gato laranja gordo."]]}],"palavras":[{"t":"facteur","pt":"carteiro"},{"t":"ancien","pt":"antigo"},{"t":"marronnier","pt":"castanheiro"},{"t":"pont","pt":"ponte"},{"t":"conseil","pt":"conselho"},{"t":"roux","pt":"ruivo, laranja"}],"perguntas":[{"tipo":"assunto","q":"Qual é a profissão do Manuel?","o":["Motorista de táxi","Carteiro","Guia de museu"],"c":1,"onde":3},{"tipo":"detalhe","q":"O que há de errado com o “antigo cinema”?","o":["Ele já não existe há muito tempo","Ele fica do outro lado do rio","Ele mudou de nome no ano passado"],"c":0,"onde":6},{"tipo":"conclusao","q":"O que há de engraçado na última resposta?","o":["Ele não sabe onde trabalha","Ele manda a jornalista voltar amanhã","Ele faz o mesmo que criticou"],"c":2,"onde":14}]},
-  {"id":"transporte-a2-25","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"dialogo","titulo":"Le train de quatorze heures","titulo_pt":"O trem das duas","lugar":"Bordeaux","nomes":["Viviane"],"vozes":{"Viviane":"f","agent":"m"},"paragrafos":[{"q":"Viviane","f":[["Bonjour, j'ai un billet pour Paris, à quinze heures.","Bom dia, tenho uma passagem para Paris, às três da tarde."],["C'est quel quai ?","É em qual plataforma?"]]},{"q":"agent","f":[["Le quai n'est pas encore affiché, madame.","A plataforma ainda não apareceu no painel, senhora."],["Il est treize heures cinquante-huit.","Agora é uma e cinquenta e oito da tarde."]]},{"q":"Viviane","f":[["Je sais, je suis toujours en avance.","Eu sei, chego sempre cedo."],["Mon fils se marie demain et j'ai eu peur d'être en retard.","Meu filho casa amanhã e fiquei com medo de me atrasar."]]},{"q":"agent","f":[["Alors écoutez-moi.","Então escute."],["Le train de quatorze heures pour Paris a du retard.","O trem das duas para Paris está atrasado."],["Il est encore là, au quai 3.","Ele ainda está aqui, na plataforma 3."]]},{"q":"Viviane","f":[["Mais ce n'est pas mon train.","Mas esse não é o meu trem."]]},{"q":"agent","f":[["Il reste des places.","Tem lugar sobrando."],["Je peux changer votre billet, c'est gratuit.","Posso trocar sua passagem, é de graça."]]},{"q":"Viviane","f":[["Et il part quand ?","E ele sai quando?"]]},{"q":"agent","f":[["Dans deux minutes.","Daqui a dois minutos."]]},{"q":"Viviane","f":[["Deux minutes !","Dois minutos!"],["Et mon billet ?","E a minha passagem?"]]},{"q":"agent","f":[["Il est déjà dans votre téléphone.","Já está no seu celular."],["Courez, madame, et félicitations à votre fils !","Corra, senhora, e parabéns para o seu filho!"]]}],"palavras":[{"t":"billet","pt":"passagem"},{"t":"quai","pt":"plataforma"},{"t":"affiché","pt":"exibido"},{"t":"en retard","pt":"atrasado"},{"t":"courez","pt":"corra"}],"perguntas":[{"tipo":"assunto","q":"Para onde a Viviane vai?","o":["Para Paris","Para Bordeaux","Para Lyon"],"c":0,"onde":0},{"tipo":"detalhe","q":"Onde está o trem que se atrasou?","o":["Na oficina","Ainda em Paris","Na plataforma 3"],"c":2,"onde":8},{"tipo":"conclusao","q":"Como o atraso ajuda a Viviane?","o":["Ela ganha de volta o dinheiro da passagem","Ela embarca uma hora antes do previsto","Ela tem tempo de almoçar na estação"],"c":1,"onde":16}]},
-  {"id":"transporte-a2-26","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"dialogo","titulo":"Le même ticket","titulo_pt":"O mesmo bilhete","lugar":"Toulon","nomes":["Rachel"],"vozes":{"Rachel":"f","employé":"m"},"paragrafos":[{"q":"Rachel","f":[["Bonjour, pour aller à La Seyne, je prends quel bus ?","Bom dia, para ir a La Seyne eu pego qual ônibus?"]]},{"q":"employé","f":[["Vous avez le bus, et vous avez le bateau.","A senhora tem o ônibus e tem o barco."],["Le bus met quarante minutes, le bateau met vingt minutes.","O ônibus leva quarenta minutos, o barco leva vinte."]]},{"q":"Rachel","f":[["Le bateau doit coûter plus cher.","O barco deve ser mais caro."]]},{"q":"employé","f":[["C'est le même ticket.","É o mesmo bilhete."]]},{"q":"Rachel","f":[["Le même ?","O mesmo?"],["Et il bouge beaucoup ?","E balança muito?"]]},{"q":"employé","f":[["Moins que le bus, madame.","Menos que o ônibus, senhora."]]},{"q":"Rachel","f":[["J'ai un peu peur de l'eau.","Tenho um pouco de medo de água."],["Hier, dans mon bain, ça allait.","Ontem, na banheira, foi tudo bem."]]},{"q":"employé","f":[["La rade est calme ce matin.","A enseada está calma hoje cedo."],["Vous vous asseyez au milieu et vous ne regardez pas en bas.","A senhora se senta no meio e não olha para baixo."]]},{"q":"Rachel","f":[["D'accord, je prends le bateau et je ferme les yeux.","Está bem, pego o barco e fecho os olhos."],["Il part d'où ?","Ele sai de onde?"]]},{"q":"employé","f":[["Du quai en face. Mais ouvrez les yeux, madame.","Do cais em frente. Mas abra os olhos, senhora."],["À ce prix-là, c'est la seule croisière de la ville.","Por esse preço, é o único cruzeiro da cidade."]]}],"palavras":[{"t":"met","pt":"leva"},{"t":"bouge","pt":"balança"},{"t":"rade","pt":"enseada"},{"t":"milieu","pt":"meio"},{"t":"croisière","pt":"cruzeiro"}],"perguntas":[{"tipo":"assunto","q":"Aonde a Rachel quer ir?","o":["A uma praia de Lyon","Ao mercado do porto","A La Seyne"],"c":2,"onde":0},{"tipo":"detalhe","q":"O que o barco tem de vantagem?","o":["É mais rápido e custa o mesmo","É mais barato e passa mais vezes","É coberto e sai da porta dela"],"c":0,"onde":4},{"tipo":"conclusao","q":"Por que o funcionário chama a viagem de cruzeiro?","o":["O barco é enorme e tem restaurante","É um passeio de barco por preço de ônibus","A travessia dura a manhã inteira"],"c":1,"onde":15}]},
-  {"id":"transporte-a2-27","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"dialogo","titulo":"La soupe est prête","titulo_pt":"A sopa está pronta","lugar":"Metz","nomes":[],"vozes":{"passagère":"f","chauffeur":"m"},"paragrafos":[{"q":"passagère","f":[["Bonsoir, ce bus va à la gare ?","Boa noite, este ônibus vai para a estação?"]]},{"q":"chauffeur","f":[["Non, madame, il va au dépôt.","Não, senhora, vai para a garagem."],["Moi, j'ai fini ma journée.","Eu já encerrei o expediente."]]},{"q":"passagère","f":[["Mais sur le panneau, il y a “Gare” !","Mas no letreiro está escrito “Gare”!"]]},{"q":"chauffeur","f":[["Ah, pardon, j'ai oublié de le changer.","Ah, desculpe, esqueci de mudar."]]},{"q":"passagère","f":[["Mon train part à onze heures.","Meu trem sai às onze."],["Comment je fais ?","Como é que eu faço?"]]},{"q":"chauffeur","f":[["Prenez le 4, en face, à côté du kiosque.","Pegue o 4, do outro lado, ao lado da banca."],["Il arrive dans trois minutes.","Ele chega em três minutos."]]},{"q":"passagère","f":[["Il s'arrête devant la gare ?","Ele para na frente da estação?"]]},{"q":"chauffeur","f":[["Juste devant, c'est le cinquième arrêt.","Bem na frente, é o quinto ponto."],["Vous avez un ticket ?","A senhora tem bilhete?"]]},{"q":"passagère","f":[["Oui, je l'ai acheté ce matin.","Tenho, comprei hoje cedo."]]},{"q":"chauffeur","f":[["Parfait. Vous pouvez aussi me rendre un service ?","Perfeito. A senhora pode me fazer um favor?"],["C'est ma femme au volant du 4.","Quem está dirigindo o 4 é a minha mulher."],["Dites-lui que la soupe est prête à minuit, comme moi.","Diga a ela que a sopa fica pronta à meia-noite, igual a mim."]]}],"palavras":[{"t":"dépôt","pt":"garagem"},{"t":"panneau","pt":"letreiro"},{"t":"en face","pt":"do outro lado"},{"t":"kiosque","pt":"banca"},{"t":"volant","pt":"volante"}],"perguntas":[{"tipo":"assunto","q":"O que a passageira quer?","o":["Voltar para casa","Chegar à estação de trem","Encontrar a garagem"],"c":1,"onde":0},{"tipo":"detalhe","q":"O que ela deve fazer?","o":["Esperar o mesmo motorista voltar","Ir a pé até o quinto ponto","Pegar o ônibus 4 do outro lado"],"c":2,"onde":7},{"tipo":"conclusao","q":"Para quem vai o recado sobre a sopa?","o":["Para a mulher do motorista","Para a dona da banca","Para o chefe da garagem"],"c":0,"onde":14}]},
-  {"id":"transporte-a2-28","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"cena","titulo":"Place 34","titulo_pt":"Lugar 34","lugar":"Rouen","nomes":["Dominique"],"vozes":{"contrôleur":"m","Dominique":"m"},"paragrafos":[{"f":[["Dans le train Paris-Rouen, Dominique a deux billets.","No trem Paris-Rouen, Dominique tem duas passagens."],["Il est assis place 33.","Ele está sentado no lugar 33."],["Place 34, il y a une grande boîte noire avec des autocollants.","No lugar 34 há uma caixa preta grande, cheia de adesivos."],["Une dame arrive avec sa valise.","Uma senhora chega com uma mala."],["Elle demande : “Vous pouvez la mettre dans le couloir ?”","Ela pergunta: “O senhor pode pôr isso no corredor?”"],["Il répond non, très poliment.","Ele responde que não, com toda a educação."],["La dame n'est pas contente et elle appelle le contrôleur.","A senhora não gosta e chama o fiscal."]]},{"q":"contrôleur","f":[["Monsieur, les bagages ne voyagent pas sur les sièges.","Senhor, bagagem não viaja na poltrona."]]},{"q":"Dominique","f":[["Ce n'est pas un bagage.","Isso não é bagagem."],["C'est mon violoncelle, et il a son billet.","É o meu violoncelo, e ele tem passagem."]]},{"f":[["Le contrôleur lit le billet deux fois.","O fiscal lê a passagem duas vezes."],["Place 34, côté fenêtre, tarif normal.","Lugar 34, na janela, tarifa cheia."]]},{"q":"contrôleur","f":[["Il n'a pas de carte de réduction ?","Ele não tem carteirinha de desconto?"]]},{"q":"Dominique","f":[["Il est trop vieux, il a cent dix ans.","Ele é velho demais, tem cento e dez anos."]]},{"q":"contrôleur","f":[["Alors bon voyage à vous deux.","Então boa viagem para vocês dois."]]}],"palavras":[{"t":"autocollants","pt":"adesivos"},{"t":"couloir","pt":"corredor"},{"t":"sièges","pt":"poltronas"},{"t":"violoncelle","pt":"violoncelo"},{"t":"réduction","pt":"desconto"}],"perguntas":[{"tipo":"assunto","q":"Onde a cena acontece?","o":["Numa loja de instrumentos","Na fila de um concerto","Num trem para Rouen"],"c":2,"onde":0},{"tipo":"detalhe","q":"O que há dentro da caixa preta?","o":["Uma mala de roupas","Um violoncelo","Um cachorro pequeno"],"c":1,"onde":9},{"tipo":"conclusao","q":"Por que a caixa pode ficar na poltrona?","o":["Há uma passagem paga para ela","O vagão está quase vazio","O fiscal abre uma exceção por pena"],"c":0,"onde":11}]},
-  {"id":"transporte-a2-29","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"relato","titulo":"La confiture à trente euros","titulo_pt":"A geleia de trinta euros","lugar":"Bordeaux","nomes":["Oswald"],"vozes":{"Oswald":"m","agente":"f"},"paragrafos":[{"f":[["Oswald prenait l'avion à Bordeaux pour voir sa fille à Lisbonne.","Oswald ia pegar o avião em Bordeaux para ver a filha em Lisboa."],["Il avait seulement un petit sac à dos.","Ele levava só uma mochila pequena."],["Dedans, il y avait un grand pot de confiture de figues.","Dentro havia um pote grande de geleia de figo."],["Sa fille l'adore.","A filha dele adora."],["Au contrôle, une agente a sorti le pot.","No controle, uma agente tirou o pote."]]},{"q":"agente","f":[["C'est plus de cent millilitres, monsieur.","Passa de cem mililitros, senhor."],["Vous le laissez ici ou vous le mettez en soute.","O senhor deixa aqui ou despacha."]]},{"q":"Oswald","f":[["C'est de la confiture, pas du liquide !","É geleia, não é líquido!"]]},{"q":"agente","f":[["Pour nous, c'est pareil.","Para nós, é a mesma coisa."]]},{"f":[["Il a regardé le pot et il a pensé aux figues de son jardin.","Ele olhou o pote e pensou nos figos do quintal."],["Il est retourné à l'enregistrement, avec la longue file.","Voltou ao check-in, com aquela fila comprida."],["La soute coûtait trente euros.","Despachar custava trinta euros."],["Il a payé.","Ele pagou."],["À Lisbonne, sa fille a ouvert le pot au petit déjeuner.","Em Lisboa, a filha abriu o pote no café da manhã."],["Il lui a dit : “Doucement, c'est la confiture la plus chère de France.”","Ele disse a ela: “Devagar, essa é a geleia mais cara da França.”"]]}],"palavras":[{"t":"sac à dos","pt":"mochila"},{"t":"pot","pt":"pote"},{"t":"soute","pt":"porão do avião"},{"t":"pareil","pt":"igual"},{"t":"enregistrement","pt":"check-in"},{"t":"file","pt":"fila"}],"perguntas":[{"tipo":"assunto","q":"Por que Oswald viaja?","o":["Para visitar a filha","Para vender geleia","Para colher figos"],"c":0,"onde":0},{"tipo":"detalhe","q":"O que a agente diz sobre a geleia?","o":["Ela está fora da validade","Ela precisa de nota fiscal","Ela conta como líquido"],"c":2,"onde":8},{"tipo":"conclusao","q":"Por que a geleia ficou tão cara?","o":["Os figos subiram de preço","Ele pagou para despachá-la","Ele teve de comprar outro pote"],"c":1,"onde":14}]},
-  {"id":"transporte-a2-30","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"mensagem","titulo":"Ton voyage de vendredi","titulo_pt":"A sua viagem de sexta","lugar":"Grenoble","nomes":["Mathilde"],"vozes":{},"paragrafos":[{"f":[["Papa,","Pai,"],["J'ai regardé tes billets et je t'explique tout.","Olhei suas passagens e vou explicar tudo."],["Vendredi, tu prends le train de neuf heures douze à Nantes.","Sexta você pega o trem das nove e doze em Nantes."],["À Lyon, tu changes de train.","Em Lyon você troca de trem."],["Tu as vingt minutes, c'est largement assez.","Você tem vinte minutos, dá e sobra."],["Regarde le tableau : le quai change souvent.","Olhe o painel: a plataforma muda muito."],["Le train de Grenoble est plus petit et plus lent.","O trem de Grenoble é menor e mais lento."],["Assieds-toi à droite, tu vas voir les montagnes.","Sente do lado direito, você vai ver as montanhas."],["S'il te plaît, ne descends pas acheter un café pendant les arrêts.","Por favor, não desça nas paradas para comprar café."],["Je t'attends au bout du quai avec la voiture pas loin.","Te espero no fim da plataforma, com o carro ali perto."],["Dernière chose : pour le retour, tu as deux billets.","Última coisa: para a volta, você tem duas passagens."],["Un pour mardi à dix heures, l'autre aussi.","Uma para terça às dez, e a outra também."],["Tu as acheté le même deux fois !","Você comprou a mesma duas vezes!"],["Tu veux inviter quelqu'un à côté de toi ?","Quer convidar alguém para ir do seu lado?"],["Bisous,","Beijos,"],["Mathilde","Mathilde"]]}],"palavras":[{"t":"largement","pt":"com folga"},{"t":"tableau","pt":"painel"},{"t":"lent","pt":"lento"},{"t":"arrêts","pt":"paradas"},{"t":"retour","pt":"volta"},{"t":"quelqu'un","pt":"alguém"}],"perguntas":[{"tipo":"assunto","q":"Para que Mathilde escreve ao pai?","o":["Para cancelar a visita dele","Para pedir que venha de carro","Para explicar a viagem de trem"],"c":2,"onde":1},{"tipo":"detalhe","q":"Onde o pai precisa trocar de trem?","o":["Em Nantes","Em Lyon","Em Grenoble"],"c":1,"onde":3},{"tipo":"conclusao","q":"Que engano o pai cometeu?","o":["Pagou duas vezes a mesma volta","Comprou a ida para o dia errado","Marcou a volta antes da ida"],"c":0,"onde":12}]},
-  {"id":"transporte-a2-31","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"aviso","titulo":"Arrêt déplacé le samedi","titulo_pt":"Ponto muda aos sábados","lugar":"une petite ville","nomes":[],"vozes":{},"paragrafos":[{"f":[["Avis aux voyageurs de la ligne 3.","Aviso aos passageiros da linha 3."],["La place du village est en travaux jusqu'au 30 juin.","A praça da vila está em obras até 30 de junho."],["Le bus ne s'arrête plus devant la mairie.","O ônibus não para mais em frente à prefeitura."],["Le nouvel arrêt est devant l'école, à deux cents mètres.","O novo ponto é em frente à escola, a duzentos metros."],["Les horaires ne changent pas.","Os horários não mudam."],["Attention le samedi : c'est le jour du marché.","Atenção no sábado: é dia de feira."],["Ce jour-là, le bus passe derrière l'église.","Nesse dia, o ônibus passa atrás da igreja."],["Attendez près de la fontaine et faites signe au chauffeur.","Esperem perto da fonte e façam sinal ao motorista."],["Les billets sont en vente à bord, à un euro cinquante.","As passagens são vendidas no ônibus, por um euro e cinquenta."],["Les animaux achetés au marché voyagent dans une caisse fermée.","Animais comprados na feira viajam em caixa fechada."],["Les canards aussi.","Patos também."],["La semaine dernière, l'un d'eux est descendu avant son propriétaire.","Na semana passada, um deles desceu antes do dono."],["Merci de votre compréhension.","Agradecemos a compreensão."]]}],"palavras":[{"t":"voyageurs","pt":"passageiros"},{"t":"travaux","pt":"obras"},{"t":"mairie","pt":"prefeitura"},{"t":"fontaine","pt":"fonte"},{"t":"caisse","pt":"caixa"},{"t":"canards","pt":"patos"}],"perguntas":[{"tipo":"assunto","q":"Sobre o que é o aviso?","o":["Uma feira de animais na praça","Uma mudança no ponto do ônibus","Um aumento no preço da escola"],"c":1,"onde":0},{"tipo":"detalhe","q":"Fora do sábado, onde se pega o ônibus?","o":["Em frente à escola","Em frente à prefeitura","Atrás da igreja"],"c":0,"onde":3},{"tipo":"conclusao","q":"Por que o aviso fala de patos?","o":["Eles fecham a rua aos sábados","O motorista vende patos a bordo","Um deles andou solto no ônibus"],"c":2,"onde":10}]},
-  {"id":"transporte-a2-32","nivel":"A2","tema":"cidade","capacidade":"transporte","genero":"noticia","titulo":"Un cygne sur la voie du bus","titulo_pt":"Um cisne na faixa do ônibus","lugar":"Metz","nomes":[],"vozes":{},"paragrafos":[{"f":[["Hier matin, à Metz, un cygne a bloqué les bus pendant quarante minutes.","Ontem de manhã, em Metz, um cisne parou os ônibus por quarenta minutos."],["L'oiseau était assis au milieu de la voie, près de la rivière.","A ave estava sentada no meio da faixa, perto do rio."],["Le premier chauffeur a klaxonné.","O primeiro motorista buzinou."],["Le cygne l'a regardé et il n'a pas bougé.","O cisne olhou para ele e não se mexeu."],["Deux passagers sont descendus, avec un journal à la main.","Dois passageiros desceram, com um jornal na mão."],["Le cygne a ouvert les ailes, très grandes.","O cisne abriu as asas, enormes."],["Les deux passagers sont vite remontés.","Os dois subiram de volta correndo."],["Les gens étaient en train d'appeler leur travail.","As pessoas estavam ligando para o trabalho."],["“Mon chef ne me croit pas”, a dit une infirmière.","“Meu chefe não acredita em mim”, disse uma enfermeira."],["À neuf heures, un garçon de dix ans a ouvert son sac de pain.","Às nove, um menino de dez anos abriu um saco de pão."],["Il a marché jusqu'à la rivière, sans se presser.","Ele andou até o rio, sem pressa."],["Le cygne s'est levé et il l'a suivi.","O cisne se levantou e foi atrás dele."],["Le garçon est arrivé à l'école en retard, sans goûter, mais très fier.","O menino chegou atrasado à escola, sem lanche, mas todo orgulhoso."]]}],"palavras":[{"t":"cygne","pt":"cisne"},{"t":"voie","pt":"pista, faixa"},{"t":"klaxonné","pt":"buzinou"},{"t":"ailes","pt":"asas"},{"t":"infirmière","pt":"enfermeira"},{"t":"fier","pt":"orgulhoso"}],"perguntas":[{"tipo":"assunto","q":"O que parou os ônibus?","o":["Um cisne na pista","Uma obra na ponte","Uma greve de motoristas"],"c":0,"onde":0},{"tipo":"detalhe","q":"Por que os dois passageiros voltaram para o ônibus?","o":["Começou a chover muito forte","A ave abriu as asas para eles","O motorista ia dar a partida"],"c":1,"onde":6},{"tipo":"conclusao","q":"O que finalmente tirou o cisne dali?","o":["A buzina do segundo ônibus","O jornal de um passageiro","O pão levado por um menino"],"c":2,"onde":11}]}
+ {
+  "id": "direcoes-a2-17",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "La plus longue rue",
+  "titulo_pt": "A rua mais comprida",
+  "lugar": "Bordeaux",
+  "nomes": [
+   "Antoinette"
+  ],
+  "vozes": {
+   "Antoinette": "f",
+   "passant": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Antoinette",
+    "f": [
+     [
+      "Pardon, monsieur, je cherche la rue Sainte-Catherine.",
+      "Com licença, senhor, estou procurando a rue Sainte-Catherine."
+     ]
+    ]
+   },
+   {
+    "q": "passant",
+    "f": [
+     [
+      "La rue Sainte-Catherine ?",
+      "A rue Sainte-Catherine?"
+     ],
+     [
+      "Vous y êtes.",
+      "É esta aqui."
+     ]
+    ]
+   },
+   {
+    "q": "Antoinette",
+    "f": [
+     [
+      "Ah bon ?",
+      "Ah, é?"
+     ],
+     [
+      "Alors le numéro 200, c'est où ?",
+      "Então o número 200 fica onde?"
+     ]
+    ]
+   },
+   {
+    "q": "passant",
+    "f": [
+     [
+      "Aïe.",
+      "Ih."
+     ],
+     [
+      "Ici, c'est le numéro 8.",
+      "Aqui é o número 8."
+     ],
+     [
+      "La rue fait plus d'un kilomètre.",
+      "A rua tem mais de um quilômetro."
+     ]
+    ]
+   },
+   {
+    "q": "Antoinette",
+    "f": [
+     [
+      "Je dois continuer dans quel sens ?",
+      "Tenho que seguir para que lado?"
+     ]
+    ]
+   },
+   {
+    "q": "passant",
+    "f": [
+     [
+      "Tournez le dos au théâtre et marchez tout droit.",
+      "Vire as costas para o teatro e siga reto."
+     ],
+     [
+      "Au bout, il y a la place de la Victoire.",
+      "No fim tem a place de la Victoire."
+     ],
+     [
+      "Votre numéro est juste avant.",
+      "O seu número é logo antes."
+     ]
+    ]
+   },
+   {
+    "q": "Antoinette",
+    "f": [
+     [
+      "Donc je garde le théâtre derrière moi et je ne tourne jamais ?",
+      "Então deixo o teatro atrás de mim e não viro nunca?"
+     ]
+    ]
+   },
+   {
+    "q": "passant",
+    "f": [
+     [
+      "Exactement.",
+      "Exatamente."
+     ],
+     [
+      "Et ne regardez pas trop les vitrines.",
+      "E não olhe muito para as vitrines."
+     ],
+     [
+      "Ma femme est partie chercher du pain hier.",
+      "Minha mulher saiu ontem para comprar pão."
+     ],
+     [
+      "Elle est rentrée avec trois pulls.",
+      "Voltou com três blusas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "derrière",
+    "pt": "atrás de"
+   },
+   {
+    "t": "sens",
+    "pt": "sentido, lado"
+   },
+   {
+    "t": "dos",
+    "pt": "costas"
+   },
+   {
+    "t": "tout droit",
+    "pt": "reto"
+   },
+   {
+    "t": "au bout",
+    "pt": "no fim"
+   },
+   {
+    "t": "vitrines",
+    "pt": "vitrines"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Antoinette está procurando?",
+    "o": [
+     "Um número numa rua comprida",
+     "A entrada de um teatro",
+     "Uma padaria perto da praça"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Para chegar lá, como ela deve andar?",
+    "o": [
+     "Na direção do teatro, virando à esquerda",
+     "Pela praça, voltando pela mesma rua",
+     "Com o teatro atrás, sempre reto"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o homem diz “Aïe” quando ouve o número?",
+    "o": [
+     "A loja desse número fechou",
+     "Ela ainda tem muito que andar",
+     "Ela passou do lugar faz tempo"
+    ],
+    "c": 1,
+    "onde": 6
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-18",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "Trois pharmacies",
+  "titulo_pt": "Três farmácias",
+  "lugar": "Rouen",
+  "nomes": [],
+  "vozes": {
+   "jeune homme": "m",
+   "dame": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "jeune homme",
+    "f": [
+     [
+      "Excusez-moi, la poste, c'est loin ?",
+      "Com licença, o correio fica longe?"
+     ]
+    ]
+   },
+   {
+    "q": "dame",
+    "f": [
+     [
+      "Non, à cinq minutes.",
+      "Não, a cinco minutos."
+     ],
+     [
+      "Vous prenez la rue à gauche, puis vous passez devant la pharmacie.",
+      "Pegue a rua à esquerda e passe em frente à farmácia."
+     ],
+     [
+      "Après la pharmacie, c'est à droite.",
+      "Depois da farmácia, é à direita."
+     ]
+    ]
+   },
+   {
+    "q": "jeune homme",
+    "f": [
+     [
+      "D'accord : à gauche, la pharmacie, à droite.",
+      "Certo: à esquerda, farmácia, à direita."
+     ],
+     [
+      "Mais il y a une pharmacie juste ici.",
+      "Mas tem uma farmácia bem aqui."
+     ]
+    ]
+   },
+   {
+    "q": "dame",
+    "f": [
+     [
+      "Pas celle-ci.",
+      "Essa não."
+     ]
+    ]
+   },
+   {
+    "q": "jeune homme",
+    "f": [
+     [
+      "Et là-bas, la croix verte, c'est une autre ?",
+      "E lá adiante, aquela cruz verde, é outra?"
+     ]
+    ]
+   },
+   {
+    "q": "dame",
+    "f": [
+     [
+      "Ah oui, il y a trois pharmacies dans le quartier.",
+      "Ah, é, tem três farmácias no bairro."
+     ],
+     [
+      "La bonne, c'est la petite, avec une porte bleue.",
+      "A certa é a pequena, de porta azul."
+     ]
+    ]
+   },
+   {
+    "q": "jeune homme",
+    "f": [
+     [
+      "J'ai un colis à envoyer avant midi.",
+      "Tenho um pacote para mandar antes do meio-dia."
+     ],
+     [
+      "Il est déjà onze heures et demie.",
+      "Já são onze e meia."
+     ]
+    ]
+   },
+   {
+    "q": "dame",
+    "f": [
+     [
+      "Alors suivez-moi.",
+      "Então venha comigo."
+     ]
+    ]
+   },
+   {
+    "q": "jeune homme",
+    "f": [
+     [
+      "Vous allez aussi à la poste ?",
+      "A senhora também vai ao correio?"
+     ]
+    ]
+   },
+   {
+    "q": "dame",
+    "f": [
+     [
+      "Je travaille à la poste.",
+      "Eu trabalho no correio."
+     ],
+     [
+      "Je viens de finir ma pause, et c'est moi qui ai le tampon.",
+      "Acabei minha pausa, e quem carimba sou eu."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "loin",
+    "pt": "longe"
+   },
+   {
+    "t": "quartier",
+    "pt": "bairro"
+   },
+   {
+    "t": "colis",
+    "pt": "pacote"
+   },
+   {
+    "t": "suivez",
+    "pt": "sigam, venha com"
+   },
+   {
+    "t": "tampon",
+    "pt": "carimbo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o rapaz precisa fazer?",
+    "o": [
+     "Comprar um remédio na farmácia",
+     "Mandar um pacote pelo correio",
+     "Encontrar a parada do ônibus"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o caminho confunde o rapaz?",
+    "o": [
+     "As ruas estão sem placa",
+     "A mulher troca esquerda e direita",
+     "Há várias farmácias por perto"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a mulher manda segui-la?",
+    "o": [
+     "O trabalho dela é lá",
+     "Ela também tem um pacote",
+     "Ela mora ao lado do correio"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-19",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "dialogo",
+  "titulo": "Passez par en dessous",
+  "titulo_pt": "Vá por baixo",
+  "lugar": "Montréal",
+  "nomes": [
+   "Géraldine"
+  ],
+  "vozes": {
+   "Géraldine": "f",
+   "commis": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Géraldine",
+    "f": [
+     [
+      "Bonjour, le métro, c'est par où ?",
+      "Bom dia, o metrô é para que lado?"
+     ]
+    ]
+   },
+   {
+    "q": "commis",
+    "f": [
+     [
+      "C'est à deux coins de rue, madame.",
+      "É a duas esquinas, senhora."
+     ],
+     [
+      "Vous allez où ?",
+      "A senhora vai aonde?"
+     ]
+    ]
+   },
+   {
+    "q": "Géraldine",
+    "f": [
+     [
+      "Au musée, près de la station Peel.",
+      "Ao museu, perto da estação Peel."
+     ],
+     [
+      "J'ai regardé la carte, mais mon téléphone est mort de froid.",
+      "Olhei o mapa, mas meu celular morreu de frio."
+     ]
+    ]
+   },
+   {
+    "q": "commis",
+    "f": [
+     [
+      "Normal, il fait moins vingt-cinq.",
+      "Normal, está fazendo vinte e cinco abaixo de zero."
+     ],
+     [
+      "Ne sortez pas tout de suite.",
+      "Não saia agora."
+     ],
+     [
+      "À côté du dépanneur, il y a une porte grise.",
+      "Do lado do mercadinho tem uma porta cinza."
+     ],
+     [
+      "Elle donne sur le couloir souterrain.",
+      "Ela dá para o corredor subterrâneo."
+     ]
+    ]
+   },
+   {
+    "q": "Géraldine",
+    "f": [
+     [
+      "Sous la rue ?",
+      "Por baixo da rua?"
+     ]
+    ]
+   },
+   {
+    "q": "commis",
+    "f": [
+     [
+      "Oui. Vous descendez, vous tournez à droite et vous suivez les panneaux orange.",
+      "É. A senhora desce, vira à direita e segue as placas laranja."
+     ]
+    ]
+   },
+   {
+    "q": "Géraldine",
+    "f": [
+     [
+      "Je descends, à droite, les panneaux orange.",
+      "Desço, à direita, placas laranja."
+     ],
+     [
+      "Et le métro est au bout ?",
+      "E o metrô fica no fim?"
+     ]
+    ]
+   },
+   {
+    "q": "commis",
+    "f": [
+     [
+      "Oui, sans un seul pas dehors.",
+      "Fica, sem dar um passo na rua."
+     ],
+     [
+      "L'hiver, je connais des gens avec un manteau très léger.",
+      "No inverno, conheço gente com um casaco bem fininho."
+     ],
+     [
+      "Ils habitent en haut et ils travaillent en bas.",
+      "Eles moram em cima e trabalham embaixo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "coins de rue",
+    "pt": "esquinas"
+   },
+   {
+    "t": "dépanneur",
+    "pt": "mercadinho"
+   },
+   {
+    "t": "souterrain",
+    "pt": "subterrâneo"
+   },
+   {
+    "t": "panneaux",
+    "pt": "placas"
+   },
+   {
+    "t": "dehors",
+    "pt": "do lado de fora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Géraldine quer saber?",
+    "o": [
+     "Como chegar ao metrô",
+     "Onde consertar o celular",
+     "A que horas abre o museu"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por onde o atendente manda ela ir?",
+    "o": [
+     "Pela calçada até a segunda esquina",
+     "Por uma porta ao lado do mercadinho",
+     "Por um ônibus em frente ao museu"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que algumas pessoas usam casaco leve no inverno?",
+    "o": [
+     "Já se acostumaram com o frio",
+     "Só saem de casa no verão",
+     "Quase não precisam ir para a rua"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-20",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "relato",
+  "titulo": "Cherche l'accordéon",
+  "titulo_pt": "Procure o acordeão",
+  "lugar": "Grenoble",
+  "nomes": [
+   "Oswald",
+   "Julien"
+  ],
+  "vozes": {
+   "Julien": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mon ami Julien habite à Grenoble, dans un grand quartier neuf.",
+      "Meu amigo Julien mora em Grenoble, num bairro novo e grande."
+     ],
+     [
+      "Samedi, je suis allé chez lui pour la première fois.",
+      "Sábado fui à casa dele pela primeira vez."
+     ],
+     [
+      "Tous les immeubles étaient blancs, avec les mêmes balcons.",
+      "Todos os prédios eram brancos, com as mesmas sacadas."
+     ],
+     [
+      "Je lui ai téléphoné : “Je suis en bas, mais en bas de quoi ?”",
+      "Liguei para ele: “Estou aqui embaixo, mas embaixo de quê?”"
+     ]
+    ]
+   },
+   {
+    "q": "Julien",
+    "f": [
+     [
+      "C'est facile, Oswald : je vois la montagne de ma fenêtre.",
+      "É fácil, Oswald: da minha janela eu vejo a montanha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "À Grenoble, il y a une montagne au bout de chaque rue.",
+      "Em Grenoble tem uma montanha no fim de cada rua."
+     ],
+     [
+      "J'ai tourné à gauche, puis à droite, puis encore à gauche.",
+      "Virei à esquerda, depois à direita, depois à esquerda de novo."
+     ],
+     [
+      "J'ai vu la boulangerie trois fois.",
+      "Vi a padaria três vezes."
+     ],
+     [
+      "La troisième fois, la vendeuse m'a fait un signe de la main.",
+      "Na terceira, a vendedora me deu um tchauzinho."
+     ],
+     [
+      "Julien a changé de méthode.",
+      "Julien mudou de método."
+     ],
+     [
+      "Il a ouvert la fenêtre et il a pris son accordéon.",
+      "Abriu a janela e pegou o acordeão."
+     ],
+     [
+      "J'ai suivi la valse jusqu'au bâtiment F.",
+      "Segui a valsa até o bloco F."
+     ],
+     [
+      "Au troisième étage, un voisin criait très fort.",
+      "No terceiro andar, um vizinho gritava muito alto."
+     ],
+     [
+      "Au quatrième, mon ami jouait toujours.",
+      "No quarto, meu amigo continuava tocando."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "immeubles",
+    "pt": "prédios"
+   },
+   {
+    "t": "chaque",
+    "pt": "cada"
+   },
+   {
+    "t": "vendeuse",
+    "pt": "vendedora"
+   },
+   {
+    "t": "signe",
+    "pt": "aceno"
+   },
+   {
+    "t": "suivi",
+    "pt": "segui"
+   },
+   {
+    "t": "bâtiment",
+    "pt": "prédio, bloco"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Aonde Oswald foi no sábado?",
+    "o": [
+     "A uma padaria nova",
+     "A um concerto no parque",
+     "À casa de um amigo"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que a dica da montanha não ajuda?",
+    "o": [
+     "Vê-se montanha de toda parte",
+     "Está nublado nesse dia",
+     "A janela dá para os fundos"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como Oswald acha o prédio no fim?",
+    "o": [
+     "Perguntando à vendedora",
+     "Seguindo a música do amigo",
+     "Contando as sacadas brancas"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-21",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "relato",
+  "titulo": "Tout droit jusqu'à la mer",
+  "titulo_pt": "Sempre reto até o mar",
+  "lugar": "Toulon",
+  "nomes": [
+   "Sébastien"
+  ],
+  "vozes": {
+   "dame": "f",
+   "marin": "m",
+   "Sébastien": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À Toulon, Sébastien voulait voir la mer avant son train.",
+      "Em Toulon, Sébastien queria ver o mar antes do trem dele."
+     ],
+     [
+      "Il a demandé le chemin à une dame avec un cabas plein de poireaux.",
+      "Ele perguntou o caminho a uma senhora com uma sacola cheia de alho-poró."
+     ]
+    ]
+   },
+   {
+    "q": "dame",
+    "f": [
+     [
+      "La mer ? Tout droit, toujours tout droit.",
+      "O mar? Reto, sempre reto."
+     ],
+     [
+      "Vous ne pouvez pas vous tromper.",
+      "Não tem como errar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il a marché tout droit.",
+      "Ele andou reto."
+     ],
+     [
+      "Il a traversé le marché et deux avenues.",
+      "Atravessou a feira e duas avenidas."
+     ],
+     [
+      "Il sentait déjà le sel.",
+      "Já sentia o cheiro de sal."
+     ],
+     [
+      "Au bout de la rue, il a trouvé une grande porte avec une barrière.",
+      "No fim da rua, encontrou um portão enorme com uma cancela."
+     ],
+     [
+      "Un marin en uniforme lui a souri.",
+      "Um marinheiro de uniforme sorriu para ele."
+     ]
+    ]
+   },
+   {
+    "q": "marin",
+    "f": [
+     [
+      "C'est la base navale, monsieur.",
+      "Aqui é a base naval, senhor."
+     ],
+     [
+      "La mer est derrière, mais elle n'est pas pour vous.",
+      "O mar fica atrás, mas não é para o senhor."
+     ]
+    ]
+   },
+   {
+    "q": "Sébastien",
+    "f": [
+     [
+      "Une dame m'a dit tout droit.",
+      "Uma senhora me disse para ir reto."
+     ]
+    ]
+   },
+   {
+    "q": "marin",
+    "f": [
+     [
+      "Avec des poireaux ?",
+      "Uma com alho-poró?"
+     ],
+     [
+      "C'est ma tante.",
+      "É minha tia."
+     ],
+     [
+      "Elle oublie toujours la base.",
+      "Ela sempre esquece a base."
+     ],
+     [
+      "Tournez à droite, le port est à trois cents mètres.",
+      "Vire à direita, o porto fica a trezentos metros."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "chemin",
+    "pt": "caminho"
+   },
+   {
+    "t": "cabas",
+    "pt": "sacola"
+   },
+   {
+    "t": "poireaux",
+    "pt": "alho-poró"
+   },
+   {
+    "t": "tromper",
+    "pt": "errar"
+   },
+   {
+    "t": "barrière",
+    "pt": "cancela"
+   },
+   {
+    "t": "marin",
+    "pt": "marinheiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Sébastien queria fazer antes do trem?",
+    "o": [
+     "Ver o mar",
+     "Comprar verduras",
+     "Visitar um parente"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o caminho reto termina?",
+    "o": [
+     "Numa estação de trem",
+     "Numa banca da feira",
+     "Num portão da marinha"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o marinheiro sabe quem deu a informação?",
+    "o": [
+     "Ela passou por ali antes",
+     "Ela é parente dele",
+     "Ele viu os dois conversando"
+    ],
+    "c": 1,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-22",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "mensagem",
+  "titulo": "La porte bleue",
+  "titulo_pt": "A porta azul",
+  "lugar": "Metz",
+  "nomes": [
+   "Catherine",
+   "Léandre"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Léandre,",
+      "Oi, Léandre,"
+     ],
+     [
+      "Tu arrives à six heures, c'est bien ça ?",
+      "Você chega às seis, é isso?"
+     ],
+     [
+      "Voici le chemin pour venir chez moi.",
+      "Aqui vai o caminho até a minha casa."
+     ],
+     [
+      "Sors de la gare et ne regarde pas la tour trop longtemps.",
+      "Saia da estação e não fique olhando a torre por muito tempo."
+     ],
+     [
+      "Elle est belle, mais il pleut.",
+      "Ela é bonita, mas está chovendo."
+     ],
+     [
+      "Traverse la place et prends la grande rue en face.",
+      "Atravesse a praça e pegue a rua grande em frente."
+     ],
+     [
+      "Marche dix minutes.",
+      "Ande dez minutos."
+     ],
+     [
+      "Après la librairie, tourne à gauche.",
+      "Depois da livraria, vire à esquerda."
+     ],
+     [
+      "Mon immeuble est à côté d'une boulangerie, avec une porte bleue.",
+      "Meu prédio fica ao lado de uma padaria e tem a porta azul."
+     ],
+     [
+      "Le code est 4821 et j'habite au deuxième.",
+      "O código é 4821 e eu moro no segundo andar."
+     ],
+     [
+      "La sonnette ne marche pas, frappe fort.",
+      "A campainha não funciona, bata com força."
+     ],
+     [
+      "Bisous,",
+      "Beijos,"
+     ],
+     [
+      "Catherine",
+      "Catherine"
+     ],
+     [
+      "P.-S. : je viens de descendre.",
+      "P.S.: acabei de descer."
+     ],
+     [
+      "La porte est verte depuis ce matin.",
+      "A porta está verde desde hoje cedo."
+     ],
+     [
+      "Les peintres ne m'ont rien dit.",
+      "Os pintores não me avisaram nada."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "tour",
+    "pt": "torre"
+   },
+   {
+    "t": "librairie",
+    "pt": "livraria"
+   },
+   {
+    "t": "à côté",
+    "pt": "ao lado"
+   },
+   {
+    "t": "sonnette",
+    "pt": "campainha"
+   },
+   {
+    "t": "frappe",
+    "pt": "bata"
+   },
+   {
+    "t": "peintres",
+    "pt": "pintores"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Catherine escreve?",
+    "o": [
+     "Para marcar um passeio pela torre",
+     "Para explicar como chegar à casa dela",
+     "Para pedir que ele compre pão"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde Léandre deve virar à esquerda?",
+    "o": [
+     "Depois da livraria",
+     "Antes da praça",
+     "Em frente à estação"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que referência da mensagem já não vale?",
+    "o": [
+     "O código de entrada",
+     "O andar do apartamento",
+     "A cor da porta"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-23",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "instrucoes",
+  "titulo": "Pour venir à notre mariage",
+  "titulo_pt": "Para vir ao nosso casamento",
+  "lugar": "Poitiers",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chers amis,",
+      "Queridos amigos,"
+     ],
+     [
+      "La fête est samedi à la ferme des Tilleuls, près de Poitiers.",
+      "A festa é sábado na fazenda das Tílias, perto de Poitiers."
+     ],
+     [
+      "Sortez de la ville par la route de Limoges.",
+      "Saiam da cidade pela estrada de Limoges."
+     ],
+     [
+      "Après douze kilomètres, il y a un grand château d'eau.",
+      "Depois de doze quilômetros, tem uma caixa-d'água grande."
+     ],
+     [
+      "Tournez à droite juste après.",
+      "Virem à direita logo depois."
+     ],
+     [
+      "Continuez jusqu'à une petite église.",
+      "Sigam até uma igrejinha."
+     ],
+     [
+      "Là, prenez le chemin de gauche, celui avec les ballons blancs.",
+      "Ali, peguem o caminho da esquerda, o dos balões brancos."
+     ],
+     [
+      "La ferme est au bout, derrière les arbres.",
+      "A fazenda fica no fim, atrás das árvores."
+     ],
+     [
+      "Vous pouvez laisser la voiture dans le pré.",
+      "Podem deixar o carro no pasto."
+     ],
+     [
+      "Important : ne suivez pas votre téléphone après l'église.",
+      "Importante: não sigam o celular depois da igreja."
+     ],
+     [
+      "Il montre un raccourci, mais c'est un champ.",
+      "Ele mostra um atalho, mas é um terreno de plantação."
+     ],
+     [
+      "L'année dernière, le photographe de ma sœur l'a pris.",
+      "No ano passado, o fotógrafo da minha irmã pegou o tal atalho."
+     ],
+     [
+      "Il a passé une heure avec les vaches.",
+      "Ele passou uma hora com as vacas."
+     ],
+     [
+      "Les photos sont très réussies, mais il manque la mariée.",
+      "As fotos ficaram ótimas, só falta a noiva."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ferme",
+    "pt": "fazenda, sítio"
+   },
+   {
+    "t": "château d'eau",
+    "pt": "caixa-d'água"
+   },
+   {
+    "t": "pré",
+    "pt": "pasto"
+   },
+   {
+    "t": "raccourci",
+    "pt": "atalho"
+   },
+   {
+    "t": "champ",
+    "pt": "lavoura"
+   },
+   {
+    "t": "mariée",
+    "pt": "noiva"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que servem estas instruções?",
+    "o": [
+     "Para visitar uma fazenda de leite",
+     "Para fotografar uma igreja antiga",
+     "Para chegar a uma festa de casamento"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde se deve virar à direita?",
+    "o": [
+     "Antes da igrejinha",
+     "Depois da caixa-d'água",
+     "No caminho dos balões"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que não se deve confiar no celular no fim?",
+    "o": [
+     "Ele manda para um campo errado",
+     "Ele fica sem sinal na igreja",
+     "Ele mostra a estrada de Limoges"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "direcoes-a2-24",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "direcoes",
+  "genero": "entrevista",
+  "titulo": "Le facteur et les adresses",
+  "titulo_pt": "O carteiro e os endereços",
+  "lugar": "Rouen",
+  "nomes": [
+   "Manuel"
+  ],
+  "vozes": {
+   "journaliste": "f",
+   "Manuel": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Manuel est facteur à Rouen depuis vingt-deux ans.",
+      "Manuel é carteiro em Rouen há vinte e dois anos."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Les gens vous demandent souvent le chemin ?",
+      "As pessoas pedem muita informação para o senhor?"
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "Dix fois par jour.",
+      "Dez vezes por dia."
+     ],
+     [
+      "Et ils expliquent aussi, c'est ça le problème.",
+      "E elas também explicam, esse é o problema."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Comment ça ?",
+      "Como assim?"
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "Hier, une dame m'a parlé d'une rue “après l'ancien cinéma”.",
+      "Ontem uma senhora me falou de uma rua “depois do antigo cinema”."
+     ],
+     [
+      "Ce cinéma a fermé avant ma naissance.",
+      "Esse cinema fechou antes de eu nascer."
+     ],
+     [
+      "Un autre m'a dit : “Tournez là où il y avait le gros marronnier.”",
+      "Outro me disse: “Vire onde ficava o castanheiro grandão.”"
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et vous comprenez ?",
+      "E o senhor entende?"
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "Maintenant, oui.",
+      "Agora, sim."
+     ],
+     [
+      "Au début, je répétais tout : à droite, puis en face, puis le pont ?",
+      "No começo eu repetia tudo: à direita, depois em frente, depois a ponte?"
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Quel est votre conseil ?",
+      "Qual é o seu conselho?"
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "Donnez le nom de la rue et le numéro, c'est tout.",
+      "Diga o nome da rua e o número, só isso."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Très bien. Et pour aller à votre bureau de poste ?",
+      "Muito bem. E para ir à sua agência?"
+     ]
+    ]
+   },
+   {
+    "q": "Manuel",
+    "f": [
+     [
+      "Facile : vous tournez là où dormait le gros chat roux.",
+      "Fácil: a senhora vira onde dormia o gato laranja gordo."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "facteur",
+    "pt": "carteiro"
+   },
+   {
+    "t": "ancien",
+    "pt": "antigo"
+   },
+   {
+    "t": "marronnier",
+    "pt": "castanheiro"
+   },
+   {
+    "t": "pont",
+    "pt": "ponte"
+   },
+   {
+    "t": "conseil",
+    "pt": "conselho"
+   },
+   {
+    "t": "roux",
+    "pt": "ruivo, laranja"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a profissão do Manuel?",
+    "o": [
+     "Motorista de táxi",
+     "Carteiro",
+     "Guia de museu"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há de errado com o “antigo cinema”?",
+    "o": [
+     "Ele já não existe há muito tempo",
+     "Ele fica do outro lado do rio",
+     "Ele mudou de nome no ano passado"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que há de engraçado na última resposta?",
+    "o": [
+     "Ele não sabe onde trabalha",
+     "Ele manda a jornalista voltar amanhã",
+     "Ele faz o mesmo que criticou"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-25",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "Le train de quatorze heures",
+  "titulo_pt": "O trem das duas",
+  "lugar": "Bordeaux",
+  "nomes": [
+   "Viviane"
+  ],
+  "vozes": {
+   "Viviane": "f",
+   "agent": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Bonjour, j'ai un billet pour Paris, à quinze heures.",
+      "Bom dia, tenho uma passagem para Paris, às três da tarde."
+     ],
+     [
+      "C'est quel quai ?",
+      "É em qual plataforma?"
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Le quai n'est pas encore affiché, madame.",
+      "A plataforma ainda não apareceu no painel, senhora."
+     ],
+     [
+      "Il est treize heures cinquante-huit.",
+      "Agora é uma e cinquenta e oito da tarde."
+     ]
+    ]
+   },
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Je sais, je suis toujours en avance.",
+      "Eu sei, chego sempre cedo."
+     ],
+     [
+      "Mon fils se marie demain et j'ai eu peur d'être en retard.",
+      "Meu filho casa amanhã e fiquei com medo de me atrasar."
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Alors écoutez-moi.",
+      "Então escute."
+     ],
+     [
+      "Le train de quatorze heures pour Paris a du retard.",
+      "O trem das duas para Paris está atrasado."
+     ],
+     [
+      "Il est encore là, au quai 3.",
+      "Ele ainda está aqui, na plataforma 3."
+     ]
+    ]
+   },
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Mais ce n'est pas mon train.",
+      "Mas esse não é o meu trem."
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Il reste des places.",
+      "Tem lugar sobrando."
+     ],
+     [
+      "Je peux changer votre billet, c'est gratuit.",
+      "Posso trocar sua passagem, é de graça."
+     ]
+    ]
+   },
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Et il part quand ?",
+      "E ele sai quando?"
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Dans deux minutes.",
+      "Daqui a dois minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Viviane",
+    "f": [
+     [
+      "Deux minutes !",
+      "Dois minutos!"
+     ],
+     [
+      "Et mon billet ?",
+      "E a minha passagem?"
+     ]
+    ]
+   },
+   {
+    "q": "agent",
+    "f": [
+     [
+      "Il est déjà dans votre téléphone.",
+      "Já está no seu celular."
+     ],
+     [
+      "Courez, madame, et félicitations à votre fils !",
+      "Corra, senhora, e parabéns para o seu filho!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "billet",
+    "pt": "passagem"
+   },
+   {
+    "t": "quai",
+    "pt": "plataforma"
+   },
+   {
+    "t": "affiché",
+    "pt": "exibido"
+   },
+   {
+    "t": "en retard",
+    "pt": "atrasado"
+   },
+   {
+    "t": "courez",
+    "pt": "corra"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para onde a Viviane vai?",
+    "o": [
+     "Para Paris",
+     "Para Bordeaux",
+     "Para Lyon"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde está o trem que se atrasou?",
+    "o": [
+     "Na oficina",
+     "Ainda em Paris",
+     "Na plataforma 3"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como o atraso ajuda a Viviane?",
+    "o": [
+     "Ela ganha de volta o dinheiro da passagem",
+     "Ela embarca uma hora antes do previsto",
+     "Ela tem tempo de almoçar na estação"
+    ],
+    "c": 1,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-26",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "Le même ticket",
+  "titulo_pt": "O mesmo bilhete",
+  "lugar": "Toulon",
+  "nomes": [
+   "Rachel"
+  ],
+  "vozes": {
+   "Rachel": "f",
+   "employé": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Rachel",
+    "f": [
+     [
+      "Bonjour, pour aller à La Seyne, je prends quel bus ?",
+      "Bom dia, para ir a La Seyne eu pego qual ônibus?"
+     ]
+    ]
+   },
+   {
+    "q": "employé",
+    "f": [
+     [
+      "Vous avez le bus, et vous avez le bateau.",
+      "A senhora tem o ônibus e tem o barco."
+     ],
+     [
+      "Le bus met quarante minutes, le bateau met vingt minutes.",
+      "O ônibus leva quarenta minutos, o barco leva vinte."
+     ]
+    ]
+   },
+   {
+    "q": "Rachel",
+    "f": [
+     [
+      "Le bateau doit coûter plus cher.",
+      "O barco deve ser mais caro."
+     ]
+    ]
+   },
+   {
+    "q": "employé",
+    "f": [
+     [
+      "C'est le même ticket.",
+      "É o mesmo bilhete."
+     ]
+    ]
+   },
+   {
+    "q": "Rachel",
+    "f": [
+     [
+      "Le même ?",
+      "O mesmo?"
+     ],
+     [
+      "Et il bouge beaucoup ?",
+      "E balança muito?"
+     ]
+    ]
+   },
+   {
+    "q": "employé",
+    "f": [
+     [
+      "Moins que le bus, madame.",
+      "Menos que o ônibus, senhora."
+     ]
+    ]
+   },
+   {
+    "q": "Rachel",
+    "f": [
+     [
+      "J'ai un peu peur de l'eau.",
+      "Tenho um pouco de medo de água."
+     ],
+     [
+      "Hier, dans mon bain, ça allait.",
+      "Ontem, na banheira, foi tudo bem."
+     ]
+    ]
+   },
+   {
+    "q": "employé",
+    "f": [
+     [
+      "La rade est calme ce matin.",
+      "A enseada está calma hoje cedo."
+     ],
+     [
+      "Vous vous asseyez au milieu et vous ne regardez pas en bas.",
+      "A senhora se senta no meio e não olha para baixo."
+     ]
+    ]
+   },
+   {
+    "q": "Rachel",
+    "f": [
+     [
+      "D'accord, je prends le bateau et je ferme les yeux.",
+      "Está bem, pego o barco e fecho os olhos."
+     ],
+     [
+      "Il part d'où ?",
+      "Ele sai de onde?"
+     ]
+    ]
+   },
+   {
+    "q": "employé",
+    "f": [
+     [
+      "Du quai en face. Mais ouvrez les yeux, madame.",
+      "Do cais em frente. Mas abra os olhos, senhora."
+     ],
+     [
+      "À ce prix-là, c'est la seule croisière de la ville.",
+      "Por esse preço, é o único cruzeiro da cidade."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "met",
+    "pt": "leva"
+   },
+   {
+    "t": "bouge",
+    "pt": "balança"
+   },
+   {
+    "t": "rade",
+    "pt": "enseada"
+   },
+   {
+    "t": "milieu",
+    "pt": "meio"
+   },
+   {
+    "t": "croisière",
+    "pt": "cruzeiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Aonde a Rachel quer ir?",
+    "o": [
+     "A uma praia de Lyon",
+     "Ao mercado do porto",
+     "A La Seyne"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o barco tem de vantagem?",
+    "o": [
+     "É mais rápido e custa o mesmo",
+     "É mais barato e passa mais vezes",
+     "É coberto e sai da porta dela"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o funcionário chama a viagem de cruzeiro?",
+    "o": [
+     "O barco é enorme e tem restaurante",
+     "É um passeio de barco por preço de ônibus",
+     "A travessia dura a manhã inteira"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-27",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "dialogo",
+  "titulo": "La soupe est prête",
+  "titulo_pt": "A sopa está pronta",
+  "lugar": "Metz",
+  "nomes": [],
+  "vozes": {
+   "passagère": "f",
+   "chauffeur": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "passagère",
+    "f": [
+     [
+      "Bonsoir, ce bus va à la gare ?",
+      "Boa noite, este ônibus vai para a estação?"
+     ]
+    ]
+   },
+   {
+    "q": "chauffeur",
+    "f": [
+     [
+      "Non, madame, il va au dépôt.",
+      "Não, senhora, vai para a garagem."
+     ],
+     [
+      "Moi, j'ai fini ma journée.",
+      "Eu já encerrei o expediente."
+     ]
+    ]
+   },
+   {
+    "q": "passagère",
+    "f": [
+     [
+      "Mais sur le panneau, il y a “Gare” !",
+      "Mas no letreiro está escrito “Gare”!"
+     ]
+    ]
+   },
+   {
+    "q": "chauffeur",
+    "f": [
+     [
+      "Ah, pardon, j'ai oublié de le changer.",
+      "Ah, desculpe, esqueci de mudar."
+     ]
+    ]
+   },
+   {
+    "q": "passagère",
+    "f": [
+     [
+      "Mon train part à onze heures.",
+      "Meu trem sai às onze."
+     ],
+     [
+      "Comment je fais ?",
+      "Como é que eu faço?"
+     ]
+    ]
+   },
+   {
+    "q": "chauffeur",
+    "f": [
+     [
+      "Prenez le 4, en face, à côté du kiosque.",
+      "Pegue o 4, do outro lado, ao lado da banca."
+     ],
+     [
+      "Il arrive dans trois minutes.",
+      "Ele chega em três minutos."
+     ]
+    ]
+   },
+   {
+    "q": "passagère",
+    "f": [
+     [
+      "Il s'arrête devant la gare ?",
+      "Ele para na frente da estação?"
+     ]
+    ]
+   },
+   {
+    "q": "chauffeur",
+    "f": [
+     [
+      "Juste devant, c'est le cinquième arrêt.",
+      "Bem na frente, é o quinto ponto."
+     ],
+     [
+      "Vous avez un ticket ?",
+      "A senhora tem bilhete?"
+     ]
+    ]
+   },
+   {
+    "q": "passagère",
+    "f": [
+     [
+      "Oui, je l'ai acheté ce matin.",
+      "Tenho, comprei hoje cedo."
+     ]
+    ]
+   },
+   {
+    "q": "chauffeur",
+    "f": [
+     [
+      "Parfait. Vous pouvez aussi me rendre un service ?",
+      "Perfeito. A senhora pode me fazer um favor?"
+     ],
+     [
+      "C'est ma femme au volant du 4.",
+      "Quem está dirigindo o 4 é a minha mulher."
+     ],
+     [
+      "Dites-lui que la soupe est prête à minuit, comme moi.",
+      "Diga a ela que a sopa fica pronta à meia-noite, igual a mim."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "dépôt",
+    "pt": "garagem"
+   },
+   {
+    "t": "panneau",
+    "pt": "letreiro"
+   },
+   {
+    "t": "en face",
+    "pt": "do outro lado"
+   },
+   {
+    "t": "kiosque",
+    "pt": "banca"
+   },
+   {
+    "t": "volant",
+    "pt": "volante"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a passageira quer?",
+    "o": [
+     "Voltar para casa",
+     "Chegar à estação de trem",
+     "Encontrar a garagem"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela deve fazer?",
+    "o": [
+     "Esperar o mesmo motorista voltar",
+     "Ir a pé até o quinto ponto",
+     "Pegar o ônibus 4 do outro lado"
+    ],
+    "c": 2,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Para quem vai o recado sobre a sopa?",
+    "o": [
+     "Para a mulher do motorista",
+     "Para a dona da banca",
+     "Para o chefe da garagem"
+    ],
+    "c": 0,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-28",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "cena",
+  "titulo": "Place 34",
+  "titulo_pt": "Lugar 34",
+  "lugar": "Rouen",
+  "nomes": [
+   "Dominique"
+  ],
+  "vozes": {
+   "contrôleur": "m",
+   "Dominique": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Dans le train Paris-Rouen, Dominique a deux billets.",
+      "No trem Paris-Rouen, Dominique tem duas passagens."
+     ],
+     [
+      "Il est assis place 33.",
+      "Ele está sentado no lugar 33."
+     ],
+     [
+      "Place 34, il y a une grande boîte noire avec des autocollants.",
+      "No lugar 34 há uma caixa preta grande, cheia de adesivos."
+     ],
+     [
+      "Une dame arrive avec sa valise.",
+      "Uma senhora chega com uma mala."
+     ],
+     [
+      "Elle demande : “Vous pouvez la mettre dans le couloir ?”",
+      "Ela pergunta: “O senhor pode pôr isso no corredor?”"
+     ],
+     [
+      "Il répond non, très poliment.",
+      "Ele responde que não, com toda a educação."
+     ],
+     [
+      "La dame n'est pas contente et elle appelle le contrôleur.",
+      "A senhora não gosta e chama o fiscal."
+     ]
+    ]
+   },
+   {
+    "q": "contrôleur",
+    "f": [
+     [
+      "Monsieur, les bagages ne voyagent pas sur les sièges.",
+      "Senhor, bagagem não viaja na poltrona."
+     ]
+    ]
+   },
+   {
+    "q": "Dominique",
+    "f": [
+     [
+      "Ce n'est pas un bagage.",
+      "Isso não é bagagem."
+     ],
+     [
+      "C'est mon violoncelle, et il a son billet.",
+      "É o meu violoncelo, e ele tem passagem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le contrôleur lit le billet deux fois.",
+      "O fiscal lê a passagem duas vezes."
+     ],
+     [
+      "Place 34, côté fenêtre, tarif normal.",
+      "Lugar 34, na janela, tarifa cheia."
+     ]
+    ]
+   },
+   {
+    "q": "contrôleur",
+    "f": [
+     [
+      "Il n'a pas de carte de réduction ?",
+      "Ele não tem carteirinha de desconto?"
+     ]
+    ]
+   },
+   {
+    "q": "Dominique",
+    "f": [
+     [
+      "Il est trop vieux, il a cent dix ans.",
+      "Ele é velho demais, tem cento e dez anos."
+     ]
+    ]
+   },
+   {
+    "q": "contrôleur",
+    "f": [
+     [
+      "Alors bon voyage à vous deux.",
+      "Então boa viagem para vocês dois."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "autocollants",
+    "pt": "adesivos"
+   },
+   {
+    "t": "couloir",
+    "pt": "corredor"
+   },
+   {
+    "t": "sièges",
+    "pt": "poltronas"
+   },
+   {
+    "t": "violoncelle",
+    "pt": "violoncelo"
+   },
+   {
+    "t": "réduction",
+    "pt": "desconto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde a cena acontece?",
+    "o": [
+     "Numa loja de instrumentos",
+     "Na fila de um concerto",
+     "Num trem para Rouen"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há dentro da caixa preta?",
+    "o": [
+     "Uma mala de roupas",
+     "Um violoncelo",
+     "Um cachorro pequeno"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a caixa pode ficar na poltrona?",
+    "o": [
+     "Há uma passagem paga para ela",
+     "O vagão está quase vazio",
+     "O fiscal abre uma exceção por pena"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-29",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "relato",
+  "titulo": "La confiture à trente euros",
+  "titulo_pt": "A geleia de trinta euros",
+  "lugar": "Bordeaux",
+  "nomes": [
+   "Oswald"
+  ],
+  "vozes": {
+   "Oswald": "m",
+   "agente": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Oswald prenait l'avion à Bordeaux pour voir sa fille à Lisbonne.",
+      "Oswald ia pegar o avião em Bordeaux para ver a filha em Lisboa."
+     ],
+     [
+      "Il avait seulement un petit sac à dos.",
+      "Ele levava só uma mochila pequena."
+     ],
+     [
+      "Dedans, il y avait un grand pot de confiture de figues.",
+      "Dentro havia um pote grande de geleia de figo."
+     ],
+     [
+      "Sa fille l'adore.",
+      "A filha dele adora."
+     ],
+     [
+      "Au contrôle, une agente a sorti le pot.",
+      "No controle, uma agente tirou o pote."
+     ]
+    ]
+   },
+   {
+    "q": "agente",
+    "f": [
+     [
+      "C'est plus de cent millilitres, monsieur.",
+      "Passa de cem mililitros, senhor."
+     ],
+     [
+      "Vous le laissez ici ou vous le mettez en soute.",
+      "O senhor deixa aqui ou despacha."
+     ]
+    ]
+   },
+   {
+    "q": "Oswald",
+    "f": [
+     [
+      "C'est de la confiture, pas du liquide !",
+      "É geleia, não é líquido!"
+     ]
+    ]
+   },
+   {
+    "q": "agente",
+    "f": [
+     [
+      "Pour nous, c'est pareil.",
+      "Para nós, é a mesma coisa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il a regardé le pot et il a pensé aux figues de son jardin.",
+      "Ele olhou o pote e pensou nos figos do quintal."
+     ],
+     [
+      "Il est retourné à l'enregistrement, avec la longue file.",
+      "Voltou ao check-in, com aquela fila comprida."
+     ],
+     [
+      "La soute coûtait trente euros.",
+      "Despachar custava trinta euros."
+     ],
+     [
+      "Il a payé.",
+      "Ele pagou."
+     ],
+     [
+      "À Lisbonne, sa fille a ouvert le pot au petit déjeuner.",
+      "Em Lisboa, a filha abriu o pote no café da manhã."
+     ],
+     [
+      "Il lui a dit : “Doucement, c'est la confiture la plus chère de France.”",
+      "Ele disse a ela: “Devagar, essa é a geleia mais cara da França.”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sac à dos",
+    "pt": "mochila"
+   },
+   {
+    "t": "pot",
+    "pt": "pote"
+   },
+   {
+    "t": "soute",
+    "pt": "porão do avião"
+   },
+   {
+    "t": "pareil",
+    "pt": "igual"
+   },
+   {
+    "t": "enregistrement",
+    "pt": "check-in"
+   },
+   {
+    "t": "file",
+    "pt": "fila"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Oswald viaja?",
+    "o": [
+     "Para visitar a filha",
+     "Para vender geleia",
+     "Para colher figos"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que a agente diz sobre a geleia?",
+    "o": [
+     "Ela está fora da validade",
+     "Ela precisa de nota fiscal",
+     "Ela conta como líquido"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a geleia ficou tão cara?",
+    "o": [
+     "Os figos subiram de preço",
+     "Ele pagou para despachá-la",
+     "Ele teve de comprar outro pote"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-30",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "mensagem",
+  "titulo": "Ton voyage de vendredi",
+  "titulo_pt": "A sua viagem de sexta",
+  "lugar": "Grenoble",
+  "nomes": [
+   "Mathilde"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Papa,",
+      "Pai,"
+     ],
+     [
+      "J'ai regardé tes billets et je t'explique tout.",
+      "Olhei suas passagens e vou explicar tudo."
+     ],
+     [
+      "Vendredi, tu prends le train de neuf heures douze à Nantes.",
+      "Sexta você pega o trem das nove e doze em Nantes."
+     ],
+     [
+      "À Lyon, tu changes de train.",
+      "Em Lyon você troca de trem."
+     ],
+     [
+      "Tu as vingt minutes, c'est largement assez.",
+      "Você tem vinte minutos, dá e sobra."
+     ],
+     [
+      "Regarde le tableau : le quai change souvent.",
+      "Olhe o painel: a plataforma muda muito."
+     ],
+     [
+      "Le train de Grenoble est plus petit et plus lent.",
+      "O trem de Grenoble é menor e mais lento."
+     ],
+     [
+      "Assieds-toi à droite, tu vas voir les montagnes.",
+      "Sente do lado direito, você vai ver as montanhas."
+     ],
+     [
+      "S'il te plaît, ne descends pas acheter un café pendant les arrêts.",
+      "Por favor, não desça nas paradas para comprar café."
+     ],
+     [
+      "Je t'attends au bout du quai avec la voiture pas loin.",
+      "Te espero no fim da plataforma, com o carro ali perto."
+     ],
+     [
+      "Dernière chose : pour le retour, tu as deux billets.",
+      "Última coisa: para a volta, você tem duas passagens."
+     ],
+     [
+      "Un pour mardi à dix heures, l'autre aussi.",
+      "Uma para terça às dez, e a outra também."
+     ],
+     [
+      "Tu as acheté le même deux fois !",
+      "Você comprou a mesma duas vezes!"
+     ],
+     [
+      "Tu veux inviter quelqu'un à côté de toi ?",
+      "Quer convidar alguém para ir do seu lado?"
+     ],
+     [
+      "Bisous,",
+      "Beijos,"
+     ],
+     [
+      "Mathilde",
+      "Mathilde"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "largement",
+    "pt": "com folga"
+   },
+   {
+    "t": "tableau",
+    "pt": "painel"
+   },
+   {
+    "t": "lent",
+    "pt": "lento"
+   },
+   {
+    "t": "arrêts",
+    "pt": "paradas"
+   },
+   {
+    "t": "retour",
+    "pt": "volta"
+   },
+   {
+    "t": "quelqu'un",
+    "pt": "alguém"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Mathilde escreve ao pai?",
+    "o": [
+     "Para cancelar a visita dele",
+     "Para pedir que venha de carro",
+     "Para explicar a viagem de trem"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o pai precisa trocar de trem?",
+    "o": [
+     "Em Nantes",
+     "Em Lyon",
+     "Em Grenoble"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que engano o pai cometeu?",
+    "o": [
+     "Pagou duas vezes a mesma volta",
+     "Comprou a ida para o dia errado",
+     "Marcou a volta antes da ida"
+    ],
+    "c": 0,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-31",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "aviso",
+  "titulo": "Arrêt déplacé le samedi",
+  "titulo_pt": "Ponto muda aos sábados",
+  "lugar": "une petite ville",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Avis aux voyageurs de la ligne 3.",
+      "Aviso aos passageiros da linha 3."
+     ],
+     [
+      "La place du village est en travaux jusqu'au 30 juin.",
+      "A praça da vila está em obras até 30 de junho."
+     ],
+     [
+      "Le bus ne s'arrête plus devant la mairie.",
+      "O ônibus não para mais em frente à prefeitura."
+     ],
+     [
+      "Le nouvel arrêt est devant l'école, à deux cents mètres.",
+      "O novo ponto é em frente à escola, a duzentos metros."
+     ],
+     [
+      "Les horaires ne changent pas.",
+      "Os horários não mudam."
+     ],
+     [
+      "Attention le samedi : c'est le jour du marché.",
+      "Atenção no sábado: é dia de feira."
+     ],
+     [
+      "Ce jour-là, le bus passe derrière l'église.",
+      "Nesse dia, o ônibus passa atrás da igreja."
+     ],
+     [
+      "Attendez près de la fontaine et faites signe au chauffeur.",
+      "Esperem perto da fonte e façam sinal ao motorista."
+     ],
+     [
+      "Les billets sont en vente à bord, à un euro cinquante.",
+      "As passagens são vendidas no ônibus, por um euro e cinquenta."
+     ],
+     [
+      "Les animaux achetés au marché voyagent dans une caisse fermée.",
+      "Animais comprados na feira viajam em caixa fechada."
+     ],
+     [
+      "Les canards aussi.",
+      "Patos também."
+     ],
+     [
+      "La semaine dernière, l'un d'eux est descendu avant son propriétaire.",
+      "Na semana passada, um deles desceu antes do dono."
+     ],
+     [
+      "Merci de votre compréhension.",
+      "Agradecemos a compreensão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "voyageurs",
+    "pt": "passageiros"
+   },
+   {
+    "t": "travaux",
+    "pt": "obras"
+   },
+   {
+    "t": "mairie",
+    "pt": "prefeitura"
+   },
+   {
+    "t": "fontaine",
+    "pt": "fonte"
+   },
+   {
+    "t": "caisse",
+    "pt": "caixa"
+   },
+   {
+    "t": "canards",
+    "pt": "patos"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que é o aviso?",
+    "o": [
+     "Uma feira de animais na praça",
+     "Uma mudança no ponto do ônibus",
+     "Um aumento no preço da escola"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Fora do sábado, onde se pega o ônibus?",
+    "o": [
+     "Em frente à escola",
+     "Em frente à prefeitura",
+     "Atrás da igreja"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o aviso fala de patos?",
+    "o": [
+     "Eles fecham a rua aos sábados",
+     "O motorista vende patos a bordo",
+     "Um deles andou solto no ônibus"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "transporte-a2-32",
+  "nivel": "A2",
+  "tema": "cidade",
+  "capacidade": "transporte",
+  "genero": "noticia",
+  "titulo": "Un cygne sur la voie du bus",
+  "titulo_pt": "Um cisne na faixa do ônibus",
+  "lugar": "Metz",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hier matin, à Metz, un cygne a bloqué les bus pendant quarante minutes.",
+      "Ontem de manhã, em Metz, um cisne parou os ônibus por quarenta minutos."
+     ],
+     [
+      "L'oiseau était assis au milieu de la voie, près de la rivière.",
+      "A ave estava sentada no meio da faixa, perto do rio."
+     ],
+     [
+      "Le premier chauffeur a klaxonné.",
+      "O primeiro motorista buzinou."
+     ],
+     [
+      "Le cygne l'a regardé et il n'a pas bougé.",
+      "O cisne olhou para ele e não se mexeu."
+     ],
+     [
+      "Deux passagers sont descendus, avec un journal à la main.",
+      "Dois passageiros desceram, com um jornal na mão."
+     ],
+     [
+      "Le cygne a ouvert les ailes, très grandes.",
+      "O cisne abriu as asas, enormes."
+     ],
+     [
+      "Les deux passagers sont vite remontés.",
+      "Os dois subiram de volta correndo."
+     ],
+     [
+      "Les gens étaient en train d'appeler leur travail.",
+      "As pessoas estavam ligando para o trabalho."
+     ],
+     [
+      "“Mon chef ne me croit pas”, a dit une infirmière.",
+      "“Meu chefe não acredita em mim”, disse uma enfermeira."
+     ],
+     [
+      "À neuf heures, un garçon de dix ans a ouvert son sac de pain.",
+      "Às nove, um menino de dez anos abriu um saco de pão."
+     ],
+     [
+      "Il a marché jusqu'à la rivière, sans se presser.",
+      "Ele andou até o rio, sem pressa."
+     ],
+     [
+      "Le cygne s'est levé et il l'a suivi.",
+      "O cisne se levantou e foi atrás dele."
+     ],
+     [
+      "Le garçon est arrivé à l'école en retard, sans goûter, mais très fier.",
+      "O menino chegou atrasado à escola, sem lanche, mas todo orgulhoso."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "cygne",
+    "pt": "cisne"
+   },
+   {
+    "t": "voie",
+    "pt": "pista, faixa"
+   },
+   {
+    "t": "klaxonné",
+    "pt": "buzinou"
+   },
+   {
+    "t": "ailes",
+    "pt": "asas"
+   },
+   {
+    "t": "infirmière",
+    "pt": "enfermeira"
+   },
+   {
+    "t": "fier",
+    "pt": "orgulhoso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que parou os ônibus?",
+    "o": [
+     "Um cisne na pista",
+     "Uma obra na ponte",
+     "Uma greve de motoristas"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que os dois passageiros voltaram para o ônibus?",
+    "o": [
+     "Começou a chover muito forte",
+     "A ave abriu as asas para eles",
+     "O motorista ia dar a partida"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que finalmente tirou o cisne dali?",
+    "o": [
+     "A buzina do segundo ônibus",
+     "O jornal de um passageiro",
+     "O pão levado por um menino"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ }
 ]

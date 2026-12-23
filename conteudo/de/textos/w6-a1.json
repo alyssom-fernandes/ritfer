@@ -1,0 +1,322 @@
+[
+  {
+    "id": "nao-entendi-a1-01", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "dialogo",
+    "titulo": "Senf oder kein Senf", "titulo_pt": "Mostarda ou nada", "lugar": "Erfurt", "nomes": ["Bastian"],
+    "vozes": { "Verkäufer": "m", "Bastian": "m" },
+    "paragrafos": [
+      { "f": [["Bastian steht auf dem Domplatz.", "Bastian está na praça da catedral."], ["Es riecht nach Bratwurst.", "Tem cheiro de salsicha na brasa."]] },
+      { "q": "Bastian", "f": [["Eine Bratwurst, bitte.", "Uma salsicha, por favor."]] },
+      { "q": "Verkäufer", "f": [["Mitoderohne?", "Comousem?"]] },
+      { "q": "Bastian", "f": [["Entschuldigung, ich verstehe nicht.", "Desculpa, não entendi."], ["Noch einmal, bitte.", "Mais uma vez, por favor."]] },
+      { "q": "Verkäufer", "f": [["Mit Senf oder ohne Senf?", "Com mostarda ou sem mostarda?"]] },
+      { "q": "Bastian", "f": [["Ist der Senf scharf?", "A mostarda é ardida?"]] },
+      { "q": "Verkäufer", "f": [["Ein bisschen.", "Um pouco."]] },
+      { "q": "Bastian", "f": [["Dann ohne, bitte.", "Então sem, por favor."]] },
+      { "f": [["Der Verkäufer lacht und nimmt den Senf.", "O vendedor ri e pega a mostarda."]] },
+      { "q": "Verkäufer", "f": [["Sie sind in Erfurt.", "O senhor está em Erfurt."], ["Hier heißt das: mit!", "Aqui é com!"]] }
+    ],
+    "palavras": [{ "t": "riecht", "pt": "cheira" }, { "t": "Senf", "pt": "mostarda" }, { "t": "ohne", "pt": "sem" }, { "t": "scharf", "pt": "ardida" }, { "t": "Verkäufer", "pt": "vendedor" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Bastian está fazendo?", "o": ["Visitando uma igreja", "Comprando uma salsicha", "Vendendo mostarda"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "Como é a mostarda?", "o": ["Muito doce", "Bem fria", "Um pouco ardida"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "O que o vendedor faz com o pedido de Bastian?", "o": ["Não obedece e usa a mostarda", "Tira a mostarda da salsicha", "Cobra a mostarda à parte"], "c": 0, "onde": 10 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-02", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "dialogo",
+    "titulo": "Ein langes Wort", "titulo_pt": "Uma palavra comprida", "lugar": "Lübeck", "nomes": ["Thea"],
+    "vozes": { "Kassierer": "m", "Thea": "f" },
+    "paragrafos": [
+      { "f": [["Thea möchte das Museum im Holstentor sehen.", "Thea quer ver o museu dentro do Holstentor."]] },
+      { "q": "Kassierer", "f": [["Haben Sie eine Ermäßigung?", "A senhora tem desconto?"]] },
+      { "q": "Thea", "f": [["Wie bitte?", "Como?"], ["Bitte sprechen Sie langsam.", "Fale devagar, por favor."]] },
+      { "q": "Kassierer", "f": [["Er-mä-ßi-gung.", "Des-con-to."]] },
+      { "q": "Thea", "f": [["Und was heißt das?", "E o que quer dizer isso?"]] },
+      { "q": "Kassierer", "f": [["Sie bezahlen weniger.", "A senhora paga menos."], ["Zum Beispiel als Studentin.", "Por exemplo, como estudante."]] },
+      { "q": "Thea", "f": [["Ich bin keine Studentin.", "Não sou estudante."], ["Ich bin siebenundsechzig.", "Tenho sessenta e sete anos."]] },
+      { "q": "Kassierer", "f": [["Über fünfundsechzig?", "Mais de sessenta e cinco?"], ["Dann gilt das auch für Sie!", "Então vale para a senhora também!"]] },
+      { "f": [["Thea bezahlt drei Euro weniger.", "Thea paga três euros a menos."], ["Sie schreibt das Wort auf die Karte.", "Ela anota a palavra no ingresso."]] },
+      { "q": "Thea", "f": [["Dieses Wort brauche ich noch oft.", "Ainda vou precisar muito dessa palavra."]] }
+    ],
+    "palavras": [{ "t": "Ermäßigung", "pt": "desconto" }, { "t": "langsam", "pt": "devagar" }, { "t": "weniger", "pt": "menos" }, { "t": "Karte", "pt": "ingresso" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde Thea está?", "o": ["Na bilheteria de um museu", "Numa sala de aula", "Numa livraria"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Quanto ela economiza?", "o": ["Sete euros", "Três euros", "Cinco euros"], "c": 1, "onde": 12 },
+      { "tipo": "conclusao", "q": "Por que ela paga menos?", "o": ["Porque estuda na cidade", "Porque o museu vai fechar", "Por causa da idade dela"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-03", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "dialogo",
+    "titulo": "Fünfzehn oder fünfzig", "titulo_pt": "Quinze ou cinquenta", "lugar": "Konstanz", "nomes": ["Murat"],
+    "vozes": { "Murat": "m", "Frau": "f" },
+    "paragrafos": [
+      { "f": [["Murat will mit dem Schiff nach Meersburg.", "Murat quer ir de barco até Meersburg."], ["Am Hafen ist es windig.", "Está ventando no cais."]] },
+      { "q": "Murat", "f": [["Wann kommt das Schiff?", "Quando o barco chega?"]] },
+      { "q": "Frau", "f": [["In fünfzehn Minuten.", "Daqui a quinze minutos."]] },
+      { "q": "Murat", "f": [["Fünfzig Minuten?", "Cinquenta minutos?"], ["So lange?", "Tudo isso?"]] },
+      { "q": "Frau", "f": [["Nein, fünfzehn!", "Não, quinze!"], ["Eins und fünf.", "Um e cinco."]] },
+      { "q": "Murat", "f": [["Entschuldigung, der Wind ist so laut.", "Desculpa, o vento está fazendo muito barulho."], ["Habe ich noch Zeit für ein Eis?", "Ainda dá tempo de tomar um sorvete?"]] },
+      { "q": "Frau", "f": [["Ja, aber nur für ein kleines.", "Dá, mas só um pequeno."]] },
+      { "f": [["Murat kauft ein großes Eis mit drei Kugeln.", "Murat compra um sorvete grande, de três bolas."], ["Da hupt das Schiff.", "Aí o barco apita."], ["Murat läuft, und das Eis läuft auch.", "Murat corre, e o sorvete escorre."]] }
+    ],
+    "palavras": [{ "t": "Schiff", "pt": "barco" }, { "t": "Hafen", "pt": "cais" }, { "t": "laut", "pt": "barulhento" }, { "t": "Kugeln", "pt": "bolas" }, { "t": "hupt", "pt": "apita" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Murat está esperando?", "o": ["Um ônibus", "Um trem", "Um barco"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "Em quanto tempo ele chega?", "o": ["Em quinze minutos", "Em cinquenta minutos", "Em cinco minutos"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "Que problema Murat tem no fim?", "o": ["O sorvete acabou na sorveteria", "Precisa correr com um sorvete derretendo", "Perdeu o bilhete por causa do vento"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-04", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "cena",
+    "titulo": "Die Riesenschuhe", "titulo_pt": "Os sapatos gigantes", "lugar": "Potsdam", "nomes": ["Hannes"],
+    "vozes": { "Frau": "f", "Hannes": "m" },
+    "paragrafos": [
+      { "f": [["Hannes besucht ein altes Schloss in Potsdam.", "Hannes visita um palácio antigo em Potsdam."], ["Der Boden ist aus Marmor und Holz.", "O piso é de mármore e madeira."]] },
+      { "q": "Frau", "f": [["Pantoffeln, bitte!", "Chinelos, por favor!"]] },
+      { "q": "Hannes", "f": [["Wie bitte?", "Como é?"], ["Ich verstehe das Wort nicht.", "Não entendo essa palavra."]] },
+      { "f": [["Die Frau zeigt auf seine Schuhe.", "A mulher aponta para os sapatos dele."], ["Dann zeigt sie auf eine große Kiste.", "Depois aponta para uma caixa grande."], ["Da liegen riesige Pantoffeln aus Filz.", "Lá estão uns chinelões de feltro."]] },
+      { "q": "Hannes", "f": [["Über die Schuhe?", "Por cima dos sapatos?"]] },
+      { "q": "Frau", "f": [["Genau.", "Isso mesmo."]] },
+      { "f": [["Hannes zieht sie an.", "Hannes calça os chinelos."], ["Er geht nicht, er fährt wie auf Eis.", "Ele não anda, desliza como no gelo."]] },
+      { "q": "Frau", "f": [["Langsam!", "Devagar!"]] },
+      { "f": [["Dieses Mal versteht Hannes sofort.", "Desta vez Hannes entende na hora."]] }
+    ],
+    "palavras": [{ "t": "Pantoffeln", "pt": "chinelos" }, { "t": "Boden", "pt": "piso" }, { "t": "Kiste", "pt": "caixa" }, { "t": "Filz", "pt": "feltro" }, { "t": "sofort", "pt": "na hora" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde Hannes está?", "o": ["Numa loja de sapatos", "Num palácio antigo", "Numa pista de gelo"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Onde estão os chinelos?", "o": ["Debaixo de um banco", "Na mochila da mulher", "Numa caixa grande"], "c": 2, "onde": 7 },
+      { "tipo": "conclusao", "q": "Por que a mulher pede calma no fim?", "o": ["Hannes está deslizando pelo piso", "Hannes está falando depressa demais", "Hannes quer sair sem pagar"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-05", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "relato",
+    "titulo": "Der Weg zum Schloss", "titulo_pt": "O caminho do castelo", "lugar": "Heidelberg", "nomes": ["Rosa"],
+    "vozes": { "Rosa": "f" },
+    "paragrafos": [
+      { "q": "Rosa", "f": [["Ich heiße Rosa und bin in Heidelberg.", "Meu nome é Rosa e estou em Heidelberg."], ["Ich will zum Schloss.", "Quero ir ao castelo."], ["Ich frage einen alten Mann.", "Pergunto a um senhor."], ["Er spricht sehr schnell.", "Ele fala muito rápido."], ["Ich verstehe nur „links“ und „Kirche“.", "Só entendo “esquerda” e “igreja”."], ["„Langsam, bitte“, sage ich.", "“Devagar, por favor”, digo."], ["Er spricht langsamer, aber viel länger.", "Ele fala mais devagar, mas por muito mais tempo."], ["Er erzählt auch von seiner Frau.", "Ele também fala da mulher dele."], ["„Entschuldigung, wo ist jetzt das Schloss?“", "“Desculpe, e onde fica o castelo?”"], ["Der Mann denkt kurz nach.", "O homem pensa um pouco."], ["Dann zeigt er nach oben.", "Depois aponta para cima."], ["Da fährt eine kleine Bahn den Berg hinauf.", "Lá vai um trenzinho subindo o morro."], ["„Nicht fragen“, sagt er.", "“Não pergunte”, diz ele."], ["„Einsteigen!“", "“Embarque!”"]] }
+    ],
+    "palavras": [{ "t": "Schloss", "pt": "castelo" }, { "t": "links", "pt": "esquerda" }, { "t": "oben", "pt": "cima" }, { "t": "Berg", "pt": "morro" }, { "t": "Einsteigen", "pt": "embarcar" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Rosa quer?", "o": ["Encontrar a mulher do senhor", "Visitar uma igreja", "Chegar ao castelo"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que ela entende da primeira explicação?", "o": ["Só duas palavras", "O caminho inteiro", "Nada, nem uma palavra"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "Como o problema se resolve?", "o": ["O senhor desenha um mapa", "O senhor mostra um transporte que sobe até lá", "Rosa volta para a igreja"], "c": 1, "onde": 11 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-06", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "mensagem",
+    "titulo": "Immer Ja", "titulo_pt": "Sempre sim", "lugar": "cidade pequena", "nomes": ["Nils", "Eva"],
+    "vozes": { "Nils": "m" },
+    "paragrafos": [
+      { "q": "Nils", "f": [["Hallo Eva!", "Oi, Eva!"], ["Mein Zimmer hier ist schön.", "Meu quarto aqui é bonito."], ["Die Wirtin ist nett, aber sie redet viel.", "A dona da pensão é simpática, mas fala muito."], ["Sie hat einen starken Dialekt.", "Ela tem um sotaque forte."], ["Ich verstehe fast nichts.", "Não entendo quase nada."], ["Ich sage immer nur „Ja, gern“.", "Só digo “Sim, com prazer”."], ["Jetzt habe ich drei Teller Fisch.", "Agora tenho três pratos de peixe."], ["Ich habe auch eine Wolldecke und zwei Kissen.", "Também tenho um cobertor de lã e dois travesseiros."], ["Morgen um sechs gehen wir schwimmen.", "Amanhã às seis vamos nadar."], ["Das Wasser hat vierzehn Grad!", "A água está a quatorze graus!"], ["Wie sagt man höflich „Nein“?", "Como é que se diz “não” com educação?"], ["Ich brauche das Wort heute noch.", "Preciso dessa palavra hoje mesmo."], ["Bitte antworte schnell.", "Por favor, responde logo."], ["Ich habe schon Angst vor morgen.", "Já estou com medo de amanhã."]] },
+      { "q": "Nils", "f": [["Dein Nils", "Do seu Nils"]] }
+    ],
+    "palavras": [{ "t": "Wirtin", "pt": "dona da pensão" }, { "t": "Teller", "pt": "pratos" }, { "t": "Wolldecke", "pt": "cobertor de lã" }, { "t": "Kissen", "pt": "travesseiros" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que Nils escreve?", "o": ["Sobre a comida de um restaurante caro", "Sobre a dona da casa onde ele está", "Sobre um curso de natação"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "O que ele tem agora no quarto ou na mesa?", "o": ["Três pratos de peixe", "Três travesseiros", "Duas cobertas de peixe"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "Por que Nils vai nadar em água fria?", "o": ["Porque adora nadar cedo", "Porque o quarto é muito quente", "Porque aceitou sem entender"], "c": 2, "onde": 5 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-07", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "aviso",
+    "titulo": "Fragen kostet nichts", "titulo_pt": "Perguntar não custa nada", "lugar": "Konstanz", "nomes": ["Karl"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Café am See: unser Sprachtisch", "Café do lago: a nossa mesa de línguas"], ["Jeden Dienstag um siebzehn Uhr.", "Toda terça às dezessete horas."], ["Sie verstehen nicht alles?", "Você não entende tudo?"], ["Sehr gut, kommen Sie!", "Ótimo, venha!"]] },
+      { "f": [["Am Tisch sind drei Sätze wichtig:", "Na mesa, três frases são importantes:"], ["„Wie bitte?“", "“Como?”"], ["„Bitte langsamer.“", "“Mais devagar, por favor.”"], ["„Was heißt das?“", "“O que quer dizer isso?”"]] },
+      { "f": [["Für jede Frage gibt es einen Keks.", "Cada pergunta vale um biscoito."], ["Der Kaffee kostet zwei Euro.", "O café custa dois euros."], ["Handys bleiben bitte in der Tasche.", "Celular fica no bolso, por favor."]] },
+      { "f": [["Achtung: Unser Kater Karl sitzt auch am Tisch.", "Atenção: o nosso gato Karl também se senta à mesa."], ["Er versteht nichts und fragt nie.", "Ele não entende nada e nunca pergunta."], ["Er bekommt trotzdem die meisten Kekse.", "Mesmo assim, é quem ganha mais biscoitos."]] }
+    ],
+    "palavras": [{ "t": "Sprachtisch", "pt": "mesa de línguas" }, { "t": "Keks", "pt": "biscoito" }, { "t": "Tasche", "pt": "bolso" }, { "t": "Kater", "pt": "gato macho" }, { "t": "trotzdem", "pt": "mesmo assim" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Este aviso convida para quê?", "o": ["Um encontro para praticar a língua", "Uma feira de animais de estimação", "Um curso de fazer biscoitos"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que a pessoa ganha quando pergunta?", "o": ["Um café", "Um desconto", "Um biscoito"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "O que há de curioso sobre Karl?", "o": ["Ele faz mais perguntas que todos", "Sem perguntar, ele ganha mais que os outros", "Ele paga o café dos visitantes"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "nao-entendi-a1-08", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "nao-entendi", "genero": "cena",
+    "titulo": "Ein Sackerl im Jänner", "titulo_pt": "Uma sacolinha em janeiro", "lugar": "Innsbruck", "nomes": ["Grit"],
+    "vozes": { "Verkäuferin": "f", "Grit": "f" },
+    "paragrafos": [
+      { "f": [["Es ist Jänner in Innsbruck.", "É janeiro em Innsbruck."], ["Grit kommt aus Norddeutschland und kauft Brot.", "Grit vem do norte da Alemanha e compra pão."]] },
+      { "q": "Verkäuferin", "f": [["Grüß Gott!", "Bom dia!"], ["Brauchen Sie ein Sackerl?", "A senhora precisa de um saquinho?"]] },
+      { "q": "Grit", "f": [["Ein was, bitte?", "Um o quê, por favor?"]] },
+      { "q": "Verkäuferin", "f": [["Ein Sackerl.", "Um saquinho."]] },
+      { "q": "Grit", "f": [["Wie heißt das auf Deutsch?", "Como se diz isso em alemão?"]] },
+      { "q": "Verkäuferin", "f": [["Das ist Deutsch!", "Isso é alemão!"], ["Bei Ihnen heißt es Tüte.", "Na sua terra se chama sacola."]] },
+      { "q": "Grit", "f": [["Ach so!", "Ah, tá!"], ["Ja, eine Tüte, bitte.", "Sim, uma sacola, por favor."]] },
+      { "q": "Verkäuferin", "f": [["Ein Sackerl.", "Um saquinho."]] },
+      { "q": "Grit", "f": [["Also gut: ein Sackerl, bitte.", "Tá bom: um saquinho, por favor."]] },
+      { "f": [["Die Verkäuferin ist zufrieden.", "A vendedora fica satisfeita."]] },
+      { "q": "Verkäuferin", "f": [["Und vielleicht noch ein paar Paradeiser?", "E quem sabe uns tomates?"]] },
+      { "f": [["Grit holt tief Luft.", "Grit respira fundo."]] }
+    ],
+    "palavras": [{ "t": "Jänner", "pt": "janeiro" }, { "t": "Sackerl", "pt": "saquinho" }, { "t": "Tüte", "pt": "sacola" }, { "t": "Paradeiser", "pt": "tomates" }, { "t": "zufrieden", "pt": "satisfeita" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Qual é a dificuldade de Grit?", "o": ["Ela não tem dinheiro para o pão", "Ela não conhece uma palavra usada ali", "Ela não encontra a padaria"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "De onde Grit vem?", "o": ["Da Suíça", "Do sul da Áustria", "Do norte da Alemanha"], "c": 2, "onde": 1 },
+      { "tipo": "conclusao", "q": "Por que Grit respira fundo no fim?", "o": ["Porque lá vem outra palavra desconhecida", "Porque o pão está muito caro", "Porque faz muito frio dentro da loja"], "c": 0, "onde": 15 }
+    ]
+  },
+  {
+    "id": "gostos-a1-01", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "dialogo",
+    "titulo": "Wasser nur von oben", "titulo_pt": "Água só vista de cima", "lugar": "Konstanz", "nomes": ["Daniel", "Ayşe"],
+    "vozes": { "Ayşe": "f", "Daniel": "m" },
+    "paragrafos": [
+      { "f": [["Die Sonne scheint in Konstanz.", "Faz sol em Konstanz."]] },
+      { "q": "Ayşe", "f": [["Heute gehen wir baden!", "Hoje a gente vai tomar banho de lago!"]] },
+      { "q": "Daniel", "f": [["Ich schwimme nicht gern.", "Eu não gosto de nadar."], ["Ich gehe lieber ins Museum.", "Prefiro ir ao museu."]] },
+      { "q": "Ayşe", "f": [["Bei dreißig Grad?", "Com trinta graus?"], ["Magst du den See nicht?", "Você não gosta do lago?"]] },
+      { "q": "Daniel", "f": [["Doch, ich mag ihn sehr.", "Gosto, sim, gosto muito."], ["Aber nur von oben.", "Mas só por cima."], ["Schiffe mag ich auch.", "De barco eu também gosto."]] },
+      { "f": [["Ayşe denkt nach.", "Ayşe pensa."]] },
+      { "q": "Ayşe", "f": [["In Meersburg gibt es ein Museum.", "Em Meersburg tem um museu."], ["Du fährst mit dem Schiff hin.", "Você vai até lá de barco."]] },
+      { "q": "Daniel", "f": [["Und du?", "E você?"]] },
+      { "q": "Ayşe", "f": [["Ich schwimme neben dem Schiff.", "Eu vou nadando do lado do barco."]] },
+      { "q": "Daniel", "f": [["Zwölf Kilometer?", "Doze quilômetros?"]] },
+      { "q": "Ayşe", "f": [["Na gut, ich komme mit.", "Tá bom, eu vou junto."]] }
+    ],
+    "palavras": [{ "t": "baden", "pt": "tomar banho" }, { "t": "lieber", "pt": "prefiro" }, { "t": "See", "pt": "lago" }, { "t": "Schiffe", "pt": "barcos" }, { "t": "oben", "pt": "cima" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que os dois estão decidindo?", "o": ["O que fazer num dia de calor", "Onde almoçar", "Que presente comprar"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que Daniel não gosta de fazer?", "o": ["Andar de barco", "Nadar", "Ir ao museu"], "c": 1, "onde": 2 },
+      { "tipo": "conclusao", "q": "Que solução agrada aos dois no fim?", "o": ["Ela nada até lá e ele pega o barco", "Os dois passam o dia tomando banho", "Os dois vão de barco até um museu"], "c": 2, "onde": 15 }
+    ]
+  },
+  {
+    "id": "gostos-a1-02", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "dialogo",
+    "titulo": "Finn will nicht laufen", "titulo_pt": "Finn não quer andar", "lugar": "Erfurt", "nomes": ["Frieda", "Finn"],
+    "vozes": { "Frieda": "f", "Finn": "m" },
+    "paragrafos": [
+      { "f": [["Frieda zeigt ihrem Enkel die Krämerbrücke.", "Frieda mostra a Krämerbrücke ao neto."]] },
+      { "q": "Finn", "f": [["Oma, ich laufe nicht gern.", "Vó, eu não gosto de andar."]] },
+      { "q": "Frieda", "f": [["Es sind nur hundert Meter.", "São só cem metros."], ["Magst du alte Häuser?", "Você gosta de casas antigas?"]] },
+      { "q": "Finn", "f": [["Nein.", "Não."]] },
+      { "q": "Frieda", "f": [["Magst du Puppen aus Holz?", "Gosta de bonecos de madeira?"]] },
+      { "q": "Finn", "f": [["Ich bin doch schon neun!", "Eu já tenho nove anos!"]] },
+      { "q": "Frieda", "f": [["Ich finde die Brücke wunderschön.", "Eu acho a ponte linda."], ["Am liebsten bleibe ich den ganzen Tag.", "Por mim, ficava o dia inteiro."]] },
+      { "q": "Finn", "f": [["Ich gehe lieber nach Hause.", "Eu prefiro ir para casa."]] },
+      { "f": [["Da sieht Finn ein Schild: Eis, fünfzig Sorten.", "Aí Finn vê uma placa: sorvete, cinquenta sabores."]] },
+      { "q": "Finn", "f": [["Oma, die Brücke gefällt mir.", "Vó, gostei da ponte."], ["Ich will alle Häuser sehen.", "Quero ver todas as casas."], ["Ganz langsam.", "Bem devagarinho."], ["Und morgen kommen wir wieder.", "E amanhã a gente volta."]] }
+    ],
+    "palavras": [{ "t": "Enkel", "pt": "neto" }, { "t": "Puppen", "pt": "bonecos" }, { "t": "Schild", "pt": "placa" }, { "t": "Sorten", "pt": "sabores" }, { "t": "gefällt", "pt": "agrada" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Frieda está fazendo?", "o": ["Levando o neto à escola", "Passeando com o neto por uma ponte", "Comprando um boneco de presente"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Quantos anos Finn tem?", "o": ["Cinco", "Cinquenta", "Nove"], "c": 2, "onde": 6 },
+      { "tipo": "conclusao", "q": "Por que Finn muda de ideia?", "o": ["Ele descobre que há muito sorvete ali", "Ele passa a amar casas antigas", "A avó promete um boneco de madeira"], "c": 0, "onde": 10 }
+    ]
+  },
+  {
+    "id": "gostos-a1-03", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "dialogo",
+    "titulo": "Kartoffeln für den König", "titulo_pt": "Batatas para o rei", "lugar": "Potsdam", "nomes": ["Sven", "Clara"],
+    "vozes": { "Sven": "m", "Clara": "f" },
+    "paragrafos": [
+      { "f": [["Sven und Clara sind im Park von Sanssouci.", "Sven e Clara estão no parque de Sanssouci."]] },
+      { "q": "Sven", "f": [["Ich liebe alte Schlösser.", "Eu amo palácios antigos."]] },
+      { "q": "Clara", "f": [["Ich mag lieber die Gärten.", "Eu gosto mais dos jardins."], ["Die Rosen sind toll.", "As rosas estão demais."]] },
+      { "f": [["Vor dem Schloss liegt ein Grab.", "Na frente do palácio há um túmulo."], ["Auf dem Stein liegen Kartoffeln.", "Sobre a pedra há batatas."]] },
+      { "q": "Clara", "f": [["Was ist denn das?", "Mas o que é isso?"]] },
+      { "q": "Sven", "f": [["Hier liegt ein König.", "Aqui está enterrado um rei."], ["Die Leute bringen ihm Kartoffeln.", "O povo traz batatas para ele."]] },
+      { "q": "Clara", "f": [["Warum?", "Por quê?"], ["Isst er sie so gern?", "Ele gosta tanto assim?"]] },
+      { "q": "Sven", "f": [["Man sagt: Er war ein großer Fan.", "Dizem que ele era um grande fã."]] },
+      { "q": "Clara", "f": [["Morgen lege ich Schokolade hin.", "Amanhã vou deixar um chocolate."]] },
+      { "q": "Sven", "f": [["Er mag Kartoffeln.", "Ele gosta é de batata."]] },
+      { "q": "Clara", "f": [["Vielleicht möchte er auch mal Nachtisch.", "Quem sabe ele também quer uma sobremesa."]] }
+    ],
+    "palavras": [{ "t": "Schlösser", "pt": "palácios" }, { "t": "Grab", "pt": "túmulo" }, { "t": "Stein", "pt": "pedra" }, { "t": "König", "pt": "rei" }, { "t": "Nachtisch", "pt": "sobremesa" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Onde os dois estão?", "o": ["Numa feira de legumes", "Num parque com um palácio", "Num restaurante antigo"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Do que Clara gosta mais?", "o": ["Dos palácios", "Das batatas", "Dos jardins"], "c": 2, "onde": 2 },
+      { "tipo": "conclusao", "q": "O que Clara pretende fazer diferente dos outros?", "o": ["Deixar um doce no túmulo", "Plantar rosas no jardim", "Comer as batatas no jantar"], "c": 0, "onde": 12 }
+    ]
+  },
+  {
+    "id": "gostos-a1-04", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "cena",
+    "titulo": "Der Mann beim Affen", "titulo_pt": "O senhor do macaco", "lugar": "Heidelberg", "nomes": ["Jürgen"],
+    "vozes": { "Mädchen": "f", "Jürgen": "m" },
+    "paragrafos": [
+      { "f": [["An der Alten Brücke sitzt ein Affe aus Bronze.", "Na Ponte Velha há um macaco de bronze."], ["Er hält einen Spiegel.", "Ele segura um espelho."], ["Jürgen ist jeden Tag hier.", "Jürgen está ali todo dia."], ["Er sitzt auf einer Bank und schaut.", "Fica sentado num banco, olhando."]] },
+      { "q": "Mädchen", "f": [["Mögen Sie den Affen so sehr?", "O senhor gosta tanto assim do macaco?"]] },
+      { "q": "Jürgen", "f": [["Nein, er ist ziemlich hässlich.", "Não, ele é bem feio."]] },
+      { "q": "Mädchen", "f": [["Warum sitzen Sie dann hier?", "Então por que o senhor fica aqui?"]] },
+      { "q": "Jürgen", "f": [["Ich mag die Leute.", "Eu gosto das pessoas."], ["Alle lachen beim Affen.", "Todo mundo ri perto do macaco."], ["Japaner, Schwaben, Professoren.", "Japoneses, suábios, professores."]] },
+      { "f": [["Die Eltern wollen ein Foto machen.", "Os pais querem tirar uma foto."], ["Jürgen steht sofort auf.", "Jürgen se levanta na hora."]] },
+      { "q": "Jürgen", "f": [["Geben Sie mir das Handy.", "Me deem o celular."], ["Das mache ich am liebsten.", "É o que eu mais gosto de fazer."], ["Alle zum Affen!", "Todo mundo junto do macaco!"]] }
+    ],
+    "palavras": [{ "t": "Affe", "pt": "macaco" }, { "t": "Spiegel", "pt": "espelho" }, { "t": "hässlich", "pt": "feio" }, { "t": "Schwaben", "pt": "suábios" }, { "t": "sofort", "pt": "na hora" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que a menina pergunta?", "o": ["Por que Jürgen fica ali", "Onde fica a Ponte Velha", "Quanto custa uma foto"], "c": 0, "onde": 6 },
+      { "tipo": "detalhe", "q": "O que o macaco segura?", "o": ["Um celular", "Uma banana", "Um espelho"], "c": 2, "onde": 1 },
+      { "tipo": "conclusao", "q": "Do que Jürgen gosta de verdade?", "o": ["Da beleza da estátua", "De estar com gente e ajudar nas fotos", "De descansar sozinho no banco"], "c": 1, "onde": 13 }
+    ]
+  },
+  {
+    "id": "gostos-a1-05", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "relato",
+    "titulo": "Süß gegen salzig", "titulo_pt": "Doce contra salgado", "lugar": "Lübeck", "nomes": ["Viola", "Karl"],
+    "vozes": { "Viola": "f" },
+    "paragrafos": [
+      { "q": "Viola", "f": [["Mein Mann Karl liebt Süßes.", "Meu marido, Karl, ama doce."], ["Ich esse lieber salzig.", "Eu prefiro salgado."], ["In Lübeck ist das ein Problem.", "Em Lübeck isso é um problema."], ["Überall gibt es Marzipan.", "Tem marzipã em todo canto."], ["Ich mag kein Marzipan.", "Eu não gosto de marzipã."], ["Karl kauft ein Schwein aus Marzipan.", "Karl compra um porquinho de marzipã."], ["Ich kaufe am Wasser ein Fischbrötchen.", "Eu compro um sanduíche de peixe na beira da água."], ["Es ist frisch und hat viele Zwiebeln.", "Está fresquinho e com muita cebola."], ["Ich freue mich sehr.", "Fico toda contente."], ["Da kommt eine Möwe von hinten.", "Aí vem uma gaivota por trás."], ["Weg ist der Fisch!", "Lá se foi o peixe!"], ["Karl lacht und gibt mir das Schwein.", "Karl ri e me dá o porquinho."], ["Ich habe Hunger und esse den Kopf.", "Estou com fome e como a cabeça."], ["Jetzt mag ich Marzipan.", "Agora eu gosto de marzipã."], ["Ein bisschen.", "Um pouquinho."]] }
+    ],
+    "palavras": [{ "t": "salzig", "pt": "salgado" }, { "t": "Schwein", "pt": "porco" }, { "t": "Zwiebeln", "pt": "cebolas" }, { "t": "Möwe", "pt": "gaivota" }, { "t": "Fischbrötchen", "pt": "sanduíche de peixe" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que Viola fala?", "o": ["Do gosto dela e do marido para comida", "De uma pescaria no porto", "De uma fábrica de doces"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Quem leva o peixe?", "o": ["Karl", "Uma gaivota", "Um porco"], "c": 1, "onde": 9 },
+      { "tipo": "conclusao", "q": "Por que Viola acaba provando marzipã?", "o": ["Karl diz que é salgado", "Ela quer fazer uma surpresa", "Ficou sem o lanche e com fome"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "gostos-a1-06", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "mensagem",
+    "titulo": "Alles grau", "titulo_pt": "Tudo cinza", "lugar": "cidade pequena", "nomes": ["Luise", "Ludwig"],
+    "vozes": { "Luise": "f" },
+    "paragrafos": [
+      { "q": "Luise", "f": [["Lieber Ludwig,", "Querido Ludwig,"], ["ich bin jetzt am Bodensee.", "agora estou no lago de Constança."], ["Der See ist wunderbar, sagen alle.", "O lago é uma maravilha, todos dizem."], ["Ich glaube es gern.", "Eu acredito."], ["Ich sehe ihn nicht.", "Não consigo ver."], ["Seit Montag ist hier nur Nebel.", "Desde segunda aqui só tem neblina."], ["Ich liebe Berge.", "Eu amo montanha."], ["Die Berge sehe ich auch nicht.", "As montanhas também não vejo."], ["Nebel mag ich gar nicht.", "De neblina eu não gosto nem um pouco."], ["Aber das Café im Dorf gefällt mir.", "Mas gostei do café do povoado."], ["Die Torte mit Kirschen ist sehr gut.", "A torta de cereja é muito boa."], ["Und sie ist gut zu sehen.", "E dá para ver bem."], ["Ich esse jeden Tag zwei Stück.", "Como dois pedaços por dia."], ["Am liebsten bleibe ich noch eine Woche.", "Minha vontade é ficar mais uma semana."]] },
+      { "q": "Luise", "f": [["Deine Luise", "Da sua Luise"]] }
+    ],
+    "palavras": [{ "t": "Nebel", "pt": "neblina" }, { "t": "Berge", "pt": "montanhas" }, { "t": "Dorf", "pt": "povoado" }, { "t": "Torte", "pt": "torta" }, { "t": "Kirschen", "pt": "cerejas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Luise conta?", "o": ["Como está a viagem dela ao lago", "Como fazer uma torta de cereja", "Um passeio de barco com sol"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Desde quando há neblina?", "o": ["Desde sábado", "Desde segunda", "Há duas semanas"], "c": 1, "onde": 5 },
+      { "tipo": "conclusao", "q": "Por que ela quer ficar mais?", "o": ["Para esperar ver as montanhas", "Para nadar no lago", "Porque está gostando muito do café"], "c": 2, "onde": 9 }
+    ]
+  },
+  {
+    "id": "gostos-a1-07", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "anuncio",
+    "titulo": "Zimmer mit Katze", "titulo_pt": "Quarto com gato", "lugar": "cidade pequena", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Zimmer frei für nette Gäste!", "Quarto vago para hóspedes simpáticos!"], ["Es ist klein, hell und ruhig.", "É pequeno, claro e silencioso."], ["Es kostet 35 Euro pro Nacht.", "Custa 35 euros a noite."], ["Das Frühstück ist inklusive.", "O café da manhã está incluído."]] },
+      { "f": [["Wir sind Familie Kunze.", "Somos a família Kunze."], ["Wir lieben Gäste und Musik.", "Amamos visitas e música."], ["Vater Kunze spielt gern Trompete.", "O pai gosta de tocar trompete."], ["Er spielt nicht sehr gut.", "Não toca muito bem."], ["Nach zwanzig Uhr spielt er nicht.", "Depois das vinte horas ele não toca."]] },
+      { "f": [["Unsere Katze heißt Frau Schmidt.", "Nossa gata se chama dona Schmidt."], ["Sie schläft am liebsten in Koffern.", "O lugar preferido dela para dormir é dentro de malas."], ["Sie mögen keine Katzen?", "Você não gosta de gatos?"], ["Kein Problem.", "Sem problema."], ["Frau Schmidt mag Sie auch nicht.", "A dona Schmidt também não vai gostar de você."], ["Bitte den Koffer trotzdem zumachen.", "Mesmo assim, feche a mala, por favor."]] }
+    ],
+    "palavras": [{ "t": "ruhig", "pt": "silencioso" }, { "t": "Frühstück", "pt": "café da manhã" }, { "t": "Trompete", "pt": "trompete" }, { "t": "Koffern", "pt": "malas" }, { "t": "zumachen", "pt": "fechar" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que a família Kunze oferece?", "o": ["Aulas de música", "Um quarto para alugar", "Um gato para adoção"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "Onde a gata gosta de dormir?", "o": ["Na cama do pai", "No piano", "Dentro de malas"], "c": 2, "onde": 10 },
+      { "tipo": "conclusao", "q": "Por que é bom fechar a mala?", "o": ["Para a gata não se instalar nela", "Para não ouvir o trompete", "Porque há ladrões na casa"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "gostos-a1-08", "nivel": "A1", "tema": "viagem-e-cultura", "capacidade": "gostos", "genero": "entrevista",
+    "titulo": "Der Nachtwächter", "titulo_pt": "O vigia noturno", "lugar": "Potsdam", "nomes": ["Valentin"],
+    "vozes": { "Schülerin": "f", "Valentin": "m" },
+    "paragrafos": [
+      { "f": [["Valentin arbeitet nachts in einem Museum.", "Valentin trabalha à noite num museu."], ["Eine Schülerin fragt ihn aus.", "Uma aluna faz perguntas a ele."]] },
+      { "q": "Schülerin", "f": [["Magst du deine Arbeit?", "Você gosta do seu trabalho?"]] },
+      { "q": "Valentin", "f": [["Ja, ich mag die Nacht.", "Gosto, gosto da noite."], ["Alles ist still.", "Fica tudo em silêncio."]] },
+      { "q": "Schülerin", "f": [["Welches Bild magst du am liebsten?", "Qual é o seu quadro preferido?"]] },
+      { "q": "Valentin", "f": [["Die Frau mit dem gelben Hut.", "A mulher de chapéu amarelo."], ["Ich sage ihr immer Guten Abend.", "Sempre dou boa-noite para ela."]] },
+      { "q": "Schülerin", "f": [["Antwortet sie?", "Ela responde?"]] },
+      { "q": "Valentin", "f": [["Zum Glück nicht.", "Ainda bem que não."]] },
+      { "q": "Schülerin", "f": [["Was magst du nicht?", "Do que você não gosta?"]] },
+      { "q": "Valentin", "f": [["Die Treppe und die kalten Füße.", "Da escada e dos pés gelados."]] },
+      { "q": "Schülerin", "f": [["Magst du Besucher?", "Gosta de visitantes?"]] },
+      { "q": "Valentin", "f": [["O ja, sehr!", "Ah, sim, muito!"], ["Bis achtzehn Uhr.", "Até as seis da tarde."]] }
+    ],
+    "palavras": [{ "t": "nachts", "pt": "à noite" }, { "t": "still", "pt": "em silêncio" }, { "t": "Hut", "pt": "chapéu" }, { "t": "Glück", "pt": "sorte" }, { "t": "Besucher", "pt": "visitantes" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que é a entrevista?", "o": ["O trabalho de um vigia de museu", "A vida de um pintor famoso", "Uma prova na escola"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que há no quadro preferido dele?", "o": ["Uma escada antiga", "Uma noite estrelada", "Uma mulher de chapéu"], "c": 2, "onde": 6 },
+      { "tipo": "conclusao", "q": "O que Valentin quer dizer na última resposta?", "o": ["Que detesta qualquer visitante", "Que gosta de visitas, desde que não à noite", "Que o museu abre às dezoito horas"], "c": 1, "onde": 14 }
+    ]
+  }
+]

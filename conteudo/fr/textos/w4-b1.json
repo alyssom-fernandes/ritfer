@@ -427,7 +427,7 @@
      ],
      [
       "Dans la salle, huit personnes parlaient du projet d'accueil depuis une heure.",
-      "Na sala, oito pessoas falavam do projeto de acolhimento havia uma hora."
+      "Na sala, oito pessoas falavam do projeto da recepção havia uma hora."
      ],
      [
       "Elle entendait “avancer ensemble”, “faire un point” et “revenir là-dessus”.",
@@ -464,7 +464,7 @@
      ],
      [
       "Le responsable a regardé le plafond, sa voisine a relu son agenda.",
-      "O responsável olhou para o teto, a vizinha releu a agenda."
+      "O responsável olhou para o teto, a colega ao lado releu a agenda."
      ]
     ]
    },
@@ -617,8 +617,8 @@
       "Então Martin mandou uma mensagem para confirmar: “Segunda está fechado mesmo?”"
      ],
      [
-      "La réponse est arrivée tout de suite : “Formé, Martin.",
-      "A resposta chegou na hora: “Formação, Martin, não fechamento."
+      "La réponse est arrivée tout de suite : “On forme, Martin, on ne ferme pas.",
+      "A resposta chegou na hora: “A gente treina, Martin, não fecha."
      ],
      [
       "Lundi, on forme les équipes sur la nouvelle presse.",
@@ -657,8 +657,8 @@
     "pt": "avisou"
    },
    {
-    "t": "retard",
-    "pt": "atraso"
+    "t": "on forme",
+    "pt": "a gente treina"
    },
    {
     "t": "au cas où",
@@ -763,16 +763,16 @@
       "Terceiro: precisava de um responsável pelas caixas."
      ],
      [
-      "Il y a eu un long silence, puis quelqu'un a prononcé ton nom.",
-      "Houve um longo silêncio, e aí alguém disse o seu nome."
+      "On a choisi la personne qui a la plus grande voiture, c'est-à-dire toi.",
+      "Escolheram a pessoa que tem o maior carro, ou seja, você."
      ],
      [
-      "Tu n'étais pas là pour te défendre, donc tu as été élu à l'unanimité.",
-      "Você não estava lá para se defender, então foi eleito por unanimidade."
+      "Personne n'a pensé qu'elle était justement chez le garagiste.",
+      "Ninguém se lembrou de que ele estava justamente no mecânico."
      ],
      [
-      "J'ai voté pour toi aussi, avec beaucoup d'émotion.",
-      "Eu também votei em você, muito emocionada."
+      "Moi, j'y ai pensé, mais seulement après le vote.",
+      "Eu me lembrei, mas só depois da votação."
      ]
     ]
    },
@@ -815,8 +815,8 @@
     "pt": "caixas de papelão"
    },
    {
-    "t": "élu",
-    "pt": "eleito"
+    "t": "garagiste",
+    "pt": "mecânico"
    },
    {
     "t": "ravi",
@@ -852,10 +852,10 @@
     "o": [
      "Il aime porter des cartons",
      "Il s'était proposé par écrit",
-     "Son absence l'empêchait de refuser"
+     "Il a la plus grande voiture de l'équipe"
     ],
     "c": 2,
-    "onde": 9
+    "onde": 8
    }
   ]
  },
@@ -962,8 +962,8 @@
     "pt": "boba"
    },
    {
-    "t": "sigles",
-    "pt": "siglas"
+    "t": "interdits",
+    "pt": "proibidas"
    },
    {
     "t": "vaut",
@@ -1081,8 +1081,8 @@
   ],
   "palavras": [
    {
-    "t": "lac",
-    "pt": "lago"
+    "t": "printemps",
+    "pt": "primavera"
    },
    {
     "t": "demi-tour",
@@ -2196,7 +2196,7 @@
     "q": "Brigitte",
     "f": [
      [
-      "J'étais secrétaire dans une assurance, pendant vingt-neuf ans.",
+      "J'ai été secrétaire dans une compagnie d'assurances pendant vingt-neuf ans.",
       "Fui secretária numa seguradora por vinte e nove anos."
      ],
      [
@@ -2300,7 +2300,7 @@
     "pt": "contratada"
    },
    {
-    "t": "assurance",
+    "t": "compagnie d'assurances",
     "pt": "seguradora"
    },
    {

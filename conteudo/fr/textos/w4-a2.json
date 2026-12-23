@@ -351,7 +351,7 @@
       "Eu também estou na lista."
      ],
      [
-      "On va passer trois heures assis à côté.",
+      "On va passer trois heures assis côte à côte.",
       "Vamos passar três horas sentados lado a lado."
      ]
     ]
@@ -1512,7 +1512,7 @@
     "f": [
      [
       "Bonjour, ici Diane Roux, de l'hôtel du Port.",
-      "Bom dia, aqui é Diane Roux, do hotel du Port."
+      "Bom dia, aqui é a Diane Roux, do Hôtel du Port."
      ],
      [
       "Je voudrais parler à Pierre, le peintre.",
@@ -2275,8 +2275,8 @@
       "Ele anota tudo em papeizinhos amarelos."
      ],
      [
-      "Madame Weil veut un rappel avant cinq heures.",
-      "A senhora Weil quer que liguem de volta antes das cinco."
+      "Madame Weil attend un appel avant cinq heures.",
+      "A senhora Weil está esperando uma ligação antes das cinco."
      ],
      [
       "Le transporteur arrive demain.",
@@ -2350,8 +2350,8 @@
     "pt": "ligações"
    },
    {
-    "t": "rappel",
-    "pt": "retorno"
+    "t": "transporteur",
+    "pt": "transportadora"
    },
    {
     "t": "collé",
@@ -2380,7 +2380,7 @@
      "Preparou um jantar"
     ],
     "c": 1,
-    "onde": 1
+    "onde": 2
    },
    {
     "tipo": "detalhe",
@@ -2448,7 +2448,7 @@
       "Não enxerga nada com eles e cumprimentou o carteiro num espelho."
      ],
      [
-      "Il veut te parler à toi, et pas à une autre personne.",
+      "Il veut te parler à toi, et à personne d'autre.",
       "Ele quer falar com você, e com mais ninguém."
      ]
     ]
@@ -2680,7 +2680,7 @@
    },
    {
     "t": "crie",
-    "pt": "gritar"
+    "pt": "grita"
    }
   ],
   "perguntas": [

@@ -21,31 +21,31 @@
       "Na quarta, descendo com o lixo, dei de cara com a Wassila, do primeiro andar, que faz questão de ser a primeira a saber de tudo."
      ],
      [
-      "Elle m’a annoncé à voix basse que l’immeuble allait être vendu.",
+      "Elle m'a annoncé à voix basse que l'immeuble allait être vendu.",
       "Ela me anunciou em voz baixa que o prédio ia ser vendido."
      ],
      [
-      "D’après elle, le boulanger avait dit que le propriétaire cherchait un acheteur depuis Noël et qu’on recevrait tous une lettre avant l’été.",
+      "D'après elle, le boulanger avait dit que le propriétaire cherchait un acheteur depuis Noël et qu'on recevrait tous une lettre avant l'été.",
       "Segundo ela, o padeiro tinha dito que o dono procurava um comprador desde o Natal e que todos nós íamos receber uma carta antes do verão."
      ],
      [
-      "J’ai à peine dormi.",
+      "J'ai à peine dormi.",
       "Quase não dormi."
      ],
      [
-      "Le lendemain matin, je suis allée acheter du pain que je n’avais pas envie de manger.",
+      "Le lendemain matin, je suis allée acheter du pain que je n'avais pas envie de manger.",
       "Na manhã seguinte, fui comprar um pão que eu não estava com vontade de comer."
      ],
      [
-      "Le boulanger m’a juré qu’il n’avait jamais parlé de vente : il avait seulement répété ce que le facteur lui avait raconté, à savoir qu’un homme en costume prenait des photos de notre façade.",
+      "Le boulanger m'a juré qu'il n'avait jamais parlé de vente : il avait seulement répété ce que le facteur lui avait raconté, à savoir qu'un homme en costume prenait des photos de notre façade.",
       "O padeiro jurou que nunca tinha falado em venda: só tinha repetido o que o carteiro contou, ou seja, que um homem de terno estava tirando fotos da nossa fachada."
      ],
      [
-      "J’ai donc attendu le facteur.",
+      "J'ai donc attendu le facteur.",
       "Então esperei o carteiro."
      ],
      [
-      "Il m’a expliqué que l’homme en costume était peut-être un géomètre, mais que lui ne faisait que rapporter les paroles de la gardienne d’à côté.",
+      "Il m'a expliqué que l'homme en costume était peut-être un géomètre, mais que lui ne faisait que rapporter les paroles de la gardienne d'à côté.",
       "Ele me explicou que o homem de terno talvez fosse um agrimensor, mas que ele só estava passando adiante o que a zeladora do lado tinha dito."
      ],
      [
@@ -53,23 +53,23 @@
       "A zeladora, essa sim, se lembrava de tudo muito bem."
      ],
      [
-      "L’homme lui avait demandé si la chaudière avait été changée, car quelqu’un du troisième s’était plaint et avait parlé de vendre.",
+      "L'homme lui avait demandé si la chaudière avait été changée, car quelqu'un du troisième s'était plaint et avait parlé de vendre.",
       "O homem tinha perguntado a ela se a caldeira tinha sido trocada, porque alguém do terceiro andar tinha reclamado e falado em vender."
      ],
      [
-      "C’était un chauffagiste.",
+      "C'était un chauffagiste.",
       "Era um técnico de aquecimento."
      ],
      [
-      "J’habite au troisième.",
+      "J'habite au troisième.",
       "Eu moro no terceiro."
      ],
      [
-      "En janvier, j’avais effectivement téléphoné au propriétaire pour lui dire que, si ça continuait, je serais obligée de partir et qu’il n’aurait qu’à vendre.",
+      "En janvier, j'avais effectivement téléphoné au propriétaire pour lui dire que, si ça continuait, je serais obligée de partir et qu'il n'aurait qu'à vendre.",
       "Em janeiro, eu tinha de fato telefonado para o dono e dito que, se aquilo continuasse, eu seria obrigada a sair e que ele que vendesse o prédio."
      ],
      [
-      "Le soir même, Wassila a sonné chez moi pour savoir si j’avais du nouveau.",
+      "Le soir même, Wassila a sonné chez moi pour savoir si j'avais du nouveau.",
       "Naquela mesma noite, a Wassila tocou a minha campainha para saber se eu tinha alguma novidade."
      ],
      [
@@ -81,7 +81,7 @@
       "Ela quis saber o nome da fonte."
      ],
      [
-      "J’ai dit que j’avais promis de le garder pour moi, et depuis, tout l’immeuble me salue avec beaucoup de respect.",
+      "J'ai dit que j'avais promis de le garder pour moi, et depuis, tout l'immeuble me salue avec beaucoup de respect.",
       "Eu disse que tinha prometido não contar, e desde então o prédio inteiro me cumprimenta com muito respeito."
      ],
      [
@@ -97,8 +97,8 @@
     "pt": "dono"
    },
    {
-    "t": "façade",
-    "pt": "fachada"
+    "t": "poubelles",
+    "pt": "lixo"
    },
    {
     "t": "géomètre",
@@ -124,16 +124,16 @@
     "o": [
      "Elle remonte la chaîne des personnes qui ont parlé",
      "Elle cherche aussitôt un autre appartement à louer",
-     "Elle écrit au propriétaire pour acheter l’immeuble"
+     "Elle écrit au propriétaire pour acheter l'immeuble"
     ],
     "c": 0,
-    "onde": 7
+    "onde": 6
    },
    {
     "tipo": "detalhe",
-    "q": "Qu’est-ce que l’homme en costume voulait savoir, selon la gardienne ?",
+    "q": "Qu'est-ce que l'homme en costume voulait savoir, selon la gardienne ?",
     "o": [
-     "Si l’immeuble était déjà vendu",
+     "Si l'immeuble était déjà vendu",
      "Si la chaudière avait été remplacée",
      "Si la façade allait être repeinte"
     ],
@@ -142,10 +142,10 @@
    },
    {
     "tipo": "conclusao",
-    "q": "Qui est, sans le vouloir, à l’origine de la rumeur ?",
+    "q": "Qui est, sans le vouloir, à l'origine de la rumeur ?",
     "o": [
-     "Le boulanger, qui a inventé la vente de l’immeuble",
-     "Le chauffagiste, qui voulait acheter l’appartement",
+     "Le boulanger, qui a inventé la vente de l'immeuble",
+     "Le chauffagiste, qui voulait acheter l'appartement",
      "La narratrice elle-même, avec son coup de fil de janvier"
     ],
     "c": 2,
@@ -170,7 +170,7 @@
    {
     "f": [
      [
-      "La mairie tient à rassurer les habitants : le lac d’Annecy ne sera pas vidé en septembre, ni à aucune autre date.",
+      "La mairie tient à rassurer les habitants : le lac d'Annecy ne sera pas vidé en septembre, ni à aucune autre date.",
       "A prefeitura faz questão de tranquilizar os moradores: o lago de Annecy não vai ser esvaziado em setembro, nem em data nenhuma."
      ],
      [
@@ -178,11 +178,11 @@
       "Há quinze dias, no entanto, o boato circulava com uma precisão impressionante."
      ],
      [
-      "Sur les marchés, on affirmait que les travaux dureraient trois semaines, que les poissons seraient transportés en camion jusqu’en Suisse et que les loueurs de pédalos toucheraient une indemnité.",
+      "Sur les marchés, on affirmait que les travaux dureraient trois semaines, que les poissons seraient transportés en camion jusqu'en Suisse et que les loueurs de pédalos toucheraient une indemnité.",
       "Nas feiras, afirmava-se que as obras durariam três semanas, que os peixes seriam levados de caminhão até a Suíça e que os donos de pedalinhos receberiam uma indenização."
      ],
      [
-      "Certains précisaient même qu’on en profiterait pour récupérer les lunettes de soleil tombées depuis 1970.",
+      "Certains précisaient même qu'on en profiterait pour récupérer les lunettes de soleil tombées depuis 1970.",
       "Alguns até especificavam que aproveitariam para recuperar os óculos de sol caídos lá dentro desde 1970."
      ],
      [
@@ -190,23 +190,23 @@
       "Tentamos chegar à origem."
      ],
      [
-      "Un coiffeur nous a déclaré qu’il tenait l’information d’une cliente dont le beau-frère travaillerait “dans l’eau”.",
+      "Un coiffeur nous a déclaré qu'il tenait l'information d'une cliente dont le beau-frère travaillerait “dans l'eau”.",
       "Um cabeleireiro nos disse que soube por uma cliente cujo cunhado trabalharia “na área de água”."
      ],
      [
-      "La cliente conteste : selon elle, c’est le coiffeur qui lui en a parlé le premier.",
+      "La cliente conteste : selon elle, c'est le coiffeur qui lui en a parlé le premier.",
       "A cliente nega: segundo ela, foi o cabeleireiro que tocou no assunto primeiro."
      ],
      [
-      "Le beau-frère, plombier, assure n’avoir jamais rien dit de tel, tout en ajoutant que cela ne l’étonnerait pas.",
+      "Le beau-frère, plombier, assure n'avoir jamais rien dit de tel, tout en ajoutant que cela ne l'étonnerait pas.",
       "O cunhado, encanador, garante que nunca disse nada parecido, mas acrescenta que não se surpreenderia."
      ],
      [
-      "C’est finalement Norbert, instituteur dans une école proche du port, qui a reconnu quelque chose.",
+      "C'est finalement Norbert, instituteur dans une école proche du port, qui a reconnu quelque chose.",
       "Quem acabou reconhecendo alguma coisa foi Norbert, professor de uma escola perto do porto."
      ],
      [
-      "En mai, il avait demandé à ses élèves d’imaginer le journal du futur.",
+      "En mai, il avait demandé à ses élèves d'imaginer le journal du futur.",
       "Em maio, ele tinha pedido aos alunos que imaginassem o jornal do futuro."
      ],
      [
@@ -218,11 +218,11 @@
       "O trabalho, muito bem apresentado, tinha sido colado na janela da sala, virado para a calçada."
      ],
      [
-      "Interrogée, l’auteure a dit qu’elle regrettait un peu l’inquiétude des gens, mais qu’elle avait eu la meilleure note.",
+      "Interrogée, l'auteure a dit qu'elle regrettait un peu l'inquiétude des gens, mais qu'elle avait eu la meilleure note.",
       "Procurada, a autora disse que lamentava um pouco a preocupação das pessoas, mas que tinha tirado a melhor nota."
      ],
      [
-      "Elle a également annoncé qu’elle préparait un deuxième article, sur la montagne.",
+      "Elle a également annoncé qu'elle préparait un deuxième article, sur la montagne.",
       "Ela também anunciou que está preparando um segundo artigo, sobre a montanha."
      ],
      [
@@ -243,7 +243,7 @@
    },
    {
     "t": "loueurs",
-    "pt": "donos de aluguel"
+    "pt": "quem aluga"
    },
    {
     "t": "instituteur",
@@ -263,9 +263,9 @@
     "tipo": "assunto",
     "q": "De quoi parle cet article ?",
     "o": [
-     "D’une fausse information et de son origine",
+     "D'une fausse information et de son origine",
      "De travaux prévus au fond du lac",
-     "D’un concours organisé par la mairie"
+     "D'un concours organisé par la mairie"
     ],
     "c": 0,
     "onde": 1
@@ -274,9 +274,9 @@
     "tipo": "detalhe",
     "q": "Que dit la cliente à propos du coiffeur ?",
     "o": [
-     "Que c’est lui qui a lancé le sujet avec elle",
-     "Qu’il a inventé l’existence de son beau-frère",
-     "Qu’il n’a jamais parlé du lac avec personne"
+     "Que c'est lui qui a lancé le sujet avec elle",
+     "Qu'il a inventé l'existence de son beau-frère",
+     "Qu'il n'a jamais parlé du lac avec personne"
     ],
     "c": 0,
     "onde": 6
@@ -287,7 +287,7 @@
     "o": [
      "Pour donner la meilleure note à la petite fille",
      "Pour publier le texte dans son propre journal",
-     "Pour éviter qu’une nouvelle rumeur ne la surprenne"
+     "Pour éviter qu'une nouvelle rumeur ne la surprenne"
     ],
     "c": 2,
     "onde": 14
@@ -300,7 +300,7 @@
   "tema": "gente",
   "capacidade": "relatar",
   "genero": "mensagem",
-  "titulo": "Ce qui s’est dit à la réunion",
+  "titulo": "Ce qui s'est dit à la réunion",
   "titulo_pt": "O que se falou na reunião",
   "lugar": "Bayonne",
   "nomes": [
@@ -320,7 +320,7 @@
       "Como prometi, aqui vai o resumo da reunião da nossa associação de jogadores de baralho."
      ],
      [
-      "Tu m’avais écrit que ton rhume tombait mal.",
+      "Tu m'avais écrit que ton rhume tombait mal.",
       "Você tinha me escrito que o seu resfriado veio em má hora."
      ],
      [
@@ -328,27 +328,27 @@
       "Veio em péssima hora."
      ],
      [
-      "La séance a commencé avec vingt minutes de retard, le trésorier ayant déclaré qu’il avait la clé, puis qu’il l’avait eue.",
+      "La séance a commencé avec vingt minutes de retard, le trésorier ayant déclaré qu'il avait la clé, puis qu'il l'avait eue.",
       "A sessão começou com vinte minutos de atraso, porque o tesoureiro disse que estava com a chave e, depois, que tinha estado."
      ],
      [
-      "Serge a proposé qu’on augmente la cotisation de deux euros.",
+      "Serge a proposé qu'on augmente la cotisation de deux euros.",
       "O Serge propôs aumentar a mensalidade em dois euros."
      ],
      [
-      "La doyenne a répondu qu’à ce prix-là elle exigeait des chaises qui ne grincent pas.",
-      "A decana respondeu que, por esse preço, exigia cadeiras que não rangessem."
+      "La doyenne a répondu qu'à ce prix-là elle exigeait des chaises qui ne grincent pas.",
+      "A mais velha do grupo respondeu que, por esse preço, exigia cadeiras que não rangessem."
      ],
      [
-      "On a voté pour les chaises et contre les deux euros, ce qui pose un problème que personne n’a souhaité examiner.",
+      "On a voté pour les chaises et contre les deux euros, ce qui pose un problème que personne n'a souhaité examiner.",
       "Votamos a favor das cadeiras e contra os dois euros, o que cria um problema que ninguém quis examinar."
      ],
      [
-      "Ensuite, le président a annoncé qu’il démissionnait.",
+      "Ensuite, le président a annoncé qu'il démissionnait.",
       "Depois, o presidente anunciou que estava renunciando."
      ],
      [
-      "Il a précisé qu’il l’avait déjà dit l’an dernier, mais que cette fois c’était sérieux, parce que sa femme avait acheté des billets pour le Portugal.",
+      "Il a précisé qu'il l'avait déjà dit l'an dernier, mais que cette fois c'était sérieux, parce que sa femme avait acheté des billets pour le Portugal.",
       "Ele explicou que já tinha dito isso no ano passado, mas que desta vez era sério, porque a mulher dele tinha comprado passagens para Portugal."
      ],
      [
@@ -356,15 +356,15 @@
       "Fez um silêncio comprido."
      ],
      [
-      "Chacun regardait ses chaussures en expliquant qu’il aimerait beaucoup, mais qu’il gardait ses petits-enfants, qu’il déménageait ou qu’il avait mal au dos.",
+      "Chacun regardait ses chaussures en expliquant qu'il aimerait beaucoup, mais qu'il gardait ses petits-enfants, qu'il déménageait ou qu'il avait mal au dos.",
       "Cada um olhava para os próprios sapatos, explicando que adoraria, mas que cuidava dos netos, estava de mudança ou sentia dor nas costas."
      ],
      [
-      "C’est alors que Serge a fait remarquer que tu n’avais pas envoyé d’excuse écrite et que, selon l’article 6, un absent sans excuse est considéré comme d’accord avec tout.",
+      "C'est alors que Serge a fait remarquer que tu n'avais pas envoyé d'excuse écrite et que, selon l'article 6, un absent sans excuse est considéré comme d'accord avec tout.",
       "Foi aí que o Serge lembrou que você não tinha mandado justificativa por escrito e que, pelo artigo 6, quem falta sem justificar é considerado de acordo com tudo."
      ],
      [
-      "La proposition a été adoptée à l’unanimité, moi compris.",
+      "La proposition a été adoptée à l'unanimité, moi compris.",
       "A proposta foi aprovada por unanimidade, contando comigo."
      ],
      [
@@ -372,7 +372,7 @@
       "Parabéns, senhor presidente."
      ],
      [
-      "La clé est chez le trésorier, à ce qu’il dit.",
+      "La clé est chez le trésorier, à ce qu'il dit.",
       "A chave está com o tesoureiro, segundo ele diz."
      ]
     ]
@@ -385,7 +385,7 @@
    },
    {
     "t": "doyenne",
-    "pt": "decana"
+    "pt": "a mais velha"
    },
    {
     "t": "grincent",
@@ -410,15 +410,15 @@
     "q": "Pourquoi ce message est-il envoyé à Thomas ?",
     "o": [
      "Pour lui demander de payer deux euros de plus",
-     "Pour lui raconter une réunion qu’il a manquée",
-     "Pour l’inviter à un voyage au Portugal"
+     "Pour lui raconter une réunion qu'il a manquée",
+     "Pour l'inviter à un voyage au Portugal"
     ],
     "c": 1,
     "onde": 1
    },
    {
     "tipo": "detalhe",
-    "q": "Qu’a exigé la doyenne ?",
+    "q": "Qu'a exigé la doyenne ?",
     "o": [
      "Une nouvelle clé pour le trésorier",
      "Des chaises qui ne fassent pas de bruit",
@@ -446,7 +446,7 @@
   "tema": "gente",
   "capacidade": "relatar",
   "genero": "carta",
-  "titulo": "Qui vous l’a dit ?",
+  "titulo": "Qui vous l'a dit ?",
   "titulo_pt": "Quem te contou?",
   "lugar": "Nancy",
   "nomes": [
@@ -461,11 +461,11 @@
       "Carta ao jornal do bairro"
      ],
      [
-      "J’ai soixante et onze ans et je voudrais proposer une règle qui ne coûte rien : avant de répéter une nouvelle, dire de qui on la tient.",
+      "J'ai soixante et onze ans et je voudrais proposer une règle qui ne coûte rien : avant de répéter une nouvelle, dire de qui on la tient.",
       "Tenho setenta e um anos e queria propor uma regra que não custa nada: antes de repetir uma notícia, dizer de quem a gente ouviu."
      ],
      [
-      "Pas “il paraît”, pas “on m’a dit”.",
+      "Pas “il paraît”, pas “on m'a dit”.",
       "Nada de “parece que”, nada de “me disseram”."
      ],
      [
@@ -477,11 +477,11 @@
       "Não sou de dar lição de moral."
      ],
      [
-      "En mars, j’ai moi-même annoncé à toute ma rue que la piscine allait fermer.",
+      "En mars, j'ai moi-même annoncé à toute ma rue que la piscine allait fermer.",
       "Em março, eu mesmo anunciei para a rua inteira que a piscina ia fechar."
      ],
      [
-      "Si quelqu’un m’avait demandé d’où venait l’information, j’aurais dû avouer que je l’avais entendue dans le bus, de dos, et qu’il s’agissait peut-être d’une patinoire.",
+      "Si quelqu'un m'avait demandé d'où venait l'information, j'aurais dû avouer que je l'avais entendue dans le bus, de dos, et qu'il s'agissait peut-être d'une patinoire.",
       "Se alguém tivesse perguntado de onde vinha a informação, eu teria que confessar que ouvi no ônibus, de costas, e que talvez se tratasse de uma pista de patinação."
      ],
      [
@@ -493,35 +493,35 @@
       "Acho o contrário."
      ],
      [
-      "“Ma sœur, qui travaille à la mairie, m’a assuré que…” est une bien meilleure phrase : on sait tout de suite s’il faut écouter, et en plus on prend des nouvelles de la sœur.",
-      "“A minha irmã, que trabalha na prefeitura, me garantiu que…” é uma frase muito melhor: a gente já sabe se vale a pena escutar e ainda fica sabendo da irmã."
+      "“Ma sœur, qui travaille à la mairie, m'a assuré que...” est une bien meilleure phrase : on sait tout de suite s'il faut écouter, et en plus on prend des nouvelles de la sœur.",
+      "“A minha irmã, que trabalha na prefeitura, me garantiu que...” é uma frase muito melhor: a gente já sabe se vale a pena escutar e ainda fica sabendo da irmã."
      ],
      [
       "On me dira aussi que certains veulent rester discrets.",
       "Também vão me dizer que há quem queira ficar discreto."
      ],
      [
-      "C’est leur droit.",
+      "C'est leur droit.",
       "É um direito."
      ],
      [
-      "Qu’ils disent alors : “Quelqu’un me l’a raconté et je ne peux pas vous dire qui.”",
+      "Qu'ils disent alors : “Quelqu'un me l'a raconté et je ne peux pas vous dire qui.”",
       "Então que digam: “Alguém me contou e não posso dizer quem.”"
      ],
      [
-      "L’auditeur fera ses comptes.",
+      "L'auditeur fera ses comptes.",
       "Quem ouve que faça as suas contas."
      ],
      [
-      "Depuis avril, j’applique ma méthode.",
+      "Depuis avril, j'applique ma méthode.",
       "Desde abril, aplico o meu método."
      ],
      [
-      "Je parle moins, c’est vrai, et ma femme affirme que je ne m’en porte que mieux.",
+      "Je parle moins, c'est vrai, et ma femme affirme que je ne m'en porte que mieux.",
       "Falo menos, é verdade, e minha mulher afirma que isso só me fez bem."
      ],
      [
-      "Elle tient cela d’une voisine, qu’elle refuse de nommer.",
+      "Elle tient cela d'une voisine, qu'elle refuse de nommer.",
       "Ela soube disso por uma vizinha, cujo nome se recusa a dizer."
      ],
      [
@@ -556,7 +556,7 @@
   "perguntas": [
    {
     "tipo": "assunto",
-    "q": "Quelle idée l’auteur défend-il ?",
+    "q": "Quelle idée l'auteur défend-il ?",
     "o": [
      "Ne plus jamais parler des affaires de la mairie",
      "Lire le journal du quartier avant de discuter",
@@ -567,7 +567,7 @@
    },
    {
     "tipo": "detalhe",
-    "q": "Que s’est-il passé en mars ?",
+    "q": "Que s'est-il passé en mars ?",
     "o": [
      "Il a fermé la piscine de son quartier",
      "Il a rencontré sa sœur à la mairie",
@@ -581,7 +581,7 @@
     "q": "Que montre la fin de la lettre, avec un certain humour ?",
     "o": [
      "Sa femme a adopté la méthode avant lui",
-     "Même chez lui, sa règle n’est pas toujours suivie",
+     "Même chez lui, sa règle n'est pas toujours suivie",
      "Les voisines lisent ses lettres dans le journal"
     ],
     "c": 1,

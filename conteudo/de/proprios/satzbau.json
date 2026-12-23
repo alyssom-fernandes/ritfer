@@ -1,0 +1,920 @@
+{
+ "ex": "satzbau",
+ "titulo": "O verbo no lugar",
+ "exemplo": "Morgen fahre ich nach Berlin.",
+ "motor": "montar",
+ "frente": "produzir",
+ "como": "Monte a frase, com o verbo no lugar marcado.",
+ "itens": [
+  {
+   "id": "s7-01",
+   "nivel": "A1",
+   "pt": "Amanhã eu vou para Berlim.",
+   "pecas": [
+    "fahre",
+    "morgen",
+    "ich",
+    "nach Berlin"
+   ],
+   "r": [
+    "Morgen fahre ich nach Berlin.",
+    "Ich fahre morgen nach Berlin.",
+    "Nach Berlin fahre ich morgen."
+   ],
+   "e": "Morgen abriu a frase: o verbo é o segundo, e ich vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "fahre"
+   ]
+  },
+  {
+   "id": "s7-02",
+   "nivel": "A1",
+   "pt": "Hoje eu trabalho em casa.",
+   "pecas": [
+    "arbeite",
+    "ich",
+    "heute",
+    "zu Hause"
+   ],
+   "r": [
+    "Heute arbeite ich zu Hause.",
+    "Ich arbeite heute zu Hause.",
+    "Zu Hause arbeite ich heute."
+   ],
+   "e": "Heute ocupa o primeiro lugar; arbeite, o segundo; ich vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "arbeite"
+   ]
+  },
+  {
+   "id": "s7-03",
+   "nivel": "A1",
+   "pt": "Às vezes ela bebe chá.",
+   "pecas": [
+    "trinkt",
+    "sie",
+    "manchmal",
+    "Tee"
+   ],
+   "r": [
+    "Manchmal trinkt sie Tee.",
+    "Sie trinkt manchmal Tee.",
+    "Tee trinkt sie manchmal."
+   ],
+   "e": "Manchmal ocupa o primeiro lugar; trinkt, o segundo; sie vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "trinkt"
+   ]
+  },
+  {
+   "id": "s7-04",
+   "nivel": "A1",
+   "pt": "Agora nós moramos em Hamburgo.",
+   "pecas": [
+    "wohnen",
+    "in Hamburg",
+    "wir",
+    "jetzt"
+   ],
+   "r": [
+    "Jetzt wohnen wir in Hamburg.",
+    "Wir wohnen jetzt in Hamburg.",
+    "In Hamburg wohnen wir jetzt."
+   ],
+   "e": "Jetzt abriu a frase: wir passa para depois do verbo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "wohnen"
+   ]
+  },
+  {
+   "id": "s7-05",
+   "nivel": "A1",
+   "pt": "No sábado nós jogamos futebol.",
+   "pecas": [
+    "spielen",
+    "am Samstag",
+    "wir",
+    "Fußball"
+   ],
+   "r": [
+    "Am Samstag spielen wir Fußball.",
+    "Wir spielen am Samstag Fußball.",
+    "Fußball spielen wir am Samstag.",
+    "Wir spielen Fußball am Samstag."
+   ],
+   "e": "Am Samstag são duas palavras, mas um lugar só. O verbo é o segundo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "spielen"
+   ]
+  },
+  {
+   "id": "s7-06",
+   "nivel": "A1",
+   "pt": "Hoje os meus pais compram pão.",
+   "pecas": [
+    "kaufen",
+    "heute",
+    "meine Eltern",
+    "Brot"
+   ],
+   "r": [
+    "Heute kaufen meine Eltern Brot.",
+    "Meine Eltern kaufen heute Brot.",
+    "Brot kaufen meine Eltern heute.",
+    "Meine Eltern kaufen Brot heute."
+   ],
+   "e": "Heute abriu a frase: meine Eltern passa para depois do verbo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "kaufen"
+   ]
+  },
+  {
+   "id": "s7-07",
+   "nivel": "A1",
+   "pt": "Na segunda-feira começa o curso de alemão.",
+   "pecas": [
+    "beginnt",
+    "am Montag",
+    "der Deutschkurs"
+   ],
+   "r": [
+    "Am Montag beginnt der Deutschkurs.",
+    "Der Deutschkurs beginnt am Montag."
+   ],
+   "e": "Am Montag ocupa o primeiro lugar inteiro. O verbo é o segundo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "beginnt"
+   ]
+  },
+  {
+   "id": "s7-08",
+   "nivel": "A1",
+   "pt": "À noite ele lê um livro.",
+   "pecas": [
+    "liest",
+    "ein Buch",
+    "am Abend",
+    "er"
+   ],
+   "r": [
+    "Am Abend liest er ein Buch.",
+    "Er liest am Abend ein Buch.",
+    "Ein Buch liest er am Abend.",
+    "Er liest ein Buch am Abend."
+   ],
+   "e": "Am Abend abriu a frase: liest é o segundo, e er vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "liest"
+   ]
+  },
+  {
+   "id": "s7-09",
+   "nivel": "A1",
+   "pt": "Isso eu não entendo.",
+   "pecas": [
+    "verstehe",
+    "nicht",
+    "ich",
+    "das"
+   ],
+   "r": [
+    "Das verstehe ich nicht.",
+    "Ich verstehe das nicht."
+   ],
+   "e": "Até o objeto pode abrir a frase. O verbo continua em segundo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "verstehe"
+   ]
+  },
+  {
+   "id": "s7-10",
+   "nivel": "A1",
+   "pt": "No verão faz muito calor.",
+   "pecas": [
+    "ist",
+    "sehr heiß",
+    "im Sommer",
+    "es"
+   ],
+   "r": [
+    "Im Sommer ist es sehr heiß.",
+    "Es ist im Sommer sehr heiß.",
+    "Es ist sehr heiß im Sommer.",
+    "Sehr heiß ist es im Sommer."
+   ],
+   "e": "Im Sommer abriu a frase: ist é o segundo, e es vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s7-11",
+   "nivel": "A1",
+   "pt": "Você é do Brasil?",
+   "pecas": [
+    "du",
+    "aus Brasilien",
+    "kommst"
+   ],
+   "r": [
+    "Kommst du aus Brasilien?"
+   ],
+   "e": "Pergunta de sim ou não: o verbo abre a frase, e du vem depois.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "kommst"
+   ]
+  },
+  {
+   "id": "s7-12",
+   "nivel": "A1",
+   "pt": "Você tem tempo hoje?",
+   "pecas": [
+    "du",
+    "Zeit",
+    "heute",
+    "hast"
+   ],
+   "r": [
+    "Hast du heute Zeit?",
+    "Hast du Zeit heute?"
+   ],
+   "e": "A resposta é sim ou não: hast abre a pergunta.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "hast"
+   ]
+  },
+  {
+   "id": "s7-13",
+   "nivel": "A1",
+   "pt": "O senhor fala inglês?",
+   "pecas": [
+    "Sie",
+    "Englisch",
+    "sprechen"
+   ],
+   "r": [
+    "Sprechen Sie Englisch?"
+   ],
+   "e": "Pergunta de sim ou não: sprechen vem primeiro, e Sie, depois.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "sprechen"
+   ]
+  },
+  {
+   "id": "s7-14",
+   "nivel": "A1",
+   "pt": "Vocês bebem café ou chá?",
+   "pecas": [
+    "oder Tee",
+    "ihr",
+    "trinkt",
+    "Kaffee"
+   ],
+   "r": [
+    "Trinkt ihr Kaffee oder Tee?"
+   ],
+   "e": "Sem palavra de pergunta, quem abre é o verbo: trinkt ihr.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "trinkt"
+   ]
+  },
+  {
+   "id": "s7-15",
+   "nivel": "A1",
+   "pt": "O lugar ainda está livre?",
+   "pecas": [
+    "frei",
+    "ist",
+    "noch",
+    "der Platz"
+   ],
+   "r": [
+    "Ist der Platz noch frei?"
+   ],
+   "e": "Pergunta de sim ou não: ist vem antes de der Platz.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "ist"
+   ]
+  },
+  {
+   "id": "s7-16",
+   "nivel": "A1",
+   "pt": "A sua família também mora aqui?",
+   "pecas": [
+    "auch",
+    "deine Familie",
+    "hier",
+    "wohnt"
+   ],
+   "r": [
+    "Wohnt deine Familie auch hier?",
+    "Wohnt auch deine Familie hier?",
+    "Wohnt deine Familie hier auch?"
+   ],
+   "e": "Pergunta de sim ou não: wohnt vem antes de deine Familie.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "wohnt"
+   ]
+  },
+  {
+   "id": "s7-17",
+   "nivel": "A2",
+   "pt": "Eu fico em casa porque estou doente.",
+   "pecas": [
+    "krank",
+    "weil",
+    "ich",
+    "bin",
+    "Ich bleibe zu Hause,"
+   ],
+   "r": [
+    "Ich bleibe zu Hause, weil ich krank bin."
+   ],
+   "e": "Weil manda o verbo para o fim: bin fecha a frase.",
+   "inicio": "Ich bleibe zu Hause,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "bin"
+   ]
+  },
+  {
+   "id": "s7-18",
+   "nivel": "A2",
+   "pt": "Ele não vem porque trabalha hoje.",
+   "pecas": [
+    "heute",
+    "arbeitet",
+    "er",
+    "weil",
+    "Er kommt nicht,"
+   ],
+   "r": [
+    "Er kommt nicht, weil er heute arbeitet."
+   ],
+   "e": "Weil manda o verbo para o fim: arbeitet vem depois de heute.",
+   "inicio": "Er kommt nicht,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "arbeitet"
+   ]
+  },
+  {
+   "id": "s7-19",
+   "nivel": "A2",
+   "pt": "Eu acho que ela mora em Bonn.",
+   "pecas": [
+    "in Bonn",
+    "sie",
+    "wohnt",
+    "dass",
+    "Ich glaube,"
+   ],
+   "r": [
+    "Ich glaube, dass sie in Bonn wohnt."
+   ],
+   "e": "Dass manda o verbo para o fim: wohnt vem depois de in Bonn.",
+   "inicio": "Ich glaube,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "wohnt"
+   ]
+  },
+  {
+   "id": "s7-20",
+   "nivel": "A2",
+   "pt": "Nós saímos quando faz sol.",
+   "pecas": [
+    "scheint",
+    "wenn",
+    "die Sonne",
+    "Wir gehen raus,"
+   ],
+   "r": [
+    "Wir gehen raus, wenn die Sonne scheint."
+   ],
+   "e": "Wenn manda o verbo para o fim: scheint fecha a frase.",
+   "inicio": "Wir gehen raus,",
+   "casas": [
+    3
+   ],
+   "destaca": [
+    "scheint"
+   ]
+  },
+  {
+   "id": "s7-21",
+   "nivel": "A2",
+   "pt": "Eu sei que você não tem tempo.",
+   "pecas": [
+    "keine Zeit",
+    "du",
+    "dass",
+    "hast",
+    "Ich weiß,"
+   ],
+   "r": [
+    "Ich weiß, dass du keine Zeit hast."
+   ],
+   "e": "Dass manda o verbo para o fim: hast vem depois de keine Zeit.",
+   "inicio": "Ich weiß,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "hast"
+   ]
+  },
+  {
+   "id": "s7-22",
+   "nivel": "A2",
+   "pt": "Ela aprende alemão porque o namorado é de Berlim.",
+   "pecas": [
+    "kommt",
+    "ihr Freund",
+    "aus Berlin",
+    "weil",
+    "Sie lernt Deutsch,"
+   ],
+   "r": [
+    "Sie lernt Deutsch, weil ihr Freund aus Berlin kommt."
+   ],
+   "e": "Weil manda o verbo para o fim: kommt vem depois de aus Berlin.",
+   "inicio": "Sie lernt Deutsch,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "kommt"
+   ]
+  },
+  {
+   "id": "s7-23",
+   "nivel": "A2",
+   "pt": "Me ligue se precisar de ajuda.",
+   "pecas": [
+    "du",
+    "brauchst",
+    "wenn",
+    "Hilfe",
+    "Ruf mich an,"
+   ],
+   "r": [
+    "Ruf mich an, wenn du Hilfe brauchst."
+   ],
+   "e": "Wenn também é se, e manda o verbo para o fim: brauchst.",
+   "inicio": "Ruf mich an,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "brauchst"
+   ]
+  },
+  {
+   "id": "s7-24",
+   "nivel": "A2",
+   "pt": "Que pena que vocês não vêm.",
+   "pecas": [
+    "ihr",
+    "nicht",
+    "kommt",
+    "dass",
+    "Schade,"
+   ],
+   "r": [
+    "Schade, dass ihr nicht kommt."
+   ],
+   "e": "Dass manda o verbo para o fim: até nicht vem antes dele.",
+   "inicio": "Schade,",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "kommt"
+   ]
+  },
+  {
+   "id": "s7-25",
+   "nivel": "A2",
+   "pt": "Depois do trabalho ela vai ao cinema.",
+   "pecas": [
+    "geht",
+    "sie",
+    "nach der Arbeit",
+    "ins Kino"
+   ],
+   "r": [
+    "Nach der Arbeit geht sie ins Kino.",
+    "Sie geht nach der Arbeit ins Kino.",
+    "Ins Kino geht sie nach der Arbeit."
+   ],
+   "e": "Nach der Arbeit é um lugar só, o primeiro. O verbo é o segundo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "geht"
+   ]
+  },
+  {
+   "id": "s7-26",
+   "nivel": "A2",
+   "pt": "Infelizmente eu não tenho dinheiro.",
+   "pecas": [
+    "kein Geld",
+    "habe",
+    "ich",
+    "leider"
+   ],
+   "r": [
+    "Leider habe ich kein Geld.",
+    "Ich habe leider kein Geld."
+   ],
+   "e": "Leider abriu a frase: habe é o segundo, e ich vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "habe"
+   ]
+  },
+  {
+   "id": "s7-27",
+   "nivel": "A2",
+   "pt": "Está chovendo, por isso nós vamos de ônibus.",
+   "pecas": [
+    "den Bus",
+    "deshalb",
+    "wir",
+    "nehmen",
+    "Es regnet,"
+   ],
+   "r": [
+    "Es regnet, deshalb nehmen wir den Bus.",
+    "Es regnet, wir nehmen deshalb den Bus."
+   ],
+   "e": "Deshalb ocupa o primeiro lugar da segunda frase; nehmen, o segundo.",
+   "inicio": "Es regnet,",
+   "casas": [
+    2
+   ],
+   "destaca": [
+    "nehmen"
+   ]
+  },
+  {
+   "id": "s7-28",
+   "nivel": "A2",
+   "pt": "A chave eu não acho.",
+   "pecas": [
+    "nicht",
+    "ich",
+    "den Schlüssel",
+    "finde"
+   ],
+   "r": [
+    "Den Schlüssel finde ich nicht.",
+    "Ich finde den Schlüssel nicht."
+   ],
+   "e": "O objeto abriu a frase: finde é o segundo, e ich vem depois.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "finde"
+   ]
+  },
+  {
+   "id": "s7-29",
+   "nivel": "A2",
+   "pt": "Este ônibus vai para a estação?",
+   "pecas": [
+    "zum Bahnhof",
+    "dieser Bus",
+    "fährt"
+   ],
+   "r": [
+    "Fährt dieser Bus zum Bahnhof?"
+   ],
+   "e": "Pergunta de sim ou não: fährt vem antes de dieser Bus.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "fährt"
+   ]
+  },
+  {
+   "id": "s7-30",
+   "nivel": "A2",
+   "pt": "Tem uma farmácia aqui?",
+   "pecas": [
+    "eine Apotheke",
+    "hier",
+    "es",
+    "gibt"
+   ],
+   "r": [
+    "Gibt es hier eine Apotheke?",
+    "Gibt es eine Apotheke hier?"
+   ],
+   "e": "Na pergunta, es gibt se inverte: gibt abre a frase.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "gibt"
+   ]
+  },
+  {
+   "id": "s7-31",
+   "nivel": "A2",
+   "pt": "Posso perguntar uma coisa ao senhor?",
+   "pecas": [
+    "Sie",
+    "ich",
+    "darf",
+    "etwas",
+    "fragen"
+   ],
+   "r": [
+    "Darf ich Sie etwas fragen?"
+   ],
+   "e": "Darf abre a pergunta, e fragen, o segundo verbo, vai para o fim.",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "darf"
+   ]
+  },
+  {
+   "id": "s7-32",
+   "nivel": "B1",
+   "pt": "Quando chove, eu fico em casa.",
+   "pecas": [
+    "zu Hause",
+    "ich",
+    "bleibe",
+    "Wenn es regnet,"
+   ],
+   "r": [
+    "Wenn es regnet, bleibe ich zu Hause."
+   ],
+   "e": "A oração com wenn conta como primeiro lugar. O verbo vem logo depois.",
+   "inicio": "Wenn es regnet,",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "bleibe"
+   ]
+  },
+  {
+   "id": "s7-33",
+   "nivel": "B1",
+   "pt": "Como estou doente, não vou ao trabalho.",
+   "pecas": [
+    "ich",
+    "nicht",
+    "zur Arbeit",
+    "gehe",
+    "Weil ich krank bin,"
+   ],
+   "r": [
+    "Weil ich krank bin, gehe ich nicht zur Arbeit."
+   ],
+   "e": "A oração com weil ocupa o primeiro lugar. Gehe é o segundo.",
+   "inicio": "Weil ich krank bin,",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "gehe"
+   ]
+  },
+  {
+   "id": "s7-34",
+   "nivel": "B1",
+   "pt": "Ele diz que já conhece o filme.",
+   "pecas": [
+    "kennt",
+    "schon",
+    "dass",
+    "den Film",
+    "er",
+    "Er sagt,"
+   ],
+   "r": [
+    "Er sagt, dass er den Film schon kennt.",
+    "Er sagt, dass er schon den Film kennt."
+   ],
+   "e": "Dass manda o verbo para o fim: kennt vem depois de tudo.",
+   "inicio": "Er sagt,",
+   "casas": [
+    5
+   ],
+   "destaca": [
+    "kennt"
+   ]
+  },
+  {
+   "id": "s7-35",
+   "nivel": "B1",
+   "pt": "Fico feliz porque você vem nos visitar em breve.",
+   "pecas": [
+    "du",
+    "besuchst",
+    "bald",
+    "uns",
+    "weil",
+    "Ich freue mich,"
+   ],
+   "r": [
+    "Ich freue mich, weil du uns bald besuchst."
+   ],
+   "e": "Weil manda o verbo para o fim: besuchst vem depois de uns e bald.",
+   "inicio": "Ich freue mich,",
+   "casas": [
+    5
+   ],
+   "destaca": [
+    "besuchst"
+   ]
+  },
+  {
+   "id": "s7-36",
+   "nivel": "B1",
+   "pt": "Ela economiza porque quer comprar um apartamento.",
+   "pecas": [
+    "kaufen",
+    "sie",
+    "weil",
+    "will",
+    "eine Wohnung",
+    "Sie spart,"
+   ],
+   "r": [
+    "Sie spart, weil sie eine Wohnung kaufen will."
+   ],
+   "e": "Com dois verbos depois de weil, o conjugado fica por último: will.",
+   "inicio": "Sie spart,",
+   "casas": [
+    5
+   ],
+   "destaca": [
+    "will"
+   ]
+  },
+  {
+   "id": "s7-37",
+   "nivel": "B1",
+   "pt": "Há três anos o meu irmão trabalha em Viena.",
+   "pecas": [
+    "arbeitet",
+    "mein Bruder",
+    "in Wien",
+    "seit drei Jahren"
+   ],
+   "r": [
+    "Seit drei Jahren arbeitet mein Bruder in Wien.",
+    "Mein Bruder arbeitet seit drei Jahren in Wien.",
+    "In Wien arbeitet mein Bruder seit drei Jahren."
+   ],
+   "e": "Seit drei Jahren é um lugar só, o primeiro. O verbo é o segundo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "arbeitet"
+   ]
+  },
+  {
+   "id": "s7-38",
+   "nivel": "B2",
+   "pt": "Embora estivesse cansado, ele ainda trabalhou muito tempo.",
+   "pecas": [
+    "er",
+    "hat",
+    "gearbeitet",
+    "noch lange",
+    "Obwohl er müde war,"
+   ],
+   "r": [
+    "Obwohl er müde war, hat er noch lange gearbeitet."
+   ],
+   "e": "A oração com obwohl ocupa o primeiro lugar; hat, o segundo.",
+   "inicio": "Obwohl er müde war,",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "hat"
+   ]
+  },
+  {
+   "id": "s7-39",
+   "nivel": "B2",
+   "pt": "Eu não sabia que não se pode estacionar aqui.",
+   "pecas": [
+    "man",
+    "nicht",
+    "darf",
+    "hier",
+    "dass",
+    "parken",
+    "Ich wusste nicht,"
+   ],
+   "r": [
+    "Ich wusste nicht, dass man hier nicht parken darf.",
+    "Ich wusste nicht, dass man nicht hier parken darf."
+   ],
+   "e": "Com dois verbos depois de dass, o conjugado fica por último: darf.",
+   "inicio": "Ich wusste nicht,",
+   "casas": [
+    6
+   ],
+   "destaca": [
+    "darf"
+   ]
+  },
+  {
+   "id": "s7-40",
+   "nivel": "B2",
+   "pt": "Do nome dele eu não me lembro.",
+   "pecas": [
+    "erinnere",
+    "mich",
+    "ich",
+    "an seinen Namen",
+    "nicht"
+   ],
+   "r": [
+    "An seinen Namen erinnere ich mich nicht.",
+    "Ich erinnere mich nicht an seinen Namen.",
+    "Ich erinnere mich an seinen Namen nicht."
+   ],
+   "e": "An seinen Namen é um lugar só, o primeiro. O verbo é o segundo.",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "erinnere"
+   ]
+  }
+ ]
+}

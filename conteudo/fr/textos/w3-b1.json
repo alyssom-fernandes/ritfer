@@ -1,16 +1,2186 @@
 [
- {"id":"compras-b1-01","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"dialogo","titulo":"Un seul côté","titulo_pt":"Um lado só","lugar":"Toulouse","nomes":["Béatrice"],"vozes":{"Béatrice":"f","vendeur":"m"},"paragrafos":[{"q":"Béatrice","f":[["Bonjour, je voudrais rendre ce grille-pain que j’ai acheté samedi.","Bom dia, eu queria devolver esta torradeira que comprei no sábado."]]},{"q":"vendeur","f":[["Vous avez le ticket de caisse ?","A senhora tem o cupom fiscal?"]]},{"q":"Béatrice","f":[["Le voilà. Il ne grille qu’un côté.","Está aqui. Ela só torra um lado."],["L’autre reste tout blanc, comme s’il ne s’était rien passé.","O outro fica branquinho, como se nada tivesse acontecido."]]},{"q":"vendeur","f":[["Nous allons vérifier. Vous n’auriez pas une tranche sur vous ?","Vamos verificar. A senhora não teria uma fatia aí?"]]},{"q":"Béatrice","f":[["Je ne me promène pas avec du pain dans mon sac.","Eu não ando por aí com pão na bolsa."]]},{"q":"vendeur","f":[["Ne bougez pas, j’ai mon déjeuner dans la réserve.","Não saia daí, meu almoço está no estoque."]]},{"f":[["Il revient avec deux tranches de pain de campagne et branche l’appareil.","Ele volta com duas fatias de pão rústico e liga o aparelho na tomada."],["Une minute plus tard, une odeur de brûlé envahit le rayon.","Um minuto depois, um cheiro de queimado toma conta da seção."]]},{"q":"vendeur","f":[["Regardez, madame : il brûle les deux côtés !","Olhe, senhora: ela queima os dois lados!"],["Il est réparé.","Está consertada."]]},{"q":"Béatrice","f":[["Il est surtout réglé sur six.","Está é regulada no seis."],["Chez moi, je le mets sur deux, et un seul côté chauffe.","Em casa eu ponho no dois, e só um lado esquenta."]]},{"q":"vendeur","f":[["Alors mangez votre pain sur six.","Então coma o seu pão no seis."]]},{"q":"Béatrice","f":[["Et vous, vous allez manger le vôtre comment ?","E o senhor, vai comer o seu como?"]]},{"f":[["Le vendeur regarde son déjeuner noir, soupire et ouvre la caisse pour rembourser.","O vendedor olha o almoço preto, suspira e abre o caixa para devolver o dinheiro."]]}],"palavras":[{"t":"rendre","pt":"devolver"},{"t":"grille-pain","pt":"torradeira"},{"t":"tranche","pt":"fatia"},{"t":"brûlé","pt":"queimado"},{"t":"rembourser","pt":"reembolsar"}],"perguntas":[{"tipo":"assunto","q":"Pourquoi Béatrice revient-elle au magasin ?","o":["Son grille-pain ne fonctionne que d’un côté","Elle veut acheter du pain de campagne","Elle a perdu son ticket de caisse"],"c":0,"onde":0},{"tipo":"detalhe","q":"Avec quoi le vendeur fait-il son essai ?","o":["Une baguette du magasin","Le pain de son propre déjeuner","Une tranche apportée par la cliente"],"c":1,"onde":6},{"tipo":"conclusao","q":"Comment l’affaire se termine-t-elle ?","o":["La cliente garde l’appareil réparé","Le vendeur lui donne un autre modèle","La cliente récupère son argent"],"c":2,"onde":15}]},
- {"id":"compras-b1-02","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"dialogo","titulo":"Le pull vert","titulo_pt":"O suéter verde","lugar":"Dijon","nomes":["Didier"],"vozes":{"Didier":"m","vendeuse":"f"},"paragrafos":[{"q":"Didier","f":[["Bonjour, je voudrais échanger ce pull, ma femme me l’a offert.","Oi, eu queria trocar este suéter, foi minha mulher que me deu."]]},{"q":"vendeuse","f":[["Il a un défaut ?","Tem algum defeito?"]]},{"q":"Didier","f":[["Il est vert.","É verde."]]},{"q":"vendeuse","f":[["Ce n’est pas un défaut, monsieur, c’est une couleur.","Isso não é defeito, senhor, é uma cor."]]},{"q":"Didier","f":[["Sur moi, c’est un défaut. J’ai l’air d’un poireau.","Em mim é defeito. Fico parecendo um alho-poró."]]},{"q":"vendeuse","f":[["Vous avez le reçu ?","O senhor tem o recibo?"]]},{"q":"Didier","f":[["Non, et je ne voudrais pas le lui demander.","Não, e não queria pedir a ela."]]},{"q":"vendeuse","f":[["Attendez… Un pull vert, taille L, payé la semaine dernière ?","Espere... Um suéter verde, tamanho G, pago na semana passada?"],["Une petite dame avec des lunettes rondes ?","Uma senhora baixinha de óculos redondos?"]]},{"q":"Didier","f":[["C’est elle. Comment le savez-vous ?","É ela. Como a senhora sabe?"]]},{"q":"vendeuse","f":[["Elle nous a dit que vous viendriez avant vendredi.","Ela nos disse que o senhor viria antes de sexta."]]},{"q":"Didier","f":[["Et qu’est-ce qu’elle a dit d’autre ?","E o que mais ela disse?"]]},{"q":"vendeuse","f":[["Que vous alliez choisir le gris, parce que vous choisissez toujours le gris.","Que o senhor ia escolher o cinza, porque sempre escolhe o cinza."],["Elle a déjà payé la différence pour le bleu.","Ela já pagou a diferença do azul."]]},{"f":[["Didier reste un long moment devant le rayon.","Didier fica um bom tempo parado diante da seção."],["Le gris lui plaît vraiment beaucoup.","Ele gosta mesmo muito do cinza."]]},{"q":"Didier","f":[["Donnez-moi le bleu.","Me dá o azul."],["Je ne vais pas lui faire ce plaisir deux fois.","Não vou dar esse gostinho a ela duas vezes."]]}],"palavras":[{"t":"échanger","pt":"trocar"},{"t":"offert","pt":"deu de presente"},{"t":"poireau","pt":"alho-poró"},{"t":"reçu","pt":"recibo"},{"t":"lunettes","pt":"óculos"},{"t":"plaisir","pt":"gostinho"}],"perguntas":[{"tipo":"assunto","q":"Que veut faire Didier ?","o":["Changer un cadeau de sa femme","Offrir un pull à sa femme","Acheter des lunettes rondes"],"c":0,"onde":0},{"tipo":"detalhe","q":"Comment la vendeuse reconnaît-elle l’achat ?","o":["Grâce au reçu que Didier a gardé","Parce que la cliente l’avait prévenue de sa visite","Parce que Didier était venu avec elle"],"c":1,"onde":10},{"tipo":"conclusao","q":"Pourquoi Didier prend-il le bleu ?","o":["Le gris n’existe plus dans sa taille","Le bleu coûte moins cher que le gris","Il refuse d’être aussi prévisible que sa femme le pense"],"c":2,"onde":16}]},
- {"id":"compras-b1-03","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"relato","titulo":"Le talon de la mariée","titulo_pt":"O salto da festa","lugar":"Toulouse","nomes":["Jacqueline"],"vozes":{},"paragrafos":[{"f":[["Pour le mariage de sa nièce, Jacqueline avait acheté des chaussures dorées à talons hauts.","Para o casamento da sobrinha, Jacqueline tinha comprado sapatos dourados de salto alto."],["La vendeuse lui avait juré qu’on pouvait danser toute la nuit avec.","A vendedora tinha jurado que dava para dançar a noite inteira com eles."],["Le talon gauche a cassé à la sortie de l’église, avant même les photos.","O salto esquerdo quebrou na saída da igreja, antes até das fotos."],["Elle a passé la soirée assise, un pied sous la table, à regarder les autres danser.","Passou a festa sentada, com um pé debaixo da mesa, vendo os outros dançarem."],["Le lundi, elle est retournée au magasin avec la boîte, le ticket et le talon dans un mouchoir.","Na segunda, voltou à loja com a caixa, o cupom e o salto num lenço."],["La vendeuse a examiné la chaussure et a dit que les talons ne cassaient jamais tout seuls.","A vendedora examinou o sapato e disse que salto nunca quebra sozinho."],["Jacqueline a posé la chaussure sur le comptoir, encore couverte d’herbe.","Jacqueline pôs o sapato no balcão, ainda cheio de grama."],["« Je n’ai fait que marcher. Vous voulez voir la vidéo de ma sœur ? »","“Eu só andei. Quer ver o vídeo da minha irmã?”"],["La responsable est arrivée, a regardé la vidéo et a ri un peu trop fort.","A gerente chegou, viu o vídeo e riu um pouco alto demais."],["Ensuite, elle a proposé un échange ou un remboursement.","Depois ofereceu troca ou reembolso."],["Jacqueline a choisi des sandales plates, argentées, et dix euros en bon d’achat.","Jacqueline escolheu sandálias rasteiras prateadas e mais dez euros em vale-compra."],["Samedi dernier, au baptême du petit, elle a dansé jusqu’à quatre heures.","Sábado passado, no batizado do bebê, ela dançou até as quatro."]]}],"palavras":[{"t":"talons","pt":"saltos"},{"t":"juré","pt":"jurou"},{"t":"mouchoir","pt":"lenço"},{"t":"herbe","pt":"grama"},{"t":"remboursement","pt":"reembolso"},{"t":"plates","pt":"sem salto"}],"perguntas":[{"tipo":"assunto","q":"Quel problème Jacqueline a-t-elle eu ?","o":["Une chaussure s’est abîmée le jour de la fête","Elle a oublié ses chaussures à l’église","On lui a vendu la mauvaise pointure"],"c":0,"onde":0},{"tipo":"detalhe","q":"Que montre-t-elle à la vendeuse ?","o":["La boîte d’une autre paire","La chaussure avec de l’herbe dessus","Une photo du talon dans la rue"],"c":1,"onde":6},{"tipo":"conclusao","q":"Qu’est-ce qui a changé avec la nouvelle paire ?","o":["Elle ne va plus aux fêtes de famille","Elle a porté des talons encore plus hauts","Elle a pu profiter de la fête sans rester assise"],"c":2,"onde":11}]},
- {"id":"compras-b1-04","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"relato","titulo":"Trois pieds","titulo_pt":"Três pés","lugar":"Perpignan","nomes":["Émile"],"vozes":{},"paragrafos":[{"f":[["Émile a commandé une chaise en ligne, à monter soi-même.","Émile encomendou uma cadeira pela internet, daquelas de montar em casa."],["Dans le carton, il y avait un siège, un dossier, douze vis et trois pieds.","Na caixa vieram um assento, um encosto, doze parafusos e três pés."],["Il a écrit au service client, qui lui a demandé une photo.","Ele escreveu ao atendimento, que pediu uma foto."],["Émile a photographié la chaise, penchée contre le mur comme un vieux monsieur.","Émile fotografou a cadeira, encostada na parede como um velhinho."],["Dix jours plus tard, le facteur a apporté un pied, seul, dans un long tube.","Dez dias depois, o carteiro trouxe um pé, sozinho, num tubo comprido."],["Émile l’a vissé, s’est assis et a enfin mangé à sa table.","Émile parafusou, sentou e finalmente comeu à mesa."],["Le lendemain, un énorme paquet l’attendait chez la gardienne.","No dia seguinte, um pacote enorme o esperava com a zeladora."],["C’était une chaise complète, avec ses quatre pieds, « pour nous excuser du retard ».","Era uma cadeira completa, com os quatro pés, “como pedido de desculpas pelo atraso”."],["Il a voulu la renvoyer, mais le service client a répondu que ce n’était pas la peine.","Ele quis mandar de volta, mas o atendimento respondeu que não precisava."],["La semaine suivante, la même chaise est arrivée une deuxième fois.","Na semana seguinte, a mesma cadeira chegou mais uma vez."],["Émile vit dans un studio de dix-huit mètres carrés.","Émile mora numa quitinete de dezoito metros quadrados."],["Depuis hier, il demande à tous ses voisins s’ils n’ont pas besoin de s’asseoir.","Desde ontem, ele pergunta a todos os vizinhos se não estão precisando sentar."]]}],"palavras":[{"t":"commandé","pt":"encomendou"},{"t":"vis","pt":"parafusos"},{"t":"penchée","pt":"inclinada"},{"t":"facteur","pt":"carteiro"},{"t":"gardienne","pt":"zeladora"},{"t":"carton","pt":"caixa"}],"perguntas":[{"tipo":"assunto","q":"Quel était le problème au début ?","o":["Il manquait une pièce à la chaise","La chaise était trop grande pour le studio","La facture était trop chère"],"c":0,"onde":0},{"tipo":"detalhe","q":"Comment Émile reçoit-il la première solution ?","o":["Dans un énorme paquet chez la gardienne","Par le facteur, dans un tube","Au magasin, après une réclamation"],"c":1,"onde":4},{"tipo":"conclusao","q":"Pourquoi demande-t-il à ses voisins s’ils veulent s’asseoir ?","o":["Il les invite à dîner chez lui","Il veut vendre son studio","Il a plus de chaises qu’il n’en a besoin"],"c":2,"onde":11}]},
- {"id":"compras-b1-05","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"mensagem","titulo":"Le ciré qui boit","titulo_pt":"A capa que bebe água","lugar":"Quimper","nomes":["Hélène"],"vozes":{},"paragrafos":[{"f":[["À l’attention du service clients,","Ao atendimento ao cliente,"],["j’ai acheté chez vous, le 3 octobre, un ciré jaune marqué « imperméable ».","comprei aí, no dia 3 de outubro, uma capa de chuva amarela com a etiqueta “impermeável”."],["Je vis à Quimper, donc j’ai pu le tester dès le lendemain.","Moro em Quimper, então pude testar já no dia seguinte."],["Au bout de vingt minutes, mon chemisier était trempé aux épaules et dans le dos.","Em vinte minutos, minha blusa estava encharcada nos ombros e nas costas."],["L’eau passe par les coutures, et la capuche garde une petite piscine sur ma tête.","A água passa pelas costuras, e o capuz segura uma piscininha na minha cabeça."],["Je suis retournée à la boutique, où l’on m’a conseillé de ne pas sortir quand il pleut trop.","Voltei à loja, onde me aconselharam a não sair quando chove demais."],["Si je devais attendre le beau temps, je n’aurais pas besoin d’un ciré.","Se eu tivesse que esperar tempo bom, não precisaria de capa de chuva."],["Je vous demande donc un remboursement de quatre-vingt-neuf euros avant le 30 octobre.","Peço, portanto, o reembolso de oitenta e nove euros até o dia 30 de outubro."],["Je vous joins le reçu et une photo de mon chemisier sur le radiateur.","Envio anexos o recibo e uma foto da minha blusa secando no aquecedor."],["En attendant votre réponse, le ciré est bien au sec, dans mon armoire.","Enquanto aguardo a resposta, a capa está bem sequinha, no meu armário."],["Pour sortir, j’ai repris mon vieux sac-poubelle, qui ne m’a jamais déçue.","Para sair, voltei ao meu velho saco de lixo, que nunca me decepcionou."],["Cordialement,","Atenciosamente,"],["Hélène Le Gall","Hélène Le Gall"]]}],"palavras":[{"t":"ciré","pt":"capa de chuva"},{"t":"trempé","pt":"encharcada"},{"t":"coutures","pt":"costuras"},{"t":"capuche","pt":"capuz"},{"t":"sac-poubelle","pt":"saco de lixo"},{"t":"déçue","pt":"decepcionada"}],"perguntas":[{"tipo":"assunto","q":"Que demande Hélène ?","o":["Qu’on lui rende son argent","Qu’on lui envoie un chemisier","Qu’on change la couleur du ciré"],"c":0,"onde":3},{"tipo":"detalhe","q":"Qu’est-ce qu’on lui a conseillé à la boutique ?","o":["De laver le ciré à froid","D’acheter un parapluie avec","D’éviter les grosses pluies"],"c":2,"onde":5},{"tipo":"conclusao","q":"Que nous dit la fin sur le ciré ?","o":["Elle le porte encore en attendant","Elle ne lui fait plus confiance du tout","Elle l’a jeté à la poubelle"],"c":1,"onde":10}]},
- {"id":"compras-b1-06","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"aviso","titulo":"Échanges et fromages","titulo_pt":"Trocas e queijos","lugar":"Colmar","nomes":[],"vozes":{},"paragrafos":[{"f":[["Épicerie des Deux Ponts : nos règles pour les échanges.","Empório das Duas Pontes: nossas regras de troca."],["Vous avez quinze jours pour rapporter un article, avec le ticket et dans son emballage.","Você tem quinze dias para trazer um artigo de volta, com o cupom e na embalagem."],["Les bocaux ouverts ne sont ni repris ni échangés, sauf s’ils ont un défaut.","Vidros abertos não são aceitos de volta nem trocados, a não ser que tenham defeito."],["Si le couvercle est gonflé, ne l’ouvrez pas et apportez-le-nous tout de suite.","Se a tampa estiver estufada, não abra e traga para nós imediatamente."],["Vous serez remboursé sans discussion.","O dinheiro é devolvido sem discussão."],["Les articles en promotion peuvent être échangés, mais jamais remboursés.","Produtos em promoção podem ser trocados, mas nunca reembolsados."],["Si le paquet de pâtes est déchiré, montrez-le à la caisse avant de partir.","Se o pacote de macarrão estiver rasgado, mostre no caixa antes de sair."],["Les cadeaux peuvent être échangés jusqu’au 15 janvier avec le ticket cadeau.","Presentes podem ser trocados até 15 de janeiro com o cupom-presente."],["Enfin, le munster n’est pas repris.","Por fim, o queijo munster não é aceito de volta."],["Il sent très fort ? Ce n’est pas un défaut.","Está cheirando muito forte? Isso não é defeito."],["C’est même pour cela que vous l’avez acheté.","É justamente por isso que você o comprou."],["Si, au contraire, il ne sent rien du tout, là, venez nous voir : nous serons inquiets.","Se, ao contrário, não cheirar a nada, aí venha falar com a gente: vamos ficar preocupados."]]}],"palavras":[{"t":"échanges","pt":"trocas"},{"t":"emballage","pt":"embalagem"},{"t":"couvercle","pt":"tampa"},{"t":"gonflé","pt":"estufada"},{"t":"déchiré","pt":"rasgado"},{"t":"épicerie","pt":"empório"}],"perguntas":[{"tipo":"assunto","q":"Que présente ce texte ?","o":["Les conditions pour rapporter un achat","Une promotion sur les fromages","Les horaires d’un magasin"],"c":0,"onde":0},{"tipo":"detalhe","q":"Que faire si le couvercle est gonflé ?","o":["L’ouvrir pour vérifier l’odeur","Le rapporter vite sans l’ouvrir","Attendre le mois de janvier"],"c":1,"onde":3},{"tipo":"conclusao","q":"Que penser d’un munster qui n’a aucune odeur ?","o":["C’est normal pour ce fromage","C’est qu’il a été acheté en promotion","C’est le signe d’un possible problème"],"c":2,"onde":11}]},
- {"id":"compras-b1-07","nivel":"B1","tema":"comida-e-compras","capacidade":"compras","genero":"entrevista","titulo":"Au comptoir des retours","titulo_pt":"No balcão de devoluções","lugar":"Dijon","nomes":["Suzanne"],"vozes":{"Suzanne":"f","journaliste":"m"},"paragrafos":[{"q":"journaliste","f":[["Vous travaillez au comptoir des retours depuis vingt ans. Qu’est-ce qu’on y apprend ?","A senhora trabalha no balcão de devoluções há vinte anos. O que se aprende aí?"]]},{"q":"Suzanne","f":[["Que personne ne dit : « J’ai changé d’avis. »","Que ninguém diz: “Mudei de ideia”."],["Les gens préfèrent inventer un défaut.","As pessoas preferem inventar um defeito."],["Une robe trop courte devient une robe « qui a rétréci » sans avoir été lavée.","Um vestido curto demais vira um vestido “que encolheu” sem ter sido lavado."]]},{"q":"journaliste","f":[["Vous les croyez ?","A senhora acredita?"]]},{"q":"Suzanne","f":[["Si le ticket a moins de trente jours, je n’ai pas besoin de les croire.","Se o cupom tem menos de trinta dias, nem preciso acreditar."],["Je rembourse, et tout le monde garde sa dignité.","Devolvo o dinheiro, e todo mundo mantém a dignidade."]]},{"q":"journaliste","f":[["Et le retour le plus étrange ?","E a devolução mais estranha?"]]},{"q":"Suzanne","f":[["Un monsieur a rapporté une valise dont la fermeture coinçait.","Um senhor trouxe de volta uma mala cujo zíper emperrava."],["J’ai réussi à l’ouvrir pendant qu’il signait le formulaire.","Consegui abrir enquanto ele assinava o formulário."],["Dedans, il y avait un sandwich au saucisson, emballé avec soin.","Dentro tinha um sanduíche de salame, embrulhado com todo o cuidado."]]},{"q":"journaliste","f":[["Qu’est-ce que vous avez fait ?","O que a senhora fez?"]]},{"q":"Suzanne","f":[["Je l’ai rangé dans le frigo de la réserve, avec son nom.","Guardei na geladeira do estoque, com o nome dele."],["Le lendemain, il est revenu à l’ouverture.","No dia seguinte, ele voltou assim que abrimos."],["Il ne voulait pas parler de la valise.","Ele não quis falar da mala."]]}],"palavras":[{"t":"retours","pt":"devoluções"},{"t":"avis","pt":"opinião"},{"t":"rétréci","pt":"encolheu"},{"t":"fermeture","pt":"zíper"},{"t":"coinçait","pt":"emperrava"},{"t":"saucisson","pt":"salame"}],"perguntas":[{"tipo":"assunto","q":"Quel est le métier de Suzanne ?","o":["Elle reçoit les articles rapportés","Elle coud des robes sur mesure","Elle vend des sandwichs à la gare"],"c":0,"onde":0},{"tipo":"detalhe","q":"Que fait-elle quand le ticket est récent ?","o":["Elle demande une preuve du défaut","Elle rend l’argent sans discuter","Elle propose seulement un échange"],"c":1,"onde":6},{"tipo":"conclusao","q":"Pourquoi le monsieur est-il revenu le lendemain ?","o":["Pour se plaindre de la fermeture","Pour acheter une autre valise","Très probablement pour récupérer son repas"],"c":2,"onde":13}]},
- {"id":"instrucoes-b1-01","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"dialogo","titulo":"La première crêpe","titulo_pt":"O primeiro crepe","lugar":"Quimper","nomes":["Nicolas","Gisèle"],"vozes":{"Nicolas":"m","Gisèle":"f"},"paragrafos":[{"q":"Nicolas","f":[["Gisèle, ma pâte a des grumeaux.","Gisèle, minha massa está cheia de gruminhos."]]},{"q":"Gisèle","f":[["Tu as tout versé d’un coup, n’est-ce pas ?","Você despejou tudo de uma vez, né?"]]},{"q":"Nicolas","f":[["Comment tu le sais ?","Como você sabe?"]]},{"q":"Gisèle","f":[["Il faut mettre la farine d’abord, puis les œufs au milieu.","Primeiro vai a farinha, depois os ovos no meio."],["Ensuite, le lait, très doucement, en remuant.","Depois o leite, bem devagar, mexendo."]]},{"q":"Nicolas","f":[["Et les grumeaux ?","E os gruminhos?"]]},{"q":"Gisèle","f":[["Passe la pâte dans une passoire, et après, laisse-la reposer une heure.","Passe a massa numa peneira e depois deixe descansar uma hora."]]},{"q":"Nicolas","f":[["Une heure ? Les enfants arrivent dans vingt minutes.","Uma hora? As crianças chegam em vinte minutos."]]},{"q":"Gisèle","f":[["Alors une demi-heure, et tu leur donnes des pommes.","Então meia hora, e você dá maçã para eles."],["Fais chauffer la poêle jusqu’à ce qu’une goutte d’eau saute.","Esquente a frigideira até uma gota d’água pular."],["Un peu de beurre, une louche, tu tournes vite le poignet.","Um pouco de manteiga, uma concha, e gire rápido o pulso."]]},{"q":"Nicolas","f":[["Et si la première est ratée ?","E se o primeiro der errado?"]]},{"q":"Gisèle","f":[["Elle sera ratée, c’est sûr. Elles le sont toujours.","Vai dar errado, com certeza. Sempre dá."]]},{"q":"Nicolas","f":[["Je la jette, alors ?","Então jogo fora?"]]},{"q":"Gisèle","f":[["Jamais ! La première, c’est pour le cuisinier.","Nunca! O primeiro é do cozinheiro."],["Tu la manges debout, avec beaucoup de sucre, avant que les autres la voient.","Você come em pé, com bastante açúcar, antes que os outros vejam."]]}],"palavras":[{"t":"grumeaux","pt":"gruminhos"},{"t":"farine","pt":"farinha"},{"t":"passoire","pt":"peneira"},{"t":"louche","pt":"concha"},{"t":"ratée","pt":"que deu errado"},{"t":"poignet","pt":"pulso"}],"perguntas":[{"tipo":"assunto","q":"Qu’est-ce que Gisèle explique à Nicolas ?","o":["Comment réussir des crêpes","Comment faire une tarte aux pommes","Comment nettoyer une poêle"],"c":0,"onde":3},{"tipo":"detalhe","q":"Comment savoir que la poêle est prête ?","o":["Le beurre devient noir","Une goutte d’eau y saute","La pâte fait des grumeaux"],"c":1,"onde":9},{"tipo":"conclusao","q":"Que faut-il faire de la première crêpe ?","o":["La garder pour les enfants","La jeter à la poubelle","La manger en cachette soi-même"],"c":2,"onde":15}]},
- {"id":"instrucoes-b1-02","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"dialogo","titulo":"Les huîtres de Noël","titulo_pt":"As ostras do Natal","lugar":"Toulouse","nomes":["Octave","Karine"],"vozes":{"Octave":"m","Karine":"f"},"paragrafos":[{"q":"Karine","f":[["Octave, toi qui es de La Rochelle, montre-moi comment on ouvre les huîtres.","Octave, você que é de La Rochelle, me mostra como se abre ostra."]]},{"q":"Octave","f":[["D’abord, tu protèges ta main avec un torchon épais.","Primeiro você protege a mão com um pano de prato grosso."],["La partie creuse en bas, pour ne pas perdre le jus.","A parte funda para baixo, para não perder o líquido."]]},{"q":"Karine","f":[["Comme ça ?","Assim?"]]},{"q":"Octave","f":[["Oui. Ensuite, tu cherches le muscle, à droite, aux deux tiers.","Isso. Depois você procura o músculo, à direita, a dois terços."],["Tu glisses la lame et tu coupes d’un petit geste, sans forcer.","Enfia a lâmina e corta com um movimento curto, sem forçar."]]},{"q":"Karine","f":[["Elle ne veut pas s’ouvrir.","Ela não quer abrir."]]},{"q":"Octave","f":[["Si tu forces, tu vas casser la coquille et te blesser.","Se forçar, você vai quebrar a concha e se machucar."],["Recommence un peu plus haut.","Tente de novo um pouco mais acima."]]},{"q":"Karine","f":[["Voilà ! Et après ?","Pronto! E depois?"]]},{"q":"Octave","f":[["Tu jettes la première eau, et l’huître en refait d’autre en dix minutes.","Você joga fora a primeira água, e a ostra produz outra em dez minutos."]]},{"q":"Karine","f":[["Il m’en reste quarante-sept. Il y a une dernière étape ?","Ainda faltam quarenta e sete. Tem mais alguma etapa?"]]},{"q":"Octave","f":[["Il y en a une, la plus importante.","Tem uma, a mais importante."],["Tu retournes chez le poissonnier et tu lui demandes de le faire.","Você volta ao peixeiro e pede para ele fazer."]]},{"q":"Karine","f":[["Et toi, à La Rochelle ?","E você, em La Rochelle?"]]},{"q":"Octave","f":[["À La Rochelle, c’est exactement ce que ma mère faisait chaque année.","Em La Rochelle, era o que minha mãe fazia todo ano."]]}],"palavras":[{"t":"huîtres","pt":"ostras"},{"t":"torchon","pt":"pano de prato"},{"t":"creuse","pt":"funda"},{"t":"lame","pt":"lâmina"},{"t":"coquille","pt":"concha"},{"t":"blesser","pt":"machucar"}],"perguntas":[{"tipo":"assunto","q":"Que veut apprendre Karine ?","o":["À ouvrir des huîtres","À cuire du poisson","À plier des torchons"],"c":0,"onde":0},{"tipo":"detalhe","q":"Pourquoi ne faut-il pas forcer ?","o":["L’huître perd son goût","On peut se faire mal et casser la coquille","Le couteau ne sert plus après"],"c":1,"onde":7},{"tipo":"conclusao","q":"Qu’est-ce que la fin révèle sur Octave ?","o":["Il a travaillé chez un poissonnier","Il enseigne ce métier depuis des années","Dans sa famille, on faisait souvent ouvrir les huîtres par un autre"],"c":2,"onde":15}]},
- {"id":"instrucoes-b1-03","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"relato","titulo":"Le bissap de Myriam","titulo_pt":"O bissap da Myriam","lugar":"Dakar","nomes":["Myriam"],"vozes":{},"paragrafos":[{"f":[["Au marché de Dakar, Myriam a acheté des fleurs d’hibiscus séchées.","No mercado de Dacar, Myriam comprou flores secas de hibisco."],["Elle voulait faire du bissap pour la fête de son immeuble.","Ela queria fazer bissap para a festa do prédio."],["La vendeuse lui a expliqué les étapes en pliant le sachet.","A vendedora explicou as etapas enquanto dobrava o saquinho."],["Il fallait d’abord rincer les fleurs, deux fois, pour enlever le sable.","Primeiro era preciso enxaguar as flores, duas vezes, para tirar a areia."],["Ensuite, les faire bouillir un quart d’heure et laisser refroidir.","Depois ferver por quinze minutos e deixar esfriar."],["Puis filtrer, sucrer et ajouter de la menthe fraîche à la fin.","Em seguida coar, adoçar e juntar hortelã fresca no final."],["« Et ne portez rien de blanc », a-t-elle dit en riant.","“E não vista nada branco”, disse ela rindo."],["Myriam a ri aussi, puis elle a oublié.","Myriam riu também e depois esqueceu."],["Samedi, elle a préparé huit litres au lieu de deux, parce qu’elle avait mal compté.","No sábado, fez oito litros em vez de dois, porque tinha calculado mal."],["Au moment de filtrer, la grande casserole a glissé.","Na hora de coar, o panelão escorregou."],["Elle a sauvé six litres, mais sa blouse blanche est devenue violette.","Ela salvou seis litros, mas a blusa branca ficou roxa."],["Le soir, les voisins ont tout bu et lui ont demandé où elle avait trouvé cette jolie blouse.","À noite, os vizinhos beberam tudo e perguntaram onde ela tinha achado aquela blusa bonita."]]}],"palavras":[{"t":"séchées","pt":"secas"},{"t":"rincer","pt":"enxaguar"},{"t":"bouillir","pt":"ferver"},{"t":"menthe","pt":"hortelã"},{"t":"casserole","pt":"panela"},{"t":"blouse","pt":"blusa"}],"perguntas":[{"tipo":"assunto","q":"Qu’est-ce que Myriam prépare ?","o":["Une boisson pour les voisins","Un plat de riz au poisson","Une teinture pour ses vêtements"],"c":0,"onde":1},{"tipo":"detalhe","q":"Que faut-il faire après avoir bouilli les fleurs ?","o":["Les rincer une dernière fois","Laisser refroidir avant de filtrer","Ajouter la menthe tout de suite"],"c":1,"onde":4},{"tipo":"conclusao","q":"Que pensent les voisins de la blouse ?","o":["Qu’elle est tachée et fichue","Qu’il faut la laver à l’eau froide","Qu’elle a été teinte ou achetée ainsi"],"c":2,"onde":11}]},
- {"id":"instrucoes-b1-04","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"relato","titulo":"Le soufflé","titulo_pt":"O suflê","lugar":"Paris","nomes":["Richard"],"vozes":{},"paragrafos":[{"f":[["Pour impressionner sa sœur, Richard a décidé de faire un soufflé au fromage.","Para impressionar a irmã, Richard resolveu fazer um suflê de queijo."],["La femme de la vidéo parlait calmement et il l’a suivie pas à pas.","A mulher do vídeo falava com calma, e ele a seguiu passo a passo."],["Il a préparé la sauce, ajouté les jaunes, puis battu les blancs en neige.","Fez o molho, juntou as gemas e depois bateu as claras em neve."],["Il les a mélangés de bas en haut, sans tourner, comme elle l’avait montré.","Misturou de baixo para cima, sem rodar, como ela tinha mostrado."],["« Et surtout, n’ouvrez pas le four avant trente minutes », répétait la femme.","“E, principalmente, não abra o forno antes de trinta minutos”, repetia a mulher."],["Richard s’est assis devant la vitre pour le voir monter.","Richard sentou diante do vidro para vê-lo crescer."],["Au bout de vingt minutes, le soufflé était magnifique, haut et doré.","Depois de vinte minutos, o suflê estava uma beleza, alto e dourado."],["C’est alors que la voisine a sonné pour demander deux œufs.","Foi aí que a vizinha tocou a campainha para pedir dois ovos."],["Richard est allé ouvrir la porte, très fier de ne pas avoir touché au four.","Richard foi abrir a porta, todo orgulhoso de não ter mexido no forno."],["« Ça sent bon chez vous ! », a dit la voisine en entrant.","“Que cheiro bom na sua casa!”, disse a vizinha, entrando."],["Quand il est revenu avec la boîte d’œufs, elle était penchée dans la cuisine.","Quando ele voltou com a caixa de ovos, ela estava curvada na cozinha."],["« Je voulais juste voir », a-t-elle dit, la porte du four à la main.","“Eu só queria ver”, disse ela, com a porta do forno na mão."]]}],"palavras":[{"t":"jaunes","pt":"gemas"},{"t":"blancs en neige","pt":"claras em neve"},{"t":"four","pt":"forno"},{"t":"vitre","pt":"vidro"},{"t":"sonné","pt":"tocou a campainha"},{"t":"fier","pt":"orgulhoso"}],"perguntas":[{"tipo":"assunto","q":"Pourquoi Richard cuisine-t-il ce soir-là ?","o":["Il veut faire bonne impression à sa sœur","La voisine lui a demandé un plat","Il passe un examen de cuisine"],"c":0,"onde":4},{"tipo":"detalhe","q":"Quel est le conseil répété dans la vidéo ?","o":["Battre les blancs très longtemps","Manger le soufflé tout de suite","Garder le four fermé une demi-heure"],"c":2,"onde":7},{"tipo":"conclusao","q":"Qu’arrive-t-il probablement au soufflé ?","o":["Il sort parfait, comme prévu","Il retombe à cause de la voisine","Il brûle pendant que Richard cherche les œufs"],"c":1,"onde":11}]},
- {"id":"instrucoes-b1-05","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"mensagem","titulo":"La cafetière","titulo_pt":"A cafeteira","lugar":"Perpignan","nomes":["Caroline"],"vozes":{},"paragrafos":[{"f":[["Salut la nouvelle colocataire !","Oi, colega de casa nova!"],["Comme je pars tôt, je t’explique la cafetière, qui a du caractère.","Como saio cedo, vou te explicar a cafeteira, que tem gênio forte."],["D’abord, remplis le réservoir jusqu’au trait, pas plus, sinon elle déborde.","Primeiro, encha o reservatório até a marca, não mais, senão transborda."],["Mets deux cuillères de café dans le filtre et tasse légèrement.","Ponha duas colheres de café no filtro e aperte de leve."],["Ferme le couvercle, puis appuie sur le bouton rouge.","Feche a tampa e depois aperte o botão vermelho."],["Rien ne va se passer, c’est normal.","Não vai acontecer nada, é normal."],["Donne-lui deux petites tapes sur le côté gauche, jamais sur le droit.","Dê dois tapinhas no lado esquerdo, nunca no direito."],["La lumière va clignoter, et là, tu attends quatre minutes.","A luz vai piscar, e aí você espera quatro minutos."],["Surtout, ne la débranche pas pendant qu’elle crache.","Não a tire da tomada de jeito nenhum enquanto ela estiver cuspindo."],["Elle tremble un peu et elle envoie de la vapeur vers la fenêtre : laisse-la faire.","Ela treme um pouco e solta vapor para o lado da janela: deixe ela."],["Quand la lumière reste fixe, tu peux poser ta tasse sous le bec.","Quando a luz ficar fixa, você pode pôr a xícara debaixo do bico."],["Si elle fait un bruit de moto, tout va bien.","Se ela fizer barulho de moto, está tudo certo."],["Si elle devient silencieuse d’un coup, sors de la cuisine.","Se ficar muda de repente, saia da cozinha."],["Il y a du lait dans la porte du frigo, mais sens-le avant.","Tem leite na porta da geladeira, mas cheire antes."],["Bonne journée,","Bom dia para você,"],["Caroline","Caroline"]]}],"palavras":[{"t":"caractère","pt":"gênio forte"},{"t":"déborde","pt":"transborda"},{"t":"tasse","pt":"aperte"},{"t":"clignoter","pt":"piscar"},{"t":"débranche","pt":"desligue da tomada"},{"t":"crache","pt":"cospe"}],"perguntas":[{"tipo":"assunto","q":"Qu’est-ce que Caroline explique ?","o":["Le fonctionnement d’un appareil capricieux","La recette d’un café spécial","Les règles de l’appartement"],"c":0,"onde":1},{"tipo":"detalhe","q":"Où faut-il taper ?","o":["Sur le couvercle","Sur le côté gauche","Sur le bouton rouge"],"c":1,"onde":6},{"tipo":"conclusao","q":"Quand la colocataire doit-elle s’inquiéter ?","o":["Quand la machine fait un grand bruit","Quand la lumière se met à clignoter","Quand la machine cesse soudain de faire du bruit"],"c":2,"onde":12}]},
- {"id":"instrucoes-b1-06","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"instrucoes","titulo":"Garder son pain","titulo_pt":"Como guardar o pão","lugar":"","nomes":[],"vozes":{},"paragrafos":[{"f":[["Boulangerie du Lavoir : comment garder votre pain de campagne.","Padaria do Lavadouro: como guardar o seu pão rústico."],["Ne le mettez jamais au réfrigérateur, où il devient sec plus vite.","Nunca ponha na geladeira, onde ele resseca mais depressa."],["Laissez-le dans son sac en papier ou enveloppez-le dans un torchon propre.","Deixe no saco de papel ou enrole num pano de prato limpo."],["Posez-le côté coupé contre la planche.","Apoie o lado cortado na tábua."],["Le plastique garde l’humidité, mais la croûte devient molle.","O plástico segura a umidade, mas a casca fica mole."],["Une boîte à pain en bois ou en métal fait aussi très bien l’affaire.","Uma caixa de pão de madeira ou de metal também resolve muito bem."],["S’il a durci, passez-le sous le robinet, très vite, puis dix minutes au four chaud.","Se endureceu, passe bem rápido na torneira e depois dez minutos no forno quente."],["Vous pouvez aussi le congeler en tranches, le jour même.","Você também pode congelar em fatias, no mesmo dia."],["Sortez seulement celles dont vous avez besoin.","Tire só as que for usar."],["Elles passent directement du congélateur au grille-pain, sans décongeler.","Elas vão direto do congelador para a torradeira, sem descongelar."],["S’il en reste le dimanche, faites du pain perdu avec du lait et un œuf.","Se sobrar no domingo, faça rabanada com leite e ovo."],["S’il n’en reste pas, revenez nous voir : nous ouvrons à sept heures.","Se não sobrar nada, volte aqui: abrimos às sete."],["Et s’il en reste trois jours de suite, achetez le petit, on ne sera pas vexés.","E se sobrar três dias seguidos, compre o menor, não vamos ficar ofendidos."]]}],"palavras":[{"t":"torchon","pt":"pano de prato"},{"t":"planche","pt":"tábua"},{"t":"croûte","pt":"casca"},{"t":"durci","pt":"endureceu"},{"t":"pain perdu","pt":"rabanada"},{"t":"congeler","pt":"congelar"}],"perguntas":[{"tipo":"assunto","q":"De quoi parle ce papier ?","o":["De la façon de conserver le pain","De la recette du pain de campagne","Des horaires d’un lavoir"],"c":0,"onde":0},{"tipo":"detalhe","q":"Comment redonner vie à un pain dur ?","o":["Le garder une nuit au réfrigérateur","Le mouiller vite et le passer au four","L’enfermer dans un sac en plastique"],"c":1,"onde":6},{"tipo":"conclusao","q":"Quel conseil donne la boulangerie au client qui gaspille ?","o":["De venir plus tôt le matin","De faire du pain perdu tous les jours","D’acheter un pain plus petit"],"c":2,"onde":12}]},
- {"id":"instrucoes-b1-07","nivel":"B1","tema":"comida-e-compras","capacidade":"instrucoes","genero":"noticia","titulo":"Le bretzel de travers","titulo_pt":"O bretzel torto","lugar":"Colmar","nomes":[],"vozes":{},"paragrafos":[{"f":[["Jeudi, à Colmar, une boulangère a appris à douze retraités comment on fait un bretzel.","Na quinta, em Colmar, uma padeira ensinou doze aposentados a fazer bretzel."],["Le cours a commencé par la pâte, qu’il faut pétrir pendant dix minutes.","A aula começou pela massa, que precisa ser sovada por dez minutos."],["Ensuite, on la roule en un long boudin, mince aux deux bouts.","Depois se enrola num cordão comprido, fino nas duas pontas."],["On forme un U, on croise les bouts deux fois et on les colle sur le ventre.","Faz-se um U, cruzam-se as pontas duas vezes e elas são grudadas na barriga."],["Avant le four, chaque bretzel plonge trente secondes dans une eau bouillante avec du bicarbonate.","Antes do forno, cada bretzel mergulha trinta segundos em água fervendo com bicarbonato."],["La boulangère a insisté : il faut des gants et des lunettes.","A padeira insistiu: é preciso usar luvas e óculos."],["C’est ce bain qui donne la couleur brune et le goût.","É esse banho que dá a cor morena e o sabor."],["Les élèves ont produit cinquante bretzels, dont certains ressemblaient à des escargots.","Os alunos fizeram cinquenta bretzels, alguns parecidos com caracóis."],["La plupart ont été mangés sur place, encore chauds, avec du beurre.","A maioria foi comida ali mesmo, ainda quente, com manteiga."],["Le plus tordu, lui, est exposé dans la vitrine.","Já o mais torto está exposto na vitrine."],["Une étiquette précise qu’il a été fait par un ancien professeur de géométrie.","Uma etiqueta informa que foi feito por um ex-professor de geometria."]]}],"palavras":[{"t":"retraités","pt":"aposentados"},{"t":"pétrir","pt":"sovar"},{"t":"bouillante","pt":"fervendo"},{"t":"escargots","pt":"caracóis"},{"t":"tordu","pt":"torto"},{"t":"vitrine","pt":"vitrine da loja"}],"perguntas":[{"tipo":"assunto","q":"De quoi parle cet article ?","o":["D’un atelier de boulangerie pour des seniors","D’un concours de géométrie","De l’ouverture d’une nouvelle boulangerie"],"c":0,"onde":0},{"tipo":"detalhe","q":"Pourquoi faut-il porter des gants et des lunettes ?","o":["Le four est très sombre","Le bain chaud au bicarbonate peut faire mal","La pâte colle aux mains pendant dix minutes"],"c":1,"onde":4},{"tipo":"conclusao","q":"Qu’est-ce qui rend la dernière étiquette drôle ?","o":["Le bretzel a été fait par la boulangère","Le bretzel est le meilleur de tous","Le moins droit vient d’un spécialiste des formes"],"c":2,"onde":10}]}
+ {
+  "id": "compras-b1-01",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "dialogo",
+  "titulo": "Un seul côté",
+  "titulo_pt": "Um lado só",
+  "lugar": "Toulouse",
+  "nomes": [
+   "Béatrice"
+  ],
+  "vozes": {
+   "Béatrice": "f",
+   "vendeur": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Béatrice",
+    "f": [
+     [
+      "Bonjour, je voudrais rendre ce grille-pain que j'ai acheté samedi.",
+      "Bom dia, eu queria devolver esta torradeira que comprei no sábado."
+     ]
+    ]
+   },
+   {
+    "q": "vendeur",
+    "f": [
+     [
+      "Vous avez le ticket de caisse ?",
+      "A senhora tem o cupom fiscal?"
+     ]
+    ]
+   },
+   {
+    "q": "Béatrice",
+    "f": [
+     [
+      "Le voilà. Il ne grille qu'un côté.",
+      "Está aqui. Ela só torra um lado."
+     ],
+     [
+      "L'autre reste tout blanc, comme s'il ne s'était rien passé.",
+      "O outro fica branquinho, como se nada tivesse acontecido."
+     ]
+    ]
+   },
+   {
+    "q": "vendeur",
+    "f": [
+     [
+      "Nous allons vérifier. Vous n'auriez pas une tranche sur vous ?",
+      "Vamos verificar. A senhora não teria uma fatia aí?"
+     ]
+    ]
+   },
+   {
+    "q": "Béatrice",
+    "f": [
+     [
+      "Je ne me promène pas avec du pain dans mon sac.",
+      "Eu não ando por aí com pão na bolsa."
+     ]
+    ]
+   },
+   {
+    "q": "vendeur",
+    "f": [
+     [
+      "Ne bougez pas, j'ai mon déjeuner dans la réserve.",
+      "Não saia daí, meu almoço está no estoque."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il revient avec deux tranches de pain de campagne et branche l'appareil.",
+      "Ele volta com duas fatias de pão rústico e liga o aparelho na tomada."
+     ],
+     [
+      "Une minute plus tard, une odeur de brûlé envahit le rayon.",
+      "Um minuto depois, um cheiro de queimado toma conta da seção."
+     ]
+    ]
+   },
+   {
+    "q": "vendeur",
+    "f": [
+     [
+      "Regardez, madame : il brûle les deux côtés !",
+      "Olhe, senhora: ela queima os dois lados!"
+     ],
+     [
+      "Il est réparé.",
+      "Está consertada."
+     ]
+    ]
+   },
+   {
+    "q": "Béatrice",
+    "f": [
+     [
+      "Il est surtout réglé sur six.",
+      "Está é regulada no seis."
+     ],
+     [
+      "Chez moi, je le mets sur deux, et un seul côté chauffe.",
+      "Em casa eu ponho no dois, e só um lado esquenta."
+     ]
+    ]
+   },
+   {
+    "q": "vendeur",
+    "f": [
+     [
+      "Alors grillez votre pain sur six.",
+      "Então torre o seu pão no seis."
+     ]
+    ]
+   },
+   {
+    "q": "Béatrice",
+    "f": [
+     [
+      "Et vous, vous allez manger le vôtre comment ?",
+      "E o senhor, vai comer o seu como?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le vendeur regarde son déjeuner noir, soupire et ouvre la caisse pour rembourser.",
+      "O vendedor olha o almoço preto, suspira e abre o caixa para devolver o dinheiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "rendre",
+    "pt": "devolver"
+   },
+   {
+    "t": "grille-pain",
+    "pt": "torradeira"
+   },
+   {
+    "t": "tranche",
+    "pt": "fatia"
+   },
+   {
+    "t": "brûlé",
+    "pt": "queimado"
+   },
+   {
+    "t": "rembourser",
+    "pt": "reembolsar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pourquoi Béatrice revient-elle au magasin ?",
+    "o": [
+     "Son grille-pain ne fonctionne que d'un côté",
+     "Elle veut acheter du pain de campagne",
+     "Elle a perdu son ticket de caisse"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Avec quoi le vendeur fait-il son essai ?",
+    "o": [
+     "Une baguette du magasin",
+     "Le pain de son propre déjeuner",
+     "Une tranche apportée par la cliente"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Comment l'affaire se termine-t-elle ?",
+    "o": [
+     "La cliente garde l'appareil réparé",
+     "Le vendeur lui donne un autre modèle",
+     "La cliente récupère son argent"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-02",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "dialogo",
+  "titulo": "Le pull vert",
+  "titulo_pt": "O suéter verde",
+  "lugar": "Dijon",
+  "nomes": [
+   "Didier"
+  ],
+  "vozes": {
+   "Didier": "m",
+   "vendeuse": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "Bonjour, je voudrais échanger ce pull, ma femme me l'a offert.",
+      "Oi, eu queria trocar este suéter, foi minha mulher que me deu."
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Il a un défaut ?",
+      "Tem algum defeito?"
+     ]
+    ]
+   },
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "Il est vert.",
+      "É verde."
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Ce n'est pas un défaut, monsieur, c'est une couleur.",
+      "Isso não é defeito, senhor, é uma cor."
+     ]
+    ]
+   },
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "Sur moi, c'est un défaut. J'ai l'air d'un poireau.",
+      "Em mim é defeito. Fico parecendo um alho-poró."
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Vous avez le reçu ?",
+      "O senhor tem o recibo?"
+     ]
+    ]
+   },
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "Non, et je ne voudrais pas le lui demander.",
+      "Não, e não queria pedir a ela."
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Attendez... Un pull vert, taille L, payé la semaine dernière ?",
+      "Espere... Um suéter verde, tamanho G, pago na semana passada?"
+     ],
+     [
+      "Une petite dame avec des lunettes rondes ?",
+      "Uma senhora baixinha de óculos redondos?"
+     ]
+    ]
+   },
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "C'est elle. Comment le savez-vous ?",
+      "É ela. Como a senhora sabe?"
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Elle nous a dit que vous viendriez avant vendredi.",
+      "Ela nos disse que o senhor viria antes de sexta."
+     ]
+    ]
+   },
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "Et qu'est-ce qu'elle a dit d'autre ?",
+      "E o que mais ela disse?"
+     ]
+    ]
+   },
+   {
+    "q": "vendeuse",
+    "f": [
+     [
+      "Que vous alliez choisir le gris, parce que vous choisissez toujours le gris.",
+      "Que o senhor ia escolher o cinza, porque sempre escolhe o cinza."
+     ],
+     [
+      "Elle a déjà payé la différence pour le bleu.",
+      "Ela já pagou a diferença do azul."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Didier reste un long moment devant le rayon.",
+      "Didier fica um bom tempo parado diante da seção."
+     ],
+     [
+      "Le gris lui plaît vraiment beaucoup.",
+      "Ele gosta mesmo muito do cinza."
+     ]
+    ]
+   },
+   {
+    "q": "Didier",
+    "f": [
+     [
+      "Donnez-moi le bleu.",
+      "Me dá o azul."
+     ],
+     [
+      "Je ne vais pas lui faire ce plaisir deux fois.",
+      "Não vou dar esse gostinho a ela duas vezes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "échanger",
+    "pt": "trocar"
+   },
+   {
+    "t": "offert",
+    "pt": "deu de presente"
+   },
+   {
+    "t": "poireau",
+    "pt": "alho-poró"
+   },
+   {
+    "t": "reçu",
+    "pt": "recibo"
+   },
+   {
+    "t": "lunettes",
+    "pt": "óculos"
+   },
+   {
+    "t": "plaisir",
+    "pt": "gostinho"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que veut faire Didier ?",
+    "o": [
+     "Changer un cadeau de sa femme",
+     "Offrir un pull à sa femme",
+     "Acheter des lunettes rondes"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment la vendeuse reconnaît-elle l'achat ?",
+    "o": [
+     "Grâce au reçu que Didier a gardé",
+     "Parce que la cliente l'avait prévenue de sa visite",
+     "Parce que Didier était venu avec elle"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi Didier prend-il le bleu ?",
+    "o": [
+     "Le gris n'existe plus dans sa taille",
+     "Le bleu coûte moins cher que le gris",
+     "Il refuse d'être aussi prévisible que sa femme le pense"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-03",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "relato",
+  "titulo": "Le talon de la tante",
+  "titulo_pt": "O salto da tia",
+  "lugar": "Toulouse",
+  "nomes": [
+   "Jacqueline"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Pour le mariage de sa nièce, Jacqueline avait acheté des chaussures dorées à talons hauts.",
+      "Para o casamento da sobrinha, Jacqueline tinha comprado sapatos dourados de salto alto."
+     ],
+     [
+      "La vendeuse lui avait juré qu'on pouvait danser toute la nuit avec.",
+      "A vendedora tinha jurado que dava para dançar a noite inteira com eles."
+     ],
+     [
+      "Le talon gauche a cassé à la sortie de l'église, avant même les photos.",
+      "O salto esquerdo quebrou na saída da igreja, antes até das fotos."
+     ],
+     [
+      "Elle a passé la soirée assise, un pied sous la table, à regarder les autres danser.",
+      "Passou a festa sentada, com um pé debaixo da mesa, vendo os outros dançarem."
+     ],
+     [
+      "Le lundi, elle est retournée au magasin avec la boîte, le ticket et le talon dans un mouchoir.",
+      "Na segunda, voltou à loja com a caixa, o cupom e o salto num lenço."
+     ],
+     [
+      "La vendeuse a examiné la chaussure et a dit que les talons ne cassaient jamais tout seuls.",
+      "A vendedora examinou o sapato e disse que salto nunca quebra sozinho."
+     ],
+     [
+      "Jacqueline a posé la chaussure sur le comptoir, encore couverte d'herbe.",
+      "Jacqueline pôs o sapato no balcão, ainda cheio de grama."
+     ],
+     [
+      "“Je n'ai fait que marcher. Vous voulez voir la vidéo de ma sœur ?”",
+      "“Eu só andei. Quer ver o vídeo da minha irmã?”"
+     ],
+     [
+      "La responsable est arrivée, a regardé la vidéo et a ri un peu trop fort.",
+      "A gerente chegou, viu o vídeo e riu um pouco alto demais."
+     ],
+     [
+      "Ensuite, elle a proposé un échange ou un remboursement.",
+      "Depois ofereceu troca ou reembolso."
+     ],
+     [
+      "Jacqueline a choisi des sandales plates, argentées, et dix euros en bon d'achat.",
+      "Jacqueline escolheu sandálias rasteiras prateadas e mais dez euros em vale-compra."
+     ],
+     [
+      "Samedi dernier, au baptême du petit, elle a dansé jusqu'à quatre heures.",
+      "Sábado passado, no batizado do bebê, ela dançou até as quatro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "talons",
+    "pt": "saltos"
+   },
+   {
+    "t": "juré",
+    "pt": "jurou"
+   },
+   {
+    "t": "mouchoir",
+    "pt": "lenço"
+   },
+   {
+    "t": "herbe",
+    "pt": "grama"
+   },
+   {
+    "t": "remboursement",
+    "pt": "reembolso"
+   },
+   {
+    "t": "plates",
+    "pt": "sem salto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quel problème Jacqueline a-t-elle eu ?",
+    "o": [
+     "Une chaussure s'est abîmée le jour de la fête",
+     "Elle a oublié ses chaussures à l'église",
+     "On lui a vendu la mauvaise pointure"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que montre-t-elle à la vendeuse ?",
+    "o": [
+     "La boîte d'une autre paire",
+     "La chaussure avec de l'herbe dessus",
+     "Une photo du talon dans la rue"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'est-ce qui a changé avec la nouvelle paire ?",
+    "o": [
+     "Elle ne va plus aux fêtes de famille",
+     "Elle a porté des talons encore plus hauts",
+     "Elle a pu profiter de la fête sans rester assise"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-04",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "relato",
+  "titulo": "Trois pieds",
+  "titulo_pt": "Três pés",
+  "lugar": "Perpignan",
+  "nomes": [
+   "Émile"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Émile a commandé une chaise en ligne, à monter soi-même.",
+      "Émile encomendou uma cadeira pela internet, daquelas de montar em casa."
+     ],
+     [
+      "Dans le carton, il y avait un siège, un dossier, douze vis et trois pieds.",
+      "Na caixa vieram um assento, um encosto, doze parafusos e três pés."
+     ],
+     [
+      "Il a écrit au service client, qui lui a demandé une photo.",
+      "Ele escreveu ao atendimento, que pediu uma foto."
+     ],
+     [
+      "Émile a photographié la chaise, penchée contre le mur comme un vieux monsieur.",
+      "Émile fotografou a cadeira, encostada na parede como um velhinho."
+     ],
+     [
+      "Dix jours plus tard, le facteur a apporté un pied, seul, dans un long tube.",
+      "Dez dias depois, o carteiro trouxe um pé, sozinho, num tubo comprido."
+     ],
+     [
+      "Émile l'a vissé, s'est assis et a enfin mangé à sa table.",
+      "Émile parafusou, sentou e finalmente comeu à mesa."
+     ],
+     [
+      "Le lendemain, un énorme paquet l'attendait chez la gardienne.",
+      "No dia seguinte, um pacote enorme o esperava com a zeladora."
+     ],
+     [
+      "C'était une chaise complète, avec ses quatre pieds, “pour nous excuser du retard”.",
+      "Era uma cadeira completa, com os quatro pés, “como pedido de desculpas pelo atraso”."
+     ],
+     [
+      "Il a voulu la renvoyer, mais le service client a répondu que ce n'était pas la peine.",
+      "Ele quis mandar de volta, mas o atendimento respondeu que não precisava."
+     ],
+     [
+      "La semaine suivante, la même chaise est arrivée une deuxième fois.",
+      "Na semana seguinte, a mesma cadeira chegou mais uma vez."
+     ],
+     [
+      "Émile vit dans un studio de dix-huit mètres carrés.",
+      "Émile mora numa quitinete de dezoito metros quadrados."
+     ],
+     [
+      "Depuis hier, il demande à tous ses voisins s'ils n'ont pas besoin de s'asseoir.",
+      "Desde ontem, ele pergunta a todos os vizinhos se não estão precisando sentar."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "commandé",
+    "pt": "encomendou"
+   },
+   {
+    "t": "vis",
+    "pt": "parafusos"
+   },
+   {
+    "t": "penchée",
+    "pt": "inclinada"
+   },
+   {
+    "t": "facteur",
+    "pt": "carteiro"
+   },
+   {
+    "t": "gardienne",
+    "pt": "zeladora"
+   },
+   {
+    "t": "carton",
+    "pt": "caixa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quel était le problème au début ?",
+    "o": [
+     "Il manquait une pièce à la chaise",
+     "La chaise était trop grande pour le studio",
+     "La facture était trop chère"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment Émile reçoit-il la première solution ?",
+    "o": [
+     "Dans un énorme paquet chez la gardienne",
+     "Par le facteur, dans un tube",
+     "Au magasin, après une réclamation"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi demande-t-il à ses voisins s'ils veulent s'asseoir ?",
+    "o": [
+     "Il les invite à dîner chez lui",
+     "Il veut vendre son studio",
+     "Il a plus de chaises qu'il n'en a besoin"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-05",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "mensagem",
+  "titulo": "Le ciré qui boit",
+  "titulo_pt": "A capa que bebe água",
+  "lugar": "Quimper",
+  "nomes": [
+   "Hélène"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À l'attention du service clients,",
+      "Ao atendimento ao cliente,"
+     ],
+     [
+      "j'ai acheté chez vous, le 3 octobre, un ciré jaune marqué “imperméable”.",
+      "comprei aí, no dia 3 de outubro, uma capa de chuva amarela com a etiqueta “impermeável”."
+     ],
+     [
+      "Je vis à Quimper, donc j'ai pu le tester dès le lendemain.",
+      "Moro em Quimper, então pude testar já no dia seguinte."
+     ],
+     [
+      "Au bout de vingt minutes, mon chemisier était trempé aux épaules et dans le dos.",
+      "Em vinte minutos, minha blusa estava encharcada nos ombros e nas costas."
+     ],
+     [
+      "L'eau passe par les coutures, et la capuche garde une petite piscine sur ma tête.",
+      "A água passa pelas costuras, e o capuz segura uma piscininha na minha cabeça."
+     ],
+     [
+      "Je suis retournée à la boutique, où l'on m'a conseillé de ne pas sortir quand il pleut trop.",
+      "Voltei à loja, onde me aconselharam a não sair quando chove demais."
+     ],
+     [
+      "Si je devais attendre le beau temps, je n'aurais pas besoin d'un ciré.",
+      "Se eu tivesse que esperar tempo bom, não precisaria de capa de chuva."
+     ],
+     [
+      "Je vous demande donc un remboursement de quatre-vingt-neuf euros avant le 30 octobre.",
+      "Peço, portanto, o reembolso de oitenta e nove euros até o dia 30 de outubro."
+     ],
+     [
+      "Je vous joins le reçu et une photo de mon chemisier sur le radiateur.",
+      "Envio anexos o recibo e uma foto da minha blusa secando no aquecedor."
+     ],
+     [
+      "En attendant votre réponse, le ciré est bien au sec, dans mon armoire.",
+      "Enquanto aguardo a resposta, a capa está bem sequinha, no meu armário."
+     ],
+     [
+      "Pour sortir, j'ai repris mon vieux sac-poubelle, qui ne m'a jamais déçue.",
+      "Para sair, voltei ao meu velho saco de lixo, que nunca me decepcionou."
+     ],
+     [
+      "Cordialement,",
+      "Atenciosamente,"
+     ],
+     [
+      "Hélène Le Gall",
+      "Hélène Le Gall"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "ciré",
+    "pt": "capa de chuva"
+   },
+   {
+    "t": "trempé",
+    "pt": "encharcada"
+   },
+   {
+    "t": "coutures",
+    "pt": "costuras"
+   },
+   {
+    "t": "capuche",
+    "pt": "capuz"
+   },
+   {
+    "t": "sac-poubelle",
+    "pt": "saco de lixo"
+   },
+   {
+    "t": "déçue",
+    "pt": "decepcionada"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que demande Hélène ?",
+    "o": [
+     "Qu'on lui rende son argent",
+     "Qu'on lui envoie un chemisier",
+     "Qu'on change la couleur du ciré"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qu'est-ce qu'on lui a conseillé à la boutique ?",
+    "o": [
+     "De laver le ciré à froid",
+     "D'acheter un parapluie avec",
+     "D'éviter les grosses pluies"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que nous dit la fin sur le ciré ?",
+    "o": [
+     "Elle le porte encore en attendant",
+     "Elle ne lui fait plus confiance du tout",
+     "Elle l'a jeté à la poubelle"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-06",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "aviso",
+  "titulo": "Échanges et fromages",
+  "titulo_pt": "Trocas e queijos",
+  "lugar": "Colmar",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Épicerie des Deux Ponts : nos règles pour les échanges.",
+      "Empório das Duas Pontes: nossas regras de troca."
+     ],
+     [
+      "Vous avez quinze jours pour rapporter un article, avec le ticket et dans son emballage.",
+      "Você tem quinze dias para trazer um artigo de volta, com o cupom e na embalagem."
+     ],
+     [
+      "Les bocaux ouverts ne sont ni repris ni échangés, sauf s'ils ont un défaut.",
+      "Vidros abertos não são aceitos de volta nem trocados, a não ser que tenham defeito."
+     ],
+     [
+      "Si le couvercle est gonflé, ne l'ouvrez pas et apportez-le-nous tout de suite.",
+      "Se a tampa estiver estufada, não abra e traga para nós imediatamente."
+     ],
+     [
+      "Vous serez remboursé sans discussion.",
+      "O dinheiro é devolvido sem discussão."
+     ],
+     [
+      "Les articles en promotion peuvent être échangés, mais jamais remboursés.",
+      "Produtos em promoção podem ser trocados, mas nunca reembolsados."
+     ],
+     [
+      "Si le paquet de pâtes est déchiré, montrez-le à la caisse avant de partir.",
+      "Se o pacote de macarrão estiver rasgado, mostre no caixa antes de sair."
+     ],
+     [
+      "Les cadeaux peuvent être échangés jusqu'au 15 janvier avec le ticket cadeau.",
+      "Presentes podem ser trocados até 15 de janeiro com o cupom-presente."
+     ],
+     [
+      "Enfin, le munster n'est pas repris.",
+      "Por fim, o queijo munster não é aceito de volta."
+     ],
+     [
+      "Il sent très fort ? Ce n'est pas un défaut.",
+      "Está cheirando muito forte? Isso não é defeito."
+     ],
+     [
+      "C'est même pour cela que vous l'avez acheté.",
+      "É justamente por isso que você o comprou."
+     ],
+     [
+      "Si, au contraire, il ne sent rien du tout, là, venez nous voir : nous serons inquiets.",
+      "Se, ao contrário, não cheirar a nada, aí venha falar com a gente: vamos ficar preocupados."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "échanges",
+    "pt": "trocas"
+   },
+   {
+    "t": "emballage",
+    "pt": "embalagem"
+   },
+   {
+    "t": "couvercle",
+    "pt": "tampa"
+   },
+   {
+    "t": "gonflé",
+    "pt": "estufada"
+   },
+   {
+    "t": "déchiré",
+    "pt": "rasgado"
+   },
+   {
+    "t": "épicerie",
+    "pt": "empório"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que présente ce texte ?",
+    "o": [
+     "Les conditions pour rapporter un achat",
+     "Une promotion sur les fromages",
+     "Les horaires d'un magasin"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que faire si le couvercle est gonflé ?",
+    "o": [
+     "L'ouvrir pour vérifier l'odeur",
+     "Le rapporter vite sans l'ouvrir",
+     "Attendre le mois de janvier"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que penser d'un munster qui n'a aucune odeur ?",
+    "o": [
+     "C'est normal pour ce fromage",
+     "C'est qu'il a été acheté en promotion",
+     "C'est le signe d'un possible problème"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "compras-b1-07",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "compras",
+  "genero": "entrevista",
+  "titulo": "Au comptoir des retours",
+  "titulo_pt": "No balcão de devoluções",
+  "lugar": "Dijon",
+  "nomes": [
+   "Suzanne"
+  ],
+  "vozes": {
+   "Suzanne": "f",
+   "journaliste": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Vous travaillez au comptoir des retours depuis vingt ans. Qu'est-ce qu'on y apprend ?",
+      "A senhora trabalha no balcão de devoluções há vinte anos. O que se aprende aí?"
+     ]
+    ]
+   },
+   {
+    "q": "Suzanne",
+    "f": [
+     [
+      "Que personne ne dit : “J'ai changé d'avis.”",
+      "Que ninguém diz: “Mudei de ideia”."
+     ],
+     [
+      "Les gens préfèrent inventer un défaut.",
+      "As pessoas preferem inventar um defeito."
+     ],
+     [
+      "Une robe trop courte devient une robe “qui a rétréci” sans avoir été lavée.",
+      "Um vestido curto demais vira um vestido “que encolheu” sem ter sido lavado."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Vous les croyez ?",
+      "A senhora acredita?"
+     ]
+    ]
+   },
+   {
+    "q": "Suzanne",
+    "f": [
+     [
+      "Si le ticket a moins de trente jours, je n'ai pas besoin de les croire.",
+      "Se o cupom tem menos de trinta dias, nem preciso acreditar."
+     ],
+     [
+      "Je rembourse, et tout le monde garde sa dignité.",
+      "Devolvo o dinheiro, e todo mundo mantém a dignidade."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Et le retour le plus étrange ?",
+      "E a devolução mais estranha?"
+     ]
+    ]
+   },
+   {
+    "q": "Suzanne",
+    "f": [
+     [
+      "Un monsieur a rapporté une valise dont la fermeture coinçait.",
+      "Um senhor trouxe de volta uma mala cujo zíper emperrava."
+     ],
+     [
+      "J'ai réussi à l'ouvrir pendant qu'il signait le formulaire.",
+      "Consegui abrir enquanto ele assinava o formulário."
+     ],
+     [
+      "Dedans, il y avait un sandwich au saucisson, emballé avec soin.",
+      "Dentro tinha um sanduíche de salame, embrulhado com todo o cuidado."
+     ]
+    ]
+   },
+   {
+    "q": "journaliste",
+    "f": [
+     [
+      "Qu'est-ce que vous avez fait ?",
+      "O que a senhora fez?"
+     ]
+    ]
+   },
+   {
+    "q": "Suzanne",
+    "f": [
+     [
+      "Je l'ai rangé dans le frigo de la réserve, avec son nom.",
+      "Guardei na geladeira do estoque, com o nome dele."
+     ],
+     [
+      "Le lendemain, il est revenu à l'ouverture.",
+      "No dia seguinte, ele voltou assim que abrimos."
+     ],
+     [
+      "Il ne voulait pas parler de la valise.",
+      "Ele não quis falar da mala."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "retours",
+    "pt": "devoluções"
+   },
+   {
+    "t": "avis",
+    "pt": "opinião"
+   },
+   {
+    "t": "rétréci",
+    "pt": "encolheu"
+   },
+   {
+    "t": "fermeture",
+    "pt": "zíper"
+   },
+   {
+    "t": "coinçait",
+    "pt": "emperrava"
+   },
+   {
+    "t": "saucisson",
+    "pt": "salame"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quel est le métier de Suzanne ?",
+    "o": [
+     "Elle reçoit les articles rapportés",
+     "Elle coud des robes sur mesure",
+     "Elle vend des sandwichs à la gare"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que fait-elle quand le ticket est récent ?",
+    "o": [
+     "Elle demande une preuve du défaut",
+     "Elle rend l'argent sans discuter",
+     "Elle propose seulement un échange"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Pourquoi le monsieur est-il revenu le lendemain ?",
+    "o": [
+     "Pour se plaindre de la fermeture",
+     "Pour acheter une autre valise",
+     "Très probablement pour récupérer son repas"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-01",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "dialogo",
+  "titulo": "La première crêpe",
+  "titulo_pt": "O primeiro crepe",
+  "lugar": "Quimper",
+  "nomes": [
+   "Nicolas",
+   "Gisèle"
+  ],
+  "vozes": {
+   "Nicolas": "m",
+   "Gisèle": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Nicolas",
+    "f": [
+     [
+      "Gisèle, ma pâte a des grumeaux.",
+      "Gisèle, minha massa está cheia de gruminhos."
+     ]
+    ]
+   },
+   {
+    "q": "Gisèle",
+    "f": [
+     [
+      "Tu as tout versé d'un coup, hein ?",
+      "Você despejou tudo de uma vez, né?"
+     ]
+    ]
+   },
+   {
+    "q": "Nicolas",
+    "f": [
+     [
+      "Comment tu le sais ?",
+      "Como você sabe?"
+     ]
+    ]
+   },
+   {
+    "q": "Gisèle",
+    "f": [
+     [
+      "Il faut mettre la farine d'abord, puis les œufs au milieu.",
+      "Primeiro vai a farinha, depois os ovos no meio."
+     ],
+     [
+      "Ensuite, le lait, très doucement, en remuant.",
+      "Depois o leite, bem devagar, mexendo."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolas",
+    "f": [
+     [
+      "Et les grumeaux ?",
+      "E os gruminhos?"
+     ]
+    ]
+   },
+   {
+    "q": "Gisèle",
+    "f": [
+     [
+      "Passe la pâte dans une passoire, et après, laisse-la reposer une heure.",
+      "Passe a massa numa peneira e depois deixe descansar uma hora."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolas",
+    "f": [
+     [
+      "Une heure ? Les enfants arrivent dans vingt minutes.",
+      "Uma hora? As crianças chegam em vinte minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Gisèle",
+    "f": [
+     [
+      "Alors une demi-heure, et tu leur donnes des pommes.",
+      "Então meia hora, e você dá maçã para eles."
+     ],
+     [
+      "Fais chauffer la poêle jusqu'à ce qu'une goutte d'eau saute.",
+      "Esquente a frigideira até uma gota d'água pular."
+     ],
+     [
+      "Un peu de beurre, une louche, tu tournes vite le poignet.",
+      "Um pouco de manteiga, uma concha, e gire rápido o pulso."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolas",
+    "f": [
+     [
+      "Et si la première est ratée ?",
+      "E se o primeiro der errado?"
+     ]
+    ]
+   },
+   {
+    "q": "Gisèle",
+    "f": [
+     [
+      "Elle sera ratée, c'est sûr. Elles le sont toujours.",
+      "Vai dar errado, com certeza. Sempre dá."
+     ]
+    ]
+   },
+   {
+    "q": "Nicolas",
+    "f": [
+     [
+      "Je la jette, alors ?",
+      "Então jogo fora?"
+     ]
+    ]
+   },
+   {
+    "q": "Gisèle",
+    "f": [
+     [
+      "Jamais ! La première, c'est pour le cuisinier.",
+      "Nunca! O primeiro é do cozinheiro."
+     ],
+     [
+      "Tu la manges debout, avec beaucoup de sucre, avant que les autres la voient.",
+      "Você come em pé, com bastante açúcar, antes que os outros vejam."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "grumeaux",
+    "pt": "gruminhos"
+   },
+   {
+    "t": "farine",
+    "pt": "farinha"
+   },
+   {
+    "t": "passoire",
+    "pt": "peneira"
+   },
+   {
+    "t": "louche",
+    "pt": "concha"
+   },
+   {
+    "t": "ratée",
+    "pt": "que deu errado"
+   },
+   {
+    "t": "poignet",
+    "pt": "pulso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-ce que Gisèle explique à Nicolas ?",
+    "o": [
+     "Comment réussir des crêpes",
+     "Comment faire une tarte aux pommes",
+     "Comment nettoyer une poêle"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment savoir que la poêle est prête ?",
+    "o": [
+     "Le beurre devient noir",
+     "Une goutte d'eau y saute",
+     "La pâte fait des grumeaux"
+    ],
+    "c": 1,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que faut-il faire de la première crêpe ?",
+    "o": [
+     "La garder pour les enfants",
+     "La jeter à la poubelle",
+     "La manger en cachette soi-même"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-02",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "dialogo",
+  "titulo": "Les huîtres de Noël",
+  "titulo_pt": "As ostras do Natal",
+  "lugar": "Toulouse",
+  "nomes": [
+   "Octave",
+   "Karine"
+  ],
+  "vozes": {
+   "Octave": "m",
+   "Karine": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Karine",
+    "f": [
+     [
+      "Octave, toi qui es de La Rochelle, montre-moi comment on ouvre les huîtres.",
+      "Octave, você que é de La Rochelle, me mostra como se abre ostra."
+     ]
+    ]
+   },
+   {
+    "q": "Octave",
+    "f": [
+     [
+      "D'abord, tu protèges ta main avec un torchon épais.",
+      "Primeiro você protege a mão com um pano de prato grosso."
+     ],
+     [
+      "La partie creuse en bas, pour ne pas perdre le jus.",
+      "A parte funda para baixo, para não perder o líquido."
+     ]
+    ]
+   },
+   {
+    "q": "Karine",
+    "f": [
+     [
+      "Comme ça ?",
+      "Assim?"
+     ]
+    ]
+   },
+   {
+    "q": "Octave",
+    "f": [
+     [
+      "Oui. Ensuite, tu cherches le muscle, à droite, aux deux tiers.",
+      "Isso. Depois você procura o músculo, à direita, a dois terços."
+     ],
+     [
+      "Tu glisses la lame et tu coupes d'un petit geste, sans forcer.",
+      "Enfia a lâmina e corta com um movimento curto, sem forçar."
+     ]
+    ]
+   },
+   {
+    "q": "Karine",
+    "f": [
+     [
+      "Elle ne veut pas s'ouvrir.",
+      "Ela não quer abrir."
+     ]
+    ]
+   },
+   {
+    "q": "Octave",
+    "f": [
+     [
+      "Si tu forces, tu vas casser la coquille et te blesser.",
+      "Se forçar, você vai quebrar a concha e se machucar."
+     ],
+     [
+      "Recommence un peu plus haut.",
+      "Tente de novo um pouco mais acima."
+     ]
+    ]
+   },
+   {
+    "q": "Karine",
+    "f": [
+     [
+      "Voilà ! Et après ?",
+      "Pronto! E depois?"
+     ]
+    ]
+   },
+   {
+    "q": "Octave",
+    "f": [
+     [
+      "Tu jettes la première eau, et l'huître en refait d'autre en dix minutes.",
+      "Você joga fora a primeira água, e a ostra produz outra em dez minutos."
+     ]
+    ]
+   },
+   {
+    "q": "Karine",
+    "f": [
+     [
+      "Il m'en reste quarante-sept. Il y a une dernière étape ?",
+      "Ainda faltam quarenta e sete. Tem mais alguma etapa?"
+     ]
+    ]
+   },
+   {
+    "q": "Octave",
+    "f": [
+     [
+      "Il y en a une, la plus importante.",
+      "Tem uma, a mais importante."
+     ],
+     [
+      "Tu retournes chez le poissonnier et tu lui demandes de le faire.",
+      "Você volta ao peixeiro e pede para ele fazer."
+     ]
+    ]
+   },
+   {
+    "q": "Karine",
+    "f": [
+     [
+      "Et toi, à La Rochelle ?",
+      "E você, em La Rochelle?"
+     ]
+    ]
+   },
+   {
+    "q": "Octave",
+    "f": [
+     [
+      "À La Rochelle, c'est exactement ce que ma mère faisait chaque année.",
+      "Em La Rochelle, era o que minha mãe fazia todo ano."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "huîtres",
+    "pt": "ostras"
+   },
+   {
+    "t": "torchon",
+    "pt": "pano de prato"
+   },
+   {
+    "t": "creuse",
+    "pt": "funda"
+   },
+   {
+    "t": "lame",
+    "pt": "lâmina"
+   },
+   {
+    "t": "coquille",
+    "pt": "concha"
+   },
+   {
+    "t": "blesser",
+    "pt": "machucar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Que veut apprendre Karine ?",
+    "o": [
+     "À ouvrir des huîtres",
+     "À cuire du poisson",
+     "À plier des torchons"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi ne faut-il pas forcer ?",
+    "o": [
+     "L'huître perd son goût",
+     "On peut se faire mal et casser la coquille",
+     "Le couteau ne sert plus après"
+    ],
+    "c": 1,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'est-ce que la fin révèle sur Octave ?",
+    "o": [
+     "Il a travaillé chez un poissonnier",
+     "Il enseigne ce métier depuis des années",
+     "Dans sa famille, on faisait souvent ouvrir les huîtres par un autre"
+    ],
+    "c": 2,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-03",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "relato",
+  "titulo": "Le bissap de Myriam",
+  "titulo_pt": "O bissap da Myriam",
+  "lugar": "Dakar",
+  "nomes": [
+   "Myriam"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Au marché de Dakar, Myriam a acheté des fleurs d'hibiscus séchées.",
+      "No mercado de Dacar, Myriam comprou flores secas de hibisco."
+     ],
+     [
+      "Elle voulait faire du bissap pour la fête de son immeuble.",
+      "Ela queria fazer bissap para a festa do prédio."
+     ],
+     [
+      "La vendeuse lui a expliqué les étapes en pliant le sachet.",
+      "A vendedora explicou as etapas enquanto dobrava o saquinho."
+     ],
+     [
+      "Il fallait d'abord rincer les fleurs, deux fois, pour enlever le sable.",
+      "Primeiro era preciso enxaguar as flores, duas vezes, para tirar a areia."
+     ],
+     [
+      "Ensuite, les faire bouillir un quart d'heure et laisser refroidir.",
+      "Depois ferver por quinze minutos e deixar esfriar."
+     ],
+     [
+      "Puis filtrer, sucrer et ajouter de la menthe fraîche à la fin.",
+      "Em seguida coar, adoçar e juntar hortelã fresca no final."
+     ],
+     [
+      "“Et ne portez rien de blanc”, a-t-elle dit en riant.",
+      "“E não vista nada branco”, disse ela rindo."
+     ],
+     [
+      "Myriam a ri aussi, puis elle a oublié.",
+      "Myriam riu também e depois esqueceu."
+     ],
+     [
+      "Samedi, elle a préparé huit litres au lieu de deux, parce qu'elle avait mal compté.",
+      "No sábado, fez oito litros em vez de dois, porque tinha calculado mal."
+     ],
+     [
+      "Au moment de filtrer, la grande casserole a glissé.",
+      "Na hora de coar, o panelão escorregou."
+     ],
+     [
+      "Elle a sauvé six litres, mais son chemisier blanc est devenu violet.",
+      "Ela salvou seis litros, mas a blusa branca ficou roxa."
+     ],
+     [
+      "Le soir, les voisins ont tout bu et lui ont demandé où elle avait trouvé ce joli chemisier.",
+      "À noite, os vizinhos beberam tudo e perguntaram onde ela tinha achado aquela blusa bonita."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "séchées",
+    "pt": "secas"
+   },
+   {
+    "t": "rincer",
+    "pt": "enxaguar"
+   },
+   {
+    "t": "bouillir",
+    "pt": "ferver"
+   },
+   {
+    "t": "menthe",
+    "pt": "hortelã"
+   },
+   {
+    "t": "casserole",
+    "pt": "panela"
+   },
+   {
+    "t": "chemisier",
+    "pt": "blusa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-ce que Myriam prépare ?",
+    "o": [
+     "Une boisson pour les voisins",
+     "Un plat de riz au poisson",
+     "Une teinture pour ses vêtements"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Que faut-il faire après avoir bouilli les fleurs ?",
+    "o": [
+     "Les rincer une dernière fois",
+     "Laisser refroidir avant de filtrer",
+     "Ajouter la menthe tout de suite"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que pensent les voisins du chemisier ?",
+    "o": [
+     "Qu'il est taché et fichu",
+     "Qu'il faut le laver à l'eau froide",
+     "Qu'il a été teint ou acheté ainsi"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-04",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "relato",
+  "titulo": "Le soufflé",
+  "titulo_pt": "O suflê",
+  "lugar": "Paris",
+  "nomes": [
+   "Richard"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Pour impressionner sa sœur, Richard a décidé de faire un soufflé au fromage.",
+      "Para impressionar a irmã, Richard resolveu fazer um suflê de queijo."
+     ],
+     [
+      "La femme de la vidéo parlait calmement et il l'a suivie pas à pas.",
+      "A mulher do vídeo falava com calma, e ele a seguiu passo a passo."
+     ],
+     [
+      "Il a préparé la sauce, ajouté les jaunes, puis battu les blancs en neige.",
+      "Fez o molho, juntou as gemas e depois bateu as claras em neve."
+     ],
+     [
+      "Il les a mélangés de bas en haut, sans tourner, comme elle l'avait montré.",
+      "Misturou de baixo para cima, sem rodar, como ela tinha mostrado."
+     ],
+     [
+      "“Et surtout, n'ouvrez pas le four avant trente minutes”, répétait la femme.",
+      "“E, principalmente, não abra o forno antes de trinta minutos”, repetia a mulher."
+     ],
+     [
+      "Richard s'est assis devant la vitre pour le voir monter.",
+      "Richard sentou diante do vidro para vê-lo crescer."
+     ],
+     [
+      "Au bout de vingt minutes, le soufflé était magnifique, haut et doré.",
+      "Depois de vinte minutos, o suflê estava uma beleza, alto e dourado."
+     ],
+     [
+      "C'est alors que la voisine a sonné pour demander deux œufs.",
+      "Foi aí que a vizinha tocou a campainha para pedir dois ovos."
+     ],
+     [
+      "Richard est allé ouvrir la porte, très fier de ne pas avoir touché au four.",
+      "Richard foi abrir a porta, todo orgulhoso de não ter mexido no forno."
+     ],
+     [
+      "“Ça sent bon chez vous !”, a dit la voisine en entrant.",
+      "“Que cheiro bom na sua casa!”, disse a vizinha, entrando."
+     ],
+     [
+      "Quand il est revenu avec la boîte d'œufs, elle était penchée dans la cuisine.",
+      "Quando ele voltou com a caixa de ovos, ela estava curvada na cozinha."
+     ],
+     [
+      "“Je voulais juste voir”, a-t-elle dit, la porte du four à la main.",
+      "“Eu só queria ver”, disse ela, com a porta do forno na mão."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "jaunes",
+    "pt": "gemas"
+   },
+   {
+    "t": "blancs en neige",
+    "pt": "claras em neve"
+   },
+   {
+    "t": "four",
+    "pt": "forno"
+   },
+   {
+    "t": "vitre",
+    "pt": "vidro"
+   },
+   {
+    "t": "sonné",
+    "pt": "tocou a campainha"
+   },
+   {
+    "t": "fier",
+    "pt": "orgulhoso"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Pourquoi Richard cuisine-t-il ce soir-là ?",
+    "o": [
+     "Il veut faire bonne impression à sa sœur",
+     "La voisine lui a demandé un plat",
+     "Il passe un examen de cuisine"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quel est le conseil répété dans la vidéo ?",
+    "o": [
+     "Battre les blancs très longtemps",
+     "Manger le soufflé tout de suite",
+     "Garder le four fermé une demi-heure"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'arrive-t-il probablement au soufflé ?",
+    "o": [
+     "Il sort parfait, comme prévu",
+     "Il retombe à cause de la voisine",
+     "Il brûle pendant que Richard cherche les œufs"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-05",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "mensagem",
+  "titulo": "La cafetière",
+  "titulo_pt": "A cafeteira",
+  "lugar": "Perpignan",
+  "nomes": [
+   "Caroline"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut la nouvelle colocataire !",
+      "Oi, colega de casa nova!"
+     ],
+     [
+      "Comme je pars tôt, je t'explique la cafetière, qui a du caractère.",
+      "Como saio cedo, vou te explicar a cafeteira, que tem gênio forte."
+     ],
+     [
+      "D'abord, remplis le réservoir jusqu'au trait, pas plus, sinon elle déborde.",
+      "Primeiro, encha o reservatório até a marca, não mais, senão transborda."
+     ],
+     [
+      "Mets deux cuillères de café dans le filtre et tasse légèrement.",
+      "Ponha duas colheres de café no filtro e aperte de leve."
+     ],
+     [
+      "Ferme le couvercle, puis appuie sur le bouton rouge.",
+      "Feche a tampa e depois aperte o botão vermelho."
+     ],
+     [
+      "Rien ne va se passer, c'est normal.",
+      "Não vai acontecer nada, é normal."
+     ],
+     [
+      "Donne-lui deux petites tapes sur le côté gauche, jamais sur le droit.",
+      "Dê dois tapinhas no lado esquerdo, nunca no direito."
+     ],
+     [
+      "La lumière va clignoter, et là, tu attends quatre minutes.",
+      "A luz vai piscar, e aí você espera quatro minutos."
+     ],
+     [
+      "Surtout, ne la débranche pas pendant qu'elle crache.",
+      "Não a tire da tomada de jeito nenhum enquanto ela estiver cuspindo."
+     ],
+     [
+      "Elle tremble un peu et elle envoie de la vapeur vers la fenêtre : laisse-la faire.",
+      "Ela treme um pouco e solta vapor para o lado da janela: deixe ela."
+     ],
+     [
+      "Quand la lumière reste fixe, tu peux poser ta tasse sous le bec.",
+      "Quando a luz ficar fixa, você pode pôr a xícara debaixo do bico."
+     ],
+     [
+      "Si elle fait un bruit de moto, tout va bien.",
+      "Se ela fizer barulho de moto, está tudo certo."
+     ],
+     [
+      "Si elle devient silencieuse d'un coup, sors de la cuisine.",
+      "Se ficar muda de repente, saia da cozinha."
+     ],
+     [
+      "Il y a du lait dans la porte du frigo, mais sens-le avant.",
+      "Tem leite na porta da geladeira, mas cheire antes."
+     ],
+     [
+      "Bonne journée,",
+      "Bom dia para você,"
+     ],
+     [
+      "Caroline",
+      "Caroline"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "caractère",
+    "pt": "gênio forte"
+   },
+   {
+    "t": "déborde",
+    "pt": "transborda"
+   },
+   {
+    "t": "tasse",
+    "pt": "aperte"
+   },
+   {
+    "t": "clignoter",
+    "pt": "piscar"
+   },
+   {
+    "t": "débranche",
+    "pt": "desligue da tomada"
+   },
+   {
+    "t": "crache",
+    "pt": "cospe"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qu'est-ce que Caroline explique ?",
+    "o": [
+     "Le fonctionnement d'un appareil capricieux",
+     "La recette d'un café spécial",
+     "Les règles de l'appartement"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Où faut-il taper ?",
+    "o": [
+     "Sur le couvercle",
+     "Sur le côté gauche",
+     "Sur le bouton rouge"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quand la colocataire doit-elle s'inquiéter ?",
+    "o": [
+     "Quand la machine fait un grand bruit",
+     "Quand la lumière se met à clignoter",
+     "Quand la machine cesse soudain de faire du bruit"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-06",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "instrucoes",
+  "titulo": "Garder son pain",
+  "titulo_pt": "Como guardar o pão",
+  "lugar": "",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Boulangerie du Lavoir : comment garder votre pain de campagne.",
+      "Padaria do Lavadouro: como guardar o seu pão rústico."
+     ],
+     [
+      "Ne le mettez jamais au réfrigérateur, où il devient sec plus vite.",
+      "Nunca ponha na geladeira, onde ele resseca mais depressa."
+     ],
+     [
+      "Laissez-le dans son sac en papier ou enveloppez-le dans un torchon propre.",
+      "Deixe no saco de papel ou enrole num pano de prato limpo."
+     ],
+     [
+      "Posez-le côté coupé contre la planche.",
+      "Apoie o lado cortado na tábua."
+     ],
+     [
+      "Le plastique garde l'humidité, mais la croûte devient molle.",
+      "O plástico segura a umidade, mas a casca fica mole."
+     ],
+     [
+      "Une boîte à pain en bois ou en métal fait aussi très bien l'affaire.",
+      "Uma caixa de pão de madeira ou de metal também resolve muito bem."
+     ],
+     [
+      "S'il a durci, passez-le sous le robinet, très vite, puis dix minutes au four chaud.",
+      "Se endureceu, passe bem rápido na torneira e depois dez minutos no forno quente."
+     ],
+     [
+      "Vous pouvez aussi le congeler en tranches, le jour même.",
+      "Você também pode congelar em fatias, no mesmo dia."
+     ],
+     [
+      "Sortez seulement celles dont vous avez besoin.",
+      "Tire só as que for usar."
+     ],
+     [
+      "Elles passent directement du congélateur au grille-pain, sans décongeler.",
+      "Elas vão direto do congelador para a torradeira, sem descongelar."
+     ],
+     [
+      "S'il en reste le dimanche, faites du pain perdu avec du lait et un œuf.",
+      "Se sobrar no domingo, faça rabanada com leite e ovo."
+     ],
+     [
+      "S'il n'en reste pas, revenez nous voir : nous ouvrons à sept heures.",
+      "Se não sobrar nada, volte aqui: abrimos às sete."
+     ],
+     [
+      "Et s'il en reste trois jours de suite, achetez le petit, on ne sera pas vexés.",
+      "E se sobrar três dias seguidos, compre o menor, não vamos ficar ofendidos."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "torchon",
+    "pt": "pano de prato"
+   },
+   {
+    "t": "planche",
+    "pt": "tábua"
+   },
+   {
+    "t": "croûte",
+    "pt": "casca"
+   },
+   {
+    "t": "durci",
+    "pt": "endureceu"
+   },
+   {
+    "t": "pain perdu",
+    "pt": "rabanada"
+   },
+   {
+    "t": "congeler",
+    "pt": "congelar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parle ce papier ?",
+    "o": [
+     "De la façon de conserver le pain",
+     "De la recette du pain de campagne",
+     "Des horaires d'un lavoir"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Comment redonner vie à un pain dur ?",
+    "o": [
+     "Le garder une nuit au réfrigérateur",
+     "Le mouiller vite et le passer au four",
+     "L'enfermer dans un sac en plastique"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quel conseil donne la boulangerie au client qui gaspille ?",
+    "o": [
+     "De venir plus tôt le matin",
+     "De faire du pain perdu tous les jours",
+     "D'acheter un pain plus petit"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "instrucoes-b1-07",
+  "nivel": "B1",
+  "tema": "comida-e-compras",
+  "capacidade": "instrucoes",
+  "genero": "noticia",
+  "titulo": "Le bretzel de travers",
+  "titulo_pt": "O bretzel torto",
+  "lugar": "Colmar",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Jeudi, à Colmar, une boulangère a appris à douze retraités comment on fait un bretzel.",
+      "Na quinta, em Colmar, uma padeira ensinou doze aposentados a fazer bretzel."
+     ],
+     [
+      "Le cours a commencé par la pâte, qu'il faut pétrir pendant dix minutes.",
+      "A aula começou pela massa, que precisa ser sovada por dez minutos."
+     ],
+     [
+      "Ensuite, on la roule en un long boudin, mince aux deux bouts.",
+      "Depois se enrola num cordão comprido, fino nas duas pontas."
+     ],
+     [
+      "On forme un U, on croise les bouts deux fois et on les colle sur le ventre.",
+      "Faz-se um U, cruzam-se as pontas duas vezes e elas são grudadas na barriga."
+     ],
+     [
+      "Avant le four, chaque bretzel plonge trente secondes dans une eau bouillante avec du bicarbonate.",
+      "Antes do forno, cada bretzel mergulha trinta segundos em água fervendo com bicarbonato."
+     ],
+     [
+      "La boulangère a insisté : il faut des gants et des lunettes.",
+      "A padeira insistiu: é preciso usar luvas e óculos."
+     ],
+     [
+      "C'est ce bain qui donne la couleur brune et le goût.",
+      "É esse banho que dá a cor marrom e o sabor."
+     ],
+     [
+      "Les élèves ont produit cinquante bretzels, dont certains ressemblaient à des escargots.",
+      "Os alunos fizeram cinquenta bretzels, alguns parecidos com caracóis."
+     ],
+     [
+      "La plupart ont été mangés sur place, encore chauds, avec du beurre.",
+      "A maioria foi comida ali mesmo, ainda quente, com manteiga."
+     ],
+     [
+      "Le plus tordu, lui, est exposé dans la vitrine.",
+      "Já o mais torto está exposto na vitrine."
+     ],
+     [
+      "Une étiquette précise qu'il a été fait par un ancien professeur de géométrie.",
+      "Uma etiqueta informa que foi feito por um ex-professor de geometria."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "retraités",
+    "pt": "aposentados"
+   },
+   {
+    "t": "pétrir",
+    "pt": "sovar"
+   },
+   {
+    "t": "bouillante",
+    "pt": "fervendo"
+   },
+   {
+    "t": "escargots",
+    "pt": "caracóis"
+   },
+   {
+    "t": "tordu",
+    "pt": "torto"
+   },
+   {
+    "t": "boudin",
+    "pt": "cordão de massa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "De quoi parle cet article ?",
+    "o": [
+     "D'un atelier de boulangerie pour des seniors",
+     "D'un concours de géométrie",
+     "De l'ouverture d'une nouvelle boulangerie"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Pourquoi faut-il porter des gants et des lunettes ?",
+    "o": [
+     "Le four est très sombre",
+     "Le bain chaud au bicarbonate peut faire mal",
+     "La pâte colle aux mains pendant dix minutes"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qu'est-ce qui rend la dernière étiquette drôle ?",
+    "o": [
+     "Le bretzel a été fait par la boulangère",
+     "Le bretzel est le meilleur de tous",
+     "Le moins droit vient d'un spécialiste des formes"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ }
 ]

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "apresentacao-b2-01", "nivel": "B2", "tema": "trabalho", "capacidade": "apresentacao", "genero": "cena",
+    "titulo": "Vierzig Kilo am Tag", "titulo_pt": "Quarenta quilos por dia", "lugar": "Frankfurt", "nomes": ["Diana", "Viktor"],
+    "vozes": { "Diana": "f", "Viktor": "m" },
+    "paragrafos": [
+      { "q": "Diana", "f": [["Ich möchte Ihnen heute vorstellen, was in unserer Kantine im Müll landet.", "Hoje quero apresentar a vocês o que vai parar no lixo da nossa cantina."], ["Vier Wochen lang habe ich jeden Nachmittag die Reste gewogen.", "Durante quatro semanas, pesei as sobras toda tarde."], ["Wie Sie hier sehen …", "Como vocês podem ver aqui…"]] },
+      { "f": [["Genau in diesem Moment gab der Beamer mit einem leisen Seufzer auf.", "Bem nesse instante, o projetor entregou os pontos com um suspiro baixinho."], ["An der Wand, wo eben noch ein Diagramm gewesen war, sah man nur den Schatten der Kaffeekanne.", "Na parede, onde um segundo antes havia um gráfico, só se via a sombra da garrafa de café."], ["Diana hätte den Termin verschieben können.", "Diana poderia ter adiado a apresentação."], ["Stattdessen nahm sie einen Stift und zeichnete ihre Säulen direkt an die Tafel.", "Em vez disso, pegou uma caneta e desenhou as colunas direto no quadro."], ["Sie wurden etwas schief, was der Sache aber nicht schadete.", "Saíram um pouco tortas, o que não atrapalhou em nada."]] },
+      { "q": "Diana", "f": [["Vierzig Kilo pro Tag, das sind im Jahr fast neun Tonnen Essen.", "Quarenta quilos por dia: num ano, são quase nove toneladas de comida."], ["Je später wir ausgeben, desto mehr bleibt übrig.", "Quanto mais tarde servimos, mais sobra."], ["Ich schlage deshalb vor, die Portionen nach ein Uhr zu verkleinern.", "Por isso, proponho diminuir as porções depois da uma."], ["Gibt es Fragen?", "Alguma pergunta?"]] },
+      { "f": [["Der Verwaltungsleiter fragte nach den Kosten und eine Kollegin nach dem Datenschutz, obwohl niemand namentlich erfasst worden war.", "O chefe administrativo perguntou sobre os custos, e uma colega sobre a proteção de dados, embora ninguém tivesse sido identificado."], ["Ganz hinten hob Viktor die Hand, der seit zwanzig Jahren in der Küche Gemüse schneidet und in Sitzungen nie etwas sagt.", "Lá no fundo, levantou a mão Viktor, que há vinte anos corta legumes na cozinha e nunca fala nada em reunião."]] },
+      { "q": "Viktor", "f": [["Haben Sie die Leute auch gefragt, warum sie das Essen stehen lassen?", "A senhora chegou a perguntar para as pessoas por que elas deixam a comida?"]] },
+      { "f": [["Diana öffnete den Mund und machte ihn wieder zu.", "Diana abriu a boca e tornou a fechar."]] },
+      { "q": "Diana", "f": [["Nein. Das hätte ich tun sollen.", "Não. Eu deveria ter feito isso."]] },
+      { "q": "Viktor", "f": [["Die Azubis haben um halb zwei Unterricht.", "Os aprendizes têm aula à uma e meia."], ["Sie bekommen ihren Teller um zwanzig nach eins und müssen kurz darauf los.", "Eles recebem o prato à uma e vinte e precisam sair logo em seguida."], ["Kleinere Portionen helfen da wenig, eine zweite Ausgabe schon.", "Porção menor não resolve muito; um segundo balcão, sim."]] },
+      { "f": [["Es wurde unruhig, weil offenbar alle außer der Referentin das längst gewusst hatten.", "Começou um burburinho, porque pelo visto todos, menos a apresentadora, já sabiam disso fazia tempo."], ["Diana wischte eine ihrer schiefen Säulen weg und hielt ihm den Stift hin.", "Diana apagou uma das colunas tortas e estendeu a caneta para ele."]] },
+      { "q": "Diana", "f": [["Den zweiten Teil halten dann wohl Sie.", "Então a segunda parte é o senhor que apresenta."]] }
+    ],
+    "palavras": [{ "t": "Reste", "pt": "sobras" }, { "t": "Beamer", "pt": "projetor" }, { "t": "Säulen", "pt": "colunas" }, { "t": "ausgeben", "pt": "servimos" }, { "t": "Datenschutz", "pt": "proteção de dados" }, { "t": "Referentin", "pt": "apresentadora" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Was stellt Diana vor?", "o": ["Einen Plan für neue Geräte im Sitzungsraum", "Die Kosten für eine größere Küche", "Eine Untersuchung über weggeworfenes Essen"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "Was macht sie, als der Beamer ausfällt?", "o": ["Sie zeichnet die Zahlen an die Tafel", "Sie verschiebt den Vortrag", "Sie verteilt Kopien an alle"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "Warum bietet sie Viktor den Stift an?", "o": ["Er kann schönere Diagramme zeichnen", "Er kennt die Ursache, die ihr fehlte", "Er hat den Beamer repariert"], "c": 1, "onde": 17 }
+    ]
+  },
+  {
+    "id": "apresentacao-b2-02", "nivel": "B2", "tema": "trabalho", "capacidade": "apresentacao", "genero": "entrevista",
+    "titulo": "Mit dem Ende anfangen", "titulo_pt": "Começar pelo fim", "lugar": "Hannover", "nomes": ["Elisabeth"],
+    "vozes": { "Reporter": "m", "Elisabeth": "f" },
+    "paragrafos": [
+      { "f": [["Elisabeth Brandes hat zwanzig Jahre lang Baupläne vor Gemeinderäten erklärt.", "Elisabeth Brandes passou vinte anos explicando projetos de obras a câmaras municipais."], ["Heute bringt sie anderen bei, wie man vorträgt, ohne dass der halbe Saal aufs Telefon schaut.", "Hoje ela ensina os outros a apresentar sem que metade da sala fique olhando o celular."]] },
+      { "q": "Reporter", "f": [["Frau Brandes, was machen die meisten falsch?", "Senhora Brandes, o que a maioria faz de errado?"]] },
+      { "q": "Elisabeth", "f": [["Sie fangen am Anfang an.", "Começam pelo começo."], ["Man begrüßt, stellt die Gliederung vor, erzählt die Geschichte des Projekts, und nach einer Viertelstunde kommt endlich das Ergebnis.", "Cumprimentam, mostram o roteiro, contam a história do projeto e, depois de quinze minutos, enfim vem o resultado."], ["Bis dahin sind die Leute in Gedanken beim Abendessen.", "Até lá, o pessoal já está pensando no jantar."]] },
+      { "q": "Reporter", "f": [["Und was raten Sie stattdessen?", "E o que a senhora recomenda no lugar disso?"]] },
+      { "q": "Elisabeth", "f": [["Sagen Sie im ersten Satz, was Sie wollen.", "Diga na primeira frase o que você quer."], ["„Wir brauchen eine neue Brücke, sie kostet vier Millionen, und ich möchte heute Ihre Zustimmung.“", "“Precisamos de uma ponte nova, ela custa quatro milhões, e hoje eu quero a aprovação de vocês.”"], ["Danach dürfen Sie begründen, so lange Sie wollen, oder besser: nicht ganz so lange.", "Depois pode justificar pelo tempo que quiser — ou melhor, não tanto assim."]] },
+      { "q": "Reporter", "f": [["Nimmt man damit nicht die ganze Spannung weg?", "Isso não acaba com todo o suspense?"]] },
+      { "q": "Elisabeth", "f": [["Ein Vortrag ist kein Krimi.", "Apresentação não é romance policial."], ["Wer den Schluss kennt, hört die Zahlen anders, nämlich als Argumente für oder gegen etwas.", "Quem já sabe a conclusão ouve os números de outro jeito: como argumentos a favor ou contra alguma coisa."], ["Ohne dieses Ziel sind es einfach nur Zahlen.", "Sem esse objetivo, são só números."]] },
+      { "q": "Reporter", "f": [["Haben Sie das immer so gemacht?", "A senhora sempre fez assim?"]] },
+      { "q": "Elisabeth", "f": [["Schön wäre es.", "Quem dera."], ["Einmal habe ich vierzig Minuten lang über eine Turnhalle gesprochen, Folie für Folie.", "Uma vez falei quarenta minutos sobre um ginásio, slide por slide."], ["Als ich zur entscheidenden Seite kam, war der Vorsitzende schon gegangen, um seinen Bus zu erreichen.", "Quando cheguei à página decisiva, o presidente já tinha saído para pegar o ônibus."], ["Hätte ich mit der Bitte begonnen, wäre die Halle wahrscheinlich ein Jahr früher gebaut worden.", "Se eu tivesse começado pelo pedido, o ginásio provavelmente teria ficado pronto um ano antes."]] },
+      { "q": "Reporter", "f": [["Zum Schluss: Welchen Rat haben Sie für unsere Leser?", "Para encerrar: que conselho a senhora dá aos nossos leitores?"]] },
+      { "q": "Elisabeth", "f": [["Sehen Sie, jetzt machen Sie es auch.", "Está vendo? Agora você também está fazendo isso."], ["Die wichtigste Frage hätten Sie als erste stellen müssen.", "A pergunta mais importante você deveria ter feito primeiro."], ["Mein Bus fährt nämlich in zwei Minuten.", "É que o meu ônibus passa em dois minutos."]] }
+    ],
+    "palavras": [{ "t": "Gliederung", "pt": "roteiro" }, { "t": "Zustimmung", "pt": "aprovação" }, { "t": "begründen", "pt": "justificar" }, { "t": "Spannung", "pt": "suspense" }, { "t": "Vorsitzende", "pt": "presidente" }, { "t": "Folie", "pt": "slide" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Welche Idee vertritt Elisabeth Brandes?", "o": ["Das Ergebnis gehört an den Anfang", "Ein Vortrag braucht vor allem Spannung", "Zahlen sollte man ganz weglassen"], "c": 0, "onde": 7 },
+      { "tipo": "detalhe", "q": "Warum ging der Vorsitzende früher?", "o": ["Er war mit dem Plan unzufrieden", "Er wollte seinen Bus bekommen", "Er hatte eine andere Sitzung"], "c": 1, "onde": 17 },
+      { "tipo": "conclusao", "q": "Was zeigt das Ende des Interviews?", "o": ["Sie hat keine Lust auf weitere Fragen zur Brücke", "Der Reporter hat ihren Rat schon gekannt", "Der Reporter macht selbst den Fehler, den sie beschreibt"], "c": 2, "onde": 21 }
+    ]
+  },
+  {
+    "id": "email-formal-b2-01", "nivel": "B2", "tema": "trabalho", "capacidade": "email-formal", "genero": "carta",
+    "titulo": "Antrag auf vier Tage", "titulo_pt": "Pedido de quatro dias", "lugar": "Mannheim", "nomes": ["Yasemin"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["Sehr geehrte Frau Hartmann,", "Prezada senhora Hartmann,"]] },
+      { "f": [["ich wende mich an Sie, weil ich meine Arbeitszeit ab September auf vier Tage verringern möchte.", "escrevo à senhora porque gostaria de reduzir minha jornada para quatro dias a partir de setembro."], ["Seit sechs Jahren arbeite ich in der Buchhaltung Ihres Hauses, davon fünf in Vollzeit ohne nennenswerte Fehlzeiten.", "Trabalho há seis anos na contabilidade da empresa, cinco deles em tempo integral e praticamente sem faltas."]] },
+      { "f": [["Der Grund ist privater Natur, aber kein Geheimnis.", "O motivo é pessoal, mas não é segredo."], ["Ich habe mit dem Meisterkurs im Bootsbau begonnen, und der praktische Unterricht findet ausschließlich freitags statt.", "Comecei o curso de mestre em construção de barcos, e as aulas práticas são exclusivamente às sextas."], ["Mir ist bewusst, dass das in einer Buchhaltung ungewöhnlich klingt.", "Sei que isso soa estranho numa contabilidade."]] },
+      { "f": [["Allerdings habe ich geprüft, was freitags tatsächlich auf meinem Tisch liegt.", "No entanto, verifiquei o que de fato cai na minha mesa às sextas."], ["In den letzten drei Monaten waren es im Durchschnitt elf Rechnungen und sehr viel Kuchen.", "Nos últimos três meses foram, em média, onze faturas e muito bolo."], ["Die Rechnungen ließen sich ohne Weiteres am Donnerstag erledigen.", "As faturas poderiam perfeitamente ser resolvidas na quinta."], ["Den Monatsabschluss würde ich weiterhin begleiten, auch wenn er auf einen Freitag fällt.", "O fechamento do mês eu continuaria acompanhando, mesmo que caia numa sexta."]] },
+      { "f": [["Ich wäre Ihnen dankbar, wenn Sie meinem Antrag zunächst für sechs Monate zustimmen könnten.", "Eu ficaria grata se a senhora pudesse aprovar meu pedido inicialmente por seis meses."], ["Sollte sich zeigen, dass die Arbeit darunter leidet, kehre ich ohne Diskussion zur alten Regelung zurück.", "Caso fique claro que o trabalho está sendo prejudicado, volto ao regime antigo sem discutir."], ["Eine Vertretung für dringende Fälle habe ich bereits gefunden.", "Já encontrei quem me cubra nos casos urgentes."], ["Herr Wagner aus dem Einkauf hat sich dazu bereit erklärt.", "O senhor Wagner, de compras, se dispôs a isso."], ["Seine Bedingung ist, dass ich ihm irgendwann ein Ruderboot baue.", "A condição dele é que um dia eu construa um barco a remo para ele."]] },
+      { "f": [["Über ein persönliches Gespräch in den nächsten zwei Wochen würde ich mich sehr freuen.", "Eu ficaria muito contente com uma conversa pessoal nas próximas duas semanas."], ["Gern bringe ich eine Aufstellung meiner Aufgaben mit.", "Posso levar uma relação das minhas tarefas."]] },
+      { "f": [["Mit freundlichen Grüßen", "Atenciosamente,"], ["Yasemin Kaya", "Yasemin Kaya"]] }
+    ],
+    "palavras": [{ "t": "verringern", "pt": "reduzir" }, { "t": "Fehlzeiten", "pt": "faltas" }, { "t": "Meisterkurs", "pt": "curso de mestre" }, { "t": "Antrag", "pt": "pedido" }, { "t": "Vertretung", "pt": "substituição" }, { "t": "Ruderboot", "pt": "barco a remo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Worum bittet Yasemin Kaya?", "o": ["Um eine Versetzung in den Einkauf", "Um eine Erhöhung ihres Gehalts", "Um eine Arbeitswoche mit vier Tagen"], "c": 2, "onde": 1 },
+      { "tipo": "detalhe", "q": "Warum braucht sie den Freitag?", "o": ["Sie besucht praktische Kurse", "Sie baut mit Herrn Wagner ein Boot", "Sie backt für die Kollegen"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "Was soll zeigen, dass der Freitag entbehrlich ist?", "o": ["Der Monatsabschluss fällt nie auf diesen Tag", "Es kommen dann nur wenige Rechnungen an", "Die Abteilung ist freitags geschlossen"], "c": 1, "onde": 7 }
+    ]
+  },
+  {
+    "id": "email-formal-b2-02", "nivel": "B2", "tema": "trabalho", "capacidade": "email-formal", "genero": "dialogo",
+    "titulo": "Zwei Entwürfe", "titulo_pt": "Dois rascunhos", "lugar": "Hannover", "nomes": ["Monika", "Dirk"],
+    "vozes": { "Monika": "f", "Dirk": "m" },
+    "paragrafos": [
+      { "f": [["Die Druckerei hatte dreitausend Programmhefte geliefert, in denen die Seiten acht und neun vertauscht waren.", "A gráfica entregou três mil programas com as páginas oito e nove trocadas."], ["Monika saß am Computer, Dirk lief hinter ihr auf und ab.", "Monika estava no computador; Dirk andava de um lado para o outro atrás dela."]] },
+      { "q": "Dirk", "f": [["Schreib: Wer bei Ihnen arbeitet, kann offenbar nicht bis zehn zählen.", "Escreve: pelo visto, quem trabalha aí não sabe contar até dez."]] },
+      { "q": "Monika", "f": [["Habe ich. Und jetzt schreiben wir die richtige.", "Escrevi. E agora vamos escrever a de verdade."], ["„Sehr geehrter Herr Lindner, leider muss ich Sie auf einen Fehler in der gestrigen Lieferung hinweisen.“", "“Prezado senhor Lindner, infelizmente preciso apontar um erro na entrega de ontem.”"]] },
+      { "q": "Dirk", "f": [["Leider? Er soll leiden, nicht wir.", "Infelizmente? Quem tem que sofrer é ele, não a gente."]] },
+      { "q": "Monika", "f": [["Was willst du eigentlich: recht haben oder bis Freitag neue Hefte?", "Afinal, o que você quer: ter razão ou ter programas novos até sexta?"]] },
+      { "q": "Dirk", "f": [["Beides, ehrlich gesagt.", "Os dois, para ser sincero."]] },
+      { "q": "Monika", "f": [["Dann in dieser Reihenfolge: erst die Hefte.", "Então nesta ordem: primeiro os programas."], ["„Ich wäre Ihnen sehr dankbar, wenn Sie den Nachdruck noch in dieser Woche ermöglichen könnten.“", "“Eu ficaria muito grata se o senhor pudesse viabilizar a reimpressão ainda nesta semana.”"], ["Wer sich angegriffen fühlt, sucht nach Ausreden, wer höflich gebeten wird, sucht nach einer Lösung.", "Quem se sente atacado procura desculpa; quem é tratado com educação procura solução."]] },
+      { "q": "Dirk", "f": [["Und die Kosten?", "E o custo?"]] },
+      { "q": "Monika", "f": [["„Selbstverständlich gehen wir davon aus, dass uns dafür keine Kosten entstehen.“", "“Naturalmente, partimos do princípio de que isso não nos trará nenhum custo.”"], ["Höflich heißt ja nicht weich.", "Ser educado não é ser mole."]] },
+      { "f": [["Dirk las alles zweimal, fand nichts zu meckern und drückte selbst auf „Senden“.", "Dirk leu tudo duas vezes, não achou do que reclamar e clicou ele mesmo em “Enviar”."], ["Zwanzig Minuten später kam die Antwort.", "Vinte minutos depois chegou a resposta."]] },
+      { "q": "Monika", "f": [["„Sehr geehrte Frau Sommerfeld, die neuen Hefte erhalten Sie am Donnerstag, natürlich kostenlos.“", "“Prezada senhora Sommerfeld, os programas novos chegam na quinta, naturalmente sem custo.”"], ["Na bitte!", "Viu só?"]] },
+      { "q": "Dirk", "f": [["Warte, da steht noch etwas.", "Espera, tem mais coisa escrita."]] },
+      { "q": "Monika", "f": [["„Ihre zweite Nachricht hat mir übrigens deutlich besser gefallen als die erste.“", "“A propósito, gostei bem mais da sua segunda mensagem do que da primeira.”"]] },
+      { "f": [["Monika drehte sich sehr langsam um.", "Monika virou-se bem devagar."], ["Dirk hatte beim Senden auch den Entwurf erwischt, den sie nur zum Spaß gespeichert hatte.", "Ao enviar, Dirk tinha mandado junto o rascunho que ela só havia salvado de brincadeira."]] }
+    ],
+    "palavras": [{ "t": "vertauscht", "pt": "trocadas" }, { "t": "hinweisen", "pt": "apontar" }, { "t": "Nachdruck", "pt": "reimpressão" }, { "t": "Ausreden", "pt": "desculpas" }, { "t": "meckern", "pt": "reclamar" }, { "t": "Entwurf", "pt": "rascunho" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Worüber streiten Monika und Dirk?", "o": ["Über den Preis eines Auftrags", "Über den Ton einer Beschwerde", "Über die Wahl einer neuen Druckerei"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "Was ist an den Programmheften falsch?", "o": ["Zwei Seiten sind vertauscht", "Zwei Seiten fehlen ganz", "Der Name steht falsch darauf"], "c": 0, "onde": 0 },
+      { "tipo": "conclusao", "q": "Wie konnte Herr Lindner beide Fassungen vergleichen?", "o": ["Monika hat ihm die erste selbst vorgelesen", "Er stand während des Schreibens im Büro", "Dirk hat versehentlich beide verschickt"], "c": 2, "onde": 21 }
+    ]
+  }
+]

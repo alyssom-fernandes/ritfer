@@ -1,0 +1,291 @@
+[
+  {
+    "id": "historia-b1-01", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "dialogo",
+    "titulo": "前の市電を追ってください", "titulo_pt": "Siga aquele bonde", "lugar": "富山", "nomes": [],
+    "vozes": { "運転手": "m", "客": "f" },
+    "paragrafos": [
+      { "q": "客", "f": [["運転手さん、この仕事をしていて、一番びっくりしたことは何ですか。", "Motorista, qual foi a coisa que mais surpreendeu o senhor nesse serviço?"]] },
+      { "q": "運転手", "f": [["そうですねえ。", "Deixa eu ver."], ["5年前の春、駅前で女の人が乗ってきたんです。", "Há cinco anos, na primavera, uma mulher entrou no carro na frente da estação."], ["座りながら、「前の市電を追ってください」って。", "Nem tinha sentado direito e já disse: “Siga aquele bonde”."]] },
+      { "q": "客", "f": [["映画みたい。", "Que nem filme."], ["忘れ物ですか、それともご主人？", "Era alguma coisa que ela esqueceu? Ou o marido?"]] },
+      { "q": "運転手", "f": [["私もそう思いました。", "Eu também pensei isso."], ["誰かを追いかけるお客さんは、だいたい怒っていますから。", "Passageiro que manda seguir alguém quase sempre está furioso."], ["でも、その人は窓を開けて、市電の写真を撮り始めたんです。", "Só que ela abriu a janela e começou a fotografar o bonde."]] },
+      { "q": "客", "f": [["写真を？", "Fotografar?"]] },
+      { "q": "運転手", "f": [["市電の横に、子どもの描いた絵が大きく貼ってあったんです。", "Na lateral do bonde tinha um desenho de criança, bem grande."], ["町の記念で、昔の絵を飾っていたらしい。", "Parece que era uma comemoração da cidade e estavam exibindo desenhos antigos."]] },
+      { "q": "客", "f": [["じゃあ、その絵は……。", "Então o desenho..."]] },
+      { "q": "運転手", "f": [["30年前に、その人が描いた絵でした。", "Era dela, feito trinta anos antes."], ["赤い市電と、手を振っているお父さん。", "Um bonde vermelho e o pai dela acenando."], ["お父さんは運転士だったそうです。", "O pai tinha sido motorneiro."]] },
+      { "q": "客", "f": [["……それで、どうしたんですか。", "...E aí, o que o senhor fez?"]] },
+      { "q": "運転手", "f": [["終点まで追いかけました。", "Fui atrás até o ponto final."], ["メーターは途中で止めてしまいましたけどね。", "Mas o taxímetro eu acabei desligando no meio do caminho."]] }
+    ],
+    "palavras": [{ "t": "追って", "pt": "siga" }, { "t": "忘れ物", "pt": "coisa esquecida" }, { "t": "貼って", "pt": "colado" }, { "t": "運転士", "pt": "motorneiro" }, { "t": "終点", "pt": "ponto final" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "運転手はどんな話をしていますか。", "o": ["市電と競走した話", "市電を追いかけた客の話", "市電の運転士になりたかった話"], "c": 1, "onde": 3 },
+      { "tipo": "detalhe", "q": "客は窓を開けて何をしましたか。", "o": ["大きな声で呼びました", "手紙を投げました", "写真を撮りました"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "女の人はどうして市電を追いたかったのですか。", "o": ["子どものころの自分の絵が貼ってあったから", "お父さんが今も運転していたから", "夫がその市電に乗っていたから"], "c": 0, "onde": 13 }
+    ]
+  },
+  {
+    "id": "historia-b1-02", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "dialogo",
+    "titulo": "灰の日の返事", "titulo_pt": "A resposta no dia da cinza", "lugar": "鹿児島", "nomes": ["正", "遥"],
+    "vozes": { "遥": "f", "正": "m" },
+    "paragrafos": [
+      { "q": "遥", "f": [["おじいちゃん、おばあちゃんに何て言って結婚したの？", "Vô, o que você disse para a vó quando pediu ela em casamento?"]] },
+      { "q": "正", "f": [["また急だなあ。", "Que pergunta do nada."], ["あれは、桜島がひどく怒っていた日だった。", "Foi num dia em que o Sakurajima estava uma fera."]] },
+      { "q": "遥", "f": [["噴火した日ってこと？", "Um dia de erupção, você quer dizer?"]] },
+      { "q": "正", "f": [["そう。", "Isso."], ["港の公園で言うために、指輪も花も準備しておいたんだ。", "Eu tinha deixado anel e flores preparados para falar na praça do porto."], ["ところが、着いたら空が真っ暗になった。", "Só que, quando a gente chegou, o céu ficou preto."]] },
+      { "q": "遥", "f": [["帰ればよかったのに。", "Era melhor ter ido embora."], ["せっかくの指輪が灰だらけになっちゃう。", "O anel novinho ia ficar cheio de cinza."]] },
+      { "q": "正", "f": [["次の日には勇気がなくなると思ったんだよ。", "Eu achei que no dia seguinte a coragem já teria sumido."], ["だから、灰をかぶりながら「結婚してください」と言った。", "Então, com a cinza caindo na cabeça, falei: “Casa comigo?”"], ["口の中がじゃりじゃりした。", "Fiquei com areia na boca toda."], ["格好はずいぶん悪かったと思う。", "Devo ter feito um papelão."]] },
+      { "q": "遥", "f": [["おばあちゃんは何て？", "E a vó, disse o quê?"]] },
+      { "q": "正", "f": [["口を開けると灰が入るから、何も言わずに、大きくうなずいた。", "Se abrisse a boca entrava cinza, então ela não falou nada, só fez que sim com a cabeça, com força."]] },
+      { "q": "遥", "f": [["すてき！", "Que lindo!"]] },
+      { "q": "正", "f": [["それがな、去年聞いたら、あれはくしゃみを我慢していただけかもしれないって。", "Pois é, no ano passado eu perguntei, e ela disse que talvez só estivesse segurando um espirro."], ["50年も一緒にいたあとで言うことじゃないだろう。", "Isso não é coisa de se dizer depois de cinquenta anos juntos."]] }
+    ],
+    "palavras": [{ "t": "噴火", "pt": "erupção" }, { "t": "指輪", "pt": "anel" }, { "t": "勇気", "pt": "coragem" }, { "t": "うなずいた", "pt": "fez que sim" }, { "t": "我慢して", "pt": "segurando" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "おじいさんは何について話していますか。", "o": ["プロポーズした日のこと", "桜島に登った日のこと", "指輪をなくした日のこと"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "その日、おじいさんは何を準備していましたか。", "o": ["かさとマスク", "指輪と花", "手紙と写真"], "c": 1, "onde": 5 },
+      { "tipo": "conclusao", "q": "50年後、何がわかりましたか。", "o": ["おばあさんは指輪が嫌いだった", "おばあさんは先に結婚を考えていた", "うなずいたのは返事ではなかったかもしれない"], "c": 2, "onde": 16 }
+    ]
+  },
+  {
+    "id": "historia-b1-03", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "relato",
+    "titulo": "猫の鉄瓶", "titulo_pt": "A chaleira do gato", "lugar": "盛岡", "nomes": ["進"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["盛岡の古い通りに、南部鉄器を作っている進さんの店がある。", "Numa rua antiga de Morioka fica a loja do Susumu, que faz peças de ferro fundido de Nanbu."], ["進さんは40年、鉄瓶を作ってきた。", "Há quarenta anos ele faz chaleiras de ferro."]] },
+      { "f": [["ある朝、仕事場に入ると、型の上に猫が座っていた。", "Certa manhã, ao entrar na oficina, deu com o gato sentado em cima do molde."], ["追い払ったが、型にはもう小さい足のあとがついていた。", "Ele enxotou o bicho, mas no molde já tinha ficado a marca de uma patinha."]] },
+      { "f": [["作り直す時間はなかった。", "Não havia tempo para refazer."], ["進さんはそのまま鉄を流して、できた鉄瓶を棚の一番下に隠しておいた。", "Susumu despejou o ferro assim mesmo e escondeu a chaleira pronta na prateleira de baixo."]] },
+      { "f": [["ところが、ある日来たお客さんが、わざわざしゃがんで、それを見つけた。", "Até que um dia uma cliente fez questão de se agachar e achou a peça."], ["「この足あと、かわいいですね。これをください」", "“Que graça esta patinha. Vou levar esta.”"], ["進さんは「失敗作です」と言ったのに、その人は定価で買って帰った。", "Ele avisou que era uma peça com defeito, mas ela fez questão de pagar o preço cheio."]] },
+      { "f": [["一か月後、手紙が届いた。", "Um mês depois chegou uma carta."], ["友達にも見せたら欲しがったので、同じものを10個お願いしたい、と書いてあった。", "Dizia que as amigas tinham visto e queriam também, e encomendava dez iguais."]] },
+      { "f": [["それから進さんは、毎朝、型を床に置いて待っている。", "Desde então, toda manhã ele põe o molde no chão e espera."], ["猫は一度も乗らない。", "O gato não subiu nem uma vez."], ["新しい座布団の上で、一日中寝ている。", "Passa o dia dormindo numa almofada nova."]] }
+    ],
+    "palavras": [{ "t": "鉄瓶", "pt": "chaleira de ferro" }, { "t": "型", "pt": "molde" }, { "t": "追い払った", "pt": "enxotou" }, { "t": "しゃがんで", "pt": "agachando" }, { "t": "失敗作", "pt": "peça com defeito" }, { "t": "座布団", "pt": "almofada" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "これは何の話ですか。", "o": ["職人が猫を飼い始めた理由", "失敗した品物に注文が来た話", "客が鉄瓶を壊してしまった話"], "c": 1, "onde": 10 },
+      { "tipo": "detalhe", "q": "進さんは足あとのついた鉄瓶をどうしましたか。", "o": ["すぐに捨てました", "友達にあげました", "棚の下に隠しました"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "進さんが毎朝型を床に置くのはどうしてですか。", "o": ["猫にまた足あとをつけてほしいから", "型を乾かさなければならないから", "猫の寝る場所がほかにないから"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "historia-b1-04", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "relato",
+    "titulo": "シャッターの先生", "titulo_pt": "O professor atrás da porta de aço", "lugar": "大阪", "nomes": ["颯太"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["中学生の颯太は、漫才師になりたかった。", "Sota, aluno do ginásio, queria ser comediante de manzai."], ["家で練習すると、妹に「うるさい」と言われる。", "Quando ensaiava em casa, a irmã reclamava do barulho."], ["だから、夜、商店街の閉まった店の前で、一人で二人分しゃべった。", "Então, à noite, na frente de uma loja fechada da rua comercial, ele falava sozinho pelos dois da dupla."]] },
+      { "f": [["ある晩、いつものように「なんでやねん」と言ったときだった。", "Uma noite, bem na hora em que ele soltou o seu “Como assim, rapaz?” de sempre, aconteceu."], ["後ろのシャッターが、がらがらと上がった。", "A porta de aço atrás dele subiu fazendo um barulhão."]] },
+      { "f": [["出てきたのは、眠そうな顔をした豆腐屋のおやじさんだった。", "Quem saiu foi o dono da loja de tofu, com cara de sono."], ["怒られると思って、颯太はすぐに頭を下げた。", "Achando que ia levar bronca, Sota se curvou na hora."]] },
+      { "f": [["しかし、おやじさんは言った。", "Mas o homem disse:"], ["「遅い、突っ込むのが半秒遅い。もう一回」", "“Lento. Sua resposta entra meio segundo atrasada. De novo.”"]] },
+      { "f": [["それから一時間、颯太は豆腐屋の前で立ったまま練習させてもらった。", "E Sota pôde ensaiar mais uma hora, de pé, na frente da loja de tofu."], ["おやじさんは若いころ、舞台に立っていたらしい。", "Parece que, quando moço, o homem tinha se apresentado em teatros."]] },
+      { "f": [["翌朝、学校へ行くときに店の前を通ると、紙が貼ってあった。", "Na manhã seguinte, indo para a escola, ele passou pela loja e viu um papel colado."], ["「弟子は募集していません」", "“Não aceito aprendiz.”"], ["その下に、小さい字でこう書いてあった。", "Embaixo, em letra pequenininha, estava escrito:"], ["「夜9時からは別の話」", "“Depois das nove da noite, a conversa é outra.”"]] }
+    ],
+    "palavras": [{ "t": "漫才師", "pt": "comediante de dupla" }, { "t": "豆腐屋", "pt": "loja de tofu" }, { "t": "突っ込む", "pt": "a réplica cômica" }, { "t": "舞台", "pt": "palco" }, { "t": "弟子", "pt": "aprendiz" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "颯太はどうやって先生に出会いましたか。", "o": ["学校の舞台を見に来てもらった", "店の前で練習していて声をかけられた", "豆腐を買いに行って弟子にされた"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "おやじさんは颯太の何が悪いと言いましたか。", "o": ["声が小さすぎること", "話が長すぎること", "突っ込みが少し遅いこと"], "c": 2, "onde": 8 },
+      { "tipo": "conclusao", "q": "紙の二つの文は何を伝えていますか。", "o": ["表向きは断るが、夜なら教える", "もう夜に来てはいけない", "弟子になるにはお金がかかる"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "historia-b1-05", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "mensagem",
+    "titulo": "雪のバスのしりとり", "titulo_pt": "Shiritori no ônibus da neve", "lugar": "金沢", "nomes": ["愛"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["愛へ。", "Ai,"], ["昨日は返事ができなくてごめんね。", "desculpa não ter respondido ontem."], ["すごいことがあったから、聞いて。", "Aconteceu uma coisa que você precisa ouvir."]] },
+      { "f": [["帰りのバスに乗ったら、大雪で道が混んで、全然動かなくなったの。", "Peguei o ônibus para casa e, com a nevasca, o trânsito travou de vez."], ["30分たつと、みんなため息ばかり。", "Depois de meia hora era só gente suspirando."], ["スマホの電池もなくなりそうだった。", "A bateria do meu celular estava quase no fim."]] },
+      { "f": [["そのとき、後ろの席の小学生が、お母さんとしりとりを始めた。", "Aí um menino lá atrás começou a jogar shiritori com a mãe, aquele de emendar a última sílaba."], ["お母さんが困っていると、知らないおじいさんが「ゴリラ！」って助けたのよ。", "Quando a mãe empacou, um senhor que ninguém conhecia socorreu: “Gorila!”"]] },
+      { "f": [["そこから、前の席の会社員も、高校生も入って、バス全体のゲームになった。", "Dali em diante entraram o engravatado da frente e uns estudantes, e virou um jogo do ônibus inteiro."], ["私も「らくだ」って大きい声で言っちゃった。", "Até eu acabei gritando “rakuda”, camelo."]] },
+      { "f": [["2時間後、やっとバスが動き出したのに、誰も降りたがらないの。", "Duas horas depois o ônibus finalmente andou, e ninguém queria descer."], ["「次の停留所で降りるけど、『す』だけ言わせて」なんて人もいた。", "Teve até quem dissesse: “Desço no próximo ponto, mas deixa eu só fazer o meu ‘su’”."]] },
+      { "f": [["最後は運転手さんがマイクで「みかん」と言った。", "No fim, o motorista pegou o microfone e disse: “Mikan”."], ["「ん」がついたら終わりだからね。", "Você sabe, palavra terminada em “n” acaba o jogo."], ["みんな笑って、拍手しながら降りたよ。", "Todo mundo riu e desceu batendo palma."]] }
+    ],
+    "palavras": [{ "t": "返事", "pt": "resposta" }, { "t": "ため息", "pt": "suspiros" }, { "t": "しりとり", "pt": "jogo de emendar palavras" }, { "t": "停留所", "pt": "ponto de ônibus" }, { "t": "拍手", "pt": "palmas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "このメッセージは何を伝えていますか。", "o": ["雪でバスに乗れなかったこと", "止まったバスがゲームで一つになったこと", "子どもにしりとりを教えたこと"], "c": 1, "onde": 8 },
+      { "tipo": "detalhe", "q": "最初にお母さんを助けたのは誰ですか。", "o": ["運転手", "高校生", "おじいさん"], "c": 2, "onde": 7 },
+      { "tipo": "conclusao", "q": "運転手はどうして「みかん」と言ったのですか。", "o": ["ゲームを終わらせて、客を降ろすため", "みかんを客に配るため", "次の停留所の名前だったから"], "c": 0, "onde": 13 }
+    ]
+  },
+  {
+    "id": "historia-b1-06", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "aviso",
+    "titulo": "壁を向いたベンチ", "titulo_pt": "O banco virado para a parede", "lugar": "鎌倉", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["お客様へ、当店のベンチについて。", "Aos clientes: sobre o banco da nossa loja."]] },
+      { "f": [["「海が目の前なのに、どうして壁のほうを向いているんですか」とよく聞かれます。", "Sempre nos perguntam: “Com o mar bem na frente, por que o banco está virado para a parede?”"], ["長くなりますが、お話しします。", "A história é comprida, mas lá vai."]] },
+      { "f": [["開店したとき、ベンチは海を向いていました。", "Quando abrimos, o banco era virado para o mar."], ["皆様は海を見ながら、揚げたてのコロッケを食べてくださいました。", "Os clientes comiam o croquete recém-frito olhando as ondas."], ["それを空から見ていたのが、とんびです。", "E quem olhava tudo isso lá de cima eram os milhafres."]] },
+      { "f": [["とんびは必ず後ろから来ます。", "O milhafre vem sempre por trás."], ["一年目の夏だけで、コロッケが86個取られました。", "Só no primeiro verão foram 86 croquetes levados."], ["泣いてしまったお子さんもいます。", "Teve criança que abriu o berreiro."], ["店主も二度やられました。", "O próprio dono foi roubado duas vezes."]] },
+      { "f": [["看板を立てても、とんびは読んでくれません。", "Pusemos placa, mas milhafre não lê."], ["そこで、背中を壁に守ってもらえるように、ベンチの向きを変えました。", "Então mudamos o banco de posição, para a parede proteger as costas de quem senta."], ["その後、被害は一件もありません。", "De lá para cá, nenhum caso."]] },
+      { "f": [["景色がなくて寂しい方のために、壁には海の絵をかけました。", "Para quem sente falta da vista, penduramos na parede um quadro do mar."], ["本物の海は、食べ終わってからどうぞ。", "O mar de verdade fica para depois de comer."]] }
+    ],
+    "palavras": [{ "t": "当店", "pt": "nossa loja" }, { "t": "揚げたて", "pt": "recém-frito" }, { "t": "とんび", "pt": "milhafres" }, { "t": "看板", "pt": "placa" }, { "t": "被害", "pt": "casos de roubo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "このお知らせは何を説明していますか。", "o": ["新しいコロッケの作り方", "ベンチの向きを変えた理由", "海の絵を売っていること"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "一年目の夏に何がありましたか。", "o": ["ベンチが壊れました", "看板が飛ばされました", "コロッケがたくさん取られました"], "c": 2, "onde": 7 },
+      { "tipo": "conclusao", "q": "壁を向いて座ると、どうして安全なのですか。", "o": ["とんびが後ろから来られないから", "とんびが海の絵を怖がるから", "壁の近くでは風が弱いから"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "historia-b1-07", "nivel": "B1", "tema": "gente", "capacidade": "historia", "genero": "noticia",
+    "titulo": "名前を知らない30年", "titulo_pt": "Trinta anos sem saber o nome", "lugar": "別府", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["別府市の小さな共同浴場に、毎朝6時半に会う二人の男性がいる。", "Num pequeno banho público de Beppu, dois homens se encontram toda manhã às seis e meia."], ["二人は30年も背中を流し合ってきたが、最近まで相手の名前を知らなかった。", "Há trinta anos um esfrega as costas do outro, mas até pouco tempo nenhum sabia o nome do outro."], ["湯の中では、天気と腰の話ばかりしていたという。", "Dentro da água, dizem, só falavam do tempo e das dores nas costas."]] },
+      { "f": [["二人はお互いを「先生」「社長」と呼んでいた。", "Chamavam-se de “professor” e “presidente”."], ["一人は話し方が丁寧で、もう一人はいつも立派な腕時計をしていたからだ。", "É que um falava com muita educação e o outro andava com um relógio vistoso."]] },
+      { "f": [["ところが先月、浴場が100周年を迎え、常連として二人の写真が市の広報紙に載った。", "No mês passado a casa completou cem anos, e a foto dos dois, como fregueses antigos, saiu no boletim da prefeitura."], ["写真の下には、本名と昔の仕事も書かれていた。", "Embaixo vinham o nome verdadeiro e a antiga profissão de cada um."]] },
+      { "f": [["「先生」は魚屋で、「社長」は中学校の教頭先生だった。", "O “professor” era peixeiro, e o “presidente” tinha sido vice-diretor de ginásio."], ["二人は記事を読んで、しばらく黙ってしまったそうだ。", "Contam que os dois leram a matéria e ficaram um bom tempo calados."]] },
+      { "f": [["今の呼び方を聞くと、「社長」と呼ばれている男性は笑った。", "Perguntado sobre como se chamam agora, o “presidente” riu."], ["「変えませんよ。知らないほうがよかったくらいです」", "“Não vamos mudar nada. Era até melhor não ter sabido.”"], ["今朝も6時半に、「おはよう、先生」という声が聞こえた。", "Hoje, às seis e meia, ouviu-se outra vez: “Bom dia, professor”."]] }
+    ],
+    "palavras": [{ "t": "共同浴場", "pt": "banho público" }, { "t": "丁寧", "pt": "educado" }, { "t": "常連", "pt": "fregueses fiéis" }, { "t": "広報紙", "pt": "boletim da prefeitura" }, { "t": "教頭先生", "pt": "vice-diretor" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "この記事はどんな二人の話ですか。", "o": ["浴場を一緒に経営している二人", "長い付き合いなのに名前を知らなかった二人", "中学校で先生と生徒だった二人"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "一人が「社長」と呼ばれていたのはなぜですか。", "o": ["会社を持っていたから", "丁寧な話し方をしたから", "高そうな腕時計をしていたから"], "c": 2, "onde": 4 },
+      { "tipo": "conclusao", "q": "本当の仕事がわかった後、二人はどうしましたか。", "o": ["前と同じ呼び方を続けています", "本名で呼び合うようになりました", "時間をずらして会わなくなりました"], "c": 0, "onde": 11 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-01", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "dialogo",
+    "titulo": "灰を掃いた経験", "titulo_pt": "Experiência em varrer cinza", "lugar": "鹿児島", "nomes": ["俊介"],
+    "vozes": { "女将": "f", "俊介": "m" },
+    "paragrafos": [
+      { "q": "女将", "f": [["旅館で働いたことはありますか。", "Você já trabalhou numa pousada?"]] },
+      { "q": "俊介", "f": [["旅館はありませんが、ホテルの朝食の仕事を2年したことがあります。", "Em pousada, não, mas trabalhei dois anos no café da manhã de um hotel."]] },
+      { "q": "女将", "f": [["布団を敷くことは？", "E arrumar futon?"]] },
+      { "q": "俊介", "f": [["自分のなら、毎日。", "O meu, todo dia."]] },
+      { "q": "女将", "f": [["正直でいいですね。", "Gostei da sinceridade."], ["では、一番大事なことを聞きます。", "Agora vou fazer a pergunta mais importante."], ["灰を掃いたことはありますか。", "Você já varreu cinza?"]] },
+      { "q": "俊介", "f": [["灰はないです。", "Cinza, não."], ["でも、北海道で育ったので、雪かきなら誰にも負けません。", "Mas fui criado em Hokkaido: tirando neve com a pá, ninguém me ganha."]] },
+      { "q": "女将", "f": [["雪とは全然違いますよ。", "Não tem nada a ver com neve."], ["灰は待っていても溶けません。", "Cinza não derrete, por mais que você espere."], ["水をかけると重くなるし、強く掃くと飛んでしまうんです。", "Se joga água, fica pesada; se varre com força, voa tudo."]] },
+      { "q": "俊介", "f": [["そうなんですか。", "É mesmo?"], ["じゃあ、教えていただけませんか。", "Então a senhora me ensina?"], ["覚えるのは早いほうです。", "Eu aprendo depressa."]] },
+      { "q": "女将", "f": [["いいでしょう。", "Está bem."], ["明日から来てください。", "Pode vir a partir de amanhã."]] },
+      { "q": "俊介", "f": [["ありがとうございます！", "Muito obrigado!"], ["何時に来ればいいですか。", "A que horas eu chego?"]] },
+      { "q": "女将", "f": [["灰が降ったら5時、降らなかったら8時です。", "Se cair cinza, às cinco; se não cair, às oito."], ["寝る前に、桜島のご機嫌を確かめておいてください。", "Antes de dormir, veja como anda o humor do Sakurajima."]] }
+    ],
+    "palavras": [{ "t": "旅館", "pt": "pousada japonesa" }, { "t": "布団", "pt": "futon" }, { "t": "掃いた", "pt": "varrido" }, { "t": "雪かき", "pt": "tirar neve" }, { "t": "ご機嫌", "pt": "humor" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "二人は何をしていますか。", "o": ["仕事の面接", "部屋の予約", "火山の見学の相談"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "俊介は何をしたことがありますか。", "o": ["旅館の掃除", "ホテルの朝食の仕事", "灰の片付け"], "c": 1, "onde": 1 },
+      { "tipo": "conclusao", "q": "俊介の出勤時間はどうして毎日同じではないのですか。", "o": ["朝食の客の数が変わるから", "電車の時間が変わるから", "灰が降った朝は掃除が必要だから"], "c": 2, "onde": 19 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-02", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "dialogo",
+    "titulo": "客が3人の舞台", "titulo_pt": "Um palco com três na plateia", "lugar": "大阪", "nomes": ["豊", "武"],
+    "vozes": { "豊": "m", "武": "m" },
+    "paragrafos": [
+      { "q": "豊", "f": [["今日のお笑い、面白かったな。", "Foi bom o show de hoje, né?"], ["武は舞台に立ったことある？", "Takeshi, você já subiu num palco?"]] },
+      { "q": "武", "f": [["あるよ。", "Já."], ["一回だけ。", "Uma vez só."]] },
+      { "q": "豊", "f": [["えっ、本当に？", "Sério?"], ["会社に入って10年、そんな話は聞いたことがないぞ。", "Dez anos de firma juntos e eu nunca ouvi essa."]] },
+      { "q": "武", "f": [["大学のとき、友達に誘われて漫才をしたんだ。", "Na faculdade um amigo me chamou e a gente fez uma dupla de manzai."], ["相方が急に熱を出したら困るから、二人分の台詞を覚えておいた。", "Para o caso de ele aparecer com febre, decorei as falas dos dois."]] },
+      { "q": "豊", "f": [["まじめだなあ。", "Que aplicado."], ["で、客は何人いた？", "E tinha quanta gente?"]] },
+      { "q": "武", "f": [["3人。", "Três."], ["一人は最初から寝ていた。", "Um estava dormindo desde o começo."], ["小さい部屋だから、寝息まで聞こえるんだ。", "A sala era tão pequena que dava para ouvir a pessoa ressonando."]] },
+      { "q": "豊", "f": [["それはきついな。", "Essa é dura."]] },
+      { "q": "武", "f": [["しかも、緊張して頭が真っ白になった。", "E ainda me deu um branco de tanto nervoso."], ["覚えていたはずの台詞が、一つも出てこないんだ。", "Das falas que eu sabia de cor não saía nem uma."], ["今思い出しても汗が出るよ。", "Só de lembrar eu começo a suar."]] },
+      { "q": "豊", "f": [["どうしたの？", "E o que você fez?"]] },
+      { "q": "武", "f": [["黙って立っていたら、起きている二人のうち一人が、大笑いし始めた。", "Fiquei parado, mudo, e uma das duas pessoas acordadas começou a gargalhar."]] },
+      { "q": "豊", "f": [["いい人がいてよかったな。", "Que sorte ter alguém assim."], ["その人とはそれきり？", "E nunca mais viu essa pessoa?"]] },
+      { "q": "武", "f": [["いや、今朝も会った。", "Vi hoje de manhã."], ["僕が黙ると、今でも笑うんだよ、うちの妻は。", "Até hoje, quando eu fico sem fala, ela ri. A minha mulher."]] }
+    ],
+    "palavras": [{ "t": "誘われて", "pt": "chamado" }, { "t": "相方", "pt": "parceiro da dupla" }, { "t": "台詞", "pt": "falas" }, { "t": "緊張して", "pt": "nervoso" }, { "t": "それきり", "pt": "nunca mais" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "武はどんな経験を話していますか。", "o": ["舞台で漫才をしたこと", "漫才の学校に通ったこと", "友達の舞台を手伝ったこと"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "舞台で何が起きましたか。", "o": ["相方が来ませんでした", "台詞を忘れてしまいました", "客がみんな帰りました"], "c": 1, "onde": 15 },
+      { "tipo": "conclusao", "q": "大笑いした客は、今の武にとって誰ですか。", "o": ["会社の上司", "昔の相方", "結婚した相手"], "c": 2, "onde": 22 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-03", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "relato",
+    "titulo": "3秒の青い光", "titulo_pt": "Três segundos de luz azul", "lugar": "富山", "nomes": ["博"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["富山で生まれて60年になるが、博さんはホタルイカが光るところを見たことがなかった。", "Hiroshi nasceu em Toyama há sessenta anos e nunca tinha visto as lulas-vaga-lume brilharem."], ["春の夜、たくさんのイカが浜に上がって、海が青く光るという。", "Dizem que, em certas noites de primavera, elas vêm aos montes para a praia e o mar fica azul."]] },
+      { "f": [["定年になった今年、ついに見に行くことにした。", "Este ano, aposentado, decidiu finalmente ir ver."], ["長ぐつと懐中電灯を買って、夜中の2時に起きられるように、時計を3つ用意した。", "Comprou galochas e lanterna e armou três relógios para conseguir levantar às duas."]] },
+      { "f": [["一日目は、波が高くて何もいなかった。", "Na primeira noite o mar estava bravo e não apareceu nada."], ["二日目は月が明るすぎた。", "Na segunda, a lua estava clara demais."], ["三日目は、知らない人に「昨日はすごかったのに」と言われた。", "Na terceira, um desconhecido lhe disse: “Ontem é que foi bonito”."]] },
+      { "f": [["四日目の夜、疲れた博さんは寝坊してしまった。", "Na quarta noite, exausto, Hiroshi perdeu a hora."], ["代わりに奥さんが一人で浜へ行った。", "Quem foi à praia, sozinha, foi a mulher dele."], ["海には、今年一番の青い光が広がっていたそうだ。", "Parece que o mar estava com o azul mais forte do ano."]] },
+      { "f": [["奥さんは動画を撮ってきてくれた。", "Ela gravou um vídeo para ele."], ["手が冷たかったので、長さは3秒しかない。", "As mãos estavam geladas, e o vídeo tem só três segundos."], ["博さんは毎晩、寝る前にその3秒を何度も見ている。", "Toda noite, antes de dormir, Hiroshi assiste várias vezes a esses três segundos."], ["「来年は一緒に行くの？」と聞かれると、「起こしてくれるならね」と答える。", "Quando ela pergunta se no ano que vem vão juntos, ele responde: “Se você me acordar”."]] }
+    ],
+    "palavras": [{ "t": "ホタルイカ", "pt": "lulas-vaga-lume" }, { "t": "定年", "pt": "aposentadoria" }, { "t": "懐中電灯", "pt": "lanterna" }, { "t": "寝坊して", "pt": "perdendo a hora" }, { "t": "動画", "pt": "vídeo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "博さんは何をしようとしましたか。", "o": ["イカを釣って料理すること", "海が光るのを自分の目で見ること", "浜の写真で賞を取ること"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "二日目はどうしてだめでしたか。", "o": ["波が高かったから", "寝坊したから", "月が明るすぎたから"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "博さんは今年、光る海をどうやって見ましたか。", "o": ["奥さんが撮った短い動画で", "四日目の夜に浜で", "知らない人の写真で"], "c": 0, "onde": 10 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-04", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "relato",
+    "titulo": "馬と歩いた日", "titulo_pt": "O dia em que andei com um cavalo", "lugar": "盛岡", "nomes": ["智子"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["智子さんは、馬に触ったことが一度もなかった。", "Tomoko nunca tinha encostado a mão num cavalo."], ["それなのに今年の6月、チャグチャグ馬コで馬を引くことになった。", "Mesmo assim, em junho deste ano, coube a ela puxar um no Chagu-chagu Umako, o desfile dos cavalos cheios de guizos."], ["腰を痛めた叔父の代わりだ。", "Era no lugar do tio, que estava com as costas travadas."]] },
+      { "f": [["叔父は電話で言った。", "O tio disse por telefone:"], ["「大丈夫。ハナは20回も出たことがあるから、道はお前より知っている」", "“Fica tranquila. A Hana já desfilou vinte vezes, conhece o caminho melhor que você.”"]] },
+      { "f": [["当日、たくさんの鈴を鳴らしながら、ハナは静かに歩いた。", "No dia, Hana foi andando mansa, com os muitos guizos tocando."], ["沿道の子どもに手を振る余裕も出てきた。", "Tomoko já estava até à vontade para acenar às crianças na calçada."], ["自分にもできる、と智子さんは思った。", "“Eu consigo”, pensou."]] },
+      { "f": [["ところが10キロぐらい歩いたとき、ハナが急に止まった。", "Mas lá pelo décimo quilômetro Hana empacou de repente."], ["引いても、頼んでも、動かない。", "Podia puxar, podia pedir: não saía do lugar."], ["後ろの列もみんな止まってしまった。", "A fila inteira atrás parou junto."]] },
+      { "f": [["そこへ、パン屋のおばさんがにんじんを持って出てきた。", "Então a senhora da padaria saiu trazendo uma cenoura."], ["「はい、ハナちゃん。今年も来たね」", "“Toma, Hana. Veio este ano também, hein.”"], ["ハナはにんじんを食べると、何もなかったように歩き出した。", "Hana comeu a cenoura e voltou a andar como se nada tivesse acontecido."]] },
+      { "f": [["叔父の言ったことは本当だった。", "O tio tinha falado a verdade."], ["ハナは道をよく知っていた。", "Hana conhecia mesmo o caminho."]] }
+    ],
+    "palavras": [{ "t": "引く", "pt": "puxar" }, { "t": "叔父", "pt": "tio" }, { "t": "鈴", "pt": "guizos" }, { "t": "沿道", "pt": "beira do caminho" }, { "t": "にんじん", "pt": "cenoura" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "智子さんは初めて何をしましたか。", "o": ["祭りで馬に乗ること", "祭りで馬を引くこと", "叔父の畑で馬を育てること"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "智子さんが代わりをしたのはなぜですか。", "o": ["叔父が旅行に行ったから", "叔父が仕事だったから", "叔父が腰を痛めたから"], "c": 2, "onde": 2 },
+      { "tipo": "conclusao", "q": "ハナはどうしてそこで止まったのでしょう。", "o": ["毎年そこでおやつをもらうから", "鈴の音が怖くなったから", "10キロ歩いて足を痛めたから"], "c": 0, "onde": 12 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-05", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "mensagem",
+    "titulo": "町家の部屋に応募します", "titulo_pt": "Sobre o quarto na casa antiga", "lugar": "金沢", "nomes": ["薫"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["はじめまして。", "Olá, muito prazer."], ["「町家の2階、一部屋あいています」という募集を見て、メールしました。", "Vi o anúncio “Vago um quarto no andar de cima de uma casa antiga” e resolvi escrever."], ["25歳の会社員で、薫といいます。", "Me chamo Kaoru, tenho 25 anos e trabalho numa empresa."]] },
+      { "f": [["募集に「経験を教えてください」とあったので、正直に書きます。", "Como o anúncio pede para contar a experiência, vou ser sincera."]] },
+      { "f": [["人と一緒に住んだことは、家族と寮だけです。", "Só morei com a família e num alojamento."], ["寮では4年間、朝ご飯の当番をしました。", "No alojamento fiquei quatro anos na escala do café da manhã."], ["みそ汁なら、20人分まで作れます。", "Missoshiru eu faço até para vinte pessoas."]] },
+      { "f": [["古い家に住んだことはありません。", "Nunca morei em casa antiga."], ["寒いと聞いていますが、長野の生まれなので大丈夫だと思います。", "Dizem que é fria, mas sou de Nagano e acho que aguento."], ["雪かきは子どものときからしています。", "Tiro neve desde criança."]] },
+      { "f": [["一つだけ心配なことがあります。", "Só uma coisa me preocupa."], ["募集に「猫がいます。新しい人は猫が選びます」と書いてありました。", "O anúncio diz: “Temos um gato. Quem escolhe o novo morador é o gato”."], ["私は猫を飼ったことがないし、実は一度も抱いたことがありません。", "Nunca tive gato, e na verdade nunca peguei um no colo."]] },
+      { "f": [["土曜日の3時に、見学に行ってもいいですか。", "Posso ir conhecer a casa no sábado, às três?"], ["かつお節を持っていくのは、反則でしょうか。", "Levar lascas de bonito seco é trapaça?"], ["もし猫に選ばれなかったら、静かにあきらめます。", "Se o gato não me escolher, desisto sem reclamar."]] }
+    ],
+    "palavras": [{ "t": "募集", "pt": "anúncio de vaga" }, { "t": "寮", "pt": "alojamento" }, { "t": "当番", "pt": "escala" }, { "t": "かつお節", "pt": "lascas de bonito" }, { "t": "反則", "pt": "trapaça" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "薫さんは何のためにメールを書きましたか。", "o": ["猫をもらうため", "部屋を借りたいと伝えるため", "寮の仕事に申し込むため"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "薫さんが寮でしたことは何ですか。", "o": ["雪かきの係", "猫の世話", "朝ご飯の当番"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "かつお節を持っていきたいのはなぜですか。", "o": ["経験のない猫に気に入られたいから", "みそ汁を作って見せたいから", "家の人へのお土産だから"], "c": 0, "onde": 14 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-06", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "anuncio",
+    "titulo": "お湯を守る仲間", "titulo_pt": "Procura-se quem cuide da água", "lugar": "別府", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["朝の掃除をしてくださる方を募集しています。", "Procuramos quem possa fazer a limpeza da manhã."], ["場所は駅の裏の共同浴場です。", "O lugar é o banho público atrás da estação."]] },
+      { "f": [["時間は朝5時から7時まで、週2回以上。", "Das cinco às sete da manhã, pelo menos duas vezes por semana."], ["一回1800円で、掃除のあと、一番風呂に入れます。", "Pagamos 1800 ienes por vez, e depois da faxina você é o primeiro a entrar no banho."]] },
+      { "f": [["こんな方を待っています。", "Queremos gente assim:"], ["早起きが苦にならない方。", "quem não sofre para acordar cedo;"], ["膝をついて床を磨ける方。", "quem consegue esfregar o chão de joelhos;"], ["常連さんに話しかけられても、手を止めずに返事ができる方。", "quem consegue responder a um freguês puxando conversa sem parar o serviço."]] },
+      { "f": [["浴場の掃除をしたことがない方も大歓迎です。", "Quem nunca limpou um banho público é muito bem-vindo."], ["最初の一か月は、18年働いている先輩が一緒にやります。", "No primeiro mês, trabalha ao lado de uma veterana com dezoito anos de casa."]] },
+      { "f": [["ただし、44度のお湯に入ったことがない方は、ご注意ください。", "Mas quem nunca entrou em água a 44 graus, atenção."], ["ここの常連は、ぬるくすると怒ります。", "Os fregueses daqui ficam bravos se alguém esfria a água."], ["水を足しているところを見られたら、一週間は言われます。", "Quem for pego pondo água fria vai ouvir a semana inteira."]] },
+      { "f": [["面接は番台の横で行います。", "A entrevista é ao lado do balcão."], ["お湯の中ではありませんので、安心してお越しください。", "Não é dentro d’água, pode vir sem susto."]] }
+    ],
+    "palavras": [{ "t": "一番風呂", "pt": "o primeiro banho" }, { "t": "苦にならない", "pt": "não sofre" }, { "t": "磨ける", "pt": "consegue esfregar" }, { "t": "先輩", "pt": "veterana" }, { "t": "ぬるくする", "pt": "deixar a água morna" }, { "t": "面接", "pt": "entrevista" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "これは何の募集ですか。", "o": ["浴場の番台に立つ人", "朝、浴場を掃除する人", "温泉の水を調べる人"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "掃除のあとで何ができますか。", "o": ["朝ご飯が食べられます", "常連と面接ができます", "最初にお風呂に入れます"], "c": 2, "onde": 3 },
+      { "tipo": "conclusao", "q": "熱いお湯が初めての人はどうして注意が必要ですか。", "o": ["勝手に水を足すと常連に叱られるから", "お湯の中で面接があるから", "掃除中ずっとお湯に入るから"], "c": 0, "onde": 13 }
+    ]
+  },
+  {
+    "id": "experiencias-b1-07", "nivel": "B1", "tema": "gente", "capacidade": "experiencias", "genero": "entrevista",
+    "titulo": "忘れられないお客さん", "titulo_pt": "A passageira inesquecível", "lugar": "鎌倉", "nomes": [],
+    "vozes": { "記者": "f", "車夫": "m" },
+    "paragrafos": [
+      { "q": "記者", "f": [["人力車を引いて何年になりますか。", "Há quantos anos o senhor puxa riquixá?"]] },
+      { "q": "車夫", "f": [["もうすぐ12年です。", "Vai fazer doze."]] },
+      { "q": "記者", "f": [["有名な人を乗せたことはありますか。", "Já levou alguém famoso?"]] },
+      { "q": "車夫", "f": [["あるかもしれませんが、私は道ばかり見ているので、気がつかないんです。", "Pode ser que sim, mas eu fico tão de olho na rua que nem reparo."]] },
+      { "q": "記者", "f": [["では、忘れられないお客さんは？", "E um passageiro que o senhor não esquece?"]] },
+      { "q": "車夫", "f": [["去年の秋に乗った、90歳の女性ですね。", "Uma senhora de 90 anos, no outono do ano passado."], ["お父さんが人力車を引いていたそうです。", "Contou que o pai dela puxava riquixá."], ["でも、仕事の道具だからと、娘は一度も乗せてもらえなかったと言うんです。", "Só que, por ser ferramenta de trabalho, ele nunca deixou a filha andar."]] },
+      { "q": "記者", "f": [["80年以上たって、初めて乗ったんですね。", "Então foi a primeira vez, depois de mais de oitenta anos."]] },
+      { "q": "車夫", "f": [["はい。", "Foi."], ["海のそばを30分走りました。", "Rodamos meia hora beirando o mar."], ["ずっと黙っていらっしゃったので、楽しくないのかと心配になりました。", "Ela ficou tão calada que achei que não estava gostando."]] },
+      { "q": "記者", "f": [["降りるとき、何かおっしゃいましたか。", "E ao descer, ela disse alguma coisa?"]] },
+      { "q": "車夫", "f": [["「今度は私に引かせて」と言われました。", "Disse: “Agora deixa eu puxar”."], ["断れなくて、私が座席に乗りました。", "Não tive como negar e me sentei no banco."], ["お孫さんに後ろを支えてもらいながら、3メートル進みましたよ。", "Com o neto dela amparando atrás, andamos três metros."]] },
+      { "q": "記者", "f": [["乗り心地はどうでしたか。", "E o passeio, foi confortável?"]] },
+      { "q": "車夫", "f": [["12年で一番怖くて、一番いい3メートルでした。", "Foram os três metros mais assustadores e os melhores em doze anos."]] }
+    ],
+    "palavras": [{ "t": "人力車", "pt": "riquixá" }, { "t": "道具", "pt": "ferramenta" }, { "t": "引かせて", "pt": "deixe puxar" }, { "t": "支えて", "pt": "amparando" }, { "t": "乗り心地", "pt": "conforto do passeio" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "車夫は何について話していますか。", "o": ["有名人を乗せた経験", "心に残っている高齢の客", "仕事を始めたきっかけ"], "c": 1, "onde": 5 },
+      { "tipo": "detalhe", "q": "女性は子どものころ、どうして人力車に乗れませんでしたか。", "o": ["体が弱かったから", "お金がかかったから", "父親の仕事の道具だったから"], "c": 2, "onde": 7 },
+      { "tipo": "conclusao", "q": "最後の3メートルでは、誰が何をしましたか。", "o": ["女性が引いて、車夫が乗りました", "車夫が引いて、孫が乗りました", "孫が引いて、女性が乗りました"], "c": 0, "onde": 15 }
+    ]
+  }
+]

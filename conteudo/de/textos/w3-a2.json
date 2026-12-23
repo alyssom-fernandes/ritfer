@@ -1,0 +1,2537 @@
+[
+ {
+  "id": "comparar-a2-01",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "dialogo",
+  "titulo": "Die Augenprobe",
+  "titulo_pt": "A prova às cegas",
+  "lugar": "Stuttgart",
+  "nomes": [
+   "Dieter"
+  ],
+  "vozes": {
+   "Dieter": "m",
+   "Marktfrau": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Auf dem Markt in Stuttgart stehen zwei Körbe mit Erdbeeren nebeneinander.",
+      "Na feira de Stuttgart, duas cestas de morango estão lado a lado."
+     ]
+    ]
+   },
+   {
+    "q": "Dieter",
+    "f": [
+     [
+      "Warum sind diese hier so viel teurer?",
+      "Por que esses aqui são tão mais caros?"
+     ]
+    ]
+   },
+   {
+    "q": "Marktfrau",
+    "f": [
+     [
+      "Die kommen aus der Region, die sind viel süßer als die anderen.",
+      "Esses são daqui da região, são muito mais doces que os outros."
+     ]
+    ]
+   },
+   {
+    "q": "Dieter",
+    "f": [
+     [
+      "Und die billigen?",
+      "E os baratos?"
+     ]
+    ]
+   },
+   {
+    "q": "Marktfrau",
+    "f": [
+     [
+      "Die kommen von weit her und schmecken nach Wasser.",
+      "Vêm de longe e têm gosto de água."
+     ]
+    ]
+   },
+   {
+    "q": "Dieter",
+    "f": [
+     [
+      "Darf ich beide probieren?",
+      "Posso provar os dois?"
+     ],
+     [
+      "Aber ich mache die Augen zu.",
+      "Mas vou fechar os olhos."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Marktfrau gibt ihm zuerst eine Erdbeere und dann die andere.",
+      "A feirante lhe dá primeiro um morango e depois o outro."
+     ],
+     [
+      "Dieter kaut lange und denkt nach.",
+      "Dieter mastiga demoradamente e pensa."
+     ]
+    ]
+   },
+   {
+    "q": "Dieter",
+    "f": [
+     [
+      "Die zweite ist besser.",
+      "O segundo é melhor."
+     ],
+     [
+      "Viel besser!",
+      "Bem melhor!"
+     ]
+    ]
+   },
+   {
+    "q": "Marktfrau",
+    "f": [
+     [
+      "Sind Sie sicher?",
+      "O senhor tem certeza?"
+     ]
+    ]
+   },
+   {
+    "q": "Dieter",
+    "f": [
+     [
+      "Ganz sicher.",
+      "Certeza absoluta."
+     ],
+     [
+      "Von der nehme ich ein Kilo.",
+      "Desse eu vou levar um quilo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Marktfrau sieht nach links und nach rechts.",
+      "A feirante olha para a esquerda e para a direita."
+     ]
+    ]
+   },
+   {
+    "q": "Marktfrau",
+    "f": [
+     [
+      "Das war die billige.",
+      "Esse era o barato."
+     ],
+     [
+      "Sagen Sie das bitte nicht so laut.",
+      "Por favor, não fale isso tão alto."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Körbe",
+    "pt": "cestas"
+   },
+   {
+    "t": "süßer",
+    "pt": "mais doces"
+   },
+   {
+    "t": "probieren",
+    "pt": "provar"
+   },
+   {
+    "t": "kaut",
+    "pt": "mastiga"
+   },
+   {
+    "t": "laut",
+    "pt": "alto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Dieter está comparando?",
+    "o": [
+     "Duas barracas de flores",
+     "Dois preços de água",
+     "Dois tipos de morango"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Segundo a feirante, o que os morangos da região têm de melhor?",
+    "o": [
+     "Duram mais tempo",
+     "São maiores e baratos",
+     "São bem mais doces"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a feirante pede que ele fale baixo?",
+    "o": [
+     "Ele pagou menos do que o preço da placa",
+     "A prova deu vantagem ao morango mais barato",
+     "Os morangos da região já tinham acabado"
+    ],
+    "c": 1,
+    "onde": 15
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-02",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "dialogo",
+  "titulo": "Das rote oder das grüne Rad",
+  "titulo_pt": "A bicicleta vermelha ou a verde",
+  "lugar": "Berlin",
+  "nomes": [
+   "Miriam"
+  ],
+  "vozes": {
+   "Miriam": "f",
+   "Verkäufer": "m"
+  },
+  "paragrafos": [
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Das rote Rad ist neuer und viel schneller.",
+      "A bicicleta vermelha é mais nova e bem mais rápida."
+     ],
+     [
+      "Es kostet hundertachtzig Euro.",
+      "Custa cento e oitenta euros."
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "Und das grüne da hinten?",
+      "E aquela verde lá atrás?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Ach, das ist älter und schwerer.",
+      "Ah, essa é mais velha e mais pesada."
+     ],
+     [
+      "Neunzig Euro.",
+      "Noventa euros."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Miriam fährt mit beiden eine Runde durch den Hof in Berlin.",
+      "Miriam dá uma volta com as duas no pátio, em Berlim."
+     ],
+     [
+      "Das rote ist leicht wie eine Feder.",
+      "A vermelha é leve como uma pena."
+     ],
+     [
+      "Das grüne quietscht bei jedem Meter.",
+      "A verde range a cada metro."
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "Hat das grüne einen Korb hinten?",
+      "A verde tem bagageiro com cesto atrás?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Ja, einen sehr großen.",
+      "Tem, um bem grande."
+     ],
+     [
+      "Den bekommen Sie beim roten nicht.",
+      "Na vermelha não dá para colocar."
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "Passt da ein Kasten Wasser hinein?",
+      "Cabe aí um engradado de água?"
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "Zwei, wenn Sie vorsichtig fahren.",
+      "Dois, se você pedalar com cuidado."
+     ]
+    ]
+   },
+   {
+    "q": "Miriam",
+    "f": [
+     [
+      "Ich wohne im vierten Stock und trage jede Woche Wasser.",
+      "Eu moro no quarto andar e toda semana carrego água."
+     ],
+     [
+      "Ich nehme das grüne.",
+      "Vou levar a verde."
+     ]
+    ]
+   },
+   {
+    "q": "Verkäufer",
+    "f": [
+     [
+      "In den vierten Stock fährt es aber nicht.",
+      "Só que até o quarto andar ela não sobe."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Rad",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "schwerer",
+    "pt": "mais pesada"
+   },
+   {
+    "t": "quietscht",
+    "pt": "range"
+   },
+   {
+    "t": "Kasten",
+    "pt": "engradado"
+   },
+   {
+    "t": "Stock",
+    "pt": "andar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Miriam está fazendo?",
+    "o": [
+     "Escolhendo uma bicicleta usada",
+     "Comprando água no mercado",
+     "Alugando um apartamento"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a vantagem da bicicleta vermelha?",
+    "o": [
+     "Tem um cesto bem grande",
+     "É mais nova e mais rápida",
+     "Custa a metade do preço"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que ela escolhe a bicicleta mais lenta?",
+    "o": [
+     "O quarto andar tem vaga para ela",
+     "A vermelha também range muito",
+     "O cesto serve para carregar a água"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-03",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "dialogo",
+  "titulo": "Die besten Pommes",
+  "titulo_pt": "A melhor batata frita",
+  "lugar": "Aachen",
+  "nomes": [
+   "Carsten",
+   "Ina"
+  ],
+  "vozes": {
+   "Carsten": "m",
+   "Ina": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Carsten",
+    "f": [
+     [
+      "Wollen wir Pommes essen?",
+      "Vamos comer batata frita?"
+     ],
+     [
+      "Die Bude am Bahnhof ist ganz nah.",
+      "A barraca da estação é bem perto."
+     ]
+    ]
+   },
+   {
+    "q": "Ina",
+    "f": [
+     [
+      "Die am Park ist aber besser.",
+      "Mas a do parque é melhor."
+     ],
+     [
+      "Dort machen sie die Pommes zweimal in heißem Fett.",
+      "Lá eles fritam a batata duas vezes na gordura quente."
+     ]
+    ]
+   },
+   {
+    "q": "Carsten",
+    "f": [
+     [
+      "Das dauert zu Fuß zwanzig Minuten!",
+      "São vinte minutos a pé!"
+     ]
+    ]
+   },
+   {
+    "q": "Ina",
+    "f": [
+     [
+      "Dafür sind sie außen knuspriger und innen weicher.",
+      "Em compensação, é mais crocante por fora e mais macia por dentro."
+     ],
+     [
+      "Und die Soße ist auch billiger.",
+      "E o molho também é mais barato."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sie gehen durch halb Aachen, und es fängt an zu regnen.",
+      "Eles atravessam meia Aachen, e começa a chover."
+     ],
+     [
+      "Carsten redet den ganzen Weg von der Bude am Bahnhof.",
+      "Carsten fala o caminho inteiro da barraca da estação."
+     ],
+     [
+      "Am Park ist alles dunkel.",
+      "No parque está tudo escuro."
+     ],
+     [
+      "An der Tür hängt ein Zettel: Montag Ruhetag.",
+      "Na porta há um aviso: fechado às segundas."
+     ]
+    ]
+   },
+   {
+    "q": "Carsten",
+    "f": [
+     [
+      "Und heute ist Montag.",
+      "E hoje é segunda."
+     ]
+    ]
+   },
+   {
+    "q": "Ina",
+    "f": [
+     [
+      "Dann gehen wir eben zum Bahnhof.",
+      "Então a gente vai na da estação mesmo."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Eine halbe Stunde später haben sie endlich Pommes.",
+      "Meia hora depois eles finalmente têm batata frita."
+     ]
+    ]
+   },
+   {
+    "q": "Carsten",
+    "f": [
+     [
+      "Und?",
+      "E aí?"
+     ]
+    ]
+   },
+   {
+    "q": "Ina",
+    "f": [
+     [
+      "Heute ist die hier die beste.",
+      "Hoje a daqui é a melhor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Pommes",
+    "pt": "batata frita"
+   },
+   {
+    "t": "Bude",
+    "pt": "barraca"
+   },
+   {
+    "t": "knuspriger",
+    "pt": "mais crocante"
+   },
+   {
+    "t": "Ruhetag",
+    "pt": "dia de folga"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que os dois discutem no começo?",
+    "o": [
+     "Onde comer batata frita",
+     "Que trem pegar na estação",
+     "Se vale sair na chuva"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Segundo Ina, por que a batata do parque é melhor?",
+    "o": [
+     "É mais crocante por fora e macia por dentro",
+     "É maior e vem com molho de graça",
+     "Fica pronta mais depressa que a outra"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Ina diz que a batata da estação é a melhor hoje?",
+    "o": [
+     "A da estação mudou a receita",
+     "Carsten paga o molho para ela",
+     "A outra barraca está fechada"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-04",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "cena",
+  "titulo": "Bernd, der Brotkenner",
+  "titulo_pt": "Bernd, o entendido em pão",
+  "lugar": "Passau",
+  "nomes": [
+   "Gisela",
+   "Bernd"
+  ],
+  "vozes": {
+   "Gisela": "f",
+   "Bernd": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bernd sagt, er kauft Brot nur beim Bäcker am Dom.",
+      "Bernd diz que só compra pão no padeiro da catedral."
+     ],
+     [
+      "Das Brot aus dem Supermarkt findet er trocken und langweilig.",
+      "Ele acha o pão do supermercado seco e sem graça."
+     ],
+     [
+      "Heute legt Gisela zwei Teller auf den Küchentisch.",
+      "Hoje Gisela põe dois pratos na mesa da cozinha."
+     ],
+     [
+      "Auf jedem Teller liegt eine Scheibe Brot mit Butter.",
+      "Em cada prato há uma fatia de pão com manteiga."
+     ]
+    ]
+   },
+   {
+    "q": "Gisela",
+    "f": [
+     [
+      "Eines ist vom Dom, eines vom Supermarkt.",
+      "Um é da catedral, o outro é do supermercado."
+     ],
+     [
+      "Welches ist besser?",
+      "Qual é melhor?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bernd riecht zuerst an beiden Scheiben.",
+      "Bernd primeiro cheira as duas fatias."
+     ],
+     [
+      "Dann beißt er links ab und macht die Augen zu.",
+      "Depois morde a da esquerda e fecha os olhos."
+     ]
+    ]
+   },
+   {
+    "q": "Bernd",
+    "f": [
+     [
+      "Das hier ist saftiger, und die Kruste ist viel kräftiger.",
+      "Esta aqui é mais úmida, e a casca é muito mais encorpada."
+     ],
+     [
+      "Rechts schmeckt man sofort die Fabrik.",
+      "Na da direita se sente na hora o gosto de fábrica."
+     ],
+     [
+      "Also ist links vom Dom.",
+      "Então a da esquerda é da catedral."
+     ]
+    ]
+   },
+   {
+    "q": "Gisela",
+    "f": [
+     [
+      "Bist du fertig?",
+      "Terminou?"
+     ]
+    ]
+   },
+   {
+    "q": "Bernd",
+    "f": [
+     [
+      "Ja, das war wirklich einfach.",
+      "Terminei, foi muito fácil."
+     ]
+    ]
+   },
+   {
+    "q": "Gisela",
+    "f": [
+     [
+      "Beide Scheiben sind aus derselben Tüte.",
+      "As duas fatias são do mesmo saco."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bernd kaut weiter und sagt lange nichts.",
+      "Bernd continua mastigando e fica um bom tempo calado."
+     ]
+    ]
+   },
+   {
+    "q": "Bernd",
+    "f": [
+     [
+      "Aber links hast du mehr Butter genommen.",
+      "Mas na da esquerda você passou mais manteiga."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Scheibe",
+    "pt": "fatia"
+   },
+   {
+    "t": "Kruste",
+    "pt": "casca"
+   },
+   {
+    "t": "saftiger",
+    "pt": "mais úmida"
+   },
+   {
+    "t": "derselben",
+    "pt": "mesmo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Gisela prepara para o Bernd?",
+    "o": [
+     "Um jantar para visitas",
+     "Uma prova com duas fatias de pão",
+     "Uma receita de pão caseiro"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Bernd elogia na fatia da esquerda?",
+    "o": [
+     "Tem menos manteiga e é mais leve",
+     "Está mais úmida e com casca mais forte",
+     "Está quente e recém-saída do forno"
+    ],
+    "c": 1,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a prova mostra sobre o Bernd?",
+    "o": [
+     "Ele sentiu diferença onde não havia",
+     "Ele prefere o pão do supermercado",
+     "Ele sabe de que padaria vem o pão"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-05",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "relato",
+  "titulo": "Billiger als die Mensa",
+  "titulo_pt": "Mais barato que o bandejão",
+  "lugar": "Weimar",
+  "nomes": [
+   "Ingo"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ingo studiert in Weimar und hat wenig Geld.",
+      "Ingo estuda em Weimar e tem pouco dinheiro."
+     ],
+     [
+      "In der Mensa kostet ein Essen vier Euro.",
+      "No bandejão, uma refeição custa quatro euros."
+     ],
+     [
+      "Er rechnet: Zu Hause kochen ist viel billiger.",
+      "Ele faz as contas: cozinhar em casa sai bem mais barato."
+     ],
+     [
+      "Reis mit Gemüse kostet nur einen Euro fünfzig.",
+      "Arroz com legumes custa só um euro e cinquenta."
+     ],
+     [
+      "Er kauft alles und geht stolz nach Hause.",
+      "Ele compra tudo e volta orgulhoso para casa."
+     ],
+     [
+      "Der Reis braucht zwanzig Minuten.",
+      "O arroz leva vinte minutos."
+     ],
+     [
+      "Ingo denkt: Da kann ich noch schnell meine Mutter anrufen.",
+      "Ingo pensa: dá tempo de ligar rapidinho para minha mãe."
+     ],
+     [
+      "Seine Mutter erzählt von den Nachbarn, vom Auto und vom Wetter.",
+      "A mãe fala dos vizinhos, do carro e do tempo."
+     ],
+     [
+      "Nach einer Stunde riecht die ganze Wohnung schwarz.",
+      "Depois de uma hora, o apartamento inteiro cheira a queimado."
+     ],
+     [
+      "Der Topf ist nicht mehr zu retten.",
+      "A panela não tem mais salvação."
+     ],
+     [
+      "Ein neuer Topf kostet fünfzehn Euro.",
+      "Uma panela nova custa quinze euros."
+     ],
+     [
+      "Am nächsten Tag sitzt Ingo wieder in der Mensa.",
+      "No dia seguinte, Ingo está de novo no bandejão."
+     ],
+     [
+      "Sein Freund fragt, warum er nicht zu Hause kocht.",
+      "O amigo pergunta por que ele não cozinha em casa."
+     ],
+     [
+      "Ingo sagt: Hier ist es teurer, aber es gibt keinen Rauch.",
+      "Ingo diz: aqui é mais caro, mas não tem fumaça."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Mensa",
+    "pt": "bandejão"
+   },
+   {
+    "t": "rechnet",
+    "pt": "faz as contas"
+   },
+   {
+    "t": "Topf",
+    "pt": "panela"
+   },
+   {
+    "t": "Rauch",
+    "pt": "fumaça"
+   },
+   {
+    "t": "retten",
+    "pt": "salvar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é a situação do Ingo?",
+    "o": [
+     "É cozinheiro num restaurante",
+     "Mora com a mãe em Weimar",
+     "É estudante e precisa economizar"
+    ],
+    "c": 2,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Segundo as contas dele, o que sai mais barato?",
+    "o": [
+     "Comer no bandejão",
+     "Pedir comida pronta",
+     "Cozinhar em casa"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o plano de economizar dá errado?",
+    "o": [
+     "Os legumes da feira custam mais que o esperado",
+     "A ligação demora, o arroz queima e a panela se perde",
+     "O bandejão baixa o preço no dia seguinte"
+    ],
+    "c": 1,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-06",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "mensagem",
+  "titulo": "Der teure Sparausflug",
+  "titulo_pt": "O passeio caro para economizar",
+  "lugar": "Flensburg",
+  "nomes": [
+   "Pauline"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Mira, gestern war ich zum Einkaufen in Dänemark.",
+      "Querida Mira, ontem fui fazer compras na Dinamarca."
+     ],
+     [
+      "Von Flensburg fährt man mit dem Bus nur eine halbe Stunde.",
+      "De Flensburg, de ônibus, é só meia hora."
+     ],
+     [
+      "Ich wollte sparen, weil alle sagen, dort ist es schön.",
+      "Eu queria economizar, porque todo mundo diz que lá é ótimo."
+     ],
+     [
+      "Die Butter war aber teurer als bei uns.",
+      "Mas a manteiga estava mais cara que aqui."
+     ],
+     [
+      "Der Käse auch, und der Kaffee noch mehr.",
+      "O queijo também, e o café mais ainda."
+     ],
+     [
+      "Nur die Lakritze war ein bisschen billiger.",
+      "Só o alcaçuz estava um pouco mais barato."
+     ],
+     [
+      "Ich mag aber keine Lakritze.",
+      "Só que eu não gosto de alcaçuz."
+     ],
+     [
+      "Dann habe ich einen Hotdog mit roter Wurst gegessen.",
+      "Aí comi um cachorro-quente com salsicha vermelha."
+     ],
+     [
+      "Er war so gut, dass ich noch zwei gekauft habe.",
+      "Estava tão bom que comprei mais dois."
+     ],
+     [
+      "Mit dem Bus und allem habe ich vierzig Euro ausgegeben.",
+      "Com o ônibus e tudo, gastei quarenta euros."
+     ],
+     [
+      "Nach Hause habe ich nur eine Tüte Lakritze gebracht.",
+      "Para casa só levei um saquinho de alcaçuz."
+     ],
+     [
+      "Das war der teuerste Ausflug im ganzen Monat.",
+      "Foi o passeio mais caro do mês inteiro."
+     ],
+     [
+      "Am Samstag fahre ich wieder, kommst du mit?",
+      "No sábado eu vou de novo, quer ir junto?"
+     ],
+     [
+      "Deine Pauline",
+      "Sua Pauline"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "sparen",
+    "pt": "economizar"
+   },
+   {
+    "t": "Lakritze",
+    "pt": "alcaçuz"
+   },
+   {
+    "t": "ausgegeben",
+    "pt": "gastei"
+   },
+   {
+    "t": "Ausflug",
+    "pt": "passeio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Pauline conta na mensagem?",
+    "o": [
+     "Uma ida às compras no país vizinho",
+     "Uma mudança para a Dinamarca",
+     "Um jantar na casa da amiga"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aconteceu com o preço da manteiga?",
+    "o": [
+     "Era igual nos dois lugares",
+     "Era mais alto lá do que na cidade dela",
+     "Era bem mais baixo na Dinamarca"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a viagem não serviu para economizar?",
+    "o": [
+     "O ônibus quebrou e ela precisou pegar um táxi",
+     "Ela comprou muito alcaçuz para revender depois",
+     "Quase tudo era caro e ela gastou bastante com o passeio"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-07",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "anuncio",
+  "titulo": "Zwei Kühlschränke",
+  "titulo_pt": "Duas geladeiras",
+  "lugar": "Weimar",
+  "nomes": [
+   "Jutta"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ich verkaufe zwei Kühlschränke, weil in meine neue Küche keiner passt.",
+      "Vendo duas geladeiras, porque nenhuma cabe na minha cozinha nova."
+     ],
+     [
+      "Der erste ist zwei Jahre alt und kostet hundert Euro.",
+      "A primeira tem dois anos e custa cem euros."
+     ],
+     [
+      "Er ist klein, leise und sehr sparsam.",
+      "É pequena, silenciosa e muito econômica."
+     ],
+     [
+      "Er hat auch ein Fach für Eis.",
+      "Também tem um compartimento para gelo."
+     ],
+     [
+      "Der zweite ist älter als meine Tochter.",
+      "A segunda é mais velha que a minha filha."
+     ],
+     [
+      "Er ist viel größer und viel lauter.",
+      "É bem maior e bem mais barulhenta."
+     ],
+     [
+      "Nachts klingt er wie ein Lastwagen.",
+      "De noite, o barulho parece de um caminhão."
+     ],
+     [
+      "Dafür bleibt das Bier darin kälter als im anderen.",
+      "Em compensação, a cerveja fica mais gelada nela que na outra."
+     ],
+     [
+      "Den zweiten gibt es umsonst.",
+      "A segunda sai de graça."
+     ],
+     [
+      "Sie müssen ihn nur selbst abholen.",
+      "Só tem que vir buscar."
+     ],
+     [
+      "Ich wohne in Weimar im dritten Stock ohne Aufzug.",
+      "Moro em Weimar, no terceiro andar, sem elevador."
+     ],
+     [
+      "Er wiegt ungefähr so viel wie ich und mein Sofa.",
+      "Ela pesa mais ou menos o mesmo que eu e o meu sofá."
+     ],
+     [
+      "Wer zuerst beide Arme hat, bekommt ihn.",
+      "Quem chegar primeiro com os dois braços funcionando leva."
+     ],
+     [
+      "Fragen Sie bitte nach Jutta, aber nicht vor neun Uhr.",
+      "Perguntem pela Jutta, mas não antes das nove."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Kühlschränke",
+    "pt": "geladeiras"
+   },
+   {
+    "t": "leise",
+    "pt": "silenciosa"
+   },
+   {
+    "t": "sparsam",
+    "pt": "econômica"
+   },
+   {
+    "t": "umsonst",
+    "pt": "de graça"
+   },
+   {
+    "t": "Aufzug",
+    "pt": "elevador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que Jutta está vendendo as geladeiras?",
+    "o": [
+     "Elas não cabem na cozinha nova",
+     "As duas pararam de gelar",
+     "Ela vai morar com a filha"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como é a geladeira de cem euros?",
+    "o": [
+     "Pequena, silenciosa e econômica",
+     "Grande, antiga e barulhenta",
+     "Nova, grande e sem gelo"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Qual é a dificuldade de ficar com a geladeira grátis?",
+    "o": [
+     "Pagar o transporte que ela contratou",
+     "Consertar o compartimento de gelo",
+     "Descer três andares com um peso enorme"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "comparar-a2-08",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "comparar",
+  "genero": "noticia",
+  "titulo": "Die strenge Kinderjury",
+  "titulo_pt": "O júri rigoroso das crianças",
+  "lugar": "Stuttgart",
+  "nomes": [
+   "Friedrich"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Am Sonntag haben fünf Kinder in Stuttgart Apfelsaft getestet.",
+      "No domingo, cinco crianças testaram suco de maçã em Stuttgart."
+     ],
+     [
+      "Fünf Nachbarn haben den Saft aus ihren eigenen Äpfeln gemacht.",
+      "Cinco vizinhos fizeram o suco com as próprias maçãs."
+     ],
+     [
+      "Auf den Flaschen waren keine Namen, nur Nummern.",
+      "Nas garrafas não havia nomes, só números."
+     ],
+     [
+      "Die Kinder haben jeden Saft probiert und Punkte gegeben.",
+      "As crianças provaram cada suco e deram pontos."
+     ],
+     [
+      "Nummer drei war süßer als die anderen und hat gewonnen.",
+      "O número três era mais doce que os outros e ganhou."
+     ],
+     [
+      "Nummer eins war saurer, aber für ein Mädchen war er spannend.",
+      "O número um era mais azedo, mas uma menina o achou interessante."
+     ],
+     [
+      "Nummer fünf hat die wenigsten Punkte bekommen.",
+      "O número cinco recebeu menos pontos que todos."
+     ],
+     [
+      "Ein Junge hat gesagt, er schmeckt wie alte Socken.",
+      "Um menino disse que tem gosto de meia velha."
+     ],
+     [
+      "Leider war das der Saft von Friedrich, dem Organisator.",
+      "Infelizmente, era o suco de Friedrich, o organizador."
+     ],
+     [
+      "Er macht seit dreißig Jahren Saft und hat den Test erfunden.",
+      "Ele faz suco há trinta anos e foi quem inventou o teste."
+     ],
+     [
+      "Friedrich sagt, Kinder verstehen nichts von Äpfeln.",
+      "Friedrich diz que criança não entende nada de maçã."
+     ],
+     [
+      "Nächstes Jahr möchte er lieber Erwachsene fragen.",
+      "No ano que vem ele prefere perguntar aos adultos."
+     ],
+     [
+      "Seine Frau hat allerdings auch für Nummer drei gestimmt.",
+      "Só que a mulher dele também votou no número três."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Apfelsaft",
+    "pt": "suco de maçã"
+   },
+   {
+    "t": "saurer",
+    "pt": "mais azedo"
+   },
+   {
+    "t": "Punkte",
+    "pt": "pontos"
+   },
+   {
+    "t": "gewonnen",
+    "pt": "ganhou"
+   },
+   {
+    "t": "gestimmt",
+    "pt": "votou"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o assunto da notícia?",
+    "o": [
+     "Uma feira de maçãs organizada por uma escola",
+     "Um concurso de sucos caseiros julgado por crianças",
+     "Uma fábrica nova de suco na cidade"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o suco número três ganhou?",
+    "o": [
+     "Era o mais barato de todos",
+     "Era mais doce que os outros",
+     "Era o único sem açúcar"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Friedrich passou a desconfiar do júri?",
+    "o": [
+     "O próprio suco dele ficou em último",
+     "A mulher dele não quis participar",
+     "As crianças leram os nomes nas garrafas"
+    ],
+    "c": 0,
+    "onde": 8
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-01",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "dialogo",
+  "titulo": "Freitag geht nicht",
+  "titulo_pt": "Sexta não dá",
+  "lugar": "Aachen",
+  "nomes": [
+   "Karin",
+   "Marcel"
+  ],
+  "vozes": {
+   "Karin": "f",
+   "Marcel": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "In der Mittagspause in einem Büro in Aachen.",
+      "Na hora do almoço, num escritório em Aachen."
+     ]
+    ]
+   },
+   {
+    "q": "Karin",
+    "f": [
+     [
+      "Marcel, hast du am Freitag Zeit?",
+      "Marcel, você tem tempo na sexta?"
+     ],
+     [
+      "Ich möchte dich zum Abendessen einladen.",
+      "Queria te convidar para jantar."
+     ]
+    ]
+   },
+   {
+    "q": "Marcel",
+    "f": [
+     [
+      "Oh, das ist nett von dir.",
+      "Ah, que gentileza."
+     ],
+     [
+      "Am Freitag kann ich leider nicht, weil ich Chorprobe habe.",
+      "Sexta infelizmente não posso, porque tenho ensaio do coral."
+     ]
+    ]
+   },
+   {
+    "q": "Karin",
+    "f": [
+     [
+      "Und am Samstag?",
+      "E no sábado?"
+     ]
+    ]
+   },
+   {
+    "q": "Marcel",
+    "f": [
+     [
+      "Am Samstag muss ich meiner Schwester beim Umzug helfen.",
+      "No sábado tenho que ajudar minha irmã na mudança."
+     ]
+    ]
+   },
+   {
+    "q": "Karin",
+    "f": [
+     [
+      "Schade.",
+      "Que pena."
+     ],
+     [
+      "Dann vielleicht ein anderes Mal.",
+      "Então quem sabe outra hora."
+     ]
+    ]
+   },
+   {
+    "q": "Marcel",
+    "f": [
+     [
+      "Ja, gern, irgendwann.",
+      "Claro, com prazer, qualquer dia."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Marcel trinkt seinen Kaffee aus und steht auf.",
+      "Marcel termina o café e se levanta."
+     ]
+    ]
+   },
+   {
+    "q": "Karin",
+    "f": [
+     [
+      "Ich wollte Grünkohl mit Kassler machen, wie in Norddeutschland.",
+      "Eu ia fazer couve-crespa com Kassler, como no norte da Alemanha."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Marcel setzt sich wieder.",
+      "Marcel se senta de novo."
+     ]
+    ]
+   },
+   {
+    "q": "Marcel",
+    "f": [
+     [
+      "Mit Bratkartoffeln?",
+      "Com batata salteada?"
+     ]
+    ]
+   },
+   {
+    "q": "Karin",
+    "f": [
+     [
+      "Mit Bratkartoffeln und viel Senf.",
+      "Com batata salteada e bastante mostarda."
+     ]
+    ]
+   },
+   {
+    "q": "Marcel",
+    "f": [
+     [
+      "Weißt du, meine Schwester hat auch sehr starke Freunde.",
+      "Sabe, minha irmã também tem uns amigos bem fortes."
+     ],
+     [
+      "Um wie viel Uhr am Samstag?",
+      "Sábado a que horas?"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Mittagspause",
+    "pt": "hora do almoço"
+   },
+   {
+    "t": "Chorprobe",
+    "pt": "ensaio do coral"
+   },
+   {
+    "t": "Umzug",
+    "pt": "mudança"
+   },
+   {
+    "t": "Grünkohl",
+    "pt": "couve-crespa"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Karin quer do colega?",
+    "o": [
+     "Que ele a ajude numa mudança",
+     "Que ele entre no coral dela",
+     "Que ele vá jantar na casa dela"
+    ],
+    "c": 2,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que Marcel não pode na sexta?",
+    "o": [
+     "Vai ajudar a irmã",
+     "Precisa trabalhar até tarde",
+     "Tem ensaio do coral"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que faz Marcel mudar de ideia?",
+    "o": [
+     "A irmã dele cancela a mudança",
+     "O prato que Karin pretende preparar",
+     "Karin marca o jantar para o domingo"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-02",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "dialogo",
+  "titulo": "Frühstück um fünf",
+  "titulo_pt": "Café da manhã às cinco",
+  "lugar": "Berlin",
+  "nomes": [
+   "Theodor"
+  ],
+  "vozes": {
+   "Theodor": "m",
+   "Nachbarin": "f"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Theodor trifft seine neue Nachbarin im Treppenhaus.",
+      "Theodor encontra a vizinha nova na escada."
+     ],
+     [
+      "Sie kommt gerade mit müden Augen nach Hause.",
+      "Ela está chegando em casa, com cara de sono."
+     ]
+    ]
+   },
+   {
+    "q": "Theodor",
+    "f": [
+     [
+      "Guten Morgen!",
+      "Bom dia!"
+     ],
+     [
+      "Wir grillen heute im Hof, kommen Sie doch auch.",
+      "Hoje vamos fazer churrasco no pátio, venha também."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbarin",
+    "f": [
+     [
+      "Danke, aber ich kann nicht.",
+      "Obrigada, mas não posso."
+     ],
+     [
+      "Ich habe die ganze Nacht im Krankenhaus gearbeitet.",
+      "Trabalhei a noite inteira no hospital."
+     ],
+     [
+      "Jetzt muss ich schlafen.",
+      "Agora preciso dormir."
+     ]
+    ]
+   },
+   {
+    "q": "Theodor",
+    "f": [
+     [
+      "Wir fangen aber erst um fünf an.",
+      "Mas a gente só começa às cinco."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbarin",
+    "f": [
+     [
+      "Um fünf stehe ich auf.",
+      "Às cinco é a hora em que eu levanto."
+     ]
+    ]
+   },
+   {
+    "q": "Theodor",
+    "f": [
+     [
+      "Na also, dann passt es doch!",
+      "Pronto, então dá certo!"
+     ]
+    ]
+   },
+   {
+    "q": "Nachbarin",
+    "f": [
+     [
+      "Ich kann aber nach dem Aufstehen keine Wurst sehen.",
+      "Mas, quando acordo, não posso nem ver salsicha."
+     ]
+    ]
+   },
+   {
+    "q": "Theodor",
+    "f": [
+     [
+      "Meine Frau macht auch einen Obstsalat.",
+      "Minha mulher vai fazer também uma salada de frutas."
+     ],
+     [
+      "Und Kaffee gibt es, so viel Sie wollen.",
+      "E tem café à vontade."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbarin",
+    "f": [
+     [
+      "Gut, dann komme ich zum Frühstück.",
+      "Está bem, então eu vou para o café da manhã."
+     ],
+     [
+      "Aber bitte um fünf Uhr abends.",
+      "Só que às cinco da tarde."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Treppenhaus",
+    "pt": "escada do prédio"
+   },
+   {
+    "t": "grillen",
+    "pt": "fazer churrasco"
+   },
+   {
+    "t": "Krankenhaus",
+    "pt": "hospital"
+   },
+   {
+    "t": "aufstehen",
+    "pt": "levantar"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Theodor convida a vizinha?",
+    "o": [
+     "Um churrasco no pátio",
+     "Um café no hospital",
+     "Um jantar no apartamento dele"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ela recusa no começo?",
+    "o": [
+     "Não come carne nenhuma",
+     "Trabalhou a noite toda e precisa dormir",
+     "Já tem outro churrasco marcado"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como ela consegue ir?",
+    "o": [
+     "Ela troca o turno da noite com uma colega",
+     "Theodor passa a festa para o dia seguinte",
+     "A festa começa quando ela acorda, e haverá café"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-03",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "dialogo",
+  "titulo": "Erst der Zahnarzt",
+  "titulo_pt": "Primeiro o dentista",
+  "lugar": "Passau",
+  "nomes": [
+   "Hugo",
+   "Susanne"
+  ],
+  "vozes": {
+   "Hugo": "m",
+   "Susanne": "f"
+  },
+  "paragrafos": [
+   {
+    "q": "Hugo",
+    "f": [
+     [
+      "Susanne, die Sonne scheint!",
+      "Susanne, está fazendo sol!"
+     ],
+     [
+      "Kommst du mit ein Eis essen?",
+      "Vamos tomar um sorvete?"
+     ],
+     [
+      "Ich lade dich ein.",
+      "Eu convido."
+     ]
+    ]
+   },
+   {
+    "q": "Susanne",
+    "f": [
+     [
+      "Heute nicht, ich habe um drei einen Termin.",
+      "Hoje não, tenho hora marcada às três."
+     ]
+    ]
+   },
+   {
+    "q": "Hugo",
+    "f": [
+     [
+      "Dann gehen wir danach.",
+      "Então a gente vai depois."
+     ]
+    ]
+   },
+   {
+    "q": "Susanne",
+    "f": [
+     [
+      "Der Termin ist beim Zahnarzt.",
+      "A hora é no dentista."
+     ],
+     [
+      "Danach darf ich zwei Stunden nichts essen.",
+      "Depois vou ficar duas horas sem poder comer nada."
+     ]
+    ]
+   },
+   {
+    "q": "Hugo",
+    "f": [
+     [
+      "Und vorher?",
+      "E antes?"
+     ]
+    ]
+   },
+   {
+    "q": "Susanne",
+    "f": [
+     [
+      "Vorher putze ich mir die Zähne.",
+      "Antes eu vou escovar os dentes."
+     ],
+     [
+      "Ich kann doch nicht mit Schokolade im Mund hingehen!",
+      "Não posso chegar lá com chocolate na boca!"
+     ]
+    ]
+   },
+   {
+    "q": "Hugo",
+    "f": [
+     [
+      "Morgen?",
+      "Amanhã?"
+     ]
+    ]
+   },
+   {
+    "q": "Susanne",
+    "f": [
+     [
+      "Morgen fahre ich zu meinen Eltern.",
+      "Amanhã vou para a casa dos meus pais."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Hugo sieht traurig zur Eisdiele an der Donau.",
+      "Hugo olha tristonho para a sorveteria à beira do Danúbio."
+     ]
+    ]
+   },
+   {
+    "q": "Hugo",
+    "f": [
+     [
+      "Du willst einfach nicht, oder?",
+      "Você não quer mesmo, né?"
+     ]
+    ]
+   },
+   {
+    "q": "Susanne",
+    "f": [
+     [
+      "Doch, sehr gern sogar.",
+      "Quero sim, e muito."
+     ],
+     [
+      "Sonntag um vier.",
+      "Domingo às quatro."
+     ],
+     [
+      "Aber dann drei Kugeln.",
+      "Mas aí são três bolas."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Termin",
+    "pt": "hora marcada"
+   },
+   {
+    "t": "Zahnarzt",
+    "pt": "dentista"
+   },
+   {
+    "t": "Eisdiele",
+    "pt": "sorveteria"
+   },
+   {
+    "t": "Kugeln",
+    "pt": "bolas"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Hugo propõe?",
+    "o": [
+     "Ir tomar sorvete juntos",
+     "Acompanhar Susanne ao médico",
+     "Visitar os pais dela no domingo"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que Susanne tem às três?",
+    "o": [
+     "Hora no dentista",
+     "Um trem para pegar",
+     "Uma reunião no trabalho"
+    ],
+    "c": 0,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Como termina o convite?",
+    "o": [
+     "Ela recusa de vez e vai embora",
+     "Ele desiste e toma o sorvete sozinho",
+     "Ela aceita para outro dia e ainda pede mais"
+    ],
+    "c": 2,
+    "onde": 16
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-04",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "cena",
+  "titulo": "Dreimal Nein",
+  "titulo_pt": "Três vezes não",
+  "lugar": "Weimar",
+  "nomes": [
+   "August"
+  ],
+  "vozes": {
+   "Nachbar": "m",
+   "August": "m"
+  },
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "August riecht am Abend geschmolzenen Käse im Treppenhaus.",
+      "À noitinha, August sente na escada o cheiro de queijo derretido."
+     ],
+     [
+      "Da klingelt sein neuer Nachbar.",
+      "Aí o vizinho novo toca a campainha."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbar",
+    "f": [
+     [
+      "Wir machen Raclette, wollen Sie mitessen?",
+      "Vamos fazer raclete, quer comer com a gente?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "August hat großen Hunger.",
+      "August está com muita fome."
+     ],
+     [
+      "In seinem Dorf sagt man aber zuerst Nein.",
+      "Mas, na aldeia dele, primeiro a gente diz não."
+     ],
+     [
+      "Dann bittet der andere noch zweimal, und man sagt Ja.",
+      "Aí o outro insiste mais duas vezes, e então se aceita."
+     ]
+    ]
+   },
+   {
+    "q": "August",
+    "f": [
+     [
+      "Ach nein, ich möchte nicht stören.",
+      "Ah, não, não quero incomodar."
+     ]
+    ]
+   },
+   {
+    "q": "Nachbar",
+    "f": [
+     [
+      "Alles klar, dann einen schönen Abend!",
+      "Tudo bem, então boa noite!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Die Tür gegenüber geht zu.",
+      "A porta da frente se fecha."
+     ],
+     [
+      "August steht im Flur und kann es nicht glauben.",
+      "August fica parado no corredor, sem acreditar."
+     ],
+     [
+      "In seinem Kühlschrank liegt nur eine halbe Gurke.",
+      "Na geladeira dele só há meio pepino."
+     ],
+     [
+      "Er isst die Gurke im Stehen und riecht den Käse.",
+      "Ele come o pepino em pé, sentindo o cheiro do queijo."
+     ],
+     [
+      "Nach zehn Minuten zieht er ein sauberes Hemd an.",
+      "Dez minutos depois, veste uma camisa limpa."
+     ],
+     [
+      "Dann klingelt er selbst gegenüber.",
+      "Então é ele quem toca na porta da frente."
+     ]
+    ]
+   },
+   {
+    "q": "August",
+    "f": [
+     [
+      "Ich habe noch einmal nachgedacht.",
+      "Eu pensei melhor."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "klingelt",
+    "pt": "toca a campainha"
+   },
+   {
+    "t": "bittet",
+    "pt": "insiste"
+   },
+   {
+    "t": "stören",
+    "pt": "incomodar"
+   },
+   {
+    "t": "Gurke",
+    "pt": "pepino"
+   },
+   {
+    "t": "nachgedacht",
+    "pt": "pensei"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que o vizinho toca a campainha?",
+    "o": [
+     "Para pedir um pouco de queijo",
+     "Para chamar August para comer",
+     "Para reclamar do cheiro"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que August diz não?",
+    "o": [
+     "Ele não gosta de queijo derretido",
+     "No costume da aldeia dele, se recusa antes de aceitar",
+     "Ele já tinha jantado antes"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que August acaba indo até a porta da frente?",
+    "o": [
+     "O vizinho não insistiu e ele continuou com fome",
+     "O vizinho voltou com outro convite",
+     "Ele foi devolver um prato emprestado"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-05",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "relato",
+  "titulo": "Donnerstags Suppe",
+  "titulo_pt": "Sopa às quintas",
+  "lugar": "Flensburg",
+  "nomes": [
+   "Frauke"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Frauke arbeitet seit drei Monaten in einer Firma in Flensburg.",
+      "Frauke trabalha há três meses numa empresa em Flensburg."
+     ],
+     [
+      "Sie hat die Probezeit geschafft und möchte feiern.",
+      "Ela passou do período de experiência e quer comemorar."
+     ],
+     [
+      "Am Montag schreibt sie allen: Am Donnerstag koche ich Fischsuppe für euch.",
+      "Na segunda ela escreve a todos: quinta eu faço sopa de peixe para vocês."
+     ],
+     [
+      "Die Antworten kommen schnell.",
+      "As respostas chegam rápido."
+     ],
+     [
+      "Ein Kollege hat einen Termin, und eine Kollegin macht Diät.",
+      "Um colega tem um compromisso, e uma colega está de dieta."
+     ],
+     [
+      "Der Chef schreibt, dass er Fisch leider nicht verträgt.",
+      "O chefe escreve que, infelizmente, peixe não lhe faz bem."
+     ],
+     [
+      "Am Donnerstag steht Frauke allein mit einem großen Topf in der Küche.",
+      "Na quinta, Frauke está sozinha na cozinha com um panelão."
+     ],
+     [
+      "Da kommt die Frau von der Reinigung herein.",
+      "Então entra a moça da limpeza."
+     ],
+     [
+      "Sie fragt, was hier so gut riecht.",
+      "Ela pergunta o que está cheirando tão bem."
+     ],
+     [
+      "Frauke lädt sie ein, und die Frau sagt sofort Ja.",
+      "Frauke a convida, e a mulher aceita na hora."
+     ],
+     [
+      "Sie essen zwei Teller und reden über Krabben, Kinder und Chefs.",
+      "Elas comem dois pratos cada uma e falam de camarão, filhos e chefes."
+     ],
+     [
+      "Am Ende sagt die Frau, dass der Suppe Dill fehlt.",
+      "No fim, a mulher diz que falta endro na sopa."
+     ],
+     [
+      "Nächsten Donnerstag bringt sie ihre eigene mit.",
+      "Na quinta seguinte, ela leva a dela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Probezeit",
+    "pt": "período de experiência"
+   },
+   {
+    "t": "verträgt",
+    "pt": "tolera"
+   },
+   {
+    "t": "Reinigung",
+    "pt": "limpeza"
+   },
+   {
+    "t": "Krabben",
+    "pt": "camarão"
+   },
+   {
+    "t": "fehlt",
+    "pt": "falta"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Frauke quer comemorar?",
+    "o": [
+     "O aniversário do chefe",
+     "A mudança para Flensburg",
+     "O fim do período de experiência"
+    ],
+    "c": 2,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Qual é a desculpa do chefe?",
+    "o": [
+     "Ele está de dieta",
+     "Ele tem um compromisso",
+     "Peixe não lhe faz bem"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Em que resulta o convite recusado pela equipe?",
+    "o": [
+     "A equipe muda de ideia e aparece mais tarde",
+     "Nasce um almoço de quinta com a moça da limpeza",
+     "Frauke leva o panelão de volta para casa"
+    ],
+    "c": 1,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-06",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "mensagem",
+  "titulo": "Bringt Stühle mit",
+  "titulo_pt": "Tragam cadeiras",
+  "lugar": "Aachen",
+  "nomes": [
+   "Richard"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Hallo ihr zwei, danke für die Einladung zum Essen am Freitag!",
+      "Oi, vocês dois, obrigado pelo convite para jantar na sexta!"
+     ],
+     [
+      "Leider kann ich nicht kommen.",
+      "Infelizmente não vou poder ir."
+     ],
+     [
+      "Ich ziehe an diesem Wochenende um, und alles ist noch in Kisten.",
+      "Vou me mudar neste fim de semana, e está tudo ainda em caixas."
+     ],
+     [
+      "Gestern habe ich eine Stunde lang meine Zahnbürste gesucht.",
+      "Ontem passei uma hora procurando a escova de dentes."
+     ],
+     [
+      "Sie war bei den Töpfen.",
+      "Ela estava junto com as panelas."
+     ],
+     [
+      "Ich möchte euch aber sehr gern sehen.",
+      "Mas quero muito ver vocês."
+     ],
+     [
+      "Kommt doch am Sonntag in meine neue Wohnung in Aachen!",
+      "Venham no domingo ao meu apartamento novo em Aachen!"
+     ],
+     [
+      "Ihr seid die ersten Gäste.",
+      "Vocês serão os primeiros convidados."
+     ],
+     [
+      "Ich bestelle Pizza, weil der Herd noch nicht funktioniert.",
+      "Vou pedir pizza, porque o fogão ainda não funciona."
+     ],
+     [
+      "Teller habe ich, aber ich weiß nicht, in welcher Kiste.",
+      "Pratos eu tenho, só não sei em que caixa."
+     ],
+     [
+      "Könnt ihr zwei Stühle mitbringen?",
+      "Vocês podem levar duas cadeiras?"
+     ],
+     [
+      "Meine stehen noch bei meinem Bruder.",
+      "As minhas ainda estão na casa do meu irmão."
+     ],
+     [
+      "Liebe Grüße von Richard",
+      "Um abraço do Richard"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Einladung",
+    "pt": "convite"
+   },
+   {
+    "t": "ziehe",
+    "pt": "me mudo"
+   },
+   {
+    "t": "Kisten",
+    "pt": "caixas"
+   },
+   {
+    "t": "Herd",
+    "pt": "fogão"
+   },
+   {
+    "t": "Gäste",
+    "pt": "convidados"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que Richard escreve?",
+    "o": [
+     "Para recusar um jantar e propor outro encontro",
+     "Para pedir ajuda com a mudança no sábado",
+     "Para agradecer um jantar que já aconteceu"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que ele não pode ir na sexta?",
+    "o": [
+     "Está sem dinheiro para o presente",
+     "Está no meio de uma mudança",
+     "Vai visitar o irmão"
+    ],
+    "c": 1,
+    "onde": 2
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que os amigos precisam levar cadeiras?",
+    "o": [
+     "Ele convidou mais gente do que cabe",
+     "As cadeiras dele quebraram na mudança",
+     "As dele ainda não chegaram ao apartamento"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-07",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "aviso",
+  "titulo": "Hoffest am Samstag",
+  "titulo_pt": "Festa no pátio no sábado",
+  "lugar": "Stuttgart",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Liebe Nachbarn, am Samstag um vier feiern wir im Hof!",
+      "Queridos vizinhos, no sábado às quatro tem festa no pátio!"
+     ],
+     [
+      "Alle im Haus sind herzlich eingeladen.",
+      "Todos do prédio estão convidados de coração."
+     ],
+     [
+      "Tische und Bänke haben wir schon.",
+      "Mesas e bancos a gente já tem."
+     ],
+     [
+      "Bitte bringt etwas zu essen mit.",
+      "Por favor, levem alguma coisa para comer."
+     ],
+     [
+      "Bitte aber nicht nur Kartoffelsalat.",
+      "Mas, por favor, não só salada de batata."
+     ],
+     [
+      "Letztes Jahr hatten wir neun Schüsseln davon.",
+      "No ano passado foram nove tigelas."
+     ],
+     [
+      "Kuchen, Brot, Gemüse oder Käse sind besser.",
+      "Bolo, pão, legumes ou queijo são melhores."
+     ],
+     [
+      "Die Getränke kaufen wir zusammen, jeder gibt fünf Euro.",
+      "As bebidas compramos juntos, cada um dá cinco euros."
+     ],
+     [
+      "Wenn es regnet, feiern wir in der Waschküche.",
+      "Se chover, a festa é na lavanderia."
+     ],
+     [
+      "Dort passen nur zwölf Leute hinein, also wird es gemütlich.",
+      "Lá só cabem doze pessoas, então vai ficar bem aconchegante."
+     ],
+     [
+      "Sagt bitte bis Mittwoch Bescheid, ob ihr kommt.",
+      "Avisem até quarta, por favor, se vão."
+     ],
+     [
+      "Natürlich dürft ihr auch absagen.",
+      "Claro que também podem recusar."
+     ],
+     [
+      "Die Musik hört ihr dann aber trotzdem.",
+      "Mas aí vão ouvir a música do mesmo jeito."
+     ],
+     [
+      "Familie vom zweiten Stock",
+      "A família do segundo andar"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Schüsseln",
+    "pt": "tigelas"
+   },
+   {
+    "t": "Waschküche",
+    "pt": "lavanderia"
+   },
+   {
+    "t": "Bescheid",
+    "pt": "aviso"
+   },
+   {
+    "t": "absagen",
+    "pt": "recusar"
+   },
+   {
+    "t": "gemütlich",
+    "pt": "aconchegante"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso anuncia?",
+    "o": [
+     "Uma festa dos moradores no pátio",
+     "Uma reforma da lavanderia",
+     "Uma venda de salada no prédio"
+    ],
+    "c": 0,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que cada vizinho deve levar?",
+    "o": [
+     "Algo para comer",
+     "Uma mesa ou um banco",
+     "As próprias bebidas"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que se entende sobre quem não quiser ir?",
+    "o": [
+     "Terá que pagar os cinco euros assim mesmo",
+     "Precisa levar uma salada para os outros",
+     "Vai ouvir a festa de casa de qualquer jeito"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "convite-a2-08",
+  "nivel": "A2",
+  "tema": "comida-e-compras",
+  "capacidade": "convite",
+  "genero": "diario",
+  "titulo": "Zweimal Abendbrot",
+  "titulo_pt": "Dois jantares",
+  "lugar": "Passau",
+  "nomes": [
+   "Beate",
+   "Daniela"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Heute habe ich Daniela zum Kochen eingeladen.",
+      "Hoje convidei Daniela para cozinhar."
+     ],
+     [
+      "Wir wollten Semmelknödel mit Pilzen machen, wie früher.",
+      "A gente ia fazer bolinhos de pão com cogumelos, como antigamente."
+     ],
+     [
+      "Ich habe alles auf dem Markt in Passau gekauft.",
+      "Comprei tudo na feira de Passau."
+     ],
+     [
+      "Um sechs hat sie geschrieben: „Beate, ich schaffe es nicht.“",
+      "Às seis ela escreveu: “Beate, não vou conseguir.”"
+     ],
+     [
+      "Sie war müde und wollte nur ins Bett.",
+      "Estava cansada e só queria cama."
+     ],
+     [
+      "Ich war ein bisschen beleidigt.",
+      "Fiquei um pouco sentida."
+     ],
+     [
+      "Dann habe ich allein gekocht und viel zu viel gegessen.",
+      "Aí cozinhei sozinha e comi demais."
+     ],
+     [
+      "Um zehn hat es geklingelt.",
+      "Às dez tocaram a campainha."
+     ],
+     [
+      "Vor der Tür war Daniela, im Schlafanzug und mit Mantel.",
+      "Na porta estava Daniela, de pijama e casaco."
+     ],
+     [
+      "Sie hatte einen Topf Hühnersuppe dabei.",
+      "Trazia uma panela de canja."
+     ],
+     [
+      "Sie hat gesagt, dass es ihr sehr leid tut.",
+      "Disse que sentia muito."
+     ],
+     [
+      "Ich konnte nicht sagen, dass ich schon satt bin.",
+      "Não consegui dizer que já estava de barriga cheia."
+     ],
+     [
+      "Um elf habe ich zum zweiten Mal Abendbrot gegessen.",
+      "Às onze jantei pela segunda vez."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "Semmelknödel",
+    "pt": "bolinhos de pão"
+   },
+   {
+    "t": "beleidigt",
+    "pt": "sentida"
+   },
+   {
+    "t": "Schlafanzug",
+    "pt": "pijama"
+   },
+   {
+    "t": "satt",
+    "pt": "de barriga cheia"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que Beate tinha planejado?",
+    "o": [
+     "Jantar fora num restaurante",
+     "Cozinhar com uma amiga em casa",
+     "Levar comida para uma doente"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que aconteceu às seis?",
+    "o": [
+     "Daniela chegou com uma canja",
+     "Daniela avisou que não viria",
+     "A feira fechou mais cedo"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que Beate jantou duas vezes?",
+    "o": [
+     "Não quis recusar a sopa que a amiga levou",
+     "A primeira comida dela tinha queimado",
+     "Daniela só gostava de comer tarde"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "relatar-b2-01", "nivel": "B2", "tema": "gente", "capacidade": "relatar", "genero": "carta",
+    "titulo": "「誰が言っていたか」を一言", "titulo_pt": "Diga de quem você ouviu", "lugar": "大阪", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["町内だよりの編集部の皆様へ。", "À redação do boletim do bairro."], ["噂話について、一つ提案させてください。", "Quero fazer uma proposta a respeito do disse me disse."]] },
+      { "f": [["先月、「角のパン屋が閉店するらしい」という話が、商店街を一周しました。", "No mês passado, a história de que “parece que a padaria da esquina vai fechar” deu a volta na rua comercial."], ["私も八百屋で聞き、その足で美容院に行って話してしまいました。", "Eu mesma ouvi na quitanda, fui direto para o salão e passei adiante."], ["正直に言うと、少し楽しんでいたと思います。", "Para ser sincera, acho que até gostei de contar."]] },
+      { "f": [["ところが、気になって元をたどってみると、様子が違いました。", "Só que fiquei com a pulga atrás da orelha, fui atrás da origem e a coisa era outra."], ["パン屋の奥さんは「朝の食パンをやめると言っただけです」と話していました。", "A padeira explicou: “Eu só disse que vamos parar com o pão de forma da manhã”."], ["それを聞いたお客さんは「朝はもう開けないそうだ」と伝え、次の人は「店をやめるそうだ」と言ったようです。", "A freguesa que ouviu isso repassou que “dizem que não vão mais abrir de manhã”, e a pessoa seguinte, pelo jeito, que “dizem que vão fechar a loja”."]] },
+      { "f": [["誰もうそをついたわけではありません。", "Ninguém chegou a mentir."], ["少しずつ短くしただけです。", "Cada um só encurtou um pouquinho."]] },
+      { "f": [["そこで提案です。", "Daí a minha proposta."], ["人の話を伝えるときは、「誰が言っていたか」を必ず一緒に言いませんか。", "Quando a gente for repassar o que ouviu, que tal dizer sempre de quem ouviu?"], ["「八百屋の前で知らない人が言っていた」と付けるだけで、聞いた側は少し待とうと思うはずです。", "Só de acrescentar “foi um desconhecido que falou na porta da quitanda”, quem escuta já pensa em esperar um pouco."], ["言う側も、自信のなさに自分で気がつきます。", "E quem fala percebe sozinho que não tem tanta certeza assim."]] },
+      { "f": [["窮屈だという声もあるでしょう。", "Vai ter quem ache isso muito engessado."], ["夫は「そんな話し方をしたら、おしゃべりがつまらなくなる」と言っていました。", "Meu marido disse que, falando desse jeito, a conversa perde a graça."], ["とはいえ、つまらない噂と、客が半分になった店とでは、どちらが困るでしょうか。", "Mas o que é pior: uma fofoca sem graça ou uma loja com metade da freguesia?"]] },
+      { "f": [["最後に、パン屋の奥さんから伝言を預かりました。", "Para terminar, trago um recado da padeira."], ["カレーパンは、これからも毎日揚げるそうです。", "Ela diz que o pão de curry continua saindo frito todo dia."], ["これは、私が本人の口から聞きました。", "Essa eu ouvi da boca dela."]] }
+    ],
+    "palavras": [{ "t": "噂話", "pt": "fofoca" }, { "t": "閉店する", "pt": "fechar as portas" }, { "t": "元をたどって", "pt": "indo à origem" }, { "t": "窮屈だ", "pt": "engessado" }, { "t": "伝言", "pt": "recado" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "筆者はこの手紙で何を求めていますか。", "o": ["噂話を町内で禁止すること", "話を伝えるときに出どころを言うこと", "閉店するパン屋を皆で助けること"], "c": 1, "onde": 11 },
+      { "tipo": "detalhe", "q": "パン屋の奥さんが実際に言ったのは何ですか。", "o": ["店を来月閉めること", "朝は店を開けないこと", "朝の食パンをやめること"], "c": 2, "onde": 6 },
+      { "tipo": "conclusao", "q": "最後の「本人の口から聞きました」には、どんな意味がありますか。", "o": ["この情報は出どころが確かだと示している", "夫の意見が正しかったと認めている", "パン屋に直接文句を言われたことを示している"], "c": 0, "onde": 19 }
+    ]
+  },
+  {
+    "id": "relatar-b2-02", "nivel": "B2", "tema": "gente", "capacidade": "relatar", "genero": "dialogo",
+    "titulo": "三時の「大事な件」", "titulo_pt": "O assunto importante das três", "lugar": "金沢", "nomes": ["沙織"],
+    "vozes": { "課長": "m", "沙織": "f" },
+    "paragrafos": [
+      { "q": "沙織", "f": [["課長、お留守の間にお電話がありました。", "Chefe, ligaram para o senhor enquanto estava fora."]] },
+      { "q": "課長", "f": [["誰から？", "Quem?"]] },
+      { "q": "沙織", "f": [["女性の方で、お名前を伺う前に話し始められまして。", "Uma senhora, que desatou a falar antes que eu pudesse perguntar o nome."], ["「例の件、今日の三時までにお願いします」とおっしゃっていました。", "Ela disse: “Aquele assunto, por favor, até as três de hoje”."]] },
+      { "q": "課長", "f": [["例の件？", "Aquele assunto?"], ["まさか、北村商事の見積もりか。", "Não vai me dizer que é o orçamento da Kitamura."], ["あれは金曜のはずだろう。", "Aquilo não era para sexta?"]] },
+      { "q": "沙織", "f": [["私もそう思って確認したんですが、「金曜では間に合いません、なまものですから」と。", "Também achei e fui confirmar, mas ela disse que sexta não dá, porque é coisa perecível."]] },
+      { "q": "課長", "f": [["なまもの？", "Perecível?"], ["うちは建材の会社だぞ。", "A nossa firma é de material de construção."]] },
+      { "q": "沙織", "f": [["そうお伝えしようとしたんですが、「わかってるわよ」と笑っていらっしゃいました。", "Eu ia dizer isso, mas ela riu e respondeu: “Ah, sei muito bem”."]] },
+      { "q": "沙織", "f": [["それから、「先方は六人になりました」ともおっしゃっていました。", "Ela também disse que “do lado de lá agora são seis pessoas”."]] },
+      { "q": "課長", "f": [["打ち合わせの人数が増えたのか。", "Então aumentou o número de gente na reunião."], ["会議室を大きいほうに変えて、資料も六部刷ってくれ。", "Troca para a sala grande e imprime seis cópias do material."], ["北村さんは甘い物が好きだと聞いたから、駅前の和菓子も頼んでおいて。", "Ouvi dizer que o pessoal da Kitamura gosta de doce, então encomenda também uns doces na loja da estação."]] },
+      { "q": "沙織", "f": [["かしこまりました。", "Pois não."], ["あと、最後にもう一つ。", "Ah, e uma última coisa."], ["「ねぎは忘れないで」だそうです。", "Pediu para não esquecer a cebolinha."]] },
+      { "f": [["課長は黙って、ゆっくり椅子に座った。", "O chefe ficou mudo e se sentou devagar na cadeira."]] },
+      { "q": "課長", "f": [["……その人、語尾が少し金沢弁じゃなかったか。", "...Essa senhora não puxava um pouco o sotaque de Kanazawa no fim das frases?"]] },
+      { "q": "沙織", "f": [["はい、とても。", "Puxava, e muito."], ["それから、電話の後ろで犬が鳴いていました。", "E tinha um cachorro latindo atrás."]] },
+      { "q": "課長", "f": [["沙織さん、資料は刷らなくていい。", "Saori, não precisa imprimir nada."], ["三時に早退させてもらうよ。", "Vou pedir para sair às três."], ["妻の両親が来るのを、すっかり忘れていた。", "Esqueci completamente que os meus sogros vêm."], ["六人ということは、妻の弟の家族も一緒らしい。", "Se são seis, pelo jeito vem também meu cunhado com a família."], ["すき焼きの肉を買うのは、私の係なんだ。", "Comprar a carne do sukiyaki é tarefa minha."]] },
+      { "q": "沙織", "f": [["和菓子は、もう注文してしまいましたが。", "Só que os doces eu já encomendei."]] },
+      { "q": "課長", "f": [["持って帰る。", "Eu levo para casa."], ["遅くなったおわびが要りそうだから。", "Alguma coisa me diz que vou precisar me desculpar."]] }
+    ],
+    "palavras": [{ "t": "例の件", "pt": "aquele assunto" }, { "t": "見積もり", "pt": "orçamento" }, { "t": "なまもの", "pt": "perecível" }, { "t": "先方", "pt": "o outro lado" }, { "t": "語尾", "pt": "fim das frases" }, { "t": "早退", "pt": "sair mais cedo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "沙織さんは課長に何をしていますか。", "o": ["受けた電話の内容を伝えている", "早く帰る許可をもらっている", "新しい客を紹介している"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "課長は最初、電話の内容を何だと思いましたか。", "o": ["食品会社からの注文", "仕事の見積もりの催促", "会議室の予約の確認"], "c": 1, "onde": 5 },
+      { "tipo": "conclusao", "q": "電話をかけてきたのは誰だと考えられますか。", "o": ["北村商事の担当者", "肉屋の店員", "課長の妻"], "c": 2, "onde": 24 }
+    ]
+  },
+  {
+    "id": "relatar-b2-03", "nivel": "B2", "tema": "gente", "capacidade": "relatar", "genero": "mensagem",
+    "titulo": "実家の工事、四つの話", "titulo_pt": "A reforma da casa dos pais em quatro versões", "lugar": "富山", "nomes": ["凛"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["お兄ちゃん、仙台の生活はどう？", "Maninho, como vai a vida em Sendai?"], ["正月に帰れないそうだから、富山の様子をまとめて報告します。", "Como soube que você não vem no Ano-Novo, mando o relatório completo de Toyama."], ["覚悟して読んでね。", "Prepare-se."]] },
+      { "f": [["実家の台所を直すことになった話は、聞いたと思う。", "Acho que você já soube que vão reformar a cozinha da casa."], ["問題は、人によって言うことが全然違うこと。", "O problema é que cada um conta uma coisa completamente diferente."]] },
+      { "f": [["お母さんは「流しを新しくするだけ」と言っています。", "A mãe diz que é só trocar a pia."], ["ところが、おばあちゃんに聞くと、「壁を全部なくして、居間とつなげるらしい」って。", "Mas, perguntando para a vó, parece que vão derrubar a parede inteira e juntar com a sala."], ["工務店の人は、私に「二階のお風呂も見てほしいと頼まれました」と言っていました。", "O rapaz da construtora me contou que pediram para ele olhar também o banheiro de cima."], ["うちに二階のお風呂なんてないよね？", "A gente nem tem banheiro no andar de cima, né?"]] },
+      { "f": [["気になって見積書をのぞいたら、もっと驚きました。", "Fiquei encucada, dei uma espiada no orçamento e levei um susto maior ainda."], ["二階に洗面所を作る、と書いてある。", "Está escrito que vão fazer um lavabo no andar de cima."], ["お母さんに確かめたところ、「お兄ちゃんがいつか家族で帰ってくるかもしれないから」だそうです。", "Fui tirar a limpo com a mãe, e a explicação é que um dia você pode voltar com família."], ["相手もいないのにね。", "E você nem namorada tem."]] },
+      { "f": [["お父さんはずっと黙っていたので、てっきり反対なのかと思っていました。", "O pai estava tão calado que eu jurava que ele era contra."], ["昨日の夜、こっそり聞いてみたら、「壁でも風呂でも好きにすればいい」とのこと。", "Ontem à noite perguntei em particular, e a resposta foi que façam o que quiserem, parede, banheiro, tanto faz."], ["ただし、条件が一つだけあるそうです。", "Só que ele tem uma condição, uma só."], ["「こたつは動かすな」", "“Ninguém mexe no kotatsu.”"]] },
+      { "f": [["というわけで、こたつの周り以外は、どうなるか誰にもわかりません。", "Resumindo: tirando o entorno do kotatsu, ninguém sabe o que vai acontecer."], ["お兄ちゃんも意見があるなら、早めに電話したほうがいいよ。", "Se você tiver alguma opinião, melhor ligar logo."], ["お母さんは「あの子は何でもいいって言うに決まってる」と話していたけど。", "Se bem que a mãe já falou que você com certeza vai dizer que tanto faz."], ["凛より", "Um beijo, Rin"]] }
+    ],
+    "palavras": [{ "t": "覚悟して", "pt": "preparando o espírito" }, { "t": "流し", "pt": "pia" }, { "t": "工務店", "pt": "construtora" }, { "t": "見積書", "pt": "orçamento" }, { "t": "こっそり", "pt": "em particular" }, { "t": "こたつ", "pt": "mesa aquecida" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "凛さんは兄に何を知らせていますか。", "o": ["両親が引っ越しを決めたこと", "実家の工事について家族の話が食い違うこと", "正月に仙台へ遊びに行くこと"], "c": 1, "onde": 4 },
+      { "tipo": "detalhe", "q": "二階に洗面所を作る理由は何ですか。", "o": ["おばあさんが二階で寝ているから", "一階のお風呂が壊れたから", "兄が将来帰るかもしれないから"], "c": 2, "onde": 11 },
+      { "tipo": "conclusao", "q": "父親の本当の考えはどれですか。", "o": ["こたつさえそのままなら何でもいい", "工事そのものに強く反対している", "台所だけを直してほしい"], "c": 0, "onde": 16 }
+    ]
+  },
+  {
+    "id": "relatar-b2-04", "nivel": "B2", "tema": "gente", "capacidade": "relatar", "genero": "noticia",
+    "titulo": "灰の袋、黄色から水色へ？", "titulo_pt": "Saco de cinza: do amarelo para o azul-claro?", "lugar": "鹿児島", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["鹿児島市内のある町内会で、家の灰を集める袋の色を変える案が出て、議論になっている。", "Numa associação de bairro de Kagoshima, a ideia de mudar a cor do saco usado para recolher a cinza das casas virou polêmica."], ["この町内会は、市の袋とは別に、掃除用の黄色い袋を独自に配ってきた。", "Além do saco da prefeitura, a associação sempre distribuiu um saco amarelo próprio para os mutirões."]] },
+      { "f": [["会長によると、黄色は燃えるごみの袋と間違えられやすく、収集の現場から「夕方は見分けにくい」という声が届いているという。", "Segundo o presidente, o amarelo é fácil de confundir com o saco de lixo comum, e quem faz a coleta reclama que, no fim da tarde, mal dá para distinguir."], ["会長は「水色にすれば、遠くからでもすぐわかる」と説明した。", "“Se for azul-claro, dá para reconhecer de longe”, explicou."]] },
+      { "f": [["これに対して、住民の反応はさまざまだ。", "Entre os moradores, as reações são variadas."], ["40代の会社員は「色はどうでもいいから、もう少し丈夫にしてほしい」と話した。", "Um funcionário de escritório na casa dos quarenta disse que a cor tanto faz, o que ele quer é um saco mais resistente."], ["近くの小学生は、水色だと空と同じで、灰が入っていても晴れているように見える、と言っていた。", "Uma criança da escola ali perto comentou que azul-claro é a cor do céu, então, mesmo cheio de cinza, o saco vai parecer tempo bom."]] },
+      { "f": [["最も強く反対しているのは、70代の男性だ。", "Quem se opõe com mais força é um senhor na casa dos setenta."], ["男性は「黄色は昔から町の色だ。変えれば、手伝う人が減る」と主張し、回覧板で2回も意見を出した。", "Ele defende que o amarelo é a cor do bairro desde sempre e que, mudando, vai diminuir o número de voluntários; já escreveu duas vezes na pasta de avisos que circula de casa em casa."], ["近所の人の話では、総会の前の晩には、一軒一軒回って反対を呼びかけたそうだ。", "Segundo os vizinhos, na véspera da assembleia ele foi de porta em porta pedindo votos contra."]] },
+      { "f": [["ところが総会の席で、男性の妻が手を挙げた。", "Na assembleia, porém, a mulher dele levantou a mão."], ["妻の話によれば、3年前に男性が会の備品係だったとき、注文の数を一けた間違え、残った黄色い袋が今も自宅の物置に200枚以上あるという。", "Contou que, três anos atrás, quando o marido era o responsável pelo material da associação, errou o pedido em um zero, e que os amarelos que sobraram, mais de duzentos, continuam até hoje no quartinho de casa."], ["会場はしばらく静かになった。", "Fez-se um bom silêncio no salão."], ["男性は「町の色だという考えは変わらない」と述べた。", "O senhor declarou que continua achando que é a cor do bairro."]] },
+      { "f": [["結局、水色への変更は、黄色の在庫がなくなってから行うことに決まった。", "No fim, ficou decidido que a troca para o azul-claro só acontece quando acabar o estoque de amarelos."], ["男性の自宅の分は、町内会が定価で引き取るわけではないそうだ。", "Pelo que se soube, os que estão na casa dele a associação não vai comprar de volta."]] }
+    ],
+    "palavras": [{ "t": "町内会", "pt": "associação de bairro" }, { "t": "丈夫にして", "pt": "deixar resistente" }, { "t": "回覧板", "pt": "pasta de avisos do bairro" }, { "t": "総会", "pt": "assembleia" }, { "t": "物置", "pt": "quartinho de guardar" }, { "t": "在庫", "pt": "estoque" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "町内会では何が問題になっていますか。", "o": ["灰を集める回数を減らすこと", "灰の袋の色を変えること", "掃除の参加を義務にすること"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "会長が色を変えたい理由は何ですか。", "o": ["今の袋は破れやすいから", "黄色い袋の値段が上がったから", "燃えるごみの袋と区別しにくいから"], "c": 2, "onde": 2 },
+      { "tipo": "conclusao", "q": "70代の男性が反対する裏には、何がありそうですか。", "o": ["自分が多く注文した袋が家に残っていること", "会長の仕事を代わりたいと思っていること", "収集の仕事をしている知人がいること"], "c": 0, "onde": 11 }
+    ]
+  }
+]

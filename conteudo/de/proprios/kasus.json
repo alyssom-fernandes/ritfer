@@ -1,0 +1,810 @@
+{
+ "ex": "kasus",
+ "titulo": "Quem faz o quê",
+ "exemplo": "Ich sehe den Mann.",
+ "motor": "duplo",
+ "frente": "estudar",
+ "como": "Diga o papel da palavra e escolha o artigo.",
+ "itens": [
+  {
+   "id": "k5-01",
+   "nivel": "A1",
+   "f": "Ich sehe ___ Mann.",
+   "pt": "Eu vejo o homem.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "O homem é visto: acusativo. No masculino, der vira den.",
+   "lema": "der Mann"
+  },
+  {
+   "id": "k5-02",
+   "nivel": "A1",
+   "f": "___ Mann sieht den Hund.",
+   "pt": "O homem vê o cachorro.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "É o homem que vê: nominativo. O artigo fica der.",
+   "lema": "der Mann"
+  },
+  {
+   "id": "k5-03",
+   "nivel": "A1",
+   "f": "Sie kauft ___ Zeitung.",
+   "pt": "Ela compra o jornal.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "O jornal é comprado: acusativo. No feminino, die continua die.",
+   "lema": "die Zeitung"
+  },
+  {
+   "id": "k5-04",
+   "nivel": "A1",
+   "f": "Das Kind isst ___ Apfel.",
+   "pt": "A criança come a maçã.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "A maçã é comida: acusativo. No masculino, der vira den.",
+   "lema": "der Apfel"
+  },
+  {
+   "id": "k5-05",
+   "nivel": "A1",
+   "f": "___ Kind trinkt Milch.",
+   "pt": "A criança bebe leite.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "É a criança que bebe: nominativo. O artigo fica das.",
+   "lema": "das Kind"
+  },
+  {
+   "id": "k5-06",
+   "nivel": "A1",
+   "f": "Wir suchen ___ Bahnhof.",
+   "pt": "Estamos procurando a estação.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "onde está"
+   ],
+   "c2": 1,
+   "e": "A estação é procurada: acusativo. No masculino, der vira den.",
+   "lema": "der Bahnhof"
+  },
+  {
+   "id": "k5-07",
+   "nivel": "A1",
+   "f": "Ich lese ___ Buch.",
+   "pt": "Eu leio o livro.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "O livro é lido: acusativo. No neutro, das continua das.",
+   "lema": "das Buch"
+  },
+  {
+   "id": "k5-08",
+   "nivel": "A1",
+   "f": "Heute kocht ___ Vater.",
+   "pt": "Hoje quem cozinha é o pai.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "O pai cozinha, mesmo vindo depois do verbo: nominativo, der.",
+   "lema": "der Vater"
+  },
+  {
+   "id": "k5-09",
+   "nivel": "A1",
+   "f": "Ich trinke ___ Kaffee ohne Zucker.",
+   "pt": "Eu bebo o café sem açúcar.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "O café é bebido: acusativo. No masculino, der vira den.",
+   "lema": "der Kaffee"
+  },
+  {
+   "id": "k5-10",
+   "nivel": "A1",
+   "f": "___ Lehrerin öffnet das Fenster.",
+   "pt": "A professora abre a janela.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "É a professora que abre: nominativo. O artigo fica die.",
+   "lema": "die Lehrerin"
+  },
+  {
+   "id": "k5-11",
+   "nivel": "A1",
+   "f": "Siehst du ___ Frau dort?",
+   "pt": "Você está vendo a mulher ali?",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "A mulher é vista: acusativo. No feminino, die continua die.",
+   "lema": "die Frau"
+  },
+  {
+   "id": "k5-12",
+   "nivel": "A1",
+   "f": "Er kauft ___ Tisch.",
+   "pt": "Ele compra uma mesa.",
+   "o": [
+    "ein",
+    "einen",
+    "einem"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "onde está"
+   ],
+   "c2": 1,
+   "e": "A mesa é comprada: acusativo. No masculino, ein vira einen.",
+   "lema": "ein Tisch"
+  },
+  {
+   "id": "k5-13",
+   "nivel": "A1",
+   "f": "Ich esse ___ Brötchen.",
+   "pt": "Eu como um pãozinho.",
+   "o": [
+    "ein",
+    "einen",
+    "einem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "O pãozinho é comido: acusativo. No neutro, ein continua ein.",
+   "lema": "ein Brötchen"
+  },
+  {
+   "id": "k5-14",
+   "nivel": "A1",
+   "f": "___ Hund frisst die Wurst.",
+   "pt": "O cachorro come a linguiça.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "É o cachorro que come: nominativo. O artigo fica der.",
+   "lema": "der Hund"
+  },
+  {
+   "id": "k5-15",
+   "nivel": "A2",
+   "f": "Den Kuchen macht ___ Mutter.",
+   "pt": "O bolo, quem faz é a mãe.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "Den Kuchen é o que se faz. Quem faz vem depois: die Mutter.",
+   "lema": "die Mutter"
+  },
+  {
+   "id": "k5-16",
+   "nivel": "A2",
+   "f": "Ich gebe ___ Kind einen Ball.",
+   "pt": "Eu dou uma bola à criança.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 2,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 2,
+   "e": "A criança recebe a bola: dativo. No neutro, das vira dem.",
+   "lema": "das Kind"
+  },
+  {
+   "id": "k5-17",
+   "nivel": "A2",
+   "f": "Er zeigt ___ Frau den Weg.",
+   "pt": "Ele mostra o caminho à mulher.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 2,
+   "e": "O caminho é mostrado a ela: dativo. No feminino, die vira der.",
+   "lema": "die Frau"
+  },
+  {
+   "id": "k5-18",
+   "nivel": "A2",
+   "f": "Das Buch gehört ___ Lehrer.",
+   "pt": "O livro pertence ao professor.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 2,
+   "o2": [
+    "quem faz",
+    "a quem",
+    "onde está"
+   ],
+   "c2": 1,
+   "e": "Gehören diz a quem pertence: dativo. No masculino, der vira dem.",
+   "lema": "der Lehrer"
+  },
+  {
+   "id": "k5-19",
+   "nivel": "A2",
+   "f": "Sie schreibt ___ Freundin eine E-Mail.",
+   "pt": "Ela escreve um e-mail a uma amiga.",
+   "o": [
+    "eine",
+    "einen",
+    "einer"
+   ],
+   "c": 2,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 2,
+   "e": "A amiga recebe o e-mail: dativo. No feminino, eine vira einer.",
+   "lema": "eine Freundin"
+  },
+  {
+   "id": "k5-20",
+   "nivel": "A2",
+   "f": "Der Hund liegt unter ___ Tisch.",
+   "pt": "O cachorro está deitado embaixo da mesa.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 2,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "Liegen é estar parado: dativo. No masculino, der vira dem.",
+   "lema": "der Tisch"
+  },
+  {
+   "id": "k5-21",
+   "nivel": "A2",
+   "f": "Ich lege das Buch auf ___ Tisch.",
+   "pt": "Eu ponho o livro em cima da mesa.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "Legen leva a coisa até lá: acusativo. Der vira den.",
+   "lema": "der Tisch"
+  },
+  {
+   "id": "k5-22",
+   "nivel": "A2",
+   "f": "Das Bild hängt an ___ Wand.",
+   "pt": "O quadro está pendurado na parede.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 0,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "O quadro já está lá: dativo. No feminino, die vira der.",
+   "lema": "die Wand"
+  },
+  {
+   "id": "k5-23",
+   "nivel": "A2",
+   "f": "Er hängt das Bild an ___ Wand.",
+   "pt": "Ele pendura o quadro na parede.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "O quadro vai até a parede: acusativo. Die continua die.",
+   "lema": "die Wand"
+  },
+  {
+   "id": "k5-24",
+   "nivel": "A2",
+   "f": "Die Kinder spielen hinter ___ Haus.",
+   "pt": "As crianças brincam atrás da casa.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 2,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "Brincam lá, sem ir a outro lugar: dativo. Das vira dem.",
+   "lema": "das Haus"
+  },
+  {
+   "id": "k5-25",
+   "nivel": "A2",
+   "f": "Das Fahrrad steht neben ___ Auto.",
+   "pt": "A bicicleta está ao lado do carro.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 2,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "Stehen é estar parado: dativo. No neutro, das vira dem.",
+   "lema": "das Auto"
+  },
+  {
+   "id": "k5-26",
+   "nivel": "A2",
+   "f": "Die Katze schläft auf ___ Sofa.",
+   "pt": "A gata dorme no sofá.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 2,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "A gata já está lá: dativo. No neutro, das vira dem.",
+   "lema": "das Sofa"
+  },
+  {
+   "id": "k5-27",
+   "nivel": "A2",
+   "f": "Die Katze legt sich auf ___ Sofa.",
+   "pt": "A gata se deita no sofá.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "Sich legen é ir deitar: acusativo. Das continua das.",
+   "lema": "das Sofa"
+  },
+  {
+   "id": "k5-28",
+   "nivel": "A2",
+   "f": "Ich bringe die Kinder in ___ Schule.",
+   "pt": "Eu levo as crianças para a escola.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "Bringen leva até lá: acusativo. No feminino, die continua die.",
+   "lema": "die Schule"
+  },
+  {
+   "id": "k5-29",
+   "nivel": "A2",
+   "f": "Er stellt das Fahrrad in ___ Keller.",
+   "pt": "Ele põe a bicicleta no porão.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "Stellen leva a coisa até lá: acusativo. Der vira den.",
+   "lema": "der Keller"
+  },
+  {
+   "id": "k5-30",
+   "nivel": "A2",
+   "f": "Das Taxi wartet vor ___ Tür.",
+   "pt": "O táxi está esperando na frente da porta.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 0,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "O táxi está parado lá: dativo. No feminino, die vira der.",
+   "lema": "die Tür"
+  },
+  {
+   "id": "k5-31",
+   "nivel": "B1",
+   "f": "Sie stellt den Stuhl neben ___ Fenster.",
+   "pt": "Ela põe a cadeira ao lado da janela.",
+   "o": [
+    "das",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "A cadeira vai até lá: acusativo. Das continua das.",
+   "lema": "das Fenster"
+  },
+  {
+   "id": "k5-32",
+   "nivel": "B1",
+   "f": "Er hängt die Lampe über ___ Tisch.",
+   "pt": "Ele pendura a luminária sobre a mesa.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "A luminária vai até lá: acusativo. Der vira den.",
+   "lema": "der Tisch"
+  },
+  {
+   "id": "k5-33",
+   "nivel": "B1",
+   "f": "___ Hund beißt der Mann.",
+   "pt": "Quem leva a mordida do homem é o cachorro.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 1,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 1,
+   "e": "Der Mann morde. O cachorro abre a frase, mas é o mordido: den.",
+   "lema": "der Hund"
+  },
+  {
+   "id": "k5-34",
+   "nivel": "B1",
+   "f": "___ Kindern gefällt der Film.",
+   "pt": "As crianças gostam do filme.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 2,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 2,
+   "e": "O filme agrada às crianças: dativo. No plural, die vira den.",
+   "lema": "die Kinder"
+  },
+  {
+   "id": "k5-35",
+   "nivel": "B1",
+   "f": "Ich danke ___ Kollegin für die Hilfe.",
+   "pt": "Eu agradeço à colega pela ajuda.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "a quem",
+    "onde está"
+   ],
+   "c2": 1,
+   "e": "Danken pede dativo: agradecer a alguém. No feminino, die vira der.",
+   "lema": "die Kollegin"
+  },
+  {
+   "id": "k5-36",
+   "nivel": "B1",
+   "f": "Dem Gast bringt ___ Kellner die Karte.",
+   "pt": "É o garçom que leva o cardápio ao cliente.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "Dem Gast é a quem. Quem leva o cardápio é der Kellner.",
+   "lema": "der Kellner"
+  },
+  {
+   "id": "k5-37",
+   "nivel": "B1",
+   "f": "Zwischen ___ Stühlen liegt ein Ball.",
+   "pt": "Entre as cadeiras há uma bola.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 2,
+   "o2": [
+    "o que recebe a ação",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 1,
+   "e": "A bola está parada lá: dativo. No plural, die vira den.",
+   "lema": "die Stühle"
+  },
+  {
+   "id": "k5-38",
+   "nivel": "B2",
+   "f": "Den Antrag muss ___ Leiter unterschreiben.",
+   "pt": "O pedido, quem tem de assinar é o diretor.",
+   "o": [
+    "der",
+    "den",
+    "dem"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 0,
+   "e": "Den Antrag é o que se assina. Quem assina é der Leiter.",
+   "lema": "der Leiter"
+  },
+  {
+   "id": "k5-39",
+   "nivel": "B2",
+   "f": "Der Arzt verschreibt ___ Patientin ein Medikament.",
+   "pt": "O médico receita um remédio à paciente.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 0,
+   "o2": [
+    "quem faz",
+    "o que recebe a ação",
+    "a quem"
+   ],
+   "c2": 2,
+   "e": "O remédio é receitado a ela: dativo. Die vira der.",
+   "lema": "die Patientin"
+  },
+  {
+   "id": "k5-40",
+   "nivel": "B2",
+   "f": "Die Firma verlegt ihren Sitz in ___ Hauptstadt.",
+   "pt": "A empresa transfere a sede para a capital.",
+   "o": [
+    "der",
+    "die",
+    "den"
+   ],
+   "c": 1,
+   "o2": [
+    "a quem",
+    "onde está",
+    "para onde vai"
+   ],
+   "c2": 2,
+   "e": "A sede muda de lugar: acusativo. No feminino, die continua die.",
+   "lema": "die Hauptstadt"
+  }
+ ]
+}

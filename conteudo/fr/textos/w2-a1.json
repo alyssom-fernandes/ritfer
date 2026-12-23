@@ -21,7 +21,7 @@
    {
     "f": [
      [
-      "À la sortie de l’école, il pleut un peu.",
+      "À la sortie de l'école, il pleut un peu.",
       "Na saída da escola, está chovendo um pouco."
      ]
     ]
@@ -56,7 +56,7 @@
       "Seu tio?"
      ],
      [
-      "C’est un professeur ?",
+      "C'est un professeur ?",
       "É um professor?"
      ]
     ]
@@ -69,7 +69,7 @@
       "Não, ele tem cinco anos."
      ],
      [
-      "C’est le petit frère de ma mère.",
+      "C'est le petit frère de ma mère.",
       "É o irmão caçula da minha mãe."
      ]
     ]
@@ -219,7 +219,7 @@
       "Gontran Roux."
      ],
      [
-      "J’ai trente-huit ans.",
+      "J'ai trente-huit ans.",
       "Tenho trinta e oito anos."
      ]
     ]
@@ -268,7 +268,7 @@
     "q": "employée",
     "f": [
      [
-      "Alors aujourd’hui, vous êtes célibataire.",
+      "Alors aujourd'hui, vous êtes célibataire.",
       "Então hoje o senhor é solteiro."
      ]
     ]
@@ -277,7 +277,7 @@
     "q": "Gontran",
     "f": [
      [
-      "Mais j’ai déjà la bague !",
+      "Mais j'ai déjà la bague !",
       "Mas já estou com a aliança!"
      ],
      [
@@ -380,7 +380,7 @@
       "Boa noite, eu queria uma mesa para domingo."
      ],
      [
-      "C’est pour toute ma famille.",
+      "C'est pour toute ma famille.",
       "É para a minha família inteira."
      ]
     ]
@@ -402,8 +402,8 @@
       "Onze."
      ],
      [
-      "Ma mère, ses deux sœurs, mes cousins…",
-      "Minha mãe, as duas irmãs dela, meus primos…"
+      "Ma mère, ses deux sœurs, mes cousins...",
+      "Minha mãe, as duas irmãs dela, meus primos..."
      ],
      [
       "Et mon grand-père de quatre-vingt-dix ans.",
@@ -454,7 +454,7 @@
       "Vem, sim, ele já está aqui."
      ],
      [
-      "C’est votre cuisinier.",
+      "C'est votre cuisinier.",
       "É o cozinheiro de vocês."
      ]
     ]
@@ -699,7 +699,7 @@
   "tema": "gente",
   "capacidade": "familia",
   "genero": "cena",
-  "titulo": "L’aînée paie",
+  "titulo": "L'aînée paie",
   "titulo_pt": "A mais velha paga",
   "lugar": "Bayonne",
   "nomes": [
@@ -722,15 +722,15 @@
       "Elas têm trinta anos e moram em Bayonne."
      ],
      [
-      "Au café, il y a une règle : l’aînée paie.",
+      "Au café, il y a une règle : l'aînée paie.",
       "No café, tem uma regra: a mais velha paga."
      ],
      [
-      "Et l’aînée, c’est Victoire, pour huit minutes.",
+      "Et l'aînée, c'est Victoire, pour huit minutes.",
       "E a mais velha é a Victoire, por oito minutos."
      ],
      [
-      "Aujourd’hui, leur mère est là.",
+      "Aujourd'hui, leur mère est là.",
       "Hoje a mãe delas está junto."
      ],
      [
@@ -747,8 +747,8 @@
       "Por que você?"
      ],
      [
-      "Constance est née avant.",
-      "A Constance nasceu antes."
+      "Non, l'aînée, c'est Constance.",
+      "Não, a mais velha é a Constance."
      ]
     ]
    },
@@ -806,8 +806,8 @@
     "pt": "mais velha"
    },
    {
-    "t": "née",
-    "pt": "nasceu"
+    "t": "argent",
+    "pt": "dinheiro"
    },
    {
     "t": "range",
@@ -884,7 +884,7 @@
       "Ele é muito querido, mas fala demais."
      ],
      [
-      "Dans l’escalier, tu vas le rencontrer.",
+      "Dans l'escalier, tu vas le rencontrer.",
       "Na escada, você vai encontrar com ele."
      ],
      [
@@ -900,7 +900,7 @@
       "Atenção: a sua mãe vai muito na sua casa."
      ],
      [
-      "Ne dis pas qu’elle est divorcée.",
+      "Ne dis pas qu'elle est divorcée.",
       "Não diga que ela é divorciada."
      ],
      [
@@ -933,7 +933,7 @@
    },
    {
     "t": "souvent",
-    "pt": "muito"
+    "pt": "com frequência"
    }
   ],
   "perguntas": [
@@ -995,12 +995,12 @@
       "Queridos vizinhos,"
      ],
      [
-      "Au troisième étage, la famille Petit change.",
-      "No terceiro andar, a família Petit está mudando."
+      "Au troisième étage, la famille Petit s'agrandit.",
+      "No terceiro andar, a família Petit está aumentando."
      ],
      [
-      "Avant, nous sommes trois : papa, maman et César.",
-      "Antes, somos três: o pai, a mãe e o César."
+      "Avant : trois personnes, papa, maman et César.",
+      "Antes: três pessoas, o pai, a mãe e o César."
      ],
      [
       "Maintenant, il y a aussi Apolline, notre fille.",
@@ -1023,11 +1023,11 @@
       "À noite, vocês talvez ouçam um barulho."
      ],
      [
-      "Ce n’est pas le bébé : Apolline dort très bien.",
+      "Ce n'est pas le bébé : Apolline dort très bien.",
       "Não é o bebê: a Apolline dorme muito bem."
      ],
      [
-      "C’est ma belle-mère, elle ronfle.",
+      "C'est ma belle-mère, elle ronfle.",
       "É a minha sogra, ela ronca."
      ],
      [
@@ -1120,7 +1120,7 @@
     "q": "journaliste",
     "f": [
      [
-      "Au bord du lac d’Annecy, vous louez des bateaux.",
+      "Au bord du lac d'Annecy, vous louez des bateaux.",
       "Na beira do lago de Annecy, vocês alugam barcos."
      ],
      [
@@ -1172,7 +1172,7 @@
     "q": "journaliste",
     "f": [
      [
-      "Et le chef, c’est vous ?",
+      "Et le chef, c'est vous ?",
       "E quem manda é a senhora?"
      ]
     ]
@@ -1185,7 +1185,7 @@
       "De jeito nenhum!"
      ],
      [
-      "La cheffe, c’est ma mère.",
+      "La cheffe, c'est ma mère.",
       "Quem manda é a minha mãe."
      ],
      [
@@ -1292,7 +1292,7 @@
    {
     "f": [
      [
-      "C’est la fête à Bayonne.",
+      "C'est la fête à Bayonne.",
       "É festa em Bayonne."
      ],
      [
@@ -1318,8 +1318,8 @@
     "q": "Patrice",
     "f": [
      [
-      "Un pantalon blanc, une chemise blanche…",
-      "Calça branca, camisa branca…"
+      "Un pantalon blanc, une chemise blanche...",
+      "Calça branca, camisa branca..."
      ],
      [
       "Et un foulard rouge.",
@@ -1335,7 +1335,7 @@
       "Patrice, todo mundo está assim!"
      ],
      [
-      "Tu es grand ou petit, aujourd’hui ?",
+      "Tu es grand ou petit, aujourd'hui ?",
       "Você está alto ou baixo hoje?"
      ]
     ]
@@ -1348,7 +1348,7 @@
       "Muito engraçado."
      ],
      [
-      "J’ai les cheveux courts et des lunettes.",
+      "J'ai les cheveux courts et des lunettes.",
       "Tenho cabelo curto e uso óculos."
      ]
     ]
@@ -1370,7 +1370,7 @@
       "Espera."
      ],
      [
-      "J’ai aussi une grande casserole sur la tête.",
+      "J'ai aussi une grande casserole sur la tête.",
       "Também estou com um panelão na cabeça."
      ]
     ]
@@ -1454,7 +1454,7 @@
   "capacidade": "descrever-pessoa",
   "genero": "dialogo",
   "titulo": "Le pull jaune",
-  "titulo_pt": "O pulôver amarelo",
+  "titulo_pt": "O suéter amarelo",
   "lugar": "Marseille",
   "nomes": [
    "Maurice"
@@ -1520,8 +1520,8 @@
     "q": "Maurice",
     "f": [
      [
-      "Ses vêtements…",
-      "A roupa…"
+      "Ses vêtements...",
+      "A roupa..."
      ],
      [
       "Une robe ?",
@@ -1545,7 +1545,7 @@
      ],
      [
       "Elle porte un grand pull jaune.",
-      "Ela está com um pulôver amarelo grandão."
+      "Ela está com um suéter amarelo grandão."
      ]
     ]
    },
@@ -1553,7 +1553,7 @@
     "q": "vendeuse",
     "f": [
      [
-      "C’est elle ?",
+      "C'est elle ?",
       "É ela?"
      ]
     ]
@@ -1562,12 +1562,12 @@
     "q": "Maurice",
     "f": [
      [
-      "Non, ma femme n’a pas de pull jaune.",
-      "Não, a minha mulher não tem pulôver amarelo."
+      "Non, ma femme n'a pas de pull jaune.",
+      "Não, a minha mulher não tem suéter amarelo."
      ],
      [
-      "Ah… c’est mon pull.",
-      "Ah… é o meu pulôver."
+      "Ah... c'est mon pull.",
+      "Ah... é o meu suéter."
      ]
     ]
    }
@@ -1615,7 +1615,7 @@
    },
    {
     "tipo": "conclusao",
-    "q": "De quem é o pulôver amarelo?",
+    "q": "De quem é o suéter amarelo?",
     "o": [
      "Da vendedora da feira",
      "De uma vizinha deles",
@@ -1660,7 +1660,7 @@
     "q": "Olivier",
     "f": [
      [
-      "Comme sur la photo, s’il vous plaît.",
+      "Comme sur la photo, s'il vous plaît.",
       "Igual ao da foto, por favor."
      ]
     ]
@@ -1681,8 +1681,8 @@
       "Quem é esse rapaz?"
      ],
      [
-      "Il est mince, il a une veste en cuir…",
-      "Ele é magro, está de jaqueta de couro…"
+      "Il est mince, il a une veste en cuir...",
+      "Ele é magro, está de jaqueta de couro..."
      ],
      [
       "Et de longs cheveux noirs, très épais.",
@@ -1694,11 +1694,11 @@
     "q": "Olivier",
     "f": [
      [
-      "C’est moi.",
+      "C'est moi.",
       "Sou eu."
      ],
      [
-      "J’ai vingt ans sur la photo.",
+      "J'ai vingt ans sur la photo.",
       "Na foto eu tenho vinte anos."
      ]
     ]
@@ -1706,7 +1706,7 @@
    {
     "f": [
      [
-      "Le coiffeur regarde la tête d’Olivier.",
+      "Le coiffeur regarde la tête d'Olivier.",
       "O cabeleireiro olha a cabeça do Olivier."
      ],
      [
@@ -1719,7 +1719,7 @@
     "q": "coiffeur",
     "f": [
      [
-      "Monsieur, pour la veste, c’est possible.",
+      "Monsieur, pour la veste, c'est possible.",
       "Senhor, quanto à jaqueta, dá-se um jeito."
      ],
      [
@@ -1836,7 +1836,7 @@
     "q": "directrice",
     "f": [
      [
-      "Vous avez l’air très sérieux.",
+      "Vous avez l'air très sérieux.",
       "O senhor parece muito sério."
      ],
      [
@@ -1972,7 +1972,7 @@
    {
     "f": [
      [
-      "Ma voisine s’appelle Ursule.",
+      "Ma voisine s'appelle Ursule.",
       "Minha vizinha se chama Ursule."
      ],
      [
@@ -1989,7 +1989,7 @@
      ],
      [
       "Elle porte des lunettes rondes et un gilet rose.",
-      "Ela usa óculos redondos e um colete de tricô rosa."
+      "Ela usa óculos redondos e um casaquinho de lã rosa."
      ],
      [
       "En semaine, elle marche doucement avec son panier.",
@@ -2000,7 +2000,7 @@
       "Ela cumprimenta todos os gatos."
      ],
      [
-      "Mais le samedi, c’est une autre femme.",
+      "Mais le samedi, c'est une autre femme.",
       "Mas no sábado é outra mulher."
      ],
      [
@@ -2029,7 +2029,7 @@
    },
    {
     "t": "gilet",
-    "pt": "colete"
+    "pt": "casaquinho de lã"
    },
    {
     "t": "panier",
@@ -2090,7 +2090,7 @@
   "tema": "gente",
   "capacidade": "descrever-pessoa",
   "genero": "mensagem",
-  "titulo": "Le gentil, c’est l’autre",
+  "titulo": "Le gentil, c'est l'autre",
   "titulo_pt": "O simpático é o outro",
   "lugar": "Bayonne",
   "nomes": [
@@ -2146,11 +2146,11 @@
       "Como fazer?"
      ],
      [
-      "Si l’homme dit bonjour, ce n’est pas Raphaël.",
+      "Si l'homme dit bonjour, ce n'est pas Raphaël.",
       "Se o homem disser bom dia, não é o Raphaël."
      ],
      [
-      "Le gentil, c’est le frère.",
+      "Le gentil, c'est le frère.",
       "O simpático é o irmão."
      ],
      [
@@ -2261,7 +2261,7 @@
       "Sem problema, temos uma almofada."
      ],
      [
-      "La barbe blanche n’est pas nécessaire non plus.",
+      "La barbe blanche n'est pas nécessaire non plus.",
       "Barba branca também não é necessária."
      ],
      [
@@ -2351,7 +2351,7 @@
   "tema": "gente",
   "capacidade": "descrever-pessoa",
   "genero": "diario",
-  "titulo": "Les yeux de l’hiver",
+  "titulo": "Les yeux de l'hiver",
   "titulo_pt": "Os olhos do inverno",
   "lugar": "Québec",
   "nomes": [
@@ -2370,7 +2370,7 @@
       "Faz vinte graus negativos em Québec."
      ],
      [
-      "Dans l’autobus, tout le monde est pareil.",
+      "Dans l'autobus, tout le monde est pareil.",
       "No ônibus, todo mundo é igual."
      ],
      [
@@ -2390,8 +2390,8 @@
       "O rapaz na minha frente tem cílios compridos."
      ],
      [
-      "Ma collègue Olga, je la reconnais… non.",
-      "Minha colega Olga, eu a reconheço… não."
+      "Ma collègue Olga, je la reconnais... non.",
+      "Minha colega Olga, eu a reconheço... não."
      ],
      [
       "Je reconnais ses mitaines orange.",

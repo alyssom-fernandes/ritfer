@@ -110,7 +110,7 @@
     "q": "Monique",
     "f": [
      [
-      "Le pain au bout de la chaîne, et les haricots, à la demande.",
+      "Le pain au bout de la file, et les haricots, à la demande.",
       "O pão no fim da fila, e a vagem, só para quem pedir."
      ],
      [
@@ -194,7 +194,7 @@
      "Le dessin a attiré l'attention mieux que les images"
     ],
     "c": 2,
-    "onde": 20
+    "onde": 19
    }
   ]
  },
@@ -204,7 +204,7 @@
   "tema": "trabalho",
   "capacidade": "apresentacao",
   "genero": "dialogo",
-  "titulo": "Deux cent douze livres par nuit",
+  "titulo": "Deux cent douze livres par soir",
   "titulo_pt": "Duzentos e doze livros por noite",
   "lugar": "Strasbourg",
   "nomes": [
@@ -220,7 +220,7 @@
    {
     "f": [
      [
-      "Flore avait dix minutes pour sauver le comptoir du soir de la médiathèque, que la mairie voulait remplacer par une boîte à livres.",
+      "Flore avait dix minutes pour sauver le comptoir du soir de la médiathèque, que la mairie voulait remplacer par une boîte de retour.",
       "Flore tinha dez minutos para salvar o balcão noturno da biblioteca, que a prefeitura queria trocar por uma caixa de devolução."
      ]
     ]
@@ -278,7 +278,7 @@
     "f": [
      [
       "Ce sont des élèves qui n'ont pas de table chez eux, des aides-soignantes qui attendent le premier bus de nuit, un monsieur qui apprend le code de la route.",
-      "São alunos que não têm mesa em casa, auxiliares de enfermagem que esperam o primeiro ônibus noturno, um senhor que estuda para a prova de direção."
+      "São alunos que não têm mesa em casa, auxiliares de enfermagem que esperam o primeiro ônibus noturno, um senhor que estuda para a prova teórica de direção."
      ],
      [
       "Si on ferme, ils n'iront pas lire devant la boîte.",
@@ -291,7 +291,7 @@
     "f": [
      [
       "D'accord, mais le poste coûte vingt-six mille euros par an, et la ville n'a pas trouvé d'argent pour le toit du gymnase.",
-      "Certo, mas o posto custa vinte e seis mil euros por ano, e a cidade não achou dinheiro nem para o telhado do ginásio."
+      "Certo, mas o cargo custa vinte e seis mil euros por ano, e a cidade não achou dinheiro nem para o telhado do ginásio."
      ],
      [
       "Où est-ce que vous les prenez ?",
@@ -308,7 +308,7 @@
      ],
      [
       "J'ai seize mille euros avec une aide du département.",
-      "Tenho dezesseis mil com um auxílio do département."
+      "Tenho dezesseis mil com um auxílio do departamento."
      ],
      [
       "Pour le reste, il me faudrait des bénévoles capables de faire des comptes.",
@@ -398,7 +398,7 @@
     "o": [
      "Le maintien d'un service de soirée à la médiathèque",
      "La réparation du toit du gymnase",
-     "L'achat d'une boîte à livres pour la mairie"
+     "L'achat d'une boîte de retour pour la mairie"
     ],
     "c": 0,
     "onde": 0
@@ -481,8 +481,8 @@
       "Por isso metade da equipe folgaria na segunda e a outra metade na sexta, de modo que a doca nunca fecharia."
      ],
      [
-      "Les journées commenceraient à sept heures, avant les embouteillages du pont, et les chauffeurs pourraient être chargés plus tôt.",
-      "Os dias começariam às sete, antes dos engarrafamentos da ponte, e os motoristas poderiam ser carregados mais cedo."
+      "Les journées commenceraient à sept heures, avant les embouteillages du pont, et les camions pourraient être chargés plus tôt.",
+      "Os dias começariam às sete, antes dos engarrafamentos da ponte, e os caminhões poderiam ser carregados mais cedo."
      ]
     ]
    },
@@ -530,7 +530,7 @@
     "f": [
      [
       "Veuillez agréer, Monsieur le Directeur, l'expression de mes salutations distinguées.",
-      "Atenciosamente, senhor diretor."
+      "Atenciosamente,"
      ]
     ]
    },
@@ -781,7 +781,7 @@
      "D'une commande d'étiquettes et de gants"
     ],
     "c": 0,
-    "onde": 8
+    "onde": 9
    },
    {
     "tipo": "detalhe",

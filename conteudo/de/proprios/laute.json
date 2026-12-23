@@ -1,0 +1,190 @@
+{
+ "ex": "laute",
+ "titulo": "Sons que mudam a palavra",
+ "exemplo": "Bett × Beet, schon × schön",
+ "motor": "pares",
+ "frente": "estudar",
+ "como": "Qual das duas você ouviu?",
+ "itens": [
+  {
+   "id": "longa-breve",
+   "titulo": "vogal longa × breve",
+   "dica": "Antes de uma consoante só, a vogal costuma ser longa; antes de duas, breve. O h depois dela também alonga.",
+   "pares": [
+    [
+     "Miete",
+     "Mitte"
+    ],
+    [
+     "Staat",
+     "Stadt"
+    ],
+    [
+     "Beet",
+     "Bett"
+    ],
+    [
+     "Höhle",
+     "Hölle"
+    ],
+    [
+     "fühlen",
+     "füllen"
+    ],
+    [
+     "Schal",
+     "Schall"
+    ],
+    [
+     "Ofen",
+     "offen",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "u-ue",
+   "titulo": "u × ü",
+   "dica": "Para o ü, diga i e arredonde os lábios sem mexer a língua. O u é o do português.",
+   "pares": [
+    [
+     "Bruder",
+     "Brüder"
+    ],
+    [
+     "Mutter",
+     "Mütter"
+    ],
+    [
+     "fuhr",
+     "für"
+    ],
+    [
+     "wurde",
+     "würde"
+    ],
+    [
+     "gute",
+     "Güte"
+    ],
+    [
+     "musste",
+     "müsste"
+    ],
+    [
+     "Blut",
+     "blüht",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "o-oe",
+   "titulo": "o × ö",
+   "dica": "Para o ö, diga ê e arredonde os lábios sem mexer a língua. O o é o do português.",
+   "pares": [
+    [
+     "schon",
+     "schön"
+    ],
+    [
+     "konnte",
+     "könnte"
+    ],
+    [
+     "Vogel",
+     "Vögel"
+    ],
+    [
+     "große",
+     "Größe"
+    ],
+    [
+     "Boden",
+     "Böden"
+    ],
+    [
+     "Ofen",
+     "Öfen"
+    ],
+    [
+     "Tochter",
+     "Töchter",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "ch-sch",
+   "titulo": "ch × sch",
+   "dica": "No ch de ich, a língua fica como no i e só passa ar. O sch é o ch de chuva, com os lábios para a frente.",
+   "pares": [
+    [
+     "Kirche",
+     "Kirsche"
+    ],
+    [
+     "mich",
+     "misch"
+    ],
+    [
+     "Löcher",
+     "Löscher"
+    ],
+    [
+     "Fichte",
+     "fischte"
+    ],
+    [
+     "wichen",
+     "wischen"
+    ],
+    [
+     "Wicht",
+     "wischt"
+    ],
+    [
+     "Männchen",
+     "Menschen",
+     "controle"
+    ]
+   ]
+  },
+  {
+   "id": "z-s",
+   "titulo": "z × s no começo",
+   "dica": "O z alemão é ts, como em pizza. O s antes de vogal é o z de casa.",
+   "pares": [
+    [
+     "Zeit",
+     "seit"
+    ],
+    [
+     "Zoo",
+     "so"
+    ],
+    [
+     "Zahl",
+     "Saal"
+    ],
+    [
+     "zieht",
+     "sieht"
+    ],
+    [
+     "Zoll",
+     "soll"
+    ],
+    [
+     "Zauber",
+     "sauber"
+    ],
+    [
+     "Ziege",
+     "Siege",
+     "controle"
+    ]
+   ]
+  }
+ ]
+}

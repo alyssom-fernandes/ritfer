@@ -1,0 +1,920 @@
+{
+ "ex": "trennbar",
+ "titulo": "O verbo que se separa",
+ "exemplo": "aufstehen: ich stehe auf",
+ "motor": "montar",
+ "frente": "estudar",
+ "como": "Monte a frase. O verbo se separa ou fica inteiro?",
+ "itens": [
+  {
+   "id": "t8-01",
+   "nivel": "A1",
+   "pt": "Eu me levanto às sete.",
+   "pecas": [
+    "auf",
+    "um sieben Uhr",
+    "stehe",
+    "aufstehe",
+    "ich"
+   ],
+   "r": [
+    "Ich stehe um sieben Uhr auf.",
+    "Um sieben Uhr stehe ich auf."
+   ],
+   "e": "Auf- se separa: stehe fica em segundo, e auf fecha a frase.",
+   "verbo": "aufstehen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "stehe",
+    "auf"
+   ]
+  },
+  {
+   "id": "t8-02",
+   "nivel": "A1",
+   "pt": "Hoje nós queremos fazer compras.",
+   "pecas": [
+    "wollen",
+    "ein",
+    "wir",
+    "einkaufen",
+    "kaufen",
+    "heute"
+   ],
+   "r": [
+    "Heute wollen wir einkaufen.",
+    "Wir wollen heute einkaufen."
+   ],
+   "e": "Com wollen, o outro verbo volta inteiro para o fim: einkaufen.",
+   "verbo": "einkaufen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "wollen",
+    "einkaufen"
+   ]
+  },
+  {
+   "id": "t8-03",
+   "nivel": "A1",
+   "pt": "Eu entendo você bem.",
+   "pecas": [
+    "verstehe",
+    "stehe",
+    "gut",
+    "ver",
+    "ich",
+    "dich"
+   ],
+   "r": [
+    "Ich verstehe dich gut.",
+    "Dich verstehe ich gut.",
+    "Gut verstehe ich dich."
+   ],
+   "e": "Ver- não se separa: verstehe fica inteiro no segundo lugar.",
+   "verbo": "verstehen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "verstehe"
+   ]
+  },
+  {
+   "id": "t8-04",
+   "nivel": "A1",
+   "pt": "O trem chega às oito.",
+   "pecas": [
+    "ankommt",
+    "kommt",
+    "der Zug",
+    "um acht Uhr",
+    "an"
+   ],
+   "r": [
+    "Der Zug kommt um acht Uhr an.",
+    "Um acht Uhr kommt der Zug an."
+   ],
+   "e": "An- se separa: kommt fica em segundo, e an fecha a frase.",
+   "verbo": "ankommen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "kommt",
+    "an"
+   ]
+  },
+  {
+   "id": "t8-05",
+   "nivel": "A1",
+   "pt": "Eu ligo para você amanhã.",
+   "pecas": [
+    "an",
+    "rufe",
+    "ich",
+    "morgen",
+    "anrufe",
+    "dich"
+   ],
+   "r": [
+    "Ich rufe dich morgen an.",
+    "Morgen rufe ich dich an.",
+    "Dich rufe ich morgen an."
+   ],
+   "e": "An- se separa: rufe fica em segundo, e an fecha a frase.",
+   "verbo": "anrufen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "rufe",
+    "an"
+   ]
+  },
+  {
+   "id": "t8-06",
+   "nivel": "A1",
+   "pt": "Eu recebo muitos e-mails.",
+   "pecas": [
+    "be",
+    "komme",
+    "bekomme",
+    "viele E-Mails",
+    "ich"
+   ],
+   "r": [
+    "Ich bekomme viele E-Mails.",
+    "Viele E-Mails bekomme ich."
+   ],
+   "e": "Be- não se separa: bekomme fica inteiro. Kommen, sozinho, é vir.",
+   "verbo": "bekommen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "bekomme"
+   ]
+  },
+  {
+   "id": "t8-07",
+   "nivel": "A1",
+   "pt": "No domingo ela visita a avó.",
+   "pecas": [
+    "besucht",
+    "am Sonntag",
+    "be",
+    "sie",
+    "ihre Oma",
+    "sucht"
+   ],
+   "r": [
+    "Am Sonntag besucht sie ihre Oma.",
+    "Sie besucht am Sonntag ihre Oma.",
+    "Sie besucht ihre Oma am Sonntag.",
+    "Ihre Oma besucht sie am Sonntag."
+   ],
+   "e": "Be- não se separa: besucht é visita; sucht, sozinho, é procura.",
+   "verbo": "besuchen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "besucht"
+   ]
+  },
+  {
+   "id": "t8-08",
+   "nivel": "A1",
+   "pt": "O filme começa às oito.",
+   "pecas": [
+    "an",
+    "fängt",
+    "anfängt",
+    "der Film",
+    "um acht Uhr"
+   ],
+   "r": [
+    "Der Film fängt um acht Uhr an.",
+    "Um acht Uhr fängt der Film an."
+   ],
+   "e": "An- se separa: fängt fica em segundo, e an fecha a frase.",
+   "verbo": "anfangen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "fängt",
+    "an"
+   ]
+  },
+  {
+   "id": "t8-09",
+   "nivel": "A1",
+   "pt": "Você vem junto hoje?",
+   "pecas": [
+    "mitkommst",
+    "du",
+    "kommst",
+    "heute",
+    "mit"
+   ],
+   "r": [
+    "Kommst du heute mit?"
+   ],
+   "e": "Na pergunta, kommst abre a frase, e mit vai para o fim.",
+   "verbo": "mitkommen",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "kommst",
+    "mit"
+   ]
+  },
+  {
+   "id": "t8-10",
+   "nivel": "A1",
+   "pt": "Feche a janela!",
+   "pecas": [
+    "das Fenster",
+    "zumach",
+    "zu",
+    "mach"
+   ],
+   "r": [
+    "Mach das Fenster zu!"
+   ],
+   "e": "Na ordem também se separa: mach abre a frase, e zu a fecha.",
+   "verbo": "zumachen",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "mach",
+    "zu"
+   ]
+  },
+  {
+   "id": "t8-11",
+   "nivel": "A1",
+   "pt": "Ele vende o carro dele.",
+   "pecas": [
+    "kauft",
+    "verkauft",
+    "ver",
+    "sein Auto",
+    "er"
+   ],
+   "r": [
+    "Er verkauft sein Auto.",
+    "Sein Auto verkauft er."
+   ],
+   "e": "Ver- não se separa: verkauft é vende; kauft, sozinho, é compra.",
+   "verbo": "verkaufen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "verkauft"
+   ]
+  },
+  {
+   "id": "t8-12",
+   "nivel": "A1",
+   "pt": "Ela liga o computador.",
+   "pecas": [
+    "macht",
+    "den Computer",
+    "anmacht",
+    "an",
+    "sie"
+   ],
+   "r": [
+    "Sie macht den Computer an.",
+    "Den Computer macht sie an."
+   ],
+   "e": "An- se separa: macht fica em segundo, e an fecha a frase.",
+   "verbo": "anmachen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "macht",
+    "an"
+   ]
+  },
+  {
+   "id": "t8-13",
+   "nivel": "A1",
+   "pt": "Amanhã eu preciso levantar às seis.",
+   "pecas": [
+    "auf",
+    "aufstehen",
+    "morgen",
+    "stehen",
+    "muss",
+    "um sechs Uhr",
+    "ich"
+   ],
+   "r": [
+    "Morgen muss ich um sechs Uhr aufstehen.",
+    "Ich muss morgen um sechs Uhr aufstehen.",
+    "Um sechs Uhr muss ich morgen aufstehen."
+   ],
+   "e": "Com muss, o outro verbo vai inteiro para o fim: aufstehen.",
+   "verbo": "aufstehen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "muss",
+    "aufstehen"
+   ]
+  },
+  {
+   "id": "t8-14",
+   "nivel": "A1",
+   "pt": "Posso abrir a janela?",
+   "pecas": [
+    "ich",
+    "das Fenster",
+    "darf",
+    "auf",
+    "machen",
+    "aufmachen"
+   ],
+   "r": [
+    "Darf ich das Fenster aufmachen?"
+   ],
+   "e": "Com darf, o outro verbo vai inteiro para o fim: aufmachen.",
+   "verbo": "aufmachen",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "darf",
+    "aufmachen"
+   ]
+  },
+  {
+   "id": "t8-15",
+   "nivel": "A2",
+   "pt": "À noite ela assiste TV.",
+   "pecas": [
+    "fern",
+    "fernsieht",
+    "sie",
+    "am Abend",
+    "sieht"
+   ],
+   "r": [
+    "Am Abend sieht sie fern.",
+    "Sie sieht am Abend fern."
+   ],
+   "e": "Fern- se separa: sieht fica em segundo, e fern fecha a frase.",
+   "verbo": "fernsehen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "sieht",
+    "fern"
+   ]
+  },
+  {
+   "id": "t8-16",
+   "nivel": "A2",
+   "pt": "Eu troco de trem em Colônia.",
+   "pecas": [
+    "steige",
+    "umsteige",
+    "ich",
+    "um",
+    "in Köln"
+   ],
+   "r": [
+    "Ich steige in Köln um.",
+    "In Köln steige ich um."
+   ],
+   "e": "Um- aqui se separa: steige fica em segundo, e um, no fim.",
+   "verbo": "umsteigen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "steige",
+    "um"
+   ]
+  },
+  {
+   "id": "t8-17",
+   "nivel": "A2",
+   "pt": "O vovô conta uma história.",
+   "pecas": [
+    "zählt",
+    "erzählt",
+    "der Opa",
+    "er",
+    "eine Geschichte"
+   ],
+   "r": [
+    "Der Opa erzählt eine Geschichte.",
+    "Eine Geschichte erzählt der Opa."
+   ],
+   "e": "Er- não se separa: erzählt é conta uma história; zählt, conta números.",
+   "verbo": "erzählen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "erzählt"
+   ]
+  },
+  {
+   "id": "t8-18",
+   "nivel": "A2",
+   "pt": "A bolsa pertence à minha irmã.",
+   "pecas": [
+    "hört",
+    "meiner Schwester",
+    "ge",
+    "die Tasche",
+    "gehört"
+   ],
+   "r": [
+    "Die Tasche gehört meiner Schwester.",
+    "Meiner Schwester gehört die Tasche."
+   ],
+   "e": "Ge- não se separa: gehört é pertence; hört, sozinho, é ouve.",
+   "verbo": "gehören",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "gehört"
+   ]
+  },
+  {
+   "id": "t8-19",
+   "nivel": "A2",
+   "pt": "Nós convidamos os vizinhos.",
+   "pecas": [
+    "laden",
+    "wir",
+    "ein",
+    "einladen",
+    "die Nachbarn"
+   ],
+   "r": [
+    "Wir laden die Nachbarn ein.",
+    "Die Nachbarn laden wir ein."
+   ],
+   "e": "Ein- se separa: laden fica em segundo, e ein fecha a frase.",
+   "verbo": "einladen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "laden",
+    "ein"
+   ]
+  },
+  {
+   "id": "t8-20",
+   "nivel": "A2",
+   "pt": "Você pode apagar a luz?",
+   "pecas": [
+    "das Licht",
+    "kannst",
+    "du",
+    "ausmachen",
+    "machen",
+    "aus"
+   ],
+   "r": [
+    "Kannst du das Licht ausmachen?"
+   ],
+   "e": "Com kannst, o outro verbo vai inteiro para o fim: ausmachen.",
+   "verbo": "ausmachen",
+   "casas": [
+    0
+   ],
+   "destaca": [
+    "kannst",
+    "ausmachen"
+   ]
+  },
+  {
+   "id": "t8-21",
+   "nivel": "A2",
+   "pt": "Eu experimento a calça.",
+   "pecas": [
+    "anprobiere",
+    "die Hose",
+    "an",
+    "ich",
+    "probiere"
+   ],
+   "r": [
+    "Ich probiere die Hose an.",
+    "Die Hose probiere ich an."
+   ],
+   "e": "An- se separa: probiere fica em segundo, e an fecha a frase.",
+   "verbo": "anprobieren",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "probiere",
+    "an"
+   ]
+  },
+  {
+   "id": "t8-22",
+   "nivel": "A2",
+   "pt": "Eu gosto muito da cidade.",
+   "pecas": [
+    "ge",
+    "die Stadt",
+    "gefällt",
+    "fällt",
+    "sehr",
+    "mir"
+   ],
+   "r": [
+    "Die Stadt gefällt mir sehr.",
+    "Mir gefällt die Stadt sehr."
+   ],
+   "e": "Ge- não se separa: gefällt fica inteiro. Fällt, sozinho, é cai.",
+   "verbo": "gefallen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "gefällt"
+   ]
+  },
+  {
+   "id": "t8-23",
+   "nivel": "A2",
+   "pt": "Nós pedimos uma pizza.",
+   "pecas": [
+    "be",
+    "eine Pizza",
+    "bestellen",
+    "stellen",
+    "wir"
+   ],
+   "r": [
+    "Wir bestellen eine Pizza.",
+    "Eine Pizza bestellen wir."
+   ],
+   "e": "Be- não se separa: bestellen é pedir; stellen, sozinho, é pôr.",
+   "verbo": "bestellen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "bestellen"
+   ]
+  },
+  {
+   "id": "t8-24",
+   "nivel": "A2",
+   "pt": "O avião decola às dez.",
+   "pecas": [
+    "fliegt",
+    "um zehn Uhr",
+    "ab",
+    "das Flugzeug",
+    "abfliegt"
+   ],
+   "r": [
+    "Das Flugzeug fliegt um zehn Uhr ab.",
+    "Um zehn Uhr fliegt das Flugzeug ab."
+   ],
+   "e": "Ab- se separa: fliegt fica em segundo, e ab fecha a frase.",
+   "verbo": "abfliegen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "fliegt",
+    "ab"
+   ]
+  },
+  {
+   "id": "t8-25",
+   "nivel": "A2",
+   "pt": "No sábado eu arrumo o meu quarto.",
+   "pecas": [
+    "auf",
+    "ich",
+    "mein Zimmer",
+    "aufräume",
+    "am Samstag",
+    "räume"
+   ],
+   "r": [
+    "Am Samstag räume ich mein Zimmer auf.",
+    "Ich räume am Samstag mein Zimmer auf.",
+    "Ich räume mein Zimmer am Samstag auf.",
+    "Mein Zimmer räume ich am Samstag auf."
+   ],
+   "e": "Auf- se separa: räume fica em segundo, e auf fecha a frase.",
+   "verbo": "aufräumen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "räume",
+    "auf"
+   ]
+  },
+  {
+   "id": "t8-26",
+   "nivel": "B1",
+   "pt": "Eu ligo quando chegar a Berlim.",
+   "pecas": [
+    "komme",
+    "an",
+    "ankomme",
+    "in Berlin",
+    "ich",
+    "wenn",
+    "Ich rufe an,"
+   ],
+   "r": [
+    "Ich rufe an, wenn ich in Berlin ankomme."
+   ],
+   "e": "Com wenn, o verbo vai para o fim, e as partes se juntam: ankomme.",
+   "inicio": "Ich rufe an,",
+   "verbo": "ankommen",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "ankomme"
+   ]
+  },
+  {
+   "id": "t8-27",
+   "nivel": "B1",
+   "pt": "Ela está cansada porque levanta cedo.",
+   "pecas": [
+    "aufsteht",
+    "früh",
+    "auf",
+    "weil",
+    "steht",
+    "sie",
+    "Sie ist müde,"
+   ],
+   "r": [
+    "Sie ist müde, weil sie früh aufsteht."
+   ],
+   "e": "Com weil, o verbo vai para o fim, e as partes se juntam: aufsteht.",
+   "inicio": "Sie ist müde,",
+   "verbo": "aufstehen",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "aufsteht"
+   ]
+  },
+  {
+   "id": "t8-28",
+   "nivel": "B1",
+   "pt": "Ele diz que o curso começa amanhã.",
+   "pecas": [
+    "anfängt",
+    "fängt",
+    "an",
+    "der Kurs",
+    "morgen",
+    "dass",
+    "Er sagt,"
+   ],
+   "r": [
+    "Er sagt, dass der Kurs morgen anfängt.",
+    "Er sagt, dass morgen der Kurs anfängt."
+   ],
+   "e": "Com dass, o verbo vai para o fim, e as partes se juntam: anfängt.",
+   "inicio": "Er sagt,",
+   "verbo": "anfangen",
+   "casas": [
+    4
+   ],
+   "destaca": [
+    "anfängt"
+   ]
+  },
+  {
+   "id": "t8-29",
+   "nivel": "B1",
+   "pt": "Os turistas descobrem a cidade.",
+   "pecas": [
+    "entdecken",
+    "die Stadt",
+    "ent",
+    "decken",
+    "die Touristen"
+   ],
+   "r": [
+    "Die Touristen entdecken die Stadt.",
+    "Die Stadt entdecken die Touristen."
+   ],
+   "e": "Ent- não se separa: entdecken fica inteiro no segundo lugar.",
+   "verbo": "entdecken",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "entdecken"
+   ]
+  },
+  {
+   "id": "t8-30",
+   "nivel": "B1",
+   "pt": "O professor explica a regra.",
+   "pecas": [
+    "klärt",
+    "er",
+    "die Regel",
+    "erklärt",
+    "der Lehrer"
+   ],
+   "r": [
+    "Der Lehrer erklärt die Regel.",
+    "Die Regel erklärt der Lehrer."
+   ],
+   "e": "Er- não se separa: erklärt fica inteiro no segundo lugar.",
+   "verbo": "erklären",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "erklärt"
+   ]
+  },
+  {
+   "id": "t8-31",
+   "nivel": "B1",
+   "pt": "Eu imagino a viagem.",
+   "pecas": [
+    "stelle",
+    "vor",
+    "die Reise",
+    "vorstelle",
+    "ich",
+    "mir"
+   ],
+   "r": [
+    "Ich stelle mir die Reise vor.",
+    "Die Reise stelle ich mir vor."
+   ],
+   "e": "Vor- se separa: stelle fica em segundo, e vor fecha a frase.",
+   "verbo": "sich vorstellen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "stelle",
+    "vor"
+   ]
+  },
+  {
+   "id": "t8-32",
+   "nivel": "B1",
+   "pt": "No verão nós vamos nos mudar.",
+   "pecas": [
+    "um",
+    "umziehen",
+    "im Sommer",
+    "wir",
+    "ziehen"
+   ],
+   "r": [
+    "Im Sommer ziehen wir um.",
+    "Wir ziehen im Sommer um."
+   ],
+   "e": "Um- aqui se separa: ziehen fica em segundo, e um, no fim.",
+   "verbo": "umziehen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "ziehen",
+    "um"
+   ]
+  },
+  {
+   "id": "t8-33",
+   "nivel": "B1",
+   "pt": "Ela propõe outra data.",
+   "pecas": [
+    "vorschlägt",
+    "sie",
+    "vor",
+    "einen anderen Termin",
+    "schlägt"
+   ],
+   "r": [
+    "Sie schlägt einen anderen Termin vor.",
+    "Einen anderen Termin schlägt sie vor."
+   ],
+   "e": "Vor- se separa: schlägt fica em segundo, e vor fecha a frase.",
+   "verbo": "vorschlagen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "schlägt",
+    "vor"
+   ]
+  },
+  {
+   "id": "t8-34",
+   "nivel": "B2",
+   "pt": "Eu me esqueci de ligar para você.",
+   "pecas": [
+    "anzurufen",
+    "anrufen",
+    "zu",
+    "dich",
+    "Ich habe vergessen,"
+   ],
+   "r": [
+    "Ich habe vergessen, dich anzurufen."
+   ],
+   "e": "O zu entra no meio do verbo que se separa: an-zu-rufen.",
+   "inicio": "Ich habe vergessen,",
+   "verbo": "anrufen",
+   "casas": [
+    2
+   ],
+   "destaca": [
+    "anzurufen"
+   ]
+  },
+  {
+   "id": "t8-35",
+   "nivel": "B2",
+   "pt": "Hoje a diretora assina o contrato.",
+   "pecas": [
+    "schreibt",
+    "den Vertrag",
+    "unterschreibt",
+    "unter",
+    "heute",
+    "die Chefin"
+   ],
+   "r": [
+    "Heute unterschreibt die Chefin den Vertrag.",
+    "Die Chefin unterschreibt heute den Vertrag.",
+    "Den Vertrag unterschreibt die Chefin heute.",
+    "Die Chefin unterschreibt den Vertrag heute.",
+    "Heute unterschreibt den Vertrag die Chefin."
+   ],
+   "e": "Unter- às vezes se separa; em unterschreiben, assinar, fica colado.",
+   "verbo": "unterschreiben",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "unterschreibt"
+   ]
+  },
+  {
+   "id": "t8-36",
+   "nivel": "B2",
+   "pt": "Eu traduzo o texto para o alemão.",
+   "pecas": [
+    "übersetze",
+    "ins Deutsche",
+    "setze",
+    "den Text",
+    "über",
+    "ich"
+   ],
+   "r": [
+    "Ich übersetze den Text ins Deutsche.",
+    "Den Text übersetze ich ins Deutsche.",
+    "Ins Deutsche übersetze ich den Text."
+   ],
+   "e": "Com sentido de traduzir, a força cai em setz, e über- não se separa.",
+   "verbo": "übersetzen",
+   "casas": [
+    1
+   ],
+   "destaca": [
+    "übersetze"
+   ]
+  }
+ ]
+}

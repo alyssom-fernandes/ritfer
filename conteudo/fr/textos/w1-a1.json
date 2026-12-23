@@ -1,304 +1,2417 @@
 [
-  {
-    "id": "saudar-a1-01", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "dialogo",
-    "titulo": "Bonsoir dans l'escalier", "titulo_pt": "Boa noite na escada", "lugar": "Pau", "nomes": ["Amélie", "Gérard"],
-    "vozes": { "Amélie": "f", "Gérard": "m" },
-    "paragrafos": [
-      { "f": [["Il est sept heures du soir.", "São sete da noite."], ["Dans l'escalier, la lumière ne marche pas.", "Na escada, a luz não está funcionando."]] },
-      { "q": "Amélie", "f": [["Bonjour, monsieur !", "Bom dia, senhor!"]] },
-      { "q": "Gérard", "f": [["À cette heure-ci, on dit bonsoir.", "A essa hora, a gente diz boa noite."]] },
-      { "q": "Amélie", "f": [["Pardon. Bonsoir !", "Desculpa. Boa noite!"], ["Je suis Amélie, la nouvelle voisine.", "Eu sou a Amélie, a vizinha nova."]] },
-      { "q": "Gérard", "f": [["Enchanté. Moi, c'est Gérard.", "Muito prazer. Eu sou o Gérard."], ["Attention à la marche, s'il vous plaît.", "Cuidado com o degrau, por favor."]] },
-      { "q": "Amélie", "f": [["Merci beaucoup. Bonne soirée !", "Muito obrigada. Uma boa noite pro senhor!"]] },
-      { "q": "Gérard", "f": [["Attendez une seconde.", "Espere um segundo."], ["Vos clés sont encore sur la porte.", "Suas chaves ainda estão na porta."]] }
-    ],
-    "palavras": [{ "t": "escalier", "pt": "escada" }, { "t": "voisine", "pt": "vizinha" }, { "t": "marche", "pt": "degrau" }, { "t": "clés", "pt": "chaves" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde os dois se encontram?", "o": ["Na escada do prédio", "Na porta de uma loja", "No ponto de ônibus"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que o Gérard corrige?", "o": ["O nome dele", "O cumprimento", "O número do andar"], "c": 1, "onde": 3 },
-      { "tipo": "conclusao", "q": "Por que o Gérard pede para ela esperar?", "o": ["A luz voltou a funcionar", "Ele quer saber o nome dela", "Ela esqueceu uma coisa na porta"], "c": 2, "onde": 10 }
-    ]
+ {
+  "id": "saudar-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Bonsoir dans l'escalier",
+  "titulo_pt": "Boa noite na escada",
+  "lugar": "Pau",
+  "nomes": [
+   "Amélie",
+   "Gérard"
+  ],
+  "vozes": {
+   "Amélie": "f",
+   "Gérard": "m"
   },
-  {
-    "id": "saudar-a1-02", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "dialogo",
-    "titulo": "Bonne nuit à sept heures", "titulo_pt": "Boa noite às sete da manhã", "lugar": "Besançon", "nomes": ["Félix", "Yvette"],
-    "vozes": { "Félix": "m", "Yvette": "f" },
-    "paragrafos": [
-      { "f": [["Il est sept heures du matin.", "São sete da manhã."], ["Félix rentre de son travail de nuit.", "O Félix está voltando do trabalho noturno."], ["Yvette part au bureau.", "A Yvette está saindo para o escritório."]] },
-      { "q": "Yvette", "f": [["Bonjour, Félix ! Ça va ?", "Bom dia, Félix! Tudo bem?"]] },
-      { "q": "Félix", "f": [["Bonne nuit, Yvette.", "Boa noite, Yvette."]] },
-      { "q": "Yvette", "f": [["Bonne nuit ? Le soleil est là !", "Boa noite? O sol já está aí!"]] },
-      { "q": "Félix", "f": [["Pour moi, c'est l'heure du lit.", "Para mim, é hora de ir pra cama."], ["Pas d'aspirateur ce matin, s'il vous plaît.", "Nada de aspirador hoje de manhã, por favor."]] },
-      { "q": "Yvette", "f": [["Je n'ai pas d'aspirateur.", "Eu não tenho aspirador."], ["C'est le monsieur du dessus.", "É o moço do andar de cima."]] },
-      { "q": "Félix", "f": [["Alors je monte dire bonjour.", "Então vou subir pra dar um bom-dia."]] }
-    ],
-    "palavras": [{ "t": "rentre", "pt": "volta" }, { "t": "bureau", "pt": "escritório" }, { "t": "aspirateur", "pt": "aspirador" }, { "t": "dessus", "pt": "de cima" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que o Félix diz boa noite?", "o": ["Ele ainda não viu o sol", "Ele vai dormir agora", "Ele não gosta da Yvette"], "c": 1, "onde": 6 },
-      { "tipo": "detalhe", "q": "O que o Félix pede?", "o": ["Para não passarem aspirador", "Para fecharem a janela", "Para o acordarem às sete"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Quem faz o barulho de aspirador?", "o": ["A própria Yvette", "O colega de trabalho do Félix", "O vizinho de cima"], "c": 2, "onde": 9 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Il est sept heures du soir.",
+      "São sete da noite."
+     ],
+     [
+      "Dans l'escalier, la lumière ne marche pas.",
+      "Na escada, a luz não está funcionando."
+     ]
     ]
+   },
+   {
+    "q": "Amélie",
+    "f": [
+     [
+      "Bonjour, monsieur !",
+      "Bom dia, senhor!"
+     ]
+    ]
+   },
+   {
+    "q": "Gérard",
+    "f": [
+     [
+      "À cette heure-ci, on dit bonsoir.",
+      "A essa hora, a gente diz boa noite."
+     ]
+    ]
+   },
+   {
+    "q": "Amélie",
+    "f": [
+     [
+      "Pardon. Bonsoir !",
+      "Desculpa. Boa noite!"
+     ],
+     [
+      "Je suis Amélie, la nouvelle voisine.",
+      "Eu sou a Amélie, a vizinha nova."
+     ]
+    ]
+   },
+   {
+    "q": "Gérard",
+    "f": [
+     [
+      "Enchanté. Moi, c'est Gérard.",
+      "Muito prazer. Eu sou o Gérard."
+     ],
+     [
+      "Attention à la marche, s'il vous plaît.",
+      "Cuidado com o degrau, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Amélie",
+    "f": [
+     [
+      "Merci beaucoup. Bonne soirée !",
+      "Muito obrigada. Uma boa noite pro senhor!"
+     ]
+    ]
+   },
+   {
+    "q": "Gérard",
+    "f": [
+     [
+      "Attendez une seconde.",
+      "Espere um segundo."
+     ],
+     [
+      "Vos clés sont encore sur la porte.",
+      "Suas chaves ainda estão na porta."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "escalier",
+    "pt": "escada"
+   },
+   {
+    "t": "voisine",
+    "pt": "vizinha"
+   },
+   {
+    "t": "marche",
+    "pt": "degrau"
+   },
+   {
+    "t": "clés",
+    "pt": "chaves"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde os dois se encontram?",
+    "o": [
+     "Na escada do prédio",
+     "Na porta de uma loja",
+     "No ponto de ônibus"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Gérard corrige?",
+    "o": [
+     "O nome dele",
+     "O cumprimento",
+     "O número do andar"
+    ],
+    "c": 1,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Gérard pede para ela esperar?",
+    "o": [
+     "A luz voltou a funcionar",
+     "Ele quer saber o nome dela",
+     "Ela esqueceu uma coisa na porta"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Bonne nuit à sept heures",
+  "titulo_pt": "Boa noite às sete da manhã",
+  "lugar": "Besançon",
+  "nomes": [
+   "Félix",
+   "Yvette"
+  ],
+  "vozes": {
+   "Félix": "m",
+   "Yvette": "f"
   },
-  {
-    "id": "saudar-a1-03", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "dialogo",
-    "titulo": "Le colis du quatrième", "titulo_pt": "O pacote do quarto andar", "lugar": "Rennes", "nomes": ["Abel"],
-    "vozes": { "Abel": "m", "livreur": "m" },
-    "paragrafos": [
-      { "f": [["On sonne à l'interphone.", "Tocam o interfone."]] },
-      { "q": "livreur", "f": [["Bonsoir ! J'ai un colis pour vous.", "Boa noite! Tenho um pacote pro senhor."]] },
-      { "q": "Abel", "f": [["Bonsoir. Montez, s'il vous plaît.", "Boa noite. Sobe, por favor."], ["J'ai mal au pied.", "Estou com o pé doendo."]] },
-      { "q": "livreur", "f": [["C'est à quel étage ?", "É em que andar?"]] },
-      { "q": "Abel", "f": [["Au quatrième, sans ascenseur.", "No quarto, sem elevador."]] },
-      { "f": [["Le livreur arrive, tout rouge.", "O entregador chega, todo vermelho."], ["Abel va chercher un verre d'eau.", "O Abel vai buscar um copo d'água."]] },
-      { "q": "livreur", "f": [["Merci, c'est gentil.", "Obrigado, muita gentileza."], ["Vous êtes monsieur Morel ?", "O senhor é o senhor Morel?"]] },
-      { "q": "Abel", "f": [["Non, Morel habite au numéro quatorze.", "Não, o Morel mora no número quatorze."], ["Ici, c'est le quatre.", "Aqui é o quatro."]] },
-      { "q": "livreur", "f": [["Oh non... Au revoir, monsieur.", "Ah, não... Até logo, senhor."]] },
-      { "q": "Abel", "f": [["Au revoir et bon courage !", "Até logo e boa sorte!"]] }
-    ],
-    "palavras": [{ "t": "colis", "pt": "pacote" }, { "t": "étage", "pt": "andar" }, { "t": "ascenseur", "pt": "elevador" }, { "t": "livreur", "pt": "entregador" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Quem toca o interfone?", "o": ["Um vizinho com o pé doendo", "Um entregador com um pacote", "Um técnico do elevador"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que o Abel oferece ao rapaz?", "o": ["Um copo d'água", "Uma cadeira", "Um café quente"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que o rapaz subiu à toa?", "o": ["O pacote ficou lá embaixo", "O Abel não quis assinar", "O pacote é de outro endereço"], "c": 2, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Il est sept heures du matin.",
+      "São sete da manhã."
+     ],
+     [
+      "Félix rentre de son travail de nuit.",
+      "O Félix está voltando do trabalho noturno."
+     ],
+     [
+      "Yvette part au bureau.",
+      "A Yvette está saindo para o escritório."
+     ]
     ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Bonjour, Félix ! Ça va ?",
+      "Bom dia, Félix! Tudo bem?"
+     ]
+    ]
+   },
+   {
+    "q": "Félix",
+    "f": [
+     [
+      "Bonne nuit, Yvette.",
+      "Boa noite, Yvette."
+     ]
+    ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Bonne nuit ? Le soleil est là !",
+      "Boa noite? O sol já está aí!"
+     ]
+    ]
+   },
+   {
+    "q": "Félix",
+    "f": [
+     [
+      "Pour moi, c'est l'heure du lit.",
+      "Para mim, é hora de ir pra cama."
+     ],
+     [
+      "Pas d'aspirateur ce matin, s'il vous plaît.",
+      "Nada de aspirador hoje de manhã, por favor."
+     ]
+    ]
+   },
+   {
+    "q": "Yvette",
+    "f": [
+     [
+      "Je n'ai pas d'aspirateur.",
+      "Eu não tenho aspirador."
+     ],
+     [
+      "C'est le monsieur du dessus.",
+      "É o moço do andar de cima."
+     ]
+    ]
+   },
+   {
+    "q": "Félix",
+    "f": [
+     [
+      "Alors je monte dire bonjour.",
+      "Então vou subir pra dar um bom-dia."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "rentre",
+    "pt": "volta"
+   },
+   {
+    "t": "bureau",
+    "pt": "escritório"
+   },
+   {
+    "t": "lit",
+    "pt": "cama"
+   },
+   {
+    "t": "dessus",
+    "pt": "de cima"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que o Félix diz boa noite?",
+    "o": [
+     "Ele ainda não viu o sol",
+     "Ele vai dormir agora",
+     "Ele não gosta da Yvette"
+    ],
+    "c": 1,
+    "onde": 6
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Félix pede?",
+    "o": [
+     "Para não passarem aspirador",
+     "Para fecharem a janela",
+     "Para o acordarem às sete"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem faz o barulho de aspirador?",
+    "o": [
+     "A própria Yvette",
+     "O colega de trabalho do Félix",
+     "O vizinho de cima"
+    ],
+    "c": 2,
+    "onde": 9
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "dialogo",
+  "titulo": "Le colis du quatrième",
+  "titulo_pt": "O pacote do quarto andar",
+  "lugar": "Rennes",
+  "nomes": [
+   "Abel"
+  ],
+  "vozes": {
+   "Abel": "m",
+   "livreur": "m"
   },
-  {
-    "id": "saudar-a1-04", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "cena",
-    "titulo": "La dame à la fenêtre", "titulo_pt": "A senhora na janela", "lugar": "Pau", "nomes": ["Odile", "Robin"],
-    "vozes": { "Odile": "f", "Robin": "m" },
-    "paragrafos": [
-      { "f": [["Chaque matin, Odile ouvre sa fenêtre.", "Toda manhã, a Odile abre a janela."], ["Elle dit bonjour à tout le quartier.", "Ela dá bom-dia pro bairro inteiro."], ["Robin, lui, ne répond jamais.", "Já o Robin nunca responde."], ["Il a des écouteurs sur les oreilles.", "Ele anda com fones nos ouvidos."]] },
-      { "f": [["Ce matin, il pleut un peu.", "Hoje de manhã está chuviscando."], ["Le sac de Robin est ouvert.", "A mochila do Robin está aberta."]] },
-      { "q": "Odile", "f": [["Jeune homme ! Votre sac !", "Ô rapaz! Sua mochila!"]] },
-      { "f": [["Robin s'arrête et enlève ses écouteurs.", "O Robin para e tira os fones."]] },
-      { "q": "Robin", "f": [["Pardon ? Ah, merci beaucoup !", "Oi? Ah, muito obrigado!"]] },
-      { "q": "Odile", "f": [["De rien. Et bonjour, quand même !", "De nada. E bom dia, de qualquer jeito!"]] },
-      { "q": "Robin", "f": [["Bonjour, madame. Bonne journée !", "Bom dia, senhora. Um bom dia pra senhora!"]] },
-      { "f": [["Maintenant, Robin dit bonjour le premier.", "Agora é o Robin que cumprimenta primeiro."]] }
-    ],
-    "palavras": [{ "t": "quartier", "pt": "bairro" }, { "t": "écouteurs", "pt": "fones" }, { "t": "enlève", "pt": "tira" }, { "t": "quand même", "pt": "mesmo assim" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a Odile faz toda manhã?", "o": ["Espera o carteiro na rua", "Cumprimenta da janela", "Rega as plantas do prédio"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Por que o Robin não responde?", "o": ["Ele está sempre atrasado", "Ele não gosta da senhora", "Ele está de fone"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "O que muda depois da manhã de chuva?", "o": ["O Robin passa a cumprimentar antes", "A Odile para de abrir a janela", "O Robin passa a sair sem mochila"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "On sonne à l'interphone.",
+      "Tocam o interfone."
+     ]
     ]
+   },
+   {
+    "q": "livreur",
+    "f": [
+     [
+      "Bonsoir ! J'ai un colis pour vous.",
+      "Boa noite! Tenho um pacote pro senhor."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Bonsoir. Montez, s'il vous plaît.",
+      "Boa noite. Sobe, por favor."
+     ],
+     [
+      "J'ai mal au pied.",
+      "Estou com o pé doendo."
+     ]
+    ]
+   },
+   {
+    "q": "livreur",
+    "f": [
+     [
+      "C'est à quel étage ?",
+      "É em que andar?"
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Au quatrième, sans ascenseur.",
+      "No quarto, sem elevador."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le livreur arrive, tout rouge.",
+      "O entregador chega, todo vermelho."
+     ],
+     [
+      "Abel va chercher un verre d'eau.",
+      "O Abel vai buscar um copo d'água."
+     ]
+    ]
+   },
+   {
+    "q": "livreur",
+    "f": [
+     [
+      "Merci, c'est gentil.",
+      "Obrigado, muita gentileza."
+     ],
+     [
+      "Vous êtes monsieur Morel ?",
+      "O senhor é o senhor Morel?"
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Non, Morel habite au numéro quatorze.",
+      "Não, o Morel mora no número quatorze."
+     ],
+     [
+      "Ici, c'est le quatre.",
+      "Aqui é o quatro."
+     ]
+    ]
+   },
+   {
+    "q": "livreur",
+    "f": [
+     [
+      "Oh non... Au revoir, monsieur.",
+      "Ah, não... Até logo, senhor."
+     ]
+    ]
+   },
+   {
+    "q": "Abel",
+    "f": [
+     [
+      "Au revoir et bon courage !",
+      "Até logo e boa sorte!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "colis",
+    "pt": "pacote"
+   },
+   {
+    "t": "étage",
+    "pt": "andar"
+   },
+   {
+    "t": "ascenseur",
+    "pt": "elevador"
+   },
+   {
+    "t": "livreur",
+    "pt": "entregador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Quem toca o interfone?",
+    "o": [
+     "Um vizinho com o pé doendo",
+     "Um entregador com um pacote",
+     "Um técnico do elevador"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que o Abel oferece ao rapaz?",
+    "o": [
+     "Um copo d'água",
+     "Uma cadeira",
+     "Um café quente"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o rapaz subiu à toa?",
+    "o": [
+     "O pacote ficou lá embaixo",
+     "O Abel não quis assinar",
+     "O pacote é de outro endereço"
+    ],
+    "c": 2,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "cena",
+  "titulo": "La dame à la fenêtre",
+  "titulo_pt": "A senhora na janela",
+  "lugar": "Pau",
+  "nomes": [
+   "Odile",
+   "Robin"
+  ],
+  "vozes": {
+   "Odile": "f",
+   "Robin": "m"
   },
-  {
-    "id": "saudar-a1-05", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "relato",
-    "titulo": "Le voisin de gauche", "titulo_pt": "O vizinho da esquerda", "lugar": "Dunkerque", "nomes": ["Hervé"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["J'habite à Dunkerque, près du port.", "Eu moro em Dunkerque, perto do porto."], ["Mon voisin s'appelle Hervé.", "Meu vizinho se chama Hervé."], ["Parfois, il répond à mon bonjour.", "Às vezes ele responde ao meu bom-dia."], ["Parfois, il ne dit rien.", "Às vezes não diz nada."]] },
-      { "f": [["Est-ce qu'il est fâché contre moi ?", "Será que ele está bravo comigo?"], ["Je ne comprends pas.", "Eu não entendo."], ["Aujourd'hui, il y a beaucoup de vent.", "Hoje está ventando muito."], ["Nous sommes devant la porte.", "A gente está na frente da porta."], ["Je dis : “Bonsoir, Hervé !”", "Eu digo: “Boa noite, Hervé!”"], ["Il ferme son manteau et part.", "Ele fecha o casaco e vai embora."]] },
-      { "f": [["Sa femme rit derrière moi.", "A mulher dele ri atrás de mim."], ["“Il n'entend pas bien à gauche.", "“Ele não escuta bem do lado esquerdo."], ["Parlez du côté droit, s'il vous plaît.”", "Fale do lado direito, por favor.”"]] },
-      { "f": [["Depuis, je change de côté.", "Desde então, eu mudo de lado."], ["Et Hervé est très bavard.", "E o Hervé é um tagarela."]] }
-    ],
-    "palavras": [{ "t": "fâché", "pt": "bravo" }, { "t": "manteau", "pt": "casaco" }, { "t": "entend", "pt": "escuta" }, { "t": "côté", "pt": "lado" }, { "t": "bavard", "pt": "tagarela" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Qual é o mistério do texto?", "o": ["O vizinho nem sempre responde", "O vizinho sai sempre à noite", "O vizinho nunca fecha a porta"], "c": 0, "onde": 3 },
-      { "tipo": "detalhe", "q": "Quem explica o problema?", "o": ["O próprio Hervé", "A mulher do Hervé", "Uma vizinha do porto"], "c": 1, "onde": 10 },
-      { "tipo": "conclusao", "q": "Por que o Hervé agora conversa tanto?", "o": ["Ele já não está bravo com ela", "O vento forte parou de soprar", "Agora ele ouve o que ela diz"], "c": 2, "onde": 13 }
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chaque matin, Odile ouvre sa fenêtre.",
+      "Toda manhã, a Odile abre a janela."
+     ],
+     [
+      "Elle dit bonjour à tout le quartier.",
+      "Ela dá bom-dia pro bairro inteiro."
+     ],
+     [
+      "Robin, lui, ne répond jamais.",
+      "Já o Robin nunca responde."
+     ],
+     [
+      "Il a des écouteurs sur les oreilles.",
+      "Ele anda com fones nos ouvidos."
+     ]
     ]
+   },
+   {
+    "f": [
+     [
+      "Ce matin, il pleut un peu.",
+      "Hoje de manhã está chuviscando."
+     ],
+     [
+      "Le sac de Robin est ouvert.",
+      "A mochila do Robin está aberta."
+     ]
+    ]
+   },
+   {
+    "q": "Odile",
+    "f": [
+     [
+      "Jeune homme ! Votre sac !",
+      "Ô rapaz! Sua mochila!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Robin s'arrête et enlève ses écouteurs.",
+      "O Robin para e tira os fones."
+     ]
+    ]
+   },
+   {
+    "q": "Robin",
+    "f": [
+     [
+      "Pardon ? Ah, merci beaucoup !",
+      "Oi? Ah, muito obrigado!"
+     ]
+    ]
+   },
+   {
+    "q": "Odile",
+    "f": [
+     [
+      "De rien. Et bonjour, quand même !",
+      "De nada. E bom dia, de qualquer jeito!"
+     ]
+    ]
+   },
+   {
+    "q": "Robin",
+    "f": [
+     [
+      "Bonjour, madame. Bonne journée !",
+      "Bom dia. Tenha um ótimo dia!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Maintenant, Robin dit bonjour le premier.",
+      "Agora é o Robin que cumprimenta primeiro."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "quartier",
+    "pt": "bairro"
+   },
+   {
+    "t": "écouteurs",
+    "pt": "fones"
+   },
+   {
+    "t": "enlève",
+    "pt": "tira"
+   },
+   {
+    "t": "quand même",
+    "pt": "mesmo assim"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Odile faz toda manhã?",
+    "o": [
+     "Espera o carteiro na rua",
+     "Cumprimenta da janela",
+     "Rega as plantas do prédio"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Por que o Robin não responde?",
+    "o": [
+     "Ele está sempre atrasado",
+     "Ele não gosta da senhora",
+     "Ele está de fone"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que muda depois da manhã de chuva?",
+    "o": [
+     "O Robin passa a cumprimentar antes",
+     "A Odile para de abrir a janela",
+     "O Robin passa a sair sem mochila"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "relato",
+  "titulo": "Le voisin de gauche",
+  "titulo_pt": "O vizinho da esquerda",
+  "lugar": "Dunkerque",
+  "nomes": [
+   "Hervé"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "J'habite à Dunkerque, près du port.",
+      "Eu moro em Dunkerque, perto do porto."
+     ],
+     [
+      "Mon voisin s'appelle Hervé.",
+      "Meu vizinho se chama Hervé."
+     ],
+     [
+      "Parfois, il répond à mon bonjour.",
+      "Às vezes ele responde ao meu bom-dia."
+     ],
+     [
+      "Parfois, il ne dit rien.",
+      "Às vezes não diz nada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Est-ce qu'il est fâché contre moi ?",
+      "Será que ele está bravo comigo?"
+     ],
+     [
+      "Je ne comprends pas.",
+      "Eu não entendo."
+     ],
+     [
+      "Aujourd'hui, il y a beaucoup de vent.",
+      "Hoje está ventando muito."
+     ],
+     [
+      "Nous sommes devant la porte.",
+      "A gente está na frente da porta."
+     ],
+     [
+      "Je dis : “Bonsoir, Hervé !”",
+      "Eu digo: “Boa noite, Hervé!”"
+     ],
+     [
+      "Il ferme son manteau et part.",
+      "Ele fecha o casaco e vai embora."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Sa femme rit derrière moi.",
+      "A mulher dele ri atrás de mim."
+     ],
+     [
+      "“Il n'entend pas bien à gauche.",
+      "“Ele não escuta bem do lado esquerdo."
+     ],
+     [
+      "Parlez du côté droit, s'il vous plaît.”",
+      "Fale do lado direito, por favor.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Depuis, je change de côté.",
+      "Desde então, eu mudo de lado."
+     ],
+     [
+      "Et Hervé est très bavard.",
+      "E o Hervé é um tagarela."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "fâché",
+    "pt": "bravo"
+   },
+   {
+    "t": "manteau",
+    "pt": "casaco"
+   },
+   {
+    "t": "entend",
+    "pt": "escuta"
+   },
+   {
+    "t": "côté",
+    "pt": "lado"
+   },
+   {
+    "t": "bavard",
+    "pt": "tagarela"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Qual é o mistério do texto?",
+    "o": [
+     "O vizinho nem sempre responde",
+     "O vizinho sai sempre à noite",
+     "O vizinho nunca fecha a porta"
+    ],
+    "c": 0,
+    "onde": 3
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quem explica o problema?",
+    "o": [
+     "O próprio Hervé",
+     "A mulher do Hervé",
+     "Uma vizinha do porto"
+    ],
+    "c": 1,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Hervé agora conversa tanto?",
+    "o": [
+     "Ele já não está bravo com ninguém",
+     "O vento forte parou de soprar",
+     "Agora ele ouve o que ela diz"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "mensagem",
+  "titulo": "Merci pour les gaufres",
+  "titulo_pt": "Obrigada pelas gaufres",
+  "lugar": "Liège",
+  "nomes": [
+   "Maëlys",
+   "Berthe"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Bonsoir, madame Berthe !",
+      "Boa noite, dona Berthe!"
+     ],
+     [
+      "C'est Maëlys, votre nouvelle voisine.",
+      "É a Maëlys, sua vizinha nova."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Merci beaucoup pour les gaufres.",
+      "Muito obrigada pelas gaufres."
+     ],
+     [
+      "Elles sont encore chaudes devant ma porte.",
+      "Elas ainda estão quentinhas na minha porta."
+     ],
+     [
+      "Je voudrais rendre votre assiette.",
+      "Eu queria devolver o seu prato."
+     ],
+     [
+      "Je peux passer demain à sept heures ?",
+      "Posso passar amanhã às sete?"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Le facteur dit : “C'est au septante-deux.”",
+      "O carteiro diz: “É no septante-deux.”"
+     ],
+     [
+      "C'est bien votre numéro ?",
+      "É o seu número mesmo?"
+     ],
+     [
+      "Chez moi, on dit soixante-douze.",
+      "Lá na minha terra se diz soixante-douze."
+     ],
+     [
+      "Je dois apprendre à compter comme à Liège !",
+      "Preciso aprender a contar como em Liège!"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Bonne nuit et à demain.",
+      "Boa noite e até amanhã."
+     ],
+     [
+      "P.-S. : il reste une seule gaufre.",
+      "P.S.: só sobrou uma gaufre."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gaufres",
+    "pt": "waffles belgas"
+   },
+   {
+    "t": "assiette",
+    "pt": "prato"
+   },
+   {
+    "t": "rendre",
+    "pt": "devolver"
+   },
+   {
+    "t": "septante-deux",
+    "pt": "setenta e dois"
+   },
+   {
+    "t": "facteur",
+    "pt": "carteiro"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Para que a Maëlys escreve?",
+    "o": [
+     "Para pedir uma receita",
+     "Para agradecer e devolver um prato",
+     "Para convidar a vizinha para jantar"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela acha diferente em Liège?",
+    "o": [
+     "O horário do jantar",
+     "O tamanho das caixas de correio",
+     "O jeito de dizer um número"
+    ],
+    "c": 2,
+    "onde": 8
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que aconteceu com as gaufres?",
+    "o": [
+     "Ela já comeu quase todas",
+     "Elas esfriaram na porta",
+     "Ela vai devolver as que sobraram"
+    ],
+    "c": 0,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "aviso",
+  "titulo": "La porte d'entrée",
+  "titulo_pt": "A porta de entrada",
+  "lugar": "Aurillac",
+  "nomes": [
+   "Félix",
+   "Lorraine"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Chers voisins, bonjour !",
+      "Queridos vizinhos, bom dia!"
+     ],
+     [
+      "Ou bonsoir, si vous rentrez tard.",
+      "Ou boa noite, se vocês chegam tarde."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La porte d'entrée fait un grand bruit.",
+      "A porta de entrada faz um barulhão."
+     ],
+     [
+      "Le soir, tout l'immeuble saute.",
+      "À noite, o prédio inteiro pula."
+     ],
+     [
+      "S'il vous plaît, ne claquez pas la porte.",
+      "Por favor, não batam a porta."
+     ],
+     [
+      "Retenez la poignée avec la main.",
+      "Segurem a maçaneta com a mão."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Il y a aussi du bon.",
+      "Tem coisa boa também."
+     ],
+     [
+      "Après vingt heures, vous pouvez dire bonsoir doucement.",
+      "Depois das oito, podem dar boa noite baixinho."
+     ],
+     [
+      "Un sourire marche très bien aussi.",
+      "Um sorriso também funciona muito bem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Merci et bonne nuit à tous.",
+      "Obrigado e boa noite a todos."
+     ],
+     [
+      "Signé : Félix, cinq mois, rez-de-chaussée.",
+      "Assinado: Félix, cinco meses, térreo."
+     ],
+     [
+      "(Sa maman, Lorraine, tient le stylo.)",
+      "(A mãe dele, Lorraine, segura a caneta.)"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "immeuble",
+    "pt": "prédio"
+   },
+   {
+    "t": "claquez",
+    "pt": "batam"
+   },
+   {
+    "t": "poignée",
+    "pt": "maçaneta"
+   },
+   {
+    "t": "doucement",
+    "pt": "baixinho"
+   },
+   {
+    "t": "rez-de-chaussée",
+    "pt": "térreo"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o aviso pede?",
+    "o": [
+     "Para trancarem a porta à noite",
+     "Para não baterem a porta",
+     "Para chegarem antes das oito"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Como cumprimentar depois das oito?",
+    "o": [
+     "Falando baixo",
+     "Tocando a campainha",
+     "Deixando um bilhete"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o barulho preocupa quem escreveu?",
+    "o": [
+     "Ela trabalha à noite em casa",
+     "A porta nova custou caro",
+     "Tem um bebê morando no térreo"
+    ],
+    "c": 2,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "saudar-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "saudar",
+  "genero": "relato",
+  "titulo": "Bonjour du balcon",
+  "titulo_pt": "Bom-dia da sacada",
+  "lugar": "Lyon",
+  "nomes": [
+   "Mathieu"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Mathieu travaille chez lui, à Lyon.",
+      "O Mathieu trabalha em casa, em Lyon."
+     ],
+     [
+      "Chaque matin, à huit heures, il sort sur le balcon.",
+      "Toda manhã, às oito, ele sai na sacada."
+     ],
+     [
+      "Une voix crie : “Bonjour, chéri !”",
+      "Uma voz grita: “Bom dia, querido!”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La voisine d'en face est très polie.",
+      "A vizinha da frente é muito educada."
+     ],
+     [
+      "Alors il répond : “Bonjour, madame !”",
+      "Então ele responde: “Bom dia, senhora!”"
+     ],
+     [
+      "La voix dit : “Ça va ?”",
+      "A voz diz: “Tudo bem?”"
+     ],
+     [
+      "“Très bien, merci. Et vous ?”",
+      "“Tudo ótimo, obrigado. E a senhora?”"
+     ],
+     [
+      "La voix dit encore : “Bonjour, chéri !”",
+      "A voz repete: “Bom dia, querido!”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "C'est un peu bizarre, mais sympathique.",
+      "É meio esquisito, mas simpático."
+     ],
+     [
+      "Dimanche, la voisine sort sur son balcon.",
+      "No domingo, a vizinha sai na sacada dela."
+     ],
+     [
+      "Sur son épaule, il y a un perroquet.",
+      "No ombro dela tem um papagaio."
+     ],
+     [
+      "Le perroquet dit : “Au revoir, chéri !”",
+      "O papagaio diz: “Tchau, querido!”"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "voix",
+    "pt": "voz"
+   },
+   {
+    "t": "d'en face",
+    "pt": "da frente"
+   },
+   {
+    "t": "épaule",
+    "pt": "ombro"
+   },
+   {
+    "t": "perroquet",
+    "pt": "papagaio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que acontece toda manhã?",
+    "o": [
+     "Uma voz dá bom-dia ao Mathieu",
+     "A vizinha toca a campainha",
+     "O Mathieu liga para uma amiga"
+    ],
+    "c": 0,
+    "onde": 2
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Quando o Mathieu vê o que há do outro lado?",
+    "o": [
+     "Às oito da manhã",
+     "No sábado à noite",
+     "No domingo"
+    ],
+    "c": 2,
+    "onde": 9
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Com quem ele conversava de manhã?",
+    "o": [
+     "Com a vizinha da frente",
+     "Com um papagaio",
+     "Com o marido da vizinha"
+    ],
+    "c": 1,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-01",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "Le studio de Rosalie",
+  "titulo_pt": "O estúdio da Rosalie",
+  "lugar": "Rennes",
+  "nomes": [
+   "Rosalie"
+  ],
+  "vozes": {
+   "Rosalie": "f",
+   "maman": "f"
   },
-  {
-    "id": "saudar-a1-06", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "mensagem",
-    "titulo": "Merci pour les gaufres", "titulo_pt": "Obrigada pelas gaufres", "lugar": "Liège", "nomes": ["Maëlys", "Berthe"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Bonsoir, madame Berthe !", "Boa noite, dona Berthe!"], ["C'est Maëlys, votre nouvelle voisine.", "É a Maëlys, sua vizinha nova."]] },
-      { "f": [["Merci beaucoup pour les gaufres.", "Muito obrigada pelas gaufres."], ["Elles sont encore chaudes devant ma porte.", "Elas ainda estão quentinhas na minha porta."], ["Je voudrais rendre votre assiette.", "Eu queria devolver o seu prato."], ["Je peux passer demain à sept heures ?", "Posso passar amanhã às sete?"]] },
-      { "f": [["Votre numéro, c'est bien septante-deux ?", "O seu número é septante-deux mesmo?"], ["C'est écrit sur votre boîte.", "Está escrito na sua caixa de correio."], ["Chez moi, on dit soixante-douze.", "Lá na minha terra se diz soixante-douze."], ["Je dois apprendre à parler liégeois !", "Preciso aprender a falar que nem em Liège!"]] },
-      { "f": [["Bonne nuit et à demain.", "Boa noite e até amanhã."], ["P.-S. : il reste une seule gaufre.", "P.S.: só sobrou uma gaufre."]] }
-    ],
-    "palavras": [{ "t": "gaufres", "pt": "waffles belgas" }, { "t": "assiette", "pt": "prato" }, { "t": "rendre", "pt": "devolver" }, { "t": "septante-deux", "pt": "setenta e dois" }, { "t": "boîte", "pt": "caixa de correio" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Para que a Maëlys escreve?", "o": ["Para pedir uma receita", "Para agradecer e devolver um prato", "Para convidar a vizinha para jantar"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "O que ela acha diferente em Liège?", "o": ["O horário do jantar", "O tamanho das caixas de correio", "O jeito de dizer um número"], "c": 2, "onde": 8 },
-      { "tipo": "conclusao", "q": "O que aconteceu com as gaufres?", "o": ["Ela já comeu quase todas", "Elas esfriaram na porta", "Ela vai devolver as que sobraram"], "c": 0, "onde": 11 }
+  "paragrafos": [
+   {
+    "q": "maman",
+    "f": [
+     [
+      "Alors, ton studio, il est comment ?",
+      "E aí, como é o seu estúdio?"
+     ]
     ]
+   },
+   {
+    "q": "Rosalie",
+    "f": [
+     [
+      "Il est petit, mais très clair.",
+      "É pequeno, mas bem claro."
+     ],
+     [
+      "J'habite près de la gare.",
+      "Eu moro perto da estação de trem."
+     ]
+    ]
+   },
+   {
+    "q": "maman",
+    "f": [
+     [
+      "Il y a une cuisine ?",
+      "Tem cozinha?"
+     ]
+    ]
+   },
+   {
+    "q": "Rosalie",
+    "f": [
+     [
+      "Il y a un coin cuisine.",
+      "Tem um cantinho de cozinha."
+     ],
+     [
+      "Deux plaques et un petit frigo.",
+      "Duas bocas elétricas e uma geladeirinha."
+     ]
+    ]
+   },
+   {
+    "q": "maman",
+    "f": [
+     [
+      "Et une salle de bains ?",
+      "E banheiro?"
+     ]
+    ]
+   },
+   {
+    "q": "Rosalie",
+    "f": [
+     [
+      "Oui, avec une douche.",
+      "Tem, com chuveiro."
+     ],
+     [
+      "La porte touche les toilettes.",
+      "A porta bate no vaso."
+     ]
+    ]
+   },
+   {
+    "q": "maman",
+    "f": [
+     [
+      "Et ton lit, il est où ?",
+      "E a sua cama, fica onde?"
+     ]
+    ]
+   },
+   {
+    "q": "Rosalie",
+    "f": [
+     [
+      "Au-dessus de la cuisine, avec une échelle.",
+      "Em cima da cozinha, com uma escadinha."
+     ]
+    ]
+   },
+   {
+    "q": "maman",
+    "f": [
+     [
+      "Alors tu dors dans la soupe !",
+      "Então você dorme dentro da sopa!"
+     ]
+    ]
+   },
+   {
+    "q": "Rosalie",
+    "f": [
+     [
+      "Mais non, maman.",
+      "Que nada, mãe."
+     ],
+     [
+      "Je dors dans les crêpes.",
+      "Eu durmo dentro dos crepes."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "gare",
+    "pt": "estação"
+   },
+   {
+    "t": "coin",
+    "pt": "cantinho"
+   },
+   {
+    "t": "douche",
+    "pt": "chuveiro"
+   },
+   {
+    "t": "échelle",
+    "pt": "escada de mão"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Sobre o que as duas falam?",
+    "o": [
+     "Sobre uma viagem de trem",
+     "Sobre a casa nova da Rosalie",
+     "Sobre um jantar em família"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde fica a cama?",
+    "o": [
+     "Atrás da porta do banheiro",
+     "Ao lado da geladeira",
+     "Em cima da cozinha"
+    ],
+    "c": 2,
+    "onde": 10
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que a última fala sugere?",
+    "o": [
+     "O cheiro dos crepes sobe até a cama",
+     "A Rosalie não sabe fazer sopa",
+     "A cama fica dentro da geladeira"
+    ],
+    "c": 0,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-02",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "La maison introuvable",
+  "titulo_pt": "A casa que ninguém acha",
+  "lugar": "Besançon",
+  "nomes": [
+   "Stéphane"
+  ],
+  "vozes": {
+   "Stéphane": "m",
+   "livreuse": "f"
   },
-  {
-    "id": "saudar-a1-07", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "aviso",
-    "titulo": "La porte d'entrée", "titulo_pt": "A porta de entrada", "lugar": "Aurillac", "nomes": ["Félix", "Lorraine"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Chers voisins, bonjour !", "Queridos vizinhos, bom dia!"], ["Ou bonsoir, si vous rentrez tard.", "Ou boa noite, se vocês chegam tarde."]] },
-      { "f": [["La porte d'entrée fait un grand bruit.", "A porta de entrada faz um barulhão."], ["Le soir, tout l'immeuble saute.", "À noite, o prédio inteiro pula."], ["S'il vous plaît, ne claquez pas la porte.", "Por favor, não batam a porta."], ["Retenez la poignée avec la main.", "Segurem a maçaneta com a mão."]] },
-      { "f": [["Il y a aussi du bon.", "Tem coisa boa também."], ["Après vingt heures, vous pouvez dire bonsoir doucement.", "Depois das oito, podem dar boa noite baixinho."], ["Un sourire marche très bien aussi.", "Um sorriso também funciona muito bem."]] },
-      { "f": [["Merci et bonne nuit à tous.", "Obrigado e boa noite a todos."], ["Signé : Félix, cinq mois, rez-de-chaussée.", "Assinado: Félix, cinco meses, térreo."], ["(Sa maman, Lorraine, tient le stylo.)", "(A mãe dele, Lorraine, segura a caneta.)"]] }
-    ],
-    "palavras": [{ "t": "immeuble", "pt": "prédio" }, { "t": "claquez", "pt": "batam" }, { "t": "poignée", "pt": "maçaneta" }, { "t": "doucement", "pt": "baixinho" }, { "t": "rez-de-chaussée", "pt": "térreo" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o aviso pede?", "o": ["Para trancarem a porta à noite", "Para não baterem a porta", "Para chegarem antes das oito"], "c": 1, "onde": 4 },
-      { "tipo": "detalhe", "q": "Como cumprimentar depois das oito?", "o": ["Falando baixo", "Tocando a campainha", "Deixando um bilhete"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que o barulho preocupa quem escreveu?", "o": ["Ela trabalha à noite em casa", "A porta nova custou caro", "Tem um bebê morando no térreo"], "c": 2, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "livreuse",
+    "f": [
+     [
+      "Allô ? J'ai votre pizza.",
+      "Alô? Estou com a sua pizza."
+     ],
+     [
+      "Où est votre maison ?",
+      "Cadê a sua casa?"
+     ]
     ]
+   },
+   {
+    "q": "Stéphane",
+    "f": [
+     [
+      "J'habite à côté d'une boulangerie.",
+      "Moro do lado de uma padaria."
+     ]
+    ]
+   },
+   {
+    "q": "livreuse",
+    "f": [
+     [
+      "Il y a trois boulangeries ici !",
+      "Tem três padarias aqui!"
+     ]
+    ]
+   },
+   {
+    "q": "Stéphane",
+    "f": [
+     [
+      "La boulangerie avec la porte bleue.",
+      "A padaria de porta azul."
+     ],
+     [
+      "En face, il y a une pharmacie.",
+      "Na frente tem uma farmácia."
+     ]
+    ]
+   },
+   {
+    "q": "livreuse",
+    "f": [
+     [
+      "D'accord. Je vois la pharmacie.",
+      "Certo. Estou vendo a farmácia."
+     ],
+     [
+      "Et après ?",
+      "E depois?"
+     ]
+    ]
+   },
+   {
+    "q": "Stéphane",
+    "f": [
+     [
+      "Prenez la petite rue à droite.",
+      "Pegue a ruazinha à direita."
+     ],
+     [
+      "C'est la maison derrière le grand arbre.",
+      "É a casa atrás da árvore grande."
+     ]
+    ]
+   },
+   {
+    "q": "livreuse",
+    "f": [
+     [
+      "Il y a une fenêtre allumée.",
+      "Tem uma janela acesa."
+     ],
+     [
+      "Je vois un monsieur en pyjama.",
+      "Estou vendo um senhor de pijama."
+     ],
+     [
+      "Il mange des chips et il regarde dehors.",
+      "Ele está comendo batatinha e olhando pra fora."
+     ]
+    ]
+   },
+   {
+    "q": "Stéphane",
+    "f": [
+     [
+      "Ne riez pas : c'est moi !",
+      "Não ri não: sou eu!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "boulangerie",
+    "pt": "padaria"
+   },
+   {
+    "t": "en face",
+    "pt": "em frente"
+   },
+   {
+    "t": "derrière",
+    "pt": "atrás de"
+   },
+   {
+    "t": "allumée",
+    "pt": "acesa"
+   },
+   {
+    "t": "dehors",
+    "pt": "para fora"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Por que a entregadora liga?",
+    "o": [
+     "Ela não acha a casa",
+     "Ela perdeu a pizza",
+     "Ela quer o pagamento"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há na frente da padaria de porta azul?",
+    "o": [
+     "Uma árvore grande",
+     "Uma farmácia",
+     "Outra padaria"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem é o senhor de pijama?",
+    "o": [
+     "Um vizinho da farmácia",
+     "O padeiro da porta azul",
+     "O próprio cliente"
+    ],
+    "c": 2,
+    "onde": 13
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-03",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "dialogo",
+  "titulo": "La visite de la coloc",
+  "titulo_pt": "A visita à república",
+  "lugar": "Liège",
+  "nomes": [
+   "Nadège",
+   "Simon"
+  ],
+  "vozes": {
+   "Nadège": "f",
+   "Simon": "m"
   },
-  {
-    "id": "saudar-a1-08", "nivel": "A1", "tema": "casa", "capacidade": "saudar", "genero": "relato",
-    "titulo": "Bonjour du balcon", "titulo_pt": "Bom-dia da sacada", "lugar": "Lyon", "nomes": ["Mathieu"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Mathieu travaille chez lui, à Lyon.", "O Mathieu trabalha em casa, em Lyon."], ["À huit heures, il ouvre le balcon.", "Às oito, ele abre a porta da sacada."], ["Une voix crie : “Bonjour, chéri !”", "Uma voz grita: “Bom dia, querido!”"]] },
-      { "f": [["La voisine d'en face est très polie.", "A vizinha da frente é muito educada."], ["Alors il répond : “Bonjour, madame !”", "Então ele responde: “Bom dia, senhora!”"], ["La voix dit : “Ça va ?”", "A voz diz: “Tudo bem?”"], ["“Très bien, merci. Et vous ?”", "“Tudo ótimo, obrigado. E a senhora?”"], ["La voix dit encore : “Bonjour, chéri !”", "A voz repete: “Bom dia, querido!”"]] },
-      { "f": [["C'est un peu bizarre, mais sympathique.", "É meio esquisito, mas simpático."], ["Dimanche, la voisine sort sur son balcon.", "No domingo, a vizinha sai na sacada dela."], ["Sur son épaule, il y a un perroquet.", "No ombro dela tem um papagaio."], ["Le perroquet dit : “Au revoir, chéri !”", "O papagaio diz: “Tchau, querido!”"]] }
-    ],
-    "palavras": [{ "t": "voix", "pt": "voz" }, { "t": "d'en face", "pt": "da frente" }, { "t": "épaule", "pt": "ombro" }, { "t": "perroquet", "pt": "papagaio" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que acontece toda manhã?", "o": ["Uma voz dá bom-dia ao Mathieu", "A vizinha toca a campainha", "O Mathieu liga para uma amiga"], "c": 0, "onde": 2 },
-      { "tipo": "detalhe", "q": "Quando o Mathieu vê o que há do outro lado?", "o": ["Às oito da manhã", "No sábado à noite", "No domingo"], "c": 2, "onde": 9 },
-      { "tipo": "conclusao", "q": "Com quem ele conversava de manhã?", "o": ["Com a vizinha da frente", "Com um papagaio", "Com o marido da vizinha"], "c": 1, "onde": 10 }
+  "paragrafos": [
+   {
+    "q": "Nadège",
+    "f": [
+     [
+      "Entre ! Voici le salon.",
+      "Entra! Aqui é a sala."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-01", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "dialogo",
-    "titulo": "Le studio de Rosalie", "titulo_pt": "O estúdio da Rosalie", "lugar": "Rennes", "nomes": ["Rosalie"],
-    "vozes": { "Rosalie": "f", "maman": "f" },
-    "paragrafos": [
-      { "q": "maman", "f": [["Alors, ton studio, il est comment ?", "E aí, como é o seu estúdio?"]] },
-      { "q": "Rosalie", "f": [["Il est petit, mais très clair.", "É pequeno, mas bem claro."], ["J'habite près de la gare.", "Eu moro perto da estação de trem."]] },
-      { "q": "maman", "f": [["Il y a une cuisine ?", "Tem cozinha?"]] },
-      { "q": "Rosalie", "f": [["Il y a un coin cuisine.", "Tem um cantinho de cozinha."], ["Deux plaques et un petit frigo.", "Duas bocas elétricas e uma geladeirinha."]] },
-      { "q": "maman", "f": [["Et une salle de bains ?", "E banheiro?"]] },
-      { "q": "Rosalie", "f": [["Oui, avec une douche.", "Tem, com chuveiro."], ["La porte touche les toilettes.", "A porta bate no vaso."]] },
-      { "q": "maman", "f": [["Et ton lit, il est où ?", "E a sua cama, fica onde?"]] },
-      { "q": "Rosalie", "f": [["Au-dessus de la cuisine, avec une échelle.", "Em cima da cozinha, com uma escadinha."]] },
-      { "q": "maman", "f": [["Alors tu dors dans la soupe !", "Então você dorme dentro da sopa!"]] },
-      { "q": "Rosalie", "f": [["Mais non, maman.", "Que nada, mãe."], ["Je dors dans les crêpes.", "Eu durmo dentro dos crepes."]] }
-    ],
-    "palavras": [{ "t": "gare", "pt": "estação" }, { "t": "coin", "pt": "cantinho" }, { "t": "douche", "pt": "chuveiro" }, { "t": "échelle", "pt": "escada de mão" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Sobre o que as duas falam?", "o": ["Sobre uma viagem de trem", "Sobre a casa nova da Rosalie", "Sobre um jantar em família"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "Onde fica a cama?", "o": ["Atrás da porta do banheiro", "Ao lado da geladeira", "Em cima da cozinha"], "c": 2, "onde": 10 },
-      { "tipo": "conclusao", "q": "O que a última fala sugere?", "o": ["O cheiro dos crepes sobe até a cama", "A Rosalie não sabe fazer sopa", "A cama fica dentro da geladeira"], "c": 0, "onde": 13 }
+   },
+   {
+    "q": "Simon",
+    "f": [
+     [
+      "Il est grand, ce salon.",
+      "É grande, essa sala."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-02", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "dialogo",
-    "titulo": "La maison introuvable", "titulo_pt": "A casa que ninguém acha", "lugar": "Besançon", "nomes": ["Stéphane"],
-    "vozes": { "Stéphane": "m", "livreuse": "f" },
-    "paragrafos": [
-      { "q": "livreuse", "f": [["Allô ? J'ai votre pizza.", "Alô? Estou com a sua pizza."], ["Où est votre maison ?", "Cadê a sua casa?"]] },
-      { "q": "Stéphane", "f": [["J'habite à côté d'une boulangerie.", "Moro do lado de uma padaria."]] },
-      { "q": "livreuse", "f": [["Il y a trois boulangeries ici !", "Tem três padarias aqui!"]] },
-      { "q": "Stéphane", "f": [["La boulangerie avec la porte bleue.", "A padaria de porta azul."], ["En face, il y a une pharmacie.", "Na frente tem uma farmácia."]] },
-      { "q": "livreuse", "f": [["D'accord. Je vois la pharmacie.", "Certo. Estou vendo a farmácia."], ["Et après ?", "E depois?"]] },
-      { "q": "Stéphane", "f": [["Prenez la petite rue à droite.", "Pegue a ruazinha à direita."], ["C'est la maison derrière le grand arbre.", "É a casa atrás da árvore grande."]] },
-      { "q": "livreuse", "f": [["Il y a une fenêtre allumée.", "Tem uma janela acesa."], ["Je vois un monsieur en pyjama.", "Estou vendo um senhor de pijama."], ["Il mange des chips et il regarde dehors.", "Ele está comendo batatinha e olhando pra fora."]] },
-      { "q": "Stéphane", "f": [["Ne riez pas : c'est moi !", "Não ri não: sou eu!"]] }
-    ],
-    "palavras": [{ "t": "boulangerie", "pt": "padaria" }, { "t": "en face", "pt": "em frente" }, { "t": "derrière", "pt": "atrás de" }, { "t": "allumée", "pt": "acesa" }, { "t": "dehors", "pt": "para fora" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Por que a entregadora liga?", "o": ["Ela não acha a casa", "Ela perdeu a pizza", "Ela quer o pagamento"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que há na frente da padaria de porta azul?", "o": ["Uma árvore grande", "Uma farmácia", "Outra padaria"], "c": 1, "onde": 5 },
-      { "tipo": "conclusao", "q": "Quem é o senhor de pijama?", "o": ["Um vizinho da farmácia", "O padeiro da porta azul", "O próprio cliente"], "c": 2, "onde": 13 }
+   },
+   {
+    "q": "Nadège",
+    "f": [
+     [
+      "À gauche, il y a la cuisine.",
+      "À esquerda fica a cozinha."
+     ],
+     [
+      "Au fond, la salle de bains.",
+      "No fundo, o banheiro."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-03", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "dialogo",
-    "titulo": "La visite de la coloc", "titulo_pt": "A visita à república", "lugar": "Liège", "nomes": ["Nadège", "Simon"],
-    "vozes": { "Nadège": "f", "Simon": "m" },
-    "paragrafos": [
-      { "q": "Nadège", "f": [["Entre ! Voici le salon.", "Entra! Aqui é a sala."]] },
-      { "q": "Simon", "f": [["Il est grand, ce salon.", "É grande, essa sala."]] },
-      { "q": "Nadège", "f": [["À gauche, il y a la cuisine.", "À esquerda fica a cozinha."], ["Au fond, la salle de bains.", "No fundo, o banheiro."]] },
-      { "q": "Simon", "f": [["Et ma chambre ?", "E o meu quarto?"]] },
-      { "q": "Nadège", "f": [["Ici, au bout du couloir.", "Aqui, no fim do corredor."], ["Il y a un lit et un bureau.", "Tem uma cama e uma escrivaninha."]] },
-      { "q": "Simon", "f": [["La fenêtre est toute petite...", "A janela é bem pequenininha..."], ["Et la troisième porte, c'est quoi ?", "E a terceira porta, o que é?"]] },
-      { "q": "Nadège", "f": [["C'est la chambre de Pistache.", "É o quarto do Pistache."]] },
-      { "q": "Simon", "f": [["Qui est Pistache ?", "Quem é Pistache?"]] },
-      { "f": [["Nadège ouvre la porte.", "A Nadège abre a porta."], ["Un gros chat dort sur un coussin.", "Um gatão está dormindo numa almofada."]] },
-      { "q": "Simon", "f": [["Il paie un loyer ?", "Ele paga aluguel?"]] },
-      { "q": "Nadège", "f": [["Non, mais il a la grande fenêtre.", "Não, mas a janela grande é dele."]] }
-    ],
-    "palavras": [{ "t": "au fond", "pt": "no fundo" }, { "t": "couloir", "pt": "corredor" }, { "t": "coussin", "pt": "almofada" }, { "t": "loyer", "pt": "aluguel" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o Simon está fazendo?", "o": ["Comprando um apartamento", "Conhecendo um quarto para morar", "Entregando um móvel pesado"], "c": 1, "onde": 6 },
-      { "tipo": "detalhe", "q": "O que tem no quarto oferecido ao Simon?", "o": ["Cama e escrivaninha", "Uma almofada grande", "Uma janela enorme"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Quem ficou com o melhor do apartamento?", "o": ["A Nadège, com a sala", "O Simon, com o quarto silencioso", "O gato, que nem paga"], "c": 2, "onde": 14 }
+   },
+   {
+    "q": "Simon",
+    "f": [
+     [
+      "Et ma chambre ?",
+      "E o meu quarto?"
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-04", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "cena",
-    "titulo": "Au-dessus du four", "titulo_pt": "Em cima do forno", "lugar": "Aurillac", "nomes": ["Anselme"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Anselme habite dans le centre d'Aurillac.", "O Anselme mora no centro de Aurillac."], ["Son appartement est au-dessus d'une boulangerie.", "O apartamento dele fica em cima de uma padaria."], ["Il y a une chambre et une cuisine.", "Tem um quarto e uma cozinha."], ["Le plancher est toujours chaud.", "O chão está sempre quente."]] },
-      { "f": [["En hiver, il fait très froid dehors.", "No inverno faz muito frio lá fora."], ["Mais Anselme marche pieds nus chez lui.", "Mas o Anselme anda descalço em casa."], ["Il ne met pas le chauffage.", "Ele não liga o aquecedor."]] },
-      { "f": [["À quatre heures, le boulanger commence.", "Às quatro, o padeiro começa."], ["Ça sent le pain dans la chambre.", "O quarto fica com cheiro de pão."], ["Anselme ouvre un œil.", "O Anselme abre um olho."], ["Il a faim, mais le magasin est fermé.", "Ele fica com fome, mas a loja está fechada."]] },
-      { "f": [["À sept heures, il descend en pantoufles.", "Às sete, ele desce de chinelo."], ["Il n'a pas de réveil.", "Ele não tem despertador."], ["Il a des croissants.", "Ele tem croissants."]] }
-    ],
-    "palavras": [{ "t": "plancher", "pt": "assoalho" }, { "t": "chauffage", "pt": "aquecimento" }, { "t": "pantoufles", "pt": "pantufas" }, { "t": "réveil", "pt": "despertador" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "Onde fica o apartamento do Anselme?", "o": ["Ao lado de um mercado", "Em cima de uma padaria", "Embaixo de um restaurante"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que acontece às quatro da manhã?", "o": ["O padeiro começa a trabalhar", "O aquecedor liga sozinho", "A loja abre as portas"], "c": 0, "onde": 7 },
-      { "tipo": "conclusao", "q": "Por que o Anselme não liga o aquecedor?", "o": ["Ele sai de casa muito cedo", "O inverno da cidade é suave", "O calor da padaria esquenta o chão"], "c": 2, "onde": 3 }
+   },
+   {
+    "q": "Nadège",
+    "f": [
+     [
+      "Ici, au bout du couloir.",
+      "Aqui, no fim do corredor."
+     ],
+     [
+      "Il y a un lit et un bureau.",
+      "Tem uma cama e uma escrivaninha."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-05", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "relato",
-    "titulo": "Vue sur les Pyrénées", "titulo_pt": "Vista para os Pireneus", "lugar": "Pau", "nomes": ["Joséphine"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Je m'appelle Joséphine et j'habite à Pau.", "Eu me chamo Joséphine e moro em Pau."], ["L'annonce dit : “Vue sur les Pyrénées.”", "O anúncio diz: “Vista para os Pireneus.”"], ["Mon appartement est au deuxième étage.", "Meu apartamento fica no segundo andar."]] },
-      { "f": [["Dans le salon, je vois un parking.", "Da sala, eu vejo um estacionamento."], ["Dans la chambre, je vois un mur.", "Do quarto, eu vejo um muro."], ["Dans la cuisine, il n'y a pas de fenêtre.", "Na cozinha não tem janela."]] },
-      { "f": [["Où sont les montagnes ?", "Cadê as montanhas?"], ["La voisine connaît le secret.", "A vizinha sabe o segredo."], ["“Allez dans la salle de bains.", "“Vá ao banheiro."], ["Prenez une chaise et montez dessus.”", "Pegue uma cadeira e suba nela.”"]] },
-      { "f": [["Je monte sur la chaise.", "Eu subo na cadeira."], ["Entre deux toits, il y a un petit triangle blanc.", "Entre dois telhados tem um triangulozinho branco."], ["C'est la neige !", "É a neve!"], ["Maintenant, je prends mon café debout.", "Agora eu tomo meu café em pé."]] }
-    ],
-    "palavras": [{ "t": "annonce", "pt": "anúncio" }, { "t": "mur", "pt": "muro" }, { "t": "toits", "pt": "telhados" }, { "t": "debout", "pt": "em pé" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que a Joséphine procura em casa?", "o": ["A vista prometida no anúncio", "Uma cadeira para a cozinha", "Uma vaga no estacionamento"], "c": 0, "onde": 1 },
-      { "tipo": "detalhe", "q": "O que ela vê da sala?", "o": ["Um muro alto", "Dois telhados", "Um estacionamento"], "c": 2, "onde": 3 },
-      { "tipo": "conclusao", "q": "O anúncio dizia a verdade?", "o": ["Não, dali não se vê montanha nenhuma", "Sim, mas só um pedacinho e com esforço", "Sim, de todas as janelas da casa"], "c": 1, "onde": 11 }
+   },
+   {
+    "q": "Simon",
+    "f": [
+     [
+      "La fenêtre est toute petite...",
+      "A janela é bem pequenininha..."
+     ],
+     [
+      "Et la troisième porte, c'est quoi ?",
+      "E a terceira porta, o que é?"
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-06", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "mensagem",
-    "titulo": "Pour venir chez moi", "titulo_pt": "Como chegar lá em casa", "lugar": "Dunkerque", "nomes": ["Oscar", "Bruno", "Abel"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Salut Bruno !", "Oi, Bruno!"], ["Voici le chemin pour samedi.", "Aqui vai o caminho para sábado."]] },
-      { "f": [["De la gare, prends le bus vers la plage.", "Da estação, pegue o ônibus para a praia."], ["Il est gratuit à Dunkerque !", "Em Dunkerque ele é de graça!"], ["Descends devant l'école.", "Desça na frente da escola."], ["Ma rue est juste après la boulangerie.", "Minha rua é logo depois da padaria."]] },
-      { "f": [["J'habite dans une maison en briques rouges.", "Moro numa casa de tijolinho vermelho."], ["Il y a un vélo devant.", "Tem uma bicicleta na frente."], ["La porte est bleue, pas verte.", "A porta é azul, não verde."], ["La porte verte, c'est chez monsieur Abel.", "A porta verde é a casa do seu Abel."], ["Il est très gentil, mais il n'a pas de canapé.", "Ele é muito gentil, mas não tem sofá."]] },
-      { "f": [["Prends un gros pull : il y a du vent.", "Traz uma blusa grossa: está ventando."], ["À samedi !", "Até sábado!"], ["Oscar", "Oscar"]] }
-    ],
-    "palavras": [{ "t": "plage", "pt": "praia" }, { "t": "briques", "pt": "tijolos" }, { "t": "vélo", "pt": "bicicleta" }, { "t": "canapé", "pt": "sofá" }, { "t": "pull", "pt": "blusa de frio" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o Oscar explica ao Bruno?", "o": ["Como alugar uma casa na praia", "Como chegar à casa dele", "Como comprar passagem de trem"], "c": 1, "onde": 1 },
-      { "tipo": "detalhe", "q": "Onde o Bruno deve descer do ônibus?", "o": ["Perto da praia", "Ao lado da padaria", "Na frente da escola"], "c": 2, "onde": 4 },
-      { "tipo": "conclusao", "q": "O que o Bruno perde se errar de porta?", "o": ["Um sofá para descansar", "A carona de bicicleta", "O ônibus de graça"], "c": 0, "onde": 10 }
+   },
+   {
+    "q": "Nadège",
+    "f": [
+     [
+      "C'est la chambre de Pistache.",
+      "É o quarto do Pistache."
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-07", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "anuncio",
-    "titulo": "Chambre avec musique", "titulo_pt": "Quarto com música", "lugar": "Lyon", "nomes": [],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["À louer : une chambre à Lyon.", "Aluga-se: um quarto em Lyon."], ["Quartier de la Croix-Rousse, près du marché.", "Bairro da Croix-Rousse, perto da feira."], ["Cinquième étage sans ascenseur.", "Quinto andar sem elevador."]] },
-      { "f": [["La chambre est grande, avec un haut plafond.", "O quarto é grande e tem o pé-direito alto."], ["Il y a une armoire et un lit.", "Tem um guarda-roupa e uma cama."], ["La cuisine est pour trois personnes.", "A cozinha é dividida por três pessoas."], ["Le métro est à deux minutes.", "O metrô fica a dois minutos."], ["Le loyer est de 450 euros.", "O aluguel é de 450 euros."]] },
-      { "f": [["Attention, les voisins aiment la musique.", "Atenção: os vizinhos gostam de música."], ["La dame du quatrième a un piano.", "A senhora do quarto andar tem um piano."], ["Elle joue très bien.", "Ela toca muito bem."], ["Le monsieur du sixième a un accordéon.", "O senhor do sexto tem um acordeão."], ["Il apprend encore.", "Ele ainda está aprendendo."], ["Venez écouter avant de dire oui !", "Venha ouvir antes de dizer sim!"]] }
-    ],
-    "palavras": [{ "t": "À louer", "pt": "aluga-se" }, { "t": "marché", "pt": "feira" }, { "t": "armoire", "pt": "guarda-roupa" }, { "t": "accordéon", "pt": "sanfona" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que está sendo anunciado?", "o": ["Um piano usado", "Um quarto para alugar", "Aulas de acordeão"], "c": 1, "onde": 0 },
-      { "tipo": "detalhe", "q": "O que há dentro do quarto?", "o": ["Uma cama e um guarda-roupa", "Um piano e uma cama", "Uma cozinha e um armário"], "c": 0, "onde": 4 },
-      { "tipo": "conclusao", "q": "Que vizinho pode incomodar mais?", "o": ["A senhora, porque mora embaixo", "O pessoal da feira, porque é perto", "O do sexto, porque ainda não toca bem"], "c": 2, "onde": 12 }
+   },
+   {
+    "q": "Simon",
+    "f": [
+     [
+      "Qui est Pistache ?",
+      "Quem é Pistache?"
+     ]
     ]
-  },
-  {
-    "id": "onde-moro-a1-08", "nivel": "A1", "tema": "casa", "capacidade": "onde-moro", "genero": "descricao",
-    "titulo": "Le mur blanc", "titulo_pt": "A parede branca", "lugar": "Besançon", "nomes": ["Ghislaine"],
-    "vozes": {},
-    "paragrafos": [
-      { "f": [["Ghislaine habite dans un quartier calme de Besançon.", "A Ghislaine mora num bairro calmo de Besançon."], ["Il y a une petite épicerie et un arrêt de bus.", "Tem uma mercearia e um ponto de ônibus."], ["Il n'y a pas de cinéma.", "Cinema não tem."]] },
-      { "f": [["Mais derrière les immeubles, il y a un grand mur blanc.", "Mas atrás dos prédios tem um paredão branco."], ["En été, un voisin apporte un projecteur.", "No verão, um vizinho leva um projetor."], ["À dix heures du soir, le film commence.", "Às dez da noite, o filme começa."]] },
-      { "f": [["Les gens descendent avec des chaises et des coussins.", "O pessoal desce com cadeiras e almofadas."], ["Une famille apporte de la soupe froide.", "Uma família leva sopa fria."], ["Ghislaine, elle, ne descend pas.", "Já a Ghislaine não desce."], ["Son balcon est juste en face du mur.", "A sacada dela dá bem de frente para a parede."], ["Elle a la meilleure place, en chemise de nuit.", "O melhor lugar é dela, de camisola."]] }
-    ],
-    "palavras": [{ "t": "épicerie", "pt": "mercearia" }, { "t": "arrêt", "pt": "ponto" }, { "t": "apporte", "pt": "leva" }, { "t": "chemise de nuit", "pt": "camisola" }],
-    "perguntas": [
-      { "tipo": "assunto", "q": "O que o bairro faz no verão?", "o": ["Vai ao cinema do centro", "Vê filme numa parede", "Pinta os prédios de branco"], "c": 1, "onde": 5 },
-      { "tipo": "detalhe", "q": "A que horas começa o filme?", "o": ["Às oito da noite", "Às nove da noite", "Às dez da noite"], "c": 2, "onde": 5 },
-      { "tipo": "conclusao", "q": "Por que a Ghislaine não desce?", "o": ["Ela vê tudo da sacada", "Ela não gosta dos vizinhos", "Ela não tem cadeira"], "c": 0, "onde": 9 }
+   },
+   {
+    "f": [
+     [
+      "Nadège ouvre la porte.",
+      "A Nadège abre a porta."
+     ],
+     [
+      "Un gros chat dort sur un coussin.",
+      "Um gatão está dormindo numa almofada."
+     ]
     ]
-  }
+   },
+   {
+    "q": "Simon",
+    "f": [
+     [
+      "Il paie un loyer ?",
+      "Ele paga aluguel?"
+     ]
+    ]
+   },
+   {
+    "q": "Nadège",
+    "f": [
+     [
+      "Non, mais il a la grande fenêtre.",
+      "Não, mas a janela grande é dele."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "au fond",
+    "pt": "no fundo"
+   },
+   {
+    "t": "couloir",
+    "pt": "corredor"
+   },
+   {
+    "t": "coussin",
+    "pt": "almofada"
+   },
+   {
+    "t": "loyer",
+    "pt": "aluguel"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Simon está fazendo?",
+    "o": [
+     "Comprando um apartamento",
+     "Conhecendo um quarto para morar",
+     "Entregando um móvel pesado"
+    ],
+    "c": 1,
+    "onde": 4
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que tem no quarto oferecido ao Simon?",
+    "o": [
+     "Cama e escrivaninha",
+     "Uma almofada grande",
+     "Uma janela enorme"
+    ],
+    "c": 0,
+    "onde": 6
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Quem ficou com o melhor do apartamento?",
+    "o": [
+     "A Nadège, com a sala",
+     "O Simon, com o quarto silencioso",
+     "O gato, que nem paga"
+    ],
+    "c": 2,
+    "onde": 14
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-04",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "cena",
+  "titulo": "Au-dessus du four",
+  "titulo_pt": "Em cima do forno",
+  "lugar": "Aurillac",
+  "nomes": [
+   "Anselme"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Anselme habite dans le centre d'Aurillac.",
+      "O Anselme mora no centro de Aurillac."
+     ],
+     [
+      "Son appartement est au-dessus d'une boulangerie.",
+      "O apartamento dele fica em cima de uma padaria."
+     ],
+     [
+      "Il y a une chambre et une cuisine.",
+      "Tem um quarto e uma cozinha."
+     ],
+     [
+      "Le plancher est toujours chaud.",
+      "O chão está sempre quente."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "En hiver, il fait très froid dehors.",
+      "No inverno faz muito frio lá fora."
+     ],
+     [
+      "Mais Anselme marche pieds nus chez lui.",
+      "Mas o Anselme anda descalço em casa."
+     ],
+     [
+      "Il ne met pas le chauffage.",
+      "Ele não liga o aquecedor."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "À quatre heures, le boulanger commence.",
+      "Às quatro, o padeiro começa."
+     ],
+     [
+      "Ça sent le pain dans la chambre.",
+      "O quarto fica com cheiro de pão."
+     ],
+     [
+      "Anselme ouvre un œil.",
+      "O Anselme abre um olho."
+     ],
+     [
+      "Il a faim, mais le magasin est fermé.",
+      "Ele fica com fome, mas a loja está fechada."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "À sept heures, il descend en pantoufles.",
+      "Às sete, ele desce de chinelo."
+     ],
+     [
+      "Il n'a pas de réveil.",
+      "Ele não tem despertador."
+     ],
+     [
+      "Il a des croissants.",
+      "Ele tem croissants."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "plancher",
+    "pt": "assoalho"
+   },
+   {
+    "t": "chauffage",
+    "pt": "aquecimento"
+   },
+   {
+    "t": "pieds nus",
+    "pt": "descalço"
+   },
+   {
+    "t": "réveil",
+    "pt": "despertador"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "Onde fica o apartamento do Anselme?",
+    "o": [
+     "Ao lado de um mercado",
+     "Em cima de uma padaria",
+     "Embaixo de um restaurante"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que acontece às quatro da manhã?",
+    "o": [
+     "O padeiro começa a trabalhar",
+     "O aquecedor liga sozinho",
+     "A loja abre as portas"
+    ],
+    "c": 0,
+    "onde": 7
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que o Anselme não liga o aquecedor?",
+    "o": [
+     "Ele sai de casa muito cedo",
+     "O inverno da cidade é suave",
+     "O calor da padaria esquenta o chão"
+    ],
+    "c": 2,
+    "onde": 3
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-05",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "relato",
+  "titulo": "Vue sur les Pyrénées",
+  "titulo_pt": "Vista para os Pireneus",
+  "lugar": "Pau",
+  "nomes": [
+   "Joséphine"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Je m'appelle Joséphine et j'habite à Pau.",
+      "Eu me chamo Joséphine e moro em Pau."
+     ],
+     [
+      "L'annonce dit : “Vue sur les Pyrénées.”",
+      "O anúncio diz: “Vista para os Pireneus.”"
+     ],
+     [
+      "Mon appartement est au deuxième étage.",
+      "Meu apartamento fica no segundo andar."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Du salon, je vois un parking.",
+      "Da sala, eu vejo um estacionamento."
+     ],
+     [
+      "De la chambre, je vois un mur.",
+      "Do quarto, eu vejo um muro."
+     ],
+     [
+      "Dans la cuisine, il n'y a pas de fenêtre.",
+      "Na cozinha não tem janela."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Où sont les montagnes ?",
+      "Cadê as montanhas?"
+     ],
+     [
+      "La voisine connaît le secret.",
+      "A vizinha sabe o segredo."
+     ],
+     [
+      "“Allez dans la salle de bains.",
+      "“Vá ao banheiro."
+     ],
+     [
+      "Prenez une chaise et montez dessus.”",
+      "Pegue uma cadeira e suba nela.”"
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Je monte sur la chaise.",
+      "Eu subo na cadeira."
+     ],
+     [
+      "Entre deux toits, il y a un petit triangle blanc.",
+      "Entre dois telhados tem um triangulozinho branco."
+     ],
+     [
+      "C'est la neige !",
+      "É a neve!"
+     ],
+     [
+      "Maintenant, je prends mon café debout.",
+      "Agora eu tomo meu café em pé."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "annonce",
+    "pt": "anúncio"
+   },
+   {
+    "t": "chaise",
+    "pt": "cadeira"
+   },
+   {
+    "t": "toits",
+    "pt": "telhados"
+   },
+   {
+    "t": "debout",
+    "pt": "em pé"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que a Joséphine procura em casa?",
+    "o": [
+     "A vista prometida no anúncio",
+     "Uma cadeira para a cozinha",
+     "Uma vaga no estacionamento"
+    ],
+    "c": 0,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que ela vê da sala?",
+    "o": [
+     "Um muro alto",
+     "Dois telhados",
+     "Um estacionamento"
+    ],
+    "c": 2,
+    "onde": 3
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O anúncio dizia a verdade?",
+    "o": [
+     "Não, dali não se vê montanha nenhuma",
+     "Sim, mas só um pedacinho e com esforço",
+     "Sim, de todas as janelas da casa"
+    ],
+    "c": 1,
+    "onde": 11
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-06",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "mensagem",
+  "titulo": "Pour venir chez moi",
+  "titulo_pt": "Como chegar lá em casa",
+  "lugar": "Dunkerque",
+  "nomes": [
+   "Oscar",
+   "Bruno",
+   "Abel"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Salut Bruno !",
+      "Oi, Bruno!"
+     ],
+     [
+      "Voici le chemin pour samedi.",
+      "Aqui vai o caminho para sábado."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "De la gare, prends le bus vers la plage.",
+      "Da estação, pegue o ônibus para a praia."
+     ],
+     [
+      "Il est gratuit à Dunkerque !",
+      "Em Dunkerque ele é de graça!"
+     ],
+     [
+      "Descends devant l'école.",
+      "Desça na frente da escola."
+     ],
+     [
+      "Ma rue est juste après la boulangerie.",
+      "Minha rua é logo depois da padaria."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "J'habite dans une maison en briques rouges.",
+      "Moro numa casa de tijolinho vermelho."
+     ],
+     [
+      "Il y a un vélo devant.",
+      "Tem uma bicicleta na frente."
+     ],
+     [
+      "La porte est bleue, pas verte.",
+      "A porta é azul, não verde."
+     ],
+     [
+      "La porte verte, c'est chez monsieur Abel.",
+      "A porta verde é a casa do seu Abel."
+     ],
+     [
+      "Il est très gentil, mais il n'a pas de canapé.",
+      "Ele é muito gentil, mas não tem sofá."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Prends un gros pull : il y a du vent.",
+      "Traz uma blusa grossa: está ventando."
+     ],
+     [
+      "À samedi !",
+      "Até sábado!"
+     ],
+     [
+      "Oscar",
+      "Oscar"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "plage",
+    "pt": "praia"
+   },
+   {
+    "t": "briques",
+    "pt": "tijolos"
+   },
+   {
+    "t": "vélo",
+    "pt": "bicicleta"
+   },
+   {
+    "t": "canapé",
+    "pt": "sofá"
+   },
+   {
+    "t": "pull",
+    "pt": "blusa de frio"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o Oscar explica ao Bruno?",
+    "o": [
+     "Como alugar uma casa na praia",
+     "Como chegar à casa dele",
+     "Como comprar passagem de trem"
+    ],
+    "c": 1,
+    "onde": 1
+   },
+   {
+    "tipo": "detalhe",
+    "q": "Onde o Bruno deve descer do ônibus?",
+    "o": [
+     "Perto da praia",
+     "Ao lado da padaria",
+     "Na frente da escola"
+    ],
+    "c": 2,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "O que o Bruno perde se errar de porta?",
+    "o": [
+     "Um sofá para descansar",
+     "A carona de bicicleta",
+     "O ônibus de graça"
+    ],
+    "c": 0,
+    "onde": 10
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-07",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "anuncio",
+  "titulo": "Chambre avec musique",
+  "titulo_pt": "Quarto com música",
+  "lugar": "Lyon",
+  "nomes": [],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "À louer : une chambre à Lyon.",
+      "Aluga-se: um quarto em Lyon."
+     ],
+     [
+      "Quartier de la Croix-Rousse, près du marché.",
+      "Bairro da Croix-Rousse, perto da feira."
+     ],
+     [
+      "Cinquième étage sans ascenseur.",
+      "Quinto andar sem elevador."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "La chambre est grande, avec un haut plafond.",
+      "O quarto é grande e tem o pé-direito alto."
+     ],
+     [
+      "Il y a une armoire et un lit.",
+      "Tem um guarda-roupa e uma cama."
+     ],
+     [
+      "La cuisine est pour trois personnes.",
+      "A cozinha é dividida por três pessoas."
+     ],
+     [
+      "Le métro est à deux minutes.",
+      "O metrô fica a dois minutos."
+     ],
+     [
+      "Le loyer est de 450 euros.",
+      "O aluguel é de 450 euros."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Attention, les voisins aiment la musique.",
+      "Atenção: os vizinhos gostam de música."
+     ],
+     [
+      "La dame du quatrième a un piano.",
+      "A senhora do quarto andar tem um piano."
+     ],
+     [
+      "Elle joue très bien.",
+      "Ela toca muito bem."
+     ],
+     [
+      "Le monsieur du sixième a un accordéon.",
+      "O senhor do sexto tem um acordeão."
+     ],
+     [
+      "Il apprend encore.",
+      "Ele ainda está aprendendo."
+     ],
+     [
+      "Venez écouter avant de dire oui !",
+      "Venha ouvir antes de dizer sim!"
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "À louer",
+    "pt": "aluga-se"
+   },
+   {
+    "t": "marché",
+    "pt": "feira"
+   },
+   {
+    "t": "armoire",
+    "pt": "guarda-roupa"
+   },
+   {
+    "t": "plafond",
+    "pt": "teto"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que está sendo anunciado?",
+    "o": [
+     "Um piano usado",
+     "Um quarto para alugar",
+     "Aulas de acordeão"
+    ],
+    "c": 1,
+    "onde": 0
+   },
+   {
+    "tipo": "detalhe",
+    "q": "O que há dentro do quarto?",
+    "o": [
+     "Uma cama e um guarda-roupa",
+     "Um piano e uma cama",
+     "Uma cozinha e um armário"
+    ],
+    "c": 0,
+    "onde": 4
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Que vizinho pode incomodar mais?",
+    "o": [
+     "A senhora, porque mora embaixo",
+     "O pessoal da feira, porque é perto",
+     "O do sexto, porque ainda não toca bem"
+    ],
+    "c": 2,
+    "onde": 12
+   }
+  ]
+ },
+ {
+  "id": "onde-moro-a1-08",
+  "nivel": "A1",
+  "tema": "casa",
+  "capacidade": "onde-moro",
+  "genero": "descricao",
+  "titulo": "Le mur blanc",
+  "titulo_pt": "A parede branca",
+  "lugar": "Besançon",
+  "nomes": [
+   "Ghislaine"
+  ],
+  "vozes": {},
+  "paragrafos": [
+   {
+    "f": [
+     [
+      "Ghislaine habite dans un quartier calme de Besançon.",
+      "A Ghislaine mora num bairro calmo de Besançon."
+     ],
+     [
+      "Il y a une petite épicerie et un arrêt de bus.",
+      "Tem uma mercearia e um ponto de ônibus."
+     ],
+     [
+      "Il n'y a pas de cinéma.",
+      "Cinema não tem."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Mais derrière les immeubles, il y a un grand mur blanc.",
+      "Mas atrás dos prédios tem um paredão branco."
+     ],
+     [
+      "En été, un voisin apporte un projecteur.",
+      "No verão, um vizinho leva um projetor."
+     ],
+     [
+      "À dix heures du soir, le film commence.",
+      "Às dez da noite, o filme começa."
+     ]
+    ]
+   },
+   {
+    "f": [
+     [
+      "Les gens descendent avec des chaises et des coussins.",
+      "O pessoal desce com cadeiras e almofadas."
+     ],
+     [
+      "Une famille apporte de la soupe froide.",
+      "Uma família leva sopa fria."
+     ],
+     [
+      "Ghislaine, elle, ne descend pas.",
+      "Já a Ghislaine não desce."
+     ],
+     [
+      "Son balcon est juste en face du mur.",
+      "A sacada dela dá bem de frente para a parede."
+     ],
+     [
+      "Elle a la meilleure place, en chemise de nuit.",
+      "O melhor lugar é dela, de camisola."
+     ]
+    ]
+   }
+  ],
+  "palavras": [
+   {
+    "t": "épicerie",
+    "pt": "mercearia"
+   },
+   {
+    "t": "arrêt",
+    "pt": "ponto"
+   },
+   {
+    "t": "apporte",
+    "pt": "leva"
+   },
+   {
+    "t": "chemise de nuit",
+    "pt": "camisola"
+   }
+  ],
+  "perguntas": [
+   {
+    "tipo": "assunto",
+    "q": "O que o bairro faz no verão?",
+    "o": [
+     "Vai ao cinema do centro",
+     "Vê filme numa parede",
+     "Pinta os prédios de branco"
+    ],
+    "c": 1,
+    "onde": 5
+   },
+   {
+    "tipo": "detalhe",
+    "q": "A que horas começa o filme?",
+    "o": [
+     "Às oito da noite",
+     "Às nove da noite",
+     "Às dez da noite"
+    ],
+    "c": 2,
+    "onde": 5
+   },
+   {
+    "tipo": "conclusao",
+    "q": "Por que a Ghislaine não desce?",
+    "o": [
+     "Ela vê tudo da sacada",
+     "Ela não gosta dos vizinhos",
+     "Ela não tem cadeira"
+    ],
+    "c": 0,
+    "onde": 9
+   }
+  ]
+ }
 ]

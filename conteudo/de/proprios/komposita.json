@@ -1,0 +1,610 @@
+{
+ "ex": "komposita",
+ "titulo": "Palavras montadas",
+ "exemplo": "Hand + Schuh = luva",
+ "motor": "tocar",
+ "frente": "estudar",
+ "como": "Toque onde uma parte acaba e a outra começa.",
+ "comoPor": {
+  "tocar": "Toque onde uma parte acaba e a outra começa.",
+  "escolha": "Junte as partes e escolha o sentido."
+ },
+ "itens": [
+  {
+   "id": "k9-01",
+   "nivel": "A1",
+   "palavra": "Handschuh",
+   "f": "Wo ist mein Handschuh?",
+   "partes": [
+    "Hand",
+    "s",
+    "chuh"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "a luva",
+   "e": "Hand, mão, e Schuh, sapato: o sapato da mão.",
+   "vaos": true
+  },
+  {
+   "id": "k9-02",
+   "nivel": "A1",
+   "palavra": "Krankenhaus",
+   "f": "Das Krankenhaus ist groß.",
+   "partes": [
+    "Kran",
+    "ken",
+    "haus"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o hospital",
+   "e": "Kranke, doentes, e Haus, casa: a casa dos doentes.",
+   "vaos": true
+  },
+  {
+   "id": "k9-03",
+   "nivel": "A1",
+   "palavra": "Kühlschrank",
+   "f": "Der Kühlschrank ist leer.",
+   "partes": [
+    "Kühl",
+    "sch",
+    "rank"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "a geladeira",
+   "e": "Kühl, fresco, e Schrank, armário: o armário que refresca.",
+   "vaos": true
+  },
+  {
+   "id": "k9-04",
+   "nivel": "A1",
+   "palavra": "Flughafen",
+   "f": "Der Flughafen ist weit weg.",
+   "partes": [
+    "Flug",
+    "ha",
+    "fen"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "o aeroporto",
+   "e": "Flug, voo, e Hafen, porto: o porto dos voos.",
+   "vaos": true
+  },
+  {
+   "id": "k9-05",
+   "nivel": "A1",
+   "palavra": "Bahnhof",
+   "f": "Der Bahnhof ist im Zentrum.",
+   "partes": [
+    "Bah",
+    "n",
+    "hof"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "a estação de trem",
+   "e": "Bahn, trem, e Hof, pátio: o pátio dos trens.",
+   "vaos": true
+  },
+  {
+   "id": "k9-06",
+   "nivel": "A1",
+   "palavra": "Geburtstag",
+   "f": "Wann ist dein Geburtstag?",
+   "partes": [
+    "Ge",
+    "burts",
+    "tag"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o aniversário",
+   "e": "Geburt, nascimento, e Tag, dia. O s só liga as duas.",
+   "vaos": true
+  },
+  {
+   "id": "k9-07",
+   "nivel": "A1",
+   "palavra": "Fahrrad",
+   "f": "Das Fahrrad ist neu.",
+   "partes": [
+    "Fahr",
+    "r",
+    "ad"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "a bicicleta",
+   "e": "Fahr, de fahren, andar, e Rad, roda. Cada parte guarda o seu r.",
+   "vaos": true
+  },
+  {
+   "id": "k9-08",
+   "nivel": "A1",
+   "palavra": "Wochenende",
+   "f": "Das Wochenende war schön.",
+   "partes": [
+    "Wo",
+    "chen",
+    "en",
+    "de"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o fim de semana",
+   "e": "Woche, semana, e Ende, fim. O n só liga as duas.",
+   "vaos": true
+  },
+  {
+   "id": "k9-09",
+   "nivel": "A1",
+   "palavra": "Apfelsaft",
+   "f": "Der Apfelsaft ist kalt.",
+   "partes": [
+    "Ap",
+    "fel",
+    "saft"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o suco de maçã",
+   "e": "Apfel, maçã, e Saft, suco: o que é vem por último.",
+   "vaos": true
+  },
+  {
+   "id": "k9-10",
+   "nivel": "A1",
+   "palavra": "Schlafzimmer",
+   "f": "Das Schlafzimmer ist klein.",
+   "partes": [
+    "Schlaf",
+    "zim",
+    "mer"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "o quarto",
+   "e": "Schlaf, sono, e Zimmer, cômodo: o cômodo do sono.",
+   "vaos": true
+  },
+  {
+   "id": "k9-11",
+   "nivel": "A1",
+   "palavra": "Hausaufgabe",
+   "f": "Die Hausaufgabe ist leicht.",
+   "partes": [
+    "Haus",
+    "aufga",
+    "be"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "a lição de casa",
+   "e": "Haus, casa, e Aufgabe, tarefa: a tarefa de casa.",
+   "vaos": true
+  },
+  {
+   "id": "k9-12",
+   "nivel": "A1",
+   "palavra": "Wörterbuch",
+   "f": "Das Wörterbuch hilft mir.",
+   "partes": [
+    "Wör",
+    "ter",
+    "buch"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o dicionário",
+   "e": "Wörter, palavras, e Buch, livro: o livro das palavras.",
+   "vaos": true
+  },
+  {
+   "id": "k9-13",
+   "nivel": "A2",
+   "palavra": "Regenschirm",
+   "f": "Der Regenschirm ist nass.",
+   "partes": [
+    "Re",
+    "gen",
+    "schirm"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o guarda-chuva",
+   "e": "Regen, chuva, e Schirm, a cobertura que protege dela.",
+   "vaos": true
+  },
+  {
+   "id": "k9-14",
+   "nivel": "A2",
+   "palavra": "Staubsauger",
+   "f": "Der Staubsauger ist laut.",
+   "partes": [
+    "Staub",
+    "sau",
+    "ger"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "o aspirador de pó",
+   "e": "Staub, pó, e Sauger, de saugen, sugar: o sugador de pó.",
+   "vaos": true
+  },
+  {
+   "id": "k9-15",
+   "nivel": "A2",
+   "palavra": "Zahnarzt",
+   "f": "Der Zahnarzt ist nett.",
+   "partes": [
+    "Zah",
+    "n",
+    "arzt"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o dentista",
+   "e": "Zahn, dente, e Arzt, médico: o médico dos dentes.",
+   "vaos": true
+  },
+  {
+   "id": "k9-16",
+   "nivel": "A2",
+   "palavra": "Blumentopf",
+   "f": "Der Blumentopf steht am Fenster.",
+   "partes": [
+    "Blu",
+    "men",
+    "to",
+    "pf"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o vaso de planta",
+   "e": "Blumen, flores, e Topf, panela ou pote: o pote das flores.",
+   "vaos": true
+  },
+  {
+   "id": "k9-17",
+   "nivel": "A2",
+   "palavra": "Straßenbahn",
+   "f": "Die Straßenbahn kommt gleich.",
+   "partes": [
+    "Stra",
+    "ßen",
+    "bahn"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o bonde",
+   "e": "Straße, rua, e Bahn, trem: o trem da rua. O n liga.",
+   "vaos": true
+  },
+  {
+   "id": "k9-18",
+   "nivel": "A2",
+   "palavra": "Kopfschmerzen",
+   "f": "Ich habe Kopfschmerzen.",
+   "partes": [
+    "Kopf",
+    "schmer",
+    "zen"
+   ],
+   "certas": [
+    0
+   ],
+   "pt": "a dor de cabeça",
+   "e": "Kopf, cabeça, e Schmerzen, dores: em alemão, vai no plural.",
+   "vaos": true
+  },
+  {
+   "id": "k9-19",
+   "nivel": "A2",
+   "palavra": "Führerschein",
+   "f": "Der Führerschein war teuer.",
+   "partes": [
+    "Füh",
+    "rer",
+    "schein"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "a carteira de motorista",
+   "e": "Führer, condutor, e Schein, documento: o documento de quem dirige.",
+   "vaos": true
+  },
+  {
+   "id": "k9-20",
+   "nivel": "A2",
+   "palavra": "Haustürschlüssel",
+   "f": "Der Haustürschlüssel ist weg.",
+   "partes": [
+    "Haus",
+    "tür",
+    "schlüs",
+    "sel"
+   ],
+   "certas": [
+    0,
+    1
+   ],
+   "pt": "a chave da porta de casa",
+   "e": "Haus, casa; Tür, porta; Schlüssel, chave. São três partes: dois cortes.",
+   "vaos": true
+  },
+  {
+   "id": "k9-21",
+   "nivel": "B1",
+   "palavra": "Gebrauchtwagen",
+   "f": "Der Gebrauchtwagen fährt gut.",
+   "partes": [
+    "Ge",
+    "braucht",
+    "wa",
+    "gen"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o carro usado",
+   "e": "Gebraucht, usado, e Wagen, carro: a última parte diz o que é.",
+   "vaos": true
+  },
+  {
+   "id": "k9-22",
+   "nivel": "B1",
+   "palavra": "Klimaschutz",
+   "f": "Der Klimaschutz geht alle an.",
+   "partes": [
+    "Kli",
+    "ma",
+    "schutz"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "a proteção do clima",
+   "e": "Klima, clima, e Schutz, proteção: a última parte diz o que é.",
+   "vaos": true
+  },
+  {
+   "id": "k9-23",
+   "nivel": "B1",
+   "palavra": "Versicherungskarte",
+   "f": "Die Versicherungskarte ist neu.",
+   "partes": [
+    "Ver",
+    "si",
+    "cherungs",
+    "kar",
+    "te"
+   ],
+   "certas": [
+    2
+   ],
+   "pt": "o cartão do seguro",
+   "e": "Versicherung, seguro, e Karte, cartão. O s só liga as duas.",
+   "vaos": true
+  },
+  {
+   "id": "k9-24",
+   "nivel": "B2",
+   "palavra": "Geschwindigkeitsbegrenzung",
+   "f": "Hier gilt eine Geschwindigkeitsbegrenzung.",
+   "partes": [
+    "Geschwin",
+    "digkeits",
+    "be",
+    "grenzung"
+   ],
+   "certas": [
+    1
+   ],
+   "pt": "o limite de velocidade",
+   "e": "Geschwindigkeit, velocidade, e Begrenzung, limite. O s só liga.",
+   "vaos": true
+  },
+  {
+   "id": "k9-25",
+   "nivel": "A1",
+   "palavra": "Handtasche",
+   "f": "Wo ist meine Handtasche?",
+   "pt": "Onde está a minha bolsa?",
+   "o": [
+    "luva",
+    "bolsa",
+    "mala"
+   ],
+   "c": 1,
+   "e": "Hand, mão, e Tasche, bolsa: a bolsa que se leva na mão.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-26",
+   "nivel": "A1",
+   "palavra": "Frühstück",
+   "f": "Das Frühstück ist fertig.",
+   "pt": "O café da manhã está pronto.",
+   "o": [
+    "café da manhã",
+    "jantar",
+    "bolo"
+   ],
+   "c": 0,
+   "e": "Früh, cedo, e Stück, pedaço: o que se come cedo.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-27",
+   "nivel": "A1",
+   "palavra": "Spielplatz",
+   "f": "Der Spielplatz ist dort.",
+   "pt": "O parquinho fica ali.",
+   "o": [
+    "cassino",
+    "teatro",
+    "parquinho"
+   ],
+   "c": 2,
+   "e": "Spiel, brincadeira, e Platz, lugar: o lugar de brincar.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-28",
+   "nivel": "A2",
+   "palavra": "Schildkröte",
+   "f": "Siehst du die Schildkröte?",
+   "pt": "Você está vendo a tartaruga?",
+   "o": [
+    "placa",
+    "tartaruga",
+    "caranguejo"
+   ],
+   "c": 1,
+   "e": "Schild, escudo, e Kröte, sapo: o sapo de escudo.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-29",
+   "nivel": "A2",
+   "palavra": "Glühbirne",
+   "f": "Die Glühbirne ist kaputt.",
+   "pt": "A lâmpada queimou.",
+   "o": [
+    "pera",
+    "fogueira",
+    "lâmpada"
+   ],
+   "c": 2,
+   "e": "Glühen, arder em brasa, e Birne, pera: é a forma dela.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-30",
+   "nivel": "A2",
+   "palavra": "Tankstelle",
+   "f": "Wo ist hier eine Tankstelle?",
+   "pt": "Onde tem um posto de gasolina aqui?",
+   "o": [
+    "ponto de ônibus",
+    "aquário",
+    "posto de gasolina"
+   ],
+   "c": 2,
+   "e": "Tank, tanque, e Stelle, lugar: o lugar de encher o tanque.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-31",
+   "nivel": "A2",
+   "palavra": "Krankenwagen",
+   "f": "Da kommt ein Krankenwagen.",
+   "pt": "Vem vindo uma ambulância.",
+   "o": [
+    "carro quebrado",
+    "ambulância",
+    "enfermaria"
+   ],
+   "c": 1,
+   "e": "Kranke, doentes, e Wagen, carro: o carro dos doentes.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-32",
+   "nivel": "A2",
+   "palavra": "Stadtplan",
+   "f": "Haben Sie einen Stadtplan?",
+   "pt": "A senhora tem um mapa da cidade?",
+   "o": [
+    "mapa da cidade",
+    "plano de governo",
+    "muro da cidade"
+   ],
+   "c": 0,
+   "e": "Stadt, cidade, e Plan, que aqui é mapa.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-33",
+   "nivel": "B1",
+   "palavra": "Arbeitgeber",
+   "f": "Der Arbeitgeber hat angerufen.",
+   "pt": "O empregador ligou.",
+   "o": [
+    "empregador",
+    "empregado",
+    "desempregado"
+   ],
+   "c": 0,
+   "e": "Arbeit, trabalho, e Geber, quem dá: quem dá o trabalho.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-34",
+   "nivel": "B1",
+   "palavra": "Nebenwirkung",
+   "f": "Das Medikament hat eine Nebenwirkung.",
+   "pt": "O remédio tem um efeito colateral.",
+   "o": [
+    "prazo de validade",
+    "efeito colateral",
+    "efeito rápido"
+   ],
+   "c": 1,
+   "e": "Neben, ao lado, e Wirkung, efeito: o efeito que vem ao lado.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-35",
+   "nivel": "B1",
+   "palavra": "Feierabend",
+   "f": "Wann hast du Feierabend?",
+   "pt": "A que horas é o seu fim de expediente?",
+   "o": [
+    "fim de expediente",
+    "feriado",
+    "festa à noite"
+   ],
+   "c": 0,
+   "e": "Feier é festa, e Abend, noite; juntas, a hora de largar o trabalho.",
+   "motor": "escolha"
+  },
+  {
+   "id": "k9-36",
+   "nivel": "B2",
+   "palavra": "Sackgasse",
+   "f": "Das hier ist eine Sackgasse.",
+   "pt": "Isto aqui é uma rua sem saída.",
+   "o": [
+    "feira de rua",
+    "rua de mão única",
+    "rua sem saída"
+   ],
+   "c": 2,
+   "e": "Sack, saco, e Gasse, viela: a rua fechada no fundo, como um saco.",
+   "motor": "escolha"
+  }
+ ]
+}

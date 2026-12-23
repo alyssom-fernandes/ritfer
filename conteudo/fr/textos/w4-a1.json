@@ -81,8 +81,8 @@
     "q": "Victor",
     "f": [
      [
-      "Et vous faites quoi, avant le pain ?",
-      "E você faz o quê, antes do pão?"
+      "Et votre métier, avant le pain ?",
+      "E a sua profissão, antes do pão?"
      ]
     ]
    },
@@ -90,8 +90,8 @@
     "q": "Agathe",
     "f": [
      [
-      "Avant, c'est simple : je suis plombière.",
-      "Antes, é simples: sou encanadora."
+      "C'est simple : plombière.",
+      "É simples: encanadora."
      ]
     ]
    },
@@ -979,7 +979,7 @@
      "Para marcar uma reunião com o chefe"
     ],
     "c": 1,
-    "onde": 0
+    "onde": 2
    },
    {
     "tipo": "detalhe",
@@ -1062,8 +1062,8 @@
    {
     "f": [
      [
-      "Attention : avant, Pierre est informaticien à Paris.",
-      "Atenção: antes daqui, Pierre é informático em Paris."
+      "Attention : Pierre est un ancien informaticien.",
+      "Atenção: o Pierre é ex-técnico de informática."
      ],
      [
       "Maintenant, il est gardien.",
@@ -1507,7 +1507,7 @@
      ],
      [
       "Véronique entre dans le petit café.",
-      "Véronique entra no cafezinho."
+      "Véronique entra no pequeno café."
      ]
     ]
    },
@@ -1752,7 +1752,7 @@
      ],
      [
       "Je nage dix minutes, je mets deux pulls et je mange mon sandwich.",
-      "Nado dez minutos, visto dois blusões e como meu sanduíche."
+      "Nado dez minutos, visto duas blusas de frio e como meu sanduíche."
      ]
     ]
    },
@@ -1825,7 +1825,7 @@
    },
    {
     "t": "pulls",
-    "pt": "blusões"
+    "pt": "blusas de frio"
    },
    {
     "t": "vite",
@@ -2256,8 +2256,8 @@
    {
     "f": [
      [
-      "Bon courage, Raphaëlle.",
-      "Boa sorte, Raphaëlle."
+      "Bisous, Raphaëlle",
+      "Beijos, Raphaëlle"
      ]
     ]
    }
