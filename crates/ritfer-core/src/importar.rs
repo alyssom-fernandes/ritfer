@@ -72,8 +72,7 @@ impl Nucleo {
 
     /// `{"m": "importar_descartar", "nome"}`: a interface desistiu; o temporário sai.
     pub(crate) fn importar_descartar(&mut self, p: &Value) -> Result<Value> {
-        let caminho = caminho_temporario(&texto(p, "nome")?)?;
-        let _ = std::fs::remove_file(caminho);
+        apagar_planilha(&texto(p, "nome")?)?;
         Ok(json!({ "ok": true }))
     }
 
@@ -124,6 +123,7 @@ impl Nucleo {
             &GetDeckNamesRequest { skip_empty_default: false, include_filtered: false },
         )?;
         let mut v = metadados_json(&meta);
+        self.completar_metadados(&caminho, &meta, &mut v)?;
         v["tipos"] = json!(tipos);
         v["baralhos"] = json!(baralhos
             .entries
@@ -192,11 +192,13 @@ impl Nucleo {
             "import_csv",
             &ImportCsvRequest { path: caminho.to_string_lossy().into(), metadata: Some(meta) },
         )?;
-        let _ = std::fs::remove_file(&caminho);
+        apagar_planilha(&texto(p, "nome")?)?;
         Ok(resumo(r.log.unwrap_or_default(), backup))
     }
 
-    fn ler_metadados_csv(&self, caminho: &Path, p: &Value) -> Result<CsvMetadata> {
+    /// O que o rslib leu do arquivo, com as escolhas do Ritfer (planilha.rs): sem tipo no pedido
+    /// nem no arquivo, o de frente e verso, nunca o último usado.
+    pub(crate) fn ler_metadados_csv(&self, caminho: &Path, p: &Value) -> Result<CsvMetadata> {
         if !caminho.is_file() {
             bail!("o arquivo não chegou ao app; escolha de novo");
         }
@@ -209,17 +211,23 @@ impl Nucleo {
             ),
             None => None,
         };
-        self.ponte.chamar(
+        let tipo_id = match p["tipo_id"].as_i64() {
+            None if !Self::planilha_diz_o_tipo(caminho) => self.tipo_frente_e_verso()?,
+            dito => dito,
+        };
+        let mut meta: CsvMetadata = self.ponte.chamar(
             IMPEXP,
             "get_csv_metadata",
             &CsvMetadataRequest {
                 path: caminho.to_string_lossy().into(),
                 delimiter: delimitador,
-                notetype_id: p["tipo_id"].as_i64(),
+                notetype_id: tipo_id,
                 deck_id: p["baralho_id"].as_i64(),
                 is_html: p["html"].as_bool(),
             },
-        )
+        )?;
+        self.acertar_metadados(caminho, &mut meta)?;
+        Ok(meta)
     }
 
     fn backup_antes_de_importar(&mut self) -> Result<Value> {
@@ -234,7 +242,7 @@ impl Nucleo {
 
 /// O caminho do temporário a partir do nome do arquivo que a pessoa escolheu: só o nome, com
 /// letras, números, ponto, hífen e sublinhado (o resto vira `_`), na pasta temporária.
-fn caminho_temporario(nome: &str) -> Result<PathBuf> {
+pub(crate) fn caminho_temporario(nome: &str) -> Result<PathBuf> {
     let limpo: String = nome
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_') { c } else { '_' })
@@ -249,6 +257,30 @@ fn caminho_temporario(nome: &str) -> Result<PathBuf> {
     let pasta = std::env::temp_dir();
     std::fs::create_dir_all(&pasta)?;
     Ok(pasta.join(format!("{PREFIXO}{}", &limpo[corte..])))
+}
+
+const PREPARADA: &str = "preparada-";
+
+/// O nome da planilha que a pessoa escolheu, a partir dele mesmo ou do da preparada.
+pub(crate) fn nome_original(nome: &str) -> &str {
+    nome.strip_prefix(PREPARADA).unwrap_or(nome)
+}
+
+/// O nome do arquivo que `csv_preparar` escreve ao lado do original. Só o fim do nome vale quando
+/// ele é longo (`caminho_temporario`): o prefixo tem de caber.
+pub(crate) fn nome_preparado(original: &str) -> String {
+    let letras: Vec<char> = original.chars().collect();
+    let fim: String = letras[letras.len().saturating_sub(100 - PREPARADA.len())..].iter().collect();
+    format!("{PREPARADA}{fim}")
+}
+
+/// A planilha escolhida e a preparada, se houver.
+fn apagar_planilha(nome: &str) -> Result<()> {
+    let original = nome_original(nome);
+    let _ = std::fs::remove_file(caminho_temporario(nome)?);
+    let _ = std::fs::remove_file(caminho_temporario(original)?);
+    let _ = std::fs::remove_file(caminho_temporario(&nome_preparado(original))?);
+    Ok(())
 }
 
 /// Temporários de importações largadas no meio (o app fechado antes do fim) com mais de um dia.

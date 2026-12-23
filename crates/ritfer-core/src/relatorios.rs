@@ -232,7 +232,7 @@ impl Nucleo {
 }
 
 /// O primeiro campo de uma nota, sem HTML e sem som, curto.
-fn campo0(flds: &Value) -> String {
+pub(crate) fn campo0(flds: &Value) -> String {
     let bruto = flds.as_str().unwrap_or("").split('\u{1f}').next().unwrap_or("");
     let mut t = String::new();
     let mut dentro = false;

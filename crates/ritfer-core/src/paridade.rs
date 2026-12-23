@@ -44,18 +44,30 @@ const ESTOQUE: [(i32, &str); 5] = [
     (4, "Cloze"),
 ];
 /// `original_stock_kind` da oclusão de imagem: é um cloze, mas não serve de "Cloze".
-const ORIGEM_OCLUSAO: i32 = 6;
+pub(crate) const ORIGEM_OCLUSAO: i32 = 6;
 
-fn ids(p: &Value, campo: &str) -> Option<Vec<i64>> {
+pub(crate) fn ids(p: &Value, campo: &str) -> Option<Vec<i64>> {
     p[campo].as_array().map(|l| l.iter().filter_map(Value::as_i64).collect())
 }
 
-fn lista_ids(ids: &[i64]) -> String {
+pub(crate) fn lista_ids(ids: &[i64]) -> String {
     ids.iter().map(i64::to_string).collect::<Vec<_>>().join(",")
 }
 
+/// As etiquetas de uma lista JSON, sem espaço dentro (o Anki separa uma da outra por ele).
+pub(crate) fn etiquetas(lista: &Value) -> Vec<String> {
+    lista
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(|t| t.trim().replace(' ', "_"))
+        .filter(|t| !t.is_empty())
+        .collect()
+}
+
 impl Nucleo {
-    fn procurar(&self, metodo: &str, busca: String) -> Result<Vec<i64>> {
+    pub(crate) fn procurar(&self, metodo: &str, busca: String) -> Result<Vec<i64>> {
         let r: anki_proto::search::SearchResponse = self.ponte.chamar(
             SEARCH,
             metodo,
@@ -65,7 +77,7 @@ impl Nucleo {
     }
 
     /// Os cartões do pedido: `card_ids`, ou todos os cartões das `note_ids`.
-    fn alvo_cartoes(&self, p: &Value) -> Result<Vec<i64>> {
+    pub(crate) fn alvo_cartoes(&self, p: &Value) -> Result<Vec<i64>> {
         if let Some(c) = ids(p, "card_ids") {
             return Ok(c);
         }
@@ -77,7 +89,7 @@ impl Nucleo {
     }
 
     /// As notas do pedido: `note_ids`, ou as notas dos `card_ids`.
-    fn alvo_notas(&self, p: &Value) -> Result<Vec<i64>> {
+    pub(crate) fn alvo_notas(&self, p: &Value) -> Result<Vec<i64>> {
         if let Some(n) = ids(p, "note_ids") {
             return Ok(n);
         }
@@ -89,7 +101,7 @@ impl Nucleo {
     }
 
     /// O baralho do pedido: `deck_id`, ou `baralho` pelo nome (criado se não existir).
-    fn alvo_baralho(&self, p: &Value) -> Result<i64> {
+    pub(crate) fn alvo_baralho(&self, p: &Value) -> Result<i64> {
         if let Some(d) = p["deck_id"].as_i64() {
             return Ok(d);
         }
@@ -98,6 +110,25 @@ impl Nucleo {
             bail!("escolha um baralho");
         }
         self.baralho_por_nome(nome)
+    }
+
+    /// O tipo do pedido: `tipo_id`, ou `estoque` (0 a 4, o `StockNotetype.Kind`), que cria antes o
+    /// tipo padrão que a coleção não tem.
+    pub(crate) fn alvo_tipo(&self, p: &Value) -> Result<i64> {
+        match (p["tipo_id"].as_i64(), p["estoque"].as_i64()) {
+            (Some(id), _) => Ok(id),
+            (None, Some(kind)) if (0..=4).contains(&kind) => {
+                let stock: anki_proto::generic::Json = self.ponte.chamar(
+                    NOTETYPES,
+                    "get_stock_notetype_legacy",
+                    &anki_proto::notetypes::StockNotetype { kind: kind as i32 },
+                )?;
+                let r: anki_proto::collection::OpChangesWithId =
+                    self.ponte.chamar(NOTETYPES, "add_notetype_legacy", &stock)?;
+                Ok(r.id)
+            }
+            _ => bail!("falta o tipo de nota"),
+        }
     }
 
     /// `{"m": "novo_cartao_opcoes"}`: o que o "Novo cartão" precisa para montar a tela.
@@ -204,22 +235,14 @@ impl Nucleo {
     /// "etiquetas"?: [...]}`: cria a nota como o "Adicionar" do Anki. `estoque` (0 a 4, o
     /// `StockNotetype.Kind`) cria antes o tipo padrão que a coleção não tem.
     pub(crate) fn nota_adicionar(&self, p: &Value) -> Result<Value> {
+        // o tipo e o baralho criados junto voltam no mesmo desfazer
+        self.em_um_passo("Criar cartão", |n| n.adicionar_nota(p))
+    }
+
+    fn adicionar_nota(&self, p: &Value) -> Result<Value> {
         use anki_proto::notes::note_fields_check_response::State;
         let pt = &self.ponte;
-        let ntid = match (p["tipo_id"].as_i64(), p["estoque"].as_i64()) {
-            (Some(id), _) => id,
-            (None, Some(kind)) if (0..=4).contains(&kind) => {
-                let stock: anki_proto::generic::Json = pt.chamar(
-                    NOTETYPES,
-                    "get_stock_notetype_legacy",
-                    &anki_proto::notetypes::StockNotetype { kind: kind as i32 },
-                )?;
-                let r: anki_proto::collection::OpChangesWithId =
-                    pt.chamar(NOTETYPES, "add_notetype_legacy", &stock)?;
-                r.id
-            }
-            _ => bail!("falta o tipo de nota"),
-        };
+        let ntid = self.alvo_tipo(p)?;
         let campos: Vec<String> = p["campos"]
             .as_array()
             .ok_or_else(|| anyhow!("falta campos"))?
@@ -233,13 +256,8 @@ impl Nucleo {
         for (i, c) in campos.into_iter().enumerate() {
             nota.fields[i] = c;
         }
-        if let Some(tags) = p["etiquetas"].as_array() {
-            nota.tags = tags
-                .iter()
-                .filter_map(Value::as_str)
-                .map(|t| t.trim().replace(' ', "_"))
-                .filter(|t| !t.is_empty())
-                .collect();
+        if p["etiquetas"].is_array() {
+            nota.tags = etiquetas(&p["etiquetas"]);
         }
         let check: anki_proto::notes::NoteFieldsCheckResponse =
             pt.chamar(NOTES, "note_fields_check", &nota)?;
@@ -329,38 +347,28 @@ impl Nucleo {
     }
 
     /// `{"m": "notas_etiquetas", "card_ids" | "note_ids", "por"?: [...], "tirar"?: [...]}`:
-    /// põe e tira etiquetas das notas. Cada lado é uma operação do Anki (um passo no desfazer).
+    /// põe e tira etiquetas das notas, num passo só do desfazer.
     pub(crate) fn notas_etiquetas(&self, p: &Value) -> Result<Value> {
         let notas = self.alvo_notas(p)?;
-        let lista = |campo: &str| -> String {
-            p[campo]
-                .as_array()
-                .map(|l| {
-                    l.iter()
-                        .filter_map(Value::as_str)
-                        .map(|t| t.trim().replace(' ', "_"))
-                        .filter(|t| !t.is_empty())
-                        .collect::<Vec<_>>()
-                        .join(" ")
-                })
-                .unwrap_or_default()
-        };
-        let (por, tirar) = (lista("por"), lista("tirar"));
+        let (por, tirar) = (etiquetas(&p["por"]).join(" "), etiquetas(&p["tirar"]).join(" "));
         if notas.is_empty() || (por.is_empty() && tirar.is_empty()) {
             return Ok(json!({ "ok": true, "notas": 0 }));
         }
-        let mut mudaram = 0;
-        for (metodo, tags) in [("add_note_tags", por), ("remove_note_tags", tirar)] {
-            if tags.is_empty() {
-                continue;
+        let mudaram = self.em_um_passo("Mudar etiquetas", |n| {
+            let mut mudaram = 0;
+            for (metodo, tags) in [("add_note_tags", por), ("remove_note_tags", tirar)] {
+                if tags.is_empty() {
+                    continue;
+                }
+                let r: OpChangesWithCount = n.ponte.chamar(
+                    TAGS,
+                    metodo,
+                    &anki_proto::tags::NoteIdsAndTagsRequest { note_ids: notas.clone(), tags },
+                )?;
+                mudaram += r.count;
             }
-            let r: OpChangesWithCount = self.ponte.chamar(
-                TAGS,
-                metodo,
-                &anki_proto::tags::NoteIdsAndTagsRequest { note_ids: notas.clone(), tags },
-            )?;
-            mudaram += r.count;
-        }
+            Ok(mudaram)
+        })?;
         Ok(json!({ "ok": true, "notas": notas.len(), "mudaram": mudaram }))
     }
 }

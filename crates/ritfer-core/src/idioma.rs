@@ -36,7 +36,7 @@ impl Nucleo {
         Ok(caminhos_de_midia(col).0)
     }
 
-    /// `{"m": "notas_estudo", "busca"?}`: `{tipos: [{id, nome, campos}], notas: [{note_id,
+    /// `{"m": "notas_estudo", "busca"?, "note_ids"?}`: `{tipos: [{id, nome, campos}], notas: [{note_id,
     /// mid, campos, cartoes: [{ivl, reps, lapsos, fila, tipo}]}]}`.
     pub(crate) fn notas_estudo(&self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
@@ -51,17 +51,23 @@ impl Nucleo {
             )?;
             Some(r.ids.into_iter().collect())
         };
+        // só as notas pedidas saem do banco: ler a coleção inteira para uma palavra custa segundos (D10)
+        let filtro = match (filtro, super::paridade::ids(p, "note_ids")) {
+            (None, pedidas) => pedidas,
+            (Some(f), None) => Some(f.into_iter().collect()),
+            (Some(f), Some(pedidas)) => Some(pedidas.into_iter().filter(|n| f.contains(n)).collect::<Vec<i64>>()),
+        };
+        let onde = filtro.map(|f| format!("where n.id in ({})", super::paridade::lista_ids(&f))).unwrap_or_default();
         let linhas = pt.consultar(
-            "select n.id, n.mid, n.flds, c.ivl, c.reps, c.lapses, c.queue, c.type, c.id, c.due
-             from notes n join cards c on c.nid = n.id order by n.id",
+            &format!(
+                "select n.id, n.mid, n.flds, c.ivl, c.reps, c.lapses, c.queue, c.type, c.id, c.due
+                 from notes n join cards c on c.nid = n.id {onde} order by n.id"
+            ),
             json!([]),
         )?;
         let mut notas: Vec<Value> = Vec::new();
         for l in &linhas {
             let nid = l[0].as_i64().unwrap_or(0);
-            if filtro.as_ref().is_some_and(|f| !f.contains(&nid)) {
-                continue;
-            }
             let cartao = json!({ "ivl": l[3], "reps": l[4], "lapsos": l[5], "fila": l[6], "tipo": l[7], "id": l[8], "due": l[9] });
             match notas.last_mut() {
                 Some(n) if n["note_id"].as_i64() == Some(nid) => n["cartoes"].as_array_mut().unwrap().push(cartao),
@@ -141,6 +147,11 @@ impl Nucleo {
     /// `{"m": "nota_criar", "baralho", "frente", "verso", "etiquetas"?, "tipo"?}`: `{note_id,
     /// deck_id}`. `tipo: "digitar"` usa um tipo com resposta digitada (produção guiada).
     pub(crate) fn nota_criar(&self, p: &Value) -> Result<Value> {
+        // o baralho e o tipo criados junto voltam no mesmo desfazer
+        self.em_um_passo("Criar cartão", |n| n.criar_nota(p))
+    }
+
+    fn criar_nota(&self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
         let baralho = texto(p, "baralho")?;
         let frente = texto(p, "frente")?;
@@ -246,7 +257,6 @@ impl Nucleo {
     /// máscara por cartão. A imagem passa por um arquivo temporário ao lado da coleção, porque
     /// o serviço do Anki lê a imagem de um caminho.
     pub(crate) fn oclusao_criar(&self, p: &Value) -> Result<Value> {
-        let pt = &self.ponte;
         let nome = texto(p, "nome")?;
         // ":" também: no Windows, "C:x.png" faria o join trocar o caminho inteiro (05-8)
         if nome.contains(['/', '\\', ':']) || nome.starts_with('.') || nome.len() > 120 {
@@ -298,28 +308,38 @@ impl Nucleo {
             bail!("um polígono precisa de ao menos três pontos");
         }
         let baralho = texto(p, "baralho")?;
-        let deck_id = self.baralho_por_nome(baralho.trim())?;
-        let _: OpChanges = pt.chamar(DECKS, "set_current_deck", &DeckId { did: deck_id })?;
         let col = self.colecao.as_ref().ok_or_else(|| anyhow!("nenhuma coleção aberta"))?;
         let pasta_tmp = col.parent().unwrap_or(Path::new(".")).join("ritfer-tmp");
         std::fs::create_dir_all(&pasta_tmp)?;
         let tmp = pasta_tmp.join(&nome);
         std::fs::write(&tmp, &dados)?;
         let etiquetas: Vec<String> = p["etiquetas"].as_array().map(|v| v.iter().filter_map(|t| t.as_str().map(String::from)).collect()).unwrap_or_default();
-        let r: Result<OpChanges> = pt.chamar(
-            "BackendImageOcclusionService",
-            "add_image_occlusion_note",
-            &anki_proto::image_occlusion::AddImageOcclusionNoteRequest {
-                image_path: tmp.to_string_lossy().into(),
-                occlusions: oclusoes.join("\n"),
-                header: p["cabecalho"].as_str().unwrap_or("").into(),
-                back_extra: p["extra"].as_str().unwrap_or("").into(),
-                tags: etiquetas,
-                notetype_id: 0,
-            },
-        );
+        // o Anki põe a nota no baralho atual: ele muda só durante a criação e volta ao que a pessoa
+        // estava estudando, tudo no mesmo passo do desfazer
+        let r = self.em_um_passo("Criar cartões de imagem", |n| {
+            let pt = &n.ponte;
+            let atual = pt.chamar::<anki_proto::decks::Deck>(DECKS, "get_current_deck", &Empty {})?.id;
+            let deck_id = n.baralho_por_nome(baralho.trim())?;
+            let _: OpChanges = pt.chamar(DECKS, "set_current_deck", &DeckId { did: deck_id })?;
+            let r: Result<OpChanges> = pt.chamar(
+                "BackendImageOcclusionService",
+                "add_image_occlusion_note",
+                &anki_proto::image_occlusion::AddImageOcclusionNoteRequest {
+                    image_path: tmp.to_string_lossy().into(),
+                    occlusions: oclusoes.join("\n"),
+                    header: p["cabecalho"].as_str().unwrap_or("").into(),
+                    back_extra: p["extra"].as_str().unwrap_or("").into(),
+                    tags: etiquetas,
+                    notetype_id: 0,
+                },
+            );
+            let volta: Result<OpChanges> = pt.chamar(DECKS, "set_current_deck", &DeckId { did: atual });
+            let _ = r?;
+            let _ = volta?;
+            Ok(deck_id)
+        });
         let _ = std::fs::remove_file(&tmp);
-        let _ = r?;
+        let deck_id = r?;
         Ok(json!({ "ok": true, "cartoes": mascaras.len(), "deck_id": deck_id }))
     }
 

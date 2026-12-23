@@ -35,6 +35,21 @@ pub const NOME_RECUPERACAO: &str = "Recuperação";
 const CHAVE: &str = "ritfer:recuperacao";
 const BUSCA: &str = "is:due -is:suspended -is:buried -deck:filtered";
 
+/// Soma os emprestados `e` (origem, novos, aprendizado, revisão, total) no baralho de origem e em
+/// quem está acima dele. Devolve se a origem está nesta lista.
+fn somar_na_origem(lista: &mut [Value], e: &[Value]) -> bool {
+    for b in lista {
+        let aqui = b["id"] == e[0] || b["filhos"].as_array_mut().is_some_and(|f| somar_na_origem(f, e));
+        if aqui {
+            for (campo, v) in ["novos", "aprendizado", "revisao", "total"].iter().zip(&e[1..]) {
+                b[*campo] = json!(b[*campo].as_i64().unwrap_or(0) + v.as_i64().unwrap_or(0));
+            }
+            return true;
+        }
+    }
+    false
+}
+
 impl Nucleo {
     /// O id do baralho, se ele existir e for filtrado; senão 0.
     fn se_filtrado(&self, did: i64) -> i64 {
@@ -72,6 +87,10 @@ impl Nucleo {
 
     /// Monta o filtrado com até `cota` cartões e o torna o baralho atual.
     pub(crate) fn plano_aplicar(&mut self, p: &Value) -> Result<Value> {
+        self.em_um_passo("Montar o plano", |n| n.montar_plano(p))
+    }
+
+    fn montar_plano(&self, p: &Value) -> Result<Value> {
         let cota = p["cota"].as_u64().unwrap_or(0).min(9999) as u32;
         let fora = self.contar(BUSCA)?;
         let existente = self.id_recuperacao();
@@ -116,13 +135,38 @@ impl Nucleo {
 
     /// Apaga o filtrado (os cartões voltam aos baralhos de origem, como no Anki). Um
     /// baralho comum com o mesmo nome nunca é apagado.
-    pub(crate) fn plano_encerrar(&mut self) -> Result<Value> {
+    pub(crate) fn plano_encerrar(&self) -> Result<Value> {
         let did = self.id_recuperacao();
         if did == 0 {
             return Ok(json!({ "ok": true, "havia": false }));
         }
-        let _: OpChangesWithCount =
-            self.ponte.chamar(DECKS, "remove_decks", &DeckIds { dids: vec![did] })?;
+        let _: OpChangesWithCount = self.em_um_passo("Encerrar o plano", |n| {
+            n.ponte.chamar(DECKS, "remove_decks", &DeckIds { dids: vec![did] })
+        })?;
         Ok(json!({ "ok": true, "havia": true }))
+    }
+
+    /// A lista de baralhos sem o filtrado do plano: ele é um meio, não um baralho da pessoa. Os
+    /// cartões emprestados a ele voltam a contar no baralho de origem e nos pais dele (H10).
+    pub(crate) fn sem_o_plano(&self, mut lista: Vec<Value>) -> Result<Vec<Value>> {
+        let did = self.id_recuperacao();
+        if did == 0 {
+            return Ok(lista);
+        }
+        lista.retain(|b| b["id"].as_i64() != Some(did));
+        let hoje: anki_proto::scheduler::SchedTimingTodayResponse =
+            self.ponte.chamar(crate::SCHED, "sched_timing_today", &generic::Empty {})?;
+        // o mesmo corte da árvore do Anki: o aprendizado que vence dentro do "aprender antes"
+        let corte = agora_ms() / 1000 + self.ler_config("collapseTime")?.as_i64().unwrap_or(1200);
+        let emprestados = self.ponte.consultar(
+            "select odid, sum(queue = 0), sum((queue = 1 and due < ?2) or (queue = 3 and due <= ?1)),
+                    sum(queue = 2 and due <= ?1), count()
+             from cards where did = ?3 and odid != 0 group by odid",
+            json!([hoje.days_elapsed, corte, did]),
+        )?;
+        for e in &emprestados {
+            somar_na_origem(&mut lista, e);
+        }
+        Ok(lista)
     }
 }

@@ -152,6 +152,13 @@ mod telas_anki;
 mod paridade;
 // pacote I da rodada 3: importar .apkg e CSV
 mod importar;
+// onda 2, pacote C1: baralhos, tabela de cartões, manutenção, tipos de nota, planilha e o desfazer
+mod desfazer;
+mod gestao;
+mod manutencao;
+mod planilha;
+mod tabela;
+mod tipos;
 pub use telas_anki::arquivo_da_tela;
 pub use telas_anki::tipo_da_tela;
 pub use telas_anki::METODOS_TELAS;
@@ -184,6 +191,13 @@ pub struct Nucleo {
     /// vez em `media_sync_status`: o núcleo guarda o último para a tela (sync.rs)
     midia_iniciada: bool,
     midia_erro: Option<Value>,
+    /// para cada escolha de baralho na pilha do desfazer, a ação que estava embaixo (desfazer.rs)
+    sob_escolha: Vec<Option<String>>,
+    /// os arquivos que `exportar` deixou na pasta temporária (gestao.rs)
+    exportados: Vec<String>,
+    /// a prática de língua deste aparelho, que veio junto do pedido: o backup que o pedido fizer
+    /// guarda uma cópia ao lado do .colpkg (dados.rs)
+    pratica: Option<String>,
 }
 
 impl Nucleo {
@@ -202,6 +216,9 @@ impl Nucleo {
             pasta_backups: None,
             midia_iniciada: false,
             midia_erro: None,
+            sob_escolha: Vec::new(),
+            exportados: Vec::new(),
+            pratica: None,
         })
     }
 
@@ -303,6 +320,7 @@ impl Nucleo {
     }
 
     pub fn atender(&mut self, p: &Value) -> Result<Value> {
+        self.pratica = p["pratica"].as_str().map(str::to_string);
         let pt = &self.ponte;
         match p["m"].as_str().unwrap_or("") {
             "estado" => Ok(json!({
@@ -342,7 +360,7 @@ impl Nucleo {
                 Ok(json!({
                     "atual": atual.id,
                     "voltas": self.proximas_voltas(hoje.days_elapsed)?,
-                    "baralhos": arvore.children.iter().map(no_baralho).collect::<Vec<_>>(),
+                    "baralhos": self.sem_o_plano(arvore.children.iter().map(no_baralho).collect())?,
                 }))
             }
             // criar baralho e as opções principais dele (opcoes.rs)
@@ -352,7 +370,7 @@ impl Nucleo {
             "dias_leves" => self.dias_leves(p),
             "escolher_baralho" => {
                 let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
-                let _: OpChanges = pt.chamar(DECKS, "set_current_deck", &DeckId { did })?;
+                self.escolher_baralho(did)?;
                 Ok(json!({ "ok": true }))
             }
             "fila" => self.fila(),
@@ -387,8 +405,21 @@ impl Nucleo {
                             as u32,
                     },
                 )?;
+                // daqui em diante a resposta está gravada: nada mais pode virar erro, ou a tela diria
+                // que ela não foi (e a pessoa responderia de novo)
                 // quando o cartão volta, lido do próprio cartão (para o leitor de tela dizer a data)
-                Ok(json!({ "ok": true, "volta_ms": self.quando_volta(card_id)? }))
+                let mut r = json!({ "ok": true, "volta_ms": self.quando_volta(card_id).unwrap_or(Value::Null) });
+                // o próximo cartão na mesma viagem: a tela não espera outra ida ao núcleo (D4)
+                if p["proximo"].as_bool() == Some(true) {
+                    match self.fila() {
+                        Ok(f) => r["proximo"] = f,
+                        Err(e) => {
+                            r["proximo"] = Value::Null;
+                            r["proximo_erro"] = json!(format!("{e:#}"));
+                        }
+                    }
+                }
+                Ok(r)
             }
             // ações de emergência no estudo: as duas entram no desfazer do Anki
             "adiar" | "suspender" => {
@@ -406,14 +437,9 @@ impl Nucleo {
                 )?;
                 Ok(json!({ "ok": true, "cartoes": r.count }))
             }
-            "desfazer" => {
-                let status: UndoStatus = pt.chamar(COL, "get_undo_status", &Empty {})?;
-                if status.undo.is_empty() {
-                    return Ok(json!({ "ok": false, "motivo": "nada para desfazer" }));
-                }
-                let r: OpChangesAfterUndo = pt.chamar(COL, "undo", &Empty {})?;
-                Ok(json!({ "ok": true, "desfeito": r.operation }))
-            }
+            // qualquer ação, com o nome dela (desfazer.rs)
+            "desfazer" => self.desfazer(),
+            "desfazer_estado" => self.desfazer_estado(),
             "historico" => {
                 // revisões por dia do Anki (0 = hoje), para o mapa de calor e a sequência
                 let dias = p["dias"].as_i64().unwrap_or(365).clamp(1, 3650);
@@ -460,6 +486,7 @@ impl Nucleo {
             "backups" => self.listar_backups(),
             "backup_restaurar" => self.restaurar_backup(&texto(p, "nome")?),
             "backup_apagar" => self.apagar_backup(&texto(p, "nome")?),
+            "backup_pratica_ler" => self.ler_pratica_do_backup(&texto(p, "nome")?),
             // "Levar para o Anki": um .colpkg fora da pasta de backups, que a casca entrega e apaga
             "exportar_anki" => self.exportar_anki(),
             // a coleção que não abriu e ficou guardada de lado (dados.rs; rodada 3, pacote N)
@@ -547,6 +574,33 @@ impl Nucleo {
             "importar_apkg" => self.importar_apkg(p),
             "csv_metadados" => self.csv_metadados(p),
             "importar_csv" => self.importar_csv(p),
+            // onda 2, pacote C1
+            "csv_preparar" => self.csv_preparar(p),
+            "baralho_renomear" => self.baralho_renomear(p),
+            "baralho_mover" => self.baralho_mover(p),
+            "baralho_excluir" => self.baralho_excluir(p),
+            "exportar" => self.exportar(p),
+            "exportado_ler" => self.exportado_ler(p),
+            "exportado_apagar" => self.exportado_apagar(p),
+            "limite_hoje" => self.limite_hoje(p),
+            "notas_criar" => self.notas_criar(p),
+            "nota_repetida" => self.nota_repetida(p),
+            "substituir" => self.substituir(p),
+            "linhas" => self.linhas(p),
+            "lote" => self.lote(p),
+            "cartao_info" => self.cartao_info(p),
+            "verificar_banco" => self.verificar_banco(),
+            "verificar_midia" => self.verificar_midia(),
+            "midia_lixeira" => self.midia_lixeira(p),
+            "midia_lixeira_esvaziar" => self.lixeira("empty_trash"),
+            "midia_lixeira_restaurar" => self.lixeira("restore_trash"),
+            "cartoes_vazios" => self.cartoes_vazios(),
+            "cartoes_vazios_excluir" => self.cartoes_vazios_excluir(p),
+            "tipo_ler" => self.tipo_ler(p),
+            "tipo_gravar" => self.tipo_gravar(p),
+            "tipo_previa" => self.tipo_previa(p),
+            "tipo_troca_ler" => self.tipo_troca_ler(p),
+            "tipo_trocar" => self.tipo_trocar(p),
             outro => bail!("pedido desconhecido: {outro:?}"),
         }
     }
@@ -569,6 +623,8 @@ impl Nucleo {
             json!([]),
         )?;
         let total = pt.consultar("select count() from cards", json!([]))?;
+        let arvore: DeckTreeNode = pt.chamar(DECKS, "deck_tree", &DeckTreeRequest { now: agora_s() })?;
+        let (novos, revisoes) = arvore.children.iter().map(gestao::segurados).fold((0, 0), |a, b| (a.0 + b.0, a.1 + b.1));
         let primeira = |l: &Vec<Vec<Value>>, i: usize| {
             l.first().and_then(|x| x.get(i)).cloned().unwrap_or(Value::Null)
         };
@@ -581,6 +637,8 @@ impl Nucleo {
             "cartoes": primeira(&total, 0),
             "dia_do_anki": hoje.days_elapsed,
             "proximo_dia_ms": fim_ms,
+            "novos_segurados": novos,
+            "revisoes_seguradas": revisoes,
         }))
     }
 
@@ -625,10 +683,13 @@ impl Nucleo {
         })
     }
 
+    /// Uma preferência do app não é uma ação da pessoa: fica fora do desfazer e não mexe nele. O
+    /// `set_config_json_no_undo` do rslib, apesar do nome, limpa a pilha e a fila do estudo (D11);
+    /// este, com `undoable: false`, só não entra nela.
     fn gravar_config(&self, chave: &str, valor: &Value) -> Result<()> {
-        let _: Empty = self.ponte.chamar(
+        let _: OpChanges = self.ponte.chamar(
             CONFIG,
-            "set_config_json_no_undo",
+            "set_config_json",
             &anki_proto::config::SetConfigJsonRequest {
                 key: chave.into(),
                 value_json: serde_json::to_vec(valor)?,
@@ -689,7 +750,6 @@ impl Nucleo {
                 // as opções de áudio da predefinição do baralho, como o Anki lê (cards.py, autoplay e replay_question_audio_on_answer_side)
                 "audio": { "tocar_sozinho": tocar_sozinho, "repetir_pergunta": repetir_pergunta },
                 "lapsos": card.lapses,
-                "voltas": self.voltas(card.id).unwrap_or_default(),
                 "fila": fila_nome,
                 "frente": frente,
                 "verso": verso,
@@ -699,19 +759,6 @@ impl Nucleo {
             },
             "contagens": contagens,
         }))
-    }
-
-    /// Quantos dias o cartão esperou antes de cada volta, da primeira à de hoje: a lateral do
-    /// cartão desenha essas marcas, e o texto diz "Já voltou N vezes". Vem do revlog; várias
-    /// respostas no mesmo dia do Anki contam uma vez. Vazio: o cartão nunca foi visto antes de hoje.
-    fn voltas(&self, card_id: i64) -> Result<Vec<i64>> {
-        let hoje: SchedTimingTodayResponse = self.ponte.chamar(SCHED, "sched_timing_today", &Empty {})?;
-        let linhas = self.ponte.consultar(
-            "select distinct (?1 - id) / 86400000 as d from revlog where cid = ?2 and ease > 0 order by d desc",
-            json!([hoje.next_day_at * 1000, card_id]),
-        )?;
-        let dias: Vec<i64> = linhas.iter().filter_map(|l| l.first().and_then(Value::as_i64)).collect();
-        Ok(esperas(&dias))
     }
 
     /// (tocar o áudio sozinho, repetir a pergunta ao repetir o verso) da predefinição do
@@ -735,17 +782,6 @@ impl Nucleo {
         };
         ler().unwrap_or((true, true))
     }
-}
-
-/// De "há quantos dias foi cada estudo" (do mais antigo ao mais novo, 0 = hoje) para a espera
-/// antes de cada volta; a última é a volta de hoje, estudada ou não.
-fn esperas(dias_atras: &[i64]) -> Vec<i64> {
-    let mut v: Vec<i64> = dias_atras.windows(2).map(|p| p[0] - p[1]).collect();
-    match dias_atras.last() {
-        Some(&ultimo) if ultimo > 0 => v.push(ultimo),
-        _ => {}
-    }
-    v
 }
 
 /// Reescreve o rótulo do Anki em pt-BR ("<10 min(s)", "1,8 mês(es)", "1,9 a", com marcas
@@ -785,14 +821,6 @@ mod testes {
     use super::rotulo_curto;
 
     #[test]
-    fn esperas_entre_as_voltas() {
-        assert_eq!(super::esperas(&[]), Vec::<i64>::new());
-        assert_eq!(super::esperas(&[0]), Vec::<i64>::new()); // visto pela primeira vez hoje
-        assert_eq!(super::esperas(&[12, 11, 8, 0]), vec![1, 3, 8]); // já respondido hoje
-        assert_eq!(super::esperas(&[12, 11, 8]), vec![1, 3, 8]); // vencido hoje, sem responder
-    }
-
-    #[test]
     fn rotulos_naturais() {
         assert_eq!(rotulo_curto("<\u{2068}10\u{2069} min(s)"), "<10\u{a0}min");
         assert_eq!(rotulo_curto("\u{2068}1,8\u{2069} mês(es)"), "1,8\u{a0}mês");
@@ -804,6 +832,7 @@ mod testes {
 }
 
 fn no_baralho(n: &DeckTreeNode) -> Value {
+    let (novos_segurados, revisoes_seguradas) = gestao::segurados(n);
     json!({
         "id": n.deck_id,
         "nome": n.name,
@@ -811,6 +840,8 @@ fn no_baralho(n: &DeckTreeNode) -> Value {
         "aprendizado": n.learn_count,
         "revisao": n.review_count,
         "total": n.total_including_children,
+        "novos_segurados": novos_segurados,
+        "revisoes_seguradas": revisoes_seguradas,
         "filtrado": n.filtered,
         "recolhido": n.collapsed,
         "filhos": n.children.iter().map(no_baralho).collect::<Vec<_>>(),

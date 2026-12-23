@@ -103,9 +103,14 @@ impl Nucleo {
         let destino = pasta.join(&nome);
         let bytes = self.exportar_para(&destino)?;
         let mut protegidos = protegidos.to_vec();
+        // a prática deste aparelho, que veio com o pedido, vai ao lado: a coleção não a leva (D7)
+        let pratica = match &self.pratica {
+            Some(p) => std::fs::write(arquivo_da_pratica(&destino), p).is_ok(),
+            None => false,
+        };
         protegidos.push(&destino);
         self.podar_backups(&protegidos)?;
-        Ok(json!({ "nome": nome, "bytes": bytes }))
+        Ok(json!({ "nome": nome, "bytes": bytes, "pratica": pratica }))
     }
 
     /// "Levar para o Anki": a coleção inteira com mídia na pasta temporária do sistema, fora
@@ -134,6 +139,7 @@ impl Nucleo {
             } else {
                 // um arquivo que não sai agora sai na próxima poda
                 let _ = std::fs::remove_file(&caminho);
+                let _ = std::fs::remove_file(arquivo_da_pratica(&caminho));
             }
         }
         Ok(())
@@ -176,6 +182,7 @@ impl Nucleo {
                     "nome": c.file_name().map(|n| n.to_string_lossy().to_string()),
                     "quando_ms": quando,
                     "bytes": bytes,
+                    "pratica": arquivo_da_pratica(&c).is_file(),
                 })
             })
             .collect();
@@ -203,7 +210,14 @@ impl Nucleo {
     pub(crate) fn apagar_backup(&mut self, nome: &str) -> Result<Value> {
         let caminho = self.caminho_do_backup(nome)?;
         std::fs::remove_file(&caminho)?;
+        let _ = std::fs::remove_file(arquivo_da_pratica(&caminho));
         Ok(json!({ "ok": true, "apagado": nome }))
+    }
+
+    /// `{"m": "backup_pratica_ler", "nome"}`: `{dados}`, a prática guardada com o backup, ou nulo.
+    pub(crate) fn ler_pratica_do_backup(&self, nome: &str) -> Result<Value> {
+        let arquivo = arquivo_da_pratica(&self.caminho_do_backup(nome)?);
+        Ok(json!({ "dados": std::fs::read_to_string(arquivo).ok() }))
     }
 
     /// Restaura um backup da pasta de backups. Com a coleção aberta, guarda antes a coleção
@@ -344,6 +358,11 @@ impl Nucleo {
         }
         Ok(json!({ "ok": true, "apagados": apagados, "bytes": bytes }))
     }
+}
+
+/// Ao lado do backup: `<nome>.colpkg.pratica.json`. O .colpkg continua sendo só o do Anki.
+fn arquivo_da_pratica(backup: &Path) -> PathBuf {
+    PathBuf::from(format!("{}.pratica.json", backup.to_string_lossy()))
 }
 
 /// `collection.anki2`, `collection.anki2-wal`, `-shm` e `-journal`.

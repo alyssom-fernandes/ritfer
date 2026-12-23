@@ -279,9 +279,9 @@ impl Nucleo {
 }
 
 impl Nucleo {
-    /// `{"m": "buscar", "busca", "limite"?, "inicio"?, "so_ids"?}`: quantos achou e as
+    /// `{"m": "buscar", "busca", "limite"?, "inicio"?, "so_ids"?, "coluna"?, "inversa"?}`: quantos achou e as
     /// linhas (pergunta, resposta, baralho, quando vence) a partir de `inicio` (a paginação do
-    /// navegador), das mais novas para as mais antigas. Com `so_ids`, só os ids de todos os
+    /// navegador), das mais novas para as mais antigas ou pela `coluna` pedida. Com `so_ids`, só os ids de todos os
     /// resultados, sem montar linhas (o "Selecionar todos").
     pub(crate) fn buscar(&self, p: &Value) -> Result<Value> {
         use anki_proto::search::sort_order::Builtin;
@@ -298,16 +298,24 @@ impl Nucleo {
             "set_active_browser_columns",
             &StringList { vals: colunas.iter().map(|c| c.to_string()).collect() },
         )?;
-        let r: anki_proto::search::SearchResponse = pt.chamar(
+        let inversa = p["inversa"].as_bool().unwrap_or(false);
+        let (coluna, reverse) = match p["coluna"].as_str() {
+            None => ("noteCrt", !inversa),
+            Some(c) => (coluna_do_anki(c)?, inversa),
+        };
+        let mut r: anki_proto::search::SearchResponse = pt.chamar(
             SEARCH,
             if por_notas { "search_notes" } else { "search_cards" },
             &anki_proto::search::SearchRequest {
                 search: busca.into(),
                 order: Some(anki_proto::search::SortOrder {
-                    value: Some(Ordem::Builtin(Builtin { column: "noteCrt".into(), reverse: true })),
+                    value: Some(Ordem::Builtin(Builtin { column: coluna.into(), reverse })),
                 }),
             },
         )?;
+        if p["coluna"].as_str() == Some("verso") {
+            self.ordenar_pelo_verso(&mut r.ids, por_notas, inversa)?;
+        }
         let por = if por_notas { "nota" } else { "cartao" };
         if p["so_ids"].as_bool() == Some(true) {
             return Ok(json!({ "total": r.ids.len(), "por": por, "ids": r.ids }));
@@ -344,6 +352,58 @@ impl Nucleo {
             "inicio": inicio,
             "itens": itens,
         }))
+    }
+}
+
+/// O nome da coluna no navegador do Anki (`browser_table::Column`). A frente é o campo da ordem do
+/// tipo; o verso, que o Anki não ordena, é posto em ordem aqui.
+fn coluna_do_anki(coluna: &str) -> Result<&'static str> {
+    Ok(match coluna {
+        "criado" => "noteCrt",
+        "modificado" => "cardMod",
+        "nota_modificada" => "noteMod",
+        "frente" | "verso" | "primeiro_campo" => "noteFld",
+        "baralho" => "deck",
+        "tipo" => "note",
+        "modelo" => "template",
+        "vencimento" => "cardDue",
+        "intervalo" => "cardIvl",
+        "facilidade" => "cardEase",
+        "dificuldade" => "difficulty",
+        "estabilidade" => "stability",
+        "lembranca" => "retrievability",
+        "lapsos" => "cardLapses",
+        "revisoes" => "cardReps",
+        "etiquetas" => "noteTags",
+        "posicao" => "originalPosition",
+        c => bail!("coluna desconhecida: {c}"),
+    })
+}
+
+impl Nucleo {
+    /// Pelo segundo campo da nota, sem HTML nem caixa. Empates ficam na ordem da frente.
+    fn ordenar_pelo_verso(&self, ids: &mut [i64], por_notas: bool, inversa: bool) -> Result<()> {
+        let consulta = if por_notas {
+            "select id, flds from notes"
+        } else {
+            "select c.id, n.flds from cards c join notes n on n.id = c.nid"
+        };
+        let pedidos: std::collections::HashSet<i64> = ids.iter().copied().collect();
+        let chaves: std::collections::HashMap<i64, String> = self
+            .ponte
+            .consultar(consulta, json!([]))?
+            .into_iter()
+            .filter_map(|l| {
+                let id = l[0].as_i64().filter(|i| pedidos.contains(i))?;
+                let resto = l[1].as_str()?.split_once('\u{1f}').map_or("", |(_, r)| r);
+                Some((id, relatorios::campo0(&json!(resto)).to_lowercase()))
+            })
+            .collect();
+        ids.sort_by(|a, b| {
+            let o = chaves.get(a).cmp(&chaves.get(b));
+            if inversa { o.reverse() } else { o }
+        });
+        Ok(())
     }
 }
 

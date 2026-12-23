@@ -9,6 +9,8 @@
 
 use anyhow::anyhow;
 use anyhow::bail;
+use anki_proto::deck_config::deck_config::Config;
+use anki_proto::deck_config::deck_configs_for_update::current_deck::Limits;
 use anki_proto::deck_config::DeckConfigsForUpdate;
 use anki_proto::deck_config::UpdateDeckConfigsRequest;
 use anki_proto::decks::DeckId;
@@ -21,6 +23,14 @@ use crate::Result;
 use crate::DECKS;
 
 const SERVICO: &str = "BackendDeckConfigService";
+
+/// O Anki devolve também o último "somente hoje" de um dia que já passou, e gravá-lo de volta o
+/// faria valer hoje. Só o de hoje fica (a tela de opções do Anki faz o mesmo).
+fn so_os_de_hoje(mut l: Limits) -> Limits {
+    l.new_today = l.new_today.filter(|_| l.new_today_active);
+    l.review_today = l.review_today.filter(|_| l.review_today_active);
+    l
+}
 
 impl Nucleo {
     /// `{"m": "baralho_criar", "nome"}`: `{id, existia}`. "::" separa os subbaralhos, como no Anki.
@@ -128,7 +138,7 @@ impl Nucleo {
                 removed_config_ids: vec![],
                 mode: 0,
                 card_state_customizer: o.card_state_customizer,
-                limits: Some(deck.limits.unwrap_or_default()),
+                limits: Some(so_os_de_hoje(deck.limits.unwrap_or_default())),
                 new_cards_ignore_review_limit: o.new_cards_ignore_review_limit,
                 fsrs: o.fsrs,
                 apply_all_parent_limits: o.apply_all_parent_limits,
@@ -139,32 +149,32 @@ impl Nucleo {
         Ok(json!({ "predefinicoes": resumo }))
     }
 
-    /// `{"m": "opcoes_gravar", "deck_id", "novos"?, "revisoes"?, "retencao"?}`: grava só o que veio.
-    /// As datas já marcadas ficam (`fsrs_reschedule` desligado, o padrão do Anki). Dá para desfazer.
-    pub(crate) fn opcoes_gravar(&self, p: &Value) -> Result<Value> {
-        let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
+    /// Os limites do baralho e o normal da predefinição (novos, revisões por dia).
+    pub(crate) fn limites_do_baralho(&self, did: i64) -> Result<(Limits, (u32, u32))> {
         let o = self.opcoes_do_anki(did)?;
         let atual = o.current_deck.ok_or_else(|| anyhow!("baralho sem opções"))?;
-        let mut limites = atual.limits.unwrap_or_default();
+        let c = o
+            .all_config
+            .into_iter()
+            .filter_map(|c| c.config)
+            .find(|c| c.id == atual.config_id)
+            .and_then(|c| c.config)
+            .ok_or_else(|| anyhow!("predefinição não encontrada"))?;
+        Ok((atual.limits.unwrap_or_default(), (c.new_per_day, c.reviews_per_day)))
+    }
+
+    /// Muda os limites do baralho e a predefinição dele com `mudar`, e grava o resto como está.
+    pub(crate) fn gravar_opcoes(&self, did: i64, mudar: impl FnOnce(&mut Limits, &mut Config)) -> Result<()> {
+        let o = self.opcoes_do_anki(did)?;
+        let atual = o.current_deck.ok_or_else(|| anyhow!("baralho sem opções"))?;
+        let mut limites = so_os_de_hoje(atual.limits.unwrap_or_default());
         let mut config = o
             .all_config
             .into_iter()
             .filter_map(|c| c.config)
             .find(|c| c.id == atual.config_id)
             .ok_or_else(|| anyhow!("predefinição não encontrada"))?;
-        let c = config.config.as_mut().ok_or_else(|| anyhow!("predefinição vazia"))?;
-        let numero = |campo: &str, max: i64| p[campo].as_i64().map(|v| v.clamp(0, max) as u32);
-        if let Some(v) = numero("novos", 9999) {
-            if limites.new.is_some() { limites.new = Some(v) } else { c.new_per_day = v }
-        }
-        if let Some(v) = numero("revisoes", 9999) {
-            if limites.review.is_some() { limites.review = Some(v) } else { c.reviews_per_day = v }
-        }
-        if let Some(v) = p["retencao"].as_i64() {
-            // a faixa que o Anki aceita
-            let v = v.clamp(70, 99) as f32 / 100.0;
-            if limites.desired_retention.is_some() { limites.desired_retention = Some(v) } else { c.desired_retention = v }
-        }
+        mudar(&mut limites, config.config.as_mut().ok_or_else(|| anyhow!("predefinição vazia"))?);
         let _: anki_proto::collection::OpChanges = self.ponte.chamar(
             SERVICO,
             "update_deck_configs",
@@ -182,6 +192,27 @@ impl Nucleo {
                 fsrs_health_check: o.fsrs_health_check,
             },
         )?;
+        Ok(())
+    }
+
+    /// `{"m": "opcoes_gravar", "deck_id", "novos"?, "revisoes"?, "retencao"?}`: grava só o que veio.
+    /// As datas já marcadas ficam (`fsrs_reschedule` desligado, o padrão do Anki). Dá para desfazer.
+    pub(crate) fn opcoes_gravar(&self, p: &Value) -> Result<Value> {
+        let did = p["deck_id"].as_i64().ok_or_else(|| anyhow!("falta deck_id"))?;
+        self.gravar_opcoes(did, |limites, c| {
+            let numero = |campo: &str, max: i64| p[campo].as_i64().map(|v| v.clamp(0, max) as u32);
+            if let Some(v) = numero("novos", 9999) {
+                if limites.new.is_some() { limites.new = Some(v) } else { c.new_per_day = v }
+            }
+            if let Some(v) = numero("revisoes", 9999) {
+                if limites.review.is_some() { limites.review = Some(v) } else { c.reviews_per_day = v }
+            }
+            if let Some(v) = p["retencao"].as_i64() {
+                // a faixa que o Anki aceita
+                let v = v.clamp(70, 99) as f32 / 100.0;
+                if limites.desired_retention.is_some() { limites.desired_retention = Some(v) } else { c.desired_retention = v }
+            }
+        })?;
         self.opcoes_ler(p)
     }
 }
