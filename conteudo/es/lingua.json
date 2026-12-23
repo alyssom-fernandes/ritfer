@@ -7,6 +7,7 @@
   "vozSistema": ["es-MX", "es-US", "es-419", "es-CO", "es-AR", "es-CL", "es-ES", "es"],
   "vozes": {
     "ef_dora": { "nome": "Dora", "genero": "f", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
+    "ef_dora+if_sara*2": { "nome": "Sara", "genero": "f", "motor": "Kokoro-82M, timbres misturados", "licenca": "Apache-2.0" },
     "em_alex": { "nome": "Alex", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" },
     "em_santa": { "nome": "Santa", "genero": "m", "motor": "Kokoro-82M", "licenca": "Apache-2.0" }
   },
