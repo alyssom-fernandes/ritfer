@@ -1,0 +1,337 @@
+[
+  {
+    "id": "comparar-a2-01", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "dialogo",
+    "titulo": "半額まであと10分", "titulo_pt": "Dez minutos para a metade do preço", "lugar": "東京", "nomes": ["明美", "聡"],
+    "vozes": { "明美": "f", "聡": "m" },
+    "paragrafos": [
+      { "f": [["夜7時半、デパートの地下でお弁当を見ています。", "Sete e meia da noite, os dois olham as marmitas no subsolo da loja de departamentos."]] },
+      { "q": "聡", "f": [["この焼き肉弁当、3割引だよ。", "Esta marmita de carne grelhada está com 30% de desconto."], ["これにしない？", "Vamos levar essa?"]] },
+      { "q": "明美", "f": [["あと10分で半額になると思う。", "Acho que daqui a 10 minutos vai para a metade do preço."]] },
+      { "q": "聡", "f": [["でも、その間にだれかが買うと思うよ。", "Mas nesse meio-tempo acho que alguém leva."]] },
+      { "q": "明美", "f": [["大丈夫。", "Fica tranquilo."], ["焼き肉より魚のほうが人気があるから。", "Peixe sai mais que carne grelhada."]] },
+      { "f": [["二人は棚の前をゆっくり歩きます。", "Os dois andam devagar na frente da prateleira."], ["7時40分、店員さんが半額のシールを持って来ました。", "Às 19h40, a atendente apareceu com os adesivos de metade do preço."], ["その前に、知らないおじさんが焼き肉弁当を2つ取りました。", "Antes disso, um senhor desconhecido pegou duas marmitas de carne."]] },
+      { "q": "聡", "f": [["残ったのは梅干し弁当だけだね。", "Só sobrou marmita de ameixa em conserva."], ["僕、梅干しが一番嫌いなんだけど。", "E ameixa em conserva é o que eu mais detesto."]] },
+      { "q": "明美", "f": [["私は焼き肉より梅干しのほうが好き。", "Eu gosto mais de ameixa do que de carne."], ["今日はいい日だなあ。", "Hoje é meu dia de sorte."]] }
+    ],
+    "palavras": [{ "t": "割引", "pt": "desconto" }, { "t": "半額", "pt": "metade do preço" }, { "t": "人気", "pt": "saída, popularidade" }, { "t": "梅干し", "pt": "ameixa em conserva" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que os dois estão fazendo?", "o": ["Vendendo marmitas", "Escolhendo o jantar com desconto", "Cozinhando em casa"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que a atendente traz às 19h40?", "o": ["Adesivos de metade do preço", "Mais marmitas de carne", "Um aviso de que vai fechar"], "c": 0, "onde": 8 },
+      { "tipo": "conclusao", "q": "Por que Akemi acha que teve sorte?", "o": ["Pagou 30% menos na carne", "O senhor dividiu a carne", "Sobrou justamente o que ela prefere"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "comparar-a2-02", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "dialogo",
+    "titulo": "一番早い昼ご飯", "titulo_pt": "O almoço mais rápido", "lugar": "高松", "nomes": ["勝", "里美"],
+    "vozes": { "勝": "m", "里美": "f" },
+    "paragrafos": [
+      { "f": [["会社の昼休みは1時間です。", "O intervalo de almoço na firma é de uma hora."]] },
+      { "q": "勝", "f": [["駅前のうどん屋に行こうよ。", "Vamos na casa de udon em frente à estação."], ["かけうどんが一番安いから。", "O udon simples lá é o mais barato."]] },
+      { "q": "里美", "f": [["でも、あそこはいつも20人ぐらい並んでいるよ。", "Mas lá sempre tem uma fila de umas 20 pessoas."], ["橋の向こうの店のほうが早いと思う。", "Acho que a do outro lado da ponte é mais rápida."]] },
+      { "q": "勝", "f": [["橋の向こうは50円高いし、麺が柔らかい。", "A do outro lado é 50 ienes mais cara, e o macarrão é mole."]] },
+      { "q": "里美", "f": [["柔らかいほうが早く食べ終わるでしょう。", "Mole a gente acaba de comer mais rápido, né."]] },
+      { "q": "勝", "f": [["うどんは硬いほうがおいしいんだよ。", "Udon bom é udon firme."]] },
+      { "f": [["二人は会社の出口の前で、ずっと2つの店を比べています。", "Os dois ficam um tempão na porta da firma comparando as duas casas."], ["気がついたとき、昼休みはあと15分でした。", "Quando se deram conta, só restavam 15 minutos de intervalo."]] },
+      { "q": "里美", "f": [["コンビニでカップうどんを買ってくる。", "Vou na loja de conveniência comprar um udon de copo."]] },
+      { "q": "勝", "f": [["僕の分もお願い。", "Traz um pra mim também."], ["お湯を入れて3分か。", "Água quente e três minutos..."], ["結局、これが一番早いね。", "No fim, esse é o mais rápido."]] }
+    ],
+    "palavras": [{ "t": "昼休み", "pt": "intervalo do almoço" }, { "t": "柔らかい", "pt": "mole, macio" }, { "t": "硬い", "pt": "firme, duro" }, { "t": "比べて", "pt": "comparando" }, { "t": "結局", "pt": "no fim das contas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que os colegas discutem?", "o": ["Onde almoçar", "Quem vai pagar", "Como fazer udon"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que Masaru critica na casa do outro lado da ponte?", "o": ["Tem fila demais", "Fecha muito cedo", "É mais cara e o macarrão é mole"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "Por que acabam com udon de copo?", "o": ["As duas casas estavam fechadas", "Gastaram o intervalo discutindo", "Ninguém tinha dinheiro"], "c": 1, "onde": 9 }
+    ]
+  },
+  {
+    "id": "comparar-a2-03", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "dialogo",
+    "titulo": "軽いか、大きいか", "titulo_pt": "Leve ou grande", "lugar": "浜松", "nomes": ["智也", "佳奈"],
+    "vozes": { "智也": "m", "佳奈": "f" },
+    "paragrafos": [
+      { "f": [["智也さんと佳奈さんは自転車の店にいます。", "Tomoya e Kana estão numa loja de bicicletas."]] },
+      { "q": "佳奈", "f": [["赤い自転車のほうが軽いよ。", "A vermelha é mais leve."], ["持ってみて。", "Levanta só pra ver."]] },
+      { "q": "智也", "f": [["本当だ。", "É mesmo."], ["でも、青いほうが8000円安い。", "Mas a azul é 8 mil ienes mais barata."]] },
+      { "q": "佳奈", "f": [["うちは坂の上だから、軽くなきゃ大変だよ。", "A gente mora no alto da ladeira; se não for leve, vai ser sofrido."]] },
+      { "q": "智也", "f": [["青いほうはかごが大きいんだ。", "A azul tem a cesta maior."], ["米が5キロ入ると思う。", "Acho que cabem 5 quilos de arroz."]] },
+      { "q": "佳奈", "f": [["米はいつも車で買いに行くでしょう。", "Arroz você sempre vai comprar de carro."]] },
+      { "q": "智也", "f": [["車より自転車のほうが体にいいよ。", "Bicicleta faz mais bem à saúde que carro."]] },
+      { "f": [["智也さんは青い自転車を買いました。", "Tomoya comprou a azul."], ["土曜日、米を乗せて帰る智也さんを、佳奈さんが見ました。", "No sábado, Kana o viu voltando para casa com o arroz."], ["坂の下から、ゆっくり押して歩いています。", "Vinha lá do pé da ladeira, empurrando devagarinho."]] },
+      { "q": "智也", "f": [["赤いのを買っても、この坂は押して歩いたと思うよ。", "Se eu tivesse comprado a vermelha, acho que também teria empurrado nesta ladeira."]] }
+    ],
+    "palavras": [{ "t": "軽い", "pt": "leve" }, { "t": "坂", "pt": "ladeira" }, { "t": "かご", "pt": "cesta" }, { "t": "押して", "pt": "empurrando" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que o casal está escolhendo?", "o": ["Um carro", "Uma panela de arroz", "Uma bicicleta"], "c": 2, "onde": 0 },
+      { "tipo": "detalhe", "q": "Qual é a vantagem da azul?", "o": ["É a mais barata e tem cesta grande", "É a mais leve das duas", "Vem com motor para subir"], "c": 0, "onde": 4 },
+      { "tipo": "conclusao", "q": "O que aconteceu no sábado?", "o": ["Kana pegou a bicicleta emprestada", "Ele teve de empurrar a bicicleta carregada", "Ele voltou à loja para trocar"], "c": 1, "onde": 12 }
+    ]
+  },
+  {
+    "id": "comparar-a2-04", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "cena",
+    "titulo": "となり同士の海鮮丼", "titulo_pt": "Duas tigelas de peixe, lado a lado", "lugar": "小樽", "nomes": ["龍一"],
+    "vozes": { "龍一": "m", "男の店主": "m", "女の店主": "f" },
+    "paragrafos": [
+      { "f": [["市場に、海鮮丼の店が2つ並んでいます。", "No mercado há duas casas de tigela de peixe cru, uma colada na outra."]] },
+      { "q": "男の店主", "f": [["お客さん、うちのほうがご飯が多いよ！", "Amigo, aqui vem mais arroz!"]] },
+      { "q": "女の店主", "f": [["うちのほうが魚が新しいですよ！", "Aqui o peixe é mais fresco!"]] },
+      { "f": [["龍一さんは2つのメニューを比べます。", "Ryuichi compara os dois cardápios."], ["値段は同じ1800円、写真も同じに見えます。", "O preço é o mesmo, 1800 ienes, e até as fotos parecem iguais."]] },
+      { "q": "龍一", "f": [["あの、どこが違うんですか。", "Olha, qual é a diferença?"]] },
+      { "q": "男の店主", "f": [["全然違うよ。", "É completamente diferente."], ["僕は兄で、あっちは妹だ。", "Eu sou o irmão mais velho, e aquela é a caçula."]] },
+      { "q": "女の店主", "f": [["どっちの魚も、毎朝、父の船から来ます。", "O peixe das duas chega toda manhã no barco do nosso pai."]] },
+      { "f": [["龍一さんは少し考えて、お兄さんの店に入りました。", "Ryuichi pensou um pouco e entrou na casa do irmão."], ["食べ終わって外に出たとき、妹さんが待っていました。", "Quando terminou e saiu, a irmã estava esperando."]] },
+      { "q": "女の店主", "f": [["明日はうちに来てくださいね。", "Amanhã é na minha, viu?"], ["来週は弟の店も開きますから。", "E na semana que vem abre a do nosso irmão mais novo."]] }
+    ],
+    "palavras": [{ "t": "市場", "pt": "mercado" }, { "t": "海鮮丼", "pt": "tigela de arroz com peixe cru" }, { "t": "違う", "pt": "é diferente" }, { "t": "船", "pt": "barco" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Que situação Ryuichi encontra no mercado?", "o": ["Uma fila para um barco", "Duas casas vizinhas disputando fregueses", "Um concurso de culinária"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que une os dois donos?", "o": ["São irmãos", "Dividem o mesmo balcão", "São marido e mulher"], "c": 0, "onde": 7 },
+      { "tipo": "conclusao", "q": "O que Ryuichi pode esperar da próxima semana?", "o": ["Preços mais baixos nas duas", "O fechamento do mercado", "Mais uma casa da mesma família"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "comparar-a2-05", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "relato",
+    "titulo": "50円の散歩", "titulo_pt": "O passeio dos 50 ienes", "lugar": "奈良", "nomes": ["百合子"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["百合子さんは奈良漬を買いに行きました。", "Yuriko saiu para comprar picles de Nara."], ["駅の近くの店では、1袋600円でした。", "Na loja perto da estação, o pacote custava 600 ienes."]] },
+      { "f": [["でも、友達が「お寺の近くの店のほうが安いよ」と言っていました。", "Mas uma amiga tinha dito: “Na loja perto do templo é mais barato.”"], ["歩いて30分かかります。", "São 30 minutos a pé."]] },
+      { "f": [["その日は8月で、とても暑い日でした。", "Era agosto, um calor daqueles."], ["途中で鹿が何匹もついて来て、百合子さんは少し走らなければなりませんでした。", "No caminho, vários cervos foram atrás dela, e ela teve de correr um pouco."]] },
+      { "f": [["お寺の近くの店では、同じ奈良漬が550円でした。", "Na loja perto do templo, o mesmo picles estava a 550 ienes."], ["百合子さんはとてもうれしくなりました。", "Yuriko ficou feliz da vida."]] },
+      { "f": [["でも、店を出たとき、のどがかわいていました。", "Mas, ao sair da loja, estava morrendo de sede."], ["自動販売機の水は160円でした。", "A água da máquina custava 160 ienes."]] },
+      { "f": [["帰りはバスに乗ることにしました。", "Para voltar, resolveu ir de ônibus."], ["家に着いて、夫に言いました。", "Chegando em casa, disse ao marido:"], ["「今日は50円も安く買ったのよ」", "“Hoje eu comprei 50 ienes mais barato.”"]] }
+    ],
+    "palavras": [{ "t": "奈良漬", "pt": "picles de Nara" }, { "t": "途中", "pt": "no caminho" }, { "t": "のど", "pt": "garganta" }, { "t": "自動販売機", "pt": "máquina de bebidas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Por que Yuriko andou até o templo?", "o": ["Para pagar menos no picles", "Para ver os cervos", "Para encontrar a amiga"], "c": 0, "onde": 2 },
+      { "tipo": "detalhe", "q": "O que a fez correr no caminho?", "o": ["Uma chuva forte", "O horário do ônibus", "Os cervos que a seguiam"], "c": 2, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que ela não contou na conta ao marido?", "o": ["Que comprou o picles errado", "Que gastou mais que o desconto em água e ônibus", "Que a loja estava fechada"], "c": 1, "onde": 12 }
+    ]
+  },
+  {
+    "id": "comparar-a2-06", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "mensagem",
+    "titulo": "明太子はどっち", "titulo_pt": "Qual das ovas apimentadas", "lugar": "福岡", "nomes": ["美穂"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["美穂へ。", "Miho,"], ["今、博多駅で明太子を見ている。", "estou na estação de Hakata olhando mentaiko."]] },
+      { "f": [["きれいな箱のは3000円で、切れているのは1500円。", "O da caixa bonita custa 3 mil ienes; o quebrado, 1500."], ["味は同じだと店の人が言っていた。", "A vendedora disse que o gosto é o mesmo."]] },
+      { "f": [["ご両親へのおみやげは、箱のほうがいいよね。", "Para os seus pais, melhor o da caixa, né?"], ["うちの分は切れているので十分だと思う。", "Para nós, o quebrado está ótimo."]] },
+      { "f": [["あと、辛いのと辛くないのがある。", "Ah, e tem apimentado e suave."], ["君のお父さんは辛いもののほうが好きだったよね。", "Seu pai gostava mais de coisa apimentada, não é?"], ["お母さんは辛いものを食べてはいけないと聞いたから、両方買うつもり。", "Ouvi dizer que sua mãe não pode comer pimenta, então vou levar os dois."]] },
+      { "f": [["新幹線は2時間かかるけど、氷をもらったから大丈夫。", "O trem-bala leva duas horas, mas ganhei gelo, então tudo bem."]] },
+      { "f": [["追伸。", "P.S."], ["今、電車の中。", "Já estou no trem."], ["箱が少し軽くなったのは、たぶん気のせいです。", "Se a caixa ficou um pouco mais leve, deve ser impressão sua."]] }
+    ],
+    "palavras": [{ "t": "明太子", "pt": "ovas de peixe apimentadas" }, { "t": "十分", "pt": "suficiente" }, { "t": "辛い", "pt": "apimentado" }, { "t": "気のせい", "pt": "impressão" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que o marido escreve a Miho?", "o": ["Que mentaiko levar", "Que trem vai pegar para Hakata", "Quando os pais dela chegam"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "Qual é a diferença entre os dois preços?", "o": ["O sabor do mais caro é melhor", "Um vem em caixa bonita e o outro quebrado", "Um é apimentado e o outro não"], "c": 1, "onde": 2 },
+      { "tipo": "conclusao", "q": "Por que a caixa ficou mais leve?", "o": ["O gelo derreteu todo", "Ele pegou a caixa errada", "Ele provavelmente comeu um pouco no trem"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "comparar-a2-07", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "aviso",
+    "titulo": "米は5キロか10キロか", "titulo_pt": "Arroz: 5 ou 10 quilos?", "lugar": "秋田", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["新米が届きました。", "Chegou o arroz da nova safra."], ["今年の米は去年より少し甘いです。", "O deste ano é um pouco mais adocicado que o do ano passado."]] },
+      { "f": [["5キロは2800円、10キロは5200円です。", "5 quilos: 2800 ienes; 10 quilos: 5200 ienes."], ["大きい袋のほうが400円安くなります。", "Levando o saco grande, você economiza 400 ienes."]] },
+      { "f": [["ただし、10キロの袋は重いので、気をつけてください。", "Mas atenção: o saco de 10 quilos é pesado."], ["70歳以上の方には、無料で家まで届けます。", "Para quem tem mais de 70 anos, entregamos em casa de graça."], ["レジで年を言ってください。", "É só dizer a idade no caixa."]] },
+      { "f": [["雪の日は届ける時間がいつもより長くかかります。", "Em dia de neve, a entrega demora mais que o normal."]] },
+      { "f": [["先週、82歳のお客様が10キロを背負って帰りました。", "Semana passada, uma cliente de 82 anos levou 10 quilos nas costas até em casa."], ["若い店員より速く歩いていました。", "Andava mais rápido que o nosso atendente novinho."], ["届けるサービスはいらないそうです。", "Segundo ela, não precisa de entrega nenhuma."]] }
+    ],
+    "palavras": [{ "t": "新米", "pt": "arroz da safra nova" }, { "t": "甘い", "pt": "adocicado" }, { "t": "背負って", "pt": "levando nas costas" }, { "t": "速く", "pt": "rápido" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que o aviso oferece?", "o": ["Um curso de cozinhar arroz", "Arroz novo em dois tamanhos", "Um emprego de entregador"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "Quem tem entrega grátis?", "o": ["Quem tem mais de 70 anos", "Quem compra 5 quilos", "Quem mora perto"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que a história da senhora mostra?", "o": ["Que o saco grande rasga fácil", "Que a loja parou de entregar", "Que nem toda pessoa idosa quer ajuda"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "comparar-a2-08", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "comparar", "genero": "entrevista",
+    "titulo": "餃子を毎日食べる人", "titulo_pt": "O homem que come gyoza todo dia", "lugar": "浜松", "nomes": ["雄大"],
+    "vozes": { "記者": "f", "雄大": "m" },
+    "paragrafos": [
+      { "q": "記者", "f": [["毎日餃子を食べているそうですね。", "Dizem que o senhor come gyoza todo dia."]] },
+      { "q": "雄大", "f": [["はい、もう12年になります。", "É, já vai fazer 12 anos."], ["雨の日も食べます。", "Até em dia de chuva."]] },
+      { "q": "記者", "f": [["どの店が一番おいしいですか。", "Qual casa é a melhor?"]] },
+      { "q": "雄大", "f": [["駅の南の店は皮が薄くて、北の店より軽いです。", "A do lado sul da estação tem a massa fina, é mais leve que a do lado norte."], ["でも、北のほうがたれがおいしいです。", "Mas o molho da do norte é melhor."], ["お金がない月は、家で食べます。", "Em mês sem dinheiro, como em casa."]] },
+      { "q": "記者", "f": [["家の餃子と店の餃子では、どちらが好きですか。", "Entre o de casa e o da loja, qual prefere?"]] },
+      { "q": "雄大", "f": [["それは難しい質問ですね。", "Essa é uma pergunta difícil."], ["一度、「店のほうがおいしい」と言ったことがあります。", "Uma vez eu falei que o da loja era melhor."]] },
+      { "q": "記者", "f": [["奥さんは何と言いましたか。", "E o que sua esposa disse?"]] },
+      { "q": "雄大", "f": [["何も言いませんでした。", "Não disse nada."], ["でも、それから1か月、家で餃子は出ませんでした。", "Mas passei um mês sem ver gyoza em casa."]] },
+      { "q": "記者", "f": [["では、今日の答えは？", "Então, a resposta de hoje é...?"]] },
+      { "q": "雄大", "f": [["もちろん、家の餃子です。", "Lógico que é o de casa."], ["大きい字で書いてください。", "E escreva em letras grandes."]] }
+    ],
+    "palavras": [{ "t": "皮", "pt": "massa, casca" }, { "t": "薄くて", "pt": "fina" }, { "t": "たれ", "pt": "molho" }, { "t": "答え", "pt": "resposta" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que é a entrevista?", "o": ["Um concurso de cozinhar", "A preferência de um fã de gyoza", "A abertura de uma loja nova"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que a casa do lado norte tem de melhor?", "o": ["O molho", "A massa fina", "O preço"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "Por que ele agora diz que prefere o de casa?", "o": ["A loja do sul fechou as portas", "A esposa aprendeu uma receita", "Ele já pagou caro por dizer o contrário"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "convite-a2-01", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "dialogo",
+    "titulo": "鍋はいつにする", "titulo_pt": "Quando vai ser o ensopado", "lugar": "秋田", "nomes": ["香織", "洋平"],
+    "vozes": { "香織": "f", "洋平": "m" },
+    "paragrafos": [
+      { "q": "香織", "f": [["土曜日、うちできりたんぽ鍋をしない？", "No sábado, não quer comer um ensopado de kiritanpo lá em casa?"]] },
+      { "q": "洋平", "f": [["行きたいけど、土曜は仕事なんだ。", "Queria ir, mas no sábado eu trabalho."], ["日曜はどう？", "Que tal domingo?"]] },
+      { "q": "香織", "f": [["日曜は姉が来るから、ちょっと……。", "Domingo minha irmã vem, então complica..."]] },
+      { "q": "洋平", "f": [["じゃあ、来週の金曜は？", "E na sexta da semana que vem?"]] },
+      { "q": "香織", "f": [["金曜は私が残業だと思う。", "Sexta acho que eu é que faço hora extra."]] },
+      { "q": "洋平", "f": [["なかなか合わないね。", "Não está batendo de jeito nenhum, hein."], ["また今度にする？", "Fica para outro dia?"]] },
+      { "q": "香織", "f": [["また今度と言って、去年も食べなかったよ。", "Ano passado a gente disse “outro dia” e não comeu."]] },
+      { "f": [["香織さんは携帯をかばんに入れようとしています。", "Kaori já ia guardando o celular na bolsa."], ["洋平さんは少し考えて、時計を見ました。", "Yohei pensou um pouco e olhou o relógio."]] },
+      { "q": "洋平", "f": [["今日はどう？", "E hoje?"], ["今、6時だけど。", "São seis horas agora."]] },
+      { "q": "香織", "f": [["今日？", "Hoje?"], ["冷蔵庫にはねぎ1本しかないよ。", "Na minha geladeira só tem um talo de cebolinha."]] },
+      { "q": "洋平", "f": [["じゃあ、買い物から一緒にどう？", "Então que tal começar pelas compras, juntos?"]] }
+    ],
+    "palavras": [{ "t": "鍋", "pt": "ensopado de panela" }, { "t": "残業", "pt": "hora extra" }, { "t": "冷蔵庫", "pt": "geladeira" }, { "t": "ねぎ", "pt": "cebolinha japonesa" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que os dois tentam marcar?", "o": ["Um jantar de ensopado", "Uma visita à irmã", "Um turno de trabalho"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Por que domingo não dá?", "o": ["Yohei trabalha", "A irmã de Kaori vem", "Os mercados fecham"], "c": 1, "onde": 3 },
+      { "tipo": "conclusao", "q": "Como resolvem o problema?", "o": ["Deixam para o ano que vem", "Pedem comida pronta no sábado", "Vão hoje mesmo, fazendo as compras antes"], "c": 2, "onde": 15 }
+    ]
+  },
+  {
+    "id": "convite-a2-02", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "dialogo",
+    "titulo": "一人なら数えない", "titulo_pt": "Sozinha não conta", "lugar": "福岡", "nomes": ["弘", "綾"],
+    "vozes": { "弘": "m", "綾": "f" },
+    "paragrafos": [
+      { "q": "弘", "f": [["綾、仕事のあと、屋台に行かない？", "Aya, não quer ir a um carrinho de comida depois do trabalho?"], ["焼きラーメンがおいしい店を見つけたんだ。", "Achei um que faz um ramen na chapa muito bom."]] },
+      { "q": "綾", "f": [["ごめん、今ダイエットしているの。", "Desculpa, estou de dieta."], ["夜8時のあとは何も食べないつもり。", "Depois das 8 da noite não pretendo comer nada."]] },
+      { "q": "弘", "f": [["じゃあ、7時に行こうよ。", "Então vamos às sete."]] },
+      { "q": "綾", "f": [["7時でも、屋台のものは太るでしょう。", "Mesmo às sete, comida de carrinho engorda."]] },
+      { "q": "弘", "f": [["また今度誘うよ。", "Te chamo outro dia."]] },
+      { "f": [["弘さんは残業して、9時ごろ一人で屋台へ行きました。", "Hiroshi fez hora extra e, lá pelas nove, foi sozinho ao carrinho."], ["一番奥の席で、綾さんが焼きラーメンを食べていました。", "No banco do fundo, Aya estava comendo ramen na chapa."]] },
+      { "q": "弘", "f": [["あれ、ダイエットは？", "Ué, e a dieta?"]] },
+      { "q": "綾", "f": [["一人で食べるのは数えないの。", "O que a gente come sozinha não conta."]] },
+      { "q": "弘", "f": [["僕が隣に座ったら？", "E se eu sentar do seu lado?"]] },
+      { "q": "綾", "f": [["それは数えるから、向こうの端に座って。", "Aí conta, então senta lá na outra ponta."]] }
+    ],
+    "palavras": [{ "t": "太る", "pt": "engordar" }, { "t": "誘う", "pt": "convidar" }, { "t": "奥", "pt": "fundo" }, { "t": "端", "pt": "ponta" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Que convite Hiroshi faz?", "o": ["Comer num carrinho depois do trabalho", "Correr no fim da tarde", "Jantar na casa dele"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "Qual é a desculpa de Aya?", "o": ["Vai fazer hora extra", "Está de dieta", "Não gosta de ramen"], "c": 1, "onde": 2 },
+      { "tipo": "conclusao", "q": "Por que ela o manda para a outra ponta?", "o": ["Não há lugar ao lado dela", "Ela está brava por ele ter chegado tarde", "Comer acompanhada estragaria a desculpa dela"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "convite-a2-03", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "dialogo",
+    "titulo": "はじめてのもんじゃ", "titulo_pt": "O primeiro monja", "lugar": "東京", "nomes": ["典子", "守"],
+    "vozes": { "典子": "f", "守": "m", "店員": "f" },
+    "paragrafos": [
+      { "q": "典子", "f": [["守さん、今晩もんじゃを食べに行きませんか。", "Mamoru, não quer comer um monja hoje à noite?"]] },
+      { "q": "守", "f": [["もんじゃは食べたことがないんです。", "Nunca comi monja."], ["大阪から来たので。", "Sou de Osaka, sabe."]] },
+      { "q": "典子", "f": [["それなら、ぜひ行きましょう。", "Então temos que ir."], ["私は東京で生まれたから、任せてください。", "Eu nasci em Tóquio, pode deixar comigo."]] },
+      { "f": [["店のテーブルには大きい鉄板があります。", "Na mesa da casa há uma chapa enorme."], ["典子さんは材料を全部一度に鉄板に出しました。", "Noriko despejou todos os ingredientes na chapa de uma vez."], ["汁がテーブルの下まで流れています。", "O caldo está escorrendo até debaixo da mesa."]] },
+      { "q": "守", "f": [["これは、こういう料理なんですか。", "É assim mesmo que se faz?"]] },
+      { "q": "典子", "f": [["……実は、いつも母に作ってもらっていました。", "...Na verdade, quem sempre fazia para mim era minha mãe."]] },
+      { "q": "守", "f": [["すみません、店員さん！", "Moça, por favor!"]] },
+      { "q": "店員", "f": [["大丈夫ですよ。", "Calma, dá para salvar."], ["最初に野菜で丸い土手を作るんです。", "Primeiro se faz um muro redondo com a verdura."]] },
+      { "q": "典子", "f": [["なるほど。来週も来ませんか。", "Ah, entendi. Não quer voltar semana que vem?"], ["今度は本当に任せてください。", "Dessa vez pode deixar comigo de verdade."]] }
+    ],
+    "palavras": [{ "t": "鉄板", "pt": "chapa de ferro" }, { "t": "材料", "pt": "ingredientes" }, { "t": "任せて", "pt": "deixe comigo" }, { "t": "土手", "pt": "muro, dique" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que Noriko convida Mamoru?", "o": ["Para conhecer a mãe dela", "Para comer monja", "Para viajar a Osaka"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que Noriko faz com os ingredientes?", "o": ["Joga tudo na chapa de uma vez", "Corta tudo bem fino", "Pede que Mamoru misture"], "c": 0, "onde": 6 },
+      { "tipo": "conclusao", "q": "O que se descobre sobre Noriko?", "o": ["Ela trabalha na casa de monja", "Ela também nasceu em Osaka", "Ela nunca tinha preparado o prato"], "c": 2, "onde": 9 }
+    ]
+  },
+  {
+    "id": "convite-a2-04", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "cena",
+    "titulo": "水曜日の骨付き鳥", "titulo_pt": "Frango no osso na quarta", "lugar": "高松", "nomes": ["春樹", "すみれ"],
+    "vozes": { "春樹": "m", "すみれ": "f" },
+    "paragrafos": [
+      { "f": [["春樹さんは会社のすみれさんを食事に誘いたいと思っています。", "Haruki está querendo chamar Sumire, do trabalho, para comer."]] },
+      { "q": "春樹", "f": [["今日、骨付き鳥を食べに行きませんか。", "Vamos comer frango no osso hoje?"]] },
+      { "q": "すみれ", "f": [["ごめんなさい、今日は英語のクラスがあるんです。", "Desculpa, hoje tenho aula de inglês."]] },
+      { "q": "春樹", "f": [["じゃあ、明日は。", "Então amanhã?"]] },
+      { "q": "すみれ", "f": [["明日は祖父の家へ行かなければなりません。", "Amanhã preciso ir à casa do meu avô."]] },
+      { "f": [["春樹さんは、もう誘わないほうがいいかなと思いました。", "Haruki achou que era melhor não insistir mais."], ["そのとき、すみれさんが手帳を開きました。", "Nessa hora, Sumire abriu a agenda."]] },
+      { "q": "すみれ", "f": [["水曜日はあいています。", "Na quarta eu estou livre."], ["水曜はどうですか。", "Que tal quarta?"]] },
+      { "q": "春樹", "f": [["水曜日ですか。", "Quarta?"], ["大丈夫です。", "Fechado."]] },
+      { "f": [["水曜日の夜は、歯医者の予約があります。", "Na quarta à noite ele tem dentista marcado."], ["3か月前から待っていた予約です。", "Uma consulta que esperava havia três meses."]] },
+      { "f": [["春樹さんは廊下に出て、電話をかけました。", "Haruki foi para o corredor e fez uma ligação."]] },
+      { "q": "春樹", "f": [["すみません、予約を変えたいんです。", "Boa tarde, eu queria remarcar minha consulta."], ["歯はもう全然痛くありません。", "O dente não dói mais nada."]] }
+    ],
+    "palavras": [{ "t": "骨付き鳥", "pt": "coxa de frango assada" }, { "t": "手帳", "pt": "agenda" }, { "t": "予約", "pt": "hora marcada" }, { "t": "廊下", "pt": "corredor" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que Haruki quer fazer?", "o": ["Mudar de aula de inglês", "Sair para comer com uma colega", "Visitar o avô dela"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "O que ele tinha na quarta à noite?", "o": ["Dentista", "Hora extra", "Aula"], "c": 0, "onde": 11 },
+      { "tipo": "conclusao", "q": "Por que ele diz que o dente não dói?", "o": ["O remédio acabou de fazer efeito", "Ele nunca teve dor de dente", "Quer adiar a consulta para não perder o jantar"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "convite-a2-05", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "relato",
+    "titulo": "三回目のお茶", "titulo_pt": "O terceiro convite para o chá", "lugar": "小樽", "nomes": ["千代"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["千代さんの隣に、若い男の人が引っ越して来ました。", "Um rapaz se mudou para a casa ao lado da de dona Chiyo."], ["大学で働いている、静かな人です。", "Um moço quieto, que trabalha na universidade."]] },
+      { "f": [["千代さんは「お茶を飲んで行きませんか」と誘いました。", "Chiyo convidou: “Não quer entrar para um chá?”"], ["彼は「いえいえ、悪いです」と言いました。", "Ele disse: “Não, não, não quero incomodar.”"]] },
+      { "f": [["雪の朝、千代さんはもう一度誘いました。", "Numa manhã de neve, ela convidou de novo."], ["彼は「また今度、お願いします」と言って、走って行きました。", "Ele disse “fica para a próxima” e saiu correndo."]] },
+      { "f": [["千代さんは、この人はお茶が嫌いなのだと思いました。", "Chiyo concluiu que o rapaz não gostava de chá."], ["もう誘わないことにしました。", "E resolveu não convidar mais."]] },
+      { "f": [["2週間後の日曜日、玄関の音がしました。", "Duas semanas depois, num domingo, alguém bateu à porta."], ["彼がぱんじゅうの箱を持って立っていました。", "Era ele, com uma caixa de panju na mão."]] },
+      { "f": [["「あの、今日は『今度』だと思って来ました」", "“Então... é que eu achei que hoje era a ‘próxima’.”"], ["千代さんは急いでお湯をわかしました。", "Chiyo correu para pôr a água no fogo."]] }
+    ],
+    "palavras": [{ "t": "引っ越して", "pt": "mudando-se de casa" }, { "t": "今度", "pt": "a próxima vez" }, { "t": "玄関", "pt": "porta de entrada" }, { "t": "ぱんじゅう", "pt": "bolinho recheado de Otaru" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Sobre o que é a história?", "o": ["Um convite repetido a um vizinho novo", "Uma briga por causa de neve", "Uma vaga na universidade"], "c": 0, "onde": 2 },
+      { "tipo": "detalhe", "q": "O que o rapaz leva no domingo?", "o": ["Uma lata de chá", "Uma caixa de doces", "Uma pá de neve"], "c": 1, "onde": 9 },
+      { "tipo": "conclusao", "q": "O que o rapaz queria dizer com “fica para a próxima”?", "o": ["Que não gostava de chá", "Que preferia café", "Que aceitaria mesmo, outro dia"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "convite-a2-06", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "mensagem",
+    "titulo": "カレーを食べに来て", "titulo_pt": "Venham comer curry", "lugar": "奈良", "nomes": ["梓"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["みんな、元気？", "Gente, tudo bem?"], ["梓です。", "Aqui é a Azusa."], ["先週、新しい部屋に引っ越しました。", "Me mudei semana passada."]] },
+      { "f": [["今度の土曜日、カレーを食べに来ない？", "No sábado que vem, não querem vir comer um curry?"], ["駅から歩いて8分、赤いポストの隣のアパートです。", "É o prédio do lado da caixa de correio vermelha, a 8 minutos a pé da estação."]] },
+      { "f": [["土曜がだめな人は、日曜でもいいです。", "Quem não puder no sábado pode vir no domingo."], ["カレーは2日目のほうがおいしいから、日曜の人は得です。", "Curry é melhor no segundo dia, então quem vier domingo sai ganhando."]] },
+      { "f": [["飲み物は持って来なくてもいいです。", "Não precisa trazer bebida."], ["ご飯もたくさんあります。", "Arroz tem de sobra."], ["皿は紙の皿を買いました。", "Comprei pratos de papel."]] },
+      { "f": [["でも、一つお願いがあります。", "Só tenho um pedido."], ["スプーンを持って来てください。", "Tragam colher."], ["引っ越しの箱を全部開けても、1本しか出て来ませんでした。", "Abri todas as caixas da mudança e só apareceu uma."]] },
+      { "f": [["返事は木曜日までにね。", "Respondam até quinta."]] }
+    ],
+    "palavras": [{ "t": "得", "pt": "vantagem" }, { "t": "紙", "pt": "papel" }, { "t": "返事", "pt": "resposta" }, { "t": "スプーン", "pt": "colher" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que Azusa escreve aos amigos?", "o": ["Para chamá-los para um curry na casa nova", "Para pedir ajuda na mudança", "Para vender pratos usados"], "c": 0, "onde": 3 },
+      { "tipo": "detalhe", "q": "Por que quem vier domingo sai ganhando?", "o": ["Haverá mais lugar", "O curry estará melhor", "Ela terá comprado bebidas"], "c": 1, "onde": 6 },
+      { "tipo": "conclusao", "q": "Por que ela pede que tragam colher?", "o": ["Prefere não lavar louça", "Os pratos de papel vêm sem talher", "Só achou uma depois da mudança"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "convite-a2-07", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "aviso",
+    "titulo": "みんなで餃子を包みませんか", "titulo_pt": "Vamos rechear gyoza juntos?", "lugar": "浜松", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["町内会から、お誘いのお知らせです。", "Um convite da associação do bairro."]] },
+      { "f": [["今月の第3日曜日、公民館で餃子を作ります。", "No terceiro domingo deste mês vamos fazer gyoza no centro comunitário."], ["一緒に作りませんか。", "Não quer vir fazer com a gente?"]] },
+      { "f": [["朝10時に始めて、12時に食べます。", "Começamos às 10h e comemos ao meio-dia."], ["作る人は無料です。", "Quem cozinha não paga."], ["食べるだけの人は500円もらいます。", "De quem só come, cobramos 500 ienes."]] },
+      { "f": [["包んだことがない人も大丈夫です。", "Quem nunca recheou um também pode vir."], ["形が悪くても、焼いたあとはみんな同じです。", "Ficou torto? Depois de frito é tudo igual."]] },
+      { "f": [["来ない人は、返事をしなくてもいいです。", "Quem não vier nem precisa responder."], ["断る理由もいりません。", "Também não precisa inventar desculpa."]] },
+      { "f": [["ただ、去年は食べるだけの人が52人、作る人が3人でした。", "Só lembrando: ano passado foram 52 pessoas só para comer e 3 para cozinhar."], ["今年はどうか、手を貸してください。", "Este ano, por favor, deem uma mãozinha."]] }
+    ],
+    "palavras": [{ "t": "町内会", "pt": "associação de moradores" }, { "t": "公民館", "pt": "centro comunitário" }, { "t": "包んだ", "pt": "recheado e fechado" }, { "t": "断る", "pt": "recusar" }, { "t": "形", "pt": "formato" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "Para que o aviso convida?", "o": ["Para um mutirão de limpeza", "Para fazer gyoza em grupo", "Para uma reunião de orçamento"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "Quem paga 500 ienes?", "o": ["Quem só vai comer", "Quem chega depois das 10h", "Quem nunca recheou gyoza"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "O que a associação mais deseja este ano?", "o": ["Arrecadar mais dinheiro", "Receber respostas por escrito", "Ter mais gente cozinhando"], "c": 2, "onde": 10 }
+    ]
+  },
+  {
+    "id": "convite-a2-08", "nivel": "A2", "tema": "comida-e-compras", "capacidade": "convite", "genero": "diario",
+    "titulo": "孫とパフェ", "titulo_pt": "Parfait com a neta", "lugar": "東京", "nomes": ["昇"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["5月8日。", "8 de maio."], ["高校生の孫を商店街に誘った。", "Chamei minha neta, que está no ensino médio, para a rua do comércio."], ["「コロッケを食べに行かないか」と聞いた。", "Perguntei: “Não quer ir comer um croquete?”"]] },
+      { "f": [["孫は携帯を見たまま、「今日は部活があるから」と言った。", "Sem tirar os olhos do celular, ela disse: “Hoje tem treino do clube.”"], ["「また今度ね」とも言った。", "Disse também: “Outro dia.”"], ["この「今度」は来ないと思う。", "Acho que esse “outro dia” não chega."]] },
+      { "f": [["一人でコロッケを2つ食べた。", "Comi dois croquetes sozinho."], ["肉屋の奥さんが「昇さん、今日は寂しそうね」と言った。", "A mulher do açougueiro disse: “O senhor está com um ar tristinho hoje, seu Noboru.”"]] },
+      { "f": [["5月16日。", "16 de maio."], ["孫から「おじいちゃん、日曜日にパフェを食べに行かない？」と連絡が来た。", "Chegou mensagem da neta: “Vô, não quer tomar um parfait no domingo?”"]] },
+      { "f": [["パフェは食べたことがない。", "Nunca comi parfait."], ["でも、すぐに「行く」と返事をした。", "Mas respondi na mesma hora que ia."]] },
+      { "f": [["日曜日は結婚式のときのスーツを着た。", "No domingo, vesti o terno que uso em casamentos."], ["孫は笑ったが、写真をたくさん撮ってくれた。", "Ela riu, mas tirou um monte de fotos minhas."], ["次は私がコロッケに誘う番だ。", "Agora é a minha vez de chamar para o croquete."]] }
+    ],
+    "palavras": [{ "t": "孫", "pt": "neta, neto" }, { "t": "部活", "pt": "clube da escola" }, { "t": "寂しそう", "pt": "com ar triste" }, { "t": "番", "pt": "a vez" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "O que o avô registra no diário?", "o": ["A inauguração de um açougue", "Convites entre ele e a neta", "Um casamento na família"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "O que o avô veste no domingo?", "o": ["O terno de casamento", "O avental do açougue", "O uniforme do clube"], "c": 0, "onde": 12 },
+      { "tipo": "conclusao", "q": "Por que ele acha que o croquete agora vai dar certo?", "o": ["O clube da neta acabou", "O açougue vai fazer parfait", "Ela já mostrou que quer sair com ele"], "c": 2, "onde": 9 }
+    ]
+  }
+]

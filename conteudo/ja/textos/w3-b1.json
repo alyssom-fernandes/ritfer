@@ -1,0 +1,296 @@
+[
+  {
+    "id": "compras-b1-01", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "dialogo",
+    "titulo": "セーターの穴", "titulo_pt": "O furo no suéter", "lugar": "東京", "nomes": ["美穂"],
+    "vozes": { "美穂": "f", "店員": "m" },
+    "paragrafos": [
+      { "q": "美穂", "f": [["すみません、このセーターを返品したいんですが。", "Com licença, eu queria devolver este suéter."]] },
+      { "q": "店員", "f": [["レシートはお持ちでしょうか。", "A senhora trouxe a nota?"]] },
+      { "q": "美穂", "f": [["はい、これです。", "Trouxe, está aqui."], ["おととい買ったばかりなのに、右の袖に穴が開いていたんです。", "Comprei anteontem, e a manga direita já veio com um furo."], ["まだ一度も着ていません。", "Não usei nem uma vez."]] },
+      { "q": "店員", "f": [["それは大変失礼いたしました。", "Mil desculpas pelo transtorno."], ["少々拝見します。", "Permita-me dar uma olhada."]] },
+      { "f": [["店員は右の袖を明るいところでよく見てから、左の袖も裏返した。", "O vendedor examinou a manga direita na luz e depois virou também a esquerda."]] },
+      { "q": "店員", "f": [["お客様、左にも同じ穴がございます。", "Senhora, a esquerda tem um furo igual."]] },
+      { "q": "美穂", "f": [["両方ですか。", "As duas?"], ["ひどいですね。交換してもらえますか。", "Que absurdo. Dá para trocar?"]] },
+      { "q": "店員", "f": [["実はこれは、親指を通すための穴なんです。", "Na verdade, esse furo é para passar o polegar."], ["手の甲まで温かくなるように作られています。", "É feito para esquentar até as costas da mão."]] },
+      { "f": [["美穂さんは黙って親指を穴に通してみた。", "Miho, calada, experimentou passar o polegar pelo furo."], ["確かに、手がすっぽり包まれる。", "De fato, a mão fica toda agasalhada."]] },
+      { "q": "美穂", "f": [["……あの、返品はやめておきます。", "...Olha, vou desistir da devolução."]] },
+      { "q": "店員", "f": [["ありがとうございます。", "Muito obrigado."], ["これがあれば、手袋は要らないかもしれませんよ。", "Com ele, talvez a senhora nem precise de luva."]] },
+      { "q": "美穂", "f": [["じゃあ、手袋を買うお金が浮きますね。", "Então economizei o dinheiro das luvas."]] }
+    ],
+    "palavras": [{ "t": "返品", "pt": "devolução" }, { "t": "袖", "pt": "manga" }, { "t": "交換", "pt": "troca" }, { "t": "親指", "pt": "polegar" }, { "t": "手袋", "pt": "luvas" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "美穂さんは何をしに店に来ましたか。", "o": ["セーターを返すため", "手袋を買うため", "仕事を探すため"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "穴はどこにありましたか。", "o": ["背中の真ん中", "両方の袖", "右のポケット"], "c": 1, "onde": 8 },
+      { "tipo": "conclusao", "q": "美穂さんが返品をやめたのはなぜですか。", "o": ["レシートが見つからなかったから", "店員がお金を返せないと言ったから", "穴は便利な作りだと分かったから"], "c": 2, "onde": 11 }
+    ]
+  },
+  {
+    "id": "compras-b1-02", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "dialogo",
+    "titulo": "鳴らない風鈴", "titulo_pt": "O sino de vento mudo", "lugar": "小樽", "nomes": ["勝"],
+    "vozes": { "勝": "m", "店員": "f" },
+    "paragrafos": [
+      { "q": "勝", "f": [["先週ここで風鈴を買ったんですが、全然鳴らないんです。", "Comprei este sino de vento aqui semana passada, mas ele não toca de jeito nenhum."], ["交換してもらいたいんですが。", "Eu queria trocar."]] },
+      { "q": "店員", "f": [["申し訳ありません。窓の近くに掛けていらっしゃいますか。", "Sinto muito. O senhor pendurou perto da janela?"]] },
+      { "q": "勝", "f": [["はい。台風のような風の日にも、静かなままでした。", "Pendurei. Até num dia de ventania, parecendo tufão, ficou quietinho."]] },
+      { "f": [["店員は箱を開けて、風鈴を手に取った。", "A vendedora abriu a caixa e pegou o sino."], ["ガラスにはひびもないし、中の玉もちゃんと付いている。", "O vidro não tem trinca, e a bolinha de dentro está no lugar."]] },
+      { "q": "店員", "f": [["お客様、下の紙はどうされましたか。", "Senhor, o que foi feito do papel que ficava embaixo?"]] },
+      { "q": "勝", "f": [["紙？ああ、長い紙が付いていましたね。", "Papel? Ah, vinha um papel comprido, né."], ["値札だと思って、外してしまいました。", "Achei que era a etiqueta de preço e tirei."]] },
+      { "q": "店員", "f": [["あの紙が風を受けると、風鈴が鳴るんです。", "É aquele papel que pega o vento e faz o sino tocar."], ["まだお持ちですか。", "O senhor ainda tem ele?"]] },
+      { "q": "勝", "f": [["捨てていないはずです。", "Jogar fora eu não joguei, tenho certeza."], ["ええと、確かきれいな青い金魚の絵があって……。", "Deixa eu ver, tinha um desenho bonito de um peixinho vermelho na água azul..."]] },
+      { "f": [["勝さんはかばんから読みかけの本を出した。", "Masaru tirou da bolsa o livro que estava lendo."], ["ページの間から、金魚の紙が顔を出している。", "Do meio das páginas, lá estava o papel do peixinho dando as caras."]] },
+      { "q": "勝", "f": [["これ、本のしおりにちょうどよかったんです。", "É que ele deu um marcador de página perfeito."]] },
+      { "q": "店員", "f": [["では、しおりをもう一枚お付けしましょうか。", "Então quer que eu lhe dê mais um marcador?"]] }
+    ],
+    "palavras": [{ "t": "風鈴", "pt": "sino de vento" }, { "t": "鳴らない", "pt": "não toca" }, { "t": "ひび", "pt": "trinca" }, { "t": "値札", "pt": "etiqueta de preço" }, { "t": "しおり", "pt": "marcador de página" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "勝さんの困っていることは何ですか。", "o": ["風鈴の音がしないこと", "風鈴が割れてしまったこと", "値段が高すぎたこと"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "下の紙は今どこにありますか。", "o": ["店の箱の中", "読みかけの本の中", "家の窓の近く"], "c": 1, "onde": 14 },
+      { "tipo": "conclusao", "q": "風鈴が鳴らなかったのはなぜですか。", "o": ["ガラスにひびが入っていたから", "中の玉が取れていたから", "勝さんが風を受ける紙を外したから"], "c": 2, "onde": 8 }
+    ]
+  },
+  {
+    "id": "compras-b1-03", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "relato",
+    "titulo": "左の靴が二つ", "titulo_pt": "Dois pés esquerdos", "lugar": "浜松", "nomes": ["弘子"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["弘子さんは工場で立ったまま働いているので、靴には厳しい。", "Como trabalha em pé numa fábrica, Hiroko é exigente com sapato."], ["日曜日に、底の厚い黒い靴を選んで、箱に入れてもらった。", "No domingo, escolheu um preto de sola grossa e levou na caixa."]] },
+      { "f": [["ところが、月曜の朝に箱を開けると、左の靴が二つ並んでいた。", "Só que, na segunda de manhã, ao abrir a caixa, deu com dois pés esquerdos lado a lado."], ["一つは23センチで、もう一つは25センチだった。", "Um era 23 e o outro, 25."]] },
+      { "f": [["しかたなく古い靴で出勤して、仕事が終わるとすぐ店へ向かった。", "Sem remédio, foi trabalhar com o sapato velho e, assim que saiu, correu para a loja."], ["レシートも箱もある。", "Levava a nota e a caixa."], ["「交換してほしいんですが」と言う準備もしておいた。", "Já tinha até ensaiado o “eu queria fazer uma troca”."]] },
+      { "f": [["レジには先に、背の高い女の人がいた。", "Na frente dela, no caixa, havia uma mulher alta."], ["その人は少し怒ったような声で、店員に箱を見せていた。", "Ela mostrava uma caixa ao atendente, com voz de quem não gostou."]] },
+      { "f": [["「これ、右が二つ入っていたんです」", "“Olha, vieram dois pés direitos.”"]] },
+      { "f": [["店員が困った顔でパソコンを調べようとしたとき、弘子さんは自分の箱を横に置いた。", "Quando o atendente, sem graça, ia consultar o computador, Hiroko pôs a sua caixa ao lado."]] },
+      { "f": [["二人はその場で靴を一つずつ交換した。", "Ali mesmo, cada uma trocou um pé com a outra."], ["店員は何もしていないのに、深く頭を下げた。", "O atendente, que não tinha feito nada, curvou-se até embaixo."], ["帰りに、背の高い女の人が「25センチのほうも、大事にします」と笑った。", "Na saída, a mulher alta riu: “Vou cuidar bem do meu 25.”"]] }
+    ],
+    "palavras": [{ "t": "厳しい", "pt": "exigente, rigorosa" }, { "t": "底", "pt": "sola" }, { "t": "出勤", "pt": "ida ao trabalho" }, { "t": "準備", "pt": "preparação" }, { "t": "怒った", "pt": "irritado" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "弘子さんの靴にはどんな問題がありましたか。", "o": ["底がすぐに取れた", "両方とも左だった", "色が注文と違った"], "c": 1, "onde": 2 },
+      { "tipo": "detalhe", "q": "レジで先に待っていた人は何を持っていましたか。", "o": ["右の靴が二つ入った箱", "古くなった仕事の靴", "別の店のレシート"], "c": 0, "onde": 9 },
+      { "tipo": "conclusao", "q": "この問題はどのように解決しましたか。", "o": ["店がお金を全部返した", "店員が倉庫から新しい靴を出した", "客の二人が靴を一つずつ換えた"], "c": 2, "onde": 11 }
+    ]
+  },
+  {
+    "id": "compras-b1-04", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "relato",
+    "titulo": "黒くなったレシート", "titulo_pt": "A nota que ficou preta", "lugar": "福岡", "nomes": ["満"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["満さんが買った扇風機は、三日で首が動かなくなった。", "O ventilador que Mitsuru comprou parou de girar a cabeça em três dias."], ["保証があるから大丈夫だと思っていた。", "Ele achava que, com a garantia, não haveria problema."]] },
+      { "f": [["ところが、レシートを車の窓の近くに置きっぱなしにしていた。", "Acontece que ele tinha largado a nota perto da janela do carro."], ["夏の強い日差しのために、紙は一面真っ黒になっていた。", "Por causa do sol forte do verão, o papel estava inteirinho preto."]] },
+      { "f": [["満さんは黒い紙と扇風機を抱えて、店へ行った。", "Mitsuru foi à loja abraçado ao ventilador, com o papel preto na mão."], ["「返品したいんですが、これがレシートです」", "“Eu queria devolver. Esta aqui é a nota.”"]] },
+      { "f": [["若い店員は紙を明かりに向けたり、裏から見たりしたが、何も読めなかった。", "O atendente, novinho, pôs o papel contra a luz, olhou pelo verso, e não leu nada."]] },
+      { "f": [["「ポイントカードをお持ちなら、買った記録が残っているかもしれません」", "“Se o senhor tiver cartão de pontos, a compra pode estar registrada.”"], ["満さんは財布の奥からカードを出した。", "Mitsuru pescou o cartão do fundo da carteira."]] },
+      { "f": [["店員は画面を見て、少し首をかしげた。", "O atendente olhou a tela e inclinou a cabeça, intrigado."], ["「先週のご購入、確認できました」", "“Achei a compra da semana passada.”"], ["店員は少し間を置いて、こう続けた。", "O atendente fez uma pausa e continuou:"], ["「扇風機ですね。それから、去年の7月にも同じものをお買いになっています」", "“Um ventilador. E em julho do ano passado o senhor levou um igualzinho.”"]] },
+      { "f": [["満さんは忘れていた。", "Mitsuru não se lembrava."], ["去年の扇風機は、箱のまま押し入れに入っているはずだ。", "O do ano passado devia estar no armário, ainda na caixa."]] },
+      { "f": [["今度の扇風機は交換してもらえた。", "O ventilador novo foi trocado sem problema."], ["その晩、部屋には二台の風が吹いた。", "Naquela noite, sopraram dois ventos no quarto."]] }
+    ],
+    "palavras": [{ "t": "扇風機", "pt": "ventilador" }, { "t": "保証", "pt": "garantia" }, { "t": "日差し", "pt": "raios de sol" }, { "t": "記録", "pt": "registro" }, { "t": "押し入れ", "pt": "armário embutido" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "満さんは何のために店へ行きましたか。", "o": ["もう一台買うため", "壊れた扇風機を返すため", "ポイントカードを作るため"], "c": 1, "onde": 5 },
+      { "tipo": "detalhe", "q": "レシートが黒くなったのはなぜですか。", "o": ["強い日に当たったから", "雨にぬれたから", "子どもが色を塗ったから"], "c": 0, "onde": 3 },
+      { "tipo": "conclusao", "q": "その晩、風が二台分だったのはなぜですか。", "o": ["店がもう一台くれたから", "隣の人に借りたから", "去年買ったのも出して使ったから"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "compras-b1-05", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "mensagem",
+    "titulo": "スープが入っていません", "titulo_pt": "Faltou o caldo", "lugar": "秋田", "nomes": ["雅子"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["お店のご担当者様", "Prezados responsáveis pela loja,"]] },
+      { "f": [["いつもお世話になっております。", "Sou cliente de vocês há tempos."], ["注文番号2045の雅子と申します。", "Meu nome é Masako, pedido número 2045."]] },
+      { "f": [["昨日、きりたんぽ鍋のセットが届きました。", "Ontem chegou o kit de ensopado de kiritanpo."], ["丁寧に包んでくださって、ありがとうございました。", "Obrigada por embalarem com tanto cuidado."], ["きりたんぽ、鶏肉、せりは入っていたのですが、スープが見当たりません。", "Vieram o kiritanpo, o frango e o agrião japonês, mas não encontro o caldo."]] },
+      { "f": [["土曜日に家族が集まるので、できれば金曜日までに送っていただきたいんですが。", "Como a família vem no sábado, eu queria, se possível, que o enviassem até sexta."], ["難しい場合は、その分を返金してもらえないでしょうか。", "Se não der, será que podem me devolver o valor?"]] },
+      { "f": [["お忙しいところすみません。", "Desculpem o incômodo na correria."], ["お返事をお待ちしています。", "Fico no aguardo."]] },
+      { "f": [["追伸。", "P.S."], ["ごめんなさい。", "Perdão."], ["箱を捨てようとしたら、底の紙の下にスープがありました。", "Quando fui jogar a caixa fora, o caldo estava debaixo do papel do fundo."]] },
+      { "f": [["きちんと確かめずに連絡してしまい、本当に恥ずかしいです。", "Que vergonha ter escrito sem conferir direito."], ["返金も発送も必要ありません。", "Não precisam devolver nem mandar nada."], ["かわりに、同じセットをもう一つ注文させてください。", "Em compensação, me deixem encomendar outro kit igual."], ["土曜日に来る人が、五人から九人に増えました。", "Quem vem no sábado passou de cinco para nove."]] }
+    ],
+    "palavras": [{ "t": "担当者", "pt": "responsável" }, { "t": "届きました", "pt": "chegou" }, { "t": "返金", "pt": "reembolso" }, { "t": "追伸", "pt": "pós-escrito" }, { "t": "発送", "pt": "envio" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "雅子さんは最初、何を伝えたかったのですか。", "o": ["注文した品が一つ足りないこと", "鶏肉が傷んでいたこと", "届く日を間違えたこと"], "c": 0, "onde": 5 },
+      { "tipo": "detalhe", "q": "スープはどこにありましたか。", "o": ["冷蔵庫の中", "玄関の外", "箱の底の紙の下"], "c": 2, "onde": 12 },
+      { "tipo": "conclusao", "q": "もう一つ注文するのはなぜですか。", "o": ["前のスープがまずかったから", "食べる人が増えたから", "店に断られたから"], "c": 1, "onde": 16 }
+    ]
+  },
+  {
+    "id": "compras-b1-06", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "aviso",
+    "titulo": "返品と交換のご案内", "titulo_pt": "Regras de devolução e troca", "lugar": "高松", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["当店でのお買い物、ありがとうございます。", "Obrigado por comprar na nossa loja."], ["返品と交換についてお知らせします。", "Seguem as regras de devolução e troca."]] },
+      { "f": [["服と台所の道具は、2週間以内ならレシートと一緒にお持ちください。", "Roupas e utensílios de cozinha: traga com a nota em até duas semanas."], ["値札を外してしまった服も、使っていなければ交換できます。", "Mesmo sem a etiqueta, a roupa pode ser trocada se não tiver sido usada."]] },
+      { "f": [["下着と食べ物は、返品をお受けできません。", "Roupa de baixo e alimentos não podem ser devolvidos."], ["ただし、袋が破れていたり、品が傷んでいたりした場合は、その日のうちにご連絡ください。", "Mas, se a embalagem vier rasgada ou o produto estragado, avise no mesmo dia."]] },
+      { "f": [["レシートをなくされた方も、まずは店員にご相談ください。", "Perdeu a nota? Fale primeiro com um atendente."], ["カードでお支払いの場合は、記録が見つかることがあります。", "Em pagamento com cartão, às vezes achamos o registro."]] },
+      { "f": [["返金は、お支払いと同じ方法でいたします。", "O reembolso é feito do mesmo jeito que o pagamento."], ["現金で買ったのにカードへ戻すことはできません。", "Compra em dinheiro não pode ser estornada no cartão."]] },
+      { "f": [["最後にお願いです。", "Por fim, um pedido."], ["うどんの麺が思ったより硬かった、という返品はお受けしておりません。", "Não aceitamos devolução de udon por estar “mais duro do que eu esperava”."], ["それは好みの問題ですし、高松では硬いほど喜ぶ方もいらっしゃいます。", "É questão de gosto, e em Takamatsu há quem fique mais feliz quanto mais duro estiver."]] }
+    ],
+    "palavras": [{ "t": "返品", "pt": "devolução" }, { "t": "下着", "pt": "roupa de baixo" }, { "t": "傷んで", "pt": "estragado" }, { "t": "現金", "pt": "dinheiro vivo" }, { "t": "好み", "pt": "gosto pessoal" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "これは何についてのお知らせですか。", "o": ["新しい店員の募集", "返品と交換の決まり", "店の営業時間の変更"], "c": 1, "onde": 1 },
+      { "tipo": "detalhe", "q": "傷んだ食べ物を買った人は、どうすればいいですか。", "o": ["その日のうちに店に知らせる", "2週間以内に持って行く", "カード会社に電話する"], "c": 0, "onde": 5 },
+      { "tipo": "conclusao", "q": "麺が硬いという理由で返せないのはなぜですか。", "o": ["麺は服と同じ扱いだから", "レシートが出ない品だから", "硬さは人によって好き嫌いがあるから"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "compras-b1-07", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "compras", "genero": "noticia",
+    "titulo": "片方だけのくつ下屋", "titulo_pt": "A loja de meia avulsa", "lugar": "奈良", "nomes": ["里美"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["奈良の商店街に、くつ下を1枚から買える店ができた。", "Abriu numa rua de comércio de Nara uma loja que vende meia a partir de um pé só."], ["値段は1枚250円で、右と左の区別はない。", "Cada pé custa 250 ienes, e não há direito nem esquerdo."]] },
+      { "f": [["店主の里美さんは、近くの工場で長く働いていた。", "A dona, Satomi, trabalhou muitos anos numa fábrica das redondezas."], ["「片方だけ穴が開いたのに、両方捨てるのはもったいないと思ったんです」と話す。", "“Eu achava um desperdício jogar fora as duas quando só uma furava”, conta."]] },
+      { "f": [["客は色見本を持って来れば、残った1枚に近い色を選んでもらえる。", "Quem leva o pé que sobrou recebe ajuda para escolher uma cor parecida."], ["ぴったり合わない場合は、わざと全然違う色を勧めることもあるそうだ。", "Quando nada combina direito, ela diz que às vezes recomenda de propósito uma cor completamente diferente."]] },
+      { "f": [["開店から三か月、意外なことが起きた。", "Três meses depois da inauguração, aconteceu uma coisa inesperada."], ["家で余っていた片方だけのくつ下を、店に置いて行く客が増えたのだ。", "Cresceu o número de clientes que deixam na loja as meias solteiras que sobravam em casa."]] },
+      { "f": [["店の奥のかごには、今では300枚以上が入っている。", "O cesto no fundo da loja já tem mais de 300."], ["この中から似ている2枚を見つけた人は、無料で持って帰ってもいい。", "Quem achar ali duas parecidas pode levar de graça."]] },
+      { "f": [["最近は、かごを探すためだけに来る高校生もいる。", "Ultimamente há estudantes que aparecem só para garimpar o cesto."], ["里美さんは「商品より人気があるのが、少し困ります」と笑った。", "“O problema é que ele faz mais sucesso que a mercadoria”, riu Satomi."]] }
+    ],
+    "palavras": [{ "t": "片方", "pt": "um do par" }, { "t": "もったいない", "pt": "um desperdício" }, { "t": "見本", "pt": "amostra" }, { "t": "余って", "pt": "sobrando" }, { "t": "商品", "pt": "mercadoria" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "この店の特別なところは何ですか。", "o": ["くつ下を1枚でも売ること", "くつ下を無料で直すこと", "工場の中で商売すること"], "c": 0, "onde": 0 },
+      { "tipo": "detalhe", "q": "里美さんがこの店を始めた理由は何ですか。", "o": ["工場がなくなったから", "片方のために両方捨てるのが惜しかったから", "高校生に頼まれたから"], "c": 1, "onde": 3 },
+      { "tipo": "conclusao", "q": "店主が少し困っているのはなぜですか。", "o": ["かごが小さくて入らないから", "客がお金を払わずに商品を取るから", "無料のかごのほうが人を集めているから"], "c": 2, "onde": 11 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-01", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "dialogo",
+    "titulo": "土鍋でご飯", "titulo_pt": "Arroz na panela de barro", "lugar": "秋田", "nomes": ["一郎", "海斗"],
+    "vozes": { "一郎": "m", "海斗": "m" },
+    "paragrafos": [
+      { "q": "海斗", "f": [["お父さん、炊飯器が壊れた。", "Pai, a panela elétrica de arroz quebrou."], ["土鍋でご飯を炊くには、どうすればいい？", "Para fazer arroz na panela de barro, como é que eu faço?"]] },
+      { "q": "一郎", "f": [["まず米を洗ってから、30分水に入れておくんだ。", "Primeiro lava o arroz e depois deixa 30 minutos de molho."], ["水は米より少し多めでいい。", "De água, um pouco mais que de arroz."]] },
+      { "q": "海斗", "f": [["30分も？", "Trinta minutos?"], ["今すぐ食べたいのに。", "Mas eu quero comer agora."]] },
+      { "q": "一郎", "f": [["待たないと、真ん中が硬くなるぞ。", "Se não esperar, o miolo fica duro."], ["それからふたをして、強い火にかける。", "Depois tampa e põe no fogo alto."]] },
+      { "q": "海斗", "f": [["分かった。沸いたら？", "Entendi. E quando ferver?"]] },
+      { "q": "一郎", "f": [["沸いたら弱い火にして、12分。", "Ferveu, abaixa o fogo e conta 12 minutos."], ["その間は、絶対にふたを開けないでくれ。", "Nesse tempo, não abre a tampa de jeito nenhum."]] },
+      { "q": "海斗", "f": [["あのさ、ふたがないんだけど。", "Então... é que não tem tampa."], ["引っ越しのときに割ってしまって。", "Quebrei na mudança."]] },
+      { "q": "一郎", "f": [["ふたのない土鍋は、ただの大きい皿だろう。", "Panela de barro sem tampa é só um prato fundo, né."], ["何か重くて平らなものを探してみろ。", "Vê se acha alguma coisa pesada e chata."]] },
+      { "f": [["しばらくして、海斗さんから写真が届いた。", "Um tempo depois, chegou uma foto de Kaito."], ["土鍋の上にフライパンがのせてあった。", "Em cima da panela de barro havia uma frigideira."], ["その下には、きれいな茶色のおこげが見えた。", "Embaixo dela dava para ver uma raspinha douradinha e linda."]] },
+      { "q": "海斗", "f": [["おこげだけは完璧にできたよ。", "Pelo menos a raspinha ficou perfeita."]] },
+      { "q": "一郎", "f": [["それ、お母さんには教えるな。三十年、おこげを作ろうとしているんだから。", "Não conta isso pra sua mãe. Faz trinta anos que ela tenta fazer raspinha."]] }
+    ],
+    "palavras": [{ "t": "炊飯器", "pt": "panela elétrica de arroz" }, { "t": "土鍋", "pt": "panela de barro" }, { "t": "炊く", "pt": "cozinhar arroz" }, { "t": "沸いたら", "pt": "quando ferver" }, { "t": "おこげ", "pt": "raspa tostada do arroz" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "海斗さんは父に何を聞きましたか。", "o": ["土鍋でのご飯の作り方", "炊飯器の直し方", "フライパンの選び方"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "沸いてから、してはいけないことは何ですか。", "o": ["火を弱くすること", "ふたを開けること", "米を洗うこと"], "c": 1, "onde": 10 },
+      { "tipo": "conclusao", "q": "父が母に黙っていてほしいのはなぜですか。", "o": ["土鍋のふたを割ったのは母だから", "母は炊飯器を買いたがっているから", "母ができないことを息子がすぐできたから"], "c": 2, "onde": 19 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-02", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "dialogo",
+    "titulo": "常連の教え", "titulo_pt": "A lição do freguês veterano", "lugar": "高松", "nomes": ["聡", "紀子"],
+    "vozes": { "聡": "m", "紀子": "f" },
+    "paragrafos": [
+      { "q": "紀子", "f": [["すみません、この店は初めてで、頼み方が分からないんです。", "Com licença, é a primeira vez que venho e não sei como se pede."]] },
+      { "q": "聡", "f": [["ああ、簡単ですよ。", "Ah, é fácil."], ["まず、お盆を取って列に並びます。", "Primeiro pegue uma bandeja e entre na fila."]] },
+      { "q": "紀子", "f": [["お盆ですね。それから？", "Bandeja. E depois?"]] },
+      { "q": "聡", "f": [["店の人に「かけの小」と言って、丼をもらいます。", "Peça ao atendente “um kake pequeno” e receba a tigela."], ["麺が入っていたら、そのままお湯に入れてください。", "Vindo o macarrão dentro, mergulhe na água quente."]] },
+      { "q": "紀子", "f": [["自分でですか。どのくらい？", "Eu mesma? Por quanto tempo?"]] },
+      { "q": "聡", "f": [["ゆっくり10数えるくらいです。", "O tempo de contar devagar até dez."], ["それ以上入れると、柔らかくなりすぎます。", "Passou disso, fica mole demais."]] },
+      { "q": "紀子", "f": [["勉強になります。", "Estou aprendendo muito."], ["だしは、どうするんですか。", "E o caldo, como faz?"]] },
+      { "q": "聡", "f": [["あの銀色の蛇口から出します。", "Sai daquela torneira prateada."], ["やけどしないように、丼は下の台に置いたままで。", "Para não se queimar, deixe a tigela apoiada embaixo."]] },
+      { "f": [["紀子さんは一つも間違えずに、熱いうどんを作った。", "Noriko preparou o udon quentinho sem errar nada."], ["ところが聡さんは、蛇口の前で丼を持ったまま止まっている。", "Satoshi, porém, está parado na frente da torneira, com a tigela na mão."]] },
+      { "q": "紀子", "f": [["どうしたんですか。", "O que foi?"]] },
+      { "q": "聡", "f": [["これ、どっちにひねるんでしたっけ。", "Para que lado é que gira isto mesmo?"], ["実は僕も今日が初めてで、ゆうべ動画を見て覚えたんです。", "Na verdade hoje também é a minha primeira vez; decorei num vídeo ontem à noite."]] }
+    ],
+    "palavras": [{ "t": "お盆", "pt": "bandeja" }, { "t": "だし", "pt": "caldo" }, { "t": "蛇口", "pt": "torneira" }, { "t": "やけど", "pt": "queimadura" }, { "t": "ひねる", "pt": "girar" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "聡さんは紀子さんに何を教えていますか。", "o": ["セルフのうどん屋の利用の仕方", "家でうどんの麺を作る方法", "動画の撮り方"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "麺はどのくらいお湯に入れますか。", "o": ["3分ぐらい", "10数えるくらい", "柔らかくなるまで"], "c": 1, "onde": 7 },
+      { "tipo": "conclusao", "q": "最後に分かることは何ですか。", "o": ["紀子さんは常連だった", "聡さんは店の人だった", "聡さんも経験がなかった"], "c": 2, "onde": 17 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-03", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "relato",
+    "titulo": "まるい餃子の焼き方", "titulo_pt": "Como se faz a roda de gyoza", "lugar": "浜松", "nomes": ["杏"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["中学生の杏さんは、家族のために初めて餃子を焼くことにした。", "An, que está no ginásio, resolveu fritar gyoza pela primeira vez para a família."], ["母に作り方を聞いて、紙に書いておいた。", "Perguntou à mãe como se fazia e anotou num papel."]] },
+      { "f": [["まず、冷たいフライパンに油を引いて、餃子を丸く並べる。", "Primeiro, unta a frigideira fria e arruma os gyoza em círculo."], ["並べ終わってから火をつけるのが大事だ。", "O importante é só acender o fogo depois de arrumar tudo."]] },
+      { "f": [["下の色が少し変わったら、お湯を入れてふたをする。", "Quando o fundo começa a mudar de cor, põe água quente e tampa."], ["水の音が小さくなるまで、触らないこと。", "Até o chiado da água diminuir, não se mexe."]] },
+      { "f": [["最後にふたを取って、油を少し足す。", "Por último, destampa e acrescenta um fio de óleo."], ["皿をフライパンにかぶせて、思い切ってひっくり返す。", "Cobre a frigideira com o prato e vira de uma vez, sem medo."]] },
+      { "f": [["杏さんは息を止めて、皿を返した。", "An prendeu a respiração e virou."], ["きつね色の丸い形が、一つも崩れずに現れた。", "Apareceu a roda dourada, sem um só gyoza fora do lugar."]] },
+      { "f": [["父は拍手して、弟は写真を撮った。", "O pai bateu palmas e o irmão tirou foto."], ["母は皿をじっと見てから、真ん中の穴を指さした。", "A mãe ficou olhando o prato e então apontou o buraco no meio."]] },
+      { "f": [["「もやしは？」", "“E o broto de feijão?”"], ["杏さんの紙には、もやしのことは一言も書かれていなかった。", "No papel de An não havia uma palavra sobre broto de feijão."], ["母は少し黙ってから、「言い忘れてた」と台所へ立った。", "Depois de um silêncio, a mãe disse “esqueci de falar” e foi para a cozinha."]] }
+    ],
+    "palavras": [{ "t": "油を引いて", "pt": "untando com óleo" }, { "t": "ひっくり返す", "pt": "virar de cabeça para baixo" }, { "t": "崩れず", "pt": "sem desmanchar" }, { "t": "拍手", "pt": "palmas" }, { "t": "指さした", "pt": "apontou" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "杏さんは何に挑戦しましたか。", "o": ["母の日のケーキ作り", "餃子を丸く焼くこと", "弟の弁当作り"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "火はいつつけますか。", "o": ["餃子を全部並べた後", "お湯を入れた後", "油を引く前"], "c": 0, "onde": 3 },
+      { "tipo": "conclusao", "q": "もやしがなかったのはなぜですか。", "o": ["杏さんが嫌いで抜いたから", "弟が先に食べてしまったから", "母が教えるのを忘れたから"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-04", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "relato",
+    "titulo": "おにぎりの1、2、3", "titulo_pt": "O um, dois, três do bolinho de arroz", "lugar": "東京", "nomes": ["一郎"],
+    "vozes": { "店員": "f" },
+    "paragrafos": [
+      { "f": [["一郎さんは70歳になるまで、コンビニのおにぎりを自分で開けたことがなかった。", "Até os 70 anos, Ichiro nunca tinha aberto sozinho um bolinho de arroz de loja de conveniência."], ["いつも妻が開けて、手に持たせてくれたからだ。", "Era sempre a esposa que abria e punha na mão dele."]] },
+      { "f": [["ある昼、妻が旅行でいないので、公園でおにぎりと戦うことになった。", "Um meio-dia, com a esposa viajando, ele teve de enfrentar um bolinho no parque."], ["袋を強く引いたら、のりが半分どこかへ飛んで行った。", "Puxou a embalagem com força e meia folha de alga saiu voando."]] },
+      { "f": [["次の日、一郎さんは店で若い店員に聞いてみた。", "No dia seguinte, perguntou na loja a uma atendente novinha."], ["高校生らしいその子は、とても真面目に教えてくれた。", "A menina, com jeito de estudante, explicou com a maior seriedade."]] },
+      { "q": "店員", "f": [["上の1を持って、下まで引いてください。", "Segure no 1, em cima, e puxe até embaixo."], ["次に2の角を横に引いて、最後に3です。", "Depois puxe o canto 2 para o lado, e por último o 3."], ["力を入れないでくださいね。", "Sem fazer força, viu?"]] },
+      { "f": [["一郎さんは店の前で、言われたとおりにやってみた。", "Ichiro fez na porta da loja exatamente como ela tinha dito."], ["のりは一枚のまま、ご飯をきれいに包んだ。", "A alga envolveu o arroz inteirinha, sem rasgar."], ["あまりうれしくて、店の中の店員に高く持ち上げて見せた。", "Ficou tão contente que ergueu o troféu para a atendente ver lá de dentro."]] },
+      { "f": [["その晩、一郎さんは帰って来た妻にこう言った。", "Naquela noite, ele disse à esposa, recém-chegada:"], ["「明日、おにぎりの開け方を教えてあげるよ」", "“Amanhã eu te ensino a abrir bolinho de arroz.”"], ["妻は30年以上、二人分を開けてきた人である。", "Ela é a pessoa que há mais de 30 anos abre os dos dois."]] }
+    ],
+    "palavras": [{ "t": "おにぎり", "pt": "bolinho de arroz" }, { "t": "のり", "pt": "alga seca" }, { "t": "角", "pt": "canto" }, { "t": "真面目", "pt": "séria, aplicada" }, { "t": "持ち上げて", "pt": "erguendo" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "一郎さんは何を覚えましたか。", "o": ["のりの作り方", "おにぎりの袋の開け方", "公園までの道"], "c": 1, "onde": 6 },
+      { "tipo": "detalhe", "q": "最初に失敗したとき、何が起きましたか。", "o": ["のりの半分が飛んで行った", "ご飯が全部落ちた", "袋が開かなかった"], "c": 0, "onde": 3 },
+      { "tipo": "conclusao", "q": "最後の一郎さんの言葉がおかしいのはなぜですか。", "o": ["妻はおにぎりが嫌いだから", "店員に教えると約束していたから", "教える相手のほうがずっと慣れているから"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-05", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "mensagem",
+    "titulo": "ぬか床の世話", "titulo_pt": "Como cuidar do farelo de conserva", "lugar": "小樽", "nomes": ["佳奈"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["佳奈へ。", "Kana,"], ["一週間、部屋を使ってくれてありがとう。", "obrigada por ficar no apartamento esta semana."], ["花に水をやるほかに、一つ大事な仕事があります。", "Além de regar as plantas, tem uma tarefa importante."]] },
+      { "f": [["台所の下に、ぬか床の入った白い箱があります。", "Embaixo da pia há uma caixa branca com a conserva de farelo de arroz."], ["毎日一回、手でよく混ぜてください。", "Mexa bem com a mão uma vez por dia."], ["手はきれいに洗って、水をふいてからにしてね。", "Antes, lave as mãos e enxugue bem, tá?"]] },
+      { "f": [["混ぜるときは、下のほうを上に持って来るようにします。", "Ao mexer, traga o que está embaixo para cima."], ["終わったら表面を平らにして、箱の横を布でふいておきます。", "Depois alise a superfície e limpe as laterais da caixa com um pano."]] },
+      { "f": [["きゅうりを食べたければ、塩を少しつけてから入れてください。", "Se quiser comer pepino, esfregue um pouco de sal antes de enfiar."], ["夜入れると、朝にはちょうどいい味になります。", "Colocando à noite, de manhã está no ponto."]] },
+      { "f": [["もし変なにおいがしても、すぐに捨てないでください。", "Se der um cheiro esquisito, não jogue fora logo."], ["混ぜるのを忘れなければ、たいてい元に戻ります。", "Sem esquecer de mexer, quase sempre volta ao normal."]] },
+      { "f": [["最後に一つ。", "Uma última coisa."], ["このぬか床は、祖母の代から数えて50年になります。", "Este farelo, contando desde a minha avó, tem 50 anos."], ["名前は「ぬか子」です。", "O nome dela é Nukako."], ["呼ばなくてもいいですが、返事をしても驚かないでください。", "Não precisa chamar, mas, se ela responder, não se assuste."]] }
+    ],
+    "palavras": [{ "t": "ぬか床", "pt": "conserva em farelo de arroz" }, { "t": "混ぜて", "pt": "mexa" }, { "t": "表面", "pt": "superfície" }, { "t": "きゅうり", "pt": "pepino" }, { "t": "におい", "pt": "cheiro" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "このメッセージで頼まれている大事な仕事は何ですか。", "o": ["ぬか床の世話をすること", "台所を掃除すること", "祖母に電話すること"], "c": 0, "onde": 3 },
+      { "tipo": "detalhe", "q": "変なにおいがするときは、どうしますか。", "o": ["塩をたくさん入れる", "すぐには捨てない", "箱を日に当てる"], "c": 1, "onde": 10 },
+      { "tipo": "conclusao", "q": "書いた人はぬか床をどう思っていますか。", "o": ["早くやめたい面倒な仕事", "店で売る大事な商品", "家族のように大切な存在"], "c": 2, "onde": 14 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-06", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "instrucoes",
+    "titulo": "屋台の楽しみ方", "titulo_pt": "Como aproveitar um carrinho de comida", "lugar": "福岡", "nomes": [],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["はじめて屋台に来る方のために、店主が順番を書きました。", "Para quem vem pela primeira vez, o dono escreveu o passo a passo."]] },
+      { "f": [["一、のれんをくぐる前に、席があるかどうか聞いてください。", "Um: antes de passar pela cortina, pergunte se há lugar."], ["二、荷物はひざの上か足の下に置きます。", "Dois: a bolsa vai no colo ou debaixo dos pés."]] },
+      { "f": [["三、隣の人が来たら、少しつめてください。", "Três: chegando alguém ao lado, aperte-se um pouco."], ["屋台では、知らない人と肩がぶつかるのが普通です。", "No carrinho, é normal encostar o ombro em desconhecido."]] },
+      { "f": [["四、座ったら、まず飲み物か料理を一つ注文します。", "Quatro: sentou, peça logo uma bebida ou um prato."], ["値段が心配なら、注文する前に聞いても大丈夫です。", "Se o preço preocupa, pode perguntar antes de pedir."], ["お酒を飲まなくても、まったく問題ありません。", "Se não bebe álcool, não tem problema nenhum."]] },
+      { "f": [["五、トイレは屋台にはないので、来る前に済ませておきましょう。", "Cinco: carrinho não tem banheiro, então vá antes."], ["途中で行きたくなったら、近くの駅か公園のを使ってください。", "Se apertar no meio, use o da estação ou o da praça aqui perto."]] },
+      { "f": [["六、待っている人がいたら、食べ終わって長く座らないでください。", "Seis: havendo gente esperando, terminou de comer, não fique sentado."]] },
+      { "f": [["七、店主の話は、途中で帰っても失礼になりません。", "Sete: não é grosseria ir embora no meio da história do dono."], ["最後まで聞こうとすると、朝になってしまいます。", "Quem tenta ouvir até o fim vê o dia amanhecer."]] }
+    ],
+    "palavras": [{ "t": "のれん", "pt": "cortina de tecido da entrada" }, { "t": "ひざ", "pt": "colo" }, { "t": "つめて", "pt": "chegue para lá" }, { "t": "済ませて", "pt": "resolvendo antes" }, { "t": "失礼", "pt": "falta de educação" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "この文章は何を説明していますか。", "o": ["屋台を開く方法", "屋台での過ごし方", "ラーメンの作り方"], "c": 1, "onde": 0 },
+      { "tipo": "detalhe", "q": "荷物はどこに置きますか。", "o": ["ひざの上か足の下", "隣の空いた席", "店主の後ろ"], "c": 0, "onde": 2 },
+      { "tipo": "conclusao", "q": "店主の話について、何が分かりますか。", "o": ["料金が高くなる", "聞かないと叱られる", "とても長く続く"], "c": 2, "onde": 12 }
+    ]
+  },
+  {
+    "id": "instrucoes-b1-07", "nivel": "B1", "tema": "comida-e-compras", "capacidade": "instrucoes", "genero": "diario",
+    "titulo": "くず餅を練る日", "titulo_pt": "O dia de mexer o doce de kuzu", "lugar": "奈良", "nomes": ["康平"],
+    "vozes": {},
+    "paragrafos": [
+      { "f": [["4月20日、晴れ。", "20 de abril, sol."], ["吉野の親戚から本物のくず粉をもらったので、くず餅を作ることにした。", "Ganhei de um parente de Yoshino a fécula de kuzu legítima e resolvi fazer o doce."]] },
+      { "f": [["作り方は、親戚が電話で教えてくれた。", "O parente explicou a receita por telefone."], ["くず粉に水と砂糖を入れて、よく溶かしてから火にかける。", "Junta água e açúcar à fécula, dissolve bem e só então leva ao fogo."]] },
+      { "f": [["「固まり始めたら、手を止めないで練れ」と言われた。", "“Quando começar a engrossar, mexe sem parar”, ele disse."], ["妻は「康平さん、三分で「疲れた」って言うよ」と笑っていた。", "Minha mulher ria: “Em três minutos o Kohei já vai dizer que cansou.”"]] },
+      { "f": [["二分で腕が痛くなった。", "Em dois o braço já doía."], ["それでも練り続けると、白かったものがだんだん透明になった。", "Continuei mexendo mesmo assim, e aquilo que era branco foi ficando transparente."]] },
+      { "f": [["透明になったら、ぬらした箱に入れて、氷水で冷やす。", "Ficou transparente, vai para uma forma molhada, que se resfria em água com gelo."], ["切ってきな粉をかけると、店で出るようなものができた。", "Cortei, joguei farinha de soja torrada, e saiu uma coisa digna de confeitaria."]] },
+      { "f": [["とてもおいしかったので、残りは明日のために冷蔵庫に入れた。", "Estava tão bom que guardei o resto na geladeira para amanhã."]] },
+      { "f": [["4月21日。", "21 de abril."], ["冷蔵庫を開けたら、くず餅は白くて硬くなっていた。", "Abri a geladeira e o doce estava branco e duro."], ["電話で言うと、親戚は「作ったらすぐ食べるんだ」と言った。", "Liguei, e o parente disse: “É pra comer assim que faz.”"], ["それは昨日言ってほしかった。", "Isso ele podia ter dito ontem."]] }
+    ],
+    "palavras": [{ "t": "くず粉", "pt": "fécula de kuzu" }, { "t": "練れ", "pt": "mexa amassando" }, { "t": "透明", "pt": "transparente" }, { "t": "きな粉", "pt": "farinha de soja torrada" }, { "t": "親戚", "pt": "parente" }],
+    "perguntas": [
+      { "tipo": "assunto", "q": "康平さんの日記は何についてですか。", "o": ["くず餅を作ったこと", "親戚の家へ行ったこと", "冷蔵庫を買ったこと"], "c": 0, "onde": 1 },
+      { "tipo": "detalhe", "q": "練っていると、色はどう変わりましたか。", "o": ["茶色くなった", "透明になった", "赤くなった"], "c": 1, "onde": 7 },
+      { "tipo": "conclusao", "q": "次の日の失敗の原因は何ですか。", "o": ["砂糖を入れ忘れたこと", "練る時間が短かったこと", "すぐ食べるものだと知らなかったこと"], "c": 2, "onde": 13 }
+    ]
+  }
+]
