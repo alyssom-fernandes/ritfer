@@ -172,7 +172,7 @@
 
 {#if parte === "objetivo"}
   <!-- o motivo e o "quando e onde" moram com o objetivo: são da pessoa, nas palavras dela -->
-  <section class="bloco" aria-label="Seu motivo">
+  <section class="bloco" aria-label="Seu motivo" id="aj-motivo">
     <label class="campo">Por que você está estudando
       <input bind:value={h.porque} maxlength="120" placeholder="Ex.: passar na entrevista sem travar" />
     </label>
@@ -186,7 +186,7 @@
        resto fica nas dicas e na Ajuda (rodada 12, 22/12/2026) -->
   <section class="bloco" aria-labelledby="t-metas">
     <h2 id="t-metas" class="repete">Metas e sequência</h2>
-    <h3 class="titulo-lista com-dica">Metas <Dica rotulo="Sobre as metas" texto="A meta mínima é pequena de propósito: num dia corrido, é o pouco que já vale a pena. A da semana conta dias com estudo, em qualquer ordem, e o que faltar não passa para a semana seguinte. As metas e o plano por data vão com a coleção e sincronizam." /></h3>
+    <h3 class="titulo-lista com-dica primeiro" id="aj-metas">Metas <Dica rotulo="Sobre as metas" texto="A meta mínima é pequena de propósito: num dia corrido, é o pouco que já vale a pena. A da semana conta dias com estudo, em qualquer ordem, e o que faltar não passa para a semana seguinte. As metas e o plano por data vão com a coleção e sincronizam." /></h3>
     <label class="campo">Meta mínima do dia
       <span class="linha"><input type="number" min="1" max="500" bind:value={h.meta} /> cartões</span>
     </label>
@@ -195,7 +195,7 @@
     </label>
 
     <!-- ligar e desligar é a chave dos outros Ajustes: o nome, a explicação embaixo e a peça à direita -->
-    <h3 class="titulo-lista com-dica">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um cartão ou um exercício de língua já faz o dia contar. A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}; sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total nunca zeram." /></h3>
+    <h3 class="titulo-lista com-dica" id="aj-sequencia">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um cartão ou um exercício de língua já faz o dia contar. A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}; sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total nunca zeram." /></h3>
     <div class="preferencia">
       <label class="chave">
         <input type="checkbox" role="switch" checked={h.sequencia !== false} onchange={(e) => (h.sequencia = e.currentTarget.checked)} />
@@ -210,7 +210,7 @@
       </select></span>
     </label>
 
-    <h3 class="titulo-lista">Dias de descanso</h3>
+    <h3 class="titulo-lista" id="aj-descanso">Dias de descanso</h3>
     <p class="nota">Não quebram a sequência.</p>
     <div class="dias-semana" role="group" aria-label="Dias de descanso">
       {#each SEMANA as [dia, nome] (dia)}
@@ -222,13 +222,13 @@
         <label class="chave">
           <input type="checkbox" role="switch" checked={(h.leves ?? []).length > 0} disabled={mexendoLeves} onchange={mudarLeves} />
           <span class="trilho" aria-hidden="true"><span></span></span>
-          <span class="texto"><strong>Menos revisões nesses dias</strong><span>As revisões já marcadas ficam como estão.</span></span>
+          <span class="texto"><strong>Menos revisões nesses dias</strong><span>Vale para as próximas revisões.</span></span>
         </label>
       </div>
     {/if}
     {#if avisoLeves}<p class="nota" role="status">{avisoLeves}</p>{/if}
 
-    <h3 class="titulo-lista">Plano por data</h3>
+    <h3 class="titulo-lista" id="aj-data">Plano por data</h3>
     <p class="nota">Para uma prova ou viagem.</p>
     {#if h.data}
       <div class="grade-data">
@@ -285,11 +285,11 @@
       {#if avisoPush}<p class="nota" role="status">{avisoPush}</p>{/if}
     {:else if precisaInstalar}
       <h3 class="titulo-lista">Lembrete à noite</h3>
-      <p class="nota">O aviso chega ao Ritfer instalado como app. No iPhone: no Safari, Compartilhar, Adicionar à Tela de Início; depois, abra o Ritfer por lá e volte aqui.</p>
+      <p class="nota">Instale o Ritfer para receber. No iPhone: Safari, Compartilhar, Adicionar à Tela de Início.</p>
     {/if}
 
     {#if podeEmblema}
-      <div class="preferencia">
+      <div class="preferencia" id="aj-icone">
         <label class="chave">
           <input type="checkbox" role="switch" checked={emblema} onchange={mudarEmblema} />
           <span class="trilho" aria-hidden="true"><span></span></span>
@@ -299,7 +299,7 @@
       {#if avisoEmblema}<p class="nota" role="alert">{avisoEmblema}</p>{/if}
     {/if}
 
-    <h3 class="titulo-lista com-dica">Lembrete no calendário <Dica rotulo="Para que serve" texto="Um evento que se repete todo dia na hora escolhida, no calendário do celular ou do computador (iPhone, Android, Outlook, Google). Serve onde o lembrete à noite não chega. Abra o arquivo baixado para adicionar ao calendário." /></h3>
+    <h3 class="titulo-lista com-dica" id="aj-calendario">Lembrete no calendário <Dica rotulo="Para que serve" texto="Um evento que se repete todo dia na hora escolhida, no calendário do celular ou do computador (iPhone, Android, Outlook, Google). Serve onde o lembrete à noite não chega. Abra o arquivo baixado para adicionar ao calendário." /></h3>
     <div class="linha">
       <input type="time" bind:value={horaIcs} aria-label="Hora do lembrete no calendário" />
       <button class="botao" onclick={baixarIcs}>Baixar o lembrete (.ics)</button>

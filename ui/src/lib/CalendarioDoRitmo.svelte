@@ -2,11 +2,13 @@
   O calendário do ritmo: o mesmo ano da linha do ritmo, numa grade de dias (uma coluna por
   semana, de domingo a sábado), como o Review Heatmap do Anki. Cinco tons do acento pela
   quantidade de revisões do dia, relativa ao maior dia do ano; hoje ganha um contorno em tinta.
-  Em telas estreitas a grade mostra as últimas 26 semanas, para os dias não ficarem miúdos.
+  Em telas estreitas a grade mostra as últimas 26 semanas, para os dias não ficarem miúdos; quem estuda há pouco vê só
+  as semanas desde que começou (nove, no mínimo): meio ano de quadrados vazios não diz nada.
   Teclado: a grade recebe foco (Tab); as setas para os lados andam uma semana, para cima e
   para baixo um dia, Home vai ao primeiro dia e End a hoje. O dia escolhido é anunciado.
 -->
 <script lang="ts">
+  import { onMount } from "svelte";
   import type { DiaHistorico } from "./nucleo";
 
   let { dias, diasSemEstudar }: { dias: DiaHistorico[]; diasSemEstudar: number | null } = $props();
@@ -25,7 +27,11 @@
   })();
 
   let largura = $state(800);
-  const semanas = $derived(largura < 560 ? 26 : 53);
+  const desdeOComeco = $derived(Math.ceil((Math.max(0, ...dias.filter((d) => d.revisoes > 0).map((d) => d.dias_atras)) + 1) / 7) + 2);
+  const semanas = $derived(Math.max(9, Math.min(largura < 560 ? 26 : 53, desdeOComeco)));
+  // os quadrados aparecem um a um só na primeira vez: a grade que muda de tamanho não se redesenha
+  let quieto = $state(!desenhar);
+  onMount(() => { const t = setTimeout(() => (quieto = true), 1500); return () => clearTimeout(t); });
 
   const CEL = 12; // lado do dia
   const PASSO = 15; // dia + vão
@@ -106,10 +112,12 @@
     foco = i < celulas.length ? i : null;
   }
   // os rótulos ficam em 11 px de tela, qualquer que seja a largura da grade
-  const escala = $derived((ESQ + semanas * PASSO) / Math.max(1, largura));
+  /** com poucas semanas, o quadrado não cresce além do que tem no ano inteiro */
+  const cheio = $derived((ESQ + semanas * PASSO) * 1.25);
+  const escala = $derived((ESQ + semanas * PASSO) / Math.max(1, Math.min(largura, cheio)));
 </script>
 
-<figure class="calendario" class:quieto={!desenhar} bind:clientWidth={largura}>
+<figure class="calendario" class:quieto bind:clientWidth={largura}>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
   <div
     class="teclado"
@@ -129,6 +137,7 @@
       onpointermove={mover}
       onpointerleave={() => (foco = null)}
       style:--rotulo="{11 * escala}px"
+      style:max-width="{cheio}px"
     >
       {#each meses as m (m.col)}
         <text class="rotulo" x={ESQ + m.col * PASSO} y="13">{m.rotulo}</text>
@@ -160,7 +169,7 @@
         <span class="pausa">{pausa} dias de pausa</span>
       {:else}
         <!-- o período ao lado do número: embaixo, o Progresso mostra também o total e o mês -->
-        <strong>{estudados}</strong> {estudados === 1 ? "dia" : "dias"} com estudo {semanas === 26 ? "nos últimos 6 meses" : "no último ano"}
+        <strong>{estudados}</strong> {estudados === 1 ? "dia" : "dias"} com estudo {semanas === 26 ? "nos últimos 6 meses" : semanas === 53 ? "no último ano" : `nas últimas ${semanas} semanas`}
       {/if}
     </span>
     <span class="legenda" aria-hidden="true">
@@ -184,7 +193,8 @@
     animation: aparece var(--d-lenta) var(--mola) both;
     animation-delay: var(--atraso);
   }
-  .quieto .dia { animation: none; }
+  .quieto .dia, :global(.sem-movimento) .dia { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .dia { animation: none; } }
   @keyframes aparece { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
   .dia.n1 { fill: var(--cal-1); }
   .dia.n2 { fill: var(--cal-2); }

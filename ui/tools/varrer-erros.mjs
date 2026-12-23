@@ -152,9 +152,9 @@ for (const ex of EXERCICIOS) {
 await passo("trilha", async () => {
   await voltarAte("#aba-ingles-trilha");
   await pg.click("#aba-ingles-trilha");
-  await pg.waitForSelector(".caps .cabeca", { timeout: 10000 });
-  if (!(await pg.locator(".passo").count())) await pg.click(".caps .cabeca");
-  await pg.click(".passo >> nth=0");
+  await pg.waitForSelector(".trilha .licao", { timeout: 10000 });
+  if (await pg.locator(".escolher > summary").count()) await pg.click(".escolher > summary");
+  await pg.click(".trilha .passos button >> nth=0");
   await espera(1500);
   // o passo abre um exercício, que esconde as abas: sai pelo "voltar" dele
   await voltarAte("#aba-ingles-trilha");
@@ -242,7 +242,7 @@ await passo("ajustes", async () => {
     if (!(await pg.evaluate(() => (document.querySelector(".conteudo")?.innerText ?? "").trim().length > 40))) erros.push(`[ajustes] a seção ${i + 1} abriu vazia`);
   }
   for (let k = 0; k < 3 && !(await menu.first().isVisible()); k++) await pg.locator(".v-voltar:visible").first().click();
-  await pg.click("nav[aria-label='Seções dos ajustes'] button:has-text('Objetivo e metas')");
+  await pg.click("nav[aria-label='Seções dos ajustes'] button:has-text('Metas e sequência')");
   await pg.waitForSelector("#t-habito", { timeout: 5000 });
   await espera(1000);
 });

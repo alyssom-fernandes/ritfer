@@ -169,7 +169,7 @@
       </label>
       <button class="primario" type="submit" disabled={!novaChave.trim()}>Guardar a chave</button>
     </form>
-    <p class="nota">A chave fica só neste aparelho: não vai para a coleção nem sincroniza. Use uma chave só para o Ritfer, para o contador abaixo ver todo o uso dela.</p>
+    <p class="nota">A chave fica só neste aparelho.</p>
   {:else}
     <div class="linha-campos centro">
       <p class="linha-estado">Chave guardada neste aparelho.</p>

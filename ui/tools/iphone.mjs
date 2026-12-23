@@ -64,7 +64,7 @@ try {
   const conferir = async (nome) => { foto(nome); const r = await medir(); if (r.length) throw new Error(r.slice(0, 6).join("; ")); };
   await req("POST", `${S}/timeouts`, { pageLoad: 120000, script: 60000, implicit: 0 });
   await item("abre do zero", async () => { await req("POST", `${S}/url`, { url: URL0 }); await achar("Começar do zero", 90); await conferir("01-boas-vindas"); });
-  await item("primeiras perguntas", async () => { await tocar("Começar do zero"); await conferir("02-objetivo"); await tocar("Agora não"); });
+  await item("primeiras perguntas", async () => { await tocar("Começar do zero"); await conferir("02-comeco"); });
   for (const [t, n] of [["inicio", "03-hoje"], ["baralhos", "05-materias"], ["relatorios", "06-progresso"]]) await item(`tela ${t}`, async () => { await tocar(t); await esperar(1500); await conferir(n); });
   // quem começa do zero ainda não tem língua: ela se escolhe em "Nova matéria"
   await item("nova matéria", async () => { await tocar("baralhos"); await tocar("Nova matéria"); await esperar(800); await conferir("04-nova-materia"); await tocar("Fechar"); });

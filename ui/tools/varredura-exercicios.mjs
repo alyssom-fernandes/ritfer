@@ -31,7 +31,6 @@ for (const l of linguas) {
     p.on("console", (m) => { if (m.type() === "error" && !/favicon|net::ERR/.test(m.text())) erros.push(m.text().slice(0, 160)); });
     await p.goto(URL0 + "/");
     await p.getByRole("button", { name: "Começar do zero" }).click({ timeout: 60000 });
-    await p.getByRole("button", { name: "Agora não" }).click();
     // quem começa do zero escolhe a língua pelo Hoje (a área Línguas virou uma matéria, 23/12/2026)
     await p.getByRole("button", { name: "Estudar uma língua" }).click();
     await p.getByRole("button", { name: new RegExp(`^${l.nome}`) }).click();

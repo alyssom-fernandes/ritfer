@@ -1,51 +1,60 @@
 <!--
-  Ritfer: a pergunta da primeira abertura (o objetivo). Aparece uma vez; "Agora não" também
-  conta. Muda depois em Ajustes, Objetivo.
+  Ritfer: o objetivo, perguntado depois de a pessoa já ter estudado, no fim do Hoje, sem tapar nada. Com uma língua: o
+  nível e os minutos por dia. Sem língua: a meta mínima de cartões. "Agora não" também conta, e tudo muda depois em
+  Ajustes.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
   import { onMount } from "svelte";
-  import ObjetivoForm from "./ObjetivoForm.svelte";
-  import { dispensarObjetivo } from "./objetivo";
-  import { camada } from "./voltar";
+  import { gravarHabito, lerHabito } from "./habito";
+  import { lingua } from "./lingua/atual.svelte";
+  import { nucleo } from "./nucleo";
+  import { dispensarObjetivo, gravarObjetivo, MINUTOS, NIVEIS_OBJETIVO, type NivelObjetivo } from "./objetivo";
+  import { eventosDeTodas } from "./pratica/armazem";
 
   let { onfechar }: { onfechar: () => void } = $props();
-  let caixa = $state<HTMLDialogElement>();
-  let titulo = $state<HTMLHeadingElement>();
-  // o foco vai para o título, não para o primeiro rádio: com o anel de foco em "Ler" e a
-  // seleção em "Um pouco de tudo", pareciam duas respostas marcadas
-  onMount(() => { caixa?.showModal(); titulo?.focus(); return camada(() => caixa?.close()); });
-  function fechar() { dispensarObjetivo(); caixa?.close(); }
+  let estudou = $state(false);
+  let nivel = $state<NivelObjetivo | null>(null);
+  let titulo = $state<HTMLElement>();
+  onMount(async () => {
+    const [r, p] = await Promise.all([nucleo.resumo().catch(() => null), eventosDeTodas().then((l) => l.length).catch(() => 0)]);
+    estudou = (r?.respostas_na_media ?? 0) >= 5 || p >= 5;
+  });
+  function escolherNivel(n: NivelObjetivo) { nivel = n; titulo?.focus({ preventScroll: true }); }
+  function comMinutos(minutos: number) { gravarObjetivo({ foco: "tudo", minutos, nivel: nivel ?? "A2", nome: "" }); onfechar(); }
+  async function comCartoes(meta: number) {
+    await lerHabito().then((h) => gravarHabito({ ...h, meta })).catch(() => {});
+    dispensarObjetivo();
+    onfechar();
+  }
+  const depois = () => { dispensarObjetivo(); onfechar(); };
 </script>
 
-<dialog bind:this={caixa} class="primeira v-ajustes" aria-labelledby="t-primeira" onclose={() => { dispensarObjetivo(); onfechar(); }}>
-  <header>
-    <h2 id="t-primeira" tabindex="-1" bind:this={titulo}>Qual é o seu objetivo?</h2>
-    <p>Quatro perguntas rápidas para o app sugerir a prática certa. Dá para mudar depois em Ajustes.</p>
-  </header>
-  <ObjetivoForm rotulo="Começar" onsalvo={() => caixa?.close()} ondispensar={fechar} />
-</dialog>
+{#if estudou}
+  <section class="primeira" aria-labelledby="t-primeira">
+    <h2 id="t-primeira" tabindex="-1" bind:this={titulo}>{!lingua.escolhida ? "Quantos cartões por dia, no mínimo?" : nivel ? "Quantos minutos por dia?" : `Quanto ${lingua.nome} você já sabe?`}</h2>
+    <div class="fichas">
+      {#if !lingua.escolhida}
+        {#each [5, 10, 20, 40] as n (n)}<button onclick={() => comCartoes(n)}>{n}</button>{/each}
+      {:else if nivel}
+        {#each MINUTOS as n (n)}<button onclick={() => comMinutos(n)}>{n}</button>{/each}
+      {:else}
+        {#each NIVEIS_OBJETIVO as n (n.id)}<button onclick={() => escolherNivel(n.id)}>{n.rotulo.replace(/ \(.*/, "")}</button>{/each}
+      {/if}
+    </div>
+    <button class="v-elo" onclick={depois}>Agora não</button>
+  </section>
+{/if}
 
 <style>
-  .primeira {
-    width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
-    padding: var(--e5); border: 0; border-radius: 24px;
-    background: var(--folha); color: var(--tinta);
-  }
-  .primeira::backdrop { background: var(--veu); }
-  header { margin-bottom: var(--e4); }
-  h2 { margin: 0 0 var(--e2); font-size: 28px; line-height: 1.12; font-weight: 750; font-stretch: 111%; letter-spacing: -0.02em; }
-  header p { margin: 0; color: var(--grafite); }
+  .primeira { max-width: var(--coluna); margin: 34px auto 0; padding: 0 22px 28px; }
+  h2 { margin: 0 0 14px; font-size: 21px; line-height: 1.2; font-weight: 720; letter-spacing: -0.014em; text-wrap: balance; }
   h2:focus { outline: none; }
-  /* os botões ficam presos ao pé do diálogo: no celular o conteúdo passa da tela, e o
-     "Começar" ficava escondido embaixo */
-  .primeira :global(.acoes) {
-    position: sticky;
-    bottom: calc(-1 * var(--e5));
-    margin: 0 calc(-1 * var(--e5)) calc(-1 * var(--e5));
-    padding: var(--e3) var(--e5) var(--e5);
-    background: var(--folha);
-    display: grid; grid-template-columns: 1fr auto; gap: 8px;
-  }
+  .fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .fichas button { flex: 1 0 auto; min-width: 58px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 13px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 660; cursor: pointer; transition: background-color 90ms; }
+  .fichas button:hover { background: var(--frente); color: var(--frente-texto); }
+  @media (min-width: 60em) { .primeira { max-width: 1440px; margin: 0; padding: 0 clamp(32px, 3.6vw, 56px) 48px; } .fichas { max-width: 560px; } .fichas button { flex: 0 1 auto; } }
+  /* onde o Hoje se centra */
+  @media (min-width: 112em) { .primeira { max-width: 1840px; margin: 0 auto; } }
 </style>

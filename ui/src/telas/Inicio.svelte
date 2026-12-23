@@ -160,7 +160,7 @@
       if (r.por !== "cartao") return;
       const t = new Date(); t.setDate(t.getDate() + i);
       // hoje é o que se vai fazer (com plano, a cota), e não o atraso inteiro
-      lista.push({ nome: i ? nomes.format(t).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.rever + conta.aprendendo });
+      lista.push({ nome: i ? nomes.format(t).replace(".", "") : "hoje", n: i || !conta ? r.total : conta.total });
     }
     // só com alguma coisa marcada: sete zeros não dizem nada
     proximos = lista.slice(1).some((x) => x.n) ? lista : [];

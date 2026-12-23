@@ -1,13 +1,12 @@
 <!--
-  Dados: sincronização (com a tela de decisão antes de qualquer sincronização
-  completa), backups com mídia, a coleção e as preferências deste aparelho.
-  Regras em docs/SYNC.md.
-  Estados ruins, cada um com o fato, a consequência e a saída: sem internet,
+  Ajustes: a lista de seções e uma seção por vez. No computador as duas ficam lado a lado; no celular, a lista leva à
+  seção e o voltar traz de volta. Cada seção tem endereço (#ajustes/estudo) e a busca leva ao ajuste, não só à seção.
+  Moram aqui a conta (com a decisão antes de qualquer sincronização completa) e os backups; as outras seções estão em
+  lib/ajustes. Regras em docs/SYNC.md. Estados ruins, cada um com o fato, a consequência e a saída: sem internet,
   sincronizando, servidor fora ou erro, backup que falhou e restauração em andamento.
 -->
 <script lang="ts">
-  import { lingua } from "../lib/lingua/atual.svelte";
-  import { onMount, untrack } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import Icone from "../lib/Icone.svelte";
   import { fly } from "../lib/movimento.svelte";
@@ -17,15 +16,11 @@
     type Backup, type Backups, type Guardada, type Estado, type EstadoMidia, type ItemSync, type Resumo, type ResultadoSync,
   } from "../lib/nucleo";
   import { camada } from "../lib/voltar";
-  import { gravarSom, somLigado, tique } from "../lib/som";
-  import { gravarNivelSom, nivelSom, somRetorno, type NivelSom } from "../lib/sons";
-  import { movimento, type PrefMovimento } from "../lib/movimento.svelte";
-  import { tema, type PrefTema } from "../lib/tema.svelte";
-  import { letra, TAMANHO } from "../lib/letra.svelte";
+  import { tema } from "../lib/tema.svelte";
+  import { letra } from "../lib/letra.svelte";
   import { temChaveIa } from "../lib/idioma/ia";
-  import { gravarBotoes, lerBotoes, prefLocal, type PrefBotoes } from "../lib/botoes";
+  import { prefLocal } from "../lib/botoes";
   import ChaveIa from "../lib/idioma/ChaveIa.svelte";
-  import EnvioFala from "../lib/pratica/EnvioFala.svelte";
   import Habito from "../lib/Habito.svelte";
   import VozGoogle from "../lib/VozGoogle.svelte";
   import ObjetivoForm from "../lib/ObjetivoForm.svelte";
@@ -35,15 +30,24 @@
   import { emblemaLigado, temEmblema } from "../lib/emblema";
   import Linguas from "../lib/lingua/Linguas.svelte";
   import Importar from "../lib/Importar.svelte";
-  import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
+  import { lerPrefVoz } from "../lib/voz";
+  import { GRUPOS, procurarAjuste, SECOES, type Ajuste, type Secao } from "../lib/ajustes/secoes";
+  import Aparencia from "../lib/ajustes/Aparencia.svelte";
+  import Estudo from "../lib/ajustes/Estudo.svelte";
+  import Privacidade from "../lib/ajustes/Privacidade.svelte";
+  import Voz from "../lib/ajustes/Voz.svelte";
+  import Ajuda from "./Ajuda.svelte";
 
-  let { estado, onmudou, onestado, onajuda, secaoInicial }: {
+  type Area = "inicio" | "ler" | "baralhos" | "relatorios" | "dados";
+  let { estado, onmudou, onestado, onir, onsecao, secaoInicial }: {
     estado: Estado | null;
-    /** abrir direto numa seção (o aviso de sincronização abre a Conta) */
+    /** abrir direto numa seção (o aviso de sincronização abre a Conta; a lateral, a Ajuda) */
     secaoInicial?: string;
     onmudou: () => void;
     onestado: () => Promise<Estado | null>;
-    onajuda?: () => void;
+    onir?: (area: Area) => void;
+    /** a seção à vista: a lateral do computador acende a Ajuda ou os Ajustes */
+    onsecao?: (s: Secao | null) => void;
   } = $props();
 
   let backups = $state<Backup[]>([]);
@@ -61,59 +65,6 @@
   let backupAberto = $state<string | null>(null);
   let todosBackups = $state(false);
   let form = $state({ endpoint: "", usuario: "", senha: "" });
-  // botões da nota: vai para a configuração da coleção e sincroniza
-  let botoes = $state<PrefBotoes>(prefLocal());
-  let botoesErro = $state("");
-  onMount(() => { lerBotoes().then((p) => (botoes = p)); });
-  async function mudarBotoes(mudanca: Partial<PrefBotoes>) {
-    botoes = { ...botoes, ...mudanca };
-    botoesErro = "";
-    try {
-      botoes = await gravarBotoes(botoes);
-    } catch (e) {
-      botoesErro = "Ficou valendo só neste aparelho: a coleção não aceitou a gravação agora.";
-      console.error(e);
-    }
-  }
-  // preferências deste aparelho (localStorage; não vão para a coleção)
-  let producaoRevelar = $state((() => { try { return localStorage.getItem("ritfer:producao-modo") === "revelar"; } catch { return false; } })());
-  let som = $state(somLigado());
-  // os sons de retorno da prática (acerto, erro, fim de rodada) e o movimento da interface
-  let sonsPratica = $state<NivelSom>(nivelSom());
-  function mudarSonsPratica(n: NivelSom) {
-    sonsPratica = n;
-    gravarNivelSom(n);
-    if (n !== "desligado") somRetorno("certo");
-  }
-  function mudarSom(ligado: boolean) {
-    som = ligado;
-    gravarSom(ligado);
-    if (ligado) ouvirSom();
-  }
-  // voz dos cartões (texto-para-fala): vozes do sistema, preferência deste aparelho
-  let voz = $state<PrefVoz>(lerPrefVoz());
-  let vozes = $state<SpeechSynthesisVoice[]>([]);
-  let idiomas = $state<string[]>([]);
-  onMount(() => { idiomasComVoz().then((l) => (idiomas = l)); });
-  onMount(() => { listarVozes().then((v) => {
-    // os idiomas mais prováveis primeiro (português e a língua que se estuda), e dentro deles as vozes neurais
-    const peso = (x: SpeechSynthesisVoice) =>
-      (x.lang.startsWith("pt") ? 0 : x.lang.slice(0, 2) === lingua.id ? 1 : 2) * 10 + (/natural|neural|online|google/i.test(x.name) ? 0 : 1);
-    vozes = [...v].sort((a, b) => peso(a) - peso(b) || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
-  }); });
-  $effect(() => gravarPrefVoz($state.snapshot(voz)));
-  const amostra = (lang: string) =>
-    lang.startsWith("pt") ? "É assim que o cartão vai soar." : lang.startsWith("es") ? "Así va a sonar la tarjeta."
-    : lang.startsWith("fr") ? "Voici comment la carte va sonner." : lang.startsWith("de") ? "So wird die Karte klingen."
-    : "This is how the card will sound.";
-  function ouvirVoz(uri: string) {
-    const v = vozes.find((x) => x.voiceURI === uri);
-    if (v) void falar([{ texto: amostra(v.lang), voz: uri }], voz.velocidade);
-  }
-
-  function ouvirSom() {
-    ([1, 2, 3, 4] as const).forEach((n, i) => tique(n, i * 0.16, true));
-  }
   // estados ruins
   let online = $state(navigator.onLine);
   let erroSync = $state<{ rede: boolean; texto: string } | null>(null);
@@ -178,7 +129,7 @@
     await nucleo.entrar(form.endpoint.trim(), form.usuario.trim(), form.senha);
     form.senha = "";
     await onestado();
-    aviso = "Servidor configurado neste aparelho.";
+    aviso = "Conta ligada.";
   });
 
   const sair = () => tarefa("sair", async () => {
@@ -205,7 +156,7 @@
     } else if (r.resultado === "pede_enviar_tudo" || r.resultado === "pede_receber_tudo") {
       // um lado vazio: não há o que escolher (o núcleo guarda um backup antes)
       await nucleo.sincronizarCompleta(r.resultado === "pede_enviar_tudo" ? "enviar" : "receber");
-      aviso = r.resultado === "pede_enviar_tudo" ? "O servidor estava vazio: a coleção deste aparelho foi enviada." : "Este aparelho estava vazio: a coleção do servidor foi recebida.";
+      aviso = r.resultado === "pede_enviar_tudo" ? "O servidor estava vazio e recebeu esta coleção." : "Este aparelho estava vazio e recebeu a coleção do servidor.";
     } else {
       decisao = r.resultado;
     }
@@ -214,7 +165,7 @@
   const completa = (sentido: "enviar" | "receber") => tarefa("completa", async () => {
     const r = await nucleo.sincronizarCompleta(sentido);
     decisao = null;
-    aviso = "Sincronização completa feita. O backup de antes está na lista de backups.";
+    aviso = "Pronto. O backup de antes está em Dados e backups.";
   });
 
   // Levar para o Anki: a coleção inteira, com o histórico, num arquivo fora da lista de backups
@@ -372,119 +323,158 @@
     return p.length ? p.join(", ") : "Nada mudou";
   }
 
-  // as seções: um menu à esquerda (no celular, uma lista que abre cada seção) e uma seção por vez.
-  // A busca procura no nome e nas palavras de cada uma.
-  // "Objetivo e metas" virou três seções curtas (rodada 13, 22/12/2026): objetivo, metas e lembretes
-  type Secao = "aparencia" | "conta" | "estudo" | "voz" | "objetivo" | "metas" | "lembretes" | "ia" | "dados" | "privacidade";
-  const SECOES: { id: Secao; rotulo: string; palavras: string }[] = [
-    { id: "conta", rotulo: "Conta e sincronização", palavras: "ankiweb sincronizar sincronização login entrar senha servidor conta e-mail nuvem completa" },
-    { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite letra fonte tamanho maior menor zoom cartão movimento animação reduzir" },
-    { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática retenção fsrs" },
-    { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google línguas espanhol inglês áudio sem internet baixar offline pacotes tts" },
-    { id: "objetivo", rotulo: "Objetivo", palavras: "objetivo nome chamado foco nível minutos língua inglês ler ouvir falar escrever por que motivo quando onde" },
-    { id: "metas", rotulo: "Metas e sequência", palavras: "hábito meta mínima semana sequência dias seguidos recorde folga descanso dias leves data prova plano" },
-    { id: "lembretes", rotulo: "Lembretes", palavras: "lembrete noite aviso push notificação ícone número calendário ics windows hora" },
-    { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
-    { id: "dados", rotulo: "Dados e backups", palavras: "backup restaurar importar exportar baixar levar anki colpkg coleção cópia trocar histórico" },
-    { id: "privacidade", rotulo: "Privacidade", palavras: "privacidade dados sai aparelho rastreador exportar" },
-  ];
-  const semAcento = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let busca = $state("");
+  // ---- a lista de seções e a seção aberta
   const inicial = untrack(() => secaoInicial);
-  let secao = $state<Secao>(SECOES.some((x) => x.id === inicial) ? (inicial as Secao) : "conta");
+  const conhecida = (x?: string): x is Secao => !!x && Object.hasOwn(SECOES, x);
+  let busca = $state("");
+  /** o que se procurou aqui sem achar, levado à busca da Ajuda */
+  let duvida = $state("");
+  let secao = $state<Secao>(conhecida(inicial) ? inicial : "estudo");
   /** no celular: a lista de seções ou uma seção aberta */
-  let secaoAberta = $state(!!inicial);
-  // o estado de verdade nas três seções do hábito, relido ao voltar para a lista
+  let secaoAberta = $state(conhecida(inicial));
+  let largo = $state(matchMedia("(min-width: 45em)").matches);
+  onMount(() => { const m = matchMedia("(min-width: 45em)"), f = () => (largo = m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); });
+  let titulo = $state<HTMLElement>();
+  let lista = $state<HTMLElement>();
+  /** a seção acesa na lista: a Voz do Google abre a partir de Voz e áudio */
+  const acesa = $derived(SECOES[secao].dentro ?? secao);
+  const achados = $derived(procurarAjuste(busca));
+
+  // o endereço diz a seção à vista; ao sair, ele volta a ser o do app
+  $effect(() => {
+    const s = largo || secaoAberta ? secao : null;
+    history.replaceState(history.state, "", s ? `#ajustes/${s}` : location.pathname + location.search);
+    untrack(() => onsecao?.(s));
+  });
+  onMount(() => {
+    // voltar pelo histórico pode trazer o endereço de uma seção de antes
+    const f = () => { if (location.hash.startsWith("#ajustes") && (largo || secaoAberta)) history.replaceState(history.state, "", `#ajustes/${secao}`); };
+    addEventListener("hashchange", f);
+    return () => removeEventListener("hashchange", f);
+  });
+  onMount(() => {
+    // aberta de fora numa seção, no celular: o título dela é o da tela
+    if (secaoAberta) requestAnimationFrame(() => titulo?.focus({ preventScroll: true }));
+    return () => { if (location.hash.startsWith("#ajustes")) history.replaceState(history.state, "", location.pathname + location.search); };
+  });
+
+  // o estado de verdade de cada seção, relido ao voltar para a lista (só o celular mostra todos)
   let habitoResumo = $state<Hab | null>(null);
   let versaoResumo = $state(0);
   const relerResumo = () => { versaoResumo++; lerHabito().then((h) => (habitoResumo = h)).catch(() => {}); };
   onMount(relerResumo);
-  const resumoHabito = $derived.by(() => {
+  const resumoSecao = $derived.by((): Partial<Record<Secao, { texto: string; ruim?: boolean }>> => {
     void versaoResumo;
-    const o = lerObjetivo();
-    const p = lerLembretePush();
-    const l = lerLembrete();
-    const h = habitoResumo;
+    const o = lerObjetivo(), p = lerLembretePush(), l = lerLembrete(), h = habitoResumo;
     return {
+      estudo: { texto: prefLocal().modo === "dois" ? "Dois botões de resposta" : "Quatro botões de resposta" },
       // sem objetivo gravado, o formulário mostra o padrão (um pouco de tudo, 10 min): o resumo diz o mesmo
       objetivo: { texto: `${FOCOS.find((f) => f.id === (o?.foco ?? "tudo"))?.rotulo ?? "Um pouco de tudo"}, ${o?.minutos ?? 10} min por dia` },
       metas: { texto: h ? `${h.meta} ${h.meta === 1 ? "cartão" : "cartões"} por dia, ${h.semana ?? 4} ${(h.semana ?? 4) === 1 ? "dia" : "dias"} por semana` : "" },
       lembretes: { texto: p.ligado ? `À noite, às ${p.hora}` : ehApp() && l.ligado ? `Às ${l.hora}, neste aparelho` : temEmblema() && emblemaLigado() ? "Número no ícone do app" : "Desligados" },
+      aparencia: { texto: `${{ sistema: "Tema do aparelho", escuro: "Tema escuro", claro: "Tema claro" }[tema.pref]}, letra ${letra.tamanho}%` },
+      voz: { texto: lerPrefVoz().automatica ? "Lê os cartões em voz alta" : "Leitura em voz alta desligada" },
+      linguas: { texto: "Baixar, atualizar e tirar" },
+      conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
+      dados: { texto: backups[0] ? `Último backup ${haQuanto(backups[0].quando_ms)}` : "Nenhum backup ainda" },
+      privacidade: { texto: "O que sai deste aparelho" },
+      ia: { texto: temChaveIa() ? "Ligada, com a sua chave" : "Desligada" },
+      ajuda: { texto: "Dúvidas comuns e gestos" },
     };
   });
-  const resumoSecao = $derived<Record<string, { texto: string; ruim?: boolean }>>({
-    conta: estado?.servidor ? { texto: estadoSync.texto, ruim: estadoSync.ruim } : { texto: "Desligada" },
-    aparencia: { texto: `${{ sistema: "Tema do aparelho", escuro: "Tema escuro", claro: "Tema claro" }[tema.pref]}, letra ${letra.tamanho}%` },
-    estudo: { texto: botoes.modo === "dois" ? "Dois botões de resposta" : "Quatro botões de resposta" },
-    voz: { texto: voz.automatica ? "Lê os cartões em voz alta" : "Leitura em voz alta desligada" },
-    ...resumoHabito,
-    ia: { texto: temChaveIa() ? "Ligada, com a sua chave" : "Desligada" },
-    privacidade: { texto: "O que sai deste aparelho" },
-    dados: { texto: backups[0] ? `Último backup ${haQuanto(backups[0].quando_ms)}` : "Nenhum backup ainda" },
-  });
-  const secoesVisiveis = $derived.by(() => {
-    const q = semAcento(busca.trim());
-    return SECOES.filter((x) => !q || semAcento(`${x.rotulo} ${x.palavras}`).includes(q))
-      .map((x) => ({ ...x, resumo: resumoSecao[x.id]?.texto ?? "", ruim: resumoSecao[x.id]?.ruim ?? false }));
-  });
-  /** Voz e áudio: a Voz do Google e o áudio sem internet abrem numa página própria (07-13) */
-  let subVoz = $state<"google" | "offline" | null>(null);
-  const SUBVOZ = { google: "Voz do Google", offline: "Línguas neste aparelho" } as const;
-  function abrir(id: Secao) {
+
+  /** `em`: o ajuste achado pela busca, que fica à vista e com o foco */
+  async function abrir(id: Secao, { em, focar = !largo }: { em?: string; focar?: boolean } = {}) {
     // o aviso de uma seção não segue para a outra
     if (id !== secao) { aviso = ""; erro = ""; }
     secao = id;
     secaoAberta = true;
-    subVoz = null;
     relerResumo();
     scrollTo(0, 0);
+    await tick();
+    const alvo = em ? document.getElementById(em) : null;
+    if (alvo) {
+      if (alvo instanceof HTMLDetailsElement) alvo.open = true;
+      const bloco = alvo.closest<HTMLElement>(".preferencia") ?? alvo;
+      bloco.scrollIntoView({ block: "center" });
+      bloco.classList.add("achado");
+      setTimeout(() => bloco.classList.remove("achado"), 1600);
+      (bloco.querySelector<HTMLElement>("input, select, summary, button:not(.dica *), textarea") ?? titulo)?.focus({ preventScroll: true });
+    } else if (focar) titulo?.focus({ preventScroll: true });
   }
-  function abrirSubVoz(id: "google" | "offline") {
-    subVoz = id;
-    scrollTo(0, 0);
-  }
-  // no celular, com uma seção aberta, o título é o da seção, e o voltar leva um nível acima (07-16)
-  const tituloAberto = $derived(subVoz ? SUBVOZ[subVoz] : SECOES.find((x) => x.id === secao)?.rotulo ?? "Ajustes");
-  // no celular, o voltar do sistema sobe um nível, como o botão (no computador o menu fica à vista)
-  const estreito = () => !matchMedia("(min-width: 68.75em)").matches;
-  $effect(() => (secaoAberta && !inicial && estreito() ? camada(() => { if (secaoAberta && !subVoz) voltarUmNivel(); }) : undefined));
-  $effect(() => (subVoz && estreito() ? camada(() => { if (subVoz) voltarUmNivel(); }) : undefined));
-  function voltarUmNivel() {
-    if (subVoz) subVoz = null;
-    else secaoAberta = false;
+  const abrirAchado = (a: Ajuste) => { busca = ""; void abrir(a.secao, { em: a.em, focar: true }); };
+  // no celular, o voltar do sistema sobe um nível, como o botão (no computador a lista fica à vista)
+  $effect(() => (secaoAberta && !inicial && !largo ? camada(() => { if (secaoAberta) subir(); }) : undefined));
+  $effect(() => (SECOES[secao].dentro && !largo ? camada(() => { if (SECOES[secao].dentro) subir(); }) : undefined));
+  async function subir() {
+    const de = SECOES[secao].dentro, era = acesa;
+    if (de) secao = de; else secaoAberta = false;
     relerResumo();
     scrollTo(0, 0);
+    await tick();
+    if (de) titulo?.focus({ preventScroll: true });
+    else lista?.querySelector<HTMLElement>(`[data-secao="${era}"]`)?.focus();
+  }
+
+  // só com o teclado: setas andam na lista (no computador, já mostrando a seção), → entra nela e Esc volta à lista
+  function teclaNaLista(e: KeyboardEvent) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const campo = e.target instanceof HTMLInputElement;
+    if (campo && e.key === "Escape" && busca) { e.preventDefault(); busca = ""; return; }
+    if (campo && e.key === "Enter" && busca && achados[0]) { e.preventDefault(); abrirAchado(achados[0]); return; }
+    if (e.key === "ArrowRight" && !campo && largo) { e.preventDefault(); titulo?.focus(); return; }
+    const itens = [...(lista?.querySelectorAll<HTMLButtonElement>("ul button") ?? [])], i = itens.indexOf(e.target as HTMLButtonElement);
+    const vai = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : campo ? null : e.key === "Home" ? 0 : e.key === "End" ? itens.length - 1 : null;
+    if (vai === null || (campo && e.key === "ArrowUp")) return;
+    e.preventDefault();
+    if (vai < 0) { lista?.querySelector("input")?.focus(); return; }
+    const alvo = itens[Math.min(vai, itens.length - 1)];
+    alvo?.focus();
+    if (largo && conhecida(alvo?.dataset.secao)) void abrir(alvo.dataset.secao, { focar: false });
+  }
+  function teclaNaSecao(e: KeyboardEvent) {
+    if (e.key !== "Escape" || e.defaultPrevented || !largo || (e.target as HTMLElement).matches("select, input[type=search]")) return;
+    e.preventDefault();
+    lista?.querySelector<HTMLElement>(`[data-secao="${acesa}"]`)?.focus();
   }
 </script>
 
-<div class="v-pagina v-ajustes dados" class:secao-aberta={secaoAberta}>
-  {#if secaoAberta}
-    <button class="v-voltar so-celular" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={20} />{subVoz ? "Voz e áudio" : "Ajustes"}</button>
-  {/if}
-  <h1 tabindex="-1"><span class="titulo-geral">Ajustes</span><span class="titulo-aberto">{tituloAberto}</span></h1>
-
-
+<div class="v-pagina v-ajustes dados">
   <div class="ajustes" class:aberto={secaoAberta}>
-  <nav class="menu" aria-label="Seções dos ajustes e ajuda">
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+  <nav class="menu" aria-label="Seções dos ajustes" bind:this={lista} onkeydown={teclaNaLista}>
+    <h1 tabindex="-1">Ajustes</h1>
     <input class="v-busca" type="search" placeholder="Buscar um ajuste" aria-label="Buscar um ajuste" bind:value={busca} />
-    <ul>
-      {#each secoesVisiveis as x (x.id)}
-        <li><button class:ativa={secao === x.id} aria-current={secao === x.id ? "page" : undefined} onclick={() => abrir(x.id)}>
-          <span class="rotulo">{x.rotulo}{#if x.resumo}<em class="resumo" class:ruim={x.ruim}>{x.resumo}</em>{/if}</span><Icone nome="seta" tamanho={18} />
-        </button></li>
+    {#if busca.trim()}
+      <ul class="achados">
+        {#each achados as a (a.nome)}
+          <li><button onclick={() => abrirAchado(a)}><span class="rotulo">{a.nome}{#if a.nome !== SECOES[a.secao].rotulo}<em class="resumo">{SECOES[a.secao].rotulo}</em>{/if}</span></button></li>
+        {/each}
+      </ul>
+      <p class="nota" role="status">{achados.length ? "" : `Nada com “${busca.trim()}”.`}</p>
+      {#if !achados.length}<button class="discreto" onclick={() => { const q = busca; busca = ""; duvida = q; void abrir("ajuda", { focar: true }); }}>Procurar na Ajuda</button>{/if}
+    {:else}
+      {#each GRUPOS as g (g.nome)}
+        <h2 class="grupo" id="g-{g.secoes[0]}">{g.nome}</h2>
+        <ul aria-labelledby="g-{g.secoes[0]}">
+          {#each g.secoes as id (id)}
+            {@const r = resumoSecao[id]}
+            <li><button data-secao={id} data-tela={id === "ajuda" ? "ajuda" : undefined} class:ativa={acesa === id} aria-current={largo && acesa === id ? "page" : undefined} onclick={(e) => abrir(id, { focar: !largo || e.detail === 0 })}>
+              <span class="rotulo">{id === "linguas" ? "Línguas" : SECOES[id].rotulo}{#if r?.texto}<em class="resumo" class:ruim={r.ruim}>{r.texto}</em>{/if}</span><Icone nome="seta" tamanho={18} />
+            </button></li>
+          {/each}
+        </ul>
       {/each}
-      <!-- no computador, a Ajuda está na lateral -->
-      {#if onajuda && (!busca.trim() || "ajuda atalhos dúvidas".includes(busca.trim().toLowerCase()))}
-        <li class="so-celular"><button data-tela="ajuda" onclick={onajuda}><span class="rotulo">Ajuda</span><Icone nome="seta" tamanho={18} /></button></li>
-      {/if}
-    </ul>
-    {#if !secoesVisiveis.length}<p class="nota">Nenhum ajuste com “{busca}”. Procure também na Ajuda.</p>{/if}
+    {/if}
   </nav>
-  <div class="conteudo">
-  <!-- o resultado de uma ação fica junto da seção em que ela aconteceu (no computador, ao lado do menu) -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="conteudo" onkeydown={teclaNaSecao}>
+  <button class="v-voltar" class:so-celular={!SECOES[secao].dentro} onclick={subir}><Icone nome="voltar" tamanho={20} />{SECOES[secao].dentro ? SECOES[SECOES[secao].dentro!].rotulo : "Ajustes"}</button>
+  <svelte:element this={largo && secao !== "ajuda" ? "h2" : "h1"} class="titulo-secao" tabindex="-1" bind:this={titulo}>{SECOES[secao].rotulo}</svelte:element>
+  <!-- o resultado de uma ação fica junto da seção em que ela aconteceu -->
   {#if aviso}<p class="aviso" role="status" in:fly={{ y: 6, duration: 240 }}>{aviso}</p>{/if}
   {#if erro}<p class="erro" role="alert">{erro}</p>{/if}
-  <div class="secoes">
+  <div class="secoes secao-{secao}">
   {#if secao === "conta"}
   <section class="bloco" aria-labelledby="t-sync">
     <h2 id="t-sync" class="repete">Conta e sincronização</h2>
@@ -504,28 +494,24 @@
       {#if !online}
         <!-- sem internet não é falha: aviso neutro -->
         <div class="quadro" role="status">
-          <strong>Este aparelho está sem internet.</strong>
-          <p>Estudar continua normal: as respostas ficam guardadas aqui e sobem na próxima sincronização,
-            quando a conexão voltar.</p>
+          <strong>Sem internet.</strong>
+          <p>Suas respostas ficam guardadas aqui e sobem depois.</p>
         </div>
       {:else if ocupado === "sincronizar" || ocupado === "completa"}
         <div class="quadro" role="status" aria-live="polite">
-          <strong>Sincronizando com o servidor…</strong>
+          <strong>Sincronizando…</strong>
           <div class="indeterminada" aria-hidden="true"><span></span></div>
-          <p>Trocando revisões, notas e mídia. Não feche o app até terminar.
-            <span class="tempo">{segundos} s</span></p>
+          <p>Não feche o app. <span class="tempo">{segundos} s</span></p>
         </div>
       {:else if erroSync}
         <div class="quadro ruim" role="alert">
           <strong>{erroSync.rede ? "O servidor não respondeu." : "A sincronização não terminou."}</strong>
           <p>
-            {erroSync.rede
-              ? "Pode ser a internet ou o servidor fora do ar. Nada se perdeu: as revisões deste aparelho continuam aqui e sobem quando der certo."
-              : "Nada se perdeu: as revisões deste aparelho continuam aqui. Se o erro voltar, crie um backup antes de tentar de novo."}
+            {erroSync.rede ? "Nada se perdeu. Tente de novo mais tarde." : "Nada se perdeu. Crie um backup antes de tentar de novo."}
           </p>
           <details class="tecnico"><summary>Detalhe técnico</summary><p>{erroSync.texto}</p></details>
           <p class="motivo">
-            {ultimaBoa ? `A última sincronização que deu certo foi em ${quando.format(new Date(ultimaBoa.quando_ms))}.` : "Este aparelho ainda não sincronizou nenhuma vez."}
+            {ultimaBoa ? `Última que deu certo: ${quando.format(new Date(ultimaBoa.quando_ms))}.` : "Este aparelho ainda não sincronizou."}
           </p>
         </div>
       {/if}
@@ -535,19 +521,18 @@
         <button class="primario" onclick={sincronizar} disabled={!!ocupado || !online}>
           {ocupado === "sincronizar" ? "Sincronizando…" : erroSync ? "Tentar de novo" : "Sincronizar agora"}
         </button>
-        <button onclick={sair} disabled={!!ocupado}>Esquecer este servidor</button>
+        <button onclick={sair} disabled={!!ocupado}>{estado.servidor.endpoint ? "Esquecer este servidor" : "Sair da conta"}</button>
       </div>
       {/if}
     {:else}
-      <p class="linha-estado">Entre com a sua conta do <strong>AnkiWeb</strong> (a mesma do Anki e do AnkiDroid) para estudar
-        também em outros aparelhos.</p>
+      <p class="linha-estado">Entre com a conta do <strong>AnkiWeb</strong>, a mesma do Anki e do AnkiDroid.</p>
       <form class="login" onsubmit={(e) => { e.preventDefault(); entrar(); }}>
         <!-- no PWA a conexão passa pelo retransmissor, que só fala com o AnkiWeb (06-18) -->
         {#if !emPwa}<label>Servidor<input bind:value={form.endpoint} placeholder="AnkiWeb" autocomplete="url" title="Deixe em branco para usar o AnkiWeb. Para um servidor próprio, escreva o endereço dele." /></label>{/if}
         <label>E-mail da conta<input bind:value={form.usuario} autocomplete="username" required /></label>
         <label>Senha<input bind:value={form.senha} type="password" autocomplete="current-password" required /></label>
         <button class="botao principal" disabled={!!ocupado}>{ocupado === "entrar" ? "Entrando…" : "Entrar"}</button>
-        <p class="nota">A senha não fica gravada: o aparelho guarda só a chave de sessão do servidor.</p>
+        <p class="nota">A senha não fica gravada.</p>
       </form>
     {/if}
 
@@ -556,13 +541,13 @@
         <h3 id="t-decisao">Qual versão da coleção fica?</h3>
         <p>
           {#if decisao === "pede_enviar_tudo"}
-            O servidor ainda não tem a coleção, então este aparelho a envia inteira.
+            O servidor está vazio e recebe a coleção deste aparelho.
           {:else if decisao === "pede_receber_tudo"}
-            Este aparelho está vazio, então recebe a coleção inteira do servidor.
+            Este aparelho está vazio e recebe a coleção do servidor.
           {:else}
-            Este aparelho e o servidor mudaram de um jeito que o Anki não sabe juntar: um vai substituir o outro inteiro.
+            As duas mudaram, e o Anki não consegue juntar.
           {/if}
-          Antes, o Ritfer guarda um backup deste aparelho; dá para voltar atrás em Dados e backups.
+          Este aparelho ganha um backup antes.
         </p>
         {#if resumo}
           <p class="lado">
@@ -573,11 +558,11 @@
         <div class="escolhas">
           <button onclick={() => completa("enviar")} disabled={decisao === "pede_receber_tudo" || !!ocupado}>
             <strong>Manter este aparelho</strong>
-            <span>O servidor e os outros aparelhos ficam iguais a este. Escolha se você estudou aqui por último.</span>
+            <span>O servidor fica igual a este. Para quem estudou aqui por último.</span>
           </button>
           <button onclick={() => completa("receber")} disabled={decisao === "pede_enviar_tudo" || !!ocupado}>
             <strong>Manter o servidor</strong>
-            <span>Este aparelho fica igual ao servidor. Escolha se você estudou em outro aparelho por último.</span>
+            <span>Este fica igual ao servidor. Para quem estudou em outro por último.</span>
           </button>
         </div>
         <button class="discreto" onclick={() => (decisao = null)}>Decidir depois</button>
@@ -585,7 +570,7 @@
     {/if}
 
     {#if historico.length}
-      <h3 class="titulo-lista">Sincronizações deste aparelho</h3>
+      <h3 class="titulo-lista">Últimas sincronizações</h3>
       <ul class="lista">
         {#each historico.slice(0, 8) as i (i.quando_ms)}
           <li>
@@ -600,30 +585,13 @@
   {/if}
 
   {#if secao === "dados"}
-  {#if podeBaixarBackup}
-  <section class="bloco" aria-labelledby="t-levar">
-    <h2 id="t-levar" class="com-dica">Levar para o Anki <Dica rotulo="O que vai no arquivo" texto="A coleção inteira no formato do próprio Anki (.colpkg): cartões, todo o histórico de revisões, o agendamento de cada cartão, as opções dos baralhos e a mídia. Abre no Anki 2.1.50 ou mais novo, no computador ou no AnkiDroid." /></h2>
-    <p class="linha-estado">Seus cartões com todo o histórico de revisões, num arquivo que o Anki importa. Ao importar, a coleção do Anki é trocada por esta; ele guarda um backup da anterior.</p>
-    <div class="acoes">
-      {#if paraAnki}
-        <button class="primario" onclick={salvarParaAnki}>Salvar o arquivo ({mb(paraAnki.bytes)})</button>
-        <button class="discreto" onclick={largarParaAnki}>Cancelar</button>
-      {:else}
-        <button class="primario" onclick={prepararParaAnki} disabled={!!ocupado || !estado?.aberta}>
-          {ocupado === "anki" ? "Preparando o arquivo…" : "Preparar o arquivo"}
-        </button>
-      {/if}
-    </div>
-  </section>
-  {/if}
-  <section class="bloco" aria-labelledby="t-backups">
+  <section class="bloco" aria-labelledby="t-backups" id="aj-backups">
     <h2 id="t-backups" class="com-dica">Backups neste aparelho <Dica rotulo="Sobre os backups" texto={dicaBackups} /></h2>
-    <p class="linha-estado">Cópias completas da coleção. Não sobem para o AnkiWeb.</p>
+    <p class="linha-estado">Cópias completas. Não sobem para o AnkiWeb.</p>
     {#if erroBackup}
       <div class="quadro ruim" role="alert">
         <strong>O backup não foi criado.</strong>
-        <p>A coleção não mudou, e os backups anteriores continuam guardados. Se o disco estiver cheio,
-          libere espaço e tente de novo.</p>
+        <p>Nada mudou. Se faltar espaço, libere e tente de novo.</p>
         <details class="tecnico"><summary>Detalhe técnico</summary><p>{erroBackup}</p></details>
       </div>
     {/if}
@@ -673,13 +641,12 @@
             {/if}
             {#if confirmar === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
-                {#if !b.pratica || voltaCartoes}A coleção deste aparelho{#if resumo}{" "}({numero.format(resumo.cartoes)} cartões){/if} será trocada pela deste backup,
-                de {quando.format(new Date(b.quando_ms))}. Antes, o Ritfer guarda um backup da atual.{/if}
-                {#if b.pratica && voltaPratica}As palavras e os exercícios do backup se juntam aos daqui; nada se perde.{/if}
+                {#if !b.pratica || voltaCartoes}Esta coleção{#if resumo}{" "}({numero.format(resumo.cartoes)} cartões){/if} será trocada pela de {quando.format(new Date(b.quando_ms))}. A atual vira backup.{/if}
+                {#if b.pratica && voltaPratica}Palavras e exercícios se juntam aos daqui.{/if}
               </p>
             {:else if apagando === b.nome}
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
-                O backup de {quando.format(new Date(b.quando_ms))} sai deste aparelho e libera {mb(b.bytes)}. Não dá para desfazer.
+                Libera {mb(b.bytes)}. Não dá para desfazer.
               </p>
             {/if}
           </li>
@@ -707,7 +674,7 @@
                 <button class="discreto" onclick={() => (apagandoGuardada = null)}>Cancelar</button>
               </span>
               <p class="o-que-muda" in:fly={{ y: -4, duration: 180 }}>
-                A coleção guardada de {quandoSeg.format(new Date(g.quando_ms))} sai deste aparelho e libera {mb(g.bytes)}. Não dá para desfazer.
+                Libera {mb(g.bytes)}. Não dá para desfazer.
               </p>
             {:else}
               <span class="linha-acoes">
@@ -720,33 +687,9 @@
       </ul>
     {/if}
   </section>
-  {/if}
-
-
-
-  {#if secao === "privacidade"}
-  <section class="bloco" aria-labelledby="t-privacidade">
-    <h2 id="t-privacidade" class="repete">O que sai deste aparelho</h2>
-    <!-- o que sai e para onde, uma frase curta por item; como levar a prática a outro aparelho fica
-         na Ajuda (rodada 12, 22/12/2026) -->
-    <p class="nota">Sem conta, anúncio ou rastreador. Cartões, prática e gravações ficam neste aparelho. Só sai algo quando você usa:</p>
-    <ul class="privacidade">
-      <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb (ou o seu servidor), como no Anki.</li>
-      <li><strong>IA</strong>: a frase ou o texto da pergunta vai para o Groq, com a sua chave.</li>
-      <EnvioFala />
-      <li><strong>Voz do Google</strong>: o texto do cartão vira áudio no serviço do Google.</li>
-      <li><strong>Lembrete à noite</strong>: um servidor do Ritfer guarda o endereço de aviso, a hora e o último dia com estudo, nada dos cartões. Desligar apaga.</li>
-      <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): o navegador leva a palavra pesquisada.</li>
-      <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho.</li>
-    </ul>
-    <p class="nota">A prática das línguas fica neste aparelho; só os dias em que houve prática sincronizam.</p>
-  </section>
-  {/if}
-
-  {#if secao === "dados"}
-  <section class="bloco" aria-labelledby="t-colecao">
-    <h2 id="t-colecao">Coleção</h2>
-    <p class="linha-estado">Um baralho (.apkg) ou uma planilha (CSV) entra junto com os seus cartões. Um backup do Anki (.colpkg) troca a coleção; antes, o Ritfer guarda uma cópia da atual.</p>
+  <section class="bloco" aria-labelledby="t-colecao" id="aj-trazer">
+    <h2 id="t-colecao">Trazer cartões</h2>
+    <p class="linha-estado">Baralho (.apkg) e planilha entram junto com os seus. Um backup do Anki (.colpkg) troca a coleção, e a atual vira backup.</p>
     <div class="acoes">
       <Importar onmudou={() => { void onestado(); void recarregar(); }} desligado={!!ocupado || !estado?.aberta} />
       <button onclick={() => (emPwa ? seletor?.click() : importar())} disabled={!!ocupado || !podeImportar}>
@@ -755,211 +698,42 @@
       <input bind:this={seletor} type="file" accept=".colpkg" hidden
         onchange={(e) => { const f = e.currentTarget.files?.[0]; if (f) importar(f); e.currentTarget.value = ""; }} />
     </div>
-    {#if !podeImportar}<p class="nota">Importar um backup só funciona no app instalado.</p>{/if}
+    {#if !podeImportar}<p class="nota">O backup do Anki entra só no app instalado.</p>{/if}
   </section>
-  {/if}
-
-
-  {#if secao === "objetivo"}
-  <section class="bloco" aria-labelledby="t-objetivo">
-    <h2 id="t-objetivo" class="repete">Objetivo</h2>
-    <ObjetivoForm naHora />
-  </section>
-  <Habito parte="objetivo" />
-  {/if}
-
-  {#if secao === "aparencia"}
-  <section class="bloco" aria-labelledby="t-aparencia">
-    <h2 id="t-aparencia" class="so-leitor">Aparência</h2>
-    <!-- a amostra: um cartão com o tema, a letra e o tamanho escolhidos -->
-    <div class="amostra" class:modelo={!letra.ritfer} style:--escala={letra.tamanho / 100} aria-hidden="true"><p>Onde está a <b>vela</b>?</p></div>
-    <h3 class="titulo-lista primeiro">Tema</h3>
-    <div class="v-seg" role="radiogroup" aria-label="Tema">{#each [["sistema", "Automático"], ["escuro", "Escuro"], ["claro", "Claro"]] as [v, rot] (v)}<button role="radio" aria-checked={tema.pref === v} onclick={() => (tema.pref = v as PrefTema)}>{rot}</button>{/each}</div>
-    <p class="nota">Automático segue o aparelho. A escolha vale também dentro dos cartões.</p>
-    <h3 class="titulo-lista">Letra dos cartões</h3>
-    <div class="tamanho">
-      <label class="v-faixa-valor" for="letra-tamanho"><span>Tamanho</span><output>{letra.tamanho}%</output></label>
-      <input id="letra-tamanho" type="range" min={TAMANHO.min} max={TAMANHO.max} step={TAMANHO.passo} value={letra.tamanho}
-        style:--p="{((letra.tamanho - TAMANHO.min) / (TAMANHO.max - TAMANHO.min)) * 100}%" aria-valuetext="{letra.tamanho}%"
-        oninput={(e) => (letra.tamanho = Number(e.currentTarget.value))} />
-      <p class="v-pontas" aria-hidden="true"><span>Menor</span><span>Maior</span></p>
-    </div>
-    <div class="preferencia">
-      <label class="chave">
-        <input type="checkbox" role="switch" checked={letra.ritfer} onchange={(e) => (letra.ritfer = e.currentTarget.checked)} />
-        <span class="trilho" aria-hidden="true"><span></span></span>
-        <span class="texto">
-          <strong>Usar a letra do Ritfer</strong>
-          <span>Só nos cartões com o visual padrão do Anki.</span>
-        </span>
-      </label>
-    </div>
-    <h3 class="titulo-lista">Movimento</h3>
-    <div class="v-seg" role="radiogroup" aria-label="Movimento">{#each [["sistema", "Automático"], ["reduzido", "Reduzido"], ["completo", "Completo"]] as [v, rot] (v)}<button role="radio" aria-checked={movimento.pref === v} onclick={() => (movimento.pref = v as PrefMovimento)}>{rot}</button>{/each}</div>
-    <p class="nota">Reduzido troca deslizes por cortes, sem perder nenhuma informação.</p>
-  </section>
-  {/if}
-
-  {#if secao === "estudo"}
-  <section class="bloco" aria-labelledby="t-preferencias">
-    <h2 id="t-preferencias" class="repete">Estudo</h2>
-
-    <h3 class="titulo-lista com-dica" id="t-botoes">Botões de resposta <Dica rotulo="Onde vale" texto="Esta escolha vai com a coleção e sincroniza com os outros aparelhos." /></h3>
-    <div class="botoes-nota" role="radiogroup" aria-labelledby="t-botoes">
-      <label class="opcao" class:marcada={botoes.modo === "quatro"}>
-        <input type="radio" name="modo-botoes" checked={botoes.modo === "quatro"} onchange={() => mudarBotoes({ modo: "quatro" })} />
-        <span><strong>Quatro botões</strong><span>De novo, Difícil, Bom e Fácil.</span></span>
-      </label>
-      <label class="opcao" class:marcada={botoes.modo === "dois"}>
-        <input type="radio" name="modo-botoes" checked={botoes.modo === "dois"} onchange={() => mudarBotoes({ modo: "dois" })} />
-        <span><strong>Dois botões</strong><span>Não lembrei e Lembrei.</span></span>
-      </label>
-    </div>
-    {#if botoes.modo === "dois"}
-      <div class="pares">
-        <label>
-          <span>Não lembrei</span>
-          <select value={String(botoes.negativo)} onchange={(e) => mudarBotoes({ negativo: Number(e.currentTarget.value) as 1 | 2 })}>
-            <option value="1">De novo</option>
-            <option value="2">Difícil</option>
-          </select>
-        </label>
-        <label>
-          <span>Lembrei</span>
-          <select value={String(botoes.positivo)} onchange={(e) => mudarBotoes({ positivo: Number(e.currentTarget.value) as 3 | 4 })}>
-            <option value="3">Bom</option>
-            <option value="4">Fácil</option>
-          </select>
-        </label>
-      </div>
-      {#if botoes.negativo === 2}
-        <p class="nota aviso-nota">
-          Atenção: para o algoritmo, Difícil conta como <strong>acerto</strong>. Um cartão esquecido marcado como Difícil
-          ganha um intervalo maior em vez de voltar logo. Para "não lembrei", o certo é De novo.
-        </p>
-      {/if}
-      <p class="nota com-dica">Os outros botões continuam nas teclas 1 a 4. <Dica rotulo="Por que dois botões" texto="O manual do Anki diz que o FSRS funciona bem só com De novo e Bom e, em alguns casos, fica até mais preciso. Espaço responde {botoes.positivo === 4 ? 'Fácil' : 'Bom'}." /></p>
-    {/if}
-    {#if botoesErro}<p class="nota aviso-nota" role="status">{botoesErro}</p>{/if}
-
-    <h3 class="titulo-lista com-dica">Neste aparelho <Dica rotulo="Onde vale" texto="Estas valem só para este aparelho: não vão para a coleção nem sincronizam." /></h3>
-    <div class="preferencia">
-      <label class="chave">
-        <input type="checkbox" role="switch" checked={producaoRevelar}
-          onchange={(e) => { producaoRevelar = e.currentTarget.checked; localStorage.setItem("ritfer:producao-modo", producaoRevelar ? "revelar" : "digitar"); }} />
-        <span class="trilho" aria-hidden="true"><span></span></span>
-        <span class="texto">
-          <strong>Só revelar, sem digitar</strong>
-        </span>
-      </label>
-    </div>
-    <div class="preferencia">
-      <label class="chave">
-        <input type="checkbox" role="switch" checked={som} onchange={(e) => mudarSom(e.currentTarget.checked)} />
-        <span class="trilho" aria-hidden="true"><span></span></span>
-        <span class="texto">
-          <strong>Som na batida</strong>
-          <span>Um tique a cada resposta.</span>
-        </span>
-      </label>
-      <button class="discreto" onclick={ouvirSom}>Ouvir</button>
-    </div>
-
-    <div class="preferencia">
-      <label class="escolha">
-        <span class="texto">
-          <strong>Sons da prática</strong>
-          <span>Acerto, erro e fim de rodada nos exercícios.</span>
-        </span>
-        <select value={sonsPratica} onchange={(e) => mudarSonsPratica(e.currentTarget.value as NivelSom)}>
-          <option value="desligado">Desligados</option>
-          <option value="discreto">Discretos</option>
-          <option value="claro">Claros</option>
-        </select>
-      </label>
-    </div>
-    <p class="nota">Quantos cartões por dia e quanto você quer lembrar ficam em Matérias, nas Opções de cada baralho.</p>
-
-  </section>
-  {/if}
-  {#if secao === "voz" && subVoz}
-    <div class="bloco-sub">
-      <button class="v-voltar so-largo" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={20} />Voz e áudio</button>
-      {#if subVoz === "google"}<VozGoogle />{:else}
-        <section class="bloco" aria-labelledby="t-linguas">
-          <h2 id="t-linguas" class="repete">Línguas neste aparelho</h2>
-          <p>Textos, exercícios e dicionário abrem sem internet depois de baixados. O áudio é à parte: sem ele aqui, toca pela internet.</p>
-          <Linguas escolher={false} />
-        </section>
+  {#if podeBaixarBackup}
+  <section class="bloco" aria-labelledby="t-levar" id="aj-levar">
+    <h2 id="t-levar" class="com-dica">Levar para o Anki <Dica rotulo="O que vai no arquivo" texto="A coleção inteira no formato do próprio Anki (.colpkg): cartões, todo o histórico de revisões, o agendamento de cada cartão, as opções dos baralhos e a mídia. Abre no Anki 2.1.50 ou mais novo, no computador ou no AnkiDroid." /></h2>
+    <p class="linha-estado">A coleção inteira, com o histórico, num arquivo do Anki. Ao importar lá, ela troca a que estiver no Anki.</p>
+    <div class="acoes">
+      {#if paraAnki}
+        <button class="primario" onclick={salvarParaAnki}>Salvar o arquivo ({mb(paraAnki.bytes)})</button>
+        <button class="discreto" onclick={largarParaAnki}>Cancelar</button>
+      {:else}
+        <button class="primario" onclick={prepararParaAnki} disabled={!!ocupado || !estado?.aberta}>
+          {ocupado === "anki" ? "Preparando o arquivo…" : "Preparar o arquivo"}
+        </button>
       {/if}
     </div>
-  {:else if secao === "voz"}
-  <section class="bloco" aria-labelledby="t-voz">
-    <h2 id="t-voz" class="com-dica">Voz dos cartões <Dica rotulo="Sobre a voz" texto="Cartões com {'{{tts}}'} do Anki são lidos sempre, na voz do idioma do cartão. Aqui você liga a leitura dos outros, com uma voz para a pergunta e outra para a resposta. As vozes são as do sistema; as marcadas como naturais soam melhor." /></h2>
-    {#if !temVoz() || !vozes.length}
-      <p class="nota">Este aparelho não oferece vozes de leitura ao app.</p>
-    {:else}
-      <div class="preferencia">
-        <label class="chave">
-          <input type="checkbox" role="switch" bind:checked={voz.automatica} />
-          <span class="trilho" aria-hidden="true"><span></span></span>
-          <span class="texto">
-            <strong>Ler os cartões em voz alta</strong>
-            <span>A pergunta ao aparecer, a resposta ao revelar.<span class="so-largo"> R repete.</span></span>
-          </span>
-        </label>
-      </div>
-      <div class="vozes" class:apagado={!voz.automatica}>
-        {#each [["pergunta", "Voz da pergunta"], ["resposta", "Voz da resposta"]] as [lado, rotulo] (lado)}
-          <label>
-            <span>{rotulo}</span>
-            <span class="escolha">
-              <select bind:value={voz[lado as "pergunta" | "resposta"]} disabled={!voz.automatica}>
-                <option value="">Não ler este lado</option>
-                {#each vozes as v (v.voiceURI)}<option value={v.voiceURI}>{nomeDaVoz(v)}</option>{/each}
-              </select>
-              <button class="discreto" disabled={!voz.automatica || !voz[lado as "pergunta" | "resposta"]}
-                onclick={() => ouvirVoz(voz[lado as "pergunta" | "resposta"])}>Ouvir</button>
-            </span>
-          </label>
-        {/each}
-        <label>
-          <span>Velocidade <strong>{voz.velocidade.toFixed(2).replace(".", ",")}×</strong></span>
-          <input type="range" min="0.6" max="1.4" step="0.05" bind:value={voz.velocidade} disabled={!voz.automatica} style:--p="{((voz.velocidade - 0.6) / 0.8) * 100}%" />
-        </label>
-      </div>
-      <p class="nota com-dica">Vozes neste aparelho: {idiomas.join(", ")}. <Dica rotulo="Outros idiomas" texto="Cartões num idioma sem voz não são lidos (o app avisa). No Windows, outros idiomas entram em Configurações, Hora e idioma, Fala." /></p>
-    {/if}
-
-    {#if temGravador()}
-      <div class="preferencia">
-        <label class="chave">
-          <input type="checkbox" role="switch" bind:checked={voz.gravador} />
-          <span class="trilho" aria-hidden="true"><span></span></span>
-          <span class="texto">
-            <strong>Gravador para treinar a fala</strong>
-            <span>Grave e ouça a sua voz antes do modelo. Nada é guardado.<span class="so-largo"> G grava.</span></span>
-          </span>
-        </label>
-      </div>
-    {/if}
   </section>
-  <nav class="bloco subpaginas" aria-label="Mais de voz e áudio">
-    <button onclick={() => abrirSubVoz("google")}>
-      <span class="texto"><strong>Voz do Google</strong><span>Vozes neurais gravadas no próprio cartão</span></span>
-      <Icone nome="seta" tamanho={18} />
-    </button>
-    {#if emPwa}
-      <button onclick={() => abrirSubVoz("offline")}>
-        <span class="texto"><strong>Línguas neste aparelho</strong><span>Textos, exercícios e áudio de cada uma</span></span>
-        <Icone nome="seta" tamanho={18} />
-      </button>
-    {/if}
-  </nav>
   {/if}
-  {#if secao === "ia"}<ChaveIa />{/if}
-  {#if secao === "metas"}<Habito parte="metas" />{/if}
-  {#if secao === "lembretes"}<Habito parte="lembretes" />{/if}
+  {/if}
+  {#if secao === "estudo"}<Estudo onmaterias={onir ? () => onir("baralhos") : undefined} />
+  {:else if secao === "objetivo"}
+    <section class="bloco" aria-label="Objetivo"><ObjetivoForm naHora /></section>
+    <Habito parte="objetivo" />
+  {:else if secao === "metas"}<Habito parte="metas" />
+  {:else if secao === "lembretes"}<Habito parte="lembretes" />
+  {:else if secao === "aparencia"}<Aparencia />
+  {:else if secao === "voz"}<Voz onsecao={(x) => abrir(x, { focar: true })} />
+  {:else if secao === "google"}<VozGoogle />
+  {:else if secao === "linguas"}
+    <section class="bloco" aria-label="Línguas neste aparelho">
+      <p class="linha-estado">Baixada, a língua abre sem internet. O áudio vem à parte.</p>
+      <Linguas escolher={false} />
+    </section>
+  {:else if secao === "privacidade"}<Privacidade />
+  {:else if secao === "ia"}<ChaveIa />
+  {:else if secao === "ajuda"}<Ajuda inicial={duvida} onir={(a, x) => (a === "dados" ? conhecida(x) && void abrir(x, { focar: true }) : onir?.(a))} />{/if}
   </div>
   </div>
 </div>
@@ -971,47 +745,41 @@
     <div class="cartaz">
       <strong id="t-restaurando">Restaurando o backup de {quando.format(new Date(restaurando.quando_ms))}…</strong>
       <div class="indeterminada" aria-hidden="true"><span></span></div>
-      <p>Antes de trocar, o Ritfer guarda a coleção atual como backup. Não feche o app até terminar.</p>
+      <p>A coleção atual vira backup. Não feche o app.</p>
     </div>
   </div>
 {/if}
 
 <style>
   /* o desenho das peças vem de ajustes.css; aqui só o arranjo desta tela */
-  .ajustes { display: grid; gap: 18px; }
-  .menu { display: grid; gap: 10px; align-content: start; }
   .menu ul { list-style: none; margin: 0; padding: 0; }
-  .menu li button { width: 100%; min-height: 74px; padding: 12px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .menu h1 { margin: 6px 0 16px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
+  .menu h1:focus, .titulo-secao:focus { outline: none; }
+  .grupo { margin: 26px 0 0 !important; font-size: 15px !important; font-weight: 640 !important; font-stretch: 100% !important; letter-spacing: 0 !important; color: var(--grafite); }
+  .menu li button { width: 100%; min-height: 66px; padding: 10px 0; display: flex; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--linha); background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+  .menu li:last-child button { border-bottom: 0; }
   .menu li button :global(.icone) { color: var(--grafite); }
-  .rotulo { flex: 1; min-width: 0; font-size: 18px; line-height: 1.25; font-weight: 680; font-stretch: 103%; }
-  .resumo { display: block; margin-top: 3px; font-size: 14.5px; font-style: normal; font-weight: 500; font-stretch: 100%; color: var(--grafite); }
+  .menu .nota { margin: 14px 0 0; }
+  .menu .nota:empty { display: none; }
+  .achados { margin-top: 10px !important; }
+  .rotulo { flex: 1; min-width: 0; font-size: 17.5px; line-height: 1.25; font-weight: 660; }
+  .resumo { display: block; margin-top: 3px; font-size: 14.5px; font-style: normal; font-weight: 500; color: var(--grafite); }
   .resumo::first-letter { text-transform: uppercase; }
   .resumo.ruim { color: var(--quase-texto); }
   .conteudo { min-width: 0; }
-  .secoes { display: grid; gap: 14px; }
-  .conteudo > .aviso, .conteudo > .erro { margin-bottom: 16px; }
-  .so-celular, .titulo-aberto { display: none; }
-  /* sem a lateral, a Ajuda mora aqui */
-  @media (max-width: 68.74em) { .menu li.so-celular { display: list-item; } }
-  .secoes .v-seg { margin: 0; }
-  .bloco .primeiro { margin-top: 0 !important; }
+  .titulo-secao { margin: 6px 0 20px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; text-wrap: balance; }
+  .secoes { display: grid; gap: 34px; }
+  /* a seção é a própria página, em qualquer largura: sem painel e sem repetir o título */
+  .secoes :global(.repete) { display: none; }
+  .conteudo .secoes > :global(.bloco) { padding: 0; border-radius: 0; background: none; }
+  .conteudo .secoes > :global(.bloco + .bloco) { padding-top: 30px; border-top: 1px solid var(--linha); }
+  .conteudo .secoes > :global(.bloco.subpaginas) { padding-top: 0; }
+  .secoes :global(.achado) { border-radius: 8px; animation: achado 1.5s var(--curva); }
+  @keyframes achado { 0%, 60% { background: var(--superficie-2); box-shadow: 0 0 0 8px var(--superficie-2); } 100% { background: transparent; box-shadow: 0 0 0 8px transparent; } }
+  .conteudo > .aviso, .conteudo > .erro { margin-bottom: 20px; }
   .midia.ruim, .tipo.ruim { color: var(--quase-texto); }
-  .pares { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .vozes { display: grid; gap: 16px; }
-  .vozes .escolha { display: flex; align-items: center; gap: 14px; }
-  /* a amostra: o cartão do estudo, pequeno, com a letra e o tamanho escolhidos */
-  .amostra { position: relative; isolation: isolate; overflow: hidden; max-width: 460px; min-height: 142px; margin-bottom: 8px; padding: 24px 50px 26px 24px; display: flex; align-items: center; border-radius: 20px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); }
-  .amostra::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); }
-  .amostra p { margin: 0; font: 620 calc(27px * var(--escala, 1))/1.18 var(--fonte); font-stretch: 108%; letter-spacing: -0.018em; text-wrap: pretty; }
-  .amostra b { font-weight: 800; font-stretch: 112%; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 48%, transparent); text-decoration-thickness: 3px; text-underline-offset: 0.17em; text-decoration-skip-ink: none; }
-  /* sem a letra do Ritfer: a do modelo padrão do Anki */
-  .amostra.modelo { justify-content: center; }
-  .amostra.modelo p { font: 400 calc(20px * var(--escala, 1))/1.5 Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: center; }
-  .amostra.modelo b { font-weight: 700; font-stretch: 100%; text-decoration: none; }
-  .tamanho { max-width: 460px; }
-  .tamanho .v-faixa-valor { margin-top: 0; }
   .login { display: grid; gap: 14px; }
-  .decisao { display: grid; gap: 12px; padding: 20px; border: 1.5px solid var(--campo); border-radius: 18px; }
+  .decisao { display: grid; gap: 12px; }
   .decisao h3 { margin: 0; font-size: 20px; font-weight: 730; }
   .decisao p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--grafite); }
   .decisao .lado strong { color: var(--tinta); }
@@ -1022,7 +790,6 @@
   .escolhas button:disabled { color: var(--nevoa); cursor: default; }
   .escolhas strong { font-size: 17px; }
   .escolhas span { font-size: 14.5px; line-height: 1.4; color: var(--grafite); }
-  .escolha { width: 100%; display: grid; gap: 10px; }
   .lista li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; }
   .lista .quando { grid-column: 1; }
   .lista .tipo { grid-column: 2; grid-row: 1; justify-self: end; color: var(--grafite); }
@@ -1051,24 +818,40 @@
   .cartaz strong { font-size: 21px; line-height: 1.2; font-weight: 730; }
   .cartaz p { margin: 0; color: var(--grafite); }
   @media (max-width: 44.9375em) {
-    .secao-aberta .so-celular { display: inline-flex; }
-    .so-largo { display: none; }
-    .secao-aberta .titulo-geral { display: none; }
-    .secao-aberta .titulo-aberto { display: inline; }
     .ajustes.aberto .menu, .ajustes:not(.aberto) .conteudo { display: none; }
-    .secoes { gap: 30px; }
-    .decisao { padding: 0; border: 0; }
   }
   @media (min-width: 45em) {
+    .so-celular { display: none; }
     .dados { max-width: 1060px; }
-    .dados > .ajustes { max-width: 1000px; grid-template-columns: 290px minmax(0, 1fr); gap: 40px; align-items: start; }
-    .menu { position: sticky; top: 24px; }
-    .menu li button { min-height: 66px; padding: 10px 14px; border: 0; border-radius: 14px; }
-    .menu li button :global(.icone) { display: none; }
-    .menu .rotulo { font-size: 16.5px; }
-    .menu li button.ativa { background: var(--superficie-2); }
+    .ajustes { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 44px; align-items: start; }
+    /* a lista cabe inteira numa tela baixa; quando não cabe, rola sozinha */
+    .menu { position: sticky; top: 24px; max-height: calc(100dvh - 48px); margin: -4px -10px 0; padding: 4px 10px; overflow-y: auto; scrollbar-width: thin; }
+    .menu h1 { font-size: 34px; }
+    .menu .v-busca { min-height: 46px; padding: 9px 13px; }
+    .grupo { margin: 20px 0 4px 12px !important; font-size: 13.5px !important; }
+    .menu li button { min-height: 40px; padding: 7px 12px; border: 0; border-radius: 10px; }
+    .menu li button :global(.icone), .menu li button .resumo:not(.ruim) { display: none; }
+    .achados li button .resumo:not(.ruim) { display: block; }
+    .rotulo { font-size: 16px; font-weight: 580; }
+    .menu li button:hover { background: var(--superficie-2); }
+    .menu li button.ativa { background: var(--superficie-2); font-weight: 700; }
+    .menu li button.ativa .rotulo { font-weight: 720; }
+    .titulo-secao { margin: 5px 0 26px; font-size: 28px; }
+    .secoes > :global(*) { max-width: 660px; }
+    .conteudo > :is(.aviso, .erro) { max-width: 660px; }
+    .login button { justify-self: start; min-width: 190px; }
     .lista li { grid-template-columns: 11em 1fr auto; }
     .lista .detalhe { grid-column: 2; grid-row: 1; }
     .lista .tipo { grid-column: 3; }
+  }
+  @media (min-width: 45em) and (pointer: coarse) { .menu li button { min-height: 46px; } }
+  @media (min-width: 68.75em) {
+    .dados { max-width: none; }
+    .dados > .ajustes { max-width: 1320px; grid-template-columns: 264px minmax(0, 1fr); gap: 0 clamp(48px, 5vw, 96px); }
+    .menu { top: 40px; max-height: calc(100dvh - 80px); }
+    .menu h1 { font-size: 38px; }
+    .titulo-secao { margin-top: 9px; }
+    .secoes > :global(.aparencia) { max-width: none; }
+    .secoes > :global(.ajuda) { max-width: 940px; }
   }
 </style>

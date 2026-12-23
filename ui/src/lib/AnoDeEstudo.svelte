@@ -40,35 +40,37 @@
   }
   const semEstudar = $derived(dias?.find((d) => d.revisoes > 0)?.dias_atras ?? null);
   const seq = $derived(diasEst ? sequenciaDe(diasEst, habito) : null);
+  /** na primeira semana, o desenho do ano seria uma grade vazia: ficam os números */
+  const comDesenho = $derived(!!dias?.some((d) => d.revisoes > 0 && d.dias_atras >= 7));
   const n = (x: number) => x.toLocaleString("pt-BR");
   const emDias = (x: number) => `${n(x)} ${x === 1 ? "dia" : "dias"}`;
 </script>
 
-{#if dias}
+{#if dias && (seq?.total || comDesenho)}
   <section class="ano" aria-labelledby="t-ritmo">
     <div class="cabeca">
-      <h2 id="t-ritmo">Seu ano de estudo</h2>
-      <div class="vistas" role="radiogroup" aria-label="Mostrar o ano como">
+      <h2 id="t-ritmo">{comDesenho ? "Seu ano de estudo" : "Dias de estudo"}</h2>
+      {#if comDesenho}<div class="vistas" role="radiogroup" aria-label="Mostrar o ano como">
         <button role="radio" aria-checked={vista === "calendario"} onclick={() => mudarVista("calendario")}>Calendário</button>
         <button role="radio" aria-checked={vista === "linha"} onclick={() => mudarVista("linha")}>Linha</button>
-      </div>
+      </div>{/if}
     </div>
-    {#if vista === "calendario"}<CalendarioDoRitmo {dias} diasSemEstudar={semEstudar} />{:else}<LinhaDoRitmo {dias} diasSemEstudar={semEstudar} />{/if}
+    {#if !comDesenho}<!-- só os números -->{:else if vista === "calendario"}<CalendarioDoRitmo {dias} diasSemEstudar={semEstudar} />{:else}<LinhaDoRitmo {dias} diasSemEstudar={semEstudar} />{/if}
     <!-- poucas linhas, cada uma um número: a sequência (e até onde a pessoa quer ir), o recorde, o
          título, os dias estudados no total e as folgas. O resto da regra fica nas dicas. -->
     <dl class="numeros" aria-label="Sequência de dias">
       {#if seq && habito.sequencia !== false && (seq.dias > 0 || seq.recorde > 0)}
-        <dt>Sequência</dt><dd class="com-chama"><Chama acesa={seq.hojeFeito} tamanho={16} /><strong>{emDias(seq.dias)}</strong>{habito.alvo && seq.dias < habito.alvo ? `, rumo a ${n(habito.alvo)}` : ""}</dd>
-        <dt>Recorde</dt><dd><strong>{emDias(seq.recorde)}</strong></dd>
+        <div><dt>Sequência</dt><dd class="com-chama"><Chama acesa={seq.hojeFeito} tamanho={16} /><strong>{emDias(seq.dias)}</strong>{habito.alvo && seq.dias < habito.alvo ? `, rumo a ${n(habito.alvo)}` : ""}</dd></div>
+        <div><dt>Recorde</dt><dd><strong>{emDias(seq.recorde)}</strong></dd></div>
         <!-- o título sobe com o recorde (Faísca aos 3 dias, Chama aos 7...) e não cai quando a sequência recomeça -->
         {@const t = tituloDe(seq.recorde)}
-        <dt class="com-dica">Título <Dica rotulo="Títulos" texto={`Cada marco da sequência dá um título, que fica mesmo quando ela recomeça.${t.proximo ? ` O próximo é ${t.proximo.nome}, aos ${n(t.proximo.dias)} dias seguidos.` : ""}`} /></dt>
-        <dd>{#if t.atual}<strong>{t.atual}</strong>{:else}nenhum ainda{/if}</dd>
-        <dt>Dias estudados</dt><dd>{n(seq.total)} no total</dd>
-        <dt class="com-dica">Folgas <Dica rotulo="Folgas" texto="A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}. Um dia sem estudo gasta uma. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias." /></dt>
-        <dd>{seq.folgas === 0 ? "nenhuma" : `${seq.folgas} de ${MAX_FOLGAS}`}</dd>
+        <div><dt class="com-dica">Título <Dica rotulo="Títulos" texto={`Cada marco da sequência dá um título, que fica mesmo quando ela recomeça.${t.proximo ? ` O próximo é ${t.proximo.nome}, aos ${n(t.proximo.dias)} dias seguidos.` : ""}`} /></dt>
+        <dd>{#if t.atual}<strong>{t.atual}</strong>{:else}nenhum ainda{/if}</dd></div>
+        <div><dt>Estudados</dt><dd><strong>{emDias(seq.total)}</strong></dd></div>
+        <div><dt class="com-dica">Folgas <Dica rotulo="Folgas" texto="A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}. Um dia sem estudo gasta uma. Sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias." /></dt>
+        <dd>{seq.folgas === 0 ? "nenhuma" : `${seq.folgas} de ${MAX_FOLGAS}`}</dd></div>
       {:else if seq}
-        <dt>Dias estudados</dt><dd>{n(seq.total)} no total</dd>
+        <div><dt>Estudados</dt><dd><strong>{emDias(seq.total)}</strong></dd></div>
       {/if}
     </dl>
   </section>
@@ -82,9 +84,9 @@
   .vistas button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 11px; background: none; font-size: 14px; font-weight: 620; color: var(--grafite); cursor: pointer; }
   .vistas [aria-checked="true"] { background: var(--marca); color: var(--marca-tinta); font-weight: 720; }
   @media (pointer: coarse) { .vistas button { min-height: 44px; } }
-  /* rótulo e valor, em duas colunas: a sequência, o recorde e o total ficam lado a lado com o que vale hoje */
-  .numeros { display: grid; grid-template-columns: max-content 1fr; gap: 8px var(--e4); margin: var(--e4) 0 0; font-size: 14.5px; }
-  .numeros dt { color: var(--grafite); }
+  /* cada número com o nome em cima, lado a lado: cinco linhas empilhadas empurravam o resto da tela */
+  .numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px 16px; margin: var(--e4) 0 0; font-size: 15.5px; }
+  .numeros dt { min-height: 24px; font-size: 14px; color: var(--grafite); }
   .numeros dd { margin: 0; color: var(--tinta); text-wrap: pretty; }
   .numeros strong { font-weight: 680; }
   .numeros .com-chama { display: flex; align-items: center; gap: 5px; }

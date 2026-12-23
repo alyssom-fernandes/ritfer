@@ -43,7 +43,7 @@
 </script>
 
 <div class="objetivo">
-  <fieldset>
+  <fieldset id="aj-foco">
     <legend>{lingua.escolhida ? `O que você mais quer em ${lingua.nome}?` : "Numa língua nova, o que você mais quer?"}</legend>
     <div class="opcoes">
       {#each FOCOS as f (f.id)}
@@ -55,7 +55,7 @@
     </div>
   </fieldset>
   <div class="linha">
-    <label>Como quer ser chamado
+    <label id="aj-nome">Como quer ser chamado
       <input bind:value={nome} autocomplete="given-name" placeholder="Opcional" maxlength="40" /></label>
     <label>Minutos por dia
       <select bind:value={minutos}>{#each MINUTOS as m (m)}<option value={m}>{m} min</option>{/each}</select></label>
@@ -79,5 +79,12 @@
   legend { padding: 0; }
   .opcao input { pointer-events: none; }
   .linha label:first-child { grid-column: 1 / -1; }
+  /* quatro opções: duas a duas, com os cantos do conjunto */
+  @media (min-width: 45em) {
+    .opcoes { grid-template-columns: 1fr 1fr !important; }
+    .opcao { border-radius: 8px !important; }
+    .opcao:nth-child(1) { border-top-left-radius: 18px !important; } .opcao:nth-child(2) { border-top-right-radius: 18px !important; }
+    .opcao:nth-child(3) { border-bottom-left-radius: 18px !important; } .opcao:nth-child(4) { border-bottom-right-radius: 18px !important; }
+  }
   .ok { color: var(--certo-texto); font-weight: 660; }
 </style>
