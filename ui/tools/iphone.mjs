@@ -40,7 +40,17 @@ try {
   const js = (f, ...args) => req("POST", `${S}/execute/sync`, { script: `return (${f}).apply(null, arguments)`, args });
   const foto = (n) => { try { execFileSync("xcrun", ["simctl", "io", ap.udid, "screenshot", join(FOTOS, `${n}.png`)], { stdio: "ignore", timeout: 60000 }); } catch { /* segue sem a foto */ } };
   const achar = async (texto, seg = 40) => { for (let k = 0; k < seg * 2; k++) { const e = await js((t) => [...document.querySelectorAll("button,a,summary,[role=tab],[data-tela]")].find((x) => { const b = x.getBoundingClientRect(); return b.width && b.height && ((x.getAttribute("aria-label") || x.innerText || "").replace(/\s+/g, " ").trim().startsWith(t) || x.dataset.tela === t); }) ?? null, texto); if (e) return e; await esperar(500); } throw new Error(`não apareceu "${texto}"`); };
-  const tocar = async (t, seg) => { const e = await achar(t, seg); await req("POST", `${S}/element/${Object.values(e)[0]}/click`); await esperar(900); };
+  // o toque é o do sistema; no simulador lento ele pode durar o bastante para virar "segurar", e aí o clique não sai
+  const tocar = async (t, seg) => {
+    const e = await achar(t, seg);
+    await js((el) => { window.__tocou = false; el.addEventListener("click", () => (window.__tocou = true), { once: true, capture: true }); }, e);
+    await req("POST", `${S}/element/${Object.values(e)[0]}/click`);
+    for (let k = 0; k < 8; k++) { if (await js(() => window.__tocou).catch(() => true)) return esperar(900); await esperar(400); }
+    const sel = await js(() => String(getSelection()));
+    console.log(`aviso  o toque em "${t}" não virou clique${sel ? `, e selecionou "${sel}"` : ""}`);
+    if (sel) throw new Error(`segurar "${t}" seleciona o texto`);
+    await js((el) => el.click(), e); await esperar(900);
+  };
   const medir = () => js(() => { const r = []; if (document.documentElement.scrollWidth > innerWidth + 1) r.push(`página larga ${document.documentElement.scrollWidth} em ${innerWidth}`); for (const e of document.querySelectorAll("button,input:not([type=checkbox],[type=radio],[type=range]),select,summary")) { const b = e.getBoundingClientRect(); if (!b.width || !b.height || b.bottom < 0 || b.top > innerHeight || !e.checkVisibility?.() || getComputedStyle(e).display.startsWith("inline") && e.matches(".palavra,.frase,.tok")) continue; const a = getComputedStyle(e, "::after"); const x = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0; if (b.width + x < 43.5 || b.height + x < 43.5) r.push(`alvo "${(e.getAttribute("aria-label") || e.innerText || e.id).trim().slice(0, 24)}" ${Math.round(b.width)}x${Math.round(b.height)}`); } return r; });
   const conferir = async (nome) => { foto(nome); const r = await medir(); if (r.length) throw new Error(r.slice(0, 6).join("; ")); };
   await req("POST", `${S}/timeouts`, { pageLoad: 120000, script: 60000, implicit: 0 });

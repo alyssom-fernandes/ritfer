@@ -6,12 +6,22 @@
 // O histórico do inglês está no banco "ritfer-pratica" desde a primeira versão. ANTIGA é o código
 // daquela versão que abre, lê e grava, congelado aqui: se ele deixar de abrir o que esta versão
 // grava, quem voltar para um app antigo vê a prática vazia.
-import { motor } from "./motor.mjs";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { motor, MOTOR } from "./motor.mjs";
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
 const SO = (process.env.RITFER_SO ?? "").split(",").filter(Boolean);
 let falhas = 0, feitos = 0;
-const b = await motor.launch();
+// No WebKit, a janela sem perfil em disco não guarda gravação de voz (Blob) no banco: a transação nunca acaba.
+const emDisco = MOTOR === "webkit", b = emDisco ? null : await motor.launch();
+const LIMITE = 90_000;
+async function contexto(o = {}) {
+  if (!emDisco) { const c = await b.newContext(o); return { c, fechar: () => c.close() }; }
+  const perfil = mkdtempSync(join(tmpdir(), "ritfer-linguas-")), c = await motor.launchPersistentContext(perfil, o);
+  return { c, fechar: async () => { await c.close(); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5 }); } catch { /* o sistema apaga depois */ } } };
+}
 
 const ANTIGA = () => {
   const abrir = () => new Promise((ok, erro) => {
@@ -46,7 +56,7 @@ const ANTIGA = () => {
   };
 };
 async function comPagina(fn) {
-  const c = await b.newContext({ viewport: { width: 1100, height: 800 } }), p = await c.newPage(), erros = [];
+  const { c, fechar } = await contexto({ viewport: { width: 1100, height: 800 } }), p = await c.newPage(), erros = [];
   p.on("pageerror", (e) => erros.push(e.message));
   try {
     // uma página do mesmo endereço, sem o app: é nela que a versão antiga grava primeiro
@@ -55,12 +65,13 @@ async function comPagina(fn) {
     const abrirApp = async () => { await p.goto(URL0 + "/#sem-guia", { timeout: 60000 }); await p.waitForSelector(".comecar, .em-dia, .v-boas-vindas", { timeout: 60000 }); await p.evaluate(ANTIGA); await p.evaluate(async () => { window.arm = await import("/src/lib/pratica/armazem.ts"); window.ling = (await import("/src/lib/lingua/atual.svelte.ts")).lingua; }); };
     const r = await fn(p, abrirApp);
     return r || (erros.length ? "erro de script: " + erros[0] : "");
-  } finally { await c.close(); }
+  } finally { await fechar(); }
 }
+const comLimite = (fn) => { let t; return Promise.race([fn(), new Promise((_, nao) => { t = setTimeout(() => nao(new Error(`sem resposta em ${LIMITE / 1000} s`)), LIMITE); })]).finally(() => clearTimeout(t)); };
 async function item(nome, fn) {
   if (SO.length && !SO.some((s) => nome.includes(s))) return;
   feitos++;
-  let r; try { r = await comPagina(fn); } catch (e) { r = String(e.message ?? e).split("\n")[0]; }
+  let r; try { r = await comLimite(() => comPagina(fn)); } catch (e) { r = String(e.message ?? e).split("\n")[0]; }
   if (r) { falhas++; console.log(`FALHOU ${nome}: ${String(r).slice(0, 300)}`); } else console.log(`ok     ${nome}`);
 }
 const igual = (a, b2, o) => (JSON.stringify(a) === JSON.stringify(b2) ? "" : `${o}: esperava ${JSON.stringify(b2)}, veio ${JSON.stringify(a)}`);
@@ -111,12 +122,12 @@ await item("exportar e importar: o inglês na raiz, as outras à parte, sem repe
   const r2 = igual(limpo, [0, 0, 40, 1], "importar por cima");
   if (r2) return r2;
   // outro aparelho, vazio
-  const c = await b.newContext(), q = await c.newPage();
+  const { c, fechar } = await contexto(), q = await c.newPage();
   try {
     await q.goto(URL0 + "/#sem-guia"); await q.waitForSelector(".comecar, .em-dia, .v-boas-vindas", { timeout: 60000 });
     const v = await q.evaluate(async (t) => { const arm = await import("/src/lib/pratica/armazem.ts"); const n = await arm.importarPratica(t); return [n.eventos, n.candidatos, (await arm.eventos()).length, (await arm.eventos({}, "es")).map((e) => e.item), (await arm.candidatos(false, "es")).map((x) => x.lema)]; }, texto);
     return igual(v, [41, 2, 40, ["pero-perro"], ["niño"]], "num aparelho vazio");
-  } finally { await c.close(); }
+  } finally { await fechar(); }
 })());
 
 await item("sem espaço em duas línguas: a faixa fica até as duas gravarem", (p, abrirApp) => (async () => {
@@ -135,6 +146,6 @@ await item("sem espaço em duas línguas: a faixa fica até as duas gravarem", (
   });
 })());
 
-await b.close();
+await b?.close();
 console.log(falhas ? `${falhas} de ${feitos} falharam` : `${feitos} passaram`);
 process.exit(falhas ? 1 : 0);

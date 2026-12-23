@@ -157,5 +157,8 @@
     :global(.v-ex .cartao .px-frase), :global(.v-ex .cartao .px-frente .v-frase) { font-size: 21px; }
     :global(.v-ex .cartao .px .v-traducao), :global(.px-porque) { font-size: 15px; line-height: 1.36; }
     :global(.px-como) { font-size: 16px; }
+    :global(.px .px-ja) { padding-top: 0; line-height: 1.75; }
+    /* o que a pessoa montou fica; as outras respostas aceitas só aparecem onde há altura */
+    :global(.px .v-credito ~ .v-credito) { display: none; }
   }
 </style>

@@ -1,5 +1,5 @@
 // Ritfer: confere o desenho das telas do app, uma por uma, nos dois temas e em cinco larguras (375 é o iPhone menor).
-// Em cada tela: alvo de toque menor que 44 px (só nas larguras de celular), rolagem lateral da
+// Em cada tela: alvo de toque menor que 44 px e botão com texto selecionável (só nas larguras de celular), rolagem lateral da
 // página, texto que vaza do botão ou do título, elemento fora da tela, contraste abaixo de AA
 // (também dentro do cartão, que é um quadro separado) e erro de script.
 // Uso: node tools/verificar-visual.mjs [URL] [parte do nome da tela | exercicios]
@@ -26,6 +26,9 @@ function examina(toque) {
   const nome = (e) => (e.getAttribute("aria-label") || e.textContent || e.id || "").trim().replace(/\s+/g, " ").slice(0, 28);
   if (toque) for (const e of M.querySelectorAll("button, input:not([type=checkbox], [type=radio], [type=range]), select, textarea, summary")) {
     if (!vis(e) || e.closest(".so-leitor") || (e.matches(".palavra, .frase, .tok") && /^inline/.test(getComputedStyle(e).display))) continue; // palavra dentro do texto corrido
+    // no iPhone, segurar um botão selecionava o texto dele e abria a lupa
+    const s = getComputedStyle(e);
+    if (e.matches("button, summary") && (s.webkitUserSelect || s.userSelect) !== "none") o.push(`segurar seleciona o texto de "${nome(e)}"`);
     const q = e.getBoundingClientRect();
     // o alvo pode crescer com um ::after transparente
     const a = getComputedStyle(e, "::after"), extra = a.content !== "none" && a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0;
