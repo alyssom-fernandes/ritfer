@@ -1,6 +1,7 @@
 {
  "ex": "sonidos",
  "titulo": "Sons que mudam a palavra",
+ "exemplo": "pero × perro, caro × carro",
  "motor": "pares",
  "frente": "estudar",
  "como": "Qual das duas você ouviu?",

@@ -110,10 +110,11 @@ export function fontesDeAudio(levas, pacote) {
 
 const CLASSE = { s: "noun", np: "name", v: "verb", interj: "intj", part: "particle", loc: "phrase", contr: "contraction", art: "article" };
 /** O dicionário no formato do app: por cima das fontes, a revisão linha por linha (revisao.txt); por cima de tudo, as correções à mão. */
-export function dicionarioDoApp(bruto, correcoes, revisao = {}) {
+export function dicionarioDoApp(bruto, correcoes, revisao = {}, ingles = false) {
   const out = {};
   for (const [w, v] of Object.entries(bruto)) {
-    const sentidos = v.s.map((s) => ({ classe: CLASSE[s.c] ?? s.c, ...(s.g ? { genero: s.g } : {}), pt: s.pt, ...(s.pt.length ? {} : { defs: s.en.slice(0, 2) }) })).filter((s) => s.pt.length || s.defs?.length);
+    const defs = (s) => (s.en ?? []).map((x) => x.en ?? x);
+    const sentidos = v.s.map((s) => ({ classe: CLASSE[s.c] ?? s.c, ...(s.g ? { genero: s.g } : {}), pt: s.pt, ...(ingles ? { defs: defs(s), ...(s.trad ? { trad: s.trad } : {}) } : s.pt.length ? {} : { defs: defs(s).slice(0, 2) }) })).filter((s) => s.pt.length || s.defs?.length);
     if (sentidos.length) out[w] = { ...(v.t && v.t !== w ? { t: v.t } : {}), ...(v.d ? { depois: 1 } : {}), ...(v.l ? { leitura: v.l } : {}), ipa: v.ipa ?? null, sentidos };
   }
   for (const [w, linhas] of Object.entries(revisao)) {
@@ -121,7 +122,7 @@ export function dicionarioDoApp(bruto, correcoes, revisao = {}) {
     if (!linhas) { delete out[w]; continue; }
     const generos = (c) => [...new Set(antes.filter((s) => s.classe === c && s.genero).map((s) => s.genero))];
     out[w] = { ...(bruto[w]?.t && bruto[w].t !== w ? { t: bruto[w].t } : {}), ...(bruto[w]?.l ? { leitura: bruto[w].l } : {}), ipa: bruto[w]?.ipa ?? null,
-      sentidos: linhas.map(([c, pt]) => { const classe = CLASSE[c] ?? c, g = generos(classe); return { classe, ...(g.length ? { genero: g.length > 1 ? "mf" : g[0] } : {}), pt, certo: 1 }; }) };
+      sentidos: linhas.map(([c, pt]) => { const classe = CLASSE[c] ?? c, g = generos(classe), a = ingles && antes.find((s) => s.classe === classe); return { ...(a ? { defs: a.defs, trad: a.trad } : {}), classe, ...(g.length ? { genero: g.length > 1 ? "mf" : g[0] } : {}), pt, certo: 1 }; }) };
   }
   for (const [w, c] of Object.entries(correcoes)) {
     // "so": só estas classes ficam ("te" é o pronome; "nome da letra T" não ajuda quem lê)
@@ -133,7 +134,7 @@ export function dicionarioDoApp(bruto, correcoes, revisao = {}) {
       const l = [].concat(pt), i = classe ? v.sentidos.findIndex((s) => s.classe === classe) : v.sentidos.findIndex((s) => s.pt.length);
       const s = i >= 0 ? v.sentidos.splice(i, 1)[0] : { classe: classe || "phrase", pt: [] };
       // a correção substitui: a tradução errada não fica como segunda opção
-      v.sentidos.unshift({ ...s, pt: l, defs: undefined, certo: 1 });
+      v.sentidos.unshift({ ...s, pt: l, ...(ingles ? {} : { defs: undefined }), certo: 1 });
     }
   }
   return out;
@@ -147,15 +148,31 @@ function leituras(textos) {
   return JSON.parse(r.stdout);
 }
 
+/** Os textos e a prática como vão no pacote: com a aspa da língua, a contagem de palavras e sem as anotações do escritor. */
+export function conteudoDoPacote(lingua, d) {
+  // tipografia antes das chaves: o texto da tela é o do pacote
+  const passa = (v, k) => (Array.isArray(v) ? v.map((x) => passa(x, k)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([c, x]) => [c, c.startsWith("_") || c === "pt" ? x : passa(x, c)])) : tipografia(lingua, k === "t" || k === "f" ? aspas(lingua, v) : v));
+  if (ASPAS[lingua]) for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
+  const limpo = (x) => Object.fromEntries(Object.entries(x).filter(([k, v]) => !k.startsWith("_") && !["nomes_", "le", "lugar"].includes(k) && v !== undefined));
+  const quantas = (x) => palavrasDe(lingua, x.paragrafos.flatMap((p) => p.f.map((f) => f[0])).join(lingua === "ja" ? "" : " ")).length;
+  return {
+    textos: d.textos.map((x) => { const t = limpo(x); delete t.nomes; delete t.vozes; return { ...t, n: quantas(x) }; }),
+    livres: (d.livres ?? []).map((x) => { const t = limpo(x); delete t.nomes; return { palavras: [], perguntas: [], ...t, n: quantas(x) }; }),
+    pratica: {
+      contrastes: d.contrastes.map(limpo), dialogos: d.dialogos.map(limpo), situacoes: d.situacoes.map(limpo),
+      sistema: Object.fromEntries(Object.entries(d.sistema).map(([k, l]) => [k, l.map(limpo)])),
+      perguntas: d.perguntas.map(limpo), ditado: d.ditado.map(limpo), capacidades: d.capacidades.map(limpo), proprios: d.proprios.map(limpo),
+    },
+  };
+}
+
 export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   const d = ler(lingua);
   const pacote = saida ?? join(RAIZ, "ui", "public", "pacotes", lingua);
   const { erros } = conferir(d);
   if (erros.length && !parcial) throw new Error(`${erros.length} erros no conteúdo; rode conferir.mjs ${lingua}`);
   if (!d.ficha) throw new Error(`falta conteudo/${lingua}/lingua.json`);
-  // tipografia antes das chaves: o texto da tela é o do pacote
-  const passa = (v, k) => (Array.isArray(v) ? v.map((x) => passa(x, k)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([c, x]) => [c, c.startsWith("_") || c === "pt" ? x : passa(x, c)])) : tipografia(lingua, k === "t" || k === "f" ? aspas(lingua, v) : v));
-  if (ASPAS[lingua]) for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
+  const pronto = conteudoDoPacote(lingua, d);
   const falas = falar(d);
   const fonte = fontesDeAudio(levas, pacote);
   const semAudio = falas.filter((f) => !fonte.tem(f.k));
@@ -173,7 +190,6 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
     return arq;
   };
   const json = (v) => Buffer.from(JSON.stringify(v));
-  const limpo = (x) => Object.fromEntries(Object.entries(x).filter(([k, v]) => !k.startsWith("_") && !["nomes_", "le", "lugar"].includes(k) && v !== undefined));
 
   // ------------------------------------------------------------ lotes de áudio, por caixa
   const caixas = new Map();
@@ -201,20 +217,14 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
 
   // ------------------------------------------------------------ conteúdo
   const total = contar(d);
-  const textos = d.textos.map((x) => {
-    const t = limpo(x); delete t.nomes; delete t.vozes;
-    return { ...t, n: palavrasDe(lingua, x.paragrafos.flatMap((p) => p.f.map((f) => f[0])).join(lingua === "ja" ? "" : " ")).length };
-  });
-  grava("base", "textos", json(textos));
-  grava("base", "pratica", json({
-    contrastes: d.contrastes.map(limpo), dialogos: d.dialogos.map(limpo), situacoes: d.situacoes.map(limpo),
-    sistema: Object.fromEntries(Object.entries(d.sistema).map(([k, l]) => [k, l.map(limpo)])),
-    perguntas: d.perguntas.map(limpo), ditado: d.ditado.map(limpo), capacidades: d.capacidades.map(limpo), proprios: d.proprios.map(limpo),
-  }));
+  const { livres } = pronto;
+  grava("base", "textos", json(pronto.textos));
+  if (livres.length) grava("base", "livres", json(livres));
+  grava("base", "pratica", json(pronto.pratica));
   const dados = join(d.base, "dados");
   let palavrasDic = 0, nFrases = 0;
   if (existsSync(join(dados, "dicionario.json"))) {
-    const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes, d.revisao);
+    const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes, d.revisao, lingua === "en");
     palavrasDic = Object.values(dic).filter((v) => v.sentidos.some((s) => s.pt.length)).length;
     grava("base", "dicionario", json(dic));
     grava("base", "formas", readFileSync(join(dados, "formas.json")));
@@ -236,14 +246,29 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   const manifesto = {
     formato: 1, lingua, nome: d.ficha.nome, propria: d.ficha.propria, regiao: d.ficha.regiao, escrita: d.ficha.escrita ?? "latina", vozSistema: d.ficha.vozSistema,
     versao: sha(feitos.join("\n")).slice(0, 12), niveis: ["A1", "A2", "B1", "B2"],
-    contagens: { ...total, palavras: palavrasDic, frases: nFrases, minutosDeAudio: Math.round(ms / 60000) },
-    exercicios: d.proprios.map((p) => ({ ex: p.ex, titulo: p.titulo, motor: p.motor, frente: p.frente, como: p.como })),
-    vozes: d.ficha.vozes, arquivos, partes, fontes: d.ficha.fontes,
+    contagens: { ...total, livres: livres.length, palavras: palavrasDic, frases: nFrases, minutosDeAudio: Math.round(ms / 60000) },
+    exercicios: d.proprios.map((p) => ({ ex: p.ex, titulo: p.titulo, motor: p.motor, frente: p.frente, como: p.como, ...(p.exemplo ? { exemplo: p.exemplo } : {}) })),
+    vozes: d.ficha.vozes, arquivos, partes, fontes: d.ficha.fontes, ...(parcial ? { parcial: 1 } : {}),
   };
   writeFileSync(join(pacote, "manifesto.json"), JSON.stringify(manifesto));
   writeFileSync(join(pacote, "LEIA-ME.md"), `# Pacote de ${d.ficha.nome.toLowerCase()} (Ritfer)\n\nGerado por \`conteudo/ferramentas/montar-lingua.mjs\`. Não editar à mão.\n\n| Fonte | O que vem dela | Licença |\n|---|---|---|\n${(d.ficha.fontes ?? []).map((f) => `| [${f.nome}](${f.url})${f.versao ? `, ${f.versao}` : ""} | ${f.usa} | ${f.licenca} |`).join("\n")}\n`);
   for (const f of antes) if (/-[0-9a-f]{12}\.bin$/.test(f) && !feitos.includes(f)) rmSync(join(pacote, f));
+  if (!parcial && !saida) listar();
   return { manifesto, falas: falas.length, semAudio: semAudio.length, erros: erros.length, pacote };
+}
+
+/** pacotes/linguas.json: as línguas que o app oferece. Só entra a que tem pacote montado sem --parcial. */
+export function listar(pasta = join(RAIZ, "ui", "public", "pacotes")) {
+  const linguas = ["en", "es", "fr", "de", "ja"].flatMap((l) => {
+    const arq = join(pasta, l, "manifesto.json");
+    if (!existsSync(arq)) return [];
+    const m = JSON.parse(readFileSync(arq, "utf8"));
+    if (m.parcial) return [];
+    const bytes = Object.fromEntries(Object.entries(m.partes).map(([p, x]) => [p, x.reduce((s, y) => s + y[1], 0)]));
+    return [{ lingua: l, nome: m.nome, propria: m.propria, regiao: m.regiao, versao: m.versao, bytes, contagens: m.contagens }];
+  });
+  writeFileSync(join(pasta, "linguas.json"), JSON.stringify(linguas));
+  return linguas;
 }
 
 const [lingua, que, ...resto] = process.argv.slice(2);

@@ -19,7 +19,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Palavras gramaticais: cada uma é o próprio lema (o verbete delas é o delas). */
-const FECHADAS = new Set(`
+export const FECHADAS = new Set(`
 i me my mine myself you your yours yourself yourselves he him his himself she her hers herself
 it its itself we us our ours ourselves they them their theirs themselves one ones
 this that these those a an the some any no every each either neither all both few many much more most less least

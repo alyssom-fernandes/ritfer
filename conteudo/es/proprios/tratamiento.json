@@ -1,6 +1,7 @@
 {
  "ex": "tratamiento",
  "titulo": "Tú, usted, ustedes",
+ "exemplo": "¿cómo te llamas?, ¿cómo se llama?",
  "motor": "escolha",
  "frente": "produzir",
  "como": "Qual frase combina com a situação?",

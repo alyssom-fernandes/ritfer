@@ -1,6 +1,7 @@
 {
  "ex": "pares",
- "titulo": "Pares mínimos",
+ "titulo": "Sons parecidos",
+ "exemplo": "ship × sheep, think × sink",
  "como": "Ouça e escolha a palavra que tocou.",
  "frente": "entender",
  "motor": "pares",

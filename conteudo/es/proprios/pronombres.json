@@ -1,6 +1,7 @@
 {
  "ex": "pronombres",
  "titulo": "Troque pelo pronome",
+ "exemplo": "compro el pan, lo compro",
  "motor": "montar",
  "frente": "estudar",
  "como": "Troque o trecho por um pronome.",

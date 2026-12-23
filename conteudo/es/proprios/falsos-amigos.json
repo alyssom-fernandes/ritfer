@@ -1,6 +1,7 @@
 {
  "ex": "falsos-amigos",
  "titulo": "Parece, mas não é",
+ "exemplo": "vaso é copo, apellido é sobrenome",
  "motor": "escolha",
  "frente": "estudar",
  "como": "O que quer dizer a palavra marcada?",

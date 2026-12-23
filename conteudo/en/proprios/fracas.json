@@ -1,6 +1,7 @@
 {
  "ex": "fracas",
  "titulo": "Palavras fracas",
+ "exemplo": "As palavrinhas que a fala engole",
  "como": "Ouça e complete as palavras que a fala rápida engole.",
  "frente": "entender",
  "motor": "lacunas",

@@ -195,7 +195,7 @@ export function conferir(d, filtro = "") {
     for (const [m, s, o] of [[finais, fs.at(-1)[0], "final"], [comecos, fs[0][0], "começo"]]) { const k = lim(s); if (m.has(k)) (o === "final" ? E : A)(arq, i, `${o} igual ao de ${m.get(k)}: "${s}"`); else m.set(k, i); }
     if (posto && !ja) {
       const apoio = new Set(pal.flatMap((w) => palavrasDe(lingua, w.t))), proprios = new Set((tudo.match(/\p{Lu}\p{L}+/gu) ?? []).map((w) => w.toLowerCase()));
-      const raras = [...new Set(palavrasDe(lingua, tudo))].filter((w) => w.length > 2 && !apoio.has(w) && !(lingua !== "de" && proprios.has(w)) && postoDe(w) > RARA[x.nivel]);
+      const raras = [...new Set(palavrasDe(lingua, tudo).map((w) => (lingua === "en" ? w.replace(/n['’]t$|['’](?:s|re|ll|m|ve|d)$/, "") : w)))].filter((w) => w.length > 2 && !apoio.has(w) && !(lingua !== "de" && proprios.has(w)) && postoDe(w) > RARA[x.nivel]);
       if (raras.length > (x.nivel === "A1" ? 2 : 4)) A(arq, i, `palavras difíceis para ${x.nivel}, sem apoio: ${raras.join(", ")}`);
     }
   }
