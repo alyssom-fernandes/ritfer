@@ -1398,7 +1398,7 @@
    "k": "ctb-302-caput-culposo",
    "a": "Crimes de trânsito",
    "tipo": "lacuna",
-   "texto": "Praticar homicídio {{c1::culposo}} na direção de veiculo automotor.",
+   "texto": "Praticar homicídio {{c1::culposo}} na direção de veículo automotor.",
    "extra": "CTB, art. 302"
   },
   {

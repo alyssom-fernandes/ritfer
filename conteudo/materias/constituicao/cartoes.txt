@@ -96,7 +96,7 @@
 7|XIII|São direitos dos trabalhadores urbanos e rurais»duração do trabalho normal não superior a [[8 (oito) horas]] diárias
 7|XIV|São direitos dos trabalhadores urbanos e rurais»jornada de [[seis horas]] para o trabalho realizado em turnos ininterruptos de revezamento
 7|XV|São direitos dos trabalhadores urbanos e rurais»repouso semanal remunerado de [[2 (dois) dias]], um dos quais preferencialmente aos domingos
-7|XVI|São direitos dos trabalhadores urbanos e rurais»remuneração do serviço extraordinário superior, no mínimo, em [[cinqüenta por cento]] à do normal
+7|XVI|São direitos dos trabalhadores urbanos e rurais»remuneração do serviço extraordinário superior, no mínimo, em [[cinquenta por cento]] à do normal
 7|XVII|São direitos dos trabalhadores urbanos e rurais»gozo de férias anuais remuneradas com, pelo menos, [[um terço]] a mais do que o salário normal
 7|XVIII|São direitos dos trabalhadores urbanos e rurais»licença à gestante, sem prejuízo do emprego e do salário, com a duração de [[cento e vinte dias]]
 7|XXI|São direitos dos trabalhadores urbanos e rurais»aviso prévio proporcional ao tempo de serviço, sendo no mínimo de [[trinta dias]]
@@ -131,9 +131,9 @@
 14|§3.VI.c|São condições de elegibilidade, na forma da lei:»a idade mínima de:»[[vinte e um anos]] para Deputado Federal, Deputado Estadual ou Distrital, Prefeito, Vice-Prefeito e juiz de paz
 14|§3.VI.d|São condições de elegibilidade, na forma da lei:»a idade mínima de:»[[dezoito anos]] para Vereador
 14|§4|São inelegíveis os [[inalistáveis e os analfabetos]]
-14|§5|O Presidente da República, os Governadores de Estado e do Distrito Federal, os Prefeitos»poderão ser reeleitos para [[um único]] período subseqüente
+14|§5|O Presidente da República, os Governadores de Estado e do Distrito Federal, os Prefeitos»poderão ser reeleitos para [[um único]] período subsequente
 14|§6|o Presidente da República, os Governadores de Estado e do Distrito Federal e os Prefeitos devem renunciar aos respectivos mandatos até [[seis meses]] antes do pleito
-14|§7|São inelegíveis, no território de jurisdição do titular, o cônjuge e os parentes consangüíneos ou afins, até o [[segundo grau]] ou por adoção
+14|§7|São inelegíveis, no território de jurisdição do titular, o cônjuge e os parentes consanguíneos ou afins, até o [[segundo grau]] ou por adoção
 14|§10|O mandato eletivo poderá ser impugnado ante a Justiça Eleitoral no prazo de [[quinze dias]] contados da diplomação
 14|§11|A ação de impugnação de mandato tramitará em [[segredo de justiça]]
 15|caput|É vedada a [[cassação]] de direitos políticos
@@ -146,7 +146,7 @@
 18|§3|Os Estados podem incorporar-se entre si, subdividir-se ou desmembrar-se»mediante aprovação da população diretamente interessada, através de [[plebiscito]]
 18|§4|A criação, a incorporação, a fusão e o desmembramento de Municípios, far-se-ão por [[lei estadual]]
 19|I|É vedado à União, aos Estados, ao Distrito Federal e aos Municípios:»estabelecer cultos religiosos ou igrejas, subvencioná-los»ressalvada, na forma da lei, a [[colaboração de interesse público]]
-20|§2|A faixa de até [[cento e cinqüenta quilômetros]] de largura, ao longo das fronteiras terrestres, designada como faixa de fronteira, é considerada fundamental para defesa do território nacional
+20|§2|A faixa de até [[cento e cinquenta quilômetros]] de largura, ao longo das fronteiras terrestres, designada como faixa de fronteira, é considerada fundamental para defesa do território nacional
 22|I|Compete privativamente à União legislar sobre:»direito civil, comercial, [[penal]], processual, eleitoral
 22|XI|Compete privativamente à União legislar sobre:»[[trânsito e transporte]]
 22|XXIX|Compete privativamente à União legislar sobre:»[[propaganda comercial]]
@@ -210,7 +210,7 @@
 51|I|Compete privativamente à Câmara dos Deputados:»autorizar, por [[dois terços]] de seus membros, a instauração de processo contra o Presidente
 51|II|Compete privativamente à Câmara dos Deputados:»proceder à tomada de contas do Presidente da República, quando não apresentadas ao Congresso Nacional dentro de [[sessenta dias]] após a abertura da sessão legislativa
 52|X|Compete privativamente ao Senado Federal:»[[suspender a execução]], no todo ou em parte, de lei declarada inconstitucional
-52|III.d|Compete privativamente ao Senado Federal:»aprovar previamente, por voto secreto, após argüição pública, a escolha de:»presidente e diretores do [[Banco Central]]
+52|III.d|Compete privativamente ao Senado Federal:»aprovar previamente, por voto secreto, após arguição pública, a escolha de:»presidente e diretores do [[Banco Central]]
 52|pu|funcionará como Presidente o do Supremo Tribunal Federal»limitando-se a condenação, que somente será proferida por [[dois terços]] dos votos do Senado Federal
 53|caput|Os Deputados e Senadores são invioláveis, [[civil e penalmente]], por quaisquer de suas opiniões, palavras e votos
 53|§1|Os Deputados e Senadores, desde a [[expedição do diploma]], serão submetidos a julgamento perante o Supremo Tribunal Federal

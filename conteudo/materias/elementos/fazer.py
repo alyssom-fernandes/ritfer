@@ -98,7 +98,7 @@ def url(s):
 
 
 def artigo(s):
-    return f"do {NOME[s].lower()}"
+    return f"{'da' if s in ('Ag', 'Pt') else 'do'} {NOME[s].lower()}"
 
 
 cartoes = []
@@ -113,7 +113,7 @@ def numero(s):
 
 
 def familia(s):
-    nome = "da prata" if s == "Ag" else artigo(s)
+    nome = artigo(s)
     if s in ("B", "C", "N"):  # o nome da família entregaria a resposta: pergunta-se o grupo
         o = "o " + NOME[s].lower()
         return {"k": f"f-{Z[s]}", "a": FAM[s], "tipo": "basico", "frente": f"Em que grupo da tabela periódica está {o}?", "verso": {"B": "Grupo 13", "C": "Grupo 14", "N": "Grupo 15"}[s]}

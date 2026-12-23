@@ -186,7 +186,7 @@ G|252|I|Dirigir com o braço do lado de fora é infração…
 ?244|I|Que penalidade, além da multa, tem quem pilota sem capacete?|Suspensão do direito de dirigir
 ?254|I|O pedestre pode andar na pista de rolamento?|Só para cruzá-la onde for permitido
 # Crimes de trânsito
-302|caput|Praticar homicídio [[culposo]] na direção de veiculo automotor
+302|caput|Praticar homicídio [[culposo]] na direção de veículo automotor
 ?302|caput|Qual é a pena-base do homicídio culposo na direção?|Detenção de 2 a 4 anos, mais suspensão ou proibição de dirigir
 ?302|§1.II|Atropelar na faixa ou na calçada faz o que com a pena do homicídio culposo?|Aumenta de um terço à metade
 ?302|§3|Qual a pena do homicídio culposo com o motorista sob efeito de álcool?|Reclusão de 5 a 8 anos

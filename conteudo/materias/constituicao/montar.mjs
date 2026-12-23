@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { artigos, limpa } from "./lei.mjs";
 
 const ENT = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', ordm: "º", sect: "§", ndash: "–", mdash: "—", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", hellip: "…" };
+/** O texto oficial ainda traz o trema, que a ortografia de hoje não usa, e um acento que faltou digitar. */
+const grafia = (t) => t.replace(/([gq])ü/gi, "$1u").replace(/\bveiculo\b/g, "veículo");
 export async function baixar(url, cache) {
   if (!existsSync(cache)) {
     const r = await fetch(url, { headers: { "User-Agent": "baralhos/1.0" } });
@@ -17,7 +19,7 @@ export async function baixar(url, cache) {
     .replace(/<\/(p|h\d|div|tr|li)>|<br[^>]*>/gi, "\n").replace(/<[^>]+>/g, "")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&(\w+);/g, (m, n) => ENT[n] ?? m);
   const txt = cache.replace(/\.htm$/, ".txt");
-  writeFileSync(txt, h.split("\n").map((l) => l.replace(/[\s ]+/g, " ").trim()).filter(Boolean).join("\n"));
+  writeFileSync(txt, grafia(h).split("\n").map((l) => l.replace(/[\s ]+/g, " ").trim()).filter(Boolean).join("\n"));
   return txt;
 }
 
