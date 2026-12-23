@@ -89,4 +89,5 @@ jobs:
         run: ../.venv-oraculo/bin/python destrutivos.py ../dados/destrutivos
 
       - name: Testes do ritfer-core
-        run: cargo test -p ritfer-core --lib
+        # os de dentro e os de crates/ritfer-core/tests, que passam pelo mesmo caminho do app
+        run: cargo test -p ritfer-core

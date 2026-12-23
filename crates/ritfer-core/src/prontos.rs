@@ -27,8 +27,8 @@ use super::*;
 
 impl Nucleo {
     /// `{"m": "baralho_pronto", "id", "nome", "cartoes": [...], "midia": {arquivo: {d (base64), c?
-    /// (crédito)}}}`: `{deck_id, criadas, cartoes, ja_tinha}`. Um passo só no desfazer; o que a pessoa já
-    /// tem fica como ela deixou.
+    /// (crédito)}}, "novos"? (por dia)}`: `{deck_id, criadas, cartoes, ja_tinha}`. Um passo só no desfazer;
+    /// o que a pessoa já tem fica como ela deixou.
     pub(crate) fn baralho_pronto(&self, p: &Value) -> Result<Value> {
         let id = texto(p, "id")?;
         if id.is_empty() || !id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
@@ -70,6 +70,8 @@ impl Nucleo {
         self.em_um_passo("Baralho pronto", |n| {
             let pt = &n.ponte;
             let topo = n.baralho_por_nome(&nome)?;
+            // um baralho dela com o mesmo nome continua com as opções dele
+            let nasceu = n.contar(&format!("\"deck:{nome}\""))? == 0;
             let (mut baralhos, mut tipos) = (HashMap::from([(String::new(), topo)]), HashMap::new());
             let mut requests = Vec::with_capacity(faltam.len());
             for (c, guid) in &faltam {
@@ -122,9 +124,28 @@ impl Nucleo {
                 return Ok(json!({ "ok": true, "deck_id": topo, "criadas": 0, "cartoes": 0, "ja_tinha": ja_tinha }));
             }
             let r: AddNotesResponse = pt.chamar(NOTES, "add_notes", &AddNotesRequest { requests })?;
+            if nasceu {
+                n.na_ordem_da_lista(topo, p["novos"].as_u64().map(|v| v.clamp(1, 9999) as u32))?;
+            }
             let cartoes = n.contar(&format!("nid:{}", lista_ids(&r.nids)))?;
             Ok(json!({ "ok": true, "deck_id": topo, "criadas": r.nids.len(), "cartoes": cartoes, "ja_tinha": ja_tinha }))
         })
+    }
+
+    /// `{"m": "prontos_tem"}`: `{tem: {id: {notas, deck_id}}}`, os baralhos prontos que já estão na coleção e um
+    /// baralho em que há cartões deles.
+    pub(crate) fn prontos_tem(&self) -> Result<Value> {
+        let linhas = self.ponte.consultar(
+            "select substr(n.guid, 8, instr(substr(n.guid, 8), ':') - 1), count(distinct n.id), \
+             min(case when c.odid != 0 then c.odid else c.did end) \
+             from notes n join cards c on c.nid = n.id where n.guid like 'ritfer:%:%' group by 1",
+            json!([]),
+        )?;
+        let tem: serde_json::Map<String, Value> = linhas
+            .iter()
+            .filter_map(|l| Some((l[0].as_str()?.to_string(), json!({ "notas": l[1], "deck_id": l[2] }))))
+            .collect();
+        Ok(json!({ "ok": true, "tem": tem }))
     }
 
     /// O tipo padrão do Anki (`StockNotetype.Kind`: 0 frente e verso, 1 com o invertido, 3 de digitar,
@@ -151,7 +172,8 @@ impl Nucleo {
 }
 
 /// As partes escondidas no formato do editor do Anki: um retângulo por cartão, em frações da imagem. Todas
-/// ficam cobertas, e só a perguntada se abre (`oi=1`).
+/// ficam cobertas, e só a perguntada se abre (`oi=1`). O nome de cada uma vai em `text`, que o Anki guarda e
+/// não desenha num retângulo, e o Ritfer mostra na resposta.
 fn partes(mascaras: &Value) -> Result<String> {
     let l = mascaras.as_array().filter(|l| !l.is_empty()).ok_or_else(|| anyhow!("imagem sem partes"))?;
     let n = |m: &Value, k: &str| m[k].as_f64().unwrap_or(0.0).clamp(0.0, 1.0);
@@ -159,16 +181,24 @@ fn partes(mascaras: &Value) -> Result<String> {
         .enumerate()
         .map(|(i, m)| {
             format!(
-                "{{{{c{}::image-occlusion:rect:left={:.4}:top={:.4}:width={:.4}:height={:.4}:oi=1}}}}",
+                "{{{{c{}::image-occlusion:rect:left={:.4}:top={:.4}:width={:.4}:height={:.4}:oi=1{}}}}}",
                 i + 1,
                 n(m, "x"),
                 n(m, "y"),
                 n(m, "w"),
-                n(m, "h")
+                n(m, "h"),
+                nome_da_parte(m["r"].as_str())
             )
         })
         .collect::<Vec<_>>()
         .join("<br>"))
+}
+
+/// `:text=…` com as barras e os dois-pontos escapados, como o editor do Anki grava; vazio, não vai nada.
+pub(crate) fn nome_da_parte(nome: Option<&str>) -> String {
+    let t = nome.unwrap_or("").replace(['{', '}', '<', '>', '\n'], " ");
+    let t = t.trim();
+    if t.is_empty() { String::new() } else { format!(":text={}", t.replace('\\', "\\\\").replace(':', "\\:")) }
 }
 
 fn escapar(t: &str) -> String {

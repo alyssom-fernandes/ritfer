@@ -247,6 +247,8 @@ impl Nucleo {
             _ => bail!("sentido deve ser \"enviar\" ou \"receber\""),
         };
         let auth = self.auth()?;
+        // o baralho temporário da revisão final é deste aparelho
+        self.prova_guardar()?;
         let backup = self.criar_backup("antes-da-completa")?;
         // ao receber, a coleção inteira vem do servidor, com a tabela config dele: as chaves
         // "ritfer:*" deste aparelho mais novas que as de lá se perderiam (01-M2)

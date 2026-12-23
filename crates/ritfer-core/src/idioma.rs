@@ -260,7 +260,7 @@ impl Nucleo {
     }
 
     /// `{"m": "oclusao_criar", "nome", "dados" (base64), "mascaras": [{left, top, width,
-    /// height}] (frações de 0 a 1), "cabecalho"?, "extra"?, "baralho", "etiquetas"?}`: uma nota
+    /// height, nome?}] (frações de 0 a 1; o nome aparece na resposta), "cabecalho"?, "extra"?, "baralho", "etiquetas"?}`: uma nota
     /// de oclusão de imagem do Anki (o tipo "Image Occlusion" é criado se não existir), uma
     /// máscara por cartão. A imagem passa por um arquivo temporário ao lado da coleção, porque
     /// o serviço do Anki lê a imagem de um caminho.
@@ -309,7 +309,7 @@ impl Nucleo {
                         num(m, "left"), num(m, "top"), num(m, "width"), num(m, "height")
                     ),
                 };
-                format!("{{{{c{}::image-occlusion:{forma}:oi=1}}}}", i + 1)
+                format!("{{{{c{}::image-occlusion:{forma}:oi=1{}}}}}", i + 1, crate::prontos::nome_da_parte(m["nome"].as_str()))
             })
             .collect();
         if mascaras.iter().any(|m| m["forma"].as_str() == Some("polygon") && m["pontos"].as_array().is_none_or(|v| v.len() < 3)) {

@@ -375,6 +375,61 @@ fn baralho_do_plano_some_da_lista_e_conta_na_origem() {
     assert!(achados(&mut n, "deck:filtered").is_empty());
 }
 
+/// Quem respondeu um cartão e saiu do estudo não conseguia mais desfazer: uma consulta do Hoje começava com
+/// `with`, e o rslib trata como mudança tudo o que não começa com `select`. Nada do que a tela só lê pode
+/// mexer na pilha.
+#[test]
+fn nada_do_que_a_tela_le_apaga_o_desfazer() {
+    let pasta = Pasta::nova("so-leitura");
+    let mut n = nucleo(&pasta);
+    let did = encher(&mut n, "Leitura", 4);
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": did }));
+    let primeiro = ok(&mut n, json!({ "m": "fila" }))["cartao"].clone();
+    let (card, nota) = (primeiro["id"].as_i64().unwrap(), primeiro["note_id"].as_i64().unwrap());
+    ok(&mut n, json!({ "m": "responder", "card_id": card, "nota": 3, "tempo_ms": 900, "proximo": true }));
+    let t = tipo(&mut n, 0);
+    let antes = ok(&mut n, json!({ "m": "desfazer_estado" }));
+    assert_eq!(antes["acao"], "Responder");
+    for pedido in [
+        json!({ "m": "estado" }),
+        json!({ "m": "resumo" }),
+        json!({ "m": "baralhos" }),
+        json!({ "m": "saude" }),
+        json!({ "m": "fila" }),
+        json!({ "m": "relatorios" }),
+        json!({ "m": "liberar_irmaos" }),
+        json!({ "m": "prontos_tem" }),
+        json!({ "m": "cartoes_vazios" }),
+        json!({ "m": "backups" }),
+        json!({ "m": "marcas_ler" }),
+        json!({ "m": "novo_cartao_opcoes" }),
+        json!({ "m": "tts_tipos" }),
+        json!({ "m": "historico", "dias": 30 }),
+        json!({ "m": "config_ler", "chave": "ritfer:plano" }),
+        json!({ "m": "plano_novos", "cota": 5 }),
+        json!({ "m": "notas_estudo", "busca": "" }),
+        json!({ "m": "buscar", "busca": "is:new", "limite": 10 }),
+        json!({ "m": "buscar", "busca": "", "so_ids": true }),
+        json!({ "m": "linhas", "ids": [card], "por": "cartao" }),
+        json!({ "m": "cartao_info", "card_id": card }),
+        json!({ "m": "nota_ler", "card_id": card }),
+        json!({ "m": "notas_excluir", "note_ids": [nota], "previa": true }),
+        json!({ "m": "opcoes_ler", "deck_id": did }),
+        json!({ "m": "limite_hoje", "deck_id": did }),
+        json!({ "m": "prova_ritmo", "deck_id": did }),
+        json!({ "m": "prova_contas", "deck_id": did, "dias": 9, "desde": 7 }),
+        json!({ "m": "tipo_ler", "tipo_id": t }),
+        // sem histórico bastante ela responde com erro, e nem assim pode mexer na pilha
+        json!({ "m": "calibracao", "busca": "" }),
+    ] {
+        let r = n.atender(&pedido);
+        assert!(r.is_ok() || pedido["m"] == "calibracao", "{pedido}: {r:?}");
+        let depois = ok(&mut n, json!({ "m": "desfazer_estado" }));
+        assert_eq!((&depois["acao"], &depois["passo"]), (&antes["acao"], &antes["passo"]), "depois de {pedido}");
+    }
+    assert_eq!(desfazer(&mut n), "Responder");
+}
+
 /// O Hoje dizia 133 e, montado o plano, 153: os atrasados emprestados deixavam de ocupar o limite de
 /// revisões, e os novos que eles seguravam voltavam a caber. O previsto tem de ser o que aparece.
 #[test]
@@ -565,13 +620,19 @@ fn oclusao_nao_muda_o_baralho_do_estudo() {
     let png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
     let r = ok(&mut n, json!({
         "m": "oclusao_criar", "nome": "x.png", "dados": png, "baralho": "Imagens",
-        "mascaras": [{ "left": 0.1, "top": 0.1, "width": 0.2, "height": 0.2 }, { "left": 0.5, "top": 0.5, "width": 0.2, "height": 0.2 }]
+        "mascaras": [{ "left": 0.1, "top": 0.1, "width": 0.2, "height": 0.2, "nome": " Aorta: arco & \"ramo\" " }, { "left": 0.5, "top": 0.5, "width": 0.2, "height": 0.2 }]
     }));
     assert_ne!(r["deck_id"], did);
     assert_eq!(ok(&mut n, json!({ "m": "baralhos" }))["atual"], did);
     let ids = achados(&mut n, "deck:Imagens");
     let l = ok(&mut n, json!({ "m": "linhas", "ids": ids }))["linhas"].clone();
     assert_eq!(l.as_array().unwrap().iter().filter(|x| x["oclusao"] == true).count(), 2);
+    // o nome da parte vai escapado no campo, como o editor do Anki grava um texto, e volta inteiro na tabela
+    let campo = n.ponte().consultar("select flds from notes where flds like '%image-occlusion%'", json!([])).unwrap();
+    assert!(campo[0][0].as_str().unwrap().contains(r#":oi=1:text=Aorta\: arco & "ramo"}}"#), "{campo:?}");
+    let mut nomes: Vec<&str> = l.as_array().unwrap().iter().map(|x| x["parte"].as_str().unwrap()).collect();
+    nomes.sort_unstable();
+    assert_eq!(nomes, ["", r#"Aorta: arco & "ramo""#]);
     assert_eq!(desfazer(&mut n), "Criar cartões de imagem");
     assert_eq!(achados(&mut n, "").len(), 1);
 }
@@ -969,6 +1030,15 @@ fn baralho_pronto_entra_num_passo_e_nao_repete() {
     let campos = campos[0][0].as_str().unwrap();
     assert!(campos.contains("ritfer-teste-br") && campos.contains("title=\"Fulano &quot;F&quot;, CC BY 4.0\""), "{campos}");
     assert!(campos.ends_with("Brasil<br><small>O maior da América do Sul</small>"), "{campos}");
+    let osso = achados(&mut n, "\"deck:Teste pronto::Dois\" is:new");
+    let l = ok(&mut n, json!({ "m": "linhas", "ids": osso }))["linhas"].clone();
+    let partes: Vec<&str> = l.as_array().unwrap().iter().filter_map(|x| x["parte"].as_str()).filter(|p| !p.is_empty()).collect();
+    assert!(partes.contains(&"fêmur") && partes.contains(&"tíbia"), "{partes:?}");
+
+    // a vitrine sabe que ele já está aqui; uma nota comum não conta
+    let tem = ok(&mut n, json!({ "m": "prontos_tem" }))["tem"].clone();
+    assert_eq!((&tem["teste"]["notas"], tem.as_object().unwrap().len()), (&json!(5), 1), "{tem}");
+    assert!(tem["teste"]["deck_id"].as_i64().unwrap() > 1);
 
     // de novo: nada se repete, e nenhum tipo de nota nasce outra vez
     let com = tipos(&mut n);
@@ -986,6 +1056,37 @@ fn baralho_pronto_entra_num_passo_e_nao_repete() {
     ok(&mut n, json!({ "m": "desfazer" }));
     assert!(achados(&mut n, "\"deck:Teste pronto\"").is_empty());
     assert_eq!(tipos(&mut n), antes);
+}
+
+#[test]
+fn baralho_pronto_segue_a_ordem_da_lista_e_os_novos_escolhidos() {
+    let pasta = Pasta::nova("pronto-ordem");
+    let mut n = nucleo(&pasta);
+    let conta = |n: &mut Nucleo| n.ponte().consultar("select count() from deck_config", json!([])).unwrap()[0][0].as_i64().unwrap();
+    let antes = conta(&mut n);
+    // os assuntos se alternam: em ordem de nome, os dois de "Aves" viriam antes
+    let cartoes: Vec<Value> = [("a", "Zebras"), ("b", "Aves"), ("c", "Zebras"), ("d", "Aves")]
+        .iter()
+        .map(|(k, a)| json!({ "k": k, "a": a, "tipo": "basico", "frente": k, "verso": "sim" }))
+        .collect();
+    let mut p = pronto(json!(cartoes));
+    p["novos"] = json!(3);
+    let did = ok(&mut n, p)["deck_id"].clone();
+    ok(&mut n, json!({ "m": "escolher_baralho", "deck_id": did }));
+    let mut ordem = String::new();
+    for _ in 0..3 {
+        let id = ok(&mut n, json!({ "m": "fila" }))["cartao"]["id"].clone();
+        ordem += n.ponte().consultar("select substr(guid, 14) from notes where id = (select nid from cards where id = ?)", json!([id])).unwrap()[0][0].as_str().unwrap();
+        ok(&mut n, json!({ "m": "responder", "card_id": id, "nota": 4, "ms": 1000 }));
+    }
+    assert_eq!(ordem, "abc");
+    assert!(ok(&mut n, json!({ "m": "fila" }))["cartao"].is_null(), "três por dia");
+    // outro baralho pronto usa a mesma predefinição; desfeito tudo, ela some junto
+    assert_eq!(conta(&mut n), antes + 1);
+    for _ in 0..4 {
+        ok(&mut n, json!({ "m": "desfazer" }));
+    }
+    assert_eq!(conta(&mut n), antes);
 }
 
 #[test]

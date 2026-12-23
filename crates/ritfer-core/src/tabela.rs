@@ -103,6 +103,9 @@ impl Nucleo {
                 // um modelo quebrado não derruba a tabela: a linha diz o motivo, como no Anki
                 Err(e) => (format!("{e:#}"), String::new()),
             };
+            let oclusao = config.original_stock_kind == ORIGEM_OCLUSAO;
+            // numa imagem com partes, a resposta é o nome da que se abre
+            let parte = if oclusao { self.parte_aberta(id)? } else { String::new() };
             let (estado, fila, due) = (n(5), n(6), n(7));
             let nome_do_estado = ["novo", "aprendendo", "revisao", "reaprendendo"].get(estado as usize).copied().unwrap_or("revisao");
             // aprendizado em minutos: `due` é a hora; nos outros, o dia do Anki
@@ -122,7 +125,8 @@ impl Nucleo {
                 "tipo": tipo.name,
                 "modelo": modelo.map(|m| m.name.clone()).unwrap_or_default(),
                 "ord": ord,
-                "oclusao": config.original_stock_kind == ORIGEM_OCLUSAO,
+                "oclusao": oclusao,
+                "parte": parte,
                 "estado": nome_do_estado,
                 "suspenso": fila == -1,
                 "adiado": fila == -2 || fila == -3,
@@ -146,6 +150,25 @@ impl Nucleo {
             }));
         }
         Ok(json!({ "linhas": linhas }))
+    }
+
+    /// O nome da parte que o verso de uma imagem com partes abre (`data-text`); num grupo, um de cada.
+    fn parte_aberta(&self, card_id: i64) -> Result<String> {
+        let r: RenderCardResponse = self.ponte.chamar(
+            RENDER,
+            "render_existing_card",
+            &RenderExistingCardRequest { card_id, browser: false, partial_render: false },
+        )?;
+        let verso = juntar(&r.answer_nodes);
+        let mut nomes: Vec<&str> = Vec::new();
+        for aberta in verso.split(r#"<div class="cloze-highlight""#).skip(1) {
+            let atributos = aberta.split('>').next().unwrap_or("");
+            let nome = atributos.split("data-text=\"").nth(1).and_then(|t| t.split('"').next()).unwrap_or("");
+            if !nome.is_empty() && !nomes.contains(&nome) {
+                nomes.push(nome);
+            }
+        }
+        self.linha_de_texto(&nomes.join(", "))
     }
 
     /// A frente e o verso em uma linha de texto, como na tabela do Anki: o verso sem a pergunta

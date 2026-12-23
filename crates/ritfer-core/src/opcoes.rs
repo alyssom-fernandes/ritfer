@@ -9,9 +9,11 @@
 
 use anyhow::anyhow;
 use anyhow::bail;
+use anki_proto::deck_config::deck_config::config::NewCardGatherPriority;
 use anki_proto::deck_config::deck_config::Config;
 use anki_proto::deck_config::deck_configs_for_update::current_deck::Limits;
 use anki_proto::deck_config::DeckConfigsForUpdate;
+use anki_proto::deck_config::UpdateDeckConfigsMode;
 use anki_proto::deck_config::UpdateDeckConfigsRequest;
 use anki_proto::decks::DeckId;
 use serde_json::json;
@@ -23,6 +25,8 @@ use crate::Result;
 use crate::DECKS;
 
 const SERVICO: &str = "BackendDeckConfigService";
+/// a predefinição dos baralhos prontos
+const PRONTOS: &str = "Baralhos prontos";
 
 /// O Anki devolve também o último "somente hoje" de um dia que já passou, e gravá-lo de volta o
 /// faria valer hoje. Só o de hoje fica (a tela de opções do Anki faz o mesmo).
@@ -147,6 +151,44 @@ impl Nucleo {
             },
         )?;
         Ok(json!({ "predefinicoes": resumo }))
+    }
+
+    /// O baralho pronto segue a ordem da lista dele, do mais fácil ao mais raro. O padrão do Anki traz os
+    /// novos assunto por assunto, em ordem de nome. É uma predefinição própria, cópia da que o baralho
+    /// teria, para não mudar a dos outros; `novos` por dia vale só neste baralho.
+    pub(crate) fn na_ordem_da_lista(&self, did: i64, novos: Option<u32>) -> Result<()> {
+        let o = self.opcoes_do_anki(did)?;
+        let atual = o.current_deck.ok_or_else(|| anyhow!("baralho sem opções"))?;
+        let mut limites = so_os_de_hoje(atual.limits.unwrap_or_default());
+        limites.new = novos.or(limites.new);
+        let todas: Vec<_> = o.all_config.into_iter().filter_map(|c| c.config).collect();
+        let mut config = match todas.iter().find(|c| c.name == PRONTOS) {
+            Some(c) => c.clone(),
+            None => {
+                let c = todas.iter().find(|c| c.id == atual.config_id).ok_or_else(|| anyhow!("predefinição não encontrada"))?;
+                anki_proto::deck_config::DeckConfig { id: 0, name: PRONTOS.into(), ..c.clone() }
+            }
+        };
+        let c = config.config.as_mut().ok_or_else(|| anyhow!("predefinição vazia"))?;
+        c.new_card_gather_priority = NewCardGatherPriority::LowestPosition as i32;
+        let _: anki_proto::collection::OpChanges = self.ponte.chamar(
+            SERVICO,
+            "update_deck_configs",
+            &UpdateDeckConfigsRequest {
+                target_deck_id: did,
+                configs: vec![config],
+                removed_config_ids: vec![],
+                mode: UpdateDeckConfigsMode::ApplyToChildren as i32,
+                card_state_customizer: o.card_state_customizer,
+                limits: Some(limites),
+                new_cards_ignore_review_limit: o.new_cards_ignore_review_limit,
+                fsrs: o.fsrs,
+                apply_all_parent_limits: o.apply_all_parent_limits,
+                fsrs_reschedule: false,
+                fsrs_health_check: o.fsrs_health_check,
+            },
+        )?;
+        Ok(())
     }
 
     /// Os limites do baralho e o normal da predefinição (novos, revisões por dia).

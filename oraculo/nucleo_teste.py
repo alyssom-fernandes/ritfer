@@ -169,6 +169,16 @@ def teste_sync(saida: Path) -> None:
         h = b(m="historico_sync")
         conferir("C. histórico do aparelho com 3 sincronizações", len(h["itens"]) == 3,
                  ", ".join(i["tipo"] + ":" + i["resultado"] for i in h["itens"]))
+
+        # a revisão final da prova vive num baralho temporário, que é só deste aparelho
+        montada = next((n for d in b(m="baralhos")["baralhos"] if not d["filtrado"]
+                        and (n := b(m="prova_montar", deck_id=d["id"], desde=1, cota=5).get("cartoes", 0))), 0)
+        r = b(m="sincronizar_completa", sentido="enviar")
+        no_servidor = next((saida / "servidor").rglob("collection.anki2"))
+        emprestados = tabela(no_servidor, "select count() from cards where odid != 0")[0][0]
+        conferir("C. a completa não leva a revisão final montada",
+                 montada > 0 and r.get("resultado") == "feita" and emprestados == 0,
+                 f"montada com {montada}, no servidor {emprestados}, {r.get('resultado')}")
         b.fechar()
         a.close()
 

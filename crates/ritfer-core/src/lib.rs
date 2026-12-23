@@ -113,8 +113,12 @@ impl Ponte {
         }
     }
 
-    /// Consulta SQL só de leitura, pelo comando de banco público do rslib (padrão do Amgi).
+    /// Consulta SQL só de leitura, pelo comando de banco público do rslib (padrão do Amgi). Para o rslib,
+    /// tudo o que não começa com `select` mexe na coleção: ele apaga o desfazer e a fila do estudo. Por
+    /// isso uma consulta com `with` vai dentro de um `select`.
     pub fn consultar(&self, sql: &str, args: Value) -> Result<Vec<Vec<Value>>> {
+        let com_with = sql.split_whitespace().next().is_some_and(|p| p.eq_ignore_ascii_case("with"));
+        let sql = if com_with { &format!("select * from ({sql})") } else { sql };
         let pedido = json!({ "kind": "query", "sql": sql, "args": args, "first_row_only": false });
         match self.backend.run_db_command_bytes(pedido.to_string().as_bytes()) {
             Ok(saida) => Ok(serde_json::from_slice(&saida)?),
@@ -568,6 +572,7 @@ impl Nucleo {
             "calibracao" => self.calibracao(p),
             "oclusao_criar" => self.oclusao_criar(p),
             "baralho_pronto" => self.baralho_pronto(p),
+            "prontos_tem" => self.prontos_tem(),
             "tela_anki" => self.tela_anki_json(p),
             // pacote P da rodada 3 (paridade.rs): criar cartão de qualquer tipo de nota e ações
             // do navegador em vários cartões; todas entram no desfazer do Anki
