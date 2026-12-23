@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
-// Um dia conta com qualquer estudo (uma resposta de cartão ou um exercício de inglês); quem
+// Um dia conta com qualquer estudo (uma resposta de cartão ou um exercício de língua); quem
 // monta os dias é lib/dias.ts. Aqui só a regra, olhando a história inteira, do dia mais antigo
 // até hoje:
 // - cada 7 dias estudados na sequência guardam 1 folga (no máximo 2). Um dia sem estudo gasta

@@ -11,6 +11,7 @@
 // esperada, que enviesaria o resultado para o "certo"), e só depois de a pessoa aceitar o aviso
 // uma vez (`avisoAceito`). Em Ajustes, Privacidade, dá para desligar, e o aviso volta.
 
+import { lingua } from "../lingua/atual.svelte";
 import { lerChaveIa, temChaveIa } from "../idioma/ia";
 
 export const MODELO_FALA = "whisper-large-v3-turbo";
@@ -60,7 +61,7 @@ export async function transcrever(audio: Blob): Promise<string> {
   const corpo = new FormData();
   corpo.append("file", audio, nomeDoArquivo(audio.type));
   corpo.append("model", MODELO_FALA);
-  corpo.append("language", "en");
+  corpo.append("language", lingua.id);
   corpo.append("response_format", "json");
   corpo.append("temperature", "0");
   const parar = new AbortController();

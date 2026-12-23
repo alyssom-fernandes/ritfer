@@ -24,7 +24,9 @@ import { avisarFalhaDaPratica, ligarPratica } from "../wasm";
 
 export type TipoPratica =
   | "ditado" | "conectada" | "contraste" | "ordem-ouvida" | "escada" | "pares" | "historia" | "radio"
-  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema" | "reconstruir" | "acento";
+  | "dialogo" | "roleplay" | "sistema" | "fala" | "escrita" | "shadowing" | "transferencia" | "nivel" | "legenda" | "tema" | "reconstruir" | "acento"
+  /** os exercícios próprios de cada língua, com o nome deles na frente do item (proprios.ts), e a lição pronta */
+  | "proprio" | "licao-pronta";
 
 export interface Evento {
   id?: number;

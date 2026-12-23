@@ -15,6 +15,8 @@ export interface Contagens { novos: number; aprendizado: number; revisao: number
 export interface Cartao {
   id: number;
   note_id?: number;
+  /** o baralho dele (num filtrado, o de origem) */
+  baralho?: number;
   /** qual modelo do tipo de nota (0 = o primeiro); o Anki põe `card{ord+1}` no body */
   ord?: number;
   /** as opções de áudio da predefinição do baralho (Opções, Áudio) */
@@ -83,11 +85,12 @@ export interface Relatorios {
   maduros: { dia_ms: number; total: number }[];
   total_revisoes: number;
 }
-export interface CartaoEstudo { ivl: number; reps: number; lapsos: number; fila: number; tipo: number; id?: number; due?: number }
+/** `baralho`: o de origem, mesmo quando o cartão está num filtrado */
+export interface CartaoEstudo { baralho?: number; ivl: number; reps: number; lapsos: number; fila: number; tipo: number; id?: number; due?: number }
 export interface NotaEstudo { note_id: number; mid: number; campos: string[]; cartoes: CartaoEstudo[] }
 export interface NotasEstudo { tipos: { id: number; nome: string; campos: string[] }[]; notas: NotaEstudo[] }
 /** Uma linha do arquivo de marcas do aparelho (_ritfer-<aparelho>.jsonl). */
-export interface Marca { t: string; lema?: string; lemas?: string[]; faixa?: number; nid?: number; texto?: string; em: number; aparelho?: string }
+export interface Marca { t: string; /** a língua; sem ela, inglês (de antes dos pacotes) */ l?: string; lema?: string; lemas?: string[]; faixa?: number; nid?: number; texto?: string; em: number; aparelho?: string }
 export interface Plano { modo: "prazo" | "tempo"; dias: number; minutos: number; inicio_dia?: number; mtime?: number }
 
 export interface Estado {
@@ -324,14 +327,14 @@ export const nucleo = {
   // estudo de idioma (crates/ritfer-core/src/idioma.rs)
   notasEstudo: (busca = "") => pedir<NotasEstudo>({ m: "notas_estudo", busca }),
   /** a nota de idioma: 4 cartões (reconhecer, lacuna, ouvir, produzir); só o primeiro nasce ativo */
-  notaIdiomaCriar: (baralho: string, campos: { frase: string; lacuna: string; palavra: string; significado: string; portugues: string; audio: string }, etiquetas: string[] = []) =>
+  notaIdiomaCriar: (baralho: string, campos: { frase: string; lacuna: string; palavra: string; significado: string; portugues: string; audio: string; /** o tipo de nota é o da língua; sem ela, o do inglês */ lingua?: string }, etiquetas: string[] = []) =>
     pedir<{ note_id: number; deck_id: number; cartoes: number; esperando: number }>({ m: "nota_idioma_criar", baralho, ...campos, etiquetas }),
   /** solta o próximo cartão das notas de idioma cujo anterior já tem 7 dias de intervalo */
   liberarIrmaos: () => pedir<{ liberados: number; notas: number; completas: number }>({ m: "liberar_irmaos" }),
   notaCriar: (baralho: string, frente: string, verso: string, etiquetas: string[] = [], tipo: "basico" | "digitar" = "basico") =>
     pedir<{ note_id: number; deck_id: number }>({ m: "nota_criar", baralho, frente, verso, etiquetas, tipo }),
   filaEscuta: (modo: "vencidos" | "revisados" | "hoje" | "busca", limite = 60, busca = "") =>
-    pedir<{ cartoes: { id: number; frente: string; verso: string; css?: string }[] }>({ m: "fila_escuta", modo, limite, busca }),
+    pedir<{ cartoes: { id: number; frente: string; verso: string; css?: string; baralho?: number }[] }>({ m: "fila_escuta", modo, limite, busca }),
   bandeira: (card_ids: number[], bandeira: number) => pedir({ m: "bandeira", card_ids, bandeira }),
   adiarBloco: (dia: number, quantos: number, para: number) =>
     pedir<{ ok: boolean; movidos: number; para_dia?: number }>({ m: "adiar_bloco", dia, quantos, para }),

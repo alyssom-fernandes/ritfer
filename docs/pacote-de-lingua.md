@@ -59,7 +59,10 @@ Com erro no conteúdo ou fala sem gravação, o pacote não sai (`--parcial` dei
 - Uma frase por par `[t, pt]`, na ordem. `q` é quem fala: aparece na tela e nunca é lido em voz alta.
 - `vozes` diz se cada personagem é `f` ou `m`; a narração usa a voz do texto. Tradução concorda com o gênero.
 - `nomes` e `lugar` servem ao conferidor: o mesmo nome aparece em até três textos do pacote, e ninguém escreve cinco textos na mesma cidade. Não vão para o app.
-- `palavras`: de 4 a 6, na forma em que aparecem no texto, com o sentido daquele uso.
+- `palavras`: de 4 a 6, na forma em que aparecem no texto, com o sentido daquele uso. Quando `t` é a forma do dicionário, `f` diz como ela está no texto (`{ "t": "llevarse bien", "f": "se llevan bien", "pt": "se dar bem" }`).
+- `situacao`: em poucas palavras, o que acontece no texto. Serve para ninguém escrever a mesma cena duas vezes; não vai para o app. `so`, uma lista de vozes, limita quem pode ler o texto ou o diálogo.
+- **Aspas:** quem escreve usa “ ”. O montador troca pelas da língua: « » com espaço que não quebra no francês, „ “ no alemão, 「 」 no japonês.
+- **Fonte livre** (`livres/*.json`, só no inglês por enquanto): o mesmo formato, com `fonte`, `licenca`, `url` e `creditos` em cada texto.
 - `perguntas`: três, de `assunto`, `detalhe` e `conclusao`. Em português no A1 e no A2; na língua no B1 e no B2 (aí `q` e `o` são na língua). `onde` é o índice da frase que prova a resposta, contando todas as frases do texto a partir de 0.
 
 ### Contrastes (`pratica/contrastes.json`)
@@ -68,7 +71,7 @@ Com erro no conteúdo ou fala sem gravação, o pacote não sai (`--parcial` dei
 
 ### Diálogos (`pratica/dialogos.json`)
 
-`{ "id", "nivel", "capacidade", "titulo", "vozes": { "A": "f", "B": "m" }, "nomes": { "A": "Lucía", "B": "Mateo" }, "eu": "A", "falas": [{ "q": "A", "t", "pt" }], "perguntas": [ ...como nos textos, duas ] }`, com 8 a 12 falas. `eu` é o papel de quem estuda.
+`{ "id", "nivel", "capacidade", "titulo", "vozes": { "A": "f", "B": "m" }, "nomes": { "A": "Lucía", "B": "Mateo" }, "eu": "A", "falas": [{ "q": "A", "t", "pt" }], "perguntas": [ ...como nos textos, duas ] }`, com 8 a 12 falas. `eu` é o papel de quem estuda. Uma fala pode trazer `nota`, a explicação curta de uma expressão.
 
 ### Situações (`pratica/situacoes.json`)
 
@@ -97,6 +100,8 @@ Com erro no conteúdo ou fala sem gravação, o pacote não sai (`--parcial` dei
 | Motor | O que a tela faz | Campos do item | Usam |
 |---|---|---|---|
 | `escolha` | mostra a frase com lacuna ou destaque, toca, escolhe; verso com a explicação | `f`, `palavra`?, `pergunta`?, `o`, `c`, `pt`, `e`, `par`? | falsos-amigos, tratamiento, homophones, y-en, particulas, contadores, formalidade, genre, artikel, furigana |
+| `ditado` | ouvir e escrever a frase inteira | `f`, `pt`, `e` | conectada |
+| `lacunas` | ouvir e completar várias palavras da frase | `f` com `___`, `r`, `pt` | fracas |
 | `duplo` | duas escolhas seguidas (a resposta e o porquê); só vale com as duas | `f`, `o`, `c`, `o2`, `c2`, `pt`, `e` | por-para, kasus |
 | `pares` | ouvir e escolher entre duas palavras parecidas, com treino e controle | `titulo`, `dica`, `pares` | sonidos, sons, laute, duracao |
 | `tocar` | tocar em partes da palavra ou da frase (letras mudas, ligações, sílaba forte, onde a palavra se parte) | `f` ou `palavra`, `partes`, `certas`, `pt`, `e` | lettres-muettes, liaison, gemelas, komposita |
@@ -109,6 +114,8 @@ O que vale em qualquer língua:
 - **`verPt: true`** no exercício mostra a tradução antes da resposta (partículas do japonês).
 - **montar:** em `f`, `[o trecho entre colchetes]` sai marcado. A peça `-lo` cola na de antes e `an-` na de depois. `casas` são posições a partir de 0, e `-1` é o último lugar. Todas as respostas de `r` valem, e cada uma ganha a sua gravação (`ar`, posta pelo montador; `a` é a da primeira).
 - **tocar:** quando `palavra` está dentro de uma frase `f`, o montador põe em `ap` a gravação só da palavra.
+- **exemplo:** duas amostras do exercício (`exemplo: "embarazada, exquisito"`), para a lista.
+- **k** e **pista** (inglês): `k` é a chave do histórico de antes dos pacotes, que não pode mudar; `pista`, o que a frase pede, em português.
 - **pares:** o par com `"controle"` no fim nunca aparece no treino e mede se a pessoa ouve a diferença em palavra nova. O montador põe em `sons` a gravação de cada palavra nas vozes do exercício.
 - **O que a tela registra:** `detalhe.volta: true` é a segunda tentativa de um item errado e não conta como item visto. Em pares, `item` é `grupo:palavra`, com `detalhe.teste` no controle.
 
@@ -118,9 +125,10 @@ O que vale em qualquer língua:
 |---|---|
 | `node conteudo/ferramentas/compacto.mjs LINGUA PASTA` | lê a prática escrita em formato curto (uma linha por item) e grava os JSON; abre as respostas com partes opcionais |
 | `node conteudo/ferramentas/capacidades.mjs LINGUA` | monta as 45 capacidades com os passos que existem de verdade no pacote |
-| `node conteudo/ferramentas/ditado-lingua.mjs LINGUA gravar` | escolhe as frases do ditado no Tatoeba, por nível, menos as que a revisão tirou (`ditado-revisao.tsv`) |
+| `node conteudo/ferramentas/ditado-lingua.mjs LINGUA gravar` | escolhe as frases do ditado no Tatoeba, por nível. `ditado-revisao.tsv` manda: `id<TAB>fora`, `id<TAB>tradução nova` ou `novo<TAB>nível<TAB>frase<TAB>tradução` |
 | `node conteudo/ferramentas/revisar.mjs LINGUA …` | aplica as correções de uma revisão, conferindo o trecho antigo |
 | `node conteudo/ferramentas/conferir.mjs LINGUA [parte]` | confere tudo e conta a régua |
+| `node conteudo/ferramentas/prova.mjs` | confere os pacotes publicados: arquivos, conteúdo em dia com a fonte, aspas, dicionário, som de cada fala, fontes e licenças |
 
 ## Dados gerados
 
@@ -128,7 +136,8 @@ O que vale em qualquer língua:
 - `dicionario.json`: `{ palavra: { "t"?, "leitura"?, "ipa", "depois"?, "sentidos": [{ "classe", "genero"?, "pt": [], "via"? }] } }`, chave em minúsculas. `t` só quando a grafia tem maiúscula. `via: "en"` marca a tradução que veio do inglês.
 - De onde vem o português do dicionário: três fontes de candidatas (o Wikcionário em português, as traduções dos verbetes portugueses e as tabelas do Wiktionary em inglês). Uma candidata só entra com prova: o inglês dela está na definição, o uso no Tatoeba confirma, ou duas fontes dizem o mesmo. `depois: 1` é a grafia que quase sempre é flexão de outra palavra ("saco", de sacar): o app mostra primeiro a palavra de origem.
 - Prova não é revisão. As 8.000 palavras mais comuns são lidas linha por linha em `revisao.txt`, duas vezes, e o que é função, falso amigo ou caso delicado fica em `correcoes.json`.
-- `formas.json`: forma flexionada → palavra de base (ou lista delas).
+- `formas.json`: forma flexionada → palavra de base (ou lista delas). No pacote ela sai resolvida (`formasDoApp`): plural, feminino e tempo de verbo voltam à origem; palavra de função e de sentido próprio vale por si; a que é nome e verbo ("talla", "building") leva as duas leituras, a mais comum nas frases primeiro, e o app escolhe pela palavra de antes (`ui/src/lib/lingua/contexto.ts`); a que serve a dois verbos ("creo": creer ou crear) segue o que as traduções das frases mostram.
+- No inglês, cada sentido do dicionário traz também `defs`, a definição, e `trad`, a tradução com o sentido dela.
 - `frequencia.json`: palavras da mais à menos comum.
 
 ## O pacote publicado
@@ -155,7 +164,7 @@ O que vale em qualquer língua:
 - `arquivos` liga o nome de sempre ao nome desta versão: `textos`, `pratica`, `dicionario`, `formas`, `frequencia`, `frases`, `falas` (o índice do áudio) e, no japonês, `leituras`.
 - Textos e dados vão comprimidos (gzip) e o app os abre com `DecompressionStream`: ocupam menos no aparelho, e o tamanho mostrado antes de baixar é o que vai trafegar, medido. A extensão é `.bin` porque alguns servidores descomprimem `.gz` por conta própria, e aí o resumo não bate.
 - `versao` é o resumo da lista de arquivos.
-- `/pacotes/linguas.json` lista só as línguas prontas, com o tamanho de cada parte. Língua pela metade não aparece no app.
+- `/pacotes/linguas.json` lista só as línguas prontas, com o tamanho de cada parte. Língua pela metade não aparece no app: o pacote montado com `--parcial` leva `parcial: 1` no manifesto e fica fora da lista.
 - **Fora da instalação do app.** O service worker não baixa `/pacotes/`. O pacote só vem quando a pessoa escolhe a língua, com o tamanho à vista, e sai pelo mesmo lugar. Remover um pacote não apaga cartões, palavras nem gravações.
 - **Onde fica no aparelho:** no cache `ritfer-audio-v1`, que as versões antigas do app já preservam. Baixa de 3 em 3 arquivos e confere estado, tamanho e resumo antes de guardar. Parou no meio, continua do que falta.
 - **Versão nova:** baixa ao lado; o manifesto só troca com tudo conferido; depois sai o que sobrou.
@@ -176,6 +185,7 @@ O que vale em qualquer língua:
 | `tocador.ts` | `ouvirFala(chave, texto)`: toca a gravação; sem ela, a voz do sistema |
 | `conteudo.ts` | textos, prática, dicionário, frases e leituras, com os tipos deste formato |
 | `texto.ts` | corta um texto em palavras; no japonês, com a leitura |
+| `contexto.ts` | nome ou verbo? A palavra de antes diz ("la talla", "él talla"); o montador usa as mesmas listas |
 | `comparar.ts` | compara o que a pessoa escreveu com a resposta e diz se faltou acento, se foi grafia ou se é outra palavra; no japonês vale em kana ou em kanji |
 | `adivinhar.ts` | sugere a língua de um baralho pelos cartões que ele já tem |
 | `ime.ts` | o Enter que confirma os kanji não envia a resposta |

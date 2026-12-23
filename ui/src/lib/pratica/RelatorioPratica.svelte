@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import { onMount } from "svelte";
   import Dica from "../Dica.svelte";
   import Retrospectiva from "./Retrospectiva.svelte";
@@ -119,7 +120,7 @@
 
 <div class="grade">
   <section class="bloco" aria-labelledby="t-horas">
-    <h2 id="t-horas" class="com-dica">Tempo com o inglês <Dica rotulo="Como o tempo é contado" texto="Leitura conta com um texto aberto no leitor; escuta, com áudio tocando na prática; vídeo, com o vídeo tocando; fala, com o gravador ligado. Só neste aparelho, e só com a janela à vista." /></h2>
+    <h2 id="t-horas" class="com-dica">Tempo com o {lingua.nome} <Dica rotulo="Como o tempo é contado" texto="Leitura conta com um texto aberto no leitor; escuta, com áudio tocando na prática; vídeo, com o vídeo tocando; fala, com o gravador ligado. Só neste aparelho, e só com a janela à vista." /></h2>
     {#if input}
       <p class="marco"><strong>{input.h < 10 ? input.h.toFixed(1).replace(".", ",") : Math.floor(input.h)} h</strong> de leitura, escuta e vídeo{#if input.proximo}; a próxima marca é {input.proximo} h{/if}.
         <Dica rotulo="Sobre as marcas" texto="Só contam ler, ouvir e ver (a fala fica à parte). As marcas são pontos de referência de volume, como os que alguns métodos de input publicam; não garantem um nível." /></p>

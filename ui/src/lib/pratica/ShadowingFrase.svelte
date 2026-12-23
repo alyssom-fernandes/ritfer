@@ -7,15 +7,17 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import Icone from "../Icone.svelte";
   import { onDestroy, onMount } from "svelte";
   import { GRAVACAO_NAO_GUARDADA, MICROFONE_FECHADO, microfone, temGravador, tocarGravacao, type Gravacao as Rec } from "../voz";
   import { gravacoes, guardarGravacao, registrar, type Gravacao } from "./armazem";
-  import { esperar, ouvir, parar } from "./audio";
+  import { ouvirFala } from "../lingua/tocador";
+  import { esperar, parar } from "./audio";
   import Entendeu from "./Entendeu.svelte";
 
-  let { texto, url = null, chave, tocarModelo }: {
-    texto: string; url?: string | null; chave: string;
+  let { texto, a, chave, tocarModelo }: {
+    texto: string; /** a chave da gravação da fala */ a?: string; chave: string;
     /** quem toca o modelo (por exemplo, um trecho de vídeo); sem isto, usa o arquivo ou a voz do sistema */
     tocarModelo?: (velocidade: number) => Promise<void>;
   } = $props();
@@ -36,7 +38,7 @@
   async function modelo(): Promise<number> {
     const t0 = performance.now();
     if (tocarModelo) await tocarModelo(velocidade);
-    else semAudio = !(await ouvir(url, texto, velocidade));
+    else semAudio = !(await ouvirFala(a, texto, velocidade));
     return performance.now() - t0;
   }
   /** três vezes: o modelo e uma pausa do mesmo tamanho para você repetir junto */
@@ -95,7 +97,7 @@
     {/each}
   </div>
   <Entendeu audio={ultima} esperado={texto} />
-  {#if semAudio}<p class="v-credito">Este aparelho não tem voz em inglês para esta frase.</p>{/if}
+  {#if semAudio}<p class="v-credito">Este aparelho não tem voz em {lingua.nome} para esta frase.</p>{/if}
   {#if tentativas.length}
     <p class="v-rot">Suas gravações</p>
     <div class="gravadas">

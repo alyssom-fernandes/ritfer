@@ -7,12 +7,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { semSom } from "./semSom.svelte";
-  import { audio, contrastes, ditado, embaralhar, pista, semPista, type FraseDitado, type ItemContraste, type Padrao } from "./conteudo";
+  import NaLingua from "../lingua/NaLingua.svelte";
+  import { contrastes, ditado, embaralhar, NIVEIS, type Contraste as Padrao, type FraseDitado, type ItemEscolha as ItemContraste, type Nivel } from "./conteudo";
   import { comparar } from "./comparar";
   import { gravarKv, lerKv, registrar } from "./armazem";
   import { ouvir } from "./audio";
@@ -28,7 +31,7 @@
 
   // ouvir
   let itensO = $state<FraseDitado[]>([]);
-  let notasO = $state<{ nivel: number; pct: number }[]>([]);
+  let notasO = $state<{ nivel: Nivel; pct: number }[]>([]);
   let escrito = $state("");
   let campo = $state<HTMLInputElement>();
   // gramática
@@ -48,10 +51,10 @@
 
   async function comecarOuvir() {
     const fs = await ditado();
-    itensO = [1, 2, 3, 4].flatMap((n) => embaralhar(fs.filter((f) => f.nivel === n)).slice(0, 3));
+    itensO = NIVEIS.flatMap((n) => embaralhar(fs.filter((f) => f.nivel === n)).slice(0, 3));
     notasO = []; i = 0; escrito = ""; teste = "ouvir";
     await tick(); campo?.focus();
-    void ouvir(audio.ditado(itensO[0].id), itensO[0].en);
+    void ouvirFala(itensO[0].a, itensO[0].t);
   }
   let conferindo = false;
   async function proximoOuvir() {
@@ -59,20 +62,19 @@
     if (semSom.motivo || conferindo) return;
     const f = itensO[i];
     conferindo = true;
-    const r = await comparar(f.en, escrito).finally(() => (conferindo = false));
+    const r = await comparar(f.t, escrito).finally(() => (conferindo = false));
     notasO = [...notasO, { nivel: f.nivel, pct: r.total ? r.acertos / r.total : 0 }];
     await registrar({ tipo: "nivel", item: `ouvir:${f.id}`, ok: r.certo, detalhe: { nivel: f.nivel } });
     escrito = ""; i++;
-    if (i < itensO.length) { void ouvir(audio.ditado(itensO[i].id), itensO[i].en); await tick(); campo?.focus(); }
+    if (i < itensO.length) { void ouvirFala(itensO[i].a, itensO[i].t); await tick(); campo?.focus(); }
     else await fecharOuvir();
   }
   async function fecharOuvir() {
-    const porNivel = [1, 2, 3, 4].map((n) => { const xs = notasO.filter((x) => x.nivel === n); return xs.reduce((s, x) => s + x.pct, 0) / (xs.length || 1); });
-    const NOMES = ["A1", "A2", "B1", "B2"];
+    const porNivel = NIVEIS.map((n) => { const xs = notasO.filter((x) => x.nivel === n); return xs.reduce((s, x) => s + x.pct, 0) / (xs.length || 1); });
     let nivel = "abaixo de A1";
-    porNivel.forEach((p, n) => { if (p >= 0.7 && (n === 0 || porNivel[n - 1] >= 0.7)) nivel = NOMES[n]; });
+    porNivel.forEach((p, n) => { if (p >= 0.7 && (n === 0 || porNivel[n - 1] >= 0.7)) nivel = NIVEIS[n]; });
     const pct = Math.round((notasO.reduce((s, x) => s + x.pct, 0) / notasO.length) * 100);
-    await guardar("ouvir", { nivel, pct, em: Date.now(), detalhe: porNivel.map((p, n) => `nível ${n + 1}: ${Math.round(p * 100)}%`).join(", ") });
+    await guardar("ouvir", { nivel, pct, em: Date.now(), detalhe: porNivel.map((p, n) => `${NIVEIS[n]}: ${Math.round(p * 100)}%`).join(", ") });
   }
   async function comecarGramatica() {
     const ps = await contrastes();
@@ -144,18 +146,18 @@
     {/if}
   {:else if teste === "ouvir" && itensO[i]}
     <Mesa>
-      {#snippet frente()}<BotaoOuvir ontocar={() => ouvir(audio.ditado(itensO[i].id), itensO[i].en)} />{/snippet}
+      {#snippet frente()}<BotaoOuvir ontocar={() => ouvirFala(itensO[i].a, itensO[i].t)} />{/snippet}
       {#snippet pe()}
         <label class="v-campo"><span>O que você ouviu, mesmo que só um pedaço</span>
-          <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" onkeydown={(e) => e.key === "Enter" && proximoOuvir()} /></label>
+          <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" onkeydown={(e) => e.key === "Enter" && proximoOuvir()} /></label>
         <button class="v-grande" onclick={proximoOuvir}>Próxima</button>
       {/snippet}
     </Mesa>
   {:else if teste === "gramatica" && itensG[i]}
     <Mesa>
-      {#snippet frente()}<p class="v-frase" lang="en">{#each semPista(itensG[i].item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
-        {#if pista(itensG[i].item.f)}<p class="v-traducao">{pista(itensG[i].item.f)}</p>{/if}{/snippet}
-      {#snippet pe()}<div class="v-ops curtas" class:tres={itensG[i].opcoes.length > 2 || itensG[i].opcoes.some((o) => o.length > 11)}>{#each itensG[i].opcoes as o (o)}<button lang={o === "—" ? "pt-BR" : "en"} onclick={() => responderG(o)}>{o === "—" ? "nada" : o}</button>{/each}</div>
+      {#snippet frente()}<p class="v-frase" lang={lingua.id}>{#each (itensG[i].item.f ?? "").split("___") as parte, k (k)}<NaLingua t={parte} />{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
+        {#if itensG[i].item.pista}<p class="v-traducao">{itensG[i].item.pista}</p>{/if}{/snippet}
+      {#snippet pe()}<div class="v-ops curtas" class:tres={itensG[i].opcoes.length > 2 || itensG[i].opcoes.some((o) => o.length > 11)}>{#each itensG[i].opcoes as o (o)}<button lang={o === "—" ? "pt-BR" : lingua.id} onclick={() => responderG(o)}>{#if o === "—"}nada{:else}<NaLingua t={o} />{/if}</button>{/each}</div>
         <button class="v-quieto" onclick={() => responderG(null)}>Não sei</button>{/snippet}
     </Mesa>
   {/if}

@@ -7,6 +7,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Icone from "../Icone.svelte";
   import { imersao } from "../imersao.svelte";
   import Dica from "../Dica.svelte";
@@ -19,6 +21,7 @@
     type Candidata, type Rascunho,
   } from "./fabrica";
   import { frequencia, type Verbete } from "./pacote";
+  import { nomeDaClasse } from "../lingua/classes";
   import { frasesIa, lerChaveIa } from "./ia";
 
   let { alvos, conhecimento, onfim, onvoltar, etiquetasExtras = [] }: {
@@ -106,7 +109,7 @@
     if (!rascunho || !v) return;
     const s = v.sentidos[n];
     rascunho.sentido = n;
-    rascunho.definicao = definicaoMaisSimples(s.defs, freq);
+    rascunho.definicao = definicaoMaisSimples(s.defs ?? [], freq);
     rascunho.significados = s.pt.slice(0, 3).join(" / ");
   }
   function alternarDestaque(idx: number) {
@@ -123,8 +126,8 @@
       if (comAudio && temChave) {
         try {
           const pref = lerPref();
-          const nome = await nomeDoArquivo(rascunho.frase.en, pref.voz);
-          const dados = await sintetizar(rascunho.frase.en, pref);
+          const nome = await nomeDoArquivo(rascunho.frase.t, pref.voz);
+          const dados = await sintetizar(rascunho.frase.t, pref);
           som = await nucleo.midiaAdicionar(nome, dados);
         } catch (e) {
           aviso = `O cartão foi criado sem áudio: ${(e as Error).message}`;
@@ -166,9 +169,9 @@
   {#if rascunho}<button class="v-voltar" onclick={() => (rascunho = null)}><Icone nome="voltar" tamanho={20} />Frases</button>
   {:else}<button class="v-voltar" onclick={onvoltar}><Icone nome="voltar" tamanho={20} />Voltar</button>{/if}
   {#if alvos.length > 1 || criados}<p class="v-rot">Palavra {i + 1} de {alvos.length}{criados ? `, ${criados} ${criados > 1 ? "cartões criados" : "cartão criado"}` : ""}</p>{/if}
-  <h1 tabindex="-1" lang="en">{lema(alvo)}{#if v?.ipa}{" "}<small>{v.ipa}</small>{/if}</h1>
+  <h1 tabindex="-1" lang={lingua.id}>{lema(alvo)}{#if v?.ipa}{" "}<small>{v.ipa}</small>{/if}</h1>
   {#if v}
-    <p class="v-intro">{glosas(v, 4, 2).join(", ") || v.sentidos[0]?.defs[0]}</p>
+    <p class="v-intro">{glosas(v, 4, 2).join(", ") || v.sentidos[0]?.defs?.[0]}</p>
   {/if}
   {#if aviso}<p class="v-erro" role="status">{aviso}</p>{/if}
 
@@ -182,11 +185,11 @@
       <h2>Escolha a frase</h2>
       {#if mostradas.some((c) => !c.novas.length)}<p class="v-apoio melhor"><i class="peca feita" aria-hidden="true"></i>As melhores: só esta palavra é nova</p>{/if}
       <ol class="v-linhas frases">
-        {#each mostradas as c (c.frase.enId)}
+        {#each mostradas as c (c.frase.id)}
           <li><button onclick={() => escolher(c)}><span>
-            <span class="en" lang="en">{@html comNegrito(c.frase.en, c.forma)}</span>
+            <span class="en" lang={lingua.id}>{@html comNegrito(c.frase.t, c.forma)}</span>
             <em>{c.frase.pt}</em>
-            {#if c.novas.length || c.frase.enId.startsWith("ia-")}<em>{c.novas.length ? `Também ${c.novas.length > 1 ? "novas" : "nova"}: ${c.novas.join(", ")}` : ""}{c.frase.enId.startsWith("ia-") ? `${c.novas.length ? ". " : ""}Escrita por IA` : ""}</em>{/if}
+            {#if c.novas.length || c.frase.id.startsWith("ia-")}<em>{c.novas.length ? `Também ${c.novas.length > 1 ? "novas" : "nova"}: ${c.novas.join(", ")}` : ""}{c.frase.id.startsWith("ia-") ? `${c.novas.length ? ". " : ""}Escrita por IA` : ""}</em>{/if}
           </span>{#if !c.novas.length}<i class="peca feita" aria-hidden="true"></i><span class="so-leitor">Só esta palavra é nova</span>{/if}</button></li>
         {/each}
       </ol>
@@ -199,7 +202,7 @@
     <div class="v-escreve">
       <div class="face">
         <span class="rotulo">Frente</span>
-        <p class="fixo" lang="en">{@html comNegrito(r.frase.en, r.forma)}</p>
+        <p class="fixo" lang={lingua.id}>{@html comNegrito(r.frase.t, r.forma)}</p>
       </div>
       <div class="face">
         <span class="rotulo">Verso</span>
@@ -210,8 +213,8 @@
             {/each}
           </p>
         {:else}
-          <p class="fixo"><b lang="en">{r.alvo}</b> {r.ipa}</p>
-          {#if r.definicao}<p class="def" lang="en">{r.definicao}</p>{/if}
+          <p class="fixo"><b lang={lingua.id}><NaLingua t={r.alvo} /></b> {r.ipa}</p>
+          {#if r.definicao}<p class="def" lang={lingua.id}><NaLingua t={r.definicao} /></p>{/if}
           <p class="def">{r.significados}</p>
         {/if}
       </div>
@@ -228,16 +231,16 @@
         {#if v && v.sentidos.length > 1}
           <label class="v-campo"><span>Sentido</span>
             <select value={r.sentido} onchange={(e) => trocarSentido(Number(e.currentTarget.value))}>
-              {#each v.sentidos as s, n (n)}<option value={n}>{s.classe}: {s.pt.slice(0, 2).join(" / ") || s.defs[0].slice(0, 50)}</option>{/each}
+              {#each v.sentidos as s, n (n)}<option value={n}>{nomeDaClasse(s)}: {s.pt.slice(0, 2).join(" / ") || (s.defs?.[0] ?? "").slice(0, 50)}</option>{/each}
             </select></label>
         {/if}
-        {#if v && v.sentidos[r.sentido]?.defs.length > 1}
+        {#if v && lingua.id === "en" && (v.sentidos[r.sentido]?.defs?.length ?? 0) > 1}
           <label class="v-campo"><span>Trocar a definição</span>
             <select onchange={(e) => (r.definicao = e.currentTarget.value)}>
-              {#each v.sentidos[r.sentido].defs as d (d)}<option value={d} selected={d === r.definicao}>{d}</option>{/each}
+              {#each v.sentidos[r.sentido].defs ?? [] as d (d)}<option value={d} selected={d === r.definicao}>{d}</option>{/each}
             </select></label>
         {/if}
-        <label class="v-campo"><span>Definição em inglês</span><textarea bind:value={r.definicao} lang="en" rows="2"></textarea></label>
+        {#if lingua.id === "en"}<label class="v-campo"><span>Definição em inglês</span><textarea bind:value={r.definicao} lang="en" rows="2"></textarea></label>{/if}
         <label class="v-campo"><span>Significados</span><input bind:value={r.significados} /></label>
         <label class="v-campo"><span>Fonética</span><input bind:value={r.ipa} /></label>
       </div>
@@ -264,7 +267,7 @@
         {/if}
       </details>
     </div>
-    <p class="v-credito">{r.frase.enId.startsWith("ia-") ? `Frase escrita por ${r.frase.enAutor}. Confira se está natural antes de criar.` : `Frase do Tatoeba (#${r.frase.enId}, de ${r.frase.enAutor}; tradução de ${r.frase.ptAutor}), CC BY 2.0 FR.`}</p>
+    <p class="v-credito">{r.frase.id.startsWith("ia-") ? `Frase escrita por ${r.frase.autor}. Confira se está natural antes de criar.` : `Frase do Tatoeba (#${r.frase.id}, de ${r.frase.autor}; tradução de ${r.frase.ptAutor}), CC BY 2.0 FR.`}</p>
   {/if}
 </div>
 

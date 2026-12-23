@@ -8,17 +8,40 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import Icone from "../Icone.svelte";
   import Dica from "../Dica.svelte";
   import { onMount } from "svelte";
   import { marcar, type Conhecimento } from "./conhecidas";
+  import type { IdLingua } from "../lingua/linguas";
+  import { serve } from "./palavrasDoDia";
+  import { dicionario, formas, frequencia } from "./pacote";
   import { PALAVRAS_DO_TESTE } from "./palavrasDoTeste";
 
   let { onfim }: { onfim: (k: Conhecimento | null) => void } = $props();
 
   const FAIXAS = [250, 500, 1000, 2000, 3000, 4500, 6500, 9000];
-  // palavras inventadas com cara de inglês (fora do dicionário e da lista de frequência): o controle
-  const INVENTADAS = ["plimber", "drossle", "quorble", "fendish", "stravel", "mungle", "brintor", "sploven"];
+  // palavras inventadas com cara da língua (fora do dicionário e da lista de frequência): o controle
+  const INVENTADAS: Record<IdLingua, string[]> = {
+    en: ["plimber", "drossle", "quorble", "fendish", "stravel", "mungle", "brintor", "sploven"],
+    es: ["plandero", "mostrecer", "cudarra", "ensolvar", "frendido", "galmoso", "pirudar", "tresquín"],
+    fr: ["plimoire", "froudet", "engralir", "trossine", "mélandeur", "bourtiser", "clavonne", "splarder"],
+    de: ["plimmel", "krampelung", "glonzen", "brunschel", "abtrieseln", "flotterich", "verschnolzen", "dröhmig"],
+    ja: ["まろくら", "しぬべる", "かぽたい", "とめがり", "むさろき", "あばしろ", "ねこげる", "ひゃるま"],
+  };
+  /** as palavras de cada faixa: no inglês, uma lista escolhida; nas outras, as da frequência que servem de vocabulário */
+  async function porFaixa(): Promise<Record<number, string[]>> {
+    if (lingua.id === "en") return PALAVRAS_DO_TESTE;
+    const [freq, d, fs] = await Promise.all([frequencia(), dicionario(), formas()]);
+    const out: Record<number, string[]> = Object.fromEntries(FAIXAS.map((f) => [f, []]));
+    for (const [w, posto] of freq) {
+      const f = FAIXAS.find((x) => posto <= x);
+      if (!f) break;
+      // uma flexão de outra palavra mede a outra; palavra de uma ou duas letras não mede nada
+      if (Object.hasOwn(d, w) && serve(d[w]) && !Object.hasOwn(fs, w) && (lingua.id === "ja" || w.length > 2)) out[f].push(d[w].t ?? w);
+    }
+    return out;
+  }
   interface Item { w: string; faixa: number | null }
   let itens = $state<Item[]>([]);
   let sei = $state(new Set<string>());
@@ -32,15 +55,17 @@
     for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
     return l.slice(0, n);
   }
-  function montar() {
-    resultado = null;
+  async function montar() {
+    let doTeste: Record<number, string[]>;
+    try { doTeste = await porFaixa(); } catch { erro = "O teste precisa das palavras da língua, que ainda não baixaram."; return; }
+    resultado = null; erro = "";
     sei = new Set();
     itens = sortear([
-      ...FAIXAS.flatMap((f) => sortear(PALAVRAS_DO_TESTE[f], 5).map((w): Item => ({ w, faixa: f }))),
-      ...sortear(INVENTADAS, 6).map((w): Item => ({ w, faixa: null })),
+      ...FAIXAS.flatMap((f) => sortear(doTeste[f], 5).map((w): Item => ({ w, faixa: f }))),
+      ...sortear(INVENTADAS[lingua.id], 6).map((w): Item => ({ w, faixa: null })),
     ], Infinity);
   }
-  onMount(montar);
+  onMount(() => void montar());
 
   function alternar(w: string) {
     const s = new Set(sei);
@@ -52,7 +77,7 @@
     let faixa = 0;
     for (const f of FAIXAS) {
       const daFaixa = itens.filter((x) => x.faixa === f);
-      if (daFaixa.filter((x) => sei.has(x.w)).length >= 4) faixa = f; else break;
+      if (daFaixa.filter((x) => sei.has(x.w)).length >= Math.min(4, daFaixa.length) && daFaixa.length) faixa = f; else break;
     }
     const falsos = itens.filter((x) => x.faixa === null && sei.has(x.w)).length;
     const idx = Math.max(-1, FAIXAS.indexOf(faixa) - falsos);
@@ -73,7 +98,7 @@
   {#if resultado === null}
     <h1 tabindex="-1" class="com-dica">Quais você conhece? <Dica rotulo="Por que há palavras que não existem" texto="Algumas palavras da lista não existem: elas servem para calibrar o resultado. Marque só o que você sabe mesmo." /></h1>
     <p class="v-intro">Toque só nas palavras que você sabe o que significam.</p>
-    <div class="v-fichas" lang="en">
+    <div class="v-fichas" lang={lingua.id}>
       {#each itens as it (it.w)}
         <button aria-pressed={sei.has(it.w)} onclick={() => alternar(it.w)}>{it.w}</button>
       {/each}
@@ -83,7 +108,7 @@
     <!-- a resposta do teste é um verso, como em todo o app -->
     <section class="verso">
       {#if resultado}<h1 tabindex="-1"><small>Cerca de</small><span class="n">{resultado.toLocaleString("pt-BR")}</span></h1>
-        <p class="diz">das palavras mais comuns do inglês você já deve conhecer.</p>
+        <p class="diz">das palavras mais comuns do {lingua.nome} você já deve conhecer.</p>
       {:else}<h1 tabindex="-1">Você está começando</h1>
         <p class="diz">O app vai contar só o que estiver nos seus cartões.</p>{/if}
     </section>

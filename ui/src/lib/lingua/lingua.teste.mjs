@@ -84,6 +84,39 @@ igual("flexão acha a base", acha("食べました"), ["食べる", []]);
 igual("palavra de fora", acha("xyz"), null);
 igual("nome de propriedade do objeto não é palavra", achar({}, {}, "constructor"), null);
 
+// ---- a mesma grafia pode ser nome e forma de verbo: quem decide é a frase
+const { tokensDe } = await import("./conteudo.ts");
+const duas = {
+  es: { talla: ["talla", "tallar"], trabajo: ["trabajo", "trabajar"], dicho: ["decir", "dicho"], podemos: "poder" },
+  en: { building: ["building", "build"], saw: ["see", "saw"], left: ["leave", "left"], means: ["means", "mean"], interesting: ["interesting", "interest"], children: "child" },
+  fr: { porte: ["porte", "porter"], suis: ["être", "suis"] },
+};
+const lemas = (l, t) => Object.fromEntries(tokensDe({ l, cortes: null, leituraDe: () => undefined, formas: duas[l] }, t).filter((k) => k.lema).map((k) => [k.t, k.lema]));
+igual("es nome depois do artigo", lemas("es", "Una talla menos."), { talla: "talla" });
+igual("es verbo depois da pessoa", lemas("es", "Yo trabajo aquí y él talla madera."), { trabajo: "trabajar", talla: "tallar" });
+igual("es nome com possessivo", lemas("es", "Mi trabajo me gusta."), { trabajo: "trabajo" });
+igual("es particípio e ditado", lemas("es", "Ya lo ha dicho: es un dicho."), { dicho: "dicho" });
+igual("en prédio e construir", lemas("en", "The building is old. They are building a new one."), { building: "build" });
+igual("en ver e serrote", lemas("en", "I saw the saw."), { saw: "saw" });
+igual("en plural não vem depois de this", lemas("en", "This means a lot."), { means: "mean" });
+igual("en adjetivo depois de very", lemas("en", "A very interesting book"), { interesting: "interesting" });
+igual("en à esquerda", lemas("en", "It is on the left. She left early."), { left: "leave" });
+igual("fr porta e vestir", lemas("fr", "Il porte un manteau devant la porte."), { porte: "porte" });
+igual("a frase de antes não conta", lemas("en", "I know the. Building it now"), { Building: "building" });
+igual("flexão de uma leitura só fica com a tabela", lemas("en", "The children"), {});
+
+// ---- e a tabela que o montador escreve
+const { formasDoApp } = await import("../../../../conteudo/ferramentas/montar-lingua.mjs");
+const v = (...s) => ({ sentidos: s.map(([classe, ...pt]) => ({ classe, pt })) });
+const dicEs = { talla: v(["noun", "tamanho"]), tallar: v(["verb", "esculpir"]), la: v(["article", "a"]), ella: v(["pron", "ela"]), dicho: v(["noun", "ditado"]), decir: v(["verb", "dizer"]), casas: v(["noun", "casas"]), casa: v(["noun", "casa"]), podar: v(["verb", "podar"]), poder: v(["verb", "poder"]), votar: v(["verb", "votar"]), botar: v(["verb", "atirar"]) };
+const tab = formasDoApp("es", { talla: "tallar", la: "ella", dicho: "decir", casas: "casa", podemos: ["podar", "poder"], votar: "botar", votamos: "votar" }, dicEs, "la talla\tx\nsu talla\tx\nha dicho\tx\nlo dicho\tx\nyo talla\tx", new Map([["poder", 1], ["podar", 900]]));
+igual("tabela: nome mais comum", tab.talla, ["talla", "tallar"]);
+igual("tabela: verbo mais comum", tab.dicho, ["decir", "dicho"]);
+igual("tabela: palavra de função vale por si", tab.la, undefined);
+igual("tabela: plural volta ao singular", tab.casas, "casa");
+igual("tabela: a origem mais comum na frente", tab.podemos, ["poder", "podar"]);
+igual("tabela: forma de dicionário não vira outra palavra", tab.votar, undefined);
+
 // ---- o corte do montador e o do app falam a mesma língua: cada linha se refaz no texto
 for (const [texto, linha] of Object.entries(JSON.parse(readFileSync(new URL("../../../../conteudo/ferramentas/prova/leituras.json", import.meta.url), "utf8")))) igual("ja se refaz: " + texto, lerCorte(linha).map((t) => t.t).join(""), texto);
 console.log(ruins ? `${ruins} de ${n} falharam` : `${n} casos certos`);

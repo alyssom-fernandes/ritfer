@@ -5,11 +5,12 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import type { Resultado } from "./comparar";
   let { ops }: { ops: Resultado["ops"] } = $props();
 </script>
 
-<p class="correcao" lang="en">
+<p class="correcao" lang={lingua.id}>
   {#each ops as op, k (k)}
     {#if op.tipo === "ok"}<span>{op.mostra ?? op.esperado}</span>
     {:else if op.tipo === "troca"}<span><b class={op.causa}>{op.mostra ?? op.esperado}</b><small>{op.digitado}</small></span>

@@ -39,11 +39,11 @@
   const nome = (t: string) => t[0].toUpperCase() + t.slice(1);
 
   onMount(async () => {
-    const ts = (await textos()).filter((t) => t.fonte === "Ritfer" && t.tema);
+    const ts = (await textos()).filter((t) => !t.fonte && t.tema);
     const porTema = new Map<string, Set<string>>();
     for (const t of ts) {
       const s = porTema.get(t.tema!) ?? new Set<string>();
-      for (const k of t.palavras_chave) if (/^[a-z]{4,}$/i.test(k.en)) s.add(k.en.toLowerCase());
+      for (const k of t.palavras) if (/^\p{L}{4,}$/u.test(k.t)) s.add(k.t.toLowerCase());
       porTema.set(t.tema!, s);
     }
     temas = [...porTema.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([tema, ws]) => ({

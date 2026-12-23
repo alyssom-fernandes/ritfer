@@ -7,6 +7,9 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
+  import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
   import Fim from "./Fim.svelte";
   import AvisoRascunho from "../AvisoRascunho.svelte";
@@ -15,19 +18,29 @@
   import { onDestroy, onMount, tick, untrack } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { nivelGuardado } from "./nivel";
-  import { audio, embaralhar, perguntas, type Pergunta } from "./conteudo";
+  import { corridoDe } from "./leitura";
+  import { embaralhar, perguntas, type Pergunta } from "./conteudo";
   import { eventos, guardarGravacao, registrar, somarTempo } from "./armazem";
   import QuisDizer from "./QuisDizer.svelte";
   import Entendeu from "./Entendeu.svelte";
   import { ouvir, falarPortugues, parar } from "./audio";
   import { revisar, type Achado } from "./regras";
   import { GRAVACAO_NAO_GUARDADA, MICROFONE_FECHADO, microfone, temGravador, tocarGravacao, type Gravacao } from "../voz";
-  import { respostaIa, temChaveIa } from "../idioma/ia";
+  import { EM_INGLES, respostaIa, temChaveIa } from "../idioma/ia";
+  import type { IdLingua } from "../lingua/linguas";
   import { textos, type Texto } from "../idioma/pacote";
 
   let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
 
   type Modo = "pergunta" | "foto" | "recontar";
+  /** para quem travou diante da foto */
+  const COMECOS: Record<IdLingua, string[]> = {
+    en: ["In this photo, I can see…", "There is… / There are…", "I think they are…"],
+    es: ["En esta foto veo…", "Hay…", "Creo que están…"],
+    fr: ["Sur cette photo, je vois…", "Il y a…", "Je pense qu’ils sont…"],
+    de: ["Auf diesem Foto sehe ich…", "Es gibt…", "Ich glaube, sie sind…"],
+    ja: ["この写真には…があります。", "…がいます。", "…と思います。"],
+  };
   // o id pode ser uma pergunta ou "recontar:<texto>" (o botão Recontar este texto, no leitor)
   const recontarId = untrack(() => id?.startsWith("recontar:") ? id.slice(9) : null);
   let modo = $state<Modo | null>(untrack(() => id) ? (recontarId ? "recontar" : "pergunta") : null);
@@ -106,7 +119,7 @@
     if (p) nestaRodada.add(p.id);
     trazerEscrito();
     scrollTo(0, 0);
-    if (p) void ouvir(audio.fala(p.id), p.en);
+    if (p) void ouvirFala(p.a, p.t);
   }
   async function abrirRecontar(idTexto?: string) {
     modo = "recontar"; limpar(); fase = "ler"; usadas = new Set();
@@ -116,7 +129,7 @@
     const pedido = alvo ? todos.find((t) => t.id === alvo) : undefined;
     scrollTo(0, 0);
     if (pedido) { texto = pedido; trazerEscrito(); if (voltou) fase = "falar"; return; }
-    const ts = todos.filter((t) => t.fonte === "Ritfer" && (t.nivel === "A1" || t.nivel === "A2") && t.num_palavras <= 120);
+    const ts = todos.filter((t) => !t.fonte && (t.nivel === "A1" || t.nivel === "A2") && t.n <= (lingua.id === "ja" ? 260 : 120));
     texto = embaralhar(ts)[0] ?? null;
   }
   function escolherFoto(e: Event) {
@@ -169,7 +182,7 @@
     try {
       mic.soltar(); rec = null; travou = true;
       await anotarResultado(false);
-      if (modo === "pergunta") void ouvir(null, p!.modelo);
+      if (modo === "pergunta") void ouvirFala(p!.am, p!.modelo);
     } finally { gravando = false; }
   }
   function tentarDeNovo() {
@@ -185,13 +198,13 @@
     pensando = true; erroIa = "";
     try {
       corrigido = await respostaIa(
-        "You correct English written by a Brazilian learner. Reply in this exact format: first line, the corrected text only. Then a blank line. Then up to 3 short bullet points in Brazilian Portuguese explaining the main corrections. Keep the learner's meaning and level; change only what is wrong or very unnatural.",
+        `You correct ${EM_INGLES[lingua.id]} written by a Brazilian learner. Reply in this exact format: first line, the corrected text only. Then a blank line. Then up to 3 short bullet points in Brazilian Portuguese explaining the main corrections. Keep the learner's meaning and level; change only what is wrong or very unnatural.`,
         escrito,
       );
     } catch (e) { erroIa = (e as Error).message; }
     pensando = false;
   }
-  const chavesTexto = $derived(texto ? texto.palavras_chave.map((k) => k.en).slice(0, 8) : []);
+  const chavesTexto = $derived(texto ? texto.palavras.map((k) => k.f ?? k.t).slice(0, 8) : []);
 </script>
 
 <Exercicio titulo={modo === "pergunta" ? "Responder" : modo === "foto" ? "Descrever uma foto" : modo === "recontar" ? "Recontar" : "Falar sem modelo"}
@@ -215,33 +228,33 @@
       {/snippet}
     </Fim>
   {:else if modo === "recontar" && fase === "ler" && texto}
-    <h2 class="v-pergunta" lang="en">{texto.titulo}</h2>
-    <p class="corpo" lang="en">{texto.texto_en}</p>
+    <h2 class="v-pergunta" lang={lingua.id}><NaLingua t={texto.titulo} /></h2>
+    <div class="corpo" lang={lingua.id}>{#each corridoDe(texto).split("\n\n") as x, k (k)}<p><NaLingua t={x} /></p>{/each}</div>
     <button class="v-grande" onclick={contar}>Li. Agora vou contar</button>
   {:else}
     {@const pronto = modo !== "foto" || !!foto}
     <Mesa>
       {#snippet frente()}
         {#if modo === "pergunta" && p}
-          <p class="v-frase" lang="en">{p.en}</p>
+          <p class="v-frase" lang={lingua.id}><NaLingua t={p.t} /></p>
           {#if ptEscrito}<p class="v-traducao em-pt">{p.pt}</p>{/if}
-          {#if travou}<p class="v-traducao modelo" role="status">Um jeito de responder: <b lang="en">{p.modelo}</b></p>
-          {:else if mostrarAjuda}<p class="v-traducao">Um começo: <b lang="en">{p.ajuda}</b></p>{/if}
+          {#if travou}<p class="v-traducao modelo" role="status">Um jeito de responder: <b lang={lingua.id}><NaLingua t={p.modelo} /></b></p>
+          {:else if mostrarAjuda}<p class="v-traducao">Um começo: <b lang={lingua.id}><NaLingua t={p.ajuda} /></b></p>{/if}
           <div class="ajudas">
-            <button class="v-elo" onclick={() => ouvir(audio.fala(p!.id), p!.en)}>Ouvir</button>
+            <button class="v-elo" onclick={() => ouvirFala(p!.a, p!.t)}>Ouvir</button>
             <button class="v-elo" aria-expanded={ptEscrito} onclick={() => { ptEscrito = !ptEscrito; if (ptEscrito) void falarPortugues(p!.pt); }}>Em português</button>
             {#if !travou}<button class="v-elo" onclick={() => (mostrarAjuda = !mostrarAjuda)} aria-expanded={mostrarAjuda}>Um começo</button>
-            {:else}<button class="v-elo" onclick={() => ouvir(null, p!.modelo)}>Ouvir o modelo</button>{/if}
+            {:else}<button class="v-elo" onclick={() => ouvirFala(p!.am, p!.modelo)}>Ouvir o modelo</button>{/if}
           </div>
         {:else if modo === "foto"}
           {#if foto}<img class="foto" src={foto} alt="A foto escolhida" />
           {:else}<p class="v-frase">O que está acontecendo na foto?</p>{/if}
           <p class="v-traducao">Diga o que tem nela, quem está e o que veio antes e depois.</p>
-          {#if travou}<p class="v-traducao modelo" role="status">Três começos: <b lang="en">In this photo, I can see…</b> <b lang="en">There is… / There are…</b> <b lang="en">I think they are…</b></p>{/if}
+          {#if travou}<p class="v-traducao modelo" role="status">Três começos: {#each COMECOS[lingua.id] as x (x)}<b lang={lingua.id}><NaLingua t={x} /></b>{" "}{/each}</p>{/if}
         {:else if texto}
           <p class="v-frase">Conte a história sem olhar</p>
           <p class="v-traducao">Toque nas palavras que você usou.</p>
-          <div class="v-palavras usei" role="group" aria-label="Palavras que você usou" lang="en">
+          <div class="v-palavras usei" role="group" aria-label="Palavras que você usou" lang={lingua.id}>
             {#each chavesTexto as c (c)}<button class="v-palavra" aria-pressed={usadas.has(c)} onclick={() => { const s = new Set(usadas); if (s.has(c)) s.delete(c); else s.add(c); usadas = s; }}>{c}</button>{/each}
           </div>
         {/if}
@@ -273,12 +286,12 @@
               <summary><span>Escrever o que eu disse<em>Para achar os erros que se repetem</em></span></summary>
               <div class="escrita">
                 {#if voltou}<AvisoRascunho ondescartar={descartar} />{/if}
-                <label class="v-campo"><span class="so-leitor">O que você disse</span><textarea bind:value={escrito} oninput={anotar} lang="en" rows="4" spellcheck="false"></textarea></label>
+                <label class="v-campo"><span class="so-leitor">O que você disse</span><textarea bind:value={escrito} oninput={anotar} lang={lingua.id} rows="4" spellcheck="false"></textarea></label>
                 <button class="v-contorno" onclick={revisarEscrito} disabled={!escrito.trim()}>Marcar erros comuns</button>
                 {#if temChaveIa()}<button class="v-quieto" onclick={corrigirIa} disabled={!escrito.trim() || pensando} aria-busy={pensando}>{pensando ? "Corrigindo…" : "Corrigir com IA"}</button>{/if}
                 {#if marcas}
                   {#if marcas.length}
-                    <ul class="marcas">{#each marcas as m (m.inicio)}<li><p lang="en"><s>{m.trecho}</s> <b>{m.sugestao}</b></p><p class="v-traducao">{m.explica}</p></li>{/each}</ul>
+                    <ul class="marcas">{#each marcas as m (m.inicio)}<li><p lang={lingua.id}><s>{m.trecho}</s> <b>{m.sugestao}</b></p><p class="v-traducao">{m.explica}</p></li>{/each}</ul>
                   {:else}<p class="v-traducao">Não achei nenhum dos erros comuns que o app conhece. Isso não quer dizer que está tudo certo: ele não confere a frase inteira.</p>{/if}
                 {/if}
                 {#if corrigido}<div class="v-ia"><p class="v-rot">Sugestão da IA, que pode errar</p><p class="pre">{corrigido}</p></div>{/if}

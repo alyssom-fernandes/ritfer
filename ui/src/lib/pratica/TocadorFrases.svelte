@@ -6,13 +6,16 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import { onDestroy, onMount, untrack } from "svelte";
   import { guardarCandidato } from "./armazem";
   import { semSom } from "./semSom.svelte";
   import { glosas, verbete } from "../idioma/fabrica";
   import { lema } from "../idioma/conhecidas";
   import Icone from "../Icone.svelte";
-  import { ouvir, parar, esperar, temVozNaLingua } from "./audio";
+  import { ouvirFala } from "../lingua/tocador";
+  import { parar, esperar, temVozNaLingua } from "./audio";
   import { somarTempo } from "./armazem";
   import type { FraseTexto } from "./leitura";
 
@@ -32,7 +35,7 @@
     semSom.limpar();
     // interrompida (a pessoa tocou uma palavra no meio): é pausa, não falta de áudio
     if (!m) return;
-    if (m === "rede" && frases[k]?.url) { semRede = true; retomar = seguia; } else semAudio = !frases[k]?.url;
+    if (m === "rede" && frases[k]?.a) { semRede = true; retomar = seguia; } else semAudio = !frases[k]?.a;
   }
   function tentar() { semRede = false; if (retomar) void tudo(Math.max(0, atual)); else void uma(Math.max(0, atual)); }
   onMount(() => {
@@ -40,7 +43,7 @@
     addEventListener("online", voltou);
     return () => removeEventListener("online", voltou);
   });
-  const temArquivo = $derived(frases.some((f) => f.url));
+  const temArquivo = $derived(frases.some((f) => f.a));
   $effect(() => { if (!temArquivo) void temVozNaLingua().then((v) => (semAudio = !v)); });
 
   let geracao = 0;
@@ -49,7 +52,7 @@
     if (!f) return false;
     atual = k;
     const t0 = Date.now();
-    const ok = await ouvir(f.url, f.t, velocidade);
+    const ok = await ouvirFala(f.a, f.t, velocidade);
     void somarTempo("escuta", Date.now() - t0);
     return ok;
   }
@@ -86,13 +89,15 @@
   /** a palavra debaixo do dedo, pelo ponto do toque no texto da frase */
   function palavraNoPonto(e: MouseEvent): string | null {
     if (!e.detail) return null; // pelo teclado não há ponto
+    // no japonês cada palavra já vem cortada
+    if (lingua.id === "ja") return document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.hasAttribute("data-t"))?.getAttribute("data-t") ?? null;
     const d = document as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null; caretRangeFromPoint?: (x: number, y: number) => Range | null };
     const c = d.caretPositionFromPoint?.(e.clientX, e.clientY);
     const r = c ? null : d.caretRangeFromPoint?.(e.clientX, e.clientY);
     const no = c?.offsetNode ?? r?.startContainer, em = c?.offset ?? r?.startOffset ?? 0;
     if (!no || no.nodeType !== 3 || !(e.currentTarget as Node).contains(no)) return null;
     const t = no.textContent ?? "";
-    const antes = /[A-Za-z][A-Za-z'’-]*$/.exec(t.slice(0, em))?.[0] ?? "", depois = /^[A-Za-z'’-]*/.exec(t.slice(em))![0];
+    const antes = /\p{L}[\p{L}\p{M}'’-]*$/u.exec(t.slice(0, em))?.[0] ?? "", depois = /^[\p{L}\p{M}'’-]*/u.exec(t.slice(em))![0];
     return (antes + depois).replace(/['’-]+$/, "").replace(/['’]s$/, "") || null;
   }
   async function tocarFrase(e: MouseEvent, k: number) {
@@ -110,8 +115,6 @@
   }
   onDestroy(pausar);
   onMount(() => { if (comecar) void tudo(0); });
-  /** "Maria: Hi." abre a fala de alguém */
-  const FALA = /^[A-Z][A-Za-z.]*(?: [A-Z][a-z]+)?: /;
   const paragrafos = $derived.by(() => {
     const ps: { f: FraseTexto; k: number }[][] = [];
     frases.forEach((f, k) => { (ps[f.p] ??= []).push({ f, k }); });
@@ -128,14 +131,14 @@
     <button onclick={() => uma(Math.min(frases.length - 1, atual + 1))} aria-label="Próxima frase" title="Próxima frase"><Icone nome="seta" tamanho={22} /></button>
     <button class="vel" onclick={() => (velocidade = [1, 1.15, 0.75, 0.9][([1, 1.15, 0.75, 0.9].indexOf(velocidade) + 1) % 4])} aria-label="Velocidade {velocidade.toLocaleString('pt-BR')} vezes. Trocar">{velocidade.toLocaleString("pt-BR")}×</button>
   </div>
-  {:else}<p class="aviso">Este texto não tem áudio gravado, e este aparelho não tem voz em inglês para lê-lo.</p>{/if}
+  {:else}<p class="aviso">Este texto não tem áudio gravado, e este aparelho não tem voz em {lingua.nome} para lê-lo.</p>{/if}
   {#if semRede}<p class="aviso" role="status">Sem internet: o áudio parou aqui e continua quando ela voltar. <button class="v-elo" onclick={tentar}>Tentar de novo</button></p>{/if}
   {#if mostrarTexto}
-    <div class="texto" lang="en">
+    <div class="texto" lang={lingua.id}>
       {#each paragrafos as par, n (n)}
-        <p>{#each par as { f, k }, n (k)}{#if n && FALA.test(f.t)}<br />{/if}<button class="frase" class:agora={atual === k} onclick={(e) => tocarFrase(e, k)}>{f.t}</button>{" "}{/each}</p>
+        <p>{#if par[0].f.q}<span class="quem">{par[0].f.q}</span>{/if}{#each par as { f, k } (k)}<button class="frase" class:agora={atual === k} onclick={(e) => tocarFrase(e, k)}><NaLingua t={f.t} /></button>{" "}{/each}</p>
         {#if sentido && par.some((x) => x.k === sentido!.k)}
-          <div class="sentido" role="status"><span><b lang="en">{sentido.forma}</b>{sentido.pt === null ? "" : sentido.pt.length ? `: ${sentido.pt.join(", ")}` : ": não está no dicionário do app"}</span>
+          <div class="sentido" role="status"><span><b lang={lingua.id}><NaLingua t={sentido.forma} /></b>{sentido.pt === null ? "" : sentido.pt.length ? `: ${sentido.pt.join(", ")}` : ": não está no dicionário do app"}</span>
             <button class="v-elo" disabled={sentido.guardada} onclick={guardarPalavra}>{sentido.guardada ? "Guardada" : "Guardar"}</button></div>
         {/if}
       {/each}
@@ -144,6 +147,7 @@
 </div>
 
 <style>
+  .quem { display: block; color: var(--texto-2); font-size: var(--t-1); }
   .tocador { display: grid; gap: var(--e3); }
   .controles { display: flex; align-items: center; gap: 6px; }
   .controles button { min-width: 44px; height: 44px; display: grid; place-items: center; padding: 0 6px; border: 0; border-radius: var(--r-controle); background: none; color: var(--grafite); font: inherit; font-weight: 640; cursor: pointer; }

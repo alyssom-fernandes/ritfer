@@ -5,6 +5,7 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
+import { pacote } from "../../../tools/pacote-no-teste.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { revisar } from "./regras.ts";
@@ -132,15 +133,13 @@ for (const [f, padrao, sug] of ERRADAS) {
 console.log(`${CORRETAS.length} corretas, ${ERRADAS.length} com erro: ${falhas ? `${falhas} falha(s)` : "tudo certo"}`);
 
 // o conteúdo dos exercícios: o que a tela precisa para não ficar sem tradução, sem modelo ou injusta
-const PASTA = process.env.RITFER_PRATICA ?? new URL("../../../public/pacotes/en/pratica/", import.meta.url);
-const ler = (n) => JSON.parse(readFileSync(typeof PASTA === "string" ? join(PASTA, n) : new URL(n, PASTA), "utf8"));
-const lista = (j) => (Array.isArray(j) ? j : Object.values(j).find(Array.isArray));
+const EN = pacote("en").ler("pratica"), proprio = (ex) => EN.proprios.find((x) => x.ex === ex).itens;
 const conta = (nome, ruins) => { if (ruins.length) { falhas++; console.log(`FALHA (conteúdo): ${nome}: ${ruins.length}, como ${JSON.stringify(ruins[0]).slice(0, 140)}`); } };
-const pontos = lista(ler("contrastes.json"));
+const pontos = EN.contrastes;
 conta("item de contraste sem tradução", pontos.flatMap((p) => p.itens).filter((i) => !i.pt));
 conta("item de contraste com opção repetida ou certa fora da lista", pontos.flatMap((p) => p.itens).filter((i) => new Set(i.o).size !== i.o.length || !i.o[i.c]));
-conta("fala conectada sem tradução", lista(ler("conectada.json")).filter((f) => !f.pt));
-conta("pergunta de falar sem resposta modelo", lista(ler("fala.json")).filter((f) => !f.modelo));
+conta("fala conectada sem tradução", proprio("conectada").filter((f) => !f.pt));
+conta("pergunta de falar sem resposta modelo", EN.perguntas.filter((f) => !f.modelo));
 
 // ouvir um cartão: cada trecho na voz dele, sem a fonética nem a definição em inglês
 try {

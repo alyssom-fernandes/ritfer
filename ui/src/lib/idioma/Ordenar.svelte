@@ -6,11 +6,13 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Icone from "../Icone.svelte";
   import { onMount } from "svelte";
   import { nucleo, type Baralho, type NotaEstudo } from "../nucleo";
-  import { CONHECIDOS, lema, negritos, textoDoCampo, type Conhecimento } from "./conhecidas";
-  import { frequencia, palavras } from "./pacote";
+  import { comLema, negritos, novasDe, textoDoCampo, type Conhecimento } from "./conhecidas";
+  import { frequencia } from "./pacote";
 
   let { conhecimento, onvoltar }: { conhecimento: Conhecimento; onvoltar: () => void } = $props();
   let baralhos = $state<string[]>([]);
@@ -36,10 +38,10 @@
     const r = await nucleo.notasEstudo(`deck:"${baralho.replace(/"/g, '\\"')}" is:new`).catch(() => ({ tipos: [], notas: [] }));
     itens = r.notas.map((nota) => {
       const frente = nota.campos[0] ?? "";
-      const alvos = negritos(frente).flatMap(palavras).map(lema);
+      const alvos = negritos(frente).flatMap((n) => comLema(conhecimento.ap, n).map((k) => k.lema));
       const texto = textoDoCampo(frente);
       const posto = alvos.length ? Math.min(...alvos.map((a) => freq.get(a) ?? 40000)) : 40000;
-      const novas = palavras(texto).filter((w) => !alvos.includes(lema(w)) && w.length > 1 && !CONHECIDOS.includes(conhecimento.estado(w))).length;
+      const novas = novasDe(texto, conhecimento, alvos).length;
       const ids = nota.cartoes.filter((c) => c.fila === 0).sort((a, b) => (a.due ?? 0) - (b.due ?? 0)).map((c) => c.id as number);
       return { nota, ids, frente: texto, alvo: alvos.join(" ") || "—", posto, novas };
     }).filter((x) => x.ids.length);
@@ -80,7 +82,7 @@
     <p class="v-apoio">{itens.length === 1 ? "Uma nota nova." : `${itens.length.toLocaleString("pt-BR")} notas novas.`}{itens.length > 12 ? " As 12 primeiras:" : ""}</p>
     <ol class="previa">
       {#each ordenados.slice(0, 12) as x (x.nota.note_id)}
-        <li><span lang="en">{x.frente}</span><em>{x.alvo !== "—" ? `${x.alvo}: ` : ""}{x.novas ? `mais ${x.novas} ${x.novas > 1 ? "palavras novas" : "palavra nova"}` : "só ela é nova"}</em></li>
+        <li><span lang={lingua.id}><NaLingua t={x.frente} /></span><em>{x.alvo !== "—" ? `${x.alvo}: ` : ""}{x.novas ? `mais ${x.novas} ${x.novas > 1 ? "palavras novas" : "palavra nova"}` : "só ela é nova"}</em></li>
       {/each}
     </ol>
   {/if}

@@ -10,7 +10,8 @@
 // 50, 80 e 100, como os da Khan.
 
 import { eventos, type Evento, type TipoPratica } from "./armazem";
-import type { PassoTrilha } from "./conteudo";
+import type { Nivel, Passo } from "./conteudo";
+import { doProprio } from "./proprios";
 
 export type EstadoPasso = "nao-iniciado" | "tentou" | "familiar" | "proficiente" | "dominado";
 
@@ -35,18 +36,18 @@ export async function eventosEmOrdem(): Promise<Evento[]> {
   return (await eventos()).sort((a, b) => a.em - b.em);
 }
 
-/** O estado de cada passo, calculado com todos os eventos de uma vez (lidos aqui, se não vierem). */
-export async function estadosDosPassos(passos: PassoTrilha[], lidos?: Evento[]): Promise<EstadoPasso[]> {
+/** O estado de cada passo, calculado com todos os eventos de uma vez (lidos aqui, se não vierem). O exercício
+ *  próprio aparece em várias capacidades: em cada uma contam as respostas do nível dela. */
+export async function estadosDosPassos(passos: Passo[], lidos?: Evento[], nivel?: Nivel): Promise<EstadoPasso[]> {
   const todos = lidos ?? await eventosEmOrdem();
   return passos.map((p) => {
     switch (p.tipo) {
       case "contraste": return avaliar(todos.filter((e) => e.tipo === "contraste" && e.item.startsWith(`${p.id}:`)), 5);
-      case "pares": return avaliar(todos.filter((e) => e.tipo === "pares" && e.item.startsWith(`${p.id}:`)), 10);
       case "dialogo": return avaliar(todos.filter((e) => e.tipo === "dialogo" && e.item === p.id), 1);
-      case "roleplay": return avaliar(todos.filter((e) => e.tipo === "roleplay" && e.item === p.id), 1);
+      case "situacao": return avaliar(todos.filter((e) => e.tipo === "roleplay" && e.item === p.id), 1);
       case "fala": return avaliar(todos.filter((e) => e.tipo === "fala" && e.item === p.id), 1);
-      case "conectada": return avaliar(todos.filter((e) => e.tipo === "conectada"), 5);
-      case "historia": return avaliar(todos.filter((e) => e.tipo === "historia" && e.detalhe?.tema === p.tema && e.detalhe?.nivel === p.nivel), 3, 0.7);
+      case "texto": return avaliar(todos.filter((e) => e.tipo === "historia" && e.item === p.id), 1, 0.7);
+      case "proprio": return avaliar(todos.filter((e) => doProprio(e) === p.ex && (!nivel || !e.detalhe?.nivel || e.detalhe.nivel === nivel)), 6);
     }
   });
 }

@@ -1,4 +1,5 @@
-// Ritfer: comparar o que a pessoa escreveu com a resposta, palavra a palavra.
+// Ritfer: comparar o que a pessoa escreveu com a resposta, palavra a palavra, na língua que está na tela.
+// As regras do inglês estão aqui; as das outras línguas, em lib/lingua/comparar.ts.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
@@ -9,7 +10,14 @@
 //   digitação (poucas letras de diferença e não é outra palavra do dicionário);
 // - escuta: é outra palavra, faltou ou sobrou.
 
-import { dicionario } from "../idioma/pacote";
+import { lingua } from "../lingua/atual.svelte";
+import * as L from "../lingua/comparar";
+import { cortes, dicionario } from "../lingua/conteudo";
+import type { IdLingua } from "../lingua/linguas";
+
+export type { Op, Resultado } from "../lingua/comparar";
+type Op = L.Op;
+type Resultado = L.Resultado;
 
 const CONTRACOES: [RegExp, string][] = [
   [/\bcan't\b/g, "can not"], [/\bcannot\b/g, "can not"], [/\bwon't\b/g, "will not"], [/\bshan't\b/g, "shall not"],
@@ -43,21 +51,13 @@ const AMBIGUAS: Record<string, string[]> = { "'d": ["would", "had"], "'s": ["is"
 const iguais = (a: string, b: string) => a === b || !!AMBIGUAS[a]?.includes(b) || !!AMBIGUAS[b]?.includes(a);
 
 /** Minúsculas, apóstrofos retos, contrações por extenso, números pequenos por extenso, sem pontuação. */
-export function normalizar(t: string): string[] {
+function normalizarEn(t: string): string[] {
   let s = t.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"');
   for (const [re, por] of CONTRACOES) s = s.replace(re, por);
   s = s.replace(/\b(\d{1,3})(st|nd|rd|th)?\b/g, (m, n, o) => (Number(n) <= 100 ? (o ? ordinal(Number(n)) : porExtenso(Number(n))) : m));
   return s.replace(/[^a-z0-9' -]/g, " ").replace(/-/g, " ").split(/\s+/).map((w) => (AMBIGUAS[w] ? w : w.replace(/^'+|'+$/g, ""))).filter(Boolean);
 }
 
-/** `mostra` é a palavra esperada como está na frase original (I, Maria) e `fim`, a pontuação depois dela: só para a tela */
-export type Op =
-  | { tipo: "ok"; esperado: string; digitado: string; mostra?: string; fim?: string }
-  | { tipo: "troca"; esperado: string; digitado: string; causa: "grafia" | "escuta"; mostra?: string; fim?: string }
-  | { tipo: "falta"; esperado: string; mostra?: string; fim?: string }
-  | { tipo: "sobra"; digitado: string };
-
-export interface Resultado { certo: boolean; ops: Op[]; acertos: number; total: number; escuta: number; grafia: number }
 
 function distancia(a: string, b: string): number {
   const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
@@ -98,8 +98,8 @@ function custoDaTroca(a: string, b: string): number {
 }
 
 /** Alinha as palavras (distância de edição) e classifica cada troca. */
-export async function comparar(esperado: string, digitado: string): Promise<Resultado> {
-  const e = normalizar(esperado), d = normalizar(digitado);
+async function compararEn(esperado: string, digitado: string): Promise<Resultado> {
+  const e = normalizarEn(esperado), d = normalizarEn(digitado);
   const n = e.length, m = d.length;
   const custo = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
   for (let i = 0; i <= n; i++) custo[i][0] = i;
@@ -121,7 +121,7 @@ export async function comparar(esperado: string, digitado: string): Promise<Resu
       ops.unshift({ tipo: "sobra", digitado: d[j - 1] }); j--;
     }
   }
-  const dic = await dicionario().catch(() => ({} as Record<string, { ipa: string | null }>));
+  const dic = await dicionario("en").catch(() => ({} as Record<string, { ipa: string | null }>));
   for (const op of ops) {
     if (op.tipo !== "troca") continue;
     const ipaE = dic[op.esperado]?.ipa, ipaD = dic[op.digitado]?.ipa;
@@ -139,11 +139,21 @@ export async function comparar(esperado: string, digitado: string): Promise<Resu
   };
 }
 
+export const normalizar = (t: string, l: IdLingua = lingua.id): string[] => (l === "en" ? normalizarEn(t) : L.normalizar(l, t));
+async function apoioDe(l: IdLingua): Promise<L.Apoio> {
+  const [c, d] = await Promise.all([cortes(l).catch(() => null), dicionario(l).catch(() => null)]);
+  const tem = (w: string) => !!d && Object.hasOwn(d, w);
+  return { cortes: c, leituraDe: (w) => (tem(w) ? d![w].leitura : undefined), conhece: tem };
+}
+export const comparar = async (esperado: string, digitado: string, l: IdLingua = lingua.id): Promise<Resultado> =>
+  l === "en" ? compararEn(esperado, digitado) : L.comparar(l, esperado, digitado, await apoioDe(l));
+
 /** Confere contra várias respostas aceitas e devolve a mais próxima. */
-export async function compararVarias(aceitas: string[], digitado: string): Promise<Resultado & { resposta: string }> {
+export async function compararVarias(aceitas: string[], digitado: string, l: IdLingua = lingua.id): Promise<Resultado & { resposta: string }> {
+  if (l !== "en") return L.compararVarias(l, aceitas, digitado, await apoioDe(l));
   let melhor: (Resultado & { resposta: string }) | null = null;
   for (const a of aceitas) {
-    const r = await comparar(a, digitado);
+    const r = await compararEn(a, digitado);
     if (!melhor || r.certo || r.acertos - (r.total - r.acertos) > melhor.acertos - (melhor.total - melhor.acertos)) melhor = { ...r, resposta: a };
     if (r.certo) break;
   }

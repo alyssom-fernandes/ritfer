@@ -2,13 +2,16 @@
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
-// Uma frase gera quatro cartões no tipo de nota "Ritfer Idioma": reconhecer (a frase com a
+// Uma frase gera quatro cartões no tipo de nota da língua ("Ritfer Idioma" é o do inglês, de antes
+// das outras; "Ritfer Idioma (espanhol)" e assim por diante): reconhecer (a frase com a
 // palavra em negrito → o significado), lacuna (a frase sem a palavra → a palavra), ouvir (só o
 // áudio → a frase) e produzir (o sentido em português → a palavra e a frase). Só o primeiro
 // nasce ativo; os outros nascem suspensos e a nota ganha a etiqueta `ritfer::liberar`.
 // `liberar_irmaos` solta o próximo cartão de cada nota quando o anterior chega a 7 dias de
 // intervalo; assim os irmãos entram em dias diferentes, cada um depois de o outro firmar.
 // O agendamento continua sendo o do Anki: os cartões soltos entram como novos.
+// No japonês, os campos guardam a leitura no formato do Anki (" 今日[きょう]は"): a frente mostra só os
+// kanji e o verso põe a leitura em cima deles.
 
 use std::collections::BTreeMap;
 
@@ -21,32 +24,36 @@ use anki_proto::scheduler::bury_or_suspend_cards_request::Mode;
 use super::cartoes::NOTES;
 use super::*;
 
-pub(crate) const NOME_TIPO: &str = "Ritfer Idioma";
+const NOME_TIPO: &str = "Ritfer Idioma";
+/// a língua, o nome dela em português e a marca da voz no `{{tts}}`
+const LINGUAS: [(&str, &str, &str); 5] =
+    [("en", "inglês", "en_US"), ("es", "espanhol", "es_MX"), ("fr", "francês", "fr_FR"), ("de", "alemão", "de_DE"), ("ja", "japonês", "ja_JP")];
 const ETIQUETA: &str = "ritfer::liberar";
 /// intervalo (dias) do cartão anterior para soltar o próximo
 const DIAS_PARA_LIBERAR: i64 = 7;
 
 const CAMPOS: [&str; 6] = ["Frase", "Lacuna", "Palavra", "Significado", "Português", "Áudio"];
+/// `FR` e `VE` são a frase na frente e no verso; no japonês, sem e com a leitura
 const MODELOS: [(&str, &str, &str); 4] = [
     (
         "1 Reconhecer",
-        "<div class=frase>{{Frase}}</div>{{Áudio}}",
-        "{{FrontSide}}<hr id=answer><div class=sig>{{Significado}}</div>",
+        "<div class=frase>{{FR:Frase}}</div>{{Áudio}}",
+        "<div class=frase>{{VE:Frase}}</div>{{Áudio}}<hr id=answer><div class=sig>{{Significado}}</div>",
     ),
     (
         "2 Lacuna",
-        "<div class=frase>{{Lacuna}}</div><div class=pista>{{Português}}</div>",
-        "<div class=frase>{{Frase}}</div>{{Áudio}}<hr id=answer><div class=sig>{{Significado}}</div>",
+        "<div class=frase>{{FR:Lacuna}}</div><div class=pista>{{Português}}</div>",
+        "<div class=frase>{{VE:Frase}}</div>{{Áudio}}<hr id=answer><div class=sig>{{Significado}}</div>",
     ),
     (
         "3 Ouvir",
-        "{{#Áudio}}{{Áudio}}{{/Áudio}}{{^Áudio}}{{tts en_US:Frase}}{{/Áudio}}<div class=pista>Ouça. O que a frase diz?</div>",
-        "<div class=frase>{{Frase}}</div><hr id=answer><div class=sig>{{Significado}}</div>",
+        "{{#Áudio}}{{Áudio}}{{/Áudio}}{{^Áudio}}{{tts VOZ:FR:Frase}}{{/Áudio}}<div class=pista>Ouça. O que a frase diz?</div>",
+        "<div class=frase>{{VE:Frase}}</div><hr id=answer><div class=sig>{{Significado}}</div>",
     ),
     (
         "4 Produzir",
-        "<div class=pista>Como se diz em inglês?</div><div class=frase>{{Português}}</div>",
-        "{{FrontSide}}<hr id=answer><div class=frase>{{Palavra}}</div><div class=exemplo>{{Frase}}</div>{{Áudio}}",
+        "<div class=pista>Como se diz em NOME?</div><div class=frase>{{Português}}</div>",
+        "{{FrontSide}}<hr id=answer><div class=frase>{{VE:Palavra}}</div><div class=exemplo>{{VE:Frase}}</div>{{Áudio}}",
     ),
 ];
 const CSS: &str = ".card { font-family: system-ui, sans-serif; font-size: 22px; text-align: center; line-height: 1.5; }
@@ -54,11 +61,25 @@ const CSS: &str = ".card { font-family: system-ui, sans-serif; font-size: 22px; 
 .pista { opacity: .75; font-size: .85em; margin-top: .6em; }
 .sig, .exemplo { font-size: .9em; }";
 
+/// O nome do tipo de nota de uma língua. O do inglês não mudou: as notas antigas continuam nele.
+fn nome_do_tipo(lingua: &str, nome: &str) -> String {
+    if lingua == "en" { NOME_TIPO.into() } else { format!("{NOME_TIPO} ({nome})") }
+}
+
+/// Um modelo com a língua dele. No inglês o resultado é, letra por letra, o de antes, menos o verso
+/// do reconhecer, que repete a frase em vez de citar a frente (é igual na tela).
+fn modelo(html: &str, lingua: &str, nome: &str, voz: &str) -> String {
+    let (frente, verso) = if lingua == "ja" { ("kanji:", "furigana:") } else { ("", "") };
+    html.replace("FR:", frente).replace("VE:", verso).replace("VOZ", voz).replace("NOME", nome)
+}
+
 impl Nucleo {
-    /// O id do tipo "Ritfer Idioma"; cria a partir do Básico do Anki se ainda não existir.
-    pub(crate) fn tipo_idioma(&self) -> Result<i64> {
+    /// O id do tipo de nota da língua; cria a partir do Básico do Anki se ainda não existir.
+    pub(crate) fn tipo_idioma(&self, lingua: &str) -> Result<i64> {
         let pt = &self.ponte;
-        let achado = pt.consultar("select id from notetypes where name = ? limit 1", json!([NOME_TIPO]))?;
+        let Some((_, nome, voz)) = LINGUAS.iter().find(|l| l.0 == lingua) else { bail!("língua desconhecida: {lingua}") };
+        let tipo = nome_do_tipo(lingua, nome);
+        let achado = pt.consultar("select id from notetypes where name = ? limit 1", json!([tipo]))?;
         if let Some(id) = achado.first().and_then(|l| l[0].as_i64()) {
             return Ok(id);
         }
@@ -70,7 +91,7 @@ impl Nucleo {
         let mut t: Value = serde_json::from_slice(&stock.json)?;
         let fld0 = t["flds"][0].clone();
         let tmpl0 = t["tmpls"][0].clone();
-        t["name"] = json!(NOME_TIPO);
+        t["name"] = json!(tipo);
         t["flds"] = Value::Array(
             CAMPOS
                 .iter()
@@ -91,8 +112,8 @@ impl Nucleo {
                     let mut m = tmpl0.clone();
                     m["name"] = json!(n);
                     m["ord"] = json!(i);
-                    m["qfmt"] = json!(q);
-                    m["afmt"] = json!(a);
+                    m["qfmt"] = json!(modelo(q, lingua, nome, voz));
+                    m["afmt"] = json!(modelo(a, lingua, nome, voz));
                     m
                 })
                 .collect(),
@@ -108,8 +129,8 @@ impl Nucleo {
     }
 
     /// `{"m": "nota_idioma_criar", "baralho", "frase", "lacuna", "palavra", "significado",
-    /// "portugues"?, "audio"?, "etiquetas"?}`: cria a nota de idioma; só o cartão de reconhecer
-    /// fica ativo, os outros esperam suspensos. `{note_id, deck_id, cartoes, esperando}`.
+    /// "portugues"?, "audio"?, "etiquetas"?, "lingua"?}`: cria a nota no tipo da língua ("en" quando
+    /// não vem); só o cartão de reconhecer fica ativo, os outros esperam suspensos. `{note_id, deck_id, cartoes, esperando}`.
     pub(crate) fn nota_idioma_criar(&self, p: &Value) -> Result<Value> {
         let pt = &self.ponte;
         let baralho = texto(p, "baralho")?;
@@ -117,7 +138,7 @@ impl Nucleo {
         if frase.trim().is_empty() {
             bail!("a frase está vazia");
         }
-        let mid = self.tipo_idioma()?;
+        let mid = self.tipo_idioma(p["lingua"].as_str().unwrap_or("en"))?;
         let deck_id = self.baralho_por_nome(baralho.trim())?;
         let mut nota: Note = pt.chamar(NOTES, "new_note", &NotetypeId { ntid: mid })?;
         if nota.fields.len() < CAMPOS.len() {
@@ -156,7 +177,7 @@ impl Nucleo {
         let pt = &self.ponte;
         let linhas = pt.consultar(
             "select c.nid, c.id, c.ord, c.ivl, c.queue from cards c join notes n on n.id = c.nid
-             where n.mid = (select id from notetypes where name = ?1) and n.tags like ?2
+             where n.mid in (select id from notetypes where name = ?1 or name like ?1 || ' (%') and n.tags like ?2
              order by c.nid, c.ord",
             json!([NOME_TIPO, format!("% {ETIQUETA} %")]),
         )?;
@@ -203,6 +224,45 @@ impl Nucleo {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn cada_lingua_tem_o_seu_tipo_e_o_japones_mostra_a_leitura_so_no_verso() {
+        let pasta = std::env::temp_dir().join(format!("ritfer-teste-linguas-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&pasta);
+        std::fs::create_dir_all(&pasta).unwrap();
+        let mut n = Nucleo::novo(include_bytes!(env!("DESCRIPTORS_BIN"))).unwrap();
+        n.abrir(&pasta.join("c.anki2")).unwrap();
+        for (lingua, frase, palavra) in [("en", "I <b>need</b> help.", "need"), ("es", "Necesito <b>ayuda</b>.", "ayuda"), ("ja", " 今日[きょう]は <b> 雨[あめ]</b>です。", " 雨[あめ]")] {
+            let r = n
+                .nota_idioma_criar(&json!({ "lingua": lingua, "baralho": lingua, "frase": frase, "lacuna": "___", "palavra": palavra, "significado": "x", "portugues": "y" }))
+                .unwrap();
+            assert_eq!(r["cartoes"], 4, "{lingua}");
+        }
+        let nomes = n.ponte.consultar("select name from notetypes where name like 'Ritfer Idioma%' order by name", json!([])).unwrap();
+        let nomes: Vec<&str> = nomes.iter().map(|l| l[0].as_str().unwrap()).collect();
+        assert_eq!(nomes, ["Ritfer Idioma", "Ritfer Idioma (espanhol)", "Ritfer Idioma (japonês)"]);
+        // os quatro cartões do japonês, desenhados pelo Anki
+        let ids = n
+            .ponte
+            .consultar("select c.id from cards c join notes n on n.id = c.nid join notetypes t on t.id = n.mid where t.name like '%japon%' order by c.ord", json!([]))
+            .unwrap();
+        let lados: Vec<(String, String)> = ids
+            .iter()
+            .map(|l| {
+                let r: RenderCardResponse = n
+                    .ponte
+                    .chamar(RENDER, "render_existing_card", &RenderExistingCardRequest { card_id: l[0].as_i64().unwrap(), browser: false, partial_render: false })
+                    .unwrap();
+                (juntar(&r.question_nodes), juntar(&r.answer_nodes))
+            })
+            .collect();
+        assert!(lados[0].0.contains("今日は") && !lados[0].0.contains("きょう"), "a frente só tem os kanji: {}", lados[0].0);
+        assert!(lados[0].1.contains("<ruby><rb>今日</rb><rt>きょう</rt></ruby>"), "o verso traz a leitura: {}", lados[0].1);
+        assert!(lados[2].0.contains("[anki:tts lang=ja_JP") && !lados[2].0.contains("[きょう]"), "a voz lê sem os colchetes: {}", lados[2].0);
+        assert!(lados[3].0.contains("Como se diz em japonês?"));
+        assert!(lados[3].1.contains("<rt>あめ</rt>"));
+        let _ = std::fs::remove_dir_all(&pasta);
+    }
 
     #[test]
     fn nasce_com_um_ativo_e_solta_o_proximo_aos_7_dias() {

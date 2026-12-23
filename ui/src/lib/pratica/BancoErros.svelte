@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { erros, eventos, type ErroPadrao } from "./armazem";
@@ -58,7 +59,7 @@
             {#if regras.get(e.padrao) ?? explicacaoDoPadrao(e.padrao)}<p class="regra">{regras.get(e.padrao) ?? explicacaoDoPadrao(e.padrao)}</p>{/if}
             {#if e.exemplos.length}
               <ul>
-                {#each e.exemplos.slice(-3).reverse() as x (x.em)}<li lang="en"><s>{x.errado}</s><b>{x.certo}</b></li>{/each}
+                {#each e.exemplos.slice(-3).reverse() as x (x.em)}<li lang={lingua.id}><s>{x.errado}</s><b>{x.certo}</b></li>{/each}
               </ul>
             {/if}
             <p class="v-credito">O último em {data(e.ultimo)}.{#if comCerteza.get(e.padrao)}{" "}{comCerteza.get(e.padrao) === 1 ? "Uma vez você tinha" : `Em ${comCerteza.get(e.padrao)} vezes você tinha`} certeza: vale rever primeiro.{/if}</p>

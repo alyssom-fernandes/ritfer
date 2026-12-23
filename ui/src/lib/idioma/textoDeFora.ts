@@ -20,10 +20,10 @@ export interface TextoDeFora {
  *  Acima do limite, corta no fim da última frase antes dele e avisa. */
 export function prepararTexto(bruto: string): TextoDeFora {
   const t = bruto.replace(/\r\n?/g, "\n").replace(/[ \t\u00a0]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-  if (!t) return { texto: "", aviso: "Nenhum texto chegou. Cole um texto em inglês abaixo." };
+  if (!t) return { texto: "", aviso: "Nenhum texto chegou. Cole um texto abaixo." };
   if (t.length <= LIMITE_TEXTO) return { texto: t, aviso: "" };
   const corte = t.slice(0, LIMITE_TEXTO);
-  const fimFrase = Math.max(corte.lastIndexOf(". "), corte.lastIndexOf(".\n"), corte.lastIndexOf("? "), corte.lastIndexOf("! "), corte.lastIndexOf("\n\n"));
+  const fimFrase = Math.max(corte.lastIndexOf(". "), corte.lastIndexOf(".\n"), corte.lastIndexOf("? "), corte.lastIndexOf("! "), corte.lastIndexOf("\n\n"), corte.lastIndexOf("。"));
   const texto = (fimFrase > LIMITE_TEXTO * 0.8 ? corte.slice(0, fimFrase + 1) : corte).trim();
   const mil = (n: number) => Math.round(n / 1000).toLocaleString("pt-BR");
   return { texto, aviso: `O texto tinha ${mil(t.length)} mil caracteres. Abri o começo (até ${mil(LIMITE_TEXTO)} mil).` };

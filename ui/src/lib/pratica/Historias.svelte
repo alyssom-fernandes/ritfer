@@ -6,6 +6,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Fim from "./Fim.svelte";
   import Icone from "../Icone.svelte";
   import { onMount, untrack } from "svelte";
@@ -13,8 +15,8 @@
   import Mesa from "./Mesa.svelte";
   import TocadorFrases from "./TocadorFrases.svelte";
   import PerguntasTexto from "./PerguntasTexto.svelte";
-  import { embaralhar, textosAudio } from "./conteudo";
-  import { frasesDoTexto, perguntasDoTexto, dividir, type FraseTexto, type Pergunta } from "./leitura";
+  import { embaralhar } from "./conteudo";
+  import { corridoDe, frasesDoTexto, perguntasDoTexto, perguntasEscritas, type FraseTexto, type Pergunta } from "./leitura";
   import { eventos, registrar } from "./armazem";
   import { parar } from "./audio";
   import { textos, type Texto } from "../idioma/pacote";
@@ -22,9 +24,9 @@
   let { filtro, radio = false, onvoltar, onrecontar }: { filtro?: string; radio?: boolean; onvoltar: () => void; onrecontar?: (textoId: string) => void } = $props();
 
   let todos = $state<Texto[]>([]);
-  let comAudio = $state(new Set<string>());
   let lidos = $state(new Map<string, boolean>());
-  const [temaF, nivelF] = untrack(() => filtro ?? "").split("|");
+  // da trilha vem o id de um texto; de outros lugares, "tema|nível"
+  const pedido = untrack(() => filtro ?? ""), [temaF, nivelF] = pedido.includes("|") ? pedido.split("|") : ["", ""];
   let nivel = $state(nivelF || "A1");
   let tema = $state(temaF || "todos");
   let t = $state<Texto | null>(null);
@@ -39,28 +41,31 @@
   let placarRadio = $state({ acertos: 0, total: 0, textos: 0 });
 
   onMount(async () => {
-    const [ts, m, evs] = await Promise.all([textos(), textosAudio(), eventos({ tipo: radio ? "radio" : "historia" })]);
-    todos = ts.filter((x) => x.fonte === "Ritfer");
-    comAudio = new Set(Object.keys(m));
+    const [ts, evs] = await Promise.all([textos(), eventos({ tipo: radio ? "radio" : "historia" })]);
+    todos = ts.filter((x) => !x.fonte);
     lidos = new Map(evs.map((e) => [e.item, e.ok]));
+    const x = pedido && !nivelF ? todos.find((y) => y.id === pedido) : undefined;
+    if (x) { nivel = x.nivel; void abrir(x); }
   });
 
   const TEMAS = $derived([...new Set(todos.map((x) => x.tema).filter(Boolean))] as string[]);
   const lista = $derived(todos.filter((x) => x.nivel === nivel && (tema === "todos" || x.tema === tema))
-    .sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || Number(comAudio.has(b.id)) - Number(comAudio.has(a.id)) || a.num_palavras - b.num_palavras));
+    .sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || a.n - b.n));
 
   async function abrir(x: Texto) {
     parar();
     // as frases antes do texto: o rádio começa a tocar assim que o tocador aparece, e sem frases
     // ele terminava na hora, sem perguntas
-    const fs = await frasesDoTexto(x);
+    const fs = frasesDoTexto(x);
     frases = fs; t = x; atual = -1; mostrarPt = false; perguntas = null; resultado = null;
     scrollTo(0, 0);
   }
   function montarPerguntas(quantas: number) {
     if (!t) return;
-    const outros = embaralhar(todos.filter((x) => x.id !== t!.id && x.nivel === t!.nivel)).slice(0, 4).map((x) => dividir(x.texto_en).map((f) => f.t));
-    perguntas = perguntasDoTexto(frases.map((f) => f.t), outros, quantas);
+    const outros = embaralhar(todos.filter((x) => x.id !== t!.id && x.nivel === t!.nivel)).slice(0, 4).map((x) => frasesDoTexto(x).map((f) => f.t));
+    const escritas = perguntasEscritas(t);
+    // as três escritas para o texto; no rádio, uma delas
+    perguntas = escritas.length ? (quantas < 3 ? embaralhar(escritas).slice(0, quantas) : escritas) : perguntasDoTexto(frases.map((f) => f.t), outros, quantas);
   }
   async function fimDasPerguntas(acertos: number, total: number) {
     resultado = { acertos, total };
@@ -76,7 +81,7 @@
 
   // ------------------------------------------------ rádio
   async function proximoRadio() {
-    const fila = lista.filter((x) => comAudio.has(x.id));
+    const fila = lista;
     const prox = fila.find((x) => !lidos.has(x.id)) ?? embaralhar(fila)[0];
     if (!prox) { tocandoRadio = false; return; }
     await abrir(prox);
@@ -103,15 +108,15 @@
       </select></label>
     </div>
     {#if radio}
-      {@const n = lista.filter((x) => comAudio.has(x.id)).length}
+      {@const n = lista.length}
       <button class="v-grande" onclick={proximoRadio} disabled={!n}><Icone nome="tocar" tamanho={24} />Ligar o rádio</button>
       <p class="v-traducao">{n ? `${n} ${n === 1 ? "história gravada" : "histórias gravadas"} neste nível e tema.` : "Ainda não há histórias gravadas com este filtro."}{#if placarRadio.textos}{" "}Agora há pouco você ouviu {placarRadio.textos} e acertou {placarRadio.acertos} de {placarRadio.total} perguntas.{/if}</p>
     {:else}
       {@const x0 = lista.find((x) => !lidos.has(x.id))}
-      {#if x0}<button class="v-destaque" onclick={() => abrir(x0)}><strong lang="en">{x0.titulo}</strong><span>{x0.tema}, {x0.num_palavras} palavras{comAudio.has(x0.id) ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>{/if}
+      {#if x0}<button class="v-destaque" onclick={() => abrir(x0)}><strong lang={lingua.id}><NaLingua t={x0.titulo} /></strong><span>{x0.titulo_pt}</span><b class="ir">Ler</b></button>{/if}
       <ul class="v-linhas">
         {#each lista.slice(0, 60).filter((x) => x !== x0) as x (x.id)}
-          <li><button onclick={() => abrir(x)}><span><span lang="en">{x.titulo}</span><em>{x.tema}, {x.num_palavras} palavras{comAudio.has(x.id) ? ", com áudio" : ""}</em></span>{#if lidos.has(x.id)}<small>Lida</small>{/if}</button></li>
+          <li><button onclick={() => abrir(x)}><span><span lang={lingua.id}><NaLingua t={x.titulo} /></span><em>{x.titulo_pt || x.tema}</em></span>{#if lidos.has(x.id)}<small>Lida</small>{/if}</button></li>
         {/each}
       </ul>
     {/if}
@@ -122,7 +127,7 @@
         <Mesa>
           {#snippet frente()}
             <p class="v-traducao">{t!.tema}</p>
-            <p class="v-frase" lang="en">{mostrarTextoRadio && atual >= 0 ? frases[atual]?.t : t!.titulo}</p>
+            <p class="v-frase" lang={lingua.id}>{mostrarTextoRadio && atual >= 0 ? frases[atual]?.t : t!.titulo}</p>
           {/snippet}
           {#snippet pe()}
             <TocadorFrases {frases} bind:atual mostrarTexto={false} comecar onfim={() => montarPerguntas(2)} />
@@ -139,9 +144,9 @@
     {#key t.id}
       <TocadorFrases {frases} bind:atual />
     {/key}
-      {#if t.texto_pt}
+      {#if frases[0]?.pt}
         <button class="v-op" role="switch" aria-checked={mostrarPt} onclick={() => (mostrarPt = !mostrarPt)}><span>Mostrar a tradução</span><i class="v-chave"></i></button>
-        {#if mostrarPt}<p class="pt">{t.texto_pt}</p>{/if}
+        {#if mostrarPt}<div class="pt">{#each corridoDe(t, 1).split("\n\n") as x, k (k)}<p>{x}</p>{/each}</div>{/if}
       {/if}
       {#if !perguntas && !resultado}<button class="v-grande" onclick={() => { revendo = false; montarPerguntas(4); }}>Responder às perguntas</button>{/if}
     </div>
@@ -156,7 +161,7 @@
       <Fim numero="{resultado.acertos} de {resultado.total}" titulo="perguntas certas" certas={resultado.acertos} total={resultado.total}>
         {#snippet acoes()}
           {#if lista.find((x) => !lidos.has(x.id))}<button class="v-grande" onclick={() => abrir(lista.find((x) => !lidos.has(x.id))!)}>Próxima história</button>{/if}
-          {#if onrecontar && t && t.palavras_chave.length >= 3}<button class="v-contorno" onclick={() => onrecontar(t!.id)} title="Conte a história de novo com as suas palavras, usando as palavras-chave">Recontar em voz alta</button>{/if}
+          {#if onrecontar && t && t.palavras.length >= 3}<button class="v-contorno" onclick={() => onrecontar(t!.id)} title="Conte a história de novo com as suas palavras, usando as palavras-chave">Recontar em voz alta</button>{/if}
           <button class="v-quieto" onclick={() => { t = null; }}>Escolher outra</button>
         {/snippet}
       </Fim>

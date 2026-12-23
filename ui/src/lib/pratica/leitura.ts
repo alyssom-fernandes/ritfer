@@ -1,53 +1,72 @@
-// Ritfer: as frases de um texto (com o áudio gerado, quando existe) e as perguntas geradas
-// a partir do próprio texto: lacuna, ordem das frases e "qual frase está no texto".
+// Ritfer: as frases de um texto, com a chave da gravação de cada uma, e as perguntas: as escritas para ele
+// e, quando não há (texto de fora, fonte livre), as tiradas do próprio texto: lacuna, ordem e "qual está no texto".
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 
-import { audio, embaralhar, textosAudio } from "./conteudo";
-import type { Texto } from "../idioma/pacote";
+import { lingua } from "../lingua/atual.svelte";
+import type { PerguntaLida, Texto } from "../lingua/conteudo";
+import type { IdLingua } from "../lingua/linguas";
+import { embaralhar } from "./conteudo";
 
-export interface FraseTexto { p: number; t: string; url: string | null }
+/** `a`: a chave da gravação; `q`: quem fala, nos diálogos */
+export interface FraseTexto { p: number; t: string; pt?: string; a?: string; q?: string }
 
-/** A mesma divisão do gerador de áudio (conteudo/ferramentas/vozes.py). */
-const FIM_DE_FRASE = /(?<=[.!?])["”’)]?\s+(?=["“‘(]?[A-Z0-9])/;
-export function dividir(texto: string): { p: number; t: string }[] {
-  const out: { p: number; t: string }[] = [];
+/** Onde uma frase acaba num texto corrido (o que a pessoa colou). */
+// a aspa que fecha depois do ponto fica com a frase dela
+const FIM_DE_FRASE = /(?<=[.!?…](?:["”’»“)]|\s»)*)\s+(?=["“‘«„(¿¡]*[\p{Lu}\p{N}])|(?<=[。！？])(?=[^」』）])/u;
+export function dividir(texto: string): FraseTexto[] {
+  const out: FraseTexto[] = [];
   texto.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).forEach((par, p) => {
-    for (const t of par.replace(/\s+/g, " ").split(FIM_DE_FRASE)) if (t.trim()) out.push({ p, t: t.trim() });
+    for (const t of par.replace(/\s+/g, " ").split(FIM_DE_FRASE)) if (t?.trim()) out.push({ p, t: t.trim() });
   });
   return out;
 }
 
-/** As frases do texto, com o arquivo de áudio de cada uma quando o texto foi gravado. */
-export async function frasesDoTexto(t: Texto): Promise<FraseTexto[]> {
-  const m = (await textosAudio())[t.id];
-  if (m) return m.frases.map((f, j) => ({ ...f, url: audio.texto(t.id, j) }));
-  return dividir(t.texto_en).map((f) => ({ ...f, url: null }));
-}
+export const frasesDoTexto = (t: Pick<Texto, "paragrafos">): FraseTexto[] =>
+  t.paragrafos.flatMap((par, p) => par.f.map(([x, pt, a]) => ({ p, t: x, ...(pt ? { pt } : {}), ...(a ? { a } : {}), ...(par.q ? { q: par.q } : {}) })));
+/** O texto inteiro, com os parágrafos separados por linha em branco; nos diálogos, com o nome de quem fala. */
+export const corridoDe = (t: Pick<Texto, "paragrafos">, qual: 0 | 1 = 0): string =>
+  t.paragrafos.map((p) => (p.q ? p.q + ": " : "") + p.f.map((f) => f[qual] ?? "").join(lingua.id === "ja" && !qual ? "" : " ")).join("\n\n").trim();
 
 export type Pergunta =
+  | { tipo: "lida"; q: string; opcoes: string[]; certa: string; /** a frase do texto que prova a resposta */ prova?: string; /** a pergunta está na língua (B1 e B2) */ naLingua: boolean }
   | { tipo: "lacuna"; frase: string; antes: string; depois: string; certa: string; opcoes: string[] }
   | { tipo: "ordem"; frases: string[] }
   | { tipo: "esta"; certa: string; opcoes: string[] };
 
-const PALAVRA_DE_CONTEUDO = /^[A-Za-z][a-z]{3,}$/;
+const PALAVRA_DE_CONTEUDO = /^\p{L}\p{Ll}{3,}$/u;
 /** A palavra de um pedaço do texto, sem a pontuação das pontas ("museum," → museum). Pedaço com
  *  hífen, travessão ou apóstrofo no meio (well-known, twenty-five, don't) não vira lacuna: limpar
  *  dava "wellknown", que não existe e quebrava a frase em volta. */
 function palavraDe(pedaco: string): string | null {
   // uma só sequência de letras: o que separa duas (hífen, apóstrofo, travessão) recusa o pedaço
-  return /^[^A-Za-z]*([A-Za-z]+)[^A-Za-z]*$/.exec(pedaco)?.[1] ?? null;
+  return /^[^\p{L}]*(\p{L}+)[^\p{L}]*$/u.exec(pedaco)?.[1] ?? null;
 }
-const VAZIAS = new Set("that this with have from they their there were what when which would could should about into your just like them then than been some very much many more because after before other".split(" "));
+/** palavras de ligação com quatro letras ou mais: dariam lacuna que não prova leitura */
+export const VAZIAS: Record<IdLingua, Set<string>> = {
+  en: new Set("that this with have from they their there were what when which would could should about into your just like them then than been some very much many more because after before other".split(" ")),
+  es: new Set("para como pero este esta esto estos estas está están estaba más muy todo toda todos todas también cuando donde dónde desde hasta sobre porque entre tiene tienen había hace unos unas nada algo solo otra otro otros ella ellos cómo tanto mucho mucha muchos aunque después antes".split(" ")),
+  fr: new Set("dans pour avec cette mais plus elle elles nous vous leur leurs sont était étaient être avoir fait faire très bien tout tous toute toutes quand comme aussi alors après avant sans sous chez même encore donc parce depuis pendant votre notre".split(" ")),
+  de: new Set("nicht eine einen einem einer aber auch dann denn dass wenn weil sind haben hatte wird wurde kann mein dein sein ihre ihren ihrem oder noch schon sehr über unter nach beim zum zur mehr nur alle alles hier dort immer wieder doch diese dieser dieses jetzt".split(" ")),
+  ja: new Set(),
+};
+const longa = (f: string, n: number) => (lingua.id === "ja" ? f.length >= n * 2 : f.split(/\s+/).length >= n);
+
+/** As perguntas escritas para o texto, com as opções fora de ordem. */
+export const perguntasEscritas = (t: Pick<Texto, "perguntas" | "nivel" | "paragrafos">): Pergunta[] => {
+  const fs = t.paragrafos.flatMap((p) => p.f);
+  return (t.perguntas ?? []).map((p: PerguntaLida) => ({ tipo: "lida", q: p.q, certa: p.o[p.c], opcoes: embaralhar(p.o), prova: p.onde === undefined ? undefined : fs[p.onde]?.[0], naLingua: t.nivel === "B1" || t.nivel === "B2" }));
+};
 
 /** Até `quantas` perguntas sobre o texto. `outros` são textos parecidos (para as frases falsas). */
 export function perguntasDoTexto(frases: string[], outros: string[][], quantas = 4): Pergunta[] {
-  const ps: Pergunta[] = [];
-  const todasPalavras = [...new Set(frases.flatMap((f) => f.split(/\s+/).map(palavraDe)).filter((w): w is string => !!w && PALAVRA_DE_CONTEUDO.test(w) && !VAZIAS.has(w.toLowerCase())))];
+  const ps: Pergunta[] = [], vazias = VAZIAS[lingua.id];
+  const serve = (w: string) => PALAVRA_DE_CONTEUDO.test(w) && !vazias.has(w.toLowerCase());
+  const todasPalavras = [...new Set(frases.flatMap((f) => f.split(/\s+/).map(palavraDe)).filter((w): w is string => !!w && serve(w)))];
   // duas lacunas, em frases diferentes
   for (const f of embaralhar(frases.filter((x) => x.split(/\s+/).length >= 5)).slice(0, 2)) {
     const ws = f.split(/\s+/);
-    const cands = ws.map((w, k) => ({ w: palavraDe(w) ?? "", k })).filter((x) => PALAVRA_DE_CONTEUDO.test(x.w) && !VAZIAS.has(x.w.toLowerCase()) && x.k > 0);
+    const cands = ws.map((w, k) => ({ w: palavraDe(w) ?? "", k })).filter((x) => serve(x.w) && x.k > 0);
     if (!cands.length) continue;
     const { w, k } = cands.sort((a, b) => b.w.length - a.w.length)[Math.floor(Math.random() * Math.min(3, cands.length))];
     const dist = embaralhar(todasPalavras.filter((x) => x.toLowerCase() !== w.toLowerCase() && Math.abs(x.length - w.length) <= 3)).slice(0, 3);
@@ -65,9 +84,9 @@ export function perguntasDoTexto(frases: string[], outros: string[][], quantas =
     if (new Set(tres).size === 3) { ps.push({ tipo: "ordem", frases: tres }); tres.forEach((f) => usadas.add(f)); }
   }
   // qual frase está no texto
-  const falsas = embaralhar(outros.flat().filter((f) => f.split(/\s+/).length >= 4 && !frases.includes(f))).slice(0, 2);
+  const falsas = embaralhar(outros.flat().filter((f) => longa(f, 4) && !frases.includes(f))).slice(0, 2);
   // uma que as outras perguntas não mostraram: vista há um minuto, ela se responde sozinha
-  const verdadeira = embaralhar(frases.filter((f) => f.split(/\s+/).length >= 4 && !usadas.has(f)))[0];
+  const verdadeira = embaralhar(frases.filter((f) => longa(f, 4) && !usadas.has(f)))[0];
   if (verdadeira && falsas.length === 2) ps.push({ tipo: "esta", certa: verdadeira, opcoes: embaralhar([verdadeira, ...falsas]) });
   return embaralhar(ps).slice(0, quantas);
 }

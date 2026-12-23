@@ -4,10 +4,11 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "./lingua/atual.svelte";
   let { so }: { so?: string } = $props();
   const GRUPOS: { tela: string; itens: [string, string][] }[] = [
     { tela: "Em qualquer tela", itens: [["A", "Criar cartão"], ["B ou Ctrl F", "Buscar cartões"], ["D", "Baralhos"], ["S", "Estudar"], ["T", "Progresso"], ["/ ou Ctrl K", "Todas as ações"],
-      ["Ctrl Z", "Desfazer a última ação"], ["?", "Mostrar esta lista"], ["Alt 1 a Alt 5", "Hoje, Inglês, Baralhos, Progresso, Ajustes"], ["Esc", "Fechar a janela aberta"]] },
+      ["Ctrl Z", "Desfazer a última ação"], ["?", "Mostrar esta lista"], ["Alt 1 a Alt 5", `Hoje, ${lingua.titulo}, Baralhos, Progresso, Ajustes`], ["Esc", "Fechar a janela aberta"]] },
     { tela: "Busca de cartões", itens: [["↓ ↑", "Ir do campo para a lista e andar nela"], ["Enter", "Editar o cartão"], ["Ctrl clique", "Marcar mais um"], ["Shift clique", "Marcar até aqui"],
       ["Ctrl A", "Marcar todos"], ["Ctrl Delete", "Excluir os marcados"], ["Esc", "Limpar a busca ou voltar"]] },
     { tela: "Escrever um cartão", itens: [["Ctrl Enter", "Criar ou salvar"], ["Ctrl B", "Negrito"], ["Ctrl I", "Itálico"], ["Ctrl Shift C", "Lacuna nova"], ["Ctrl Shift Alt C", "Lacuna junto da última"]] },

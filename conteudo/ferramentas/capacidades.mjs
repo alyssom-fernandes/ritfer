@@ -14,7 +14,7 @@ import { CONTEUDO, RAIZ, ler } from "./conferir.mjs";
 const lingua = process.argv[2], d = ler(lingua);
 // contraste -> exercício próprio; "" = o que gira quando nenhum contraste puxa um deles
 const PROPRIO = {
-  en: { "": ["pares", "conectada", "fracas", "acento", "colocacoes"] },
+  en: { "": ["pares", "conectada", "fracas", "acento"] },
   es: { tratamiento: "tratamiento", "para-por": "por-para", "pronombre-objeto": "pronombres", "pronombre-lugar": "pronombres", "le-lo": "pronombres", "se-lo": "pronombres", genero: "gemelas", "acento-tonico": "gemelas", "falsos-amigos": "falsos-amigos", "": ["falsos-amigos", "sonidos", "gemelas"] },
 };
 const mapa = PROPRIO[lingua] ?? { "": d.proprios.map((p) => p.ex) };

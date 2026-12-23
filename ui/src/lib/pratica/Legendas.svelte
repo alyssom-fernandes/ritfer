@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import Icone from "../Icone.svelte";
   import { onDestroy, onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
@@ -16,7 +17,9 @@
   import { tocarTrecho } from "./audio";
   import { cronometro, gravarKv, guardarCandidato, lerKv, registrar } from "./armazem";
   import { lema } from "../idioma/conhecidas";
-  import { dicionario, tokens, type Verbete } from "../idioma/pacote";
+  import { nomeDaClasse } from "../lingua/classes";
+  import { tokens } from "../lingua/texto";
+  import { dicionario, type Verbete } from "../idioma/pacote";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
@@ -117,7 +120,7 @@
 {#snippet arquivos()}
   <ul class="v-linhas">
     <li><label class="v-linha v-arquivo"><span>{midia ? "Trocar o vídeo ou áudio" : "Abrir o vídeo ou áudio"}{#if nomeMidia}<em>{nomeMidia}</em>{:else if nomeAntes}<em>Da última vez: {nomeAntes}</em>{/if}</span><Icone nome={midia ? "certo" : "seta"} tamanho={18} /><input type="file" accept="video/*,audio/*,.mkv" onchange={abrirMidia} /></label></li>
-    <li><label class="v-linha v-arquivo"><span>{falas.length ? "Trocar a legenda em inglês" : "Abrir a legenda em inglês"}<em>{falas.length ? `${falas.length} falas` : ".srt ou .vtt"}</em></span><Icone nome={falas.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e)} /></label></li>
+    <li><label class="v-linha v-arquivo"><span>{falas.length ? "Trocar" : "Abrir"} a legenda em {lingua.nome}<em>{falas.length ? `${falas.length} falas` : ".srt ou .vtt"}</em></span><Icone nome={falas.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e)} /></label></li>
     <li><label class="v-linha v-arquivo"><span>Legenda em português<em>{falasPt.length ? `${falasPt.length} falas` : "Opcional"}</em></span><Icone nome={falasPt.length ? "certo" : "seta"} tamanho={18} /><input type="file" accept=".srt,.vtt,text/vtt" onchange={(e) => abrirLegenda(e, true)} /></label></li>
   </ul>
   {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
@@ -126,9 +129,9 @@
 {#snippet ajustes()}
   {#if palavra}
     <section class="v-secao">
-      <h2 class="palavra" lang="en">{palavra.lema}{#if palavra.v?.ipa}{" "}<small>{palavra.v.ipa}</small>{/if}</h2>
+      <h2 class="palavra" lang={lingua.id}>{palavra.lema}{#if palavra.v?.ipa}{" "}<small>{palavra.v.ipa}</small>{/if}</h2>
       {#if palavra.v}
-        {#each palavra.v.sentidos.slice(0, 2) as s, n (n)}<p class="sentido">{s.pt.slice(0, 4).join(", ") || s.defs[0]} <small>({s.classe})</small></p>{/each}
+        {#each palavra.v.sentidos.slice(0, 2) as s, n (n)}<p class="sentido">{s.pt.slice(0, 4).join(", ") || s.defs?.[0]} <small>({nomeDaClasse(s)})</small></p>{/each}
       {:else}<p class="v-traducao">Esta palavra não está no dicionário do app.</p>{/if}
       <button class="v-contorno" onclick={guardar} disabled={guardadas.has(palavra.lema)}>{guardadas.has(palavra.lema) ? "Guardada" : "Guardar para depois"}</button>
     </section>
@@ -146,7 +149,7 @@
 {/snippet}
 
 <Exercicio titulo="Vídeo com legenda" {onvoltar} lado={falas.length ? ajustes : undefined}
-  dica="Abra um vídeo ou áudio do aparelho e a legenda em inglês (.srt ou .vtt). Atalhos: R repete a frase, ← e → mudam de frase, Espaço toca ou pausa. Nada é enviado para a internet.">
+  dica="Abra um vídeo ou áudio do aparelho e a legenda em {lingua.nome} (.srt ou .vtt). Atalhos: R repete a frase, ← e → mudam de frase, Espaço toca ou pausa. Nada é enviado para a internet.">
   {#if !falas.length}
     <div>
       <h2 class="v-pergunta">Estude com um vídeo seu</h2>
@@ -164,7 +167,7 @@
   {/if}
   {#if atual >= 0 && midia}
     <section class="atual" aria-live="polite">
-      <p class="v-frase" lang="en">{esconder && !revelada.has(atual) ? "…" : falas[atual].texto}</p>
+      <p class="v-frase" lang={lingua.id}>{esconder && !revelada.has(atual) ? "…" : falas[atual].texto}</p>
       <div class="v-par">
         <button class="botao" onclick={() => tocarFala(atual)}>Repetir <kbd>R</kbd></button>
         <button class="botao principal" onclick={continuar}>Continuar <kbd>Espaço</kbd></button>
@@ -185,7 +188,7 @@
                 <button class="botao pequeno" onclick={() => entendeu(k, false)}>Não entendi</button>
               </span>
             {:else}
-              <span lang="en">{#each tokens(f.texto) as tk, n (n)}{#if tk.palavra}<span class="w" role="button" tabindex="0" onclick={() => tocarPalavra(tk.t, f.texto)} onkeydown={(e) => e.key === "Enter" && tocarPalavra(tk.t, f.texto)}>{tk.t}</span>{:else}{tk.t}{/if}{/each}</span>
+              <span lang={lingua.id}>{#each tokens(lingua.id, f.texto) as tk, n (n)}{#if tk.palavra}<span class="w" role="button" tabindex="0" onclick={() => tocarPalavra(tk.t, f.texto)} onkeydown={(e) => e.key === "Enter" && tocarPalavra(tk.t, f.texto)}>{tk.t}</span>{:else}{tk.t}{/if}{/each}</span>
               {#if mostrarPt && falasPt.length}<span class="pt">{parDe(f, falasPt)?.texto ?? ""}</span>{/if}
             {/if}
           </div>

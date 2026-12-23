@@ -745,6 +745,8 @@ impl Nucleo {
             "cartao": {
                 "id": card.id,
                 "note_id": card.note_id,
+                // de que baralho ele é (num filtrado, o de origem): a voz e a correção seguem a língua dele
+                "baralho": if card.original_deck_id != 0 { card.original_deck_id } else { card.deck_id },
                 // qual modelo do tipo de nota (0 = o primeiro): o Anki põe `card{ord+1}` no body
                 "ord": card.template_idx,
                 // as opções de áudio da predefinição do baralho, como o Anki lê (cards.py, autoplay e replay_question_audio_on_answer_side)

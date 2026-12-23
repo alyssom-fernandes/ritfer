@@ -7,6 +7,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick, untrack } from "svelte";
@@ -16,15 +18,19 @@
   import Correcao from "./Correcao.svelte";
   import Fim from "./Fim.svelte";
   import { tremer } from "../movimento.svelte";
-  import { audio, conectada, ditado, embaralhar, type FraseConectada, type FraseDitado } from "./conteudo";
+  import { ouvirFala } from "../lingua/tocador";
+  import { creditoDe } from "./credito";
+  import { ditado, embaralhar, nivelDe, proprio, type FraseDitado } from "./conteudo";
   import { compararVarias, type Resultado } from "./comparar";
   import { eventos, registrar } from "./armazem";
-  import { ouvir, parar } from "./audio";
+  import { parar } from "./audio";
   import { guardarNivel, NIVEIS, nivelGuardado } from "./nivel";
 
   let { modo: modoInicial = null, onvoltar }: { modo?: "ditado" | "conectada" | null; onvoltar: () => void } = $props();
 
-  interface Item { id: string; url: string; fala: string; aceitas: string[]; pt?: string; nota?: [cheia: string, reduzida: string][]; aviso?: string; credito?: string }
+  interface Item { id: string; a?: string; fala: string; aceitas: string[]; pt?: string; aviso?: string; credito?: string }
+  /** a fala rápida: um exercício próprio de motor `ditado`, só nas línguas que o trazem */
+  interface FraseConectada { id: string; f: string; r: string[]; pt: string; e: string; a?: string }
   let modo = $state<"ditado" | "conectada" | null>(untrack(() => modoInicial));
   let nivel = $state(1);
   let fila = $state<Item[]>([]);
@@ -39,9 +45,11 @@
   let mostrarRepetir = $state(false);
   let frasesD: FraseDitado[] = [];
   let frasesC: FraseConectada[] = [];
+  let temConectada = $state(false);
 
   onMount(async () => {
-    [frasesD, frasesC] = await Promise.all([ditado(), conectada()]);
+    const [d, c] = await Promise.all([ditado(), proprio("conectada")]);
+    frasesD = d; frasesC = (c?.itens ?? []) as unknown as FraseConectada[]; temConectada = frasesC.length > 0;
     vistos = new Set([...(await eventos({ tipo: "ditado" })), ...(await eventos({ tipo: "conectada" }))].map((e) => e.item));
     if (modo) comecar(modo, nivel);
     else { const n = await nivelGuardado(); if (n) comecar("ditado", n); }
@@ -53,11 +61,9 @@
     modo = m; nivel = n;
     if (m === "ditado") guardarNivel(n);
     const itens: Item[] = m === "ditado"
-      ? frasesD.filter((f) => f.nivel === n).map((f) => ({ id: f.id, url: audio.ditado(f.id), fala: f.en, aceitas: [f.en], pt: f.pt, aviso: f.nota,
-          credito: `Tatoeba #${f.enId} (${f.enAutor}), CC BY 2.0 FR${f.adaptada ? ", adaptada" : ""}` }))
-      : frasesC.map((f, k) => ({ id: `c${k + 1}`, url: audio.conectada(k), fala: f.fala, aceitas: f.r, pt: f.pt,
-          // "need to → "needa"; about it → "abowdit"": pode haver mais de uma redução na frase
-          nota: f.reducao.split(";").map((par) => par.split("→").map((x) => x.trim()) as [string, string]) }));
+      ? frasesD.filter((f) => f.nivel === nivelDe(n)).map((f) => ({ id: f.id, a: f.a, fala: f.t, aceitas: [f.t], pt: f.pt, credito: creditoDe(f) }))
+      // no histórico elas são c1, c2…, pela ordem
+      : frasesC.map((f, k) => ({ id: `c${k + 1}`, a: f.a, fala: f.f, aceitas: f.r, pt: f.pt, aviso: f.e }));
     // as nunca feitas primeiro; uma em cada quatro é uma já vista (revisão), para comparar
     const novos = embaralhar(itens.filter((x) => !vistos.has(x.id)));
     const velhos = embaralhar(itens.filter((x) => vistos.has(x.id)));
@@ -74,7 +80,7 @@
     if (!atual) return;
     await tick();
     campo?.focus();
-    await ouvir(atual.url, atual.fala, vel);
+    await ouvirFala(atual.a, atual.fala, vel);
   }
   async function conferir() {
     if (!atual || resultado || semSom.motivo) return;
@@ -113,7 +119,7 @@
         {#each NIVEIS as rotulo, n (n)}
           <li><button onclick={() => comecar("ditado", n + 1)}><span>{rotulo}</span><small>Nível {n + 1}</small></button></li>
         {/each}
-        <li><button onclick={() => comecar("conectada")}><span>Fala conectada<em>gonna, wanna, would've</em></span></button></li>
+        {#if temConectada}<li><button onclick={() => comecar("conectada")}><span>Fala conectada<em>gonna, wanna, would've</em></span></button></li>{/if}
       </ul>
     </div>
   {:else if atual}
@@ -122,15 +128,12 @@
       {#snippet verso()}
         <Correcao ops={resultado!.ops} />
         {#if atual.pt}<p class="v-traducao">{atual.pt}</p>{/if}
-        {#if atual.nota}
-          <p class="v-traducao">Na fala rápida, {#each atual.nota as [cheia, reduzida], k (k)}{k ? (k === atual.nota.length - 1 ? " e " : ", ") : ""}<b lang="en">{cheia}</b> vira <b lang="en">{reduzida}</b>{/each}.</p>
-        {/if}
-        {#if atual.aviso}<p class="v-credito">{atual.aviso}</p>{/if}
+        {#if atual.aviso}<p class="porque">{atual.aviso}</p>{/if}
         {#if !resultado!.certo}<p class="v-credito">Embaixo de cada palavra, o que você escreveu.{#if resultado!.grafia}{" "}<b class="grafia">Linha reta</b>: você ouviu certo; muda só a escrita.{/if}</p>{/if}
       {/snippet}
       {#snippet pe()}
         <label class="v-campo"><span>O que você ouviu</span>
-          <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+          <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
         <button class="v-grande" onclick={conferir}>Conferir <kbd>Enter</kbd></button>
       {/snippet}
       {#snippet extra()}
@@ -140,7 +143,7 @@
       {/snippet}
       {#snippet depois()}
         {#if resultado}
-          {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} url={atual.url} chave={`ditado:${atual.id}`} />{/if}
+          {#if mostrarRepetir}<ShadowingFrase texto={atual.fala} a={atual.a} chave={`ditado:${atual.id}`} />{/if}
           {#if atual.credito}<p class="v-credito">{atual.credito}</p>{/if}
         {/if}
       {/snippet}

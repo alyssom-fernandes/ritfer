@@ -6,6 +6,7 @@
   sincronizando, servidor fora ou erro, backup que falhou e restauração em andamento.
 -->
 <script lang="ts">
+  import { lingua } from "../lib/lingua/atual.svelte";
   import { onMount, untrack } from "svelte";
   import Dica from "../lib/Dica.svelte";
   import Icone from "../lib/Icone.svelte";
@@ -32,7 +33,7 @@
   import { ehApp, lerHabito, lerLembrete, type Habito as Hab } from "../lib/habito";
   import { lerLembretePush } from "../lib/lembrete";
   import { emblemaLigado, temEmblema } from "../lib/emblema";
-  import AudioOffline from "../lib/AudioOffline.svelte";
+  import Linguas from "../lib/lingua/Linguas.svelte";
   import Importar from "../lib/Importar.svelte";
   import { falar, gravarPrefVoz, idiomasComVoz, lerPrefVoz, listarVozes, nomeDaVoz, temGravador, temVoz, type PrefVoz } from "../lib/voz";
 
@@ -94,9 +95,9 @@
   let idiomas = $state<string[]>([]);
   onMount(() => { idiomasComVoz().then((l) => (idiomas = l)); });
   onMount(() => { listarVozes().then((v) => {
-    // os idiomas mais prováveis primeiro (português e inglês), e dentro deles as vozes neurais
+    // os idiomas mais prováveis primeiro (português e a língua que se estuda), e dentro deles as vozes neurais
     const peso = (x: SpeechSynthesisVoice) =>
-      (x.lang.startsWith("pt") ? 0 : x.lang.startsWith("en") ? 1 : 2) * 10 + (/natural|neural|online|google/i.test(x.name) ? 0 : 1);
+      (x.lang.startsWith("pt") ? 0 : x.lang.slice(0, 2) === lingua.id ? 1 : 2) * 10 + (/natural|neural|online|google/i.test(x.name) ? 0 : 1);
     vozes = [...v].sort((a, b) => peso(a) - peso(b) || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
   }); });
   $effect(() => gravarPrefVoz($state.snapshot(voz)));
@@ -378,8 +379,8 @@
     { id: "conta", rotulo: "Conta e sincronização", palavras: "ankiweb sincronizar sincronização login entrar senha servidor conta e-mail nuvem completa" },
     { id: "aparencia", rotulo: "Aparência", palavras: "tema claro escuro automático cor noite letra fonte tamanho maior menor zoom cartão movimento animação reduzir" },
     { id: "estudo", rotulo: "Estudo", palavras: "botões resposta quatro dois revelar digitar som batida sons prática retenção fsrs" },
-    { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google áudio sem internet baixar offline pacotes tts" },
-    { id: "objetivo", rotulo: "Objetivo", palavras: "objetivo nome chamado foco nível minutos inglês ler ouvir falar escrever por que motivo quando onde" },
+    { id: "voz", rotulo: "Voz e áudio", palavras: "voz leitura ler em voz alta velocidade gravador fala google línguas espanhol inglês áudio sem internet baixar offline pacotes tts" },
+    { id: "objetivo", rotulo: "Objetivo", palavras: "objetivo nome chamado foco nível minutos língua inglês ler ouvir falar escrever por que motivo quando onde" },
     { id: "metas", rotulo: "Metas e sequência", palavras: "hábito meta mínima semana sequência dias seguidos recorde folga descanso dias leves data prova plano" },
     { id: "lembretes", rotulo: "Lembretes", palavras: "lembrete noite aviso push notificação ícone número calendário ics windows hora" },
     { id: "ia", rotulo: "Inteligência artificial", palavras: "ia groq chave inteligência artificial explicar conversa" },
@@ -427,7 +428,7 @@
   });
   /** Voz e áudio: a Voz do Google e o áudio sem internet abrem numa página própria (07-13) */
   let subVoz = $state<"google" | "offline" | null>(null);
-  const SUBVOZ = { google: "Voz do Google", offline: "Áudio sem internet" } as const;
+  const SUBVOZ = { google: "Voz do Google", offline: "Línguas neste aparelho" } as const;
   function abrir(id: Secao) {
     // o aviso de uma seção não segue para a outra
     if (id !== secao) { aviso = ""; erro = ""; }
@@ -733,7 +734,7 @@
       <li><strong>Links</strong> (YouGlish, Forvo, a fonte de um texto): o navegador leva a palavra pesquisada.</li>
       <li><strong>Exportar</strong> e <strong>backups</strong>: viram arquivos neste aparelho.</li>
     </ul>
-    <p class="nota">A prática de inglês fica neste aparelho; só os dias em que houve prática sincronizam.</p>
+    <p class="nota">A prática das línguas fica neste aparelho; só os dias em que houve prática sincronizam.</p>
   </section>
   {/if}
 
@@ -879,7 +880,13 @@
   {#if secao === "voz" && subVoz}
     <div class="bloco-sub">
       <button class="v-voltar so-largo" onclick={voltarUmNivel}><Icone nome="voltar" tamanho={20} />Voz e áudio</button>
-      {#if subVoz === "google"}<VozGoogle />{:else}<AudioOffline />{/if}
+      {#if subVoz === "google"}<VozGoogle />{:else}
+        <section class="bloco" aria-labelledby="t-linguas">
+          <h2 id="t-linguas" class="repete">Línguas neste aparelho</h2>
+          <p>Textos, exercícios e dicionário abrem sem internet depois de baixados. O áudio é à parte: sem ele aqui, toca pela internet.</p>
+          <Linguas escolher={false} />
+        </section>
+      {/if}
     </div>
   {:else if secao === "voz"}
   <section class="bloco" aria-labelledby="t-voz">
@@ -939,7 +946,7 @@
     </button>
     {#if emPwa}
       <button onclick={() => abrirSubVoz("offline")}>
-        <span class="texto"><strong>Áudio sem internet</strong><span>Os pacotes da prática, para usar offline</span></span>
+        <span class="texto"><strong>Línguas neste aparelho</strong><span>Textos, exercícios e áudio de cada uma</span></span>
         <Icone nome="seta" tamanho={18} />
       </button>
     {/if}

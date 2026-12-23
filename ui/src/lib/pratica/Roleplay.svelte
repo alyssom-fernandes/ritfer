@@ -6,20 +6,24 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { audio, embaralhar, roleplays, type OpcaoRp, type Roleplay } from "./conteudo";
+  import { ouvirFala } from "../lingua/tocador";
+  import { embaralhar, situacoes, type NoSituacao, type Situacao } from "./conteudo";
   import { eventos, registrar } from "./armazem";
-  import { ouvir, parar, tocar } from "./audio";
+  import { parar } from "./audio";
   import { revisar, type Achado } from "./regras";
 
   let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
 
-  let lista = $state<Roleplay[]>([]);
+  type OpcaoRp = NonNullable<NoSituacao["opcoes"]>[number];
+  let lista = $state<Situacao[]>([]);
   let feitos = $state(new Set<string>());
-  let r = $state<Roleplay | null>(null);
-  interface Linha { quem: "eles" | "voce"; en: string; pt?: string; nota?: { quase: string; motivo: string }; marcas?: Achado[] }
+  let r = $state<Situacao | null>(null);
+  interface Linha { quem: "eles" | "voce"; t: string; pt?: string; nota?: { quase: string; motivo: string }; marcas?: Achado[] }
   let conversa = $state<Linha[]>([]);
   let no = $state("");
   let opcoes = $state<OpcaoRp[]>([]);
@@ -32,12 +36,12 @@
   let campo = $state<HTMLInputElement>();
 
   onMount(async () => {
-    lista = await roleplays();
+    lista = await situacoes();
     feitos = new Set((await eventos({ tipo: "roleplay" })).filter((e) => e.ok).map((e) => e.item));
     if (id) { const x = lista.find((y) => y.id === id); if (x) comecar(x); }
   });
 
-  function comecar(x: Roleplay) {
+  function comecar(x: Situacao) {
     r = x; conversa = []; boas = 0; vezes = 0; fim = false;
     void ir(x.inicio);
   }
@@ -45,7 +49,7 @@
     if (!r) return;
     no = chave;
     const n = r.nos[chave];
-    conversa = [...conversa, { quem: "eles", en: n.en, pt: n.pt }];
+    conversa = [...conversa, { quem: "eles", t: n.t, pt: n.pt }];
     opcoes = n.opcoes ? embaralhar(n.opcoes) : [];
     escrito = ""; semPalavras = false;
     await tick();
@@ -57,12 +61,12 @@
   }
   async function tocarNo(ch: string) {
     const n = r!.nos[ch];
-    await (n.semAudio ? ouvir(null, n.en) : tocar(audio.roleplay(r!.id, ch)));
+    await ouvirFala(n.a, n.t);
   }
   function escolher(o: OpcaoRp) {
     vezes++;
     if (!o.quase) boas++;
-    conversa = [...conversa, { quem: "voce", en: o.en, nota: o.quase ? { quase: o.quase, motivo: o.motivo ?? "" } : undefined }];
+    conversa = [...conversa, { quem: "voce", t: o.t, nota: o.quase ? { quase: o.quase, motivo: o.motivo ?? "" } : undefined }];
     void ir(o.vai);
   }
   // palavras que aparecem em quase qualquer resposta: sozinhas não mostram que a pessoa respondeu
@@ -82,9 +86,10 @@
     const ok = !contra && escrito.trim().split(/\s+/).length >= 2 && (achadas.some((a) => !GENERICAS.has(a.toLowerCase())) || achadas.length >= 2);
     if (!ok) { semPalavras = true; return; }
     vezes++;
-    const marcas = revisar(escrito).filter((a) => a.grau === "erro");
+    // as regras de correção são do inglês
+    const marcas = lingua.id === "en" ? revisar(escrito).filter((a) => a.grau === "erro") : [];
     if (!marcas.length) boas++;
-    conversa = [...conversa, { quem: "voce", en: escrito.trim(), marcas, nota: { quase: l.modelo, motivo: marcas.length ? "" : "Um jeito comum de dizer:" } }];
+    conversa = [...conversa, { quem: "voce", t: escrito.trim(), marcas, nota: { quase: l.modelo, motivo: marcas.length ? "" : "Um jeito comum de dizer:" } }];
     void ir(l.vai);
   }
   async function terminar() {
@@ -122,14 +127,14 @@
         {#each conversa as l, k (k)}
           <li class:meu={l.quem === "voce"}>
             {#if l.quem === "eles"}
-              <button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.en === l.en)?.[0]; if (ch) void tocarNo(ch); }}>{l.en}</button>
+              <button class="v-fala" lang={lingua.id} title="Ouvir de novo" onclick={() => { const ch = Object.entries(r!.nos).find(([, n]) => n.t === l.t)?.[0]; if (ch) void tocarNo(ch); }}>{l.t}</button>
               {#if mostrarPt}<span class="v-credito">{l.pt}</span>{/if}
-            {:else}<span class="v-fala minha" lang="en">{l.en}</span>{/if}
+            {:else}<span class="v-fala minha" lang={lingua.id}><NaLingua t={l.t} /></span>{/if}
             {#if l.marcas?.length || l.nota?.motivo}
               <div class="correcao">
                 {#each l.marcas ?? [] as m (m.inicio)}<p>“{m.trecho}”: {m.explica}</p>{/each}
                 {#if l.nota?.motivo && !l.marcas?.length}<p>{l.nota.motivo}</p>{/if}
-                {#if l.nota?.quase}<p class="diga"><span>{l.nota.motivo.startsWith("Um jeito") ? "" : "Diga"}</span> <b lang="en">{l.nota.quase}</b></p>{/if}
+                {#if l.nota?.quase}<p class="diga"><span>{l.nota.motivo.startsWith("Um jeito") ? "" : "Diga"}</span> <b lang={lingua.id}><NaLingua t={l.nota.quase} /></b></p>{/if}
               </div>
             {/if}
           </li>
@@ -138,12 +143,12 @@
       <div class="fixo">
         {#if opcoes.length}
           <div class="v-ops" role="group" aria-label="O que você diz?">
-            {#each opcoes as o (o.en)}<button lang="en" onclick={() => escolher(o)}>{o.en}</button>{/each}
+            {#each opcoes as o (o.t)}<button lang={lingua.id} onclick={() => escolher(o)}>{o.t}</button>{/each}
           </div>
         {:else if livre}
           <label class="v-campo"><span>{livre.pede}</span>
-            <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" enterkeyhint="send" onkeydown={(e) => e.key === "Enter" && enviarLivre()} /></label>
-          {#if semPalavras}<p class="v-traducao" role="alert">Ainda não respondeu ao que foi pedido. Um jeito: <b lang="en">{livre.modelo}</b></p>{/if}
+            <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" enterkeyhint="send" onkeydown={(e) => e.key === "Enter" && enviarLivre()} /></label>
+          {#if semPalavras}<p class="v-traducao" role="alert">Ainda não respondeu ao que foi pedido. Um jeito: <b lang={lingua.id}><NaLingua t={livre.modelo} /></b></p>{/if}
           <button class="v-grande" onclick={enviarLivre} disabled={!escrito.trim()}>Dizer</button>
         {/if}
         <button class="v-quieto" aria-pressed={mostrarPt} onclick={() => (mostrarPt = !mostrarPt)}>{mostrarPt ? "Esconder o português" : "Mostrar o português"}</button>

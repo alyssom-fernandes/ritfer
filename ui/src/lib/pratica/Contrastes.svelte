@@ -6,13 +6,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import Mesa from "./Mesa.svelte";
   import Certeza from "./Certeza.svelte";
   import Fim from "./Fim.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
-  import { contrastes, embaralhar, pista, semPista, type ItemContraste, type Padrao } from "./conteudo";
+  import NaLingua from "../lingua/NaLingua.svelte";
+  import { chaveContraste, completar, contrastes, embaralhar, type Contraste as Padrao, type ItemEscolha } from "./conteudo";
   import { acertoNoPadrao, errosPendentes, eventos, registrar, registrarErro } from "./armazem";
 
   let { padroes: pedidos = [], onvoltar, titulo = "Contrastes gramaticais" }: { padroes?: string[]; onvoltar: () => void; titulo?: string } = $props();
@@ -20,7 +22,7 @@
   let todos = $state<Padrao[]>([]);
   let pendentes = $state<Map<string, number>>(new Map());
   let vistos = new Set<string>();
-  let fila = $state<{ p: Padrao; item: ItemContraste; opcoes: string[] }[]>([]);
+  let fila = $state<{ p: Padrao; item: ItemEscolha; opcoes: string[] }[]>([]);
   let i = $state(0);
   let escolha = $state<string | null>(null);
   let acertos = $state(0);
@@ -44,21 +46,23 @@
   function comecar(ids: string[]) {
     const ps = todos.filter((p) => ids.includes(p.id));
     const itens = ps.flatMap((p) => p.itens.map((item) => ({ p, item })));
-    const novos = embaralhar(itens.filter((x) => !vistos.has(`${x.p.id}:${x.item.f}`)));
-    const velhos = embaralhar(itens.filter((x) => vistos.has(`${x.p.id}:${x.item.f}`)));
+    const novos = embaralhar(itens.filter((x) => !vistos.has(chaveContraste(x.p, x.item))));
+    const velhos = embaralhar(itens.filter((x) => vistos.has(chaveContraste(x.p, x.item))));
     fila = [...novos, ...velhos].slice(0, 8).map((x) => ({ ...x, opcoes: embaralhar(x.item.o) }));
     i = 0; acertos = 0; erradas = []; escolha = null; emSessao = true; certeza = false; verPt = false; certezas = { n: 0, ok: 0 };
   }
 
   const atual = $derived(fila[i]);
   const certa = $derived(atual ? atual.item.o[atual.item.c] : "");
-  const preenchida = (f: string, palavra: string) => f.replace("___", palavra === "—" ? "" : palavra).replace(/\s{2,}/g, " ").replace(/\s+([.,?!])/g, "$1");
+  const preenchida = (f: string | undefined, palavra: string) => completar(f ?? "", palavra);
+  /** a frase em volta da lacuna; a resposta no começo da frase ganha maiúscula */
+  const pedacos = (f: string | undefined, o?: string) => { const [antes, ...resto] = (f ?? "").split("___"), cheia = o === undefined ? "" : completar(f ?? "", o); return { antes, depois: resto.join("___"), meio: o === undefined ? "" : cheia.slice(antes.length, cheia.length - resto.join("___").length) || o }; };
 
   async function escolher(o: string) {
     if (escolha !== null || !atual) return;
     escolha = o;
     const ok = o === certa;
-    const chave = `${atual.p.id}:${atual.item.f}`;
+    const chave = chaveContraste(atual.p, atual.item);
     await registrar({ tipo: "contraste", item: chave, ok, novo: !vistos.has(chave), ...(certeza ? { detalhe: { certeza: true } } : {}) });
     if (certeza) certezas = { n: certezas.n + 1, ok: certezas.ok + (ok ? 1 : 0) };
     vistos.add(chave);
@@ -98,28 +102,28 @@
   {:else if atual}
     <Mesa retorno={escolha !== null ? { estado: escolha === certa ? "certo" : "quase", titulo: escolha === certa ? "Certo" : certeza ? "Você tinha certeza: este vale rever" : `Você marcou ${escolha === "—" ? "nada" : `“${escolha}”`}`, anuncio: escolha === certa ? atual.item.e : `A forma certa é ${certa === "—" ? "nenhuma palavra" : certa}. ${atual.item.e}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
       {#snippet frente()}
-        <p class="v-frase" lang="en">{#each semPista(atual.item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<span class="lacuna"></span>{/if}{/each}</p>
+        <p class="v-frase" lang={lingua.id}><NaLingua t={pedacos(atual.item.f).antes} /><span class="lacuna"></span><NaLingua t={pedacos(atual.item.f).depois} /></p>
         <!-- o nome do ponto não aparece aqui: "for, since e ago" já dizia o que estava em jogo -->
-        {#if pista(atual.item.f)}<p class="v-traducao">{pista(atual.item.f)}</p>{/if}
+        {#if atual.item.pista}<p class="v-traducao">{atual.item.pista}</p>{/if}
         {#if verPt}<p class="v-traducao em-pt" role="status">{atual.item.pt}</p>
         {:else}<button class="v-elo" onclick={() => (verPt = true)}>Em português</button>{/if}
       {/snippet}
       {#snippet verso()}
-        <p class="v-frase" lang="en">{#each semPista(atual.item.f).split("___") as parte, k (k)}{parte}{#if k === 0}<b>{certa === "—" ? "∅" : certa}</b>{/if}{/each}</p>
+        <p class="v-frase" lang={lingua.id}>{#if certa === "—"}<NaLingua t={pedacos(atual.item.f).antes} /><b>∅</b><NaLingua t={pedacos(atual.item.f).depois} />{:else}{@const x = pedacos(atual.item.f, certa)}<NaLingua t={x.antes} /><b><NaLingua t={x.meio} /></b><NaLingua t={x.depois} />{/if}</p>
         <p class="v-traducao">{atual.item.pt}</p>
         <p class="porque">{atual.item.e}</p>
         {#if escolha !== certa}
           <p class="v-credito">{atual.p.regra}</p>
-          <ul class="contraste" lang="en">{#each atual.p.contraste as c (c)}<li>{c}</li>{/each}</ul>
+          <ul class="contraste" lang={lingua.id}>{#each atual.p.contraste as c, n (n)}<li>{#if n}<NaLingua t={c} />{:else}<s><NaLingua t={c} /></s>{/if}</li>{/each}</ul>
         {/if}
       {/snippet}
       {#snippet pe()}
         <div class="v-ops curtas" class:tres={atual.opcoes.length > 2 || atual.opcoes.some((o) => o.length > 11)} role="group" aria-label="Opções">
-          {#each atual.opcoes as o, n (o)}<button lang={o === "—" ? "pt-BR" : "en"} onclick={() => escolher(o)}><kbd>{n + 1}</kbd>{o === "—" ? "nada" : o}</button>{/each}
+          {#each atual.opcoes as o, n (o)}<button lang={o === "—" ? "pt-BR" : lingua.id} onclick={() => escolher(o)}><kbd>{n + 1}</kbd>{o === "—" ? "nada" : o}</button>{/each}
         </div>
         <Certeza bind:certeza semTecla />
       {/snippet}
-      {#snippet depois()}{#if escolha !== null && escolha !== certa}<ExplicarIa frase={atual.item.f} certa={preenchida(atual.item.f, certa)} tentativa={preenchida(atual.item.f, escolha)} />{/if}{/snippet}
+      {#snippet depois()}{#if escolha !== null && escolha !== certa}<ExplicarIa frase={atual.item.f ?? ""} certa={preenchida(atual.item.f, certa)} tentativa={preenchida(atual.item.f, escolha)} />{/if}{/snippet}
     </Mesa>
   {:else}
     <Fim numero="{acertos} de {fila.length}" titulo={acertos === fila.length ? "Tudo certo nesta rodada" : "certas"} certas={acertos} total={fila.length} rever={erradas}>

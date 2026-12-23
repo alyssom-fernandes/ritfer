@@ -5,6 +5,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import { levarAVista } from "./vista";
   import { embaralhar } from "./conteudo";
@@ -58,28 +60,34 @@
     <Mesa retorno={resposta !== null ? { estado: acertou ? "certo" : "quase", titulo: acertou ? "Certo" : "No texto está assim", acao: proximo, rotulo: i + 1 >= perguntas.length ? "Ver o resultado" : "Próxima pergunta" } : null}>
       {#snippet frente()}
         <p class="v-rot">Pergunta {i + 1} de {perguntas.length}</p>
-        {#if atual.tipo === "lacuna"}
-          <p class="v-frase" lang="en">{atual.antes}<span class="lacuna"></span>{atual.depois}</p>
+        {#if atual.tipo === "lida"}
+          <p class="v-frase" lang={atual.naLingua ? lingua.id : undefined}>{atual.q}</p>
+        {:else if atual.tipo === "lacuna"}
+          <p class="v-frase" lang={lingua.id}><NaLingua t={atual.antes} /><span class="lacuna"></span>{atual.depois}</p>
         {:else if atual.tipo === "esta"}
           <p class="v-frase">Qual destas frases está no texto?</p>
         {:else}
-          {#if ordem.length}<ol class="montadas" lang="en">{#each ordem as k (k)}<li><button onclick={() => tirar(k)} title="Tirar esta frase">{atual.frases[k]}</button></li>{/each}</ol>
+          {#if ordem.length}<ol class="montadas" lang={lingua.id}>{#each ordem as k (k)}<li><button onclick={() => tirar(k)} title="Tirar esta frase">{atual.frases[k]}</button></li>{/each}</ol>
           {:else}<p class="v-frase">Ponha as frases na ordem do texto</p>{/if}
         {/if}
       {/snippet}
       {#snippet verso()}
-        {#if atual.tipo === "lacuna"}<p class="v-frase" lang="en">{atual.antes}<b>{atual.certa}</b>{atual.depois}</p>
-        {:else if atual.tipo === "esta"}<p class="v-frase" lang="en">{atual.certa}</p>
-        {:else}<ol class="montadas" lang="en">{#each atual.frases as f (f)}<li>{f}</li>{/each}</ol>{/if}
-        {#if !acertou && atual.tipo !== "ordem"}<p class="v-traducao">Você marcou: <span lang="en">{resposta}</span></p>{/if}
+        {#if atual.tipo === "lida"}<p class="v-frase" lang={atual.naLingua ? lingua.id : undefined}>{atual.certa}</p>
+          {#if atual.prova}<p class="v-traducao">No texto: <span lang={lingua.id}><NaLingua t={atual.prova} /></span></p>{/if}
+        {:else if atual.tipo === "lacuna"}<p class="v-frase" lang={lingua.id}><NaLingua t={atual.antes} /><b>{atual.certa}</b>{atual.depois}</p>
+        {:else if atual.tipo === "esta"}<p class="v-frase" lang={lingua.id}><NaLingua t={atual.certa} /></p>
+        {:else}<ol class="montadas" lang={lingua.id}>{#each atual.frases as f (f)}<li>{f}</li>{/each}</ol>{/if}
+        {#if !acertou && atual.tipo !== "ordem"}<p class="v-traducao">Você marcou: <span lang={atual.tipo === "lida" && !atual.naLingua ? undefined : lingua.id}>{resposta}</span></p>{/if}
       {/snippet}
       {#snippet pe()}
-        {#if atual.tipo === "lacuna"}
-          <div class="v-ops curtas" class:tres={atual.opcoes.length === 3}>{#each atual.opcoes as o (o)}<button lang="en" onclick={() => responder(o)}>{o}</button>{/each}</div>
+        {#if atual.tipo === "lida"}
+          <div class="v-ops">{#each atual.opcoes as o (o)}<button lang={atual.naLingua ? lingua.id : undefined} onclick={() => responder(o)}>{o}</button>{/each}</div>
+        {:else if atual.tipo === "lacuna"}
+          <div class="v-ops curtas" class:tres={atual.opcoes.length === 3}>{#each atual.opcoes as o (o)}<button lang={lingua.id} onclick={() => responder(o)}>{o}</button>{/each}</div>
         {:else if atual.tipo === "esta"}
-          <div class="v-ops">{#each atual.opcoes as o (o)}<button lang="en" onclick={() => responder(o)}>{o}</button>{/each}</div>
+          <div class="v-ops">{#each atual.opcoes as o (o)}<button lang={lingua.id} onclick={() => responder(o)}>{o}</button>{/each}</div>
         {:else}
-          <div class="v-ops">{#each pilha as k (k)}<button lang="en" onclick={() => pegar(k)}>{atual.frases[k]}</button>{/each}</div>
+          <div class="v-ops">{#each pilha as k (k)}<button lang={lingua.id} onclick={() => pegar(k)}>{atual.frases[k]}</button>{/each}</div>
         {/if}
       {/snippet}
     </Mesa>

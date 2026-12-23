@@ -7,6 +7,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import { untrack } from "svelte";
   import { comparar, normalizar, type Op } from "./comparar";
   import { aceitarAviso, avisoAceito, temTranscricao, transcrever } from "./entendeu";
@@ -89,7 +91,7 @@
     {:else}
       {#if esperado}
         <p class="v-rot">A frase</p>
-        <p class="dita" lang="en">
+        <p class="dita" lang={lingua.id}>
           {#if pedacos}
             <!-- o que a máquina ouviu a mais aparece na linha de baixo, no texto dela -->
             {#each pedacos as p, k (k)}
@@ -99,7 +101,7 @@
         </p>
       {/if}
       <p class="v-rot">A máquina entendeu</p>
-      <p class="dita" lang="en">{texto}</p>
+      <p class="dita" lang={lingua.id}><NaLingua t={texto} /></p>
       {#if pedacos?.some((p) => p.perdida)}
         <p class="v-credito"><span class="perdida">Onda</span>: a máquina não reconheceu. Não é nota: ouça a sua gravação nesse ponto.</p>
       {/if}

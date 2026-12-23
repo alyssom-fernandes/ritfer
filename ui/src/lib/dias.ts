@@ -154,5 +154,5 @@ export function textoLembrete(seq: Sequencia, h: Habito): string {
   // cartões já bastam" faria parecer que a sequência pede a meta mínima)
   if (mostra && seq.espera) return `Estude hoje e o dia que faltou não quebra a sequência de ${seq.dias.toLocaleString("pt-BR")} dias.`;
   if (mostra && seq.dias > 0) return `${nDias(seq.dias)}. Hoje, um cartão já conta.`;
-  return `${bastam} Um exercício de inglês também conta.`;
+  return `${bastam} Um exercício de língua também conta.`;
 }

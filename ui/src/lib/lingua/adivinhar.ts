@@ -42,6 +42,13 @@ export function adivinhar(textos: string[]): Id | null {
   return a && a[1] >= 1.5 && a[1] >= (b?.[1] ?? 0) * 1.6 ? (a[0] as Id) : null;
 }
 
+/** Um lado de cartão, num baralho de língua sabida: está nela ou em português? Um pedaço curto que não dá sinal
+ *  nenhum ("casa") fica com a língua do baralho. */
+export function emQualLado(texto: string, l: IdLingua): IdLingua | "pt" {
+  const p = pontos(texto);
+  return (p.pt ?? 0) > (p[l] ?? 0) ? "pt" : l;
+}
+
 /** De que língua é um baralho: a que aparece num dos campos e não é o português. */
 export function linguaDosCampos(cartoes: string[][]): IdLingua | null {
   const n = Math.max(0, ...cartoes.map((c) => c.length));

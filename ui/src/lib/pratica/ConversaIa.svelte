@@ -10,7 +10,10 @@
   import Icone from "../Icone.svelte";
   import { tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { respostaIa, temChaveIa } from "../idioma/ia";
+  import { EM_INGLES, respostaIa, temChaveIa } from "../idioma/ia";
+  import { lingua } from "../lingua/atual.svelte";
+  import TextoLingua from "../lingua/TextoLingua.svelte";
+  import { apoioDaTela } from "../lingua/apoio.svelte";
   import { falarEm, temVozNaLingua } from "./audio";
   import { guardarCandidato, registrar, registrarErro } from "./armazem";
   import { revisar, ROTULOS_PADRAO } from "./regras";
@@ -29,7 +32,7 @@
   const CENAS = ["um café", "a recepção de um hotel", "uma entrevista de emprego", "uma conversa com um colega de trabalho", "pedir informação na rua", "conhecer alguém numa festa", "uma loja de roupas", "o médico"];
   let cena = $state(CENAS[0]);
   let nivel = $state("A2");
-  let msgs = $state<{ quem: "ia" | "eu"; en: string; correcao?: string }[]>([]);
+  let msgs = $state<{ quem: "ia" | "eu"; t: string; correcao?: string }[]>([]);
   let entrada = $state("");
   async function pedir(sistema: string, usuario: string, json = false): Promise<string | null> {
     pensando = true; erro = "";
@@ -37,29 +40,33 @@
     catch (e) { erro = (e as Error).message; return null; }
     finally { pensando = false; }
   }
+  const L = EM_INGLES[lingua.id];
+  /** a frase curta do nível: no japonês, também a formalidade pedida pela cena */
+  const JEITO = `Speak only ${L} at that level, 1-2 short sentences per turn${lingua.id === "ja" ? ", in polite です/ます style, with no romaji" : ""}`;
   async function comecarConversa() {
     msgs = [];
-    const r = await pedir(`You are a friendly native English speaker role-playing ${cena}. The learner is Brazilian, CEFR ${nivel}. Speak only English at that level, 1-2 short sentences per turn, and always end with a question or prompt that keeps the conversation going.`, "Start the conversation.");
-    if (r) { msgs = [{ quem: "ia", en: r }]; if (voz) void falarEm("en", r); }
+    const r = await pedir(`You are a friendly native ${L} speaker role-playing ${cena}. The learner is Brazilian, CEFR ${nivel}. ${JEITO}, and always end with a question or prompt that keeps the conversation going.`, "Start the conversation.");
+    if (r) { msgs = [{ quem: "ia", t: r }]; if (voz) void falarEm(lingua.id, r); }
   }
   async function enviar() {
     const t = entrada.trim();
     if (!t || pensando) return;
     entrada = "";
-    msgs = [...msgs, { quem: "eu", en: t }];
-    for (const a of revisar(t).filter((x) => x.grau === "erro")) await registrarErro(a.padrao, ROTULOS_PADRAO[a.padrao] ?? a.rotulo, { errado: a.trecho, certo: a.sugestao });
-    const historico = msgs.map((m) => `${m.quem === "ia" ? "Partner" : "Learner"}: ${m.en}`).join("\n");
+    msgs = [...msgs, { quem: "eu", t }];
+    // as regras do revisor são do inglês
+    if (lingua.id === "en") for (const a of revisar(t).filter((x) => x.grau === "erro")) await registrarErro(a.padrao, ROTULOS_PADRAO[a.padrao] ?? a.rotulo, { errado: a.trecho, certo: a.sugestao });
+    const historico = msgs.map((m) => `${m.quem === "ia" ? "Partner" : "Learner"}: ${m.t}`).join("\n");
     const r = await pedir(
-      `You are a friendly native English speaker role-playing ${cena}. The learner is Brazilian, CEFR ${nivel}. Reply as JSON: {"reply": "your next turn in English at the learner's level, 1-2 short sentences, ending with a question", "correcao": "if the learner's LAST message has a real error or is very unnatural, explain the fix in Brazilian Portuguese in one short sentence, quoting the corrected English; otherwise empty string"}.`,
+      `You are a friendly native ${L} speaker role-playing ${cena}. The learner is Brazilian, CEFR ${nivel}. Reply as JSON: {"reply": "your next turn in ${L} at the learner's level, 1-2 short sentences, ending with a question", "correcao": "if the learner's LAST message has a real error or is very unnatural, explain the fix in Brazilian Portuguese in one short sentence, quoting the corrected ${L}; otherwise empty string"}.`,
       historico, true);
     if (!r) return;
     try {
       const j = JSON.parse(r) as { reply?: string; correcao?: string };
       if (j.correcao) msgs[msgs.length - 1].correcao = j.correcao;
-      msgs = [...msgs, { quem: "ia", en: j.reply ?? "" }];
+      msgs = [...msgs, { quem: "ia", t: j.reply ?? "" }];
       await registrar({ tipo: "fala", item: `ia:${cena}`, ok: !j.correcao, detalhe: { modo: "ia" } });
-      if (voz && j.reply) void falarEm("en", j.reply);
-    } catch { msgs = [...msgs, { quem: "ia", en: r }]; }
+      if (voz && j.reply) void falarEm(lingua.id, j.reply);
+    } catch { msgs = [...msgs, { quem: "ia", t: r }]; }
     await tick();
     document.querySelector(".chat li:last-child")?.scrollIntoView({ block: "nearest" });
   }
@@ -69,19 +76,19 @@
   let duvida = $state("");
   let resposta = $state("");
   async function perguntar() {
-    const r = await pedir("Você é um professor de inglês para brasileiros. Responda em português do Brasil, com exemplos curtos em inglês, em no máximo 6 frases. Se não tiver certeza, diga.", `Frase: ${frase}\nPergunta: ${duvida || "O que esta frase significa e como ela funciona?"}`);
+    const r = await pedir(`Você é um professor de ${lingua.nome} para brasileiros. Responda em português do Brasil, com exemplos curtos em ${lingua.nome}, em no máximo 6 frases. Se não tiver certeza, diga.`, `Frase: ${frase}\nPergunta: ${duvida || "O que esta frase significa e como ela funciona?"}`);
     if (r) resposta = r;
   }
   async function reescrever() {
-    const r = await pedir("Rewrite the learner's English text in three versions. Use exactly these headings, each on its own line: 'Mais simples:', 'Mais natural:', 'Mais formal:'. After the three versions, add 'Notas:' with up to 3 short bullet points in Brazilian Portuguese about the main changes.", frase);
+    const r = await pedir(`Rewrite the learner's ${L} text in three versions, always in ${L}. Use exactly these headings, each on its own line: 'Mais simples:', 'Mais natural:', 'Mais formal:'. After the three versions, add 'Notas:' with up to 3 short bullet points in Brazilian Portuguese about the main changes.`, frase);
     if (r) resposta = r;
   }
-  let dialogo = $state<{ a: string; en: string; pt: string }[]>([]);
+  let dialogo = $state<{ a: string; t: string; pt: string }[]>([]);
   let guardadas = $state(new Set<string>());
   async function montarDialogo() {
-    const r = await pedir(`Write a short natural dialogue for a Brazilian learner at CEFR ${nivel} about the topic given. Return JSON: {"linhas": [{"a": "A" or "B", "en": "English line", "pt": "tradução em português do Brasil"}]} with 8 to 10 lines.`, duvida || "everyday small talk", true);
+    const r = await pedir(`Write a short natural dialogue in ${L} for a Brazilian learner at CEFR ${nivel} about the topic given. Return JSON: {"linhas": [{"a": "A" or "B", "t": "${L} line", "pt": "tradução em português do Brasil"}]} with 8 to 10 lines.`, duvida || "everyday small talk", true);
     if (!r) return;
-    try { dialogo = (JSON.parse(r) as { linhas: { a: string; en: string; pt: string }[] }).linhas ?? []; } catch { erro = "A IA não devolveu o diálogo no formato esperado. Tente de novo."; }
+    try { dialogo = (JSON.parse(r) as { linhas: { a: string; t: string; pt: string }[] }).linhas ?? []; } catch { erro = "A IA não devolveu o diálogo no formato esperado. Tente de novo."; }
   }
   async function guardarPalavra(w: string, linha: string) {
     await guardarCandidato({ lema: lema(w), forma: w, frase: linha, fonte: "Diálogo da IA" });
@@ -124,22 +131,22 @@
       <ol class="chat" aria-live="polite">
         {#each msgs as m, k (k)}
           <li class={m.quem}>
-            {#if m.quem === "ia" && voz}<button class="v-fala" lang="en" title="Ouvir de novo" onclick={() => falarEm("en", m.en)}>{m.en}</button>{:else}<span class="v-fala" class:minha={m.quem === "eu"} lang="en">{m.en}</span>{/if}
+            {#if m.quem === "ia" && voz}<button class="v-fala" lang={lingua.id} title="Ouvir de novo" onclick={() => falarEm(lingua.id, m.t)}>{m.t}</button>{:else}<span class="v-fala" class:minha={m.quem === "eu"} lang={lingua.id}>{m.t}</span>{/if}
             {#if m.correcao}<span class="nota">{m.correcao}</span>{/if}
           </li>
         {/each}
       </ol>
-      <label class="v-campo"><span>Sua resposta, em inglês</span>
-        <input bind:value={entrada} lang="en" autocomplete="off" enterkeyhint="send" onkeydown={(e) => e.key === "Enter" && enviar()} /></label>
+      <label class="v-campo"><span>Sua resposta, em {lingua.nome}</span>
+        <input bind:value={entrada} lang={lingua.id} autocomplete="off" enterkeyhint="send" onkeydown={(e) => e.key === "Enter" && enviar()} /></label>
       <div class="fazer">
         <button class="v-grande" onclick={enviar} disabled={!entrada.trim() || pensando} aria-busy={pensando}>{#if pensando}<i class="v-vira"></i>Esperando…{:else}Enviar{/if}</button>
         <button class="v-quieto" onclick={() => (msgs = [])} disabled={pensando}>Começar outra conversa</button>
       </div>
     {/if}
   {:else if modo === "pergunta" || modo === "reescrever"}
-    <label class="v-campo"><span>{modo === "pergunta" ? "A frase em inglês" : "O seu texto em inglês"}</span>
-      <textarea class:curto={modo === "pergunta"} bind:value={frase} rows={modo === "pergunta" ? 2 : 6} lang="en"></textarea></label>
-    {#if modo === "pergunta"}<label class="v-campo"><span>Sua pergunta, se tiver uma</span><input bind:value={duvida} placeholder="Por que have been e não was?" /></label>{/if}
+    <label class="v-campo"><span>{modo === "pergunta" ? `A frase em ${lingua.nome}` : `O seu texto em ${lingua.nome}`}</span>
+      <textarea class:curto={modo === "pergunta"} bind:value={frase} rows={modo === "pergunta" ? 2 : 6} lang={lingua.id}></textarea></label>
+    {#if modo === "pergunta"}<label class="v-campo"><span>Sua pergunta, se tiver uma</span><input bind:value={duvida} placeholder={lingua.id === "en" ? "Por que have been e não was?" : "Por que esta palavra e não outra?"} /></label>{/if}
     <button class="v-grande" onclick={modo === "pergunta" ? perguntar : reescrever} disabled={!frase.trim() || pensando} aria-busy={pensando}>{#if pensando}<i class="v-vira"></i>Perguntando…{:else}{modo === "pergunta" ? "Perguntar" : "Reescrever"}{/if}</button>
     {#if resposta}<div class="v-ia"><p class="v-rot">Resposta da IA, que pode errar</p><p class="pre">{resposta}</p></div>{/if}
   {:else}
@@ -152,8 +159,8 @@
         {#each dialogo as l, k (k)}
           <li>
             <span class="quem">{l.a}</span>
-            <span class="dito" lang="en">{#each l.en.split(/(\s+)/) as w, n (n)}{#if /[A-Za-z]/.test(w)}<span class="w" role="button" tabindex="0" class:guardada={guardadas.has(lema(w.replace(/[^A-Za-z'-]/g, "")))} onclick={() => guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)} onkeydown={(e) => e.key === "Enter" && guardarPalavra(w.replace(/[^A-Za-z'-]/g, ""), l.en)}>{w}</span>{:else}{w}{/if}{/each}</span>
-            {#if voz}<button class="ouve" onclick={() => falarEm("en", l.en)} aria-label="Ouvir a fala {k + 1}"><Icone nome="som" tamanho={20} /></button>{/if}
+            <span class="dito" lang={lingua.id}><TextoLingua a={apoioDaTela()} t={l.t} classe={(w) => (guardadas.has(lema(w.t)) ? "guardada" : "")} tocar={(w) => void guardarPalavra(w.t, l.t)} /></span>
+            {#if voz}<button class="ouve" onclick={() => falarEm(lingua.id, l.t)} aria-label="Ouvir a fala {k + 1}"><Icone nome="som" tamanho={20} /></button>{/if}
             <span class="pt">{l.pt}</span>
           </li>
         {/each}
@@ -177,6 +184,5 @@
   .dito { font-size: 18.5px; line-height: 1.5; font-weight: 560; }
   .pt { grid-column: 2; font-size: 15px; color: var(--grafite); }
   .ouve { width: 44px; height: 44px; display: grid; place-items: center; align-self: start; border: 0; background: none; color: var(--grafite); cursor: pointer; }
-  .w { cursor: pointer; }
-  .w.guardada { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+  .dito :global(.guardada) { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 </style>

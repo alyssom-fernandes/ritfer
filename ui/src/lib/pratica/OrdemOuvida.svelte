@@ -1,11 +1,14 @@
 <!--
-  Tocar as palavras que ouviu, na ordem: treina separar as palavras da fala ligada do inglês.
+  Tocar as palavras que ouviu, na ordem: treina separar as palavras da fala ligada.
   É o degrau antes do ditado: as palavras estão ali (mais duas que não estão na frase), e você
   monta a frase na ordem em que ouviu.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
+  import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import Fim from "./Fim.svelte";
@@ -13,7 +16,8 @@
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import { semSom } from "./semSom.svelte";
-  import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
+  import { blocosDe, juntarBlocos } from "../lingua/apoio.svelte";
+  import { ditado, embaralhar, nivelDe, type FraseDitado } from "./conteudo";
   import { eventos, registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
   import { comparar, type Resultado } from "./comparar";
@@ -35,7 +39,7 @@
   let erradas = $state<string[]>([]);
   let vistos = new Set<string>();
 
-  const palavrasDe = (f: string) => f.replace(/[.,!?;:"]/g, "").split(/\s+/).filter(Boolean);
+  const palavrasDe = blocosDe;
 
   onMount(async () => {
     todas = await ditado();
@@ -48,7 +52,7 @@
 
   function comecar(n: number) {
     nivel = n; guardarNivel(n);
-    const doNivel = todas.filter((f) => f.nivel === n);
+    const doNivel = todas.filter((f) => f.nivel === nivelDe(n));
     fila = [...embaralhar(doNivel.filter((f) => !vistos.has(f.id))), ...embaralhar(doNivel.filter((f) => vistos.has(f.id)))].slice(0, 10);
     i = 0; acertos = 0; erradas = [];
     preparar();
@@ -57,12 +61,12 @@
   function preparar() {
     conferido = null; resultado = null; montada = [];
     if (!atual) return;
-    const ws = palavrasDe(atual.en);
+    const ws = palavrasDe(atual.t);
     // duas palavras de outra frase do mesmo nível, que não estão nesta
-    const outras = embaralhar(todas.filter((f) => f.nivel === atual.nivel && f.id !== atual.id)).flatMap((f) => palavrasDe(f.en))
+    const outras = embaralhar(todas.filter((f) => f.nivel === atual.nivel && f.id !== atual.id)).flatMap((f) => palavrasDe(f.t))
       .filter((w) => !ws.map((x) => x.toLowerCase()).includes(w.toLowerCase())).slice(0, 2);
     blocos = embaralhar([...ws, ...outras]).map((w, id) => ({ w, id, usado: false }));
-    void ouvir(audio.ditado(atual.id), atual.en);
+    void ouvirFala(atual.a, atual.t);
   }
   function usar(b: { w: string; id: number; usado: boolean }) {
     if (conferido !== null || b.usado) return;
@@ -78,19 +82,19 @@
   }
   async function conferir() {
     if (!atual || conferido !== null || !montada.length || semSom.motivo) return;
-    const minha = montada.map((m) => m.w).join(" ");
-    const certo = montada.map((m) => m.w.toLowerCase()).join(" ") === palavrasDe(atual.en).map((w) => w.toLowerCase()).join(" ");
+    const minha = juntarBlocos(montada.map((m) => m.w));
+    const certo = montada.map((m) => m.w.toLowerCase()).join(" ") === palavrasDe(atual.t).map((w) => w.toLowerCase()).join(" ");
     // o que faltou, sobrou ou trocou de lugar, palavra a palavra
-    if (!certo) resultado = await comparar(atual.en, minha);
+    if (!certo) resultado = await comparar(atual.t, minha);
     conferido = certo;
-    if (certo) acertos++; else erradas = [...erradas, atual.en];
+    if (certo) acertos++; else erradas = [...erradas, atual.t];
     await registrar({ tipo: "ordem-ouvida", item: atual.id, ok: certo, novo: !vistos.has(atual.id), detalhe: { nivel } });
     vistos.add(atual.id);
   }
   function proximo() { parar(); i++; preparar(); }
   function tecla(e: KeyboardEvent) {
     if (!nivel || !atual) return;
-    if (e.ctrlKey && e.key === " ") { e.preventDefault(); void ouvir(audio.ditado(atual.id), atual.en); return; }
+    if (e.ctrlKey && e.key === " ") { e.preventDefault(); void ouvirFala(atual.a, atual.t); return; }
     if (conferido !== null) return;
     const k = fichaDaTecla(e, blocos.length);
     if (k >= 0) { e.preventDefault(); usar(blocos[k]); }
@@ -116,31 +120,31 @@
       </ul>
     </div>
   {:else if atual}
-    <Mesa retorno={conferido === null ? null : { estado: conferido ? "certo" : "quase", titulo: conferido ? "Frase inteira, na ordem" : "A frase era esta", anuncio: conferido ? "" : `A frase é: ${atual.en}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" }}>
+    <Mesa retorno={conferido === null ? null : { estado: conferido ? "certo" : "quase", titulo: conferido ? "Frase inteira, na ordem" : "A frase era esta", anuncio: conferido ? "" : `A frase é: ${atual.t}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima frase" }}>
       {#snippet frente()}
-        <BotaoOuvir pequeno ontocar={() => ouvir(audio.ditado(atual.id), atual.en)} ondevagar={() => ouvir(audio.ditado(atual.id), atual.en, 0.75)} />
+        <BotaoOuvir pequeno ontocar={() => ouvirFala(atual.a, atual.t)} ondevagar={() => ouvirFala(atual.a, atual.t, 0.75)} />
         <div class="v-montada" aria-label="A frase que você montou" aria-live="polite">
           {#each montada as m, k (m.id)}
-            <button class="v-palavra" onclick={() => tirar(k)} lang="en" title="Tirar da frase">{m.w}</button>
+            <button class="v-palavra" onclick={() => tirar(k)} lang={lingua.id} title="Tirar da frase"><NaLingua t={m.w} /></button>
           {:else}
             <span>Monte aqui a frase que você ouviu</span>
           {/each}
         </div>
       {/snippet}
       {#snippet verso()}
-        {#if resultado}<Correcao ops={resultado.ops} />{:else}<p class="v-frase" lang="en">{atual.en}</p>{/if}
+        {#if resultado}<Correcao ops={resultado.ops} />{:else}<p class="v-frase" lang={lingua.id}><NaLingua t={atual.t} /></p>{/if}
         <p class="v-traducao">{atual.pt}</p>
         {#if resultado}<p class="v-credito">Embaixo de cada palavra, a que você pôs no lugar dela.</p>{/if}
       {/snippet}
       {#snippet pe()}
-        <div class="v-palavras banco" lang="en">
+        <div class="v-palavras banco" lang={lingua.id}>
           {#each blocos as b, n (b.id)}<button class="v-palavra" disabled={b.usado} aria-keyshortcuts={TECLAS[n]} onclick={() => usar(b)}>{b.w}{#if TECLAS[n]}<kbd>{TECLAS[n]}</kbd>{/if}</button>{/each}
         </div>
         <button class="v-grande" onclick={conferir} disabled={!montada.length}>Conferir <kbd>Enter</kbd></button>
       {/snippet}
       {#snippet extra()}
-        <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir</button>
-        <button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en, 0.75)}>Devagar</button>
+        <button class="botao" onclick={() => ouvirFala(atual.a, atual.t)}>Ouvir</button>
+        <button class="botao" onclick={() => ouvirFala(atual.a, atual.t, 0.75)}>Devagar</button>
       {/snippet}
     </Mesa>
   {:else}

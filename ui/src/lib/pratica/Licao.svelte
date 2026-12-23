@@ -7,6 +7,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import Fim from "./Fim.svelte";
   import { onDestroy, onMount } from "svelte";
   import AvisoRascunho from "../AvisoRascunho.svelte";
@@ -15,7 +16,7 @@
   import TocadorFrases from "./TocadorFrases.svelte";
   import PerguntasTexto from "./PerguntasTexto.svelte";
   import { lerArquivo, type Parte } from "./material";
-  import { dividir, perguntasDoTexto, type FraseTexto, type Pergunta } from "./leitura";
+  import { dividir, frasesDoTexto, perguntasDoTexto, type FraseTexto, type Pergunta } from "./leitura";
   import { guardarCandidato, registrar } from "./armazem";
   import { embaralhar } from "./conteudo";
   import { nivelGuardado } from "./nivel";
@@ -165,7 +166,7 @@
     guardadas = new Set([...guardadas, ...escolhidas]);
   }
   async function fazerPerguntas() {
-    const outros = embaralhar((await textos()).filter((t) => t.fonte === "Ritfer")).slice(0, 4).map((t) => dividir(t.texto_en).map((f) => f.t));
+    const outros = embaralhar((await textos()).filter((t) => !t.fonte)).slice(0, 4).map((t) => frasesDoTexto(t).map((f) => f.t));
     resultado = null;
     perguntas = perguntasDoTexto(frases.map((f) => f.t), outros, 5);
   }
@@ -185,8 +186,8 @@
       <p class="v-explica">As palavras novas viram cartões, e o texto ganha perguntas. Nada sai do aparelho.</p>
     </div>
     {#if voltou}<AvisoRascunho texto="O texto que você colou está aqui." ondescartar={() => { guardado.apagar(); colado = ""; voltou = false; }} />{/if}
-    <label class="v-campo"><span>Texto em inglês</span>
-      <textarea bind:value={colado} oninput={() => guardado.guardar(colado.trim() ? colado : null)} rows="8" lang="en" placeholder="Cole aqui, com pelo menos 20 palavras"></textarea></label>
+    <label class="v-campo"><span>Texto em {lingua.nome}</span>
+      <textarea bind:value={colado} oninput={() => guardado.guardar(colado.trim() ? colado : null)} rows="8" lang={lingua.id} placeholder="Cole aqui, com pelo menos 20 palavras"></textarea></label>
     <div class="fazer">
       <button class="v-grande" disabled={curto || montando} aria-busy={montando} onclick={() => abrir({ titulo: "Texto colado", texto: colado.trim(), palavras: colado.trim().split(/\s+/).length })}>{montando ? "Montando…" : "Montar a lição"}</button>
       <label class="v-quieto v-arquivo">Abrir um arquivo (.txt, .srt, EPUB)<input type="file" accept=".txt,.srt,.vtt,.epub,text/plain,application/epub+zip" onchange={abrirArquivo} /></label>
@@ -217,7 +218,7 @@
       <h2>{novas.length ? `${novas.length} ${novas.length === 1 ? "palavra nova" : "palavras novas"}` : "Nenhuma palavra nova"}</h2>
       {#if novas.length}
         <p class="v-traducao">Das mais comuns para as mais raras. Escolha as que viram cartão.</p>
-        <div class="v-fichas" role="group" aria-label="Palavras novas" lang="en">
+        <div class="v-fichas" role="group" aria-label="Palavras novas" lang={lingua.id}>
           {#each novas.slice(0, 40) as n (n.lema)}<button aria-pressed={escolhidas.has(n.lema)} title={guardadas.has(n.lema) ? "Já guardada" : undefined} onclick={() => alternar(n.lema)}>{n.lema}</button>{/each}
         </div>
         <div class="fazer">
@@ -228,8 +229,8 @@
       {#if previa}
         <div class="previa" bind:this={caixaPrevia}>
           <h3>{previa.length === 1 ? "O cartão" : `Os ${previa.length} cartões`}, com a frase do seu texto</h3>
-          <ul>{#each previa as n (n.lema)}<li><span lang="en">{@html n.frente}</span><em>{n.pt}</em></li>{/each}</ul>
-          {#if semSentido.length}<p class="v-traducao">Sem tradução no dicionário, ficam de fora: <span lang="en">{semSentido.join(", ")}</span>.</p>{/if}
+          <ul>{#each previa as n (n.lema)}<li><span lang={lingua.id}>{@html n.frente}</span><em>{n.pt}</em></li>{/each}</ul>
+          {#if semSentido.length}<p class="v-traducao">Sem tradução no dicionário, ficam de fora: <span lang={lingua.id}>{semSentido.join(", ")}</span>.</p>{/if}
           <button class="v-grande" onclick={criar} disabled={ocupado || !previa.length}>{ocupado ? "Criando…" : previa.length === 1 ? "Criar" : `Criar os ${previa.length}`}</button>
           <button class="v-quieto" onclick={() => (previa = null)} disabled={ocupado}>Cancelar</button>
         </div>

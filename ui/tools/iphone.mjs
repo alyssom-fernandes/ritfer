@@ -18,6 +18,8 @@ const iphones = Object.entries(lista).filter(([s]) => s.includes("iOS")).sort(([
 const ap = iphones.find((d) => d.name === APARELHO) ?? iphones.find((d) => /^iPhone 1[67]$/.test(d.name)) ?? iphones[0];
 console.log("aparelho:", ap.name, ap.sistema);
 execFileSync("xcrun", ["simctl", "bootstatus", ap.udid, "-b"], { stdio: "ignore", timeout: 600000 });
+// a janela do simulador já aberta: a sessão desiste em 30 s se ela ainda estiver abrindo (visto no GitHub em 23/12/2026)
+try { execFileSync("open", ["-a", "Simulator", "--args", "-CurrentDeviceUDID", ap.udid], { stdio: "ignore", timeout: 240000 }); } catch (e) { console.log("abrir o simulador antes:", String(e.message).split("\n")[0]); }
 // o Safari aberto antes: a primeira partida dele no simulador é lenta
 try { execFileSync("xcrun", ["simctl", "openurl", ap.udid, URL0], { stdio: "ignore", timeout: 240000 }); } catch (e) { console.log("abrir o Safari antes:", String(e.message).split("\n")[0]); }
 const t0 = Date.now(), seg = () => `${Math.round((Date.now() - t0) / 1000)} s`;
@@ -34,7 +36,14 @@ console.log("safaridriver pronto em", seg());
 let falhas = 0, s;
 const item = async (nome, fn) => { try { const r = await fn(); console.log(`ok     ${nome}${r ? `: ${r}` : ""}`); } catch (e) { falhas++; console.log(`FALHOU ${nome}: ${String(e.message ?? e).split("\n")[0].slice(0, 260)}`); } };
 try {
-  s = (await req("POST", "/session", { capabilities: { alwaysMatch: { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": ap.udid } } })).sessionId;
+  for (let vez = 1; !s; vez++) {
+    try { s = (await req("POST", "/session", { capabilities: { alwaysMatch: { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceUDID": ap.udid } } })).sessionId; }
+    catch (e) {
+      // só a máquina lenta ganha outra vez; qualquer outra recusa é falha
+      if (vez === 4 || !/timed out|Booting/i.test(String(e.message))) throw e;
+      console.log(`sessão, tentativa ${vez}: ${String(e.message).slice(0, 160)}`); await esperar(25000);
+    }
+  }
   console.log("sessão aberta em", seg());
   const S = `/session/${s}`;
   const js = (f, ...args) => req("POST", `${S}/execute/sync`, { script: `return (${f}).apply(null, arguments)`, args });

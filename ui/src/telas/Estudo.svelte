@@ -38,6 +38,9 @@
   import { lerBotoes, notaDoEspaco, prefLocal, visiveis } from "../lib/botoes";
   import { aceitasDe, explicar } from "../lib/idioma/producao";
   import { aparelho, prepararLemas } from "../lib/idioma/conhecidas";
+  import { linguaDe } from "../lib/lingua/baralhos";
+  import { emQualLado } from "../lib/lingua/adivinhar";
+  import { ehLingua, LINGUAS, type IdLingua } from "../lib/lingua/linguas";
   import { lerDias, nDias, sequenciaDe } from "../lib/dias";
   import { lerHabito } from "../lib/habito";
   import { MARCOS_SEQUENCIA, tituloDe } from "../lib/sequencia";
@@ -387,9 +390,20 @@
     const parte = lado === "frente" ? html : parteDaResposta(verso);
     const voz = lado === "frente" ? prefVoz.pergunta : prefVoz.resposta;
     if (!prefVoz.automatica || !voz || sons(parte).length) return itens;
-    const texto = textoFalado(parte);
-    return texto ? [...itens, { fala: { texto, voz }, pos: html.length }] : itens;
+    const texto = textoFalado(parte), l = linguaDoCartao;
+    // com a língua do baralho sabida, cada lado sai na voz da língua em que está escrito
+    const lang = l && (emQualLado(texto, l) === l ? LINGUAS[l].vozes[0] : "pt-BR");
+    return texto ? [...itens, { fala: { texto, voz, ...(lang ? { lang } : {}) }, pos: html.length }] : itens;
   }
+  /** a língua do baralho do cartão; nula em outra matéria e na dúvida */
+  let linguaDoCartao = $state<IdLingua | null>(null);
+  $effect(() => {
+    const id = cartao?.baralho;
+    if (id === undefined) { linguaDoCartao = null; return; }
+    let vale = true;
+    void linguaDe([id]).then((m) => { const d = m.get(id); if (vale) linguaDoCartao = ehLingua(d) ? d : null; }).catch(() => {});
+    return () => { vale = false; };
+  });
   // As opções de áudio do baralho (Opções > Áudio, as do Anki). Sem elas (núcleo antigo), o padrão
   // do Anki: toca sozinho e, ao repetir no verso, repete também a pergunta.
   // "Não tocar sozinho" vale também para a leitura automática do app: no Anki, o {{tts}} segue a mesma opção.
@@ -464,7 +478,7 @@
         if (digitado) {
           const aceitas = aceitasDe(c.frente);
           const ex = aceitas.length
-            ? explicar(digitado, aceitas, (c.frente.match(/<i>\(([^)<]+)\)<\/i>/) ?? [, ""])[1])
+            ? explicar(digitado, aceitas, (c.frente.match(/<i>\(([^)<]+)\)<\/i>/) ?? [, ""])[1], linguaDoCartao ?? "en")
             : null;
           explicacao = ex?.mensagem ?? "";
           conferencia = r.certo || ex?.certo || igual.certo

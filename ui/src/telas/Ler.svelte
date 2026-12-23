@@ -6,6 +6,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lib/lingua/atual.svelte";
+  import NaLingua from "../lib/lingua/NaLingua.svelte";
   import { onMount, tick, untrack } from "svelte";
   import Fabrica from "../lib/idioma/Fabrica.svelte";
   import Semente from "../lib/idioma/Semente.svelte";
@@ -19,14 +21,22 @@
   import { imersao } from "../lib/imersao.svelte";
   import Dica from "../lib/Dica.svelte";
   import { appConhece, CONHECIDOS, cobertura, conhecimento, lema, marcar, recalcular, testeFeito, type Conhecimento, type EstadoPalavra } from "../lib/idioma/conhecidas";
-  import { dicionario, formas, frequencia, textos, tokens, type Texto, type Verbete } from "../lib/idioma/pacote";
+  import { dicionario, formas, frequencia, textos, type Texto, type Verbete } from "../lib/idioma/pacote";
+  import { apoioDaTela } from "../lib/lingua/apoio.svelte";
+  import { nomeDaClasse } from "../lib/lingua/classes";
+  import { achar } from "../lib/lingua/conteudo";
+  import { mp3DaFala } from "../lib/lingua/som";
+  import type { Token } from "../lib/lingua/texto";
+  import TextoLingua from "../lib/lingua/TextoLingua.svelte";
+  import { ouvirFala } from "../lib/lingua/tocador";
   import TocadorFrases from "../lib/pratica/TocadorFrases.svelte";
+  import { EM_INGLES } from "../lib/idioma/ia";
   import ExplicarIa from "../lib/pratica/ExplicarIa.svelte";
-  import { dividir, etiquetaDoTema, frasesDoTexto, type FraseTexto } from "../lib/pratica/leitura";
+  import { corridoDe, dividir, etiquetaDoTema, frasesDoTexto, type FraseTexto } from "../lib/pratica/leitura";
   import { guardarCandidato, cronometro } from "../lib/pratica/armazem";
   import { destacar } from "../lib/pratica/destaques";
-  import { ouvir as ouvirPratica, parar as pararAudio } from "../lib/pratica/audio";
-  import { camposIdioma, frenteHtml, usarNotaIdioma, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
+  import { parar as pararAudio } from "../lib/pratica/audio";
+  import { adivinharSignificado, camposIdioma, frenteHtml, usarNotaIdioma, versoHtml, type Rascunho } from "../lib/idioma/fabrica";
   import { nucleo, type Baralho } from "../lib/nucleo";
   import { camada } from "../lib/voltar";
   import { rascunho } from "../lib/rascunho";
@@ -55,34 +65,36 @@
       onrecebido?.();
     }
     try {
-      [k, lista] = await Promise.all([conhecimento(), textos()]);
+      [k, lista, postos] = await Promise.all([conhecimento(), textos(), frequencia()]);
       // a volta de um exercício que saiu do leitor: o mesmo texto aberto de novo
       const t = abrirTexto ? lista.find((x) => x.id === abrirTexto) : undefined;
       if (t) abrir(t);
       carregado = true;
     } catch (e) {
-      erro = `Não consegui carregar o pacote de inglês: ${(e as Error).message}`;
+      erro = `Não consegui abrir os textos de ${lingua.nome}: ${(e as Error).message}`;
     }
   });
 
   // ---------------------------------------------------------------- biblioteca
   // a biblioteca abre no nível do objetivo (Ajustes), quando houver
-  let nivel = $state(lerObjetivo()?.nivel ?? "todos");
+  let nivel = $state<string>(lerObjetivo()?.nivel?.slice(0, 2) ?? "todos");
   let fonte = $state("todas");
   let busca = $state("");
   let filtrando = $state(false);
   let pagina = $state(1);
-  const FONTES: Record<string, (t: Texto) => boolean> = {
-    todas: () => true,
-    ritfer: (t) => t.fonte === "Ritfer",
-    historias: (t) => t.fonte.startsWith("StoryWeaver") || t.fonte === "African Storybook",
-    voa: (t) => t.fonte.startsWith("VOA"),
+  const FONTES: Record<string, { nome: string; e: (t: Texto) => boolean }> = {
+    todas: { nome: "Todos os tipos", e: () => true },
+    ritfer: { nome: "Dia a dia", e: (t) => !t.fonte },
+    historias: { nome: "Histórias", e: (t) => /^(StoryWeaver|African Storybook)/.test(t.fonte ?? "") },
+    voa: { nome: "Notícias simples", e: (t) => (t.fonte ?? "").startsWith("VOA") },
   };
+  /** só os tipos que a língua tem */
+  const tipos = $derived(Object.entries(FONTES).filter(([, f]) => lista.some(f.e)));
   let ordem = $state<"facil" | "nivel">("facil");
   // a cobertura de cada texto, calculada uma vez por conhecimento (para ordenar e mostrar)
-  const coberturas = $derived(k ? new Map(lista.map((t) => [t.id, cobertura(t.texto_en, k!).pct])) : new Map<string, number>());
-  const NIVEIS = ["A1", "A2", "B1", "B2+"];
-  const NOME_NIVEL: Record<string, string> = { A1: "iniciante", A2: "básico", B1: "intermediário", "B2+": "avançado" };
+  const coberturas = $derived(k ? new Map(lista.map((t) => [t.id, cobertura(corridoDe(t), k!).pct])) : new Map<string, number>());
+  const NIVEIS = ["A1", "A2", "B1", "B2"];
+  const NOME_NIVEL: Record<string, string> = { A1: "iniciante", A2: "básico", B1: "intermediário", B2: "avançado" };
   const nivelDito = (n: string) => (NOME_NIVEL[n] ? `${n} (${NOME_NIVEL[n]})` : n);
   /** sem o teste e sem cartões que bastem, "17% conhecido" fala do app, não da pessoa: vale o nível */
   const conhece = $derived(!!k && appConhece(k));
@@ -101,10 +113,10 @@
   });
   const porNivel = (a: Texto, b: Texto) => NIVEIS.indexOf(a.nivel) - NIVEIS.indexOf(b.nivel);
   /** do mais fácil ao mais difícil: pelo que a pessoa conhece ou, sem saber isso, pelo nível e tamanho */
-  const maisFacil = (a: Texto, b: Texto) => conhece ? (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) : porNivel(a, b) || a.num_palavras - b.num_palavras;
+  const maisFacil = (a: Texto, b: Texto) => conhece ? (coberturas.get(b.id) ?? 0) - (coberturas.get(a.id) ?? 0) : porNivel(a, b) || a.n - b.n;
   const filtrados = $derived(lista.filter((t) =>
-    (nivel === "todos" || t.nivel === nivel) && FONTES[fonte](t) &&
-    (!busca.trim() || `${t.titulo} ${t.tema ?? ""} ${t.situacao ?? ""}`.toLowerCase().includes(busca.trim().toLowerCase())))
+    (nivel === "todos" || t.nivel === nivel) && FONTES[fonte].e(t) &&
+    (!busca.trim() || `${t.titulo} ${t.titulo_pt} ${t.tema ?? ""}`.toLowerCase().includes(busca.trim().toLowerCase())))
     .sort((a, b) => ordem === "facil" ? maisFacil(a, b) : porNivel(a, b) || a.titulo.localeCompare(b.titulo)));
   const visiveis = $derived(filtrados.slice(0, pagina * 24));
   $effect(() => { void nivel; void fonte; void busca; pagina = 1; });
@@ -119,7 +131,9 @@
   });
   /** as primeiras palavras do texto, para o cartão mostrar o que se vai ler */
   const comeco = (t: string) => { const l = t.replace(/\s+/g, " ").trim(); return l.length <= 110 ? l : `${l.slice(0, 110).replace(/\s+\S*$/, "")}…`; };
-  const minutosDe = (t: Texto) => Math.max(1, Math.round(t.num_palavras / 120));
+  /** 120 palavras por minuto; em japonês, 250 letras */
+  const minutosDe = (t: Texto) => Math.max(1, Math.round(t.n / (lingua.id === "ja" ? 250 : 120)));
+  const tamanhoDe = (t: Texto) => `${t.n.toLocaleString("pt-BR")} ${lingua.id === "ja" ? "letras" : "palavras"}`;
   // o texto aberto ganha a tela: as barras saem, e o tocador e a palavra ficam embaixo
   let ajustando = $state(false);
   let maisPalavra = $state(false);
@@ -142,13 +156,17 @@
     avisoDispensado = true;
     try { localStorage.setItem("ritfer:aviso-nivel", "1"); } catch { /* vale só agora */ }
   }
-  /** as palavras mais comuns do inglês continuam tocáveis, mas sem o sublinhado de "nova":
+  /** as palavras mais comuns continuam tocáveis, mas sem o sublinhado de "nova":
    *  sublinhar tudo é o mesmo que não sublinhar nada */
   const COMUNS = new Set("a an the i you he she it we they me him her us them my your his its our their this that these those is are was were be been am do does did have has had will would can could shall should may might must to of in on at by for with from up down out over into about as and or but so if not no yes there here then than when where what who which how why all some any one two very too also just only even lot lots much many more most get got go went come came see saw say said make made take took know think want like look".split(" "));
 
+  /** nas outras línguas, as 120 primeiras da lista de frequência */
+  let postos = $state.raw<Map<string, number>>(new Map());
+  const comum = (w: string) => (lingua.id === "en" ? COMUNS.has(w) : (postos.get(w) ?? 1e9) <= 120);
+
   // ---------------------------------------------------------------- leitor
   let destacadas = $state(new Set<string>());
-  let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; formas: string[]; frase: number | null; pos: number } | null>(null);
+  let escolhida = $state<{ w: string; lema: string; verbete: Verbete | null; /** outras palavras com a mesma grafia */ tambem: { chave: string; verbete: Verbete }[]; formas: string[]; frase: number | null; pos: number } | null>(null);
   const temPalavra = $derived(vista.nome === "leitor" && !!escolhida);
   $effect(() => (temPalavra ? camada(() => (escolhida = null)) : undefined));
   let separadas = $state<string[]>([]);
@@ -167,25 +185,25 @@
   async function formasDe(l: string): Promise<string[]> {
     if (!formasDoLema) {
       formasDoLema = new Map();
-      for (const [forma, base] of Object.entries(await formas())) {
-        const lista = formasDoLema.get(base) ?? [];
-        lista.push(forma);
-        formasDoLema.set(base, lista);
-      }
+      for (const [forma, bases] of Object.entries(await formas())) for (const base of [bases].flat()) (formasDoLema.get(base) ?? formasDoLema.set(base, []).get(base)!).push(forma);
     }
     // só as formas que aparecem na lista de frequência: tira as raras ou erradas do dicionário (goed)
     const freq = await frequencia();
     const lista = (formasDoLema.get(l) ?? []).filter((x) => x !== l && freq.has(x));
     return [l, ...lista.sort((a, b) => a.length - b.length)].slice(0, 6);
   }
-  async function tocarPalavra(w: string, frase: number | null = null, el: HTMLElement | null = null, pos = -1) {
-    const l = lema(w);
-    const d = await dicionario();
-    escolhida = { w, lema: l, verbete: d[l] ?? d[w.toLowerCase()] ?? null, formas: await formasDe(l), frase, pos };
+  const lemaDe = (tk: Token) => tk.lema ?? lema(tk.t);
+  async function tocarPalavra(tk: Token, frase: number | null = null, el: HTMLElement | null = null, pos = -1) {
+    const w = tk.t, l = lemaDe(tk), [d, fs] = await Promise.all([dicionario(), formas()]);
+    // a forma de dicionário já vem escolhida pela frase ("she saw" é "see"); as outras leituras ficam em "também"
+    const a = achar(d, fs, w, l);
+    escolhida = { w, lema: l, verbete: a?.verbete ?? d[l] ?? d[w.toLowerCase()] ?? null, tambem: a?.tambem ?? [], formas: await formasDe(l), frase, pos };
     tocada = el;
     void manterAVista();
   }
-  /** a definição em inglês fica à vista sem tradução ou em texto de B1 para cima; senão, em "Mais sobre a palavra" */
+  /** a definição, que é em inglês, só ajuda quem estuda inglês; nas outras línguas ela aparece quando falta a tradução */
+  const definicaoDe = (s: Verbete["sentidos"][number] | undefined) => (s && (lingua.id === "en" || !s.pt.length) ? s.defs?.[0] ?? "" : "");
+  /** ela fica à vista sem tradução ou em texto de B1 para cima; senão, em "Mais sobre a palavra" */
   const defAVista = $derived(!escolhida?.verbete?.sentidos[0]?.pt.length || (vista.nome === "leitor" && !["A1", "A2"].includes(vista.texto.nivel)));
   let tocada: HTMLElement | null = null;
   /** A palavra tocada nunca sai da tela. No celular o painel ocupa a parte de baixo: a linha sobe
@@ -219,7 +237,7 @@
     no.addEventListener("click", aoTocar);
     return { destroy: () => no.removeEventListener("click", aoTocar) };
   }
-  function ouvir(texto: string) { void ouvirPratica(null, texto); }
+  function ouvir(texto: string) { void ouvirFala(undefined, texto); }
   // o cartão com um toque: a frase do próprio texto, a palavra em negrito, o significado do
   // dicionário (nível 2) e o áudio da frase, quando o texto tem; vai para o baralho da fábrica
   /** palavra -> o aviso de quando o cartão dela aparece */
@@ -243,15 +261,17 @@
     criandoJa = true;
     avisoCartao = "";
     try {
+      const destaque = fr.pt ? adivinharSignificado(fr.pt, escolhida.verbete) : -1;
       const r: Rascunho = {
-        alvo: escolhida.lema, forma: escolhida.w, destaquePt: [], nivel: 2, sentido: 0,
-        frase: { en: fr.t, pt: "", enId: "leitor", enAutor: "", ptId: "", ptAutor: "" },
-        definicao: sentido.defs[0] ?? "", significados: sentido.pt.slice(0, 3).join(" / "), ipa: escolhida.verbete?.ipa ?? "",
+        alvo: escolhida.lema, forma: escolhida.w, destaquePt: destaque >= 0 ? [destaque] : [], nivel: 2, sentido: 0,
+        frase: { t: fr.t, pt: fr.pt ?? "", id: "leitor", autor: "", ptId: "", ptAutor: "", nativo: true },
+        definicao: definicaoDe(sentido), significados: sentido.pt.slice(0, 3).join(" / "), ipa: escolhida.verbete?.ipa ?? "",
       };
       let som: string | undefined;
-      if (fr.url) {
+      const mp3 = await mp3DaFala(lingua.id, fr.a).catch(() => null);
+      if (mp3) {
         try {
-          const bytes = new Uint8Array(await (await fetch(fr.url)).arrayBuffer());
+          const bytes = new Uint8Array(await mp3.arrayBuffer());
           let bin = "";
           for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
           const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(fr.t));
@@ -292,7 +312,7 @@
     try { localStorage.setItem(CHAVE_LEITURA, JSON.stringify(prefLeitura)); } catch { /* vale só agora */ }
   }
   // textos lidos (abertos por 20 s ou mais), para as séries do mesmo tema; ficam neste aparelho
-  const CHAVE_LIDOS = "ritfer:textos-lidos";
+  const CHAVE_LIDOS = "ritfer:textos-lidos" + (lingua.id === "en" ? "" : `-${lingua.id}`);
   let lidos = $state(new Set<string>((() => { try { return JSON.parse(localStorage.getItem(CHAVE_LIDOS) ?? "[]") as string[]; } catch { return []; } })()));
   function marcarLido(id: string) {
     if (lidos.has(id)) return;
@@ -308,7 +328,7 @@
     const marca = setTimeout(() => {
       marcarLido(id);
       // marcos reais: o primeiro texto lido com 95% ou mais das palavras conhecidas; uma série completa
-      const c = k ? cobertura(texto.texto_en, k) : null;
+      const c = k ? cobertura(corridoDe(texto), k) : null;
       if (c && c.pct >= 95) registrarMarco("texto-95", `Primeiro texto lido com 95% das palavras conhecidas: ${texto.titulo}`);
       const sr = serie(texto);
       if (sr && sr.lidos >= sr.total) registrarMarco(`serie:${texto.tema}`, `Série completa: ${texto.tema}`);
@@ -332,12 +352,16 @@
     if (vista.nome === "leitor" && vista.texto.tema) temaDasSeparadas = vista.texto.tema;
     separadas = separadas.includes(l) ? separadas.filter((x) => x !== l) : [...separadas, l];
   }
+  const estadoDe = (tk: Token): EstadoPalavra => k?.estados.get(lemaDe(tk)) ?? "nova";
+  function classeDe(tk: Token, atual: boolean): string {
+    const e = estadoDe(tk);
+    return `${e === "nova" && comum(tk.t.toLowerCase()) ? "comum" : e}${separadas.includes(lemaDe(tk)) ? " separada" : ""}${atual ? " atual" : ""}`;
+  }
   const ROTULO: Record<EstadoPalavra, string> = {
     aprendida: "Você já aprendeu esta palavra num cartão", estudando: "Está num cartão que você estuda",
     sei: "Você marcou que já sabe", vista: "Aparece nos seus cartões", suposta: "Está entre as mais comuns que o teste indicou",
     nova: "Palavra nova para você",
   };
-  function paragrafos(t: string) { return t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean); }
 
   // ---------------------------------------------------------------- colar
   let colado = $state("");
@@ -359,11 +383,9 @@
     abrirColado(r.texto, "Texto colado", r.aviso);
   }
   function abrirColado(texto: string, titulo: string, aviso = "") {
-    abrir({
-      id: "colado", fonte: titulo, licenca: "", creditos: [], url: null, titulo, nivel: "?",
-      nivel_estimado: "?", tema: null, situacao: null, texto_en: texto, texto_pt: null, palavras_chave: [], audio_mp3: null,
-      num_palavras: texto.split(/\s+/).length,
-    });
+    const paragrafos: Texto["paragrafos"] = [];
+    for (const f of dividir(texto)) (paragrafos[f.p] ??= { f: [] }).f.push([f.t, ""]);
+    abrir({ id: "colado", titulo, titulo_pt: "", nivel: "?" as Texto["nivel"], tema: "", capacidade: "", genero: "", paragrafos, palavras: [], perguntas: [], n: lingua.id === "ja" ? texto.replace(/\s/g, "").length : texto.split(/\s+/).length });
     avisoEntrada = aviso;
   }
   /** "Colar e ler": a área de transferência direto no leitor, num toque. O Safari mostra o balão
@@ -375,7 +397,7 @@
       const bruto = await navigator.clipboard.readText();
       const r = prepararTexto(bruto);
       if (r.texto) abrirColado(r.texto, "Texto colado", r.aviso);
-      else { colado = ""; avisoEntrada = "A área de transferência está sem texto. Copie um texto em inglês e cole abaixo."; vista = { nome: "colar" }; }
+      else { colado = ""; avisoEntrada = "A área de transferência está sem texto. Copie um texto e cole abaixo."; vista = { nome: "colar" }; }
     } catch {
       avisoEntrada = "";
       vista = { nome: "colar" };
@@ -389,7 +411,7 @@
     const mesmos = lista.filter((x) => x.id !== t.id && x.tema === t.tema && x.fonte === t.fonte);
     if (!mesmos.length) return null;
     // os ainda não lidos primeiro; entre eles, o mais fácil
-    return [...mesmos].sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || maisFacil(a, b) || a.num_palavras - b.num_palavras)[0];
+    return [...mesmos].sort((a, b) => Number(lidos.has(a.id)) - Number(lidos.has(b.id)) || maisFacil(a, b) || a.n - b.n)[0];
   }
   /** o que ler depois: o mesmo tema ou, sem tema, o mais fácil ainda não lido do mesmo nível */
   const proximo = $derived.by(() => {
@@ -410,8 +432,7 @@
     if (vista.nome === "biblioteca") alturaLista = scrollY;
     terminou = false; criadasAqui = 0; avisoCartao = "";
     vista = { nome: "leitor", texto: t }; escolhida = null; avisoEntrada = ""; mostrarTraducao = false; fraseAtual = -1; scrollTo(0, 0);
-    frasesLeitor = dividir(t.texto_en).map((f) => ({ ...f, url: null }));
-    if (t.fonte === "Ritfer") void frasesDoTexto(t).then((fs) => { if (vista.nome === "leitor" && vista.texto.id === t.id) frasesLeitor = fs; });
+    frasesLeitor = frasesDoTexto(t);
   }
 </script>
 
@@ -419,11 +440,11 @@
   {#if erro}
     <p class="v-erro" role="alert">{erro}</p>
   {:else if vista.nome === "biblioteca"}
-    <h2 class="so-leitor">Ler em inglês</h2>
+    <h2 class="so-leitor">Ler em {lingua.nome}</h2>
     {#if !carregado}<p class="v-apoio" aria-busy="true">Carregando os textos…</p>{:else}
     {#if teste}
       <!-- o resultado do teste fica: quantas palavras, que texto combina e como refazer -->
-      <p class="resultado"><span>{teste.faixa ? `Você conhece cerca de ${teste.faixa.toLocaleString("pt-BR")} palavras em inglês.` : "Você está começando."} Textos {combina} combinam com você.</span>
+      <p class="resultado"><span>{teste.faixa ? `Você conhece cerca de ${teste.faixa.toLocaleString("pt-BR")} palavras em ${lingua.nome}.` : "Você está começando."} Textos {combina} combinam com você.</span>
         <button class="v-elo" onclick={() => (vista = { nome: "semente" })}>Refazer</button></p>
     {/if}
     {#if nadaAlcancavel}
@@ -434,19 +455,19 @@
           <button class="v-quieto" onclick={dispensarAviso}>Agora não</button></div>
       </div>
     {:else if sugerido}
-      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><q lang="en">{comeco(sugerido.texto_en)}</q><span>{conhece ? `${Math.round(coberturaDe(sugerido) ?? 0)}% conhecido` : `Nível ${nivelDito(sugerido.nivel)}`}, {minutosDe(sugerido)} min{sugerido.fonte === "Ritfer" || sugerido.audio_mp3 ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>
+      <button class="v-destaque" onclick={() => abrir(sugerido)}><strong>{sugerido.titulo}</strong><q lang={lingua.id}><NaLingua t={comeco(corridoDe(sugerido))} /></q><span>{conhece ? `${Math.round(coberturaDe(sugerido) ?? 0)}% conhecido` : `Nível ${nivelDito(sugerido.nivel)}`}, {minutosDe(sugerido)} min{!sugerido.fonte || sugerido.audio ? ", com áudio" : ""}</span><b class="ir">Ler</b></button>
     {/if}
 
     <div class="v-niveis" role="radiogroup" aria-label="Nível">
-      {#each ["todos", "A1", "A2", "B1", "B2+"] as n (n)}
-        <button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)} title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2+" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}</button>
+      {#each ["todos", ...NIVEIS] as n (n)}
+        <button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)} title={n === "A1" ? "Iniciante" : n === "A2" ? "Básico" : n === "B1" ? "Intermediário" : n === "B2" ? "Avançado" : "Todos os níveis"}>{n === "todos" ? "Todos" : n}</button>
       {/each}
     </div>
     <div class="procura"><input class="v-busca" type="search" bind:value={busca} placeholder="Buscar tema ou título" aria-label="Buscar por tema ou título" autocomplete="off" />
       <button class="v-elo" onclick={() => (filtrando = !filtrando)} aria-expanded={filtrando}>Filtrar{fonte !== "todas" || ordem !== "facil" ? " (1)" : ""}</button></div>
     {#if filtrando}<div class="dois">
       <label class="v-campo"><span class="so-leitor">Tipo de texto</span><select bind:value={fonte}>
-        <option value="todas">Todos os tipos</option><option value="ritfer">Dia a dia</option><option value="historias">Histórias</option><option value="voa">Notícias simples</option>
+        {#each tipos as [id, f] (id)}<option value={id}>{f.nome}</option>{/each}
       </select></label>
       <label class="v-campo"><span class="so-leitor">Ordem</span><select bind:value={ordem}><option value="facil">Mais fáceis</option><option value="nivel">Por nível</option></select></label>
     </div>{/if}
@@ -454,7 +475,7 @@
     <ul class="v-linhas textos">
       {#each visiveis as t (t.id)}
         {@const pct = coberturaDe(t)}
-        <li><button class="texto" onclick={() => abrir(t)}><span>{t.titulo}<em>{nivelDito(t.nivel)}, {t.num_palavras} palavras{t.fonte === "Ritfer" && t.tema ? `, ${t.tema}` : ""}{lidos.has(t.id) ? ". Lido" : ""}</em></span>{#if conhece && pct !== null}<small>{Math.round(pct)}% conhecido</small>{/if}</button></li>
+        <li><button class="texto" onclick={() => abrir(t)}><span>{t.titulo}<em>{t.titulo_pt ? `${t.titulo_pt}${/[.!?…]$/.test(t.titulo_pt) ? "" : "."} ` : ""}{nivelDito(t.nivel)}, {tamanhoDe(t)}{!t.fonte && t.tema ? `, ${t.tema}` : ""}{lidos.has(t.id) ? ". Lido" : ""}</em></span>{#if conhece && pct !== null}<small>{Math.round(pct)}% conhecido</small>{/if}</button></li>
       {/each}
     </ul>
     {#if !filtrados.length}<p class="v-apoio">Nenhum texto com esse filtro.</p>{/if}
@@ -464,7 +485,7 @@
     <ul class="v-linhas">
       <li><button onclick={colarELer} disabled={colando}><span>Colar e ler um texto seu<em>O texto fica só neste aparelho</em></span><Icone nome="seta" tamanho={18} /></button></li>
       <li><button onclick={() => (vista = { nome: "palavras" })}><span>Palavras do dia<em>{listaGuardada()?.map((p) => p.lema).join(", ") || "As mais comuns que você ainda não sabe"}</em></span><Icone nome="seta" tamanho={18} /></button></li>
-      <li><button onclick={() => (vista = { nome: "producao" })}><span>Treinar verbos<em>Do português para o inglês</em></span><Icone nome="seta" tamanho={18} /></button></li>
+      <li><button onclick={() => (vista = { nome: "producao" })}><span>Treinar verbos<em>Do português para o {lingua.nome}</em></span><Icone nome="seta" tamanho={18} /></button></li>
       <li><button onclick={() => (vista = { nome: "ordenar" })}><span>Ordenar os cartões novos<em>Os mais úteis primeiro</em></span><Icone nome="seta" tamanho={18} /></button></li>
       <li><button onclick={() => (vista = { nome: "semente" })}><span>{teste ? "Refazer o teste de palavras" : "Teste de palavras"}<em>{teste ? `Feito em ${new Date(teste.em).toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}` : contagem && contagem.aprendida + contagem.sei > 0 ? `Você já sabe ${(contagem.aprendida + contagem.sei).toLocaleString("pt-BR")} palavras e estuda ${contagem.estudando.toLocaleString("pt-BR")}` : "Cerca de 2 minutos"}</em></span><Icone nome="seta" tamanho={18} /></button></li>
     </ul>
@@ -474,10 +495,10 @@
   {:else if vista.nome === "colar"}
     <button class="v-voltar" onclick={() => (vista = { nome: "biblioteca" })}><Icone nome="voltar" tamanho={20} />Ler</button>
     <h1 tabindex="-1">Colar um texto</h1>
-    <p class="v-intro">Em inglês. O texto fica só neste aparelho.</p>
+    <p class="v-intro">Em {lingua.nome}. O texto fica só neste aparelho.</p>
     {#if coladoVoltou}<AvisoRascunho texto="O texto que você tinha colado voltou." ondescartar={() => { colado = ""; coladoVoltou = false; guardaColado.apagar(); }} />{/if}
     {#if avisoEntrada}<p class="v-erro" role="status">{avisoEntrada}</p>{/if}
-    <label class="v-campo"><span class="so-leitor">Texto em inglês</span><textarea bind:value={colado} rows="10" placeholder="Cole aqui"></textarea></label>
+    <label class="v-campo"><span class="so-leitor">Texto em {lingua.nome}</span><textarea bind:value={colado} rows="10" placeholder="Cole aqui"></textarea></label>
     {#if k && colado.trim()}
       {@const c = cobertura(colado, k)}
       <p class="v-apoio conhece" aria-live="polite">{#if conhece}Você conhece <b>{Math.round(c.pct)}%</b> das {c.total} palavras.{:else}{c.total} {c.total === 1 ? "palavra" : "palavras"}.{/if}{#if conhece && c.novasLista.length}{" "}Novas: {c.novasLista.slice(0, 12).join(", ")}{c.novasLista.length > 12 ? "…" : ""}{/if}</p>
@@ -486,56 +507,53 @@
 
   {:else if vista.nome === "leitor"}
     {@const t = vista.texto}
-    {@const c = k ? cobertura(t.texto_en, k) : null}
+    {@const c = k ? cobertura(corridoDe(t), k) : null}
     <div class="mesa-leitura">
       <header class="cab">
         <button onclick={sairDaVista}><Icone nome="voltar" tamanho={20} />Ler</button>
         <button class="aa" onclick={() => (ajustando = true)} aria-label="Ajustar a letra">Aa</button>
       </header>
       <article class="leitor">
-        <h1 tabindex="-1">{t.titulo}</h1>
+        <h1 tabindex="-1" lang={t.id === "colado" ? undefined : lingua.id}>{#if t.id === "colado"}{t.titulo}{:else}<NaLingua t={t.titulo} />{/if}</h1>
         {#if avisoEntrada && t.id === "colado"}<p class="v-erro" role="status">{avisoEntrada}</p>{/if}
-        <p class="v-apoio sobre">{t.nivel !== "?" ? `Nível ${nivelDito(t.nivel)}, ` : ""}{t.num_palavras} palavras{#if c && conhece}. Você conhece {Math.round(c.pct)}%{/if}.{#if prefLeitura.marcar}{" "}<span class="ex-nova">Sublinhada</span> é nova; <span class="ex-estudo">pontilhada</span>, em estudo.{/if}</p>
-        {#if t.audio_mp3}<audio controls preload="none" src={t.audio_mp3}><track kind="captions" /></audio>{/if}
+        <p class="v-apoio sobre">{NIVEIS.includes(t.nivel) ? `Nível ${nivelDito(t.nivel)}, ` : ""}{tamanhoDe(t)}{#if c && conhece}. Você conhece {Math.round(c.pct)}%{/if}.{#if prefLeitura.marcar}{" "}<span class="ex-nova">Sublinhada</span> é nova; <span class="ex-estudo">pontilhada</span>, em estudo.{/if}</p>
+        {#if t.audio}<audio controls preload="none" src={t.audio}><track kind="captions" /></audio>{/if}
         <!-- o estado de cada palavra, lido pelo leitor de tela só na palavra com foco (aria-describedby);
              no rótulo, ele interrompia a leitura corrida em cada palavra -->
         <div hidden>{#each Object.entries(ROTULO) as [id, txt] (id)}<span id="estado-palavra-{id}">{txt}</span>{/each}</div>
-        <div class="corpo" use:tocarPerto class:sem-marcas={!prefLeitura.marcar} class:serifa={prefLeitura.serifa} lang="en"
+        <div class="corpo" use:tocarPerto class:sem-marcas={!prefLeitura.marcar} class:serifa={prefLeitura.serifa} lang={lingua.id}
           style="font-size: {1.31 * prefLeitura.tamanho}rem; line-height: {prefLeitura.entrelinha}; max-width: {prefLeitura.largura}ch">
           {#each paragrafosLeitor as par, i (i)}
             <p>
+              {#if par[0].f.q}<span class="quem">{par[0].f.q}</span>{/if}
               {#each par as { f, n } (n)}
                 <span class="frase-l" class:agora={fraseAtual === n}>
-                  {#each tokens(f.t) as tk, j (j)}
-                    {#if tk.palavra && k}
-                      {@const e = k.estado(tk.t)}
-                      {@const l = lema(tk.t)}
-                      <button class="palavra {e}" class:nova={!CONHECIDOS.includes(e) && e !== "estudando" && !COMUNS.has(tk.t.toLowerCase())} class:separada={separadas.includes(l)}
-                        class:atual={escolhida?.frase === n && escolhida.pos === j} onclick={(ev) => tocarPalavra(tk.t, n, ev.currentTarget, j)} aria-describedby="estado-palavra-{e}">{tk.t}</button>
-                    {:else}{tk.t}{/if}
-                  {/each}
+                  {#if k}
+                    <TextoLingua a={apoioDaTela()} t={f.t} tocar={(tk, j, el) => tocarPalavra(tk, n, el, j)} descreve={(tk) => `estado-palavra-${estadoDe(tk)}`}
+                      classe={(tk, j) => classeDe(tk, escolhida?.frase === n && escolhida.pos === j)} />
+                  {:else}{f.t}{/if}
                 </span>{" "}
               {/each}
             </p>
           {/each}
         </div>
-        {#if t.texto_pt}
+        {#if frasesLeitor[0]?.pt}
           <button class="v-elo" onclick={() => (mostrarTraducao = !mostrarTraducao)} aria-expanded={mostrarTraducao}>{mostrarTraducao ? "Esconder a tradução" : "Ver a tradução"}</button>
-          {#if mostrarTraducao}<div class="traducao" lang="pt-BR">{#each paragrafos(t.texto_pt) as p, i (i)}<p>{p}</p>{/each}</div>{/if}
+          {#if mostrarTraducao}<div class="traducao" lang="pt-BR">{#each corridoDe(t, 1).split("\n\n") as p, i (i)}<p>{p}</p>{/each}</div>{/if}
         {/if}
         {#if terminou}<p class="feito" role="status">Texto lido.{criadasAqui ? ` ${criadasAqui} ${criadasAqui === 1 ? "palavra guardada" : "palavras guardadas"}.` : ""}</p>
         {:else}<button class="v-contorno terminei" onclick={() => terminar(t.id)}>Terminei de ler</button>{/if}
         <ul class="v-linhas depois" aria-label="O que fazer depois">
-          {#if onpraticar && t.palavras_chave.length >= 3}<li><button onclick={() => onpraticar("fala", `recontar:${t.id}`, t.id)}><span>Recontar com as minhas palavras<em>Em voz alta, com as palavras do texto</em></span><Icone nome="seta" tamanho={18} /></button></li>{/if}
+          {#if onpraticar && t.palavras.length >= 3}<li><button onclick={() => onpraticar("fala", `recontar:${t.id}`, t.id)}><span>Recontar com as minhas palavras<em>Em voz alta, com as palavras do texto</em></span><Icone nome="seta" tamanho={18} /></button></li>{/if}
           {#if proximo}
             {@const prox = proximo.t}
             {@const sr = proximo.tema ? serie(t) : null}
             <li><button onclick={() => abrir(prox)}><span>{prox.titulo}<em>{proximo.tema ? `Próximo de “${t.tema}”${sr ? `, ${sr.lidos} de ${sr.total} lidos` : ""}` : `Próximo texto, nível ${nivelDito(prox.nivel)}`}</em></span><Icone nome="seta" tamanho={18} /></button></li>
           {/if}
         </ul>
-        {#if t.creditos.length || t.licenca}
+        {#if t.fonte}
           <p class="creditos">
-            {t.fonte}{t.creditos.length && t.fonte !== "Ritfer" ? `: ${t.creditos.join("; ")}` : ""}. {t.licenca}.
+            {t.fonte}{t.creditos?.length ? `: ${t.creditos.join("; ")}` : ""}. {t.licenca}.
             {#if t.url}<a href={t.url} target="_blank" rel="noopener noreferrer">Original</a>{/if}
           </p>
         {/if}
@@ -543,10 +561,10 @@
 
       <aside class="lado" aria-label="Palavra e áudio">
         {#if escolhida}
-          {@const e = k?.estado(escolhida.w) ?? "nova"}
+          {@const e = k?.estados.get(escolhida.lema) ?? "nova"}
           <section class="palavra-painel" aria-label="Palavra {escolhida.lema}">
             <div class="cab-palavra">
-              <strong lang="en">{escolhida.lema}</strong>
+              <strong lang={lingua.id}><NaLingua t={escolhida.lema} /></strong>
               {#if escolhida.verbete?.ipa}<span class="ipa">{escolhida.verbete.ipa}</span>{/if}
               <button class="quadro" onclick={() => ouvir(escolhida!.lema)} aria-label="Ouvir {escolhida.lema}"><Icone nome="som" tamanho={22} /></button>
               <button class="fechar" onclick={() => (escolhida = null)} aria-label="Fechar"><Icone nome="fechar" tamanho={22} /></button>
@@ -556,7 +574,7 @@
               <!-- só a primeira tradução à vista: a ordem do dicionário põe gíria em segundo ("ball":
                    bola / testículo); as outras ficam em "Mais sobre a palavra" -->
               {#if sentidos[0].pt.length}<p class="sentido">{sentidos[0].pt[0].replace(/\s*\([^)]*\)/g, "") || sentidos[0].pt[0]}</p>{/if}
-              {#if defAVista}<p class="v-apoio" lang="en">{sentidos[0].defs[0]}</p>{/if}
+              {#if defAVista && definicaoDe(sentidos[0])}<p class="v-apoio"><span lang="en">{definicaoDe(sentidos[0])}</span>{lingua.id === "en" ? "" : " (em inglês)"}</p>{/if}
             {:else}
               <p class="v-apoio">Esta palavra não está no dicionário do app.</p>
             {/if}
@@ -575,27 +593,28 @@
 
             <button class="mais-palavra" onclick={() => { maisPalavra = !maisPalavra; void manterAVista(); }} aria-expanded={maisPalavra}>Mais sobre a palavra</button>
             {#if maisPalavra}
-              {#if !defAVista && escolhida.verbete}<p class="v-apoio" lang="en">{escolhida.verbete.sentidos[0].defs[0]}</p>{/if}
+              {#if !defAVista && definicaoDe(escolhida.verbete?.sentidos[0])}<p class="v-apoio" lang="en">{definicaoDe(escolhida.verbete?.sentidos[0])}</p>{/if}
+              {#each escolhida.tambem.filter((x) => x.verbete.sentidos[0]?.pt.length).slice(0, 2) as x (x.chave)}<p class="v-apoio">Pode ser também <b lang={lingua.id}>{x.verbete.t ?? x.chave}</b>: {x.verbete.sentidos[0].pt[0]}</p>{/each}
               {#if escolhida.verbete && (escolhida.verbete.sentidos.length > 1 || escolhida.verbete.sentidos[0].pt.length > 1)}
                 <ul class="sentidos">
                   {#if escolhida.verbete.sentidos[0].pt.length > 1}<li>{escolhida.verbete.sentidos[0].pt.slice(1, 4).join(", ")}</li>{/if}
-                  {#each escolhida.verbete.sentidos.slice(1, 4) as s, i (i)}<li>{s.pt.slice(0, 4).join(", ")} <span class="v-apoio">({s.classe})</span><span class="v-apoio def" lang="en">{s.defs[0]}</span></li>{/each}
+                  {#each escolhida.verbete.sentidos.slice(1, 4) as s, i (i)}<li>{s.pt.slice(0, 4).join(", ")} <span class="v-apoio">({nomeDaClasse(s)})</span>{#if definicaoDe(s)}<span class="v-apoio def" lang="en">{definicaoDe(s)}</span>{/if}</li>{/each}
                 </ul>
               {/if}
-              {#if escolhida.formas.length > 1}<p class="v-apoio">Formas: <span lang="en">{escolhida.formas.join(", ")}</span></p>{/if}
+              {#if escolhida.formas.length > 1}<p class="v-apoio">Formas: <span lang={lingua.id}>{escolhida.formas.join(", ")}</span></p>{/if}
               <ul class="v-linhas">
                 <li><button onclick={() => separar(escolhida!.lema)}><span>{separadas.includes(escolhida.lema) ? "Tirar da lista de cartões" : "Escolher outra frase para o cartão"}</span></button></li>
                 {#if escolhida.frase !== null && frasesLeitor[escolhida.frase]}
                   {@const fr = frasesLeitor[escolhida.frase]}
-                  <li><button onclick={() => { fraseAtual = escolhida!.frase!; void ouvirPratica(fr.url, fr.t); }}><span>Ouvir a frase</span></button></li>
-                  <li><button disabled={destacadas.has(fr.t)} onclick={async () => { await destacar(fr.t, vista && "texto" in vista && vista.texto ? vista.texto.titulo : "Leitor", fr.url); destacadas = new Set(destacadas).add(fr.t); }}><span>{destacadas.has(fr.t) ? "Frase destacada" : "Destacar a frase"}<em>Ela volta no Praticar com uma palavra escondida</em></span></button></li>
+                  <li><button onclick={() => { fraseAtual = escolhida!.frase!; void ouvirFala(fr.a, fr.t); }}><span>Ouvir a frase</span></button></li>
+                  <li><button disabled={destacadas.has(fr.t)} onclick={async () => { await destacar(fr.t, vista && "texto" in vista && vista.texto ? vista.texto.titulo : "Leitor", fr.a); destacadas = new Set(destacadas).add(fr.t); }}><span>{destacadas.has(fr.t) ? "Frase destacada" : "Destacar a frase"}<em>Ela volta no Praticar com uma palavra escondida</em></span></button></li>
                 {/if}
               </ul>
               {#if escolhida.frase !== null && frasesLeitor[escolhida.frase]}
                 {@const fr = frasesLeitor[escolhida.frase]}
                 {#key fr.t + escolhida.w}<ExplicarIa frase={fr.t} certa="" tentativa="" pedido={`Explique em português o sentido desta frase e o papel da palavra "${escolhida.w}" nela.`} />{/key}
               {/if}
-              <p class="v-apoio">Na boca de outras pessoas: <a href="https://youglish.com/pronounce/{encodeURIComponent(escolhida.w)}/english" target="_blank" rel="noopener noreferrer">YouGlish</a> e <a href="https://forvo.com/word/{encodeURIComponent(escolhida.lema)}/#en" target="_blank" rel="noopener noreferrer">Forvo</a>.</p>
+              <p class="v-apoio">Na boca de outras pessoas: <a href="https://youglish.com/pronounce/{encodeURIComponent(escolhida.w)}/{EM_INGLES[lingua.id].toLowerCase()}" target="_blank" rel="noopener noreferrer">YouGlish</a> e <a href="https://forvo.com/word/{encodeURIComponent(escolhida.lema)}/#{lingua.id}" target="_blank" rel="noopener noreferrer">Forvo</a>.</p>
             {/if}
           </section>
         {:else}
@@ -645,6 +664,8 @@
 </div>
 
 <style>
+  .quem { display: block; color: var(--texto-2); font-size: 0.72em; font-weight: 600; }
+  .quem::first-letter { text-transform: uppercase; }
   .convite { position: relative; overflow: hidden; margin: 0 0 28px; padding: 22px 52px 22px 24px; border-radius: 22px; background: var(--frente); color: var(--frente-texto); box-shadow: var(--sombra-cartao); --marca: var(--ir); --marca-tinta: var(--ir-texto); --tinta: var(--frente-texto); }
   .convite::after { content: ""; position: absolute; inset: 0; background: var(--dobra); clip-path: polygon(calc(100% - 26px) 0, 100% 0, 100% 100%, calc(100% - 13px) 100%); pointer-events: none; }
   .convite .acoes { display: flex; align-items: center; gap: 8px 18px; }
@@ -678,16 +699,16 @@
   audio { width: 100%; margin-bottom: 18px; }
   .corpo { font-weight: 480; }
   .corpo p { max-width: none; margin: 0 0 1em; }
-  .palavra { display: inline; margin: 0; padding: 0; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; cursor: pointer; }
-  .palavra.nova { text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .palavra.estudando { text-decoration: underline dotted; text-decoration-color: var(--grafite); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .sem-marcas .palavra { text-decoration: none; }
-  .palavra.separada { box-shadow: 0 0 0 2px var(--ritmo); }
-  .palavra.atual { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 0 0 4px var(--marca); text-decoration: none; }
-  @media (hover: hover) { .palavra:hover:not(.atual) { background: var(--superficie-2); } }
+  .corpo :global(.palavra) { display: inline; margin: 0; padding: 0; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; cursor: pointer; }
+  .corpo :global(.palavra.nova) { text-decoration: underline; text-decoration-color: var(--ritmo); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .corpo :global(.palavra.estudando) { text-decoration: underline dotted; text-decoration-color: var(--grafite); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .corpo.sem-marcas :global(.palavra) { text-decoration: none; }
+  .corpo :global(.palavra.separada) { box-shadow: 0 0 0 2px var(--ritmo); }
+  .corpo :global(.palavra.atual) { background: var(--marca); color: var(--marca-tinta); box-shadow: 0 0 0 4px var(--marca); text-decoration: none; }
+  @media (hover: hover) { .corpo :global(.palavra:hover:not(.atual)) { background: var(--superficie-2); } }
   /* no toque, a área da palavra cresce sem mudar o texto; na horizontal só 2 px, para não cobrir a
      palavra do lado (o espaço entre as duas fica com o tocarPerto) */
-  @media (pointer: coarse) { .palavra { position: relative; } .palavra::after { content: ""; position: absolute; inset: -6px -2px; } }
+  @media (pointer: coarse) { .corpo :global(.palavra) { position: relative; } .corpo :global(.palavra)::after { content: ""; position: absolute; inset: -6px -2px; } }
   .corpo.serifa { font-family: Georgia, "Times New Roman", serif; }
   .frase-l { border-radius: 6px; transition: background-color 150ms; }
   .frase-l.agora { background: var(--superficie-2); box-shadow: 0 0 0 4px var(--superficie-2); }

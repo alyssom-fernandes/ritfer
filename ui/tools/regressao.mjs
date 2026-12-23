@@ -18,12 +18,13 @@
 //   D8  o service worker corta o trecho do áudio e não serve a página do app como áudio
 // Parte 3, os módulos da prática no app de desenvolvimento:  RITFER_SO=pratica
 //   D5  prática só conta como gravada no fim da transação; o que falhou volta sozinho
-//   D8  (parte 1) "Áudio sem internet" não guarda a página do app nem arquivo pela metade
+//   D8  (parte 1) o pacote de língua não guarda a página do app nem arquivo pela metade
 // RITFER_ITEM=D1,D2  roda só esses testes (o começo do nome) das partes 1 e 3.
 // Parte 2, interface no app de desenvolvimento, em 390×844 e 1440×900.
 // Os seletores são os estáveis (data-tela, papéis ARIA, títulos); se um quebrar por mudança de
 // interface, o item vem marcado "seletor" para não se confundir com defeito de dados.
 import { motor } from "./motor.mjs";
+import { pacote } from "./pacote-no-teste.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -522,36 +523,34 @@ async function testeD8() {
   const { pg } = n;
   try {
     await pg.addInitScript(ganchos);
-    const pasta = "/pacotes/en/pratica/audio/";
-    await pg.route(`**${pasta}**`, (r) => {
-      const u = new URL(r.request().url()).pathname;
-      if (u.endsWith("indice.json")) return r.fulfill({ json: { base: pasta, pacotes: ["pagina", "lixo", "bom"].map((id) => ({ id, nome: `Pacote ${id}`, bytes: 1000, arquivos: [`teste-${id}.mp3`] })) } });
-      if (u.includes("teste-pagina")) return r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: "<!doctype html>" });
-      if (u.includes("teste-lixo")) return r.fulfill({ status: 200, contentType: "audio/mpeg", body: "isto não é um mp3" });
-      if (u.includes("teste-bom")) return r.fulfill({ status: 200, contentType: "audio/mpeg", body: Buffer.concat([Buffer.from("ID3"), Buffer.alloc(500)]) });
-      return r.continue();
-    });
+    // o servidor responde no lugar do pacote do espanhol: a página do app, um arquivo trocado e, no fim, o de verdade
+    let vem = "bom";
+    await pg.route("**/pacotes/es/*.bin", (r) => (vem === "pagina" ? r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: "<!doctype html>" })
+      : vem === "lixo" ? r.fulfill({ status: 200, contentType: "application/octet-stream", body: "isto não é o pacote" }) : r.continue()));
     await pg.addInitScript((o) => localStorage.setItem("ritfer:objetivo", o), OBJETIVO);
     await pg.goto(`${PWA}/#sem-guia`);
     await colocarColecao(pg);
     await pg.reload();
-    await abrirAjuste(pg, "Voz e áudio", "Áudio sem internet");
-    const guardados = () => pg.evaluate(async () => (await (await caches.open("ritfer-audio-v1")).keys()).map((r) => r.url.split("teste-")[1]).filter(Boolean));
-    const baixar = async (id) => { await pg.locator("li", { hasText: `Pacote ${id}` }).locator('button:has-text("Baixar")').click({ timeout: 15000 }); await espera(800); };
+    await abrirAjuste(pg, "Voz e áudio", "Línguas neste aparelho");
+    const guardados = () => pg.evaluate(async () => (await (await caches.open("ritfer-audio-v1")).keys()).map((r) => new URL(r.url).pathname).filter((x) => x.startsWith("/pacotes/es/")));
+    const linha = pg.locator(".linguas > li", { hasText: "Espanhol" });
+    await linha.locator(".qual").click({ timeout: 15000 }); await espera(450);
+    const baixar = async (id) => { vem = id; await linha.locator('button:has-text("Baixar textos")').click({ timeout: 15000 }); await espera(800); };
     for (const id of ["pagina", "lixo"]) {
-      await item(`D8 áudio sem internet: ${id === "pagina" ? "a página do app" : "um arquivo que não é áudio"} não fica guardado, e a tela diz`, async () => {
+      await item(`D8 pacote de língua: ${id === "pagina" ? "a página do app" : "um arquivo trocado"} não fica guardado, e a tela diz`, async () => {
         await baixar(id);
         // o aviso é o fim do pedido: num motor mais lento ele passa dos 800 ms
-        const avisou = await pg.getByRole("alert").filter({ hasText: "O download parou" }).waitFor({ timeout: 10000 }).then(() => true, () => false);
+        const avisou = await linha.getByRole("alert").waitFor({ timeout: 10000 }).then(() => true, () => false);
         const g = await guardados();
-        if (g.length) return `guardou ${g.join(", ")}`;
+        if (g.some((x) => x.endsWith(".bin")) || g.some((x) => x.endsWith("manifesto.json"))) return `guardou ${g.join(", ")}`;
         if (!avisou) return "não avisou";
       });
     }
-    await item("D8 áudio sem internet: o áudio de verdade fica guardado", async () => {
+    await item("D8 pacote de língua: o de verdade fica guardado inteiro", async () => {
       await baixar("bom");
-      const g = await guardados();
-      if (g.join() !== "bom.mp3") return `guardados: ${g.join(", ") || "nenhum"}`;
+      await linha.locator('button:has-text("Tirar deste aparelho")').waitFor({ timeout: 40000 });
+      const g = await guardados(), m = pacote("es").manifesto, quer = [...m.partes.base, ...m.partes.frases].map((a) => a[0]).filter((a) => !g.some((x) => x.endsWith(a)));
+      if (quer.length || !g.some((x) => x.endsWith("manifesto.json"))) return `faltam: ${quer.join(", ") || "o manifesto"}`;
     });
   } catch (e) { registrar("D8 preparação", false, String(e).split("\n")[0].slice(0, 160)); } finally { await n.fechar(); }
 }

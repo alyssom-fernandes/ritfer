@@ -4,6 +4,7 @@
      depois das revisões. O ano de estudo, o recorde e o total ficam em Progresso; a árvore
      inteira, com a busca, em Baralhos. -->
 <script lang="ts">
+  import { lingua } from "../lib/lingua/atual.svelte";
   import { onMount, tick, untrack } from "svelte";
   import Plano from "../lib/Plano.svelte";
   import { avisaNovosDemais, minutosDe, type PlanoDeAtrasados } from "../lib/conta";
@@ -61,7 +62,7 @@
     ["O que fazer quando não lembro a resposta?", "Aperte De novo: o cartão volta daqui a pouco, até ficar firme."],
     ["Quando um cartão volta?", "Perto do dia em que você o esqueceria. Quanto mais você acerta, mais longe fica a próxima revisão."],
     ["Como crio um cartão?", "No + do topo (Novo cartão): a pergunta na frente e a resposta no verso."],
-    ["Como transformo palavras em inglês em cartões?", "Em Inglês, abra um texto na aba Ler, toque na palavra e em Criar o cartão."],
+    [`Como transformo palavras em ${lingua.nome} em cartões?`, `Em ${lingua.titulo}, abra um texto na aba Ler, toque na palavra e em Criar o cartão.`],
     ["Como estudo também no celular?", "Em Ajustes, entre com uma conta do AnkiWeb. A mesma conta serve para o Anki e o AnkiDroid."],
   ];
 
@@ -382,7 +383,7 @@
       {#if onnovo}<button class="grande" onclick={onnovo}>Criar cartão</button>{/if}
       <button class="quieto" onclick={ondados}>Importar ou sincronizar</button>
       <button class="quieto" onclick={criarExemplos} disabled={criandoExemplos}>{criandoExemplos ? "Criando…" : "Ver com 6 cartões de exemplo"}</button>
-      {#if onler}<button class="quieto" onclick={onler}>Ler um texto em inglês</button>{/if}
+      {#if onler}<button class="quieto" onclick={onler}>{lingua.escolhida ? `Ler um texto em ${lingua.nome}` : "Estudar uma língua"}</button>{/if}
     </div>
   </div>
 {:else if resumo}
@@ -474,7 +475,7 @@
           <li><button onclick={() => onpraticar("destaques")}><span>{destaquesHoje} {destaquesHoje === 1 ? "destaque volta" : "destaques voltam"} hoje</span><Icone nome="seta" tamanho={18} /></button></li>
         {/if}
         {#if onouvir}<li><button onclick={onouvir}><span>Ouvir as revisões em voz alta</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
-        {#if onler}<li><button onclick={onler}><span>Ler um texto em inglês</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
+        {#if onler}<li><button onclick={onler}><span>{lingua.escolhida ? `Ler um texto em ${lingua.nome}` : "Estudar uma língua"}</span><Icone nome="seta" tamanho={18} /></button></li>{/if}
       </ul>
       {#if proximos.length}
         <div class="so-largo">

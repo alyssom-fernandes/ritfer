@@ -16,7 +16,7 @@ export type Parte = "base" | "frases" | "audio";
 export interface Manifesto {
   formato: number; lingua: IdLingua; nome: string; propria: string; regiao: string; escrita: string; versao: string; niveis: string[];
   contagens: Record<string, number>;
-  exercicios: { ex: string; titulo: string; motor: string; frente: string; como: string }[];
+  exercicios: { ex: string; titulo: string; motor: string; frente: string; como: string; /** duas amostras, para a lista */ exemplo?: string }[];
   vozes: Record<string, { nome: string; genero: "f" | "m"; motor: string; licenca: string }>;
   /** nome lógico (textos, pratica, dicionario…) → arquivo */
   arquivos: Record<string, string>;

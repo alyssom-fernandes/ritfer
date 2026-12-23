@@ -9,6 +9,8 @@ function ler(): IdLingua {
   try { const x = localStorage.getItem(CHAVE); return ehLingua(x) ? x : "en"; } catch { return "en"; }
 }
 let l = $state<IdLingua>(typeof localStorage === "undefined" ? "en" : ler());
+// quem já abriu a área de inglês antes dos pacotes também já escolheu
+let escolhida = $state((() => { try { return ehLingua(localStorage.getItem(CHAVE)) || !!localStorage.getItem("ritfer-ingles-aba"); } catch { return false; } })());
 
 export const lingua = {
   get id() { return l; },
@@ -17,5 +19,11 @@ export const lingua = {
   get tag() { return LINGUAS[l].tag; },
   /** o nome em português, minúsculo: "espanhol" */
   get nome() { return LINGUAS[l].nome; },
-  trocar(nova: IdLingua) { l = nova; try { localStorage.setItem(CHAVE, nova); } catch { /* vale até fechar */ } },
+  /** o mesmo nome, para título e botão: "Espanhol" */
+  get titulo() { return LINGUAS[l].nome[0].toUpperCase() + LINGUAS[l].nome.slice(1); },
+  /** a pessoa já escolheu uma língua para estudar */
+  get escolhida() { return escolhida; },
+  /** como a área se chama no menu: até a pessoa escolher, "Línguas" */
+  get area() { return escolhida ? this.titulo : "Línguas"; },
+  trocar(nova: IdLingua) { l = nova; escolhida = true; try { localStorage.setItem(CHAVE, nova); } catch { /* vale até fechar */ } },
 };

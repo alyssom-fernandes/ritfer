@@ -127,7 +127,8 @@ export function nomeDaVoz(v: SpeechSynthesisVoice): string {
 function escolherVoz(vozes: SpeechSynthesisVoice[], f: Fala, preferida?: string): SpeechSynthesisVoice | undefined {
   if (preferida) {
     const v = vozes.find((x) => x.voiceURI === preferida);
-    if (v) return v;
+    // a voz escolhida nos Ajustes só lê a língua dela: um cartão em espanhol não sai com a voz inglesa
+    if (v && (!f.lang || v.lang.slice(0, 2).toLowerCase() === f.lang.slice(0, 2).toLowerCase())) return v;
   }
   if (f.vozes?.length) {
     const v = vozes.find((x) => f.vozes!.some((n) => x.name.toLowerCase().includes(n.toLowerCase())));

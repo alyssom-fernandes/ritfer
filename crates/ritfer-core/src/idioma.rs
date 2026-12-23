@@ -60,7 +60,8 @@ impl Nucleo {
         let onde = filtro.map(|f| format!("where n.id in ({})", super::paridade::lista_ids(&f))).unwrap_or_default();
         let linhas = pt.consultar(
             &format!(
-                "select n.id, n.mid, n.flds, c.ivl, c.reps, c.lapses, c.queue, c.type, c.id, c.due
+                "select n.id, n.mid, n.flds, c.ivl, c.reps, c.lapses, c.queue, c.type, c.id, c.due,
+                        case when c.odid > 0 then c.odid else c.did end
                  from notes n join cards c on c.nid = n.id {onde} order by n.id"
             ),
             json!([]),
@@ -68,7 +69,7 @@ impl Nucleo {
         let mut notas: Vec<Value> = Vec::new();
         for l in &linhas {
             let nid = l[0].as_i64().unwrap_or(0);
-            let cartao = json!({ "ivl": l[3], "reps": l[4], "lapsos": l[5], "fila": l[6], "tipo": l[7], "id": l[8], "due": l[9] });
+            let cartao = json!({ "ivl": l[3], "reps": l[4], "lapsos": l[5], "fila": l[6], "tipo": l[7], "id": l[8], "due": l[9], "baralho": l[10] });
             match notas.last_mut() {
                 Some(n) if n["note_id"].as_i64() == Some(nid) => n["cartoes"].as_array_mut().unwrap().push(cartao),
                 _ => {
@@ -175,7 +176,7 @@ impl Nucleo {
     }
 
     /// `{"m": "fila_escuta", "modo"?: "vencidos"|"revisados"|"hoje"|"busca", "busca"?, "limite"?}`: cartões para a
-    /// escuta mãos-livres, já renderizados (`{cartoes: [{id, frente, verso}]}`). "vencidos" são
+    /// escuta mãos-livres, já renderizados (`{cartoes: [{id, frente, verso, baralho}]}`). "vencidos" são
     /// as revisões e o aprendizado de hoje; "revisados", cartões já estudados ao acaso (para
     /// ouvir quando não há nada vencido); "hoje", os respondidos hoje; "busca", os de uma busca
     /// do Anki (o Consultar). Nada aqui responde cartão: a escuta não é revisão.
@@ -210,6 +211,13 @@ impl Nucleo {
                 json!([hoje.days_elapsed, agora_s() + 20 * 60, limite]),
             )?
         };
+        // o baralho de cada um diz em que língua ele se ouve
+        let ids: Vec<String> = linhas.iter().filter_map(|l| l[0].as_i64()).map(|id| id.to_string()).collect();
+        let onde: std::collections::HashMap<i64, i64> = pt
+            .consultar(&format!("select id, case when odid > 0 then odid else did end from cards where id in ({})", ids.join(",")), json!([]))?
+            .iter()
+            .filter_map(|l| Some((l[0].as_i64()?, l[1].as_i64()?)))
+            .collect();
         let mut cartoes = Vec::new();
         for l in linhas {
             let Some(id) = l[0].as_i64() else { continue };
@@ -218,7 +226,7 @@ impl Nucleo {
                 "render_existing_card",
                 &RenderExistingCardRequest { card_id: id, browser: false, partial_render: false },
             )?;
-            cartoes.push(json!({ "id": id, "frente": juntar(&r.question_nodes), "verso": juntar(&r.answer_nodes), "css": r.css }));
+            cartoes.push(json!({ "id": id, "frente": juntar(&r.question_nodes), "verso": juntar(&r.answer_nodes), "css": r.css, "baralho": onde.get(&id) }));
         }
         Ok(json!({ "cartoes": cartoes }))
     }

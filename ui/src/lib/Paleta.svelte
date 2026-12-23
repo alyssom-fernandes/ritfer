@@ -12,7 +12,7 @@
 
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import { GRUPOS } from "./pratica/catalogo";
+  import { gruposDaLingua, type Grupo } from "./pratica/catalogo";
   import { camada } from "./voltar";
   let { acoes, onbuscar, onexercicio, onfechar }: {
     acoes: Acao[];
@@ -27,9 +27,11 @@
   let caixa = $state<HTMLDialogElement>();
 
   const sem = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const exercicios: Acao[] = GRUPOS.flatMap((g) => g.itens.map((c) => ({
+  let grupos = $state.raw<Grupo[]>([]);
+  onMount(() => void gruposDaLingua().then((g) => (grupos = g)));
+  const exercicios = $derived(grupos.flatMap((g): Acao[] => g.itens.map((c) => ({
     id: `ex:${c.ex}`, rotulo: c.titulo, grupo: `Praticar · ${g.titulo}`, fazer: () => onexercicio(c.ex),
-  })));
+  }))));
   const lista = $derived.by(() => {
     const q = sem(texto.trim());
     const todas = [...acoes, ...exercicios].filter((a) => !q || sem(`${a.rotulo} ${a.grupo}`).includes(q));

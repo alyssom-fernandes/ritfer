@@ -22,7 +22,7 @@
 
 <section class="bloco" aria-labelledby="t-ia">
   <h2 id="t-ia" class="repete">IA (opcional)</h2>
-  <p class="linha-estado">Explica erros, corrige os seus textos e conversa em inglês. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Criar uma chave grátis na Groq</a></p>
+  <p class="linha-estado">Explica erros, corrige os seus textos e conversa na língua que você estuda. <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Criar uma chave grátis na Groq</a></p>
   {#if tem}
     <p class="nota">Chave guardada neste aparelho.</p>
     <button class="discreto" onclick={apagar}>Apagar a chave</button>

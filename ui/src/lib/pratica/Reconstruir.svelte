@@ -8,18 +8,24 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import BotaoOuvir from "./BotaoOuvir.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { audio, embaralhar, textosAudio } from "./conteudo";
+  import { frequencia, textos } from "../idioma/pacote";
+  import { ouvirFala } from "../lingua/tocador";
+  import { palavras } from "../lingua/texto";
+  import { frasesDoTexto, type FraseTexto } from "./leitura";
+  import { embaralhar } from "./conteudo";
   import { comparar, type Resultado } from "./comparar";
   import { eventos, registrar } from "./armazem";
-  import { ouvir, parar } from "./audio";
+  import { parar } from "./audio";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
 
-  interface Trecho { id: string; inicio: number; frases: string[] }
+  interface Trecho { id: string; inicio: number; frases: FraseTexto[] }
   let trechos: Trecho[] = [];
   let trecho = $state<Trecho | null>(null);
   let fase = $state<"ouvir" | "escrever" | "comparado">("ouvir");
@@ -31,20 +37,24 @@
   let carregado = $state(false);
   let campo = $state<HTMLTextAreaElement>();
 
-  /** artigos, preposições, auxiliares e pronomes: o que mais some numa reconstrução */
-  const PEQUENAS = new Set(["a", "an", "the", "to", "of", "in", "on", "at", "for", "with", "from", "by", "about", "is", "are", "was", "were", "am", "be", "been", "has", "have", "had", "do", "does", "did", "will", "would", "can", "could", "it", "that", "this", "there", "some", "any"]);
+  /** as 60 palavras mais comuns da língua (artigos, preposições, pronomes): o que mais some numa reconstrução */
+  let comuns = $state.raw<Map<string, number>>(new Map());
+  const pequena = (w: string) => (comuns.get(w) ?? 1e9) <= 60;
 
   onMount(async () => {
-    const [m, evs] = await Promise.all([textosAudio(), eventos({ tipo: "reconstruir" })]);
+    const [ts, evs, pos] = await Promise.all([textos(), eventos({ tipo: "reconstruir" }), frequencia().catch(() => new Map<string, number>())]);
+    comuns = pos;
     const feitos = new Set(evs.map((e) => e.item));
-    for (const [id, t] of Object.entries(m)) {
+    for (const x of ts) {
+      if (x.fonte) continue;
+      const id = x.id, t = { frases: frasesDoTexto(x) };
       // janelas de frases seguidas com 20 a 45 palavras
       for (let i = 0; i < t.frases.length; i += 3) {
-        const frases: string[] = [];
+        const frases: FraseTexto[] = [];
         let n = 0;
         for (let j = i; j < t.frases.length && frases.length < 4; j++) {
-          frases.push(t.frases[j].t);
-          n += t.frases[j].t.split(/\s+/).length;
+          frases.push(t.frases[j]);
+          n += palavras(lingua.id, t.frases[j].t).length;
           if (n >= 20) break;
         }
         if (n >= 14 && n <= 50 && !feitos.has(`${id}:${i}`)) trechos.push({ id, inicio: i, frases });
@@ -65,7 +75,7 @@
     if (!trecho || tocando) return;
     tocando = true;
     for (let k = 0; k < trecho.frases.length; k++) {
-      if (!(await ouvir(audio.texto(trecho.id, trecho.inicio + k), trecho.frases[k]))) break;
+      if (!(await ouvirFala(trecho.frases[k].a, trecho.frases[k].t))) break;
       await new Promise((r) => setTimeout(r, 250));
     }
     tocando = false;
@@ -82,13 +92,13 @@
 
   async function conferir() {
     if (!trecho || !escrito.trim()) return;
-    resultado = await comparar(trecho.frases.join(" "), escrito);
+    resultado = await comparar(trecho.frases.map((f) => f.t).join(lingua.id === "ja" ? "" : " "), escrito);
     fase = "comparado";
     await registrar({ tipo: "reconstruir", item: `${trecho.id}:${trecho.inicio}`, ok: resultado.acertos / Math.max(1, resultado.total) >= 0.8, novo: true,
       detalhe: { acertos: resultado.acertos, total: resultado.total } });
   }
 
-  const sumiram = $derived(resultado ? [...new Set(resultado.ops.filter((o) => o.tipo === "falta" && PEQUENAS.has(o.esperado)).map((o) => (o as { esperado: string }).esperado))] : []);
+  const sumiram = $derived(resultado ? [...new Set(resultado.ops.filter((o) => o.tipo === "falta" && pequena(o.esperado)).map((o) => (o as { esperado: string }).esperado))] : []);
   const pct = $derived(resultado ? Math.round((resultado.acertos / Math.max(1, resultado.total)) * 100) : 0);
 
   function tecla(e: KeyboardEvent) {
@@ -118,11 +128,11 @@
           <p class="escutas" aria-label="{Math.min(escutas, 2)} de 2 escutas"><i class="peca" class:feita={escutas > 0}></i><i class="peca" class:feita={escutas > 1}></i><span>{escutas === 0 ? `${trecho!.frases.length} frases, duas vezes` : escutas === 1 ? "Falta uma escuta" : "Pronto para reescrever"}</span></p>
         {:else}
           <label class="folha"><span>{notas.trim() ? `Você anotou: ${notas.trim()}` : "Reescreva o trecho inteiro"}</span>
-            <textarea bind:this={campo} lang="en" rows="6" bind:value={escrito} spellcheck="false" placeholder="Escreva aqui, em inglês"></textarea></label>
+            <textarea bind:this={campo} lang={lingua.id} rows="6" bind:value={escrito} spellcheck="false" placeholder="Escreva aqui, em {lingua.nome}"></textarea></label>
         {/if}
       {/snippet}
       {#snippet verso()}
-        <p class="diff" lang="en">
+        <p class="diff" lang={lingua.id}>
           {#each resultado!.ops as op, k (k)}
             {#if op.tipo === "ok"}{op.mostra ?? op.esperado}{op.fim ?? ""}
             {:else if op.tipo === "troca"}<b class="troca" title="Você escreveu {op.digitado}">{op.mostra ?? op.esperado}</b>{op.fim ?? ""}
@@ -130,12 +140,12 @@
             {/if}{" "}
           {/each}
         </p>
-        {#if sumiram.length}<p class="v-traducao">A fala rápida engoliu: <b lang="en">{sumiram.join(", ")}</b></p>{/if}
+        {#if sumiram.length}<p class="v-traducao">A fala rápida engoliu: <b lang={lingua.id}>{sumiram.join(", ")}</b></p>{/if}
       {/snippet}
       {#snippet pe()}
         {#if fase === "ouvir"}
           <label class="v-campo"><span>Palavras-chave</span>
-            <input lang="en" bind:value={notas} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Maria, bus, late, boss" /></label>
+            <input lang={lingua.id} bind:value={notas} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Maria, bus, late, boss" /></label>
           <button class="v-grande" onclick={escrever} disabled={escutas < 1 || tocando}>Reescrever o trecho</button>
         {:else}
           <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Comparar <kbd>Ctrl+Enter</kbd></button>
@@ -145,7 +155,7 @@
       {#snippet depois()}
         {#if resultado && fase !== "ouvir" && fase !== "escrever"}
           <p class="v-credito"><b class="falta">Onda</b>: não apareceu no seu texto. <b class="troca">Linha reta</b>: você escreveu outra palavra.</p>
-          <p class="v-credito">O seu: <span lang="en">{escrito}</span></p>
+          <p class="v-credito">O seu: <span lang={lingua.id}><NaLingua t={escrito} /></span></p>
         {/if}
       {/snippet}
     </Mesa>

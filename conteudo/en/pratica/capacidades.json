@@ -131,7 +131,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "pares"
    },
    {
     "tipo": "contraste",
@@ -163,7 +163,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "pares"
+    "ex": "conectada"
    },
    {
     "tipo": "contraste",
@@ -195,7 +195,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "conectada"
+    "ex": "fracas"
    },
    {
     "tipo": "contraste",
@@ -227,7 +227,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "fracas"
+    "ex": "acento"
    },
    {
     "tipo": "contraste",
@@ -259,7 +259,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "acento"
+    "ex": "pares"
    },
    {
     "tipo": "contraste",
@@ -291,7 +291,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "conectada"
    },
    {
     "tipo": "situacao",
@@ -323,7 +323,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "pares"
+    "ex": "fracas"
    },
    {
     "tipo": "situacao",
@@ -355,7 +355,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "conectada"
+    "ex": "acento"
    },
    {
     "tipo": "fala",
@@ -383,7 +383,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "fracas"
+    "ex": "pares"
    },
    {
     "tipo": "fala",
@@ -411,7 +411,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "acento"
+    "ex": "conectada"
    },
    {
     "tipo": "fala",
@@ -443,7 +443,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "fracas"
    },
    {
     "tipo": "situacao",
@@ -475,7 +475,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "pares"
+    "ex": "acento"
    },
    {
     "tipo": "situacao",
@@ -511,7 +511,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "conectada"
+    "ex": "pares"
    },
    {
     "tipo": "fala",
@@ -539,7 +539,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "fracas"
+    "ex": "conectada"
    },
    {
     "tipo": "contraste",
@@ -571,7 +571,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "acento"
+    "ex": "fracas"
    },
    {
     "tipo": "fala",
@@ -599,7 +599,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "acento"
    },
    {
     "tipo": "situacao",
@@ -763,7 +763,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "pares"
    },
    {
     "tipo": "situacao",
@@ -799,7 +799,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "pares"
+    "ex": "conectada"
    },
    {
     "tipo": "contraste",
@@ -831,7 +831,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "conectada"
+    "ex": "fracas"
    },
    {
     "tipo": "situacao",
@@ -867,7 +867,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "fracas"
+    "ex": "acento"
    },
    {
     "tipo": "situacao",
@@ -903,7 +903,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "acento"
+    "ex": "pares"
    },
    {
     "tipo": "contraste",
@@ -935,7 +935,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "conectada"
    },
    {
     "tipo": "situacao",
@@ -971,7 +971,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "pares"
+    "ex": "fracas"
    },
    {
     "tipo": "contraste",
@@ -1003,7 +1003,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "conectada"
+    "ex": "acento"
    },
    {
     "tipo": "contraste",
@@ -1035,7 +1035,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "fracas"
+    "ex": "pares"
    },
    {
     "tipo": "contraste",
@@ -1067,7 +1067,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "acento"
+    "ex": "conectada"
    },
    {
     "tipo": "contraste",
@@ -1099,7 +1099,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "fracas"
    },
    {
     "tipo": "contraste",
@@ -1131,7 +1131,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "pares"
+    "ex": "acento"
    },
    {
     "tipo": "situacao",
@@ -1167,7 +1167,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "conectada"
+    "ex": "pares"
    },
    {
     "tipo": "contraste",
@@ -1199,7 +1199,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "fracas"
+    "ex": "conectada"
    },
    {
     "tipo": "situacao",
@@ -1231,7 +1231,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "acento"
+    "ex": "fracas"
    },
    {
     "tipo": "contraste",
@@ -1259,7 +1259,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "acento"
    },
    {
     "tipo": "fala",
@@ -1403,7 +1403,7 @@
    },
    {
     "tipo": "proprio",
-    "ex": "colocacoes"
+    "ex": "pares"
    },
    {
     "tipo": "contraste",

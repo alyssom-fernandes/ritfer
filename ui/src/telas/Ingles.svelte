@@ -1,13 +1,18 @@
 <!--
-  Ritfer: a área Inglês, com três abas: Ler (a biblioteca e o leitor), Praticar (os exercícios
+  Ritfer: a área da língua que a pessoa estuda, com três abas: Ler (a biblioteca e o leitor), Praticar (os exercícios
   de ouvir, gramática, escrita e fala) e Trilha (capacidades em ordem, com domínio medido).
   A aba escolhida fica guardada neste aparelho.
   Copyright (C) 2026 Alyssom Fernandes
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
-  import { untrack } from "svelte";
+  import { onMount, untrack } from "svelte";
   import Ler from "./Ler.svelte";
+  import Folha from "../lib/Folha.svelte";
+  import Linguas from "../lib/lingua/Linguas.svelte";
+  import Preparar from "../lib/lingua/Preparar.svelte";
+  import { lingua } from "../lib/lingua/atual.svelte";
+  import { disponiveis } from "../lib/lingua/pacotes";
   import { parar } from "../lib/pratica/audio";
   import { aplicarVersaoNova, recarregarParaAtualizar } from "../lib/wasm";
   import type { TextoDeFora } from "../lib/idioma/textoDeFora";
@@ -32,6 +37,11 @@
     /** um texto que chegou de fora (#ler=): abre direto no leitor */
     deFora?: TextoDeFora | null; onrecebido?: () => void;
   } = $props();
+  // com uma língua só pronta, não há o que trocar
+  let haOutras = $state(false);
+  let trocando = $state(false);
+  let escolhendo = $state(false);
+  onMount(() => { void disponiveis().then((d) => (haOutras = d.some((x) => x.lingua !== lingua.id))); });
   const guardada = (() => { try { return localStorage.getItem(CHAVE) as Aba | null; } catch { return null; } })();
   let aba = $state<Aba>(untrack(() => (deFora ? "ler" : exercicio ? "praticar" : abaInicial)) ?? (ABAS.some((a) => a.id === guardada) ? guardada! : "ler"));
   /** pedido de abrir um exercício (da trilha ou de outra tela) */
@@ -70,15 +80,19 @@
 
 <div class="ingles">
   <header class="faixa">
-    <h1 tabindex="-1">Inglês</h1>
-    <div class="abas" role="tablist" aria-label="Inglês">
+    <div class="titulo">
+      <h1 tabindex="-1">{escolhendo ? "Línguas" : lingua.titulo}</h1>
+      {#if haOutras && !escolhendo}<button class="trocar" aria-haspopup="dialog" onclick={() => (trocando = true)}>Trocar de língua</button>{/if}
+    </div>
+    {#if !escolhendo}<div class="abas" role="tablist" aria-label={lingua.titulo}>
       {#each ABAS as a (a.id)}
         <button id="aba-ingles-{a.id}" role="tab" aria-selected={aba === a.id} aria-controls="painel-ingles" tabindex={aba === a.id ? 0 : -1}
           onclick={() => { textoDoLer = null; escolher(a.id); }} onkeydown={tecla}>{a.rotulo}</button>
       {/each}
-    </div>
+    </div>{/if}
   </header>
-  <div id="painel-ingles" role="tabpanel" aria-labelledby="aba-ingles-{aba}">
+  <div id="painel-ingles" role={escolhendo ? undefined : "tabpanel"} aria-labelledby={escolhendo ? undefined : `aba-ingles-${aba}`}>
+    <Preparar bind:escolhendo>
     {#if aba === "ler"}
       <Ler abrirTexto={textoDoLer} {deFora} {onrecebido} onpraticar={(ex, arg, texto) => { textoDoLer = texto ?? null; pedido = { ex, arg, n: (pedido?.n ?? 0) + 1, de: "ler" }; escolher("praticar"); }} />
     {:else if aba === "praticar"}
@@ -88,12 +102,20 @@
     {:else}
       {#await carregarTrilha() then m}<m.default onabrir={abrirExercicio} />{:catch}{@render semAba()}{/await}
     {/if}
+    </Preparar>
   </div>
 </div>
+{#if trocando}
+  <Folha titulo="Trocar de língua" onfechar={() => (trocando = false)}>
+    <Linguas onescolher={() => { parar(); pedido = null; textoDoLer = null; trocando = false; }} />
+  </Folha>
+{/if}
 
 <style>
   /* o título da área e as abas; o conteúdo começa logo abaixo */
   .faixa { max-width: 480px; margin: 0 auto; padding: 14px 22px 0; }
+  .titulo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .trocar { min-height: 44px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--linha); }
   .faixa h1 { margin: 6px 0 8px; font-size: 31px; line-height: 1.1; font-weight: 760; font-stretch: 112%; letter-spacing: -0.022em; }
   .ingles :global(#painel-ingles > .v-pagina) { padding-top: 22px; }
   /* com um exercício ou um texto aberto, o título e as abas saem: o "voltar" basta */

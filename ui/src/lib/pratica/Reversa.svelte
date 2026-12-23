@@ -7,12 +7,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import { ouvirFala } from "../lingua/tocador";
   import Mesa from "./Mesa.svelte";
   import Correcao from "./Correcao.svelte";
   import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { audio, ditado, embaralhar, type FraseDitado } from "./conteudo";
+  import { creditoDe } from "./credito";
+  import { ditado, embaralhar, nivelDe, type FraseDitado } from "./conteudo";
   import { comparar, type Resultado } from "./comparar";
   import { registrar } from "./armazem";
   import { ouvir, parar } from "./audio";
@@ -30,15 +33,15 @@
   onMount(async () => { todas = await ditado(); await comecar((await nivelGuardado()) ?? 1); });
   async function comecar(n: number) {
     nivel = n; i = 0; escrito = ""; resultado = null;
-    fila = embaralhar(todas.filter((f) => f.nivel === n && f.pt)).slice(0, 10);
+    fila = embaralhar(todas.filter((f) => f.nivel === nivelDe(n) && f.pt)).slice(0, 10);
     await tick(); campo?.focus();
   }
   const atual = $derived(fila[i]);
   async function conferir() {
     if (!atual || resultado || !escrito.trim()) return;
-    resultado = await comparar(atual.en, escrito);
+    resultado = await comparar(atual.t, escrito);
     await registrar({ tipo: "escada", item: `reversa:${atual.id}`, ok: resultado.certo, novo: true, detalhe: { modo: "reversa", nivel } });
-    void ouvir(audio.ditado(atual.id), atual.en);
+    void ouvirFala(atual.a, atual.t);
   }
   async function proximo() { parar(); i++; escrito = ""; resultado = null; await tick(); campo?.focus(); }
   function tecla(e: KeyboardEvent) {
@@ -49,9 +52,9 @@
 </script>
 
 <Exercicio titulo="Do português de volta" {onvoltar} progresso={atual ? `${i + 1} de ${fila.length}` : ""}
-  dica="A frase está em português; escreva em inglês e compare com a original. Várias respostas podem servir: a comparação mostra o que foi igual e o que foi diferente, e você decide. Escrever antes de ver é o que fixa.">
+  dica="A frase está em português; escreva em {lingua.nome} e compare com a original. Várias respostas podem servir: a comparação mostra o que foi igual e o que foi diferente, e você decide. Escrever antes de ver é o que fixa.">
   {#if atual}
-    <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "info", titulo: resultado.certo ? "Igual à original" : `${resultado.acertos} de ${resultado.total} palavras iguais`, anuncio: `A original: ${atual.en}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Terminar" : "Próxima frase" } : null}>
+    <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "info", titulo: resultado.certo ? "Igual à original" : `${resultado.acertos} de ${resultado.total} palavras iguais`, anuncio: `A original: ${atual.t}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Terminar" : "Próxima frase" } : null}>
       {#snippet topo()}
         {#if i === 0 && !resultado}
           <div class="v-niveis" role="radiogroup" aria-label="Dificuldade">
@@ -65,12 +68,12 @@
         {#if !resultado!.certo}<p class="v-traducao">Se a sua diz a mesma coisa com outras palavras, ela também serve.</p>{/if}
       {/snippet}
       {#snippet pe()}
-        <label class="v-campo"><span>Em inglês, antes de ver a original</span>
-          <textarea class="curto" bind:this={campo} bind:value={escrito} lang="en" rows="2" autocapitalize="off" spellcheck="false" enterkeyhint="done" onkeydown={tecla}></textarea></label>
+        <label class="v-campo"><span>Em {lingua.nome}, antes de ver a original</span>
+          <textarea class="curto" bind:this={campo} bind:value={escrito} lang={lingua.id} rows="2" autocapitalize="off" spellcheck="false" enterkeyhint="done" onkeydown={tecla}></textarea></label>
         <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Comparar <kbd>Enter</kbd></button>
       {/snippet}
-      {#snippet extra()}<button class="botao" onclick={() => ouvir(audio.ditado(atual.id), atual.en)}>Ouvir a original</button>{/snippet}
-      {#snippet depois()}{#if resultado}<p class="v-credito">Tatoeba #{atual.enId} ({atual.enAutor}) e #{atual.ptId} ({atual.ptAutor}), CC BY 2.0 FR{atual.adaptada ? ", adaptada" : ""}</p>{/if}{/snippet}
+      {#snippet extra()}<button class="botao" onclick={() => ouvirFala(atual.a, atual.t)}>Ouvir a original</button>{/snippet}
+      {#snippet depois()}{#if resultado}<p class="v-credito">{creditoDe(atual)}</p>{/if}{/snippet}
     </Mesa>
   {:else if fila.length}
     <Fim numero={String(fila.length)} titulo="frases escritas" certas={fila.length} total={fila.length}>

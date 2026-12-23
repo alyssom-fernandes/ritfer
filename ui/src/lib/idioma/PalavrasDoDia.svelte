@@ -6,6 +6,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Exercicio from "../pratica/Exercicio.svelte";
   import Mesa from "../pratica/Mesa.svelte";
   import Fim from "../pratica/Fim.svelte";
@@ -87,7 +89,7 @@
       if (lerChave()) {
         try {
           const pref = lerPref();
-          som = await nucleo.midiaAdicionar(await nomeDoArquivo(r.frase.en, pref.voz), await sintetizar(r.frase.en, pref));
+          som = await nucleo.midiaAdicionar(await nomeDoArquivo(r.frase.t, pref.voz), await sintetizar(r.frase.t, pref));
         } catch { som = undefined; }
       }
       const baralho = localStorage.getItem("ritfer:fabrica-baralho") || "Ritfer::Fábrica";
@@ -131,10 +133,10 @@
   {:else if atual}
     <Mesa>
       {#snippet frente()}
-        <h2 class="palavra" lang="en">{atual.p.lema}</h2>
+        <h2 class="palavra" lang={lingua.id}><NaLingua t={atual.p.lema} /></h2>
         <p class="sig">{significado(atual.v)}</p>
         {#if atual.frase}
-          <p class="en" lang="en">{@html comNegrito(atual.frase.frase.en, atual.frase.forma)}</p>
+          <p class="en" lang={lingua.id}>{@html comNegrito(atual.frase.frase.t, atual.frase.forma)}</p>
           {#if atual.frase.frase.pt}<p class="v-traducao">{atual.frase.frase.pt}</p>{/if}
         {:else}<p class="v-traducao">Nenhuma frase do acervo tem esta palavra.</p>{/if}
       {/snippet}

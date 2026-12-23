@@ -7,6 +7,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import { onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import Fabrica from "../idioma/Fabrica.svelte";
@@ -74,9 +76,9 @@
             <button aria-pressed={escolhidas.has(c.lema)} onclick={() => alternar(c.lema)}>
               <i class="v-marca"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6.3 2.7 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></i>
               <span>
-                {#if c.lema.startsWith("pt:")}“{c.forma}”<em>Descubra como se diz, guarde a palavra em inglês e apague esta nota</em>
-                {:else}<span lang="en">{c.lema}</span>
-                  {#if c.frase}<em class="frase" lang="en">{#each destacar(c.frase, c.forma) as p, n (n)}{#if p.d}<b>{p.t}</b>{:else}{p.t}{/if}{/each}</em>{/if}{/if}
+                {#if c.lema.startsWith("pt:")}“{c.forma}”<em>Descubra como se diz, guarde a palavra em {lingua.nome} e apague esta nota</em>
+                {:else}<span lang={lingua.id}><NaLingua t={c.lema} /></span>
+                  {#if c.frase}<em class="frase" lang={lingua.id}>{#each destacar(c.frase, c.forma) as p, n (n)}{#if p.d}<b>{p.t}</b>{:else}{p.t}{/if}{/each}</em>{/if}{/if}
                 <em>{c.fonte}, {data(c.em)}{(c.vezes ?? 1) > 1 ? `. Guardada ${c.vezes} vezes` : ""}</em>
               </span>
             </button>

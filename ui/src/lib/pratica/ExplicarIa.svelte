@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
   import { respostaIa, temChaveIa } from "../idioma/ia";
 
   let { frase, certa, tentativa, pedido = "" }: { frase: string; certa: string; tentativa: string; pedido?: string } = $props();
@@ -19,7 +20,7 @@
     erro = "";
     try {
       texto = await respostaIa(
-        "Você é um professor de inglês para brasileiros. Responda em português do Brasil, em no máximo 4 frases curtas, sem rodeios. Se a tentativa do aluno também estiver correta, diga isso.",
+        `Você é um professor de ${lingua.nome} para brasileiros. Responda em português do Brasil, em no máximo 4 frases curtas, sem rodeios. Se a tentativa do aluno também estiver correta, diga isso.`,
         certa
           ? `${pedido || "Explique por que a resposta certa é essa e o que está errado na tentativa."}\nFrase: ${frase}\nResposta certa: ${certa}\nTentativa do aluno: ${tentativa || "(em branco)"}`
           : `${pedido || "Explique em português o sentido e a gramática desta frase."}\nFrase: ${frase}`,

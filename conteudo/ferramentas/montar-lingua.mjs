@@ -14,6 +14,7 @@ import { createHash } from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { spawnSync } from "node:child_process";
 import { ler, conferir, contar, completar, palavrasDe, RAIZ, REGUA } from "./conferir.mjs";
+import { ANTES, depoisDe } from "../../ui/src/lib/lingua/contexto.ts";
 
 const TETO = 2 * 1024 * 1024;
 const sha = (b) => createHash("sha256").update(b).digest("hex");
@@ -148,15 +149,66 @@ function leituras(textos) {
   return JSON.parse(r.stdout);
 }
 
+const FUNCAO = new Set(["det", "article", "prep", "conj", "pron", "num", "intj"]);
+const raizPt = (x) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(" ")[0].replace(/(?<=..)(?:[aeo]?s|[aeo])$/, "");
+const INFINITIVO = { es: /[aeií]r(se)?$/, fr: /(er|ir|re)$/, de: /n$/, en: /./ };
+/** De forma para verbete, como o app usa. Plural, feminino e tempo de verbo voltam à palavra de origem, mesmo com
+ *  verbete próprio. Palavra de função e a que tem outro sentido valem por si. A que é nome e também forma de verbo
+ *  ("talla", "building") guarda as duas leituras, a mais comum nas frases primeiro (ui/src/lib/lingua/contexto.ts). */
+export function formasDoApp(lingua, formas, dic, tsv, posto = new Map()) {
+  const classes = (v) => new Set((v?.sentidos ?? []).filter((x) => x.pt.length).map((x) => x.classe)), out = {}, duvida = new Map();
+  // forma de dicionário ("votaba" vem de "votar") não volta a outra palavra; estas do inglês são mais o passado do que o verbo raro
+  const ehBase = new Set(Object.entries(formas).flatMap(([w, b]) => [b].flat().filter((x) => x !== w)));
+  for (const w of ["found", "saw", "felt", "fell", "lay", "bore", "wound", "ground"]) if (lingua === "en") ehBase.delete(w);
+  const raizes = (v) => v.sentidos.flatMap((x) => x.pt.map(raizPt));
+  for (const [w, b] of Object.entries(formas)) {
+    const bases = [b].flat().filter((x) => x !== w).sort((x, y) => (posto.get(x) ?? 1e9) - (posto.get(y) ?? 1e9)), boas = bases.filter((x) => classes(dic[x]).size), eu = dic[w], minhas = classes(eu);
+    const guarda = (r) => { if (r.length) out[w] = r.length > 1 ? [...new Set(r)] : r[0]; };
+    if (!minhas.size || eu.depois) { guarda(boas.length ? boas : bases); continue; }
+    const minhaRaiz = new Set(raizes(eu)), verbos = boas.filter((x) => classes(dic[x]).has("verb"));
+    const iguais = boas.filter((x) => raizes(dic[x]).some((r) => minhaRaiz.has(r)) && [...minhas].some((c) => c !== "verb" && classes(dic[x]).has(c)));
+    const funcao = [...minhas].some((c) => FUNCAO.has(c)), nome = ["noun", "adj", "adv", "name"].some((c) => minhas.has(c));
+    if (iguais.length && (!funcao || (posto.get(iguais[0]) ?? 1e9) < (posto.get(w) ?? 1e9))) guarda(iguais);
+    else if (funcao || !verbos.length || (minhas.has("verb") && ehBase.has(w))) continue;
+    else if (!nome) guarda([...verbos, w]);
+    else { out[w] = [w, ...verbos]; duvida.set(w, [0, 0]); }
+  }
+  if (ANTES[lingua]) {
+    for (const linha of tsv.split("\n")) {
+      const ws = linha.slice(0, linha.indexOf("\t")).toLowerCase().replace(/’/g, "'").match(/[\p{L}\p{M}]+(?:'[\p{L}]+)*'?/gu) ?? [];
+      for (let k = 1; k < ws.length; k++) { const c = duvida.get(ws[k]), q = c && depoisDe(lingua, ws[k], ws[k - 1]); if (q) c[q === "nome" ? 0 : 1]++; }
+    }
+    for (const [w, [n, v]] of duvida) if (v > n) out[w] = [...out[w].slice(1), w];
+  }
+  // a forma de dois verbos ("creo": crear ou creer) fica com o que as traduções das frases mostram, quando a folga é clara
+  const chao = (x) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase(), inicios = new Map();
+  const inicio = (b) => inicios.get(b) ?? inicios.set(b, [...new Set(dic[b].sentidos.flatMap((x) => x.pt.map((p) => { const w = chao(p).split(" ")[0]; return w.length > 5 ? w.slice(0, Math.min(5, w.length - 2)) : w.replace(/[aeio]r$/, "").slice(0, 4); })))].filter((r) => r.length > 1)).get(b);
+  const varias = new Map(Object.entries(out).filter(([, b]) => Array.isArray(b)).map(([w, b]) => [w, b.filter((x) => x !== w && classes(dic[x]).size)]).filter(([, b]) => b.length > 1 && inicio(b[0]).length).map(([w, bases]) => [w, { bases, n: bases.map(() => 0) }]));
+  for (const linha of varias.size ? tsv.split("\n") : []) {
+    const [t, pt] = linha.split("\t"), doido = pt && [...new Set(t.toLowerCase().match(/[\p{L}\p{M}]+/gu) ?? [])].filter((w) => varias.has(w));
+    if (!doido?.length) continue;
+    const ps = chao(pt).match(/\p{L}+/gu) ?? [];
+    for (const w of doido) { const x = varias.get(w), bate = x.bases.map((b) => inicio(b).some((r) => ps.some((p) => p.startsWith(r)))); if (bate.filter(Boolean).length === 1) x.n[bate.indexOf(true)]++; }
+  }
+  for (const [w, { bases, n }] of varias) {
+    const m = n.indexOf(Math.max(...n));
+    if (m && n[m] >= 5 && n[m] >= 5 * n[0] && classes(dic[bases[m]]).has("verb") && INFINITIVO[lingua]?.test(bases[m])) { const eu = out[w][0] === w; out[w] = [...(eu ? [w] : []), bases[m], ...out[w].filter((x) => x !== bases[m] && !(eu && x === w))]; }
+  }
+  return out;
+}
+
 /** Os textos e a prática como vão no pacote: com a aspa da língua, a contagem de palavras e sem as anotações do escritor. */
 export function conteudoDoPacote(lingua, d) {
   // tipografia antes das chaves: o texto da tela é o do pacote
   const passa = (v, k) => (Array.isArray(v) ? v.map((x) => passa(x, k)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([c, x]) => [c, c.startsWith("_") || c === "pt" ? x : passa(x, c)])) : tipografia(lingua, k === "t" || k === "f" ? aspas(lingua, v) : v));
   if (ASPAS[lingua]) for (const k of ["textos", "dialogos", "situacoes", "contrastes", "sistema", "perguntas", "ditado", "proprios"]) d[k] = passa(d[k]);
+  // as falas põem a chave do áudio em cada item: antes da cópia, senão o item vai mudo para o pacote
+  const falas = falar(d);
   const limpo = (x) => Object.fromEntries(Object.entries(x).filter(([k, v]) => !k.startsWith("_") && !["nomes_", "le", "lugar"].includes(k) && v !== undefined));
   const quantas = (x) => palavrasDe(lingua, x.paragrafos.flatMap((p) => p.f.map((f) => f[0])).join(lingua === "ja" ? "" : " ")).length;
   return {
-    textos: d.textos.map((x) => { const t = limpo(x); delete t.nomes; delete t.vozes; return { ...t, n: quantas(x) }; }),
+    falas,
+    textos: d.textos.map((x) => { const t = limpo(x); delete t.nomes; delete t.vozes; return { ...t, tema: t.tema.replaceAll("-", " "), n: quantas(x) }; }),
     livres: (d.livres ?? []).map((x) => { const t = limpo(x); delete t.nomes; return { palavras: [], perguntas: [], ...t, n: quantas(x) }; }),
     pratica: {
       contrastes: d.contrastes.map(limpo), dialogos: d.dialogos.map(limpo), situacoes: d.situacoes.map(limpo),
@@ -172,8 +224,7 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
   const { erros } = conferir(d);
   if (erros.length && !parcial) throw new Error(`${erros.length} erros no conteúdo; rode conferir.mjs ${lingua}`);
   if (!d.ficha) throw new Error(`falta conteudo/${lingua}/lingua.json`);
-  const pronto = conteudoDoPacote(lingua, d);
-  const falas = falar(d);
+  const pronto = conteudoDoPacote(lingua, d), { falas } = pronto;
   const fonte = fontesDeAudio(levas, pacote);
   const semAudio = falas.filter((f) => !fonte.tem(f.k));
   if (semAudio.length && !parcial) throw new Error(`${semAudio.length} falas sem áudio (ex.: "${semAudio[0].t}"); rode "falas", gere e monte com --levas`);
@@ -227,9 +278,9 @@ export function montar(lingua, { levas = [], parcial = false, saida } = {}) {
     const dic = dicionarioDoApp(JSON.parse(readFileSync(join(dados, "dicionario.json"), "utf8")), d.correcoes, d.revisao, lingua === "en");
     palavrasDic = Object.values(dic).filter((v) => v.sentidos.some((s) => s.pt.length)).length;
     grava("base", "dicionario", json(dic));
-    grava("base", "formas", readFileSync(join(dados, "formas.json")));
     grava("base", "frequencia", json(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).slice(0, 25000)));
     const tsv = readFileSync(join(dados, "frases.tsv"));
+    grava("base", "formas", json(formasDoApp(lingua, JSON.parse(readFileSync(join(dados, "formas.json"), "utf8")), dic, tsv.toString("utf8"), new Map(JSON.parse(readFileSync(join(dados, "frequencia.json"), "utf8")).map((w, i) => [w, i])))));
     nFrases = tsv.toString("utf8").split("\n").length - 1;
     grava("frases", "frases", tsv);
   } else if (!parcial) throw new Error(`faltam os dados: rode lingua.mjs ${lingua} frases dicionario`);

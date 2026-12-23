@@ -56,7 +56,7 @@
       <div><dt>Leitura, escuta, vídeo e fala</dt><dd>{horas(f.inputMs)}</dd></div>
       {#if f.melhorMes}<div><dt>Mês com mais dias de estudo</dt><dd>{f.melhorMes}</dd></div>{/if}
     </dl>
-    <p>Os exercícios e as horas de inglês são deste aparelho; o resto vem da coleção.</p>
+    <p>Os exercícios e as horas de língua são deste aparelho; o resto vem da coleção.</p>
   {:else}<p>Calculando…</p>{/if}
 </section>
 

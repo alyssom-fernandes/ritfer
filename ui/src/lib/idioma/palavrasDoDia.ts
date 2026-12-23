@@ -7,14 +7,16 @@
 // A lista do dia fica guardada neste aparelho: criar um cartão ou marcar "já sei" não puxa
 // outra palavra no lugar (senão a lista nunca acabaria); "Mais 5" pede outras de propósito.
 
+import { lingua } from "../lingua/atual.svelte";
 import { lema, type Conhecimento } from "./conhecidas";
 import { candidatas, type Candidata } from "./fabrica";
 import { dicionario, frequencia, type Verbete } from "./pacote";
 
 export const POR_DIA = 5;
-const CHAVE = "ritfer:palavras-do-dia";
+/** uma lista por língua (a do inglês guarda a chave de sempre) */
+const chave = () => "ritfer:palavras-do-dia" + (lingua.id === "en" ? "" : `-${lingua.id}`);
 
-/** A lista de frequência vem das frases do Tatoeba: nomes de gente e de lugar aparecem lá no
+/** Só o inglês precisa desta lista: nas outras, o dicionário já marca os nomes. A lista de frequência vem das frases do Tatoeba: nomes de gente e de lugar aparecem lá no
  *  alto (Tom, Mary, Boston). Estes, entre as 3.000 primeiras, não servem de cartão. */
 const NOMES = new Set(("tom mary john alice ken jim bob jack tony mike boston australia china japan york africa america " +
   "india europe france mars google mr mrs ms brazil tokyo washington paris asia canada korea mexico russia texas chicago " +
@@ -32,10 +34,11 @@ const GRAMATICAIS = new Set(("a an the i you he she it we they me him her us the
   "those is are was were be been am do does did have has had will would can could shall should may might must to of in on at " +
   "by for with from up down out over into about as and or but so if not no yes there here then than when where what who " +
   "which how why all some any very too also just only even oh ok").split(" "));
-const CLASSES_FORA = new Set(["det", "pron", "prep", "conj", "particle", "intj"]);
+const CLASSES_FORA = new Set(["det", "pron", "prep", "conj", "particle", "intj", "article", "name", "contraction"]);
 
 /** nome de gente, de lugar ou de marca: não é vocabulário para sugerir nem para testar */
-export const ehNome = (w: string) => NOMES.has(w.toLowerCase());
+export const ehNome = (w: string) => lingua.id === "en" && NOMES.has(w.toLowerCase());
+const gramatical = (w: string) => lingua.id === "en" && GRAMATICAIS.has(w);
 
 export interface PalavraDoDia { lema: string; posto: number }
 interface Guardado { dia: string; palavras: PalavraDoDia[] }
@@ -47,12 +50,12 @@ export function hoje(d = new Date()): string {
 
 function ler(): Guardado | null {
   try {
-    const g = JSON.parse(localStorage.getItem(CHAVE) ?? "null") as Guardado | null;
+    const g = JSON.parse(localStorage.getItem(chave()) ?? "null") as Guardado | null;
     return g && g.dia === hoje() && Array.isArray(g.palavras) ? g : null;
   } catch { return null; }
 }
 function gravar(g: Guardado) {
-  try { localStorage.setItem(CHAVE, JSON.stringify(g)); } catch { /* vale só agora */ }
+  try { localStorage.setItem(chave(), JSON.stringify(g)); } catch { /* vale só agora */ }
 }
 
 /** A lista de hoje, se já foi escolhida (para a biblioteca mostrar sem carregar o dicionário). */
@@ -61,7 +64,7 @@ export function listaGuardada(): PalavraDoDia[] | null {
 }
 
 /** serve de cartão: tem tradução em português e não é só palavra gramatical */
-function serve(v: Verbete | undefined): boolean {
+export function serve(v: Verbete | undefined): boolean {
   if (!v) return false;
   const comPt = v.sentidos.filter((s) => s.pt.length);
   return comPt.length > 0 && !CLASSES_FORA.has(comPt[0].classe);
@@ -74,9 +77,9 @@ export async function escolher(k: Conhecimento, n: number, fora: Set<string>): P
   const vistos = new Set<string>();
   for (const [w, posto] of freq) {
     if (out.length >= n) break;
-    if (w.length < 2 || NOMES.has(w) || GRAMATICAIS.has(w)) continue;
+    if ((w.length < 2 && lingua.id !== "ja") || ehNome(w) || gramatical(w)) continue;
     const l = lema(w);
-    if (vistos.has(l) || fora.has(l) || NOMES.has(l) || GRAMATICAIS.has(l)) continue;
+    if (vistos.has(l) || fora.has(l) || ehNome(l) || gramatical(l)) continue;
     vistos.add(l);
     // só a palavra nova de verdade: "estudando" já está num cartão; vista, suposta e sei contam como sabidas
     if (k.estado(l) !== "nova" || !serve(d[l])) continue;

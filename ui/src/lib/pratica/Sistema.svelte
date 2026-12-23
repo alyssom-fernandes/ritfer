@@ -6,13 +6,15 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import Correcao from "./Correcao.svelte";
   import Fim from "./Fim.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
   import ExplicarIa from "./ExplicarIa.svelte";
-  import { embaralhar, sistema, type Corrigir, type Natural, type Transformar } from "./conteudo";
+  import { chaveSistema, embaralhar, sistema, type Corrigir, type Natural, type Transformar } from "./conteudo";
   import { compararVarias, type Resultado } from "./comparar";
   import { acertoNoPadrao, eventos, registrar, registrarErro } from "./armazem";
   import { ROTULOS_PADRAO } from "./regras";
@@ -38,7 +40,7 @@
     if (padrao) comecar("misto");
   });
 
-  const chave = (it: Item) => it.modo === "natural" ? `n:${it.x.a}` : `${it.modo[0]}:${it.x.f}`;
+  const chave = (it: Item) => chaveSistema(it.modo, it.x);
   function comecar(m: Modo | "misto") {
     if (!dados) return;
     modo = m;
@@ -54,7 +56,7 @@
   function limpar() { escrito = ""; resultado = null; escolha = null; dica = 0; void tick().then(() => campo?.focus()); }
   // pista em degraus, só se a pessoa pedir: primeiro o ponto, depois as iniciais da resposta
   let dica = $state(0);
-  const iniciais = (frase: string) => frase.split(/\s+/).map((w) => w.replace(/^([A-Za-z'])[A-Za-z']*/, (_, a: string) => a + "…")).join(" ");
+  const iniciais = (frase: string) => frase.split(/\s+/).map((w) => w.replace(/^([¿¡«„“]*\p{L})[\p{L}\p{M}'’-]*/u, (_, a: string) => a + "…")).join(" ");
   const atual = $derived(fila[i]);
 
   async function anotar(ok: boolean, pad: string | undefined, errado: string, certo: string) {
@@ -116,13 +118,13 @@
         {#snippet frente()}<h2 class="v-pergunta grande">Qual soa mais natural?</h2>{/snippet}
         {#snippet verso()}
           {#if atual.modo === "natural"}
-            <p class="v-frase" lang="en">{atual.x[atual.x.c]}</p>
+            <p class="v-frase" lang={lingua.id}><NaLingua t={atual.x[atual.x.c]} /></p>
             <p class="porque">{atual.x.e}</p>
           {/if}
         {/snippet}
         {#snippet pe()}
           {#if atual.modo === "natural"}
-            <div class="v-ops">{#each atual.ordem as l, n (l)}<button lang="en" onclick={() => escolher(l)}><kbd>{n + 1}</kbd>{atual.x[l]}</button>{/each}</div>
+            <div class="v-ops">{#each atual.ordem as l, n (l)}<button lang={lingua.id} onclick={() => escolher(l)}><kbd>{n + 1}</kbd>{atual.x[l]}</button>{/each}</div>
           {/if}
         {/snippet}
       </Mesa>
@@ -130,19 +132,19 @@
       <Mesa retorno={resultado ? { estado: resultado.certo ? "certo" : "quase", titulo: resultado.certo ? "Certo" : "Quase: veja a diferença", anuncio: resultado.certo ? "" : `Uma resposta certa: ${atual.x.r[0]}`, acao: proximo, rotulo: i + 1 >= fila.length ? "Ver o resultado" : "Próxima" } : null}>
         {#snippet frente()}
             <p class="pede">{atual.modo === "transformar" ? atual.x.pede : "Corrija a frase"}</p>
-            <p class="v-frase" lang="en">{atual.x.f}</p>
-            {#if dica >= 1}<p class="v-traducao" role="status">{#if atual.x.padrao && ROTULOS_PADRAO[atual.x.padrao]}Ponto: {ROTULOS_PADRAO[atual.x.padrao]}.{:else}Pense no tempo verbal e na ordem das palavras.{/if}{#if dica >= 2}{" "}<b lang="en">{iniciais(atual.x.r[0])}</b>{/if}</p>{/if}
+            <p class="v-frase" lang={lingua.id}><NaLingua t={atual.x.f} /></p>
+            {#if dica >= 1}<p class="v-traducao" role="status">{#if atual.x.padrao && ROTULOS_PADRAO[atual.x.padrao]}Ponto: {ROTULOS_PADRAO[atual.x.padrao]}.{:else}Pense no tempo verbal e na ordem das palavras.{/if}{#if dica >= 2}{" "}<b lang={lingua.id}><NaLingua t={iniciais(atual.x.r[0])} /></b>{/if}</p>{/if}
         {/snippet}
         {#snippet verso()}
           {#if resultado}
             <Correcao ops={resultado.ops} />
-            {#if !resultado.certo}<p class="v-traducao">Uma resposta certa: <b lang="en">{atual.x.r[0]}</b></p>{/if}
+            {#if !resultado.certo}<p class="v-traducao">Uma resposta certa: <b lang={lingua.id}><NaLingua t={atual.x.r[0]} /></b></p>{/if}
             {#if atual.modo === "corrigir"}<p class="porque">{atual.x.e}</p>{/if}
           {/if}
         {/snippet}
         {#snippet pe()}
           <label class="v-campo"><span>Sua frase</span>
-            <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+            <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
           <button class="v-grande" onclick={conferir} disabled={!escrito.trim()}>Conferir <kbd>Enter</kbd></button>
           {#if dica < 2}<button class="v-quieto" onclick={() => dica++}>{dica ? "Mais uma pista" : "Pedir uma pista"}</button>{/if}
         {/snippet}

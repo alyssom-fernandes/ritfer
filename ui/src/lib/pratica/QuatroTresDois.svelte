@@ -7,6 +7,8 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import Fim from "./Fim.svelte";
   import Icone from "../Icone.svelte";
@@ -104,7 +106,7 @@
     {@const falando = rodada === 0 || rodada === 1 || rodada === 2}
     <Mesa tempo={falando ? resta / tempos[rodada] : 1}>
       {#snippet frente()}
-        <p class="v-frase" lang="en">{tema!.en}</p>
+        <p class="v-frase" lang={lingua.id}><NaLingua t={tema!.t} /></p>
         <p class="v-traducao">{tema!.pt}</p>
         <p class="relogio" class:parado={!falando} role="timer" aria-live="off">{mmss(falando ? resta : tempos[rodada === -1 ? 0 : proxima])}</p>
         <ol class="tempos" aria-label="As três vezes">{#each tempos as s, k (k)}<li class:feita={k < rodada} class:agora={k === (rodada === -1 ? 0 : Math.ceil(rodada))}><i class="peca" class:feita={k < rodada}></i>{mmss(s)}</li>{/each}</ol>

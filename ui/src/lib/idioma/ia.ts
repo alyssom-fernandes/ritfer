@@ -9,9 +9,14 @@
 // A fábrica mostra que a frase é gerada, e a nota leva a etiqueta "fonte::ia".
 
 import { emTauri } from "../nucleo";
-import { CONHECIDOS, lema, type Conhecimento } from "./conhecidas";
+import { lingua } from "../lingua/atual.svelte";
+import type { IdLingua } from "../lingua/linguas";
+import { comLema, lema, novasDe, type Conhecimento } from "./conhecidas";
 import type { Candidata } from "./fabrica";
-import { palavras, tokens } from "./pacote";
+
+/** O nome da língua como os pedidos à IA (em inglês) o dizem. */
+export const EM_INGLES: Record<IdLingua, string> = { en: "English", es: "Spanish", fr: "French", de: "German", ja: "Japanese" };
+const COMO: Record<IdLingua, string> = { en: "American English", es: "Latin American Spanish", fr: "French (as spoken in France)", de: "German (as spoken in Germany)", ja: "Japanese (polite です/ます style)" };
 
 const CHAVE = "ritfer:ia-chave";
 export const MODELO = "llama-3.3-70b-versatile";
@@ -58,30 +63,29 @@ function lerJson<T>(t: string): T {
 
 /** Pede frases simples com a palavra e devolve só as que passam na validação. */
 export async function frasesIa(alvo: string, k: Conhecimento, quantas = 8): Promise<Candidata[]> {
-  const l = lema(alvo);
+  const l = lema(alvo, k.l), ja = k.l === "ja";
   const corpo = {
     model: MODELO,
     temperature: 0.8,
     response_format: { type: "json_object" },
     messages: [
-      { role: "system", content: "You write short, natural American English sentences for Brazilian learners and translate them into natural Brazilian Portuguese. Answer only with JSON." },
-      { role: "user", content: `Write ${quantas} different everyday sentences (A2 level, 5 to 12 words) that use the English word "${l}" in its most common meaning (any inflected form is fine). Use only very common words besides it. Avoid names of real people, brands and dates. Return {"frases":[{"en":"...","pt":"..."}]} with a natural Brazilian Portuguese translation (você, ônibus, celular).` },
+      { role: "system", content: `You write short, natural ${COMO[k.l]} sentences for Brazilian learners and translate them into natural Brazilian Portuguese. Answer only with JSON.` },
+      { role: "user", content: `Write ${quantas} different everyday sentences (A2 level, ${ja ? "8 to 25 characters" : "5 to 12 words"}) that use the ${EM_INGLES[k.l]} word "${l}" in its most common meaning (any inflected form is fine). Use only very common words besides it. Avoid names of real people, brands and dates. Return {"frases":[{"t":"...","pt":"..."}]} with a natural Brazilian Portuguese translation (você, ônibus, celular).` },
     ],
   };
   const resposta = lerJson<{ choices?: { message?: { content?: string } }[] }>(await chamar(corpo));
   const conteudo = resposta.choices?.[0]?.message?.content ?? "{}";
   const frases = lerJson<{ frases?: unknown }>(conteudo).frases ?? [];
   if (!Array.isArray(frases)) throw new Error(FORA_DO_FORMATO);
-  const lista = frases as { en?: string; pt?: string }[];
+  const lista = frases as { t?: string; pt?: string }[];
   const out: Candidata[] = [];
   lista.forEach((f, i) => {
-    if (!f || typeof f.en !== "string" || typeof f.pt !== "string" || !f.en || !f.pt) return;
-    const ws = palavras(f.en);
-    const forma = tokens(f.en).find((t) => t.palavra && lema(t.t) === l)?.t;
-    if (!forma || ws.length < 4 || ws.length > 16) return;
-    const novas = [...new Set(ws.filter((w) => lema(w) !== l && w.length > 1 && !CONHECIDOS.includes(k.estado(w))).map(lema))];
+    if (!f || typeof f.t !== "string" || typeof f.pt !== "string" || !f.t || !f.pt) return;
+    const ws = comLema(k.ap, f.t), forma = ws.find((w) => w.lema === l)?.t;
+    if (!forma || ws.length < (ja ? 3 : 4) || ws.length > 16) return;
+    const novas = novasDe(f.t, k, [l]);
     if (novas.length > 2) return;
-    out.push({ frase: { en: f.en.trim(), pt: f.pt.trim(), enId: `ia-${Date.now()}-${i}`, enAutor: `IA (Groq, ${MODELO})`, ptId: "", ptAutor: "IA" }, forma, novas, tamanho: ws.length });
+    out.push({ frase: { t: f.t.trim(), pt: f.pt.trim(), id: `ia-${Date.now()}-${i}`, autor: `IA (Groq, ${MODELO})`, ptId: "", ptAutor: "IA", nativo: false }, forma, novas, tamanho: ws.length });
   });
   return out.sort((a, b) => a.novas.length - b.novas.length || a.tamanho - b.tamanho);
 }

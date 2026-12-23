@@ -7,14 +7,18 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import Fim from "./Fim.svelte";
   import Icone from "../Icone.svelte";
   import { onDestroy, onMount } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { audio, dialogos, embaralhar, type Dialogo } from "./conteudo";
+  import { ouvirFala } from "../lingua/tocador";
+  import { blocosDe, juntarBlocos } from "../lingua/apoio.svelte";
+  import { dialogos, embaralhar, type Dialogo } from "./conteudo";
   import { eventos, registrar, guardarGravacao } from "./armazem";
-  import { esperar, ouvir, parar, tocar } from "./audio";
+  import { esperar, parar } from "./audio";
   import { GRAVACAO_NAO_GUARDADA, MICROFONE_FECHADO, microfone, temGravador, tocarGravacao, type Gravacao } from "../voz";
 
   let { id, onvoltar }: { id?: string; onvoltar: () => void } = $props();
@@ -32,8 +36,7 @@
     if (id) { const x = lista.find((y) => y.id === id); if (x) abrir(x); }
   });
   onDestroy(() => { pararTudo(); mic.soltar(); });
-  /** a fala com o mp3 gravado; a que mudou e ainda não tem mp3, pela voz do sistema */
-  const tocarFala = (k: number) => { const f = d!.falas[k]; return f.semAudio ? ouvir(null, f.en) : tocar(audio.dialogo(d!.id, k)); };
+  const tocarFala = (k: number) => ouvirFala(d!.falas[k].a, d!.falas[k].t);
   function abrir(x: Dialogo) { d = x; etapa = "ouvir"; tocando = -1; comPt = false; }
 
   // ------------------------------------------------ ouvir
@@ -141,7 +144,7 @@
   const minhas = $derived(d ? d.falas.filter((f) => f.q === papel).length : 0);
   const saiuTudo = $derived(notas.filter(Boolean).length / (notas.length || 1) >= 0.8);
   /** as duas primeiras palavras da fala: o empurrão antes de ver a frase inteira */
-  const comeco = (en: string) => `${en.split(" ").slice(0, 2).join(" ")}…`;
+  const comeco = (t: string) => `${juntarBlocos(blocosDe(t).slice(0, 2))}…`;
   const fimDoPapel = $derived(etapa === "papel" && d && vez >= d.falas.length);
 </script>
 
@@ -152,7 +155,7 @@
       <h2 class="v-pergunta">Que conversa você quer fazer?</h2>
       <ul class="v-linhas">
         {#each lista as x (x.id)}
-          <li><button onclick={() => abrir(x)}><span>{x.titulo}<em>{x.objetivo[0].toUpperCase() + x.objetivo.slice(1)}</em></span><small>{feitos.has(x.id) ? "Feito" : x.nivel}</small></button></li>
+          <li><button onclick={() => abrir(x)}><span>{x.titulo}</span><small>{feitos.has(x.id) ? "Feito" : x.nivel}</small></button></li>
         {/each}
       </ul>
     </div>
@@ -173,15 +176,15 @@
     <Mesa outro={!suaVez}>
       {#snippet topo()}{@render etapas()}{/snippet}
       {#snippet frente()}
-        <p class="v-rot">Sua vez, em inglês. Fala {Math.min(minhas, notas.length + 1)} de {minhas}</p>
+        <p class="v-rot">Sua vez, em {lingua.nome}. Fala {Math.min(minhas, notas.length + 1)} de {minhas}</p>
         {#if f}<p class="v-frase">{f.pt}</p>
-          {#if mostrarEn}<p class="modelo" lang="en">{f.en}</p>{#if f.nota}<p class="v-credito">{f.nota}</p>{/if}
-          {:else if pista}<p class="modelo" lang="en">{comeco(f.en)}</p>
+          {#if mostrarEn}<p class="modelo" lang={lingua.id}><NaLingua t={f.t} /></p>{#if f.nota}<p class="v-credito">{f.nota}</p>{/if}
+          {:else if pista}<p class="modelo" lang={lingua.id}><NaLingua t={comeco(f.t)} /></p>
           {:else}<button class="v-elo" onclick={() => (pista = true)}>Ver uma pista</button>{/if}{/if}
       {/snippet}
       {#snippet verso()}
         <p class="v-rot">{dele.q} está falando</p>
-        <p class="v-frase" lang="en">{dele.en}</p>
+        <p class="v-frase" lang={lingua.id}><NaLingua t={dele.t} /></p>
       {/snippet}
       {#snippet pe()}
         {#if suaVez}
@@ -206,7 +209,7 @@
       <ol class="conversa">
         {#each d.falas as f, k (k)}
           <li class:meu={f.q === "B"} class:apagada={tocando >= 0 && tocando !== k}>
-            <button class="v-fala" class:minha={f.q === "B"} onclick={() => { pararTudo(); void tocarFala(k); }} title="Ouvir esta fala" lang="en">{f.en}</button>
+            <button class="v-fala" class:minha={f.q === "B"} onclick={() => { pararTudo(); void tocarFala(k); }} title="Ouvir esta fala" lang={lingua.id}><NaLingua t={f.t} /></button>
             {#if comPt}<span class="v-credito">{f.pt}{#if f.nota}<br />{f.nota}{/if}</span>{/if}
           </li>
         {/each}
@@ -224,11 +227,11 @@
       </div>
       {#if ordem.length}
         <ol class="conversa">
-          {#each ordem as k, n (k)}{@const fora = errada && n === ordem.length - 1}<li class:meu={d.falas[k].q === "B"}>{#if fora}<button class="v-fala fora" class:minha={d.falas[k].q === "B"} onclick={desfazer} title="Tirar esta fala" lang="en">{d.falas[k].en}</button>{:else}<span class="v-fala" class:minha={d.falas[k].q === "B"} lang="en">{d.falas[k].en}</span>{/if}</li>{/each}
+          {#each ordem as k, n (k)}{@const fora = errada && n === ordem.length - 1}<li class:meu={d.falas[k].q === "B"}>{#if fora}<button class="v-fala fora" class:minha={d.falas[k].q === "B"} onclick={desfazer} title="Tirar esta fala" lang={lingua.id}><NaLingua t={d.falas[k].t} /></button>{:else}<span class="v-fala" class:minha={d.falas[k].q === "B"} lang={lingua.id}><NaLingua t={d.falas[k].t} /></span>{/if}</li>{/each}
         </ol>
       {/if}
       {#if montou === null}
-        <div class="v-ops">{#each pilha as p (p.k)}{#if !p.usado}<button lang="en" onclick={() => pegar(p)}>{d.falas[p.k].en}</button>{/if}{/each}</div>
+        <div class="v-ops">{#each pilha as p (p.k)}{#if !p.usado}<button lang={lingua.id} onclick={() => pegar(p)}>{d.falas[p.k].t}</button>{/if}{/each}</div>
         {#if ordem.length}<button class="v-quieto" onclick={desfazer}>Tirar a última</button>{/if}
       {:else}
         <div class="fazer"><button class="v-grande" onclick={() => comecarPapel("B")}>Fazer um dos papéis</button><button class="v-quieto" onclick={comecarMontar}>Montar de novo</button></div>

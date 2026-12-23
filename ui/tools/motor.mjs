@@ -25,9 +25,20 @@ function outroInstalado() {
 const extra = outroInstalado();
 // os argumentos de linha de comando são do Chromium; o WebKit nem abre com eles
 const limpar = (o) => (MOTOR === "webkit" ? (({ args, ...resto }) => resto)(o) : o);
+// O perfil dos testes é o de quem já estudava inglês: o conteúdo dele vem sozinho, como vem para essa pessoa.
+// Quem testa a primeira escolha de língua abre com { semLingua: true }.
+const JA_ESTUDAVA = () => { try { if (localStorage.getItem("ritfer-ingles-aba") === null) localStorage.setItem("ritfer-ingles-aba", "ler"); } catch { /* página sem armazenamento */ } };
 export const motor = {
-  launch: (o = {}) => base.launch({ ...extra, ...limpar(o) }),
-  launchPersistentContext: (pasta, o = {}) => base.launchPersistentContext(pasta, { ...extra, ...limpar(o) }),
+  async launch({ semLingua, ...o } = {}) {
+    const b = await base.launch({ ...extra, ...limpar(o) });
+    if (!semLingua) for (const n of ["newContext", "newPage"]) { const novo = b[n].bind(b); b[n] = async (...x) => { const c = await novo(...x); await c.addInitScript(JA_ESTUDAVA); return c; }; }
+    return b;
+  },
+  async launchPersistentContext(pasta, { semLingua, ...o } = {}) {
+    const c = await base.launchPersistentContext(pasta, { ...extra, ...limpar(o) });
+    if (!semLingua) await c.addInitScript(JA_ESTUDAVA);
+    return c;
+  },
 };
 
 /** opções de uma página de celular ou de computador; o WebKit do Playwright no Linux e no Windows aceita as mesmas */

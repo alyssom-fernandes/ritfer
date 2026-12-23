@@ -8,7 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { conferir, ler } from "./conferir.mjs";
-import { conteudoDoPacote, falar } from "./montar-lingua.mjs";
+import { conteudoDoPacote } from "./montar-lingua.mjs";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const pasta = resolve(process.argv[2] ?? join(RAIZ, "ui", "public", "pacotes"));
@@ -58,11 +58,15 @@ for (const x of lista) {
   }
   certo(comPt >= 15000, `${l}: ${comPt} palavras com português`);
   certo(comPt === m.contagens.palavras, `${l}: o manifesto diz ${m.contagens.palavras} palavras, são ${comPt}`);
-  const semNada = fr.slice(0, 2000).filter((w) => !(dic[w] ?? dic[fo[w]]));
-  certo(semNada.length <= 40, `${l}: ${semNada.length} das 2.000 mais comuns fora do dicionário (${semNada.slice(0, 12).join(", ")})`);
+  const semNada = fr.slice(0, 2000).filter((w) => ![w, ...[fo[w] ?? []].flat()].some((x) => Object.hasOwn(dic, x)));
+  // nome de gente e de lugar, sigla, letra solta e palavra inglesa da internet não têm verbete em português
+  certo(semNada.length <= 45, `${l}: ${semNada.length} das 2.000 mais comuns fora do dicionário (${semNada.slice(0, 12).join(", ")})`);
+  // ---- item da prática com fala e sem a chave do som ficaria mudo no app
+  const comSom = abre("pratica"), mudos = [...["transformar", "corrigir", "natural"].flatMap((k) => comSom.sistema[k]), ...comSom.perguntas, ...comSom.ditado, ...comSom.contrastes.flatMap((x) => x.itens), ...comSom.dialogos.flatMap((x) => x.falas)].filter((x) => !x.a);
+  certo(!mudos.length, `${l}: ${mudos.length} itens da prática sem a chave do som (ex.: ${JSON.stringify(mudos[0])?.slice(0, 80)})`);
   // ---- o som
   const ix = abre("falas");
-  for (const f of falar(d)) {
+  for (const f of pronto.falas) {
     const y = ix.f[f.k];
     if (!y) { certo(false, `${l}: sem som: ${f.t}`); continue; }
     const b = lidos.get(ix.lotes[y[0]]), ini = b?.subarray(y[1], y[1] + 3);

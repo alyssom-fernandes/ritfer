@@ -1,20 +1,25 @@
-// Ritfer: o motor de palavras conhecidas.
+// Ritfer: o motor de palavras conhecidas, uma conta por língua.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
 //
 // Recalculado em cada aparelho a partir do que sincroniza, para o PC e o iPhone darem o
 // mesmo resultado:
-// - os cartões da coleção: a palavra em negrito da frente é a palavra-ALVO do cartão.
-//   Com algum cartão maduro (intervalo de 21 dias ou mais), o lema conta como aprendido;
-//   antes disso, como "estudando". As demais palavras das frentes já revisadas contam
-//   como "vistas" (a pessoa as lê a cada revisão);
-// - as marcas dos aparelhos (_ritfer-<aparelho>.jsonl na mídia): "já sei", o desfazer
-//   do "já sei" e a semente do teste rápido (as N palavras mais frequentes, supostas).
+// - os cartões dos baralhos daquela língua (lingua/baralhos.ts): a palavra em negrito da frente é
+//   a palavra-ALVO do cartão. Com algum cartão maduro (intervalo de 21 dias ou mais), o lema conta
+//   como aprendido; antes disso, como "estudando". As demais palavras das frentes já revisadas
+//   contam como "vistas" (a pessoa as lê a cada revisão);
+// - as marcas dos aparelhos (_ritfer-<aparelho>.jsonl na mídia): "já sei", o desfazer do "já sei"
+//   e a semente do teste rápido (as N palavras mais frequentes, supostas). As marcas sem língua são
+//   do tempo em que só havia inglês, e valem para ele.
 // Nada disso mexe no agendamento: serve para ordenar frases, pintar textos e medir
 // cobertura. Toda conclusão é visível e reversível (o "já sei" tem desfazer).
 
-import { nucleo, type Marca } from "../nucleo";
-import { formas, frequencia, palavras } from "./pacote";
+import { lingua } from "../lingua/atual.svelte";
+import { linguasDosBaralhos, type DeQue } from "../lingua/baralhos";
+import { apoio, tokensDe, type ApoioLingua } from "../lingua/conteudo";
+import type { IdLingua } from "../lingua/linguas";
+import { nucleo, type Marca, type NotasEstudo } from "../nucleo";
+import { formas, frequencia } from "./pacote";
 
 export type EstadoPalavra = "aprendida" | "estudando" | "sei" | "vista" | "suposta" | "nova";
 
@@ -36,18 +41,28 @@ export function aparelho(): string {
   }
 }
 
-let mapaFormas: Record<string, string> = {};
+/** o que vem dos cartões: uma marca nova não precisa reler a coleção */
+interface DosCartoes { estados: Map<string, EstadoPalavra>; alvos: Map<string, number> }
+interface Guardado { formas: Record<string, string | string[]>; atual: Promise<Conhecimento> | null; cartoes: DosCartoes | null }
+const POR = new Map<IdLingua, Guardado>();
+const de = (l: IdLingua): Guardado => POR.get(l) ?? POR.set(l, { formas: {}, atual: null, cartoes: null }).get(l)!;
+
 /** Carrega só a tabela de formas (para o lema funcionar sem calcular o conhecimento). */
-export async function prepararLemas(): Promise<void> {
-  if (!Object.keys(mapaFormas).length) mapaFormas = await formas().catch(() => ({}));
+export async function prepararLemas(l: IdLingua = lingua.id): Promise<void> {
+  const g = de(l);
+  if (!Object.keys(g.formas).length) g.formas = await formas(l).catch(() => ({}));
 }
-/** O lema de uma forma: "built" -> "build", "children" -> "child", "houses" -> "house". */
-export function lema(w: string): string {
-  const p = w.toLowerCase().replace(/[’']s$/, "").replace(/[’']/g, "'");
-  if (mapaFormas[p]) return mapaFormas[p];
-  if (p.endsWith("n't")) return lema(p.slice(0, -3));
+/** O lema de uma forma: "built" -> "build", "children" -> "child", "corrió" -> "correr". */
+export function lema(w: string, l: IdLingua = lingua.id): string {
+  const p = w.normalize("NFC").toLowerCase().replace(/[’‘]/g, "'").replace(l === "en" ? /'s$/ : /$^/, "");
+  const f = de(l).formas[p];
+  if (f) return Array.isArray(f) ? f[0] : f;
+  if (l === "en" && p.endsWith("n't")) return lema(p.slice(0, -3), l);
   return p;
 }
+/** As palavras de um texto com o lema de cada uma. */
+export const comLema = (ap: ApoioLingua, texto: string): { t: string; lema: string }[] =>
+  tokensDe(ap, texto.normalize("NFC")).filter((k) => k.palavra).map((k) => ({ t: k.t, lema: k.lema ?? lema(k.t, ap.l) }));
 
 /** Tira o HTML, os [sound:] e as entidades de um campo. */
 /** {{c1::texto::dica}} vira o texto; as de dentro primeiro, porque uma lacuna pode ter outra. */
@@ -56,7 +71,9 @@ function semLacunas(t: string): string {
   return t;
 }
 export function textoDoCampo(html: string): string {
-  return semLacunas(html).replace(/\[sound:[^\]]*\]/g, " ").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")
+  return semLacunas(html).replace(/\[sound:[^\]]*\]/g, " ").replace(/<(rt|rp)\b[^>]*>[\s\S]*?<\/\1>/gi, "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")
+    // a leitura do japonês nos campos do Anki: 今日[きょう]
+    .replace(/ ?([\p{Script=Han}々〆ヵヶ]+)\[[^\]]+\]/gu, "$1")
     .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
 }
@@ -67,6 +84,8 @@ export function negritos(html: string): string[] {
 }
 
 export interface Conhecimento {
+  l: IdLingua;
+  ap: ApoioLingua;
   estados: Map<string, EstadoPalavra>;
   /** lema -> quantos cartões têm esse lema como alvo */
   alvos: Map<string, number>;
@@ -76,57 +95,69 @@ export interface Conhecimento {
   contagem(): Record<EstadoPalavra, number>;
 }
 
-let atual: Promise<Conhecimento> | null = null;
-/** O conhecimento atual (calculado uma vez; `recalcular` força de novo). */
-export function conhecimento(): Promise<Conhecimento> {
-  atual ??= calcular();
-  return atual;
+/** O conhecimento atual da língua (calculado uma vez; `recalcular` força de novo). */
+export function conhecimento(l: IdLingua = lingua.id): Promise<Conhecimento> {
+  const g = de(l);
+  // o que falhou (o pacote ainda não baixou) se tenta de novo na próxima
+  return (g.atual ??= calcular(l).catch((e) => { g.atual = null; throw e; }));
 }
-export function recalcular(): Promise<Conhecimento> {
-  atual = calcular();
-  return atual;
+export function recalcular(l: IdLingua = lingua.id): Promise<Conhecimento> {
+  de(l).atual = null;
+  return conhecimento(l);
 }
 
 const ORDEM: EstadoPalavra[] = ["nova", "suposta", "vista", "estudando", "sei", "aprendida"];
 const subirEm = (estados: Map<string, EstadoPalavra>) => (l: string, e: EstadoPalavra) => {
   if (ORDEM.indexOf(e) > ORDEM.indexOf(estados.get(l) ?? "nova")) estados.set(l, e);
 };
-/** o que veio dos cartões na última leitura: uma marca nova não precisa reler a coleção */
-let dosCartoes: { estados: Map<string, EstadoPalavra>; alvos: Map<string, number> } | null = null;
 
-async function calcular(): Promise<Conhecimento> {
-  const [freq, fs, notas, marcas] = await Promise.all([
-    frequencia(), formas(), nucleo.notasEstudo().catch(() => ({ tipos: [], notas: [] })), nucleo.marcasLer().catch(() => [] as Marca[]),
+/** Baralho sem língua certa (só palavras soltas, por exemplo): é desta se quase tudo da frente está na lista dela. */
+function parece(frentes: string[], ap: ApoioLingua, freq: Map<string, number>): boolean {
+  const ws = frentes.flatMap((f) => comLema(ap, textoDoCampo(f)).map((k) => k.t.toLowerCase()));
+  return ws.length > 0 && ws.filter((w) => freq.has(w)).length / ws.length >= 0.8;
+}
+
+async function calcular(l: IdLingua): Promise<Conhecimento> {
+  const nada: NotasEstudo = { tipos: [], notas: [] };
+  const [freq, fs, ap, notas, marcas] = await Promise.all([
+    frequencia(l), formas(l), apoio(l), nucleo.notasEstudo().catch(() => nada), nucleo.marcasLer().catch(() => [] as Marca[]),
   ]);
-  mapaFormas = fs;
+  de(l).formas = fs;
+  const donos = await linguasDosBaralhos(notas).catch(() => new Map<number, DeQue | null>());
+  const daqui = new Map<number, boolean>();
+  for (const [b, dono] of donos) if (dono) daqui.set(b, dono === l);
+  const frentes = new Map<number, string[]>();
+  for (const n of notas.notas) { const b = n.cartoes[0]?.baralho ?? 0; if (!daqui.has(b)) (frentes.get(b) ?? frentes.set(b, []).get(b)!).push(n.campos[0] ?? ""); }
+  for (const [b, fr] of frentes) daqui.set(b, parece(fr.slice(0, 80), ap, freq));
+
   // alvo em negrito (estudando/aprendida) e palavras vistas nas frentes revisadas
   const estados = new Map<string, EstadoPalavra>();
   const alvos = new Map<string, number>();
   const subir = subirEm(estados);
   for (const n of notas.notas) {
+    if (!daqui.get(n.cartoes[0]?.baralho ?? 0)) continue;
     const frente = n.campos[0] ?? "";
     const maduro = n.cartoes.some((c) => c.ivl >= 21);
     const revisado = n.cartoes.some((c) => c.reps > 0);
     const neg = negritos(frente);
     for (const expr of neg) {
-      for (const w of palavras(expr)) {
-        const l = lema(w);
-        alvos.set(l, (alvos.get(l) ?? 0) + 1);
-        subir(l, maduro ? "aprendida" : "estudando");
+      for (const k of comLema(ap, expr)) {
+        alvos.set(k.lema, (alvos.get(k.lema) ?? 0) + 1);
+        subir(k.lema, maduro ? "aprendida" : "estudando");
       }
     }
-    if (revisado && neg.length) {
-      for (const w of palavras(textoDoCampo(frente))) subir(lema(w), "vista");
-    }
+    if (revisado && neg.length) for (const k of comLema(ap, textoDoCampo(frente))) subir(k.lema, "vista");
   }
-  dosCartoes = { estados, alvos };
-  return montar(freq, dosCartoes, marcas);
+  const cartoes = { estados, alvos };
+  de(l).cartoes = cartoes;
+  return montar(l, ap, freq, cartoes, marcas);
 }
 
 /** Os cartões mais as marcas (o teste, o "já sei"): cada palavra fica com o estado mais alto. */
-function montar(freq: Map<string, number>, cartoes: NonNullable<typeof dosCartoes>, marcas: Marca[]): Conhecimento {
+function montar(l: IdLingua, ap: ApoioLingua, freq: Map<string, number>, cartoes: DosCartoes, todas: Marca[]): Conhecimento {
   const estados = new Map(cartoes.estados), alvos = cartoes.alvos;
   const subir = subirEm(estados);
+  const marcas = todas.filter((m) => (m.l ?? "en") === l);
 
   //  semente e "já sei", em ordem de data; o desfazer tira o "já sei"
   let semente = 0;
@@ -136,12 +167,14 @@ function montar(freq: Map<string, number>, cartoes: NonNullable<typeof dosCartoe
     else if (m.t === "ja_sei" && m.lema) jaSei.set(m.lema, true);
     else if (m.t === "nao_sei" && m.lema) jaSei.set(m.lema, false);
   }
-  if (semente > 0) for (const [w, posto] of freq) if (posto <= semente) subir(lema(w), "suposta");
-  for (const [l, sim] of jaSei) if (sim) subir(l, "sei");
+  if (semente > 0) for (const [w, posto] of freq) if (posto <= semente) subir(lema(w, l), "suposta");
+  for (const [x, sim] of jaSei) if (sim) subir(x, "sei");
+  // antes, "building" era sempre "build": o "já sei" de quem tocou nela continua valendo para as duas
+  if (l === "en") for (const [w, f] of Object.entries(de(l).formas)) if (Array.isArray(f) && f.includes(w) && !jaSei.has(w) && f.some((x) => x !== w && jaSei.get(x))) subir(w, "sei");
 
   return {
-    estados, alvos, semente, marcas,
-    estado: (w) => estados.get(lema(w)) ?? "nova",
+    l, ap, estados, alvos, semente, marcas,
+    estado: (w) => estados.get(lema(w, l)) ?? "nova",
     contagem: () => {
       const c = { aprendida: 0, estudando: 0, sei: 0, vista: 0, suposta: 0, nova: 0 } as Record<EstadoPalavra, number>;
       for (const e of estados.values()) c[e]++;
@@ -152,13 +185,14 @@ function montar(freq: Map<string, number>, cartoes: NonNullable<typeof dosCartoe
 
 /** Grava marcas deste aparelho ("já sei", "não sei", "semente") e atualiza o conhecimento
  *  que já está na memória, sem reler as notas da coleção. */
-export async function marcar(linhas: Omit<Marca, "em" | "aparelho">[]): Promise<Conhecimento> {
-  const agora = Date.now(), quem = aparelho();
-  await nucleo.marcasGravar(quem, linhas.map((l) => ({ ...l, em: agora })));
-  const antes = atual ? await atual.catch(() => null) : null;
-  if (!antes || !dosCartoes) return recalcular();
-  const k = montar(await frequencia(), dosCartoes, [...antes.marcas, ...linhas.map((l) => ({ ...l, em: agora, aparelho: quem }) as Marca)]);
-  atual = Promise.resolve(k);
+export async function marcar(linhas: Omit<Marca, "em" | "aparelho" | "l">[], l: IdLingua = lingua.id): Promise<Conhecimento> {
+  const agora = Date.now(), quem = aparelho(), g = de(l);
+  const novas = linhas.map((x) => ({ ...x, em: agora, ...(l === "en" ? {} : { l }) }));
+  await nucleo.marcasGravar(quem, novas);
+  const antes = g.atual ? await g.atual.catch(() => null) : null;
+  if (!antes || !g.cartoes) return recalcular(l);
+  const k = montar(l, antes.ap, await frequencia(l), g.cartoes, [...antes.marcas, ...novas.map((x) => ({ ...x, aparelho: quem }) as Marca)]);
+  g.atual = Promise.resolve(k);
   return k;
 }
 
@@ -178,17 +212,19 @@ export function appConhece(k: Conhecimento): boolean {
   return c.aprendida + c.estudando + c.sei + c.vista >= EVIDENCIA;
 }
 
+/** letra sozinha (I, a, y) e partícula de um kana não são vocabulário a medir */
+const miuda = (w: string) => /^(?:\p{Script=Latin}|[\p{Script=Hiragana}\p{Script=Katakana}ー])$/u.test(w);
 export interface Cobertura { total: number; conhecidas: number; estudando: number; novas: number; pct: number; novasLista: string[]; novasVezes: number[] }
 /** Quanto de um texto a pessoa conhece (palavras repetidas contam cada vez). */
 export function cobertura(texto: string, k: Conhecimento): Cobertura {
-  const ws = palavras(texto);
+  const ws = comLema(k.ap, texto);
   let conhecidas = 0, estudando = 0;
   const novas = new Map<string, number>();
   for (const w of ws) {
-    const e = k.estado(w);
-    if (CONHECIDOS.includes(e) || w.length <= 1) conhecidas++;
+    const e = k.estados.get(w.lema) ?? "nova";
+    if (CONHECIDOS.includes(e) || miuda(w.t)) conhecidas++;
     else if (e === "estudando") estudando++;
-    else novas.set(lema(w), (novas.get(lema(w)) ?? 0) + 1);
+    else novas.set(w.lema, (novas.get(w.lema) ?? 0) + 1);
   }
   const total = ws.length || 1;
   return {
@@ -198,6 +234,9 @@ export function cobertura(texto: string, k: Conhecimento): Cobertura {
     novasVezes: [...novas.values()].sort((a, b) => b - a),
   };
 }
+/** Os lemas do texto que a pessoa ainda não conhece, fora os de `menos`. */
+export const novasDe = (texto: string, k: Conhecimento, menos: string[] = []): string[] =>
+  [...new Set(comLema(k.ap, texto).filter((w) => !menos.includes(w.lema) && !miuda(w.t) && !CONHECIDOS.includes(k.estados.get(w.lema) ?? "nova")).map((w) => w.lema))];
 /** Quantas palavras novas (as mais repetidas no texto primeiro) faltam para a cobertura chegar a `alvo`%. */
 export function faltamPara(c: Cobertura, alvo: number): number {
   let cobertas = c.total - c.novas;

@@ -40,7 +40,8 @@ const todos = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); retur
 const lista = {};
 for (const p of todos(dist).sort()) {
   const u = "/" + relative(dist, p).replaceAll("\\", "/");
-  if (u.startsWith("/pacotes/en/pratica/audio/") || /^\/(_headers|_redirects|sw\.js|precache\.json|index\.html)$/.test(u)) continue;
+  // as línguas não entram: vêm quando a pessoa escolhe, com o tamanho à vista
+  if (u.startsWith("/pacotes/") || /^\/(_headers|_redirects|sw\.js|precache\.json|index\.html)$/.test(u)) continue;
   lista[u] = resumoDe(readFileSync(p));
 }
 writeFileSync(join(dist, "precache.json"), JSON.stringify(lista));

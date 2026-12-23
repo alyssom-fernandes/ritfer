@@ -1,5 +1,5 @@
 // Ritfer: service worker do PWA. O app é um pacote de versão: a casca (index.html), os assets, o
-// núcleo e os pacotes de texto saem do cache da versão instalada, sem esperar a rede (com sinal
+// núcleo e as telas do Anki saem do cache da versão instalada, sem esperar a rede (com sinal
 // fraco, "rede primeiro" segurava a abertura por segundos mesmo com tudo guardado). Assim a
 // interface e o núcleo são sempre da mesma publicação, e o app abre offline.
 // A versão nova chega pelo próprio service worker: o navegador confere o sw.js a cada abertura, e
@@ -15,8 +15,8 @@
 // tools/publicar-pwa.mjs troca este nome por um com o resumo dos arquivos publicados
 const VERSAO = "ritfer-pwa-v7";
 const PREFIXO = "ritfer-pwa-";
-// o áudio baixado para usar sem internet fica num cache à parte, que a troca de versão não apaga
-// (Ajustes > Áudio sem internet). A coleção nunca está aqui: ela fica no IndexedDB.
+// os pacotes das línguas (textos, exercícios, dicionário e áudio) ficam num cache à parte, que a troca
+// de versão não apaga e que a página enche e lê sozinha (ui/src/lib/lingua/pacotes.ts). A coleção nunca está aqui: ela fica no IndexedDB.
 const AUDIO = "ritfer-audio-v1";
 // o texto do lembrete da noite, que a página atualiza (ui/src/lib/lembrete.ts); também fica
 const LEMBRETE = "ritfer-lembrete-v1";
@@ -122,7 +122,7 @@ async function versoesGuardadas() {
 
 /** Guarda cada endereço no cache novo: copia da versão guardada quando é o mesmo arquivo (nome
  *  imutável ou o mesmo resumo), senão baixa. Uma publicação que só muda a interface deixa de
- *  baixar de novo os 26 MB do núcleo e os 25 MB dos pacotes de texto. */
+ *  baixar de novo o núcleo. */
 async function guardarTodos(c, urls, lista, guardadas, obrigatorio) {
   for (let i = 0; i < urls.length; i += 8) {
     await Promise.all(urls.slice(i, i + 8).map(async (u) => {
@@ -143,8 +143,8 @@ async function guardarTodos(c, urls, lista, guardadas, obrigatorio) {
 }
 
 self.addEventListener("install", (e) => {
-  // tudo o que o app usa (telas, pacotes de texto, telas do Anki), para abrir sem internet desde
-  // a primeira vez; a lista sai do build (precache.json). O áudio fica para Ajustes.
+  // tudo o que o app usa (telas, núcleo, telas do Anki), para abrir sem internet desde a primeira
+  // vez; a lista sai do build (precache.json). As línguas vêm quando a pessoa escolhe (lib/lingua/pacotes.ts).
   e.waitUntil((async () => {
     const c = await caches.open(VERSAO);
     // a casca desta versão e o que ela carrega: o núcleo (o nome vem no index.html) e os assets.
@@ -267,7 +267,10 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/__relay/")) return;
+  // os MP3 soltos são da versão anterior aos pacotes; ficam no ar enquanto houver página aberta nela
   if (url.pathname.startsWith("/pacotes/") && url.pathname.endsWith(".mp3")) { e.respondWith(audio(e.request)); return; }
+  // o resto do pacote quem guarda é a página: aqui ficaria em dobro
+  if (url.pathname.startsWith("/pacotes/")) return;
   if (e.request.mode === "navigate" && !/\.[a-z0-9]+$/i.test(url.pathname) && !url.pathname.startsWith("/anki-web/")) {
     e.respondWith(casca(e.request));
     return;

@@ -1,5 +1,5 @@
 <!--
-  Ritfer: Praticar, o painel de exercícios de inglês. Os exercícios ficam fora do FSRS e do
+  Ritfer: Praticar, o painel de exercícios da língua da tela. Os exercícios ficam fora do FSRS e do
   baralho: o que se mede aqui (acertos por habilidade, itens novos, erros que voltam) é guardado
   neste aparelho (armazem.ts). No alto, o que pede atenção hoje: erros para reparar e palavras
   guardadas para virar cartão.
@@ -12,13 +12,11 @@
   import Reconstruir from "./Reconstruir.svelte";
   import Destaques from "./Destaques.svelte";
   import QuatroTresDois from "./QuatroTresDois.svelte";
-  import Fracas from "./Fracas.svelte";
   import Reversa from "./Reversa.svelte";
   import { vencidos as destaquesVencidos } from "./destaques";
   import Contrastes from "./Contrastes.svelte";
   import OrdemOuvida from "./OrdemOuvida.svelte";
-  import Pares from "./Pares.svelte";
-  import Acento from "./Acento.svelte";
+  import ProprioDaLingua from "./ProprioDaLingua.svelte";
   import PerfilPronuncia from "./PerfilPronuncia.svelte";
   import Sistema from "./Sistema.svelte";
   import Escada from "./Escada.svelte";
@@ -35,7 +33,7 @@
   import ConversaIa from "./ConversaIa.svelte";
   import RevisaoTema from "./RevisaoTema.svelte";
   import { candidatos, errosPendentes } from "./armazem";
-  import { CHAVE_FILTROS, GRUPOS, lerFiltros, passa as passaFiltro, placar, recomendar, resumoPorExercicio, type Cartao, type Feito, type Filtro } from "./catalogo";
+  import { CHAVE_FILTROS, gruposDaLingua, lerFiltros, type Grupo, passa as passaFiltro, placar, recomendar, resumoPorExercicio, type Cartao, type Feito, type Filtro } from "./catalogo";
   import { proximoPasso } from "./passos";
   import { temChaveIa } from "../idioma/ia";
 
@@ -60,10 +58,11 @@
   let guardadas = $state(0);
   let destaquesHoje = $state(0);
   let resumo = $state<Map<string, Feito> | null>(null);
+  let todos = $state.raw<Grupo[]>([]);
 
   async function atualizar() {
-    [pendentes, guardadas, resumo, destaquesHoje] = await Promise.all([
-      errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorExercicio(), destaquesVencidos().then((l) => l.length),
+    [todos, pendentes, guardadas, resumo, destaquesHoje] = await Promise.all([
+      gruposDaLingua(), errosPendentes().then((l) => l.length), candidatos().then((l) => l.length), resumoPorExercicio(), destaquesVencidos().then((l) => l.length),
     ]);
   }
   onMount(atualizar);
@@ -99,10 +98,10 @@
     { id: "curto", rotulo: "Até 5 min", dica: "Só as rodadas curtas." },
   ];
   const passa = (c: Cartao) => passaFiltro(c, filtros);
-  const escondidos = $derived(GRUPOS.flatMap((g) => g.itens).filter((c) => !passa(c)).length);
+  const escondidos = $derived(todos.flatMap((g) => g.itens).filter((c) => !passa(c)).length);
   // só com a prática lida: antes dela, todo mundo pareceria nunca ter feito nada
-  const recomendado = $derived(resumo && recomendar(resumo, filtros, semIa));
-  const grupos = $derived(GRUPOS.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length));
+  const recomendado = $derived(resumo && recomendar(todos, resumo, filtros, semIa));
+  const grupos = $derived(todos.map((g) => ({ ...g, itens: g.itens.filter(passa) })).filter((g) => g.itens.length));
   // no computador os grupos já vêm abertos; no celular, só o primeiro
   const largo = matchMedia("(min-width: 68.75em)").matches;
   const CHAVE_GAVETAS = "ritfer:praticar-gavetas";
@@ -120,11 +119,8 @@
     {:else if aberto.ex === "reconstruir"}<Reconstruir onvoltar={voltar} />
     {:else if aberto.ex === "destaques"}<Destaques onvoltar={voltar} />
     {:else if aberto.ex === "432"}<QuatroTresDois onvoltar={voltar} />
-    {:else if aberto.ex === "fracas"}<Fracas onvoltar={voltar} />
     {:else if aberto.ex === "reversa"}<Reversa onvoltar={voltar} />
-    {:else if aberto.ex === "conectada"}<Ditado modo={"conectada"} onvoltar={voltar} />
     {:else if aberto.ex === "ordem"}<OrdemOuvida onvoltar={voltar} />
-    {:else if aberto.ex === "pares"}<Pares contraste={aberto.arg} onvoltar={voltar} />
     {:else if aberto.ex === "contrastes"}<Contrastes padroes={aberto.arg ? aberto.arg.split(",") : []} onvoltar={voltar} />
     {:else if aberto.ex === "sistema"}<Sistema padrao={aberto.arg} onvoltar={voltar} />
     {:else if aberto.ex === "escada"}<Escada onvoltar={voltar} />
@@ -137,18 +133,19 @@
     {:else if aberto.ex === "licao"}<Licao onvoltar={voltar} />
     {:else if aberto.ex === "legendas"}<Legendas onvoltar={voltar} />
     {:else if aberto.ex === "candidatos"}<Candidatos onvoltar={voltar} />
-    {:else if aberto.ex === "acento"}<Acento onvoltar={voltar} />
     {:else if aberto.ex === "pronuncia"}<PerfilPronuncia onvoltar={voltar} onabrir={(ex, arg) => abrirDe(ex, arg)} />
     {:else if aberto.ex === "erros"}<BancoErros onvoltar={voltar} onreparar={(ex, arg) => abrirDe(ex, arg)} />
     {:else if aberto.ex === "nivelamento"}<Nivelamento onvoltar={voltar} onabrir={abrir} />
     {:else if aberto.ex === "ia"}<ConversaIa onvoltar={voltar} />
     {:else if aberto.ex === "tema-rev"}<RevisaoTema onvoltar={voltar} />
+    <!-- o que sobra é próprio da língua: o nome vem do pacote dela -->
+    {:else}<ProprioDaLingua ex={aberto.ex} arg={aberto.arg} onvoltar={voltar} />
     {/if}
   </div>
   {/key}
 {:else}
   <div class="v-pagina praticar">
-    <!-- o título visível é o da área (Inglês), em cima das abas -->
+    <!-- o título visível é o da área, em cima das abas -->
     <h2 class="so-leitor">Praticar</h2>
 
     {#if recomendado}

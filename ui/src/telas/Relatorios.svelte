@@ -8,6 +8,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lib/lingua/atual.svelte";
   import AnoDeEstudo from "../lib/AnoDeEstudo.svelte";
   import { onMount } from "svelte";
   import Dica from "../lib/Dica.svelte";
@@ -445,7 +446,7 @@
       {/if}
 
       <details class="larga">
-        <summary><span id="t-pratica">Prática de inglês<em>Exercícios, erros e sons</em></span></summary>
+        <summary><span id="t-pratica">Prática de {lingua.nome}<em>Exercícios, erros e sons</em></span></summary>
         <RelatorioPratica {onpraticar} />
       </details>
       <details class="larga" ontoggle={(e) => { if (e.currentTarget.open) ankiAberto = true; }}>

@@ -25,6 +25,7 @@ jobs:
           cache: npm
           cache-dependency-path: ui/package-lock.json
       - run: cd ui && npm ci --silent && npm run check && for t in $(find src tools -name "*.teste.mjs"); do echo "== $t"; node "$t" || exit 1; done
+      - run: node conteudo/ferramentas/prova.mjs
 
   nucleo:
     runs-on: ubuntu-24.04
@@ -123,6 +124,7 @@ jobs:
           - { nome: "leitura 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-leitura.mjs" }
           - { nome: "leitura 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-leitura.mjs" }
           - { nome: "línguas", modo: dev, env: "RITFER_SO=", cmd: "node tools/regressao-linguas.mjs" }
+          - { nome: "todos os exercícios", modo: pwa, env: "RITFER_SO=", cmd: "node tools/varredura-exercicios.mjs http://127.0.0.1:8788" }
           - { nome: "exercícios próprios", modo: dev, env: "RITFER_SO=", cmd: "node tools/regressao-proprios.mjs" }
           - { nome: "cartões 390", modo: dev, env: "RITFER_LARGURAS=390", cmd: "node tools/regressao-cartoes.mjs" }
           - { nome: "cartões 1280", modo: dev, env: "RITFER_LARGURAS=1280", cmd: "node tools/regressao-cartoes.mjs" }

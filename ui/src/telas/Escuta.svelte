@@ -18,11 +18,13 @@
   import { calar, falar, ondeInstalarVoz, parteDaResposta, textoFalado } from "../lib/voz";
   import { trechos } from "../lib/trechos";
   import { quantoHoje } from "../lib/hoje";
-  import { frequencia, palavras } from "../lib/idioma/pacote";
+  import { linguaDe, type DeQue } from "../lib/lingua/baralhos";
+  import { emQualLado } from "../lib/lingua/adivinhar";
+  import { ehLingua, LINGUAS, type IdLingua } from "../lib/lingua/linguas";
 
   let { onsair, modoInicial }: { onsair: () => void; modoInicial?: "vencidos" | "hoje" } = $props();
 
-  interface Item { id: number; frente: string; verso: string }
+  interface Item { id: number; frente: string; verso: string; baralho?: number }
   let itens = $state<Item[]>([]);
   let carregando = $state(true);
   let modo = $state<"vencidos" | "hoje" | "revisados">(untrack(() => modoInicial) ?? "vencidos");
@@ -46,20 +48,20 @@
     i = 0;
     // "De hoje" é a mesma conta do Hoje (lib/conta.ts), sem os novos, que ainda não foram vistos
     const limite = modo !== "vencidos" ? 80 : await quantoHoje().then(({ conta }) => Math.max(1, conta.total - conta.novos)).catch(() => 80);
-    itens = (await nucleo.filaEscuta(modo, limite).catch(() => ({ cartoes: [] as Item[] }))).cartoes;
+    const vieram = (await nucleo.filaEscuta(modo, limite).catch(() => ({ cartoes: [] as Item[] }))).cartoes;
+    donos = await linguaDe(vieram.flatMap((x) => (x.baralho === undefined ? [] : [x.baralho]))).catch(() => new Map());
+    itens = vieram;
     carregando = false;
   }
-  // cartões invertidos têm o português na frente: o idioma de cada lado sai das palavras
-  let freqEn = new Map<string, number>();
-  function idioma(html: string): "en-US" | "pt-BR" {
-    const ws = palavras(textoFalado(html)).filter((w) => w.length > 2);
-    if (!ws.length || !freqEn.size) return "en-US";
-    const ingles = ws.filter((w) => (freqEn.get(w) ?? Infinity) <= 8000).length / ws.length;
-    return /[ãõçáéíóúâêô]/i.test(textoFalado(html)) || ingles < 0.5 ? "pt-BR" : "en-US";
-  }
+  /** de quem é o baralho de cada cartão; "outra" e nulo leem tudo em português */
+  let donos = $state.raw(new Map<number, DeQue | null>());
+  const linguaDoItem = (it: Item): IdLingua | null => { const d = it.baralho === undefined ? null : donos.get(it.baralho); return ehLingua(d) ? d : null; };
+  /** cartões invertidos têm o português na frente: o idioma de cada lado sai das palavras dele */
+  const estudada = (l: IdLingua | null, texto: string) => !!l && emQualLado(texto, l) === l;
+  const nomeDaVez = $derived.by(() => { const l = itens[seq[i]] ? linguaDoItem(itens[seq[i]]) : null; return l ? LINGUAS[l].nome : ""; });
+  const marcaDe = (html: string) => { const l = itens[seq[i]] ? linguaDoItem(itens[seq[i]]) : null; return estudada(l, textoFalado(html)) ? l! : "pt-BR"; };
   onMount(() => imersao.entrar());
   onMount(() => {
-    frequencia().then((f) => (freqEn = f)).catch(() => {});
     carregar();
     return () => parar();
   });
@@ -85,10 +87,10 @@
     });
   }
   /** Fala um lado: os arquivos de áudio do cartão; sem eles, o texto com a voz do sistema. */
-  async function lado(html: string, g: number) {
+  async function lado(html: string, g: number, l: IdLingua | null) {
     const arquivos = sons(html);
     if (arquivos.length) { for (const a of arquivos) await tocarArquivo(a, g); return; }
-    for (const t of trechos(html, textoFalado, (x) => idioma(x) === "en-US")) {
+    for (const t of trechos(html, textoFalado, (x) => estudada(l, x), l ? LINGUAS[l].vozes[0] : "pt-BR")) {
       if (g !== geracao) return;
       const faltam = await falar([t], pref.velocidade);
       if (faltam.length && g === geracao) semVoz = [...new Set([...semVoz, ...faltam])];
@@ -111,10 +113,10 @@
     return fila.filter((x): x is number => x != null);
   }
   const seq = $derived(pref.graduado ? graduar(itens.length) : itens.map((_, k) => k));
-  /** Os dois lados na ordem de tocar: no modo português → inglês, primeiro o lado em português. */
+  /** Os dois lados na ordem de tocar: no modo português primeiro, primeiro o lado em português. */
   function ordemDosLados(it: Item): [string, string] {
-    const frente = it.frente, verso = parteDaResposta(it.verso);
-    if (pref.ordem === "pt-en" && idioma(frente) !== "pt-BR" && idioma(verso) === "pt-BR") return [verso, frente];
+    const frente = it.frente, verso = parteDaResposta(it.verso), l = linguaDoItem(it);
+    if (pref.ordem === "pt-en" && estudada(l, textoFalado(frente)) && !estudada(l, textoFalado(verso))) return [verso, frente];
     return [frente, verso];
   }
   async function tocar() {
@@ -127,7 +129,7 @@
       anunciar(it);
       fase = "frase";
       for (let r = 0; r < pref.repetir && g === geracao; r++) {
-        await lado(primeiro, g);
+        await lado(primeiro, g, linguaDoItem(it));
         if (r + 1 < pref.repetir) await esperar(700, g);
       }
       if (g !== geracao) break;
@@ -137,7 +139,7 @@
       if (g !== geracao) break;
       if (pref.resposta === "ler") {
         fase = "resposta";
-        await lado(segundo, g);
+        await lado(segundo, g, linguaDoItem(it));
         await esperar(900, g);
       }
       if (g === geracao) i++;
@@ -222,13 +224,13 @@
             <p class="v-frase">Fim da fila</p>
             <p class="v-traducao">{esquecidos.length ? `${esquecidos.length} ${esquecidos.length === 1 ? "cartão ganhou" : "cartões ganharam"} a bandeira vermelha, para você rever em Baralhos.` : "Nenhum cartão marcado para rever."}</p>
           {:else}
-            <p class="v-rot">{fase === "pausa" ? (pref.ordem === "pt-en" ? "Diga em inglês" : "Lembre e repita") : fase === "frase" ? "Ouça" : "Frase"}</p>
-            <p class="v-frase" aria-live="polite" lang={idioma(ladosAtuais[0]).slice(0, 2)}>{textoFalado(ladosAtuais[0])}</p>
+            <p class="v-rot">{fase === "pausa" ? (pref.ordem === "pt-en" ? `Diga ${nomeDaVez ? `em ${nomeDaVez}` : "a resposta"}` : "Lembre e repita") : fase === "frase" ? "Ouça" : "Frase"}</p>
+            <p class="v-frase" aria-live="polite" lang={marcaDe(ladosAtuais[0])}>{textoFalado(ladosAtuais[0])}</p>
           {/if}
         {/snippet}
         {#snippet verso()}
           <p class="v-traducao">{textoFalado(ladosAtuais[0])}</p>
-          <p class="v-frase" lang={idioma(ladosAtuais[1]).slice(0, 2)}>{textoFalado(ladosAtuais[1])}</p>
+          <p class="v-frase" lang={marcaDe(ladosAtuais[1])}>{textoFalado(ladosAtuais[1])}</p>
         {/snippet}
         {#snippet pe()}
           <div class="controles">
@@ -242,7 +244,7 @@
         {#snippet depois()}
           <div class="v-secoes">
             <details>
-              <summary><span>Como tocar<em>{pref.velocidade.toFixed(2).replace(".", ",")}×, pausa de {pref.pausaBase.toFixed(1).replace(".", ",")} s, {pref.ordem === "frente" ? "frente e verso" : "português e inglês"}</em></span></summary>
+              <summary><span>Como tocar<em>{pref.velocidade.toFixed(2).replace(".", ",")}×, pausa de {pref.pausaBase.toFixed(1).replace(".", ",")} s, {pref.ordem === "frente" ? "frente e verso" : "português primeiro"}</em></span></summary>
               <div class="ajustes">
                 <label class="v-faixa-valor" for="esc-vel"><span>Velocidade</span><output>{pref.velocidade.toFixed(2).replace(".", ",")}×</output></label>
                 <input id="esc-vel" class="v-faixa" type="range" min="0.7" max="1.4" step="0.05" bind:value={pref.velocidade} style:--p="{((pref.velocidade - 0.7) / 0.7) * 100}%" />

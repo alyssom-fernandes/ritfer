@@ -6,6 +6,7 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "./lingua/atual.svelte";
   import { FOCOS, MINUTOS, NIVEIS_OBJETIVO, gravarObjetivo, lerObjetivo, type Foco, type NivelObjetivo, type Objetivo } from "./objetivo";
 
   let { onsalvo, ondispensar, rotulo = "Salvar", naHora = false }: {
@@ -43,7 +44,7 @@
 
 <div class="objetivo">
   <fieldset>
-    <legend>O que você mais quer em inglês?</legend>
+    <legend>{lingua.escolhida ? `O que você mais quer em ${lingua.nome}?` : "Numa língua nova, o que você mais quer?"}</legend>
     <div class="opcoes">
       {#each FOCOS as f (f.id)}
         <label class="opcao" class:marcada={foco === f.id}>

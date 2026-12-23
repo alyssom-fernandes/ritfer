@@ -6,11 +6,13 @@
   Licença: GNU AGPL-3.0-or-later
 -->
 <script lang="ts">
+  import { lingua } from "../lingua/atual.svelte";
+  import NaLingua from "../lingua/NaLingua.svelte";
   import Mesa from "./Mesa.svelte";
   import { onMount, tick } from "svelte";
   import Exercicio from "./Exercicio.svelte";
-  import { destaques, lacuna, removerDestaque, responderDestaque, vencidos, type Destaque } from "./destaques";
-  import { ouvir } from "./audio";
+  import { destaques, gravacaoDe, lacuna, removerDestaque, responderDestaque, vencidos, type Destaque } from "./destaques";
+  import { ouvirFala } from "../lingua/tocador";
 
   let { onvoltar }: { onvoltar: () => void } = $props();
   let fila = $state<Destaque[]>([]);
@@ -30,7 +32,8 @@
   const buraco = $derived(atual ? lacuna(atual.frase, atual.vezes) : null);
   const acertou = $derived(!!buraco && escrito.trim().toLowerCase() === buraco.palavra.toLowerCase());
 
-  function revelar() { revelado = true; if (atual?.url || atual) void ouvir(atual.url ?? null, atual.frase); }
+  const tocar = async () => { const d = atual; if (d) await ouvirFala(await gravacaoDe(d), d.frase); };
+  function revelar() { revelado = true; void tocar(); }
   async function responder(lembrou: boolean) {
     if (!atual) return;
     await responderDestaque(atual.id, lembrou);
@@ -64,21 +67,21 @@
   {:else}
     <Mesa retorno={revelado || !buraco ? { estado: !buraco || !escrito.trim() ? "info" : acertou ? "certo" : "quase", titulo: !buraco ? "Você lembrava desta frase?" : acertou ? "Certo" : escrito.trim() ? `Você escreveu “${escrito.trim()}”` : "A palavra que faltava", acao: () => responder(true), rotulo: "Lembrei" } : null}>
       {#snippet frente()}
-        {#if buraco}<p class="v-frase" lang="en">{buraco.antes}<span class="buraco">{buraco.palavra[0]}<i style:width="{Math.max(2, buraco.palavra.length - 1) * 0.55}em"></i></span>{buraco.depois}</p>{/if}
+        {#if buraco}<p class="v-frase" lang={lingua.id}><NaLingua t={buraco.antes} /><span class="buraco">{buraco.palavra[0]}<i style:width="{Math.max(2, buraco.palavra.length - 1) * 0.55}em"></i></span>{buraco.depois}</p>{/if}
         <p class="v-traducao">{atual.fonte}</p>
       {/snippet}
       {#snippet verso()}
-        <p class="v-frase" lang="en">{#if buraco}{buraco.antes}<b>{buraco.palavra}</b>{buraco.depois}{:else}{atual.frase}{/if}</p>
+        <p class="v-frase" lang={lingua.id}>{#if buraco}{buraco.antes}<b>{buraco.palavra}</b>{buraco.depois}{:else}{atual.frase}{/if}</p>
         <p class="v-traducao">{atual.fonte}</p>
       {/snippet}
       {#snippet pe()}
         <label class="v-campo"><span>Que palavra falta?</span>
-          <input bind:this={campo} bind:value={escrito} lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
+          <input bind:this={campo} bind:value={escrito} lang={lingua.id} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
         <button class="v-grande" onclick={revelar}>{escrito.trim() ? "Conferir" : "Mostrar"} <kbd>Enter</kbd></button>
       {/snippet}
       {#snippet extra()}
         <button class="botao" onclick={() => responder(false)}>Não lembrei</button>
-        <button class="botao" onclick={() => ouvir(atual.url ?? null, atual.frase)}>Ouvir</button>
+        <button class="botao" onclick={() => tocar()}>Ouvir</button>
       {/snippet}
       {#snippet depois()}{#if revelado}<button class="v-quieto" onclick={tirar}>Tirar dos destaques</button>{/if}{/snippet}
     </Mesa>

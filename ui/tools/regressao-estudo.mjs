@@ -7,6 +7,7 @@
 // Licença: GNU AGPL-3.0-or-later
 import { join } from "node:path";
 import { motor, MOTOR } from "./motor.mjs";
+import { pacote } from "./pacote-no-teste.mjs";
 
 const FOTOS = process.env.RITFER_FOTOS;
 const SO = (process.env.RITFER_SO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -631,7 +632,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("contraste: o assunto só depois da resposta, com a tradução", async () => {
     await abrir();
     await praticar("Contrastes para brasileiros"); await p.locator(".v-ex .v-grande, .v-ex .v-destaque").first().click(); await p.waitForSelector(".mesa .v-ops button"); await espera(500);
-    const temas = await p.evaluate(async () => { const j = await (await fetch("/pacotes/en/pratica/contrastes.json")).json(); return (Array.isArray(j) ? j : Object.values(j).find(Array.isArray)).map((x) => x.titulo); });
+    const temas = pacote("en").ler("pratica").contrastes.map((x) => x.titulo);
     const antes = await p.locator(".mesa").innerText(), dado = temas.find((t) => antes.toLowerCase().includes(t.toLowerCase()));
     if (dado) return `o cartão entrega o assunto: ${dado}`;
     await p.locator(".mesa .v-ops button").first().click(); await espera(900);

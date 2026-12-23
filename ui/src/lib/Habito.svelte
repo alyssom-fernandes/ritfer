@@ -1,6 +1,6 @@
 <!--
   Ajustes: o que é do hábito, em três páginas curtas (rodada 13, 22/12/2026), cada uma pela sua
-  parte: "objetivo" (o motivo e o "quando e onde", junto do objetivo de inglês); "metas" (a meta
+  parte: "objetivo" (o motivo e o "quando e onde", junto do objetivo da língua); "metas" (a meta
   mínima do dia, a meta da semana, a sequência, os dias de descanso com os dias leves do FSRS e o
   plano por data); "lembretes" (o do app no Windows, o da noite por push, o número no ícone e o do
   calendário). Tudo vale na hora. Os atalhos de teclado ficam na Ajuda.
@@ -195,7 +195,7 @@
     </label>
 
     <!-- ligar e desligar é a chave dos outros Ajustes: o nome, a explicação embaixo e a peça à direita -->
-    <h3 class="titulo-lista com-dica">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um cartão ou um exercício de inglês já faz o dia contar. A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}; sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total nunca zeram." /></h3>
+    <h3 class="titulo-lista com-dica">Sequência de dias <Dica rotulo="Como a sequência funciona" texto="Um cartão ou um exercício de língua já faz o dia contar. A cada 7 dias estudados, você ganha uma folga e guarda até {MAX_FOLGAS}; sem folga, estudar no dia seguinte mantém a sequência, uma vez a cada {INTERVALO_VOLTA} dias. O recorde e o total nunca zeram." /></h3>
     <div class="preferencia">
       <label class="chave">
         <input type="checkbox" role="switch" checked={h.sequencia !== false} onchange={(e) => (h.sequencia = e.currentTarget.checked)} />

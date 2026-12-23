@@ -10,13 +10,14 @@ import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { motor, MOTOR } from "./motor.mjs";
+import { pacote } from "./pacote-no-teste.mjs";
 
 const URL0 = (process.argv[2] ?? "http://127.0.0.1:5173").replace(/\/$/, "");
 const FOTOS = process.env.RITFER_FOTOS, SO = process.env.RITFER_SO ? new RegExp(process.env.RITFER_SO) : null;
 if (FOTOS) mkdirSync(FOTOS, { recursive: true });
-const EN = fileURLToPath(new URL("../public/pacotes/en/", import.meta.url));
-const TEXTOS = JSON.parse(readFileSync(join(EN, "textos.json"), "utf8"));
-const LONGO = TEXTOS.find((t) => t.nivel === "B1" && t.num_palavras > 350 && t.num_palavras < 700);
+const EN = pacote("en"), DIC = EN.ler("dicionario");
+const TEXTOS = [...EN.ler("textos"), ...EN.ler("livres")];
+const LONGO = TEXTOS.find((t) => t.nivel === "B1" && t.n > 350 && t.n < 700);
 const DIA = 86_400_000;
 
 // as telas do Anki têm outra origem no desenvolvimento; no PWA é a mesma. Sem a barreira, o
@@ -117,7 +118,7 @@ for (const [w, h] of LARGURAS) {
     await irLer(p); await pronto(p); return /\d+% conhecido/.test(await corpo(p)) ? "" : "sem a porcentagem";
   }, NOVA, { marcas: [{ t: "semente", faixa: 3000, em: Date.now() - DIA }] });
   await item("T21 a lista chega pronta: sem 'nenhum texto' e sem empurrão", async (p) => {
-    await p.route("**/pacotes/en/textos.json", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
+    await p.route("**/pacotes/en/*.bin", async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); });
     await p.evaluate(() => {
       window.__visto = { vazio: false, ys: new Set(), quando: 0 };
       const ver = () => { const v = window.__visto; if (/Nenhum texto com esse filtro/.test(document.body.innerText)) v.vazio = true; const l = document.querySelector(".textos .texto, .v-niveis"); if (l && l.getClientRects().length) v.ys.add(Math.round(l.getBoundingClientRect().top + scrollY)); requestAnimationFrame(ver); }; ver();
@@ -127,7 +128,7 @@ for (const [w, h] of LARGURAS) {
     const v = await p.evaluate(() => ({ vazio: window.__visto.vazio, ys: [...window.__visto.ys] }));
     if (v.vazio) return "disse que não há texto enquanto carregava";
     if (v.ys.length > 1) return `a lista mudou de lugar: ${v.ys.join(", ")}`;
-    return /Carregando/i.test(espera) ? "" : "não diz que está carregando";
+    return /Carregando|Trazendo/i.test(espera) ? "" : "não diz que está carregando";
   }, NOVA);
   const cria = { nota_idioma_criar: { note_id: 1, deck_id: 5, cartoes: 4, esperando: 3 }, nota_criar: { note_id: 1, deck_id: 5 } };
   const baralhos = (novos, revisao = 0) => ({ atual: 5, baralhos: [{ id: 5, nome: "Ritfer", novos, aprendizado: 0, revisao, total: 30, filtrado: false, recolhido: false, filhos: [{ id: 6, nome: "Fábrica", novos, aprendizado: 0, revisao: 0, total: 30, filtrado: false, recolhido: false, filhos: [] }] }], voltas: {} });
@@ -170,7 +171,7 @@ for (const [w, h] of LARGURAS) {
   const fazerTeste = async (p, quantas) => {
     await p.getByRole("button", { name: /Fazer o teste|teste de palavras/i }).first().click(); await p.waitForSelector(".v-fichas button");
     const fichas = p.locator(".v-fichas button"), lista = await fichas.allInnerTexts();
-    const inventadas = await p.evaluate(async () => { const d = await (await fetch("/pacotes/en/dicionario.json")).json(); return [...document.querySelectorAll(".v-fichas button")].map((x) => x.innerText.trim()).filter((x) => !d[x]); });
+    const inventadas = lista.map((x) => x.trim()).filter((x) => !DIC[x.toLowerCase()]);
     let n = 0; for (let i = 0; i < lista.length && n < quantas; i++) if (!inventadas.includes(lista[i].trim())) { await fichas.nth(i).click(); n++; }
     return { lista, inventadas };
   };
@@ -191,10 +192,10 @@ for (const [w, h] of LARGURAS) {
     const t = await corpo(p); return /Fazer o teste/.test(t) ? "voltou ao convite" : /começando.*Textos A1 combinam/.test(t) ? "" : "sem o resultado";
   }, NOVA);
   await item("T22 no teste, só palavra de verdade (e as inventadas)", async (p) => {
-    const F = readFileSync(join(EN, "frases.tsv"), "utf8").split("\n").slice(1).map((l) => l.split("\t")[0] ?? "");
+    const F = EN.bruto("frases").split("\n").slice(1).map((l) => l.split("\t")[0] ?? "");
     const min = new Map(), mai = new Map();
     for (const f of F) for (const m of f.matchAll(/[A-Za-z]+/g)) { if (!m.index) continue; const k = m[0].toLowerCase(), q = m[0] === k ? min : mai; q.set(k, (q.get(k) ?? 0) + 1); }
-    const D = JSON.parse(readFileSync(join(EN, "dicionario.json"), "utf8")), ruins = new Set(); let inv = 0;
+    const D = DIC, ruins = new Set(); let inv = 0;
     await irLer(p); await pronto(p);
     for (let i = 0; i < 6; i++) {
       const { lista, inventadas } = await fazerTeste(p, 0); inv = Math.max(inv, inventadas.length);

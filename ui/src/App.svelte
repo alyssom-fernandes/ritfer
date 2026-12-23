@@ -15,6 +15,7 @@
   import Estudo from "./telas/Estudo.svelte";
   import Dados from "./telas/Dados.svelte";
   import Baralhos from "./telas/Baralhos.svelte";
+  import { lingua } from "./lib/lingua/atual.svelte";
   import Ingles from "./telas/Ingles.svelte";
   import Escuta from "./telas/Escuta.svelte";
   import Relatorios from "./telas/Relatorios.svelte";
@@ -189,18 +190,18 @@
     const [r, h] = await Promise.all([nucleo.resumo(), nucleo.historico(3650)]);
     return [[r.cartoes, "Cartões"], [h.dias.reduce((s, d) => s + d.revisoes, 0), "Revisões"], [h.dias.filter((d) => d.revisoes > 0).length, "Dias de estudo"]];
   }
-  const ACOES_PALETA: Acao[] = [
+  const ACOES_PALETA: Acao[] = $derived([
     { id: "estudar", rotulo: "Estudar agora", grupo: "Hoje", fazer: () => estudarAgora() },
     { id: "novo", rotulo: "Novo cartão", grupo: "Cartões", fazer: () => (novoAberto = true) },
     { id: "escuta", rotulo: "Ouvir as revisões em voz alta", grupo: "Hoje", fazer: () => irPara("escuta") },
     { id: "hoje", rotulo: "Hoje", grupo: "Ir para", fazer: () => irPara("inicio") },
-    { id: "ingles", rotulo: "Inglês: ler, praticar e trilha", grupo: "Ir para", fazer: () => irPara("ler") },
+    { id: "ingles", rotulo: `${lingua.area}: ler, praticar e trilha`, grupo: "Ir para", fazer: () => irPara("ler") },
     { id: "baralhos", rotulo: "Baralhos e opções de cada baralho", grupo: "Ir para", fazer: () => irPara("baralhos") },
     { id: "oclusao", rotulo: "Cartão de imagem (oclusão)", grupo: "Cartões", fazer: () => irPara("oclusao") },
     { id: "relatorios", rotulo: "Progresso: quanto você lembra, próximos dias e números", grupo: "Ir para", fazer: () => irPara("relatorios") },
     { id: "ajustes", rotulo: "Ajustes: sincronizar, backups, hábito, sons, movimento, privacidade", grupo: "Ir para", fazer: () => irPara("dados") },
     { id: "ajuda", rotulo: "Ajuda: dúvidas comuns e atalhos", grupo: "Ajuda", fazer: () => irPara("ajuda") },
-  ];
+  ]);
   // sincronização sozinha: ao abrir, quando a rede volta, ao sair do estudo e ao voltar ao app
   // depois de um tempo fora. Só a normal: a completa sempre espera a decisão em Ajustes.
   // Enquanto sincroniza, o núcleo não atende mais nada (o Anki prende a coleção durante a
@@ -253,15 +254,15 @@
     return () => { removeEventListener("online", ligar); removeEventListener("offline", desligar); };
   });
 
-  const AREAS: { id: Area; rotulo: string; icone: NomeIcone }[] = [
+  const AREAS: { id: Area; rotulo: string; icone: NomeIcone }[] = $derived([
     { id: "inicio", rotulo: "Hoje", icone: "hoje" },
-    { id: "ler", rotulo: "Inglês", icone: "ler" },
+    { id: "ler", rotulo: lingua.area, icone: "ler" },
     { id: "baralhos", rotulo: "Baralhos", icone: "baralhos" },
     { id: "relatorios", rotulo: "Progresso", icone: "relatorios" },
     { id: "dados", rotulo: "Ajustes", icone: "ajustes" },
-  ];
+  ]);
   // Ajustes saiu da cápsula e da barra de baixo: fica na engrenagem do topo (Alt+5 continua)
-  const NAVEGACAO = AREAS.filter((a) => a.id !== "dados");
+  const NAVEGACAO = $derived(AREAS.filter((a) => a.id !== "dados"));
   /** a área da navegação acesa em cada tela (a escuta é do Hoje; a oclusão, dos Baralhos) */
   const area = $derived<Area | null>(
     tela.nome === "escuta" ? "inicio" : tela.nome === "oclusao" ? "baralhos"
