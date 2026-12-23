@@ -34,7 +34,7 @@ try {
   await pg.keyboard.press("Enter");
   await espera(300);
   await pg.screenshot({ path: join(saida, "oclusao-editor.png") });
-  await pg.fill(".oclusao .v-campo:has-text('Baralho') input", "Teste de oclusão");
+  await pg.fill(".oclusao .v-campo:has-text('Matéria') input", "Teste de oclusão");
   await pg.click("button:has-text('Criar 3 cartões')");
   await pg.waitForSelector(".v-aviso.geral");
   console.log(await pg.textContent(".v-aviso.geral"));

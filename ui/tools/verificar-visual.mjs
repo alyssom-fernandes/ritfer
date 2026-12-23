@@ -90,6 +90,8 @@ function examina(toque) {
   return [...new Set(o)];
 }
 
+/** daqui a n dias, como o campo de data quer */
+const daqui = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const area = (id) => async (p) => { await p.keyboard.press("Escape"); await irPara(p, id); };
 const aba = (nome) => async (p) => { await irPara(p, "ler"); await p.getByRole("tab", { name: nome }).click(); };
 const TELAS = [
@@ -107,6 +109,12 @@ const TELAS = [
   ["nova matéria", async (p) => { await p.click(".baralhos button:has-text('Nova matéria')"); await p.waitForSelector("dialog .linguas"); }],
   // (a coleção de teste pode só ter línguas: aí não há esta tela)
   ["matéria", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); const m = p.locator(".baralhos.raiz .baralho:not([data-tela])"); if (!(await m.count())) return false; await m.first().click(); await p.waitForSelector(LINHA); await p.waitForTimeout(500); }],
+  // a aba Prova da mesma matéria: a pergunta, o dia escolhido ainda sem marcar, a data marcada e a véspera
+  ["prova, a pergunta", async (p) => { const t = p.locator("#aba-materia-prova"); if (!(await t.count())) return false; await p.waitForTimeout(400); await t.click(); await p.waitForSelector("#dia-da-prova"); }],
+  ["prova, a prévia", async (p) => { const c = p.locator("#dia-da-prova"); if (!(await c.count())) return false; await c.fill(daqui(18)); await p.waitForSelector(".previa .dia"); }],
+  ["prova, marcada", async (p) => { const b = p.locator("button:has-text('Marcar a data')"); if (!(await b.count())) return false; await b.click(); await p.waitForSelector(".prova .fatos"); await p.waitForSelector(".prova .assuntos li"); }],
+  ["prova, a véspera", async (p) => { if (!(await p.locator(".prova").count())) return false; await p.waitForTimeout(400); await p.click(".prova .v-elo:has-text('Mudar')"); await p.fill("#dia-da-prova", daqui(1)); await p.waitForTimeout(400); await p.click("button:has-text('Mudar a data')"); await p.waitForSelector(".prova h2:has-text('Amanhã')"); }],
+  ["prova, sem data de novo", async (p) => { if (!(await p.locator(".prova").count())) return false; await p.waitForTimeout(400); await p.click(".prova .v-elo:has-text('Tirar')"); await p.waitForSelector("#dia-da-prova"); return false; }],
   ["ações do baralho", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); await folhaDoBaralho(p, "Frases"); }],
   // a página dos cartões com os assuntos em fita (celular) ou na lateral (computador)
   ["cartões da língua", async (p) => { await p.keyboard.press("Escape"); await p.waitForSelector(LINHA); await p.waitForTimeout(400); }],
@@ -132,7 +140,7 @@ const TELAS = [
   ["fábrica, frases", async (p) => { await p.click(".mesa .pe button:has-text('Outra frase')"); await p.waitForSelector(".fabrica .frases button"); }],
   ["fábrica, cartão", async (p) => { await p.locator(".fabrica .frases button").first().click(); await p.waitForSelector(".fabrica .v-escreve"); }],
   ["fábrica, definição", async (p) => { await p.click(".fabrica .formato button >> nth=1"); await p.click(".fabrica summary"); }],
-  ["treinar verbos", async (p) => { await p.click(".v-voltar"); await p.click(".v-voltar"); await p.click(".v-ex .volta"); await p.click(".v-linhas button:has-text('Treinar verbos')"); await p.fill(".producao form input", "go"); await p.click(".producao form button"); await p.waitForSelector(".producao .frases li", { timeout: 25000 }); }], // lê o banco inteiro de frases
+  ["treinar verbos", async (p) => { await p.click(".v-voltar"); await p.click(".v-voltar"); await p.click(".v-ex .volta"); await p.click(".v-linhas button:has-text('Treinar verbos')"); await p.fill(".producao form input", "go"); await p.waitForTimeout(450); /* a 375 o botão fica onde estava a linha tocada: antes disso é toque duplo */ await p.click(".producao form button"); await p.waitForSelector(".producao .frases li", { timeout: 25000 }); }], // lê o banco inteiro de frases
   ["treinar verbos, minha frase", async (p) => { await p.click(".producao .origem button >> nth=1"); await p.fill(".producao .v-campo input >> nth=0", "I have built two systems."); await p.locator(".producao .v-palavra").nth(1).click(); }],
   ["ordenar os novos", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('Ordenar os cart')"); await p.waitForSelector(".ordenar .previa li"); }],
   ["teste de vocabulário", async (p) => { await p.click(".v-voltar"); await p.click(".v-linhas button:has-text('este de palavras')"); await p.waitForSelector(".semente .v-fichas button"); await p.locator(".semente .v-fichas button").nth(2).click(); }],
@@ -198,7 +206,12 @@ async function grupo([w, h], telas) {
         const r = await p.evaluate(examina, w < 720);
         if (r.length) { ruins += r.length; console.log(w, tema, nome, r.slice(0, 8)); }
       }
-    } catch (e) { ruins++; console.log(w, nome, "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160)); }
+    } catch (e) {
+      ruins++; console.log(w, nome, "NÃO ABRIU:", String(e).split("\n")[0].slice(0, 160));
+      // onde a página estava: sem isto, uma falha rara no GitHub não deixa pista
+      console.log("   estava em:", p.url(), "|", await p.evaluate(() => (document.querySelector("dialog[open]") ?? document.body).innerText.replace(/\s+/g, " ").slice(0, 220)).catch((x) => String(x).slice(0, 120)));
+      if (process.env.RITFER_FOTOS) await p.screenshot({ path: join(process.env.RITFER_FOTOS, `ERRO-${w}-${nome.normalize("NFD").replace(/[^\w]+/g, "-")}.png`) }).catch(() => {});
+    }
   }
   await p.close();
 }

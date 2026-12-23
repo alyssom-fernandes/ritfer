@@ -3,8 +3,8 @@
 // Licença: GNU AGPL-3.0-or-later
 //
 // Só entra quando o acervo não tem frase com a palavra. A chave fica neste aparelho
-// (localStorage), nunca na coleção. Vai para a Groq só a palavra e o nível pedido, nunca
-// dados da coleção. Toda frase passa por validação antes de aparecer: contém a palavra
+// (localStorage), nunca na coleção. Daqui vai para a Groq a palavra e o nível pedido; na criação de
+// cartões, também o texto colado, e só depois de "Enviar o texto" (lib/criar). Nunca dados da coleção. Toda frase passa por validação antes de aparecer: contém a palavra
 // (em alguma forma), tem de 4 a 16 palavras e no máximo 2 palavras novas além dela.
 // A fábrica mostra que a frase é gerada, e a nota leva a etiqueta "fonte::ia".
 

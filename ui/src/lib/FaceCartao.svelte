@@ -194,8 +194,8 @@
       if (px >= max * 0.86) break;
     }
     corpo.style.fontStretch = `${melhor.largura}%`;
-    corpo.style.fontSize = `${melhor.px}px`;
-    corpo.style.overflowWrap = "";
+    // coube com até 1 px de sobra: a quebra fica desligada, senão a última letra (ou o "?") cai sozinha na linha de baixo
+    corpo.style.overflowWrap = cabe(melhor.px) ? "normal" : "";
   }
   /** A imagem com partes no maior tamanho em que cabe inteira no cartão: a largura toda no celular.
    *  A caixa e a imagem têm sempre a mesma medida, senão as partes tapadas saem do lugar. */

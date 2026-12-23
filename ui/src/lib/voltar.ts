@@ -16,6 +16,7 @@ const camadas: Camada[] = [];
 let real = 0;
 /** um history.go pedido por nós, ainda a caminho */
 let indo = false;
+let espera: ReturnType<typeof setTimeout> | undefined;
 let marcado = false;
 let ligado = false;
 
@@ -32,8 +33,10 @@ function acertar() {
   if (real > camadas.length) {
     indo = true;
     history.go(camadas.length - real);
-    // o navegador pode não mandar o popstate (a entrada já saiu): não ficar esperando para sempre
-    setTimeout(() => { if (indo) { indo = false; real = altura() ?? real; marcar(); } }, 700);
+    // o navegador pode não mandar o popstate (a entrada já saiu): não ficar esperando para sempre. Uma espera só: a
+    // de um voltar que já chegou, sobrando para o seguinte, pedia o mesmo voltar duas vezes e fechava a tela de baixo
+    clearTimeout(espera);
+    espera = setTimeout(() => { if (indo) { indo = false; real = altura() ?? real; marcar(); } }, 700);
     return;
   }
   while (real < camadas.length) { real++; history.pushState({ ritfer: real }, ""); }
@@ -49,7 +52,7 @@ function aoVoltar() {
   // um endereço com # novo (#ler=…) cria uma entrada sem altura: ela passa a valer a de agora
   if (n === null) { real = camadas.length; history.replaceState({ ritfer: real }, ""); return; }
   real = n;
-  if (indo) { indo = false; marcar(); return; }
+  if (indo) { indo = false; clearTimeout(espera); marcar(); return; }
   while (camadas.length > n) {
     const c = camadas.pop()!;
     if (c.voltar() === false) { camadas.push(c); break; }

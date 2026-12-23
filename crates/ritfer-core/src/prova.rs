@@ -142,7 +142,8 @@ impl Nucleo {
 
     /// `{"m": "prova_montar", "deck_id", "desde", "cota"}`: junta a fatia de hoje e a torna o baralho
     /// atual. Entram os já vistos que ainda não tiveram resposta nesta reta, a começar pelos que a
-    /// pessoa tem menos chance de lembrar. `{cartoes: 0}` = não falta nenhum.
+    /// pessoa tem menos chance de lembrar; os que vencem hoje ficam por último, porque o estudo de
+    /// sempre já os mostra e eles passariam duas vezes no mesmo dia. `{cartoes: 0}` = não falta nenhum.
     pub(crate) fn prova_montar(&mut self, p: &Value) -> Result<Value> {
         let ids = self.baralhos_da_prova(p)?;
         self.prova_guardar()?;
@@ -150,7 +151,18 @@ impl Nucleo {
         let cota = p["cota"].as_u64().unwrap_or(0).clamp(1, 9999) as u32;
         let de = ids.iter().map(|d| format!("did:{d}")).collect::<Vec<_>>().join(" or ");
         let busca = format!("({de}) -is:new -is:learn -rated:{desde}");
-        if self.contar(&format!("{busca} -is:suspended -is:buried -deck:filtered"))? == 0 {
+        let (adiantados, de_hoje) = (format!("{busca} -is:due"), format!("{busca} is:due"));
+        let livres = |n: &Self, b: &str| n.contar(&format!("{b} -is:suspended -is:buried -deck:filtered"));
+        let (fora, dentro) = (livres(self, &adiantados)? as u32, livres(self, &de_hoje)? as u32);
+        let termo = |search: String, limit: u32| SearchTerm { search, limit, order: Order::RetrievabilityAscending as i32 };
+        let mut termos = Vec::new();
+        if fora > 0 {
+            termos.push(termo(adiantados, cota));
+        }
+        if dentro > 0 && fora < cota {
+            termos.push(termo(de_hoje, cota - fora));
+        }
+        if termos.is_empty() {
             return Ok(json!({ "cartoes": 0 }));
         }
         let did = self.por_cima(|n| {
@@ -163,8 +175,7 @@ impl Nucleo {
                 cfg.reschedule = false;
                 // "De novo" volta em um minuto e "Difícil" em dez; "Bom" e "Fácil" devolvem o cartão
                 (cfg.preview_again_secs, cfg.preview_hard_secs, cfg.preview_good_secs) = (60, 600, 0);
-                cfg.search_terms =
-                    vec![SearchTerm { search: busca, limit: cota, order: Order::RetrievabilityAscending as i32 }];
+                cfg.search_terms = termos;
                 f.config = Some(cfg);
                 let r: OpChangesWithId = n.ponte.chamar(DECKS, "add_or_update_filtered_deck", &f)?;
                 n.gravar_config(CHAVE, &json!({ "did": r.id, "mtime": agora_ms() }))?;

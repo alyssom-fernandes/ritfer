@@ -53,7 +53,7 @@ export const AJUSTES: Ajuste[] = [
   { nome: "O que sai deste aparelho", secao: "privacidade", chaves: "privacidade dados rastreador" },
   { nome: "Envio da gravação", secao: "privacidade", em: "aj-envio", chaves: "whisper maquina entendeu fala desligar" },
   { nome: "Chave da IA", secao: "ia", chaves: "groq inteligencia artificial explicar conversa corrigir" },
-  { nome: "Dúvidas comuns", secao: "ajuda", chaves: "ajuda pergunta como" },
+  { nome: "Dúvidas comuns", secao: "ajuda", chaves: "ajuda pergunta como prova concurso data marcada" },
   { nome: "Atalhos de teclado", secao: "ajuda", em: "t-atalhos", chaves: "ajuda teclas tecla" },
 ];
 

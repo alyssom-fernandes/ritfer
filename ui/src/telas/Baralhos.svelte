@@ -79,6 +79,11 @@
     naProva = a === "prova" ? atual!.partes[0].id : null;
     void tick().then(() => document.getElementById(`aba-materia-${a}`)?.focus());
   }
+  /** da prova para os cartões de um assunto */
+  function verAssunto(id: number) {
+    naProva = null; recorte.escolher(id); scrollTo(0, 0);
+    void tick().then(() => document.getElementById("aba-materia-cartoes")?.focus({ preventScroll: true }));
+  }
   // um assunto escolhido na lateral é uma lista de cartões
   $effect(() => { if (recorte.assunto && !embutido) naProva = null; });
   $effect(() => (naProva !== null && embutido ? camada(() => (naProva = null)) : undefined));
@@ -836,7 +841,7 @@
     {#if embutido}<button class="v-voltar" onclick={() => (naProva = null)}><Icone nome="voltar" tamanho={20} />Cartões</button><h2 class="v-titulo">{nomeCurto(b.nome)}</h2>
     {:else}<h1 tabindex="-1">{atual.nome}</h1>{@render abas()}{/if}
     <div id="painel-materia" role={embutido ? undefined : "tabpanel"} aria-labelledby={embutido ? undefined : "aba-materia-prova"}>
-      <Prova baralho={b.id} paraHoje={b.novos + b.aprendizado + b.revisao} abrindo={abrindo !== null} {mudou} onestudar={() => void estudar(b, "prova")} onrever={(r) => onprova?.({ materia: atual!.id, baralho: b.id, ...r })} />
+      <Prova baralho={b.id} paraHoje={b.novos + b.aprendizado + b.revisao} assuntos={b.filhos.map((x) => ({ id: x.id, nome: nomeCurto(x.nome) }))} onassunto={verAssunto} abrindo={abrindo !== null} {mudou} onestudar={() => void estudar(b, "prova")} onrever={(r) => onprova?.({ materia: atual!.id, baralho: b.id, ...r })} />
     </div>
   </div>
 {:else if mesa}

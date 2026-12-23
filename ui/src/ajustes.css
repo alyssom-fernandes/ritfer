@@ -1,9 +1,9 @@
 /* Ritfer: o desenho dos Ajustes e das telas de escolha (objetivo, hábito, voz, IA, backups).
    As partes vivem em componentes com classes próprias; aqui elas ganham as mesmas peças do resto do
-   app: grupos numa folha sem contorno, linhas de 60 px, a peça como chave, um botão cheio por grupo.
+   app: grupos na própria página, linhas de 60 px, a peça como chave, um botão cheio por grupo.
    Copyright (C) 2026 Alyssom Fernandes
    Licença: GNU AGPL-3.0-or-later */
-.app .v-ajustes .bloco { padding: 22px 20px; border-radius: 22px; background: var(--folha); box-shadow: none; display: grid; gap: 14px; align-content: start; }
+.app .v-ajustes .bloco { display: grid; gap: 14px; align-content: start; }
 .app .v-ajustes .bloco > h2, .app .v-ajustes section > h2 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 730; font-stretch: 107%; letter-spacing: -0.014em; }
 .app .v-ajustes .titulo-lista { margin: 16px 0 0; font-size: 16px; line-height: 1.3; font-weight: 700; font-stretch: 100%; color: var(--tinta); }
 .app .v-ajustes :is(.nota, .linha-estado, .bloco > p) { margin: 0; max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--grafite); text-wrap: pretty; }
@@ -23,14 +23,6 @@
 .app .v-ajustes .campo .nota { font-size: 14px; font-weight: 500; }
 .app .v-ajustes .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 16px; font-weight: 560; color: var(--tinta); }
 .app .v-ajustes .objetivo .linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; gap: 16px 12px; }
-
-/* no celular a seção é a própria página: sem o painel por baixo e sem repetir o título */
-@media (max-width: 44.9375em) {
-  .app .ajustes.aberto .repete { display: none; }
-  .app .ajustes .bloco { padding: 0; border-radius: 0; background: none; }
-  .app .ajustes .bloco + .bloco { padding-top: 28px; border-top: 1px solid var(--linha); }
-  .app .ajustes .bloco.subpaginas { padding: 0; }
-}
 
 /* botões */
 .app .v-ajustes :is(.botao, .primario, .perigo, .acoes > button, form > button, .linha-campos > button) { min-height: 52px; padding: 10px 20px; border: 0; border-radius: 14px; background: var(--superficie-2); color: var(--tinta); font: inherit; font-size: 16px; font-weight: 690; line-height: 1.2; cursor: pointer; }

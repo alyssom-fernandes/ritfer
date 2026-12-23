@@ -15,6 +15,8 @@ let todas = $state.raw<Provas>({});
 let pronto = $state(false);
 /** o dia de hoje pelo relógio deste aparelho: uma prova é um dia do calendário */
 let hoje = $state(dataLocal(new Date()));
+/** de madrugada, o dia do calendário já virou e o do núcleo (que vira às 4 h) ainda não: um dia a menos na conta da reta */
+let madrugada = 0;
 
 const limpar = (v: unknown): Provas => Object.fromEntries(Object.entries((v ?? {}) as Record<string, Partial<Marcada>>)
   .filter(([id, m]) => Number(id) > 0 && ehData(m?.data)).map(([id, m]) => [id, { ...m, data: m.data!, desde: ehData(m.desde) ? m.desde : hoje }]));
@@ -36,7 +38,8 @@ export const provas = {
 /** Lê de novo (ao abrir, ao sincronizar, ao virar o dia). */
 export async function lerProvas(): Promise<void> {
   hoje = dataLocal(new Date());
-  const lidas = limpar(await nucleo.lerConfig(CHAVE).catch(() => null));
+  const [lidas, r] = await Promise.all([nucleo.lerConfig(CHAVE).catch(() => null).then(limpar), nucleo.resumo().catch(() => null)]);
+  madrugada = r?.proximo_dia_ms && dataLocal(new Date(r.proximo_dia_ms - 86_400_000)) < hoje ? 1 : 0;
   todas = lidas;
   pronto = true;
 }
@@ -69,7 +72,8 @@ export async function finaisDeHoje(): Promise<FinalDeHoje[]> {
   const c = await Promise.all(l.map(async (x) => ({ ...x, desde: x.quando.naReta, resta: parteDeHoje(await contasDe(x.baralho, x.quando), x.quando).resta })));
   return c.filter((x) => x.resta > 0);
 }
-export const contasDe = (baralhoId: number, m: Momento): Promise<Contas> => nucleo.provaContas(baralhoId, Math.max(0, m.dias), m.naReta);
+/** No dia da prova, o que falta é o que ainda não foi visto hoje (para aquecer); na reta, o que não passou desde que ela começou. */
+export const contasDe = (baralhoId: number, m: Momento): Promise<Contas> => nucleo.provaContas(baralhoId, Math.max(0, m.dias), m.fase === "hoje" ? 1 : m.naReta && Math.max(1, m.naReta - madrugada));
 
 /** O "Plano por data" dos Ajustes virou a prova de cada matéria: a data que já existia vem para cá, uma vez. */
 export async function trazerPlanoAntigo(): Promise<void> {

@@ -12,7 +12,7 @@
   <p class="nota">Sem anúncio e sem rastreador. Só sai algo quando você usa:</p>
   <ul class="privacidade">
     <li><strong>Sincronizar</strong>: a coleção vai para o AnkiWeb ou o seu servidor.</li>
-    <li><strong>IA</strong>: o texto da pergunta vai para a Groq, com a sua chave.</li>
+    <li><strong>IA</strong>: o que você manda (uma pergunta, um texto colado) vai para a Groq, com a sua chave.</li>
     <EnvioFala />
     <li><strong>Voz do Google</strong>: o texto do cartão vai para o Google.</li>
     <li><strong>Lembrete à noite</strong>: o servidor do Ritfer guarda o endereço de aviso, a hora, o fuso e o último dia com estudo. Desligar apaga.</li>

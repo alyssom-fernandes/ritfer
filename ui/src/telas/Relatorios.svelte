@@ -359,8 +359,8 @@
   <div class="treino"><ReverErrados cartoes={treino} onfim={(n) => void fimDoTreino(n)} /></div>
 {:else}
 {#snippet tabela(titulo: string, unidade: string, linhas: [string, string][])}
-  <table class="so-leitor"><caption>{titulo}</caption><thead><tr><th scope="col">Quando</th><th scope="col">{unidade}</th></tr></thead>
-    <tbody>{#each linhas as [q, v] (q)}<tr><th scope="row">{q}</th><td>{v}</td></tr>{/each}</tbody></table>
+  <div class="so-leitor"><table><caption>{titulo}</caption><thead><tr><th scope="col">Quando</th><th scope="col">{unidade}</th></tr></thead>
+    <tbody>{#each linhas as [q, v] (q)}<tr><th scope="row">{q}</th><td>{v}</td></tr>{/each}</tbody></table></div>
 {/snippet}
 <div class="v-pagina progresso">
   {#if erro}

@@ -771,7 +771,6 @@
   .secoes { display: grid; gap: 34px; }
   /* a seção é a própria página, em qualquer largura: sem painel e sem repetir o título */
   .secoes :global(.repete) { display: none; }
-  .conteudo .secoes > :global(.bloco) { padding: 0; border-radius: 0; background: none; }
   .conteudo .secoes > :global(.bloco + .bloco) { padding-top: 30px; border-top: 1px solid var(--linha); }
   .conteudo .secoes > :global(.bloco.subpaginas) { padding-top: 0; }
   .secoes :global(.achado) { border-radius: 8px; animation: achado 1.5s var(--curva); }

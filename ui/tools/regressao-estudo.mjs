@@ -353,6 +353,25 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     }));
     return r.length !== 2 ? `${r.length} fórmulas` : r.filter(Boolean).join("; ");
   });
+  await item("em qualquer largura, nenhuma palavra se parte nem perde a pontuação", async () => {
+    await abrir();
+    await estudar([["Quem responde pelo dano nuclear, e com que tipo de responsabilidade?", "A União; objetiva"], ["Internacionalização, constitucionalidade e responsabilidade: o que as une?", "O sufixo"]]);
+    const ruins = [];
+    for (const largura of cel ? [320, 333, 346, 360, 375, 390, 402, 414, 420] : [800, 1024, 1100, 1280, 1366, 1536]) {
+      await p.setViewportSize({ width: largura, height: h }); await espera(420);
+      const r = await quadro("frente").locator(".ritfer-zoom").evaluate((e) => {
+        const o = [], w = e.ownerDocument.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) for (const m of n.data.matchAll(/\S+/g)) {
+          const x = e.ownerDocument.createRange(); x.setStart(n, m.index); x.setEnd(n, m.index + m[0].length);
+          if (new Set([...x.getClientRects()].filter((c) => c.width > 0.5).map((c) => Math.round(c.top))).size > 1) o.push(m[0]);
+        }
+        return o;
+      });
+      if (r.length) ruins.push(`${largura}: ${r.join(", ")}`);
+    }
+    await p.setViewportSize({ width: w, height: h });
+    return ruins.length ? `partidas em ${ruins.join("; ")}` : "";
+  });
   await item("movimento: Completo vale com o sistema pedindo menos; Reduzido não tem atraso", async () => {
     await abrir(() => localStorage.setItem("ritfer:movimento", "completo"));
     await estudar([["Um", "1"], ["Dois", "2"], ["Três", "3"]]);

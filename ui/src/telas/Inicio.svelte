@@ -533,13 +533,13 @@
           {#each ordem as m, i (m.id)}
             <li><button class="linha" class:junto={!i && !!dia?.botao} data-materia={m.id} disabled={comecando} onclick={() => estudarMateria(m)}>
               <Monte n={m.n} max={tracos} semente={i + 1} />
-              <span class="txt"><b>{m.nome}</b>{#if ordem.length > 1 || feitas.length || quandoProva(m)}<span>{contar(m.n, "cartão", "cartões")}<i>, {quandoProva(m) || `${minutosDe(m.n, resumo.media_ms_resposta)} min`}</i></span><Icone nome="seta" tamanho={16} />{/if}</span>
+              <span class="txt"><b>{m.nome}</b>{#if ordem.length > 1 || feitas.length || quandoProva(m)}<span>{#if quandoProva(m)}<em>{contar(m.n, "cartão", "cartões")}, </em>{quandoProva(m)}{:else}{contar(m.n, "cartão", "cartões")}<i>, {minutosDe(m.n, resumo.media_ms_resposta)} min</i>{/if}</span><Icone nome="seta" tamanho={16} />{/if}</span>
             </button></li>
           {/each}
           {#each finais as f, i (f.baralho)}
             <li><button class="linha" class:junto={!i && !ordem.length} data-final={f.baralho} disabled={comecando} onclick={() => reverFinal(f)}>
               <Monte n={f.resta} max={tracos} semente={i + 40} />
-              <span class="txt"><b>Revisão final</b><span>{contar(f.resta, "cartão", "cartões")}<i> de {f.materia.nome}</i></span><Icone nome="seta" tamanho={16} /></span>
+              <span class="txt"><b>{f.materia.nome}</b><span>{numero.format(f.resta)} da revisão final</span><Icone nome="seta" tamanho={16} /></span>
             </button></li>
           {/each}
           {#each feitas as m, i (m.id)}
@@ -640,7 +640,9 @@
   .txt { display: flex; align-items: center; gap: 4px; min-height: 38px; }
   .txt b { min-width: 0; margin-right: auto; padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 680; }
   .txt > span { flex: none; color: var(--grafite); }
-  .txt > span i { font-style: normal; }
+  .txt > span i, .txt > span em { font-style: normal; }
+  /* no celular, o monte já diz quantos são: com prova marcada, a linha fica para o nome e o dia dela */
+  @media (max-width: 44.99em) { .txt > span em { display: none; } }
   .txt :global(.icone) { flex: none; color: var(--grafite); }
   .muitas .linha { margin-top: 6px; }
 

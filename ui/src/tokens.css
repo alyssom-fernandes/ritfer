@@ -192,6 +192,7 @@ h1, h2, h3 {
   kbd { display: none !important; }
 }
 
+/* nunca direto numa <table>: ela ignora a largura de 1px e alarga a página; vai numa caixa em volta */
 .so-leitor {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;

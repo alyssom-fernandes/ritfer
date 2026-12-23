@@ -15,7 +15,7 @@
   import Mesa from "./Mesa.svelte";
   import TocadorFrases from "./TocadorFrases.svelte";
   import PerguntasTexto from "./PerguntasTexto.svelte";
-  import { embaralhar } from "./conteudo";
+  import { embaralhar, NIVEIS } from "./conteudo";
   import { corridoDe, frasesDoTexto, perguntasDoTexto, perguntasEscritas, type FraseTexto, type Pergunta } from "./leitura";
   import { eventos, registrar } from "./armazem";
   import { parar } from "./audio";
@@ -100,7 +100,7 @@
     </div>
     <div class="filtros">
       <div class="v-niveis" role="radiogroup" aria-label="Nível">
-        {#each ["A1", "A2", "B1"] as n (n)}<button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)}>{n}</button>{/each}
+        {#each NIVEIS as n (n)}<button role="radio" aria-checked={nivel === n} onclick={() => (nivel = n)}>{n}</button>{/each}
       </div>
       <label class="v-campo"><span class="so-leitor">Tema</span><select bind:value={tema}>
         <option value="todos">Todos os temas</option>

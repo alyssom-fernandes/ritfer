@@ -40,8 +40,9 @@ const todos = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); retur
 const lista = {};
 for (const p of todos(dist).sort()) {
   const u = "/" + relative(dist, p).replaceAll("\\", "/");
-  // as línguas não entram: vêm quando a pessoa escolhe, com o tamanho à vista
-  if (u.startsWith("/pacotes/") || /^\/(_headers|_redirects|sw\.js|precache\.json|index\.html)$/.test(u)) continue;
+  // as línguas e os baralhos prontos não entram: vêm quando a pessoa escolhe, com o tamanho à vista. Os leitores
+  // de PDF e de foto (uns 7 MB) também não: vêm no primeiro arquivo aberto na criação, e ficam
+  if (/^\/(pacotes|baralhos)\//.test(u) || /^\/assets\/(por\.traineddata|tesseract|worker\.min|pdf\.(worker\.)?min)[.-]/.test(u) || /^\/(_headers|_redirects|sw\.js|precache\.json|index\.html)$/.test(u)) continue;
   lista[u] = resumoDe(readFileSync(p));
 }
 writeFileSync(join(dist, "precache.json"), JSON.stringify(lista));

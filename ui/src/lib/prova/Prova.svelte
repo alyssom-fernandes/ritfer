@@ -10,17 +10,20 @@
   import Faixa from "./Faixa.svelte";
   import { avisar } from "../desfazer.svelte";
   import { nucleo } from "../nucleo";
-  import { diasDeNovos, diasNoRitmo, ehData, faixa, momento, novosPorDia, parteDeHoje, somar, type Contas } from "./conta";
+  import { diasDeNovos, diasNoRitmo, ehData, faixa, momento, novosPorDia, parteDeHoje, somar, type Contas, type DiaDaFaixa, type Momento } from "./conta";
   import { contasDe, lerProvas, marcar, mudarRitmo, provas, tirar } from "./provas.svelte";
 
-  let { baralho, paraHoje = 0, abrindo = false, mudou = 0, onestudar, onrever }: {
+  let { baralho, paraHoje = 0, assuntos = [], abrindo = false, mudou = 0, onestudar, onrever, onassunto }: {
     baralho: number;
     /** o que este baralho tem para hoje pelo estudo de sempre */
     paraHoje?: number;
+    /** os baralhos de dentro dele */
+    assuntos?: { id: number; nome: string }[];
     abrindo?: boolean;
     mudou?: number;
     onestudar: () => void;
     onrever: (r: { desde: number; cota: number; aquecer?: boolean }) => void;
+    onassunto?: (id: number) => void;
   } = $props();
 
   const marcada = $derived(provas.de(baralho));
@@ -39,8 +42,32 @@
       .catch((e) => (erro = e instanceof Error ? e.message : String(e)));
   });
 
-  // ---- a data
+  // ---- como está cada assunto, do mais fraco ao mais firme: é onde pôr o tempo que resta
+  let porAssunto = $state.raw<{ id: number; nome: string; total: number; vistos: number; firmes: number }[]>([]);
+  let vezAssunto = 0;
+  $effect(() => {
+    void mudou;
+    const l = assuntos, n = ++vezAssunto;
+    if (!marcada || l.length < 2) { porAssunto = []; return; }
+    Promise.all(l.map(async (a) => { const c = await nucleo.provaContas(a.id, 0, 0); return { ...a, total: c.novos + c.vistos, vistos: c.vistos, firmes: c.firmes }; })).then((r) => {
+      if (n !== vezAssunto) return;
+      const parte = (x: { total: number; vistos: number; firmes: number }) => (x.firmes + x.vistos / 1000) / x.total;
+      porAssunto = r.filter((x) => x.total).sort((a, b) => parte(a) - parte(b));
+    }).catch(() => {});
+  });
+
+  // ---- a data; escolhido o dia, a faixa já mostra como fica, antes de marcar
   let editando = $state(false), campo = $state(""), salvando = $state(false);
+  let previa = $state.raw<{ dias: DiaDaFaixa[]; quando: Momento; data: string } | null>(null);
+  let vezPrevia = 0;
+  $effect(() => {
+    const d = campo, n = ++vezPrevia;
+    if ((marcada && !editando) || !ehData(d) || d < provas.hoje) { previa = null; return; }
+    const q = momento({ data: d, desde: provas.hoje }, provas.hoje);
+    Promise.all([contasDe(baralho, q), nucleo.provaRitmo(baralho)]).then(([c, r]) => {
+      if (n === vezPrevia) previa = { dias: faixa(c, q, provas.hoje, Math.max(r.novos, novosPorDia(c.novos, q))), quando: q, data: d };
+    }).catch(() => {});
+  });
   let titulo = $state<HTMLElement>();
   function abrirData() { campo = marcada && marcada.data >= provas.hoje ? marcada.data : ""; erro = ""; editando = true; }
   async function salvar(e: SubmitEvent) {
@@ -69,9 +96,11 @@
   const num = (n: number) => n.toLocaleString("pt-BR");
   const conta = (n: number, um: string, mais: string) => `${num(n)} ${n === 1 ? um : mais}`;
   const porExtenso = (d: string, semana = true) => {
-    const x = new Date(`${d}T12:00:00`), ano = x.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" as const };
+    const x = new Date(`${d}T12:00:00`), ano = Math.abs(x.getTime() - Date.now()) < 300 * 864e5 ? {} : { year: "numeric" as const };
     return new Intl.DateTimeFormat("pt-BR", { ...(semana ? { weekday: "long" as const } : {}), day: "numeric", month: "long", ...ano }).format(x).replace("-feira", "");
   };
+  /** em quantos dias, contando hoje */
+  const ate = (n: number) => (n <= 1 ? "hoje" : n === 2 ? "até amanhã" : `até ${porExtenso(somar(provas.hoje, n - 1), false)}`);
   const noDia = (d: string) => `${[0, 6].includes(new Date(`${d}T12:00:00`).getDay()) ? "no" : "na"} ${porExtenso(d)}`;
   const parte = $derived(contas && quando ? parteDeHoje(contas, quando) : { cota: 0, feitos: 0, resta: 0 });
   const dias = $derived(contas && quando ? faixa(contas, quando, provas.hoje, limite) : []);
@@ -89,7 +118,12 @@
       <label for="dia-da-prova">Quando é a prova?</label>
       <input id="dia-da-prova" type="date" min={provas.hoje} bind:value={campo} oninput={() => (erro = "")} required />
     </div>
-    <p class="v-apoio">Até lá, o app divide os cartões. No fim, você revisa tudo.</p>
+    {#if previa}
+      <div class="previa">
+        <Faixa dias={previa.dias} data={previa.data} />
+        <p>{previa.quando.dias ? `${previa.quando.dias === 1 ? "Falta 1 dia" : `Faltam ${num(previa.quando.dias)} dias`}. Revisão final ${previa.quando.fase === "reta" ? "a partir de hoje" : `a partir de ${porExtenso(somar(previa.data, -previa.quando.reta), false)}`}.` : "É hoje."}</p>
+      </div>
+    {:else}<p class="v-apoio">Até lá, o app divide os cartões. No fim, você revisa tudo.</p>{/if}
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     <button class="v-grande" disabled={!campo || salvando}>{rotulo}</button>
     {#if editando}<button type="button" class="v-quieto" onclick={() => { editando = false; erro = ""; }}>Cancelar</button>{/if}
@@ -104,17 +138,21 @@
   <div class="prova" class:reta={naReta}>
     <section class="esq">
       <header>
-        <h2 tabindex="-1" bind:this={titulo}>{quando.fase === "passou" ? "A prova passou" : quando.fase === "hoje" ? "É hoje" : quando.dias === 1 ? "Amanhã" : `${num(quando.dias)} dias`}</h2>
-        <p>{quando.fase === "passou" ? `Foi ${noDia(marcada.data)}` : quando.fase === "hoje" ? "Boa prova" : `Prova ${noDia(marcada.data)}`}</p>
-        <div class="elos"><button class="v-elo" onclick={abrirData}>{quando.fase === "passou" ? "Marcar outra" : "Mudar a data"}</button><button class="v-elo" onclick={tirarData}>Tirar</button></div>
+        <h2 tabindex="-1" bind:this={titulo}>{quando.fase === "passou" ? "Passou" : quando.fase === "hoje" ? "É hoje" : quando.dias === 1 ? "Amanhã" : `${num(quando.dias)} dias`}</h2>
+        <p>{quando.fase === "passou" ? `A prova foi ${noDia(marcada.data)}` : quando.fase === "hoje" ? "Boa prova" : `Prova ${noDia(marcada.data)}`}</p>
+        <div class="elos">{#if quando.fase !== "passou"}<button class="v-elo" onclick={abrirData}>Mudar a data</button>{/if}<button class="v-elo" onclick={tirarData}>{quando.fase === "passou" ? "Tirar a data" : "Tirar"}</button></div>
       </header>
       {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
       {#if contas && dias.length}<Faixa {dias} data={marcada.data} />{/if}
       {#if contas}
         <div class="acoes">
           {#if quando.fase === "hoje"}
-            {#if contas.vistos}<button class="v-grande" disabled={abrindo} onclick={() => onrever({ desde: 1, cota: Math.min(10, contas!.vistos), aquecer: true })}>Aquecer com {conta(Math.min(10, contas.vistos), "cartão", "cartões")}</button>{/if}
-          {:else if quando.fase !== "passou"}
+            {#if contas.faltam}<button class="v-grande" disabled={abrindo} onclick={() => onrever({ desde: 1, cota: Math.min(10, contas!.faltam), aquecer: true })}>Aquecer com {conta(Math.min(10, contas.faltam), "cartão", "cartões")}</button>
+            {:else if contas.vistos}<p class="feito">Você já viu tudo hoje.</p>{/if}
+          {:else if quando.fase === "passou"}
+            <button class="v-grande" onclick={abrirData}>Marcar outra data</button>
+            {#if paraHoje}<button class="v-quieto" disabled={abrindo} onclick={onestudar}>Estudar {num(paraHoje)} de hoje</button>{/if}
+          {:else}
             {#if paraHoje}
               <button class="v-grande" disabled={abrindo} onclick={onestudar}>{abrindo ? "Abrindo…" : `Estudar ${num(paraHoje)} de hoje`}</button>
               {#if parte.resta}<button class="v-quieto" disabled={abrindo} onclick={() => rever(parte.resta)}>Rever {num(parte.resta)} da revisão final</button>{/if}
@@ -141,7 +179,7 @@
         </dl>
         {#if contas.novos && precisa}
           <div class="ritmo">
-            {#if limite >= precisa}<p>Com {num(limite)} novos por dia, você vê todos até {porExtenso(somar(provas.hoje, diasNoRitmo(contas.novos, limite) - 1), false)}.</p>
+            {#if limite >= precisa}<p>Com {num(limite)} novos por dia, você vê todos {ate(diasNoRitmo(contas.novos, limite))}.</p>
             {:else}<p>Para ver todos a tempo, são {num(precisa)} novos por dia.{#if diasDeNovos(quando) > 0}<small>Hoje o limite é {num(limite)}.</small>{/if}</p>
               <button class="v-contorno" onclick={() => usarRitmo(precisa)}>Usar {num(precisa)} por dia</button>{/if}
           </div>
@@ -150,6 +188,21 @@
         {:else if quando.fase !== "passou"}<p class="depois">A revisão final não muda a data de nenhum cartão.</p>{/if}
         {#if contas.suspensos}<p class="depois">{conta(contas.suspensos, "suspenso fica", "suspensos ficam")} de fora.</p>{/if}
       </aside>
+      {#if porAssunto.length > 1}
+        <section class="assuntos" aria-labelledby="t-assuntos">
+          <h3 id="t-assuntos">{contas.vistos ? "Do assunto mais fraco ao mais firme" : "Assuntos"}</h3>
+          <div class="colunas" aria-hidden="true"><span class="firme">firmes</span><span class="visto">vistos</span><span>cartões</span></div>
+          <ul>
+            {#each porAssunto as a (a.id)}
+              <li>
+                <button onclick={() => onassunto?.(a.id)}>{a.nome}</button>
+                <span class="fio" aria-hidden="true"><i class="visto" style:transform="scaleX({a.vistos / a.total})"></i><i style:transform="scaleX({a.firmes / a.total})"></i></span>
+                <b>{num(a.firmes)}<i class="so-leitor"> firmes, </i></b><b>{num(a.vistos)}<i class="so-leitor"> vistos, </i></b><span class="total">{num(a.total)}<i class="so-leitor"> cartões</i></span>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
     {/if}
   </div>
 {/if}
@@ -163,7 +216,9 @@
   .cartao label { font-size: 36px; line-height: 1.08; font-weight: 730; font-stretch: 108%; letter-spacing: -0.024em; text-wrap: balance; }
   .cartao input { width: 100%; max-width: 300px; min-height: 58px; padding: 0 16px; border: 2px solid color-mix(in srgb, currentColor 50%, transparent); border-radius: 14px; background: color-mix(in srgb, #000 18%, var(--frente)); color: inherit; font: inherit; font-size: 20px; font-weight: 640; color-scheme: dark; }
   .cartao input:focus-visible { outline: 3px solid var(--dobra); outline-offset: 2px; }
-  .quando .v-apoio, .quando .v-erro { margin: 0; }
+  .quando .v-apoio, .quando .v-erro, .previa p { margin: 0; }
+  .previa { display: grid; gap: 10px; padding-top: 12px; }
+  .previa p { font-size: 16px; line-height: 1.4; }
 
   .prova { display: grid; gap: 30px; }
   .esq { min-width: 0; display: grid; gap: 26px; align-content: start; }
@@ -178,18 +233,50 @@
   .fatos div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 52px; padding: 13px 0; border-bottom: 1px solid var(--linha); }
   .fatos dt { font-size: 16px; font-weight: 580; }
   .fatos small, .ritmo small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--grafite); }
-  .fatos dd { margin: 0; font-size: 24px; line-height: 1; font-weight: 720; font-stretch: 106%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .fatos dd { margin: 0; font-size: 24px; line-height: 1; font-weight: 720; font-stretch: 106%; letter-spacing: -0.02em; }
   .ritmo { display: grid; gap: 12px; }
   .ritmo p, .depois, .final p { margin: 0; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
   .depois { color: var(--grafite); }
   .depois + .depois { margin-top: -12px; }
   .final b { font-size: 30px; line-height: 1; font-weight: 740; font-stretch: 108%; letter-spacing: -0.02em; }
-  .fio { display: block; height: 7px; margin-top: 12px; border-radius: 4px; background: var(--linha); overflow: hidden; }
-  .fio i { display: block; height: 100%; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
+  .fio { position: relative; display: block; height: 7px; margin-top: 12px; border-radius: 4px; background: var(--linha); overflow: hidden; }
+  .fio i { position: absolute; inset: 0; background: var(--marca); transform-origin: 0 0; transition: transform var(--d-media) var(--mola); }
 
-  @media (min-width: 45em) { .quando { max-width: 560px; } }
+  .fio .visto { background: var(--visto); }
+
+  /* os assuntos: uma linha cada um, com a parte vista e a firme (no celular, elas são o traço de baixo da linha); o
+     toque em qualquer ponto abre os cartões dele */
+  .prova { --visto: color-mix(in srgb, var(--marca) 38%, var(--linha)); }
+  .assuntos { min-width: 0; --colunas: minmax(0, 1fr) repeat(3, auto); --larga: 58px; }
+  .assuntos h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 700; font-stretch: 104%; letter-spacing: -0.01em; text-wrap: balance; }
+  .colunas, .assuntos li { display: grid; grid-template-columns: var(--colunas); align-items: center; }
+  .colunas span, .assuntos li > b, .total { min-width: var(--larga); text-align: right; white-space: nowrap; }
+  .colunas span:first-child { grid-column: -4; }
+  .colunas { min-height: 30px; font-size: 14px; color: var(--grafite); }
+  .colunas .firme::before, .colunas .visto::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: var(--marca); }
+  .colunas .visto::before { background: var(--visto); }
+  .assuntos ul { margin: 0; padding: 0; list-style: none; }
+  .assuntos li { position: relative; min-height: 56px; }
+  .assuntos button { min-height: 44px; padding: 10px 12px 12px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; line-height: 1.3; font-weight: 600; text-align: left; cursor: pointer; }
+  .assuntos button::after { content: ""; position: absolute; inset: 0; }
+  .assuntos button:focus-visible { outline: 0; }
+  .assuntos button:focus-visible::after { outline: 2.5px solid var(--foco); outline-offset: 2px; border-radius: 8px; }
+  .assuntos b, .total { font-size: 16px; font-weight: 680; }
+  .total { font-weight: 500; color: var(--grafite); }
+  .assuntos .fio { position: absolute; inset: auto 0 0; height: 4px; margin: 0; border-radius: 2px; }
+  @media (hover: hover) { .assuntos li:hover { background: var(--superficie-2); } }
+
+  @media (min-width: 45em) {
+    .quando { max-width: 560px; }
+    .assuntos { --colunas: minmax(0, 34%) minmax(0, 1fr) repeat(3, auto); --larga: 92px; }
+    .assuntos li { border-bottom: 1px solid var(--linha); }
+    .assuntos .fio { position: relative; inset: auto; height: 7px; margin-left: 16px; border-radius: 4px; }
+  }
   @media (min-width: 68.75em) {
-    .quando { max-width: 640px; }
+    /* o cartão da pergunta de um lado; do outro, os dias que a data escolhida desenha */
+    .quando { max-width: 1240px; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 18px clamp(40px, 5vw, 80px); }
+    .quando > :global(*) { grid-column: 1; }
+    .previa { grid-area: 1 / 2; align-self: center; gap: 16px; padding: 0; }
     .quando .v-grande, .acoes .v-grande { justify-self: start; width: auto; min-width: 280px; padding-inline: 30px; }
     .quando .v-quieto, .acoes .v-quieto { justify-self: start; width: auto; }
     .cartao { min-height: 340px; padding: 40px 84px 40px 44px; }
@@ -202,5 +289,8 @@
     header p { margin: 0; align-self: end; }
     .elos { align-self: start; margin-bottom: 6px; }
     .dir { padding-top: 6px; }
+    .assuntos { grid-column: 1 / -1; margin-top: 52px; }
+    .assuntos li { min-height: 46px; padding-inline: 10px; }
+    .colunas { padding-inline: 10px; }
   }
 </style>
