@@ -9,7 +9,7 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção de demonstração. Não responde cartão.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { folhaDoBaralho, irPara, irParaMaterias } from "./ir.mjs";
+import { agirNosCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irPara, irParaMaterias, LINHA, naMesa, sairDaBusca } from "./ir.mjs";
 import { motor } from "./motor.mjs";
 import { join } from "node:path";
 
@@ -103,19 +103,23 @@ const TELAS = [
   ["progresso, tudo aberto", async (p) => { await p.evaluate(() => document.querySelectorAll(".secoes > details:not(.larga)").forEach((d) => (d.open = true))); await p.waitForTimeout(1500); }],
   ["baralhos", async (p) => { await irParaMaterias(p); await p.waitForSelector(".baralho"); }],
   ["nova matéria", async (p) => { await p.click(".baralhos button:has-text('Nova matéria')"); await p.waitForSelector("dialog .linguas"); }],
+  ["matéria", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); await p.locator(".baralhos.raiz .baralho:not([data-tela])").first().click(); await p.waitForSelector(LINHA); await p.waitForTimeout(500); }],
   ["ações do baralho", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(300); await folhaDoBaralho(p, "Frases"); }],
-  ["opções do baralho", async (p) => { await p.click("dialog button:has-text('Opções')"); await p.waitForSelector(".v-numero"); }],
-  ["novo baralho", async (p) => { await p.click(".v-voltar"); await p.click("button:has-text('Novo baralho')"); }],
-  ["busca vazia", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".falsa"); }],
-  ["busca", async (p) => { await p.fill(".v-busca", "river"); await p.waitForSelector(".achado"); }],
-  ["busca com detalhes", async (p) => { await p.click(".v-elo:has-text('Detalhes')"); }],
-  ["seleção", async (p) => { await p.click(".v-elo:has-text('Menos')"); await p.click(".v-elo:has-text('Selecionar')"); await p.locator(".achado").first().click(); }],
-  ["mover para", async (p) => { await p.click(".lote button:has-text('Mover')"); await p.waitForSelector("dialog .v-linhas button"); }],
-  ["etiquetar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Etiquetar')"); }],
-  ["excluir", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".lote button:has-text('Mais')"); await p.click("dialog button:has-text('Excluir')"); await p.waitForSelector("dialog .v-perigo"); }],
-  ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.click(".v-elo:has-text('Pronto')"); await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve .rico"); }],
+  // a página dos cartões com os assuntos em fita (celular) ou na lateral (computador)
+  ["cartões da língua", async (p) => { await p.keyboard.press("Escape"); await p.waitForSelector(LINHA); await p.waitForTimeout(400); }],
+  ["opções do baralho", async (p) => { await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Opções')"); await p.waitForSelector(".v-numero"); }],
+  ["novo baralho", async (p) => { await p.click(".v-voltar"); await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Novo baralho')"); }],
+  ["busca vazia", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await irParaMaterias(p); await p.click(".falsa"); }],
+  ["busca", async (p) => { await p.fill(".v-busca", "river"); await p.waitForSelector(LINHA); }],
+  ["busca com detalhes", async (p) => { if (naMesa(p)) return false; await p.click(".v-elo:has-text('Detalhes')"); }],
+  ["menu do botão direito", async (p) => { if (!naMesa(p)) return false; await p.locator(".fila").nth(1).click({ button: "right" }); await p.waitForSelector("[role=menu]"); }],
+  ["seleção", async (p) => { if (naMesa(p)) await p.keyboard.press("Escape"); else await p.click(".v-elo:has-text('Menos')"); await escolherCartoes(p, 0, 1, 2); }],
+  ["mover para", async (p) => { await agirNosCartoes(p, "Mover"); await p.waitForSelector("dialog .v-linhas button"); }],
+  ["etiquetar", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await agirNosCartoes(p, "Etiquetar"); }],
+  ["excluir", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await agirNosCartoes(p, "Excluir"); await p.waitForSelector("dialog .v-perigo"); }],
+  ["editar cartão", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); if (!naMesa(p)) await p.click(".v-elo:has-text('Pronto')"); await editarCartao(p, p.locator(LINHA).first()); await p.waitForSelector(".v-escreve .rico"); }],
   ["busca sem resultado", async (p) => { await p.keyboard.press("Escape"); await p.waitForTimeout(200); await p.fill(".v-busca", "xyzabc"); await p.waitForSelector(".vazio"); }],
-  ["consultar", async (p) => { await p.click(".volta"); await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
+  ["consultar", async (p) => { await sairDaBusca(p); await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Consultar')"); await p.waitForSelector(".palco .aparece"); }],
   ["ler", async (p) => { await p.locator(".v-voltar:visible").first().click({ timeout: 600 }).catch(() => {}); await aba("Ler")(p); }],
   ["leitor", async (p) => { await p.locator(".texto").first().click(); await p.waitForSelector(".corpo .palavra"); await p.waitForTimeout(600); }],
   ["palavra tocada", async (p) => { await p.locator(".corpo .palavra").nth(4).click(); await p.waitForSelector(".palavra-painel"); await p.click(".mais-palavra"); }],

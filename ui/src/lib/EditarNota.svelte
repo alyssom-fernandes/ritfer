@@ -21,8 +21,10 @@
   import { ehImagemComPartes, escreverPartes, lerPartes, type Parte } from "./partes";
   import { rascunho, type Rascunho } from "./rascunho";
 
-  let { alvo, onfechar, onsalvou, onexcluir }: {
+  let { alvo, aoLado = false, onfechar, onsalvou, onexcluir }: {
     alvo: { card_id?: number; note_id?: number };
+    /** no computador, dentro do painel ao lado da tabela, e não numa folha por cima */
+    aoLado?: boolean;
     onfechar: () => void;
     onsalvou: (mudou: boolean) => void;
     /** excluir a nota inteira (todos os cartões dela) */
@@ -165,19 +167,33 @@
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       salvar();
+    } else if (aoLado && e.key === "Escape" && !document.querySelector("dialog[open]")) {
+      e.preventDefault();
+      if (podeFechar(false)) onfechar();
     }
   }
 </script>
 
 <svelte:window onkeydown={tecla} />
 
-<Folha titulo="Editar cartão" alta {podeFechar} {onfechar}>
-  {#snippet topo(fechar)}
-    <button type="button" class="texto" onclick={fechar}>Cancelar</button>
-    <h2>Editar cartão</h2>
-    <button type="submit" form="form-editar" class="acima" disabled={!mudou || salvando || (!!partes && !partes.length)}>{salvando ? "Salvando…" : "Salvar"}</button>
-  {/snippet}
+{#if aoLado}
+  <section class="ao-lado" aria-label="Editar cartão">
+    <header><button type="button" class="v-elo" onclick={() => { if (podeFechar(false)) onfechar(); }}>Cancelar</button>
+      <button type="submit" form="form-editar" class="v-grande" disabled={!mudou || salvando || (!!partes && !partes.length)}>{salvando ? "Salvando…" : "Salvar"} <kbd>Ctrl Enter</kbd></button></header>
+    {@render miolo()}
+  </section>
+{:else}
+  <Folha titulo="Editar cartão" alta {podeFechar} {onfechar}>
+    {#snippet topo(fechar)}
+      <button type="button" class="texto" onclick={fechar}>Cancelar</button>
+      <h2>Editar cartão</h2>
+      <button type="submit" form="form-editar" class="acima" disabled={!mudou || salvando || (!!partes && !partes.length)}>{salvando ? "Salvando…" : "Salvar"}</button>
+    {/snippet}
+    {@render miolo()}
+  </Folha>
+{/if}
 
+{#snippet miolo()}
   <form id="form-editar" bind:this={corpo} onsubmit={(e) => { e.preventDefault(); salvar(); }}>
     {#if erro}<p class="v-erro" role="alert">{erro}</p>{/if}
     {#if nota}
@@ -221,7 +237,7 @@
       <p class="v-apoio" aria-busy="true">Abrindo o cartão…</p>
     {/if}
   </form>
-</Folha>
+{/snippet}
 
 {#if descartar}
   <Dialogo titulo="Descartar a mudança?" onfechar={() => (descartar = false)}>
@@ -233,5 +249,8 @@
 
 <style>
   .excluir { margin-top: 14px; }
+  .ao-lado header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 0 14px; background: var(--papel); }
+  .ao-lado .v-grande { width: auto; min-height: 44px; margin: 0; padding: 0 16px; font-size: 16px; }
+  .ao-lado .imagem { --alto-imagem: 34dvh; }
   .imagem { --alto-imagem: 46dvh; margin-bottom: 18px; }
 </style>

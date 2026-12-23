@@ -30,20 +30,54 @@ export async function irPara(p, id) {
   if (id === "ajuda" && !(await alvo.count())) { await p.locator("[data-tela=dados]:visible").first().click(); await alvo.waitFor(); await espera(400); }
   await alvo.click();
 }
-/** A folha de um baralho (Estudar agora, Opções, Renomear…). `dentroDe`: a matéria em que ele está. */
+/** A folha de um baralho (Estudar agora, Opções, Renomear…). `dentroDe`: a matéria em que ele está. O baralho de
+ *  dentro é um assunto: na fita, no celular, e na lateral, no computador. Escolhido ele, as opções são as dele. */
 export async function folhaDoBaralho(p, nome, dentroDe) {
   await irParaMaterias(p);
   const naLista = p.locator(".baralhos.raiz .baralho", { hasText: dentroDe ?? nome }).first();
   await espera(400);
   if (await naLista.count()) await naLista.click(); else await irPara(p, "ler");
   // o baralho de uma língua está na aba Cartões da página dela
-  await p.locator("#aba-ingles-cartoes, .baralhos:not(.raiz)").first().waitFor();
+  await p.locator("#aba-ingles-cartoes, .mais-materia").first().waitFor();
   if (await p.locator("#aba-ingles-cartoes").count()) await p.locator("#aba-ingles-cartoes").click();
-  await p.locator(".baralhos:not(.raiz)").waitFor();
-  const linha = p.locator(".baralhos:not(.raiz) .baralho", { hasText: nome }).first();
+  await p.locator(".mais-materia").first().waitFor();
   await espera(400);
-  if (await linha.count()) await linha.click(); else await p.locator(".mais-materia").click();
+  const assunto = p.locator(naMesa(p) ? ".coluna .assunto" : ".fita button", { hasText: nome }).first();
+  if (await assunto.count()) { await assunto.click(); await espera(400); }
+  await p.locator(".mais-materia").first().click();
   await p.locator("dialog[open]").first().waitFor();
   // a folha abre debaixo do dedo: um clique imediato no mesmo lugar é o segundo toque, e é engolido
   await espera(400);
+}
+
+// ---- os cartões: no computador (1100 px ou mais), uma tabela com o escolhido ao lado; abaixo disso, uma lista
+export const naMesa = (p) => p.viewportSize().width >= 1100;
+export const LINHA = ":is(.achado, .fila)";
+export const MARCADA = ":is(.achado[aria-pressed=true], .fila[aria-selected=true])";
+export const SALVAR = "[form=form-editar]";
+const NA_BUSCA = ".topo-busca, .mesa .v-busca[placeholder='Buscar em todos os cartões']";
+
+/** Busca em todos os cartões, pelo campo da página Matérias. */
+export async function buscarCartoes(p, q) {
+  if (!(await p.locator(NA_BUSCA).count())) { await irParaMaterias(p); await p.click(".falsa"); await p.locator(NA_BUSCA).first().waitFor(); }
+  await p.fill(".v-busca", ""); await p.fill(".v-busca", q); await espera(900);
+}
+export async function sairDaBusca(p) { if (await p.locator(".topo-busca .volta").count()) await p.click(".topo-busca .volta"); }
+/** Escolhe linhas pela posição. */
+export async function escolherCartoes(p, ...quais) {
+  if (naMesa(p)) { for (const [k, i] of quais.entries()) await p.locator(".fila").nth(i).click(k ? { modifiers: ["Control"] } : {}); return; }
+  await p.click(".v-elo:has-text('Selecionar')");
+  for (const i of quais) await p.locator(".achado").nth(i).click();
+}
+/** Mover, Etiquetar, Suspender, Reativar ou Excluir os escolhidos. */
+export async function agirNosCartoes(p, nome) {
+  if (naMesa(p)) return p.locator(".lado .acoes button", { hasText: nome }).first().click();
+  const direto = p.locator(".lote button", { hasText: nome });
+  if (await direto.count()) return direto.first().click();
+  await p.click(".lote button:has-text('Mais')"); await p.click(`dialog button:has-text('${nome}')`);
+}
+/** Abre a edição do cartão de uma linha. */
+export async function editarCartao(p, linha) {
+  await linha.click();
+  if (naMesa(p)) await p.locator(".lado .acoes button", { hasText: "Editar" }).click();
 }

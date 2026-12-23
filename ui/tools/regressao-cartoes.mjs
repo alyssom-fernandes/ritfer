@@ -4,7 +4,7 @@
 // Precisa do Vite e do servidor_dev com uma CÓPIA da coleção: o roteiro muda os cartões dela.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { folhaDoBaralho, irPara, irParaMaterias } from "./ir.mjs";
+import { agirNosCartoes, buscarCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irPara, irParaMaterias, LINHA, naMesa, SALVAR, sairDaBusca } from "./ir.mjs";
 import { join } from "node:path";
 import { motor } from "./motor.mjs";
 
@@ -49,10 +49,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     }
   };
   const igual = (tem, quer, oque) => (tem === quer ? "" : `${oque}: ${tem}, esperava ${quer}`);
-  const buscar = async (q) => {
-    if (!(await p.locator(".topo-busca").count())) { await irParaMaterias(p); await p.click(".falsa"); }
-    await p.fill(".v-busca", ""); await p.fill(".v-busca", q); await espera(900);
-  };
+  const buscar = (q) => buscarCartoes(p, q);
   const desfazer = async () => { await p.click(".v-aviso button"); await espera(700); };
 
   await p.goto(`${URL0}/#sem-guia`, { timeout: 40000 });
@@ -101,25 +98,25 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
   await item("editar pela busca e sublinhar o termo", async () => {
     await buscar(palavra);
     if (!(await p.locator("mark").count())) return "o termo não aparece marcado";
-    await p.locator(".achado", { hasText: "Segundo" }).click();
+    await editarCartao(p, p.locator(LINHA, { hasText: "Segundo" }).first());
     await p.waitForSelector(".v-escreve .rico");
     await p.locator(".v-escreve .rico").nth(1).fill("Dois e meio.");
-    await p.click("dialog .acima"); await espera(900);
+    await p.click(SALVAR); await espera(900);
     return igual(await quantos(`"Dois e meio." ${palavra}`), 1, "nota editada");
   });
   await item("negrito: aparece sem código, põe, tira e grava <b>", async () => {
-    const abrir = async () => { await buscar(palavra); await p.locator(".achado", { hasText: "Segundo" }).click(); await p.waitForSelector(".v-escreve .rico"); };
+    const abrir = async () => { await buscar(palavra); await editarCartao(p, p.locator(LINHA, { hasText: "Segundo" }).first()); await p.waitForSelector(".v-escreve .rico"); };
     const verso = p.locator(".v-escreve .rico").nth(1);
     await abrir();
     // o cursor no começo da palavra pega ela, e não a anterior
     await verso.click(); await p.keyboard.press("Control+Home");
     await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click();
     if ((await verso.innerHTML()) !== "<b>Dois</b> e meio.") return `o campo ficou ${await verso.innerHTML()}`;
-    await p.click("dialog .acima"); await espera(900);
+    await p.click(SALVAR); await espera(900);
     const g = igual(await quantos(`"Verso:<b>Dois</b> e meio." ${palavra}`) + await quantos(`"Back:<b>Dois</b> e meio." ${palavra}`), 1, "nota com o negrito"); if (g) return g;
     await abrir();
     if ((await verso.innerText()).includes("<")) return "o código aparece no campo";
-    if (!(await p.locator("dialog .acima").isDisabled())) return "abrir já conta como mudança";
+    if (!(await p.locator(SALVAR).isDisabled())) return "abrir já conta como mudança";
     await verso.click(); await p.keyboard.press("Control+Home"); await p.keyboard.press("ArrowRight");
     await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click();
     if ((await verso.innerHTML()) !== "Dois e meio.") return `sem o negrito, ficou ${await verso.innerHTML()}`;
@@ -129,61 +126,57 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     await p.keyboard.press("Backspace"); await p.locator(".v-escreve [aria-label=Negrito]").nth(1).click();
     if ((await verso.innerHTML()) !== "Dois e meio.") return `na segunda vez, ficou ${await verso.innerHTML()}`;
     await p.keyboard.press("End"); await p.keyboard.press("Enter"); await p.keyboard.type("a < b & c");
-    await p.click("dialog .acima"); await espera(900);
+    await p.click(SALVAR); await espera(900);
     return igual(await quantos(`Verso:*&lt;*&amp;* ${palavra}`) + await quantos(`Back:*&lt;*&amp;* ${palavra}`), 1, "nota com quebra e sinais");
   });
   await item("etiquetar dois e desfazer", async () => {
     await buscar(palavra);
-    await p.click(".v-elo:has-text('Selecionar')");
-    await p.locator(".achado").nth(0).click(); await p.locator(".achado").nth(1).click();
-    await p.click(".lote button:has-text('Etiquetar')"); await p.fill("dialog input", palavra); await p.click("dialog button:has-text('Pôr')"); await espera(900);
+    await escolherCartoes(p, 0, 1); await agirNosCartoes(p, "Etiquetar"); await p.fill("dialog input", palavra); await p.click("dialog button:has-text('Pôr')"); await espera(900);
     const pos = igual(await quantos(`tag:${palavra}`), 2, "com a etiqueta"); if (pos) return pos;
     await desfazer();
     return igual(await quantos(`tag:${palavra}`), 0, "com a etiqueta depois de desfazer");
   });
   await item("mover para um baralho novo e desfazer", async () => {
     await buscar(palavra);
-    await p.click(".v-elo:has-text('Selecionar')"); await p.locator(".achado").nth(0).click();
-    await p.click(".lote button:has-text('Mover')"); await p.fill("dialog input", DB); await p.click("dialog .rodape button"); await espera(900);
+    await escolherCartoes(p, 0); await agirNosCartoes(p, "Mover"); await p.fill("dialog input", DB); await p.click("dialog .rodape button"); await espera(900);
     const m = igual(await quantos(`deck:"${DB}"`), 1, "no baralho novo"); if (m) return m;
     await desfazer();
     return igual(await quantos(`deck:"${DA}"`), 3, "de volta ao baralho");
   });
   await item("suspender, ver como suspenso e reativar", async () => {
     await buscar(palavra);
-    await p.click(".v-elo:has-text('Selecionar')"); await p.click(".v-elo:has-text('Todos')");
-    await p.click(".lote button:has-text('Suspender')"); await espera(900);
+    if (naMesa(p)) { await p.locator(".fila").first().click(); await p.keyboard.press("Control+a"); } else { await p.click(".v-elo:has-text('Selecionar')"); await p.click(".v-elo:has-text('Todos')"); }
+    await agirNosCartoes(p, "Suspender"); await espera(900);
     const s = igual(await quantos(`is:suspended ${palavra}`), 3, "suspensos"); if (s) return s;
-    if (!(await p.locator(".achado small:has-text('Suspenso')").count())) return "a lista não diz Suspenso";
-    await p.click(".lote button:has-text('Mais')"); await p.click("dialog button:has-text('Reativar')"); await espera(900);
+    if (!(await p.locator(":is(.achado small, .fila span):has-text('Suspenso')").count())) return "a lista não diz Suspenso";
+    await agirNosCartoes(p, "Reativar"); await espera(900);
     return igual(await quantos(`is:suspended ${palavra}`), 0, "suspensos depois de reativar");
   });
   await item("excluir com confirmação e desfazer", async () => {
     await buscar(palavra);
-    await p.click(".v-elo:has-text('Selecionar')"); await p.locator(".achado").nth(0).click();
-    await p.click(".lote button:has-text('Mais')"); await p.click("dialog button:has-text('Excluir')");
+    await escolherCartoes(p, 0); await agirNosCartoes(p, "Excluir");
     await p.click("dialog .v-perigo"); await espera(900);
     const e = igual(await quantos(palavra), 2, "depois de excluir"); if (e) return e;
     await desfazer();
     return igual(await quantos(palavra), 3, "depois de desfazer");
   });
   await item("consultar e ver a lista de um baralho", async () => {
-    if (await p.locator(".topo-busca .volta").count()) await p.click(".topo-busca .volta");
+    await sairDaBusca(p);
     await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Consultar')");
     await p.waitForSelector(".palco .aparece"); await p.click("button:has-text('Mostrar resposta')"); await p.waitForSelector(".palco.virado");
     await p.click(".v-voltar");
-    await folhaDoBaralho(p, "Frases"); await p.click("dialog button:has-text('Ver a lista')");
-    await p.waitForSelector(".achado"); await p.click(".topo-busca .volta");
+    // a lista dos cartões está na própria página do baralho
+    if (!(await p.locator(LINHA).count())) return "a página do baralho não mostra os cartões dele";
   });
   await item("Progresso: ver e editar um cartão que escapa", async () => {
     await p.click("[data-tela=relatorios]:visible"); await p.waitForSelector(".progresso .mais-numeros");
     if (!(await p.locator(".escapam button").count())) return;
-    await p.locator(".escapam button").first().click(); await p.click("dialog button:has-text('Ver e editar')"); await p.waitForSelector(".achado"); await p.click(".topo-busca .volta");
+    await p.locator(".escapam button").first().click(); await p.click("dialog button:has-text('Ver e editar')"); await p.waitForSelector(LINHA); await sairDaBusca(p);
   });
   await item("opções: novos por dia gravam e voltam", async () => {
     const did = (await pedir({ m: "baralho_criar", nome: DA })).id;
     const antes = await pedir({ m: "opcoes_ler", deck_id: did });
-    if (await p.locator(".topo-busca .volta").count()) await p.click(".topo-busca .volta");
+    await sairDaBusca(p);
     await folhaDoBaralho(p, DA); await p.click("dialog button:has-text('Opções')");
     await p.click("[aria-label='Mais cartões novos']"); await p.click("[aria-label='Mais cartões novos']"); await espera(1200);
     const r = await pedir({ m: "opcoes_ler", deck_id: did });
@@ -193,6 +186,7 @@ for (const [w, h] of [[390, 844], [1280, 800]].filter(quer)) {
     return certo;
   });
   await item("importar uma planilha com a prévia como cartão", async () => {
+    await irParaMaterias(p);
     await p.setInputFiles("input[type=file][accept*='.csv']", { name: "frases.csv", mimeType: "text/csv", buffer: Buffer.from(`vela ${palavra},candle\nsela ${palavra},saddle\n`) });
     await p.waitForSelector(".previa");
     const frente = await p.locator(".previa .fixo").first().innerText();

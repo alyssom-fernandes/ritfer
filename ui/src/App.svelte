@@ -7,7 +7,7 @@
   Ctrl+K (ou "/" fora de um campo de texto) abre a paleta de ações (lib/Paleta.svelte), que começa pela busca de cartões.
 -->
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import Marca from "./lib/Marca.svelte";
   import Icone from "./lib/Icone.svelte";
   import Lateral from "./lib/Lateral.svelte";
@@ -30,7 +30,8 @@
   import PrimeiraAbertura from "./lib/PrimeiraAbertura.svelte";
   import { dispensarObjetivo, perguntarObjetivo } from "./lib/objetivo";
   import BoasVindas from "./telas/BoasVindas.svelte";
-  import { emPwa, emTauri, motivoDoBackup, nucleo, type Backup, type Estado } from "./lib/nucleo";
+  import { emPwa, emTauri, motivoDoBackup, navegador, nucleo, type Alvo, type Backup, type Estado } from "./lib/nucleo";
+  import { recorte } from "./lib/recorte.svelte";
   import { acompanharArmazenamento, acompanharVersaoNova, aplicarVersaoNova, persistir, prepararDadosBrutos, type FalhaArmazenamento } from "./lib/wasm";
   import { vigiarLembrete } from "./lib/habito";
   import { imersao } from "./lib/imersao.svelte";
@@ -63,6 +64,14 @@
    *  no lugar, sem perder a rolagem, a busca nem a seleção */
   let mudancas = $state(0);
   const mexeu = $derived(mudancas + aviso.mudou);
+  /** cartões arrastados da tabela para um assunto da lateral */
+  async function soltarCartoes(alvo: Alvo, baralho: number, nome: string) {
+    try {
+      const { cartoes } = await navegador.mudarBaralho(alvo, baralho);
+      mudancas++;
+      avisar(`${cartoes.toLocaleString("pt-BR")} ${cartoes === 1 ? "cartão foi" : "cartões foram"} para ${nome}.`);
+    } catch (e) { avisar(`Não deu para mover: ${e instanceof Error ? e.message : e}`, false); }
+  }
 
   // ---- o voltar do navegador e do sistema: cada tela depois do Hoje é uma camada (lib/voltar.ts)
   type Passo = { tela: Tela; soltar: () => void };
@@ -285,6 +294,7 @@
     const m = area === "baralhos" ? null : materias.achar(ultima) ?? (materias.lista.length === 1 ? materias.lista[0] : null);
     if (m) abrirMateria(m); else { guardarUltima(""); irPara("baralhos"); }
   }
+  $effect(() => { if (tela.nome === "baralhos" && tela.materia && materias.pronto && !materias.achar(tela.materia)) untrack(() => irPara("baralhos")); });
   // a lateral e a lista seguem o que muda por fora; o Hoje lê junto com a conta do dia
   $effect(() => { void mexeu; void versao; if (estado?.aberta && tela.nome !== "inicio" && tela.nome !== "estudo") void lerMaterias().catch(() => {}); });
   const comNavegacao = $derived(tela.nome !== "estudo" && tela.nome !== "boas-vindas" && tela.nome !== "carregando" && tela.nome !== "falha");
@@ -460,6 +470,7 @@
 <div class="app" class:com-navegacao={comBarras} class:foco={tela.nome === "estudo"} class:imersivo={imersao.ativa}>
   {#if comBarras}
     <Lateral {area} materia={materiaAberta} inerte={!comBarras} onir={irPara} onmateria={abrirMateria} onnovamateria={() => (materiaNova = true)}
+      onassunto={(m, id) => { recorte.escolher(id); if (!m.lingua) return; const aba = document.querySelector<HTMLElement>("#aba-ingles-cartoes"); if (aba) aba.click(); else irPara("ler", { aba: "cartoes" }); }} onsoltar={soltarCartoes}
       onbuscar={() => (paletaAberta = true)} onnovo={() => (novoAberto = true)} />
     <header class="topo" inert={!comBarras}>
       {#if materiaAberta !== null || tela.nome === "ajuda"}
@@ -580,9 +591,10 @@
     {:else if tela.nome === "ajuda"}
       <Ajuda onir={(a, secao) => (a === "dados" ? abrirAjustes(secao) : irPara(a))} />
     {:else if tela.nome === "dados"}
-      {#key versao}
+      <!-- (tela: tocar em Ajustes de novo volta ao menu, e um atalho para uma seção abre nela mesmo já estando aqui) -->
+      {#key tela}{#key versao}
         <Dados {estado} secaoInicial={tela.secao} onajuda={() => irPara("ajuda")} onmudou={colecaoMudou} onestado={atualizarEstado} />
-      {/key}
+      {/key}{/key}
     {/if}
   </main>
 

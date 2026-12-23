@@ -137,8 +137,7 @@
   .sem-aba { display: grid; justify-items: start; gap: var(--e3); padding: var(--e6) clamp(var(--e5), 3vw, var(--e7)); color: var(--grafite); }
   .sem-aba p { margin: 0; }
   @media (min-width: 68.75em) {
-    .faixa { max-width: none; margin: 0; padding: 46px clamp(40px, 5vw, 80px) 0; }
-    .faixa > * { max-width: 1040px; }
+    .faixa { max-width: none; margin: 0; padding: 40px var(--margem) 0; }
     .faixa h1 { font-size: 38px; }
   }
 </style>

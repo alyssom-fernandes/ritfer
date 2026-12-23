@@ -8,7 +8,8 @@
    O tema vem de lib/tema.svelte.ts, que põe data-tema na raiz. */
 
 /* a largura da coluna no celular e no tablet; no computador, cada tela tem o próprio arranjo */
-:root { --coluna: 480px; }
+/* a coluna das telas de leitura; no computador, a margem de toda página: o título, as abas e a tabela começam na mesma linha */
+:root { --coluna: 480px; --margem: clamp(32px, 3.2vw, 60px); }
 @media (min-width: 45em) { :root { --coluna: 620px; } }
 
 :root {
@@ -396,6 +397,9 @@ button.errada::after { content: "✕"; color: var(--quase-texto); }
 .peca.feita { background: var(--grafite); transform: rotate(var(--g, 0deg)); }
 .peca.k1 { background: var(--nota-1); border-color: var(--nota-1); }
 .peca.agora { background: var(--marca); border-color: var(--marca); }
+
+/* o que acompanha o mouse ao arrastar cartões da tabela (telas/Baralhos.svelte) */
+.arrastado { position: fixed; top: -200px; left: 0; padding: 11px 18px; border-radius: 10px; background: var(--marca); color: var(--marca-tinta); font-size: 15px; font-weight: 680; }
 
 /* o voo do cartão entre duas telas (lib/voo.ts): só ele viaja; o resto troca num piscar */
 .voando .cartao-que-voa { view-transition-name: cartao; }

@@ -117,7 +117,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .v-aviso button { min-height: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; font-weight: 760; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
 
 @media (min-width: 68.75em) {
-  .v-pagina { max-width: none; margin: 0; padding: 46px clamp(40px, 5vw, 80px) 60px; }
+  .v-pagina { max-width: none; margin: 0; padding: 40px var(--margem) 60px; }
   .v-pagina > * { max-width: 760px; }
   .v-pagina > h1, .v-titulo { margin-bottom: 22px; font-size: 38px; }
   .v-pagina .v-grande, .v-pagina .v-contorno { max-width: 360px; }

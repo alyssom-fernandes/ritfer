@@ -9,19 +9,32 @@
   import Icone from "./Icone.svelte";
   import { materias } from "./materias.svelte";
   import type { Materia } from "./materias";
-  let { area, materia, inerte = false, onir, onmateria, onnovamateria, onbuscar, onnovo }: {
+  import type { Alvo } from "./nucleo";
+  import { assuntosDe, CARTOES, recorte } from "./recorte.svelte";
+  let { area, materia, inerte = false, onir, onmateria, onassunto, onsoltar, onnovamateria, onbuscar, onnovo }: {
     /** a área acesa e, dentro de Matérias, qual delas está aberta */
     area: string | null;
     materia: string | null;
     inerte?: boolean;
     onir: (a: "inicio" | "baralhos" | "relatorios" | "dados" | "ajuda") => void;
     onmateria: (m: Materia) => void;
+    onassunto: (m: Materia, id: number) => void;
+    /** cartões arrastados da tabela e soltos num assunto ou numa matéria */
+    onsoltar: (alvo: Alvo, baralho: number, nome: string) => void;
     onnovamateria: () => void;
     onbuscar: () => void;
     onnovo: () => void;
   } = $props();
   const total = $derived(materias.lista.reduce((s, m) => s + m.n, 0));
   const numero = (n: number) => n.toLocaleString("pt-BR");
+  const curto = (n: string) => n.split("::").at(-1) ?? n;
+  /** onde o cartão arrastado está passando */
+  let sobre = $state<number | null>(null);
+  const recebe = (id: number | undefined, nome: string) => id === undefined ? {} : {
+    ondragover: (e: DragEvent) => { if (!e.dataTransfer?.types.includes(CARTOES)) return; e.preventDefault(); e.dataTransfer.dropEffect = "move"; sobre = id; },
+    ondragleave: () => { if (sobre === id) sobre = null; },
+    ondrop: (e: DragEvent) => { const t = e.dataTransfer?.getData(CARTOES); sobre = null; if (t) { e.preventDefault(); onsoltar(JSON.parse(t) as Alvo, id, nome); } },
+  };
 </script>
 
 <nav class="coluna" aria-label="Áreas" inert={inerte}>
@@ -37,8 +50,17 @@
   <div class="grupo">
     <button class="item titulo" data-tela="baralhos" aria-current={area === "baralhos" && !materia ? "page" : undefined} onclick={() => onir("baralhos")}><span>Matérias</span></button>
     {#each materias.lista as m (m.id)}
-      <button class="item" data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} aria-current={materia === m.id ? "page" : undefined} onclick={() => onmateria(m)}>
+      <button class="item" data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} aria-current={materia === m.id ? "page" : undefined} class:junto={materia === m.id && recorte.assunto !== null}
+        class:solta={m.partes.length === 1 && sobre === m.partes[0].id} {...recebe(m.partes.length === 1 ? m.partes[0].id : undefined, m.nome)} onclick={() => { recorte.escolher(null); if (materia !== m.id) onmateria(m); }}>
         <span>{m.nome}</span>{#if m.n}<em>{numero(m.n)}<i class="so-leitor"> para hoje</i></em>{/if}</button>
+      {#if materia === m.id}
+        {#each assuntosDe(m) as { b, nivel } (b.id)}
+          {@const n = b.novos + b.aprendizado + b.revisao}
+          <button class="item assunto" style:--nivel={nivel} data-assunto={b.id} aria-current={recorte.assunto === b.id ? "true" : undefined} class:solta={sobre === b.id} {...recebe(b.id, curto(b.nome))}
+            onclick={() => onassunto(m, b.id)} oncontextmenu={(e) => { e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); onassunto(m, b.id); recorte.pedirMenu({ id: b.id, x: e.clientX || r.left + 24, y: e.clientY || r.bottom }); }}>
+            <span>{curto(b.nome)}</span>{#if n}<em>{numero(n)}<i class="so-leitor"> para hoje</i></em>{/if}</button>
+        {/each}
+      {/if}
     {/each}
     <button class="item leve" onclick={onnovamateria}><span>Nova matéria</span></button>
   </div>
@@ -63,6 +85,10 @@
     .item:active { background: var(--superficie-2); }
     .item[aria-current] { background: var(--superficie-2); color: var(--tinta); font-weight: 660; }
     .titulo { color: var(--tinta); font-weight: 680; }
+    /* os assuntos da matéria aberta: um passo para dentro. Com um deles escolhido, a matéria fica só acesa */
+    .assunto { min-height: 32px; padding-left: calc(24px + var(--nivel) * 14px); font-size: 14.5px; font-weight: 520; }
+    .item.junto { background: none; }
+    .item.solta { background: var(--marca); color: var(--marca-tinta); }
     .fundo { margin-top: auto; }
     @media (max-height: 37.5em) { .coluna { gap: 12px; padding-block: 14px 8px; } .item { min-height: 32px; } }
     /* tela de toque grande: o dedo pede mais altura */

@@ -1050,6 +1050,7 @@
   .cartaz p { margin: 0; color: var(--grafite); }
   @media (max-width: 44.9375em) {
     .secao-aberta .so-celular { display: inline-flex; }
+    .menu li.so-celular { display: list-item; }
     .so-largo { display: none; }
     .secao-aberta .titulo-geral { display: none; }
     .secao-aberta .titulo-aberto { display: inline; }

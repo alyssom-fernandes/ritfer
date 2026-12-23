@@ -23,8 +23,11 @@
   import { quantoHoje } from "../lib/hoje";
   import { lerMaterias, materias } from "../lib/materias.svelte";
   import { buscaDaMateria, type Materia } from "../lib/materias";
+  import DetalheCartao from "../lib/DetalheCartao.svelte";
+  import MenuContexto, { type Acao } from "../lib/MenuContexto.svelte";
+  import { assuntosDe, baralhoUnico, CARTOES, recorte } from "../lib/recorte.svelte";
   import { camada } from "../lib/voltar";
-  import { entregarArquivo, exportarArquivo, navegador, nucleo, type Alvo, type Baralho, type Busca, type Ordem } from "../lib/nucleo";
+  import { entregarArquivo, exportarArquivo, navegador, nucleo, type Alvo, type Baralho, type Busca, type Coluna, type Ordem } from "../lib/nucleo";
 
   let { onestudar, materia = null, embutido = false, onmateria, onnovamateria, mudou = 0, focarBusca = false, consultaInicial = "", opcoesDe, onoclusao, onnovo }: {
     onestudar: (meta: number, baralho: string, origem: "plano" | "baralho", antes?: number, tempo?: undefined, mais?: { materia?: string; parte?: number }) => void;
@@ -47,10 +50,22 @@
 
   let baralhos = $state<Baralho[]>([]);
   const atual = $derived(materias.achar(materia));
-  const escopo = $derived(atual?.partes.length ? buscaDaMateria(atual) : "");
+  // ---- no computador, os cartões da matéria (e os da busca) ficam numa tabela, com o escolhido ao lado
+  let janela = $state(typeof innerWidth === "number" ? innerWidth : 0);
+  const larga = $derived(janela >= 1100);
+  /** o assunto escolhido na lateral */
+  const assunto = $derived(atual && recorte.assunto ? assuntosDe(atual).find((x) => x.b.id === recorte.assunto)?.b ?? null : null);
+  const escopo = $derived.by(() => (assunto ? `did:${idsDe(assunto).join(",")}` : atual?.partes.length ? buscaDaMateria(atual) : ""));
+  const fita = $derived(atual ? assuntosDe(atual) : []);
+  const paraEstudar = $derived(assunto ? assunto.novos + assunto.aprendizado + assunto.revisao : atual?.n ?? 0);
+  /** o baralho de que se fala: o assunto escolhido ou a matéria que é um baralho só */
+  const comOpcoes = $derived(assunto ?? (atual ? baralhoUnico(atual) : null));
+  const aqui = $derived(comOpcoes ? comOpcoes.nome.split("::").at(-1)! : atual?.nome ?? "");
+  let daMateria = $state(false);
+  const abrirMais = () => { if (comOpcoes) aberto = comOpcoes; else daMateria = true; };
+  const estudarDaqui = () => { const b = assunto ?? atual?.partes.find((x) => x.n > 0)?.baralho; if (b) void estudar(b); };
   /** daqui a quantos dias volta o próximo cartão de cada baralho sem nada para hoje */
   let voltas = $state<Record<string, number>>({});
-  let recolhidos = $state(new Set<number>());
   let erroBaralhos = $state("");
   let carregado = $state(false);
 
@@ -89,10 +104,6 @@
   onMount(async () => {
     try {
       await lerBaralhos();
-      const r = new Set<number>();
-      const marcar = (l: Baralho[]) => l.forEach((x) => { if (x.recolhido) r.add(x.id); marcar(x.filhos); });
-      marcar(baralhos);
-      recolhidos = r;
       if (opcoesDe) {
         const achar = (l: Baralho[]): Baralho | undefined => { for (const x of l) { if (x.id === opcoesDe) return x; const y = achar(x.filhos); if (y) return y; } };
         opcoes = achar(baralhos) ?? null;
@@ -108,54 +119,22 @@
 
   // a busca é uma tela própria; no celular as barras saem e a lista ganha a altura toda
   let naBusca = $state(false);
-  $effect(() => (naBusca && !consultando && !opcoes ? imersao.entrar() : undefined));
+  $effect(() => (naBusca && !larga && !consultando && !opcoes ? imersao.entrar() : undefined));
   // o voltar do sistema fecha a vista de cima
-  $effect(() => (naBusca ? camada(sairDaBusca) : undefined));
+  $effect(() => (naBusca && !(larga && atual) ? camada(sairDaBusca) : undefined));
   $effect(() => (consultando ? camada(() => (consultando = null)) : undefined));
   $effect(() => (opcoes ? camada(() => { opcoes = null; void lerBaralhos().catch(() => {}); }) : undefined));
-  async function abrirBusca(q?: string) {
+  async function abrirBusca(q?: string, focar = true) {
     if (q !== undefined) consulta = q;
     naBusca = true;
     scrollTo(0, 0);
     await tick();
-    campo?.focus({ preventScroll: true });
+    if (focar) campo?.focus({ preventScroll: true });
   }
   function sairDaBusca() {
     naBusca = false;
     consulta = "";
     void lerBaralhos().catch(() => {});
-  }
-
-  const no = (id: number, l: Baralho[]): Baralho | undefined => { for (const b of l) { if (b.id === id) return b; const f = no(id, b.filhos); if (f) return f; } };
-  /** a matéria que é um baralho só: as linhas são os de dentro, e o que se faz com ela fica em Opções, ao lado do título */
-  const raiz = $derived(atual?.partes.length === 1 && (!atual.lingua || atual.partes[0].nome === atual.nome) ? no(atual.partes[0].id, baralhos) : undefined);
-  /** A árvore em linhas, com a profundidade; os filhos de um baralho recolhido não aparecem. */
-  const linhas = $derived.by(() => {
-    const saida: { b: Baralho; nivel: number }[] = [];
-    const andar = (l: Baralho[], nivel: number) => {
-      for (const b of l) {
-        saida.push({ b, nivel });
-        if (b.filhos.length && !recolhidos.has(b.id)) andar(b.filhos, nivel + 1);
-      }
-    };
-    andar(raiz ? raiz.filhos : atual ? atual.partes.flatMap((p) => no(p.id, baralhos) ?? []) : [], 0);
-    return saida;
-  });
-  /** os cartões direto na matéria, fora dos baralhos de dentro */
-  const soltos = $derived(raiz?.filhos.length ? raiz.total - raiz.filhos.reduce((s, b) => s + b.total, 0) : 0);
-
-  function alternar(id: number) {
-    const r = new Set(recolhidos);
-    if (r.has(id)) r.delete(id); else r.add(id);
-    recolhidos = r;
-  }
-
-  /** o que entrou num baralho recolhido aparece: ele se abre, com os de cima dele */
-  function abrirAte(id: number) {
-    const r = new Set(recolhidos);
-    const anda = (l: Baralho[]): boolean => l.some((b) => (b.id === id || anda(b.filhos)) && (r.delete(b.id), true));
-    anda(baralhos);
-    recolhidos = r;
   }
 
   // um toque abre o estudo; enquanto o núcleo responde (pode estar numa sincronização), outro
@@ -257,7 +236,6 @@
     try {
       await nucleo.baralhoMover([b.id], pai);
       await lerBaralhos();
-      if (pai !== null) abrirAte(pai);
       avisar(pai === null ? `${nomeCurto(b.nome)} está na lista principal.` : `${nomeCurto(b.nome)} foi para dentro de ${nomeCurto(achar(baralhos, pai)?.nome ?? "outro baralho")}.`);
     } catch (x) { erroEstudo = `O baralho não foi movido: ${falha(x)}`; }
   }
@@ -317,7 +295,6 @@
       if (r.existia) { erroNovo = `Já existe um baralho chamado ${nome}.`; return; }
       criando = false; nomeNovo = ""; erroNovo = "";
       await lerBaralhos();
-      if (dentroDe) abrirAte(r.id);
       avisar(`Baralho ${nome} criado.`, false);
     } catch (x) {
       erroNovo = `O baralho não foi criado: ${x instanceof Error ? x.message : x}`;
@@ -331,17 +308,18 @@
   let espera: ReturnType<typeof setTimeout> | undefined;
   let pedido = 0;
   $effect(() => {
-    const q = consulta.trim();
+    const q = consulta.trim(), onde = escopo;
+    void ordem;
     clearTimeout(espera);
     // outra busca, outra seleção
     selecionando = false;
     selecionados = new Set();
-    if (!q && !escopo) { busca = null; erroBusca = ""; return; }
-    if (naBusca) espera = setTimeout(() => buscar(q), q ? 280 : 0);
+    if (!q && !onde) { busca = null; erroBusca = ""; return; }
+    if (comLista) espera = setTimeout(() => buscar(q), q ? 280 : 0);
   });
 
   /** quantas linhas cada página traz */
-  const PAGINA = 50;
+  const PAGINA = $derived(larga ? 100 : 50);
   const ORDENS: { id: string; nome: string; ordem: Ordem }[] = [
     { id: "novos", nome: "Mais novos", ordem: { coluna: "criado", inversa: true } },
     { id: "antigos", nome: "Mais antigos", ordem: { coluna: "criado" } },
@@ -352,11 +330,12 @@
     { id: "baralho", nome: "Baralho", ordem: { coluna: "baralho" } },
   ];
   let ordenar = $state((() => { try { return localStorage.getItem("ritfer:busca-ordem") ?? "novos"; } catch { return "novos"; } })());
-  const ordem = $derived(ORDENS.find((o) => o.id === ordenar)?.ordem ?? {});
+  /** na tabela, quem ordena é o título da coluna */
+  let porColuna = $state<{ coluna: Coluna; inversa: boolean } | null>(null);
+  const ordem = $derived<Ordem>(larga && porColuna ? porColuna : ORDENS.find((o) => o.id === ordenar)?.ordem ?? {});
   function mudarOrdem(id: string) {
     ordenar = id;
     try { localStorage.setItem("ritfer:busca-ordem", id); } catch { /* vale só agora */ }
-    void buscar();
   }
   /** nos cartões de imagem, qual parte cada um pergunta: a frente de todos é a mesma imagem */
   let parteDe = $state<Record<number, number>>({});
@@ -476,7 +455,7 @@
     if (todosMarcados || selecionados.size === busca.total) { selecionados = new Set(); todosMarcados = false; return; }
     if (busca.total <= busca.itens.length) { selecionados = new Set(busca.itens.map((i) => i.id)); return; }
     try {
-      const r = await navegador.buscarIds(consulta.trim(), ordem);
+      const r = await navegador.buscarIds(inteira(consulta.trim()), ordem);
       if (!Array.isArray(r.ids)) throw new Error("o núcleo em uso é anterior a \"Todos\". Reinicie o núcleo ou atualize o app.");
       selecionados = new Set(r.ids);
       todosMarcados = true;
@@ -544,7 +523,7 @@
       const r = await navegador.excluir(c.alvo);
       return `${plural(r.cartoes, "cartão excluído", "cartões excluídos")}.`;
     }, "card_ids" in c.alvo ? c.alvo.card_ids : c.alvo.note_ids);
-    if (!erroAcao) sairSelecao();
+    if (!erroAcao && !mesa) sairSelecao();
   }
 
   /** O vencimento como o Anki escreve ("2026-07-13", "Novo #396", "(2026-07-13)" se suspenso)
@@ -583,8 +562,8 @@
   const PERCORRE = ".achado, .achados .v-linhas button, .exemplos button";
   function teclaBusca(e: KeyboardEvent) {
     if (e.key === "Enter") { e.preventDefault(); buscar(); }
-    else if (e.key === "Escape") { e.preventDefault(); if (consulta) consulta = ""; else sairDaBusca(); }
-    else if (e.key === "ArrowDown") {
+    else if (e.key === "Escape") { e.preventDefault(); if (consulta) consulta = ""; else if (mesa) irParaLinha(linhaEmFoco); else sairDaBusca(); }
+    else if (e.key === "ArrowDown" && !mesa) {
       e.preventDefault();
       const primeiro = document.querySelector<HTMLButtonElement>(PERCORRE);
       if (primeiro) primeiro.focus();
@@ -601,8 +580,156 @@
     todos[Math.min(todos.length - 1, i + (e.key === "ArrowDown" ? 1 : -1))]?.focus();
   }
 
+  // ---- a tabela do computador
+  const comLista = $derived.by(() => naBusca || !!atual?.partes.length);
+  const mesa = $derived.by(() => larga && !consultando && !opcoes && comLista);
+  let tabela = $state<HTMLElement>();
+  /** o cartão em foco: o que aparece ao lado */
+  let emFoco = $state<number | null>(null);
+  let linhaEmFoco = 0;
+  let editandoAqui = $state(false);
+  let virado = $state(false);
+  let vezDoCartao = $state(0);
+  let menu = $state.raw<{ x: number; y: number; itens: Acao[]; rotulo: string } | null>(null);
+  const cartaoEmFoco = $derived(busca?.itens.find((i) => i.id === emFoco) ?? null);
+  const temAssunto = $derived(!atual || (assunto ? assunto.filhos.length > 0 : fita.length > 0));
+  const comErros = $derived(!!busca?.itens.some((i) => Number(i.lapsos) > 0));
+  const COLUNAS = $derived([
+    { id: "p", nome: "Pergunta", coluna: "frente" as Coluna, largura: "minmax(0, 1.25fr)" },
+    ...(janela >= 1700 ? [{ id: "r", nome: "Resposta", coluna: "verso" as Coluna, largura: "minmax(0, 1fr)" }] : []),
+    ...(temAssunto ? [{ id: "a", nome: "Assunto", coluna: "baralho" as Coluna, largura: "clamp(130px, 19%, 220px)" }] : []),
+    { id: "v", nome: "Volta", coluna: "vencimento" as Coluna, largura: "104px" },
+    // sem nenhum erro na matéria, a coluna seria só espaço em branco
+    ...(comErros ? [{ id: "e", nome: "Erros", coluna: "lapsos" as Coluna, largura: "56px" }] : []),
+  ]);
+  /** um clique ordena, outro inverte, o terceiro volta aos mais novos. Em Erros, primeiro os que têm mais */
+  function ordenarPor(c: Coluna) {
+    const primeiro = c === "lapsos";
+    porColuna = porColuna?.coluna !== c ? { coluna: c, inversa: primeiro } : porColuna.inversa === primeiro ? { coluna: c, inversa: !primeiro } : null;
+  }
+  // há sempre um cartão ao lado: o primeiro ou, quando ele sai da lista, o vizinho
+  $effect(() => {
+    const l = busca?.itens;
+    if (!mesa || !l) return;
+    untrack(() => {
+      const k = l.findIndex((i) => i.id === emFoco);
+      if (k >= 0) { linhaEmFoco = k; if (!selecionados.size) selecionados = new Set([emFoco!]); return; }
+      const id = l[Math.min(linhaEmFoco, l.length - 1)]?.id ?? null;
+      emFoco = id; ancora = id; editandoAqui = false;
+      selecionados = new Set(id === null ? [] : [id]);
+    });
+  });
+  // outra matéria ou outro assunto: do começo da lista
+  $effect(() => { void materia; void assunto; untrack(() => { emFoco = null; linhaEmFoco = 0; editandoAqui = false; tabela?.scrollTo(0, 0); }); });
+  $effect(() => { void materia; return () => recorte.escolher(null); });
+  function irParaLinha(k: number, estender = false, focar = true) {
+    const l = busca?.itens;
+    if (!l?.length) return;
+    const i = Math.max(0, Math.min(l.length - 1, k)), id = l[i].id;
+    if (estender) { const a = Math.max(0, l.findIndex((x) => x.id === (ancora ?? id))); selecionados = new Set(l.slice(Math.min(a, i), Math.max(a, i) + 1).map((x) => x.id)); }
+    else { selecionados = new Set([id]); ancora = id; }
+    todosMarcados = false; emFoco = id; linhaEmFoco = i; editandoAqui = false;
+    if (focar) void tick().then(() => tabela?.querySelector<HTMLElement>(`[data-id="${id}"]`)?.focus());
+  }
+  function naLinha(e: MouseEvent, id: number) {
+    const k = busca!.itens.findIndex((i) => i.id === id);
+    if (e.shiftKey) getSelection()?.removeAllRanges();
+    if (!(e.ctrlKey || e.metaKey)) { irParaLinha(k, e.shiftKey); return; }
+    alternarItem(id);
+    if (!selecionados.size) selecionados = new Set([id]);
+    ancora = id; emFoco = selecionados.has(id) ? id : [...selecionados][0]; linhaEmFoco = k; editandoAqui = false;
+  }
+  /** ao lado da tabela; as partes de uma imagem pedem a folha, que é maior */
+  const editarEmFoco = () => { if (emFoco !== null && parteDe[emFoco]) editar = { card_id: emFoco }; else editandoAqui = true; };
+  /** o que se faz com os cartões escolhidos: a mesma lista no painel e no botão direito */
+  const acoes = $derived.by((): Acao[] => {
+    const n = selecionados.size, tirado = n === 1 && !!cartaoEmFoco && reativavel(cartaoEmFoco.estado);
+    return [
+      ...(n === 1 ? [{ nome: "Editar", icone: "lapis", tecla: "E", fazer: editarEmFoco } satisfies Acao] : []),
+      { nome: "Mover", icone: "baralhos", tecla: "M", fazer: () => { escolhendoBaralho = true; } },
+      { nome: "Etiquetar", icone: "etiqueta", tecla: "T", fazer: () => { etiquetaTexto = ""; etiquetando = true; } },
+      ...(tirado ? [] : [{ nome: "Suspender", icone: "pausar", tecla: "S", fazer: suspender } satisfies Acao]),
+      ...(tirado || n > 1 ? [{ nome: "Reativar", icone: "certo", tecla: tirado ? "S" : undefined, fazer: reativarLote } satisfies Acao] : []),
+      { nome: n > 1 ? `Excluir ${numero.format(n)}` : "Excluir", icone: "lixo", tecla: "Del", perigo: true, fazer: () => void pedirExclusao() },
+    ];
+  });
+  function menuDaLinha(e: MouseEvent, id: number) {
+    e.preventDefault();
+    // (o foco é do menu; a linha o recebe de volta quando ele fecha)
+    if (!selecionados.has(id)) irParaLinha(busca!.itens.findIndex((i) => i.id === id), false, false);
+    // pela tecla de menu não há mouse: abre na própria linha
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect(), peloMouse = e.clientX || e.clientY;
+    menu = { x: peloMouse ? e.clientX : r.left + 24, y: peloMouse ? e.clientY : r.bottom, itens: acoes, rotulo: "O que fazer com o cartão" };
+  }
+  /** o que se faz com um baralho, no botão direito da lateral */
+  const acoesDoBaralho = (b: Baralho): Acao[] => [
+    ...(paraHoje(b) ? [{ nome: `Estudar ${numero.format(paraHoje(b))}`, icone: "estudar", fazer: () => void estudar(b) } satisfies Acao] : []),
+    ...(b.total && !b.filtrado ? [{ nome: "Consultar", icone: "olho", fazer: () => { consultando = { nome: nomeCurto(b.nome), dids: idsDe(b) }; } } satisfies Acao] : []),
+    ...(b.filtrado ? [] : [
+      { nome: "Novo baralho dentro", icone: "mais", fazer: () => { erroNovo = ""; dentroDe = caminho(b.id) ?? ""; criando = true; } },
+      { nome: "Opções", icone: "ajustes", fazer: () => abrirOpcoes(b) },
+      { nome: "Renomear", icone: "lapis", fazer: () => { renomeando = { b, nome: nomeCurto(b.nome), erro: "" }; } },
+      { nome: "Mover para outro", icone: "baralhos", fazer: () => { movendo = b; } },
+      ...(b.total ? [{ nome: "Exportar", icone: "seta", fazer: () => { arquivo = null; exportando = { b, formato: "apkg", revisoes: false, ocupado: false, erro: "" }; } } satisfies Acao] : []),
+      ...(b.id !== 1 ? [{ nome: "Excluir", icone: "lixo", perigo: true, fazer: () => void pedirExcluirBaralho(b) } satisfies Acao] : []),
+    ] satisfies Acao[]),
+  ];
+  $effect(() => {
+    const m = recorte.menu;
+    if (!m || !baralhos.length) return;
+    untrack(() => { recorte.pedirMenu(null); const b = achar(baralhos, m.id); if (b) menu = { x: m.x, y: m.y, itens: acoesDoBaralho(b), rotulo: nomeCurto(b.nome) }; });
+  });
+  /** arrastar uma linha leva os cartões escolhidos; quem recebe é um assunto da lateral */
+  function arrastar(e: DragEvent, id: number) {
+    if (!selecionados.has(id)) { selecionados = new Set([id]); emFoco = id; ancora = id; }
+    const ids = [...selecionados], f = document.createElement("div");
+    e.dataTransfer!.setData(CARTOES, JSON.stringify(alvoDe(ids)));
+    e.dataTransfer!.effectAllowed = "move";
+    f.className = "arrastado"; f.textContent = plural(ids.length, "cartão", "cartões");
+    document.body.append(f);
+    e.dataTransfer!.setDragImage(f, 16, 16);
+    setTimeout(() => f.remove());
+  }
+  /** a tecla só vale com o foco na tabela ou no painel: fora deles, T e S são do app inteiro */
+  function teclaDaMesa(e: KeyboardEvent) {
+    const alvo = e.target as HTMLElement, ctrl = e.ctrlKey || e.metaKey;
+    if (editandoAqui || menu || e.altKey || alvo.closest("input, textarea, select, [contenteditable]") || !busca?.itens.length) return;
+    const naTabela = !!tabela?.contains(alvo), k = e.key;
+    let fez = true;
+    if (naTabela && k === "ArrowDown") irParaLinha(linhaEmFoco + 1, e.shiftKey);
+    else if (naTabela && k === "ArrowUp") { if (linhaEmFoco === 0 && !e.shiftKey) campo?.focus(); else irParaLinha(linhaEmFoco - 1, e.shiftKey); }
+    else if (naTabela && k === "PageDown") irParaLinha(linhaEmFoco + 12, e.shiftKey);
+    else if (naTabela && k === "PageUp") irParaLinha(linhaEmFoco - 12, e.shiftKey);
+    else if (naTabela && k === "Home") irParaLinha(0, e.shiftKey);
+    else if (naTabela && k === "End") irParaLinha(busca.itens.length - 1, e.shiftKey);
+    else if (k === " " && alvo.matches(".fila")) { if (ctrl) { alternarItem(emFoco!); if (!selecionados.size) selecionados = new Set([emFoco!]); } else virado = !virado; }
+    else if (k === "Enter" && alvo.matches(".fila")) editarEmFoco();
+    else if (k.toLowerCase() === "a" && ctrl) void marcarTodos();
+    else if (k === "Escape" && selecionados.size > 1) irParaLinha(linhaEmFoco);
+    else if (k === "Escape" && consulta) { consulta = ""; campo?.focus(); }
+    else if (k === "Escape" && naBusca && !atual) sairDaBusca();
+    else if (k === "Delete") void pedirExclusao();
+    else if (!ctrl && !e.shiftKey && k.length === 1) { const a = acoes.find((x) => x.tecla?.toLowerCase() === k.toLowerCase()); if (a) a.fazer(); else fez = false; }
+    else fez = false;
+    if (fez) { e.preventDefault(); e.stopPropagation(); }
+  }
+  /** a tabela vai até o pé da janela: quem rola é ela, e não a página */
+  function ateOFim(el: HTMLElement) {
+    const medir = () => { el.style.height = `${Math.max(400, innerHeight - el.getBoundingClientRect().top - scrollY)}px`; };
+    medir();
+    addEventListener("resize", medir);
+    void document.fonts?.ready.then(medir);
+    return { destroy: () => removeEventListener("resize", medir) };
+  }
+  /** perto do fim, a próxima página vem sozinha */
+  function pertoDoFim(e: Event) {
+    const t = e.currentTarget as HTMLElement;
+    if (busca && busca.itens.length < busca.total && t.scrollTop + t.clientHeight > t.scrollHeight - 900) void mostrarMais();
+  }
+  const voltaCurta = (i: Busca["itens"][number]) => { const t = quandoVolta(i).replace(/^Volta /, "").replace(/^n[ao] /, ""); return t === "Adiado para amanhã" ? "adiado" : t.toLowerCase(); };
+
   function tecla(e: KeyboardEvent) {
-    if (consultando || opcoes || document.querySelector("dialog[open]") || e.altKey) return;
+    if (consultando || opcoes || menu || editandoAqui || document.querySelector("dialog[open]") || e.altKey) return;
     if (selecionando && e.key === "Escape") { e.preventDefault(); sairSelecao(); return; }
     // Ctrl+Delete exclui, como no navegador do Anki
     if (selecionando && selecionados.size && e.key === "Delete" && e.ctrlKey) { e.preventDefault(); void pedirExclusao(); return; }
@@ -611,7 +738,9 @@
     // o campo já está aqui: vai para ele, sem recomeçar a tela
     if ((k === "b" && !digitando && !ctrl && !e.shiftKey) || (k === "f" && ctrl && !e.shiftKey)) {
       e.preventDefault();
-      void abrirBusca().then(() => campo?.select());
+      if (mesa) { campo?.focus(); campo?.select(); } else void abrirBusca().then(() => campo?.select());
+    } else if (mesa) {
+      if (e.key === "ArrowDown" && (!digitando || e.target === campo) && !tabela?.contains(e.target as Node)) { e.preventDefault(); irParaLinha(e.target === campo ? 0 : linhaEmFoco); }
     } else if (naBusca && !digitando) {
       if (k === "a" && ctrl && busca?.total) { e.preventDefault(); if (!selecionando) entrarSelecao(); if (!todosMarcados && selecionados.size !== busca.total) void marcarTodos(); }
       else if (e.key === "Escape") { e.preventDefault(); if (consulta) { consulta = ""; campo?.focus(); } else sairDaBusca(); }
@@ -631,8 +760,8 @@
       // ao so_ids devolve linhas: aí valem as 500 primeiras, como antes)
       let alvo = ids;
       if (!alvo) {
-        const r = await navegador.buscarIds(consulta.trim());
-        alvo = Array.isArray(r.ids) ? r.ids : (await nucleo.buscar(consulta.trim(), 500)).itens.map((i) => i.id);
+        const r = await navegador.buscarIds(inteira(consulta.trim()));
+        alvo = Array.isArray(r.ids) ? r.ids : (await nucleo.buscar(inteira(consulta.trim()), 500)).itens.map((i) => i.id);
       }
       const n = ((await nucleo.reativar(alvo)) as { cartoes?: number }).cartoes ?? alvo.length;
       avisar(`${plural(n, "cartão reativado", "cartões reativados")}.`);
@@ -646,7 +775,7 @@
   }
 
   async function editou(mudou: boolean) {
-    if (mudou) await buscar(consulta.trim(), true);
+    if (mudou) { await buscar(consulta.trim(), true); vezDoCartao++; }
   }
   // colunas extras da busca (preferência deste aparelho)
   let maisColunas = $state((() => { try { return localStorage.getItem("ritfer:busca-colunas") === "sim"; } catch { return false; } })());
@@ -670,12 +799,76 @@
   function abrirOpcoes(b: Baralho) { opcoes = b; aberto = null; scrollTo(0, 0); }
 </script>
 
-<svelte:window onkeydown={tecla} />
+<svelte:window onkeydown={tecla} bind:innerWidth={janela} />
 
 {#if consultando}
   <Consultar baralho={consultando.nome} dids={consultando.dids} onsair={() => (consultando = null)} />
 {:else if opcoes}
   <OpcoesBaralho id={opcoes.id} nome={nomeCurto(opcoes.nome)} onsair={() => { opcoes = null; void lerBaralhos().catch(() => {}); }} />
+{:else if mesa}
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div class="mesa" class:dentro={embutido} use:ateOFim onkeydown={teclaDaMesa}>
+    {#if !embutido}<h1 tabindex="-1">{assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "Buscar"}</h1>{/if}
+    <div class="barra" role="search">
+      <input bind:this={campo} bind:value={consulta} class="v-busca" type="search" aria-label="Buscar nos cartões, com a sintaxe do Anki"
+        placeholder="Buscar em {assunto ? nomeCurto(assunto.nome) : atual?.nome ?? "todos os cartões"}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown={teclaBusca} />
+      <span class="quantos" role="status">{!busca ? "" : selecionados.size > 1 ? `${numero.format(selecionados.size)} de ${numero.format(busca.total)}` : plural(busca.total, busca.por === "nota" ? "nota" : "cartão", busca.por === "nota" ? "notas" : "cartões")}</span>
+      {#if paraEstudar}<button class="v-grande" disabled={abrindo !== null} onclick={estudarDaqui}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(paraEstudar)}`}</button>{/if}
+      {#if atual}<button class="mais-materia" onclick={abrirMais} aria-haspopup="dialog" aria-label="Opções de {aqui}"><Icone nome="pontos" tamanho={22} /></button>{/if}
+    </div>
+    {#if peloPlano !== null}<p class="v-apoio">Pelo seu plano de atrasados, hoje são {plural(peloPlano, "cartão", "cartões")}.</p>{/if}
+    {#if erroEstudo || erroAcao || erroMais}<p class="v-erro" role="alert">{erroEstudo || erroAcao || erroMais}</p>{/if}
+    {#if incompleta}
+      <div class="vazio"><strong>Falta completar <code>{incompleta}</code></strong><p>Depois dos dois pontos vem o nome, sem espaço.</p></div>
+    {:else if erroBusca}
+      <p class="v-erro" role="alert"><strong>A busca não foi entendida</strong> {#each partesErro(erroBusca) as p, i (i)}{#if p.codigo}<code>{p.texto}</code>{:else}{p.texto}{/if}{/each}</p>
+    {:else if !consulta.trim() && !escopo}
+      <div class="sugestoes">
+        {#if ATENCAO.some((a) => atencao[a.q])}
+          <ul class="v-linhas">{#each ATENCAO.filter((a) => atencao[a.q]) as a (a.q)}<li><button onclick={() => (consulta = a.q)}><span>{a.nome}</span><small>{plural(atencao[a.q], "cartão", "cartões")}</small></button></li>{/each}</ul>
+        {/if}
+        <div><h2 class="v-h2">Procurar por</h2>
+          <ul class="exemplos">{#each exemplos as [q, d] (d)}<li><button onclick={() => { consulta = q; campo?.focus(); }}><code>{q}</code> {d}</button></li>{/each}</ul></div>
+      </div>
+    {:else if busca?.total === 0}
+      <div class="vazio" role="status">
+        <strong>{consulta.trim() ? `Nenhum cartão com “${consulta.trim()}”` : "Nenhum cartão ainda"}</strong>
+        <p>{consulta.trim() ? "Confira a escrita ou crie o cartão agora." : "Crie um ou traga uma lista pronta."}</p>
+        {#if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}
+        {#if !consulta.trim()}<div class="trazer"><Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); void buscar(); contarAtalhos(); }} /></div>{/if}
+      </div>
+    {:else if busca}
+      <div class="duas">
+        <!-- svelte-ignore a11y_interactive_supports_focus -->
+        <div class="tabela" role="grid" aria-label="Cartões" aria-multiselectable="true" aria-rowcount={busca.total + 1} aria-busy={buscando} bind:this={tabela} onscroll={pertoDoFim} style:--colunas={COLUNAS.map((c) => c.largura).join(" ")}>
+          <div class="titulos" role="row">
+            {#each COLUNAS as c (c.id)}
+              <div role="columnheader" aria-sort={porColuna?.coluna === c.coluna ? (porColuna.inversa ? "descending" : "ascending") : "none"}>
+                <button onclick={() => ordenarPor(c.coluna)} title="Ordenar por {c.nome.toLowerCase()}">{c.nome}{#if porColuna?.coluna === c.coluna}<span class="sentido" class:desce={porColuna.inversa}><Icone nome="seta" tamanho={14} /></span>{/if}</button></div>
+            {/each}
+          </div>
+          {#each busca.itens as i (i.id)}
+            <!-- svelte-ignore a11y_click_events_have_key_events -->
+            <div class="fila" role="row" data-id={i.id} tabindex={emFoco === i.id ? 0 : -1} aria-selected={selecionados.has(i.id)} class:foco={emFoco === i.id} class:fora={i.estado === "suspenso"} draggable="true"
+              onclick={(e) => naLinha(e, i.id)} ondblclick={editarEmFoco} oncontextmenu={(e) => menuDaLinha(e, i.id)} ondragstart={(e) => arrastar(e, i.id)}>
+              {#each COLUNAS as c (c.id)}
+                {#if c.id === "p"}<b role="gridcell">{#each partes(i.pergunta || (parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]}{/if}</b>
+                {:else if c.id === "r"}<span role="gridcell">{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</span>
+                {:else if c.id === "a"}<span role="gridcell">{nomeCurto(i.baralho)}</span>
+                {:else if c.id === "v"}<span role="gridcell">{voltaCurta(i)}</span>
+                {:else}<span role="gridcell" class="numero">{i.lapsos && i.lapsos !== "0" ? i.lapsos : ""}</span>{/if}
+              {/each}
+            </div>
+          {/each}
+          {#if carregandoMais}<p class="v-apoio">Carregando…</p>{/if}
+        </div>
+        {#if emFoco !== null && cartaoEmFoco}
+          <DetalheCartao id={emFoco} porNota={busca.por === "nota"} varios={selecionados.size} quando={quandoVolta(cartaoEmFoco)} {acoes} editando={editandoAqui} bind:revelado={virado} vez={vezDoCartao}
+            onpronto={() => { editandoAqui = false; void tick().then(() => tabela?.querySelector<HTMLElement>(".fila.foco")?.focus()); }} onsalvou={editou} onexcluir={(note_id) => void pedirExclusao({ note_ids: [note_id] })} />
+        {/if}
+      </div>
+    {/if}
+  </div>
 {:else if naBusca}
   <div class="busca-tela">
     <form class="topo-busca" role="search" onsubmit={(e) => { e.preventDefault(); buscar(); }}>
@@ -737,30 +930,7 @@
               <select value={ordenar} onchange={(e) => mudarOrdem(e.currentTarget.value)}>{#each ORDENS as o (o.id)}<option value={o.id}>{o.nome}</option>{/each}</select></label>
           {/if}
           {#if erroAcao}<p class="v-erro" role="alert">{erroAcao}</p>{/if}
-          <ul class="lista">
-            {#each busca.itens as i (i.id)}
-              {@const escolhido = selecionados.has(i.id)}
-              <li>
-                <button class="achado" onkeydown={teclaResultados} aria-pressed={selecionando ? escolhido : undefined}
-                  onclick={(e) => clicar(e, i.id)}>
-                  {#if selecionando}<span class="v-marca" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 6.300 2.700 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{/if}
-                  <span class="dentro">
-                    <b>{#each partes(i.pergunta || (parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]}{/if}</b>
-                    <span class="baixo"><em>{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
-                      <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}</small></span>
-                    {#if maisColunas && busca?.por === "cartao"}<small>{extras(i)}</small>{/if}
-                  </span>
-                </button>
-                {#if !selecionando && busca?.por === "cartao" && reativavel(i.estado)}
-                  <button class="v-elo" onclick={() => reativar([i.id])} disabled={reativando} aria-label="Reativar: {i.pergunta || 'cartão'}">Reativar</button>
-                {/if}
-              </li>
-            {/each}
-          </ul>
-          {#if busca.itens.length < busca.total}
-            <button class="v-quieto" onclick={mostrarMais} disabled={carregandoMais} aria-busy={carregandoMais}>{carregandoMais ? "Carregando…" : `Mostrar mais (faltam ${numero.format(busca.total - busca.itens.length)})`}</button>
-          {/if}
-          {#if erroMais}<p class="v-erro" role="alert">{erroMais}</p>{/if}
+          {@render listaDeCartoes()}
         {/if}
       {:else}
         <p class="contagem">Buscando…</p>
@@ -779,54 +949,91 @@
 {:else}
   <div class="v-pagina baralhos" class:embutido class:raiz={!materia}>
     {#if !embutido}<h1 tabindex="-1">{materia ? atual?.nome ?? "" : "Matérias"}</h1>{/if}
-    {#if raiz || atual?.n}<div class="comeco">{#if atual?.n}<button class="v-grande estudar" disabled={abrindo !== null} onclick={() => { const p = atual.partes.find((x) => x.n > 0); if (p) void estudar(p.baralho); }}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(atual.n)}`}</button>{:else}<p class="v-apoio">Nada para hoje.</p>{/if}{#if raiz}<button class="mais-materia" onclick={() => (aberto = raiz!)} aria-haspopup="dialog" aria-label="Opções de {atual!.nome}" title="Renomear, exportar, novos por dia"><Icone nome="pontos" tamanho={22} /></button>{/if}</div>{/if}
-    <button class="v-busca falsa" onclick={() => abrirBusca()}>{atual ? "Ver e buscar os cartões" : "Buscar nos seus cartões"} <kbd>B</kbd></button>
+    {#if atual?.partes.length}
+      <div class="comeco">
+        {#if paraEstudar}<button class="v-grande estudar" disabled={abrindo !== null} onclick={estudarDaqui}>{abrindo !== null ? "Abrindo…" : `Estudar ${numero.format(paraEstudar)}`}</button>
+        {:else}<p class="v-apoio">{assunto ? comoEsta(assunto) : comoVai(atual)}</p>{/if}
+        <button class="mais-materia" onclick={abrirMais} aria-haspopup="dialog" aria-label="Opções de {aqui}"><Icone nome="pontos" tamanho={22} /></button>
+      </div>
+      {#if fita.length}
+        <div class="fita" role="group" aria-label="Assuntos">
+          <button aria-pressed={!assunto} onclick={() => recorte.escolher(null)}>Todos</button>
+          {#each fita as { b } (b.id)}<button aria-pressed={assunto?.id === b.id} onclick={() => recorte.escolher(b.id)}>{nomeCurto(b.nome)}{#if paraHoje(b)}<em>{numero.format(paraHoje(b))}<i class="so-leitor"> para hoje</i></em>{/if}</button>{/each}
+        </div>
+      {/if}
+    {/if}
+    {#if !materia || atual?.partes.length}<button class="v-busca falsa" onclick={() => abrirBusca()}>{aqui ? `Buscar em ${aqui}` : "Buscar nos seus cartões"} <kbd>B</kbd></button>{/if}
     {#if peloPlano !== null}<p class="v-apoio">Pelo seu plano de atrasados, hoje são {plural(peloPlano, "cartão", "cartões")}.</p>{/if}
     {#if erroBaralhos}
       <p class="v-erro" role="alert"><strong>Os baralhos não abriram</strong> {erroBaralhos}</p>
     {:else if carregado}
-      {#if erroEstudo}<p class="v-erro" role="alert">{erroEstudo}</p>{/if}
+      {#if erroEstudo || erroBusca}<p class="v-erro" role="alert">{erroEstudo || erroBusca}</p>{/if}
       {#if !materia}
         <ul class="arvore">
           {#each materias.lista as m (m.id)}
-            <li><button class="baralho" data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} onclick={() => onmateria?.(m)}>
+            <li><button class="baralho" class:quieta={!m.n} data-materia={m.id} data-tela={m.lingua ? "ler" : undefined} onclick={() => onmateria?.(m)}>
+              <!-- a matéria é um cartão com o que ela tem para hoje; quanto mais torto, mais atraso -->
               <span class="macinho" class:vazio-hoje={!m.n} aria-hidden="true"><i></i><i style:transform="rotate({giroDa(m)}deg)">{m.n || ""}</i></span>
               <span class="nome">{m.nome}<em>{comoVai(m)}</em></span><Icone nome="seta" tamanho={18} />
             </button></li>
           {/each}
         </ul>
+      {:else if busca?.total}
+        <div class="contagem"><span role="status">{plural(busca.total, busca.por === "nota" ? "nota" : "cartão", busca.por === "nota" ? "notas" : "cartões")}</span>
+          <button class="v-elo" onclick={() => void abrirBusca(undefined, false).then(entrarSelecao)}>Selecionar</button></div>
+        {@render listaDeCartoes()}
+      {:else if busca || !atual?.partes.length}
+        <div class="vazio" role="status"><strong>Nenhum cartão ainda</strong><p>Crie um ou traga uma lista pronta.</p>{#if onnovo}<button class="v-grande" onclick={onnovo}>Criar cartão</button>{/if}</div>
       {/if}
-      <ul class="arvore">
-        {#each linhas as { b, nivel } (b.id)}
-          <li style:--nivel={nivel}>
-            <button class="baralho" onclick={() => (aberto = b)} aria-haspopup="dialog">
-              <!-- o baralho é um cartão com o que ele tem para hoje; quanto mais torto, mais atraso -->
-              <span class="macinho" class:vazio-hoje={!paraHoje(b)} aria-hidden="true"><i></i><i style:transform="rotate({giro(b)}deg)">{paraHoje(b) || ""}</i></span>
-              <span class="nome">{nomeCurto(b.nome)}<em>{comoEsta(b)}</em></span>
-            </button>
-            {#if b.filhos.length}
-              <button class="abrir" onclick={() => alternar(b.id)} aria-expanded={!recolhidos.has(b.id)}
-                aria-label="{recolhidos.has(b.id) ? 'Mostrar' : 'Esconder'} os baralhos dentro de {b.nome}"><Icone nome="seta" tamanho={18} /></button>
-            {/if}
-          </li>
-        {/each}
-        {#if soltos > 0}
-          <li><button class="baralho" onclick={() => abrirBusca(`deck:"${atual!.partes[0].caminho}" -deck:"${atual!.partes[0].caminho}::*"`)}>
-            <span class="macinho vazio-hoje" aria-hidden="true"><i></i><i></i></span>
-            <span class="nome">Outros<em>{plural(soltos, "cartão", "cartões")} fora destes baralhos</em></span><Icone nome="seta" tamanho={18} />
-          </button></li>
-        {/if}
-      </ul>
-      <div class="pe">
-        {#if materia}<button class="v-contorno" onclick={() => { criando = true; erroNovo = ""; dentroDe = atual?.partes[0]?.caminho ?? ""; }}>Novo baralho</button>
-        {:else if onnovamateria}<button class="v-contorno" onclick={onnovamateria}>Nova matéria</button>{/if}
-        <Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); contarAtalhos(); }} />
-        {#if onoclusao}<button class="v-linha acao" onclick={onoclusao}><span>Cartão com imagem<em>Esconda partes de um mapa, um esquema, uma foto</em></span><Icone nome="seta" tamanho={18} /></button>{/if}
-      </div>
+      {#if !materia || !atual?.partes.length}
+        <div class="pe">
+          {#if !materia && onnovamateria}<button class="v-contorno" onclick={onnovamateria}>Nova matéria</button>{/if}
+          {@render trazer()}
+        </div>
+      {/if}
     {:else}
       <div class="carregando" aria-busy="true"><span class="so-leitor">Abrindo os baralhos</span></div>
     {/if}
   </div>
+{/if}
+
+{#snippet trazer()}
+  <Importar classe="v-linha acao" onmudou={() => { void lerBaralhos(); void buscar(consulta.trim(), true); contarAtalhos(); }} />
+  {#if onoclusao}<button class="v-linha acao" onclick={onoclusao}><span>Cartão com imagem<em>Esconda partes de um mapa, um esquema, uma foto</em></span><Icone nome="seta" tamanho={18} /></button>{/if}
+{/snippet}
+
+{#snippet listaDeCartoes()}
+  <ul class="lista">
+    {#each busca!.itens as i (i.id)}
+      {@const escolhido = selecionados.has(i.id)}
+      <li>
+        <button class="achado" onkeydown={teclaResultados} aria-pressed={selecionando ? escolhido : undefined}
+          onclick={(e) => clicar(e, i.id)}>
+          {#if selecionando}<span class="v-marca" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="m2 6.300 2.700 2.700L10 3.400" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg></span>{/if}
+          <span class="dentro">
+            <b>{#each partes(i.pergunta || (parteDe[i.id] ? "Imagem" : "(sem texto)")) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}{#if parteDe[i.id]}, parte {parteDe[i.id]}{/if}</b>
+            <span class="baixo"><em>{#each partes(i.resposta) as p, k (k)}{#if p.m}<mark>{p.t}</mark>{:else}{p.t}{/if}{/each}</em>
+              <small>{quandoVolta(i)}{#if i.estado === "marcado"}, marcado{:else if i.estado === "bandeira"}, com bandeira{/if}</small></span>
+            {#if maisColunas && busca?.por === "cartao"}<small>{extras(i)}</small>{/if}
+          </span>
+        </button>
+        {#if !selecionando && busca?.por === "cartao" && reativavel(i.estado)}
+          <button class="v-elo" onclick={() => reativar([i.id])} disabled={reativando} aria-label="Reativar: {i.pergunta || 'cartão'}">Reativar</button>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+  {#if busca!.itens.length < busca!.total}
+    <button class="v-quieto" onclick={mostrarMais} disabled={carregandoMais} aria-busy={carregandoMais}>{carregandoMais ? "Carregando…" : `Mostrar mais (faltam ${numero.format(busca!.total - busca!.itens.length)})`}</button>
+  {/if}
+  {#if erroMais}<p class="v-erro" role="alert">{erroMais}</p>{/if}
+{/snippet}
+
+{#if daMateria && atual}
+  <Folha titulo={atual.nome} onfechar={() => (daMateria = false)}>
+    <button class="v-contorno" onclick={() => { daMateria = false; erroNovo = ""; dentroDe = atual?.partes[0]?.caminho ?? ""; criando = true; }}>Novo baralho</button>
+    {@render trazer()}
+  </Folha>
 {/if}
 
 {#if aberto}
@@ -836,10 +1043,11 @@
     {#if paraHoje(b)}<button class="v-grande" data-foco onclick={() => estudar(b)} disabled={abrindo !== null} aria-busy={abrindo === b.id}>{abrindo === b.id ? "Abrindo…" : "Estudar agora"}</button>{/if}
     <ul class="acoes-lista">
       {#if b.total && !b.filtrado}
+        <!-- (com a lista ao lado, "Ver a lista" não leva a lugar nenhum) -->
         <li><button onclick={() => { consultando = { nome: nomeCurto(b.nome), dids: idsDe(b) }; aberto = null; scrollTo(0, 0); }}><Icone nome="olho" tamanho={22} /><span>Consultar os cartões<em>Só olhar. Não conta como revisão</em></span></button></li>
-        <li><button onclick={() => { const q = `deck:"${caminho(b.id) ?? b.nome}"`; aberto = null; void abrirBusca(q); }}><Icone nome="buscar" tamanho={22} /><span>Ver a lista<em>Para editar, mover ou excluir</em></span></button></li>
       {/if}
-      {#if !b.filtrado}<li><button onclick={() => abrirOpcoes(b)}><Icone nome="ajustes" tamanho={22} /><span>Opções<em>Novos e revisões por dia</em></span></button></li>
+      {#if !b.filtrado}<li><button onclick={() => { aberto = null; erroNovo = ""; dentroDe = caminho(b.id) ?? ""; criando = true; }}><Icone nome="mais" tamanho={22} /><span>Novo baralho<em>Dentro deste</em></span></button></li>
+        <li><button onclick={() => abrirOpcoes(b)}><Icone nome="ajustes" tamanho={22} /><span>Opções<em>Novos e revisões por dia</em></span></button></li>
         <li><button onclick={() => { renomeando = { b, nome: nomeCurto(b.nome), erro: "" }; aberto = null; }}><Icone nome="lapis" tamanho={22} /><span>Renomear</span></button></li>
         <li><button onclick={() => { movendo = b; aberto = null; }}><Icone nome="baralhos" tamanho={22} /><span>Mover<em>Para dentro de outro baralho</em></span></button></li>
         {#if b.total}<li><button onclick={() => { arquivo = null; exportando = { b, formato: "apkg", revisoes: false, ocupado: false, erro: "" }; aberto = null; }}><Icone nome="seta" tamanho={22} /><span>Exportar<em>Um arquivo, para o Anki ou outra pessoa</em></span></button></li>{/if}
@@ -873,6 +1081,8 @@
     </ul>
   </Folha>
 {/if}
+
+{#if menu}<MenuContexto {...menu} onfechar={() => (menu = null)} />{/if}
 
 {#if editar}
   <EditarNota alvo={editar} onfechar={() => (editar = null)} onsalvou={editou}
@@ -955,7 +1165,15 @@
   @media (pointer: coarse), (max-width: 45em) { .falsa kbd { display: none; } }
 
   .arvore { list-style: none; margin: 0 0 26px; padding: 0; }
-  .arvore li { display: flex; align-items: center; padding-left: calc(var(--nivel) * 26px); border-bottom: 1px solid var(--linha); }
+  .arvore li { display: flex; align-items: center; border-bottom: 1px solid var(--linha); }
+  /* os assuntos, em fita: passam da borda da tela e rolam. (relative: o texto só para leitor de tela é absoluto e,
+     sem isto, escaparia do recorte e alargaria a página) */
+  .fita { position: relative; display: flex; gap: 8px; margin: 0 -22px 14px; padding: 2px 22px; overflow-x: auto; scrollbar-width: none; scroll-padding: 22px; }
+  .fita::-webkit-scrollbar { display: none; }
+  .fita button { flex: none; min-height: 44px; padding: 0 15px; display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--campo); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 15px; font-weight: 620; cursor: pointer; }
+  .fita em { font-style: normal; font-weight: 560; color: var(--grafite); font-variant-numeric: tabular-nums; }
+  .fita [aria-pressed="true"] { border-color: var(--marca); background: var(--marca); color: var(--marca-tinta); }
+  .fita [aria-pressed="true"] em { color: inherit; }
   .baralho > :global(.icone) { flex: none; color: var(--grafite); }
   .comeco { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .comeco .v-apoio { flex: 1; margin: 0; }
@@ -972,11 +1190,7 @@
   /* nada para hoje: a peça vazada */
   .vazio-hoje i { border-color: var(--campo); background: var(--papel); }
   .vazio-hoje i:first-child { display: none; }
-  .abrir { width: 44px; height: 52px; flex: none; display: grid; place-items: center; border: 0; background: none; color: var(--grafite); cursor: pointer; }
-  /* para baixo: abre a lista aqui mesmo (para o lado é ir a outra tela) */
-  .abrir :global(.icone) { transform: rotate(90deg); transition: transform var(--d-rapida) var(--mola); }
-  .abrir[aria-expanded="true"] :global(.icone) { transform: rotate(-90deg); }
-  @media (hover: hover) { .baralho:hover, .abrir:hover { background: var(--ritmo-suave); } }
+  @media (hover: hover) { .baralho:hover { background: var(--ritmo-suave); } }
   .pe { display: grid; }
   .pe :global(.acao) { justify-content: space-between; font-weight: 640; }
   .pe .v-contorno { margin-bottom: 8px; }
@@ -1024,15 +1238,61 @@
   .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .par .v-contorno { min-height: 62px; }
 
+  /* a mesa do computador: a tabela rola por dentro; ao lado, o cartão escolhido */
+  .mesa { display: flex; flex-direction: column; max-width: 2200px; padding: 40px var(--margem) 0; }
+  .mesa.dentro { padding-top: 20px; }
+  .mesa h1 { margin: 0 0 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 38px; line-height: 1.1; font-weight: 740; font-stretch: 112%; letter-spacing: -0.024em; }
+  .barra { flex: none; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .barra .v-busca { flex: 1 1 auto; max-width: 460px; height: 44px; min-height: 44px; margin: 0; padding-block: 0; }
+  .barra .v-busca::-webkit-search-cancel-button { display: none; }
+  .quantos { flex: 1; min-width: max-content; color: var(--grafite); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .barra .v-grande { flex: none; width: auto; min-height: 44px; margin: 0; padding: 0 22px; font-size: 16px; }
+  .barra .mais-materia { width: 44px; height: 44px; border-radius: 11px; }
+  .duas { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 600px); gap: clamp(28px, 2.6vw, 60px); }
+  .tabela { min-height: 0; overflow-y: auto; margin-left: -12px; padding-bottom: 24px; }
+  .titulos, .fila { display: grid; grid-template-columns: var(--colunas); align-items: center; gap: 18px; padding: 0 12px; }
+  .titulos { position: sticky; top: 0; z-index: 2; background: var(--papel); border-bottom: 1px solid var(--linha-forte); }
+  .titulos button { min-height: 36px; display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--grafite); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .titulos button:hover, .titulos [aria-sort="ascending"] button, .titulos [aria-sort="descending"] button { color: var(--tinta); }
+  .sentido { display: grid; transform: rotate(-90deg); }
+  .sentido.desce { transform: rotate(90deg); }
+  .fila { min-height: 44px; border-bottom: 1px solid var(--linha); scroll-margin: 40px 0 8px; font-size: 15px; cursor: default; content-visibility: auto; contain-intrinsic-size: auto 45px; }
+  .fila > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fila b { font-weight: 620; }
+  .fila span { color: var(--grafite); }
+  .fila .numero { font-variant-numeric: tabular-nums; }
+  .fila.fora b { color: var(--grafite); font-weight: 500; }
+  .fila[aria-selected="true"] { border-color: transparent; border-radius: 8px; background: var(--superficie-2); }
+  .fila[aria-selected="true"] span { color: var(--tinta); }
+  .fila:focus-visible { outline: 2.5px solid var(--foco, var(--marca)); outline-offset: -2.5px; border-radius: 8px; }
+  @media (hover: hover) { .fila:not([aria-selected="true"]):hover { background: var(--ritmo-suave); } }
+  .sugestoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 460px)); gap: 8px 56px; align-items: start; }
+  .trazer { max-width: 460px; margin-top: 18px; }
+  .mesa .vazio .v-grande { width: auto; padding: 0 26px; }
+
   @media (min-width: 68.75em) {
     /* a lista à esquerda, o que cria e traz cartões à direita */
     .baralhos { display: grid; grid-template-columns: minmax(0, 700px) 280px; gap: 0 60px; align-items: start; }
+    .baralhos.raiz { max-width: 1520px; grid-template-columns: minmax(0, 1fr) 280px; }
+    /* a galeria: cada matéria é um cartão com o nome grande; sem nada para hoje, vazado */
+    .raiz .arvore { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 20px; }
+    .raiz .arvore li { border: 0; }
+    .raiz .baralho { position: relative; align-self: stretch; align-items: stretch; min-height: 188px; padding: 20px 44px 18px 22px; overflow: hidden; border-radius: 16px; background: var(--frente); color: var(--frente-texto); transition: transform var(--d-toque, 90ms) var(--mola); }
+    .raiz .baralho::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 26px; background: var(--dobra); clip-path: polygon(48% 0, 100% 0, 100% 100%, 76% 100%); transition: transform var(--d-rapida) var(--mola); transform-origin: 100% 50%; }
+    .raiz .baralho:active { transform: scale(0.985); }
+    .raiz .quieta { background: none; box-shadow: inset 0 0 0 2px var(--campo); color: var(--tinta); }
+    .raiz .quieta::after { background: var(--superficie-2); }
+    .raiz .baralho > :is(.macinho, :global(.icone)) { display: none; }
+    .raiz .nome { display: flex; flex-direction: column; font-size: 27px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+    .raiz .nome em { margin-top: auto; padding-top: 20px; font-size: 15.5px; line-height: 1.35; color: inherit; }
+    .raiz .quieta em { color: var(--grafite); }
+    @media (hover: hover) { .raiz .baralho:hover { background: var(--frente); } .raiz .quieta:hover { background: none; } .raiz .baralho:hover::after { transform: scaleX(1.5); } }
     .baralhos > :global(*) { grid-column: 1; max-width: none; }
     .baralhos > .pe { grid-column: 2; grid-row: 2 / span 2; }
     .falsa { max-width: none; }
     .busca-tela { max-width: none; margin: 0; }
-    .topo-busca { padding: 40px clamp(40px, 5vw, 80px) 8px calc(clamp(40px, 5vw, 80px) - 10px); max-width: 920px; }
-    .achados { width: 100%; max-width: 920px; padding: 14px clamp(40px, 5vw, 80px) 60px; }
-    .lote { grid-template-columns: repeat(4, 130px); padding-left: clamp(40px, 5vw, 80px); }
+    .topo-busca { padding: 40px var(--margem) 8px calc(var(--margem) - 10px); max-width: 920px; }
+    .achados { width: 100%; max-width: 920px; padding: 14px var(--margem) 60px; }
+    .lote { grid-template-columns: repeat(4, 130px); padding-left: var(--margem); }
   }
 </style>

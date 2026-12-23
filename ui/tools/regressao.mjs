@@ -650,9 +650,9 @@ async function fluxosInterface(largura, altura) {
     await tela("Ajustes: cada seção abre pelo menu", async () => {
       await area("dados");
       await pg.waitForSelector("h1:has-text('Ajustes')", { timeout: 15000 });
-      const menu = pg.locator("nav[aria-label='Seções dos ajustes'] ul button");
+      const menu = pg.locator("nav[aria-label^='Seções dos ajustes'] ul button:not([data-tela])");
       const n = await menu.count();
-      if (n < 5) throw new Error(`o menu de Ajustes tem ${n} seções (esperava ao menos 5; seletor nav[aria-label])`);
+      if (n < 5) throw new Error(`o menu de Ajustes tem ${n} seções (esperava ao menos 5; seletor nav[aria-label^=Seções])`);
       const vazias = [];
       for (let i = 0; i < n; i++) {
         // o botão de voltar mudou de classe no redesenho (.voltar, .voltar-pagina); sai de subpáginas também

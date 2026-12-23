@@ -8,7 +8,7 @@
 // uma marca própria e os apaga no fim.
 // Copyright (C) 2026 Alyssom Fernandes
 // Licença: GNU AGPL-3.0-or-later
-import { folhaDoBaralho, irParaMaterias } from "./ir.mjs";
+import { buscarCartoes, editarCartao, escolherCartoes, folhaDoBaralho, irParaMaterias, LINHA, MARCADA, naMesa, SALVAR, sairDaBusca } from "./ir.mjs";
 import { join } from "node:path";
 import { motor } from "./motor.mjs";
 
@@ -73,7 +73,7 @@ try {
     const criar = (baralho, frente, verso, etiquetas = [m]) => pedir({ m: "nota_criar", baralho, frente, verso, etiquetas });
     const baralhos = async () => { await irParaMaterias(p); await espera(200); };
     const folhaDe = (nome, dentro) => folhaDoBaralho(p, nome, dentro);
-    const buscar = async (q) => { await baralhos(); await p.click(".falsa"); await p.fill(".v-busca", q); await p.waitForSelector(".achado"); await espera(400); };
+    const buscar = async (q) => { await buscarCartoes(p, q); await p.waitForSelector(LINHA); };
     const novo = async (tipo = "Frente e verso") => { await p.click("[data-acao=novo]:visible"); await p.waitForSelector("dialog select"); await p.selectOption("dialog select", { label: tipo }); await espera(100); };
     const h1 = () => p.innerText("main h1");
     const colar = (sel, texto) => p.locator(sel).evaluate((el, t) => { el.focus(); const d = new DataTransfer(); d.setData("text/plain", t); el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: d, bubbles: true, cancelable: true })); }, texto);
@@ -174,25 +174,25 @@ try {
     // ------------------------------------------------------------------ desfazer e editar
     await item("salvar diz Salvo, com Desfazer que não some, e Ctrl+Z desfaz noutra tela", async () => {
       await buscar(`Artigo ${m}`);
-      await p.locator(".achado").first().click(); await p.waitForSelector(".v-escreve .rico");
+      await editarCartao(p, p.locator(LINHA).first()); await p.waitForSelector(".v-escreve .rico");
       await p.locator(".v-escreve .rico").nth(1).fill(`Mudado ${m}`);
-      await p.click("dialog .acima"); await p.waitForSelector(".v-aviso:has-text('Salvo')");
+      await p.click(SALVAR); await p.waitForSelector(".v-aviso:has-text('Salvo')");
       await espera(9000);
       if (!(await p.locator(".v-aviso:has-text('Salvo')").count())) return "o aviso sumiu sozinho";
       if (await quantos(`"Mudado ${m}"`) !== 1) return "não gravou";
-      await p.locator(".topo-busca .volta").click(); await espera(200);
+      await sairDaBusca(p); await espera(200);
       await p.locator("[data-tela=relatorios]:visible").click(); await espera(500);
       await p.keyboard.press("Control+z"); await espera(700);
       return igual(await quantos(`"Mudado ${m}"`), 0, "o texto novo depois do Ctrl+Z");
     });
     await item("criar com a busca aberta não perde a busca, a rolagem nem a seleção", async () => {
-      await buscar(m); await p.click(".v-elo:has-text('Selecionar')"); await p.locator(".achado").first().click();
-      await p.evaluate(() => (document.querySelector(".busca-tela").dataset.mesma = "sim"));
+      await buscar(m); await escolherCartoes(p, 0);
+      await p.evaluate(() => (document.querySelector(".busca-tela, .mesa").dataset.mesma = "sim"));
       await p.keyboard.press("Alt+n"); await p.waitForSelector("dialog select"); await p.selectOption("dialog select", { label: "Frente e verso" });
       await p.fill("#campo-0", `Criado no meio ${m}`); await p.fill("#campo-1", "Sim."); await p.click("dialog .acima"); await p.waitForSelector(".criado");
       await p.click("dialog .texto"); await espera(900);
-      if (!(await p.locator(".busca-tela[data-mesma]").count())) return "a tela foi remontada";
-      return igual(await p.inputValue(".v-busca"), m, "a busca") || igual(await p.locator(".achado[aria-pressed=true]").count(), 1, "selecionados");
+      if (!(await p.locator("[data-mesma]").count())) return "a tela foi remontada";
+      return igual(await p.inputValue(".v-busca"), m, "a busca") || igual(await p.locator(MARCADA).count(), 1, "selecionados");
     });
 
     // ------------------------------------------------------------------ baralhos
@@ -228,30 +228,32 @@ try {
     });
     if (w > 720) await item("teclas: Enter na folha estuda, setas, Shift e Ctrl marcam, letras do Anki", async () => {
       await folhaDe(D1); await p.keyboard.press("Enter"); await p.waitForSelector(".palco"); await p.goBack(); await espera(500);
-      await p.keyboard.press("b"); await p.waitForSelector(".topo-busca");
+      await p.keyboard.press("b"); await p.waitForSelector(".topo-busca, .mesa .v-busca:focus");
       await p.keyboard.type(m); await espera(1000); await p.keyboard.press("ArrowDown");
-      if (!(await p.evaluate(() => document.activeElement.classList.contains("achado")))) return "a seta não desce do campo para a lista";
-      await p.locator(".achado").nth(0).click({ modifiers: ["Control"] }); await p.locator(".achado").nth(2).click({ modifiers: ["Shift"] });
-      const s = igual(await p.locator(".achado[aria-pressed=true]").count(), 3, "marcados com Shift"); if (s) return s;
-      await p.locator(".achado").nth(1).click({ modifiers: ["Control"] });
-      const c = igual(await p.locator(".achado[aria-pressed=true]").count(), 2, "marcados depois do Ctrl"); if (c) return c;
+      if (!(await p.evaluate(() => document.activeElement.matches(".achado, .fila")))) return "a seta não desce do campo para a lista";
+      await p.locator(LINHA).nth(0).click({ modifiers: ["Control"] }); await p.locator(LINHA).nth(2).click({ modifiers: ["Shift"] });
+      const s = igual(await p.locator(MARCADA).count(), 3, "marcados com Shift"); if (s) return s;
+      await p.locator(LINHA).nth(1).click({ modifiers: ["Control"] });
+      const c = igual(await p.locator(MARCADA).count(), 2, "marcados depois do Ctrl"); if (c) return c;
       await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); await espera(300);
       await p.evaluate(() => document.activeElement?.blur());
       await p.keyboard.press("t"); await espera(500); if (!(await p.locator(".progresso").count())) return "T não abre o Progresso";
-      await p.keyboard.press("d"); await espera(400); if (!(await p.locator(".baralhos").count())) return `D abriu ${await h1()}`;
+      await p.keyboard.press("d"); await espera(400); if (!(await p.locator(".baralhos, .mesa").count())) return `D abriu ${await h1()}`;
       await p.keyboard.press("?"); await p.waitForSelector("dialog[open]"); await p.keyboard.press("Escape"); await espera(200);
       await p.keyboard.press("a"); await p.waitForSelector("dialog #campo-0"); await p.keyboard.press("Escape");
     });
     await item("a lista se ordena", async () => {
-      await buscar(m); await p.selectOption(".ordem select", { label: "Frente, de A a Z" }); await espera(900);
-      const l = await p.locator(".achado b").allInnerTexts();
+      // no computador, quem ordena é o título da coluna
+      await buscar(m); if (naMesa(p)) await p.click(".titulos button:has-text('Pergunta')"); else await p.selectOption(".ordem select", { label: "Frente, de A a Z" }); await espera(900);
+      const l = await p.locator(LINHA).locator("b").allInnerTexts(); if (l.length < 3) return `só ${l.length} linhas`;
       return igual(l.join("|"), [...l].sort((x, y) => x.localeCompare(y, "pt-BR")).join("|"), "a ordem");
     });
     await item("a fórmula aparece na lista como texto, e não como código", async () => {
       const F = `Fórmulas ${m}`; await id(F);
       await criar(F, "Metade \\(\\frac{a}{2}\\), com x\\(&lt;\\)y", "\\[\\sqrt{x^2} \\leq 3\\]");
       await buscar(`deck:"${F}"`);
-      const l = await p.locator(".achado").first().innerText();
+      // no computador, a resposta está no cartão ao lado e, em tela larga, na tabela
+      const l = await p.locator(LINHA).first().innerText();
       return /\\|frac|sqrt/.test(l) ? `código na linha: ${l}` : l.includes("Metade a/2, com x < y") ? "" : `linha: ${l}`;
     });
 
@@ -327,8 +329,8 @@ try {
       await arrastar(0.1, 0.1, 0.3, 0.3); await arrastar(0.5, 0.5, 0.8, 0.8);
       await p.fill(".lado input[list]", D2); await p.click("button:has-text('Criar 2 cartões')"); await p.waitForSelector(".v-aviso:has-text('2 cartões criados')");
       await buscar(`osso-${m}`);
-      const partes = (await p.locator(".achado b").allInnerTexts()).map((t) => t.match(/parte \d/)?.[0]).sort().join(); const pa = igual(partes, "parte 1,parte 2", "as partes na lista"); if (pa) return pa;
-      await p.locator(".achado").first().click(); await p.waitForSelector("dialog .caixa img"); await espera(500);
+      const partes = (await p.locator(LINHA).locator("b").allInnerTexts()).map((t) => t.match(/parte \d/)?.[0]).sort().join(); const pa = igual(partes, "parte 1,parte 2", "as partes na lista"); if (pa) return pa;
+      await editarCartao(p, p.locator(LINHA).first()); await p.waitForSelector("dialog .caixa img"); await espera(500);
       if ((await p.innerText("dialog")).includes("image-occlusion")) return "mostra o código das partes";
       await arrastar(0.2, 0.2, 0.4, 0.2);
       await p.locator("dialog .mascaras button").nth(1).click(); await p.click("dialog .acima"); await p.waitForSelector(".v-aviso:has-text('Salvo')"); await espera(700);
